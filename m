@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798255021;
-	b=WQG0ujsJteatEYHw0j0Uth9NKOTCV/WGCXdFgzh9oKXoh972YtFG3y75MUmqp5u2jxOR
-	 Dc0ANrSlk3qUOp0tvMcr2+hQGRaxZU/OZBXfI3wMDZ2LR/QwBbv+P48oeZixM4Rx3mGdA
-	 1NaeRxKGrn20so8X033DtrG7A+Mxzx6Rhk7MTKvBg5CBtZ+OuPbz78vrY9vSin402IBde
-	 V+wOJzx6u4Nzqw6P4uxEiBE6m7d1JJfyjDCzVa9gCJahXFl4YxTU4F++qToBnL5wAOros
-	 QUO1pDIp7LUvjnZLTFfV9cWzz9VeQQdp9HKHH8TPsfHYOwJjD2EwaBxajK4m2yg1O2w==
+	t=1798255023;
+	b=hapyD65m+DEfMR4Ew8uWZhzVAYt1sbgRyFlvfCfZvwFH1bAJuE+BYr8GBVuWyLwBIMPU
+	 qgXjGUKx91JG3Zy8alwvMN/hxEOOnd7A+JfxouguvKxloft99G5FKtLm+tr1v0sUdVLni
+	 o2heMqOSdEK6HO+OjodkLUH09iDeRMoWcJz6A723xUl9TLMR1sFJuUsJ3wZ5OVSnz+/yx
+	 ttKhtLQ6gsUnziDISCcD6idtLiL27YcB9+nIz8QSsCrI3qT08RGQSOeOJGhTIrIXIfzV9
+	 ftLGyb8CrTmhxIfbG4OtDOCyM0rNo0hKjCzQ6VXBk4UV09amdoXqgZ1Hnp2T3QvREUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798255021;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798255023;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=yoXoMg0IypPDQBGU9iPlwMykduawwz+zAbh9XQmDjss=;
-	b=lc9iWH+Zcpals6Mo5bevBTqg4uVyF3ixPdNu+59kVW8w1BFRkI6CDW6+StCVkyLzI0CD
-	 WQAEwra6J52/Zp6k62Ac0SdS1M72uYSGOX17wwugmFJgTQJrhjR85qHJWKeuFziziDL9N
-	 uUk8B+0yBnsNsVrZpPrgQfEpFbrAQmi8GoyOFzf9/Uc9oSxwjpjOxV9O/d9ctlbhXQg3u
-	 UlJaRtWnXz+KKqDOiIhHEusVCXI31hPBlyIwd8XhU/udLPnpP0+yaYbrhcQIaXwSdGrap
-	 e4Ty8ftL99G9WP95rbzt6NA2DsE34NQe+jl1EqkI+8L6++TVGhJXjBPngcWvI44bZrQ==
+	bh=IYZR/L6FHXfgiRSvbjcpXluvaQCiQ8DrsCNUlwNvfMQ=;
+	b=G9BsAw8KVPw1USLR6xASWE5Vi678MzXLD8PaWeeOG1mAQLaPGyFe0W62qCn9sYVT41ao
+	 yA0wQc70cy9R5KxrQJ6+MrN608aKTtbf3/KEV2oP7fJDd7JQlNlmcMl/2wiLI8diel6Uf
+	 cCSMPP+uZ+ixflsLskZJscviBc0wu747SIkkJQtK/XfXnRVJXTpmpOGAcRqQbUgB4EWeD
+	 p8JUsEGfuVN1c8qGTOj0oAXh7rCOVDVjX8Nwj9fGQviKcExfLIo2EzOIwI+2QVu2LsU9t
+	 I+yHlVB2F0dfLyIrx+edmxYF1Fu63ZnAf0A4Bekfwl77pMqRlbzuxZ79vsviJEWz6vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=FaAdLGtl;
-	arc=none smtp.remote-ip=209.85.160.52
-Received: from mail-oa1-f52.google.com (mail-oa1-f52.google.com [209.85.160.52])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=kXdqkC0Q;
+	arc=none smtp.remote-ip=209.85.167.179
+Received: from mail-oi1-f179.google.com (mail-oi1-f179.google.com [209.85.167.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 148AD606A31F
-	for <stable@vger.kernel.org>; Sat, 26 Dec 2026 03:17:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 148AD606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C767606A31F
+	for <stable@vger.kernel.org>; Sat, 26 Dec 2026 03:17:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C767606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=FaAdLGtl
-Received: by mail-oa1-f52.google.com with SMTP id 586e51a60fabf-475920b9ca2so1206375fac.1
-        for <stable@vger.kernel.org>; Fri, 25 Dec 2026 19:17:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=kXdqkC0Q
+Received: by mail-oi1-f179.google.com with SMTP id 5614622812f47-4ed6d69bdfaso2358143b6e.3
+        for <stable@vger.kernel.org>; Fri, 25 Dec 2026 19:17:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1798255020; x=1798859820; darn=vger.kernel.org;
+        d=kernel.dk; s=google; t=1798255021; x=1798859821; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=yoXoMg0IypPDQBGU9iPlwMykduawwz+zAbh9XQmDjss=;
-        b=FaAdLGtl5UblOCmGt5Ev76oX2Md617XXjdi7v+6N/wDscnMMPFWsMBIzYP9uRyqMnp
-         vxwKwJjM+wcyjKsrUpa0kQaQXRr7vYQ4ddL6fL0FUNjX8ZOyWVW22whpWLh2XlZgaeBe
-         tVHWA8K8v9/Xvb5arzEDkhaJlF3rtlQY02ffm5xpuY1oedP+PbSz1hgwS+r+Z/KA/AN8
-         dwvu7MckJBo5pIGD6hI6vIAkFx/3zr2b2caEO2LK6dsEQLDNNgy3fwtQAABj7AeeNJj7
-         TS2x+cImyI/ihq6yUOvVw+gbEhKSzWD6w2jg4nbj5vWybKR7cI8Q25474fzYla3cWe6u
-         FRoQ==
+        bh=IYZR/L6FHXfgiRSvbjcpXluvaQCiQ8DrsCNUlwNvfMQ=;
+        b=kXdqkC0QzwCoHZKJBQx0GFFcdpD8/tXC8bKVhatoriMH8c/tk3w5SZiPhyu4eXOZWH
+         uvVDYl1jdQHxJoO3axkaZzbraM0k7JbCT0UP3GRKU53AkCZSp14iwSRc+Tac5v3vJPMW
+         BlvYz2opfUbL9K8lOCxURycuRlyOLMlGZTHOmpVCay2CL3jr0XAZuekSShitn5360xcX
+         kA6PdCU4fQ/91F7ZU7hAuqrnwJBNY4XrBRa/T+HTrtsGMAUG4XLQtxB3qQ5yD0i/Iegh
+         vAhWVrfQaSZuL11Y1OIV6FXHdMdIA1JxI8I4Y+KqV+PAeKwhejUIsU+0PmiLkf9UdhLn
+         YBYg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798255020; x=1798859820;
+        d=1e100.net; s=20260707; t=1798255021; x=1798859821;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yoXoMg0IypPDQBGU9iPlwMykduawwz+zAbh9XQmDjss=;
-        b=S+GS0jF+sxVEtNjr6PS6RTFIlcohzMQTjJhPHc2eDXPrDYKf6oXieiix1w76XiRfQd
-         b9VWY/iw3kyeVNavCu6C0YD2b+xCjAYIn4/vWDL6PikSrhCXW96O/AFhoNNyfabrqxLL
-         GCtxhfCotF/y+tHiHgFNWUlb4u9naXVtK0DjUwvm33sFtH+Ctz7BU1Q6Mn+TzvnpOBIr
-         RYUgnvSKfnZ0eqQzAfRiYkDHD82LbEYuqNNonLco7i+KQ8zk2yoEvJWFYLuTm5X0lXr2
-         DHGy7HQuGzUQAN6rIRq9MMhpm/Ow9y/ISXyztYt/9GgA9JcVcW3yfSjHXtwJC6qqVXzO
-         q2tw==
-X-Gm-Message-State: AB4q+uG23y8PuQAsZwIhuYzMm5VbWnlBBdTU19bFtPJ8QllbqO2dCmHT
-	OhGZSu0OV9N/nVRPCLIAggditYAXdSYRHGk58otFCSoisB+9KZq67nyBRXyuCDYpJknFr9RhhIQ
-	e2LG04WE=
-X-Gm-Gg: AZFdTZd8yyzy35da8uIf+IlMEvdzaR+0hZK+OSzWgK/Im0+jIacGtJEhRr6QFOgYhQk
-	6DYuwrXttckZcYvLrysoFLTxSpF1JtGqj2sZ4glTD2coCvCPPopetqg9JfOGG3fwe2wPDBjw72a
-	T29V6Z1uUHzZPs+ipmuFdqeoXc9uOLlJg2q2SwTpVT8Qg2LIcGDFqvo25c8iAyhf8X1sLSF7IOF
-	ItJO71Q3kCd1wTl7978/CNDCMTK1zl7cKk4BL/eYGnSv5is9t4DA4+pnVWIiie9uziFVb5E5z09
-	zKbYJ8iJj8ASFF+FxctAgkyr9RMwLToDGP+A5J/lKon8POlTkSd15vcyBm5kZRDTcrv9gwHt43a
-	xpjeWlKC2YkRlA9mONOXe87TMWHtgdRYaT4vHjdmJiLk70EyeiOUa2awIv+IYuANQmPfQ4osv3a
-	pYNYveKtRiZXEsFkMlhWKOzrLnHBQAj0XI8syNKOKnGFacK+SIsHr+DJdZ5AOCYsh2Dtx0Q2Yw9
-	dsJGZJxqzOQ/aO3kBeVifGSCaLuzaSWj+SATPJKnlh7c0vi+gf86PUoRkvnTotmafZvcHutI2NF
-	j5vhtbazNrI6vdpcMQHEQytL08/DdtC6aEj0yPeJLd74HkaR+tuyYRRYMVkZGmdVmJUfiAkC7Fl
-	LfzhPihQF9fu89cv+u8BjwoSJEwnZb36O/UcQpdaqOJBz8l2CrOH7E1JlFw==
-X-Received: by 2002:a05:6809:102:20b0:58c:98eb:aa31 with SMTP id 5614622812f47-58c98ebad1amr3482506b6e.52.1798255020081;
-        Fri, 25 Dec 2026 19:17:00 -0800 (PST)
+        bh=IYZR/L6FHXfgiRSvbjcpXluvaQCiQ8DrsCNUlwNvfMQ=;
+        b=AEZfIOJTECdDr39XDPjKSkl/8/PDTAYYV6MnArWC69MdO9kFIbf0ddDqxGIUb/cxbF
+         ZF+syxWKzbWPPNNq9OXN2gEgLNMaES0Fh6Fm7zrxuAFblr7C0EXTCGMqtjVJBYS3OPHO
+         8NjNOeN+jXYVkhH5z3BhO5HFegU8vz5i6QnIAZfmQUPrueeSUNC3+9C1+RlkjIYFpDiw
+         akelhpu4MgxLsDQfkKguqe4JC9qDcEJ4T330qvoZdD9HrxyzoVEP7j8NWeTTU/5fBsPX
+         qhz3jkYNnU5IKAAZizKrVi2xM+Ae/2KOtTOhELSh9H8z/6GHbYGszfvoA+/4PPbizX9v
+         ZCpw==
+X-Gm-Message-State: AB4q+uHTuKKbapKvx2Uu6qX+qfUY4c5W6xFuy8oZ8gO2sfZl46k4ZLVw
+	/wyv541XZHKv9dX3uPjTRfBZKAteVcMLm1Ng6ENHTmuapvhgbfNGD0/i4YT8hke2bufhfrnsTJx
+	BMfm6t3o=
+X-Gm-Gg: AZFdTZefujolrTRoSTAI2DO762lIwqLQEPixnPl2wz4pzyHzi9T91Pvc/tscvkKDjXO
+	0QfRDTX03gH95aOzqU2Vb/3k9WW1FED+2ULu/9WkpQ0uO1iTW/D0ONuyXx8W9pD11oB+6mhX2Xs
+	q2h22Y0Oh13QhJickrARw3IUAV7nbIKjBlfNRzPtUGeGNne86U09d9wnj2NF0wqLMzMCkQYwj+c
+	wO60DYhub/p3JV7MS8BOp5a8hU3OJ9L1PR1K0hcx7Q7bnT3Wo2lcuzf8wRdIuquZiCjkqqmJ5T8
+	EycFpHYWE4SaQuABIJipViQwYD7r8pa7jYyUg8H2T/pnVF7W3DjwLhFfK11ZCyGfz4D0qMRqAyT
+	E3hTaus1/mS+JZZLChSijU1FQ5VWPAy7+uocYw7tqB2oeTEZX9dBI4l7mkSV0oUsfZ9mI7W2dw1
+	ndEtYyFYkooIkuS7J6ITNCQeb1XlWUdigB/wCDklvKUnkTcV/V32KFA1h5PKcimmb+RYvPlvFba
+	SSbINfGU5EIWOOTyTkqjqpFHQ8aYjlwjWV+d4AjeNQ70+GpNFuQ7wV9k7nPrvvr5qKCzIkUtKIV
+	nvDwsD4rye1JQrgS8M3OIM+LZ8B0n5axwPZZR6Rp2ehpmfCtAElTEwXCp0ePkuDK5zcDbhv5V4A
+	U0DG99E0JpORxv6aD5xtYcZM2W9UwiRUCxiYXoEk9AvKvGlk8+CYq1BNjtw==
+X-Received: by 2002:a05:6808:6616:b0:4b3:8d45:aa2b with SMTP id 5614622812f47-589a2728f73mr12472482b6e.16.1798255021643;
+        Fri, 25 Dec 2026 19:17:01 -0800 (PST)
 Received: from r7625 ([96.43.243.2])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-58565cacf9dsm15522647b6e.4.2026.12.25.19.16.58
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-58565cacf9dsm15522647b6e.4.2026.12.25.19.17.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 19:16:59 -0800 (PST)
+        Fri, 25 Dec 2026 19:17:00 -0800 (PST)
 From: Jens Axboe <axboe@kernel.dk>
 To: stable@vger.kernel.org
 Cc: io-uring@vger.kernel.org,
 	gregkh@linuxfoundation.org
-Subject: [PATCH 6.1.y 1/3] io_uring/net: restore msg_controllen on compat sendmsg retry
-Date: Sat, 26 Dec 2026 03:16:48 +0000
-Message-ID: <20261226031650.3147419-2-axboe@kernel.dk>
+Subject: [PATCH 6.1.y 2/3] io_uring/memmap: give ring mappings the kernel's cache colour
+Date: Sat, 26 Dec 2026 03:16:49 +0000
+Message-ID: <20261226031650.3147419-3-axboe@kernel.dk>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261226031650.3147419-1-axboe@kernel.dk>
 References: <20261226031650.3147419-1-axboe@kernel.dk>
@@ -100,75 +100,67 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Hang Zhengyang <hang.zhengyang1010@gmail.com>
+From: Colton Pawielski <colton.pawielski@gmail.com>
 
-Commit 3a3bc24f5a20461cf439a48310acc65b66dabf95 upstream.
+Commit cf36347b28964970ab03c4441678da55af26ef65 upstream.
 
-On a compat ring, a retried IORING_OP_SENDMSG or IORING_OP_SENDMSG_ZC
-with a control message can fail with -EINVAL.
+io_uring_get_unmapped_area() gives the architecture a NULL file and
+MAP_SHARED so that, on CPUs with aliasing data caches, the user
+mapping of the rings gets the same cache colour as the kernel's
+mapping of the same pages. The colour comes from pgoff, but pgoff is
+only set to the kernel address on parisc (SHM_COLOUR). Everywhere else
+it is 0, so architectures that colour shared mappings by pgoff (sh,
+mips, sparc64, arm with a VIPT aliasing cache, ...) always place the
+mapping at colour 0, whatever the colour of the kernel address. This
+affects every region mapped through this path: the SQ/CQ rings, the
+SQ entries, provided buffer rings and zcrx regions.
 
-The compat cmsg conversion in ____sys_sendmsg() replaces msg_controllen
-with the native length, 24 instead of 16 for one SCM_RIGHTS fd. On a
-retry, io_uring restores msg_control but not msg_controllen, so the
-conversion runs past the end of the user's control buffer.
+On an SH7751R (32 KiB 2-way D-cache, 16 KiB per way, 4 KiB pages),
+whenever the colours differ, the kernel and the application use
+different cache lines for the same memory: io_uring_enter() does not
+see the SQ tail the application wrote and submits nothing, and the
+application does not see the CQEs.
 
-Save msg_controllen before each attempt and restore it after.
+Pass the kernel address as pgoff on every architecture, as the comment
+above it already describes. Nothing changes on parisc, which already
+got this pgoff. Architectures that do not colour shared anonymous
+mappings ignore pgoff when there is no file.
 
-Fixes: cac9e4418f4c ("io_uring/net: save msghdr->msg_control for retries")
-Fixes: 4fe82aedeb8a ("io_uring/net: restore msg_control on sendzc retry")
+Tested on an SH7751R (I-O DATA LANDISK). Before, NOPs on rings of 4
+and 64 entries did not complete in most runs, while rings of 256
+entries and more happened to work, presumably because their memory
+comes from higher-order allocations, which are 16 KiB aligned and so
+have colour 0. With this patch, rings of 4 to 4096 entries complete
+batches of NOPs and an IORING_OP_READ with the expected user_data and
+results.
+
+Fixes: 32832a407a71 ("io_uring: Fix io_uring mmap() by using architecture-provided get_unmapped_area()")
 Cc: stable@vger.kernel.org
-Signed-off-by: Hang Zhengyang <hang.zhengyang1010@gmail.com>
-Link: https://patch.msgid.link/20261205104854.1207958-2-hang.zhengyang1010@gmail.com
+Signed-off-by: Colton Pawielski <colton.pawielski@gmail.com>
+Link: https://patch.msgid.link/20261213-upstream-io_uring-mmap-colour-v1-1-6411733081b5@gmail.com
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
-[axboe: 6.1 has a separate io_sendmsg_zc(), save and restore
-msg_controllen there]
+[axboe: 6.1 has no io_uring/memmap.c, the code is in
+io_uring_mmu_get_unmapped_area() in io_uring.c]
 ---
- io_uring/net.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ io_uring/io_uring.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/io_uring/net.c b/io_uring/net.c
-index 4e06ecbf00ac..8af35aaf2114 100644
---- a/io_uring/net.c
-+++ b/io_uring/net.c
-@@ -385,6 +385,7 @@ int io_sendmsg(struct io_kiocb *req, unsigned int issue_flags)
- 	struct io_async_msghdr iomsg, *kmsg;
- 	struct socket *sock;
- 	unsigned flags;
-+	size_t controllen;
- 	int min_ret = 0;
- 	int ret;
- 
-@@ -412,7 +413,11 @@ int io_sendmsg(struct io_kiocb *req, unsigned int issue_flags)
- 	if (flags & MSG_WAITALL)
- 		min_ret = iov_iter_count(&kmsg->msg.msg_iter);
- 
-+	controllen = kmsg->msg.msg_controllen;
-+
- 	ret = __sys_sendmsg_sock(sock, &kmsg->msg, flags);
-+	/* compat cmsg conversion changes it, restore it for a retry */
-+	kmsg->msg.msg_controllen = controllen;
- 
- 	if (ret < min_ret) {
- 		if (ret == -EAGAIN && (issue_flags & IO_URING_F_NONBLOCK))
-@@ -1236,6 +1241,7 @@ int io_sendmsg_zc(struct io_kiocb *req, unsigned int issue_flags)
- 	struct io_async_msghdr iomsg, *kmsg;
- 	struct socket *sock;
- 	unsigned flags;
-+	size_t controllen;
- 	int ret, min_ret = 0;
- 
- 	sock = sock_from_file(req->file);
-@@ -1266,7 +1272,10 @@ int io_sendmsg_zc(struct io_kiocb *req, unsigned int issue_flags)
- 
- 	kmsg->msg.msg_ubuf = &io_notif_to_data(sr->notif)->uarg;
- 	kmsg->msg.sg_from_iter = io_sg_from_iter_iovec;
-+	controllen = kmsg->msg.msg_controllen;
- 	ret = __sys_sendmsg_sock(sock, &kmsg->msg, flags);
-+	/* compat cmsg conversion changes it, restore it for a retry */
-+	kmsg->msg.msg_controllen = controllen;
- 
- 	if (unlikely(ret < min_ret)) {
- 		if (ret == -EAGAIN && (issue_flags & IO_URING_F_NONBLOCK))
+diff --git a/io_uring/io_uring.c b/io_uring/io_uring.c
+index 3464997b90a8..dd701b3ba6a8 100644
+--- a/io_uring/io_uring.c
++++ b/io_uring/io_uring.c
+@@ -3346,10 +3346,9 @@ static unsigned long io_uring_mmu_get_unmapped_area(struct file *filp,
+ 	 */
+ 	filp = NULL;
+ 	flags |= MAP_SHARED;
+-	pgoff = 0;	/* has been translated to ptr above */
++	pgoff = (uintptr_t)ptr >> PAGE_SHIFT;
+ #ifdef SHM_COLOUR
+ 	addr = (uintptr_t) ptr;
+-	pgoff = addr >> PAGE_SHIFT;
+ #else
+ 	addr = 0UL;
+ #endif
 -- 
 2.55.0
 
