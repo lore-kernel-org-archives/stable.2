@@ -1,88 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.27
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798284537;
-	b=etdyPRfW2/AxYPwKiZ8a0VA8cSVJXzTMWKNQkCm2iom34jITJ69TAz7nGL7IztRQlL/s
-	 czb7loi2aAFF6BTNt06+FUf1461GIzwF0b55/uKsi0ANfQs+WyRDpnhhmUySj4MA6YmaC
-	 yBfEHYiDQTnxNS434PHDnh/5NTZiBoi/QCt0sXz49I9TzdFvywpO5pFhFHaahJE8jnD6Z
-	 8EduIEWSR6q1uy/1mFRLFyKS7m/b55dKK2ov6F3FX6pr7sdJCoJnsWluNeKmQQGCS/TOj
-	 icuDoaTX0mkYDr0LSHtzZblOz1BOEmViLi+Gg25EZ5GMwsDSZedutQgUYTHECUvXLMA==
+	t=1798284639;
+	b=UNx2X1x2tuYHXOT7uww7aSB7iIxWXEM0z0AfEhMiiq+BYJUJx62DmxD/bhf2HeW6ZmQu
+	 NCdbgfJumVGaAwflk/hTzMT2lMs0LxtF5p7ZCMDvMIeqfc3iF07VsjwvEXU9GmY95bZl4
+	 ukHBdCWmXl/ogyhaI7lRwj3x09LtWdneYafgUn9LWgwP9V3zKT3vYane10AghYejxS7Kv
+	 YcyUz42U0ZFDGF7UYltJ2X65W7gkaFInnLizFo16Q/amCBEdprXkpsGGFMAEK9R3d18oL
+	 cR/zcwEO1jd32Ca7D+gQviuycO6Tmgiwmmo+wyAMZbKg8nSqqa0tEy7eh/2jCaRnXcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798284537;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=3n6fXvfAPoq/vloiSCMhqvpCPOKMFO/J58sg8o9bNCg=;
-	b=XZLauvVZBDgl2oJ7dUqJxzpFVq2vpiUDJ8uxJ/XOszOlW1+VuBbhr5lqM3c5Jw8GNmUC
-	 7pwDJbhhvydRAOUdO+Xn4kVhzCzODJjrYZbd1R4yve1PW0cdx/i9T2Q519JvYFDIOmV7c
-	 37lWJUA4g0JACA/TCtJ10CLqFzsDbqkKr4FO30UjeTcwEbz87DudEjcHn9E2/ZKXd/9SW
-	 GXpH5fkm42DlRKhKV4Nl+4UgBL/4l+2RlOPiJvQe26QumQCZ9NjU467CyfX1wgEOcjeRZ
-	 FI0H7dLhVzdsqSvdNUgekfbmyeuWCFWH1aGTFkRFxf6Ihc6vevd+lbF/oJRIkZOeOcw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798284639;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=OO1xkRcQqiVWHJh//d4iT4T9RGC6qPMcjLJdVFxDk4E=;
+	b=SEuU/03Ww4oIhiiLmoAGftccL+d6YzqYrennXUoA3DvROb2P4uxpvfAXPllpwWigzgJl
+	 gKWU/p91QMDzKjH1C4ie76SFZoHhWaTGab/aU2+PWWOf4spTEjfKgPSJQhwden7896Xf/
+	 q+chXB28IDP3UyV9rJQYtlkDe9V3LCiqhIaxyOQPVyy05NgT2pOmLHhMiYv9SEF1UxH4X
+	 9i1vlq3ZO7/HsjEtEGHG4ZCqFnECWlvkYL4F6TWOQl8O1IvEDPdyw1w+lx6Xesc5i/d3V
+	 FC4ZblFx68hLfy/qZC2SM17yy2RAlD01DC/VakRLK2N67alNTnZgLzx1PzHh1pyRRfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Eh968rDS;
-	arc=none smtp.remote-ip=209.85.208.53
-Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=a7snv.com;
+	spf=pass smtp.mailfrom=a7snv.com;
+	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=e4VNnoTk;
+	arc=none smtp.remote-ip=79.135.106.27
+Received: from mail-10627.protonmail.ch (mail-10627.protonmail.ch [79.135.106.27])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A57D606A320
-	for <stable@vger.kernel.org>; Sat, 26 Dec 2026 11:28:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A57D606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2816E606A320
+	for <stable@vger.kernel.org>; Sat, 26 Dec 2026 11:30:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2816E606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=a7snv.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a7snv.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Eh968rDS
-Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6d353b3a710so4528943a12.1
-        for <stable@vger.kernel.org>; Sat, 26 Dec 2026 03:28:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798284536; x=1798889336; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3n6fXvfAPoq/vloiSCMhqvpCPOKMFO/J58sg8o9bNCg=;
-        b=Eh968rDSpBK2gJMb2KxvRtLdL+x1yj28XsnWc/rgGvy0VJIESoBZHyu2OXEXbWXHOL
-         ben2kE0PKbuAdvrG9rfg2gUOZPDbeDT7EG68tSDx3JxSyizXKC6IWHlcvb0oA77/LPVp
-         LtQNOZiS4WlVawpgcNbAvWzQEGO2Bg2XnvD6Bm5A7YNb2VVboEtL2hPB17udnX9oQQFO
-         x8G3TJQqQduIjpda3GBtUAK7v+UbTG1pwd3hY4fnXuKyHgkfujA3YcAMFlRBwhK62EYD
-         PU5iIaQRpXWNWPWchvdpOyW152YZIgVxZGRqIsNHfZbE07XnnKIB/+UPlrJEEzCAMLHY
-         HVAw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798284536; x=1798889336;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=3n6fXvfAPoq/vloiSCMhqvpCPOKMFO/J58sg8o9bNCg=;
-        b=AkC70H95jtV3GXVXXRtx29wiXrnv0TSSQWWNaEl6xmsw4JDgZpxHRjEhkwigc4RF0w
-         76ZR4M76BQUtjZJ9fz1Y4bT6mGaXRvWMtN/3hAIjol4a57TTyDNPJJwW54Vk+MREkwCW
-         5mBXlLNphhlfxOVZRoWXpTpU3wn4hywg/s/+nai93qQQkGCkLjdDx4I0UyFDGHXrb3pS
-         jtVWVjrtrBT8mSlx5mxzUV2GHTu9S0whR+5oqCEiXu9O7xZxr1/j3iA5K4lElif5CFaQ
-         8ke0xKHTSklLjD/S1NhkdvPk7sP2HC9AH3T9jlaRNUsU1VDomFa5acT3L8gH59NSMJJ5
-         h+bA==
-X-Forwarded-Encrypted: i=1; AL+hErFHv9Sgx1b6IZchKsZkhilolu0t5NXUTg18JrntmdNxhaM4oWwcrQu23RHTHbKZBzC0koGwtTw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHXEOrx7mhyEdkDPXA6ZjUkheO+ZNTbennnXgppz9FJDx9SKJ4M
-	WEzT+SV8oWWxwZD1c8slORssUFKipGH3uTpACBib+MWh0Ddi/nB8CdKI
-X-Gm-Gg: AZFdTZeFxkev6iaC7P2Xn3CMO6bFkv48VX4+GKvfOR++5lhHgN20L71h0zf6NiCOX7G
-	nzuOLejfEyBkAYhlY4t9SXQTUmRzlWdwXp5KXO6HHPvaC8ODFYfF5ezzt8+ZCFI1j3QZmvBVpNB
-	B03Zw5yJg3NvNJP3Mt6yHcpqh3p36tAJkiPdQSwgJz3Z1PwB00HVIPJFDUYnlXtNu6XKGVzyiyq
-	7k47dpZMTQ+LJtRgWL2hEFDiKYCqmQr8JztounTpbuJLE9ugesRS8+DwconjATn96QLGZg7SoTH
-	s127E/rwg1OyU7to7uQ4arz9ud62neJbleQzvnsChNEgXrJbj0SU/AjJiA+IeZUXN4pg328rm0B
-	mwO7yJnWy7js0l4OfT/GIP4AwP4XeyBeBruUF/LalKwaj4BC4FB/mT3AbAstyedilAj+mFyFA3T
-	MjNx+gMeVI39UuZkO8H/3TUt6VoHUxWhWSg8dKktkrUMVnWJG7ryYL/kmYIL8Gu1ek6lYaajXmd
-	moBp1hetxMxgBUmKWzmV9ojxRN1UfQvy+oocSDf+rKo1SiPZ7Il+uULgchSaoezpnvOIAyb1Bi1
-	mmmS1xl9j+br1smWod6N1Z29PCXyHjYTLiIN5w433HWGulb/B57Fe7A=
-X-Received: by 2002:a05:6402:2809:b0:6b4:329:109c with SMTP id 4fb4d7f45d1cf-6d2fcc61715mr7549540a12.4.1798284535482;
-        Sat, 26 Dec 2026 03:28:55 -0800 (PST)
-Received: from [10.165.118.96] ([152.233.51.39])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d15ff4d300sm5055361a12.32.2026.12.26.03.28.50
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 26 Dec 2026 03:28:53 -0800 (PST)
-Message-ID: <ac0bec20-42e1-4625-b990-9084dd85905b@gmail.com>
-Date: Sat, 26 Dec 2026 14:28:46 +0300
+	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=e4VNnoTk
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a7snv.com;
+	s=protonmail; t=1798284636; x=1798543836;
+	bh=OO1xkRcQqiVWHJh//d4iT4T9RGC6qPMcjLJdVFxDk4E=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=e4VNnoTkRtImZhNNwa6SpjbzOGPqMbdsoZMqVFwS3Y9WZ62XbbnF4YDaYbiPCqMnC
+	 f1ztDsXyw5do507WVHj5DRgbPqoN5l3m4vokuebataS2mCv00MpdByCCYII4ky5duf
+	 1qMNG2CoYpYTnE34Lvi5zJI5BclpmBgUSVozTU8jvyK1TOMswERMj7XBV2qotQC9Fm
+	 JLpT294N13EQND/1A5rM2WpLYCsE6akon5qbf1ci95abq35Q7s3klmQqDYjrnn8l4Z
+	 3vI+jtyY9m1/VG/M3a+0uLZlOLEy9s6u00MXZPI1fo1NIAUIxPZtl93W2h8FJYHTxb
+	 ejnjtUmrfsmXw==
+Date: Sat, 26 Dec 2026 11:30:28 +0000
+To: Sasha Levin <sashal@kernel.org>, stable@vger.kernel.org
+From: Yun Wang <arsenova@a7snv.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Luiz Augusto von Dentz <luiz.dentz@gmail.com>, Marcel Holtmann <marcel@holtmann.org>, Bartosz Golaszewski <brgl@kernel.org>, YuanZhe Liu <25031212351@stu.xidian.edu.cn>, ZhaoJinming <zhaojinming@uniontech.com>, Michael McAllister <me@michaelmcallister.org>, Ibrahim Abdelkader <iabdelka@qti.qualcomm.com>, linux-bluetooth@vger.kernel.org, linux-arm-msm@vger.kernel.org, regressions@lists.linux.dev, Shuai Zhang <shuai.zhang@oss.qualcomm.com>
+Subject: [PATCH 6.6.y v2 0/3] Bluetooth: hci_serdev: fix hang when unbinding during setup
+Message-ID: <20261226113021.1323598-1-arsenova@a7snv.com>
+In-Reply-To: <2026-12-25-1-daily-reply-r2-0001@kernel.org>
+References: <20261224174346.3616894-1-arsenova@a7snv.com> <2026-12-25-1-daily-reply-r2-0001@kernel.org>
+Feedback-ID: 235448903:user:proton
+X-Pm-Message-ID: 53ac4d236b72fd01278a6f853700c37887ee49d6
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -92,60 +64,92 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 09/10] can: ems_usb: Prevent double-free of RX DMA
- buffers in unlink_all_urbs()
-To: Lee Jones <lee@kernel.org>, Marc Kleine-Budde <mkl@pengutronix.de>,
- Vincent Mailhol <mailhol@kernel.org>, Pengpeng Hou <pengpeng@iscas.ac.cn>,
- Sebastian Haas <haas@ems-wuensche.com>, linux-can@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261223143500.2034586-1-lee@kernel.org>
- <20261223143500.2034586-10-lee@kernel.org>
-Content-Language: en-US
-From: Pavel Skripkin <paskripkin@gmail.com>
-In-Reply-To: <20261223143500.2034586-10-lee@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi Lee,
+These are the backports for 6.6.y, on top of 6.6.166. v2 adds
+45e28b01e4d0 ("Bluetooth: hci_qca: Don't use the serdev port after a
+failed reopen"), like v2 for 6.12.y.
 
-Lee Jones <lee@kernel.org> says:
-[snip]
-> diff --git a/drivers/net/can/usb/ems_usb.c b/drivers/net/can/usb/ems_usb.c
-> index 2d31f0b86859..cd68d7e8e785 100644
-> --- a/drivers/net/can/usb/ems_usb.c
-> +++ b/drivers/net/can/usb/ems_usb.c
-> @@ -752,9 +752,13 @@ static void unlink_all_urbs(struct ems_usb *dev)
->   
->   	usb_kill_anchored_urbs(&dev->rx_submitted);
->   
-> -	for (i = 0; i < MAX_RX_URBS; ++i)
-> -		usb_free_coherent(dev->udev, RX_BUFFER_SIZE,
-> -				  dev->rxbuf[i], dev->rxbuf_dma[i]);
-> +	for (i = 0; i < MAX_RX_URBS; ++i) {
-> +		if (dev->rxbuf[i]) {
-> +			usb_free_coherent(dev->udev, RX_BUFFER_SIZE,
-> +					  dev->rxbuf[i], dev->rxbuf_dma[i]);
-> +			dev->rxbuf[i] = NULL;
-> +		}
-> +	}
->   
+6.6.166 has 21139b3ac62a ("Bluetooth: hci_serdev: Fix use-after-free in
+hci_uart_unregister_device()"). It fixes the oops I reported, but now
+unbinding hci_uart_qca while the controller setup is still running can
+hang forever. Patch 3 fixes that. Upstream it comes after ee43bade37c4
+("Bluetooth: hci_serdev: serialize flush with transmit work") and
+62fd917f6d2d ("Bluetooth: hci_serdev: stop write_work before closing the
+port"). Both need disable_work(), which 6.6.y does not have, so patch 3
+is adapted to work without them, and the two races they fix stay open.
+Patch 1 keeps hci_qca from writing to the serial port after it is
+closed; 7.3 and 6.18 already have patches 1 and 2.
 
-There was a similar patch [1] and as I said earlier that just papers out 
-problem. Seems like calling unlink_all_urbs() on close() is just wrong, 
-since urbs are not reallocated on open().
+Tested on 6.6.166 in arm64 QEMU with KASAN and lockdep, hci_uart_qca
+bound to an emulated WCN3990 on a serdev UART. Boots that hung while
+unbinding during setup:
 
-I don't have that device nor I have understanding of why unlinking is 
-there, so I am not sure.
+  Unbinds per boot                    6.6.166    with the series
+  10, at fixed delays after bind       1 of 8         0 of 8
+  14, aimed at the baudrate change     4 of 4         0 of 4
 
-Yep, that patch is not making things worse, but in general open->close 
-sequence in ems is just broken
+Unbinding after setup works too, in 3 boots with the series: adapter up,
+adapter down, HCI socket and "ibs" debugfs file held open, and 10
+bind/unbind cycles.
 
->   	usb_kill_anchored_urbs(&dev->tx_submitted);
->   	atomic_set(&dev->active_tx_urbs, 0);
+For patch 2 I made reopening the port fail, with a test-only change in
+serdev-ttyport. With v1, KASAN reported a use-after-free in all 4 boots.
+It is not the NULL pointer from the commit message, because
+ttyport_open() does not clear serport->tty in 6.6.y. With v2 it reported
+nothing in 6 boots, and the adapter came up once the port could be
+opened again.
 
-[1] https://lore.kernel.org/all/20261119085329.539894-1-alex@becholey.ch/
+The same tests also pass with 54334774f6fa ("Bluetooth: hci_serdev:
+serialize receive callbacks with protocol teardown") applied, in 12
+boots.
+
+Unbinding during setup can leave the regulators on and print a warning
+from _regulator_put(), because setup turns them on again after the
+driver has turned them off. Before 21139b3ac62a that was so too. 6.6.166
+did not do it in my tests (0 of 15 boots), because setup fails there
+when it is interrupted; with the series setup can finish again, and the
+warning is back (15 of 15 boots). Powering off in qca_close(), as
+upstream does since 9ff5ff0b9175 ("Bluetooth: hci_qca: Fix BT not
+getting powered-off on rmmod"), makes it go away. That is not part of
+this series.
+
+The older race I mentioned on December 15 is still there:
+qca_serdev_remove() powers the chip off while setup may be reopening the
+port. Patch 2 makes it harder to hit: with two test-only delays that
+widen it, KASAN reported it in 3 of 90 unbinds, with v1 in 22 of 90.
+Michael McAllister's pending series "Bluetooth: qca: Power off WCN3950
+safely" (v4) [1] fixes it.
+
+The backports and the tests were done with the help of an AI assistant
+(Claude).
+
+Changes since v1 [2]:
+- Patch 2 is new.
+- Patches 1 and 3 are the same as patches 1 and 2 of v1.
+
+[1] https://lore.kernel.org/all/179571958163.81221.3368253997777320112.wcn3=
+950-poweroff-v4-0@michaelmcallister.org/
+[2] https://lore.kernel.org/all/20261224180335.3999269-1-arsenova@a7snv.com=
+/
+
+Ibrahim Abdelkader (1):
+  Bluetooth: hci_qca: Do not write to the serial port after it is closed
+
+Michael McAllister (1):
+  Bluetooth: hci_serdev: Unregister HCI before freeing the TX buffer
+
+Shuai Zhang (1):
+  Bluetooth: hci_qca: Don't use the serdev port after a failed reopen
+
+ drivers/bluetooth/hci_qca.c    | 47 ++++++++++++++++++++++++++--------
+ drivers/bluetooth/hci_serdev.c | 24 ++++++++++++-----
+ 2 files changed, 55 insertions(+), 16 deletions(-)
 
 
-With regards,
-Pavel Skripkin
+base-commit: 92d8838b168bf8ed26c1ac4cc2704287f121cb75
+--=20
+2.98.0
+
+
