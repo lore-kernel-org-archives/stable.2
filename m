@@ -1,93 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798308655;
+	b=URUhLNtRT5zRv3+Par34lAHuh2ysYG3OOvIFb4wMgMmAfZbYfIRSCU8/4Z/rIP3ejmK3
+	 fVYI0fY0w8gP6a7eCQdawd6xpXdEgNt33fnFvf+8RafCyI+ci4nE5MtAOYXhlRNMiXtPq
+	 RsvEzrLvSS3dpw0LXo++tRQOmJnmWLdU3xnzf9LxzzNzfm6naPbk/iRh7zxh4+YQ3Cz9s
+	 cwgFm6wVZuPGykkZzFO75RY+heXlFSubdVstGs5lrwJ2tuq+jWM/fXyEb5QW4urGUm2XH
+	 6tpoZelOdfgWzgi4aNpUVcHijzgj6lS1Q33AocNSdefrR4QK8yJuav6nPGHU6gSBKRQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798308655;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=jATq3ADdrqb0dGHSr3MrAv+/b+NGMF5c/SEjGrd/+W0=;
+	b=Udk4zhGDSMtux9gfzBRSZb8c47FPBH+GcsQfyWbewrFMbnGeeUwcseEYwT1JR1V5fTB0
+	 Cfj1GfN1rXOhInvV/gs2pEmPAx1LOBmD9VPc1taNpfNpxJxh40YnhLvpSyeCAaeRp2+mE
+	 GHaaiV/V76TDxvElSYwW6k/TE2dTTwlgioXRiKp0mZlLovexABJzlxy6kiRiMBqdmjqTx
+	 FsOqRuZch0S/qUc2vf3YqffEoGbsA9h7R3uJvQiT7HnkQufRVATu6p5Nx1St7Cvc0yOaX
+	 szWgT13OUxAGEIx3dGf9RdVA5rMVCwC/+mOB5uR1PmLu00RUUSRSK/0btaP6CrZFTFQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gdRlbXw1;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE26E606A329;
+	Sat, 26 Dec 2026 18:10:54 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gdRlbXw1
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798308654;
-	b=V8oZRSOqB+BvbfV5CTeldgo7FN0gZtGX60Uarm9bn5JpwaJxlV3z/7jNQp+0odkcFx4i
-	 N9B1NApWAl9ubzCR7AFPPHxLvyjVS4euNIt7w6f/4lrLoD0zwqFtt1z0lxy2vO18FJ5L0
-	 L1vVgEJ9hLyeXLg/MhYeuSLSjZgUpTG9edKy7kANqYpB1Ezf8+y0h3hsrnzIFQEnvKuTj
-	 famPbu7mLCIriCabFVP5htAU9Zlx/FzFK5549Y1JqjcJML3LgaDgGTzw3rNg4t5bBE069
-	 gHhKpywBQVm/g1cZ4NhA6+YZDTwA50VWsSi8+INrAQpToDEK8bEtAGCBziOwmY3LFHg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798308654;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=I+rvkVJ5MwYGMz2KOyuQNtrRJSl8Y0V4srA5Ke1P7Vs=;
-	b=EgeI2McE2tlBRjwQlxTXwaUF2yOsl66nghnan9kEBFnOGRAAIs7hml7nIkDQNH3ziufP
-	 tpbdK5wupFy3dniJdX6U+YL5G+CwJpgZt8uNprL9MdstgWZighD07VNDvTiOEzXt7sA8i
-	 sUL06qHNQ/KlZSGt2aT+x4V9DaScWaGDh7xQun1MILAaSqMHjt9BuwqfxTzAkrojscido
-	 AeIkSWX8OLodxGdXvOPMS+m06UyK2duE2qcsfPWzPuxkk7+p4mQfjZd9bTwHk5PBkc2On
-	 UFGQMaVFTolxwg4buGVg5DGA1Io39CSDYU1RW4QCRRJYADjN35ERkKdzs6vt6yV+0GA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SaJeNEbb;
-	arc=none smtp.remote-ip=209.85.214.180
-Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	b=NdsZU5fAVbhGN8VzlluYIL17iugumK4UB9LPJwHRznktARN6pmJMvk9yDy3VdkO6sv12
+	 FR4L0nPMN0FIdNI5g6cm4CeasI1PjQ4mSrTOIBae+3oHXFsMOgfAoQdaTax71wtbcC+6r
+	 XnMcrp4AMTbXomOxaHlGGv/iRMpWZ7TSX9sRrTEm2RZ1SRIJFzVLrCGc3zY4NBPesdRWx
+	 Kmkz9JRXebn9CZ/qRDIA/wvHmMoUjgunRE7kRgPvrVF8m+w447pbx4tQF/cJb1KpNOCGL
+	 Cp85jHYy0ynZRDEG8DZYUx6hoqjhwY6/WrG0HzTyxR1F7QCql0H44gOiQx4nyam9I6Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798308654;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=jATq3ADdrqb0dGHSr3MrAv+/b+NGMF5c/SEjGrd/+W0=;
+	b=qkIikANtcxXUwq5IqR4+ZPD33fzKMNoalTgSjFrub4YwlBfq90BoAhA9Z/O+3McJC8Qp
+	 4K2efEJ34lygQsdNUlh05axlge/8WZUk4PMoF9JQ6PDkzvbPHiXOEF+If65xgEyY3RBcq
+	 fXSGnzDiM5CqRyd95AUGCUEt3fOz6JN/pZ7JkYrcljR9ikz6k5LlIEluw0COJjiBZG0kr
+	 /stRgzlQHwbWS5lDdxSNtJnfMTEdgJTp5xJ9CQzwfCn9EqW/ie2zXI/LGbyIOSdEjhWll
+	 /7zYpMWySnpgEXnbMKfccVEDphysbux3uFGuz7LAKOQ6v+8q3z+9F6hlrLTYUUhH/0Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E67E606A329
-	for <stable@vger.kernel.org>; Sat, 26 Dec 2026 18:10:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E67E606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SaJeNEbb
-Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f554371927so23585455ad.1
-        for <stable@vger.kernel.org>; Sat, 26 Dec 2026 10:10:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798308652; x=1798913452; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=I+rvkVJ5MwYGMz2KOyuQNtrRJSl8Y0V4srA5Ke1P7Vs=;
-        b=SaJeNEbbhusz7qqZQPnFbCO0HD5J45nN0lRyd2R0LRUL/xXaal6HF2Y3f7ZXP0MoDp
-         TGRfLFNKSK496LeAD0EY0crfehnBF22XPBnbCeSJwMKG3k5SBlAV4TI3S6zdVuQc74M/
-         NEL2ghvSPhMeeqXml82tsC3g+LQCmPUbxLAUqTqz4BrO70BA8fHvjKiCi1MhiPFwrJof
-         570lHjH9MMuy62yfI4zrVrn0LdOsGfKA0DrbDq9Yk5oEOCcPBUe+8fuTYZ26l7BNIOpw
-         6P2y6WseSbCunO25fJ1hO5WQR8WIikcWe/9MVFyh0l6834iuSjv8JHGYlAgceS0/7UAP
-         LXnw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798308652; x=1798913452;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=I+rvkVJ5MwYGMz2KOyuQNtrRJSl8Y0V4srA5Ke1P7Vs=;
-        b=Ef8OnFlfCWPmmbrTaWh1GVFebmuzPiHjVS1V2Oe5AinY75B7XTOgJtYsM4F0yEajr1
-         kIf02fqQWCIw/mSYcZ/gD5T1co52itHOvggmebUHpJdkcVHNWGoGf8C7Gm1sVKTSs03r
-         F/NMxN1vZD0E/xqrJGjalUjzGdiPzbOxzit9HiKUuv9KjGWZWu5kDwyw0aQqQr2Yvg5g
-         o3oKTy/UJkq1FV1yl+9G4zzwD/G/oFH0pO/76kS5fssXJSmNOV5XxHV1iZjCkl4OPsi1
-         5udRnEOj7Yzw05CyodT87exMgh7p3THlIWv7Xr7/s6DEMnWGtMHGV8UxJkorL7o8CGJP
-         Eosw==
-X-Forwarded-Encrypted: i=1; AL+hErGDV0DfLX8Bjbto8eBuSKLfg85/DMHHYMP57ekPJMhojq1HJglSoLMg4oD7ADX8KBLcUBeDZzI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFELmwDs07goaBHi7CChD3x+HNWTBYSoDEwOEk6N5XX8BVVYJdW
-	IDMvqpdyzL7kx53kodRwC2/RP47gsWK3uolnkRjMTpYioey/cyeGmMZqSGYv1JRR0cwf
-X-Gm-Gg: AZFdTZfduV7En/iGXCHvtcZ/cPZmn4f8XOqNYC4trlEm+N/qSEf0ZrmYIql/VrTGgaS
-	X+45YaT828qlNi7k/KCG7qtDqtthscCFDxP9Qx53Yi4/rHsAVIcuof3dB4jWMHs09O8A7G4JPMb
-	lypaK5ewst63WnvwDqUiKI/7tlkIAHeNhUa90v0H16K4BtRWuyeuw9/3/ER4F1LGtxoGAuNR4hZ
-	ES9bGp9+eJR72TIr3IfLCA/fbGWgrPJLjUsldDrK4gQ1R80sB2WQPuzHL6nRBw9rNg5t4JbpjBl
-	mtqLVNB3LuYQJCwiiHU5mVjWBIVQhF42OxytpvK41wgG8L0j2xCuiMnkqbVe95VenrlmqWKKtWW
-	Kl4m8oMt9TMFU0CnrNPLeHKpgnS8b3uIU8NmW1GMj2Y7vOFaaWtM6izW74eHB7DjGbdmmCceERQ
-	4HY+dzbLDvG1c4jqFd00UOSbd0dEA4eyeMFK9XcqLQjLpMG0RfXGYHLekrrnjkaZaKja5VA2GgR
-	Qtf8IAloWemklq52B9o2DXap9VF6l8KAeq9WGNp9/Bi9YINxV+jV/GKJQEZUnRmQ4vOBGrEfBCu
-	hA2GXHVpbTg3kzxSmoKHmvAWAIrfibuGW7tWnQ5+hcpWlFDDcsB9usKXEJC8VR1G8AXebHKTBSO
-	OIbnRlpLrb6QUKbbWJHIMBTXGXGYaa7Q=
-X-Received: by 2002:a17:902:e74d:b0:2f5:a1a0:2b42 with SMTP id d9443c01a7336-2f76588b4a2mr106504795ad.11.1798308652441;
-        Sat, 26 Dec 2026 10:10:52 -0800 (PST)
-Received: from [127.0.0.1] (ec2-44-249-160-205.us-west-2.compute.amazonaws.com. [44.249.160.205])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7457db1b6sm121701815ad.74.2026.12.26.10.10.52
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 10:10:52 -0800 (PST)
-From: Ibrahim Zein <zeroxjacks@gmail.com>
-To: gregkh@linuxfoundation.org
-Cc: linux-usb@vger.kernel.org, stable@vger.kernel.org
-Subject: [PATCH v9 3/4] usb: gadget: f_printer: clear the receive request that unbind frees
-Date: Sat, 26 Dec 2026 20:10:50 +0200
-Message-ID: <1798308650.2084-3@gmail.com>
-In-Reply-To: <1798308650.3353-0-cover@gmail.com>
-References: <1798308650.3353-0-cover@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 4E7B61F000DA;
+	Sat, 26 Dec 2026 18:10:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798308654;
+	bh=jATq3ADdrqb0dGHSr3MrAv+/b+NGMF5c/SEjGrd/+W0=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=gdRlbXw1Hn1Z4ihFjgU/nn8oMmxhpKaZeem8FdRpx9iDcSIliBvvOjG3jTxEboNSs
+	 HEUIDav3FkLNQLKCxvRz3mfrXsozdYmXm2TV2XmmpVaCvmrWXzExmtgdVDxM6A1PeC
+	 FxkNWkWKbIDh9hjb2A0N2lczTSFnUTVbyZImP8iViA1TlosR/miq9dwYwYqkS8Cl2x
+	 wB/bD7o82TiN95K8Q/tc+j3r8Px+bJxTtd7FS3e6XKVddYLWSqcz6FHrg6rmdPArZH
+	 JuwGtdiuSOv4+PwJ1FYDvUY0DwZ1Erm9oXPHHoZIZUOHOEYWHCazyU0qYhNaxLahIH
+	 X8kBxUOQGsXGA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D161057D9F;
+	Sat, 26 Dec 2026 18:10:53 +0000 (UTC)
+From: Bin Kong via B4 Relay <devnull+0x200kb.gmail.com@kernel.org>
+Date: Sun, 27 Dec 2026 02:10:51 +0800
+Subject: [PATCH] drm/msm: Reset per-ring cur_ctx_seqno on msm_gpu_hw_init()
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -97,100 +82,89 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261227-lumia-10-msm-gpu-ctx-seqno-v1-1-660c6d08d9be@gmail.com>
+X-B4-Tracking: v=1; b=H4sIACoDMGsC/yXMwQqDMAwA0F+RnA20ESbsV8YOtUaNrNU1VgTx3
+ 9dtx3d5JygnYYV7dULiXVSWWGDrCvzk4sgofTGQoZslavGVgzi0BoMGHNeMfjtQ+R0XbNrBeNu
+ Q6x1DCdbEgxy//PH8W3M3s9++I1zXB00RGyt+AAAA
+X-Change-ID: 20261227-lumia-10-msm-gpu-ctx-seqno-37f0c132adae
+To: Dmitry Baryshkov <lumag@kernel.org>, Simona Vetter <simona@ffwll.ch>, 
+ David Airlie <airlied@gmail.com>, Rob Clark <robin.clark@oss.qualcomm.com>
+Cc: dri-devel@lists.freedesktop.org, Konrad Dybcio <konradybcio@kernel.org>, 
+ Marijn Suijten <marijn.suijten@somainline.org>, Sean Paul <sean@poorly.run>, 
+ linux-arm-msm@vger.kernel.org, Jessica Zhang <jesszhan0024@gmail.com>, 
+ Abhinav Kumar <abhinav.kumar@linux.dev>, linux-kernel@vger.kernel.org, 
+ Akhil P Oommen <akhilpo@oss.qualcomm.com>, freedreno@lists.freedesktop.org, 
+ stable@vger.kernel.org, Bin Kong <0x200kb@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798308652; l=1986;
+ i=0x200kb@gmail.com; s=lumia-b4; h=from:subject:message-id;
+ bh=MATWRX5fON4mbcN2TEr2d5knATh2g5aNIh+BSJXvZMI=;
+ b=DitOwps+DteidGzaiHAvUqWiQ+0vBzcKbVsJdPTOyU5iLxthExnIoXWprOYG7OlAvsTJaEeFP
+ qtoSglIZ8W/DndRJ56XkmpCWLxuy7xqEvJvoTTOH+NGICZ9ojQzMW9K
+X-Developer-Key: i=0x200kb@gmail.com; a=ed25519;
+ pk=JxrXstI7t0Ch0PtgQy9T7B6frkqCxfLPD8H4RK9kxxU=
+X-Endpoint-Received: by B4 Relay for 0x200kb@gmail.com/lumia-b4 with
+ auth_id=1779
+X-Original-From: Bin Kong <0x200kb@gmail.com>
+Reply-To: 0x200kb@gmail.com
+Content-Transfer-Encoding: 7bit
 
-printer_func_unbind() frees dev->current_rx_req but leaves the pointer,
-dev->current_rx_bytes and dev->current_rx_buf in the printer_dev, and
-configfs keeps that structure across an unbind for the next bind.  A
-read that stops with data left in the buffer, on a short copy or at the
-end of the loop, leaves all three set, so the first read after a rebind
-takes the freed request and the stale count, finds data that no longer
-exists, and copies to userspace from the freed buffer before adding the
-freed request to rx_reqs.
+From: Bin Kong <0x200kb@gmail.com>
 
-Clear all three where the request is freed, under dev->lock as
-printer_read() reads them.
+a2xx, a3xx, a4xx, and a5xx submit paths skip
+MSM_SUBMIT_CMD_CTX_RESTORE_BUF when ring->cur_ctx_seqno matches
+submit->queue->ctx->seqno. While a6xx_gpu resets
+gpu->rb[i]->cur_ctx_seqno = 0 inside its hw_init(), a2xx through a5xx
+do not. After runtime suspend/resume or GPU recovery triggers
+msm_gpu_hw_init(), hardware state is reset, yet the first submit from
+the previously active context skips its context restore buffer.
 
-The three fields and the free that does not clear them came in with the
-driver itself, and moved into this file unchanged when the function was
-factored out.
+Reset cur_ctx_seqno to 0 for all rings in msm_gpu_hw_init() once
+gpu->funcs->hw_init() succeeds so every Adreno generation restores
+context state on the next submit.
 
-Fixes: 25a010c8c1a5 ("USB: add Printer Gadget Driver")
+Tested on Nokia Lumia 1020 (MSM8960v3 / Adreno 225) with runtime
+autosuspend enabled.
+
+Fixes: 1d054c9b8457 ("drm/msm: Drop priv->lastctx")
+Fixes: 3241504ea261 ("drm/msm/a6xx: Track current_ctx_seqno per ring")
 Cc: stable@vger.kernel.org
-Signed-off-by: Ibrahim Zein <zeroxjacks@gmail.com>
+Signed-off-by: Bin Kong <0x200kb@gmail.com>
 ---
- drivers/usb/gadget/function/f_printer.c | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+Base: linux-next (next-20261221)
 
-Note for review: the receive side is where the use-after-free is shown.
-With usblp on the host side and the gadget bound, a priming O_NONBLOCK
-read on /dev/g_printer0 returns -EAGAIN, which is needed because
-setup_rx_reqs() only runs from printer_read() and printer_poll(); the
-host then writes 256 bytes, and the gadget reads 64 of them, which leaves
-current_rx_req set with data still pending.  Unbinding the UDC frees that
-request in printer_func_unbind().  Rebinding and reading again, on the
-same kernel without the series, gives a KASAN slab-use-after-free in
-_copy_to_user() from printer_read+0x387, with the object allocated by
-printer_req_alloc() from printer_func_bind() and freed by kfree() from
-printer_func_unbind().  With the series the same sequence is clean, with
-no KASAN, no BUG and no WARNING, and the read after the rebind returns
--EAGAIN.
+Tool disclosure: an AI coding assistant assisted with auditing
+MSM_SUBMIT_CMD_CTX_RESTORE_BUF skipping across runtime suspend/resume
+on Adreno 225 and drafting this patch; verified on real MSM8960 /
+Adreno 225 hardware (Nokia Lumia 1020 RM-875) running Linux 6.12 and
+rebased onto linux-next (next-20261221).
+---
+ drivers/gpu/drm/msm/msm_gpu.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-That run had all four patches applied, not this one on its own, because
-this patch depends on the unbind rewrite in patch 1.  It is the only patch
-that touches current_rx_req, current_rx_bytes and current_rx_buf, so the
-result is attributable to it, but the run does not isolate it.
-
-diff --git a/drivers/usb/gadget/function/f_printer.c b/drivers/usb/gadget/function/f_printer.c
-index e80f6cf..d7059ef 100644
---- a/drivers/usb/gadget/function/f_printer.c
-+++ b/drivers/usb/gadget/function/f_printer.c
-@@ -1566,7 +1566,7 @@ static void printer_func_unbind(struct usb_configuration *c,
- 		struct usb_function *f)
- {
- 	struct printer_dev	*dev;
--	struct usb_request	*req, *next;
-+	struct usb_request	*cur, *req, *next;
- 	unsigned long		flags;
- 	LIST_HEAD(tx_reqs);
- 	LIST_HEAD(rx_reqs);
-@@ -1615,6 +1615,10 @@ static void printer_func_unbind(struct usb_configuration *c,
- 	list_splice_init(&dev->tx_reqs, &tx_reqs);
- 	list_splice_init(&dev->rx_reqs, &rx_reqs);
- 	list_splice_init(&dev->rx_buffers, &rx_reqs);
-+	cur = dev->current_rx_req;
-+	dev->current_rx_req = NULL;
-+	dev->current_rx_bytes = 0;
-+	dev->current_rx_buf = NULL;
- 	spin_unlock_irqrestore(&dev->lock, flags);
- 
- 	list_for_each_entry_safe(req, next, &tx_reqs, list) {
-@@ -1622,8 +1626,8 @@ static void printer_func_unbind(struct usb_configuration *c,
- 		printer_req_free(dev->in_ep, req);
+diff --git a/drivers/gpu/drm/msm/msm_gpu.c b/drivers/gpu/drm/msm/msm_gpu.c
+index 1fa22d3d1..7a0690201 100644
+--- a/drivers/gpu/drm/msm/msm_gpu.c
++++ b/drivers/gpu/drm/msm/msm_gpu.c
+@@ -169,6 +169,10 @@ int msm_gpu_hw_init(struct msm_gpu *gpu)
+ 	disable_irq(gpu->irq);
+ 	ret = gpu->funcs->hw_init(gpu);
+ 	if (!ret) {
++		int i;
++
++		for (i = 0; i < gpu->nr_rings; i++)
++			gpu->rb[i]->cur_ctx_seqno = 0;
+ 		msm_perfcntr_resume(gpu);
+ 		gpu->needs_hw_init = false;
  	}
- 
--	if (dev->current_rx_req != NULL)
--		printer_req_free(dev->out_ep, dev->current_rx_req);
-+	if (cur)
-+		printer_req_free(dev->out_ep, cur);
- 
- 	list_for_each_entry_safe(req, next, &rx_reqs, list) {
- 		list_del(&req->list);
 
-Runtime, the v7 run and the v9 repeat.  Base usb-next 190437dbf86e, x86_64,
-gcc 11.4.0, defconfig plus USB_GADGET, USB_CONFIGFS, USB_F_PRINTER,
-USB_CONFIGFS_F_PRINTER, USB_DUMMY_HCD, KASAN, SMP, USERFAULTFD, SLUB_DEBUG,
-MAGIC_SYSRQ and DETECT_HUNG_TASK, with CONFIG_DEBUG_INFO_NONE and
-CONFIG_KASAN_OUTLINE so that the image links on the build host; the kernel is
-not built with DWARF, so a report from it is symbolised from kallsyms.  Guest
-under QEMU, dummy_hcd with a configfs gadget and usblp bound to the host side.
+---
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+change-id: 20261227-lumia-10-msm-gpu-ctx-seqno-37f0c132adae
 
-The run quoted above was made on the v7 text.  The receive-side sequence was
-repeated on the v9 text: copy stalled with the request held, interface taken
-down by the unbind during the copy, reader returned -ENODEV, unbind completed
-in 227 ms, three rebind cycles completed, no KASAN, no BUG, no WARNING.  That
-is the sequence in which this patch's stale current_rx_req would be taken by
-the first read after the rebind; the run does not show the use-after-free
-itself, because the fix is in place, and the receive-side sequence was not
-run on the base.
+Best regards,
+--  
+Bin Kong <0x200kb@gmail.com>
+
+
