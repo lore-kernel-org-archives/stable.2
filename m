@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798308438;
-	b=UYw+X2sWxd+0gEFX4gpbAtsV1BKnUPcXygVcjlaohAXLyQ0QWkd0JrmIWRZjIh3byD1+
-	 vlVTeeOaU5mkE4IOyt34t6H8PElEFTbSEQ4afsoZH/tVlXEiJgK4RPBhSk+ZjidsnA6hN
-	 LALPGf9cgAMzI6d//8Ik4niRJ4OczOD0Az7eKWrWstPxaEdd5f07r/uKLFCH07A0dD2Ko
-	 TOeqaO07DPRl0RPMxl8GRPz743YVIvWnS4kk3AlD+0OHRq+YCZTmGeMI1qqx+O/ws61/L
-	 GMdSUc8gd0XRtnprvFqYV/WOf0ypMdhp0/H7LpHzRMvaN2oxmfQ32NHSj8sPaHsrR3Q==
+	b=BrcU9wFhcXnGyZ0f3Bq3Ry0n/uHHVKDoj9AytXRyXG8YQ8IWn+rfCk2JcV5DoNaFrnup
+	 TZkj70RA9Enm0mBPbNbUVQgF+rjr0edanI4eH6h3LbMTRVpAjMfjdKvExCTiHl9rSfl/e
+	 6wMfzaJW5A7uChOK6N/Wq+5wBKC2SA0/q2X2O2/SGT2uaAkUVk/FVYpccWzPmV5ZTXpQj
+	 AbRraCZWtjtGmef6MTHrqh0dMmSHG1qcg3drmxXZEH1/vRHWyKF7yp3x8+CebBb/GPTl2
+	 BBvVjUGhFio3XGovAjOEK7kFWNf3W7RDJj9KKJKN9pYD4b8A0wi3i7DcWXq3Y6X4bgg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798308438;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=m7APX3XKp/mH0uLnwtBdNsmrTAFrcNqW1CnE3JFnzHA=;
-	b=l1ydNPZr9uKU3ITfAjEJcIsZWebBpXVr36oP157M9QjF1ZzyrM0k5prCSEhhGmt27MxT
-	 ZEDSIPMwcs17UBtGVPFW2XFa2B2grj+MGaNYvi/HWHrBQyiQD7zYPjAIp4i5Q6oe8Mkwj
-	 TYnKyApCwZFktX64D7eZHYJlnsDWFY3Rz6SWxK8Br8V59hXiT3PVfFctH5Nr/Gf8sSmD9
-	 dcTMbpe+ufHUoLEUajD8585CEJN0xNIux5T0O+gNQcln0XadFiOAHXz4lEgpESy4fDTf+
-	 9VaU3afQ5U2VfKY5t2qy68RLQRR8yAYrCpx6iWm/cu5dpPAt4c2EvUCrkXalRghT+xw==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=p32nx9fJ1chQm3JcIedqsTk5ARbhJvjA2PIiE0Cf0qM=;
+	b=ilN1NhiuoBz5Y/glTZqd42YAWDtcMl1HyemAYVkBTBDkSS7xU5GvcmA2mrcrU1wf5CZ1
+	 ny1IPWsm7FRpIXi6Mwd6trenflapJCLTwXEA0davHZEPjz5ldLlA5VHVRN/GAFa690KkW
+	 jFFs7meGgkvq+T6HBDRpzbV2VYbnv8GcuAextsFHdobutN0qX4LetH3aJjX5ZzZVExAoZ
+	 K7+SOCbVTx3cy1V+Aw4S3b+SFQWPQD9CnzZuJzfTbah3ewGY+aBifrhNV8oaJrIG+mi0k
+	 kDWBY8tSuFAKggoOh3pbjEKaoWyybwXUY5K92hrC4Vc4OB1FkgoexdjhTWAdC/dGXYg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="iU0KNN/Q";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JmHUZlfa;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59625606A31F;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A89F6606A32A;
 	Sat, 26 Dec 2026 18:07:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iU0KNN/Q
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JmHUZlfa
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798308438;
-	b=d9JbDw1f45jOkB7Qr9pgXLGMjwt605T0vvJjCAFxf+LmjOTVBpRoIXrHb2BpSmw7t594
-	 /znPB20MujbNyQaKScMsAbtbsJqIeFsNwBqfVBm6Z2DAgd1+xMtP5hsRB/jTCQR8UfJQV
-	 cOuQDV+OISa9g1T3rQZ9y+0Gb9YZuEdDjvSdIqLQp8Pgj1CTJk3IrfezUyMMs3aBZrGrq
-	 zeqG1EbsFLRxXumENWLYeROQDIYkiF1klOM65rTHvV+mQOTDskXKxU1Ox0OA0Vo+a2uRb
-	 7ZirAMkaUCmTg/X6NJvIxJVAtbZr+RatiTjDuSMUh+Eccs+evHNitxBjabOQGkVgCXw==
+	b=fKrxQxuWa3HSmg1fWlJa/DXGO3ydjKHE2BFePRzYuMbZIT+dr14SYJeSBIeEWOhS11v/
+	 MDth53NzJiKf55/Uzg66oWJ3ux9dlOreICWf1PHg5kHdOp2jU1pZt9CG1k28wugnnKKsq
+	 PY6OzRuTrWrbih/oBYsBF1p9S1kO6C9+oOmuUr3JUuzGliyRX7o28lqn4ADRmJjUcc6wl
+	 GZzaRF6FBNpn9tt6SWjxXhPPhUZJtVgVPJe4t9kXAdkdIEBye75M2CkgiYZClEHmUeGVQ
+	 T2q3Ze/XoHT5iVfzqMQ+hBqZszaF0S4cW+spq2p6ekrf7KdOXLL+qOxc4hD0wXACrzg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798308438;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=m7APX3XKp/mH0uLnwtBdNsmrTAFrcNqW1CnE3JFnzHA=;
-	b=cQgSm3dbNvTFPsALDWUVmAqOMy9Dpx4u45mzSOtmkfBft4dIj0qHUAi86lYWII51vdF/
-	 Tf6otnD5VNovJgAY0GlZ6FN87xnmDehoUta7d7OiRFlIJVKaepWFjcuYqLz1jplBnkGBs
-	 M0relfE01pAzhbx37Ajv+ffQLfF666moMbNlssDT9dpywnUBmCb1J6SAvT66NXTCNAoFW
-	 Te7SRuwV2lO4qB8yvBT83TgAG60cONK6zUMetDDBPsL7XQnkGh3RPJ+dnQgLG8tfPwZlU
-	 7MUfdKwTOvEYQlog8y8udjPbeXI2FfAIPIqdNXrIZPUMLe74ZbA7lvYfuurbLW2b+RQ==
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=p32nx9fJ1chQm3JcIedqsTk5ARbhJvjA2PIiE0Cf0qM=;
+	b=ghW5TurSVXZ+NcOuqcZB+5okb0nobOVA+StUw0NzvLFayzha5JvvD2XxXCuocCZHwFT9
+	 MkotNl5WsB9R5QCp46VojQ1NVTK5zHDVLEw/eX8KGUMZGQQFnD2YcizycFBfR9KBmOt0K
+	 GLQHVrtqjGLeza9+3Nxh16HGIhU0bwE5EnSpBeMb7YwnWbnD7WIA9EMvuB878W2VStnDO
+	 xTvVeA/XvABOuDGhULkCFpb4Ce59fGNj2zvAlTiDE7n41bFTEenzurkvVmlbEgi1JkwSQ
+	 cp8ervqckm1CDJ7Qzglw23gNJejpChQbss8jc5hzwjdt7DQ5sKrR1IEQkZKG+msOUAw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 77BD01F000DA;
+	by smtp.kernel.org (Postfix) with ESMTPS id E88311F000D9;
 	Sat, 26 Dec 2026 18:07:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798308437;
-	bh=m7APX3XKp/mH0uLnwtBdNsmrTAFrcNqW1CnE3JFnzHA=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=iU0KNN/QXZEIqk+2BHlgAFf1/IqYyLTzC9fWIW103/ENZcue/TynI7WY5pC84PtOQ
-	 bT9RW08Z0GwwB592WPb8VKdmgy46+GxuupxvvE8bz/cZgvdmwX/9iPraklgnodE2ze
-	 iB4xJyVGr+W9t9btonuFDsPqVzJywAoc19Crd1NoTywAgLtQ2ktOSoTNDvK2hF1o32
-	 LOGQs+4wgjy5HBVx1haJu516gTZ9n2LJkpgshcRfJMUGWplq7mONMLwoQnptn+UX7E
-	 F7vpbBJtiNjqHLQ61fImouCCBdZaQxNZMjUVojbLPP9WIzjcvuc9wFk1Sii/sOE0K9
-	 eJnDCN0E/wNHQ==
+	s=k20260515; t=1798308438;
+	bh=p32nx9fJ1chQm3JcIedqsTk5ARbhJvjA2PIiE0Cf0qM=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=JmHUZlfa/rT7VTEfYT1+kHflI7DKDf2faG7wpoTLb+x1biDJ89X21r3cHk/ESfc5Z
+	 XyQsaaZOW2VwK/sZtRlSh9fxlPKfNT4Ij7//j2FgPXN+OD4qwXDyG9u3eO/AI8Gz1L
+	 W/84GVQuBaVcaes7RWmhHt7BpPS/YZxVy4LARsFHYSxDuJAxxhspToTLLY8mI+w2mY
+	 EigQuEnwIxR4spAHTtGGX3BiN7bXYVmjyHzFowhAxpyuLIVv7eR/Uj9jVjjRyVU9Fe
+	 rfD8Mh3wS2bwg8ryVIWippZJ/cWii4AjUbDJkdCnoyu9wFlKSsO88BbRJQSVNDl5+Z
+	 /u5QR7JR0iqdg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E963757DAC;
-	Sat, 26 Dec 2026 18:07:16 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 759BE57DC8;
+	Sat, 26 Dec 2026 18:07:17 +0000 (UTC)
 From: Bin Kong via B4 Relay <devnull+0x200kb.gmail.com@kernel.org>
-Subject: [PATCH 0/2] soc: qcom: spm: Fix regulator init divide-by-zero and
- v1.1 voltage error handling
-Date: Sun, 27 Dec 2026 02:07:08 +0800
-Message-Id: <20261227-lumia-07-qcom-spm-fixes-v1-0-1c5895d62f9c@gmail.com>
+Date: Sun, 27 Dec 2026 02:07:10 +0800
+Subject: [PATCH 2/2] soc: qcom: spm: Mask STS1 VLVL and propagate v1.1
+ voltage errors
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -85,57 +84,135 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAEwCMGsC/yXMQQqDMBCF4avIrDsQRzHgVcSFjWM7pVGbMUUQ7
- 27U5cfjfxsoB2GFOtsg8F9UpjEhf2Tg3t34YpQ+GchQlRNZ/EYvHRqLPzd51NnjICsrFiUVlXG
- WuCRI9Rz4GlLctLc1Pj/slvMO9v0AQPme23sAAAA=
-X-Change-ID: 20261227-lumia-07-qcom-spm-fixes-342360c72e42
+Message-Id: <20261227-lumia-07-qcom-spm-fixes-v1-2-1c5895d62f9c@gmail.com>
+References: <20261227-lumia-07-qcom-spm-fixes-v1-0-1c5895d62f9c@gmail.com>
+In-Reply-To: <20261227-lumia-07-qcom-spm-fixes-v1-0-1c5895d62f9c@gmail.com>
 To: Bjorn Andersson <andersson@kernel.org>, 
  Konrad Dybcio <konradybcio@kernel.org>
 Cc: linux-arm-msm@vger.kernel.org, Abel Vesa <abelvesa@kernel.org>, 
  linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
  Bin Kong <0x200kb@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798308433; l=1195;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798308433; l=3787;
  i=0x200kb@gmail.com; s=lumia-b4; h=from:subject:message-id;
- bh=Rf53szHxDMy6e1VpWBqphsbLpquoBWmWJjXpU0KLwf4=;
- b=ff61EK4+SHAY7H+Vq/OR4RxIDHs7KE6gVo6YKZ6IXIINZ1qvhSqKiLQt+NE4efcdrt+uFGnOc
- 9rii7PSs1jAApqqQAZ+mJnDQZ/S5Z8roqMj7LxCnp3gSLjL5E5PhCp0
+ bh=BuumA6wvsdKOUB89DD/YS5izj1G/wr77s39m3uKkKRw=;
+ b=5m0rxrpxJEa/PR/jD20tlwzkOnEUBZQpivxn4v13T8/O4tVA8BzDtzLf8KM/N17fpbpo3e0J1
+ lwhUJquxddiA+Yxlhcr5sFjlqPwM5PcCnGMrqYEQT9K6unXLvG/TKUT
 X-Developer-Key: i=0x200kb@gmail.com; a=ed25519;
  pk=JxrXstI7t0Ch0PtgQy9T7B6frkqCxfLPD8H4RK9kxxU=
 X-Endpoint-Received: by B4 Relay for 0x200kb@gmail.com/lumia-b4 with
  auth_id=1779
 X-Original-From: Bin Kong <0x200kb@gmail.com>
 Reply-To: 0x200kb@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Base: linux-next (next-20261221)
+From: Bin Kong <0x200kb@gmail.com>
 
-Two bug fixes for the SAW2 v1.1 voltage regulator path in drivers/soc/qcom/spm.c:
-1. Remove a bogus DIV_ROUND_UP() with rdesc->uV_step == 0 in
-   spm_register_regulator() that divides by zero before
-   linear_range_get_selector_high() initializes drv->volt_sel.
-2. Mask SPM_REG_STS1 with SPM_VCTL_VLVL in smp_set_vdd_v1_1() and
-   propagate -ETIMEDOUT errors back to spm_set_voltage_sel() and
-   spm_register_regulator().
+smp_set_vdd_v1_1() compares the entire SPM_REG_STS1 register against
+vlevel instead of masking the SPM_VCTL_VLVL field (bits 7:0), which
+causes false timeouts if any upper status bits are set. When a timeout
+occurs, smp_set_vdd_v1_1() only logs a message and never reports the
+error back to spm_set_voltage_sel() or spm_register_regulator(), leaving
+drv->volt_sel updated to the failed selector.
 
-Tool disclosure: an AI coding assistant assisted with investigating
-MSM8960 SAW2 v1.1 regulator failures and drafting these patches; both
-fixes were verified on real MSM8960 hardware (Nokia Lumia 1020 RM-875)
-running Linux 6.12 and rebased onto linux-next (next-20261221).
+Mask STS1 with SPM_VCTL_VLVL, record -ETIMEDOUT in drv->voltage_error,
+introduce a shared spm_set_voltage() helper that rolls back drv->volt_sel
+on failure, and check its return value during regulator registration.
 
+Tested on Nokia Lumia 1020 (MSM8960 SAW2 v1.1 Krait CPUFreq).
+
+Fixes: 6496dba142f4 ("soc: qcom: spm: add support for voltage regulator")
+Cc: stable@vger.kernel.org
+Signed-off-by: Bin Kong <0x200kb@gmail.com>
 ---
-Bin Kong (2):
-      soc: qcom: spm: Remove bogus DIV_ROUND_UP() with zero uV_step
-      soc: qcom: spm: Mask STS1 VLVL and propagate v1.1 voltage errors
+ drivers/soc/qcom/spm.c | 31 ++++++++++++++++++++++++-------
+ 1 file changed, 24 insertions(+), 7 deletions(-)
 
- drivers/soc/qcom/spm.c | 33 ++++++++++++++++++++++++---------
- 1 file changed, 24 insertions(+), 9 deletions(-)
----
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-change-id: 20261227-lumia-07-qcom-spm-fixes-342360c72e42
+diff --git a/drivers/soc/qcom/spm.c b/drivers/soc/qcom/spm.c
+index 8247ccc33..77e8158c8 100644
+--- a/drivers/soc/qcom/spm.c
++++ b/drivers/soc/qcom/spm.c
+@@ -84,6 +84,7 @@ struct spm_driver_data {
+ 	const struct spm_reg_data *reg_data;
+ 	struct device *dev;
+ 	unsigned int volt_sel;
++	int voltage_error;
+ 	int reg_cpu;
+ };
+ 
+@@ -302,14 +303,27 @@ void spm_set_low_power_mode(struct spm_driver_data *drv,
+ 	spm_register_write_sync(drv, SPM_REG_SPM_CTL, ctl_val);
+ }
+ 
+-static int spm_set_voltage_sel(struct regulator_dev *rdev, unsigned int selector)
++static int spm_set_voltage(struct spm_driver_data *drv, unsigned int selector)
+ {
+-	struct spm_driver_data *drv = rdev_get_drvdata(rdev);
++	unsigned int previous = drv->volt_sel;
++	int ret;
+ 
+ 	drv->volt_sel = selector;
++	drv->voltage_error = 0;
+ 
+ 	/* Always do the SAW register writes on the corresponding CPU */
+-	return smp_call_function_single(drv->reg_cpu, drv->reg_data->set_vdd, drv, true);
++	ret = smp_call_function_single(drv->reg_cpu, drv->reg_data->set_vdd,
++				       drv, true);
++	ret = ret ?: drv->voltage_error;
++	if (ret)
++		drv->volt_sel = previous;
++
++	return ret;
++}
++
++static int spm_set_voltage_sel(struct regulator_dev *rdev, unsigned int selector)
++{
++	return spm_set_voltage(rdev_get_drvdata(rdev), selector);
+ }
+ 
+ static int spm_get_voltage_sel(struct regulator_dev *rdev)
+@@ -362,9 +376,10 @@ static void smp_set_vdd_v1_1(void *data)
+ 	spm_register_write(drv, SPM_REG_PMIC_DATA_1, data1);
+ 
+ 	if (read_poll_timeout_atomic(spm_register_read,
+-				     sts, sts == vlevel,
++				     sts, (sts & SPM_VCTL_VLVL) == vlevel,
+ 				     1, 200, false,
+ 				     drv, SPM_REG_STS1)) {
++		drv->voltage_error = -ETIMEDOUT;
+ 		dev_err_ratelimited(drv->dev, "timeout setting the voltage (%x %x)!\n", sts, vlevel);
+ 		goto enable_avs;
+ 	}
+@@ -419,6 +434,7 @@ static int spm_register_regulator(struct device *dev, struct spm_driver_data *dr
+ 	};
+ 	struct regulator_desc *rdesc;
+ 	struct regulator_dev *rdev;
++	unsigned int init_sel;
+ 	int ret;
+ 	bool found;
+ 
+@@ -453,15 +469,16 @@ static int spm_register_regulator(struct device *dev, struct spm_driver_data *dr
+ 	 */
+ 	ret = linear_range_get_selector_high(drv->reg_data->range,
+ 					     drv->reg_data->init_uV,
+-					     &drv->volt_sel,
++					     &init_sel,
+ 					     &found);
+ 	if (ret) {
+ 		dev_err(dev, "Initial uV value out of bounds\n");
+ 		return ret;
+ 	}
+ 
+-	/* Always do the SAW register writes on the corresponding CPU */
+-	smp_call_function_single(drv->reg_cpu, drv->reg_data->set_vdd, drv, true);
++	ret = spm_set_voltage(drv, init_sel);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to initialize SAW voltage\n");
+ 
+ 	rdev = devm_regulator_register(dev, rdesc, &config);
+ 	if (IS_ERR(rdev)) {
 
-Best regards,
---  
-Bin Kong <0x200kb@gmail.com>
+-- 
+2.52.1
 
 
