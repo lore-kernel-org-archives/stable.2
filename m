@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798305376;
-	b=mEsbUmXzxlzgRTUv39tiBAdXDTlNuiPRiDaUtn88cHqNE30vmZNNWRhsh0EnnobJKDMr
-	 O1FfymVGnaZEJrCYZN+6NpRhZpNwSoqoOsOjP9rp0sK2SXLpVOWRvewy2cdhm0sc91RGh
-	 EQOS8Sck54fiBMspCjfifBbaYKQ2ftywWcq0qJs/jl7e2KUnRPiyyxOGoJlbFA3msUBYL
-	 zzZOlaHFZ/HF6Ag1KKvVuLhTfZLgTzHDbJvoabTBggR+G2D70vxYP5kYe71A6/+cP+S+r
-	 6Axh1NGWzQKoOxx0Oy1o9WSMSTt+CWyS7pEfcaW6na3AyNbD2A5/XBg03Uc5x2E1pww==
+	t=1798305402;
+	b=PrSuBfq/SLIa84WnHVCEaZwtK0PwZSMCYPyCDna/NJTY/abulpjLrNTjI7fZ1tw1u0p6
+	 /ix7AV8cQ6dvO51KLv/ZKs+WSiefjpmW5ANqs2FNJsrrHq/yKoGbUBaEBXAV1tEqQ8HMR
+	 mS7PQx2tDX5gcBn9vPReW4HbjSTfQQTX8yHj6/mqPa+64PSag+KvE/HYYYuT3adoQemOY
+	 HXsSudh3h09M7pv8JpFdv8cZqtLT2lyvi16kMIy3MCpqhmUX6jj3ZUqoRg+MS+g/ir8KE
+	 0ag3M+98xwpVPR/jRToResxyY0+OHE2fnFGIWpi79LFNu8N5fX8mChqo3hCGQaHjH4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798305376;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798305402;
 	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=b96b9ZJW+NjuUfVr+ZkfeYCwkjbmu5G+ZHhzEEEr940=;
-	b=4Vv/N+0wbmMvgWzjYLruOwrmGkSx0g2NzMEWe5n1ta/2RmcrHRBbJL/oV5fLaZ/qEgrO
-	 10hhpfaOtG3399yUiCUOw6lNlq4LZUQ9nQ74s1G34QYZbP1LRnwoL/GCZJz5VEg3YeJGN
-	 Tjk7ZJX6yN3flwRGgmUFCSKIk92j5CfZu4BMyPqs3x5Y2E0CFvxxKQyCPgNDa5BTe8cf7
-	 +GSjlLp9QEdjXydIpZYCPLI2+8+u3YPPUZOu8zfRB+WuCy2uzXb6nEsODYzWNXiDb65su
-	 pqAIlOEBLh0l7S8uuXuAlAOSvOijez1ce3YxN8JXi2J/2pHniNUZb15mHP4btFWFhhw==
+	bh=cftCXp/+Ob3fnAxm3MOuF4/iM3yBXqdTdqbbklTpqKM=;
+	b=4RbamAT5qblcfkafW2QwLPJ8fmgoHIDcasunDwaTvDUHE0mCeJleVfch86d2me8YexBj
+	 IIhl6pq/rDi1alvGIyFTqy/MB0QmbkKanje/Zsk5Sdzj3+6vpDYSkZ2AyDT2KR1WUVMBD
+	 fevtNhxeDL8JzccU7STcd3Pvo4AiqcdhooInO7m11eCA5ksuoJ1vs1qkDHVoeHQhtisRe
+	 i3lvcmIsJy0EP+5QklexEHa7mXnFoVMUWyDbWKnO0QmhqKNkTcM134VyTuyVIGfCg8U4e
+	 YPmwOfv/3f3diYp/9Ata9T/xiNuUJKkybiaWzrHTDE7v8QCQ9BuDaN6fQ5lBa9LIufQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ixit.cz;
 	spf=pass smtp.mailfrom=ixit.cz;
-	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=QPkv2uBK;
+	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=fCv0+AFh;
 	arc=none smtp.remote-ip=84.42.129.46
 Received: from ixit.cz (ixit.cz [84.42.129.46])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 581CF606A31A;
-	Sat, 26 Dec 2026 17:16:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 581CF606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCBD0606A321;
+	Sat, 26 Dec 2026 17:16:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCBD0606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=QPkv2uBK
+	dkim=pass (1024-bit key) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=fCv0+AFh
 Received: from [IPV6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd] (unknown [IPv6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange x25519)
 	(No client certificate requested)
-	by ixit.cz (Postfix) with ESMTPSA id 4D3945340207;
-	Sat, 26 Dec 2026 18:16:02 +0100 (CET)
+	by ixit.cz (Postfix) with ESMTPSA id 25E0E5340207;
+	Sat, 26 Dec 2026 18:16:40 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
-	t=1798305362;
+	t=1798305400;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=b96b9ZJW+NjuUfVr+ZkfeYCwkjbmu5G+ZHhzEEEr940=;
-	b=QPkv2uBKK2qX6vMu1nNHtWVFZ8XZ14X/LkTJR+m9r/ukgy626YTFrxf5lBRt7/i38qJELh
-	CvyeZi0SPTRdPT9TfTxCffwEhczdPOxDD9c3DOD2YMo+R0bJMYch+3p2ujQaL574cHoqdm
-	3Jn1M5kq7IBHtv5OfR9TgwyvS1H89MM=
-Message-ID: <313927a6-0b40-4d36-8a1d-ef8d8c68a378@ixit.cz>
-Date: Sat, 26 Dec 2026 18:16:01 +0100
+	bh=cftCXp/+Ob3fnAxm3MOuF4/iM3yBXqdTdqbbklTpqKM=;
+	b=fCv0+AFhovIA4Ov+Ey+FX7Kpwee+QJaENFgUFq+93fhdnWaxHoPfuS0ZHdEHF3jAt32e76
+	nzzNs4gCuLW4FjVQHH67dBcEM55Y+rYq74bJJxSEw9tfipUOOWII8s1cSTWi3fI0628z0Z
+	+rh9Cn+3aXRaYr8eRANLdk2+MSilgr0=
+Message-ID: <f085f3b2-0e66-49b7-a9af-4bb5b1acced1@ixit.cz>
+Date: Sat, 26 Dec 2026 18:16:39 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,14 +61,14 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] media: i2c: s5kjn1: Fix crop height returned by
+Subject: Re: [PATCH] media: i2c: s5k3m5: Fix crop height returned by
  get_selection
 To: nemu1.2500.o.o@gmail.com,
  Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
  Sakari Ailus <sakari.ailus@linux.intel.com>,
  Mauro Carvalho Chehab <mchehab@kernel.org>
 Cc: linux-media@vger.kernel.org, stable@vger.kernel.org
-References: <20261215-s5kjn1-crop-height-v1-1-74fe4a391b8e@gmail.com>
+References: <20261215-s5k3m5-crop-height-v1-1-14caaeec6914@gmail.com>
 Content-Language: en-US, cs-CZ
 From: David Heidelberg <david@ixit.cz>
 Autocrypt: addr=david@ixit.cz; keydata=
@@ -114,14 +114,14 @@ Autocrypt: addr=david@ixit.cz; keydata=
  zRKcgRumz2Tc1ouHj6qINlzEe3a5ldctIn/dvR1l2Ko7GBTG+VGp9U5NOAEkGpxHG9yg6eeY
  fFYnMme51H/HKiyUlFiE3yd5LSmv8Dhbf+vsI4x6BOOOq4Iyop/Exavj1owGxW0hpdUGcCl1
  ovlwVPO/6l/XLAmSGwdnGqok5eGZQzSst0tj9RC9O0dXO1TZocOsf0tJ8dR2egX4kxM=
-In-Reply-To: <20261215-s5kjn1-crop-height-v1-1-74fe4a391b8e@gmail.com>
+In-Reply-To: <20261215-s5k3m5-crop-height-v1-1-14caaeec6914@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
 On 15/12/2026 13:48, Minase Ray via B4 Relay wrote:
 > From: Minase Ray <nemu1.2500.o.o@gmail.com>
 > 
-> s5kjn1_get_selection() assigns the mode width to the height of the
+> s5k3m5_get_selection() assigns the mode width to the height of the
 > rectangle, so userspace gets a wrong height for both the crop rectangle
 > and the crop bounds.
 > 
@@ -130,7 +130,7 @@ On 15/12/2026 13:48, Minase Ray via B4 Relay wrote:
 > Found by code inspection with the help of Claude Code, which also
 > drafted the fix and this message.
 > 
-> Fixes: e38fd0933c75 ("media: i2c: add Samsung S5KJN1 image sensor device driver")
+> Fixes: 7d402666094c ("media: i2c: Add Samsung S5K3M5 13MP camera sensor driver")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Minase Ray <nemu1.2500.o.o@gmail.com>
 > ---
