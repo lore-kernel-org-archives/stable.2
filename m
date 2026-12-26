@@ -1,88 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798307344;
-	b=YxqGJKPkrQlmo+7rvPB/Bv4hbpKJxtATnIjYrkMH5G3lTn2f8OzJ1Q014dq1A8eO5FKv
-	 GpH7XhPPEtu5trJFWfeIhwPxqOXtvAUwPro8ZxRLevNYqIp4T7KDnHtNzh03KyGXJBPyR
-	 JhFZzQjEb7wsV+ErmVO+1wU+sUurp0VjaBqEJGQfVjfsuKSW6GO76vKJ5fWP0GS77bI47
-	 l4vJI3p0oF0aar52GqXAwDAFkXQUWK6q6YIUUKDKQkcPWywuFc3JNJB8n7clpDshKZ3Mj
-	 jJn+1ciMOTHWIGva0+BvRta/+hGfLpz67zCVIZCZKxcfmmoJlRc9nc1cbo7QzwznaGA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798307344;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=UH77zAiAv0MW3jrpU1DsXtq/fyISi25AtDvqn8aHiMQ=;
-	b=nmlnkapu5A1ZtxYjsT++xSklmVAlpHU73x11fhCMT9vl65NJpM4VfXqi9E/XAkqCCHQy
-	 9rKz5aatxn/EE74hMfhzsjuB11jpHr01mIpy+aFUoPfHe2lzfGqB1wJQ26LyeRGYQT6Gd
-	 dlZUz0WGDjBo3Lv9oCLS6sErSy2valkBl587yW9MwNfzEsPE0HK7Z0tR9apJ0E9nIWBqb
-	 YASOcIPXak4B7n9SZszT8JlsozhtwQnpAUD7wMIReCJ/6i9sBGV01hOkud/xy2j/8RceS
-	 iXDewsHJfkR3sGW6sqV6Vc2eSMNacICxHDhXEWyx8MBUvKvuyNYcm8UYNHboEYMwpEg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Cn4hKYkM;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.59
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798307374;
+	b=Sc+0DsWCtt7t1/tOKmZ6Gm2GcN9NCxCEVJ7064xkeO1FqWW9EIAHa7VFxSypMw7iqquA
+	 6Q6EJyUpsWIY7ITOVY+oRyf5Hk2wwn1sNrj54UtIP0LGcrI8VAZJtJIwqdy0jwHACWp21
+	 D3eccklzCBAnb7o8LI7XF5NsIRXinwUM5lx8R015lDQ0D2gCfy8LG+Xje1W6yu9I926SG
+	 Emv2Rt/AzpNGLVwln17+g8lBYT3qh7c2L/l8QftImDOkjTVZFoUPYoHdXBQ/E0JxgOr98
+	 re3MkwRAoN4VUpLP+kNRmkx3n4rILLfn7XEHzUu81Vd+U+Y9Z1gMUsepd4W5gFZMTyg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798307374;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:
+	 Feedback-ID:X-SES-Outgoing;
+	bh=N6BVm6QdhTMYqjd3cE/FP2VV3dHiTk1XR4qzXef9T3g=;
+	b=cevkKicn7OhHpsX0v/B5eodijTfNjrp4u4rXGCwA/xL/ODZGtj95CXB1uBm7vi1PnvGd
+	 mP2RZtyNOhrO/gYAVaSoUoub8JWM1TMcg6GdOwHBTG/R+Nemous40S2UUUOb8hGVFSWQg
+	 kzxmg4QbyR8NvOV7ZRnaAm0/ny4vPyDYk8Q9ZqovgPg5r+MpPOdb55xZtWa3FxzxCiLti
+	 Gwm+rtrJU1Bu7UqctWZcYCZxaF1wgDaI/cvCu1Ek9uykvBq3XyyySyMYhwuSzNkRtCB04
+	 hMt9oSYbBvOUf48VsnTvXpMls3CohUTBNRPwHvO3SWhW3MqEP4IchMhk0bxTAyyI1mA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=lunation.studio;
+	spf=pass smtp.mailfrom=send.lunation.studio;
+	dkim=pass header.d=lunation.studio header.i=@lunation.studio header.a=rsa-sha256 header.s=resend header.b=WOjOOQEi;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=RjPT6D5J;
+	arc=none smtp.remote-ip=23.251.234.59
+Received: from e234-59.smtp-out.ap-northeast-1.amazonses.com (e234-59.smtp-out.ap-northeast-1.amazonses.com [23.251.234.59])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90D1F606A31A;
-	Sat, 26 Dec 2026 17:49:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90D1F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAAE4606A31A;
+	Sat, 26 Dec 2026 17:49:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAAE4606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=lunation.studio
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=send.lunation.studio
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Cn4hKYkM
-Received: from ptx.office.stw.pengutronix.de (ptx.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::109])
-	(Authenticated sender: relay-from-ptx.office.stw.pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 57418201EB2;
-	Sat, 26 Dec 2026 18:48:54 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1798307334;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=UH77zAiAv0MW3jrpU1DsXtq/fyISi25AtDvqn8aHiMQ=;
-	b=Cn4hKYkMhVT3XM1L9eGRDkhlwDX0bVBTHYtQaujNrWB8OSLxZbpWo1Xewb5/1YnDbJDH2/
-	IDuUNEu9kwdtPY4xiX5PAdAgkux1UC7A6Z0rmyFdD715m1V/BhXG+g/anQA3v2e9JqbU3e
-	yZ5U4bGbH6xgZm6Az+YS9jZEGCcQtLCTJnKVcI1rSRPJhq+f4dK3XdGxWq948fpsTTP9GV
-	2ndY4wyJxHMH1r/u2lziblDWV2xhLbVeT8LtDWtIUzws6RVpqwG3fo5RLhillE2F1Ui6V6
-	GQ4Z8U2IH/czr772+rYghnyeZV5s1cSyVxuR+De6ec+89+HPf35QI/log3fOyQ==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1798307334; a=rsa-sha256;
-	cv=none;
-	b=eXj3PrVgV/tGFD3VHoAMnmL3a0yCg61BL3in0kfKlmBKKqL5D8ehj0ab925XnJnnNQUjUq
-	ZNWDWWpxrJWAefW20WPFMNGvd0xgQr96pbKCIFwjVJrh8dtbV/GewU/RUHRoGDRogSr1bK
-	XZN3GHZpspdYLhQDOx8D75jzIRzQfhSZNYSa7uJgpqAJrHFq01b/onBiN/TRJLn8I+KAv6
-	cMCKYuX4v8+3LOzHjqluIA3EmKjVBTuAUMWZRKPK8BrHTPZBIo3rNi4UZqO+Xx6r1Sgf1W
-	lWC09SswmrtXJ0xDeGH8cH+383uerTebgztHsZiaeqUD2fR2JGsbt4vhMZEO5Q==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=relay-from-ptx.office.stw.pengutronix.de smtp.mailfrom=ore@pengutronix.de
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1798307334;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=UH77zAiAv0MW3jrpU1DsXtq/fyISi25AtDvqn8aHiMQ=;
-	b=GyWQjCLbfasg6hN1zBxzNHldJ3UaVkQN1vPTBrNopuyQEEOL84tFimJRGzmAxRxkieTL2u
-	LBSqdmkPyA21EgTKESosd/hx1b2BHRwmw7iScmTI3BDGCQDkyZIcJyDQdT5/z6itLIXNsZ
-	OYQA+hWCbBHiwzKI+THyTfXs/4BmG4alIr4U+C+DN/zTLMSmsVOs5kZrJBn2fjf+Nzr+zg
-	qzDVJN5s68w6MkRnrviGKPAlIiq8vilVsVhKMr0hR1K6J8Oxin816D6K16NDpbcioCztfl
-	qAsChnWfkBLtKMEO0Czxs+vcbeok2jflRFYRwm07vOW4Pl0Pkrvaii6zG7iGng==
-Received: by ptx.office.stw.pengutronix.de (Postfix, from userid 1058)
-	id 3ED831BF9A4; Sat, 26 Dec 2026 18:48:54 +0100 (CET)
-Date: Sat, 26 Dec 2026 18:48:54 +0100
-From: Oleksij Rempel <o.rempel@pengutronix.de>
-To: Tetsuo Handa <penguin-kernel@i-love.sakura.ne.jp>
-Cc: Tristan Madani <tristmd@gmail.com>, robin@protonic.nl,
-	kernel@pengutronix.de, socketcan@hartkopp.net, mkl@pengutronix.de,
-	Tristan Madani <tristan@talencesecurity.com>,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org,
-	linux-can@vger.kernel.org
-Subject: Re: [PATCH v3] can: j1939: cancel ECU timers in j1939_ecu_unmap_all()
-Message-ID: <ay_-BucE5dIwTkVt@pengutronix.de>
-References: <20261224164315.1910684-1-tristmd@gmail.com>
- <a75c520a-97b0-4bfb-80db-239a50a4cf56@I-love.SAKURA.ne.jp>
+	dkim=pass (1024-bit key) header.d=lunation.studio header.i=@lunation.studio header.a=rsa-sha256 header.s=resend header.b=WOjOOQEi;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=RjPT6D5J
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
+	d=lunation.studio; t=1798307372;
+	h=From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
+	bh=t1p22oJbBAX4Gpft1yRwXiIgo4mftKDTFUzsXGrMNMI=;
+	b=WOjOOQEiZU2l0v0XoztLYEJ6ywdrV404v1bLdDT2hjRjkUfqoEUn//KkUU2wblrF
+	0IkGgNLMim8zSd5pQY8g3jBsub5TiQC+LJA6MgT6YaWMgQKGbtG1NqlCk6qUvAr4G7u
+	t8hsqSt2qRGyGT+zqkNJTkfT0XYF1g66HIf1Oip8=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1798307372;
+	h=From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
+	bh=t1p22oJbBAX4Gpft1yRwXiIgo4mftKDTFUzsXGrMNMI=;
+	b=RjPT6D5JnLheVwlAqiCwYM8WOM5DIj/vddmsBP2zvtIK9SYO2Q7SwzW1/xG6A2I6
+	O0vCyfsAkei/BjOf1pVvunFcfVCScP/iJGPWSh3igN2E12k1mbHilBRjRO0pjif8JDv
+	62I0ZjN8fyziGiN5OwQ/WJeaRycLrG69q37eL9+M=
+From: Hakana Shiomi <hakana@lunation.studio>
+To: stable@vger.kernel.org, gregkh@linuxfoundation.org, sashal@kernel.org
+Cc: tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, 
+	ridong.chen@linux.dev, lulie@linux.alibaba.com, 
+	harshit.m.mogalapalli@oracle.com, cgroups@vger.kernel.org
+Subject: =?UTF-8?Q?Please_apply_94a4acfec146_=28=22cgroup/p?=
+ =?UTF-8?Q?si=3A_Set_of-=3Epriv_to_NULL_upon_file_r?=
+ =?UTF-8?Q?elease=22=29_to_6=2E12=2Ey=2C_6=2E6=2Ey_?=
+ =?UTF-8?Q?and_6=2E1=2Ey?=
+Message-ID: <010601a2b378dc61-abaf0e28-7afc-4f3b-a50b-d006967435f6-000000@ap-northeast-1.amazonses.com>
+Content-Transfer-Encoding: quoted-printable
+Date: Sat, 26 Dec 2026 17:49:32 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -93,24 +71,83 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <a75c520a-97b0-4bfb-80db-239a50a4cf56@I-love.SAKURA.ne.jp>
+Feedback-ID: :1.ap-northeast-1.5s3LUivQcKxw39YuGWUhLwgUYmgp2ZgpsuqlW0EYDcrAa3wJLWvT6iHvgUkgap+x+0eF/sqKYiGHPSbmn0SvSATEUcZKTWHjBWrQehRvrhN1ZG631LF7l1PLGbbgIo9/p7cmZrKFGmyLPXqWhFEH8fgBflTfHjHsGs03dc7+r2tyLbOrqW43u8joCiNMZQIZ:1.ap-northeast-1.DTXDV/V9GPBWozcllKo8innbNB2qs2O/3F8XZSzd9ZM=:AmazonSES
+X-SES-Outgoing: 2026.12.26-23.251.234.59
 
-On Fri, Dec 25, 2026 at 07:50:11AM +0900, Tetsuo Handa wrote:
-> On 2026/12/25 1:43, Tristan Madani wrote:
-> > Fixes: 93a27b5891b8 ("can: j1939: add missing calls in NETDEV_UNREGISTER notification handler")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Tristan Madani <tristan@talencesecurity.com>
->
-> I think the Fixes: should be 9d71dd0c7009 ("can: add support of SAE J1939 protocol")
-> if we want to apply this patch. Actually, I don't think we need to apply this patch,
-> for I am planning to submit a patch that waits for completion of destruction of
-> all struct j1939_* objects before module unload.
+Hi Greg, Sasha,
 
-Tetsuo - agreed.
+Please apply this commit to 6.12.y, 6.6.y and 6.1.y:
 
-Tristan - please wait. We have here queue of patches addressing some of
-this issues.
+  94a4acfec14615e971eb2c9e1fa6c992c85ff6c6
+  cgroup/psi: Set of->priv to =
+NULL upon file release
 
-Best Regards,
-Oleskij
+It has been in mainline since v6.17, so 6.18.y and =
+7.3.y already have
+it.
+
+a5b98009f16d ("sched/psi: fix race between file =
+release and pressure
+write"), the fix for CVE-2026-52991, depends on it. =
+That fix makes
+pressure_write() check of->priv for NULL. Without =
+94a4acfec146,
+cgroup_file_release() frees the context but leaves of->priv =
+pointing at
+it, so the check does not catch a released file and =
+pressure_write()
+uses freed memory. 6.12.114, 6.6.160 and 6.1.191 got =
+a5b98009f16d
+without it.
+
+Harshit Mogalapalli pointed out this dependency =
+in May, and the fix was
+dropped from the older trees [1]. Philo Lu sent =
+both commits as a series
+in July [2]. It looks like only patch 2/2 was =
+picked up later.
+
+I tested unmodified 6.12.123, 6.6.166 and 6.1.196 with =
+KASAN (arm64,
+QEMU). One task opens memory.pressure and writes a trigger =
+while another
+writes 0 and 1 to cgroup.pressure. All three report a =
+use-after-free in
+pressure_write(). From 6.12.123:
+
+  BUG: KASAN: slab-use-after-free in pressure_write+0x1e4/0x2c4
+  Write of size 8
+  [...]
+  Freed by:
+   kfree+0x170/0x348
+   cgroup_file_release+0x100/0x120
+   kernfs_release_file+0x10c/0x248
+   kernfs_drain_open_files+0x214/0x350
+   kernfs_drain+0x2c8/0x420
+   kernfs_show+0x194/0x270
+   cgroup_pressure_write+0x1d0/0x354
+
+With only 94a4acfec146 added, the reports are gone on all three. It
+applies to all three without conflicts.
+
+6.6.y also lacks fadeedd7cfc5 =
+("sched/psi: Create the psimon kthread
+outside of cgroup_mutex"), the =
+follow-up fix for a5b98009f16d that
+6.12.y and 6.1.y have. The 6.1.y =
+backport applies to 6.6.166 without
+conflicts, and the same test passes =
+with both commits.
+
+I used an AI assistant (Claude) to find this, run the =
+tests and draft
+this mail. I have a reproducer and can send it to you =
+privately.
+
+[1] https://lore.kernel.org/stable/8a06c5c3-8f7a-4252-a3b1-0c0d=
+812e2654@oracle.com/
+[2] https://lore.kernel.org/stable/20260715083245.=
+32115-1-lulie@linux.alibaba.com/
+
+Thanks,
+Hakana Shiomi
