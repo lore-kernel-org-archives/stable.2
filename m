@@ -1,80 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798398434;
-	b=P3jMwmrdWaLum4g7BThWmiO5/LkPTgD3RxFtoEAwDwCWuZCR1JkWZqj0Q90nLs7KQeYT
-	 I+OspfQqPWPCAETb/e3sKgWeKI54FPgu884hgpYlJtwT0hKqpS/JNh+FG4t53UGrSwvyg
-	 xHYlc4OiKElvFkpKCbSPGYgL/NULw4MyuKIK5ipJoRHYZsDXXJqJDZ2dIoeb2Qzncic4l
-	 ir8l0Y7BR7rA89x294qvgdQQa2aE2P/XAMYSMTzezKbSDju5zj/yj/cj764mVf3fv4/zO
-	 NObb2iSFSB207GIDkK9sDL0u3jQ3nTrHnESOW6m19H0/cYx6rf9sRgjwG0ZGPDk4Hrg==
+	t=1798398435;
+	b=p8/pVtNI7FZRzCj//eUIspZGTlJSZjUSk7v7HTU7DVgmLWArOTb4WM2w1ZhEEzxPJRfe
+	 MExDmHscMwaz7AFpNz1FLdn/XVTWrl2Qp/ZnCCuX/vpPxT8H7IA0X0wli4NoHUDRNcLgS
+	 8HbzhPnib/gF7/Rjllhxphn9dEEbQYIIwNvjaEmSYwkl4GAQfGCqScVCferZJzkE1Kfta
+	 Qv1z9qYPlCvZP1SRG6r4cGfIpswT8IaqVB0X4lIiBRudYS6ufLMNRG74DSRdpDBT2rUaX
+	 Dm+koi87F/9wVUuzEuMxyP8H31z3HrO9O4uy9tHIbQIg8prR/G8+OUKGvKEkD4dU+xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798398434;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798398435;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=SDmjIn/b9JYK2pjBN6MxkFGZzcinH/KDJmuQcLfByAw=;
-	b=fgPga6bAuQy71+/OO8/N61MI0XXEhjETYNLWZKY3ePKu7S09ocSEDAqewFpCu9i36tFs
-	 AfHDT+J7t4CLwtV0imvhHsfer/7CblEIfwZS6l71GopKJVvBGJn7OAsa2LzLTJNYQXdud
-	 KPIZgp8Rk31zsC8B9mHcPot26mAJdmgCIlFv9C3YTjseBoTPwJZvhR19tFvvs57phtqXW
-	 wSQwBnbeUsXExfiORMkKFjPdK6dlbsB/OzLye68gsPY96YL8RnL6gTiZOwwxfW5dowF6r
-	 h4HqOQodPeoXWgk+fn0aZDoOvYD0nIdw7gcqeMCAYu+DeO1+Ttn+j8tXMQ0jqqE/IBg==
+	bh=LjFNPsgS4YMk8+sZgK2FtV45FDf+Llh4WgFzCpWwYeU=;
+	b=Ky1mHt4Moh9U8qyx3DTNIxiFthQR1iaeOwJVXqkoNjLPUDomHKy7KzxcdnLDq0gfJTOE
+	 SF9VwPGuA6ro65y0zz/8CDf1aeWzWo2yHu5orPLaIN+hERO1cAZwgdUkp141Ak5aT96XS
+	 6QtKSXg73WKWA9q70y7CbZFxwq2upSakflyKCwdbwJC5ob4rve7JhkvsczexLb3all9ww
+	 9Vgxd4B6wQ3UPkZSQNEdGE/8COLinvkwjleuG4Ln1FKVm9fcN9hBhmzwvzou3luNj8GVq
+	 vGzQbNC+IXxjqE8iz39ahqa2GSy1QDY6JCJCgKWtDCpw3xmNjW6v29l+iz9BEzu4mEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wUs2kRUk;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0OjvjV2p;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D2FB606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C140D606A320
 	for <stable@vger.kernel.org>; Sun, 27 Dec 2026 19:07:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D2FB606A31A
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C140D606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wUs2kRUk
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4f15bc78cabso1077466f8f.2
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0OjvjV2p
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4eff4679153so3983417f8f.2
         for <stable@vger.kernel.org>; Sun, 27 Dec 2026 11:07:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798398432; x=1799003232; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798398433; x=1799003233; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=SDmjIn/b9JYK2pjBN6MxkFGZzcinH/KDJmuQcLfByAw=;
-        b=wUs2kRUkk0BVtHA2jRkwRF0AoeGx1AnqCqbKPJ+hmM3SVpArzIDZQQ8nsgr5I9oPbh
-         4eOkk6p7TEQ2WET+v15WUIEVnfw9EtUi4Ru/q1srS7GfZV6k8y2Jp8bxeSU8DawpfF3d
-         1UNxob8gGTulompJxqKHU2JoZRl3YdcgxuIxhJ+mr3bl2S2wRAVYmFkbLYnVxRGJV5TJ
-         ++CsdHwdVQjvrUZ6ZfvovbDDQO/gW+XWExEf8KExhOeyclc+7QArYSFb9yQDaiVavBpK
-         MrZcdhEDX0xo+Y/nty4K3elVGEeEGutHGTWhw5fTEBLnkl+3XaydvEp86Jy5Gz3+/0yI
-         JRXA==
+        bh=LjFNPsgS4YMk8+sZgK2FtV45FDf+Llh4WgFzCpWwYeU=;
+        b=0OjvjV2pT4uZ4uOPnlokgDxN8f8Uk1qLsrG7FvAy1/41CIcx1hMXO8Hdek5UjTLYTW
+         usIaQSZccQB23IPmlHoHn2A7vTX7ddNkfF034jeeK12QT7Zd6iQ7gfFb6gNZTTuLjvGB
+         jkpiZ9/ixkrjwv8pjjdfF+zEwnrHwrdk4g1PFOcGMkoAOL3MmsSggPLuEGiDBTTtWqiv
+         cEKvooxRSsdcohQkaQ8SKa0p8zmz11w3kAFMXHyx13FcWT789Ukio03wq/xCq/p/ZN6N
+         CvYJSWwrHJ/Eb2gqtiBKujAA1l0ex6C57XZIIoDpxCPtJ4/SHhGWLkXq5k4Hnac/F3g2
+         SQnA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798398432; x=1799003232;
+        d=1e100.net; s=20260707; t=1798398433; x=1799003233;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SDmjIn/b9JYK2pjBN6MxkFGZzcinH/KDJmuQcLfByAw=;
-        b=EDxZHHkdfU4rb20KPFvZafMvwmP83Sg6GIhxAofytvP66ZXdgNbgmE+1PRqs3Qd3Iw
-         7ObeGOH0w5b3J+VBXoN4WPksKqMq+1TPQjndjMYARaSw7K3UjT7ZcGBvF0uAr+oYoSx2
-         O4myV4uxROSfhqfdyBFgYHk5NuVZ1RDyM7CiID4FBiIsAoPeFmlkxWwmKncHaOC5Kor4
-         vc/srlWj95pWG++n26NaHmz0RZW/HCcaj3+C9H9yO6EW9tI9VLrodM5steKYMQS7pCCb
-         Zn/Y3iaZZRkaN3UydiiIsU7mKFCogkE+M3Ug5Bh8g3HdLu8HceCw+7XIgAt3VyNA7UgN
-         PNYA==
-X-Forwarded-Encrypted: i=1; AL+hErE9m+9EHzxJnMeWM/k27JVBfISVsJJaXfscx7ROJpJKWbXklCR5Wl6qYIgxHjcjCCTCgbWSb4M=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE2jNKMlWVXTMkg/bpeM8L4s6hw82aBNEu2v986JtuC6BlnQjay
-	OdNgo5NJ4mebot8dGsdPPOPvMIRhuVQOnRNcj0VSsGYuIBtHm4LOIDp8
-X-Gm-Gg: AZFdTZdIaHcfpkU48aBzGgozgqiWHRbKFQu0uUSnOUJIn69TfrU3KVUJ39l2xBBzgz2
-	u+6CB7VBIOZhiza6UoZT1TGQbLTQF7RsCEjQaI+RD8ktwh+97ptcYVmMNBdgssQw+SUwOxuBP1N
-	EUY7tkpcI7Embobj3VeBwXTiR18hSPEBQkPCNZbyHJr28ULCiV8MhmlKU6sm4YPZEvXZr0hBhLv
-	m2SHD88R1Ivr8xzbCmxpbEqsk1nMsrYp4ZgVqND101DI1VFuMOi9vx1WNhkg7k+fswLXUKqJONI
-	urlj4myZEjGY9i2WamskDpIISYuEJY2ApBkmESAyONGpTknYeo1CNg7HRMazzkYN90NUS6skBzH
-	5gwXd0PKvu/zOizvctOr533nAY3wJ7DNxrL6kMGxCxDU4cL29oU0y5o+M9y85dxmy2P5ozZPctL
-	taAxjJXdwE3y9by0P4DVBAiYCtM4Xkqj62NdAWG2ezPSmgDk8rl+9OA9IXnoKzs4qQgHW0UW8YG
-	6tYMLqmH7mQVgVm/Zl5Kf/ij2r73aD3qwlRToKlKFWCQZjCm5tFFSeOMFnDyzSmoKOOKY0xlxZO
-	2n5yYOPXN0+8BxR/hleOlJeZomPlDW4y9VbC7Nxgpbkj9qK3xeyJGuqVP/UZFTV2382RUV4nSPI
-	z8Js9KDquLHN286FqfewCTMQLXX+IBnuRH6Y7dqreF106nmVoU8EOrtQ=
-X-Received: by 2002:a05:6000:41d1:b0:4ef:a931:2d12 with SMTP id ffacd0b85a97d-4f00e1d6b87mr27619323f8f.47.1798398432546;
-        Sun, 27 Dec 2026 11:07:12 -0800 (PST)
+        bh=LjFNPsgS4YMk8+sZgK2FtV45FDf+Llh4WgFzCpWwYeU=;
+        b=OABWQHiAUB3jPcBZ/8ybSSH/6W+y6m0Wd4Y0DzkRwcOr2gPPNrgAM/L+9QSE+dR040
+         OAXv65cf2+m7jkqFoiy6kI4U+EH1nnVFO9zQoWzHdNKipWPnN3720xJhBKPDPMo+HKvV
+         VZbtUW6CBOgCVn3gIg40z8ofImEZsETVGMfA/0iInOOvJhZHQ5aRx+8e6c8YZfK0zLXE
+         P4hWY20XLb5pW+FOg4A+RdC2ectLlaVoNmXPHsLp9mLwfsnT9pP50CIdX/muGy+1qqOk
+         3U1ZiQD9Q7rDWfjEeMftyOi9Vlfrz1hOMPLnuXJo+rOncKXBDmATs4aZltyF9rCeULqb
+         gDdA==
+X-Forwarded-Encrypted: i=1; AL+hErE5PC7wUht6gVkmgth302LF03edMwOh0PSFK756aM9yX32sMNcBPhfYqq8+akDoImNJd9c/L9w=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHA7hNquuojA1Z60IBD+vhxc/Iha5HjiwL8CTnE/2Iio9/ZP0eE
+	XGGXFFZQYzIhIGGx4/jcN7yoY6+aaBMxHL5tqXY+hBU+8D7odivAIYDL
+X-Gm-Gg: AZFdTZdRWajUesLJT7khgm3TLXEXPXFb1rmN6yqgmvetO6Cj0aiflHtaZZkCmMn1+Cm
+	/xsWeukfneAZYi39ymk19SKut3/Jj5tHWxgrovHizYZv82JzmaacKZerqsNC4ltw0XgZhSN2kwV
+	1Kc9/jpJRe/E0aAFpGlinmc3ZXBvttleaUOEsgkdY4TFuRZ5LJuswW7aqsNXTFZlToU6nrJj1gu
+	PA/WeIE5zyAO+O+HD83/iHxxuXCJ+5zIJklF0f3EBkUv8kTqtXpeWyrE6IlcVjgIuJGCLyfOeF2
+	bG2vHS+6e/0RMCAP2OE5XAv1khp5Slbv3bHlGV95YZBZP2iqFfYDe64KSU16ymfvKSz41Nq3ev/
+	ukuyRQ9ZF+6nD0eCNg1xeWgp2/CE4fPlngxkDAMWA52gz7zJY77YJGZiu3ovBlRsq8O9UZtBvmd
+	QARgKuEXnsfQTmGUs5RArXQjwA+kGAxExt1nazLv7BLXZZvWzHrco4H/yDCGcyxrr9GTMI3HGm7
+	NfBTgs5z/ZnfbBG2Swliym5Z10uBG0elCpMDzCdI4h2WIyuluDeOtbejcrKDysjDMw+lAWw1/ZI
+	te/hvsHhtMkaNUC8IU7HQLVaagCxGlznYTJKYX1GvAXValI+Ol4L2UJkGtLWNQ84C8tHL+ccuyO
+	nI+tS5q45LP8P8HE9mQyLbHYKUtWmCASPbg==
+X-Received: by 2002:a05:6000:240f:b0:4f1:5b2b:5a52 with SMTP id ffacd0b85a97d-4f15b2b5ebamr12036055f8f.8.1798398433135;
+        Sun, 27 Dec 2026 11:07:13 -0800 (PST)
 Received: from sebokgyul (20014C4E32CDF6001DBA4CC705D27875.dsl.pool.telekom.hu. [2001:4c4e:32cd:f600:1dba:4cc7:5d2:7875])
         by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef09175d3asm56811080f8f.40.2026.12.27.11.07.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
@@ -88,9 +88,9 @@ Cc: amd-gfx@lists.freedesktop.org,
 	Simona Vetter <simona@ffwll.ch>,
 	Shashank Sharma <shashank.sharma@amd.com>,
 	stable@vger.kernel.org
-Subject: [PATCH 1/2] drm/amdgpu: don't set the valid bit for GDS/GWS/OA PTEs
-Date: Sun, 27 Dec 2026 20:07:09 +0100
-Message-ID: <20261227190710.877490-2-gyula.sbk@gmail.com>
+Subject: [PATCH 2/2] drm/amdgpu: don't set the valid bit for doorbell PTEs
+Date: Sun, 27 Dec 2026 20:07:10 +0100
+Message-ID: <20261227190710.877490-3-gyula.sbk@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261227190710.877490-1-gyula.sbk@gmail.com>
 References: <20261227190710.877490-1-gyula.sbk@gmail.com>
@@ -105,35 +105,36 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When userspace maps a GDS, GWS or OA BO into its VM we write a valid
-PTE for it. GDS, GWS and OA are on-chip memory and not VRAM, but the
-PTE still gets a VRAM address and ends up pointing at the start of
-VRAM, at memory owned by other BOs.
+A doorbell BO mapped into the VM gets a valid system PTE, but the
+address in the PTE is the BO's offset in the doorbell BAR and not a bus
+address, so the GPU accesses low system memory instead of the doorbell.
 
-radv maps every BO it creates, GDS and OA included, so we can't just
-refuse the mapping. Leave the valid bit off instead.
+Nothing can depend on doorbell BO mappings since the address was never
+right. Leave the valid bit off like for GDS/GWS/OA.
 
-Fixes: d38ceaf99ed0 ("drm/amdgpu: add core driver (v4)")
+Fixes: 5f2f78314c5c ("Revert "drm/amdgpu: don't allow userspace to create a doorbell BO"")
 Cc: stable@vger.kernel.org
 Signed-off-by: Gyula Sebok <gyula.sbk@gmail.com>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
-index 9ad3b6fa6853..91b43c3a8815 100644
+index 91b43c3a8815..b6ced187220e 100644
 --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
 +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
-@@ -1451,7 +1451,11 @@ uint64_t amdgpu_ttm_tt_pde_flags(struct ttm_tt *ttm, struct ttm_resource *mem)
+@@ -1451,11 +1451,12 @@ uint64_t amdgpu_ttm_tt_pde_flags(struct ttm_tt *ttm, struct ttm_resource *mem)
  {
  	uint64_t flags = 0;
  
--	if (mem && mem->mem_type != TTM_PL_SYSTEM)
-+	/* GDS, GWS and OA offsets are not memory addresses */
-+	if (mem && mem->mem_type != TTM_PL_SYSTEM &&
-+	    mem->mem_type != AMDGPU_PL_GDS &&
-+	    mem->mem_type != AMDGPU_PL_GWS &&
-+	    mem->mem_type != AMDGPU_PL_OA)
+-	/* GDS, GWS and OA offsets are not memory addresses */
++	/* GDS, GWS, OA and doorbell offsets are not memory addresses */
+ 	if (mem && mem->mem_type != TTM_PL_SYSTEM &&
+ 	    mem->mem_type != AMDGPU_PL_GDS &&
+ 	    mem->mem_type != AMDGPU_PL_GWS &&
+-	    mem->mem_type != AMDGPU_PL_OA)
++	    mem->mem_type != AMDGPU_PL_OA &&
++	    mem->mem_type != AMDGPU_PL_DOORBELL)
  		flags |= AMDGPU_PTE_VALID;
  
  	if (mem && (mem->mem_type == TTM_PL_TT ||
