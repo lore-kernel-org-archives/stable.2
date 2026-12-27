@@ -1,57 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=141.14.17.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798360231;
-	b=tH6sorZBp5TXg5lLWmzqo/fnUGyifXbJUSTyDBLwslHbHVTke4t2McpAficRqiJQpxXU
-	 9I07XPdyQ5UHsugdFs0dilGBvSLcmPvQRRf3znrWY3tn6m1K3nwZLTCwopgITkreqDzUN
-	 vZdqmxhSAbxKS56rQ31W8ExzsB48guR6CRuNmw5j8P2CJ+sA1+nvIQfwqo5JQj/pyWCir
-	 k3xu7IF/vX9mLSZTz+k05gx6jrDuw37TRl1HxrExHolKHh7jAWwc3g9Nkg5IgEJny+1yR
-	 4jWQ33WnNdBL5UlZKq93czH7hIcKwPpoLfwwNt+LbGgMOD7EpzGkaRUVEEw2C6e07DA==
+	t=1798361770;
+	b=P02x7HZvuqK+iYU9su5tf9/JzeFcE4asNAPBDr9TW51RFY0drhJsO8j/khIwSgaxzKYs
+	 ++1gUXdM+MZoTB0v+OluJpmQaHWzhoqosErPJKPJGGoDBDKtXcxaOH7tpEW1umLch1j6z
+	 yAhk96cFl0X9a6iUubl0dvRd5LQu1kZ0aBLqLfDHcaDkg+OCAMTw6lqmrU5cSiePzo585
+	 WG3K0ted6ziNqV4hPEZYpsCvuk8JY2NAYCIgYhoeSlnY3Ygas/BQ13FoyXSIWG5xbObeK
+	 hKbCNMD1dS3Ed+Kkef6WZ1U77dkFaHHZK9Km9bD24SEZlEtNL2nb4mHjL8HgJjFkQBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798360231;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:DKIM-Signature;
-	bh=AxcZ75L7C0pMtS0lmOV2/Kj/NoyyOx/vEtoTQh5TNSM=;
-	b=CwqNmyjoORgHQdIRB4go1zBjN2ghID2+rKe9IupcrbyOgS0hC3IRKfdOQo9muWNvoRZy
-	 y1a7EP+gzkz3Mui/SSs8F9oC+NuOD/FQzfLJxB0bJOZHSKkWZCJNEhCbcf+Qj+Cnmrf+d
-	 Za/JzpRHSpssvqLEwzJ/uJTcS37vLIph4MD89Cw2qIFH+R0PwBYXloVauPAyodmWHiyD8
-	 /14GLYNP71j0wDtGAUpogj7C8Ggb+F3cUy2b8fomRuy/1trOadhH4WexLpCp0Qz4SKlMr
-	 hXW2uXqD1ZwejmK19wDgmuVfXcrWcMySWvLm63EmmNxH2m/TiyK6y8l2TY8JWSvmaNQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798361770;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=XjthOdC9hU61eQRmFJXMuj9fREC/SW01RhBhPgy5sp0=;
+	b=GR5Zp+HdVbyLscg19A4Feat7Hv/Tx00BmSkahNF261Vd6c4VytyCWaBnOFHNwbLDYFwa
+	 U7UUHP+NIc7WuqTq+pGyCY2txl0Y4tlYb6fF2U5TOPFxzG4MEDJmk7/dEF2A8BT7RN8Do
+	 GaSaX7zs+zry0K9t7HFlBCSi6e+nQI/6ocmFb21qUWWU7uW3LF27MXamYPOJqID8Qrgwh
+	 2E0H1N/A8s2+pqUND4EcQIaVAeKKpZCcVfhn3CvBL6FeMNoPmnzrgIoodeZ1JJOTeqGoC
+	 1CvWC5cXLNNMK2567OFmrpDznnGTsTLkxCDki9cP1NycPcbrhgPzyRrz6AAgu1Bf5cQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=molgen.mpg.de;
-	spf=pass smtp.mailfrom=molgen.mpg.de;
-	dkim=pass header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b="H/NixhoF";
-	arc=none smtp.remote-ip=141.14.17.11
-Received: from mx3.molgen.mpg.de (mx3.molgen.mpg.de [141.14.17.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mwIedcgm;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 547B6606A31A;
-	Sun, 27 Dec 2026 08:30:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 547B6606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=molgen.mpg.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=molgen.mpg.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F94B606A33D
+	for <stable@vger.kernel.org>; Sun, 27 Dec 2026 08:56:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F94B606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=H/NixhoF
-Received: from abreu.localdomain (dynamic-089-012-032-146.89.12.pool.telefonica.de [89.12.32.146])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: pmenzel)
-	by mx.molgen.mpg.de (Postfix) with ESMTPSA id 87E634C442F805;
-	Sun, 27 Dec 2026 09:29:49 +0100 (CET)
-From: Paul Menzel <pmenzel@molgen.mpg.de>
-To: "Rafael J. Wysocki" <rafael@kernel.org>,
-	Pavel Machek <pavel@kernel.org>,
-	Len Brown <lenb@kernel.org>,
-	Maulik Shah <quic_mkshah@quicinc.com>
-Cc: Paul Menzel <pmenzel@molgen.mpg.de>,
-	stable@vger.kernel.org,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	linux-pm@vger.kernel.org
-Subject: [PATCH 1/2] PM: suspend: Do not select unsupported mem_sleep_default= state
-Date: Sun, 27 Dec 2026 09:29:32 +0100
-Message-ID: <20261227082935.378391-1-pmenzel@molgen.mpg.de>
-X-Mailer: git-send-email 2.55.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mwIedcgm
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-387486ad5abso8232111eec.0
+        for <stable@vger.kernel.org>; Sun, 27 Dec 2026 00:56:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798361769; x=1798966569; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=XjthOdC9hU61eQRmFJXMuj9fREC/SW01RhBhPgy5sp0=;
+        b=mwIedcgmaBOSXTtNkd0Ktz+5OjXKyUZgIjgooesET84hXJyg3uCooNZk+m44Eg08ne
+         oVmaTT7K5qiGPaYdTwXuLfV6oX/5ywzbf9UU7W/MjBySlp2vX1VsUyiH5767L3odOA8K
+         WvA443rlmrNyo+1JD5QMALXKP+HvNzLVsb6FrrVy2qTCJR/BDLx9bpPPP9n0JtaIL1u0
+         F2y3HV96j0d7tjGi8lXE1QDPicSCaJWD8RMpDDoIVc3SbfR02MnbZAkEV+3GZStphwO0
+         KT3TboLVLfwkXkiBVW6gHs/EEYbOMGLWMd3HbbfvVw3WqMyvjFbiigiwm3MMWhre/AD8
+         6NHA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798361769; x=1798966569;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=XjthOdC9hU61eQRmFJXMuj9fREC/SW01RhBhPgy5sp0=;
+        b=QV1AMoQ/UPEe6+GmUIEdIX9yTe7VNjJ1mIC/3ICulIx4ygnfla5Sja/3fjgvs022TF
+         JDyoat5Axo+J5iyPWwDE0c7bXKGmV9beoKV16uHSld0KeSwe+Kbo0n8UcSwex+eIUSr8
+         JvFH1I4GLAUGU3etdjJLLFi72wwXMZn1V0JWhJNAdziEFc7q3VSri9HigvdhcvhGpxzV
+         RxsbmEWSaOaAeTZRbnyzt+ivWN3BBJrPjWdQbX0xnEHfSa9aGMzM+7I/TGXTPXTzGJa9
+         gYIyX8hzA655bj4UrpH2U6X4R2FtcC52/CnrnuKHH3I8RYE7IyBKPG+3dvqaQ4pg71cY
+         12yw==
+X-Forwarded-Encrypted: i=1; AL+hErGqm1P2ocHYE/eesu/+oxffVJHf27GSHun0FhmM9+sQ1T8SlcqVs4ZKLSxVupQIu6Dui7AQH28=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEKLw7RqT3A7DaVFrY3v/gvUdNZcBH1qRzGtTek4I8AB3s9rc2A
+	AESJ77NRTU+w8CW7wlGqhLbSW30PSoOasSoQivpDeFSG6lIhvEIfkNzF
+X-Gm-Gg: AZFdTZfHp3DhzVEGNHU+NVRpKnGRANF+Y+osIw/yTYekDz/HamQNCypyXeX07EYUcxT
+	H9koXdxn5D7ZmX2u+ZTnlcBF5SFD3v8wUpOfuiSLT2M3dHLaCGly8s0yqQCgjUnyuJd8vW0+tDl
+	OpJVfshi/24++uJhNRunUk/JKkyiLkmlQuL6eL+8TXfaCWFsiZZiuiiFfYIAmimffmzdcKB8FEL
+	leszLUgdw8wCDjWlI8gEj8MQW9CChg2aC15q0QxF0Pj5GdAaroCizSKAvn6Ng3qtVwton1Hgx41
+	0+tXpqHDsxlkEcWPyhWO53BCpTGBPluVe/wrhdIS1sCjuIXPLolCLb33RvX9B9yK5dU2Q0uGkam
+	xFdkM50mpHy7Gbz2v92KEpEkCQ1Msx41OZk5B55MFweEyDFDuvsjkQ7/fK9IDDrbzMPp8Emc+Nf
+	4snV/NtL1DsYGDY3H2QUpxs6BZK6/TizKzlFu3ZI5ZqQwj0d2gxdo56ukZQaeJAOSu2PhZaY1PR
+	cMsWkNZRAbaAAgO0ZM5S/OFtr8AlavfBdnAyWnIdhpIzc4Bzr2LF6Ak07A5so+v0mtccvlxq/kV
+	QlLtkiUTqdbSVb3jeuN/37OIQIqL0EnTxQv1pLd2QGdX3vGTd1FZccXveXiMHUv6U6evO9Bc6oR
+	MlUxP0dXR2ji7D39ceEym6q4=
+X-Received: by 2002:a05:7301:578e:b0:38d:1ae4:389c with SMTP id 5a478bee46e88-38d1ae43db2mr15002572eec.29.1798361769208;
+        Sun, 27 Dec 2026 00:56:09 -0800 (PST)
+Received: from Terra.tail0ac356.ts.net ([198.176.50.208])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d2b40ce42sm26123984eec.14.2026.12.27.00.56.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 00:56:08 -0800 (PST)
+From: Weiming Shi <bestswngs@gmail.com>
+To: Eric Dumazet <edumazet@kernel.org>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Simon Horman <horms@kernel.org>
+Cc: netdev@vger.kernel.org,
+	bpf@vger.kernel.org,
+	co+da31f7d6e2a04cbb@bugs.sh,
+	Xiang Mei <xmei5@asu.edu>,
+	Weiming Shi <bestswngs@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH net] soreuseport: avoid reallocating skb->head in run_bpf_filter()
+Date: Sun, 27 Dec 2026 00:55:47 -0800
+Message-ID: <20261227085546.4102441-2-bestswngs@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,92 +106,121 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
-	t=1798360190; 
-	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
-	bh=AxcZ75L7C0pMtS0lmOV2/Kj/NoyyOx/vEtoTQh5TNSM=; 
-	b=H/NixhoFYXYwbUVeJQLbPRZMPZwQG0ZXSDQBjPnze8pVWOteWS+EkAP86xKst2IrOcaoz240FA6g
-	ePyMoCXbKOvsNWkRqmtnkj5kQUXTqpLMQl+RYtp2aJh3KsgNFr7JMlwh/XjHGZcfFEvxUBF0eItUb3
-	7YLIMs5e667ZqkLrDT+BKP5rDT9kmGLR5syxW/7I83THss8fAQKH6CkMPutigyBLiu9v0RTW3uOWqm
-	w/ydwGCS1ETuwa4L4sas1AysNDhL5VPwDJI6rSIaEo+cMwYf0ELV/+OzBTAjIRE7cVuLaKGBEA9W9S
-	2N1da8NaoJmWnCw4nLA54xBVqliyOBig==
 
-On systems without S3, booting with `mem_sleep_default=deep` breaks
-suspend:
+run_bpf_filter() only clones skb when skb_shared(skb) is true before
+calling pskb_pull(skb, hdr_len). On an unshared, uncloned skb,
+pskb_pull() can still call pskb_expand_head() and free skb->head when
+hdr_len > skb_headlen(skb) with insufficient tailroom (or via
+skb_might_realloc()), invalidating header pointers held across
+reuseport_select_sock(). For example, ipt_do_table() caches ip_hdr(skb)
+across matches; if xt_socket hits a SO_REUSEPORT cBPF listener on a
+non-linear skb and rejects a wildcard match, the next rule reads the
+freed skb->head:
 
-    ACPI: PM: (supports S0 S4 S5)
-    PM: suspend entry (deep)
-    PM: suspend exit
-    systemd-sleep[235182]: Failed to put system to sleep. System resumed again: Invalid argument
+  BUG: KASAN: slab-use-after-free in ipt_do_table (net/ipv4/netfilter/ip_tables.c:51 net/ipv4/netfilter/ip_tables.c:283)
+  Read of size 4 at addr ffff8881047d3664 by task poc_xt_socket/131
+  Call Trace:
+   <IRQ>
+   dump_stack_lvl (lib/dump_stack.c:94 lib/dump_stack.c:120)
+   print_report (mm/kasan/report.c:378 mm/kasan/report.c:482)
+   kasan_report (mm/kasan/report.c:595)
+   ipt_do_table (net/ipv4/netfilter/ip_tables.c:51 net/ipv4/netfilter/ip_tables.c:283)
+   nf_hook_slow (include/linux/netfilter.h:165 net/netfilter/core.c:633)
+   ip_local_deliver (include/linux/netfilter.h:280 include/linux/netfilter.h:323 net/ipv4/ip_input.c:268)
+   ip_sublist_rcv (net/ipv4/ip_input.c:634 net/ipv4/ip_input.c:686 net/ipv4/ip_input.c:694)
+   ip_list_rcv (net/ipv4/ip_input.c:728)
+   __netif_receive_skb_list_core (net/core/dev.c:6547 net/core/dev.c:6594)
+   netif_receive_skb_list_internal (net/core/dev.c:6646 net/core/dev.c:6737)
+   napi_complete_done (net/core/dev.c:7118)
+   gro_cell_poll (net/core/gro_cells.c:80)
+   __napi_poll (net/core/dev.c:8069)
+   net_rx_action (net/core/dev.c:8132 net/core/dev.c:8289)
+   handle_softirqs (kernel/softirq.c:669)
+   do_softirq.part.0 (kernel/softirq.c:569)
+   </IRQ>
+   <TASK>
+   __local_bh_enable_ip (kernel/softirq.c:473)
+   tun_get_user (drivers/net/tun.c:1634 drivers/net/tun.c:2116)
+   tun_chr_write_iter (drivers/net/tun.c:2163)
+   vfs_write (fs/read_write.c:580 fs/read_write.c:672)
+   ksys_write (fs/read_write.c:724)
+   do_syscall_64 (arch/x86/entry/syscall_64.c:61 arch/x86/entry/syscall_64.c:89)
+   entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
+   </TASK>
 
-mem_sleep_default_setup() sets mem_sleep_current without checking that
-the platform supports the state, and nothing corrects it later, as ACPI
-does not register suspend_ops without S1 or S3.  Every write of `mem` to
-/sys/power/state then fails with EINVAL, and /sys/power/mem_sleep shows
-`s2idle`, but not as selected.  A Dell XPS 13 9310 with the lid closed
-stayed awake this way until its battery was empty.
+  Freed by task 131:
+   kfree (mm/slub.c:7014)
+   pskb_expand_head (net/core/skbuff.c:2491)
+   __pskb_pull_tail (net/core/skbuff.c:3053)
+   reuseport_select_sock (include/linux/skbuff.h:2889 net/core/sock_reuseport.c:526 net/core/sock_reuseport.c:611)
+   inet_lhash2_lookup (net/ipv4/inet_hashtables.c:400 net/ipv4/inet_hashtables.c:428)
+   __inet_lookup_listener (net/ipv4/inet_hashtables.c:497)
+   nf_sk_lookup_slow_v4 (include/net/inet_hashtables.h:426 include/net/inet_hashtables.h:439 net/ipv4/netfilter/nf_socket_ipv4.c:74 net/ipv4/netfilter/nf_socket_ipv4.c:148)
+   socket_match.isra.0 (net/netfilter/xt_socket.c:59)
+   ipt_do_table (net/ipv4/netfilter/ip_tables.c:293)
 
-Before the commit below, mem_sleep_current stayed at s2idle in this
-case.
+Bound hdr_len to [0, skb->len], clone skb before pskb_pull() whenever
+skb_shared(skb) or hdr_len > skb_headlen(skb), and use __skb_pull() /
+__skb_push() on the unshared linear fast path so the caller's skb->head
+is never reallocated. Prepared with AI coding assistant support and
+verified in QEMU with KASAN and reuseport_bpf.
 
-Only set mem_sleep_current if the state can be entered: s2idle is
-implemented in software and always available, and the other states are
-if the registered suspend_ops support them.  That keeps
-`mem_sleep_default=s2idle` working with PSCI, which registers its
-suspend_ops before the parameter is parsed.  If they are registered
-afterwards, suspend_set_ops() already selects the state from
-mem_sleep_default when it is supported.
-
-Tested on Dell XPS 13 9310 with `mem_sleep_default=deep`: it now selects
-s2idle, and suspend works.
-
-To reproduce the problem without such hardware, disable S3 in QEMU:
-
-    qemu-system-x86_64 -M q35 -accel kvm -m 512 -nographic -no-reboot \
-        -global ICH9-LPC.disable_s3=1 -kernel bzImage -initrd initrd \
-        -append "console=ttyS0 mem_sleep_default=deep"
-
-In the guest, writing `mem` to /sys/power/state fails with EINVAL
-without this patch.
-
-Fixes: 9bc4ffd32ef8 ("PM: suspend: Set mem_sleep_current during kernel command line setup")
+Fixes: 538950a1b752 ("soreuseport: setsockopt SO_ATTACH_REUSEPORT_[CE]BPF")
 Cc: stable@vger.kernel.org
-Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
+Reported-by: <co+da31f7d6e2a04cbb@bugs.sh>
+Signed-off-by: Weiming Shi <bestswngs@gmail.com>
 ---
+ net/core/sock_reuseport.c | 25 +++++++++++++++++--------
+ 1 file changed, 17 insertions(+), 8 deletions(-)
 
-Notes:
-    Developed with the help of an LLM (Claude Code), which found the cause,
-    wrote the patch and ran the tests.
-    
-    Besides the Dell XPS 13 9310 (no S3; v7.4 based kernel, 60 s s2idle),
-    tested in QEMU q35 before and after, with and without S3, with the
-    parameter unset, deep, s2idle and shallow. As a stand-in for PSCI, the
-    same was run on x86 with fake suspend_ops registered before the
-    parameter is parsed; not tested on arm64 hardware. In QEMU, s2idle was
-    only tested with pm_test=devices.
-
- kernel/power/suspend.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
-
-diff --git a/kernel/power/suspend.c b/kernel/power/suspend.c
-index 32c055df02da7..4785c7b300346 100644
---- a/kernel/power/suspend.c
-+++ b/kernel/power/suspend.c
-@@ -205,7 +205,13 @@ static int __init mem_sleep_default_setup(char *str)
- 		if (mem_sleep_labels[state] &&
- 		    !strcmp(str, mem_sleep_labels[state])) {
- 			mem_sleep_default = state;
--			mem_sleep_current = state;
-+			/*
-+			 * If the platform has not registered its suspend_ops
-+			 * yet, suspend_set_ops() selects the state later, if
-+			 * it is supported.
-+			 */
-+			if (state == PM_SUSPEND_TO_IDLE || valid_state(state))
-+				mem_sleep_current = state;
- 			break;
- 		}
+diff --git a/net/core/sock_reuseport.c b/net/core/sock_reuseport.c
+index 7fe23859d871..9f37c6e170ea 100644
+--- a/net/core/sock_reuseport.c
++++ b/net/core/sock_reuseport.c
+@@ -513,24 +513,33 @@ static struct sock *run_bpf_filter(struct sock_reuseport *reuse, u16 socks,
+ 				   int hdr_len)
+ {
+ 	struct sk_buff *nskb = NULL;
++	unsigned int len = hdr_len;
+ 	u32 index;
  
+-	if (skb_shared(skb)) {
++	if (unlikely(hdr_len < 0 || len > skb->len))
++		return NULL;
++
++	if (skb_shared(skb) || len > skb_headlen(skb)) {
+ 		nskb = skb_clone(skb, GFP_ATOMIC);
+ 		if (!nskb)
+ 			return NULL;
++
++		if (!pskb_pull(nskb, len)) {
++			kfree_skb(nskb);
++			return NULL;
++		}
+ 		skb = nskb;
++	} else {
++		/* temporarily advance data past protocol header */
++		__skb_pull(skb, len);
+ 	}
+ 
+-	/* temporarily advance data past protocol header */
+-	if (!pskb_pull(skb, hdr_len)) {
+-		kfree_skb(nskb);
+-		return NULL;
+-	}
+ 	index = bpf_prog_run_save_cb(prog, skb);
+-	__skb_push(skb, hdr_len);
+ 
+-	consume_skb(nskb);
++	if (nskb)
++		consume_skb(nskb);
++	else
++		__skb_push(skb, len);
+ 
+ 	if (index >= socks)
+ 		return NULL;
+
+base-commit: 4fce10a18a46651e1994b112e8fb44038d1c02b3
 -- 
 2.56.1
 
