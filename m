@@ -1,100 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=74.125.224.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1798364467;
-	b=bUuAxVbfJ4tsrcwTxMNCwQypoErHVZihnXqe9kbqPk3Q7CjKuAi+9ARn7GrN0YMO3/IV
-	 YH56pOpHBWoFmR4dhG46jm5gcTZEaXml+ofWoMKtHvaFjeSdknER24BTtNwtSj626PiS2
-	 GwZjX5XKuE9RnlzG5aRGRdQEsQ0r9/6h4QKaqlgjLhkngLb26mb8/gzpKSac73y34vu5V
-	 d5lj5xHI+Uk+bdbuVgrtqO0X1STa6Rg8SUMWbpUpdggdXdyAm6JOE/gmu1CbjvGAonW/h
-	 +16qaFm/mdT26l49LzlWKNmmQQGrb1ClP1hiHIEt9jVLJ5FSM4Yx6vu857T/u0g5fnA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798364467;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.7
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798365000;
+	b=I6UBYr8BrDni+b5I3mXaqvoR1kd2VIB2O78o65y+Q26WQEejhl5pHWgdkg6wiPhNDeri
+	 UJmhsfVP6a5wqz/iOfoZraaAiVrmubvqqzRhAoOywYC9Es9bWzotct2hiTWqP/LdGp5Ym
+	 VaFGajTnGsa6HnI1e16903BZRlzYluCLt4yaCvRxR9+L4gwjquohvFJNIyzbyv9ecZ/jS
+	 P11Pox3islry3oq+FoldqE7iRnfFui39ozIpzkkgMBl7cDFqvO6jol6b/1wOaMRulwwn2
+	 Zwj950Eav9lopPxtZWq5GTqMTdCFOkUIT0HYpwKjVNoyExxWSc0h2gjkdhXw55VBlZg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798365000;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=pGbV3eVJCCtVbcfQgOTIHH5mDkD4LR5eI/QyQpGCal0=;
-	b=R5LeuzVURuw40+1mp4Pq2AYIwEZnzI1vR7eN/pLyyb+ttnIc48HMnp8oJanYf4TZIUgx
-	 jht6M5I4PY+mDwBLPTczwOWbI4Vb0c/WAPo08GrRAQ8V+zgblo5/enNgQ4IlzBobLbfdS
-	 XKGcNrorAqD1pGqgQZUJnhj1LOjZHEqKoxzGW+YObhuW7dpJqGSNa43+++hpTP/Bg4yU/
-	 z+SpsHRDVsM0usMglK8UyARMWDdp1LlIPJj7NzH/dPYeoXfA7ZZZF6b/EXQU4AjXVsmvO
-	 4jgqAWDoN7DU7SE5Wn9R+WHXsGRaLa1tJfLMyp1mEPLOhOUP2TWup3cyLNaA2Xc36fA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=qmIM79tuSgVlwzJgsgxPbTI/jyLPzelAoPOuVmw9Fkk=;
+	b=O9g5PBK4LEXXDFe7GMP4mqhk0orSkioRCyeZ4yWVO6tZixHdpfNkW61hOw9uWiaUkM4V
+	 SmrCzA2UGEyKeTvLpduBORqRrilcBVK33cVTCKY2ocsDgA7tcZy7CPdmBRnjqJQJz6OPm
+	 N77zFIlOZAwbQq8o2Z4RYfF+ZsyS8P5aKfUH/pabTwPagR2QKL8SJNknuhfUMKM+/X/qw
+	 nZCF+LMzgZb6ootGMRdPyMiJLfn3ILN7rYMBtUD3/gArinp3Y/ubg3aAkrj+NTJMEurgQ
+	 RLjMHUqjtQ8lapsJpQ0/xZDKHSde4CbvCPXRsGIbsQ50X2+vPr51THkfAYvWwdPMq3A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xrni+gz1;
-	arc=fail smtp.remote-ip=74.125.224.41
-Received: from mail-yx1-f41.google.com (mail-yx1-f41.google.com [74.125.224.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TxFvqtf8;
+	arc=none smtp.remote-ip=74.125.229.7
+Received: from mail-dy2-f7.google.com (mail-dy2-f7.google.com [74.125.229.7])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55A54606A31A
-	for <stable@vger.kernel.org>; Sun, 27 Dec 2026 09:41:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55A54606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB63F606A31A
+	for <stable@vger.kernel.org>; Sun, 27 Dec 2026 09:49:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB63F606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xrni+gz1
-Received: by mail-yx1-f41.google.com with SMTP id 956f58d0204a3-68215b119ddso3261322d50.1
-        for <stable@vger.kernel.org>; Sun, 27 Dec 2026 01:41:07 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798364466; cv=none;
-        d=google.com; s=arc-20260327;
-        b=RkfsSz5D3ST13E2TZxRaETOwsri5+LIXenvEG97MKprsdeaRyxBoFopXpcyBE3dmM1
-         nqOEyn1DMxvpgwJa2OwO47eapLQZybOfLg/EVnBcdmXAOn7FbaZ78wnS8eKeVkz7d3gO
-         30Qt3RkVG8xrGvaO43yhodJv6CX6gWa3IGv154LIS7oH3fDrhK81lj8+Jh6sCWe0KXQy
-         5Ulov8WcJ1Scis1MYUE7+dY97ZJkOz20ei/UJMCPZLjO87/4Wf12zRnC3c3A130Yd5Z6
-         DHXV8+WJBwtOr8WshutKKX/JlSPyz23HA0xkrWA1FL2A83WTJkq6fTbOKKkgS9Du6JGz
-         /bGA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=pGbV3eVJCCtVbcfQgOTIHH5mDkD4LR5eI/QyQpGCal0=;
-        fh=cjxqXNx4H3H/wE0AmLHBWidMvSZ8fjd/o7DJoxDnOAE=;
-        b=iIPqLWrxh9Gy/xuAvmiHIis85/O/XMJK4qt64Q7tXn617Pi0tFU33fEqDUrSxDgkmz
-         OUmbGQ9jNwoa9r9vUx+ZLDPVZsZQOFmSffmTqyiKrmL4N0f6MmgE4v6uRNtrCe3F8zqg
-         PTFph12T3tpmA3RRVN3cwLe0az/cxRUQbG9M/9ch5AtdJ1mEC9dF8vNr3IqfYc2Mv8gr
-         1W3EgnJIVq55jc5TuQ7QMzPF8gZtieoSLoOJLzorlOR1besmkq81niAG/4SpULScU9Zt
-         nNGPLWozF+hfik4P6uQWKufbI1JtHc8/bgiDDm9Ad24sYAwVFklSfhrjrhIfrP2AO25Z
-         65zg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TxFvqtf8
+Received: by mail-dy2-f7.google.com with SMTP id 5a478bee46e88-387362aa672so1168294eec.0
+        for <stable@vger.kernel.org>; Sun, 27 Dec 2026 01:49:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798364466; x=1798969266; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=pGbV3eVJCCtVbcfQgOTIHH5mDkD4LR5eI/QyQpGCal0=;
-        b=xrni+gz1M5sgUTMKHeTbLvAMvFj3E8aRoxsBuvAfSlE8/wblSpTo7A5CHQXpm5VwA0
-         zclu/Cjgr7/VC1y40PmgIeKSA3alzsAbt4Y2ZxUDFxuWae+5vo3iDsPrtAxS5tjy02GE
-         hnSf5taEo/XvEr3bSRN0QWKak66iulmTO4MkEDv7eoaCmp/PYZWd8fPb31ksfTWcyEuX
-         kh64RgtVVxAz/eKjvsB7jhkT48P4DSXZYZAUOG1T6UbcvRP7QNPYTjl+xCkFYJlnEYLk
-         HHnQB8Wq3b2jauAM2zhGu+T2Zno5b1cRLr4agXMXy5EuH/vj14WNAhex7RHoWoY2Hxih
-         GKww==
+        d=gmail.com; s=20260707; t=1798364998; x=1798969798; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=qmIM79tuSgVlwzJgsgxPbTI/jyLPzelAoPOuVmw9Fkk=;
+        b=TxFvqtf8LUu5YtdKUNlHhTpkbZUehG5jPCbPaZBv2KNgFVfnVGeNjPV0FES1Q7kA7i
+         ZGtvOGne7ufKziAogWWaoJPvxVSztZ4EUogZwfAHVkXjWgMtdGB3qZUiJfrfEf8VpPTw
+         598K3MP0QCasXn+rBXmArDCFqSg5HF66t2uyGnO/7dfUPF46ZgGYVbcYVAkVvr9v3ht9
+         vgYEmzgct4TWFmYDux9tUujIrYOFIm4g4TvvpZBeI+HRVDe6qvIFbdP2u3sOKlJBJt0V
+         krSHnoDE1memP8LhEdyljVEOXEMuW6ndzCkij/NafyRpSwjRQcx1LJ7ZtTbRmprciIBz
+         hQxQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798364466; x=1798969266;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=pGbV3eVJCCtVbcfQgOTIHH5mDkD4LR5eI/QyQpGCal0=;
-        b=sGa1ClT6yE/dTfE8tyucu5IFN3/WfXIHTTYjvJC72+zofFgQynLKh86ngruufgb9M3
-         DzZwkuupfjYgrK/utXLaCf67wfYsOCCjBAy9R5iS/unOXjlIPiMFBhn2PUsofInLS/rk
-         YHl94c0OvICYz+sJNyIBhMJwmITGyeXBHV9TpqPoBPdGcezO5dC1RvzMOetA5LeC7iVm
-         4XxA46YQjsZtih8/w4tyCB08iOAC9hlY0qTWg7xqyuw4t9V2mSZ/yfLHbghYqobZU7xZ
-         aXtMUhDencN+WrdEp50CN41CjqgLG+qo3SaOhxeucBC8goGQzih/LFwgzOP7L3ojMW6E
-         n6+Q==
-X-Forwarded-Encrypted: i=1; AL+hErGRQ1EaIq7KwIigeBdIMxyz/i2yVNZD5xfUXbZGwRRonycBTOs4MCLj29ZUZWQ0Eu5W04/0JCU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEWKjfg9e7NV3xIHibR5CERMfcdA0g8sy/ojaobBc+cbfuN06qD
-	JmAGrNKTrWmoROZ1fNPeIUjW4L6Ff6trUxySwEgm/c8QPPPQTuY9o3ucGgEv9kNUnBoUVtpnrbL
-	8KaSGZBLXH9FfSarzK2QnA6rEnZoN18o=
-X-Gm-Gg: AZFdTZdn95omTmpxJU48wYYV71MiBlopyVlublFCtPM62HXkXgaSl/8ZnXFPP5na8Q5
-	Dmjfv4uioWkaDw1LSfvu7cjboNDS7TEMR9RyucWqAR18J/TW0yihskPjhRCoGK6ByVbGigCZydN
-	FVk6NTXKMaBsBvyFQSvnb0nGgi+BgPTJSVKyrkxeSa045nklf/YqLwrrEy7oEQ+gBbJQe73z2Qc
-	fFzRvVd0EWtuRNRmHPsq4ZjJiKR2UlD9rNkf4nFhfo8VVPU6yROzn3n6hCdQZArF6Div34b26qf
-	S6daPKw94263XgSrB6+VpjRjMZNRKUrQQb/sPWuGh8mhKBmjqieLjYupConS3xlgwGVAVU9XK/q
-	lSPnRu9EtzWh3fH0qsqYKZWzJh2+inNpRp09AbtDdxohKiolUrqs/Pl5oKgAB
-X-Received: by 2002:a05:690e:1186:b0:680:6897:4585 with SMTP id
- 956f58d0204a3-6820eb02bf1mr5744261d50.22.1798364466385; Sun, 27 Dec 2026
- 01:41:06 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798364998; x=1798969798;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=qmIM79tuSgVlwzJgsgxPbTI/jyLPzelAoPOuVmw9Fkk=;
+        b=FQ1B7umq/7I7S+qwIxSNdt1w2sMMs5oMUJdj7AJbz1Bam+wJ9Kv7xBjnZJzdQB+OKT
+         npVJ1xYCWVJp7X7sB/LqpPyjAIXalct2S86V/wVH78g/qYUUe4bFRwKRDDTyRKFPKwFc
+         74qkvAy7HyzqGmysdCbA1u8YRUj9GHXhQbkAD+uXwisEAsw96qf8ZsgBth3JvjfKHvPn
+         JlJfOsnUOBBD2pInDCA9wQ3iR44IJfKz7ZGJM6e25QbYx8+saQn3DBXwEnN7xWi/5tT1
+         QxE9nsWb2cGxNO1bW1cuFNbBRyImJBxzZw0/mX9g/eX31AyG4xBNcP76wRFd80UN+k0P
+         NbtQ==
+X-Forwarded-Encrypted: i=1; AL+hErFDddUtkA+lYs2h3eXv2GKgxULybCOQYv41SKMBKGE//jpJUJ9EMq+Rzoqff/o5sWvUTPOYrC8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHNcB5/tvRb+yMBjlvkW7q2zjrxt3xVymAVf2y8tDTczSqgppvs
+	5V9fBnjAm52OFdu9fxdO/5/BGdQu7lh326rdoclSWbw83U9abOJt45Z8
+X-Gm-Gg: AZFdTZdw2yQQr8ygyPtT3jkVeRtIRfXiumVZGqtCGIckK5KT/Hqn3JRR8asVeTlGAtm
+	qd7c6Eyd2IjiwGLPap9ukRCY2NQn2KF5z1uLVpjUUEVaeNakMvTlai/LFH0g2LjQTX/J/LW/edK
+	BIYEgzOa1X0kfCoCd9gOsjfkb4O6kmagljr1agk9P6ge3PWXGi3kvs/YfbLK5FreKCd3yE0wKY1
+	uBkH08POIhvjGHlhb6vux2PMZ/Jl1rvnLI8LN8I6zkKGttg3Ph81cF6y+4JFnx2Y4ncG1/Kl0mY
+	G57Wkrh9u7C9iAAOjkA66siTtKMhYxNTiU7vH0ADfcfhY/P/nA5jh1Lt87xGkit+lQzwJiETiFC
+	ziboIhQ29taifibsPVPCmKWEIlnYJqAotgVDWj67nDRircsqsv5yu8kilk+7q2oYJelKtZ9pQUC
+	UkEYzo8TZfWf+2pggrfQMpNG7okRLEjbN7vOt87+8PuocR/JK6uxyMyGn8ysvsYIHMwlJ6pOabh
+	X+xlBuHne9q5gxpZqLReVp80vUy3KtSxWAHkWO9whtiQgyg8dZcBXwcOIyW3ZeW41RKLx+4CM8l
+	KGaMD6a1zGNB4Eg9k8T1SRrzeisdfU+H/JAPXn95Cs/CCX/5e6rQ4BKsGReYGIcgwB2r962uQ+e
+	1rgLnjKe3f8Y=
+X-Received: by 2002:a05:7300:d507:b0:38a:7bfd:91 with SMTP id 5a478bee46e88-38b182a904amr25049417eec.13.1798364997760;
+        Sun, 27 Dec 2026 01:49:57 -0800 (PST)
+Received: from navy ([38.114.93.92])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d2cc2384esm25109497eec.9.2026.12.27.01.49.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 01:49:57 -0800 (PST)
+From: fl <navyi0206@gmail.com>
+To: linux-media@vger.kernel.org
+Cc: mchehab@kernel.org,
+	hverkuil@xs4all.nl,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v3] media: vivid: round the height down in the selection/crop path
+Date: Sun, 27 Dec 2026 17:49:51 +0800
+Message-ID: <20261227094951.976-1-navyi0206@gmail.com>
+X-Mailer: git-send-email 2.53.0.windows.3
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,55 +97,108 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261218-rbrue-suez-pvr-pre-reset-lock-v2-0-eb74ddfaa7a7@gmail.com>
-In-Reply-To: <20261218-rbrue-suez-pvr-pre-reset-lock-v2-0-eb74ddfaa7a7@gmail.com>
-From: Gyeyoung Baek <gye976@gmail.com>
-Date: Sun, 27 Dec 2026 18:40:55 +0900
-X-Gm-Features: Aa3M54r3IWfPJv8095T9iusC1vQYrEPNBKQAjL1eSAlkj4C2jYIDI5RdSEuLS1Q
-Message-ID: <CAKbEzntKow+LmHOCjZ_R8Yc=8DKjsRSQpjRY1vw9OYLayHNOcA@mail.gmail.com>
-Subject: Re: [PATCH v2 0/4] drm/imagination: Fix deadlocks in the GPU reset
-To: Ryan Brue <ryanbrue.dev@gmail.com>
-Cc: Alessio Belle <alessio.belle@imgtec.com>, 
-	Luigi Santivetti <luigi.santivetti@imgtec.com>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
-	Sarah Walker <sarah.walker@imgtec.com>, Boris Brezillon <boris.brezillon@collabora.com>, 
-	Donald Robson <donald.robson@imgtec.com>, imagination@lists.freedesktop.org, 
-	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi Ryan,
+The capture buffer size is derived from fmt_cap_rect.height by a truncating
+division by the vertical subsampling factor:
 
-On Sat, Dec 19, 2026 at 2:32=E2=80=AFPM Ryan Brue <ryanbrue.dev@gmail.com> =
-wrote:
->
-> A GPU hard reset can deadlock with the IRQ thread, with a job submission
-> and with the job timeout handler. Patch 1 is preparation: releasing a job
-> or a free list takes reset_sem, so it must not happen in the IRQ thread o=
-r
-> with reset_sem held. Patches 2 to 4 then fix one case each.
->
+	sizes[p] = (tpg_g_line_width(&dev->tpg, p) * h) /
+		   dev->fmt_cap->vdownsampling[p] +
+		   dev->fmt_cap->data_offset[p];
 
-I was wondering about how resets are handled.
+while tpg_fill_plane_buffer() emits DIV_ROUND_UP() chroma lines.
+Commit a2ec28dd2a88 ("media: vivid: round the height down to the vertical
+subsampling factor") fixed this for the TRY_FMT/S_FMT path, but the
+selection/crop path can still make the height odd.
 
-pvr_power_reset() is currently called directly from several places. So
-it seems that callers need to know whether calling it there can
-deadlock, and code that must not overlap with a reset needs to take a
-lock.
+vivid_vid_cap_s_selection() computes min_rect.height from
+s->r.height / MAX_ZOOM (4) and raises fmt_cap_rect.height to it.  A crop
+height of 68 therefore results in fmt_cap_rect.height = 17.  For NV12 the
+buffer is allocated for 16 chroma lines (8160 bytes in total) while the TPG
+writes 9 chroma lines of 320 bytes (8320 bytes in total).
 
-Would it make things simpler for the callers if, at some point, we made
-this function internal and only exposed a function that requests a reset
-on an ordered workqueue? If other work that must not run at the same
-time as a reset (e.g. the job timeout handler) also ran on that
-workqueue where possible, they could not overlap, so I think the lock
-and the counter added in patch 2 would no longer be needed.
+Reproducer on vivid-000 (single planar, NV12):
 
-Also, are you preparing a new version that addresses Sashiko's comments?
-If so, I'll wait for it and test it on my board.
+	ioctl(fd, VIDIOC_S_INPUT, 3 /* HDMI */);
+	ioctl(fd, VIDIOC_S_FMT, 320x16 NV12);
+	ioctl(fd, VIDIOC_S_CROP, { 0, 0, 320, 68 });
+	poll(fd, ...);
 
+triggers:
 
---=20
-Thanks,
-Gyeyoung
+	BUG: KASAN: vmalloc-out-of-bounds in tpg_fill_plane_pattern+0x5c4/0x13f0
+	Write of size 320 at addr ffffc9000206ff40 by task vivid-000-vid-c/5189
+	The buggy address belongs to a 2-page vmalloc region starting at 0xffffc9000206e000
+
+The same path is reachable via VIDIOC_S_SELECTION with
+V4L2_SEL_TGT_CROP.
+
+Round fmt_cap_rect.height and compose_cap.height down to the vertical
+subsampling factor at the end of vivid_vid_cap_s_selection(), before
+updating the TPG, matching what vivid_try_fmt_vid_cap() does.
+
+The media-ci review of that commit already flagged this as a pre-existing
+issue ("dev->fmt_cap_rect.height can still be mutated to an odd value via
+VIDIOC_S_SELECTION"); it is the fix for CVE-2026-139027, so this is a
+bypass of that fix.
+
+Tested on v7.4-rc6: the reproducer above triggers the KASAN splat in 3/3
+cold-boot runs on the unpatched kernel.  With this patch the C reproducer
+runs twice, G_FMT reports 320x16 instead of 320x17 after the S_CROP call,
+and no KASAN report is produced.
+
+Fixes: ddcaee9dd4c0 ("[media] vivid: add support for single buffer planar formats")
+Cc: stable@vger.kernel.org
+Signed-off-by: fl <navyi0206@gmail.com>
+---
+Changes in v3:
+- Fix the commit reference hash length and rewrap a long line as reported
+  by checkpatch.
+- Use stable@vger.kernel.org in Cc as reported by the media-ci patchstyle
+  check. No code changes.
+
+Changes in v2:
+- Resend via git send-email: v1 was line-wrapped and had tabs converted by
+  the webmail client, so it could not be applied.
+
+ .../media/test-drivers/vivid/vivid-vid-cap.c    | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+diff --git a/drivers/media/test-drivers/vivid/vivid-vid-cap.c b/drivers/media/test-drivers/vivid/vivid-vid-cap.c
+index 147af0f9b07..fc94f113441 100644
+--- a/drivers/media/test-drivers/vivid/vivid-vid-cap.c
++++ b/drivers/media/test-drivers/vivid/vivid-vid-cap.c
+@@ -931,6 +931,8 @@ int vivid_vid_cap_s_selection(struct file *file, void *priv, struct v4l2_selecti
+ 	struct vivid_dev *dev = video_drvdata(file);
+ 	struct v4l2_rect *crop = &dev->crop_cap;
+ 	struct v4l2_rect *compose = &dev->compose_cap;
++	unsigned int vdiv = 1;
++	unsigned int p;
+ 	unsigned factor = V4L2_FIELD_HAS_T_OR_B(dev->field_cap) ? 2 : 1;
+ 	int ret;
+ 
+@@ -1054,6 +1056,21 @@ int vivid_vid_cap_s_selection(struct file *file, void *priv, struct v4l2_selecti
+ 		return -EINVAL;
+ 	}
+ 
++	/*
++	 * The chroma planes of vertically subsampled formats hold
++	 * height / vdownsampling lines.  The buffer size calculation
++	 * truncates the height while the test pattern generator emits
++	 * DIV_ROUND_UP() chroma lines, so an odd height writes one line
++	 * past the end of the buffer.  Round the height down to the
++	 * subsampling factor, like vivid_try_fmt_vid_cap() does.
++	 */
++	for (p = 0; p < dev->fmt_cap->planes; p++)
++		vdiv = max(vdiv, dev->fmt_cap->vdownsampling[p]);
++	dev->fmt_cap_rect.height = rounddown(dev->fmt_cap_rect.height, vdiv);
++	dev->compose_cap.height = rounddown(dev->compose_cap.height, vdiv);
++	v4l2_rect_map_inside(&dev->compose_cap, &dev->fmt_cap_rect);
++	tpg_s_buf_height(&dev->tpg, dev->fmt_cap_rect.height);
++
+ 	tpg_s_crop_compose(&dev->tpg, crop, compose);
+ 	return 0;
+ }
+-- 
+2.34.1
+
