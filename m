@@ -1,78 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798351180;
-	b=H86kUjI+mC/pOrGaMnEzrEgsFpjAtHnkMl2rmt4xqG1kP9+N4FsRBRofvh27K2XSgGBs
-	 KVERBm++nYrG6h+PJ5gyJGRTxqjNV3QjylKIl4HdjoGbr7WAZqPtBk6GUjyTpJXdtlE2O
-	 qcoB3N9/jlC0EZtX0e0Dw/xOQGXeKVhwxtkFLEWER+78TVu9Hgj5KI9uwm90ibDEB0TuI
-	 EgT21ALEADgrBxrV2bfx7MrhR2UYDDT6eZLhOhLLEmGi1lKwypve43JIblDzkD2USYp06
-	 FbuCJL4I8TAvKwEMiF52kh+RVBt2C1l9ntW5Mt2V9vc4V4oC370FruoFxmV/F+qNRxA==
+	t=1798351202;
+	b=zotmkhxhjieJqP1dqT3kjrqOlEqfU/M3L+3MzpMm3GiquGoJrJ4U0AKzAe9hlTgM/p0W
+	 t/kyzOHYR/IIgcVl9wQ4nX5gMzurCMmx62aLHLrjCl+lIvf36frSajdcc87dsTV4JGUUx
+	 7SJXC2Xtv5O/HYwWhSHOzUldCP8JveXUo8hBQWJaSwsXufxCWtX39jbmv8VTsANrHBXNS
+	 uKj/9x5FRAyuZFfRP7zGpp1beyJwhp3OrR8OjJXzUSDnPemrm6j7M36fDN4w982d8EDVx
+	 sg8sGV/2FSKrMyn90lf+KswbT+ft1zv7UXjZgVyWqOnB6ZRpH60LaDproXpKiTLXOmg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798351180;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=L6Mw7jMe5YZ1m17tYvuZ8/UfNlVXbBcw+F5qdoPpp/w=;
-	b=NyTjPqOSTAU+sTTkHecWomFEU7toHe3fq0zPhPwnZIBjkWu+6MUMNfeb4Pck4mghbsg+
-	 uxJ7oFUXT0x7NONKtLV7E2/ow7i6He04soABODL+sGqV7YaWac4TgcRk73VpfBEc38lYR
-	 492HNYx4fIafxx0+SLmEW4mmeEgl+RnU+VWbjUHIhzkpV8mc/xwJLeCAVWSabgtIFt2LC
-	 DGiU6UG8xGxJRcg9wrMMnJa9+icbdI5Kb7Fn3ZfwYI9cubQa0ww5UvrF9KVvKtzjOC3N4
-	 MjcCgud1TrcY/hcHajgy00l+t9U1Bjou0s2zzkpYx8Dp10r82uzRhSWYIkjfsLc3AFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798351202;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=elxORP33IJ0kQ+lBAY1ymGQxHy/nlnqsCYTke4Z1ROU=;
+	b=t66nM/5PGFyneGiWqGP6ATrrpJB02qkQCjJSAG0F6H66ggcRV/54K62bFWJAlyn9T0WI
+	 KA1Y6PR+wTb++u+CKrWURE00AflEVnFN97j1KouUoCbXO6d+kRMjQY+8zCqORpzi7b2uf
+	 0LwEhbnupO1pQGWQ9xLPHKyUoNxxPIzZPEjkw80/aeyzJ9mqXtOU39ZwTkwigx/pyL8yH
+	 E7iPEHsYAeCY0M/3Uv0+Bz+OsUXcp2ajHt2RJuAxN0LFF+nlTavuuXYs9lXPZHRMOG8eS
+	 6UvJucqM4DojGmaAD4102p83po5WMlUC38W2g3VMuMfYR2nhMd7veOHR8Xkat8pJYng==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WR6PSmBG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WU1uA3cp;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7F4E606A31A;
-	Sun, 27 Dec 2026 05:59:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D32BA606A31A
+	for <stable@vger.kernel.org>; Sun, 27 Dec 2026 06:00:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WR6PSmBG
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WU1uA3cp
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798351180;
-	b=S9NSPLI1Vw9rlpvVrwMuVjX0fiQd/0rmz93ephqee3Hsq3s0rBBZ56WFIvG/67XJKzB6
-	 72/Pf3TI4WRCiQuanvarhMB80ML0tATZXNm+jWq7ZkWFvgu3vldI8Zw1fEkhl2vyI4HPr
-	 lE+02aoYeVhlbGUu33A4fw7YafTuc9k9Xfy7ZKWsKrR7ux/ny5p2010GATSGN7LKOUTNz
-	 cj2KwgunfG1B8eYVPi71ESdnD3GDBQ7c4vg4ONhSgK6twZ9LsSJq7o8FN3MMhIQ6HOdYL
-	 UISB78at59lVUvalqNoWAMg92dDORb7brf6k96FZ1oe+4NTu9Kie9mbFa5+2CZ5Ca1Q==
+	t=1798351202;
+	b=C2IjEOQl47Ld1A/UWEfXMRPFT+65OQuDlQo+42axBRNnEMHNsrTdeSMnQ3qzZdYdpD/l
+	 FEPmnYNMxRRl5ELcff9KMJkpgFiTbdqqrXLSCGFlrzxBTRWmiDDe/fI8LtBSxQef+3DeC
+	 Uc+Z5TrnJimUyCHwDfJ1y5mpSy3dmAqwoq4O9bsqiDgezwYurQ1RgEKG3hKWTn75aRIQY
+	 7DfjDSYWYVtA7BsTI2P8ougvxwQk9XRf7LWrkSZPqFit5TLI5oGK+neMwFrmTE58ow/j2
+	 eXOjpBCMXFBM+FJf+PS4v85nt4uWqX7bOq3ENNQ9pqbgNaAqVnUg7GerRbkr+g46LAg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798351180;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=L6Mw7jMe5YZ1m17tYvuZ8/UfNlVXbBcw+F5qdoPpp/w=;
-	b=xXsvkbru8AiMlpaIMHFtN55UmzZB7UP1U5ysyLut8yR6O7RTpkDlIVB+Nyjb9VlZZ5Y8
-	 VGx4Oj2Q9VwmxnzCPD2ZyBig+XAC3BzDpEiTADkw1jRot4sRXGn8XhVALINJP8XfUdYti
-	 1neVg0eBcQx3C8tg5HODDOQamZV7M6nE3KpQ1nYUY3X5rp0KSqqXtB/DVzfyH6qWfCxlW
-	 /txOf2gz1jzZ4KRD/57k/emp+bD4Gf+FqX6P4ZQewCr9W0IbqRShJk40fySgz01+/ODzX
-	 4bAlGg8GRmEwC/h4Z9Sbau4aubjuRfHQjIlextHKcPys2mnRY8bLM7yR47mvLOjjrVQ==
+	c=relaxed/relaxed; t=1798351202;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=elxORP33IJ0kQ+lBAY1ymGQxHy/nlnqsCYTke4Z1ROU=;
+	b=EUYEe7I1PAnP+A5q3C6k7ndCVpd+k8RVIQ29WjDbITiU6spaNPZWr5oxHVKEv2icOfdG
+	 JdLdnZ8zXzy1Wi8Ai3D4/TJY4fTHrar/NV0RV48aNU9/LIlK6NOaCR5rN3lmfBUHaEixj
+	 M80mB1eFF3tVgZSx5DGDJ7xGwNOQ4rouFvyDiTZ33LBvNhU0CXzL1gPmYspLbjGsjSPja
+	 /lbjk3davwteBjh6FrfQ5GAzRzO2HRbeoOa7ZCs8b+zXnjA20DI+uZ8oPk1sUO3+fnfC5
+	 b75U7nmWEnvpm1P9Wb7z73xTenstBcIFHS2bt7JE6xnMMAtyf5371RdymJ6muU4xIYA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C95BB1F000D9;
-	Sun, 27 Dec 2026 05:59:39 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 4291F1F000D9;
+	Sun, 27 Dec 2026 06:00:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798351180;
-	bh=L6Mw7jMe5YZ1m17tYvuZ8/UfNlVXbBcw+F5qdoPpp/w=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=WR6PSmBGT07MffwXAfiUmj+M9F5Aln6BwEIcnp+EfM87t7IaNSCGp4MlfqBPI+1zD
-	 bPD8Gq6d1Vpo0Encnow9SIiGnGpEOWIQ1LcWZ/Rh+Cy7ZIlJElCqC0hkTmYzcWlpGu
-	 VUzGa6vwRaqgh0CUq2obTPwMtnjMcl//2G6hWV8HGAYx8nInxqTWoqCya2q+S4GcOQ
-	 kCkN0gD/pi5GD04SHXl+ilYl3XbZlMH4dlpR2p9vLJUKwzVVRarcZn+8dEeKoZcPI1
-	 VlgKu5CxdgfknFZW9hrqv1DNrUTu/bZLIkSKl+WqpGxmE2mHNXVoTE/7kZdM7pHRzZ
-	 54/uxjVu9jYew==
+	s=k20260515; t=1798351202;
+	bh=elxORP33IJ0kQ+lBAY1ymGQxHy/nlnqsCYTke4Z1ROU=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=WU1uA3cpXd5g894ug+0C42EaMKjeQRf478PoCzT83GpCRBAj+OeilGRFZL5qr3RyB
+	 xKBsqc0O0mW2T0hjv7iXQVNorRtDzuOIHgZRxoUFz9xHCBvcuFdBWazKYL4Ay4gBnQ
+	 NMR1LklXXUuXnRrel0NMzeUmNTmE4xM2tVZ24xt7Mh00+AHAKaoqw01SXeoG+ChLgK
+	 gVU1T6ZumlUP6TrHATZbukRIAyc7iy6ocZd0smBfzGubc6HtkroNxhI7lN8bl8fgWF
+	 Ue1+U+Ri+/a8YDlXgeutPjm5HSEVKomPSkx0CyspOAodn5a/UETKRp5DWlLmaS57w6
+	 JiHoZ0EZO0ZEQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2815D57FC5;
-	Sun, 27 Dec 2026 05:59:39 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id C2EFA57FC5;
+	Sun, 27 Dec 2026 06:00:00 +0000 (UTC)
 From: Dmitry Bakhmatov via B4 Relay <devnull+desmitry.gmail.com@kernel.org>
-Date: Sun, 27 Dec 2026 10:59:38 +0500
-Subject: [PATCH] module: load codetags before parsing parameters
+Subject: [PATCH v2 0/2] drm/amd/display: Flips that wait for the longest
+ frame with VRR
+Date: Sun, 27 Dec 2026 10:59:59 +0500
+Message-Id: <20261227-amdgpu-vrr-flips-v2-0-973f2eac8335@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,123 +85,86 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261227-module-codetag-params-v1-1-f1d036a153fc@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CQAxA0auQrm0CjULwKsZF6VQoEYZMwZgQ7
- u6oy7f4fwfXZOpwLXZI+jK3OGdUpwJk4LlXtJANVFJdETU4xbA9FSUGXbnHhRNPjmeuqb00FEQ
- 6yO2S9GHv3/d2/9u3blRZvzM4jg+QuGPdeQAAAA==
-X-Change-ID: 20261227-module-codetag-params-4a629572dccb
-To: Luis Chamberlain <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, 
- Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, 
- Aaron Tomlin <atomlin@atomlin.com>, Suren Baghdasaryan <surenb@google.com>, 
- Andrew Morton <akpm@linux-foundation.org>
-Cc: Kent Overstreet <kent.overstreet@linux.dev>, Hao Ge <hao.ge@linux.dev>, 
- linux-mm@kvack.org, linux-modules@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
- Dmitry Bakhmatov <desmitry@gmail.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NOw6DMBAFr4K2zka2C+Kkyj0iCmOvYSN+ssEiQ
+ tw9mPQpR5o3b4NIgSnCo9ggUOLI43CAuhRgWzM0hOwOBiVUKZUq0fSumRZMIaDveIpIWitZmto
+ b6+CYTYE8r2fyVf04LvWb7Jw72Wg5zmP4nJ9JZu9PPkkUeCMtpL/XQkvxbHrD3dWOPVT7vn8Bn
+ KPhm8IAAAA=
+X-Change-ID: 20261226-amdgpu-vrr-flips-e88216abfacd
+To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>, 
+ Rodrigo Siqueira <siqueira@igalia.com>, 
+ Alex Deucher <alexander.deucher@amd.com>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Matthew Schwartz <matthew.schwartz@linux.dev>, 
+ "Mario Limonciello (AMD)" <superm1@kernel.org>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ stable@vger.kernel.org, Dmitry Bakhmatov <desmitry@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798351178; l=3333;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798351200; l=2591;
  i=desmitry@gmail.com; s=20261226; h=from:subject:message-id;
- bh=rDSfPgSC+bHgCI7SUM+RVvJ64oHj3VBXfuZLy7jy0Vc=;
- b=EFrQMsSlAeWKydFhF/C9MHI2xY8tjqYeExUC9Tf0MULva7K7Fyf2dZGGOFg6PSDbJt+hEU6Dk
- bClMWvfHJC2CUmz3ZmnxM1RoE0Fzxv1OZhHsRFeXZ1yRBnrFvDtDBI0
+ bh=t6pkhfYZ1xMWG5z7VSOdNUoBi9+8t06dXf3qDuZKUKA=;
+ b=zSn6yasH/BZEwwf887eQbhpkQhaKlz+QUwwL5FXVVsLtSTO4kP7TsnDRSbq0wvZFCPzZnqYWn
+ +WAZeHYmftDBQQ3Mr/jfFzf0py2UfQwB5PdDS8EftFIf8lf4EnofLMG
 X-Developer-Key: i=desmitry@gmail.com; a=ed25519;
  pk=lJv59z4AIW1AfI0D9dlxK1pliw24aDiWFTmi63+OrQI=
 X-Endpoint-Received: by B4 Relay for desmitry@gmail.com/20261226 with
  auth_id=2000
 X-Original-From: Dmitry Bakhmatov <desmitry@gmail.com>
 Reply-To: desmitry@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Dmitry Bakhmatov <desmitry@gmail.com>
+With adaptive sync, two things make a new frame wait on DCN for up to the
+longest refresh of the display, 33 ms on a 30-120 Hz panel:
 
-The callback of a module parameter may allocate memory. With memory
-allocation profiling enabled, the allocation is accounted to a tag of the
-module, but load_module() calls parse_args() before codetag_load_module()
-allocates the per-CPU counters of the tags. The kernel then writes through
-a NULL per-CPU pointer:
+- since 7.2, a flip that is queued right after the one before it;
+- a flip that comes while BTR repeats a frame, for instance the first one
+  after a key press on an idle desktop.
 
-  BUG: unable to handle page fault for address: ffff88809db24008
-  RIP: 0010:__alloc_tagging_slab_alloc_hook+0xf7/0x130
-  Call Trace:
-   __kmalloc_noprof+0x17c/0x190
-   quirks_param_set+0xd7/0x340 [nvme]
-   parse_args+0x12c/0x260
-   load_module+0x168a/0x1890
+The first showed up as a stutter: a compositor that scans out the buffers
+of a fullscreen client directly commits right after the flip event.
 
-This one is nvme.quirks= with nvme built as a module. When it happens in
-the initramfs, the machine doesn't find its root disk.
+Tested with 7.4.0 on a Lenovo XiaoXin Pro 14 (83LR, Radeon 880M, DCN 3.5,
+eDP 2880x1800, 30-120 Hz). A small program is the DRM master, flips
+between black buffers at given moments and compares the timestamps of the
+flip events. It can be shared.
 
-Load the codetags right before parse_args(). Unload them when one of the
-steps that follow fails; that wasn't needed as long as
-codetag_load_module() came last.
+The cases that the review of v1 asked about were tested as well: a flip
+right after the first one after a pause, around the flip that switches VRR
+on, and on the event of a vblank. None of 4000 flips got stuck.
 
-Fixes: 12ca42c23775 ("alloc_tag: allocate percpu counters for module tags dynamically")
-Cc: stable@vger.kernel.org
-Assisted-by: Claude:claude-opus-5-6
-Signed-off-by: Dmitry Bakhmatov <desmitry@gmail.com>
+KUnit tests of amdgpu_dm: the new one passes, the others pass and fail with
+and without the patches alike. Built as modules, they link.
+
+Not tested: other generations of DCN, DCE, external displays.
+
+Investigated and written with the help of Claude Code (Opus 5.6 Max).
+
 ---
-Tested with 7.4.0 in QEMU, before and after: nvme.quirks=, and a small
-module with a parameter that allocates. Loading, a bad second parameter,
-a failing init function, loading again and unloading all work now.
+Changes in v2, all for defects that sashiko-bot found:
+- 1/2: Take the last vblank that DRM has counted instead of recording one
+  in the interrupt handler. It is known before anyone who waits for that
+  vblank is woken up, also when amdgpu_dm_commit_planes() sends the flip
+  event itself, and it needs no additional register reads.
+- 1/2: Drop the KUnit test. It compared two error codes and did not link
+  as a module, and what it tested is gone.
+- 2/2: Keep v_total_max of an inserted frame from getting one line below
+  v_total_min by rounding, and test that.
+- 2/2: Export the functions that the KUnit test calls, so that it links
+  with CONFIG_DRM_AMD_DC_KUNIT_TEST=m.
+- Link to v1: https://patch.msgid.link/20261226-amdgpu-vrr-flips-v1-0-7e801f9b0810@gmail.com
 
-A callback that frees its memory in .free is still reported as "has N
-allocated at module unload", because free_module() unloads the codetags
-before it calls module_destroy_params(). The same happens today when such a
-parameter is written through sysfs, so I left that alone.
-
-Found when a laptop didn't boot with nvme.quirks=. Investigated and written
-with the help of Claude Code (Opus 5.6 Max).
 ---
- kernel/module/main.c | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+Dmitry Bakhmatov (2):
+      drm/amd/display: Restore flip throttling with VRR on DCN
+      drm/amd/display: Let a flip end a BTR frame early
 
-diff --git a/kernel/module/main.c b/kernel/module/main.c
-index 3fda27a55a..367f4a75fd 100644
---- a/kernel/module/main.c
-+++ b/kernel/module/main.c
-@@ -3616,6 +3616,11 @@ static int load_module(struct load_info *info, const char __user *uargs,
- 	if (err)
- 		goto bug_cleanup;
- 
-+	/* Parsing args may allocate memory in the module, so do this first. */
-+	err = codetag_load_module(mod);
-+	if (err)
-+		goto coming_cleanup;
-+
- 	mod->async_probe_requested = async_probe;
- 
- 	/* Module is ready to execute: parsing args may do that. */
-@@ -3643,10 +3648,6 @@ static int load_module(struct load_info *info, const char __user *uargs,
- 			goto sysfs_cleanup;
- 	}
- 
--	err = codetag_load_module(mod);
--	if (err)
--		goto livepatch_cleanup;
--
- 	/* Get rid of temporary copy. */
- 	free_copy(info, flags);
- 
-@@ -3655,14 +3656,12 @@ static int load_module(struct load_info *info, const char __user *uargs,
- 
- 	return do_init_module(mod);
- 
-- livepatch_cleanup:
--	if (is_livepatch_module(mod))
--		free_module_elf(mod);
-  sysfs_cleanup:
- 	mod_sysfs_teardown(mod);
-  coming_cleanup:
- 	mod->state = MODULE_STATE_GOING;
- 	module_destroy_params(mod->kp, mod->num_kp);
-+	codetag_unload_module(mod);
- 	blocking_notifier_call_chain(&module_notify_list,
- 				     MODULE_STATE_GOING, mod);
- 	klp_module_going(mod);
-
+ drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c  | 12 ++++-
+ .../amd/display/amdgpu_dm/tests/amdgpu_dm_test.c   | 58 ++++++++++++++++++++++
+ .../drm/amd/display/modules/freesync/freesync.c    | 18 +++++--
+ 3 files changed, 83 insertions(+), 5 deletions(-)
 ---
 base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
-change-id: 20261227-module-codetag-params-4a629572dccb
+change-id: 20261226-amdgpu-vrr-flips-e88216abfacd
 
 Best regards,
 --  
