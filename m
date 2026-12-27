@@ -1,74 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.110
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798381580;
-	b=daaBqE6VPvVXFOx3rO4SiXFjZOj4rtnz7bRwm/5prfZQXMl66zXQbJB1zGfQIer3o25o
-	 HkF446FNU3bd1nzZ6i5IKmCap1UW9UGcTtaWijoLVl9wwuJiYKKyFN5KdQXCMV3RpfCpI
-	 aR3Ombs34Xz5qUAYj4NgWb503p8ilawlwnKLL0KX7i/qiy/wgTP0MwADzccjIwCX5swPe
-	 d5TmDUI9WakKebIcVPJ9b/0p+xCylFrUC4ZBH/Xozz3JyOzqiwW0ocClOZpZeYoZGRJEM
-	 vtz5MxzySQFXgORQqYjLlAtsXlWKZM6eHX2AIQr/spYuYWT9RdUMKs1kDPbg7JrA3hA==
+	t=1798382758;
+	b=HgosYQKnnpuHVlX87+hynJy4GzVyvuCO9B2Jk1AyWx1lvCHgsnq7Uza0L4gshH7V4G9K
+	 DyhxBNntAWOMRXM93a0jqQ9Mvj4zIBVF9Ol9nNNwMrQ5uWp3ybTfAf/Kv/DdnFLNNoIyK
+	 UPyo9Pg83vcnemlZu18pBNccXaMrEST9dkx6IPv0orBkA9h2uhFTe62qK2SwCJ9mL8AgI
+	 s+BIWeQNq0im2xwnleM8jAQHIPkGBIImNX2qq0vWjiVzO0H3dqrs6RpKNfxP+4TvCXGxg
+	 VKS0G+FHgVfoTSGIPIhYCmEFVgCWQFJcqYgrYIjLtd2LSjfPi91Fn3WbftBSh2+cM2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798381580;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798382758;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Type:X-Developer-Signature:
-	 X-Developer-Key:Content-Transfer-Encoding;
-	bh=yV+pzN002/1LCn+pOuXp/an7LlRU5yyU2RCmCsn49b0=;
-	b=XFdrUIo5PoyCxnY3WIE/6VDKG/DyoAYS8qIT7wwVRyl1DIaIdYKCqt77wJmxNIYpi0HD
-	 yXZH9TduSLiK3t/jNEZejCknPgkH6VhIbHYIAnH9y+RqkxqQFjNc94ozOmAGyoz2ZbktD
-	 uYgKzp6f8H+tTF08Jh8RhCoVNDRzrJ7UPmbZgl8Ox1uiveVTLYrnc/tuOZyZ4bzmeeaeS
-	 e7d8AW57bDDf0CwkCPcjWgTCpAlcv1wTdvWbViwbBS2BwSylWVwwTcMwexRUPPe3CkeL5
-	 axFIjt7MmqLjdslqRocVJdZsRXUUJaIw+H+IvgtTlv4czatJ/Baa2LYxIKhq8jefPTA==
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=BpkzR08ytvknv4SsJZiYQPlizSaZUhmjwwBcpwpqjJc=;
+	b=H8nysl6VzsnN/pcOGDQzsMg1U842ToaYPeVBpkgDiuQYCxbZULepxoCptejYFniN3Sgh
+	 g+GtGWyl1+qZ2DXkMA4AQbezt55chtj26hClRtuA8GdVZGS/izWX6EY6xNcGU0S+5TbzE
+	 IgkgWU/Te8HmR7W/bvJAtxfbejdu1ZDsUR1hpMG42Wvt1e0B8zCvhr6rCVlkKiO3mQUoj
+	 FpwOl/XMCczzxbJqPXQ6YpJemFq3WYQ+rhehKeo4DTDvHwJfqNjFOQoBByNeM3VEo2dVC
+	 XL4lEs2oiojZ/yz4BThBxJSQ53xN8WbLUoeH4Y+xYgv2ud9j3COKj3aep63G2iXEmiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=debian.org;
-	spf=none smtp.mailfrom=master.debian.org;
-	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.master header.b=F2GIx+PA;
-	arc=none smtp.remote-ip=82.195.75.110
-Received: from master.debian.org (master.debian.org [82.195.75.110])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=OjkOkim3;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3F0A606A31A;
-	Sun, 27 Dec 2026 14:26:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3F0A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=master.debian.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9998D606A31A;
+	Sun, 27 Dec 2026 14:45:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9998D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.master header.b=F2GIx+PA
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
-	s=smtpauto.master; h=Content-Transfer-Encoding:Content-Type:MIME-Version:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
-	In-Reply-To:References; bh=yV+pzN002/1LCn+pOuXp/an7LlRU5yyU2RCmCsn49b0=; b=F2
-	GIx+PA4kHSJMDEf3zPwtSJGglE6bbGdyc+5VDLkSakWSgc5H+eyXnTs0Lhm6jtfDmIYTPK6o7tYcP
-	SfprGuXvw6j5ygjTIfd+6tE8YIwvj7kgknop2tBoOu8+a7CX5NkU2b554Ror8xiQ/78b5+V7ZXaoU
-	3jHn+DkZ/SbJ5FdnxWvL5KoeIOTYTY7fSunRYTKWahQWQnZS2kT3h3S/J36fXAKhvOyZqd0gGL3U8
-	Rl4x0sj2b0rcmvIIrazfAq8H30/l7BwkUfV4uA8bYzvmkHyjWNyztmRszUL6wjR4DsNEMmKTrsb82
-	LFRmW9GGtV5BAHiJLa7TsbQLw97Qkm5w==;
-Received: from ukleinek by master.debian.org with local (Exim 4.96)
-	(envelope-from <ukleinek@master.debian.org>)
-	id 1xhpC9-00Dn7U-1I;
-	Sun, 27 Dec 2026 14:25:57 +0000
-From: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@debian.org>
-To: Florian Fainelli <florian.fainelli@broadcom.com>,
-	Ray Jui <ray.jui@broadcom.com>,
-	Scott Branden <scott.branden@broadcom.com>,
-	Gregor Herburger <gregor.herburger@linutronix.de>,
-	Stefan Wahren <wahrenst@gmx.net>,
-	Eric Anholt <eric@anholt.net>
-Cc: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	Artem Martus <artemmartus2012@gmail.com>,
-	Karl Mehltretter <kmehltretter@gmail.com>,
-	devicetree@vger.kernel.org,
-	linux-rpi-kernel@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Arnd Bergmann <arnd@arndb.de>,
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=OjkOkim3
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Bp
+	kzR08ytvknv4SsJZiYQPlizSaZUhmjwwBcpwpqjJc=; b=OjkOkim32PM1baDSN7
+	CWokXyeYiEUILMI366bnvxkHxOb5qRhx/1xrf9Kq9fptwNXwB7o/G/0zIAYIVtx7
+	hbNwSS8T9v78p+93+4q2NmSCC5n1hvfPJ61/C7EqZS+v6LG5wxJyIYfPA4oaG/Tn
+	qf8kufUyaAnImZdNBt7G0zWyk=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wD3P+FxJDFrLCGdRg--.38900S2;
+	Sun, 27 Dec 2026 22:45:06 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: Richard Weinberger <richard@nod.at>,
+	Miquel Raynal <miquel.raynal@bootlin.com>,
+	Vignesh Raghavendra <vigneshr@ti.com>
+Cc: Zhihao Cheng <chengzhihao1@huawei.com>,
+	linux-mtd@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] arm64: dts: broadcom: bcm2712-d-rpi-5-b: Add fallback compatible for brcm,bcm2712
-Date: Sun, 27 Dec 2026 15:25:37 +0100
-Message-ID: <20261227142537.2488276-2-ukleinek@debian.org>
-X-Mailer: git-send-email 2.53.0
+Subject: [PATCH v2] ubi: fix out-of-range pread()/pwrite() in volume cdev
+Date: Sun, 27 Dec 2026 22:45:04 +0800
+Message-ID: <20261227144504.2042860-1-zihengw03@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -78,73 +63,92 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2489; i=ukleinek@debian.org; h=from:subject; bh=Yo+W0KJYMp0fb2DOlSpFOzggFSe3/hXU0zv1c9JCEVM=; b=owEBbQGS/pANAwAKAY+A+1h9Ev5OAcsmYgBrMR/hhgPCz6LzSl1X2ny9uKA0p0285QB+23/7h bj5sbb+AryJATMEAAEKAB0WIQQ/gaxpOnoeWYmt/tOPgPtYfRL+TgUCazEf4QAKCRCPgPtYfRL+ TnpKB/41deNj2QYGqI8vNNToTQoPLlcpLj3QrerxPo7g032G6iqkMbpi20P3i3qO+iUHw66YBVp VlxqADRJUAa84SHVMLEW+YSXoshJgjFeLCl/JRpQOp6QWzrAFKUpWiU5yFoJ8NBgx73WTLZ7Jou MVtzX1HyonpZg5+hJ8WI/7Rs7W9hb40ZBLhETaAKQXapgn3DV1IKhX/oxCT0QrKf26tdxVg7ccD T3mKrkLlSaYo/SPdbcDcfIcwOKKKGD75fsW8f3/t19szbVBXkae5rFGiod+R8svIQ8KtTVfGbIV 0vHWvH1uezIZ7p+efS6Lx1eQ9OHxWWs+L8xbkSvWJ1q+e2HA
-X-Developer-Key: i=ukleinek@debian.org; a=openpgp; fpr=0D2511F322BFAB1C1580266BE2DCDD9132669BD6
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3P+FxJDFrLCGdRg--.38900S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxAw1DJr1ktw4ftF4UWF4fuFg_yoW5AF1fp3
+	ykJFySyr18tF47ArnrGanxZw17Ww4qy3WftFWkJ3ZxZFnF9r4Y9a45KFy5tFy8Kas3Ar4U
+	XFWqgF4fuF4UZr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UXYFZUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7hNMnGsxJHOTSgAA35
 
-Without brcm,bcm2712 the bootrom loader on my rpi5 logs
+vol_cdev_read() treats only *offp == vol->used_bytes as EOF, and
+vol_cdev_direct_write() does not check *offp >= vol->used_bytes at all.
+vol_cdev_llseek() uses fixed_size_llseek(), but pread64()/pwrite64()
+can pass *offp > vol->used_bytes. The following clamp then underflows
+count because count is size_t:
 
-	...
-	 88.65 Read bcm2712-d-rpi-5-b.dtb bytes    27088 hnd 0xafb
-	 88.86 dt-match: compatible: raspberrypi,5-model-b-d0 match: brcm,bcm2712
-	 88.87 dt-match: compatible: brcm,bcm2712-d0 match: brcm,bcm2712
-	 88.80 DT: bcm2712-d-rpi-5-b.dtb does not match compatible string brcm,bcm2712
-	 88.87
-	 88.88 The installed operating system (OS) does not indicate support for Raspberry Pi 5
-	 88.95 Update the OS or set os_check=0 in config.txt to skip this check.
+	if (*offp + count > vol->used_bytes)
+		count = vol->used_bytes - *offp;
 
-and then fails to boot. While some people report that os_check=0 makes
-the machine boot, it doesn't for me. Instead of reverting the commit
-that switched from brcm,bcm2712 to brcm,bcm2712-d0 add the former as
-fallback.
+The oversized read or write walks past the volume, and
+ubi_eba_read_leb()/ubi_eba_write_leb() index
+vol->eba_tbl->entries[lnum] with an out-of-range lnum.
 
-Fixes: ef76568f5191 ("arm64: dts: broadcom: bcm2712-d-rpi-5-b: add compatible")
-Closes: https://lore.kernel.org/all/ay5oircIf0RCLGqV@monoceros
+Treat *offp >= vol->used_bytes as EOF (returning 0) in vol_cdev_read().
+In vol_cdev_direct_write(), return 0 for count == 0 and -ENOSPC for
+non-zero writes when *offp >= vol->used_bytes, matching mtdchar_write()
+and blkdev_write_iter(). Clamp with count > vol->used_bytes - *offp so
+the subtraction cannot underflow.
+
+Found by LLM-assisted static analysis.
+Compile-tested with W=1 on x86_64 and tested in QEMU with KASAN and
+lockdep using nandsim and UBI_VOL_PROP_DIRECT_WRITE; not tested on real
+hardware.
+
+Fixes: 801c135ce73d ("UBI: Unsorted Block Images")
 Cc: stable@vger.kernel.org
-Signed-off-by: Uwe Kleine-König <ukleinek@debian.org>
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
 ---
-Hello,
+v1 -> v2:
+- In vol_cdev_direct_write(), return -ENOSPC (instead of 0) for
+  non-zero writes at or past vol->used_bytes, while keeping return 0
+  for count == 0 (reported by Sashiko AI review).
+- v1: https://lore.kernel.org/r/20261227095120.1925434-1-zihengw03@163.com
 
-I'm unsure if the binding change should be in a separate change, but as
-then both commits should go in together, it feels right to update both
-binding and dts in lockstep.
+ drivers/mtd/ubi/cdev.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-Best regards
-Uwe
-
-
- Documentation/devicetree/bindings/arm/bcm/bcm2835.yaml | 1 +
- arch/arm64/boot/dts/broadcom/bcm2712-d-rpi-5-b.dts     | 2 +-
- 2 files changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/Documentation/devicetree/bindings/arm/bcm/bcm2835.yaml b/Documentation/devicetree/bindings/arm/bcm/bcm2835.yaml
-index 7ad6583f7fae..a0f61ede0065 100644
---- a/Documentation/devicetree/bindings/arm/bcm/bcm2835.yaml
-+++ b/Documentation/devicetree/bindings/arm/bcm/bcm2835.yaml
-@@ -34,6 +34,7 @@ properties:
-           - enum:
-               - raspberrypi,5-model-b-d0
-           - const: brcm,bcm2712-d0
-+          - const: brcm,bcm2712
+diff --git a/drivers/mtd/ubi/cdev.c b/drivers/mtd/ubi/cdev.c
+index 8dd005ef376b..0be308e6d8df 100644
+--- a/drivers/mtd/ubi/cdev.c
++++ b/drivers/mtd/ubi/cdev.c
+@@ -189,13 +189,13 @@ static ssize_t vol_cdev_read(struct file *file, __user char *buf, size_t count,
+ 		ubi_err(vol->ubi, "damaged volume, update marker is set");
+ 		return -EBADF;
+ 	}
+-	if (*offp == vol->used_bytes || count == 0)
++	if (*offp >= vol->used_bytes || count == 0)
+ 		return 0;
  
-       - description: BCM2835 based Boards
-         items:
-diff --git a/arch/arm64/boot/dts/broadcom/bcm2712-d-rpi-5-b.dts b/arch/arm64/boot/dts/broadcom/bcm2712-d-rpi-5-b.dts
-index ae4b7c587dbc..b8ebf75a4bd4 100644
---- a/arch/arm64/boot/dts/broadcom/bcm2712-d-rpi-5-b.dts
-+++ b/arch/arm64/boot/dts/broadcom/bcm2712-d-rpi-5-b.dts
-@@ -4,7 +4,7 @@
- #include "bcm2712-rpi-5-b.dts"
+ 	if (vol->corrupted)
+ 		dbg_gen("read from corrupted volume %d", vol->vol_id);
  
- / {
--	compatible = "raspberrypi,5-model-b-d0", "brcm,bcm2712-d0";
-+	compatible = "raspberrypi,5-model-b-d0", "brcm,bcm2712-d0", "brcm,bcm2712";
- 	model = "Raspberry Pi 5 d0 Stepping";
- };
+-	if (*offp + count > vol->used_bytes)
++	if (count > vol->used_bytes - *offp)
+ 		count_save = count = vol->used_bytes - *offp;
  
-
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+ 	tbuf_size = vol->usable_leb_size;
+@@ -264,13 +264,18 @@ static ssize_t vol_cdev_direct_write(struct file *file, const char __user *buf,
+ 	if (vol->vol_type == UBI_STATIC_VOLUME)
+ 		return -EROFS;
+ 
++	if (count == 0)
++		return 0;
++	if (*offp >= vol->used_bytes)
++		return -ENOSPC;
++
+ 	lnum = div_u64_rem(*offp, vol->usable_leb_size, &off);
+ 	if (off & (ubi->min_io_size - 1)) {
+ 		ubi_err(ubi, "unaligned position");
+ 		return -EINVAL;
+ 	}
+ 
+-	if (*offp + count > vol->used_bytes)
++	if (count > vol->used_bytes - *offp)
+ 		count_save = count = vol->used_bytes - *offp;
+ 
+ 	/* We can write only in fractions of the minimum I/O unit */
+base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
 -- 
-2.53.0
+2.43.0
 
