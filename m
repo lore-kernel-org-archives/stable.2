@@ -1,95 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798369815;
-	b=Ok9Stp+lLuFoL3DT5r/2oW80i/17ch+IjnWP69X+OyLeri3kh6T7fd8EoGJLbcXkPCBb
-	 jbeWB/je52RoLX6Cf03t2eKK3xLEx1In2bMNUVIU4aIQfW45ha3HYm5pZLAwU8MxwcKLp
-	 UCA/YtrJnA6Go5iCV4u4EyPq5zCgBWESn/pqPUIzxZKwlXkZHRExkGfkjYZi47Oa82Rbi
-	 1wQbdes8xN75avl0AVZFfyCYjEDMM0WEwwW+VWs4M1l7me1Z2W/G7g4sK2RAmf81lgOnk
-	 +6hzHWY76W0XV4+gsL4Eak/q4DIy8tvp7Za9eSaIv+UKB6kztJfkae6G9t384Y2FihQ==
+	t=1798371208;
+	b=w1a0F8gjam/FyQbeezJy4dcNEqhs9JlJq5iE8No5b8aIOJRBaB5bl1FT5Z8zdR1Jn/Wg
+	 zcFfJKDq9eFLeintH9e0V7kjB7cl8lhhQCcJcjAywEHX9X3wfzOB1reRP2cGUPHgV7Rnv
+	 rankyZXa+ziw8x+WKEi2hDlCIvAO+xPNHycoUZFbhJdBz/MuEX/nV5dHwAcOCB2uMsun0
+	 OZhREF6NPsjnx+A7nVRNFXdSwK3xBPM1gZ15wxI72BgIDtfCetkVqR/xkLuQtTfVNZGMZ
+	 Ur4N38ZiMDEzh6coqsrmoMLqAQ5q+BFFCAeOg4qw5sqWZXd1HxLQIjNNx7f1PAXBoJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798369815;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798371208;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=1pbrSBQfKzwSEzDv8dxi/5X3UxUwkKywwQ6NCDe510Y=;
-	b=KQGvW0HDXkEzJb7COCsBbI1xCy15p2acIdJs6UT7RDYWwG7xuYS+tJVmcSa9ezB0K3w4
-	 pX9ITH0ehn5jQBU6X9QM2v1O7rgbAc7k9SVHAqEhV8xplq92hE94SwuPpzbbC5bZnSmiz
-	 06NFkFdPBFsXxSThOoRfDV07ZbyU/4n+ahw6a7A25mATui8yy5G+p6CsU56KF2B77Tq6x
-	 1tAwKJliNJ928L+LbIydWkCraqXKwPEERKTa2T7AiOi5TFHZ+juzHLOzCPlwSy2pz+OKR
-	 rFVD5NeRC7dFlFdInQSmno+ebvs4ibrAH9RoMWs5/1UbaHv0/YbwMAcbroFYGgy6Szg==
+	 From:X-Google-Original-From:Content-Type:Mime-Version:Subject:
+	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
+	 To:X-Mailer;
+	bh=bQFo25PNaU1hJCi41np1C31OpXMf2WCp1IqPneVF9es=;
+	b=LrjfL+WPwEBCpCBqpp5jx7FWoEhIcFAumCyPVCOxnxGeWi1zWv43CvmmFL7j6/hiCdDy
+	 a2DuX3mvR7KEH7pVeR6wrUWMSbsY+OpAYXsW8K/zfucr+ePOg5Oyx+E7jzNySjERfjnr+
+	 a3TiRCftYTDpiXakf4PlQpo+jTPTB/oIxb/izW800mn5ssZHRcpaPTlcLl1Iifi7i7Z4U
+	 4c2omqbUfloc+4nYCKFdlegmkArVS2+3S62lRQGbwNgOCGomeSsUJ2006mxBbhfSRx2kS
+	 3YxxcLXyPdJy/H/FZhyFGgfW/4Vy/wauiuaoGtMw16pFxFFM1/ziScy7oiyJtGRPXOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HmlwwtWe;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v7CYYsqH;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE1DD606A31A
-	for <stable@vger.kernel.org>; Sun, 27 Dec 2026 11:10:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE1DD606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC548606A31F
+	for <stable@vger.kernel.org>; Sun, 27 Dec 2026 11:33:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC548606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HmlwwtWe
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bd84544573so30709245e9.0
-        for <stable@vger.kernel.org>; Sun, 27 Dec 2026 03:10:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v7CYYsqH
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4ef5f92842eso3284172f8f.3
+        for <stable@vger.kernel.org>; Sun, 27 Dec 2026 03:33:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798369813; x=1798974613; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1pbrSBQfKzwSEzDv8dxi/5X3UxUwkKywwQ6NCDe510Y=;
-        b=HmlwwtWeOGv+EQOV1WtKSZOZ9BuLAcNv0Bdv3Fo9ky1BtBTHz2GCIC7r1O5dPr8bGb
-         5/U7dZQQZdnWydBWcmb97u81bmw+p/mSEXWMxDyq3owp57j8Lm06jQO+9TPwFd0j8AQw
-         JsfYAMiNE/XzsjMMdnEcQvzRiHK2dsPAxtsGBAprUJKprr2zCPfy5Q5ZMtvLpJHrx+hq
-         KUHz60SpOgA/64PKc8hF2Fuyu1xIkC800Ibo96aehT9pD7xHfz/XvzGnobdcewk4Uwym
-         LH5Nl7TwETc7CGyvb2LuZAWv4U1VjE0y7VRPB809xCPhVDgQ5r2OdqrN5Pbow5oiJdJP
-         84cw==
+        d=gmail.com; s=20260707; t=1798371206; x=1798976006; darn=vger.kernel.org;
+        h=to:references:message-id:content-transfer-encoding:cc:date
+         :in-reply-to:subject:mime-version:content-type:from:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=bQFo25PNaU1hJCi41np1C31OpXMf2WCp1IqPneVF9es=;
+        b=v7CYYsqH66IDfcMYXuepBXqAKoqPg3Mxvo6poRu4/LRWkIvxHNojVUZQVYHpHA5k+w
+         CRFLg90cqQjrag8Z1l3VA058llOGxjp9a/mlCtMxY5MbWsEHtp2D5N4WsbsQmBhgb9/o
+         rm8Qa96+WcbMfZqwXR1MupvjOMGeC4hegyRYEK2GmayYCihQ8dZ6Ebbrex0keBYNzyUJ
+         3bnNpGa9mc6LykO1b2VVXA7QOKOqJYx4N2HfgdN5/hBfvEf9q2TSQKNcj4NV7MydghOK
+         6WFy1lPngeg4TC7v94Be/sLaR1NDI+OW19X//YAkks8wY7O8H22j+xUyPariXLHsH/Cb
+         CWSQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798369813; x=1798974613;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1pbrSBQfKzwSEzDv8dxi/5X3UxUwkKywwQ6NCDe510Y=;
-        b=LtvjoWIRWLIri+OiNyENXZZQH4T4XYU/hUh25a47sqoh/JH9+HnfK4mQw+Acmc0qu3
-         HeZKrBASfHiYrre5fT5hGAUlzMh92DsZ2HKHtHTWpAUqeGXFWv/SbjWrGsKxwX0J1KKS
-         poSumQOnWPX1gGZs0AiFCZDPwJawrp8TDVcQb05H6Bj24iqFJyKghSKTxmYE6WESDTyR
-         flX4YWlLYgxuZwnXFD6jUi8M/dA/QpFNY6wPGgr6YE4DRmDOGXbXuhte7U3cB/BFplM0
-         GPECC4/ImtCg0H071ubsGxIEbH8l3H++V7+zcNCzNKRzOJ6rAkCQpeLG9GDWllVT7paV
-         J8Tg==
-X-Forwarded-Encrypted: i=1; AL+hErFSQzo9uWdRCCoAv7zFsR/PdyWW4aHhc1ijkiYOP67LyGTjyLNu7keej7yWnzd6WBz13GRgNDE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEkKRDsSNNB3a9EewZnaGvMHeIJ2TvEy0wQZ3LfAvwdNoA2WVjl
-	8Epd66iwHc2/mFRanD4hRjBRpVx6gtQThjkQt2dygzhnFbFHM+7dyCu5
-X-Gm-Gg: AZFdTZdRkPBscPixBOacrpwv4Lb+4Fzfj05uM/whZfUhOD5RSb8til3vOd2EgRMxnmS
-	mrHfRMUVXdkRAmufonZZp57YXCm1A0IyuAZWMaePNfQ6k9YE8apde2sW1wLeBZHQqD45LqCh7I4
-	zxkliFXecr4JZquaYF9SX1ekJZ9+dn2APfi9dhlheSv1NvQUWv0FUZ0heDxMB0qTq9la5WCOwrk
-	m0DZT3ypB9srqKMRC6cj+2lNIoZlBUR+pzJDsyiiMYRLwjioDrHS1BV+rMY2sIEQye68WhbtR6z
-	S3VnqvJ9VM96FK0b5CnyRhKoAZfV486pT+UHSMQjX0QPTxW2c+br/Zexo4k+b0pFTJBu4pVOk1Q
-	VhQ8j6IA5fijLG9sPHqdhPSaM1IvnkoUL0ofG22Hk9K3Q426w6uTyUrh0hGaMWsyxwhIHoO69FS
-	BOfGpLXWZXVMWlwRyI75o57UPbX5/2VFXvzhyYY9U5fCJN9yvwP3m3+UM6hXlJMndK+24LFTMsG
-	LH8qibaiRrYMP6JApLp+Nr+seEmvj4X/SeSanizyxW6UWfPrV+aYJ9HI4h+WGm9rltJBdXgu2Gg
-	ALQbbfXwCZIJII0WILMJ0HSOGuS4Z5Zi7hY//gAf9WLhWpux+/1ORn/f7Y20ZTgSrsDbBQyIOlO
-	jZP9IQx3mLKW/b2rkiRJNXG0q01PAp3azQF5HOFg0DAk=
-X-Received: by 2002:a05:600c:3b9d:b0:4bd:ca55:7184 with SMTP id 5b1f17b1804b1-4bdcf85be56mr269671245e9.3.1798369813195;
-        Sun, 27 Dec 2026 03:10:13 -0800 (PST)
-Received: from localhost.localdomain ([2a02:587:9814:0:e5cc:6901:e77a:a1a7])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2f8c51sm636249065e9.6.2026.12.27.03.10.12
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 27 Dec 2026 03:10:12 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798371206; x=1798976006;
+        h=to:references:message-id:content-transfer-encoding:cc:date
+         :in-reply-to:subject:mime-version:content-type:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=bQFo25PNaU1hJCi41np1C31OpXMf2WCp1IqPneVF9es=;
+        b=Wbqlq7BJ6LRafeRlas8wYZ7g3wLGQ3N5g3hrvdQ+rNm3jfUby96s8kJ1DfByUb7sIu
+         Vpn4UOCTq1IL8R1FFpf3wZfFzP5m1weqw8mcYQY1o1ue7zoiIl7Sn1+LwS30mfnNLCO1
+         ve0VrEKVOB3x6lxww8NNvbc6IoErJV44gebmWpDkH3eokGSnPPmqPmmzRp8R8YW/a0DK
+         jLOdFkwDdmexrwweijbHOzbfAYdFDk/npFwSn9zuFVJrQaeQmloLNCfc1WlYY/2BuSak
+         48aRlrWmL3Zw68qG7pigdFgG1t1boPbaie5HmE71tnnljxXKQX4JlU0KBssO/bhkET3r
+         zOBg==
+X-Forwarded-Encrypted: i=1; AL+hErHtc6qbGV5BsN3mTEdGWzms67OLEjv3BDRyeHuurs9Pd7axsCqzyx6OVX2YRLgt624MZZi0PHc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFCcCzhKvz7pGVvyXTnaLAFutex9WBDgDh1m2G/po3hD/9DG+Uz
+	IDXanMEKJeBWYZcUpCc9Xz3AITlEYiq/HWMiBvV9H2QfU4tm+JH0Rmuz
+X-Gm-Gg: AZFdTZc2DFlLNGv2EKSGs5MQhgYdIRUP3o4c3AAUtQQzZmsXKjJdvXYIp984MkM+PRK
+	P7rxTaAn3Mzh/ScO48pu8VqXxG7nAHG7tm5LVjW6qNUhKyzCqLLVN5F5D+kQcodcBS9VlLnPqxW
+	DMpNYDM/YhUWecZtM0TRshU54H79jF8lg50DS9IFF1oE+rnmsGsJVyk1pwuOeTs5oh556urWY0m
+	84nwjhLARM1WW6IY6hXOpEXeUYtA4PGFXh/rv+DOqWfF+f7cyqd6a05wmmSGIeGNJzBbCEKdbnc
+	pHLNYf46wtXY77KTyEuJvkr9wbCXYEDXkgMEabcRiS8pD3dsApb8pgYqEwtumq1KyYc3BlnDVVl
+	c0LbER51rcllJRq4WP3MY167Tjs8tktVt0+fb4kR2bZUzMD9QOcIEqEDDCjkgIHTHh3vl4C4reG
+	PugJ8j4/CIUGpX2NDv8TXO/PIq4R7zPghR7mO8jCI2oLIiNacn6YaGDijidJXNDW2ugZKwKURP8
+	/r7bFp6dXpK6fG5XTRYDLj0EgofrF7dyZ/g/EalBl2RlbSlSolHFf2wJetkOeUPxobrzssbUIPm
+	cuTQg8wTLcGzOYFkqX33a02VCj0NtYTrXDMTXJI2AXv9z3pNq0yKYqgvfK4r4E5HGjs1yxao6v4
+	tLvdJ/DjQcFsAv3BtUeAKrJRDAk7izTsn0uJ1
+X-Received: by 2002:a05:6000:1862:b0:4f1:53ab:1c66 with SMTP id ffacd0b85a97d-4f1670aeed5mr3752424f8f.1.1798371205975;
+        Sun, 27 Dec 2026 03:33:25 -0800 (PST)
+Received: from smtpclient.apple ([2a02:587:9814:0:e5cc:6901:e77a:a1a7])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f14e68a5c3sm22051209f8f.3.2026.12.27.03.33.25
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Sun, 27 Dec 2026 03:33:25 -0800 (PST)
 From: Michail Andreas Michalopoulos <mike.michalo@gmail.com>
-To: linkinjeon@kernel.org
-Cc: senozhatsky@chromium.org,
-	tom@talpey.com,
-	chenxiaosong@chenxiaosong.com,
-	icb@fastmail.org,
-	linux-cifs@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2] ksmbd: clear the cancel callback under request_lock
-Date: Sun, 27 Dec 2026 13:10:09 +0200
-Message-ID: <20261227111009.78925-1-mike.michalo@gmail.com>
-X-Mailer: git-send-email 2.56.0
+X-Google-Original-From: Michail Andreas Michalopoulos <Mike.michalo@gmail.com>
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -98,129 +93,46 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.700.51.1.1\))
+Subject: Re: [PATCH v5 1/2] ksmbd: do not turn the ACL mask into group
+ permissions
+In-Reply-To: <20261227110742.78810-1-mike.michalo@gmail.com>
+Date: Sun, 27 Dec 2026 13:33:14 +0200
+Cc: senozhatsky@chromium.org,
+ tom@talpey.com,
+ chenxiaosong@chenxiaosong.com,
+ linux-cifs@vger.kernel.org,
+ stable@vger.kernel.org
+Content-Transfer-Encoding: 7bit
+Message-Id: <75D781B0-6A52-44DC-BC02-7988748F6725@gmail.com>
+References: <20261227110742.78810-1-mike.michalo@gmail.com>
+To: linkinjeon@kernel.org
+X-Mailer: Apple Mail (2.3864.700.51.1.1)
 
-release_async_work() unlinks the work from conn->async_requests under
-request_lock, but then clears cancel_fn and frees cancel_argv after
-dropping the lock. A blocked lock is still on conn->requests at that point,
-and stays there until the request is finished.
+Hi Namjae!
 
-An SMB2_CANCEL without SMB2_FLAGS_ASYNC_COMMAND looks the request up by
-MessageId on conn->requests. smb2_cancel() holds request_lock while it
-runs the callback, but nothing stops release_async_work() from freeing
-cancel_argv, and smb2_lock() from freeing the file_lock it points to,
-in the meantime. When a blocked lock is granted while the client
-cancels it, the callback uses freed memory:
+Sashiko has a point on 1/2 that my commit message does not cover. It says
+which checks of vfs_remove_acl() are skipped for SELinux and Smack, but
+not for EVM and IMA.
 
-  BUG: KASAN: slab-use-after-free in smb2_remove_blocked_lock+0xaf/0xc0 [ksmbd]
-  Read of size 8 by task kworker/u17:0/41
-  Workqueue: ksmbd-io handle_ksmbd_work [ksmbd]
-  Call Trace:
-   smb2_remove_blocked_lock+0xaf/0xc0 [ksmbd]
-   smb2_cancel+0x5f0/0xa50 [ksmbd]
-   handle_ksmbd_work+0xaba/0x21e0 [ksmbd]
-   process_one_work+0x8f9/0x1880
+For EVM there is one difference. If a file has an immutable EVM signature,
+vfs_remove_acl() refuses to remove its ACL. With this patch, the ACL can
+be removed if the owner, group and mode stay the same. If any of them
+changes, notify_change() still refuses it.
 
-setup_async_work() has the matching problem. It sets cancel_fn and
-cancel_argv without the lock, so a cancel by MessageId can see the
-callback before its argument.
+I think this is minor. The old code already set the new ACL with
+set_posix_acl(), without these hooks, and nfsd does the same. The EVM
+checksum does not go stale either, as it does not cover POSIX ACLs.
 
-Set and clear both fields under request_lock, and free the argument
-after they were cleared. A cancel then either finds no callback, or
-finishes running it before release_async_work() returns.
+This is from reading the code, I have not tested it with EVM.
 
-The report is from a test kernel in which the two paths were made to
-overlap.
+On 2/2, Sashiko is right that there is a small race. For a SID with only
+deny ACEs, the current mode is read before set_info_sec() takes the inode
+lock, so a chmod at the same time can be lost. I can fix that in a v6, or
+in a patch on top.
 
-Fixes: 3a9b557f44ea ("ksmbd: delete asynchronous work from list")
-Cc: stable@vger.kernel.org
-Signed-off-by: Michail Andreas Michalopoulos <mike.michalo@gmail.com>
-Reviewed-by: Ian Bridges <icb@fastmail.org>
----
-v2: comments only. Say why the cancel callback is installed under
-    request_lock, and that the work must be off fp->blocked_works before
-    release_async_work() (Ian Bridges). Add Reviewed-by.
+For EVM, I would leave the code as it is and only mention it in the commit
+message if there is a v6. Please tell me which you prefer.
 
- fs/smb/server/smb2pdu.c | 34 ++++++++++++++++++++++++----------
- 1 file changed, 24 insertions(+), 10 deletions(-)
-
-diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
-index 3d4045176db..45c433fc2e0 100644
---- a/fs/smb/server/smb2pdu.c
-+++ b/fs/smb/server/smb2pdu.c
-@@ -1322,14 +1322,22 @@ smb2_get_name(const char *src, const int maxlen, struct nls_table *local_nls)
- 	return name;
- }
- 
--/* Link a fully initialized async work item unless the connection is closing. */
-+/*
-+ * Install the cancel callback of an async work item and link the item, unless
-+ * the connection is closing. The callback is installed under request_lock,
-+ * because the work is already on conn->requests and an SMB2_CANCEL that names
-+ * its MessageId could otherwise see the callback without its argument.
-+ */
- static bool ksmbd_conn_link_async_request(struct ksmbd_conn *conn,
--					  struct ksmbd_work *work)
-+					  struct ksmbd_work *work,
-+					  void (*fn)(void **), void **arg)
- {
- 	bool linked = false;
- 
- 	spin_lock(&conn->request_lock);
- 	if (!ksmbd_conn_exiting(conn) && !ksmbd_conn_releasing(conn)) {
-+		work->cancel_fn = fn;
-+		work->cancel_argv = arg;
- 		if (list_empty(&work->async_request_entry))
- 			list_add_tail(&work->async_request_entry,
- 				      &conn->async_requests);
-@@ -1352,14 +1360,10 @@ int setup_async_work(struct ksmbd_work *work, void (*fn)(void **), void **arg)
- 	}
- 	work->asynchronous = true;
- 	work->async_id = id;
--	work->cancel_fn = fn;
--	work->cancel_argv = arg;
- 
--	if (!ksmbd_conn_link_async_request(conn, work)) {
-+	if (!ksmbd_conn_link_async_request(conn, work, fn, arg)) {
- 		work->asynchronous = false;
- 		work->async_id = 0;
--		work->cancel_fn = NULL;
--		work->cancel_argv = NULL;
- 		ksmbd_release_id(&conn->async_ida, id);
- 		return -ESHUTDOWN;
- 	}
-@@ -1374,15 +1378,25 @@ int setup_async_work(struct ksmbd_work *work, void (*fn)(void **), void **arg)
- void release_async_work(struct ksmbd_work *work)
- {
- 	struct ksmbd_conn *conn = work->conn;
-+	void **cancel_argv;
- 
-+	/*
-+	 * The work may still be on conn->requests, where an SMB2_CANCEL that
-+	 * names its MessageId can find it. Clear the callback under request_lock,
-+	 * which smb2_cancel() holds while it runs the callback.
-+	 *
-+	 * A close runs the callback under fp->f_lock only, so the work must be
-+	 * off fp->blocked_works before this function is called.
-+	 */
- 	spin_lock(&conn->request_lock);
- 	list_del_init(&work->async_request_entry);
-+	work->cancel_fn = NULL;
-+	cancel_argv = work->cancel_argv;
-+	work->cancel_argv = NULL;
- 	spin_unlock(&conn->request_lock);
- 
- 	work->asynchronous = 0;
--	work->cancel_fn = NULL;
--	kfree(work->cancel_argv);
--	work->cancel_argv = NULL;
-+	kfree(cancel_argv);
- 	if (work->async_id) {
- 		ksmbd_release_id(&conn->async_ida, work->async_id);
- 		work->async_id = 0;
-
-base-commit: 77633aa6d1cdda99a1279d2697a6c525937a5b56
--- 
-2.43.0
-
+Best,
+Michalis
