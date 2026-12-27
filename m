@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798365263;
-	b=dpiwxYH0GzArQSqdh8z1L5Vy7BDHjrdzN3/WrIpU4SxojG8pXnCbHQbfZrcAYEOcTllZ
-	 NJMeCsi0DkUZOV/nRrixQULYqnGk7Y3gZ12sHWzPxGE89Tr04dsePofuup23136paznZS
-	 c1I8TjhzSEs94v+S6sVH1TGTShfrSMbXzwG9+0OcmfJ+KjbHubCZ6XcOHsDb0R3juunaK
-	 pm7EzVKpYI1vxGeTCMfYsA/4pAB18SCic9D74bliUgi0w2VVTtMbvcux5kl4brpnSqZyU
-	 2ujxfPFUPgWxT8VLu3kE5eTRMzgJsZxaUbRNUTv8AOKOachvmf0/Y0+snOYMYWV4QRw==
+	t=1798365287;
+	b=NQqEI4RTq+A7lD/4f5SGdCiqHR92e32FbEM/8+r1ZSTSgc8c/XpjIa4S7Giu+wN5Cz6T
+	 /xLiyfVACxJcf/gOuf+idiLcFA92qSdAgJB6Ri70cB/DnsYlGkVDaD+Go4BMeuSyRBYgk
+	 uCfnYPkv0dtnVB+sbA/qGJyx+Zl3BWFGlbw9P3x675pMQoWErRpuoNHakbpLY4ZqlIsOK
+	 +oxjWpQoV0LGvl9l0T3aUFpXPyuNYVOU4txFhDaXt/DlMipKwbLYDfOF5qAe+qoAQ1NXp
+	 YhPHvzMdYaRwI/m6PR3x2tkbudWr5alkyESsjeodX/s9V8s34RW1FKtkbVT7+6IPiSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798365263;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798365287;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=C/KaRsg97CK5H/VIiWSDaaomrQRFcVLZzu2AY5rna3k=;
-	b=fjB8vpRvmKgE/Fl95Ac1apa3Jp4p9oqNiUX4/X3qMZmrorwtGV923YtuoeNeFRN/p7YU
-	 9ASy+e/wa06U6NdMi5SbZTQUDdcRV7ocdu5tLE97tkXnu+FHYAuhh0xw3xNRXBhA8iE59
-	 yqMr/2K2SscLnabWvltj4uzAmkFwAy5iwn9Op/iZE8Fj98kpX+xXL1aJ3KHfH9tHETYtm
-	 KurfouBSfvxwC25Q97aaqeiaNXoO7dK20mI06hXXt7HHSevTweowCKKdDDIxoIlMw7qJc
-	 qspWMxpEfyhZiIdxI63RnHIBX9euY1BEPCqN7M7Zu4s0TWTRi6R4Gff0e/7FrkDpkVQ==
+	bh=/tg6OazJPVwCmwiK8Dv/urPXSZEji9KJmMkSOdxxD94=;
+	b=p58ul2s9bk5/MkdDfLH43+dfShfg4qSFgiaU+8Sd7KaePGm/opvetIJ4I5eRA0rhkhlT
+	 NkEjTt0KkAlcHNfGQDG/+1nHidB8YGdjyGRsd6I7HsFTI31WHyaj3Ix3vKhEJTDKOyvsr
+	 dNfseV4akfZ3i1FPIlcxxV34CpMLpEFE41/cMf0ZWRhjv+UWP2/XHC9lmqcaqDD65E9GQ
+	 sft1OG6uXhdJpsDWMqhBvw2QDPcLUh9hdlEex2E9idKcDF+7Xi6vRQu2g4744VQaROo3q
+	 3xDngep7JbT9OWHMwqb3w6JFUmnQj/E/dSgXuIPhTCgYtxIQ7HGz7qLvQqGpcfoHQeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Quju5JN3;
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=HlPFpaT8;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE667606A31F;
-	Sun, 27 Dec 2026 09:54:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE667606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93A55606A31A;
+	Sun, 27 Dec 2026 09:54:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93A55606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Quju5JN3
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=HlPFpaT8
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=C/
-	KaRsg97CK5H/VIiWSDaaomrQRFcVLZzu2AY5rna3k=; b=Quju5JN3DWFLNIB8uq
-	oAtqSdB7N9iDUddqlM7/M2PNqGbqXoBZ9ud1R91gnu6jqtrUtAKSVAokupBkUO3z
-	BM0wDFCwuwvqOca/O6Ug1ep/3Nk0pn6wH4qDkzYlaYIdo43b8ITC1UW4DJev0sCT
-	rpK/Qcb+DKpZkzZBN7XGj9yaQ=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=/t
+	g6OazJPVwCmwiK8Dv/urPXSZEji9KJmMkSOdxxD94=; b=HlPFpaT8StvXlYHtW3
+	auu3O0ozLKeQl7ElhnDp3MOTRDcviwKkiuVykOFuD6WPgUqlYzZyohstB5+sPpb6
+	E/gRS6gNi+laPYBlza1KKYHGybqOyAOFUV+0RykwyBiJu+mMrxYHMkob/UpIlKW0
+	iL/UNG1Obyo05JuLnHYnFQuu4=
 Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wD3t3814DBrTsMeSA--.32750S2;
-	Sun, 27 Dec 2026 17:53:57 +0800 (CST)
-From: Junlin Li <junlin_0118@163.com>
-To: Alexander Usyskin <alexander.usyskin@intel.com>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-kernel@vger.kernel.org,
+	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wD3X+1a4DBrKTVJRA--.32806S2;
+	Sun, 27 Dec 2026 17:54:35 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: Jason Gunthorpe <jgg@ziepe.ca>,
+	Leon Romanovsky <leon@kernel.org>
+Cc: linux-rdma@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] mei: gsc: call mei_register() before IRQ and polling setup
-Date: Sun, 27 Dec 2026 17:53:57 +0800
-Message-ID: <20261227095357.1925869-1-junlin_0118@163.com>
+Subject: [PATCH] RDMA/nldev: avoid NULL netdev deref in monitor error logs
+Date: Sun, 27 Dec 2026 17:54:33 +0800
+Message-ID: <20261227095433.1926044-1-zihengw03@163.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -62,88 +62,77 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3t3814DBrTsMeSA--.32750S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxGw4fKw47GFyUtw17WFykKrg_yoW5XrW5pF
-	Z3Wa45trW2vw45uFW3ZF1DJa4UK3y8Ga1ruFyxGw10kFn0ka4ftFWj9a4Ut3W5AFW8XF1U
-	X3W5tw18u39xtrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jytCwUUUUU=
-X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC+BYsv2sw4Da1jQAA3I
+X-CM-TRANSID:_____wD3X+1a4DBrKTVJRA--.32806S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxAw4DJFWkXFWkJFWxtrWfAFb_yoW5Ar4Dpa
+	15ta45KrWkK3W7Wa13Xr13AFyUCa4ku34DKw10k34j93WUtryY9FW8KryUt3W5JrZ3Ja4S
+	qw4qyFyq9a4UAFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jn73kUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7Rs1hWsw4FvRTQAA36
 
-mei_gsc_probe() starts the polling kthread or calls
-devm_request_threaded_irq() before calling mei_register(). Once
-device_initialize() runs inside mei_register(), any later failure
-calls put_device(), which frees dev (and the embedded hw structure)
-via mei_device_release(). On return, the deinterrupt error path
-dereferences the freed hw and dev in mei_me_hw_use_polling(hw) and
-devm_free_irq(), while an active IRQ handler or polling kthread can
-also continue accessing freed dev.
+rdma_nl_notify_err_msg() looks up the netdevice for attach and
+rename monitor events and prints netdev->ifindex without checking
+the pointer. ib_device_get_netdev() returns NULL when the port has
+no associated netdev or port_data is missing. The sibling helpers
+fill_mon_netdev_rename() and fill_mon_netdev_association() already
+handle a NULL netdev.
 
-Move mei_register() before polling thread creation and IRQ
-registration, matching mei_csc_probe(), mei_me_probe(), and
-mei_txe_probe(), and call mei_deregister() if thread or IRQ setup
-fails. Userspace opens are rejected until mei_start() sets
-MEI_DEV_ENABLED.
+rdma_nl_notify_event() calls this helper from its err_free path
+when filling the message or rdma_nl_multicast() fails (excluding
+-ESRCH, for example -ENOBUFS when a listener sets
+NETLINK_BROADCAST_ERROR). Because the helper re-looks up the
+netdev without holding it across the notification, a concurrent
+detach can leave it NULL and crash the kernel.
+
+Skip the ifindex print and dev_put() when the lookup returns NULL,
+and log the port number only.
 
 Found by LLM-assisted static analysis.
-Compile-tested only on x86_64; not tested on real hardware.
+Compile-tested with W=1 on x86_64. QEMU KASAN+lockdep A/B directly
+called rdma_nl_notify_event() on a synthetic unregistered dummy
+ib_device (port_data=NULL so ib_device_get_netdev() returned NULL)
+and used a kretprobe to force rdma_nl_multicast() to -ENOMEM; the
+unpatched kernel oopsed and the patched kernel returned cleanly.
+Not tested on real hardware.
 
-Fixes: 7704e6be4ed2 ("mei: hook mei_device on class device")
+Fixes: 9cbed5aab5ae ("RDMA/nldev: Add support for RDMA monitoring")
+Fixes: 7566752e4d7d ("RDMA/nldev: Add IB device and net device rename events")
 Cc: stable@vger.kernel.org
-Signed-off-by: Junlin Li <junlin_0118@163.com>
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
 ---
- drivers/misc/mei/gsc-me.c | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+ drivers/infiniband/core/nldev.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/drivers/misc/mei/gsc-me.c b/drivers/misc/mei/gsc-me.c
-index b38ddb0..1ecda25 100644
---- a/drivers/misc/mei/gsc-me.c
-+++ b/drivers/misc/mei/gsc-me.c
-@@ -83,6 +83,10 @@ static int mei_gsc_probe(struct auxiliary_device *aux_dev,
- 		dev->pxp_mode = MEI_DEV_PXP_INIT;
- 	}
+diff --git a/drivers/infiniband/core/nldev.c b/drivers/infiniband/core/nldev.c
+index 849a5db54e1cb09236a3cff5b3938f95be5a89d6..64f06ad1bf4e5b2118f6b9c3423dca36ad5cce2f 100644
+--- a/drivers/infiniband/core/nldev.c
++++ b/drivers/infiniband/core/nldev.c
+@@ -3172,6 +3172,12 @@ static void rdma_nl_notify_err_msg(struct ib_device *device, u32 port_num,
+ 		break;
+ 	case RDMA_NETDEV_ATTACH_EVENT:
+ 		netdev = ib_device_get_netdev(device, port_num);
++		if (!netdev) {
++			dev_warn_ratelimited(&device->dev,
++					     "Failed to send RDMA monitor netdev attach event: port %d\n",
++					     port_num);
++			break;
++		}
+ 		dev_warn_ratelimited(&device->dev,
+ 				     "Failed to send RDMA monitor netdev attach event: port %d netdev %d\n",
+ 				     port_num, netdev->ifindex);
+@@ -3189,6 +3195,12 @@ static void rdma_nl_notify_err_msg(struct ib_device *device, u32 port_num,
  
-+	ret = mei_register(dev, device);
-+	if (ret)
-+		goto err;
-+
- 	/* use polling */
- 	if (mei_me_hw_use_polling(hw)) {
- 		mei_disable_interrupts(dev);
-@@ -94,7 +98,7 @@ static int mei_gsc_probe(struct auxiliary_device *aux_dev,
- 		if (IS_ERR(hw->polling_thread)) {
- 			ret = PTR_ERR(hw->polling_thread);
- 			dev_err(device, "unable to create kernel thread: %d\n", ret);
--			goto err;
-+			goto deregister;
- 		}
- 	} else {
- 		ret = devm_request_threaded_irq(device, hw->irq,
-@@ -102,13 +106,9 @@ static int mei_gsc_probe(struct auxiliary_device *aux_dev,
- 						mei_me_irq_thread_handler,
- 						IRQF_ONESHOT, KBUILD_MODNAME, dev);
- 		if (ret)
--			goto err;
-+			goto deregister;
- 	}
- 
--	ret = mei_register(dev, device);
--	if (ret)
--		goto deinterrupt;
--
- 	pm_runtime_get_noresume(device);
- 	pm_runtime_set_active(device);
- 	pm_runtime_enable(device);
-@@ -126,9 +126,8 @@ static int mei_gsc_probe(struct auxiliary_device *aux_dev,
- 	pm_runtime_put_noidle(device);
- 	return 0;
- 
--deinterrupt:
--	if (!mei_me_hw_use_polling(hw))
--		devm_free_irq(device, hw->irq, dev);
-+deregister:
-+	mei_deregister(dev);
- err:
- 	dev_err(device, "probe failed: %d\n", ret);
- 	dev_set_drvdata(device, NULL);
-base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
+ 	case RDMA_NETDEV_RENAME_EVENT:
+ 		netdev = ib_device_get_netdev(device, port_num);
++		if (!netdev) {
++			dev_warn_ratelimited(&device->dev,
++					     "Failed to send RDMA monitor netdev rename event: port %d\n",
++					     port_num);
++			break;
++		}
+ 		dev_warn_ratelimited(&device->dev,
+ 				     "Failed to send RDMA monitor netdev rename event: port %d netdev %d\n",
+ 				     port_num, netdev->ifindex);
+base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+-- 
+2.43.0
 
