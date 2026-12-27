@@ -1,60 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798412618;
-	b=OsEF1/lIMRkF2Os3OqK7jbNSyImoyJAf46vtBj8Um4UYNtznyW4FfwzRF+DSHR7K/So1
-	 vL64M7jJFH2ZrvwHI+XtrOI0u1QxKCu1TjGiM3igDf1Qyen1oNaK+FGWLv3TLgt3gxblq
-	 V6rPQF+f2KLE2rQ7MZfFrniP2Xn/+J+pHrnH2oDsJpa412n7XWFE8Ll0LMfoVMTjokHfQ
-	 kjw3oOC+mSyq1ypbyqLYeiaQDgPqp8WyuE2NThM+h4gYL7mgG5DFG+0XJdbuHbbz8/AKP
-	 RXoc97MOPjQ9GxwAMdb2qXynVlBsb7FbZy6qLLWO+YRTT9E94LxUbyUKYF5Je45Gxpg==
+	t=1798413240;
+	b=E/THzBNgZk3VV6r3Z7cETPxvq2gB1umStCvYmLFrJRhFpdkYu+ZYthaWP43p6jxj7iIJ
+	 +9ZQAx/n8u/r/tRxIX/gh3kmUpwIJyzlSXSI7rTaGUPp79G0VOE946idn1cPso/u21BNW
+	 jq1GAXQVoBQW9MqQTk27JCg71bFZ9owrRMWjFg6MGrTHFAAhQVMuJDxh/ktEzuNIQ1FKH
+	 xFFeNFeqrK0lSPa0ZhVk4P4pSkVItpHWdirswPQxC7b3P9hsNAwzE4pNflT1HVpxD+siJ
+	 ObuChOJnGT7YDm7SvaFdsWqORQexOuTGSQcQ/R2QtRGrUsnb8Qn7PEp1aZ5C1Igy6pQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798412618;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
-	 X-Pm-Original-To:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=8sywhDhCcXdd6UI3FqGHyzb+lSMe1gXXDuhdUOWKSKI=;
-	b=m3SQ0LYRfK5f56Yljm/wpfa/gID3sHcdLTyHVQHPMUOAQIXDF6ZxLYJ1hQIWcvDx1q5x
-	 hLauVzy2HoZJKurJeuPHzRkqr5QPBH8easRPNXZWZpZcpojMZnxdPXR7K6Ye/5/DIDlcJ
-	 BOz0+IUA2s7VF8PcV5erfws+s0AP+1sZx6X8lNqIiaFv4ltTbiPagl8IJjK7j38Qz4XSC
-	 +UOZrFXXzMbaDY7HLbPcTV4V+jnea8T9R3Zdf/oQzbH08qfRq9FIwRYptbbcFxqWB+i0q
-	 f0h1ijsNTshbLsIUA/j61Yw9I74Wm1jAexBTbS63fYcAr0aAp34DrwNdd+gw6id20QQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798413240;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=xExBUfsxdgkCZz/0rPnJPSR9ZjqmZU7N7ul4XMysFgw=;
+	b=zuO+A0TlcNDQJRGVS5dj5c4fVlKOqfoa8OMZ0KlhLwUKXXN1V4odw3ja22eTnJNT/Npa
+	 0xW/aB6rq0BmUtRcqdKqgm7bKzVUTWPUI4SAiyTYQzcNF367y2oy6mXOAoHIXeORBS7f0
+	 0Xk0Fv2D/UAnSbRaKm51Dy+jFohLKI/JL/5nQlhf+1UlU7TQir9b0HNQ9vzGokQz7Y0Q7
+	 6X10qFbSlhHTfN3FQUkjsMgijBhiuQdRxE7HSSGp0ZNHe9xCBgzL1S0964NfnTebMo4kt
+	 mdT71gOXMOFyoHtF7rMRIzqFcKqemx2IxuJbYbEKDc/cgP2bcHqKOvA+w8Z+OmlmjQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=atomlin.com;
-	spf=pass smtp.mailfrom=atomlin.com;
-	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail1 header.b=dy6fKmU4;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=WOpnHOlf;
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=crtjzov7;
+	arc=none smtp.remote-ip=209.85.216.47
+Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC462606A338
-	for <stable@vger.kernel.org>; Sun, 27 Dec 2026 23:03:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC462606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=atomlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atomlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12198606A32A
+	for <stable@vger.kernel.org>; Sun, 27 Dec 2026 23:13:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12198606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail1 header.b=dy6fKmU4;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=WOpnHOlf
-DKIM-Signature: a=rsa-sha256; b=dy6fKmU4AbCZNwSdt/BdPrRGEc3VHXZrHylxdSAzBH5UeTVltMDqduYu8NenCCJQyW42pwiVl3JfQThG8fA77NchKOcBmoXuF99uESFCg0wlW/T94Zdaowjl2ceMCd8A2/Cy7l7XkCFSYVZdO1TOYA47D5ToQo0mrVDtnDPtlfz+RiSJ0l0Lsmy/yTae2ah77JJyyxQc3xZ0ORbbn9XMCcZ0Ekyq5/MRYvTHdpm3A67+OIBX+rT6/V9ySUCxvyZRsAIaGf/wfFVvuADXv1LXEkNX4299ILTuPAuFdZJdYa9vyLQqGIDFKBhGOIBd8/6a9pP+L5OMygTVFTtKuvK7AA==; s=purelymail1; d=atomlin.com; v=1; bh=t9/EvD96Vob5zWnyAas/xe3u44NXhtKcax8tDstQ0+I=; h=Received:Date:From:To:Subject:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=WOpnHOlfMaD/czcJmu6Z10sf3PXlUHTJ6pO+R4eOdRlfEPBjz2l5OowKtY60dd89kWzPg9dliLIUlgZDBQBUJBUjuBL/Rr9lmqoITW9BVrTvtv+0Wd42zNzLhRdvbeQ3F49VIypf9Q8GDPdwZGDbmy4NdHnj3yFx6VzcXmhs7sl5Iu150q4f9c0jaDUb7le6gI9g1OZrdOdj2RhoJPbnsFsfQg6Fi4Fp0ksreBfole9d3jZALcXLvqim2U8l4Go0iyuFkTqDELXXLINqDmKF6YDptr3s6j9I9NT1oKzv41n/S8le4NWoI+jFHbtpV1zcr4+Jo2ZcBiqLvVtnMTMCZA==; s=purelymail1; d=purelymail.com; v=1; bh=t9/EvD96Vob5zWnyAas/xe3u44NXhtKcax8tDstQ0+I=; h=Feedback-ID:Received:Date:From:To:Subject:Message-ID;
-Feedback-ID: 1802931:67223:null:purelymail
-X-Pm-Original-To: stable@vger.kernel.org
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 1775089666;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Sun, 27 Dec 2026 23:03:03 +0000 (UTC)
-Date: Sun, 27 Dec 2026 18:03:02 -0500
-From: Aaron Tomlin <atomlin@atomlin.com>
-To: Jens Axboe <axboe@kernel.dk>
-Cc: tom.leiming@gmail.com, hare@suse.de, dwagner@suse.de, 
-	emilne@redhat.com, frederic@kernel.org, marco.crivellari@suse.com, tj@kernel.org, 
-	sean@ashe.io, linux-block@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=crtjzov7
+Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b9c5e97dbfso2826834a91.0
+        for <stable@vger.kernel.org>; Sun, 27 Dec 2026 15:13:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798413239; x=1799018039; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=xExBUfsxdgkCZz/0rPnJPSR9ZjqmZU7N7ul4XMysFgw=;
+        b=crtjzov7oqFD+7apiE7PMwHE+yrFbo09fFTxDhHRkuYshjqtzfmoQHQtfjIWM68565
+         DWINAcAndTvgS8OtEkluqB3lG8qkN6gOuou67jYoH+GOxpsRxQqFiGlV0mKmCnYab11s
+         FkrDD40CVUdQkn/sg6xVoVmT1deB0hJvOdrWIu0HrthBIqzxY+W/xErTlwZ9DzLhmg1t
+         JF2EOx1Lw5z1JQb7N5OPObtJderoCLOnE0Ycw0VMLiP+0SmdqpkjdGo/LDBzJiGq54X1
+         rQjQRLcYQD7jpoPwqPmEmELG4c24+pcI2miULR3cKl3EaGcKnxXL7AUUJQIy3Vhy+THr
+         2BTA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798413239; x=1799018039;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=xExBUfsxdgkCZz/0rPnJPSR9ZjqmZU7N7ul4XMysFgw=;
+        b=rZPFhOgXzSsJ/hAP7eF00pRG3g3qBqdmECi4ExFVa6EMq9z/FhX2Lb75KhYUPmF2Zk
+         EvOrpf6pa15+OPmIT3X+iNXXE4JNwzqEjfvyMQ+4w5iqvq4IpZOubTURaEbkuNdgAV8X
+         T8GjOwkEDKbYQO3vs8CeifpFqTcXZy/pJKmXxqkwl2oJHYJNPxHzqjj+N2qi7POZE3OH
+         dFwDobKM5HHwijrFGesc42/fUT4DCpQL9338lUAFxEMKPGkNYEL4HnsUR4wR8KaSSYpc
+         TsVBitGiiYp2pkgi3EtYBVLZb3K7nNX5kc6pgsThao0lYFnj94a4eMBtDwycjyHsqvyr
+         7AOw==
+X-Forwarded-Encrypted: i=1; AL+hErHIxsviYmZ9tzMUU81eBd50JVSSSkIYOwI7l/4xhT+CXhTvObYjOOw4MZxptBjwMKFzDzMA1WQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF7v+vYqTuFU2FCoRXeVVZdilqQWeYfa1hgHIkroivW0grXz/0S
+	nAJ3NwoEzEMUXDEO7kb8YXdjPJk7YkKyELuZAtLESxEnM6V2FEesnfb3
+X-Gm-Gg: AZFdTZeovOrg/ReYUb0FU4RixTb1akoYA5LR+sFyVoIiq8344bbaUQtIfY/aQNCiG+3
+	+wVF7+qMg3H74D0KRiNfEgAiNUctDjB//I2b9Nt28Z0m0Ndm26Ta17m6pCi5eJgZDCM6OF1W8nP
+	q5VpwfEC+3IQ86BKlxeo+WKYX7VjHN+nCy9ZMtYKkNMFx9+3O0Ty9BbdkUBBTqCt76f7n1MnLj0
+	qp3JrwVtix1HjabcQyRx3NYiN7RmgIOUEOPYhhkqHnPCTmnBvupTkmwYxAMYKQYv6KPeJSZ5ILu
+	CxlySV1B+j5mFcgfnKoXGXV+oaNyRugjCXlD+16h7FP5UQABbDne8UYNxbnR/eH/EH//teQjeZw
+	JqaT/J0Lv4/d0qUbu8xfHoZQTQn3d7yIxwZ8gIHo3BWtkMsz4Es4lm1xix1ITQb9AwawDoS/tGH
+	l4Id5mlNHWJtvWh/Be3WPkbUmXdN9HHwdV8bM5pCAgpPSG28zyrsOLRE044ei1WYpOEeZnBF8KG
+	MROB0+TXlFxqz+SsY6qWTXm5p/ehnRh69pKyYc/cjTITA+MLVrMhIgY4xEXAP10cEXACGdXZtyj
+	r2URiZaTS4JF1ilEIIh9JfsknU3o/xWejicziwtMZCqz5NTJIG6wYuCU83GbVD6tTbxVg+hTin9
+	rL0NfL6xmgTgO
+X-Received: by 2002:a17:90b:4a46:b0:3ad:ce34:f63c with SMTP id 98e67ed59e1d1-3bbbb48d143mr15350718a91.30.1798413238949;
+        Sun, 27 Dec 2026 15:13:58 -0800 (PST)
+Received: from anon-laptop ([2401:4900:8903:521b:2e71:6672:3c24:e06a])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d129e96sm18811083a12.6.2026.12.27.15.13.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 15:13:58 -0800 (PST)
+From: Wahid Khan <wahidzk0091@gmail.com>
+To: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Hyunchul Lee <hyc.lee@gmail.com>,
+	Baolin Liu <liubaolin12138@163.com>,
+	ntfs@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Wahid Khan <wahidzk0091@gmail.com>,
 	stable@vger.kernel.org
-Subject: Re: [PATCH v6] blk-mq: dispatch kworker to housekeeping CPU when
- hctx cpumask is empty
-Message-ID: <dvdgg6dwagi7b34bdunkxnkit57ladf2k4vccyhgomvecrgaeu@2v2vjslimzno>
-References: <20261226172701.1185552-1-atomlin@atomlin.com>
- <878e9ff8-3bfa-47c2-b35f-3a765580b06f@kernel.dk>
+Subject: [PATCH] ntfs: use ntfs_index_iget() for index allocations in fsync
+Date: Mon, 28 Dec 2026 04:43:50 +0530
+Message-ID: <20261227231350.1956508-1-wahidzk0091@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,132 +99,61 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <878e9ff8-3bfa-47c2-b35f-3a765580b06f@kernel.dk>
+Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 26, 2026 at 11:57:48AM -0700, Jens Axboe wrote:
-> What follows below is an LLM review of the patch.
+ntfs_file_fsync() walks every non-resident attribute of the base inode
+and gets each one with ntfs_attr_iget(). A named stream of a directory
+uses the same file operations, so fsync() on it walks the directory's
+attributes, including $INDEX_ALLOCATION, which must not be passed to
+ntfs_attr_iget():
 
-Hi Jens, Ming,
+  WARNING: fs/ntfs/inode.c:258 at ntfs_attr_iget+0x1260/0x31d0
+  Call Trace:
+   ntfs_file_fsync+0x576/0x1290
+   vfs_fsync_range+0x1ab/0x2e0
+   do_fsync+0x42/0xa0
+   __x64_sys_fsync+0x32/0x50
 
-> Applied to axboe/block-7.5 (09c6a57ac580). Build is clean, with and
-> without CONFIG_CPU_ISOLATION. The code is correct and does what it
-> says in a VM; the open points are in the commit message, and one
-> unanswered comment from Ming on v3. Has issues, minor; no respin of
-> the code needed.
-> 
-> Tested in a VM (8 CPUs, isolcpus=domain,4-7, PROVE_LOCKING, null_blk
-> with mq-deadline and queue depth 2), tracing where blk_mq_run_work_fn
-> is queued and run. Script and output are attached:
-> attach/isol-test.sh, attach/test-base.txt, attach/test-patched.txt.
-> 
->   reads from isolated CPU 6        base            patched
->   8 queues (empty hctx cpumask)    all on CPU 6    CPUs 0-3
->   1 queue                          all on CPU 6    CPUs 0-3
->   reads from housekeeping CPU 1    CPU 1           CPU 1
-> 
-> No lockdep or RCU splats on either kernel.
+  ntfs: (device loop0): ntfs_read_locked_attr_inode(): Failed with error
+  code -5 while reading attribute inode (mft_no 0x42, type 0x0, name_len
+  4).  Marking corrupt inode and base inode 0x42 as bad.  Run chkdsk.
 
-Thank you for testing.
+The volume is healthy, but it gets flagged with errors. With
+streams_interface=windows and errors=remount-ro, an unprivileged user
+with write access to a directory can turn the mount read-only:
 
-> Ming replied to v3 that the current code follows what schedule_work()
-> and the other workqueue APIs do for work queued from an isolated CPU,
-> and asked for that to be handled there if it is considered wrong:
-> 
-> https://lore.kernel.org/all/20261016052203.489760-1-atomlin@atomlin.com/
-> 
-> I don't see an answer to that in the thread, and the v4..v6 change
-> logs don't take it up. The commit message still describes the local
-> run as an unintended result of a46c27026da1, which is not how the
-> author of that commit reads it. Can you answer that, and say in the
-> commit message why blk-mq should differ from the rest here?
+  open("dir:s", O_CREAT | O_RDWR), write(), fsync()
 
-Apologies to Ming for leaving that point unanswered on-list.
+Use ntfs_index_iget() for index allocation attributes.
 
-Unlike generic schedule_work() callers, blk-mq has two specific properties
-here:
+Fixes: 3f11c48d4f94 ("ntfs: add pathname access for named streams")
+Cc: stable@vger.kernel.org
+Signed-off-by: Wahid Khan <wahidzk0091@gmail.com>
+---
+ fs/ntfs/file.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-    1.  So kblockd_workqueue has to remain WQ_PERCPU for normal multi-queue
-        dispatch (commit 28747fcd2211 ("block: remove WQ_POWER_EFFICIENT
-        from kblockd")). So, it cannot simply move to an unbound workqueue
-        the way most schedule_work() users can, and changing WQ_PERCPU
-        globally would break callers that genuinely require local-CPU
-        execution. As Frederic noted on v4, opt-in workqueue support
-        (WQ_PREFER_PERCPU) is still separate and not backportable to stable
-        trees.
-
-    2.  Commit a46c27026da1 cleared isolated CPUs from hctx->cpumask.
-        Since blk_mq_run_hw_queue() checks:
-
-           if (async || !cpumask_test_cpu(raw_smp_processor_id(), hctx->cpumask))
-
-        Even synchronous submissions (i.e. async == false) from an isolated
-        CPU are now redirected into blk_mq_delay_run_hw_queue(hctx, 0)
-        instead of dispatching inline in the submitting task's context.
-        When blk_mq_hctx_next_cpu() then returns WORK_CPU_UNBOUND,
-        zero-delay queueing on per-CPU kblockd_workqueue lands right back
-        on the local isolated CPU as a SCHED_NORMAL kworker, which a
-        SCHED_FIFO workload can starve.
-
-I will update the commit message to explain this directly instead of
-framing it as defeating a46c27026da1's intent.
-
-> It matters for the Fixes: and stable tags as well. The
-> nr_hw_queues == 1 case returned WORK_CPU_UNBOUND long before
-> a46c27026da1, so for single queue devices this is a change in
-> behaviour for IO submitted from an isolated CPU rather than a fix
-> for that commit.
-
-While the nr_hw_queues == 1 branch itself predates a46c27026da1,
-blk_mq_map_swqueue() strips isolated CPUs from hctx->cpumask for
-single-queue devices too. So, a46c27026da1 likewise redirected synchronous
-blk_mq_run_hw_queue(hctx, false) calls from isolated CPUs into zero-delay
-WORK_CPU_UNBOUND dispatch on the local kworker. Offloading explicitly async
-single-queue dispatches from isolated CPUs to a housekeeping CPU aligns
-with a46c27026da1 and leaves housekeeping CPUs and non-isolation configs
-unchanged. With that clarified in the commit log, keeping "Fixes:
-a46c27026da1" and "Cc: stable" makes sense to me, though I am fine dropping
-"Cc: stable" if you prefer.
-
-> The isolated cpuset partition case is only covered for queues that
-> were mapped after the partition was made. hctx->cpumask has the
-> isolated CPUs removed in blk_mq_map_swqueue() only, and nothing
-> remaps the queues when the HK_TYPE_DOMAIN mask changes. For a queue
-> that was mapped before, blk_mq_hctx_empty_cpumask() is false, so
-> blk_mq_hctx_next_cpu() never gets to the new helper and returns the
-> isolated CPU from hctx->cpumask.
-
-Understood. That matches the existing "FIXME:" in blk_mq_map_swqueue() for
-propagating dynamic cpuset isolation changes to hctx->cpumask. I will
-narrow the commit message to state that isolated cpuset partitions are
-covered for queues mapped after the partition is created (and for
-single-queue devices), leaving dynamic hctx->cpumask remapping to a
-separate change.
-
-> Two smaller things. This picks a new CPU on every call, where the
-> regular path stays on one CPU for BLK_MQ_CPU_WORK_BATCH runs, so
-> hctx->run_work moves between all housekeeping CPUs under load (it
-> was spread over CPUs 0-3 in the test above).
-
-So blk_mq_hctx_empty_cpumask() relies on hctx->next_cpu >= nr_cpu_ids to
-indicate an empty cpumask, so we cannot store a housekeeping CPU in
-hctx->next_cpu without changing that check or adding state to
-blk_mq_hw_ctx, and nr_hw_queues == 1 did not batch on next_cpu_batch
-previously either. Per-call round-robin matches wq_select_unbound_cpu() for
-unbound work queued from isolated CPUs, __queue_work() still pins active
-work to last_pool for non-reentrancy, and re-queues from the housekeeping
-worker itself stay local via WORK_CPU_UNBOUND.
-
-> And q->requeue_work is still queued with WORK_CPU_UNBOUND by
-> blk_mq_kick_requeue_list() and blk_mq_delay_kick_requeue_list(), so a
-> requeue from an isolated CPU runs the kblockd worker there like before. I
-> did not test that one.
-
-Agreed. Since q->requeue_work was untouched by a46c27026da1, I would prefer
-to keep this fix minimal for backporting and address q->requeue_work in a
-small follow-up patch or leave it for WQ_PREFER_PERCPU, if you would like.
-
-Kind regards,
+diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
+index 0e168ed34..ab3cf142a 100644
+--- a/fs/ntfs/file.c
++++ b/fs/ntfs/file.c
+@@ -379,8 +379,14 @@ int ntfs_file_fsync(struct file *filp, loff_t start, loff_t end,
+ 				err = -ENOMEM;
+ 				break;
+ 			}
+-			attr_vi = ntfs_attr_iget(vi, ctx->attr->type,
+-						 name, ctx->attr->name_length);
++			/* A stream of a directory walks its index allocation here. */
++			if (ctx->attr->type == AT_INDEX_ALLOCATION)
++				attr_vi = ntfs_index_iget(vi, name,
++							  ctx->attr->name_length);
++			else
++				attr_vi = ntfs_attr_iget(vi, ctx->attr->type,
++							 name,
++							 ctx->attr->name_length);
+ 			if (IS_ERR(attr_vi)) {
+ 				kfree(attr);
+ 				continue;
 -- 
-Aaron Tomlin
+2.53.0
+
