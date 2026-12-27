@@ -1,95 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798414532;
-	b=TpFlp18KSdY53Qmcy3b6J0wP+Z2dCflpG4j+f0Aygjd2e/3rSgFiOB1nCVqKqO0xUQsa
-	 9CHCvBdyUdClyzHBauEuyAbB+OvBLh1/R9LGZKMIBLbuhGsXRcXcEg6zxaqBODUHH8kqY
-	 uZwbww7kWIdIJTKzTwoB6QPbOLnUw8KnIcjWl0H2mhSn0xNj16YdiD3s44FxyDkA66yfR
-	 iTsfGJI7KioZzBKh0hL0My5m5NBxDkNlg7StrOrv8rpmwU/3OhXtwF7UQVJTI6v/3TER1
-	 ewC2rXrh1Uv8RbEMdolhLd/Mgd7lvGa/DtwjChVErBUO+EP6+M/qbfAbhaYw497uDAw==
+	t=1798415146;
+	b=RwhGMentRocCcP7SjioXyc/ubVhtjnDyxROZ2pfTpKNPkm2c+X6aorxLW2ywp8Mtx+16
+	 9rajJ+YgTAUhH+TjAUOdBC6HCUvJ8m9QosdqN8pfOJuqb0kkq0zgKn3OzTxY/qwJjgNtn
+	 ztbcr0vCMSQVKvaxU08XTJtcvoHkFTWh7zfBvK9agJDta/eIVLxlzKvc9wbbGXLWYzcOU
+	 fEMPn4n0qYXB8NV8JBcQSE7RXcSwirnyCQzma7ZykQ9hnplzfv3aOVIMXtH+YygPzxF/Q
+	 U+q1onW/WJ6ZtlDc1Tfzpb0U7ljD/6R9ZBd6iTD0SP7P/dyku8HpO1MmTk80/9zBgLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798414532;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=a92tfIU6/i1PTWa99eHiGbZ/utkl4biv0aRVOq8uyHA=;
-	b=BYJJSFn5L8IJccP3Oas8xEtmJLoP7ZSlWkiUavhQ7SyqZ65L1i3HNg1rVGu9xb/mVqg6
-	 FYMHZslTQQAk87oVIUZKbFjiZoAr+tUvltqO17BNBENQJ0nK/ttBIuH5fi0BJ+EJuMHiW
-	 XJICDOaRuwY/RI6EodsK+8YvvANlMeXY+pVcksejWYJ3wY5FoZgQK6l0AJap5RZnuo1f8
-	 AP70gaKo3tw+Rg4bmaDQtEB71Bl5s24uc6T0Ln8GDetJ9tDAuFZzdo8rwjbRGTEMqEnv5
-	 pMuyCcN5vvVpx2uzB9tDXRe8rn5DeMxSQQXIEPQ4vckQPTWQqVW9iJpXhzR75UsYU6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798415146;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=ee+5Sg+JUfdpGfDNwjiRmAjq/U1jOM59yeB3rymdjgI=;
+	b=jTZABgQokQsuoog1GPSrok6kseWmi2c3eckWG4KiFn48C8V2SUrEG6FNYuIVhraRd4ib
+	 cCfJ6aYeg1dIzUWb5cjLDmk5MENFZzTcrAsFxP7GKCn+aFFNc5HAiCYO9j34xc24uMHhn
+	 IqEzaPqWWFzJU1Siyt/XHvENdTJ/g0CDkJQBUCEGhAU76I85/h5o5jwpEo5lfG5zitGHD
+	 TMFRuWGKi+ygB4XdKdJTuW4e1krhhyd5ma5DeMOD8PnW+F//ELx5MgSwHI++mhubOg44w
+	 Fw6ylntUjhRiZiMBh+WV0CzcPWzfFSdGMI2OpH81znAR42pPWg7fli24LhnYyCOQ7VQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="iRe6qGz/";
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=V6tyqq7o;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=HhI9eRNB;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 168FA606A32C
-	for <stable@vger.kernel.org>; Sun, 27 Dec 2026 23:35:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 168FA606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94E54606A31F
+	for <stable@vger.kernel.org>; Sun, 27 Dec 2026 23:45:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94E54606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iRe6qGz/
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bd97590eb2so40155625e9.2
-        for <stable@vger.kernel.org>; Sun, 27 Dec 2026 15:35:30 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=V6tyqq7o;
+	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=HhI9eRNB
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1798415144;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=ee+5Sg+JUfdpGfDNwjiRmAjq/U1jOM59yeB3rymdjgI=;
+	b=V6tyqq7oGts+IO0reVDIXpJ093ln1+tQMaEclRvx294uTB0wSj0gAIQAhKQBUa+MkO5sYg
+	P0KmI15L3cV8MGo4B74bRD/uz/JEewrRrgy9PLdJp/F0mTLBNQawyfqYQViRtTQ4CQUxEF
+	2o6nLzeQNPEVPkrrFlBXb7lvXyYntIk=
+Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com
+ [209.85.167.199]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-504-KNna2WPyOmq3PpY7aEZ0pg-1; Sun, 27 Dec 2026 23:45:42 +0000
+X-MC-Unique: KNna2WPyOmq3PpY7aEZ0pg-1
+X-Mimecast-MFC-AGG-ID: KNna2WPyOmq3PpY7aEZ0pg_1798415141
+Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-58b2e1bb8a3so3517362b6e.1
+        for <stable@vger.kernel.org>; Sun, 27 Dec 2026 15:45:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798414529; x=1799019329; darn=vger.kernel.org;
+        d=redhat.com; s=google; t=1798415141; x=1799019941; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=a92tfIU6/i1PTWa99eHiGbZ/utkl4biv0aRVOq8uyHA=;
-        b=iRe6qGz/xXWXs2piXLU4pPybYN54LmUW9t5sqUNgls7lLDGVH01/PBYiWXPMUX5eWX
-         6+S4FUbXsbaSEMOTl/4g94gsm1KK30XrRy6meJ4FU1xqgwca+EcJi3JHpn/rGIh64cFg
-         c3AInKDxv+0s3X9PpLjoMhu1YMhYqgY+Nt+5gnUj+sI0iJDNEh0V4Tmx/QvOcx/aK+Wz
-         ClAogQSs4r3G7jXvYq1EVy/7pAy6Akcg4n1mdVqgGUF7fvp7jfDGQ8Tdrhm0D9vAJJhO
-         DQERYXyUbPTsR4To8/8jtlthsTaNE5DMbi5ruL6JDHyzxE3VYBhsGVdhbSCisAMwjgo7
-         YvyQ==
+        bh=ee+5Sg+JUfdpGfDNwjiRmAjq/U1jOM59yeB3rymdjgI=;
+        b=HhI9eRNBKAy+k29SQ+cH7rse4a/EyUbA05XG0DfQVhfeS4RQKDITyNeOYWfwqerMNX
+         U6JkfhDdHYs5BqKznhjVHJ90pG802pSOXKXvWj6WhCwAqkDfszGYbWrmHaZbIzwqYKgB
+         peHsdCH6H6XdC1Cc+ivyrs7d368WWNjc4ZYZ3NeG/HDnLgJSV6cB+e2aVCKTEeb+Rm8V
+         DXDy053GVl6FelC1Ea0i0egkEd+DmoiCuTpHEUurWCc6QWiCmWsZZ6S72of0BtEBNQod
+         3QHH8LdmVgpUT5tXVzSrh/0RRkW/bKonzcC/vJHXR87lgokAkFNLudxejrsiosH0Ra9W
+         vEbQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798414529; x=1799019329;
+        d=1e100.net; s=20260707; t=1798415141; x=1799019941;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=a92tfIU6/i1PTWa99eHiGbZ/utkl4biv0aRVOq8uyHA=;
-        b=boF8iGwlj1oJt+URB7yyIdiq+nE9cZ5b+Qcz7BDHJ4Ccn7COj5hBU9vvTatcQ7AKah
-         hPoH9G67+vVlGv8zuF7e0znP8EJ4stRgMML6aK9DIMmbBBL5VKKn8YfDB7W8RNsYcg/K
-         42O/EjKyaGzWF1hqhIdH1FS6952U+Yrg4V8SJ61otUCOOJfQsT/dTgRcsrEXnjAdCGQ9
-         aPRc5ydrdoDrEibBYG4RXUtb/DgK3zSU64xeCu3XzVybjRWvazx65Wbi42wiB4uZs8dh
-         hwya1ppDD6KOBVrEVo5GI9/Ji9ZSr1mLyu/wDxTgDXoovG57l5RGCt2y5u1YIQZFt+r0
-         63qQ==
-X-Forwarded-Encrypted: i=1; AL+hErGN9x00q4P6r9WMKwZcOxaK/TYj6ThsfJuvoyLSJcJahqyr9tU51AyL4+qfHGOWxZUWGgd+lfc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFt+/cfWwFttKKP9mFeoqjPp+kBEBqQI2JDvtxg09oD3ugICGsq
-	Kf5culiYAjeegM0xzpYddQfgXJ3oWwC2q8cEW1fKgeHWIJDx7qHcCNMyiwIf/dU+
-X-Gm-Gg: AZFdTZe4fA5tAq3KSy+BoNqciVB8c/wUGTsxfx+BiZiHTrDDHwRgcNbAPUAZYxQ7O4V
-	wxvCn676ydOTlcrtjmJftRXaUjZ0sifBIetfIWGKDBCsXsjYnKlPRRCBoXJKpXVkgaY3XBwxZjl
-	PxanBESzLy6yHC9LVc29jkfEZUAsHIy4SRenEADPz+ooLFQ0A1/5N919QQDdGW+X2HFQwFLOKQS
-	oXmfuDLhG38tplEmlbJPMVgi1qkASAGXQuYo6dgJkXLTapBBeLCFr8FoMXRlw2rQhUronZ635n9
-	iiazU9AuN19ZkD3IpbDcPChbnG8NgLE5j4BEPIDfSr1Irq3ognYzgvwwupWmbjZadaPlb77GKmw
-	xI6T7iH8dVas16gOnTn9VVYHxAU+5Fpf9qgxyODC6iTfVN1xX4oCZNEvY9ze1vFUMcFKenl7BBg
-	rq5PgJGuC1vaKHW4FFHLDaO+ZnSkNVNCisF/hwfyvrY+WH2lrRmoM1V4hghGOxvCtLnzIBsQATs
-	80nEmcDeOMEkmwC6Ra8VVTw220O9/uw30n+ImNyKN/4v0dolycLSjNDQHyUdq8rQmyXUXiEAS+l
-	qP0XdQqs81y0hAn9STw80Lvkhtt0p06o2dkm2vNxaP8GK6G01GakjnWpBIkC/Ddg7P2356maUm7
-	xcmkzlysrAU1VzkyvQKUQmNRUFljXZIZXEWPI4KHFwrBCzg==
-X-Received: by 2002:a05:600c:4e91:b0:4bd:b6b5:6a33 with SMTP id 5b1f17b1804b1-4bdcf8bd5f0mr299466055e9.7.1798414529321;
-        Sun, 27 Dec 2026 15:35:29 -0800 (PST)
-Received: from localhost.localdomain ([2a02:587:9815:7f00:c1c3:8b4a:a4dd:8fd])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdadf61d5esm687077955e9.0.2026.12.27.15.35.26
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 27 Dec 2026 15:35:29 -0800 (PST)
-From: Michail Andreas Michalopoulos <mike.michalo@gmail.com>
-To: linkinjeon@kernel.org
-Cc: senozhatsky@chromium.org,
-	tom@talpey.com,
-	chenxiaosong@chenxiaosong.com,
-	icb@fastmail.org,
-	linux-cifs@vger.kernel.org,
+        bh=ee+5Sg+JUfdpGfDNwjiRmAjq/U1jOM59yeB3rymdjgI=;
+        b=dWELnaV+bVeZF3kr17Soc4+1x3VPpbhfDrywFLhNw3+SrC2hNs+1JF45skrzN0nc1X
+         1dB5MjJXDEQwu2B3TwsMhSZG0Z4KSadqVQgexdXl2o+9qfZJVVYnDwjU4MWR49z6Ze3D
+         2+sxAEvs7LCjM2Bd4ucenmSHEcuLhnfkgERuGNeeTFA/cCQHPquGwwLYWVBSD3T1mqMB
+         TBFNF6GynvIpuXN0LQSFo3fia35479rB4/shhsV3/b4PUxSzXI/qjH7kmSy9tRFXXAcb
+         RTDrW4uO4zTR/gSrZjmdMC5HwozWR+zln1NbcuRP/IQnVotsmf8x7rDOLHLNifos0ecA
+         BlvQ==
+X-Forwarded-Encrypted: i=1; AL+hErEU71DNn5gzS8Fe6bmjbQWXMmapnzYF1V4NnocJMiCAvSnaHEYM0iKbd554IBAoZAuRVkW4rGw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGwOtSWiZow61wjIzBe1XvbP/HYnSN9CYSZWJW0SDLI3pFrHira
+	UEtxsSdFPVsnZjz3jEvrgiJU8LcHKEaDXj6ICSPEeuy6IMHCfjUM2uxh8wpLJR9wh4mxh0A/z9O
+	hbcVZd93HXq/Jgp4rTnLSzaPnmgYvqe86sg6is3qOAj2Tl+etjyZFMH9zA+yTNXM+Lw==
+X-Gm-Gg: AZFdTZeQXnklMQJaYGLxdaZyXUbRdYWScSDHel+cxRmV+tcjZaJjjWOopGFTxRopyn2
+	2byWaXFzFZ3my55uSHNqT/PUOuKpBf+2QjsvHGc23y0k0ePfowJ/efaqy0qM3VtyfY4uIct5NOG
+	pxwpPaKbfFdnAheAtV3gKZaJjEc99fey2gut2qptKTJU2LSbI8pQdvzwWMme2UN6aLadyBeHVgn
+	VVARap5+EkaUE4ZJarwWf6602MWhvK/WIbdra+dgB7WCIGG0F3d6EheryGuifXHmPvMyNbcq56Y
+	B2IpZY4vSoIVjFuYePbA3UoEVhn8KFZ9KgijUJahNjl+6BjvIBVE37mfK1JdDBcNd/ufbf013gC
+	BY7JyYXgOhBzCCj9idnLuF6R7TPuXT7z9txuVPVDDQKBhNLJqfGEIPRcOjmjVwNn5P+Wvzs1kcO
+	vMtziKDGmW+A8r8HNQ1ixcr16WWaE6svx3k/DiSwNuTefoWyIT
+X-Received: by 2002:a05:6808:1246:b0:4f1:5068:b93b with SMTP id 5614622812f47-5892cc7a78dmr12521304b6e.14.1798415141508;
+        Sun, 27 Dec 2026 15:45:41 -0800 (PST)
+X-Received: by 2002:a05:6808:1246:b0:4f1:5068:b93b with SMTP id 5614622812f47-5892cc7a78dmr12521296b6e.14.1798415141118;
+        Sun, 27 Dec 2026 15:45:41 -0800 (PST)
+Received: from bearskin.echidna-sunfish.ts.net (c-98-227-24-213.hsd1.il.comcast.net. [98.227.24.213])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-58565cad346sm18949702b6e.6.2026.12.27.15.45.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 15:45:40 -0800 (PST)
+From: Frank Sorenson <sorenson@redhat.com>
+To: linux-cifs@vger.kernel.org,
+	pc@manguebit.org
+Cc: linkinjeon@kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] ksmbd: do not copy a stream or overwrite another one on rename
-Date: Mon, 28 Dec 2026 01:35:16 +0200
-Message-ID: <20261227233516.85846-1-mike.michalo@gmail.com>
-X-Mailer: git-send-email 2.56.0
+Subject: [PATCH v2] smb: client: fix data races in STATS2 per-command timing fields
+Date: Sun, 27 Dec 2026 17:45:28 -0600
+Message-ID: <20261227234531.1875259-1-sorenson@redhat.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -101,478 +116,145 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A rename of a named stream writes its data to the xattr of the new name
-and leaves it at that. The old stream stays, so the rename is a copy. The
-xattr is written with flags 0, so an existing stream of that name is lost,
-even if the client did not set ReplaceIfExists, if the stream has data, or
-if another client has it open. The handle also keeps the old name, so
-later writes and a delete on close go to the old stream.
 
-Follow the stream rename algorithm in MS-FSA 2.1.5.15.12.1. Fail with
-STATUS_OBJECT_NAME_COLLISION if the target exists and ReplaceIfExists is
-not set, and with STATUS_INVALID_PARAMETER if the target is open or not
-empty. Otherwise write the target, remove the source, and give all handles
-of the source the new name. If the source cannot be removed, undo the
-change of the target.
+KCSAN reports concurrent read/write races on server->time_per_cmd[],
+server->slowest_cmd[], and server->fastest_cmd[] inside __release_mid().
 
-Requests use the stream name of a handle without a lock, and a write to a
-stream reads and rewrites the whole xattr. Add m_stream_lock, which the
-rename holds for write, and m_stream_list with the open stream handles. An
-open holds the lock for read until its handle is in the list. A handle
-that is closed leaves m_fp_list early, but stays in this list until its
-delete on close is done. Otherwise, a rename to that name could lose the
-data.
+These debug counters are updated by every thread completing an smb2
+request without holding any lock, which can lead to inaccurate
+accumulated totals and min/max values.
 
-Fixes: e2f34481b24d ("cifsd: add server-side procedures for SMB3")
+Reduce the data races by protecting the statistics updates:
+ - Convert time_per_cmd[] to atomic64_t and use atomic64_add(); skip
+   the update when roundtrip_time is zero (sub-jiffy completions are
+   common on fast networks and add nothing to the total).
+ - Initialize fastest_cmd[] to U32_MAX at server allocation and after
+   a stats reset; use try_cmpxchg_relaxed() retry loops to safely
+   update both slowest_cmd[] and fastest_cmd[] unconditionally,
+   eliminating the first-completion branch that could be preempted and
+   clobber arbitrarily many later updates.
+ - Display fastest_cmd[] as 0 when it still holds the U32_MAX sentinel.
+
+Update cifs_stats_proc_show() and cifs_stats_proc_write() to use the
+corresponding atomic and READ_ONCE/WRITE_ONCE accessors.
+
+Fixes: 433b8dd7672b ("SMB3: Track total time spent on roundtrips for each SMB3 command")
 Cc: stable@vger.kernel.org
-Signed-off-by: Michail Andreas Michalopoulos <mike.michalo@gmail.com>
+Signed-off-by: Frank Sorenson <sorenson@redhat.com>
+Link: https://lore.kernel.org/linux-cifs/20261226202046.268131-1-sorenson@redhat.com
+Link: https://lore.kernel.org/linux-cifs/sashiko-outbox-289233@kernel.org/raw
 ---
-This is the separate patch Namjae asked for in the thread of Ian's
-"ksmbd: delete only the stream whose handle has delete-on-close".
+v2 changes: fixes based on Sashiko findings
 
-It is based on ksmbd-for-next (77633aa6d1c) and does not need Ian's patch,
-which is not applied there. Both add a lock for streams to ksmbd_inode, so
-whichever lands second needs a rebase. I can do that.
+ fs/smb/client/cifs_debug.c | 17 ++++++++++-------
+ fs/smb/client/cifsglob.h   |  2 +-
+ fs/smb/client/connect.c    |  4 ++++
+ fs/smb/client/transport.c  | 26 ++++++++++++++++----------
+ 4 files changed, 31 insertions(+), 18 deletions(-)
 
-A stream is still copied before the old one is removed, so that a failure
-cannot lose it. On ext4 the rename of a large stream can therefore still
-fail with STATUS_DISK_FULL. The stream is unchanged then.
-
-Tested on ext4 in a VM with KASAN and lockdep, with and without the patch:
-a rename to a new name, to an existing empty, non-empty or open stream with
-and without ReplaceIfExists, a second handle of the source, delete on close
-after a rename, and renames in parallel with reads, writes and opens. Also
-renames while another handle of the source or target is in a delete on
-close, with a delay added there, and name queries during renames. The
-smb2.streams and smb2.delete-on-close-perms tests of smbtorture give the
-same results as before. Not tested with a Windows client.
-
- fs/smb/server/smb2pdu.c   |  57 +++++++----------
- fs/smb/server/vfs.c       | 128 ++++++++++++++++++++++++++++++++++++++
- fs/smb/server/vfs.h       |   2 +
- fs/smb/server/vfs_cache.c |  15 ++++-
- fs/smb/server/vfs_cache.h |   9 +++
- 5 files changed, 176 insertions(+), 35 deletions(-)
-
-diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
-index 3d4045176db..eff599f00a6 100644
---- a/fs/smb/server/smb2pdu.c
-+++ b/fs/smb/server/smb2pdu.c
-@@ -3928,10 +3928,14 @@ static noinline int smb2_set_stream_name_xattr(const struct path *path,
-  */
- static loff_t ksmbd_stream_eof(struct ksmbd_file *fp)
- {
--	ssize_t slen = ksmbd_vfs_casexattr_len(file_mnt_idmap(fp->filp),
--					       fp->filp->f_path.dentry,
--					       fp->stream.name,
--					       fp->stream.size, NULL);
-+	ssize_t slen;
+diff --git a/fs/smb/client/cifs_debug.c b/fs/smb/client/cifs_debug.c
+index 577f0ddede90..b87d562f40b1 100644
+--- a/fs/smb/client/cifs_debug.c
++++ b/fs/smb/client/cifs_debug.c
+@@ -751,9 +751,9 @@ static ssize_t cifs_stats_proc_write(struct file *file,
+ 			for (i = 0; i < NUMBER_OF_SMB2_COMMANDS; i++) {
+ 				atomic_set(&server->num_cmds[i], 0);
+ 				atomic_set(&server->smb2slowcmd[i], 0);
+-				server->time_per_cmd[i] = 0;
+-				server->slowest_cmd[i] = 0;
+-				server->fastest_cmd[i] = 0;
++				atomic64_set(&server->time_per_cmd[i], 0);
++				WRITE_ONCE(server->slowest_cmd[i], 0);
++				WRITE_ONCE(server->fastest_cmd[i], U32_MAX);
+ 			}
+ #endif /* CONFIG_CIFS_STATS2 */
+ 			list_for_each_entry(ses, &server->smb_ses_list, smb_ses_list) {
+@@ -822,12 +822,15 @@ static int cifs_stats_proc_show(struct seq_file *m, void *v)
+ 		seq_printf(m, "units are jiffies (%d per second)\n", HZ);
+ 		seq_puts(m, "  SMB3 CMD\tNumber\tTotal Time\tFastest\tSlowest\n");
+ 		seq_puts(m, "  --------\t------\t----------\t-------\t-------\n");
+-		for (j = 0; j < NUMBER_OF_SMB2_COMMANDS; j++)
++		for (j = 0; j < NUMBER_OF_SMB2_COMMANDS; j++) {
++			u32 fastest = READ_ONCE(server->fastest_cmd[j]);
 +
-+	down_read(&fp->f_ci->m_stream_lock);
-+	slen = ksmbd_vfs_casexattr_len(file_mnt_idmap(fp->filp),
-+				       fp->filp->f_path.dentry,
-+				       fp->stream.name,
-+				       fp->stream.size, NULL);
-+	up_read(&fp->f_ci->m_stream_lock);
- 	return slen < 0 ? 0 : (loff_t)slen;
- }
- 
-@@ -4591,10 +4595,12 @@ static int smb2_app_instance_stream_matches(struct ksmbd_file *fp,
- 	if (rc)
- 		return rc;
- 
-+	down_read(&fp->f_ci->m_stream_lock);
- 	*matches = fp->stream.name && fp->stream.size >= 0 &&
- 		   (size_t)fp->stream.size == xattr_stream_size &&
- 		   !strncasecmp(fp->stream.name, xattr_stream_name,
- 				xattr_stream_size);
-+	up_read(&fp->f_ci->m_stream_lock);
- 	kfree(xattr_stream_name);
- 	return 0;
- }
-@@ -5538,6 +5544,8 @@ int smb2_open(struct ksmbd_work *work)
- 	if (stream_name) {
- 		struct stream stream = {};
- 
-+		/* A rename changes stream.name only of handles in m_stream_list */
-+		down_read(&fp->f_ci->m_stream_lock);
- 		rc = smb2_set_stream_name_xattr(&path,
- 						fp,
- 						stream_name,
-@@ -5545,6 +5553,7 @@ int smb2_open(struct ksmbd_work *work)
- 						&stream,
- 						&stream_created);
- 		if (rc) {
-+			up_read(&fp->f_ci->m_stream_lock);
- 			kfree(stream.name);
- 			goto err_out;
- 		}
-@@ -5580,7 +5589,11 @@ int smb2_open(struct ksmbd_work *work)
- 	 */
- 	down_write(&fp->f_ci->m_lock);
- 	list_add(&fp->node, &fp->f_ci->m_fp_list);
-+	if (stream_name)
-+		list_add(&fp->stream_node, &fp->f_ci->m_stream_list);
- 	up_write(&fp->f_ci->m_lock);
-+	if (stream_name)
-+		up_read(&fp->f_ci->m_stream_lock);
- 
- 	/* Check delete pending among previous fp before oplock break */
- 	if (ksmbd_inode_pending_delete(fp)) {
-@@ -7769,6 +7782,8 @@ static char *smb2_get_normalized_stream_name(struct ksmbd_file *fp)
- 	if (!ksmbd_stream_fd(fp))
- 		return NULL;
- 
-+	/* A rename must not come between the list and the name of fp */
-+	down_read(&fp->f_ci->m_stream_lock);
- 	xattr_list_len = ksmbd_vfs_listxattr(fp->filp->f_path.dentry,
- 					     &xattr_list);
- 	if (xattr_list_len <= 0)
-@@ -7790,6 +7805,7 @@ static char *smb2_get_normalized_stream_name(struct ksmbd_file *fp)
- 		break;
- 	}
- out:
-+	up_read(&fp->f_ci->m_stream_lock);
- 	kvfree(xattr_list);
- 	return stream_name;
- }
-@@ -9125,9 +9141,7 @@ static int smb2_rename(struct ksmbd_work *work,
- 	if (fp->is_posix_ctxt == false && strchr(new_name, ':')) {
- 		int s_type = 0;
- 		char *xattr_stream_name, *stream_name = NULL;
--		char *stream_buf = NULL;
- 		size_t xattr_stream_size;
--		ssize_t stream_buf_len = 0;
- 		int len;
- 
- 		rc = parse_stream_name(new_name, &stream_name, &s_type);
-@@ -9152,34 +9166,9 @@ static int smb2_rename(struct ksmbd_work *work,
- 		if (rc)
- 			goto out;
- 
--		/* A handle opened without a stream has no source to copy. */
--		if (ksmbd_stream_fd(fp)) {
--			if (!strcasecmp(xattr_stream_name, fp->stream.name)) {
--				kfree(xattr_stream_name);
--				goto out;
--			}
--
--			stream_buf_len = ksmbd_vfs_getcasexattr(file_mnt_idmap(fp->filp),
--								fp->filp->f_path.dentry,
--								fp->stream.name,
--								fp->stream.size,
--								&stream_buf);
--			if (stream_buf_len < 0) {
--				rc = stream_buf_len;
--				kfree(xattr_stream_name);
--				goto out;
--			}
--		}
--
--		rc = ksmbd_vfs_setxattr(file_mnt_idmap(fp->filp),
--					&fp->filp->f_path,
--					xattr_stream_name,
--					stream_buf, stream_buf_len, 0, true);
--		kfree(stream_buf);
--		if (rc < 0)
--			pr_err("failed to store stream name in xattr: %d\n",
--			       rc);
--
-+		rc = ksmbd_vfs_stream_rename(fp, xattr_stream_name,
-+					     xattr_stream_size,
-+					     file_info->ReplaceIfExists);
- 		kfree(xattr_stream_name);
- 		goto out;
- 	}
-diff --git a/fs/smb/server/vfs.c b/fs/smb/server/vfs.c
-index f630c459a1d..06334996a7a 100644
---- a/fs/smb/server/vfs.c
-+++ b/fs/smb/server/vfs.c
-@@ -274,11 +274,13 @@ static int ksmbd_vfs_stream_read(struct ksmbd_file *fp, char *buf, loff_t *pos,
- 		    *pos, count);
- 
- 	saved_cred = override_creds(fp->filp->f_cred);
-+	down_read(&fp->f_ci->m_stream_lock);
- 	v_len = ksmbd_vfs_getcasexattr(file_mnt_idmap(fp->filp),
- 				       fp->filp->f_path.dentry,
- 				       fp->stream.name,
- 				       fp->stream.size,
- 				       &stream_buf);
-+	up_read(&fp->f_ci->m_stream_lock);
- 	revert_creds(saved_cred);
- 	if ((int)v_len <= 0)
- 		return (int)v_len;
-@@ -424,6 +426,7 @@ static int ksmbd_vfs_stream_write(struct ksmbd_file *fp, char *buf, loff_t *pos,
- 	write_end = *pos + count;
- 
- 	saved_cred = override_creds(fp->filp->f_cred);
-+	down_read(&fp->f_ci->m_stream_lock);
- 	v_len = ksmbd_vfs_getcasexattr(idmap,
- 				       fp->filp->f_path.dentry,
- 				       fp->stream.name,
-@@ -460,6 +463,7 @@ static int ksmbd_vfs_stream_write(struct ksmbd_file *fp, char *buf, loff_t *pos,
- 				 0,
- 				 true);
- out_revert:
-+	up_read(&fp->f_ci->m_stream_lock);
- 	revert_creds(saved_cred);
- 	if (err < 0)
- 		goto out;
-@@ -494,6 +498,7 @@ int ksmbd_vfs_stream_truncate(struct ksmbd_file *fp, loff_t newsize)
- 		return -EFBIG;
- 
- 	saved_cred = override_creds(fp->filp->f_cred);
-+	down_read(&fp->f_ci->m_stream_lock);
- 	v_len = ksmbd_vfs_getcasexattr(idmap, fp->filp->f_path.dentry,
- 				       fp->stream.name, fp->stream.size,
- 				       &stream_buf);
-@@ -522,11 +527,132 @@ int ksmbd_vfs_stream_truncate(struct ksmbd_file *fp, loff_t newsize)
- 	if (new_buf != stream_buf)
- 		kvfree(new_buf);
- out:
-+	up_read(&fp->f_ci->m_stream_lock);
- 	kvfree(stream_buf);
- 	revert_creds(saved_cred);
- 	return err;
- }
- 
-+/**
-+ * ksmbd_vfs_stream_rename() - rename a named stream of a file
-+ * @fp:		handle of the stream, or of the file itself
-+ * @name:	xattr name of the new stream
-+ * @size:	size of @name, including the terminating NUL
-+ * @replace:	whether an existing empty stream may be replaced
-+ *
-+ * See MS-FSA 2.1.5.15.12.1. For a handle of the file itself, this only
-+ * creates an empty stream, as ksmbd has always done. The caller has overridden
-+ * the credentials.
-+ *
-+ * Return:	0 on success, otherwise error
-+ */
-+int ksmbd_vfs_stream_rename(struct ksmbd_file *fp, char *name, size_t size,
-+			    bool replace)
-+{
-+	const struct mnt_idmap *idmap = file_mnt_idmap(fp->filp);
-+	const struct path *path = &fp->filp->f_path;
-+	struct ksmbd_inode *ci = fp->f_ci;
-+	char **names = NULL, *buf = NULL;
-+	ssize_t target_len, len = 0;
-+	unsigned int i, nr = 1;
-+	struct ksmbd_file *lfp;
-+	int err = 0;
-+
-+	down_write(&ci->m_stream_lock);
-+	if (ksmbd_stream_fd(fp) && !strcasecmp(name, fp->stream.name))
-+		goto out;
-+
-+	/* An existing stream keeps the case of its name */
-+	target_len = ksmbd_vfs_casexattr_len(idmap, path->dentry, name, size,
-+					     name);
-+	if (target_len >= 0 && !replace)
-+		err = -EEXIST;
-+	else if (target_len > 0)
-+		err = -EINVAL;
-+	else if (target_len < 0 && target_len != -ENOENT &&
-+		 target_len != -ENODATA)
-+		err = target_len;
-+	if (err)
-+		goto out;
-+
-+	/* The target must not be open. Count fp and other source handles. */
-+	down_read(&ci->m_lock);
-+	list_for_each_entry(lfp, &ci->m_stream_list, stream_node) {
-+		if (!strcasecmp(lfp->stream.name, name))
-+			err = -EINVAL;
-+		else if (lfp != fp && ksmbd_stream_fd(fp) &&
-+			 !strcasecmp(lfp->stream.name, fp->stream.name))
-+			nr++;
-+	}
-+	up_read(&ci->m_lock);
-+	if (err)
-+		goto out;
-+
-+	if (!ksmbd_stream_fd(fp)) {
-+		err = ksmbd_vfs_setxattr(idmap, path, name, NULL, 0, 0, true);
-+		goto out;
-+	}
-+
-+	/* m_stream_lock keeps out new handles, so nr names are enough */
-+	names = kcalloc(nr, sizeof(*names), KSMBD_DEFAULT_GFP);
-+	if (!names) {
-+		err = -ENOMEM;
-+		goto out;
-+	}
-+	for (i = 0; i < nr; i++) {
-+		names[i] = kmemdup(name, size, KSMBD_DEFAULT_GFP);
-+		if (!names[i]) {
-+			err = -ENOMEM;
-+			goto out;
+ 			seq_printf(m, "  %d\t\t%d\t%llu\t\t%u\t%u\n", j,
+ 				atomic_read(&server->num_cmds[j]),
+-				server->time_per_cmd[j],
+-				server->fastest_cmd[j],
+-				server->slowest_cmd[j]);
++				(unsigned long long)atomic64_read(&server->time_per_cmd[j]),
++				fastest == U32_MAX ? 0 : fastest,
++				READ_ONCE(server->slowest_cmd[j]));
 +		}
-+	}
-+
-+	len = ksmbd_vfs_getcasexattr(idmap, path->dentry, fp->stream.name,
-+				     fp->stream.size, &buf);
-+	if (len < 0) {
-+		err = len;
-+		goto out;
-+	}
-+
-+	err = ksmbd_vfs_setxattr(idmap, path, name, buf, len,
-+				 target_len < 0 ? XATTR_CREATE : 0, true);
-+	if (err)
-+		goto out;
-+
-+	err = ksmbd_vfs_remove_xattr(idmap, path, fp->stream.name, true);
-+	if (err) {
-+		/* The source is still there, undo the change of the target */
-+		if (target_len < 0)
-+			ksmbd_vfs_remove_xattr(idmap, path, name, true);
-+		else
-+			ksmbd_vfs_setxattr(idmap, path, name, NULL, 0, 0, true);
-+		goto out;
-+	}
-+
-+	down_write(&ci->m_lock);
-+	i = 0;
-+	list_for_each_entry(lfp, &ci->m_stream_list, stream_node) {
-+		if (lfp == fp ||
-+		    strcasecmp(lfp->stream.name, fp->stream.name))
-+			continue;
-+		swap(lfp->stream.name, names[i]);
-+		lfp->stream.size = size;
-+		i++;
-+	}
-+	/* The others were compared with the name of fp, so fp comes last */
-+	swap(fp->stream.name, names[i]);
-+	fp->stream.size = size;
-+	up_write(&ci->m_lock);
-+out:
-+	up_write(&ci->m_stream_lock);
-+	/* Names that were not used, or that have been replaced */
-+	for (i = 0; names && i < nr; i++)
-+		kfree(names[i]);
-+	kfree(names);
-+	kfree(buf);
-+	return err;
-+}
-+
- /**
-  * ksmbd_vfs_write() - vfs helper for smb file write
-  * @work:	work
-@@ -2244,10 +2370,12 @@ int ksmbd_vfs_copy_file_ranges(struct ksmbd_work *work,
- 		const struct cred *saved_cred;
- 
- 		saved_cred = override_creds(src_fp->filp->f_cred);
-+		down_read(&src_fp->f_ci->m_stream_lock);
- 		src_file_size = ksmbd_vfs_casexattr_len(
- 				file_mnt_idmap(src_fp->filp),
- 				src_fp->filp->f_path.dentry,
- 				src_fp->stream.name, src_fp->stream.size, NULL);
-+		up_read(&src_fp->f_ci->m_stream_lock);
- 		revert_creds(saved_cred);
- 		if (src_file_size < 0)
- 			return src_file_size;
-diff --git a/fs/smb/server/vfs.h b/fs/smb/server/vfs.h
-index 7d522aa6578..e88042a995f 100644
---- a/fs/smb/server/vfs.h
-+++ b/fs/smb/server/vfs.h
-@@ -84,6 +84,8 @@ int ksmbd_vfs_write(struct ksmbd_work *work, struct ksmbd_file *fp,
- 		    char *buf, size_t count, loff_t *pos, bool sync,
- 		    ssize_t *written);
- int ksmbd_vfs_stream_truncate(struct ksmbd_file *fp, loff_t newsize);
-+int ksmbd_vfs_stream_rename(struct ksmbd_file *fp, char *name, size_t size,
-+			    bool replace);
- int ksmbd_vfs_fsync(struct ksmbd_work *work, u64 fid, u64 p_id);
- int ksmbd_vfs_remove_file(struct ksmbd_work *work, const struct path *path);
- int ksmbd_vfs_link(struct ksmbd_work *work,
-diff --git a/fs/smb/server/vfs_cache.c b/fs/smb/server/vfs_cache.c
-index 72ef420de8e..271f383d8a1 100644
---- a/fs/smb/server/vfs_cache.c
-+++ b/fs/smb/server/vfs_cache.c
-@@ -550,7 +550,9 @@ static int ksmbd_inode_init(struct ksmbd_inode *ci, struct ksmbd_file *fp)
- 	ci->m_fattr = 0;
- 	INIT_LIST_HEAD(&ci->m_fp_list);
- 	INIT_LIST_HEAD(&ci->m_op_list);
-+	INIT_LIST_HEAD(&ci->m_stream_list);
- 	init_rwsem(&ci->m_lock);
-+	init_rwsem(&ci->m_stream_lock);
- 	ci->m_de = fp->filp->f_path.dentry;
- 	return 0;
- }
-@@ -659,6 +661,12 @@ static void __ksmbd_inode_close(struct ksmbd_file *fp)
- 		}
- 		spin_unlock(&fp->f_lock);
- 
-+		/*
-+		 * fp has left m_fp_list already. Keep it in m_stream_list until
-+		 * the stream is removed, so that a rename cannot move another
-+		 * stream to its name in between.
-+		 */
-+		down_read(&ci->m_stream_lock);
- 		if (remove_stream_xattr) {
- 			const struct cred *saved_cred;
- 
-@@ -667,11 +675,15 @@ static void __ksmbd_inode_close(struct ksmbd_file *fp)
- 						     &filp->f_path,
- 						     fp->stream.name,
- 						     true);
--			revert_creds(saved_cred);
- 			if (err)
- 				pr_err("remove xattr failed : %s\n",
- 				       fp->stream.name);
-+			revert_creds(saved_cred);
- 		}
-+		down_write(&ci->m_lock);
-+		list_del_init(&fp->stream_node);
-+		up_write(&ci->m_lock);
-+		up_read(&ci->m_stream_lock);
+ 		for (j = 0; j < NUMBER_OF_SMB2_COMMANDS; j++)
+ 			if (atomic_read(&server->smb2slowcmd[j])) {
+ 				spin_lock(&server->srv_lock);
+diff --git a/fs/smb/client/cifsglob.h b/fs/smb/client/cifsglob.h
+index 3bfa9b1bacf5..655f56a0dc64 100644
+--- a/fs/smb/client/cifsglob.h
++++ b/fs/smb/client/cifsglob.h
+@@ -772,7 +772,7 @@ struct TCP_Server_Info {
+ #ifdef CONFIG_CIFS_STATS2
+ 	atomic_t num_cmds[NUMBER_OF_SMB2_COMMANDS]; /* total requests by cmd */
+ 	atomic_t smb2slowcmd[NUMBER_OF_SMB2_COMMANDS]; /* count resps > 1 sec */
+-	__u64 time_per_cmd[NUMBER_OF_SMB2_COMMANDS]; /* total time per cmd */
++	atomic64_t time_per_cmd[NUMBER_OF_SMB2_COMMANDS]; /* total time per cmd */
+ 	__u32 slowest_cmd[NUMBER_OF_SMB2_COMMANDS];
+ 	__u32 fastest_cmd[NUMBER_OF_SMB2_COMMANDS];
+ #endif /* STATS2 */
+diff --git a/fs/smb/client/connect.c b/fs/smb/client/connect.c
+index b56b9022d120..dd501acc96c0 100644
+--- a/fs/smb/client/connect.c
++++ b/fs/smb/client/connect.c
+@@ -1797,6 +1797,10 @@ cifs_get_tcp_session(struct smb3_fs_context *ctx,
+ 		goto out_err;
  	}
+ 	refcount_set(&tcp_ses->obj_refs, 1);
++#ifdef CONFIG_CIFS_STATS2
++	/* fastest_cmd[] uses U32_MAX as sentinel for "no data yet" */
++	memset(tcp_ses->fastest_cmd, 0xff, sizeof(tcp_ses->fastest_cmd));
++#endif
  
- 	down_write(&ci->m_lock);
-@@ -1625,6 +1637,7 @@ struct ksmbd_file *ksmbd_open_fd(struct ksmbd_work *work, struct file *filp)
+ 	tcp_ses->hostname = kstrdup(ctx->server_hostname, GFP_KERNEL);
+ 	if (!tcp_ses->hostname) {
+diff --git a/fs/smb/client/transport.c b/fs/smb/client/transport.c
+index ea1f4fe42ee5..638b9f210ef4 100644
+--- a/fs/smb/client/transport.c
++++ b/fs/smb/client/transport.c
+@@ -65,17 +65,23 @@ void __release_mid(struct TCP_Server_Info *server, struct mid_q_entry *midEntry)
+ 	roundtrip_time = now - midEntry->when_alloc;
  
- 	INIT_LIST_HEAD(&fp->blocked_works);
- 	INIT_LIST_HEAD(&fp->node);
-+	INIT_LIST_HEAD(&fp->stream_node);
- 	INIT_LIST_HEAD(&fp->lock_list);
- 	spin_lock_init(&fp->f_lock);
- 	mutex_init(&fp->readdir_lock);
-diff --git a/fs/smb/server/vfs_cache.h b/fs/smb/server/vfs_cache.h
-index 8566fadad01..4c76b9cecfa 100644
---- a/fs/smb/server/vfs_cache.h
-+++ b/fs/smb/server/vfs_cache.h
-@@ -68,6 +68,11 @@ struct stream {
- 
- struct ksmbd_inode {
- 	struct rw_semaphore		m_lock;
-+	/*
-+	 * A stream rename holds it for write to move the data and to change
-+	 * stream.name of the open handles. Taken before m_lock.
-+	 */
-+	struct rw_semaphore		m_stream_lock;
- 	atomic_t			m_count;
- 	atomic_t			op_count;
- 	/* opinfo count for streams */
-@@ -77,6 +82,8 @@ struct ksmbd_inode {
- 	struct hlist_node		m_hash;
- 	struct list_head		m_fp_list;
- 	struct list_head		m_op_list;
-+	/* stream handles, also closing ones, under both locks above */
-+	struct list_head		m_stream_list;
- 	struct oplock_info		*m_opinfo;
- 	__le32				m_fattr;
- };
-@@ -146,6 +153,8 @@ struct ksmbd_file {
- 	 */
- 	atomic64_t			pos;
- 	struct list_head		node;
-+	/* in m_stream_list until a delete on close of the stream is done */
-+	struct list_head		stream_node;
- 	struct list_head		blocked_works;
- 	struct list_head		lock_list;
+ 	if (smb_cmd < NUMBER_OF_SMB2_COMMANDS) {
+-		if (atomic_read(&server->num_cmds[smb_cmd]) == 0) {
+-			server->slowest_cmd[smb_cmd] = roundtrip_time;
+-			server->fastest_cmd[smb_cmd] = roundtrip_time;
+-		} else {
+-			if (server->slowest_cmd[smb_cmd] < roundtrip_time)
+-				server->slowest_cmd[smb_cmd] = roundtrip_time;
+-			else if (server->fastest_cmd[smb_cmd] > roundtrip_time)
+-				server->fastest_cmd[smb_cmd] = roundtrip_time;
+-		}
++		u32 old;
++
++		old = READ_ONCE(server->slowest_cmd[smb_cmd]);
++		while (old < roundtrip_time &&
++		       !try_cmpxchg_relaxed(&server->slowest_cmd[smb_cmd],
++		       &old, roundtrip_time))
++			;
++
++		old = READ_ONCE(server->fastest_cmd[smb_cmd]);
++		while (old > roundtrip_time &&
++		       !try_cmpxchg_relaxed(&server->fastest_cmd[smb_cmd],
++		       &old, roundtrip_time))
++			;
++
+ 		cifs_stats_inc(&server->num_cmds[smb_cmd]);
+-		server->time_per_cmd[smb_cmd] += roundtrip_time;
++		if (roundtrip_time)
++			atomic64_add(roundtrip_time, &server->time_per_cmd[smb_cmd]);
+ 	}
  	/*
-
-base-commit: 77633aa6d1cdda99a1279d2697a6c525937a5b56
+ 	 * commands taking longer than one second (default) can be indications
 -- 
-2.43.0
+2.56.1
 
