@@ -1,58 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798396463;
-	b=pX2xZNjou8ZfOkDCcoIdMqNWa+rJs20S3NUaEsClqqk7hBmbWcxfRkzm5WisGO6NpWQI
-	 iNQTKd/+5yqNAfQXSngvpSufGKJxuJox64LvEjOuoAh8T8ZsemU9ecnZrcKEBYc6NbKtl
-	 CRUGHN4aInNavo6jsS8dmibMb1kzY6osd0wqz7rYXbvH7jHcpdjC1tf81lQ9Tu1Tiao9g
-	 MoWgjKChTU0PFyTn51Yzoz+QlXl4NhcSX2BYsDgcVVAPEXhs99zq9y1mxzBFMgNIVFPm0
-	 ajPcT5BcG4Y/JGSZMiRp+PvFYStcwxRaXumkVw7/2nu5/SSx8b5oLPLHVTgBo3RZA1w==
+	t=1798396589;
+	b=gR6cw1YuWaLlPib11KSwuhgYnFy08+WNB+TpXfHyzSTqrEsd8gFTcboJOE/SOlg1eXZy
+	 VdinhzmBjfr3QhdN+otn/QGywtoMT1rELPHRsBQNbHsFTPy+7hBO34i+4XX803Vk5nkG+
+	 sG2O35PwikkZpmkVbKaahGQK0rAbufXXSjzXOCNwtb+NHGMn3fVe3GXSY2VraPx1cYSD7
+	 r3G8LpDQNZO6/dd2M9gUuhGApiiSqT2hIVimcXxBTh7rQ4/haR18ySLDwDVSdfMQhso7M
+	 KHoAW/Tzv+1x2DEmV5Y27Nv8RVyBTGopPGBKE1CPr1k8cNnmTTTS5I5gPyVLGJZaIZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798396463;
-	h=Received:DKIM-Signature:Received:From:To:Cc:In-Reply-To:References:
-	 Subject:Message-Id:Date:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=uGLmXH8TNEUvDXRua4dm6j+OcmmbSo/e23vj27ink30=;
-	b=1C5mlXq1YEz0uUCkKxi21MQWGN4OIWwCPkuM27I8AN1WdVoAyTP1bqNjlVUDi39h+fjz
-	 FQMcC2flca/cesE6klZSuPLI0UMIzaBD6oi6SRMbuEK/BKnQhOMf4k+Gb7U2HzlCyP0jI
-	 7gvFnFpipvhGeKNFDB48hzWTN/A0XxfMCbS4Mw4GPDM3jYR36K1/WNhf9bhdJuzrC8PPp
-	 m0UOX0NKmT502ThTZY7oNRUCkXYWF40AynBHmjPkUaxJ77ypPO0yFaifmE7qrkPPlj+DQ
-	 kwd1B+yTMVOstBDXNUn7IT1Gyl89Zt8P2N1Noxj4oLsu5l8+AQp02UKP1jcmNXMa42A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798396589;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=OqOTpN9GdzdxO+dxNrT5oEoMkjOsFwmwpguWqdhuhic=;
+	b=yHLupK6x2aRmZYIA5xtlRjmzeTQHcmrJ04bd2dPyhbMVIzp+bKcAF1G3LxbuI2/mK2UA
+	 oLuul+G/4l7zpK7+m1e3PC01w8yX7nr3SaDLj0pgJVt3TYiCeVwSqw3LxaVdFVkPjjQTF
+	 IGVS4+hrDog3k3nqDXTjOBOUIUcd0vEeTKzOacNMYIYNbzNJ73dukGmdW1jlEmHgzixdY
+	 jXKlzzcoMSaa5eB53gUI3RbYVhvBh0jyixuFxGPQnhwo4ePQKJUftAzk6jtyHSc4A/G0m
+	 I+WEiUQQG0Wx4QTLbwcoftsrLXZR9M3lwhIPcWxfRshhD4V1djD59LV+359YMQhyX8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hA6FbeqF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=usdJIOyE;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1C20606A31A;
-	Sun, 27 Dec 2026 18:34:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28135606A31A
+	for <stable@vger.kernel.org>; Sun, 27 Dec 2026 18:36:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28135606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hA6FbeqF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 723FE1F000D9;
-	Sun, 27 Dec 2026 18:34:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798396462;
-	bh=uGLmXH8TNEUvDXRua4dm6j+OcmmbSo/e23vj27ink30=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=hA6FbeqFm1R4CUGEp75w4faCa8FZZOl8e0h2CVtKuu7mCvFQrE1t9NOvbVzjvef+A
-	 EXyyF7Dj3v8UYfM0kuHQ8/edQghh6dBWm0cM8E1zAfoRP41e3Dw6RqfrskaqlxLS+t
-	 S8m/rzgFexLl59rRhS/R3RF6fsXrdUdKjOLqBmis4IOXqC+46dq1YxjEdPRNHo+72R
-	 +kvFUbyraLOCsoxjSYAjFJPRuLW/dkMe+sa3/0Kbi66RutYCVPNZNiGrzAiFU7m7tL
-	 X6SiGRYfY7AH8U9fOFBp64oD5pdNeKB9zwVi6FejM94gB4eimSQncufyMdTkb253Am
-	 iB/0ttN7ZndJg==
-Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
-	by traversing.sirena.org.uk (Postfix) with ESMTP id 2C7B44101968;
-	Sun, 27 Dec 2026 18:34:20 +0000 (GMT)
-From: Mark Brown <broonie@kernel.org>
-To: Liam Girdwood <lgirdwood@gmail.com>, Ruiqi Liu <Pnut@vip.qq.com>
-Cc: Marek Szyprowski <m.szyprowski@samsung.com>, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <20261225-b4-regulator-suspend-state-show-v1-1-36791028a08f@vip.qq.com>
-References: <20261225-b4-regulator-suspend-state-show-v1-1-36791028a08f@vip.qq.com>
-Subject: Re: [PATCH] regulator: core: Fix suspend_*_state sysfs output
-Message-Id: <179833150760.962067.17139551358533794033.b4-ty@b4>
-Date: Sun, 27 Dec 2026 00:31:47 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=usdJIOyE
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so40051655e9.2
+        for <stable@vger.kernel.org>; Sun, 27 Dec 2026 10:36:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798396587; x=1799001387; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=OqOTpN9GdzdxO+dxNrT5oEoMkjOsFwmwpguWqdhuhic=;
+        b=usdJIOyE+jAvwEPVIzKlOSp2sUnSHfWQnaMp35+AvKt9Ph70KRvKZ0/7E195XemnB1
+         NlBNHfYKGP3tMnoMB+8a5hWS6eSIwFYSKxE3J5XuEM6QPMjeuwo0dZ6GWP4S+HtroChM
+         gwjHukVmizBheKEEmjOnOBUWAX1EjcYVytOEcyJ2trupwaGUXBnM+nX4fVk2u5xhV0Xn
+         Dke4BRbZ3h/CH3ksL+cL+AZONMiqTsxKS3HcOKdqoimUWyn5U8o3DRtSGoLd3i46kPHx
+         gebB8nhTPZ0juTSNMro3nOH+il/O5iqcTlROIYSqTh43HAC+kHaFm5oVKtcskG9VjqB5
+         kerg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798396587; x=1799001387;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=OqOTpN9GdzdxO+dxNrT5oEoMkjOsFwmwpguWqdhuhic=;
+        b=ZEs27vnZvASMRqRHkJRBxtcRwGEjlQzhvtN/IpYv9XWfY3Dyqjgdi2hDTevqooPSoh
+         /BgDGNSdCEgsYWQqPf1ATT0HxwVjSC9QbuYhZVQMQoSav4EL8OrscjxiVCFCY+lz5/AA
+         Hfop7Op+tJeuBvhSv1n5exSyVmxNn/DFou3vITMYeNFAeqnZrmTbXdmfSfOdJGxaao0h
+         dF4XS1rnG8ciocdcTx6VS1W10La94hy5BDU9sCRZUWLTmPlLIg+7br2DU3CQHLci2TFk
+         YFuzwnxhMBLToQ9Bm9+NaJSpKHNc/Mgu2FBZL3xGWg21n83+zMEDT/3f4ZXqzAtxLBMG
+         NUNw==
+X-Forwarded-Encrypted: i=1; AL+hErGNoSewgKmUKVdVSGNsuqRtuxQoKecNxmfHLlcYW6rW0mbORWBeFyuM6IN6kpezFHKZ/nxtP2Q=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGWQaVHUSbvzszsNMuRWxiwEeDAwSpYvGbhJv16bPNBLlZPl6Zb
+	mrUDFjlWmArS34ePVQwgehsA6NUmZoMHoT477tyNmNDaI6GxH7FodY75
+X-Gm-Gg: AZFdTZenGuN3JUCoWFFOb2ZaTfR/aIz0CYLPqErx9jXReWxNvbw6O17hRWCen06NJJt
+	MLuNtGjuYIjyvMP8Dfq8UYPZ3f071QtGd1Zc0bblxFQc7bsFYNeDsT+Wsp/MXQb9D1iGUx2NPV4
+	WuUDKs/ic15u4L8PECoxjtimAn7pbxmEUsowIEvPqnyX1mm4rf7evSVQ8YoM5ZUZr8n6Kc/09uy
+	VOD2F4m2TQORVyQfdtJeFkF+BHKeFriPOgDC7HccXZBgFKQoSEZ0b89RV5+LhHWSsgHtSAMVkEl
+	0vGGDg7NislzZ/g18Plpqqo5+WApWo3cet8HfPeLtmkKvdUHUxbas5254ZjhYbrg51v4MdtGuFj
+	IXqtn9HKkBMbH+GmXNIQfVHqGeyvtonbwEPXmRz96vAxUOzkIFlIHVwnGADys3MWqc9rL2ro1jK
+	7UwXl8qt7FDusvJ6BuNJCJui/7Oe4xgDKGYfVnGV9FTlrBhGW3+KFFrhwynEmNEm+qRpybXUoYG
+	zPtmwFQmrsQ8kIkrGsbtECnuixVTLZLnCrY1N+mF7eqesCNzo5q7l2cRDggPDVWMvwIw9j/LUmf
+	dMnkk7t8LaEh+Dqt3mseZp/32plQH2Yl4DDqn5jFvT9/DaNzFxYDFlB7xr7VO045J6SrwmRdkw=
+	=
+X-Received: by 2002:a05:600c:46c9:b0:4bd:d23e:5ad9 with SMTP id 5b1f17b1804b1-4bdd23e5f27mr285238875e9.29.1798396587399;
+        Sun, 27 Dec 2026 10:36:27 -0800 (PST)
+Received: from fedora.home ([2a01:e11:601e:c0a0:6945:66f6:1100:dae6])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efa786d8b7sm52902446f8f.12.2026.12.27.10.36.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 10:36:27 -0800 (PST)
+From: Alessandro Vetere <iminelink@gmail.com>
+To: Stanislaw Gruszka <stf_xl@wp.pl>
+Cc: linux-wireless@vger.kernel.org,
+	Helmut Schaa <helmut.schaa@googlemail.com>,
+	Ivo van Doorn <IvDoorn@gmail.com>,
+	"John W . Linville" <linville@tuxdriver.com>,
+	Alessandro Vetere <iminelink@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] wifi: rt2x00: fix TSF sync mode for RT2500USB AP
+Date: Sun, 27 Dec 2026 19:33:10 +0100
+Message-ID: <20261227183310.22714-1-iminelink@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,46 +99,51 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1121; i=broonie@kernel.org;
- h=from:subject:message-id; bh=ZakXezGFn6LsqVXThQiffQyvtjtJEjam/oxK5ObK4pY=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLINo9SKd1abPLO6rcwvUOPz/m12xW2Lr25rhJ6W52Zl9
- H65obiuo5SFQYyLQVZMkSUui/tlfcnrNXwHF7bBzGFlAhnCwMUpABNhCWJkWPDvZ9t+udQ1K9Z5
- dm38tN/tcO+jLQUr830aBCNrDphUH2f4K/AmZ1294N/0V7/jpsWybJeQf7Q4/9chDtGNM17KTfT
- +ygYA
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Content-Transfer-Encoding: 8bit
 
-On Fri, 25 Dec 2026 05:02:22 +0800, Ruiqi Liu wrote:
-> regulator: core: Fix suspend_*_state sysfs output
+rt2x00lib_config_intf() selects TSF_SYNC_AP_NONE (3) for AP and mesh
+interfaces.  This value is valid on rt2800 devices, but the older
+RT2500USB hardware only defines values 0-2 in TXRX_CSR19_TSF_SYNC:
+0 = disable, 1 = infrastructure, 2 = ad-hoc/master.
 
-Applied to
+Programming 3 into this field leaves the hardware beacon generator
+idle, so the AP does not transmit beacons.  Clients can associate and
+exchange some frames, but eventually time out waiting for beacons and
+disconnect.
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/regulator.git for-7.5
+Map TSF_SYNC_AP_NONE to TSF_SYNC_ADHOC (master/beacon-generating mode)
+in rt2500usb_config_intf().  This restores the behavior used for AP mode
+before commit ab8966ddc2f7 ("rt2x00: Add missing TSF sync mode for AP
+operation").
 
-Thanks!
+Fixes: ab8966ddc2f7 ("rt2x00: Add missing TSF sync mode for AP operation")
+Cc: stable@vger.kernel.org
+Signed-off-by: Alessandro Vetere <iminelink@gmail.com>
+---
+ drivers/net/wireless/ralink/rt2x00/rt2500usb.c | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-[1/1] regulator: core: Fix suspend_*_state sysfs output
-      https://git.kernel.org/broonie/regulator/c/f2f1193e9868
-
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
-
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
-
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
-
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
-
-Thanks,
-Mark
+diff --git a/drivers/net/wireless/ralink/rt2x00/rt2500usb.c b/drivers/net/wireless/ralink/rt2x00/rt2500usb.c
+index 58728df..48d64e3 100644
+--- a/drivers/net/wireless/ralink/rt2x00/rt2500usb.c
++++ b/drivers/net/wireless/ralink/rt2x00/rt2500usb.c
+@@ -453,7 +453,15 @@ static void rt2500usb_config_intf(struct rt2x00_dev *rt2x00dev,
+ 		rt2500usb_register_write(rt2x00dev, TXRX_CSR18, reg);
+ 
+ 		reg = rt2500usb_register_read(rt2x00dev, TXRX_CSR19);
+-		rt2x00_set_field16(&reg, TXRX_CSR19_TSF_SYNC, conf->sync);
++		/*
++		 * TXRX_CSR19 only defines TSF_SYNC values 0-2, where 2 is
++		 * ad-hoc/master mode.  TSF_SYNC_AP_NONE (3) leaves the
++		 * hardware beacon generator idle on RT2570, so map AP mode
++		 * to the master sync mode instead.
++		 */
++		rt2x00_set_field16(&reg, TXRX_CSR19_TSF_SYNC,
++				   conf->sync == TSF_SYNC_AP_NONE ?
++				   TSF_SYNC_ADHOC : conf->sync);
+ 		rt2500usb_register_write(rt2x00dev, TXRX_CSR19, reg);
+ 	}
+ 
+-- 
+2.98.0
 
