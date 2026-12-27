@@ -1,58 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798365139;
-	b=C1EjmVm0MUIq8vITH2dpEeKJyZrQn/1mORClgg/de06WC8TN6JVsBWE3kfQv8ZTYXZMQ
-	 RWjaiuQPAJDokot3z2GY69a5l5SfItPC1eg55LIAsidTUBsnaST+wqQr5s+dXGwxPi+dr
-	 whatfh2sOtugChUr1TG+pLZZxRiv4ncRxJa90gNcWhMa9J4sPVhf8zAgWUM7IokhxPQOn
-	 C15RCVluG1fkAfwR/nIPmhK7PNdMXbdTHW5LIYEADNqQNrHP9r0Z4AJnl3SCAM4XcaysK
-	 2JlQzemOmk8iUVssZxLlr9XJSXdfIfxKxSdkTpNXBRgnQs9w78zYbLI2N0sFIfgHjYA==
+	t=1798365179;
+	b=b6ZBF5TBEheL++Am0d7O2ygYtomQZQkqq0/SacQA9NovPl1706UyrC1Imjktg0F3w3cw
+	 Ylc70YdliP2FSiLbtccH+Q9XsBDslO0046bWcYoiDSQkASKuDTSnTD9Czxw92uTioBbTd
+	 q5wtM/+hqkxs1mwA6pwz2RDDF3ANkuctVabCS6ZYi3LgZVoihhTZiitNpqylWHtAXM4kC
+	 xpgxJfryzXp6aJudG2VZxEcue87HPBcuQj7Pm2ZMKCsrdO6pvkbCjPNJEdZZIjQh50YN8
+	 ccAkRU1jz8vu8gC+fXoEUbE1PaJ8vVd8LwnOQzR/NP4Wl0173xkywErvkJ8TzUPJ4ZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798365139;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798365179;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=lWeUh01r1sruRpmOKuEPH074bnHnY+ALFTXT6TeFU/Q=;
-	b=BfOE8YR9tC6Sw3lYNRsucfG6m+hNfDc/P8vfj6XnXGnBLlY3XH8y/E2oFJ8YlcIv0DnS
-	 nYxK5JyxH2NYvOOLxarXHEqczSq6KZN6Wrg4QslhJU4zb//oAuwJureTLA0twb9CBtjye
-	 b+NIQ9d1YHrciAow0CK2QkKb1sFHBPRMzsyaQdVUdoYi9ta95shfmX4eGSgKdvy4eB6ZA
-	 WZx8y6K1lkGwAlnYJALOClK5c15bSa9OIeVXR2BALdmBnzqX39h66LoHAWRUBUW8kpHht
-	 VfAuy73FqI8ZGBjLVF5mTTuKEtpvQi6lopNbkccq430YA1e6uj9XbrTjCeLkezFtc0g==
+	bh=CvNXn9MwpVc0WzdtYBRkw/hr5qXxPh4uuN4VDL1D2k0=;
+	b=pv3BmqnuQDH3iBDoedNW7IFOwDM3H5ohGTvV6Fe8KbVgMrsgzY+ZQ+R/28EXsfMa4l4F
+	 1RENhWhvlEAIiKortZHO2txaraoBnl8fjFreeucUwFzuLzNyJTSA6UyulqYl87TRCoJqr
+	 K9lPixmJ+zovmlqcRS2f5FdxzF2NocJZJ2j+g8DD3FRPirBIboT94zf7He/wY6tnqg5CA
+	 dGDW0kgFh15c5jrw32Gw4Pq6W6NeBwb7HT3NNJuW/+Qpfugvf+F/vlpS2aYzAIslT+joJ
+	 1p4FLpz6ZxRkLk0jv+uS7JeVkHLvIukrAlbg0+xfz2pGD46cJ0zpJqITgQINFbF9i4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=B7peBRqn;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=VPqmgW+a;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91A2E606A31A;
-	Sun, 27 Dec 2026 09:52:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91A2E606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BD59606A31F;
+	Sun, 27 Dec 2026 09:52:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BD59606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=B7peBRqn
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=VPqmgW+a
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=lW
-	eUh01r1sruRpmOKuEPH074bnHnY+ALFTXT6TeFU/Q=; b=B7peBRqn/IE/US3suX
-	6/XYaWZdt6ygvAi+4kQg3gzyLrHevl+o4flWgy9rnJw5NPMlqQBk0yxmsUh1tnRi
-	8ZllRUuE52T9boffBFY9YOx8e9mcXGCyLa5NIEOoiW1iJgJUiO2aocmgbJDiNHUb
-	QTTj4dL5qg/VgQRRTetS6SsTs=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Cv
+	NXn9MwpVc0WzdtYBRkw/hr5qXxPh4uuN4VDL1D2k0=; b=VPqmgW+aW65FLpitbO
+	2JAWYwRmzSwWwRerq+gECs8HgCogJC6c18j83AyCDpvNxGDTdouKrPlGz6yOk0Ja
+	EG0zwNSNlV+zpVvzHO2FR6KyeTMSYi+S6XN2+tpz2PN50NGKQDL6PGukOSdS1myg
+	GK4mgBJrfzYso0+rS2gIQEs+w=
 Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wDXX+aa3zBriLdIRA--.34621S2;
-	Sun, 27 Dec 2026 17:51:23 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Richard Weinberger <richard@nod.at>,
-	Miquel Raynal <miquel.raynal@bootlin.com>,
-	Vignesh Raghavendra <vigneshr@ti.com>
-Cc: Zhihao Cheng <chengzhihao1@huawei.com>,
-	linux-mtd@lists.infradead.org,
+	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wD3_+Lt3zBrp+xIRA--.50474S2;
+	Sun, 27 Dec 2026 17:52:45 +0800 (CST)
+From: Junlin Li <junlin_0118@163.com>
+To: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+Cc: linux-wireless@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] ubi: fix out-of-range pread()/pwrite() in volume cdev
-Date: Sun, 27 Dec 2026 17:51:20 +0800
-Message-ID: <20261227095120.1925434-1-zihengw03@163.com>
+Subject: [PATCH wireless] wifi: iwlwifi: mld: fix UAF in iwl_mld_add_link() error paths
+Date: Sun, 27 Dec 2026 17:52:45 +0800
+Message-ID: <20261227095245.1925723-1-junlin_0118@163.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -64,85 +61,93 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDXX+aa3zBriLdIRA--.34621S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxAw1DJr1ktw18Xr1kAF43ZFb_yoW5Wrykp3
-	yktFySyr18tF4fAr1DJanxZw15Ww1qya4ftFWkJasxZFn7Wr4Y9a45GFy5tFykKas3Jr47
-	XFWqga1fuF48Ar7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UCFAXUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7RsFVWsw35vBJwAA3f
+X-CM-TRANSID:_____wD3_+Lt3zBrp+xIRA--.50474S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxJF48KF47uF1fuw4xKFyDJrb_yoW5WryDpr
+	WrGr47Kr4rXrs7ZF18Jay3AF98Xa9ruF9ruFW7uwnIvr1ayF9Yyw409Fy7XF90yFZ5C3Wj
+	yrZ8tFs8CF17GFDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jTRRiUUUUU=
+X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC+A0arWsw3+2ynwAA3G
 
-vol_cdev_read() treats only *offp == vol->used_bytes as EOF, and
-vol_cdev_direct_write() does not check *offp >= vol->used_bytes at all.
-vol_cdev_llseek() uses fixed_size_llseek(), but pread64()/pwrite64()
-can pass *offp > vol->used_bytes. The following clamp then underflows
-count because count is size_t:
+In iwl_mld_add_link(), two error paths can trigger use-after-free on
+non-default links:
 
-	if (*offp + count > vol->used_bytes)
-		count = vol->used_bytes - *offp;
+1. If iwl_mld_add_link_to_fw() fails after rcu_assign_pointer() has
+   published link to mld_vif->link[], the error path clears the
+   pointer and calls kfree(link) without waiting for an RCU grace
+   period. Concurrent RX/TX RCU readers can access freed memory.
+2. During hardware restart, link can already exist and remain
+   referenced by mld_vif->link[]. If iwl_mld_init_link() fails, the
+   shared free label frees that reused link, leaving a dangling
+   pointer for error recovery (iwl_mld_remove_link()) to UAF and
+   double-free.
 
-The oversized read or write walks past the volume, and
-ubi_eba_read_leb()/ubi_eba_write_leb() index
-vol->eba_tbl->entries[lnum] with an out-of-range lnum.
-
-Treat *offp >= vol->used_bytes as EOF (returning 0) in both
-vol_cdev_read() and vol_cdev_direct_write(), and clamp with
-count > vol->used_bytes - *offp so the subtraction cannot underflow.
+Track whether link was newly allocated in this call: only kfree() on
+iwl_mld_init_link() failure when newly allocated, and use kfree_rcu()
+on iwl_mld_add_link_to_fw() failure to match iwl_mld_remove_link().
 
 Found by LLM-assisted static analysis.
-Compile-tested with W=1 on x86_64. QEMU KASAN and lockdep A/B tested
-with nandsim and UBI_VOL_PROP_DIRECT_WRITE: unpatched pread64() and
-pwrite64() past vol->used_bytes hit KASAN slab-out-of-bounds in
-ubi_eba_read_leb() and ubi_eba_write_leb(), respectively; patched
-pread64() and pwrite64() returned 0 with 0 KASAN/lockdep warnings
-while in-bounds 2048-byte pwrite64()/pread64() matched. Not tested on
-real hardware.
+Tested in QEMU with KASAN by invoking iwl_mld_add_link() directly
+during hw restart; not tested on real hardware.
 
-Fixes: 801c135ce73d ("UBI: Unsorted Block Images")
+Fixes: d1e879ec600f ("wifi: iwlwifi: add iwlmld sub-driver")
 Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
+Signed-off-by: Junlin Li <junlin_0118@163.com>
 ---
- drivers/mtd/ubi/cdev.c |    9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ drivers/net/wireless/intel/iwlwifi/mld/link.c | 20 ++++++++++---------
+ 1 file changed, 11 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/mtd/ubi/cdev.c b/drivers/mtd/ubi/cdev.c
-index 8dd005ef376b..69cda29c8694 100644
---- a/drivers/mtd/ubi/cdev.c
-+++ b/drivers/mtd/ubi/cdev.c
-@@ -189,13 +189,13 @@ static ssize_t vol_cdev_read(struct file *file, __user char *buf, size_t count,
- 		ubi_err(vol->ubi, "damaged volume, update marker is set");
- 		return -EBADF;
- 	}
--	if (*offp == vol->used_bytes || count == 0)
-+	if (*offp >= vol->used_bytes || count == 0)
- 		return 0;
+diff --git a/drivers/net/wireless/intel/iwlwifi/mld/link.c b/drivers/net/wireless/intel/iwlwifi/mld/link.c
+index c7d50ba..6979df7 100644
+--- a/drivers/net/wireless/intel/iwlwifi/mld/link.c
++++ b/drivers/net/wireless/intel/iwlwifi/mld/link.c
+@@ -514,6 +514,7 @@ int iwl_mld_add_link(struct iwl_mld *mld,
+ 	struct iwl_mld_vif *mld_vif = iwl_mld_vif_from_mac80211(bss_conf->vif);
+ 	struct iwl_mld_link *link = iwl_mld_link_from_mac80211(bss_conf);
+ 	bool is_deflink = bss_conf == &bss_conf->vif->bss_conf;
++	bool allocated = false;
+ 	int ret;
  
- 	if (vol->corrupted)
- 		dbg_gen("read from corrupted volume %d", vol->vol_id);
- 
--	if (*offp + count > vol->used_bytes)
-+	if (count > vol->used_bytes - *offp)
- 		count_save = count = vol->used_bytes - *offp;
- 
- 	tbuf_size = vol->usable_leb_size;
-@@ -264,13 +264,16 @@ static ssize_t vol_cdev_direct_write(struct file *file, const char __user *buf,
- 	if (vol->vol_type == UBI_STATIC_VOLUME)
- 		return -EROFS;
- 
-+	if (*offp >= vol->used_bytes || count == 0)
-+		return 0;
-+
- 	lnum = div_u64_rem(*offp, vol->usable_leb_size, &off);
- 	if (off & (ubi->min_io_size - 1)) {
- 		ubi_err(ubi, "unaligned position");
- 		return -EINVAL;
+ 	if (!link) {
+@@ -523,14 +524,18 @@ int iwl_mld_add_link(struct iwl_mld *mld,
+ 			link = kzalloc_obj(*link);
+ 			if (!link)
+ 				return -ENOMEM;
++			allocated = true;
+ 		}
+ 	} else {
+ 		WARN_ON(!mld->fw_status.in_hw_restart);
  	}
  
--	if (*offp + count > vol->used_bytes)
-+	if (count > vol->used_bytes - *offp)
- 		count_save = count = vol->used_bytes - *offp;
+ 	ret = iwl_mld_init_link(mld, bss_conf, link);
+-	if (ret)
+-		goto free;
++	if (ret) {
++		if (allocated)
++			kfree(link);
++		return ret;
++	}
  
- 	/* We can write only in fractions of the minimum I/O unit */
+ 	rcu_assign_pointer(mld_vif->link[bss_conf->link_id], link);
+ 
+@@ -538,15 +543,12 @@ int iwl_mld_add_link(struct iwl_mld *mld,
+ 	if (ret) {
+ 		RCU_INIT_POINTER(mld->fw_id_to_bss_conf[link->fw_id], NULL);
+ 		RCU_INIT_POINTER(mld_vif->link[bss_conf->link_id], NULL);
+-		goto free;
++		if (!is_deflink)
++			kfree_rcu(link, rcu_head);
++		return ret;
+ 	}
+ 
+-	return ret;
+-
+-free:
+-	if (!is_deflink)
+-		kfree(link);
+-	return ret;
++	return 0;
+ }
+ 
+ /* Remove link from fw, unmap the bss_conf, and destroy the link structure */
 base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
--- 
-2.43.0
 
