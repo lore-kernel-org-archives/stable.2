@@ -1,100 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798357084;
-	b=wt3gdm0ynU/8nFMFwG7y29bSWFenvdzll2Z6exF01WXcW6rqvp4F/YfwxoUCK+ChhrPp
-	 Qmt/Ux+wUidUrzKbEkReesF9EVUlUrIFJ1e4Iu5mPpBmKPU0wagg/TowhZhQTNZIhttDx
-	 T8rniYWYHhH+tvuFefzo+QkQ38siAbmlCBhIQ1CwGkSKxwYctKNV/6FwXuEoBXW+1StPo
-	 EYtwLCWGtY3/wemxdQU41YVjDVV7w4KCyhFzjXG8AUDoEZvHL6W6dtfBlexHZPrLq10XD
-	 51oHlVBK6SKOAsc4egCyUzPl1Zn7tCqssJpPedIsepB8ldmuyLC7iXIzbcwcUam4iIw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798357084;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=8HioMGyWJG/Jk94zU8yexUOZoFyqp/WIHGyU3HyNvug=;
-	b=mcNWJwjHkCKNOVwdAxGocBQzL3jWDFkY/EJF0ho76jh8dxZNj/ruYDxdIX9rGd40Vf83
-	 T1/s2AClywejK/NPKbz/B2wm2UkSVRASxP6Df1BoemHT8f55wSLpefDGFfjkDQPVoQIVf
-	 320QXIE2pKlfSKD2y7p3kjd2v/fru3BGq7ZhP4IoG6BkEfrXdSRIPRkPe5bKR8tiwOB9C
-	 ZThyUVor3tbrVMyhjBewiQDRAk7OSIVEgt+W0Zty9vwWP9nFWCkTe1icBI0cT6ktPVFs/
-	 EcfdGhK7OQg/PSkrn5vKCcUxDmvLwHkQg3PSukYexNdkDcoIE4UxdJJyxU5rMbxgitA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pDg5I0DK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.45
-Received: from mail-yx1-f45.google.com (mail-yx1-f45.google.com [74.125.224.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798359292;
+	b=xX2NapBWZwvCGcyJ5U9fY/+IDcejWKkH5HLj1SWq4gxhAWbo29/fO5Cxqm4OEZyL8pxB
+	 /4jOnGItJTqz01E7QCY98Ac1lKk9xeB/gS6Dpdsm7TRDuUWgk1wgzRXbxM5UWEU5J1U6T
+	 EqxqlL+jH6xt/AwLxWl9o2NeUFf0AP8waCf3rnt85vv7ZG9LHUvCJT0uwZFnUgeWV7RI8
+	 Ygly7kC83J7W5XfaK6ivV6xZ1QpgTzARCx01y9Qcp40SMmYcH/h8T0bc/4VbbzzcLeq12
+	 uQ7IoghxxWUqumWweFk+8HGzm8MyBbwSRRlOtaFsjYdG8zx0PdwjCNIZuOi8g1MCDew==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798359292;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=TRCmtV8XXVpL8o0wU24pi5yL+rr06WUdbw4U7eji4Dc=;
+	b=D/8AhkbSPRSBMXqvqrfbGft0kAygEced2X9bZZTWFTr9ET33iOfXwb+1r6Vhd8MqBhRE
+	 MTZcccgEBLHQ3yYlvaDQFFw2ElJ4BqweyUsECGt2ISgVs8aF0T5Yupz1Wn0tG3PWn9bKr
+	 6UuAeL1qiYV3wu5+VaSHyeFjy/kRWWBnaaPwhBBs75g+/BkBv1tA4r8ZjybdQyhZVGi2v
+	 OiYj2FZuc3KNaIB+sH4QJYddTH1IJu/usRKkkbn0EuWh14EpgECAK2sxhQd0NKXcmlTPg
+	 A4ekd0cx+f35WoObXsX0NHhHsPAFewjWcrrhn4KTCtb92mTDS/VChwOTLLAMBfm+G9g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="GE/GV9zr";
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EF96606A31A
-	for <stable@vger.kernel.org>; Sun, 27 Dec 2026 07:38:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EF96606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA4A9606A31A;
+	Sun, 27 Dec 2026 08:14:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA4A9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pDg5I0DK
-Received: by mail-yx1-f45.google.com with SMTP id 956f58d0204a3-681ed1a6cf0so3989045d50.0
-        for <stable@vger.kernel.org>; Sat, 26 Dec 2026 23:38:03 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798357082; cv=none;
-        d=google.com; s=arc-20260327;
-        b=QQMNJFp3ITMbuX+7y7/8+6kZWTqlVmt4vcScy7sJf03jHR7l2j9xEUXRa4tDqt855B
-         1ns8TzWq3C2TXfQHnVZOzuZoPaZroMh02ve6QWtKE2uTuzpsmtKVQI4otCgz/wDlxDca
-         it96et9I2f0KJAgzQBU1VbiPOCb+FMP7xuAq919vqwbOGVIwTERKPCQq+X5ZrnD3YEuN
-         +OwCKpRm2DTh+IPDqVzuu7MouI9QuMGA4Ko/6C1LBb89e5iJ4MH3RlLB1KKosBHC+FaH
-         tYb5NhR/g3bSGRraNe3fV9eZUZWjm1NRJec9lgGY4lzHmEqNZflbjwrir3VsPBUPPV7B
-         YdvA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=8HioMGyWJG/Jk94zU8yexUOZoFyqp/WIHGyU3HyNvug=;
-        fh=GWjOcEgmF4on8U60COcdxjiIMzSZlicrvGQ9RhZ4sA8=;
-        b=BXZoMTzS24FgrRtw1fOnZKaUQxipMrOX9IsGd8w+LigM9T5Z0VOjv+02wUvpkOTrxP
-         5AXs9rp2cZIT24GE/LpMrBdUNLIionRJIv/xF917lODtK42Gl3unKPTmNKsJzDfMhuCN
-         SJ9gfv/J/DY8wgBBFMwcQmtBbO0fDQam1wMGqH4cFCcf0rwB69oDu6cvcMwntOsMm3YL
-         IEnO1Q+67jeiu0IuLjcXcf9ZqnJZRzj+xjj0Bxk4/dkC7o49UHVdTQ9z2dCq4G1NkIZP
-         XusS9UKLoqLyfiOFCxmjKp8CyRhJNmLVVlHo85a3917FifgSIuXSs7gFS8Xjmf3NmRS+
-         59kA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798357082; x=1798961882; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=8HioMGyWJG/Jk94zU8yexUOZoFyqp/WIHGyU3HyNvug=;
-        b=pDg5I0DK6jeUpVxh3KevwnR+HbdnQ6fTABGkuVa/hUAxAMh+Gspnm2H+B82CwkLdmI
-         VTr6K73uKD7xRIBZZ7KbPMbrGuzkIjL/D6p4Nxf28Qg2oqnShbXK8VoaKDVxYqHu7c4i
-         JpSLacG1bh6PfPbwdx3A165fFfYf4pNWRmowHpDMOoLr7fYeg3PJYLQ8bt/xYblOTcxN
-         u0UI5rtz7sIBq68X9xTCYk33MSI5bt0pynn9iH9WHI57V9E2wDjh1XntJZmKnCnt9wz0
-         SxoQY9SiMupDLxKY0C0EMXZQnt6BBewaLmKYu/M/anXFBaIeR5WXidaZ3Oq+CURjb49N
-         BtAw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798357082; x=1798961882;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8HioMGyWJG/Jk94zU8yexUOZoFyqp/WIHGyU3HyNvug=;
-        b=TfUoVaYx4vrHZTOafLmhnXBov5bnE1FxJgEBkPzbvwkFQ/SCYmYVDI4E/+NTfaT/j+
-         segFoTsJ6ifAU5ple4aH/Hz8Kw6HbmB5TsRrsOdFVMXxB/OxSdeYxvl5snOoxXnY0vkN
-         Dljw1dbXzXnJQCk3jFVNQNsNOTU1U9vhNxJ4E9E3BD9yQtBF/2SDkTp99hb7/mjRx4oj
-         WJHzfpOZHl9Pcy0QL+Hj68pjzM/wdrHU83u2pxqOnbn5Lp8WJUkwca522R1iQmXvGax2
-         Zpnka13XBSVXjF7J0EMGz+nmS7DVtRzcLRNx5XXlp14fB2pyK8d0vxGhMxb5Z1hzuKlK
-         lvsw==
-X-Forwarded-Encrypted: i=1; AL+hErFUAzNmc0mVp95N8lm8Kw0gSs5BckA5kinjMygsc/ZfPWMSkLvj0IVjh8rNjgTNvA/abVl5+DE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEpBQGB2gRfvAYYtOEsNoQeMnxst1ZEBcEmH9htPFbABIQuL5gC
-	kSPg1XiMyapYtanQIjQIKXWo7t6vkCxcx7JSnX72tZvpNurjsy99C5hZ8hj5+hoWdMSH4vQJDWl
-	PQEYi/uNsBIxtR09QoM/Oj0c/5MVcifA=
-X-Gm-Gg: AZFdTZcIggKdtVjMQ4ubFO0Mt4ndgxzUaYBKSqXYFfoSxL69ryzoFqxmEG/fy8xuSOn
-	jgG6BbUAucskvGGUKZGZnzPOHoMp2GAD2m7sNaHthxvH6MsNwlSiIR22qOsr4DeQGSnIhnUuspe
-	IbpMSIlggPWOX1zG9ctgNapGS8Nu7306Y5P520CMpS/OZPv4uFzOTAkqUy7dCviZ/RJTBlnsRiW
-	P4JPF6Zr0tT3lepPHMq/UHhKIteaJguM3T7Cma3oXQoGg9msqgu00f18nTO+UlQZxwDZ0Rcn71g
-	6krFoWyXLAneOVHs8eAPopq6AtMhR94RlSRn+I77Qy9RQgK3uN58dPyNjJ1kXQyWavLRi7Y7zxI
-	N23J13sDqCKH2yVGPkEZ5t4PIv0pTOjgkg4bQcsK7ayFavWziGpuGJyxgGQ9kXQ==
-X-Received: by 2002:a05:690e:1247:b0:682:3091:c0df with SMTP id
- 956f58d0204a3-6823091c4e1mr2083516d50.161.1798357082523; Sat, 26 Dec 2026
- 23:38:02 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=GE/GV9zr
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=TR
+	CmtV8XXVpL8o0wU24pi5yL+rr06WUdbw4U7eji4Dc=; b=GE/GV9zrTZq/Oyz1DI
+	FsBxXjCUBWAyM4q3oNL+tKp013zszGPSi3k73TVw4+jaykvAilmBgyRafL1bXk9v
+	26a3T5EGQkVLBcJLsBP5WiWxRQqtyk++mOFOyACSS8oIgbDdh5Lc7F2L/boIjtNF
+	SY+o3/OQ+cnETKAJEbdu3EVkA=
+Received: from shaos.localdomain (unknown [])
+	by gzsmtp2 (Coremail) with SMTP id PSgvCgCnFQ_yyDBrZHSPNQ--.59861S2;
+	Sun, 27 Dec 2026 16:14:42 +0800 (CST)
+From: Shawn Shao <shawnq1@163.com>
+To: tytso@mit.edu
+Cc: linux-ext4@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] ext4: enforce append-only flags on open files and mappings
+Date: Sun, 27 Dec 2026 08:14:41 +0000
+Message-Id: <20261227081441.3016472-1-shawnq1@163.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,48 +59,140 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261218-rbrue-suez-pvr-pre-reset-lock-v2-0-eb74ddfaa7a7@gmail.com>
- <20261218-rbrue-suez-pvr-pre-reset-lock-v2-1-eb74ddfaa7a7@gmail.com>
-In-Reply-To: <20261218-rbrue-suez-pvr-pre-reset-lock-v2-1-eb74ddfaa7a7@gmail.com>
-From: Gyeyoung Baek <gye976@gmail.com>
-Date: Sun, 27 Dec 2026 16:37:50 +0900
-X-Gm-Features: Aa3M54pCDjqJ6hu_eoM7ZBXjXqrc76zgUOk7A679OBX6KE4Jv8Th0Ivoe1KqMFY
-Message-ID: <CAKbEzntJZuQOsDM-pr-Q1z=CaD+r=mcxdCAET2gFh9Pnn0CQXA@mail.gmail.com>
-Subject: Re: [PATCH v2 1/4] drm/imagination: Release jobs and free lists from
- a work item
-To: Ryan Brue <ryanbrue.dev@gmail.com>
-Cc: Alessio Belle <alessio.belle@imgtec.com>, 
-	Luigi Santivetti <luigi.santivetti@imgtec.com>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
-	Sarah Walker <sarah.walker@imgtec.com>, Boris Brezillon <boris.brezillon@collabora.com>, 
-	Donald Robson <donald.robson@imgtec.com>, imagination@lists.freedesktop.org, 
-	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PSgvCgCnFQ_yyDBrZHSPNQ--.59861S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxGrW8ZrWDZFWkuFW8tw4ruFg_yoWrtw45pr
+	93GFyFqF47Was29rZ7K3WUur1jga4xK3y7ZF9xu3WDZr9rtw1ftFW8KFyrCF47tFWfJay2
+	qF45AryUWw1jg3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UGoGdUUUUU=
+X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC8hJVY2swyPJnlgAA3G
 
-Hi Ryan,
+A writable file description or shared mapping can outlive the setting of
+EXT4_APPEND_FL. ext4 write checks reject immutable inodes but do not reject
+writes without IOCB_APPEND on append-only inodes. The page-mkwrite and DAX
+fault paths also allow a mapping created before the flag was set to modify
+existing data.
 
-I have two questions about the commit message.
+Reject non-append writes on append-only inodes and reject buffered and DAX
+write faults on immutable or append-only files. When either protection flag
+is added, drain direct I/O, invalidate existing mappings, and write back
+the dirty pages while holding mapping->invalidate_lock through the journal
+update. This prevents old writable mappings from writing after the flag
+becomes visible and serializes new faults with the flag change.
 
-On Sat, Dec 19, 2026 at 2:32=E2=80=AFPM Ryan Brue <ryanbrue.dev@gmail.com> =
-wrote:
->
-> Releasing a job or a free list takes reset_sem and waits for a firmware
-> reply. Neither works in the IRQ thread, and a job can also be released
+Keep sb_start_pagefault() before mapping->invalidate_lock in both fault
+paths, and check the inode flags after taking the invalidate lock.
 
-Why don't these work in the IRQ thread? It's a threaded handler, so I
-thought it would be able to sleep. Is the IRQ thread also involved in a
-deadlock on reset_sem? Could you describe this in a bit more detail?
+Fixes: 02b016ca7f99 ("ext4: enforce the immutable flag on open files")
+Cc: stable@vger.kernel.org
 
-> with reset_sem held. Use a work item on sched_wq instead, and keep that
-> workqueue until the DRM device is released, as jobs can live that long.
+Tested: build of fs/ext4/file.o, fs/ext4/inode.o, and fs/ext4/ioctl.o.
+Signed-off-by: Shawn Shao <shawnq1@163.com>
+---
+ fs/ext4/file.c  |    9 ++++++++-
+ fs/ext4/inode.c |   10 +++++++---
+ fs/ext4/ioctl.c |   15 +++++++++++++--
+ 3 files changed, 28 insertions(+), 6 deletions(-)
 
-What goes wrong in that case? Is it a self-deadlock? I think it would be
-nice to say that explicitly.
+diff --git a/fs/ext4/file.c b/fs/ext4/file.c
+index 1957311b5eb50..2745d935eb4ad 100644
+--- a/fs/ext4/file.c
++++ b/fs/ext4/file.c
+@@ -314,6 +314,8 @@ static ssize_t ext4_generic_write_checks(struct kiocb *iocb,
+ 
+ 	if (unlikely(IS_IMMUTABLE(inode)))
+ 		return -EPERM;
++	if (unlikely(IS_APPEND(inode) && !(iocb->ki_flags & IOCB_APPEND)))
++		return -EPERM;
+ 
+ 	ret = generic_write_checks(iocb, from);
+ 	if (ret <= 0)
+@@ -882,8 +884,13 @@ static vm_fault_t ext4_dax_huge_fault(struct vm_fault *vmf, unsigned int order)
+ 
+ 	if (write) {
+ 		sb_start_pagefault(sb);
+-		file_update_time(vmf->vma->vm_file);
+ 		filemap_invalidate_lock_shared(mapping);
++		if (unlikely(IS_IMMUTABLE(inode) || IS_APPEND(inode))) {
++			filemap_invalidate_unlock_shared(mapping);
++			sb_end_pagefault(sb);
++			return VM_FAULT_SIGBUS;
++		}
++		file_update_time(vmf->vma->vm_file);
+ retry:
+ 		handle = ext4_journal_start_sb(sb, EXT4_HT_WRITE_PAGE,
+ 					       EXT4_DATA_TRANS_BLOCKS(sb));
+diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
+index e15b4b001e57d..f3856eaa15b71 100644
+--- a/fs/ext4/inode.c
++++ b/fs/ext4/inode.c
+@@ -7984,13 +7984,17 @@ vm_fault_t ext4_page_mkwrite(struct vm_fault *vmf)
+ 	get_block_t *get_block = ext4_get_block;
+ 	int retries = 0;
+ 
+-	if (unlikely(IS_IMMUTABLE(inode)))
++	if (unlikely(IS_IMMUTABLE(inode) || IS_APPEND(inode)))
+ 		return VM_FAULT_SIGBUS;
+ 
+ 	sb_start_pagefault(inode->i_sb);
+-	file_update_time(vma->vm_file);
+-
+ 	filemap_invalidate_lock_shared(mapping);
++	if (unlikely(IS_IMMUTABLE(inode) || IS_APPEND(inode))) {
++		filemap_invalidate_unlock_shared(mapping);
++		sb_end_pagefault(inode->i_sb);
++		return VM_FAULT_SIGBUS;
++	}
++	file_update_time(vma->vm_file);
+ 
+ 	err = ext4_convert_inline_data(inode);
+ 	if (err)
+diff --git a/fs/ext4/ioctl.c b/fs/ext4/ioctl.c
+index d60a48bf77070..39c4b6f8af420 100644
+--- a/fs/ext4/ioctl.c
++++ b/fs/ext4/ioctl.c
+@@ -604,6 +604,7 @@ static int ext4_ioctl_setflags(struct inode *inode,
+ 	int err = -EPERM, migrate = 0;
+ 	struct ext4_iloc iloc;
+ 	unsigned int oldflags, mask, i;
++	bool lock_mapping = false;
+ 	struct super_block *sb = inode->i_sb;
+ 
+ 	/* Is it quota file? Do not allow user to mess with it */
+@@ -651,9 +652,13 @@ static int ext4_ioctl_setflags(struct inode *inode,
+ 	 * subsequent attempt to write to the file (particularly mmap pages)
+ 	 * will come through the filesystem and fail.
+ 	 */
+-	if (S_ISREG(inode->i_mode) && !IS_IMMUTABLE(inode) &&
+-	    (flags & EXT4_IMMUTABLE_FL)) {
++	if (S_ISREG(inode->i_mode) &&
++	    ((flags & (EXT4_IMMUTABLE_FL | EXT4_APPEND_FL)) &
++	     ~(oldflags & (EXT4_IMMUTABLE_FL | EXT4_APPEND_FL)))) {
+ 		inode_dio_wait(inode);
++		filemap_invalidate_lock(inode->i_mapping);
++		lock_mapping = true;
++		unmap_mapping_range(inode->i_mapping, 0, 0, 0);
+ 		err = filemap_write_and_wait(inode->i_mapping);
+ 		if (err)
+ 			goto flags_out;
+@@ -692,6 +697,10 @@ static int ext4_ioctl_setflags(struct inode *inode,
+ 	err = ext4_mark_iloc_dirty(handle, inode, &iloc);
+ flags_err:
+ 	ext4_journal_stop(handle);
++	if (lock_mapping) {
++		filemap_invalidate_unlock(inode->i_mapping);
++		lock_mapping = false;
++	}
+ 	if (err)
+ 		goto flags_out;
+ 
+@@ -718,6 +727,8 @@ static int ext4_ioctl_setflags(struct inode *inode,
+ 	}
+ 
+ flags_out:
++	if (lock_mapping)
++		filemap_invalidate_unlock(inode->i_mapping);
+ 	return err;
+ }
+ 
 
-
---=20
-Thanks,
-Gyeyoung
