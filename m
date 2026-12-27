@@ -1,148 +1,126 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=23.103.208.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798407685;
-	b=JjDm2/iLdM79IVHFGyx2LF/ftyTrThteKJSppU6gwNZ3uC2bHcoT3rToOk4f4+JFxZOl
-	 pFb5gvrQp5rGKduMvfIcEuxTZMeUjKK8g+sx1YRQktLHhIaN7gPHHXTeVuMk2OTuFHRoB
-	 9wj+Ma9TnkI7Vc8Q+qI1kJ7CIO76i94nbCW/jokpfkE75j70JavEa5ExlkumFDEVqi+BW
-	 GvWNYftQTZj8TTlt9w+HYGyP0tIaJXaWNo18pk1/VWHjQh7KSquH87eXrXzXCZVacSq4i
-	 vB2SxoKPYXat4JQszED6gzzhFm25CFuZNMg0R0hLi6cDJI16v78XT+tuO9O49lmyk4A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798407685;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Mrj4FKWFbn9dm5tNHqWrTDaiaGb/L8XBEnsfsgQqals=;
-	b=qMoaaLr+UrPckuwhHGY3cwFREhHfISXg6yoWMIfmJ3B57+M9V0TN4cbCaZllIr+x0Jz+
-	 cbwGgSyJm6CA6D6tD1r7OLBMOuoBWoTYFc/cLl+sE3HbT9bU1U8f20cboPNp232HObUrj
-	 stpuHE6cH/11ToABW5+aF65y33hQXssRZc5OuuBqyw2YDA6SnkWNqOTbJGOX+Kez0evDx
-	 2s8FzFUzik7HgvYVh/1kMJkVsY4FL6G7wLH+kmkYH+kgTFosrWTdYvUDrHNiIgXDRFMI5
-	 c/uQqx61XYvs+kCKOTdDKJpcUyXGYmPEUybk7jFyIemT/KbMiwFTYtWG+/P+3oLlK/w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arescorporation.com;
-	spf=pass smtp.mailfrom=arescorporation.com;
-	dkim=pass header.d=arescorporation.com header.i=@arescorporation.com header.a=rsa-sha256 header.s=selector1 header.b=AqCpnETG;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=23.103.208.45
-Received: from USG02-BN3-obe.outbound.protection.office365.us (mail-bn3usg02on0045.outbound.protection.office365.us [23.103.208.45])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.155
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798407780;
+	b=h7rIhefs12BHjjjOtwD6DeL8zfDzcvh6iTa5M7iWlPmjYssfk2naWtd43md5qv5PGLqu
+	 FrQOy6WXVeLrkcOQbmOQWDvHD+4AjyRXlshC4yls8H2Kfwt7NX2+/FLjO+IXehTZjyITC
+	 ppD6xHRdgajRK3hjSGWvhMmYTc76JnfHeptKmvyqaGn6OLaoHW5/D6R/tSd7Z3h9zSh1s
+	 m/T2bAi86Mn6Ipi+VTSLmyTKKHVaWRchHq3Ru+0jTYv8biX2WoPzm4c8jHNsdENT73NlJ
+	 L1dHnG08c0rGmdAnkffzd4afS8m+DrsNqetZcGzm3aqYq41dzbbEl8kLkfJ2p+nIFow==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798407780;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding;
+	bh=gyIeEjxw4QVhlpFGmECqWtdl5BTtUD3PzVwtnUrGCz0=;
+	b=VrlUEFqFtUU+zqu0d6ze4a0FQKiOLePL87qxl1imNLOAGU5YN4YaOoldtHofplfzKzVn
+	 abt5iNonIG1A2R2zcKL7LWePZXeW6AbqGZSPkxUMHr7dn9qgenTrStEkqXjm9BwxBYZFk
+	 vowBQJc0Fa5uJLNimJGzRrrwgfFie7BnZyceIOvk2t/jRLDG7d8Vq3Bsxi6P2SaDJ60wX
+	 6D2Qsp/5u6rAJJHOkyXiwpS4KGCKh2pS/aPU/3Ckp050NiMSfLdteBfeqJVHt1ei2OkUH
+	 PXDSkq9HWH0Z86q3T2CTtMz1xIduXiyYzqWYi9h/VlnMK1KkK/XRLJBu3QlLYX7aDuQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=fastmail.org;
+	spf=pass smtp.mailfrom=fastmail.org;
+	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=lBCZhVxx;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=okXt3iJp;
+	arc=none smtp.remote-ip=202.12.124.155
+Received: from fhigh-b4-smtp.messagingengine.com (fhigh-b4-smtp.messagingengine.com [202.12.124.155])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 574F3606A32C;
-	Sun, 27 Dec 2026 21:41:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 574F3606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=arescorporation.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arescorporation.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EBB6606A32A
+	for <stable@vger.kernel.org>; Sun, 27 Dec 2026 21:42:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1EBB6606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=arescorporation.com header.i=@arescorporation.com header.a=rsa-sha256 header.s=selector1 header.b=AqCpnETG
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector5401; d=microsoft.com; cv=none;
- b=LDJvmp1rE9JAqUamLLQtto2u5eX3ouG0Cf04lBC5NgNBoHTUWemIwdZ4G1e4e83gF5SBI+4ayJiJbWyPLih5gAvCJF/XTFOVsxwn+72ew9qkQZ4a5324nomQ5zGg0xhmteobvZJ9/ua7UKhLxdd6SrF9TDgd+bf6Nj2SvzV1qkVvCENafPOvikP6Rvb7GrWG6i3IyExjTrPrMuVPIKk3NipVrIl03Dnc7iNm+IVlq+ctFsZBFK6vCFm/JUXCExKfeXv6+PpeCXVFZOnclIKSYFa81J0Pb6QvjPjiKWkUCoWUt/QgI0GUVHOS3r0QlM+BJX7DwLmV7bd3X6VAl5ykIA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector5401;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Mrj4FKWFbn9dm5tNHqWrTDaiaGb/L8XBEnsfsgQqals=;
- b=rUF0ZJ6YSAR1YYBjLpBA/EgWc5uyfv90E9o+bi1AeiFLbjUtpab/vaxuHCIUyIY2+6C/oghzHMvb0iygRkZhoxZVEq11NoqwefQ4/LwM0j8NLilXRmBPSEHRJhsQpKoYJVavFy4lwCi+oBxUl/bqLRhiDv2K0Tvl5tOtpC1CO8yHGjOUib6oL+2P+D5Myl4s8Ury5RZ+PC2tjc2gNUG5IMBnuoUoV4/Lhe/7VgwPrDCsWMK6B3H5WTod1yOX20eudJTpf7O3wSiuQ8NKQaYZqGsRxetlR2i9By+KXzA4oBSxn0Rn5+h3nlbLC4xfsSjh3vL3XOv5lqqB3sJLY0OrCg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=arescorporation.com; dmarc=pass action=none
- header.from=arescorporation.com; dkim=pass header.d=arescorporation.com;
- arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arescorporation.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Mrj4FKWFbn9dm5tNHqWrTDaiaGb/L8XBEnsfsgQqals=;
- b=AqCpnETG7EfysRX/lVGQ3o1K3FpZKzMYVRc6kbYofX+RUS/hAr76F/WuE6X+Zlus+GLgF4ZMTBsYsP5F3NGLJkNSg5wxDl3C/soenQwAPKMHx8PxKvTkkUxi8BvFBYwNhiC+3MP06nJisdXF4a/8nW07b58XKpME+IwkbMEP+VDMRTqnTEd12BKeyakhF256fQZhy1bfmqk/gKRXuWMRLg/E+qkQhAV7DzlHWfzMBuH5V94wy3WbAQL+0IqgXYd8YbVbcqpX8ciWW0jATdeg4PHmF7QEu3U8Afd0GFO0SCMU+0srfIaNDTgz2mOElB9kZSbMtBs0AZQm1W17qt+whw==
-Received: from PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM (2001:489a:200:18f::12)
- by PH1P110MB1050.NAMP110.PROD.OUTLOOK.COM (2001:489a:200:176::15) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.22; Sun, 27 Dec
- 2026 21:41:16 +0000
-Received: from PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM
- ([fe80::b13:b5ad:6cef:718f]) by PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM
- ([fe80::b13:b5ad:6cef:718f%4]) with mapi id 15.21.0709.020; Sun, 27 Dec 2026
- 21:41:16 +0000
-From: Daniel Owens <dowens@arescorporation.com>
-To: Alan Stern <stern@rowland.harvard.edu>
-CC: "gregkh@linuxfoundation.org" <gregkh@linuxfoundation.org>,
-	"mdharm-usb@one-eyed-alien.net" <mdharm-usb@one-eyed-alien.net>,
-	"usb-storage@lists.one-eyed-alien.net"
-	<usb-storage@lists.one-eyed-alien.net>, "linux-usb@vger.kernel.org"
-	<linux-usb@vger.kernel.org>, "stable@vger.kernel.org"
-	<stable@vger.kernel.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>
-Subject: RE: [usb-storage] RE: [EXTERNAL] Re: [PATCH] usb: storage: add
- timeout budgets to alauda and freecom status polling
-Thread-Topic: [usb-storage] RE: [EXTERNAL] Re: [PATCH] usb: storage: add
- timeout budgets to alauda and freecom status polling
-Thread-Index: Ad2Uo1zBGQacFwYSS7a2AcqwTRQtvAAETriAAAFRF1AAL/+fAAA0NSBw
-Date: Sun, 27 Dec 2026 21:41:15 +0000
-Message-ID:
- <PH1P110MB1363BFBECE3CA203539F92A1DA23A@PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM>
-References:
- <PH1P110MB1363D29B82C1F2EBAD07F87DDA25A@PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM>
- <97e6b8f9-aa73-4baa-a909-88480f25af0c@rowland.harvard.edu>
- <PH1P110MB13637FD57C3423F7884A36C4DA25A@PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM>
- <1c696362-3e9c-457b-be70-2650495db1e6@rowland.harvard.edu>
-In-Reply-To: <1c696362-3e9c-457b-be70-2650495db1e6@rowland.harvard.edu>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=arescorporation.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: PH1P110MB1363:EE_|PH1P110MB1050:EE_
-x-ms-office365-filtering-correlation-id: b1063f64-c34d-4a83-e16d-08df64622274
-x-ms-exchange-senderadcheck: 1
-x-microsoft-antispam:
- BCL:0;ARA:13230040|41320700013|23010399003|1800799024|366016|261223233116899003|56012099006|4143699003|6133799003|5023799004|261009223027099003|260925021911599003|22082099003|18002099003|260925021311599003|260925022911599003|261102123227099003|261022105027099003|261022113327099003|261026121527099003|261028144727099003|261022075727099003|261021121427099003|38070700021|261026140227099003|10067099003;
-x-microsoft-antispam-message-info:
- SDjupXkWVtQfeBi95jvrLooEhs4p+qHSMRuy0CoMJ88YNExarLGO1xjb2y+RF79nKUv8rF/43xIhxKr5FQyndJRK5w1QqB4XyQh3SvlgAm7hmD0LGA/h9lRMSghlEdpSzZz582TWwR1/h4jIYqJLG4ZIW1TxXKZtBNsVqSDSsgFg0LZ08dlAKm3ddmzz1a8DxhE3VpmMuQlRMamZ8T3UEeKNZwx/wmY69NlyXQmXo46zYpUL0A5cUxgLKNT9Oj5T0qCa9eNinDd2SWvSkAsr9CQRYB7NNUAkfICaYlQ95bdwSUExsXHE36NZa+6+iRq4sJS6y+UIoBM8uc+xw8VJazpU2fR83FUk1M792bhCJfsZnCpZmpJw4wpvRoH1enQmi0bt5Zu22Y2E0d72kBY3o+2WvwvANAzimVI1SmMCOTq7/nmk0uz1UwJDBmOdna0BsdRfTqGHxn9ZFCg+M70TBk/0xw9tW2peLCatN9Y5A+K8h5vmSztOr5KGBEUEBfvBH0Cf1pil8pO75jjodeh/236JPYzuvXrjUQGeQ/JNQzH692Cpvr8ffrH18XVn/QiRD4b2Ib7nLpw4xI3p+AXSNJxK5kfKAuJPraH6JOfyN8vMApapeI5RWZwJQPTfNokbl7YtmPNZIhYKBJ3Zq1Wl3yzRMgYqESMzGIODB+dliHE=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(41320700013)(23010399003)(1800799024)(366016)(261223233116899003)(56012099006)(4143699003)(6133799003)(5023799004)(261009223027099003)(260925021911599003)(22082099003)(18002099003)(260925021311599003)(260925022911599003)(261102123227099003)(261022105027099003)(261022113327099003)(261026121527099003)(261028144727099003)(261022075727099003)(261021121427099003)(38070700021)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?iso-8859-1?Q?z0B9RpWRVfYGIiqozPJOSPy1p2weqen62+YqINkzLmU0JDW5G4H7cGNfEp?=
- =?iso-8859-1?Q?FImsAqsuDMxlOhzW9wFnjdmHI9os7g4OyUKM9TA3BxGCIR6ZaBh9mT+JtN?=
- =?iso-8859-1?Q?3/1MdriTHAQLv79lw1X00baX9KV0pwFl423WtKORpAnKbQVIQNjdoRG5+r?=
- =?iso-8859-1?Q?TsG89K0pXaEA6a/gllpk020L/gaDwrTK3yAwq9f5qJorR4+2aDzmSi8mNt?=
- =?iso-8859-1?Q?TP0+e4jFH8JH0fGlMz5gyRmNctejzx7Z2MFuan8EFi4w2kvoQ4enNnba6U?=
- =?iso-8859-1?Q?24gleP1yi33DekSqiyHbtVuIvQbbltSqh6NfzJcofRO45hxnaREuK0tJpE?=
- =?iso-8859-1?Q?ghjkJiAYSK9KN15vo9BgCix8QyAgeKQ9WTnLMt0mlXwZ3DF3Mzew3Gar9J?=
- =?iso-8859-1?Q?c6FByH4nPvUFRcP27BVMoWRO7QuPfoRl3m0MQL9fcYh/zNeK5UUT3+0OKG?=
- =?iso-8859-1?Q?MeEkPq1yfMFLdefze4EFDBtb9rez74gbCf8xOQ2XHYXaFGZxr1yBblhocS?=
- =?iso-8859-1?Q?o4kqxHEXBJxX6BLH6c0Dow8zLRmTr0TMby9NWh5fiBCKDtBO1+mYzRg0ZB?=
- =?iso-8859-1?Q?h+fT2atfEQazO+1tvHN93bqInsb7NNItyEJRCYukE6Q22tBTTsrwXp0KUM?=
- =?iso-8859-1?Q?WvHkdRTXqErfC+RIYsJwSO1USO4Zaa4cHrT78mPgVKcWFu+8E/1ziNPfdS?=
- =?iso-8859-1?Q?C+tWT+nuhsFrO2s9vPwiDGhPtEUEooKk7QV7VDcsRAFcOUZWrT+T2H06AQ?=
- =?iso-8859-1?Q?TOLvYAdaEN1Bvg/JEQShK3idJDHag5D+cI+y5GURhtUosXe9tAsmfgBQwH?=
- =?iso-8859-1?Q?GU4RGEZS0wMLhiwb9bJusdxLp+YayPy+qeAjdi/ke4sChdTfiA/WWpTXT2?=
- =?iso-8859-1?Q?xvKDmeW6U9JY5S2rzeqmtPWKZr//EKISJ56jXy7oMNhkXT+Ew+ssvoJ4aJ?=
- =?iso-8859-1?Q?/qW7O1JAOprn7VdUwsRKbjdw42xy3d4WBbG7WopBR9d4a5oap5lOJfu95j?=
- =?iso-8859-1?Q?dKkn4Mi/72yMLFxZBDhPJPIH/8Yn3t7b6s7k2P6oUaZ7XpmBGhq6hGckGt?=
- =?iso-8859-1?Q?F0/ijpdKSaIqth/l6HuXcEya80OgrQh5Z0ApUDTzDpYcTHn42HQ7JdrBOV?=
- =?iso-8859-1?Q?ZSyyiRxgM9P1PBXn2OjPiTDTvDrURjzwyahcY2OFyjM/ed9/xA3/2oaD9m?=
- =?iso-8859-1?Q?xqp/ZHlWPtvRLPQUNTUQEeQEJ4P7um8ZqzhQRK9hhctsFqTa7pX2Nd45I1?=
- =?iso-8859-1?Q?mhMA+nwY72st0Zm3UwjFegIT1YTo7qe0ioJBtYChWX16RcFqA/hTlN+YZy?=
- =?iso-8859-1?Q?N5GplXnLaPKtxwXfIJ9ZPECqovwUaI3JVRvF6eVfcvPRykCPVNR8rMTCdQ?=
- =?iso-8859-1?Q?ICnszp4eTF25VImdCA1LnNWkq50mf0lysdLGiEA47z1aPkYZEmdsHBNyx0?=
- =?iso-8859-1?Q?CSe+ji5rCMPzrv7mh8CJfLO9CBJYaQmft7WvsVDr80zIoOT/2ll+uDvaqW?=
- =?iso-8859-1?Q?oUNT3kWLyCAl9mhdtNR7K+tSXjgvwA+buFGZCbAtZ8fxRmrxatDICwRW7y?=
- =?iso-8859-1?Q?Z62hJUpeO8xPX7ONQVDyWujP6+I/YoelThatVKGCOC1/QAL6oMHJL7IU7I?=
- =?iso-8859-1?Q?bVjrKIyfoWj63u5ckuATEzXBa+5F3Ul/ngVLFz2zYi159hm3esVjkQqGsl?=
- =?iso-8859-1?Q?ACOYdPB5BDaryBCflRv5hHDOnJsnAas7A6VlPU9Cmvy37fLGwCn0pHdRSL?=
- =?iso-8859-1?Q?8PHw=3D=3D?=
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=lBCZhVxx;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=okXt3iJp
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 81A4A7A00E6
+	for <stable@vger.kernel.org>; Sun, 27 Dec 2026 16:42:59 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-03.internal (MEProxy); Sun, 27 Dec 2026 16:42:59 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.org; h=
+	cc:cc:content-transfer-encoding:content-type:date:date:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to; s=fm1; t=1798407778; x=
+	1798494178; bh=gyIeEjxw4QVhlpFGmECqWtdl5BTtUD3PzVwtnUrGCz0=; b=l
+	BCZhVxx7gx/KSK0Q2QhCCYTUlVAGe7vocrHTaIZe4rLoTvtVacXrXKeXQHobgzR+
+	7gAvt4wTqNC00M6MhMHlccHrM9ivcH4z1j6aj0Wy6GajHgdUHRrqunCS50Kf5i6W
+	y76kvb76L8pOckPP0knA3/pgfxKph/xpmgOl6n85F43W3bgyH2LZZL7BDZH8syfa
+	iNHDt/OYeNaP/8MMVMFK0GSXrGp320xK5P1TQQt9hnDcIbTHTtTRRK+paW1xz2NN
+	hV6MxZ46r4X+1TUPGZoPyduQ5X90BwyjvHY9t/yzPcQtGeO4l6C5lMdnmRHym9dI
+	2FFL3mcXGJHJJt6MQtL6A==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
+	:x-me-sender:x-sasl-enc; s=fm1; t=1798407778; x=1798494178; bh=g
+	yIeEjxw4QVhlpFGmECqWtdl5BTtUD3PzVwtnUrGCz0=; b=okXt3iJpq0arHG8A6
+	ajxycovYU0toqBzvq/EZ1Zxugd9/raFNHcIPrIG6wjbmyh3wUvFy+KVS/fSDlC9F
+	mp5xs9lKLdt/ppOhvPDfGcmOVjF9hfJsyShm3W4JDL2oW0eQEzKdCYFgY79xKSKC
+	2sEC9EWGnhOL0IloEB332DiW9hqlx0h0p6696KOEiIJbptvLpz62YNJHKTY4sBm8
+	d5VcRq8EGYe2BmA4yWATt681Crg/VlikjEaYYmjCddTke9dK6psjn0wM5pb9avW9
+	daR69YoML+ZJ1Awe3OyEc6Qz+D1ndqL7QTsUpgOujuwXamhuYQiTZnhzOXnBxPRA
+	DF+zw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=fastmail.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1798407778; d=fastmail.org;
+	mf=PGljYkBmYXN0bWFpbC5vcmc+;
+	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:euf71RR4w6ZDwc2jdAf/KnMEdQFJFMFVcWkmc7A1lQ9b2IU
+	GHtrxlCeH+8JvsjeOydAA9762Ho5ZK9eniwBCeVeA8M6O58+5rVg5c6Kf7WJijiM
+	xoWIoIBjRsUOdJPK/R4EG7r+7m2pWkopbRfuun4M+q7Gvw/WrUeaXnI49c/uEl92
+	RwSsm4XCAIzpbnqOA2K/MtBWNoWpLkt4ChmnhZ44qJs/bDEWDK8qzgvpaALQN+PA
+	EsQ/9Tfpf9ScqZPuplWTyQKXvJOXDGRVxiy7tDEe4M2D19rcsql6Sz/7AL5uIQIO
+	80A4gWMkLmpKeeRMyg+7W4dckPK3YYMl0+Rs90A==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=11;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:E+rGuCQlDVROuSQpzsBaZi15bxrz9KKbkbl7FjlRxOA=:s/it5tK6KPwJ8hfv4BpPHXV22fjPEAFHyhSvqU3w+8w=;
+X-ME-Sender: <xms:YYYxa-Jw4plOvLkRQCpOInNY0609iGprYaNKEkgrnfsoJn-gH6--OQ>
+    <xme:YYYxawI6FnisVwYrYG-t6SvnpRRkSuCXz-ppTbFFs3XWL5AK3T5mjz88TTg5ZxLvD
+    mi-p0cYRC29xQcvtAqxx7Km6xLzgX_dKDKl57crFNPQVJ_5lMJZdyCnfQ>
+X-ME-Received: <xmr:YYYxa1UNq3dt08WjAGgpH-BbVT71VDpvuYXC8WLWospFvZi7yiP0XZN5y-fllDqo>
+X-ME-Proxy-Cause: dmFkZTFqO/Ak+EcTElqj+o8zF+tQOUYRlouknIqlmTCyrFnVO4xgrUFMCAZSH71D22tCz6
+    cfVMyQ+PK/i19kuwGUa0rxDuVhRoDUgN0G9kvJIlrvDjzXcMYlWvi7+p84cuKzNApfH2UJ
+    qRJRQZRr5ufmPgZQ3/4w78wfnGFietCyI4HFiyWsUhRb9gWF/v+pz8EK/8kXg1T7eJSest
+    uqsplaepD1HSKqNCBvAkRfcNdJfMoXhYIGKdjjxXOJibrTTKIs2nHkvzI/ZFcK/uIBvWzq
+    d8btoaIkD0Py9uZaVsC8jcTVQwz5cQC71/j797oNYdq+kooR0RNezl3vWRR/Y1IWsAGqaZ
+    fq4HxHttKJmDNaFR+TeSZRYJK+csw/4/d81qVG+k2KI5iSz0dHGbeZdzDF6duIgjgJNeDY
+    Sa+HZkCN1H/H+v4cMf9BLbi6167x+GFW4YfxNmlH+G3JCwdjeSyz0ihDcmauoM62kJwE35
+    pVy1bk1B6wnti4BNcg5EAEHSt50JbiAGkeJG46uXnWh1DPnSDKOUxEmGDTuuUiVrkzc6sD
+    AxVaZkVMGSS3LRubMLryOQGRL+XpRXDVrpdjh8cEmxRmtEkPxjjYXvMEPRb+my0tMXWhAF
+    R1+EF4YBJCWy56pOTvN+RKThqZ/0tHFCjVYAk9MvyLEeeCkYWIdw74mN+p8g
+X-ME-Proxy: <xmx:YYYxaxkJ44IM_wGKqfRloOgx1uCqIAUP8kMF-PNpJMrkVSDFY0Cbrg>
+    <xmx:YYYxazmmpkhKPwOBuHGs27G-MNm5M6ljiASPaDFv2Y5iJpT8eeX6IQ>
+    <xmx:YYYxa5bci4USbglKMyiunsShMwyNf0fQdkHm4QysRcPSLX3Z2cjssQ>
+    <xmx:YYYxa9SEIXrdkpIfpCUN-NRd_DAQ4wVZvn1_w7txnLI9ZBS0SFuTFw>
+    <xmx:YoYxa-8L68MsTKkSGm_BKpY4Q9MTpPkWb_SkqRKDklCuwKQse5AHlD3u>
+Feedback-ID: ib53e4b78:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
+ 27 Dec 2026 16:42:56 -0500 (EST)
+From: Ian Bridges <icb@fastmail.org>
+To: Yonghun Shin <choam2426@78researchlab.com>
+Cc: Namjae Jeon <linkinjeon@kernel.org>,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Tom Talpey <tom@talpey.com>,
+	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
+	linux-cifs@vger.kernel.org,
+	stable@vger.kernel.org,
+	Ian Bridges <icb@fastmail.org>
+Subject: Re: [PATCH v2] ksmbd: charge RDMA writes for the data they transfer
+Date: Sun, 27 Dec 2026 15:42:49 -0600
+Message-ID: <20261227214249.264877-1-icb@fastmail.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261224011916.730-1-choam2426@78researchlab.com>
+References: <20261224011916.730-1-choam2426@78researchlab.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -152,177 +130,52 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: arescorporation.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-Network-Message-Id: b1063f64-c34d-4a83-e16d-08df64622274
-X-MS-Exchange-CrossTenant-originalarrivaltime: 27 Dec 2026 21:41:15.7147
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 8fb73d9b-8318-4520-b9be-149aab393ed5
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH1P110MB1050
+Content-Transfer-Encoding: 8bit
 
-Hi Alan,
-Thank you for following up, and apologies for missing your inline questions
-in my previous reply.
+On Thu, 24 Dec 2026 10:19:16 +0900, Yonghun Shin wrote:
 
-1. alauda_get_media_status() duration:
-You're right that alauda_get_media_status() calls usb_stor_ctrl_transfer(),
-which submits the URB without an URB-level timeout. If a single control
-transfer stalls on the bus, the SCSI command timeout invokes
-command_abort() -> usb_stor_stop_transport(), unlinking the URB and
-returning USB_STOR_XFER_ERROR so alauda_init_media() exits immediately.
+> +	if (!h->Length &&
+> +	    (h->Channel == SMB2_CHANNEL_RDMA_V1 ||
+> +	     h->Channel == SMB2_CHANNEL_RDMA_V1_INVALIDATE ||
+> +	     h->Channel == SMB2_CHANNEL_RDMA_TRANSFORM))
+> +		return le32_to_cpu(h->RemainingBytes);
 
-The 5-second deadline specifically bounds the case where each control
-transfer completes quickly (USB_STOR_XFER_GOOD) while the device never
-sets the media-ready bit (0x10)-failing fast in 5s rather than stalling
-the usb-storage thread for the full 30-second SCSI timeout on every
-command that calls alauda_check_media(). (If a single transfer takes
-longer than 5s and still returns not-ready, time_after(jiffies, deadline)
-catches it at the top of the next iteration.)
+An RDMA write that is refused here costs the client more than the write.
+ksmbd_smb2_check_message() returns before smb2_check_sequence_number(),
+and __handle_ksmbd_work() then skips smb2_set_rsp_credits(). The
+MessageId is never consumed and the response grants no credits.
 
-2. freecom_transport() and the SCSI command timeout:
-On closer inspection, you're right here as well: when the SCSI command
-timer expires, command_abort() sets US_FLIDX_TIMED_OUT and
-usb_stor_stop_transport() causes the next freecom_readdata() call to fail
-with USB_STOR_XFER_ERROR, which already breaks out of the
-FCM_STATUS_BUSY loop.
+Each refused write costs the client a credit. The unused MessageId also
+holds back the sequence window, so after about 8200 more requests the
+client has no credits left. cifs.ko then has to reconnect. Without the
+patch, no credits are lost.
 
-Since the SCSI midlayer timeout already bounds freecom_transport(), I
-am dropping the freecom.c change and sending v2 with only the alauda.c
-fix and an updated commit message accurately describing this behaviour.
+The refusal also ends a compound. When the WRITE in a CREATE, WRITE and
+CLOSE is refused, the CLOSE is neither executed nor answered, and the
+file stays open. Without the patch, the CLOSE is executed even when the
+WRITE fails.
 
-Best regards,
+An inline write with too small a CreditCharge already has both problems
+without this patch. The patch adds RDMA writes to them.
 
-Daniel Owens=A0|=A0Lead Cybersecurity Professional
-ARES Corporation
-8444 Westpark Drive, Suite 800, McLean, VA 22102
-O: 858-397-8184 |=A0 M: 858-397-8184 |=A0dowens@arescorporation.com
-=A0
-Creating Opportunities Through Risk Insight
-=A0
-www.arescorporation.com
+Could the check be in smb2_write() instead? It already knows
+is_rdma_channel and the length, and work->credit_charge holds the charge
+until the handler has returned. Next to the existing test of length
+against max_write_size, it would still run before smb2_write_rdma()
+allocates the buffer:
 
------Original Message-----
-From: Alan Stern <stern@rowland.harvard.edu>=20
-Sent: 26 December 2026 15:44
-To: Daniel Owens <dowens@arescorporation.com>
-Cc: gregkh@linuxfoundation.org; mdharm-usb@one-eyed-alien.net; usb-storage@=
-lists.one-eyed-alien.net; linux-usb@vger.kernel.org; stable@vger.kernel.org=
-; linux-kernel@vger.kernel.org
-Subject: Re: [usb-storage] RE: [EXTERNAL] Re: [PATCH] usb: storage: add tim=
-eout budgets to alauda and freecom status polling
+	if (is_rdma_channel &&
+	    length > (size_t)work->credit_charge * SMB2_MAX_BUFFER_SIZE) {
+		err = -EINVAL;
+		goto out;
+	}
 
-On Fri, Dec 25, 2026 at 09:51:12PM +0000, 'Daniel Owens' via USB Mass Stora=
-ge on Linux wrote:
-> Hi Alan,
->=20
-> Thank you for the review. I will split this into two separate patches=20
-> (one for alauda and one for freecom) and send them as v2 shortly.
->=20
-> Regarding testing: we identified both unbounded loops via static=20
-> analysis across 6.1 through 7.4 and verified the polling behavior and=20
-> timeout fixes in a QEMU test environment with simulated peripheral=20
-> responses rather than physical legacy Alauda/Freecom hardware.
+The client would get the same status, but the request would be completed
+like any other failed write.
 
-But you didn't answer any of the questions I raised in the review of the pa=
-tch.  They remain quoted below so you can read and respond to them now.
+Moving the check would also settle a smaller thing. The response to a
+write that is refused here is not signed, even on a signed session,
+because __handle_ksmbd_work() leaves its loop before the signing.
 
-Alan Stern
-
-> > diff --git a/drivers/usb/storage/alauda.c=20
-> > b/drivers/usb/storage/alauda.c
-> > --- a/drivers/usb/storage/alauda.c
-> > +++ b/drivers/usb/storage/alauda.c
-> > @@ -377,16 +377,31 @@
-> >  }
-> >
-> >  /*
-> > + * Wall-clock budget for waiting on the media-ready bit. Reporting=20
-> > +ready is
-> > + * a short hardware operation, so this is generous for a working=20
-> > +reader and
-> > + * stops one that never reports ready from polling for the lifetime=20
-> > +of the
-> > + * command.
-> > + */
-> > +#define ALAUDA_READY_TIMEOUT_MS              5000
-> > +
-> > +/*
-> >   * Examines the media and deduces capacity, etc.
-> >   */
-> >  static int alauda_init_media(struct us_data *us)  {
-> > +     unsigned long deadline =3D jiffies +
-> > +                     msecs_to_jiffies(ALAUDA_READY_TIMEOUT_MS);
-> >       unsigned char *data =3D us->iobuf;
-> >       int ready =3D 0;
-> >       const struct alauda_card_info *media_info;
-> >       unsigned int num_zones;
-> >
-> >       while (ready =3D=3D 0) {
-> > +             if (time_after(jiffies, deadline)) {
-> > +                     usb_stor_dbg(us, "Media never became ready\n");
-> > +                     return USB_STOR_TRANSPORT_ERROR;
-> > +             }
-> > +
-> >               msleep(20);
-> >
-> >               if (alauda_get_media_status(us, data) !=3D
-> > USB_STOR_XFER_GOOD)
->=20
-> alauda_get_media_status() calls usb_stor_ctrl_transport(), which does not=
- have a timeout.  What happens if that call lasts a very long time?
->=20
-> > diff --git a/drivers/usb/storage/freecom.c=20
-> > b/drivers/usb/storage/freecom.c
-> > --- a/drivers/usb/storage/freecom.c
-> > +++ b/drivers/usb/storage/freecom.c
-> > @@ -226,6 +226,7 @@
-> >       int result;
-> >       unsigned int partial;
-> >       int length;
-> > +     unsigned long deadline =3D jiffies +=20
-> > + scsi_cmd_to_rq(srb)->timeout;
-> >
-> >       fcb =3D (struct freecom_cb_wrap *) us->iobuf;
-> >       fst =3D (struct freecom_status *) us->iobuf; @@ -276,10 +277,21 @=
-@
-> >        * command that only waits for the interrupt and then sends statu=
-s,
-> >        * without having to send a new ATAPI command to the device.
-> >        *
-> > +      * Re-reading the status is therefore how a legitimately long com=
-mand
-> > +      * is waited out, so the only safe bound on it is the command's o=
-wn
-> > +      * SCSI timeout: once that has passed the error handler is going =
-to
-> > +      * abort the command anyway, while a bridge that never clears
-> > +      * FCM_STATUS_BUSY would otherwise keep this thread polling forev=
-er.
-> > +      *
->=20
-> I don't get the point of this comment.  What is it trying to say?  That t=
-he deadline value should be computed using the SCSI timeout?  If that's the=
- case, why isn't this comment placed where the deadline is computed?
->=20
-> >        * NOTE: There is some indication that a data transfer after a ti=
-meout
-> >        * may not work, but that is a condition that should never happen=
-.
-> >        */
-> >       while (fst->Status & FCM_STATUS_BUSY) {
-> > +             if (time_after(jiffies, deadline)) {
-> > +                     usb_stor_dbg(us, "Bridge still BUSY, giving up\n"=
-);
-> > +                     return USB_STOR_TRANSPORT_ERROR;
-> > +             }
-> > +
-> >               usb_stor_dbg(us, "20 second USB/ATAPI bridge TIMEOUT occu=
-rred!\n");
-> >               usb_stor_dbg(us, "fst->Status is %x\n", fst->Status);
->=20
-> Doesn't the regular SCSI command timeout handle this already?  What addit=
-ional benefit is there in checking against this deadline?
->=20
-> Alan Stern
+Thanks,
+Ian
