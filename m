@@ -1,93 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798332106;
-	b=DMw1uzOh9W8wA+w3SU6KayOmmGk/383eoieCdHwBX99oMZ5NfKYa4xybISV/Kp8THUDM
-	 h3eHWXKfUWzQuPEI9x/vLZESUkUs58WzAg97l5xkrkb9XWwqg1Y9RiYS1C9A2MWuWHZEI
-	 k1xwpb9sFqXYdroYDe1keWP5uIyEjESLpe916X1M0HOEu6hvgOLE2TayRS7nyllZ7gV0V
-	 h1dfXy5foD/HXQdEtppVFU4NzEDkLpC2pPmVQWO9TuGFHV+ybarod9QH2QR0k4QRZc2cG
-	 R3a56yf8WUfCUflDnu2cEOWK9QLg3rRAoYrcqDXBe6IbpKCZ/7F3BWEAqlUZE6gg6/Q==
+	t=1798332520;
+	b=oafNrcCS6X/Ymqq2paSOgmfyGiR/xV7ayZ5R/AYTcgmO0ky5cs71gFcS6h6BPlO8vURn
+	 uBZa+tB5V0UjEV3yjKS19aXFM1YPUTpXZRAeYbkNv9bfrMKCwr35vRuW4b4Sb+GPYvcxe
+	 +4/zF6LmynOTx2PRyr+HXwITawxftsJMpwpl9vddrQrJbUvwzLeAda7wh0U/I56tRSQdI
+	 omg0pWdDcKx1qcxPDURl3/LlIxevm4IsFPr2jjwp0V5NxqJJ1QgFKYdVu7vE2jjsvZytx
+	 TGUIYTxMLX4/bJipbf5791AMX5QaB2lQpwNnDX2u3TFiegsCSIvcdzfQ/LswR2/bDmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798332106;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=lg26QfwjS/Nit/5DqAY7v12RyGGulcHBeKl+0At0D6o=;
-	b=kU8XS9lvuHLrhuVKDKQp4Iin/sQDNuQ90xTaZwrpe2ZYtRbA4jtuZ27h5v8UIALBHKxz
-	 qfbtx0hDzQSgoPHqLOhJ4wkBDkB7d0nDRWHaW1YOeN1eM7yi+lAfuSNXIiuRVZPvBLaSA
-	 LQhCDSK/Nj43R+xN64nnipb9M9lQnQuXQlGS3uJvOxlUih94gVS7Z2tmUvods7f6oSL/L
-	 ZxmgWwz7P1yCb+vMeD7RXinMTARwMqX7IZOHGB9g624I5wSfW35U4I0BGi8n4SNq48GyY
-	 72S5BUVzRURHGr6EJNetB5EgYye3aRKwg1VsnNqiKohU/bnn6pDKGeqEGyZ2zIRbOiA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798332520;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=FjTK0GcfCZiwwApLKykTooxUDKifExjxaSuUlo9zu/o=;
+	b=olM/C3svf9KO0JhsSn6lXJP2sHjjgr1oc6FZgJalue4MtsMOwmJHXHTOOe3iI845zJlH
+	 +S/fqQHo+Mn6Abvd9RKDZYojIjzl8q2yRr6iRbAvQXxJTPpB1Ml3d6ThCcp5J+9WC6Vp4
+	 t2kei1Q48r+14O6MJjUf8v6haWC5ngfFyoO14fJGbepqWQ4iXf8RC2gTSfQHqBpXfQOmO
+	 3wh19GBLKEWUJ34M/v94onGGP9ng6vv1eEHaTdabTawdnAddoxj1/lXlzZ/tnmDnphAVe
+	 ff3PIDAIJmff6PgXuzkL1TkagwVNHkc7ySzPEVzRBmUDNKdyEecvLUMCS/RtXo0PEaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yUBGmtz5;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YLZBB1yd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DB11606A31F
-	for <stable@vger.kernel.org>; Sun, 27 Dec 2026 00:41:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DB11606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57EFF606A31A;
+	Sun, 27 Dec 2026 00:48:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yUBGmtz5
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4f157907a7dso675441f8f.2
-        for <stable@vger.kernel.org>; Sat, 26 Dec 2026 16:41:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798332104; x=1798936904; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=lg26QfwjS/Nit/5DqAY7v12RyGGulcHBeKl+0At0D6o=;
-        b=yUBGmtz5hpkIGjHP6EKCtQthKBptIZONw4Jypl38xqEdZgEA0yVfnHhdkd5Ai1GoYh
-         ZCKecVPjCqwXoiKigdFhZg55he2qEDGkxijOGYzWvH9NAeOg/st+Zp2+x+GeHGic8alX
-         vnc3XT4poLj7ZTszo8mdFULv9ldmILxxo34cageQDSq30Ip8yWmv0tRr41xXT9E6kLyF
-         hZUogLoOFbxIAoYlCvQFNQ07kBWARxI7Nt5s6iyzmMy3/4A8ot5yZfAL/1Za9TD4B7/Q
-         FxKmRh95h4Bx+QyQJ3ZQzU3wYiN9D4ImCumOprr7uLivlNC8GRFy+n2Zcf47CWDEyeoY
-         bARw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798332104; x=1798936904;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=lg26QfwjS/Nit/5DqAY7v12RyGGulcHBeKl+0At0D6o=;
-        b=HICuwCCfZDRckMSYAjBdnsnYeN//LiR1jjc/vrCykB7QStnnRCYuE4wIlma51XJHQJ
-         OHf3a608l7TKi3vNgRYbtvNCUsi0ciLIno6DCiWngyGWDdBvAV4+b5MSUBm4jne0/AxX
-         dmGws2MF1lmlE43ggXIsB7W0cu7z9nrbwBZezN3ro5cZBvyHEwvdLN9q5AOQD41kjqUs
-         qp7PwlvfEXwP5Y+FgUnlyvu6cVvuygIExB0if8qaHSsTX6kOtch5uZXToM4xTRW2Fk7a
-         idJm++sRTUH/dQbhGMl280dorIoEPU9JIo7qfeNKkdR7SxHbIF3aaqPWCU6kmBF8lDek
-         0yLQ==
-X-Gm-Message-State: AB4q+uEsFevF9EJ4MvUi6cPN+7ieY8/opeGqBAwIMfVZFHN95wV52Ww3
-	yYcb09Xz5XsaZzkhP9ScXBPVOLirgw3biGfuZT3hapTlyUq5GRNdNag6wLL5M/8CnEU=
-X-Gm-Gg: AZFdTZdjUrP9S29QnqhPuv4O+TbsES8jqwLfhfzajonTewrF1SBHtu/cTwpJxeVKk8U
-	KAryG3Qe7UyoHHWqlqwiQXh9GyRrLqQEbcR1CY55jNjQ7woSyfqRRG0kY5dXX4+Njem26Nc0ERA
-	56+8Qrr9EaXXYzZIwNOUw1nFHq7iysg0WPXx0GC+AI/tUpoREAbN69DtgNbwEx1DbEQXPav9cdS
-	dlJSco2DLnPX/pjRKlqPLPqs2aGOZwQPJIP/uf1rw8R/w6gSwM7wWhMo8iWG0QtuSDEgudfhpOl
-	O93KIfmeBMmvIddMCnMjgKBLz4Jg0HxfqriwvFfSyGtCOsEHmygAVO6hUOCPbXtRhzp6rXkJtG5
-	y10r6dYKumNvINvzmwIrscS5N6n7wOUsw8fpJm9zTZ7oGCSxvSCmWxZivzY6E9B7sfP4mTNqdrJ
-	/3K7hzdYD0/tNlAepiG3ivU3/oJGKUVLOFwYfb8Z6GwzUAOZ3AAUD+gY1fH9sjUQD+/RG44x+10
-	8WAxrV7IS+vOY1nOZJk885fpudOrNlvDCPZXpB1Bnmn8Kr0rFvW3FHmPgWznIN6RJ3Ck7Y1WZ3X
-	o73Epn/hmZ2FTtz7dantoH3r5TQg+GTyYL/p2DwSyobWABroDU7223DjGwO5MumroGRJMDAIAwv
-	k99NoYAph0tlvclrVwFl5duTtV5yT+TtqCRqm5e/oPaSVM9zBhmfQR1VTsInUcafRmRV0w5ngWm
-	PsGg4O5RBWZGn4rWAP+eTIRjJaWob4Y6IlRSLOC+d5dDHu3WbhVTHByoSK0XXRTM0u2MyUSOmpB
-	Y1J
-X-Received: by 2002:a05:600c:3b89:b0:4bd:cc48:250c with SMTP id 5b1f17b1804b1-4bdcf8a25f9mr229115565e9.15.1798332104262;
-        Sat, 26 Dec 2026 16:41:44 -0800 (PST)
-Received: from localhost.localdomain (dynamic-2a00-1028-8388-a84e-bcec-8e5f-47e5-7dd6.ipv6.o2.cz. [2a00:1028:8388:a84e:bcec:8e5f:47e5:7dd6])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef44748f1dsm47375628f8f.21.2026.12.26.16.41.43
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 26 Dec 2026 16:41:44 -0800 (PST)
-From: Josef Schlehofer <pepe.schlehofer@gmail.com>
-To: stable@vger.kernel.org
-Cc: Brian Norris <briannorris@chromium.org>,
-	Francesco Dolcini <francesco@dolcini.it>,
-	Rafael Beims <rafael.beims@toradex.com>,
-	linux-wireless@vger.kernel.org
-Subject: 6.12.y: wifi: mwifiex: enable host mlme on sdio W8997 chipsets
-Date: Sun, 27 Dec 2026 01:41:43 +0100
-Message-ID: <20261227004143.36619-1-pepe.schlehofer@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YLZBB1yd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 666AC1F000DA;
+	Sun, 27 Dec 2026 00:48:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798332520;
+	bh=FjTK0GcfCZiwwApLKykTooxUDKifExjxaSuUlo9zu/o=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=YLZBB1ydOvJCxh2CAczeICfIfwWUUFq05aclglzWyOTrPxgO3gUnxvgLklmHb+8xQ
+	 GhehoFMsnoYTOqzQy1rJDtQflV7dVYEVrz/joKWGGC/WUJv7WqDtBPlTX3CnPJQms0
+	 yvpw/lmuA3ma3LOKI5RYGXOTmSXqs/duStxfo1EjAxofaaSqqdqe2jbvHXF3EjKy4B
+	 U7RmF50/8u3u1G/bPyUUl+ErGC1IuWJZzlGugLToJQSc2GB7g96Amu2WPYEMbodTPn
+	 6FxmusaqzPVzbkRTx7vh7f4xvMVGrlcUmWEasPZgcX5/7k7uPZ32lmdksz1rOlz4DE
+	 HbHZazCixKH9A==
+From: Sasha Levin <sashal@kernel.org>
+To: Yun Wang <arsenova@a7snv.com>,
+	stable@vger.kernel.org
+Cc: Sasha Levin <sashal@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	YuanZhe Liu <25031212351@stu.xidian.edu.cn>,
+	ZhaoJinming <zhaojinming@uniontech.com>,
+	Michael McAllister <me@michaelmcallister.org>,
+	Ibrahim Abdelkader <iabdelka@qti.qualcomm.com>,
+	linux-bluetooth@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	regressions@lists.linux.dev,
+	Zhao Li <enderaoelyther@gmail.com>,
+	Shuai Zhang <shuai.zhang@oss.qualcomm.com>
+Subject: Re: [PATCH 6.12.y v2 0/5] Bluetooth: hci_serdev: fix hang when unbinding during setup
+Date: Sat, 26 Dec 2026 19:48:26 -0500
+Message-ID: <2026-12-26-1-daily-reply-0001@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261226112640.1319452-1-arsenova@a7snv.com>
+References: <20261226112640.1319452-1-arsenova@a7snv.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -97,36 +71,26 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello,
+On Sat, Dec 26, 2026 at 11:26:49AM +0000, Yun Wang wrote:
+> These are the backports for 6.12.y, on top of 6.12.123.
 
-please consider this commit for 6.12.y:
+I'm not taking the three v2 series yet, and not because of your
+backports.
 
-  659e43fd37e8 ("wifi: mwifiex: enable host mlme on sdio W8997 chipsets")
+ee43bade37c4 ("Bluetooth: hci_serdev: serialize flush with transmit
+work"), patch 3 for 6.12, makes hci_uart_flush() wait for write_work
+before it discards the UART buffer. On hci_nokia that work can sleep in
+nokia_dequeue() with no deadline, so an HCI close or reset can block.
+Mainline has the same code. This is from reading it, not reproduced.
 
-Without it the 88W8997 on SDIO has no WPA3 in 6.12, neither as a client
-nor as an access point. The driver has had the code for it since 6.12,
-but only the IW416 has it enabled there. The commit changes one line and
-applies cleanly to 6.12.123.
+Luiz, Marcel, Bartosz: is that wait fine for hci_nokia?
 
-The later fixes for host MLME are already in 6.12.y (d51cafee5d5f,
-1bc55db2d347 and 25c45a2075cc), and 6.18.y and newer have the commit from
-mainline. If the firmware does not have key API v2, the driver keeps host
-MLME disabled.
+Also, sashiko found a race in patch 3 of the 6.6 and 6.1 series [1].
 
-A Turris MOX user tested WPA3 access points on two of these routers, with
-the driver from 6.12.96 and only this change [1].
+[1] https://lore.kernel.org/all/sashiko-outbox-288864@kernel.org/
 
-The commit also moves client mode on this chip to host MLME, so it
-affects WPA2 networks too. Two series with more fixes for host MLME are
-on the list and not merged yet [2][3]. Brian, Francesco, Rafael, are you
-fine with this commit in 6.12.y now, or should it wait for them?
-
-[1] https://forum.turris.cz/t/turris-mox-unresolved-issues/12571/34
-[2] https://lore.kernel.org/linux-wireless/20261208-mwifiex-host-mlme-fixes-v1-0-ed6d16639549@gmail.com/
-[3] https://lore.kernel.org/linux-wireless/20261221074510.27297-1-antoine.pichot@gmail.com/
-
+-- 
 Thanks,
-Josef
+Sasha
