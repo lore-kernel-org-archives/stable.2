@@ -1,54 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.175
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798394133;
-	b=NTiKEh7D7uLhb1PlfTXMYQEedRw6fw1Obkn25G7OpiEj8p5RuQVGpQc/2NWbB8w0rtT3
-	 FqE6yRuLCLXroSCZCBC20gEPaLpomIQ1uyMlwPkuEUBY5Ew4KMkOgKDRSgU31Twgj2rOx
-	 cMZfrvT00ppGcuPYyiI8XzAcAwGur8aOxfLHKsuJB2v67uMdkRc4/Mc/V/ZsU5gQ4X9cA
-	 OAgUk23EjgfCdREvM2cMDL1i/xtMIO9agujNtuvk+dViYhIIWhXfMlCkFWHYS8Qo8lLN5
-	 r0HrcnXO26ARsrTIWdQSGE+/m2ag+rzEaeFmETKXolf4PXD48fOtJy+hGCL1iFCNRUg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798394133;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Mx/kWWm1XQK+OGvah7/qw2v4JJxR/upMCfE+s6FLUVw=;
-	b=P/OxwJ20w/gOGCw5jsOhzjS1quxqB0kNADOWAP9M88EYbODKlEARHpiNq2n7TWlW40De
-	 Mo3oDdcygGVjg080TxrRXM3QrcyX+AQHLVq3Fr93tmbkHG32PBg1OG82LpzZU4ALE0VO/
-	 M2i7NKMCLdazqdSXps5CSQ2QoNVdzABT06dUWtnvKGX4ZfOBlivGWAFM5OyANy0skHOKo
-	 pT14UHL+aHhMUX8GghPNlcMNscrnONoVBH3u0CcZX+eaNdW6qP4vmuufJyDQOJiUsGaYV
-	 pWBErVef9ok5C4Ib95CgKXTsSyJw8Nfl5nh24twEeJKGVlUxMtlCcF9x/GB7hH66ifQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=EEzxdfly;
-	arc=none smtp.remote-ip=95.215.58.175
-Received: from out-175.mta1.migadu.com (out-175.mta1.migadu.com [95.215.58.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798394275;
+	b=dw3+76cvjoqHB3Q7PiVELAlCdwZpj1mt7K112QxeKr9KycGoI8JORx218YyAZYoyUUgV
+	 zYxHNSH8EuYfoWsgxSg5v6WF+Ff4OVLebTwQX8rYLRqrlVtMZxE1NvEALTILD0ez9qioC
+	 uMw4Acm8Lx0E9BL9rHFPA6ZehEflpNOhIGbetTALkvu23j/V/HySjJk6fSAqvos1urC8A
+	 8RBFbkYCFjIP4NsoJsSsb9r1thtJ6TpzB1/TLBW6bZ0qhjaXVCv5wE2FAe9zdsTFXFbJf
+	 uRu20DyS14CpTDtIHKfAk8a3pAu0bJ/dreapU+zStfVe1/gg0OrS5ArFttfzTvJoREA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798394275;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=5pvx3IQqU/uJmjrZzaZrlsiviXAQsFePJjSqTfMTl4U=;
+	b=qg+FDfDF46Mbe0KbzW9fe4a6XBrSBZIUYP0j1SdUsubboPaiiw8hTo/QVpcpTl2EtRDK
+	 c3ndPv2fVuMEDChIypMq1A4CQjmTKiwsIZ/hrbZ8PH5tfbrpG0hqigO4LJ8w7EPpoL40U
+	 wkf3BGI4rcBrw8H90cGsmOLWoRRAu/2AL28hTPgU7eS0XZsx5cikOGgjY39O2pFujDV8W
+	 rLfVaEqwXGBnLk8MxQYRRDMTFbPFLX7CNLDWw5qPUrVmCqZ7NRcpX0S7hEBfF1qFf4Bb1
+	 Y7+t5bj+voToAh3yU6TIDpZkSoQp2+4NuHyhal4lvd7GEJ6gQ92V4KEk/BtY/LVCmKw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gPPjGUN9;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4985A606A320
-	for <stable@vger.kernel.org>; Sun, 27 Dec 2026 17:55:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4985A606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD701606A31A
+	for <stable@vger.kernel.org>; Sun, 27 Dec 2026 17:57:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=EEzxdfly
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Vgc247Zwtj2UUt49Jy/JgsBfMDisJfhNNnuJoq+abZs=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798394129; v=1; x=1798998929;
- b=EEzxdfly/Gnn1acG7FUy8gOYSCf9TmqNkbYrD5D3Lhf8mVSYU7f3DZSJ1cYERa8WL+3/NWsm
- 2ySv+tattzWcqpWuy9tgelSkJS58Nsq8Xb2+fnTcCSpze2MdnZ96nsA+YvZ2DkroSXeR0qinl/6
- u+FkCVpzlQuNklybpT7PDpUg=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 5beb49ef2be6bd7b;
-	Sun, 27 Dec 2026 17:55:29 +0000
-X-Mizu-Trace-ID: 5beb49ef2be6bd7b
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <d8c012e3-07a3-4d23-8564-d1bb95341dc3@linux.dev>
-Date: Sun, 27 Dec 2026 18:55:24 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gPPjGUN9
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798394274;
+	b=F+FXyCEdjKkAPlUbqU4xI3PIPWBQkWZJQ1Fp9OiKgvqfMWT9zRh+flS7l+KdqB6XwZ7v
+	 0BtH9YmOYDTTFbWywzHA37bHWYsIUfsawv2YjgC5wcBDvvHJoSIFKCNicDRj+ozLrG5Ew
+	 u18gFiILAry+8SyDbQHluEuRuFMVlfNxvLF8Aq2moXv6HgDM+L9bMOo9jwm3xJfmVplU2
+	 rx1ofQC044BqlpHDA/hxMr0q6Z50aEoIRCDhLOT6MzwLO0Cw4gCe9VndueKMKeTbtoF8e
+	 ibxpjYnycel+HsmxJGBwk5hxUnQ42Z1j1ZFE3e5KS+eFmyPFDZqEYSw0t5BFQaNasKg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798394274;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=5pvx3IQqU/uJmjrZzaZrlsiviXAQsFePJjSqTfMTl4U=;
+	b=Vbmc6vNsvYA12MfPcAcIPKEq/JKWEXt1CV0aO0zr0cboK+xxYN/aJjwQSeugrYrdN9j3
+	 BiQAbKzjvZfxAdo5AmppTcHmIbZmFvSfzDLI/BOXhmVJ1Tq2L3ivkbvTgLCrsxH8SUaX9
+	 Lu62+EAew1xCSz2LaEmJcgY2OOgbZPHmZOJxUxQuoWlSHSJf5UCbaKinSnq3qRNfQ3sJN
+	 Lt8r/4vbrxzcK4UuQAfLdhRIR/lDB6kyz2kXa/V2vTdPujuQQzEg8jDi7sIPANsTB+MEZ
+	 iRkv+dBuQ4dNSaB+3R9wA1yJt7T0xecaboWK2W2NeoUoIAabCjknQsOJjmef/IkhgLA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 83CC31F000D9;
+	Sun, 27 Dec 2026 17:57:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798394274;
+	bh=5pvx3IQqU/uJmjrZzaZrlsiviXAQsFePJjSqTfMTl4U=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=gPPjGUN9Yc3S1TIiD3WQODH0BsPv5m6B5XRamK55EOt6fncl8niypDtkzNX1mossQ
+	 RZNg5k5tpF1B2yKC4isQ/GzGYJnP3W+9Za2aPsnC0ggX88oo3Va7SqOdl7a+4HXDk/
+	 gQaFcZV9dft7p3HkczJAc8V0FsSE2ccrd7al1oCjP2Vmx0tcaxG4QQesBW4kI7nntU
+	 cK23b7boUrcpY1tTJXVtjINCeNZmGe1EwFkvaWVPrQIo7VrysBGdr3f7mG1Q9FsYw6
+	 sAgtkm8cNQPok3p+zRXmwPlbCANuR2tsgdYrWKh68zw/G1geNrQPMt5otsPcHfbEvt
+	 T1Imn5V0iz8zw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D36D15817B;
+	Sun, 27 Dec 2026 17:57:52 +0000 (UTC)
+From: Dmitry Bakhmatov via B4 Relay <devnull+desmitry.gmail.com@kernel.org>
+Date: Sun, 27 Dec 2026 22:57:52 +0500
+Subject: [PATCH v2] drm/amd/display: Keep the cursor out of an unchanged
+ color pipeline
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,88 +83,350 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH rdma-next v2 0/4] RDMA/siw: complete each READ exactly
- once on error and close
-To: james@jamessawyer.co.uk, Jason Gunthorpe <jgg@ziepe.ca>,
- Leon Romanovsky <leon@kernel.org>
-Cc: Michael Bommarito <michael.bommarito@gmail.com>,
- linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-References: <20261225-siw-reject-hdr-v2-0-f1aee2357498@jamessawyer.co.uk>
-From: Bernard Metzler <bernard.metzler@linux.dev>
-In-Reply-To: <20261225-siw-reject-hdr-v2-0-f1aee2357498@jamessawyer.co.uk>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261227-amdgpu-cursor-pipeline-v2-1-e68ae49435ab@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNQQ6CMBBFr0Jm7Rg7oI2uvIdhUdoRxgBtWiAaw
+ t0FPIDLl7z//gyJo3CCWzZD5EmS+H4FOmRgG9PXjOJWBjrRRRFpNJ2rw4h2jMlHDBK4lZ7xyjq
+ v3LPKjSNYxyHyU957+FH+OI3Vi+2w1TajkTT4+NmfJ7V5f08mhQq5OBdUOKWV0ve6M9Iere+gX
+ JblC6kDVr7OAAAA
+X-Change-ID: 20261227-amdgpu-cursor-pipeline-9e73bdfb3ad2
+To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>, 
+ Rodrigo Siqueira <siqueira@igalia.com>, 
+ Alex Deucher <alexander.deucher@amd.com>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Alex Hung <alex.hung@amd.com>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ stable@vger.kernel.org, Dmitry Bakhmatov <desmitry@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798394271; l=14750;
+ i=desmitry@gmail.com; s=20261226; h=from:subject:message-id;
+ bh=cgykZnXuyuBC9zNe1o2lytbruyHpDq0NQ1Q3ey347kA=;
+ b=R6Qq9l82/0TXbZV3gBkmI4bVk+BvwOxs4uWGZednztAaCGnPsz2kNgCZtHcJVTDPTLeu3jAfx
+ QWiUAMhBYSaDJfHT04UaDinWfbYEdJut37h0g8VyWcGr2JE4kmwj4R0
+X-Developer-Key: i=desmitry@gmail.com; a=ed25519;
+ pk=lJv59z4AIW1AfI0D9dlxK1pliw24aDiWFTmi63+OrQI=
+X-Endpoint-Received: by B4 Relay for desmitry@gmail.com/20261226 with
+ auth_id=2000
+X-Original-From: Dmitry Bakhmatov <desmitry@gmail.com>
+Reply-To: desmitry@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On 25.12.2026 18:34, James Sawyer via B4 Relay wrote:
-> After an error, siw can complete one RDMA READ twice, or leave a READ without
-> a completion. With nvmet-rdma the first corrupts memory and the second leaves
-> a release worker waiting forever in nvmet_sq_destroy(). A peer can cause both
-> before it is accepted as a host.
-> 
-> Patches 1 and 2 stop the second completion. A peer gets it by sending a
-> header that siw_get_hdr() rejects while another message is unfinished.
-> Patches 3 and 4 complete the READs that are left behind when an earlier READ
-> fails or the connection is closed. Patch 3 needs patch 1.
-> 
-> Tested on a 7.4 kernel with KASAN, using a raw iWARP peer and nvmet-rdma on
-> siw. Without the series, both double completions give a use-after-free and a
-> double free. With it there are no reports, and 10 of 10 complete READs still
-> work. When the peer fails one READ while a second one is outstanding, this
-> many connections left a stuck worker:
-> 
->    mainline 82b2a2eebc     3 of 3
->    Ubuntu 7.0.0-56         5 of 5 (no KASAN)
->    patches 1-3             4 of 18
->    all patches             0 of 19
-> 
-> The double completion was also reproduced between two machines on an Ubuntu
-> 7.0 kernel. There the peer needs a read depth of 1 and two commands, because
-> siw_sq_flush() was only called with a pending transmit before commit
-> eac80b6c55ca ("RDMA/siw: Flush the ORQ when CLOSING or TERMINATE moves to
-> ERROR").
-> 
-> The reproducer is not posted here. I can send it privately to a maintainer.
-> 
-> ---
-> Changes in v2:
-> - Merge the series "RDMA/siw: flush all outstanding READs on error and
->    close" as patches 3 and 4. I had called the two series independent; that
->    was wrong, patch 3 needs patch 1 (Sashiko).
-> - Patches 3 and 4: update the changelogs for the new order. No code changes.
-> - Retest the combined series.
-> - v1 of patches 3 and 4: https://patch.msgid.link/20261224-siw-flush-reads-v1-0-b850c41c4194@jamessawyer.co.uk
-> - Link to v1: https://patch.msgid.link/20261224-siw-reject-hdr-v1-0-98df58bda6af@jamessawyer.co.uk
-> 
-> ---
-> James Sawyer (4):
->        RDMA/siw: Complete the interrupted message, not the rejected header
->        RDMA/siw: Check mpa_len before switching the receive context
->        RDMA/siw: Advance the ORQ when a READ completes in error
->        RDMA/siw: Flush outstanding work when closing the connection
-> 
->   drivers/infiniband/sw/siw/siw_qp.c    |  4 +++-
->   drivers/infiniband/sw/siw/siw_qp_rx.c | 44 +++++++++++++++++++++--------------
->   2 files changed, 29 insertions(+), 19 deletions(-)
-> ---
-> base-commit: 3e89eb91d933d52e6d160df46d26516103537b7d
-> change-id: 20261224-siw-reject-hdr-142b8bea5a1c
-> 
-> Best regards,
-> --
-> James Sawyer <james@jamessawyer.co.uk>
+From: Dmitry Bakhmatov <desmitry@gmail.com>
 
-Hi James, many thanks for working on that.
+A cursor in native mode goes through the color pipeline of the plane below
+it. amdgpu_dm_crtc_get_cursor_mode() therefore picks overlay mode while a
+pipeline is active. But dm_plane_color_pipeline_active() only looks at the
+colorops in the commit, and userspace doesn't have to add those that it
+doesn't change.
 
-Believe it or not, I’m taking a break at the moment – from
-siw as well. As we do not look at a world-shattering problem,
-please give me a few days off.
-And, I’ve learnt from reviewing previous AI-driven patches
-that it’s definitely worth taking a closer look before
-accepting them.
+So when a hidden cursor is enabled again over such a plane, the mode is
+picked anew, the pipeline looks inactive, and the cursor ends up in native
+mode. Its colors are wrong until the next commit that touches the pipeline:
+with a pipeline that decodes, converts and encodes, its dark parts become
+light. The same happens when a plane gets a pipeline that has been set up
+before.
 
-Thanks!
+Walk the pipeline that the plane state points to, and take the current
+state of the colorops that aren't in the commit. The lock of a plane in the
+commit is held, and it protects its colorops, too. Colorops of a pipeline
+that the plane doesn't use no longer count.
 
+Fixes: d3a549f4df78 ("drm/amd/display: Use overlay cursor when color pipeline is active")
+Cc: stable@vger.kernel.org
+Assisted-by: Claude:claude-opus-5-6
+Signed-off-by: Dmitry Bakhmatov <desmitry@gmail.com>
+---
+Tested on a Lenovo XiaoXin Pro 14 (83LR, Radeon 880M, DCN 3.5, eDP) with
+7.4.0. A compositor scans out a fullscreen window with a color pipeline,
+and the cursor is hidden and shown again eight times. The CRC of the CRTC
+with the cursor was the same all eight times. Without the change I only saw
+the light cursor by eye and have no CRC of it.
+
+Only the cursor over the primary plane was tested, not with overlay planes
+or on other generations of DCN. That a plane gets a pipeline that has been
+set up before is only tested with KUnit.
+
+KUnit tests of amdgpu_dm on a79543c10b2: the new ones pass, the others pass
+and fail as without the change.
+
+Investigated and written with the help of Claude Code (Claude Opus 5.6).
+---
+Changes in v2, both found by sashiko-bot:
+- Walk the pipeline of the plane state instead of adding all colorops to
+  the commit. This also covers a pipeline that is attached or detached
+  without a change of its colorops, and allocates nothing.
+- Change the KUnit tests accordingly and add two.
+- Link to v1: https://patch.msgid.link/20261227-amdgpu-cursor-pipeline-v1-1-e45424d17117@gmail.com
+---
+ .../drm/amd/display/amdgpu_dm/amdgpu_dm_cursor.c   |  25 ++---
+ .../drm/amd/display/amdgpu_dm/amdgpu_dm_cursor.h   |   2 +-
+ .../amdgpu_dm/tests/amdgpu_dm_cursor_test.c        | 111 ++++++++++++---------
+ 3 files changed, 80 insertions(+), 58 deletions(-)
+
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_cursor.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_cursor.c
+index 7c66aef3c8..19c28bcc12 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_cursor.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_cursor.c
+@@ -224,7 +224,7 @@ EXPORT_IF_KUNIT(dm_get_plane_scale);
+ /**
+  * dm_plane_color_pipeline_active() - Check if a plane's color pipeline active.
+  * @state: DRM atomic state
+- * @plane: DRM plane to check
++ * @plane_state: old or new state of the plane to check
+  * @use_old: if true, inspect the old colorop states; otherwise the new ones
+  *
+  * A color pipeline may be selected (color_pipeline != NULL) but still is
+@@ -235,19 +235,20 @@ EXPORT_IF_KUNIT(dm_get_plane_scale);
+  * Return: true if the pipeline modifies pixels, false otherwise.
+  */
+ STATIC_IFN_KUNIT bool dm_plane_color_pipeline_active(struct drm_atomic_commit *state,
+-						     struct drm_plane *plane,
++						     struct drm_plane_state *plane_state,
+ 						     bool use_old)
+ {
+ 	struct drm_colorop *colorop;
+-	struct drm_colorop_state *old_colorop_state, *new_colorop_state;
+-	int i;
+ 
+-	for_each_oldnew_colorop_in_state(state, colorop, old_colorop_state, new_colorop_state, i) {
+-		struct drm_colorop_state *cstate = use_old ? old_colorop_state : new_colorop_state;
++	for (colorop = plane_state->color_pipeline; colorop; colorop = colorop->next) {
++		struct drm_colorop_state *cstate;
+ 
+-		if (cstate->colorop->plane != plane)
+-			continue;
+-		if (!cstate->bypass)
++		cstate = use_old ? drm_atomic_get_old_colorop_state(state, colorop) :
++				   drm_atomic_get_new_colorop_state(state, colorop);
++		/* A colorop that isn't in the commit keeps its state */
++		if (!cstate)
++			cstate = colorop->state;
++		if (cstate && !cstate->bypass)
+ 			return true;
+ 	}
+ 	return false;
+@@ -374,8 +375,8 @@ int amdgpu_dm_crtc_get_cursor_mode(struct amdgpu_device *adev,
+ 			break;
+ 		}
+ 
+-		if (dm_plane_color_pipeline_active(state, plane, true) !=
+-		    dm_plane_color_pipeline_active(state, plane, false)) {
++		if (dm_plane_color_pipeline_active(state, old_plane_state, true) !=
++		    dm_plane_color_pipeline_active(state, plane_state, false)) {
+ 			consider_mode_change = true;
+ 			break;
+ 		}
+@@ -422,7 +423,7 @@ int amdgpu_dm_crtc_get_cursor_mode(struct amdgpu_device *adev,
+ 
+ 		/* Underlying plane has an active color pipeline - cursor would be transformed */
+ 		if (!skip_fmt_scale_restrictions &&
+-		    dm_plane_color_pipeline_active(state, plane, false)) {
++		    dm_plane_color_pipeline_active(state, plane_state, false)) {
+ 			*cursor_mode = DM_CURSOR_OVERLAY_MODE;
+ 			return 0;
+ 		}
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_cursor.h b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_cursor.h
+index cda6d73e9b..13e9235133 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_cursor.h
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_cursor.h
+@@ -47,7 +47,7 @@ int dm_check_cursor_fb(struct amdgpu_crtc *new_acrtc,
+ 		       struct drm_plane_state *new_plane_state,
+ 		       struct drm_framebuffer *fb);
+ bool dm_plane_color_pipeline_active(struct drm_atomic_commit *state,
+-				    struct drm_plane *plane,
++				    struct drm_plane_state *plane_state,
+ 				    bool use_old);
+ void dm_get_oriented_plane_size(struct drm_plane_state *plane_state,
+ 				int *src_w, int *src_h);
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_cursor_test.c b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_cursor_test.c
+index 2212451043..dc0d3a93f5 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_cursor_test.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_cursor_test.c
+@@ -180,6 +180,8 @@ static void dm_test_add_cursor_mode_colorop(struct kunit *test,
+ 	fixture->state->colorops[0].old_state = old_colorop_state;
+ 	fixture->state->colorops[0].new_state = new_colorop_state;
+ 	colorop->plane = fixture->primary;
++	fixture->old_primary_state->color_pipeline = colorop;
++	fixture->primary_state->color_pipeline = colorop;
+ 	old_colorop_state->colorop = colorop;
+ 	old_colorop_state->bypass = old_bypass;
+ 	new_colorop_state->colorop = colorop;
+@@ -424,81 +426,80 @@ static void dm_test_check_native_cursor_state_checks_fb(struct kunit *test)
+ 
+ /* Tests for dm_plane_color_pipeline_active() */
+ 
++static struct drm_colorop *dm_test_alloc_colorop(struct kunit *test, unsigned int index,
++						 bool bypass)
++{
++	struct drm_colorop *colorop;
++
++	colorop = kunit_kzalloc(test, sizeof(*colorop), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, colorop);
++	colorop->state = kunit_kzalloc(test, sizeof(*colorop->state), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, colorop->state);
++
++	colorop->index = index;
++	colorop->state->colorop = colorop;
++	colorop->state->bypass = bypass;
++
++	return colorop;
++}
++
+ /**
+  * dm_test_plane_color_pipeline_active - Test old and new colorop activity
+  * @test: The KUnit test context
+  */
+ static void dm_test_plane_color_pipeline_active(struct kunit *test)
+ {
+-	struct amdgpu_device *adev = dm_kunit_alloc_adev(test);
++	struct drm_plane_state plane_state = {};
++	struct drm_colorop_state *new_colorop_state;
+ 	struct drm_atomic_commit *state;
+ 	struct drm_colorop *colorop;
+-	struct drm_colorop_state *old_colorop_state;
+-	struct drm_colorop_state *new_colorop_state;
+-	struct drm_plane *plane;
+ 
+ 	state = kunit_kzalloc(test, sizeof(*state), GFP_KERNEL);
+ 	KUNIT_ASSERT_NOT_NULL(test, state);
+-	colorop = kunit_kzalloc(test, sizeof(*colorop), GFP_KERNEL);
+-	KUNIT_ASSERT_NOT_NULL(test, colorop);
+-	old_colorop_state = kunit_kzalloc(test, sizeof(*old_colorop_state), GFP_KERNEL);
+-	KUNIT_ASSERT_NOT_NULL(test, old_colorop_state);
++	state->colorops = kunit_kcalloc(test, 2, sizeof(*state->colorops), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, state->colorops);
+ 	new_colorop_state = kunit_kzalloc(test, sizeof(*new_colorop_state), GFP_KERNEL);
+ 	KUNIT_ASSERT_NOT_NULL(test, new_colorop_state);
+-	plane = kunit_kzalloc(test, sizeof(*plane), GFP_KERNEL);
+-	KUNIT_ASSERT_NOT_NULL(test, plane);
+-	state->colorops = kunit_kzalloc(test, sizeof(*state->colorops), GFP_KERNEL);
+-	KUNIT_ASSERT_NOT_NULL(test, state->colorops);
+ 
+-	adev->ddev.mode_config.num_colorop = 1;
+-	state->dev = &adev->ddev;
+-	state->colorops[0].ptr = colorop;
+-	state->colorops[0].old_state = old_colorop_state;
+-	state->colorops[0].new_state = new_colorop_state;
+-	colorop->plane = plane;
+-	old_colorop_state->colorop = colorop;
+-	old_colorop_state->bypass = true;
++	/* The second colorop of the pipeline is switched on */
++	plane_state.color_pipeline = dm_test_alloc_colorop(test, 0, true);
++	colorop = dm_test_alloc_colorop(test, 1, true);
++	plane_state.color_pipeline->next = colorop;
+ 	new_colorop_state->colorop = colorop;
+ 	new_colorop_state->bypass = false;
++	state->colorops[1].ptr = colorop;
++	state->colorops[1].old_state = colorop->state;
++	state->colorops[1].new_state = new_colorop_state;
+ 
+-	KUNIT_EXPECT_FALSE(test, dm_plane_color_pipeline_active(state, plane, true));
+-	KUNIT_EXPECT_TRUE(test, dm_plane_color_pipeline_active(state, plane, false));
++	KUNIT_EXPECT_FALSE(test, dm_plane_color_pipeline_active(state, &plane_state, true));
++	KUNIT_EXPECT_TRUE(test, dm_plane_color_pipeline_active(state, &plane_state, false));
++
++	/* The colorops only count while the plane uses them */
++	plane_state.color_pipeline = NULL;
++	KUNIT_EXPECT_FALSE(test, dm_plane_color_pipeline_active(state, &plane_state, false));
+ }
+ 
+ /**
+- * dm_test_plane_color_pipeline_ignores_other_plane - Test unrelated colorops are ignored
++ * dm_test_plane_color_pipeline_not_in_commit - Test colorops that the commit doesn't contain
+  * @test: The KUnit test context
+  */
+-static void dm_test_plane_color_pipeline_ignores_other_plane(struct kunit *test)
++static void dm_test_plane_color_pipeline_not_in_commit(struct kunit *test)
+ {
+-	struct amdgpu_device *adev = dm_kunit_alloc_adev(test);
++	struct drm_plane_state plane_state = {};
+ 	struct drm_atomic_commit *state;
+-	struct drm_colorop *colorop;
+-	struct drm_colorop_state *colorop_state;
+-	struct drm_plane *colorop_plane;
+-	struct drm_plane *other_plane;
+ 
+ 	state = kunit_kzalloc(test, sizeof(*state), GFP_KERNEL);
+ 	KUNIT_ASSERT_NOT_NULL(test, state);
+-	colorop = kunit_kzalloc(test, sizeof(*colorop), GFP_KERNEL);
+-	KUNIT_ASSERT_NOT_NULL(test, colorop);
+-	colorop_state = kunit_kzalloc(test, sizeof(*colorop_state), GFP_KERNEL);
+-	KUNIT_ASSERT_NOT_NULL(test, colorop_state);
+-	colorop_plane = kunit_kzalloc(test, sizeof(*colorop_plane), GFP_KERNEL);
+-	KUNIT_ASSERT_NOT_NULL(test, colorop_plane);
+-	other_plane = kunit_kzalloc(test, sizeof(*other_plane), GFP_KERNEL);
+-	KUNIT_ASSERT_NOT_NULL(test, other_plane);
+ 	state->colorops = kunit_kzalloc(test, sizeof(*state->colorops), GFP_KERNEL);
+ 	KUNIT_ASSERT_NOT_NULL(test, state->colorops);
+ 
+-	adev->ddev.mode_config.num_colorop = 1;
+-	state->dev = &adev->ddev;
+-	state->colorops[0].ptr = colorop;
+-	state->colorops[0].new_state = colorop_state;
+-	colorop->plane = colorop_plane;
+-	colorop_state->colorop = colorop;
++	plane_state.color_pipeline = dm_test_alloc_colorop(test, 0, false);
++	KUNIT_EXPECT_TRUE(test, dm_plane_color_pipeline_active(state, &plane_state, true));
++	KUNIT_EXPECT_TRUE(test, dm_plane_color_pipeline_active(state, &plane_state, false));
+ 
+-	KUNIT_EXPECT_FALSE(test, dm_plane_color_pipeline_active(state, other_plane, false));
++	plane_state.color_pipeline->state->bypass = true;
++	KUNIT_EXPECT_FALSE(test, dm_plane_color_pipeline_active(state, &plane_state, true));
++	KUNIT_EXPECT_FALSE(test, dm_plane_color_pipeline_active(state, &plane_state, false));
+ }
+ 
+ /* Tests for amdgpu_dm_crtc_get_cursor_mode() */
+@@ -722,6 +723,25 @@ static void dm_test_crtc_get_cursor_mode_color_pipeline(struct kunit *test)
+ 	KUNIT_EXPECT_EQ(test, cursor_mode, DM_CURSOR_OVERLAY_MODE);
+ }
+ 
++/**
++ * dm_test_crtc_get_cursor_mode_color_pipeline_attached - Test attaching a configured pipeline
++ * @test: The KUnit test context
++ */
++static void dm_test_crtc_get_cursor_mode_color_pipeline_attached(struct kunit *test)
++{
++	struct dm_cursor_mode_fixture fixture = dm_test_alloc_cursor_mode_fixture(test);
++	enum amdgpu_dm_cursor_mode cursor_mode = DM_CURSOR_NATIVE_MODE;
++
++	/* The colorop isn't in the commit, only the plane state points to it */
++	fixture.state->colorops =
++		kunit_kzalloc(test, sizeof(*fixture.state->colorops), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, fixture.state->colorops);
++	fixture.primary_state->color_pipeline = dm_test_alloc_colorop(test, 0, false);
++
++	KUNIT_EXPECT_EQ(test, dm_test_get_cursor_mode(&fixture, &cursor_mode), 0);
++	KUNIT_EXPECT_EQ(test, cursor_mode, DM_CURSOR_OVERLAY_MODE);
++}
++
+ /* Tests for amdgpu_dm_should_update_native_cursor() */
+ 
+ /**
+@@ -961,7 +981,7 @@ static struct kunit_case amdgpu_dm_cursor_tests[] = {
+ 	KUNIT_CASE(dm_test_check_native_cursor_state_checks_fb),
+ 	/* dm_plane_color_pipeline_active */
+ 	KUNIT_CASE(dm_test_plane_color_pipeline_active),
+-	KUNIT_CASE(dm_test_plane_color_pipeline_ignores_other_plane),
++	KUNIT_CASE(dm_test_plane_color_pipeline_not_in_commit),
+ 	/* amdgpu_dm_crtc_get_cursor_mode */
+ 	KUNIT_CASE(dm_test_crtc_get_cursor_mode_disabled_crtc),
+ 	KUNIT_CASE(dm_test_crtc_get_cursor_mode_new_hardware),
+@@ -976,6 +996,7 @@ static struct kunit_case amdgpu_dm_cursor_tests[] = {
+ 	KUNIT_CASE(dm_test_crtc_get_cursor_mode_scale_changed),
+ 	KUNIT_CASE(dm_test_crtc_get_cursor_mode_position_changed),
+ 	KUNIT_CASE(dm_test_crtc_get_cursor_mode_color_pipeline),
++	KUNIT_CASE(dm_test_crtc_get_cursor_mode_color_pipeline_attached),
+ 	/* amdgpu_dm_should_update_native_cursor */
+ 	KUNIT_CASE(dm_test_should_update_native_cursor_without_crtc),
+ 	KUNIT_CASE(dm_test_should_update_native_cursor_disable_native),
+
+---
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+change-id: 20261227-amdgpu-cursor-pipeline-9e73bdfb3ad2
+
+Best regards,
+--  
+Dmitry Bakhmatov <desmitry@gmail.com>
 
 
