@@ -1,99 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.15
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798367677;
-	b=D55e+mLtiAIPIzzOzc8/ykw3kMgpEIMPn+sMtlJ9kSFhthNgWagC9rKoyxnYb2+dXnXB
-	 MuFhV3ac4806NHSrC4mirpgc5M5Aw8CPdxzY15DD2dZ1x8GzEgMNEwV5m5acjvW/Fzsz2
-	 M6yREQZ5cFmbgJg19Up0QlzdKPWpHfA/53NSYfZnuaYt1o5orVBOgYfIY5IZSdzHM0LkL
-	 U+GaRzFfN1akONAj9v6ZP8HSqJ924SQEKlji5uVz3hBGxMIiqkmxLemOjrSBYhybQZ3zr
-	 VEIHTu9sxlTSWJjPBQ2MOCZBTZXjH8609Bp1t1yxwvVETdqIywx2qotgnzPbIkRnA0w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798367677;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=eB57+2E30lRkBjRLg3hTZ+swh4CrXw8wqC2f+5UCNKQ=;
-	b=J/K2tMBYHIHQHbhsWSw2TKP5uLc/RIAhTympQ+kju1S7HNx0frN5M11fdsS6c3wQXhYz
-	 Q3U7fvj2dKy5uqiTH22dCM7wtNb8Z0DZTrMdCBKNLMdsvMBFUKRbP9ep9LDddAwDQjYLH
-	 3FbXmV9J9p5DmwVYoxKMjv4nqYP8AUB5T3uYWz22zbFvpL78kE2P7uR4e/vFnVbfusMg8
-	 1LKV2UnAWjYOz0sjkSfNTBzXVUSysaLe6yFYAgGy2kkUPQaTliNw5OiVaFrC4Upb5xUS5
-	 tS68afO7+pH3YGgJ2brZeAZt64uj7kxJi2yMxgxNDS3pAndRa+/DHDn5j+EhVArgm1Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=PV81sOde;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.15
-Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazon11010015.outbound.protection.outlook.com [52.101.61.15])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.179
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798369282;
+	b=Fv6TGAZKBZ5ALvNjLue6zJrkU4AMOkbI3ZNzhAZprcxBuXmN6jCWxhjuKBW/V0ukIWIU
+	 5C6BHthqbPZWKG/pweudSc1MQsCDzGn+wVHizDrPOYCcwwQcUOzFX7Tnl4LS3q/Bk5b5j
+	 KN/iC7rpQKVnxllJ65ywV8Vcp79J83LaNrEA/T7jzC7a4aJASulwGTHixqCe0l+B0gqCC
+	 ucYGKSoVk9moA1GGjMVL+BbkB6roCQVr0fOx95jb87sAqFcDTnAfkB/G/nSG9zJrERr01
+	 8HY8jaRAKMrfnoixpSDSP4VJEXLlMya4k6iruv0QhY1Mku9SEqGmS1aGHglJVzhjT7Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798369282;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=vSlWD9bx7/LadXLDHOobViUtk8CznIgnSpKjaF1tYrE=;
+	b=BcsekNTtedo9WKG2laBPtrJfiaZz5HCp5oDEMJq9pWd6LGwROxH5vorHqsl+ZgqOSmf3
+	 5pK9tbI46jiiQ4kfRHgQzeAgUv6OQ78+Pv4BhUnxfKZX4iws12nl2detIMrZF9f0hiMEw
+	 KzKuc1xzCNcFuOTf20K0UF7jv5HZxIZ6j/b01Q6UccGaYrMiKVejWlwygRbkkuMhuVrQy
+	 fvLeMwgorw2IwocYKvpdQW/8XB4qJVRyjMPdguS1Vzg13eN4vRBPEtWgxB3aYPLYV2MRz
+	 deEaLNHT5mZWv/cBiFrN5H6LwpmPP9udn6ERY+zzLSHb6CXAr+5+miY3MvurXef7GrA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nYPSjb3Z;
+	arc=none smtp.remote-ip=209.85.208.179
+Received: from mail-lj1-f179.google.com (mail-lj1-f179.google.com [209.85.208.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08895606A31A;
-	Sun, 27 Dec 2026 10:34:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08895606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99F50606A31A
+	for <stable@vger.kernel.org>; Sun, 27 Dec 2026 11:01:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99F50606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=PV81sOde
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=wjblCsKeyzpb+2RgJDFfg3YA7XU43AQDAZUH7pusM5tlOuP4I1nAbsfmxKiASShYiNu1+IjXLM9NrPKA6l/4+YVXHXgsAoHVFgK7vOy+ZSUBpvFp9bj6cMz9DOH7AHh7vHJFJqp76uXNYBSNhz/PkJ+7oCHAwfsds0C54xomNyPQxSdzh+Mhqe/xLI3dwSuqTHcRwsaw5RGCdto73G9bdLFMfAT92+Hgk26SL+dCMXzJH88Dnda++B/3vW9i31AuLnE6VCq8iq53R3SWtqdlkK2eFC5M1ke45p3N6GM/Axhu5bb/qzfVM0R8G0g5bOASF8nz3tnJq3oIDPmLssRPLw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=eB57+2E30lRkBjRLg3hTZ+swh4CrXw8wqC2f+5UCNKQ=;
- b=ym25HiCrnt4L39ljcpH1XPxJGAhm+yrnWAShyEO4ADIz7mc7bksxnsef794XPsa4yu2lg47HBSyySg/hrwnsj/gO9Qt0n3ibX5nO5fedgH5tALPQH1m43WPeQc69mS7lBoFuFtvmKT44DjWGnjciY2PaHQaydFdARKt9nWM9StSZzmpuQ1stT1aj6NT7sZv6AxWurYMagR1j5GF/8L/dU5Rfi2a4qZ9UcjZV3xDvICcFXWFmG2uAorSSQucEl0D/1LdqCAB6K40pnhHIX8bqviTpMAP5WigVlmCnY2diJBtVqWNOEmhF5RMVYYKl1WzwjI4dSGsVMxCiBv/daBuZlg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=eB57+2E30lRkBjRLg3hTZ+swh4CrXw8wqC2f+5UCNKQ=;
- b=PV81sOdegit5hbwiZAQ5KaEDbnbSwyj1rjGeCvVk+YWWzoWf/66aPNYtBteCRw//bW64jn4vT2DVYRYPH4NqoBgSYjOSshsjUDn51xyOQ1GrfiICsWL+JgxirYMpTiLUJMXWYtfCJqPl+ZwGBtWQUl70fE8fyj/6adrFr7BCTK/5egATGDSmAtSD25k+Oj+y2wTHGcgR8aFEL6iySHaUX/Uu3DcBWYdnmo4vc98jnpMpxJkmL1umvMsP/PEHRhimhtHsdFInHpthAEd71IWPgSUillIk6nNWLJIZxl49Qb7bkvqkaVBI5GE9rvfacIwi24PEH6J2eb9/jQng31uesA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from LV8PR12MB9407.namprd12.prod.outlook.com (2603:10b6:408:1f9::13)
- by CH4PR12MB421003.namprd12.prod.outlook.com (2603:10b6:610:51e::7) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Sun, 27 Dec
- 2026 10:34:33 +0000
-Received: from LV8PR12MB9407.namprd12.prod.outlook.com
- ([fe80::208b:424e:47e9:8a96]) by LV8PR12MB9407.namprd12.prod.outlook.com
- ([fe80::208b:424e:47e9:8a96%4]) with mapi id 15.21.0755.013; Sun, 27 Dec 2026
- 10:34:33 +0000
-Date: Sun, 27 Dec 2026 12:34:23 +0200
-From: Ido Schimmel <idosch@nvidia.com>
-To: Weiming Shi <bestswngs@gmail.com>
-Cc: Daniel Borkmann <daniel@iogearbox.net>,
-	Nikolay Aleksandrov <razor@blackwall.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	bpf@vger.kernel.org, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Xiang Mei <xmei5@asu.edu>,
-	stable@vger.kernel.org, co+388b6aaeaf83499b@bugs.sh
-Subject: Re: [PATCH net v2] netkit: limit IFLA_NETKIT_{HEAD,TAIL}ROOM in
- netlink policy
-Message-ID: <20261227103423.GA3890513@shredder>
-References: <20261227092827.19088-2-bestswngs@gmail.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261227092827.19088-2-bestswngs@gmail.com>
-X-ClientProxiedBy: TLZP290CA0001.ISRP290.PROD.OUTLOOK.COM
- (2603:1096:950:9::14) To LV8PR12MB9407.namprd12.prod.outlook.com
- (2603:10b6:408:1f9::13)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nYPSjb3Z
+Received: by mail-lj1-f179.google.com with SMTP id 38308e7fff4ca-3c2cc9443fbso4300291fa.1
+        for <stable@vger.kernel.org>; Sun, 27 Dec 2026 03:01:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798369280; x=1798974080; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vSlWD9bx7/LadXLDHOobViUtk8CznIgnSpKjaF1tYrE=;
+        b=nYPSjb3ZMkfiN8dRfLf/pqNxEYH0tI3EFDDuw174ikhIHtyLNB44qRkDq3A4j3Lcgn
+         fL63hxfQDGTgRiNGs8zvHxIUHRSAltwdQ3y88YhglUYD14o9a7PFMXiNhwM96AEW/4xb
+         +FaXnjazARNqHQuifkhwEJn9vW3znRcAcecAcjTr1YPjyJGFImkSzTlxqFPTZi3iz4ru
+         OY50/ruFoP2D0RHrxYcOac7tiLc197QXfJaJTV1XXB9LiO+0mHKAWjbmxSfKbRWbrEf7
+         i1lGrd2OCEFcDE71OO7m7jUyjG2hBLJoqcTljaeYOGiP0bSgXcBgiuVeLXcY/nBDR3L/
+         QsmQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798369280; x=1798974080;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vSlWD9bx7/LadXLDHOobViUtk8CznIgnSpKjaF1tYrE=;
+        b=DF6xuEuOPeg8vi2idgON+18TdK25ajsfzgxMSV8/SisVO9JQh8zUXyBsMWxjXY+C/Y
+         8iAeOn3vm0mrEivr+b6fnZBKximto046eaymgLjpOnjZshDG14kVWWIDRQztStnzRa3U
+         TJ9JGyhnM8dgZxaZhaKEDzPChcynLkz2Yq1q3WES+s0LnXLj+iLhgAEYDdQS+IE6FN3F
+         DpUItTFrbK03Eyu1b9ilaIW7TLK2rTx7vXOX37GQgkatFkwHHpCEXkwF/jVQGJQKgNKl
+         7ECpGeTrJNhIrXKYm+rMsAYXy/iWGg4j7eXJYnySqVjP16R4TbipYCUWPMizgLbt/vdf
+         5AUQ==
+X-Forwarded-Encrypted: i=1; AL+hErEnb5QNIjMpEEZyE9H/3JoxzXOxZttbPQcaCKUXGJ2EaKSlPlyYrv/LzOfTsBMT2X93TufORmo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFqMVQATrXoVVAUpH7IlOiXsI6glR/k/nGoqKd+pYjMbaEYiOiN
+	eRbIV8VlfGwEDKYh/NNlu8IE7TRMBfeynwofmnq0xiO6laFjGp/QpASr
+X-Gm-Gg: AZFdTZc3nqtTa7dmsdhOmn25Fqks+nJaVwPThXG0zk4MTFizg50OySy6jl3A7i2fZqF
+	rSvmD7Dn3MtM58St4fimChSy8b/XQSsy0AeU/GjFWgHD6LWqvdTvXo9ZbI1IjaH4BFIfc0+aCNC
+	iHDbjcRF3ca+t3sRBH04IJGugsOy6FwJc0bzQQ4LGg63NkcECE7I0fiK7brZ4v7CcDOlYREAhHY
+	njqbksBqMiEwhBIE9y+g8ERBQ7NuF01/7bNfzxHpye7VHu6XsXwPBwGwqJqF15wZ5lD6OMtCCJf
+	cE6lxTtLLtiB4OjKkl4jlXOXWx7R2ERfs0YW4xJ/WmIs/8lixC7jBB9Svhwozh61GwwcZl7GWzA
+	tjIEFl2D8qkFjJoambRCqcOvdtdL1hUPLsIXDTP0rQWTQxTd8JO14RWoal5pIr+tAVMUJA+c+cE
+	ZXHTI1Nb0EojTOP15/lpT5FwBgrhL4qMnhGoUqDyiFfX1qlRFXn0Qs4YuCD6mYBdDjEE7IYjpaP
+	TsMhIH0vR9XzUhn0dB16pwieH++yOstlHtMlI2xM58yEooCiFUVf+ojhuhJ1dVzAy/upiQLVHR1
+	VCxs0a31r/kfvzsHNziDR6xSO/1gHqtpxpgtAcRwgeqXGh+KF5Ilq7CITmGyTUnWnOa5Tx/vVSy
+	YzGTtdgHmiXnE+p+7zefp9CMHLZzw4rKQ8oVY
+X-Received: by 2002:a2e:93c6:0:b0:3bd:3819:4d75 with SMTP id 38308e7fff4ca-3c24ebfce4amr30479421fa.0.1798369279372;
+        Sun, 27 Dec 2026 03:01:19 -0800 (PST)
+Received: from arch-huawei (95-27-121-144.broadband.corbina.ru. [95.27.121.144])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3c6a0bf3dbdsm17791481fa.25.2026.12.27.03.01.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 03:01:18 -0800 (PST)
+From: Yaroslav Bychkov <by3kov8roslav@gmail.com>
+To: Mark Brown <broonie@kernel.org>
+Cc: Vijendar Mukunda <Vijendar.Mukunda@amd.com>,
+	Yaroslav Bychkov <by3kov8roslav@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] ASoC: amd: acp: Add quirk for Huawei MateBook D 14 (NBM-WXX9/M1020)
+Date: Sun, 27 Dec 2026 15:01:08 +0400
+Message-ID: <20261227110108.79532-1-by3kov8roslav@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,78 +96,83 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV8PR12MB9407:EE_|CH4PR12MB421003:EE_
-X-MS-Office365-Filtering-Correlation-Id: 45e98655-4b98-4179-a30c-08df6404fed4
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|376014|261223233116899003|366016|23010399003|1800799024|11063799006|56012099006|6133799003|22082099003|18002099003|261028144727099003|261022105027099003|261022075727099003|261026121527099003|261026140227099003|261102123227099003|261009223027099003|261021121427099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	4P7Hy/cfQzs9jpr4EqOneArS88ip6K2391UL7+td8HEsJkZw49A/dxhKokRbYeWcL7wtsbq1m4kzbsv9ECGFrT2pod3+msc6x4rJ2o8BR3uaGPv/8eg2nRl0iaTH/y2sRbDuwD5zhmQ7+3WGsHSFpdr2UGo4EOqBPwiAwMVj1F7R+g1Km4qkZz1SIt49IpUSqsxnXekpugWI5sN0rgnWryOpPG++OCGUjbTYDYYih7LEo01D1BF5M7QJJCwDdg1cE3b5EtMKUyOQL4Y7crCeJaSS8FiqN6t5yMNwYq1RX3+33om0aliO9602B3l0B9OwI6NIC2YuwK76W6SNRdxTFh9CsoB9OeK819nhd/DqKz2Ln2Ok7aVMQeU5mAMGXIn03/pNawoazfr51opBe3IZRo5TnwA0olUVcqKR0beuJHXQoqEi2/wO/mWca4HGAlXvGB/eJ2WLiCd3h3w7scI7P3T+KA9EGCnkgeGl+aHiT1OIWQvXQIspPMS9KLZN4EJ9T89a01JsjaoIcRd37d4PqonKXPuaAEzH7Jl5bMi46FrJjMKJpOqwCyjSFPAhnfWDlzJrS9ud+LsPcBRBwYk0rSgQoteeXeVRSjRZxLCWfQYenzpfAIXgvnIAFHYWJAPo/OfOxVOQdLof8qyx44m2Y5QSH3jNDPK6eMbkZEKrejM=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV8PR12MB9407.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(261223233116899003)(366016)(23010399003)(1800799024)(11063799006)(56012099006)(6133799003)(22082099003)(18002099003)(261028144727099003)(261022105027099003)(261022075727099003)(261026121527099003)(261026140227099003)(261102123227099003)(261009223027099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?t4fwdufbAT3lCPTMRu95BhnfirZS4tdQ6rI6eovpJJWNreuYcZ6Ao23jPh3p?=
- =?us-ascii?Q?1omxtyBMUvJ9rZbUqPPm2DibSC7v7BmMzKfCRXGMRRSXxCCk222aMHTsPGKK?=
- =?us-ascii?Q?RL4+ScRX8tJ3skiMhxP225pKa3Pi9vvlH/WOVQgCQfbLhO3BLCW5wOIKJOFA?=
- =?us-ascii?Q?MtuC9jD9bIKFunJ74xExfVwXP8rfNbUCr7tjPVVabElx4uEs9ONFyIBUfe1J?=
- =?us-ascii?Q?OTxmqerjN45KescYVxEM3Sx+AsgdCZg/jopuvKW+s+cFl6qN5a6x/r7JBdG+?=
- =?us-ascii?Q?zfcVjqgNO/BkywHK3VgnCb03pvb6pknhoiBRguEFs+KzFAHy3eYSbH0wuJkS?=
- =?us-ascii?Q?oXprtNz+MfskPKx5ytkgsoMx3AK549Ii6pJgF+wyIkB5QTPfLhMeGBoP5RaY?=
- =?us-ascii?Q?4uNUkY6/rIJN2q6WtK6TzRcNKpdK1G3ddC5JLoV7Fyu8YAOVsV7EzpvuUs7Y?=
- =?us-ascii?Q?uPhhMNSZpVKmtYwOJWwoPAQEnzsRAsdL9mHupGFZxU/DzY5w6z54FsfXgnIa?=
- =?us-ascii?Q?JcUwoHTmuNh+OOHWFSWFcvgakK/6t4dVRJmnJaMeQj9zQuDH4Uw/s3QYtDeH?=
- =?us-ascii?Q?4q3orhdt9QUqUPJLYs6aJlBBs2QxKUOgHVzJTqaLXuaoUx4ERSs4W6u3CMky?=
- =?us-ascii?Q?IxKe2Wmo5zccCZmyOI5vdeI9Lua/f+qwoCogjQINttmZwFkp2yCK4P02r40z?=
- =?us-ascii?Q?JdOkrz+CamhPQhunEq3/XHbom9Q4kZ935wXCPduJZaZq9V9ohhJt6VRCNuX5?=
- =?us-ascii?Q?u7gR8l+lTdKt1koX4vMSJ2CbR6UvE1kJZvS1oPze4e2X5TH+HM9TfiM8z7l3?=
- =?us-ascii?Q?++ZLyBLBDiD51H6JHr8OEiKwBSmh7708ziR9g+Gr59irIOqSS5HECpmmEd+j?=
- =?us-ascii?Q?O87wwb5j3Yr7vObyi8aLKAB84iDsrnNQespDxTvmBrzrJhDxk4XyNsn1f9RK?=
- =?us-ascii?Q?JLYxcDS/fNN/R8i+Z6i6Rghk+OgOjuppQRt0XMWypB6A+4vfEoKXPzjC0sJ7?=
- =?us-ascii?Q?JTC6ALEW1H5MTsOR5CZKC6wi7BZKTKD8fhdzFDMPlpXWh5AWau4dcE6tVm2r?=
- =?us-ascii?Q?RcfuTtwX7RwQrLk/NnMUDmggF+IG8i3w1OhIXJhS26+PBUhGHh1/2bANG7Sd?=
- =?us-ascii?Q?Ogi0KmniKC7wG9eebDipriCaLJE4u7QNcHG2ih4inas6Yd6KSpPeWa/EGmtt?=
- =?us-ascii?Q?2UXD7BkPkrXzcP+pM2GEdhYu4tYVpK6D+9WJ8XkKH0nCQwGIA7UwLK4GMbIB?=
- =?us-ascii?Q?qjaXX6ANuCSDU6B2RJZxnJ8KmW8ZfIjXhIM1z/EyEF0fqF5F5cD/BLenKgxN?=
- =?us-ascii?Q?p+8ol3gfeXv6P5bS5t/OpjAB6vHJJRYvBqvpuJDAtdoFmZDZc8PZ47fvnC+f?=
- =?us-ascii?Q?fNs+vmTWuVcAqE/1jQbD9BlTbcS0RuqBOspj7BlkYEzyfrZ/ALqEhCodMSwt?=
- =?us-ascii?Q?82oq4RYI1gthCpPB4k0izFrgAxYPP96hND0mounPUl139y5QVBNAxqxkcR6Z?=
- =?us-ascii?Q?Jpk/ZFTFc1/YH3cAcf9c6TUB7i0etigcPKregZ79cp1aXyqxHFa/ckOWwoCo?=
- =?us-ascii?Q?r2BuJwRUaQp8i8uIoywfQTmeSG7qyfU1QpspMjJH16E+z4UDx+gYOb7J7FFY?=
- =?us-ascii?Q?WTye82nOr1avni4L0ZCPxSB1LzqGp04fA4oVqDYBafxwtANqHLpAXTgO949q?=
- =?us-ascii?Q?FSd+r9fS4uN4AjWJLI09VcXkwmY3wHyjZkWrKqFO7xlekPgxizLzNDKB770m?=
- =?us-ascii?Q?HaWsznvEdw=3D=3D?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 45e98655-4b98-4179-a30c-08df6404fed4
-X-MS-Exchange-CrossTenant-AuthSource: LV8PR12MB9407.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 27 Dec 2026 10:34:32.9522
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: sFP4CW+HpvTrRqQcSIR9hdOQWIa8/sQlAsl63QjKlSgI3JGcyxrCf2v79Cnea7B5ap3C0GoPCAyTd7UwPTnFIQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH4PR12MB421003
+Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 27, 2026 at 01:28:28AM -0800, Weiming Shi wrote:
+Add support for the M1020 board revision of the Huawei MateBook D 14 AMD
+(NBM-WXX9, Lucienne, Ryzen 5 5500U) with an Everest ES8336 codec.
 
-[...]
+The existing NBM-WXX9 entry only matches M1010, so on M1020 the ACP config
+lookup misses FLAG_AMD_LEGACY and the legacy ES8336 machine driver is not
+bound. Even with that entry applied to M1020, the headphone jack stays
+completely silent while speakers work.
 
-> Cap IFLA_NETKIT_HEADROOM and IFLA_NETKIT_TAILROOM at 1024 bytes via
-> NLA_POLICY_MAX() in netkit_policy, leaving ample room for tunnel and
-> encryption encapsulation while rejecting excessive reservations at
-> device creation. Found with LLM-assisted review, reproduced on an
-> unmodified kernel in QEMU, and tested against netkit headroom/tailroom
-> reproducers and tools/testing/selftests/net selftests.
-> 
-> Fixes: b9ed315d3c4c ("netkit: Allow for configuring needed_{head,tail}room")
-> Cc: stable@vger.kernel.org
-> Suggested-by: Ido Schimmel <idosch@nvidia.com>
+On this board revision ACPI _CRS GpioIo entry 0 (speakers-enable, GPIO 31)
+is active high, whereas entry 1 (headphone-enable, GPIO 30) is active low.
+The driver configures the headphone-enable GPIO as active high by default,
+so switching to headphones drives the enable pin with the wrong polarity
+and no signal reaches the jack even though codec DAPM paths are powered on.
 
-FTR, I suggested adding the limit. Whether 1KB is OK is up to Nik /
-Daniel. FWIW, it makes sense to me.
+Add an NBM-WXX9 M1020 DMI entry to acp-config and acp3x-es83xx with
+ES83XX_HP_ACTIVE_LOW set alongside the DMIC and 48 MHz MCLK quirks.
 
-> Reported-by: <co+388b6aaeaf83499b@bugs.sh>
-> Signed-off-by: Weiming Shi <bestswngs@gmail.com>
+Tested on HUAWEI NBM-WXX9 (DMI_PRODUCT_VERSION=M1020) with these quirk
+flags: speakers, wired headphones, jack switching and internal DMIC
+capture all work. Prepared with AI assistance (Kimi Code); the affected
+objects were build-tested against this tree.
+
+Fixes: fd10c1c1d506 ("ASoC: amd: acp: Add DMI quirk for Huawei MateBook D 14 (NBM-WXX9)")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yaroslav Bychkov <by3kov8roslav@gmail.com>
+---
+ sound/soc/amd/acp-config.c                    | 14 ++++++++++++++
+ sound/soc/amd/acp/acp3x-es83xx/acp3x-es83xx.c |  9 +++++++++
+ 2 files changed, 23 insertions(+)
+
+diff --git a/sound/soc/amd/acp-config.c b/sound/soc/amd/acp-config.c
+index 1db71d575..8a24987ee 100644
+--- a/sound/soc/amd/acp-config.c
++++ b/sound/soc/amd/acp-config.c
+@@ -313,6 +313,20 @@ static const struct config_entry config_table[] = {
+ 			{}
+ 		},
+ 	},
++	{
++		.flags = FLAG_AMD_LEGACY,
++		.device = ACP_PCI_DEV_ID,
++		.dmi_table = (const struct dmi_system_id []) {
++			{
++				.matches = {
++					DMI_EXACT_MATCH(DMI_BOARD_VENDOR, "HUAWEI"),
++					DMI_EXACT_MATCH(DMI_PRODUCT_NAME, "NBM-WXX9"),
++					DMI_EXACT_MATCH(DMI_PRODUCT_VERSION, "M1020"),
++				},
++			},
++			{}
++		},
++	},
+ 	{
+ 		.flags = FLAG_AMD_LEGACY,
+ 		.device = ACP_PCI_DEV_ID,
+diff --git a/sound/soc/amd/acp/acp3x-es83xx/acp3x-es83xx.c b/sound/soc/amd/acp/acp3x-es83xx/acp3x-es83xx.c
+index 0fb36be56..3b6212839 100644
+--- a/sound/soc/amd/acp/acp3x-es83xx/acp3x-es83xx.c
++++ b/sound/soc/amd/acp/acp3x-es83xx/acp3x-es83xx.c
+@@ -376,6 +376,15 @@ static const struct dmi_system_id acp3x_es83xx_dmi_table[] = {
+ 		},
+ 		.driver_data = (void *)(ES83XX_ENABLE_DMIC|ES83XX_48_MHZ_MCLK),
+ 	},
++	{
++		.matches = {
++			DMI_EXACT_MATCH(DMI_BOARD_VENDOR, "HUAWEI"),
++			DMI_EXACT_MATCH(DMI_PRODUCT_NAME, "NBM-WXX9"),
++			DMI_EXACT_MATCH(DMI_PRODUCT_VERSION, "M1020"),
++		},
++		.driver_data = (void *)(ES83XX_ENABLE_DMIC | ES83XX_48_MHZ_MCLK |
++					ES83XX_HP_ACTIVE_LOW),
++	},
+ 	{
+ 		.matches = {
+ 			DMI_EXACT_MATCH(DMI_BOARD_VENDOR, "HUAWEI"),
+-- 
+2.56.1
+
