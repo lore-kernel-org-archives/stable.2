@@ -1,56 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798398377;
-	b=S6jFn+X0zBJ6GK23Ld8YSk81Tl1RW8EOOFd/w3i51TKIe9C7ZkwRhVoreoGrl1u5pjUD
-	 e+i1o/A2c1+ZHG0i11srNDQPJmVGhhdJpFvW6+uQcr+2lLhIsDTNc5u92h0LRVKZKNbg2
-	 T2xeSxu5qZ6cXpj+1PmFbZCJDQvfNcIq2/9QBEJ55D6+JUcefOXu9DF58ikxak7EEvpMr
-	 +HYfy/ZxvQuqaiTg7lzXAjcwILhaVSnbrGNpCSzZTVuu+71NcgDeum67s0G7WCn+EXziK
-	 vdGoyJ0zoLLa2jdFGDHXofyhextDGjvw/SK6LBAdqg/OwmB5NVgiFf/tBZifSTN2ZLA==
+	t=1798398434;
+	b=P3jMwmrdWaLum4g7BThWmiO5/LkPTgD3RxFtoEAwDwCWuZCR1JkWZqj0Q90nLs7KQeYT
+	 I+OspfQqPWPCAETb/e3sKgWeKI54FPgu884hgpYlJtwT0hKqpS/JNh+FG4t53UGrSwvyg
+	 xHYlc4OiKElvFkpKCbSPGYgL/NULw4MyuKIK5ipJoRHYZsDXXJqJDZ2dIoeb2Qzncic4l
+	 ir8l0Y7BR7rA89x294qvgdQQa2aE2P/XAMYSMTzezKbSDju5zj/yj/cj764mVf3fv4/zO
+	 NObb2iSFSB207GIDkK9sDL0u3jQ3nTrHnESOW6m19H0/cYx6rf9sRgjwG0ZGPDk4Hrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798398377;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798398434;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=SpVJPB3YIcG31qfLzbfgFpGGw6NcimVn4+xAkyUPSak=;
-	b=P+Wkfb6YMY23PeJJ0Xdci1/2H7m272yTmwXdvs9J1GRA+BvS3I2zkNvqyUufaqG5DbJd
-	 8jgZOWNLavib74lG9B1CH9lfi9bVgxJ44axucqavc7wA+4eaGIE74aodyD2cjlgy6dwmJ
-	 f6/62S+4ELRvtRW9DST1dM15DYHek9WfHgR5Ber9QlRLtQoIgMCuGaYOtWwwY3TLpB88V
-	 /LRB2t6hzh3AD2Y2UmcsVvcSZj9awH2NnWQBrX66AdL/Wnb10MWTkj12JebquFnEEMgn4
-	 u6NYFwV2MNzrQHmVYPXzmJfwxNRf0T7ubsKRmPPFKiJDFQE0gDICS/Ifjj9I0Ujw55Q==
+	bh=SDmjIn/b9JYK2pjBN6MxkFGZzcinH/KDJmuQcLfByAw=;
+	b=fgPga6bAuQy71+/OO8/N61MI0XXEhjETYNLWZKY3ePKu7S09ocSEDAqewFpCu9i36tFs
+	 AfHDT+J7t4CLwtV0imvhHsfer/7CblEIfwZS6l71GopKJVvBGJn7OAsa2LzLTJNYQXdud
+	 KPIZgp8Rk31zsC8B9mHcPot26mAJdmgCIlFv9C3YTjseBoTPwJZvhR19tFvvs57phtqXW
+	 wSQwBnbeUsXExfiORMkKFjPdK6dlbsB/OzLye68gsPY96YL8RnL6gTiZOwwxfW5dowF6r
+	 h4HqOQodPeoXWgk+fn0aZDoOvYD0nIdw7gcqeMCAYu+DeO1+Ttn+j8tXMQ0jqqE/IBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=khKMendZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wUs2kRUk;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADCAE606A31A;
-	Sun, 27 Dec 2026 19:06:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D2FB606A31A
+	for <stable@vger.kernel.org>; Sun, 27 Dec 2026 19:07:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D2FB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=khKMendZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E33221F000D9;
-	Sun, 27 Dec 2026 19:06:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798398377;
-	bh=SpVJPB3YIcG31qfLzbfgFpGGw6NcimVn4+xAkyUPSak=;
-	h=From:To:Cc:Subject:Date;
-	b=khKMendZrwzPkorKwxMjiefYX+F1WVwWSKHRlhOJ/Cg3bHjHfBJxJbIBwxOUG1mAt
-	 BoR/rAavJqwmhr4ai2UOp5SqAy3VqkeKKYeu56ylD5Y7cfHPKHuTrK7fDZq2Rsgpu7
-	 7KRTTi9newaUaV/v7V41yEwl2X7vkQuRMnt96I16Xt6mQ0yb65HwgNTuYDqEzFo1eJ
-	 uc9bl3ROxSKq2LiIo/OKHuMscndL1onT1LhE6kOH07dusThnb4NIvztcMe+nmzMlpN
-	 Dp2JLXblinuzixysIWrjoXDTXVlhN/I8vihGZTEUBGBSUktXbs9Ytrs087XTFooDap
-	 dSfaJUfDuVELQ==
-From: Eric Biggers <ebiggers@kernel.org>
-To: linux-crypto@vger.kernel.org
-Cc: Ard Biesheuvel <ardb@kernel.org>,
-	"Jason A . Donenfeld" <Jason@zx2c4.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	linux-arm-kernel@lists.infradead.org,
-	Eric Biggers <ebiggers@kernel.org>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wUs2kRUk
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4f15bc78cabso1077466f8f.2
+        for <stable@vger.kernel.org>; Sun, 27 Dec 2026 11:07:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798398432; x=1799003232; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=SDmjIn/b9JYK2pjBN6MxkFGZzcinH/KDJmuQcLfByAw=;
+        b=wUs2kRUkk0BVtHA2jRkwRF0AoeGx1AnqCqbKPJ+hmM3SVpArzIDZQQ8nsgr5I9oPbh
+         4eOkk6p7TEQ2WET+v15WUIEVnfw9EtUi4Ru/q1srS7GfZV6k8y2Jp8bxeSU8DawpfF3d
+         1UNxob8gGTulompJxqKHU2JoZRl3YdcgxuIxhJ+mr3bl2S2wRAVYmFkbLYnVxRGJV5TJ
+         ++CsdHwdVQjvrUZ6ZfvovbDDQO/gW+XWExEf8KExhOeyclc+7QArYSFb9yQDaiVavBpK
+         MrZcdhEDX0xo+Y/nty4K3elVGEeEGutHGTWhw5fTEBLnkl+3XaydvEp86Jy5Gz3+/0yI
+         JRXA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798398432; x=1799003232;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=SDmjIn/b9JYK2pjBN6MxkFGZzcinH/KDJmuQcLfByAw=;
+        b=EDxZHHkdfU4rb20KPFvZafMvwmP83Sg6GIhxAofytvP66ZXdgNbgmE+1PRqs3Qd3Iw
+         7ObeGOH0w5b3J+VBXoN4WPksKqMq+1TPQjndjMYARaSw7K3UjT7ZcGBvF0uAr+oYoSx2
+         O4myV4uxROSfhqfdyBFgYHk5NuVZ1RDyM7CiID4FBiIsAoPeFmlkxWwmKncHaOC5Kor4
+         vc/srlWj95pWG++n26NaHmz0RZW/HCcaj3+C9H9yO6EW9tI9VLrodM5steKYMQS7pCCb
+         Zn/Y3iaZZRkaN3UydiiIsU7mKFCogkE+M3Ug5Bh8g3HdLu8HceCw+7XIgAt3VyNA7UgN
+         PNYA==
+X-Forwarded-Encrypted: i=1; AL+hErE9m+9EHzxJnMeWM/k27JVBfISVsJJaXfscx7ROJpJKWbXklCR5Wl6qYIgxHjcjCCTCgbWSb4M=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE2jNKMlWVXTMkg/bpeM8L4s6hw82aBNEu2v986JtuC6BlnQjay
+	OdNgo5NJ4mebot8dGsdPPOPvMIRhuVQOnRNcj0VSsGYuIBtHm4LOIDp8
+X-Gm-Gg: AZFdTZdIaHcfpkU48aBzGgozgqiWHRbKFQu0uUSnOUJIn69TfrU3KVUJ39l2xBBzgz2
+	u+6CB7VBIOZhiza6UoZT1TGQbLTQF7RsCEjQaI+RD8ktwh+97ptcYVmMNBdgssQw+SUwOxuBP1N
+	EUY7tkpcI7Embobj3VeBwXTiR18hSPEBQkPCNZbyHJr28ULCiV8MhmlKU6sm4YPZEvXZr0hBhLv
+	m2SHD88R1Ivr8xzbCmxpbEqsk1nMsrYp4ZgVqND101DI1VFuMOi9vx1WNhkg7k+fswLXUKqJONI
+	urlj4myZEjGY9i2WamskDpIISYuEJY2ApBkmESAyONGpTknYeo1CNg7HRMazzkYN90NUS6skBzH
+	5gwXd0PKvu/zOizvctOr533nAY3wJ7DNxrL6kMGxCxDU4cL29oU0y5o+M9y85dxmy2P5ozZPctL
+	taAxjJXdwE3y9by0P4DVBAiYCtM4Xkqj62NdAWG2ezPSmgDk8rl+9OA9IXnoKzs4qQgHW0UW8YG
+	6tYMLqmH7mQVgVm/Zl5Kf/ij2r73aD3qwlRToKlKFWCQZjCm5tFFSeOMFnDyzSmoKOOKY0xlxZO
+	2n5yYOPXN0+8BxR/hleOlJeZomPlDW4y9VbC7Nxgpbkj9qK3xeyJGuqVP/UZFTV2382RUV4nSPI
+	z8Js9KDquLHN286FqfewCTMQLXX+IBnuRH6Y7dqreF106nmVoU8EOrtQ=
+X-Received: by 2002:a05:6000:41d1:b0:4ef:a931:2d12 with SMTP id ffacd0b85a97d-4f00e1d6b87mr27619323f8f.47.1798398432546;
+        Sun, 27 Dec 2026 11:07:12 -0800 (PST)
+Received: from sebokgyul (20014C4E32CDF6001DBA4CC705D27875.dsl.pool.telekom.hu. [2001:4c4e:32cd:f600:1dba:4cc7:5d2:7875])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef09175d3asm56811080f8f.40.2026.12.27.11.07.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 11:07:12 -0800 (PST)
+From: Gyula Sebok <gyula.sbk@gmail.com>
+To: Alex Deucher <alexander.deucher@amd.com>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>
+Cc: amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Shashank Sharma <shashank.sharma@amd.com>,
 	stable@vger.kernel.org
-Subject: [PATCH] crypto: arm/ghash-ce - Disable on big-endian kernels
-Date: Sun, 27 Dec 2026 11:05:59 -0800
-Message-ID: <20261227190600.38497-1-ebiggers@kernel.org>
-X-Mailer: git-send-email 2.98.0
+Subject: [PATCH 1/2] drm/amdgpu: don't set the valid bit for GDS/GWS/OA PTEs
+Date: Sun, 27 Dec 2026 20:07:09 +0100
+Message-ID: <20261227190710.877490-2-gyula.sbk@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261227190710.877490-1-gyula.sbk@gmail.com>
+References: <20261227190710.877490-1-gyula.sbk@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,49 +105,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-arch/arm/crypto/ghash-ce-core.S has two big-endian bugs:
+When userspace maps a GDS, GWS or OA BO into its VM we write a valid
+PTE for it. GDS, GWS and OA are on-chip memory and not VRAM, but the
+PTE still gets a VRAM address and ends up pointing at the start of
+VRAM, at memory owned by other BOs.
 
-- gcm_aes_setkey() expands the AES round keys as CPU-endian u32 words,
-  whereas aes_encrypt loads them using vld1.8 rather than vld1.32.  On
-  big-endian kernels this loads each round key word with its bytes
-  reversed and produces wrong AES-GCM output.
+radv maps every BO it creates, GDS and OA included, so we can't just
+refuse the mapping. Leave the valid bit off instead.
 
-- ghash_update loads the optional head block using vld1.64 rather than
-  vld1.8 before unconditionally running vrev64.8 on it.  On big-endian
-  kernels, the two byte-swaps cancel out and produce wrong GHASH output
-  whenever a head block is passed.  This affects split AAD in AES-GCM,
-  and in older kernels it also affects standalone GHASH.
-
-For stable backports, just disable CRYPTO_GHASH_ARM_CE on big-endian
-kernels so that a working implementation is used instead.  A later
-commit migrating this code into lib/crypto/ will fix this to be
-endian-independent.
-
-Fixes: b575b5a1e625 ("ARM: 9286/1: crypto: Implement fused AES-CTR/GHASH version of GCM")
+Fixes: d38ceaf99ed0 ("drm/amdgpu: add core driver (v4)")
 Cc: stable@vger.kernel.org
-Signed-off-by: Eric Biggers <ebiggers@kernel.org>
+Signed-off-by: Gyula Sebok <gyula.sbk@gmail.com>
 ---
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-This commit is targeting libcrypto-fixes
-
- arch/arm/crypto/Kconfig | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/arch/arm/crypto/Kconfig b/arch/arm/crypto/Kconfig
-index f884b8b2fd933..b3819016b8b45 100644
---- a/arch/arm/crypto/Kconfig
-+++ b/arch/arm/crypto/Kconfig
-@@ -4,7 +4,7 @@ menu "Accelerated Cryptographic Algorithms for CPU (arm)"
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
+index 9ad3b6fa6853..91b43c3a8815 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
+@@ -1451,7 +1451,11 @@ uint64_t amdgpu_ttm_tt_pde_flags(struct ttm_tt *ttm, struct ttm_resource *mem)
+ {
+ 	uint64_t flags = 0;
  
- config CRYPTO_GHASH_ARM_CE
- 	tristate "AEAD cipher: AES in GCM mode (ARMv8 Crypto Extensions)"
--	depends on KERNEL_MODE_NEON
-+	depends on KERNEL_MODE_NEON && !CPU_BIG_ENDIAN
- 	select CRYPTO_AEAD
- 	select CRYPTO_LIB_AES
- 	select CRYPTO_LIB_GF128MUL
-
-base-commit: a79bf1f88dfcc4669a7b8c8dd1dcf354deda32bc
+-	if (mem && mem->mem_type != TTM_PL_SYSTEM)
++	/* GDS, GWS and OA offsets are not memory addresses */
++	if (mem && mem->mem_type != TTM_PL_SYSTEM &&
++	    mem->mem_type != AMDGPU_PL_GDS &&
++	    mem->mem_type != AMDGPU_PL_GWS &&
++	    mem->mem_type != AMDGPU_PL_OA)
+ 		flags |= AMDGPU_PTE_VALID;
+ 
+ 	if (mem && (mem->mem_type == TTM_PL_TT ||
 -- 
-2.98.0
+2.56.1
 
