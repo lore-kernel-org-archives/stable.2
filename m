@@ -1,66 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.17
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798407436;
-	b=4hkonQXUbxaDzg8g2MxJgGp7JM72zax6pUuI3NTf4m1tEI+njQfYN0C14WVVIEHe6Wbc
-	 4KQVWYDt9g2VkGSDmV9OTLV2bLAKyRivV0vaVg5Ybv4rJXInnwtr/XWm03h0l2y2V0Gqz
-	 HIujVw8T49jO7X30ejryvpcSVgEv4w5g3fx7D+8vOma//6dKmKO6UFMOAvQLnacElRjUA
-	 m8SAqctbzVEmDT/rpovDf0ZUYftX1N0caByoIpTjUR8v0TL0p8VIkkr/9r1IBXPkB5rkd
-	 VyUI9z+VScnroqyxg0sGjf9Fr+c/j43ECY1Hpd8EpaGO5AAXCoFPa+NaOjorxbbULKg==
+	t=1798407439;
+	b=m9H6iwIM3XUa8J5avyZPYlj5MxC9jQzMAeUDUw2gEgVvscEgQssmuVohZUGeDnhWkiXp
+	 FdDHiSYweUPuLeNvLgPGEgMb6fobmQndJwzQa8wCeyq/4ZBAdyNBWm3eQi8YLGIemEcBk
+	 L0DLSnjAAFFEYeCLD15CcqGFyTo/llM0jEi8C2cfqZ/GcYL89iLho/jZvTimbvZCv0Ta0
+	 qF3yRGyE4UMqDK1Pbjidt4dAesWNBUhP6st+YHusOqJvx9j2jXeoU3mwVvpfOlRpp037G
+	 XM1I5eE7Mg/6Ccom45RwhDN7hXANF1OtROjeYTHWZCziSIuoMiAJSLyCjT7lDP6868w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798407436;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798407439;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-ZohoMailClient;
-	bh=IAZMNqgtbyZaDNtMenQaV5t3mUUZl0si6X7B8BYUwV0=;
-	b=Vp9jQs+AA13sei3kogDhBon8SOT3uahxEUjOCc11sNpKBS4Bs4iTQg29y0VzM9vvD4OV
-	 qgUt23rNHUcZjg8OPOQ87C2AKAzMUdxLEPUqph0igLzSouaz9y+Z2AhtCiCfdDpO6dUTT
-	 FDdTeMvHcCcN5ta+Eh7sfaBRGS20q9JRcctOy3an1n3e/FEWeW6XZ4zgL0NikHtZW4DQ5
-	 15DKIb12psOCWJfmVF/+e90XLI0XTDyiGwXCJ3qKgNeL1A/+cqjx1OnU+PBgwhQDVeq5M
-	 cP56yMLVURozqPRCgGHFbhzbK5IUmMsbarxaHrK5yIjw5Vyip6NimbMRSRpWA07r8kA==
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-ZohoMailClient;
+	bh=eGwmRdGwOKqIwiya4vnmPE79GUavuxMV036mcC5dJfc=;
+	b=iSntEzCDIEo3fY00nNXX/giodV4pGWIrSuTKmAQHat1ghzrmEcr4BilkG7P2+61wPHbi
+	 5EG3XTy1oiDbbgGvVK8A1OHV9/KTwUOhwVwg0snaNcTJ7G0ZMLgU1RERb55rkLqy7d7mW
+	 lWg1Tx8rBnRj8I7Uja9+Zuz9DheUS8HRQM6Ne8TXqz1kN2N2l0z+duWWCBEHpSCkuLC3E
+	 ns8tHqBjXm8KFnduLAJfhEpDVmDjyeoOSLU9CGN784+90eedkRtJHM5huz7UpcZDBLEhD
+	 0QfYFBcGh35gySJqNoVqsa8sApq6skAE/1DJLP7hlT4D+RsKIS9ylEJEojzDV1jf5WA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=lucianonery.dev;
 	spf=pass smtp.mailfrom=lucianonery.dev;
-	dkim=pass header.d=lucianonery.dev header.i=@lucianonery.dev header.a=rsa-sha256 header.s=zmail header.b=qJ+3XNbN;
+	dkim=pass header.d=lucianonery.dev header.i=@lucianonery.dev header.a=rsa-sha256 header.s=zmail header.b=iOVCIBug;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.17
 Received: from sender-op-o17.zoho.eu (sender-op-o17.zoho.eu [136.143.169.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DF75606A32D;
-	Sun, 27 Dec 2026 21:37:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DF75606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F58A606A333
+	for <stable@vger.kernel.org>; Sun, 27 Dec 2026 21:37:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F58A606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lucianonery.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lucianonery.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lucianonery.dev header.i=@lucianonery.dev header.a=rsa-sha256 header.s=zmail header.b=qJ+3XNbN
-ARC-Seal: i=1; a=rsa-sha256; t=1798407404; cv=none; 
+	dkim=pass (1024-bit key) header.d=lucianonery.dev header.i=@lucianonery.dev header.a=rsa-sha256 header.s=zmail header.b=iOVCIBug
+ARC-Seal: i=1; a=rsa-sha256; t=1798407401; cv=none; 
 	d=zohomail.eu; s=zohoarc; 
-	b=Lo48JzBhDMcC+u5acyUWwAimFLrO1Zj9Fdh5BXS06bgwLNBF2kA6UrbUJTHunBUwycsm0ynzsVCKnpqN2NkzBLqylEhpPF6+7NUfL4sz27q0gLQNObMV0Cqp/nJIWSmPXsIJpxLPPzTySpWe1vmiwFobypqDdOix3nhQFELRfM4=
+	b=ewtrCXnK6wqeMQI58K4RShtlgNH3F0sOWl4DhTUVWdp2I6/hDqiQY/5hUmPhu1e8axOl5mLi2J8A2VPCW/rF3w5SSLVmYbTe2EBruoiWTUAf5UuxMwQvsfDkqk8JbFrrrabTFU/W7np0W05/nVdya+T9uDXCVZt+nc9hQlFbEEc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
-	t=1798407404; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=IAZMNqgtbyZaDNtMenQaV5t3mUUZl0si6X7B8BYUwV0=; 
-	b=YYCz8CvE5VnfahUrFGsyr5AY+gUpRGK4NrN6ShzH/qFFPx0DQE1DLoxd8O2GY37xHsZgRno5BmGwNLJRSB+/s293W697419YiddJq6ZTKZv331TmgAeQSteyk4efU+OqpGLT6rCWaY7Oh55CEASmXJiC5MFGPdWPm38xLPp1h00=
+	t=1798407401; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=eGwmRdGwOKqIwiya4vnmPE79GUavuxMV036mcC5dJfc=; 
+	b=JGxq3BTjcicZOySutG9YBs8gq+0ptOJejiiFjgRHiaO5BvG2EgGN5p88va9q6zjZO/oYmAQDxabuMXKNKNWi6l0bs0/TY7YRvQ19yVT3foIaBPveIZjemnSQBGFenVFVc1FZr9psPiDIXKYXdAe6l6+JBL9AZGBos6BBVlh27LA=
 ARC-Authentication-Results: i=1; mx.zohomail.eu;
 	dkim=pass  header.i=lucianonery.dev;
 	spf=pass  smtp.mailfrom=luciano@lucianonery.dev;
 	dmarc=pass header.from=<luciano@lucianonery.dev>
-DKIM-Signature: a=rsa-sha256; b=qJ+3XNbNYYUktwoMFe+GLMFmBaddj9E4+ASVGwx5YbpJcHy6hjfQpiWH4FCPqkABNaFwCzAtECAwyfyPT3Sl6qaLCbN/pcIoUrA+HYwJ8OtrnzCPXEb6y6cYaXCYgLruB93L6XKcklht8UBq5Q++mXQh2lpBYg9GjFh+64J1d/I=; c=relaxed/relaxed; s=zmail; d=lucianonery.dev; v=1; bh=IAZMNqgtbyZaDNtMenQaV5t3mUUZl0si6X7B8BYUwV0=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.eu with SMTPS id 1798407403087399.13070347762573;
-	Sun, 27 Dec 2026 22:36:43 +0100 (CET)
+DKIM-Signature: a=rsa-sha256; b=iOVCIBugwSof3jjzxVaqhZznYpsf/rw/ukZ+JntwWEKPBsSSwfm3padbBbH7uG+KCamCenTT4Ylg8fzCnt0BoHx8gG8vuobrn1D4tNCQI15mcyd+w+z8O23g598r8fBJnuGSf2+s6QpzFQRrqymmLC32e1/7xkPfmEvtJdWHw98=; c=relaxed/relaxed; s=zmail; d=lucianonery.dev; v=1; bh=eGwmRdGwOKqIwiya4vnmPE79GUavuxMV036mcC5dJfc=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.eu with SMTPS id 1798407401164936.2802793774691;
+	Sun, 27 Dec 2026 22:36:41 +0100 (CET)
 From: Luciano Nery <luciano@lucianonery.dev>
-To: linkinjeon@kernel.org,
-	hyc.lee@gmail.com
-Cc: liubaolin12138@163.com,
-	liubaolin@kylinos.cn,
-	ntfs@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
+To: matttbe@kernel.org,
+	martineau@kernel.org,
+	geliang@kernel.org
+Cc: fw@strlen.de,
+	mptcp@lists.linux.dev,
 	stable@vger.kernel.org
-Subject: [PATCH 1/2] ntfs: do not report the data of compressed files as holes
+Subject: [PATCH mptcp-net] mptcp: diag: fix listeners missing from the dump
 Date: Sun, 27 Dec 2026 21:36:40 +0000
-Message-ID: <20261227213641.1851627-2-luciano@lucianonery.dev>
+Message-ID: <20261227213640.1851610-1-luciano@lucianonery.dev>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261227213641.1851627-1-luciano@lucianonery.dev>
-References: <20261227213641.1851627-1-luciano@lucianonery.dev>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -73,60 +70,64 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-ZohoMailClient: External
 
-lseek() with SEEK_HOLE and SEEK_DATA looks for holes in the runlist. In a
-compressed file, a compression block that got smaller is stored as its
-compressed clusters followed by sparse clusters, and those sparse clusters
-are reported as a hole even though the block is full of data.
+"ss -Ml" does not show all MPTCP listeners when several of them share a
+bucket of the listening hash, for example with SO_REUSEPORT. With N
+listeners on the same address and port:
 
-cp (coreutils 9.0 and later) uses SEEK_DATA to skip holes, so the copy
-silently has zeros in place of the data:
+  opened: 1 2 3 8 16
+  shown:  1 2 2 4 6
 
-  # cp /tmp/m/c /tmp/copy; cmp /tmp/m/c /tmp/copy
-  /tmp/m/c /tmp/copy differ: char 4097, line 1
+mptcp_diag_dump_listeners() stores the position to continue from in
+diag_ctx->l_num and compares it with num, the position of the current
+socket in the bucket. After each socket that was dumped it also sets num
+back to 0, so num is behind the real position and the following sockets
+look as if they had been dumped already.
 
-Treat a compressed file as data up to the end of the file, which lseek()
-allows. This no longer reports the real holes of such a file, but the
-data is always right. Finding the real holes would need a look at the
-first cluster of each compression block, as ntfs3 does.
+Do not reset num. It is set to 0 at the start of each bucket.
 
 The bug was found with the help of an AI coding assistant, which also
 helped write the fix. More exactly, I used an Opus 5.6 orchestrator with
 Mythos 5.2 subagents.
 
-Tested in QEMU on a volume with 4 KiB clusters: the copy of a compressed
-1 MiB file differs from the original without this change, and is
-identical with it. So are the copies of a compressed file with a real hole
-and of one that mixes text and random data.
+To reproduce, as any user and on an unmodified kernel:
 
-Fixes: 9c87959601e8 ("ntfs: update file operations")
+  import socket, subprocess
+  keep = []
+  for i in range(16):
+      s = socket.socket(socket.AF_INET, socket.SOCK_STREAM, 262)
+      s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEPORT, 1)
+      s.bind(('127.0.0.1', 45123)); s.listen(8); keep.append(s)
+  subprocess.run('ss -HMln | grep -c :45123', shell=True)
+
+This prints 6 without this change and 16 with it.
+
+Tested in QEMU: with 16, 100 and 600 listeners the dump shows 6, 14 and 47
+of them without this change, and each of them once with it, also with a
+4096-byte receive buffer. The diag.sh selftest passes with and without this
+change, as it has no test for this case. It needed longer timeouts because
+the emulated machine is slow.
+
+Fixes: 4fa39b701ce9 ("mptcp: listen diag dump support")
 Cc: stable@vger.kernel.org
 Signed-off-by: Luciano Nery <luciano@lucianonery.dev>
 ---
- fs/ntfs/file.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ net/mptcp/mptcp_diag.c | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
-index 0e168ed348be..2b13a00572ea 100644
---- a/fs/ntfs/file.c
-+++ b/fs/ntfs/file.c
-@@ -720,6 +720,17 @@ loff_t ntfs_file_llseek(struct file *file, loff_t offset, int whence)
- 	    (whence == SEEK_HOLE || whence == SEEK_DATA))
- 		return -EOPNOTSUPP;
- 
-+	/*
-+	 * A block that got smaller is stored as its compressed clusters
-+	 * followed by sparse ones, which are not a hole. Only a block that
-+	 * starts with a sparse cluster is a hole, but iomap does not know
-+	 * about blocks. Report the whole file as data.
-+	 */
-+	if (NInoCompressed(NTFS_I(inode)))
-+		return generic_file_llseek_size(file, offset, whence,
-+						inode->i_sb->s_maxbytes,
-+						i_size_read(inode));
-+
- 	switch (whence) {
- 	case SEEK_HOLE:
- 		inode_lock_shared(inode);
+diff --git a/net/mptcp/mptcp_diag.c b/net/mptcp/mptcp_diag.c
+index 62d8f1fa7a40..8382f0c61f80 100644
+--- a/net/mptcp/mptcp_diag.c
++++ b/net/mptcp/mptcp_diag.c
+@@ -131,7 +131,6 @@ static void mptcp_diag_dump_listeners(struct sk_buff *skb, struct netlink_callba
+ 				return;
+ 			}
+ 			diag_ctx->l_num = num + 1;
+-			num = 0;
+ next_listen:
+ 			++num;
+ 		}
+
+base-commit: 19ccdec18fd37b0d8444f1eccf231f2e344450a2
 -- 
 2.47.3
 
