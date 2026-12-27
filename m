@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798411630;
-	b=PXdhQ/4LvVd07+MUOONWDUq4Dx93jaRIytqTZO7DczJc0Ta8CrMrkjMpqta3lbu/45we
-	 XxWZrY0nEd/aT8oWGnTv2UNfpgX8ZfMoX5i2OXozZQbT5Rq1ILnlJKeJnynVlXvkRrzVW
-	 KhIDFxYRbjrumk6oweslsuC1nxGdB6yFSsHqOmO96mK6cjTdnk3gpAewKPt40gLCxTjYL
-	 4r+WXrSoBTof/dgbPG5LmaheV1ERuWC6x7smv1vPCxjR306rq14reRUvRrf96eV0Y6NVN
-	 LLbShrft5xDQ00rI3Qy6pH6OCNVvlXJexbPqkPydtJQ3YUNT3b7/LFeeNJyq16UedXg==
+	t=1798411631;
+	b=DjIt7Gm1YmWI4EsWoKFQDg9+vw49AzAyYZPjtBgnwMbITgViqtmZgle8WbIyVlXFiO9n
+	 zbvPm65zQzJ4C2pnf+o+qnIF9o6fWrRdb+3rtgGz4Y020AUkXJA8kCuI+ZgwfOz6IIyYm
+	 n/EMcPIiLoPqicfVdQDbTzyK9aXA8oNyYzVZLBIQHdH7NybR1COPlUmpIbb+t7q0LpH+R
+	 am1YXgi9pPX9KCtzLZSbLqTQCNo1lxO01WdmRJwM8zVfaCoJ69M6WBjziwpLk6r70SJw6
+	 V5cCSB6R+vUD+mn8FJ/HYiY8eBObgdNV973IaiTjdybcaK2cTRWBUyeLL+IgHcpbsnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798411630;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798411631;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=QukDj56k+plHih5vgdnQY1/Lt8kJl0jCyPZrkKGdy1g=;
-	b=OsLnHUtM6g4bKwjhk8oIIHolbN9aNjqiVTK+uV1jUBj6RtLP9uFDu/+m0+jpn/NtnEWz
-	 pPyQicont/Dq6HF2M5ZLxkeWPM40ittDz8x8fZ/X4m4aMZrwhlDcVPqQIGwkhv/TjAIB3
-	 vjkNBg5Uc2SlYIOI06ruOj6TWyGM98+VTK9NcSYT0Wn7GivC4XK6UrYjsrdNsLDcJfRau
-	 S9hV61ASRjN4ixozbli3Tada+IcovyKDW8kCpEatm64bi2OVOP7jXwyLPceqJyh8F11Kk
-	 nRgHINfQgPvo+QCA1TbM3EgufVMPvVDQPDekConI3Z4Old5iXmIJZbmqezSA4KVKlEw==
+	bh=+bXMnEZYOFTg/1kVKc/F7easBIbufz/vr0l8W5dVDlc=;
+	b=W4+Q1uMTi7yuz+O22XKjR22p92sgNlt5yl9WP+h/UKj3iqjIfF9Xqkj3+9SsADL6WXR/
+	 aSmkFq7+VmPovfBnIl6fOkse5gpaW9gVE98/Mfz9NoxdXJDF3dQ2TAn72r5NFT3BBcknC
+	 t3I1DJbwCDokWngk60tOAz+o5A9gx2dWRbHxaE6rkghWCix5zhSC03CNLOiV9aUJPTBqD
+	 UX1hRS4IrlhdTZJ0jmURVpLtHK1Glumj8rBPR2RbFrnBk4qvvyK3VOr3M2bzcfC/afSYO
+	 LT6UEo29hu/vqAkYJTsEX7J3wbR9BZqY5MdRg/bm4Jbwe0MdWPCETI7qrxyt91jAr/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B6W1QCjA;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mwatwutt;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8DC5606A6AD
-	for <stable@vger.kernel.org>; Sun, 27 Dec 2026 22:47:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8DC5606A6AD
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CF83606A6B7
+	for <stable@vger.kernel.org>; Sun, 27 Dec 2026 22:47:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CF83606A6B7
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B6W1QCjA
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bd882d75dcso40517935e9.0
-        for <stable@vger.kernel.org>; Sun, 27 Dec 2026 14:47:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mwatwutt
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so24884025e9.1
+        for <stable@vger.kernel.org>; Sun, 27 Dec 2026 14:47:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798411628; x=1799016428; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798411629; x=1799016429; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=QukDj56k+plHih5vgdnQY1/Lt8kJl0jCyPZrkKGdy1g=;
-        b=B6W1QCjAMFQcPqhyHgQTngTkq9lWUFIh0KIwBgEL6fC2bkFg9SZtmh9QF93uIK/O2j
-         L0m2E+vS8u37CWi3TFUFYfrq1PB4/xkv2wWhOhCORHdUHs7Ohq/Apk7Sw5+MNElkV0/G
-         z+YDtM1f5GotDYnbUThnUq0s8rgdhix4D9ud/cK36qZ5Y0INrapguaEa1aePzLJb8jbN
-         BqRH+zIb07fNs64gMJIYUP+EhHRXjjDzgDbhNm6yRqyfUXyBaWJ0GfkUwQAh0n5Igzpe
-         rmbgcjeowsSAnf4yo9OxKPLZY1pppqYoLkSK0Fs7/blJ39LEAnGtySvwy/eVZ2oFo1X4
-         udiw==
+        bh=+bXMnEZYOFTg/1kVKc/F7easBIbufz/vr0l8W5dVDlc=;
+        b=mwatwuttWe52sYMvO8k+XfWiSSE65+Nv8QC5YPLvPXHC9OjwY7dFq7Tk4nP4/80Zxy
+         DgPraBWEFgmvuJyP1CI8YYrz5wy7Z+DSem/nHAvx/6rSG8pqWPreu/nRwArnf/oTMhR1
+         Oq+XVw/sGshd8lQ/LIoem0+0erB3sl/PArDDjsOuBzGccgpwdVSdno2iTWsCc9KQPIYv
+         O8kzWO2W/krKrvzb3ItjocrfzjJgM+jgVaNbhiHjRfIJlvvo6n1g8GjOMRjjEdeZyrYX
+         Qu8fIpQ3QQ/6/f/ZAVC1VHxy3GQ6nojvuR5j86hce5Kr2Sir/rQO6pKYyUJU6dCqDWZ6
+         Acrw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798411628; x=1799016428;
+        d=1e100.net; s=20260707; t=1798411629; x=1799016429;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QukDj56k+plHih5vgdnQY1/Lt8kJl0jCyPZrkKGdy1g=;
-        b=tP4mUsmswORsZWtDz5mVvmuLpyi1nQwKt2i3Gp1y2os5T+OAa2VTzSsups8KqGcvKS
-         zSj/vfsinIi3cNd1CQA3VKn3s20R3jnac+ZezVo7m0AFzn15cptv4Hozhn7Ei+RvXSzX
-         X9zPlDMlufo0Oprt4cHDCZBTbfEUoyZWAT6rEIX9iG6AAy9D50jcQ21ISbHbQyRhxHIl
-         xbicDcuHE2eY03nlJNtmOOsjsnYXBCTmG1wA4KcHJ8Sg8LB5nYGahNOU4vdJqv5DGvAC
-         5IRWMXX034ym5WmoWzJFmRC1Fw7o8f8YHg8xDUwdybHdVrsUlEbD/KQgD03FF8Iaje96
-         ODzw==
-X-Forwarded-Encrypted: i=1; AL+hErGAf/nFySGvcLpfSl9UB2mEkwKtCp8hFaYG+yNNZiYwKJ8i+YHLIW5HFVE0FWWxweAExD/n/tI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFWiwxq5WOxSgZlwXfyeWAAccrXn86JEnrYFw2vANMJ2YeSNGBS
-	fVWx/hp0rqY9TZv1UrGABONraBEGaUbN9XSDuaY0AaaiHyN6wGuPefbc
-X-Gm-Gg: AZFdTZch3SMfKM9Z7FvkA1LM2ySwzk6G5QmiFZPhkq2VDA15Oq13uJRvSTUccAVyDVD
-	VUrb55ISz108EAVXjF7fhQgJjt5Kk/zQCorFG9ItqggqRZxl0bsMJsvxew2QT5a/TZqTrqfHp84
-	n3Zi0T+1dxKsuHO7ayhxwaAuY33hjzqigXobnnnMGRVmhN/w+YOuMeaupu+XdJGBDDcBUmOuTif
-	fkRG5cJujP98OEJ6yprfyPYeP/glPb0SLpgUExLuDBZxUyQh7is+uyuf95+sGA8CAwP6fQ8gfo3
-	bHzJszwUceOQ1MGVVfKu977Tweyu3SCJxc7RubHwT1DqO3+DNjB5InH/pB5y8jtknmLuaWTBFkv
-	sfnMQxhFD4qXxWjzv/k9rWRjM7EYDIs1BQs7N74g3eDbuqiMgnZROFdqVm/GNQUAtovAMCbYjwq
-	nnN4Oj6WJmf2Rf0jMfAqPEwKuxak+wHC0tPMH283OUlY80IiCBxjLtBePx0Mahn5CJxw2E9cBBE
-	+AQg1/JRd6y2gdwIvZF7+7DuP9cbujJ1KOfnmYjtcqH2sk9V0zwtfHc5zfz8stQ5qGpJAi6fWtD
-	LWJ+ssSVw/6Pw6w/Eeiowr9XoXTC66RJEtdz1yZibRqqbIOcgTtmb6fvFoHFlB45SPDfYgECnNr
-	aEXSzr1+pTAOGC449n6AKDlbBhuIbQuPwFui5Oif4FBAtKgZqAFtcBU05MAvjl+D9Qs+psQ++5a
-	c/O8rN/UYTJG7oVX/ysyWpXLSGl5YVjw==
-X-Received: by 2002:a05:600d:8492:b0:4bd:8348:62c1 with SMTP id 5b1f17b1804b1-4bdcf8b5ac0mr206450975e9.15.1798411628218;
+        bh=+bXMnEZYOFTg/1kVKc/F7easBIbufz/vr0l8W5dVDlc=;
+        b=Sr/w9XSlZqId8pk4rY438dUTXapzYMVKL4JQnPhenDuDf55Lun7zpamiGoRsEvHWnR
+         oRPLPKbcCIfZoG+C0W9gxSd9YL3f9UlumXumHoZptyu2EA6nxUJsm0stpvgI0aTkXmBf
+         bBoSb5Mf5lL5ybz3v3+A7b7NPcCpskxmocoV9xQhAXaCpTiuhB9HlN/0nwF/b12Bc5fa
+         +Gz8WyN5oZI1h8vRQPZ0QJS4auZrgOhlSZYQAj53z4u/YgHL6XLfh4LlJc55UunCh1TM
+         EkM4XujZ7K+4KXnc4v/pmqYhJtpQ15KNBmy5PNEb5IqGKtSeVMiLrZV/ud8S2WxE58TB
+         QH8Q==
+X-Forwarded-Encrypted: i=1; AL+hErHRlTi9e1Au56MH2tIYLUXvh5F2vEvKpZFy6Fcq7Kuk4f9bXP7zp03NKbeKbPuO9eud9baybQY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFK3j4QsHtvzkh4gCtsez4x9Mj/GhU4ofY6j42gOqVi7sDCFbVj
+	V399wQA9kPsAi2cXCwl37jIzcDQX1OhmhOOeVwPOE7rzKw5i4dwm/p+8
+X-Gm-Gg: AZFdTZcAWpRJOWJ4M6zjvidUTflZDW2EI2SVHd3XBUDGCO49ghOiKIRczNQDWMvC/UX
+	/bPlukchO+VJU/gbBluu35pHBVNB5faVHLvwgz+PfXEdQCvH5BcgdcJYPHpd+jCqPmeTyR26i52
+	BT92+xVRUkqVkNxzwe+UYZIRSVdi/Mk3otZx4BnwBW7gOdMvs8A1lPgm45OajuncASLNjaw59kp
+	O1Yt2VimPj/FmnISa+2DucsjqI0NSkInPr54EcfLTfv2EZdghJV38W0X1pZ8R1aRAtK2eTjr6vY
+	3Pbxfjuo/M7QzBrEVIcCxCgS1cUzz0OzCPrawkzu7ieh8JIQk5RIhW8mCBWvsNN5K7mJSiCT7S2
+	c4sUFQTlBbbC+xYwJiA13lkKLBVuLIN2mIaR4x9iYhoRkEGDAVzmyvYZ1fLuElRFhqABL4Vu1QP
+	3Ldl8qtdWuXumPh0W+9tAvsTb6vSshu331tmONc2VLVfaTfedIhymjZYb7alPxqVDCrKhD5ZmcY
+	P5KcyB4l3pH0w9IbjniuI7dsUb6AADhM7UmuolEDiuJ8V5T+cAUTNI6m8zpt/y1bkeafeyRkopI
+	2KdbtldxUk710Clctg5jbt72m/CGYZYQc54WlbyyfLLLxaxUU9JMCmV5W5PufhMWXlAJwQ5o2ym
+	9SQcm131PtK1pBwJw0qD85DvIqWVxhYUrY0swnC670ws6YUNLgPCZa2M19F6wXzQd5oA0625Wjh
+	rHtffERnF6PJ9RUM42eynaO6m6+V2olQ==
+X-Received: by 2002:a05:600c:64c8:b0:4bc:32b9:c413 with SMTP id 5b1f17b1804b1-4bdcf85bf2amr267554845e9.1.1798411628982;
         Sun, 27 Dec 2026 14:47:08 -0800 (PST)
 Received: from iku.example.org ([2a00:23c8:254f:fd01:ed2f:af9e:d82c:597d])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdccbcc642sm384515835e9.0.2026.12.27.14.47.07
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdccbcc642sm384515835e9.0.2026.12.27.14.47.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 14:47:07 -0800 (PST)
+        Sun, 27 Dec 2026 14:47:08 -0800 (PST)
 From: Prabhakar <prabhakar.csengg@gmail.com>
 X-Google-Original-From: Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
 To: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>,
@@ -96,9 +96,9 @@ Cc: linux-renesas-soc@vger.kernel.org,
 	Fabrizio Castro <fabrizio.castro.jz@renesas.com>,
 	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>,
 	stable@vger.kernel.org
-Subject: [PATCH 4/7] PCI: rzg3s-host: Configure RZ/G3E XCFGD10 register
-Date: Sun, 27 Dec 2026 22:46:55 +0000
-Message-ID: <20261227224658.152862-5-prabhakar.mahadev-lad.rj@bp.renesas.com>
+Subject: [PATCH 5/7] PCI: rzg3s-host: Wait for VC0 flow control initialization at link up
+Date: Sun, 27 Dec 2026 22:46:56 +0000
+Message-ID: <20261227224658.152862-6-prabhakar.mahadev-lad.rj@bp.renesas.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261227224658.152862-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
 References: <20261227224658.152862-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
@@ -115,56 +115,53 @@ Content-Transfer-Encoding: 8bit
 
 From: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
 
-Program the RZ/G3E specific XCFGD10 PHY register during PHY initialization
-to apply the required configuration values.
+The HW manual states that no transaction may be initiated from the AXI
+side while PCI_RC_PCSTAT1.STATE_VC0_NEGOTIATION_PENDING is set, and that
+software has to check that both this bit and DL_Down Status are 0 before
+using the link.
 
-Fixes: 8197ec49a206 ("PCI: rzg3s-host: Add support for RZ/G3E PCIe controller")
+The driver only waits for DL_Down Status to clear before it starts
+issuing config requests. Wait for VC0 flow control initialization to
+complete as well.
+
+Fixes: 7ef502fb35b2 ("PCI: Add Renesas RZ/G3S host controller driver")
 Cc: stable@vger.kernel.org
 Signed-off-by: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
 Reviewed-by: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
 ---
- drivers/pci/controller/pcie-rzg3s-host.c | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
+ drivers/pci/controller/pcie-rzg3s-host.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/pci/controller/pcie-rzg3s-host.c b/drivers/pci/controller/pcie-rzg3s-host.c
-index 1edffe0b90fd..551206bbb153 100644
+index 551206bbb153..0a2aa710fdb1 100644
 --- a/drivers/pci/controller/pcie-rzg3s-host.c
 +++ b/drivers/pci/controller/pcie-rzg3s-host.c
-@@ -1392,6 +1392,26 @@ static int rzg3s_pcie_resets_prepare_and_get(struct rzg3s_pcie_host *host)
- 							      host->cfg_resets);
- }
+@@ -103,6 +103,7 @@
  
-+static int rzg3e_soc_pcie_init_phy(struct rzg3s_pcie_host *host)
-+{
-+	/*
-+	 * Enable access permission for physical layer control and status
-+	 * registers.
-+	 */
-+	writel_relaxed(RZG3S_PCI_PERM_PIPE_PHY_REG_EN, host->axi + RZG3S_PCI_PERM);
-+
-+	/* Apply XCFGD10 configuration */
-+	writel_relaxed(0x05dbb800, host->axi + RZG3S_PCI_PHY_XCFGD(10));
-+
-+	/*
-+	 * Disable access permission for physical layer control and status
-+	 * registers.
-+	 */
-+	writel_relaxed(0, host->axi + RZG3S_PCI_PERM);
-+
-+	return 0;
-+}
-+
- static int rzg3s_pcie_host_parse_port(struct rzg3s_pcie_host *host)
- {
- 	struct device_node *of_port __free(device_node) =
-@@ -2123,6 +2143,7 @@ static const struct rzg3s_pcie_leqctl rzg3e_leqctl_config[] = {
- };
+ #define RZG3S_PCI_PCSTAT1			0x408
+ #define RZG3S_PCI_PCSTAT1_LTSSM_STATE		GENMASK(14, 10)
++#define RZG3S_PCI_PCSTAT1_VC0_NEG_PENDING	BIT(1)
+ #define RZG3S_PCI_PCSTAT1_DL_DOWN_STS		BIT(0)
  
- static const struct rzg3s_pcie_soc_data rzg3e_soc_data = {
-+	.init_phy = rzg3e_soc_pcie_init_phy,
- 	.power_resets = rzg3e_soc_power_resets,
- 	.num_power_resets = ARRAY_SIZE(rzg3e_soc_power_resets),
- 	.num_pcie_controllers = 1,
+ #define RZG3S_PCI_PCCTRL2			0x410
+@@ -1517,9 +1518,15 @@ rzg3s_pcie_host_init(struct rzg3s_pcie_host *host,
+ 	if (ret)
+ 		goto teardown_irqdomain;
+ 
+-	/* Wait for link up */
++	/*
++	 * According to the RZ/G3S HW manual (Rev.1.10, section 34.3.1.35 PCIe
++	 * Core Status 1 Registers) no transaction must be initiated from the
++	 * AXI side until the RZG3S_PCI_PCSTAT1_VC0_NEG_PENDING and
++	 * RZG3S_PCI_PCSTAT1_DL_DOWN_STS bits are cleared.
++	 */
+ 	ret = readl_poll_timeout(host->axi + RZG3S_PCI_PCSTAT1, val,
+-				 !(val & RZG3S_PCI_PCSTAT1_DL_DOWN_STS),
++				 !(val & (RZG3S_PCI_PCSTAT1_DL_DOWN_STS |
++					  RZG3S_PCI_PCSTAT1_VC0_NEG_PENDING)),
+ 				 PCIE_LINK_WAIT_SLEEP_MS * MILLI,
+ 				 PCIE_LINK_WAIT_SLEEP_MS * MILLI *
+ 				 PCIE_LINK_WAIT_MAX_RETRIES);
 -- 
 2.56.1
 
