@@ -1,64 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798365247;
-	b=ljeas4gcAZ9405xPvp/3fXqdcFQLDt8qq/RQvfL0EkyfEMnVZRiUZ0lit1EBGyAOmYVm
-	 uW/ua4gP+n+BfGnia3BeBeyFz0/13S3gqWIpBzrQ/FGR48LndWFhR0aGiqnnTMdhkzijH
-	 V77hOu/oK+OV4Rs64dM/3li1u+2lhoesHgA9Q8Q46ZhIi/sObzc6acd2hBpKBId839TYN
-	 kLd7fJYSO9zeL85kU2H6dtrIBFY+PtK2ay9JznOWxLO7bOz13xYoX2nDrQOTaVrLpVnHK
-	 i0kaetL+wndF7VAiA60wTrGCYRSWTsCradBNESPxY0jEiIWRgVhE+LNRMIum67CehGw==
+	t=1798365263;
+	b=dpiwxYH0GzArQSqdh8z1L5Vy7BDHjrdzN3/WrIpU4SxojG8pXnCbHQbfZrcAYEOcTllZ
+	 NJMeCsi0DkUZOV/nRrixQULYqnGk7Y3gZ12sHWzPxGE89Tr04dsePofuup23136paznZS
+	 c1I8TjhzSEs94v+S6sVH1TGTShfrSMbXzwG9+0OcmfJ+KjbHubCZ6XcOHsDb0R3juunaK
+	 pm7EzVKpYI1vxGeTCMfYsA/4pAB18SCic9D74bliUgi0w2VVTtMbvcux5kl4brpnSqZyU
+	 2ujxfPFUPgWxT8VLu3kE5eTRMzgJsZxaUbRNUTv8AOKOachvmf0/Y0+snOYMYWV4QRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798365247;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798365263;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=4zNXxeFaGt+T2Dw7wpQG1SG7nRqqDTyF9hfThPoR+x0=;
-	b=oqbsxYCx54YV+6iiyJs7f/uoufSmNbzlPSVWDfS5IU1HQgWvIJ4Zz+maQNHJykDPQTWr
-	 lKTL2TsRYvMccSZP8H9rr7aObxx3GLrk1D0NJ8PiLh+60AwlMGHhp4HvzraMzXJekKEBL
-	 d2E6WeUK9kJSsN1jqNVn+HL6NfOWBHOWrtdLGTDyt7lVwWfopPbLNceOVjm+71rzqgeE9
-	 F5pzwIUSrTcry1aVnB1De0+/SGjMWxfnL9wzxx1e/C2mjZk4GYyGVVhcHvOnln/CdIKHj
-	 +gvOPUyhmqrLXgMF5SQsVOFi7p/yRRsZyzH/MszmZF67W6OAU45RFERc6/Kwlhn/TZQ==
+	bh=C/KaRsg97CK5H/VIiWSDaaomrQRFcVLZzu2AY5rna3k=;
+	b=fjB8vpRvmKgE/Fl95Ac1apa3Jp4p9oqNiUX4/X3qMZmrorwtGV923YtuoeNeFRN/p7YU
+	 9ASy+e/wa06U6NdMi5SbZTQUDdcRV7ocdu5tLE97tkXnu+FHYAuhh0xw3xNRXBhA8iE59
+	 yqMr/2K2SscLnabWvltj4uzAmkFwAy5iwn9Op/iZE8Fj98kpX+xXL1aJ3KHfH9tHETYtm
+	 KurfouBSfvxwC25Q97aaqeiaNXoO7dK20mI06hXXt7HHSevTweowCKKdDDIxoIlMw7qJc
+	 qspWMxpEfyhZiIdxI63RnHIBX9euY1BEPCqN7M7Zu4s0TWTRi6R4Gff0e/7FrkDpkVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="nd6/S7SA";
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Quju5JN3;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97E57606A31A;
-	Sun, 27 Dec 2026 09:54:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97E57606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE667606A31F;
+	Sun, 27 Dec 2026 09:54:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE667606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=nd6/S7SA
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Quju5JN3
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=4z
-	NXxeFaGt+T2Dw7wpQG1SG7nRqqDTyF9hfThPoR+x0=; b=nd6/S7SAaUIIJWAo6s
-	btU7nnCTyOA05XCi15/JT4u+Csht9AaBsywskUpJbdGwCWG4yl1od0wWyhIqm9t6
-	tAwiojRTP+F9xUIyGqh7QN9n/UZLVGMdg3IOjY4QyYzDwr7f4VQ06xGEeMiZbxtS
-	J4WuLOAHOeEKi6s1CmwFV0VJQ=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=C/
+	KaRsg97CK5H/VIiWSDaaomrQRFcVLZzu2AY5rna3k=; b=Quju5JN3DWFLNIB8uq
+	oAtqSdB7N9iDUddqlM7/M2PNqGbqXoBZ9ud1R91gnu6jqtrUtAKSVAokupBkUO3z
+	BM0wDFCwuwvqOca/O6Ug1ep/3Nk0pn6wH4qDkzYlaYIdo43b8ITC1UW4DJev0sCT
+	rpK/Qcb+DKpZkzZBN7XGj9yaQ=
 Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wAH5A8R4DBrDNKXRg--.46567S2;
-	Sun, 27 Dec 2026 17:53:21 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Saeed Mahameed <saeedm@nvidia.com>,
-	Leon Romanovsky <leon@kernel.org>,
-	Tariq Toukan <tariqt@nvidia.com>,
-	Mark Bloch <mbloch@nvidia.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org,
-	linux-rdma@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
+	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wD3t3814DBrTsMeSA--.32750S2;
+	Sun, 27 Dec 2026 17:53:57 +0800 (CST)
+From: Junlin Li <junlin_0118@163.com>
+To: Alexander Usyskin <alexander.usyskin@intel.com>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH net] net/mlx5e: Bound GENEVE TLV option length to stack buffer size
-Date: Sun, 27 Dec 2026 17:53:20 +0800
-Message-ID: <20261227095320.1925769-1-zihengw03@163.com>
+Subject: [PATCH] mei: gsc: call mei_register() before IRQ and polling setup
+Date: Sun, 27 Dec 2026 17:53:57 +0800
+Message-ID: <20261227095357.1925869-1-junlin_0118@163.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -70,57 +62,88 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wAH5A8R4DBrDNKXRg--.46567S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Ar4DuF47XFy8JFyxCFWkCrg_yoW8uw1Dpa
-	4UAa4a9rWvyr1Iqw4DAa1xX34fAw4kGFWUKFyrKaySqr1DXayjg34Fgr4aga42krs5Xr1a
-	v3sFvFy7XrZ8A3JanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j8Ef5UUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7hEjc2sw4BHD6gAA3s
+X-CM-TRANSID:_____wD3t3814DBrTsMeSA--.32750S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxGw4fKw47GFyUtw17WFykKrg_yoW5XrW5pF
+	Z3Wa45trW2vw45uFW3ZF1DJa4UK3y8Ga1ruFyxGw10kFn0ka4ftFWj9a4Ut3W5AFW8XF1U
+	X3W5tw18u39xtrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jytCwUUUUU=
+X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC+BYsv2sw4Da1jQAA3I
 
-In mlx5e_tc_tun_parse_geneve_options(), opt_data_key and opt_data_mask
-are 4-byte __be32 stack variables. The function only checks
-option_key->length against max_tlv_option_data_len (a 5-bit firmware
-capability allowing up to 31 dwords, or 124 bytes) and does not check
-option_mask->length at all.
+mei_gsc_probe() starts the polling kthread or calls
+devm_request_threaded_irq() before calling mei_register(). Once
+device_initialize() runs inside mei_register(), any later failure
+calls put_device(), which frees dev (and the embedded hw structure)
+via mei_device_release(). On return, the deinterrupt error path
+dereferences the freed hw and dev in mei_me_hw_use_polling(hw) and
+devm_free_irq(), while an active IRQ handler or polling kthread can
+also continue accessing freed dev.
 
-When firmware advertises max_geneve_tlv_option_data_len > 1, a tc
-flower offload rule with a multi-dword GENEVE option key or mask
-causes the memcpy() calls into opt_data_key and opt_data_mask to
-overflow those 4-byte stack buffers, corrupting the kernel stack.
-
-Reject options whose key or mask data length exceeds
-sizeof(opt_data_key) or sizeof(opt_data_mask) before creating the TLV
-option object.
+Move mei_register() before polling thread creation and IRQ
+registration, matching mei_csc_probe(), mei_me_probe(), and
+mei_txe_probe(), and call mei_deregister() if thread or IRQ setup
+fails. Userspace opens are rejected until mei_start() sets
+MEI_DEV_ENABLED.
 
 Found by LLM-assisted static analysis.
-Tested in QEMU with KASAN by invoking
-mlx5e_tc_tun_parse_geneve_options() directly; not tested on real
-hardware.
+Compile-tested only on x86_64; not tested on real hardware.
 
-Fixes: 9272e3df3023 ("net/mlx5e: Geneve, Add support for encap/decap flows offload")
+Fixes: 7704e6be4ed2 ("mei: hook mei_device on class device")
 Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
+Signed-off-by: Junlin Li <junlin_0118@163.com>
 ---
- drivers/net/ethernet/mellanox/mlx5/core/en/tc_tun_geneve.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/misc/mei/gsc-me.c | 17 ++++++++---------
+ 1 file changed, 8 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/tc_tun_geneve.c b/drivers/net/ethernet/mellanox/mlx5/core/en/tc_tun_geneve.c
-index 102403ba87c0..e798b478ba8b 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en/tc_tun_geneve.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en/tc_tun_geneve.c
-@@ -241,7 +241,9 @@ static int mlx5e_tc_tun_parse_geneve_options(struct mlx5e_priv *priv,
- 	    !memchr_inv(option_mask->opt_data, 0, option_mask->length * 4))
- 		return 0;
+diff --git a/drivers/misc/mei/gsc-me.c b/drivers/misc/mei/gsc-me.c
+index b38ddb0..1ecda25 100644
+--- a/drivers/misc/mei/gsc-me.c
++++ b/drivers/misc/mei/gsc-me.c
+@@ -83,6 +83,10 @@ static int mei_gsc_probe(struct auxiliary_device *aux_dev,
+ 		dev->pxp_mode = MEI_DEV_PXP_INIT;
+ 	}
  
--	if (option_key->length > max_tlv_option_data_len) {
-+	if (option_key->length > max_tlv_option_data_len ||
-+	    option_key->length * 4 > sizeof(opt_data_key) ||
-+	    option_mask->length * 4 > sizeof(opt_data_mask)) {
- 		NL_SET_ERR_MSG_MOD(extack,
- 				   "Matching on GENEVE options: unsupported option len");
- 		netdev_warn(priv->netdev,
--- 
-2.54.0 (Apple Git-157)
-
-base-commit: 9a886f7feb76a9986d901f5f6d90293bf8ff7de3
++	ret = mei_register(dev, device);
++	if (ret)
++		goto err;
++
+ 	/* use polling */
+ 	if (mei_me_hw_use_polling(hw)) {
+ 		mei_disable_interrupts(dev);
+@@ -94,7 +98,7 @@ static int mei_gsc_probe(struct auxiliary_device *aux_dev,
+ 		if (IS_ERR(hw->polling_thread)) {
+ 			ret = PTR_ERR(hw->polling_thread);
+ 			dev_err(device, "unable to create kernel thread: %d\n", ret);
+-			goto err;
++			goto deregister;
+ 		}
+ 	} else {
+ 		ret = devm_request_threaded_irq(device, hw->irq,
+@@ -102,13 +106,9 @@ static int mei_gsc_probe(struct auxiliary_device *aux_dev,
+ 						mei_me_irq_thread_handler,
+ 						IRQF_ONESHOT, KBUILD_MODNAME, dev);
+ 		if (ret)
+-			goto err;
++			goto deregister;
+ 	}
+ 
+-	ret = mei_register(dev, device);
+-	if (ret)
+-		goto deinterrupt;
+-
+ 	pm_runtime_get_noresume(device);
+ 	pm_runtime_set_active(device);
+ 	pm_runtime_enable(device);
+@@ -126,9 +126,8 @@ static int mei_gsc_probe(struct auxiliary_device *aux_dev,
+ 	pm_runtime_put_noidle(device);
+ 	return 0;
+ 
+-deinterrupt:
+-	if (!mei_me_hw_use_polling(hw))
+-		devm_free_irq(device, hw->irq, dev);
++deregister:
++	mei_deregister(dev);
+ err:
+ 	dev_err(device, "probe failed: %d\n", ret);
+ 	dev_set_drvdata(device, NULL);
+base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
 
