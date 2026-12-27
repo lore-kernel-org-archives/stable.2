@@ -1,79 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798408775;
-	b=OZdjIIid+/zILNgqOogLbOB2fH21lMsZgGy1N/B/ljblQJa2JosW/4G2qQu42vJmpeZm
-	 XAaCG4U7kJyu6GZ5sj0ra/LClewUobGFPEtWuSXmZBzHR+MqlD82Q9X6aVKM1n79cNlQ6
-	 aVbY3hj1Jk0myppT0d5tf1UfWvabAqkehvDQpNPoceSABFCTuHWQrtwXWVApJ5bgn+L0Z
-	 jeYF4W5NKPfRSPITap+lYcTxUvzdXxykizxn0hjSF0pn0/bNKnQwki8MCAj94YW/HBFd4
-	 Htf3QQrpYlBeIpl3jz6gMGLJpJuEQaNKqS+rg8tmKO7GCh6p9c151UcSvL1eHkqSVeg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798408775;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=l6s7gDN30iTLEqYRq9BfiggxgHuEczYS31rwcRH8lzg=;
-	b=ZPpEPSC/FYdwLEAXl879R0K3jA5/kuslOXY1nGt6bPgFVr4PwtqAKme9gjUNIL4DrrAa
-	 icM6+fyfwA8VBh74l3/G3p1z/9YAJNKkn9O0I9YpopfN027XqQo/SrCkoFJexs2oY8P1p
-	 wmrmT15Vqhy8YIXUTj4o3BfmzmsiyvszZzCeNgTxxkL9P8zpREIAweOJ7dW6c5dsQb4Wc
-	 Km5RZdFbFbokwkHNm6XoKWWVS3I1k2/DGzNfJlk7X/Gg4a+tIu0wEsl/KJjGgFrNxOVUr
-	 Vtg60ytz4adcLnScdsFd0NYKTVlhz0TnyG0noojEZmlPMmetkKPKs3v9lNkIDnJtp4g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="EBOG5FS/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798408970;
+	b=b7KJYVOFJ00rXA+Nw8x7nlVPGvFjmWvj3fCruCzaUXjquaNX2+T/DjkoAipRvT8Vi1hj
+	 7QzYnegLoxmK6wik5FJV3Ewrvxu1sZIrwIn+g7TYR4cVlG1LITmBLmElo/7lSH3gvVP7s
+	 JucBFGpsnZ2mbB6VWTZ2Nfb3VrIKGZxe/NKguKh+ClplC3MsYFZW+AmaLvYp4VidXNJHV
+	 sqBcSPOqo71iMtXr9fmgBXhJoShCaw6dNKHI5de1KzXCBz6ITFRzsO71PijvUSvAJD52m
+	 8uGAaelEp+wWCrk1idYma37uXBQ8EGqoybO25B3neiTA+HrYSOAR9W/V14kJ5Mv9RJg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798408970;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=0BFPXjQQk8E4les1G4+mrG+e2Ab+dWnOwVvHXv1K5gQ=;
+	b=jRpGCPSx6sC1mz204U6UV9mlT6qLTzAvdu3lJKp6WT22v9fjQ2P8aSZLdcqWMDMysUUg
+	 Nc/Eh9twkJxgZKEzk9XI6cXygJ8etD7SXUPIFlwXDrvZfBXDurMXC672HV2IamVPAmbcA
+	 I5onhLdvV8d6JWCob5SPGPtuf6YQkgT2rno/2Shjyu03pX1E1Bk/1oscS6Go7yCTK8P7Z
+	 TqyrfsrXZslk5kD6jHlNG0WYgCZPgkIQsao47ao4BT+0K43hnKGE56/2a93FeQXwpb0G4
+	 p5PKRSRj4XUofTNdas6cJVqKs5YEqoNRwBOm4TnuVyG1otliKYPa17xT0ICw984aOEg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UqpWdNJM;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24A4C606A331;
-	Sun, 27 Dec 2026 21:59:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18F01606A31F;
+	Sun, 27 Dec 2026 22:02:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EBOG5FS/
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798408774;
-	b=oc+OaMrXDIy4NGRAOYJscAzdWif6pn6fqSUTFY3RtyvkcPkOo9osamQ/+H0icXC/6T4Z
-	 HSITjpvuFb2MNEcMVnHjpM4O0Vw5w8X/yQukWIVpbJ7idcULfMalITajTBJXgl8yKuQz2
-	 JZlU59zd2Rf0ZqeyhgZC9FOiaAnE6dxFry8wXuCsY3byryF+yzwqlQY3xRq0Nvea5sTgz
-	 m2oJJwiaIWdTVtEtt2UTzP2UIsPnegkIMOrVWKXuoJLrwOHb9QU69myuUwKuJMTG8EdHb
-	 xlBFRF4Yf5V9+1yGpfsvYjINCzDTdjnAZDibyumcR6UCXpKLEtpUWzDx4FSE4Y1b6gQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798408774;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=l6s7gDN30iTLEqYRq9BfiggxgHuEczYS31rwcRH8lzg=;
-	b=Qt87SmYr3gxLaUB+g9yfXlUwJnxvd2De/q126Spv6zhn1vSNyKuKJen6nFvV+mE6Nc0Z
-	 1R5djI24e3EJWgawxqKbwf/Xf9Kind9VEcBt2FAloY/GkFL6XfCCas59D2TbB37RGbxeO
-	 eguMWkjDmT9jG9HfSwm8QNE0Z41JJLnzHTLiGRbbHP3d2xvfjzW5HNV+SKxrmNLpMngCa
-	 rWxh2Qm6iHdOPILQGAIMGLpKBKZokHBLbeuA7iyOp9qYO0FqO/ng2AUd6cOfJw7N8c/sG
-	 frM3ixBRVgRRupmfokv3ahFrKf+j7InUOP2tZXY78IVWLT278m2xwXJEG/YlPFhQ4+A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 505F11F000DB;
-	Sun, 27 Dec 2026 21:59:34 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UqpWdNJM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 424761F000D9;
+	Sun, 27 Dec 2026 22:02:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798408774;
-	bh=l6s7gDN30iTLEqYRq9BfiggxgHuEczYS31rwcRH8lzg=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=EBOG5FS/9N+htBZ8ECotqgIu3caLkJpOy6TniROMUT0UHJRoH/a3TwwcU/IVv+NpZ
-	 t5bqtTlqNBWjflTDpp+gMkJqm0ReLbLsouaOikxt5KglZp172u++51yfc65YyxQTbt
-	 jp+ZLGshjp7DcpyF15ekve/Ou6elQvHtt6zSwDZ+ql+Iqod5vkUFuoTqaT4hgMaRwO
-	 jUgom2fThtOEmoAc7J1Nz494ksauYZVsit2hApmHsMYLHrK6bhC5E+Vvw2/g0GSrfO
-	 1Xn+w8ETxXbM1jgrkhLnebLEmiNT9d4CtXpMP9hFRaRvaCzrRm27NuJybN9UqfRu4R
-	 mTpVldX49oDLw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D42E5581E4;
-	Sun, 27 Dec 2026 21:59:33 +0000 (UTC)
-From: Alex Ainscow via B4 Relay <devnull+aainscow.uk.ibm.com@kernel.org>
-Date: Sun, 27 Dec 2026 21:59:21 +0000
-Subject: [PATCH v2 2/2] libceph: don't send a paused request when a backoff
- is lifted
+	s=k20260515; t=1798408970;
+	bh=0BFPXjQQk8E4les1G4+mrG+e2Ab+dWnOwVvHXv1K5gQ=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=UqpWdNJMaVmzpxWLp9OwaA4FK3MXVy5v8MKzTBKKVmEqi6ne7i9dZH4f1/D2VqKu6
+	 ETFAlawKEvrQaxFOWhQVcZ6xIZslgJz7rko6wSNT/dspHaNioYPo5yFz0/k4xAqdpM
+	 CDRQoxyzCUZ+y/HmFQOBt6V5LNv5464pGfTQBpm8PwVKfJ2E5/oXOFWhuNIFVycSac
+	 5KkakTKFXRBS0iGtql7uUDqqdH0J/71bz3My025YNtQyxmUiF/i+ut58AlUDCtulCd
+	 jh3ScY6fAXBvRg/ZovMhao7BADL0+YpORvK+j89c6tly9cJ37Po0TJdB4tGvgv62wb
+	 iDqFRDM5UQ8Ng==
+Subject: Re: [PATCH net] net: lwtunnel: bound the headroom on input
+From: netdev-bot+sashiko@kernel.org
+To: eritque-arcus@ikuyo.dev
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, dsahern@kernel.org, idosch@nvidia.com,
+ andrea.mayer@uniroma2.it, willemb@google.com, horms@kernel.org,
+ david.lebrun@uclouvain.be, carges@cloudflare.com, netdev@vger.kernel.org,
+ stable@vger.kernel.org
+Date: Sun, 27 Dec 2026 22:02:48 +0000
+Message-ID: <179840896882.179043.6476881880377811301@kernel.org>
+In-Reply-To: <20261223225613.1998114-1-eritque-arcus@ikuyo.dev>
+References: <20261223225613.1998114-1-eritque-arcus@ikuyo.dev>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,82 +64,110 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261227-libceph-backoff-unblock-pause-v2-2-a05e326b8ab5@uk.ibm.com>
-References: <20261227-libceph-backoff-unblock-pause-v2-0-a05e326b8ab5@uk.ibm.com>
-In-Reply-To: <20261227-libceph-backoff-unblock-pause-v2-0-a05e326b8ab5@uk.ibm.com>
-To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
- Xiubo Li <xiubo.li@clyso.com>, Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Alex Ainscow <aainscow@uk.ibm.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798408772; l=2308;
- i=aainscow@uk.ibm.com; s=20261119; h=from:subject:message-id;
- bh=9zSZde9LJwM1X2ZA1Yv8N8iPxaKIQeFNpycwkwI67lE=;
- b=uak5vKH+4qHDsOKuwD9a8Vx8qCvmIWmu4VLlQM47H+6eY0Xa23TOl6jX08uA5k7BNoZ2QCF6M
- oB1bwEsRGCLDjmrVX5hAWMpH/lcTc/zN8KWZdBz1kY2Aiynv//03n8Z
-X-Developer-Key: i=aainscow@uk.ibm.com; a=ed25519;
- pk=VlrkYHn/ahAgYEx7wjI3JQeBO/6/uCw4k8oYcEnn6dE=
-X-Endpoint-Received: by B4 Relay for aainscow@uk.ibm.com/20261119 with
- auth_id=1568
-X-Original-From: Alex Ainscow <aainscow@uk.ibm.com>
-Reply-To: aainscow@uk.ibm.com
-Content-Transfer-Encoding: 7bit
 
-From: Alex Ainscow <aainscow@uk.ibm.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-handle_backoff_unblock() sends every request in the range of the
-backoff that was lifted, including paused ones: requests held because
-the osdmap has PAUSEWR or PAUSERD, because the cluster or their pool is
-full, or because the client's osdmap is older than the epoch barrier.
-send_request() then clears the pause and the request goes out.  OSDs
-don't check the pause flags, so a write held by "ceph osd set pause" is
-applied while the pause is still on, as soon as an OSD lifts a backoff
-on its PG (for example when an OSD comes back to a PG that was below
-min_size).
+Critical: 0 · High: 1 · Medium: 0 · Low: 0
 
-Skip paused requests there, as kick_requests() and kick_osd_requests()
-already do: they are sent when the osdmap that unpauses them arrives.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-A paused RECONNECT of a watch is skipped as well.  On a full pool this
-would lose the watch, because the pings still go out, but since the
-previous patch a full pool no longer pauses a RECONNECT.  "ceph osd set
-pause" does pause it, but also stops the pings.  The epoch barrier only
-holds requests of CephFS, which has no watches.
+- [High] The new headroom check in lwtunnel_input()
+  (net/core/lwtunnel.c:448) runs once, before ops->input().
 
-Written with the help of Claude Code, an AI coding assistant.
+--
 
-Reported-by: Alex Markuze <amarkuze@redhat.com>
-Link: https://lore.kernel.org/r/20261218161255.4032691-1-amarkuze@redhat.com
-Fixes: a02a946dfe96 ("libceph: respect RADOS_BACKOFF backoffs")
-Cc: stable@vger.kernel.org # c0fe2994f9a9: libceph: make calc_target() set t->paused, not just clear it
-Cc: stable@vger.kernel.org
-Signed-off-by: Alex Ainscow <aainscow@uk.ibm.com>
----
- net/ceph/osd_client.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+net: lwtunnel: bound the headroom on input
 
-diff --git a/net/ceph/osd_client.c b/net/ceph/osd_client.c
-index 8ef462b7051f..5a0b217aaef9 100644
---- a/net/ceph/osd_client.c
-+++ b/net/ceph/osd_client.c
-@@ -4725,10 +4725,12 @@ static void handle_backoff_unblock(struct ceph_osd *osd,
- 			 * Match against @m, not @backoff -- the PG may
- 			 * have split on the OSD.
- 			 */
--			if (target_contained_by(&req->r_t, m->begin, m->end)) {
-+			if (target_contained_by(&req->r_t, m->begin, m->end) &&
-+			    !req->r_t.paused) {
- 				/*
- 				 * If no other installed backoff applies,
--				 * resend.
-+				 * resend.  A paused request is sent when the
-+				 * osdmap that unpauses it arrives.
- 				 */
- 				send_request(req);
- 			}
+This commit adds a headroom check on entry to lwtunnel_input(), so that
+packets passing through several SRv6 behaviors cannot accumulate enough
+stripped headers to wrap the 16-bit skb header offsets. Packets whose headroom
+exceeds SKB_MAX_RX_HEADROOM are dropped with SKB_DROP_REASON_SKB_RX_HEADROOM.
+
+> diff --git a/net/core/lwtunnel.c b/net/core/lwtunnel.c
+> index f2f4d1ace0e9c..7936167282dc3 100644
+> --- a/net/core/lwtunnel.c
+> +++ b/net/core/lwtunnel.c
+> @@ -445,6 +445,11 @@ int lwtunnel_input(struct sk_buff *skb)
+>  		goto drop;
+>  	}
+>  
+> +	if (unlikely(skb_headroom(skb) > SKB_MAX_RX_HEADROOM)) {
+> +		kfree_skb_reason(skb, SKB_DROP_REASON_SKB_RX_HEADROOM);
+> +		return -EINVAL;
+> +	}
+
+[Severity: High]
+Can the header offsets still wrap when the behavior is End.BPF?
+
+This check in lwtunnel_input() runs once, before ops->input(), so it relies on
+a single pass stripping less than about 32 KiB. The changelog gives that bound
+for "a built-in behavior", but SEG6_LOCAL_ACTION_END_BPF takes the same path
+and does not appear to satisfy it.
+
+An End.BPF program can call bpf_lwt_seg6_action() with
+SEG6_LOCAL_ACTION_END_DT6 more than once in the same run, and the helper does
+not look at skb_headroom():
+
+net/core/filter.c:bpf_lwt_seg6_action() {
+    ...
+	case SEG6_LOCAL_ACTION_END_DT6:
+		if (!seg6_bpf_has_valid_srh(skb))
+			return -EBADMSG;
+    ...
+		__skb_pull(skb, hdroff);
+		skb_postpull_rcsum(skb, skb_network_header(skb), hdroff);
+		skb_reset_network_header(skb);
+		skb_reset_transport_header(skb);
+    ...
+		bpf_update_srh_state(skb);
+    ...
+}
+
+With the extension header limit, hdroff can be up to 40 + 12 * 2048 = 24616
+bytes. bpf_update_srh_state() then marks the SRH of the exposed inner packet
+as valid, so the next END_DT6 call is accepted if the inner packet also
+carries a valid SRH.
+
+Starting from the largest headroom this check permits:
+
+    32767 + 24616 = 57383    after the first call
+    57383 + 24616 = 81999    after the second call, above 65535
+
+Three calls would also get there from a small initial headroom on a packet
+close to 64 KiB.
+
+After the program returns, input_action_end_bpf() in net/ipv6/seg6_local.c
+calls dst_input() without checking the headroom. If the route is an ordinary
+forwarding route, lwtunnel_input() is not entered again and the new check
+never sees the packet.
+
+The wrapped network_header could then reach neigh_resolve_output() or
+neigh_connected_output() in net/core/neighbour.c, when the cached hardware
+header path is not taken:
+
+	__skb_pull(skb, skb_network_offset(skb));
+
+Wouldn't the negative offset be converted to unsigned int here and move
+skb->data far outside the buffer?
+
+This needs a BPF_PROG_TYPE_LWT_SEG6LOCAL program that repeats END_DT6, which
+an administrator has to install, so it is not the unprivileged user namespace
+case from the changelog. On a router running such a program, the packet could
+come from a remote sender.
+
+Could the END_DT6 case return an error before __skb_pull() when
+skb_headroom(skb) is already above SKB_MAX_RX_HEADROOM, or when
+skb_headroom(skb) + hdroff would exceed the chosen limit?
+
+> +
+>  	dst = skb_dst(skb);
+>  	if (!dst) {
+>  		ret = -EINVAL;
 
 -- 
-Git-155)
-
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261223225613.1998114-1-eritque-arcus%40ikuyo.dev
