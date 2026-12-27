@@ -1,96 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798412202;
-	b=lKTa3DN8NSuTsgCKrcVi9abb1p5VT7ab4bvs18WMAy8N4BCMwy3H5YyEvYTRyOZrKzHV
-	 w91zXf0VHHeHs5X3j2xHx651wm1GiOBI9HZAPdCE/AlouYU6rzN69lXd+2LZCr19+4NrG
-	 R203YOsFbewwwc0UsPGHmyZPCegl+9hMlyHKzolriwnWoAJia7w1mz4wLd8vYlSxrySYl
-	 qCkV+LP81X08RCv8tn3VW87LHtcGPTBP+S1kiuBL1Bys5VGrZJuohV3Qd1HZm94p2eJCa
-	 3eS8/0TrPh99Yrj/Wk8gGXyXubhGMKKxrXU/m03aAaJkoVwaZJuqOn0y0A2oBcrJsNQ==
+	t=1798412618;
+	b=OsEF1/lIMRkF2Os3OqK7jbNSyImoyJAf46vtBj8Um4UYNtznyW4FfwzRF+DSHR7K/So1
+	 vL64M7jJFH2ZrvwHI+XtrOI0u1QxKCu1TjGiM3igDf1Qyen1oNaK+FGWLv3TLgt3gxblq
+	 V6rPQF+f2KLE2rQ7MZfFrniP2Xn/+J+pHrnH2oDsJpa412n7XWFE8Ll0LMfoVMTjokHfQ
+	 kjw3oOC+mSyq1ypbyqLYeiaQDgPqp8WyuE2NThM+h4gYL7mgG5DFG+0XJdbuHbbz8/AKP
+	 RXoc97MOPjQ9GxwAMdb2qXynVlBsb7FbZy6qLLWO+YRTT9E94LxUbyUKYF5Je45Gxpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798412202;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=Vdloa/WIoTbLqiXbHLErPhFVdzuueVzou489d34eHHc=;
-	b=de1FKy7T3gOvpzvOkMiQ63WN6b86NcPxFoenfsk+nyjoy4apEGvA/dbOdokCX5TJxLZx
-	 fCBc4Q+jgIT+pGshdleAaPCpkaPWZuygGNNKSt+PFSwYrL/1Vv2tZmAz5GNSy1XpOjG+a
-	 UguqX3uAPvijDgaAb0zlzV0L1pi8SL+hh3qAuHzmNl9PY4IlA2oQ632bOl1DQaeZzQirL
-	 e3JjVU9wDg8dbNSTaN9fFngt1uetEpeSj8gv62xZM3I34cSYZZ5+JZ2XWcEUOqggYaUYr
-	 QEBBnCnCgISbW0hc/epD2kJk3JcVkDhXk6r08157IEnS40/vjuW0eHfDHxQSwi6I01Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798412618;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
+	 X-Pm-Original-To:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=8sywhDhCcXdd6UI3FqGHyzb+lSMe1gXXDuhdUOWKSKI=;
+	b=m3SQ0LYRfK5f56Yljm/wpfa/gID3sHcdLTyHVQHPMUOAQIXDF6ZxLYJ1hQIWcvDx1q5x
+	 hLauVzy2HoZJKurJeuPHzRkqr5QPBH8easRPNXZWZpZcpojMZnxdPXR7K6Ye/5/DIDlcJ
+	 BOz0+IUA2s7VF8PcV5erfws+s0AP+1sZx6X8lNqIiaFv4ltTbiPagl8IJjK7j38Qz4XSC
+	 +UOZrFXXzMbaDY7HLbPcTV4V+jnea8T9R3Zdf/oQzbH08qfRq9FIwRYptbbcFxqWB+i0q
+	 f0h1ijsNTshbLsIUA/j61Yw9I74Wm1jAexBTbS63fYcAr0aAp34DrwNdd+gw6id20QQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=urhZ6o6h;
-	arc=none smtp.remote-ip=209.85.214.182
-Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=atomlin.com;
+	spf=pass smtp.mailfrom=atomlin.com;
+	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail1 header.b=dy6fKmU4;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=WOpnHOlf;
+	arc=none smtp.remote-ip=34.202.193.197
+Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4CC1606A339
-	for <stable@vger.kernel.org>; Sun, 27 Dec 2026 22:56:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4CC1606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC462606A338
+	for <stable@vger.kernel.org>; Sun, 27 Dec 2026 23:03:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC462606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=atomlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atomlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=urhZ6o6h
-Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f720af013eso29942365ad.2
-        for <stable@vger.kernel.org>; Sun, 27 Dec 2026 14:56:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798412200; x=1799017000; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Vdloa/WIoTbLqiXbHLErPhFVdzuueVzou489d34eHHc=;
-        b=urhZ6o6hpnQp+q//sPOVAfoIytjDIvvXiIwbB9+4hss5CaQN/BQ7Jb8efT6cuhisKf
-         X/KBap/uBsgoE76bD+IprVyJrTv6ylyLVQZbFMHRkNpcqcloN21d4E8mTVhgWFyfY+BP
-         W9cT5/90Iw2+HyeKLc39k7zQZz5975jVDMEuMA1ijOmX0fO5f3lbROe7kTR9KSTrOlV8
-         +RPrw5racEVgNivzSZinpKT7jdwbwPwhe+Q34AZUdc3GmTbm0LMtGHlOw9NZapeowdpr
-         QBSfHI52wlzEs0vWWgV6GMu19dwpAhXVQXBq7L2Dg9AwFwRJpnF4RwyDNGPkSt2VZt9D
-         7bEw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798412200; x=1799017000;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Vdloa/WIoTbLqiXbHLErPhFVdzuueVzou489d34eHHc=;
-        b=Tiro5mo2oKsl69NZMrHikVu7BHOf6S0vVn1Kc+wCHbPdNQkoi5klQKgkj4hsbMpyDx
-         A2YGdp8tb2xunB174nAG1ei0ldUYbfc59vLzcTpPGevqMedSN3S7+/iyUnJ8jITjc1zG
-         cf5lhIzVpdHYDWq6upAnS9KWVyvVeNjjOhkqmhkMQCg4SXlOMmQrhDEkZ0USNoOq5RF4
-         vTCrGw23rYhMRqqyLCfQ82OvLcTFm8a0yRg/DIyTlgTZerke7x+ujo2leIvaFrU/6Ztz
-         9sNX4XNz+MpbaD9HfmCo7b3Apjyr0nE/bq/AaEWr4NaTuPOhRaak+u2iwi+KtI4n+mgX
-         9xxA==
-X-Forwarded-Encrypted: i=1; AL+hErHr9NbPOny8HvblCFYNFLfdahtS5jJn2B/EOiUH7veyTxnB5kD1qALsVb8jToj+Yaj3a8ZRwa0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFGKzTd+DVfFkMCS7hTjMVfTakHjHi8ktJ7b1pAubZUcitE+Rku
-	Bde52VogmHgA3DorqwrJMvy1YAtqEuWXkBCUhUigDcDoBFvZ6YX02aI=
-X-Gm-Gg: AZFdTZcZxJ5NSFx1nUG0q5aDBHAUeAEN6ypfHHaTYT4JauubwrvhJsN10Q2qK5/+LQ5
-	78Clk4OD7MGkMRcwO109LFOQGMYZnFsozx1G+U+kT1ik97of8+Yfyfp5e9UFyf1YZyzEkCCFOAy
-	y41MNDL3ZDpkcxEZix3FmDXtZg8yRaYESrKXtAadGJ+PJSZobaQNZDTPLOjPrVrHwe5lfI63OFe
-	resqIREsA+UoxGsNiXm3MvC7vDJqKbQa4dL2vPDFaXT0v3D5e9+OHCKHqc7P9KtcIy4FsIYi5Zr
-	+vBZ/0LuJVNxTd6QAZ8wvF7D7nfJsCtwbGTsz8KKXQOpOqqv6Ezhv11MEtaPoySmy7/4rNkROqR
-	hPyA3S/FFZUpxuVGIf0xOl+TQMidPZ8KZEgjKSz0ttm96+HDJjDIcMf1vtNqlGvLqkV4u/SsB6i
-	8QNHk1FjmVAJBDJSwpW5GeTHXq6siwmVsdnB6rdcSc5+sTCJ7IqDTJIQjnEWgJxWqMRWIcgsXjp
-	wtXGWPp9pTqWpjphGhB3SSIOmrAg38evU99Py7311GtFesAHEgDmqm2ufRFMI8XL9zM/ZRfxm3b
-	+UcMq6ZJsbWvR+A5OrKbtzPiIdZ1IuNFxiVnmM44rnW81r4=
-X-Received: by 2002:a17:902:d2c5:b0:2f5:6772:bd8b with SMTP id d9443c01a7336-2f7721483d1mr138855975ad.43.1798412199906;
-        Sun, 27 Dec 2026 14:56:39 -0800 (PST)
-Received: from [127.0.0.1] ([64.70.115.209])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f793fa385esm90614785ad.71.2026.12.27.14.56.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 14:56:39 -0800 (PST)
-From: Ibrahim Zein <zeroxjacks@gmail.com>
-To: linux-usb@vger.kernel.org
-Cc: gregkh@linuxfoundation.org, stable@vger.kernel.org
-Subject: [PATCH v10 2/4] usb: gadget: f_printer: return the read request to
- the free list on disable
-Date: Mon, 28 Dec 2026 00:56:38 +0200
-Message-ID: <179841219812.1023.16440700564623393283@gmail.com>
-In-Reply-To: <179841219812.1023.10450969136779101254@gmail.com>
-References: <1798308650.3353-0-cover@gmail.com>
- <179841219812.1023.10450969136779101254@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail1 header.b=dy6fKmU4;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=WOpnHOlf
+DKIM-Signature: a=rsa-sha256; b=dy6fKmU4AbCZNwSdt/BdPrRGEc3VHXZrHylxdSAzBH5UeTVltMDqduYu8NenCCJQyW42pwiVl3JfQThG8fA77NchKOcBmoXuF99uESFCg0wlW/T94Zdaowjl2ceMCd8A2/Cy7l7XkCFSYVZdO1TOYA47D5ToQo0mrVDtnDPtlfz+RiSJ0l0Lsmy/yTae2ah77JJyyxQc3xZ0ORbbn9XMCcZ0Ekyq5/MRYvTHdpm3A67+OIBX+rT6/V9ySUCxvyZRsAIaGf/wfFVvuADXv1LXEkNX4299ILTuPAuFdZJdYa9vyLQqGIDFKBhGOIBd8/6a9pP+L5OMygTVFTtKuvK7AA==; s=purelymail1; d=atomlin.com; v=1; bh=t9/EvD96Vob5zWnyAas/xe3u44NXhtKcax8tDstQ0+I=; h=Received:Date:From:To:Subject:Message-ID;
+DKIM-Signature: a=rsa-sha256; b=WOpnHOlfMaD/czcJmu6Z10sf3PXlUHTJ6pO+R4eOdRlfEPBjz2l5OowKtY60dd89kWzPg9dliLIUlgZDBQBUJBUjuBL/Rr9lmqoITW9BVrTvtv+0Wd42zNzLhRdvbeQ3F49VIypf9Q8GDPdwZGDbmy4NdHnj3yFx6VzcXmhs7sl5Iu150q4f9c0jaDUb7le6gI9g1OZrdOdj2RhoJPbnsFsfQg6Fi4Fp0ksreBfole9d3jZALcXLvqim2U8l4Go0iyuFkTqDELXXLINqDmKF6YDptr3s6j9I9NT1oKzv41n/S8le4NWoI+jFHbtpV1zcr4+Jo2ZcBiqLvVtnMTMCZA==; s=purelymail1; d=purelymail.com; v=1; bh=t9/EvD96Vob5zWnyAas/xe3u44NXhtKcax8tDstQ0+I=; h=Feedback-ID:Received:Date:From:To:Subject:Message-ID;
+Feedback-ID: 1802931:67223:null:purelymail
+X-Pm-Original-To: stable@vger.kernel.org
+Authentication-Results: purelymail.com; auth=pass
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 1775089666;
+          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+          Sun, 27 Dec 2026 23:03:03 +0000 (UTC)
+Date: Sun, 27 Dec 2026 18:03:02 -0500
+From: Aaron Tomlin <atomlin@atomlin.com>
+To: Jens Axboe <axboe@kernel.dk>
+Cc: tom.leiming@gmail.com, hare@suse.de, dwagner@suse.de, 
+	emilne@redhat.com, frederic@kernel.org, marco.crivellari@suse.com, tj@kernel.org, 
+	sean@ashe.io, linux-block@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Subject: Re: [PATCH v6] blk-mq: dispatch kworker to housekeeping CPU when
+ hctx cpumask is empty
+Message-ID: <dvdgg6dwagi7b34bdunkxnkit57ladf2k4vccyhgomvecrgaeu@2v2vjslimzno>
+References: <20261226172701.1185552-1-atomlin@atomlin.com>
+ <878e9ff8-3bfa-47c2-b35f-3a765580b06f@kernel.dk>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,78 +64,132 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <878e9ff8-3bfa-47c2-b35f-3a765580b06f@kernel.dk>
 
-printer_read() holds a request off the free lists while it copies to
-userspace: it takes dev->current_rx_req into a local and clears the
-device pointer, or takes a request off rx_buffers, and parks it on
-dev->rx_copy for the duration of the copy.  If the interface
-goes away during the copy, the reader leaves through out_disabled with
-that request still in the local, and printer_func_unbind() frees only
-the requests it finds on a list.  The request and its buffer are lost,
-and after q_len of them rx_reqs stays empty: setup_rx_reqs() has
-nothing to queue, rx_complete() has nothing to complete, and reads stop
-returning data.
+On Sat, Dec 26, 2026 at 11:57:48AM -0700, Jens Axboe wrote:
+> What follows below is an LLM review of the patch.
 
-Put the request back on rx_reqs where the copy loop can leave with it
-held.  The wait before the loop cannot leave with a request in the
-local: it is entered only when current_rx_bytes is zero, and
-current_rx_req is only non-NULL while current_rx_bytes is not.
+Hi Jens, Ming,
 
-printer_func_unbind() does free dev->current_rx_req; what it misses is
-the local, because printer_read() cleared the device's pointer when it
-took the request over.  The copy list in 1/4 narrows the window but does
-not close it: a copy that ends after the interface has gone down still
-has to hand the request back itself.
+> Applied to axboe/block-7.5 (09c6a57ac580). Build is clean, with and
+> without CONFIG_CPU_ISOLATION. The code is correct and does what it
+> says in a VM; the open points are in the commit message, and one
+> unanswered comment from Ming on v3. Has issues, minor; no respin of
+> the code needed.
+> 
+> Tested in a VM (8 CPUs, isolcpus=domain,4-7, PROVE_LOCKING, null_blk
+> with mq-deadline and queue depth 2), tracing where blk_mq_run_work_fn
+> is queued and run. Script and output are attached:
+> attach/isol-test.sh, attach/test-base.txt, attach/test-patched.txt.
+> 
+>   reads from isolated CPU 6        base            patched
+>   8 queues (empty hctx cpumask)    all on CPU 6    CPUs 0-3
+>   1 queue                          all on CPU 6    CPUs 0-3
+>   reads from housekeeping CPU 1    CPU 1           CPU 1
+> 
+> No lockdep or RCU splats on either kernel.
 
-This is a separate defect from the one fixed by the previous commit and
-not a regression from it; both are the same pattern, a request held in
-a local while dev->lock is dropped.
+Thank you for testing.
 
-Fixes: e587a7633dfe ("usb: gadget: printer: fix races against disable")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ibrahim Zein <zeroxjacks@gmail.com>
----
-drivers/usb/gadget/function/f_printer.c | 15 +++++++++++----
+> Ming replied to v3 that the current code follows what schedule_work()
+> and the other workqueue APIs do for work queued from an isolated CPU,
+> and asked for that to be handled there if it is considered wrong:
+> 
+> https://lore.kernel.org/all/20261016052203.489760-1-atomlin@atomlin.com/
+> 
+> I don't see an answer to that in the thread, and the v4..v6 change
+> logs don't take it up. The commit message still describes the local
+> run as an unintended result of a46c27026da1, which is not how the
+> author of that commit reads it. Can you answer that, and say in the
+> commit message why blk-mq should differ from the rest here?
 
-Runtime, on this text: none.  The v9 letter carried the receive-side run
-below, made on the v9 text; this patch changed in v10 only because the
-read side now copies through a kernel buffer and parks the request on
-dev->rx_copy, and that path was not run.
+Apologies to Ming for leaving that point unanswered on-list.
 
-The receive-side run on the v9 text: host writes 64 bytes, the reader
-stalls inside copy_to_user() with the request it took off rx_buffers held
-in a local, unbind starts, and the fault is resolved.  The unbind was
-blocked while the copy was stalled, the reader returned -ENODEV, and the
-unbind completed in 227 ms, after which three rebind cycles completed.  No
-KASAN, no BUG, no WARNING, so the request this patch puts back on rx_reqs
-was accounted for by the unbind and nothing was freed twice.
- drivers/usb/gadget/function/f_printer.c | 14 ++++++++++++++
- 1 file changed, 12 insertions(+), 2 deletions(-)
+Unlike generic schedule_work() callers, blk-mq has two specific properties
+here:
 
-diff --git a/drivers/usb/gadget/function/f_printer.c b/drivers/usb/gadget/function/f_printer.c
---- a/drivers/usb/gadget/function/f_printer.c
-+++ b/drivers/usb/gadget/function/f_printer.c
-@@ -618,8 +618,18 @@
- 			return -EAGAIN;
- 		}
- 
--		if (dev->interface < 0)
--			goto out_disabled;
-+		/*
-+		 * The interface went away while the lock was dropped for the
-+		 * copy, so the request is on no list.  Hand it back to the
-+		 * free list, where the teardown finds it, instead of leaving
-+		 * it in a local that nothing frees.
-+		 */
-+		if (dev->interface < 0) {
-+			list_add(&current_rx_req->list, &dev->rx_reqs);
-+			spin_unlock_irqrestore(&dev->lock, flags);
-+			mutex_unlock(&dev->lock_printer_io);
-+			return -ENODEV;
-+		}
- 
- 		if (!copied) {
- 			dev->current_rx_req = current_rx_req;
+    1.  So kblockd_workqueue has to remain WQ_PERCPU for normal multi-queue
+        dispatch (commit 28747fcd2211 ("block: remove WQ_POWER_EFFICIENT
+        from kblockd")). So, it cannot simply move to an unbound workqueue
+        the way most schedule_work() users can, and changing WQ_PERCPU
+        globally would break callers that genuinely require local-CPU
+        execution. As Frederic noted on v4, opt-in workqueue support
+        (WQ_PREFER_PERCPU) is still separate and not backportable to stable
+        trees.
 
+    2.  Commit a46c27026da1 cleared isolated CPUs from hctx->cpumask.
+        Since blk_mq_run_hw_queue() checks:
+
+           if (async || !cpumask_test_cpu(raw_smp_processor_id(), hctx->cpumask))
+
+        Even synchronous submissions (i.e. async == false) from an isolated
+        CPU are now redirected into blk_mq_delay_run_hw_queue(hctx, 0)
+        instead of dispatching inline in the submitting task's context.
+        When blk_mq_hctx_next_cpu() then returns WORK_CPU_UNBOUND,
+        zero-delay queueing on per-CPU kblockd_workqueue lands right back
+        on the local isolated CPU as a SCHED_NORMAL kworker, which a
+        SCHED_FIFO workload can starve.
+
+I will update the commit message to explain this directly instead of
+framing it as defeating a46c27026da1's intent.
+
+> It matters for the Fixes: and stable tags as well. The
+> nr_hw_queues == 1 case returned WORK_CPU_UNBOUND long before
+> a46c27026da1, so for single queue devices this is a change in
+> behaviour for IO submitted from an isolated CPU rather than a fix
+> for that commit.
+
+While the nr_hw_queues == 1 branch itself predates a46c27026da1,
+blk_mq_map_swqueue() strips isolated CPUs from hctx->cpumask for
+single-queue devices too. So, a46c27026da1 likewise redirected synchronous
+blk_mq_run_hw_queue(hctx, false) calls from isolated CPUs into zero-delay
+WORK_CPU_UNBOUND dispatch on the local kworker. Offloading explicitly async
+single-queue dispatches from isolated CPUs to a housekeeping CPU aligns
+with a46c27026da1 and leaves housekeeping CPUs and non-isolation configs
+unchanged. With that clarified in the commit log, keeping "Fixes:
+a46c27026da1" and "Cc: stable" makes sense to me, though I am fine dropping
+"Cc: stable" if you prefer.
+
+> The isolated cpuset partition case is only covered for queues that
+> were mapped after the partition was made. hctx->cpumask has the
+> isolated CPUs removed in blk_mq_map_swqueue() only, and nothing
+> remaps the queues when the HK_TYPE_DOMAIN mask changes. For a queue
+> that was mapped before, blk_mq_hctx_empty_cpumask() is false, so
+> blk_mq_hctx_next_cpu() never gets to the new helper and returns the
+> isolated CPU from hctx->cpumask.
+
+Understood. That matches the existing "FIXME:" in blk_mq_map_swqueue() for
+propagating dynamic cpuset isolation changes to hctx->cpumask. I will
+narrow the commit message to state that isolated cpuset partitions are
+covered for queues mapped after the partition is created (and for
+single-queue devices), leaving dynamic hctx->cpumask remapping to a
+separate change.
+
+> Two smaller things. This picks a new CPU on every call, where the
+> regular path stays on one CPU for BLK_MQ_CPU_WORK_BATCH runs, so
+> hctx->run_work moves between all housekeeping CPUs under load (it
+> was spread over CPUs 0-3 in the test above).
+
+So blk_mq_hctx_empty_cpumask() relies on hctx->next_cpu >= nr_cpu_ids to
+indicate an empty cpumask, so we cannot store a housekeeping CPU in
+hctx->next_cpu without changing that check or adding state to
+blk_mq_hw_ctx, and nr_hw_queues == 1 did not batch on next_cpu_batch
+previously either. Per-call round-robin matches wq_select_unbound_cpu() for
+unbound work queued from isolated CPUs, __queue_work() still pins active
+work to last_pool for non-reentrancy, and re-queues from the housekeeping
+worker itself stay local via WORK_CPU_UNBOUND.
+
+> And q->requeue_work is still queued with WORK_CPU_UNBOUND by
+> blk_mq_kick_requeue_list() and blk_mq_delay_kick_requeue_list(), so a
+> requeue from an isolated CPU runs the kblockd worker there like before. I
+> did not test that one.
+
+Agreed. Since q->requeue_work was untouched by a46c27026da1, I would prefer
+to keep this fix minimal for backporting and address q->requeue_work in a
+small follow-up patch or leave it for WQ_PREFER_PERCPU, if you would like.
+
+Kind regards,
 -- 
-2.43.0
+Aaron Tomlin
