@@ -1,79 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798356238;
-	b=HaKTQ3Ix1dBinAficPAsugXA/Txsy6THy80L3XxyqtnWkI7LzCCUuy3KoNEcIbMfQeIM
-	 SwSKUUTaYvrv3RivY5QBAlDHt3hGMTw9qbx3qY/1ckspRS8ueb4y2X8tgGisSVo+xdThj
-	 NOjz2iFMEtcKDN0VZeK57zEiYO63GxoaZO28uVOIXfIcqoep8YeECRmAq9GbOXi49SesT
-	 NebnwIlHgepb8F+B/wb5D7lkUPPlfQCjrHH8lAh0jlI6S6FKYqndxLURv+tX6nd8KWQS6
-	 mdxhUKulJKpPTWvx4am+bgojZs7q7SDA69V/ZGPfYu6jv0tw7HKUbMMmI5X+VH/8aUQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798356238;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=/qCWjhnLsKSLR6t7idGy1k4znPnJe+nMmp1j+15FCBI=;
-	b=t4jDrZmXaHCarymdmlEheZtHpNgO5nyL9oO6ZZOn9GsM5RQvfNap/Rqzt80B40UgYUbE
-	 +i9tk/B6TxC1/5ZxBE/CoRxctYGpGgRsBlhyYpvZ1wa4OjSRf+ysPJJ9suYR8ZCRSWECV
-	 cA62riQx52ydE+TubKDAgX2xSYzDtFjJimXyJTjCaoz2pn46SxkqyVcP2vzR9sngWeJQu
-	 TKaU1fWvh/J2tPopJ2doYf+mrFjREFFdvBSWHWOL4BnKDJojVR2c6dYRv4Gn+mV4QTssU
-	 tdf1uToWiWVHyn3rcBiK9vCRygcllVf3qFh+nBwC0xDzJcPGv+mXRv0RNQBbN75QIog==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N0dwbvrz;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F093606A320
-	for <stable@vger.kernel.org>; Sun, 27 Dec 2026 07:23:58 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798356880;
+	b=P+N7rmHDEm5h3FqR3f4/h40WRsL8WoZ2laAs0rSdWzH3mdPowxfqo1Bur6z2ctht2XOl
+	 eYjrJonlCcZ1pNtDTQiI+JbFi8hkNKaLS3FHy65eOhHkeWO37YfuUBeSXaU4RnIHbtPxI
+	 ZURKPANKr5QDSIwcXOrwupd2vNszVReu16C07ynTlXJGS9sSFbU5EnWZG1JvD1Rssrdmi
+	 zh99z6hMwwzjSP6nEXnQxKA+21ae0sQ0llwN8l1UW1xEt81Jfk569nDnNOzUGqMBolXvS
+	 Y9aTAn6QKq+h78ersaKT0q6PvH3xeGP2h7PFe1WISksY8fPAtlUsj5Dq46OP3GIypCA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798356880;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Spam-Status:X-Spam-Checker-Version;
+	bh=AbGD2+ZybYOyQ9pWgRnoMWId0G5d4g/cyhXOkH9UClI=;
+	b=lwz4FLGXOUNXRjTx92jGQYXeZ8ONzhMiwpphI2Kqu5SD9WlfJC389iO1OKzVXpSosmEe
+	 Omb2Z6fU0zHaijTW1itmSKR/cN2EsB7QjNJ1n1wPRDZ4Xha2F15D8BXXw6ON7ZJ47O2WO
+	 9aCzJMVsmCt/pG2dYaNuJkrgcaD86J3bGwNjHWjfIDktwuW613bM5L0its+RrURweC8QT
+	 W4YM1+6xkwxLw40ezC5JkorOGGldDzs6YCy1O/BHP+vVk0kzGRJt3Ozcvm/ZaQlNHr4af
+	 UJSum0vTwrw9qWFMQJMMvqnPEb35L4xLqTVWFktBQOvU5D9YKK7m9vx6sJuV0NgJxtw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=icbYB4U2;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0BBF2606A31A;
+	Sun, 27 Dec 2026 07:34:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BBF2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N0dwbvrz
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798356237;
-	b=cvD4rC/Kkbn5LSn8e/jKCIpAI+p4dXOSFnD9Ns9aJ7exxnnebaRdjonqyzpl9B06WDCo
-	 NbcMbCYu4H9biXxsk7vc1q70WxBaCGZV6AunpgqvmOIM7KLmwtySonxd4DT/fSlUtdVSA
-	 7HmKa3G7ZZ2MsjPjzFL20Yxp/VznE4bEXyrteC25uI00NcFSwTRXBm5UEtHb9bKPGDqds
-	 6VZmi3d2GCm23fTidX43HzyL0Dk1EQpxcf8amDIBjxqXmHPfoms4H5p3J34qxGVLYV75K
-	 BGhUOrEdm94WDVnFcfN8fT+bPqRzs1udQteHsY4BxTb3TeZ6YTQmNmgjBD5YUXt5EGQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798356237;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=/qCWjhnLsKSLR6t7idGy1k4znPnJe+nMmp1j+15FCBI=;
-	b=TcSFKADR0im4GDNGk/+ahtmO54ItjfQziiWpqAjIrelXNo/h0zrgLlm1HwivM/q055Pt
-	 rekRU2BtP/fS00mF3ufxJjKt0CuvDCw77fjeILEtqmKvNLSo12H0dkt5jzmrt3Lih/cm2
-	 +o/aIqdXXySNhBA95GPxGZ8DOTtS/zO/jUkO3YMqeB55XEUIL8uugyBQCXSWBaYCqpXnW
-	 MnTM/ZwyjYZD9UfoCTqY2rU33/d74QvqHMwrCvKiCCxrmp6uPrV0/ken76fz9XvsAQHrv
-	 4BG/kj6ePrQBnm+Z2L53AyeYrYSfxB+1yikz58CEBi6DpU6941vuwhrR2jGsGN/+OIQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 415AC1F000DA;
-	Sun, 27 Dec 2026 07:23:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798356237;
-	bh=/qCWjhnLsKSLR6t7idGy1k4znPnJe+nMmp1j+15FCBI=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=N0dwbvrzxuX1Y09/OurSGNg3gTUugqOE7QdGr1jR1E5eN0djZirJfD2bdpCPd/vPd
-	 tsNn994Svf4MiXY0GH2Xm99+BvRnhvoFopkRO4zvg+mvOJNS3KGcxnwu9AaHFbcPV0
-	 /h7OcpGh4x9GtLH7CE4ljtgbRB/KAwYuCs833kQ7MBgFY2sZzBFkwRRezSTl8nCyK+
-	 QH81zmF0jULHDDGN+ByqKx8bp0blu/HnbtT3wDASQRdnB4tEVP7K620zyXB2SZhLF3
-	 b8Sf7Y0mdBdkJd3TU10RF3QUQ4W8WwutLAJebsj5b7M45gr7zUVLXwX6DL8wu7fBM+
-	 LRJcPpXD1xdRA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C1B3E57FE9;
-	Sun, 27 Dec 2026 07:23:56 +0000 (UTC)
-From: Dmitry Bakhmatov via B4 Relay <devnull+desmitry.gmail.com@kernel.org>
-Date: Sun, 27 Dec 2026 12:23:55 +0500
-Subject: [PATCH v3 1/2] drm/amd/display: Restore flip throttling with VRR
- on DCN
+	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=icbYB4U2
+Received: from CPC-chunc-XHYUH.localdomain (unknown [20.24.150.112])
+	by linux.microsoft.com (Postfix) with ESMTPSA id 679A520B7169;
+	Sat, 26 Dec 2026 23:34:32 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 679A520B7169
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1798356876;
+	bh=AbGD2+ZybYOyQ9pWgRnoMWId0G5d4g/cyhXOkH9UClI=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=icbYB4U2LPtCsQzyoZFMbzNfPBw+MTAo0BmFfmVdwtGtK8cemxYJpk6V1mpkooMv+
+	 BQl57YjeqZt9ZwOgP7t6sxdlrvwS1HfKv2DZTC+KM+Te4grJIufkdn+ASe6kffR5lq
+	 F4b/90C0OHgaDOdPqFRa8AZgktGi82EtOCsU9DzI=
+From: Jimmy Chen <chunchichen@linux.microsoft.com>
+To: Alexandre Belloni <alexandre.belloni@bootlin.com>
+Cc: Frank Li <Frank.Li@nxp.com>,
+	linux-i3c@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Jeremy Kerr <jk@codeconstruct.com.au>,
+	Shyam Sundar S K <Shyam-sundar.S-k@amd.com>,
+	Shubham Patil <shubhamsanjay.patil@amd.com>,
+	Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>,
+	Adrian Ng Ho Yin <adrian.ho.yin.ng@altera.com>,
+	Meagan Lloyd <meaganlloyd@linux.microsoft.com>,
+	Thara Gopinath <tgopinath@linux.microsoft.com>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] i3c: dw: Do not complete a transfer on an IBI-only interrupt
+Date: Sun, 27 Dec 2026 15:34:32 +0800
+Message-Id: <20261227073432.963147-1-chunchichen@linux.microsoft.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <202612261630003f449448@mail.local>
+References: <202612261630003f449448@mail.local>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,121 +69,20 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261227-amdgpu-vrr-flips-v3-1-84bec8993cd8@gmail.com>
-References: <20261227-amdgpu-vrr-flips-v3-0-84bec8993cd8@gmail.com>
-In-Reply-To: <20261227-amdgpu-vrr-flips-v3-0-84bec8993cd8@gmail.com>
-To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>, 
- Rodrigo Siqueira <siqueira@igalia.com>, 
- Alex Deucher <alexander.deucher@amd.com>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Matthew Schwartz <matthew.schwartz@linux.dev>, 
- "Mario Limonciello (AMD)" <superm1@kernel.org>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- stable@vger.kernel.org, Dmitry Bakhmatov <desmitry@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798356235; l=4139;
- i=desmitry@gmail.com; s=20261226; h=from:subject:message-id;
- bh=3d9nMFD1Yh5QyPsie7yx39r60RAvVrIjRkuVoD6w9q4=;
- b=gwakYE6zwAj/d/8j/RPNBTf4XAGb3nT4yQ00/s38w+fK0sIkd7O+ugvj7QXCX2rgK2A2XlXfc
- +saOQCGaZazDoccx8QPb3ihR3EUy0SXijvr+Vir79HIH/2/FB3d0Kvd
-X-Developer-Key: i=desmitry@gmail.com; a=ed25519;
- pk=lJv59z4AIW1AfI0D9dlxK1pliw24aDiWFTmi63+OrQI=
-X-Endpoint-Received: by B4 Relay for desmitry@gmail.com/20261226 with
- auth_id=2000
-X-Original-From: Dmitry Bakhmatov <desmitry@gmail.com>
-Reply-To: desmitry@gmail.com
 Content-Transfer-Encoding: 7bit
 
-From: Dmitry Bakhmatov <desmitry@gmail.com>
+Hi Alexandre,
 
-With VRR, a flip that is programmed after VUPDATE but still in the same
-vblank does not end the front porch of the next frame early. It is shown
-only after the longest frame of the display: after 33 ms instead of 8 ms
-on a 30-120 Hz panel.
+On 26/12/2026 17:30:00+0100, Alexandre Belloni wrote:
+> This doesn't apply cleanly on my tree, please rebase.
 
-amdgpu_dm_commit_planes() knows this and waits for the end of the vblank
-in last_flip_vblank. dm_pflip_high_irq() used to record that vblank, but
-since the commit below it isn't registered on DCN any more. The value
-stays 0, and the driver never waits.
+Thanks for taking a look. While rebasing, I noticed that commit
+fa9dd321636f ("i3c: dw: Prevent premature transfer completion on IBI")
+from Rui Wang, already in i3c/next, fixes the same issue in the same
+way. So there is nothing left for this patch to add on top of your tree.
 
-Record the vblank in dm_crtc_high_irq_handler(), which completes the flips
-on DCN now, before it wakes up anyone who waits for that vblank. Do it at
-every VUPDATE and not only for a flip: one that comes right after the
-display has repeated a frame by itself gets stuck in the same way.
+Since the bug ends in an interrupt storm and a soft lockup, it would be
+great if fa9dd321636f could also go to stable.
 
-amdgpu_dm_commit_planes() may send the event of a flip before the handler
-has run, so record the vblank there as well. An immediate flip needs it,
-too: it ends the front porch, and without this 473 of 600 ordinary flips
-that came up to 50 us after one got stuck.
-
-On a Radeon 880M (DCN 3.5) with a 30-120 Hz eDP panel, flips queued by a
-test program 0 and 50 us after the flip event, stuck ones before: 60 and
-47 of 140. After: none of 1820 with thirteen delays from 0 to 4 ms.
-
-Fixes: 8382cd234981 ("drm/amd/display: consolidate DCN vblank/flip handling onto vupdate_no_lock")
-Cc: stable@vger.kernel.org
-Assisted-by: Claude:claude-opus-5-6
-Signed-off-by: Dmitry Bakhmatov <desmitry@gmail.com>
----
- drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c     | 13 +++++++++++++
- drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c | 16 ++++++++++++++++
- 2 files changed, 29 insertions(+)
-
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-index ba140812fe..eda476de66 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-@@ -4565,6 +4565,19 @@ static void amdgpu_dm_commit_planes(struct drm_atomic_commit *state,
- 		if ((immediate_flip || flip_latched_during_prog) &&
- 		    acrtc_attach->pflip_status == AMDGPU_FLIP_SUBMITTED &&
- 		    acrtc_attach->event) {
-+			/*
-+			 * The next flip can come as soon as the event is sent,
-+			 * and the VUPDATE handler may not have run yet. An
-+			 * immediate flip ends the front porch, too, and the
-+			 * next one has to wait until that vblank is over. A
-+			 * full update can end in the front porch of a later
-+			 * frame, but by then the handler has run.
-+			 */
-+			if (vrr_active &&
-+			    acrtc_state->update_type == UPDATE_TYPE_FAST)
-+				acrtc_attach->dm_irq_params.last_flip_vblank =
-+					amdgpu_get_vblank_counter_kms(pcrtc);
-+
- 			drm_crtc_accurate_vblank_count(&acrtc_attach->base);
- 			drm_crtc_send_vblank_event(&acrtc_attach->base,
- 						   acrtc_attach->event);
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c
-index 58470dd5a0..4d43f6c308 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c
-@@ -2030,6 +2030,22 @@ static void dm_crtc_high_irq_handler(struct amdgpu_device *adev,
- 		    "crtc:%d, vupdate-vrr:%d, planes:%d\n", acrtc->crtc_id,
- 		    vrr_active, acrtc->dm_irq_params.active_planes);
- 
-+	/*
-+	 * With VRR, a flip that is programmed after VUPDATE but in the same
-+	 * vblank does not end the front porch of the next frame early, and is
-+	 * shown only after the longest frame of the display. Let
-+	 * amdgpu_dm_commit_planes() wait for the end of this vblank, also when
-+	 * no flip has latched in it. Record it before anyone who waits for the
-+	 * vblank is woken up.
-+	 */
-+	if (is_dcn) {
-+		spin_lock_irqsave(&adev_to_drm(adev)->event_lock, flags);
-+		if (acrtc->dm_irq_params.vrr_params.supported)
-+			acrtc->dm_irq_params.last_flip_vblank =
-+				amdgpu_get_vblank_counter_kms(&acrtc->base);
-+		spin_unlock_irqrestore(&adev_to_drm(adev)->event_lock, flags);
-+	}
-+
- 	/**
- 	 * Core vblank handling.
- 	 *
-
--- 
-2.56.1
-
-
+Thanks,
+Jimmy
