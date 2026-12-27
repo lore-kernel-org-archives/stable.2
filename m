@@ -1,97 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.43
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798378737;
-	b=GNm+8fQL0EJjcKp5jlIZ4WiEsjjfbzP5ZQgsYyGnxQLP7kGgxDb4GFeez8SJWtTFpxn2
-	 WqikeL/8EiicX2xTGhQUoSKoI+Oy6fMbvLo0O1ceoLbfgQluEiCb2cbvwf0+FOGcMjB1/
-	 6Qer5KHEKJzV2rK7oUgo8ypGuJ+8ohfJ1tYKtP/tfkubDPaKfA9lMzj51RHOHF3rnwtbe
-	 QpBcH2GrJVzSMxGrm48mK+/9R+Bae6d6h3zNX8FqWDeTQu1Pof9tCQUgknNO4c5sUt8+f
-	 J6XX8lvQMjmFlZiLVIo944YMOllV2ApZxLy702DAqxXDyeNjEetPujtUtCmTeeBBJBA==
+	t=1798378790;
+	b=oeZTqe3ZQdGHWZ0kTR6PZNQ7KHyqsJ3TmvTqAhA7M9Krh2WEab66WrDSKj0BrxDSvO5D
+	 Bt2FR/VmU6UszmK6W70VxWvTNR/kBZ3sNwJQX0KHS4SgZHSYFkiziburwVAUcJZhimi7p
+	 mYuWT7CqKY5wYaBvV3IVG4yIHFgtou0A3YxSMNSILG+ZAe0SMTgF6eNMx+Cn/vrNaGKAC
+	 9YF3dpcjWDK94rhw+Ro/3Wv1KphJvCvXYBf3BnJkhCmBYnKiO9VqbG8tK+cOt4YFgKFP3
+	 9ALk6Q5JxupP0BJaDujxsJewHibeZI2GymyCQfgd2diNAJqvS7yRPnZqzOcBhhYFEuw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798378737;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=7uyALKfNf3oi4rv2dGPFKPGhgQnJ/Zf4DnvgNMtuYso=;
-	b=P1Kpld8j6dj+dsu+QS3sIkKTDu6R8w0DRGqSvUXVEZ1q3fzNfc9rDZf3qN6jqxrvv5Hy
-	 6PAvsszGNSdBivIBeG5vDhSHB5tRoqFjjni9cNMLnMGpy3q6YCq9PfBlr5DcTEwwJumbr
-	 uZq+BSJgiCdsA/FxQCB8prVttxXfGhXUjL4QU1nkb5cLYvE9jiPSEW8Ubb94NaxF5b3bR
-	 xntOg2QxgsZRJfT1ln9uzO9l2kWDnEqWHgwcEq7tVbqHnEE9wl2h82q9P/w9ZEf2xuIKW
-	 tvZdAj0wknq4I1Qbht3HzcvFg1/GQOrIhXvDyaC8r3MlkcESo/sb4Q+k1tuvEsFGhow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798378790;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=DgyLCdDBr8FAmVOZyGTM+ol4n1XyqO3txg13I/ZV2DY=;
+	b=VDb6Aeh/rwBedxFyrXzyvhiXB8Fv9PL14HMw2i3Wbaqe+RHWOApe97S6vOc1HAcR8Yt4
+	 OFgwTHc63lwwL5dmyWEvWokm2wMSV11gb46+h2iIuEV9XzuWoSbWFd6RpDMru2TQOirr8
+	 XkG/HNr81yjfqylFYRXh9FFjRhnPiItxPRPe/XRAGBxnNCtif5jft54mQIHWv+J3UYcXr
+	 Eflen/4rbx7xkyrz8eI1656/rcN58+zLLBWwwDi9lzCmgYA2Fd6SPgUwpy6NUq+jxJHGq
+	 D9V+cLI2ZSUezA1Ob0Smu/A8Cp6p5kNMb06IBauG7FugYZhRFHbDXXXxry+rBMHuZeA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RUvbmYLn;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.43
-Received: from mail-yx1-f43.google.com (mail-yx1-f43.google.com [74.125.224.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ti2p+4i6;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00658606A31A
+	for <stable@vger.kernel.org>; Sun, 27 Dec 2026 13:39:49 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ti2p+4i6
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798378789;
+	b=OnWf2hwX/HaM9xyE8oKBjoisnO8dmnC35WJlKpYFwuNdjocDv1kTSQPI3a7Fqjt2r08n
+	 b5DjUElFLHjpfL677oU7HLjO0gY/7kScwTbWOeEHBGGBAovc91g6t4ktr3zQ3rrU0yPmn
+	 M2fIsbTeOjI4f6Zr2NCQsnaBDFf9SvjPIiH5sNWXFOrbceFJuftVpH6H/xuBIu2aXSN3r
+	 SzPDfRKdNr40gr57+/iLQKiIy4Wip+qVfF2nJkC3jxEK0MnC0NwLkZvgcilg28sbnp4PO
+	 sHZCK8mbe/alYLE1Nh8fxlVgo+SsiXIGguzIMHeHgSx+Nm1jLaz/ONVw96EfUN1Tthg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798378789;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=DgyLCdDBr8FAmVOZyGTM+ol4n1XyqO3txg13I/ZV2DY=;
+	b=aHOLyhhC7351KFCJxsoSXorQRXHBvJqfX6mWbeiLNju0tuIV8DEcgTvhSn3qWP9AY6Hv
+	 DmDfJaDfK1aWHWXvg+6jsn1rPOzaADyenWb0NioMYb+/kddYIR6moAcypd6df1WunKHak
+	 u0oR1K5BhmdOVm+I8o1m72wDXmCrqLxtmoFn55zb6KU/aJem5r8Bc9Lrcs4gkAjx9ZvNP
+	 jvkPifgA1ET0SIfN+14s4w/3hY5Ajyz5XWRisO+CsJXRpcL8dnmtKEjK2pCrOPXtA3c4j
+	 h9neEZGb9yXavOp81vT33/4YEvxQWaVcnDMQGC9i4NI4oR8d6Vw5hbRH8K39NfkrQCg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A7FF606A31F
-	for <stable@vger.kernel.org>; Sun, 27 Dec 2026 13:38:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A7FF606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RUvbmYLn
-Received: by mail-yx1-f43.google.com with SMTP id 956f58d0204a3-681e5bf3614so3978073d50.2
-        for <stable@vger.kernel.org>; Sun, 27 Dec 2026 05:38:57 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798378736; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Q6WjoxJ0ucOdr6wUdfLmDm1CCxUt/EXcRlGS9H+P37kQNioFTO0/r48cYNGzpFPjvf
-         DqlfCpRyoVcexbMX74S2xnjoKqr46whtcjptMr5q9DSM912kq6cesCmpFNNjKWX8vFFy
-         kXGYShFPOtUFo/Orz88RDVRE6nhB4bjM+kEFzm6UHx3vmxf2FUf+AJUInkL6LH3KPCyi
-         EmZn5tPoUHvQq2B1vhzdg7d30jFRy1K6iYL9lkhnqsJ1Ia3xevxP9czVQ3wkIJMPiq3a
-         hOSHVxWPsv6mAZcim7Qw3fHpgzumVXDF93SbxbtrQC/4JoUP2Mm0kLq6ZVoNO5ZFrASU
-         Dl9A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=7uyALKfNf3oi4rv2dGPFKPGhgQnJ/Zf4DnvgNMtuYso=;
-        fh=of+zS5lA6hGxoia6u8j0wFohHqsYLQGOey9QElyQcuo=;
-        b=o8q5j190ZW6F4ZqTwKVnCWJ0SViLaQt/ogcicR9ootbc8dFXRxOayQfn93lltxjKoM
-         LXr9afSRyrDA5yPGPVR4bBlm8KsLndClqaO9DJOBSjBt4PnGIqURhMS6ErbXDkBpmWYG
-         9gRaEFa3oarbXYF06gT6Mqafxm/nVgeUMoz1nO0DUqWCOj1HehJDJj99rPpZ2PLc88AI
-         Q9fglSaEfK/OM+Xr56qdBhjSOfXUtfn1OyVRLluZaqooRPbmoRwq5lPFOUl0aEm0sumC
-         L9tkkDm50zFb1BGVeYMlR/nn1T7zIEisOnut4gc9jmAhRnHisckYdu5KHU5ahonBZnah
-         imMQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798378736; x=1798983536; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7uyALKfNf3oi4rv2dGPFKPGhgQnJ/Zf4DnvgNMtuYso=;
-        b=RUvbmYLnCOZgdY3N4HlOmf1Zo0C6s1U6j1iNc3UozaM0Xy3IEMoa5i/MkKBi6wLWIc
-         8gLUE3geSPyoJ2NaZ+y9mBEA4ZDgE/OHKe+15WL/bYbLgUZJpyXL4Uqy4UFoDzVXpiE1
-         t/Wu+Tj8/tQM0hMm9BPAPexXFet+S3NTJFDMbRq4oetKFAr+mznicCghcSPJlVVe9Csz
-         5AUU16FNHOt+ukFxIYAoXPnIIJhlVwNuZwRqP1YLHmzyRU+BKmGcW31j+5gsou2cmu9d
-         ainGRFa0Kn3qBHTOvxD/PAbyayt9h259aG4MUstn8eOpMMe1p2hjhm1qBVsHA8SwB2eI
-         iBiw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798378736; x=1798983536;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=7uyALKfNf3oi4rv2dGPFKPGhgQnJ/Zf4DnvgNMtuYso=;
-        b=OzXAYnyTf71f8XdbrlO/DXhr0F5PEe0hjcE1zu3zF1PVcDbpqtVd7dkaZIrG6afPI5
-         33j5W3dme1P0hoOW+XBW2wiwbvrG3DDz5M0/JsBkgIbCGR8d+3JogWbwPifNdK8IaqU6
-         tyPd1Jz9CEoqkb5WXNn3lcAU6/nWIGmBTaFjPsZzlgHwuENezQx0s7yDSsCP8STrguUJ
-         gZppHJrZTYrXMtOQk6LxxZwqe/5TYkEFHes4GHbcmW6GCs8eFwv7LNP5jlDl19lPaI8k
-         uFC7gN16xabtnVq2PXB+pJSW/X2sYpCBvhZ+HrkxkJ3vm9B3EA2ChIII3LSN9YMr6FoT
-         hLVw==
-X-Gm-Message-State: AB4q+uEtuJteaxjKk5/FeXKMX71sQ88MnDdh4FoXu55Jqk/yhqsr1zV6
-	0eoL2Zc6x5wwFoamgrobcdIfuUHFeSK0Z+zjGcq7P63IkDlOKrVVwdJpMtjfEWiqM/Co2G2MQ+G
-	iCrXMte982HGqdtllc7/O2jfGiGIKsG7BOIiFkDU=
-X-Gm-Gg: AZFdTZfAi80t52R18x450WuJ39EM4iZ8EvYCBW7GzXgbLbbfxr9LZAOwCDHw4spvwhT
-	1AiUhutqLoMkj0Qm3Ru1uxyXkEqu+ZnNMtt3IUI+ClnrdVT2Sl6OjMEtHUdPVytGUBnB5mdWA4y
-	21zBC3HpfpdQtu1SMFpaNtRkHFlI9LJ99EPIYIRo4sE7fhi3l/MDOijxCWfoq/V5D/8NH8NcfW6
-	KrsiqAwCagtOJDVVdNQCM4pX1/m1oNDRfYx9TazclefXBIP9kuPFXb3VKzCQH2bS7yL3+YsyL1O
-	SQ9OfI8+EN2+I8bJrz6qcLssKbT8xp8C5yBGBoL/uuenLNy7JcFU5NYyWqyqo3P+gDWp8putnzu
-	Akzfc20FdK+YO6zl7vl0M0ciEZgEb1aWcpRhgSrGNWZSJQd9T2d0Ta5ZLxtURvW+yrVNX36dQ8h
-	/yr5n1wfGCwNkwPmHj1EpCevqVHwRMg85b4opWZoQOplEBz9txz2jBQ9LCjaMSuwI1YHHlOy7It
-	TJqMZU5Ib2uzlhzrPtELu/z8X7ER7tCfZg=
-X-Received: by 2002:a05:690e:1243:b0:682:16ce:f77e with SMTP id
- 956f58d0204a3-68216cef8c8mr3785665d50.93.1798378736412; Sun, 27 Dec 2026
- 05:38:56 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id BF3391F000D9;
+	Sun, 27 Dec 2026 13:39:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798378789;
+	bh=DgyLCdDBr8FAmVOZyGTM+ol4n1XyqO3txg13I/ZV2DY=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=Ti2p+4i6O4QJ/4RJhCzlAtP4mQ3XyGdtzzir9AlKOTo9aZ/1ro7UE5ncJzN4iEUnS
+	 8C9Vw2juz4/gBvivtBR3HLF3zgQ7X3w3sXXMBs+JxIFaKK9ONJEXtABulUtAqGsdQX
+	 RC//EmCiPJzU2WQHQS2yq8Rhqfzu7IZB4C3eaIk6iws3oSU4DJYPP6NzNo+dHQi1Mu
+	 KI48EUUBv3QXVwtS/g7sHLpWFfh/X1sWM0YKWlq4in/Smjb3bsK6lwXyfphyzMkASw
+	 BfWN9FVznI56VbO4n8chuUGb+9ZXG0NaImUo1sgGWJ5eItE4yKPSYuDwKZ//+WhHlg
+	 1NTQhiDUBiV6Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 23F1F580AA;
+	Sun, 27 Dec 2026 13:39:48 +0000 (UTC)
+From: Dmitry Bakhmatov via B4 Relay <devnull+desmitry.gmail.com@kernel.org>
+Subject: [PATCH v4 0/3] drm/amd/display: Flips that wait for the longest
+ frame with VRR
+Date: Sun, 27 Dec 2026 18:39:45 +0500
+Message-Id: <20261227-amdgpu-vrr-flips-v4-0-a89a17af9bf2@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -101,145 +84,138 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Valerio Ruggeri <valerio.ruggeri@gmail.com>
-Date: Sun, 27 Dec 2026 14:38:20 +0100
-X-Gm-Features: Aa3M54o95bObyWf86mCxM6154SYWG4UgD4Wrgwwl9AVmnB0_SNEKnbatmgFF4JE
-Message-ID: <CAEhxtxZ21C6Jdaf0xioFUkvZtjXiVAH_54K8c2hxCPFF4u-HCA@mail.gmail.com>
-Subject: Please backport 7e51399bf330 ("iomap: cap DIO reads at the last block
- of the file"): it also fixes a false -EIO on XFS
-To: stable@vger.kernel.org
-Cc: linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	wozizhi@huawei.com, hch@lst.de, brauner@kernel.org, cem@kernel.org, 
-	djwong@kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4XNSw6CMBSF4a2Qjq3pA6E4ch/GQWlvoYZXWmg0h
+ L1bcEKM0eGfnPvdGXlwFjw6JzNyEKy3fRcjPSRI1bKrAFsdGzHCMspYhmWrq2HCwTlsGjt4DEI
+ wmsnSSKVRPBscGPvYyOvt3X4q76DG1VkXtfVj757bz0DX3Q8+UExwDoJQU5REUHKpWmmbo+pbt
+ PKB7YH8C8AiUOTcMJBKcH76BPg/gEdApCUoURRcabEHlmV5AVezllZEAQAA
+X-Change-ID: 20261226-amdgpu-vrr-flips-e88216abfacd
+To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>, 
+ Rodrigo Siqueira <siqueira@igalia.com>, 
+ Alex Deucher <alexander.deucher@amd.com>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Matthew Schwartz <matthew.schwartz@linux.dev>, 
+ "Mario Limonciello (AMD)" <superm1@kernel.org>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ stable@vger.kernel.org, Dmitry Bakhmatov <desmitry@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798378785; l=5354;
+ i=desmitry@gmail.com; s=20261226; h=from:subject:message-id;
+ bh=hSPaV1Gl6whF19XOcQQ11L0htqAxHBteVbJjUPshtEg=;
+ b=5rE5l2vCPEqRhVx262rPPbhJrIvpxrY8FILA5A2iBegMGdTSFTs4EWatcmNC41C2seYLcPv6G
+ 7ycUhLJsfRzBjMgFXXZ6lkmuc1Aoocr1Fg/RAF7sM3xGfA4p3uIpHCw
+X-Developer-Key: i=desmitry@gmail.com; a=ed25519;
+ pk=lJv59z4AIW1AfI0D9dlxK1pliw24aDiWFTmi63+OrQI=
+X-Endpoint-Received: by B4 Relay for desmitry@gmail.com/20261226 with
+ auth_id=2000
+X-Original-From: Dmitry Bakhmatov <desmitry@gmail.com>
+Reply-To: desmitry@gmail.com
 
-Hi,
+With adaptive sync, two things make a new frame wait on DCN for up to the
+longest refresh of the display, 33 ms on a 30-120 Hz panel:
 
-(I am sending this again as plain text. The lists refused my first copy
-because it had an HTML part. Nothing else changed.)
+- since 7.2, a flip that is queued right after the one before it;
+- a flip that comes while BTR repeats a frame, for instance the first one
+  after a key press on an idle desktop.
 
-Please backport this mainline commit to 7.4.y, 7.3.y, 6.18.y, 6.12.y,
-6.6.y and 6.1.y:
+The first showed up as a stutter: a compositor that scans out the buffers
+of a fullscreen client directly commits right after the flip event.
 
-  7e51399bf330 ("iomap: cap DIO reads at the last block of the file")
+The third patch is about frames with more than 8191 lines.
 
-It has a Fixes: tag for a6d3d49587d1 (v5.15), but no Cc: stable, and it
-is in none of these branches.
+Tested with 7.4.0 on a Lenovo XiaoXin Pro 14 (83LR, Radeon 880M, DCN 3.5,
+eDP 2880x1800, 30-120 Hz), some of it also with the sync near the end of
+the blanking, as in CVT-RB2. A small program is the DRM master, flips
+between black buffers at given moments and compares the timestamps of the
+flip events. It can be shared.
 
-The commit message speaks of extra zero-filling and of -EFAULT. On XFS
-the same bug also makes a valid direct read fail with -EIO on a healthy
-disk, and the error stays after an fdatasync(). No I/O overlaps in time:
+Flips that were shown only after the longest frame:
 
-  pwrite(buffered, 100 KiB at 0)
-  pwrite(buffered, 28 KiB at 100 KiB)
-  fallocate(FALLOC_FL_KEEP_SIZE, 4 KiB at 160 KiB)
-  pread(O_DIRECT, 1 MiB at 0)      = -1 EIO     (expected: 131072)
-  fdatasync()                      = 0
-  pread(O_DIRECT, 1 MiB at 0)      = -1 EIO
-  pread(buffered, 1 MiB at 0)      = 131072
+  0 to 4 ms after the event of the flip before             0 of 3640
+  after a pause, around the switch of VRR, and on the
+  event of a vblank                                        0 of 4500
+  0 to 1 ms after an immediate flip in the front porch     0 of 3600
+  0 to 12 ms after an immediate flip during the picture   12 of 1400
+  0 to 4 ms after a move of an overlay cursor             10 of 1500
 
-  Direct I/O collision with buffered writes! File: ... Comm: ...
+Without the patches, 107 of 280 flips got stuck that came 0 and 50 us after
+the event of the flip before. The last two rows are what the first patch
+leaves open. That could be closed without any waiting: if a flip is still
+pending at VUPDATE, the interrupt handler could let the next frame end
+early, by v_total_max = v_total_min or by another manual trigger as soon as
+the picture has begun. I have not tried it, and can do so if you prefer
+that to the wait.
 
-The second write leaves a speculative preallocation past EOF, as a
-delalloc extent. The fallocate() splits it, and a part of it stays
-delalloc after writeback. The read crosses EOF, meets that part, and
-iomap_dio_iter() returns -EIO. With the commit, the read stops at the
-last block of the file.
+KUnit tests of amdgpu_dm: the new one passes, the others pass and fail with
+and without the patches alike. Built as modules, they link.
 
-I ran the program below on vanilla kernels, in a VM (x86_64, XFS with
-4 KiB blocks):
+Not tested: other generations of DCN, DCE, external displays, and the third
+patch on a display that needs it.
 
-              as released    with 7e51399bf330
-  7.4         -EIO           ok
-  7.3.11      -EIO           ok
-  6.18.71     -EIO           ok
-  6.12.123    -EIO           ok
-  6.6.166     -EIO (*)       ok
-  6.1.196     -EIO (*)       ok
+Investigated and written with the help of Claude Code (Opus 5.6 Max).
 
-  (*) without the fallocate(), and with the free space in pieces of
-      64 KiB: the "frag" argument of the program.
+---
+Changes in v4:
+- 1/3: Wait in one place, right before programming, with dc_lock held and
+  not longer than the shortest frame takes. The interrupt handler only
+  records the VUPDATE, without a lock and only while VRR is active.
+- 1/3: Record the vblank whose front porch a flip ends when the flip is
+  programmed, not when its event is sent. This covers what sashiko-bot
+  found in v3: full updates, a commit that is preempted, and updates of an
+  overlay cursor, which have no event.
+- 1/3: Do that for flips during the picture as well. v3 missed them: an
+  ordinary flip in the vblank after one got stuck.
+- 2/3: No change in the code, measured again.
+- 3/3: New, also found by sashiko.
+- Link to v3: https://patch.msgid.link/20261227-amdgpu-vrr-flips-v3-0-84bec8993cd8@gmail.com
 
-The commit merges cleanly into every branch but 6.1.y, where the context
-is different. There I applied it with patch(1), with fuzz 2.
+Changes in v3:
+- 1/2: Record the vblank in the driver again, under event_lock, instead of
+  reading the private vblank->last of DRM, which is written under another
+  lock and can be ahead by one vblank (sashiko-bot). It is recorded at
+  VUPDATE before anyone is woken up, only for displays with VRR, and where
+  amdgpu_dm_commit_planes() sends the event itself.
+- 1/2: That includes immediate flips. sashiko-bot expected a stall after one
+  on an overlay, where the front porch might not end early. I could not
+  reproduce it: none of 1200 ordinary flips after immediate ones on an
+  overlay got stuck, and none of 1200 after those on the primary plane.
+- 2/2: No change in the code, measured again.
+- Link to v2: https://patch.msgid.link/20261227-amdgpu-vrr-flips-v2-0-973f2eac8335@gmail.com
 
-This was found and tested with the help of an AI assistant (Claude Code).
+Changes in v2, all for defects that sashiko-bot found:
+- 1/2: Take the last vblank that DRM has counted instead of recording one
+  in the interrupt handler. It is known before anyone who waits for that
+  vblank is woken up, also when amdgpu_dm_commit_planes() sends the flip
+  event itself, and it needs no additional register reads.
+- 1/2: Drop the KUnit test. It compared two error codes and did not link
+  as a module, and what it tested is gone.
+- 2/2: Keep v_total_max of an inserted frame from getting one line below
+  v_total_min by rounding, and test that.
+- 2/2: Export the functions that the KUnit test calls, so that it links
+  with CONFIG_DRM_AMD_DC_KUNIT_TEST=m.
+- Link to v1: https://patch.msgid.link/20261226-amdgpu-vrr-flips-v1-0-7e801f9b0810@gmail.com
 
-Thanks,
-Valerio Ruggeri
+---
+Dmitry Bakhmatov (3):
+      drm/amd/display: Restore flip throttling with VRR on DCN
+      drm/amd/display: Let a flip end a BTR frame early
+      drm/amdgpu: Don't cut the scanout position to 13 bits
 
----- dio-eof-delalloc.c ----
+ drivers/gpu/drm/amd/amdgpu/amdgpu_display.c        |  8 +--
+ drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c  | 75 ++++++++++++++++++++++
+ .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c  |  9 +++
+ .../amd/display/amdgpu_dm/amdgpu_dm_irq_params.h   |  3 +
+ .../amd/display/amdgpu_dm/tests/amdgpu_dm_test.c   | 58 +++++++++++++++++
+ .../drm/amd/display/modules/freesync/freesync.c    | 18 ++++--
+ 6 files changed, 163 insertions(+), 8 deletions(-)
+---
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+change-id: 20261226-amdgpu-vrr-flips-e88216abfacd
 
-/*
- * A direct read that crosses EOF gets -EIO on XFS when a delalloc extent is
- * left past EOF.  No two calls overlap in time.
- *
- * cc -O2 -o dio-eof-delalloc dio-eof-delalloc.c
- * ./dio-eof-delalloc /path/on/xfs/testfile          (6.12.y and later)
- * ./dio-eof-delalloc /path/on/xfs/testfile frag     (6.6.y and 6.1.y; the
- *         free space must be in pieces of 64 KiB)
- *
- * "frag" leaves the fallocate() out.  Before v6.10 a fallocate() converts the
- * delalloc extent from its start, so it does not leave a part of it behind.
- */
-#define _GNU_SOURCE
-#include <errno.h>
-#include <fcntl.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <unistd.h>
+Best regards,
+--  
+Dmitry Bakhmatov <desmitry@gmail.com>
 
-#define KB 1024L
 
-static void must(long ret, long want, const char *what)
-{
-        if (ret != want) {
-                fprintf(stderr, "%s: %ld (%s)\n", what, ret, strerror(errno));
-                exit(2);
-        }
-}
-
-static long show(const char *what, int fd, void *buf, size_t len)
-{
-        long ret = pread(fd, buf, len, 0);
-
-        if (ret < 0)
-                printf("%-34s -1 (%s)\n", what, strerror(errno));
-        else
-                printf("%-34s %ld\n", what, ret);
-        return ret;
-}
-
-int main(int argc, char **argv)
-{
-        void *buf;
-        long ret;
-        int b, d;
-
-        if (argc < 2 || posix_memalign(&buf, 4096, 1024 * KB))
-                return 2;
-        memset(buf, 'x', 1024 * KB);
-        unlink(argv[1]);
-        b = open(argv[1], O_RDWR | O_CREAT | O_EXCL, 0600);
-        d = open(argv[1], O_RDONLY | O_DIRECT);
-        if (b < 0 || d < 0) {
-                perror("open");
-                return 2;
-        }
-
-        /* Two appends: the second one makes the speculative preallocation. */
-        must(pwrite(b, buf, 100 * KB, 0), 100 * KB, "pwrite 1");
-        must(pwrite(b, buf, 28 * KB, 100 * KB), 28 * KB, "pwrite 2");
-        /* Split it: writeback now leaves a part of it delalloc. */
-        if (argc == 2)
-                must(fallocate(b, FALLOC_FL_KEEP_SIZE, 160 * KB, 4 * KB), 0,
-                     "fallocate");
-
-        ret = show("direct read, 1 MiB at 0:", d, buf, 1024 * KB);
-        must(fdatasync(b), 0, "fdatasync");
-        show("the same after fdatasync:", d, buf, 1024 * KB);
-        show("direct read, 128 KiB at 0:", d, buf, 128 * KB);
-        show("buffered read, 1 MiB at 0:", b, buf, 1024 * KB);
-        return ret != 128 * KB;
-}
