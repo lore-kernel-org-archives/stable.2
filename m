@@ -1,83 +1,158 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.151
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798338553;
-	b=3AawT9FatI7XxhBRtI+8KvwIWTb3iFFKvBCqYEIgABLyu8Z9nDnnAlfk+YUYwA7Ak3nZ
-	 0gB4TMf/qrpoZTNnLe6Jn8QLS1KgYo4zJC6/J/jzSb2eZHYXLYGuPGAlMP2iP/pY4tXJY
-	 UcNEii86/J3jX0V8x4FvfrOO6P/E+TjiKIi89ufGRbHe6W4zyd1bC1gOB0Vt589hmsHFS
-	 VU3GDLmC71fieU81ap8orqoi4CEkvc/gTWTE2aoNSWcICpjqwjn1TXT+XA2Y6K3mBaJig
-	 EdyWU+lMUxPKYQpgHqLQ0We9pYYQQHwLnh8GVn2V9Fl8ATYAPjNbM4WIz9zHxDhJZ7w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798338553;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=shcGi/CZlYxZd5crWVA+Lg/f9hDtVCKuCbJgVEiFS3k=;
-	b=s4W5AtJho80bV/w9nLF77STVrjunSGwKNUnvUJ6iXgvSZfPgYawtDQCfsdjvOjcwXO30
-	 4Nk6su75aLjd8fLK+Dm6ZgWDG5RUE77WjjVDusUgdr1y5qiGDkZFX4nQTUWGk4jWHHLVo
-	 AX5R/IymdRxT5n5GtETnFDsVRXEi3GzqrhOF/eyXbOJnn/trCqLS0yPhglt69xS9v053V
-	 T+NMn1khN70rOfG07WCKJf9GAzBu1Bc5/bcDkisjTHjb+A1I3AfvR9kcDT6SWtbXho3A5
-	 bcVgmJfaVRePTInjRJum7rRyIpYt/QHXItz7Zadav+iJIknZzzSvb5j8sBpK65L5CCA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=FXm2RTFP;
-	arc=none smtp.remote-ip=111.22.67.151
-Received: from cmccmta8.chinamobile.com (cmccmta8.chinamobile.com [111.22.67.151])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 22A3C606A33D;
-	Sun, 27 Dec 2026 02:29:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22A3C606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.44
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798338559;
+	b=JQVHZGdkPw4IAB6rNHHS4gk5wTgWN/mx/qQlXNDd75+4kYBspmO2gAVCSSuppAzgMGIe
+	 ncs1ReE3unXBxD31XfJhRXEzbLzVGrSGJBlP5ysAwJfhTaZ3LMapu9qTmlJ9EVlwenfMf
+	 GY2WoSJ8NmoKnXJ7R/5AqJz2C3mgBLtsfP1FcJqGXC0mi8/XeJ594Ydwhf1BK9SUhnOPX
+	 +lVyRm50tJctUhwEpl1OBzUY5GZaQt/Mh0imLkw4im9lnE/SP5o1Yn9TGD5se83bemrFH
+	 CSz/o0mqks5Wsfp1nRyDI8uA96og909aflpDrrrBCB7k37r69qK+r+zIEvGkZGqEGEg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798338559;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=eJrRTaZbWJSbV0NN+dSU6q6W6ARuszF1QgOqv5mzGrg=;
+	b=u2JhVTdVD/6Fqq3L8hpcXaJXfVBvMg+vd4npoNkUio5HES0exetwsoGiH2tE8YmwhUK0
+	 sM9WTw2iajiH3Z1W4R0jGsIZoj2wGxDXFnJ2mqVQVBPyt06eDSTazV43jQ3tVefzNmOil
+	 Nr9lGlZGHGBqyUngoxwAhIFfUWYvq/cKt9No0IzGhtbFLZIYlMXSIQ9ge2AWZGtk0Udk8
+	 zycd5RUE7cyPRDQuqIJ+9cEOthZ0PrBcm/WCmovE7RvZJzKvZuoHCRWkW7/x9o2QdDQrA
+	 MOXKMopmPr0pL0geuH2ReJKgyD+hkRiqldL8FdSBDyw3bPTLd1DwaIKDGFXPtvf2GaA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bp.renesas.com;
+	spf=pass smtp.mailfrom=bp.renesas.com;
+	dkim=pass header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=nRG2WRdg;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.44
+Received: from TY3P286CU002.outbound.protection.outlook.com (mail-japaneastazon11010044.outbound.protection.outlook.com [52.101.229.44])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A672606A31A;
+	Sun, 27 Dec 2026 02:29:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A672606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bp.renesas.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bp.renesas.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=FXm2RTFP
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=FXm2RTFP76Y791bCPTh104He7HZjCRN/vNyrfrCewheKKsgJohvcbC48Xg1q0PGjmGWohFjAMaAos
-	 wNufJF1GzTjZ8i8798uGPvnxW/xeUR8We17SBV7l7QrsHcej1QBIIcep9tiF3upUpk5IhWpHHrcKWE
-	 DpfEjbNdNEzMjYOo=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app02-12002 (RichMail) with SMTP id 2ee26b3077ef2be-a9fa3;
-	Sun, 27 Dec 2026 10:29:04 +0800 (CST)
-X-RM-TRANSID:2ee26b3077ef2be-a9fa3
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from  (unknown[8.153.199.75])
-	by rmsmtp-syy-appsvr05-12005 (RichMail) with SMTP id 2ee56b3077e4b86-1194b;
-	Sun, 27 Dec 2026 10:29:04 +0800 (CST)
-X-RM-TRANSID:2ee56b3077e4b86-1194b
-From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-To: netdev@vger.kernel.org
-Cc: "Michael S . Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Kees Cook <kees@kernel.org>,
-	Jiaming Fan <fan.jiaming@hotmail.com>,
-	virtualization@lists.linux.dev,
-	bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH net v6 3/3] virtio_net: keep the XDP program across suspend
-Date: Sat, 26 Dec 2026 18:28:52 -0800
-Message-ID: <20261227022852.12286-4-yanhaishuang@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261227022852.12286-1-yanhaishuang@cmss.chinamobile.com>
-References: <20261227022852.12286-1-yanhaishuang@cmss.chinamobile.com>
+	dkim=pass (1024-bit key, unprotected) header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=nRG2WRdg
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=AoKbM60f88KXQAUXzoBQFKYuqauUxOuwuzzsEVMmcGZc2yVbIAjpBl5HX3GrLxZviDQWLmbI5ki/6vUXtImhJYPtdgAvfYTPc+JhTMp1n4jrXCcMLKDyynq649fgzBlD7QrqKYWBxfVYJSgc6C6z5Um204BaW0+5cj9NLiw2D2eVWN0fNV1cW39DhLNofO0pXhLc2TGU7pEroonJW1rn+lZiyq5NBEhdTKdSXsqWMpEBPxah2CbY8aI9c+pCX4ip1EEE4MM7l5QXR2gs9EwnrjIkdq0xFJUSfE4vfoRl0Egpz9t4DXvTXXnwPGIOCku+Xfm+DI4eR39s2Sn8i5Ja2Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=eJrRTaZbWJSbV0NN+dSU6q6W6ARuszF1QgOqv5mzGrg=;
+ b=Tr0/2dD0byPllya1iJoTmzJE6oStDsqyaITfElxmoW7sEr6wkjLOKqCfcjTBMEcmoqiWW5YIJdOD6SKDYlw/ToYkYlLxFHdHGF0LApcw+S5S0q9HRu8umMotQwEgQSiXqa6leIgn2pUxZ7XhJ1w2cZUU1OKnD1xdz3U7Xt3T9qMd8wus5P+zzoeacPxJ8/WdL73tawXKd+QvZv7mCsuBsBTM2CRw2CV5eCKbmzWchijuZeYw9ACTIKoKLGXY7m5/omhffSOTDh5ozJ/pAr+nGU0VDLVQ8O1TofYPXW7MixspAj73Dl387VWuQe+L4ak7nA3t52u3YKAZAbML1lSg8w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=bp.renesas.com; dmarc=pass action=none
+ header.from=bp.renesas.com; dkim=pass header.d=bp.renesas.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bp.renesas.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=eJrRTaZbWJSbV0NN+dSU6q6W6ARuszF1QgOqv5mzGrg=;
+ b=nRG2WRdgkK8Y49OCCuV0pyEQZ5g00OTMt0J/RpfO4mj5hfVB6LoYmUkFxR/vjYqZn4E+XKNZ6yMlpXvh0uD4xUjRCYVibudzf6RCbeN6HJUMKrxfQy9v5CTsqGrnc4ZZQGLXtA/E5rK98lNHIkK77ekih3jTugxZhDWz81ttX30=
+Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com (2603:1096:400:e0::9)
+ by OS7PR01MB13878.jpnprd01.prod.outlook.com (2603:1096:604:36b::7) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Sun, 27 Dec
+ 2026 02:29:14 +0000
+Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com
+ ([fe80::145b:b854:162:2e7f]) by TYYPR01MB6603.jpnprd01.prod.outlook.com
+ ([fe80::145b:b854:162:2e7f%4]) with mapi id 15.21.0755.013; Sun, 27 Dec 2026
+ 02:29:04 +0000
+From: Biju Das <biju.das.jz@bp.renesas.com>
+To: Andrew Lunn <andrew@lunn.ch>
+CC: Igor Velkov <iav@iav.lv>, Willem de Bruijn <willemb@google.com>,
+	"netdev-bot+sashiko@kernel.org" <netdev-bot+sashiko@kernel.org>,
+	"hkallweit1@gmail.com" <hkallweit1@gmail.com>, "linux@armlinux.org.uk"
+	<linux@armlinux.org.uk>, "davem@davemloft.net" <davem@davemloft.net>,
+	"edumazet@kernel.org" <edumazet@kernel.org>, "kuba@kernel.org"
+	<kuba@kernel.org>, "pabeni@redhat.com" <pabeni@redhat.com>,
+	"shenwei.wang@nxp.com" <shenwei.wang@nxp.com>, "f.fainelli@gmail.com"
+	<f.fainelli@gmail.com>, "kmehltretter@gmail.com" <kmehltretter@gmail.com>,
+	"xiaoning.wang@nxp.com" <xiaoning.wang@nxp.com>, "netdev@vger.kernel.org"
+	<netdev@vger.kernel.org>, "stable@vger.kernel.org" <stable@vger.kernel.org>
+Subject: RE: [PATCH net] net: phy: realtek: restore the RTL8211F interrupt
+ enable on resume
+Thread-Topic: [PATCH net] net: phy: realtek: restore the RTL8211F interrupt
+ enable on resume
+Thread-Index: AQHdkXK+EJ6x8M7QJEa+aSLa0aPOy7dnw3SAgAHPBICAALzkcIAB9saAgAPeeeA=
+Date: Sun, 27 Dec 2026 02:29:04 +0000
+Message-ID:
+ <TYYPR01MB6603B10D5CCA595EE9E237B28623A@TYYPR01MB6603.jpnprd01.prod.outlook.com>
+References: <20261213-b4-rtl8211f-iner-v1-1-43b0b9e619ac@iav.lv>
+ <179734835269.3136.6403872952382996258@kernel.org>
+ <20261215-194226-re-c732d033@iav.lv> <willemb.10497252ac82b@google.com>
+ <20261221-010353-re-willem-rtl8211f@iav.lv>
+ <5ba57380-ee4e-4b15-86a2-02d687d060a6@lunn.ch>
+ <20261221-194200-re-andrew-rtl8211f@iav.lv>
+ <TYYPR01MB6603073A9B6F8BFC57EA972E86592@TYYPR01MB6603.jpnprd01.prod.outlook.com>
+ <a0dfa889-09de-4b78-aa34-af7ab981d303@lunn.ch>
+ <TYYPR01MB66032190E7B8C4CE3E4899698627A@TYYPR01MB6603.jpnprd01.prod.outlook.com>
+ <604f4fb3-1a87-413b-a4f3-a4eb0c9fa903@lunn.ch>
+In-Reply-To: <604f4fb3-1a87-413b-a4f3-a4eb0c9fa903@lunn.ch>
+Accept-Language: en-GB, en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=bp.renesas.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: TYYPR01MB6603:EE_|OS7PR01MB13878:EE_
+x-ms-office365-filtering-correlation-id: 84d7c591-1992-46e0-6ee1-08df63c12d03
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|376014|261223233116899003|366016|23010399003|7416014|1800799024|11063799006|4143699003|56012099006|38070700021|22082099003|18002099003|261026121527099003|261026140227099003|261028144727099003|261022075727099003|261022105027099003|10067099003;
+x-microsoft-antispam-message-info:
+ tG2tX4MUEH5kRSeSmx+m9rVgtrQC/bG9ZWqmcjaavPQt4X6TOKwLW7NTqAdMQ/dwfpw3VFcZHjcTUONQQuQE9mkt9cMFrShUcqVhrcI7XIbFNwk7H+5PmivweChCEsLJlWrBNLjo3rFPNcIp8mFIpplQrSR9V+0yWjcy3xYYNRotvGox48THrgCp99KzNptO/URxwVDsOpMXijRmQziGqKHzh44JmHSCiOIbp3DeibTkTJgrQJhIXWBYf7OinC/DVXYchZlmSk0wgBeDJS2YFp9VFD7TN7lKWrx7QMLDvUcNYUr6aZInGRroegB6xa1fno0OaToGaFMqBXVgSJgEZSW4zWoz7u6wJDlSgZVfRoWYfu4IKAVUz4fI2SALnhjI9sXPYSrKOavO+6Xyi9Q4ty+urUYXGmjxHI+mUzFxtbz2z6CpsfJzALmtbuasgfd2IFOeA7hJtsimXA0943ooCQRDoaXAHGbFk8TNTxZLBBDMNW8NvXBbwDGvessuTBZ6elqjzDU2KCPX1q3ZUmIk1G0lVw3abaEcNQnbZeeHNgiohtH1Vk7kh0fcVQUjHPcCAybSM1Pf1WujU2VKM/0B91Mo6HirGb7l6SvRhkrSqwDuLnl/ANhXy+lGSTJzh1OQdjIoqVveu6008iBLHPwDGLOR/betDuuuvnF58XjtEV2/mMKYOTRizBpGfDgRl7gO9KM+P8UIN61yHO45oTD5b8oqd18MqfRWd0xAfkSxGRY=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TYYPR01MB6603.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(261223233116899003)(366016)(23010399003)(7416014)(1800799024)(11063799006)(4143699003)(56012099006)(38070700021)(22082099003)(18002099003)(261026121527099003)(261026140227099003)(261028144727099003)(261022075727099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?kGyFV97k6Liy+tIZhPl8EOPsyGbUhheWlYancjjkBWSSMc3/XlNrACeB0vqK?=
+ =?us-ascii?Q?ajNth++bzdGJ8J9dtmYrkniBMLSK79SAhJGkuRWjButtSqJubs40yOZrPhzf?=
+ =?us-ascii?Q?v2IOyJ0Kjf1tyx0EHSpz/cphwnbwKbaKatSCTuWhhDmPHJOyiNr1vniUmBnt?=
+ =?us-ascii?Q?YfUmg1Sg578/iox1Z6phgNVw69lVHhZeWvVLF1jT7rURMHLUW4JPV0rUazad?=
+ =?us-ascii?Q?XJC8/A7yoBs267MSYeJLeXERq29PiZKqIj/rZQpLoDvzrIqHRirI/w/sR5yF?=
+ =?us-ascii?Q?vuHwQw+A/sVPC+0ry6YII+vQ0qDWpV7xss9mbXZL5HAmiMGono6byp2/bU2j?=
+ =?us-ascii?Q?Vv19DN0hsSGxWAhFD7PEGUjITKyzmMmr+OVM47J5SJfhSpts+63gC+xKX5rz?=
+ =?us-ascii?Q?jQmdGi+1J+afWg3uv1j1E+qvty93WhQVYjTTiBDP6bOSZf6NZrpv5qtgps9B?=
+ =?us-ascii?Q?QMQL4Sl9XHrXdDDcayGyfzVPCPhtrz1p5UWgw+eMMy/ldbUXGD6ayYiYPs0A?=
+ =?us-ascii?Q?Lo6mlKz+4IDmmIaUNzfVQZysOe2xluSe8xCYDw5wDj4/12G84tV/WZSrvXrN?=
+ =?us-ascii?Q?T5bWrpDGpc7rGbrE/C3iELi2poIKxVj5YDYzYH1m7IoH1zkMiEB8Iqc36UBS?=
+ =?us-ascii?Q?WcDDOyeiEMnYFwWMy48qaoJ7uRN4d1KESJpZlCIcIcMe5Yo2Tx1bvJcfWfKu?=
+ =?us-ascii?Q?H4InA/BEvFq19i+iPVi1igvvntcL6p3zyQdqXWfhsjTTaylLkuWXvEsOBUde?=
+ =?us-ascii?Q?yCb2pv8vevZhz5b7pHdczwp3LT4PyURVRFnNMSskC4tNBP+HGVsMw3CabCn4?=
+ =?us-ascii?Q?C1ap8eX+zQ/KG1LnVduqz0Gjk1OO+VxzqE/PR8Lw3KGVkZZPo5h8MWEZD+AQ?=
+ =?us-ascii?Q?NqvvQZziG6Y/jpf6PO1Fgh7fLbi37FS5f8MozYiOEtmrnEVs9/YvTLyAwfwQ?=
+ =?us-ascii?Q?5a/Lc3WREbD1JehHMlL8H4gHPLXyfMZ6Po+zB55YdWAfBfACSqCCIKWRw64P?=
+ =?us-ascii?Q?sepy0ym6ZtvmR7UL6XVf/PLD4TPccvbtWVKYcS9KPMohDHPpVZTN/n9T4mAC?=
+ =?us-ascii?Q?zWGBsHZgBub8wgfwM5StBGs1dLRlGs1H66XSEgo68ocntn1G7/TQj3a665Hz?=
+ =?us-ascii?Q?CxnAP1rOeW8me+ZMmis5nz89kDRUrZPgjlzei66Wk2J6WWNSGxcslHrE6267?=
+ =?us-ascii?Q?FVwtNOCCsQzWg6mlLG4xXgSJfvUBJg2uHH3RojwqEnLh2fr5ewVFb/zZ0C5K?=
+ =?us-ascii?Q?q/ZPlBMWZ/G/0DC4CZglBsdFfEYWDXzb2Mr0pnVRWpSiOI/nfjC3dwsL3y3+?=
+ =?us-ascii?Q?ESRDC8PZt/pFzBS6kUGv++5GnZXhah6csWGRz0x1bkq2IShHSeIFd3m/BZmz?=
+ =?us-ascii?Q?QvN2GWTqbqMHRwZdnR/nrCbYGINKdyScUgtyeUUhU5+Y7Rp5g/aEn6T7yiA7?=
+ =?us-ascii?Q?uZOe458GZQ+51o4WXDJ6VhAoqsXClz+mCpHJx5pfq4dYl8aDErd7NLGGPCNm?=
+ =?us-ascii?Q?85I4pRXELupH8hVGWaTQ010KpDva6IWZp6A6gBcF9pT9HCOziWB4lAKaZ3yG?=
+ =?us-ascii?Q?0mP7HWU2VIaMgA/q/k8Sr+AHNJX/oSI17y+m6MyKa+nE1a7aa8y6HbeZrQCl?=
+ =?us-ascii?Q?tEw0VEEuCLuM5Y0OW0WEz5GUYn2ZXcfhrq+XLDQWkqGmbhMqWfzM9i9eQBzt?=
+ =?us-ascii?Q?o+ja26QyTwm7wPG/D3wr9KV1TxHMBmhi5eyq5m+wH7Pv+lU6ilrF1pIJ17L6?=
+ =?us-ascii?Q?v++33nr6jg=3D=3D?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -87,358 +162,57 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-
-virtnet_freeze() frees the queue arrays, dropping the XDP program with
-them, and virtnet_restore() allocates new ones without it. After resume
-packets bypass the program (e.g. XDP_DROP stops dropping), and once it is
-detached, "ethtool -K eth0 rx-gro-hw off" fails with -EBUSY. AF_XDP pools
-are lost the same way, and closing the socket oopses in xp_dma_unmap().
-XDP_REDIRECT to the device during suspend can use the freed arrays.
-
-Keep the arrays and only delete the virtqueues. Do it in the RTNL section
-that detaches the device, so that it is present only while it has
-virtqueues. While it is not, ndo_xdp_xmit() fails, and a program or an
-AF_XDP pool can only be removed.
-
-Found by code review, reproduced in QEMU with KASAN. With the fix XDP
-programs and AF_XDP zero-copy sockets keep working after resume.
-
-Fixes: f600b6905015 ("virtio_net: Add XDP support")
-Fixes: 09d2b3182c8e ("virtio_net: xsk: bind/unbind xsk for rx")
-Cc: stable@vger.kernel.org
-Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
----
- drivers/net/virtio_net.c | 146 ++++++++++++++++++++++++++++-----------
- 1 file changed, 107 insertions(+), 39 deletions(-)
-
-diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-index 091e26caaee8..19b9ac68d37a 100644
---- a/drivers/net/virtio_net.c
-+++ b/drivers/net/virtio_net.c
-@@ -521,6 +521,7 @@ static struct sk_buff *virtnet_skb_append_frag(struct receive_queue *rq,
- static void virtnet_xsk_completed(struct send_queue *sq, int num);
- static void free_unused_bufs(struct virtnet_info *vi);
- static void virtnet_del_vqs(struct virtnet_info *vi);
-+static void remove_vq_common(struct virtnet_info *vi);
- 
- enum virtnet_xmit_type {
- 	VIRTNET_XMIT_TYPE_SKB,
-@@ -1690,6 +1691,15 @@ static int virtnet_xdp_xmit(struct net_device *dev,
- 	return ret;
- }
- 
-+static int virtnet_ndo_xdp_xmit(struct net_device *dev, int n,
-+				struct xdp_frame **frames, u32 flags)
-+{
-+	if (unlikely(!netif_device_present(dev)))
-+		return -ENXIO;
-+
-+	return virtnet_xdp_xmit(dev, n, frames, flags);
-+}
-+
- static void put_xdp_frags(struct receive_queue *rq, struct xdp_buff *xdp)
- {
- 	struct skb_shared_info *shinfo;
-@@ -3171,9 +3181,6 @@ static int virtnet_create_page_pools(struct virtnet_info *vi)
- 		if (rq->page_pool)
- 			continue;
- 
--		if (rq->xsk_pool)
--			continue;
--
- 		pp_params.order = 0;
- 		pp_params.pool_size = virtqueue_get_vring_size(rq->vq);
- 		pp_params.nid = dev_to_node(vi->vdev->dev.parent);
-@@ -5817,18 +5824,26 @@ static void virtnet_freeze_down(struct virtio_device *vdev)
- 	flush_work(&vi->config_work);
- 	disable_rx_mode_work(vi);
- 
--	if (netif_running(vi->dev)) {
--		rtnl_lock();
-+	/* Under RTNL, the device is present only while it has virtqueues */
-+	rtnl_lock();
-+
-+	if (netif_running(vi->dev))
- 		virtnet_close(vi->dev);
--		rtnl_unlock();
--	}
- 
- 	netif_tx_lock_bh(vi->dev);
- 	netif_device_detach(vi->dev);
- 	netif_tx_unlock_bh(vi->dev);
-+
-+	/* Wait for running ndo_xdp_xmit() calls */
-+	synchronize_net();
-+
-+	remove_vq_common(vi);
-+
-+	rtnl_unlock();
- }
- 
--static int init_vqs(struct virtnet_info *vi);
-+static int virtnet_setup_vqs(struct virtnet_info *vi);
-+static int virtnet_set_guest_offloads(struct virtnet_info *vi, u64 offloads);
- 
- static void virtnet_restore_vlans(struct virtnet_info *vi)
- {
-@@ -5865,7 +5880,7 @@ static int virtnet_restore_up(struct virtio_device *vdev)
- 	struct virtnet_info *vi = vdev->priv;
- 	int err;
- 
--	err = init_vqs(vi);
-+	err = virtnet_setup_vqs(vi);
- 	if (err)
- 		return err;
- 
-@@ -5882,15 +5897,28 @@ static int virtnet_restore_up(struct virtio_device *vdev)
- 
- 	virtnet_send_mac_address(vi, vi->dev->dev_addr);
- 
-+	/* The reset turned the guest offloads back on, XDP needs them off */
-+	if (vi->xdp_enabled &&
-+	    virtio_has_feature(vdev, VIRTIO_NET_F_CTRL_GUEST_OFFLOADS) &&
-+	    virtnet_set_guest_offloads(vi, 0))
-+		netdev_warn(vi->dev, "Failed to disable guest offloads for XDP\n");
-+
- 	if (netif_running(vi->dev))
- 		err = virtnet_open(vi->dev);
--	rtnl_unlock();
--	if (err)
-+	if (err) {
-+		rtnl_unlock();
- 		goto err_destroy_pools;
-+	}
-+
-+	/* An ndo_xdp_xmit() that sees the device present must also see the
-+	 * new virtqueues.
-+	 */
-+	synchronize_net();
- 
- 	netif_tx_lock_bh(vi->dev);
- 	netif_device_attach(vi->dev);
- 	netif_tx_unlock_bh(vi->dev);
-+	rtnl_unlock();
- 
- 	enable_rx_mode_work(vi);
- 	return 0;
-@@ -5968,6 +5996,10 @@ static int virtnet_rq_bind_xsk_pool(struct virtnet_info *vi, struct receive_queu
- 			goto unreg;
- 
- 		xsk_pool_set_rxq_info(pool, &rq->xsk_rxq_info);
-+	} else if (!netif_device_present(vi->dev)) {
-+		rq->xsk_pool = NULL;
-+		err = 0;
-+		goto unreg;
- 	}
- 
- 	virtnet_rx_pause(vi, rq);
-@@ -5999,6 +6031,11 @@ static int virtnet_sq_bind_xsk_pool(struct virtnet_info *vi,
- 
- 	qindex = sq - vi->sq;
- 
-+	if (!pool && !netif_device_present(vi->dev)) {
-+		sq->xsk_pool = NULL;
-+		return 0;
-+	}
-+
- 	virtnet_tx_pause(vi, sq);
- 
- 	err = virtqueue_reset(sq->vq, virtnet_sq_free_unused_buf,
-@@ -6132,12 +6169,12 @@ static int virtnet_xsk_pool_disable(struct net_device *dev, u16 qid)
- 	err = virtnet_rq_bind_xsk_pool(vi, rq, NULL);
- 	err |= virtnet_sq_bind_xsk_pool(vi, sq, NULL);
- 
--	xsk_pool_dma_unmap(pool, 0);
--
--	virtqueue_unmap_single_attrs(sq->vq, sq->xsk_hdr_dma_addr,
--				     vi->hdr_len, DMA_TO_DEVICE, 0);
-+	/* Not through sq->vq, which is gone while the device is detached */
-+	dma_unmap_single(pool->dev, sq->xsk_hdr_dma_addr, vi->hdr_len,
-+			 DMA_TO_DEVICE);
- 	kfree(sq->xsk_hdr);
- 	sq->xsk_hdr = NULL;
-+	xsk_pool_dma_unmap(pool, 0);
- 	kvfree(rq->xsk_buffs);
- 
- 	return err;
-@@ -6152,6 +6189,24 @@ static int virtnet_xsk_pool_setup(struct net_device *dev, struct netdev_bpf *xdp
- 		return virtnet_xsk_pool_disable(dev, xdp->xsk.queue_id);
- }
- 
-+/* Remove the XDP program while there are no virtqueues */
-+static void virtnet_xdp_drop(struct virtnet_info *vi)
-+{
-+	struct bpf_prog *prog = rtnl_dereference(vi->rq[0].xdp_prog);
-+	int i;
-+
-+	for (i = 0; i < vi->max_queue_pairs; i++) {
-+		RCU_INIT_POINTER(vi->rq[i].xdp_prog, NULL);
-+		bpf_prog_put(prog);
-+	}
-+
-+	vi->curr_queue_pairs -= vi->xdp_queue_pairs;
-+	vi->xdp_queue_pairs = 0;
-+	netif_set_real_num_rx_queues(vi->dev, vi->curr_queue_pairs);
-+	xdp_features_clear_redirect_target(vi->dev);
-+	vi->xdp_enabled = false;
-+}
-+
- static int virtnet_xdp_set(struct net_device *dev, struct bpf_prog *prog,
- 			   struct netlink_ext_ack *extack)
- {
-@@ -6163,6 +6218,12 @@ static int virtnet_xdp_set(struct net_device *dev, struct bpf_prog *prog,
- 	u16 xdp_qp = 0, curr_qp;
- 	int i, err;
- 
-+	if (!netif_device_present(dev)) {
-+		if (vi->xdp_enabled)
-+			virtnet_xdp_drop(vi);
-+		return 0;
-+	}
-+
- 	if (!virtio_has_feature(vi->vdev, VIRTIO_NET_F_CTRL_GUEST_OFFLOADS)
- 	    && (virtio_has_feature(vi->vdev, VIRTIO_NET_F_GUEST_TSO4) ||
- 	        virtio_has_feature(vi->vdev, VIRTIO_NET_F_GUEST_TSO6) ||
-@@ -6270,6 +6331,11 @@ static int virtnet_xdp_set(struct net_device *dev, struct bpf_prog *prog,
- 
- static int virtnet_xdp(struct net_device *dev, struct netdev_bpf *xdp)
- {
-+	/* Without virtqueues, a program or pool can only be removed */
-+	if (!netif_device_present(dev) &&
-+	    (xdp->command == XDP_SETUP_PROG ? !!xdp->prog : !!xdp->xsk.pool))
-+		return -EBUSY;
-+
- 	switch (xdp->command) {
- 	case XDP_SETUP_PROG:
- 		return virtnet_xdp_set(dev, xdp->prog, xdp->extack);
-@@ -6401,7 +6467,7 @@ static const struct net_device_ops virtnet_netdev = {
- 	.ndo_vlan_rx_add_vid = virtnet_vlan_rx_add_vid,
- 	.ndo_vlan_rx_kill_vid = virtnet_vlan_rx_kill_vid,
- 	.ndo_bpf		= virtnet_xdp,
--	.ndo_xdp_xmit		= virtnet_xdp_xmit,
-+	.ndo_xdp_xmit		= virtnet_ndo_xdp_xmit,
- 	.ndo_xsk_wakeup         = virtnet_xsk_wakeup,
- 	.ndo_features_check	= virtnet_features_check,
- 	.ndo_get_phys_port_name	= virtnet_get_phys_port_name,
-@@ -6468,29 +6534,16 @@ static void virtnet_free_queues(struct virtnet_info *vi)
- 	kfree(vi->ctrl);
- }
- 
--static void _free_receive_bufs(struct virtnet_info *vi)
-+static void free_receive_bufs(struct virtnet_info *vi)
- {
--	struct bpf_prog *old_prog;
- 	int i;
- 
- 	for (i = 0; i < vi->max_queue_pairs; i++) {
- 		while (vi->rq[i].pages)
- 			__free_pages(get_a_page(&vi->rq[i], GFP_KERNEL), 0);
--
--		old_prog = rtnl_dereference(vi->rq[i].xdp_prog);
--		RCU_INIT_POINTER(vi->rq[i].xdp_prog, NULL);
--		if (old_prog)
--			bpf_prog_put(old_prog);
- 	}
- }
- 
--static void free_receive_bufs(struct virtnet_info *vi)
--{
--	rtnl_lock();
--	_free_receive_bufs(vi);
--	rtnl_unlock();
--}
--
- static void virtnet_sq_free_unused_buf(struct virtqueue *vq, void *buf)
- {
- 	struct virtnet_info *vi = vq->vdev->priv;
-@@ -6551,8 +6604,6 @@ static void virtnet_del_vqs(struct virtnet_info *vi)
- 	virtnet_clean_affinity(vi);
- 
- 	vdev->config->del_vqs(vdev);
--
--	virtnet_free_queues(vi);
- }
- 
- /* How large should a single buffer be so a queue full of these can fit at
-@@ -6692,6 +6743,27 @@ static int virtnet_alloc_queues(struct virtnet_info *vi)
- 	return -ENOMEM;
- }
- 
-+static int virtnet_setup_vqs(struct virtnet_info *vi)
-+{
-+	int ret, i;
-+
-+	ret = virtnet_find_vqs(vi);
-+	if (ret)
-+		return ret;
-+
-+	/* A new virtqueue has no interrupt coalescing */
-+	for (i = 0; i < vi->max_queue_pairs; i++) {
-+		memset(&vi->rq[i].intr_coal, 0, sizeof(vi->rq[i].intr_coal));
-+		memset(&vi->sq[i].intr_coal, 0, sizeof(vi->sq[i].intr_coal));
-+	}
-+
-+	cpus_read_lock();
-+	virtnet_set_affinity(vi);
-+	cpus_read_unlock();
-+
-+	return 0;
-+}
-+
- static int init_vqs(struct virtnet_info *vi)
- {
- 	int ret;
-@@ -6701,14 +6773,10 @@ static int init_vqs(struct virtnet_info *vi)
- 	if (ret)
- 		goto err;
- 
--	ret = virtnet_find_vqs(vi);
-+	ret = virtnet_setup_vqs(vi);
- 	if (ret)
- 		goto err_free;
- 
--	cpus_read_lock();
--	virtnet_set_affinity(vi);
--	cpus_read_unlock();
--
- 	return 0;
- 
- err_free:
-@@ -7293,6 +7361,7 @@ static int virtnet_probe(struct virtio_device *vdev)
- 	virtnet_free_irq_moder(vi);
- 	virtio_reset_device(vdev);
- 	virtnet_del_vqs(vi);
-+	virtnet_free_queues(vi);
- free:
- 	free_netdev(dev);
- 	return err;
-@@ -7338,6 +7407,7 @@ static void virtnet_remove(struct virtio_device *vdev)
- 	net_failover_destroy(vi->failover);
- 
- 	remove_vq_common(vi);
-+	virtnet_free_queues(vi);
- 
- 	free_netdev(vi->dev);
- }
-@@ -7348,7 +7418,6 @@ static __maybe_unused int virtnet_freeze(struct virtio_device *vdev)
- 
- 	virtnet_cpu_notif_remove(vi);
- 	virtnet_freeze_down(vdev);
--	remove_vq_common(vi);
- 
- 	return 0;
- }
-@@ -7366,7 +7435,6 @@ static __maybe_unused int virtnet_restore(struct virtio_device *vdev)
- 	err = virtnet_cpu_notif_add(vi);
- 	if (err) {
- 		virtnet_freeze_down(vdev);
--		remove_vq_common(vi);
- 		return err;
- 	}
- 
--- 
-2.43.0
+X-OriginatorOrg: bp.renesas.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: TYYPR01MB6603.jpnprd01.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 84d7c591-1992-46e0-6ee1-08df63c12d03
+X-MS-Exchange-CrossTenant-originalarrivaltime: 27 Dec 2026 02:29:04.4368
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 53d82571-da19-47e4-9cb4-625a166a4a2a
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: R/ZxO9HBW8yA/NEwLAoZciha5JgRFWjUWFYVtrtCe4MnFRyJpHMeyrhdjXxpr0p72fXdoERhiXPYSqqF+lxddfZ8jJl9nb3KFOj4UmBOsYU=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: OS7PR01MB13878
 
 
 
+> -----Original Message-----
+> From: Andrew Lunn <andrew@lunn.ch>
+> Sent: 24 December 2026 14:39
+> To: Biju Das <biju.das.jz@bp.renesas.com>
+> Cc: Igor Velkov <iav@iav.lv>; Willem de Bruijn <willemb@google.com>; netd=
+ev-
+> bot+sashiko@kernel.org; hkallweit1@gmail.com; linux@armlinux.org.uk; dave=
+m@davemloft.net;
+> edumazet@kernel.org; kuba@kernel.org; pabeni@redhat.com; shenwei.wang@nxp=
+.com;
+> f.fainelli@gmail.com; kmehltretter@gmail.com; xiaoning.wang@nxp.com; netd=
+ev@vger.kernel.org;
+> stable@vger.kernel.org
+> Subject: Re: [PATCH net] net: phy: realtek: restore the RTL8211F interrup=
+t enable on resume
+>=20
+> > What about the below changes?
+> >
+> > It makes two changes:
+> >
+> > Removes the reinit: phy_init_hw() and the ksettings get/set around it a=
+re gone from
+> port_start().
+>=20
+> Is there any hints why this code exist? Why is a reset required? The comm=
+it message will need to
+> explain why the change is safe and won't cause regressions.
+>=20
+
+I don't know that it is. The reset predates git history, and I found
+no commit explaining it. d0412d967032 added the ksettings get/set to
+preserve settings across it, and 7cd1463664c2 converted it to
+phy_init_hw().
+
+I'll drop the removal of reset and only move phy_start() into mv643xx_eth_o=
+pen(), to stop
+tx_timeout_task() calling it on a running PHY.
+
+Cheers,
+Biju
