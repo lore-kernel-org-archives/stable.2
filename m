@@ -1,107 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798411633;
-	b=2CfSUb4x6pp9L5qAzK26dj2JdXFSxQZrKoRO9Nrv2GERffZ2su2YTrvqtCJqVt2uZ3cx
-	 cyz7O3ktIbbr9CWZollPDWhi+m1w3U78TMPCh44WPkZX6qwaD4d8Mv36/utfFqgYu9YMR
-	 GlDsrDiAuntjvTOvC7wh+jBDTA4etXPy31bvt2ecbvTJihpxYJzur6JT2+zghNpmdXi20
-	 hLKE9BU7XZ/MQfHI/5Itm4zzmYTe8Q3veTR8yYc1jqA5MX9Qbr++7qpdzfaJgNtFLkfUg
-	 5+rgELXwUExZmT7cX6s+ohIE0QyWIazvdHTlyoDtVWg2tdKdq7S1S2NJJakN3aw1Zhw==
+	t=1798412058;
+	b=ys7FixPOhZjnVzFKns2HrMZcsMCddKq3xFr54yQQBDfBrzswzwcx8YWuhsEFQoMGJUBe
+	 M/dVC30wD1eszYnM4iMLVJcZIrBA1Fl54KZDzSRzucbUolp6kLSR9wr/30QXZ2x0y4bVy
+	 1LpYPL3EFtNw0sG1J8ZX+bGUIPD7o0/AnqjZk6MB/eeZNgryc8s2kEcNW1iZAvvPhI/M8
+	 L4iG/4c4Eyk0oRnjAaw/Oh9uJGn/AA7A6rQ4SzwcnRBYQmhGFGUNE3vu9zi3+L6NcQyx5
+	 OUDg42k07cA3Hhlxv6RCZZylUJI1oQUbKr0CvbGemX4TTAaUqTkLcpHzcAYPSk00vhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798411633;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798412058;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=H4b99gssCDg9am7HOvX38y41sGvkwWMMQNoy/JKfSA0=;
-	b=ePpH+nd8BPqSIOXRvLVfZznHjbyD2uutn/MvTma5fnWsrj1Ox4Z+53gG7sxRzSPtx8/9
-	 M0/QmqopjgbD8uuT3L6jey0Ix5bWu6dOCXMg/ANgitO0v1BpIFCpmMjMrGtzJdJ1w7Kbh
-	 BNXBXv6Ov99siC13WBxS+HdWxvoZGpgeWbMz1CYFFbnGxhBd0oyMbv9ssJ382ODvX1BtV
-	 OFbPibEgwZYsqv/pZ/p/e4eFtq4GgNBFsJjsvLLZcAE/OPbyrkNAY8YsPKifpoipvyObq
-	 Id+Mi1YoklZLwZMUMnI4NaBxDqYSRM6xeZm1uJ0gi6rlcV9aC6dTy+jtwsAns9duC5Q==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=8KC0yfNlASbBpFXip89lT3mMhb7GzPR1VikoDBrO2xs=;
+	b=joBAMOX8/e6SWFL47sQ++6F42AW4K6JKj/986zRBQGR8Y+Fqe9s58pNkPjEkj1BkkvVE
+	 fYBaFNxVkwoU5tqkauIuuzMtRW662PZp9bPXD98jzNyv0CxHAF+3TQvMw+YK/W2tKKKYi
+	 xytgvqv1paXpW0Sw29ZNvbjeXh/ggPd3IGNK9msQ9ggd6pX1f0TiV0uBzEDOIPrlqeaLr
+	 8YOVRdhKXqn/DBMoqzVNnzKQUZHtliUaWG6He7v/OWxdtldiwtw6BNfNuoferUC8HaoyR
+	 McS6Uxiv5XxTOEWJUOEO2U2DW/JXJZ1pGrWLov2UACuGmsbbgFQY/5BC/4Kb179XdWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="F/QEX/uF";
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dhC8KYnk;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E52460A2616
-	for <stable@vger.kernel.org>; Sun, 27 Dec 2026 22:47:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E52460A2616
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43EE9606A31F
+	for <stable@vger.kernel.org>; Sun, 27 Dec 2026 22:54:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43EE9606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F/QEX/uF
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bdb10988eeso37506355e9.1
-        for <stable@vger.kernel.org>; Sun, 27 Dec 2026 14:47:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dhC8KYnk
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38ab8092b33so7436227eec.1
+        for <stable@vger.kernel.org>; Sun, 27 Dec 2026 14:54:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798411631; x=1799016431; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798412057; x=1799016857; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=H4b99gssCDg9am7HOvX38y41sGvkwWMMQNoy/JKfSA0=;
-        b=F/QEX/uFBnXzvR5z0iHbWyG+/aa7DLJhXOHAwhBTCLRGF08+rZ8uK9I8wd2x9ICV8B
-         znhO6YVIvyZnleQ5u3/H7wvOfvL+9YUkcSDnr4MiyVqDDUREw/Qe3i7YwWY8ec9iJg/M
-         aJuQNN7dSULgIa9nzSjkPXoK9rjp6xJd+deXQZqFOoV2cKOxVzkeA3oLXRmbWqQ3vgO/
-         jW4pSJ57EPxB6KsS/xXiG0ifLj9b+HF3e7kUJ5pYgUgXO11GAJUvxQK+Rj/bFcztxOO0
-         gR8POtLcG2njnD2DqUe6Y4Hn5mFUp50V1sJNN25NP6D6/Ro0jyAg8Fm3hZQL/UQXeBLL
-         f/Yg==
+        bh=8KC0yfNlASbBpFXip89lT3mMhb7GzPR1VikoDBrO2xs=;
+        b=dhC8KYnkBO/Lqp6AWBbgF8F7yNp8txbZcVsKF85smxZqvKn6HS7vXwGjS9kA7fA4qV
+         Xz0kGF2ErX3EIgw6I7v/p2FDv1BteNKn2vSJ9mNF5VZZEUxmEJ5nZEyutQy/VdOrdrkN
+         FJHVmNpcQNM3A1In5xNlJBYXOT+cjjimiLwcNuSKtgWBIFavXeS87APnUHtRK/0c3yi9
+         /Zm5ZYJE1BJEf5fLdTKfPGZcZrR5535zqhvS4A8kypnqP8AO/h4e4R2r8RpBXDJEm2sh
+         LvAWe8J7DrOiqwLjojCldejkIjQoJaifUmBgPmvhgXW6SkIMm2gSv2xFmzciUOSPSLPO
+         u/nA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798411631; x=1799016431;
+        d=1e100.net; s=20260707; t=1798412057; x=1799016857;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=H4b99gssCDg9am7HOvX38y41sGvkwWMMQNoy/JKfSA0=;
-        b=CD+TuqAJqirHF/KdfOz6h1hwAxNII+7xvLNT0G7lBB+KnC3mG7FF9D+1r8RP2cnXlw
-         vukqJ3X0yU2F7JT1iGW3mpUzvbSXfAdSLH40kuGpyZ+9Z67ViVuTm93l7fA4Uhz9o61y
-         p9Obo0y38qbTvIto2cyqyFMySWG12X1mvXIbTmLDhff0ue9tEZXHpnl/LjAxpomfwilI
-         6ntyws38fbGSpRD9JDIFwunXJQ4I12ckK7v4FqUOR57zbnlCM9kTBnzAUeJFyEn0F6fI
-         tgFyfmbv7CF5/r977wzWuRQGaPRdDWPbwtqITYLV7usaEMPeGNZ/TGftYR3oEyGzSxH4
-         bmKA==
-X-Forwarded-Encrypted: i=1; AL+hErHttVdgDT2xcaVpsksqvMvr5z7depxMxpSMrl+p/+46Tq5G7ksPelFcCZx8in5ID5gadZLxRk4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEQgU2R3M0OZRygBVg98t+Nlpr/mBgh/+UV47KrZmk+gpThvPHZ
-	qTQErAHJRqSmiqUZop231ysb7UzWdQylufR0IFIH5v9feR0ZBvI1DU2Y
-X-Gm-Gg: AZFdTZeEg45i4Ebp1qu+CYRLS5l65soEJYUzysHlQXSUPbg6s1G1RhqtXgxvbgPA73m
-	6C4bR1n9kf+JnDixMIGQxsQnGnJ7PB+4aNcSlgym1UmjDaZpZ8C+rg6HHdFVcj/sL5Dm20qiLXM
-	5Aq3D4YjzOZrOcE/mgWej5UtQqJZc1n0z97Jf0Tgl1+n+9dkBuGFpPmjoB8/QeQe0kiCJfc6E+W
-	lna+ZedOBl5wvoW4P7nUas4dQFHs01yrrGliq88ou2ykYm7Ygoolrb+VzuwTUYXcbgxBLp/855O
-	z3d0DFq4EG2Mck4JcoXbspW0wTAbE/bTgOz5bKyP7oBv1naMdgw/Q5VQgDEoR/jVI3OFjAnkoBZ
-	lMkUs0td0SXzdFdVlfeCg/PvZhlnQUJjG7ZZVMXCrSubFyfg0n1MjuXR7WavZc3Wc5JDxKHzg9Z
-	x0jhag8Xmvs1vfI+ESC9eAFT5LPZAFcKwWU6WEeD1rFqfvrcd17c4EeNMjgH8q7PTVo0ytdJ8Du
-	omTG5SaESnJy5tHHq5bJmdCHNZWRi7iWUERuWGuB4PGyo1Kdnsd8F5spQuzBwsKZ+cKZjVADYTV
-	oHxZHl1p8jHQKrkoOHRbgxD1ebPGyExZglsaHJck0rYvhAoqhYGHYJU5VSmEDKrktM2HWYyllEF
-	1gZWwW/HlDDwAasYBPD8HhUBX+5LbTcZhJXyN6Er/1FHFNLrcow2orLCiPbQb3R8MFKdpRfjPt+
-	rs5ffH60ePTAK87d+IsBi6FYPlRFLjjg==
-X-Received: by 2002:a05:600c:1d29:b0:4bd:cc48:2506 with SMTP id 5b1f17b1804b1-4bdcf8cc1f5mr265197825e9.15.1798411630706;
-        Sun, 27 Dec 2026 14:47:10 -0800 (PST)
-Received: from iku.example.org ([2a00:23c8:254f:fd01:ed2f:af9e:d82c:597d])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdccbcc642sm384515835e9.0.2026.12.27.14.47.09
+        bh=8KC0yfNlASbBpFXip89lT3mMhb7GzPR1VikoDBrO2xs=;
+        b=klALodkTWbMcqng/3A/uh/yU4pmXup/WkeAh8UqHUMDp7oysuiBf6gIANsPW7AEVrx
+         PxrZsE+oe7CehvSdeyUTpIS9OBjQX8WQc7cBajdcjfeAASn+7kXoxU6poLN4VgeWb/US
+         mO326W9gZWvuAUd9V1kyI5YJpFUec6DV0i2U9QRGvDpDVSkkewQ9o+Dyisu8VEGNrvxB
+         rgrW/2Dlk4HCyFmCJHaU0ywp+fXKGZ2PrLfY+f2gQiwOkg8VzndZmpTPgCuWil0bIYPN
+         9GM6sqKWaL1cGY8pYAmsZ+w63iqkiAY5beceocPiXoQMxxuQ63KMfM9p7jSPvfqR2Zsd
+         WFHw==
+X-Forwarded-Encrypted: i=1; AL+hErHwuA2m5et+vCpyshrc2or79U27JOu9dhQkSqg+7SnPRHXh67+/IyJH/L7srcW201uw0G1ApVM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF+sRwFIWzRO2coeQAxKlxr5wj6M64iSemFF1xfWb1JhezyWZJH
+	LDGaSaxHTf/+19AYZkHDqlgJIMtTzHq6H/EGjD+hGS8QjgF4mOOPZ87s
+X-Gm-Gg: AZFdTZdUj1/EBR3cgLeVaADGHNrWYHlnN86fXVsVFYwKpdWddJiwlgNy5u4SGJe5lsy
+	0iPDa87jSqfc4tw0J7MZhBX8RD1CfUPhpSedhqsVLb00scq8j811MTbNfHmPYiPHpOVarmtsFXo
+	sM7odLRZZPN5z7oPOuvQYYjw64tLJkZo3eBGAHyrlN80J0FdJgskcwvYAz8/bgX4lXUj+wA6n2J
+	6RKcJvWeAwUobJPbpvIAfFPkeggWYo+kJTaWXT+Zda+7hFIpzHPyLRqvUhcFNsX6NgPTyfRMUrM
+	2yx/tzQ4BiAxVwGXPoJCE2sADJCmHlpxolZtnmVnSiFdmwb7hqxb9WF72M5yROMB7hx4rS/WcE4
+	vthVXh07qyvAtiG6tD4MoVGyrAjLjbS0pAuGMLivz6Uq0fOqr8lbrAC/azG0W/J61/kFgKLpd+X
+	XgvgcbrZfaU7j2X/WUhU0Xqe0C1rSUlhPlv73qs5nBryvOtOEJohDvQpwaQwEstWsjh4yos0CUP
+	Qlu+qHSQe2MvfaMHwK/7byym9++V1Xx5U7z4iNS9UhG0ygJCQmBtZuiHhj3Fks+BYzPmNY5PHu3
+	v3+NLnEGIdlA+nLU8ZYjTH8//1ZK6lnEIaqEk/h8yuemFJXIwV5EBCb1eID8s9+lJQuzoh/djbE
+	jS+kt0bC7LsL3Ud34EGsdPJ8HyY59Btnr8TXM3iJaOkey7zL/D+aE3d1/HFSP3EFZf472yePOzz
+	cuEp090BybXAWXGOpiYJK2BZbedVq54mhXeQnfaKakLdtNRPaujTSRTlC2ar4=
+X-Received: by 2002:a05:7300:fe0b:b0:38a:a795:b881 with SMTP id 5a478bee46e88-38b278b2660mr25071565eec.14.1798412057293;
+        Sun, 27 Dec 2026 14:54:17 -0800 (PST)
+Received: from ryzen.lan ([2601:644:8000:37f::e34])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d38c24cecsm21165178eec.10.2026.12.27.14.54.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 14:47:10 -0800 (PST)
-From: Prabhakar <prabhakar.csengg@gmail.com>
-X-Google-Original-From: Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
-To: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	linux-pci@vger.kernel.org
-Cc: linux-renesas-soc@vger.kernel.org,
-	Prabhakar <prabhakar.csengg+renesas@gmail.com>,
-	linux-kernel@vger.kernel.org,
-	Biju Das <biju.das.jz@bp.renesas.com>,
-	Fabrizio Castro <fabrizio.castro.jz@renesas.com>,
-	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>,
+        Sun, 27 Dec 2026 14:54:16 -0800 (PST)
+From: Rosen Penev <rosenp@gmail.com>
+To: Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	James Hsiao <jhsiao@amcc.com>,
+	Rosen Penev <rosenp@gmail.com>,
+	Christian Lamparter <chunkeey@gmail.com>
+Cc: linux-crypto@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 7/7] PCI: rzg3s-host: Support multiple MSI receive register groups
-Date: Sun, 27 Dec 2026 22:46:58 +0000
-Message-ID: <20261227224658.152862-8-prabhakar.mahadev-lad.rj@bp.renesas.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261227224658.152862-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
-References: <20261227224658.152862-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
+Subject: [PATCH v5 1/7] crypto: amcc - fix missing DMA memory barriers in descriptor handling
+Date: Sun, 27 Dec 2026 14:54:06 -0800
+Message-ID: <20261227225412.63191-2-rosenp@gmail.com>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20261227225412.63191-1-rosenp@gmail.com>
+References: <20261227225412.63191-1-rosenp@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -113,433 +105,111 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+The descriptor ring lives in coherent memory that the engine scans on
+its own, and PD_CTL_HOST_READY in pd_ctl is the ownership handover; the
+INT_DESCR_RD writes are only a doorbell. crypto4xx_build_pd() sets
+HOST_READY before writing pd_ctl_len, and nothing orders the descriptor
+and SA writes before it, so the engine can fetch a descriptor with a
+stale length. The wmb() before the doorbell does not help, since
+HOST_READY is already visible by then.
 
-The MSI receive logic has up to 16 register groups (MSIRCVEn,
-MSIRCVMSGDATAn, MSIRCVMSKn and MSIRCVSTATn), each handling 32 MSIs.
-With Message Data Enable set, an incoming MSI is recorded in the group
-whose message data matches Message Data[31:5], at the status bit
-selected by Message Data[4:0].
+Write pd_ctl_len first, then dma_wmb(), then HOST_READY.
 
-The driver only uses group 0, so it is limited to 32 MSIs even on SoCs
-that implement more groups.
+The completion handler takes an entry as finished when it is marked
+PD_ENTRY_INUSE and pd_ctl has PE_DONE set and HOST_READY clear. Because
+the entry state is written after HOST_READY, an engine that finishes
+quickly can complete a request whose entry the handler then skips as
+not in use, and nothing completes it until the next interrupt. Marking
+the entry in use earlier is not enough on its own: pd_ctl is never
+cleared when an entry is recycled, so it still holds PE_DONE from its
+previous use, and the handler would complete the half-built request.
+Clear pd_ctl when the entry is taken, mark it in use before HOST_READY,
+and publish the state with smp_store_release(), read with
+smp_load_acquire() in the handler. The handler can then read pd_ctl
+while HOST_READY is being written, so write it with WRITE_ONCE().
 
-Add the number of groups to the SoC data: 16 for RZ/G3E and RZ/V2H(P),
-and 1 for RZ/G3S and RZ/G3L. The MSI data is the hwirq, so program
-group n with message data n * 32, making it match hwirqs n * 32 to
-n * 32 + 31. Size the MSI bitmap, IRQ domain and MSI window from the
-number of groups. This raises the number of MSIs on RZ/G3E and
-RZ/V2H(P) to 512. MSI-X is still not supported, so a single device can
-use at most 32 vectors; the larger pool helps when several devices use
-MSI.
+On the completion side, crypto4xx_pd_done() reads the descriptor and
+result data right after the PE_DONE check with no barrier in between.
+Add a dma_rmb() after the check.
 
-All groups share the single INTMSI_RC interrupt, and there is no
-summary register. Reading every group's status register on each
-interrupt would add 16 MMIO reads to every MSI. Track which groups have
-MSIs allocated and read only those, so the common single-device case
-still needs one status read per interrupt. Clear the status bits of a
-region when it is allocated and freed, so stale bits in a group that is
-no longer read cannot be left behind.
-
-RZ/G3S and RZ/G3L keep their current behaviour.
-
-Fixes: 007c7304d80f ("PCI: rzg3s-host: Add support for RZ/V2H(P) SoC")
-Fixes: 8197ec49a206 ("PCI: rzg3s-host: Add support for RZ/G3E PCIe controller")
+Fixes: 049359d65527 ("crypto: amcc - Add crypt4xx driver")
 Cc: stable@vger.kernel.org
-Signed-off-by: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
-Reviewed-by: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
 ---
- drivers/pci/controller/pcie-rzg3s-host.c | 164 ++++++++++++++++-------
- 1 file changed, 119 insertions(+), 45 deletions(-)
+ drivers/crypto/amcc/crypto4xx_core.c | 44 ++++++++++++++++++++--------
+ 1 file changed, 31 insertions(+), 13 deletions(-)
 
-diff --git a/drivers/pci/controller/pcie-rzg3s-host.c b/drivers/pci/controller/pcie-rzg3s-host.c
-index aa0320371895..f9a64ba635c0 100644
---- a/drivers/pci/controller/pcie-rzg3s-host.c
-+++ b/drivers/pci/controller/pcie-rzg3s-host.c
-@@ -130,13 +130,16 @@
- #define RZG3S_PCI_RESET_RST_GP_B		BIT(1)
- #define RZG3S_PCI_RESET_RST_B			BIT(0)
+diff --git a/drivers/crypto/amcc/crypto4xx_core.c b/drivers/crypto/amcc/crypto4xx_core.c
+index a2ad8cf1d2d5..3fc30a9e69e3 100644
+--- a/drivers/crypto/amcc/crypto4xx_core.c
++++ b/drivers/crypto/amcc/crypto4xx_core.c
+@@ -762,6 +762,12 @@ int crypto4xx_build_pd(struct crypto_async_request *req,
+ 	spin_unlock_irqrestore(&dev->core_dev->lock, flags);
  
--#define RZG3S_PCI_MSIRE(id)			(0x600 + (id) * 0x10)
-+#define RZG3S_PCI_MSIRE(group)			(0x600 + (group) * 0x10)
- #define RZG3S_PCI_MSIRE_ENA			BIT(0)
- 
--#define RZG3S_PCI_MSIRM(id)			(0x608 + (id) * 0x10)
-+#define RZG3S_PCI_MSIRMD(group)			(0x604 + (group) * 0x10)
-+#define RZG3S_PCI_MSIRMD_DATA			GENMASK(31, 5)
-+
-+#define RZG3S_PCI_MSIRM(group)			(0x608 + (group) * 0x10)
- 
- /* Register is R/W1C, it doesn't require locking. */
--#define RZG3S_PCI_MSIRS(id)			(0x60c + (id) * 0x10)
-+#define RZG3S_PCI_MSIRS(group)			(0x60c + (group) * 0x10)
- 
- #define RZG3S_PCI_AWBASEL(id)			(0x1000 + (id) * 0x20)
- #define RZG3S_PCI_AWBASEL_WIN_ENA		BIT(0)
-@@ -181,10 +184,13 @@
- /* Maximum number of windows */
- #define RZG3S_MAX_WINDOWS			8
- 
--/* Number of MSI interrupts per register */
--#define RZG3S_PCI_MSI_INT_PER_REG		32
--/* The number of MSI interrupts */
--#define RZG3S_PCI_MSI_INT_NR			RZG3S_PCI_MSI_INT_PER_REG
-+/* Number of MSI interrupts per MSI receive register group */
-+#define RZG3S_PCI_MSI_INT_PER_GROUP		32
-+/* Maximum number of MSI receive register groups */
-+#define RZG3S_PCI_MSI_MAX_GROUPS		16
-+/* Maximum number of MSI interrupts */
-+#define RZG3S_PCI_MSI_INT_MAX			(RZG3S_PCI_MSI_MAX_GROUPS * \
-+						 RZG3S_PCI_MSI_INT_PER_GROUP)
- 
- /* Timeouts experimentally determined */
- #define RZG3S_REQ_ISSUE_TIMEOUT_US		2500
-@@ -257,6 +263,7 @@ struct rzg3s_pcie_leqctl {
-  * struct rzg3s_pcie_msi - RZ/G3S PCIe MSI data structure
-  * @domain: IRQ domain
-  * @map: bitmap with the allocated MSIs
-+ * @groups: bitmap of MSI receive register groups with allocated MSIs
-  * @dma_addr: address of the allocated MSI window
-  * @window_base: base address of the MSI window
-  * @pages: allocated pages for MSI window mapping
-@@ -265,7 +272,8 @@ struct rzg3s_pcie_leqctl {
-  */
- struct rzg3s_pcie_msi {
- 	struct irq_domain *domain;
--	DECLARE_BITMAP(map, RZG3S_PCI_MSI_INT_NR);
-+	unsigned long *map;
-+	unsigned long groups;
- 	dma_addr_t dma_addr;
- 	dma_addr_t window_base;
- 	unsigned long pages;
-@@ -305,6 +313,7 @@ struct rzg3s_pcie_host;
-  * @num_cfg_resets: number of configuration resets
-  * @num_pcie_controllers: number of PCIe controllers
-  * @num_leqctl_entries: number of LEQCTL entries
-+ * @num_groups: number of MSI receive register groups
-  * @autonomous_eq: Flag indicating if autonomous equalization should be enabled
-  */
- struct rzg3s_pcie_soc_data {
-@@ -322,6 +331,7 @@ struct rzg3s_pcie_soc_data {
- 	u8 num_cfg_resets;
- 	u8 num_pcie_controllers;
- 	u8 num_leqctl_entries;
-+	u8 num_groups;
- 	bool autonomous_eq;
- };
- 
-@@ -389,6 +399,11 @@ struct rzg3s_pcie_host {
- static DEFINE_SPINLOCK(rzv2h_lane_lock);
- static u8 rzv2h_num_total_lanes;
- 
-+static unsigned int rzg3s_pcie_get_num_msi(struct rzg3s_pcie_host *host)
-+{
-+	return host->data->num_groups * RZG3S_PCI_MSI_INT_PER_GROUP;
-+}
-+
- static int rzg3s_sysc_config_func(struct rzg3s_sysc *sysc,
- 				  enum rzg3s_sysc_func_id fid, u32 val)
- {
-@@ -608,11 +623,11 @@ static void rzg3s_pcie_intx_irq_handler(struct irq_desc *desc)
- 
- static irqreturn_t rzg3s_pcie_msi_irq(int irq, void *data)
- {
--	u8 regs = RZG3S_PCI_MSI_INT_NR / RZG3S_PCI_MSI_INT_PER_REG;
--	DECLARE_BITMAP(bitmap, RZG3S_PCI_MSI_INT_NR) = {0};
-+	DECLARE_BITMAP(bitmap, RZG3S_PCI_MSI_INT_MAX) = {0};
- 	struct rzg3s_pcie_host *host = data;
- 	struct rzg3s_pcie_msi *msi = &host->msi;
--	unsigned long bit;
-+	unsigned long groups, group, bit;
-+	unsigned int num_msi;
- 	u32 status;
- 
- 	status = readl_relaxed(host->axi + RZG3S_PCI_PINTRCVIS);
-@@ -625,23 +640,30 @@ static irqreturn_t rzg3s_pcie_msi_irq(int irq, void *data)
- 	writel_relaxed(RZG3S_PCI_MSGRCVIS_MRI,
- 		       host->axi + RZG3S_PCI_MSGRCVIS);
- 
--	for (u8 reg_id = 0; reg_id < regs; reg_id++) {
--		status = readl_relaxed(host->axi + RZG3S_PCI_MSIRS(reg_id));
--		bitmap_write(bitmap, status, reg_id * RZG3S_PCI_MSI_INT_PER_REG,
--			     RZG3S_PCI_MSI_INT_PER_REG);
+ 	pd = &dev->pdr[pd_entry];
 +	/*
-+	 * All groups share INTMSI_RC and there is no summary register. Only
-+	 * read the groups that have MSIs allocated, every MMIO read is a round
-+	 * trip to the controller and this runs once per MSI.
++	 * pd_ctl still holds PE_DONE from this entry's previous use. Clear
++	 * it before the entry is marked in use below, or the completion
++	 * handler would take the half-built descriptor as finished.
 +	 */
-+	groups = READ_ONCE(msi->groups);
-+	for_each_set_bit(group, &groups, host->data->num_groups) {
-+		status = readl_relaxed(host->axi + RZG3S_PCI_MSIRS(group));
-+		bitmap_write(bitmap, status, group * RZG3S_PCI_MSI_INT_PER_GROUP,
-+			     RZG3S_PCI_MSI_INT_PER_GROUP);
- 	}
++	WRITE_ONCE(pd->pd_ctl.w, 0);
+ 	pd->sa_len = sa_len;
  
--	for_each_set_bit(bit, bitmap, RZG3S_PCI_MSI_INT_NR) {
-+	num_msi = rzg3s_pcie_get_num_msi(host);
-+	for_each_set_bit(bit, bitmap, num_msi) {
- 		int ret;
- 
- 		ret = generic_handle_domain_irq(msi->domain, bit);
- 		if (ret) {
--			u8 reg_bit = bit % RZG3S_PCI_MSI_INT_PER_REG;
--			u8 reg_id = bit / RZG3S_PCI_MSI_INT_PER_REG;
-+			u8 reg_bit = bit % RZG3S_PCI_MSI_INT_PER_GROUP;
- 
-+			group = bit / RZG3S_PCI_MSI_INT_PER_GROUP;
- 			/* Unknown MSI, just clear it */
- 			writel_relaxed(BIT(reg_bit),
--				       host->axi + RZG3S_PCI_MSIRS(reg_id));
-+				       host->axi + RZG3S_PCI_MSIRS(group));
+ 	pd_uinfo = &dev->pdr_uinfo[pd_entry];
+@@ -871,11 +877,20 @@ int crypto4xx_build_pd(struct crypto_async_request *req,
  		}
  	}
  
-@@ -652,22 +674,22 @@ static void rzg3s_pcie_msi_irq_ack(struct irq_data *d)
- {
- 	struct rzg3s_pcie_msi *msi = irq_data_get_irq_chip_data(d);
- 	struct rzg3s_pcie_host *host = rzg3s_msi_to_host(msi);
--	u8 reg_bit = d->hwirq % RZG3S_PCI_MSI_INT_PER_REG;
--	u8 reg_id = d->hwirq / RZG3S_PCI_MSI_INT_PER_REG;
-+	u8 reg_bit = d->hwirq % RZG3S_PCI_MSI_INT_PER_GROUP;
-+	u8 group = d->hwirq / RZG3S_PCI_MSI_INT_PER_GROUP;
- 
--	writel_relaxed(BIT(reg_bit), host->axi + RZG3S_PCI_MSIRS(reg_id));
-+	writel_relaxed(BIT(reg_bit), host->axi + RZG3S_PCI_MSIRS(group));
- }
- 
- static void rzg3s_pcie_msi_irq_mask(struct irq_data *d)
- {
- 	struct rzg3s_pcie_msi *msi = irq_data_get_irq_chip_data(d);
- 	struct rzg3s_pcie_host *host = rzg3s_msi_to_host(msi);
--	u8 reg_bit = d->hwirq % RZG3S_PCI_MSI_INT_PER_REG;
--	u8 reg_id = d->hwirq / RZG3S_PCI_MSI_INT_PER_REG;
-+	u8 reg_bit = d->hwirq % RZG3S_PCI_MSI_INT_PER_GROUP;
-+	u8 group = d->hwirq / RZG3S_PCI_MSI_INT_PER_GROUP;
- 
- 	guard(raw_spinlock_irqsave)(&host->hw_lock);
- 
--	rzg3s_pcie_update_bits(host->axi, RZG3S_PCI_MSIRM(reg_id), BIT(reg_bit),
-+	rzg3s_pcie_update_bits(host->axi, RZG3S_PCI_MSIRM(group), BIT(reg_bit),
- 			       BIT(reg_bit));
- }
- 
-@@ -675,12 +697,12 @@ static void rzg3s_pcie_msi_irq_unmask(struct irq_data *d)
- {
- 	struct rzg3s_pcie_msi *msi = irq_data_get_irq_chip_data(d);
- 	struct rzg3s_pcie_host *host = rzg3s_msi_to_host(msi);
--	u8 reg_bit = d->hwirq % RZG3S_PCI_MSI_INT_PER_REG;
--	u8 reg_id = d->hwirq / RZG3S_PCI_MSI_INT_PER_REG;
-+	u8 reg_bit = d->hwirq % RZG3S_PCI_MSI_INT_PER_GROUP;
-+	u8 group = d->hwirq / RZG3S_PCI_MSI_INT_PER_GROUP;
- 
- 	guard(raw_spinlock_irqsave)(&host->hw_lock);
- 
--	rzg3s_pcie_update_bits(host->axi, RZG3S_PCI_MSIRM(reg_id), BIT(reg_bit),
-+	rzg3s_pcie_update_bits(host->axi, RZG3S_PCI_MSIRM(group), BIT(reg_bit),
- 			       0);
- }
- 
-@@ -712,16 +734,48 @@ static struct irq_chip rzg3s_pcie_msi_bottom_chip = {
- 	.irq_compose_msi_msg	= rzg3s_pcie_irq_compose_msi_msg,
- };
- 
-+/* Must be called with msi->map_lock held */
-+static void rzg3s_pcie_msi_update_groups(struct rzg3s_pcie_msi *msi)
-+{
-+	struct rzg3s_pcie_host *host = rzg3s_msi_to_host(msi);
-+	unsigned long groups = 0;
+-	pd->pd_ctl.w = PD_CTL_HOST_READY |
+-		((crypto_tfm_alg_type(req->tfm) == CRYPTO_ALG_TYPE_AEAD) ?
+-			PD_CTL_HASH_FINAL : 0);
+ 	pd->pd_ctl_len.w = 0x00400000 | (assoclen + datalen);
+-	pd_uinfo->state = PD_ENTRY_INUSE | (is_busy ? PD_ENTRY_BUSY : 0);
++	/* Pairs with smp_load_acquire() in crypto4xx_bh_tasklet_cb(). */
++	smp_store_release(&pd_uinfo->state,
++			  PD_ENTRY_INUSE | (is_busy ? PD_ENTRY_BUSY : 0));
 +
-+	for (unsigned int group = 0; group < host->data->num_groups; group++) {
-+		if (bitmap_read(msi->map, group * RZG3S_PCI_MSI_INT_PER_GROUP,
-+				RZG3S_PCI_MSI_INT_PER_GROUP))
-+			__set_bit(group, &groups);
-+	}
-+
-+	WRITE_ONCE(msi->groups, groups);
-+}
-+
-+static void rzg3s_pcie_msi_clear_status(struct rzg3s_pcie_host *host,
-+					irq_hw_number_t hwirq,
-+					unsigned int order)
-+{
-+	unsigned int reg_bit = hwirq % RZG3S_PCI_MSI_INT_PER_GROUP;
-+	unsigned int group = hwirq / RZG3S_PCI_MSI_INT_PER_GROUP;
-+
-+	writel_relaxed(GENMASK(reg_bit + BIT(order) - 1, reg_bit),
-+		       host->axi + RZG3S_PCI_MSIRS(group));
-+}
-+
- static int rzg3s_pcie_msi_domain_alloc(struct irq_domain *domain,
- 				       unsigned int virq, unsigned int nr_irqs,
- 				       void *args)
- {
- 	struct rzg3s_pcie_msi *msi = domain->host_data;
-+	struct rzg3s_pcie_host *host = rzg3s_msi_to_host(msi);
-+	unsigned int order = order_base_2(nr_irqs);
- 	int hwirq;
- 
- 	scoped_guard(mutex, &msi->map_lock) {
--		hwirq = bitmap_find_free_region(msi->map, RZG3S_PCI_MSI_INT_NR,
--						order_base_2(nr_irqs));
-+		hwirq = bitmap_find_free_region(msi->map, rzg3s_pcie_get_num_msi(host),
-+						order);
-+		if (hwirq >= 0) {
-+			rzg3s_pcie_msi_clear_status(host, hwirq, order);
-+			rzg3s_pcie_msi_update_groups(msi);
-+		}
- 	}
- 
- 	if (hwirq < 0)
-@@ -742,10 +796,19 @@ static void rzg3s_pcie_msi_domain_free(struct irq_domain *domain,
- {
- 	struct irq_data *d = irq_domain_get_irq_data(domain, virq);
- 	struct rzg3s_pcie_msi *msi = domain->host_data;
-+	struct rzg3s_pcie_host *host = rzg3s_msi_to_host(msi);
-+	unsigned int order = order_base_2(nr_irqs);
- 
- 	guard(mutex)(&msi->map_lock);
- 
--	bitmap_release_region(msi->map, d->hwirq, order_base_2(nr_irqs));
 +	/*
-+	 * The MSI handler skips empty groups. Clear stale status (W1C) for
-+	 * the entire reserved region before releasing it, including any
-+	 * padding from rounding nr_irqs up to a power of two.
++	 * The engine may fetch the descriptor as soon as it sees
++	 * PD_CTL_HOST_READY, without waiting for the doorbell below, so
++	 * the descriptor and SA must be visible to it first.
 +	 */
-+	rzg3s_pcie_msi_clear_status(host, d->hwirq, order);
-+	bitmap_release_region(msi->map, d->hwirq, order);
-+	rzg3s_pcie_msi_update_groups(msi);
++	dma_wmb();
++	WRITE_ONCE(pd->pd_ctl.w, PD_CTL_HOST_READY |
++		   ((crypto_tfm_alg_type(req->tfm) == CRYPTO_ALG_TYPE_AEAD) ?
++			PD_CTL_HASH_FINAL : 0));
+ 
+ 	wmb();
+ 	/* write any value to push engine to read a pd */
+@@ -1022,16 +1037,19 @@ static void crypto4xx_bh_tasklet_cb(unsigned long data)
+ 	do {
+ 		pd_uinfo = &core_dev->dev->pdr_uinfo[tail];
+ 		pd = &core_dev->dev->pdr[tail];
+-		if ((pd_uinfo->state & PD_ENTRY_INUSE) &&
+-		     ((READ_ONCE(pd->pd_ctl.w) &
+-		       (PD_CTL_PE_DONE | PD_CTL_HOST_READY)) ==
+-		       PD_CTL_PE_DONE)) {
+-			crypto4xx_pd_done(core_dev->dev, tail);
+-			tail = crypto4xx_put_pd_to_pdr(core_dev->dev, tail);
+-		} else {
+-			/* if tail not done, break */
++		/*
++		 * Pairs with smp_store_release() in crypto4xx_build_pd(): an
++		 * in-use entry has its stale PE_DONE cleared.
++		 */
++		if (!(smp_load_acquire(&pd_uinfo->state) & PD_ENTRY_INUSE))
+ 			break;
+-		}
++		if ((READ_ONCE(pd->pd_ctl.w) &
++		     (PD_CTL_PE_DONE | PD_CTL_HOST_READY)) != PD_CTL_PE_DONE)
++			break;
++		/* Read the results only after seeing PE_DONE. */
++		dma_rmb();
++		crypto4xx_pd_done(core_dev->dev, tail);
++		tail = crypto4xx_put_pd_to_pdr(core_dev->dev, tail);
+ 	} while (head != tail);
  }
  
- static const struct irq_domain_ops rzg3s_pcie_msi_domain_ops = {
-@@ -777,7 +840,7 @@ static int rzg3s_pcie_msi_allocate_domains(struct rzg3s_pcie_msi *msi)
- 	struct irq_domain_info info = {
- 		.fwnode		= dev_fwnode(dev),
- 		.ops		= &rzg3s_pcie_msi_domain_ops,
--		.size		= RZG3S_PCI_MSI_INT_NR,
-+		.size		= rzg3s_pcie_get_num_msi(host),
- 		.host_data	= msi,
- 	};
- 
-@@ -792,15 +855,13 @@ static int rzg3s_pcie_msi_allocate_domains(struct rzg3s_pcie_msi *msi)
- 
- static int rzg3s_pcie_msi_hw_setup(struct rzg3s_pcie_host *host)
- {
--	u8 regs = RZG3S_PCI_MSI_INT_NR / RZG3S_PCI_MSI_INT_PER_REG;
- 	struct rzg3s_pcie_msi *msi = &host->msi;
- 
- 	/*
--	 * Set MSI window size. HW will set the window to
--	 * RZG3S_PCI_MSI_INT_NR * 4 bytes.
-+	 * Set MSI window size. HW will set the window to num_msi * 4 bytes.
- 	 */
- 	writel_relaxed(FIELD_PREP(RZG3S_PCI_MSIRCVWMSKL_MASK,
--				  RZG3S_PCI_MSI_INT_NR - 1),
-+				  rzg3s_pcie_get_num_msi(host) - 1),
- 		       host->axi + RZG3S_PCI_MSIRCVWMSKL);
- 
- 	/* Set MSI window address and enable MSI window */
-@@ -811,10 +872,17 @@ static int rzg3s_pcie_msi_hw_setup(struct rzg3s_pcie_host *host)
- 		       RZG3S_PCI_MSIRCVWADRL_MSG_DATA_ENA,
- 		       host->axi + RZG3S_PCI_MSIRCVWADRL);
- 
--	/* Set MSI receive enable */
--	for (u8 reg_id = 0; reg_id < regs; reg_id++) {
-+	/*
-+	 * With Message Data Enable set, an MSI is recorded in register group
-+	 * n when Message Data[31:5] matches the group's message data, at the
-+	 * status bit selected by Message Data[4:0]. The MSI data is the hwirq,
-+	 * so give group n the message data n * 32 and enable it.
-+	 */
-+	for (u8 group = 0; group < host->data->num_groups; group++) {
-+		writel_relaxed(FIELD_PREP(RZG3S_PCI_MSIRMD_DATA, group),
-+			       host->axi + RZG3S_PCI_MSIRMD(group));
- 		writel_relaxed(RZG3S_PCI_MSIRE_ENA,
--			       host->axi + RZG3S_PCI_MSIRE(reg_id));
-+			       host->axi + RZG3S_PCI_MSIRE(group));
- 	}
- 
- 	/* Enable message receive interrupts */
-@@ -831,7 +899,7 @@ static int rzg3s_pcie_msi_hw_setup(struct rzg3s_pcie_host *host)
- 
- static int rzg3s_pcie_msi_setup(struct rzg3s_pcie_host *host)
- {
--	size_t size = RZG3S_PCI_MSI_INT_NR * sizeof(u32);
-+	size_t size = rzg3s_pcie_get_num_msi(host) * sizeof(u32);
- 	struct rzg3s_pcie_msi *msi = &host->msi;
- 	struct device *dev = host->dev;
- 	int id, ret;
-@@ -900,8 +968,6 @@ static int rzg3s_pcie_msi_setup(struct rzg3s_pcie_host *host)
- 
- static void rzg3s_pcie_msi_hw_teardown(struct rzg3s_pcie_host *host)
- {
--	u8 regs = RZG3S_PCI_MSI_INT_NR / RZG3S_PCI_MSI_INT_PER_REG;
--
- 	/* Disable MSI */
- 	rzg3s_pcie_update_bits(host->axi, RZG3S_PCI_PINTRCVIE,
- 			       RZG3S_PCI_PINTRCVIE_MSI, 0);
-@@ -911,8 +977,8 @@ static void rzg3s_pcie_msi_hw_teardown(struct rzg3s_pcie_host *host)
- 			       RZG3S_PCI_MSGRCVIE_MSG_RCV, 0);
- 
- 	/* Disable MSI receive enable */
--	for (u8 reg_id = 0; reg_id < regs; reg_id++)
--		writel_relaxed(0, host->axi + RZG3S_PCI_MSIRE(reg_id));
-+	for (u8 group = 0; group < host->data->num_groups; group++)
-+		writel_relaxed(0, host->axi + RZG3S_PCI_MSIRE(group));
- 
- 	/* Disable MSI window */
- 	writel_relaxed(0, host->axi + RZG3S_PCI_MSIRCVWADRL);
-@@ -920,7 +986,7 @@ static void rzg3s_pcie_msi_hw_teardown(struct rzg3s_pcie_host *host)
- 
- static void rzg3s_pcie_teardown_msi(struct rzg3s_pcie_host *host)
- {
--	size_t size = RZG3S_PCI_MSI_INT_NR * sizeof(u32);
-+	size_t size = rzg3s_pcie_get_num_msi(host) * sizeof(u32);
- 	struct rzg3s_pcie_msi *msi = &host->msi;
- 
- 	rzg3s_pcie_msi_hw_teardown(host);
-@@ -945,6 +1011,10 @@ static int rzg3s_pcie_init_msi(struct rzg3s_pcie_host *host)
- 	if (ret)
- 		return ret;
- 
-+	msi->map = devm_bitmap_zalloc(dev, rzg3s_pcie_get_num_msi(host), GFP_KERNEL);
-+	if (!msi->map)
-+		return -ENOMEM;
-+
- 	msi->irq = platform_get_irq_byname(pdev, "msi");
- 	if (msi->irq < 0)
- 		return dev_err_probe(dev, msi->irq, "Failed to get MSI IRQ!\n");
-@@ -2145,6 +2215,7 @@ static const struct rzg3s_pcie_soc_data rzg3s_soc_data = {
- 	.cfg_resets = rzg3s_soc_cfg_resets,
- 	.num_cfg_resets = ARRAY_SIZE(rzg3s_soc_cfg_resets),
- 	.num_pcie_controllers = 1,
-+	.num_groups = 1,
- 	.config_post_init = rzg3s_pcie_config_post_init,
- 	.config_deinit = rzg3s_pcie_config_deinit,
- 	.init_phy = rzg3s_soc_pcie_init_phy,
-@@ -2171,6 +2242,7 @@ static const struct rzg3s_pcie_soc_data rzg3e_soc_data = {
- 	.power_resets = rzg3e_soc_power_resets,
- 	.num_power_resets = ARRAY_SIZE(rzg3e_soc_power_resets),
- 	.num_pcie_controllers = 1,
-+	.num_groups = RZG3S_PCI_MSI_MAX_GROUPS,
- 	.config_pre_init = rzg3e_pcie_config_pre_init,
- 	.config_post_init = rzg3e_pcie_config_post_init,
- 	.config_deinit = rzg3e_pcie_config_deinit,
-@@ -2198,6 +2270,7 @@ static const struct rzg3s_pcie_soc_data rzg3l_soc_data = {
- 	.power_resets = rzg3e_soc_power_resets,
- 	.num_power_resets = ARRAY_SIZE(rzg3e_soc_power_resets),
- 	.num_pcie_controllers = 1,
-+	.num_groups = 1,
- 	.config_pre_init = rzg3e_pcie_config_pre_init,
- 	.config_post_init = rzg3e_pcie_config_post_init,
- 	.config_deinit = rzg3e_pcie_config_deinit,
-@@ -2222,6 +2295,7 @@ static const struct rzg3s_pcie_soc_data rzv2h_soc_data = {
- 	.power_resets = rzg3e_soc_power_resets,
- 	.num_power_resets = ARRAY_SIZE(rzg3e_soc_power_resets),
- 	.num_pcie_controllers = 2,
-+	.num_groups = RZG3S_PCI_MSI_MAX_GROUPS,
- 	.config_pre_init = rzg3e_pcie_config_pre_init,
- 	.config_post_init = rzg3e_pcie_config_post_init,
- 	.config_deinit = rzg3e_pcie_config_deinit,
 -- 
-2.56.1
+2.98.0
 
