@@ -1,79 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798388988;
-	b=hWw22RL69z3oYIH+Oj10L7o/siuLNGJofN+KEW070SbqbobzEjMwhRiJHr+sP2Qv0/VE
-	 EMr9kbic3+zO4QoGhGib+/QlCHc4Bzzqs3vmq+9e2WmmyX8dK3YiMtTAAdmdQyRpV3l3x
-	 Da4CvhK3cOc0jlgAceHHR704Zn4qKOoWBinJjddOYcXuE1eNJyHL8SgPJ39sLj3hfZza5
-	 E1/th1ZkthwZkMAKZzqrEHNJjUEfpqzPw2Jt814MHDeRBNrRMiWFhbazsV89HuQuUJy7p
-	 q1BjgWhFumKYFctrwHX2TF3RNoqbwiqYyStIHR1GkzNgAca4WLaPzaIXDJKMjCVvshg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798388988;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=xKcCvXVdf3rWAXeYTlscoRVaRZOzZtamCQWwWt+Ktig=;
-	b=cCIbmjXc8tH9FMAOdNYbh9mbOP73YlfNONP/5U31GZNRDFF+qCp0WmxY4HlQzau/3XXH
-	 zPSvHcsucoFMg6ak4RtENuHZ5nuP1OlgASwfvmWy/hUMburZvPkljYMfXs9u2WViJj/aV
-	 j7UdxX41411k75hN4zemxdiAA/Rp979AM4XO9m/aXqF/wFqfFDVkNW+voQx3BYrAjy9P0
-	 j21m5+kLf5PpYoxBwjioY1WhQSwVaBzUXpvHMGJsCnFlvOwO7FrsdoHNrV6B5dhfP56tb
-	 eI/wKz4onaf4Cz9isrs3lmK1Od5RuJDPlB91zJHT+bGib04Mze9Dz8jtSkWe5R7zo4w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="bGbGyj6/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798389041;
+	b=1YCPX+l5Oq2MUde3xnHjULKaHBkh/h7IWxBw1AQT/THvfsW7CbjmsT+KVNZC1gfFcrcA
+	 tZi1vdiVvNW5KmEw/3055ysSGirTAcgsSuPv6aaoj09arXne5GW4FHthKtLLzVvnfeafj
+	 gxOoIeueuH05B+KhNE4KwN1eFkJwDirE9n1YwNS9j6Z3lrx9gqVTnwxeSiKbuATzJKrEZ
+	 4Xjg+LTvGfFWTQIvQ6bvg3MwAzRoNR+WJND6Mgkmleiii5pSc5ihqtP+jDZZpkPHbgZew
+	 p059mEV4XVPUZknGMRuNdRrsh3XIpifxFA3xIv10MrCEYx25OAXuIo4/zbx4YBxhU3w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798389041;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
+	 Date:Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=aIpTuNW3Qj9WyC7LILjeTAxo2SvkvoDJhM9Xgo+0vvs=;
+	b=bzTvdnJBO8o7Jyh06v7Fc2STNIILj340a+5mJYFiRyGBeJd6nZSC0pWojZv0j2E5Bqik
+	 zTOVmITOTUXdwLMYuiRxqKNQdncY3B2yk9YlecGSm5UYXXNaEZVlYULB2Mw5E4IeD3ZSJ
+	 OakICTsLYM79dKQj0gEefTuKsGeEVC9thXwfM6CXoNtKcUX4/wW+6VbYGwWsQDI8x+vFk
+	 YexUtArdg9S8EESvLkjRk09pS5NxsZHltkILrDVim89lcT6zNweNzjwKoqB3di6/hnkYN
+	 NPc7DKHcI2+ODktqXs2ZsgcS0WgmeNDkvh5VWCGJsjV/evtQgeQvMNVdcQSCWBUBHIw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=posteo.de;
+	spf=pass smtp.mailfrom=posteo.de;
+	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=oT1n9VkX;
+	arc=none smtp.remote-ip=185.67.36.66
+Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D614C606A323;
-	Sun, 27 Dec 2026 16:29:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCF01606A31F
+	for <stable@vger.kernel.org>; Sun, 27 Dec 2026 16:30:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCF01606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bGbGyj6/
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798388988;
-	b=ce8LLjtzPLPd25ylHfCXwH/PDlmR+I8Vrpv8Mm29AR4HATvHO5pGCHNP5kSOjAcWgfVQ
-	 7nZChybkvJW9satkhdZGTBBCcAWHNC9nhr33XDjwmOH2evqrSB7bT2P+KBoV2zUmudM3D
-	 XyXsUmEGJ2zUr6DcJpx+t8yECCGRQez/CwxxNmCj0XGfe2yqVfkT2dp6TRSP3Xp7O3bfM
-	 VQDPRl7vpZJfM+MKP88Kgp/3lLGe5dcMcXv8/hHJKAytrGDDUoCB6GwYTF6JEse4YgmE1
-	 0fdPvumbF15vymspoYdllaWs+oNgzuQKwhk8IBFfzmVuuicyXkFGdnLLTqYFgbjxRkw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798388988;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=xKcCvXVdf3rWAXeYTlscoRVaRZOzZtamCQWwWt+Ktig=;
-	b=SU8NW064dJHXF6e0bIlIk9U7v2pxf+EkjQ2IlqNbA9hoBhORI0rOZ93H6HzC1cp3BOGH
-	 72qiHtKz1ZkxbbEqhVrVlAM93mRLvwalySmWo75PM+wpVuvmaDD3XhRPp2OEZtjHSKuG5
-	 VzGg1hbZzAhTvTjgQatzKxBNTORUZ5cBAdXa/W+yEb2DX0IxRFSw5EKVbsVi14IRG3E7H
-	 CFeGBsRxwxDMqUD8Gr6akktbetnSh2feZIDdNk7Nt/FPjQgPnmi4Th90TYyJToFpXMVZ3
-	 UmykBWAsDCm7fUQHk8FJexy2OSW4GmL83ACxborgJoX5XsmdethSRfXRplGGUBt9xqQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DD9B91F000DB;
-	Sun, 27 Dec 2026 16:29:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798388988;
-	bh=xKcCvXVdf3rWAXeYTlscoRVaRZOzZtamCQWwWt+Ktig=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=bGbGyj6/ajVwlfdDfH3pwr9XJdLgkSm+eGqUtpQhjB9hwXAopXh3QrGlYRNX8Z2MN
-	 IybTKMfR/wYg6o7z5ankYmwbsbmjc+Kc36Y4FhjCWTb+wTGrsG8rRtdc0fFHzuys7M
-	 uxVL97/6yXcP7iXdjIlSwmbBhoHsXFo+hE+VALw5ogJaUQTgNpn69FRPhwzogUPzw3
-	 ZMCdZxTu1WSmzk+F7+HV8SZJiajTANWzaVcumDEjRvwLvVLspzXf9Yp7hamxSv/0yV
-	 gyjws0k8x9pn3CW1obDmwg5huamK3/8QzUbhg2kgCiUmhZe9QdZHHf5v3xc6f7CHdt
-	 GM7MF9FUY7/Gg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6D0E758152;
-	Sun, 27 Dec 2026 16:29:47 +0000 (UTC)
-From: =?utf-8?q?=C4=B0lkecan_Bozdo=C4=9Fan_via_B4_Relay?= <devnull+ilkecan.protonmail.com@kernel.org>
-Date: Sun, 27 Dec 2026 19:28:36 +0300
-Subject: [PATCH 1/2] HID: input: ignore D-pad usages in System Control
- collections
+	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=oT1n9VkX
+Received: from submission (posteo.de [185.67.36.169]) 
+	by mout02.posteo.de (Postfix) with ESMTPS id 4BA20240101
+	for <stable@vger.kernel.org>; Sun, 27 Dec 2026 17:30:32 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
+	s=1984.8680eb; t=1798389032;
+	bh=aIpTuNW3Qj9WyC7LILjeTAxo2SvkvoDJhM9Xgo+0vvs=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding:From;
+	b=oT1n9VkXtMtttYpcQ8pmAAAu6y9Ynca0u1j1iXkNmw711jvF279kD/aIV10g2gtM0
+	 GZKeFWJr590lgYwrMF0yV3q6F/pz/wuHKXe2kvj4o0m03lGGp6QNZlz9jW13t4+Hh+
+	 719IwW6P+yjs3Rr5nynH/dwwthlfuZE1o5Wk19jFqu1jngUEVb1QAAcmkwvsLiaIlc
+	 62Q4iCkZkVL+cu2+9rJxD9MC3PLE71rsGKuq1SGYbmzrNeliA/Ylo5dSxc2P8ZpUFH
+	 WoO5FA8dk9Tjq1h+JavYUCmiyL1+nhuJEUIVdsdpnVW1jqdGEmhPWiD12Z0ksATKkq
+	 X1jl4NTrmwd4Q==
+Received: from customer (localhost [127.0.0.1])
+	by submission (posteo.de) with ESMTPSA id 4jy4hN45BFz9rxN;
+	Sun, 27 Dec 2026 17:30:28 +0100 (CET)
+From: Nick Hainke <nick.hainke@posteo.de>
+To: =?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>
+Cc: linux-wireless@vger.kernel.org,
+	Sven Eckelmann <se@simonwunderlich.de>,
+	Simon Wunderlich <sw@simonwunderlich.de>,
+	Felix Fietkau <nbd@nbd.name>,
+	Jeff Johnson <jeff.johnson@oss.qualcomm.com>,
+	=?UTF-8?q?Nerijus=20Bend=C5=BEi=C5=ABnas?= <nerijus.bendziunas@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH ath-next 1/3] wifi: ath9k: drop the power save reference when a calibration fails
+Date: Sun, 27 Dec 2026 16:30:29 +0000
+Message-ID: <20261227163001.18194-2-nick.hainke@posteo.de>
+In-Reply-To: <20261227163001.18194-1-nick.hainke@posteo.de>
+References: <20261227163001.18194-1-nick.hainke@posteo.de>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,76 +73,53 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261227-hid-system-control-dpad-v1-1-018ad89630cc@protonmail.com>
-References: <20261227-hid-system-control-dpad-v1-0-018ad89630cc@protonmail.com>
-In-Reply-To: <20261227-hid-system-control-dpad-v1-0-018ad89630cc@protonmail.com>
-To: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, 
- Aseda Aboagye <aaboagye@chromium.org>, Carlos Llamas <cmllamas@google.com>, 
- Terry Tritton <terry.tritton@linaro.org>, Shuah Khan <shuah@kernel.org>
-Cc: linux-input@vger.kernel.org, linux-kselftest@vger.kernel.org, 
- =?utf-8?q?=C4=B0lkecan_Bozdo=C4=9Fan?= <ilkecan@protonmail.com>, 
- stable@vger.kernel.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1734;
- i=ilkecan@protonmail.com; h=from:subject:message-id;
- bh=6XMotewleFfcqTXc0yG0D1CQ/80tboQHPi6LQAJOwZk=;
- b=owJ4nJvAy8zAJdZ1b9rU1REyxxhPqyUxZBva/GzluedhXSAbzSA66Ulk4vej3qmPHp9a/bRhr
- R/bnz/rkwM7SlkYxLgYZMUUWRZmVBfIGM6e2Ss/nRVmDisTyBAGLk4BmEhbFyPD4Ws5hUHq3yYe
- UTtudXbXwtNVpfNFWSXq3O99tV/JIhG4n5Hhepep9vnvM8tdLyU4h6y91h7HIrZCpn2SbqpgoFR
- 5ZB0PAIxlSEM=
-X-Developer-Key: i=ilkecan@protonmail.com; a=openpgp;
- fpr=76CC66062AEBDD5C34CB1797FA2693580F3C44C5
-X-Endpoint-Received: by B4 Relay for ilkecan@protonmail.com/default with
- auth_id=2008
-X-Original-From: =?utf-8?q?=C4=B0lkecan_Bozdo=C4=9Fan?= <ilkecan@protonmail.com>
-Reply-To: ilkecan@protonmail.com
 Content-Transfer-Encoding: 8bit
 
-From: İlkecan Bozdoğan <ilkecan@protonmail.com>
+ath_ani_calibrate() wakes the chip with ath9k_ps_wakeup() and returns
+without the matching ath9k_ps_restore() when ath9k_hw_calibrate() fails,
+which it does when the noise floor calibration does not load in time
+(ath9k_hw_loadnf() returns -ETIMEDOUT). Every such failure leaves one
+reference behind. ps_usecount then never drops to zero again, so the
+chip no longer enters network sleep in station power save, and the sleep
+timer that puts an idle chip into full sleep is never armed, not even
+after the last interface has gone down. Nothing resets the count short
+of unbinding the device.
 
-Some keyboards declare a range of System Control usages that includes
-the D-pad. hid-input maps those usages to ABS_HAT0X and ABS_HAT0Y, which
-makes udev tag the keyboard as a joystick. Games then see a controller
-that does not exist. For example, one game behaves as if the analog
-stick were held up [1].
+Restore the reference before returning. The reset work that is queued
+there takes its own reference.
 
-QMK keyboard firmware declared such a range by default until August
-2026 [2], so many keyboards are affected.
+Found by reading the code. A calibration did not fail on its own in my
+setup, so the test forced it: on an AR9280 (PCIe) station running
+ath-next, a kretprobe made ar9002_hw_calibrate() return -ETIMEDOUT three
+times. Without this patch ps_usecount read 1, 2 and 3 after them. With
+ps_enable=1 the chip, in network sleep in 192 of 200 reads before, was
+in network sleep in none of 200 reads afterwards and was awake after the
+interface had been set down. With this patch the count read 0 each time,
+the chip was in network sleep in 181 of 200 reads afterwards (169 of 200
+before) and in full sleep after the interface had been set down.
 
-Commit 1989dada7ce0 ("HID: input: ignore System Control application
-usages if not System Controls") solved this kind of problem. It stopped
-working for the D-pad when commit 80818fdc068e ("HID: fix generic
-desktop D-Pad controls") moved the D-pad mapping ahead of the check.
+The cause was found, and the change and this message were written, with
+the help of an AI coding assistant (Claude by Anthropic).
 
-Ignore the D-pad in System Control collections again. The mapping does
-not change for "Do Not Disturb" or for the D-pad in other collections.
-
-Fixes: 80818fdc068e ("HID: fix generic desktop D-Pad controls")
+Fixes: 7b8aaead958e ("ath9k: restart hardware after noise floor calibration failure")
 Cc: stable@vger.kernel.org
-Link: https://github.com/libsdl-org/SDL/issues/16372 [1]
-Link: https://github.com/qmk/qmk_firmware/pull/26295 [2]
-Signed-off-by: İlkecan Bozdoğan <ilkecan@protonmail.com>
+Signed-off-by: Nick Hainke <nick.hainke@posteo.de>
 ---
- drivers/hid/hid-input.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/net/wireless/ath/ath9k/link.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/hid/hid-input.c b/drivers/hid/hid-input.c
-index a4d3536c7af2..27661307e622 100644
---- a/drivers/hid/hid-input.c
-+++ b/drivers/hid/hid-input.c
-@@ -880,6 +880,9 @@ static void hidinput_configure_usage(struct hid_input *hidinput, struct hid_fiel
- 			}
+diff --git a/drivers/net/wireless/ath/ath9k/link.c b/drivers/net/wireless/ath/ath9k/link.c
+index 5d7e3ddb6dbc..90ba5afc1d72 100644
+--- a/drivers/net/wireless/ath/ath9k/link.c
++++ b/drivers/net/wireless/ath/ath9k/link.c
+@@ -409,6 +409,7 @@ void ath_ani_calibrate(struct timer_list *t)
+ 		if (ret < 0) {
+ 			common->ani.caldone = 0;
+ 			ath9k_queue_reset(sc, RESET_TYPE_CALIBRATION);
++			ath9k_ps_restore(sc);
+ 			return;
+ 		}
  
- 			if (usage->hid <= HID_GD_LEFT) {
-+				/* Not a real D-pad, see "lazy vendors" below */
-+				if (field->application == HID_GD_SYSTEM_CONTROL)
-+					goto ignore;
- 				if (field->dpad) {
- 					map_abs(field->dpad);
- 					goto ignore;
-
 -- 
-2.56.1
-
+2.98.0
 
