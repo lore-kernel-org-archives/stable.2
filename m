@@ -1,101 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798399869;
-	b=G3/ZI5TLCTyG+5+jWvQqALfR6F3NgMhV6sVG4GTd5VIRF0+eJDm7t6VByM9OEl01X/2A
-	 T07fjfCFcujtvs8TXxlbKwDDRp1DHAaxR3Npe6t5Mp2M3zdhpE7lH79Pvt1C7txH1A9H5
-	 KVGkegXN57SHCTWhNXJrR19uj33eo1VWaCRNn8KYBjKJsO49ObQSI3ec6bE+uFGr7AVRX
-	 2OmDyh4KP/uGQrY0HHimnk7tB4/X+br/sc7fBUAyPR/0fS2zY3BaC91mLovcyNvPHpFpZ
-	 xRoyswQ1ViTBqjL4VHAIxliHTUXWhGuG/UIZqGrW9WJ73gDKtT8VcTlgdASxSBsV5NQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798399869;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=aVGYsA5BMq3bdl32g3N1dRKL9Gvm8I+7yitEd7LEY7Y=;
-	b=RBQoqSG9qfQYwdnuX4cQpVwgwWvtAID3p9IJy2Ig31+SjNOXspB2+JSWFjv8MwhgtO07
-	 G4iSteRiCr3iAISVai9fgdTdVVKq8JYqsx4MVFYJdqBTvLQXdG6OcIqU3sy9FBLpj2z3Y
-	 rlRca4pnqYfZhkMkNfP3Zq8OYiZK+12NbGFCztjpiM7uc6REpryb+nU67RC1hShWgYTXe
-	 eInu9LCFq/mAI1KiOa+5GOcQ3sm0J3oAvhhIEN0SwZG7uONcET7/VPTyIhSAXLHf2RxX8
-	 NkPYLRjX31Y3wI96wKMeQ4N5nxBa0o1aJsu9RO4DmMXfJWmaiqSEpllGHoS3cjWOv+w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="jIL3sJ/2";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.50
-Received: from mail-vs1-f50.google.com (mail-vs1-f50.google.com [209.85.217.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798400027;
+	b=BPDftbh/AjPwYppIpaByhG2iLU4sQmBT5X+MgC6siYZ7xPfCvuCopvKwB35Ldaq4ujpX
+	 +yru6nPW4Md9fct4dwF3w9gwnDKoamNTzdGNcL4mEyWE9sjP81tAoTssdzWhak2lWbiw/
+	 /xvARmTcwiBU9MWHDMC7q3yx1WKGTzqdb7WMK8I8lKXByeYU4E3Ac4wvOmHubKNg6KZp1
+	 Dk+I0Eg5LFyDn9YN4pLL35NF2u0Qioel9GJNHhuwI95cDWImDfpcdNcOyXNUmwyLeN+HY
+	 VCt2GEMcZhLAmkHuUPHX3aAHX5vdNPUqEG6cpUnu/Ewtkzf4IIZV1oAYJ1EzuhB735g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798400027;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=C8pXYYsZ/wdBY1Cxhl56LC1/nxvayMq61tBy7oQZUSI=;
+	b=Yf28a0sUAPXEjbMDZ/UduHFgsXgLVJIiI4pbVl97aWHCZcM7nqjCpQP8eWUvvJ6QjnOB
+	 NGFoHgqmlqkrM/rlziBoRAjLYT8wW7+uVrduO8j3paVqbyfxlfcnF+Hcq7Umzjk7lp/D8
+	 trf+f9/SvPBLyA2XOukhdYnoJsyDSLA6GnHhVtNNu+lUO5753Ah7pQNnJs2XhxGk8UXYm
+	 N/qNZGERIJwgU+kJX3Y0M3sZOfT9PwbUgxTY2xHgLQg88zH+LswWJVC5OuodKiqf6cHh8
+	 dwus/C9db6wV24tA77l3HTgo6MQWOZGuiHGzKzMFvd9vF7czLTyGMu2fi7IOtUNmRyg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mpUhGQRC;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4BFD606A320
-	for <stable@vger.kernel.org>; Sun, 27 Dec 2026 19:31:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4BFD606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 125F2606A31A;
+	Sun, 27 Dec 2026 19:33:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jIL3sJ/2
-Received: by mail-vs1-f50.google.com with SMTP id ada2fe7eead31-7dd7b3ba458so2698530137.1
-        for <stable@vger.kernel.org>; Sun, 27 Dec 2026 11:31:08 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798399868; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Nsy9QEOqDU0Cbu4BQo70MZwtp1aXiBxO6vsQT33ib0s2+s+EOEfsnMKQ9TObNvk+g0
-         DHRb+4mHs3gF9PWF9nQX9xQpOO9824CAjq/R1iOhHQFMrhW8ZJElJBT96L0HFWTV+r0h
-         s8mKjiyPJh6XmQFf/TD0R784STrtq02rUB/IRBrYctZnfeQVPEsNvM1bnBut5h1NRD3P
-         HGJIJF2dGZoyJOiUAEJMY4lBVozUMRF91cWxQjO90lVsWXM/xVh2q/CEcWLTgzXP18am
-         z8lAq0HpjVWLAZeN0e5nExvcpLum5iWVeO2sjfcDPMJIllpp7t3MIbgt+uZ36D9ADJor
-         bAiw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=aVGYsA5BMq3bdl32g3N1dRKL9Gvm8I+7yitEd7LEY7Y=;
-        fh=3k/EmRXKdVyNEHgNf5o2CMoqfWWKS8eytZFkpsGXuzM=;
-        b=To7IAjophq7cSFXdsKLIORNAN5rSzD0MhzLbkAZSfWUuxco0bjWP+UWqzUr/3bnAdy
-         Ljhc+WBqrMJ8z+mUrgLNditr8tp1qL0mtd8p7bnn3mf1zYbGDisLUSy8pgFPqgJuMdNG
-         cnoPp+fTOZqQJ4MIEFCPIFkQF2USPgTeanYU67zi1FtrRM/5ecE6zCSTBBsSR3+WHyK5
-         3l04fl7wFLH5w+d/6t2g3+iEgLiGwN+gDs7P2BpoCT3v1a+KPW4cq3DCn03GZ1L69wbC
-         LOAqOP+ddnaRZ5vRlvlmIxlVjxvKwlslAYltT6Spkc4w5s6yBMyTfpVyyjBCxuiZj5/0
-         /uaQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798399868; x=1799004668; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=aVGYsA5BMq3bdl32g3N1dRKL9Gvm8I+7yitEd7LEY7Y=;
-        b=jIL3sJ/2ZUX4Iz9KxHb522R5T71WxXrAlZGXjMxX2i+EKCFuOZ96zanc/K4gMkY0FR
-         6mi7H6hndVX7b9cs3jMiSHKAYacJaX26p4K9rieV3dUGvITH+EOeqF7TKwaYvmbuQ6hS
-         n626SQfV7DhOO7seNF1dmRlP/6cd0irBH6cmmEhXYkVknVpPYG/12wv1cMwEHh8XEh3P
-         M6XiCXNAsGXPBhvpY1jAP1Raj7K0Iz+wQkyymmozRmNKBC9zxQ6tGJ1Uh8WA7UMKl95M
-         cD5q992+lVBXE2FBn1KwK11DoCTF5KicZl4dqg+Wkn1cosV3/czW9WFvcAd7X9lfAQxT
-         tajg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798399868; x=1799004668;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=aVGYsA5BMq3bdl32g3N1dRKL9Gvm8I+7yitEd7LEY7Y=;
-        b=zuXjH2F04/N9Lq6ayranunZNqEY9LB52ozvyU1CxUxJX0b+ACq8CWR4Ua2ZX6C7tfY
-         tH6TdnztgF6MMJhURjOpMqeIYluHdinmMVga6Md0wJiF56/uOSk5r15xYImHLsF28pEU
-         G+UC82KqnHcnIVWN9BQ7/Gp1MORkip02uWEGH8Hc+sB+aa195ZgVKq05UzQK/Kmcu+G8
-         q4DYvopNGu8srjgvDfZEUjF4my7hhGy4igJfazmcFw6MffI+0/pqYX1mMaNgKC4Sfoba
-         7lBs8k7+NrpQ9GpJA5VqO1CX84fmEug9+sCCBQj1vZTER2jaCJG5FEcNEsASUI1bqfrn
-         3Glg==
-X-Forwarded-Encrypted: i=1; AL+hErEPFswyols6nWPvm6KxVzwMS0uySn+CAI7nBMq8nlLWPI0v+65FT0MVCzfc0xRm1Dw7gwqwxWE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGvZBP2gRopkRV6/dAlTWuXrgo2mrE+CxqLN1jmf43Wecl/4j41
-	aONtm5rV96Umlb8kNXI739OVgqf1uZT0eCzqbhcvnLpB1PJgmFIZ6sfCxn7Po4cvWscCpFTcvMB
-	Am2Ej+UROHkiZ3U55BoRIHX0fSZNuMR0=
-X-Gm-Gg: AZFdTZdYb7l2PutMncfyvAI0Ct+fDlr06ypde/k9tBTFO1zD/iqZtdr25dY8yefV0nW
-	Bkj0Q/xwiNTNUDu2rLaM/tHjxZpoCesXZiZwcX7ivhLVJuo5+bVWja2ffN1ZSHTTILG8gQSfeAr
-	Ifuq/b5f8kPJF8khEGZv3LWX4b0sLXf7kSHJv2upcZQlJLSGk72zGe9+TVqcPwCVu9OTukDIpRu
-	NXjI1YEhs03jpEJBTg5I4XlUqjkMp8JmcVc9UKIKPP2qti9QTM25njKma7iA6w48yRA63TswJyP
-	6yhexA1qCW7j86FNUFyqugmjMPadl2Mn+q1UDJIhUMGh3c7GfCWVeYWpMcep8acCuc2tHlz+7sc
-	FjS/O/cYH8WFluKMtPK6vnZznm4rTMWfPXa2fw9KUyXyWRvdXIgq7SwyzLSb/YsZ/khGp2rEfGc
-	evQB+X
-X-Received: by 2002:a05:6102:cca:b0:7db:110f:d257 with SMTP id
- ada2fe7eead31-7ddbc09b268mr3843065137.12.1798399867830; Sun, 27 Dec 2026
- 11:31:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mpUhGQRC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FFDF1F000D9;
+	Sun, 27 Dec 2026 19:33:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798400026;
+	bh=C8pXYYsZ/wdBY1Cxhl56LC1/nxvayMq61tBy7oQZUSI=;
+	h=From:To:Cc:Subject:Date;
+	b=mpUhGQRCdwFVI31vh6dIUb13MppYZEpEOLhrvHVywvZknOBqJmmLHZ3kt/Vv63Sgx
+	 LXRDE2fZM/P7O8Xc/yJdDzUAZip/CSsR2vrJdIfhz7HlNRwYkb6HyyOlnOz3dBk1Kw
+	 CHcZTB+3YBfW7NeoCvRi+2CnLdOMQmVBI4CtOO5GdaTNOY5lB5Nm5zWSmr+N10yBHa
+	 n1QP7iKwKV1RnsHWlWFN7EKaCvDtRBAk1KxTNuj7wSC0vO5UU3bysEWtF2Y7F5IowB
+	 UAhWf/oE4voEBpYSWMcuTKaA4JLP21z/DEYkQsBU3yc5gtvf75z2Uf1x+OkfzTGZ+x
+	 EUA3gutLIUKAA==
+From: Eric Biggers <ebiggers@kernel.org>
+To: linux-crypto@vger.kernel.org
+Cc: Ard Biesheuvel <ardb@kernel.org>,
+	"Jason A . Donenfeld" <Jason@zx2c4.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	linuxppc-dev@lists.ozlabs.org,
+	Eric Biggers <ebiggers@kernel.org>,
+	stable@vger.kernel.org
+Subject: [PATCH] crypto: powerpc/p10-aes-gcm - Avoid TOC-relative loads in assembly
+Date: Sun, 27 Dec 2026 11:32:13 -0800
+Message-ID: <20261227193213.75229-1-ebiggers@kernel.org>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -105,66 +60,101 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261222-overo-fixes-v2-0-8543c7e5609c@gmail.com> <20261223195539.34aa0052@kemnade.info>
-In-Reply-To: <20261223195539.34aa0052@kemnade.info>
-From: Andrey Vyetchnost <andrey.vyetchnost@gmail.com>
-Date: Sun, 27 Dec 2026 12:30:57 -0700
-X-Gm-Features: Aa3M54rNwadyUXilf6FoBB9kkCoeDouGdJj-bF6N36jQMR2p__UuZ9fZWxnEKdM
-Message-ID: <CAKs2nDeUx9b7+s1iKaQVRySftdZQ8W49tVo3_G-CJyAvx5e9UA@mail.gmail.com>
-Subject: Re: [PATCH v2 0/2] ARM: dts: ti: omap: overo: WiFi nReset and CPU supply
-To: Andreas Kemnade <andreas@kemnade.info>
-Cc: Andrey Vyetchnost via B4 Relay <devnull+andrey.vyetchnost.gmail.com@kernel.org>, 
-	Aaro Koskinen <aaro.koskinen@iki.fi>, Kevin Hilman <khilman@baylibre.com>, 
-	Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-omap@vger.kernel.org, 
-	devicetree@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 23, 2026 at 11:56=E2=80=AFAM Andreas Kemnade <andreas@kemnade.i=
-nfo> wrote:
->
-> On Tue, 22 Dec 2026 04:50:02 -0700
-> Andrey Vyetchnost via B4 Relay <devnull+andrey.vyetchnost.gmail.com@kerne=
-l.org> wrote:
->
-> > Two device tree fixes for the Gumstix Overo, found while bringing up an
-> > Overo FE (OMAP3530 ES3.1) on a Tobi with Linux 6.18.
-> >
-> > Patch 1 makes the on-board W3CBW003C WiFi work: its nReset line is
-> > described as a fixed regulator without enable-active-high, used as the
-> > vqmmc-supply of mmc2, so powering up the card holds the module in reset
-> > and it never initialises. It now uses mmc-pwrseq-simple instead.
-> >
-> > Patch 2 adds cpu0-supply, so cpufreq raises VDD1 for 550 and 600 MHz
-> > instead of running them at the 1.2 V the TWL4030 starts with.
-> >
-> > Both were tested on Linux 6.18.67; they apply unchanged to mainline.
-> >
-> > Changes in v2:
-> > - Patch 1: describe nReset with mmc-pwrseq-simple instead of adding
-> >   enable-active-high to the regulator (Andreas Kemnade).
-> > - Patch 2: unchanged.
-> >
-> Reviewed-by: Andreas Kemnade <andreas@kemnade.info>
->
-> BTW: regarding bluetooth see
-> https://lore.kernel.org/linux-bluetooth/20181110232034.17277-1-andreas@ke=
-mnade.info/
->
-> That is missing reset handling, but can be an interesting base anyways.
->
-Thanks, that's very helpful, it's a close relative of the chip on the
-Overo. The W3CBW003C has a separate Bluetooth nReset (gpio_164), and
-it comes out of reset at 115200, so it also needs the CSR vendor
-command to switch speed. For now I do both from userspace with gpioset
-and hciattach.
+aes-gcm-p10.S loads the vpermxor control vector 'permx' using
+TOC-relative relocations permx@toc@ha and permx@toc@l against r2.  This
+is broken when CONFIG_PPC_KERNEL_PCREL=y:
 
-I'd be interested in picking this up as a separate series once the
-current one is settled. Would you be fine with me building on your
-RFC, keeping your authorship? And do you remember whether a
-device-specific compatible was acceptable in the end, or was that
-still open?
+- When built as a module, loading aes-gcm-p10-crypto.ko fails with
+  -ENOEXEC because arch/powerpc/kernel/module_64.c omits R_PPC64_TOC16*
+  relocation handling.
 
-Regards,
-Andrey
+- When built into vmlinux, the linker resolves the relocations, but r2
+  is no longer a TOC pointer.  The kernel poisons r2 with -1 at boot and
+  exception entry, and C code may use it as a caller-saved register.  So
+  an AES-GCM call with cryptlen >= 64 reads from a bogus address,
+  typically causing a kernel page fault or loading garbage data.
+
+This went unnoticed because CONFIG_PPC_KERNEL_PCREL defaults to n and
+requires CONFIG_POWER10_CPU=y, whereas distro kernels typically target
+POWER8 or POWER9.
+
+Replace the TOC-relative loads with PC-relative loads using 'bcl 20, 31,
+$+4', preserving LR in gcm_update where SAVE_REGS is not used.  Also
+drop the mismatched SYM_DATA_START_LOCAL(PERMX) / SYM_DATA_END(permx)
+wrappers and rename permx to the local label .Lpermx.
+
+Tested in QEMU with CONFIG_POWER10_CPU=y and CONFIG_PPC_KERNEL_PCREL=y.
+
+Fixes: 7aa747edcb26 ("crypto: powerpc/p10-aes-gcm - Re-write AES/GCM stitched implementation")
+Cc: stable@vger.kernel.org
+Signed-off-by: Eric Biggers <ebiggers@kernel.org>
+---
+
+This patch is targeting libcrypto-fixes.
+
+ arch/powerpc/crypto/aes-gcm-p10.S | 24 +++++++++++++++---------
+ 1 file changed, 15 insertions(+), 9 deletions(-)
+
+diff --git a/arch/powerpc/crypto/aes-gcm-p10.S b/arch/powerpc/crypto/aes-gcm-p10.S
+index 89f50eef35121..17f0444d0b565 100644
+--- a/arch/powerpc/crypto/aes-gcm-p10.S
++++ b/arch/powerpc/crypto/aes-gcm-p10.S
+@@ -598,8 +598,12 @@ SYM_FUNC_START(gcm_update)
+ 	li	10, 80
+ 	lxvd2x	5+32, 10, 4	# Hh
+ 
+-	addis	11, 2, permx@toc@ha
+-	addi	11, 11, permx@toc@l
++	mflr	0
++	bcl	20, 31, $+4
++1:
++	mflr	11
++	mtlr	0
++	addi	11, 11, .Lpermx - 1b
+ 	lxv	10, 0(11)	# vs10: vpermxor vector
+ 
+ 	li	9, 64
+@@ -666,8 +670,10 @@ SYM_FUNC_START(aes_p10_gcm_encrypt)
+ 	vspltisb 22, 1
+ 	vsldoi	31, 31, 22,1	# counter 1
+ 
+-	addis	11, 2, permx@toc@ha
+-	addi	11, 11, permx@toc@l
++	bcl	20, 31, $+4
++1:
++	mflr	11
++	addi	11, 11, .Lpermx - 1b
+ 	lxv	10, 0(11)	# vs10: vpermxor vector
+ 	li	11, 0
+ 
+@@ -944,8 +950,10 @@ SYM_FUNC_START(aes_p10_gcm_decrypt)
+ 	vspltisb 22, 1
+ 	vsldoi	31, 31, 22,1	# counter 1
+ 
+-	addis	11, 2, permx@toc@ha
+-	addi	11, 11, permx@toc@l
++	bcl	20, 31, $+4
++1:
++	mflr	11
++	addi	11, 11, .Lpermx - 1b
+ 	lxv	10, 0(11)	# vs10: vpermxor vector
+ 	li	11, 0
+ 
+@@ -1228,9 +1236,7 @@ __Invalid_msg_len:
+ 	blr
+ SYM_FUNC_END(aes_gcm_out)
+ 
+-SYM_DATA_START_LOCAL(PERMX)
+ .align 4
+ # for vector permute and xor
+-permx:
++.Lpermx:
+ .long 0x4c5d6e7f, 0x08192a3b, 0xc4d5e6f7, 0x8091a2b3
+-SYM_DATA_END(permx)
+
+base-commit: a79bf1f88dfcc4669a7b8c8dd1dcf354deda32bc
+-- 
+2.98.0
+
