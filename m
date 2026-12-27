@@ -1,90 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798369515;
-	b=B96w/+shvsGhjUsO0b0e4VvxjQLiu4M/dOs0ovJ3F6Tt5jlThKznN+fu7/dLu4dON+IA
-	 HvaSm6NTd6OWM0aWp4gOScoAKsFH5WRaRzyOizfuc2QM8KTN3DULyDLOY7hSZzs6bGxkk
-	 ZplfmcQQDtVA0yYHDYdZqLlXy6DftWthOpGMdY/HGhXIJIAiie9ZouBYywg/DdXNwlo0x
-	 ksxCG5BqR2QgOxIrh1GNdl4z4M5dpK/b3CdYJcmKNbmsHrNCnUQb87c0jefF2f+/OUy3s
-	 dWubDSy9kMB0VQSsKuln6pl1DHF79cM7lM2NSBdZNdxWKvW/K7jAei1Df8jng26/QxQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798369515;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:To:Cc:Message-ID:
-	 X-Mailer:MIME-Version:Content-Type:X-Developer-Signature:
-	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798369669;
+	b=k6otfWXs3b1JzDnvZiJkuOwOCVD4v31d7KworYFc+kgq/RnJYKoqTobBSWMcuLsFErYK
+	 PrVKIsBrXSE8yqVqvBVbAnYdOuzdy/jL0xM4Xo8YoB5zyFbMnDY4QBEzUqE3oPlHDSiOR
+	 rloI/ynC/sp+R9qxtHckPa3CxCGFrSe44wbJmhe9O87iMj5jeDqWdDdxm5+LP2gsu396L
+	 lgwMHu91jfS27GI5z98iIX0s6IdrVdcIpj4l+ZIHFc/7Jequg1M3YAKPNIxAuqHqOU/ZU
+	 eGAvEpDkvmfeNCG/uHHlRs+PTJH+wm9ZTAQeiVFb1cnYmrP6GQ3qTrJ/2pMzTNQ5RjA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798369669;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=O7G3NYrdMrg5kfXxKCuBrew3TlAkiyMLkhZKUJvoat4=;
-	b=HlxrDZ4LHZ+JbxPrUf+hhsr/t8KRCH5pnB1pDwDJK6WWTEViRCkI/RCnaDtJWeOEDLLS
-	 8GRSwqWw9WoqBKi61bjlCWU/QpG0+VjgzYI+7CSVCFAWXfnDGpWebUjwxV31cqtX7Zd+4
-	 dxKFYFXLRxYLfsAGKAYEacQAvQ6el0ePmzi6M9KepKEkZQn2acYDeSeIgx8gyifGmYlW7
-	 mF+LVKerm+2hFmLgNOgXSZiTaPUWNhV4QpJwPQ1DutkgOdJkBUfRpbebnKD1XyffxcanR
-	 mtVVXgjChkXtNZAkN/eEkoufRYBrlHuIZz0Mi36U+y5oDEapgteRq74MVZMZzZOSbow==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R1+O39Dv;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06A70606A31A;
-	Sun, 27 Dec 2026 11:05:15 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R1+O39Dv
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798369514;
-	b=kije2tYZZG+A/N0OjfEiJrjNCI7VCtLeacEsL8OVR7IECvP+Y9MH0SAOewXn6toxbVo/
-	 0bIdeFgIkM0iZ6gZjFutWD4gxgANNSQqG3NnizcouK6F96F0cqhnqKXlf5R01p7Q629Hy
-	 W0x7Hg2hj9SkTZ7hdlPXCdn++wUuDMvF2LIpeRY5uwDq4jjCgpJ2PzfBJJLYdwrhwCOTz
-	 ptHeeUvN2X7HOYdS4rt1jjakKiJmzGXjS8Y3i2/gsmp6raBgy95+hSmL55h/02MTV2SWR
-	 9RMl1G/Egu3N9m3KmQ+E3d+0e58RRBGXjuttzH8QO1Mu44pZX39Hl9ab3eKVe/GLwxw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798369514;
-	h=DKIM-Signature:Received:From:Date:Subject:To:Cc:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=O7G3NYrdMrg5kfXxKCuBrew3TlAkiyMLkhZKUJvoat4=;
-	b=zbz+1Ppp8LMyJVFcqYPGwm2heAMb1eEuNRdx0nAKww3xuCt9fD3Sxklysk8yoHBv1KMd
-	 Ejka+1fLgf675mAdZSG1Mib1y3okOXaZWKlZEHKP8mqL8EmApDP5IZQXI82tjUJ65aMDt
-	 hZ2VOI0NHb5oTsh5wdrdjYw1HP3q+B3Is/KypJR7J2RNfMRtnPNDQTkaFH6YeLT6UWydE
-	 nH8wOhr+8VAaCUaU2FVwVueZq4nyjR/jjcyoafARndSas9jkMHC6ibjzFFH7BYRctIIqp
-	 HJVsKyko4CiVxMobwMOSgOK/bO6ZKVo4qzmSZnZH9d3PGVqmTeXJcDdoOFKvD8t8v5g==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	bh=zQadWqMBJBbeAyTCxg1JIInoHaP/SyTZ7WZKTzBcfZo=;
+	b=NHMP1H4YMx6mcZDe3MSS3lcIs1RRbWj3oDmtG8tSupgnMjravpoJ5LM44Pu1zbeNQwR8
+	 d0iRA20fz9zxk+t0WgMyy5EqnbFsFzsAJlzvJH4NOg37SYjpDavSz+rNI69vINCMF4TDC
+	 buWsKo1hVdnqYarhinaP6NLOVb5Ukme431uoutgTk3flID0AkxZ19QVyiJC45KdkLOk2U
+	 uJjUS2Cz87jok4VWcRLt/fBouwcBvK/1010k2USKNrZB1tW64FH+eGZKj2+Zfsad/FLsD
+	 HEPH1KfDQDleHirjtaWP01wKcPkjfPcYBLMdFXse2yghfIQbA0C2VOZkyzsfnTUF5tw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IwcA5yB0;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 57BCB1F000D9;
-	Sun, 27 Dec 2026 11:05:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798369514;
-	bh=O7G3NYrdMrg5kfXxKCuBrew3TlAkiyMLkhZKUJvoat4=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=R1+O39DvCVwI0vQmKM80433UZF81CRjNg2wHrdEwG+sCHanRJfeXJUqTzxWEgVIIE
-	 mbGyXX7Y+JKIBL/0VuzW8biWoSVXMRGsMx3yckHrHtK/Xz4jfkbN80fLX3fyevUiL7
-	 wV4fGXtoDdcu/BOo2WpwDhFlUeKTcB/yMtBqKaZkbYzwAAENB/22mopFQJa7mgIzeK
-	 nj7+22dfDt+zIWnUfZFJlSd8i3hOiJTPBKZr7KDdIwvRHuIgePJdFkJf8dXSoAG1qW
-	 2KoKQdfkHCUk5s6x2eyz0cHtqnAj8ep+hAyGQmqveEZB0/d00+d8QtVSf4+7zsSdxx
-	 loTflWSKyeUgw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id DBB4E58057;
-	Sun, 27 Dec 2026 11:05:13 +0000 (UTC)
-From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
-Date: Sun, 27 Dec 2026 19:01:12 +0800
-Subject: [PATCH bpf] unix/bpf: fix wait loop and ingress_skb check in
- unix_bpf_recvmsg()
-To: John Fastabend <john.fastabend@gmail.com>, 
- Jakub Sitnicki <jakub@cloudflare.com>, 
- Jiayuan Chen <jiayuan.chen@linux.dev>, 
- Kuniyuki Iwashima <kuniyu@google.com>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Simon Horman <horms@kernel.org>
-Cc: netdev@vger.kernel.org, bpf@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Message-ID: <179836951293.383.12356678661470254797.unix-bpf-wait-data-v1@b4>
-X-Mailer: b4 0.16.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA673606A31A
+	for <stable@vger.kernel.org>; Sun, 27 Dec 2026 11:07:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA673606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IwcA5yB0
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4eff4679153so3790878f8f.2
+        for <stable@vger.kernel.org>; Sun, 27 Dec 2026 03:07:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798369667; x=1798974467; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=zQadWqMBJBbeAyTCxg1JIInoHaP/SyTZ7WZKTzBcfZo=;
+        b=IwcA5yB0NA/8+ScPqL7fg7vJSELOWFn0XBaRYoWKigKvIoO86p6Pp+LmshRNfebpbQ
+         XgFFIz74Czrol6fPwbOYHIPokIRNzTzNDJXZkRR3p1VfoGH4W+y52vDAQpyF5tFh6MKZ
+         Cs4ohwg0rCtj3ktzs85jwIuFKp+sidKEsljUiJPqTX9lDoT5oZx1+aVJnlbe+jtn4KsD
+         XpFhiTm5shCQnMIfrFInAskHXeNlxNMjokaamG6NmPOclUMZxl5V63ye0hJTJz5b2c3j
+         MTb2yt/25hfT++8YsVB/TohIATKL7VxyHPTSUD9C2gC3bSE0v8Pk1UYVW1vURLsQdOvs
+         N8CQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798369667; x=1798974467;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=zQadWqMBJBbeAyTCxg1JIInoHaP/SyTZ7WZKTzBcfZo=;
+        b=qyKHaeGSvgbDbu/KYlbIVjNeY16uZOmNu/LcqXMCwyL3HuFa1aZyOvhWaVDHoHMIYH
+         sn256XPiqz/RVVfLA29SBmsX2yUyYvCHAYSj0qF5OJrjLxBTZVTtBihlijKSPN9v7cBd
+         OWXgEsrFKQ3gbWc0wuwrAqh2DA09LcDk80St1w1gvz2oIgJYjWsjbOq4f9cYzfz+JtIx
+         ECm5xjYQHogjZ7zJrNVWwVXbzdWX3WerV+M72O3aCiIIyhJZTUaXt+p5wdW7lKlRtM53
+         NLQMhokTTmNvrv/GYaY++mllldkmNg9Xyml5viUPi5yHrrQUeFpkRpWO3QaX6xSfmrcU
+         LOyQ==
+X-Forwarded-Encrypted: i=1; AL+hErGZe1ZfnzwIUFKXdPA7x5o5oellqJBcSPQ70WHHnAy4t6sJ3R9o2yU1Xk0OWzZ+bQ8E9WEEB2Y=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG9FNhEh6n5l5l1XysK59/YsKKyIKDSCXQ4kAUsNjAqJ7j3kqIs
+	62sNw7GXfw1CKQlulcx3ogcazH/qXtN1nKUW43tJqLYOACSPTA9/EN6F
+X-Gm-Gg: AZFdTZc2h++OIuKrhI2x61pMZGfZ/0BvlrDW8DceLnMpEeODrWrG16u33kP/xHVyYsd
+	mAvviwikvwGnl1nh0qeO4tPQoJaEHNpfg1fRuNzy9DdyI8AOvqCgOemJFcBIkftJZ+ug1PlSgqJ
+	2YGF8qeQ1NqexXL6yR2UJk6sVgHyhrlHN3ce6GTD/vLu9ibh/StQVtlJGBVygRIStb+qWIQmROC
+	0cXMw2f0fQnMfx9RV6PZj+8UsmxAmeE4qS89yva88Hfu7ueNBxQz6tPcSco+ajAJDFDSKZDn2Bk
+	aimjYXSRd7SU2pRYYxscFNW2JP54tnnodFKUy7yZ6CW11Jx/m4uWPovfOh3qs33hYBaoCpj5XSI
+	YpabhbozKJl9SwwRQ02N9SwnwBE/zI1UG7NzTzN+SvMie5NGkiNqjmR+yAdNJIzTJvVRbm4r5ee
+	nzBKL0BiRQFNxoO0+DyIGup9o2ZgqK/26aoXc3kiUeA4F1oTIkjKV5Xbk8QoAPuenmdw7Nr9Igx
+	J2qg+JyS/EvCDvFg2DqAQHkffr60Z/pkXmq9KjscSGTN8rUYoIRLLKR5ha4VVJze7ZE0aEeWFmw
+	PTxn2FVGfwoCqPJGDHtYeSY3EvB1kPC/gDdjG64XODjnfM3VxvaHgt+4P8h0rJIjhP1kizFs41D
+	QnVbV1KisGeQ770kqlqqjzUy+D/UX5jyxnwLvdu9EPNpYadYJek7v/2/MwdSV40Hd
+X-Received: by 2002:a05:600c:1987:b0:4bd:ccad:aecb with SMTP id 5b1f17b1804b1-4bdcf8c7071mr286440835e9.12.1798369666724;
+        Sun, 27 Dec 2026 03:07:46 -0800 (PST)
+Received: from localhost.localdomain ([2a02:587:9814:0:e5cc:6901:e77a:a1a7])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f74adsm616993865e9.14.2026.12.27.03.07.45
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 27 Dec 2026 03:07:46 -0800 (PST)
+From: Michail Andreas Michalopoulos <mike.michalo@gmail.com>
+To: linkinjeon@kernel.org
+Cc: senozhatsky@chromium.org,
+	tom@talpey.com,
+	chenxiaosong@chenxiaosong.com,
+	linux-cifs@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v5 1/2] ksmbd: do not turn the ACL mask into group permissions
+Date: Sun, 27 Dec 2026 13:07:41 +0200
+Message-ID: <20261227110742.78810-1-mike.michalo@gmail.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -94,159 +98,344 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798369512; l=4693;
- i=luob87709@gmail.com; h=from:subject:message-id;
- bh=zvmi+w813hsr4S1S8S3b8SUStEJ/aiD3NISsuCjHF1Y=;
- b=bgrcuSTOj2qyV7K9HjhnG2lj82YveB30nzJyDZGs4ms7HXCryN6W7FYVXTn55fgkQnWzdut3X
- FZRh1JOaFetD4DAlLuD+1H20NMzm9skm41zUbCBaPT/6/0mmqhmQCMH
-X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
- pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
-X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
- auth_id=1739
-X-Original-From: Bin Luo <luob87709@gmail.com>
-Reply-To: luob87709@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Bin Luo <luob87709@gmail.com>
+If a file has a POSIX ACL, the group bits of i_mode are the ACL mask, not
+the permissions of the owning group. set_info_sec() removes the old ACL
+and then sets the old i_mode again. If no new ACL is in place by then,
+the mask becomes the permissions of the owning group.
 
-unix_msg_wait_data() has several issues when waiting for data on an
-AF_UNIX socket in a sockmap:
+This happens when the DACL gives no POSIX ACL, e.g. if it only has an ACE
+for Everyone. It also happens when a client sets a DACL with an ACE for
+the group and sends no group SID with it. The new ACL then has an
+ACL_GROUP entry without a valid gid, so set_posix_acl() refuses it. On a
+file with "group::---" and "mask::rwx", even "allow group: Read" then lets
+the group read and write the file.
 
-1. unix_sk_has_data() counts psock->ingress_skb, which sk_msg_recvmsg()
-   cannot consume. Worse, because unix_msg_wait_data() leaves ret = 0
-   when unix_sk_has_data() is already true on entry, a stalled egress
-   redirect in ingress_skb (or data racing in after sk_msg_recvmsg())
-   causes unix_msg_wait_data() to skip sleeping and return 0, making a
-   blocking recv() fail immediately with -EAGAIN.
+It happens as well when notify_change() fails after the old ACL is gone,
+e.g. because the SD has an owner that the user may not set, and when two
+clients set an SD on the same file at the same time.
 
-2. unix_msg_wait_data() sleeps once with an if instead of looping until
-   data arrives, the socket is done receiving, a signal is pending, or
-   the timeout expires, and it only checks RCV_SHUTDOWN before waiting.
-   As a result, a blocking recv() returns -EAGAIN instead of 0 on peer
-   close, -EAGAIN instead of -EINTR/-ERESTARTSYS on a signal, and aborts
-   early with -EAGAIN on unrelated wakeups such as unix_write_space().
+Set the mode first, with the permissions that the owning group had, and
+remove the old ACL only after that. Do all steps under one inode lock.
+Use the group of the file if there is no group SID.
 
-Stop counting psock->ingress_skb in unix_sk_has_data() (matching
-tcp_bpf and vsock_bpf), loop in unix_msg_wait_data() until data is
-readable, the socket is done receiving, a signal arrives, or the
-remaining timeout runs out, and return the proper error code to
-unix_bpf_recvmsg().
+The ACL can also have an ACL_GROUP entry for the same group. Members of the
+group get access if either entry gives it, so use the bits of both.
+Otherwise they would lose access together with the old ACL. If the SD
+changes the group, the entry for the new group counts.
 
-Fixes: 9825d866ce0d ("af_unix: Implement unix_dgram_bpf_recvmsg()")
+ksmbd_vfs_remove_acl_xattrs() takes the inode lock itself. Use
+set_posix_acl() to remove the ACLs instead, and remove the function, as
+it has no other caller.
+
+This skips the hooks of vfs_remove_acl(). SELinux and Smack make the same
+check in notify_change(), which now runs just before. nfsd also calls
+set_posix_acl() directly. vfs_remove_acl() also waited until an NFS client
+had returned its delegation, so do that for notify_change() now.
+
+Fixes: e2f34481b24d ("cifsd: add server-side procedures for SMB3")
 Cc: stable@vger.kernel.org
-Signed-off-by: Bin Luo <luob87709@gmail.com>
+Signed-off-by: Michail Andreas Michalopoulos <mike.michalo@gmail.com>
 ---
- net/unix/unix_bpf.c | 67 ++++++++++++++++++++++++++++-----------------
- 1 file changed, 42 insertions(+), 25 deletions(-)
+v5:
+- Wait for NFS delegations. v4 returned an error to the client instead.
+- If the ACL has an ACL_GROUP entry for the group of the file, count it too.
+  Without it, members of the group could lose access. (Namjae)
+- Compute the new mode under the inode lock.
+- Move cf_group_mode to 2/2, which is the only user.
+- Commit message: mention the hooks of vfs_remove_acl().
 
-diff --git a/net/unix/unix_bpf.c b/net/unix/unix_bpf.c
-index f86ff19..9fcd44e 100644
---- a/net/unix/unix_bpf.c
-+++ b/net/unix/unix_bpf.c
-@@ -8,31 +8,47 @@
- #include "af_unix.h"
+v4, from the Sashiko review of v3:
+- Set the mode before the old ACL is removed, so that an error cannot
+  leave the mask as the permissions of the group.
+- Hold the inode lock from reading the old ACL to setting the new one.
+- Return an error if the old ACL cannot be removed.
+
+v3, all from the Sashiko review of v2:
+- Fix the build without CONFIG_FS_POSIX_ACL.
+- Use vfs_get_acl(), so that it also works on filesystems that only have
+  ->get_acl().
+- If the ACL cannot be read, fail the request instead of removing the
+  permissions of the group.
+
+v2:
+- New patch, for a problem found while checking the Sashiko review of v1.
+ fs/smb/server/smbacl.c | 162 ++++++++++++++++++++++++++++++++++-------
+ fs/smb/server/vfs.c    |  40 ----------
+ fs/smb/server/vfs.h    |   2 -
+ 3 files changed, 135 insertions(+), 69 deletions(-)
+
+diff --git a/fs/smb/server/smbacl.c b/fs/smb/server/smbacl.c
+index 75ad9a6148f..78ccfc48e62 100644
+--- a/fs/smb/server/smbacl.c
++++ b/fs/smb/server/smbacl.c
+@@ -7,6 +7,7 @@
+  */
  
- #define unix_sk_has_data(__sk, __psock)					\
--		({	!skb_queue_empty(&__sk->sk_receive_queue) ||	\
--			!skb_queue_empty(&__psock->ingress_skb) ||	\
-+		({	!skb_queue_empty_lockless(&__sk->sk_receive_queue) || \
- 			!list_empty(&__psock->ingress_msg);		\
- 		})
+ #include <linux/cleanup.h>
++#include <linux/filelock.h>
+ #include <linux/fs.h>
+ #include <linux/dcache.h>
+ #include <kunit/visibility.h>
+@@ -804,6 +805,42 @@ static void set_mode_dacl(const struct mnt_idmap *idmap,
+ 	sd->num_aces = num_aces;
+ }
  
-+/* __unix_recvmsg() doesn't wait in these states. */
-+static bool unix_rx_done(struct sock *sk)
++/*
++ * The permission bits that members of the group @gid have on the file through
++ * that group. @gid is the group that the file is going to have, or INVALID_GID
++ * if it does not change. With a POSIX ACL, the group bits of i_mode are the
++ * mask. A member gets what the entry of the owning group or an ACL_GROUP entry
++ * for the same group gives, limited by the mask. The caller holds the inode
++ * lock, so that i_mode and the ACL belong together.
++ */
++static int get_group_mode(const struct mnt_idmap *idmap,
++			  const struct path *path, kgid_t gid, umode_t *mode)
 +{
-+	return READ_ONCE(sk->sk_err) ||
-+	       (READ_ONCE(sk->sk_shutdown) & RCV_SHUTDOWN) ||
-+	       sock_flag(sk, SOCK_DEAD) ||
-+	       (sk->sk_type == SOCK_STREAM &&
-+		READ_ONCE(sk->sk_state) != TCP_ESTABLISHED);
++	struct inode *inode = d_inode(path->dentry);
++	struct posix_acl_entry *pa, *pe;
++	struct posix_acl *acl;
++	umode_t perm = 0;
++
++	*mode = inode->i_mode & 0070;
++	acl = vfs_get_acl(idmap, path->dentry, XATTR_NAME_POSIX_ACL_ACCESS);
++	if (IS_ERR(acl)) {
++		if (acl == ERR_PTR(-ENODATA) || acl == ERR_PTR(-EOPNOTSUPP))
++			return 0;
++		return PTR_ERR(acl);
++	}
++
++	if (!gid_valid(gid))
++		gid = inode->i_gid;
++	FOREACH_ACL_ENTRY(pa, acl, pe) {
++		if (pa->e_tag == ACL_GROUP_OBJ ||
++		    (pa->e_tag == ACL_GROUP && gid_eq(pa->e_gid, gid)))
++			perm |= pa->e_perm;
++	}
++	*mode &= perm << 3;
++	posix_acl_release(acl);
++	return 0;
 +}
 +
- static int unix_msg_wait_data(struct sock *sk, struct sk_psock *psock,
--			      long timeo)
-+			      long *timeo)
- {
- 	DEFINE_WAIT_FUNC(wait, woken_wake_function);
- 	struct unix_sock *u = unix_sk(sk);
- 	int ret = 0;
+ /* Convert CIFS ACL to POSIX form */
+ int parse_sec_desc(const struct mnt_idmap *idmap, struct smb_ntsd *pntsd,
+ 		   int acl_len, struct smb_fattr *fattr, struct ksmbd_sd **psd,
+@@ -1490,6 +1527,75 @@ static unsigned int smb_parent_derived_rights(struct ksmbd_conn *conn,
+ 	return rights & want;
+ }
  
--	if (sk->sk_shutdown & RCV_SHUTDOWN)
--		return 1;
-+	if (unix_sk_has_data(sk, psock) || unix_rx_done(sk))
++/* Name the file's group in the ACL_GROUP entry that has no gid yet */
++static void set_acl_group(struct posix_acl *acl, kgid_t gid)
++{
++	struct posix_acl_entry *pa, *pe;
++
++	FOREACH_ACL_ENTRY(pa, acl, pe) {
++		if (pa->e_tag == ACL_GROUP && !gid_valid(pa->e_gid))
++			pa->e_gid = gid;
++	}
++}
++
++static int remove_posix_acl(const struct mnt_idmap *idmap,
++			    struct dentry *dentry, int type)
++{
++	int rc = set_posix_acl(idmap, dentry, type, NULL);
++
++	return rc == -ENODATA || rc == -EOPNOTSUPP ? 0 : rc;
++}
++
++/*
++ * Remove the POSIX ACLs and set those from the SD, if it has any. An ACL that
++ * cannot be set is not an error. The caller holds the inode lock.
++ */
++static int replace_posix_acls(const struct mnt_idmap *idmap,
++			      const struct path *path, struct smb_fattr *fattr,
++			      umode_t mode)
++{
++	struct dentry *dentry = path->dentry;
++	struct inode *inode = d_inode(dentry);
++	struct iattr attr = {
++		.ia_valid = ATTR_MODE | ATTR_CTIME,
++		.ia_mode = mode,
++	};
++	int rc;
++
++	if (!IS_ENABLED(CONFIG_FS_POSIX_ACL))
 +		return 0;
++
++	rc = remove_posix_acl(idmap, dentry, ACL_TYPE_ACCESS);
++	if (!rc && S_ISDIR(inode->i_mode))
++		rc = remove_posix_acl(idmap, dentry, ACL_TYPE_DEFAULT);
++	if (rc || !fattr->cf_dacls)
++		return rc;
++
++	/* An SD without a group SID does not change the group */
++	set_acl_group(fattr->cf_acls, inode->i_gid);
++	set_acl_group(fattr->cf_dacls, inode->i_gid);
++
++	if (S_ISDIR(inode->i_mode)) {
++		rc = set_posix_acl(idmap, dentry, ACL_TYPE_DEFAULT,
++				   fattr->cf_dacls);
++		if (rc)
++			ksmbd_debug(SMB,
++				    "Set posix acl(ACL_TYPE_DEFAULT) failed, rc : %d\n",
++				    rc);
++	}
++
++	rc = set_posix_acl(idmap, dentry, ACL_TYPE_ACCESS, fattr->cf_acls);
++	if (rc) {
++		ksmbd_debug(SMB,
++			    "Set posix acl(ACL_TYPE_ACCESS) failed, rc : %d\n",
++			    rc);
++		return 0;
++	}
++
++	/* With the new ACL, the group bits of the mode are its mask */
++	return notify_change(idmap, dentry, &attr, NULL);
++}
++
+ int set_info_sec(struct ksmbd_conn *conn, struct ksmbd_tree_connect *tcon,
+ 		 const struct path *path, struct smb_ntsd *pntsd, int ntsd_len,
+ 		 bool type_check, bool posix_open,
+@@ -1503,7 +1609,10 @@ int set_info_sec(struct ksmbd_conn *conn, struct ksmbd_tree_connect *tcon,
+ 	struct smb_fattr fattr = {{0}};
+ 	struct inode *inode = d_inode(path->dentry);
+ 	const struct mnt_idmap *idmap = mnt_idmap(path->mnt);
++	struct delegated_inode delegated_inode = { };
+ 	struct iattr newattrs;
++	umode_t mode, group_mode;
++	unsigned int ia_valid;
  
--	if (!timeo)
--		return ret;
-+	if (!*timeo)
-+		return -EAGAIN;
- 
- 	add_wait_queue(sk_sleep(sk), &wait);
- 	sk_set_bit(SOCKWQ_ASYNC_WAITDATA, sk);
--	if (!unix_sk_has_data(sk, psock)) {
-+	while (!unix_sk_has_data(sk, psock) && !unix_rx_done(sk)) {
-+		if (!*timeo) {
-+			ret = -EAGAIN;
-+			break;
-+		}
-+		if (signal_pending(current)) {
-+			ret = sock_intr_errno(*timeo);
-+			break;
-+		}
- 		mutex_unlock(&u->iolock);
--		wait_woken(&wait, TASK_INTERRUPTIBLE, timeo);
-+		*timeo = wait_woken(&wait, TASK_INTERRUPTIBLE, *timeo);
- 		mutex_lock(&u->iolock);
--		ret = unix_sk_has_data(sk, psock);
+ 	fattr.cf_uid = INVALID_UID;
+ 	fattr.cf_gid = INVALID_GID;
+@@ -1583,40 +1692,39 @@ int set_info_sec(struct ksmbd_conn *conn, struct ksmbd_tree_connect *tcon,
+ 		newattrs.ia_valid |= ATTR_GID;
+ 		newattrs.ia_gid = fattr.cf_gid;
  	}
- 	sk_clear_bit(SOCKWQ_ASYNC_WAITDATA, sk);
- 	remove_wait_queue(sk_sleep(sk), &wait);
-@@ -66,29 +82,30 @@ static int unix_bpf_recvmsg(struct sock *sk, struct msghdr *msg,
- 		return __unix_recvmsg(sk, msg, len, flags);
+-	newattrs.ia_valid |= ATTR_MODE;
+-	if (fattr.cf_posix_mode)
+-		newattrs.ia_mode = (inode->i_mode & ~07777) |
+-				   (fattr.cf_mode & 07777);
+-	else
+-		newattrs.ia_mode = (inode->i_mode & ~0777) |
+-				   (fattr.cf_mode & 0777);
++	ia_valid = newattrs.ia_valid | ATTR_MODE;
  
- 	mutex_lock(&u->iolock);
--	if (!skb_queue_empty(&sk->sk_receive_queue) &&
-+	if (!skb_queue_empty_lockless(&sk->sk_receive_queue) &&
- 	    sk_psock_queue_empty(psock)) {
- 		mutex_unlock(&u->iolock);
- 		sk_psock_put(sk, psock);
- 		return __unix_recvmsg(sk, msg, len, flags);
- 	}
+-	ksmbd_vfs_remove_acl_xattrs(idmap, path);
+ 	rc = mnt_want_write(path->mnt);
+ 	if (rc)
+ 		goto out;
  
--msg_bytes_ready:
- 	copied = sk_msg_recvmsg(sk, psock, msg, len, flags);
- 	if (!copied) {
--		long timeo;
--		int data;
--
--		timeo = sock_rcvtimeo(sk, flags & MSG_DONTWAIT);
--		data = unix_msg_wait_data(sk, psock, timeo);
--		if (data) {
--			if (!sk_psock_queue_empty(psock))
--				goto msg_bytes_ready;
--			mutex_unlock(&u->iolock);
--			sk_psock_put(sk, psock);
--			return __unix_recvmsg(sk, msg, len, flags);
+-	/* Update posix acls */
+-	if (IS_ENABLED(CONFIG_FS_POSIX_ACL) && fattr.cf_dacls) {
+-		rc = set_posix_acl(idmap, path->dentry,
+-				   ACL_TYPE_ACCESS, fattr.cf_acls);
+-		if (rc < 0)
+-			ksmbd_debug(SMB,
+-				    "Set posix acl(ACL_TYPE_ACCESS) failed, rc : %d\n",
+-				    rc);
+-		if (S_ISDIR(inode->i_mode) && fattr.cf_dacls) {
+-			rc = set_posix_acl(idmap, path->dentry,
+-					   ACL_TYPE_DEFAULT, fattr.cf_dacls);
+-			if (rc)
+-				ksmbd_debug(SMB,
+-					    "Set posix acl(ACL_TYPE_DEFAULT) failed, rc : %d\n",
+-					    rc);
 -		}
--		copied = -EAGAIN;
-+		long timeo = sock_rcvtimeo(sk, flags & MSG_DONTWAIT);
-+
-+		do {
-+			copied = unix_msg_wait_data(sk, psock, &timeo);
-+			if (copied)
-+				break;
-+
-+			if (sk_psock_queue_empty(psock)) {
-+				mutex_unlock(&u->iolock);
-+				sk_psock_put(sk, psock);
-+				return __unix_recvmsg(sk, msg, len, flags);
-+			}
-+
-+			copied = sk_msg_recvmsg(sk, psock, msg, len, flags);
-+		} while (copied == 0);
- 	}
- 	mutex_unlock(&u->iolock);
- 	sk_psock_put(sk, psock);
-
-
+-	}
+-
++	/*
++	 * Take the mask out of i_mode before the old ACL is removed. After
++	 * that, it would be the permissions of the owning group. The lock is
++	 * held until the new ACL is in place.
++	 */
++retry_deleg:
+ 	inode_lock(inode);
+-	rc = notify_change(idmap, path->dentry, &newattrs, NULL);
++	newattrs.ia_valid = ia_valid;
++	if (fattr.cf_posix_mode) {
++		mode = (inode->i_mode & ~07777) | (fattr.cf_mode & 07777);
++		newattrs.ia_mode = mode;
++	} else {
++		mode = (inode->i_mode & ~0777) | (fattr.cf_mode & 0777);
++		rc = get_group_mode(idmap, path, fattr.cf_gid, &group_mode);
++		newattrs.ia_mode = (mode & ~0070) | group_mode;
++	}
++	if (!rc)
++		rc = notify_change(idmap, path->dentry, &newattrs,
++				   &delegated_inode);
++	if (!rc)
++		rc = replace_posix_acls(idmap, path, &fattr, mode);
+ 	inode_unlock(inode);
++	if (is_delegated(&delegated_inode)) {
++		rc = break_deleg_wait(&delegated_inode);
++		if (!rc)
++			goto retry_deleg;
++	}
+ 	mnt_drop_write(path->mnt);
+ 	if (rc)
+ 		goto out;
+diff --git a/fs/smb/server/vfs.c b/fs/smb/server/vfs.c
+index f630c459a1d..edf272e97ac 100644
+--- a/fs/smb/server/vfs.c
++++ b/fs/smb/server/vfs.c
+@@ -1596,46 +1596,6 @@ struct dentry *ksmbd_vfs_kern_path_create(struct ksmbd_work *work,
+ 	return dent;
+ }
+ 
+-int ksmbd_vfs_remove_acl_xattrs(const struct mnt_idmap *idmap,
+-				const struct path *path)
+-{
+-	char *name, *xattr_list = NULL;
+-	ssize_t xattr_list_len;
+-	int err = 0;
+-
+-	xattr_list_len = ksmbd_vfs_listxattr(path->dentry, &xattr_list);
+-	if (xattr_list_len < 0) {
+-		goto out;
+-	} else if (!xattr_list_len) {
+-		ksmbd_debug(SMB, "empty xattr in the file\n");
+-		goto out;
+-	}
+-
+-	err = mnt_want_write(path->mnt);
+-	if (err)
+-		goto out;
+-
+-	for (name = xattr_list; name - xattr_list < xattr_list_len;
+-	     name += strlen(name) + 1) {
+-		ksmbd_debug(SMB, "%s, len %zd\n", name, strlen(name));
+-
+-		if (!strncmp(name, XATTR_NAME_POSIX_ACL_ACCESS,
+-			     sizeof(XATTR_NAME_POSIX_ACL_ACCESS) - 1) ||
+-		    !strncmp(name, XATTR_NAME_POSIX_ACL_DEFAULT,
+-			     sizeof(XATTR_NAME_POSIX_ACL_DEFAULT) - 1)) {
+-			err = vfs_remove_acl(idmap, path->dentry, name);
+-			if (err)
+-				ksmbd_debug(SMB,
+-					    "remove acl xattr failed : %s\n", name);
+-		}
+-	}
+-	mnt_drop_write(path->mnt);
+-
+-out:
+-	kvfree(xattr_list);
+-	return err;
+-}
+-
+ int ksmbd_vfs_remove_sd_xattrs(const struct mnt_idmap *idmap, const struct path *path)
+ {
+ 	char *name, *xattr_list = NULL;
+diff --git a/fs/smb/server/vfs.h b/fs/smb/server/vfs.h
+index 7d522aa6578..fad0a33399a 100644
+--- a/fs/smb/server/vfs.h
++++ b/fs/smb/server/vfs.h
+@@ -157,8 +157,6 @@ int ksmbd_vfs_fill_dentry_attrs(struct ksmbd_work *work,
+ 				struct ksmbd_kstat *ksmbd_kstat);
+ void ksmbd_vfs_posix_lock_wait(struct file_lock *flock);
+ void ksmbd_vfs_posix_lock_unblock(struct file_lock *flock);
+-int ksmbd_vfs_remove_acl_xattrs(const struct mnt_idmap *idmap,
+-				const struct path *path);
+ int ksmbd_vfs_remove_sd_xattrs(const struct mnt_idmap *idmap, const struct path *path);
+ int ksmbd_vfs_set_sd_xattr(struct ksmbd_conn *conn,
+ 			   const struct mnt_idmap *idmap,
