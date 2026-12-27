@@ -1,79 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798390690;
-	b=eM3oJvPdSMecJWpo6LYNgkIyfFlYDkLHBa0Sof4lIxN9FHUZY0LFd59TEofpGe068SXe
-	 8ATP2qVLur5T8+J1KLZ+4rJrDdN62aoUbYuOmYVW0ROe/2NJX2Y7QMi8ebRoDmNm2FVOR
-	 KIU7p3ZXOXuu1/uzdGkDuDjXMz6NaTWlwSft3y2nz5/e4fn4IUVZaED+qLFsHb4dYYDu1
-	 m/ddRNsuZ5Zj4TZKp235wMoTR7OS5iyu8wTrIs5u6kf9AktmxevhZniULlm/GPOX8XtjM
-	 vlxSjzKGAm+OlBvh4/I3mnjkSqvsoA121zks6WF0sShGZrGiBcNvtz83JrjtbYW07/Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798390690;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=X6ddAVphI3dUdPtMbjR5NUZQIdl8vBcr48VfncvkCSM=;
-	b=u/F1brOx+M6+DJuKK5iwt0iYTBfIcAw47U/H8e6C29LKLG080bDjLLPllvijkqyodyme
-	 AJ6HMSoXAxwmYK/iLHSvJQR2phb2qnwuZmvehDCo+cNwA9PvoL5nNV7R8JmCLZdaZaZSK
-	 Zr9SFaiYQnBup3A9M6jZcP0/nkgqE0v+o4K3yiQVYbPKAjBoNdjvBe4KjNNHcEy4GEQPZ
-	 /qAStTg2mDwfQ/xSytcPi9oCC6dXsbaTIaYZx+1PCPfdNHSZQ68k0mH8voFHyIAG3iAWU
-	 4mV1vCXCYp1N7cGysBQon4qlriALD8yQlw79D8tqTqAXDX80krXISjS1ObIVB7b9ahw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NWcyqu7C;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB145606A31A
-	for <stable@vger.kernel.org>; Sun, 27 Dec 2026 16:58:10 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NWcyqu7C
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798390690;
-	b=12lJOugYM+HMsKamDceKe57+oFHsMowsKfEfcZnt13lCaV4pFBQxGQlY9kYKE0cSIv3x
-	 cDrADiO/aAAvd5ELa5tQFCBmtlClxjbNqvO4P8jbOTKiz6gBekbH0+pNV3tVL3nQIAlpC
-	 dfo2AFsoyA5BGrbzWhvt3EGlkqOF0WmmrPaGTLPVOjNPUcVXYMgYmuIpbfLljG/fTyA9U
-	 xkjFwxQSV9c1NMjG6yggErb+737eZvYyyqEea+MS57gaanpFD84uZtwim39C03ZYU02PE
-	 7JYvoyMBktg6fHcW9tz+aI/kQ4BsTHQcGy7J0A7HPEHBgOk6UpR5Xm7eHLq6vE4itzA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798390690;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=X6ddAVphI3dUdPtMbjR5NUZQIdl8vBcr48VfncvkCSM=;
-	b=nM0UUyQbufkPF76N6WqM/qAGmSPpXlGYEMP1t7FXzDMSa74tkgORUHjEMwmkNpKFBhug
-	 8Z4qWzq25wKjhnK/tjNgzqexdtpNTeWC/2aETc8U1MbvFr/x85gH0nSpAAIFGwLYwZVjp
-	 fbPFKx42y/4xta6dOTlh7zSoEHPsbxerGL06O+1E6pM8ZYscdn/GmCpq9e9VngpRC97dB
-	 vAwBWrrHKFyXN6Ohl71R3dmmRRbK3YyjvhDrVTWzg8DzA6hEIZEvJ2ebswufuPPzaDXgH
-	 n44VuPpVkHEq6GCkIhTQC/EgWPOqoAAjB36jTaD0Cwb49wqLwthJEyE9mY1mXKU3OqA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.225.138
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798391203;
+	b=w+s8NNSFnNUln9vIT3ECPxjWX6geUiEwwug9LcpZ6m9nwcZ+xmGwlnPREfQ7F2NB0HG2
+	 ngxzj1hieRtniQm1k3TiPi/6XRQny/jy9JsRQE5ENU+nYbxtiEra5lGzuSYwMm/spidak
+	 iUDiou13I0SmKvuLI53kiCeMog0EWdE90Mc1HMeUh3W00T0koz9lk9vGdJUN+2TJJbJIm
+	 9ue1BHuS4tOKiQe43BlYK/tXVlu2wyGvFV3TDfeePX/4r5F6L3gy9oWPGnduec97epyiQ
+	 CfwTcgpJ03K3TGMW17n02p4P54weqMegbe+JM/LV+92bICAHXVrslm/cccCej7y9mog==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798391203;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=GqbXOIja7WimaN3BF/pkysILc6DbcjcrIFdjR8Uo/r0=;
+	b=pcO6pyiEAc43dbm3Cb2qVk0ZyLzcMi3hwbF3NeGd6p8exbLriWOT2froQW2ZUfOaXor0
+	 JmZ4VsVzFvp3QbzXHYcGeJT/HhBkMW7AY1cAJMoAnjD1LsgL+wWWXT19bKwA6R87hYC/F
+	 LehsFw4l8X7ThpIkM75BuAu1IwUy/4l4/+R/wupB4HPZNcBxcFZhVvh+DcedwlS4EcnMW
+	 PT7dg3d+SeVhMk40YQ6K7Mu2eydSSIoVmwcjSRuRQQV/QBoNkAWjeH+02GGQFxjzwvanW
+	 rVzc9JI4TTrqnPDnkeE9IL9ccitflESONawu9ww94gJu6lrWTDmj5ONsLhCwq+kFuyw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UStVa1R6;
+	arc=none smtp.remote-ip=74.125.225.138
+Received: from mail-wm2-f10.google.com (mail-wm2-f10.google.com [74.125.225.138])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D42781F000D9;
-	Sun, 27 Dec 2026 16:58:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798390690;
-	bh=X6ddAVphI3dUdPtMbjR5NUZQIdl8vBcr48VfncvkCSM=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=NWcyqu7CHh8ZSaswmkbGgKlO9+138DEaKBH0JvQaWAOCPID81ZmE8ZlKDptsRmmN/
-	 zI/leo5MPT318+5CfOaTb26aVIG3Xo4/NnRDQ/MWSianYT99/EyHoRbWlNNwICCL+c
-	 R+449vnFWld9IcI5NWAUu+Z6C8QrnVF3Zad29wkOqm0KVVzZ1efmdrgsC0pfCdmS0o
-	 o/GrjrFf2B24G6I622wESiVtBk50rqwBHgz2xo1eT/mL6XvJHOjBbKIu060JRP8BEW
-	 Y0xGtsvndtT7/Qa6wNZG7CdS8AueRjaiKXquWV5N88uK1gDv3AeShau7BIK9t+F/Pr
-	 uS/Cq/9jSO+hQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4E0C75815F;
-	Sun, 27 Dec 2026 16:58:09 +0000 (UTC)
-From: Dmitry Bakhmatov via B4 Relay <devnull+desmitry.gmail.com@kernel.org>
-Date: Sun, 27 Dec 2026 21:58:09 +0500
-Subject: [PATCH] drm/amd/display: Keep the cursor out of an unchanged color
- pipeline
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39EFE606A31A
+	for <stable@vger.kernel.org>; Sun, 27 Dec 2026 17:06:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39EFE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UStVa1R6
+Received: by mail-wm2-f10.google.com with SMTP id 5b1f17b1804b1-4bc0a1df570so10885915e9.1
+        for <stable@vger.kernel.org>; Sun, 27 Dec 2026 09:06:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798391202; x=1798996002; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GqbXOIja7WimaN3BF/pkysILc6DbcjcrIFdjR8Uo/r0=;
+        b=UStVa1R6jhqUL4L0TqLdeG0qlJRDipxJkiJVsQgGPmHsAzMohM9xPvI13++Zraknzl
+         +p6IXYd3udm339awGiQsr22wxZDbyl1jZ0OVFdcQu6Ccn7oNrxZpFRu2n9e1Tn7PCmL1
+         f3MW4W5pnRhSaewjhcczQVgTWHueCbwjE6KTK8lOwIJ+M8gLtgwlskRnNLiR6lnRnwaZ
+         BRNqSPo3C67Q5n05NVnrCI23ZjDD9Niflaav3v2RS3d9NNmHirpxMncvK8eZVTDhYGCj
+         KrPSZktlMsdciGsYKSqDBqT8n+mArXR0AxiXpuJbNG2CPaS4UUBm3uCV0XvQS7r+Ekh/
+         2WOg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798391202; x=1798996002;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=GqbXOIja7WimaN3BF/pkysILc6DbcjcrIFdjR8Uo/r0=;
+        b=mMzS3DNP063SGK8XSeWPXD/Nwsc31G8atV5Q7FJLSbjLjn7hhWpkaSyHfJ9fDaL0S1
+         ZNWT9hGwJVJvOmbYqKDzTELgfp1DG+p5R4pfJRbJC7urznYZJ8f3jYsq+WTxY54Ln4mB
+         RYq9SJClH8HYj+QuilKehe9jBBueyppsYEwfhX4leSZgYyToGq+ouiq+sXR+E2AFggbh
+         7pVGvf4uygFnuUf2/JBYfhFZA4tUARcgPjxgriHPgdQXRKJp74UulWYCz+/qGZXq6DnU
+         DLCDZtNUYLi7ZzgS7CadOHxxAOEcGSYu688/feoS7YPpM8BQ5+tArIMRH2lWPIxe0FQU
+         hNkA==
+X-Forwarded-Encrypted: i=1; AL+hErFlsDZcVXDHf8MMPE+ZzMq4e6KUuqzNmtPX0GMms6WgGo/qgXWs6CHPsoz2rU5KBlSTsqYx2MI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHboozP/6k4QFf4jxbN6XbOpD7/HIrU/ngTRln49J3XUhDZPmqj
+	StIh94WzyJw73gKoXn3+ZUuqiS+mvbYSbU7cT6lgnPiz+huJfd+E71Xn
+X-Gm-Gg: AZFdTZc+WOd5jb4W1FUOCB9qd5s5c77EA8pELY/Ef2skBoDr0SalJl7xAUmG7zr8OSB
+	sT81wJHOg2jOtPUwlh5pIgh/e900awcTu2kUaAwBTU5TUdXanZiDLBjQ9j+Y+2/KCQUAhbcqapK
+	w1TD6Wg3SDLrHK5v2VY02Ox9eQDq+iJ8pmizkbcGS+Y5ldceyZXZiJACxEebQ73dbchlauR8xJr
+	JhsD825dGH3x0tLeO5mWh2+cyRG04E9jIeJ5J1ryNo2fu0JtwULCOrdl8JKaRv6drBmbw2Opwqw
+	J9aEa2U+95DhliKd0DHuMdQzJYUwl0fdVaOmEAM/YanvDOb+wtQY7D6XPuNCYNyKXlvX3Ya3XH1
+	iorL1ThHvAnHrQwYkcqkJT1azSwuXJmGygwJDNRf9P4DLn7Ey9ZLsHNEhf8fTlgYeJ4VmwyNFf/
+	9SYUU4RiCng2ZFLW+eg9BMhqo3G0/HAUEo2Vz20tms0sEHdd5TMOu+zE1xpFWBiRr+hO2wgSmS7
+	aXLMF7g5CsRElMF7Vy+72Uvjk1oaILtNou+zic1WQO9AqrZqMG3rqN6Um+19IlZs1o3+1swECa+
+	QWMQXjjnvOn+6yfonJtyGoo7baHXOL4b+V5sUFIoJfjTkYjhfyLhuGbB/Js8LfzFCiVoMVZK7D6
+	hmkqgAoMtMDZJn1tpwaOf9l7/oeoZfiKePJk=
+X-Received: by 2002:a05:6000:29da:b0:4ac:4592:19ab with SMTP id ffacd0b85a97d-4effbcc91b6mr19629882f8f.18.1798391201482;
+        Sun, 27 Dec 2026 09:06:41 -0800 (PST)
+Received: from lenovo-5-pro ([188.25.171.11])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef7e07b22fsm54788123f8f.44.2026.12.27.09.06.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 09:06:41 -0800 (PST)
+From: Alexander Grec <alex092lap@gmail.com>
+To: heikki.krogerus@linux.intel.com,
+	gregkh@linuxfoundation.org
+Cc: linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Alexander Grec <alex092lap@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] usb: typec: ucsi: acpi: Add quirk for Lenovo Legion 5 Pro 16IAH7H
+Date: Sun, 27 Dec 2026 19:06:38 +0200
+Message-ID: <20261227170638.2888458-1-alex092lap@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,111 +98,70 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261227-amdgpu-cursor-pipeline-v1-1-e45424d17117@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQ6CQAxA4auQrm0iJZHoVYiL+SlYAsOkdYwJ4
- e6OuvwW7+1grMIGt2YH5ZeYbKmiPTUQHi5NjBKrgc50aYl6dGuccsFQ1DbFLJkXSYxX7jsfR9+
- 5SFDjrDzK+zce7n9b8TOH5/cGx/EBhPAgHHoAAAA=
-X-Change-ID: 20261227-amdgpu-cursor-pipeline-9e73bdfb3ad2
-To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>, 
- Rodrigo Siqueira <siqueira@igalia.com>, 
- Alex Deucher <alexander.deucher@amd.com>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Alex Hung <alex.hung@amd.com>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- stable@vger.kernel.org, Dmitry Bakhmatov <desmitry@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798390688; l=3145;
- i=desmitry@gmail.com; s=20261226; h=from:subject:message-id;
- bh=dQNJ4NKNZbGOWK/ZlQHHcsB0uvm006WJL/1tsl6E35w=;
- b=/UpUQF8GfRX4i3/Fk4LgiYqpjNqkprWg82tZl3YCw8UKmGephD61/Y5KqZUl1K4BM4xpadz9g
- LaHFWELbfT/CjfOGjVzbEUUC9OKztHEFdQFn43XYfNEuYuyWu5ueHPT
-X-Developer-Key: i=desmitry@gmail.com; a=ed25519;
- pk=lJv59z4AIW1AfI0D9dlxK1pliw24aDiWFTmi63+OrQI=
-X-Endpoint-Received: by B4 Relay for desmitry@gmail.com/20261226 with
- auth_id=2000
-X-Original-From: Dmitry Bakhmatov <desmitry@gmail.com>
-Reply-To: desmitry@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Dmitry Bakhmatov <desmitry@gmail.com>
+On the Lenovo Legion 5 Pro 16IAH7H (82RF, BIOS J2CN61WW) the read
+function of the UCSI _DSM copies only MESSAGE_IN and CCI from the
+embedded controller to the mailbox. Nothing in the ACPI tables writes the
+VERSION field, so it reads zero, ucsi_register() returns -ENODEV and none
+of the three Type-C ports is registered.
 
-A cursor in native mode goes through the color pipeline of the plane below
-it. amdgpu_dm_crtc_get_cursor_mode() therefore picks overlay mode while a
-pipeline is active. But dm_plane_color_pipeline_active() only looks at the
-colorops in the commit, and userspace doesn't have to add those that it
-doesn't change.
+Reuse the zero version workaround of the Acer Nitro ANV15-41, which
+assumes UCSI 1.2. With it all three ports register, and the port with a
+USB PD charger reports the partner and a contract of 3.25 A. The firmware
+does not support GET_PDOS, so the voltages stay unknown.
 
-So when a hidden cursor is enabled again over such a plane, the mode is
-picked anew, the pipeline looks inactive, and the cursor ends up in native
-mode. Its colors are wrong until the next commit that touches the pipeline:
-with a pipeline that decodes, converts and encodes, its dark parts become
-light.
+Match the product name, because the board name LNVNB161216 does not look
+specific to this model.
 
-Add the colorops of the planes to the commit before looking at them.
+Tested on this laptop with a 7.3.9 distribution kernel and the ucsi_acpi
+module of v7.3.9 with this change: unplugging and replugging the charger
+is reported, and a phone in each of the other two ports gets a USB PD
+contract and enumerates. Suspend and resume were not tested.
 
-Seen with a compositor that scans out a fullscreen window with a color
-pipeline and hides an idle cursor, on a Radeon 880M (DCN 3.5). With this
-change, the CRC of the CRTC is the same before the cursor is hidden and
-after it is back.
+Found, written and tested with an AI coding assistant (Claude), which read
+the ACPI tables with iasl.
 
-Fixes: d3a549f4df78 ("drm/amd/display: Use overlay cursor when color pipeline is active")
+Fixes: c1b0bc2dabfa ("usb: typec: Add support for UCSI interface")
 Cc: stable@vger.kernel.org
-Assisted-by: Claude:claude-opus-5-6
-Signed-off-by: Dmitry Bakhmatov <desmitry@gmail.com>
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Signed-off-by: Alexander Grec <alex092lap@gmail.com>
 ---
-Tested on a Lenovo XiaoXin Pro 14 (83LR, Radeon 880M, DCN 3.5, eDP) with
-7.4.0. A compositor scans out a fullscreen window with a color pipeline,
-and the cursor is hidden and shown again eight times. The CRC of the CRTC
-with the cursor was the same all eight times. Without the change I only saw the light cursor by eye and
-have no CRC of it.
 
-Only the cursor over the primary plane was tested, not with overlay planes
-or on other generations of DCN.
+Notes:
+    This uses ucsi_acer_ops, which the pending series "Zero version quirk for Lenovo
+    ThinkPad T14 Gen 2a" renames to ucsi_zero_version_ops. I can resend after it is
+    applied.
+    
+    Seen once: when the phone was plugged into port 2, GET_CONNECTOR_STATUS for port 1
+    changed the power direction to source, although the charger there still ran the
+    laptop. It stayed like that until the charger was replugged. The ACPI adapter kept
+    the right state. The value comes from the firmware's reply.
 
-KUnit tests of amdgpu_dm on a79543c10b2: they pass and fail as without the
-change.
+ drivers/usb/typec/ucsi/ucsi_acpi.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-Investigated and written with the help of Claude Code (Claude Opus 5.6).
----
- drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_cursor.c | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+diff --git a/drivers/usb/typec/ucsi/ucsi_acpi.c b/drivers/usb/typec/ucsi/ucsi_acpi.c
+index e685b65d06ab..2070375b8cff 100644
+--- a/drivers/usb/typec/ucsi/ucsi_acpi.c
++++ b/drivers/usb/typec/ucsi/ucsi_acpi.c
+@@ -271,6 +271,14 @@ static const struct dmi_system_id ucsi_acpi_quirks[] = {
+ 		},
+ 		.driver_data = (void *)&ucsi_hp_ops,
+ 	},
++	{
++		/* Lenovo Legion 5 Pro 16IAH7H */
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "LENOVO"),
++			DMI_MATCH(DMI_PRODUCT_NAME, "82RF"),
++		},
++		.driver_data = (void *)&ucsi_acer_ops,
++	},
+ 	{
+ 		.matches = {
+ 			DMI_MATCH(DMI_SYS_VENDOR, "LG Electronics"),
 
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_cursor.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_cursor.c
-index 7c66aef3c8..adc2a52e63 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_cursor.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_cursor.c
-@@ -403,6 +403,22 @@ int amdgpu_dm_crtc_get_cursor_mode(struct amdgpu_device *adev,
- 	if (!cursor_state->fb)
- 		return 0;
- 
-+	/* A commit only contains the colorops that userspace has touched. Add the
-+	 * others, or a pipeline that has been active before looks inactive and a
-+	 * native cursor goes through it.
-+	 */
-+	for_each_new_plane_in_state(state, plane, plane_state, i) {
-+		int ret;
-+
-+		if ((drm_plane_mask(plane) & crtc_state->plane_mask) == 0 ||
-+		    !plane_state->color_pipeline)
-+			continue;
-+
-+		ret = drm_atomic_add_affected_colorops(state, plane);
-+		if (ret)
-+			return ret;
-+	}
-+
- 	/* For all planes in descending z-order (all of which are below cursor
- 	 * as per zpos definitions), check their scaling and format
- 	 */
-
----
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
-change-id: 20261227-amdgpu-cursor-pipeline-9e73bdfb3ad2
-
-Best regards,
---  
-Dmitry Bakhmatov <desmitry@gmail.com>
-
+base-commit: 190437dbf86ed6ae20b8d57d45f9c559c49abfe9
+-- 
+2.56.1
 
