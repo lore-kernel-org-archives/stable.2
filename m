@@ -1,60 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798383439;
-	b=eAYrOhEQt47X/6V4PSoRQ/lN/QW/S+KRUB990pF+SWGjgCf1K9u9AH2SCNoyNtasHff2
-	 rgPAmwiyxQcISLXcBMcc/88TTLO+v79kUHQgIxVZvYJGtZZTyBnRXWIzA2x387P0dSiri
-	 DEmfXHna78hZcCLwstKDrHdd2I7FDkEY2Abw+wj+8AapPT0nwtgEy7hLp5gJsvt0OoJtK
-	 s5MbaVg2eQWtxB5Vnj6qt2fI+BT+Y2sE/dHynqeB1ZDOFbOX/at8wOcrv1erS8fDmf+qv
-	 b6K7Z7remi7yTzExndTTcEfvrukYfeya/Iv6lOcN5VsUeB4F7vO0QAeBN56v6C8fdJA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798383439;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=oMQ64RQgScRCFrX2uff1TmhOc1QO0s1XupBHhnCUG3g=;
-	b=Yl/46iTwC8BHUpm2Den8EviTZCHmpGUjLNkBlnAOyURVjVzmes25U5PvzqMAPdz4OW9c
-	 UgyigFkQ7Ze/5OHOYOzojAPa/PLr9YtLh+02U7iiA3io6+cCX7t8X5wqv4ikf2e4J9+YK
-	 OBUl/K4virfMlyRPjKFHk/dUQuuQp0yTeIun1G2Z4Ru8cYQ8/9sulqsb55Ywtcp2ul6mv
-	 +I7AfKEhzO/G0vxb3TJ932xlxUYkyvdu2Taty7IlGcTQv6j/5MQnEALNNxuQDwYat0Lla
-	 iYHUQqVnInGClPFTbGoz+OJkoP3w9gbTCrp2b8dfqCKHWuEygnlRZPQIddUJKjZsz/Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W6JCkgtA;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798383507;
+	b=s8k4w6cjWN1y2bx8GdhmrN1AhDGEcMf2FEN0oW18rEkECqDqaJ2hICCSzK2LtQkSeblP
+	 pvRga//+7v8QgfDwOZvmMgAN3exjw0zdKbMz6YZL7dtKij0US2hn5T+T95ZJLmUkPO61J
+	 gCPIEG2M2CQLBruzkFM/MLW6UoGBvFDr2/8kuDnSAl5OlEtq4FdoiNEsxf4/0RcqwFsTr
+	 yzSA9Lj6An2cuFfvZuBGzVfrLLbvzmQEJpwYl93GkFMyEEFFrR6BgTt2tAYKAyDK/NBSs
+	 Ja3xsYPV498AYAavDl+d7Dd1Vc65PXz+5/Jb0TQXTxAOQILx1swfCnJ2ny8BuMNcAWQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798383507;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Vc6raiiKn5Z+3O4oUkVFqp7uCUk9oRF7640Ig62H/js=;
+	b=D1Q5ZfP++XqWnQ25js5W9qQS5XNsPSQaGbOY4sDU+L8beBF1R3zvmOKncJtOJDzsTqT+
+	 MdLV2JjsXNJDj/8VkMKbBdUwMKR1DpTSW155i2eU4l/TTjKzs9oCXQbhlppDD2agbuKMW
+	 SiIv1Hv66P0TSwvyA/N5ZBWRJ/blmeip3ISMLEJ41j2DcHzacvM0ZyLFtVKrnY7TfIQBI
+	 7FRhpcKUT/18IO8g+UoyS/r91kEWlb9onXxSPUpzdJPDMdlmvXGyAqLGPquRuGYELQDZU
+	 QhxZ/7OlWUbLHoj7+dZysDO7Zrc0tQRYaqBW857mVawiWsIaMrlwnAyT7dSy+1Ao6hQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i87Ppyzr;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 239D0606A31A;
-	Sun, 27 Dec 2026 14:57:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3885C606A31A;
+	Sun, 27 Dec 2026 14:58:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W6JCkgtA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3F221F000D9;
-	Sun, 27 Dec 2026 14:57:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i87Ppyzr
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798383507;
+	b=G2l7Bi3NiBRRjWzoTSZQmqE5pNZQxzm3DIvGlb9HT75zLTcYUuisPXvCgOxFtec+CV2o
+	 J5FYfedo8gYNGRFWkGK20oOR800yFS03IghSIWAoDuTmTdSVx/jwKgH/spzQsG8f6pYL+
+	 Ny4VVuhahiH9vAnN7GeMvchdec0loFUtGZ9UM2r7oNG0IUFh/nMWwTa6bRH+Ymea8165M
+	 uj1z/r2LfCLC9PJrBIWc2+AFNVZojq7SH5Qptmk3a/kFsP70RKRv+l2Iawttbum9yvqs6
+	 VvAKp83jIyTuijBStJZpGwpD5OzJigpsGNEPVXekVpIlwkSmWJFSnlOEll10rB6gevg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798383507;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Vc6raiiKn5Z+3O4oUkVFqp7uCUk9oRF7640Ig62H/js=;
+	b=EX7RyPwW2hfL4tuSgKRledpbkjvLkWaDxnmLaatkZe1TlrB/hd5w8EPurgy/E0MV9kT4
+	 74/gIofbvteflei0+MJxdwE0NXpzl06d4Gg853jLPY+PYLWTiDt6BnT4PAGrYzwQ8JjOX
+	 E7tzTurDUaJ4ICd5gBzEpT13aGrpGyJhL11CRpoRqiWzSbe9ZItXH+R/R2JkZEvDvRljI
+	 uYaUhKgOHLpj9X+HaxLOL34p8ODjwROp8sM4ChoGzrbPGv3zIyx9Jz7fdLHBPKNX8v8//
+	 GSlb8j5GvtBgCDRWKtoCt6RaAaej3MULHgT6sg9tozJfYbwSt6AmwKRKzcerAwMJwyA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 7177C1F000D9;
+	Sun, 27 Dec 2026 14:58:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798383438;
-	bh=oMQ64RQgScRCFrX2uff1TmhOc1QO0s1XupBHhnCUG3g=;
-	h=From:To:Cc:Subject:Date;
-	b=W6JCkgtAqzdM+izWPBC2segJMFIQ4MYNdH1jEZ7Fm/Z8gQfYlT4kpVjGBJSONCFEH
-	 l4D+SbqAvFFBCmVmltUBlUS2Ch4JrkFFxF9d2StZavkwpOIK0oLB3x6ogYrrYEGITL
-	 URKgppUUId9rqWr2BvuxVcvg2/+VuHeLqsG9evq6bl9UoZg+DZll6evhnQl/SqF7vl
-	 nZe0Jc/IV0hKCAq9ZIKYDlBdPQrCLJYgQOY2QtipZseFEjH4qAwBM27zHSbU/qti+5
-	 kHNmNJi8GPTSsIV25gEOfV65KgzJ4f7mkZE0AZfyJQyemWMor8UFJSWuoAcER6uKTx
-	 YuHKwG4OLLBZg==
-From: Namjae Jeon <linkinjeon@kernel.org>
-To: linux-cifs@vger.kernel.org
-Cc: Stefan Metzmacher <metze@samba.org>,
-	OpenSec Intelligence <security@opensec.in>,
-	stable@vger.kernel.org,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Namjae Jeon <linkinjeon@samba.org>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Tom Talpey <tom@talpey.com>,
-	Hyunchul Lee <hyc.lee@gmail.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	samba-technical@lists.samba.org
-Subject: [PATCH v2] smb: smbdirect: size send queues for RDMA I/O without MRs
-Date: Sun, 27 Dec 2026 23:56:53 +0900
-Message-Id: <20261227145653.4382-1-linkinjeon@kernel.org>
-X-Mailer: git-send-email 2.25.1
+	s=k20260515; t=1798383507;
+	bh=Vc6raiiKn5Z+3O4oUkVFqp7uCUk9oRF7640Ig62H/js=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=i87PpyzrqciZmnp7wChDjtr+Lhcw1NGV7pvr72m6MR5WTesVMTXcbC4flF5lcMn+y
+	 Duw+FiWKti8rnMPauFduCMRlq5IpzKMX1JaXl3taDbIGRWvyqnWLiQ1FWjtvekYGIx
+	 iNj9kaGnQfJ5+3C2ItUCwWNjr4pkK/xgrIACjtfz588TPPMNCTMohfpUaxVY2shap8
+	 WhR0T9b4+LO5HTeRUC5CWRoGjzN2W5nTNCLRWuzIC9IwLE9YKKIGRem1aOKxNU9u/y
+	 uYb+youg80jxMdUK129b8KE9FVbS2MRUh8eHuBNMURW6jqW9XMwZmm0o2GJ7W6W2BL
+	 pcRSPI25KxPLg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id E466A580DD;
+	Sun, 27 Dec 2026 14:58:25 +0000 (UTC)
+From: SefFox via B4 Relay <devnull+seffox.proton.me@kernel.org>
+Date: Sun, 27 Dec 2026 14:58:25 +0000
+Subject: [PATCH net] net: openvswitch: keep room for the packet when an
+ upcall dumps actions
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,177 +83,187 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261227-ovs-upcall-room-v1-1-3e57c2fa7125@proton.me>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMwQrCMBAFf6W8swtmkRb8FfGQxk1dqUnJtkUo/
+ XdTPc7AzAaTomK4NhuKrGqaUwV3ahCePg1C+qgMPnPrmDvKq9EyBT+OVHJ+U+9i60PnWOIFtZq
+ KRP38jjckmXH/S1v6l4T5eGHfv4qEq/h4AAAA
+X-Change-ID: 20261227-ovs-upcall-room-b1f6ac712ef4
+To: Aaron Conole <aconole@ovn.org>, Eelco Chaudron <echaudron@ovn.org>, 
+ Ilya Maximets <i.maximets@ovn.org>, "David S. Miller" <davem@davemloft.net>, 
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
+ Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
+ Simon Horman <horms@kernel.org>
+Cc: netdev@vger.kernel.org, dev@openvswitch.org, stable@vger.kernel.org, 
+ SefFox <seffox@proton.me>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798383505; l=5972;
+ i=seffox@proton.me; s=default; h=from:subject:message-id;
+ bh=XZ3alvg6B842ZjgeP26XpSdcXk6ZRrJdVw/HwrPfAbI=;
+ b=HWom6nz9wpi4kj0VAgFC/wMFktVbzPzAE+FvWBwkDYjIuNaC0xzk1hiHJ5we0NsXOxH3PqdW9
+ +/O779EIrffBGeHWJOMnTEXLq6fIiG69JASkfCnR2lXUjXeySFt9+nN
+X-Developer-Key: i=seffox@proton.me; a=ed25519;
+ pk=UgrPrsQGu+/rBqLSwu1sgae0F51f2LCJdUg8i+bqCP4=
+X-Endpoint-Received: by B4 Relay for seffox@proton.me/default with
+ auth_id=2010
+X-Original-From: SefFox <seffox@proton.me>
+Reply-To: seffox@proton.me
+Content-Transfer-Encoding: 7bit
 
-From: Stefan Metzmacher <metze@samba.org>
+From: SefFox <seffox@proton.me>
 
-The send queue can fill up even when we have enough RDMA credits. One
-credit can cover more pages than fit in one WR. If ib_post_send() fails
-after posting some WRs, the error path can free buffers still in use.
+queue_userspace_packet() reserves room for OVS_PACKET_ATTR_ACTIONS based
+on acts_origlen, the length of the actions as userspace sent them. The
+kernel writes them back from its own parsed form, which can be longer.
 
-Size the send queue and CQ for RDMA I/O without MRs. Round up the WR count
-per credit since descriptors cannot share WRs.
+nla_put() only checks the total tailroom, so the extra bytes are taken
+from the room of the attributes that follow. The packet is the last of
+them, and skb_zerocopy() then runs into skb_over_panic(). Configuring a
+datapath takes CAP_NET_ADMIN in the user namespace that owns the network
+namespace.
 
-Allow max_send_wr to reach the device limit since it already includes
-one WR for ib_drain_qp().
+Trimmed, from a 7.3.9 distro kernel:
 
-Reported-by: OpenSec Intelligence <security@opensec.in>
-Fixes: 0bd73ae09ba1 ("smb: server: allocate enough space for RW WRs and ib_drain_qp()")
+ skbuff: skb_over_panic: len:4708 put:1500 tail:0x1264 end:0xec0 dev:<NULL>
+ kernel BUG at net/core/skbuff.c:214!
+ Call Trace:
+  skb_zerocopy+0x642/0x690
+  queue_userspace_packet+0x5e7/0x6a0 [openvswitch]
+  ovs_dp_upcall+0xa2/0x280 [openvswitch]
+  do_execute_actions+0x915/0x1ce0 [openvswitch]
+  ovs_execute_actions+0x56/0x130 [openvswitch]
+  ovs_packet_cmd_execute+0x2f3/0x330 [openvswitch]
+ Kernel panic - not syncing: Fatal exception in interrupt
+
+Leave the actions out when the rest of the message would no longer fit,
+so that userspace still gets the upcall with the complete packet. The
+kernel already omits them when writing them fails. ovs-vswitchd treats
+the attribute as optional and falls back to its own copy of the actions.
+
+The bug was found by reviewing the code with an AI assistant, which also
+wrote the fix and this changelog. Tested in a VM with KASAN, including
+the openvswitch selftests.
+
+Fixes: 494bea39f320 ("openvswitch: fix skb_panic due to the incorrect actions attrlen")
 Cc: stable@vger.kernel.org
-Cc: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Namjae Jeon <linkinjeon@samba.org>
-Cc: Paulo Alcantara <pc@manguebit.org>
-Cc: Tom Talpey <tom@talpey.com>
-Cc: Hyunchul Lee <hyc.lee@gmail.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-cifs@vger.kernel.org
-Cc: samba-technical@lists.samba.org
-Signed-off-by: Stefan Metzmacher <metze@samba.org>
-Co-developed-by: Namjae Jeon <linkinjeon@kernel.org>
-Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
+Assisted-by: Claude:claude-opus-5-6
+Signed-off-by: SefFox <seffox@proton.me>
 ---
-v2 following the Sashiko review:
-- Describe the scatterlist path used by smbdirect_connection_rdma_xmit().
-- Keep the MR pool and credit granularity unchanged. Size the queues
-  for direct mappings per credit, including descriptor rounding.
+Hi,
 
- fs/smb/smbdirect/connection.c | 82 ++++++++++-------------------------
- 1 file changed, 22 insertions(+), 60 deletions(-)
+Claude (an AI) found this bug and wrote the patch. I'd sent it hunting
+through network code that doesn't get read much.
 
-diff --git a/fs/smb/smbdirect/connection.c b/fs/smb/smbdirect/connection.c
-index 0b5278e011cf..268bd82a4e72 100644
---- a/fs/smb/smbdirect/connection.c
-+++ b/fs/smb/smbdirect/connection.c
-@@ -237,37 +237,22 @@ void smbdirect_connection_init_refill_work(struct smbdirect_socket *sc)
- 	spin_unlock_irqrestore(&sc->cleanup_lock, flags);
+What goes wrong, as I understand it from reading the reproducer and
+Claude's report: when openvswitch passes a packet up to userspace, it
+sizes the message from the action list you sent it. But the kernel
+writes that list back out itself, and it can come out longer. Then
+there's no room left for the packet, skb_put() hits a BUG() and the
+whole machine goes down. A normal user can do it if they're allowed to
+make user namespaces.
+
+What the patch does, in my own words: it checks there's still room for
+the packet. If there isn't, it throws away the action list but not the
+packet, because if we threw away the packet we'd lose data. So it can't
+crash the kernel any more.
+
+What I did myself: I read the patch line by line. I asked if you could
+do this from inside a container (some of them, yes). And I ran it on my
+own PC (7.3.9, a distro kernel) and it died, twice. The testing on
+mainline (902b6b938e50), in a VM with and without the patch, was
+Claude's, and the patch fixes it there.
+
+I'm not a kernel developer. If you ask me something I don't know I'll
+ask Claude, and I'll say so.
+
+A reproducer exists. I'm sending it to the openvswitch maintainers in a
+separate private mail.
+
+Seth (SefFox) and Cloudy (the Claude)
+
+P.S. I was playing Minecraft while it found this.
+---
+ net/openvswitch/datapath.c | 34 +++++++++++++++++++++++++++-------
+ 1 file changed, 27 insertions(+), 7 deletions(-)
+
+diff --git a/net/openvswitch/datapath.c b/net/openvswitch/datapath.c
+index b2a0b09fd..931760878 100644
+--- a/net/openvswitch/datapath.c
++++ b/net/openvswitch/datapath.c
+@@ -411,14 +411,30 @@ static int queue_gso_packets(struct datapath *dp, struct sk_buff *skb,
+ 	return err;
  }
  
--static u32 smbdirect_rdma_rw_send_wrs(struct ib_device *dev,
--				      const struct ib_qp_init_attr *attr)
-+static u32 smbdirect_rdma_rw_map_wrs(struct smbdirect_socket *sc,
-+				     const struct ib_qp_cap *cap)
++/* Size of the attributes that are added after OVS_PACKET_ATTR_ACTIONS. */
++static size_t upcall_tail_size(const struct dp_upcall_info *upcall_info,
++			       unsigned int hdrlen, bool truncated)
++{
++	size_t size = nla_total_size(hdrlen) /* OVS_PACKET_ATTR_PACKET */
++		+ nla_total_size(sizeof(u64)); /* OVS_PACKET_ATTR_HASH */
++
++	/* OVS_PACKET_ATTR_LEN */
++	if (truncated)
++		size += nla_total_size(sizeof(unsigned int));
++
++	/* OVS_PACKET_ATTR_MRU */
++	if (upcall_info->mru)
++		size += nla_total_size(sizeof(upcall_info->mru));
++
++	return size;
++}
++
+ static size_t upcall_msg_size(const struct dp_upcall_info *upcall_info,
+ 			      unsigned int hdrlen, int actions_attrlen)
  {
--	/*
--	 * This could be split out of rdma_rw_init_qp()
--	 * and be a helper function next to rdma_rw_mr_factor()
--	 *
--	 * We can't check unlikely(rdma_rw_force_mr) here,
--	 * but that is most likely 0 anyway.
--	 */
--	u32 factor;
-+	u32 max_sge = cap->max_send_sge;
-+	u32 wrs_per_credit;
+ 	size_t size = NLMSG_ALIGN(sizeof(struct ovs_header))
+-		+ nla_total_size(hdrlen) /* OVS_PACKET_ATTR_PACKET */
+ 		+ nla_total_size(ovs_key_attr_size()) /* OVS_PACKET_ATTR_KEY */
+-		+ nla_total_size(sizeof(unsigned int)) /* OVS_PACKET_ATTR_LEN */
+-		+ nla_total_size(sizeof(u64)); /* OVS_PACKET_ATTR_HASH */
++		+ upcall_tail_size(upcall_info, hdrlen, true);
  
--	WARN_ON_ONCE(attr->port_num == 0);
+ 	/* OVS_PACKET_ATTR_USERDATA */
+ 	if (upcall_info->userdata)
+@@ -432,10 +448,6 @@ static size_t upcall_msg_size(const struct dp_upcall_info *upcall_info,
+ 	if (upcall_info->actions_len)
+ 		size += nla_total_size(actions_attrlen);
+ 
+-	/* OVS_PACKET_ATTR_MRU */
+-	if (upcall_info->mru)
+-		size += nla_total_size(sizeof(upcall_info->mru));
 -
--	/*
--	 * Each context needs at least one RDMA READ or WRITE WR.
--	 *
--	 * For some hardware we might need more, eventually we should ask the
--	 * HCA driver for a multiplier here.
--	 */
--	factor = 1;
-+	if (!cap->max_rdma_ctxs)
-+		return 0;
- 
--	/*
--	 * If the device needs MRs to perform RDMA READ or WRITE operations,
--	 * we'll need two additional MRs for the registrations and the
--	 * invalidation.
--	 */
--	if (rdma_protocol_iwarp(dev, attr->port_num) || dev->attrs.max_sgl_rd)
--		factor += 2;	/* inv + reg */
-+	/* Ignore max_sge_rd on iWARP since READs always use MRs. */
-+	if (!rdma_protocol_iwarp(sc->ib.dev, sc->rdma.cm_id->port_num))
-+		max_sge = min_not_zero(max_sge, sc->ib.dev->attrs.max_sge_rd);
- 
--	return factor * attr->cap.max_rdma_ctxs;
-+	/* Round up per credit since descriptors cannot share WRs. */
-+	wrs_per_credit = DIV_ROUND_UP(sc->rw_io.credits.num_pages, max_sge);
-+	return wrs_per_credit * cap->max_rdma_ctxs;
+ 	return size;
  }
  
- int smbdirect_connection_create_qp(struct smbdirect_socket *sc)
-@@ -275,22 +260,14 @@ int smbdirect_connection_create_qp(struct smbdirect_socket *sc)
- 	const struct smbdirect_socket_parameters *sp = &sc->parameters;
- 	struct ib_qp_init_attr qp_attr;
- 	struct ib_qp_cap qp_cap;
-+	u32 core_send_wr;
- 	u32 rdma_send_wr;
- 	u32 max_send_wr;
- 	int ret;
- 
- 	/*
--	 * Note that {rdma,ib}_create_qp() will call
--	 * rdma_rw_init_qp() if max_rdma_ctxs is not 0.
--	 * It will adjust max_send_wr to the required
--	 * number of additional WRs for the RDMA RW operations.
--	 * It will cap max_send_wr to the device limit.
--	 *
--	 * We use allocate sp->responder_resources * 2 MRs
--	 * and each MR needs WRs for REG and INV, so
--	 * we use '* 4'.
--	 *
--	 * +1 for ib_drain_qp()
-+	 * Reserve a SEND WR per credit, REG and INV for each of the two
-+	 * MRs per responder resource, and one WR for ib_drain_qp().
- 	 */
- 	memset(&qp_cap, 0, sizeof(qp_cap));
- 	qp_cap.max_send_wr = sp->send_credit_target + sp->responder_resources * 4 + 1;
-@@ -300,18 +277,9 @@ int smbdirect_connection_create_qp(struct smbdirect_socket *sc)
- 	qp_cap.max_inline_data = 0;
- 	qp_cap.max_rdma_ctxs = sc->rw_io.credits.max;
- 
--	/*
--	 * Find out the number of max_send_wr
--	 * after rdma_rw_init_qp() adjusted it.
--	 *
--	 * We only do it on a temporary variable,
--	 * as rdma_create_qp() will trigger
--	 * rdma_rw_init_qp() again.
--	 */
--	memset(&qp_attr, 0, sizeof(qp_attr));
--	qp_attr.cap = qp_cap;
--	qp_attr.port_num = sc->rdma.cm_id->port_num;
--	rdma_send_wr = smbdirect_rdma_rw_send_wrs(sc->ib.dev, &qp_attr);
-+	core_send_wr = rdma_rw_max_send_wr(sc->ib.dev, sc->rdma.cm_id->port_num,
-+					   qp_cap.max_rdma_ctxs, 0);
-+	rdma_send_wr = max(core_send_wr, smbdirect_rdma_rw_map_wrs(sc, &qp_cap));
- 	max_send_wr = qp_cap.max_send_wr + rdma_send_wr;
- 
- 	if (qp_cap.max_send_wr > sc->ib.dev->attrs.max_cqe ||
-@@ -329,8 +297,8 @@ int smbdirect_connection_create_qp(struct smbdirect_socket *sc)
+@@ -544,6 +556,9 @@ static int queue_userspace_packet(struct datapath *dp, struct sk_buff *skb,
  	}
  
- 	if (qp_cap.max_rdma_ctxs &&
--	    (max_send_wr >= sc->ib.dev->attrs.max_cqe ||
--	     max_send_wr >= sc->ib.dev->attrs.max_qp_wr)) {
-+	    (max_send_wr > sc->ib.dev->attrs.max_cqe ||
-+	     max_send_wr > sc->ib.dev->attrs.max_qp_wr)) {
- 		pr_err("Possible CQE overrun: rdma_send_wr %d + max_send_wr %d = %d\n",
- 		       rdma_send_wr, qp_cap.max_send_wr, max_send_wr);
- 		pr_err("device %.*s reporting max_cqe %u max_qp_wr %u\n",
-@@ -395,18 +363,12 @@ int smbdirect_connection_create_qp(struct smbdirect_socket *sc)
- 		goto err;
- 	}
- 
--	/*
--	 * We reset completely here!
--	 * As the above use was just temporary
--	 * to calc max_send_wr and rdma_send_wr.
--	 *
--	 * rdma_create_qp() will trigger rdma_rw_init_qp()
--	 * again if max_rdma_ctxs is not 0.
--	 */
- 	memset(&qp_attr, 0, sizeof(qp_attr));
- 	qp_attr.event_handler = smbdirect_connection_qp_event_handler;
- 	qp_attr.qp_context = sc;
- 	qp_attr.cap = qp_cap;
-+	/* rdma_rw_init_qp() adds core_send_wr during QP creation. */
-+	qp_attr.cap.max_send_wr = max_send_wr - core_send_wr;
- 	qp_attr.sq_sig_type = IB_SIGNAL_REQ_WR;
- 	qp_attr.qp_type = IB_QPT_RC;
- 	qp_attr.send_cq = sc->ib.send_cq;
--- 
-2.25.1
+ 	if (upcall_info->actions_len) {
++		size_t tail_size = upcall_tail_size(upcall_info, hlen,
++						    skb_len < skb->len);
++
+ 		nla = nla_nest_start_noflag(user_skb, OVS_PACKET_ATTR_ACTIONS);
+ 		if (!nla) {
+ 			err = -EMSGSIZE;
+@@ -552,6 +567,11 @@ static int queue_userspace_packet(struct datapath *dp, struct sk_buff *skb,
+ 		err = ovs_nla_put_actions(upcall_info->actions,
+ 					  upcall_info->actions_len,
+ 					  user_skb);
++		/* The dumped actions can be longer than acts_origlen.  Leave
++		 * them out if they take the room of the remaining attributes.
++		 */
++		if (!err && skb_tailroom(user_skb) < tail_size)
++			err = -EMSGSIZE;
+ 		if (!err)
+ 			nla_nest_end(user_skb, nla);
+ 		else
+
+---
+base-commit: 38541e1876059ae879107224d2e9e86d11bb7504
+change-id: 20261227-ovs-upcall-room-b1f6ac712ef4
+
+Best regards,
+--  
+SefFox <seffox@proton.me>
+
 
