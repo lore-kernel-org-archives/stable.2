@@ -1,99 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798391712;
-	b=V3UEM3XaFFp9blp+zx4x4x0A2Z7/zKbfETXf5UzpA6V7UmiJ65zy0vipc4XK4WHOebtK
-	 VIgC8w0Q8zTL0ioqwik/WkV2kgF7ELWTeMm2txvRp1iGbSsJ8YghQOSwv0ppC70D+YAp2
-	 SC0gzdkyqdW4Ye+cDIPFtTdCJNmrTgW4mvw/alkMJnAxbmZXlTc2zScV6lCSBiFBbyvol
-	 FqjaRNXLtICgWScTSNbHS0InH0nKPlNIQo1hZrnvCYm0BojPv/0FRrDRH1FcXxR0/J1fl
-	 eh7WGE+4DGyQpgQDLSht48OgQnpcxzMwpHU/MZbzKfXxIP6bB+i9zkV327zeiWl2xAA==
+	t=1798394133;
+	b=NTiKEh7D7uLhb1PlfTXMYQEedRw6fw1Obkn25G7OpiEj8p5RuQVGpQc/2NWbB8w0rtT3
+	 FqE6yRuLCLXroSCZCBC20gEPaLpomIQ1uyMlwPkuEUBY5Ew4KMkOgKDRSgU31Twgj2rOx
+	 cMZfrvT00ppGcuPYyiI8XzAcAwGur8aOxfLHKsuJB2v67uMdkRc4/Mc/V/ZsU5gQ4X9cA
+	 OAgUk23EjgfCdREvM2cMDL1i/xtMIO9agujNtuvk+dViYhIIWhXfMlCkFWHYS8Qo8lLN5
+	 r0HrcnXO26ARsrTIWdQSGE+/m2ag+rzEaeFmETKXolf4PXD48fOtJy+hGCL1iFCNRUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798391712;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798394133;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=hLWaoTGsltu9uxXykHbvOFnHtiygaciA57Wrml671U4=;
-	b=n6utpiLLtlWq+e04LIy4fNIegyAWPtWRe29LOrVfyJRrkb0YQJVd5QWdCmkdhqejMbi3
-	 cBYeZrn9XeBu4TEwtJmhSPuMAwl1Qr38/PFVVsx3JBN0xEVw0zaa5nQWAIL9iTmFH9KjW
-	 P3cxvzSfkitLmETZbXFAnGgna75hVUQ18e2RMkltNCZDHevZsuOPP7DS3V2v5iGgki9II
-	 g5qxYQF6RJXkaaIVPWazrD8iE4+FJ4CGUpgE9qyhR/i7Lvvm8UyA0EoRmi9JtEXmlC0t6
-	 FPcxNrF6Oif51x+JpT1s1+K/KpZZuNV09OnjhtdStsfgTuHpKMUAaA2EXgozgoNkI9w==
+	bh=Mx/kWWm1XQK+OGvah7/qw2v4JJxR/upMCfE+s6FLUVw=;
+	b=P/OxwJ20w/gOGCw5jsOhzjS1quxqB0kNADOWAP9M88EYbODKlEARHpiNq2n7TWlW40De
+	 Mo3oDdcygGVjg080TxrRXM3QrcyX+AQHLVq3Fr93tmbkHG32PBg1OG82LpzZU4ALE0VO/
+	 M2i7NKMCLdazqdSXps5CSQ2QoNVdzABT06dUWtnvKGX4ZfOBlivGWAFM5OyANy0skHOKo
+	 pT14UHL+aHhMUX8GghPNlcMNscrnONoVBH3u0CcZX+eaNdW6qP4vmuufJyDQOJiUsGaYV
+	 pWBErVef9ok5C4Ib95CgKXTsSyJw8Nfl5nh24twEeJKGVlUxMtlCcF9x/GB7hH66ifQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=au87j2dZ;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=EEzxdfly;
+	arc=none smtp.remote-ip=95.215.58.175
+Received: from out-175.mta1.migadu.com (out-175.mta1.migadu.com [95.215.58.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66A40606A324
-	for <stable@vger.kernel.org>; Sun, 27 Dec 2026 17:15:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66A40606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4985A606A320
+	for <stable@vger.kernel.org>; Sun, 27 Dec 2026 17:55:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4985A606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=au87j2dZ
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-3282db206d3so7034296eec.0
-        for <stable@vger.kernel.org>; Sun, 27 Dec 2026 09:15:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798391711; x=1798996511; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hLWaoTGsltu9uxXykHbvOFnHtiygaciA57Wrml671U4=;
-        b=au87j2dZPfa2DFxDB5iweo0kkw2ROepZSRJMjb0073d/19sngfdWflFv8T4PEuW7Gl
-         vTh0OPd76t63ke+KlDggZnxL2er/yjkvykr6O1EGQdbMtRc09wBA8yqR50syCj8dEXGM
-         4KFzoJJjkjdPDHWB6bHttAkIk0ctQ4TVv+6NXWvOmnyT3EeCqRK8inCXzPrDpRZklcXy
-         m2S1C2F9UY9S1j9rufZFUvFHl6MVfqe9Cjf0k69j/nwtbg0fOmWM81SxjWx/BEevH8u2
-         +ecKGlzg8OBlxAAwLDa2dfy2pBbuvbXX8buMXt8NnmmLnpjeGNCmB72lqG9dOLUUzBXp
-         ZMAA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798391711; x=1798996511;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=hLWaoTGsltu9uxXykHbvOFnHtiygaciA57Wrml671U4=;
-        b=LReoBP/rOKH43ggNg94zO/Zz1QsdMYj9Agy9IFGki7VK6sZmHKWrlM+pojpu3L+PgU
-         YC646I9Qz/EYO0loPpNj242VjnDU5t6FVevcK6Kmabwu7FKaNanego5haa0WiQOUwfJl
-         MeIh7qs/smY8LCr5FTHET42tuqhMgB7pEYQmfjBszxaWashTsiuFwmHQ4y0Gw59ruM+t
-         fAxnBKAq5gxEcCcYJQ+pk+XM/J0T+DhZ4p3/VR5EZ7aMZPMxikVeBzl+aHK9Vkjd/5kP
-         6Mv/e52KukajaOBhawWvFjtZt1mERkhuckSPJQ6HFqTLf7jbaKA4ODS1izvXOda0UxIY
-         AsBQ==
-X-Forwarded-Encrypted: i=1; AL+hErEQEQqty9tX5A55y9k7IwwsGW3czfEKk3j7asKbIsr6DDFBTM0951J3zcrkehST9ncDQoTm8fA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFXMer0rJL4xg32f7mthnA67wuUIvN9ubEmKbPbgkKhs5PhmqQM
-	IQ1hFrD8eIKmdIv14nwz+0wUU166cr0ANXR4NxQ3jtOBvRlvacva4zYp
-X-Gm-Gg: AZFdTZcyJMtuMC81koILwkcUd9Aqg50SPwZuST0G8MSM5sIpHUMuIP8QZUXJ9aAtx8r
-	rBhUpS4roGO6N9j03jC7O6r+UkTZJeswBQDbwiEnV7TcbU6BnDwkVXruqlv0nlimoFGZ8EGDIqj
-	bXEM7qS6Unb/lDXMyFZruk+VNY9KqEXPEw48oCb6RLJ9lrvqbNN7M2uTCCVWF2u20XOnHV5g3H4
-	JUwNWpMdWCZDIUJiJ/ZrrwUzCUX91hQSFgNX+Yy0Yc5UwNzSOhIW4fjTaBMy3Rp13PxEkGqc0jU
-	qQ6Bn7K6/6Q6qx7rXYcRXHSrS3r7ONGHjqKwKsTqXpozNhHPaGXSXrSNJa7ySMsF1uIA1hd0GB2
-	KnS4jjdT/vX98+xj5QvZnxnuPwnyrT7et+v7bPDtJ8zFpZKBoXf/e/CaA+tiA/hTWtwxoc4G5xT
-	2hyWH0aiQVNhERjzl63PnWUEBdq9C+Reirv8XHrLhFD2lHrL0wSl/rcZwNXgMZ8diRwh79kI9pu
-	XJTwclodv3iikKcMvFnrFmnIXcryGjLMMe2lOBYolEfwCe9hb0tD5yanDX9jpzYdWoW1zl9W+FG
-	MR5xOOPny0TNnQec3AhwTlpTgp+pwKqjx5NHnrWRb8U7H3YxGn4Did5XpJWE9JJPenq4B/6dQk6
-	q7jH8lSZ3h1MzCZqVXTjZdH8=
-X-Received: by 2002:a05:7300:6115:b0:38a:4c47:fecc with SMTP id 5a478bee46e88-38b2790c569mr26968641eec.14.1798391711458;
-        Sun, 27 Dec 2026 09:15:11 -0800 (PST)
-Received: from Terra.tail0ac356.ts.net ([198.176.50.208])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d297552bdsm35329603eec.11.2026.12.27.09.15.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 09:15:11 -0800 (PST)
-From: Weiming Shi <bestswngs@gmail.com>
-To: Anton Yakovlev <anton.yakovlev@opensynergy.com>,
-	"Michael S. Tsirkin" <mst@redhat.com>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>
-Cc: virtualization@lists.linux.dev,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	co+705c4b84e2357b9d@bugs.sh,
-	Xiang Mei <xmei5@asu.edu>,
-	Weiming Shi <bestswngs@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] ALSA: virtio: skip PCM-less entries in virtsnd_pcm_build_devs()
-Date: Sun, 27 Dec 2026 09:14:48 -0800
-Message-ID: <20261227171446.1873479-3-bestswngs@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=EEzxdfly
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=Vgc247Zwtj2UUt49Jy/JgsBfMDisJfhNNnuJoq+abZs=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798394129; v=1; x=1798998929;
+ b=EEzxdfly/Gnn1acG7FUy8gOYSCf9TmqNkbYrD5D3Lhf8mVSYU7f3DZSJ1cYERa8WL+3/NWsm
+ 2ySv+tattzWcqpWuy9tgelSkJS58Nsq8Xb2+fnTcCSpze2MdnZ96nsA+YvZ2DkroSXeR0qinl/6
+ u+FkCVpzlQuNklybpT7PDpUg=
+X-Envelope-To: stable@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 5beb49ef2be6bd7b;
+	Sun, 27 Dec 2026 17:55:29 +0000
+X-Mizu-Trace-ID: 5beb49ef2be6bd7b
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <d8c012e3-07a3-4d23-8564-d1bb95341dc3@linux.dev>
+Date: Sun, 27 Dec 2026 18:55:24 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,58 +58,88 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH rdma-next v2 0/4] RDMA/siw: complete each READ exactly
+ once on error and close
+To: james@jamessawyer.co.uk, Jason Gunthorpe <jgg@ziepe.ca>,
+ Leon Romanovsky <leon@kernel.org>
+Cc: Michael Bommarito <michael.bommarito@gmail.com>,
+ linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261225-siw-reject-hdr-v2-0-f1aee2357498@jamessawyer.co.uk>
+From: Bernard Metzler <bernard.metzler@linux.dev>
+In-Reply-To: <20261225-siw-reject-hdr-v2-0-f1aee2357498@jamessawyer.co.uk>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-virtsnd_chmap_parse_cfg() calls virtsnd_pcm_find_or_create() for each
-channel map's hda_fn_nid. When a device reports at least one PCM
-substream on one functional group node ID and a channel map on another
-node ID without PCM substreams, snd->pcm_list contains a virtio_pcm
-entry with zero substreams.
+On 25.12.2026 18:34, James Sawyer via B4 Relay wrote:
+> After an error, siw can complete one RDMA READ twice, or leave a READ without
+> a completion. With nvmet-rdma the first corrupts memory and the second leaves
+> a release worker waiting forever in nvmet_sq_destroy(). A peer can cause both
+> before it is accepted as a host.
+> 
+> Patches 1 and 2 stop the second completion. A peer gets it by sending a
+> header that siw_get_hdr() rejects while another message is unfinished.
+> Patches 3 and 4 complete the READs that are left behind when an earlier READ
+> fails or the connection is closed. Patch 3 needs patch 1.
+> 
+> Tested on a 7.4 kernel with KASAN, using a raw iWARP peer and nvmet-rdma on
+> siw. Without the series, both double completions give a use-after-free and a
+> double free. With it there are no reports, and 10 of 10 complete READs still
+> work. When the peer fails one READ while a second one is outstanding, this
+> many connections left a stuck worker:
+> 
+>    mainline 82b2a2eebc     3 of 3
+>    Ubuntu 7.0.0-56         5 of 5 (no KASAN)
+>    patches 1-3             4 of 18
+>    all patches             0 of 19
+> 
+> The double completion was also reproduced between two machines on an Ubuntu
+> 7.0 kernel. There the peer needs a read depth of 1 and two commands, because
+> siw_sq_flush() was only called with a pending transmit before commit
+> eac80b6c55ca ("RDMA/siw: Flush the ORQ when CLOSING or TERMINATE moves to
+> ERROR").
+> 
+> The reproducer is not posted here. I can send it privately to a maintainer.
+> 
+> ---
+> Changes in v2:
+> - Merge the series "RDMA/siw: flush all outstanding READs on error and
+>    close" as patches 3 and 4. I had called the two series independent; that
+>    was wrong, patch 3 needs patch 1 (Sashiko).
+> - Patches 3 and 4: update the changelogs for the new order. No code changes.
+> - Retest the combined series.
+> - v1 of patches 3 and 4: https://patch.msgid.link/20261224-siw-flush-reads-v1-0-b850c41c4194@jamessawyer.co.uk
+> - Link to v1: https://patch.msgid.link/20261224-siw-reject-hdr-v1-0-98df58bda6af@jamessawyer.co.uk
+> 
+> ---
+> James Sawyer (4):
+>        RDMA/siw: Complete the interrupted message, not the rejected header
+>        RDMA/siw: Check mpa_len before switching the receive context
+>        RDMA/siw: Advance the ORQ when a READ completes in error
+>        RDMA/siw: Flush outstanding work when closing the connection
+> 
+>   drivers/infiniband/sw/siw/siw_qp.c    |  4 +++-
+>   drivers/infiniband/sw/siw/siw_qp_rx.c | 44 +++++++++++++++++++++--------------
+>   2 files changed, 29 insertions(+), 19 deletions(-)
+> ---
+> base-commit: 3e89eb91d933d52e6d160df46d26516103537b7d
+> change-id: 20261224-siw-reject-hdr-142b8bea5a1c
+> 
+> Best regards,
+> --
+> James Sawyer <james@jamessawyer.co.uk>
 
-The first loop of virtsnd_pcm_build_devs() skips entries with no
-substreams and leaves vpcm->pcm NULL, but the final loop lacks that
-check and passes vpcm->pcm to snd_pcm_set_managed_buffer_all(), causing
-a NULL pointer dereference in preallocate_pages_for_all() during
-virtsnd_probe():
+Hi James, many thanks for working on that.
 
-  KASAN: null-ptr-deref in range [0x00000000000000d0-0x00000000000000d7]
-  RIP: 0010:snd_pcm_set_managed_buffer_all (sound/core/pcm_memory.c:404)
-  Call Trace:
-   virtsnd_pcm_build_devs (sound/virtio/virtio_pcm.c:489)
-   virtsnd_probe (sound/virtio/virtio_card.c:244)
-   virtio_dev_probe (drivers/virtio/virtio.c:349)
-   really_probe (drivers/base/dd.c:637 drivers/base/dd.c:715)
+Believe it or not, I’m taking a break at the moment – from
+siw as well. As we do not look at a world-shattering problem,
+please give me a few days off.
+And, I’ve learnt from reviewing previous AI-driven patches
+that it’s definitely worth taking a closer look before
+accepting them.
 
-Skip entries with a NULL vpcm->pcm in the final loop of
-virtsnd_pcm_build_devs(), matching virtsnd_chmap_build_devs().
+Thanks!
 
-Found with an LLM-assisted code review and reproduced in QEMU; fix and
-changelog drafted with AI assistance and build-tested.
 
-Fixes: 29b96bf50ba9 ("ALSA: virtio: build PCM devices and substream hardware descriptors")
-Cc: stable@vger.kernel.org
-Reported-by: <co+705c4b84e2357b9d@bugs.sh>
-Signed-off-by: Weiming Shi <bestswngs@gmail.com
----
- sound/virtio/virtio_pcm.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/sound/virtio/virtio_pcm.c b/sound/virtio/virtio_pcm.c
-index ec2a0a883b2b..629104d7072c 100644
---- a/sound/virtio/virtio_pcm.c
-+++ b/sound/virtio/virtio_pcm.c
-@@ -472,6 +472,9 @@ int virtsnd_pcm_build_devs(struct virtio_snd *snd)
- 	}
- 
- 	list_for_each_entry(vpcm, &snd->pcm_list, list) {
-+		if (!vpcm->pcm)
-+			continue;
-+
- 		for (i = 0; i < ARRAY_SIZE(vpcm->streams); ++i) {
- 			struct virtio_pcm_stream *vs = &vpcm->streams[i];
- 			struct snd_pcm_str *ks = &vpcm->pcm->streams[i];
-
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
--- 
-2.56.1
 
