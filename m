@@ -1,98 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798403471;
-	b=NTEzDO65wZLWt29E1b3NoFTUNsULrFZORH97cj2kprsGFoPun2Be/u68oTLb58yNqIBD
-	 rLgDmy/K+A5b0cDuNmjBTdO3kllFVpiN94XrFpwDxQ9WBgTue+r8AB3VuyyU7OMHTKvXg
-	 /kmd/cM8fGm5OEin0yHpePJjsFH/JRx7yYwov3GACjsSLbSYFXT7YHHX4pR+x2/q0Do/q
-	 aMMwFDfFiS2kVCYhi6/g+zq2FZsjGoVW35cFaAN6OtRKOALo1eTD1kpJLBBHmRtYOUrkj
-	 3LVvflCoZM4QnDL90aEsLLZkOkb3HrxsDSNMLUws4HGYibfZDHpkVOdakZNj0Lrrh1w==
+	t=1798405103;
+	b=2KIVKa6g6NJjY9oRngjhMk3jR3U9dCLpGSTXu3ds+3VVQq6CiEWn9EbWDvOW2mGx+yPK
+	 eu9ka5r37dKK6reWIbgLz27mLHT9Xa2S/dEMTkStXeuY3gRyv9ax2s4eAeEkUV6laBw2+
+	 o9ZCH3axUpTe9sFUsmVmI5qatGdK05KIsdTylTJhZ2TDstGevEAefdxciXrsQxvYe3YJs
+	 2R7Qtqd/5A+9sy5JlmDztDnQGB6V7OoabhnUSka27uJSja3VEPo5E6TpeDQorfqH/6ZLf
+	 7vhvFn9Zajz0mtyiKdWyTjFIoJVQKRJ9qjQYtmgFVsSJJyZ+KnyCSfpGKYDK/eVFFDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798403471;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798405103;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=JrBrOrm19QrTr1nOcYguH2dch8AC5DsjX2xKI4zHbYw=;
-	b=kswEqFWMMHfa6XhQlJyX8Ja80Zjhe6zh1TDULlDSpEPeCi8l15UONQyDBONLeRBBd188
-	 VSBMIbC7J90AIBjL69TCIm88JUr8ZdtJpJb9wpZA8DVfd9EAH5EIMJrmK1XabvLCVkUgY
-	 CikEkqry1z31AaUgTxRQ+BXkDeyhoB2Ye+e0/wit7ooCKFMtPZdo+O0TS9Ew8xL5xzGcy
-	 e361Zi7id04kad1RX2wYi7ek5D1iOtino4SZAAXYQANGFZu7cnN13eS3WmRgAwj1LOvEK
-	 XzKHt2cwGTYjB9+RF/qd92/kwSQOY/ebrQWQzphX+mmPRqR0xv483iOdH62W1bkddFQ==
+	 Content-Type:Mime-Version:Subject:From:In-Reply-To:Date:Cc:
+	 Content-Transfer-Encoding:Message-Id:References:To:X-Mailer;
+	bh=dLR6T/9Or5HlQkMSmuu4wB/8dthByuUOJHsr3do9fPc=;
+	b=gt3ZaGh9L6kTGtzPxbTiZ1+enjuBW0jt5DA/ZoP63g08XZSeL26YRHbRiqwkXEodzDjB
+	 na/0OEp0ViOc67EgbkDQH7lQEIMPNFcyGtw6Z4KrbWrKZxhK/yPVMbiX76KRAJXJt1kOO
+	 RO+Iyu6aJM8JttnHUMbDq1XEtezRAVrppY9/IDZwSDEGJGXp2kdfbMUSatNusejxsaKWx
+	 xMSiaV4NAE4bgkW7Nx/FrRT18+EGUiulnmnhtKiOAi4pgu5Vl0V0cy9kfL/LjqWxDOXrB
+	 8OJ7EMt090caVY13UMp78jbP1nhJf0/Z3iD0HxJIz1MxRtbuLXmuQfH10L3xZ0W+WEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ChM5sM3v;
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	dmarc=none header.from=dilger.ca;
+	spf=pass smtp.mailfrom=dilger.ca;
+	dkim=pass header.d=dilger-ca.20260707.gappssmtp.com header.i=@dilger-ca.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=C3g+KXrT;
+	arc=none smtp.remote-ip=209.85.210.180
+Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33A47606A31A
-	for <stable@vger.kernel.org>; Sun, 27 Dec 2026 20:31:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33A47606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0E6D606A31F
+	for <stable@vger.kernel.org>; Sun, 27 Dec 2026 20:58:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0E6D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dilger.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dilger.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ChM5sM3v
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4f16819c856so407177f8f.1
-        for <stable@vger.kernel.org>; Sun, 27 Dec 2026 12:31:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=dilger-ca.20260707.gappssmtp.com header.i=@dilger-ca.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=C3g+KXrT
+Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-8b2f59de176so3316794b3a.2
+        for <stable@vger.kernel.org>; Sun, 27 Dec 2026 12:58:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798403469; x=1799008269; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JrBrOrm19QrTr1nOcYguH2dch8AC5DsjX2xKI4zHbYw=;
-        b=ChM5sM3vZYTqvGIfBjkOFPM6nCIHcex+w5pgl7hZPH+sBsys34099bXQ368zsLqKPn
-         DdmgZHIfEJseugpOnKZFLLtjz7YoGIphMSx5JBlixDm3VjdK46BeBghruvnn2X4pl4V+
-         MqUe8dE9UE/IpQS5hRsRVf/yZWxz0P79eKAjfIiVYP1/kJh9rADmPG4hmCbAhCzzSeNJ
-         R1yAG8/3ax6WmesvylwYdCmLX1FX81YgVICRZc+ruHMcGnfwIzbuX51Uh53zMccFKgTM
-         QO4Zi5QDvAJ3NiU2dMXMHOoOT/TVfn0cNAJldN4olxdItSfu1yJc1P4KcLseI+7h7a5M
-         exWg==
+        d=dilger-ca.20260707.gappssmtp.com; s=20260707; t=1798405102; x=1799009902; darn=vger.kernel.org;
+        h=to:references:message-id:content-transfer-encoding:cc:date
+         :in-reply-to:from:subject:mime-version:content-type:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=dLR6T/9Or5HlQkMSmuu4wB/8dthByuUOJHsr3do9fPc=;
+        b=C3g+KXrT3Bruwo8+ExZvbf0hOzekyfTzVhN7HHsIEuXETrgzyME4obhuqi6sKUrFnt
+         ZwXP4LCn21qDGkBys3lvko8oK5C4Y7lvCrzmF/D/0XMf5O7Uc9l7F7OaScaal9uBRMQX
+         I8Ft4PmGwT4RnGSO5hqRkRWSICyUBRZbZSCy8ZLq9yEE3o746Z5Mkc2l5QmddDPmFim+
+         lPqaIAZc+g2vjfdeLQRHYcaxPgHvkwWLR4agjDFbIFx3R84GApRb3RPnuNjcgdqNaSqK
+         o9GYe9IZtsmFoIuaH1mVxVSkczlyN8ZTxM/e4mj2YCyrgeyWS6bEQL9ygeiGd9g3e0Tu
+         K/gw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798403469; x=1799008269;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=JrBrOrm19QrTr1nOcYguH2dch8AC5DsjX2xKI4zHbYw=;
-        b=1xPsGd5A81209ALKBNLfOQ4RZWfqYAIKi9singOrfGdNVQXU64rK4mb4acjPkB12jB
-         OT0VTRDLWHyw08JRB3keAf/HZUbyAd67zFFj6bbyBhBLnqoimdM5j0HefNLWPm/skgFd
-         MDkOuEa1K51zS5fGLv+oW4bbUFAm4qHJF/E5vgd4VX8nKScA0TiiUtp0wsexEmT03RNE
-         v2oGOS39Yn2WJgGGsYwp9hK7s9pw2Oxhvp+G0gq4Tog3/lueWBeXrq0zG9eXiexVBNDH
-         5Z9XcXGb8QCsSVQD4sBXR2YuFPhLnsg7H88S4kvOERw7/wjQ5DRmTatembmkfqKttx5V
-         BIsg==
-X-Forwarded-Encrypted: i=1; AL+hErGjlSYAvg6dE6UgqNeA/+0dDIFsjKISZldc/vs6uDVHJa3y2lhK1V5WtL1zZrNRe43rxzq0DZ8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG14j5Pgb0WUziUGJuoUbOwZoWe6VO9ajMCObYS7NIBmy0BqxMH
-	RGt1IRWajUsGDfohl0HM2RMRpkurNVXX9wmVq+oWJNrKzFRqc2518EQk
-X-Gm-Gg: AZFdTZdfMInQ15vF4uFzuv+X67gnLX8nLdT2dYKZu6bH5eLaNjhE4Kh08BUbKRNKuDb
-	X4ImJg8Q/cZOp7eVKqztWaVwyMHzvUy4cRxtHIX/MIqrsiqavXOoe+J49hxHPYwWKC7PrCVQ8HJ
-	EG6Kopdgo++xYR/RahyRlgRXYmUPskh4mveexBtI6cyFgJdHebzMGTIv4mvMJv64rsZ6vqpbkiu
-	3k2xVHaKVwv/K466UZq6h/Xi8vUfPkdMytk4Bt/qsyRj+vsIeRhbpy3bXWPIz4syQonQ+FR7Rd3
-	0+wZBJB+3yOZ4lpSE+pKOaV6vEZT8zQtWHvFWpoWRxdcEqzkMTAd0uzbuY1FcRsNr79YW3zOZy7
-	gZwcUXBi/jdWLnniwFI3xCyXIYy1OIDu3RsSrmGMdQuDpsMn3dYqIuVwXOpy3cNVDKuV9p0dvPj
-	wZHbk2AbGhWkz1lDRGOvkirrT+cPQtgLN2p4/MtiDHfkEsTSXG0vXESIEGqWLnnAiUDBdKgt7J2
-	vsLqZbcI4ExeovbiRemH0P9B/5QFOJnLqKpGWSWCSrKck9B28iXL34FNMJ1NXnx7zpklRjx5MPU
-	2GRnUr5gZkT6kcbG+7cA83JLMfTwhRCFnXfyvjW245g7BrJp73qe/Qc2b/UZEjLKllW/gNfx6WA
-	I3NwTNA==
-X-Received: by 2002:a05:6000:40e1:b0:4ef:dfb5:d65b with SMTP id ffacd0b85a97d-4effe8b93cemr28791463f8f.4.1798403469293;
-        Sun, 27 Dec 2026 12:31:09 -0800 (PST)
-Received: from uwuputer.fritz.box ([2001:a61:25a8:4e01:89df:a57d:564f:f507])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4effb00e476sm35081358f8f.41.2026.12.27.12.31.07
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 27 Dec 2026 12:31:08 -0800 (PST)
-From: Artem Siryk <artemsiryk9@gmail.com>
-To: pjw@kernel.org,
-	palmer@dabbelt.com,
-	aou@eecs.berkeley.edu
-Cc: alex@ghiti.fr,
-	rppt@kernel.org,
-	bjorn@kernel.org,
-	linux-riscv@lists.infradead.org,
-	bpf@vger.kernel.org,
-	Artem Siryk <artemsiryk9@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] riscv: mm: Pre-allocate the bpf/modules PGD entries with CONFIG_EXECMEM
-Date: Sun, 27 Dec 2026 21:30:39 +0100
-Message-ID: <20261227203039.15575-1-artemsiryk9@gmail.com>
-X-Mailer: git-send-email 2.56.0
+        d=1e100.net; s=20260707; t=1798405102; x=1799009902;
+        h=to:references:message-id:content-transfer-encoding:cc:date
+         :in-reply-to:from:subject:mime-version:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=dLR6T/9Or5HlQkMSmuu4wB/8dthByuUOJHsr3do9fPc=;
+        b=BsyigxjZ7OnrUB3uHZ8+vrTUE46Aac70hp+TAyEt5StcLqcw0sGC+otrvu5JhifU/u
+         9etcel1H/pxWDyrIudUhNclZTqQWP1dIS7QlQUx/WqgmpXufzcTf0p+zJkMGpZClMlvR
+         2+nmELFgslj5ObtlNui9r/GDbRWrI45Q/1hcyhBBXBFY49CPS6+SCixcbmivvrXy3T1V
+         MTBWivpDZjQYIG2cMOqllx4h6l4wytXPHjcm0/O8zAKSKKV9t/8GBP1O9acWRm3ELyfS
+         wm5L8gwEJ1IEsBsX5/K0Xqc2jJcmL42eyLsNFTDdWEcMHHsUUT736sSc/J8RDaoXYi6r
+         lQIA==
+X-Forwarded-Encrypted: i=1; AL+hErHLC3Ogm+woUUj962kE91p0pa6pkStfgpetPpIYWvloray5CNMatxZPBBJVkJNmlnnbRRkZMnU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG9AA/btOl3SwIjOmO88UiVkHXMuJKSI8xh9IwR02EF3Qwl2Wov
+	jS73BqkL6mDrA8EN3TuLFKig/lmdvIYL1n7/J5M+jraE7E1CX1/xg7ubWPIXSvjJtQw=
+X-Gm-Gg: AZFdTZdWe37TwCFZq4DDz1VtnK46kRz39xgepsSyryJRnzbmwl+ZVfBcViAXNwKuTLi
+	FdATmhG0XDHBHqnrd7teTWWK+p9REcvtM8sbXaZNV6+B3aW43FVFpT7EoxUGqmT2ZwMEE5lMn1T
+	mZyATjVVdlJVqZZYoKTkEQ7wFB6LsNwTz52K9bAtGYvN0JhnGfFhswCqidlC72AH19zqCmAo/CR
+	xqJ+11AdF+6uKQC7iHP2CH8T6z+DVecr6amTbGfilQmCiemLhWcUXFfHpkYjQsc80fml9TIucBo
+	CL85sLUhJ6IXXw7lz48nYoVOalXRpcA0auhlnh8FTVgVEX14r060gIVy7x0C6532mI3TTwyCnVT
+	hYPCsGGuWGGNv0dOzCRnSTuwIgFqo/cZRIn9n4faTUdqE8KIVZx7Xc6rLsUrq4v11XQiDbsiliS
+	WoZcTAKvDofvK6bZKf9fTO2dl02/DSTQ1HlDCKT4hoWSoykUSfDiEYqa4wfmNKA94shPHM0VrFY
+	a5y5BQP8gYA2Bmm2FdCF1GSqKB1NyZFwTDJxlqcLN9HvZIEeqaQL95WxHxgAe+80OCP/pcSgfZZ
+	e6ChvxunCwofDj8hnDevzrrRQA23Khhk1i0UkCzl6ABpIk1KtC/Cifae2tmTFdPswlQeHsUhq7j
+	vw670It2Bq8++yAYoUblygAPYREdTimZZdEuMDgpcLsswcBraIFA=
+X-Received: by 2002:a17:90a:eb03:b0:3b3:cae0:2b6c with SMTP id 98e67ed59e1d1-3bbbb7c28ddmr10610795a91.34.1798405101945;
+        Sun, 27 Dec 2026 12:58:21 -0800 (PST)
+Received: from smtpclient.apple (S01068c763f81ca4b.cg.shawcable.net. [24.64.171.237])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb8c08bab0sm21310412a91.3.2026.12.27.12.58.20
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Sun, 27 Dec 2026 12:58:21 -0800 (PST)
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -101,53 +90,282 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.700.51.1.3\))
+Subject: Re: [PATCH] ext4: reject inode creation exceeding journal credit
+ limit
+From: Andreas Dilger <adilger@dilger.ca>
+In-Reply-To: <20261227081438.3016431-1-shawnq1@163.com>
+Date: Sun, 27 Dec 2026 14:58:12 -0600
+Cc: tytso@mit.edu,
+ jack@suse.cz,
+ libaokun@linux.alibaba.com,
+ ojaswin@linux.ibm.com,
+ ritesh.list@gmail.com,
+ yi.zhang@huawei.com,
+ linux-ext4@vger.kernel.org,
+ stable@vger.kernel.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <FC00E8F2-7559-405E-A560-D6C69AC09A79@dilger.ca>
+References: <20261227081438.3016431-1-shawnq1@163.com>
+To: Shawn Shao <shawnq1@163.com>
+X-Mailer: Apple Mail (2.3864.700.51.1.3)
 
-The BPF JIT allocates its memory between BPF_JIT_REGION_START and
-MODULES_END. pgtable_cache_init() pre-allocates the PGD entries of this
-area only if CONFIG_MODULES is set. That was enough while CONFIG_BPF_JIT
-depended on CONFIG_MODULES, but it no longer does.
+On Dec 27, 2026, at 02:14, Shawn Shao <shawnq1@163.com> wrote:
+>=20
+>=20
+> When creating a directory with a default POSIX ACL, ext4 reserves =
+credits
+> for copying both the access and default ACL to the new directory.  =
+With
+> the ea_inode feature, the credits needed for each ACL grow with the =
+ACL
+> value size.  A sufficiently large inherited ACL can therefore make the
+> requested transaction larger than the maximum user transaction =
+supported
+> by a small journal.
+>=20
+> JBD2 rounds the revoke-record count passed to jbd2__journal_start() up =
+to
+> the number of revoke descriptor blocks needed to store the records.  =
+The
+> resulting credits are checked against the per-handle limit in
+> start_this_handle().  An oversized request currently triggers a JBD2
+> WARN_ON(), and __ext4_new_inode() reports the resulting -ENOSPC =
+through
+> ext4_std_error().  A normal user request can therefore force an =
+otherwise
+> healthy filesystem read-only, or panic with errors=3Dpanic or =
+panic_on_warn.
+>=20
+> Add a JBD2 helper that rounds revoke records into blocks and applies =
+the
+> same reserved and total credit limits used when starting a handle.  =
+Use it
+> to reject an oversized inode-creation request before JBD2 warns.  =
+Check
+> ext4's journal state first so an already-aborted journal still follows
+> ext4's normal error handling.  The credit check only examines the =
+request;
+> it does not reserve credits or start a handle.
 
-With CONFIG_BPF_JIT=y, CONFIG_MODULES=n and Sv39, the entry can be
-missing. It is then created in init_mm alone, and the process that loads
-the first program faults on the new memory:
+This is moree likely to be an over-accounting of transaction credits for
+what is being done (e.g. accounting 4-5 metadata blocks for each xattr =
+block
+being allocated), rather than the journal being too small.  Rather than
+returning an error for what is a reasonable operation, it would be =
+better
+to fix the transaction credit accounting for this case.
 
-  Unable to handle kernel paging request at virtual address ffffffff78000000
-  [ffffffff78000000] pgd=0000000000000000, p4d=0000000000000000, pud=0000000000000000
-  epc : __memset+0x60/0xfe
-  [<ffffffff803152d0>] __memset+0x60/0xfe
-  [<ffffffff80067fd4>] bpf_prog_pack_alloc+0x256/0x2ba
-  [<ffffffff80069456>] bpf_jit_binary_pack_alloc+0x68/0x108
-  [<ffffffff8000e84a>] bpf_int_jit_compile+0x2fe/0x3d6
-  Kernel panic - not syncing: Fatal exception
+I pushed a patch series in another thread that improves credit =
+calculations,
+so that e.g. allocating 16 data blocks for the xattr isn't 16x the =
+credits
+for allocating a single xattr block...
 
-Check CONFIG_EXECMEM instead, which both modules and the BPF JIT select.
+Cheers, Andreas
 
-Found while fuzzing the BPF JIT in QEMU. The analysis, the change and this
-message were drafted with an AI assistant (Claude); I reviewed them and
-tested the change in QEMU. Maintainers can get a reproducer from me.
+> Do not report -ENOSPC or -ENOMEM from a failed journal start as a
+> filesystem error; the transaction has not started and the inode bitmap =
+has
+> not been modified.  Continue to report other failures, such as -EROFS =
+if
+> the journal aborts after ext4_journal_check_start() succeeds, so the
+> configured filesystem error policy is still applied in that case.  The
+> journal limits used by this check are fixed for the lifetime of the =
+mounted
+> journal, so the preflight check requires no additional locking.
+>=20
+> Fixes: af65207c76ce ("ext4: fix __ext4_new_inode() journal credits =
+calculation")
+> Cc: stable@vger.kernel.org
+>=20
+> Tested: build of fs/ext4/ialloc.o, fs/ext4/ext4_jbd2.o, and =
+fs/jbd2/transaction.o.
+> Signed-off-by: Shawn Shao <shawnq1@163.com>
+>=20
+> ---
+> fs/ext4/ext4_jbd2.c   |  2 +-
+> fs/ext4/ext4_jbd2.h   |  1 +
+> fs/ext4/ialloc.c      | 12 +++++++++++-
+> fs/jbd2/transaction.c | 23 +++++++++++++++++++----
+> include/linux/jbd2.h  | 23 +++++++++++++++++++++++
+> 5 files changed, 55 insertions(+), 6 deletions(-)
+>=20
+> diff --git a/fs/ext4/ext4_jbd2.c b/fs/ext4/ext4_jbd2.c
+> index a52998c709da9..0e0cad488750d 100644
+> --- a/fs/ext4/ext4_jbd2.c
+> +++ b/fs/ext4/ext4_jbd2.c
+> @@ -76,7 +76,7 @@ static void ext4_put_nojournal(handle_t *handle)
+> /*
+>  * Wrappers for jbd2_journal_start/end.
+>  */
+> -static int ext4_journal_check_start(struct super_block *sb)
+> +int ext4_journal_check_start(struct super_block *sb)
+> {
+> int ret;
+> journal_t *journal;
+> diff --git a/fs/ext4/ext4_jbd2.h b/fs/ext4/ext4_jbd2.h
+> index be54e93bde0b1..5fbe5518847da 100644
+> --- a/fs/ext4/ext4_jbd2.h
+> +++ b/fs/ext4/ext4_jbd2.h
+> @@ -180,6 +180,7 @@ int __ext4_handle_dirty_metadata(const char =
+*where, unsigned int line,
+> handle_t *__ext4_journal_start_sb(struct inode *inode, struct =
+super_block *sb,
+>  unsigned int line, int type, int blocks,
+>  int rsv_blocks, int revoke_creds);
+> +int ext4_journal_check_start(struct super_block *sb);
+> int __ext4_journal_stop(const char *where, unsigned int line, handle_t =
+*handle);
+>=20
+> /* Note:  Do not use this for NULL handles.  This is only to determine =
+if
+> diff --git a/fs/ext4/ialloc.c b/fs/ext4/ialloc.c
+> index 3f24063d50e80..0d8e93993cb67 100644
+> --- a/fs/ext4/ialloc.c
+> +++ b/fs/ext4/ialloc.c
+> @@ -1084,6 +1084,15 @@ struct inode *__ext4_new_inode(const struct =
+mnt_idmap *idmap,
+> goto out;
+> }
+> nblocks +=3D ret2;
+> + if (!(sbi->s_mount_state & EXT4_FC_REPLAY)) {
+> + err =3D ext4_journal_check_start(sb);
+> + if (err)
+> + goto out;
+> + err =3D jbd2_journal_check_start(sbi->s_journal, nblocks, 0,
+> +       ext4_trans_default_revoke_credits(sb));
+> + if (err)
+> + goto out;
+> + }
+> }
+>=20
+> if (!goal)
+> @@ -1165,7 +1174,8 @@ struct inode *__ext4_new_inode(const struct =
+mnt_idmap *idmap,
+> ext4_trans_default_revoke_credits(sb));
+> if (IS_ERR(handle)) {
+> err =3D PTR_ERR(handle);
+> - ext4_std_error(sb, err);
+> + if (err !=3D -ENOSPC && err !=3D -ENOMEM)
+> + ext4_std_error(sb, err);
+> goto out;
+> }
+> }
+> diff --git a/fs/jbd2/transaction.c b/fs/jbd2/transaction.c
+> index 85d84d909f785..5555c70a4d214 100644
+> --- a/fs/jbd2/transaction.c
+> +++ b/fs/jbd2/transaction.c
+> @@ -194,6 +194,23 @@ static int jbd2_max_user_trans_buffers(journal_t =
+*journal)
+> journal->j_transaction_overhead_buffers;
+> }
+>=20
+> +static int jbd2_check_start(journal_t *journal, int blocks, int =
+rsv_blocks)
+> +{
+> + int max =3D jbd2_max_user_trans_buffers(journal);
+> +
+> + if (rsv_blocks > max / 2 || rsv_blocks + blocks > max)
+> + return -ENOSPC;
+> + return 0;
+> +}
+> +
+> +int jbd2_journal_check_start(journal_t *journal, int blocks, int =
+rsv_blocks,
+> +     int revoke_records)
+> +{
+> + blocks +=3D jbd2_revoke_records_to_blocks(journal, revoke_records);
+> + return jbd2_check_start(journal, blocks, rsv_blocks);
+> +}
+> +EXPORT_SYMBOL_GPL(jbd2_journal_check_start);
+> +
+> /*
+>  * Wait until we can add credits for handle to the running =
+transaction.  Called
+>  * with j_state_lock held for reading. Returns 0 if handle joined the =
+running
+> @@ -325,8 +342,7 @@ static int start_this_handle(journal_t *journal, =
+handle_t *handle,
+> * size and limit the number of total credits to not exceed maximum
+> * transaction size per operation.
+> */
+> - if (rsv_blocks > jbd2_max_user_trans_buffers(journal) / 2 ||
+> -    rsv_blocks + blocks > jbd2_max_user_trans_buffers(journal)) {
+> + if (jbd2_check_start(journal, blocks, rsv_blocks)) {
+> printk(KERN_ERR "JBD2: %s wants too many credits "
+>       "credits:%d rsv_credits:%d max:%d\n",
+>       current->comm, blocks, rsv_blocks,
+> @@ -480,8 +496,7 @@ handle_t *jbd2__journal_start(journal_t *journal, =
+int nblocks, int rsv_blocks,
+> return handle;
+> }
+>=20
+> - nblocks +=3D DIV_ROUND_UP(revoke_records,
+> - journal->j_revoke_records_per_block);
+> + nblocks +=3D jbd2_revoke_records_to_blocks(journal, revoke_records);
+> handle =3D new_handle(nblocks);
+> if (!handle)
+> return ERR_PTR(-ENOMEM);
+> diff --git a/include/linux/jbd2.h b/include/linux/jbd2.h
+> index 94f71291ba1fb..877c1308f799e 100644
+> --- a/include/linux/jbd2.h
+> +++ b/include/linux/jbd2.h
+> @@ -1523,6 +1523,22 @@ static inline handle_t =
+*journal_current_handle(void)
+>  * Register buffer modifications against the current transaction.
+>  */
+>=20
+> +/**
+> + * jbd2_journal_check_start - check whether a handle fits the journal =
+limits
+> + * @journal: initialized, live journal
+> + * @blocks: requested buffer credits
+> + * @rsv_blocks: requested reserved buffer credits
+> + * @revoke_records: requested revoke records
+> + *
+> + * Checks the same per-handle limits as jbd2__journal_start(), =
+including
+> + * converting revoke records to revoke descriptor blocks.  Returns 0 =
+if the
+> + * request fits, or -ENOSPC otherwise.  The check does not reserve =
+credits,
+> + * start a handle, or check the journal's health.  A subsequent =
+journal start
+> + * may still fail for other reasons.  The journal's credit limits are =
+fixed
+> + * while it is live, so callers do not need to hold j_state_lock.
+> + */
+> +int jbd2_journal_check_start(journal_t *journal, int blocks, int =
+rsv_blocks,
+> +     int revoke_records);
+> extern handle_t *jbd2_journal_start(journal_t *, int nblocks);
+> extern handle_t *jbd2__journal_start(journal_t *, int blocks, int =
+rsv_blocks,
+>     int revoke_records, gfp_t gfp_mask,
+> @@ -1814,6 +1830,13 @@ static inline tid_t  =
+jbd2_get_latest_transaction(journal_t *journal)
+> return tid;
+> }
+>=20
+> +static inline int jbd2_revoke_records_to_blocks(journal_t *journal,
+> + int revoke_records)
+> +{
+> + return DIV_ROUND_UP(revoke_records,
+> +    journal->j_revoke_records_per_block);
+> +}
+> +
+> static inline int jbd2_handle_buffer_credits(handle_t *handle)
+> {
+> journal_t *journal;
+> --=20
+> 2.47.1
+>=20
 
-Fixes: 2c9e5d4a0082 ("bpf: remove CONFIG_BPF_JIT dependency on CONFIG_MODULES of")
-Cc: stable@vger.kernel.org
-Signed-off-by: Artem Siryk <artemsiryk9@gmail.com>
----
- arch/riscv/mm/init.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/arch/riscv/mm/init.c b/arch/riscv/mm/init.c
-index 3d4b5ebd89aa..3cb354143d9d 100644
---- a/arch/riscv/mm/init.c
-+++ b/arch/riscv/mm/init.c
-@@ -1452,7 +1452,7 @@ static void __init preallocate_pgd_pages_range(unsigned long start, unsigned lon
- void __init pgtable_cache_init(void)
- {
- 	preallocate_pgd_pages_range(VMALLOC_START, VMALLOC_END, "vmalloc");
--	if (IS_ENABLED(CONFIG_MODULES))
-+	if (IS_ENABLED(CONFIG_EXECMEM))
- 		preallocate_pgd_pages_range(MODULES_VADDR, MODULES_END, "bpf/modules");
- 	if (IS_ENABLED(CONFIG_MEMORY_HOTPLUG)) {
- 		preallocate_pgd_pages_range(VMEMMAP_START, VMEMMAP_END, "vmemmap");
--- 
-2.56.0
+Cheers, Andreas
+
+
+
+
 
