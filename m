@@ -1,61 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798456469;
-	b=WADlWe9hvJbLNwsTyUYXG18MJB5OZXCuPqoQb8C3p2y84LqqIp2oyQO7Y1Qbu99smtnw
-	 IzdJpTgojyE1mqcR5uausyzb8Ub7xjUiEE4I++dqXilegtUOf1hoR08ozONWxf9poWzu2
-	 YY1lKdrg7P1kKlZ9cYJbukyBrQMnQ6NOMZ/Z47aObiZ+4/FdxYEzzz5Ek6smiy6uzxQQK
-	 cY+3irCBHZYFWRu9d8x88txMppxYT/dOQ2qLL5H+lfHA1JlKxe9u+Ik7QBSWgWh6rqaES
-	 pOXcoUr3Krs1afY61hjHkbYs0j3RcHhd9IqFPyGV+a/QSaDVZn5+Tnqt081uKstn8aQ==
+	t=1798456751;
+	b=bGx+3ku0upSZeL8w5U7b9Bi2FvSRCEvldCd1zcgYJONvErRWMUQdAVtVqePFSPeQFSwe
+	 G2WyJ1lciFDuGboiIRClUoOBC75Gqh0twdLBbTJIFiPP9peUp8nONE+juwvYUercx0Z1f
+	 uaroeh52L/iLI8Fq3Xf9IR8wtHmMmzAjqev4wb6hFYJyv6+pJqL8DArP1wEHJV1AFs7hm
+	 wEbZhEroO/4A4jbBdanX4VIwmSRBf6DrU9ijSaW2/UKyu6J2T9aCYzCo4CnTwF8nOJhZG
+	 sQZl1ahULwO3mi48E6+wVGrJO19HH6W6u7NtE44pwRelGQLORebAkXN38wr5ATDokpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798456469;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=2CAngB7N4fHHsNbwGoKOlT1ZJRh+uCd0U4YDLDcj4hE=;
-	b=KofT04vEY/+tAQeY+ujel3Hk3IqiWdphIRnpflHtgDIz+nGbwRmHFdj17Plbl9ClqCux
-	 lVpPnJmN59cbUFQkRUwWYgbwSe3E8m8pXbnjNLPGqYW8/hMV6QAXEQxmKP0XLHttbMad3
-	 cJP28r5xnHu6CEDgBwODosBPSaSGBnPkgLW+SVBazjpIjFWWlfS4YKCBmJYQairyf8mG8
-	 t++2SpIPpkEadTykO5gCEigpETBfXXWDaum2c4hQEXR2KvmoKXP92WWsBgb3DCZ6fxfqz
-	 GuVZvR4ZU5mWEo/Y5fvfOf/dUwS1E/aOPhTmmUgvTY+AbsW7ZA3JUs+L/3q7uhDlfVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798456751;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=gxpfu8V6NCxBFJpRTNZtEEiEvewcV2a9d7jdGPRrYQ8=;
+	b=Qmk56KqX83uP73yxIhi+w+kL+FAPkRAuhy6QnyUEtGckZMHd6IjyWZR08a67VEB75tAJ
+	 up2nqrhCnIVm5cR/QuwT23nM3MnFNluxmhayws/9Vv2OacPy0ACQNh5kcmiNjalR3iQjn
+	 1vo7gEwKNbhCnDUbXRYlEj6/jyMuqXZE501AazlxtswHnYmgdZr01SeeHv0tWyQHeZo+T
+	 VJCAZjdL6yaJoJxQAd7L+rg5btg0cm4vMdvwNezwCkmDhNXEp7kkB9oV7X7uyqlSvID/f
+	 FElorOcrHIEVDVqWZx84zB1SYMoAIjsggyN2lYcCRMED2burffyhtvVoPit6xWTbr/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=IP875w52;
-	arc=none smtp.remote-ip=115.124.30.101
-Received: from out30-101.freemail.mail.aliyun.com (out30-101.freemail.mail.aliyun.com [115.124.30.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VYWa8xJK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C72EF606A31F;
-	Mon, 28 Dec 2026 11:14:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C72EF606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08343606A31F;
+	Mon, 28 Dec 2026 11:19:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=IP875w52
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1798456460; h=From:To:Subject:Date:Message-Id:MIME-Version;
-	bh=2CAngB7N4fHHsNbwGoKOlT1ZJRh+uCd0U4YDLDcj4hE=;
-	b=IP875w52dSNAQ1OxPdSAUCJPv1R44SH/pZrcw98auIzOWKoefGFbGMG80hCtWNzYJM3lEmbHOQQOv58L9al9SpAYe9jPqf5PR8htCvYixGPwUr880bM85lJ0Cr5SAOyCgF+yNAGE/LlXwQsYcMYlpC/8gEywoE1CVb1sXIm/n5A=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R181e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037038246;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=9;SR=0;TI=SMTPD_---0XIur0oT_1798456458;
-Received: from localhost(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XIur0oT_1798456458 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Mon, 28 Dec 2026 19:14:19 +0800
-From: Joseph Qi <joseph.qi@linux.alibaba.com>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	Heming Zhao <heming.zhao@suse.com>
-Cc: Mark Fasheh <mark@fasheh.com>,
-	Joel Becker <jlbec@evilplan.org>,
-	ocfs2-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Joseph Qi <joseph.qi@linux.alibaba.com>,
-	Yifan Deng <cucdylandeng@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] ocfs2: fix inline xattr space accounting for fast symlinks
-Date: Mon, 28 Dec 2026 19:14:12 +0800
-Message-Id: <20261228111412.3681598-1-joseph.qi@linux.alibaba.com>
-X-Mailer: git-send-email 2.39.3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VYWa8xJK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAACD1F000DA;
+	Mon, 28 Dec 2026 11:19:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798456750;
+	bh=gxpfu8V6NCxBFJpRTNZtEEiEvewcV2a9d7jdGPRrYQ8=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=VYWa8xJKBOZMk0m5INsqUTG473GB95HvmxDjRCjxxby/LOEyBH1KXVld7XIdVZ0iM
+	 b/yA/pZvbRleHBMDea2/Sm4wtGos4/EdVP0q+6eb4H3+hq6EcBGjLTPJenZsATThSs
+	 gLKG0oivg3SMjlXJYDfBLyiI1VJ75tXnfyYO6u2Quof2DsFCfwfe8myEOIsZgYF+wR
+	 REGiKK1Csjh7Lwjml6tVRfB5eQ5ycCNGi17yTabABdN50g+lG+GsuUHjLp/sHHFMHf
+	 2r5bH4R0QquVxtX4oN4kk/yTOWjCNPusj8HF0pggtNzPl4iLt5o+tltj1nOW2uuoow
+	 WR2ViNU9zsUvw==
+Subject:
+ Re: [PATCH net] udp: gso: Fix checksums of tunneled GSO_PARTIAL packets
+From: netdev-bot+sashiko@kernel.org
+To: danishkhateeb03@gmail.com
+Cc: willemb@google.com, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, andrew+netdev@lunn.ch,
+ gal@nvidia.com, alice.kernel@fastmail.im, alexanderduyck@fb.com,
+ daniel.zahka@gmail.com, anthony.l.nguyen@intel.com, sonunix@gmail.com,
+ kernel-team@meta.com, netdev@vger.kernel.org,
+ intel-wired-lan@lists.osuosl.org, regressions@lists.linux.dev,
+ stable@vger.kernel.org
+Date: Mon, 28 Dec 2026 11:19:09 +0000
+Message-ID: <179845674950.179043.11924261072270977344@kernel.org>
+In-Reply-To: <20261224105826.501365-1-danishkhateeb03@gmail.com>
+References: <20261224105826.501365-1-danishkhateeb03@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,176 +67,260 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-A fast symlink stores its target in id2.i_symlink, which is the same
-inline area that inline xattrs use, and it stores the terminating NUL as
-well.  The target therefore occupies i_size + 1 bytes, but
-ocfs2_xattr_has_space_inline() computes the free space as
-ocfs2_fast_symlink_chars() - i_size, one byte too many.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-With 4096-byte blocks and the default 256-byte s_xattr_inline_size,
-ocfs2_fast_symlink_chars() is 3904 and the inline xattr header starts at
-dinode offset 3840.  For a 3648-byte target ocfs2_symlink() copies 3649
-bytes, so the NUL lands exactly on 3840, yet the free space is computed
-as 256 and inline xattrs are still allowed.  ocfs2_xattr_ibody_init()
-shrinks nothing for a fast symlink, so writing the first entry sets
-xh_count, whose low byte overwrites the NUL.  After a remount
-ocfs2_dinode_has_unterminated_fast_symlink() then rejects the inode:
+Critical: 0 · High: 1 · Medium: 1 (1) · Low: 2
 
-  strnlen((char *)di->id2.i_symlink, i_size + 1) != i_size
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-For longer targets the free space does drop below s_xattr_inline_size,
-but ocfs2_calc_security_init() never learns the target length: it
-predicts inline space from the parent directory's blocksize and the
-xattr entry sizes alone.  So it reserves no external xattr block, while
-ocfs2_xattr_ibody_init() returns -ENOSPC and __ocfs2_xattr_set_handle()
-falls back to creating one with the allocation context that was never
-reserved:
+- [High] __udp_gso_segment() in net/ipv4/udp_offload.c now writes a one-
+  segment uh->len together with a whole-skb uh->check for every GSO…
+- [Medium] mpnic_tx_lso() in drivers/net/ethernet/meta/mpnic/mpnic_txrx.c
+  now computes the UDP length to remove from the checksum as skb->len…
+- [Low] The commit message does not mention a known remaining failure.
+- [Low] The patch is tagged Cc: stable, but the information needed for
+  backports is only in the notes below '---' and will be lost when the…
 
-  kernel BUG at fs/ocfs2/suballoc.c:2213!
-  BUG_ON(!ac)
-  ocfs2_claim_metadata
-  ocfs2_create_xattr_block
-  ocfs2_xattr_block_set
-  __ocfs2_xattr_set_handle
-  ocfs2_xattr_set_handle
-  ocfs2_init_security_set
-  ocfs2_symlink
+Pre-existing issues:
+- [Medium] This problem wasn't introduced by this patch, but
+  __skb_udp_tunnel_segment() in net/ipv4/udp_offload.c computes wrong…
 
-Both need an actively labeling LSM (Smack or SELinux).  The NUL is
-overwritten at a target length of exactly ocfs2_fast_symlink_chars() -
-s_xattr_inline_size, and the BUG_ON triggers from one byte above that up
-to ocfs2_fast_symlink_chars() - 1.  With 4096-byte blocks and the default
-256-byte inline size those are 3648 and 3649..3903 respectively.
-512-byte blocks already reserve the block unconditionally, and a slow
-symlink uses an extent list which leaves plenty of inline space, so
-neither is affected.
+--
 
-Count the NUL in ocfs2_xattr_has_space_inline(), and pass the target
-length that will become i_size into ocfs2_calc_security_init() so that it
-reserves using the same expression.  Reserving the metadata block alone
-would not be enough, because the set path would still prefer the inline
-area and overwrite the NUL.  The reservation takes the existing branch,
-so the block and OCFS2_XATTR_BLOCK_CREATE_CREDITS are reserved together
-and the fallback no longer runs with a NULL context or on an unextended
-handle.  ocfs2_symlink() already frees xattr_ac on both the success and
-error paths.
+udp: gso: Fix checksums of tunneled GSO_PARTIAL packets
 
-The runtime setxattr path does not have the reservation problem because
-ocfs2_calc_xattr_set_need() conservatively reserves a metadata block
-whenever the inode has no xattr block yet, and ocfs2_calc_xattr_init()
-likewise forces an external block for a new inline-data directory.
+This commit makes __udp_gso_segment() compute the UDP checksum of a
+GSO_PARTIAL skb over the whole skb again, while uh->len stays at one
+segment. It also changes mpnic_tx_lso() to remove the whole UDP length from
+the checksum instead of udph->len.
 
-Reported-by: Yifan Deng <cucdylandeng@gmail.com>
-Closes: https://lore.kernel.org/ocfs2-devel/20261226064408.564922-1-cucdylandeng@gmail.com/
-Fixes: cf1d6c763fbc ("ocfs2: Add extended attribute support")
-Fixes: 534eadddc1de ("ocfs2: add ocfs2_init_security in during file create")
-Cc: <stable@vger.kernel.org>
-Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
----
- fs/ocfs2/namei.c |  3 ++-
- fs/ocfs2/xattr.c | 32 +++++++++++++++++++++++++++++---
- fs/ocfs2/xattr.h |  3 ++-
- 3 files changed, 33 insertions(+), 5 deletions(-)
+Closes: https://lore.kernel.org/netdev/CAMTpurBvr-ebHNMB-KF_JD9O2sWL6ydvoqB45uVw8cfZcA4eRA@mail.gmail.com/
 
-diff --git a/fs/ocfs2/namei.c b/fs/ocfs2/namei.c
-index f3ec348eb709..d6f324c79ee6 100644
---- a/fs/ocfs2/namei.c
-+++ b/fs/ocfs2/namei.c
-@@ -1917,7 +1917,8 @@ static int ocfs2_symlink(const struct mnt_idmap *idmap,
- 
- 	/* calculate meta data/clusters for setting security xattr */
- 	if (si.enable) {
--		status = ocfs2_calc_security_init(dir, &si, &want_clusters,
-+		status = ocfs2_calc_security_init(dir, &si, l - 1,
-+						  &want_clusters,
- 						  &xattr_credits, &xattr_ac);
- 		if (status < 0) {
- 			mlog_errno(status);
-diff --git a/fs/ocfs2/xattr.c b/fs/ocfs2/xattr.c
-index 6019744df719..92e7b2779f26 100644
---- a/fs/ocfs2/xattr.c
-+++ b/fs/ocfs2/xattr.c
-@@ -683,6 +683,7 @@ static int ocfs2_xe_entry_usage(struct ocfs2_xattr_entry *xe)
- 
- int ocfs2_calc_security_init(struct inode *dir,
- 			     struct ocfs2_security_xattr_info *si,
-+			     unsigned int symlink_len,
- 			     int *want_clusters,
- 			     int *xattr_credits,
- 			     struct ocfs2_alloc_context **xattr_ac)
-@@ -691,19 +692,39 @@ int ocfs2_calc_security_init(struct inode *dir,
- 	int ret = 0;
- 	struct ocfs2_super *osb = OCFS2_SB(dir->i_sb);
- 	int s_size = 0;
-+	unsigned int fast_chars = ocfs2_fast_symlink_chars(dir->i_sb);
-+	bool want_meta;
- 
- 	for (i = 0; i < si->count; i++)
- 		s_size += ocfs2_xattr_entry_real_size(
- 				strlen(si->xattrs[i].name),
- 				si->xattrs[i].value_len);
- 
-+	want_meta = dir->i_sb->s_blocksize == OCFS2_MIN_BLOCKSIZE ||
-+		    s_size > OCFS2_XATTR_FREE_IN_IBODY;
-+
-+	/*
-+	 * A fast symlink keeps its target, including the terminating NUL, in
-+	 * the same inline area that inline xattrs use, so a long target leaves
-+	 * less than s_xattr_inline_size bytes free there.
-+	 * ocfs2_xattr_has_space_inline() then refuses the inline area and the
-+	 * security xattr has to go into an external block, which the set path
-+	 * cannot create without a context reserved here.  symlink_len is the
-+	 * target length that will become i_size, and the free space computed
-+	 * below must match ocfs2_xattr_has_space_inline() exactly, NUL
-+	 * included.  A slow symlink uses an extent list instead and has plenty
-+	 * of inline space left.
-+	 */
-+	if (symlink_len < fast_chars &&
-+	    fast_chars - symlink_len - 1 < osb->s_xattr_inline_size)
-+		want_meta = true;
-+
- 	/*
- 	 * The max space of security xattr taken inline is
- 	 * 256(name) + 80(value) + 16(entry) = 352 bytes,
- 	 * So reserve one metadata block for it is ok.
- 	 */
--	if (dir->i_sb->s_blocksize == OCFS2_MIN_BLOCKSIZE ||
--	    s_size > OCFS2_XATTR_FREE_IN_IBODY) {
-+	if (want_meta) {
- 		ret = ocfs2_reserve_new_metadata_blocks(osb, 1, xattr_ac);
- 		if (ret) {
- 			mlog_errno(ret);
-@@ -3036,8 +3057,13 @@ static int ocfs2_xattr_has_space_inline(struct inode *inode,
- 		struct ocfs2_inline_data *idata = &di->id2.i_data;
- 		free = le16_to_cpu(idata->id_count) - le64_to_cpu(di->i_size);
- 	} else if (ocfs2_inode_is_fast_symlink(inode)) {
-+		/*
-+		 * The target is stored with its terminating NUL, so it takes
-+		 * i_size + 1 bytes.  Counting only i_size would let the inline
-+		 * xattr header start on the NUL and overwrite it.
-+		 */
- 		free = ocfs2_fast_symlink_chars(inode->i_sb) -
--			le64_to_cpu(di->i_size);
-+			le64_to_cpu(di->i_size) - 1;
- 	} else {
- 		struct ocfs2_extent_list *el = &di->id2.i_list;
- 		free = (le16_to_cpu(el->l_count) -
-diff --git a/fs/ocfs2/xattr.h b/fs/ocfs2/xattr.h
-index 1dd08f979e3c..63751cd20a0f 100644
---- a/fs/ocfs2/xattr.h
-+++ b/fs/ocfs2/xattr.h
-@@ -62,7 +62,8 @@ int ocfs2_init_security_set(handle_t *, struct inode *,
- 			    struct ocfs2_alloc_context *);
- int ocfs2_calc_security_init(struct inode *,
- 			     struct ocfs2_security_xattr_info *,
--			     int *, int *, struct ocfs2_alloc_context **);
-+			     unsigned int, int *, int *,
-+			     struct ocfs2_alloc_context **);
- 
- struct ocfs2_acl_state;
- void ocfs2_calc_xattr_init(struct inode *dir, umode_t mode,
+> udp: gso: Fix checksums of tunneled GSO_PARTIAL packets
+
+[Severity: Low]
+This isn't a runtime bug, but could the commit message mention the case that
+remains broken?
+
+The notes below the --- line say that VXLAN packets segmented a second time
+in software, after GSO_PARTIAL, have a wrong outer checksum with and without
+this patch. That text is dropped when the patch is applied, so the git
+history would suggest that all tunneled GSO_PARTIAL checksums are now
+correct.
+
+One sentence about the remaining case in __skb_udp_tunnel_segment() would be
+enough.
+
+> Cover the whole skb again, and keep only uh->len at one segment. mpnic
+> relies on the changed checksum, so adjust it too.
+
+[ ... ]
+
+> Cc: stable@vger.kernel.org
+
+[Severity: Low]
+This isn't a runtime bug either, but could the backport information move into
+the commit message, or into a comment on the Cc: stable line?
+
+The notes say that the mpnic_tx_lso() change is needed only since
+6617d7ba6ea8 ("eth: mpnic: UDP segmentation offload"), and that stable
+kernels don't need it. This is also lost when the patch is applied.
+
+A stable tree with the Fixes: commits but without 6617d7ba6ea8 doesn't have
+the UDP branch that this hunk changes, so the patch won't apply cleanly
+there. A tree that has 6617d7ba6ea8 needs both parts together.
+
+> diff --git a/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c b/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c
+> index c5b606e390901..b3ec16421b805 100644
+> --- a/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c
+> +++ b/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c
+> @@ -255,26 +255,25 @@ mpnic_tx_lso(struct mpnic_ring *ring, struct sk_buff *skb, __le64 *meta,
+
+[ ... ]
+
+>  	shinfo = skb_shinfo(skb);
+>  	l4hdr = skb_checksum_start(skb);
+> +	payload_len = cpu_to_be16(skb->len - skb_checksum_start_offset(skb));
+
+[ ... ]
+
+>  		struct udphdr *udph = (struct udphdr *)l4hdr;
+>  
+>  		l4len = sizeof(*udph);
+> -		csum_replace_by_diff(&udph->check, (__force __wsum)udph->len);
+> +		csum_replace_by_diff(&udph->check, (__force __wsum)payload_len);
+
+[Severity: Medium]
+Can payload_len include Ethernet padding here?
+
+mpnic_xmit_frame_ring() pads short frames before mpnic_tx_lso() runs:
+
+	if (skb_put_padto(skb, MPNIC_MIN_FRAME_LEN))
+		goto err_drop;
+
+For a UDP GSO skb shorter than 60 bytes, skb->len then includes the padding,
+but the checksum seed doesn't. The old code used udph->len, which matched the
+seed and didn't depend on padding.
+
+mpnic_features_check() rejects GSO skbs below MPNIC_MIN_FRAME_LEN, but it
+only sees the original skb. validate_xmit_skb() doesn't repeat the feature
+check for the skbs returned by __skb_gso_segment().
+
+If skb_segment() splits a UDP GRO skb with a frag_list, the last output stays
+GSO whenever its payload is larger than gso_size. For example, with two
+8-byte datagrams left over on untagged IPv4:
+
+	frame length:  14 + 20 + 8 + 16 = 58, padded to 60
+	checksum seed: UDP length 8 + 16 = 24
+	payload_len:   60 - 34 = 26
+
+Would the hardware then start from a value that is off by 2, and send both
+datagrams with a wrong UDP checksum?
+
+Could the length be taken before padding, or could such short GSO skbs be
+fully segmented before they reach the driver?
+
+> diff --git a/net/ipv4/udp_offload.c b/net/ipv4/udp_offload.c
+> index 8c77f6f95fb1a..5823a8f768f81 100644
+> --- a/net/ipv4/udp_offload.c
+> +++ b/net/ipv4/udp_offload.c
+
+[ ... ]
+
+> @@ -545,6 +547,14 @@ struct sk_buff *__udp_gso_segment(struct sk_buff *gso_skb,
+>  						  ip_hdr(gso_skb)->daddr, 0);
+>  	}
+>  
+> +	/* With GSO_PARTIAL, uh->len is the length of one segment, but the
+> +	 * checksum covers the whole skb.
+> +	 */
+> +	if (skb_shinfo(gso_skb)->gso_type & SKB_GSO_PARTIAL)
+> +		oldlen = htons(gso_skb->len);
+
+[Severity: Medium]
+This is a pre-existing issue and was not introduced by this patch, but does
+the outer UDP header need similar second-pass handling in
+__skb_udp_tunnel_segment()?
+
+On the first pass, a GSO_PARTIAL output skb gets a one-segment outer uh->len.
+For encapsulated skbs with an outer checksum, the whole-length seed in
+uh->check is then replaced with a finished checksum:
+
+	uh->check = gso_make_checksum(skb, ~uh->check);
+
+If that skb is segmented again with SKB_GSO_PARTIAL still set, the function
+reads both fields back as if uh->check were still a pseudo-header seed:
+
+	if (skb_shinfo(skb)->gso_type & SKB_GSO_PARTIAL)
+		partial = (__force __wsum)uh->len;
+	else
+		partial = (__force __wsum)htonl(skb->len);
+	partial = csum_sub(csum_unfold(uh->check), partial);
+
+Wouldn't every output segment then get a wrong outer UDP checksum?
+
+The common tunnel stackings don't seem to reach this, because vxlan and
+geneve clear SKB_GSO_PARTIAL in udp_tunnel_handle_partial(). One path that
+might is a UDP tunnel with outer checksum over IPsec crypto offload, on a
+sequence number wrap:
+
+validate_xmit_skb()              <- creates the GSO_PARTIAL skb
+validate_xmit_xfrm()
+  xmit_xfrm_check_overflow()     <- reports the wrap
+  skb_gso_segment()              <- segments it again
+
+This path comes from reading the code and was not tested. The notes report
+the same symptom with and without this patch.
+
+> +	else
+> +		oldlen = udp_hdr(gso_skb)->len;
+> +
+>  	skb_pull(gso_skb, sizeof(*uh));
+>  
+>  	/* clear destructor to avoid skb_segment assigning it to tail */
+> @@ -573,7 +583,10 @@ struct sk_buff *__udp_gso_segment(struct sk_buff *gso_skb,
+>  
+>  	/* compute checksum adjustment based on old length versus new */
+>  	newlen = sizeof(*uh) + mss;
+> -	check = csum16_add(csum16_sub(uh->check, uh->len), htons(newlen));
+> +	if (skb_is_gso(segs))
+> +		mss *= skb_shinfo(segs)->gso_segs;
+> +	check = csum16_add(csum16_sub(uh->check, oldlen),
+> +			   htons(sizeof(*uh) + mss));
+
+[Severity: High]
+Can this produce skbs that a second pass through __udp_gso_segment() no
+longer handles correctly?
+
+The checksum is widened to the whole skb for any GSO output, while uh->len
+stays at one segment. The oldlen code above recognises that format only when
+SKB_GSO_PARTIAL is set. Two kinds of skb seem to have the format without the
+flag.
+
+The first is the frag_list split in skb_segment(), which is only taken
+without NETIF_F_GSO_PARTIAL:
+
+	if (!max_segs && !(features & NETIF_F_GSO_PARTIAL)) {
+
+The outputs can still be GSO skbs, but the flag is added only if the feature
+is present:
+
+	type |= (features & NETIF_F_GSO_PARTIAL) / NETIF_F_GSO_PARTIAL * SKB_GSO_PARTIAL;
+
+An example is UDP GRO forwarding (NETIF_F_GRO_UDP_FWD) out of a VLAN device
+whose real device has SG and checksum offload, but neither NETIF_F_FRAGLIST
+nor NETIF_F_GSO_UDP_L4. The VLAN device splits the skb, then the real device
+needs software segmentation again.
+
+With 17 segments of 1200 bytes per output skb:
+
+	first pass:   uh->len = 1208, uh->check covers 20408
+	second pass:  oldlen = 1208, so uh->check stays off by 19200
+
+The second is nested UDP tunnels. A vxlan or geneve device with
+tx-gso-partial enabled (off by default) partially segments an already
+tunneled UDP GSO skb. The flag is then removed before the second header is
+added:
+
+vxlan_build_skb()
+  udp_tunnel_handle_partial()
+	if (double_encap)
+		skb_shinfo(skb)->gso_type &= ~UDP_TUNNEL_STRIPPED_GSO_TYPES;
+
+The inner UDP header keeps the one-segment uh->len and the whole-skb
+checksum. If the NIC can't fully offload the result, the stack calls
+__udp_gso_segment() again and oldlen comes from uh->len.
+
+In both cases, wouldn't the segments go out with a wrong UDP checksum and be
+dropped by the receiver? Before this patch, uh->len and uh->check of these
+skbs both used one segment, so the second pass adjusted the checksum
+correctly.
+
+Could oldlen be derived from gso_skb->len for every skb whose checksum covers
+the whole skb, or could uh->len and uh->check be kept consistent whenever
+SKB_GSO_PARTIAL is not set? The nested tunnel case would need handling too,
+because there the flag is removed after segmentation.
+
+> @@ -601,9 +614,10 @@ struct sk_buff *__udp_gso_segment(struct sk_buff *gso_skb,
+>  	/* Unless skb fits perfectly as GSO_PARTIAL, the trailing
+>  	 * segment may not be full MSS, account for that in the checksum
+>  	 */
+> +	len = skb_tail_pointer(seg) - skb_transport_header(seg) + seg->data_len;
+>  	if (!skb_is_gso(seg))
+> -		newlen = skb_tail_pointer(seg) - skb_transport_header(seg) + seg->data_len;
+> -	check = csum16_add(csum16_sub(uh->check, uh->len), htons(newlen));
+> +		newlen = len;
+> +	check = csum16_add(csum16_sub(uh->check, oldlen), htons(len));
+
+The last output skb gets the same mix of a one-segment uh->len and a
+whole-skb checksum here when it is still a GSO skb, so the question above
+applies to it as well.
+
 -- 
-2.39.3
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261224105826.501365-1-danishkhateeb03%40gmail.com
