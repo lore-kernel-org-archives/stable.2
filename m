@@ -1,100 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798498830;
-	b=rjBZM4xZuzfsy8Q0mpTYnq75eRu9mjzSSzM/W0FhbagODisfa6e/7XHzjtz7i15Ly8tk
-	 SfoCy7013AWszY62L1cmzjIjK32QnzJnDsQY/ngJWnkBWTcefzd0outcVeSJ25aBt497N
-	 dBKpPY4/CxQmuFbZTwtPU055HRLe8oIPOhpzaZHf57iR5NLXTcKn7alT0xat0f9ZcGA0t
-	 k5zuZ9d0ZeFeRtv5EERHGQYjaJJjtxcF9GA/ko9dHsEuQkqe3LdBlWtKm8/NYvGh0GHEa
-	 9sLKJKtwiCP2NSMHqdyQIYCInLVlodtCE2Ofp7rlI53ZZlTGRW0qUEt41KiCd895Vyw==
+	t=1798499141;
+	b=BrK+9TgtpvgzyopTGggurj5fiWh9nFbFpJ7RAXEQkW0MNaeTsGDmpyJBiTDiXSK394xR
+	 rGwmLCkcWiqrmbqoyOGCDNa8qz6rReXdBelpo69FvE0nmHlS8mcEl8pX+0WXlVmC0lyvQ
+	 cph2pYaP/048usjRqQQto6oVmJs5OiF7xC/OjcUeLMEkkvBJhbEVVYjRmYAn6NnjNDnul
+	 YxjxdXENk1HHNbSHIv2sNz87/UHe01Ox1zWBPkSqdl6zm1WccrmNPWdIX+XQoCc+J0rl8
+	 UXeSzRASQpcjpwnOH0JDbxA9DrwMwgBuUuK/XaZyaoBeUGd/rR7eQ3vjzOsLwRsAoFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798498830;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=3qf3ky+LZfYsgSWbwHWDgRt/YUCHsDAs7E2Hi6gTKMI=;
-	b=ieV/vU4WdoGPehmuu+rELjqhl6E9w7PmDMaq/jyCkZE8jqUiAaOHv+JIB43IRyVyoK0g
-	 SUcWMWcqNvjV3A29kjJxsqyigBkRjmjHspsBtypqQO9yh0bzIfx6cWF72xnLvAXPE4Von
-	 +hytkRMuFVdeaI2llOVR1bcpz3+OAUAKcCrSCyFLb9kcu2muzDtmIMTivUPa3U8FsOMlP
-	 NGobv/zKk41pQ1aZACfbkN7W7ds/yA7IC0mF3plYsQWYMz3wRbx9jj4ltmKM1GN6JDzBp
-	 43fIDlIb+LteXAwuqSuXXOG2zPzPZlR+3O+U6XWKikNyO4iKFZkJM2oHjblc4R3Epkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798499141;
+	h=Received:DKIM-Signature:Received:From:To:Cc:In-Reply-To:References:
+	 Subject:Message-Id:Date:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=NGg3X6xaFh7fyy5aeU3tUrVXPfLazuz/DcZql/D8O1w=;
+	b=GnGdKNyLpGtYo5C57eXf1ZUJC+HJ9MemahcdHmSKU8LLG31WE4uz8WluOnUG9hyC09Yc
+	 hTgUr57RIBaFg8zx2FyiZ4bWz5XLNAjYuR9lpVE1XsRpPCRD6l3xdgP1y3i43vnCuxDta
+	 zJBMpEunllbWZUFREUSQ0RvF22UYOmIataj/7izv4rxfEAl8788Ee1QG8xhOfHz0BOtif
+	 xYoq7AzWd1RleKoVuCRuYnJ4CxYMpgAz8TDrR328FM2Qp5oSJ0AUspv9KGfZZo3onUMtT
+	 Kayzee5sGeRB4/fG9dMgz9JIPWJujbfMfWCAZyEX/fsRw7+TUtZfkWO9KMbWQ2Wu5Gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cdGTENzJ;
-	arc=none smtp.remote-ip=209.85.208.181
-Received: from mail-lj1-f181.google.com (mail-lj1-f181.google.com [209.85.208.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d6MUZqRW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0061606A697
-	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 23:00:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0061606A697
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58795606A31F;
+	Mon, 28 Dec 2026 23:05:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cdGTENzJ
-Received: by mail-lj1-f181.google.com with SMTP id 38308e7fff4ca-3c334d36a4bso44861511fa.1
-        for <stable@vger.kernel.org>; Mon, 28 Dec 2026 15:00:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798498828; x=1799103628; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=3qf3ky+LZfYsgSWbwHWDgRt/YUCHsDAs7E2Hi6gTKMI=;
-        b=cdGTENzJ2UiIj+ijG3RDoaEnac1Sqmbhs3h8nYjSO1Vp5eanHd+bOLMI7tXz1hk0Mj
-         akJ1FMPDZx5fMP9uUoEGoebyCdTfNMxa9cOSfPAx6Gsfpdvy0rJxYM3f8FIbXubRXW8h
-         7KJHSho/zruNsHkKMUpr48MAqqmhGlyTeuGWO9eI4alMeF87Xos0KkdwPMZ5xAycbkQ0
-         l1bgFcYRWY61lexpiQY5FSYfsduatUY2bVq346dQnmTQmpIVRB+eI1glaujMqZukGCIe
-         x/lAjfOi/gf/yVpPseSoiEFmmDPFtbLTT/Vih7fNG/TRhHnMouOeB/lnNbkR300vZQWS
-         5nNA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798498828; x=1799103628;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3qf3ky+LZfYsgSWbwHWDgRt/YUCHsDAs7E2Hi6gTKMI=;
-        b=eM//nolg+Zkl4vjzoGtLbR0mISGHQGW/R2m/e+sMmnV6ZMMIVwheE/ZhJk3zh655iM
-         dfvgaDfhO7CNq/LLEeAneM9rFDZEYzUJGqtbLvL8J2LJlxBy4ZgZCp0J0ICYAVj9i2OT
-         s7xFg3QtSzwgyEjiJazN/e8DR06/8xGe2d8Vs0FwHBr6xj5ZZuF9f6Ab3Tj5S+qK9Ud9
-         cbtFxzCv97lNpGkt01lH75Ie1Lm9+FyaNmPO+OLNOcFRLwIF1VRO8sx4Wf/6N0a2hnd0
-         4IUCHXcZ0IQyA4aDmF6xZfdS6lFKqCV7eiVAcYpU1LjwxtqJEFwlWMQroP5BvkQuF7UO
-         4zHw==
-X-Forwarded-Encrypted: i=1; AL+hErEv4u/OPv5Zvw4VnQZ12Xp9kX08owFR6eTuFkQ2PPisrSfXzOxbordS0hfgA2goivsD86g4crQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGA2hXZhpnNS0uCtDiM76hQQB9QJzgpF2QqwyWqNqPDaj1qGmoC
-	oGQljgtGz/zGo1FKsp7aUdu0/ZoLxsWPyBzp6+aMyx98J4neYP+TWcnC
-X-Gm-Gg: AZFdTZckuR2EaTc2T/njSuYeGeY56SrP+xxvv8NxVdP6P4wLvpluDwQGU3cJaTARdYf
-	Q9AD4enlVpnVfHyJKnUo8xTvwcBt4nynp3Yk9PLbSsx3EtfdEAkWVBiVMaAAPNRoGLaOiD8iTMz
-	hwacxIO17uREzddPb2CIdpQJaRD7TrReeBfy+/tlo6fKYwFrtQKjrap9vSLL3/yqy25WVQMGqb6
-	RYdopL875PvW1jmQPd9fVdQRnk/X4pM9cXbuLA13wPOgpTHh8t7etfowriNJ5N8gUZUQdxiZs5s
-	58UEiyxC0V9NvapYYqTCm8N00IbPp4bear5HevxhCKOl+GiCHKcxGq0nz2NVbaw13eCjMEPJyOl
-	Sk3i81RHYT3Vr5KgXUPU+xhwMftFc077NKqor9XhXFMh5enIUw/8exOuUNLYdTzKTqt7x/8PLz+
-	b4GYgjNwhoKmDfJXJY6vQxJLVGa4Cy6yTR3vck6iRiUd/RngiGCWLEEY9oMlCiyHKpiz6jyRjGb
-	G9A4Rcp6pG78j0fXDVPhatbSAmsuVchLeWJVqXTtOyWiWOzNky2PM26pVF2fzKcA2okfTroAlty
-	5cd/QwKO1xYQ7Vl4vmfNI6bhE2xVSOERnuEBifFDtRx1uHX6OuEcNb2mp+MeZHNJiiyQW0ZcMdO
-	25LjVhjRLC+SJKFgFtx0+a5H2wz3pik39su5wCVyAkhVLKlWpdKzDF2xYeNgzQzNgiy+1EsBQ/1
-	q9okgM6Z1upQ73mgfK
-X-Received: by 2002:a05:6512:2246:b0:5c5:8672:f6ac with SMTP id 2adb3069b0e04-5c5a3d07c8dmr4346901e87.43.1798498827865;
-        Mon, 28 Dec 2026 15:00:27 -0800 (PST)
-Received: from nitro-v15.taild78ab1.ts.net (28-74-201-46.pool.ukrtel.net. [46.201.74.28])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c57ea1a040sm5551209e87.68.2026.12.28.15.00.27
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 15:00:27 -0800 (PST)
-From: Oleg Kucheryavenko <oleg.kucheryavenko2018@gmail.com>
-To: tiwai@suse.com
-Cc: perex@perex.cz,
-	kailang@realtek.com,
-	nguyenthanhnhat397@gmail.com,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Oleg Kucheryavenko <oleg.kucheryavenko2018@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH 2/2] ALSA: hda/realtek: Don't restart HP JD at each runtime resume
-Date: Tue, 29 Dec 2026 00:59:28 +0200
-Message-ID: <20261228225928.17700-3-oleg.kucheryavenko2018@gmail.com>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261228225928.17700-1-oleg.kucheryavenko2018@gmail.com>
-References: <20261228225928.17700-1-oleg.kucheryavenko2018@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d6MUZqRW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C11511F000D9;
+	Mon, 28 Dec 2026 23:05:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798499140;
+	bh=NGg3X6xaFh7fyy5aeU3tUrVXPfLazuz/DcZql/D8O1w=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=d6MUZqRWQJnD3JNrZcIF8WDnosClE5d8i4HuKY/jjI6em9w6skJGsvtDnfvGIWH6G
+	 GncojDBcqeXKfsVkxCfSHVBio1CmU+r/ikrfB/Co0sDD2XSCtLzc684Pld6FKvabOp
+	 ycK/fmAGKZi+RY4HLUDpiy02hmwl2i2ecRECjaMfrjXlqI52eVrpfkKhB9bIqlJVW+
+	 reSQFecfM3Z2CI3YFN/4RgJ6t9VbVSdhwme1fz3L4jABRzRpj9PTEsj6c9IaFkAEYe
+	 hJflVHJkG5l4ekHpY0Zlk6d3rrjDostj525LWACvXICz9rRAMExhBu6hQ1zebV/0db
+	 nEbuZtsSrX5EQ==
+Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
+	by traversing.sirena.org.uk (Postfix) with ESMTP id C66EA4363638;
+	Mon, 28 Dec 2026 23:05:38 +0000 (GMT)
+From: Mark Brown <broonie@kernel.org>
+To: Srinivas Kandagatla <srini@kernel.org>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, David Heidelberg <david@ixit.cz>
+Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ phone-devel@vger.kernel.org, stable@vger.kernel.org
+In-Reply-To: <20261213-wcd-mbhc-no-jack-v1-0-40a3cda068d0@ixit.cz>
+References: <20261213-wcd-mbhc-no-jack-v1-0-40a3cda068d0@ixit.cz>
+Subject: Re: [PATCH 0/4] ASoC: qcom: Fix WCD MBHC false jack detection on
+ jackless boards
+Message-Id: <179847157341.962067.17481398587595936338.b4-ty@b4>
+Date: Mon, 28 Dec 2026 15:26:13 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,61 +65,61 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1971; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=42HAeGgcGfDAJJCzX7aLfxTfnTGU1C2DofxfvDDaMEg=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKNXjvFVv7y6fHZ+Wnv85Z7FzfPbHiuumOSxYHFcv+/T
+ JL/NdmQs6OUhUGMi0FWTJElLov7ZX3J6zV8Bxe2wcxhZQIZwsDFKQATmbWL4b/z1ze739cIXv0+
+ a+Ph+2es2dp+lkv9SAv8ZKe1gpP5/htvhv+1/J9OHq/g6Fu4ZSFfdOCFrJ2p3QfTRS6s9hKUZ8k
+ QOMANAA==
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-alc2xx_fixup_headset_mic() restarts the HP jack detection at
-HDA_FIXUP_ACT_INIT, which is also called at each runtime resume. The
-headset mic pin reads as unplugged for about 700ms after the restart, so
-the microphone disappears and comes back whenever the codec wakes up from
-the runtime suspend, e.g. at starting a playback after 10 seconds of
-silence. On Acer Nitro ANV15-41 (ALC245, 1025:1758), the jack input
-device reported this at 4 out of 4 runtime resumes, and disabling
-power_save avoided it.
+On Sun, 13 Dec 2026 19:38:11 +0100, David Heidelberg wrote:
+> ASoC: qcom: Fix WCD MBHC false jack detection on jackless boards
+> 
+> On Qualcomm SDM845 boards without a 3.5mm headset jack that still use
+> WCD934x for DMIC capture (such as Google Pixel 3 using only
+> SLIMBUS_0_TX), sdm845_dai_init() unconditionally creates a "Headset Jack"
+> and attaches it on capture-only SLIMBUS TX links. This starts WCD934x
+> MBHC on unconnected headset detection pins, triggering impedance ramp
+> errors, false MONO plug detection, and spurious button press interrupts.
+> 
+> [...]
 
-Restart the detection only at probe and at S3/S4 resume, like
-alc225_init() does for alc285_hp_init(). COEF 0x45 is still restored at
-each resume.
+Applied to
 
-Tested on Acer Nitro ANV15-41 with 7.3.11 plus this change and the
-previous one: no jack event was reported at 4 runtime resumes, recording
-works after a runtime resume and after s2idle, and a headset plugged in
-while the codec is suspended is detected. The other machines using this
-fixup were not tested.
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
 
-An AI coding assistant (Claude) was used to analyze the problem, to write
-the code and to draft this changelog.
+Thanks!
 
-Fixes: 097bfe692361 ("ALSA: hda/realtek: Restore headset mic COEF and restart HP JD on init")
-Cc: stable@vger.kernel.org
-Assisted-by: Claude:claude-opus-5-6
-Signed-off-by: Oleg Kucheryavenko <oleg.kucheryavenko2018@gmail.com>
----
- sound/hda/codecs/realtek/alc269.c | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+[1/4] ASoC: codecs: wcd-mbhc-v2: Fix default button threshold unit
+      https://git.kernel.org/broonie/sound/c/0349b9a26b7d
+[2/4] ASoC: qcom: sdm845: Extract sdm845_jack_init() helper
+      https://git.kernel.org/broonie/sound/c/d7e940e9b248
+[3/4] ASoC: qcom: sdm845: Extract sdm845_slim_port_setup() helper
+      https://git.kernel.org/broonie/sound/c/aa54e372bf38
+[4/4] ASoC: qcom: sdm845: Only attach headset jack on RX DAI links
+      https://git.kernel.org/broonie/sound/c/16875e99550c
 
-diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-index c1ea5093462a..4a331ea60138 100644
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -4076,8 +4076,16 @@ static void alc2xx_fixup_headset_mic(struct hda_codec *codec,
- 		break;
- 	case HDA_FIXUP_ACT_INIT:
- 		alc_update_coef_idx(codec, 0x45, 0xf<<12 | 1<<10, 5<<12);
--		alc_combo_jack_hp_jd_restart(codec);
--		alc_wait_headset_mic_detect(codec, 0x19);
-+		/*
-+		 * HP JD restart makes the headset mic look unplugged for a
-+		 * while; do it only at boot or S3 and S4 resume time, not at
-+		 * each runtime resume
-+		 */
-+		if (!codec->core.registered ||
-+		    is_s3_resume(codec) || is_s4_resume(codec)) {
-+			alc_combo_jack_hp_jd_restart(codec);
-+			alc_wait_headset_mic_detect(codec, 0x19);
-+		}
- 		break;
- 	}
- }
--- 
-2.98.0
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
+
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
 
