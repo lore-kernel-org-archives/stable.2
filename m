@@ -1,50 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798446006;
-	b=YjUdVOdUAxvCZOjuQvJLFPBsSVYnSuQ6tumeXfSkX1KZVgK+q9kstXysWtBWVsI1lCcR
-	 ZBnjTKPlxJt2VC/chiBa7ZY9/01HCA89A9drC1bOPqDYXsRCUQzlNjzNricWTQpmoSR1x
-	 POr5flQ3mnxH2ZoB0nsx9cN37rdRbyA0YksDPVoMfv3rsO5B29eLFFf1YflFHw6x7I3BO
-	 tV79DQujv6ASptIz5hj8+LMx1xdvKzo/IBK1Pq15l9BnxpQ+g7RSOXTASZydkVUD9ckYU
-	 /BIC8TolBekfRGSMURl0IEPXWOdo1LaH7u130nvy9Mpue75FcAuQ36SkEXxbpuxbnJQ==
+	t=1798446141;
+	b=BfqYEbwKRoSbt3/BZBxFMV+FwubXVnkePkOYzhIK3j2haDgJuV6c94VX6eoZlXs20g50
+	 XB5uEJt0U0w3nipc5PMyTd8jGrkDTc3jkLo+ix8UMKdq8vxXok6zg73cohH26QmPq8xS/
+	 W11MINK6FOjS2LCSzyJuXB8w2ppYP0RKly9YwfgSjNG1mQpo2OIsYGOQEy5ffFQnp//eG
+	 hW8g+kT4f0epTd3WGF3dxkp7tv+KUve+J7SSZvW5WSk8g4E07wX1lk/gBlL96s9+4JUG4
+	 ZRIgSh4c7jwORRK2Er2A2qYa3Z+HUrE9LGRVsMCbxwER9ngV25AgF5I7yaUmIOFFAOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798446006;
-	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
-	 Message-Id;
-	bh=lVwfe7Idyk93TkiZXmSpNKGiYn4AhW7d9QiQ4oeX0iI=;
-	b=2eKbORwLA5jcwMlHYoaj8vY0ymIcx7QQCaahLpHKmf5pzLApYLC7xzVay9f15UvlTUle
-	 Bc9y2xbBBE/DOkwtrTFNCc04FxDIge+767U6Gk0OFBffAsUiKptrKMhjWQIw/uHoGxTUx
-	 EoWEnxstI14DXKitCpNEODVZpqoq48yI7HKo+3COVKLIK94K29XGIo35kfFk8lFXbr9t4
-	 fYZFJaxe8CH1az54ak3++qUQVxFEJF50i+GnJ9VQiwAgH3XNYx0ydrJth2W93heWTwa7Y
-	 ZEq+4qMRn0CMUehGP/cGAU7tjOH9og0qTWomdw9RgBx/SvLK+uQY7zMj6gT+js7h1OA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798446141;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ScX54oVt4emcgQCvWfUWA3drVhX+FeYfyuaiHVMs4V4=;
+	b=if2B5+6XRnTDZte5Uc2GNZOM4aFUZg+YV1hWrzRIjKUMypf1HdclJL/rdp4fXBCLSTDQ
+	 outdBT0E5iMe0/jWJXS0xH8qxpVWsRCUPQSmdkFrlZ3O/GymXEqZdUZclQqzzcX879h+t
+	 vjKEsdcNavvd5A7/0uRUTXhoK/RCGeOlPh0iwDBFr+zx3KCO+X/ecku3ouozvMvD/tBVt
+	 wD1PtINVTbc/4kYhgcvSKLZaklUVw4M6wI31AoK1KtEjq/pQXllbXX3mtV/3F49p8o4Jp
+	 5V4PoWH+DNUoRpy1TDTPsO7L6WMperkCkXzSOdOQasZnbEfcBq5yAVO0SKESMzDLYHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Y9kEOxXy;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XFbAinNs;
+	arc=none smtp.remote-ip=209.85.208.53
+Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57D2D606A31F;
-	Mon, 28 Dec 2026 08:20:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8572F606A682
+	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 08:22:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8572F606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Y9kEOxXy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5F431F000DA;
-	Mon, 28 Dec 2026 08:20:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XFbAinNs
+Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6b8627e0eb2so6092441a12.2
+        for <stable@vger.kernel.org>; Mon, 28 Dec 2026 00:22:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1798446005;
-	bh=lVwfe7Idyk93TkiZXmSpNKGiYn4AhW7d9QiQ4oeX0iI=;
-	h=Date:To:From:In-Reply-To:References:Subject;
-	b=Y9kEOxXyUisRpv++zA3XiIMWQUqZLxiYk7fWkUlOvUp41Lpon/PRCXr1SYHbclkqF
-	 xzc/uH+YvwcXJ/kLsLgNbQsUvBCoM6UKyHiZ5wxeIZEWxdanV0MIbh/bGTswDrTVn3
-	 LyWdKFJQz2iAcYvSp/wDBxZb887MbwROCG7A9CJE=
-Date: Mon, 28 Dec 2026 00:20:05 -0800
-To: mm-commits@vger.kernel.org,tytso@mit.edu,stable@vger.kernel.org,
-	mark@fasheh.com,jlbec@evilplan.org,jack@suse.cz,huk23@m.fudan.edu.cn,
-	heming.zhao@suse.com,joseph.qi@linux.alibaba.com,akpm@linux-foundation.org
-From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261219024256.504843-1-joseph.qi@linux.alibaba.com>
-References: <20261219024256.504843-1-joseph.qi@linux.alibaba.com>
-Subject: [to-be-updated] jbd2-guard-j_sb_buffer-in-jbd2_journal_update_sb_errno.patch removed from -mm tree
-Message-Id: <20261228082005.D5F431F000DA@smtp.kernel.org>
+        d=gmail.com; s=20260707; t=1798446139; x=1799050939; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ScX54oVt4emcgQCvWfUWA3drVhX+FeYfyuaiHVMs4V4=;
+        b=XFbAinNseB9N8N8yzB7yJOhrQ+3M10NdNr8+sD0Lvs6W8Bg1ZbwjF3quTTd9vWVrzR
+         HEyvc6V94PJ7Nf7oBieYxj8r10CBCcP3ZG9DOWvu2RzncvTKMokdAeDX8Z+aOwWHRSSr
+         wql9ha50gEtItruYMdHKoVnlGWGL/kEReYea6zYhdgDgdSkCcBCJotQj3YATCQQOibF9
+         aW6CNYg8Nd/bwQJKpwgQN+/Qx7oJTf7xLMJN9HaNnMHDrheYGa65Y6edQGm26fiuCZPW
+         4FUmapIhBEmn1uxJ6MWMUPn+hOmGgjnj3CWNOjRduccABLkL9/X7iBIhn6bM1XGBVTrQ
+         0YTQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798446139; x=1799050939;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ScX54oVt4emcgQCvWfUWA3drVhX+FeYfyuaiHVMs4V4=;
+        b=jmVCnOsuyF01/xFncb3LEVbP/Yo21qIVvWkKnv1C3CZ8rxSDKZGgsJ/H2GszBYpskW
+         MRM+2LRXL1LVhITLza36q9KUaW4lP7SWxea8U/W6iRRX4HVTAbirjThfNHI3CWucW/r4
+         j/S48ykRhPihBNe0PoyPSXkr9QpcTEh8o1sTgsOXoKEtbTjodlHnCUx4zCOEoVlMmuKs
+         ES1hQM/l0BIvL8umhWL+5I/OM/yjTRYoXb1mPfW0dTU80OZcP3HTzMYaiogIRXiA5ctI
+         P9ujW8XggtDVmq4vqZjAU82s25SG8YWJV+0cjt+iEO6Ooe2ZA/SKxugSQBIFcUZ2dB1h
+         I1GA==
+X-Forwarded-Encrypted: i=1; AL+hErHY6+pA389IZGYFW5iy8k8oCvNR2j1aBJmqjge/2ciR2wa4rMCaCNkuC+I5qO1DWAHZGF9/NRo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFPVAQ2T69/uH5Tg3v9tpj1JYj2WwPydlm2NqS58hkhNyYBs6p1
+	OHswHlsIAKU0xVZEorvB/Kw2+k+A+Q/xduJIHgqzgvSQFyVd/c8LIq+Z
+X-Gm-Gg: AZFdTZdAd+76HW5p6lKQkmarfo+SA7+TGqDBrc0K3YFbmkbIMhJ+hRnc07kv2lINerV
+	1xzHR8O7xt70Yd2VzTbCSiDkJ5ky0XT6KPYo643NQKMFxDNUztd/p/0RU4rSaY3ephEtGDclKuD
+	tLoxyw1A8uQGN+6RTxaFaR/IUdEDmxI9Qko365XkKYcRxMBLdfr20A2qoyUQdl+vGIXoaObq9L0
+	vR0os2MEl1JYijGA+o3d9OvTOkZWfDI6hCVP9SIYg9A+HOTjBQIb6TekPxlnP+ke7iKdQqpfykQ
+	00zzC254NGKjaZeu6cwY7W3QtOw0BRJL/XZv9SkA5OSf4mDJewrGhQLxnhQ05RtQx/9PRUYkvkr
+	xOINN2ZEXI2IJC4h5AeBBZdvkb4Oe0PpP/OLFodM0+omHEw2xA5sqR5/FNQvice+yf8U/EpKE2P
+	n/Hl9NlYEYaNzQIpNLlc34hEX8WRZRHAJmDDZJjteoc8vtqKsefHfM+AUk3LU1728buQxtxdKT6
+	70d4pQWOmZcflSbWgFO4hRXZVVZCm2iXQS+girjlEV+XgD5crnbSguhW+yTanCnXm/VNjQ49B6o
+	4PRhROo9hYiA1vV6JgQxxH/pwT8D4r+ifUG8mvn0qE7UEZzXQVjlTkSeUaeSvw+jxy2SYaZoF1S
+	+uaQ62Ofk3b4O/pGazCBU54uEu9X7863jUG0mCYDPe7JIsVwlA/6fxj16HnwqDN5OTtDjlvYnTc
+	mls9W81APBBmtKCkcFgQH7InKpGnBS3uACFxdvr6dVVYCfM5gldYPpWyvzTNE/rYLOLHSBRw==
+X-Received: by 2002:a05:6402:2b92:b0:6d6:61fa:c69f with SMTP id 4fb4d7f45d1cf-6d661fac8d1mr5545439a12.43.1798446138798;
+        Mon, 28 Dec 2026 00:22:18 -0800 (PST)
+Received: from localhost.localdomain (77-164-255-33.fixed.kpn.net. [77.164.255.33])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d6bf6e00e6sm3550489a12.15.2026.12.28.00.22.18
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 28 Dec 2026 00:22:18 -0800 (PST)
+From: Caner Kocak <canerotellie@gmail.com>
+To: Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Cc: =?UTF-8?q?Ali=20Ahmet=20Memi=C5=9F?= <aliamemis@disroot.org>,
+	linux-bluetooth@vger.kernel.org,
+	Caner Kocak <canerotellie@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH bluetooth] Bluetooth: ISO: zero trailing byte in iso_sock_getname
+Date: Mon, 28 Dec 2026 09:22:17 +0100
+Message-Id: <20261228082217.47488-1-canerotellie@gmail.com>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,80 +98,56 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
+Commit 884cf2cc957d ("Bluetooth: ISO: zero the sockaddr before returning
+it in getname") added memset() calls for struct sockaddr_iso and
+sa->iso_bc, but left one trailing byte uninitialized on broadcast peers.
 
-The quilt patch titled
-     Subject: jbd2: guard j_sb_buffer in jbd2_journal_update_sb_errno()
-has been removed from the -mm tree.  Its filename was
-     jbd2-guard-j_sb_buffer-in-jbd2_journal_update_sb_errno.patch
+struct sockaddr_iso is 10 bytes (sa_family_t, bdaddr_t, __u8, plus 1 byte
+of trailing alignment padding), while struct sockaddr_iso_bc is 40 bytes
+with 1-byte alignment. Because the flexible array member iso_bc[] starts
+at offset 9, overlapping the trailing pad byte, the two clears cover
+[0, 10) and [9, 49) -- 49 bytes in total -- while iso_sock_getname()
+still returns sizeof(struct sockaddr_iso) + sizeof(struct sockaddr_iso_bc)
+= 50. When automatic stack initialization is disabled, byte 49 of the
+stack sockaddr_storage in do_getsockname() is copied uninitialized to
+user space on BIS_LINK/PA_LINK getpeername() calls.
 
-This patch was dropped because an updated version will be issued
+Clear the full returned span through offset 49 while keeping the 50-byte
+returned length unchanged to preserve UAPI ABI.
 
-------------------------------------------------------
-From: Joseph Qi <joseph.qi@linux.alibaba.com>
-Subject: jbd2: guard j_sb_buffer in jbd2_journal_update_sb_errno()
-Date: Sat, 19 Dec 2026 10:42:56 +0800
+Fixes: 884cf2cc957d ("Bluetooth: ISO: zero the sockaddr before returning it in getname")
+Cc: stable@vger.kernel.org
+Signed-off-by: Caner Kocak <canerotellie@gmail.com>
+---
+Tested in AArch64 QEMU (BlueZ 5.88 emulator; nonblocking BTPROTO_ISO
+SOCK_SEQPACKET broadcast connect() followed by getpeername() as
+uid=1000 with no capabilities, returning 50 bytes):
+- CONFIG_INIT_STACK_NONE=y: byte 49 = 0x7c unpatched, 0x00 patched.
+- CONFIG_INIT_STACK_ALL_PATTERN=y: byte 49 = 0xfe unpatched, 0x00 patched.
 
-journal_fail_superblock() clears journal->j_sb_buffer when the journal
-superblock cannot be validated or reset, so that jbd2_journal_destroy()
-will not write back a bogus superblock.  jbd2_journal_destroy() guards
-j_sb_buffer before writing the superblock, but it first calls
-jbd2_journal_abort() when jbd2_check_fs_dev_write_error() reports a
-writeback error, and jbd2_journal_abort() ->
-jbd2_journal_update_sb_errno() dereferences j_sb_buffer unconditionally:
+Build-tested with W=1 and CONFIG_FORTIFY_SOURCE=y on arm64.
 
-  BUG: KASAN: null-ptr-deref in jbd2_journal_update_sb_errno
-  Write of size 8 at addr 0000000000000000
-  jbd2_journal_update_sb_errno (fs/jbd2/journal.c:2056)
-  jbd2_journal_abort (fs/jbd2/journal.c:2628)
-  jbd2_journal_destroy (fs/jbd2/journal.c:2179)
-  ocfs2_journal_shutdown (fs/ocfs2/journal.c:1126)
-  ocfs2_mount_volume (fs/ocfs2/super.c:1817)
+ net/bluetooth/iso.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-This is reachable when mounting a corrupted ocfs2 image:
-ocfs2_journal_init() marks the journal loaded, then jbd2_journal_load() ->
-journal_reset() fails with "Journal too short" and NULLs j_sb_buffer; the
-mount error path destroys the journal and, if a fs-dev writeback error is
-recorded, aborts it and dereferences the NULL j_sb_buffer.
-
-Return early from jbd2_journal_update_sb_errno() when j_sb_buffer is NULL;
-there is no superblock buffer to update in that case.  This also covers
-the ext4 caller.
-
-Link: https://patch.msgid.link/20261219024256.504843-1-joseph.qi@linux.alibaba.com
-Fixes: 62ec1707cb07 ("jbd2: replace journal state flag by checking errseq")
-Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Kun Hu <huk23@m.fudan.edu.cn>
-Closes: https://lore.kernel.org/ocfs2-devel/0FA09DCE-DC1E-4E56-A460-4E540C82A3AE@m.fudan.edu.cn/
-Reviewed-by: Jan Kara <jack@suse.cz>
-Cc: Theodore Ts'o <tytso@mit.edu>
-Cc: Heming Zhao <heming.zhao@suse.com>
-Cc: Mark Fasheh <mark@fasheh.com>
-Cc: Joel Becker <jlbec@evilplan.org>
-Cc: <stable@vger.kernel.org>
-
- fs/jbd2/journal.c |    4 ++++
- 1 file changed, 4 insertions(+)
-
---- a/fs/jbd2/journal.c~jbd2-guard-j_sb_buffer-in-jbd2_journal_update_sb_errno
-+++ a/fs/jbd2/journal.c
-@@ -2057,6 +2057,10 @@ void jbd2_journal_update_sb_errno(journa
- 	if (!journal->j_sb_buffer)
- 		return;
+diff --git a/net/bluetooth/iso.c b/net/bluetooth/iso.c
+index b77f62c395e9..020e62ec0788 100644
+--- a/net/bluetooth/iso.c
++++ b/net/bluetooth/iso.c
+@@ -1761,7 +1761,9 @@ static int iso_sock_getname(struct socket *sock, struct sockaddr *addr,
+ 		sa->iso_bdaddr_type = iso_pi(sk)->dst_type;
  
-+	/* j_sb_buffer is NULL after journal_fail_superblock(); nothing to write */
-+	if (!journal->j_sb_buffer)
-+		return;
-+
- 	lock_buffer(journal->j_sb_buffer);
- 	errcode = journal->j_errno;
- 	if (errcode == -ESHUTDOWN)
-_
-
-Patches currently in -mm which might be from joseph.qi@linux.alibaba.com are
-
-ocfs2-reserve-extend-credits-in-ocfs2_add_refcount_flag.patch
-jbd2-fix-null-superblock-deref-and-lost-error-on-journal-load-failure.patch
-ocfs2-uncache-and-release-quota-block-on-extension-error-path.patch
+ 		if (hcon && (hcon->type == BIS_LINK || hcon->type == PA_LINK)) {
+-			memset(sa->iso_bc, 0, sizeof(struct sockaddr_iso_bc));
++			memset(sa->iso_bc, 0,
++			       sizeof(*sa) + sizeof(struct sockaddr_iso_bc) -
++			       offsetof(struct sockaddr_iso, iso_bc));
+ 			sa->iso_bc->bc_sid = iso_pi(sk)->bc_sid;
+ 			sa->iso_bc->bc_num_bis = iso_pi(sk)->bc_num_bis;
+ 			memcpy(sa->iso_bc->bc_bis, iso_pi(sk)->bc_bis,
+-- 
+2.39.5 (Apple Git-154)
 
