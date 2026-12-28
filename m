@@ -1,60 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798482999;
-	b=kGXBxzauwmtmuchsU5pAG8bVBW1OZ4EzYo03HXskI28CVVCKY98E5qTymjvZP86YdlW6
-	 91Dbx1wpA2wjSm8La/Ef+gOqvxkeS5pDeEQU3U4aywRTVl6bHvbd8Du+vqy79KI01xW+n
-	 rmcCcgjT8ZLxjQHgio/je6l16T34fpEkJ8OoUxyJ88taaAUKqmQFevY/D/u0+BF9Cceql
-	 pi5U4wteFg/gG1TmaIRBd19DgXveQs5sJqrZ771ZXie6+elmSJ4sLAJG0Hk38GksBKtr4
-	 0g0D0t+8cPpbt1dQ1yQ3wUf+9bXhWkthAjnJdwlVSC9tAqwm0fblXHoiADBuNNhQZWw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798482999;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=P3h6dxI/JOBKIqtqEO3/lQNMu8XKqlEK1w0IDTgInSU=;
-	b=oIuMq8V8zhMm4yfQ3JYTBQRiwwt8PCSTx2h5D3D1NdmccRf6VVkVgJE4bw6F44JPwkkq
-	 5SMaHTkVXCzowHV06RNOI9GSKhfHPnBwCS0WnhVUqBkaU4deqRqxpT2bTaxDJT85n9OcN
-	 hIRy3wgFfKfxoAQxGO3E44R+kNB8XW2uWzqXnH0Kw7k6q8p085pNl9Skjr4Yiez3PbV+I
-	 Z9+4inVKdWtK2rFEnKoEGsGgURPX6qA6RuwzJt/+k2PBoYJh9lAoCvl8JnHOWTCchhzZK
-	 iw9kynZpg/WBnyYMy5pOupIhYGpXbxbL9PxiRXumnYsaRbhEi9oy2EaAWWTEjQUWedA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n6NKcFX+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798484689;
+	b=UpHC4944iRT1bOToFWGk5/ZUztXYDzRsw+7ENNDhdT7MDKXDtMG2jNmuXKgGBxa/YaCb
+	 eB+HVUT9xBJuHYtIQQ34LukI1AOBn0RyddgJRCZk07YSpiHktCTnN9FxERj8oU3LkwD1D
+	 tm4QhTC/CToGopK07DywtYUGIMdVGCwNtxfShdgJr+qiAVdv7cPSh9gsKV/WqtAjjKPzF
+	 /hopbyxVwMnqIXW9ClNlvtEwEpE6IZPFnelapSTXXHvN7Ixg0ja8t4lhkZV21H5WAp2aF
+	 VvmVgnU3nt35lGsnMYuqqR8USik36REEAartQF5zJ9lsGTx2SEZhHuYuz7QSNIW4CDA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798484689;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=+mFBkNVK0+1VxGSy4axot5b569pmjLGYnSaY9Y+Yo8o=;
+	b=B/wuS3R99qAuuBecYNAVBXNwW7bgk7VhsGA72uY4arnJvQumqirZsY+sEtBpUiz3qqmY
+	 Pi48+VE7YJ1i4BLaczsBu1Ym44qx2JifXc6dZkIuplaSAtPoJNjJ15DjEVZikN8dd8+b+
+	 EQXHC6lVY/qCLl146+vtAb2hhlWyo0Ccv2xukehkfqHnG/dNt7zERNoxuumHcFVwWjStZ
+	 KH149UtCjT10vmBMNsDTfnn95/l02DDfFsjOzL63nw15S2xa4mrsnrPqHBU4ZQ+oi2uCs
+	 KUqux5eQU5KneoUcpr3jwSTxi7UdbKvHcGPFtQTqOKsHlgHaayi90Omox7Fhbf1fspQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="uhG/gcnG";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.49
+Received: from mail-yx1-f49.google.com (mail-yx1-f49.google.com [74.125.224.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEDB3606A31F;
-	Mon, 28 Dec 2026 18:36:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C491C606A31F
+	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 19:04:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C491C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n6NKcFX+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7F3E1F000D9;
-	Mon, 28 Dec 2026 18:36:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798482999;
-	bh=P3h6dxI/JOBKIqtqEO3/lQNMu8XKqlEK1w0IDTgInSU=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=n6NKcFX+DtUDrqT4yiL9/gJWVfgw2ydbLwY4ylQdmECJfKkj9O+1RI1FYCWgVVUO/
-	 ihz0R4Sr5MMqpFCyk/x/lDs/lfz6r2biA9Rzbn8D9fEKFoJ2wCKvH/BkAKR1tpluWY
-	 jIylKmJW8QlYT4rhoRCwSkhyrwM3U6yhyMNnPoUUnIjpym1MG8S9edVwazoDzXUDvd
-	 DllSvdg6QYLDlEsp6KaoAImGUst+nVGUkuw0ALEp+aXb+G3WQiSd5PRzG8atA3byZf
-	 SvZpBbqUkyV+8KRSjxp0YgyBwCqeprDQcAEF61Bm+chDwTONTg+cLdqoSvwwyiwDZz
-	 f4Lr8+eOyiXyg==
-Subject: Re: [PATCH net] net/handshake: require CAP_NET_ADMIN to join the
- tlshd multicast group
-From: netdev-bot+sashiko@kernel.org
-To: security@opensec.in
-Cc: netdev@vger.kernel.org, cel@kernel.org,
- kernel-tls-handshake@lists.linux.dev, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, stable@vger.kernel.org
-Date: Mon, 28 Dec 2026 18:36:38 +0000
-Message-ID: <179848299829.179043.1516480643972209100@kernel.org>
-In-Reply-To: <20261224182148.3562938-1-security@opensec.in>
-References: <20261224182148.3562938-1-security@opensec.in>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uhG/gcnG
+Received: by mail-yx1-f49.google.com with SMTP id 956f58d0204a3-68264140deeso905798d50.3
+        for <stable@vger.kernel.org>; Mon, 28 Dec 2026 11:04:48 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798484688; cv=none;
+        d=google.com; s=arc-20260327;
+        b=AIBBscMLR08DjN6+9emxMlbSTfC3FMkqPD8OGdX1aENXQIoXUaU9UjePCmeyaK7e0Y
+         g7uiaTo+Cr20rVUXsGdhs7KuRfEWXgVTiAetERvwyfdEmLvZ4Gs/wVSG9OLsjD9XlcnN
+         R0r9Flw+VzQv4/J18SUHCOtwXCXQK6YOpxYBUOEq15qvkWqWGl6K9t8PRvA/xYcM7ZqA
+         8og5MiJW02cdfXAl12lCyVgDO8M/Zxg7v4ObjqbuLuBTQFJWiQ1QKINunAYwjZYlkwXc
+         iOWSZbgPakgb659t6+k0TNcEnOfQiOXCSZlYccMRIjm/XeJi7vRnn1zL/SMfxjo3baTM
+         R6gw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=+mFBkNVK0+1VxGSy4axot5b569pmjLGYnSaY9Y+Yo8o=;
+        fh=h5ukbho5cQp3UVIRHfuj/Ozt+vYScT1yGUrznVEoeRM=;
+        b=LQgVlJY6J0dxpSlWwWUeVp6wYxvtxQAkTuAOBGPhDkbWpckWq0Fr3l8eJpomaJ4ZP7
+         p4ZkftoIRZ9ywA38yFwvsQq0eVZAjv2F3YJ0yjMeOQcYdAAaQCesIZr6qzBl2dozFeYZ
+         Iyg8CznWJO31sJ7eqFyhW9G9HBCB9ga9d9mC+l+fW4IjBRneHS8si0VqzXQZT4nx+bZe
+         Rt1ftCAeD6Pm7Lrg1VbNezZ1uH5INagY+EU+6rU7BSsEBEJZpU5Yoz5v4g2zEv7zkTgd
+         meTkBQc92sv6u3SddyRi9V+7lfyEv/b7gSJ8Opdkpi9X2vG0SceombtSF/wObq/poWFj
+         O37w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798484688; x=1799089488; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=+mFBkNVK0+1VxGSy4axot5b569pmjLGYnSaY9Y+Yo8o=;
+        b=uhG/gcnGtYOQwtPNzj4c7G8C9WdfK26ysc3kg+8WYCYj2W0cemjG6rlvJAE4t1aHw0
+         7WQ3uNDjyjraXcL1HplCJ1H6DrcrttO1j/rbJUuZZ9K0V08dlCxfbN8w64HmtLHKQ7J+
+         GRZtE2S1ec5pogamGtw8OtCiu4Genwo2Z8LBJCNLO8QHCGvchMaOWWfCKDQ/RlpGjDwH
+         oj0+MKTKkX0dLdK617nj1aeqXW+Zs+vkbJfqjU6v8J0YMGCZPu+UbCTOPiTB7HuHcf4j
+         5TJiwuwhdZAxYh2AZKDRzeg4/Qdj4U1/6xmvqWjPYSYujbQlLvmEcXuSHoNcYW87+boG
+         od0A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798484688; x=1799089488;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+mFBkNVK0+1VxGSy4axot5b569pmjLGYnSaY9Y+Yo8o=;
+        b=TmWh1doJ92cNUZn9uo3kmKR5V6Ah7uAeIUZFay4KEFk5fyzRN9rKCIl5om15ou+uWW
+         rQmgNRkSRPq0DbFFuT4Q11ca7C1KBrUg56zAGI9rQzzc9n64hNGnPTH9f7hW+xfjBBB1
+         sejaHCclDLRc3csAFABeyfoVLAsNsGs5kebXxghh/rJ4raWJeBPky62DOez4AyEwacOB
+         TgXLbV2tVaEQvEvT9SyJwWyErIP+N+ldW8cCYnmYE9dtU0vMvnbIy1LT440Rp3ED9Fnb
+         prfZh8cB6IcAZD4K3cP++tXIewniJC1RxMqUntaFbP05tOpdyo0wUBzdtFzQel3M/RyG
+         TXIg==
+X-Forwarded-Encrypted: i=1; AL+hErE/8gUgPZi96gxoIUyR9ipaqbnNkbW2PyEUkcAhM0QwKYjfYtBRoFVAwl+Q7+s3m5Qrzt04aeI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFS4r1nNxumCA7pfMRMX8llqHPrhq759s0uzCOHORKq8pZMaWph
+	4cv3BP5NXVDAZ+xNafNl4xqmbanjfuKQe8EGX7H0oFkZ1sNuwmI7NNuS/82ShiHOz+CrPHo84Ys
+	367rV2Ts771bxCXwnwWk8+YZzhJdjCdI=
+X-Gm-Gg: AZFdTZdcDRFXhnOF/So4j3EW53v+sqPF/lRO5NPbRq2a/uf9BF+rIiwKTRIG/RJlzMX
+	+bGQ13TaleRzCHZZvVOezVRKMGezbclAQauDTIZ1oOEgW7BqQDN4FPpMG1fpsABPqkwwGYj9boT
+	vxQRwMnrIftzhJT2q+ottvY3nsL77gBNHC2eADlhCynZSYe/DoIopzQVMdtqUnlzggIrayYBsCG
+	pfJYygF0cm5OyEKgrcfRP6N1mySg78WH0fTp3o5z1qb9+DHkpUWq72X4kWmahD7U3oSY5+SR1GM
+	/6ZpjFQ52mbUsU5h6yaIRVNCzNr4p7pVGmPkhE0bADyz2Rw8CcLIU2VfAgBENRaDipTkl7/LJHg
+	9bEXrCVtQTBCc9hPoniWq8Y6wEmeGmt+bzVKg2UCa+U+3CT92+areRlVtahR4VrYyElENp6hLze
+	1HdICdnilX/7y1bpGUxAhPvuw7F6WhbDUFjYc9xTePWnv+GlQ=
+X-Received: by 2002:a05:690e:1207:b0:681:f1a3:91b6 with SMTP id
+ 956f58d0204a3-6820eb2cb45mr6769795d50.29.1798484687696; Mon, 28 Dec 2026
+ 11:04:47 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,204 +105,142 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261223-nvmem-size-revert-v1-1-09925cb1cbdd@collabora.com>
+ <2026122413-flavored-hurt-ba39@gregkh> <20261228023558.1283886-1-sanman.pradhan@hpe.com>
+In-Reply-To: <20261228023558.1283886-1-sanman.pradhan@hpe.com>
+From: Chia-I Wu <olvaffe@gmail.com>
+Date: Mon, 28 Dec 2026 11:04:36 -0800
+X-Gm-Features: Aa3M54r-yIV_U_CgBBeiiLvHz7z1r9MUZKyjwX43E4nx_YEe8PNOYzG_oCazAuw
+Message-ID: <CAPaKu7RKqMG49rrpunGrzHvGSO56TSX9ggJkc=An5C7+fgG5+A@mail.gmail.com>
+Subject: Re: [PATCH] nvmem: core: allow reads and writes beyond the device size
+To: "Pradhan, Sanman" <sanman.pradhan@hpe.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, Srinivas Kandagatla <srini@kernel.org>, 
+	"venkat.yadlapati@yahoo.com" <venkat.yadlapati@yahoo.com>, Sasha Levin <sashal@kernel.org>, 
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, Neil Armstrong <neil.armstrong@linaro.org>, 
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, 
+	"linux-arm-msm@vger.kernel.org" <linux-arm-msm@vger.kernel.org>, 
+	"kernel@collabora.com" <kernel@collabora.com>, "stable@vger.kernel.org" <stable@vger.kernel.org>, 
+	Sanman Pradhan <psanman@juniper.net>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issue(s) to consider.
-
-Critical: 0 · High: 0 · Medium: 1 · Low: 4
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The new check on joining the "tlshd" group is weaker than the
-  check on the commands an agent must issue.
-- [Low] The patch is tagged Cc: stable with a Fixes: commit from the v6.4
-  cycle, but it uses GENL_MCAST_CAP_NET_ADMIN, which was only added in…
-- [Low] The new code in print_kernel_mcgrp_src()
-  (tools/net/ynl/pyynl/ynl_gen_c.py) handles only `uns-admin-perm` and…
-- [Low] net/handshake: Fixes trailer cites wrong commit 3b3009ea8abb
-- [Low] tools/ynl: print_kernel_mcgrp_src() silently drops unsupported
-  flags
-
---
-
-net/handshake: require CAP_NET_ADMIN to join the tlshd multicast group
-
-This commit requires CAP_NET_ADMIN to join the "tlshd" multicast group, so
-that an unprivileged listener is no longer mistaken for a handshake agent and
-AUTH_TLS calls do not hold nfsd threads until they time out. The flag is added
-to the handshake netlink spec and to the generated genl.c. ynl_gen_c.py is
-taught to emit it for multicast groups.
-
-> diff --git a/net/handshake/genl.c b/net/handshake/genl.c
-> index 26e3efec64ca7..9b7576b0d515a 100644
-> --- a/net/handshake/genl.c
-> +++ b/net/handshake/genl.c
-> @@ -44,7 +44,7 @@ static const struct genl_split_ops handshake_nl_ops[] = {
->  
->  static const struct genl_multicast_group handshake_nl_mcgrps[] = {
->  	[HANDSHAKE_NLGRP_NONE] = { "none", },
-> -	[HANDSHAKE_NLGRP_TLSHD] = { "tlshd", },
-> +	[HANDSHAKE_NLGRP_TLSHD] = { "tlshd", .flags = GENL_MCAST_CAP_NET_ADMIN, },
-
-[Severity: Low]
-Does the Fixes: tag name the commit that introduced this problem?
-
-Commit 3b3009ea8abb ("net/handshake: Create a NETLINK service for
-handling handshake requests") created handshake_nl_mcgrps[] with only
-the HANDSHAKE_NLGRP_NONE placeholder. There was no "tlshd" group to
-join at that point.
-
-The HANDSHAKE_NLGRP_TLSHD entry, without any capability flag, came with
-commit 2fd5532044a8 ("net/handshake: Add a kernel API for requesting a
-TLSv1.3 handshake"). The same commit added the tlshd group to
-Documentation/netlink/specs/handshake.yaml.
-
-Both commits are from the v6.4 cycle, so the set of affected releases
-does not change. The tag still attributes the bug to the wrong commit,
-which misleads anyone following it through git history or using it to
-track stable backports.
-
-Should the Fixes: tag point at 2fd5532044a8 instead?
-
-[Severity: Medium]
-Is this check weaker than the one applied to the commands an agent has to
-send?
-
-For the flag added to handshake_nl_mcgrps[], the join is checked against the
-user namespace that owns the netns:
-
-net/netlink/genetlink.c:genl_bind() {
-    ...
-		if ((grp->flags & GENL_MCAST_CAP_NET_ADMIN) &&
-		    !ns_capable(net->user_ns, CAP_NET_ADMIN))
-			ret = -EPERM;
-    ...
-}
-
-ACCEPT and DONE in handshake_nl_ops[] use GENL_ADMIN_PERM, which goes through
-netlink_capable() and is checked against init_user_ns:
-
-net/netlink/af_netlink.c:netlink_capable() {
-	return netlink_ns_capable(skb, &init_user_ns, cap);
-}
-
-In a netns owned by a non-initial user namespace, a task with CAP_NET_ADMIN
-only in that namespace could then still join "tlshd", while every ACCEPT or
-DONE it sends fails with -EPERM.
-
-handshake_genl_notify() in net/handshake/netlink.c only looks for a listener:
-
-	if (!genl_has_listeners(&handshake_nl_family, net,
-				proto->hp_handler_class))
-		return -ESRCH;
-
-If a host administrator has started nfsd in that netns, would
-svc_tcp_handshake() in net/sunrpc/svcsock.c still hold an nfsd thread for the
-full SVC_HANDSHAKE_TO on each AUTH_TLS call, instead of failing at once?
-
-The commit message says:
-
-> ACCEPT and DONE already need CAP_NET_ADMIN, so a listener without it can
-> never act as an agent. Require CAP_NET_ADMIN to join the group as well.
-> l2tp got the same change in commit 41055751bb7b ("l2tp: require
-> CAP_NET_ADMIN to join the l2tp multicast group").
-
-This reads as if the two checks were the same privilege. The l2tp commands use
-GENL_UNS_ADMIN_PERM, which matches the l2tp group check, so that commit is not
-an exact precedent.
-
-Could the two checks be aligned, or the remaining case be described in the
-commit message?
-
-[Severity: Low]
-Will this build on all of the stable trees that the tags point at?
-
-The Fixes: commit is from the v6.4 cycle, but GENL_MCAST_CAP_NET_ADMIN in
-include/net/genetlink.h was only added in v6.8 by commit cd4d7263d58a
-("genetlink: Use internal flags for multicast groups").
-
-The 6.6.y series has the "tlshd" entry in handshake_nl_mcgrps[] but not the
-macro (checked at v6.6 and v6.6.120), so net/handshake/genl.c would not
-compile there with this change. The ynl_gen_c.py hunk would not apply to 6.6
-either, since the script was tools/net/ynl/ynl-gen-c.py at that point.
-
-Could the prerequisite be noted on the Cc: stable line? Alternatively, the
-message could say that older trees need .flags = GENL_UNS_ADMIN_PERM, which is
-what genl_bind() tested before cd4d7263d58a.
-
->  };
->  
->  struct genl_family handshake_nl_family __ro_after_init = {
-> diff --git a/tools/net/ynl/pyynl/ynl_gen_c.py b/tools/net/ynl/pyynl/ynl_gen_c.py
-> index 3fdf5efb618a6..cc9579e23a7e4 100755
-> --- a/tools/net/ynl/pyynl/ynl_gen_c.py
-> +++ b/tools/net/ynl/pyynl/ynl_gen_c.py
-> @@ -3140,7 +3140,10 @@ def print_kernel_mcgrp_src(family, cw):
->      for grp in family.mcgrps['list']:
->          name = grp['name']
->          grp_id = c_upper(f"{family.ident_name}-nlgrp-{name}")
-> -        cw.p('[' + grp_id + '] = { "' + name + '", },')
-> +        flags = ''
-> +        if 'uns-admin-perm' in grp.get('flags', []):
-> +            flags = ' .flags = GENL_MCAST_CAP_NET_ADMIN,'
-
-[Severity: Low]
-Should print_kernel_mcgrp_src() fail on group flags it cannot express,
-rather than dropping them silently?
-
-The new test only looks for uns-admin-perm in grp.get('flags', []). Any
-other flag that the schema accepts is ignored. For multicast groups,
-genetlink.yaml and genetlink-legacy.yaml also allow admin-perm through
-flags: *cmd_flags, and in genetlink-c.yaml admin-perm is the only value
-allowed.
-
-A spec with flags: [admin-perm] on a group would therefore validate, but
-the generated struct genl_multicast_group entry would have no .flags at
-all. genl_bind() would then let any local user join a group whose spec
-asks for it to be restricted, and nothing at generation time would point
-that out.
-
-No in-tree spec sets admin-perm on a multicast group today, so this does
-not affect any current family.
-
-There is no GENL_MCAST_* flag for a CAP_NET_ADMIN check against
-init_user_ns, so admin-perm has nothing to map to here. Elsewhere
-ynl_gen_c.py raises an Exception for constructs it does not support.
-Could this loop over the group flags and do the same for anything other
-than uns-admin-perm?
-
-[Severity: Low]
-What happens in print_kernel_mcgrp_src() when a multicast group is declared
-with flags: [admin-perm]?
-
-The schemas reuse the command flags for groups through flags: *cmd_flags.
-Documentation/netlink/genetlink.yaml accepts both values on a group:
-
-	enum: [ admin-perm, uns-admin-perm ]
-
-In Documentation/netlink/genetlink-c.yaml, admin-perm is the only accepted
-value:
-
-	enum: [ admin-perm ]
-
-A spec with admin-perm on a group would pass schema validation, but the test
-above is false for it. The generated entry would then be { "name", } with no
-permission flag, and genl_bind() would let any user join the group.
-
-No in-tree spec sets admin-perm on a multicast group today, so this is latent,
-and the output for such a group is the same as before this patch.
-
-Could the generator raise an exception for group flags it cannot express, or
-could the schemas limit group flags to the supported value?
-
-> +        cw.p('[' + grp_id + '] = { "' + name + '",' + flags + ' },')
->      cw.block_end(';')
->      cw.nl()
+On Sun, Dec 27, 2026 at 6:36=E2=80=AFPM Pradhan, Sanman <sanman.pradhan@hpe=
+.com> wrote:
 >
+> On Thu, Dec 24, 2026 at 09:56:05AM +0100, Greg Kroah-Hartman wrote:
+> > On Wed, Dec 23, 2026 at 07:01:30PM +0100, Nicolas Frattaroli wrote:
+> > > This reverts Commit ae35ac13e1a5 ("nvmem: core: reject reads
+> > > and writes beyond the device size")
+> > >
+> > > The device size is not equivalent to the size of the device's
+> > > address space. A 128 byte ROM with the 8th bit of the address
+> > > bus always needing to be high is still a 128 byte ROM, even
+> > > if it has 256 bytes of address space.
+> > >
+> > > By specifying that nvmem devices aren't allowed to have holes at the
+> > > start of their address space, drivers such as mtk-mfg-pmdomain.c are
+> > > broken.
+>
+> I am the author of ae35ac13e1a5. Thanks for tracking this down,
+> Nicolas. You are right, and I agree with the revert.
+Since this is a pure revert and fixes a regression for mtk-mfg-pmdomain,
 
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261224182148.3562938-1-security%40opensec.in
+  Reviewed-by: Chia-I Wu <olvaffe@gmail.com>
+
+However, I want to add that the nvmem core can still have unexpected
+interactions with mtk-mfg-pmdomain. For example, if I read the nvmem
+via sysfs, mtk-mfg-pmdomain happily reads from offset 0.
+
+>
+> mtk-mfg-pmdomain registers config.size =3D 4 and adds its cell at offset
+> 0xd8 (GF_REG_SHADER_PRESENT), so the core check rejects the read with
+> -ERANGE. qcom-spmi-sdam is a second case: it registers the size of its
+> data area but takes register offsets (data from 0x40, PBS triggers at
+> 0xe5 and 0xe6). Dmitry reported that one on 13 Dec:
+>
+> https://lore.kernel.org/all/20261213-qcom-sdam-v1-1-9ccdd9237454@oss.qual=
+comm.com/
+>
+> Both providers bound the access in their own callbacks, so neither had
+> a bug before my change. I assumed config.size was the size of the
+> address space a provider accepts. That does not hold for these two, and
+> I did not audit the providers for it. I am sorry for the breakage.
+>
+> > but without the check, can't you run past the size of the device as
+> > well?  Where should this be checked?
+>
+> Yes, a provider that does not bound the access itself can be run past
+> its end, as it could before ae35ac13e1a5. I think that is best fixed in
+> the provider, since only the provider knows its address space; the two
+> drivers above already check it there. The sysfs file is not affected;
+> it is limited by the size of the binary attribute, with or without this
+> check. A check in the core would first need every provider to register
+> the size of its address space. I did not do that audit, and it seems
+> more than a stable fix should carry.
+>
+> Some background on how the check got into the core, since it explains
+> the one provider I know of that depends on it.
+>
+> This started as a fix for sprd_efuse_read(), which read one four-byte
+> block into a stack variable and then copied the caller's full length
+> out of it. v1 fixed the read and also added an offset/length check in
+> the sprd driver:
+>
+> https://lore.kernel.org/all/20260904003815.462352-1-sanman.pradhan@hpe.co=
+m/
+>
+> Following review, v2 moved the range check to the core and split the
+> series in two. v3 is the rebase that was applied:
+>
+> https://lore.kernel.org/all/20261130162451.341453-1-sanman.pradhan@hpe.co=
+m/
+>
+>   1/2  ae35ac13e1a5 nvmem: core: reject reads and writes beyond the
+>        device size
+>   2/2  7d30099b8b78 nvmem: sprd: fix out-of-bounds read in
+>        sprd_efuse_read()
+>
+> Patch 2 kept only the read fix and dropped the driver's own check in
+> favour of patch 1.
+>
+> Patch 2 is not touched by the revert, and I think it should stay. It
+> fixes the stack over-read on its own, and it is in 7.4 and in the
+> current 7.3, 6.18, 6.12, 6.6 and 6.1 stable releases. What it loses
+> with the revert is its upper bound for in-kernel callers: a request
+> beyond the eFuse area would make the new loop read blocks past it. The
+> old code also read an out-of-range block in that case, so this is not
+> new, but I would like to close it. Once the revert is agreed I will
+> send a follow-up, with Cc: stable, that puts the range check back into
+> sprd_efuse_read(), as v1 had it.
+>
+> > No cc: stable?
+>
+> Yes, please. The check is in 7.4, and it was released in 7.3.11 and
+> 6.18.71. 7.3 has both affected drivers; 6.18 has qcom-spmi-sdam with
+> the same size registration.
+>
+> Two notes for stable:
+>
+> - In 7.3.y and 6.18.y the check is in nvmem_reg_read() and
+>   nvmem_reg_write(), not in nvmem_access_locked(), so this revert will
+>   not apply there as is. The commits to revert are 90c6e1a2854d
+>   (7.3.y) and 938f9d89866c (6.18.y).
+>
+> - I think the 6.12.y, 6.6.y and 6.1.y backports of ae35ac13e1a5 are in
+>   the stable queue but not in a release yet (queue-6.12, queue-6.6 and
+>   queue-6.1,
+>   nvmem-core-reject-reads-and-writes-beyond-the-device.patch). Could
+>   they be dropped, please?
+>
+> Dmitry, thank you for the report and the fix. With the revert it should
+> no longer be needed for the regression; I will leave it to you and
+> Srini whether to still take it.
+>
+> Acked-by: Sanman Pradhan <psanman@juniper.net>
+>
+> Thank you.
+>
+> Regards,
+> Sanman Pradhan
