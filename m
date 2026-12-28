@@ -1,98 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798415497;
-	b=N6h1b63N5fzI9wx8GUCObt2eH5POBlw4eJgcchig8Sv5cIvMS4YFUaHp+EnA9vtRuehX
-	 j3Ijfzq5IUIGcPYYRThDM+9unfyXqVodxWLLmO601kzibbefmr13ZaBBHqtEq052atwVI
-	 OHJ/qfA7VtNQfQzVavr1ecPndIL4DonVRrDGKJE33xWne7316W/JtNZsknpY24MPIKqht
-	 +qdOogOIBJmrjKBVYmxgBdhR9sY9HJeOSDYjt+DltmuO4QPQPBjuP7bhZiN4r8KDrDzS9
-	 Q+veqpLXn2bzevYjVgOU4qAflwB3DMDmK2kZCW0H1h5jkrjIrEaV0v6PtbuI5Zh6nkQ==
+	t=1798417966;
+	b=OzUiYropFOpyoh0A2fru3eG5F9VqsrowaR/A1RAo2dIsMVxpvFSRMnt4Eg4yS4VXQe9R
+	 hrBOhvq7pAMRoGQIY+V7ovIs+kmSQJ0MU5SXCGYC5ztakrPzArAYdHNYuWf2m/tCvTztI
+	 X+b1G2Tzuq0YXWk+wPjeDBUSFP//T08bYoaFXmYpLonXUzHMprkLGDRdERCD3cnKwDFNn
+	 oZHMdkrncXWU18WFTMvEa9h8Js1n/aQdbjVk60imFTXa+3y0nfi0YgMm0KwAD8pEFgStY
+	 cldzhPetfVNpJ38wxRtCIa7nERF9P69YtJLLcSapFiK2bYwJWkWKCYwy0K/uXRsisRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798415497;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=thKBequnanEx4LtTaacZIwKbKcjHO+v1zsOmmoWtMiI=;
-	b=TPzluATP+cuzx8uofAyJv+sYzy3BbKfiMqByZ8e4qy3Vso//F7xV4ns6uLLjdD87NzX3
-	 r6FkjrXOBSJIzJLknyN0CGQuDqvaRGObSzizAVLAyzGo1+YxbcJA+7kNSEmwXPggweuIO
-	 oysBQzyMu/Vo3H/nDYbwwScgKYePu+EtcQ27RKlemqfmigUGFT8OiovF+1KDsDTiJWwrA
-	 GMBZIiQSC6KEfIRGWNzq+99RXfIM2tWU/3K3VnDBHxaoWTS+otlWDtQGjshYd45J0k2cQ
-	 tyKVs2YS/xsT5zLERS0HVuvuPWZPc+LC05LwYVzac5r8gjpeJ/wbnPFj8aOIoshvv4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798417966;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=2DRpDRIAeuYvHB6slQDwpMnau0kYSZjxRViU5wB7yHA=;
+	b=LrbWTV5YXmcYY+sfShe6Ujy6N/RcXFRwvxenwccUgXI5mCnoyCwmSpiTc21fW9/qG8Sb
+	 eaVQ5vtGPKz0e026ZyDbY4/zHJE51OQS57Q/pfpYmlkwWrEORkfR6X39O1ZUvfKycCvj8
+	 fpcvksVJc1IzfojrAGP0hSrREDA8gYYy9hOZEf6CCF4PTID02zDSAGUZLnKvxnsU1yn3h
+	 AoU6dR5+HWSnmHtSAsfUKec9xJSDfnk1rbgtY7trl6RT9eRi142bOQV1+bH6ovYxyYTuH
+	 yFQcDY8/EkUJQ3+emcgLSUjzqgKSC2IPGcdhoz7ON1C3zU2JmmnpJezFKQQCOwqC3YA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aZuWIK+h;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jMyyqmKh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07D36606A32A
-	for <stable@vger.kernel.org>; Sun, 27 Dec 2026 23:51:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07D36606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66764606A31F;
+	Mon, 28 Dec 2026 00:32:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aZuWIK+h
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38ab8092b33so7471215eec.1
-        for <stable@vger.kernel.org>; Sun, 27 Dec 2026 15:51:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798415496; x=1799020296; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=thKBequnanEx4LtTaacZIwKbKcjHO+v1zsOmmoWtMiI=;
-        b=aZuWIK+h7lG2MLkxdKajZNNdy6CGx5oeHPI1dUgoWjNxneJr+8CV3ueoS4IZieKi3k
-         LYbIpoaZuz07kNfrO6xFbA4sCDOkyNldEriM7ucBQsqHKsNhbEpS4ooF58N49YZQ5m3a
-         YkNM+DXQJ7ra6i3bny95t4qq6LNelcr0qy2yWG0bT03WnzeUamBW+7GtFUN1xEh1Sof5
-         eRdqD10OCf7ZxXZDk6BdbLQzNvYG1BT1oi2mpDmPKkJ2WGm0K9suew0OmEtKHqnmh24g
-         8wJXUUmSxSLzBKkVeSefhmC7v39k5x0QI6PSbx/DYN88fN3MudbhYsVSNBz64ew7Uz13
-         Sm/Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798415496; x=1799020296;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=thKBequnanEx4LtTaacZIwKbKcjHO+v1zsOmmoWtMiI=;
-        b=ZRoCBtmkWhpQuX7QxPgGpaRWQIEQu4mFQ2m7NSlNN5OkdTWqn3NeEAM0mod1Lbi3Bx
-         BjmgP+nU/VD4BAovKs6rV19FNDfsdp46/kwrfWE/MqJ32XKaVPGflI5MN7ZwtdXlLXQP
-         hDBcjUtrSHpdgEuyWMyH8TMDnf/Eu9Pr/6mot6cynPTGVPxdlvo3winf1xq1e9zS/gyu
-         hN9uJVczpGSPlp7iT1wEroXB/iYWrgX9dytn3FMWPG3VwCvK+5ZVn0vEIu6TsKIJ1nIG
-         egf6BpWH2GhCct6ZmLq3YE98QpPp3W2F8O93LfX/V5RRiScOuAYtWGvWnMqk95fZjaQW
-         mntg==
-X-Forwarded-Encrypted: i=1; AL+hErELgENf2cGt+h+puQOT07kGW4OEcXj/W+N7cgiJGgm92SP90cE7yD0STGo/iKTWWb7PJSaKYE0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE3KbodBjfIRx7nDy6JFC9/LiBSpkqKSe9XCkI2wT9tP9W5Q4gS
-	H632YY/JkhYpyNkrpssSYA9Vxq+b6hYKh5sCpA4zvkfGtXtiYnIlLzlv
-X-Gm-Gg: AZFdTZdz8EuzsEEmozlzWbNivd9wskQKr0Wdbv7F2+BkfOu6xnpO1FQr7rjJ0nx+vJ7
-	rsJens3pmlIvR7q6IWM9PXu5QY6bDWk7z6/66TGiSiZtWBXI1qcs4XhfRZyKdk8uev2BbDZ5ndT
-	JGPLZQHZ8Cb7600rVfRLpMIvZQCMKz+jM0SgNjxwtyiWB6Cdv9NwOOHPiExVliK2m+5r8qmxfZp
-	pbzrcnuAWhrodJIFUSrS/2k53PP1ikougnp/RSTxSWOeGaL2SWw7/vcZNRrb4PKFFDbYXnD6uWE
-	lH6iREf1QiF8FTi+JNmf3FKHBM81RzdtlVegviXZgIVOC2GiXjPiZjpBqRG6JkcdZysgs4oyWiG
-	UCG8T1fEssrlANVgfgjo776cAV/UTYLKzL6P7SblS0Aoq4j3n2QJyeVcoJgLG2OJz9bIcpbKxwQ
-	mv7W7Kv5ymo7qdNyG57U76IXldZgrW+QJKrVOCJzs4x6ktLhEAs+8Ivy/f9dDB1D5tDiQa9EJn+
-	LL9JX0yBce2d9WPDbBqZ2Snfj9YJPhl5ZzJDxiDanHrIw+OnhxsUTwFuusvPw0E/17LXYpWOmzU
-	lWU79dg2j3TC1Ag2m56CEKyLgY2/ThO7iX3PaP3kEOat1CA08MDsyibXJSe988WS4k7c4DMYeSS
-	+VsxhEWcWu3Jg2812Rd1M6s7GV6gEfrwlopNY9/ST47UkkDAM9ateoBOe7XBZ447PMg0YW4HNbf
-	O9V1YHnudhoEBXWoWypemynH4PdSc=
-X-Received: by 2002:a05:7300:4349:b0:38a:ae80:a496 with SMTP id 5a478bee46e88-38b278aff55mr25353979eec.12.1798415495897;
-        Sun, 27 Dec 2026 15:51:35 -0800 (PST)
-Received: from cachyos-muri (pc-31-49-86-200.cm.vtr.net. [200.86.49.31])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb451f9sm78092779c88.7.2026.12.27.15.51.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 15:51:35 -0800 (PST)
-From: =?UTF-8?q?Mart=C3=ADn=20Murillo=20Henr=C3=ADquez?= <martin.murilloh07@gmail.com>
-To: rafael@kernel.org
-Cc: josh@joshuagrisham.com,
-	lenb@kernel.org,
-	linux-acpi@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] ACPI: EC: Skip the clear-on-resume quirk on Samsung Galaxy Book
-Date: Sun, 27 Dec 2026 20:50:02 -0300
-Message-ID: <20261227235002.8396-1-martin.murilloh07@gmail.com>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <CAJZ5v0gHuStZ8+rWVGNDEzFBf77Xa_g0P-LvmOU+efgTC+KJkw@mail.gmail.com>
-References: <CAJZ5v0gHuStZ8+rWVGNDEzFBf77Xa_g0P-LvmOU+efgTC+KJkw@mail.gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jMyyqmKh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E69131F000D9;
+	Mon, 28 Dec 2026 00:32:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798417966;
+	bh=2DRpDRIAeuYvHB6slQDwpMnau0kYSZjxRViU5wB7yHA=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=jMyyqmKhV7CJ4ZBzkyO8ixTaqZEE9jxNgsj+DUAHzYxdHSIaw7/T9CRmED40Taa2P
+	 fAqf/6s0UqDI/Lk422rX07y+KuF55nvdUb6yB8xgqtY6wQVKbltz89bVS2MI+sLZuP
+	 QPdg1xrjYc6F0INVUFmker/vqPArGruCyf70Mt5i8sfF1X2XnWJx/HqgnZsXMWDaHW
+	 77bqV0p9Kj06PmXWbiOrW8jCtlPU2kRphE9/MC7OrEJ8Mnygh9CvcPA+YOMPYQ6WK6
+	 IAnRQ+whaEHRnEogYbDNvSWjz7B5T20L7BguUlxrYVWzVaSMyada5VtHS/f8JI+JRU
+	 3bF5OhWX6YzBg==
+Subject: Re: [PATCH net v2 1/2] gve: Only assign IRQ affinity to online CPUs
+From: netdev-bot+sashiko@kernel.org
+To: joshwash@google.com
+Cc: netdev@vger.kernel.org, hramamurthy@google.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ jordanrhee@google.com, willemb@google.com, przemyslaw.kitszel@intel.com,
+ maolson@google.com, amaan.cheval@gmail.com, nktgrg@google.com,
+ horms@kernel.org, jeroendb@google.com, awogbemila@google.com,
+ csully@google.com, eugenehlee@google.com, stable@vger.kernel.org
+Date: Mon, 28 Dec 2026 00:32:44 +0000
+Message-ID: <179841796444.179043.11391996048763565347@kernel.org>
+In-Reply-To: <20261224001915.287248-2-joshwash@google.com>
+References: <20261224001915.287248-2-joshwash@google.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -102,99 +65,91 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
 
-The ec_clear_on_resume quirk was added for old Samsung notebooks whose
-EC stops reporting events when too many of them accumulate during sleep.
-It matches on DMI_SYS_VENDOR only, so it also applies to the much newer
-Galaxy Book laptops, where it causes two problems.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-First, acpi_ec_clear() sends QR_EC on every resume, but the EC in these
-machines does not respond to it when no event is pending. Every resume
-is delayed by five 500 ms timeouts:
+Low priority / nit picks for your consideration:
 
-  ACPI: EC: controller reset, restart transaction (5 times)
-  ACPI: EC: Command(QR_EC) stopped
-  ACPI: EC: 0 stale EC events cleared
-  PM: resume of devices complete after 2511.998 msecs
+- [Low] The commit message of "gve: Only assign IRQ affinity to online
+  CPUs" does not describe the user-visible impact of the bug, and its…
 
-Second, it changes ec_event_clearing to "status". On a Galaxy Book2
-(NP750XED), a key press or opening the lid then wakes up the system from
-suspend only after 11 to 45 seconds, or not at all, in which case a
-forced power-off is needed. With the default "query" timing, a key press
-wakes it up immediately.
+--
 
-The quirk cannot simply be removed, because the old models still need it.
-See commit b6a3e1475b02 ("Revert "ACPI / EC: Remove old CLEAR_ON_RESUME
-quirk"").
+gve: Only assign IRQ affinity to online CPUs
 
-Add an entry matching "Galaxy Book" in DMI_PRODUCT_FAMILY before the
-generic Samsung one, with a callback that returns a nonzero value, so
-that dmi_check_system() stops there and the quirk is not applied. This
-also skips the drain at boot on these machines.
+This commit replaces gve_get_node_mask() with gve_get_numa_cpu() so that
+queue IRQ affinities are only assigned to online CPUs, preferring the
+device's NUMA node. It also holds cpus_read_lock() while setting affinities
+in gve_setup_notify_blocks() and splits the TX/RX block indices on
+priv->num_ntfy_blks / 2.
 
-Tested on a Galaxy Book2 (NP750XED). It woke up immediately in 11 out of
-11 s2idle cycles, using both the keyboard and the lid, including on
-battery with the low-power platform profile. Resume of devices now takes
-about 153 ms. Brightness keys and AC adapter events keep working.
+> gve_get_node_mask() returns cpu_all_mask when priv->numa_node is
+> NUMA_NO_NODE, and gve_setup_notify_blocks() iterates node_mask without
+> filtering against cpu_online_mask or holding cpus_read_lock(). As a
+> result, IRQ affinities can be assigned to offline CPUs or walk past
+> nr_cpu_ids if the device's NUMA node has no online CPUs.
 
-The problem was analyzed and this patch was written with the help of an
-AI assistant (Claude). The tests were run by me on real hardware.
+[Severity: Low]
+This isn't a bug in the code, but could the commit message describe the
+user-visible impact, and is "IRQ affinities can be assigned to offline CPUs"
+accurate as written?
 
-Fixes: b6a3e1475b02 ("Revert "ACPI / EC: Remove old CLEAR_ON_RESUME quirk"")
-Closes: https://lore.kernel.org/linux-acpi/CA+Qax5=+tC_Us4sZ=QiKxVzYmYZ-W1+Sm8Abnderck4LNcnudQ@mail.gmail.com/
-Link: https://github.com/joshuagrisham/samsung-galaxybook-extras/issues/104
-Suggested-by: Joshua Grisham <josh@joshuagrisham.com>
-Cc: stable@vger.kernel.org
-Signed-off-by: Martín Murillo Henríquez <martin.murilloh07@gmail.com>
----
- drivers/acpi/ec.c | 23 +++++++++++++++++++++++
- 1 file changed, 23 insertions(+)
+The old gve_setup_notify_blocks() in
+drivers/net/ethernet/google/gve/gve_main.c could pass cpumask_of(cur_cpu) for
+an offline CPU (NUMA_NO_NODE with cpu_all_mask), or for cur_cpu >= nr_cpu_ids
+(empty node mask), to irq_set_affinity_and_hint().
 
-diff --git a/drivers/acpi/ec.c b/drivers/acpi/ec.c
-index f5e23e994..2b34c0777 100644
---- a/drivers/acpi/ec.c
-+++ b/drivers/acpi/ec.c
-@@ -1929,6 +1929,18 @@ static int ec_clear_on_resume(const struct dmi_system_id *id)
- 	return 0;
- }
- 
-+/*
-+ * The EC in Samsung Galaxy Book laptops does not respond to QR_EC when no event
-+ * is pending, so polling it on resume only adds a delay, and wakeup events may
-+ * be delayed or lost with the "status" event clearing timing. Return a nonzero
-+ * value to stop the DMI table walk before the generic Samsung entry is reached.
-+ */
-+static int ec_skip_clear_on_resume(const struct dmi_system_id *id)
-+{
-+	pr_debug("Detected system not needing EC poll on resume.\n");
-+	return 1;
-+}
-+
- /*
-  * Some ECDTs contain wrong register addresses.
-  * MSI MS-171F
-@@ -2040,6 +2052,17 @@ static const struct dmi_system_id ec_dmi_table[] __initconst = {
- 			DMI_MATCH(DMI_PRODUCT_NAME, "82C5"),
- 		},
- 	},
-+	{
-+		/*
-+		 * Samsung Galaxy Book laptops, must come before the generic
-+		 * Samsung entry below
-+		 */
-+		.callback = ec_skip_clear_on_resume,
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "SAMSUNG ELECTRONICS CO., LTD."),
-+			DMI_MATCH(DMI_PRODUCT_FAMILY, "Galaxy Book"),
-+		},
-+	},
- 	{
- 		/*
- 		 * Samsung hardware
+However, the genirq core appears to reject such a request before it reaches
+the irqchip:
 
-base-commit: 7161004595a766697526af856704f9cebad77ff6
+kernel/irq/manage.c:irq_do_set_affinity() {
+    ...
+	cpumask_and(tmp_mask, prog_mask, cpu_online_mask);
+	if (!force && !cpumask_empty(tmp_mask))
+		ret = chip->irq_set_affinity(data, tmp_mask, force);
+	else if (force)
+		ret = chip->irq_set_affinity(data, mask, force);
+	else
+		ret = -EINVAL;
+    ...
+}
+
+The caller then stores the hint and discards that error:
+
+kernel/irq/manage.c:__irq_apply_affinity_hint() {
+    ...
+		scoped_irqdesc->affinity_hint = m;
+		ret = 0;
+	}
+
+	if (!ret && m && setaffinity)
+		__irq_set_affinity(irq, m, false);
+	return ret;
+}
+
+So the vector would keep its previous or default affinity, and only
+affinity_hint would refer to the offline or nonexistent CPU.
+
+Is the observable effect then lost IRQ spreading and NUMA locality plus a
+misleading affinity_hint, rather than lost interrupts, a stalled queue or an
+out-of-bounds access?
+
+> This issue was found by Sashiko during review of a related XPS change
+> and confirmed by code inspection but not triggered directly. The fix was
+> tested on single-NUMA and multi-NUMA GCE gVNIC VMs using both GQI and
+> DQO queue formats.
+>
+> Fixes: d991666b7b69 ("gve: make IRQ handlers and page allocation NUMA aware")
+> Cc: stable@vger.kernel.org
+
+Since this is tagged for stable, would it make sense to add a sentence or two
+stating that effect? Documentation/process/submitting-patches.rst asks for
+this in the same situation:
+
+    Even if the problem was spotted during code review, describe the impact
+    you think it can have on users.
+
 -- 
-2.98.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261224001915.287248-1-joshwash%40google.com
