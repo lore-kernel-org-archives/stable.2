@@ -1,79 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798424853;
-	b=24zve8sn1XYl36enrLrj3FML1XAiHw56TyI0OAoRvMe4Q9cz0Q6YajW+8sN5rwoTjhWF
-	 MZOcJFmZ5lhi3Yej7Kc9qYN98Y3xiIxvckh1MdENEpuhLs/0PCXC5u3ys4Ngc0CB6rdVZ
-	 eadaFIi9p73Cb6Ph4n4kvANQYIb6cqQaIru4Np0nXzqCiX4jVpxAseo5Wjttd9Qdz1SdU
-	 xxc5pThUi8ZefN7N2R32SZRi05C6w+/QMK5I/WAsRT+g+lYXpir4LWlfEp82jetffSdF/
-	 lbXSRJ/dc80xpOHW3A4l0THmhP43DBWIPQmcRFE5QjD1A4i/khZ+YCvi/69Z2JiBjcQ==
+	t=1798424944;
+	b=q/V7Bonm0fqsbjIaVpFxuPiBQXBulKQCIB7pVuuBrHTtti7Q3Lp6bgUDdG0CnNTHH4NQ
+	 MZ1ViMSSqF/ZWBGONs7FUvz4/tSdRelNC99mK0wVL4nmf3AXpm5Lv5dnjbgXycAPdlSYU
+	 eXES4jDfr4j4WxmMGiHHchWPakPF75arYkNWwGLQoC3qKsyo8r/nJXvZi/038gmrR9tvk
+	 qkRORjHmJS8Ng9GEvjNPmCKfEPSF+fdd+C4epYHZJYtkaf411oIjNEN7ellJASbUvWujQ
+	 rYFkvBNxMqolx9X9MZGE9MwP5ivG+s4FNExzt/KOmX2C2iGZ0e9cXrqlCPsvkziXjkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798424853;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=nEVKIlQd73E7dG+NEeaHr6OsMKiLURC04Ddgfj6wJqs=;
-	b=xjbs2OYYDf3UUI+MOvfLUrRvZhfRA5HjUcSJgrJVggiZobjm6ClfZ55wXHpW5ywE/sCN
-	 PQIVzJ/D+jabenuqnZwbj5OBP+ZPEzDY1Jtqz8qDOC6qhwBg3vjgCpBvA74sCe7oXwra6
-	 T89zz55doChORqBKqgxjIlYRtFdwXXsTDxEXguZd5VmQnaFdpUgSU9hmtUPxmlVyxTVeN
-	 wLJICSdJvwag2V0S32FA4B7kpN+I9nqd4F5U3wgLFUwGokus7DcktOrXzrIH2HafQH+49
-	 Nlw5v6DUHFcbWMKv/hrYp8pGEyUciwKzUwL+ANnilvSFGkMQczM4cNhCT8vdJZulfPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798424944;
+	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
+	 Message-Id;
+	bh=bGYiCBvxRJrdyvBTR281ooV7VfweAGkwuoZm4b6cxO0=;
+	b=rhQqlVesc4sUVB5xuZpTy5BgPmk5Tk2ETKXSSQ/dLVXlQ6l4Joi6357Hvnlz6KcrrmFk
+	 7kSwlL55ai93H9bA8ruCha7hNBBQDGOHZx3m1u2cof6oR9VMb2sFDijWY/eXle9xgUPuF
+	 LCSq0tSAF8KndhUEdCI6jRMJCKyW0MClLkAM47gERr9Qh9msfkrrDjdmn6R0QcNKJ2lLf
+	 XGWdbdoecaK9iJRjDq1E49GmqPReJWsFfZWX6mrLAWnYcSgh01STbhL0jrnyYaehlIxc9
+	 zWHlt5uyukq2YwCcXFmW1o+qJQKP6/av/N5TFGcFfO4Y5OhG+lTkMJ56/lbytuZ+qeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="W/Qof7KQ";
-	arc=none smtp.remote-ip=192.198.163.4
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=iT6mvyQA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59035606A682;
-	Mon, 28 Dec 2026 02:27:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59035606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C7E3606A31F;
+	Mon, 28 Dec 2026 02:29:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=W/Qof7KQ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798424852; x=1829960852;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=fBpuvFDLw/FQyyXgYmZTM8MgUwoG/R+AJBTUXYWoQiI=;
-  b=W/Qof7KQMVSYEVT52IWSQrUehMZ3tQ4mK7Ss4A9MimOBALq56YAZBisz
-   g48GnVUTQhYCf+CCksf/Gv0KlZq6lW142/3E+097yAbROEm7jKo9RJbCX
-   rwfZmg6AnQFOEe5aNtc0uZo6MFsZbrTrEDZ4YaSJsl1j4aoCUWhriJ6PH
-   2XzNI9GkSPS77EjxTnzHyqw9YsS8Cm+KlB2L2xIR1eZCqiD+5wkxawDvV
-   RLwy7Dacc4Xp6LhgFK4msUWn0nuJ1Sb3EGImpPpeDJimsQmMtVRqgbuU5
-   hLythF1CW3OCkxbgMoQBkturcRMPyvu5OeglyeW0OOGZKpKrjdZwnKyMH
-   g==;
-X-CSE-ConnectionGUID: X6nvgKTfRqmCZNMurZAgrA==
-X-CSE-MsgGUID: NRzaw8bBQq+qy0FJTM0uIg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12008"; a="2117763"
-X-IronPort-AV: E=Sophos;i="6.29,130,1794902400"; 
-   d="scan'208";a="2117763"
-Received: from fmviesa002.fm.intel.com ([10.60.135.142])
-  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 27 Dec 2026 18:27:32 -0800
-X-CSE-ConnectionGUID: KM8yOsNBS8eRnItRnwlvRA==
-X-CSE-MsgGUID: ItAPdz07QKm4S4YJlRAqWA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,130,1794902400"; 
-   d="scan'208";a="16775533"
-Received: from allen-box.sh.intel.com ([10.239.48.101])
-  by fmviesa002.fm.intel.com with ESMTP; 27 Dec 2026 18:27:30 -0800
-From: Lu Baolu <baolu.lu@linux.intel.com>
-To: Joerg Roedel <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Kevin Tian <kevin.tian@intel.com>
-Cc: iommu@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Lu Baolu <baolu.lu@linux.intel.com>,
-	stable@vger.kernel.org
-Subject: [PATCH 1/1] iommu/vt-d: Fix cntr_evcap leak when dropping PMU counters
-Date: Mon, 28 Dec 2026 10:14:22 +0800
-Message-ID: <20261228021422.3458036-1-baolu.lu@linux.intel.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=iT6mvyQA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C1311F000D9;
+	Mon, 28 Dec 2026 02:29:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1798424944;
+	bh=bGYiCBvxRJrdyvBTR281ooV7VfweAGkwuoZm4b6cxO0=;
+	h=Date:To:From:In-Reply-To:References:Subject;
+	b=iT6mvyQAb80cTIt7xwiI2+SiAqqwQf2SxCZCja0dwikeTazfwuGz7g+BbjZxeqLGa
+	 YeWivEjjpDOT5SImR0LBye1mi5FGSt28/ieSvdla5memfl4r9hxHKg3YyqtlwENWgS
+	 WqxFkNPkxDkdPfT6ODJGgWDlWdHAgPNp0O6J57Ok=
+Date: Sun, 27 Dec 2026 18:29:03 -0800
+To: mm-commits@vger.kernel.org,youngjun.park@lge.com,stable@vger.kernel.org,
+	ryncsn@gmail.com,nphamcs@gmail.com,kunwu.chan@linux.dev,kunwu.chan@gmail.com,
+	kasong@tencent.com,chrisl@kernel.org,baoquan.he@linux.dev,baohua@kernel.org,
+	lianux.mm@gmail.com,akpm@linux-foundation.org
+From: Andrew Morton <akpm@linux-foundation.org>
+In-Reply-To: <20261220142710.2727-1-lianux.mm@gmail.com>
+References: <20261220142710.2727-1-lianux.mm@gmail.com>
+Subject: + mm-swap-mask-the-off-list-bit-when-checking-whether-swap-is-full.patch added to mm-new branch
+Message-Id: <20261228022904.0C1311F000D9@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -82,53 +54,93 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-alloc_iommu_pmu() allocates a cntr_evcap[] array for every counter
-reported by the PMU capability register. It then checks each counter's
-capability and, if a counter has an inconsistent width or lacks
-interrupt-on-overflow support, reduces iommu_pmu->num_cntr to that
-counter's index so the remaining counters are dropped.
 
-The arrays already allocated for the dropped counters are not freed.
-free_iommu_pmu() only walks cntr_evcap[] up to the reduced num_cntr, so
-those arrays leak each time the PMU is freed.
+The patch titled
+     Subject: mm/swap: mask the off-list bit when checking whether swap is full
+has been added to the -mm mm-new branch.  Its filename is
+     mm-swap-mask-the-off-list-bit-when-checking-whether-swap-is-full.patch
 
-Also, the loop keeps going for the first dropped counter: it rewrites
-that counter's cntr_evcap[] entry and ORs its per-counter events into
-the global evcap[]. perf may then accept an event that only a dropped
-counter supports, and fail it later when no counter can be assigned.
+This patch will shortly appear at
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-swap-mask-the-off-list-bit-when-checking-whether-swap-is-full.patch
 
-Free the arrays for the dropped counters when num_cntr is reduced, and
-stop the capability scan there.
+This patch will later appear in the mm-new branch at
+    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
-Fixes: a6a5006dad57 ("iommu/vt-d: Retrieve IOMMU perfmon capability information")
-Cc: stable@vger.kernel.org
-Signed-off-by: Lu Baolu <baolu.lu@linux.intel.com>
----
- drivers/iommu/intel/perfmon.c | 5 +++++
- 1 file changed, 5 insertions(+)
+Note, mm-new is a provisional staging ground for work-in-progress
+patches, and acceptance into mm-new is a notification for others take
+notice and to finish up reviews.  Please do not hesitate to respond to
+review feedback and post updated versions to replace or incrementally
+fixup patches in mm-new.
 
-diff --git a/drivers/iommu/intel/perfmon.c b/drivers/iommu/intel/perfmon.c
-index e40ed253eaa9..949780e7218a 100644
---- a/drivers/iommu/intel/perfmon.c
-+++ b/drivers/iommu/intel/perfmon.c
-@@ -664,9 +664,14 @@ int alloc_iommu_pmu(struct intel_iommu *iommu)
- 		 */
- 		if ((iommu_cntrcap_cw(cap) != iommu_pmu->cntr_width) ||
- 		    !iommu_cntrcap_ios(cap)) {
-+			for (j = i; j < iommu_pmu->num_cntr; j++) {
-+				kfree(iommu_pmu->cntr_evcap[j]);
-+				iommu_pmu->cntr_evcap[j] = NULL;
-+			}
- 			iommu_pmu->num_cntr = i;
- 			pr_warn("PMU counter capability inconsistent, counter number reduced to %d\n",
- 				iommu_pmu->num_cntr);
-+			break;
- 		}
- 
- 		/* Clear the pre-defined events group */
--- 
-2.53.0
+The mm-new branch of mm.git is not included in linux-next
+
+If a few days of testing in mm-new is successful, the patch will me moved
+into mm.git's mm-unstable branch, which is included in linux-next
+
+Before you just go and hit "reply", please:
+   a) Consider who else should be cc'ed
+   b) Prefer to cc a suitable mailing list as well
+   c) Ideally: find the original patch on the mailing list and do a
+      reply-to-all to that, adding suitable additional cc's
+
+*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
+
+The -mm tree is included into linux-next via various
+branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+and is updated there most days
+
+------------------------------------------------------
+From: Lian Wang <lianux.mm@gmail.com>
+Subject: mm/swap: mask the off-list bit when checking whether swap is full
+Date: Sun, 20 Dec 2026 22:26:52 +0800
+
+If try_to_unuse() fails before freeing any slots on a full swap
+device, swapoff calls reinsert_swap_info() while the device is
+still full.
+
+add_to_avail_list() clears SWAP_USAGE_OFFLIST_BIT with
+atomic_long_fetch_and_relaxed(), which returns the old value with
+the bit still set. Comparing that value directly with si->pages
+puts the full device back on the available list, so subsequent
+allocations can keep trying a device with no free slots.
+
+Mask the state bit when comparing the page count. Keep the existing
+cmpxchg so that a concurrent free can still make the device available.
+
+Link: https://patch.msgid.link/20261220142710.2727-1-lianux.mm@gmail.com
+Link: https://lore.kernel.org/all/f53b388e1bcf6840457fe5041e989a3c0d0cc4df@linux.dev/
+Fixes: b228386cf237 ("mm, swap: clean up plist removal and adding")
+Signed-off-by: Lian Wang <lianux.mm@gmail.com>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Acked-by: Chris Li <chrisl@kernel.org>
+Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
+Reviewed-by: Barry Song <baohua@kernel.org>
+Acked-by: Kairui Song <kasong@tencent.com>
+Reviewed-by: Youngjun Park <youngjun.park@lge.com>
+Cc: Nhat Pham <nphamcs@gmail.com>
+Cc: Baoquan He <baoquan.he@linux.dev>
+Cc: Kunwu Chan <kunwu.chan@linux.dev>
+Cc: Kairui Song <ryncsn@gmail.com>
+Cc: <stable@vger.kernel.org>
+
+ mm/swapfile.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+--- a/mm/swapfile.c~mm-swap-mask-the-off-list-bit-when-checking-whether-swap-is-full
++++ a/mm/swapfile.c
+@@ -1326,7 +1326,7 @@ static void add_to_avail_list(struct swa
+ 	 * that updater happen to be here, just skip adding.
+ 	 */
+ 	pages = si->pages;
+-	if (val == pages) {
++	if ((val & SWAP_USAGE_COUNTER_MASK) == pages) {
+ 		/* Just like the cmpxchg in del_from_avail_list */
+ 		if (atomic_long_try_cmpxchg(&si->inuse_pages, &pages,
+ 					    pages | SWAP_USAGE_OFFLIST_BIT))
+_
+
+Patches currently in -mm which might be from lianux.mm@gmail.com are
+
+mm-swap-mask-the-off-list-bit-when-checking-whether-swap-is-full.patch
 
