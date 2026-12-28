@@ -1,48 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798439435;
-	b=wmM1hyPEy0Ja+LR9Q5qVf3d7/zmT+ZIgk06pvlKXzDg7BZZ1AEQejbwyLUD+2Wy6eOhB
-	 zrWq3dejeiGO+vl4NOg1bdPBaATQEvJ28EPvDswYS4ZZP9R/OJJVAK1UVoP/aiZX7qhH+
-	 hAJERCPX660cWR7ObuExNFbnf0zwsuspa2g9byXEdn8N2HGhqE3WPMES0nYLtm3d535N/
-	 M8p0S1Cza/EKDQr+1ZO4U4YVT2fr2GpWM5EYDFKabZR+5HhqMmn4SExEE89j89Rf/WipK
-	 FZf0QI5joTBXv+VS/966307OwJtvY8VCsEe0V3+xNxAM+0mBtdLb4p0C3dAOXHzXanw==
+	t=1798439438;
+	b=EMUWFUcJyAcUn2g5SfNpalwDntc/Z0MsualORiY3CJbsRv/dRcxrL+5DgPJFjnre+ZQa
+	 mq/Wp/LzUIYMrON4EQ8bYnJsI03ujjdcNWN+0POK1Vui8GSAZNE2vBIMDaJvJSQjmcv2w
+	 v6nHBGxCzDzNDWYA7dF3xI9TSBvZg9UlIIgr8HR5ih7VLRlkUKnoKses+nVS5ls6+KkkB
+	 1YdGdND/UljHAItaUBssmLbIJiAgau2QW3nxUzbKc4rOLzcPdIZd6UjQd04d5YEuqx0nK
+	 t4KctoElvmtVBQ1rgN4hWT2WfgSl19nBeZmbqy5g9HeNA/LJL/j8OkpomR2P3ICWvBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798439435;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798439438;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=FqYXcbiEPLPdjk4DAch0TvTbsW35aOf1nthVSQm40C0=;
-	b=4DXmAHlcuSxRabQbfwgrE27weGmVymGoO3oJUjMT490eDU5ljkIVTBWYImGvyJAnRvK0
-	 hwVNB1E0EIVCi2mIX0qkWAykrPTUWcEDT6bl4DD1S0cD1lQt/9v4LIVEErBwaSYal4dA0
-	 ii8rsRiWxUcLMghKPWz7vuttBYCIp7j5oFEcO49wYTR7GLy3BEtzALf8ovRxWAnbyZztw
-	 oQRGLfLFi329j7Tb2QvgQRqqxBogSFjDv3jtLC4gc05mlUS53CD9WuNi9bad35Z6Xy/Rb
-	 BgyYd/PbjQWJpwywxTlcLoF6Pkt64zBx7O7LneGV3v2Q0B1lXbprxTHPutfrQfyEU7Q==
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=sKBjMGCN81eI6meDikNp7TgttoHPZH0qoAC/UAzsHvc=;
+	b=SRRSVsnNpsXBSMStVcft0KZdHRWT6UsdR1PbNOvJ70mA2Le/M9PU+neMxsaaPTWwwoIx
+	 RooZgnVNP8ZpxYw/zkQk7yTVeR15YH16lFlEcM4XR90mF90B6R1NU5P0Udtuwye7Hh7xU
+	 FEarVWCRoL7WUn3IENCsGEFGWuuhrYsTwro1aVyGyHGzEkQI1McvGnOIc46yafuGATIfF
+	 P9utNUY1jfkCsxZCJJZaiOWzG9XM8g5n5TumysvDJMYpD9Cn9D43WRKcNR4TjvBCimgYs
+	 zKfdxDl+hQddeDbwGS4xSIG7EELdIVrwvaVYWLa5zxwx6yamtmtb1aqdJH7X5uDzm6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=GRndQyRl;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=K5FInBSb;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F0D8606A6A2;
-	Mon, 28 Dec 2026 06:30:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F0D8606A6A2
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07B6460A2621;
+	Mon, 28 Dec 2026 06:30:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07B6460A2621
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=GRndQyRl
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=K5FInBSb
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Fq
-	YXcbiEPLPdjk4DAch0TvTbsW35aOf1nthVSQm40C0=; b=GRndQyRlyzYY9/qAQT
-	vf+G/Aw1nS22NVwVNjKG5NLiQZfgF9cihDQZbaVF4o8cVRbmTF9mzdLGyo5xr+Nl
-	TG8j2/juluO6VjQKTaFRuRCP6/fRij5CkKQWD60QNMii+wZWvQc17u7M6snBt6xQ
-	Yaun7mwx0YstyS4bLzZJebQW8=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=sK
+	BjMGCN81eI6meDikNp7TgttoHPZH0qoAC/UAzsHvc=; b=K5FInBSbVqhn9DFX5B
+	jZuHWOPSpV62x0xSyENM3f90ige/01zxjqbOow49wu4JDtMpqkebLWEMUDtREWHN
+	R3M0KlxPcpprUCJlYlPfrOtjkRvoYP+Zwm+ZIrRBVcdk+3z+sb4ZXVf5tNhtkXVV
+	nm8ZPyijrO0PJ9ZApbjycM3No=
 Received: from localhost.localdomain (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCgvCgAniaCMATJrY0hnOQ--.52210S10;
-	Mon, 28 Dec 2026 14:28:38 +0800 (CST)
+	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wDnP_6iATJrO1ogTA--.62501S2;
+	Mon, 28 Dec 2026 14:28:51 +0800 (CST)
 From: River Zhou <riverzhou2000@163.com>
 To: maarten.lankhorst@linux.intel.com
 Cc: mripard@kernel.org,
@@ -67,12 +66,10 @@ Cc: mripard@kernel.org,
 	freedreno@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 8/13] drm/msm/dsi: configure C-PHY mode before enabling DSI controller
-Date: Mon, 28 Dec 2026 14:28:20 +0800
-Message-ID: <20261228062827.1604-8-riverzhou2000@163.com>
+Subject: [PATCH 11/13] drm/msm/dpu: count the pending frame before kicking it off
+Date: Mon, 28 Dec 2026 14:28:48 +0800
+Message-ID: <20261228062848.1644-1-riverzhou2000@163.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <01-drm-msm-cover-20261228@163.com>
-References: <01-drm-msm-cover-20261228@163.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,49 +80,60 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCgvCgAniaCMATJrY0hnOQ--.52210S10
-X-Coremail-Antispam: 1Uf129KBjvJXoW7ur4UAF1DKF1DCF1ftrWfAFb_yoW8GrWkpF
-	WYkr1qy390yF9ayanrG3W5C348A3ZIq3yxW34qgwnrZ3WYyw1UXFWj9as3KF98Ja97Gr4Y
-	k3Z2ya45Xa48A3JanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jctxDUUUUU=
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7BbM0GsyAZYV3gAA3j
+X-CM-TRANSID:_____wDnP_6iATJrO1ogTA--.62501S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7AF1DGw47ZFWkZw1UGr17KFg_yoW8Cr45pF
+	W2qFn8JryUXr1SyasxJFn5AF45GwsYgFZrKrZ0k345Za4xZw4jkrsayF9xWryUZry7Aw43
+	Wan7Crn09Fy0va7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jmzuXUUUUU=
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6wTQ1GsyAaTi4wAA3W
 
-From: Jiekai He <i@seaslug.moe>
-
-In dsi_ctrl_enable(), REG_DSI_CPHY_MODE_CTRL is currently written after
-REG_DSI_CTRL with DSI_CTRL_ENABLE already asserted, briefly enabling the
-DSI controller in default D-PHY mode before switching to C-PHY.
-
-Write REG_DSI_CPHY_MODE_CTRL before enabling REG_DSI_CTRL so the
-controller comes up directly in C-PHY mode, matching the hardware
-programming sequence.
-
-Fixes: 5ac178381d26 ("drm/msm/dsi: support CPHY mode for 7nm pll/phy")
-Signed-off-by: Jiekai He <i@seaslug.moe>
+If the frame-done event is handled before frame_pending is incremented,
+dpu_crtc_frame_event_work() sees frame_pending==0 and ignores it.  The
+following increment is never matched, leaving frame_pending stuck at 1 and
+dpu_crtc_disable() timing out after 60ms.  Increment before the kickoff
+and undo it if the clone-mode kickoff fails.
 ---
- drivers/gpu/drm/msm/dsi/dsi_host.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/gpu/drm/msm/dsi/dsi_host.c b/drivers/gpu/drm/msm/dsi/dsi_host.c
-index 20b1295f1..aff0171b8 100644
---- a/drivers/gpu/drm/msm/dsi/dsi_host.c
-+++ b/drivers/gpu/drm/msm/dsi/dsi_host.c
-@@ -937,12 +937,12 @@ static void dsi_ctrl_enable(struct msm_dsi_host *msm_host,
- 			lane_ctrl | DSI_LANE_CTRL_CLKLN_HS_FORCE_REQUEST);
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
+index 42d0a529b..8bf11fb09 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
+@@ -1105,9 +1105,19 @@ void dpu_crtc_commit_kickoff(struct drm_crtc *crtc)
+ 		}
  	}
  
-+	if (msm_host->cphy_mode)
-+		dsi_write(msm_host, REG_DSI_CPHY_MODE_CTRL, BIT(0));
++	/* The frame-done event may be handled before the kickoff below returns. */
++	if (atomic_inc_return(&dpu_crtc->frame_pending) == 1) {
++		/* acquire bandwidth and other resources */
++		DRM_DEBUG_ATOMIC("crtc%d first commit", crtc->base.id);
++	} else {
++		DRM_DEBUG_ATOMIC("crtc%d commit", crtc->base.id);
++	}
 +
- 	data |= DSI_CTRL_ENABLE;
+ 	if (drm_crtc_in_clone_mode(crtc->state)) {
+-		if (dpu_crtc_kickoff_clone_mode(crtc))
++		if (dpu_crtc_kickoff_clone_mode(crtc)) {
++			atomic_dec(&dpu_crtc->frame_pending);
+ 			goto end;
++		}
+ 	} else {
+ 		/*
+ 		 * Encoder will flush/start now, unless it has a tx pending.
+@@ -1126,12 +1136,6 @@ void dpu_crtc_commit_kickoff(struct drm_crtc *crtc)
+ 		}
+ 	}
  
- 	dsi_write(msm_host, REG_DSI_CTRL, data);
+-	if (atomic_inc_return(&dpu_crtc->frame_pending) == 1) {
+-		/* acquire bandwidth and other resources */
+-		DRM_DEBUG_ATOMIC("crtc%d first commit\n", crtc->base.id);
+-	} else
+-		DRM_DEBUG_ATOMIC("crtc%d commit\n", crtc->base.id);
 -
--	if (msm_host->cphy_mode)
--		dsi_write(msm_host, REG_DSI_CPHY_MODE_CTRL, BIT(0));
- }
+ 	dpu_crtc->play_count++;
  
- static void dsi_update_dsc_timing(struct msm_dsi_host *msm_host, bool is_cmd_mode)
+ 	reinit_completion(&dpu_crtc->frame_done_comp);
 -- 
 2.43.0
 
