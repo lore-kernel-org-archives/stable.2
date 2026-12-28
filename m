@@ -1,52 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.66.31
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798485095;
-	b=JAdyiKRUV03RrutV+Y4hoj2AxAdBupet/swy3jtYdWpVvLwgYsX/tgvqKfnTIDNQEJPY
-	 nfcqUgDh0coHrbYjWOywekiw+T8wG514jDcufSTWnVr8V4/TxETRrt1diwt4t4rmdFVhQ
-	 M1mEVZN/oU42EYigShZPKKOo5JwRMUUBCavUHcangn0Ds8fQHAIyHt5IR4JWhIEQS4bdb
-	 WVTkTHtKhL1uQEXJgzjRfjFsXy9n2uOScpRHufshDLXssyvMeR5VFSYVahMX2WQSkwOil
-	 bbBdZfQMjPf3+SaZ55AmMrP2S7CxJmnVD0AJprnflzWmzCz791DSdbd7IQy1S/z2odw==
+	t=1798485155;
+	b=da9dDUYbElCIW+L+cIncvJYEtOKAFcj42C5tcQOtiqFLZnRmEVFQgQNbqekv22imIB6s
+	 1S1TkjAIJPstZJnsFwIxN1Z00RpJpMir124c6pwPN4ObHmQlqSRKUI4VyyBxuKyQyF+kA
+	 Xxofy1NGLfYY3QFkurHlsAsOYZMBM/i8cr8sNRIa9frqUowRnX8Jojz9vMA2FoW+l5VZQ
+	 UDRqEAfK019w6J+qoRDk2ynwJ0kVGB0NHCGZvmcsu/CVJ16UnCGvhlU7DaOpC7n/yR8/7
+	 sXRW4SAdsdLtQdH9gC/LUaHhMns3Xa9NAD9vge2UemFlfD1bYUqfLFFvc7w0Yavb7ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798485095;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
-	 mail-alias-created-date:Received:Content-Type:Mime-Version:Subject:
-	 From:In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:
-	 References:To:X-Mailer:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:X-Authority-Info-Out:
-	 X-JNJ;
-	bh=SWEJPAvLJsu4eGZ2389NksqNAr4H7oMR3hNKGM1hEds=;
-	b=ZZ5HX/aqynPZQauwY0dV6N9UkRMlUMFgpA2ngZELqh+/fTOArhl3zeWY8Zw2u6bzPKQ2
-	 rL47FbGzQclbawdMBLzGh2cBOLRrUWqA5+RSrgboVyKAtpP9bFVb9O+Prjp5EW8lAK5jj
-	 mrK6DGWrWf4X4m6dw30Zji8Bk02/ZjcUuGlyTiItT/GjR268oTSEqlkEtCIlUXHQKvMvw
-	 RJ7pH8Twqp9jWY114ESzy13T6N+iC31JIMQa4mzJsZS04eZwOvqIBJLKXJabTEhot1u4g
-	 8yZ/UF7M6DJVUxiEU0hNNZLcYDGXedGyL5lNufElCscCfQwsLBN40GzRbA+oujQK9tA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798485155;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=oU/U584/CTCiWsLNz0V0OuStObNf2GBp3aEK6ag/5gw=;
+	b=wNR1qCMV+kst9rl0VUiR+KWRG14j4cIswbDuDJKVgUx3UC9CO6EXiSinybLkSAKrf3c/
+	 JHqMssI9MHpLixE88K3Xq3BoS4y+HTf00kGB04RKy02CQCj3X+vBSbqOdwniCV7kxYtj+
+	 7CUgquAlBVCzoqrxFMfMFIWdUY19wlN7AMRDPZtsrY8cztwuhluFGYuP7kD2RZHm6wfWq
+	 4N9JSGizr7JFR+XBQp8BMUfak8tarxrwqygX/YMSuDr/lP3CbZhvFs1NuCCoaRURleDbk
+	 tzwKEhcBYk/7PvZ42qXIOIXshS7XiovRbJ0PrAWV3e94jdtqBI/DHNC4qIJUz+SuooQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cui.to;
-	spf=pass smtp.mailfrom=cui.to;
-	dkim=pass header.d=cui.to header.i=@cui.to header.a=rsa-sha256 header.s=sig1 header.b=HZr9t+9f;
-	arc=none smtp.remote-ip=57.103.66.31
-Received: from outbound.pv.icloud.com (pv-2003k-snip4-8.eps.apple.com [57.103.66.31])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=okKBDOPS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA66F606A31F
-	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 19:11:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA66F606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cui.to
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cui.to
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A192B606A31F;
+	Mon, 28 Dec 2026 19:12:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=cui.to header.i=@cui.to header.a=rsa-sha256 header.s=sig1 header.b=HZr9t+9f
-Received: from outbound.pv.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-west-1a-100-percent-10 (Postfix) with ESMTPS id 104AB18001B4;
-	Mon, 28 Dec 2026 19:11:25 +0000 (UTC)
-X-ICL-RepId: 01a2be10-8f0d-75e1-a6fa-775952b81d93
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cui.to; s=sig1; t=1798485089; x=1830021089; bh=SWEJPAvLJsu4eGZ2389NksqNAr4H7oMR3hNKGM1hEds=; h=Content-Type:Mime-Version:Subject:From:Date:Message-Id:To:x-icloud-hme; b=HZr9t+9fltVkBiKThCL9ZoWUXMR1oQ7caTyDpr8Da1DYKcvVOQRaIfkkM1DXOVezVUR6xQ+BNg2GcBS3XLdkk0Y+v6xsttrJ58cD5Q+GlkdjFNdCwWwHpqrzxwIssjMjoH2t6XRvhcodd0Ualr0nqYnXfOD6yJafUTvJQHdwrjqLaHuE3PfmuhTFKat5hMGrW952UPCAZVZePxwQ0W8eYYAAz9wy3KAiOCXx1QAHTbRFpRRofDipxnQwdDoLIQ1q1kWlOrqmfWfJnYPJlRYjjKajhcYc5vLiBEMu5+XxF9sM/MBkD2m0WrTkFbWDku5lb6zcBGtlXYFlSIYu9Xa/Ew==
-mail-alias-created-date: 1706099734882
-Received: from smtpclient.apple (unknown [17.156.192.29])
-	by p00-icloudmta-asmtp-us-west-1a-100-percent-10 (Postfix) with ESMTPSA id 2D557180023F;
-	Mon, 28 Dec 2026 19:11:23 +0000 (UTC)
-Content-Type: text/plain;
-	charset=us-ascii
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=okKBDOPS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15A691F000D9;
+	Mon, 28 Dec 2026 19:12:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798485155;
+	bh=oU/U584/CTCiWsLNz0V0OuStObNf2GBp3aEK6ag/5gw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=okKBDOPSj54BVun/NDPIbncDTXNJNjJkymuc2oMOfRFAX/v0ZFS4nZLw1alKUB8Vc
+	 W7gre8JjULFVpSGV99902LIbXmaOM/QFlku9D44zb9qQQF+s9aChgkMFSWHCYWqptu
+	 p68J2BvfnIxrEfhGEVvsWBm93ZVtP3/afdCn4s3oszcVqHp8am3RlDSc/8NwNPuiUk
+	 GaK+FsZEC09ilmi49aJgskFLfm2e4YCB7Nodn6a6UGIO6ljaxGAWca9NfUzHth6yWa
+	 QPdOSSdDnxrZHWvQP7VJkewABTs704OTMHvKnsVY8YH6m3vn4XHRUvOR6Dj/BxO9gl
+	 6OvDkxKMQ3mlQ==
+Date: Mon, 28 Dec 2026 11:12:33 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: Arash <arash.razban68@gmail.com>
+Cc: Jason@zx2c4.com, ardb@kernel.org, linux-crypto@vger.kernel.org,
+	linux-riscv@lists.infradead.org, stable@vger.kernel.org
+Subject: Re: [PATCH RESEND] lib/crypto: curve25519: Hide the swap mask from
+ compilers
+Message-ID: <20261228191233.GI2550@sol>
+References: <20261228142707.1709-1-arash.razban68@gmail.com>
+ <20261228182559.GE2550@sol>
+ <CAN=8Me8HWQXsWnceCUSzmHXBop8cuN_QyGVJzSX+zm_7KinvJQ@mail.gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,116 +58,57 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH] smb: smbdirect: size rw credits for RDMA WRITEs without
- MRs
-From: i@cui.to
-In-Reply-To: <20261224223857.3216903-1-metze@samba.org>
-Date: Tue, 29 Dec 2026 03:11:11 +0800
-Cc: linux-cifs@vger.kernel.org,
- samba-technical@lists.samba.org,
- OpenSec Intelligence <security@opensec.in>,
- stable@vger.kernel.org,
- Namjae Jeon <linkinjeon@kernel.org>,
- Namjae Jeon <linkinjeon@samba.org>,
- Paulo Alcantara <pc@manguebit.org>,
- Tom Talpey <tom@talpey.com>,
- Hyunchul Lee <hyc.lee@gmail.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <5FFCE86D-8155-48C6-95E9-53079773A39C@cui.to>
-References: <20261224223857.3216903-1-metze@samba.org>
-To: Stefan Metzmacher <metze@samba.org>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-Proofpoint-ORIG-GUID: ry7t0q8CbXLLBhcOSINaOUwIN0q3j1go
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDA3NSBTYWx0ZWRfX4eogRPJU8Sf5
- PlG/XmKdKqMhPwVC4RR26+RgB4mgUq20OmRT4zw2FInY4tXSidX9Do3uHy9Nulq7zvq8xl2gFki
- BsblqhCeeu1MJ0dGxXh1b+dL6NUv74Q=
-X-Proofpoint-GUID: ry7t0q8CbXLLBhcOSINaOUwIN0q3j1go
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDA3NSBTYWx0ZWRfXxOTve9KdN/8l
- rFME/3P4Y99c5nklm9crxzJIg5SrWNnWCtjLz8tRrmdlwcqMpw9NG0BuubNiU6lnwWcMQU8f0i2
- uRwblv33bkurn2YBK3chZN6JyKU3fP/AI/s0vxlV6rOV7gtwls0y0FEntOXU6kUnvOi88XVK3N6
- WzamVMl39Z0Zj8J9cilsRQ/hY50FWTEEiI+Ch3gbR7r9n8bmyKrF9uXYkaCovJS99IUM95MOiTd
- p0J2llsmLkSZ9MaW9PxkOfOiXYtpHZAUNsnXUZLnD3CSw8RBBnnyociWaU4zqMUsZsfXDeHFmF6
- xU74WlV0YGns4BiZsbdxwQpr48N4NRWHQslx9DyRBUJ/Yc54U+j9xZt8gEiBf8=
-X-Authority-Info-Out: v=2.4 cv=R52WitRX c=1 sm=1 tr=0 ts=6b32b45f
- cx=c_apl:c_pps:t_out a=aW9mcIavGNWWFvFFKOxBSA==:117
- a=aW9mcIavGNWWFvFFKOxBSA==:17 a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=4Xuvw5ty44FKcjjuTMQI:22 a=QOASFx3vMJ8LQt1gGM8n:22
- a=0lURBTS6KYIszESnrr4A:9 a=CjuIK1q_8ugA:10
-X-JNJ: AAAAAAABl0TzXPchZECDhabqPN70bKXBVrofBSBAWHB1qSNk4sU2Jg2Thv5kpsL0esmcqd
- aBJimCjTSMmWXP423HCwN4RzTtFOc5aW7/LSd5GgT6wFv/MMCTpu8wGjSwYmbKeLErHXpi
- c6eK4+ZI8hogt98YzdPklSGp/5pd88wtKUbJ9Ia/PA0QrUZqtl8Hh+Ro2iwBn+kOMhsltC
- xE9/AtOZ3uURSVH+XbjLE7r+ebJHSbwUCeJvp1KU2nzI4juAWtt/qzNTTIe6FWhBXR2y26
- BSWIV1odwMpSklSSXlB70702C7clPzUj5FnV8ppX8NV1KByFcCjkbE6uME+FV/TjJJbP/r
- atJfTuJLJJv8KQ8Z2GxlJIJM1WdT5pd2NE6Pw97680V/qew1jbf2NYUeUH7tBO436usT//
- ocqcqao6MfZoEGY2YTrH7uOLzwicqfsyDp9owWqvMzMUVPb5RMh/KZG9u/Z+6JPI1SSkjY
- KF3Ir2n0i6A4Qrg60/wxI4sj37Ixm1OqZ/VkeVAntp8+r8qgAIvm/6RW69aKmr1/f3Jf6H
- AV8bNAHj2atzoxL4widO86xtp6OPGTCetff8GMK601icVXzyxczYUMCZCgbb+RyF0bZKW3
- rTiuiaGRPpyaVBzg5noO3EZkrtgWPOBhSsEpTsYw1LHR9qSEGGQFHLTIPyNngC6LMeIV2x
- yFuK871fu/jr4/15Untv5Q1GnB73RJS/EaleClfFSh+8Fr5IWx3Ylt42aq76eDgkjHW4tN
- RII3rC/Nd4UQ3zTL20vuWZichhAw938EN/HEOMSWqDCLl3YZGERCykEoM+jPhTBT3+cmv0
- 2fYrbUW03MPnbzl38f4BRlBG34u4Lef4/t6tyEbKckf08cx258Wi5DECHSwn018uwR4oJy
- KJWZ/XHu7XrMS97dR19DMGn8CZNooYiqCAop66d3hcZHg9T++us/6BC3gAj5a9RXhoi+2z
- TMFLPefK68NTpSIHPioBwyGH4+KjvPBv8gZLhKkRjASx0JEsYm2zKapu7vctPMlWQa6271
- Dzyv24nd6c0a+viRjSmxbnZAdbPKM8xDo79YGB0UtlnMCjO+z7dbmjLofQSVu56FfsiZFx
- QnbU0gbEIHmNd/+sP6UiJkEQH+wKeyKkjfe7/dykfmCx39k7BuVoApBuOfDufm/H9HMFnw
- 2utWvZLpX4s6TM7hc9W7D3dMcjed/Mfwfev43qbT78gmjCYayEef+hsOJip0+TMzv/8pnm
- usF9o5MKT5frWiQ5zuLt/zhm4a5Wsq543gcv4A/Xo+Z7jSFV0vh2Pba2LeoR8KUbB8DPoj
- rL1Hp5zY4MuePKfhH8Ziq8yQ/RZmxVDncfIVNtgcG0bs+ORQy2YWo2+IicaV2Gh1uz+h+9
- VZWI3j1LAy67SledWJRDdc48ZaAUh61Gu97w9bBVJb8b9p8kGP6evvgBfFi2mMA=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAN=8Me8HWQXsWnceCUSzmHXBop8cuN_QyGVJzSX+zm_7KinvJQ@mail.gmail.com>
 
-Hi Metze,
+On Mon, Dec 28, 2026 at 08:00:57PM +0100, Arash wrote:
+> > Did you also consider the other secret-dependent masks in the same
+> > files?
+> 
+> Only partly.  I have now checked both with GCC 13.4.0, 14.2.0, 15.2.0
+> and 16.2.0, and Clang 21.1.8 and 23.1.8, at -O2 and -Os, on v7.4 with
+> the applied patch.
+> 
+> >   * lib/crypto/curve25519-fiat32.c:102-106: cmovznz32() computes t =
+> >     -!!t; and (t&nz) | ((~t)&z) on the borrow bit x48 in fe_freeze().
+> 
+> This one is affected, but only with GCC 16.2.0.  fe_freeze() gets 2
+> branches on the borrow bit at -O2 and 3 at -Os, on riscv32, 32-bit
+> powerpc and big-endian ppc64.  On arm it emits conditional instructions,
+> and on i386 it stays a mask.  On riscv32 (-O2):
+> 
+>     srli  t2,a6,0x1f
+>     li    t4,0
+>     beqz  t2,1f
+>     lui   t4,0x2000
+>     addi  t4,t4,-1
+>   1:
+> 
+> Adding OPTIMIZER_HIDE_VAR(t) right after "t = -!!t;" removes these
+> branches on all tested targets.
+> 
+> Because the borrow is 0 only when the value before the final subtraction
+> is at least p, the branches go the same way for almost every key, so it
+> looks like hardening rather than a practical key leak.  However, it does
+> mean that "no conditional branch depends on the scalar any more" in my
+> commit message does not hold for GCC 16.2.0 on riscv32 (I had only
+> checked the 32-bit file with GCC 14.2.0).
+> 
+> >   * lib/crypto/curve25519-hacl64.c:694-716: format_fcontract_trim()
+> >     builds mask from u64_gte_mask() and u64_eq_mask(), each returning
+> >     bit - 1.
+> 
+> No branches here on riscv64, arm64 or x86_64 with any of the tested
+> GCC or Clang versions.
+> 
+> Would you like a follow-up patch that adds OPTIMIZER_HIDE_VAR() to
+> cmovznz32(), and to format_fcontract_trim() as a precaution?
+> 
+> Best regards,
+> Arash
 
-in the thread of "smb: smbdirect: reject impossible RDMA credit =
-requests" you
-wrote that you have patches for the real problem. Here is a data point =
-from an
-ordinary Windows client, in case it helps.
+Yes, please go ahead.  Thanks!
 
-Setup: ksmbd from v6.12.118 with SMB Direct, ConnectX-4 Lx (RoCEv2) on =
-both
-sides, Windows 10 Pro for Workstations 21H2 as the client, default
-max_read_write_size of 8 MiB.
-
-An unbuffered sequential write in steps of 8 MiB makes the client send a
-request that needs 16 rw credits, while the pool has 9. The worker waits =
-for
-ever. The likely reason for 16 is that the client describes the buffer =
-with
-eight descriptors of 1 MiB that are not page aligned, so each covers 257 =
-pages
-and takes two credits. I measured the 16; I did not dump the =
-descriptors.
-
-Since "reject impossible RDMA credit requests" I expect such a write to =
-fail
-with -EINVAL instead of hanging, though the client did nothing wrong. I =
-have
-not tested a current kernel.
-
-If the descriptors are as described, your patch would miss this case by =
-one
-credit, as far as I can calculate:
-
-  credits.max =3D DIV_ROUND_UP(2048, 6) + 1 =3D 343, num_pages =3D 6
-  needed      =3D 8 * DIV_ROUND_UP(257, 6)  =3D 344
-
-The one extra credit covers one unaligned buffer, but every descriptor =
-is
-rounded up on its own.
-
-What worked here on v6.12 was to transfer the descriptors in batches, =
-each of
-which fits into the pool. A single descriptor always fits. With that, =
-files of
-21 sizes and files of 1 and 2 GiB were intact in both directions, and =
-uploads
-that were broken off left no stuck worker. I can share that change or =
-test
-your patches, if that is useful.
-
-This analysis was made with the help of an AI assistant.
-
-Thanks,
-Samuel Cui=
+- Eric
