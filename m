@@ -1,47 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798439797;
-	b=ytQOFvBw4WQBSmQQfJUh/UYyRJwD+lg8gaPFDQeYzV2dKx1JW4+3UHpv8ImFmwar0ssT
-	 nA2+Ug/3DDyp3fhksuR2D0NQaV1/N4Oq/eLBb2aks5HYgN+l+xWq8B2fXhKk5UKbi48Ma
-	 CCHoSp8OWsiewiGBSCTupYhiVEy9kcJi6cBXSdWszDf7rgyCLoD/Z1mTsV8GlrNwnvlc6
-	 ipK4iXB/C8PwTK5DPV5INBjwSOlgaxX80BpsX+Cxj0g9vymp5ftm9bfV0FItRYOGNZdID
-	 wGpxML9ZJp4a8JWYN6YHGVpFIowmh/OtbLmpTx4C5MijuGrgx/Q/rknIdq3S1ROx4RQ==
+	t=1798440215;
+	b=aoEcQgSReBo+FxuuEShp+YUuq1F9YiBlFPjytOExxG//95SKFmCqLWnpTWUrzIxQeozl
+	 ccjOf//QMmpkgwKj9z7yZpL0CyG/H35oe4TZnPaTsCi/9Wv3GWXdJlONEWX0xoD1I1crp
+	 I25Rf0fZML3z5VbgN2w4ZEJLOCq8b56UrnnRr7lzDEfMIdq0X4/oHX8jflRyOF5U7A8cO
+	 WjfDdXQcaGoHKbaXuq38kVN46sS0TmUqIWSBgFM77yQGVh4bt9turbzdh48oGuazxxrjO
+	 4Vm+pDQisMqQghM3sly260f0Jrbcpi8t9MjvNAOXeFvrKzc2/t3scbkZ+xx7t2Q3CoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798439797;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=PsOXn1+zfTeQ/tfgZ35Dxxx3VugVvBd+XbkXorEkE/k=;
-	b=KQKif+s0GV9KdYwXG09Gmd+rbkx0TFoWdiyAMlWhM6QTOlJPjlegXYQ2HoW4F7GqfVVv
-	 gXrEMF4215LceFh7KLxlHijMUhuG38goMuR1yz6NuF8mhFesG1J80TmuWs7+wv+WLSvkC
-	 ubV/X7fHEFUc/+WDb7WKu5ngYKdnb+L55hvXeSI3G7zae3l54IkPGxRHK/vQqtm7mJwkD
-	 SkgbySi2XTis2tSYOn+kdrEmj+GItZN6AcBnDLDpYbhbHK6TQKF/mwMOkJooO02Qg4ytL
-	 1+vqlsUJuVf+o1OZ98i3UdFI1njI9viY4iQLyTUpma9bNx6CGTJBCM7d7durwpNfJ3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798440215;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=pPot1cvysRROgvoxvcSbbuedUz9H7lxmeWDbKmJI2ec=;
+	b=mnheSQwgp35gsVOmmvEQingXqgIpxKzRid8QtyAmK2bfyUeMYdFEV5K45Ak5f+dRRHDm
+	 ln8pkO1beMx/N4XL3LYzqK0MFGSYVF7IVVtadj9ykSFrXCssqqRHMEniCBgdaLIWYEQUQ
+	 et/UE9SDLmXKZYq1k+kjKkq9wipSl9MeacodVHlsiJG8q7LnVUZ1DDX+w0eJGQrLeqOS5
+	 8kE0nXheKvBVCdBNtSPhsOQU7VIupNCf4CQTPu1SBmbrsX4mJrmm72NJgKMycOTl9sWzs
+	 +7B5RtWFYK+6WOSx905fElX8AFo7CEGxW9WXAY1+0T9f+WME+7qeyh9AFNMMZdJWclw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XXYmtkBO;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iR5OAOSn;
+	arc=none smtp.remote-ip=209.85.214.179
+Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B47C606A31F;
-	Mon, 28 Dec 2026 06:36:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCB5B606A685
+	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 06:43:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCB5B606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XXYmtkBO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF8161F000D9;
-	Mon, 28 Dec 2026 06:36:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798439796;
-	bh=PsOXn1+zfTeQ/tfgZ35Dxxx3VugVvBd+XbkXorEkE/k=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=XXYmtkBOiBYoYPU4TFbi0EOPr4aSOHUz14SQOPqI6dv8+s9P2NHtrkYl0Fp3PKzjl
-	 18DmHgrpRJSae60hpWuJqDuLQMIAnwKz8GNzN0P5cI34Pt3DhuKhiULNXIH+X526ji
-	 T0RK3AWb3l9lDb4ndCDFXY2y4fQP+HQb3BGKUk8D2UdQx8yETeTDcX7hlUWMq4YbeM
-	 F2cH3MNji1j9Gjfek77dWyRSuV67aFiaiSg8EoJ+tUAo6YYk6pMnaxW/wptHTl0KOp
-	 TXB7yEZIP3k09dqInGBJvfoVnPA1nXkguXkD9iMR6cpIqmNcp0xIUjNtO2MFAHwqYt
-	 OuzBYXKmDRFfw==
-Message-ID: <fd1115ff-e67d-431a-b82c-1940c7780c21@kernel.org>
-Date: Mon, 28 Dec 2026 15:36:32 +0900
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iR5OAOSn
+Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f554371927so27740585ad.1
+        for <stable@vger.kernel.org>; Sun, 27 Dec 2026 22:43:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798440214; x=1799045014; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=pPot1cvysRROgvoxvcSbbuedUz9H7lxmeWDbKmJI2ec=;
+        b=iR5OAOSnhfypXnba558izFV2Nvuxc7ZD7s+dNzEir+EmY6JIPir2gxnWc6yE2wMJ2D
+         JFF10tVkDcKXLuuZc0SoylMSOq3MZ9klbFvCJZTJoP+1KgoeNugb6k7sG7/ANN3vvg9t
+         Kn7m3NSe3jjQ11xsUMmlitsDT22//jgSCym1vnxQTRyOFkmD50oGNOoXUvo9LVgzCJXR
+         +1m7mg5B40iIfcEzTwwRARHfmPNmWR/T7yv8X3PePzWqViSC3siyog3QIIZRhGCtvRHa
+         /AY/G12BHTxwbOfG3Q61mXX3wfqzNWpKvXrDtBo8yX5nfhFvibJV59EQVWtpTNeNy1z9
+         lwug==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798440214; x=1799045014;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pPot1cvysRROgvoxvcSbbuedUz9H7lxmeWDbKmJI2ec=;
+        b=a/+vxy8LaZgDOm210Lbf5aq9dJOTsC4heDjzj8RDy+iBQatwdW5F6mO7buRRNlHpg7
+         YATKIPKeiawXlwIPje3K7NYKywm/VT/50535i2MZD8uPVRJpLF1qAOJqfQRNpe/HRFe7
+         gobxgvjgC+KtI0DQQW/u0DDLQNFg4I3PvJWX22Rfzbj76uA1e8xqHRRBQiXPLMabtf92
+         ZKrdYSbyMglwoiYd6bktBHZPyanm/jR6HegBMv8ozIcYL5QezPywGLRIE1vQ/fkK6fuH
+         e0+cDyhK8+R+WlvAOs+Izec45fCKNBso0Y6BDvhDWznC0nR0vCxzuMKIU2DQW6NPg6gC
+         Dnzg==
+X-Forwarded-Encrypted: i=1; AL+hErFZiT014q4xojeLeCulGhgsjTb2S3AZ/+FcXqodjtoKnAHlCDkRbKqwOKKdg6YKYClGt82KNmw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEVWtf+agsc7NU8SEpeYJ6zrf1HsB59EIlo/IdUscw+KLYHLZla
+	ZIywVxmxNaW0I6bCUU5hyiaxdKcJebdklvIJDoLZnNAKOUXGBku+sHVY
+X-Gm-Gg: AZFdTZet2BHZAy2q7/DvDQgT8JrxnsPv6deErZUszRZoIZowWaaQfdEKzjoJlpQd1UW
+	cMsfb/O78AL5pbgr9hi9vUtJZwX4hcC3ZWY1ZgDE2hsASKTj3RlhdYdGENWHLF/dow6ouiJdiPW
+	Ea/HGV/Q0nPeH/V4GxdyclCocKp07tMxxEToKxyiBhSYYM9pP9kaopSVzAUROcxl8b4uvbQ/+c1
+	67+WRW395nOcynTJCOR/H69OMozErsPiyqWrNs+ftAozt5eG5AyNXBMpaaRr+o7cDklPuVS0pbo
+	LonTk7c7r+a3kre5QSst1NBwtjjClTWtvxIFvBYBx4DqnozLeoI1c4T9g5h5wDl5EuEdvnb3dC8
+	VjeBay6Py+6X/43foaaBPX91hUCmOWDcRUkSJ9nLK1fsFw+1K4MvRMMoKkN7yL2Me37Cwpt7/Co
+	tJVjNITaAYulAdGOVQp8PtoLBvxPPwxjm5eOQqUC58APzFtw+YhvS17clYRdtp7lvfb7Aqf032t
+	CHdCOnrkPhMwp5xjBoQkb+IdowkIGwSRnt5B/wYyJnZVXKQlT9lLeu0pGcP5N8dP3aHD9GDEBoI
+	MUF5ibSr3U5MV5Y2nTrzOrLFKUaWEnRTJv4Jjvz3KnGtCEBvKuxhdJpjAT7LJUrjkmOuiFac
+X-Received: by 2002:a17:902:d4c7:b0:2f7:15a1:50c9 with SMTP id d9443c01a7336-2f77215237cmr127023955ad.23.1798440213931;
+        Sun, 27 Dec 2026 22:43:33 -0800 (PST)
+Received: from localhost.localdomain ([140.112.16.130])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7d62760dasm53968875ad.45.2026.12.27.22.43.31
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 27 Dec 2026 22:43:33 -0800 (PST)
+From: Wei-Chia Hsieh <jia930222@gmail.com>
+To: jic23@kernel.org
+Cc: Michael.Hennerich@analog.com,
+	nuno.sa@analog.com,
+	dlechner@baylibre.com,
+	andy@kernel.org,
+	linux@analog.com,
+	linux-iio@vger.kernel.org,
+	l.rubusch@gmail.com,
+	Wei-Chia Hsieh <jia930222@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] iio: accel: adxl345: Fix volatile register list for axis data
+Date: Mon, 28 Dec 2026 14:43:26 +0800
+Message-Id: <20261228064326.88032-1-jia930222@gmail.com>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,105 +101,51 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ata: libata-core: Quirk INTEL SSDSC2KB240G8 max_sectors
-To: Jack Sweeney <jackhsweeney1@gmail.com>, cassel@kernel.org
-Cc: linux-ide@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-References: <20261228052944.72682-1-JackHSweeney1@gmail.com>
-Content-Language: en-US
-From: Damien Le Moal <dlemoal@kernel.org>
-Organization: Western Digital Research
-In-Reply-To: <20261228052944.72682-1-JackHSweeney1@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/28/26 14:29, Jack Sweeney wrote:
-> Commit 9b8b84879d4a ("block: Increase BLK_DEF_MAX_SECTORS_CAP") increased
-> the default max_sectors_kb from 1280 KiB to 4096 KiB.
-> 
-> INTEL SSDSC2KB240G8 with FW rev XCV10120 times out when sending I/Os of
-> size 4096 KiB:
-> 
->   ata1.00: exception Emask 0x0 SAct 0xffffffff SErr 0x0 action 0x6 frozen
->   ata1.00: failed command: READ FPDMA QUEUED
->   ata1.00: cmd 60/00:40:e2:bb:81/20:00:0d:00:00/40 tag 8 ncq dma 4194304 in
->   ata1.00: status: { DRDY }
->   ata1: hard resetting link
-> 
-> This reproduces on demand with parallel 4 MiB O_DIRECT reads: with
-> max_sectors_kb set to 4096, commands start timing out immediately, while
-> the same workload with max_sectors_kb set to 4095 completes without
-> errors.
-> 
-> INTEL SSDSC2KG480G8 and SSDSC2KB480G8 with the same FW rev have the same
-> problem, and are already quirked with ATA_QUIRK_MAX_SEC, with value 8191
-> (sectors). Do the same for the SSDSC2KB240G8. The SSDSC2KB240G8 keeps
-> ATA_QUIRK_ZERO_AFTER_TRIM, which it previously got from the "INTEL*SSD*"
-> entry.
-> 
-> The timeouts were diagnosed, and this patch written and tested, with the
-> help of Claude Code.
-> 
-> Fixes: 9b8b84879d4a ("block: Increase BLK_DEF_MAX_SECTORS_CAP")
-> Cc: stable@vger.kernel.org
-> Assisted-by: Claude:claude-opus-5-6
-> Signed-off-by: Jack Sweeney <JackHSweeney1@gmail.com>
-> ---
-> 
-> Seen on a Supermicro SYS-5018D-FN8T (Intel 8086:8c02 AHCI) running the
-> Proxmox VE kernel 7.0.14-36-pve.
-> 
-> Tested on the unpatched kernel by changing queue/max_sectors_kb, using 24
-> threads doing random 4 MiB O_DIRECT reads from hugepage backed buffers:
-> 
->   max_sectors_kb  duration  data read  avg request  timeouts
->   1280            19 s       9446 MiB  1021 KiB     none
->   4095            31 s      15835 MiB  2041 KiB     none
->   4096            142 s        96 MiB  3937 KiB     yes, 128 failed commands
-> 
-> At 4095 each 4 MiB read is split in two, hence the lower average. All 10
-> timeouts logged during the five days before the test also had a 4096 KiB
-> command outstanding.
-> 
-> Also tested with this patch applied to the Proxmox VE 7.0.14-36 kernel
-> source (reduced driver config, started with kexec), with nothing else
-> limiting max_sectors_kb:
-> 
->   ata1.00: Model 'INTEL SSDSC2KB240G8', rev 'XCV10120', applying quirks: zeroaftertrim maxsec
->   ata1.00: maxsec quirk is using value: 8191
-> 
->   max_hw_sectors_kb and max_sectors_kb both came up as 4095. The same
->   workload ran for 61 s and read 31567 MiB, with no timeouts and no
->   failed commands.
-> 
-> Build-tested on mainline at a79543c10b20 (x86_64, drivers/ata only, W=1,
-> no warnings). Not booted on mainline.
-> 
-> Same problem as the recent SSDSC2KB480G8 fix:
-> https://lore.kernel.org/linux-ide/20261203141140.1480089-2-cassel@kernel.org/
-> I kept a separate entry instead of widening the 480G8 pattern, so that it
-> does not match models I can't test.
-> 
->  drivers/ata/libata-core.c | 3 +++
->  1 file changed, 3 insertions(+)
-> 
-> diff --git a/drivers/ata/libata-core.c b/drivers/ata/libata-core.c
-> index d4d6759..51ddd46 100644
-> --- a/drivers/ata/libata-core.c
-> +++ b/drivers/ata/libata-core.c
-> @@ -4203,6 +4203,7 @@ static const struct ata_dev_quirk_value __ata_dev_max_sec_quirks[] = {
->  	{ "LITEON CX1-JB*-HP",		NULL,		1024 },
->  	{ "LITEON EP1-*",		NULL,		1024 },
->  	{ "DELLBOSS VD",		"MV.R00-0",	8191 },
-> +	{ "INTEL SSDSC2KB240G8",	"XCV10120",	8191 },
->  	{ "INTEL SSDSC2K[BG]480G8",	"XCV10120",	8191 },
->  	{ "INTEL SSDSCKKB240G8",	"XC311102",	8191 },
+ADXL345_REG_DATA_AXIS() advances two registers per index, so listing
+indexes 0 to 5 as volatile misses the high byte of each axis (0x33, 0x35
+and 0x37). regmap then keeps returning the first value it read for those
+bytes, so readings are off by multiples of 256 counts (about 1 g) once a
+high byte changes.
 
-Looks good, and the culprit here seems to be FW XCV10120...
+List registers 0x32 to 0x37 instead. This also drops FIFO_CTL (0x38),
+which was listed by mistake.
 
-Applied to for-7.5-fixes.
+Tested with an ADXL345 over SPI on a Raspberry Pi 3 Model B+.
 
+Changelog drafted with Claude Opus 5.6.
+
+Fixes: f184a095c855 ("iio: accel: adxl345: use regmap cache for INT mapping")
+Cc: stable@vger.kernel.org
+Signed-off-by: Wei-Chia Hsieh <jia930222@gmail.com>
+---
+ drivers/iio/accel/adxl345_core.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/iio/accel/adxl345_core.c b/drivers/iio/accel/adxl345_core.c
+index 6c9080d88c..89dff80274 100644
+--- a/drivers/iio/accel/adxl345_core.c
++++ b/drivers/iio/accel/adxl345_core.c
+@@ -319,12 +319,13 @@ static const unsigned long adxl345_scan_masks[] = {
+ bool adxl345_is_volatile_reg(struct device *dev, unsigned int reg)
+ {
+ 	switch (reg) {
++	/* DATA_AXIS() indexes axes. Each axis spans two registers, 0x32 to 0x37. */
+ 	case ADXL345_REG_DATA_AXIS(0):
++	case ADXL345_REG_DATA_AXIS(0) + 1:
+ 	case ADXL345_REG_DATA_AXIS(1):
++	case ADXL345_REG_DATA_AXIS(1) + 1:
+ 	case ADXL345_REG_DATA_AXIS(2):
+-	case ADXL345_REG_DATA_AXIS(3):
+-	case ADXL345_REG_DATA_AXIS(4):
+-	case ADXL345_REG_DATA_AXIS(5):
++	case ADXL345_REG_DATA_AXIS(2) + 1:
+ 	case ADXL345_REG_ACT_TAP_STATUS:
+ 	case ADXL345_REG_FIFO_STATUS:
+ 	case ADXL345_REG_INT_SOURCE:
+
+base-commit: 440601bacbd62b066707d2ed517be311be9874d0
 -- 
-Damien Le Moal
-Western Digital Research
+2.39.5 (Apple Git-154)
+
