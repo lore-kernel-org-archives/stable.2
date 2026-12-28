@@ -1,61 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798426629;
-	b=4eGvl0QyMgJoGsYuhh82z4ya87M/k/qpOAawPskYOOYrVoG2/FW35mH16OeZf1ccAIPZ
-	 3GMVvkO/HkYzVDEBfFPgKG0lXpcXRMKFeegtMKHbcCMIIDY8LXXo4obZoQE4YYUH3Cw5v
-	 uKpjJ3wA2c/UV4Db2uDP9HCC0ue/uUTY6bg/OJ13gZwgfhbNjico/2lLuMXButPYtDRdX
-	 JvvjTWnGGU+zRl9u6rkj5VEGjGU7CuvM5EG6xmKBp6rjIW3uk14lF5sbLnpF5hvJDDXMc
-	 XpqMCKybv1N1J7xGFC93oc11qAOw3a3F2k757UGqujM2z0q8WEFGSonT0PD/BhrWGkQ==
+	t=1798426631;
+	b=BWeJngHyXxBFpSN+hTO4nb2YQiUJkUIhOCQXj57NGH02S4wiG4wT74cMSlErs0lG4a60
+	 dN9BYpclz9GxhZhb0+37YvDMmEUKNz+jaTvrLBMkE1CfYSp6ieWpfHFGdyB91M3AIwaF3
+	 BITGukh9haQyRiaeVwzCr1/nXrTymh52Li+zyBnOx3U8S9P4sokzJnC+mz80HUIzD8y/3
+	 VlANMbaRjJSOD0Lhquo2+stnDHAtJI2NK6+gh9ykYR7KjvokLuy/OmOoqwhsegadwSXvv
+	 Z3/Cf2o2aYLs3EMaVBoj2sgeRXNpQ+c2+GVeYDLVF6L3GNXeNVn6toGrq02it13PbWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798426629;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798426631;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=tH9j8NexVDr+KFBRAJTmFpSiDRD0EQCiZ72H6tNkKjM=;
-	b=r26va6HpXNxbXHqTuO9hM8ENsS9mwfDybIU4JnJK3QmZUCfKmnonSCmzDlK61sUgBsxx
-	 wnSN0+UkteVgTTzWp2ajPKEkdP4jvo3iRWNLInWyxRwE5r97ezxCx+zPTfFp55nJ0PnCQ
-	 LNlBfJIHrzGD34jxN9ZXCfBr8xRASIUVDF5EMD9cf4ziZBpZ+0dbloOYKMtL0JPg1AVbo
-	 SjYfcB2YSxhJYGtDmcXNk9IDFlrBrEy7CdSM67ISugwVFDpkr1YehU7LPO3BA0a53t+xo
-	 YksrFw2HZ5zE6E4t0BoNTqCvgbBr6TYiBPrXPz/O7odvWEVWGCCPOQF1oXYGbQv5Kug==
+	bh=QQgA7MNYeRW8nvhLLSHSGcN6bb2uxVJtVTaMDIPcmF8=;
+	b=nFOGZXC9Sr9vzwEba7SUIy1Wp5msJqiycEXd1lV6uncKezxd97OlFkGoTZA+bR3L9c3e
+	 irnN9FLAsAFSYSu5A+P8KQ49NqVK5b9FQPuOZpbRGb14DPrBOUhA9xZIp6iJWnFHQf4eB
+	 FN2nGwYO9zRQ7luYR9hnslpqr0wGCs9lDiUhQ2amvIKNEPk5PAJh6ZP+fbDDBP1x1RNq/
+	 MmlW0PXetCvGaG5KHrSFp7Uy57GJDm/Pf0OGkKj/80DU5wgZ4clrDSIN2df5l8KEawNvx
+	 pt2DoYQ2vtYRHdATkyhKBSUbhSvO8d65rX/6TQ+3jllV8p0kzU+JxZIjtTh3qCzmvmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OfiO5r1F;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ADVk1PwO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F89660A2621;
-	Mon, 28 Dec 2026 02:57:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D72FA606A686;
+	Mon, 28 Dec 2026 02:57:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OfiO5r1F
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE7FF1F000DC;
-	Mon, 28 Dec 2026 02:57:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ADVk1PwO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECD6C1F000DC;
+	Mon, 28 Dec 2026 02:57:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798426628;
-	bh=tH9j8NexVDr+KFBRAJTmFpSiDRD0EQCiZ72H6tNkKjM=;
+	s=k20260515; t=1798426631;
+	bh=QQgA7MNYeRW8nvhLLSHSGcN6bb2uxVJtVTaMDIPcmF8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OfiO5r1FZDnnLJacBs/fObLq2MX9XEbN31ZDSnAFxQI/lTKEW/9a20+bjdW8pPmy+
-	 /OAdonNDmbTkmyY9BIjZRuJ/GbkalA07YGe4H8MdfuQYj/75UuIsHady+6S+gKbfos
-	 PBdejDsG1S/flYPPt4rbmtwZncIHZuUfH5gJ3MgodS2c7TRdZ55085nfWXHn9x0OC3
-	 +XzXpb6jcsQ3+3qyy6ngTxKPgUptgz3epyjYw1K9LZwXgc+FhUbiixkOFyVDi+xNGX
-	 8fxvT2wRYhKP0t8carmuKtLD6WBQaOAWFVbRQdC6RfOOPOYDmzYKBAjopl/FqeA3h6
-	 cc2/lUfoQ4rTw==
+	b=ADVk1PwOxJcIF/P2wnIoYArTxggCTDunCZSdBEZrqpHIrRtN/3PornWt4EQHMgmhr
+	 E0BnQVg+olrta0oyRA5xn/VoTm/dMiLel55SZWQFENBXIW9Db4mw7WeHgWnQdW1P1V
+	 LXiaVjCqWbHlgdwc98USlCaB3W0iFoc0l86tUB2DX3p8p7ROUoOz9hIyXf0bry5C26
+	 Eic8aEVx7GcNUH5w/HHMLTVWEXlcFP15VoTm03TFEOOKh+JI94mamxmYTaBbDuula+
+	 PP2LtBycxlClPNPrUc+CsiTIoeAnFcPufpTQWUG98+IJa8KdvIRcZz2/Y0mb5idDox
+	 8q36ObCKqoSEA==
 From: "Martin K. Petersen (Oracle)" <mkp@kernel.org>
-To: "James E . J . Bottomley" <James.Bottomley@HansenPartnership.com>,
-	linux-scsi@vger.kernel.org,
-	Nick Spooner <nicholas.spooner@seagate.com>
+To: linux-scsi@vger.kernel.org,
+	Po-Wen Kao <powenkao@google.com>
 Cc: "Martin K . Petersen" <mkp@kernel.org>,
-	Damien Le Moal <dlemoal@kernel.org>,
-	Niklas Cassel <cassel@kernel.org>,
-	Hannes Reinecke <hare@suse.de>,
-	linux-ide@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] scsi: core: Fix cdl_enable sysfs write reporting success on failure
-Date: Sun, 27 Dec 2026 21:56:44 -0500
-Message-ID: <179788642736.1776527.3969271084866476866.b4-ty@b4>
+	Konstantin Vyshetsky <vkon@google.com>,
+	Randall Huang <huangrandall@google.com>,
+	Peter Wang <peter.wang@mediatek.com>,
+	stable@vger.kernel.org,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Bean Huo <beanhuo@micron.com>,
+	Stanley Jhu <stanleyjhu@google.com>,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	vamshi gajjela <vamshigajjela@google.com>,
+	Chanwoo Lee <cw9316.lee@samsung.com>,
+	Hyeoncheol Jeong <hyenc.jeong@samsung.com>,
+	Shawn Lin <shawn.lin@rock-chips.com>,
+	Stanley Chu <stanley.chu@mediatek.com>,
+	Can Guo <quic_cang@quicinc.com>,
+	"Bao D. Nguyen" <quic_nguyenb@quicinc.com>,
+	open list <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH v2] scsi: ufs: core: Validate CQE_UCD_BA before completing CQE
+Date: Sun, 27 Dec 2026 21:56:46 -0500
+Message-ID: <179788642730.1776527.8368474050795182279.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261209181739.10532-1-nicholas.spooner@seagate.com>
-References: <20261209181739.10532-1-nicholas.spooner@seagate.com>
+In-Reply-To: <20261209072155.24354-1-powenkao@google.com>
+References: <20261209072155.24354-1-powenkao@google.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -68,22 +79,27 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-On Wed, 09 Dec 2026 11:17:39 -0700, Nick Spooner wrote:
+On Wed, 09 Dec 2026 15:21:43 +0800, Po-Wen Kao wrote:
 
-> When the MODE SELECT command issued by scsi_cdl_enable() fails with a SCSI
-> error, scsi_mode_select() still returns a positive SCSI result value and
-> scsi_cdl_enable() passes it back to the caller unchanged. The positive SCSI
-> result ends up being reported to user space as the number of bytes written
-> since sdev_store_cdl_enable() returns any non-zero value it gets from
-> scsi_cdl_enable(). Therefore, the write appears to succeed even though the
-> CDL state of the device was not changed.
+> In MCQ completion queue entries, command_desc_base_addr packs the UCD
+> base address in bits [63:7] as CQE_UCD_BA and the SQID in bits [4:0].
+> 
+> Both ufshcd_mcq_process_cqe() and ufshcd_mcq_compl_all_cqes_lock() test
+> the unmasked field to check whether a CQE is valid. If a misbehaving
+> controller emits a malformed CQE with a zero UCD base address and a
+> non-zero SQID, the unmasked check treats it as valid. On UFSHCI 4.0
+> controllers, or on any controller before v7.1, subtracting
+> hba->ucdl_dma_addr from 0 underflows in ufshcd_mcq_get_tag(), causing an
+> out-of-bounds LRB access on v6.5-v6.18 or a WARN_ONCE() on v6.19+. On
+> UFSHCI 4.1+ controllers from v7.1 onward, it can spuriously complete
+> cqe->task_tag.
 > 
 > [...]
 
 Applied to 7.5/scsi-queue, thanks!
 
-[1/1] scsi: core: Fix cdl_enable sysfs write reporting success on failure
-      https://git.kernel.org/mkp/scsi/c/d4e1f3990cec
+[1/1] scsi: ufs: core: Validate CQE_UCD_BA before completing CQE
+      https://git.kernel.org/mkp/scsi/c/b3e9ce5235f1
 
 -- 
 Martin K. Petersen
