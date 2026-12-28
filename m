@@ -1,49 +1,130 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.155
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798501206;
-	b=h6+89P1UpGQ0Yc3Csvt03nwxGAZkFJ2MO4I+HPoXvpX9VeVQntW23Ps5OmX3hhFbtnJf
-	 nvL6Hom0KDAG7YEwqnM7sMwrV3H1oFFVOKZ+mLNuqyfOLJum9ErK1VgTwXpubsrPJhb6n
-	 P0bp4W/xvLO8lRwBPpIDEcAmIQqCPSJ9aDFvqvI31nGrzLKUquTs5HsbByZL/T2/8q3w5
-	 Yf1izbile9mGPL7L4lZEB6asd1Xjs+NZX2w/x3L8GedcL5Y4c5PRyTkis/j1rgnEz5Ve1
-	 L4a3Ea+hO0RvRLZgnxTTzyW5SUzhWDYdkGtVkcYDkJJ0gioypFGYH0FStFIhNxRN8jw==
+	t=1798501492;
+	b=Ywj41lI83l2sHbmtYYAYBroC5OcDw1K6aLTEwnKxSQssIEynNIyFYugLlPN8yXEk3pVH
+	 8NxVf5h1zLQDW3i5T+8MX18XwveDyRckqlDXGEbEoaKUP3qVXwMbGhCiWjxqDcT1ueCwM
+	 Mhl2kULdgPEZCU1Zg5nmE5J307DvoHzpbXizL3dWKTH3LNjqtzcxRyAy1OBzd0pJ8EX6g
+	 KqBGBS8KVUImH6B616RWr9Rb6sxhv1SxVkk7RT68XwlWX2l6atdZWxH1phjP45fJ3lPRR
+	 r8Z9A8tekiinF+8fpFqpn8Nzow4ba8h0JWMhlZQMroA+C5auGYAqTw9OE9yAt1AY8Cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798501206;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=nNBfGltfRQYtssyKCkQIgUp2ex+cvMOrqwkPqcDItGg=;
-	b=2RDMSjRQsieI/8oxhmy05txyXXk5smTm8qMpFJx3EV9hbIMvBOzgqF5jFYoBiLdSaYe6
-	 9HvHyVGU1spwWnS37Pp8Zy/IFSBDM/C9reYxTXsugM1AyRKpO9CUP+6UC3aCgeLqZBOiW
-	 NjLimPJZAwUnoBJd8yz977izWBrGkvYN5AysdLb6I02zVuXMh210UoYaiPCPEDlEOBTDv
-	 siYzgZ4VWsbyD0DbwTrMpGUHUH5qlXyUs1t5xP0nx0xOvxQNB7Fx8ExSOT5ZGIAH4gKb4
-	 XTQnCOkQpcRQ/O4Ltz7ANtPFxGbWqsQEMejZ1DA9fHYODoIi35QZ2cdpFSE1o2Hwa/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798501492;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding;
+	bh=xUI1MCCmiEvCtOmMQcp5D/IDJEzyoTa05snlyCZoK/U=;
+	b=1QMcAos5WYcwwNPqsQPKwyKQIZFTR7DxxhHq8Jy7cd1gb2BGv72KXc4cXnlt3qIdWg7q
+	 EZp6s51HP+rH5WKJ6Ia03njx9Su3OIbFjX+7cYxkeT0lPhwF7aH9k+4hCX+Doh9+ETZ2I
+	 /u0F548fYL1ImW2eg8j8spiFqBOq3ZJqwG92B8mZkjf9h08pSpUVBjzglTK+OkvY4+KBM
+	 c97wsKKIAWlqiC+UdrciDzBBip57+b66GrT97GmWfN+PLy8KeZRJr1/pt2ZSSHrEUfOYp
+	 wvmoDzDbsZt1C5vvGomDRTKjlyKiCbCpQ0nxvz1G6r8FhdHYJLdVIvDdXHZ1Y6TuIYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UUCbDq32;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=fastmail.org;
+	spf=pass smtp.mailfrom=fastmail.org;
+	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=bFW+VlYS;
+	dkim=temperror header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="NeHH/2/e";
+	arc=none smtp.remote-ip=202.12.124.155
+Received: from fhigh-b4-smtp.messagingengine.com (fhigh-b4-smtp.messagingengine.com [202.12.124.155])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8461C606A31F;
-	Mon, 28 Dec 2026 23:40:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CFD3606A335
+	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 23:44:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CFD3606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UUCbDq32
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10A521F000DA;
-	Mon, 28 Dec 2026 23:40:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798501206;
-	bh=nNBfGltfRQYtssyKCkQIgUp2ex+cvMOrqwkPqcDItGg=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=UUCbDq32dkx5x81FXbv+l/itkNxKSWY0UaJivWUOyFEiUd3sStdSdUwJK9QnBUAeh
-	 aNnIJdhr17e2ffFSnTtmKKeYOzo3ZFtxp2wzhPJUI8MCPHsmlK+ROrfyPuQ/nNQNMa
-	 wCBqjIxVIBXMjvPiWnd9rNeA/vST82AijJ/Hu/GRRo5VBsD5e2Qy/ukYyvHd+lhAmF
-	 ZyP4WFdCC7VdnH037/GLY1uvQeJ7AXoAAcr3TLd8ExBTDCs84LxCr1ZR+QpA2oXYss
-	 BxM81CGsJqHdEZRoPFPTp6Bf0YsLxWxgfQGM1Y5zkaRpH4tZYmOKDmZWX7lvX8yLvl
-	 MM5BAxx5P8+pA==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id F3D58393106A;
-	Mon, 28 Dec 2026 23:40:05 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=bFW+VlYS;
+	dkim=temperror header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=NeHH/2/e
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id B818C7A0167
+	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 18:44:50 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-02.internal (MEProxy); Mon, 28 Dec 2026 18:44:50 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.org; h=
+	cc:cc:content-transfer-encoding:content-type:date:date:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to; s=fm1; t=1798501489; x=
+	1798587889; bh=xUI1MCCmiEvCtOmMQcp5D/IDJEzyoTa05snlyCZoK/U=; b=b
+	FW+VlYSD5aRTSqAoXJKZKQjUWdTVuOWw3//JEGsjTHH8CxF63UAHZZnBH/ysBYRF
+	5Ec+ff8/6A/B6fHgm4/xn5z3j17Z1fxLn90a20ncpldEDdNjVq/nLzOhnvXf6LCg
+	yn/70HnDkrEBdqM8yVFlRlk3YGFv2MeSNer7gXBHEN+TiWfM1AHi+MndGL1oaGQK
+	MimqY3xjGZ5lnygrhBSzR6sdZNfYCekF5+7RQELqW/+aZGT5V+Gw4q2U5nnaOumK
+	eO4brDUW3/QG6AB510VyafAF8VwjY5BuWAhjZxj94Go+3KobXj6JDFOZ2LfPnA85
+	xlBaHkH38h999pZ4vKhXg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
+	:x-me-sender:x-sasl-enc; s=fm1; t=1798501489; x=1798587889; bh=x
+	UI1MCCmiEvCtOmMQcp5D/IDJEzyoTa05snlyCZoK/U=; b=NeHH/2/eNyXqWnfDg
+	tg2OSFBe1q0iw6DXh/3bevhoX9dzEq9QOmhc4RSkXcbXiOEf8zPofLnPB8iyLG+6
+	QQvwqXqeB7RgDt+SuQUdzSXEoyUBjHrkDkGfbD89n/G6vN5g/HidhPdqkWVqwY3b
+	kco3E/rmlbbRN7j7XO+pXNyUHcTmzvgJ9GUoL1rPa834j7kI/39Obnn/0qwmEG2u
+	OfOC44XUdbW5H9tqvOKL5MJtY9i7P+sdGhtYShkLGhHPZnnLgrpsD00CmnuTy2S9
+	c32X+mYNEcCIIox6RhkAEZHMckfaLD1jVvdZoy7KhaSOtp1FoR6Zgu0abM4Rg2Ou
+	rD7Lg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=fastmail.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1798501489; d=fastmail.org;
+	mf=PGljYkBmYXN0bWFpbC5vcmc+;
+	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:XYIPhOZODCcBD0JhYT2eKfDepsG/6yUAXHjccLZNO9mol3X
+	DebbjO9pw8aGGAmtATzRASxcKaoMVw6wwSIRZLXDC5Zv53aFwROZtEjTut7EVHBR
+	hnmg2G5bYoVRMO5EqDxDdwDJ6sWF4+HjVXr8E2jco/bxkYyIWKb6onsQ2fZ2Hktk
+	q57pnk0PkLaFstgMzmLpTNz2LN37U1O3mFIQSlO8rBZePfWhHUkok+0C17BWX1lq
+	Q6oqDqe8BSw/iMvfP0khSQn/qt7ed3ph4iLZxLHt6j489fe012kzTLmQGTAgUmFv
+	UQjPQ48VSozFqgnr4FzfcSPXrrh/eoOH84yWdog==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=11;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:9UeTTiQMZoYFcQ/4oEbBywXHDUb+jvZ5dogKEZ+JUb4=:xUI1MCCmiEvCtOmMQcp5D/IDJEzyoTa05snlyCZoK/U=;
+X-ME-Sender: <xms:cPQya9bvP06fJ5XFpKIE9IqnuAKR0eRFLTZ_4y5CfLNcU5G-xwKHIw>
+    <xme:cPQya8gz-prcR5sFbLJGoLM0wY504rgM2XHL9m-Tsy6DeRI--KZdRBj82gFxt1-36
+    rNo9VcHYP3N_ebx0EQd8GjCdUU8CaGMdCLExsylcoe_Zc9IylKj5JtL>
+X-ME-Received: <xmr:cPQya_fJBr1CK4cZIUNxq-EaxJEIU4cRNcqW-D-8wYWHLYvC_rUfw-qBIIpJCy5c>
+X-ME-Proxy-Cause: dmFkZTFw7JwLUBK9Ffn0+DcEqnb3Yt5KdGOSugBDRirxHCqb1CgSetnzLSD4gARYTNxuWG
+    EU62aotFU7ltG6fCJ2kAL+D0nszeGJnmznQNcqpSacH2TBwkH8ooZigBlWfhZckKovXzwp
+    vF8e2nqi1DiC1Swmxbf1q+ISHgn6zcv23KU9jOa6mr4tL0I10fIeC7gpkUe7Nt0towRJrP
+    c9c3WBYEFNNo/QbjzLxzivIZPMDrEWpMtxyR0vZRXzFwgKuhe9UCmk6UnsFR74TDFYqnvy
+    bKYKzP8enX4CSm1U11CiwvcNbnbkSiMox5C3TQG2uloHAMsqORSdnL6D6GHrhfvKj1bvrO
+    FNJ1/CreWoVYBqxZkSP0Mf1QY5ZIB9ES0HKs05UghkOJpwmqzzjFc7Ng7EL+8CNWvWkI9H
+    4dZGz3iGL88MHY2x1H/fCHdij4FdIEHgY5oRiaREvc/9wFuQepnPpdTswmjwTkZYBg4Ui9
+    1BecJm6E2K6FMMGyXHjK2Y+9UqcY/dIStZ5zFOTDkml7zY9S2Mmvtpa4FLW5mQeCCYP+UL
+    1p1jL3XWpQvEexN0M0srGJjynB2BJBonFZPrL6ormqkLZwSqsNyIrZoa/Sc9MhO0gRHYQF
+    QG/IFXPhjOTrteis776p3/P4IOmpgBmCdZFGLfZUn8oYxDK4DNowRpWAKHIA
+X-ME-Proxy: <xmx:cPQya7lmdkntGr2Ch-2XuGR_1vv8kMSZiOvLL8EUQba5Oa_vqcu7Gw>
+    <xmx:cPQya0wUMEWvQ_dAi8LLRZ-Em_nJBLyhHFx79JTqfxa8iBCT9o4_-A>
+    <xmx:cPQya-yLMqvzGWbid_Vot-fi8Eg00GI9qp5JysFKGCMPHJuBnCLGCw>
+    <xmx:cPQya0WmtYzrPaVZ602D4uwk6fN2bZOhxHsSFcvCpcZfun1d-WhTSw>
+    <xmx:cfQyay5eR4m0H4aDQEHnssx7Z_8KNsMJ-u4kMwPOwOBPz2UPixRtQEF6>
+Feedback-ID: ib53e4b78:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 28 Dec 2026 18:44:47 -0500 (EST)
+From: Ian Bridges <icb@fastmail.org>
+To: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Stefan Metzmacher <metze@samba.org>,
+	OpenSec Intelligence <security@opensec.in>,
+	Namjae Jeon <linkinjeon@samba.org>,
+	Paulo Alcantara <pc@manguebit.org>,
+	Tom Talpey <tom@talpey.com>,
+	Hyunchul Lee <hyc.lee@gmail.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-cifs@vger.kernel.org,
+	samba-technical@lists.samba.org,
+	stable@vger.kernel.org,
+	Ian Bridges <icb@fastmail.org>
+Subject: Re: [PATCH v2] smb: smbdirect: size send queues for RDMA I/O without MRs
+Date: Mon, 28 Dec 2026 17:44:41 -0600
+Message-ID: <20261228234441.4104168-1-icb@fastmail.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <CAKYAXd_iVKD4nrV=ky6=TAsE4YzL3quG8D3KjkwukO0Vxe=xaA@mail.gmail.com>
+References: <20261227145653.4382-1-linkinjeon@kernel.org> <20261227215021.265381-1-icb@fastmail.org> <CAKYAXd_iVKD4nrV=ky6=TAsE4YzL3quG8D3KjkwukO0Vxe=xaA@mail.gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -54,45 +135,11 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] Revert "r8152: Use BMSR to detect the link state"
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179850120454.2065759.16492729939769862892.git-patchwork-notify@kernel.org>
-Date: Mon, 28 Dec 2026 23:40:04 +0000
-References: <20261221024059.3427569-1-lilinmao@kylinos.cn>
-In-Reply-To: <20261221024059.3427569-1-lilinmao@kylinos.cn>
-To: Linmao Li <lilinmao@kylinos.cn>
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, hayeswang@realtek.com,
- nic_swsd@realtek.com, hsu.chih.kai@realtek.com, mail@birger-koblitz.de,
- vladimir@vtimofeenko.com, sashal@kernel.org, regressions@lists.linux.dev,
- stable@vger.kernel.org, linux-usb@vger.kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
 
-Hello:
+On Mon, 28 Dec 2026 19:43:41 +0900, Namjae Jeon wrote:
+> Agreed. Would you be willing to send a patch covering both paths?
+> I'd appreciate it.
 
-This patch was applied to netdev/net.git (main)
-by Jakub Kicinski <kuba@kernel.org>:
+Yes, I will send a short patch series that covers both paths.
 
-On Mon, 21 Dec 2026 10:40:59 +0800 you wrote:
-> This reverts commit 85b4bc79dde77aadda0929a22f3532b208a3e1f8.
-> 
-> With that commit, the carrier of an RTL8156B never comes up: the link
-> partner sees the link, but the interface stays NO-CARRIER. The commit
-> turns the carrier on only when BMSR_LSTATUS is set, and PLA_PHYSTATUS
-> only triggers a recheck, so the carrier stays off if BMSR keeps
-> reporting link down. The reporter confirmed that reverting the commit
-> on top of 6.18.68 restores the link.
-> 
-> [...]
-
-Here is the summary with links:
-  - [net] Revert "r8152: Use BMSR to detect the link state"
-    https://git.kernel.org/netdev/net/c/0c82fd813518
-
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+Ian
