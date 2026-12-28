@@ -1,64 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798467138;
-	b=nEtfGr/laRIx/L+4fE63sn2oqckJ3iJTGnM+WO7g+d84+QjroWIvPKF23e45aMB++HVg
-	 hrJLmg9D0c09K602F+g6T4DhiWWqzr0qm62pJcxazM/RUil5VfjaPaTU4IkH8C8eXfGYF
-	 seiSfEuRF2i3IdZtDLm3FPTTizsLLGNXfW/nG3523zBS4LevYk7X+UDh989yNr9O7a01I
-	 rXVRSXE6vLvRx+mWMKghZ6Bn1nG9mWDRmY5MbpbTmq+LwWqxZEUZ5cEv9d03So0G71iqv
-	 +V/bBQ0w01220d5v3PVP+pjSbAeUe+X7b/W9TfSVCKys6x3OGXEpqKRSqYl8zmSdx+g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798467138;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=or/rw1Rrgs0EtlK4WCsYVPNvasz8QqBwJOd9M1c+CLQ=;
-	b=SfV9PWZmoqrfndxJr9DJl4lAFNStxBxGqUjuZKXffIvTVtSr1MRlT+irKHzMy2YQgAQw
-	 zxcNTgzzln99aodyDotRLeibrJGC5PM8i3cWGniFDF1frBPiVUA/rGWQatQ+gsN+fCFgY
-	 yF/G0Z/0IU/pehND+uHbemVSTNGkbCt5Otfjzr51iAYBcaORw7LOfG+OuOrGRXZd2VMsr
-	 g9+XJTBiaafDso4T4weAZqYqowLuoSESRK1URfxLJDWr6YcdbHo9FL0w4Ujl40XHx/1H0
-	 x/EkaU/dEoilr51+N68Un0YLfiMVL0Ws8oj6mZxYLpJNW0mFiv8fMcrs1NTA0lMx/TQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EG6OHSkt;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798467771;
+	b=RqFyaG5pJcyiAy/upxFSG9b3LlEbDRmIAvrq5+S8eeVYC9EP9CbAf/cvQn9a1B8/i3y9
+	 0E7dJ8tFJwKLwQezy6re6dm5v67a0ZSTrb0ttoMmEUK7+iGg+GrjFtTvTJPCAGGTaeRob
+	 0TovSi06ZrjbRF5HTLxduhcGAA4dSkvlLvE/NixvYW9fAQ7eX7XNArNP5WZyNUEMhHW4W
+	 jUfAh6fwKT2LWzR+8WdgfWawuyQ/y0C+BMvRj0iE7LmBMMsM5ZrcGxjoXJclgi+r9uIBQ
+	 ySzBX9sy8HtRvFL/abOi/LSEt6DjQ+o8/P39/g53dTgs79i3ISlF+6oXKmhn8+1DQ6w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798467771;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=WbCtdf8JAakGmrsIEIEMhiv97P16QtwBmqIJcD4D+yQ=;
+	b=XrT6jYFLZy0nnO8T4PdygTGl52AFVmGgmsoaKz3oNllwbEJ5shuEoAimZdn2Jb/MhQns
+	 mPgswdDdecdlvaall+e5Ahb8EP5SLKcrA8HlO3Z1ZdXNMcWWDMitnYg+/xbi+Y0k2bjiL
+	 tJuCwa8oRKM7So9tZJXZZEtcui3CHLrItLDsY97uEaqMgCu66HPAYTW8OyLWlHXaNeAPa
+	 Y6Xea1LJSCX9CGeVTb3utyYHAolgs5mYwryT1V+RYSWd4ljWWh75ZgD3R1/FIAdAyy3+U
+	 jI8zHgPaXGYLXE129pbRElTAERz7m4A3Z0hvDRWnSkqWCRWfoGdfBQIKn084+dW7ANA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T9KUSxLr;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8941606A31F;
-	Mon, 28 Dec 2026 14:12:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22834606A31F;
+	Mon, 28 Dec 2026 14:22:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EG6OHSkt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A23BC1F000DA;
-	Mon, 28 Dec 2026 14:12:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1798467138;
-	bh=or/rw1Rrgs0EtlK4WCsYVPNvasz8QqBwJOd9M1c+CLQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=EG6OHSktWSTVeqh+4Kwh//GQnSSpoKz6Mw/KM396II/eK51dhkT1uqKLQXShFhP6V
-	 4PTvTYGb3C/Rd+oG6OG/50s+3zDY0yGVjSaRgdaIBCTbiy8WjliFVNEBSlLbViyLCa
-	 ldgqN4+e334m3NaU9t2saNcHSW5VrPRYOFlMMn3k=
-Date: Mon, 28 Dec 2026 15:12:52 +0100
-From: Greg KH <gregkh@linuxfoundation.org>
-To: Thorsten Leemhuis <regressions@leemhuis.info>
-Cc: Sasha Levin <sashal@kernel.org>,
-	"stable@vger.kernel.org" <stable@vger.kernel.org>,
-	Abhinav Kumar <abhinav.kumar@linux.dev>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	robin.clark@oss.qualcomm.com, David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Liviu Nicoara <lnicoara@thinkoid.org>,
-	Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
-	Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
-	Marijn Suijten <marijn.suijten@somainline.org>,
-	Dmitry Baryshkov <lumag@kernel.org>, Xilin Wu <sophon@radxa.com>,
-	Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>,
-	linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
-	freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
-	regressions@lists.linux.dev, Burke Cates <burke.cates@gmail.com>
-Subject: Re: [PATCH] drm/msm/dp: skip the link teardown after a failed enable
-Message-ID: <2026122845-coconut-slip-f121@gregkh>
-References: <bbf88436-5996-483c-a2fe-4a8d94a962bb@leemhuis.info>
- <20261225122724.9187-1-lnicoara@thinkoid.org>
- <f89f9ecc-bc60-4b5f-8c2e-d246bc64951b@leemhuis.info>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T9KUSxLr
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798467770;
+	b=ZAH/sxHqoB25xKoG4k4f7w+l9xWoTgOt9ui2Uu7BuSFXZ19/6fKAmfYXzq9wibFjfVDU
+	 I/swmJ6XNGooSogmO7rcEdmcto9OD9/xSVTYu8o/UQcsmpj81iQcr1nLORUCRJwyakaRe
+	 40chGdsQjeGZHJxBrnH58+2C4yzSsvS6iA9E7E5MM5y4/DXLDnQaa+p+BdcPNEs8+tZEd
+	 XUKUEjCw8RZTMCAVlI+m7SwstfvcMjr5QQy3tki2D2cpJFzNe2ScNPxX/aXhtsACpFxke
+	 xIbgkXuqrlmAfSAD1l88obh5FnkLwBxewTLlf+aByxH08HFTA6cxv5YVx5NYtLF3t6g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798467770;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=WbCtdf8JAakGmrsIEIEMhiv97P16QtwBmqIJcD4D+yQ=;
+	b=amdWFq0qYW5i7K364FmmVMFZNUtU28sRZ8UTlI3nCD08PncxZLOHZ6kse3NmW5blk15z
+	 Y2ddAF7e3jd50JWVR5qYBZwr95is3qB2EvQ5sa2HFSHhw518i5y2jXkmtRbnmLCOZx6Xv
+	 VQ6E2vPFCJWQqxJ5taOdkV8aIncODNvYZIpgrWiPMYmwj5v6/VQKqI0+/MF0vCdnHGfkK
+	 EMm7WO4dMRJPbm20pC9A6Oqje3PVyPPm40hQfmB3oPuBupKs3V1jRCVjSPA8xdcaY7DsI
+	 rIYGSlZ0AprQ7lW4vm2YFczpAMDcVnzHskLeE1yqKJhFZqvFk3++cvAtnhKVQyqoI9w==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 3AEAD1F000D9;
+	Mon, 28 Dec 2026 14:22:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798467770;
+	bh=WbCtdf8JAakGmrsIEIEMhiv97P16QtwBmqIJcD4D+yQ=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=T9KUSxLrmBZmFoJSTuKOqf9kgal2ojcQsrdPUsI7+TPJKScuxggkIIccw0jjfx4Vt
+	 tGKj8nF4XHPu3fnKf7xQh8mRYYGaxgaqa6vkXDgMAwt1TpH5Nk7Lz7Vzowc4XZqE6O
+	 Dz57mXO/d7+37jxV7b/mYXAzpIFBbQiiD5sbuM6bOg+G8uef+qwfcDR8BP/OLdMUEn
+	 WZ/2I8GwfOkEazDUflh8umQFRcHrK5zuO9qFJpXgIBotcIK0sFOcel45lTlWhGh/1s
+	 QxDtALlm6ZFJYHdIYPTloyP3pKd+a17T8EQhJiPp99YCgCRoy3ueIHKSZV8+QHVlu/
+	 HIbGwdc7+3TfQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 8D4C95837B;
+	Mon, 28 Dec 2026 14:22:49 +0000 (UTC)
+From: Alexandre Rapaille via B4 Relay <devnull+arapaille.atlr-engineering.com@kernel.org>
+Subject: [PATCH 0/4] rpmsg: qcom_smd: Fix GPS stalls on the Fairphone 2
+Date: Mon, 28 Dec 2026 15:22:48 +0100
+Message-Id: <20261228-smd-rx-fixes-send-v1-0-fe09cb9bc14d@atlr-engineering.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -68,28 +83,88 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <f89f9ecc-bc60-4b5f-8c2e-d246bc64951b@leemhuis.info>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIALhwMmsC/z2O3W7CMAyFX6XK9Yxat0lMNU17j4mL/DiQiaYsa
+ RES4t2XwjT56vj4fD53UThHLmJs7iLzNZY4pyq6t0a4k0lHhuirFtii6hAJyuQh3yDEGxconDy
+ 0EqXxXnltnKi5S+anW2Nfh5cuq/1mt2yg7cKawmCzSe60rS4xmezBzmtyDFe9G/4wmX/W2mh5s
+ cTEpZhno7F5H/qeyEkHymEPA1IFdENt02HwCvfVUp/HycTzzs3Tx//bKqa4jA1pq/ZaShd834Y
+ WKdQhRKNDx4ao7VXQnkgcHo9fQJ2BOyYBAAA=
+X-Change-ID: 20261228-smd-rx-fixes-send-0525add6d7ac
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Mathieu Poirier <mathieu.poirier@linaro.org>
+Cc: Loic Poulain <loic.poulain@oss.qualcomm.com>, 
+ Stephan Gerhold <stephan@gerhold.net>, 
+ Olivier Pinard <olivierpinard92@gmail.com>, 
+ linux-remoteproc@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, 
+ Alexandre Rapaille <arapaille@atlr-engineering.com>, stable@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798467768; l=2234;
+ i=arapaille@atlr-engineering.com; s=20261118; h=from:subject:message-id;
+ bh=XsDfgxxsWlBmbodMIIHzoz1AW1Mkh3gzpvj7zkIuvS0=;
+ b=OK0RAp0PaJ+/9ylOM/XtqzpsHlx4bPvl62776uKJMXOE6wJvb3Uup3jDI3TQVSqxXOB9E35ra
+ RCgeFD/XHFjCT16G6E8VfBhLZDmPJaz/IIxV4bnMpHROVBS7RJh6JFU
+X-Developer-Key: i=arapaille@atlr-engineering.com; a=ed25519;
+ pk=xskH/sIiNU/aZCeGeBB1TK/AuiG3MXlX0m2wMlbMl08=
+X-Endpoint-Received: by B4 Relay for
+ arapaille@atlr-engineering.com/20261118 with auth_id=1560
+X-Original-From: Alexandre Rapaille <arapaille@atlr-engineering.com>
+Reply-To: arapaille@atlr-engineering.com
 
-On Sun, Dec 27, 2026 at 08:14:02AM +0100, Thorsten Leemhuis wrote:
-> On 25.12.26 13:27, Liviu Nicoara wrote:
-> > On Fri, 25 Dec 2026, Thorsten Leemhuis wrote:
-> >> Sadly this missed 7.4 final. Wondering how many people will be affected
-> >> by this -- and if the answer is "likely quite a few or many" I wonder if
-> >> we should we ask the stable team to pick this up rather sooner that later.
-> >>
-> >> Burke, Liviu, what do you think?
-> > 
-> > Yes, please -- it is well worth getting into 7.4.y stable sooner rather
-> > than later.
-> 
-> Greg, Sasha, could you please pick up the following commit for 7.4.y:
-> 
-> 190629f1cdcd98 ("drm/msm/dp: skip the link teardown after a failed enable")
-> 
-> For the reasoning see the quote below or earlier messages in this thread.
+On the Fairphone 2, GPS over /dev/wwan0qmi0 stops working after a while.
+The port stays dead until it is closed and opened again.
 
-Now queued up, thanks.
+There are two causes:
 
-greg k-h
+- The modem fills the fifo and waits for us to say that we have read it.
+  We set that flag in the wrong place, so the modem waits forever.
+  Patch 2 fixes this.
+- The modem sends messages of up to 1197 bytes, but the fifo is only 1024
+  bytes. The driver waits for the whole message, which never fits.
+  Patch 4 reads it in pieces.
+
+I found two more bugs on the way:
+
+- Closing the port while data arrives can crash the kernel. Patch 1 fixes
+  this.
+- A wrong message size of 2 GiB or more is not rejected. Patch 3 fixes
+  this.
+
+This series needs Olivier Pinard's patch first:
+
+https://lore.kernel.org/r/43388c5c-6c23-428d-b14d-012fd629c5c6@gmail.com
+
+Tested on a Fairphone 2 with next-20261221: small and large messages,
+4 minutes of GPS, closing the port and crashing the modem while data
+arrives, and running out of memory. The port worked again after each
+test, and SLUB debug and KFENCE reported nothing. I had to force the bugs
+of patches 1 and 3, they are too rare to wait for.
+
+Not fixed here: if a message has a wrong size, the driver still reads the
+data after it as part of that message. If the modem closes the port in
+the middle of a message, old data can still be read.
+
+Assisted by Claude to find the bugs and write the fixes.
+
+Signed-off-by: Alexandre Rapaille <arapaille@atlr-engineering.com>
+---
+Alexandre Rapaille (4):
+      rpmsg: qcom_smd: Close the channel under recv_lock
+      rpmsg: qcom_smd: Set fTAIL in our half of the channel info
+      rpmsg: qcom_smd: Make the packet size unsigned
+      rpmsg: qcom_smd: Receive packets larger than the fifo
+
+ drivers/rpmsg/qcom_smd.c | 108 ++++++++++++++++++++++++++++++++++++++---------
+ 1 file changed, 87 insertions(+), 21 deletions(-)
+---
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+change-id: 20261228-smd-rx-fixes-send-0525add6d7ac
+prerequisite-message-id: <43388c5c-6c23-428d-b14d-012fd629c5c6@gmail.com>
+prerequisite-patch-id: 945514a0dfc33ac0ab5c7e4822a9ce7f5339b397
+
+Best regards,
+--  
+Alexandre Rapaille <arapaille@atlr-engineering.com>
+
+
