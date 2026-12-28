@@ -1,111 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798454564;
-	b=cudokfGuK72eYezW2Ia0yWxGwH112xpUM2raBXc1JhXfy7YoseuI/J/P/PHziZculaWJ
-	 4B0E0JOIuFGQQIARoAx4aw5Ytxb3fHEYQaMDjgpEduJQvQ09ewbsvAGMGjPpCjqoPX0nt
-	 pCi33w0yjhVByynTbinc0bSQni5HGUv++5t1eICDbzOQBaGh+AOFpi1hItVzn9aeQ3rs+
-	 aLoYbbn0ljVNEFgPDnw7vZAlyEdn9WwAE30wpmIEm0CcmOxFA2tCoLNbzwhXku1FoLpVw
-	 XxRwbinWSmx/gDLxnnLKj14h9YxlJQF6xMziQTvjXFMqXpWL3EzKZENGkTvoKLYNi0A==
+	t=1798454635;
+	b=JuLabMF/p5GRLBH6To/3p1XYZz6wL3YkcVG80m2VG7p8CDlZWm9XyguXLCwrrG0G1JBg
+	 vyZGOl0AhRDrZr9WOIea1M3VA7EvLqDeqPOxDkVY5Wfjdvl+6Eb5SRTxMcZseZrVxMfpm
+	 NuenAdXuBVXqFZk1fVpc1Bc8ogM4fklhKsePl0QBKg9l8nVCPXEGywSMZYLWPO/S7Zxx1
+	 hXrNBp/a2VbliAKM+SnSDXGsSkDNy5DCqywkpwB+zl7LbgzOU0rzdjdnC18/bjmMwJU+5
+	 0R0vuXPtUJprjfbCXvYhd3AchQqhDIkkRCn1bdppbnBVdxXS2bSY9WLt82KdzkKmavg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798454564;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=9uRx4OOALb8vOxITskJjZyBXtj2AEjP9c/0GwH5JFvw=;
-	b=WvW1w44PZE/MhPRhBhMObuiqdTYeTkd0qagFiVmJspqP3qBtVET98rxg2srEOYXv3dJK
-	 VxO9r9jT4O8caXCutqpk2ujW5XlXcFdUrxiJbW7cpXbwFqCp0YKlChhDvvu6Lfq+Dpwwm
-	 Q+gfo0JWOXSkaqkFqzfVQ2oR2vqPycCUnaWxWyLYE0UjR5dRC+EaIamCG1PzZMfWA0Xmz
-	 tV2DwhbT0Z95bJxi4uRDX38gwehtCJl9t3uiOcFSyhKgSYfOtYFimXGAdeQMLUlCzIdQ2
-	 s1Sy4j+RiRqxZV/HZYBev26bmdzEkFdd9PJx5Lw4kQkEkpI+XOhIBtS+PZAUmuuG1hQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798454635;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=+0uowaPcNA+QX5CwxjMzdH/NVBIVTQ80g/hY3sjf5mI=;
+	b=G99J7Mvkbh3AgNEeY9XanEEyAs8edZ/9f8yJY+88aobFnBn0JjQXzzpwuvgylsegRVb0
+	 23Hk8qx2AxHR91Lvi2pGm4mLGvyWHvqB5JikuIrJYcYoo8WuQKLk4byMjKLiDmNOHNtqu
+	 oc4V/zCFWekArDFIBoLo4kaR2ztNwEsvERcn148YI9/6PoqHQHDb98488tBBYF+gakWWo
+	 mpPQ6veGJLxHtlNI9geRj/9M+6HQQs60aA4QABbMsfRCfy3fGJPfO5vWkOwDiCGiBcyHW
+	 rsqhShhWkx15BqbUbB3KYU9c48atZtTC5u2/A1CbclGBmq7BA9b262Ma3+TJos/BlNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ohSVXaUL;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Q9yaMGt5;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OQ8W7nBz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 839B8606A31F
-	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 10:42:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 839B8606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82662606A684
+	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 10:43:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ohSVXaUL;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Q9yaMGt5
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BS7pO863597112
-	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 10:42:42 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=9uRx4OOALb8vOxITskJjZy
-	BXtj2AEjP9c/0GwH5JFvw=; b=ohSVXaUL7PQ6eMP5cD/qJuHCbuEpe8X3o13fGo
-	rprckNcvujUdvbw1XNh9V1DDRt2gejPpVP2MqBqTG5U9o9buv60Wi943aGuh8QZ4
-	qzOpSYp8oEVi8rBL/8JN0ExhGFGt5Ro8DyWWdQXQH6BrZOufotbFeW02xQq8e+uO
-	y2PtGpOmXcYbzfxnoMWgunWAS1uWEPBdIhLNI42hYmxNpM7TqUhff3OnY2vqdJVe
-	c9137wXWi1aEy7Gl99AYNo3GS5j9eguG8VcS8bw33ABp2TrHXfAemXR+h09TxefX
-	Cz+xALVxiN2NvhY4h2IY0rsMSpeoIPv+tdS6WL+5KxzcqnNg==
-Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jt4k6d0nc-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 10:42:42 +0000 (GMT)
-Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-95446817e16so983028385a.0
-        for <stable@vger.kernel.org>; Mon, 28 Dec 2026 02:42:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798454562; x=1799059362; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=9uRx4OOALb8vOxITskJjZyBXtj2AEjP9c/0GwH5JFvw=;
-        b=Q9yaMGt5uT8aQGiy8kG/KbZoOaj5W50+Sn9G50yAN2KxPtYKDXLiANdgQA8GYSSE0p
-         eQQRsMtf6QkMTirYLh7mOUNCzsJmm+LLyEEL0w3rL5LvW5DbwgjX8qmybFfZaZI19LaM
-         onbEBxkP9y3852TjoxXcf3QiDXOI8BOpiUIds91ekbYKMlrhrfLDAYShp9nP/b+YY1N/
-         F+Dw2xGPMTwq34RqvXSIOzCkXF1GuJQqieEKrNMAwvuOGUCBvI33bRVXvzRIuYOT2PBP
-         TU+1p1CGLoUruGqQgjySk2I8/uS7nFT8JS1nUZNPTCMFUwtxkWhZCa0Qb2H8tmwIfhbU
-         aw4Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798454562; x=1799059362;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=9uRx4OOALb8vOxITskJjZyBXtj2AEjP9c/0GwH5JFvw=;
-        b=amCe3bASSmj3Wfsh5oMi8kJj0vq9I01nc6aw+qX2an4J48hPguZMsq8D7JXXasrUPI
-         WnLVzeyBNLB2h/k5Eo+O1/wWW/4o8Akec/1HE8LXnqoL+nFfHCBtsda451pPjSsPKtfV
-         eAMomEzRSK0KNpc//stNW49EFjuZzL/k+o2WkCyCf9NpJMNJCnT64E3ftzBRl7+lP+Q1
-         Hm547upf9aDie28C1/ClQSR6PcJ2OqAdupGWsJSkTHqLEHxamY9FQDd8NuEnQqjqipVZ
-         N/4Zcl8izgddQq53YFG8rkqeVYpb8gD6mVM/KiZtrHQYMWn9aUSAuMm+xIwzvzDtxNn2
-         7nSQ==
-X-Forwarded-Encrypted: i=1; AL+hErGwkUPr9sripBnLiUfDeA/RePPI9d6JcqjHmybiE62KosFnAf5HfRFKKH2BQDvzKWe2UxGxlUM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFfJUNYLgEEJqBzyyWpxQGcWWH2SD3Hb1samGLnxLv9peOUT+Aa
-	GG/V31TtScAXDVEuzKFJA9H6c4CMCwf+/RzbAJoSdp5izP6Qat5OUmTaGUzF5McIyHWwbFWpSIW
-	9Ttqvbfs8Nn3iK3vLLDYGQ7FNM6Y4lecw69h3hLVUP4KXzcu4lPxCmhtm4Ss=
-X-Gm-Gg: AZFdTZfIGTZM9z3R58u6M+WMqDa/C6mHJrSPQoObpCE+b6KGRSChcx8Fdlee0s8+b+q
-	x2lm4iX1Pe50pojrFSRz6Wrnf5LY/AF9pIQaJqecPowLJhAsDrhUFlD/EKBtDzO+8c0yh4BzVD3
-	EMsv5XKnxv0/YsCEa04MCFB9hSYck35d0GeK9xqzSuNrvTcDugyoLPXA3D7DNKAi0vy0sAIffEl
-	6+zsNwq+b1BDDIpK0wCTwJ/HucYhBTs6vx9dMB95jfpf/LfSZEi+i+5krRJeiHNCDcoUylowXF1
-	V+0jXDlUtyTXwR4aCVL85G0fRuN415ZLm02PhsLY1Kv05abbZ6cKVjTcTdFt0K8KacYvTK9rlsb
-	m1NhlXPF0vVDM7y60ow8zplsaRo0v+ZFLoJrOUmyzgbwFokq2uADN9jjDrUGW+oufIgKZH1QSHv
-	yO9L0yv6syPqclmucpYaQjKq22MU5QVjSQQhvta/gm0STQxxyY4azRjUqlXz1HsAHiDUhBjqI/
-X-Received: by 2002:a05:620a:4453:b0:94e:31fc:28d9 with SMTP id af79cd13be357-9562c002a3cmr3381976285a.53.1798454561713;
-        Mon, 28 Dec 2026 02:42:41 -0800 (PST)
-X-Received: by 2002:a05:620a:4453:b0:94e:31fc:28d9 with SMTP id af79cd13be357-9562c002a3cmr3381973985a.53.1798454561216;
-        Mon, 28 Dec 2026 02:42:41 -0800 (PST)
-Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c5c67080e2sm3096603e87.1.2026.12.28.02.42.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 02:42:40 -0800 (PST)
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Date: Mon, 28 Dec 2026 12:38:13 +0200
-Subject: [PATCH] usb: typec: ucsi: fix use-after-free when registering
- again
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OQ8W7nBz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F39B1F000DE
+	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 10:43:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798454635;
+	bh=+0uowaPcNA+QX5CwxjMzdH/NVBIVTQ80g/hY3sjf5mI=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=OQ8W7nBzYxAktrE6RJR9yy3w1gvxgU+OLcwQBcYY1BzD9iYlabykdHnwfWOJHV3IV
+	 hVPQVvzESK5j54emHhfgsAOvcjGmpQVEJyvJrsiKljQW3+bJvNk/ucElgHpm58iixx
+	 tYZ3HYSsASehK7EmpaV/l6XJ9Y7CGUyWY4nwv3I63YHnipK8q5Ho+IHLGFFsc27cKd
+	 oPARVcO91EaFGzlQVBOW9xSKRmiUpeG5nqZGae8LMDS6jpepyrDyhlDZ8ZPigHaLL+
+	 rp5ljMEuo1vDXOR3Pt1mrmE43pHWLj79/sm4VHrzoOC3CoLvRKitX7Awt5ezGTDIKQ
+	 HMwFYZX2N4enQ==
+Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c530a7692bcso598769666b.2
+        for <stable@vger.kernel.org>; Mon, 28 Dec 2026 02:43:54 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEQ5hYSaZrejQk1g9uR8ABitN37zMMoL6ThCldGQfxAB6gIzD+kGBihLoZx58rdqcaPpL+qs+c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH1Df8C/43P2slgShefCMm1uRtWH+s4HaCT7Jd7Hc69gG/yVnZB
+	HaCgnztaiEr6OTLBAADXy/rUB8Jb6g52DoUUMZYMFMhcAMInCGqRscNJJJ3a7/ZOCXHRluzw5xJ
+	H4VEfyJKVr3I2t85zs2Yagx+E7BI7nCI=
+X-Received: by 2002:a17:907:7296:b0:c59:890d:92d4 with SMTP id
+ a640c23a62f3a-c59ea802023mr1130192066b.9.1798454633688; Mon, 28 Dec 2026
+ 02:43:53 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -115,115 +59,105 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-ucsi-unregister-uaf-v1-1-42e75ef806e2@oss.qualcomm.com>
-X-B4-Tracking: v=1; b=H4sIABQ8MmsC/yXMQQrCMBBG4auUWTtgRlDxKuIiTf/UcRFlpilC6
- d2b6vJbvLeQwxROt24hw6yu79IQDh2lZywjWIdmkqOcg8iVa3LlWgyj+gTjGjPLKYbLkJFjL9T
- KjyHr93e9P/722r+Qpn1F67oBKHvI33cAAAA=
-X-Change-ID: 20261228-ucsi-unregister-uaf-23a17dfefab2
-To: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Guenter Roeck <linux@roeck-us.net>
-Cc: linux-usb@vger.kernel.org, stable@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1889;
- i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=n6sBkf8FQfoBqG4YyBhkHna+LTuaRCuBEQVVgMT3BGA=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrMj0c/OMQKpOr4ixU71KelePUGU4sI6JUZY7jZ
- qYbgTiiLrCJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazI9HAAKCRCLPIo+Aiko
- 1SzEB/9hY/IAxJ95d6IaI//VW4Cns1zot/V+wD1haeY2aecjmALNh3ocEotCAdX48C3v0r8LXdQ
- XAnRNNl9+63b50Yg5lMhtk2g2gz+i96prdqhiERXzJOTZk53cTRaKH7/ozp2O7WTbcqUvNGX0GK
- B1HLjKWGKbMTslkAoxQfZlo6zAApzxkDCNiM5BqFYWzd75xqQuRv7fjEGbbAE3n+wWIalcwLqgZ
- 4ISeCCWu4kv+syY4rolDpK3qYl8YY9VzwWVQCBcrNM/Kjrzi4sAhd0jzbsQvLGBu6HY1pF/ZLad
- y4RFcbiVUrbIPWloXTibTKtTeHYilesYgOGe30R4sckpiVH6
-X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
- fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
-X-Proofpoint-ORIG-GUID: r4-umz164VC_MfosNUle6i5hCZxSwT2A
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDA0MSBTYWx0ZWRfX20jbAmsnzvQg
- Zo4C8OaQZehkVYEs8MjhI3B0IKgYdHDfq40vH3tQZVx2OgpRQgFyiBEeQttLYPDdKyoB5UE8NvU
- ipY6rAjkmQNa3tsEDd0Y3YY5AisPPlE=
-X-Proofpoint-GUID: r4-umz164VC_MfosNUle6i5hCZxSwT2A
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDA0MSBTYWx0ZWRfXyVL6b1GqPFpU
- t9PtCDWW3s0fVBx59B+UOKpF3YBs/DSxbc2aa7nDOPfYETvwao6FvX9sbgv75uwXgDMiVEsG2Gw
- 7AqRfDaq3C3YtmsCM2Iv8KnAJ+mP9p5YifpZtlLQLPy1KBrO6CPldxTKii97Sq285/G359v+5Te
- 9Jy3tJ3Y4E52rAHVieznfiHPAU+8GWkqx5Ob8Ujuv3QyGu6FjKXuMFggRxfbcz6liUL+1AZNT8l
- WM64dZa13htTR0kh9BYOO5qStO/nIa4UAgzNaOsOag7SGYw6FjpuowW/aseXE1X387lW7XjLEH8
- LCFxuZikqr8rho9lQH/84IqSwr1v3IrdIYL1dqVylk3Cpf8EMGHFCKk3YaTCncLurwNz3O1c5Cp
- ckCq3ra24X0qNBJF+mURLoeiuZmMld5oppENc0W3U0Z9TvGY2UHwHu3mmEkrMeaIG1lmMKsq7dA
- MBS8yLmpNv2upQ0xvfw==
-X-Authority-Analysis: v=2.4 cv=Nu9E4MdJ c=1 sm=1 tr=0 ts=6b323d22 cx=c_pps
- a=HLyN3IcIa5EE8TELMZ618Q==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=F0MPXdpvmRGWSiH366kA:9 a=QEXdDO2ut3YA:10
- a=bTQJ7kPSJx9SKPbeHEYW:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-28_03,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 suspectscore=0 spamscore=0 adultscore=0 phishscore=0
- impostorscore=0 bulkscore=0 priorityscore=1501 lowpriorityscore=0
- clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612280041
+References: <20261227145653.4382-1-linkinjeon@kernel.org> <20261227215021.265381-1-icb@fastmail.org>
+In-Reply-To: <20261227215021.265381-1-icb@fastmail.org>
+From: Namjae Jeon <linkinjeon@kernel.org>
+Date: Mon, 28 Dec 2026 19:43:41 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd_iVKD4nrV=ky6=TAsE4YzL3quG8D3KjkwukO0Vxe=xaA@mail.gmail.com>
+X-Gm-Features: Aa3M54rS4o1mZmKHOxRkUIUnKUrmz9MDBWkZquq542m9nQQVlSKpq6g5nCa2drU
+Message-ID: <CAKYAXd_iVKD4nrV=ky6=TAsE4YzL3quG8D3KjkwukO0Vxe=xaA@mail.gmail.com>
+Subject: Re: [PATCH v2] smb: smbdirect: size send queues for RDMA I/O without MRs
+To: Ian Bridges <icb@fastmail.org>
+Cc: Stefan Metzmacher <metze@samba.org>, OpenSec Intelligence <security@opensec.in>, 
+	Namjae Jeon <linkinjeon@samba.org>, Paulo Alcantara <pc@manguebit.org>, Tom Talpey <tom@talpey.com>, 
+	Hyunchul Lee <hyc.lee@gmail.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	linux-cifs@vger.kernel.org, samba-technical@lists.samba.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-ucsi_unregister() frees the connectors, but leaves ucsi->connector and
-ucsi->ntfy set. That's harmless if the instance is destroyed next, but
-ucsi_glink and ucsi_ccg register the same instance again, the former
-each time the ADSP restarts.
+On Mon, Dec 28, 2026 at 6:50=E2=80=AFAM Ian Bridges <icb@fastmail.org> wrot=
+e:
+>
+> On Sun, 27 Dec 2026 23:56:53 +0900, Namjae Jeon wrote:
+> > credit can cover more pages than fit in one WR. If ib_post_send() fails
+> > after posting some WRs, the error path can free buffers still in use.
+>
+> This error path is still there with the patch.
+> smbdirect_connection_rdma_xmit() passes NULL for bad_send_wr. On any
+> error it unmaps and frees all contexts of the chain and returns the
+> credits, and ksmbd then frees the data buffer. When ib_post_send() fails
+> on a later WR, the device can still use that memory for the WRs it has
+> already accepted. A full send queue was one way to get there, and any
+> other error in the middle of a chain still leads there.
+You're right. This is a pre-existing issue, and I think it should be
+fixed in a separate patch.
 
-Until ucsi_init() has set up the new connectors, a connector change
-queues the work of a freed one, and ucsi_unregister() cancels the works
-and unregisters the ports of the freed ones. The latter happens on the
-Qualcomm RB3 Gen 2 if the ADSP stops again before ucsi_init() is done:
+>
+> smbdirect_connection_send_batch_flush() has the same problem. It frees
+> all messages of the batch when only a later WR of the chain failed.
+Agreed. Would you be willing to send a patch covering both paths?
+I'd appreciate it.
 
-  ucsi_glink.pmic_glink_ucsi pmic_glink.ucsi.0: error -EIO: PPM init failed
-  Unable to handle kernel paging request at virtual address 00636f7270657400
-  Workqueue: events pmic_glink_ucsi_register [ucsi_glink]
-  Call trace:
-   try_to_grab_pending
-   __cancel_work
-   cancel_work_sync
-   ucsi_unregister
-   pmic_glink_ucsi_register
+>
+> > +static u32 smbdirect_rdma_rw_map_wrs(struct smbdirect_socket *sc,
+> > +                                  const struct ib_qp_cap *cap)
+>
+> This function repeats rules of the RDMA core. The SGE limits are those
+> that ib_create_qp_kernel() sets in max_write_sge and max_read_sge, and
+> the division is the one in rdma_rw_init_map_wrs(). The result is large
+> enough today. If the core changes, the send queue can become too small
+> again and nothing here points to that code.
+Oaky.
 
-Clear both when unregistering.
+>
+> > +     /* rdma_rw_init_qp() adds core_send_wr during QP creation. */
+> > +     qp_attr.cap.max_send_wr =3D max_send_wr - core_send_wr;
+>
+> This also relies on the core adding exactly core_send_wr again. If it
+> ever adds less, the QP is created with too few WRs and without an error.
+>
+> Should the function get a comment that names the core code it has to
+> match, and should qp_attr.cap.max_send_wr be checked against max_send_wr
+> after rdma_create_qp()?
+Yes to both.
 
-Fixes: bdc62f2bae8f ("usb: typec: ucsi: Simplified registration and I/O API")
-Cc: stable@vger.kernel.org
-Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
----
- drivers/usb/typec/ucsi/ucsi.c | 2 ++
- 1 file changed, 2 insertions(+)
+>
+> >       qp_attr.cap =3D qp_cap;
+> > +     /* rdma_rw_init_qp() adds core_send_wr during QP creation. */
+> > +     qp_attr.cap.max_send_wr =3D max_send_wr - core_send_wr;
+>
+> qp_attr is now filled only once, so qp_cap is a second copy of
+> qp_attr.cap. The two can have different values in max_send_wr, and the
+> local max_send_wr is a third one.
+>
+> Could qp_attr.cap be filled directly at the top and qp_cap be dropped?
+> Then this place only has to add what the core does not reserve.
+Done.
 
-diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
-index ef9b1c9ce73f..7f69bc3dee89 100644
---- a/drivers/usb/typec/ucsi/ucsi.c
-+++ b/drivers/usb/typec/ucsi/ucsi.c
-@@ -2476,6 +2476,7 @@ void ucsi_unregister(struct ucsi *ucsi)
- 
- 	/* Disable notifications */
- 	ucsi->ops->async_control(ucsi, cmd);
-+	ucsi->ntfy = 0;
- 
- 	if (!ucsi->connector)
- 		return;
-@@ -2487,6 +2488,7 @@ void ucsi_unregister(struct ucsi *ucsi)
- 	}
- 
- 	kfree(ucsi->connector);
-+	ucsi->connector = NULL;
- }
- EXPORT_SYMBOL_GPL(ucsi_unregister);
- 
+>
+> >       if (qp_cap.max_rdma_ctxs &&
+> > -         (max_send_wr >=3D sc->ib.dev->attrs.max_cqe ||
+> > -          max_send_wr >=3D sc->ib.dev->attrs.max_qp_wr)) {
+> > +         (max_send_wr > sc->ib.dev->attrs.max_cqe ||
+> > +          max_send_wr > sc->ib.dev->attrs.max_qp_wr)) {
+>
+> With this change the check of qp_cap.max_send_wr right above is
+> redundant. max_send_wr is never smaller than qp_cap.max_send_wr, and
+> without RDMA contexts the two are equal. The test of max_rdma_ctxs is
+> not needed any more for the same reason.
+>
+> Could the first check and the max_rdma_ctxs test be dropped?
+Yes, I dropped both.
+>
+> > +     if (!cap->max_rdma_ctxs)
+> > +             return 0;
+>
+> Is this return needed? When max_rdma_ctxs is 0, the multiplication at
+> the end of the function already gives 0. The division before it is safe
+> too, because max_sge is never 0.
+I dropped the early return.
 
----
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-change-id: 20261228-ucsi-unregister-uaf-23a17dfefab2
-
-Best regards,
---  
-With best wishes
-Dmitry
-
+Thanks for the review!
+>
+> Ian
