@@ -1,61 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798466826;
-	b=F9WjTkcqS/LddLrNL9ywWDC3S1wK00M6WxcMvES4gmkI/iDZVy3OsSmzglAZLBKOWrez
-	 a+oFXy16qm5xHb89OlYFsi+ps7+ctpvvbkpZMlRxoySRSrnyr2mbrSeDiVPvXOIdFSd/f
-	 P/2dnxEfdSK2rzWklOWnx54Gr/iMt1CL9AJIhmpAhpVVzZJoyrOtZBeqZS1EfbTiAJSWO
-	 nlP31+T3VhhfugM7vHdvDJYIT4+/ZpnxDQsZlShOCgo1Nxsu/rVeX8B684WQU3DQSodKf
-	 glkvitKcPh1rAZBKG9MkTgwg0VmTE5JDPURa8bCT1vG/tzttJqYt3kf+v0SlPiafd4Q==
+	t=1798467138;
+	b=nEtfGr/laRIx/L+4fE63sn2oqckJ3iJTGnM+WO7g+d84+QjroWIvPKF23e45aMB++HVg
+	 hrJLmg9D0c09K602F+g6T4DhiWWqzr0qm62pJcxazM/RUil5VfjaPaTU4IkH8C8eXfGYF
+	 seiSfEuRF2i3IdZtDLm3FPTTizsLLGNXfW/nG3523zBS4LevYk7X+UDh989yNr9O7a01I
+	 rXVRSXE6vLvRx+mWMKghZ6Bn1nG9mWDRmY5MbpbTmq+LwWqxZEUZ5cEv9d03So0G71iqv
+	 +V/bBQ0w01220d5v3PVP+pjSbAeUe+X7b/W9TfSVCKys6x3OGXEpqKRSqYl8zmSdx+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798466826;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=U9gZ/7cybKGTLHM3YsA1UU0zj7IbUsi36i2Kp3CAnA4=;
-	b=RdyVTAD0yZ/uDVREji/sC7u2F8TfDds+focHIemDoSv460JhJZC2fbv98+y1t2w/LFdu
-	 +Of45Ep+86peApCNkpvyBzJL/OxLnixSePrluFcLIpKTNlamusWU2dBAZms99DP0ViEL3
-	 9y1xtl4kdpshFUihXqp0W+yMc32kYjob1wfgg4cJ57SvSV2FX2h/T2oIKLxRFIixKvapo
-	 ZJcll+OGh96AMb0+DVeOvLeEnuX+COW1ZFIuLY4Sdze0KcBbB97LOwq/mUjtXpewFdJx+
-	 EV6+FHplT5S45Br6X1KdLHV9HgDKaUjMsCHZyMAMBgnC/AAjHKAuYIHz3NmNwwsJFFA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798467138;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=or/rw1Rrgs0EtlK4WCsYVPNvasz8QqBwJOd9M1c+CLQ=;
+	b=SfV9PWZmoqrfndxJr9DJl4lAFNStxBxGqUjuZKXffIvTVtSr1MRlT+irKHzMy2YQgAQw
+	 zxcNTgzzln99aodyDotRLeibrJGC5PM8i3cWGniFDF1frBPiVUA/rGWQatQ+gsN+fCFgY
+	 yF/G0Z/0IU/pehND+uHbemVSTNGkbCt5Otfjzr51iAYBcaORw7LOfG+OuOrGRXZd2VMsr
+	 g9+XJTBiaafDso4T4weAZqYqowLuoSESRK1URfxLJDWr6YcdbHo9FL0w4Ujl40XHx/1H0
+	 x/EkaU/dEoilr51+N68Un0YLfiMVL0Ws8oj6mZxYLpJNW0mFiv8fMcrs1NTA0lMx/TQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=HyW6YK0Y;
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EG6OHSkt;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B4FA606A31F;
-	Mon, 28 Dec 2026 14:07:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B4FA606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8941606A31F;
+	Mon, 28 Dec 2026 14:12:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=HyW6YK0Y
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=U9
-	gZ/7cybKGTLHM3YsA1UU0zj7IbUsi36i2Kp3CAnA4=; b=HyW6YK0Y9Wo1UMQyP7
-	JlDzQhRlz3ipfCG3CrHeM/Rg1Gmlacn3RekFTNYchD8J1gJwpsIBY+yviYQRx8fG
-	W+1cnVM4axlCYxhev40AEoJ5fNJQEObv71d019nFypZUUsamaZZIBHKVZLr1Mtwr
-	6IEpdRjdedEQYULCv5/nFxv7o=
-Received: from shaos.localdomain (unknown [])
-	by gzsmtp4 (Coremail) with SMTP id PygvCgA39XjabDJrjFj9OQ--.3867S2;
-	Mon, 28 Dec 2026 22:06:19 +0800 (CST)
-From: Shawn Shao <shawnq1@163.com>
-To: tytso@mit.edu
-Cc: adilger.kernel@dilger.ca,
-	libaokun@linux.alibaba.com,
-	jack@suse.cz,
-	ojaswin@linux.ibm.com,
-	ritesh.list@gmail.com,
-	yi.zhang@huawei.com,
-	linux-ext4@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] ext4: reject encryption of indexed casefolded directories
-Date: Mon, 28 Dec 2026 14:06:18 +0000
-Message-Id: <20261228140618.3605718-1-shawnq1@163.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EG6OHSkt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A23BC1F000DA;
+	Mon, 28 Dec 2026 14:12:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1798467138;
+	bh=or/rw1Rrgs0EtlK4WCsYVPNvasz8QqBwJOd9M1c+CLQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=EG6OHSktWSTVeqh+4Kwh//GQnSSpoKz6Mw/KM396II/eK51dhkT1uqKLQXShFhP6V
+	 4PTvTYGb3C/Rd+oG6OG/50s+3zDY0yGVjSaRgdaIBCTbiy8WjliFVNEBSlLbViyLCa
+	 ldgqN4+e334m3NaU9t2saNcHSW5VrPRYOFlMMn3k=
+Date: Mon, 28 Dec 2026 15:12:52 +0100
+From: Greg KH <gregkh@linuxfoundation.org>
+To: Thorsten Leemhuis <regressions@leemhuis.info>
+Cc: Sasha Levin <sashal@kernel.org>,
+	"stable@vger.kernel.org" <stable@vger.kernel.org>,
+	Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	robin.clark@oss.qualcomm.com, David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Liviu Nicoara <lnicoara@thinkoid.org>,
+	Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
+	Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
+	Marijn Suijten <marijn.suijten@somainline.org>,
+	Dmitry Baryshkov <lumag@kernel.org>, Xilin Wu <sophon@radxa.com>,
+	Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>,
+	linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+	regressions@lists.linux.dev, Burke Cates <burke.cates@gmail.com>
+Subject: Re: [PATCH] drm/msm/dp: skip the link teardown after a failed enable
+Message-ID: <2026122845-coconut-slip-f121@gregkh>
+References: <bbf88436-5996-483c-a2fe-4a8d94a962bb@leemhuis.info>
+ <20261225122724.9187-1-lnicoara@thinkoid.org>
+ <f89f9ecc-bc60-4b5f-8c2e-d246bc64951b@leemhuis.info>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,54 +68,28 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PygvCgA39XjabDJrjFj9OQ--.3867S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7ZFyrXrWDKrW7GFy3Cr17KFg_yoW8WF1kpF
-	Z8Gw4jkrsYvry7C397AF18Xrya9ayI9F45tFWjy34xuFy8Gr109w4Svr1jkFyUZw45Xr1Y
-	qF48XFn8tryDCaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j52-5UUUUU=
-X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC8hu4xmsybNsCEwAA3o
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <f89f9ecc-bc60-4b5f-8c2e-d246bc64951b@leemhuis.info>
 
-An indexed casefolded directory can be created before encryption is
-enabled. Its htree may use a hash other than SIPHASH, while encrypted
-casefolded directory entries require SIPHASH. Later lookups or
-insertions then reject the existing htree as corrupt.
+On Sun, Dec 27, 2026 at 08:14:02AM +0100, Thorsten Leemhuis wrote:
+> On 25.12.26 13:27, Liviu Nicoara wrote:
+> > On Fri, 25 Dec 2026, Thorsten Leemhuis wrote:
+> >> Sadly this missed 7.4 final. Wondering how many people will be affected
+> >> by this -- and if the answer is "likely quite a few or many" I wonder if
+> >> we should we ask the stable team to pick this up rather sooner that later.
+> >>
+> >> Burke, Liviu, what do you think?
+> > 
+> > Yes, please -- it is well worth getting into 7.4.y stable sooner rather
+> > than later.
+> 
+> Greg, Sasha, could you please pick up the following commit for 7.4.y:
+> 
+> 190629f1cdcd98 ("drm/msm/dp: skip the link teardown after a failed enable")
+> 
+> For the reasoning see the quote below or earlier messages in this thread.
 
-Reject installing an encryption context on an indexed casefolded
-directory before converting inline data or storing the context.
-Unindexed casefolded directories can still be encrypted before indexing.
+Now queued up, thanks.
 
-Fixes: 471fbbea7ff7 ("ext4: handle casefolding with encryption")
-Cc: stable@vger.kernel.org
-Signed-off-by: Shawn Shao <shawnq1@163.com>
-
----
-Tested: The supplied QEMU evidence reports that the baseline later failed
-        directory creation with EUCLEAN after encryption was enabled on an
-        indexed casefolded directory. In the patched run, setting the
-        encryption policy was rejected with EINVAL before the inconsistent
-        state was created. The log identifies Linux 7.4.0-rc7+ but does not
-        record the source commit.
-
-fs/ext4/crypto.c |    5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/fs/ext4/crypto.c b/fs/ext4/crypto.c
-index 002ba8837d33..000000000000 100644
---- a/fs/ext4/crypto.c
-+++ b/fs/ext4/crypto.c
-@@ -168,6 +168,11 @@ static int ext4_set_context(struct inode *inode, const void *ctx, size_t len,
- 	if (inode->i_sb->s_blocksize > PAGE_SIZE)
- 		return -EOPNOTSUPP;
- 
-+	/* An indexed casefolded directory cannot be encrypted safely. */
-+	if (IS_CASEFOLDED(inode) &&
-+	    ext4_test_inode_flag(inode, EXT4_INODE_INDEX))
-+		return -EINVAL;
-+
- 	res = ext4_convert_inline_data(inode);
- 	if (res)
- 		return res;
--- 
-2.43.0
-
+greg k-h
