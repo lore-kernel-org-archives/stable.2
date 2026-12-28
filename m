@@ -1,62 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.191
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798441047;
-	b=xvpX1ZG+44TF+WT2Hnf4tkhUubjQ7Xq5H9xOX+FPxCPWcK5JH/1pyYs/DZjMRu4hvG/P
-	 Roz3kG85wc+NaGhWxB/TGvL15AjZWM9HlAKOVqW9jEOclyZ4GqMPChDxpyP2hYTd9uj2m
-	 1Bn5AyprErV1EunAmN7BVg5vMGFBAaFda4pS63G5wa/MKh2ygOaewAU3JGRT1DUSOOOtm
-	 TuOAsCZSEl2mPZEA8ns2yja0fa4q5LLp6sD9N+Ey/WUTskbmlC1y+PBD6H2gWNQN+HJze
-	 WuN62UvDJqSsZr3ZogP3hGTTV3NIkYFf1Nc+EORA0DQdq0OyygybUV2t8zjQAFLPQ6g==
+	t=1798441390;
+	b=WaCPa2oVYVC4pn8kJRZYlm3TdDFMolIQ2qje5ZanGwikEw2ZVviUTva9i4XsxQYH1VEk
+	 tlj7kPP4vyrdZT1+yDe8UfVy/ALXoX9KgXXkIuCmYqLthpLggMMKapqvrayJs9tiq24vN
+	 2AaLsEMXnZrsxcXYJrPgQzZ1fRMQtmKu9LBburRemglHHT9rfqEmr4w/GTZWsB+xBnWVf
+	 Xv3gVam1hdLQ0TRU1FQula9YmKchHjt6oVLOozEJkAdoHpeZ4W+4Iqq4iYB3oLWwRv7VO
+	 Zh9dK8dJG4rsTY1gpYs2z/98t+2zpxMcb8Ue7RI8KFCijiDJRO8xLqzth76TegS6jNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798441047;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=aS1FoCX2YAb7zeJBQs6a3G/jklw2zSNNt4dv//K39A8=;
-	b=aSk2cXLu70cGoggNG1nbswHlRoCB31MHzr+C36FbFJRmsa7g+qrlFpLjYXp9jZezQVZx
-	 yJ3/nRItJujjBwgYgz+Lk9HE6PtYx3Uf3l4WNqZz/AGMdJnTYvrx1pi+hwb67r3up7EMI
-	 1mrBCYBslwVHZ05+lqBAMOgr7x+McpbdmdFJkISOl3uSP1ICMeqSJm8Y1LbVmapBjY1YB
-	 QMzvhKXwt90FcXgzkeH3KkMyqQk0/vyZAINcaKXttn08N9eWsurso70ZNk+Z+AepsxHHz
-	 9OWAqVjQRDdcCnc3S7oCaAShmZJX7x6BW/+b0EjyQNFZ3okcGjxZR4qqKLWD8C7NZXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798441390;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=UOX/kKt1BCE9hflQokzSUyvXe9JezdHQhiAA8Kg6aOM=;
+	b=jjWiNNDvsR4WCnPyZeD7fP6TCdd5u4wEf3WfW/vJbBqf2O0hdZ31sTPLERImGo6Gh2yY
+	 dBbUY+N8YrQBhvmuxvFU8uyCcRnhaCMVGOTqbE+8h4jchYEV6kQzg1j6Fs5bbiuI0c4Qi
+	 cezGfp/CPpaElfoJshHaXVjB4n6LseMYNixoJlvoQo9U5zFc6DvyGbA4N853p/bTzFeoN
+	 +A4rkq6OWWNUJjsSLxXhFWP6ooxR0r+UsJM0urZw8zTvi0rv/rX+PXRId+iUr2wsvxI08
+	 uWQZ49TtFYLxvO+meZkhiaIyWuEyP/2KPsjQps+u8eF+O7Z0Lk+5IH1OrrMUVNs7qAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=EzLzcf9k;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=vGU875k8;
+	arc=none smtp.remote-ip=203.205.221.191
+Received: from out203-205-221-191.mail.qq.com (out203-205-221-191.mail.qq.com [203.205.221.191])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 859BB606A31F;
-	Mon, 28 Dec 2026 06:57:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 859BB606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DDF9606A31F;
+	Mon, 28 Dec 2026 07:03:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DDF9606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=EzLzcf9k
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=aS
-	1FoCX2YAb7zeJBQs6a3G/jklw2zSNNt4dv//K39A8=; b=EzLzcf9kKb/pO/7Zqh
-	zcdFK+CLboS//EWCgmtEYUXLqQyIrZ4du1HkMeGvm2kFkDt0PmnPz/klXoMdouMg
-	IVhps5Gh5guNKN31SCb6+YwAi3aCbT3B47//gOFAusnxhg2DQ+rCaRAwuPAVvYsp
-	a2uLpVJW3NJBV7elu2+6Cenio=
-Received: from liumingshu.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wDHzJU4CDJrNjWtQw--.37149S2;
-	Mon, 28 Dec 2026 14:57:09 +0800 (CST)
-From: Mingshu Liu <17868388227@163.com>
-To: mst@redhat.com,
-	jasowangio@gmail.com,
-	eperezma@redhat.com,
-	netdev@vger.kernel.org,
-	virtualization@lists.linux.dev
-Cc: xuanzhuo@linux.alibaba.com,
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=vGU875k8
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1798441379; bh=UOX/kKt1BCE9hflQokzSUyvXe9JezdHQhiAA8Kg6aOM=;
+	h=From:To:Cc:Subject:Date;
+	b=vGU875k8lUvkTZeLwgwaZdRylTElKD6+PXyGw3V7Ubq9Rv2oiqLgz5gs9ozXge1ho
+	 5mVQtDeL9Bpygc+Z1pwzitGdjBk/6UDZJ5q0E7NoipWcJtJbx3/Yc1gNQxvU/iqZ+i
+	 U8iM8cD76kGuFBV3hC6gHVaNEb89emHg9u0ZQShQ=
+Received: from LAPTOP-CMUBEGLT ([58.213.113.68])
+	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
+	id B925E2F; Mon, 28 Dec 2026 15:02:57 +0800
+X-QQ-mid: xmsmtpt1798441377t7vxacio2
+Message-ID: <tencent_141A510BEACE81654A20ADC68D1E26DF9007@qq.com>
+X-QQ-XMAILINFO: MrLR1hYx713myEh/mNpbJurWwHOFCGleIAKvy7HOouVooELmQ5tMzOlTvaKoRn
+	 WhyTlmbuhtYTLpDxOxhsmbF9lFkZ0eviDnMwYXXvmbI5KLYYhu/kOwaBPc0KG5Y9N1QE+mrD6d3u
+	 6x31K40LrlL1fa+7MB+RO+W+em8oYyLHev0ONVDd5dyItsWEeK4F7JZJHM21H53bHXZaKmiNmFlf
+	 gzqcQja33pqoaD1lJYPsw54DG+3D1gvNOcaWIETyV+5aAXhQxkj4Pybaqi4DqbSoozqRx1K+K8LT
+	 UNK26oF5BAbVUzthipfas9OkvRHmBBeE/MuYZWzlfNpfzGIbFbuvC1nXBhL0Hbk9jRcvk3mEHW/v
+	 GH0AdOjw3HZfjSrr91k9e5DOylO+zRZmRxPLpPgXP3bKizcOE/suUPp1yPvKas6Lwo30NLk3nmgx
+	 Dw1tw5pIyAN8J6nU5/3KqOYWQxmcbmmJaWE2m8BJF2Bgf14DsekHR94CNBjf5AdeG/TOK7kWkr/G
+	 D9cGlVTP1Tp7XDMmRVPX9l8kxYvcPNGwIGbrSTK7QLBW8noNK8BMG6JRZrvuLS2aBebq2zfzMEAa
+	 9UkLFsbCDDybB5DzTL0Y8szNas2CuLRECLdSk9cNUIae8rycgFyEfzfAc5GDBiu/9HoMECGzHzjq
+	 i3oWgoBjcZDgUvixqR2OGygrPH7jZ78TDvQsMErq72Qmv5TowiCmuxF4y+s115l1VMJdM95s9jIe
+	 1VTH2hmzBpXky1qif8lsFu4DAxMSFrbHA8xgNXtMpKUaWTIzILtw/QG4WZaFhcNLTVcLfv744Fb5
+	 8e11j3HRW0k5Bh9gubM9BJKxIhlGZvBv8FvlHYn6n4YRx6tbnEBRkW7tAzjWiKlulgeYT+ZhmVzV
+	 OLyY05HgTIEDv3Qm9dRy0nntx3CyvRbR5H/EJS7AeJ8X23Q0jtKxX2AtTiNapYy6772apgcZgt+r
+	 AoPlFHCD6jk8H3Ec0qXZ/vvDiAxbWhDIlqcVJHCT+c/DkigNNyANJ9pWbNgfMd9+Io0yFgLvhum8
+	 Wk4q41XZD5R2xrpesFfHw78RbFFcXCHB8GHYgwjxiMeCIMBpoWQvZWnfLjpVG1th4o0nzCuxjYx7
+	 vsBpeBO8SX7Y9yLljIFYWZEoxizUuxhdltvK7mOhZKke7IsFkSEIYvUySvVZGi48X2zEjFa6H032
+	 AoCFWLBRIzJ/idEg==
+X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
+From: Xiang Wang <2502644103@qq.com>
+To: Rob Herring <robh@kernel.org>,
+	Tomeu Vizoso <tomeu@tomeuvizoso.net>
+Cc: Oded Gabbay <ogabbay@kernel.org>,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	byu@xidian.edu.cn,
-	Mingshu Liu <26031212613@stu.xidian.edu.cn>
-Subject: [PATCH net] virtio-net: require CTRL_VQ for DEVICE_STATS and CTRL_GUEST_OFFLOADS
-Date: Mon, 28 Dec 2026 14:56:53 +0800
-Message-Id: <20261228065653.506891-1-17868388227@163.com>
-X-Mailer: git-send-email 2.34.1
+	Xiang Wang <2502644103@qq.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] accel/ethosu: Hold a reference for the active perfmon
+Date: Mon, 28 Dec 2026 15:02:56 +0800
+X-OQ-MSGID: <20261228070256.996-1-2502644103@qq.com>
+X-Mailer: git-send-email 2.54.0.windows.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -67,55 +83,124 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDHzJU4CDJrNjWtQw--.37149S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7AF1DAF1rCr1UZr1ruFyUZFb_yoW8Ar13pF
-	WYya4jga4UGr18u3W5AF4kua45Z3ZrZa9F9FyYv3Zruwn8Zr1DJ3yFya95GF9FyFy0grWx
-	GFyvyrWUJ34UurJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UyUDAUUUUU=
-X-CM-SenderInfo: bprxmlaytymjisx6il2tof0z/xtbC6gV6YmsyCEVdXgAA3g
 
-From: Mingshu Liu <26031212613@stu.xidian.edu.cn>
+ethosu_perfmon_start() stores the perfmon pointer in
+ethosu->perfmon_state.active without taking a reference, and jobs keep
+the perfmon active until the next job switches it in
+ethosu_switch_perfmon().
 
-virtnet_validate_features() requires VIRTIO_NET_F_CTRL_VQ when a
-feature that uses the control virtqueue is offered. The check does
-not include VIRTIO_NET_F_DEVICE_STATS or
-VIRTIO_NET_F_CTRL_GUEST_OFFLOADS.
+If userspace destroys a perfmon via DRM_IOCTL_ETHOSU_PERFMON_DESTROY
+while a job referencing it is still queued (before ethosu_job_run()
+activates it), ethosu_perfmon_delete() skips stopping it and drops the
+xarray reference, leaving only job->perfmon holding the last reference.
+When the job runs, ethosu_perfmon_start() sets perfmon_state.active
+without incrementing refcnt; when the job subsequently finishes,
+ethosu_job_err_cleanup() drops the final reference and frees the
+perfmon while perfmon_state.active still points to it. The next
+ethosu_switch_perfmon() call then reads and writes freed memory in
+ethosu_perfmon_stop_locked().
 
-Both features send control virtqueue commands. Without CTRL_VQ,
-those commands hit BUG_ON(!VIRTIO_NET_F_CTRL_VQ).
+Fix this by taking a reference in ethosu_perfmon_start() (under
+perfmon_state.lock) and dropping it in ethosu_perfmon_stop_locked()
+whenever perfmon_state.active is cleared. Also check
+pm_runtime_get_if_active() <= 0 rather than !pm_runtime_get_if_active()
+so that both suspended (0) and runtime-PM-disabled (-EINVAL) states drop
+the active reference without touching PMU registers or calling an
+unbalanced pm_runtime_put(). Finally, stop any remaining active perfmon
+via ethosu_perfmon_fini() in ethosu_remove() after ethosu_job_fini() has
+stopped the scheduler, so an orphaned active perfmon cannot leak on
+device removal.
 
-Reject devices that offer either feature without CTRL_VQ.
-
-The issue was found while testing virtio-net feature combinations.
-
-Fixes: 3f93522ffab2 ("virtio-net: switch off offloads on demand if possible on XDP set")
-Fixes: 941168f8b40e ("virtio_net: support device stats")
+Fixes: 17cdb54644e7 ("accel: ethosu: Add performance counter support")
 Cc: stable@vger.kernel.org
-Cc: Xuan Zhuo <xuanzhuo@linux.alibaba.com>
-Cc: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Mingshu Liu <26031212613@stu.xidian.edu.cn>
+Signed-off-by: Xiang Wang <2502644103@qq.com>
 ---
- drivers/net/virtio_net.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+Testing notes:
+- Build-tested only on arm64 (W=1, zero warnings); no Ethos-U hardware
+  available locally.
+- Verified the reference-counting lifecycle and concurrent destroy/switch/
+  remove paths with a host-side ASan/UBSan model reproducing the UAF on
+  the unpatched code and confirming zero UAF/leaks with this fix.
+- Keeps the existing lazy-switch behavior intact and is scoped strictly
+  to active perfmon reference ownership (general DRM unplug hardening
+  and the separate get_values() copy_to_user locking race are left out
+  of this patch).
 
-diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
---- a/drivers/net/virtio_net.c
-+++ b/drivers/net/virtio_net.c
-@@ -6739,7 +6739,11 @@ static bool virtnet_validate_features(struct virtio_device *vdev)
- 	     VIRTNET_FAIL_ON(vdev, VIRTIO_NET_F_HASH_REPORT,
- 			     "VIRTIO_NET_F_CTRL_VQ") ||
- 	     VIRTNET_FAIL_ON(vdev, VIRTIO_NET_F_NOTF_COAL,
- 			     "VIRTIO_NET_F_CTRL_VQ") ||
- 	     VIRTNET_FAIL_ON(vdev, VIRTIO_NET_F_VQ_NOTF_COAL,
--			     "VIRTIO_NET_F_CTRL_VQ"))) {
-+			     "VIRTIO_NET_F_CTRL_VQ") ||
-+	     VIRTNET_FAIL_ON(vdev, VIRTIO_NET_F_DEVICE_STATS,
-+			     "VIRTIO_NET_F_CTRL_VQ") ||
-+	     VIRTNET_FAIL_ON(vdev, VIRTIO_NET_F_CTRL_GUEST_OFFLOADS,
-+			     "VIRTIO_NET_F_CTRL_VQ"))) {
- 		return false;
+ drivers/accel/ethosu/ethosu_drv.c     |  1 +
+ drivers/accel/ethosu/ethosu_drv.h     |  1 +
+ drivers/accel/ethosu/ethosu_perfmon.c | 16 +++++++++++++++-
+ 3 files changed, 17 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/accel/ethosu/ethosu_drv.c b/drivers/accel/ethosu/ethosu_drv.c
+index 4a24bbd..a156dfb 100644
+--- a/drivers/accel/ethosu/ethosu_drv.c
++++ b/drivers/accel/ethosu/ethosu_drv.c
+@@ -389,6 +389,7 @@ static void ethosu_remove(struct platform_device *pdev)
+ 
+ 	drm_dev_unregister(&ethosudev->base);
+ 	ethosu_job_fini(ethosudev);
++	ethosu_perfmon_fini(ethosudev);
+ 	if (ethosudev->sram)
+ 		gen_pool_free(ethosudev->srampool, (unsigned long)ethosudev->sram,
+ 			      ethosudev->npu_info.sram_size);
+diff --git a/drivers/accel/ethosu/ethosu_drv.h b/drivers/accel/ethosu/ethosu_drv.h
+index 2193bc5..b5f8211 100644
+--- a/drivers/accel/ethosu/ethosu_drv.h
++++ b/drivers/accel/ethosu/ethosu_drv.h
+@@ -58,6 +58,7 @@ void ethosu_perfmon_stop(struct ethosu_device *ethosu,
+ 			 struct ethosu_perfmon *perfmon, bool capture);
+ void ethosu_perfmon_stop_locked(struct ethosu_device *ethosu, struct ethosu_perfmon *perfmon,
+ 				bool capture);
++void ethosu_perfmon_fini(struct ethosu_device *ethosu);
+ struct ethosu_perfmon *ethosu_perfmon_find(struct ethosu_file_priv *ethosu_priv,
+ 					   int id);
+ void ethosu_perfmon_open_file(struct ethosu_file_priv *ethosu_priv);
+diff --git a/drivers/accel/ethosu/ethosu_perfmon.c b/drivers/accel/ethosu/ethosu_perfmon.c
+index 26f6253..e43709a 100644
+--- a/drivers/accel/ethosu/ethosu_perfmon.c
++++ b/drivers/accel/ethosu/ethosu_perfmon.c
+@@ -54,6 +54,7 @@ void ethosu_perfmon_start(struct ethosu_device *ethosu, struct ethosu_perfmon *p
+ 	writel_relaxed(mask, ethosu->pmu_regs + NPU_REG_PMCNTENSET);
+ 	writel_relaxed(PMCR_CNT_EN | PMCR_EVENT_CNT_RST | PMCR_CYCLE_CNT_RST,
+ 		ethosu->pmu_regs + NPU_REG_PMCR);
++	ethosu_perfmon_get(perfmon);
+ 	ethosu->perfmon_state.active = perfmon;
+ }
+ 
+@@ -71,8 +72,14 @@ void ethosu_perfmon_stop_locked(struct ethosu_device *ethosu, struct ethosu_perf
+ 
+ 	ncounters = perfmon->ncounters - 1;
+ 
+-	if (!pm_runtime_get_if_active(ethosu->base.dev)) {
++	/*
++	 * pm_runtime_get_if_active() returns 0 when suspended and -EINVAL
++	 * when runtime PM is disabled; no usage count is acquired in either
++	 * case.
++	 */
++	if (pm_runtime_get_if_active(ethosu->base.dev) <= 0) {
+ 		ethosu->perfmon_state.active = NULL;
++		ethosu_perfmon_put(perfmon);
+ 		return;
  	}
  
+@@ -92,10 +99,17 @@ void ethosu_perfmon_stop_locked(struct ethosu_device *ethosu, struct ethosu_perf
+ 
+ 	writel_relaxed(0, ethosu->pmu_regs + NPU_REG_PMCR);
+ 	ethosu->perfmon_state.active = NULL;
++	ethosu_perfmon_put(perfmon);
+ 
+ 	pm_runtime_put(ethosu->base.dev);
+ }
+ 
++void ethosu_perfmon_fini(struct ethosu_device *ethosu)
++{
++	guard(mutex)(&ethosu->perfmon_state.lock);
++	ethosu_perfmon_stop_locked(ethosu, ethosu->perfmon_state.active, false);
++}
++
+ void ethosu_perfmon_stop(struct ethosu_device *ethosu, struct ethosu_perfmon *perfmon,
+ 			 bool capture)
+ {
 -- 
-2.34.1
+2.43.0
 
