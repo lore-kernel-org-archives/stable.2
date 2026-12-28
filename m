@@ -1,59 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798474632;
-	b=Pwhr/kPA3HsObVsk0U2KuWyasDQ12P99/1DTsmqMXQWr2ePSttpcytk7kTCO30GNyKvi
-	 FJIRwIVO69Kn867xXr9PPJQTvQkC58UvBaVsiLE8HGpCY4wuovKNlz/pFyNhAv9Hk4sJU
-	 Q+CbHjA5hqM2YJPMWs+H5EkxEL3USUHdfXsNZ2EUgjeec2DRcUdgZo8uFc6hqxmHtEfvO
-	 XcUUOjNR460ph2X18bdNMzC2tAeZA0ygxHM3eMAygsFbmCaoUb904KqBjffAOPPqNka+N
-	 6tTl/vZImK2DFnUvsMwzTh668586eRKL1vr89Q5rnRbPpGwCHtqPW86xSBb7yr3L/sA==
+	t=1798474636;
+	b=Cm0Pm6IsgRimMkFUtV/EQCRmPsMzcRbVof64gwv8IcjzDS1eO862NuUO+DjVvOCek+UL
+	 WK65DI1Gss71Q4IkR+P0OxoZdfrMCabte/0GC63pnrf+gsP3kHU/mzrmE6lbkFb0XM2sh
+	 g6Tg+6hDHiEvAV6zTIuurwIyOUofqYAnJ2SEQwJpw+7mC29pI1NO0UCX5Q/DxEaCWYFcc
+	 9uC3jdxF1ra8X4xG9O0q9Ed6YFlUzbmfKXrcTTHzsoriHYWgC9tHHQJLkfX/yNT+FtVij
+	 FkdPu/YIMUTpdEOreA0LcR5SbrJZE4sO2rjC7yNXNxw+GR6HfB3QqQmMEhyb7jlmuYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798474632;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=XnfEBWtl5G62siIQKnM2TV706ss3LRYRQ2NGHeUmiIA=;
-	b=oPnLZ/n57q88pWjFCuYP676vs+xwq7GjmeNvQ1PW90yiNCUvsqtJo3P/YbJQLWEO3R+S
-	 H3I3mWNAY0el01q4aR1iRqHclP4vSlhEXUWd55c+n7YwyMxG9vXXO0nu7CCjwY8MXMP8M
-	 BpMgsx+UWwfdEoEE/p99aU6pBSW0kP4RtBuIXJxylWWmHTxB+A01rfgZiCuN64R9+ttMi
-	 KU5rmNUrLmHag2TCwztmuhX2Zzs0ckkNffw/0BnoSp7hw2nfcpBjvIhvkJJDV0WCgtUzD
-	 CEpr7YQycI4xykxtCSMs3tSsuBVGsOLGK6j0POukJd9n6Ob0+VUhEFuA4S5ML14ij6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798474636;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=XBvHyd6AWjDAZvD7OGWCHOJZuXqHY+7crMHYNiRxntw=;
+	b=4oczm+6okMHLrwqRWnlv9GA9hdD2SQRv6JyjQ/9MJl+2FwNnMNyEz3U1QWLwLAgLudNa
+	 sTofDSAQDFLMw+m+cGVBNRNoeeBh4mBILFanNjgwr2jpx38A+A9goAMwrZaSSEDb80s1T
+	 KhnbcJw/gfR2WdVGfijONtJ3QD8KJG6WtkvguEuZNg9pesPfonn1OrFdmFGZOFqziJpUs
+	 y3/gtxHa0yrXz9fm0A8kcITUImkZPQnTNEOqhixkjM4DoxEhW7XhH7vjcJgpyv8FQUWuA
+	 5OXk0GyJXFWV0STxSExWemrFr0lDiGOybh6c6OXpgsXZW7MvCag+vUtnkgUSR/6VGwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nBmXGoHS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=EfULHykO;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6F14606A31F;
-	Mon, 28 Dec 2026 16:17:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA127606A31F;
+	Mon, 28 Dec 2026 16:17:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA127606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nBmXGoHS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD42A1F000D9;
-	Mon, 28 Dec 2026 16:17:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798474632;
-	bh=XnfEBWtl5G62siIQKnM2TV706ss3LRYRQ2NGHeUmiIA=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=nBmXGoHS2a0fUbDjmxs/OlQ9o6mYL+s1JcU7JdzdzTiK05vURMfJSPALilmoOz8UK
-	 87+klTtU53STmPBHNmwKccDtO9VKwAvksTnc7hB+8w2aGrd0ukK6zxNbuTI++v+2nB
-	 kPZrVD6b+sL7+ZpSv/FvlaDthR3ST6RnJP8Yhs+NoglDbPS7JfluWb4yt1DKzGXMzs
-	 T4jQWQul3utLr2Q0fHSOqWha59wwoCQNV0snKbnidI0uKt0SAaRWZ1z2VP3HSkSbuL
-	 1Lm6N6n4Eiez0bcXxYuqHzyOJ8/JwtZYry64NYDQmQkAKuWVocQHnZeOv4fbn2d3aI
-	 hN6rKkprXxhHg==
-Subject: Re: [PATCH v2] net: bnge: reject an out-of-range HWRM response length
-From: netdev-bot+sashiko@kernel.org
-To: liuwb@xiaopeng.com
-Cc: vikas.gupta@broadcom.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- bhargava.marreddy@broadcom.com, rajashekar.hudumula@broadcom.com,
- netdev@vger.kernel.org, stable@vger.kernel.org
-Date: Mon, 28 Dec 2026 16:17:11 +0000
-Message-ID: <179847463133.179043.10852444273512521646@kernel.org>
-In-Reply-To: <20261224160036.3257551-1-liuwb@xiaopeng.com>
-References: <20261224160036.3257551-1-liuwb@xiaopeng.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=EfULHykO
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=XB
+	vHyd6AWjDAZvD7OGWCHOJZuXqHY+7crMHYNiRxntw=; b=EfULHykOaAnMP2Vt3X
+	PsSKo7ojGWUvS6DR8wre/9eZSH2vMS3ZErBRE1yUFJEysDgMgZRrO/1v1KPZxknl
+	AaGr4jBuz4TMESM88vsRP3Gg2OFvDtuDjP0C0Zna5iTNfq/9P7grTDBCbq3THn9M
+	SnJxh57CF4SopC+BehkmPVpn0=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wAnFzl9izJrM1fkSA--.62124S2;
+	Tue, 29 Dec 2026 00:17:01 +0800 (CST)
+From: River Zhou <riverzhou2000@163.com>
+To: sre@kernel.org
+Cc: pali@kernel.org,
+	casey.connolly@linaro.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2 1/2] power: supply: bq27xxx: expose the gauge charge voltage
+Date: Tue, 29 Dec 2026 00:17:00 +0800
+Message-ID: <20261228161700.6363-1-riverzhou2000@163.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <river-v2-05-power-cover-20261228@163.com>
+References: <river-v2-05-power-cover-20261228@163.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,223 +66,99 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wAnFzl9izJrM1fkSA--.62124S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxJFy5Ar1xXFykur1rtr1UWrg_yoW5ur4rpF
+	Z8CrnrCw40vFyUAFyDKF4293y2g3yqgrW0k34xG342y3W7Jryvgas0qrykKry8Jr4ruF4I
+	ga43t39rCF17Gr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jIQ6LUUUUU=
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6x1pbWsyi3009wAA3e
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+bq27z561 reports its charge voltage in register 0x30.  Add
+BQ27XXX_REG_CHGVOLT to the bq27z561 register map, cache the value and
+expose it as POWER_SUPPLY_PROP_GAUGE_VOLTAGE.
 
-Critical: 0 · High: 1 (1) · Medium: 1 · Low: 1
+The Y700 charger policy uses it to select the Lenovo EXFG
+battery-maintenance FV/recharge step.
+Signed-off-by: River Zhou <riverzhou2000@163.com>
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+---
+ drivers/power/supply/bq27xxx_battery.c | 8 ++++++++
+ include/linux/power/bq27xxx_battery.h  | 1 +
+ include/linux/power_supply.h           | 1 +
+ 3 files changed, 10 insertions(+)
 
-- [High] The lower bound in bnge_hwrm_resp_len_ok() is off by one against
-  the response header it is meant to protect.
-- [Medium] The new -EIO exit in the polling path of __hwrm_send_ctx() can
-  release or reuse the response buffer while the device may still be…
-- [Low] The commit message understates the bug in the polling path of
-  __hwrm_send_ctx().
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the bnxt
-  driver has the same unchecked firmware response length in…
-
---
-
-net: bnge: reject an out-of-range HWRM response length
-
-This commit adds bnge_hwrm_resp_len_ok() and calls it from both the
-completion ring path and the polling path of __hwrm_send_ctx(). Firmware
-response lengths below sizeof(struct output) or above the one-page response
-buffer are now rejected with -EIO before the valid byte pointer is formed.
-
-> The completion ring path writes the valid bit without checking it first,
-> and the polling path reads it before failing. Short lengths make the
-> valid bit overlap the response header, and long lengths access outside
-> the buffer.
-
-[Severity: Low]
-This isn't a bug in the code, but is the description of the polling path in
-__hwrm_send_ctx() (drivers/net/ethernet/broadcom/bnge/bnge_hwrm.c) accurate?
-
-It reads as if the polling path only does an out-of-bounds read and then
-fails. Without the new check, the loop ends as soon as the out-of-range byte
-is non-zero:
-
-	if (*valid)
-		break;
-
-Execution then skips the BNGE_HWRM_FIN_WAIT_USEC timeout branch and reaches
-the write shared by both paths:
-
-	*valid = 0;
-
-With a resp_len larger than the page, that is an out-of-bounds write. The
-path only fails after the read if the byte stays zero for the whole wait.
-
-Polling is also the default, since bnge_hwrm_req_create() sets cmpl_ring to
-BNGE_HWRM_NO_CMPL_RING.
-
-Could the message say that both paths can write outside the buffer?
-
-> diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_hwrm.c b/drivers/net/ethernet/broadcom/bnge/bnge_hwrm.c
-> index 80231286d29a3..36a10ebe21411 100644
-> --- a/drivers/net/ethernet/broadcom/bnge/bnge_hwrm.c
-> +++ b/drivers/net/ethernet/broadcom/bnge/bnge_hwrm.c
-> @@ -285,6 +285,19 @@ static void bnge_hwrm_req_dbg(struct bnge_dev *bd, struct input *req)
->  			dev_err((bd)->dev, fmt, __VA_ARGS__);       \
->  	} while (0)
->  
-> +static bool bnge_hwrm_resp_len_ok(struct bnge_dev *bd,
-> +				  struct bnge_hwrm_ctx *ctx,
-> +				  u16 len, u32 req_type)
-> +{
-> +	if (len < sizeof(struct output) || (u32)len > BNGE_HWRM_RESP_RESERVED) {
-
-[Severity: High]
-Is the lower bound in bnge_hwrm_resp_len_ok()
-(drivers/net/ethernet/broadcom/bnge/bnge_hwrm.c) off by one?
-
-struct output in include/linux/bnge/hsi.h is exactly 8 bytes and has no valid
-member:
-
-	/* output (size:64b/8B) */
-	struct output {
-		__le16	error_code;
-		__le16	req_type;
-		__le16	seq_id;
-		__le16	resp_len;
-	};
-
-A firmware resp_len of 8 passes the check, and __hwrm_send_ctx() then
-computes:
-
-	valid = ((u8 *)ctx->resp) + len - 1;
-
-That is byte 7, the high byte of resp_len, so the valid byte still overlaps
-the response header.
-
-In the polling path, that byte is zero for a length of 8. The loop runs for
-the full BNGE_HWRM_FIN_WAIT_USEC and returns -EBUSY instead of the new -EIO.
-
-In the completion ring path, there is no valid byte check. The write of
-*valid = 0 goes into resp_len, and a header-only response with an error_code
-of 0 is returned as success.
-
-Lengths 9 to 15 also pass. There a payload byte is treated as the valid byte
-and then zeroed.
-
-The generic error response, struct hwrm_err_output, is 16 bytes with valid at
-byte 15, and hsi.h has no 8-byte output layout for any command.
-
-Would sizeof(struct hwrm_err_output) be the right minimum here? At the least,
-should a length equal to sizeof(struct output) be rejected?
-
-> +		bnge_hwrm_err(bd, ctx, "Invalid hwrm resp len %u: 0x%x\n",
-> +			      len, req_type);
-> +		return false;
-> +	}
-> +
-> +	return true;
-> +}
-> +
-
-[ ... ]
-
-> @@ -370,6 +383,10 @@ static int __hwrm_send_ctx(struct bnge_dev *bd, struct bnge_hwrm_ctx *ctx)
->  			goto exit;
->  		}
->  		len = le16_to_cpu(READ_ONCE(ctx->resp->resp_len));
-> +		if (!bnge_hwrm_resp_len_ok(bd, ctx, len, req_type)) {
-> +			rc = -EIO;
-> +			goto exit;
-> +		}
->  		valid = ((u8 *)ctx->resp) + len - 1;
-
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch, but does
-__hwrm_send() in drivers/net/ethernet/broadcom/bnxt/bnxt_hwrm.c need the same
-check?
-
-It uses the firmware-supplied resp_len to locate the valid byte in three
-places, and none of them compares it against the one-page
-BNXT_HWRM_RESP_RESERVED buffer.
-
-The completion path has no check on len at all:
-
-	len = le16_to_cpu(READ_ONCE(ctx->resp->resp_len));
-	...
-	valid = ((u8 *)ctx->resp) + len - 1;
-
-A zero length points before the buffer there, and a length above PAGE_SIZE
-points past it.
-
-The missed-completion recovery path for HWRM_RING_FREE only checks that len
-is non-zero and that the sequence id matches:
-
-	if (len && resp_seq_id == ctx->req->seq_id)
-		valid_byte = READ_ONCE(*((u8 *)ctx->resp + len - 1));
-
-The polling path relies on the same two conditions.
-
-All successful paths then reach *valid = 0, so a resp_len above PAGE_SIZE can
-give the same out-of-bounds write that this patch fixes in bnge.
-
-Is an equivalent bnxt fix planned?
-
->  	} else {
->  		__le16 seen_out_of_seq = ctx->req->seq_id; /* will never see */
-> @@ -414,6 +431,11 @@ static int __hwrm_send_ctx(struct bnge_dev *bd, struct bnge_hwrm_ctx *ctx)
->  			goto exit;
->  		}
->  
-> +		if (!bnge_hwrm_resp_len_ok(bd, ctx, len, req_type)) {
-> +			rc = -EIO;
-> +			goto exit;
-> +		}
-> +
-
-[Severity: Medium]
-Can this exit in the polling path of __hwrm_send_ctx()
-(drivers/net/ethernet/broadcom/bnge/bnge_hwrm.c) release or reuse the
-response buffer while the device is still writing to it?
-
-At this point the driver has only seen a non-zero resp_len and a matching
-seq_id, which shows that the header has landed. The valid byte loop below
-waits for the rest of the response, and the new check jumps to exit before
-it.
-
-For a context that is not held, the buffer goes straight back to the pool:
-
-__hwrm_send_ctx()
-  __hwrm_ctx_invalidate()
-    dma_pool_free()
-
-dma_pool_free() requires that the device not touch the block again.
-
-A held context can be reused right away. bnge_hwrm_stat_ctx_free() ignores
-the send error and loops:
-
-	req->stat_ctx_id = cpu_to_le32(nqr->hw_stats_ctx_id);
-	bnge_hwrm_req_send(bd, req);
-
-The next send clears the same response page and issues a new command. If late
-writes from the rejected response land after that memset, could they leave a
-non-zero byte where the next valid byte is expected?
-
-It isn't proven that firmware reporting an invalid length would still have
-writes outstanding, but nothing in this path rules it out.
-
-Before this patch, an oversized length could still wait up to 50 ms in the
-valid loop if the out-of-range byte was zero.
-
-Would a bounded delay before leaving on this path be safer?
-
->  		/* Last byte of resp contains valid bit */
->  		valid = ((u8 *)ctx->resp) + len - 1;
->  		for (j = 0; j < BNGE_HWRM_FIN_WAIT_USEC; ) {
-
+diff --git a/drivers/power/supply/bq27xxx_battery.c b/drivers/power/supply/bq27xxx_battery.c
+index 3f5e21246..0e9ee328b 100644
+--- a/drivers/power/supply/bq27xxx_battery.c
++++ b/drivers/power/supply/bq27xxx_battery.c
+@@ -126,6 +126,7 @@ enum bq27xxx_reg_index {
+ 	BQ27XXX_DM_CKSUM,	/* Block Data Checksum */
+ 	BQ27XXX_REG_SEDVF,	/* End-of-discharge Voltage */
+ 	BQ27XXX_REG_PKCFG,	/* Pack Configuration */
++	BQ27XXX_REG_CHGVOLT,	/* Charge Voltage */
+ 	BQ27XXX_REG_MAX,	/* sentinel */
+ };
+ 
+@@ -500,6 +501,7 @@ static u8
+ 		[BQ27XXX_REG_SOC] = 0x2c,
+ 		[BQ27XXX_REG_DCAP] = 0x3c,
+ 		[BQ27XXX_REG_AP] = 0x22,
++		[BQ27XXX_REG_CHGVOLT] = 0x30,
+ 		BQ27XXX_DM_REG_ROWS,
+ 	},
+ 	bq28z610_regs[BQ27XXX_REG_MAX] = {
+@@ -835,6 +837,7 @@ static enum power_supply_property bq27z561_props[] = {
+ 	POWER_SUPPLY_PROP_POWER_AVG,
+ 	POWER_SUPPLY_PROP_HEALTH,
+ 	POWER_SUPPLY_PROP_MANUFACTURER,
++	POWER_SUPPLY_PROP_GAUGE_VOLTAGE,
+ };
+ 
+ static enum power_supply_property bq28z610_props[] = {
+@@ -1925,6 +1928,8 @@ static void bq27xxx_battery_update_unlocked(struct bq27xxx_device_info *di)
+ 		cache.flags = -ENODEV; /* bq27000 hdq read error */
+ 	if (cache.flags >= 0) {
+ 		cache.capacity = bq27xxx_battery_read_soc(di);
++		if (di->regs[BQ27XXX_REG_CHGVOLT] != INVALID_REG_ADDR)
++			cache.charge_voltage = bq27xxx_read(di, BQ27XXX_REG_CHGVOLT, false);
+ 
+ 		/*
+ 		 * On gauges with signed current reporting the current must be
+@@ -2211,6 +2216,9 @@ static int bq27xxx_battery_get_property(struct power_supply *psy,
+ 	case POWER_SUPPLY_PROP_MANUFACTURER:
+ 		val->strval = BQ27XXX_MANUFACTURER;
+ 		break;
++	case POWER_SUPPLY_PROP_GAUGE_VOLTAGE:
++		val->intval = di->cache.charge_voltage;
++		break;
+ 	default:
+ 		return -EINVAL;
+ 	}
+diff --git a/include/linux/power/bq27xxx_battery.h b/include/linux/power/bq27xxx_battery.h
+index d56e1276a..235e762ad 100644
+--- a/include/linux/power/bq27xxx_battery.h
++++ b/include/linux/power/bq27xxx_battery.h
+@@ -49,6 +49,7 @@ struct bq27xxx_access_methods {
+ struct bq27xxx_reg_cache {
+ 	int capacity;
+ 	int flags;
++	int charge_voltage;
+ };
+ 
+ struct bq27xxx_device_info {
+diff --git a/include/linux/power_supply.h b/include/linux/power_supply.h
+index 623360c1b..0da5946f6 100644
+--- a/include/linux/power_supply.h
++++ b/include/linux/power_supply.h
+@@ -182,6 +182,7 @@ enum power_supply_property {
+ 	POWER_SUPPLY_PROP_MANUFACTURE_DAY,
+ 	POWER_SUPPLY_PROP_INTERNAL_RESISTANCE,
+ 	POWER_SUPPLY_PROP_STATE_OF_HEALTH,
++	POWER_SUPPLY_PROP_GAUGE_VOLTAGE, /* bq27xxx: gauge Charge Voltage (mV) */
+ 	/* Properties of type `const char *' */
+ 	POWER_SUPPLY_PROP_MODEL_NAME,
+ 	POWER_SUPPLY_PROP_MANUFACTURER,
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261224160036.3257551-1-liuwb%40xiaopeng.com
+2.43.0
+
