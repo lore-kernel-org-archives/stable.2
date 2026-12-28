@@ -1,110 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.228
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798498139;
-	b=bsoTPbP30/bImoTuKuSUf1MTWRNIzXe3DuqPHTwbFaVvZWmlaKsxDueD7pSvIRbjbm3G
-	 VLLbbxoBRq33iWfQevTu51TQkqcI/Hwr0ycKQmGb3B46C8OPx2Qg8He4mm50hkgEnyIlf
-	 F6HYZuCvlf9Dvt1nvH99KsY+RnF2IjQBg7fAAjMG1W/aO7fuVx/ADnG6Cc6tKHUOvFVEj
-	 XQ6PgYGLzqunZzIcIN60AEJTj7uxLoMU+X+clH61/vqXooxlqSCNAqraiayMzPmzxyVUM
-	 XctONbBhLSY/ztCz8KqOvYQZF4fZI//MRsR9eAJrJZOOPZY91jx/rWRyGFQYEqNZUfQ==
+	t=1798498537;
+	b=NA2ItUGljl2sWGmnUE0MrT0U5Auf7k5oePZnEPt+TGyFu8MN34oPYSeWaSUfRv0XZNdO
+	 ppGPM8os8qz3Tu450js1KDP2vjRs6n65YUuE4WIoNzzBfLmpwEGg9+UR+022lqrfqZIcu
+	 P7Ae388IMChok5EADbGhOrIys6YkTFBdZ+jHywdrqpcUIH7IIDCRNJW5nQnCxh+VYXgE5
+	 +VjwbbvOE5Ma0j1W3Xl4IHwVNiZ6vvFAGy46hNdAYW3wr/FitqeXuzF3o48TPmC2yvMBV
+	 LaQJADGTbshvU8J0heFh1QQ37RSCVxtSyKA3TvUHi0FaaKYAAAY0q1o00rL0+FgkK9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798498139;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-DetectorID-Processed;
-	bh=77xJ9yTJT3zglBr6zGSZSHM359RS7x39g8cNMOkx6gQ=;
-	b=eBQvg7v0YBrQ2CcxPmy87XTa00fcTu/DqZYt6eJhkXeKSLJTIGfd02PivT90tKDpBBF2
-	 qF3XdzyXOVLlD4k2bqVQQpXHozz/IdnhJiPZAin7OpJJ0iyTNzIC3dlZpzOHL5uHi0feV
-	 Xtj/eQVI2xTEmlGVT3XJA3GD/XuMMwCm9Tcltr9cSTxyWbvj9VlysVKHG5x1TKLaF3v/m
-	 qywVU42Sf5SvaJ/bpPB6XJNkJI6PfiNF1FWnzvDAcUm4IsV5mOxoKBvhoV2RT486HSUbc
-	 kxX6AkDB0wRAu281D8LmR5MCrAqdjEccAx0czJEX33eEl0ujBHilBnXXj6DGBqGaIDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798498537;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=RjCDJJzfB165MMmAFFVG8sb0EZxsC/wS+jFvOZDb+3U=;
+	b=ytpMxtQnwa6k7I4J5SAaoOrcMxNWtPKzsFzzdYwx4KDHX3hVFk6HKM266fux/m6sB18C
+	 Bz9rljG5cyajRz0TWvewCd4n+RBZqPgG5gvxQ1vnxbHCleceMKWqi/pSntMp7TFXMNdnl
+	 lgBaUyzA00OzzzBf/k2bw5t890+FdW+T54aL6e5MghTO2R8R7AJc9HpBPcOgEKIhxxQoF
+	 cUAPN3wX8E+cWDy8MPJ0uM//MZBheiTj/5rwh90K+5t5M7QXV2yYn+l3JQYbNejfKTfi6
+	 MidBboZAsSB/cPoAz+/hxxYWLWQ6T86OIs2Ow+YZYEbDN9Dd0m9rWATDrqMCPHddwdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=dHa0AJtE;
-	arc=none smtp.remote-ip=209.85.214.228
-Received: from mail-pl1-f228.google.com (mail-pl1-f228.google.com [209.85.214.228])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I+pKsmWz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D36F606A69B
-	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 22:48:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D36F606A69B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C85F8606A68E;
+	Mon, 28 Dec 2026 22:55:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=dHa0AJtE
-Received: by mail-pl1-f228.google.com with SMTP id d9443c01a7336-2f59c999af7so39473455ad.2
-        for <stable@vger.kernel.org>; Mon, 28 Dec 2026 14:48:56 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798498136; x=1799102936;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=77xJ9yTJT3zglBr6zGSZSHM359RS7x39g8cNMOkx6gQ=;
-        b=UOBFD14JxcqC7Zija2M3LBYVIHP/DPXaq59dU0iV8JCbgvsYLotN5lOHORDWhaUkEM
-         8DH/5oBTs5otAkUl27S5x46hmmzpQPTTnGBrbNrZkjJRL1MUiYHYisD7C42jCxh59Xk+
-         E2M/572A5OSYTYzBQlJRzYzxeEk5NUN5kjMUnGBM/aU+PXQLhd8Ka8Ydo1eXlmBDUPXh
-         hABjVI+phR/Rdj5NBF7vA9PbvMDS6kaR+vT/PaLRKqkLIoi4xFFuZxoHFDXYwY/oo98Z
-         UZpt23Jhewua+JPU0fJJ93aQxaDCW3xFZx8JW+bKp9UvRsf3e+duwJoZVc4nTh2UbKkN
-         TXtQ==
-X-Forwarded-Encrypted: i=1; AL+hErEB83iLITt/El+Z7URRqjyTym5e4CL41fURV24emcsWmENRqrWh9TYbBlHC5vQTSkJxTJHMQLg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFndRVk922sMalB8qUIDf424HlC7gsQnVVbserE1cZ/3SXlkzZn
-	rbbQF4psvpkZcG0Lq6izOjdcwLDXARI1DiK3y9EA1yA2j+YuTRMpjiZ8MVS1gi2Yoz3kdyj8qm2
-	Dzsm6np80FlinVX6nmbBvqH32gzvVcnAxoig50txmqj5AKKPduEpRyFCjxT3jP0OoKxOYQ3Nwdn
-	PPZ7xZox2ArepKGaBQnosqlczvATbhspCZpdqqd+yROLxqh2geXiRB0cLhaq3Z1hUQFz4SZzPco
-	3zVetHt
-X-Gm-Gg: AZFdTZeb4k971bpwh6jlLyLqtoXUQ/se5AzximDYDkUlFTwuMbSYKD6LaUAuBGaC4zn
-	D+8Po6vZ2BEWbfy78DqiWlvG+Khu9Z19eoyD0pfNbyiJw63YeXCKJO+oqqDLYSUKt6SBuglGAXN
-	TsI1P+MrFEeqR+tRq+lEZH5OKPYWuDIP1Jvz0VZIrbaaKyDRcDbJoAo0yQ/BMlvv9ZUKIKXNvme
-	iJNAnp1p1Q/E8JrxOqQmJGNsDUKyCX9RjETofYY4Wo0XBQeXBETRtywr53KgUHLLw2n7vA2JGFS
-	HPxQ/mnZsFnVO5hkq2dcv2dgqka7ManXq4dPo5KiF+cmqd48f/RB4IX7ZNLkKrV3Vpr/oDceL0l
-	9GsszgXtxWaPdB0nrool8K1nDAfbu5Ba8X+yD5w880OksGAWYoB/DrnRe3va/7iOOa0OKy0Zj/s
-	ImGcfwtsNCWA0DpYprTJn2BUCIsISyyEfvRUPWGGKCfVVXeQ==
-X-Received: by 2002:a17:903:244f:b0:2ef:dd60:39c0 with SMTP id d9443c01a7336-2f7722e8943mr174361595ad.9.1798498135985;
-        Mon, 28 Dec 2026 14:48:55 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-122.dlp.protect.broadcom.com. [144.49.247.122])
-        by smtp-relay.gmail.com with ESMTPS id d9443c01a7336-2f58a20d97esm11142165ad.37.2026.12.28.14.48.55
-        for <stable@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Mon, 28 Dec 2026 14:48:55 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-qv1-f71.google.com with SMTP id 6a1803df08f44-91256a7b7b3so68312846d6.2
-        for <stable@vger.kernel.org>; Mon, 28 Dec 2026 14:48:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1798498135; x=1799102935; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=77xJ9yTJT3zglBr6zGSZSHM359RS7x39g8cNMOkx6gQ=;
-        b=dHa0AJtE0fr8m5PSiZTiBrBX+2BEl5bg/lXSFVOP2Do5AIoMx+nYUCfaWPdJlXUF+0
-         fXO7tDxM0OZYLaHQSDeM9e8iVvmR4qxMGmyrmeTgzkaOAvmxJPoRvWjyKX01O2EXNqX4
-         DHuqihkjie/PRi7LyRTKs/gkTYuWew7K9g/Fw=
-X-Forwarded-Encrypted: i=1; AL+hErFzEMSzZWSSHDVMpx+yliIvgYyeJiI+FuVrErNLVVgzDdcPcwnfckVZelu9bVqkX+xXoJQcLzg=@vger.kernel.org
-X-Received: by 2002:a05:6214:5544:b0:924:90bd:9d with SMTP id 6a1803df08f44-9249fccef6cmr351537096d6.32.1798498134638;
-        Mon, 28 Dec 2026 14:48:54 -0800 (PST)
-X-Received: by 2002:a05:6214:5544:b0:924:90bd:9d with SMTP id 6a1803df08f44-9249fccef6cmr351536866d6.32.1798498134256;
-        Mon, 28 Dec 2026 14:48:54 -0800 (PST)
-Received: from vertex.localdomain (pool-173-49-113-140.phlapa.fios.verizon.net. [173.49.113.140])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92660890250sm106961516d6.7.2026.12.28.14.48.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 14:48:51 -0800 (PST)
-From: Zack Rusin <zack.rusin@broadcom.com>
-To: dri-devel@lists.freedesktop.org
-Cc: bcm-kernel-feedback-list@broadcom.com,
-	linux-kernel@vger.kernel.org,
-	Zack Rusin <zack.rusin@broadcom.com>,
-	stable@vger.kernel.org
-Subject: [PATCH 2/2] drm/vmwgfx: Check the new plane states for the implicit framebuffer
-Date: Mon, 28 Dec 2026 17:48:46 -0500
-Message-ID: <20261228224846.1197321-3-zack.rusin@broadcom.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261228224846.1197321-1-zack.rusin@broadcom.com>
-References: <20261228224846.1197321-1-zack.rusin@broadcom.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I+pKsmWz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A199F1F000D9;
+	Mon, 28 Dec 2026 22:55:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798498537;
+	bh=RjCDJJzfB165MMmAFFVG8sb0EZxsC/wS+jFvOZDb+3U=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=I+pKsmWzyEaxHJY42xn8+hCaevg7XGGHqTfTTlq1mBxV97nwtMdKx4E3EB+zg4Y4u
+	 elo7/3X4b6gvJ2Q07Hx0V3OIPou9FZFpZGdJcwZPoMQPdwEMEfiiu1dg8MxDl7sz+t
+	 VLf48lo+TMPnjNLmDRAiTcfr9m5A0nAIxdcYpBofRTEHR9rUBhn1PF/yUyPRbzcPMs
+	 VhZK2frVpurGiOFF4xX4mCs32nkuf/UFTyHLOtfMaAgKkXl0e7CnrVpoX/g/8wIadN
+	 EbS0zj5Knq38Xe9XrYpt12lBTxyHFfma/4gpaCYvqyV9lEQlr9Lyhx5HGQVIu3Fi2B
+	 YB5vVwla+k4PQ==
+Content-Type: multipart/mixed; boundary="===============7336091254886489896=="
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -114,59 +49,100 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+Message-Id: <e0d541cc336e95e9e958ed9805d5c26b3849e502e2e18d21914c1a7cd394defc@mail.kernel.org>
+In-Reply-To: <20261228221547.711994-2-utkuerol71@gmail.com>
+References: <20261228221547.711994-2-utkuerol71@gmail.com>
+Subject: Re: [PATCH bpf 1/2] bpf, powerpc: Do not merge MOV with the next ALU instruction on PPC32
+From: bot+bpf-ci@kernel.org
+To: utkuerol71@gmail.com,bpf@vger.kernel.org
+Cc: linuxppc-dev@lists.ozlabs.org,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,hbathini@linux.ibm.com,chleroy@kernel.org,naveen@kernel.org,maddy@linux.ibm.com,mpe@ellerman.id.au,npiggin@gmail.com,ritesh.list@gmail.com,sshegde@linux.ibm.com,utkuerol71@gmail.com,stable@vger.kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Mon, 28 Dec 2026 22:55:34 +0000 (UTC)
 
-Legacy display units all scan out of one framebuffer, so
-vmw_kms_check_implicit() has to reject states in which two units have
-different framebuffers. It checks the current plane states instead of
-the new ones, though, and skips units whose CRTC is disabled, even
-though their primary plane can still have a framebuffer.
+--===============7336091254886489896==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-So it accepts a commit that gives two units different framebuffers and
-then rejects every later commit that keeps both enabled, including the
-fbdev damage updates. lds->fb, which holds no reference, can also be
-left pointing to a freed framebuffer, which vmw_ldu_fb_unpin() uses.
+> bpf, powerpc: Do not merge MOV with the next ALU instruction on PPC32
 
-Check the new plane states, and every unit with an attached primary
-plane.
+TL;DR: Commit message only: the patch looks correct, but the claim that the
+merge could be re-added with three conditions is questionable, since some JIT
+sequences (64-bit MUL by power of two, 16-bit BPF_END) read dst_reg directly.
 
-Fixes: 9d9486e43728 ("drm/vmwgfx: Fix up the implicit display unit handling")
-Cc: stable@vger.kernel.org
-Signed-off-by: Zack Rusin <zack.rusin@broadcom.com>
+> bpf, powerpc: Do not merge MOV with the next ALU instruction on PPC32
+>
+> When an ALU instruction follows a register MOV to the same destination,
+> the powerpc32 JIT drops the MOV and lets the ALU instruction read the
+> source of the MOV directly. The check for this only looks at the opcodes
+> and the destination registers, so it also merges when that changes the
+> result. For the merge to be correct, all of these would have to hold:
+>
+>  - insn[i] is not a jump target. Otherwise a branch that skips the MOV
+>    lands on the merged instruction and still uses the source of the MOV
+>    instead of the current value of the destination.
+>
+>  - The source register of insn[i], if it has one, is not its destination
+>    register. Otherwise it is read as an operand while it still holds the
+>    value from before the dropped MOV.
+>
+>  - The MOV is not sign extending (insn[i - 1].off == 0). Otherwise the
+>    sign extension is lost.
+>
+> None of them is checked. [ ... ]
+>
+> Remove the merge. This costs a register move in the cases where it was
+> correct, but the JIT does not track jump targets, so keeping it would
+> need new code that is harder to backport. It can be added back on top
+> with the three conditions above. src2_reg is now always dst_reg, it is
+> left in place to keep the fix small.
+
+[ ... ]
+
+This isn't a bug in the code, but the changelog says the merge "can be added
+back on top with the three conditions above".  Are those three conditions
+sufficient?
+
+Some emission sequences in bpf_jit_build_body() read dst_reg directly
+instead of src2_reg, so the old merge gave wrong results for them even when
+all three conditions hold.
+
+For example, ALU64 BPF_MUL by a power of two:
+
+	} else if (imm > 0 && is_power_of_2(imm)) {
+		imm = ilog2(imm);
+		EMIT(PPC_RAW_RLWINM(dst_reg_h, src2_reg_h, imm, 0, 31 - imm));
+		EMIT(PPC_RAW_RLWIMI(dst_reg_h, dst_reg, imm, 32 - imm, 31));
+		EMIT(PPC_RAW_SLWI(dst_reg, src2_reg, imm));
+
+The rlwimi reads the top bits of dst_reg, not src2_reg.  For the
+straight-line sequence "r1 = r2; r1 *= 4" there is no jump target, the MUL K
+has no source register, and the MOV has off == 0, so the old check would
+still merge it.  The high word would then come out as
+(r2_hi << 2) | (old_r1_lo >> 30) instead of (r2_hi << 2) | (r2_lo >> 30).
+
+The same applies to BPF_END with BPF_FROM_LE and imm 16:
+
+	case 16:
+		/* Copy 16 bits to upper part */
+		EMIT(PPC_RAW_RLWIMI(dst_reg, src2_reg, 16, 0, 15));
+		/* Rotate 8 bits right & mask */
+		EMIT(PPC_RAW_RLWINM(dst_reg, dst_reg, 24, 16, 31));
+
+rlwimi keeps the low half of the old dst_reg.  With the merge,
+"r1 = r2; r1 = le16 r1" gives ((r2 & 0xff) << 8) | ((old_r1 >> 8) & 0xff)
+instead of the byte-swapped low half of r2.  BPF_END has no source register,
+so all three conditions hold here too.
+
+Removing the merge fixes these cases as well, so the patch itself looks
+correct.  Could the changelog either add a fourth condition (the JIT
+sequence for insn[i] must read only src2_reg/src2_reg_h, never
+dst_reg/dst_reg_h, before writing them) or drop the sentence about adding
+the merge back?
+
+
 ---
- drivers/gpu/drm/vmwgfx/vmwgfx_kms.c | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
 
-diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_kms.c b/drivers/gpu/drm/vmwgfx/vmwgfx_kms.c
-index fed844ccd789..0a93897ee20e 100644
---- a/drivers/gpu/drm/vmwgfx/vmwgfx_kms.c
-+++ b/drivers/gpu/drm/vmwgfx/vmwgfx_kms.c
-@@ -909,14 +909,18 @@ static int vmw_kms_check_implicit(struct drm_device *dev,
- 		if (IS_ERR(crtc_state))
- 			return PTR_ERR(crtc_state);
- 
--		if (!crtc_state || !crtc_state->enable)
--			continue;
--
- 		/*
--		 * Can't move primary planes across crtcs, so this is OK.
--		 * It also means we don't need to take the plane mutex.
-+		 * Check the new plane state if the commit changes the plane.
-+		 * Otherwise use the current one, without taking the plane
-+		 * mutex: every commit takes the locks of all the implicit crtcs
-+		 * here, and a primary plane can only be on its own crtc.
-+		 *
-+		 * Don't skip disabled crtcs. A primary plane can keep its
-+		 * framebuffer on one, and its unit is then still active.
- 		 */
--		plane_state = du->primary.state;
-+		plane_state = drm_atomic_get_new_plane_state(state, &du->primary);
-+		if (!plane_state)
-+			plane_state = du->primary.state;
- 		if (plane_state->crtc != crtc)
- 			continue;
- 
--- 
-2.53.0
-
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/52400728433
+--===============7336091254886489896==--
