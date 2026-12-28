@@ -1,64 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798422236;
-	b=r5Ub7Gs3zOixkXcTZVOQMf8MqJGwOCZ4zO6JwrfGVaicRsXPNGn6AUGwMZbQJiH0TzFX
-	 68Fcav3cLtyJwlNRaG9l9QYm1HV4ENB8DsKhkT2GtxGSJGpLgizBb45tOAd+TWFALZEvr
-	 zrOwULartuVwDsBlT696NoCMH0bm0RnWe4lgJLL3ljQxSOVn0VaXraIh8Re+F6nPcL4RR
-	 k7kpqNPEC5qjp/LevftFRhAEBDZUA3kah3W4euVxDdoITP1P54EpvgWkp9K2j0sEfIiEC
-	 ctxARzPwR8yt3vXGpIFN/ias+8eNDzLDLnf1MUAxXKV/CdViFHzejQix1YLd5uZR31A==
+	t=1798422825;
+	b=cJS+lU5PR3qCHAMrZwYIil5Pb/tW4Xoxzh+jbYBB1o4WEqbxNTNIfaUGJxBo3hyp8J0e
+	 efhYUVu1AB9gK3+YhbUUpkhrC76jS8wPeg78XfLVjifZBjza94Su/MO91sTvWYQbFjNa6
+	 EEFkoD6CgMjFxOuzhEuhNejUpqVFb59IcBzA0vCCO7d09dBe42apnfAvUS4H8l2CkDE+d
+	 MyxgTGK+/7nx9mfJun+jN/2Nnni1IlXEnYn+uu0XE4lFmDWvR8nNBF25KY3U/Y85oXYqA
+	 28eBbMixArkV0urfGY+hZ9LWr7+aBx0P/Mbzr0FQcXSFqy7Kj6sILmPKRzn/xU6sn4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798422236;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=U4j9WIbPB0kdDvjsK6IpUPI3BEuIqHZn24IfzVEI9oc=;
-	b=xd17ilPf1v/P7exI4sEiCbm+tIBQnz9aan7PXRoP0TIQ8qBd3XGUGasZDGlyPVavX0gG
-	 eo0hu3ywbIQ6Nhy54MpFIQGSGnjG1tBXxiliwcHrBu8XdZ9gps6swA2GnB30YLWm6OITo
-	 dwBu0fK/I4VnHEkJYBTJZKJ4MpNvnuU7f3LZMG31O/Mtuf3u41FpIhaFknU41dXv+11KK
-	 tO5K2O3Q/vpULuQ2lbWQ1uXJWw9h51DQLFn3lOjD7m+XD/TKtqNGbbi+hXqPsDPPwrh++
-	 XUTod88e9M+gXmk2YQYJQapeCc93F6T3DQuHTGY+P2mp4szT7jTK2ftViO3V3DPtPkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798422825;
+	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
+	 Message-Id;
+	bh=VssKiVL4cBV1N+Z1twdxqbGLHRI3xVjWMejpo7GXvzE=;
+	b=jrsxhZheORjBFkfWqadjot29qUX7DFWeQuzKxNOTrqf7Qg4iP5caq+5mH2QVpOPoAUux
+	 4R18TH92CQO0gtfXJ8tT2ZNqQ4tmudsQZopzhKvXH5ZSMhtLJoUqY8pzY4TAEpPkpwL4v
+	 jiLy5UUhyKSN8HCPSK+TqwAlwcX1JkQTVu6j/FHNNbzm+RQbL6362bPv0JmLGIMEyD0DI
+	 GPayiZrkv4VMrxfKsDJ1t1Ls4b9zHoNtKsYmfbAHWqCJyfP5siYS9ssgv7zdWK7Drqodd
+	 P0H86OXD7buPoyi/KfFP5+GQS84VjrT2mKW1OfntuCoRRCeSZIIEKgWzj670b2uZq7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Zr8IGWIJ;
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=HeMFvauP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 047A4606A31F;
-	Mon, 28 Dec 2026 01:43:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 047A4606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 650FC606A31F;
+	Mon, 28 Dec 2026 01:53:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Zr8IGWIJ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=U4
-	j9WIbPB0kdDvjsK6IpUPI3BEuIqHZn24IfzVEI9oc=; b=Zr8IGWIJYG5P110suk
-	eoeCpp+txPadYiPOkXthQDUT/vzj//EiO+WmaRqmRj0vqrWM3PePWYrxLxZU9NOU
-	h9zV7jjtkqYuA0EvBNOvoI76/QTlHwKrEPL3TmC3oLneMpX0cEaOlL3eTrGRPM/N
-	du43GIZY+SCYghLtyExCNenjo=
-Received: from rog (unknown [])
-	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wDnr4TCvjFr4sZESA--.29291S2;
-	Mon, 28 Dec 2026 09:43:30 +0800 (CST)
-From: Zeknes <zeknes@163.com>
-To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
-	Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
-	Bryan O'Donoghue <bod@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
-	Deepa Guthyappa Madivalara <deepa.madivalara@oss.qualcomm.com>,
-	Hans Verkuil <hverkuil+cisco@kernel.org>,
-	Wangao Wang <wangao.wang@oss.qualcomm.com>,
-	linux-media@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2] media: iris: only allocate the IBC buffer for AV1 decode
-Date: Mon, 28 Dec 2026 09:43:23 +0800
-Message-ID: <20261228014323.3586628-1-zeknes@163.com>
-X-Mailer: git-send-email 2.98.0
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=HeMFvauP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 674661F000DA;
+	Mon, 28 Dec 2026 01:53:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1798422824;
+	bh=VssKiVL4cBV1N+Z1twdxqbGLHRI3xVjWMejpo7GXvzE=;
+	h=Date:To:From:In-Reply-To:References:Subject;
+	b=HeMFvauPDMFDhwDM82SUipgoRKuEtEYMMf84kLc6GeM8x95d+EZ0QyPqeN7mFafUH
+	 7mj0wb/KVwe7UIYVWkKymGE3+IfdpYfBr9ZLjNbPOLCytlxK54yXxDs61itJyDpfVg
+	 +1Px/u48w+JjARD9puCy2nVgVTNrVl0MLisJhQlI=
+Date: Sun, 27 Dec 2026 17:53:43 -0800
+To: mm-commits@vger.kernel.org,vbabka@kernel.org,stable@vger.kernel.org,
+	rppt@kernel.org,mhocko@suse.com,liam@infradead.org,david@kernel.org,
+	nicolebarnes6102@outlook.com,akpm@linux-foundation.org
+From: Andrew Morton <akpm@linux-foundation.org>
+In-Reply-To: <DM5PR20MB213466DD20C3082D6CC7BC2AD25E2@DM5PR20MB2134.namprd20.prod.outlook.com>
+References: <DM5PR20MB213466DD20C3082D6CC7BC2AD25E2@DM5PR20MB2134.namprd20.prod.outlook.com>
+Subject: + mm-cma_debug-use-debugfs_create_u32-for-order_per_bit.patch added to mm-hotfixes-unstable branch
+Message-Id: <20261228015344.674661F000DA@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -67,68 +53,78 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDnr4TCvjFr4sZESA--.29291S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Cw4kJry5Xr47Jr1xAw43Wrg_yoW8KF1xpa
-	1FkFWxCr48JF10yr4kGa1rAFs5tFyqgFW5uFZ29343Aw15ZFsF9rnYkF1fGFWDZFyIva45
-	ZFnrXFWI9a1qvr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U9IDcUUUUU=
-X-CM-SenderInfo: x2hn0vrv6rljoofrz/xtbC7gMHgmsxvsPx0wAA3t
 
-The HFI Gen2 decoder input internal buffer table
-(sm8550_dec_ip_int_buf_tbl) includes BUF_PARTIAL for every codec,
-including platforms using iris_hfi_milos_data. Because
-iris_vpu_dec_partial_size() unconditionally calls
-hfi_buffer_ibc_av1d(), H.264, HEVC, and VP9 decode sessions also
-allocate a full UBWC AV1 intra block copy surface.
 
-At 1920x1080, 3840x2160, and 7680x4320 this wastes 4,210,688,
-16,736,256, and 66,670,592 bytes respectively per set of input internal
-buffers. At the first source change, the replacement set is allocated
-before firmware release replies free the previous set, doubling the
-wasted DMA/IOVA space.
+The patch titled
+     Subject: mm/cma_debug: use debugfs_create_u32() for order_per_bit
+has been added to the -mm mm-hotfixes-unstable branch.  Its filename is
+     mm-cma_debug-use-debugfs_create_u32-for-order_per_bit.patch
 
-Return zero for codecs other than V4L2_PIX_FMT_AV1.
-iris_create_internal_buffer() already skips zero-sized buffers.
+This patch will shortly appear at
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-cma_debug-use-debugfs_create_u32-for-order_per_bit.patch
 
-Fixes: 819fcf055438 ("media: iris: Add internal buffer calculation for AV1 decoder")
-Cc: stable@vger.kernel.org
-Signed-off-by: Zeknes <zeknes@163.com>
----
-Changes in v2:
-- Fix firmware data struct name in commit message
-  (iris_hfi_gen2_no_av1_data -> iris_hfi_milos_data).
-- Link to v1: https://lore.kernel.org/linux-media/20261227151023.1259410-1-zeknes@163.com/
+This patch will later appear in the mm-hotfixes-unstable branch at
+    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
-Tested on Lenovo Legion Tab Y700 5th Gen (TB323FU, Kaanapali / Iris4
-VPU4x): 34/34 bit-exact V4L2 hardware decode runs (H.264 8-bit, HEVC
-8/10-bit, VP9 8/10-bit, AV1 8/10-bit across 720p/1080p/1440p/4K and
-portrait), plus H.264 and HEVC 1080p hardware encode, with 0 Iris
-errors in dmesg.
+Before you just go and hit "reply", please:
+   a) Consider who else should be cc'ed
+   b) Prefer to cc a suitable mailing list as well
+   c) Ideally: find the original patch on the mailing list and do a
+      reply-to-all to that, adding suitable additional cc's
 
-Note: this also protects VPU4x once the pending AV1 buffer patch
-(which adds BUF_PARTIAL to iris_vpu4x_buf_size()) lands.
+*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
 
- drivers/media/platform/qcom/iris/iris_vpu_buffer.c | 3 +++
- 1 file changed, 3 insertions(+)
+The -mm tree is included into linux-next via various
+branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+and is updated there most days
 
-diff --git a/drivers/media/platform/qcom/iris/iris_vpu_buffer.c b/drivers/media/platform/qcom/iris/iris_vpu_buffer.c
-index 574df1b8e..eb151337f 100644
---- a/drivers/media/platform/qcom/iris/iris_vpu_buffer.c
-+++ b/drivers/media/platform/qcom/iris/iris_vpu_buffer.c
-@@ -1294,6 +1294,9 @@ static u32 iris_vpu_dec_partial_size(struct iris_inst *inst)
- 	u32 height = f->fmt.pix_mp.height;
- 	u32 width = f->fmt.pix_mp.width;
+------------------------------------------------------
+From: luna chan <nicolebarnes6102@outlook.com>
+Subject: mm/cma_debug: use debugfs_create_u32() for order_per_bit
+Date: Wed, 16 Dec 2026 11:26:37 +0000
+
+cma_debugfs_add_one() registers the order_per_bit debugfs file with
+cma_debugfs_fops and passes &cma->order_per_bit as private data. 
+cma_debugfs_get() casts that pointer to unsigned long * and reads an
+unsigned long, while struct cma defines order_per_bit as unsigned int.
+
+On 64-bit architectures, reading order_per_bit performs an 8-byte load
+from a 4-byte field and reads 4 bytes past order_per_bit into the adjacent
+spinlock_t lock.  Userspace sees corrupted non-zero values that change
+after lock acquisitions on that CMA area.
+
+Use debugfs_create_u32() for order_per_bit so debugfs performs a 32-bit
+read and keeps the same decimal output format.
+
+Link: https://patch.msgid.link/DM5PR20MB213466DD20C3082D6CC7BC2AD25E2@DM5PR20MB2134.namprd20.prod.outlook.com
+Fixes: 28b24c1fc8c2 ("mm: cma: debugfs interface")
+Signed-off-by: luna chan <nicolebarnes6102@outlook.com>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: <stable@vger.kernel.org>
+
+ mm/cma_debug.c |    3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+--- a/mm/cma_debug.c~mm-cma_debug-use-debugfs_create_u32-for-order_per_bit
++++ a/mm/cma_debug.c
+@@ -170,8 +170,7 @@ static void cma_debugfs_add_one(struct c
+ 	debugfs_create_file("alloc", 0200, tmp, cma, &cma_alloc_fops);
+ 	debugfs_create_file("free", 0200, tmp, cma, &cma_free_fops);
+ 	debugfs_create_file("count", 0444, tmp, &cma->count, &cma_debugfs_fops);
+-	debugfs_create_file("order_per_bit", 0444, tmp,
+-			    &cma->order_per_bit, &cma_debugfs_fops);
++	debugfs_create_u32("order_per_bit", 0444, tmp, &cma->order_per_bit);
+ 	debugfs_create_file("used", 0444, tmp, cma, &cma_used_fops);
+ 	debugfs_create_file("maxchunk", 0444, tmp, cma, &cma_maxchunk_fops);
  
-+	if (inst->codec != V4L2_PIX_FMT_AV1)
-+		return 0;
-+
- 	return hfi_buffer_ibc_av1d(width, height);
- }
- 
+_
 
-base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
--- 
-2.98.0
+Patches currently in -mm which might be from nicolebarnes6102@outlook.com are
+
+mm-cma_debug-use-debugfs_create_u32-for-order_per_bit.patch
 
