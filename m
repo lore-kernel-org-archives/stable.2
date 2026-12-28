@@ -1,99 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798458495;
-	b=DhL1epO4qycsHk7MFhLrjrnCsC2Z7he6DZs2DwCymTvtZ7ioOfYvXl8QKmOQJ4nqVYs0
-	 IQecA299Uzu8GkojS6JohlxSmfDTij6AJIatuGnEvF1crBPXf0ii9UZ/RmGDJnfaeynD7
-	 4CMnA3sUABIoXRSpFgaJ4wJBIRt2szp/OVgVrxib74n88080YobkoO3V+xsPAOXcOlCpg
-	 zuKx2jY5T+cVJZpxANimE3HKc4DdoQjgt6pvD3MW/0BfXAEbAEQCEYshCl5tOTtQyj0Hf
-	 mPJdq6AZwFUfkBJ9xroXNucZE0jD4Uhgrg58JynmFqc4jO003SJwH0uaYhUeq5PGhag==
+	t=1798458773;
+	b=WtlDCBLtNuzw2Y2sORGrqVm+0Y3oia3nPXWP6atvXRFTHfK277nY9/b33iDCCOg4Z55M
+	 3hEMeuEfcSnn9kAsFA3EUDKTsTfUpeYUU6nBknwGkwKeWKEP3WPJ4ZrElUA+CPBfy/cUd
+	 tI1DFu716Ibry5k5NPbbji4yYM1EMsmujs8C8SZK3P8jMGFuU+twqMjrFUaSgrjD+/Xtd
+	 mJR2N19z6BClLy49ZYp87dPRCLjLYULYUHO+gd6OaQJKIz6OOvxVfIXghd/3uk1UNTHki
+	 +r1qlDProtsw5WtyfD3IVrut93Wpx0OCA5GKiioyAQCHwyO2IJLWr912fxpka9NxqFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798458495;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798458773;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=556s7BFxN9ypOIhl+M28k+TlBiHXVyjbQtucNSJ4JtY=;
-	b=Fttu8yS3HzgmoACP/foP4r99g4M+nZJixpsEWfRKGiYymlY/I9SuitPT0EBoRxeDamzX
-	 gn0OAcRR0aOL2BhP6HUNf7faXzt9fB7Uiu9gAG2oh2teT8/RBiD3NVLOkEw5PnSgoaTTb
-	 bNwCaEMxJnzpyCqfd8IOaJcWI0VClqAmepQGQfDD5muSyJGm2FuGWkAkZLwHNJ4DBRHjn
-	 XijpS4vDEYKaBSlsYa2hVBia4iBXbd/GVYUmrv079cAV9m9yDqWfI81243hQvhTjojbz9
-	 SYK/VqVSD5xuqcH8JN8T4vxXdw+LRTP/N9NkKldEWusy+FX/AfgBWRwtI2hEFSdaeEg==
+	bh=LEpqvrXP+k2x0cEyiKobLSPsyg6lZbs2V0NmWWfbrWk=;
+	b=ly2SafQBdUlJYNuoc91k1CrRao9gtrENAf3iy1q7qPnpTIW1JPJI9/uiZlZXwUWbK5FJ
+	 h6UTkDRQTk1UwwjgTLdCaAGJuJEdhd1eAb3xrsSODXmocmseoM5jy2r4QCp9/Sgw5x4/w
+	 6RlSilCx47NmF1HaepNkEKDGuEaTu09AheKtcb+hxe0wAdiWukwh6y99HVL1CFDwqBJMw
+	 GMriEg6MCJpqKo7WclZ8O8iiTqwd8tHtX4KbJ48Q9EKxhEpdqKivPpZF7rKhqgIn0flcN
+	 /cdJExvHbSdxZabgghdjqqosUFJEHCALpbfkpG+61vbgBryDRrUxdZo730WDo1g83yg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nwTEg0qT;
-	arc=none smtp.remote-ip=209.85.210.181
-Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c67yqfDO;
+	arc=none smtp.remote-ip=209.85.216.41
+Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19F4F606A683
-	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 11:48:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19F4F606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2D05606A683
+	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 11:52:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2D05606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nwTEg0qT
-Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8b2f59de176so3655238b3a.2
-        for <stable@vger.kernel.org>; Mon, 28 Dec 2026 03:48:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c67yqfDO
+Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3bb73499772so3332540a91.0
+        for <stable@vger.kernel.org>; Mon, 28 Dec 2026 03:52:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798458494; x=1799063294; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798458772; x=1799063572; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=556s7BFxN9ypOIhl+M28k+TlBiHXVyjbQtucNSJ4JtY=;
-        b=nwTEg0qTvHFZhuLKL30sNewMyYIg/aQzvpoDsGxjyVK1ALztan0O1DX3AGiubZ1lJo
-         AnsXAdLYdDPCUlK1liGtcAiVRoHk1oLa8Kz9Y6PMPwAsuMKIFIq8w7u63EMFv/dxyaDc
-         c60glDvmpwfHCfGRgOaFQB3XokhiHv/jdXktJdcf3/k9GJyzfa2ePcns1CVTBrLN56JP
-         JHcNN27CaYpk6oQUYZgFF7++1rOTqPPHzo2mZ6v1kknLNs03o0OVgJFEXeL85RhIISW1
-         +iOZLBrKYU4W+W5zqYVPfupzknphlP2hRgEf8UVjF0nLFxkZ0xr5pV3P8wDA83Cd6vJF
-         pjKg==
+        bh=LEpqvrXP+k2x0cEyiKobLSPsyg6lZbs2V0NmWWfbrWk=;
+        b=c67yqfDODhrt46UltLYxqKFaXMYsxGNrh6VTgIn8cmZsnfRc81GywpvExfWDhH2z3z
+         8kZVva1jggHUiIelQ3ahtg5+qp/NQup3Em/Tn3QEc0C6Pn2rQh3kqMSZr4RVag54cpfW
+         IE5nt0L7MaY598rbgOXhgH0xMHBwcKwkG3YG2jP6mnHbIsj8+vIJFgJyD63zISq/JuQI
+         lO9ua86g15M5P52FV/XmqRRCnuf7IOJGRVqX84VJEsFAkaq/3bEyIabDWhNpN578yGiA
+         2PgwYsGCzvcaPcXZJWbKdVCEXjXP7iVpFgx59X57mS8srPgGniYEfO78xeb/Lwasmhp4
+         Iezg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798458494; x=1799063294;
+        d=1e100.net; s=20260707; t=1798458772; x=1799063572;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=556s7BFxN9ypOIhl+M28k+TlBiHXVyjbQtucNSJ4JtY=;
-        b=q0mP31xYwBJek/HC5+BHOhG/MQqCkchYDJ2Rj806egrr7w76q2D5vaXYyWwBUA1dw0
-         uSPmjNTcNRObhomD/tWrgabw6m79NJexueJiuQg2pgOTNBlnj+6I5pUUmJoOgTVLPb/A
-         tWT3yV2K0jLrvs4umzLSojytOYghyumEh2zEoUandLo4VJw4D/xNxCAfTcZYEfuZALAD
-         VIFFc++6a6i8CCMWUDixry8OliLs8/aUczTJw97UytbHxaDwlGEJWnvrx+UyMEIpRN0c
-         hmZG9rQ3RceY8p4YoI6mXrpuBuLN2IA2z+JfyfyTJtHa33uzj3U3lriwZJbzJMNngpST
-         tWpQ==
-X-Forwarded-Encrypted: i=1; AL+hErGznFq4aUXu2X3lP7GGYnhrsshaHLMq444F79WIZhdp2BIVrjhQfz0UoerzNUbqPcK0MhkQzZE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH3bGWoUwwLbQo+1OZ/nbOdZfDAPXdact94bCsMf66nsxybHThX
-	p8Nk8RcVg46vUvhhJB3dTn37eaekTcKpx+41D9g6NPw6+YKhpONWdmW/
-X-Gm-Gg: AZFdTZeyWpUOcAuZdqjxIQzAJG5eM29vPS4jDww9S6BlqHAUPHWU7hHhZS2RLC905vF
-	z9DVhAwRNx12CRBCYKIF9eWYHKwp5kRFqnOI997x5hqYjHSCJ0MVRTnuRw/3XO3lYm8IJfudl5o
-	orBlflLwLg1fE4wwLjyUkE5XOxzjFGnh2Ny6bMHcQiM8ju07AhGiUqrjJ9nlUaVk7/6J9Kd41D2
-	Piuu0ZWWr+rgJ76owXj89hw4O1zxQy3CtNCvtrmaUg/wNZsplZMoR3iRsbGsvnM18wlTr6oTOH0
-	XAv4SUakDX9TcChzn9Fzh5tAra8XUADnNURuxl1gAmnN/0skqh29d/ZXVRNcDZBJVj+Q1Vdkpu3
-	0MCqADFMpdJDtGe3j+ksjlje696J+cQkV7Fq2V0luMYR0tMDcBwyYHXU8eWEVXw5OXJMr/Ad4bZ
-	n0cVfwnhqq6JuTY4ayZFSZUmTGlPICxFJU9TmJsIsaGMuIoibl+4Vo8STpf+qKz7YmSRpSvvQ15
-	lIJDkdguh1U6JeORS7gsMd3Lu0iSdgGE+cceOJntXSs7tDCMSvEW2zf+efK5zL7gRSH0/PK69e2
-	iGgmVBwF9dT1gMH3BrVqFUsGmTPbmY56QdruhqlYPtWoPmUDF14P+++6VQ5w3ugP
-X-Received: by 2002:a17:90b:58e3:b0:3bc:283f:f619 with SMTP id 98e67ed59e1d1-3bc283ff795mr8608024a91.19.1798458494304;
-        Mon, 28 Dec 2026 03:48:14 -0800 (PST)
+        bh=LEpqvrXP+k2x0cEyiKobLSPsyg6lZbs2V0NmWWfbrWk=;
+        b=0OEbStKoH75CcOaFtO3SsJIlWZ0PnK2DRoILbmt7fc5/UFex/wGSjIRTb/JDkoKqqg
+         MrgPUF8wKEQeOdhZavaOd+WqB8Tsex65QRsrOtHARuaVeucf9yj8JLdQiwEspzCAqp/C
+         Ins8+645Mr1xiWs1ExdQTpyJLXco5U4GOe5VQpUKIe6SVMuvylgu6NrjCMQeMV9hFJbq
+         zi8ai+hvFLGQScCD9EUcnEVIIZgFcUlUOZBSjtHXuPYEfxkGPT0ln6rsVYC3HrAY1D5k
+         8GLdR5dOOjXOMNx1GgFuH9tdaAkKc93W0s/OwmmN9G80npwzBRbVG2G9+OutKYsRJK9n
+         m+bA==
+X-Forwarded-Encrypted: i=1; AL+hErGGGr0ky43j3ncs+RtyYg+s4dy1J82Xsgq3aQrYKxNfdyCK1uSCBpaPLuV8X9I8ZaVQ0stwbho=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGBSdW0DBMydtoyFr0GG7ZQcmTK03e/uuC8MamXFHSlZePravlv
+	xooVjfVip8oVCZCip889QUj57ENkNVYgUlWmusKmIP0P7QJMN23KVgQv
+X-Gm-Gg: AZFdTZcfeCNfXHiR035ZmPEtCK6GfD6PC02fmZAXPBwBjreTCmIMwjMyLI7yYMJBg+7
+	5yYqtsuQvfJ0upKG+4mqoEjtVh5pfxkAl0oxmoQoLHavb6bLofuc0FJ3YmWiktr/kDKhg3W1e2d
+	M5KqOt8HG5Ealjux9TQkdSQ6dJnt3zFHOfTZvfFLnzrRsULfXQOQkjAv7MZSArY55QW8xt8Zgl5
+	IsUhSCH+vPnymTCUrp58WVfJpS9QvH9NR702aoi4WoMK46ayLww2GULvIuYKZJHjeOqOAFL/RpP
+	f2OPSH/jwYjOx0TAzm8VqF1H4cPvBNY+f5bEcRpLwhWEi8lXSwxDHMhd1HGxXHaXNDrUGUZ5mWU
+	V0dSZZvNdPSAHS44/4mZhrcK6A+Pb4Pvlff4cRvVu1OejzEZCL2VYFZ6MGarfZzUUi0NXmd/0vz
+	ql5e7jEIRLg7uZ2DQ9yiaVFD+ffhCYMfnXr0ZbofM8Bcdevlr0sUKxbV/YNfzfoXP7d3/BYKC3D
+	yxc3NmhOAAGAvjX5EcDlvBAwJ9xCnkr4S2SaBMFKWAZeaJYVHSCtDk+ihBY6712SakSM+bh9X1M
+	PBb5yycCkweHWfO30lzBHM2tr6CUFdmVi7USdtoybYTErtGoGbqYFT5bWEX/5ycm+GvEHkPca+p
+	7EXhV+2udU+Q=
+X-Received: by 2002:a17:90a:a115:b0:3b9:b6a7:5e93 with SMTP id 98e67ed59e1d1-3bbbb8e34a0mr11593281a91.59.1798458772078;
+        Mon, 28 Dec 2026 03:52:52 -0800 (PST)
 Received: from WIN-3OK2JT0I48R ([124.56.48.153])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb79f00fd9sm42301096a91.14.2026.12.28.03.48.10
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc23208203sm19938280a91.15.2026.12.28.03.52.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 03:48:14 -0800 (PST)
+        Mon, 28 Dec 2026 03:52:51 -0800 (PST)
 From: Minjun Choi <sbfmt06@gmail.com>
-To: Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S . Miller" <davem@davemloft.net>
-Cc: Eric Dumazet <edumazet@kernel.org>,
+To: Nikolay Aleksandrov <razor@blackwall.org>,
+	Ido Schimmel <idosch@nvidia.com>
+Cc: Jamal Hadi Salim <jhs@mojatatu.com>,
+	Jiri Pirko <jiri@resnulli.us>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
 	Willem de Bruijn <willemb@google.com>,
-	Christian Hopps <chopps@labn.net>,
+	Simon Horman <horms@kernel.org>,
+	Shmulik Ladkani <shmulik.ladkani@gmail.com>,
+	bridge@lists.linux.dev,
 	netdev@vger.kernel.org,
-	ipsec@lists.linux.dev,
+	bpf@vger.kernel.org,
 	Minjun Choi <sbfmt06@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH ipsec] xfrm: iptfs: don't edit shared skb data when aggregating
-Date: Mon, 28 Dec 2026 20:47:11 +0900
-Message-ID: <20261228114711.779-1-sbfmt06@gmail.com>
+Subject: [PATCH net] net: bridge: drop packets without an Ethernet header
+Date: Mon, 28 Dec 2026 20:52:19 +0900
+Message-ID: <20261228115219.875-1-sbfmt06@gmail.com>
 X-Mailer: git-send-email 2.56.1.windows.2
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -106,144 +110,77 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-iptfs_output_queued() aggregates the queued inner packets by moving page
-frags into the first packet, or by splicing frag lists together. Both can
-edit data that other skbs still use:
+act_mirred can redirect packets from a device without link layer header,
+for example an ip6gre tunnel, to the ingress of an Ethernet device. The
+MAC header offset is then the start of the payload. If the Ethernet device
+is a bridge port, the bridge takes the payload for the Ethernet header,
+and doesn't check that it is long enough.
 
- - iptfs_consume_frags() moves the frags without new references and sets
-   nr_frags to 0, even if the skb is cloned. The clones then have a wrong
-   length. If two SAs process two clones at the same time on two CPUs, both
-   can take the frags, and the pages are freed twice.
+The ebtables targets snat, dnat and redirect write to that header. With a
+payload of 8 bytes that ends at skb->end, ebt_snat_tg() writes the last
+four bytes of the new address to struct skb_shared_info. One of them is
+nr_frags, and skb_release_data() then releases whatever is in frags[],
+which is not initialized:
 
- - The first packet's frag list is extended through ->next of its last
-   member. After a clone was unshared, as in ipmr_queue_xmit(), the members
-   are shared with the other skb. When a second SA walks that list, it
-   finds the packet that the first SA added and already freed, and links
-   its own packet to it. A cloned first packet has the same problem, as
-   the frag list pointer itself is shared.
+  BUG: kernel NULL pointer dereference, address: 0000000000000008
+  RIP: 0010:skb_release_data+0xc8/0x200
+   consume_skb
+   dummy_xmit
+   dev_hard_start_xmit
+   __dev_queue_xmit
+   br_dev_queue_push_xmit
+   br_forward_finish
+   __br_forward
+   br_flood
+   br_handle_frame_finish
+   br_handle_frame
+   __netif_receive_skb_core
+   netif_receive_skb
+   tcf_mirred_to_dev
+  Kernel panic - not syncing: Fatal exception in interrupt
 
-KASAN reports for the two cases:
+An unprivileged user can do this in a user and network namespace.
 
-  BUG: KASAN: use-after-free in skb_release_data
-   sk_skb_reason_drop
-   xfrm_output_resume
-   iptfs_output_queued
-   iptfs_delay_timer
-
-  BUG: KASAN: slab-use-after-free in iptfs_output_queued
-   iptfs_delay_timer
-   __hrtimer_run_queues
-
-An unprivileged user can set up both in a user and network namespace.
-
-Take ownership of the first packet, and of later packets with a frag list,
-before editing them. Do not take the page frags of other cloned packets,
-but append these to the frag list, which leaves their shared info alone.
+Drop packets with less than ETH_HLEN bytes between the MAC header and
+skb->data. There can be more, a VLAN device with reorder_hdr off leaves
+the tag there. bpf_redirect() and generic XDP also check for the header.
 
 The bug was found, and this fix and changelog were written, with the help
-of an AI assistant (Claude). It was tested in QEMU on x86-64 with KASAN and
-lockdep, on mainline and 6.18.71.
+of an AI assistant (Claude). It was tested in QEMU on x86-64: the
+reproducer does not crash the kernel anymore, and ping still works between
+bridge ports, with snat and dnat rules, and with a VLAN device as port
+that has reorder_hdr off.
 
-Fixes: 0e4fbf013fa5 ("xfrm: iptfs: add user packet (tunnel ingress) handling")
-Fixes: b96ba312e21c ("xfrm: iptfs: share page fragments of inner packets")
+Fixes: 53592b364001 ("net/sched: act_mirred: Implement ingress actions")
 Cc: stable@vger.kernel.org
 Signed-off-by: Minjun Choi <sbfmt06@gmail.com>
 ---
 The reproducer is not posted here, I send it to the maintainers separately.
 
-Traffic between two IPTFS peers was compared with and without the patch for
-small packets, packets with page frags and packets with frag lists: no
-damaged packets, and about the same number arrives. Some aggregated packets
-are lost on the receiving side in both cases (XfrmInBufferError), which
-looks like a separate problem.
+act_mirred itself can't refuse these packets: redirecting packets without a
+link layer header to an Ethernet device is a normal setup, for example from
+ppp to ifb.
 
- net/xfrm/xfrm_iptfs.c | 44 ++++++++++++++++++++++++++++++++++++++++---
- 1 file changed, 41 insertions(+), 3 deletions(-)
+ net/bridge/br_input.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/net/xfrm/xfrm_iptfs.c b/net/xfrm/xfrm_iptfs.c
-index 76272b0a182..5ded12e2ebd 100644
---- a/net/xfrm/xfrm_iptfs.c
-+++ b/net/xfrm/xfrm_iptfs.c
-@@ -2099,6 +2099,31 @@ static int iptfs_copy_create_frags(struct sk_buff **skbp, struct xfrm_iptfs_data
- 	return err;
- }
+diff --git a/net/bridge/br_input.c b/net/bridge/br_input.c
+index 74f8436dd90..4ec5b150ad0 100644
+--- a/net/bridge/br_input.c
++++ b/net/bridge/br_input.c
+@@ -361,6 +361,12 @@ static rx_handler_result_t br_handle_frame(struct sk_buff **pskb)
+ 	if (unlikely(skb->pkt_type == PACKET_LOOPBACK))
+ 		return RX_HANDLER_PASS;
  
-+/**
-+ * iptfs_skb_unshare() - take ownership of the skb parts that aggregation edits
-+ * @skb: the packet
-+ *
-+ * Aggregation adds to the shared info of the first packet, and splices frag
-+ * lists together through skb->next. No other skb may depend on either of them.
-+ * Even if @skb is not cloned, the members of its frag list can be shared.
-+ *
-+ * Return: 0 on success or a negative error code on failure
-+ */
-+static int iptfs_skb_unshare(struct sk_buff *skb)
-+{
-+	struct sk_buff *iter;
++	/* act_mirred can redirect packets here from devices without an
++	 * Ethernet header.
++	 */
++	if (unlikely(skb->data - skb_mac_header(skb) < ETH_HLEN))
++		goto drop;
 +
-+	if (skb_unclone(skb, GFP_ATOMIC))
-+		return -ENOMEM;
-+
-+	skb_walk_frags(skb, iter) {
-+		if (skb_shared(iter) || skb_has_frag_list(iter))
-+			return __skb_linearize(skb);
-+	}
-+
-+	return 0;
-+}
-+
- /**
-  * iptfs_first_skb() - handle the first dequeued inner packet for output
-  * @skbp: the source packet skb (IN), skb holding the last fragment in
-@@ -2147,6 +2172,12 @@ static int iptfs_first_skb(struct sk_buff **skbp, struct xfrm_iptfs_data *xtfs,
- 	 * including the basic IPTFS header.
- 	 */
- 	if (skb->len <= mtu) {
-+		err = iptfs_skb_unshare(skb);
-+		if (err) {
-+			XFRM_INC_STATS(xs_net(xtfs->x), LINUX_MIB_XFRMOUTERROR);
-+			kfree_skb(skb);
-+			return err;
-+		}
- 		iptfs_output_prepare_skb(skb, 0);
- 		return 0;
- 	}
-@@ -2274,7 +2305,7 @@ static void iptfs_output_queued(struct xfrm_state *x, struct sk_buff_head *list)
- 				nextp = &(*nextp)->next;
- 		}
- 
--		if (shi->frag_list || skb_cloned(skb) || skb_shared(skb))
-+		if (shi->frag_list || skb_shared(skb))
- 			share_ok = false;
- 
- 		/* See if we have enough space to simply append.
-@@ -2304,16 +2335,23 @@ static void iptfs_output_queued(struct xfrm_state *x, struct sk_buff_head *list)
- 				}
- 			}
- 
-+			if (skb_has_frag_list(skb2) && iptfs_skb_unshare(skb2)) {
-+				XFRM_INC_STATS(xs_net(x), LINUX_MIB_XFRMOUTERROR);
-+				kfree_skb(skb2);
-+				continue;
-+			}
-+
- 			/* skb->pp_recycle is passed to __skb_flag_unref for all
- 			 * frag pages so we can only share pages with skb's who
--			 * match ourselves.
-+			 * match ourselves. The frags of a cloned skb also belong
-+			 * to its clones, so we can't take them away.
- 			 */
- 			shi2 = skb_shinfo(skb2);
- 			if (share_ok &&
- 			    (shi2->frag_list ||
- 			     (!skb2->head_frag && skb_headlen(skb)) ||
- 			     skb->pp_recycle != skb2->pp_recycle ||
--			     skb_zcopy(skb2) ||
-+			     skb_zcopy(skb2) || skb_cloned(skb2) ||
- 			     (shi->nr_frags + shi2->nr_frags + 1 > MAX_SKB_FRAGS)))
- 				share_ok = false;
- 
+ 	if (!is_valid_ether_addr(eth_hdr(skb)->h_source)) {
+ 		reason = SKB_DROP_REASON_MAC_INVALID_SOURCE;
+ 		goto drop;
 -- 
 2.43.0
 
