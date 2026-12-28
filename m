@@ -1,62 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.222
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798433242;
-	b=eGR90pg/Q4/UYyNBjWaMNOw52+ze7GfSxWh+PFfEQAhOGQdX/UcROatAnaqilLRVRZlA
-	 xJ2Md38RRImj7Rg68rTke4iCGEaU3w+PnrQjdcx5PIePp5DCgkRGFZG1se9d5doKguDGq
-	 QlVYHkMDSU2h0ISiKUTrtgtY9oAeVoStxF5ryGRWiY5HxBql9ta507Dvy3Nbij9z/0g1y
-	 WTo5SOSGcdE7hh05SuFosOiRW2uBNtEu6zCZg08XC5G9VcjsvwCFTQXEAPQXmkevcPXlJ
-	 3reL10++EqxRT8a0uUhiHXw2kw76+Aab+zNHZGpRLh7XBSIDLWFMpsIItyW4zaQMyJw==
+	t=1798433276;
+	b=2t4Lh2lpbUyT7udP3HP67dz1xvxZDwMF0/C601ffaYXxWuolF465zWchk0LxWsWy/yDq
+	 uSnGyshuaf/2qXNMMUWZg6YB5SB8z73fehnGEPgHMgPzZw+er9a5kWKyhon16JEYTNSYE
+	 YH+DRGXwh6k/763BpdXXD1o948YowFuNnSWxOrmZC+QAu8EM3LPIVOJE9FWkA+XD2qr1f
+	 m68ip5LtqjgMSarCaxnq40SegaDVds2CLKU0ly0VPn2bH9KQfYMtKJodAfAcwAKXTQZVM
+	 84oIHmrqRWuCFwsf2LQicA91bxxXPtrHgFzLGTJ4cJdSQTJwKqEXnbLbFH2JgQmSRMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798433242;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=kQbTpgqDE0bqRJXwADJhUAABvOh5P+MVil7oC0NgEDk=;
-	b=kcyCyZvRk5Ai0QE7RHlwY9ToS6DEm1Km0A2Gx85trS7uhNfJzw1qlJW3zkx1Ll8VyBrW
-	 UDOxaGHunLkg294EJYLQ/sPryYys95/HdPvyZCc/gThv8tKcTU1eTTODgqc+NO4AykH7k
-	 H5yHF1Yim9NtFU5iq92yk2QkUWN0nRSBc+8k4q+GBVL3vGyWVrtHp/WbgYgtLrHYq7tSa
-	 HzPZ8AZcbSuUtmoCUawAbjma3kMvXLiCaH8y386pvHdUlCe4Iksbgl4dnpfQicvgMboYX
-	 RM+Ugnyt6eNKZfUgqPGREY3v9NwwVb8EP8E6bJ+YfuhH1Udp5xe1IwaZQftk7N0r1Yw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798433276;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=USflg3bbLPoy+1l3T5g/LItOgbtCGa+cuYZxYzT/z8k=;
+	b=K/pflipm/0qojqUokCHqwJ1w7SkxPtcW/E4Ws+zHQyJ03xu+WMUde558LYUOtXUosgra
+	 jQHolk+BHgvKdfUL9HFNpS0Meu86hZD2ANRGanpsx0PePD69h0nDqTf0IYlbT6f3C9gkM
+	 hbJ7sKEp7lm2swOzZJiKXNauccfkAM84JNbPVmeroRTlyNWQltaJd+xE56ZuRpQtlppXP
+	 iqpHHwSdm0TfQebq0JndLA/eT8chcS53qcac1VbXOku314jMByTn+wJVG3wBqHZvw8v8z
+	 /KlkTKIpCsNksz4WEd2Bj0XXN8PO426QtI+IBf5NzvcBrUudvIn76CvGkINX85LgXSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=JoID2UbC;
-	arc=none smtp.remote-ip=113.46.200.222
-Received: from canpmsgout07.his.huawei.com (canpmsgout07.his.huawei.com [113.46.200.222])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wpv0JILj;
+	arc=none smtp.remote-ip=209.85.216.53
+Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0217606A31F;
-	Mon, 28 Dec 2026 04:47:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0217606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 798CB606A682
+	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 04:47:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 798CB606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=JoID2UbC
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=kQbTpgqDE0bqRJXwADJhUAABvOh5P+MVil7oC0NgEDk=;
-	b=JoID2UbC5A6ewacXqNX5/7pt0dQc3W1lL30z1m88eGLr0GJ+VjeJA8oVQxYc0tKFMpyJxcfot
-	DoDfq4xun6DgaTcdTmtsZPCVV/cxhhRx5DCEpK3RktP0csTFE66Qvhltv+oDgDvigz9xxVYGf1z
-	hYQWMKF5b2tn0Ms2Q4ZinXM=
-Received: from mail.maildlp.com (unknown [172.19.162.92])
-	by canpmsgout07.his.huawei.com (SkyGuard) with ESMTPS id 4jyP0N6d6MzLlSW;
-	Mon, 28 Dec 2026 12:45:24 +0800 (CST)
-Received: from dggpemr200001.china.huawei.com (unknown [7.185.36.96])
-	by mail.maildlp.com (Postfix) with ESMTPS id 1D86240586;
-	Mon, 28 Dec 2026 12:47:11 +0800 (CST)
-Received: from whupemq100015.china.huawei.com (7.152.185.230) by
- dggpemr200001.china.huawei.com (7.185.36.96) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Mon, 28 Dec 2026 12:47:10 +0800
-Received: from [10.174.177.171] (10.174.177.171) by
- whupemq100015.china.huawei.com (7.152.185.230) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Mon, 28 Dec 2026 12:47:09 +0800
-Message-ID: <6b8ec718-3e69-4e26-9188-7d3ee7fdc5cd@huawei.com>
-Date: Mon, 28 Dec 2026 12:47:08 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wpv0JILj
+Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3b413d04c93so2950875a91.1
+        for <stable@vger.kernel.org>; Sun, 27 Dec 2026 20:47:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798433275; x=1799038075; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=USflg3bbLPoy+1l3T5g/LItOgbtCGa+cuYZxYzT/z8k=;
+        b=wpv0JILjHyD3uFeTkiwnWqX5q4cyoMgZ3DH1Jx8ngloQk7QlDfNp2iE2CWhrHc1kZk
+         Ia3JJJIl88n4J1gR1gMrWar1YqaNYfbPFy5DVFQydXNQBUtY/VHwif9RwCmilw3WBMbM
+         EvjoD4V6JH2LGBzRK1RBXiQEKr6hiVmBBVoWTokSQ7hVL2hVyzQGFIjG+9Kzsw7z3kwS
+         TrrLObdVJgKswehWr3UXoPIm6M7dSYPgaA0Z/z2Jtq6PItjuZOmij3z2TXeetFoaugTe
+         Rbb5TuRCoUsFCKq3JZ3x3hYrTdvyRYuxuxLELH9uU94KhBGtfTkOe9/ZWAlobzQWP+cs
+         ZK3g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798433275; x=1799038075;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=USflg3bbLPoy+1l3T5g/LItOgbtCGa+cuYZxYzT/z8k=;
+        b=LPvotDkf65spKPGHZq0poHMxYY0fNt/9bchbGinIHJkBBtdIL0NSWz9va397EN5o+c
+         8ShceM+2mdB476sB/ujGDDbosuI2fj+tfsUvs8UJvvytHB6KrU38WTbXElBfnqwYzo2J
+         T52QYYDQ2GCYVHsG00I48YolhgFdPdZWmd4tKPIauUqpqHvs/y6ymN3j1LZUwS5vDLf0
+         xr9W7/D2TK0rSlsW+MpxHnlJXr2xBDRGmT5mLaE/OWG6uOFJ1/qReVUUjBNZik5pvoqd
+         r4z9seRR1a0RLjVRQQHCt5TAro4WKCvqEoXForrzjg+S749dUoDsh4ec2RA2+vy8l2t9
+         Pt5Q==
+X-Forwarded-Encrypted: i=1; AL+hErFZA8V0dl5GVLF13tAUANYfaW9IvAIzQ2nlqOYrJQvDpk9N7nkMVWiF2VXOw/yuuXr0jJ/GtZg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHeXUjIz+JZgUysPIiWzdyJb54mIiPNyWH94lT7pGh6Enu+VERE
+	KrB9BkQwkuhOMTshKvfQ8km2L7RQsvJNRFpJrmj4VCGNbbzIoYS2bqTP
+X-Gm-Gg: AZFdTZdzv2ejAsRFAwcYGr43uh/wqwWoiBzyMyu4e70fAfyKdb8o7WwqqCqFbSZr7pS
+	qwqtNuQX5ykJrrhJIEkp5NrTLd+WMdZCvO2pxpM5UgdQVW7hZu8TqwFNIhjfSgJ8gT4Tv69wEEt
+	LEZ6xETsbw6+iGNeoIxpLzIMWTUFI17c1nKEs8/B93m+z72GgLBt9YIylDEbJiAqIZuZIpVTb4g
+	KF/XOkU2TSjAamliPfWyAozV6C2HM1B27Dy0TqGEpexO7Og24dQh0QchJrp3Q3x/FbVI20Wxs7/
+	f6QsDULZwhgZcjNEzb126PgRrICx+ovO01I+dwaPmjb7Vna3OQWr9NZixUd+eLhP5x9FJWz5yj0
+	m+vvfoN1LKmAzxe+OFiL9iUk7G/JqnWItiVJs84DuL3XQ7VGnMCTvzJ62hHT1gPiX1hqIhPiHsh
+	byW0+mD3A9LXuSN60Xn6yKYYFn0iZbgak9eX81Zwg1g4C6YZuaHynL0BiL5YVmR5uC4FSD5VQIB
+	iJKie1MgPjUCoYf92Ep1skvfr9Xq7xbqhbl8lDv9tFXMYrXNFoXG3heCmmr85tn5d68R2sjAsyY
+	6q0y6GLrU6tSK4CQtJj+DAyeOFeTLWQc2WjdDvBsCI/TkzPNwUbXsaJw9g5k93Q=
+X-Received: by 2002:a17:90b:4a46:b0:3ad:ce34:f63c with SMTP id 98e67ed59e1d1-3bbbb48d143mr15928175a91.30.1798433274509;
+        Sun, 27 Dec 2026 20:47:54 -0800 (PST)
+Received: from ustb520lab-MS-7E07.. ([115.25.44.221])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a6afb8aesm45672180a91.3.2026.12.27.20.47.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 20:47:54 -0800 (PST)
+From: Jiaming Zhang <r772577952@gmail.com>
+To: Mathias Nyman <mathias.nyman@intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-usb@vger.kernel.org
+Cc: Nicolas Saenz Julienne <nsaenz@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	Jiaming Zhang <r772577952@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] usb: xhci: zero immediate data buffer before copying payload
+Date: Mon, 28 Dec 2026 12:47:47 +0800
+Message-ID: <20261228044747.2494494-1-r772577952@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,104 +98,71 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] ubi: fix out-of-range pread()/pwrite() in volume cdev
-To: Ziheng Wei <zihengw03@163.com>, Richard Weinberger <richard@nod.at>,
-	Miquel Raynal <miquel.raynal@bootlin.com>, Vignesh Raghavendra
-	<vigneshr@ti.com>
-CC: <linux-mtd@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
-	<stable@vger.kernel.org>
-References: <20261227144504.2042860-1-zihengw03@163.com>
-From: Zhihao Cheng <chengzhihao1@huawei.com>
-In-Reply-To: <20261227144504.2042860-1-zihengw03@163.com>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems100002.china.huawei.com (7.221.188.206) To
- whupemq100015.china.huawei.com (7.152.185.230)
 
+For small OUT transfers of up to 8 bytes, the xHCI driver can place the
+payload directly in the TRB's 64-bit buffer pointer field using
+Immediate Data Transfer (IDT).  In xhci_queue_ctrl_tx(), a local
+variable holds that 8-byte value:
 
+	u64 addr;
 
-在 2026/12/27 22:45, Ziheng Wei 写道:
-> vol_cdev_read() treats only *offp == vol->used_bytes as EOF, and
-> vol_cdev_direct_write() does not check *offp >= vol->used_bytes at all.
-> vol_cdev_llseek() uses fixed_size_llseek(), but pread64()/pwrite64()
-> can pass *offp > vol->used_bytes. The following clamp then underflows
-> count because count is size_t:
-> 
-> 	if (*offp + count > vol->used_bytes)
-> 		count = vol->used_bytes - *offp;
-Hi Ziheng,
-How does the underflow happen if '*offp >= vol->used_bytes' has been 
-checked pass?
+	if (xhci_urb_suitable_for_idt(urb)) {
+		memcpy(&addr, urb->transfer_buffer,
+		       urb->transfer_buffer_length);
+		le64_to_cpus(&addr);
+		field |= TRB_IDT;
+	}
 
-> 
-> The oversized read or write walks past the volume, and
-> ubi_eba_read_leb()/ubi_eba_write_leb() index
-> vol->eba_tbl->entries[lnum] with an out-of-range lnum.
-> 
-> Treat *offp >= vol->used_bytes as EOF (returning 0) in vol_cdev_read().
-> In vol_cdev_direct_write(), return 0 for count == 0 and -ENOSPC for
-> non-zero writes when *offp >= vol->used_bytes, matching mtdchar_write()
-> and blkdev_write_iter(). Clamp with count > vol->used_bytes - *offp so
-> the subtraction cannot underflow.
-> 
-> Found by LLM-assisted static analysis.
-> Compile-tested with W=1 on x86_64 and tested in QEMU with KASAN and
-> lockdep using nandsim and UBI_VOL_PROP_DIRECT_WRITE; not tested on real
-> hardware.
-> 
-> Fixes: 801c135ce73d ("UBI: Unsorted Block Images")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ziheng Wei <zihengw03@163.com>
-> ---
-> v1 -> v2:
-> - In vol_cdev_direct_write(), return -ENOSPC (instead of 0) for
->    non-zero writes at or past vol->used_bytes, while keeping return 0
->    for count == 0 (reported by Sashiko AI review).
-> - v1: https://lore.kernel.org/r/20261227095120.1925434-1-zihengw03@163.com
-> 
->   drivers/mtd/ubi/cdev.c | 9 +++++++--
->   1 file changed, 7 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/mtd/ubi/cdev.c b/drivers/mtd/ubi/cdev.c
-> index 8dd005ef376b..0be308e6d8df 100644
-> --- a/drivers/mtd/ubi/cdev.c
-> +++ b/drivers/mtd/ubi/cdev.c
-> @@ -189,13 +189,13 @@ static ssize_t vol_cdev_read(struct file *file, __user char *buf, size_t count,
->   		ubi_err(vol->ubi, "damaged volume, update marker is set");
->   		return -EBADF;
->   	}
-> -	if (*offp == vol->used_bytes || count == 0)
-> +	if (*offp >= vol->used_bytes || count == 0)
->   		return 0;
->   
->   	if (vol->corrupted)
->   		dbg_gen("read from corrupted volume %d", vol->vol_id);
->   
-> -	if (*offp + count > vol->used_bytes)
-> +	if (count > vol->used_bytes - *offp)
->   		count_save = count = vol->used_bytes - *offp;
->   
->   	tbuf_size = vol->usable_leb_size;
-> @@ -264,13 +264,18 @@ static ssize_t vol_cdev_direct_write(struct file *file, const char __user *buf,
->   	if (vol->vol_type == UBI_STATIC_VOLUME)
->   		return -EROFS;
->   
-> +	if (count == 0)
-> +		return 0;
-> +	if (*offp >= vol->used_bytes)
-> +		return -ENOSPC;
-> +
->   	lnum = div_u64_rem(*offp, vol->usable_leb_size, &off);
->   	if (off & (ubi->min_io_size - 1)) {
->   		ubi_err(ubi, "unaligned position");
->   		return -EINVAL;
->   	}
->   
-> -	if (*offp + count > vol->used_bytes)
-> +	if (count > vol->used_bytes - *offp)
->   		count_save = count = vol->used_bytes - *offp;
->   
->   	/* We can write only in fractions of the minimum I/O unit */
-> base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
+When transfer_buffer_length is between 1 and 7 bytes, memcpy() fills
+only the leading bytes of addr and leaves the remaining upper bytes
+uninitialized.  Passing lower_32_bits(addr) and upper_32_bits(addr) to
+queue_trb() triggers KMSAN uninit-value reports.  This also leaks up to
+7 bytes of kernel stack memory into the DMA ring and TRB tracepoints.
+
+xhci_queue_bulk_tx() has a similar issue when copying into send_addr,
+which is initialized from urb->transfer_dma.  Since xhci_map_urb_for_dma()
+skips DMA mapping for IDT URBs, a reused URB can carry a stale DMA
+address into the unused upper bytes of send_addr and the queued TRB.
+
+Zero addr in xhci_queue_ctrl_tx() and send_addr in xhci_queue_bulk_tx()
+before copying the IDT payload so unused upper bytes are always zero.
+
+Fixes: 13b82b746310 ("xhci: Fix immediate data transfer if buffer is already DMA mapped")
+Fixes: 33e39350ebd2 ("usb: xhci: add Immediate Data Transfer support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jiaming Zhang <r772577952@gmail.com>
+---
+This patch fixes "KMSAN: uninit-value in xhci_queue_ctrl_tx", which was
+found by our modified syzkaller.  The kernel config, kernel console
+output, and reproducer are available on Google Drive:
+https://drive.google.com/drive/folders/1MVr1AjBZA4N1jBIcqfB95YlB8UGr1NuA?usp=sharing
+
+ drivers/usb/host/xhci-ring.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/drivers/usb/host/xhci-ring.c b/drivers/usb/host/xhci-ring.c
+index 7ccd89a4b995..2b7f245e9d45 100644
+--- a/drivers/usb/host/xhci-ring.c
++++ b/drivers/usb/host/xhci-ring.c
+@@ -3764,6 +3764,7 @@ int xhci_queue_bulk_tx(struct xhci_hcd *xhci, gfp_t mem_flags,
+ 			td->end_trb = ring->enqueue;
+ 			td->end_seg = ring->enq_seg;
+ 			if (xhci_urb_suitable_for_idt(urb)) {
++				send_addr = 0;
+ 				memcpy(&send_addr, urb->transfer_buffer,
+ 				       trb_buff_len);
+ 				le64_to_cpus(&send_addr);
+@@ -3924,6 +3925,7 @@ int xhci_queue_ctrl_tx(struct xhci_hcd *xhci, gfp_t mem_flags,
+ 		u64 addr;
+ 
+ 		if (xhci_urb_suitable_for_idt(urb)) {
++			addr = 0;
+ 			memcpy(&addr, urb->transfer_buffer,
+ 			       urb->transfer_buffer_length);
+ 			le64_to_cpus(&addr);
+
+base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
+-- 
+2.43.0
 
