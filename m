@@ -1,164 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.1
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798449474;
-	b=FRCm6MohVVURWeOQ4vN6xP0Coc3iOyNQWCycZxIIS9X4tq/RdLfuaR+j9YVM6SwUHsXJ
-	 GHIj+VTx68IQNslupuEfzwAd+Vne94re/V11dBUfrgPVOX/sB5GsR3BT3uVWAjMqpciCu
-	 IPtXVXDBAfacijSkG1rpTI+6054CA8nADlSaY6EE1NrRljD0Qjzuv1GI+bNwNPfitflKi
-	 /HLG7LCfqS8yViHSPxYWz/pfJquOfZ4Ksz3VA/SBHIn3lsw5exnuZTNgYsxIFyLKoFd41
-	 ioaaXBr5WEHJmZK54nx5AIHwFm25ELPkM5zUkY/yg+9evFROvTjH26q5rHrbTwDPSNg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798449474;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:
-	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=5qKtJQ6o1Fmb9XA1GjR8Zb2EowaXw49HflhvgTtyOiw=;
-	b=HitRuJqIDql9Pqdez3LS8gJW6F853f/E2LkHYpKxrqOHqpav/+PrHw3+Ud9p1eD1vSsp
-	 LkPfZtbgbmRU2aGt3Zq5wiq5OaFggcBKp6Zq4hJZbtmdlYXm38DB3hn7eN247fzZA0Q5R
-	 vnoZhAi1GPvHDsGpwxV0kZvuP0WZBWfuVdtMqGxedtFocZ+btvHEmVAoJjE1nO1hArhV7
-	 w/MRfK+AYxSPaSh0mQoXS56sXEj47k1wpsFaV7+8860s+LkQ/Da7nPqLrEKPLeumHVaxO
-	 ZuKVuLB1OMiNHMe/gZejjn0u4R8hqkMQwi3YLAzCkeIo+SQrUYScBPnDTSiXW3T6fRA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=outlook.jp;
-	spf=pass smtp.mailfrom=outlook.jp;
-	dkim=pass header.d=OUTLOOK.JP header.i=@OUTLOOK.JP header.a=rsa-sha256 header.s=selector1 header.b="VUA/82y7";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.1
-Received: from OS0P286CU011.outbound.protection.outlook.com (mail-japanwestazolkn19010001.outbound.protection.outlook.com [52.103.66.1])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798449528;
+	b=AeylPAN7A1uBx59BqbnrwAvLZzUjLquAfWROc1Nv2kiIXWywyIima7WhErJyRAyKreaI
+	 1nc8ewXZjKbXbDLzTE9fo/RhbwOZPnJV5LWaG51RajUYfAIs7oCIgfubj7xtoVDnFWCJn
+	 zATWoCX0e6kSfcaRkVRLppvL7bDqhsGlETckgywq/+Ny5ZMY2GeBPTcfeWSxCz/JDHabZ
+	 1mbvxoNpltBNQGU6eLRlb28SkFakPQv5hnwzxJh6bJKK5AVtZ+g4rHEQIMWEFPMLmix6Y
+	 t/WLb3pPzvoORyguJ6Eag9Dua/zyNSViJQA7LgSaErSVZlLoQegNYufnizG5JUL0o6g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798449528;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=oRh23F6Qx3N18i+Ib2rN9JAYXq8hbjTYhm8busNaJE8=;
+	b=ZjmBdBkgo6ClQYNTNvzNyvokixd5Q2Ic83HHCB6tGVaxQ7BF73GPItgtd+RNbgiqFf0v
+	 1B/Re5LTNseuax/3UtxZ8VoPefnXMOM2bU5Lvt0n0yGK20Ak8mEz0/PNT6hc+QcvY9GCI
+	 zL8su0BcgSV9Xj5Q0Es/OineQ868kKpjILJbWTN9ahS/LA48iELUQtZvcrE9AyNQZK/OT
+	 eSmfD1PZDSAvhqsmliCByxvBLF2LA4zc1qQxTO6z17WuWghdC9RSNgZt1o6j+KYBeiN6d
+	 1mUiB9GxnriPx3xHxR47An7W4u2EFQ23zfpgH1gv+5TwtC6Huhjw5sbC0wNxXCg0mYw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JMiZTEeD;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C4D4606A31F;
-	Mon, 28 Dec 2026 09:17:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C4D4606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.jp
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.jp
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6327B606A31F;
+	Mon, 28 Dec 2026 09:18:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=OUTLOOK.JP header.i=@OUTLOOK.JP header.a=rsa-sha256 header.s=selector1 header.b=VUA/82y7
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=bRyl6IyegPMiBMXMGlcwVjFv+HEBK16RmQ2b+OuqZgZQQBTN7byu/guxhfa6zJIvAOQBRUQjXJBH96AeNfvsyl25Oe/YKcLF4iZE/6hlrDie+zCmupK9RFGYqtAF67VnVOUSSkWCaKfwZCem9DUy8ApXoga5HAD0e3m0v3QnyrNKSSKKkvKQIajVy4v178xbnYSxj40IejTBhxFfUMM1W8obnHsrQDdGKIhhKy71zTkx+ic2IUao32dGKyqksUXBhpbTli6hMqmgEEDmJmoqmSdmX7LFkoQm0JZIFReXEGhVf9eXuDUvuq6sZGjrNTCwbraSZLKtX/mDuRdWIeQAyQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=5qKtJQ6o1Fmb9XA1GjR8Zb2EowaXw49HflhvgTtyOiw=;
- b=ZusJXtV/Fu1DXMTP19VvCPftKa1Cge/dFwDDyk+0H1WpjxKP0HYMBvtgCVbb6/1e0OXzrLZ1xT1tjEV8yyCjPD5+UfIKr30cMWC4C8eXGkGYOwEE7Rp+9tpQhhtkEhkwLE2E/cRIP+6TP/NABstRefr46wC6ah7U7MnN6PKb69m57wnQcp8I3suVo0+GFhaljbREk/1b3OG3qEFAij9NZV/muOQWnNKXktWZpSdr1+ZA0r/zRfSj4QSMa0yYg50l/Nmyc75quGz9ptdizCfPdhasND6hJYU+aohbZIgCoxZWw5icLizXuTNDKt7N/7b2mVIwdDmLxBZsYXdFOw9VrQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=OUTLOOK.JP;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=5qKtJQ6o1Fmb9XA1GjR8Zb2EowaXw49HflhvgTtyOiw=;
- b=VUA/82y7qs6AASf3WVvjLjbebWuYwqGAm35SpGhqIelUkZQe6cRWN8MPLcNX3D0svDQ5S5b8jW7+12nR6oP2/1xmJykucRZ8mLa6+cqbCHhY8rnZoEygfg20HRKwx5PY5ycR9RPQ9RNSCAzha7bBdKIA4/iS9CrCi1fFxqMS1gBs1lcmm/NDzB3ab0+JPFyfQEz88KnlkZJlPCbM7bAkqTDaBnhiOLU9NoLeW+08Lwlg+cKITmhfmqIFqaPrNUjI9uIjWd0nMZxkNC2+VzRuIfKzib1wfw2ahbwsafkHAdS5QKdZ0pxEYk1qsk4jUONSD6hFKVo/dqdqZ4FfpJDBtw==
-Received: from OS7PR01MB14363.jpnprd01.prod.outlook.com
- (2603:1096:604:388::11) by TYKPR01MB731858.jpnprd01.prod.outlook.com
- (2603:1096:403:900::8) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Mon, 28 Dec
- 2026 09:17:50 +0000
-Received: from OS7PR01MB14363.jpnprd01.prod.outlook.com
- ([fe80::eeff:dfdb:bd3b:591b]) by OS7PR01MB14363.jpnprd01.prod.outlook.com
- ([fe80::eeff:dfdb:bd3b:591b%6]) with mapi id 15.21.0755.013; Mon, 28 Dec 2026
- 09:17:49 +0000
-From: Keisuke Tsukuda <tkdkei@outlook.jp>
-To: "james@jamessawyer.co.uk" <james@jamessawyer.co.uk>
-CC: Neill Kapron <nkapron@google.com>, Greg Kroah-Hartman
-	<gregkh@linuxfoundation.org>, Laurent Pinchart
-	<laurent.pinchart@ideasonboard.com>, "linux-usb@vger.kernel.org"
-	<linux-usb@vger.kernel.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, "stable@vger.kernel.org"
-	<stable@vger.kernel.org>
-Subject: Re: [PATCH] usb: gadget: uvc: do not make configfs attributes
- world-writable
-Thread-Topic: [PATCH] usb: gadget: uvc: do not make configfs attributes
- world-writable
-Thread-Index: AQHdlqxPmbfRCcz2hU2w5y2rtkIkFg==
-Date: Mon, 28 Dec 2026 09:17:49 +0000
-Message-ID: <20261228091743.21909-1-tkdkei@outlook.jp>
-References:
- <20261223-usb-uvc-configfs-perm-v1-1-19644ca4a51f@jamessawyer.co.uk>
-In-Reply-To:
- <20261223-usb-uvc-configfs-perm-v1-1-19644ca4a51f@jamessawyer.co.uk>
-Accept-Language: en-US, ja-JP
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: OS7PR01MB14363:EE_|TYKPR01MB731858:EE_
-x-ms-office365-filtering-correlation-id: 99e2bbed-9288-4da4-2088-08df64c371a0
-x-microsoft-antispam:
- BCL:0;ARA:14566002|8022599003|261223233016899003|8062599012|31061999003|38102599003|8060799015|19110799012|55001999006|24021099003|15080799012|25031999004|25010399006|3412199025|440099028|26104999009|102099032|3071699003;
-x-microsoft-antispam-message-info:
- =?utf-8?B?Q0JxcVJubmMxYm9URDAyaGRGYVV3aExtM0lXdlNvelVXQlhDbEdzZmFpQjM0?=
- =?utf-8?B?eDJXRzBqbXNENXVReHhSeVFQdHRpTHJYbm56UHJ2T2xiZlc0bkQ0SHA1UVNw?=
- =?utf-8?B?MVFldWZYMi9QcTBBZllZODFtU1RWQmVkeXJER1ZIWFZIT21uMHZVczZ1Y24w?=
- =?utf-8?B?amxsL0JaSlZ4RFUzS1hGeHVqY1lKeHdHWGRqTzY3Y3VWREp4WXJ3WU05T0Z3?=
- =?utf-8?B?NHFwbWJnS1ZjL2pBbS9DblNXYi94aVF3U3ZBUkdSeHhsbGdUOExNWC9Hc0cv?=
- =?utf-8?B?blZDVVRQajc5cERpQnhjTFB3bTUvVUpUNDEybmh6ajhJRUU5WEs2M2I5SjZ2?=
- =?utf-8?B?YWxoQ0ZxdWZJb2xNWURYVXQ4YnVGcEtKSncveEJ6K2ZVZTlUSzdoYzZ5ZW9z?=
- =?utf-8?B?UWtsakhwV01jVnIzUTI4U2YwQmZ6SURoN3IyZnFNeG92VmZsNEtQUkhIM25W?=
- =?utf-8?B?QS92R21oa1VlSVFrRVJVUmk5L2N2eUJia281RlgxK3NFRk5ZMEM5RURidXJI?=
- =?utf-8?B?U2cwK0xTL3pobXg2MmhWN0c1ZCsyb2llMjlCWldVSkVUenJqbk5jN1VMMURo?=
- =?utf-8?B?UHJuMklJb0NrRytnT1hET1dEaDB4cHVvT0sxQ1Bpb1B0Nnh3Ly9hellqaHZT?=
- =?utf-8?B?MFVUUHJyd1FtcDNPQ00vc2FBNnZ1RzhUbGlpcXRZR3g2ZHl3aXpYc1VUZDVh?=
- =?utf-8?B?bE5NazNUK0VkamhvQ2pPY3g0bTE5ZUhIWUcwTW1tYndHTHhjY1FVNjdjUXFV?=
- =?utf-8?B?WXpadTFoODRkZEdZSGN6ZkRMSjJGU0x3ZDVtcFJhd1VlUnFQRkltWmVvYWpR?=
- =?utf-8?B?VHdxemlJREdiaW5GVGx6Q21EalFRUGM3dC9GandVclpsVGhIUkpDMWlLNXl0?=
- =?utf-8?B?OWU1ZXM2TVp3eFJUVWlMSzU2b2ZrZUhuRVVNMFJCUFUzNWFJMzZiTFRJcFlt?=
- =?utf-8?B?TDI0WjVSRHIxdUd1bndKbzErMkx2WitZY2FYTHBPalEvNjJlNTVrbi9RcTdq?=
- =?utf-8?B?Q05tQTRpVFZtaWw3OHNUMDNPMXBUemluQ1RyTlJPUmpVNG9KTUR1aTROSkJT?=
- =?utf-8?B?MXlQTjdCc3g0U1dXWnlwc1JoY0I3djB2MmtBeTJDU0lFQlpFOGNUNGJJMmVX?=
- =?utf-8?B?LzFOdmlDaHc3SzJIdHVHZTdCZTg2Yk1JNmxrZ1I3bHFCTGRTV0J0dERzaENu?=
- =?utf-8?B?ZEZYcmxvTnY0S0hvMk1EWUFPOHdzSjUyRVN2S3lzelF4bkMxY3hFQmlKRnQ2?=
- =?utf-8?B?L0c0M2FoQTZaYXYrU25DS2xjcnFoQXpLNmRNWkE0clpHZ2NET3N6clJsNWk0?=
- =?utf-8?B?ZlBjTEZhNHpCcUVGOHp5RFgvbjErcGlndjZIbXZuR3BOYmxsV0hvTzY4Q1g3?=
- =?utf-8?B?U3BrbURwQm00YkE9PQ==?=
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?utf-8?B?TWxMcGNNMUFxM09ZQUV5ZnYrY1NSQldScE1OeUl3azlQc2t0QVNGU3Fod01Y?=
- =?utf-8?B?OW9jdFg1MEo3blN3bTFFb05XSUdSUUhsT2ZuTHNWd0hlcGVyak42NHRnOGRD?=
- =?utf-8?B?dFlLL1ZXekRacmdteVZUTzRVdEU3dDkzVUlSUE9nZUFDMVpzZS9YbDJpQnZI?=
- =?utf-8?B?eGE4T0cxdEptUXV4QW1KOEtabnBIWmFNMk9zMUtDdGgrM3Z5VExNS2xtTmox?=
- =?utf-8?B?b3lsa3dOcWFyWllyWFlaNEZrRFQ1aFR5SGpFMXo0SHphalo5QUxnU0NWRGto?=
- =?utf-8?B?VG9tWnZ1emF6RTNQTEU1Y01CMVNMR1A2V1d0a1Z0emN1NWgwMkRTa1FneC9l?=
- =?utf-8?B?SUFEMXB5bHhxbVFrNkNOakh1dDZ4NjF0NFo0ZExvaStzZ1MxNlJYQ0lnR3Fx?=
- =?utf-8?B?Q3hZU3BhTGdaSG16aVQ3Q1h4eWJxNnh3b04xQm1RaWpHYitlU1RCc2JWN3hO?=
- =?utf-8?B?OHVmeEdNODNRZzZCaFZxYWlzbHdsUm5lU1N5SlNnelE4WjhWdVdISUF0Mk93?=
- =?utf-8?B?VGxFUG1ITEtxQldQOXRxNkl0UUx6d1lIcW9MWStGbC8vV01vbm1JQklZVzNl?=
- =?utf-8?B?ZWhRZlh2S0NadmdYK3BsTlIwWTNiMExwdDZyeXg3NnJxaHlvM0RQdE1RWTQ3?=
- =?utf-8?B?QmtUaDBqQ2VWeDhtaFV4UmV4dHlJUHB6MHhLMlpQS1BsNFRIS2dGNyswcC9R?=
- =?utf-8?B?MThlUWRpQldXQTY1RmRLYStkcStKTDBlS1NkWjQvUE5WM0RKWFQ0RkMzMXly?=
- =?utf-8?B?SUJyd2lLVUltTUJjTmF5Tjh5bG53OVhmWEt1OE01ZmNucmZXb091cVh3cWNy?=
- =?utf-8?B?VGF1clUwYW1MT3NWL3BOZlBpSzJOQ2N1SVpKMzBsSkRGTTA4MmQyLzZaNkxx?=
- =?utf-8?B?Z1ZXWGVRTVlRNFZiWVliLzNUcXZYa3J1RmpKT0VQMytORThtblVKV1VuajQx?=
- =?utf-8?B?WnZEMUpTTXRYUWNyV1dGS092S3prSzl1Wk9ZNUpXMXJYbGZGS0Irb3ZsVG5M?=
- =?utf-8?B?VVd6cjlzazhOQVYyT0Fud2tQZnpZdmxBdmR6c2wyZERJZkRSRXVoT21OTkVX?=
- =?utf-8?B?RkNWMDBmcVRRYUdpeHZ0YXkvSFE1cE9mdUtTeDA5NTZFSlNYcU95WDFWQ0RP?=
- =?utf-8?B?N0duWHRnZFZFVkREK0d5MlZIenFYVzR1RWF5OWp6WXhOMjNyUWk1YlZDZ0h1?=
- =?utf-8?B?NjBOVTY2MFZ3K1VkekVQYkkyY0VLT3NpTWNVOHpBODRjR1VXNkc2Qi9qQWFL?=
- =?utf-8?B?ckdLUm55VDRaNmVOMDBwN2tpM01vb2Z3WkFCUVErM0pIcHkyR1dXOXV1ZWhx?=
- =?utf-8?B?dmZXMHlEU1V0NW4zRGpvQUowZ3RmZHExQ2NzYnFKZDRYd2VZOWR0eFBWekM1?=
- =?utf-8?B?eGZYb3AwRzRicEJNVGlJYUxZamMxRnc3NVZBRk5FTHMxTTNJV2orMVNPMGhO?=
- =?utf-8?B?M21YemZ3N01QRlQ5amI0YzdnczdNMmR5UTJ6YTdBUmEvMDVZTStQQ2l6V0Ur?=
- =?utf-8?B?cjBuUXBISVBrODk1UTRzaTNqWEVFaFNqRHpTV0NpUTBwNEMycldmRWlsejhS?=
- =?utf-8?B?VFVZKzh4bkdZMEQvdE5Bdjc1cmp4VmlpU0dWVXZHdFVRNFl2aXF6NGJrcEtp?=
- =?utf-8?B?TzY4bWtvZmszR2drOGJScU40bXUwMTJQMTBmTnlyVjVuSWZrSnJZbEFhaEdY?=
- =?utf-8?B?Q3gza2lCVTV5enpSaWFtN2RaVFdLLy9xVUdDWDdUVHdCdm9YTFJmNGUyRzc2?=
- =?utf-8?B?ZUJid0swV2tvcTRQTkU2RzdDRmNRdWJkRmJFbW5xeTA0dDZnNTVORnA4N1U4?=
- =?utf-8?Q?XFyMS1epoHKJ+tW523TOcd3xWEIKCq8BKqPrs=3D?=
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JMiZTEeD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F77D1F000D9;
+	Mon, 28 Dec 2026 09:18:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798449528;
+	bh=oRh23F6Qx3N18i+Ib2rN9JAYXq8hbjTYhm8busNaJE8=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=JMiZTEeDYkStB686vYkRNsJdw+83CztzIvwXsa2WdWi+KNf1g8q8/BYm/WtdzxDLi
+	 tx2zPDZNIjB+tfaBRSs32NI+LiZS2TjB9F8fbEVFBbfeaoqZqchk0fTzp9gMfSuY8M
+	 HAPDjCvlKOe3ixwwxrPhFtPxUJsuvy7Wy/z/MD9vxzN8pLfkVCFUtbmWwGnC+9yH9y
+	 s8mlHJIl/j055CXCiaYDQDd/OGqMHfKGoktsTfUQsI/JraC6zWV1TbE0q6JIbnTXUj
+	 bq4tQGWCBVz7OyHpkSSCZatcOLD2Kvy/QB7igyTy+BgS3XbedO6obBgFKEjZuXs90i
+	 SIbJGbSxWkVgw==
+Subject: Re: [PATCH net v3] e1000e: close interface if reopen fails after
+ offline self-test
+From: netdev-bot+sashiko@kernel.org
+To: zihengw03@163.com
+Cc: anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, intel-wired-lan@lists.osuosl.org,
+ netdev@vger.kernel.org, stable@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Mon, 28 Dec 2026 09:18:47 +0000
+Message-ID: <179844952703.179043.13689451272054271353@kernel.org>
+In-Reply-To: <20261224090628.230682-1-zihengw03@163.com>
+References: <20261224090628.230682-1-zihengw03@163.com>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
-Content-ID: <8A7BAEC0C249124189952571A2C9DCAF@jpnprd01.prod.outlook.com>
-Content-Transfer-Encoding: base64
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -168,38 +64,356 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: sct-15-20-9412-3-msonline-outlook-b83fc.templateTenant
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: OS7PR01MB14363.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-CrossTenant-Network-Message-Id: 99e2bbed-9288-4da4-2088-08df64c371a0
-X-MS-Exchange-CrossTenant-originalarrivaltime: 28 Dec 2026 09:17:49.7486
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYKPR01MB731858
 
-SGkgSmFtZXMsCgpPbiBXZWQsIERlYyAyMywgMjAyNiBhdCAxMjowMzoyMVBNICswMDAwLCBKYW1l
-cyBTYXd5ZXIgd3JvdGU6Cj4gY29uZmlnZnMgZGlyZWN0b3JpZXMgYXJlIDA3NTUsIHNvIGFueSBs
-b2NhbCB1c2VyIGNhbiByZXdyaXRlIHRoZQo+IGRlc2NyaXB0b3JzIG9mIGEgVVZDIGZ1bmN0aW9u
-IHRoYXQgcm9vdCBoYXMgc2V0IHVwIGJ1dCBub3QgeWV0IGJvdW5kOgo+IHRoZSBjb250cm9sIGhl
-YWRlciwgdGhlIHByb2Nlc3NpbmcgdW5pdCwgY2FtZXJhIGFuZCBvdXRwdXQgdGVybWluYWwKPiBm
-aWVsZHMsIHRoZSBzdHJlYW1pbmcgaGVhZGVyIGFuZCB0aGUgZm9ybWF0LCBmcmFtZSBhbmQgY29s
-b3IgbWF0Y2hpbmcKPiBhdHRyaWJ1dGVzLgoKT25lIHNtYWxsIGRldGFpbDogdGhlIHN0cmVhbWlu
-ZyBoZWFkZXIgYXR0cmlidXRlcyB1c2UgVVZDX0FUVFJfUk8oKSwgc28KdGhleSBhcmUgbm90IGFm
-ZmVjdGVkIGJ5IHRoaXMgY2hhbmdlLgoKPiAgI2RlZmluZSBVVkNfQVRUUihwcmVmaXgsIGNuYW1l
-LCBhbmFtZSkgXAo+ICBzdGF0aWMgc3RydWN0IGNvbmZpZ2ZzX2F0dHJpYnV0ZSBwcmVmaXgjI2F0
-dHJfIyNjbmFtZSA9IHsgXAo+ICAJLmNhX25hbWUJPSBfX3N0cmluZ2lmeShhbmFtZSksCQkJCVwK
-PiAtCS5jYV9tb2RlCT0gU19JUlVHTyB8IFNfSVdVR08sCQkJCVwKPiArCS5jYV9tb2RlCT0gMDY0
-NCwJCQkJCVwKCjA2NDQgbWF0Y2hlcyBDT05GSUdGU19BVFRSKCkgYW5kIGtlZXBzIG93bmVyIHdy
-aXRlIGFjY2Vzcy4gVGhlCnJlYWQtb25seSBhdHRyaWJ1dGVzIHVzZSBVVkNfQVRUUl9STygpLCB3
-aGljaCBpcyB1bmNoYW5nZWQuCgpJIHRlc3RlZCB1c2JfZl91dmMgbW9kdWxlcyB3aXRoIGFuZCB3
-aXRob3V0IHRoZSBtb2RlIGNoYW5nZSBvbiBhClRpbmtlciBCb2FyZCAzTiAoNy40LjAtcmM1Kyks
-IHdpdGhvdXQgYmluZGluZyBhIFVEQy4gQmVmb3JlIHRoZSBjaGFuZ2UsCmEgcHJvY2VzcyBydW5u
-aW5nIGFzIFVJRCA2NTUzNCBjb3VsZCB3cml0ZSB0aGUgY2FtZXJhIHRlcm1pbmFsJ3MKYm1Db250
-cm9sczsgYWZ0ZXJ3YXJkcywgb3BlbigpIGZhaWxlZCB3aXRoIEVBQ0NFUy4gUm9vdCBjb3VsZCBz
-dGlsbAp3cml0ZSwgYW5kIHRoZSByZWFkLW9ubHkgYlRlcm1pbmFsSUQgYXR0cmlidXRlIHN0YXll
-ZCAwNDQ0LgoKVGVzdGVkLWJ5OiBLZWlzdWtlIFRzdWt1ZGEgPHRrZGtlaUBvdXRsb29rLmpwPgpS
-ZXZpZXdlZC1ieTogS2Vpc3VrZSBUc3VrdWRhIDx0a2RrZWlAb3V0bG9vay5qcD4KClRoYW5rcywK
-S2Vpc3VrZQo=
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
+
+Critical: 0 (1) · High: 1 (4) · Medium: 0 (2) · Low: 2
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] After a failed reopen, there is still a window in which netpoll
+  can enter the torn-down adapter, and the patch prints a new e_err()…
+- [Low] The patch is tagged `Cc: stable@vger.kernel.org` with `Fixes:
+  d5ea45da1f04` (2016), so it will be selected for stable trees that do…
+- [Low] The kernel-doc for e1000e_close() still says that a global MAC
+  reset is issued and all transmit and receive resources are freed.
+
+Pre-existing issues:
+- [Critical] This problem wasn't introduced by this patch, but the
+  err_req_irq unwind in e1000e_open() frees the Rx buffers and both…
+- [High] This problem wasn't introduced by this patch, but the same
+  unchecked reopen after an offline self-test exists in the sibling…
+- [High] This problem wasn't introduced by this patch, but on
+  e1000_pch_spt and newer MACs (i219) the err_req_irq unwind in…
+- [High] This problem wasn't introduced by this patch, but
+  e1000_print_hw_hang() can run after the Tx ring has been freed.
+- [High] This problem wasn't introduced by this patch, but the offline
+  self-test closes the adapter with a direct e1000e_close() call while…
+- [Medium] This problem wasn't introduced by this patch, but
+  e1000_diag_test() compares the whole flags field with…
+- [Medium] This problem wasn't introduced by this patch, but the
+  err_req_irq unwind in e1000e_open() calls e1000e_release_hw_control()…
+
+--
+
+e1000e: close interface if reopen fails after offline self-test
+
+This commit checks the return value of e1000e_open() after the offline
+self-test in e1000_diag_test() and calls netif_close() when the reopen fails.
+It adds an __E1000_OPEN state bit so that e1000e_close() becomes a no-op on an
+adapter that was already unwound. It also clears buffer_info in the ring setup
+error paths.
+
+>     Check the return value of e1000e_open() in e1000_diag_test(). On
+>     failure, log the error, mark ETH_TEST_FL_FAILED, call netif_close()
+>     under the RTNL lock already held by dev_ethtool() (rather than
+>     dev_close(), since dev_ethtool() already calls netdev_lock_ops()) so
+>     IFF_UP and netif_running() are cleared, and set if_running = false.
+
+[ ... ]
+
+>     Fixes: d5ea45da1f04 ("e1000e: call ndo_stop() instead of dev_close() when running offline selftest")
+>     Cc: stable@vger.kernel.org
+
+[Severity: Low]
+Could the stable backport note be moved into the permanent commit message?
+
+The new failure path in e1000_diag_test() calls netif_close(), which does not
+exist in v6.12 or older, so applying the patch there would fail to build. The
+note that dev_close() is the equivalent on those trees is only in the v3
+changelog below the --- separator, and is dropped when the patch is applied.
+
+The text that remains says netif_close() was chosen "rather than dev_close()",
+which points a backporter away from the right substitution. Would moving the
+note above ---, or annotating the Cc: stable line, work here?
+
+> diff --git a/drivers/net/ethernet/intel/e1000e/ethtool.c b/drivers/net/ethernet/intel/e1000e/ethtool.c
+> index 6f45a37b17d4c..41b86564b8ca0 100644
+> --- a/drivers/net/ethernet/intel/e1000e/ethtool.c
+> +++ b/drivers/net/ethernet/intel/e1000e/ethtool.c
+> @@ -1854,8 +1854,17 @@ static void e1000_diag_test(struct net_device *netdev,
+>  		e1000e_reset(adapter);
+>  
+>  		clear_bit(__E1000_TESTING, &adapter->state);
+
+[Severity: Medium]
+This is a pre-existing issue, but can e1000_diag_test() skip this whole
+offline branch when offline tests were requested? The branch is selected by
+comparing the entire flags field:
+
+drivers/net/ethernet/intel/e1000e/ethtool.c:e1000_diag_test() {
+    ...
+	if (eth_test->flags == ETH_TEST_FL_OFFLINE) {
+    ...
+}
+
+ethtool_self_test() passes the user-supplied flags to ops->self_test() without
+masking. A request with ETH_TEST_FL_OFFLINE | ETH_TEST_FL_EXTERNAL_LB would
+then take the online branch.
+
+The register, EEPROM, interrupt and loopback tests are skipped in that case,
+and data[0] to data[3] are set to 0, which userspace reads as a pass. Should
+this test the ETH_TEST_FL_OFFLINE bit instead?
+
+[Severity: High]
+This isn't a bug introduced by this patch, but what keeps netpoll out of the
+adapter while the offline tests are running?
+
+e1000_diag_test() calls e1000e_close() directly, which bypasses the
+netpoll_poll_disable() call in __dev_close_many() and leaves netif_running()
+true. The rings are freed and buffer_info is NULL until the reopen.
+
+If netconsole is bound to this interface in MSI-X mode, a kernel message
+printed during the tests can take this path:
+
+netpoll_poll_dev()
+  e1000_netpoll()
+    e1000_intr_msix()
+      e1000_intr_msix_tx()
+        e1000_clean_tx_irq()
+          eop = tx_ring->buffer_info[i].next_to_watch;
+
+e1000_intr_msix_tx() only tests __E1000_DOWN after e1000_clean_tx_irq() has
+returned, and e1000_netpoll() does not check the new __E1000_OPEN bit.
+
+Can this dereference the NULL buffer_info, or freed memory if it overlaps the
+free in e1000e_close(), even when the self-test and the reopen both succeed?
+
+> -		if (if_running)
+> -			e1000e_open(netdev);
+> +		if (if_running) {
+> +			int err = e1000e_open(netdev);
+
+[Severity: High]
+This is a pre-existing issue in other drivers and not something this patch
+introduced, but are the same unchecked reopens in e1000, igb and igc going to
+be handled separately?
+
+drivers/net/ethernet/intel/e1000/e1000_ethtool.c:e1000_diag_test()
+		if (if_running)
+			e1000_open(netdev);
+
+drivers/net/ethernet/intel/igb/igb_ethtool.c:igb_diag_test()
+		if (if_running)
+			igb_open(netdev);
+
+drivers/net/ethernet/intel/igc/igc_ethtool.c:igc_ethtool_diag_test()
+		if (if_running)
+			igc_open(netdev);
+
+If one of these opens fails on a ring allocation or IRQ request, NAPI stays
+disabled and the rings are freed while IFF_UP and netif_running() stay set.
+
+The next ifdown, unregister or offline self-test then calls napi_disable() on
+an already disabled instance. The wait in napi_disable_locked() has no
+timeout:
+
+	while (val & (NAPIF_STATE_SCHED | NAPIF_STATE_NPSVC)) {
+
+Would that block forever while holding RTNL? The commit message doesn't
+mention these drivers, so could it say whether they were considered?
+
+> +
+> +			if (err) {
+> +				e_err("Failed to reopen interface after offline test: %d\n",
+> +				      err);
+> +				eth_test->flags |= ETH_TEST_FL_FAILED;
+> +				netif_close(netdev);
+
+[Severity: High]
+Can netpoll still enter the torn-down adapter between the e1000e_open() unwind
+and this netif_close() call?
+
+In that window netif_running() is still true, netpoll has not been disabled,
+and tx_ring->buffer_info is NULL. The new e_err() is printed inside it.
+
+With netconsole bound to this interface and the adapter in MSI-X mode (82574),
+its output can reach the ring:
+
+netpoll_poll_dev()
+  e1000_netpoll()
+    e1000_intr_msix()
+      e1000_intr_msix_tx()
+        e1000_clean_tx_irq()
+          eop = tx_ring->buffer_info[i].next_to_watch;
+
+None of these functions check __E1000_OPEN before touching the ring, so would
+this dereference the NULL buffer_info?
+
+Moving the e_err() after netif_close() would only narrow the window. The
+allocation failure messages in e1000e_setup_tx_resources() and
+e1000e_setup_rx_resources() are printed in the same state, before the lengthy
+e1000e_reset() in the unwind.
+
+Should e1000_netpoll() bail out when the adapter is not open, with the close
+path synchronizing against netpoll callers already in flight?
+
+> +				if_running = false;
+> +			}
+> +		}
+>  	} else {
+>  		/* Online tests */
+>  
+> diff --git a/drivers/net/ethernet/intel/e1000e/netdev.c b/drivers/net/ethernet/intel/e1000e/netdev.c
+> index 6f85dab5c55c5..c4955da298303 100644
+> --- a/drivers/net/ethernet/intel/e1000e/netdev.c
+> +++ b/drivers/net/ethernet/intel/e1000e/netdev.c
+
+[ ... ]
+
+> @@ -4734,6 +4736,8 @@ int e1000e_open(struct net_device *netdev)
+>  
+>  	e1000e_trigger_lsc(adapter);
+>  
+> +	set_bit(__E1000_OPEN, &adapter->state);
+> +
+>  	return 0;
+>  
+>  err_req_irq:
+
+[Severity: Critical]
+This is a pre-existing issue, and the changelog already defers it to a
+separate patch, but can the NIC write received frames into freed pages during
+this unwind?
+
+e1000_configure() has already set E1000_RCTL_EN and posted DMA-mapped Rx
+buffers by the time e1000_request_irq() or e1000_test_msi() can fail. The
+error path then frees the rings before the MAC is reset:
+
+drivers/net/ethernet/intel/e1000e/netdev.c:e1000e_open() {
+    ...
+err_req_irq:
+	cpu_latency_qos_remove_request(&adapter->pm_qos_req);
+	e1000e_release_hw_control(adapter);
+	e1000_power_down_phy(adapter);
+	e1000e_free_rx_resources(adapter->rx_ring);
+err_setup_rx:
+	e1000e_free_tx_resources(adapter->tx_ring);
+err_setup_tx:
+	e1000e_reset(adapter);
+    ...
+}
+
+Nothing clears E1000_RCTL_EN before the frees. A frame arriving in that window
+could be written by DMA into pages already returned to the allocator, and
+descriptor write-back could hit the freed coherent ring.
+
+e1000_power_down_phy() doesn't reliably close the window, because the 82571
+and ich8lan callbacks skip the power-down when manageability is active or PHY
+reset is blocked.
+
+The reopen in e1000_diag_test() goes through this unwind when IRQ setup fails.
+Should Rx and Tx be disabled, flushed and waited for as in e1000e_down(), or
+the MAC reset, before the rings are freed?
+
+[Severity: High]
+This is also a pre-existing issue, but on e1000_pch_spt and newer MACs (i219),
+can the same err_req_irq unwind oops before the new error handling in
+e1000_diag_test() is reached?
+
+e1000e_free_tx_resources() sets tx_ring->desc to NULL, and e1000e_reset() then
+calls e1000_flush_desc_rings(). That function decides whether to flush from
+hardware state only:
+
+drivers/net/ethernet/intel/e1000e/netdev.c:e1000_flush_desc_rings() {
+    ...
+	if (!(hang_state & FLUSH_DESC_REQUIRED) || !tdlen)
+		return;
+	e1000_flush_tx_ring(adapter);
+    ...
+}
+
+TDLEN(0) is still non-zero from e1000_configure_tx(). If the hardware reports
+FLUSH_DESC_REQUIRED at this point, e1000_flush_tx_ring() writes through the
+NULL descriptor pointer:
+
+	tx_desc =  E1000_TX_DESC(*tx_ring, tx_ring->next_to_use);
+	tx_desc->buffer_addr = cpu_to_le64(tx_ring->dma);
+
+Even with a valid pointer, bumping TDT would make the MAC fetch from the freed
+ring, since TDBA still points to it. The QEMU e1000e model emulates an 82574,
+so the runtime testing would not have exercised this path.
+
+Does the flush and reset need to happen before the rings are freed?
+
+[Severity: Medium]
+This is a pre-existing issue as well, and the commit message notes the
+release, but should the e1000e_release_hw_control() call under err_req_irq be
+conditional on FLAG_HAS_AMT?
+
+On non-AMT parts such as 82571 and 82572, DRV_LOAD is set once in
+e1000_probe() and is meant to stay set until remove:
+
+	if (!(adapter->flags & FLAG_HAS_AMT))
+		e1000e_get_hw_control(adapter);
+
+After an IRQ setup failure in e1000e_open() the bit is cleared. These paths
+set it again only when FLAG_HAS_AMT is set:
+
+  - e1000e_reset()
+  - a later successful e1000e_open()
+
+The if (!if_running) block now used after a failed reopen in
+e1000_diag_test() doesn't restore it on non-AMT parts either.
+
+Does this leave ASF or pass-through firmware believing the driver is gone,
+even with the interface back up, until a resume or AER recovery sets the bit?
+
+> @@ -4767,6 +4771,9 @@ int e1000e_close(struct net_device *netdev)
+>  	struct pci_dev *pdev = adapter->pdev;
+>  	int count = E1000_CHECK_RESET_COUNT;
+>  
+> +	if (!test_and_clear_bit(__E1000_OPEN, &adapter->state))
+> +		return 0;
+> +
+
+[Severity: Low]
+This isn't a functional problem, but could the kernel-doc for e1000e_close()
+be updated for the new early return? It still says:
+
+ * needs to be disabled.  A global MAC reset is issued to stop the
+ * hardware, and all transmit and receive resources are freed.
+
+With __E1000_OPEN clear, the function now returns 0 without doing either, and
+the failed-reopen path in e1000_diag_test() relies on that when netif_close()
+invokes ndo_stop. A sentence in the kernel-doc, or a comment at the check,
+would cover the already-closed case.
+
+>  	while (test_bit(__E1000_RESETTING, &adapter->state) && count--)
+>  		usleep_range(10000, 11000);
+>  
+
+[Severity: High]
+This is a pre-existing issue, but can e1000_print_hw_hang() run after
+e1000e_close() has freed the Tx ring?
+
+e1000_clean_tx_irq() queues print_hang_task when it detects a possible Tx
+hang. e1000e_close() frees the ring without cancelling or flushing that work,
+and the only cancel_work_sync() for it is in e1000_remove().
+
+The work reads buffer_info in its initializers, ahead of the __E1000_DOWN
+check:
+
+drivers/net/ethernet/intel/e1000e/netdev.c:e1000_print_hw_hang() {
+    ...
+	unsigned int eop = tx_ring->buffer_info[i].next_to_watch;
+    ...
+	if (test_bit(__E1000_DOWN, &adapter->state))
+		return;
+    ...
+}
+
+If the work is queued just before an ifdown or the self-test close, would this
+dereference a NULL or freed buffer_info?
+
+Moving the check first would not be enough, since close could still free the
+ring after the check. Should e1000e_close() also cancel print_hang_task before
+freeing the rings?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261224090628.230682-1-zihengw03%40163.com
