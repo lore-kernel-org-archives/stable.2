@@ -1,112 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798455646;
-	b=T93KqTqybL0Arva5BKh5zxcF98gShOOU7dQ654NPlkPNxCAg2208I0R0VUhP+oScqf2l
-	 ypFgVjhWFEO+YbH8vSlDGqeajkbdmwX8K0FUtsyz7ZINfZvqDaZULJmN7pHuOlGj7YqLG
-	 D1YvDGDL4zVJgkvmwZ8iBAnFZpLZhIwBn3KhnEtYWwWoQKfbj1fel6hNmyLgCS6pacKFk
-	 BDSx/Bg172YtMOzefyWLsgYLnXmeW90YBdYqOyfEZikmasFIzjmjuYaMRAqWZn7+JiXvc
-	 9s0XFAW1KXD+NF9PTvzX0pZXovfcSzf0bG4smx9/s/UtpxwJu8bdSTJuPKft3zOT5oA==
+	t=1798455909;
+	b=v+wxURNtmMs5ZWGw5rlKwqHagSvW3PKJj/qPYR6cWWQAj/bF6WitPtSiMZXsEUweXzCf
+	 dMoH0xcvJjzBoZNwoH8ShcXRaOgta6+DbXNtWSkXGFYzKD2IhljPYcPDVkZTPsE7/Mkhe
+	 AlOzXarjNzkPmMjPKl7SF1c9E8aDeesLF/ad29GBfaCtlV6Hlw8aV+qXMVvc8HC3PMHop
+	 YWaEiZu1/zEzvepZxkg3XIe/pTn5A5XKTw1LghkSdrK4xhxgEFBW+d+d9b1EnhKExPaSV
+	 L1pxITcFiFsl/4vqQkUlzgeUYSGFaayHT9Qieap5ffH14oVGnHsDkd/sqMPNUaz+YBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798455646;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=R1B03Abx8XYDFx703RaofyvqnxJg1HHxd/pIQ3oEKj4=;
-	b=xuHgeelnzNi8KJBPXds9Zu2vviFfJFZWfKXamKm+aXumSSHTAhC0I9S7gzGV5yYtcSp7
-	 v+hYtz5CHFxCPB47t7+HEOXB1RKf/oqq4CGDf9JSipOy4/cwx9tXQUSyXPxAZrJ4mxyq3
-	 Xdtukc5ztAO9+4cpgEZyk2CydEWi5CjbPBhLBVfQopya9WtyoCUGU8Pkf9zkl/UR/pudz
-	 KwZqiEM0GwOm12ryInw3KVubxd1ssZNY8t0nEO9oMmFytdZtKgs1kFBf2xbS1cjXg2u8C
-	 gnwDqFeVjkyKl78g5KX0Gy1ePa6pSt0gQ0dM2R6KpxVNxk8CXtHnDKIdgXsOlKkd1ng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798455909;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=g/0T5W62pvXNeOr0AvMTkHXHGJZlGQ88Jx5GbOjuQqU=;
+	b=Lq+eqFfDnJ/dp+qAl1RZ/bHy1vyxXgyUacyvhe1xuxF115rGY04F8uNxPsuP6kjnV0IU
+	 kkOz5FQ1YptjF9G9cfrHOKHvG4+Gffr5MRQIvnl1Jwn+OpP0iVf45ATvOn7ISLjjJ7I3d
+	 YSqbHXKAcj8RcaHrTELr9/knyZvY0TfZ3H9uFH00gHbWf1WEtBvDoTxHMyPO1iyD9hLKQ
+	 ACn8ob/eL/muVy1Z3z9X19jQNoDxdjYQi3ZlTSm7R4+bNBqw9Q55FlQyXJoSunEvWwXmB
+	 Ij7QeEUYPQGHyeTmYYLVvbZfjQzPUDjfOi6eU49GtjofyjY2HSuyE15JKdDwX5ytM0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=cbizKO7h;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Bm8FM5lV;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AaA0VH4A;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 373C0606A683
-	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 11:00:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 373C0606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D3E7606A682;
+	Mon, 28 Dec 2026 11:05:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=cbizKO7h;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Bm8FM5lV
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BS7pN8T571514
-	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 11:00:44 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	R1B03Abx8XYDFx703RaofyvqnxJg1HHxd/pIQ3oEKj4=; b=cbizKO7hirOWb+2S
-	wo1oc3r8e2aoHroo7oPs1E4nElpanl7+5zmxZMpVcYIs4YWC+kCMgwUgZnllDVfe
-	k/vlkW6VFpAsaliTvRirlXew6aYaTKYDmq7IcbyZyi4Px3z2Uoaod2dgQa+V02Mo
-	yFcAem8pA/fYLgNavwywzVIWt3lS40kqsO5XgEVgUBJ8xlbtehJj5RbR6DcZfUgO
-	+oQCP9i2gnf0GQQcJifWFrmJvFyawXWryDeq3DSQ1vXXB9Rzo70xpl9eVYT46awg
-	zNP5GdEkXXQ6jYffjLPTpOBDnFnOJkEsvLn1UouHIJTcKRkKPu6S0O30M7UiOkmb
-	zJcF7Q==
-Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jt6rjvtmq-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 11:00:44 +0000 (GMT)
-Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f716ab12f6so66829205ad.0
-        for <stable@vger.kernel.org>; Mon, 28 Dec 2026 03:00:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798455644; x=1799060444; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=R1B03Abx8XYDFx703RaofyvqnxJg1HHxd/pIQ3oEKj4=;
-        b=Bm8FM5lVCAYkZFoRta6Fp67Sd69UqRs1ftPBkJJYM8RDOmGUvtA1CAUSq7v3nmOkv8
-         gmKu++iUYMJOgGNITFAglHkV6goBzdM/GIQi9PxPsVvs6rr09mpjtVbgx08hnnfFagNz
-         JL0+T7JWogZEy1DfIFJz1H3DjSk5yND1zJpzzllrmQofkVtkiz71clqZsUTt6hJM0SqY
-         AVkQz3l76VOLJkyCfJSV0vtSuvyYZRfRhY1r46GsuVDaS0FHTfSJPNs1WztawgTx5Z9u
-         NJW9I8wH9WraOP7Mx5l2B1K73gHtD1chm2H+fFNNQ9eHIX1PnRVgLQfevZMaTUwumObM
-         a3Qw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798455644; x=1799060444;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=R1B03Abx8XYDFx703RaofyvqnxJg1HHxd/pIQ3oEKj4=;
-        b=BqNGIIrF9nxh4qsxA1y13j/zXnnev9z62WG4jJVfADQHJZ9usRfPVkd+0j+GBHhZ0H
-         sCU5EA5cX8JrE9P2YnHy9qj5zZauYDLjCtEo+KWw0P63zi6Wo3W9ay3bRgYxstF2J0hj
-         hwu5sZJ+a6ko4ltadKzBA0ummhdcuIoHAbJWM9ak1epM2QwNVzXhvYRUPH/QTGBoXxHz
-         ZZQ6SGRCPG8JnznauBkP+BuN15inZyjSAOySLctNgzcP31qS4nKYfKujIuNmPwA85gS4
-         IHqroFEmyE5mdWZcuH/apEya86m+BT1j6wGu+kny3fLaysyrWKR/YSmDtAvNYlo5hljo
-         prlw==
-X-Forwarded-Encrypted: i=1; AL+hErG+QPk7Y5e2xcS4YFdXnbKmXzWzYxK6pvJZptzBN5o3K01fr0Yvhs2QA6BcFwSVZutMLAY7aYA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGmOc028VtwKV6IdzDF5fD2Ndn7xvzuu0fnrpbHpn3MAAX73MIz
-	XKJzo9Dp54fgWR7EPQd9yBVlmPsc40Ma3W3A/vvykyUft6/OTsBek18ScOmYJIDEnyLKEaJNdSX
-	fv4WN6be97OHVGRxs98Bvsbx9KoX4eNmIkhqPpcjN5DLe1LkbP60k4b3uInkPwDbAOII=
-X-Gm-Gg: AZFdTZeYnEZE6r83SeQDgXXMYqVaLIvbRirjBpikQEnwCQ2dab4QQV9Qne/m+gARvQx
-	Zyo3GP4MG1QbZdwsqopbl3vOwKmxyh4gFGyvGHE4LeF2P1ZXWeMHeEAzLl+4LHpqYcUH1y0yX5F
-	XuMaAbBzI5pKzCiQ5vmRyqtZNuJpYhMpGlmW+sOZ1j9kAQz49OSaxkYtv8jgfXTTRMf4TFAvtxo
-	k5CHGxmLj/RNB8VQKsdCQkcP3edjnfMpe2sgApF3CbE6AEGGOUEQA+TLx2xC5F8mO4OCS4Ozf1y
-	Baruei94ibQoiKv9Hqq7++TjJEow8tybDp2qCEq2jt59Lts6wgWNx9UElV5DNxo0XPCmS8rB3zz
-	yP/Eq1eqAzXtg9dagp6/FfcpFTH06iaThgmj1B2lFYfriwUh2FlPrF4+/ojP/cnicLJzN9Q9AU/
-	fEAnEfOrmEtPIG8K08
-X-Received: by 2002:a17:902:e943:b0:2ed:15af:d38c with SMTP id d9443c01a7336-2f771d4a9f2mr164922505ad.4.1798455643661;
-        Mon, 28 Dec 2026 03:00:43 -0800 (PST)
-X-Received: by 2002:a17:902:e943:b0:2ed:15af:d38c with SMTP id d9443c01a7336-2f771d4a9f2mr164921935ad.4.1798455643139;
-        Mon, 28 Dec 2026 03:00:43 -0800 (PST)
-Received: from [10.204.100.88] ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7457db1b6sm150473055ad.74.2026.12.28.03.00.34
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 28 Dec 2026 03:00:42 -0800 (PST)
-Message-ID: <9b15c52b-d8cc-4717-ab7b-a8dbb2d91784@oss.qualcomm.com>
-Date: Mon, 28 Dec 2026 16:30:31 +0530
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AaA0VH4A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47D0D1F000D9;
+	Mon, 28 Dec 2026 11:05:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798455909;
+	bh=g/0T5W62pvXNeOr0AvMTkHXHGJZlGQ88Jx5GbOjuQqU=;
+	h=From:To:Cc:Subject:Date;
+	b=AaA0VH4Aj0t5n5bjhfCieVdjOF0GNbcwXNF3m+Q3vzRZBK0TfF5Up4Jws7VMpbzpP
+	 o8vzIyQPMO18c1UFyazNZ6yiuFcCxbb9adPQib/tPMCKThRyIFkGGU/qV3Wcha8Alh
+	 iiOJndpzhMpENTjNA+20A7YMyIdI4CdG8i/1wiqm4L3zR6oo1PQM4lVGjFUZzD1mDb
+	 iE8uM8sEeZJ4hSfPMEvjEmDC7OvlYhYsmfgXPQmXn0aV8L+m28jRF8QEDtosRmO1dY
+	 P7s0TmbLf709VB9iK/GxCDxZSushJ5l6hWzC232zARKTDcGkFcKQHzyetvB33kvq8y
+	 TFySj7FKbqy3Q==
+From: Namjae Jeon <linkinjeon@kernel.org>
+To: linux-cifs@vger.kernel.org
+Cc: Namjae Jeon <linkinjeon@kernel.org>,
+	OpenSec Intelligence <security@opensec.in>,
+	stable@vger.kernel.org,
+	Namjae Jeon <linkinjeon@samba.org>,
+	Paulo Alcantara <pc@manguebit.org>,
+	Tom Talpey <tom@talpey.com>,
+	Hyunchul Lee <hyc.lee@gmail.com>,
+	Ian Bridges <icb@fastmail.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	samba-technical@lists.samba.org,
+	Stefan Metzmacher <metze@samba.org>
+Subject: [PATCH v3] smb: smbdirect: size send queues for RDMA I/O without MRs
+Date: Mon, 28 Dec 2026 20:05:03 +0900
+Message-Id: <20261228110503.266156-1-linkinjeon@kernel.org>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -116,93 +65,273 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 0/4] of_iommu: add support for "iommu-ranges"
-To: "Joerg Roedel (AMD)" <joro@8bytes.org>,
-        Vasant Hegde <vasant.hegde@amd.com>,
-        Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
-        Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
-        David Woodhouse <dwmw2@infradead.org>,
-        Lu Baolu <baolu.lu@linux.intel.com>,
-        Jean-Philippe Brucker <jpb@kernel.org>, Rob Herring <robh@kernel.org>,
-        Saravana Kannan <saravanak@kernel.org>,
-        Tomasz Nowicki <tomasz.nowicki@caviumnetworks.com>,
-        Eric Auger <eric.auger@redhat.com>,
-        Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
-        Joerg Roedel
- <jroedel@suse.de>,
-        Srinath Mannam <srinath.mannam@broadcom.com>,
-        Oza Pawandeep <quic_poza@quicinc.com>,
-        Lorenzo Pieralisi <lpieralisi@kernel.org>,
-        Bjorn Helgaas <bhelgaas@google.com>,
-        Alex Williamson <alex@shazbot.org>
-Cc: iommu@lists.linux.dev, linux-kernel@vger.kernel.org,
-        virtualization@lists.linux.dev, devicetree@vger.kernel.org,
-        kvm@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-media@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>,
-        stable@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>,
-        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-        Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
-References: <20261120-add_iommu_ranges-v8-0-d90486973b73@oss.qualcomm.com>
-Content-Language: en-US
-From: Vikash Garodia <vikash.garodia@oss.qualcomm.com>
-In-Reply-To: <20261120-add_iommu_ranges-v8-0-d90486973b73@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDA0MiBTYWx0ZWRfX8zvz0558ifHc
- 2Pt/U0RqV+GhYoCg316F+BNmFDLS83AcbJBCA+4LDKkSdn2yCadQUpF21RWuTZDmRU2NzV+zKWW
- a1XNsdXnNPmtG2xJrs94lOBrRky/hsc=
-X-Proofpoint-ORIG-GUID: ipPdFGf_Du1S1Ej3jNEkkcQhF12Wdjod
-X-Proofpoint-GUID: ipPdFGf_Du1S1Ej3jNEkkcQhF12Wdjod
-X-Authority-Analysis: v=2.4 cv=DYGCOftW c=1 sm=1 tr=0 ts=6b32415c cx=c_pps
- a=IZJwPbhc+fLeJZngyXXI0A==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=0P34rZEz5xlu6CPbOlUA:9 a=QEXdDO2ut3YA:10 a=uG9DUKGECoFWVXl0Dc02:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDA0MiBTYWx0ZWRfX2cvltFnRz4fW
- LRaMY9kJaEpNdp5DW/SHsmesTS2AXaFzXfoT66+HjKKqKEU6/jX3RvfDVsYe6qyRN3Ku+K2huMZ
- pQvM3kx0U1TH8Frx6p0BBDUiFi7xX3w1g68FpJLJrp6TjWwX3SPxJ/tLGba0RSFZYUMIKcodO/Y
- jN4g3vELwzIMMyX1Wa9GUHl+PTzydXYxKfvzf0jd8OIXKMwA+Bt119LeZ7PmxsBs10e/JGBBSwd
- bHbYpltlKqY3SRUcKqHCoyWcZDS8VhIu8NeaHs5Frv/mpwhPe8u4S/z+V5IIFVxeEZagDAHQv4Q
- c2eISsOfKPAP28/B+ayy2NLFCQVMQEkCG3MktHFa2F87bO5hYBaBSvXizagVHer9dD8kZncsvoC
- yuERyV/WGdYpwp7Joc9W+OW+zz/ZDSxhG563Zy2gMihMTIqrpKYiPMLiAQb/lQRRvrFU5S1nuUU
- R2ODvje1JUEtXvJlLmA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-28_03,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 spamscore=0 clxscore=1015 malwarescore=0 priorityscore=1501
- phishscore=0 adultscore=0 bulkscore=0 impostorscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612280042
+Content-Transfer-Encoding: 8bit
 
-Hello Will,
+From: Stefan Metzmacher <metze@samba.org>
 
-On 11/20/2026 4:05 PM, Vikash Garodia wrote:
-> Vikash Garodia (4):
->        iommu/dma: Keep reserved regions below the IOVA rbtree anchor
->        iommu: Use resource_size_t for reserved region length
->        iommu/of: Make OF_IOMMU depend on OF_ADDRESS
->        iommu/of: Add support for "iommu-ranges" on a device node
-> 
->   drivers/iommu/Kconfig           |   2 +-
->   drivers/iommu/amd/iommu.c       |   2 +-
->   drivers/iommu/dma-iommu.c       |  32 ++++++-----
->   drivers/iommu/intel/iommu.c     |   2 +-
->   drivers/iommu/iommu.c           |   2 +-
->   drivers/iommu/of_iommu.c        | 115 ++++++++++++++++++++++++++++++++++++++--
->   drivers/iommu/virtio-iommu.c    |   2 +-
->   drivers/of/address.c            |   2 +-
->   drivers/vfio/vfio_iommu_type1.c |   2 +-
->   include/linux/iommu.h           |   4 +-
->   include/linux/of_address.h      |   2 +-
->   11 files changed, 140 insertions(+), 27 deletions(-)
+The send queue can fill up even when enough RDMA credits are
+available. Without MRs, one credit can cover more pages than fit
+in one WR.
 
-I have addressed your review comments from v8 and posted v9. Could you 
-please review and provide your comment/RB tag if good to go.
+Size the send queue and CQ for the larger of the RDMA core's
+reservation and the number of WRs needed for direct mappings.
+Round up per credit since descriptors cannot share WRs. Check
+that the QP has enough send WRs after rdma_create_qp().
 
-There are multiple media patch series which are waiting/blocked on this, 
-and this has been there for a while now.
+Allow max_send_wr to reach the device limit since it already
+includes one WR for ib_drain_qp().
 
-Regards,
-Vikash
+Reported-by: OpenSec Intelligence <security@opensec.in>
+Link: https://patch.msgid.link/20261224223857.3216903-1-metze@samba.org
+Fixes: 0bd73ae09ba1 ("smb: server: allocate enough space for RW WRs and ib_drain_qp()")
+Cc: stable@vger.kernel.org
+Cc: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Namjae Jeon <linkinjeon@samba.org>
+Cc: Paulo Alcantara <pc@manguebit.org>
+Cc: Tom Talpey <tom@talpey.com>
+Cc: Hyunchul Lee <hyc.lee@gmail.com>
+Cc: Ian Bridges <icb@fastmail.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-cifs@vger.kernel.org
+Cc: samba-technical@lists.samba.org
+Signed-off-by: Stefan Metzmacher <metze@samba.org>
+Co-developed-by: Namjae Jeon <linkinjeon@kernel.org>
+Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
+---
+v3:
+- Document how ib_create_qp_kernel() and rdma_rw_init_map_wrs()
+  determine the WR count for direct mappings.
+- Fill qp_attr.cap directly and add only the WRs that the RDMA core
+  does not reserve.
+- Check the total send WR count against max_cqe and max_qp_wr once,
+  even when max_rdma_ctxs is zero.
+- Check that the QP has enough send WRs after rdma_create_qp().
+- Drop the early return in smbdirect_rdma_rw_map_wrs().
+
+v2 following the Sashiko review:
+- Describe the scatterlist path used by smbdirect_connection_rdma_xmit().
+- Keep the MR pool and credit granularity unchanged. Size the queues
+  for direct mappings per credit, including descriptor rounding.
+
+ fs/smb/smbdirect/connection.c | 145 +++++++++++-----------------------
+ 1 file changed, 47 insertions(+), 98 deletions(-)
+
+diff --git a/fs/smb/smbdirect/connection.c b/fs/smb/smbdirect/connection.c
+index 0b5278e011cf..d8c1fbc94c22 100644
+--- a/fs/smb/smbdirect/connection.c
++++ b/fs/smb/smbdirect/connection.c
+@@ -237,116 +237,68 @@ void smbdirect_connection_init_refill_work(struct smbdirect_socket *sc)
+ 	spin_unlock_irqrestore(&sc->cleanup_lock, flags);
+ }
+ 
+-static u32 smbdirect_rdma_rw_send_wrs(struct ib_device *dev,
+-				      const struct ib_qp_init_attr *attr)
++/*
++ * Use the SGE limits from ib_create_qp_kernel() to bound the number
++ * of WRs that rdma_rw_init_map_wrs() can build for each credit.
++ */
++static u32 smbdirect_rdma_rw_map_wrs(struct smbdirect_socket *sc,
++				     const struct ib_qp_cap *cap)
+ {
+-	/*
+-	 * This could be split out of rdma_rw_init_qp()
+-	 * and be a helper function next to rdma_rw_mr_factor()
+-	 *
+-	 * We can't check unlikely(rdma_rw_force_mr) here,
+-	 * but that is most likely 0 anyway.
+-	 */
+-	u32 factor;
++	u32 max_sge = cap->max_send_sge;
++	u32 wrs_per_credit;
+ 
+-	WARN_ON_ONCE(attr->port_num == 0);
++	/* Ignore max_sge_rd on iWARP since READs always use MRs. */
++	if (!rdma_protocol_iwarp(sc->ib.dev, sc->rdma.cm_id->port_num))
++		max_sge = min_not_zero(max_sge, sc->ib.dev->attrs.max_sge_rd);
+ 
+-	/*
+-	 * Each context needs at least one RDMA READ or WRITE WR.
+-	 *
+-	 * For some hardware we might need more, eventually we should ask the
+-	 * HCA driver for a multiplier here.
+-	 */
+-	factor = 1;
+-
+-	/*
+-	 * If the device needs MRs to perform RDMA READ or WRITE operations,
+-	 * we'll need two additional MRs for the registrations and the
+-	 * invalidation.
+-	 */
+-	if (rdma_protocol_iwarp(dev, attr->port_num) || dev->attrs.max_sgl_rd)
+-		factor += 2;	/* inv + reg */
+-
+-	return factor * attr->cap.max_rdma_ctxs;
++	/* Round up per credit since descriptors cannot share WRs. */
++	wrs_per_credit = DIV_ROUND_UP(sc->rw_io.credits.num_pages, max_sge);
++	return wrs_per_credit * cap->max_rdma_ctxs;
+ }
+ 
+ int smbdirect_connection_create_qp(struct smbdirect_socket *sc)
+ {
+ 	const struct smbdirect_socket_parameters *sp = &sc->parameters;
+-	struct ib_qp_init_attr qp_attr;
+-	struct ib_qp_cap qp_cap;
++	struct ib_qp_init_attr qp_attr = {};
++	u32 core_send_wr;
+ 	u32 rdma_send_wr;
+ 	u32 max_send_wr;
+ 	int ret;
+ 
+ 	/*
+-	 * Note that {rdma,ib}_create_qp() will call
+-	 * rdma_rw_init_qp() if max_rdma_ctxs is not 0.
+-	 * It will adjust max_send_wr to the required
+-	 * number of additional WRs for the RDMA RW operations.
+-	 * It will cap max_send_wr to the device limit.
+-	 *
+-	 * We use allocate sp->responder_resources * 2 MRs
+-	 * and each MR needs WRs for REG and INV, so
+-	 * we use '* 4'.
+-	 *
+-	 * +1 for ib_drain_qp()
+-	 */
+-	memset(&qp_cap, 0, sizeof(qp_cap));
+-	qp_cap.max_send_wr = sp->send_credit_target + sp->responder_resources * 4 + 1;
+-	qp_cap.max_recv_wr = sp->recv_credit_max + 1;
+-	qp_cap.max_send_sge = SMBDIRECT_SEND_IO_MAX_SGE;
+-	qp_cap.max_recv_sge = SMBDIRECT_RECV_IO_MAX_SGE;
+-	qp_cap.max_inline_data = 0;
+-	qp_cap.max_rdma_ctxs = sc->rw_io.credits.max;
+-
+-	/*
+-	 * Find out the number of max_send_wr
+-	 * after rdma_rw_init_qp() adjusted it.
+-	 *
+-	 * We only do it on a temporary variable,
+-	 * as rdma_create_qp() will trigger
+-	 * rdma_rw_init_qp() again.
++	 * Reserve one SEND WR per credit, REG and INV for each of the two
++	 * MRs per responder resource, and one WR for ib_drain_qp().
+ 	 */
+-	memset(&qp_attr, 0, sizeof(qp_attr));
+-	qp_attr.cap = qp_cap;
++	qp_attr.cap.max_send_wr = sp->send_credit_target + sp->responder_resources * 4 + 1;
++	qp_attr.cap.max_recv_wr = sp->recv_credit_max + 1;
++	qp_attr.cap.max_send_sge = SMBDIRECT_SEND_IO_MAX_SGE;
++	qp_attr.cap.max_recv_sge = SMBDIRECT_RECV_IO_MAX_SGE;
++	qp_attr.cap.max_rdma_ctxs = sc->rw_io.credits.max;
+ 	qp_attr.port_num = sc->rdma.cm_id->port_num;
+-	rdma_send_wr = smbdirect_rdma_rw_send_wrs(sc->ib.dev, &qp_attr);
+-	max_send_wr = qp_cap.max_send_wr + rdma_send_wr;
+ 
+-	if (qp_cap.max_send_wr > sc->ib.dev->attrs.max_cqe ||
+-	    qp_cap.max_send_wr > sc->ib.dev->attrs.max_qp_wr) {
+-		pr_err("Possible CQE overrun: max_send_wr %d\n",
+-		       qp_cap.max_send_wr);
+-		pr_err("device %.*s reporting max_cqe %u max_qp_wr %u\n",
+-		       IB_DEVICE_NAME_MAX,
+-		       sc->ib.dev->name,
+-		       sc->ib.dev->attrs.max_cqe,
+-		       sc->ib.dev->attrs.max_qp_wr);
+-		pr_err("consider lowering send_credit_target = %d\n",
+-		       sp->send_credit_target);
+-		return -EINVAL;
+-	}
++	core_send_wr = rdma_rw_max_send_wr(sc->ib.dev, qp_attr.port_num,
++					   qp_attr.cap.max_rdma_ctxs, qp_attr.create_flags);
++	rdma_send_wr = max(core_send_wr, smbdirect_rdma_rw_map_wrs(sc, &qp_attr.cap));
++	max_send_wr = qp_attr.cap.max_send_wr + rdma_send_wr;
+ 
+-	if (qp_cap.max_rdma_ctxs &&
+-	    (max_send_wr >= sc->ib.dev->attrs.max_cqe ||
+-	     max_send_wr >= sc->ib.dev->attrs.max_qp_wr)) {
+-		pr_err("Possible CQE overrun: rdma_send_wr %d + max_send_wr %d = %d\n",
+-		       rdma_send_wr, qp_cap.max_send_wr, max_send_wr);
++	if (max_send_wr > sc->ib.dev->attrs.max_cqe ||
++	    max_send_wr > sc->ib.dev->attrs.max_qp_wr) {
++		pr_err("Possible CQE overrun: rdma_send_wr %u + max_send_wr %u = %u\n",
++		       rdma_send_wr, qp_attr.cap.max_send_wr, max_send_wr);
+ 		pr_err("device %.*s reporting max_cqe %u max_qp_wr %u\n",
+ 		       IB_DEVICE_NAME_MAX,
+ 		       sc->ib.dev->name,
+ 		       sc->ib.dev->attrs.max_cqe,
+ 		       sc->ib.dev->attrs.max_qp_wr);
+-		pr_err("consider lowering send_credit_target = %d, max_rdma_ctxs = %d\n",
+-		       sp->send_credit_target, qp_cap.max_rdma_ctxs);
++		pr_err("consider lowering send_credit_target = %u, max_rdma_ctxs = %u\n",
++		       sp->send_credit_target, qp_attr.cap.max_rdma_ctxs);
+ 		return -EINVAL;
+ 	}
+ 
+-	if (qp_cap.max_recv_wr > sc->ib.dev->attrs.max_cqe ||
+-	    qp_cap.max_recv_wr > sc->ib.dev->attrs.max_qp_wr) {
++	if (qp_attr.cap.max_recv_wr > sc->ib.dev->attrs.max_cqe ||
++	    qp_attr.cap.max_recv_wr > sc->ib.dev->attrs.max_qp_wr) {
+ 		pr_err("Possible CQE overrun: max_recv_wr %d\n",
+-		       qp_cap.max_recv_wr);
++		       qp_attr.cap.max_recv_wr);
+ 		pr_err("device %.*s reporting max_cqe %u max_qp_wr %u\n",
+ 		       IB_DEVICE_NAME_MAX,
+ 		       sc->ib.dev->name,
+@@ -357,8 +309,8 @@ int smbdirect_connection_create_qp(struct smbdirect_socket *sc)
+ 		return -EINVAL;
+ 	}
+ 
+-	if (qp_cap.max_send_sge > sc->ib.dev->attrs.max_send_sge ||
+-	    qp_cap.max_recv_sge > sc->ib.dev->attrs.max_recv_sge) {
++	if (qp_attr.cap.max_send_sge > sc->ib.dev->attrs.max_send_sge ||
++	    qp_attr.cap.max_recv_sge > sc->ib.dev->attrs.max_recv_sge) {
+ 		pr_err("device %.*s max_send_sge/max_recv_sge = %u/%u too small\n",
+ 		       IB_DEVICE_NAME_MAX,
+ 		       sc->ib.dev->name,
+@@ -386,7 +338,7 @@ int smbdirect_connection_create_qp(struct smbdirect_socket *sc)
+ 	}
+ 
+ 	sc->ib.recv_cq = ib_alloc_cq_any(sc->ib.dev, sc,
+-					 qp_cap.max_recv_wr,
++					 qp_attr.cap.max_recv_wr,
+ 					 sc->ib.poll_ctx);
+ 	if (IS_ERR(sc->ib.recv_cq)) {
+ 		pr_err("Can't create RDMA recv CQ: %1pe\n", sc->ib.recv_cq);
+@@ -395,23 +347,14 @@ int smbdirect_connection_create_qp(struct smbdirect_socket *sc)
+ 		goto err;
+ 	}
+ 
+-	/*
+-	 * We reset completely here!
+-	 * As the above use was just temporary
+-	 * to calc max_send_wr and rdma_send_wr.
+-	 *
+-	 * rdma_create_qp() will trigger rdma_rw_init_qp()
+-	 * again if max_rdma_ctxs is not 0.
+-	 */
+-	memset(&qp_attr, 0, sizeof(qp_attr));
++	/* rdma_rw_init_qp() adds core_send_wr during QP creation. */
++	qp_attr.cap.max_send_wr += rdma_send_wr - core_send_wr;
+ 	qp_attr.event_handler = smbdirect_connection_qp_event_handler;
+ 	qp_attr.qp_context = sc;
+-	qp_attr.cap = qp_cap;
+ 	qp_attr.sq_sig_type = IB_SIGNAL_REQ_WR;
+ 	qp_attr.qp_type = IB_QPT_RC;
+ 	qp_attr.send_cq = sc->ib.send_cq;
+ 	qp_attr.recv_cq = sc->ib.recv_cq;
+-	qp_attr.port_num = ~0;
+ 
+ 	ret = rdma_create_qp(sc->rdma.cm_id, sc->ib.pd, &qp_attr);
+ 	if (ret) {
+@@ -420,6 +363,12 @@ int smbdirect_connection_create_qp(struct smbdirect_socket *sc)
+ 		goto err;
+ 	}
+ 	sc->ib.qp = sc->rdma.cm_id->qp;
++	if (qp_attr.cap.max_send_wr < max_send_wr) {
++		pr_err("QP has room for %u send WRs, need %u\n",
++		       qp_attr.cap.max_send_wr, max_send_wr);
++		ret = -EINVAL;
++		goto err;
++	}
+ 
+ 	return 0;
+ err:
+-- 
+2.25.1
+
