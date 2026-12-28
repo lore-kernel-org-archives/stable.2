@@ -1,90 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798431922;
-	b=QemT23HG0rRj/+ZUZbOwi6owK6eD4skYCLZzz8WJWYT2YYOgtSPuUFbCObsKE4gE3Xzm
-	 KTWqB3C0BDrECQyRPuwr/tvX+dZl7h1F56tEWAfA8wXRyE2OTLyXGwWsSc+k5TSj6Ekdi
-	 mo05AvIl26659Fi3xqSxZ5PvZLEKWxd/5kNanUNLRjpDaU6ti8KfCm4H7mOWULguV1jmJ
-	 K9LxQQ8YFOvKZ4rcKpemfe70ZwN7APSxqmtlRleK0q2DQ+66Wpw4AvDR7foAT2xDfht6h
-	 3zdHTHrnbjErxdky+buAaqvCK76+TaGpa/2B5kVtoPs0ezBXt7EIOoNGOBVOZpME97g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798431922;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:To:Cc:Message-ID:
-	 X-Mailer:MIME-Version:Content-Type:X-Developer-Signature:
-	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=b0HEnext/vZxfERkssGNAX4Pqu86uvspVo2zjsUHOTM=;
-	b=yjmcIhRXpncjvaYDYuJ3pSYl35EbAu5477ZCKOWFTeftRIyMA5AgkzqGZa3XgsRRZhpV
-	 50cH28CWvKOCvWBTfAkRXjlvPPIyHBTeMZuKv2XfikspXsZynxDErPSfsUjYf5Gp8x0Hm
-	 Gnvmtp/YKnlbWT+Vgz3JghhSTCDY0P/Mne4/fSwnCclCK9cBtjURvtaaPS+y/PfNA4zR7
-	 qXCezcCmDAFXxKI3Mf7wpLvB0/RpKEpqvoHOJfKAOy0jn0WXKp3SABHR/0PraXhN+JHqG
-	 pgA+w3y9xLPPgHwNncgdzqYuO0oBhD7JMR9Jfl7c2VoV5khkQQYcJYt+12JOs60XYLA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mN3cwJ6s;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 723C6606A685;
-	Mon, 28 Dec 2026 04:25:22 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mN3cwJ6s
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798431922;
-	b=sa071ZhDXKHaQAJZiyv8/3yLFaz/Pk88TqW55lYNA9EGdhyebMR82H6ZIkn2At0wwckP
-	 DA05nVn5pkAaM8LOtuufoZSvwnCAKS12mH9TjQ1ZgnSmQW75+epypJdZpgsOlAoe5jtfG
-	 lcWrpiTCpdpP73vM1tyj2MXDy9Eyb7v3hiIpXIG2AWFXeZpI7c3wWk9x2TJLCo/6wYqKE
-	 JCvsNv47BplP2RAXW5uXTHrfVeXsm5UOpMBazwBjwqyRYDo16wHYFHCYha/ZXFCvqVvRF
-	 5KnMvuUoP+oc8T/cQnZ46LYZEXHZihg+GiJmQ/1ibT7u01pTHFnorqXXQx28HmTKjrg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798431922;
-	h=DKIM-Signature:Received:From:Date:Subject:To:Cc:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=b0HEnext/vZxfERkssGNAX4Pqu86uvspVo2zjsUHOTM=;
-	b=GO0iTvFYJh5JeJ3e+YDEW0OxogfykSfHuLH74iW48yMdACLqf9xHt4YWnH/MYsTql1C5
-	 LqXzM0X9azVhL8g3Il0taMo7fWlaaFfpn46FTIwrQTzECa53GV8PyyDpubBrPIu+1x/0W
-	 aqhUyN6/ja9I5HbnvqENGrkjux6nDoEHjrbGXUUQvWFF63yNecC/s/T9k9SlE2vHDun+O
-	 sArGwOy+FFc8UBVcF9TKmFBFPMPT82a6LCHVGkWHDMHFdR8uscI4Jwhlfl29yet42909Y
-	 uUEJ5hRmuu19mAvXbHd724/uk/A/uLTGKbM1ADpAKJaPKjsOHqvZ2WFgPDkCF9DCytA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.222
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798433242;
+	b=eGR90pg/Q4/UYyNBjWaMNOw52+ze7GfSxWh+PFfEQAhOGQdX/UcROatAnaqilLRVRZlA
+	 xJ2Md38RRImj7Rg68rTke4iCGEaU3w+PnrQjdcx5PIePp5DCgkRGFZG1se9d5doKguDGq
+	 QlVYHkMDSU2h0ISiKUTrtgtY9oAeVoStxF5ryGRWiY5HxBql9ta507Dvy3Nbij9z/0g1y
+	 WTo5SOSGcdE7hh05SuFosOiRW2uBNtEu6zCZg08XC5G9VcjsvwCFTQXEAPQXmkevcPXlJ
+	 3reL10++EqxRT8a0uUhiHXw2kw76+Aab+zNHZGpRLh7XBSIDLWFMpsIItyW4zaQMyJw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798433242;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=kQbTpgqDE0bqRJXwADJhUAABvOh5P+MVil7oC0NgEDk=;
+	b=kcyCyZvRk5Ai0QE7RHlwY9ToS6DEm1Km0A2Gx85trS7uhNfJzw1qlJW3zkx1Ll8VyBrW
+	 UDOxaGHunLkg294EJYLQ/sPryYys95/HdPvyZCc/gThv8tKcTU1eTTODgqc+NO4AykH7k
+	 H5yHF1Yim9NtFU5iq92yk2QkUWN0nRSBc+8k4q+GBVL3vGyWVrtHp/WbgYgtLrHYq7tSa
+	 HzPZ8AZcbSuUtmoCUawAbjma3kMvXLiCaH8y386pvHdUlCe4Iksbgl4dnpfQicvgMboYX
+	 RM+Ugnyt6eNKZfUgqPGREY3v9NwwVb8EP8E6bJ+YfuhH1Udp5xe1IwaZQftk7N0r1Yw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=JoID2UbC;
+	arc=none smtp.remote-ip=113.46.200.222
+Received: from canpmsgout07.his.huawei.com (canpmsgout07.his.huawei.com [113.46.200.222])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 68A2C1F000D9;
-	Mon, 28 Dec 2026 04:25:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798431922;
-	bh=b0HEnext/vZxfERkssGNAX4Pqu86uvspVo2zjsUHOTM=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=mN3cwJ6sTP/PDo76waD28GYjpkMYXk0c9Q2fED7NHK42xJi1thxL8WaVLWsKUQiWd
-	 DpZ68I3XgeT2qV3G4LTQZUx+8TQfmTiW2aFGha9m7ggFI3YV9nWsXPUPVCyPdsTKkd
-	 6aMoobiszyXEaYnrPnyZmHojTesoFG/d3AsblpStMWHcm7j8UzYoc2doJkdUseWo3Y
-	 9cTQcaKb7d8/x5VbmU+okYE52lFbH1E3n3F3tmQVZcOoIounhHruN3TpDjhiAMwnZT
-	 +cpAUL3Nl+F6SrJJmWoVfxM5N7hiB5EZYsGWzx4ttXT69GANrCZg95mTq08McDETGx
-	 B7B8VENbW1+xg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B1E1258275;
-	Mon, 28 Dec 2026 04:25:20 +0000 (UTC)
-From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
-Date: Mon, 28 Dec 2026 12:21:04 +0800
-Subject: [PATCH bpf v2] unix/bpf: fix wait loop and ingress_skb check in
- unix_bpf_recvmsg()
-To: John Fastabend <john.fastabend@gmail.com>, 
- Jakub Sitnicki <jakub@cloudflare.com>, 
- Jiayuan Chen <jiayuan.chen@linux.dev>, 
- Kuniyuki Iwashima <kuniyu@google.com>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Simon Horman <horms@kernel.org>
-Cc: netdev@vger.kernel.org, bpf@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Message-ID: <179843191967.388.7807124409604389024.unix-bpf-wait-data-v2@b4>
-X-Mailer: b4 0.16.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0217606A31F;
+	Mon, 28 Dec 2026 04:47:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0217606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=JoID2UbC
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=kQbTpgqDE0bqRJXwADJhUAABvOh5P+MVil7oC0NgEDk=;
+	b=JoID2UbC5A6ewacXqNX5/7pt0dQc3W1lL30z1m88eGLr0GJ+VjeJA8oVQxYc0tKFMpyJxcfot
+	DoDfq4xun6DgaTcdTmtsZPCVV/cxhhRx5DCEpK3RktP0csTFE66Qvhltv+oDgDvigz9xxVYGf1z
+	hYQWMKF5b2tn0Ms2Q4ZinXM=
+Received: from mail.maildlp.com (unknown [172.19.162.92])
+	by canpmsgout07.his.huawei.com (SkyGuard) with ESMTPS id 4jyP0N6d6MzLlSW;
+	Mon, 28 Dec 2026 12:45:24 +0800 (CST)
+Received: from dggpemr200001.china.huawei.com (unknown [7.185.36.96])
+	by mail.maildlp.com (Postfix) with ESMTPS id 1D86240586;
+	Mon, 28 Dec 2026 12:47:11 +0800 (CST)
+Received: from whupemq100015.china.huawei.com (7.152.185.230) by
+ dggpemr200001.china.huawei.com (7.185.36.96) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Mon, 28 Dec 2026 12:47:10 +0800
+Received: from [10.174.177.171] (10.174.177.171) by
+ whupemq100015.china.huawei.com (7.152.185.230) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Mon, 28 Dec 2026 12:47:09 +0800
+Message-ID: <6b8ec718-3e69-4e26-9188-7d3ee7fdc5cd@huawei.com>
+Date: Mon, 28 Dec 2026 12:47:08 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -94,175 +66,104 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798431919; l=5483;
- i=luob87709@gmail.com; h=from:subject:message-id;
- bh=JxWZWjN9wiozlyWp3vLDNB8YzTSD9ML+U1QIufMy4tI=;
- b=hsO9o2d9bItE8q6FL/SesRw3p35crV94agehKGMpzuzt8JUKaB8I+5W+Jr/5+X9pdlHA3nuKO
- amITpq0nLcdD4CHmhXR4R2+drc5dtvYAAWE/mwkmxABJvDK4go1d5mV
-X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
- pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
-X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
- auth_id=1739
-X-Original-From: Bin Luo <luob87709@gmail.com>
-Reply-To: luob87709@gmail.com
-Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] ubi: fix out-of-range pread()/pwrite() in volume cdev
+To: Ziheng Wei <zihengw03@163.com>, Richard Weinberger <richard@nod.at>,
+	Miquel Raynal <miquel.raynal@bootlin.com>, Vignesh Raghavendra
+	<vigneshr@ti.com>
+CC: <linux-mtd@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
+	<stable@vger.kernel.org>
+References: <20261227144504.2042860-1-zihengw03@163.com>
+From: Zhihao Cheng <chengzhihao1@huawei.com>
+In-Reply-To: <20261227144504.2042860-1-zihengw03@163.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: kwepems100002.china.huawei.com (7.221.188.206) To
+ whupemq100015.china.huawei.com (7.152.185.230)
 
-From: Bin Luo <luob87709@gmail.com>
 
-unix_msg_wait_data() has several issues when waiting for data on an
-AF_UNIX socket in a sockmap:
 
-1. unix_sk_has_data() counts psock->ingress_skb, which sk_msg_recvmsg()
-   cannot consume. Worse, because unix_msg_wait_data() leaves ret = 0
-   when unix_sk_has_data() is already true on entry, a stalled egress
-   redirect in ingress_skb (or data racing in after sk_msg_recvmsg())
-   causes unix_msg_wait_data() to skip sleeping and return 0, making a
-   blocking recv() fail immediately with -EAGAIN.
+在 2026/12/27 22:45, Ziheng Wei 写道:
+> vol_cdev_read() treats only *offp == vol->used_bytes as EOF, and
+> vol_cdev_direct_write() does not check *offp >= vol->used_bytes at all.
+> vol_cdev_llseek() uses fixed_size_llseek(), but pread64()/pwrite64()
+> can pass *offp > vol->used_bytes. The following clamp then underflows
+> count because count is size_t:
+> 
+> 	if (*offp + count > vol->used_bytes)
+> 		count = vol->used_bytes - *offp;
+Hi Ziheng,
+How does the underflow happen if '*offp >= vol->used_bytes' has been 
+checked pass?
 
-2. unix_msg_wait_data() sleeps once with an if instead of looping until
-   data arrives, the socket is done receiving, a signal is pending, or
-   the timeout expires, and it only checks RCV_SHUTDOWN before waiting.
-   As a result, a blocking recv() returns -EAGAIN instead of 0 on peer
-   close, -EAGAIN instead of -EINTR/-ERESTARTSYS on a signal, and aborts
-   early with -EAGAIN on unrelated wakeups such as unix_write_space().
-
-Stop counting psock->ingress_skb in unix_sk_has_data() (matching
-tcp_bpf and vsock_bpf), loop in unix_msg_wait_data() until data is
-readable, the socket is done receiving, a socket error or signal
-arrives, or the remaining timeout runs out, and return the proper error
-code to unix_bpf_recvmsg(). Consume sk->sk_err via sock_error() while
-holding u->iolock rather than falling back to __unix_recvmsg() so
-concurrent readers cannot race on a transient sk->sk_err and end up
-sleeping in __unix_recvmsg() where sockmap ingress data is not visible.
-
-Fixes: 9825d866ce0d ("af_unix: Implement unix_dgram_bpf_recvmsg()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bin Luo <luob87709@gmail.com>
----
-Changes in v2:
-- Consume sk->sk_err via sock_error() under u->iolock in
-  unix_msg_wait_data() instead of peeking sk->sk_err in unix_rx_done()
-  and falling back to __unix_recvmsg(), avoiding a TOCTOU race where a
-  second reader could enter __unix_recvmsg() after sk_err is cleared
-  and miss subsequent sockmap ingress data (reported by Sashiko AI).
-- Link to v1: https://lore.kernel.org/bpf/179836951293.383.12356678661470254797.unix-bpf-wait-data-v1@b4/
-
- net/unix/unix_bpf.c | 71 ++++++++++++++++++++++++++++++---------------
- 1 file changed, 47 insertions(+), 24 deletions(-)
-
-diff --git a/net/unix/unix_bpf.c b/net/unix/unix_bpf.c
-index f86ff19..82d6b39 100644
---- a/net/unix/unix_bpf.c
-+++ b/net/unix/unix_bpf.c
-@@ -8,31 +8,53 @@
- #include "af_unix.h"
- 
- #define unix_sk_has_data(__sk, __psock)					\
--		({	!skb_queue_empty(&__sk->sk_receive_queue) ||	\
--			!skb_queue_empty(&__psock->ingress_skb) ||	\
-+		({	!skb_queue_empty_lockless(&__sk->sk_receive_queue) || \
- 			!list_empty(&__psock->ingress_msg);		\
- 		})
- 
-+/* __unix_recvmsg() doesn't wait in these states. */
-+static bool unix_rx_done(struct sock *sk)
-+{
-+	return (READ_ONCE(sk->sk_shutdown) & RCV_SHUTDOWN) ||
-+	       sock_flag(sk, SOCK_DEAD) ||
-+	       (sk->sk_type == SOCK_STREAM &&
-+		READ_ONCE(sk->sk_state) != TCP_ESTABLISHED);
-+}
-+
- static int unix_msg_wait_data(struct sock *sk, struct sk_psock *psock,
--			      long timeo)
-+			      long *timeo)
- {
- 	DEFINE_WAIT_FUNC(wait, woken_wake_function);
- 	struct unix_sock *u = unix_sk(sk);
- 	int ret = 0;
- 
--	if (sk->sk_shutdown & RCV_SHUTDOWN)
--		return 1;
-+	if (unix_sk_has_data(sk, psock) || unix_rx_done(sk))
-+		return 0;
- 
--	if (!timeo)
-+	ret = sock_error(sk);
-+	if (ret)
- 		return ret;
- 
-+	if (!*timeo)
-+		return -EAGAIN;
-+
- 	add_wait_queue(sk_sleep(sk), &wait);
- 	sk_set_bit(SOCKWQ_ASYNC_WAITDATA, sk);
--	if (!unix_sk_has_data(sk, psock)) {
-+	while (!unix_sk_has_data(sk, psock) && !unix_rx_done(sk)) {
-+		ret = sock_error(sk);
-+		if (ret)
-+			break;
-+		if (!*timeo) {
-+			ret = -EAGAIN;
-+			break;
-+		}
-+		if (signal_pending(current)) {
-+			ret = sock_intr_errno(*timeo);
-+			break;
-+		}
- 		mutex_unlock(&u->iolock);
--		wait_woken(&wait, TASK_INTERRUPTIBLE, timeo);
-+		*timeo = wait_woken(&wait, TASK_INTERRUPTIBLE, *timeo);
- 		mutex_lock(&u->iolock);
--		ret = unix_sk_has_data(sk, psock);
- 	}
- 	sk_clear_bit(SOCKWQ_ASYNC_WAITDATA, sk);
- 	remove_wait_queue(sk_sleep(sk), &wait);
-@@ -66,29 +88,30 @@ static int unix_bpf_recvmsg(struct sock *sk, struct msghdr *msg,
- 		return __unix_recvmsg(sk, msg, len, flags);
- 
- 	mutex_lock(&u->iolock);
--	if (!skb_queue_empty(&sk->sk_receive_queue) &&
-+	if (!skb_queue_empty_lockless(&sk->sk_receive_queue) &&
- 	    sk_psock_queue_empty(psock)) {
- 		mutex_unlock(&u->iolock);
- 		sk_psock_put(sk, psock);
- 		return __unix_recvmsg(sk, msg, len, flags);
- 	}
- 
--msg_bytes_ready:
- 	copied = sk_msg_recvmsg(sk, psock, msg, len, flags);
- 	if (!copied) {
--		long timeo;
--		int data;
--
--		timeo = sock_rcvtimeo(sk, flags & MSG_DONTWAIT);
--		data = unix_msg_wait_data(sk, psock, timeo);
--		if (data) {
--			if (!sk_psock_queue_empty(psock))
--				goto msg_bytes_ready;
--			mutex_unlock(&u->iolock);
--			sk_psock_put(sk, psock);
--			return __unix_recvmsg(sk, msg, len, flags);
--		}
--		copied = -EAGAIN;
-+		long timeo = sock_rcvtimeo(sk, flags & MSG_DONTWAIT);
-+
-+		do {
-+			copied = unix_msg_wait_data(sk, psock, &timeo);
-+			if (copied)
-+				break;
-+
-+			if (sk_psock_queue_empty(psock)) {
-+				mutex_unlock(&u->iolock);
-+				sk_psock_put(sk, psock);
-+				return __unix_recvmsg(sk, msg, len, flags);
-+			}
-+
-+			copied = sk_msg_recvmsg(sk, psock, msg, len, flags);
-+		} while (copied == 0);
- 	}
- 	mutex_unlock(&u->iolock);
- 	sk_psock_put(sk, psock);
-
+> 
+> The oversized read or write walks past the volume, and
+> ubi_eba_read_leb()/ubi_eba_write_leb() index
+> vol->eba_tbl->entries[lnum] with an out-of-range lnum.
+> 
+> Treat *offp >= vol->used_bytes as EOF (returning 0) in vol_cdev_read().
+> In vol_cdev_direct_write(), return 0 for count == 0 and -ENOSPC for
+> non-zero writes when *offp >= vol->used_bytes, matching mtdchar_write()
+> and blkdev_write_iter(). Clamp with count > vol->used_bytes - *offp so
+> the subtraction cannot underflow.
+> 
+> Found by LLM-assisted static analysis.
+> Compile-tested with W=1 on x86_64 and tested in QEMU with KASAN and
+> lockdep using nandsim and UBI_VOL_PROP_DIRECT_WRITE; not tested on real
+> hardware.
+> 
+> Fixes: 801c135ce73d ("UBI: Unsorted Block Images")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ziheng Wei <zihengw03@163.com>
+> ---
+> v1 -> v2:
+> - In vol_cdev_direct_write(), return -ENOSPC (instead of 0) for
+>    non-zero writes at or past vol->used_bytes, while keeping return 0
+>    for count == 0 (reported by Sashiko AI review).
+> - v1: https://lore.kernel.org/r/20261227095120.1925434-1-zihengw03@163.com
+> 
+>   drivers/mtd/ubi/cdev.c | 9 +++++++--
+>   1 file changed, 7 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/mtd/ubi/cdev.c b/drivers/mtd/ubi/cdev.c
+> index 8dd005ef376b..0be308e6d8df 100644
+> --- a/drivers/mtd/ubi/cdev.c
+> +++ b/drivers/mtd/ubi/cdev.c
+> @@ -189,13 +189,13 @@ static ssize_t vol_cdev_read(struct file *file, __user char *buf, size_t count,
+>   		ubi_err(vol->ubi, "damaged volume, update marker is set");
+>   		return -EBADF;
+>   	}
+> -	if (*offp == vol->used_bytes || count == 0)
+> +	if (*offp >= vol->used_bytes || count == 0)
+>   		return 0;
+>   
+>   	if (vol->corrupted)
+>   		dbg_gen("read from corrupted volume %d", vol->vol_id);
+>   
+> -	if (*offp + count > vol->used_bytes)
+> +	if (count > vol->used_bytes - *offp)
+>   		count_save = count = vol->used_bytes - *offp;
+>   
+>   	tbuf_size = vol->usable_leb_size;
+> @@ -264,13 +264,18 @@ static ssize_t vol_cdev_direct_write(struct file *file, const char __user *buf,
+>   	if (vol->vol_type == UBI_STATIC_VOLUME)
+>   		return -EROFS;
+>   
+> +	if (count == 0)
+> +		return 0;
+> +	if (*offp >= vol->used_bytes)
+> +		return -ENOSPC;
+> +
+>   	lnum = div_u64_rem(*offp, vol->usable_leb_size, &off);
+>   	if (off & (ubi->min_io_size - 1)) {
+>   		ubi_err(ubi, "unaligned position");
+>   		return -EINVAL;
+>   	}
+>   
+> -	if (*offp + count > vol->used_bytes)
+> +	if (count > vol->used_bytes - *offp)
+>   		count_save = count = vol->used_bytes - *offp;
+>   
+>   	/* We can write only in fractions of the minimum I/O unit */
+> base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
 
