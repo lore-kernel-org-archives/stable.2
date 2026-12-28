@@ -1,78 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798439479;
-	b=v50GFHpM5owJzIJAHQFs1nnaGrVtdAe7CJiDKPZtHQUH6A9aB1G5zAZgztHNWD1wNxIm
-	 xeIFpuhhc6SXA62CuEc2sTpjIOOekmIbmsfYkzqqXuyUo6LKv6Jzx288dFWhQB8skQxmH
-	 oen+myinMc/JAdeH9iHTm2A+uIgEVSmEhZC5SikJJdXR7yER1mBaBq60SXprmxPM4R4L/
-	 mwARPL4ar04KniQd/50U0qKeww2zWTIooSyXVDmGu5mXgaGcFHAkHp3uGbZ0RvNYNGtin
-	 kneN+IwHWdOmAGZ22EcNnRbuxaNjsN1+qHITyvkIDhwqP8nR7DNYJIkV3h2Rd0NeO+g==
+	t=1798439476;
+	b=dMqKrPmZYkTbMIibYuiZp56xw43FnMQwVjpiixXwYwCTvOVBiziYUiS0toAjBA+JbydL
+	 P4hZrRxT2Cu6eexa9cAx1y5mNUGj4feyBLHaqDDIDImsAy1xwPsIKHPunRocshojeOd9J
+	 5whrq+fK0gpHJIbsgT8XfXwOrbCkAhjh9lIQQiany+NfckEG/+P68VKGtuePfjlIw/j3F
+	 RoGkqyfdv5OmDBCtXia5HF0OfqOgg+iOOXNMzKSqWlIe+lVVLaX0ZCml8IFf5T334k/GU
+	 gsRP+YnS4h5McmEW6UpU3vT8nxVftMrQLZ02oO4u6pAFFLoq2NrqgS13R4KgrazwHHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798439479;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798439476;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=fPJVnPAAff1czta+4QROqk0bW7VEL8oWCLRBseO5Jis=;
-	b=ZRs2Hh9aJY8ztRpl2B6TH+90fK2nvszXVId0hq0KJ75F4iZweCplLQzPwMjwmM4yV6fi
-	 7+7EwUv9zVWMBk/zOlsNdOzMwCaSeAlX1TKFOZxIWd1YGpfIbKoGDQ7zmXmerGXteN6IC
-	 HfjOFKWbMepmjLMUXCOcYzXE9B2AiuWnoTOS43zgoabm7V6j9jZUe/uj8l5FOaienKZs8
-	 HJv4UYSUnEaPsULr/pTQl3Sm+aZVpzCkqLIDifwsDIizitMctvmDbRt5P+xg9G1Jm3JWr
-	 CT8bq4d2XL4oO3UP45vKhbTVtgC6mllIswWuvgdtTqqSt4cfFSo/wC0MPawzMplLwUQ==
+	bh=P0HY0rkuUge+pDmxldgh1pJ4KTw5lmWJ/MEHDMe9V8U=;
+	b=GPcgZfgSoZtmtOHJaPlcJAECjeIZT3r+Rs2gApPrEid9rUT8IYjwAfZzwOUhYhKplBYh
+	 2iEKocaPAfGHNWVvLoGzjyN6F9q1WSofpLEZ2cts9A4EmiH11NAmrRRapYuUP9I7zBFeR
+	 Znw1vcCm8BnYzhSsBSY38fjNYlq+VbuBsfiRe46lJGSlOrUvvdwnwJYeUPKm18yJCp2hS
+	 hRuXyu3BDdeSRp+0u+iBGkua1dd+6iFxz7Qc0LXzQX+rg9Y6JzBTuL/iCMFRMvniuUe8j
+	 gO62m65h3heWOyrCv93IGp4V6BZZfTG+Ff5Y+fB9HbNuFuNxywnN4GA55suUTGJB06w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hP3FRcf+;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=CJEUPoiR;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41B6C606A692;
-	Mon, 28 Dec 2026 06:31:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41B6C606A692
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D597D606A31F;
+	Mon, 28 Dec 2026 06:31:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D597D606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hP3FRcf+
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=CJEUPoiR
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=fP
-	JVnPAAff1czta+4QROqk0bW7VEL8oWCLRBseO5Jis=; b=hP3FRcf+IBehIme0r9
-	ICzXEvqnckOxFG1sTiPEOgPuHflVbFUcqCSjJfjpikWOdd3bum4pjWwSxTfPVhR3
-	8ZrFg9mPruLxlUYDG6B3+of+YAl0Ac/UZzqkZdH7jbHcCv5BDSJ4X7CJvIImKmo4
-	6sx7ya22x6qMW0OFNmFYylGqo=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=P0
+	HY0rkuUge+pDmxldgh1pJ4KTw5lmWJ/MEHDMe9V8U=; b=CJEUPoiR/rzdA7aSlF
+	QV0m3FfAW+DED2sA823MXxZbRjgKSmvypdrFRAIO/YNBWzF0UIPnXiw0OBKu6Meu
+	5qgc3W6R4iVjUCAll6LmEGQCgS0s+xn/FvX1mYsXYOzMhVhqBoAjF3A1zSD621P3
+	Kj8BuN0zfVBBK18qHwShjepNs=
 Received: from localhost.localdomain (unknown [])
-	by gzsmtp3 (Coremail) with SMTP id PigvCgAn6Si+ATJr1t5FOg--.7597S2;
-	Mon, 28 Dec 2026 14:29:19 +0800 (CST)
+	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wDXPzbnATJraJwgTA--.48857S2;
+	Mon, 28 Dec 2026 14:30:00 +0800 (CST)
 From: River Zhou <riverzhou2000@163.com>
-To: maarten.lankhorst@linux.intel.com
-Cc: mripard@kernel.org,
-	tzimmermann@suse.de,
-	airlied@gmail.com,
-	simona@ffwll.ch,
-	robin.clark@oss.qualcomm.com,
-	lumag@kernel.org,
-	abhinav.kumar@linux.dev,
-	jesszhan0024@gmail.com,
-	sean@poorly.run,
-	marijn.suijten@somainline.org,
+To: vkoul@kernel.org
+Cc: yung-chuan.liao@linux.intel.com,
+	pierre-louis.bossart@linux.dev,
+	srini@kernel.org,
+	david.rhodes@cirrus.com,
+	rf@opensource.cirrus.com,
+	lgirdwood@gmail.com,
+	broonie@kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	i@seaslug.moe,
+	j@metarealtyinc.ca,
+	gregkh@linuxfoundation.org,
 	arpith99@gmail.com,
 	hverkuil+cisco@kernel.org,
-	gregkh@linuxfoundation.org,
 	sakari.ailus@linux.intel.com,
-	j@metarealtyinc.ca,
-	i@seaslug.moe,
-	arpit.saini@oss.qualcomm.com,
 	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	freedreno@lists.freedesktop.org,
+	alsa-devel@alsa-project.org,
+	linux-sound@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 12/13] drm/msm/dsi: fix AHB clock staying enabled across suspend
-Date: Mon, 28 Dec 2026 14:29:15 +0800
-Message-ID: <20261228062915.1664-1-riverzhou2000@163.com>
+Subject: [PATCH 9/17] ASoC: qcom: q6asm: send V3 PCM format block and support 24/32-bit containers
+Date: Mon, 28 Dec 2026 14:29:57 +0800
+Message-ID: <20261228062957.1884-1-riverzhou2000@163.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <01-drm-msm-cover-20261228@163.com>
-References: <01-drm-msm-cover-20261228@163.com>
+In-Reply-To: <03-audio-cover-20261228@163.com>
+References: <03-audio-cover-20261228@163.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,243 +81,185 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PigvCgAn6Si+ATJr1t5FOg--.7597S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxtF15tw1UtryxCFyrJr1xAFb_yoW3Jr48pF
-	WUt3yYyrWkJas2gws3AwnrC3WYkw4ftay3tr9xG3Zava47Jr1jyFsavr1j9Fn8tr92kFy7
-	XFs7JFyDuF40vFDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jmzuXUUUUU=
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6wHX22syAcHnxgAA3e
+X-CM-TRANSID:_____wDXPzbnATJraJwgTA--.48857S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3JFy5Wryftw1xuFy7WF4kZwb_yoWxArWkpw
+	1jvwsIgryrZryfXw1DCw1rWF4fJw1vyF9rGwsrZ3y8Crn09F90qFy7KrnI9F4rKrW3GrWf
+	Xa1qq3yY9ws3J37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jpxRhUUUUU=
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7Anh5WsyAekjQQAA3y
 
-From: Arpit Saini <arpit.saini@oss.qualcomm.com>
+From: Jiekai He <i@seaslug.moe>
 
-pm_clk_suspend()/resume() only call clk_disable()/clk_enable() for the
-AHB ("iface") clock, never clk_unprepare(), so prepare_count never
-reaches 0. The clock (and its source) stays reported as enabled
-through s2idle suspend even though the display stack is fully
-suspended:
+Switch linear PCM media format block to ASM_MEDIA_FMT_MULTI_CHANNEL_PCM_V3
+and pass sample_word_size (container width) alongside bits_per_sample so
+S24_LE (24-in-32), S24_3LE (24-in-24), and S32_LE (mapped to 24 valid bits
+in 32-bit container) play cleanly through ADSP ASM.
 
-  disp_cc_mdss_ahb_clk [19200000] ->
-    disp_cc_mdss_ahb_clk_src [19200000] ->
-    bi_tcxo [19200000] -> xo-board [76800000]
-  disp_cc_mdss_ahb_clk_src [19200000] ->
-    bi_tcxo [19200000] -> xo-board [76800000]
+Verified on Lenovo Legion Y700 (TB-9707F, SM8250)
+(records/audio/228, 229, 237-240).
 
-Calling clk_prepare_enable()/clk_disable_unprepare() directly from the
-PHY's runtime_suspend/runtime_resume is not safe either, since it can
-deadlock against the PHY's own PLL clocks taking the global CCF
-prepare_lock during clk_prepare()/clk_unprepare().
-
-Fix this by moving clk_prepare()/clk_unprepare() out of the runtime PM
-path. clk_enable()/clk_disable() (spinlock only) stay in
-runtime_suspend/runtime_resume. clk_prepare()/clk_unprepare() move to
-suspend_late/resume_early, avoiding the prepare_lock collision and
-actually dropping prepare_count to 0. DPM_FLAG_NO_DIRECT_COMPLETE
-ensures these hooks always run on sleep.
-
-Fixes: 0b3ccb76b95b ("drm/msm/dsi: Fix 14nm DSI PHY PLL Lock issue")
-Signed-off-by: Arpit Saini <arpit.saini@oss.qualcomm.com>
-Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Patchwork: https://patchwork.freedesktop.org/patch/758449/
-Link: https://lore.kernel.org/r/20261006-dsi-ahb-clk-suspend-fix-v1-1-67da848e1b0a@oss.qualcomm.com
-Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Signed-off-by: Jiekai He <i@seaslug.moe>
 ---
- drivers/gpu/drm/msm/dsi/phy/dsi_phy.c | 132 ++++++++++++++++++++++++--
- drivers/gpu/drm/msm/dsi/phy/dsi_phy.h |   4 +
- 2 files changed, 127 insertions(+), 9 deletions(-)
+ sound/soc/qcom/qdsp6/q6asm-dai.c | 40 ++++++++++++++++++++++++++++----
+ sound/soc/qcom/qdsp6/q6asm.c     |  8 ++++---
+ sound/soc/qcom/qdsp6/q6asm.h     |  2 +-
+ 3 files changed, 41 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/gpu/drm/msm/dsi/phy/dsi_phy.c b/drivers/gpu/drm/msm/dsi/phy/dsi_phy.c
-index e7815d69a..ffa9c3101 100644
---- a/drivers/gpu/drm/msm/dsi/phy/dsi_phy.c
-+++ b/drivers/gpu/drm/msm/dsi/phy/dsi_phy.c
-@@ -3,9 +3,9 @@
-  * Copyright (c) 2015, The Linux Foundation. All rights reserved.
-  */
- 
-+#include <linux/clk.h>
- #include <linux/clk-provider.h>
- #include <linux/platform_device.h>
--#include <linux/pm_clock.h>
- #include <linux/pm_runtime.h>
- #include <dt-bindings/phy/phy.h>
- 
-@@ -610,6 +610,105 @@ static int dsi_phy_get_id(struct msm_dsi_phy *phy)
- 	return -EINVAL;
- }
- 
-+static int dsi_phy_prepare_ahb_clk(struct msm_dsi_phy *phy)
-+{
-+	int ret;
-+
-+	if (clk_is_enabled_when_prepared(phy->ahb_clk) || phy->ahb_clk_prepared)
-+		return 0;
-+
-+	ret = clk_prepare(phy->ahb_clk);
-+	if (!ret)
-+		phy->ahb_clk_prepared = true;
-+
-+	return ret;
-+}
-+
-+static void dsi_phy_unprepare_ahb_clk(struct msm_dsi_phy *phy)
-+{
-+	if (phy->ahb_clk_prepared) {
-+		clk_unprepare(phy->ahb_clk);
-+		phy->ahb_clk_prepared = false;
-+	}
-+}
-+
-+static int dsi_phy_runtime_suspend(struct device *dev)
-+{
-+	struct msm_dsi_phy *phy = dev_get_drvdata(dev);
-+
-+	if (phy->ahb_clk_enabled) {
-+		clk_disable(phy->ahb_clk);
-+		phy->ahb_clk_enabled = false;
-+	}
-+
-+	if (clk_is_enabled_when_prepared(phy->ahb_clk))
-+		dsi_phy_unprepare_ahb_clk(phy);
-+
-+	return 0;
-+}
-+
-+static int dsi_phy_runtime_resume(struct device *dev)
-+{
-+	struct msm_dsi_phy *phy = dev_get_drvdata(dev);
-+	int ret;
-+
-+	if (clk_is_enabled_when_prepared(phy->ahb_clk)) {
-+		ret = clk_prepare_enable(phy->ahb_clk);
-+		if (ret)
-+			return ret;
-+
-+		phy->ahb_clk_prepared = true;
-+	} else {
-+		/* Do not enable an unprepared clock after a failed system resume. */
-+		if (!phy->ahb_clk_prepared)
-+			return -EIO;
-+
-+		ret = clk_enable(phy->ahb_clk);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	phy->ahb_clk_enabled = true;
-+
-+	return 0;
-+}
-+
-+static int dsi_phy_suspend_late(struct device *dev)
-+{
-+	struct msm_dsi_phy *phy = dev_get_drvdata(dev);
-+	int ret;
-+
-+	ret = pm_runtime_force_suspend(dev);
-+	if (ret)
-+		return ret;
-+
-+	/* Runtime PM is quiesced, so it is safe to release preparation now. */
-+	dsi_phy_unprepare_ahb_clk(phy);
-+
-+	return 0;
-+}
-+
-+static int dsi_phy_resume_early(struct device *dev)
-+{
-+	struct msm_dsi_phy *phy = dev_get_drvdata(dev);
-+	int ret, resume_ret;
-+
-+	ret = dsi_phy_prepare_ahb_clk(phy);
-+	/* Balance force_suspend even if restoring preparation failed. */
-+	resume_ret = pm_runtime_force_resume(dev);
-+
-+	return ret ?: resume_ret;
-+}
-+
-+static void dsi_phy_release_ahb_clk(void *data)
-+{
-+	struct msm_dsi_phy *phy = data;
-+
-+	/* Runtime PM is either not enabled yet or has already been quiesced. */
-+	dsi_phy_runtime_suspend(&phy->pdev->dev);
-+	dsi_phy_unprepare_ahb_clk(phy);
-+}
-+
- static int dsi_phy_driver_probe(struct platform_device *pdev)
- {
- 	struct msm_dsi_phy *phy;
-@@ -683,17 +782,31 @@ static int dsi_phy_driver_probe(struct platform_device *pdev)
- 
- 	platform_set_drvdata(pdev, phy);
- 
--	ret = devm_pm_runtime_enable(dev);
-+	phy->ahb_clk = msm_clk_get(pdev, "iface");
-+	if (IS_ERR(phy->ahb_clk))
-+		return dev_err_probe(dev, PTR_ERR(phy->ahb_clk),
-+				     "Unable to get iface clk\n");
-+
+diff --git a/sound/soc/qcom/qdsp6/q6asm-dai.c b/sound/soc/qcom/qdsp6/q6asm-dai.c
+index 2866fcf00..2055a7b36 100644
+--- a/sound/soc/qcom/qdsp6/q6asm-dai.c
++++ b/sound/soc/qcom/qdsp6/q6asm-dai.c
+@@ -63,6 +63,13 @@ struct q6asm_dai_rtd {
+ 	uint64_t bytes_received;
+ 	uint64_t copied_total;
+ 	uint16_t bits_per_sample;
 +	/*
-+	 * As a clock provider, the PHY can be runtime-resumed with the CCF
-+	 * prepare_lock held. Keep clocks with separate enable operations
-+	 * prepared across runtime PM, and only unprepare them during system
-+	 * sleep (dsi_phy_suspend_late()/dsi_phy_resume_early()).
++	 * Container width, not the valid-bit count: S24_LE is 24 valid bits in a
++	 * 32-bit word, and the DSP needs to be told 32 or it walks the buffer with
++	 * a 3-byte stride.  history.md 9.196, and the audioreach fix
++	 * "use a 32-bit container for S24_LE PCM" on linux-kernel 2026/11/15/610.
 +	 */
-+	ret = dsi_phy_prepare_ahb_clk(phy);
- 	if (ret)
--		return ret;
-+		return dev_err_probe(dev, ret, "Unable to prepare iface clk\n");
++	uint16_t container_bits;
+ 	snd_pcm_uframes_t queue_ptr;
+ 	uint16_t source; /* Encoding source bit mask */
+ 	struct audio_client *audio_client;
+@@ -113,7 +120,9 @@ static const struct snd_pcm_hardware q6asm_dai_hardware_playback = {
+ 				SNDRV_PCM_INFO_INTERLEAVED |
+ 				SNDRV_PCM_INFO_PAUSE | SNDRV_PCM_INFO_RESUME),
+ 	.formats =              (SNDRV_PCM_FMTBIT_S16_LE |
+-				SNDRV_PCM_FMTBIT_S24_LE),
++				SNDRV_PCM_FMTBIT_S24_LE |
++				SNDRV_PCM_FMTBIT_S24_3LE |
++				SNDRV_PCM_FMTBIT_S32_LE),
+ 	.rates =                SNDRV_PCM_RATE_8000_192000,
+ 	.rate_min =             8000,
+ 	.rate_max =             192000,
+@@ -139,7 +148,9 @@ static const struct snd_pcm_hardware q6asm_dai_hardware_playback = {
+ 				  SNDRV_PCM_RATE_176400 |		\
+ 				  SNDRV_PCM_RATE_192000),		\
+ 			.formats = (SNDRV_PCM_FMTBIT_S16_LE |		\
+-					SNDRV_PCM_FMTBIT_S24_LE),	\
++					SNDRV_PCM_FMTBIT_S24_LE |	\
++					SNDRV_PCM_FMTBIT_S24_3LE |	\
++					SNDRV_PCM_FMTBIT_S32_LE),	\
+ 			.channels_min = 1,				\
+ 			.channels_max = 8,				\
+ 			.rate_min =     8000,				\
+@@ -149,13 +160,17 @@ static const struct snd_pcm_hardware q6asm_dai_hardware_playback = {
+ 			.stream_name = "MultiMedia"#num" Capture",	\
+ 			.rates = (SNDRV_PCM_RATE_8000_48000 |		\
+ 				  SNDRV_PCM_RATE_12000 |		\
+-				  SNDRV_PCM_RATE_24000),		\
++				  SNDRV_PCM_RATE_24000 |		\
++				  SNDRV_PCM_RATE_88200 |		\
++				  SNDRV_PCM_RATE_96000 |		\
++				  SNDRV_PCM_RATE_176400 |		\
++				  SNDRV_PCM_RATE_192000),		\
+ 			.formats = (SNDRV_PCM_FMTBIT_S16_LE |		\
+ 				    SNDRV_PCM_FMTBIT_S24_LE),		\
+ 			.channels_min = 1,				\
+ 			.channels_max = 4,				\
+ 			.rate_min =     8000,				\
+-			.rate_max =	48000,				\
++			.rate_max =	192000,				\
+ 		},							\
+ 		.name = "MultiMedia"#num,				\
+ 		.id = MSM_FRONTEND_DAI_MULTIMEDIA##num,			\
+@@ -284,7 +299,7 @@ static int q6asm_dai_prepare(struct snd_soc_component *component,
+ 		ret = q6asm_media_format_block_multi_ch_pcm(
+ 				prtd->audio_client, prtd->stream_id,
+ 				runtime->rate, runtime->channels, NULL,
+-				prtd->bits_per_sample);
++				prtd->bits_per_sample, prtd->container_bits);
+ 	} else if (substream->stream == SNDRV_PCM_STREAM_CAPTURE) {
+ 		ret = q6asm_enc_cfg_blk_pcm_format_support(prtd->audio_client,
+ 							   prtd->stream_id,
+@@ -509,10 +524,25 @@ static int q6asm_dai_hw_params(struct snd_soc_component *component,
+ 		prtd->bits_per_sample = 16;
+ 		break;
+ 	case SNDRV_PCM_FORMAT_S24_LE:
++	case SNDRV_PCM_FORMAT_S24_3LE:
++		prtd->bits_per_sample = 24;
++		break;
++	case SNDRV_PCM_FORMAT_S32_LE:
++		/*
++		 * The ADSP ASM rejects bits_per_sample = 32 ("DSP returned
++		 * error[9]"), so a 32-bit container is described to it as 24
++		 * valid bits while the container width still comes from
++		 * params_physical_width().
++		 */
+ 		prtd->bits_per_sample = 24;
+ 		break;
+ 	}
  
--	ret = devm_pm_clk_create(dev);
-+	ret = devm_add_action_or_reset(dev, dsi_phy_release_ahb_clk, phy);
- 	if (ret)
- 		return ret;
- 
--	ret = pm_clk_add(dev, "iface");
--	if (ret < 0)
--		return dev_err_probe(dev, ret, "Unable to get iface clk\n");
-+	/* Even a runtime-suspended PHY must release preparation for sleep. */
-+	dev_pm_set_driver_flags(dev, DPM_FLAG_NO_DIRECT_COMPLETE);
++	/* S24_LE -> 32, S16_LE -> 16.  This is what the DSP gets as
++	 * sample_word_size; bits_per_sample stays the valid-bit count.
++	 */
++	prtd->container_bits = params_physical_width(params);
 +
-+	ret = devm_pm_runtime_enable(dev);
-+	if (ret)
-+		return ret;
- 
- 	if (phy->cfg->ops.pll_init) {
- 		ret = phy->cfg->ops.pll_init(phy);
-@@ -712,7 +825,8 @@ static int dsi_phy_driver_probe(struct platform_device *pdev)
+ 	return 0;
  }
  
- static const struct dev_pm_ops dsi_phy_pm_ops = {
--	SET_RUNTIME_PM_OPS(pm_clk_suspend, pm_clk_resume, NULL)
-+	RUNTIME_PM_OPS(dsi_phy_runtime_suspend, dsi_phy_runtime_resume, NULL)
-+	LATE_SYSTEM_SLEEP_PM_OPS(dsi_phy_suspend_late, dsi_phy_resume_early)
- };
+diff --git a/sound/soc/qcom/qdsp6/q6asm.c b/sound/soc/qcom/qdsp6/q6asm.c
+index 8dde9a3b9..9bd59db6b 100644
+--- a/sound/soc/qcom/qdsp6/q6asm.c
++++ b/sound/soc/qcom/qdsp6/q6asm.c
+@@ -40,6 +40,7 @@
+ #define ASM_PARAM_ID_ENCDEC_ENC_CFG_BLK_V2	0x00010DA3
+ #define ASM_SESSION_CMD_RUN_V2			0x00010DAA
+ #define ASM_MEDIA_FMT_MULTI_CHANNEL_PCM_V2	0x00010DA5
++#define ASM_MEDIA_FMT_MULTI_CHANNEL_PCM_V3	0x00010DDC
+ #define ASM_MEDIA_FMT_MP3			0x00010BE9
+ #define ASM_MEDIA_FMT_FLAC			0x00010C16
+ #define ASM_MEDIA_FMT_WMA_V9			0x00010DA8
+@@ -95,7 +96,7 @@ struct asm_multi_channel_pcm_fmt_blk_v2 {
+ 	u16 bits_per_sample;
+ 	u32 sample_rate;
+ 	u16 is_signed;
+-	u16 reserved;
++	u16 sample_word_size;
+ 	u8 channel_mapping[PCM_MAX_NUM_CHANNEL];
+ } __packed;
  
- static struct platform_driver dsi_phy_platform_driver = {
-@@ -720,7 +834,7 @@ static struct platform_driver dsi_phy_platform_driver = {
- 	.driver     = {
- 		.name   = "msm_dsi_phy",
- 		.of_match_table = dsi_phy_dt_match,
--		.pm = &dsi_phy_pm_ops,
-+		.pm = pm_ptr(&dsi_phy_pm_ops),
- 	},
- };
+@@ -955,7 +956,7 @@ int q6asm_open_write(struct audio_client *ac, uint32_t stream_id,
+ 		open->dec_fmt_id = ASM_MEDIA_FMT_MP3;
+ 		break;
+ 	case FORMAT_LINEAR_PCM:
+-		open->dec_fmt_id = ASM_MEDIA_FMT_MULTI_CHANNEL_PCM_V2;
++		open->dec_fmt_id = ASM_MEDIA_FMT_MULTI_CHANNEL_PCM_V3;
+ 		break;
+ 	case SND_AUDIOCODEC_FLAC:
+ 		open->dec_fmt_id = ASM_MEDIA_FMT_FLAC;
+@@ -1085,7 +1086,7 @@ int q6asm_media_format_block_multi_ch_pcm(struct audio_client *ac,
+ 					  uint32_t stream_id,
+ 					  uint32_t rate, uint32_t channels,
+ 					  u8 channel_map[PCM_MAX_NUM_CHANNEL],
+-					  uint16_t bits_per_sample)
++					  uint16_t bits_per_sample, uint16_t sample_word_size)
+ {
+ 	struct asm_multi_channel_pcm_fmt_blk_v2 *fmt;
+ 	struct apr_pkt *pkt;
+@@ -1107,6 +1108,7 @@ int q6asm_media_format_block_multi_ch_pcm(struct audio_client *ac,
+ 	fmt->bits_per_sample = bits_per_sample;
+ 	fmt->sample_rate = rate;
+ 	fmt->is_signed = 1;
++	fmt->sample_word_size = sample_word_size;
  
-diff --git a/drivers/gpu/drm/msm/dsi/phy/dsi_phy.h b/drivers/gpu/drm/msm/dsi/phy/dsi_phy.h
-index d2277a976..63d30a257 100644
---- a/drivers/gpu/drm/msm/dsi/phy/dsi_phy.h
-+++ b/drivers/gpu/drm/msm/dsi/phy/dsi_phy.h
-@@ -107,6 +107,10 @@ struct msm_dsi_phy {
- 	phys_addr_t lane_size;
- 	int id;
+ 	channel_mapping = fmt->channel_mapping;
  
-+	struct clk *ahb_clk;
-+	bool ahb_clk_prepared;
-+	bool ahb_clk_enabled;
-+
- 	struct regulator_bulk_data *supplies;
- 
- 	struct msm_dsi_dphy_timing timing;
+diff --git a/sound/soc/qcom/qdsp6/q6asm.h b/sound/soc/qcom/qdsp6/q6asm.h
+index 6fafda5bd..bc57140ae 100644
+--- a/sound/soc/qcom/qdsp6/q6asm.h
++++ b/sound/soc/qcom/qdsp6/q6asm.h
+@@ -114,7 +114,7 @@ int q6asm_media_format_block_multi_ch_pcm(struct audio_client *ac,
+ 					  uint32_t stream_id,
+ 					  uint32_t rate, uint32_t channels,
+ 					  u8 channel_map[PCM_MAX_NUM_CHANNEL],
+-					  uint16_t bits_per_sample);
++					  uint16_t bits_per_sample, uint16_t sample_word_size);
+ int q6asm_stream_media_format_block_flac(struct audio_client *ac,
+ 					 uint32_t stream_id,
+ 					 struct q6asm_flac_cfg *cfg);
 -- 
 2.43.0
 
