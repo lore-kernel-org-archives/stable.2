@@ -1,59 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.66.31
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798484822;
-	b=b+G6UwFoaZsPl1MA6rMX8R/x7/vrDCAwkugZ9TSOc8n2DefdTCoiz41QvdQOZs0RELxP
-	 PMsTNuu5yhf5Q8k3egTqoMJIT9jMs2uLCQF7+7lGVHePmCkAIPU2p29SnbiYmwRZY7bcW
-	 jTNMfqnLgavc705y4WtALlgVLXCYBGotuzhuZ71dS1jirPefPkgxp0yxuHzhRfCP9sMtL
-	 oy+k5qVEo+l3Ka9lzI/onSePQX4+97W+uaCKgnWOofTZ8MdOJkuVAV+dCaT6UEzv41UbO
-	 YO5WzQMY9NIww6ZCx+EJYQBthwT8TovK7XA+cFgt+W0QnduzTnk2hUBzZYayhh8a6kw==
+	t=1798485095;
+	b=JAdyiKRUV03RrutV+Y4hoj2AxAdBupet/swy3jtYdWpVvLwgYsX/tgvqKfnTIDNQEJPY
+	 nfcqUgDh0coHrbYjWOywekiw+T8wG514jDcufSTWnVr8V4/TxETRrt1diwt4t4rmdFVhQ
+	 M1mEVZN/oU42EYigShZPKKOo5JwRMUUBCavUHcangn0Ds8fQHAIyHt5IR4JWhIEQS4bdb
+	 WVTkTHtKhL1uQEXJgzjRfjFsXy9n2uOScpRHufshDLXssyvMeR5VFSYVahMX2WQSkwOil
+	 bbBdZfQMjPf3+SaZ55AmMrP2S7CxJmnVD0AJprnflzWmzCz791DSdbd7IQy1S/z2odw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798484822;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=92fAJ1L3ZLKZ4GRyEiSz6ro9brtiPFWDAbjNW50VQIE=;
-	b=2hAAU7YOIgbpOkRfCTc++2RfVtLYfq2RoUgcj80TJ03cKqbl9cn0om5u621vDj1KZu7h
-	 k08av9VLW5/asej6cO6gnHm/+NYUJ5x/gbG5zgSqvRpjeFyfMov/JPdoeWBR92Bub8MOS
-	 OrZ08PjITZg69SW7vrsWgMVEc5pL/KZdQGmNFCDCF3bmqVlg+tvJtUCFayQ7v4HqPCQ2e
-	 4j/f2h2FcxNeV/YZ7pZD9jlpqNnIRPXE5givCxmhFSKz7jhBcjdxBUP49g9Wmo0D9kxnl
-	 ZfwfC7cdYPZHvPIExdgIidTWMyYjCxhhZCbi6lqG3npiqcPPeXPT3V6185h+lNWddEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798485095;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
+	 mail-alias-created-date:Received:Content-Type:Mime-Version:Subject:
+	 From:In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:
+	 References:To:X-Mailer:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:X-Authority-Info-Out:
+	 X-JNJ;
+	bh=SWEJPAvLJsu4eGZ2389NksqNAr4H7oMR3hNKGM1hEds=;
+	b=ZZ5HX/aqynPZQauwY0dV6N9UkRMlUMFgpA2ngZELqh+/fTOArhl3zeWY8Zw2u6bzPKQ2
+	 rL47FbGzQclbawdMBLzGh2cBOLRrUWqA5+RSrgboVyKAtpP9bFVb9O+Prjp5EW8lAK5jj
+	 mrK6DGWrWf4X4m6dw30Zji8Bk02/ZjcUuGlyTiItT/GjR268oTSEqlkEtCIlUXHQKvMvw
+	 RJ7pH8Twqp9jWY114ESzy13T6N+iC31JIMQa4mzJsZS04eZwOvqIBJLKXJabTEhot1u4g
+	 8yZ/UF7M6DJVUxiEU0hNNZLcYDGXedGyL5lNufElCscCfQwsLBN40GzRbA+oujQK9tA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hMIVgjZ8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=cui.to;
+	spf=pass smtp.mailfrom=cui.to;
+	dkim=pass header.d=cui.to header.i=@cui.to header.a=rsa-sha256 header.s=sig1 header.b=HZr9t+9f;
+	arc=none smtp.remote-ip=57.103.66.31
+Received: from outbound.pv.icloud.com (pv-2003k-snip4-8.eps.apple.com [57.103.66.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B05D606A68D;
-	Mon, 28 Dec 2026 19:07:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA66F606A31F
+	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 19:11:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA66F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cui.to
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cui.to
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hMIVgjZ8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 875431F000DB;
-	Mon, 28 Dec 2026 19:07:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798484822;
-	bh=92fAJ1L3ZLKZ4GRyEiSz6ro9brtiPFWDAbjNW50VQIE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hMIVgjZ8A9UbdMiYEI7i65UUb/QWC61aEdHURRujYnGrQzsIALlksD9c/0xxFhQC4
-	 J588z4CYsfmn+RPFk2aOh27d6YL2WP+gbPaoytVtXMRI+/GVER70kr8jmQQOb7BN5r
-	 VyQ2v6Qm9OSa8lZNnnClVUDzqb4QJXr1NZeImSP+ytwcqQs25u4qaCCnsn15eFnp4s
-	 t8OlE+8qsmC0mmf4kNcaXuR2wZI8utOuMEx9+/ue6t9xzIG5Sorlbsn4+kzP13svi5
-	 GZ5C7oDP8scmp+20fHBbcQeETWBVpoYRr16lwAuD1QcF8f6V7eAYCIX9/KKOrrhmff
-	 OaJ9lV3YnJr9g==
-From: Sasha Levin <sashal@kernel.org>
-To: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
-Cc: linux-pwm@vger.kernel.org,
-	linux-gpio@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Linus Walleij <linusw@kernel.org>,
-	Sasha Levin <sashal@kernel.org>,
-	stable@vger.kernel.org
-Subject: [PATCH 2/2] pwm: Register the GPIO chip without holding pwm_lock
-Date: Mon, 28 Dec 2026 14:06:59 -0500
-Message-ID: <20261228190659.818652-2-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261228190659.818652-1-sashal@kernel.org>
-References: <20261228190659.818652-1-sashal@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=cui.to header.i=@cui.to header.a=rsa-sha256 header.s=sig1 header.b=HZr9t+9f
+Received: from outbound.pv.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-west-1a-100-percent-10 (Postfix) with ESMTPS id 104AB18001B4;
+	Mon, 28 Dec 2026 19:11:25 +0000 (UTC)
+X-ICL-RepId: 01a2be10-8f0d-75e1-a6fa-775952b81d93
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cui.to; s=sig1; t=1798485089; x=1830021089; bh=SWEJPAvLJsu4eGZ2389NksqNAr4H7oMR3hNKGM1hEds=; h=Content-Type:Mime-Version:Subject:From:Date:Message-Id:To:x-icloud-hme; b=HZr9t+9fltVkBiKThCL9ZoWUXMR1oQ7caTyDpr8Da1DYKcvVOQRaIfkkM1DXOVezVUR6xQ+BNg2GcBS3XLdkk0Y+v6xsttrJ58cD5Q+GlkdjFNdCwWwHpqrzxwIssjMjoH2t6XRvhcodd0Ualr0nqYnXfOD6yJafUTvJQHdwrjqLaHuE3PfmuhTFKat5hMGrW952UPCAZVZePxwQ0W8eYYAAz9wy3KAiOCXx1QAHTbRFpRRofDipxnQwdDoLIQ1q1kWlOrqmfWfJnYPJlRYjjKajhcYc5vLiBEMu5+XxF9sM/MBkD2m0WrTkFbWDku5lb6zcBGtlXYFlSIYu9Xa/Ew==
+mail-alias-created-date: 1706099734882
+Received: from smtpclient.apple (unknown [17.156.192.29])
+	by p00-icloudmta-asmtp-us-west-1a-100-percent-10 (Postfix) with ESMTPSA id 2D557180023F;
+	Mon, 28 Dec 2026 19:11:23 +0000 (UTC)
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,191 +55,116 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH] smb: smbdirect: size rw credits for RDMA WRITEs without
+ MRs
+From: i@cui.to
+In-Reply-To: <20261224223857.3216903-1-metze@samba.org>
+Date: Tue, 29 Dec 2026 03:11:11 +0800
+Cc: linux-cifs@vger.kernel.org,
+ samba-technical@lists.samba.org,
+ OpenSec Intelligence <security@opensec.in>,
+ stable@vger.kernel.org,
+ Namjae Jeon <linkinjeon@kernel.org>,
+ Namjae Jeon <linkinjeon@samba.org>,
+ Paulo Alcantara <pc@manguebit.org>,
+ Tom Talpey <tom@talpey.com>,
+ Hyunchul Lee <hyc.lee@gmail.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <5FFCE86D-8155-48C6-95E9-53079773A39C@cui.to>
+References: <20261224223857.3216903-1-metze@samba.org>
+To: Stefan Metzmacher <metze@samba.org>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-Proofpoint-ORIG-GUID: ry7t0q8CbXLLBhcOSINaOUwIN0q3j1go
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDA3NSBTYWx0ZWRfX4eogRPJU8Sf5
+ PlG/XmKdKqMhPwVC4RR26+RgB4mgUq20OmRT4zw2FInY4tXSidX9Do3uHy9Nulq7zvq8xl2gFki
+ BsblqhCeeu1MJ0dGxXh1b+dL6NUv74Q=
+X-Proofpoint-GUID: ry7t0q8CbXLLBhcOSINaOUwIN0q3j1go
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDA3NSBTYWx0ZWRfXxOTve9KdN/8l
+ rFME/3P4Y99c5nklm9crxzJIg5SrWNnWCtjLz8tRrmdlwcqMpw9NG0BuubNiU6lnwWcMQU8f0i2
+ uRwblv33bkurn2YBK3chZN6JyKU3fP/AI/s0vxlV6rOV7gtwls0y0FEntOXU6kUnvOi88XVK3N6
+ WzamVMl39Z0Zj8J9cilsRQ/hY50FWTEEiI+Ch3gbR7r9n8bmyKrF9uXYkaCovJS99IUM95MOiTd
+ p0J2llsmLkSZ9MaW9PxkOfOiXYtpHZAUNsnXUZLnD3CSw8RBBnnyociWaU4zqMUsZsfXDeHFmF6
+ xU74WlV0YGns4BiZsbdxwQpr48N4NRWHQslx9DyRBUJ/Yc54U+j9xZt8gEiBf8=
+X-Authority-Info-Out: v=2.4 cv=R52WitRX c=1 sm=1 tr=0 ts=6b32b45f
+ cx=c_apl:c_pps:t_out a=aW9mcIavGNWWFvFFKOxBSA==:117
+ a=aW9mcIavGNWWFvFFKOxBSA==:17 a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=4Xuvw5ty44FKcjjuTMQI:22 a=QOASFx3vMJ8LQt1gGM8n:22
+ a=0lURBTS6KYIszESnrr4A:9 a=CjuIK1q_8ugA:10
+X-JNJ: AAAAAAABl0TzXPchZECDhabqPN70bKXBVrofBSBAWHB1qSNk4sU2Jg2Thv5kpsL0esmcqd
+ aBJimCjTSMmWXP423HCwN4RzTtFOc5aW7/LSd5GgT6wFv/MMCTpu8wGjSwYmbKeLErHXpi
+ c6eK4+ZI8hogt98YzdPklSGp/5pd88wtKUbJ9Ia/PA0QrUZqtl8Hh+Ro2iwBn+kOMhsltC
+ xE9/AtOZ3uURSVH+XbjLE7r+ebJHSbwUCeJvp1KU2nzI4juAWtt/qzNTTIe6FWhBXR2y26
+ BSWIV1odwMpSklSSXlB70702C7clPzUj5FnV8ppX8NV1KByFcCjkbE6uME+FV/TjJJbP/r
+ atJfTuJLJJv8KQ8Z2GxlJIJM1WdT5pd2NE6Pw97680V/qew1jbf2NYUeUH7tBO436usT//
+ ocqcqao6MfZoEGY2YTrH7uOLzwicqfsyDp9owWqvMzMUVPb5RMh/KZG9u/Z+6JPI1SSkjY
+ KF3Ir2n0i6A4Qrg60/wxI4sj37Ixm1OqZ/VkeVAntp8+r8qgAIvm/6RW69aKmr1/f3Jf6H
+ AV8bNAHj2atzoxL4widO86xtp6OPGTCetff8GMK601icVXzyxczYUMCZCgbb+RyF0bZKW3
+ rTiuiaGRPpyaVBzg5noO3EZkrtgWPOBhSsEpTsYw1LHR9qSEGGQFHLTIPyNngC6LMeIV2x
+ yFuK871fu/jr4/15Untv5Q1GnB73RJS/EaleClfFSh+8Fr5IWx3Ylt42aq76eDgkjHW4tN
+ RII3rC/Nd4UQ3zTL20vuWZichhAw938EN/HEOMSWqDCLl3YZGERCykEoM+jPhTBT3+cmv0
+ 2fYrbUW03MPnbzl38f4BRlBG34u4Lef4/t6tyEbKckf08cx258Wi5DECHSwn018uwR4oJy
+ KJWZ/XHu7XrMS97dR19DMGn8CZNooYiqCAop66d3hcZHg9T++us/6BC3gAj5a9RXhoi+2z
+ TMFLPefK68NTpSIHPioBwyGH4+KjvPBv8gZLhKkRjASx0JEsYm2zKapu7vctPMlWQa6271
+ Dzyv24nd6c0a+viRjSmxbnZAdbPKM8xDo79YGB0UtlnMCjO+z7dbmjLofQSVu56FfsiZFx
+ QnbU0gbEIHmNd/+sP6UiJkEQH+wKeyKkjfe7/dykfmCx39k7BuVoApBuOfDufm/H9HMFnw
+ 2utWvZLpX4s6TM7hc9W7D3dMcjed/Mfwfev43qbT78gmjCYayEef+hsOJip0+TMzv/8pnm
+ usF9o5MKT5frWiQ5zuLt/zhm4a5Wsq543gcv4A/Xo+Z7jSFV0vh2Pba2LeoR8KUbB8DPoj
+ rL1Hp5zY4MuePKfhH8Ziq8yQ/RZmxVDncfIVNtgcG0bs+ORQy2YWo2+IicaV2Gh1uz+h+9
+ VZWI3j1LAy67SledWJRDdc48ZaAUh61Gu97w9bBVJb8b9p8kGP6evvgBfFi2mMA=
 
-With CONFIG_PWM_PROVIDE_GPIO, registering a PWM chip of a waveform
-driver hangs if gpiolib requests one of its lines while it adds the GPIO
-chip, for example for a GPIO hog. With a hog below an adi,axi-pwmgen
-node in QEMU:
+Hi Metze,
 
-  WARNING: possible recursive locking detected
-  swapper/0/1 is trying to acquire lock:
-  (pwm_lock){+.+.}-{4:4}, at: pwm_request_from_chip+0x84/0xb0
+in the thread of "smb: smbdirect: reject impossible RDMA credit =
+requests" you
+wrote that you have patches for the real problem. Here is a data point =
+from an
+ordinary Windows client, in case it helps.
 
-  but task is already holding lock:
-  (pwm_lock){+.+.}-{4:4}, at: __pwmchip_add+0x240/0x770
+Setup: ksmbd from v6.12.118 with SMB Direct, ConnectX-4 Lx (RoCEv2) on =
+both
+sides, Windows 10 Pro for Workstations 21H2 as the client, default
+max_read_write_size of 8 MiB.
 
-  Call trace:
-   __mutex_lock
-   pwm_request_from_chip
-   pwm_gpio_request
-   gpiod_request_commit
-   gpiochip_request_own_desc
-   gpiod_hog
-   gpiochip_add_hog
-   gpiochip_add_data_with_key
-   __pwmchip_add
-   __devm_pwmchip_add
-   axi_pwmgen_probe
+An unbuffered sequential write in steps of 8 MiB makes the client send a
+request that needs 16 rw credits, while the pool has 9. The worker waits =
+for
+ever. The likely reason for 16 is that the client describes the buffer =
+with
+eight descriptors of 1 MiB that are not page aligned, so each covers 257 =
+pages
+and takes two credits. I measured the 16; I did not dump the =
+descriptors.
 
-The probe never returns, which stops the boot if the driver is built in,
-and everything that takes pwm_lock later hangs as well. A line shared by
-two consumers (CONFIG_GPIO_SHARED) has the same effect.
+Since "reject impossible RDMA credit requests" I expect such a write to =
+fail
+with -EINVAL instead of hanging, though the client did nothing wrong. I =
+have
+not tested a current kernel.
 
-__pwmchip_add() holds pwm_lock while it calls gpiochip_add_data(), and
-both pwm_gpio_request() and pwm_gpio_free() take it.
+If the descriptors are as described, your patch would miss this case by =
+one
+credit, as far as I can calculate:
 
-Register the GPIO chip without pwm_lock, and before the device of the
-PWM chip is added, so that a hog gets its PWM before user space can take
-it. Only reserve the id of the chip until both are registered, so that
-consumers in the kernel don't find a chip whose registration can still
-fail. They get -EPROBE_DEFER and are probed again later.
+  credits.max =3D DIV_ROUND_UP(2048, 6) + 1 =3D 343, num_pages =3D 6
+  needed      =3D 8 * DIV_ROUND_UP(257, 6)  =3D 344
 
-Found while analysing a report from slockdep, a static lock-order checker.
+The one extra credit covers one unaligned buffer, but every descriptor =
+is
+rounded up on its own.
 
-Fixes: e7c9b66b1069 ("pwm: Provide a gpio device for waveform drivers")
-Cc: stable@vger.kernel.org # 6.18.x
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
+What worked here on v6.12 was to transfer the descriptors in batches, =
+each of
+which fits into the pool. A single descriptor always fits. With that, =
+files of
+21 sizes and files of 1 and 2 GiB were intact in both directions, and =
+uploads
+that were broken off left no stuck worker. I can share that change or =
+test
+your patches, if that is useful.
 
-The registers in QEMU are plain memory, the kernel was unmodified. No
-device tree in the kernel describes such a PWM chip as a GPIO controller,
-so this needs an out-of-tree device tree, ACPI or a software node.
+This analysis was made with the help of an AI assistant.
 
- drivers/pwm/core.c | 94 ++++++++++++++++++++++++++++------------------
- 1 file changed, 57 insertions(+), 37 deletions(-)
-
-diff --git a/drivers/pwm/core.c b/drivers/pwm/core.c
-index 91647cbe80e79..597d991b5d19f 100644
---- a/drivers/pwm/core.c
-+++ b/drivers/pwm/core.c
-@@ -2450,6 +2450,33 @@ static int pwm_gpio_set(struct gpio_chip *gc, unsigned int offset, int value)
- 	return pwm_set_waveform_might_sleep(pwm, &wf, true);
- }
- 
-+static int pwmchip_register(struct pwm_chip *chip)
-+{
-+	int ret;
-+
-+	guard(mutex)(&pwm_lock);
-+
-+	/*
-+	 * Only reserve the id here. Consumers must not find the chip as long
-+	 * as its registration can fail.
-+	 */
-+	ret = idr_alloc(&pwm_chips, NULL, 0, 0, GFP_KERNEL);
-+	if (ret < 0)
-+		return ret;
-+
-+	chip->id = ret;
-+
-+	dev_set_name(&chip->dev, "pwmchip%u", chip->id);
-+
-+	if (IS_ENABLED(CONFIG_OF))
-+		of_pwmchip_add(chip);
-+
-+	scoped_guard(pwmchip, chip)
-+		chip->operational = true;
-+
-+	return 0;
-+}
-+
- static void pwmchip_unregister(struct pwm_chip *chip)
- {
- 	unsigned int i;
-@@ -2511,35 +2538,9 @@ int __pwmchip_add(struct pwm_chip *chip, struct module *owner)
- 	else
- 		mutex_init(&chip->nonatomic_lock);
- 
--	guard(mutex)(&pwm_lock);
--
--	ret = idr_alloc(&pwm_chips, chip, 0, 0, GFP_KERNEL);
--	if (ret < 0)
--		return ret;
--
--	chip->id = ret;
--
--	dev_set_name(&chip->dev, "pwmchip%u", chip->id);
--
--	if (IS_ENABLED(CONFIG_OF))
--		of_pwmchip_add(chip);
--
--	scoped_guard(pwmchip, chip)
--		chip->operational = true;
--
--	if (chip->ops->write_waveform) {
--		if (chip->id < PWM_MINOR_COUNT)
--			chip->dev.devt = MKDEV(MAJOR(pwm_devt), chip->id);
--		else
--			dev_warn(&chip->dev, "chip id too high to create a chardev\n");
--	}
--
--	cdev_init(&chip->cdev, &pwm_cdev_fileops);
--	chip->cdev.owner = owner;
--
--	ret = cdev_device_add(&chip->cdev, &chip->dev);
-+	ret = pwmchip_register(chip);
- 	if (ret)
--		goto err_device_add;
-+		return ret;
- 
- 	if (IS_ENABLED(CONFIG_PWM_PROVIDE_GPIO) && chip->ops->write_waveform) {
- 		struct device *parent = pwmchip_parent(chip);
-@@ -2556,25 +2557,44 @@ int __pwmchip_add(struct pwm_chip *chip, struct module *owner)
- 			.can_sleep = true,
- 		};
- 
-+		/*
-+		 * This must be called without pwm_lock: gpiolib requests the
-+		 * lines that the firmware hogs in here and frees them again if
-+		 * it fails, and both take pwm_lock. It comes before the device
-+		 * is added, so that user space cannot take a PWM that is to be
-+		 * hogged.
-+		 */
- 		ret = gpiochip_add_data(&chip->gpio, chip);
- 		if (ret)
- 			goto err_gpiochip_add;
- 	}
- 
--	return 0;
-+	if (chip->ops->write_waveform) {
-+		if (chip->id < PWM_MINOR_COUNT)
-+			chip->dev.devt = MKDEV(MAJOR(pwm_devt), chip->id);
-+		else
-+			dev_warn(&chip->dev, "chip id too high to create a chardev\n");
-+	}
- 
--err_gpiochip_add:
-+	cdev_init(&chip->cdev, &pwm_cdev_fileops);
-+	chip->cdev.owner = owner;
- 
--	cdev_device_del(&chip->cdev, &chip->dev);
--err_device_add:
-+	ret = cdev_device_add(&chip->cdev, &chip->dev);
-+	if (ret)
-+		goto err_device_add;
- 
--	scoped_guard(pwmchip, chip)
--		chip->operational = false;
-+	scoped_guard(mutex, &pwm_lock)
-+		idr_replace(&pwm_chips, chip, chip->id);
- 
--	if (IS_ENABLED(CONFIG_OF))
--		of_pwmchip_remove(chip);
-+	return 0;
- 
--	idr_remove(&pwm_chips, chip->id);
-+err_device_add:
-+
-+	if (IS_ENABLED(CONFIG_PWM_PROVIDE_GPIO) && chip->ops->write_waveform)
-+		gpiochip_remove(&chip->gpio);
-+err_gpiochip_add:
-+
-+	pwmchip_unregister(chip);
- 
- 	return ret;
- }
--- 
-2.53.0
-
+Thanks,
+Samuel Cui=
