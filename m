@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.159.23.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798464399;
-	b=W+ywpKSpKeoa5Esm6zr0eTy7CDP9B/pIsbCR5rrtNT8c7MJY7ViMrqG6l9enqhuhCx3K
-	 DdrurSeIZmp1mciPpz0oJjhWHPQhN8b2X8JSKRVLV5HkDuU5tUbN5tM+468z3463GgOls
-	 /Ut2H/u7KdPeQK8NM2R+k/VjewOF2yu7gEFJcUZxwAzMf4wNF8V3cCxCEPLhrZ+02uAnr
-	 T/D75ZFRy5yMr3m7E5mdiIM9wMj7jkggwlCeIsSsTI9WO87FUracZ7ps2xL3w7h0a4iJj
-	 6zqxtv+HdCw0Yx21IoBgvioDXXVlJ7iR18lRlkCnGUJ9KKktOU/ZIXPkrlCcaoKOCxA==
+	b=J5nyeOwRWPjQCYqTF4ZgHlG1JN9ZG01H0XMrOZ0iEMXiuIgEv3mFNjbs5i5qYQbOTPO0
+	 bLIouFg7TjVP6WqK5IyjC9vw/gWOF3inzEZjOugaNpfxi4cBuw59xJ7rbpM4/CwvJi0V4
+	 tBOvS4Fa4pPr0Ppci9fFUhJ+UiN9sVlvV0uXpoQKwsE5qdsF5jiZndkHZMIKFMe1LkOvB
+	 p7GWwGMclPkMsTNHUIdjcXlfhin/3lOOHwmnK/wiKKlHYQUISb1JCSRnRHORmpQXqJp5m
+	 Ztc1JfYUEgE2/hHS5MqXJO1sqmy4Y4hns5q8D/sdmYX8wIWhw0nEoQc4DB6pfxuyzLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798464399;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Virus-Scanned:X-Virus-Status;
-	bh=P5XZbbJpp6sgv71yJ8PJIS8TBCCLL5rcSsb5sfIdDuk=;
-	b=LgPvs0o1lz3vHoLsGjK8wx7v5FFXWa0rSEz91V/H5YYqaeKCRhXFjznigYcP5LK65vRP
-	 NbJJPB/CGlxfY/n/Q1oh9PD/W1tXgR8z9bHSch75yXs1C9FZ7DDRd50Ly97YVgrThEFcQ
-	 kgyvZlpkvWyW2JJ23/lpjVYCwR7iC2gvKMe4Dd+RLId14iaFozvKQUkAuzrXzyLKoNEG5
-	 rWi94N6coKwrvoPGUE2qwIV7OYRgHoMBnT0zfe6SXE/POqkqtfUgW4M2nOokwhy/b0b5+
-	 TqXndDSwBqa4jOVmQCMSPQeBbz6mUHyTdtXru9+6CLp2kqOjoeq3Wdu15LcHclAguKQ==
+	bh=Og/RqLtpixVE8bmVIT6KkkzxXIeS/9zfobasqfJzTQs=;
+	b=hwa8a49wYKrpYWU7hf5HoZsJLC77L+j9lyZ9mt9KncgBhO8KvXBQCjNatLJUcN/bDbls
+	 MWfXHDbOscmbGsCC2JKDimg8rZtHFuXSTiCLcZfYomFyvJp2WDvpi0z7pQuVUCbiZHWCH
+	 qevIWXZf4nYZ8+mo6LJAwa4qxyV7QJBvlnyu57ltCU9lRhfGnMLXtysmSXz/PWAKAvOiY
+	 yYFxZoP8SkQbTM08XY4CmWzCWn+qml711GB+FGsNhMe/VB5w7fkrW2v/y8sDki0nAhtBa
+	 N0T66s9/ASbgcGB9K9UbalYK0bE59pctfA1DE8nZUdDaKWfayeSR+sk4i4w6i7k55WA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=benjamin.gaillard.name;
 	spf=pass smtp.mailfrom=benjamin.gaillard.name;
 	arc=none smtp.remote-ip=51.159.23.171
 Received: from avoton.xop.fr (avoton.xop.fr [51.159.23.171])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21A77606A693
-	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 13:26:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21A77606A693
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19476606A69B
+	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 13:26:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19476606A69B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=benjamin.gaillard.name
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=benjamin.gaillard.name
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-	d=benjamin.gaillard.name; s=2017-08-15; t=1798464389;
-	bh=lGizUCYtiSLI3sLWWgHg21wgAckIlohLV3yTmxKIoxA=;
+	d=benjamin.gaillard.name; s=2017-08-15; t=1798464391;
+	bh=0DRU8rVewY45YDaT26a8zvZoVv6MmAUyUtnDIkHzAj0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=bBwPRp/IFZD4q3W1nOwuoceOtXVyJ7a6TiXCGMMuHol3NgvZyjjfdUaQ7QElrKBiY
-	 +M++5lGciZRBbZOEW2pnE4n/uyj523hIUu4HeSSYCmgd6NV+V095rVfuaz9d4IghDA
-	 998HOlZqxxSrGuBEuQ9i0bge8LV4A4ccTss4iBFNbBmxc0NH90JfcaQ3FYdiJpegCl
-	 trv7d0qmEiEpIhtQuTmZAIGbPKaHhAFD9bcjWmxPT+4zfh2c1klY4Ez2wzBvpNfvI/
-	 qvRqXGugO8qfQsWqgP8HcTP/q7N9Gp1al/A0Thy6dwflbpfVqPwOZfdf8XqADjTAQ+
-	 k0B+Hn9fw5V6g==
-Received: by avoton.xop.fr (Postfix) id B97178D84A;
-	Mon, 28 Dec 2026 14:26:29 +0100 (CET)
+	b=QctU4vciaw/BupszfiKr9pto3gYA1z21Vq03oC/Rnc8h5YTJIaXD2knJUnAXqBizp
+	 /Mh22JoxF1Vf7VN5XC4NB3/SFACRMedstLCiUY2Gbp6BGuIeLRo0zi+140Oxyf9969
+	 hy3C9tcTeYj3233VOXXh+xpuVFPN1AGMVbP6XvGg+s3aYqYJ5AJw/f5bvpA6rx4g0i
+	 vat+rvQ7JtGyqWA3+HQLhwjS/qhhWxvG18KmhKIToPNPkHoWAjt9vfSq29zwgprjpI
+	 hQrHKE6a4XNBelA9sQZ0x3SHyMsMe/UiHbMxhdVNkrbWf49CV4QJacLWfnDHtV7G64
+	 XVITBU5uOzefQ==
+Received: by avoton.xop.fr (Postfix) id AA0B18D84C;
+	Mon, 28 Dec 2026 14:26:31 +0100 (CET)
 From: Benjamin Gaillard <git@benjamin.gaillard.name>
 To: lyude.paul@maintainer.cc,
 	dakr@kernel.org
@@ -50,9 +50,9 @@ Cc: dparravicini@gmail.com,
 	dri-devel@lists.freedesktop.org,
 	stable@vger.kernel.org,
 	Benjamin Gaillard <git@benjamin.gaillard.name>
-Subject: [PATCH v2 1/2] drm/nouveau/nvkm: pick an AUX-capable output for DP IRQ events
-Date: Mon, 28 Dec 2026 14:25:41 +0100
-Message-ID: <20261228132542.13871-2-git@benjamin.gaillard.name>
+Subject: [PATCH v2 2/2] drm/nouveau: probe the DP output first on DisplayPort connectors
+Date: Mon, 28 Dec 2026 14:25:42 +0100
+Message-ID: <20261228132542.13871-3-git@benjamin.gaillard.name>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261228132542.13871-1-git@benjamin.gaillard.name>
 References: <20261228132542.13871-1-git@benjamin.gaillard.name>
@@ -71,85 +71,70 @@ X-Virus-Status: Clean
 
 From: Daniele Parravicini <dparravicini@gmail.com>
 
-nvkm_uconn_uevent() decides how to service an event request from the first
-output whose connector index matches.
+nouveau_connector_ddc_detect() walks the encoders attached to a connector
+in list order. Dual-mode DisplayPort connectors have both a TMDS and a DP
+output, which share the same HPD line, and the TMDS one can come first.
 
-Dual-mode DisplayPort connectors have both a TMDS and a DP output with the
-same connector index. The VBIOS can list the TMDS one first, eg. on the
-Apple MacBook5,1 (GeForce 9400M, NVAC):
+Since commit a69eeb37f90d ("drm/nouveau/disp: add output detect method"),
+an asserted HPD is enough for the TMDS output to be selected. A native
+DisplayPort sink is then taken for a DVI/HDMI one, its EDID can't be read
+over DDC, and the connector is reported as disconnected.
 
-  disp: outp 01:0002:0242: type 02 loc 0 or 2 link 1 con 1 ...
-  disp: outp 02:0006:0242: type 06 loc 0 or 2 link 1 con 1 ...
+Only the DP output can tell whether the sink really speaks DisplayPort, so
+ask it first, and fall back to the other outputs if there's no response
+over AUX, eg. with a passive DVI or HDMI adapter.
 
-The TMDS output has no AUX channel, so a request for NVIF_CONN_EVENT_V0_IRQ
-ends up in the GPIO path, where it is refused with -EINVAL.
-nouveau_connector_create() treats that as fatal and destroys the connector,
-so the external output silently disappears, and only LVDS-1 is left in
-/sys/class/drm.
-
-Before commit 2b5d1c29f6c4 ("drm/nouveau/disp: PIOR DP uses GPIO for HPD,
-not PMGR AUX interrupts"), outputs without an AUX channel were skipped by
-the lookup. Do that again when IRQ events are requested, and fall back to
-the first matching output when there is no AUX channel at all. Other events
-keep using the first matching output.
-
-DP-capable DMS-59 connectors also get their IRQ events from AUX with this,
-if they have a DP output with an AUX channel. That is untested.
-
-Fixes: 2b5d1c29f6c4 ("drm/nouveau/disp: PIOR DP uses GPIO for HPD, not PMGR AUX interrupts")
+Fixes: a69eeb37f90d ("drm/nouveau/disp: add output detect method")
 Cc: stable@vger.kernel.org
 Link: https://lore.freedesktop.org/CA+eWHqcvKvBoW=piGbbRLOMQi99Hsd_Qo3Ge+BGAMQ1ucOg03w@mail.gmail.com/
 Signed-off-by: Daniele Parravicini <dparravicini@gmail.com>
-[Benjamin Gaillard: rework the lookup, reword comment and commit message]
+[Benjamin Gaillard: probe the DP output only once, drop the connector type
+ checks, reword comment and commit message]
 Signed-off-by: Benjamin Gaillard <git@benjamin.gaillard.name>
 ---
- .../gpu/drm/nouveau/nvkm/engine/disp/uconn.c  | 23 +++++++++++++++----
- 1 file changed, 19 insertions(+), 4 deletions(-)
+ drivers/gpu/drm/nouveau/nouveau_connector.c | 22 ++++++++++++++-------
+ 1 file changed, 15 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/gpu/drm/nouveau/nvkm/engine/disp/uconn.c b/drivers/gpu/drm/nouveau/nvkm/engine/disp/uconn.c
-index 23d1e5c..84a6c75 100644
---- a/drivers/gpu/drm/nouveau/nvkm/engine/disp/uconn.c
-+++ b/drivers/gpu/drm/nouveau/nvkm/engine/disp/uconn.c
-@@ -97,7 +97,7 @@ nvkm_uconn_uevent(struct nvkm_object *object, void *argv, u32 argc, struct nvkm_
- 	struct nvkm_conn *conn = nvkm_uconn(object);
- 	struct nvkm_disp *disp = conn->disp;
- 	struct nvkm_device *device = disp->engine.subdev.device;
--	struct nvkm_outp *outp;
-+	struct nvkm_outp *outp = NULL, *outt;
- 	union nvif_conn_event_args *args = argv;
- 	u64 bits = 0;
+diff --git a/drivers/gpu/drm/nouveau/nouveau_connector.c b/drivers/gpu/drm/nouveau/nouveau_connector.c
+index ebaa29f..b85238b 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_connector.c
++++ b/drivers/gpu/drm/nouveau/nouveau_connector.c
+@@ -418,6 +418,19 @@ nouveau_connector_ddc_detect(struct drm_connector *connector)
+ 	int ret;
+ 	bool switcheroo_ddc = false;
  
-@@ -110,12 +110,27 @@ nvkm_uconn_uevent(struct nvkm_object *object, void *argv, u32 argc, struct nvkm_
- 	if (argc != sizeof(args->v0) || args->v0.version != 0)
- 		return -ENOSYS;
- 
--	list_for_each_entry(outp, &conn->disp->outps, head) {
--		if (outp->info.connector == conn->index)
-+	/* Dual-mode DP connectors have both a TMDS and a DP output path, in
-+	 * whichever order the VBIOS lists them.  DP IRQs need the one with an
-+	 * AUX channel, anything else can use the first match.
++	/* Dual-mode DP connectors share HPD between their TMDS and DP outputs,
++	 * so HPD alone can't tell them apart.  Try DP first, and fall back to
++	 * the others if there's no response over AUX.
 +	 */
-+	list_for_each_entry(outt, &conn->disp->outps, head) {
-+		if (outt->info.connector != conn->index)
-+			continue;
++	nv_encoder = find_encoder(connector, DCB_OUTPUT_DP);
++	if (nv_encoder && nvif_object_constructed(&nv_encoder->outp.object)) {
++		ret = nouveau_dp_detect(conn, nv_encoder);
++		if (ret == NOUVEAU_DP_MST)
++			return NULL;
++		if (ret == NOUVEAU_DP_SST)
++			return nv_encoder;
++	}
 +
-+		if (!outp)
-+			outp = outt;
-+
-+		if (!(args->v0.types & NVIF_CONN_EVENT_V0_IRQ))
- 			break;
-+
-+		if (outt->info.type == DCB_OUTPUT_DP && outt->dp.aux) {
-+			outp = outt;
-+			break;
-+		}
- 	}
+ 	drm_connector_for_each_possible_encoder(connector, encoder) {
+ 		nv_encoder = nouveau_encoder(encoder);
  
--	if (&outp->head == &conn->disp->outps)
-+	if (!outp)
- 		return -EINVAL;
+@@ -425,13 +438,8 @@ nouveau_connector_ddc_detect(struct drm_connector *connector)
+ 			enum nvif_outp_detect_status status;
  
- 	if (disp->rm.client.gsp) {
+ 			if (nv_encoder->dcb->type == DCB_OUTPUT_DP) {
+-				ret = nouveau_dp_detect(conn, nv_encoder);
+-				if (ret == NOUVEAU_DP_MST)
+-					return NULL;
+-				if (ret != NOUVEAU_DP_SST)
+-					continue;
+-
+-				return nv_encoder;
++				/* Already handled above. */
++				continue;
+ 			} else {
+ 				status = nvif_outp_detect(&nv_encoder->outp);
+ 				switch (status) {
 -- 
 2.47.3
 
