@@ -1,105 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.43
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798431917;
-	b=MGBZh0FhJSNP67mzgmXTTklE1w+oNnXeBc5yb8p4++6S2vXGZTtkJwxkuP8lmQStWZ4+
-	 JjRgl8qhbnN3f57OxhkM/yGw1ALZjUqTiAQCXSu9RvhIgBdurJ01Ocaq3R7CU5/USDUNM
-	 qA4QH9Dly+Bdi8C25rhV4mhTTqudzxCUfDkTX2l/PY38ksA+8Him3K+te8vLUwsdr9BxA
-	 rTUXA+7chvb/jC7nHyWz29stUq679MLCcVTM1CxxMF+FkiNb/DWH0zNR35Nhl+LJDAGqi
-	 OiQTJXgcOMjD2AKW/Vnlml+eTWHz+BX/Toiz68fNG2Y4SLw3I/y4RIxpnyDfwwuk8qQ==
+	t=1798431922;
+	b=QemT23HG0rRj/+ZUZbOwi6owK6eD4skYCLZzz8WJWYT2YYOgtSPuUFbCObsKE4gE3Xzm
+	 KTWqB3C0BDrECQyRPuwr/tvX+dZl7h1F56tEWAfA8wXRyE2OTLyXGwWsSc+k5TSj6Ekdi
+	 mo05AvIl26659Fi3xqSxZ5PvZLEKWxd/5kNanUNLRjpDaU6ti8KfCm4H7mOWULguV1jmJ
+	 K9LxQQ8YFOvKZ4rcKpemfe70ZwN7APSxqmtlRleK0q2DQ+66Wpw4AvDR7foAT2xDfht6h
+	 3zdHTHrnbjErxdky+buAaqvCK76+TaGpa/2B5kVtoPs0ezBXt7EIOoNGOBVOZpME97g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798431917;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 In-Reply-To:References:MIME-Version:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Content-Type;
-	bh=ooFJnV+q4FoyoCQwv7R7+fAJmcGJrUImrVxRtCS++cA=;
-	b=Ia2U5Yultk7MUQ45xHgjv465Fd68Qe1KR7HX4evgfm2PuEtbXyrVYSO/1Jj6URB+1WKu
-	 xhmjLr6vIEVuRuWr02qaulyofvjDSCgQXzctiPMwfCyX3N2V4vg6Jd0qST65v2pGsuUl3
-	 Mu6/JvlT8sy1ybN/3baIaCIcef16hJnsqxsRkHlGKaWHugJWout+QyBnyoBuJEW7duI9E
-	 GQQb1raajzrFwd4LdO5ybNBWp/wHCB1B81nrAqvik3FjH9VfaVaumaMbsm9Ady1ly7mID
-	 F9p5jkfQDRdyCzhIDoOZXxBJCdhOrtG2Qzn8Sna/rtPyKawHuXCK8esxwfkwMHbkK1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798431922;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:To:Cc:Message-ID:
+	 X-Mailer:MIME-Version:Content-Type:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=b0HEnext/vZxfERkssGNAX4Pqu86uvspVo2zjsUHOTM=;
+	b=yjmcIhRXpncjvaYDYuJ3pSYl35EbAu5477ZCKOWFTeftRIyMA5AgkzqGZa3XgsRRZhpV
+	 50cH28CWvKOCvWBTfAkRXjlvPPIyHBTeMZuKv2XfikspXsZynxDErPSfsUjYf5Gp8x0Hm
+	 Gnvmtp/YKnlbWT+Vgz3JghhSTCDY0P/Mne4/fSwnCclCK9cBtjURvtaaPS+y/PfNA4zR7
+	 qXCezcCmDAFXxKI3Mf7wpLvB0/RpKEpqvoHOJfKAOy0jn0WXKp3SABHR/0PraXhN+JHqG
+	 pgA+w3y9xLPPgHwNncgdzqYuO0oBhD7JMR9Jfl7c2VoV5khkQQYcJYt+12JOs60XYLA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DS1BMFxH;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.43
-Received: from mail-yx1-f43.google.com (mail-yx1-f43.google.com [74.125.224.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mN3cwJ6s;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 723C6606A685;
+	Mon, 28 Dec 2026 04:25:22 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mN3cwJ6s
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798431922;
+	b=sa071ZhDXKHaQAJZiyv8/3yLFaz/Pk88TqW55lYNA9EGdhyebMR82H6ZIkn2At0wwckP
+	 DA05nVn5pkAaM8LOtuufoZSvwnCAKS12mH9TjQ1ZgnSmQW75+epypJdZpgsOlAoe5jtfG
+	 lcWrpiTCpdpP73vM1tyj2MXDy9Eyb7v3hiIpXIG2AWFXeZpI7c3wWk9x2TJLCo/6wYqKE
+	 JCvsNv47BplP2RAXW5uXTHrfVeXsm5UOpMBazwBjwqyRYDo16wHYFHCYha/ZXFCvqVvRF
+	 5KnMvuUoP+oc8T/cQnZ46LYZEXHZihg+GiJmQ/1ibT7u01pTHFnorqXXQx28HmTKjrg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798431922;
+	h=DKIM-Signature:Received:From:Date:Subject:To:Cc:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=b0HEnext/vZxfERkssGNAX4Pqu86uvspVo2zjsUHOTM=;
+	b=GO0iTvFYJh5JeJ3e+YDEW0OxogfykSfHuLH74iW48yMdACLqf9xHt4YWnH/MYsTql1C5
+	 LqXzM0X9azVhL8g3Il0taMo7fWlaaFfpn46FTIwrQTzECa53GV8PyyDpubBrPIu+1x/0W
+	 aqhUyN6/ja9I5HbnvqENGrkjux6nDoEHjrbGXUUQvWFF63yNecC/s/T9k9SlE2vHDun+O
+	 sArGwOy+FFc8UBVcF9TKmFBFPMPT82a6LCHVGkWHDMHFdR8uscI4Jwhlfl29yet42909Y
+	 uUEJ5hRmuu19mAvXbHd724/uk/A/uLTGKbM1ADpAKJaPKjsOHqvZ2WFgPDkCF9DCytA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8BE7606A31F
-	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 04:25:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8BE7606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DS1BMFxH
-Received: by mail-yx1-f43.google.com with SMTP id 956f58d0204a3-68081eb31cfso3670865d50.0
-        for <stable@vger.kernel.org>; Sun, 27 Dec 2026 20:25:16 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798431916; cv=none;
-        d=google.com; s=arc-20260327;
-        b=adlbKlDIQlytPACO24miQtd0cFTXlmea9Hnk47afuvNaedwjtoIDBjJha33UejoBYm
-         J2R5xvlaVsPMwAW0y/2ibhMNFlT1s+j4CZDIBLFt7XV/MaF6KJEBqN/K7LzxX/4mBOgz
-         O0NEzh3GzI6mGZ/zh5rRbun9npmSdv6iMzIyWJnTrfsmc8NW9MZAPHp4SMRbJZJCpCfe
-         0H+ewnMJ+5vkEM+EOc9EUW3p9NN3gwzPMxd1zVMZC7UHQu0N7XuL5dhTaiJfA5Gn32ls
-         TMFcIpfDgY54LWLg9aLj2SfCe0+m8ja+I15VlHpMJDVsk/hbZiYUl00rDKZWJ13CoRYh
-         TayA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=to:subject:message-id:date:from:mime-version:references:in-reply-to
-         :dkim-signature;
-        bh=ooFJnV+q4FoyoCQwv7R7+fAJmcGJrUImrVxRtCS++cA=;
-        fh=tj16uX3j0NcfIASDEtCap3iP8pkZHVdUfEuG2pWuBYE=;
-        b=TQOaVTCZ8cTUyudpWA334ulbm8DRPzoVKNKSCMKVdD6FmQ4LL/30hNekXyC+ZLD28i
-         8D7H/AxYVaqVuoxtHdhW1bgQCaN1q/EA/I2oo+JV5lw8DQg4HfsmTrpKajvxLdIMdDBn
-         eU+lW53duzR3FyHohavlZAXzXMiN7rqlUDnlEbvjjiofliDF8RS/VGChComHXzk1xtpS
-         fywOY0xQp0HQIN0imGoRNVxIPzmRKePfXEEihw3KaNvETbcdXLIN8jwUZf4zPq2f1Wj2
-         CadumhtzptLq4D6Di/wf+NIQNsVcxmQbhVVAUD8LsxPfMmG1ySSGM0temuRK5JRUTYZy
-         MJyA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798431916; x=1799036716; darn=vger.kernel.org;
-        h=content-type:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ooFJnV+q4FoyoCQwv7R7+fAJmcGJrUImrVxRtCS++cA=;
-        b=DS1BMFxHOtqJZ4l8Mh1TyhQ+3A+dSPRKS9dvfVOPdmHUkHkfGpte+c1CufZ2PeYuXp
-         1GNDtC2ZDuQNdmMxjZq5cBUGcMI5c8/+H92VHR9ctIZkfwV5qCpJUh/HWHGLDEfIU08T
-         1uuVQgWjLs4+wE46MwwdnsJKY1TnBncI/Bd9DBpL8VV3+L7sV9tT9rKqSrMd+QUEXuIi
-         abKYa5yeXB1LjDbIuasTTGQd27DPrmwznHOgVQQTNrebHydrmol4Dvz2BLOvCUa082Yh
-         YP1q7ZtdKEXQtMQMyEOunykej45kioBOUpib2XmbNEerX5tt1UZl9bcwiMSGJUg3gOrP
-         GkSQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798431916; x=1799036716;
-        h=content-type:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=ooFJnV+q4FoyoCQwv7R7+fAJmcGJrUImrVxRtCS++cA=;
-        b=jlBaVTpSwa5wcmz9hs80r88j5ZIoTiPRSyomc2EnNG0dX4B6n4IM8jJ+zbib9FLThw
-         CAwm0MeGzUgNERVCY3iQtqkQnuAA7hITB93pXokxjuCamnEntnPLiFOh78ZmQL4ZWcmb
-         W7ZFXJgAvb6keUe0dsK06DvWo5YrpejJQarzNpiVSCzlJavrjNO+QuhCpkYkho4tkHCn
-         CB8opPQ4RooXN2bEMA+ts20oMa1rBz5SjXaCCybpAUvqx6LfNIDb7+4S+9OGgNbnmsv4
-         Qp+lrsHHEs4SIeEpcKVENN6gGHFVy40gB7QjYgeBzfJ0rAtscajs+kumzu+ID8axDywd
-         NYaw==
-X-Forwarded-Encrypted: i=1; AL+hErEPVVcywRaSWtv6ViwOfbSxsuGtZqKVmxOjuf4kX/qJQrCSzh8ltkR5zEmUzrrjO00wzikO0EY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHl81QCW4zyZN0VfURQUG1qw+xuGsuve2tkUY8AaaiPQy1T1/HF
-	Bt00nR5MQB5HR9vX0EhcULAYmZIGo40gzguyTcUqk6Jj9r1UZPG/KcCVL9NI+tCEFj0E3WaA9M1
-	7BQB70nX6pjPvlyUUm+aA7dW9IwTsGCY=
-X-Gm-Gg: AZFdTZdXG/bQb6bT/DZDvjYPWANb4KhAy0CKmmTh97JdAP9WkOuroHIGg+ahrcWKtcs
-	0c3SMFF5OFr7IVWtqam1xw6LdcyzUFqXgI9bbrry9kEIhEXIW9niD8FjXSJG4qoy0hVsGxzmXDd
-	xmqDZBaWus3083KNRCHnvyEP0qwc7vwS9uLskGHeWJQampPbbr3Ovi/32q9nLR88wrFyBoAQiuZ
-	4Zx39Jp8PeDkBNcMxA+J5wYNXvTwgPu0shQnR3/hHX9Q5Ve5LuPwPdUwZj7x1pPJK/FK1GXZ/92
-	ftsXOm10jhz9YZvIQnHit2aQ3y+rGf4nv1ZCYoS9MqCJuIpM5G+u0KbNnOpJIQJTcH7Hhet2hWI
-	+u8Mk8xTIqAqTTCKrgPGABRkS5sfRI/23Z3DZSxOuyzw/cL9r+dOJ4vXaYAORMJQBZAPcGH2vr/
-	Pww2O5SiM2Uqy2JAq5mtd1BUE2xFOTk3VxR7zrUmjTQMAXPvfbuCu5O1LcxWfwdrMgD20HvqOtD
-	DgxmBwpVnCx0OZtyxvJkKVKhRYUvBORgLp5OuWlogQ=
-X-Received: by 2002:a05:690e:a43:b0:682:565d:f584 with SMTP id
- 956f58d0204a3-682565dfd5amr1026162d50.95.1798431915534; Sun, 27 Dec 2026
- 20:25:15 -0800 (PST)
-Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Mon, 28 Dec 2026 05:25:14 +0100
-In-Reply-To: <179828493221.3287.13577670663713795617@kernel.org>
-References: <179828446712.377.14245712116673847307.ovpn-tcp-ulp-v1@b4> <179828493221.3287.13577670663713795617@kernel.org>
+	by smtp.kernel.org (Postfix) with ESMTPS id 68A2C1F000D9;
+	Mon, 28 Dec 2026 04:25:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798431922;
+	bh=b0HEnext/vZxfERkssGNAX4Pqu86uvspVo2zjsUHOTM=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=mN3cwJ6sTP/PDo76waD28GYjpkMYXk0c9Q2fED7NHK42xJi1thxL8WaVLWsKUQiWd
+	 DpZ68I3XgeT2qV3G4LTQZUx+8TQfmTiW2aFGha9m7ggFI3YV9nWsXPUPVCyPdsTKkd
+	 6aMoobiszyXEaYnrPnyZmHojTesoFG/d3AsblpStMWHcm7j8UzYoc2doJkdUseWo3Y
+	 9cTQcaKb7d8/x5VbmU+okYE52lFbH1E3n3F3tmQVZcOoIounhHruN3TpDjhiAMwnZT
+	 +cpAUL3Nl+F6SrJJmWoVfxM5N7hiB5EZYsGWzx4ttXT69GANrCZg95mTq08McDETGx
+	 B7B8VENbW1+xg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id B1E1258275;
+	Mon, 28 Dec 2026 04:25:20 +0000 (UTC)
+From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
+Date: Mon, 28 Dec 2026 12:21:04 +0800
+Subject: [PATCH bpf v2] unix/bpf: fix wait loop and ingress_skb check in
+ unix_bpf_recvmsg()
+To: John Fastabend <john.fastabend@gmail.com>, 
+ Jakub Sitnicki <jakub@cloudflare.com>, 
+ Jiayuan Chen <jiayuan.chen@linux.dev>, 
+ Kuniyuki Iwashima <kuniyu@google.com>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Simon Horman <horms@kernel.org>
+Cc: netdev@vger.kernel.org, bpf@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Message-ID: <179843191967.388.7807124409604389024.unix-bpf-wait-data-v2@b4>
+X-Mailer: b4 0.16.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -109,48 +94,175 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: bin luo <luob87709@gmail.com>
-Date: Mon, 28 Dec 2026 05:25:14 +0100
-X-Gm-Features: Aa3M54porLGR-hpOUokpvUStOv9_WETTPYkJUhQ-tbkCQ21fMz7ZUmZnMBVO70U
-Message-ID: <CALa7h7G4EGGL-VdRORkyUebHD=jb7Qm_yBCUUNr6d0x-5XXupQ@mail.gmail.com>
-Subject: Re: [PATCH net] ovpn: disallow TCP ULP stacking on ovpn sockets
-To: netdev-bot+sinfo@kernel.org, Bin Luo <luob87709@gmail.com>, 
-	Antonio Quartulli <antonio@openvpn.net>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Neal Cardwell <ncardwell@google.com>, Ralf Lici <ralf@mandelbit.com>, 
-	Sabrina Dubroca <sd@queasysnail.net>, Kuniyuki Iwashima <kuniyu@google.com>, Simon Horman <horms@kernel.org>, 
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798431919; l=5483;
+ i=luob87709@gmail.com; h=from:subject:message-id;
+ bh=JxWZWjN9wiozlyWp3vLDNB8YzTSD9ML+U1QIufMy4tI=;
+ b=hsO9o2d9bItE8q6FL/SesRw3p35crV94agehKGMpzuzt8JUKaB8I+5W+Jr/5+X9pdlHA3nuKO
+ amITpq0nLcdD4CHmhXR4R2+drc5dtvYAAWE/mwkmxABJvDK4go1d5mV
+X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
+ pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
+X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
+ auth_id=1739
+X-Original-From: Bin Luo <luob87709@gmail.com>
+Reply-To: luob87709@gmail.com
+Content-Transfer-Encoding: 7bit
 
-This issue was found through static analysis and manual code review of
-ovpn's sk->sk_prot swap/restore lifecycle against TCP ULPs.
+From: Bin Luo <luob87709@gmail.com>
 
-It was reproduced at runtime on v7.4-rc4 in a KVM guest over loopback
-by attaching an established TCP socket to an ovpn peer, installing kTLS
-via setsockopt(SOL_TCP, TCP_ULP, "tls") with TLS_TX/TLS_RX keys,
-sending a payload with MSG_MORE to leave an open TLS TX record,
-deleting the peer via OVPN_CMD_PEER_DEL (which restores sk->sk_prot to
-tcp_prot), and closing the socket.
+unix_msg_wait_data() has several issues when waiting for data on an
+AF_UNIX socket in a sockmap:
 
-This bypasses tls_sk_proto_close(), leaks tls_context, and reliably
-triggers WARN_ON_ONCE(sk->sk_forward_alloc) in inet_sock_destruct():
+1. unix_sk_has_data() counts psock->ingress_skb, which sk_msg_recvmsg()
+   cannot consume. Worse, because unix_msg_wait_data() leaves ret = 0
+   when unix_sk_has_data() is already true on entry, a stalled egress
+   redirect in ingress_skb (or data racing in after sk_msg_recvmsg())
+   causes unix_msg_wait_data() to skip sleeping and return 0, making a
+   blocking recv() fail immediately with -EAGAIN.
 
-  ovpn0: deleting peer with id 1, reason 1
-  ------------[ cut here ]------------
-  WARNING: net/ipv4/af_inet.c:162 at inet_sock_destruct+0x5d8/0x7e0,
-CPU#0: ovpn_tls_qa/95
-  Modules linked in: ovpn
-  RIP: 0010:inet_sock_destruct+0x5d8/0x7e0
-  Call Trace:
-   <IRQ>
-   __sk_destruct+0x76/0x6d0
-   tcp_v4_rcv+0x333b/0x3d00
-   ...
+2. unix_msg_wait_data() sleeps once with an if instead of looping until
+   data arrives, the socket is done receiving, a signal is pending, or
+   the timeout expires, and it only checks RCV_SHUTDOWN before waiting.
+   As a result, a blocking recv() returns -EAGAIN instead of 0 on peer
+   close, -EAGAIN instead of -EINTR/-ERESTARTSYS on a signal, and aborts
+   early with -EAGAIN on unrelated wakeups such as unix_write_space().
 
-With the patch applied, both stacking orders (ovpn->kTLS and
-kTLS->ovpn) and concurrent attach vs setsockopt(TCP_ULP) races are
-rejected, and closing the socket produces no warnings.
+Stop counting psock->ingress_skb in unix_sk_has_data() (matching
+tcp_bpf and vsock_bpf), loop in unix_msg_wait_data() until data is
+readable, the socket is done receiving, a socket error or signal
+arrives, or the remaining timeout runs out, and return the proper error
+code to unix_bpf_recvmsg(). Consume sk->sk_err via sock_error() while
+holding u->iolock rather than falling back to __unix_recvmsg() so
+concurrent readers cannot race on a transient sk->sk_err and end up
+sleeping in __unix_recvmsg() where sockmap ingress data is not visible.
 
-Thanks,
-Bin
+Fixes: 9825d866ce0d ("af_unix: Implement unix_dgram_bpf_recvmsg()")
+Cc: stable@vger.kernel.org
+Signed-off-by: Bin Luo <luob87709@gmail.com>
+---
+Changes in v2:
+- Consume sk->sk_err via sock_error() under u->iolock in
+  unix_msg_wait_data() instead of peeking sk->sk_err in unix_rx_done()
+  and falling back to __unix_recvmsg(), avoiding a TOCTOU race where a
+  second reader could enter __unix_recvmsg() after sk_err is cleared
+  and miss subsequent sockmap ingress data (reported by Sashiko AI).
+- Link to v1: https://lore.kernel.org/bpf/179836951293.383.12356678661470254797.unix-bpf-wait-data-v1@b4/
+
+ net/unix/unix_bpf.c | 71 ++++++++++++++++++++++++++++++---------------
+ 1 file changed, 47 insertions(+), 24 deletions(-)
+
+diff --git a/net/unix/unix_bpf.c b/net/unix/unix_bpf.c
+index f86ff19..82d6b39 100644
+--- a/net/unix/unix_bpf.c
++++ b/net/unix/unix_bpf.c
+@@ -8,31 +8,53 @@
+ #include "af_unix.h"
+ 
+ #define unix_sk_has_data(__sk, __psock)					\
+-		({	!skb_queue_empty(&__sk->sk_receive_queue) ||	\
+-			!skb_queue_empty(&__psock->ingress_skb) ||	\
++		({	!skb_queue_empty_lockless(&__sk->sk_receive_queue) || \
+ 			!list_empty(&__psock->ingress_msg);		\
+ 		})
+ 
++/* __unix_recvmsg() doesn't wait in these states. */
++static bool unix_rx_done(struct sock *sk)
++{
++	return (READ_ONCE(sk->sk_shutdown) & RCV_SHUTDOWN) ||
++	       sock_flag(sk, SOCK_DEAD) ||
++	       (sk->sk_type == SOCK_STREAM &&
++		READ_ONCE(sk->sk_state) != TCP_ESTABLISHED);
++}
++
+ static int unix_msg_wait_data(struct sock *sk, struct sk_psock *psock,
+-			      long timeo)
++			      long *timeo)
+ {
+ 	DEFINE_WAIT_FUNC(wait, woken_wake_function);
+ 	struct unix_sock *u = unix_sk(sk);
+ 	int ret = 0;
+ 
+-	if (sk->sk_shutdown & RCV_SHUTDOWN)
+-		return 1;
++	if (unix_sk_has_data(sk, psock) || unix_rx_done(sk))
++		return 0;
+ 
+-	if (!timeo)
++	ret = sock_error(sk);
++	if (ret)
+ 		return ret;
+ 
++	if (!*timeo)
++		return -EAGAIN;
++
+ 	add_wait_queue(sk_sleep(sk), &wait);
+ 	sk_set_bit(SOCKWQ_ASYNC_WAITDATA, sk);
+-	if (!unix_sk_has_data(sk, psock)) {
++	while (!unix_sk_has_data(sk, psock) && !unix_rx_done(sk)) {
++		ret = sock_error(sk);
++		if (ret)
++			break;
++		if (!*timeo) {
++			ret = -EAGAIN;
++			break;
++		}
++		if (signal_pending(current)) {
++			ret = sock_intr_errno(*timeo);
++			break;
++		}
+ 		mutex_unlock(&u->iolock);
+-		wait_woken(&wait, TASK_INTERRUPTIBLE, timeo);
++		*timeo = wait_woken(&wait, TASK_INTERRUPTIBLE, *timeo);
+ 		mutex_lock(&u->iolock);
+-		ret = unix_sk_has_data(sk, psock);
+ 	}
+ 	sk_clear_bit(SOCKWQ_ASYNC_WAITDATA, sk);
+ 	remove_wait_queue(sk_sleep(sk), &wait);
+@@ -66,29 +88,30 @@ static int unix_bpf_recvmsg(struct sock *sk, struct msghdr *msg,
+ 		return __unix_recvmsg(sk, msg, len, flags);
+ 
+ 	mutex_lock(&u->iolock);
+-	if (!skb_queue_empty(&sk->sk_receive_queue) &&
++	if (!skb_queue_empty_lockless(&sk->sk_receive_queue) &&
+ 	    sk_psock_queue_empty(psock)) {
+ 		mutex_unlock(&u->iolock);
+ 		sk_psock_put(sk, psock);
+ 		return __unix_recvmsg(sk, msg, len, flags);
+ 	}
+ 
+-msg_bytes_ready:
+ 	copied = sk_msg_recvmsg(sk, psock, msg, len, flags);
+ 	if (!copied) {
+-		long timeo;
+-		int data;
+-
+-		timeo = sock_rcvtimeo(sk, flags & MSG_DONTWAIT);
+-		data = unix_msg_wait_data(sk, psock, timeo);
+-		if (data) {
+-			if (!sk_psock_queue_empty(psock))
+-				goto msg_bytes_ready;
+-			mutex_unlock(&u->iolock);
+-			sk_psock_put(sk, psock);
+-			return __unix_recvmsg(sk, msg, len, flags);
+-		}
+-		copied = -EAGAIN;
++		long timeo = sock_rcvtimeo(sk, flags & MSG_DONTWAIT);
++
++		do {
++			copied = unix_msg_wait_data(sk, psock, &timeo);
++			if (copied)
++				break;
++
++			if (sk_psock_queue_empty(psock)) {
++				mutex_unlock(&u->iolock);
++				sk_psock_put(sk, psock);
++				return __unix_recvmsg(sk, msg, len, flags);
++			}
++
++			copied = sk_msg_recvmsg(sk, psock, msg, len, flags);
++		} while (copied == 0);
+ 	}
+ 	mutex_unlock(&u->iolock);
+ 	sk_psock_put(sk, psock);
+
+
