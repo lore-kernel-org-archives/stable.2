@@ -1,96 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798455565;
-	b=b4+rANB91f3E8esz7HTPJFATXxoRw3nk9gbd5dboTixWeTkrKjat2fY7R9N+mkQfNXw6
-	 QBRYB2/cwFc1jiiaLOuNaKi3CEVqcUkHqNR58iCH2vYIqjyxEMzrOVSjd1OY5x+7NlZCa
-	 qesUGUJH8HKYxtPeLCUbKsTLuee22kqIuReFccG06tLIIfmJFR1ddcy/cxdL0ZvWSvKm/
-	 jxQltwp5qo5+XDb5RMGuZCUAGlAu5qC9P2lJZX/1ImypqhJeW/PJ4HrYh+FMXt/wB5T++
-	 hP4lDZiHHE7mPmYkFFEo6gu8Wwb8FaCO0hEsKxnw36/LALukHtylQMhtZE1t8TVQOww==
+	t=1798455646;
+	b=T93KqTqybL0Arva5BKh5zxcF98gShOOU7dQ654NPlkPNxCAg2208I0R0VUhP+oScqf2l
+	 ypFgVjhWFEO+YbH8vSlDGqeajkbdmwX8K0FUtsyz7ZINfZvqDaZULJmN7pHuOlGj7YqLG
+	 D1YvDGDL4zVJgkvmwZ8iBAnFZpLZhIwBn3KhnEtYWwWoQKfbj1fel6hNmyLgCS6pacKFk
+	 BDSx/Bg172YtMOzefyWLsgYLnXmeW90YBdYqOyfEZikmasFIzjmjuYaMRAqWZn7+JiXvc
+	 9s0XFAW1KXD+NF9PTvzX0pZXovfcSzf0bG4smx9/s/UtpxwJu8bdSTJuPKft3zOT5oA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798455565;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=y/rcDnTnwEc6xNYn0bBmbcLW1aJuaR58mKHwkjTYhs4=;
-	b=fhO3+wAbfhEOI3wmQMWCpL1oTKQgdxgnEapFnYF9L/x9iD/whLz+sd6bQkH/e1vHfUAX
-	 FpvGgLhM/y4hP2zL0ZiqW+DJuQnUZqlkERf6FXIJ6ITRLpRCPe9/c3F5jfFAb95iFp9K0
-	 XQmoVBHSbBUGZx/3+uubzJV0rOgxsL8ssvUf+Sy6vkS1UzLOpjdFWVXvcwr1TDWgL+zM8
-	 Avq7a2wRGjWHhXReZzVqjdBcCVNfvuOpfCtQM5Ogwqz/bWeSilf688TsZ8Ma/EznzvGLA
-	 Dnwd+llFTGwwyyGxz0ecHiNKTEHD5FghuyWYPeqL6YjazlUR5PzfYPQbF1IFF3TVdNw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798455646;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=R1B03Abx8XYDFx703RaofyvqnxJg1HHxd/pIQ3oEKj4=;
+	b=xuHgeelnzNi8KJBPXds9Zu2vviFfJFZWfKXamKm+aXumSSHTAhC0I9S7gzGV5yYtcSp7
+	 v+hYtz5CHFxCPB47t7+HEOXB1RKf/oqq4CGDf9JSipOy4/cwx9tXQUSyXPxAZrJ4mxyq3
+	 Xdtukc5ztAO9+4cpgEZyk2CydEWi5CjbPBhLBVfQopya9WtyoCUGU8Pkf9zkl/UR/pudz
+	 KwZqiEM0GwOm12ryInw3KVubxd1ssZNY8t0nEO9oMmFytdZtKgs1kFBf2xbS1cjXg2u8C
+	 gnwDqFeVjkyKl78g5KX0Gy1ePa6pSt0gQ0dM2R6KpxVNxk8CXtHnDKIdgXsOlKkd1ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=78researchlab.com;
-	spf=none smtp.mailfrom=78researchlab.com;
-	dkim=pass header.d=78researchlab-com.20260707.gappssmtp.com header.i=@78researchlab-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Z0ZbyVEu;
-	arc=none smtp.remote-ip=209.85.216.52
-Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=cbizKO7h;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Bm8FM5lV;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65066606A31F
-	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 10:59:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65066606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=78researchlab.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=78researchlab.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 373C0606A683
+	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 11:00:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 373C0606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=78researchlab-com.20260707.gappssmtp.com header.i=@78researchlab-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Z0ZbyVEu
-Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3bc6a363646so651085a91.0
-        for <stable@vger.kernel.org>; Mon, 28 Dec 2026 02:59:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=cbizKO7h;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Bm8FM5lV
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BS7pN8T571514
+	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 11:00:44 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	R1B03Abx8XYDFx703RaofyvqnxJg1HHxd/pIQ3oEKj4=; b=cbizKO7hirOWb+2S
+	wo1oc3r8e2aoHroo7oPs1E4nElpanl7+5zmxZMpVcYIs4YWC+kCMgwUgZnllDVfe
+	k/vlkW6VFpAsaliTvRirlXew6aYaTKYDmq7IcbyZyi4Px3z2Uoaod2dgQa+V02Mo
+	yFcAem8pA/fYLgNavwywzVIWt3lS40kqsO5XgEVgUBJ8xlbtehJj5RbR6DcZfUgO
+	+oQCP9i2gnf0GQQcJifWFrmJvFyawXWryDeq3DSQ1vXXB9Rzo70xpl9eVYT46awg
+	zNP5GdEkXXQ6jYffjLPTpOBDnFnOJkEsvLn1UouHIJTcKRkKPu6S0O30M7UiOkmb
+	zJcF7Q==
+Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jt6rjvtmq-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 11:00:44 +0000 (GMT)
+Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f716ab12f6so66829205ad.0
+        for <stable@vger.kernel.org>; Mon, 28 Dec 2026 03:00:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=78researchlab-com.20260707.gappssmtp.com; s=20260707; t=1798455564; x=1799060364; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=y/rcDnTnwEc6xNYn0bBmbcLW1aJuaR58mKHwkjTYhs4=;
-        b=Z0ZbyVEu4IbC0CngpOsjf+sU6oZX+CgvT7iIEtqgAu1j5ES2d6ezSrU77tDJ8WUAmw
-         7jo6hM3aSjBolDeH6jo9+mfK2sR1D7YW50GgG4kQnBN4VJLPw9ZmwYEOzcdVEqIj2BPx
-         +OTsWMnC8GdGUyVuy2ggssEwEDm3Zhsj2vqPZfNNX0CHaMR7l08RxlFZJoLDt+wGAnLR
-         zvQ4N/Gj5UC4G8xAa1Lxuxekvb3m4twPkFm1q7NuXel9/KCKd1zzVPZd4/0lP1OXqIJ3
-         o6OBjBbuni7JW19wDHJnKeDSRY3IwksnRcYGdf/CWy1LdLsmszUq39NsNi6tFep1nZNm
-         X+jg==
+        d=oss.qualcomm.com; s=google; t=1798455644; x=1799060444; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=R1B03Abx8XYDFx703RaofyvqnxJg1HHxd/pIQ3oEKj4=;
+        b=Bm8FM5lVCAYkZFoRta6Fp67Sd69UqRs1ftPBkJJYM8RDOmGUvtA1CAUSq7v3nmOkv8
+         gmKu++iUYMJOgGNITFAglHkV6goBzdM/GIQi9PxPsVvs6rr09mpjtVbgx08hnnfFagNz
+         JL0+T7JWogZEy1DfIFJz1H3DjSk5yND1zJpzzllrmQofkVtkiz71clqZsUTt6hJM0SqY
+         AVkQz3l76VOLJkyCfJSV0vtSuvyYZRfRhY1r46GsuVDaS0FHTfSJPNs1WztawgTx5Z9u
+         NJW9I8wH9WraOP7Mx5l2B1K73gHtD1chm2H+fFNNQ9eHIX1PnRVgLQfevZMaTUwumObM
+         a3Qw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798455564; x=1799060364;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1798455644; x=1799060444;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=y/rcDnTnwEc6xNYn0bBmbcLW1aJuaR58mKHwkjTYhs4=;
-        b=nI4U93AlPQwzQIhIRpqiIBldFd7IErUUnFUQmy2P12S2MWxfbEC2SkT5LqTLqDNta6
-         r8dsh2duyF8SlWGbIOVOszxpORlCjvyNJ5k3Y9Z8VMt0z/eVBio27z7B+//WAweW6mk2
-         o/ZDsy08z4CAM/uK+TiHBMm9RB8oE76rcOXR8uYF3qcxGY9tbL3N7PexAAPr9zrewv2m
-         P3a6XYBRZFbsFVZqECagpdQKDHRNGEXZ/6JCTuuL6wWg/9VqCh2jUY6aMejlFFnZlpup
-         avyYWGhKXXPNLvxgKfQufguiwHBoikfUjtsivSRxKevI4SRi9gMAq8vVC4AG4uwSQdjJ
-         gp7Q==
-X-Forwarded-Encrypted: i=1; AL+hErEVh7jW6XpFtxWk/kkuQQiPUOXTOOW8YUyCuaD2TLqgi79uLBEo15JlQT5JaZScKe+OzQuOx0Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFYWlbl7h1RE9pEkVzVFmEpCiov/J5GZxYzteXwsKWHB84x2QuM
-	3hZh9DY2H7hNcMRGbXsanHCzS1+7iUZcO10qf22idRtTrAbEOA3QhpMP/G0aU7OjM54=
-X-Gm-Gg: AZFdTZdh4J8OD80/v4EohT3EK+N2WAJPr/rA5w2NAqcMfoYReekyOunypc66XmSAGE4
-	I2JAcQx2w+COTq1L8YJnWQNmvgvTpEhN6mSP1fnpMJdWlzd8wAiFM38Dj3YqM/dZ6Jm6f/hg4iA
-	Fxdbc2PW78qpEwFS5TV7rUz/QKAynXPPT/wsjEGiRcsHr6Up0aDwkUNwAKDO5NYKSJD1ppusfqR
-	vE1AXv3Lj6Zu318VZobE/BM4iScc3s/1HduevrfyLtXFhOoYz8cxkqb3tcvfCID0+any9DmL3g5
-	63woJYf2Cx22rGRgjlVFlCEzl0tPbQJr8Q0TZ3VqF/oTYAKQfRc5x7i6QXlWXQDe4+1y2KoPlyX
-	etdythEsU0BqZDzl5z9gN4xpJDpN14YbwE7m2iPjCJXXMo40OsP8p/W7IJ1IDX0LNS6W0U8Lj46
-	WB0QXTgmot/3WAT3dz4jpE7a5Y7soz34R6NiQvzzOTLSB5cKoW5yc1PBh/kIG+rOrwVP0g4chPf
-	Dty6CSJ62feDEQQJLnc1zStSZOVaHd80n4G/bQlQ9OWIApvktdyc5dihKhxie/Gug8YiqWioWM4
-	uV9fXlCTzXocsvZ7H2F88GlFwqwPFXNMaQhcHr2k3p6uR9ySVxRY97SKISV0jVg4CGJZGc+Q95l
-	WBxyNV71ZbTQZQH9qhg1Edu9N7KuuMJ5wh2YnzM7iohI=
-X-Received: by 2002:a17:90b:3c83:b0:3b9:7033:7df1 with SMTP id 98e67ed59e1d1-3bbbb7d8e60mr14430701a91.57.1798455563637;
-        Mon, 28 Dec 2026 02:59:23 -0800 (PST)
-Received: from Dellsktop.tail980dc7.ts.net (mail.purplehound.io. [59.15.227.117])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bba839b713sm21269916a91.4.2026.12.28.02.59.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 02:59:23 -0800 (PST)
-From: Yonghun Shin <choam2426@78researchlab.com>
-To: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Tom Talpey <tom@talpey.com>,
-	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
-	Ian Bridges <icb@fastmail.org>,
-	linux-cifs@vger.kernel.org,
-	stable@vger.kernel.org,
-	Yonghun Shin <choam2426@78researchlab.com>
-Subject: [PATCH v3] ksmbd: charge RDMA writes for the data they transfer
-Date: Mon, 28 Dec 2026 19:59:07 +0900
-Message-ID: <20261228105907.465-1-choam2426@78researchlab.com>
-X-Mailer: git-send-email 2.47.3
+        bh=R1B03Abx8XYDFx703RaofyvqnxJg1HHxd/pIQ3oEKj4=;
+        b=BqNGIIrF9nxh4qsxA1y13j/zXnnev9z62WG4jJVfADQHJZ9usRfPVkd+0j+GBHhZ0H
+         sCU5EA5cX8JrE9P2YnHy9qj5zZauYDLjCtEo+KWw0P63zi6Wo3W9ay3bRgYxstF2J0hj
+         hwu5sZJ+a6ko4ltadKzBA0ummhdcuIoHAbJWM9ak1epM2QwNVzXhvYRUPH/QTGBoXxHz
+         ZZQ6SGRCPG8JnznauBkP+BuN15inZyjSAOySLctNgzcP31qS4nKYfKujIuNmPwA85gS4
+         IHqroFEmyE5mdWZcuH/apEya86m+BT1j6wGu+kny3fLaysyrWKR/YSmDtAvNYlo5hljo
+         prlw==
+X-Forwarded-Encrypted: i=1; AL+hErG+QPk7Y5e2xcS4YFdXnbKmXzWzYxK6pvJZptzBN5o3K01fr0Yvhs2QA6BcFwSVZutMLAY7aYA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGmOc028VtwKV6IdzDF5fD2Ndn7xvzuu0fnrpbHpn3MAAX73MIz
+	XKJzo9Dp54fgWR7EPQd9yBVlmPsc40Ma3W3A/vvykyUft6/OTsBek18ScOmYJIDEnyLKEaJNdSX
+	fv4WN6be97OHVGRxs98Bvsbx9KoX4eNmIkhqPpcjN5DLe1LkbP60k4b3uInkPwDbAOII=
+X-Gm-Gg: AZFdTZeYnEZE6r83SeQDgXXMYqVaLIvbRirjBpikQEnwCQ2dab4QQV9Qne/m+gARvQx
+	Zyo3GP4MG1QbZdwsqopbl3vOwKmxyh4gFGyvGHE4LeF2P1ZXWeMHeEAzLl+4LHpqYcUH1y0yX5F
+	XuMaAbBzI5pKzCiQ5vmRyqtZNuJpYhMpGlmW+sOZ1j9kAQz49OSaxkYtv8jgfXTTRMf4TFAvtxo
+	k5CHGxmLj/RNB8VQKsdCQkcP3edjnfMpe2sgApF3CbE6AEGGOUEQA+TLx2xC5F8mO4OCS4Ozf1y
+	Baruei94ibQoiKv9Hqq7++TjJEow8tybDp2qCEq2jt59Lts6wgWNx9UElV5DNxo0XPCmS8rB3zz
+	yP/Eq1eqAzXtg9dagp6/FfcpFTH06iaThgmj1B2lFYfriwUh2FlPrF4+/ojP/cnicLJzN9Q9AU/
+	fEAnEfOrmEtPIG8K08
+X-Received: by 2002:a17:902:e943:b0:2ed:15af:d38c with SMTP id d9443c01a7336-2f771d4a9f2mr164922505ad.4.1798455643661;
+        Mon, 28 Dec 2026 03:00:43 -0800 (PST)
+X-Received: by 2002:a17:902:e943:b0:2ed:15af:d38c with SMTP id d9443c01a7336-2f771d4a9f2mr164921935ad.4.1798455643139;
+        Mon, 28 Dec 2026 03:00:43 -0800 (PST)
+Received: from [10.204.100.88] ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7457db1b6sm150473055ad.74.2026.12.28.03.00.34
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 28 Dec 2026 03:00:42 -0800 (PST)
+Message-ID: <9b15c52b-d8cc-4717-ab7b-a8dbb2d91784@oss.qualcomm.com>
+Date: Mon, 28 Dec 2026 16:30:31 +0530
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,157 +116,93 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 0/4] of_iommu: add support for "iommu-ranges"
+To: "Joerg Roedel (AMD)" <joro@8bytes.org>,
+        Vasant Hegde <vasant.hegde@amd.com>,
+        Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+        Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+        David Woodhouse <dwmw2@infradead.org>,
+        Lu Baolu <baolu.lu@linux.intel.com>,
+        Jean-Philippe Brucker <jpb@kernel.org>, Rob Herring <robh@kernel.org>,
+        Saravana Kannan <saravanak@kernel.org>,
+        Tomasz Nowicki <tomasz.nowicki@caviumnetworks.com>,
+        Eric Auger <eric.auger@redhat.com>,
+        Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+        Joerg Roedel
+ <jroedel@suse.de>,
+        Srinath Mannam <srinath.mannam@broadcom.com>,
+        Oza Pawandeep <quic_poza@quicinc.com>,
+        Lorenzo Pieralisi <lpieralisi@kernel.org>,
+        Bjorn Helgaas <bhelgaas@google.com>,
+        Alex Williamson <alex@shazbot.org>
+Cc: iommu@lists.linux.dev, linux-kernel@vger.kernel.org,
+        virtualization@lists.linux.dev, devicetree@vger.kernel.org,
+        kvm@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-media@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>,
+        stable@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>,
+        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+        Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
+References: <20261120-add_iommu_ranges-v8-0-d90486973b73@oss.qualcomm.com>
+Content-Language: en-US
+From: Vikash Garodia <vikash.garodia@oss.qualcomm.com>
+In-Reply-To: <20261120-add_iommu_ranges-v8-0-d90486973b73@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDA0MiBTYWx0ZWRfX8zvz0558ifHc
+ 2Pt/U0RqV+GhYoCg316F+BNmFDLS83AcbJBCA+4LDKkSdn2yCadQUpF21RWuTZDmRU2NzV+zKWW
+ a1XNsdXnNPmtG2xJrs94lOBrRky/hsc=
+X-Proofpoint-ORIG-GUID: ipPdFGf_Du1S1Ej3jNEkkcQhF12Wdjod
+X-Proofpoint-GUID: ipPdFGf_Du1S1Ej3jNEkkcQhF12Wdjod
+X-Authority-Analysis: v=2.4 cv=DYGCOftW c=1 sm=1 tr=0 ts=6b32415c cx=c_pps
+ a=IZJwPbhc+fLeJZngyXXI0A==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=0P34rZEz5xlu6CPbOlUA:9 a=QEXdDO2ut3YA:10 a=uG9DUKGECoFWVXl0Dc02:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDA0MiBTYWx0ZWRfX2cvltFnRz4fW
+ LRaMY9kJaEpNdp5DW/SHsmesTS2AXaFzXfoT66+HjKKqKEU6/jX3RvfDVsYe6qyRN3Ku+K2huMZ
+ pQvM3kx0U1TH8Frx6p0BBDUiFi7xX3w1g68FpJLJrp6TjWwX3SPxJ/tLGba0RSFZYUMIKcodO/Y
+ jN4g3vELwzIMMyX1Wa9GUHl+PTzydXYxKfvzf0jd8OIXKMwA+Bt119LeZ7PmxsBs10e/JGBBSwd
+ bHbYpltlKqY3SRUcKqHCoyWcZDS8VhIu8NeaHs5Frv/mpwhPe8u4S/z+V5IIFVxeEZagDAHQv4Q
+ c2eISsOfKPAP28/B+ayy2NLFCQVMQEkCG3MktHFa2F87bO5hYBaBSvXizagVHer9dD8kZncsvoC
+ yuERyV/WGdYpwp7Joc9W+OW+zz/ZDSxhG563Zy2gMihMTIqrpKYiPMLiAQb/lQRRvrFU5S1nuUU
+ R2ODvje1JUEtXvJlLmA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-28_03,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 spamscore=0 clxscore=1015 malwarescore=0 priorityscore=1501
+ phishscore=0 adultscore=0 bulkscore=0 impostorscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612280042
 
-An SMB2 WRITE sent over an SMB Direct RDMA channel can make the server
-allocate up to the SMB Direct read/write size (8 MiB by default) while
-being charged a single credit. A client can keep many such writes in
-flight and run the server out of memory.
+Hello Will,
 
-For an RDMA write the client sets Length to 0 and puts the size of the
-data that the server reads from its buffer in RemainingBytes.
-smb2_validate_credit_charge() computes the required credits from
-Length, so any CreditCharge is accepted. smb2_write_rdma() then
-allocates a buffer of RemainingBytes bytes before it waits for the
-RDMA read, so the memory pinned by a connection is not bounded by the
-credits it was granted.
+On 11/20/2026 4:05 PM, Vikash Garodia wrote:
+> Vikash Garodia (4):
+>        iommu/dma: Keep reserved regions below the IOVA rbtree anchor
+>        iommu: Use resource_size_t for reserved region length
+>        iommu/of: Make OF_IOMMU depend on OF_ADDRESS
+>        iommu/of: Add support for "iommu-ranges" on a device node
+> 
+>   drivers/iommu/Kconfig           |   2 +-
+>   drivers/iommu/amd/iommu.c       |   2 +-
+>   drivers/iommu/dma-iommu.c       |  32 ++++++-----
+>   drivers/iommu/intel/iommu.c     |   2 +-
+>   drivers/iommu/iommu.c           |   2 +-
+>   drivers/iommu/of_iommu.c        | 115 ++++++++++++++++++++++++++++++++++++++--
+>   drivers/iommu/virtio-iommu.c    |   2 +-
+>   drivers/of/address.c            |   2 +-
+>   drivers/vfio/vfio_iommu_type1.c |   2 +-
+>   include/linux/iommu.h           |   4 +-
+>   include/linux/of_address.h      |   2 +-
+>   11 files changed, 140 insertions(+), 27 deletions(-)
 
-Refuse an RDMA write in smb2_write() when RemainingBytes is larger
-than its CreditCharge covers, next to the max_write_size check and
-before smb2_write_rdma() allocates the buffer. work->credit_charge
-holds the charge accepted by smb2_validate_credit_charge(), which is
-at least 1, until the handler returns. The refused write fails with
-STATUS_INVALID_PARAMETER like any other failed write: its MessageId is
-consumed, its response grants credits and is signed on a signed
-session, and the rest of a compound is still processed. Writes that
-carry their data inline are not affected.
+I have addressed your review comments from v8 and posted v9. Could you 
+please review and provide your comment/RB tag if good to go.
 
-MS-SMB2 3.3.5.13 tells the server to validate CreditCharge based on
-Length, which is 0 for an RDMA write, so this check is stricter than
-the spec. The Linux SMB client sets CreditCharge from the size of the
-write and is not affected. A client that sends CreditCharge 1 for an
-RDMA write larger than 64 KiB now gets STATUS_INVALID_PARAMETER. I
-could not check what Windows clients send.
+There are multiple media patch series which are waiting/blocked on this, 
+and this has been there for a while now.
 
-Tested with KASAN on ksmbd-for-next at commit 5e79ab209b4b ("smb:
-smbdirect: size send queues for RDMA I/O without MRs"), in QEMU guests
-connected with soft-RoCE (rdma_rxe). Without this patch, 250 RDMA
-writes of 8 MiB with CreditCharge 1 on a single connection drove a
-2 GiB server out of memory in 3 of 3 runs. With it, those writes fail
-with STATUS_INVALID_PARAMETER before the server starts any RDMA read
-(3 of 3), RDMA writes whose CreditCharge covers RemainingBytes succeed
-(up to 8 MiB with CreditCharge 128), and CIFS mounts with vers=3.1.1
-over TCP and RDMA work as before.
-
-The issue was found with an AI-assisted code review, and the analysis,
-fix and testing were done with an AI coding assistant.
-
-Fixes: e2f34481b24d ("cifsd: add server-side procedures for SMB3")
-Cc: stable@vger.kernel.org
-Suggested-by: Ian Bridges <icb@fastmail.org>
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Yonghun Shin <choam2426@78researchlab.com>
----
-Changes in v3:
-- Do the check in smb2_write() instead of in the credit check of
-  ksmbd_smb2_check_message(), using the code Ian suggested:
-  https://lore.kernel.org/linux-cifs/20261227214249.264877-1-icb@fastmail.org/
-  As Ian pointed out, a request refused there does not consume its
-  MessageId, gets no credits back, is not signed, and ends a compound.
-  I saw these effects on ksmbd-for-next with v2: after 20 refused RDMA
-  writes on one connection the client was 20 credits short and ran
-  out of credits after 8172 (8192 - 20) more ECHO requests; in a
-  related compound of CREATE, WRITE and CLOSE the CLOSE was not
-  answered and the file stayed open; and on a signed session the
-  response to the refused write was not signed. With v3 none of this
-  happens (3 of 3 runs each).
-- smb2misc.c is no longer changed, so the v2 notes on inline and pipe
-  writes and on DIV_ROUND_UP() no longer apply.
-- Retested on ksmbd-for-next at 5e79ab209b4b.
-
-v2: https://lore.kernel.org/linux-cifs/20261224011916.730-1-choam2426@78researchlab.com/
-v1: https://lore.kernel.org/linux-cifs/20261223015851.18336-1-choam2426@78researchlab.com/
-
-Sashiko's review of v2 notes that the check is stricter than MS-SMB2:
-https://lore.kernel.org/linux-cifs/sashiko-outbox-286714@kernel.org/
-That is still the case: MS-SMB2 3.3.5.13 validates CreditCharge based
-on Length and does not check RemainingBytes against it. I still do
-not know what Windows SMB Direct clients send, so the question from
-v2 stands. Tom, Namjae: if Windows clients send CreditCharge 1 for an
-RDMA write, please do not apply this patch; the memory would then
-need another bound, such as the limit on the bytes held between
-kvzalloc() and kvfree() in smb2_write_rdma() that Sashiko suggests.
-
-This patch only ties the buffers to the credits. A connection can
-still hold 64 KiB per credit it was granted (512 MiB with the default
-smb2 max credits of 8192), and nothing limits the total over several
-connections.
-
-Ian also noted that an inline write with too small a CreditCharge is
-refused in ksmbd_smb2_check_message() with the same effects. I saw
-that over TCP as well, with and without this patch (20 refused
-128 KiB writes with CreditCharge 1 left the client 20 credits short).
-This patch does not change it.
-
-Tests with a raw SMB2 client (SMB 3.1.1), over SMB Direct through a
-user space relay on soft-RoCE and over TCP, 3 runs each on
-5e79ab209b4b alone, with v2 and with v3:
-- 20 RDMA writes of 1 MiB with CreditCharge 1 and CreditRequest 1 on
-  one connection, then up to 9000 ECHO requests asking for 1 credit
-  each. v2: the writes were answered without credits and the client
-  ran out of credits after 8172 ECHOs. v3: the writes failed with
-  STATUS_INVALID_PARAMETER, each granted its credit back, and all
-  9000 ECHOs succeeded. Without the patch the writes succeeded over
-  SMB Direct and failed over TCP, and all ECHOs succeeded.
-- Related CREATE (no sharing), RDMA WRITE of 1 MiB with CreditCharge
-  1 and CLOSE in one compound, then the same CREATE again. v2: no
-  response to the CLOSE, and the second CREATE failed with
-  STATUS_SHARING_VIOLATION. v3: the WRITE failed, the CLOSE succeeded
-  and so did the second CREATE.
-- The same WRITE on a session with signing required. v2: the error
-  response was not signed. v3: it was signed and the signature
-  verified.
-- Over SMB Direct with v3: RDMA writes of 64 KiB with CreditCharge 0
-  and 1, 1 MiB with 16 and 8 MiB with 128 succeeded, and the data
-  read back matched; 64 KiB + 1 with CreditCharge 0 and 1, and
-  1 MiB + 1 with 16, failed with STATUS_INVALID_PARAMETER.
-
-Stable: v3 applies to 7.3.y (v7.3.11) and builds there with W=1
-without warnings. 6.18.y and 6.12.y have no work->credit_charge, so
-v3 does not build there. A backport that uses
-max_t(unsigned short, le16_to_cpu(req->hdr.CreditCharge), 1), the
-value smb2_validate_credit_charge() checks in those trees, builds on
-v6.18.71 and v6.12.123. I have not run the patch on any stable tree.
-
- fs/smb/server/smb2pdu.c | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
-
-diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
-index 3d4045176d..4d36a4fde9 100644
---- a/fs/smb/server/smb2pdu.c
-+++ b/fs/smb/server/smb2pdu.c
-@@ -10921,6 +10921,19 @@ int smb2_write(struct ksmbd_work *work)
- 		goto out;
- 	}
- 
-+	/*
-+	 * An RDMA write has Length 0, so smb2_validate_credit_charge() does
-+	 * not see its size. Refuse it if CreditCharge does not cover it,
-+	 * before smb2_write_rdma() allocates a buffer of that size.
-+	 */
-+	if (is_rdma_channel &&
-+	    length > (size_t)work->credit_charge * SMB2_MAX_BUFFER_SIZE) {
-+		ksmbd_debug(SMB, "Insufficient credit charge for RDMA write, given: %u, length: %zu\n",
-+			    work->credit_charge, length);
-+		err = -EINVAL;
-+		goto out;
-+	}
-+
- 	ksmbd_debug(SMB, "flags %u\n", le32_to_cpu(req->Flags));
- 	if (le32_to_cpu(req->Flags) & SMB2_WRITEFLAG_WRITE_THROUGH)
- 		writethrough = true;
-
-base-commit: 5e79ab209b4bddb2b75a16b4591e24d759a0387d
--- 
-2.47.3
-
+Regards,
+Vikash
