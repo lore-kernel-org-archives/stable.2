@@ -1,48 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798439427;
-	b=IPmN/BwCoIio4GHMP06zhROJ/uXm+Fq6yCF7ZOvnPpfmddakYiIcf7Ke4rb1H9jl2Jbk
-	 +BB0UujYZAZROd77YpSRGhUbsMb/YW8SLX2Qp0Gz+71pSZqELUD1xBLBMt8HmXF7xWX6S
-	 Pgy6gDUnNlUOCyFwcx0k2aTU0gUuvE9/mvmAzg+I4ueJVQ0QdphS8MhT8D3ss+tSfOMbr
-	 yszmxBMojd4uFNPSCVXShyegYvQfxY/LK31x9QwQSZt9YJo9Atg3Ybk93n0EuQD60Gva2
-	 9bLkItqpg6m9E0O+I9vtoMPxE7emVX/EWxYQMDvp3eYigsO6k2kMkOJAQ29PaFljY/Q==
+	t=1798439430;
+	b=fzidWncWAvmS5JtUTRyWJzrWdw4VTjKDCk4nOvxV+dwW/5/PegabrtvstrRW9XXF3oEF
+	 oNdH5VBhKzkyyIi6eXxGRRd7ooEbxn/cEUdje4d1CNdulsu8QOeCqfySzsQLr9JVLoNDd
+	 XYK10HqCdh5APvTRauXdJaXsS1SiME0MPScs4nLxj1Mz2Yw9bZzNdMhyF0jIaFfnhJ26x
+	 jU/9E+rFBKNARJjat7e1KUIAuIBSKIgdKrpqBip9Cn6NeQsLOKjjDwvXKfXky1rZP03I/
+	 dEmR/hTQMbAp7WrW663eLul7HwyjUhrzsyC7dWWzf30kDJbV3f4A3tMHDb3PlNQ4qwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798439427;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798439430;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=KUftWlV79dMBqXnAob2g/ziC4WjxscRz3+ny3+Q2TOw=;
-	b=QOhcNWB2Oe/kSj7hUbaKQGp/pTob2vgeag2NvwVdeJnOU94pZ4D8eWZ+uu+/eVJleYeG
-	 kbmqr18QoM2oD0EiHIfyZcbsTUEbo31o462zTa2F+IRv3YfPZGPlmYVu6sEx3HKFCormZ
-	 a4othtmiCvQ7fwpUEG7XJZEyRt/gpMxlPJ1RuuUEZqjGnmoAVuZ7K51O2a2kQ+iHpw7Uv
-	 OOjeyYxOdJdOWn4TC2YauVZEi98C813dFI/VepI4X1Q75sHGYBDCr5IaLnxZLldJAd1Wg
-	 4PI1s163V8zYVI1oS18ypcTyMPaFMaz7JVGLwcgkxbCsT71+/qV67nE9fLHWD/VhbOQ==
+	bh=uxv6ZJ6pnBSOMxalDoLTC9zkq+nd6BCaJBe4K+Su2nk=;
+	b=0G5S9p7LFXSzaE4wLqnMd+K4jUDNugP2KogKK/aL3oEpF/vOgofOwi7VZk7UzYOmBFaO
+	 rcCHVKRxGmAFTTOTjbdzzbXDXBjQhBjXZ+qhtGzRI7IpSoNRA3Ee01/YZjhzAlIhU992T
+	 4feDTEE8HDdKWYyj4Etlj61WqJPgGBOduoapxRXVWGoTQHETs02ZK/hQLhk0R1sQdjcs4
+	 1taQsb5NvpMuUm3f5R0zlVvXDQ+PyvI0oL3Ywix8i7VxxD1j4Zxi7h5ZWCIK4LasZCyva
+	 eFquWXMGUk/xSdJJSCqcOAG6CBrAeXkPLo08HitPsBbKLJREmMyqTGvwa5siLH2A/vA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=bZGpJn1+;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Pzcx+TiX;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B933A60A2619;
-	Mon, 28 Dec 2026 06:30:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B933A60A2619
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6971560A3835;
+	Mon, 28 Dec 2026 06:30:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6971560A3835
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=bZGpJn1+
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Pzcx+TiX
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=KU
-	ftWlV79dMBqXnAob2g/ziC4WjxscRz3+ny3+Q2TOw=; b=bZGpJn1+xr91cBlNPo
-	byLwY9ZGv/sFIT29xv85J/u8DIoMhXTIs5vXdbGQmFRvetHbvT46nz92u0SJFIP4
-	S7cH4pQQXVNmGEFQGzIO2KP4mW2UL4O/HInQqhIUBjOkcEiVbquDr7s4/mN2KsbT
-	aHOyrANPrVQH4v8ArLadln8ls=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=ux
+	v6ZJ6pnBSOMxalDoLTC9zkq+nd6BCaJBe4K+Su2nk=; b=Pzcx+TiXMdmRdIi+xW
+	89wKY6hlDlAJXp59AicSdQHlk402JIAVpaxbv4vs62Vt46w/w25ZGER+rOUkDCkH
+	yWxmArhcyeYe6nxmnSApnpYsxK2QR8mDA1aGMkhfUQJe4SFGuxEMYczOF3YorneM
+	4WBQ3GOZzVTkkspfqZM9Sorvc=
 Received: from localhost.localdomain (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCgvCgAniaCMATJrY0hnOQ--.52210S6;
-	Mon, 28 Dec 2026 14:28:33 +0800 (CST)
+	by gzsmtp5 (Coremail) with SMTP id QCgvCgAniaCMATJrY0hnOQ--.52210S5;
+	Mon, 28 Dec 2026 14:28:32 +0800 (CST)
 From: River Zhou <riverzhou2000@163.com>
 To: maarten.lankhorst@linux.intel.com
 Cc: mripard@kernel.org,
@@ -67,9 +67,9 @@ Cc: mripard@kernel.org,
 	freedreno@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 4/13] drm/msm/dsi: start video mode after the panel has been initialised
-Date: Mon, 28 Dec 2026 14:28:16 +0800
-Message-ID: <20261228062827.1604-4-riverzhou2000@163.com>
+Subject: [PATCH 3/13] drm/msm/dsi: trigger read commands on the link that issued them
+Date: Mon, 28 Dec 2026 14:28:15 +0800
+Message-ID: <20261228062827.1604-3-riverzhou2000@163.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <01-drm-msm-cover-20261228@163.com>
 References: <01-drm-msm-cover-20261228@163.com>
@@ -83,111 +83,121 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCgvCgAniaCMATJrY0hnOQ--.52210S6
-X-Coremail-Antispam: 1Uf129KBjvJXoWxWF4fuF17ZF1rJr4xWF47twb_yoW5tFWxpr
-	WYg34YyrWkZFy2va9rAa1UAr15AFZagayrG3ykKw1fZw12va4UWrn7uFy3Kr90yFy8JF1Y
-	qan2yF1UurW8AFDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jv5l8UUUUU=
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6xLLz2syAZLgIgAA31
+X-CM-TRANSID:QCgvCgAniaCMATJrY0hnOQ--.52210S5
+X-Coremail-Antispam: 1Uf129KBjvJXoWxXr13Ww1kGF18KFyxAr4kCrg_yoWrtrWrpF
+	W2qw4Ykr40y3WavwnFya1UAa43A3WSqayxGa45K343A3Waqw1UWF4qqa47KFy5ta48WF4j
+	qanFyFyUWr1SyrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jRVb9UUUUU=
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7BHLz2syAZEU-wAA3b
 
 From: ShioUmiusi <i@seaslug.moe>
 
-The DSI bridge starts video mode in atomic_pre_enable(), which runs before
-drm_panel_prepare(). Panels that ask for qcom,mdss-dsi-lp11-init - and the
-Novatek NT36523 in the Lenovo Y700 does - need the data lanes to stay in
-LP-11 while they are reset and while their init sequence is clocked out in
-LP mode. Starting the video stream first puts the lanes in high speed before
-the panel is ready, and the panel never answers.
+msm_dsi_manager_cmd_xfer_trigger() refuses to start a transfer on DSI_0
+whenever the two links are bonded, so that the slave link's write is started
+by the master's trigger. cmd_xfer() already exempts reads from that rule -
+it returns the expected length instead of silently dropping them - but the
+trigger path did not, so a read issued on DSI_0 was accepted and then never
+started, and the caller waited for a completion that could not arrive.
 
-Move the host enable into atomic_enable(), which runs after the panel's
-prepare(). pre_enable keeps doing the power-on and PHY setup only.
+Pass the direction down and apply the skip to writes only.
+
+While here, stop committing the same host twice: for a write on DSI_0 the
+master and slave pointers are the same host, and the old code called
+msm_dsi_host_cmd_xfer_commit() twice on it, the second time while the DMA was
+already running. Writes on the slave link still commit both hosts, reads
+commit only the link that issued them.
 
 Signed-off-by: ShioUmiusi <i@seaslug.moe>
 ---
- drivers/gpu/drm/msm/dsi/dsi_manager.c | 47 +++++++++++++++++++--------
- 1 file changed, 34 insertions(+), 13 deletions(-)
+ drivers/gpu/drm/msm/dsi/dsi.h         |  3 ++-
+ drivers/gpu/drm/msm/dsi/dsi_host.c    |  7 ++++---
+ drivers/gpu/drm/msm/dsi/dsi_manager.c | 21 ++++++++++++++++-----
+ 3 files changed, 22 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/gpu/drm/msm/dsi/dsi_manager.c b/drivers/gpu/drm/msm/dsi/dsi_manager.c
-index 199cbfb67..1e59c6b32 100644
---- a/drivers/gpu/drm/msm/dsi/dsi_manager.c
-+++ b/drivers/gpu/drm/msm/dsi/dsi_manager.c
-@@ -280,8 +280,6 @@ static void dsi_mgr_bridge_pre_enable(struct drm_bridge *bridge,
- {
- 	int id = dsi_mgr_bridge_get_id(bridge);
- 	struct msm_dsi *msm_dsi = dsi_mgr_get_dsi(id);
--	struct msm_dsi *msm_dsi1 = dsi_mgr_get_dsi(DSI_1);
--	struct mipi_dsi_host *host = msm_dsi->host;
- 	bool is_bonded_dsi = IS_BONDED_DSI();
- 	int ret;
- 
-@@ -297,26 +295,48 @@ static void dsi_mgr_bridge_pre_enable(struct drm_bridge *bridge,
- 		return;
- 	}
- 
-+	/*
-+	 * Video mode is deliberately not started here.
-+	 *
-+	 * pre_enable runs before drm_panel_prepare(), which is where the panel
-+	 * is reset and where its init sequence is sent. The vendor DT declares
-+	 * qcom,mdss-dsi-lp11-init and
-+	 * qcom,mdss-dsi-on-command-state = "dsi_lp_mode": the data lanes have
-+	 * to stay idle in LP-11 while that happens.
-+	 *
-+	 * There is no per-phase LP-11 hold in this driver, and the only way to
-+	 * keep the lanes out of high speed is to leave DSI_CTRL_VID_MODE_EN
-+	 * clear. Video mode is therefore started in atomic_enable(), after the
-+	 * panel is ready.
-+	 */
-+}
-+
-+static void dsi_mgr_bridge_enable(struct drm_bridge *bridge,
-+				  struct drm_atomic_commit *commit)
-+{
-+	int id = dsi_mgr_bridge_get_id(bridge);
-+	struct msm_dsi *msm_dsi = dsi_mgr_get_dsi(id);
-+	struct msm_dsi *msm_dsi1 = dsi_mgr_get_dsi(DSI_1);
-+	struct mipi_dsi_host *host = msm_dsi->host;
-+	bool is_bonded_dsi = IS_BONDED_DSI();
-+	int ret;
-+
-+	DBG("id=%d", id);
-+
-+	if (is_bonded_dsi && !IS_MASTER_DSI_LINK(id))
-+		return;
-+
- 	ret = msm_dsi_host_enable(host);
- 	if (ret) {
- 		pr_err("%s: enable host %d failed, %d\n", __func__, id, ret);
--		goto host_en_fail;
-+		return;
- 	}
- 
- 	if (is_bonded_dsi && msm_dsi1) {
- 		ret = msm_dsi_host_enable(msm_dsi1->host);
--		if (ret) {
-+		if (ret)
- 			pr_err("%s: enable host1 failed, %d\n", __func__, ret);
--			goto host1_en_fail;
--		}
- 	}
--
--	return;
--
--host1_en_fail:
--	msm_dsi_host_disable(host);
--host_en_fail:
--	dsi_mgr_bridge_power_off(bridge);
+diff --git a/drivers/gpu/drm/msm/dsi/dsi.h b/drivers/gpu/drm/msm/dsi/dsi.h
+index 93c028a12..06401fc00 100644
+--- a/drivers/gpu/drm/msm/dsi/dsi.h
++++ b/drivers/gpu/drm/msm/dsi/dsi.h
+@@ -51,7 +51,8 @@ struct msm_dsi {
+ int msm_dsi_manager_connector_init(struct msm_dsi *msm_dsi,
+ 				   struct drm_encoder *encoder);
+ int msm_dsi_manager_cmd_xfer(int id, const struct mipi_dsi_msg *msg);
+-bool msm_dsi_manager_cmd_xfer_trigger(int id, u32 dma_base, u32 len);
++bool msm_dsi_manager_cmd_xfer_trigger(int id, u32 dma_base, u32 len,
++				      bool is_read);
+ int msm_dsi_manager_register(struct msm_dsi *msm_dsi);
+ void msm_dsi_manager_unregister(struct msm_dsi *msm_dsi);
+ void msm_dsi_manager_tpg_enable(void);
+diff --git a/drivers/gpu/drm/msm/dsi/dsi_host.c b/drivers/gpu/drm/msm/dsi/dsi_host.c
+index d21438a5b..0245843c2 100644
+--- a/drivers/gpu/drm/msm/dsi/dsi_host.c
++++ b/drivers/gpu/drm/msm/dsi/dsi_host.c
+@@ -1448,7 +1448,7 @@ int dsi_dma_base_get_v2(struct msm_dsi_host *msm_host, uint64_t *dma_base)
+ 	return 0;
  }
  
- void msm_dsi_manager_tpg_enable(void)
-@@ -452,6 +472,7 @@ static const struct drm_bridge_funcs dsi_mgr_bridge_funcs = {
- 	.atomic_duplicate_state = drm_atomic_helper_bridge_duplicate_state,
- 	.attach = dsi_mgr_bridge_attach,
- 	.atomic_pre_enable = dsi_mgr_bridge_pre_enable,
-+	.atomic_enable = dsi_mgr_bridge_enable,
- 	.atomic_post_disable = dsi_mgr_bridge_post_disable,
- 	.mode_set = dsi_mgr_bridge_mode_set,
- 	.mode_valid = dsi_mgr_bridge_mode_valid,
+-static int dsi_cmd_dma_tx(struct msm_dsi_host *msm_host, int len)
++static int dsi_cmd_dma_tx(struct msm_dsi_host *msm_host, int len, bool is_read)
+ {
+ 	const struct msm_dsi_cfg_handler *cfg_hnd = msm_host->cfg_hnd;
+ 	int ret;
+@@ -1466,7 +1466,8 @@ static int dsi_cmd_dma_tx(struct msm_dsi_host *msm_host, int len)
+ 	dsi_wait4video_eng_busy(msm_host);
+ 
+ 	triggered = msm_dsi_manager_cmd_xfer_trigger(
+-						msm_host->id, dma_base, len);
++						msm_host->id, dma_base, len,
++						is_read);
+ 	if (triggered) {
+ 		ret = wait_for_completion_timeout(&msm_host->dma_comp,
+ 					msecs_to_jiffies(200));
+@@ -1561,7 +1562,7 @@ static int dsi_cmds2buf_tx(struct msm_dsi_host *msm_host,
+ 		return -EINVAL;
+ 	}
+ 
+-	ret = dsi_cmd_dma_tx(msm_host, len);
++	ret = dsi_cmd_dma_tx(msm_host, len, msg->rx_buf && msg->rx_len);
+ 	if (ret < 0) {
+ 		pr_err("%s: cmd dma tx failed, type=0x%x, data0=0x%x, len=%d, ret=%d\n",
+ 			__func__, msg->type, (*(u8 *)(msg->tx_buf)), len, ret);
+diff --git a/drivers/gpu/drm/msm/dsi/dsi_manager.c b/drivers/gpu/drm/msm/dsi/dsi_manager.c
+index 959daa88b..199cbfb67 100644
+--- a/drivers/gpu/drm/msm/dsi/dsi_manager.c
++++ b/drivers/gpu/drm/msm/dsi/dsi_manager.c
+@@ -539,17 +539,28 @@ int msm_dsi_manager_cmd_xfer(int id, const struct mipi_dsi_msg *msg)
+ 	return ret;
+ }
+ 
+-bool msm_dsi_manager_cmd_xfer_trigger(int id, u32 dma_base, u32 len)
++bool msm_dsi_manager_cmd_xfer_trigger(int id, u32 dma_base, u32 len,
++				      bool is_read)
+ {
+ 	struct msm_dsi *msm_dsi = dsi_mgr_get_dsi(id);
+ 	struct msm_dsi *msm_dsi0 = dsi_mgr_get_dsi(DSI_0);
+ 	struct mipi_dsi_host *host = msm_dsi->host;
+ 
+-	if (IS_SYNC_NEEDED() && (id == DSI_0))
+-		return false;
++	/*
++	 * The bonded-sync skip applies to writes only: cmd_xfer() already
++	 * exempts reads, and a read has to be triggered on whichever link
++	 * issued it. A write on the slave link is also started by the
++	 * master's trigger, so commit both; on DSI_0 the two pointers are
++	 * the same host and committing twice would restart the transfer.
++	 */
++	if (!is_read && IS_SYNC_NEEDED()) {
++		if (id == DSI_0)
++			return false;
+ 
+-	if (IS_SYNC_NEEDED() && msm_dsi0)
+-		msm_dsi_host_cmd_xfer_commit(msm_dsi0->host, dma_base, len);
++		if (msm_dsi0)
++			msm_dsi_host_cmd_xfer_commit(msm_dsi0->host,
++						     dma_base, len);
++	}
+ 
+ 	msm_dsi_host_cmd_xfer_commit(host, dma_base, len);
+ 
 -- 
 2.43.0
 
