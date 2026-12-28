@@ -1,93 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798470342;
-	b=ylGZqrQj0pIvB/sXahQMBuy/uxOQg2do8Vv2gCDHTjX24J//6Cy77VSsbZ4gEsghZ1Tz
-	 TwlYfcvcOWcSYH4U+i2GGfNXhiz4ZfB6dAKshD8NbvZEfGrKRhnTnqlZdeFBj/I7mG5pJ
-	 CuFtiImNIzNEIEm6RHcQTeMGq2tn0cUiaJOy79pB9lWEW26hXyJYfNzqVUrzYP/Bd61qR
-	 pSKHpKwnYazdiv9P+iXEky5ABjZxZak+Vm266witvPMhJ1z8+xggR4idkFqOvPdCY+VpY
-	 99cQeVf4oeGsshz/vXTxQalVaJFvorqkOU8pgp8x8KSKLhCdVJp57Cz9yJGbw+2IjIw==
+	t=1798470696;
+	b=bvzcREN2KXWDnu1cjvhRk3N0UKkKOUaX94dDIEAF1INfjoXMMoouMgMf7+XRSlNbRrv9
+	 AbEhtpufjmQSvG5xmnZm0XD3uGAhUWiZCgf2CNCVCS15oC18B1VV4ZNRjbt2HWyMRM4qU
+	 HYNf5629tHTnjHilTfzcURMcSEptSL2qmUd8dW1KzDGogZYcBZZgd7DA9IhZDbSIY+M5Z
+	 PACDQhc0Qnw4W8qRIxbkCFFa8SmVg6CWixEwnqaWdtIZ3hT9iOuxZvcTWZIqjx5QyyWHE
+	 rVssOtsi8nwaMKr5lGfwdceKjlXmLYPCjBXpjt8PcjBBEcpBKsUBV4QLcK5fmUOw9sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798470342;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=eFHwm8/io6Dcoa/Ml5A987nIhp4SFZ78zPmftc8vAB0=;
-	b=42RiJycCK/x634GLM25EAQ0RnB4RrT3KhOBYie3NilwHeBNXlxmY5VHutCz9wD4CZksy
-	 rIXRfgqNVFv9sTDXMuDSIQ8buUD2afKQvvo4OUnDXUMHT12esLyRw1qKDz6ZmKFuyfXyz
-	 CDBH0zlnKRS2LES9TcSc8tc1K42n8OCAkZjNvNVqyYXwOpuLk+okzJNv9HddQbOmVDjXq
-	 3z7PmEYB9qtdAxnov2KNrZlFKqXmx0g8aDbWX/Koxoyk1I5zwNTO16RerWkL0aN7c3EwM
-	 AoM4G0x8ehbWY5yPWcpLUQ33alhjR7CSVYIqKQw0t7TPtJSXYETeGgRjyWxGABvZpMw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798470696;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=OZ0GPR6Ae4yHOWttW5Zrd8Xaj1jRlsoeojhzPp8RY94=;
+	b=iabHFd8yvinzCeej5y/bmANcQmjmlKmQJ2tHUKVm77RaJtmLxJBgsDNbocNaaTLslYmc
+	 hpdGHNqEi7aMRXJWKVcRclIotnhphi9n4TVMBqKG1CsnGdyszDrtSyzt6YE8thqoBOBKz
+	 asFOXDx7117TpmOw+XDDLQj8vH3Wnb6CPk1GXA6/a1zUIIt3apL57JSgc5vCS9yLwQqZm
+	 xKFz0rrMLthbkkAo/DYuNtPDIdplt0L3nNglOqfdEwH6D2pxyZCWgrRG85/bNLMN8l/91
+	 C2+DmWinheXVj7F4ARrxpEnsIKTlRowWYoBt9dcnEZQ1YOe0bXPH6MJquLoSr370ejQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l2Zm1KY3;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MPu3OzMR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98AFC606A683
-	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 15:05:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98AFC606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6410D606A31F
+	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 15:11:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l2Zm1KY3
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4f15e363f36so1846690f8f.2
-        for <stable@vger.kernel.org>; Mon, 28 Dec 2026 07:05:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798470340; x=1799075140; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=eFHwm8/io6Dcoa/Ml5A987nIhp4SFZ78zPmftc8vAB0=;
-        b=l2Zm1KY3yDJeEjnjg/ZMPgKYhvUWvtuRzhmDPzNqPQe36yn97pRVvyEgZ6R+5W8LSR
-         T/aKiJmmJWp7LjTAXGYP6tG0wGNfeaNx6FU0B5sKMHS0HrKBuA5B+vmCDEiNEfxoCGMi
-         O5d0kdeL06OcFlBIcxwT6sxWDWLUbEaw+EqpUmRd4aKw6VnMykSHEBq8EWRkQ64mEfFs
-         spWM7QDHtus+th0ab0ReAjQgDpupCRniUJTH+JXNyNB8dZdujdOxieBLzNsnY1ULN3GX
-         6duxZNr7ulAj7KPBhZXMvGva0ejx0OmsTvv7CT4+9DCCYlOCIvhJyAQ/UuWP6mG8KcB5
-         XeaQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798470340; x=1799075140;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=eFHwm8/io6Dcoa/Ml5A987nIhp4SFZ78zPmftc8vAB0=;
-        b=0GLXBAYvyTX4hlr+KSzD5cTDFD8Eyvg8w92OMZOdGE7puEMlko3rLhpSxUVhkHiFxI
-         +ZPSbUeu6lTeHknZrZTKrzGHgTO2zKh5MwvYscOMrmi95XkcakYxMas9X64kY6ViWec5
-         xaQ4MVXxuvPUHmkwK0sSh+8gveq9PJ64x5z3xtcLHFyTX7cMFBinR/H2bWCpOW0lWTHK
-         hDnyQtmmEZI51/V6aO0Pzrfmjm0UuWZ6oDLetLD62w5zfO2a4snSm+h0dtxJCO8JcnUi
-         23sxdjcAWRW+LBOmS+RJkL5+6JqepywHf6V67T1g4m8iZnI+cBm+AKqE2RgOgbTy4sED
-         5gNg==
-X-Forwarded-Encrypted: i=1; AL+hErF+H1Bx5ugQaYecb1JqBHA2teIIffqCaWTup18axL/BTCioSrzwQxpQSTrFweLWZHEIQ7Ko8As=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHxZLCOqVtAIg6w4AcDqhhACLV7wrIfGKM9kGCn3mHALgUGC5lW
-	xQoNEzcm3ZUlSLYVFwzemOGM79qBpksSwEA7WBEx+A5sFXMnF4JWKVhay6uxMw==
-X-Gm-Gg: AZFdTZdt8AtqlhnOAaqZnhjcozXo7MSIoPg79eSytV8LbhyrbgB6lByP3oHCSUVgcaB
-	O5ic1VjkjOA398hMTxu4cevZdjeJ/RDhBJzfJMlxDQDYfUWDmTbwrgt1uZYJnXfImAZ5tQr+j41
-	UhWufAvy0NgwTg31MpKq48I1OVYnnYqT5D2OG7SOB8fd2x4opDRKaLf7Bd94ojUaulWm8iHI4kR
-	KQ87YJI2EFlJ3cFis5Gm1drA6vQwSR+je4IoOvVaMydje6kAXVF8DNZIkaDTsuag41j38DbYhS2
-	Wq+UC15v9UBn0pq8lGpDFSTcpw4g7Qybk4nrydyhuqgP8lfmGYfF1iTZPeTAP82GbfUnUMx2OEC
-	OlXp9Xop31Sn4CWOtdd6vAfrMkoHM+lqBivCPLlIq6AYDrS9Szo1hGvoV7n/FNjU1bUNeSJ43N/
-	4849tkJ1YFoAda4BdCl23kCpCFsAgn3DM7hT/HT0aprPyKS30SDut1/R478blRgqEZ7Jp+0FPLZ
-	1eibOGn7Muav/tou4l7nH4YEVdLMXe2My2mRJGmYjM8Z++zMeC+FXlGcUvH6qpGb2fcoNOwZX6v
-	lvcLhAzSycmbgpwKdt7i2L5IfijotDJHTOVYTMH6LYBgH0Gu1bczlfmx
-X-Received: by 2002:a05:600c:3110:b0:4bf:3cb3:c8e9 with SMTP id 5b1f17b1804b1-4bf3cc1a675mr5209425e9.11.1798470339571;
-        Mon, 28 Dec 2026 07:05:39 -0800 (PST)
-Received: from localhost ([2a01:4b00:d036:ae00:21cd:def0:a01d:d2aa])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f14e68a5c3sm28951796f8f.3.2026.12.28.07.05.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 07:05:38 -0800 (PST)
-From: luca.boccassi@gmail.com
-To: linux-kernel@vger.kernel.org
-Cc: keyrings@vger.kernel.org,
-	brauner@kernel.org,
-	dm-devel@lists.linux.dev,
-	Luca Boccassi <luca.boccassi@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] dm-verity: keep restricted keyrings across module reloads
-Date: Mon, 28 Dec 2026 15:05:10 +0000
-Message-ID: <20261228150513.1104721-1-luca.boccassi@gmail.com>
-X-Mailer: git-send-email 2.98.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MPu3OzMR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8FAE1F000D9;
+	Mon, 28 Dec 2026 15:11:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798470696;
+	bh=OZ0GPR6Ae4yHOWttW5Zrd8Xaj1jRlsoeojhzPp8RY94=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=MPu3OzMRunnGc3D/rBuE3UBAE/IUIR2G8jst36bbJ1WHO6UlxT9J2GnEHhMdmE73r
+	 vdkCacsfXPnsN3uIdwsp/9HwPkRKJ4bxzVB9sYTORJvIOqyTiaKUfPpPlkPhcMtw/w
+	 1ubTjQTzeAB5F9eAiUi2YIVorJpb2bufbZi+/gotHQwIDUpRF6XBhh7KSf22nuaoMB
+	 1xK6vEoX/HAXCJ/4x/3ih39NlB8ZiTT76eFR1toybVtlYT7J/iWRzRhncHlaouD8wC
+	 9fW8Epdy9mucYnTUk8NK2gIDiWYmXBUzKkxGwgzNDXcfR76KC3d9ZwADldcMr1BzvH
+	 oBvV3lSbscrmw==
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfauth.phl.internal (Postfix) with ESMTP id 41DEDF40066;
+	Mon, 28 Dec 2026 10:11:35 -0500 (EST)
+Received: from phl-imap-15 ([10.202.2.104])
+  by phl-compute-10.internal (MEProxy); Mon, 28 Dec 2026 10:11:35 -0500
+X-ME-Sender: <xms:J3wya25arNzdVVUvbEwYYbCsX6IHuqd1iAwEK-xZbd_E_ASo0wq0VA>
+    <xme:J3wya6somGtOnY-xzrt_ce4C0mwcrreSKORdFjcOHNijyAuGu4i--zIpvYGQ7avvT
+    KH4DQhb2531zNVAcWiFlSr01hbGuXnI4IoYAl6h6icXfLoZcVbX5U3d>
+X-ME-Proxy-Cause: dmFkZTGYF3JbjWv55JkfUfh/jYASBdk7VNFK1P9Skoin6Up91gQ9OfjqX5QzLj8NWvGxxO
+    +foO/IwnSB42EVYcLuPn26rGm37NdSb0tlXyRSfDTITvEyyG3+AliX0WPfywvP5S8hNKif
+    8alAzBC+TaM1lGzkiVHWEQGVOrnt4OOlzNDG7fDCW6sdt6Bh2IPKNy9xGHuNoiUj1gsNmv
+    rd82oanEP26k9oDCbzKWn/uAvjNIwcgwR9JnbzTyQ7dglzjYypQ3MGwhsoWpPCIlRqWB++
+    hChRPmVtlnx8BxrO6+HXF278n8Qx1yGvtNRj+QwMavRL1wxXHBUNZ+pHb7t9X6tkg6I8mU
+    q4Eq8N/vtkx7TaKEFFE9coD8jUMQLDVYw5qsuUq2ictawGca/N1RV7Aa47eg5f/5m2uT7W
+    O0EKXzm8IJAmB09NhwrMzP5Sh2FV+yNZPlmkbTc8S/1HQY5K/2x9CLGhqBaIqEyiIHLqFu
+    SKK1Pxa9jIBUUyy3VM1s2pBHmlfq5CfZ29cBsu0oUDEfpIMry9+buK2G75h6o2CTBdkNl+
+    jJ3ct+tcTOzSIN5IsINSCnJjj+5qfGPBsWBmNTekrkeQOrkVRodTxUwJwrC4Tra27+btaa
+    Nx7UNHprPhz+tf2w8QN8en1AIFPJXKfjDpZLQsNCZmm0fuw6z+FhJahqmH+Q
+X-ME-Proxy: <xmx:J3wya3I1rV9BxG6gQH4ifqvnjuODysgM_ibzrsTGOZuWPY8aQCl1Nw>
+    <xmx:J3wyaxrNSeHBZO_KjxCjg9omemR2IM6bawIegXsoBN2u7pZE0kSE6w>
+    <xmx:J3wya9u6k3OwywHZk-E3Xqka0l__fHLx2udjelW7gXCnp0s0Sj-Nkw>
+    <xmx:J3wyazKdVSl1yaOOAuz_Og7-js57VQuzJIeJRUNwjAYvwsI8ZIBujQ>
+    <xmx:J3wya0q9tERsbWANatTzFJWM8bknW7GnUdAweCDyXMTuoaykk7c8_uES>
+Feedback-ID: ifa6e4810:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id 1CC7D7839B2; Mon, 28 Dec 2026 10:11:35 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -97,543 +77,159 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-ThreadId: AqVyUWd1heco
+Date: Mon, 28 Dec 2026 10:11:14 -0500
+From: "Chuck Lever" <cel@kernel.org>
+To: luob87709@gmail.com
+Cc: "Jeff Layton" <jlayton@kernel.org>,
+ "Trond Myklebust" <trondmy@kernel.org>, "Anna Schumaker" <anna@kernel.org>,
+ NeilBrown <neil@brown.name>, "Olga Kornievskaia" <okorniev@redhat.com>,
+ "Dai Ngo" <Dai.Ngo@oracle.com>, "Tom Talpey" <tom@talpey.com>,
+ linux-nfs@vger.kernel.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Message-Id: <50636ef6-5edd-4db4-b96f-57e3b4852a72@slotpi15m67>
+In-Reply-To: 
+ <179845953719.383.14510169410070925043.sunrpc-svcsock-callback-lock-v1@b4>
+References: 
+ <179845953719.383.14510169410070925043.sunrpc-svcsock-callback-lock-v1@b4>
+Subject: Re: [PATCH] SUNRPC: serialize socket callbacks with sk_callback_lock in
+ svcsock
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-From: Luca Boccassi <luca.boccassi@gmail.com>
+Hello, thanks for the report.
 
-Unloading dm-verity revokes its keyring even after userspace has
-sealed it. Reloading with keyring_unsealed=1 then creates a new open
-keyring, losing the original keys and the restriction, which
-defeats the point of the one-way sealing.
 
-Keep the owning reference in the built-in keys subsystem. Withdraw
-KEY_SPEC_DM_VERITY_KEYRING on unload, but keep a restricted ring, even
-an empty one, and publish the same ring on the next load.
-Make ensure that there cannot be a race between sealing the keyring and
-unloading the module (which revokes it).
+> - __udp_enqueue_schedule_skb() invokes sk->sk_data_ready() in softirq
+>   context without lock_sock() or bh_lock_sock(),
+> - TCP listening sockets invoke parent->sk_data_ready() from
+>   tcp_child_process() without locking the parent socket, and
+> - sock_wfree() invokes sk->sk_write_space() without lock_sock().
+>
+> As a result, svc_data_ready(), svc_write_space(),
+> svc_tcp_listen_data_ready(), and svc_tcp_state_change() can read
+> sk->sk_user_data concurrently with svc_sock_detach() and dereference
+> svsk after svc_sock_free() has freed it:
 
-Fixes: 033724b1c627 ("dm-verity: add dm-verity keyring")
-Cc: stable@vger.kernel.org # 7.4+
-Signed-off-by: Luca Boccassi <luca.boccassi@gmail.com>
----
- .../admin-guide/kernel-parameters.txt         |  10 +-
- drivers/md/dm-verity-verify-sig.c             |  24 +---
- include/linux/key.h                           |   3 +-
- security/keys/internal.h                      |   1 +
- security/keys/key.c                           |  16 ++-
- security/keys/keyring.c                       |   7 +-
- security/keys/process_keys.c                  |  75 ++++++++--
- .../dm-verity/test-dm-verity-keyring.sh       | 130 ++++++++++--------
- 8 files changed, 164 insertions(+), 102 deletions(-)
+None of the three callers listed invokes sk_state_change. Is there a
+caller of sk_state_change that does not hold the socket lock? If not,
+the description shouldn't list svc_tcp_state_change() as affected.
 
-diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index 674db46c694d5..6a8da24acaabd 100644
---- a/Documentation/admin-guide/kernel-parameters.txt
-+++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -1402,11 +1402,11 @@ Kernel parameters
- 			Documentation/admin-guide/hw-vuln/reg-file-data-sampling.rst
- 
- 	dm_verity.keyring_unsealed=
--			[KNL] When set to 1, leave the dm-verity keyring
--			unsealed after initialization so userspace can
--			provision keys. Once the keyring is restricted
--			it becomes active and is searched during signature
--			verification.
-+			[KNL] When set to 1, leave a newly created dm-verity
-+			keyring unsealed so userspace can provision keys. Once
-+			restricted, it is searched during signature verification.
-+			Unloading the dm_verity module drops an unrestricted
-+			keyring, but a restricted keyring survives module reloads.
- 
- 	driver_async_probe=  [KNL]
- 			List of driver names to be probed asynchronously. *
-diff --git a/drivers/md/dm-verity-verify-sig.c b/drivers/md/dm-verity-verify-sig.c
-index bd5143aae4fa9..1347498e9e60a 100644
---- a/drivers/md/dm-verity-verify-sig.c
-+++ b/drivers/md/dm-verity-verify-sig.c
-@@ -19,7 +19,7 @@ static struct key *dm_verity_keyring;
- 
- static bool dm_verity_keyring_unsealed __ro_after_init;
- module_param_named(keyring_unsealed, dm_verity_keyring_unsealed, bool, 0444);
--MODULE_PARM_DESC(keyring_unsealed, "Leave the dm-verity keyring unsealed");
-+MODULE_PARM_DESC(keyring_unsealed, "Leave a newly created dm-verity keyring unsealed");
- 
- static bool require_signatures = IS_ENABLED(CONFIG_DM_VERITY_VERIFY_ROOTHASH_SIG_FORCE);
- module_param(require_signatures, bool_enable_only, 0444);
-@@ -173,30 +173,14 @@ void verity_verify_sig_opts_cleanup(struct dm_verity_sig_opts *sig_opts)
- 
- int __init dm_verity_verify_sig_init(void)
- {
--	dm_verity_keyring = keyring_alloc(".dm-verity",
--					  GLOBAL_ROOT_UID, GLOBAL_ROOT_GID,
--					  current_cred(),
--					  KEY_POS_SEARCH |
--					  KEY_USR_VIEW | KEY_USR_READ |
--					  KEY_USR_WRITE | KEY_USR_SEARCH |
--					  KEY_USR_SETATTR,
--					  KEY_ALLOC_NOT_IN_QUOTA,
--					  NULL, NULL);
-+	dm_verity_keyring = key_register_dm_verity_keyring(dm_verity_keyring_unsealed);
- 	if (IS_ERR(dm_verity_keyring))
--		panic("dm-verity can't allocate keyring\n");
--
--	if (!dm_verity_keyring_unsealed &&
--	    keyring_restrict(make_key_ref(dm_verity_keyring, true), NULL, NULL))
--		panic("dm-verity can't seal keyring\n");
--
--	key_register_dm_verity_keyring(dm_verity_keyring);
-+		panic("dm-verity can't initialize keyring: %pe\n", dm_verity_keyring);
- 
- 	return 0;
- }
- 
- void dm_verity_verify_sig_exit(void)
- {
--	key_register_dm_verity_keyring(NULL);
--	key_revoke(dm_verity_keyring);
--	key_put(dm_verity_keyring);
-+	key_unregister_dm_verity_keyring();
- }
-diff --git a/include/linux/key.h b/include/linux/key.h
-index 0d2d64e10f7ba..7082a841244fd 100644
---- a/include/linux/key.h
-+++ b/include/linux/key.h
-@@ -434,7 +434,8 @@ extern int keyring_restrict(key_ref_t keyring, const char *type,
- 			    const char *restriction);
- 
- extern void key_register_bpf_keyring(struct key *keyring);
--extern void key_register_dm_verity_keyring(struct key *keyring);
-+struct key *key_register_dm_verity_keyring(bool unsealed);
-+void key_unregister_dm_verity_keyring(void);
- extern void key_register_fs_verity_keyring(struct key *keyring);
- 
- extern struct key *key_lookup(key_serial_t id);
-diff --git a/security/keys/internal.h b/security/keys/internal.h
-index 4cf6b80702270..47cb404324b0c 100644
---- a/security/keys/internal.h
-+++ b/security/keys/internal.h
-@@ -175,6 +175,7 @@ extern unsigned key_gc_delay;
- extern void keyring_gc(struct key *keyring, time64_t limit);
- extern void keyring_restriction_gc(struct key *keyring,
- 				   struct key_type *dead_type);
-+void key_revoke_locked(struct key *key);
- void key_set_expiry(struct key *key, time64_t expiry);
- extern void key_schedule_gc(time64_t gc_at);
- extern void key_schedule_gc_links(void);
-diff --git a/security/keys/key.c b/security/keys/key.c
-index c08082443418e..c775c2f86e1de 100644
---- a/security/keys/key.c
-+++ b/security/keys/key.c
-@@ -1219,8 +1219,6 @@ EXPORT_SYMBOL(key_update);
-  */
- void key_revoke(struct key *key)
- {
--	time64_t time;
--
- 	key_check(key);
- 
- 	/* make sure no one's trying to change or use the key when we mark it
-@@ -1229,6 +1227,17 @@ void key_revoke(struct key *key)
- 	 *   instantiated
- 	 */
- 	down_write_nested(&key->sem, 1);
-+	key_revoke_locked(key);
-+	up_write(&key->sem);
-+}
-+EXPORT_SYMBOL(key_revoke);
-+
-+void key_revoke_locked(struct key *key)
-+{
-+	time64_t time;
-+
-+	lockdep_assert_held_write(&key->sem);
-+
- 	if (!test_and_set_bit(KEY_FLAG_REVOKED, &key->flags)) {
- 		notify_key(key, NOTIFY_KEY_REVOKED, 0);
- 		if (key->type->revoke)
-@@ -1241,10 +1250,7 @@ void key_revoke(struct key *key)
- 			key_schedule_gc(key->revoked_at + key_gc_delay);
- 		}
- 	}
--
--	up_write(&key->sem);
- }
--EXPORT_SYMBOL(key_revoke);
- 
- /**
-  * key_invalidate - Invalidate a key.
-diff --git a/security/keys/keyring.c b/security/keys/keyring.c
-index 5080047ae4d71..a4b38d5071c40 100644
---- a/security/keys/keyring.c
-+++ b/security/keys/keyring.c
-@@ -894,7 +894,8 @@ static bool keyring_detect_restriction_cycle(const struct key *dest_keyring,
-  *
-  * Look up a keyring and apply a restriction to it.  The restriction is managed
-  * by the specific key type, but can be configured by the options specified in
-- * the restriction string.
-+ * the restriction string. If the keyring was revoked before the restriction
-+ * could be installed, return -EKEYREVOKED.
-  */
- int keyring_restrict(key_ref_t keyring_ref, const char *type,
- 		     const char *restriction)
-@@ -934,7 +935,9 @@ int keyring_restrict(key_ref_t keyring_ref, const char *type,
- 	down_write(&keyring->sem);
- 	down_write(&keyring_serialise_restrict_sem);
- 
--	if (keyring->restrict_link) {
-+	if (test_bit(KEY_FLAG_REVOKED, &keyring->flags)) {
-+		ret = -EKEYREVOKED;
-+	} else if (keyring->restrict_link) {
- 		ret = -EEXIST;
- 	} else if (keyring_detect_restriction_cycle(keyring, restrict_link)) {
- 		ret = -EDEADLK;
-diff --git a/security/keys/process_keys.c b/security/keys/process_keys.c
-index c878a5f8d47ca..8d4394f0b6940 100644
---- a/security/keys/process_keys.c
-+++ b/security/keys/process_keys.c
-@@ -25,8 +25,9 @@ static DEFINE_MUTEX(key_session_mutex);
- /* BPF keyring reachable through KEY_SPEC_BPF_KEYRING */
- static struct key *bpf_keyring __ro_after_init;
- 
--/* dm-verity keyring reachable through KEY_SPEC_DM_VERITY_KEYRING */
-+/* Only publish the dm-verity keyring while the target is registered. */
- static struct key *dm_verity_keyring;
-+static bool dm_verity_keyring_registered;
- static DEFINE_SPINLOCK(dm_verity_keyring_lock);
- 
- /* fs-verity keyring reachable through KEY_SPEC_FS_VERITY_KEYRING */
-@@ -589,23 +590,71 @@ void key_register_bpf_keyring(struct key *keyring)
- }
- 
- /**
-- * key_register_dm_verity_keyring - Publish the keyring for KEY_SPEC_DM_VERITY_KEYRING
-- * @keyring: The keyring to publish, or NULL to withdraw it
-+ * key_register_dm_verity_keyring - Get and publish the dm-verity keyring
-+ * @unsealed: Leave a newly allocated keyring open for provisioning.
-  *
-- * Make @keyring reachable by userspace through the KEY_SPEC_DM_VERITY_KEYRING
-- * special key ID, so that provisioning it does not require scraping its
-- * serial out of /proc/keys first. dm-verity can be unloaded as a module
-- * and the keyring deregistered, as such serialize access with
-- * dm_verity_keyring_lock.
-+ * Module init and exit serialize registration and withdrawal. A restricted
-+ * keyring survives module unload and must not be replaced on reload, otherwise
-+ * the sealing can be reset at will and is no longer one-way.
-+ *
-+ * Return: A borrowed pointer valid until key_unregister_dm_verity_keyring(),
-+ * or an ERR_PTR() on failure.
-  */
--void key_register_dm_verity_keyring(struct key *keyring)
-+struct key *key_register_dm_verity_keyring(bool unsealed)
- {
--	spin_lock(&dm_verity_keyring_lock);
-+	struct key *keyring = dm_verity_keyring;
-+	int ret;
-+
-+	if (!keyring) {
-+		keyring = keyring_alloc(".dm-verity", GLOBAL_ROOT_UID, GLOBAL_ROOT_GID,
-+					current_cred(), KEY_POS_SEARCH |
-+					KEY_USR_VIEW | KEY_USR_READ | KEY_USR_WRITE |
-+					KEY_USR_SEARCH | KEY_USR_SETATTR,
-+					KEY_ALLOC_NOT_IN_QUOTA, NULL, NULL);
-+		if (IS_ERR(keyring))
-+			return keyring;
-+
-+		if (!unsealed) {
-+			ret = keyring_restrict(make_key_ref(keyring, true), NULL, NULL);
-+			if (ret) {
-+				key_revoke(keyring);
-+				key_put(keyring);
-+				return ERR_PTR(ret);
-+			}
-+		}
-+	}
-+
-+	guard(spinlock)(&dm_verity_keyring_lock);
- 	dm_verity_keyring = keyring;
--	spin_unlock(&dm_verity_keyring_lock);
-+	dm_verity_keyring_registered = true;
-+	return keyring;
- }
- EXPORT_SYMBOL_GPL(key_register_dm_verity_keyring);
- 
-+/**
-+ * key_unregister_dm_verity_keyring - Withdraw KEY_SPEC_DM_VERITY_KEYRING
-+ *
-+ * Keep the reference to a restricted ring for the next module load.
-+ */
-+void key_unregister_dm_verity_keyring(void)
-+{
-+	struct key *keyring = dm_verity_keyring;
-+
-+	/* Don't let keyring_restrict() succeed between the check and revocation. */
-+	scoped_guard(rwsem_write, &keyring->sem) {
-+		scoped_guard(spinlock, &dm_verity_keyring_lock) {
-+			dm_verity_keyring_registered = false;
-+			if (keyring->restrict_link)
-+				return;
-+			dm_verity_keyring = NULL;
-+		}
-+		key_revoke_locked(keyring);
-+	}
-+
-+	key_put(keyring);
-+}
-+EXPORT_SYMBOL_GPL(key_unregister_dm_verity_keyring);
-+
- /**
-  * key_register_fs_verity_keyring - Publish the keyring for KEY_SPEC_FS_VERITY_KEYRING
-  * @keyring: The keyring to publish
-@@ -786,9 +835,7 @@ key_ref_t lookup_user_key(key_serial_t id, unsigned long lflags,
- 
- 	case KEY_SPEC_DM_VERITY_KEYRING:
- 		spin_lock(&dm_verity_keyring_lock);
--		key = dm_verity_keyring;
--		if (key)
--			__key_get(key);
-+		key = dm_verity_keyring_registered ? key_get(dm_verity_keyring) : NULL;
- 		spin_unlock(&dm_verity_keyring_lock);
- 		if (!key)
- 			goto error;
-diff --git a/tools/testing/selftests/dm-verity/test-dm-verity-keyring.sh b/tools/testing/selftests/dm-verity/test-dm-verity-keyring.sh
-index 792449d356cf5..f7fe996d9193a 100755
---- a/tools/testing/selftests/dm-verity/test-dm-verity-keyring.sh
-+++ b/tools/testing/selftests/dm-verity/test-dm-verity-keyring.sh
-@@ -3,15 +3,15 @@
- #
- # Test script for dm-verity keyring functionality
- #
--# This script has two modes depending on kernel configuration:
-+# Run each mode on a fresh boot. A sealed ring survives module reloads.
- #
--# 1. keyring_unsealed=1 AND require_signatures=1:
-+# 1. Default: keyring_unsealed=1 AND require_signatures=1:
- #    - Upload a test key to the .dm-verity keyring
- #    - Seal the keyring
- #    - Create a dm-verity device with a signed root hash
- #    - Verify signature verification works
- #
--# 2. keyring_unsealed=0 (default) OR require_signatures=0:
-+# 2. Pass "sealed" to test the default sealed, empty keyring:
- #    - Verify the keyring is already sealed (if unsealed=0)
- #    - Verify keys cannot be added to a sealed keyring
- #    - Verify the keyring is inactive (not used for verification)
-@@ -29,6 +29,7 @@ DATA_DEV=""
- HASH_DEV=""
- DM_NAME="verity-test-$$"
- CLEANUP_DONE=0
-+DM_VERITY_LOADED=0
- 
- # Module parameters (detected at runtime)
- KEYRING_UNSEALED=""
-@@ -89,6 +90,8 @@ cleanup() {
-     if [ -n "$WORK_DIR" ] && [ -d "$WORK_DIR" ]; then
-         rm -rf "$WORK_DIR"
-     fi
-+
-+    unload_dm_verity_module
- }
- 
- trap cleanup EXIT
-@@ -102,9 +105,11 @@ find_dm_verity_keyring() {
-     # The .dm-verity keyring is not linked to user-accessible keyrings,
-     # so we need to find it via /proc/keys
-     local serial_hex
--    serial_hex=$(awk '/\.dm-verity/ {print $1}' /proc/keys 2>/dev/null)
-+    serial_hex=$(awk '
-+        $8 == "keyring" && $9 == ".dm-verity:" && $2 !~ /[RDi]/ { print $1 }
-+    ' /proc/keys)
- 
--    if [ -z "$serial_hex" ]; then
-+    if [[ ! $serial_hex =~ ^[[:xdigit:]]+$ ]]; then
-         return 1
-     fi
- 
-@@ -132,7 +137,7 @@ check_requirements() {
-     fi
- 
-     # Check for required tools
--    for cmd in openssl veritysetup keyctl losetup dmsetup dd awk; do
-+    for cmd in openssl veritysetup keyctl losetup dmsetup rmmod dd awk; do
-         if ! command -v "$cmd" &>/dev/null; then
-             die "Required command not found: $cmd"
-         fi
-@@ -148,23 +153,30 @@ check_requirements() {
-     log_info "Using OpenSSL for PKCS#7 signatures"
- }
- 
-+unload_dm_verity_module() {
-+    if [ "$DM_VERITY_LOADED" -eq 0 ]; then
-+        return 0
-+    fi
-+
-+    log_info "Unloading dm-verity module..."
-+    rmmod dm_verity || die "Failed to unload dm-verity module (may be in use)"
-+    DM_VERITY_LOADED=0
-+    if keyctl rdescribe -10 &>/dev/null; then
-+        die "KEY_SPEC_DM_VERITY_KEYRING still resolves after unload"
-+    fi
-+}
-+
- load_dm_verity_module() {
-     local keyring_unsealed="${1:-0}"
-     local require_signatures="${2:-0}"
- 
-+    unload_dm_verity_module
-+
-     log_info "Loading dm-verity module with keyring_unsealed=$keyring_unsealed require_signatures=$require_signatures"
--
--    # Unload if already loaded
--    if lsmod | grep -q '^dm_verity'; then
--        log_info "Unloading existing dm-verity module..."
--        modprobe -r dm-verity 2>/dev/null || \
--            die "Failed to unload dm-verity module (may be in use)"
--        sleep 1
--    fi
--
--    # Load with specified parameters
--    modprobe dm-verity keyring_unsealed="$keyring_unsealed" require_signatures="$require_signatures" || \
-+    modprobe --first-time dm-verity keyring_unsealed="$keyring_unsealed" \
-+        require_signatures="$require_signatures" || \
-         die "Failed to load dm-verity module"
-+    DM_VERITY_LOADED=1
- 
-     # Wait for keyring to be created (poll with timeout)
-     local keyring_id=""
-@@ -180,6 +192,7 @@ load_dm_verity_module() {
-     fi
- 
-     log_info "Found .dm-verity keyring: $keyring_id"
-+    keyctl rdescribe -10 >/dev/null || die "KEY_SPEC_DM_VERITY_KEYRING not registered"
-     echo "$keyring_id" > "$WORK_DIR/keyring_id"
- 
-     # Read and display module parameters
-@@ -191,24 +204,6 @@ load_dm_verity_module() {
-     log_info "  require_signatures=$REQUIRE_SIGNATURES"
- }
- 
--unload_dm_verity_module() {
--    log_info "Unloading dm-verity module..."
--
--    # Clean up any dm-verity devices first
--    local dm_dev
--    while read -r dm_dev _; do
--        [ -n "$dm_dev" ] || continue
--        log_info "Removing dm-verity device: $dm_dev"
--        dmsetup remove "$dm_dev" 2>/dev/null || true
--    done < <(dmsetup ls --target verity 2>/dev/null)
--
--    if lsmod | grep -q '^dm_verity'; then
--        modprobe -r dm-verity 2>/dev/null || \
--            log_warn "Failed to unload dm-verity module"
--        sleep 1
--    fi
--}
--
- generate_keys() {
-     log_info "Generating signing key pair..."
- 
-@@ -781,17 +776,9 @@ test_keyring_inactive_when_empty() {
-     return 0
- }
- 
--main() {
-+test_provisioning() {
-     local rc=0
--
--    log_info "=== dm-verity keyring test ==="
--    log_info ""
--
--    # Create work directory
--    WORK_DIR=$(mktemp -d -t dm-verity-test.XXXXXX)
--    log_info "Work directory: $WORK_DIR"
--
--    check_requirements
-+    local old_id
- 
-     #
-     # Test 1: UNSEALED keyring mode (keyring_unsealed=1)
-@@ -803,6 +790,10 @@ main() {
-     log_info ""
- 
-     load_dm_verity_module 1 1  # keyring_unsealed=1, require_signatures=1
-+    old_id=$(cat "$WORK_DIR/keyring_id")
-+    load_dm_verity_module 1 1
-+    [ "$(cat "$WORK_DIR/keyring_id")" != "$old_id" ] || die "Unsealed keyring retained"
-+    log_pass "Unsealed keyring discarded on unload"
-     show_keyring_status
- 
-     log_info ""
-@@ -822,16 +813,11 @@ main() {
-         rc=1
-     fi
- 
--    # Clean up devices before reloading module
--    deactivate_verity_device
--    if [ -n "$DATA_DEV" ] && [[ "$DATA_DEV" == /dev/loop* ]]; then
--        losetup -d "$DATA_DEV" 2>/dev/null || true
--        DATA_DEV=""
--    fi
--    if [ -n "$HASH_DEV" ] && [[ "$HASH_DEV" == /dev/loop* ]]; then
--        losetup -d "$HASH_DEV" 2>/dev/null || true
--        HASH_DEV=""
--    fi
-+    return $rc
-+}
-+
-+test_sealed_empty() {
-+    local rc=0 keys
- 
-     #
-     # Test 2: SEALED keyring mode (keyring_unsealed=0, default)
-@@ -843,6 +829,8 @@ main() {
-     log_info ""
- 
-     load_dm_verity_module 0 0  # keyring_unsealed=0, require_signatures=0
-+    keys=$(keyctl rlist -10) || die "Failed to read .dm-verity keyring"
-+    [ -z "$keys" ] || die "New .dm-verity keyring is not empty"
-     show_keyring_status
- 
-     log_info ""
-@@ -855,6 +843,38 @@ main() {
-         rc=1
-     fi
- 
-+    return $rc
-+}
-+
-+main() {
-+    local rc=0 old_id keys reloaded
-+
-+    log_info "=== dm-verity keyring test ==="
-+    WORK_DIR=$(mktemp -d -t dm-verity-test.XXXXXX)
-+    log_info "Work directory: $WORK_DIR"
-+    check_requirements
-+
-+    if [ -d /sys/module/dm_verity ] || find_dm_verity_keyring >/dev/null; then
-+        log_skip "Existing dm-verity module or keyring; need a fresh boot"
-+        return 4
-+    fi
-+
-+    case "${1:-}" in
-+        "") test_provisioning || rc=1 ;;
-+        sealed) test_sealed_empty || rc=1 ;;
-+        *) die "Usage: $0 [sealed]" ;;
-+    esac
-+
-+    deactivate_verity_device
-+    old_id=$(cat "$WORK_DIR/keyring_id")
-+    keys=$(keyctl rlist -10) || die "Failed to read sealed keyring"
-+    load_dm_verity_module 1 1
-+    [ "$(cat "$WORK_DIR/keyring_id")" = "$old_id" ] || die "Sealed keyring replaced"
-+    reloaded=$(keyctl rlist -10) || die "Failed to read reloaded keyring"
-+    [ "$reloaded" = "$keys" ] || die "Sealed keyring contents changed"
-+    log_pass "Sealed keyring and its contents survived module reload"
-+    test_sealed_keyring_rejects_keys || rc=1
-+
-     #
-     # Summary
-     #
+
+> Fixes: 069c225b8820 ("SUNRPC: lock the socket while detaching it")
+
+Commit 069c225b8820 added lock_sock() and the sk_user_data = NULL
+store to svc_sock_detach(). The callbacks read sk_user_data without a
+lock before that commit as well, so it narrowed this race and did not
+introduce it. Is there an earlier commit this tag should name?
+
+
+> diff --git a/net/sunrpc/svcsock.c b/net/sunrpc/svcsock.c
+> index 48c4c0ad720e..682970e6c737 100644
+> --- a/net/sunrpc/svcsock.c
+> +++ b/net/sunrpc/svcsock.c
+> @@ -345,20 +345,24 @@ static void svc_sock_secure_port(struct svc_rqst *rqstp)
+>   */
+>  static void svc_data_ready(struct sock *sk)
+>  {
+> -	struct svc_sock	*svsk = (struct svc_sock *)sk->sk_user_data;
+> +	void (*odata)(struct sock *sk) = NULL;
+> +	struct svc_sock	*svsk;
+>
+>  	trace_sk_data_ready(sk);
+>
+> +	read_lock_bh(&sk->sk_callback_lock);
+> +	svsk = sk->sk_user_data;
+
+svc_data_ready() runs each time TCP queues received data on a
+connected socket. Taking a BH-disabled rwlock there costs two atomic
+operations on sk_callback_lock for every call, even when the lock is
+not contended. I'd like to find a way to keep that cost out of the
+socket receive path -- or the patch description / cover letter
+should include measurements that demonstrate the performance cost
+of the patch, as it is currently proposed, is acceptable.
+
+<hand waving>
+
+Notice that the callbacks do not need to exclude each other. They
+need the svc_sock to stay allocated until they return. RCU can
+provide that guarantee without a lock in the callbacks. AFAICT:
+
+ - The four callbacks fetch the svc_sock with
+   rcu_dereference_sk_user_data() inside rcu_read_lock().
+
+ - svc_sock_detach() clears the pointer with
+   rcu_assign_sk_user_data(sk, NULL).
+
+ - svc_sock_free() defers kfree(svsk) until after a grace period.
+   struct svc_sock does not have an rcu_head today, so one would
+   need to be added for kfree_rcu().
+
+rcu_assign_sk_user_data() and rcu_dereference_sk_user_data() also
+order the store in svc_setup_socket() against the callbacks, so the
+wmb()/rmb() pair can still go away.
+
+With RCU, a callback can run after svc_sock_detach() has returned
+and before the svc_sock is freed. Can you check that
+svc_xprt_enqueue() and svc_xprt_deferred_close() are safe to call
+on a transport that svc_delete_xprt() is tearing down? I believe
+XPT_BUSY is still set at that point and svc_xprt_enqueue() returns
+early, but each of the four callbacks needs to be checked carefully.
+
+</hand waving>
+
+Folks on netdev who know the socket callback code better than I do,
+please chime in.
+
+
+> @@ -366,15 +370,20 @@ static void svc_data_ready(struct sock *sk)
+>   */
+>  static void svc_write_space(struct sock *sk)
+>  {
+> -	struct svc_sock	*svsk = (struct svc_sock *)(sk->sk_user_data);
+> +	void (*owspace)(struct sock *sk) = NULL;
+> +	struct svc_sock	*svsk;
+>
+> +	read_lock_bh(&sk->sk_callback_lock);
+> +	svsk = sk->sk_user_data;
+>  	if (svsk) {
+> -		/* Refer to svc_setup_socket() for details. */
+> -		rmb();
+>  		trace_svcsock_write_space(&svsk->sk_xprt, 0);
+> -		svsk->sk_owspace(sk);
+> +		owspace = svsk->sk_owspace;
+>  		svc_xprt_enqueue(&svsk->sk_xprt);
+>  	}
+> +	read_unlock_bh(&sk->sk_callback_lock);
+> +
+> +	if (owspace)
+> +		owspace(sk);
+
+I wonder if this new logic can lose a wake-up on a TCP socket.
+svc_xprt_enqueue() now runs before the saved sk_write_space callback.
+On TCP the saved callback is sk_stream_write_space(), which clears
+SOCK_NOSPACE:
+
+net/core/stream.c:sk_stream_write_space() {
+	if (__sk_stream_is_writeable(sk, 1) && sock) {
+		sk_clear_nospace(sk);
+	...
+}
+
+svc_xprt_enqueue() -> svc_xprt_ready() -> svc_tcp_has_wspace() tests
+the same bit:
+
+	return !test_bit(SOCK_NOSPACE, &svsk->sk_sock->flags);
+
+__tcp_check_space() invokes sk_write_space only while SOCK_NOSPACE is
+set. So svc_xprt_ready() sees the bit set and declines to enqueue the
+transport, and then sk_stream_write_space() clears the bit. TCP does
+not invoke sk_write_space again until SOCK_NOSPACE is set again, and a
+transport with XPT_DATA set can sit unqueued.
+
+The RCU version does not need to move the saved callbacks out of the
+critical section, so each callback could keep its current order.
+
+
 -- 
-2.98.0
-
+Chuck Lever
