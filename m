@@ -1,105 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798460402;
-	b=Y6XyDUiKPQGKSe/HnuiXiiimytzDRMSabosw36kyYc5tduLZ1jmOYZ4YhJE/+nS+tXd8
-	 MSAuGgWuloXK/GBmofNc+/DzKj/7pBGpIBZqpCTd1IP3t7w0VjumxQx7izTPW3lBWAUpw
-	 ZkdrI7CdiY0uPNsKjDev/2jT0CifKftR0p6zCXRVTdgjNCOwWUtE0I4MuESzUVVl+eD3M
-	 M0bdSq1366A3s7DIm8pp2tEChQn2qiObyTepNrCIxQ/IQr160+r/UrPVzISoJilCtfE3i
-	 6nFSkcS41MRlM4aX7GxFfg29CzOYOK6QzlIU6jBDZJMaO0ftyOmY18MYK8sT1QK45gA==
+	t=1798460436;
+	b=tKhH4yIj8H/mzxmS046rImrL9AhGr5qmQf66qpZtP/6GuHpca5lStErJjK1lGw78y+Lq
+	 gkFVp7WSZJoifESf+VgM+3nHNV2j+p8o4vSgFYsEXPYxbw8hmzq5aIsc0NszzuJ4gqeCG
+	 GatHNregd5vqFthw2hkRUDemliuaHOklD392QoW5Zy4FkT9osYNNKH9TppIhsa4qhusQB
+	 +yd5NrBrmO9og4iQOazhtJpZ4uY+gxzh987nHvoQirKBDaAExCMmi+IyUQzx/v9yxKuI+
+	 APH+OqhQq5VV7OiDF16XA0CN1QjqG2o5+KukqOfDDVEHhZ20Z9pNd6cpezql3B6ZvEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798460402;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798460436;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=DIDlOa+OXrELNBKwVb8lwimnFrAbGgjrAFIPepjwtQM=;
-	b=WcHxhUwdMPZIpqvDmMzyR/ocsuNZVaORARMC51em7lK6MDDOLMRNPgPOp1sDDXnbOUTJ
-	 KwPNPxX8Gmh2LBw3v7jKUZtm6v2casK7f8h1QltHi60EPEVQ2jMByASYnVUsEG8ksB2Xn
-	 YDO01sYjiMXwVPbj6gjRnGiZlhIxRQ3gUe9RlmwoFi6Nru/7aupvlW0MprNcialDDR0tU
-	 jHKAWvF4LjZDcYgaM/l4MC4OGE9V+OXT0+g8/wFWTr9wQN+y+nIRHTe05JqSMW3Ce9oxm
-	 7onNX239nCOqR70YXOc/NqcSK7dD+PMWaLF772VCe89bIOV9PIv2aWGash6FkxFTGcg==
+	bh=OXRMYH2tWAZf3tVBhBYkGivv+K6zJtEhChXI34kxwKQ=;
+	b=wl8m5RiEoPRLPQaBfunOrTOLrbhu8Z7A9d/axOtU8N+SG36V1H7xS5ytP+TIMQNhlPzo
+	 CXPZJzct/GFjFayNQP8HkxlLdkF0k498U5STqPexhwc3iarRhp33+/fnTBpGBTcAQg2i9
+	 EC/QUKzmr96NjYPjefXUgWygV3/bigJcU1W4U/BtOuWVGSwOzmcOhcVyyCtxIWzgevA8k
+	 MfIrrSzj8vSrhJwwMBU0ru2OQC/WZGj/LCqPmvzQ4PKLrrlZ3zhAX/2C+F64MgjuM7v5q
+	 wIpz1B5n9ya1yGXky3UUtNsu3tTIGp8JgZ+AuzlTWQmuqn7sYpUMwVHVaTipbzdH8jA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="c6w6/r2W";
-	arc=none smtp.remote-ip=209.85.215.180
-Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KYzKAMI5;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70837606A31F
-	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 12:20:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70837606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07CFE606A31F
+	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 12:20:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07CFE606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c6w6/r2W
-Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-ce1b6a65227so2088868a12.1
-        for <stable@vger.kernel.org>; Mon, 28 Dec 2026 04:20:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KYzKAMI5
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-49d05d51553so36487605e9.2
+        for <stable@vger.kernel.org>; Mon, 28 Dec 2026 04:20:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798460402; x=1799065202; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798460434; x=1799065234; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DIDlOa+OXrELNBKwVb8lwimnFrAbGgjrAFIPepjwtQM=;
-        b=c6w6/r2WE9U+DNFmDq3hry/jWcGKlX6XpJXtpFiouZpQWKQjur5NJHOz9qoPtn4Rff
-         kjdcCG5cA9IFJWlzlap1gTCMNyVWTQToBKSZrZpTZcZ+ErifxPg0QzmNj6fk5dd2aYa8
-         /137Su/gLfwl8nBxTm1DvotdMLQWrGZJ1AtkoxqDfXt2WG2NPo43XefuqzaUWQdAuMFE
-         9A7S4UBsqmnTMZw/8m0M/TOMjV9NqKDcN6/PEMT+Le+mc8GDHEOSKa6Po3tDwdMZYaTq
-         IpmwNBgB8Dutz1uLz5pHCbLbMkTySz/na/f5KALDe/e9YwiqW8SkDT02Q9eKirCmIH0N
-         ce6g==
+        bh=OXRMYH2tWAZf3tVBhBYkGivv+K6zJtEhChXI34kxwKQ=;
+        b=KYzKAMI5kaamwcndj9Mvpk0IchWhPR+I5zZK9zcvCy5lx66awXnTHb0kYGa1gVe1YA
+         9ae1ZAQyYZAm6T0HGsGTOkOOHD0V2mqa6gEFGp4kOFx3erD6MrxRjo46Kzzu3AK5k0E5
+         eGLBHB7r1kQrqWFc/cE65auhda7m4qkpdHp4g/JWTAS5VYXASY2d0H9tdqDwnY58CpGV
+         Ys+Y5afizBX+HsgRKjRoz7FFUetYlmMp3fnfAYoQIjFLHs2VEDMXMtsF9N4TTyOQxdBX
+         IcKTW/E35xJdu5vVfVvu6/kllU3ion9LrNyctqdeGPwZ3ePVSFuvuWZaGIg0rK8H0No8
+         Tbig==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798460402; x=1799065202;
+        d=1e100.net; s=20260707; t=1798460434; x=1799065234;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=DIDlOa+OXrELNBKwVb8lwimnFrAbGgjrAFIPepjwtQM=;
-        b=Aqefgb0O6AfwS6xvzciPBHP6etbNCkVEfN1DZWqYPLkee/SIm8xCNpIK/LbzG+/wmR
-         BKpiFKIRTIHjwyXWoNeMzeGLch9X0tTJ0OazwA+iXMPQou686PmzqHL/qpOMyVfo4vjP
-         a2ZBZBy9ZsgvyNlYjZKevE9MNfs60hBV5pmdKGqXF8jrWXbeQTJahauKE2l5Sjurr8gx
-         ghu08nR9T3va1V7Ysyg9ufAlLWTOwuv0A/mr1KBFc6ltZ1NXwMYgSz8fdxUD3KwQeezQ
-         kB8/OfQIqahFqnkqeHqsVzCIep0OKd6v6YsjzB1eIi1WTDyY8ZM2zHSutHl7gZTMZcOI
-         ZcZQ==
-X-Forwarded-Encrypted: i=1; AL+hErFsS2XyNFtifep+In7Ge2SCUMo1cGzalIdVTq9M8J9v9SUj46UKpWSET+fidqXxvTQHFFCGIJY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFM8qS0qBQNj9xi6cnRTGz+aYbew3IVQrmqizWTYUsrdPmREJWL
-	XxJv2I5LO54BN5F2bM8/3HZ1Napg407kSoTpVrapRLYfwoqPv7SemXKv
-X-Gm-Gg: AZFdTZfCYJ6kkgb5ZiEiS+Rqb8X+A47bl7+JvNgOSl6pj+yeqewhcZT3FkDkqQ1ibqK
-	gj+kKV4SqNq9Y5P0EzLf+OCe72s1PqOj58dPbRV8/VxgwQ7zSv8nnD3mdZ3t17hXjhyFyksQ9ga
-	ibIOsvHuf1gc4w3D5aQ1k7gWc3f6RrnB5G9vrFWT9lyrBuDwq/uIVxU5MFwjyUm4jshFPgxuU8T
-	8+pk6m0HJfiDAyI5VJ7BgthfM7j9WAN6q7eMGSzkrkcs1A+BrLxY5Q183qSnBqiyJsbnctJKHh+
-	NcChpT4nz4/U75CwYCb6hpWqC7d+pivIMJj5rKCRaFOIm5qIRyqyiF5HOdlW4gS1O6uDpjZP1Ie
-	9IVqCCnU7t5+LNKUQU0wHGRF/oJyxFSZfcKieNcPs9xFPJULbQsZPdrhGty9nWX/F7qL+a1R0Yr
-	JnrO7V8Yb9FqYXRV7oTcRg8INsiW5lvWMlTkDHpsAd/SIkGgug+TuGBIY9g9bTDnd12303krGXN
-	yeUWyxmARSvzCpQzFBXAOOmnoGXq4DFq7sYpyTki+KXhKbWGqpJx1YsWKBOrrqIcXE7aAbnFZwN
-	oqaINMtm+s+5u2qe4PxDZ5Ednrm4sAV4YO3UoM+pmDIBv0PAh2W8CPb4Q0qvNDSIMA==
-X-Received: by 2002:a17:90b:51c3:b0:3bb:9904:9a5a with SMTP id 98e67ed59e1d1-3bbbaf8ed88mr15154422a91.4.1798460401689;
-        Mon, 28 Dec 2026 04:20:01 -0800 (PST)
-Received: from WIN-3OK2JT0I48R ([124.56.48.153])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6848067asm23394344a91.4.2026.12.28.04.19.57
+        bh=OXRMYH2tWAZf3tVBhBYkGivv+K6zJtEhChXI34kxwKQ=;
+        b=KsPxMPFEK7q5h7mcd8AqCjt9J4Z3XB83ZZ8uM+pvKk0YpVrBau5unlTKzIC3PdpgUf
+         F1BwbR4mQwhfiGGkjYDU8/SxuliFJ6civA/SRuvEtREhNY87RTPRnaSH1CEW4eim+s7N
+         oqg0QDosx1w03WimrlN4ZOLuFk1pPxocEN48Le1ROGC643K7WQvdzDH67QXVG1SJ8GMf
+         hutOyKngkiu7f9yC9K91qjRw6Kv1AoGXDVWYDNYo92ny44EU3ClJlHmA0qsxC5X6qH0x
+         zSIql0o42sWKWhD7r//dFXpDwYJXHhgRCwhQZsosjYkVMLaKjkwhdxyx7AG7trKg7wM0
+         iG0Q==
+X-Forwarded-Encrypted: i=1; AL+hErGVGkJul0osa7sSmgZ3AdL0MymTXU8Y0vrNJ2a2uRZzNoYoCsNY4mCX1q3kFZVVQzNkO9sjoic=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGAWk1jkr6rlx9KJTGmPJcRCdD3Gbm3dSn3QEsIg3y0Ab93h0kw
+	GhHvuRWUUQMBQSH4sxuSSTC5NDS880lSCMCV/AMlPh0McOXqIKkm8f20
+X-Gm-Gg: AZFdTZfp1pDmRDvbh9U8zaD1jzMZ/Gp0SVKFy75pS19BdY6zStc0h+vR4CuOA+MB1YQ
+	I67dyOf5fdj0kPMvx9MJsAA2IRJ72DUjjaHDyoznqScTereH9W85nTr+B6ldInHxjOo38WmJ7RU
+	6L4OUKd7KIKF+wAZ1vkurALZ3wVe2MxloOqRAL3XNsfNb68svLjMDwxLlAVkxhCuC/dTwuw01xc
+	4FytyEvn85jjxEgr7Op2u0FozkL03/ZZIcbSBkGxRJQXlJwLvqvaNZAFlGV0LfGhLOKJWFMCEkJ
+	mf5VO8qJOYLCY7k9dMr2bqel32Bj5SrzE12+d4AHEf3P47SX3/A69ndl0IueIV1fKhU+cn9hySq
+	EkBI2Lzxnk6cU7NS9Bj9WFXCmpe4uja7xkQFppb2r2rGjAEeOQLntMK7DGN77RWXJf2zzVqwsjA
+	VhHjMOxcmfzzNMb8VAbQoZVRpyK9x6zWmb3ksy7lnqdCsmVHN1upZ7v/fotiZOFLAtti1zBNq5G
+	FIHxGstld0GsbC8wIMtVMn2iM7+6bfeJV5E6/DACoFpmXhugTL742V4tYyZ/WJNWVQ7oYJENBCQ
+	D2wVpHEhAjq1ZctPq1t4vyyzc9SZ+Xe57fnOm6T1KxJEATRq67nM/wAwuMOIf0J6QVex83JG
+X-Received: by 2002:a05:600c:1381:b0:4bf:3b66:7039 with SMTP id 5b1f17b1804b1-4bf3b6671a1mr15794735e9.10.1798460434284;
+        Mon, 28 Dec 2026 04:20:34 -0800 (PST)
+Received: from Omama.local ([87.70.5.141])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f71f3sm708220485e9.12.2026.12.28.04.20.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 04:20:01 -0800 (PST)
-From: Minjun Choi <sbfmt06@gmail.com>
-To: Magnus Karlsson <magnus.karlsson@intel.com>,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
-	Stanislav Fomichev <sdf@fomichev.me>
-Cc: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	netdev@vger.kernel.org,
-	bpf@vger.kernel.org,
-	Minjun Choi <sbfmt06@gmail.com>,
+        Mon, 28 Dec 2026 04:20:33 -0800 (PST)
+From: Jeremy Fareau <jeremy.fareau@gmail.com>
+To: Ping-Ke Shih <pkshih@realtek.com>
+Cc: linux-wireless@vger.kernel.org,
+	Bitterblue Smith <rtl8821cerfe2@gmail.com>,
+	Luka Gejak <luka.gejak@linux.dev>,
+	Jeremy Fareau <jeremy.fareau@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH net] xsk: don't expose the TX metadata address as a hardware timestamp
-Date: Mon, 28 Dec 2026 21:19:24 +0900
-Message-ID: <20261228121924.1200-1-sbfmt06@gmail.com>
-X-Mailer: git-send-email 2.56.1.windows.2
+Subject: [PATCH rtw-next v4] wifi: rtw88: restore the control frame filter after restart in monitor mode
+Date: Mon, 28 Dec 2026 14:20:27 +0200
+Message-ID: <20261228122027.110673-1-jeremy.fareau@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -111,212 +99,109 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-xsk_skb_metadata() stores the kernel address of the completion timestamp
-field in skb_shinfo(skb)->xsk_meta, which is in a union with hwtstamps.
-That is fine while the skb belongs to the sender. But a packet sent over a
-virtual device such as veth is received with the same shared info, and
-clones for packet sockets share it as well. A socket with
-SOF_TIMESTAMPING_RAW_HARDWARE then gets the address as the hardware
-timestamp of the packet:
+In monitor mode, after an interface down/up cycle, the card does not
+receive any control frame anymore: no RTS, no CTS and no ACK.
 
-  hardware timestamp -47801047.176400072 is address 0xff562d33803000c8
+This happens because REG_RXFLTMAP1, the register that filters these
+frames, is reset to the chip default when the chip is powered back on.
+mac80211 does not call configure_filter() again, because from its point
+of view nothing has changed.
 
-An unprivileged user can do this in a user and network namespace. It tells
-them where the kernel maps the umem, that is memory whose content they
-control.
+Remember in configure_filter() whether control frames were requested.
+Write REG_RXFLTMAP1 when monitor mode is enabled and control frames
+were requested, to let all control frames through, and set it back to
+the normal value otherwise.
 
-Keep the pointer in struct xsk_addrs, which the skb destructor already
-uses, and allocate that struct if a timestamp was requested. The hwtstamps
-field then stays zero.
+Tested on an RTL8814AU and an RTL8812AU: after a down/up cycle, both
+cards receive control frames again.
 
-The bug was found, and this fix and changelog were written, with the help
-of an AI assistant (Claude). It was tested in QEMU on x86-64 with single
-and multi-buffer packets, with and without KASAN.
-
-Fixes: 48eb03dd2630 ("xsk: Add TX timestamp and TX checksum offload support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Minjun Choi <sbfmt06@gmail.com>
+Fixes: ed51a86b787f ("wifi: rtw88: Enable receiving control frames in monitor mode")
+Cc: stable@vger.kernel.org # 7.3.x: a8429ce158ef: wifi: rtw88: restore channel when leaving idle in monitor mode
+Reviewed-by: Luka Gejak <luka.gejak@linux.dev>
+Signed-off-by: Jeremy Fareau <jeremy.fareau@gmail.com>
 ---
-The reproducer is not posted here, I send it to the maintainers separately.
+Hello,
 
-6.18.y has the same bug, but the code around it differs, so this patch will
-need a backport there.
+Thank you for the review, here is v4 of the patch.
 
- include/linux/skbuff.h |  5 +---
- net/xdp/xsk.c          | 55 +++++++++++++++++++++++++++++-------------
- 2 files changed, 39 insertions(+), 21 deletions(-)
+v4:
+- Drop both comments (Ping-Ke).
+- Drop the RTW_FLAG_POWERON check (Ping-Ke). config() can be called with
+  the chip powered off, when the last monitor is removed while a station
+  is idle, but configure_filter() already writes the same register just
+  before in that case.
+- Keep the Reviewed-by from Luka: the rest of the code is unchanged.
 
-diff --git a/include/linux/skbuff.h b/include/linux/skbuff.h
-index c609cafc7a1..2f1338ec2bb 100644
---- a/include/linux/skbuff.h
-+++ b/include/linux/skbuff.h
-@@ -613,10 +613,7 @@ struct skb_shared_info {
- 	/* Warning: this field is not always filled in (UFO)! */
- 	unsigned short	gso_segs;
- 	struct sk_buff	*frag_list;
--	union {
--		struct skb_shared_hwtstamps hwtstamps;
--		struct xsk_tx_metadata_compl xsk_meta;
--	};
-+	struct skb_shared_hwtstamps hwtstamps;
- 	unsigned int	gso_type;
- 	u32		tskey;
+v3:
+- Write 0xffff only when the monitor asked for control frames (Luka),
+  remember FIF_CONTROL in RTW_FLAG_FIF_CONTROL (Ping-Ke).
+
+v2:
+- Drop the channel patch (fixed by a8429ce158ef), write the register
+  from config() on IEEE80211_CONF_CHANGE_MONITOR, drop rxfltmap1_cur.
+
+Testing (v4): RTL8814AU and RTL8812AU (USB), v7.0 with ed51a86b787f and
+a8429ce158ef backported. Monitor with "control otherbss": after a
+down/up cycle REG_RXFLTMAP1 stays at 0xffff and both cards receive
+control frames. Monitor with "otherbss" only: 0x0400, no control
+frames. Last monitor removed while a station is idle (chip powered off):
+no register access error on either card. Station associated, monitor
+added then removed: 0x0400 -> 0xffff -> 0x0400.
+Not tested: PCI, SDIO, lockdep, and beamforming (config_bfee is NULL
+on 8814A and 8812A, so bf.c never runs on these chips).
+
+The diagnosis and the code were written with the help of an AI coding
+assistant. The measurements were taken on real hardware.
+
+v3: https://lore.kernel.org/linux-wireless/20261222071128.40670-1-jeremy.fareau@gmail.com/
+v2: https://lore.kernel.org/linux-wireless/20261221064618.29704-1-jeremy.fareau@gmail.com/
+v1: https://lore.kernel.org/linux-wireless/20261007091225.413-1-jeremy.fareau@gmail.com/
+
+ drivers/net/wireless/realtek/rtw88/mac80211.c | 11 +++++++++++
+ drivers/net/wireless/realtek/rtw88/main.h     |  1 +
+ 2 files changed, 12 insertions(+)
+
+diff --git a/drivers/net/wireless/realtek/rtw88/mac80211.c b/drivers/net/wireless/realtek/rtw88/mac80211.c
+index 0349fc5bc5cd..5a3e0e3ec44d 100644
+--- a/drivers/net/wireless/realtek/rtw88/mac80211.c
++++ b/drivers/net/wireless/realtek/rtw88/mac80211.c
+@@ -110,6 +110,14 @@ static int rtw_ops_config(struct ieee80211_hw *hw, int radio_idx, u32 changed)
+ 		}
+ 	}
  
-diff --git a/net/xdp/xsk.c b/net/xdp/xsk.c
-index 0318e02e8e0..cee2518b1c8 100644
---- a/net/xdp/xsk.c
-+++ b/net/xdp/xsk.c
-@@ -49,6 +49,7 @@
++	if (changed & IEEE80211_CONF_CHANGE_MONITOR) {
++		if (hw->conf.flags & IEEE80211_CONF_MONITOR &&
++		    test_bit(RTW_FLAG_FIF_CONTROL, rtwdev->flags))
++			rtw_write16(rtwdev, REG_RXFLTMAP1, 0xffff);
++		else
++			rtw_write16(rtwdev, REG_RXFLTMAP1, rtwdev->hal.rxfltmap1);
++	}
++
+ 	if ((changed & IEEE80211_CONF_CHANGE_IDLE) &&
+ 	    (hw->conf.flags & IEEE80211_CONF_IDLE) &&
+ 	    !test_bit(RTW_FLAG_SCANNING, rtwdev->flags))
+@@ -310,6 +318,9 @@ static void rtw_ops_configure_filter(struct ieee80211_hw *hw,
  
- struct xsk_addrs {
- 	u32 num_descs;
-+	__u64 *tx_timestamp;
- 	u64 addrs[MAX_SKB_FRAGS + 1];
+ 	rtw_leave_lps_deep(rtwdev);
+ 
++	assign_bit(RTW_FLAG_FIF_CONTROL, rtwdev->flags,
++		   *new_flags & FIF_CONTROL);
++
+ 	if (changed_flags & FIF_CONTROL) {
+ 		if (*new_flags & FIF_CONTROL)
+ 			rtw_write16(rtwdev, REG_RXFLTMAP1, 0xffff);
+diff --git a/drivers/net/wireless/realtek/rtw88/main.h b/drivers/net/wireless/realtek/rtw88/main.h
+index f10733ddfd76..7d6a03c67493 100644
+--- a/drivers/net/wireless/realtek/rtw88/main.h
++++ b/drivers/net/wireless/realtek/rtw88/main.h
+@@ -379,6 +379,7 @@ enum rtw_flags {
+ 	RTW_FLAG_RESTART_TRIGGERING,
+ 	RTW_FLAG_FORCE_LOWEST_RATE,
+ 	RTW_FLAG_SWITCHING_USB_MODE,
++	RTW_FLAG_FIF_CONTROL,
+ 
+ 	NUM_OF_RTW_FLAGS,
  };
- 
-@@ -834,18 +835,35 @@ static struct xsk_addrs *xsk_addrs_alloc(struct sk_buff *skb)
- 	return xsk_addr;
- }
- 
--static int xsk_skb_destructor_set_addr(struct sk_buff *skb, u64 addr)
-+static int xsk_skb_destructor_set_addr(struct sk_buff *skb, u64 addr,
-+				       __u64 *tx_timestamp)
- {
--	if (IS_ENABLED(CONFIG_64BIT)) {
-+	struct xsk_addrs *xsk_addr;
-+
-+	if (IS_ENABLED(CONFIG_64BIT) && !tx_timestamp) {
- 		skb_shinfo(skb)->destructor_arg = (void *)((uintptr_t)addr | 0x1UL);
- 		return 0;
- 	}
- 
--	if (unlikely(!__xsk_addrs_alloc(skb, addr)))
-+	xsk_addr = __xsk_addrs_alloc(skb, addr);
-+	if (unlikely(!xsk_addr))
- 		return -ENOMEM;
-+
-+	xsk_addr->tx_timestamp = tx_timestamp;
- 	return 0;
- }
- 
-+static __u64 *xsk_skb_destructor_get_tx_timestamp(struct sk_buff *skb)
-+{
-+	struct xsk_addrs *xsk_addr;
-+
-+	if (xsk_skb_destructor_is_addr(skb))
-+		return NULL;
-+
-+	xsk_addr = (struct xsk_addrs *)skb_shinfo(skb)->destructor_arg;
-+	return xsk_addr->tx_timestamp;
-+}
-+
- static void xsk_inc_num_desc(struct sk_buff *skb)
- {
- 	struct xsk_addrs *xsk_addr;
-@@ -921,11 +939,11 @@ static void xsk_cq_cancel_locked(struct xsk_buff_pool *pool, u32 n)
- INDIRECT_CALLABLE_SCOPE
- void xsk_destruct_skb(struct sk_buff *skb)
- {
--	struct xsk_tx_metadata_compl *compl = &skb_shinfo(skb)->xsk_meta;
-+	__u64 *tx_timestamp = xsk_skb_destructor_get_tx_timestamp(skb);
- 
--	if (compl->tx_timestamp) {
-+	if (tx_timestamp) {
- 		/* sw completion timestamp, not a real one */
--		*compl->tx_timestamp = ktime_get_tai_fast_ns();
-+		*tx_timestamp = ktime_get_tai_fast_ns();
- 	}
- 
- 	xsk_cq_submit_addr_locked(xdp_sk(skb->sk)->pool, skb);
-@@ -933,13 +951,13 @@ void xsk_destruct_skb(struct sk_buff *skb)
- }
- 
- static int xsk_skb_init_misc(struct sk_buff *skb, struct xdp_sock *xs,
--			     u64 addr)
-+			     u64 addr, __u64 *tx_timestamp)
- {
- 	int err;
- 
- 	skb_reset_network_header(skb);
- 
--	err = xsk_skb_destructor_set_addr(skb, addr);
-+	err = xsk_skb_destructor_set_addr(skb, addr, tx_timestamp);
- 	if (unlikely(err))
- 		return err;
- 
-@@ -979,7 +997,7 @@ static void xsk_drop_skb(struct sk_buff *skb)
- 
- static int xsk_skb_metadata(struct sk_buff *skb, void *buffer,
- 			    struct xdp_desc *desc, struct xsk_buff_pool *pool,
--			    u32 hr)
-+			    u32 hr, __u64 **tx_timestamp)
- {
- 	struct xsk_tx_metadata *meta = NULL;
- 	u16 csum_start, csum_offset;
-@@ -1008,9 +1026,8 @@ static int xsk_skb_metadata(struct sk_buff *skb, void *buffer,
- 
- 	if (flags & XDP_TXMD_FLAGS_LAUNCH_TIME)
- 		skb->skb_mstamp_ns = READ_ONCE(meta->request.launch_time);
--	if (!(flags & XDP_TXMD_FLAGS_TIMESTAMP))
--		meta = NULL;
--	xsk_tx_metadata_to_compl(meta, &skb_shinfo(skb)->xsk_meta);
-+	if (flags & XDP_TXMD_FLAGS_TIMESTAMP)
-+		*tx_timestamp = &meta->completion.tx_timestamp;
- 
- 	return 0;
- }
-@@ -1090,7 +1107,8 @@ static int xsk_skb_csum(struct sk_buff *skb, struct xsk_buff_pool *pool)
- }
- 
- static struct sk_buff *xsk_build_skb_zerocopy(struct xdp_sock *xs,
--					      struct xdp_desc *desc)
-+					      struct xdp_desc *desc,
-+					      __u64 **tx_timestamp)
- {
- 	struct xsk_buff_pool *pool = xs->pool;
- 	u32 hr, len, ts, offset, copy, copied;
-@@ -1112,7 +1130,8 @@ static struct sk_buff *xsk_build_skb_zerocopy(struct xdp_sock *xs,
- 
- 		skb_reserve(skb, hr);
- 		if (desc->options & XDP_TX_METADATA) {
--			err = xsk_skb_metadata(skb, buffer, desc, pool, hr);
-+			err = xsk_skb_metadata(skb, buffer, desc, pool, hr,
-+					       tx_timestamp);
- 			if (unlikely(err)) {
- 				kfree_skb(skb);
- 				return ERR_PTR(err);
-@@ -1170,10 +1189,11 @@ static struct sk_buff *xsk_build_skb(struct xdp_sock *xs,
- {
- 	struct net_device *dev = xs->dev;
- 	struct sk_buff *skb = xs->skb;
-+	__u64 *tx_timestamp = NULL;
- 	int err;
- 
- 	if (dev->priv_flags & IFF_TX_SKB_NO_LINEAR) {
--		skb = xsk_build_skb_zerocopy(xs, desc);
-+		skb = xsk_build_skb_zerocopy(xs, desc, &tx_timestamp);
- 		if (IS_ERR(skb)) {
- 			err = PTR_ERR(skb);
- 			skb = NULL;
-@@ -1202,7 +1222,8 @@ static struct sk_buff *xsk_build_skb(struct xdp_sock *xs,
- 
- 			if (desc->options & XDP_TX_METADATA) {
- 				err = xsk_skb_metadata(skb, buffer, desc,
--						       xs->pool, hr);
-+						       xs->pool, hr,
-+						       &tx_timestamp);
- 				if (unlikely(err))
- 					goto free_err;
- 			}
-@@ -1241,7 +1262,7 @@ static struct sk_buff *xsk_build_skb(struct xdp_sock *xs,
- 	}
- 
- 	if (!xs->skb) {
--		err = xsk_skb_init_misc(skb, xs, desc->addr);
-+		err = xsk_skb_init_misc(skb, xs, desc->addr, tx_timestamp);
- 		if (unlikely(err))
- 			goto free_err;
- 	}
 -- 
-2.43.0
+2.56.1
 
