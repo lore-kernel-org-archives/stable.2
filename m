@@ -1,61 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798455909;
-	b=v+wxURNtmMs5ZWGw5rlKwqHagSvW3PKJj/qPYR6cWWQAj/bF6WitPtSiMZXsEUweXzCf
-	 dMoH0xcvJjzBoZNwoH8ShcXRaOgta6+DbXNtWSkXGFYzKD2IhljPYcPDVkZTPsE7/Mkhe
-	 AlOzXarjNzkPmMjPKl7SF1c9E8aDeesLF/ad29GBfaCtlV6Hlw8aV+qXMVvc8HC3PMHop
-	 YWaEiZu1/zEzvepZxkg3XIe/pTn5A5XKTw1LghkSdrK4xhxgEFBW+d+d9b1EnhKExPaSV
-	 L1pxITcFiFsl/4vqQkUlzgeUYSGFaayHT9Qieap5ffH14oVGnHsDkd/sqMPNUaz+YBg==
+	t=1798456469;
+	b=WADlWe9hvJbLNwsTyUYXG18MJB5OZXCuPqoQb8C3p2y84LqqIp2oyQO7Y1Qbu99smtnw
+	 IzdJpTgojyE1mqcR5uausyzb8Ub7xjUiEE4I++dqXilegtUOf1hoR08ozONWxf9poWzu2
+	 YY1lKdrg7P1kKlZ9cYJbukyBrQMnQ6NOMZ/Z47aObiZ+4/FdxYEzzz5Ek6smiy6uzxQQK
+	 cY+3irCBHZYFWRu9d8x88txMppxYT/dOQ2qLL5H+lfHA1JlKxe9u+Ik7QBSWgWh6rqaES
+	 pOXcoUr3Krs1afY61hjHkbYs0j3RcHhd9IqFPyGV+a/QSaDVZn5+Tnqt081uKstn8aQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798455909;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=g/0T5W62pvXNeOr0AvMTkHXHGJZlGQ88Jx5GbOjuQqU=;
-	b=Lq+eqFfDnJ/dp+qAl1RZ/bHy1vyxXgyUacyvhe1xuxF115rGY04F8uNxPsuP6kjnV0IU
-	 kkOz5FQ1YptjF9G9cfrHOKHvG4+Gffr5MRQIvnl1Jwn+OpP0iVf45ATvOn7ISLjjJ7I3d
-	 YSqbHXKAcj8RcaHrTELr9/knyZvY0TfZ3H9uFH00gHbWf1WEtBvDoTxHMyPO1iyD9hLKQ
-	 ACn8ob/eL/muVy1Z3z9X19jQNoDxdjYQi3ZlTSm7R4+bNBqw9Q55FlQyXJoSunEvWwXmB
-	 Ij7QeEUYPQGHyeTmYYLVvbZfjQzPUDjfOi6eU49GtjofyjY2HSuyE15JKdDwX5ytM0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798456469;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=2CAngB7N4fHHsNbwGoKOlT1ZJRh+uCd0U4YDLDcj4hE=;
+	b=KofT04vEY/+tAQeY+ujel3Hk3IqiWdphIRnpflHtgDIz+nGbwRmHFdj17Plbl9ClqCux
+	 lVpPnJmN59cbUFQkRUwWYgbwSe3E8m8pXbnjNLPGqYW8/hMV6QAXEQxmKP0XLHttbMad3
+	 cJP28r5xnHu6CEDgBwODosBPSaSGBnPkgLW+SVBazjpIjFWWlfS4YKCBmJYQairyf8mG8
+	 t++2SpIPpkEadTykO5gCEigpETBfXXWDaum2c4hQEXR2KvmoKXP92WWsBgb3DCZ6fxfqz
+	 GuVZvR4ZU5mWEo/Y5fvfOf/dUwS1E/aOPhTmmUgvTY+AbsW7ZA3JUs+L/3q7uhDlfVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AaA0VH4A;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=IP875w52;
+	arc=none smtp.remote-ip=115.124.30.101
+Received: from out30-101.freemail.mail.aliyun.com (out30-101.freemail.mail.aliyun.com [115.124.30.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D3E7606A682;
-	Mon, 28 Dec 2026 11:05:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C72EF606A31F;
+	Mon, 28 Dec 2026 11:14:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C72EF606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AaA0VH4A
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47D0D1F000D9;
-	Mon, 28 Dec 2026 11:05:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798455909;
-	bh=g/0T5W62pvXNeOr0AvMTkHXHGJZlGQ88Jx5GbOjuQqU=;
-	h=From:To:Cc:Subject:Date;
-	b=AaA0VH4Aj0t5n5bjhfCieVdjOF0GNbcwXNF3m+Q3vzRZBK0TfF5Up4Jws7VMpbzpP
-	 o8vzIyQPMO18c1UFyazNZ6yiuFcCxbb9adPQib/tPMCKThRyIFkGGU/qV3Wcha8Alh
-	 iiOJndpzhMpENTjNA+20A7YMyIdI4CdG8i/1wiqm4L3zR6oo1PQM4lVGjFUZzD1mDb
-	 iE8uM8sEeZJ4hSfPMEvjEmDC7OvlYhYsmfgXPQmXn0aV8L+m28jRF8QEDtosRmO1dY
-	 P7s0TmbLf709VB9iK/GxCDxZSushJ5l6hWzC232zARKTDcGkFcKQHzyetvB33kvq8y
-	 TFySj7FKbqy3Q==
-From: Namjae Jeon <linkinjeon@kernel.org>
-To: linux-cifs@vger.kernel.org
-Cc: Namjae Jeon <linkinjeon@kernel.org>,
-	OpenSec Intelligence <security@opensec.in>,
-	stable@vger.kernel.org,
-	Namjae Jeon <linkinjeon@samba.org>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Tom Talpey <tom@talpey.com>,
-	Hyunchul Lee <hyc.lee@gmail.com>,
-	Ian Bridges <icb@fastmail.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	samba-technical@lists.samba.org,
-	Stefan Metzmacher <metze@samba.org>
-Subject: [PATCH v3] smb: smbdirect: size send queues for RDMA I/O without MRs
-Date: Mon, 28 Dec 2026 20:05:03 +0900
-Message-Id: <20261228110503.266156-1-linkinjeon@kernel.org>
-X-Mailer: git-send-email 2.25.1
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=IP875w52
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1798456460; h=From:To:Subject:Date:Message-Id:MIME-Version;
+	bh=2CAngB7N4fHHsNbwGoKOlT1ZJRh+uCd0U4YDLDcj4hE=;
+	b=IP875w52dSNAQ1OxPdSAUCJPv1R44SH/pZrcw98auIzOWKoefGFbGMG80hCtWNzYJM3lEmbHOQQOv58L9al9SpAYe9jPqf5PR8htCvYixGPwUr880bM85lJ0Cr5SAOyCgF+yNAGE/LlXwQsYcMYlpC/8gEywoE1CVb1sXIm/n5A=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R181e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037038246;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=9;SR=0;TI=SMTPD_---0XIur0oT_1798456458;
+Received: from localhost(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XIur0oT_1798456458 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Mon, 28 Dec 2026 19:14:19 +0800
+From: Joseph Qi <joseph.qi@linux.alibaba.com>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	Heming Zhao <heming.zhao@suse.com>
+Cc: Mark Fasheh <mark@fasheh.com>,
+	Joel Becker <jlbec@evilplan.org>,
+	ocfs2-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Joseph Qi <joseph.qi@linux.alibaba.com>,
+	Yifan Deng <cucdylandeng@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] ocfs2: fix inline xattr space accounting for fast symlinks
+Date: Mon, 28 Dec 2026 19:14:12 +0800
+Message-Id: <20261228111412.3681598-1-joseph.qi@linux.alibaba.com>
+X-Mailer: git-send-email 2.39.3
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -67,271 +67,174 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Stefan Metzmacher <metze@samba.org>
+A fast symlink stores its target in id2.i_symlink, which is the same
+inline area that inline xattrs use, and it stores the terminating NUL as
+well.  The target therefore occupies i_size + 1 bytes, but
+ocfs2_xattr_has_space_inline() computes the free space as
+ocfs2_fast_symlink_chars() - i_size, one byte too many.
 
-The send queue can fill up even when enough RDMA credits are
-available. Without MRs, one credit can cover more pages than fit
-in one WR.
+With 4096-byte blocks and the default 256-byte s_xattr_inline_size,
+ocfs2_fast_symlink_chars() is 3904 and the inline xattr header starts at
+dinode offset 3840.  For a 3648-byte target ocfs2_symlink() copies 3649
+bytes, so the NUL lands exactly on 3840, yet the free space is computed
+as 256 and inline xattrs are still allowed.  ocfs2_xattr_ibody_init()
+shrinks nothing for a fast symlink, so writing the first entry sets
+xh_count, whose low byte overwrites the NUL.  After a remount
+ocfs2_dinode_has_unterminated_fast_symlink() then rejects the inode:
 
-Size the send queue and CQ for the larger of the RDMA core's
-reservation and the number of WRs needed for direct mappings.
-Round up per credit since descriptors cannot share WRs. Check
-that the QP has enough send WRs after rdma_create_qp().
+  strnlen((char *)di->id2.i_symlink, i_size + 1) != i_size
 
-Allow max_send_wr to reach the device limit since it already
-includes one WR for ib_drain_qp().
+For longer targets the free space does drop below s_xattr_inline_size,
+but ocfs2_calc_security_init() never learns the target length: it
+predicts inline space from the parent directory's blocksize and the
+xattr entry sizes alone.  So it reserves no external xattr block, while
+ocfs2_xattr_ibody_init() returns -ENOSPC and __ocfs2_xattr_set_handle()
+falls back to creating one with the allocation context that was never
+reserved:
 
-Reported-by: OpenSec Intelligence <security@opensec.in>
-Link: https://patch.msgid.link/20261224223857.3216903-1-metze@samba.org
-Fixes: 0bd73ae09ba1 ("smb: server: allocate enough space for RW WRs and ib_drain_qp()")
-Cc: stable@vger.kernel.org
-Cc: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Namjae Jeon <linkinjeon@samba.org>
-Cc: Paulo Alcantara <pc@manguebit.org>
-Cc: Tom Talpey <tom@talpey.com>
-Cc: Hyunchul Lee <hyc.lee@gmail.com>
-Cc: Ian Bridges <icb@fastmail.org>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-cifs@vger.kernel.org
-Cc: samba-technical@lists.samba.org
-Signed-off-by: Stefan Metzmacher <metze@samba.org>
-Co-developed-by: Namjae Jeon <linkinjeon@kernel.org>
-Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
+  kernel BUG at fs/ocfs2/suballoc.c:2213!
+  BUG_ON(!ac)
+  ocfs2_claim_metadata
+  ocfs2_create_xattr_block
+  ocfs2_xattr_block_set
+  __ocfs2_xattr_set_handle
+  ocfs2_xattr_set_handle
+  ocfs2_init_security_set
+  ocfs2_symlink
+
+Both need an actively labeling LSM (Smack or SELinux).  The NUL is
+overwritten at a target length of exactly ocfs2_fast_symlink_chars() -
+s_xattr_inline_size, and the BUG_ON triggers from one byte above that up
+to ocfs2_fast_symlink_chars() - 1.  With 4096-byte blocks and the default
+256-byte inline size those are 3648 and 3649..3903 respectively.
+512-byte blocks already reserve the block unconditionally, and a slow
+symlink uses an extent list which leaves plenty of inline space, so
+neither is affected.
+
+Count the NUL in ocfs2_xattr_has_space_inline(), and pass the target
+length that will become i_size into ocfs2_calc_security_init() so that it
+reserves using the same expression.  Reserving the metadata block alone
+would not be enough, because the set path would still prefer the inline
+area and overwrite the NUL.  The reservation takes the existing branch,
+so the block and OCFS2_XATTR_BLOCK_CREATE_CREDITS are reserved together
+and the fallback no longer runs with a NULL context or on an unextended
+handle.  ocfs2_symlink() already frees xattr_ac on both the success and
+error paths.
+
+The runtime setxattr path does not have the reservation problem because
+ocfs2_calc_xattr_set_need() conservatively reserves a metadata block
+whenever the inode has no xattr block yet, and ocfs2_calc_xattr_init()
+likewise forces an external block for a new inline-data directory.
+
+Reported-by: Yifan Deng <cucdylandeng@gmail.com>
+Closes: https://lore.kernel.org/ocfs2-devel/20261226064408.564922-1-cucdylandeng@gmail.com/
+Fixes: cf1d6c763fbc ("ocfs2: Add extended attribute support")
+Fixes: 534eadddc1de ("ocfs2: add ocfs2_init_security in during file create")
+Cc: <stable@vger.kernel.org>
+Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
 ---
-v3:
-- Document how ib_create_qp_kernel() and rdma_rw_init_map_wrs()
-  determine the WR count for direct mappings.
-- Fill qp_attr.cap directly and add only the WRs that the RDMA core
-  does not reserve.
-- Check the total send WR count against max_cqe and max_qp_wr once,
-  even when max_rdma_ctxs is zero.
-- Check that the QP has enough send WRs after rdma_create_qp().
-- Drop the early return in smbdirect_rdma_rw_map_wrs().
+ fs/ocfs2/namei.c |  3 ++-
+ fs/ocfs2/xattr.c | 32 +++++++++++++++++++++++++++++---
+ fs/ocfs2/xattr.h |  3 ++-
+ 3 files changed, 33 insertions(+), 5 deletions(-)
 
-v2 following the Sashiko review:
-- Describe the scatterlist path used by smbdirect_connection_rdma_xmit().
-- Keep the MR pool and credit granularity unchanged. Size the queues
-  for direct mappings per credit, including descriptor rounding.
-
- fs/smb/smbdirect/connection.c | 145 +++++++++++-----------------------
- 1 file changed, 47 insertions(+), 98 deletions(-)
-
-diff --git a/fs/smb/smbdirect/connection.c b/fs/smb/smbdirect/connection.c
-index 0b5278e011cf..d8c1fbc94c22 100644
---- a/fs/smb/smbdirect/connection.c
-+++ b/fs/smb/smbdirect/connection.c
-@@ -237,116 +237,68 @@ void smbdirect_connection_init_refill_work(struct smbdirect_socket *sc)
- 	spin_unlock_irqrestore(&sc->cleanup_lock, flags);
- }
+diff --git a/fs/ocfs2/namei.c b/fs/ocfs2/namei.c
+index f3ec348eb709..d6f324c79ee6 100644
+--- a/fs/ocfs2/namei.c
++++ b/fs/ocfs2/namei.c
+@@ -1917,7 +1917,8 @@ static int ocfs2_symlink(const struct mnt_idmap *idmap,
  
--static u32 smbdirect_rdma_rw_send_wrs(struct ib_device *dev,
--				      const struct ib_qp_init_attr *attr)
-+/*
-+ * Use the SGE limits from ib_create_qp_kernel() to bound the number
-+ * of WRs that rdma_rw_init_map_wrs() can build for each credit.
-+ */
-+static u32 smbdirect_rdma_rw_map_wrs(struct smbdirect_socket *sc,
-+				     const struct ib_qp_cap *cap)
- {
--	/*
--	 * This could be split out of rdma_rw_init_qp()
--	 * and be a helper function next to rdma_rw_mr_factor()
--	 *
--	 * We can't check unlikely(rdma_rw_force_mr) here,
--	 * but that is most likely 0 anyway.
--	 */
--	u32 factor;
-+	u32 max_sge = cap->max_send_sge;
-+	u32 wrs_per_credit;
+ 	/* calculate meta data/clusters for setting security xattr */
+ 	if (si.enable) {
+-		status = ocfs2_calc_security_init(dir, &si, &want_clusters,
++		status = ocfs2_calc_security_init(dir, &si, l - 1,
++						  &want_clusters,
+ 						  &xattr_credits, &xattr_ac);
+ 		if (status < 0) {
+ 			mlog_errno(status);
+diff --git a/fs/ocfs2/xattr.c b/fs/ocfs2/xattr.c
+index 6019744df719..92e7b2779f26 100644
+--- a/fs/ocfs2/xattr.c
++++ b/fs/ocfs2/xattr.c
+@@ -683,6 +683,7 @@ static int ocfs2_xe_entry_usage(struct ocfs2_xattr_entry *xe)
  
--	WARN_ON_ONCE(attr->port_num == 0);
-+	/* Ignore max_sge_rd on iWARP since READs always use MRs. */
-+	if (!rdma_protocol_iwarp(sc->ib.dev, sc->rdma.cm_id->port_num))
-+		max_sge = min_not_zero(max_sge, sc->ib.dev->attrs.max_sge_rd);
+ int ocfs2_calc_security_init(struct inode *dir,
+ 			     struct ocfs2_security_xattr_info *si,
++			     unsigned int symlink_len,
+ 			     int *want_clusters,
+ 			     int *xattr_credits,
+ 			     struct ocfs2_alloc_context **xattr_ac)
+@@ -691,19 +692,39 @@ int ocfs2_calc_security_init(struct inode *dir,
+ 	int ret = 0;
+ 	struct ocfs2_super *osb = OCFS2_SB(dir->i_sb);
+ 	int s_size = 0;
++	unsigned int fast_chars = ocfs2_fast_symlink_chars(dir->i_sb);
++	bool want_meta;
  
--	/*
--	 * Each context needs at least one RDMA READ or WRITE WR.
--	 *
--	 * For some hardware we might need more, eventually we should ask the
--	 * HCA driver for a multiplier here.
--	 */
--	factor = 1;
--
--	/*
--	 * If the device needs MRs to perform RDMA READ or WRITE operations,
--	 * we'll need two additional MRs for the registrations and the
--	 * invalidation.
--	 */
--	if (rdma_protocol_iwarp(dev, attr->port_num) || dev->attrs.max_sgl_rd)
--		factor += 2;	/* inv + reg */
--
--	return factor * attr->cap.max_rdma_ctxs;
-+	/* Round up per credit since descriptors cannot share WRs. */
-+	wrs_per_credit = DIV_ROUND_UP(sc->rw_io.credits.num_pages, max_sge);
-+	return wrs_per_credit * cap->max_rdma_ctxs;
- }
+ 	for (i = 0; i < si->count; i++)
+ 		s_size += ocfs2_xattr_entry_real_size(
+ 				strlen(si->xattrs[i].name),
+ 				si->xattrs[i].value_len);
  
- int smbdirect_connection_create_qp(struct smbdirect_socket *sc)
- {
- 	const struct smbdirect_socket_parameters *sp = &sc->parameters;
--	struct ib_qp_init_attr qp_attr;
--	struct ib_qp_cap qp_cap;
-+	struct ib_qp_init_attr qp_attr = {};
-+	u32 core_send_wr;
- 	u32 rdma_send_wr;
- 	u32 max_send_wr;
- 	int ret;
- 
++	want_meta = dir->i_sb->s_blocksize == OCFS2_MIN_BLOCKSIZE ||
++		    s_size > OCFS2_XATTR_FREE_IN_IBODY;
++
++	/*
++	 * A fast symlink keeps its target, including the terminating NUL, in
++	 * the same inline area that inline xattrs use, so a long target leaves
++	 * less than s_xattr_inline_size bytes free there.
++	 * ocfs2_xattr_has_space_inline() then refuses the inline area and the
++	 * security xattr has to go into an external block, which the set path
++	 * cannot create without a context reserved here.  symlink_len is the
++	 * target length that will become i_size, and the free space computed
++	 * below must match ocfs2_xattr_has_space_inline() exactly, NUL
++	 * included.  A slow symlink uses an extent list instead and has plenty
++	 * of inline space left.
++	 */
++	if (symlink_len < fast_chars &&
++	    fast_chars - symlink_len - 1 < osb->s_xattr_inline_size)
++		want_meta = true;
++
  	/*
--	 * Note that {rdma,ib}_create_qp() will call
--	 * rdma_rw_init_qp() if max_rdma_ctxs is not 0.
--	 * It will adjust max_send_wr to the required
--	 * number of additional WRs for the RDMA RW operations.
--	 * It will cap max_send_wr to the device limit.
--	 *
--	 * We use allocate sp->responder_resources * 2 MRs
--	 * and each MR needs WRs for REG and INV, so
--	 * we use '* 4'.
--	 *
--	 * +1 for ib_drain_qp()
--	 */
--	memset(&qp_cap, 0, sizeof(qp_cap));
--	qp_cap.max_send_wr = sp->send_credit_target + sp->responder_resources * 4 + 1;
--	qp_cap.max_recv_wr = sp->recv_credit_max + 1;
--	qp_cap.max_send_sge = SMBDIRECT_SEND_IO_MAX_SGE;
--	qp_cap.max_recv_sge = SMBDIRECT_RECV_IO_MAX_SGE;
--	qp_cap.max_inline_data = 0;
--	qp_cap.max_rdma_ctxs = sc->rw_io.credits.max;
--
--	/*
--	 * Find out the number of max_send_wr
--	 * after rdma_rw_init_qp() adjusted it.
--	 *
--	 * We only do it on a temporary variable,
--	 * as rdma_create_qp() will trigger
--	 * rdma_rw_init_qp() again.
-+	 * Reserve one SEND WR per credit, REG and INV for each of the two
-+	 * MRs per responder resource, and one WR for ib_drain_qp().
+ 	 * The max space of security xattr taken inline is
+ 	 * 256(name) + 80(value) + 16(entry) = 352 bytes,
+ 	 * So reserve one metadata block for it is ok.
  	 */
--	memset(&qp_attr, 0, sizeof(qp_attr));
--	qp_attr.cap = qp_cap;
-+	qp_attr.cap.max_send_wr = sp->send_credit_target + sp->responder_resources * 4 + 1;
-+	qp_attr.cap.max_recv_wr = sp->recv_credit_max + 1;
-+	qp_attr.cap.max_send_sge = SMBDIRECT_SEND_IO_MAX_SGE;
-+	qp_attr.cap.max_recv_sge = SMBDIRECT_RECV_IO_MAX_SGE;
-+	qp_attr.cap.max_rdma_ctxs = sc->rw_io.credits.max;
- 	qp_attr.port_num = sc->rdma.cm_id->port_num;
--	rdma_send_wr = smbdirect_rdma_rw_send_wrs(sc->ib.dev, &qp_attr);
--	max_send_wr = qp_cap.max_send_wr + rdma_send_wr;
+-	if (dir->i_sb->s_blocksize == OCFS2_MIN_BLOCKSIZE ||
+-	    s_size > OCFS2_XATTR_FREE_IN_IBODY) {
++	if (want_meta) {
+ 		ret = ocfs2_reserve_new_metadata_blocks(osb, 1, xattr_ac);
+ 		if (ret) {
+ 			mlog_errno(ret);
+@@ -3036,8 +3057,13 @@ static int ocfs2_xattr_has_space_inline(struct inode *inode,
+ 		struct ocfs2_inline_data *idata = &di->id2.i_data;
+ 		free = le16_to_cpu(idata->id_count) - le64_to_cpu(di->i_size);
+ 	} else if (ocfs2_inode_is_fast_symlink(inode)) {
++		/*
++		 * The target is stored with its terminating NUL, so it takes
++		 * i_size + 1 bytes.  Counting only i_size would let the inline
++		 * xattr header start on the NUL and overwrite it.
++		 */
+ 		free = ocfs2_fast_symlink_chars(inode->i_sb) -
+-			le64_to_cpu(di->i_size);
++			le64_to_cpu(di->i_size) - 1;
+ 	} else {
+ 		struct ocfs2_extent_list *el = &di->id2.i_list;
+ 		free = (le16_to_cpu(el->l_count) -
+diff --git a/fs/ocfs2/xattr.h b/fs/ocfs2/xattr.h
+index 1dd08f979e3c..63751cd20a0f 100644
+--- a/fs/ocfs2/xattr.h
++++ b/fs/ocfs2/xattr.h
+@@ -62,7 +62,8 @@ int ocfs2_init_security_set(handle_t *, struct inode *,
+ 			    struct ocfs2_alloc_context *);
+ int ocfs2_calc_security_init(struct inode *,
+ 			     struct ocfs2_security_xattr_info *,
+-			     int *, int *, struct ocfs2_alloc_context **);
++			     unsigned int, int *, int *,
++			     struct ocfs2_alloc_context **);
  
--	if (qp_cap.max_send_wr > sc->ib.dev->attrs.max_cqe ||
--	    qp_cap.max_send_wr > sc->ib.dev->attrs.max_qp_wr) {
--		pr_err("Possible CQE overrun: max_send_wr %d\n",
--		       qp_cap.max_send_wr);
--		pr_err("device %.*s reporting max_cqe %u max_qp_wr %u\n",
--		       IB_DEVICE_NAME_MAX,
--		       sc->ib.dev->name,
--		       sc->ib.dev->attrs.max_cqe,
--		       sc->ib.dev->attrs.max_qp_wr);
--		pr_err("consider lowering send_credit_target = %d\n",
--		       sp->send_credit_target);
--		return -EINVAL;
--	}
-+	core_send_wr = rdma_rw_max_send_wr(sc->ib.dev, qp_attr.port_num,
-+					   qp_attr.cap.max_rdma_ctxs, qp_attr.create_flags);
-+	rdma_send_wr = max(core_send_wr, smbdirect_rdma_rw_map_wrs(sc, &qp_attr.cap));
-+	max_send_wr = qp_attr.cap.max_send_wr + rdma_send_wr;
- 
--	if (qp_cap.max_rdma_ctxs &&
--	    (max_send_wr >= sc->ib.dev->attrs.max_cqe ||
--	     max_send_wr >= sc->ib.dev->attrs.max_qp_wr)) {
--		pr_err("Possible CQE overrun: rdma_send_wr %d + max_send_wr %d = %d\n",
--		       rdma_send_wr, qp_cap.max_send_wr, max_send_wr);
-+	if (max_send_wr > sc->ib.dev->attrs.max_cqe ||
-+	    max_send_wr > sc->ib.dev->attrs.max_qp_wr) {
-+		pr_err("Possible CQE overrun: rdma_send_wr %u + max_send_wr %u = %u\n",
-+		       rdma_send_wr, qp_attr.cap.max_send_wr, max_send_wr);
- 		pr_err("device %.*s reporting max_cqe %u max_qp_wr %u\n",
- 		       IB_DEVICE_NAME_MAX,
- 		       sc->ib.dev->name,
- 		       sc->ib.dev->attrs.max_cqe,
- 		       sc->ib.dev->attrs.max_qp_wr);
--		pr_err("consider lowering send_credit_target = %d, max_rdma_ctxs = %d\n",
--		       sp->send_credit_target, qp_cap.max_rdma_ctxs);
-+		pr_err("consider lowering send_credit_target = %u, max_rdma_ctxs = %u\n",
-+		       sp->send_credit_target, qp_attr.cap.max_rdma_ctxs);
- 		return -EINVAL;
- 	}
- 
--	if (qp_cap.max_recv_wr > sc->ib.dev->attrs.max_cqe ||
--	    qp_cap.max_recv_wr > sc->ib.dev->attrs.max_qp_wr) {
-+	if (qp_attr.cap.max_recv_wr > sc->ib.dev->attrs.max_cqe ||
-+	    qp_attr.cap.max_recv_wr > sc->ib.dev->attrs.max_qp_wr) {
- 		pr_err("Possible CQE overrun: max_recv_wr %d\n",
--		       qp_cap.max_recv_wr);
-+		       qp_attr.cap.max_recv_wr);
- 		pr_err("device %.*s reporting max_cqe %u max_qp_wr %u\n",
- 		       IB_DEVICE_NAME_MAX,
- 		       sc->ib.dev->name,
-@@ -357,8 +309,8 @@ int smbdirect_connection_create_qp(struct smbdirect_socket *sc)
- 		return -EINVAL;
- 	}
- 
--	if (qp_cap.max_send_sge > sc->ib.dev->attrs.max_send_sge ||
--	    qp_cap.max_recv_sge > sc->ib.dev->attrs.max_recv_sge) {
-+	if (qp_attr.cap.max_send_sge > sc->ib.dev->attrs.max_send_sge ||
-+	    qp_attr.cap.max_recv_sge > sc->ib.dev->attrs.max_recv_sge) {
- 		pr_err("device %.*s max_send_sge/max_recv_sge = %u/%u too small\n",
- 		       IB_DEVICE_NAME_MAX,
- 		       sc->ib.dev->name,
-@@ -386,7 +338,7 @@ int smbdirect_connection_create_qp(struct smbdirect_socket *sc)
- 	}
- 
- 	sc->ib.recv_cq = ib_alloc_cq_any(sc->ib.dev, sc,
--					 qp_cap.max_recv_wr,
-+					 qp_attr.cap.max_recv_wr,
- 					 sc->ib.poll_ctx);
- 	if (IS_ERR(sc->ib.recv_cq)) {
- 		pr_err("Can't create RDMA recv CQ: %1pe\n", sc->ib.recv_cq);
-@@ -395,23 +347,14 @@ int smbdirect_connection_create_qp(struct smbdirect_socket *sc)
- 		goto err;
- 	}
- 
--	/*
--	 * We reset completely here!
--	 * As the above use was just temporary
--	 * to calc max_send_wr and rdma_send_wr.
--	 *
--	 * rdma_create_qp() will trigger rdma_rw_init_qp()
--	 * again if max_rdma_ctxs is not 0.
--	 */
--	memset(&qp_attr, 0, sizeof(qp_attr));
-+	/* rdma_rw_init_qp() adds core_send_wr during QP creation. */
-+	qp_attr.cap.max_send_wr += rdma_send_wr - core_send_wr;
- 	qp_attr.event_handler = smbdirect_connection_qp_event_handler;
- 	qp_attr.qp_context = sc;
--	qp_attr.cap = qp_cap;
- 	qp_attr.sq_sig_type = IB_SIGNAL_REQ_WR;
- 	qp_attr.qp_type = IB_QPT_RC;
- 	qp_attr.send_cq = sc->ib.send_cq;
- 	qp_attr.recv_cq = sc->ib.recv_cq;
--	qp_attr.port_num = ~0;
- 
- 	ret = rdma_create_qp(sc->rdma.cm_id, sc->ib.pd, &qp_attr);
- 	if (ret) {
-@@ -420,6 +363,12 @@ int smbdirect_connection_create_qp(struct smbdirect_socket *sc)
- 		goto err;
- 	}
- 	sc->ib.qp = sc->rdma.cm_id->qp;
-+	if (qp_attr.cap.max_send_wr < max_send_wr) {
-+		pr_err("QP has room for %u send WRs, need %u\n",
-+		       qp_attr.cap.max_send_wr, max_send_wr);
-+		ret = -EINVAL;
-+		goto err;
-+	}
- 
- 	return 0;
- err:
+ struct ocfs2_acl_state;
+ void ocfs2_calc_xattr_init(struct inode *dir, umode_t mode,
 -- 
-2.25.1
+2.39.3
 
