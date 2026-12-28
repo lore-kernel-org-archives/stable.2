@@ -1,48 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798439482;
-	b=fjx+ZSgUG/LHDUFIwJXcLGLkRJzFTDunf57NYETWIGGZnWw0qU01SoP2vNbCSxQnsUMI
-	 hDipQQwYU143v87Niqfk7lt4kD27H4yhe5Gvw0FyOjT4oCB+/G/8dcvRwkszUpubwce6H
-	 YV/pYv2aNPCODufT+7jVaWpmCiSm6Ev4PE0yzqLfUZo8LG5F+oUdL57rLhsJl4XCSyoux
-	 iu+v5RcppyXE6gilSW3Fjsvh0+E+iBlwZkUvRAfjjVU30hHw02uMUAON3kAzBarPA3SlU
-	 5roxOm9yFoXDRlDQkwSXzxDYsithn9+b4RFX8K8GbYy1RQeR4rmLw8MP1tBgYdnHgUw==
+	t=1798439486;
+	b=o4Bq6CGsXVPEzGjEUSDmo6ktKQJEGJx/7W4QWREIvPFON0cKft5rQJdOR3jLUYllWcsE
+	 ZquBfaCyXiummFgE0tjwOo9FqnB1KV0Dn9Nh1DuWK2AxOtTiLqIe6JogBFo6h2dNAngk2
+	 eoASKVMXt/ZuOtshw/11ovsQwqxdyYNDhPpHS0oRHcoTXAyHMWxTkjGcLk3w3V7ZyAFH/
+	 H5DtGBN7SURYs6xPA7hh295bWjEiGV9W+JijwmaFLMAF8N0Mhu9Ck49Ud21P6EvEYGCqr
+	 2eEYm+kcfFGKfnpZNZNtlNkKQheaqstMGtD1NAagbEj9jmvfF034qd43d60qC1/GMmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798439482;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798439486;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=uvpP4msrJ2JV+u/cvbEXanVATpP8VU8WOw9UMXqQ5fs=;
-	b=A/bkHMkQcxQjcmIuUyWojiMqbM7IHXZQKdgkL9RSaGfyWl9fjkvMK8Ss9XHp8J+DyPqG
-	 l0fQI7q/vWuSWHSGnif5HoSJCxNeILhUMKwxrUzvAmsNJeRsUGupl4b02p/6LbSo+KNXQ
-	 NDRIqQ0KDzG8hv7F5xfYMbLKjUuNVJaCJlkniFCFE9IWhcF6LVryy2EuWz9tH/k5s4Onq
-	 AT4Ht5J+lPnzWnQJqaCvFdbTvMXMbkvJJp9lCTXt2KBz80ZQCfWZV48kaRsZ8TM5R/hdo
-	 FrVR+o1cc2EDAq5565myKnlUWuqZ8w3mDgSJ0hqUoCLxb2W+qp/O6U07V3yx8U54dsA==
+	bh=BbXJEcc3GsknVC9xsp1oJCCe6Yiu+RCafubUQpwjE3c=;
+	b=zS3zwtjhKPfEiit+878KzWMMIxGWJZZT1LZSetzFUUlpcVjvZEuU7jDwAe9Rqn/ml68W
+	 3ikIjNPKzLc2HDZLU2Q+zF7Ia4+3T6V9bXm8GCb25Qhkp5p4kD3xazVuf7TRMygvHENej
+	 ZnTUHP9GToAyQ9/3PoUtZQ6BaZGumH6JWmAIc6WqS9JkgjETQEJOxvQ5YF9MIFygpXGlS
+	 ujeCuDfAfVA6XKCP7wU4A8ZLrhuYjpFtbSnokI/DEdfv/WKuPZtVgzXL1PNR1qBEZNp+h
+	 eE4V2Fg8na+eqm+fv1EhOitoKBhVD5lbGiN+G2vxYtvva9fHzGE6tX5FPKxh/9bDHBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=A6iQcvxy;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=FJM9wxsR;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1B26606A696;
-	Mon, 28 Dec 2026 06:31:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1B26606A696
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA64F606A6A8;
+	Mon, 28 Dec 2026 06:31:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA64F606A6A8
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=A6iQcvxy
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=FJM9wxsR
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=uv
-	pP4msrJ2JV+u/cvbEXanVATpP8VU8WOw9UMXqQ5fs=; b=A6iQcvxy5VZq6TYxIQ
-	dEbmwvL0wowrH9X1eMJy9w9zAtPRdVlTJ5FmXKzkCGrY9F6BFnJFiUpnwWautJbQ
-	yFDgnkzc7IG6Zc828PB+bU9eAzvNz0dQq07opHlqnw+DypavwGwrXg0av/HaDib5
-	UIATAPHb1XP+whsBrpPNLC064=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Bb
+	XJEcc3GsknVC9xsp1oJCCe6Yiu+RCafubUQpwjE3c=; b=FJM9wxsRwoUhuPGTS2
+	mcGkZSspfcAqCAJ52O7zGHmaMvo2tX9tl6mOv+EP9i4TZ31R1+OUTtPK9yK9HyPE
+	BkFf/Hv7BxjYmKtyC29foF6qQk6mgSb13drHNrE0VgLKDtWGELpUmbI+DYIu6wjG
+	qSV9R+pBX9smnZQREq+hPtB28=
 Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wDnp3_bATJrdiDzSA--.60748S2;
-	Mon, 28 Dec 2026 14:29:48 +0800 (CST)
+	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wD3f17jATJre_86Rg--.17986S2;
+	Mon, 28 Dec 2026 14:29:56 +0800 (CST)
 From: River Zhou <riverzhou2000@163.com>
 To: vkoul@kernel.org
 Cc: yung-chuan.liao@linux.intel.com,
@@ -65,9 +65,9 @@ Cc: yung-chuan.liao@linux.intel.com,
 	linux-sound@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 3/17] ASoC: qcom: q6adm: mark endpoint_id_2 unused in device open
-Date: Mon, 28 Dec 2026 14:29:44 +0800
-Message-ID: <20261228062944.1800-1-riverzhou2000@163.com>
+Subject: [PATCH 7/17] ASoC: codecs: wcd938x: fix wrong RDAC HD2 register in HPHL DAC POST_PMD
+Date: Mon, 28 Dec 2026 14:29:53 +0800
+Message-ID: <20261228062953.1856-1-riverzhou2000@163.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <03-audio-cover-20261228@163.com>
 References: <03-audio-cover-20261228@163.com>
@@ -81,58 +81,44 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDnp3_bATJrdiDzSA--.60748S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7KFy5Cr13WF4rZw1kGF18uFg_yoW8ZF1rp3
-	98GrWqgryUXFy5CF18Kwn8CFy0kw4qyFW3JFyqv3y2kF15JrySvFy2qr4SvrWUGFWkGayF
-	qrZFqayYqry5K37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jpxRhUUUUU=
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7Bze4msyAdwhTQAA3k
+X-CM-TRANSID:_____wD3f17jATJre_86Rg--.17986S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWrtw17tw1DAFWUWw1DKr17KFg_yoW8Jr47p3
+	93CrWkJ345Kr1Fy3WSv3Z5Aas7G348uFs3C3Wjy3y5Ars8WrZrWFn3ta4ayFWkXryagrnI
+	9FZxCrZ7Jr15K3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j-jjgUUUUU=
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7ATg5GsyAeQinAAA3u
 
 From: Jiekai He <i@seaslug.moe>
 
-ADM_CMD_DEVICE_OPEN_V5 describes up to two AFE endpoints. A legacy
-device session uses only endpoint_id_1; the second endpoint is unused
-and has to be marked as such. The ADM interface defines a dedicated
-value for this, ADM_CMD_COPP_OPEN_END_POINT_ID_2_IGNORE (0xFFFF),
-documented as "endpoint_id_2 is to be ignored" [1]. Zero is not a valid
-endpoint id.
+wcd938x_codec_hphl_dac_event() programs
+WCD938X_HPH_NEW_INT_RDAC_HD2_CTL_L (0x3133) on POST_PMU, but erroneously
+writes WCD938X_HPH_NEW_INT_RDAC_HD2_CTL_R (0x3136) on POST_PMD. This
+leaves the left channel HD2 resistor divider stuck at 0x82 after
+teardown and corrupts the right channel divider if HPHL powers down
+while HPHR is active.
 
-q6adm_device_open() allocates the request with kzalloc() and never
-assigns endpoint_id_2, so the field is sent as 0. The DSP tolerates it
-for some configurations, but rejects the device open for high-rate
-codec-DMA COPPs with "DSP returned error[1]" / "DSP returned error[2]",
-leaving 96 kHz and 192 kHz playback failing after the AFE port itself
-has been configured successfully.
+Write WCD938X_HPH_NEW_INT_RDAC_HD2_CTL_L in HPHL POST_PMD to match
+POST_PMU and wcd937x/wcd939x.
 
-Set endpoint_id_2 to this value.
-
-[1] https://github.com/LineageOS/android_kernel_samsung_sm8250/blob/lineage-24.0/techpack/audio/include/dsp/apr_audio-v2.h
-
+Fixes: 8da9db0cd669 ("ASoC: codecs: wcd938x: add playback dapm widgets")
 Signed-off-by: Jiekai He <i@seaslug.moe>
 ---
- sound/soc/qcom/qdsp6/q6adm.c | 2 ++
- 1 file changed, 2 insertions(+)
+ sound/soc/codecs/wcd938x.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/sound/soc/qcom/qdsp6/q6adm.c b/sound/soc/qcom/qdsp6/q6adm.c
-index db0ae71f2..7b1dd689d 100644
---- a/sound/soc/qcom/qdsp6/q6adm.c
-+++ b/sound/soc/qcom/qdsp6/q6adm.c
-@@ -29,6 +29,7 @@
- #define TIMEOUT_MS 1000
- #define RESET_COPP_ID 99
- #define INVALID_COPP_ID 0xFF
-+#define ADM_CMD_COPP_OPEN_END_POINT_ID_2_IGNORE	0xFFFF
- /* Definition for a legacy device session. */
- #define ADM_LEGACY_DEVICE_SESSION	0
- #define ADM_MATRIX_ID_AUDIO_RX		0
-@@ -349,6 +350,7 @@ static int q6adm_device_open(struct q6adm *adm, struct q6copp *copp,
- 	open->flags = ADM_LEGACY_DEVICE_SESSION;
- 	open->mode_of_operation = path;
- 	open->endpoint_id_1 = afe_port;
-+	open->endpoint_id_2 = ADM_CMD_COPP_OPEN_END_POINT_ID_2_IGNORE;
- 	open->topology_id = topology;
- 	open->dev_num_channel = channel_mode & 0x00FF;
- 	open->bit_width = bit_width;
+diff --git a/sound/soc/codecs/wcd938x.c b/sound/soc/codecs/wcd938x.c
+index 9a9ea37ec..6b553eee2 100644
+--- a/sound/soc/codecs/wcd938x.c
++++ b/sound/soc/codecs/wcd938x.c
+@@ -506,7 +506,7 @@ static int wcd938x_codec_hphl_dac_event(struct snd_soc_dapm_widget *w,
+ 		break;
+ 	case SND_SOC_DAPM_POST_PMD:
+ 		snd_soc_component_write_field(component,
+-			WCD938X_HPH_NEW_INT_RDAC_HD2_CTL_R,
++			WCD938X_HPH_NEW_INT_RDAC_HD2_CTL_L,
+ 			WCD938X_HPH_RES_DIV_MASK, 0x1);
+ 		break;
+ 	}
 -- 
 2.43.0
 
