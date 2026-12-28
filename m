@@ -1,48 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798439456;
-	b=rdMYxwvzFggx84YemQadALuZfMxaPpWT+apsOGuY2XafuI3gFPm/CaQd+TRiD6vVyvSh
-	 vntp5pTJxIXYT4j4KpWFqjj1+NxaBLxxPjWePIRxAkAzHzKLREKogGnJR6ZHTNo51q/Er
-	 o5Y/n63tFBYd1BvqeAc0qoEP1DonnyS/eHcNdY0m8qGXJXxPJGQbmjfRbDp7lG3uz2pWV
-	 1sRJXdQ1BEISOC8quUR/VXChYg33QedflMh89u0v7UsN1qB35hqmIPcPNxJaLgEiBHcry
-	 N7hb6wATo2PdyTqSEPJTCxS4g10cKIU6vQ5Y3PmsHZAUzc02n8evGWn44qoVlSeQNdA==
+	t=1798439454;
+	b=qXesQuqUbTP6WIug50AfBFlcaOwyco7xMrp7p/00zeY4MdC20zs2IUAfbMvJ89p6Zhaa
+	 uwDFUdopH8EsAiSWUuhoQrlwkQyNflL9A3MwHwrPcU5C5xZnaHD5TaYAZVVwy4AIyixeO
+	 C2EiGkY7WKN2MAPPK9+8tBcIHVzk/qMqWKd7hMdPZWwt5y12gTNDJGUQNgB2B/6/5QsWh
+	 EW1pB/SxHLcffCcehm0vWMZpttKzeAtNUcf/sqWecnDzl1r3qS9P7W+i8pyW7XhN0zi9h
+	 ban0PG/vBiaXcYxYZsmekuJQTZ8IOegie90wHVpouOs5e16/baVjgMTUqz/wmeyQwMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798439456;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798439454;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=zEyzZjvPQCRaArSqSzW5fn/f1gRy6eSCcyMc2Fj3cwk=;
-	b=cGbxU84bqWxTARRS1U1662lPdjmxt+NRdtFHnUF/vfGOi/LrxnRNAfa/FTHovq1xfCX6
-	 XNSD53b1i2P4Lf0LafRdEyngP7YeskbCc773mM+FVwBeTo2PN8CmgXR71Ik7sD6raH0T6
-	 iB45NEdanHpw+zCA/X7reeNLXohTHGU7pDwiebapOICcZ/NEN0Gl1q2RqQAF72chL/tAP
-	 acuMQC6NeYkE5T7MDkDyoef2USj2rh7uvcbrn8Jj80h1ohwAcgllPuxTbUak5baXrLpTM
-	 J9dU0ajsGmTpQYhCSrzYiExWf/j9/LvZvUZBfXRgPBC0OqdX6hRtZw/0bcw8oBIT3lQ==
+	bh=AmfRysucPc+qx+yJCKtxurpJmtl+a3VBx87ASeQGhM4=;
+	b=EJCCs/gdT0NHaS581ilPtgaxyhlXHfSKU1hhetsBrbbDgTLav/B5CA272axPTaKcPe/P
+	 co8crVBpE0Y2aM+rhR9koZCYStmxOATozWeu8q60DNEfJgw1h+Y/jgdUg5+dy8Dqrqdan
+	 iv0NI6MnUl9D04M40Exaul03K+w51Z/mfzfbmd0+LuuOGKoZV54zmn651U8Nwk2Qc/7ON
+	 biW5euTP1BHjrCz5e3Xrnf7H7EpqveGYg7baod5qtH3ne7fLaAiPQktxRS1Gwz8+lAw7u
+	 ss9U3iBTC5i3pDJV1uvZ6HbrxLwJcVyyptbKoZmwoMK8ZxpdvXNbXR5LGc1toZzRWiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=oKZhwtuR;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=RtuiE6Qc;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 187A3606A68D;
-	Mon, 28 Dec 2026 06:30:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 187A3606A68D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 413E2606A31F;
+	Mon, 28 Dec 2026 06:30:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 413E2606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=oKZhwtuR
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=RtuiE6Qc
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=zE
-	yzZjvPQCRaArSqSzW5fn/f1gRy6eSCcyMc2Fj3cwk=; b=oKZhwtuRq4qb8uQvpJ
-	5FMoeGvwRFFYqPEWl4wdXM6qlapSSpmUfZF+q4ePPv5jHFLDRKkDEadrUREABiis
-	dqdCGfvDGWttvWSs/Z0qtd315vJlmGk4Oe3iN616tqeyzUiNwVexAoAzPkQ5KRgT
-	yAGxPfqcWNwlRCKiMVrgCBrH4=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Am
+	fRysucPc+qx+yJCKtxurpJmtl+a3VBx87ASeQGhM4=; b=RtuiE6Qc/gCotebONt
+	jyEZXCwj7/RM8PmiWKtcX3vrmg52pS89qRALFAJWN3Nr3Zwscxi2F+6BGsU7JnFQ
+	9iDmZpU7hfE4+yMivDgdDm4CPugkYakCDmuKcQn3LtiR0G5MrGikqwEq9HP88SCx
+	/lr3IOLFS1Nlls7gSmqcfELm8=
 Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wDnH4PXATJrGCllRw--.46230S2;
-	Mon, 28 Dec 2026 14:29:44 +0800 (CST)
+	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wD3vx_ZATJr6yplRw--.56112S2;
+	Mon, 28 Dec 2026 14:29:46 +0800 (CST)
 From: River Zhou <riverzhou2000@163.com>
 To: vkoul@kernel.org
 Cc: yung-chuan.liao@linux.intel.com,
@@ -65,9 +65,9 @@ Cc: yung-chuan.liao@linux.intel.com,
 	linux-sound@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 1/17] ASoC: qcom: qdsp6: q6afe: fix clk vote response type mismatch
-Date: Mon, 28 Dec 2026 14:29:40 +0800
-Message-ID: <20261228062940.1772-1-riverzhou2000@163.com>
+Subject: [PATCH 2/17] ASoC: qcom: q6afe: widen cdc_dma_cfg.sample_rate to u32
+Date: Mon, 28 Dec 2026 14:29:42 +0800
+Message-ID: <20261228062942.1786-1-riverzhou2000@163.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <03-audio-cover-20261228@163.com>
 References: <03-audio-cover-20261228@163.com>
@@ -81,85 +81,48 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDnH4PXATJrGCllRw--.46230S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxCrWkGr48WFW3WF1DtFykGrg_yoW5Ar15pa
-	yDCan7trWkGFZ5WFWDAF45u3yfuw1xXr13WrWkKa4ayr12qrn8AFWayryq9F4rCr93Gas5
-	JF4Iqas8Aw1Dua7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jpxRhUUUUU=
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7Bjd4WsyAdggvQAA3V
+X-CM-TRANSID:_____wD3vx_ZATJr6yplRw--.56112S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7uF1rJr4kuF43Ww1ktFy5Arb_yoW8JFW7pa
+	s7GwsrGrWkJFyfC3Z8KrW5Ga40kw1rGrZrJa10y3yUtwn8ur93urnIv3Z0kFWUJryDWFs7
+	XFWjgrn8Ja9xJa7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jSc_-UUUUU=
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6xrd4WsyAdrrrQAA3J
 
-From: Val Packett <val@packett.cool>
+From: Jiekai He <i@seaslug.moe>
 
-The response sent by the firmware when requesting a clock vote (opcode
-AFE_CMD_RSP_REMOTE_LPASS_CORE_HW_VOTE_REQUEST) does not actually have the
-same opcode + status payload as APR_BASIC_RSP_RESULT. Rather, it returns a
-single u32 which is the client_handle that must be used in future unvote
-requests for the same clock.
+struct q6afe_cdc_dma_cfg.sample_rate is u16, but the value written into
+it comes from params_rate() (unsigned int) and is then copied into the
+u32 sample_rate field of struct afe_param_id_cdc_dma_cfg before being
+sent to the DSP.
 
-As a result of this type confusion, the status returned by the callback to
-q6afe_vote_lpass_core_hw was actually an out-of-bounds read. It was only
-interpreted as success (0) most of the time due to luck, but there are
-reports of random ("more likely on cold boot") errors such as:
+For codec-DMA ports at 96 kHz or 192 kHz the rate does not fit in 16
+bits: 96000 is truncated to 30464. The DSP rejects the port
+configuration and q6afe_port_start() fails with -22, which surfaces as
+snd_soc_dai_prepare() returning -22 for ports such as
+RX_CODEC_DMA_RX_0. Rates up to 48 kHz fit and have hidden this.
 
-[ 20.961100] qcom-q6afe aprsvc:service:4:4: AFE failed to vote (3)
-[ 20.961131] Failed to prepare clk 'core': -110
+The field is only accessed by name in q6afe-dai.c and q6afe.c, and the
+packet sent to the DSP is built in the separate union afe_port_config,
+so widening the field does not change the wire format.
 
-Fix by correctly interpreting the response as a single u32, and actually
-store it as the client_handle to ensure unvote would work correctly.
-
-Link: https://lore.kernel.org/all/5976946.DvuYhMxLoT@antlia/
-Signed-off-by: Val Packett <val@packett.cool>
+Signed-off-by: Jiekai He <i@seaslug.moe>
 ---
-Backported from upstream (not our work). Upstream author: Val Packett.
-Series: [PATCH v2 0/6] ASoC: qcom: fixes and improvements; CVE-2026-142824.
-Applied to the TB-9707F Linux 7.3 tree; hunks re-anchored (line offsets differ).
-diff --git a/sound/soc/qcom/qdsp6/q6afe.c b/sound/soc/qcom/qdsp6/q6afe.c
-index f0ff1350e..9ac51c304 100644
---- a/sound/soc/qcom/qdsp6/q6afe.c
-+++ b/sound/soc/qcom/qdsp6/q6afe.c
-@@ -393,6 +393,7 @@ struct q6afe {
- 	struct q6core_svc_api_info ainfo;
- 	struct mutex lock;
- 	struct aprv2_ibasic_rsp_result_t result;
-+	uint32_t vote_result;
- 	wait_queue_head_t wait;
- 	struct list_head port_list;
- 	spinlock_t port_list_lock;
-@@ -1010,13 +1011,14 @@ static int q6afe_callback(struct apr_device *adev, const struct apr_resp_pkt *da
- 	const struct aprv2_ibasic_rsp_result_t *res;
- 	const struct apr_hdr *hdr = &data->hdr;
- 	struct q6afe_port *port;
-+	uint32_t *vote_res;
+ sound/soc/qcom/qdsp6/q6afe.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/sound/soc/qcom/qdsp6/q6afe.h b/sound/soc/qcom/qdsp6/q6afe.h
+index 0b8c3ec13..1ac70eb62 100644
+--- a/sound/soc/qcom/qdsp6/q6afe.h
++++ b/sound/soc/qcom/qdsp6/q6afe.h
+@@ -197,7 +197,7 @@ struct q6afe_tdm_cfg {
+ };
  
- 	if (!data->payload_size)
- 		return 0;
- 
--	res = data->payload;
- 	switch (hdr->opcode) {
- 	case APR_BASIC_RSP_RESULT: {
-+		res = data->payload;
- 		if (res->status) {
- 			dev_err(afe->dev, "cmd = 0x%x returned error = 0x%x\n",
- 				res->opcode, res->status);
-@@ -1043,8 +1045,10 @@ static int q6afe_callback(struct apr_device *adev, const struct apr_resp_pkt *da
- 	}
- 		break;
- 	case AFE_CMD_RSP_REMOTE_LPASS_CORE_HW_VOTE_REQUEST:
-+		vote_res = data->payload;
- 		afe->result.opcode = hdr->opcode;
--		afe->result.status = res->status;
-+		afe->result.status = 0;
-+		afe->vote_result = *vote_res;
- 		wake_up(&afe->wait);
- 		break;
- 	default:
-@@ -1955,6 +1959,8 @@ int q6afe_vote_lpass_core_hw(struct device *dev, uint32_t hw_block_id,
- 			       AFE_CMD_RSP_REMOTE_LPASS_CORE_HW_VOTE_REQUEST);
- 	if (ret)
- 		dev_err(afe->dev, "AFE failed to vote (%d)\n", hw_block_id);
-+	else
-+		*client_handle = afe->vote_result;
- 
- 	return ret;
- }
+ struct q6afe_cdc_dma_cfg {
+-	u16	sample_rate;
++	u32	sample_rate;
+ 	u16	bit_width;
+ 	u16	data_format;
+ 	u16	num_channels;
+-- 
+2.43.0
 
