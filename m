@@ -1,68 +1,137 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798447495;
-	b=raqm6VW24u6l3wqlEE1sof9bNQqLegdhCnpPHaJOEOLS5nTZ/JRj7iv6CSQzy9/bum6O
-	 uTwdOyZT5BfRP8TH3g0Qf9SNBJi0X4JLwnio4X0BUhE5ohUaXWpARMlNVY3ZclVt+8E7z
-	 C9E3kBjTXGKlr/ffpd9QnygdvJNCbIozhEkdRERIhr66gTHhyNndB9drRADNskgmPCPV7
-	 YAmsnyDhYizRVqEhK6XmHHfLNq2WIVK+zkJVhDmixPJ5V51XHC+bTAXtjB1oTCX9xIK8o
-	 ZqIqC15hZd48ibLTJqIY/EYJgyMM/d6/ZV++gfwG3K5MzfZG7BqwVVG47IijgF2dJ2g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798447495;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=sdU6yIAxHGHcMydEq7nUNFxACn/V193jgPHVnqzm2X0=;
-	b=4p8H86KZ2pIkoQVyJO90ifvRraMKPAcX8Vg38UhH0mTxyE130n0NMUdbIZPdMO2rkuHR
-	 QwRwNRpzkhvJVc95OFQVc5+Fr84rRRyVYQ8VTdODsSN2yH6Es5NteJZ7XIkJTIRsqA1jg
-	 gQOjnyxTuBr7iEj3em8QithtuqlfJOb9DbtKwyb3dF1Q+i+5AJgNIbAf0XcVQN/UblYWu
-	 cQJd0C6pocGTvX+OQqx0yzUqAuwtykSpUQ2UzUbL+GaNCtPiGa7JbKzk2UurvI+uMdQ6D
-	 jm2FRJFkqznxou73QOwz+4uaPUkj0j93OFZcq8+zNu4NO7gxXE+pK7H/Mt3GtEj7wPw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QmObcgnK;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.99
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798447605;
+	b=ehVrciAAqh+MqfsQ9ZFwzTwfmlMrjGl+3r7Rg0vWfessdzWaRZPi6bbpvN27WjJIja9n
+	 NtuY3nuSrv/7ooqaM13ejjxb14qICQXK2xK1zdhNSaWcst+nJK+Dhh5JDfWbTm6QF+62l
+	 pNPCeBk5wsdaBClsdHaGMvw5mhrxWC1znSrfU9O8KNt1ntCS35tJ1xeuwbLHpmOwld+d/
+	 NJbcHvwSAbHsCuhI8xxLTz4rAwA0WVN+6T7EZ+CS+EBu9495SFecxACe5C/49oWLD3oh3
+	 inMjnpC834OvCp4scazAemputwjzYA7sysCr5GgJ6wTKutl+pawT8OjQtOj7/M4tCRQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798447605;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
+	 request-id:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=zcrYLKI+LpHu4OY5qYS5kwYd0oaPUigno1taw0aID24=;
+	b=gFvOdXFaP4EWwmr6eD3Qo9RI+TqYZZ5qht0iWjnyzOPdaZGQ5II6MzgaOFBNX0bEYnTx
+	 C5BoggmKth1AmHU2cNIJKl1U13n8TIC4F7FB7hfgw/W+8dmrAkIkhXwgZ145wRUE/O9kP
+	 2i4al7BXagMq8J1oTOdCFeJJbRWRNxJBh/nDDxj5yfO/6U4DGjdmnuzsGeaJt9KGAPFnH
+	 y1Fx4YMtTw0KmzTTtED5hqVtBMqjtQmUVNMn+7x+NdCGzxF+r7jeoG48Mw8nE1W8CKJXX
+	 6ixBmJoeW2VS/scHEPg1dlcJky3jl/PMq98PukQiC0hy/RWWle2stZlrJTH4ixejlWg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=fer.hr;
+	spf=pass smtp.mailfrom=fer.hr;
+	dkim=pass header.d=fer.hr header.i=@fer.hr header.a=rsa-sha256 header.s=selector1 header.b=AHFb3H3j;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.99
+Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazon11021099.outbound.protection.outlook.com [52.101.65.99])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77D08606A31F;
-	Mon, 28 Dec 2026 08:44:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77D08606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 358FF606A31F;
+	Mon, 28 Dec 2026 08:46:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 358FF606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fer.hr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fer.hr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QmObcgnK
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798447495; x=1829983495;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=sdU6yIAxHGHcMydEq7nUNFxACn/V193jgPHVnqzm2X0=;
-  b=QmObcgnKdpzLKlDxGJf4Ji4pUu+XWKLNGc4RZtW13uaEX2gy2xBgIWYq
-   7j8VQ036UHD6V7MWjnXRj+w6gWGMinHiz8KDCmRNSZxXIrk7StdcBIbMT
-   pUrvk8Jz/Z3qkWVgRFqEKmWemxoxerKfB2afZdGkaVRDEo/PWXYyg2e/2
-   WbWyM3AaSG8putN6GNmwT6sB+DQScTxL4binegLlrbuhx++e56A9u+yHX
-   ElvELYKELXNkFjbJUGWcRGniCXztYsYF0ChzLXP7Gg3NtFHka/X43ybob
-   WvNTYUwMA/uLB+VnuV0s2uiIQb4nI+zOGJVbpWUoCE2iUwOhKbNqTle9x
-   g==;
-X-CSE-ConnectionGUID: k7RMG1sQSie4z/tCs6z2OA==
-X-CSE-MsgGUID: YViXUcDDSIuvgJY5LoJOOg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12008"; a="7520327"
-X-IronPort-AV: E=Sophos;i="6.29,131,1794902400"; 
-   d="scan'208";a="7520327"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 00:44:55 -0800
-X-CSE-ConnectionGUID: 6cbGbd6wSvmL23h8ZYTq4g==
-X-CSE-MsgGUID: ZTxfKS+mSdyuJwC6PGqQiw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,131,1794902400"; 
-   d="scan'208";a="22128140"
-Received: from smoticic-mobl1.ger.corp.intel.com (HELO [10.245.245.136]) ([10.245.245.136])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 00:44:51 -0800
-Message-ID: <4bc556ab-750a-49cb-8357-10a4a83cf361@linux.intel.com>
-Date: Mon, 28 Dec 2026 10:44:58 +0200
+	dkim=pass (1024-bit key, unprotected) header.d=fer.hr header.i=@fer.hr header.a=rsa-sha256 header.s=selector1 header.b=AHFb3H3j
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=c/HbUtXYFjfNXwtiqACq26I1SvrxmLOt+yEs6g1IebRTSALzEVrJ99BBQtukxEEGIAw4cDiRHA7B476ey1hGzGzsZenIYg9dFpLpDMepZ9HWbWdZ+l5zy/UtGlkdcfTbgUw8tsyMb9xBY1RXJvDm6zvjTiYeHoOqkjQ4+dc+ePTtyR8tnA1mhwSx0OYYkQVnWYserDh/gPGTVmuxPMmAIHNYlRBu09Yw25o0tXLGW9XMj2TPoXdGsHXd5yr8uh0nyVTZ9rhlAwUvHtWYtM9MhwjAHPT+X0SEB+vGG+tCvassgwgvjwsQKNGA9PE57TFMPHH5oZ+ZuFX2rA4sOfRMUA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=zcrYLKI+LpHu4OY5qYS5kwYd0oaPUigno1taw0aID24=;
+ b=IuKpFINdIjL45xD5tkKdmKSgBPGkb67zI0y3SETpcvuwWsa+Jlf0+PxW0NaLAr3X37J7NNxkFXi9U62jIAt/JXHGNtEv6dHbhLaewn5zfJvpzJolznvFVi41gC2GHgXosweSfPeaZ+U8ly9Ck6zZURcoenTOTvw9bg375+l4PfZQpJE5LBHMW6anunHxBc6cdU2TG5dsql9sl/lImBBrQyEOFsBUxxin1q33jham9PHaKEuA1Zy0NKGTm+3y11GoOSuQPUTB8gzsx87mKVihjmfiJ9FlYa3IDPSfGTZioyMFXim+emH0c5JQG1G13V2fueIvKjD1V6qXCyhHmVMvZw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=fer.hr; dmarc=pass action=none header.from=fer.hr; dkim=pass
+ header.d=fer.hr; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fer.hr; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=zcrYLKI+LpHu4OY5qYS5kwYd0oaPUigno1taw0aID24=;
+ b=AHFb3H3jQuInF8zfKegfzi31ZVzAuwlfqzubSJqXz8L3F+DTED7HrhcXY9ub/kTNeXjFY+/c0Q1Le+7UvmDHjvMIUokx9JpU2oK7rod22d+dq7PtpxJAE64lbtOc6QeG/yTmNI3m1LEHWyrV77vvGYEHJMyyoIZ68QkhZ4Qz3co=
+Received: from AS8PR08MB6488.eurprd08.prod.outlook.com (2603:10a6:20b:33b::6)
+ by DU0PR08MB9701.eurprd08.prod.outlook.com with HTTP via P2P; Mon, 28 Dec
+ 2026 08:46:39 +0000
+Received: from AS8PR08MB6488.eurprd08.prod.outlook.com
+ ([fe80::94c7:59f6:d4b4:d33c]) by AS8PR08MB6488.eurprd08.prod.outlook.com
+ ([fe80::94c7:59f6:d4b4:d33c%6]) with mapi id 15.21.0755.013; Mon, 28 Dec 2026
+ 08:46:39 +0000
+From: =?iso-8859-2?Q?Petar_Mesi=E6?= <Petar.Mesic@fer.hr>
+To: "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>
+CC: "pkshih@realtek.com" <pkshih@realtek.com>, "stable@vger.kernel.org"
+	<stable@vger.kernel.org>, =?iso-8859-2?Q?Petar_Mesi=E6?= <Petar.Mesic@fer.hr>
+Subject: [PATCH wireless] wifi: rtw89: always sync bw/NSS to fw on RA refresh
+Thread-Topic: [PATCH wireless] wifi: rtw89: always sync bw/NSS to fw on RA
+ refresh
+Thread-Index: AQHdlqf0s79PkZq2RE6knsI4Lh5T1g==
+Date: Mon, 28 Dec 2026 08:46:38 +0000
+Message-ID: <20261228084638.72670-1-petar.mesic@fer.hr>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=fer.hr;
+x-ms-traffictypediagnostic: AS8PR08MB6488:EE_|DU0PR08MB9701:EE_
+x-ms-publictraffictype: Email
+client-request-id: 0af3cb8d-bd1d-4b90-916a-996742cb1bd2
+request-id: d5ffc53a-749e-49eb-d5f3-08df64bf169a
+x-ms-office365-filtering-correlation-id: d5ffc53a-749e-49eb-d5f3-08df64bf169a
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|1800799024|19092799006|786006|376014|366016|261223233116899003|23010399003|18002099003|38070700021|10067099003|261021121427099003|261021123027099003|261026121527099003|261026140227099003|261022105027099003|261009223027099003|261028144727099003|261102123227099003|5023799004|11063799006|56012099006;
+x-microsoft-antispam-message-info:
+ QkalnY7QZgiqxbd6ON0LJkc0PLYqD+4GTj8juD00bpPC+zeQ0USzwGPPhNDq/oYrXFwOrk7yX4he20qhwOuvhCXmnhcvHIbCAbal8QE8NxngpcH26Czhfdgpx22u9IJeMYGjn/omyuTQNtIuiErAsI8a6StlfdvoKiAirTjBXKrXwAjAk5QOMssHCDhBFgzG9uGRihCyvm8RRkRrRdYdz3g65EM4diioFRqhmP4Dpsxdwqb0uk8QKUPBCpk3c6QTzu1bD75je7WPFwELtNzZwA5+qZC3X2TiCdZKaaetpNjAjfrJaTdoLHkffmwHE39F+kzin65CddV1AAymJxByliCY9ZCyAVBCKOufWRpl/3mjIfmCO4GTJp5h4OZYUMuPVZW970HjwTeuI3o1V5di5vuFowoasyK92xDBu4+u5lMLZUBt9rJhrwxP1t297nQGkUD4m+KJJtsiRjtWaeWsxq7EwSAXeY3o0WClF/O++9iAIVjm9FsOC6s3JS2nmKQ4kTdXVv+7+rHGJQbPQCozkgq9je2nRwPFXla/WEveCSimEgNzvT1vt82cvrJi8tL0qXxtM5FfkLHUhtDBOOVbEXpnJD6dodx8KZRnl7HnfK/n1UiA+ixhk2UtaQ6PEC7JiICwnyEs8AjiHyJhaUJB3ffBdBYLs3vgAqxtvsSwZa6dQ03b11rQUxqVihtWU5p/Rl2/1YGaonXH+aLfMb55/alL20m52VcGoXpxlLL65bo=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(19092799006)(786006)(376014)(366016)(261223233116899003)(23010399003)(18002099003)(38070700021)(10067099003)(261021121427099003)(261021123027099003)(261026121527099003)(261026140227099003)(261022105027099003)(261009223027099003)(261028144727099003)(261102123227099003)(5023799004)(11063799006)(56012099006);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?iso-8859-2?Q?EBjm7WGGo0hzjCK3xVPQnd1E5RGVrIME/h3xof/2mAoPXhgeH/u+UnhSvu?=
+ =?iso-8859-2?Q?J0z21glQo8I90dpiPlQdyeCDuE16jLUMnZLQqEpnR/NZQY9taNewwBq+va?=
+ =?iso-8859-2?Q?pT1NY9/vC8Tzg/mNtlamJnnzteyejLDZBEGdfvrMbop+GiQNDv8s4sgu/J?=
+ =?iso-8859-2?Q?2SBtOfEWAoR2mSaPnGYE5AHcJfoU5cA4KXLpgl7vgpS6J7sLw/OBo5gH37?=
+ =?iso-8859-2?Q?/ACZseQVICp6dhZICJeyIL78GztV0E//DCOlosOjXoxjBwfXN4AqCMtxCK?=
+ =?iso-8859-2?Q?eJtuXC9YPtR2lR3ctoB6FgMjqTUZjUUUUqknU1rvNmLk41K8lNGvTUP7it?=
+ =?iso-8859-2?Q?XOLl75S7aXDxTwDWwnLxiuSNtKKSISX2eS8l4yPjtyB7Ci9UBwxnLHnsqL?=
+ =?iso-8859-2?Q?l+3ETuCvK4iXbkzr89x+GIH1jxoCDbB05V9+MQjUKrdrwm6LI8+ol0MoAx?=
+ =?iso-8859-2?Q?gR3mMNXr26zCQhPEJziIw6tjd1rXB3muEEd0JJKtB8+YbG2NrmXS3e4VHo?=
+ =?iso-8859-2?Q?YRk7eHjeMmrb/SJRpNsI7NqnBOUZ8AMkMbQAcV73WnCSlJ/zk1FrcTltM1?=
+ =?iso-8859-2?Q?iQ7sgzcMJsgt+5+BEGI5OtHlNEUOieTvP3kMy55QAChfIlwdoTHlkwIhk2?=
+ =?iso-8859-2?Q?/QfbjC3O9XMUu0cnwm+ggRt1mQKrf2tHHpd4cUJgnG1YxKa1ifWMNJMTOE?=
+ =?iso-8859-2?Q?ntLaK6gZfCb1LztUxQ7hfiLDCuyZeS4neijwbMUuzw/AtCsDiMUWwGiTcF?=
+ =?iso-8859-2?Q?vHWVCRO0bwLXSE+bFFU+UC7ung99uC6DW6wEVe1nIR+829FZpOhc55ttQ6?=
+ =?iso-8859-2?Q?1M0Di8XFYGGtQg+TOBbblwu90C4GbjIIlzZC//c0L6yzwRQYCUZWinb/SY?=
+ =?iso-8859-2?Q?CnYt/nN+a+UriTLlqnryQybPHEBbFclM+cyjN2WbRdDZf8o8bf5lwl3xrC?=
+ =?iso-8859-2?Q?XAZ+L+bGzc62Srt3YYCDEllVOmK1Nta1HwawojXiSt+8GpdIzVDv543OIq?=
+ =?iso-8859-2?Q?stoMTVDS4XivGopHUAf0d18CLgLHnkJjc7ZSt2k0wOF1Gb9giSu9c+0XXu?=
+ =?iso-8859-2?Q?ROPZcVSgEdxRvPgMnipFPOt9D/4VJfduAjsK+UJKZCKdGX0JYHZwj4ojmR?=
+ =?iso-8859-2?Q?LPb1d9csdH8IDwcfkixmLVix9Cp28dikEe/22EjESFOxcka7mx3biOEBYO?=
+ =?iso-8859-2?Q?AuG8Ownlp7YLFoRAwHIpEoV3Bv1hjawH0CdLOXW+1g4PvLvS2tPwCb6DfL?=
+ =?iso-8859-2?Q?Ezzr2xKZ0poGlh0oNE6tkJsGZDmg27kgkJ224Ahtg578gkHPoS1lu2C+0S?=
+ =?iso-8859-2?Q?LZVpQVOsdexCUWcyRXLvY0BywR4DvxQPzXE0qB6jQ05A5m0mTI5ejYGfRO?=
+ =?iso-8859-2?Q?Fa+/o+Fv4pUukNLyL5cDhivRZH2p9/BCrRlghGTjkfhLl9Onl1blOHLJQS?=
+ =?iso-8859-2?Q?TiQTqX9ht1WqkWfgl6Ldefn89MBnOA9TZ0NEjGKmSEMiXR7fkzFLfwbpZU?=
+ =?iso-8859-2?Q?btKzsLyaxVcYfZaASlfQoE/jXs55nSpR3emQQTnOxkbNlcK3Gh/laLn1Pm?=
+ =?iso-8859-2?Q?1CJDLowq+kuWeKs/bXa+3sKUGqSwPlG33cuDS5ckmTrps8tQTmlzo97icU?=
+ =?iso-8859-2?Q?qsfNbpvmjhSvQosmobN66gA6pGezZtIS5BDXauFGg9nDgFNTdSKAM6hAZx?=
+ =?iso-8859-2?Q?iBLul6Gnv8JmFNFJk5t+wQsVsuy1/VYy/pH3UiIg6s22N64vegBDS2o8Pk?=
+ =?iso-8859-2?Q?u1f0JGjXcshl1IXmRCWr1Wb7BZa1m4599Yc6YLORtba85Q?=
+Content-Type: text/plain; charset="iso-8859-2"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -72,150 +141,77 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] ASoC: SOF: pcm: set up the DSP widgets in hw_params
- again
-To: Stefan Ghetu <stefan.ghetu@nxp.com>, Mark Brown <broonie@kernel.org>,
- Liam Girdwood <lgirdwood@gmail.com>
-Cc: Bard Liao <yung-chuan.liao@linux.intel.com>,
- Ranjani Sridharan <ranjani.sridharan@linux.intel.com>,
- Daniel Baluta <daniel.baluta@nxp.com>,
- Kai Vehmanen <kai.vehmanen@linux.intel.com>,
- Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
- Vijendar Mukunda <Vijendar.Mukunda@amd.com>, Jaroslav Kysela
- <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
- sound-open-firmware@alsa-project.org, linux-sound@vger.kernel.org,
- linux-kernel@vger.kernel.org, LnxRevLi@nxp.com, stable@vger.kernel.org
-References: <20261227162234.3708703-1-stefan.ghetu@nxp.com>
-From: =?UTF-8?Q?P=C3=A9ter_Ujfalusi?= <peter.ujfalusi@linux.intel.com>
-Content-Language: en-US
-In-Reply-To: <20261227162234.3708703-1-stefan.ghetu@nxp.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+X-OriginatorOrg: fer.hr
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: AS8PR08MB6488.eurprd08.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: d5ffc53a-749e-49eb-d5f3-08df64bf169a
+X-MS-Exchange-CrossTenant-originalarrivaltime: 28 Dec 2026 08:46:39.0093
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: ca71eddc-cc7b-4e5b-95bd-55b658e696be
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: foUHCFcV2llYn24rzTfasqNlZjnVtfawX5EVBzh+wBNN/Vu9+7aT4hJvIN009L8N
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU0PR08MB9701
 
+The periodic rate-adaptation refresh, rtw89_phy_ra_update() as called
+from rtw89_core_track(), passes IEEE80211_RC_SUPP_RATES_CHANGED only.
+That sets ra->upd_mask but not ra->upd_bw_nss_mask, so every tick hands
+ra->bw_cap to the firmware without telling it to apply the value.
 
+Propagating bw_cap to the firmware therefore relies solely on mac80211
+sending IEEE80211_RC_BW_CHANGED at least once.  If the link station's
+bandwidth is finalised after the initial sta_rc_update() -- as observed
+on RTL8922AE, where the AP's HE 160 MHz operation is parsed late -- the
+firmware keeps the 20 MHz bw_cap received at association and nothing
+ever corrects it.
 
-On 27/12/2026 18:22, Stefan Ghetu wrote:
-> Commit f462697680aa ("ASoC: SOF: pcm: Split up widget prepare and setup")
-> moved the setup of the DSP widgets from the hw_params to the prepare
-> callback of the FE. The BE is prepared before the FE, and this powers up
-> the codec. So with IPC4 the DSP now configures its DAI only after the
-> codec is powered up.
-> 
-> This is too late if the codec takes its MCLK from that DAI. On the
-> i.MX95 EVK the WM8962 is the clock provider and gets MCLK from the SAI.
-> It loses the register writes done without MCLK, its DAC stays off and it
-> does not output the bit clock. The first playback after power on fails:
-> 
->   aplay: pcm_write: write error: Input/output error
-> 
-> The next ones work because the SAI is still configured.
-> 
-> Set up the widgets at the end of hw_params, as before that commit. The
-> FE hw_params runs after the BE one, so the link DMA is already assigned.
-> The prepare callback still calls sof_pcm_hw_params(), which sets up the
-> widgets again if they were freed by a suspend or an xrun.
-> 
-> Fixes: f462697680aa ("ASoC: SOF: pcm: Split up widget prepare and setup")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
-> ---
-> Changes in v2:
-> - Set up the widgets in the hw_params of each FE, instead of setting up
->   all the FEs of a BE when the BE is prepared. v1 touched other FEs without
->   their locks and changed the order on Intel, as reported by Sashiko.
-> - New subject.
-> 
-> v1: https://lore.kernel.org/all/20261227152524.3678075-1-stefan.ghetu@nxp.com/
-> 
-> Tested on the i.MX95 19x19 EVK (IPC4, v7.4-rc1 based): the first playback
-> after power on failed 6 out of 6 times before and 0 out of 6 times with
-> this patch. Playback and capture at the same time, xrun recovery and
-> playback after s2idle with pm_test=devices work. Also tested on the
-> FRDM-IMX8MP with IPC3 on linux-next.
-> 
-> Not tested on Intel or AMD hardware. After a suspend the widgets are still
-> set up in prepare, as before f462697680aa.
+The resulting link receives at the full channel width but transmits at
+20 MHz:
 
-Can you open a PR with this so it will be tested in CI?
+  [Chanctx] band 1, ch 50, bw 3              (160 MHz chanctx)
+  ra update: macid =3D 0, bw =3D 3, nss =3D 1      (driver value is correct=
+)
+  TX rate: HE-MCS 2, NSS 2, 20 MHz =3D 51.6 Mbit/s, constant across
+           RSSI -37..-75 dBm, idle and under 12 MB of sustained
+           upload, tx retries 0, tx failed 0
+  RX rate: 160 MHz, MCS 0..8, 68..1633 Mbit/s
+  iperf3 upstream 29.3 Mbit/s vs 138 Mbit/s downstream
 
-> 
->  sound/soc/sof/pcm.c | 36 +++++++++++++++++++-----------------
->  1 file changed, 19 insertions(+), 17 deletions(-)
-> 
-> diff --git a/sound/soc/sof/pcm.c b/sound/soc/sof/pcm.c
-> index b4305dc43d61e..1eac423db9e37 100644
-> --- a/sound/soc/sof/pcm.c
-> +++ b/sound/soc/sof/pcm.c
-> @@ -123,8 +123,10 @@ static int sof_pcm_hw_params(struct snd_soc_component *component,
->  	const struct sof_ipc_pcm_ops *pcm_ops = sof_ipc_get_ops(sdev, pcm);
->  	struct snd_sof_platform_stream_params *platform_params;
->  	struct snd_pcm_runtime *runtime = substream->runtime;
-> +	struct snd_soc_dapm_widget_list *list;
->  	struct snd_sof_widget *host_widget;
->  	struct snd_sof_pcm *spcm;
-> +	int dir = substream->stream;
->  	int ret;
->  
->  	/* nothing to do for BE */
-> @@ -203,6 +205,20 @@ static int sof_pcm_hw_params(struct snd_soc_component *component,
->  	/* save pcm hw_params */
->  	memcpy(&spcm->params[substream->stream], params, sizeof(*params));
->  
-> +	/*
-> +	 * Set up the widgets now and not in prepare: the BE is prepared before
-> +	 * the FE and that powers up the codec, which may need the clocks that
-> +	 * the DSP provides once its DAI is configured.
-> +	 */
-> +	list = spcm->stream[dir].list;
-> +	ret = sof_widget_list_setup(sdev, spcm, params, platform_params, dir);
-> +	if (ret < 0) {
-> +		spcm_err(spcm, dir, "widget list setup failed\n");
-> +		spcm->stream[dir].list = NULL;
-> +		snd_soc_dapm_dai_free_widgets(&list);
-> +		return ret;
-> +	}
-> +
->  	return 0;
->  }
->  
-> @@ -319,11 +335,7 @@ static int sof_pcm_prepare(struct snd_soc_component *component,
->  	struct snd_soc_pcm_runtime *rtd = snd_soc_substream_to_rtd(substream);
->  	struct snd_sof_dev *sdev = snd_soc_component_get_drvdata(component);
->  	const struct sof_ipc_pcm_ops *pcm_ops = sof_ipc_get_ops(sdev, pcm);
-> -	struct snd_sof_platform_stream_params *platform_params;
-> -	struct snd_soc_dapm_widget_list *list;
-> -	struct snd_pcm_hw_params *params;
->  	struct snd_sof_pcm *spcm;
-> -	int dir = substream->stream;
->  	int ret;
->  
->  	/* nothing to do for BE */
-> @@ -356,20 +368,10 @@ static int sof_pcm_prepare(struct snd_soc_component *component,
->  		return ret;
->  	}
->  
-> -	list = spcm->stream[dir].list;
-> -	params = &spcm->params[substream->stream];
-> -	platform_params = &spcm->platform_params[substream->stream];
-> -	ret = sof_widget_list_setup(sdev, spcm, params, platform_params, dir);
-> -	if (ret < 0) {
-> -		dev_err(sdev->dev, "failed widget list set up for pcm %d dir %u\n",
-> -			le32_to_cpu(spcm->pcm.pcm_id), dir);
-> -		spcm->stream[dir].list = NULL;
-> -		snd_soc_dapm_dai_free_widgets(&list);
-> -		return ret;
-> -	}
-> -
->  	if (pcm_ops && pcm_ops->hw_params) {
-> -		ret = pcm_ops->hw_params(component, substream, params, platform_params);
-> +		ret = pcm_ops->hw_params(component, substream,
-> +					 &spcm->params[substream->stream],
-> +					 &spcm->platform_params[substream->stream]);
->  		if (ret < 0)
->  			return ret;
->  	}
+With the firmware told to apply bw/NSS on each refresh, the same link
+reports HE-MCS 6, NSS 2, 160 MHz =3D 1297.1 Mbit/s, expected throughput
+1049 Mbit/s instead of a frozen 44.31 Mbit/s, and iperf3 upstream rises
+to 201 Mbit/s.
 
--- 
-Péter
+Cc: stable@vger.kernel.org
+Fixes: 9d9a9edcf8ed ("rtw89: add ieee80211::sta_rc_update ops")
+Signed-off-by: Petar Mesic <petar.mesic@fer.hr>
+---
+ drivers/net/wireless/realtek/rtw89/phy.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
+diff --git a/drivers/net/wireless/realtek/rtw89/phy.c b/drivers/net/wireles=
+s/realtek/rtw89/phy.c
+index 9d13d3177e40..26aea6109425 100644
+--- a/drivers/net/wireless/realtek/rtw89/phy.c
++++ b/drivers/net/wireless/realtek/rtw89/phy.c
+@@ -545,8 +545,15 @@ void rtw89_phy_ra_update_sta_link(struct rtw89_dev *rt=
+wdev,
+=20
+ 	if (changed & IEEE80211_RC_SUPP_RATES_CHANGED)
+ 		ra->upd_mask =3D 1;
+-	if (changed & (IEEE80211_RC_BW_CHANGED | IEEE80211_RC_NSS_CHANGED))
+-		ra->upd_bw_nss_mask =3D 1;
++	/* Always keep the firmware's view of bw/NSS in sync.  The periodic
++	 * RA refresh (rtw89_phy_ra_update() from rtw89_core_track()) only
++	 * passes IEEE80211_RC_SUPP_RATES_CHANGED, so if the station's
++	 * bandwidth is finalised after the initial sta_rc_update(),
++	 * upd_bw_nss_mask is never set and the firmware keeps the bw_cap
++	 * taken at association.  On 8922A that pins TX to 20 MHz on a
++	 * 160 MHz channel while RX uses the full width.
++	 */
++	ra->upd_bw_nss_mask =3D 1;
+=20
+ 	rtw89_debug(rtwdev, RTW89_DBG_RA,
+ 		    "ra update: macid =3D %d, bw =3D %d, nss =3D %d, gi =3D %d %d",
+--=20
+2.98.0
