@@ -1,76 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798423813;
-	b=hRe4jBv3+gtLDPIR8AxPIEWQPc11eciVQe+rLM8Z8p3ol6RGRbZAYlAZnNy/CcgSDc4p
-	 BqFd0+WdbOBzmxVezFKEjqbTfXD95ElbNFZviyAi/CYRUeUqFpTxdbvP8qF+71u7R9eUv
-	 1HG+pDKv+9SEMoLWXfHON2DDecvC4+jhjCGwW5gLqNFckJiArm2evnkmxum3bOqvm10ys
-	 8WaIXkqK/OV2zqCTkthj14MIZAu0wwsWWNRrQqslhSwQkwo+AZ+GtScmwMO/oBHBjQAGD
-	 QzqTisCMBx7zKu9ytlPQo4OCvhx+OvpONUbKk3eOMJenEtx72CW8MUBdey95NxZFN2A==
+	t=1798424652;
+	b=5mBp+d9cHXONE9sZ8nQ1utyaztXYT63QyYta1Nf+lS1JKvRSUZhtavojGSR2vUTuvR6R
+	 mEDm42FGEh4WG9jOBjH0nAIPwaxBw6JWDdZCdPsB0K9LQ2hdW1wSGJpSI69GimFMhWv1g
+	 gP965gjplyEWCeroy+NJgsSDHFDGR6cB40Ez/ea5jhHcycEaXN1QtyO0kDwmHHcEsf/LE
+	 IFeTYtt7dfkMZ0Djotffkeo1bFTe8LVfPGTXmTpYgqviX3sSgr6ygbQP38bCVOvpn1Rvv
+	 oSruyJbuR+sUk1nHeXJ8VD8Dlp4A4Hh9LtCpm1vYC0Tzj+6/mI2aTa7hyFBw1CA56lQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798423813;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=xSHX/qjDIFVkrkCdXYozC3kl2Nq9OW6Gtn1YUyzyEc4=;
-	b=PNvUbXpIS6i5JYVTAnypGKxdjyjOfAGmhhq/0LyDEIx+dFgrAVDGGARuSYQWivoeLBWH
-	 9eWDhMflBZ1c43XfuvytMlnY+DaFOiMAXIUwWx/EW9vPCIFf5J2om66ollm29fycyKi8O
-	 Dx4C84BTm7NteJqBOyJ8EgaBsJ5CQ2/H0TE8OzLkQO6oT+wCHIi3YHAxmDMTo/PI4bLTa
-	 EBmgHz7vCfFNDT+2LTRFodYzXPCsPqkGQlGip0WfaQs1DTLS2SPDAGPQ9bpfPVlB01MhB
-	 JXIiLixgtA4GsXfycFCt3CgJxIIO6gu+Z+2jQsyv1A6iuyAKit+pb38k0SNXIhlSAJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798424652;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=sKUZQxZavMd3GCDMo4jiGBNT5G5o7gvyc4a6ldRgyDU=;
+	b=gOu/QB2OyaeXpUwCw4aEdj+ZUdAglKOx2vG1eCxmy7i/73Ucjj1AssWxEWAXaBuGNgUK
+	 74MuhZ+H88Gsh8ImywJWHwTc3moMOlJL9fOLppYVolpKC8eCZQ2y9AddeYSpLpJRxwsPl
+	 VnsHFgKfGYWBiXxjpHhjFNZVHlHtfJv1voZDfLt1fJmdz/1Um/umfXSQwCacmmnX/v7J1
+	 dScQOqIM7RllRW71MJIXkmRV5mxxssbuuZAV3uY+ipKxj9d/wT7cZSseOkiv1XjCiqpXO
+	 ocZc2tQtwf1KCCDsn1DPfM1+daYIJVJZMlrW6skrlc+LzOVzyPMGT0zp9Q8pO3m9XeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=PiwHN0ss;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A83D3606A31F;
-	Mon, 28 Dec 2026 02:10:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A83D3606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KPSdrFOi;
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC1A1606A682;
+	Mon, 28 Dec 2026 02:24:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC1A1606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=PiwHN0ss
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 8FC50497;
-	Sun, 27 Dec 2026 18:10:09 -0800 (PST)
-Received: from entos-yitian-01.Arm.com (unknown [10.168.197.87])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id E152C3F85F;
-	Sun, 27 Dec 2026 18:10:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1798423812; bh=kc+KcUjstPICDfibOQX/CLoS4hhrcffgDAEHXa3tgiE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=PiwHN0ssMDyJA7BG+O8mn2AAlY1NJyG2SOx9M//OxzR7H6MqBJis4nYyKxt/jbHIR
-	 io6t5nX5HPHU88F68nu06Le0ypDKQw2DNXr2OT5UVaaBNIcsGiBc+93oGO3s2Vc+X5
-	 DfuYF9jfnVyfcEQiyl3uTpmPpOkzyimyl4X+LCOY=
-From: Jia He <justin.he@arm.com>
-To: Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>
-Cc: nd@arm.com,
-	WeiLin.Chang@arm.com,
-	Jia He <justin.he@arm.com>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KPSdrFOi
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798424652; x=1829960652;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=sKUZQxZavMd3GCDMo4jiGBNT5G5o7gvyc4a6ldRgyDU=;
+  b=KPSdrFOileRRmUqRZJ+MLPjlrTw/l05dt44xRsn6ribBsyfjfsbiTAfz
+   YkF8HjHRkVHSmgxUYVjVM9D2/zLdndz4jUCioxgRhYSY4WqLg84X+EaX5
+   t7tuaIBmkE3Kepsxq8oMETipqGWuZXQeUnXAwVrJb2ugmrS530XhPwwdN
+   K3ZdUY+sbPFQubw6JTUlxYJWGbCwcFy4XGYF1jgnlfsvc3q1hS1HR36Q5
+   SjDe1U+cRA8fYhkXyxq9NvCaw+vwf/cQfbDzhWZmV6vlNfA63hbe2U83a
+   DFqavHx3Ajn9HUaHBXYt5QFIXeGvFhmCqheGVB6krtc4JeCMGX5di9pxI
+   g==;
+X-CSE-ConnectionGUID: FzJc8q4zSN+q2i1aB0VWjQ==
+X-CSE-MsgGUID: ppqTkrDVR4WmwYWtgc7gkQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12008"; a="7248602"
+X-IronPort-AV: E=Sophos;i="6.29,130,1794902400"; 
+   d="scan'208";a="7248602"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 27 Dec 2026 18:24:11 -0800
+X-CSE-ConnectionGUID: L1fcNUu/TkaWnBml2CMusw==
+X-CSE-MsgGUID: IOsnE3igSXeeGM4hN7tbKQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,130,1794902400"; 
+   d="scan'208";a="20214706"
+Received: from allen-box.sh.intel.com ([10.239.48.101])
+  by orviesa002.jf.intel.com with ESMTP; 27 Dec 2026 18:24:09 -0800
+From: Lu Baolu <baolu.lu@linux.intel.com>
+To: Joerg Roedel <joro@8bytes.org>,
 	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Shuah Khan <shuah@kernel.org>,
-	kvmarm@lists.linux.dev,
-	kvm@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kselftest@vger.kernel.org,
+	Robin Murphy <robin.murphy@arm.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Kevin Tian <kevin.tian@intel.com>
+Cc: iommu@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
+	Lu Baolu <baolu.lu@linux.intel.com>,
 	stable@vger.kernel.org
-Subject: [PATCH v3 1/2] KVM: arm64: nv: Exclude LRs with a pending EOI from ICH_ELRSR_EL2
-Date: Mon, 28 Dec 2026 02:09:44 +0000
-Message-Id: <20261228020945.1175235-2-justin.he@arm.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261228020945.1175235-1-justin.he@arm.com>
-References: <20261228020945.1175235-1-justin.he@arm.com>
+Subject: [PATCH 1/1] iommu/vt-d: Register syscore ops under CONFIG_PM_SLEEP
+Date: Mon, 28 Dec 2026 10:11:00 +0800
+Message-ID: <20261228021100.3457923-1-baolu.lu@linux.intel.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -82,83 +85,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-An L1 hypervisor can use ICH_ELRSR_EL2 to find a free list register.
-KVM reports all invalid LRs as empty, including LRs that have the EOI
-bit set. If L1 reuses such an LR before reading ICH_EISR_EL2, it loses
-the EOI indication for the previous interrupt.
+The syscore suspend/resume callbacks, iommu_suspend() and
+iommu_resume(), are built and registered only with CONFIG_SUSPEND.
+syscore_suspend() and syscore_resume() are built with CONFIG_PM_SLEEP,
+which is also enabled by CONFIG_HIBERNATION alone, and are called from
+hibernation and kexec jump (CONFIG_KEXEC_JUMP, which depends on
+CONFIG_HIBERNATION) as well as suspend-to-RAM.
 
-Arm IHI 0069H.c, section 12.5.6, sets the ICH_ELRSR_EL2 bit when
-State == 00 and either HW == 1 or EOI == 0. Section 12.5.13 asserts
-ICH_MISR_EL2.U when ICH_HCR_EL2.UIE is set and at most one LR has a
-valid state (State != 00).
+With CONFIG_SUSPEND=n and CONFIG_HIBERNATION=y, these flows run the
+other syscore callbacks but skip the IOMMU ones. Translation is not
+quiesced before the transition, and when the image kernel resumes or
+the kexec jump returns, its root table, translation enable and fault
+event registers are not restored.
 
-Check the empty condition explicitly for ICH_ELRSR_EL2, and track
-invalid LRs separately in struct mi_state so underflow detection does
-not depend on ICH_ELRSR_EL2.
+Guard the callbacks with CONFIG_PM_SLEEP to match drivers/base/syscore.c,
+and correct the stale CONFIG_PM comment on the closing #endif.
 
-Fixes: 96c2f03311de ("KVM: arm64: nv: Plumb handling of GICv3 EL2 accesses")
+Fixes: f59c7b69bcba ("Intel IOMMU Suspend/Resume Support - DMAR")
 Cc: stable@vger.kernel.org
-Signed-off-by: Jia He <justin.he@arm.com>
-Reviewed-by: Marc Zyngier <maz@kernel.org>
+Signed-off-by: Lu Baolu <baolu.lu@linux.intel.com>
 ---
- arch/arm64/kvm/vgic/vgic-v3-nested.c | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+ drivers/iommu/intel/iommu.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/arch/arm64/kvm/vgic/vgic-v3-nested.c b/arch/arm64/kvm/vgic/vgic-v3-nested.c
-index 82bfc4d4f122..b6f3d0f19b94 100644
---- a/arch/arm64/kvm/vgic/vgic-v3-nested.c
-+++ b/arch/arm64/kvm/vgic/vgic-v3-nested.c
-@@ -22,6 +22,7 @@
- struct mi_state {
- 	u16	eisr;
- 	u16	elrsr;
-+	u16	invlr;
- 	bool	pend;
- };
- 
-@@ -140,9 +141,14 @@ static bool lr_triggers_eoi(u64 lr)
- 	return !(lr & (ICH_LR_STATE | ICH_LR_HW)) && (lr & ICH_LR_EOI);
+diff --git a/drivers/iommu/intel/iommu.c b/drivers/iommu/intel/iommu.c
+index e4bfa1a4ad36..2ba088f878fe 100644
+--- a/drivers/iommu/intel/iommu.c
++++ b/drivers/iommu/intel/iommu.c
+@@ -1936,7 +1936,7 @@ static void __init init_no_remapping_devices(void)
+ 	}
  }
  
-+static bool lr_is_empty(u64 lr)
-+{
-+	return !(lr & ICH_LR_STATE) && ((lr & ICH_LR_HW) || !(lr & ICH_LR_EOI));
-+}
-+
- static void vgic_compute_mi_state(struct kvm_vcpu *vcpu, struct mi_state *mi_state)
+-#ifdef CONFIG_SUSPEND
++#ifdef CONFIG_PM_SLEEP
+ static int init_iommu_hw(void)
  {
--	u16 eisr = 0, elrsr = 0;
-+	u16 eisr = 0, elrsr = 0, invlr = 0;
- 	bool pend = false;
+ 	struct dmar_drhd_unit *drhd;
+@@ -2058,7 +2058,7 @@ static void __init init_iommu_pm_ops(void)
  
- 	for (int i = 0; i < kvm_vgic_global_state.nr_lr; i++) {
-@@ -150,13 +156,16 @@ static void vgic_compute_mi_state(struct kvm_vcpu *vcpu, struct mi_state *mi_sta
+ #else
+ static inline void init_iommu_pm_ops(void) {}
+-#endif	/* CONFIG_PM */
++#endif	/* CONFIG_PM_SLEEP */
  
- 		if (lr_triggers_eoi(lr))
- 			eisr |= BIT(i);
--		if (!(lr & ICH_LR_STATE))
-+		else if (lr_is_empty(lr))
- 			elrsr |= BIT(i);
-+		if (!(lr & ICH_LR_STATE))
-+			invlr |= BIT(i);
- 		pend |= (lr & ICH_LR_STATE) == ICH_LR_PENDING_BIT;
- 	}
- 
- 	mi_state->eisr	= eisr;
- 	mi_state->elrsr	= elrsr;
-+	mi_state->invlr	= invlr;
- 	mi_state->pend	= pend;
- }
- 
-@@ -192,7 +201,7 @@ u64 vgic_v3_get_misr(struct kvm_vcpu *vcpu)
- 	if (__vcpu_sys_reg(vcpu, ICH_HCR_EL2) & ICH_HCR_EL2_UIE) {
- 		int used_lrs = kvm_vgic_global_state.nr_lr;
- 
--		used_lrs -= hweight16(mi_state.elrsr);
-+		used_lrs -= hweight16(mi_state.invlr);
- 		reg |= (used_lrs <= 1) ? ICH_MISR_EL2_U : 0;
- 	}
- 
+ static int __init rmrr_sanity_check(struct acpi_dmar_reserved_memory *rmrr)
+ {
 -- 
-2.34.1
+2.53.0
 
