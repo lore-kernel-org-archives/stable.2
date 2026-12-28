@@ -1,48 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798439425;
-	b=Lu1nHE7L1vub3bRagkNmsJkPUlmxmfwnLkp/FRuz1gS3TmellgAkDyPU4kkpjy0/u/Rq
-	 MTqH4uI+ZtK3P6I8w0PswlYS+1nWwdPN+bqAwTywhuURyzBk42LB2mfkW1tKIZavVbmpX
-	 5tYQvJASxfkBswW+eJkKkk0w5hV2JIimRtM/IssxY77QAFpGM4RWAg0LIoHCCH9QrOqnI
-	 puAmBIAC9Kz8CraU3G+UuNy+GQ+34BTl9W5o7WfNPBBAlNWb2nxACRbJlDM/gmzoK7vL6
-	 aC4limiESVnsOWLVZSKmJpPSvcmHogJ9gud529HO35uVlJ/DcXzd/utofEYsGgk08nA==
+	b=liJna90VL5Wf3QJOWr54DZKUEOsc57uUoxKiN27ssQbanrkvGjjsDvQzec5yjhLsgCyx
+	 jDB4tUE/h2Zv0W+xkhFrg7avzLWDihAz0ijAdbSKm90l/VSo2iKVNFWMt6NpFFbMJmzWF
+	 2d3NE/cu8esFHZeaF9ieRMSdDJNfeFTrza1F3OaOVMjE4s+kuLQPhuzCFnpa6cjbp7eAU
+	 K6eP65kSwQ9i7j/zgND6Qtj8Pjp/wlGy28CIabrF5l/1NY467NXw2pWtXCDBEiN3KwAg5
+	 PY09pwM2M24MwfwU8yxBjuQNYZpVnOUKuwiAEUJdNxVmS7w6oCfqY1JprtEddOYESFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798439425;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=ueO1/rl1G5spYrmTfbPKGHDRjFqr5fiGV7m2Ml4D/7w=;
-	b=Tpvi01s4St+RFK4la8qZRP+rXI9FblDy412Yc3CoI5IjCezxYykyeHbQ8m2am2ioQTbc
-	 zTCkPjkrH7D1lGZ33X9SJHcdjSxLCQlbb9BmXB7bBly2ko4BxVuTzPfvoxDdgw52z1lkh
-	 3ugIdKvM0bD76VtQmrse3HVJKvDKbrFF9759sUUCnSVo2tATlemlGFX4/8+g5tyzyGUVQ
-	 xmVhzn29lbI9jn5QXvfvD0Yc6SkKoPYioDartT5m35dLL8P4Wu2psWyeXsv3bEoybIE6p
-	 93MqU3w3jDMlaCmKIRHMcqnA1trJzaLHi806UzszbrKGde64eoLQnP5I4iPe+QMExqA==
+	bh=/lwILlND8JfJHFmBwpfF87/uRMwxS0bYPAkJB7OpFpY=;
+	b=cmqY4dWHm7PYQ6Dv1LBRZ6vuWRExT5WS/ZohFcivlsiytOSkj4qD15zY6sLOu4uHZusA
+	 n6aJUmb6vn6/ALhEbwmyIo8L2UJ+Am4ylZYyJ8HKYzQs5maqZqYgMf1VKY54kzyzEdWlP
+	 HMn7tGURKjcYy+AOXiWcaqEf/QDRepxJb91iHi6P5YVKOCh+haPFqxYLKz+RWYKJJTp2J
+	 lysNNhiBeIb0sISkWsa81ywtHvxlENYBEmeJECKZgqx08bNdLbd4vqqqN8qPOCWFmb8as
+	 l1AjcPAEIZlC9jd0yc3UVCk48tywhQ+FCtPZFRHKXegA+ISwnlzTnLm109KFM1531qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=N8UBIcAa;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="D10P/87s";
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21659606A31F;
-	Mon, 28 Dec 2026 06:30:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21659606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B70F60A2607;
+	Mon, 28 Dec 2026 06:30:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B70F60A2607
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=N8UBIcAa
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=D10P/87s
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=ue
-	O1/rl1G5spYrmTfbPKGHDRjFqr5fiGV7m2Ml4D/7w=; b=N8UBIcAaj08GssEp4s
-	m+jqQctdhn13WMzjM8J1q/oj2ktSGUucgrkk5178IZawXXWy9s2P0YLYSnV5idsS
-	b+rSrgfcY/KZYeozQzwbA5BRtn8kc/7Iwx+98X+cG6ErtibMT0irGOWnTMrsSES1
-	Bh6otfFPenQvoNM1eBRwi6ec8=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=/l
+	wILlND8JfJHFmBwpfF87/uRMwxS0bYPAkJB7OpFpY=; b=D10P/87sAiFw9weaAC
+	hhNHrKzB6uKTzVsTaePEULCCYauPGWMERkONFMzEsYN+vpobT/CQ41QUZdpUs8Jk
+	Kd6jqXe/n3g7KukJOUDhTFDrudf5JI6Jm8CzsXNfC5cEdTzHsParKsXhtbxVi1JF
+	fSthAaoWCEWaz+oRBJPsBE2/4=
 Received: from localhost.localdomain (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCgvCgAniaCMATJrY0hnOQ--.52210S3;
-	Mon, 28 Dec 2026 14:28:30 +0800 (CST)
+	by gzsmtp5 (Coremail) with SMTP id QCgvCgAniaCMATJrY0hnOQ--.52210S11;
+	Mon, 28 Dec 2026 14:28:39 +0800 (CST)
 From: River Zhou <riverzhou2000@163.com>
 To: maarten.lankhorst@linux.intel.com
 Cc: mripard@kernel.org,
@@ -67,9 +67,9 @@ Cc: mripard@kernel.org,
 	freedreno@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 1/13] drm/msm/dsi: phy 7nm: program the lane config for C-PHY and start the PLL
-Date: Mon, 28 Dec 2026 14:28:13 +0800
-Message-ID: <20261228062827.1604-1-riverzhou2000@163.com>
+Subject: [PATCH 9/13] drm/msm/dsi: toggle 7nm PHY resync FIFO before panel init
+Date: Mon, 28 Dec 2026 14:28:21 +0800
+Message-ID: <20261228062827.1604-9-riverzhou2000@163.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <01-drm-msm-cover-20261228@163.com>
 References: <01-drm-msm-cover-20261228@163.com>
@@ -83,67 +83,151 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCgvCgAniaCMATJrY0hnOQ--.52210S3
-X-Coremail-Antispam: 1Uf129KBjvJXoWxZr18ur48XFyxXr1kKF1rJFb_yoW5GrW5pF
-	y8Ka10yr98AF9rXa97Za45Ca4rA392q3ZayFnFgF95u3Z8Z348JrWY9a93K34Yy34fKF4j
-	yrWxAFZ8uF1qyFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jkeOJUUUUU=
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7A7KzmsyAY4UqwAA3P
+X-CM-TRANSID:QCgvCgAniaCMATJrY0hnOQ--.52210S11
+X-Coremail-Antispam: 1Uf129KBjvJXoWxtrW8Cr4kKr1fAw4fKF4Uurg_yoW7Kw4kpF
+	WUt34jyrWjyFZaqwsrC3W7C3W5C3WSqayxK3W7K343Z3Zrt34UWFs8AryYgFy5tas7tr17
+	t3Z7AFZxWF1xtrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jcEfOUUUUU=
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7BfM0GsyAZcWDQAA3z
 
-From: ShioUmiusi <i@seaslug.moe>
+From: Jiekai He <i@seaslug.moe>
 
-Two register writes are missing for a three-lane C-PHY link.
+Add toggle_resync_fifo() PHY op for 7nm DSI PHYs and invoke it in
+dsi_mgr_bridge_power_on() once both bonded link HS clocks are running,
+before panel prepare/enable and video-engine start. Keep CLK_EN_SEL set
+in C-PHY mode.
 
-LANE_CFG1 is hardcoded to 0x84, which is a four-lane D-PHY mapping; the
-comment above it admits the value should be calculated. In C-PHY mode the
-bootloader programs 0x04, and with 0x84 only the leftmost part of the panel
-updates. Select by cphy_mode, leaving D-PHY on the existing value. This still
-does not derive the mapping from phy->lanes, but it stops actively breaking
-the mode the rest of the function already branches on.
+Verified on Lenovo Legion Y700 (TB-9707F, SM8250) in #19/#20/#21
+(records/display/2026-12-10-cphy-sync-k19-verify.md).
 
-PLL_SYSTEM_MUXES is left at whatever the bootloader programmed. For a bonded
-dual-link setup it has to be 0xc0 before the PLL comes out of shutdown, with a
-short settle delay; leaving it alone leaves the bonded PLL unconfigured.
-
-Signed-off-by: ShioUmiusi <i@seaslug.moe>
+Signed-off-by: Jiekai He <i@seaslug.moe>
 ---
- drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/msm/dsi/dsi.h             |  1 +
+ drivers/gpu/drm/msm/dsi/dsi_manager.c     | 15 ++++++++++++---
+ drivers/gpu/drm/msm/dsi/phy/dsi_phy.c     |  8 ++++++++
+ drivers/gpu/drm/msm/dsi/phy/dsi_phy.h     |  1 +
+ drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c | 17 ++++++++++++++++-
+ 5 files changed, 38 insertions(+), 4 deletions(-)
 
+diff --git a/drivers/gpu/drm/msm/dsi/dsi.h b/drivers/gpu/drm/msm/dsi/dsi.h
+index 06401fc00..d63a7bede 100644
+--- a/drivers/gpu/drm/msm/dsi/dsi.h
++++ b/drivers/gpu/drm/msm/dsi/dsi.h
+@@ -141,6 +141,7 @@ struct msm_dsi_phy_clk_request {
+ 
+ void msm_dsi_phy_driver_register(void);
+ void msm_dsi_phy_driver_unregister(void);
++void msm_dsi_phy_toggle_resync_fifo(struct msm_dsi_phy *phy);
+ int msm_dsi_phy_enable(struct msm_dsi_phy *phy,
+ 			struct msm_dsi_phy_clk_request *clk_req,
+ 			struct msm_dsi_phy_shared_timings *shared_timings);
+diff --git a/drivers/gpu/drm/msm/dsi/dsi_manager.c b/drivers/gpu/drm/msm/dsi/dsi_manager.c
+index 1e59c6b32..082b1cf83 100644
+--- a/drivers/gpu/drm/msm/dsi/dsi_manager.c
++++ b/drivers/gpu/drm/msm/dsi/dsi_manager.c
+@@ -240,6 +240,15 @@ static int dsi_mgr_bridge_power_on(struct drm_bridge *bridge)
+ 		}
+ 	}
+ 
++	/*
++	 * Both link HS clocks (byte0/byte1) are now running with CLK_EN_SEL
++	 * set; toggle PHY resync FIFO before panel init and video-engine start
++	 * instead of after VID_MODE_EN is already running.
++	 */
++	msm_dsi_phy_toggle_resync_fifo(msm_dsi->phy);
++	if (is_bonded_dsi && msm_dsi1)
++		msm_dsi_phy_toggle_resync_fifo(msm_dsi1->phy);
++
+ 	/*
+ 	 * Enable before preparing the panel, disable after unpreparing, so
+ 	 * that the panel can communicate over the DSI link.
+@@ -570,9 +579,9 @@ bool msm_dsi_manager_cmd_xfer_trigger(int id, u32 dma_base, u32 len,
+ 	/*
+ 	 * The bonded-sync skip applies to writes only: cmd_xfer() already
+ 	 * exempts reads, and a read has to be triggered on whichever link
+-	 * issued it. A write on the slave link is also started by the
+-	 * master's trigger, so commit both; on DSI_0 the two pointers are
+-	 * the same host and committing twice would restart the transfer.
++	 * issued it. A write on the slave link is started by the master's
++	 * trigger as well, so commit both; on DSI_0 the two pointers are the
++	 * same host and committing twice would restart the transfer.
+ 	 */
+ 	if (!is_read && IS_SYNC_NEEDED()) {
+ 		if (id == DSI_0)
+diff --git a/drivers/gpu/drm/msm/dsi/phy/dsi_phy.c b/drivers/gpu/drm/msm/dsi/phy/dsi_phy.c
+index 1fb3899b8..e7815d69a 100644
+--- a/drivers/gpu/drm/msm/dsi/phy/dsi_phy.c
++++ b/drivers/gpu/drm/msm/dsi/phy/dsi_phy.c
+@@ -734,6 +734,14 @@ void __exit msm_dsi_phy_driver_unregister(void)
+ 	platform_driver_unregister(&dsi_phy_platform_driver);
+ }
+ 
++void msm_dsi_phy_toggle_resync_fifo(struct msm_dsi_phy *phy)
++{
++	if (!phy)
++		return;
++	if (phy->cfg->ops.toggle_resync_fifo)
++		phy->cfg->ops.toggle_resync_fifo(phy);
++}
++
+ int msm_dsi_phy_enable(struct msm_dsi_phy *phy,
+ 			struct msm_dsi_phy_clk_request *clk_req,
+ 			struct msm_dsi_phy_shared_timings *shared_timings)
+diff --git a/drivers/gpu/drm/msm/dsi/phy/dsi_phy.h b/drivers/gpu/drm/msm/dsi/phy/dsi_phy.h
+index f5d3e806f..d2277a976 100644
+--- a/drivers/gpu/drm/msm/dsi/phy/dsi_phy.h
++++ b/drivers/gpu/drm/msm/dsi/phy/dsi_phy.h
+@@ -21,6 +21,7 @@ struct msm_dsi_phy_ops {
+ 	void (*save_pll_state)(struct msm_dsi_phy *phy);
+ 	int (*restore_pll_state)(struct msm_dsi_phy *phy);
+ 	bool (*set_continuous_clock)(struct msm_dsi_phy *phy, bool enable);
++	void (*toggle_resync_fifo)(struct msm_dsi_phy *phy);
+ 	int (*parse_dt_properties)(struct msm_dsi_phy *phy);
+ };
+ 
 diff --git a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c b/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c
-index 5d805a797..43f9182a3 100644
+index 59a740303..319e4e94f 100644
 --- a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c
 +++ b/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c
-@@ -1096,7 +1096,9 @@ static int dsi_7nm_phy_enable(struct msm_dsi_phy *phy,
- 	data = DSI_7nm_PHY_CMN_CTRL_0_DIGTOP_PWRDN_B |
- 	       DSI_7nm_PHY_CMN_CTRL_0_PLL_SHUTDOWNB;
- 	writel(data, base + REG_DSI_7nm_PHY_CMN_CTRL_0);
-+	writel(0xc0, phy->pll_base + REG_DSI_7nm_PHY_PLL_SYSTEM_MUXES);
- 	spin_unlock_irqrestore(&pll->pll_enable_lock, flags);
-+	ndelay(250);
+@@ -472,8 +472,13 @@ static void dsi_pll_disable_global_clk(struct dsi_pll_7nm *pll)
  
- 	/* Assert PLL core reset */
- 	writel(0x00, base + REG_DSI_7nm_PHY_CMN_PLL_CNTRL);
-@@ -1110,9 +1112,17 @@ static int dsi_7nm_phy_enable(struct msm_dsi_phy *phy,
- 	    (readl(base + REG_DSI_7nm_PHY_CMN_REVISION_ID0) & (0xf0)) == 0x20)
- 		writel(0x04, base + REG_DSI_7nm_PHY_CMN_CTRL_4);
+ static void dsi_pll_enable_global_clk(struct dsi_pll_7nm *pll)
+ {
+-	u32 cfg_1 = DSI_7nm_PHY_CMN_CLK_CFG1_CLK_EN | DSI_7nm_PHY_CMN_CLK_CFG1_CLK_EN_SEL;
++	u32 cfg_1 = DSI_7nm_PHY_CMN_CLK_CFG1_CLK_EN |
++		    DSI_7nm_PHY_CMN_CLK_CFG1_CLK_EN_SEL;
  
--	/* Configure PHY lane swap (TODO: we need to calculate this) */
 +	/*
-+	 * Configure PHY lane swap (TODO: we need to calculate this)
-+	 *
-+	 * The 0x84 below is a four-lane D-PHY mapping. This controller runs
-+	 * three lanes in C-PHY mode, where the bootloader programs 0x04, and
-+	 * with 0x84 no data reaches the panel. Until the value is actually
-+	 * derived from phy->lanes and phy->cphy_mode, pick it by mode.
++	 * Vendor sets CLK_EN | CLK_EN_SEL prior to resync FIFO toggle on both
++	 * master and slave PHYs, and keeps CLK_EN_SEL set in C-PHY mode.
 +	 */
- 	writel(0x21, base + REG_DSI_7nm_PHY_CMN_LANE_CFG0);
--	writel(0x84, base + REG_DSI_7nm_PHY_CMN_LANE_CFG1);
-+	writel(phy->cphy_mode ? 0x04 : 0x84,
-+	       base + REG_DSI_7nm_PHY_CMN_LANE_CFG1);
+ 	writel(0x04, pll->phy->base + REG_DSI_7nm_PHY_CMN_CTRL_3);
+ 	dsi_pll_cmn_clk_cfg1_update(pll, cfg_1, cfg_1);
+ }
+@@ -1298,6 +1303,15 @@ static const struct regulator_bulk_data dsi_phy_7nm_98400uA_regulators[] = {
+ 	{ .supply = "vdds", .init_load_uA = 98400 },
+ };
  
- 	if (phy->cphy_mode)
- 		writel(BIT(6), base + REG_DSI_7nm_PHY_CMN_GLBL_CTRL);
++static void dsi_phy_7nm_toggle_resync_fifo(struct msm_dsi_phy *phy)
++{
++	/* Toggle RBUF 0->1; mirrors vendor dsi_phy_hw_v4_0_toggle_resync_fifo. C-PHY: no clk_en_sel clear. */
++	writel(0x0, phy->base + REG_DSI_7nm_PHY_CMN_RBUF_CTRL);
++	wmb();
++	writel(0x1, phy->base + REG_DSI_7nm_PHY_CMN_RBUF_CTRL);
++	wmb();
++}
++
+ const struct msm_dsi_phy_cfg dsi_phy_7nm_cfgs = {
+ 	.has_phy_lane = true,
+ 	.regulator_data = dsi_phy_7nm_36mA_regulators,
+@@ -1309,6 +1323,7 @@ const struct msm_dsi_phy_cfg dsi_phy_7nm_cfgs = {
+ 		.save_pll_state = dsi_7nm_pll_save_state,
+ 		.restore_pll_state = dsi_7nm_pll_restore_state,
+ 		.set_continuous_clock = dsi_7nm_set_continuous_clock,
++		.toggle_resync_fifo = dsi_phy_7nm_toggle_resync_fifo,
+ 	},
+ 	.min_pll_rate = 600000000UL,
+ #ifdef CONFIG_64BIT
 -- 
 2.43.0
 
