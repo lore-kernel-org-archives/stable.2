@@ -1,97 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798467988;
-	b=eNWLo+Y5Xo/Mwf40yxMy5zZMA/ErL2McetADydcKLj51GoTezX+lBq56BF9E9SVG69d+
-	 w9pSf6NqTmbTwiLXVDR9r+REBeyFlb0EoQ+VSTMfAh9VSV5nzzkkFW/rcyXGqu+l4t3xW
-	 qs9X1VlJBic8kgget2d3LLE7zXRoWNh/mHeVo+E0J3bE4gBahMoqNp+49Yxjx7jopzX+h
-	 W9x4H61fS1hpYMoOfPbZjo3LocC4WcdjjWCEizKFPOazfcvCxR89xUzzAuqZS/QHMUOoS
-	 MtBdVfE5Z/ihO8Cnzb8EsdljvPqVvRRFdSgqbU/cI9yL3Gw1kWoHCKndcQg1EMA0NGw==
+	t=1798468120;
+	b=av5TSSrQWtyPwysh7jFi/ZxL6rT/6VcGHsAHhKysRxOFaAXrInmc/vrTIYDmlSMV1Z+g
+	 IpyDEhXSwY7sHSv/42nolxOIzUPpJY4oDM2xmrqrz56KgR7oxiObjLQtjGmcjv7nGR6NI
+	 r07D/+jdc6EwexMlKj90qbMYyjnEXyOr4LKToRmd/c5wKcgc4ZHQaErAps1PgR8F0/uWE
+	 SVP+yFhvVtEKWt+64WoaaDYsLMud6Z1gm0u5dfIxDQNyGOvy8K2tidZqorwAQ28FgztqU
+	 uorBq5TzUwvFSEsasFPwNEdeWjIxZB/OTVeHLnIwJLBFbvqqA02cOwcBGEMM/95ewFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798467988;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=+25qH9fjJERcanoMApszuyuu6nWPTUWmZERHUIoFYgU=;
-	b=qr5iEJe1lVwFsRMZo0bWYt/0zCFHo8pXSO5Dl4P+WuyiyLpvs1lvtwq7ykfbnGZv3Kg2
-	 PYOyOjYGqE8+UuULIP9vgflvbAik/GEpQNKBbjVeA1BNWcGhSAM08ElTCSNBIxCPFx0J7
-	 onJh5m8tkX1OVXUAgD7L08VVoSP4Z7bEjfmhmMtUgdaOyrjaHQiXLBXsj2wvXJTmCPk3B
-	 EzJ6ABW9YTLyMYPQUy8tkb39gnOSgt18aCT4CkDNdiuOtd6mWZ6ctgUQZ+4cCGjBgSseO
-	 8yMkCksz8yPOMCrcn2bAvxmjGqshEh3f6icNxJqX/XAVgww8ydNVeLOi50uvOddt3Uw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798468120;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Message-ID:
+	 In-Reply-To:References:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Priority:Importance:X-Mailer:
+	 X-Originating-Client:X-Rspamd-Queue-Id;
+	bh=3R0X6OXTvLai3RpeivkVvuSE7CDDSs6TEXzbB9Sk8bI=;
+	b=uwrwqPHlMIc9m2zxacMLIuZhvKLaVrLJLLpKm4BQe5miCwZgqp+n00vlrLcJ6kRV+cuU
+	 FGqN3WoWSpTCAPsRIZ+UeQCdp+yb6O0l9KCANtEsc96woCPUZ/iKB+nuzrtkfuJtGNzI/
+	 TqEz3+TLRgY4hlkpLFBlpoRfiDYDD3aIgNVkP24QQHcdCBKTtDX+Zzh5LKXf0HRLCghVV
+	 OTpDPl0yFVs5lyQekE2RXA/nURZKcbc7RcSS0EQKETKZV8b3pdfIiCIL+7iPIBJaCr0tY
+	 ILNuL1d1G+yAJfPAs5IiH2lxT30yFdH1wyqXG+FA+eNEe4EC/ec5F2sEchNzVA2IyWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="0WfgxgL/";
-	arc=none smtp.remote-ip=209.85.222.169
-Received: from mail-qk1-f169.google.com (mail-qk1-f169.google.com [209.85.222.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=hsal.es;
+	spf=pass smtp.mailfrom=hsal.es;
+	dkim=pass header.d=hsal.es header.i=@hsal.es header.a=rsa-sha256 header.s=MBO0001 header.b=j45pL50e;
+	arc=none smtp.remote-ip=80.241.56.151
+Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3851E606A31F
-	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 14:26:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3851E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E26E606A698;
+	Mon, 28 Dec 2026 14:28:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E26E606A698
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hsal.es
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hsal.es
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0WfgxgL/
-Received: by mail-qk1-f169.google.com with SMTP id af79cd13be357-95270c9b52eso602491285a.0
-        for <stable@vger.kernel.org>; Mon, 28 Dec 2026 06:26:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798467987; x=1799072787; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+25qH9fjJERcanoMApszuyuu6nWPTUWmZERHUIoFYgU=;
-        b=0WfgxgL/9Ij1qhLgkvv6Qr3uRJnQYnwaN0kp9W2kbp4BfhtSqHqJznK28HpQSqKVun
-         MMWMxWixMf7MoRqlbMvFaCQ1NCFtDKblPi/kU1P7DwelmcedcRG7GXo+Zk4cr/Mdqu6I
-         ZjtamBLx2H3fSczA4beLjIznDQv476i2FtU1W/6POwvQ6lz4mTKc0RC3pZHKRIaLQx6h
-         vza1reKpBvIPTW2t77e4LfkmqHN5hIAGQHGaVVi1cytvAamqC5MiOxFEYw26JBa2A1ji
-         GzZ1QTNLMsoJ5Hwo++9543gzXKJHFOKspqTBawQ1o7BBfZhknYo4/P8zdCWshTtVN+HR
-         3bHA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798467987; x=1799072787;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+25qH9fjJERcanoMApszuyuu6nWPTUWmZERHUIoFYgU=;
-        b=Fo8pXO1Wzzfc2YqJGW9CIRKr5WBfbfZ7DjUe7xo4v/P8qu9dG+/L5fwnVRZhYofwob
-         jvU0rc1yDMsF6rc9Yo7ApAQilEfII188w2836Zb7ZpIIBpIgIW27uKFUkedA4C/4wUzA
-         6wHpZk/x8fj5y3EOMIQm63YiF0j6TWq0qQv6M5xk7OTld964BcsjbEiqiVS9iEJ0cOSr
-         EXNlmhOw/mDWOiCTiq78RI1atc/vj7dg0nTT7ot69shL06aYeVOcq7Nf7d2yAr37ZK4J
-         ctRqMhcoXQFA0izqucZYscXd7XdPNhWgOzSSsqnGohPVkqx0cgz5ltJgHHJn0OdDjMf1
-         /N4g==
-X-Forwarded-Encrypted: i=1; AL+hErF8avycovEu5IPvFgJU/wn7aaLWXZp9ohL7mveKA7xCltZCqiN8AEIC4YUt4tmMaF4Wx2XGYfc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFIvuHUdWNxI7LlxYhG8hw7dtq69foUraeR4gApLgkJHsGohgxS
-	teIzDCGBK09UzmoI39PHdVTWsd2/bNUqHl9wjcdtOjGJ/FPIRpEgYihA
-X-Gm-Gg: AZFdTZcl3YLT1v17ukUesYJW1V+S14Y06xcU0lkHzyYi/Ys3v/C4ROAp5pVjqLdZ/+A
-	RFsjjSqRtjklnJteqM5B3zWb7l9U13AaYbcMDof9kddh/3jIh4mgsl3vKGyKIdzsUXqXeXS0aP2
-	QXDiEyh7udcS0qiqGMozQj5xVW/dYVERehJWpdsCRII7y26gZ/w8TRtftzxgC7AKSNACjId4Bua
-	FLvW5OIB39p+VL6XaqlbfTFMZUSdqZUiODaqoN1WRjXzKW5oWi6wkY6dR15alRwUr6OYcIfeMOH
-	lsoxCvJYGoB9cC5nFgT6Y52nnXqEOMhi495FIdeNsyRjflonUg+DYIzb+v+u7w+QqUUffTxU99P
-	5NhZI2YiPE9RDC+fin58bn/QzEJnE4Q/7AOwyNa0P72ZzBFpO8JTq0MKOgEDuw8Kt6Cjf4ZHcH9
-	PwiiFYNF9MsJoIVZKOEZrWgkuScSQ+rP62/FLs9221SdG/jMuTvQRHHd9CXUeRrBITnx3q9+6HZ
-	Zw3BDPfe6QC6g5DPGpiheBRnGdZ3uwwb24pQ9gDvI3WQuUW+X7iJQlAg7GsSxkuz9wKYp3Q98PN
-	3bIPBHDgkQyC7naXXgISBBBncm+BbhxccQJB1Ilqqj+AbqCL/Cw4ta9AUGot3WO9jJ1TkYpnQAi
-	Vu9DGyRhCxNIbcGbsavA6tw8rPzBo4H4EHhkX02Wlg+vtF2vTRiulEPTpz3wzBnGmO/lpiE7SJT
-	qap2DgBdoR8zzQgKBl31nUxZcFw517zO5ZI+gvy9wYew==
-X-Received: by 2002:a05:620a:461e:b0:949:7acd:3c37 with SMTP id af79cd13be357-9562ba34309mr3630098185a.66.1798467987140;
-        Mon, 28 Dec 2026 06:26:27 -0800 (PST)
-Received: from t3-latman-hub.tail9874dc.ts.net (41.114.70.136.bc.googleusercontent.com. [136.70.114.41])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-9525d587ff0sm2079881085a.21.2026.12.28.06.26.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 06:26:26 -0800 (PST)
-From: Michael Latman <mlatman@gmail.com>
-To: ocfs2-devel@lists.linux.dev,
-	Joseph Qi <joseph.qi@linux.alibaba.com>
-Cc: Mark Fasheh <mark@fasheh.com>,
-	Joel Becker <jlbec@evilplan.org>,
-	Heming Zhao <heming.zhao@suse.com>,
-	Su Yue <glass.su@suse.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	stable@vger.kernel.org
-Subject: [PATCH v3] ocfs2: skip reclaim for discontiguous suballocator groups
-Date: Mon, 28 Dec 2026 14:26:26 +0000
-Message-ID: <20261228142626.193626-1-mlatman@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=hsal.es header.i=@hsal.es header.a=rsa-sha256 header.s=MBO0001 header.b=j45pL50e
+Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jydxH3ngRz8vMq;
+	Mon, 28 Dec 2026 15:28:35 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hsal.es; s=MBO0001;
+	t=1798468115;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=3R0X6OXTvLai3RpeivkVvuSE7CDDSs6TEXzbB9Sk8bI=;
+	b=j45pL50e1jt2lt91xf7lPYrilTiwSBhskHbKbbxeNzu9GgfDMENp7gXI/FWAWNZkQ3Ak+F
+	sumnvNdfGcbxxNi0fERvQBEafIfUWPiO97uEfcdN10DOIrqacsebtRt3ij+RODAStN7KS4
+	RV+HS2/7bmrG2KV7h4pE2eDXTI8ChvrjOHiT4BqQp3iUdcu+NQHNQQP4I3SbnhwwfVmOgV
+	Z2DoSrdEKgLY8x26SZucrRtaZOTDQWLA+tRbTUl2+i8mZY5bNGmS+HQm2Qq/2SrwTlMp3s
+	f71PyWKarcha4iYe0Et6ht0rxUi9bds6HH6aRNfd5u6BlANYbSp6Vbwwg5kNEg==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of hugo@hsal.es designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=hugo@hsal.es
+Date: Mon, 28 Dec 2026 14:28:31 +0000 (WET)
+From: Hugo Sales <hugo@hsal.es>
+To: Oleksii Voronov <alex0plays007@gmail.com>, rafael@kernel.org
+Cc: lenb@kernel.org, pavel@kernel.org, gregkh@linuxfoundation.org,
+	dakr@kernel.org, johan@kernel.org, xujiakai24@mails.ucas.ac.cn,
+	sashal@kernel.org, mdawid@gmail.com, flo@geekplace.eu,
+	matthew.leach@collabora.com, linux-pm@vger.kernel.org,
+	driver-core@lists.linux.dev, regressions@lists.linux.dev,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Message-ID: <2096760396.105968.1798468111162@app.mailbox.org>
+In-Reply-To: <179789462207.15228.13611865095687990943@gmail.com>
+References: <179789462207.15228.13611865095687990943@gmail.com>
+Subject: Re: [PATCH] PM: sleep: Fix deadlock on devices added after
+ dpm_prepare()
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -101,81 +78,56 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Priority: 3
+Importance: Normal
+X-Mailer: Open-Xchange Mailer v8.54.538
+X-Originating-Client: open-xchange-appsuite
+X-Rspamd-Queue-Id: 4jydxH3ngRz8vMq
 
-_ocfs2_reclaim_suballoc_to_main() returns a single range of clusters
-to the global bitmap starting at the group descriptor.  For a
-discontiguous group, c_total includes blocks from all its extents.
-Reclaim can therefore free live clusters between extents and leave
-later extents allocated.  If the range crosses a bitmap group
-boundary, the bounds check fails after the group has been detached
-and OCFS2 can go read-only.
+On Tue, Dec 22, 2026 at 01:10:22AM +0200, Oleksii Voronov wrote:
+> I could not get a stack trace of the blocked task, so the place where it
+> blocks is derived from the code and from the effect of the patch.
 
-Skip discontiguous groups in _ocfs2_free_suballoc_bits() so the
-suballocator can reuse them without queuing reclaim work.
+I hit the same deadlock on 7.4 with s2idle, on a laptop whose PCIe
+hotplug slot changed while it was suspending. This is the task that
+suspends the hotplug port, waiting for the new device, with line numbers
+from v7.4:
 
-Check the descriptor again in ocfs2_do_suballoc_reclaim().  A stale
-work item identifies the group by block number, which may have been
-reused for a discontiguous group in the same allocator.
+  wait_for_completion (kernel/sched/completion.c:153)
+  dpm_wait_fn (drivers/base/power/main.c:269)
+  device_for_each_child (drivers/base/core.c:4107)
+  dpm_wait_for_subordinate (drivers/base/power/main.c:360)
+  device_suspend_noirq (drivers/base/power/main.c:1528)
+  dpm_noirq_suspend_devices (drivers/base/power/main.c:1642)
+  dpm_suspend_noirq (drivers/base/power/main.c:1686)
+  suspend_devices_and_enter (kernel/power/suspend.c:537)
 
-OpenAI Codex assisted with log analysis, code, testing and the
-changelog.
+It blocks in the noirq phase instead of the late one, because the device
+was added while its parent was already in dpm_suspend()
 
-Fixes: 4a54331616b3 ("ocfs2: give ocfs2 the ability to reclaim suballocator free bg")
-Cc: stable@vger.kernel.org
-Signed-off-by: Michael Latman <mlatman@gmail.com>
----
-Changes in v3:
-- Restore the reclaim comment and list discontiguous groups among
-  the exceptions, as Heming Zhao suggested.  No code changes.
-- Trying git send-email this time.  Hopefully the Fixes: trailer
-  stays on one line.
+I tested your patch with pm_test set to "platform" and a test module that
+adds a child device from its parent's suspend callback, like pciehp did on
+my laptop. The child had async suspend enabled, as PCI devices do,
+because otherwise the parent wouldn't wait for it. 7.4 hangs on the first
+suspend. With the patch, both suspends I tried finish
 
-Changes in v2:
-- Skip discontiguous groups before queuing reclaim, as Heming Zhao
-  suggested.  Keep the worker check for stale work items.
-- Shorten the diff hunk headers to avoid the line wrap seen in v1.
+Separately, what do you think of also adding a WARN_ONCE() on the waiting
+side, and not blocking there, when suspend is about to wait for a child or
+consumer that isn't prepared and isn't completed? Nothing reports this
+hang today
 
-Tested v2 in x86-64 QEMU guests on mainline a79543c10b20 and with a
-backport to Ubuntu 7.0.0-1021-gcp, which reclaims synchronously.
+It would also catch a case that I think this patch doesn't cover. libata 
+links the scsi_device to its port in ata_scsi_sdev_init(), before the device 
+is added. If the scan overlaps a suspend and then fails, device_pm_add()
+never runs for that scsi_device, and nothing completes it. With your patch
+applied, I got dpm_suspend_late() to hang that way, but only by holding
+the INQUIRY for 12 seconds from a test module. I haven't seen it happen
+without that
 
-On each kernel, fsck.ocfs2 reported 1024 CLUSTER_ALLOC_BIT errors in
-each of three unpatched runs and none in three patched runs.  A
-separate boundary test on each unpatched kernel left the file system
-read-only with 1024 errors.  Both patched kernels stayed writable
-with no bitmap errors.
+That shouldn't hold up this fix. I have the warning as a separate patch on
+top of yours and can send it, and the test modules, if you want them
 
- fs/ocfs2/suballoc.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/fs/ocfs2/suballoc.c b/fs/ocfs2/suballoc.c
-index 8c7e7b5..3eed05d 100644
---- a/fs/ocfs2/suballoc.c
-+++ b/fs/ocfs2/suballoc.c
-@@ -2955,6 +2955,10 @@ ocfs2_do_suballoc_reclaim()
- 	if (status < 0)
- 		goto out_alloc_unlock;
- 
-+	/* A stale work item may refer to a reused descriptor block. */
-+	if (ocfs2_gd_is_discontig((struct ocfs2_group_desc *)group_bh->b_data))
-+		goto out_group;
-+
- 	main_bm_inode = ocfs2_get_system_file_inode(osb,
- 						    GLOBAL_BITMAP_SYSTEM_INODE,
- 						    OCFS2_INVALID_SLOT);
-@@ -3121,9 +3125,10 @@ _ocfs2_free_suballoc_bits()
- 
- 	/*
- 	 * Reclaim suballocator free space.
--	 * Bypass: global_bitmap, non empty rec, first rec in cl_recs[]
-+	 * Bypass: global_bitmap, discontig bg, non-empty rec, sole chain rec
- 	 */
- 	if (ocfs2_is_cluster_bitmap(alloc_inode) ||
-+	    ocfs2_gd_is_discontig(group) ||
- 	    (le32_to_cpu(rec->c_free) != (le32_to_cpu(rec->c_total) - 1)) ||
- 	    (le16_to_cpu(cl->cl_next_free_rec) == 1)) {
- 		goto bail;
-
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
--- 
-2.43.0
+Reviewed-by: Hugo Sales <hugo@hsal.es>
+Tested-by: Hugo Sales <hugo@hsal.es>
