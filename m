@@ -1,53 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798437837;
-	b=uY5a+YLCxu0vUd6GiAu7ObghG14KDBapoL91bFcKfBgceq0K8s/AC00+0nmmP6Dn1rBu
-	 dYatsqZc1zbW+HlBjYL58EpfvpwrO1iKIxRQ7KR6c0M5SDazwec2G1/o3S5QUGvIeD3Mq
-	 MsRH4e7/C/UdhJ1St+Jd+7yYjYfKJEL3nHXMPVPoQseB6otrjg6EkzvMBJwJxqHFR1Uo6
-	 +UqMHvOBpa16VTlFICQ/yteiJMYEZcAuoefeEmicBxv3G7xCQ6y4/qLjufzfkSaN/+Kgb
-	 SHrlyxvy5672BsaDEn/Xk9U1bNrxdbVWb4kgYtG3DL2693FfhKL30jn7ZoZzGrwMMEw==
+	t=1798437993;
+	b=ND/CEzhfgizMPRFcY2TIyaEDuTNj0uC1m6j0ZFGIsfCrm/m6jgm3FSetOReQyTGmHGFp
+	 mNSPKxpxAbA43AD/F0jC3RpTBqRswYsG4k/x6z0AvGqRxG6Bw5g/7WRLEjY/AVAcVsiHO
+	 lgetR7xMG5RiIVYfs5V3lcCUF0yq3+WhtJmi85Qvr27Xso7HEx9CaMFGN7lisnOtNPSpU
+	 cwA7yDZMB15O0eJGEqsxUAmjKRaQtGnWkEDZeDJqMj4Zcgd8Ol9FMKke0hOb7pmCoAb+A
+	 kH1/QVU8ADZgv/2CVmaNJRKbZT3mIRQnypv4V9yao4ddp6qrQOAnaZHbBY41rMBFeUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798437837;
-	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798437993;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=6prUUZwk6LzLqc6iF34NmUBIO1SzocG/bvYARdaA44k=;
-	b=5BZVWsxoxt+UTVyyH3w71yOVQVSSN3VKQ/I1HQU3PjewYs3WKhsrSkkrKs+UZSOKgrvl
-	 TezhgHezFBepE0KU8fUxODCwTp2GZZd6UhfuMKMOchJmzMwFJBEqT1/p85ZRxFqnQlK+V
-	 cW0GxtJuFN5zORcebofVpQtbM60p7Ri6tURz1wPkzhVBuS5iMiY5BS5ZzjmY88TPcf0vg
-	 HOXcNpBiNnv3bOsJLLiiLMRyFHPzzGF/ACjFYqhOgTmJdvPmP64mklUJkU0BiNnRP12L3
-	 z7z4pGOCjDE5pVE4CKoUH61me+1les5/bBSGe3tGr6Hg0bqFpAjH8RQ9VaIMQIqcFlQ==
+	bh=NpzDg6NCG7ol4MD2DQO4LzB8YDz2DreGMewvFD3xu6Y=;
+	b=38+69RwxRtrhgDjqSNUnmW652Nz0GvucpfEds55gifj6rvJL982oTVaYM/G6oN3I5O5k
+	 P6ESDoBTwOipDv74g5Kp3pHLJjPOGcjr/5QDOp7vNHSaEUd5tWmRjHbQIQYPPZtp6N+aS
+	 jK0jGntndENYbui4yY/UDEAY7gc/qFAeLsXlXbsh4SLmWOl75aaNKQhUAahFFSNFfSbkP
+	 qe5Fch7jzQOeMf3UnCnt2ryFNjIqfYUmorszGH+JVOeIByXO5kbBJxSrhONSNpSxJAIPr
+	 ZxZJHLGjNYIN8VwKiHVJbOWNE+QxA07h3fi248LdQS8mXOFXgXin/ZBGVzwcWHO1hOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kaihong.com;
-	spf=pass smtp.mailfrom=kaihong.com;
-	arc=none smtp.remote-ip=115.124.28.169
-Received: from out28-169.mail.aliyun.com (out28-169.mail.aliyun.com [115.124.28.169])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UPRUnzWc;
+	arc=none smtp.remote-ip=209.85.219.49
+Received: from mail-qv1-f49.google.com (mail-qv1-f49.google.com [209.85.219.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBE86606A31F;
-	Mon, 28 Dec 2026 06:03:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBE86606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kaihong.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kaihong.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07921319|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.00206244-0.000837616-0.9971;FP=2688618304085143056|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034017;MF=chenliming@kaihong.com;NM=1;PH=DS;RN=6;RT=6;SR=0;TI=SMTPD_---.kXZBMYn_1798437783;
-Received: from ubuntu.example.org(mailfrom:chenliming@kaihong.com fp:SMTPD_---.kXZBMYn_1798437783 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Mon, 28 Dec 2026 14:03:46 +0800
-From: chenliming <chenliming@kaihong.com>
-To: Jens Axboe <axboe@kernel.dk>,
-	Damien Le Moal <dlemoal@kernel.org>
-Cc: linux-block@vger.kernel.org,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4B62606A682
+	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 06:06:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4B62606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UPRUnzWc
+Received: by mail-qv1-f49.google.com with SMTP id 6a1803df08f44-9264e81898bso56997466d6.3
+        for <stable@vger.kernel.org>; Sun, 27 Dec 2026 22:06:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798437992; x=1799042792; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=NpzDg6NCG7ol4MD2DQO4LzB8YDz2DreGMewvFD3xu6Y=;
+        b=UPRUnzWc/CKJqBqA66LxpWrsqaBFrDCYXfVgU0W7vgS25R6sl9Ethlv8B7oobbJr47
+         3LIDiidvdwgkDkCxWlGpzdeY46fLQ35zCBySqeFPqavHqrlK4GKVFL+Cvkl2FRdyk3Vx
+         z5POqEPvK9x5HLTKwPUhLDyHwcQIDqVP7/2yRdySljVAu879FU9fufd3vwSWRbs9rU8P
+         luCdYJW5jyo3GokFF9fWHg7+d141pQAzUXk0YQtDRYVWH+pt7ZmJpkStmbBlSJ7JNVs8
+         wmUIiMor1nK53paQm03RNBGU0s+2WsIPcHhaaN+65lL2Lr0gJ1pj45dpFVuGr2D+OChO
+         kVkA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798437992; x=1799042792;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=NpzDg6NCG7ol4MD2DQO4LzB8YDz2DreGMewvFD3xu6Y=;
+        b=P8EEsOshGG26Lx/t+Oh3JsXe9n3sfEo4tBmSoeGjUo4HimrN1U12cxENW7q1umJtt9
+         rImPWKJsinoTmmTP0T7BKgU6xO/l2/pslPzeFd+tdSO2ZJVea+bluNySdNB671CMifG7
+         bepgP0R11ha0V6cMQttmElUrmacaHg1PaXblbo+Ikk4+52FRoWrY46GWAb6y0C4GLQw0
+         rtHi71z6HLGxewLEcw/wAAngdWkyKXl1Ty6gdWD95sbJNrgJ9qa76faKbAtuntg0FX9n
+         KKzGIFDKTziWCF4aWWII7ttsACCY9mk5qXn9vrMp8iUz5EBiDJns4tzzK6VMlvB9J71K
+         ylBA==
+X-Forwarded-Encrypted: i=1; AL+hErF27UCqsns9L2wXQ7Tf9lQa5L9We+rZFBz8f9s261Zm6r7AJWeRK/S5BY2fooU44+412UmJE5A=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFdb/GL2lU8aR9T0EFvsLPejkYpvqhcsl7kOKSCwQSS9/C1YeXQ
+	m3GADiB0oNIaluNr3EL5fn6CR92UHvPqgurxlObf7nJtxvHDqwOnxc8d
+X-Gm-Gg: AZFdTZcVKOyIJpibkvKD1dBGnQmdR4NRChyoNFxCmEv94AOOFQgaxRSUEe9s0vEIgOo
+	gNYfjXGUhNliuQvboODET3rdqUM7IlnUQA296WUMSFwOerR6/fiYHxgxVlc7THhoxbgFdFAdsfR
+	yuI7VF5TTTl36VB3E3UHNq6LfTo1UycCk4jjR08gvbmQASPSr4HOEGLFymNPmLvBQtgwYrIGr6p
+	bWvRUWNZJ/s/CfeUZA0tMhiTjiEYgxGxheKPaAkTQvAEe1fLtGCDnrMoLPigDfrNEkt2dJo2UU6
+	TOTM330cURmSfKPzWc5xXOdWcnIc2jDNHkXDcxeRmirArPQYuMh5F3Jr9I5jKeJ5Ex0mvQbVi1B
+	8fYPrWpfN/oPuic8jaZRBPQvDYWbq+TkfJo6tzv8uCiKQkhqvys6xNl4fETdPJd7Izi7K07fV+T
+	lu0B5BY1Pjfg5UtZpyKZVJaGH0RI+/aT/73JrRxgToiqMmaSnGZ1Jv43WnlT2Lg7akZswXWhzJ2
+	dhJkoIAAB/N9aArQdyontYl9bATtDvRzVCK1dw1nC45479FrSpdQKRMfj9upfgYV3DoijNtHCGm
+	v5N3NpO/GTltEjZVqMiPmasvG72R2BwsuMfe+u9C9NDSERcwda/4T3suZrtx2ERYFRi4gHydfby
+	kmQO+vFsSfMqJ0tNgfD3KtmY6
+X-Received: by 2002:a05:6214:ccd:b0:924:9647:4894 with SMTP id 6a1803df08f44-9249fba1b77mr357066506d6.2.1798437991686;
+        Sun, 27 Dec 2026 22:06:31 -0800 (PST)
+Received: from WaitPleaseWait.home.arpa ([204.111.33.226])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92660890250sm89463336d6.7.2026.12.27.22.06.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 22:06:31 -0800 (PST)
+From: Nicholas Gould <ng.contact.secure@gmail.com>
+To: linkinjeon@kernel.org
+Cc: senozhatsky@chromium.org,
+	tom@talpey.com,
+	chenxiaosong@chenxiaosong.com,
+	linux-cifs@vger.kernel.org,
 	stable@vger.kernel.org,
-	john.g.garry@linux.dev,
-	Chen Liming <chenliming@kaihong.com>
-Subject: [PATCH v2] null_blk: reject invalid blocksize in configfs
-Date: Mon, 28 Dec 2026 06:02:18 +0000
-Message-Id: <20261228060218.1944307-2-chenliming@kaihong.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261228060218.1944307-1-chenliming@kaihong.com>
-References: <20261225103813.1913953-1-chenliming@kaihong.com> <8f7d5ad6-4c52-43e1-b7a6-50faa1d1eaa7@kernel.dk>
- <20261228060218.1944307-1-chenliming@kaihong.com>
+	Nicholas Gould <ng.contact.secure@gmail.com>,
+	Your Name <your.email@example.com>
+Subject: [PATCH] ksmbd: always initialize struct msghdr completely
+Date: Mon, 28 Dec 2026 01:01:30 -0500
+Message-ID: <20261228060130.211528-1-ng.contact.secure@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,44 +102,49 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Chen Liming <chenliming@kaihong.com>
+ksmbd_tcp_readv() initializes only msg_control and msg_controllen of its
+on-stack struct msghdr and hands it to kernel_recvmsg(). tcp_recvmsg()
+then reads msg->msg_get_inq, which was never initialized, so KMSAN reports
+an uninit-value in tcp_recvmsg. The ksmbd receive loop runs for every
+incoming SMB request, so the report fires on essentially every connection:
 
-null_validate_conf() never validated dev->blocksize.  configfs accepts
-any unsigned value, including 0.  With memory_backed enabled, powering
-on such a device can spin forever in copy_from_nullb() or
-null_handle_discard(): the block layer may present logical_block_size as
-512 when the limit is zero, but the driver still uses dev->blocksize in
-min3()/min_t() progress calculations, so a step size of 0 never advances
-the loop while nullb->lock is held with interrupts disabled.
+  BUG: KMSAN: uninit-value in tcp_recvmsg net/ipv4/tcp.c:2968
+   tcp_recvmsg net/ipv4/tcp.c:2968
+   inet6_recvmsg net/ipv6/af_inet6.c:652
+   sock_recvmsg_nosec net/socket.c:1152 [inline]
+   sock_recvmsg net/socket.c:1174
+   kernel_recvmsg net/socket.c:1199
+   ksmbd_tcp_readv fs/smb/server/transport_tcp.c:424 [inline]
+   ksmbd_tcp_read fs/smb/server/transport_tcp.c:474
+   ksmbd_conn_handler_loop fs/smb/server/connection.c
+   kthread kernel/kthread.c:436
 
-Reject invalid values with blk_validate_block_size() in
-null_validate_conf() so power-on fails before add_disk(), consistent with
-the debugfs behaviour.
+  Local variable ksmbd_msg created at:
+   ksmbd_tcp_readv fs/smb/server/transport_tcp.c:404 [inline]
+   ksmbd_tcp_read fs/smb/server/transport_tcp.c:474
 
-Fixes: addc3a68de85 ("null_blk: Don't bother validating blocksize")
+struct msghdr has gained several fields that in-kernel callers must zero;
+initialize the whole structure, as commit 78fbb92af27d ("nbd: always
+initialize struct msghdr completely") did for the nbd driver.
+
+Fixes: f94fd25cb0aa ("tcp: pass back data left in socket after receive")
+Signed-off-by: Your Name <your.email@example.com>
 Cc: stable@vger.kernel.org
-Tested-by: Chen Liming <chenliming@kaihong.com>
-Signed-off-by: Chen Liming <chenliming@kaihong.com>
 ---
- drivers/block/null_blk/main.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ fs/smb/server/transport_tcp.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/block/null_blk/main.c b/drivers/block/null_blk/main.c
-index d3eef8d3bc46..9e2e46d57200 100644
---- a/drivers/block/null_blk/main.c
-+++ b/drivers/block/null_blk/main.c
-@@ -1932,6 +1932,11 @@ static int null_validate_conf(struct nullb_device *dev)
- 		return -EINVAL;
- 	}
+diff --git a/fs/smb/server/transport_tcp.c b/fs/smb/server/transport_tcp.c
+--- a/fs/smb/server/transport_tcp.c
++++ b/fs/smb/server/transport_tcp.c
+@@ -413,7 +413,7 @@ static int ksmbd_tcp_readv(struct tcp_transport *t, struct kvec *iov_orig,
+ 	int length = 0;
+ 	int total_read;
+ 	unsigned int segs;
+-	struct msghdr ksmbd_msg;
++	struct msghdr ksmbd_msg = {};
+ 	struct kvec *iov;
+ 	struct ksmbd_conn *conn = KSMBD_TRANS(t)->conn;
  
-+	if (blk_validate_block_size(dev->blocksize)) {
-+		pr_err("invalid block size value\n");
-+		return -EINVAL;
-+	}
-+
- 	return 0;
- }
- 
--- 
-2.34.1
-
+--
+2.43.0
