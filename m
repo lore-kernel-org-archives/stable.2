@@ -1,56 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798466805;
-	b=lFtDxrQEN9Mm8JVHDbLG2WVut9yF+kypwb/Mml5rqrf6XwjiF7OO8IxfGHzEh0ljS+21
-	 oLg41hLbbLLr9695mlAnXGDvdqi/T4J4tZO7E6kXIRpH22CXSTzK1xx1rEFUknI2EZeCV
-	 CyHWZ9OqWBiDs67ADmKZcGg+S5d3Uq0a0lgvVYbK05gTeHtvUh5SJVhvEIp/TAUhXlj+7
-	 GHI2YlA8fFBK9k5EPTI3rWx6SBpQIq2DuiWQx1QckTA2bJs4jxJL6NsH9I6lYZ7G1vQga
-	 TukwztxFwGnZi0+81TFazLmhXhYdvl3eeB8sZPhonty6yShuDaygOEmOw2qX4ZOaqMg==
+	t=1798466806;
+	b=n3iculEwcO2esrNG1o5X+OnVTNvEnrKgenz0b/Eaf3PP3sIhxKrPIEiVDhYe68u/KJt1
+	 xnFFsRoWmo8xuIELql8tw1Ilq6zmq96vBXRVALoS7iA7/9tkO77CyAIV7zzzI3171tB44
+	 PegJ6AJiv0J8vrPpE8VEglNNpK00vXfeL28ErCX9R8DpsBOwxqUpgdIV7pzgZczXxzjQv
+	 SfCiE9CcRLt/mGjyaTa1JfnEywrJss+oHTwai55dRQAwBXUVFNeT1aIMjXw+Cx/fxT2eG
+	 BN271IXqxRBDO46ZtaboP/POhsdKqW3OiyDg7wV67bVzqJLcuIAHYJ3Fu+cBpGsuVJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798466805;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798466806;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=pOZgx8ZYxutoALpn5cr716lcT0kRMSBF4olSyliQkLY=;
-	b=ypyVkeCVhPlLLuLMKn9NM2Zm9BTQa//s79LqicCBAxxuoeKrZK7RLBoh/A5TvIHUpyXu
-	 kZhe3pJTqUJZIPEKvUgDPa0kkkyQWHyqlJeC26dUP78wplKYszyRT9LJlRAPY6iPbUOoF
-	 M+uJ5HBOg0cqteo6CgKaIikbywCU3abgQ/M9/LqmyUj4UqREyt7+noptRsonUQlbXzmnM
-	 MThdFo42Ls4hG1lcbgKedCBNTwc9Niv1cPyFP+p84ZDWPimlhRk6bgarTdY753/NMwMln
-	 ECzJRbL5R7PJVi+R62H5Le0JjPBzFoXKNXCUiurcdXM5o8msF8GqT1JMAtSW5lU+MZA==
+	bh=ENbvnq3RcMHb3JoVHdnH5Cs6kHz44Pf8enr5sEW3/oM=;
+	b=IlMUpKuI3d6Eiukb/pUNH1slNmNFCFf7yJ2muUObKAqpJmyvSlhhXtn3drtQ4qyPJTio
+	 S6LBttsRD/HhdM7SJju8R7gUWPxV8T4T32RN2mkDd1suIBtsB5Xfn/Vja82eP4Sd8/6KK
+	 8fyudowCLmiNJcAQ2LfySxdL9cUA/12invfNTPcbzI74Y8d+kcHQlE+9ZIWCHXWcMtAbA
+	 vhawpzbBqS/lAINpMaEd5Z+/LU1v0OSHWsxPpawFO9PR7x8EpqlaVw6wz08xDQbpX91h+
+	 O/7oLkfbd1aemLceQ4Ryf6LCk9ScIlghXGRcvLDBHLeEIUtA2Ada3JKnSH6IgoeOXrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=BAcPplUS;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hUmuabJv;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5175E606A684;
-	Mon, 28 Dec 2026 14:06:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5175E606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E983606A68D;
+	Mon, 28 Dec 2026 14:06:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E983606A68D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=BAcPplUS
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hUmuabJv
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=pO
-	Zgx8ZYxutoALpn5cr716lcT0kRMSBF4olSyliQkLY=; b=BAcPplUSAjwpEFgDZb
-	m7ysO8f5EINMwggLjpLpNLd72l6tlOqg/oYya9JizOH3tb/x1AlSK8yiematmE2k
-	BvBIl0yxhtaPVZndhy9WeN9vDCenc6wa+lTLEZbNqFMbskozDkQrbZJY1mTjZae/
-	j3PERfwokXoxD9Zi/5HO2FsUE=
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=EN
+	bvnq3RcMHb3JoVHdnH5Cs6kHz44Pf8enr5sEW3/oM=; b=hUmuabJvAa8bkJklXV
+	Tgh0uEcm9hwWv6HFofVV4NTP0UwT6tgoIa6qSJQBtIdRXebKkNaMQfNu52UYq/Bj
+	8U7LmDiirgArqzR2b6JcmUsrurXY0Cu8MkdqIiQb4Tecs9kk84dD41p6Kbu+UVSH
+	3+LV/pRaNk5xI0+icI3CrH2FQ=
 Received: from shaos.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD3H1jkbDJrYgx2TA--.58752S2;
-	Mon, 28 Dec 2026 22:06:29 +0800 (CST)
+	by gzsmtp5 (Coremail) with SMTP id QCgvCgDnt63ZbDJrtSWoOQ--.57143S2;
+	Mon, 28 Dec 2026 22:06:17 +0800 (CST)
 From: Shawn Shao <shawnq1@163.com>
-To: viro@zeniv.linux.org.uk
-Cc: brauner@kernel.org,
+To: tytso@mit.edu
+Cc: adilger.kernel@dilger.ca,
+	libaokun@linux.alibaba.com,
 	jack@suse.cz,
-	linux-fsdevel@vger.kernel.org,
+	ojaswin@linux.ibm.com,
+	ritesh.list@gmail.com,
+	yi.zhang@huawei.com,
+	linux-ext4@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] fs: notify fanotify before O_TRUNC truncation
-Date: Mon, 28 Dec 2026 14:06:28 +0000
-Message-Id: <20261228140628.3605844-1-shawnq1@163.com>
+Subject: [PATCH] ext4: strip setgid bit for unprivileged GRPID creates
+Date: Mon, 28 Dec 2026 14:06:16 +0000
+Message-Id: <20261228140616.3605700-1-shawnq1@163.com>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -62,99 +66,57 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3H1jkbDJrYgx2TA--.58752S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxZF4UArWkZF48Aw4kWF48JFb_yoW5WrykpF
-	Z5GF9xKF4xGFnFvFn7ZF4UZw1Fywn7JFy7ZF18t3s7Wr9Iqr1rXF42qr4FgFW3Kr97Xry2
-	yr4jka9ru34kZFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UMnQUUUUUU=
-X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC8gW7yWsybOUC3gAA3J
+X-CM-TRANSID:QCgvCgDnt63ZbDJrtSWoOQ--.57143S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7tFW8Ww4xXr4rCw45Xr4xJFb_yoW8AFW3pr
+	Z3Kr1rKrZ0qryY93Z7Xrn2qF1rAw13Gr43WrW8Cr1vvF9xur10gFyxKa45W3W2yrZ3XF4j
+	vrs8Ar9rZrZ8G3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j5HUDUUUUU=
+X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC0Bm4xmsybNlltQAA3L
 
-Opening a regular file with O_TRUNC truncates it through handle_truncate(),
-which calls do_truncate() directly. Unlike vfs_truncate() and
-do_ftruncate(), that path does not call fsnotify_truncate_perm(). As a
-result, an HSM fanotify
-watcher listening for FAN_PRE_ACCESS can mediate truncate(2) and
-ftruncate(2),
-but misses the equivalent truncation done by open(2).
+When ext4 is mounted with the GRPID option, __ext4_new_inode() assigns
+new inodes the group of their parent directory.  Unlike the usual
+inode_init_owner() path, this branch copies the requested mode without
+checking whether the caller may retain S_ISGID.
 
-Call fsnotify_truncate_perm() in do_open() after may_open() has checked
-access
-and before acquiring mount write access. This preserves the pre-content
-event's
-ordering before the superblock write section and allows the watcher to deny
-the
-operation before the file is opened. Defer mnt_want_write() until then and
-track whether it succeeded so the mount reference is only dropped when
-held.
+The VFS strips S_ISGID in mode_strip_sgid() only when the parent
+directory itself has S_ISGID set.  Consequently, on a writable GRPID
+directory without that bit, an unprivileged caller can create an
+executable file with S_ISGID set and have it owned by the directory's
+group.  This can expose the privileges of a group the caller does not
+belong to.
 
-The check is limited to the existing regular-file O_TRUNC path. The helper
-quickly returns when HSM notification is unavailable, and normal open and
-truncate behavior is otherwise unchanged.
+Apply the same group-or-CAP_FSETID check used for setgid handling to the
+group inherited by the new inode.  Only clear S_ISGID when the requested
+mode also has S_IXGRP, as required for the setgid execution semantics.
+This leaves directory creation, privileged callers, and callers already
+in the inherited group unchanged.
 
-Fixes: 4acf3bc76e52 ("fsnotify: generate pre-content permission event on truncate")
+Fixes: ac27a0ec112a ("[PATCH] ext4: initial copy of files from ext3")
 Cc: stable@vger.kernel.org
 
-Tested: build of fs/namei.o.
+Tested: build of fs/ext4/ialloc.o.
 Signed-off-by: Shawn Shao <shawnq1@163.com>
 
 ---
-fs/namei.c | 26 +++++++++++++++-----------
- 1 file changed, 15 insertions(+), 11 deletions(-)
+fs/ext4/ialloc.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/fs/namei.c b/fs/namei.c
-index de0b71dd37346..a9b23dd827d0a 100644
---- a/fs/namei.c
-+++ b/fs/namei.c
-@@ -4921,7 +4921,7 @@ static int do_open(struct nameidata *nd,
- 	struct vfsmount *mnt;
- 	const struct mnt_idmap *idmap;
- 	int open_flag = op->open_flag;
--	bool do_truncate;
-+	bool do_truncate, mnt_write = false;
- 	int acc_mode;
- 	int error;
- 
-@@ -4957,18 +4957,22 @@ static int do_open(struct nameidata *nd,
- 		open_flag &= ~O_TRUNC;
- 		acc_mode = 0;
- 	} else if (d_is_reg(nd->path.dentry) && open_flag & O_TRUNC) {
--		error = mnt_want_write(nd->path.mnt);
--		if (error)
--			return error;
--		/*
--		 * A dedicated reference is needed because after the call to
--		 * vfs_open_consume() we no longer own the reference in nd->path.mnt
--		 * while we need to undo write access below.
--		 */
--		mnt = mntget(nd->path.mnt);
- 		do_truncate = true;
- 	}
- 	error = may_open(idmap, &nd->path, acc_mode, open_flag);
-+	if (!error && do_truncate)
-+		error = fsnotify_truncate_perm(&nd->path, 0);
-+	if (!error && do_truncate) {
-+		error = mnt_want_write(nd->path.mnt);
-+		if (!error) {
-+			/*
-+			 * Keep a reference while vfs_open_consume() transfers
-+			 * ownership of nd->path.mnt to the file.
-+			 */
-+			mnt = mntget(nd->path.mnt);
-+			mnt_write = true;
-+		}
-+	}
- 	if (!error && !(file->f_mode & FMODE_OPENED))
- 		error = vfs_open_consume(&nd->path, file);
- 	if (!error)
-@@ -4979,7 +4983,7 @@ static int do_open(struct nameidata *nd,
- 		WARN_ON(1);
- 		error = -EINVAL;
- 	}
--	if (do_truncate) {
-+	if (mnt_write) {
- 		mnt_drop_write(mnt);
- 		mntput(mnt);
- 	}
+diff --git a/fs/ext4/ialloc.c b/fs/ext4/ialloc.c
+index 3f24063d50e80..8c193c16d857e 100644
+--- a/fs/ext4/ialloc.c
++++ b/fs/ext4/ialloc.c
+@@ -1053,6 +1053,11 @@ struct inode *__ext4_new_inode(const struct mnt_idmap *idmap,
+ 		i_uid_write(inode, owner[0]);
+ 		i_gid_write(inode, owner[1]);
+ 	} else if (test_opt(sb, GRPID)) {
++		if ((mode & (02000 | 0010)) == (02000 | 0010) &&
++		    !in_group_or_capable(idmap, dir,
++					 i_gid_into_vfsgid(idmap, dir)))
++			mode &= ~S_ISGID;
++
+ 		inode->i_mode = mode;
+ 		inode_fsuid_set(inode, idmap);
+ 		inode->i_gid = dir->i_gid;
 -- 
 2.47.1
 
