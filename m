@@ -1,95 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798478119;
-	b=hcpZzWnFYQcXiDjO/fEs2thiJfE5wC15qzzS9dzj5SItkSUR52z2LK1FdqumKjiq+Zk7
-	 BUAMkdNthrxEEZBCusOpMSVHgxGfzqedcSiIGXoZwWGB158MfVpCq1C4peHvW8om2S1f/
-	 bBMN+BzagGuX8cQ9QYB1PsSWWGH3r3VGwN+uR6NC16xXU6vzM6h539jAtwq8cJ8tsc9N6
-	 BPwqREo3UFIiZ/Ogi79QPixqx46gGQm5krRW2F2KXLARxWLzR4XpJ2jel6GIsYOcXP98C
-	 5q8d93rtpR02y0uzY7trfxwnC9H9hAXtv/uH61i6fia8gRO33uLbTKc/S9zN9Krsbvw==
+	t=1798478127;
+	b=GR1Ti5shY9GGY3/LlhvnLgN/GttnXLAk3hPEvVtuZbVfJMV2r7wkZ2yzicLLiEx+APMs
+	 9W8pj2maOq8TanArGUL5JVxbca1uAumt7nx5d4WOvIrzIc9dpoZhPFb2A7TW2DMpjHWsU
+	 YuyX2hktI/+6jk2uo8m0fIYPdnPLwr1ClmuK5NgwCVBIHK9AAVuGWHmbndoggV9OYNnZ7
+	 PPLqrUKKErQp73m9c9f2yYtV0J192FNwXVhOvIeK4jje8nr4fE02BldlmVUuv0zoSlIjz
+	 AVNIn/9Hni8kniSp9mmweg8D9wMte/DOp3MUC/l2P2kbRm5eUw+T+Rcu764+hwcpQEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798478119;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798478127;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=7jHeBltXEfBYmQ8APfNMICToNqjaDuHJ+/93uu16lEg=;
-	b=Xse8GrCQKowBu0XyawKES9xgwhxk3VKfNBjd3AG/wAnSNAAPscsff89nAxs2wMHBECM6
-	 DO+KPvoy93h0nDeJrFJ4JxpQuYhzVppymCRcQmdvdnfR+qD0+U+Fz/5cmFmEFDVacbD1t
-	 Jj6gVdif15x5kNXAcrVWEIY6bBhJAnpJAQrTC3UaMlgdrCDYjq8uf/rmyR00ozxTqHmZx
-	 EUxdINOoee5qRN1q+BrsE4zzu0TLzHKA1ABUCIzcHVo79Nf1TTgqjbwbkaEbMObXE4RHr
-	 emxg2aMZyqTlJFeNWt9HudIXh2f8htTeIKaTdthSFmDOuBPqwqHca8Q4bJUIg+F64AQ==
+	bh=iMV3jq3+QgipPRc6QQ4Pps5+X7MWUkIKVVcmLMti1OU=;
+	b=fBgccGH8MLZunnzvj7Zeu7l4JLW5IwBhIyIFERWT3d5JVdC/Vr30FoD0v7VUH175dadV
+	 sdMhHO476dCtDZOYsoq6dSqzWsM5DX2riNKLICS4Ra6//oyCqeUR4fXDPuB8058tFD9yW
+	 pQsLWWRJrYPUwogQ+VsSbJE97XYuu8B1jXHYGa/3MFuovt+dn5MrKNXoU20+yNdzN2jhu
+	 R3Gu6GVJiTnC2NIR9rIop+iF0a1On6yeEheaFaiOIvfZ7MSEABlgvF1+Qdd+Az8ZhF+5D
+	 tmmKCjGAaVxTzLgWJaw1/mJ/OmYgPmJc+tB7n1Qooi9F2lvOpfIjU4gCLq+BKK4zPKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="VmFXcP/K";
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PdMQwV9+;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9CB0606A335
-	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 17:15:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9CB0606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4618606A684
+	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 17:15:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4618606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VmFXcP/K
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4eff3b8cf92so3113550f8f.0
-        for <stable@vger.kernel.org>; Mon, 28 Dec 2026 09:15:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PdMQwV9+
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bd97590eb2so45710465e9.2
+        for <stable@vger.kernel.org>; Mon, 28 Dec 2026 09:15:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798478117; x=1799082917; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798478125; x=1799082925; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=7jHeBltXEfBYmQ8APfNMICToNqjaDuHJ+/93uu16lEg=;
-        b=VmFXcP/K12CKkfksyiis2H+AEQ+e6gCHIxCBPBM7MWn7KwAvzTAg+wjhfcs7zrdHuw
-         adxRRYsKGCjcHn9r197+ormV38yPhvE241esajyg9u2H6NPbtUYqN8GauDAjhj52NRhj
-         vZRNcbkLECgjn6Wh5KT+y/bQUPUNWoc1axPtIx3OPV6nGcgU24g/VdAFUofYlqtCUJFS
-         V06aTSk1B1Ng4U6KzLiPxFoINXhb6iG/Anb6koIZVvm76FJhBj+9jefa6cpzTNrKpB8D
-         Uq5s6iFycbX4LxHM4iQ36eCGeYH2b0inogsHQAEm5JNIlklLRJaRix5n4fFUZO9u+RUr
-         LtWg==
+        bh=iMV3jq3+QgipPRc6QQ4Pps5+X7MWUkIKVVcmLMti1OU=;
+        b=PdMQwV9+16L8FCVVQGC2thnr5TIhLqU5YmNyIFh5LfaijexmhM0VK25P8I3mki6tsX
+         VNuKUGee9NmcFj+xRu9BWMf69w7hZtu/sIJey6C2r70zPkjGITvlrxPI6gZHVvF27RL/
+         gMobptljx5n+/Sb5eOEIukXtsIXhiTy4Gjj0HWCcd4j16DJVFopyTBaRekmcmu0I2J3L
+         Sp/J6kcB0VJaarasQ4w3MOG/aLk8WG0wW5cNQwF7xQA8oV39x8YCwR2ZI+9YOOUaeK0F
+         MghOGqMCHm8W4Ehy4JL4WqkNkuxM++2uQdsI3KNfZ5XhKGMuUinv5kjLUO9noilWg+eB
+         dQTA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798478117; x=1799082917;
+        d=1e100.net; s=20260707; t=1798478125; x=1799082925;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7jHeBltXEfBYmQ8APfNMICToNqjaDuHJ+/93uu16lEg=;
-        b=zqNsN4OUTIcZ9Dd4LmbCrkvK6XSF5oj+DcWs1+mXAq+rBaz5YeLEgn0K45Gw5gaXA/
-         ZtACofT5Tx+2phhoBjNEISCr13rdu5MJW6YzecABn7SViUkIvlbeDqUzQ3Jr2G23p8VK
-         5yu3JaNE7bvbMYLlurW+YPkX5V+3E780tzIx7RQbkUG/ctUw20Tl528M3s21UMwITtmx
-         ksDjq9Qaw0ksFzqHD2cMj/lxK/cslqNJeaP00tairzfYJ4TDVxSrni/gtq+co6Kddopo
-         8Aozdqcz5uMrftRg810LCLARk/z/Eq29RM6we7alHxSMIwGKn4AIm8fKJwgKwj89uePR
-         4Btw==
-X-Gm-Message-State: AB4q+uGoZb6c0X17zuNk4g2BkdU/5Nm3Jaok5EgW78SV1ZCiXqJ6S0Yw
-	jcJp5d8wQxPdsq2OF2KsVgci0ejjvq94JB2U0ko0Qo01TsywOW71jPRl3DNUt2LtN00=
-X-Gm-Gg: AZFdTZe4gr9dx9IHMkGS5HAM9lsBsVUl8yltmkfKc0IQ/EO4w0b19n6itboLPI3jfk5
-	7RhPp8khhpcJ8xq5HGHSH4x1RUvtrN+bsbyRbH9Jol126QsYn8ex80CHai/1knZ+mALzcBuCygC
-	+h6cXzE4POFFXvqe0RnfFu2EFDOyn0I1is9XvWQNIkKfW8yzmatlyT0TyLpwu3KhWWHFZPSQYSQ
-	/eClihmnGil0sUQ93k33m0RMNlBU5TdGrDcxNlLPQChUY1aEHW38RTCygNVlk5WCvFf+AJ6t7hK
-	z/EPEo75A+17OVxwHjs2pZPiARJ+2ALBjYrxetp7Bas4LUoFlsJbWfJiM1vEHIM0wuR4raEY6jj
-	UXr84w7Bw+ln0LQb76bL4DqY/XiCk3GRJyMfCwe4wQQEQOUAooVt3tFfQqLJPhQrwm9c4tz+WDX
-	cjhF4hWAOz+8MRab3XTupO85Bzf/FUNfsTiWl9Zhtjlqe3MmBD7yJH5aUjDWJE0pyYVyrZI8Kku
-	FFiTHNyEhnyw9MHagycBHO67VxB1vxDqTD35PscxyHinK69+zbV5CJqnXXTy9b9RnbO2Yi4c8+0
-	U2zzBny0U0EKLwPuQ49tu4m7zR5XfrV+DkhdHw0P3+klOFA9TK/VZCTg+rpkYoNt44/ypMucHzV
-	gvT5dSoNwtrEH5w==
-X-Received: by 2002:a05:600d:f:b0:4bd:d5cd:bebc with SMTP id 5b1f17b1804b1-4bdd5cdbed0mr220003715e9.14.1798478117254;
-        Mon, 28 Dec 2026 09:15:17 -0800 (PST)
+        bh=iMV3jq3+QgipPRc6QQ4Pps5+X7MWUkIKVVcmLMti1OU=;
+        b=HGcSxGdCfe06HbFeeDjyL8GLAuRNWsWckH+jxGeJ0/nedPJAtxAbbOySLlIbYtZwGt
+         A/lmB5mavvWVryc8LdE5L0Wgbnd0e61sL3kHvUM2hsvAOQ9qGxAGPHYsQtlyag0SN0U+
+         28AIegBXOCBLdnc9+H5CPUMzFrv8BYFMMmZF+DPG3bVxTqm6ROqmVLmOWxXzKUk13Ys5
+         M6SISIv043rfcX7g0Sv9bSyQ6ziVlsVXGkv8BJhi46cBTdbgsD7SWl4Hr+wYlLeEdGpd
+         s4nu3ID0KNzzZYSxaDkU1dUys7E3HYdiPniaHCcCaSZktFLnaGdMAFK2oQsozNB05+6m
+         /eqg==
+X-Gm-Message-State: AB4q+uFTUpnZ67FX6wk8xm2F5z4mKIzrKl50401rBkhzCYFAFeicxyDf
+	Db2LAfRZcFK8+kGVQmiN0xmeESp9UkV18/zCho8JgHMQbVGNYzdljiUQx2R2vdD9bPs=
+X-Gm-Gg: AZFdTZeySy9dRjY9EM6XdMLWLRvfc20oN0ofMg/2ZfZS/CmAVNUGrTJ9p8X5ZefWXnO
+	k4WS7xpp+GwXpgzLYzKoh06B0opcweJJ06zIFZkVhAN8NGakvczYhdpkPf+enYBi2UiFIUsb7De
+	TABL6AKeDmChE+vAeuUKqsppifTbRM5otR7dWwq4gxKLxP5SxPqev56S9uaqEfZCgUOBIauOf6O
+	QF0MUWysZ9pjw0eBeILP1wWWf2e8U6NYAgOSrcjwv5Yso5pp/rxvFMHvZJz8wHMBxnhHKdYf+OF
+	nqN4lTgHjYBnBX2J3sbNkgREcB/BcNI8yV4LCel8EMdqDQApRRfld5TkTJVvxXuKNVx+7MIw9Ox
+	BTNBwO6TtU62ySHT344XZ4jvFGZ/eQsOu9yk9bcTeMKBkAs6moSgN/X2ejaVwDMkYLmxXyWZM31
+	jJsgy+Wn7DF7UFKC0MOmyDqPnnBFwg+yNZcoHTfhifTM4DHJwW7NxEAYOB+SojvzGVW0ll3elSS
+	KRSTOWciv2fPdJZgvOIkjlYn9UeduRc/ZFM+ML7xoGxyf9IZcX0IfjITPclXdjg/Tu/VV5PvrE6
+	TWr1QeRy7RSQm/nKGJdPm1at2eISd2hRBcsUqjOwNhF/MUBlXJH4vM7CMbT2s4bMno19bF1H3DB
+	muDJsNTfKOT8fig==
+X-Received: by 2002:a05:600c:4ed3:b0:4bd:c227:dead with SMTP id 5b1f17b1804b1-4bdcf8c6e60mr354943655e9.15.1798478124870;
+        Mon, 28 Dec 2026 09:15:24 -0800 (PST)
 Received: from localhost.localdomain ([2a02:810d:80b:7000:4753:7daf:a65e:5355])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef44748f1dsm56674462f8f.21.2026.12.28.09.15.16
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2f8c51sm734351735e9.6.2026.12.28.09.15.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 09:15:16 -0800 (PST)
+        Mon, 28 Dec 2026 09:15:24 -0800 (PST)
 From: Arold Ngoumkoue <raskteg.dev@gmail.com>
 To: stable@vger.kernel.org
-Cc: Timo Keller <tkeller@linux.ibm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
+Cc: Minase Ray <nemu1.2500.o.o@gmail.com>,
+	Guenter Roeck <linux@roeck-us.net>,
 	Arold Ngoumkoue <raskteg.dev@gmail.com>
-Subject: [PATCH 6.6.y] s390/uvdevice: Fix UVIO_SUPP_UDEV_INFO definition
-Date: Mon, 28 Dec 2026 18:15:14 +0100
-Message-ID: <20261228171514.195197-1-raskteg.dev@gmail.com>
+Subject: [PATCH 6.6.y] hwmon: (max6639) Fix NULL pointer dereference in suspend/resume
+Date: Mon, 28 Dec 2026 18:15:17 +0100
+Message-ID: <20261228171517.195217-1-raskteg.dev@gmail.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <2026122048-eldest-upswing-e9e3@gregkh>
-References: <2026122048-eldest-upswing-e9e3@gregkh>
+In-Reply-To: <2026121956-line-quill-db09@gregkh>
+References: <2026121956-line-quill-db09@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -101,44 +100,48 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Timo Keller <tkeller@linux.ibm.com>
+From: Minase Ray <nemu1.2500.o.o@gmail.com>
 
-[ Upstream commit f4688a0803ff99d90b1e391bc9678fcc2fa5aa26 ]
+[ Upstream commit 4ed2256743af12f2f2912ab38e633c01078889ac ]
 
-UVIO_SUPP_UDEV_INFO refers to UVIO_IOCTL_UDEV_INFO_NR, which does not
-exist. The enum value is named UVIO_IOCTL_UVDEV_INFO_NR. The macro is
-not used in the kernel, so the typo went unnoticed, but any userspace
-using it fails to compile.
+The suspend and resume callbacks get their data from the driver data of
+the I2C client, but the driver never sets it. Registering the hwmon
+device only sets the driver data of the hwmon class device. Both
+callbacks therefore dereference a NULL pointer.
 
-Use the correct enum value.
+Set the client data in probe.
 
-Fixes: ea9d97163523 ("s390/uvdevice: Add info IOCTL")
-Cc: stable@vger.kernel.org # 6.5+
-Signed-off-by: Timo Keller <tkeller@linux.ibm.com>
-Reviewed-by: Steffen Eiden <seiden@linux.ibm.com>
-Signed-off-by: Christian Borntraeger <borntraeger@linux.ibm.com>
+Found by code inspection with the help of Claude Code, which also
+drafted the fix and this message.
+The Sashiko AI review had reported the same problem before.
 
-Backport note: 6.6.y lacks UVIO_IOCTL_RETR_SECRET, so only the context line differs. The
-fix itself is unchanged.
+Fixes: 4e2271ea2751 ("hwmon: (max6639) Add regulator support")
+Cc: stable@vger.kernel.org
+Link: https://lore.kernel.org/r/20260905134840.424E51F00A3D@smtp.kernel.org
+Signed-off-by: Minase Ray <nemu1.2500.o.o@gmail.com>
+Link: https://patch.msgid.link/20261215-hwmon-max6639-suspend-v1-1-a5c282e3a844@gmail.com
+Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+
+Backport note: 6.6.y returns dev_err() where mainline uses dev_err_probe(), so the
+context differs; the added i2c_set_clientdata() call is unchanged.
 
 Signed-off-by: Arold Ngoumkoue <raskteg.dev@gmail.com>
 ---
- arch/s390/include/uapi/asm/uvdevice.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/hwmon/max6639.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/arch/s390/include/uapi/asm/uvdevice.h b/arch/s390/include/uapi/asm/uvdevice.h
-index b9c2f14a6..eddd7ce90 100644
---- a/arch/s390/include/uapi/asm/uvdevice.h
-+++ b/arch/s390/include/uapi/asm/uvdevice.h
-@@ -93,7 +93,7 @@ enum UVIO_IOCTL_NR {
- #define UVIO_IOCTL_LOCK_SECRETS	UVIO_IOCTL(UVIO_IOCTL_LOCK_SECRETS_NR)
+diff --git a/drivers/hwmon/max6639.c b/drivers/hwmon/max6639.c
+index aa7f21ab2..c3f2254b9 100644
+--- a/drivers/hwmon/max6639.c
++++ b/drivers/hwmon/max6639.c
+@@ -536,6 +536,7 @@ static int max6639_probe(struct i2c_client *client)
+ 		return -ENOMEM;
  
- #define UVIO_SUPP_CALL(nr)	(1ULL << (nr))
--#define UVIO_SUPP_UDEV_INFO	UVIO_SUPP_CALL(UVIO_IOCTL_UDEV_INFO_NR)
-+#define UVIO_SUPP_UDEV_INFO	UVIO_SUPP_CALL(UVIO_IOCTL_UVDEV_INFO_NR)
- #define UVIO_SUPP_ATT		UVIO_SUPP_CALL(UVIO_IOCTL_ATT_NR)
- #define UVIO_SUPP_ADD_SECRET	UVIO_SUPP_CALL(UVIO_IOCTL_ADD_SECRET_NR)
- #define UVIO_SUPP_LIST_SECRETS	UVIO_SUPP_CALL(UVIO_IOCTL_LIST_SECRETS_NR)
+ 	data->client = client;
++	i2c_set_clientdata(client, data);
+ 
+ 	data->reg = devm_regulator_get_optional(dev, "fan");
+ 	if (IS_ERR(data->reg)) {
 -- 
 2.43.0
 
