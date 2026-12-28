@@ -1,47 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798438725;
-	b=HYfkpDp6+V9L/hQjfYKvIPk5PBFi0Iw+yibO213m6IhJxRH3B9jZTNin2tgOjQDerifl
-	 oOZW+OJU9Ym4O1EOoHUs/1BQyxUnln5brG43UkeAyJHxBFptXj0n8aRGfkHNv/nFruvpq
-	 QDr2SWSE7fEb9q7UgbaZ6ihkyTDoc551/IlMcMMqlNeJPDnBWJ+Yv2HrHoteJsVtj4Vnx
-	 xjfuOwk8sHVDjfU3Rk7KJTP52EWEXrZ5+jameol3djR3sD7+JttSJN2tkq4/3cdiqekfP
-	 J22k5Ognl25q7nro/syHqsDcC8Hnr4PpvuzDgYxhh1efWzVQiR/d18giHK3azK7yhRA==
+	t=1798439410;
+	b=qqU5IvnBB63j57JSQPZo9ECWLjztoqtxi12yXztDW+z96scBZHFVJ2+RSVNeajzvuevY
+	 GrNWpwa8ZPKfCnvaHop1KZJpeHvTUS3xIDLXukcP0F3qlCX/4r4L4/wY4Kji7B2SytvsZ
+	 fZn6RYMqWaAL60kO08Eq6teyGZhR0IyOiGAfZn7dWf0wNvvroEw5aiDFjn/Y+Jbsl8hSd
+	 jhXEFqlx+oUfG8aYj4ReFIsnrJe/wrnGhUe0zZ6wEmNoKxicU+dhBCJFeDxmHd2rOBmTr
+	 rlkGjNqxFBHPcItLTutV3hKUdam9G+F8ksmCetsfcqudQc8i0gP0E5I5a3ax7u75gEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798438725;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=xrqqNxy0FA2Hy3kIeV4M7j+xE29nqYOtVqkuSqYcr8g=;
-	b=rNNqrYGXeAPxc95ZTKV1qFnLgL4pQNIH1JlXZDLlok+sfFAUm8mIXO3TdFFFmPD/EEwZ
-	 z88bsFimVt6Toh75y9+meBXKfMdg+Bxn/6eWsyPiRVn6zRHAlkCRKs6DmW8locS7XMUPX
-	 GxhbccybcwS9b4+0sa/ZDPCDWG3fblDTZ8CXLpo6P5e9GPS7bWdHAF4qtkTGqyn4YPC3n
-	 QXM9mVol9LjehY99k/XYVADuB+AqDvpfF8156Za7DkIM8LShgfe9Wg/KBhAeofmHnhbpo
-	 WIvibfOFjaC7CltH0MNtbUbugKLEn1gZfsYgOBNT6AwJk48JKihFYsRXYIy0ZTp5anQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798439410;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=uhbY1EycGf8DyFBXJwmbK6h6K+ITMQlr7vIg1RYAuJQ=;
+	b=Pdim/wpEhi0m/PzTJiJODncoy0+MwOTVDpXEjb/41dcn5wf1pQWxUqrKxHDn/mB0g8pI
+	 hkRQMHBNnDjHRw7ShaVpUpTupsHt5PBaE2sIJ/+kpYYbhoJpUqmLZZCcKvo/uiFY+pFGD
+	 ADbZaeYOA4UqjyTcqasgIXo6Ga0sBXOueU/mq5zJCzJcE/1blQqc90D5Pekyiho9iIpRP
+	 4XQr/kuLiZwDHL1aPHpQx69nD4+ktqdcfnTeW5HyDdepARLWvJ+oLRthg2eY1I+XTSp7W
+	 kINy2/cb/Nd821TZvoTlAJp51B0XctwS0O82A+MbMWQ/JQDU1s4Ta+ztIAJOT+wP90g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c66V9l2+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JigKZlxJ;
+	arc=none smtp.remote-ip=209.85.128.169
+Received: from mail-yw1-f169.google.com (mail-yw1-f169.google.com [209.85.128.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7ED97606A31F;
-	Mon, 28 Dec 2026 06:18:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2DE2606A684
+	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 06:30:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2DE2606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c66V9l2+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C2DD1F000D9;
-	Mon, 28 Dec 2026 06:18:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798438724;
-	bh=xrqqNxy0FA2Hy3kIeV4M7j+xE29nqYOtVqkuSqYcr8g=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=c66V9l2+VlUUjM3TccjLr0nZMeZkRl/S5pQyW/pmyuETWePpeiEAdkFntes+XMLhq
-	 /1W0qmPcvssHn2PPKLj+1Rae9GNCiu7vCJDdli1rVwDI49z4tEn04qc4M9cZ5vvdy9
-	 QYkchwDsz0yjXIg6LxteEgVDuowbwX93r4FbxIy7/AR0wHbL4VSIoXP3LneiET1gSG
-	 bmUcITPHFn4sZhRgnEu7qZwKgsIMzFmp3oRnUjHhXI5YInrw14hzWt8OC4kkIZRa3f
-	 g1EJZNYBYKhO0vsR2KehPpt/qqJbbBpWiPjYZiUQhKVAxFwNo6p6C2J0yYp6I3V0MN
-	 B2Dv6RnIscTzQ==
-Message-ID: <2ccd164a-a488-483e-8fee-f5311db00922@kernel.org>
-Date: Mon, 28 Dec 2026 15:18:42 +0900
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JigKZlxJ
+Received: by mail-yw1-f169.google.com with SMTP id 00721157ae682-8b7d5547177so40183727b3.0
+        for <stable@vger.kernel.org>; Sun, 27 Dec 2026 22:30:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798439409; x=1799044209; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=uhbY1EycGf8DyFBXJwmbK6h6K+ITMQlr7vIg1RYAuJQ=;
+        b=JigKZlxJxLIotJJ1I8yPvqPkgUpe3h6RSIiuafENSOsoTS1mJzhpDCh+0M2PFCMfPm
+         Lh3LD4MXw4mpftNS/oHKXGwQ68OAhGz8PxxMCq6lqZ6mYrtJVc7OfbnTchcjizb+yt/4
+         9rKtoGfUgT0G3en3+hVenqRO0wL+DAc56v9O+bXspn8Y0Iht8P5AGNeXSSBV82oxA28i
+         HGVqOpmHqRMDHcltT7WKVTUcl5V9YD/K2slvyS8jhOciZZzySEZFJ/Kp+n/HOiQ+acZa
+         5m/lfxBmzn+94LeVoou48lG5sSwEZQF9F5gM2KHniErZ9KfuU3dXuXIrdfKOPtC3Ut2P
+         vJww==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798439409; x=1799044209;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=uhbY1EycGf8DyFBXJwmbK6h6K+ITMQlr7vIg1RYAuJQ=;
+        b=F4+SOZ3e2QBZlB0H7E3fUz7/ukXoEdu+yOW0q9pdvjIHqh9EZ+mGqB14r5iYZwdlxo
+         k8kUY7bevBt7dRm25QF297lHFqt3vi+OlMmrBLRsCdccMbQZCFU5qI2/dLH7ALE+na9w
+         winhRAGI9jBUIPnvwnKSMrK1vEWxehgmx0ezjGMCuiIpensF+voBUHUMe964BkiJzU5S
+         xyH8mTz5SAbtfjYvmVJ7/H+FHIRaEbcvHu83io++k32XR8iayDTp4hS4CU/XrNm6sz3W
+         cfgocDGdNzSN8pZ+yGdClECDFBeLgRhS5lzIdXkYfq3ZjgtSaKlkeGLxcFS9KDC3YFZm
+         4NKQ==
+X-Forwarded-Encrypted: i=1; AL+hErGcnJh2CoAb5w8kx3tNXSMqCxZgmcXp6C+b9kbE7IMd5IbjHBcG8xj4VEwyjpMIbJs/uxCHaPM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG2DUf+UJkvQwjMpPI+Tt50mJw6sgjxzh3TY26VqRCi7fj4o+vl
+	y3VSxM6EBwaUe3NRklOI9I5NGvLTk0JDKkq/hl/eTd++ALbKtoIVqIM+
+X-Gm-Gg: AZFdTZe6Lx8oUeACVQkTBrlGf8H+pSU3IxKYGBRfKy3t1pbMWyOF6gbwdDf5r7o0rWv
+	Y60JemunNHGEFTYIuIFnNISY4wvgoYnKRPiyufoWGbDz1mjj44PPgoSAhnXzRXtHQNgtutUTUzk
+	wuSLEMmwcF+f4bYBRhNAA5ugavvTkLEILVeIY5TWZlqJDlsognWRaCTV82T5LKboQYElVCEpXuU
+	brxF+UjSjZL6J13VZY97LT8jLeosZH8bbS8W2VHQ/cTN6LbfLQrdeCvndv3cbEyKm9GweFSmPi/
+	+bmuNYBmGz2grsJJ0O3IgJ5hJkwDkg0eJnE4D2AWTYmjWTZE4YkROQtxPREfnoecHFSbIbLsh6F
+	cn6rNk7zbsaSY8JnxLvWyehkscChBfBHXIxioqO8WTospWPG8T4NoLv3YqV45I9+7vaVjJmxhBI
+	H47MWOUYmIsa2FdpzJjZokciEK+5K14F4oos9CfPjnW2CH2LJVjny95iW5Of+6FEOIuE4CPDzzF
+	EQVoawOhWznrMtTswWI0OAD25pdf7gM3sUOTQloxlqPMMtww1oZ2Bn62LEtVO4mOSoNxHe5pf2V
+	7jyNAzLD+jQwYkPtcU/AT4eRA+nJIZuhIVe2Qd23/vGvrhbkvZVosO5q4HN0y/0YqAMvv+ktwtb
+	gg0Y=
+X-Received: by 2002:a05:690c:441:b0:8b5:f6a2:3b9a with SMTP id 00721157ae682-8b91913e8demr46909237b3.15.1798439409022;
+        Sun, 27 Dec 2026 22:30:09 -0800 (PST)
+Received: from WaitPleaseWait.home.arpa ([204.111.33.226])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b9615e8626sm22068677b3.6.2026.12.27.22.30.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 22:30:07 -0800 (PST)
+From: Nicholas Gould <ng.contact.secure@gmail.com>
+To: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Tom Talpey <tom@talpey.com>,
+	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
+	linux-cifs@vger.kernel.org,
+	stable@vger.kernel.org,
+	Nicholas Gould <ng.contact.secure@gmail.com>
+Subject: [PATCH v3] ksmbd: always initialize struct msghdr completely
+Date: Mon, 28 Dec 2026 01:30:04 -0500
+Message-ID: <20261228063004.236756-1-ng.contact.secure@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261228061625.227764-1-ng.contact.secure@gmail.com>
+References: <20261228061625.227764-1-ng.contact.secure@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,46 +102,65 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] null_blk: reject invalid blocksize in configfs
-To: chenliming <chenliming@kaihong.com>, Jens Axboe <axboe@kernel.dk>
-Cc: linux-block@vger.kernel.org, stable@vger.kernel.org
-References: <20261225103813.1913953-1-chenliming@kaihong.com>
- <8f7d5ad6-4c52-43e1-b7a6-50faa1d1eaa7@kernel.dk>
- <20261228061038.1944650-1-chenliming@kaihong.com>
- <20261228061038.1944650-2-chenliming@kaihong.com>
-Content-Language: en-US
-From: Damien Le Moal <dlemoal@kernel.org>
-Organization: Western Digital Research
-In-Reply-To: <20261228061038.1944650-2-chenliming@kaihong.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/28/26 15:10, chenliming wrote:
-> From: Chen Liming <chenliming@kaihong.com>
-> 
-> null_validate_conf() never validated dev->blocksize.  configfs accepts
-> any unsigned value, including 0.  With memory_backed enabled, powering
-> on such a device can spin forever in copy_from_nullb() or
-> null_handle_discard(): the block layer may present logical_block_size as
-> 512 when the limit is zero, but the driver still uses dev->blocksize in
-> min3()/min_t() progress calculations, so a step size of 0 never advances
-> the loop while nullb->lock is held with interrupts disabled.
-> 
-> Reject invalid values with blk_validate_block_size() in
-> null_validate_conf() so power-on fails before add_disk(), consistent with
-> the debugfs behaviour.
-> 
-> Fixes: addc3a68de85 ("null_blk: Don't bother validating blocksize")
-> Cc: stable@vger.kernel.org
-> Tested-by: Chen Liming <chenliming@kaihong.com>
-> Signed-off-by: Chen Liming <chenliming@kaihong.com>
+ksmbd_tcp_readv() initializes only msg_control and msg_controllen of its
+on-stack struct msghdr and hands it to kernel_recvmsg(). tcp_recvmsg()
+then reads msg->msg_get_inq, which was never initialized, so KMSAN reports
+an uninit-value in tcp_recvmsg. The ksmbd receive loop runs for every
+incoming SMB request, so the report fires on essentially every connection:
 
-Looks good to me.
+  BUG: KMSAN: uninit-value in tcp_recvmsg net/ipv4/tcp.c:2968
+   tcp_recvmsg net/ipv4/tcp.c:2968
+   inet6_recvmsg net/ipv6/af_inet6.c:652
+   sock_recvmsg_nosec net/socket.c:1152 [inline]
+   sock_recvmsg net/socket.c:1174
+   kernel_recvmsg net/socket.c:1199
+   ksmbd_tcp_readv fs/smb/server/transport_tcp.c:424 [inline]
+   ksmbd_tcp_read fs/smb/server/transport_tcp.c:474
+   ksmbd_conn_handler_loop fs/smb/server/connection.c
+   kthread kernel/kthread.c:436
 
-Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
+  Local variable ksmbd_msg created at:
+   ksmbd_tcp_readv fs/smb/server/transport_tcp.c:404 [inline]
+   ksmbd_tcp_read fs/smb/server/transport_tcp.c:474
 
+struct msghdr has gained several fields that in-kernel callers must zero;
+initialize the whole structure, as commit 78fbb92af27d ("nbd: always
+initialize struct msghdr completely") did for the nbd driver.
 
+Fixes: f94fd25cb0aa ("tcp: pass back data left in socket after receive")
+Signed-off-by: Nicholas Gould <ng.contact.secure@gmail.com>
+Cc: stable@vger.kernel.org
+---
+v3: drop now-redundant msg_control/msg_controllen init (per review)
+v2: fix Signed-off-by (v1 went out with a placeholder)
+
+ fs/smb/server/transport_tcp.c | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
+
+diff --git a/fs/smb/server/transport_tcp.c b/fs/smb/server/transport_tcp.c
+index 870f3cf0c..42734c486 100644
+--- a/fs/smb/server/transport_tcp.c
++++ b/fs/smb/server/transport_tcp.c
+@@ -401,7 +401,7 @@ static int ksmbd_tcp_readv(struct tcp_transport *t, struct kvec *iov_orig,
+ 	int length = 0;
+ 	int total_read;
+ 	unsigned int segs;
+-	struct msghdr ksmbd_msg;
++	struct msghdr ksmbd_msg = {};
+ 	struct kvec *iov;
+ 	struct ksmbd_conn *conn = KSMBD_TRANS(t)->conn;
+ 
+@@ -409,9 +409,6 @@ static int ksmbd_tcp_readv(struct tcp_transport *t, struct kvec *iov_orig,
+ 	if (!iov)
+ 		return -ENOMEM;
+ 
+-	ksmbd_msg.msg_control = NULL;
+-	ksmbd_msg.msg_controllen = 0;
+-
+ 	for (total_read = 0; to_read; total_read += length, to_read -= length) {
+ 		try_to_freeze();
+ 
 -- 
-Damien Le Moal
-Western Digital Research
+2.43.0
