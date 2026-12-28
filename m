@@ -1,104 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.54
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.179
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798477247;
-	b=WKlHGCDEVozsGL4oP5iGbSD1iIkmsZSeNF61BTZVtEeS0ZHRNqnQDQetlhdnZhLT85gV
-	 pFemEtXb5Ps8k6p0Viql4dcVD00BbwHXf548vPn2UDJoU6zVTTaP8syZyQ4dZ9mkt7QCG
-	 Zt55b1LRL7nNxsP3cnXzo40L7FFHPCkkziItXrcrJHtE3yLYTqYe1DW/7fwAge+vZ/d21
-	 +YJtPp1ABBL9iWoe9X4qZF/5AutQ11s3EgpsNtK9jN4QoAlejdEDVy3exOtutXKo1WgSO
-	 cL9AkAdRNnasgR6jadbD2Zt+SRO3KTJazUll8SnZByNdfvFIvoGXwDPyHpr+kE9s/Bg==
+	t=1798477253;
+	b=RqdH9KUTjHp34+3Xo2tjmzHlyry/x97jgt1Pyd+dleYRDRqMZxN4AM98a7CO8JCWvt16
+	 qLhPFIsKHOlz90juf122IHpoHT6oDU696JtnkA7hlxlPxXQ/d+jaeQn76x2+gQlKKhITY
+	 6RfZc9dUKT4cvWSC99G8+1YNYQcd49XE0CQ3LzlUR4cMC8WTCP9btPt+ohWIgOznjv/Gm
+	 0RT2lsQAm2JVbnTeNwbeUxFlOdrp3C19WLLx2tPekq70zUw0TmWGgJk7sPoK7/V+4Nbkq
+	 YxKsRiSPN+qfNTIpAsd3B2uyJx/Q73NJXADpaeiRuGauTQDbSgmHRoGFjkD6VkxIrNA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798477247;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798477253;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:MIME-Version:
-	 Received:Received:Received:Received:Received:From:X-Google-Nh-Sender:
-	 Date:X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=KVvz94lxnom0tYew/AqiEFkbT9zXoipPcaMMR5BspTA=;
-	b=iCcVlJcDG6/0LJuhrQjyYv08ntd0H6j++/MtP+pScjunnaJeTMB6B1Wcbhkpah3JOZWi
-	 HH3evfVIOS3yZL1ksfIZH823g9aX8rF92zLEZz+PF3UCvcfdenGG07dZWlEAT1WEviQOm
-	 Ut4XKyr84lwlIsg8wbvo+RyFz0K+FkXDR9dV8gB1/G5yBCZb0orAad4JzbTAZQUDUhp9F
-	 fOH7i7HD2VuDfyNbZuXVhS1X8Ih3KYgm+exjkiacHlPNtSaTl4PDvWT0MLbyPGOzKYwRe
-	 mQYnOua7Hc5Yk0TvY/3cygzEsFDvw0Vs/uCGFkaNyEWQn29DlHkFCw0iXFOXgMbBB3A==
+	 Received:Received:Received:From:X-Google-Nh-Sender:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=Z/PfGo9Og6UCLWnjXUm+vxYMOEEJCUuNK21ud3j3VBU=;
+	b=gVabv6vTdWoY2XDmOwSE/JGdR8iSm3PHVdTEN0W5J29R4aedWM2QRD8MwIaTZLS/c/Y4
+	 CT3LC0F67XFoq+OUgS7FUK0dPn/HVs+FoHzHWbfP8HMMPDEW+YNtfjgQ0xgBrZwHVDXHP
+	 07GxCVQp/VKFsgrMdyEEm++l6EFrtzjUmaKwKCLNnheu7/UMqi2tZL24CIoRDjLR9G7FV
+	 fT0vsjEJLqZNV7RppOyHiqc+l93zPXAIzmXbBYwgRt18QPOlgW5dmQzaKWjVKLwt7tdD6
+	 EiCVGJqqN+poMpGMjX5T47u3T6OGf7YJH7qcbjI+w8FLg3M74WSpQt7poNKXi5b8kVw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="ya2I/6Xa";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.54
-Received: from mail-qv1-f54.google.com (mail-qv1-f54.google.com [209.85.219.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WHGn4a0Y;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.179
+Received: from mail-qk1-f179.google.com (mail-qk1-f179.google.com [209.85.222.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA846606A31F
-	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 17:00:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA846606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B5FA606A682
+	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 17:00:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B5FA606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ya2I/6Xa
-Received: by mail-qv1-f54.google.com with SMTP id 6a1803df08f44-926556efd5eso63531056d6.2
-        for <stable@vger.kernel.org>; Mon, 28 Dec 2026 09:00:46 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798477246; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WHGn4a0Y
+Received: by mail-qk1-f179.google.com with SMTP id af79cd13be357-954564905e3so666938585a.3
+        for <stable@vger.kernel.org>; Mon, 28 Dec 2026 09:00:52 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798477251; cv=none;
         d=google.com; s=arc-20260327;
-        b=sV6JnojCcmSoaFsQWAExo9vFKxsMaKdwPdTS+8xhor3w+3yWveIWeYgYB8OGSqpQsr
-         ViK2EMlZiwEj3bSCTRuD1o/TJ8flFmu9jWLtAx027JncsozesxTLNIo/7yZLd+eVLm+5
-         gLb9InRuxv34+iNvPNxAlywwuqiBlKABUyp97aJIqQvNC5axxWQTIYQBzS54tp8klIX1
-         ncvXASOihguXcfCr0iC1iXd7tzniBcwQxrh5pLxTPWVrYxqBfzF5XfflDIGaVjeBxJJQ
-         MnqpWZV5etEwFWwH5QVUdjNE8Fm1lICo1c7PDXtjDeWlu2BjlD2/MdkRL7k3dKX5eq4P
-         cm8w==
+        b=ajVMauI4BHu7/GPc3o3HIH9aXG21Cl/PyEBsScuhjk22tjpIYLZFKEJf4dspRVzktS
+         Ht3/VLmHyGgRV/67h2+sf5JIWGeZJjMNN4RDv/b0XVtoiuHfy5Pc4pqcvqdTrOvxjYu4
+         obVH3rgCmYzutizVYZJO7ntiKTatKo6sCAEHc6EzFJsDjqaFsxDw2WEXJiApz/6w+6rS
+         pigRjXG1eNGpyZCI7889WRuXfdgB91BHQNIxvs1jk60jazGkW+WRw3ebghK41yNtiyqV
+         NVBHENid5qgOMtXyqd1HEfgTDaF+lSQ+wNEoM0LYr+F9Pv8nyeHkMWCfEQR3MerlG+CW
+         NQqw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :mime-version:dkim-signature;
-        bh=KVvz94lxnom0tYew/AqiEFkbT9zXoipPcaMMR5BspTA=;
-        fh=R2kIyHmRheconzHlDVt9CPvQOw0pnomdOKqbZhL1AAk=;
-        b=LmPUqeFcu+qiWiEIMIuEY6V9azz0mng3tRIgHWssVY6/xELkV2w6qIEcjy2vFWwyad
-         EZ05KSuiOc9ym7UQYbYYw9hE6dtSFsm8LnOoq43/aYCSFWs7GpDFyIb7HQFjuuUXiAPG
-         3zzTjBmy4dJpnZ3+vVKc//pSZaG0x+NdI0UeOhm755/6Wy8GtQOm3szNEl0Iu3wHEPyQ
-         HnWvRHRYNZ4dxI6n4pH6Vt2I6xTKIiO2ykKHCLn1UzlUUQue/FIPJTM2+gOZNecm7TfE
-         AjfrF7ePrpYEl4aXiHTurrVjQ5qOkKINAmTA82o1RXaKmhPXHHdCsGtmQt1+0qCx3YI5
-         T5wg==;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=Z/PfGo9Og6UCLWnjXUm+vxYMOEEJCUuNK21ud3j3VBU=;
+        fh=6KahVFbKFwy9sB6/edCggM0lo7wllasAfoT4cbHo9SY=;
+        b=nH5g1aIePO6BUSzxS1mbYQhu4SY3yyJlZu2s/XLCSRs9zHfoXFq20dagT0eqY0bdN/
+         BsahEFmfp3bEbe6ayva+IUfMS7Dvk3pcZ6UbdxHNI2UBcZ2m//ip4H+3gwz82ryBR06f
+         Ex/OMsce/EmK0LAqYRlCs4CsVnBlfwgjrnV9fOEF0BhzFXCMS9OR8pmyPVFCp4XHiyXa
+         d1Szjl1oy5fifzUEnMLlEEG2YV5ykr2PeHmBbu4vjqENl2o7xttBlhXZd2bSaJWpDoeU
+         BcJYZiNADd4CSCCkSHKbiJYKlHDcmw40bv9QYe8QjT8w3z5OkRnUPGQNh7BS+RUgMeuJ
+         C4Sg==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798477246; x=1799082046; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KVvz94lxnom0tYew/AqiEFkbT9zXoipPcaMMR5BspTA=;
-        b=ya2I/6XaEcPH4ronXSubo5YA7VXSJW2qWR4n6tONzuJdnPL6B10XQX5RJhkI15AeCh
-         9YOsO0hUMjtiZFQTHRmSiIGji3fL3OsPKaTRV2zt3vjrAgSXRYxcfUzF5Zlv4ew0xhVX
-         UOjaCmV3FgajjM8fXC612VBJtlJ38FrNcSLTXtIMtPFmOop44ukMzIiO9xuk0UTYu9s8
-         petkg5vYS2OXDt7zbj5/FR5WHxvxB2sa02ERERi82mOnVc1gYjFZDbvVdc9UpdQJ4/1j
-         kpSjrcdWxEnqz0eFWOOfVaEdb87+xxCx3Rze7p1SR9OMDSsUdeu/RtpVgTN9lUL9Ee4a
-         vVqw==
+        d=gmail.com; s=20260707; t=1798477251; x=1799082051; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Z/PfGo9Og6UCLWnjXUm+vxYMOEEJCUuNK21ud3j3VBU=;
+        b=WHGn4a0YmEu3I/k9dW7RkY3GaT3mKZGUbjiJdY4vlQpq0VjovCUpb/hGAXkthFai8b
+         UAqar9ocVwC2XfE0mh4XP69XyAx4WSWE/4bmKvy117FM/r9IuyJJiAKtvZ3fEDVyO1hy
+         XwqfFkbNqp9UeUuDG2grNd6A4rtuZmMJ+YkRj0kWd8Hy6jTrtPYZe92LvdOAuSldyfVI
+         cXou+w6ZH31Evp3bAgpTyvxJTbPy/VlrQAxjvHqkNTjUAaMc8tZMNM1Z6/gTeUByicU2
+         NpInjPDcM2Jf5GocLVD1/nULAesN6IK6npBGAEsLv9u99jEDsGNxMaxMJqMoo1sFF1lg
+         KHeQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798477246; x=1799082046;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=KVvz94lxnom0tYew/AqiEFkbT9zXoipPcaMMR5BspTA=;
-        b=i4gYrjDiylaIQAvNRSIGhMb2UrRMGHhyG2i3XIul0mj7VVqlOsw16/kH9AT6DPOiM8
-         PsQ7DqkKg1ITygc+ge+zdvuCV8kUz66VPAE2cMNdFaBOUdUL+5J26rUbFcfdYTyzyMCh
-         p6ZLvQQ3sy1TcwhLtyR3F5MiIigeLERMtUdJMer0/1RYGOHSifP6Oz8Ub6FVfLfZkdE4
-         Tn1QQUpLgHgJKFclhtakC/pZYehl0I+xbceyPgnR10/DisUaKfCjcSLtA4tpdG9XkLyo
-         Rli+ZnH1g/MUp361RXDq1MsvQytGqm6wvn8VFvG6dD0iB6NNnl4wwNwAh6bV5PJZwyWs
-         weZw==
-X-Gm-Message-State: AB4q+uFkgIAXysZo0MxWYgnghQKaHP3LYigpFCq0boCX1qm4IolJqZkd
-	RQnu9BKRDMYDCd9+J1ewNpblhR2te/QHSri2eOfqdFAyx3ts+4Olv42YZmqTw42HHrwMLgUBOpv
-	J1q7ebPqdc9lIdfPWw4z364GSW9WFUOt936h8Gk+tRQ==
-X-Gm-Gg: AZFdTZcbF+cTMkG44CS05MYcBRbIkDp3TXQmrrNE1MVx7+rb3AmOe2SfyVDrauj9bAF
-	sgTNM/ecWdxxYemXnNkvOVfEfWWKdPdhdXoaYkM6BzY+xaEEhuF7GSTDsmmd9I/plUAi6KH/HK5
-	AtVf0YBvkjJPPp84RGTXA54/Midn20ULrYStgMEMinLxz9fJ1nVDpKSVgJTporfsLKa9Ltps8/h
-	nSTgeBIZFR1PGZjeTSdIkFWkYpUF8wjrXs2LkCDv8c/duLpztkVq3m/J3yeTP+SixiGfQisoN7l
-	/Zsjjq5zCwq3NBNJosQI5CEEw1ts4F1FUiNe8GF8b8VjZtCKh9kxKAl4rHKjlfaR1WBP73wpEUF
-	XxfW6EKfLYTeRstjXwboc1HeeA/e9CuJob4Sflzdef6idU2CNSCOQ8zmSdZdiDy8Y9Z7MvRlu6S
-	3q/wU=
-X-Received: by 2002:a05:6214:62d:b0:924:8f56:4f60 with SMTP id
- 6a1803df08f44-9249fe6efc1mr368283036d6.45.1798477245457; Mon, 28 Dec 2026
- 09:00:45 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798477251; x=1799082051;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Z/PfGo9Og6UCLWnjXUm+vxYMOEEJCUuNK21ud3j3VBU=;
+        b=03JeTcLK1ilEEoyK/Sv6e6QPG69m5CdCdKKKI/vVHl06L238KwVvUhV0EaBt9l9vgg
+         XdR3dK+eGNELXgbt7spPSw9jNwry+WUP39MjoBGKslCMhRQjBxmmhkI+dGsaqtoPjose
+         7RlTmqM09nRFtA09bjNNMaIIPu4ip7hhCimfUmo7hX2SgU6RwR1mgdFOMaqvj9DVgH3e
+         wn8ozskiLVwvqnHeO9D/PdB26NsHfAuoTY6SBRtunVS0ZfhFHKcTTHq/Jx0kvwqbQ/Q1
+         wwMw1T3eeLpJQHB+XUWThi4xKGfx5CExbzEc71JbnNg2n7lC+0dg7gpX7BpTXzod4U+/
+         5a/w==
+X-Gm-Message-State: AB4q+uF2/BlTs5JN4l4N/7+wFxwqnvw5ZHWl6q5tgyz5be3BXR37aKWC
+	/d9stMIx8f9lwDYj2J7/jBBmkOPTU2YbwduFkSyDWO1EUsCW1BO79QArpQIca74NaPFjIqrrQn7
+	kn+HPij1qdOKc5PjZedefdZdsCuuOxn02sQwhIARbwg==
+X-Gm-Gg: AZFdTZf08Rubuq87QjzPNVBZZzvJc294cLu0n+9wvPNN+B1NnvlqOV94K6fAyduOD+R
+	Y6YgG7FvJsDD+L9wX0YztjNNUZ3X1R+uhtU/V/RzDRna/AmYmMErHSZYZDEeW+2kkZdZJf9btY9
+	9tqSagX9cHaFKIeuE2iAHnzpLqumJxgDrYQvnwaExE0+O09cNmmWe1AT0b8cHwXSbVgZSWmxwQ7
+	YEI+X/OqS+H3mBHL/pdgyY/B1AA3niyDEUVQ3T1RMdPQ+/vxi46aJEPXkx0CN0EUBCnPqAgUuHg
+	OvhxKb/W0xFxQAuBFB1kBbtDl2nkA99KC1oEpkDVSyHdGFiAMV+uK+ETQYMjqt0o6wqd8L+ha/b
+	V2VlmI/ByPCi2fCdRjNinDVJ5vq2lKKjgfjcXAFzg2Qa1stMhDMoxf90tHw==
+X-Received: by 2002:a05:620a:318a:b0:94b:c678:2882 with SMTP id
+ af79cd13be357-9562c5d1e65mr3574861185a.73.1798477251134; Mon, 28 Dec 2026
+ 09:00:51 -0800 (PST)
 Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Mon, 28 Dec 2026 12:00:41 -0500
+ Mon, 28 Dec 2026 12:00:50 -0500
 Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Mon, 28 Dec 2026 11:56:56 -0500
+ Mon, 28 Dec 2026 11:57:01 -0500
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -109,156 +105,97 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
- Mon, 28 Dec 2026 11:38:48 -0500
+ Mon, 28 Dec 2026 11:44:22 -0500
 Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
- Mon, 28 Dec 2026 11:13:21 -0500
+ Mon, 28 Dec 2026 11:38:12 -0500
 Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
- Mon, 28 Dec 2026 11:02:40 -0500
-Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
- Mon, 28 Dec 2026 09:05:57 -0500
-Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
- Mon, 28 Dec 2026 08:52:13 -0500
-From: liu1298662399@gmail.com
-X-Google-Nh-Sender: AW_J_UprDPxbKOkclZL6xwPNxQW7bQ-XLxHaKvqfhCpFyvnX7vJexvbd_L9IGbfkfSHG-raT574ZM-NBfzRF8DWye9Gu9dMpDwZhpf8JFvy3pBgF4Dn8LkOIfV29_CcDejned4BEcRp3S5Wya6AHH3Tw9WWVmZiwRLo0zwukZ2wH3yfy1hojI6CTfbHgrpCkFI2EUR1TW3YpU3MqcvKXx2s-RJtpBPRmSIvJUY44Hx7ziZYJjHopXNB_B8AssdCSizdNpg
-Date: Mon, 28 Dec 2026 12:00:41 -0500
-X-Gm-Features: Aa3M54pEUENa6vtYpKH8RW2vZnJfXy17V4hng-m_-NBTd-injeXaqelxuK0k7BQ
-Message-ID: <nh-3778980e-62d7-4314-a63d-0b428c3f234c@google.com>
-Subject: [PATCH 6.12.y] inet: frags: prevent acceptance of partially
- authenticated reassembly
+ Mon, 28 Dec 2026 11:19:13 -0500
+From: Jiawen Liu <liu1298662399@gmail.com>
+X-Google-Nh-Sender: AW_J_Ur7__6u4oOmYHh3nzNMD4fnNzDZD0tY3CJv2XHIAgvPqSUl4i7E9wBHJJILeW3gGBhwSfErWinYFOnvZ5kuLtNdKMPhtC7noB441I5KhfVQ_7FgYV5yBmZwX7AlG9TTmZRfZlogvPTyD14BusHEc8CwC7S9gXMoUgac78dS33PzBklJPaWNBG91Vzm8FGfgoRTeMXFt6UNz8jKOAAngfJ-NRDsq70dj9IUnldclA4lqit1eA-4IAXvuZFHslwhw2w
+Date: Mon, 28 Dec 2026 12:00:50 -0500
+X-Gm-Features: Aa3M54qOobp2fPBc_phLfp2noaYau2XsG0L3DkGrlz6IrU3O0TmtUQCLEqcI5wI
+Message-ID: <nh-6927f715-bf89-41db-b141-1bc0ae82a919@google.com>
+Subject: [PATCH 6.1.y] media: cec: disable delayed work before freeing an
+ interrupted transmit
 To: stable@vger.kernel.org
-Cc: netdev@vger.kernel.org, ipsec@lists.linux.dev, 
-	steffen.klassert@secunet.com, herbert@gondor.apana.org.au, 
-	Jeremy.Jean@oss.cyber.gouv.fr, edumazet@kernel.org
+Cc: hverkuil@kernel.org, biren pandya <birenpandya@gmail.com>, dickson.wu@certik.com, 
+	linux-media@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-From: J=C3=A9r=C3=A9my Jean <Jeremy.Jean@oss.cyber.gouv.fr>
+From: Biren Pandya <birenpandya@gmail.com>
 
-[ Upstream commit 6fb4e32f2ce3234ae0c416872e911706a3484430 ]
+[ Upstream commit 0fbd5c2327020858c45b2d1c65775d64cdeca523 ]
 
-A reassembled skb retains the secpath from its first fragment, which
-makes it possible for the final policy check to accept bytes that were
-not covered by the transform recorded on the skb. This can affect IPsec
-tunnel traffic, including AH and ESP, and allow a packet to be accepted
-even though only part of its payload was authenticated.
+cec_transmit_msg_fh() drops adap->lock to wait for a blocking transmit in
+wait_for_completion_killable(). If that wait is interrupted by a signal,
+cancel_delayed_work_sync() can run before the CEC kthread arms the reply
+timeout via schedule_delayed_work(&data->work) in cec_transmit_done_ts().
+The work is then armed after the cancel, and the data is freed with its
+delayed_work still pending:
 
-Reject a fragment when its secpath differs from the fragments already
-in the queue, and keep overlap statistics limited to actual overlaps.
+  ODEBUG: free active (active state 0) object: ... hint: cec_wait_timeout
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Use disable_delayed_work_sync(): it cancels the work and disables it, so
+the later schedule_delayed_work() becomes a no-op and the work cannot be
+re-armed. The data is freed right after, so it need not be re-enabled.
+
+Fixes: 490d84f6d73c ("media: cec: forgot to cancel delayed work")
+Reported-by: syzbot+051024d603432b4ab395@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=051024d603432b4ab395
+Suggested-by: Hillf Danton <hdanton@sina.com>
 Cc: stable@vger.kernel.org
-Signed-off-by: J=C3=A9r=C3=A9my Jean <Jeremy.Jean@oss.cyber.gouv.fr>
-Reviewed-by: Eric Dumazet <edumazet@kernel.org>
-Signed-off-by: Dave Miller <davem@davem-thinkpadp1gen8.ibmlond.csb>
-[ jiawen: Adapt the inet fragment API and IPv6 statistics for 6.12. ]
+Signed-off-by: Biren Pandya <birenpandya@gmail.com>
+Signed-off-by: Hans Verkuil <hverkuil+cisco@kernel.org>
+[ adapted to 6.6.y: detach blocked transmit before draining timeout ]
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+[ jiawen: 6.1 lacks disable_delayed_work_sync(); use the 6.6.y
+  detach-and-drain backport from commit 37c32a91cd09. ]
 Assisted-by: Codex:GPT-6
 Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
 ---
-Backport validation: A 6.12.123 QEMU queue probe accepted mixed secpaths
-before the fix and rejected them after it. No end-to-end IPsec policy
-bypass was tested.
+Backport validation: A 6.1 QEMU test exercised the interrupted CEC
+transmit timeout lifecycle before and after this change.
 
- include/net/inet_frag.h  |  1 +
- include/net/xfrm.h       | 17 +++++++++++++++++
- net/ipv4/inet_fragment.c |  5 +++++
- net/ipv4/ip_fragment.c   |  3 ++-
- net/ipv6/reassembly.c    |  5 +++--
- 5 files changed, 28 insertions(+), 3 deletions(-)
+ drivers/media/cec/core/cec-adap.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/include/net/inet_frag.h b/include/net/inet_frag.h
-index 6aea2d1ac376..c1fb419a9cf0 100644
---- a/include/net/inet_frag.h
-+++ b/include/net/inet_frag.h
-@@ -173,6 +173,7 @@ extern const u8 ip_frag_ecn_table[16];
- #define IPFRAG_OK	0
- #define IPFRAG_DUP	1
- #define IPFRAG_OVERLAP	2
-+#define IPFRAG_MIXED_SECPATH	3
- #define IPFRAG_TOOBIG	4
+diff --git a/drivers/media/cec/core/cec-adap.c
+b/drivers/media/cec/core/cec-adap.c
+index dbaa2b8e5f2c..75ddfe86e36c 100644
+--- a/drivers/media/cec/core/cec-adap.c
++++ b/drivers/media/cec/core/cec-adap.c
+@@ -919,7 +919,6 @@ int cec_transmit_msg_fh(struct cec_adapter *adap,
+struct cec_msg *msg,
+ 	 */
+ 	mutex_unlock(&adap->lock);
+ 	err = wait_for_completion_killable(&data->c);
+-	cancel_delayed_work_sync(&data->work);
+ 	mutex_lock(&adap->lock);
 
- /* Max sum of the truesize of fragments in a queue. This keeps the sums
-diff --git a/include/net/xfrm.h b/include/net/xfrm.h
-index 1c5bef6de4c7..1329c3148063 100644
---- a/include/net/xfrm.h
-+++ b/include/net/xfrm.h
-@@ -1129,6 +1129,23 @@ secpath_reset(struct sk_buff *skb)
- #endif
+ 	if (err)
+@@ -936,9 +935,12 @@ int cec_transmit_msg_fh(struct cec_adapter *adap,
+struct cec_msg *msg,
+ 	/* The transmit completed (possibly with an error) */
+ 	*msg = data->msg;
+ 	if (WARN_ON(!list_empty(&data->list)))
+-		list_del(&data->list);
++		list_del_init(&data->list);
+ 	if (WARN_ON(!list_empty(&data->xfer_list)))
+-		list_del(&data->xfer_list);
++		list_del_init(&data->xfer_list);
++	mutex_unlock(&adap->lock);
++	cancel_delayed_work_sync(&data->work);
++	mutex_lock(&adap->lock);
+ 	kfree(data);
+ 	return 0;
  }
+@@ -1208,7 +1210,7 @@ void cec_received_msg_ts(struct cec_adapter *adap,
+ 			list_del_init(&data->list);
 
-+static inline bool
-+secpath_equal(const struct sk_buff *skb1, const struct sk_buff *skb2)
-+{
-+	const struct sec_path *sp1 =3D skb_sec_path(skb1);
-+	const struct sec_path *sp2 =3D skb_sec_path(skb2);
-+	int i;
-+
-+	if (!sp1 || !sp2)
-+		return sp1 =3D=3D sp2;
-+	if (sp1->len !=3D sp2->len)
-+		return false;
-+	for (i =3D 0; i < sp1->len; i++)
-+		if (sp1->xvec[i] !=3D sp2->xvec[i])
-+			return false;
-+	return true;
-+}
-+
- static inline int
- xfrm_addr_any(const xfrm_address_t *addr, unsigned short family)
- {
-diff --git a/net/ipv4/inet_fragment.c b/net/ipv4/inet_fragment.c
-index 8ecd70b4f20f..bce0b95befcd 100644
---- a/net/ipv4/inet_fragment.c
-+++ b/net/ipv4/inet_fragment.c
-@@ -24,6 +24,7 @@
- #include <net/inet_ecn.h>
- #include <net/ip.h>
- #include <net/ipv6.h>
-+#include <net/xfrm.h>
-
- #include "../core/sock_destructor.h"
-
-@@ -443,6 +444,10 @@ int inet_frag_queue_insert(struct inet_frag_queue
-*q, struct sk_buff *skb,
- {
- 	struct sk_buff *last =3D q->fragments_tail;
-
-+	/* The reassembled skb keeps the first fragment's secpath. */
-+	if (last && !secpath_equal(last, skb))
-+		return IPFRAG_MIXED_SECPATH;
-+
- 	if (skb->truesize > INET_FRAG_MAX_TRUESIZE - q->truesize)
- 		return IPFRAG_TOOBIG;
-
-diff --git a/net/ipv4/ip_fragment.c b/net/ipv4/ip_fragment.c
-index 62c8bcbce628..eb592c055434 100644
---- a/net/ipv4/ip_fragment.c
-+++ b/net/ipv4/ip_fragment.c
-@@ -381,8 +381,9 @@ static int ip_frag_queue(struct ipq *qp, struct
-sk_buff *skb, int *refs)
- 		err =3D -EINVAL;
- 		goto err;
- 	}
-+	if (err =3D=3D IPFRAG_OVERLAP)
-+		__IP_INC_STATS(net, IPSTATS_MIB_REASM_OVERLAPS);
- 	err =3D -EINVAL;
--	__IP_INC_STATS(net, IPSTATS_MIB_REASM_OVERLAPS);
- discard_qp:
- 	inet_frag_kill(&qp->q, refs);
- 	__IP_INC_STATS(net, IPSTATS_MIB_REASMFAILS);
-diff --git a/net/ipv6/reassembly.c b/net/ipv6/reassembly.c
-index 34031424c978..8206be907f17 100644
---- a/net/ipv6/reassembly.c
-+++ b/net/ipv6/reassembly.c
-@@ -236,9 +236,10 @@ static int ip6_frag_queue(struct net *net,
- 		err =3D -EINVAL;
- 		goto err;
- 	}
-+	if (err =3D=3D IPFRAG_OVERLAP)
-+		__IP6_INC_STATS(net, ip6_dst_idev(skb_dst(skb)),
-+				IPSTATS_MIB_REASM_OVERLAPS);
- 	err =3D -EINVAL;
--	__IP6_INC_STATS(net, ip6_dst_idev(skb_dst(skb)),
--			IPSTATS_MIB_REASM_OVERLAPS);
- discard_fq:
- 	inet_frag_kill(&fq->q, refs);
- 	__IP6_INC_STATS(net, ip6_dst_idev(skb_dst(skb)),
+ 			/* Cancel the pending timeout work */
+-			if (!cancel_delayed_work(&data->work)) {
++			if (!cancel_delayed_work(&data->work) && !data->blocking) {
+ 				mutex_unlock(&adap->lock);
+ 				cancel_delayed_work_sync(&data->work);
+ 				mutex_lock(&adap->lock);
