@@ -1,101 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.180
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798480587;
-	b=gQwi9ElocLeB7kvSaQ5UA8PuaHRWC5clJWaDcEUWcrNEvlKOao9faQGC5ht7tgNQJb8+
-	 fnm6Lj3WxSl7sfJnAeoFQJDOGEgu4wgtpJfDRZ4zPJF8SJ0WN//LI1R+58UcHZRdUAt6u
-	 Vt4PVOWIBWOVeqqKYC4/QgYJ0BCKDKCSUpASyS0dWpZIRQKNZyFfuvr/ceJQhHhv17Gt9
-	 nOg/vNUhoDnIbW6YCzctkBCDhWfyUfOnujFVi4zqBNnKN9Lgzdaxo0gnhBTd/oRQkrasv
-	 CEUiXV3NCEitvqgSVZsrgr2qQk/4S6Tr0wNcxyoxu/ETTD6tLsr0GhTue8IjKirbsIg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798480587;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=b4j8c7sjaEPjlSUnQsQr6P2FBfnaGn9WtwLq084acQA=;
-	b=rBSXRXvnhb/d7Wgp1xm0M/NDwEvbRoZXP/0rzWE3BbwALLBvcUBP3M9XqVRbM6EVT77c
-	 SaemK0mIPMLKSxqbfcEJb1ZXM+CuVg61lHeIpTfbPMlL/UgeEmUeRNAykLh44i9Uy1P76
-	 vHgBjnghzeMauAujldNKVTjiiUIVVQuBzmnm3klTsbLuoFa2E8izWnury6cCbayAbynjM
-	 W/nRX3Q6lnogGapMOOn8IlmGZiCPsiXoVCx+EhM2IS3MhUxksNOLPxEnlMXpW3MfUnDaL
-	 mjvZkdXezCIknZ8FavcG/AktABo2xRqZIMgQpM2ptVBEq0aGnR1OFeFLCLCsnHd6ggw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZqSbiTGU;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.180
-Received: from mail-yw1-f180.google.com (mail-yw1-f180.google.com [209.85.128.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798481757;
+	b=WrxSx2fkvQUmNwhGfIGOt3SIzndlv/Z5yfq3vaFl8TBQjlr5cSepvmW425UbmKL4FHQt
+	 53ytTHlyER9R8KGFC/NXpxpEFQmTzvWvJ5EBUanFXzjRHLmYU4hCvneXHFr9Jy2peA0HN
+	 y+E0CCNJZeGV/FXH5yi2tGHq2PXHLKowZ/M+mZ4ocRUtHoJfNPgMhifacuNwRYXejgdVG
+	 KeXs1/XnZ6TPP8OR+kZmE3HWywNwLpiJIpg3bA5ZOGwFSt13pnJaCPY/8XTKS2sRxq3TM
+	 i3xwwg4Obp0x2I3x1btzSD5Ob4azDIACH9pgEpzZAi165Y5yWFp5m3Eudd3C65N3oVQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798481757;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=yYnm/q42k5vG4KubpqRRltB9Z3Zy8JuMm3wi3GUWitE=;
+	b=Z6kiPyUIsL2AbJ9XNbrVGPkkicvpbZ0xzy88AYKUdt6yh9zWCQODhLGyY82xpdq6WfDt
+	 Kc/dZHeUpwdLOkR/yFeyHlTCj/bfbjxpv0kd5u98leOZu2L4bUMoOuW+QSRWjnCZbiRzI
+	 lJb+RAPMnGXuY2EhWJ/fYBiCbBkoZiAN4NR0T8tFs5YihhZfRnZUM7SUfW6hvy7yO/9w7
+	 OG/uyG5j0MM7bW2pizWvndDo9DnUSHxWBmX9LCXVBMrsEegzV5xpMZot/DCfZfDjXKKz3
+	 qPKEiBG+0ROhYBAWUXCjx9FY0vGD93eU8McryEC/Be/+lkPi9jkxeCGU0NNRBAckTZQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M51+qmLp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9FCC606A31F
-	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 17:56:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9FCC606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6BBD606A31F;
+	Mon, 28 Dec 2026 18:15:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZqSbiTGU
-Received: by mail-yw1-f180.google.com with SMTP id 00721157ae682-8b7ccbd5fb2so46521477b3.2
-        for <stable@vger.kernel.org>; Mon, 28 Dec 2026 09:56:26 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798480586; cv=none;
-        d=google.com; s=arc-20260327;
-        b=OWmug4wIVupxDw+ggUaZ0artO/sAk5hnDthXQEQXcUlk3P+9jBC2r9sD2OrencIqCm
-         gwc/aiVjVo8MmGb0EFd8wcwZFjvM5byCIZviDSI9MvI8tHUq8od/MsKdTNBFt87jvLR6
-         HdlPo6fl5ZbVcuQtaHDmnrY0NFXw9ypW8GLaA+1r1ba4YP8XbnXu45DG9AuESKS5XVMX
-         oS//aHRM/SrHZtkhn9I2xn25SioNEpQasT0q6fhJ9kXlwDvvD68FuXWakSn640K10trV
-         wkPOTNlIRr7Tb1BDv5sJ0pGhiOUap9tuB8W3Ql3cRBlHaNcYSIK9qEGw64m4DjRW0Llg
-         Uu6Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=b4j8c7sjaEPjlSUnQsQr6P2FBfnaGn9WtwLq084acQA=;
-        fh=YMgAh7JESYTfDKwiHp8luTkBSMUa59tTTl7R5S7KdtE=;
-        b=P0sfAXTbKVArvfPfHbojspd89Yw2B6sZuB1UbvOkaFlFP/sE3ThssXvYc1Ypgn4YU9
-         RjSuwvyObhjS/DAvcCaEjg5Fv2b/p6hQysa7Pty/2NL6gW7g5fL4j2QYa4pYN2VfmHgb
-         V57xk9apeenkC1rIOYAkA9IWB5qYW//wdcN7ddqit/Z8wYaRYGz++oX2C1aruB+2gTi2
-         yhms4m6GEl1vWdYosi2zAnENlitbl1xJ5Tcf6xnNBwLlx0ht5E/l/Dx6Ibe/wNKh0x9u
-         yR+Zpoj0I7KWS5URePp422uU5gZfUeo5Lxel1AgtJiKdJIPUeiNU+BQQG7RZ6LIP527N
-         sYdw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798480586; x=1799085386; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=b4j8c7sjaEPjlSUnQsQr6P2FBfnaGn9WtwLq084acQA=;
-        b=ZqSbiTGUm9wziNjveUPkcpB0CQpPFY4RcdMkalS+AvQqLVD73Ru5WvXbjUWjUTx8Zt
-         2YCDUEvy3laXtTEXA4mpL2GS7vNDYE3w6xoLG3h2UpUYBCiPjQsxQ0DMfv/0zWRf4oTk
-         6JjhwjAdBpbTMJ5nsyoI9xBEU2Jf4aAK4SbyPCVWbWnYZ7uEi44yu4/DY2rMjG8mnxIn
-         oB5JwoEwocS+OJi8+/jNf8/dNmWQnD4idVnCfTbWnA9uBRK9t3RF98ZNQ0ySOPhNEL/J
-         DgtsXm0uOMMo7MkdOnH3gdDrHs+7qMfH1bLXuBvC9t4TPh2tJKeKmc1W6vmOMRM/hF8l
-         +xPw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798480586; x=1799085386;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=b4j8c7sjaEPjlSUnQsQr6P2FBfnaGn9WtwLq084acQA=;
-        b=yl2QawB535Zmae0EFIeBiABbUkH/xqWJMWqyW1FNSynMa2TZOjS9LAaYPdcnJZBYS2
-         RHnVNGSQ8346gFB+3yi69OEiQArLM4hgrbgcRLl9lEPATxjgCfltYVlagPIDtnHt0z2n
-         jHJ/4C1ayeyraEmOJ5KgkzrPPcrgvAo6gOFIiqFYqkqWgTtj3rlKa5w/DtEAs5+zaZq4
-         4IM5na1bHXM/Q7S89lHy67xsFCBgx3e3jOBZdtDfPVRGOsV7VMNXlZCW0BfccuU2bJyC
-         uXIXOvzWcO6bkqX0qwdywLikAQh/wIT2ggMulfF0yBzqXk3ebHwuE9Hht4xVu5FP6ko2
-         iPwA==
-X-Forwarded-Encrypted: i=1; AL+hErFlAxJSsgydY6aFMoSh46ALAw4fBoCsAwGE+2H0qcesFF05ECGWrP6U8EsvUJcdsm01ITQN5YU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEg1+xRsyCUv+VYmo5ZFxcyWdS9PmEycb7jq/FchFTtNri28ANZ
-	fjPip2sHKIa/SaWGBejbA/hk+6mQuIigzK9teqvxgL0tzOoIuK57dGZeDYikDjGMH8jf8JXJ/IG
-	Z1WYDgmAX1AFtwZvwnsDn4CejSUZ5oNs=
-X-Gm-Gg: AZFdTZeupy+R5aNY78htqtik5uhEA2j8ZsNHtF855zNXEcOy8fZF9r6LeUui6NI1nTs
-	mTFv2B5+B/a5Vetck3ifsiN0StVsDzViQ2hguB8av/Rg5zFF2ZJ/f0KezzMt5Qt6ZpWt7TnQaJD
-	6LX/7j8PTPGxUxF95wHAEVqEFHXWI2l8y1wsoFsrHUV4Fy6bNG/7CuHSjrMwhycFsPWjN9v4B4C
-	9U1gfnxpOJcuvQng647QKDjZizwLg8DFpLjwXj8HHmFpRTG5EPqXSimHYMbZT9AxMef0V8T5wRC
-	lsxklhqfVtUOyxbfAQWsmRRUvnPNwAQiouvlzZFpkbv4kcuFKPAvxVssLGm/Z2sJLCR3Rw1dvkb
-	mjJk4/cUmQS8kG1zaL6U25t3Qj3xc5CJDwAIA34U/GxLEuNdA2ZGKbAoVTGVDf1yA6iwJnZoUFb
-	0rjfBdGrhl2SrzbbE=
-X-Received: by 2002:a05:690c:6e83:b0:8b8:f063:b9ef with SMTP id
- 00721157ae682-8b919297de3mr69815217b3.47.1798480585689; Mon, 28 Dec 2026
- 09:56:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M51+qmLp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E9DC1F000DA;
+	Mon, 28 Dec 2026 18:15:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798481756;
+	bh=yYnm/q42k5vG4KubpqRRltB9Z3Zy8JuMm3wi3GUWitE=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=M51+qmLpFPYo6p89rDl5iu7hSWTpvJ02HWCKqCsYIxZcHR+nsR08Hr65Uli1HUhMm
+	 dTlWO601hDxQJM/ZLdNhAIGTszPRGYnX6ltk5Sii5NdzVRyBVojS2t4vqwEgeb/1ml
+	 iqVdfxCznistph296wfP7ckJoLxznLNR0rQD8QUPhq1VGQF2gaOLbxo7DuXQKWGxj8
+	 p4uQeHv+UF0HaQjXSkm+DNTIW1wgHZHGR0tSYITc/dqCjq0HpgwPfUWZGgNnxc7NLf
+	 sdNEhuZ9Sz6c+tlAdQ1urva6SaqYbrto9EafxME+frcsYZBtVXF7/8slr3sZ0eU+QW
+	 MSngWiKHfUmBw==
+Message-ID: <3114260e-5e02-4e93-a903-609f318344a9@kernel.org>
+Date: Mon, 28 Dec 2026 19:15:51 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -105,325 +51,101 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261223191903.2113888-3-bestswngs@gmail.com> <179840003731.179043.10983153048550509504@kernel.org>
-In-Reply-To: <179840003731.179043.10983153048550509504@kernel.org>
-From: Weiming Shi <bestswngs@gmail.com>
-Date: Tue, 29 Dec 2026 01:55:49 +0800
-X-Gm-Features: Aa3M54obTZe3qZYTcxSjVbDKwMC7Wxf2FDV799WG3D4D9rS23Kul4pTDoxgfZI8
-Message-ID: <CANgPUi2CvvEib2fe87hJ9otRT0FvE3Zd2jeQWLGYL3LC+c=cow@mail.gmail.com>
-Subject: Re: [PATCH net v2] net: mpls: keep transport offsets valid across
- label changes
-To: netdev-bot+sashiko@kernel.org
-Cc: davem@davemloft.net, edumazet@google.com, kuba@kernel.org, 
-	pabeni@redhat.com, horms@kernel.org, netdev@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, co+b3e1928dd33a1bd6@bugs.sh, xmei5@asu.edu, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird Beta
+Subject: Re: [PATCH mptcp-net] mptcp: diag: fix listeners missing from the
+ dump
+Content-Language: fr
+To: Luciano Nery <luciano@lucianonery.dev>
+Cc: martineau@kernel.org, geliang@kernel.org, fw@strlen.de,
+ mptcp@lists.linux.dev, stable@vger.kernel.org
+References: <20261227213640.1851610-1-luciano@lucianonery.dev>
+From: Matthieu Baerts <matttbe@kernel.org>
+Autocrypt: addr=matttbe@kernel.org; keydata=
+ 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
+ lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
+Organization: NGI0 Core
+In-Reply-To: <20261227213640.1851610-1-luciano@lucianonery.dev>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 28, 2026 at 3:33=E2=80=AFAM <netdev-bot+sashiko@kernel.org> wro=
-te:
->
-> Thank you for your contribution! Sashiko AI review found 4 potential
-> issue(s) to consider.
->
-> Critical: 0 =C2=B7 High: 2 =C2=B7 Medium: 2 =C2=B7 Low: 0
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->
-> - [High] The patch rejects encapsulated GSO skbs in skb_mpls_pop() and
->   mpls_forward() because "simultaneous tunnel and MPLS GSO is=E2=80=A6
-> - [High] The new skb->encapsulation && skb_is_gso(skb) check also matches
->   ordinary, non-tunnelled MPLS GSO skbs, so valid packets are dropped.
-> - [Medium] The patch claims to "keep transport offsets valid", but
->   skb_mpls_push(), skb_mpls_pop() and mpls_forward() set a stale=E2=80=A6
-> - [Medium] The patch moves a stale transport_header up to network_header
->   without ensuring that a TCP header is linear there.
->
-> --
->
-> net: mpls: keep transport offsets valid across label changes
->
-> This commit moves a transport_header that sits at or before the network
-> header along with network_header in skb_mpls_push(), skb_mpls_pop() and
-> mpls_forward(). It also refreshes mac_len in skb_mpls_pop() and rejects
-> encapsulated GSO skbs in skb_mpls_pop() and mpls_forward().
->
-> > diff --git a/net/core/skbuff.c b/net/core/skbuff.c
-> > index 5562950060c80..82f861f064cb2 100644
-> > --- a/net/core/skbuff.c
-> > +++ b/net/core/skbuff.c
->
-> [ ... ]
->
-> > @@ -7162,6 +7167,10 @@ int skb_mpls_pop(struct sk_buff *skb, __be16 nex=
-t_proto, int mac_len,
-> >       if (unlikely(!eth_p_mpls(skb->protocol)))
-> >               return 0;
-> >
-> > +     /* Networking stack does not allow simultaneous Tunnel and MPLS G=
-SO. */
-> > +     if (unlikely(skb->encapsulation && skb_is_gso(skb)))
-> > +             return -EINVAL;
-> > +
->
-> [Severity: High]
-> Can this check in skb_mpls_pop() also match plain MPLS GSO skbs that were
-> never tunnelled, and drop valid packets?
->
-> The GSO unwind helper sets the encapsulation bit unconditionally:
->
-> include/net/gso.h:skb_gso_error_unwind() {
->         skb->protocol =3D protocol;
->         skb->encapsulation =3D 1;
->     ...
-> }
->
-> and mpls_gso_segment() calls it for a successful NULL return as well as f=
-or
-> errors:
->
-> net/mpls/mpls_gso.c:mpls_gso_segment() {
->     ...
->         segs =3D skb_mac_gso_segment(skb, mpls_features);
->         if (IS_ERR_OR_NULL(segs)) {
->                 skb_gso_error_unwind(skb, mpls_protocol, mpls_hlen, mac_o=
-ffset,
->                                      mac_len);
->     ...
-> }
->
-> tcp_gso_segment() returns NULL when it only has to validate an SKB_GSO_DO=
-DGY
-> skb that the device can otherwise handle. For a TCP GSO skb from tap or
-> virtio_net that gets a label pushed and is sent out a veth or netkit devi=
-ce,
-> the sequence looks like this:
->
-> validate_xmit_skb()
->   __skb_gso_segment()
->     mpls_gso_segment()
->       tcp_gso_segment() returns NULL
->       skb_gso_error_unwind() sets skb->encapsulation =3D 1
->   the original skb is transmitted, still MPLS and still GSO
->
-> peer device:
->   tcf_mpls_act()
->     skb_mpls_pop() returns -EINVAL
->   the action returns TC_ACT_SHOT
->
-> Before this patch, skb_mpls_pop() accepted these skbs. The OVS pop_mpls()
-> path reaches the same check, and mpls_forward() has the same condition.
->
-> Would it be better to test the tunnel gso_type bits here, or to have
-> skb_gso_error_unwind() restore the original encapsulation value?
->
-> >       err =3D skb_ensure_writable(skb, mac_len + MPLS_HLEN);
-> >       if (unlikely(err))
-> >               return err;
-> > @@ -7173,6 +7182,10 @@ int skb_mpls_pop(struct sk_buff *skb, __be16 nex=
-t_proto, int mac_len,
-> >       __skb_pull(skb, MPLS_HLEN);
-> >       skb_reset_mac_header(skb);
-> >       skb_set_network_header(skb, mac_len);
-> > +     if (skb_transport_header_was_set(skb) &&
-> > +         skb->transport_header <=3D skb->network_header)
-> > +             skb->transport_header =3D skb->network_header;
->
-> [Severity: Medium]
-> The subject says this keeps transport offsets valid, but is the result a
-> valid L4 offset?
->
-> After this assignment in skb_mpls_pop(), transport_header points at the n=
-ext
-> label or at the IP header. The same assignment in skb_mpls_push() and
-> mpls_forward() also leaves it on a label or an IP header.
->
-> This stops the unsigned underflow, but for a non-encapsulated GSO skb wit=
-h a
-> stale transport_header, the two consumers named in the commit message sti=
-ll
-> seem to compute wrong lengths.
->
-> In net/core/gso.c, skb_gso_network_seglen() now counts zero bytes of L3
-> header:
->
->         unsigned int hdr_len =3D skb_transport_header(skb) -
->                                skb_network_header(skb);
->
->         return hdr_len + skb_gso_transport_seglen(skb);
->
-> so when mpls_forward() calls mpls_pkt_too_big() on a GSO skb larger than =
-the
-> mtu, the segment size is underestimated by the length of the IP header.
->
-> In net/core/dev.c, qdisc_pkt_len_segs_init() only rejects a negative offs=
-et
-> for TCP GSO:
->
->         if ((int)hdr_len < 0 ||
->             !pskb_may_pull(skb, hdr_len + sizeof(struct tcphdr)))
->                 return SKB_DROP_REASON_SKB_BAD_GSO;
->
->         th =3D (const struct tcphdr *)(skb->data + hdr_len);
->         tlen =3D __tcp_hdrlen(th);
->
-> With transport_header on an IPv4 header, doff is taken from the first oct=
-et
-> of the source address. A 10.x source gives a length of 0 and a drop, whil=
-e a
-> 192.x source gives a 48 byte TCP header. skb_gso_transport_seglen() reads
-> doff from the same place through tcp_hdrlen().
->
-> Should the real L4 offset be recovered for these skbs, or could the commi=
-t
-> message at least describe this limitation?
->
-> > +     skb_reset_mac_len(skb);
-> >
-> >       if (ethernet && mac_len >=3D ETH_HLEN) {
-> >               struct ethhdr *hdr;
-> > diff --git a/net/mpls/af_mpls.c b/net/mpls/af_mpls.c
-> > index e2e5da8d757b8..7ea37016a3e11 100644
-> > --- a/net/mpls/af_mpls.c
-> > +++ b/net/mpls/af_mpls.c
-> > @@ -400,6 +400,9 @@ static int mpls_forward(struct sk_buff *skb, struct=
- net_device *dev,
-> >       if (skb->pkt_type !=3D PACKET_HOST)
-> >               goto err;
-> >
-> > +     if (unlikely(skb->encapsulation && skb_is_gso(skb)))
-> > +             goto err;
-> > +
->
-> [Severity: High]
-> Does mpls_xmit() in net/mpls/mpls_iptunnel.c need handling for encapsulat=
-ed
-> GSO skbs as well?
->
-> It is the lwtunnel MPLS push path. It has no check for
-> skb->encapsulation && skb_is_gso(skb), and it overwrites the inner metada=
-ta
-> that the tunnel set up:
->
-> net/mpls/mpls_iptunnel.c:mpls_xmit() {
->     ...
->         skb_set_inner_protocol(skb, skb->protocol);
->         skb_reset_inner_network_header(skb);
->
->         skb_push(skb, new_header_size);
->     ...
-> }
->
-> If the route to a VXLAN remote uses encap mpls, a TCP GSO skb gets there
-> through:
->
-> iptunnel_handle_offloads() sets skb->encapsulation =3D 1
-> ip_finish_output2()
->   lwtunnel_xmit()
->     mpls_xmit()
->
-> When the output device's mpls_features lack UDP tunnel GSO, as on veth,
-> netkit or mlx5, software segmentation then runs:
->
-> mpls_gso_segment()
->   inet_gso_segment()
->     skb_udp_tunnel_segment()
->       __skb_udp_tunnel_segment()
->
-> That last function pulls to the inner mac header and does:
->
->         skb->mac_len =3D skb_inner_network_offset(skb);
->
-> inner_network_header now refers to the outer IP header, so for VXLAN over
-> IPv4 the offset is -36, which is stored in the u16 mac_len as 65500.
-> skb_mac_gso_segment() then uses that as its pull depth, segmentation retu=
-rns
-> -EINVAL for skbs shorter than that, and validate_xmit_skb() drops the pac=
-ket.
->
-> mpls_xmit() isn't touched by this patch, but commit 48d2ab609b6b from the
-> Fixes: tags is the one that added these assignments there. The commit mes=
-sage
-> doesn't mention this path.
->
-> The segmentation failure was only confirmed for UDP tunnels. ipip skbs, f=
-or
-> example from ipip_tunnel_xmit(), don't use the overwritten fields in the =
-same
-> way and may still segment correctly, so a plain rejection in mpls_xmit()
-> could regress them.
->
-> Would segmenting before the label push be an option here?
->
-> >       if ((skb =3D skb_share_check(skb, GFP_ATOMIC)) =3D=3D NULL)
-> >               goto err;
-> >
-> > @@ -425,6 +428,9 @@ static int mpls_forward(struct sk_buff *skb, struct=
- net_device *dev,
-> >       /* Pop the label */
-> >       skb_pull(skb, sizeof(*hdr));
-> >       skb_reset_network_header(skb);
-> > +     if (skb_transport_header_was_set(skb) &&
-> > +         skb->transport_header <=3D skb->network_header)
-> > +             skb->transport_header =3D skb->network_header;
->
-> [Severity: Medium]
-> Can moving transport_header forward here in mpls_forward() cause a read p=
-ast
-> the linear data?
->
-> Only the 4 byte label has been pulled at this point. For a non-encapsulat=
-ed
-> TCP GSO skb with skb->len > mtu, the MTU check that follows reads doff at
-> transport_header + 12 without a length check:
->
-> mpls_pkt_too_big()
->   skb_gso_validate_network_len()
->     skb_gso_network_seglen()
->       skb_gso_transport_seglen()
->         thlen =3D tcp_hdrlen(skb);
->
-> As an example, take a tap user sending an MPLS frame larger than a page w=
-ith
-> a virtio_net_hdr using gso_type TCPV4, NEEDS_CSUM, hdr_len 40 and
-> csum_start 20. That guarantees 40 linear bytes, and the label stack start=
-s at
-> offset 14.
->
-> If act_mpls pops three labels and mpls_forward() pops a fourth,
-> network_header is at offset 30. skb_mpls_pop() only ensures
-> mac_len + MPLS_HLEN bytes for each pop, so nothing extends the linear are=
-a
-> along the way.
->
-> Before the patch, transport_header stayed at offset 20 and doff was read =
-at
-> offset 32, inside the linear area. With the patch, transport_header becom=
-es 30
-> and doff is read at offset 42, in uninitialized skb head memory. The valu=
-e
-> then feeds the MTU decision.
->
-> Should this path make sure the TCP header is linear, for example with
-> pskb_may_pull(), before mpls_pkt_too_big() is called?
->
-> >
-> >       skb_orphan(skb);
-> >
->
-> [ ... ]
->
-> --
-> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
-set/20261223191903.2113888-3-bestswngs%40gmail.com
+Hi Luciano,
 
-I will send v3 to address them.
+On 27/12/2026 22:36, Luciano Nery wrote:
+> "ss -Ml" does not show all MPTCP listeners when several of them share a
+> bucket of the listening hash, for example with SO_REUSEPORT. With N
+> listeners on the same address and port:
+> 
+>   opened: 1 2 3 8 16
+>   shown:  1 2 2 4 6
 
-pw-bot: cr
+Thank you for the patch. I had almost the same one locally -- see below
+-- but I didn't have time to send it.
+
+> diff --git a/net/mptcp/mptcp_diag.c b/net/mptcp/mptcp_diag.c
+> index 62d8f1fa7a40..8382f0c61f80 100644
+> --- a/net/mptcp/mptcp_diag.c
+> +++ b/net/mptcp/mptcp_diag.c
+> @@ -131,7 +131,6 @@ static void mptcp_diag_dump_listeners(struct sk_buff *skb, struct netlink_callba
+>  				return;
+>  			}
+>  			diag_ctx->l_num = num + 1;
+
+This line can be removed: after a dumped socket, ++num makes num equal
+to l_num, so nothing else is skipped in this bucket. l_num is then
+always overwritten: with num when the message is full, or with 0 at the
+end of the bucket.
+
+Other than that, the patch looks good to me, I can drop the line above
+when applying the patch if you are OK with that:
+
+Reviewed-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+
+I suggest applying it in mptcp-next, as a non-urgent fix, following
+netdev rules. I might try to do that tomorrow if there are no other
+comments.
+
+Cheers,
+Matt
+-- 
+Sponsored by the NGI0 Core fund.
+
