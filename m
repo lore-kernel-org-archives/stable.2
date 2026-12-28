@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798474302;
-	b=AscaoGlWU+uaS/k2c8hoTjlWzZvLtYQAge2DwTRUDlFsB9vQZq4ifYaPT3JD6RovH/mM
-	 DmLtasXxC1iZp+eJLHFjC4w3CF0fLBibq8GzFXlcCpSivqdcF59quhGNMVhBD3NsjSg4b
-	 xbJqU+y3Z76KPiM0lZEjC1Qj32sKKiJCEGACFTFtdrTXRdw1nGTrRTfTiBKdDCHr5QcwM
-	 GIUkaMcnaqIHdmMXI7iUvmq5xbq5Y8hLonVfjTiFXCHaYfUSZVkx85+dkgJO2NfmErCVS
-	 Qz9wKEjykI+nu6Y5GJHGajWfly9qk7denRFAAkFrGxP4fUWqtXT1WmP5ITzJXOvKLLg==
+	t=1798474337;
+	b=LV+gjPzuxlmxfwConJrjA6I1SyjIPKqWOUkWCUobWxMVcORbZa6IJmjdTtXEcMANxFTB
+	 icgxWMKxZcyINg7mj3lpLHz8cI8j98wWR0cNaMjhr279a3PMQcEkSkZR9jkhN9y+T4Gx1
+	 FUIPmEG/ED+O5n3iqj1iKSOX6+APJTqbaJen9nzewup0wW4biu3r4/yDSRBfMzd4zzkRU
+	 tI+VPK1VUteEpvmledSioRrUJfhVjkAbTtECvLfOsuSbw/1jFI6Ym0Ue7Q5fYQFd/ufeK
+	 aiCLZu8gGXqLeWcQQrG5OpK3TZkPfsk1deDufBkusfRlu/Jwu94od6x6hqx7QfuJ1TQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798474302;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798474337;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=WivkF7f7n57K0pnGzrLOhbTSrN66ubzdud+Imtp/dMI=;
-	b=GR5U5jl74p0vZ52ziamflBU9IeEshrwOilEyOUY61X8Eem72mLwCIvgTrc+pyTVjQNTD
-	 y1wB5+hNqjrUpfhvLVwpfpu3rAFHl2SxAff6kSiZwF/Bm29rJgBGU+sUB0kx5QBt0NxB8
-	 gXmk98Vkq4edQGzYXlr46l3x+EQuvhtcBeiB6HXM03zRRYL2wzbF0JRiR4S805L/KFsNM
-	 lDIrfQl/ScSHoJQDXWqUFO2OCQrPrKU/Zd/+kwUZklyVcpefmRFhywquTna20R8s32peQ
-	 MOTqdv5KpicM0fsy8xFXxcXUhh3S7kHxWDMlnzPEJsbfH1bpIJV8s6G0TNlTTcv1a7g==
+	bh=pidC9ElV9GZyAZZvdmhmFshpRe1/7jOeCqzuW5oQLz4=;
+	b=L2rii6RUsNO/XWvc4HoBpRBYQ+tsCFd+vhA3NbJEFkRfNBb600DwVT+Nbn0TaQAPXxhS
+	 GPBLae6Nwn7oPIhdfbAEZkhoi4poh/wwGpUrRgXiXKkvXN3wHvO0wMj54qAg/5YQl76qT
+	 Bwvk5uqVbWA2eYGn93eWncGDoF6ANAM0Dx+JqSMHempSE83Lw9ug3fPyP2/LRwsBQ9gJF
+	 MGcWFZjSb69W49yXvG3dYiQYeaPDHVG/Xp+KEzjDvjL8f3s62Pw1mKvBV4joqqfGMIsJO
+	 acfGpThnqKHum/yy8bPul1PAnqsTrqULLd3s4WwBJ1oQBxWdIu2AgNd4aqsK0uXZOXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Dx+FLPNy;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=LIIRRRRG;
 	arc=none smtp.remote-ip=220.197.31.4
 Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3189606A31F;
-	Mon, 28 Dec 2026 16:11:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3189606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C42A0606A31F;
+	Mon, 28 Dec 2026 16:12:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C42A0606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Dx+FLPNy
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=LIIRRRRG
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Wi
-	vkF7f7n57K0pnGzrLOhbTSrN66ubzdud+Imtp/dMI=; b=Dx+FLPNym8d72PCZ9O
-	Nul893+ygKC91tre+OvIt34ePRtfLJeLXd9/zMlqkktGYE61z4aVLBapR0LLYVvb
-	oMshIoFTBi2RsYoG0e0TUOpMI6b/kAlcjBy18sNa1kAVDY0qk5M/wicVNWRV7UZp
-	k47+0Y0S6i3Dg89uKHb2NR7ao=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=pi
+	dC9ElV9GZyAZZvdmhmFshpRe1/7jOeCqzuW5oQLz4=; b=LIIRRRRGAx4Hmxrfh2
+	oBPJCuG1w2dO+9UNqiRRXLbTcExRNIqTGrZyDZY3Nj45e/umI8+ukJ7JkxmyVMqP
+	7Pn4l4hgT7bEri8ZVIQhpg3+hIkvN7bu935LQBAOEtFRqLH86tbtrPShqIMFa32m
+	cyjmihEG1wTAh1hA90xLanZs4=
 Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wB3VSISijJrkyGYRw--.29518S2;
-	Tue, 29 Dec 2026 00:11:00 +0800 (CST)
+	by gzsmtp4 (Coremail) with SMTP id PygvCgD3P6M1ijJr+MQMOg--.7661S2;
+	Tue, 29 Dec 2026 00:11:34 +0800 (CST)
 From: River Zhou <riverzhou2000@163.com>
 To: maarten.lankhorst@linux.intel.com
 Cc: mripard@kernel.org,
@@ -55,9 +55,9 @@ Cc: mripard@kernel.org,
 	freedreno@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v2 1/3] drm/msm/dpu: delete timeout timer when encoder is not busy
-Date: Tue, 29 Dec 2026 00:10:57 +0800
-Message-ID: <20261228161058.21425-1-riverzhou2000@163.com>
+Subject: [PATCH v2 2/3] drm/msm/dpu: count the pending frame before kicking it off
+Date: Tue, 29 Dec 2026 00:11:31 +0800
+Message-ID: <20261228161131.24558-1-riverzhou2000@163.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <river-v2-01-drm-msm-cover-20261228@163.com>
 References: <river-v2-01-drm-msm-cover-20261228@163.com>
@@ -71,47 +71,62 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wB3VSISijJrkyGYRw--.29518S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7AF4xZr4xJw1xZw1rJw45Awb_yoW8Xr4xpr
-	Wjg3ZxAr48XF1ay39FyF4kAa45Cws5JayxKrs29rs5ZwnxAw1Yvr9rJasxGFWUAFZrAw1a
-	yFn7Aw15WF1vgrDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jYrWrUUUUU=
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6xQPE2syihQPJQAA3O
+X-CM-TRANSID:PygvCgD3P6M1ijJr+MQMOg--.7661S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7AF1DGw47ZFWkuF17tFW5KFg_yoW8CF4DpF
+	W2qFn8JryUXr1SyasxJFn5AF15GwsYgFZrKrZ0k345Zas7Zw4jkrsIyF9xWryUZry7Aw43
+	Wan7Crn09a40va7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j5WrXUUUUU=
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6xYXG2syijYSxQAA3D
 
-If the frame done IRQ arrives between dpu_encoder_kickoff() setting the
-busy bits and dpu_crtc_commit_kickoff() arming the frame done timer, the
-busy bits are already clear when the callback runs.  The timer is then
-never cancelled and later logs a spurious enc35 timeout pending, with a
-possible visual defect.  Cancel the pending timer in that path too.
+If the frame-done event is handled before frame_pending is incremented,
+dpu_crtc_frame_event_work() sees frame_pending==0 and ignores it.  The
+following increment is never matched, leaving frame_pending stuck at 1 and
+dpu_crtc_disable() timing out after 60ms.  Increment before the kickoff
+and undo it if the clone-mode kickoff fails.
 Signed-off-by: River Zhou <riverzhou2000@163.com>
 
 ---
- drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c
-index 0a6be69a3..a5fa286f1 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c
-+++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c
-@@ -1571,6 +1571,18 @@ void dpu_encoder_frame_done_callback(
- 			| DPU_ENCODER_FRAME_EVENT_PANEL_DEAD)) {
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
+index 42d0a529b..8bf11fb09 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
+@@ -1105,9 +1105,19 @@ void dpu_crtc_commit_kickoff(struct drm_crtc *crtc)
+ 		}
+ 	}
  
- 		if (!dpu_enc->frame_busy_mask[0]) {
-+			/*
-+			 * dpu_crtc_commit_kickoff() marks the busy bits and
-+			 * then arms the frame done timer.  If the frame done
-+			 * IRQ arrives between those two steps, the busy bits
-+			 * are already clear here and the timer is left running
-+			 * until it fires a spurious timeout.  Cancel it now.
-+			 */
-+			if (atomic_read(&dpu_enc->frame_done_timeout_ms)) {
-+				atomic_set(&dpu_enc->frame_done_timeout_ms, 0);
-+				timer_delete(&dpu_enc->frame_done_timer);
-+			}
++	/* The frame-done event may be handled before the kickoff below returns. */
++	if (atomic_inc_return(&dpu_crtc->frame_pending) == 1) {
++		/* acquire bandwidth and other resources */
++		DRM_DEBUG_ATOMIC("crtc%d first commit", crtc->base.id);
++	} else {
++		DRM_DEBUG_ATOMIC("crtc%d commit", crtc->base.id);
++	}
 +
- 			/**
- 			 * suppress frame_done without waiter,
- 			 * likely autorefresh
+ 	if (drm_crtc_in_clone_mode(crtc->state)) {
+-		if (dpu_crtc_kickoff_clone_mode(crtc))
++		if (dpu_crtc_kickoff_clone_mode(crtc)) {
++			atomic_dec(&dpu_crtc->frame_pending);
+ 			goto end;
++		}
+ 	} else {
+ 		/*
+ 		 * Encoder will flush/start now, unless it has a tx pending.
+@@ -1126,12 +1136,6 @@ void dpu_crtc_commit_kickoff(struct drm_crtc *crtc)
+ 		}
+ 	}
+ 
+-	if (atomic_inc_return(&dpu_crtc->frame_pending) == 1) {
+-		/* acquire bandwidth and other resources */
+-		DRM_DEBUG_ATOMIC("crtc%d first commit\n", crtc->base.id);
+-	} else
+-		DRM_DEBUG_ATOMIC("crtc%d commit\n", crtc->base.id);
+-
+ 	dpu_crtc->play_count++;
+ 
+ 	reinit_completion(&dpu_crtc->frame_done_comp);
 -- 
 2.43.0
 
