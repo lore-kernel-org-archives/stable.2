@@ -1,111 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.144
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.155
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798501639;
-	b=r4zDCNCD5DVRvSHPPxEPpse8H7OKtAUPkmtaGVRosSfqtDgpJK2JmiHRsajbDQu/DpNT
-	 Mm1X9taiL6KJBntAH2BG72LoqCBftns23hyofgfwGze175loQs48t0ls13osh5PcVwruR
-	 pswqgqMCRHbAzW3LY4gh34PaegdOM2FPq7ydxLmdwItngL+lVL60FuK4BhXB4RTfxkW0J
-	 0ngsYtuGYd60XZVyiirbb3WCk6yP1yM8CdEzdWeRbefyruZh/DuDNPBAcC6AUIO9M3xkA
-	 T4yb29JqgYFNWqAhsUJ1lXAbn3/OsONFybQLUjf3vPz7FPR7YQ5L+gpAw0I39YW22cA==
+	t=1798501651;
+	b=b1PvGSLwPSHFahAsPxR8nK3JtTC+KvjKWvk52G2LVb6suKKvpD0750MdP/ov/Q9cDaEw
+	 fC5eAphfzgvZ1+3Qni7IBy1lA2vCQ2VqLZF0LzqYx/ALm6QYBTNgmeS8lAveeGIoLQbsT
+	 bUsNUcmZLggRwLgTbdJy5BQFddOqN/TSUj3GcwAu71TBM+0YiHUr0laK3RM7l1tUSQGVI
+	 1jCqC0ozZRwQ5ZORUzKG57j/5OEWT8Ba/L3vlOylHR+FH3qjK1pFKCheHlPOmvHUTPVEu
+	 yLnPEDctbSX7f+gH1P1M7cwJIj9m7ISDXoqeuVJ5OQOXbkf0YMEA190YiRFF+71yO9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798501639;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798501651;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=1Htwn5HNkOjn4Z9yx/Vn3ApqUIQJcv7JzEVbHJEqSvU=;
-	b=ht/5PX7xyP+08Sw0MdG/iCA0KEfrvfT3LceUJFAl+Wzmy8cFel82PtLZImH/RQVmvliR
-	 n218ZPro7rH4ZiSETmHQOCiEQYItQVo3T7BqllFfL+VpH5dEeMv72/75r9EJ4CX6KpVNO
-	 bRxHYK6dZuhBelAae5ZNP/3ns2is6EhGf1H5uz24rQC1Db0isEx38tHYsFt/QQn0qq2dN
-	 SVBq16XSzUG19V0OhvFi/6N2BKGUaIR8gZg0jAGXKgahFUb/iaSyhie7Fylg71xVoLAbZ
-	 oIZyyUsNcXZikquUp4zuxcqFMnfovsOY7sHT5npUXOb4s/t/aPBRVsN6JHnQil4qDMQ==
+	bh=HkM7jOXFyKAPLOMRghnGKdkQ1vYfUnFOU7sPCQdeIcs=;
+	b=Qhst7YNN4EAj+K0fU54Ky5N4ZVrN3+hYfOtlEjze8CyvZ1h+fbLY2EG0/PtuOmltfhCS
+	 XCGRKNJ5Q0aAiLvl8bpRNcYLPuz+Fk3UIt3dWMRM1V3VSViE9CSOpJZxdPrzr0QHrBbYr
+	 jZIzfLgdajDOiNRduwQ1xOiwd8TmYX3TCUYxpJT97K7GFHbdqdnnoqSYJc4OI1OFhhD/E
+	 OsScgUOap9Vp+Vek8KCZK8ZNl/ECd06IoNvtpbMsMXozSH2c1J5peTOn3ffZ5VVTtc+qG
+	 xkv6Pol7GfVXNUSXrz8GEwRP+39pnB3AwhzUgi42GTPzh1jj9QDScxBHsHAk65J6ReQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=fastmail.org;
 	spf=pass smtp.mailfrom=fastmail.org;
-	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=h1oDu4O5;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=iKdmycBH;
-	arc=none smtp.remote-ip=202.12.124.144
-Received: from fout-b1-smtp.messagingengine.com (fout-b1-smtp.messagingengine.com [202.12.124.144])
+	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=sdIzsQDX;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=bGxsAjQA;
+	arc=none smtp.remote-ip=202.12.124.155
+Received: from fhigh-b4-smtp.messagingengine.com (fhigh-b4-smtp.messagingengine.com [202.12.124.155])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85248606A684
-	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 23:47:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85248606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DF3A606A683
+	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 23:47:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DF3A606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=h1oDu4O5;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=iKdmycBH
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailfout.stl.internal (Postfix) with ESMTP id 110F21D0013F
-	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 18:47:19 -0500 (EST)
+	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=sdIzsQDX;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=bGxsAjQA
+Received: from phl-compute-11.internal (phl-compute-11.internal [10.202.2.51])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 1E8A87A0166
+	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 18:47:30 -0500 (EST)
 Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-03.internal (MEProxy); Mon, 28 Dec 2026 18:47:19 -0500
+  by phl-compute-11.internal (MEProxy); Mon, 28 Dec 2026 18:47:30 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.org; h=
 	cc:cc:content-transfer-encoding:content-type:date:date:from:from
 	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm1; t=1798501637; x=
-	1798588037; bh=1Htwn5HNkOjn4Z9yx/Vn3ApqUIQJcv7JzEVbHJEqSvU=; b=h
-	1oDu4O5OR3A3hFrojze4h9l+R4W+uaGp8ZP1NUDkXEBrjjRwJKsvrjQvxcuGqc5+
-	x9tLM0i3Tipn2tTPgO2k/IS3ccoDyfHz14Uql7r4WocX6mepEycaRg33ZVgXaMwq
-	MLyVBCeX9o7wu9sPGSoJ/7ThdRqr8K4+EbLdqhVsxeQuS5qA8pKCowrJIxoEJOwh
-	JM8vLN4LaiFqQAq1iHATlEh33SajiQWpHtC5QLVPfsK4ms292SwSzbt09+tJE6SJ
-	T317PZR4PGsZxBJfiV3cuUB9SWaexhegVk0+NDRXuXdjcGrHjCHLhwngFnSpRrer
-	ZfYj5bK1WxQGGO5c8tInQ==
+	:reply-to:subject:subject:to:to; s=fm1; t=1798501648; x=
+	1798588048; bh=HkM7jOXFyKAPLOMRghnGKdkQ1vYfUnFOU7sPCQdeIcs=; b=s
+	dIzsQDXOn1aYfNxUgpC7nCEvfGARp6m9lkaD9SXbIbVEz+PyGb8XWa4U2a0+1Qz1
+	Ndodheskq/lwKkUSXblji4JIw7DUsHadvB+nUxiSqYa3kcOAVHlaCMGCG00yqTyT
+	bdfXHTK3BtX18cRJcNgtl65xoFIqFCFJG+wZVOBuMfkVM9J7orLxHspLVLdKFQ9d
+	ae0QZ2P19grdoK33GY01TTg02rLBE63ewF5fpxvo2XdDvuSChinsGVfYMvByfAtz
+	toN0txkD94508aDWMP4ICd1w2ktOPVWZBtXPM0j71mT6NwZ/CnpqqU4csS2f6Jrt
+	Wf6g+g+6/lK3oYOn691sA==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:date:date:feedback-id:feedback-id:from:from
 	:in-reply-to:in-reply-to:message-id:mime-version:references
 	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm1; t=1798501637; x=1798588037; bh=1
-	Htwn5HNkOjn4Z9yx/Vn3ApqUIQJcv7JzEVbHJEqSvU=; b=iKdmycBHWBtGnRINt
-	pBtA6Jbvcor73Xj6eMLAy2Eq6yOp8iV8IiDPr1vCdkciBpg3+l4JBxZQqYJl6+ZY
-	b2YxDs047VgeFEaVwOwSDO4E59MT3nK8FKeO5RhmjuOSkZ/BRuj1lpSjKnoG6CB7
-	vRn9MVB23n9kOSEuXSKF7ppLP49iNg8BpGSnvdCug4N2jmtS3oAdcBv2jrKLtk6B
-	34dXrbKwaReQOwc8EL6uix4OEJtFOMYtPRddZDZeN1T1EN1aFjFpyKD8Y6v4NmBz
-	TClob1kJ60Nx85WZlJNrpkGl82laYzWT1ldygJ5XkHtU6Ed0mzlNTSpqh+6N5JHJ
-	BobQw==
+	:x-me-sender:x-sasl-enc; s=fm1; t=1798501648; x=1798588048; bh=H
+	kM7jOXFyKAPLOMRghnGKdkQ1vYfUnFOU7sPCQdeIcs=; b=bGxsAjQAYpAI235TC
+	kTqKx9VOqp2uUEDlDlWRGoxVhRdBqNgxv0fSHOC+2S+8TUIlKDrCp3YEWduP3Pkd
+	wuc0GFDQ/I7Mb4IbGQBdDaPDgRJNbJPx+muZMlEvYq0wTfrlWEvue753259dlLTQ
+	UB6nBuDRavWAgBq5LsRvUZSZFKF0TINZjl70r1cYP+W++gsijp8Oh9zaQ32jRvt1
+	ufznujXbVAvttssOaq3rdemjbmS16sQIveO1tEbWJQRMAFqUve+C8qa2s8D+lTcS
+	T30dOem1ac73DVakufqwFM1ufv4n0YConOCL0AihzAmbnMFsk2+BSylkAh668+gc
+	ElI+Q==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=fastmail.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1798501637; d=fastmail.org;
+DKIM2-Signature: i=1; m=1; t=1798501648; d=fastmail.org;
 	mf=PGljYkBmYXN0bWFpbC5vcmc+;
 	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:O7p+Nk8pfLzC6LSFSrH3Wappr9UIU/ZqmY+Wy/wnEQEvqKF
-	GGRyHPDrCPQTMKBsNQI6kjHkUAGBTi64S1VLgud3xrGD6OXet7wWmIp4OfFKKNYQ
-	0CDsYh+gDjk2Uwz2trZjwJfzJLNA2hfNUAqxdOfWC25JVCNIQTbn4ixthKZu1URD
-	z5EfIZsJU2iShQ88Aut+XaSBy1T2AWVFTICdhds7/8ksQ6zqeKOJiSO+La0WrET1
-	6UHk9PL/fIlvxwT0C0jePWNjdeFfSPWIQZMagBREkcZKwuCcuhIYaYbk+57eVPNh
-	C7d4JP47gAIzsIj5bHe7ti3RVwOZ6Is2cw3oK5A==;
+	s=fm1:rsa-sha256:pn1atRwDCq0Q9spMgTjAI4zkcuoasfoNcInooQwx99xJ/0y
+	MEeMFugWbAaqG4qGGY/jVDsISJmthAb3pBZAtJAvQvVaeUpqJUBXVHgbbqsB3cXz
+	D7FhvCnNmkPu4lv3JR3juCGMnyOqlJFxSNY8zr/Owx9cKNAODHFO7uLg/XdWClys
+	lSMRGvuhTI6Vp2mYIGCGaOkNc0K2LoyOB3S3KUmMQ/Qh0ljFWqvbCZfGw0jywzV1
+	hO2DGfDlepQ56B1uxTfBaqUb6oA4VYfmO+y1lfe5clble/QBjZRbjM3HyKbGHkxg
+	lpKQsQMTC0j5e49ZQ9jxK2PqK58pz2aWs8pgbwQ==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=11;
 	hn=cc,content-transfer-encoding,date,feedback-id,from,
 	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:pmJLIpDLCrHEoEIYsoFHKYl8GRsQRjnplRiVDt7+dW8=:TcS3vwGbRaAOBV8VYt3w9cNahtGs19g71y0gnVaclY8=;
-X-ME-Sender: <xms:BfUyazpkX8czpoeJf_97GlPanoGnPA-8VH_flZhrRbFZhwcr-3LLaQ>
-    <xme:BfUya6Ov7cD3fsM6Yx0kZ8MFUFRP8DVmZ1_M4AEL4nYb2HrFtVKPLqB-o1t8IKxFR
-    bNtrs95F2dzWvuuHKufAJEiurf4pQAFMiL5dx0VJ6FOfe0ZQtWRRys>
-X-ME-Received: <xmr:BfUya0pz6mjKF_9RWYrFohQa3LTgoX5YMxi_mlUD0gju3O3snVWwtAL7ZQ7kHQVs>
+Message-Instance: m=1; h=sha256:pVXzt0oacabuo3xW+lpLdYHiMVeNLUwtXKG1Lang5Dg=:mmpHcKnwvjkzBz8Cce78aTyBVD5cJPZ4VS5M4I5Mudw=;
+X-ME-Sender: <xms:EPUya8jP-rpRmMXUjVVhEfAmv3U8KHP1slyG1olVx_6y9TBvksY4Rg>
+    <xme:EPUyaxkPpGerKJEKQ9U2Eyu-mAfS68R2PsfIHnmZONFaYAVK84YIaQRTHI1OLaIf-
+    _LCcwF4ctoyqhCVoMpEei6YV1lABOHTAcXsqbddb8ydHOXaultk0dOO>
+X-ME-Received: <xmr:EPUya4gcHZPwvCDZa4R5veEqF4G5Bq7uL8KUnWQIsLEZLLZVcaFx5M2oC8-38ncP>
 X-ME-Proxy-Cause: dmFkZTGYary+8mUudmqgrHtLU8ojAg+7PUVnA7fkd9qQl90YfgI69oxtXn2hO7dXRY0kVP
     NWcFFh8eepMZCRHo0jQSXqm3SBBM1CrYwwmAD/HlqbjL/sL4ceICqbYF9X+MESzvWThhC0
     uKtiFhgLx7tQ+M/z8UoyD7OUDMTQVFWspuVnyQYutWn0XnVmMyyesU4IsWdSUiPMkIOm3q
     n5jw6/rTAzRJZ74P1eiKnpqVYOS0GtdW8nhru4k2TZgRzUNnFgaB7e3IHG7SbIQ1QMWdkF
-    gNxNAFwsmHpdZ//cRNwvKr7KbgdlAAr1bYoPKVO1bAp9zBD5PQs7/xYtLU0bafj7F2yhmV
-    FabM1M9IK9Fpn64Lu3RExLdZ7iXCsk4jH63VBCE4PgXddyvy4kI21YFSqIY02JPl45Hj+B
-    QPykLYUunoXwiLOeS2EZywih7D3Aqpjrc4B9EjxLOx/pgNy+sqMsG70Es7SOz4v0s/pxOK
-    OqDDCV7/jiAcNkkgMegc4m+ZYO3q1QebVf4DFVXQMr1I7TX/ps8sJbiD4co9KD0Xxd3jsh
-    eDnGnnwbSbL+4MD6nwn4F5p+il2suKzasKgKbueEek5+emraS32Nq0Doqd5Kku0pJd6KXD
-    iOHrSWQYf0eTiKu8s1aiqGSeLq1V2t0eSpKtyiRwok0h841waFv+xPG1tkaA
-X-ME-Proxy: <xmx:BfUya9uTFPQAPcC4J_t6A8Jn32ZSv2VuxtD_Nbkkp63uzygbQKoC4w>
-    <xmx:BfUyaz2Om_1n1E8asOZIo8c6VBu2um2Ry2TBQQ7CgtH4u4hb_AO-6w>
-    <xmx:BfUya4HVRJzuTpQ7U2I4AMff4naeaDZA6WJhxsD4fecorKzUVN4DWg>
-    <xmx:BfUya-s2zaVG5cfXsxVdzL-jday06vKtcByiZoymWz3bdNTwCSeRIA>
-    <xmx:BfUya3_kiYeVZEwwPfpmQp7i27VFVpWcvH62iUy0kx0sZZ7Pg3Zf3XkJ>
+    gNxNAFwsmHpdZ//cRNwvKr7KbgdlAAr1bYoPKVO1bAp9zBD5PQs7/xYtLU0bafj7F2yhl3
+    YA4LPwdzO/G7jezB2NInI5zU+mmCpeSGyhSoiB1CDTaWfkigd+ZMeV1UC+o1sYq5OXAL6f
+    7Rr/SRujwM0pnaC/0J3v/M8XE2NP1KffA6YPL6FGVLJ+CH+Gtrp86d9+cXmhoNyhEkN1QA
+    1sRBR6o6BjFRxPSNz2MXNKPkgdcxj0VRLLQG/cw1SbacPgOn+qv2ZRpfgkDOFEN6a6zTnS
+    waMiLmxd/+INv4QZBKkIYCDoUCvTlAzereKwS2G/xJywXctXUJ+BvGXReFK+1pUTOeKUVV
+    y6SYusaod5TPuP82L5lIQDPfo+CJQCIq6iLlXqAcCwouHvNJV2ObTVE93Hug
+X-ME-Proxy: <xmx:EPUya0FX3Dg2YxKS7lcewZ7F8hVKACdSdr6tLJobiQZcoTWnSSokNQ>
+    <xmx:EPUya6tkP1aCCDTuYgmzb4sdEoa50AssV5kj75e7_A4av_naYLic-A>
+    <xmx:EPUya1f2FZ6AYQYmqJdqprat4K4zoqGpGYg9vsioMdQdv9_71lLNAw>
+    <xmx:EPUyawl2oCg1rlNmArk6ddemKmBukZ7FbIpA_fE6RH4eSJ3BikeYUA>
+    <xmx:EPUyayVaQggJqfRM4NY11LsvZtFT65tnEkpGvsy-qRxbzmE4fH_ANmjl>
 Feedback-ID: ib53e4b78:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 28 Dec 2026 18:47:16 -0500 (EST)
+ 28 Dec 2026 18:47:27 -0500 (EST)
 From: Ian Bridges <icb@fastmail.org>
 To: Namjae Jeon <linkinjeon@kernel.org>
 Cc: Stefan Metzmacher <metze@samba.org>,
@@ -116,9 +116,9 @@ Cc: Stefan Metzmacher <metze@samba.org>,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org,
 	Ian Bridges <icb@fastmail.org>
-Subject: [PATCH 1/3] smb: smbdirect: don't post RDMA READs that siw can't start
-Date: Mon, 28 Dec 2026 17:47:05 -0600
-Message-ID: <20261228234707.4104440-2-icb@fastmail.org>
+Subject: [PATCH 3/3] smb: smbdirect: arm the negotiate timer before the receive is posted
+Date: Mon, 28 Dec 2026 17:47:07 -0600
+Message-ID: <20261228234707.4104440-4-icb@fastmail.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261228234707.4104440-1-icb@fastmail.org>
 References: <20261228234707.4104440-1-icb@fastmail.org>
@@ -133,96 +133,64 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A client that uses MPA v2 tells in the connection request how many RDMA
-READs it accepts at the same time. If it accepts none, siw sets up the
-connection without a queue for RDMA READs. smbdirect ignores a value of
-0 and ksmbd still posts RDMA READs for SMB2 WRITE requests.
+smbdirect_connect_negotiate_start() posts the negotiate request, and
+then sets idle.keepalive to SMBDIRECT_KEEPALIVE_PENDING and arms the
+timer with the negotiate timeout. If it is delayed after the post,
+smbdirect_connect_negotiate_recv_work() can already have handled the
+response and set both for the established connection. They are then
+overwritten. The next message asks the peer for an immediate response
+without need, and a connection without any traffic is closed with
+-ETIMEDOUT when the negotiate timeout ends.
 
-siw never starts such a READ, and all work requests behind it are stuck
-as well. ib_post_send() returns an error although they are queued. The
-messages are then freed on the error and again when they are flushed.
-KASAN reports a use-after-free.
+Set idle.keepalive and arm the timer before the receive for the response
+is posted. No response can be handled before that. If the teardown
+already started, it has disabled the timer and arming it does nothing.
 
-The 0 in the connection request can't be used for this. siw also reports
-it if the client uses MPA v1 and the value is unknown, and RDMA READs
-work then. But siw reports the depths that it really uses when the
-connection is established. If only the one for RDMA READs is 0 there,
-fail the RDMA READ before anything is posted. Only the SMB2 WRITE request
-fails then and the connection stays.
-
-erdma reports no depths at that point and leaves both at 0, so nothing
-changes there. Nothing changes for devices that don't use iWARP either.
-
-Fixes: 0626e6641f6b ("cifsd: add server handler for central processing and tranport layers")
-Cc: stable@vger.kernel.org
+Fixes: d1f187656797 ("smb: smbdirect: introduce smbdirect_connect[_sync]()")
 Signed-off-by: Ian Bridges <icb@fastmail.org>
 
 ---
- fs/smb/smbdirect/accept.c | 14 ++++++++++++++
- fs/smb/smbdirect/rw.c     |  4 ++++
- include/linux/smbdirect.h |  2 +-
- 3 files changed, 19 insertions(+), 1 deletion(-)
+ fs/smb/smbdirect/connect.c | 20 ++++++++++++--------
+ 1 file changed, 12 insertions(+), 8 deletions(-)
 
-diff --git a/fs/smb/smbdirect/accept.c b/fs/smb/smbdirect/accept.c
-index d9e2fea73e38..0881e862bb6c 100644
---- a/fs/smb/smbdirect/accept.c
-+++ b/fs/smb/smbdirect/accept.c
-@@ -761,6 +761,7 @@ static int smbdirect_accept_rdma_event_handler(struct rdma_cm_id *id,
- 					       struct rdma_cm_event *event)
- {
- 	struct smbdirect_socket *sc = id->context;
-+	struct smbdirect_socket_parameters *sp = &sc->parameters;
- 	unsigned long flags;
+diff --git a/fs/smb/smbdirect/connect.c b/fs/smb/smbdirect/connect.c
+index 98ee25c0c334..abd98f5d8f76 100644
+--- a/fs/smb/smbdirect/connect.c
++++ b/fs/smb/smbdirect/connect.c
+@@ -507,6 +507,18 @@ static int smbdirect_connect_negotiate_start(struct smbdirect_socket *sc)
+ 		send_io->sge[0].length,
+ 		send_io->sge[0].lkey);
  
++	/*
++	 * Start with the negotiate timeout and SMBDIRECT_KEEPALIVE_PENDING
++	 * so that the timer will cause a disconnect.
++	 *
++	 * This needs to happen before recv_io is posted, as
++	 * smbdirect_connect_negotiate_recv_work() changes both once the
++	 * response arrived.
++	 */
++	sc->idle.keepalive = SMBDIRECT_KEEPALIVE_PENDING;
++	mod_delayed_work(sc->workqueues.idle, &sc->idle.timer_work,
++			 msecs_to_jiffies(sp->negotiate_timeout_msec));
++
  	/*
-@@ -812,6 +813,19 @@ static int smbdirect_accept_rdma_event_handler(struct rdma_cm_id *id,
- 	case RDMA_CM_EVENT_ESTABLISHED:
- 		smbdirect_connection_rdma_established(sc);
+ 	 * Now post the recv_io buffer in order to get
+ 	 * the negotiate response
+@@ -536,14 +548,6 @@ static int smbdirect_connect_negotiate_start(struct smbdirect_socket *sc)
+ 		goto post_send_wr_failed;
+ 	}
  
-+		/*
-+		 * With iWARP, responder_resources is the number of RDMA READs
-+		 * that we can start. erdma leaves both values at 0. Set this
-+		 * before the status changes, the negotiation can start then.
-+		 */
-+		if (rdma_protocol_iwarp(id->device, id->port_num) &&
-+		    event->param.conn.initiator_depth &&
-+		    !event->param.conn.responder_resources) {
-+			smbdirect_log_rdma_event(sc, SMBDIRECT_LOG_INFO,
-+						 "peer accepts no RDMA READs\n");
-+			sp->initiator_depth = 0;
-+		}
-+
- 		/*
- 		 * Some drivers (at least mlx5_ib and irdma) might post a
- 		 * recv completion before RDMA_CM_EVENT_ESTABLISHED,
-diff --git a/fs/smb/smbdirect/rw.c b/fs/smb/smbdirect/rw.c
-index 515c0437e085..56a0bd954740 100644
---- a/fs/smb/smbdirect/rw.c
-+++ b/fs/smb/smbdirect/rw.c
-@@ -133,6 +133,10 @@ int smbdirect_connection_rdma_xmit(struct smbdirect_socket *sc,
- 	if (buf_len > sp->max_read_write_size)
- 		return -EINVAL;
+-	/*
+-	 * start with the negotiate timeout and SMBDIRECT_KEEPALIVE_PENDING
+-	 * so that the timer will cause a disconnect.
+-	 */
+-	sc->idle.keepalive = SMBDIRECT_KEEPALIVE_PENDING;
+-	mod_delayed_work(sc->workqueues.idle, &sc->idle.timer_work,
+-			 msecs_to_jiffies(sp->negotiate_timeout_msec));
+-
+ 	return 0;
  
-+	/* The device can't start an RDMA READ on this connection */
-+	if (is_read && !sp->initiator_depth)
-+		return -EINVAL;
-+
- 	/* calculate needed credits */
- 	credits_needed = 0;
- 	desc_buf = buf;
-diff --git a/include/linux/smbdirect.h b/include/linux/smbdirect.h
-index 61fa5f34ded7..f6c91b15e340 100644
---- a/include/linux/smbdirect.h
-+++ b/include/linux/smbdirect.h
-@@ -31,7 +31,7 @@ struct smbdirect_socket_parameters {
- 	__u32 resolve_route_timeout_msec;
- 	__u32 rdma_connect_timeout_msec;
- 	__u32 negotiate_timeout_msec;
--	__u16 initiator_depth;     /* limited to U8_MAX */
-+	__u16 initiator_depth;     /* limited to U8_MAX, 0 means no RDMA READs */
- 	__u16 responder_resources; /* limited to U8_MAX */
- 	__u16 recv_credit_max;
- 	__u16 send_credit_target;
+ post_send_wr_failed:
 -- 
 2.47.3
 
