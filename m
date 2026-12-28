@@ -1,98 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798459157;
-	b=rs4Mq4u1K/XXdCVG3IDP2NxiNscjd9AVZGDaiWI4dn6cmwj7bINk4AaCHZY93jtwxl8n
-	 2I1chBMmFWYQk2x62sWSiy+7y/vKxMHGsDU3ABb95eL9Z/LdjPLtYTDvInPdvmeBM31QM
-	 wnjfTR61fK3d8p6crBOMhtWSb/UeWQU7PFzmPqLNQKusie5DnSDISFavRFQATeuC0LaER
-	 /uC2eisYDis/xx9CaI9UOnP1zgu5qLeuurU1IBl7jkI7J+mF6ZTdFoyxN8HA+EF6298mq
-	 w/nirbwhYJl6wb9neY7qaetrLZis663COisr7OYXxA5n6Ups3KkIUViHWy3nTS/MsXA==
+	t=1798459276;
+	b=I3KAZfaAUdZWzAypfaMWYAT58MtDucRDjVOCtLKslyN6qJ1TWXnYJBJTbetbM/S7mbFB
+	 MOcS9Vb7gNbHFcr3/InV7yYcsAAX2BxM8hciCaYGYFcGVXfrtXBvl6aLQ7EccBI+RTAAd
+	 Brw+p79Hh4Vtol6wi0J2BD/rKYdaRxQUR9pJyNr3gS2+elDpZ+pJ3f1YYmPZXW5Okie0i
+	 w1s9RD5Xltx7bLFJV3UVhpVTdCTWfTyreF8JkFnDzSVN2NupSpd1uTTLDD+/clgz9im3Y
+	 8qS6AsHMdRohFpNdPx22Z7GVAsvMPLsGN7x3nLTmAN9wy+6M1Lb3VPI09wAORDex/rQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798459157;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798459276;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ovbuFXERfK1oaGx0JhEpYCc3Ep4xauP/ilG573aepYM=;
-	b=Ga5RgKDHR7rKQS0tcQb0dpx/w3O8xAIkcffF/3myqREUB4hzSKJ+sAE6/P5ZI7zW90aZ
-	 aYRgpXSF1Itw/bIeCiWOjXDNWYCDW+IpQyB49meThUzVwdlPNhcwl67vvcK9GatmTkhDN
-	 LMnJ3Kh1Sho1z20b4GN6NTalhvOSuiAki0aoga6Gq07H3QnQvVeJXveiw5I16U9vPPAlF
-	 DN+bb8dGWrvW4rFNelP2BeijZvagVhgBwtNk9NsfpgRt5POBmUWuMxkRKnKfefaaLZdiy
-	 kOCLNO2n9s/WXBmAwfYIvcIu/2x2fhfnVsYIvj69nY8FVrM5EPJquk7UhfG3jdyXsbw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=qoGpK6H2zOl1JEljbaxO5knFIADC0uKpiQigDPDjWJY=;
+	b=YtIufnNGHfl9XJtd8qeS8/24tknggqF5gvdLalKD4xeWmfJSuSAry/0sFLYE1Dzq50J2
+	 QsMkPtofMC9NiYMVhDyUeCHI3lMgT5fPL84Y5OFsdVxOqxpTaWk5EimE8hduQYcs27JeV
+	 gs8ERhRpeCE6xcY1uXGa4G8RiNLLknLAti8VmZUnaIApjOj5pyAcekN1DuX/tRBm/Pbtj
+	 e2xupcuoLPtWPsiFHUYzf4+GJEcufzDEEbr1iyCOxXBr0qeyGzIJaj3RHfU1WyzQDkGLN
+	 St0sW1HyubaLdUtnLE1S1p2JZfXzzPZsZAvsoFHJnlvWLBIUN0qhETcrnPNwVKuh8lA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dDhXDf6H;
-	arc=none smtp.remote-ip=209.85.214.177
-Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NWtkNkb0;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C7F2606A31F
-	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 11:59:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C7F2606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C8E1606A687
+	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 12:01:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C8E1606A687
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dDhXDf6H
-Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f7470ce351so49127355ad.1
-        for <stable@vger.kernel.org>; Mon, 28 Dec 2026 03:59:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NWtkNkb0
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bdbf05de88so38346725e9.2
+        for <stable@vger.kernel.org>; Mon, 28 Dec 2026 04:01:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798459156; x=1799063956; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ovbuFXERfK1oaGx0JhEpYCc3Ep4xauP/ilG573aepYM=;
-        b=dDhXDf6HLWiEMn/mhuiCVCq2DBuW5tzdXPDXC+eGANFkiIpuJC5fs4E77rn0MqxaVV
-         Hu+RR0oGcGWPPUZTsjPGSgK+zOtoxMsFembW9k+Q1/3u7MjDU3hqnXdCEQau/ZuoiUQ1
-         Pai0QQYff/ia+A/sU4vjjf8reJpXMZ2KQ4Q2ZK7R8zPB0otAq2344Yeg82TKIxBAoIJL
-         ewMf3gGGz5j1jCUqqu6535rP1GBE+z1tUL7hi1py6k1ODGyGloi8y9gOm/+l9uZdNA3y
-         kTjvCvQ/BVbSmR+hvAN8w3Lxvmj2rX8L73+JGwcQ87PMmXloNy56MNcpsV7KtKo8s4tX
-         jf+w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798459156; x=1799063956;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798459273; x=1799064073; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ovbuFXERfK1oaGx0JhEpYCc3Ep4xauP/ilG573aepYM=;
-        b=v6tjMKEu5SgKSjE58NVgsn70Gr3/VWwUbq8wtK0AcLqnDkitFHjlIO3RpAAdGrwLR5
-         W50rxvidAgOFjFQ+DLFykfd+cFAiUzdW3yTQdGtVOcK3QrM13u3bBE8IRJElEg5MVq21
-         H/koYdw1Yxhl2J1nrhXEDbMmMxVwBBa7rZujMuIVXxznGLYiqDSsalhlajsSziGVu2mt
-         XST3Ss/esTuFUuaMRyQbXH09l6BZIVRK1okseX3MLAg5rbOaeeVAl00im8/Icu6rb86k
-         roRzMYKFi8WFQn4/IPo72ojUG/S8YZjODDfLO2WHc/OSlAUUztoi7Mb6UocPq+em86pC
-         FMKw==
-X-Forwarded-Encrypted: i=1; AL+hErHjAewv08Y09wiar5c5nli6lsuACc03yq6FzDFGOefGwGedHdkzS9oc5igdDOgb7szzA9cCYAg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGL2lKO2JCtqoEVRv09/acgA1wGxItsmnVGsMeXuS6Gjzjqvz11
-	5TMpQzbZOzpZmHR8TcKHRn5gAwUiUXbjDfx5NxMB3Mci5zWbfwzobbum
-X-Gm-Gg: AZFdTZeevwEudodHuncwMQuk9ZAvhsgPXDKvMd3fANusIYVT0GeMLSEGsXs4UGUDnM9
-	qqC+Edpb/xX9piAVeHoEZlWbWzKV7JbV4kvqmpdIAIbMJg6wr/lSoFUM/tVaLUn2ChW4y/tB7zM
-	mMG0SWl8oqufWQl1Rmr11RN5ejDVsneiDTD1YUltY0rVYUhoOZ6EsHWs1HyYHJD3nMqCvl/zX1x
-	38Pv0SKkEbd4Rjj4L+lCtflvxRNrn53YC0JJI5bOZ9id2KDJARA5DpirFRW0DQYkQejTtVftiB8
-	121bimAQjsXIadZaErlxm976KZPYXcUx9qLRCLUvEy5VBDc+zqhnlNlB8OYNROkTitMJEfSrYR5
-	vqFXbKkfV9b3M3+AGjheLnbb7fKmIyc9H5Rz41VQF+vJYAD4Oi8rpX9fe7qtlt0k0LWl/hVSxqi
-	6eS4gmLRdMWpdmgvPzeF88vILgadRiuDSzPgKBMuExARvCwAi4aw+jjKUtoUB6K4FD0vik22I4n
-	gDx9ders/s1wuGtsJHEQjlC8R44PwbWU6sKw5YIHPDHM3POs6jivC8BiF8w+itqT28xIiERcVgl
-	k5Ky4YS5FYg7e7aoSQpZu8pw8Y2LpCX//NKwd9AlfTVtydF08xDcZPUD7/wQssMvvLvhu0ZGZu3
-	3NPj/Mk3xxsc=
-X-Received: by 2002:a17:902:cf12:b0:2ed:472:b9d6 with SMTP id d9443c01a7336-2f77210dc02mr181890145ad.2.1798459156477;
-        Mon, 28 Dec 2026 03:59:16 -0800 (PST)
-Received: from WIN-3OK2JT0I48R ([124.56.48.153])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a51c09dsm181929465ad.59.2026.12.28.03.59.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 03:59:16 -0800 (PST)
-From: Minjun Choi <sbfmt06@gmail.com>
-To: Jay Vosburgh <jv@jvosburgh.net>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Shmulik Ladkani <shmulik.ladkani@gmail.com>,
-	netdev@vger.kernel.org,
-	Minjun Choi <sbfmt06@gmail.com>,
+        bh=qoGpK6H2zOl1JEljbaxO5knFIADC0uKpiQigDPDjWJY=;
+        b=NWtkNkb0Yl2bn0NLZa2HyV2LHArZJiiU4ShNGmEV1sOBsbXkbx6C9tiF3IM8pkuQ1l
+         LIoudHuahS3Pw2yHhg+BvzL8uAsKL/IKnpWqfOtO4DCvmCCAzcbrRF8hjktG4KxeEP7O
+         IsUdXKNciswFOmAGXWOTKTxZy1ULlYpeZcPTSmkVdrHvW8asSaV7Sc6Yy3X0gzY49Hyj
+         Oq8EVELfqh1aM+z6ftuIN/wVGKlTWiN6vC47Gqh6SY+An3VSBI+FIRBaQJVQc9IDRW1g
+         Wwvkxkaww9H8XeM3oYIBpGApCxJwO5R9IyhpHs11epXNE9bbQAYifvDULYHu8NFIWlXS
+         wBtQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798459273; x=1799064073;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=qoGpK6H2zOl1JEljbaxO5knFIADC0uKpiQigDPDjWJY=;
+        b=U3kEZ6T5ryEO0roO2TuTzMBld3no5d5r1as2dfAUP97bPsZkqtAjVzySTuTOWH+Gvw
+         ckjJ7lBQF0PVuaWcLuKdUJ/yM4duO6Cs/bleqlQ0/7ygeIxqURY2313MB9tDKmLB14Fw
+         sPDopUAp5b3eNEEvLWLUY26S/Vilg54DzKp9HktHmqS+kH0z3TPAlRRRo8kOKL24+F0U
+         F/azjq1EEknPDn8b+tlZi4SqGTymhYKVjymNQIexwJWbJQINGnbFL/Key003scuFo6dd
+         wCItVmg1LDRCRyrNooMgrBMeBdgCt4K1rGU8SXO4uX6EpHeUx6F9NM6IIn6tPRNCQjSw
+         C/RQ==
+X-Forwarded-Encrypted: i=1; AL+hErGWte+s6gLmMPJBUyDZSOh2WRNgRknaiXoG2Lc7ahQZXnyZiiFDHH5scMNtqjdfSW5DiNYvBdA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE9SEWt6Cv0ykB0XZrjwke5BaFxTi7QbZYmLUnGvg9qdhEuRXj1
+	GkKPHkbFU0HJCvWJu5RXJcd3c3wvQTfVHn6kGPub+k9MPMDkatwBIxCO
+X-Gm-Gg: AZFdTZeZAPwZ20q2o5QjR20//oTvBCtsdsOSLzdK0F5fupZrelyEmKaaKfgdTjkq0t8
+	yLX5uETT/WBq8bt0pvqGoB47G2wdYcqV9cTnWHAj6TQaTB8cLKTV+lfZvZsYEVXsKKfLFYnu9OY
+	ho7lXcdVyXpS12fyAaU0XuUElI+dD+SQ7pEmZsdFHRZQK7FtDKrkQ7eTwgbSLTTMNR+09gvokF3
+	tJM863s7xil0bKTu2rCnLUr7sTif2cEtaT+K4vvuRu5CG/omNOW15xKxfKFN4WsvvvYgAt1r4aV
+	5fA/ZyEyq6994mfbdAuZkXup3LjoXTv8lMFFQ9Za31yOIRYEKEL+lCJA6UtbmeUsYfss+g4nLph
+	fllX4De53c25R+3Q2Ety/ZxHFuJpnqYkCMAfxjn+JhA4RiS3x0e5yekiEEcOdme/Gu5amQCXMbR
+	T12gag1tE/BNZ9qWkQZonkvOMmfPVJ+aT0G2Djj0CnPC5DVqLG8BmALHp4nwYlW2tNE4ELcExIv
+	HDPLg0T2HVKXySkjfrx5U9kkoFnZRun42kwEhlOSexvEq4EKNYbTo2vwS7tJ/kpkqV0HBuurFFm
+	YeaNCXiGtrXL26wn+x/M2PxmqLzKXiPey29PuFVqTAmkCeCtkg8cTdFoc5hbo0GyQ9ATWZth/eR
+	xrfCTS7ap1nzQ290D/8v0QAdhnjoMQCBJdPhl74na6DFtJqLhTOBF/lryWCF110hot8AUlZ+ItJ
+	pHegXFfcXbk79gTC4aOjkr9YC7/alUYKM9ilHYVS2/CVGae7BEolZ0SUhS0Gli4QYp98OrNlehI
+	JM=
+X-Received: by 2002:a05:600c:4f4c:b0:4bf:341a:a8 with SMTP id 5b1f17b1804b1-4bf341a0169mr65416725e9.28.1798459273461;
+        Mon, 28 Dec 2026 04:01:13 -0800 (PST)
+Received: from localhost.localdomain (dynamic-2a00-1028-8388-a84e-1573-e1f4-a2fa-9031.ipv6.o2.cz. [2a00:1028:8388:a84e:1573:e1f4:a2fa:9031])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda46af74bsm482248735e9.2.2026.12.28.04.01.12
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 28 Dec 2026 04:01:13 -0800 (PST)
+From: Josef Schlehofer <pepe.schlehofer@gmail.com>
+To: Hari Bathini <hbathini@linux.ibm.com>,
+	Christophe Leroy <chleroy@kernel.org>,
+	Naveen N Rao <naveen@kernel.org>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>
+Cc: Nicholas Piggin <npiggin@gmail.com>,
+	Ritesh Harjani <ritesh.list@gmail.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Lukas Stockner <lukas@lukasstockner.de>,
+	linuxppc-dev@lists.ozlabs.org,
+	bpf@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH net] bonding: don't write to a missing Ethernet header
-Date: Mon, 28 Dec 2026 20:57:54 +0900
-Message-ID: <20261228115754.1007-1-sbfmt06@gmail.com>
-X-Mailer: git-send-email 2.56.1.windows.2
+Subject: [PATCH 1/4] powerpc32/bpf: Always extend the sign in BPF_MEMSX loads
+Date: Mon, 28 Dec 2026 13:01:07 +0100
+Message-ID: <20261228120110.57898-2-pepe.schlehofer@gmail.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261228120110.57898-1-pepe.schlehofer@gmail.com>
+References: <20261228120110.57898-1-pepe.schlehofer@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,102 +122,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In balance-tlb and balance-alb mode, bond_do_alb_xmit() writes the address
-of the slave to the source address in the packet. In balance-alb mode and
-as a bridge port, bond_handle_frame() writes the address of the bond to
-the destination address. Both don't check that the packet has an Ethernet
-header.
+The JIT sets the upper half of the destination register only when the
+verifier does not insert zero extensions. But BPF_MEMSX is a 64-bit load,
+so the verifier never inserts anything for it and the upper half keeps
+an old value.
 
-act_mirred can redirect packets from a device without link layer header,
-for example an ip6gre tunnel, to a bond or to the ingress of a slave. If
-the linear part of such a packet has only a few bytes left before
-skb->end, the address is written to struct skb_shared_info. It can
-overwrite nr_frags, and skb_release_data() then releases whatever is in
-frags[], which is not initialized:
+Always extend the sign.
 
-  BUG: kernel NULL pointer dereference, address: 0000000000000008
-  RIP: 0010:skb_release_data+0xc8/0x200
-   consume_skb
-   dummy_xmit
-   dev_hard_start_xmit
-   __dev_queue_xmit
-   bond_dev_queue_xmit
-   bond_do_alb_xmit
-   bond_tlb_xmit
-   __bond_start_xmit
-   bond_start_xmit
-   dev_hard_start_xmit
-   __dev_queue_xmit
-   tcf_mirred_to_dev
-  Kernel panic - not syncing: Fatal exception in interrupt
-
-An unprivileged user can do this in a user and network namespace.
-
-Drop packets that are too short for an Ethernet header when they are sent,
-like other Ethernet devices do. When they are received, leave a packet
-without Ethernet header as it is.
-
-The bug was found, and this fix and changelog were written, with the help
-of an AI assistant (Claude). It was tested in QEMU on x86-64: the
-reproducers for both directions do not crash the kernel anymore, and ping
-still works over bonds in both modes, also with a balance-alb bond as
-bridge port.
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Fixes: 53592b364001 ("net/sched: act_mirred: Implement ingress actions")
+Fixes: 8ecf3c1dab1c ("powerpc/bpf/32: Fix failing test_bpf tests")
 Cc: stable@vger.kernel.org
-Signed-off-by: Minjun Choi <sbfmt06@gmail.com>
+Signed-off-by: Josef Schlehofer <pepe.schlehofer@gmail.com>
 ---
-The reproducer is not posted here, I send it to the maintainers separately.
+ arch/powerpc/net/bpf_jit_comp32.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-act_mirred itself can't refuse these packets: redirecting packets without a
-link layer header to an Ethernet device is a normal setup, for example from
-ppp to ifb.
-
-The bridge has a similar bug, I send that fix separately.
-
- drivers/net/bonding/bond_alb.c  | 6 ++++++
- drivers/net/bonding/bond_main.c | 3 ++-
- 2 files changed, 8 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/net/bonding/bond_alb.c b/drivers/net/bonding/bond_alb.c
-index a5a0f19a22a..6cec7148fc0 100644
---- a/drivers/net/bonding/bond_alb.c
-+++ b/drivers/net/bonding/bond_alb.c
-@@ -1437,6 +1437,9 @@ netdev_tx_t bond_tlb_xmit(struct sk_buff *skb, struct net_device *bond_dev)
- 	struct bonding *bond = netdev_priv(bond_dev);
- 	struct slave *tx_slave;
+diff --git a/arch/powerpc/net/bpf_jit_comp32.c b/arch/powerpc/net/bpf_jit_comp32.c
+index f5b9441cf46a..8b842642c05d 100644
+--- a/arch/powerpc/net/bpf_jit_comp32.c
++++ b/arch/powerpc/net/bpf_jit_comp32.c
+@@ -1078,8 +1078,7 @@ int bpf_jit_build_body(struct bpf_prog *fp, u32 *image, u32 *fimage, struct code
+ 					EMIT(PPC_RAW_LWZ(dst_reg, src_reg, off));
+ 					break;
+ 				}
+-				if (!fp->aux->verifier_zext)
+-					EMIT(PPC_RAW_SRAWI(dst_reg_h, dst_reg, 31));
++				EMIT(PPC_RAW_SRAWI(dst_reg_h, dst_reg, 31));
  
-+	if (unlikely(!pskb_may_pull(skb, ETH_HLEN)))
-+		return bond_tx_drop(bond_dev, skb);
-+
- 	tx_slave = bond_xmit_tlb_slave_get(bond, skb);
- 	return bond_do_alb_xmit(skb, bond, tx_slave);
- }
-@@ -1550,6 +1553,9 @@ netdev_tx_t bond_alb_xmit(struct sk_buff *skb, struct net_device *bond_dev)
- 	struct bonding *bond = netdev_priv(bond_dev);
- 	struct slave *tx_slave = NULL;
- 
-+	if (unlikely(!pskb_may_pull(skb, ETH_HLEN)))
-+		return bond_tx_drop(bond_dev, skb);
-+
- 	tx_slave = bond_xmit_alb_slave_get(bond, skb);
- 	return bond_do_alb_xmit(skb, bond, tx_slave);
- }
-diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
-index 649741a9d8b..9b5b3b5c0a4 100644
---- a/drivers/net/bonding/bond_main.c
-+++ b/drivers/net/bonding/bond_main.c
-@@ -1648,7 +1648,8 @@ static rx_handler_result_t bond_handle_frame(struct sk_buff **pskb)
- 
- 	if (BOND_MODE(bond) == BOND_MODE_ALB &&
- 	    netif_is_bridge_port(bond->dev) &&
--	    skb->pkt_type == PACKET_HOST) {
-+	    skb->pkt_type == PACKET_HOST &&
-+	    skb->data - skb_mac_header(skb) >= ETH_HLEN) {
- 
- 		if (unlikely(skb_cow_head(skb,
- 					  skb->data - skb_mac_header(skb)))) {
+ 			} else {
+ 				switch (size) {
 -- 
-2.43.0
+2.54.0 (Apple Git-157)
 
