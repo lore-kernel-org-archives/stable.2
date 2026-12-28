@@ -1,100 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.179
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.175
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798477253;
-	b=RqdH9KUTjHp34+3Xo2tjmzHlyry/x97jgt1Pyd+dleYRDRqMZxN4AM98a7CO8JCWvt16
-	 qLhPFIsKHOlz90juf122IHpoHT6oDU696JtnkA7hlxlPxXQ/d+jaeQn76x2+gQlKKhITY
-	 6RfZc9dUKT4cvWSC99G8+1YNYQcd49XE0CQ3LzlUR4cMC8WTCP9btPt+ohWIgOznjv/Gm
-	 0RT2lsQAm2JVbnTeNwbeUxFlOdrp3C19WLLx2tPekq70zUw0TmWGgJk7sPoK7/V+4Nbkq
-	 YxKsRiSPN+qfNTIpAsd3B2uyJx/Q73NJXADpaeiRuGauTQDbSgmHRoGFjkD6VkxIrNA==
+	t=1798477275;
+	b=fUyZuPVcK1ErsTbkjs5S0wcqPl5rr13Cosy0eE7Azy3GGhCAzhdfncITUqTnBLSIsOS4
+	 wkQJUMCYXfDnuH/q0WGA1X2mfyIVDMxEg70bJukBAe1ckd2BIyxx+cippxP5GkwGakTQI
+	 EvIozrxYV9h1muRmJTG9TWNupdsz6irdg5UtwelJMWRB5c+bY+mnz0wOhdXl3YlA4mQY/
+	 1l6AmR9dqG2puGuQmhzt6PZ1W9JysWW2bWz6ZeL1fRwuHYwVZARl9U+qxC3y05pwVy01q
+	 8lDbyBkb8+KqUvnCq9L6IPNAb30FU9N5JFvM3DumNvWIFIeoAiCtOqbc6iJR71ritAA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798477253;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798477275;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:MIME-Version:
-	 Received:Received:Received:From:X-Google-Nh-Sender:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=Z/PfGo9Og6UCLWnjXUm+vxYMOEEJCUuNK21ud3j3VBU=;
-	b=gVabv6vTdWoY2XDmOwSE/JGdR8iSm3PHVdTEN0W5J29R4aedWM2QRD8MwIaTZLS/c/Y4
-	 CT3LC0F67XFoq+OUgS7FUK0dPn/HVs+FoHzHWbfP8HMMPDEW+YNtfjgQ0xgBrZwHVDXHP
-	 07GxCVQp/VKFsgrMdyEEm++l6EFrtzjUmaKwKCLNnheu7/UMqi2tZL24CIoRDjLR9G7FV
-	 fT0vsjEJLqZNV7RppOyHiqc+l93zPXAIzmXbBYwgRt18QPOlgW5dmQzaKWjVKLwt7tdD6
-	 EiCVGJqqN+poMpGMjX5T47u3T6OGf7YJH7qcbjI+w8FLg3M74WSpQt7poNKXi5b8kVw==
+	 Received:From:X-Google-Nh-Sender:Date:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=TwZJYwpgSl3NqrbUsrdjRUdiobII+r5WPp+2tiA/Ni8=;
+	b=rZqYU2aOWWZ5LgHFzMnyf+1BHP69YsHgvgl6Mw2eZ25QydkR/v/hFzds/UskhL+uX5/I
+	 jkxDAKg8RkC8S1zzdgjXPhLlYDFWZQYJTvv9bj03QadW+yj1hkzyzcV6BiIwMoUae2NKp
+	 HmKHD7ftLitesXAK7Ck5z4s19t02Sz2kOsg02F1FwqjhsZ9cgvFtZjyGq+cNwtRxEn8D3
+	 HronPVoBZckvvH6JQeUYp+VCRrG0AkB1Rfc1h8zX7RP2A5+DswgZMoY2ODXEME9yXgpuJ
+	 JKlVs95JB4b1eKJKK3Xvsw/KRIh/uXr7HmBK7+Z2svIxFABluz3L1qd/U9ruJGfSqQw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WHGn4a0Y;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.179
-Received: from mail-qk1-f179.google.com (mail-qk1-f179.google.com [209.85.222.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pR8biuIg;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.175
+Received: from mail-qk1-f175.google.com (mail-qk1-f175.google.com [209.85.222.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B5FA606A682
-	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 17:00:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B5FA606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA338606A335
+	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 17:01:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA338606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WHGn4a0Y
-Received: by mail-qk1-f179.google.com with SMTP id af79cd13be357-954564905e3so666938585a.3
-        for <stable@vger.kernel.org>; Mon, 28 Dec 2026 09:00:52 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798477251; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pR8biuIg
+Received: by mail-qk1-f175.google.com with SMTP id af79cd13be357-953962ef897so540829285a.2
+        for <stable@vger.kernel.org>; Mon, 28 Dec 2026 09:01:14 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798477274; cv=none;
         d=google.com; s=arc-20260327;
-        b=ajVMauI4BHu7/GPc3o3HIH9aXG21Cl/PyEBsScuhjk22tjpIYLZFKEJf4dspRVzktS
-         Ht3/VLmHyGgRV/67h2+sf5JIWGeZJjMNN4RDv/b0XVtoiuHfy5Pc4pqcvqdTrOvxjYu4
-         obVH3rgCmYzutizVYZJO7ntiKTatKo6sCAEHc6EzFJsDjqaFsxDw2WEXJiApz/6w+6rS
-         pigRjXG1eNGpyZCI7889WRuXfdgB91BHQNIxvs1jk60jazGkW+WRw3ebghK41yNtiyqV
-         NVBHENid5qgOMtXyqd1HEfgTDaF+lSQ+wNEoM0LYr+F9Pv8nyeHkMWCfEQR3MerlG+CW
-         NQqw==
+        b=isA5Qd136e1BuRS7vWckfjSjzF/3lyC4O/R76MXP8LE62hA5rUTAGgdzCxqCAMH2dO
+         MBDUp7lnFAtiHY3LrNVVemWx/BjKi8f+wN+9kPkeykDTws221whb04+mxWdQSghGEIcQ
+         nbQNns/HyHNHMQafjlW/NCLzpbF8zojuF9scOj9qFketKR0zHlpF8+e7BbdWNQnzmhTK
+         JCc0fKjvBlmsP3HBy0VwWnX5lU6L1I3AFVACQhV8kt6aoC0+pa8lmmY2jCIfwvSYjMTw
+         wc6ztPb3z/ByprY8wEhuv7mNw4S2+0g5S69SqxYKUdhIsVyXhsvxl1rf/hu02zVwoALz
+         2JaA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=Z/PfGo9Og6UCLWnjXUm+vxYMOEEJCUuNK21ud3j3VBU=;
-        fh=6KahVFbKFwy9sB6/edCggM0lo7wllasAfoT4cbHo9SY=;
-        b=nH5g1aIePO6BUSzxS1mbYQhu4SY3yyJlZu2s/XLCSRs9zHfoXFq20dagT0eqY0bdN/
-         BsahEFmfp3bEbe6ayva+IUfMS7Dvk3pcZ6UbdxHNI2UBcZ2m//ip4H+3gwz82ryBR06f
-         Ex/OMsce/EmK0LAqYRlCs4CsVnBlfwgjrnV9fOEF0BhzFXCMS9OR8pmyPVFCp4XHiyXa
-         d1Szjl1oy5fifzUEnMLlEEG2YV5ykr2PeHmBbu4vjqENl2o7xttBlhXZd2bSaJWpDoeU
-         BcJYZiNADd4CSCCkSHKbiJYKlHDcmw40bv9QYe8QjT8w3z5OkRnUPGQNh7BS+RUgMeuJ
-         C4Sg==;
+        bh=TwZJYwpgSl3NqrbUsrdjRUdiobII+r5WPp+2tiA/Ni8=;
+        fh=YTjqrpg+l3SNBYpH9RWPBXe5gpmTSTFqoMRtT8Q0tck=;
+        b=NwiH0VU7NdZjBcB8UwM43sx901uQ4p0rjoLVZ1ELItUPUKM1iQMKAo1lgYawaH3FiS
+         XIQLwf9tC3HoJaOSN4RxdBx7L5oP6VhKANXTkNBhNUjETk7sRioeJon5f4YgdSFzMlcx
+         7lSUZLVhLk6k1bHfQVwz+AwOApwRmZGOmVdGfAGRqITaBg5jH42K93j5N0m1vnVCcRJ4
+         pgaiVFVwfenq5E6OUh8EYMBwdd2YOobq/mKB7NLFJWzhU71odhARhdNb7jOoVYImW9QD
+         jQW1UmE6xKsv4wJPCWZcq//4u9ON+E29tzICTFU8xULSJ6TC57GM8dbAZzVpJMmFilnP
+         EUQw==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798477251; x=1799082051; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798477274; x=1799082074; darn=vger.kernel.org;
         h=content-type:cc:to:subject:message-id:date:from:mime-version:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Z/PfGo9Og6UCLWnjXUm+vxYMOEEJCUuNK21ud3j3VBU=;
-        b=WHGn4a0YmEu3I/k9dW7RkY3GaT3mKZGUbjiJdY4vlQpq0VjovCUpb/hGAXkthFai8b
-         UAqar9ocVwC2XfE0mh4XP69XyAx4WSWE/4bmKvy117FM/r9IuyJJiAKtvZ3fEDVyO1hy
-         XwqfFkbNqp9UeUuDG2grNd6A4rtuZmMJ+YkRj0kWd8Hy6jTrtPYZe92LvdOAuSldyfVI
-         cXou+w6ZH31Evp3bAgpTyvxJTbPy/VlrQAxjvHqkNTjUAaMc8tZMNM1Z6/gTeUByicU2
-         NpInjPDcM2Jf5GocLVD1/nULAesN6IK6npBGAEsLv9u99jEDsGNxMaxMJqMoo1sFF1lg
-         KHeQ==
+        bh=TwZJYwpgSl3NqrbUsrdjRUdiobII+r5WPp+2tiA/Ni8=;
+        b=pR8biuIg3Io9pK0EDzsydj90bPsmlceMFe7XiTQq8iVjR7cE89MPD4jFrzUMThaOAb
+         bWwegi5tZAlplpFinWhcu0xeyqlmKHOQzXdAcw6ggPTdGyqaprbXE3PyXZsBHoDGpeWY
+         0979XVekntpbT5DRV6ZaUEK6Brp48RN0VQfw5BLq6Gx/FlcMUT1pExnO9uRz3LjOSf2X
+         AhSl6htE5OHDzDslZvBctDLD5bXzEcID3GPHCs8Mh4EVFVnR8ZC61leb2S+tzHMqgZJm
+         NuIcRnXHU68WyYKULoSB6TsmK/PsoZQQkzJ4jpbTODMSnd/lcvtLAqmkeVU0gBtFiqVE
+         WX4A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798477251; x=1799082051;
+        d=1e100.net; s=20260707; t=1798477274; x=1799082074;
         h=content-type:cc:to:subject:message-id:date:from:mime-version
          :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=Z/PfGo9Og6UCLWnjXUm+vxYMOEEJCUuNK21ud3j3VBU=;
-        b=03JeTcLK1ilEEoyK/Sv6e6QPG69m5CdCdKKKI/vVHl06L238KwVvUhV0EaBt9l9vgg
-         XdR3dK+eGNELXgbt7spPSw9jNwry+WUP39MjoBGKslCMhRQjBxmmhkI+dGsaqtoPjose
-         7RlTmqM09nRFtA09bjNNMaIIPu4ip7hhCimfUmo7hX2SgU6RwR1mgdFOMaqvj9DVgH3e
-         wn8ozskiLVwvqnHeO9D/PdB26NsHfAuoTY6SBRtunVS0ZfhFHKcTTHq/Jx0kvwqbQ/Q1
-         wwMw1T3eeLpJQHB+XUWThi4xKGfx5CExbzEc71JbnNg2n7lC+0dg7gpX7BpTXzod4U+/
-         5a/w==
-X-Gm-Message-State: AB4q+uF2/BlTs5JN4l4N/7+wFxwqnvw5ZHWl6q5tgyz5be3BXR37aKWC
-	/d9stMIx8f9lwDYj2J7/jBBmkOPTU2YbwduFkSyDWO1EUsCW1BO79QArpQIca74NaPFjIqrrQn7
-	kn+HPij1qdOKc5PjZedefdZdsCuuOxn02sQwhIARbwg==
-X-Gm-Gg: AZFdTZf08Rubuq87QjzPNVBZZzvJc294cLu0n+9wvPNN+B1NnvlqOV94K6fAyduOD+R
-	Y6YgG7FvJsDD+L9wX0YztjNNUZ3X1R+uhtU/V/RzDRna/AmYmMErHSZYZDEeW+2kkZdZJf9btY9
-	9tqSagX9cHaFKIeuE2iAHnzpLqumJxgDrYQvnwaExE0+O09cNmmWe1AT0b8cHwXSbVgZSWmxwQ7
-	YEI+X/OqS+H3mBHL/pdgyY/B1AA3niyDEUVQ3T1RMdPQ+/vxi46aJEPXkx0CN0EUBCnPqAgUuHg
-	OvhxKb/W0xFxQAuBFB1kBbtDl2nkA99KC1oEpkDVSyHdGFiAMV+uK+ETQYMjqt0o6wqd8L+ha/b
-	V2VlmI/ByPCi2fCdRjNinDVJ5vq2lKKjgfjcXAFzg2Qa1stMhDMoxf90tHw==
-X-Received: by 2002:a05:620a:318a:b0:94b:c678:2882 with SMTP id
- af79cd13be357-9562c5d1e65mr3574861185a.73.1798477251134; Mon, 28 Dec 2026
- 09:00:51 -0800 (PST)
+        bh=TwZJYwpgSl3NqrbUsrdjRUdiobII+r5WPp+2tiA/Ni8=;
+        b=Zuc33YRvlK1zzl2CPYoL6cqIee4w5WS1t+OKszsMo2ju3UdbvJkQ9Pi9et3EO5KS9i
+         gb+qk+9wRcBqt/wRr+65ssM1LWNK0KvrWnWr5JnSg0N1o9ubVsQ2IGDvkbYuU7E04ws+
+         bo2PH8D17fJ/IZcJJhposbuz0EnMkw7joh6DuRYpVDDy+vQ1y9SxpO7IBLR9yZIJoTC8
+         zEJC7CCCz3D9mRRD+i3dxLDwKbgEgqytkfqFUfZjvjR7GrZNMc/26PLMSY3CUO04Esw9
+         I/oe4Zw+VABa+FVDelfzU5ZSWkAGFRkpC5S6f6J2O8M5BEuRUodbv3mVIe1Oc7ySxfED
+         xwjg==
+X-Gm-Message-State: AB4q+uHcf32VpQVpry5p8BeQHZsp1v3HqjBYNAz+tci9sICPQHZ/w+JI
+	/+O86aqfSVFYP4vC1PU3Lo+7BwgxgJqhaAFyh6WZv6vLwU8cRFRG3qh+dIpod/m1HkH9zrcv46v
+	JEBwWACcyamtQVR0EBMRTczSD44XzEYyC46RX6F4yIQ==
+X-Gm-Gg: AZFdTZddi44LXqHjkukGV0e9gMvLym/D3HC82ZOHVn7Dky624p8vJZf+OCoBlxfLy/C
+	AxLory3phWcqEb2UYVn2AUeoesE1BYXS1b4QH3W6mPLC6qUd2zXNhjCGoFNq+V1cV/PthzpodDd
+	o7GTa+7KlhgZME8+S+C5niVsZsJDXyzP+PSEE0Ij/bT9G5579xRT+33JZWx+8JYxB5sO/yOwA7E
+	Jq0YwAklHBub1QQGC594HgoHReSiss1QeZ7OMZMica0S0srpz9aSuLALSqCSep3mZ63IlS02JGh
+	KagWyLhLQNPYT8zB/iTDSztIrlb9eOjwdsMoFiHEg6OwhzWwCQJljssI/IleTrnYIkjLGnaBkBw
+	uynCeE07AAjwVkv6Vbrl/hkVhE737W9q4otfTWKKrEwjOZFn+QB+lD0O9Qg==
+X-Received: by 2002:a05:620a:2802:b0:949:b8b0:1b11 with SMTP id
+ af79cd13be357-9562af7f052mr3849194885a.44.1798477273111; Mon, 28 Dec 2026
+ 09:01:13 -0800 (PST)
 Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Mon, 28 Dec 2026 12:00:50 -0500
+ Mon, 28 Dec 2026 12:01:12 -0500
 Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Mon, 28 Dec 2026 11:57:01 -0500
+ Mon, 28 Dec 2026 11:57:05 -0500
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -105,97 +105,85 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
- Mon, 28 Dec 2026 11:44:22 -0500
-Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
- Mon, 28 Dec 2026 11:38:12 -0500
-Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
- Mon, 28 Dec 2026 11:19:13 -0500
-From: Jiawen Liu <liu1298662399@gmail.com>
-X-Google-Nh-Sender: AW_J_Ur7__6u4oOmYHh3nzNMD4fnNzDZD0tY3CJv2XHIAgvPqSUl4i7E9wBHJJILeW3gGBhwSfErWinYFOnvZ5kuLtNdKMPhtC7noB441I5KhfVQ_7FgYV5yBmZwX7AlG9TTmZRfZlogvPTyD14BusHEc8CwC7S9gXMoUgac78dS33PzBklJPaWNBG91Vzm8FGfgoRTeMXFt6UNz8jKOAAngfJ-NRDsq70dj9IUnldclA4lqit1eA-4IAXvuZFHslwhw2w
-Date: Mon, 28 Dec 2026 12:00:50 -0500
-X-Gm-Features: Aa3M54qOobp2fPBc_phLfp2noaYau2XsG0L3DkGrlz6IrU3O0TmtUQCLEqcI5wI
-Message-ID: <nh-6927f715-bf89-41db-b141-1bc0ae82a919@google.com>
-Subject: [PATCH 6.1.y] media: cec: disable delayed work before freeing an
- interrupted transmit
+ Mon, 28 Dec 2026 08:50:19 -0500
+From: liu1298662399@gmail.com
+X-Google-Nh-Sender: AW_J_Uo3e__zWsIk48eb31CFm77VWNNuKVu2O-CwhzEUTrMTMAZQgrdXg1vMLDlh6Y3ti6xplEzpGVoMM-i7rf0bnfbQwHVRvqPYHdOEUcCXPIue_GkvL3K3ebGOMwivwWSNJdmzBFYIh4aeRHkWdRaJMqOyAab6jDU3rCoK1gFZ63qK1tdxxrhxI264jnMBsihQi7KURvXWpPxOQ9KhIx4XTkAkl65I5gfTAGxEqC8dI1CK-q18KdvhCK-MItDpSPEYkw
+Date: Mon, 28 Dec 2026 12:01:12 -0500
+X-Gm-Features: Aa3M54owVjI9OU2UQZoAYtfADCgbOyddSkVouM7FUEMB3OQ_xclEAPq19Ru_O10
+Message-ID: <nh-e48c101b-64a9-4c00-8db7-4697b4a5e73f@google.com>
+Subject: [PATCH 6.1.y] staging: rtl8723bs: fix buffer over-read in rtw_update_protection
 To: stable@vger.kernel.org
-Cc: hverkuil@kernel.org, biren pandya <birenpandya@gmail.com>, dickson.wu@certik.com, 
-	linux-media@vger.kernel.org
+Cc: gregkh@linuxfoundation.org, linux-staging@lists.linux.dev, me@cipherat.com, 
+	luka.gejak@linux.dev
 Content-Type: text/plain; charset="UTF-8"
 
-From: Biren Pandya <birenpandya@gmail.com>
+From: Salman Alghamdi <me@cipherat.com>
 
-[ Upstream commit 0fbd5c2327020858c45b2d1c65775d64cdeca523 ]
+[ Upstream commit 514ab98364595007d4557ecc85d7e5f012c504d3 ]
 
-cec_transmit_msg_fh() drops adap->lock to wait for a blocking transmit in
-wait_for_completion_killable(). If that wait is interrupted by a signal,
-cancel_delayed_work_sync() can run before the CEC kthread arms the reply
-timeout via schedule_delayed_work(&data->work) in cec_transmit_done_ts().
-The work is then armed after the cancel, and the data is freed with its
-delayed_work still pending:
+rtw_update_protection() is called with a pointer offset into the
+ies buffer but the full ie_length is passed, causing a potential
+buffer over-read.
 
-  ODEBUG: free active (active state 0) object: ... hint: cec_wait_timeout
-
-Use disable_delayed_work_sync(): it cancels the work and disables it, so
-the later schedule_delayed_work() becomes a no-op and the work cannot be
-re-armed. The data is freed right after, so it need not be re-enabled.
-
-Fixes: 490d84f6d73c ("media: cec: forgot to cancel delayed work")
-Reported-by: syzbot+051024d603432b4ab395@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=051024d603432b4ab395
-Suggested-by: Hillf Danton <hdanton@sina.com>
+Fixes: e945c43df60b ("Staging: rtl8723bs: Delete dead code from
+update_current_network()")
+Fixes: d3fcee1b78a5 ("staging: rtl8723bs: fix camel case in struct
+wlan_bssid_ex")
+Reported-by: Luka Gejak <luka.gejak@linux.dev>
+Closes: https://lore.kernel.org/linux-staging/DI2H39EAAFBZ.3KI5NWN02AQ2S@linux.dev
 Cc: stable@vger.kernel.org
-Signed-off-by: Biren Pandya <birenpandya@gmail.com>
-Signed-off-by: Hans Verkuil <hverkuil+cisco@kernel.org>
-[ adapted to 6.6.y: detach blocked transmit before draining timeout ]
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
-[ jiawen: 6.1 lacks disable_delayed_work_sync(); use the 6.6.y
-  detach-and-drain backport from commit 37c32a91cd09. ]
+Signed-off-by: Salman Alghamdi <me@cipherat.com>
+Reviewed-by: Luka Gejak <luka.gejak@linux.dev>
+Link: https://patch.msgid.link/20260508222649.23989-1-me@cipherat.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+
+[ 6.1 backport: update_current_network() still has the old nested block
+  removed by e945c43df60b upstream; correct both 6.1 callers in place. ]
 Assisted-by: Codex:GPT-6
 Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
 ---
-Backport validation: A 6.1 QEMU test exercised the interrupted CEC
-transmit timeout lifecycle before and after this change.
+ drivers/staging/rtl8723bs/core/rtw_mlme.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
- drivers/media/cec/core/cec-adap.c | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/media/cec/core/cec-adap.c
-b/drivers/media/cec/core/cec-adap.c
-index dbaa2b8e5f2c..75ddfe86e36c 100644
---- a/drivers/media/cec/core/cec-adap.c
-+++ b/drivers/media/cec/core/cec-adap.c
-@@ -919,7 +919,6 @@ int cec_transmit_msg_fh(struct cec_adapter *adap,
-struct cec_msg *msg,
- 	 */
- 	mutex_unlock(&adap->lock);
- 	err = wait_for_completion_killable(&data->c);
--	cancel_delayed_work_sync(&data->work);
- 	mutex_lock(&adap->lock);
-
- 	if (err)
-@@ -936,9 +935,12 @@ int cec_transmit_msg_fh(struct cec_adapter *adap,
-struct cec_msg *msg,
- 	/* The transmit completed (possibly with an error) */
- 	*msg = data->msg;
- 	if (WARN_ON(!list_empty(&data->list)))
--		list_del(&data->list);
-+		list_del_init(&data->list);
- 	if (WARN_ON(!list_empty(&data->xfer_list)))
--		list_del(&data->xfer_list);
-+		list_del_init(&data->xfer_list);
-+	mutex_unlock(&adap->lock);
-+	cancel_delayed_work_sync(&data->work);
-+	mutex_lock(&adap->lock);
- 	kfree(data);
- 	return 0;
+diff --git a/drivers/staging/rtl8723bs/core/rtw_mlme.c
+b/drivers/staging/rtl8723bs/core/rtw_mlme.c
+index 8a83d1fedeac..9b7c33ada902 100644
+--- a/drivers/staging/rtl8723bs/core/rtw_mlme.c
++++ b/drivers/staging/rtl8723bs/core/rtw_mlme.c
+@@ -508,8 +508,11 @@ static void update_current_network(struct adapter
+*adapter, struct wlan_bssid_ex
+ 		/* if (pmlmepriv->cur_network.network.ie_length<= pnetwork->ie_length) */
+ 		{
+ 			update_network(&(pmlmepriv->cur_network.network), pnetwork, adapter, true);
++			if (pmlmepriv->cur_network.network.ie_length < sizeof(struct
+ndis_802_11_fix_ie))
++				return;
++
+ 			rtw_update_protection(adapter,
+(pmlmepriv->cur_network.network.ies) + sizeof(struct
+ndis_802_11_fix_ie),
+-									pmlmepriv->cur_network.network.ie_length);
++									pmlmepriv->cur_network.network.ie_length - sizeof(struct
+ndis_802_11_fix_ie));
+ 		}
+ 	}
  }
-@@ -1208,7 +1210,7 @@ void cec_received_msg_ts(struct cec_adapter *adap,
- 			list_del_init(&data->list);
+@@ -1138,8 +1141,11 @@ static void rtw_joinbss_update_network(struct
+adapter *padapter, struct wlan_net
+ 			break;
+ 	}
 
- 			/* Cancel the pending timeout work */
--			if (!cancel_delayed_work(&data->work)) {
-+			if (!cancel_delayed_work(&data->work) && !data->blocking) {
- 				mutex_unlock(&adap->lock);
- 				cancel_delayed_work_sync(&data->work);
- 				mutex_lock(&adap->lock);
++	if (cur_network->network.ie_length < sizeof(struct ndis_802_11_fix_ie))
++		return;
++
+ 	rtw_update_protection(padapter, (cur_network->network.ies) +
+sizeof(struct ndis_802_11_fix_ie),
+-									(cur_network->network.ie_length));
++									(cur_network->network.ie_length - sizeof(struct ndis_802_11_fix_ie)));
+
+ 	rtw_update_ht_cap(padapter, cur_network->network.ies,
+cur_network->network.ie_length, (u8)
+cur_network->network.configuration.ds_config);
+ }
+-- 
+2.34.1
