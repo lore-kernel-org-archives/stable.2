@@ -1,48 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798462009;
-	b=qlE9+xTMRouzjyv63T9t4rWbR/sOwIR1t1JzzGZ1MYY58213rzspar1Duww/Swn8Gn55
-	 mR1MQhmdhD/EUR2/4neNIredmEaQDZL2tqjvx0l3TgSn1bXz4zTY8Kp1dBTxCTziXEOhQ
-	 jVaJaQqhX402I7zld+oB1n8eMmdaqy4R4+YL5cGRwE2y82mFQ5vpX0QQOKuhF6iUd6mfF
-	 LS57f6QgJm4gjmAfiYu/9BSm9BjXHWrL//uWLT07yU8qJIo0ymounD9QdQXfXtyqH9Fm2
-	 r1dSjhJv+ftDb92Bomdj3PwpYFNJ6/TfNPBuYPxedwnD/f5FFV5APCrW2JPivgTctog==
+	t=1798462105;
+	b=utdSesg584K494q0ktWEhyYtul25/lE+D5N2d2IKMOm1gKDMjVKf2/W8eWJPfgK1CmMU
+	 yux4ODZEDgaMT5UmE/YxlZ4eVfF90tyl89Bgi/Js/A6aQcq9nNm5KeYIMI8eK6QHuZEAe
+	 auGJTvKHMBajh9Y5rSpXdsN1zg+T4PmoyZJ+yTqcsoayBX/43hmALN8SR0tAXMMK0+bux
+	 u+3uiK6882MaL7C5P9BrxYbLx7AUo+SYnSkLFByfZdued/JUX9pYVd18n04ZtYNz1FtDd
+	 oWlmuH/LlZcNaTUCBhuMpHzhWrROwCyVtIJpe2Q7Crak0z4CMD04nwK3GVZcOnnusIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798462009;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798462105;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=9/mJuAqTqDGGpRLnp1DApMAKz6G7PlyXG2M3N79BOf0=;
-	b=tNx2gFH/zOH1SnfGg/Qu67svVv+TWNd6XEjjrXRAoK0nkuCxTMjGsuM3K5dGXG6mJ4F5
-	 H7WLrpPWbE8bV40XRVc3eCYn5wiB+93YBO88NZ5b/93aisfQ/U2gX0JPOr25U9BfX2fGI
-	 xtpoSljGe1sBHdL7+HKOzLP9EjXgrUE8sgaVV8hVEwobbnDYCUDilV1ZUXta73zf8G6mm
-	 2qy+QF5/7u9Snm9jWiaGrhcOZdmmmCaDEBmMvrdkul/ECYPtVAhc2z+GVozQaL+EIezdW
-	 Nxd7UdZwK9BPA+ryHYYOBmW+GdoUXdGaVMYTcJYD5/UdrnzkgMZb2alI3HwazwWN2aA==
+	bh=hZ2ISbug98I1ja5b+AoX4dl4zmO9vkns8TawWSCmIbM=;
+	b=dj5SrYUnJox+jYNI7p8UVAICJTfGvLGBGEvpx0A/dm5vD44+GldsN3dxByGXQ2jmS1DX
+	 8gJT/WvUVpPNe/JfHcAgu9nfX8LJpZ87o1WCN1gtQULFw2tTZV73dg5ONiBCx9g8F2Q9g
+	 oP3ZhvEJOTyZ9SndS9Cz179xQ8uUXomUJkqJFNm/XcDkqVYJbo9TIKP4hrqI+Cx/J8QYq
+	 w0tFj8vHUjRsbQAVcymzt0k6t9VBwT9Xl9WvBCmX53BdACMH11gzeZQqtcFy80S99by5Y
+	 yiknUr6ETjFOqmh9IifG2FCzdwzuqv9fuBEmkVjkmsSGOZS5ukSeOt2HagefKYF4XyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=HXH8D82b;
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=K0AQY2NY;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F40A606A31F;
-	Mon, 28 Dec 2026 12:46:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F40A606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7F78606A69A;
+	Mon, 28 Dec 2026 12:48:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7F78606A69A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=HXH8D82b
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=K0AQY2NY
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version:
-	Content-Type; bh=9/mJuAqTqDGGpRLnp1DApMAKz6G7PlyXG2M3N79BOf0=;
-	b=HXH8D82bK6ZQ+vXnEpHcnRQN3B/MqfxMimMQVsyeEIeUOH3AbZMAa6uwUQ8yMz
-	crNh5umx89y2x1Y9qbxK7vZARYI1avKGNEYPjCYKjEqDltykC+o1FauHTzY+E7vF
-	Uh526mrL8BnmTVBDyVm4WuaAZzv5d9O2ewRDf/xN0d+Uc=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=hZ
+	2ISbug98I1ja5b+AoX4dl4zmO9vkns8TawWSCmIbM=; b=K0AQY2NYfpRBBdaERO
+	dgIl5nChtA4ekML6NnZeVBwaYm2viU0Mmw6oIyu0nSPzWi+m4ZL2kLU1ujXPFHYF
+	ZLjcwmPjCRBLBl8myz3fv7mBkQGrNvfgYCUoB4N2kHPfWJG13k/WfuHEgCjObrB8
+	3g/aSU597zgRJI4p4olkbGkVU=
 Received: from localhost.localdomain (unknown [])
-	by gzsmtp4 (Coremail) with SMTP id PygvCgD3P6O5WTJr6DrzOQ--.4232S2;
-	Mon, 28 Dec 2026 20:44:42 +0800 (CST)
+	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wA3FhIyWjJrOaWpRw--.3356S2;
+	Mon, 28 Dec 2026 20:46:44 +0800 (CST)
 From: River Zhou <riverzhou2000@163.com>
 To: maarten.lankhorst@linux.intel.com
 Cc: mripard@kernel.org,
@@ -67,10 +67,12 @@ Cc: mripard@kernel.org,
 	freedreno@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 0/3] drm/msm: fixes and C-PHY dual-DSI support for SM8250
-Date: Mon, 28 Dec 2026 20:44:37 +0800
-Message-ID: <river-01-drm-msm-cover-20261228@163.com>
+Subject: [PATCH 1/3] drm/msm/dpu: delete timeout timer when encoder is not busy
+Date: Mon, 28 Dec 2026 20:46:39 +0800
+Message-ID: <20261228124639.3835-1-riverzhou2000@163.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <river-01-drm-msm-cover-20261228@163.com>
+References: <river-01-drm-msm-cover-20261228@163.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -80,19 +82,46 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PygvCgD3P6O5WTJr6DrzOQ--.4232S2
-X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxU22QDUUUUU
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6xrr72syWbqMswAA3w
+X-CM-TRANSID:_____wA3FhIyWjJrOaWpRw--.3356S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7AF4xZr4xJw1xZw1rJFy8uFg_yoW8GFykpr
+	Wjg3ZxAr48XF1ay39FyF4kJa45Cws5Jay7Krs29rs3ZwnxAr1jvr9rJasxGFWUAFsrAw13
+	tFn7Aw15WF1vgrDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jy0PhUUUUU=
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6xQLD2syWjSZvwAA3q
 
-This is a corrected series containing only patches authored by River Zhou.
-The earlier mixed-author series was withdrawn.
-
-drm/msm: fixes and C-PHY dual-DSI support for SM8250
-
-Testing was done on Lenovo Legion Y700 Gen1 (TB-9707F, SM8250-AC)
-with Linux 7.3.11 and the corresponding board support.
+If the frame done IRQ arrives between dpu_encoder_kickoff() setting the
+busy bits and dpu_crtc_commit_kickoff() arming the frame done timer, the
+busy bits are already clear when the callback runs.  The timer is then
+never cancelled and later logs a spurious enc35 timeout pending, with a
+possible visual defect.  Cancel the pending timer in that path too.
 ---
+ drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c
+index 0a6be69a3..a5fa286f1 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c
+@@ -1571,6 +1571,18 @@ void dpu_encoder_frame_done_callback(
+ 			| DPU_ENCODER_FRAME_EVENT_PANEL_DEAD)) {
+ 
+ 		if (!dpu_enc->frame_busy_mask[0]) {
++			/*
++			 * dpu_crtc_commit_kickoff() marks the busy bits and
++			 * then arms the frame done timer.  If the frame done
++			 * IRQ arrives between those two steps, the busy bits
++			 * are already clear here and the timer is left running
++			 * until it fires a spurious timeout.  Cancel it now.
++			 */
++			if (atomic_read(&dpu_enc->frame_done_timeout_ms)) {
++				atomic_set(&dpu_enc->frame_done_timeout_ms, 0);
++				timer_delete(&dpu_enc->frame_done_timer);
++			}
++
+ 			/**
+ 			 * suppress frame_done without waiter,
+ 			 * likely autorefresh
+-- 
+2.43.0
 
