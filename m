@@ -1,94 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798455323;
-	b=Odcjw2fHmsZ+s35FTPONec2yMzQN2umD3MW+7C6nSN/g8dUCAmMglaNZWZQxvx9XWbur
-	 oj59kQbmL3FKK/gKin3YEtpwrOGGIBCi2grAG2D4W2W6h4O9AJbl3XdPBlhf3kG/XDhzF
-	 ipKEOdHI7RPNmk83ndWV8pJGgEFnc/OxYpWMGYrLuGU7tii/bpP/ACrOdgrbA74Krfqch
-	 Qq7OvZFBvULr6O7EY7pQR8TLs98MdxA/UUBc1lv14ICpm6t/2EUc3C3myga86fH+DWTqh
-	 0pXnJKPoGjXB6koog3LmivzoEkHBtsMCPChXNpQllyPOvoskixHRqqMl1LCPw00iFGQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798455323;
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.160.172
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1798455403;
+	b=vXdkGG6CdVqVprBd9bTnKJ3jjJ597FTFSfs5AY4kX5dJtTvwnUNtfPtA0V7h8ZaEpLBA
+	 NAn5V+C3clGkKc2CnW+hI1dpitWi0R/KgFAngbwL+19gW50icqfclwffDDLeqgmoRpiZX
+	 BwiSYe6RxNFHIBtp+I6TxJ8XxlX2PWO3Ui5BKu42BMQgItYcjXH6inKNSaEmBgooHyCJi
+	 DyIKMrLw+DOKo7oWrHzaEgOgWAN33XBrU1imkCv0OMjQ36SQaXtuOsPJN9fnvJ/vayonn
+	 yt7dK8jNS+c5Nm+VJeVhafEoiXdPBxIZs8nAiPap6w4ix0dixl7VDgB4gO9t63d06eg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798455403;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=JpkhDUwU5X4F4cChWteC6oH6MNVJuqCKFUgYe2435vI=;
-	b=huvG1X8Bo0co1mDhig2NfNUv9gMy/xSoFu0G8jaa3tJ0zxFNUcppP2QXzMQhg3Kgy98w
-	 TaWskkYi64kiXaoEvSfv1DEOC/Eq5NJHt5lTRLv7Cj/tSXw6TR9gz1fpYAjWI6lwuOZ3q
-	 GU0q92IZwOcnSbpXdoDQpP89YuR/3RPY+pztyWfAnrb+sPSP9K7FC6UvsF64NutUTFCG9
-	 hyUoshk+k0zug/ucY7pcC7fO0E6LAOKz1wRJqYwH4ukXRq6E8XruRRxodJkAtZUK32O0d
-	 +Ih8SvhuB8ckrh2j6OqRM/RIasajXbOPh88HIwctuhWd5R9E9rMf2AksKMatHTBblqQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=x21WjGoKB667O3y4eioFA+NVG88PLmjT0wfGdiowIes=;
+	b=MjaPNV1j7yjHPSMF7IHctc++m+u+9nAQE0XSbR68LnNjfsVAnV9S3kYOckOAW8ujzWaj
+	 UgUm/BAkCCPFN4+FcIDrcLFH/79k5sxxLJYrzbHqVcP/eS5HALgG/0mIEpYyx8N0nvWd1
+	 fiX80YPn3+rCCe/x/nqCJIg8OKct4l/XDFqwWdZBF/Ilp7X6UogM+XcOpdhyD9RaJU1/3
+	 e+OWjUQkxMRJuTRYsTrwRwoMe3Hoh9Gln1zBOeHJcIpONqYfMuhbuLFiz0LFOHHT9dFJB
+	 Vvtj7gdt5A4fiInenNX9sHovF7gV8/8kquITbaw52+3Lnt19v6wFquvrnO+/OY0KYOw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=raVqJFnO;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OaP1EQjn;
+	arc=fail smtp.remote-ip=209.85.160.172
+Received: from mail-qt1-f172.google.com (mail-qt1-f172.google.com [209.85.160.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3522D606A682
-	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 10:55:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3522D606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1D28606A69E
+	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 10:56:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1D28606A69E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=raVqJFnO
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bd46dde6e3so30640775e9.3
-        for <stable@vger.kernel.org>; Mon, 28 Dec 2026 02:55:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OaP1EQjn
+Received: by mail-qt1-f172.google.com with SMTP id d75a77b69052e-56076c6532dso58219891cf.0
+        for <stable@vger.kernel.org>; Mon, 28 Dec 2026 02:56:42 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798455402; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Ml6IvSyEAQ6vEjudnvPZiEHmRd4kkSy/CqMZdv0KR/Ze8sIst/1F1ZnJ5p4DdJAf/G
+         6xYJ0PPGwqFRfhlU6XulVSZ+3GNSmGNCEqT8v2ITHm1BAtMpU0KnhWNgR1oWz4HDch1k
+         Zs5tNH78MzNrUy0vpUIgkAUSH1L658Sg014HEzNZvyeaPmwd6om8vz36YyUnSPVhT0Ek
+         gNfBcmv5mhdDF3cJZTW0O2UwdJwmgYN2te087VKKRiIXTXz5SOi0bScQrVAuzeZGaH4L
+         JtZKNy3RVzfJRdMdlfM/+76MtBcF4iDNM6C94vgYt/SGTBXm2DsNa7WKbZVJyMHf5cWY
+         jDsw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=x21WjGoKB667O3y4eioFA+NVG88PLmjT0wfGdiowIes=;
+        fh=dJQEqoJmkANeVvrKwhdqLUHzF2KyWET9Y9GZYIk05bM=;
+        b=sI5m+oBIE7ZjC8m/bet5CsxWakEvUkH//QdCA8LwGQEDO3Wpp+I/BxZOtOOR24V8vI
+         CuXrKZ3VqIsXcj8KLM4umiVkGXU20u5rXuTmeu/XZSNdPc8mH98ZarXkFlCMWPwJgfZV
+         9RJGxmA1kpXPwKOY073bY9iGIw4IIjFRNeawNE7r3XCyKfjawfjZcAfGSrhmUVz+0L1z
+         P5/Zs+kbalsaXICQckU/MSJwJUyp28Y08oT6uwNz3208scChaILyTUQkfsgy+9kyGP+S
+         m61FOzJ1rAL3IDPaqHIFC2SUnRyqeHrw/1gvLIeo5Ho3rKiSios4r7XW5HkLRFWbqc/R
+         lS7g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798455321; x=1799060121; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JpkhDUwU5X4F4cChWteC6oH6MNVJuqCKFUgYe2435vI=;
-        b=raVqJFnOTlPJQACyc1/REBSR9LWd1I1pQXg3z7iS3F0HEhMw4sfkjkYFLqxHTQ1E86
-         OveoRFJWaNhpZmwmeuOcLH3Y6gf6cQ/Ig/o0NrWKXwIgb+SBetW10Le6vJ9AXaptGNJ8
-         4dfetpcU4pw8T02h+eMNM9snoO5c6+DkDH6e5mUWAaswYYh6V3+jUm4uOwUY23h/GJ/a
-         8GdRZDMpCuVqDWJ/EDjZnI+fW0+wH+D3OtkGqZ36TmpgFqSTfq2JNXkUlmGs+anpL2ob
-         G+Xil3vluye1DLhkPAgJ0BFo5t+M8oc9pGYVQoQGKFAO4ZflmwnM98NPMKpt2QYj5056
-         k4tw==
+        d=gmail.com; s=20260707; t=1798455402; x=1799060202; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=x21WjGoKB667O3y4eioFA+NVG88PLmjT0wfGdiowIes=;
+        b=OaP1EQjnqzI1uIIdGtkeJlmJ9xNigsYNZn8IEnnN1Q2i/ycWX25ge0FbG9OFHaD54C
+         Ivmxw+kLv2d7JpP7Iupr/US0dMVv15oQEZJm0N+qIxwO/ev8inluHPxSTDnqg53rwjY4
+         NvixsnA55gtwYGrAfb54rqde2Mo8la6OwQ6M4XjL0X40qKFkifuWi/6AU+yq0IKWhfd1
+         ftOpmKzeBoX1eIjw0ReRv3gPhmeaul8F4/6WKLIQWx3WEZKYRzVhSF/xf7fUFnxltbQD
+         0f6nSa6dFn24GBW9FFNBe2bx61RULLBDg9jIMPRODmWLJPIp2wgGb264HMuYsmk59vvV
+         uk5A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798455321; x=1799060121;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=JpkhDUwU5X4F4cChWteC6oH6MNVJuqCKFUgYe2435vI=;
-        b=Mh1LpEw3vBi2Z8JbvzIX3r1bAf6fETyHx+dg1ZRvzAiMyl01s6Ov68ndBck49GO+Gz
-         zDxR4vcWubYOaX608J5X9YU4ooC4Gn6N3nESxZ7e8hUyWhb3lRl8addBqhzVbSjZkKYG
-         SyWufBZo5XZ85nvOi0BMJ5w2bWOF4Rwt5B1H5WYAQNXmn4RaV1lC6ZFEAMAdHVjMdivI
-         sJ8F8FliCKhfBgt9Qqt+ui8x+z+GLqRjjZWXqWxZdLceGXBxveWkAJNZ4uBabLyQgm/E
-         ZPM6mPrEh5o9bm2XjquNpZiUtS0S7AfdP+0mTBldayh+z/EoSSkYcd50PTfp/I+7VHj1
-         ZvGA==
-X-Forwarded-Encrypted: i=1; AL+hErH2ekfnvjUeOqwCUdif4sa2SdlFb1IMwkHGzoNMUNs8gNQ/XSGBxCkfnS2SU2+yn/E7NPNwsJA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHYSETA9wU2FpZ77jn+TbVtsNoPRl8mHxyQhEn4ObPQuDfCx0pH
-	N9mOJcmCCSMsv6vOHLdwc5niCel9rOR+sH6hU9jzs3Nd4p3FCzMh2Bb6wcEWSYL5
-X-Gm-Gg: AZFdTZdJ5qezIVnCfiDnOSA/SntkDh2X6SrRFpvc4Dd/Ez8EScIr/9gGSEq0bDE47ft
-	3my5kQKKfbBpazayRCnnAugJBYNwKyZBu7gcm4LJegqDw91RWmnHU4l+yFBRtK9vlkY1vBZPnqy
-	idDo99YO78neD2JATzoGWB5qU6aQV/GvZEHYGaV9F9oS+VYqMd/VBtaZpujc8Fn+ky9C/Qe0I68
-	riPxlXqBiBwVA/SaPQdwcytKTOCFQnQI8yv+MV6mC3B3+m9e9gFe0W7o4v8vgnWSANBMEHRbOvE
-	A2OhDBMGfDAGRDBp9zcQiP+btcxI4fTYxhC8fqeOGzCgatTdngOAClOrFxXGcMbG5lwwck6aV53
-	EIyM0SMyflTxkltOwTBF+LfyHkfXj0XlXOW/d60NWhUYOvsHPeLMr27F0HsQ9pfAM472MFIxWxw
-	0E4sF40mPPhztWIoCWPiJk40LtiKscQyL3Sn5HSrNli8peavt6iX85jbPT/Xt40uVRSgFG5jnE3
-	WhUKcYqMmwGkkAjj20pkHDm5R3IRFPnql0TvMyNt8usL9d2BffTkB5t/YbHI9jqwfKeA+a/U8yd
-	+QNTqggLW+eCSSdvt7bSeRyeH3dUf8F/rcV8tj+JDr0aUI+zRRwvIMQ+YXYuvbN4yQS21LvFNs9
-	JpSoLTTu0DK+eQ5J+HoYo3tTl7OQFa95a1I5hgUILdEqS6wJOhHMdDyLRKcPbnF4WK7U=
-X-Received: by 2002:a05:600c:638e:b0:4bd:8006:aefb with SMTP id 5b1f17b1804b1-4bdcf8e49b7mr312830845e9.28.1798455321400;
-        Mon, 28 Dec 2026 02:55:21 -0800 (PST)
-Received: from localhost.localdomain ([2a02:587:981b:9a00:ddc5:829:3ef1:ea7f])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5d3a5f4sm654484105e9.15.2026.12.28.02.55.20
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 28 Dec 2026 02:55:21 -0800 (PST)
-From: Michail Andreas Michalopoulos <mike.michalo@gmail.com>
-To: linkinjeon@kernel.org
-Cc: senozhatsky@chromium.org,
-	tom@talpey.com,
-	chenxiaosong@chenxiaosong.com,
-	linux-cifs@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] ksmbd: do not queue the reply of a failed tree connect twice
-Date: Mon, 28 Dec 2026 01:35:30 +0200
-Message-ID: <20261227233530.85880-1-mike.michalo@gmail.com>
-X-Mailer: git-send-email 2.56.0
+        d=1e100.net; s=20260707; t=1798455402; x=1799060202;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=x21WjGoKB667O3y4eioFA+NVG88PLmjT0wfGdiowIes=;
+        b=bFX+bRFUqwKqiCAlliQRDvBftW0yRmVoFrpk0XBYkB4auFf3/KB3LhN12SVN6HevAe
+         HVaBW2jUgLBzVByLepLwnWg2lXBPnMokVUKcSHUO8g+bsYqDiXZ4q+YdfNdDWb+b41A7
+         KvHcWPjM+/FdxKBZwkuFIIHSngSuTiUDqZTn69hmU1WOVajp0g5jOY1lW1/SU45ROz1U
+         0hLyoE8lOz2YV1kr/U3H6lQm66YW0ZdNple5xBAqIHCNxGMF2/whw2isFfjZAkz/wpRm
+         JHtkrUxJfYK3np6nKAxvOBx0un/fhgxjc7AvZRSnnWl7u6qyxXF6j4eO3xzEVUHBS4aK
+         /y8Q==
+X-Forwarded-Encrypted: i=1; AL+hErFC461c75HAaYMO8p4vFxL2BlV/VUdzKuypPsn4OjRZVkzi4eF89CPBursPTRlk6Ar+ls7PXFQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uELRbH2GCsoAbZzvRirUDWHagLDeZc9LQS3APGeDmVEZZ5teYte
+	QSdEji0WGqJqwdscXlvuXIYYd65XRs8NudKZf5lQVjxTVOggcAFgwXFdRVzik1QLW3wDKknDdhB
+	98dsRJA0EVV6ikjUmCu9k/4PX/Yscw0k=
+X-Gm-Gg: AZFdTZf9r45xOW3Byz9q2mNyg71X3s696mVq2lO/0dJhE8ZQG7lohRudza9v8GxPnzm
+	uwDmstOtQHFNK2jjbfVQ3bLqyt0vxr/C8nGoaqI60SoWHhTCRzRvhkyc8vc+rzWp5Cp44ZIiSAC
+	DW3e2dQ6lWgtXdgatIinbu44fnzVIJaLZekYEvb7nCBghmis0aV4qwQfcu0/FWtLdzz8DIVSKOD
+	WyVe6+zHz5c+oLAR2zqluqClrLr6fhytRgJPyO+bynonpJsbh+BV6F8molDv7UvgS7xyc/1iIHS
+	4EMbjxNf8/oHW7LbUgMtX2DR5yKEj2g6YiJm8c4bBO/Vv/c8ij8oA+a6JmpCkk4RgGu4vtN4sRE
+	DLScCPaYm5E+5CeclmTGMabL0GE4bFNQ0l4O0P632y/e1OM/mpjpbf+Ewtw==
+X-Received: by 2002:ac8:5716:0:b0:560:7b86:143b with SMTP id
+ d75a77b69052e-5608f50efdamr342358711cf.52.1798455401530; Mon, 28 Dec 2026
+ 02:56:41 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -98,64 +104,64 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261227101045.1829312-1-r772577952@gmail.com> <de2097c7-69e7-4b65-985a-f53c3cd4b717@kernel.org>
+In-Reply-To: <de2097c7-69e7-4b65-985a-f53c3cd4b717@kernel.org>
+From: Jiaming Zhang <r772577952@gmail.com>
+Date: Mon, 28 Dec 2026 18:56:05 +0800
+X-Gm-Features: Aa3M54rskyF871Zupuyk93u7EBHCwzHTPSb7evhsJEIpdolTr6yQgoGPj2PxSEU
+Message-ID: <CANypQFZ2WczGyZ8PGO468zjLqOw_wJqBm9o1GHxWkbCPs0Q3ZQ@mail.gmail.com>
+Subject: Re: [PATCH] mm: annotate data race on compound_info in folio_flags helpers
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, 
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-smb2_tree_connect() adds a tree connect response to the iov of the work
-even if it is going to fail. smb2_set_err_rsp() then adds the same buffer
-once more as an error response, so the reply that is sent has two copies
-of the SMB2 header.
+David Hildenbrand (Arm) <david@kernel.org> =E4=BA=8E2026=E5=B9=B412=E6=9C=
+=8828=E6=97=A5=E5=91=A8=E4=B8=80 18:42=E5=86=99=E9=81=93=EF=BC=9A
+>
+> On 12/27/26 11:10, Jiaming Zhang wrote:
+> > When CONFIG_DEBUG_VM_PGFLAGS is enabled, const_folio_flags() and
+> > folio_flags() verify that callers did not pass a tail page by reading
+> > the low bit of page->compound_info:
+> >
+> >       VM_BUG_ON_PGFLAGS(page->compound_info & 1, page);
+> >
+> > In struct page, compound_info shares the same union word with
+> > folio->lru.next.  Memory reclaim and LRU helpers such as
+> > lru_gen_del_folio(), shrink_folio_list(), and move_folios_to_lru()
+> > update folio->lru.next via list_del() and list_add().
+> >
+> > Other threads holding a folio reference or lock may access folio flags
+> > without holding lruvec->lru_lock.  They call const_folio_flags() or
+> > folio_flags() and read page->compound_info without synchronization
+> > against concurrent LRU list updates.
+> >
+> > For every valid non-tail folio, bit 0 of that word stays clear.  This
+> > race cannot trigger a false assertion or corrupt memory, but the
+> > unmarked read causes many KCSAN data-race reports.
+> >
+> > Annotate the page->compound_info reads in const_folio_flags() and
+> > folio_flags() with data_race() to silence KCSAN reports caused by
+> > list_del() or list_add().
+> >
+> > Fixes: 4de22b2a6a74 ("mm: open-code PageTail in folio_flags() and const=
+_folio_flags()")
+> > Cc: stable@vger.kernel.org
+>
+> Stable, really? :) I don't think so.
+>
+> Note that we are in the holiday season, so non-urgent submissions will be=
+ ignored:
+>
+> https://lore.kernel.org/r/78c81b25-b867-4825-babe-329090390415@kernel.org
+>
+> Best to follow-up after 7.5-rc1.
 
-Encryption works in place on the buffers of the iov. This one is encrypted
-twice, and the client cannot decrypt the reply. If the reply is signed, the
-signature covers both copies, and the client cannot verify it. For a share
-that does not exist, smbclient reports NT_STATUS_DECRYPTION_FAILED or
-NT_STATUS_ACCESS_DENIED instead of NT_STATUS_BAD_NETWORK_NAME.
+Sorry for the noise.  I will drop Cc stable and send v2 patch after 7.5-rc1=
+.
 
-Add the tree connect response only if the tree connect succeeds.
+Happy holidays! :)
 
-Fixes: e2b76ab8b5c9 ("ksmbd: add support for read compound")
-Cc: stable@vger.kernel.org
-Signed-off-by: Michail Andreas Michalopoulos <mike.michalo@gmail.com>
----
-To reproduce it, connect to a share that does not exist:
-
-  smbclient --client-protection=encrypt //server/nosuch -U user
-  smbclient --client-protection=sign //server/nosuch -U user
-
-Before: NT_STATUS_DECRYPTION_FAILED and NT_STATUS_ACCESS_DENIED
-After:  NT_STATUS_BAD_NETWORK_NAME for both
-
-Tested in a VM with smbclient and impacket. Not tested with a Windows client.
-
- fs/smb/server/smb2pdu.c | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
-
-diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
-index 3d4045176db..8eef897583f 100644
---- a/fs/smb/server/smb2pdu.c
-+++ b/fs/smb/server/smb2pdu.c
-@@ -3346,13 +3346,15 @@ int smb2_tree_connect(struct ksmbd_work *work)
- 		rsp->ShareFlags |=
- 			cpu_to_le32(SMB2_SHAREFLAG_ENCRYPT_DATA);
- 
--	rc = ksmbd_iov_pin_rsp(work, rsp, sizeof(struct smb2_tree_connect_rsp));
--	if (rc) {
--		if (status.ret == KSMBD_TREE_CONN_STATUS_OK) {
-+	/* smb2_set_err_rsp() adds the response if the tree connect failed */
-+	if (status.ret == KSMBD_TREE_CONN_STATUS_OK) {
-+		rc = ksmbd_iov_pin_rsp(work, rsp,
-+				       sizeof(struct smb2_tree_connect_rsp));
-+		if (rc) {
- 			ksmbd_tree_conn_disconnect(sess, status.tree_conn);
- 			status.tree_conn = NULL;
-+			status.ret = KSMBD_TREE_CONN_STATUS_NOMEM;
- 		}
--		status.ret = KSMBD_TREE_CONN_STATUS_NOMEM;
- 	}
- 
- 	if (!IS_ERR(treename))
-
-base-commit: 77633aa6d1cdda99a1279d2697a6c525937a5b56
--- 
-2.43.0
-
+Best regards,
+Jiaming Zhang
