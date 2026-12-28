@@ -1,49 +1,46 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798442863;
-	b=bC1DBaBK0ghfl8S50YE20HtPahYE3YIAFty7NBcgnCXeYxXjUbfS/kWwFj6lJjcOkzxW
-	 O5ACdMgRYyg1iT+sCe4QIL2F7i0cvVhhaXniL0eXhc8X7HNuAAdqZom9i+07xGhI2+DSf
-	 fJVE2/+NtqMdxhK0nShUI/5agA/x82l250XySxyYn6WUGAkEQxQnb6KLxZc37jrgc1V7J
-	 HYFCjZIF9DtqM7gi9EwwhUGTMk4HZ9ty8OhmveyjrOBZXUJlP6qG80OEJ6kcXq3X6yLFg
-	 qHcJuPoWa2vGkEFWrV6Z5YXMYddG1mLTfPmX7m6fyZxMJ7acG/RPTwP0pvgcexkXolQ==
+	t=1798442864;
+	b=uYii52QbFnWi7GyraJWc29uiEAzFH11UwE+tkSRK91OvVI/5LCJSrMamh56cyVmrRu70
+	 IvBtNYcM3LMXggimRBHyYsAbZse0CS2wZcIzDK67BC9jlTuxU9uLdEtkmEndSSATYZNXW
+	 3wBSPMK0ZL1s3DHyWBe9IeqTl01PU6FoclBUN7l8kiikthTvh99HEjDRVqjpbZ7Wc+9h4
+	 9zizLyPXGVYBsQVjeqrT5/EgE9wbwxnCV+NwLaiM4aEvdvO9j8np+QAF5XrGUtrpdwIJH
+	 xq17UgcyjuCqDWEtK6YUmyfkIiRFw6TsedPkUWMq2bNGkeVdBpLPShQFFkAoxN4vioA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798442863;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=IuOCWuajwDFAhUxNl6KWFVXCFkaEwGdM1g3MouDNffo=;
-	b=Q2gXHwFyXOc7M0nTS27QRTPed8u8q5w59dAo0EkVNfiaZsGM71d2Pk2L9p7JrOuEcsAd
-	 LjQpXzR1CnsxNpZWORgrvqg9CG8KAG9krRzSlfUSxb+DYZ7mFVXaqxmUaBXSNYfvy7JXh
-	 tb40tuoPCqFeHbzj6ebVhtj4VxslE0f6zcTaRNiu2IK8B1Nacnq0JeOXv2QR7LWib7CvC
-	 MXVsRjLsNqO/Dld0Iex+WWbWXp4m3POrK0kIHqbDXNPpIKCkt9C0I8Kty7zt024hXfUG1
-	 USyJlx9qPZfseYDc9Z5SVkTFCHQuX9nPRTP93/kxT0ZlGfE4ZwCXQmBIEyWHPd7y7yQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798442864;
+	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=7rWw8e4bam9+eZH0NMVYfTm/SQiUyUqUpKqMqIzh0xA=;
+	b=5ovrND8iF094Wpw1GlUJhDX7k2mf+ciELSJV2W7vKrUORrUFLbHd/OSeobRGCPPnukcI
+	 /MQAmGu8GyNARWj0nV3kZqALm05rkVLy6L0mKRHmg8HNg/tJ9qPk6qT/1LvafplkySfGb
+	 Yvf0sOjzXHdVJMXHRf+17kFIQ2Ou5VIP4sVHXF6Gml/UTaSI/qGjWJNCXhEd8pPGuaygA
+	 LTRcvO1UhbvY1vgkWedfEaRNPOGc+YE3+7llmZDvnx5LZRAT4g7WynTEExTXShq5M/Qkh
+	 mHB1yOCCOO89Qc04W25NP6BxYfEnAURbIlgKG/5aTGLXyUMBpRqjOBx5cy1h6F+FERA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b="oN3ueJH/";
-	arc=none smtp.remote-ip=115.124.30.124
-Received: from out30-124.freemail.mail.aliyun.com (out30-124.freemail.mail.aliyun.com [115.124.30.124])
+	dmarc=none header.from=kaihong.com;
+	spf=pass smtp.mailfrom=kaihong.com;
+	arc=none smtp.remote-ip=115.124.28.197
+Received: from out28-197.mail.aliyun.com (out28-197.mail.aliyun.com [115.124.28.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62641606A684;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FA40606A31F;
 	Mon, 28 Dec 2026 07:27:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62641606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=oN3ueJH/
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1798442852; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=IuOCWuajwDFAhUxNl6KWFVXCFkaEwGdM1g3MouDNffo=;
-	b=oN3ueJH/vWzh4XbhulZoxxRSLFwz7kTshNRnG2xw2pd5ReZrPC/h06F9K0CkMbVeVosX+8odBzfCTckrt2fNnJq4/tdYblu9EgehC6Yxf3bNQRF2ZlBtkHxSASz82c+BubFnJPqcBG2Ff3meFPUbpnEy0X2t/8GK4Zhaz6zrgTc=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R171e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037038246;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=9;SR=0;TI=SMTPD_---0XIrgoAD_1798442851;
-Received: from 30.221.145.232(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XIrgoAD_1798442851 cluster:ay36)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FA40606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kaihong.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kaihong.com
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.08397736|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.00487633-0.000288872-0.994835;FP=4334508027670249063|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037032112;MF=chenliming@kaihong.com;NM=1;PH=DS;RN=3;RT=3;SR=0;TI=SMTPD_---.kXaMrQT_1798442856;
+Received: from ubuntu.example.org(mailfrom:chenliming@kaihong.com fp:SMTPD_---.kXaMrQT_1798442856 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Mon, 28 Dec 2026 15:27:31 +0800
-Message-ID: <79c38486-0412-4916-8145-58af13c85d32@linux.alibaba.com>
-Date: Mon, 28 Dec 2026 15:27:30 +0800
+          Mon, 28 Dec 2026 15:27:36 +0800
+From: chenliming <chenliming@kaihong.com>
+To: Jens Axboe <axboe@kernel.dk>
+Cc: linux-block@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] block: reject max_sectors_kb values that overflow
+Date: Mon, 28 Dec 2026 07:27:36 +0000
+Message-Id: <20261228072736.1955522-1-chenliming@kaihong.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,42 +50,51 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: + jbd2-guard-j_sb_buffer-in-jbd2_journal_update_sb_errno.patch
- added to mm-nonmm-hotfixes-unstable branch
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: mm-commits@vger.kernel.org, tytso@mit.edu, stable@vger.kernel.org,
- mark@fasheh.com, jlbec@evilplan.org, jack@suse.cz, huk23@m.fudan.edu.cn,
- heming.zhao@suse.com
-References: <20261219024256.504843-1-joseph.qi@linux.alibaba.com>
- <20261228025539.259371F000DA@smtp.kernel.org>
- <40994dc2-a774-4818-a390-c4ce62ab160d@linux.alibaba.com>
- <20261227221240.785ba960e344c1f02b19cf80@linux-foundation.org>
-From: Joseph Qi <joseph.qi@linux.alibaba.com>
-In-Reply-To: <20261227221240.785ba960e344c1f02b19cf80@linux-foundation.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+From: Chen Liming <chenliming@kaihong.com>
 
+queue_var_store() accepts any max_sectors_kb up to UINT_MAX, and
+queue_max_sectors_store() stores max_sectors_kb << 1 in the unsigned int
+max_user_sectors.  A KB value above UINT_MAX >> 1 overflows that shift.
 
-On 12/28/26 2:12 PM, Andrew Morton wrote:
-> On Mon, 28 Dec 2026 11:05:25 +0800 Joseph Qi <joseph.qi@linux.alibaba.com> wrote:
-> 
->> Hi,
->>
->> This is updated with v2:
->> https://lore.kernel.org/linux-ext4/20261219072958.1277992-1-joseph.qi@linux.alibaba.com/
->>
->> And I see you've already picked into -mm tree. So we can drop this version.
-> 
-> I'm all confused.  What I merged is the same as v2, except it has Jan's
-> r-b and Kun's tested-by?
-> 
-> So what did v2 actually alter?
-> 
+Writing 2147483648 wraps to 0.  blk_validate_limits() treats a zero
+max_user_sectors as unset and restores the default limit, so the write
+succeeds and the previous value is lost.  Writing 2147483652 wraps to 8
+sectors and is accepted as 4 KiB.
 
-v2 changed the Fixes tag pinted out by Sashiko.
-And also fixed the return value once the crash is gone.
+Reject KB values that cannot be represented in sectors.  Zero remains
+valid and restores the default limit.  Values that fit in an unsigned int
+but exceed the hardware limit stay capped by blk_validate_limits().
 
-Thanks,
-Joseph
+Fixes: 0327ca9d53bf ("block: use queue_limits_commit_update in queue_max_sectors_store")
+Cc: stable@vger.kernel.org
+Tested-by: Chen Liming <chenliming@kaihong.com>
+Signed-off-by: Chen Liming <chenliming@kaihong.com>
+---
+Tested on QEMU/x86_64 with nullb0.  Writing 64 is accepted and reads back
+64.  Writing 2147483647 is accepted and reads back the hardware limit
+127.  Writing 2147483648 or 2147483652 fails with EINVAL and leaves the
+previous value unchanged.  Writing 0 restores the default 127.  Writing 1
+still fails with EINVAL.
+
+ block/blk-sysfs.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/block/blk-sysfs.c b/block/blk-sysfs.c
+index 520972676ab4..4f7103285621 100644
+--- a/block/blk-sysfs.c
++++ b/block/blk-sysfs.c
+@@ -322,6 +322,10 @@ queue_max_sectors_store(struct gendisk *disk, const char *page, size_t count,
+ 	if (ret < 0)
+ 		return ret;
+ 
++	/* max_user_sectors is unsigned int; reject KB values that overflow. */
++	if (max_sectors_kb > UINT_MAX >> 1)
++		return -EINVAL;
++
+ 	lim->max_user_sectors = max_sectors_kb << 1;
+ 	return 0;
+ }
+-- 
+2.34.1
