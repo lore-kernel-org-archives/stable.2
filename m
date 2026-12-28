@@ -1,50 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798422825;
-	b=cJS+lU5PR3qCHAMrZwYIil5Pb/tW4Xoxzh+jbYBB1o4WEqbxNTNIfaUGJxBo3hyp8J0e
-	 efhYUVu1AB9gK3+YhbUUpkhrC76jS8wPeg78XfLVjifZBjza94Su/MO91sTvWYQbFjNa6
-	 EEFkoD6CgMjFxOuzhEuhNejUpqVFb59IcBzA0vCCO7d09dBe42apnfAvUS4H8l2CkDE+d
-	 MyxgTGK+/7nx9mfJun+jN/2Nnni1IlXEnYn+uu0XE4lFmDWvR8nNBF25KY3U/Y85oXYqA
-	 28eBbMixArkV0urfGY+hZ9LWr7+aBx0P/Mbzr0FQcXSFqy7Kj6sILmPKRzn/xU6sn4g==
+	t=1798422885;
+	b=pfRAndJaGCMPu8ejKrA3u7YVJeRkbSNCSVq6Hl4BMvwWfvtePITEg6RFQ6cbgJRAP7ic
+	 r9YrjXq1xG6F3qhFDtdSlVRxzcvMb4DZSst5ubZnYkOzwIyHMQa6v3NNuKg+LFlRAvLKf
+	 +Ih58M5Aq0Xm9ygXMsSIG8921s7b/TDm6g+B+bv7cljDbo6yqD4M8zv87SQSKpCn7AphC
+	 9iUE5R7yRvw/iqDd1hVdQMXP1FvpuDe/VL4ZVhYtxoTZgTqVbgYFpDMLi3uLArAG9Xw4W
+	 vqwD64/vomvAgJ1w1GBuHWAC6uQeVL2RTz1+ecNBknuLXWLklx6gH8Ofu4JJHLbRmXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798422825;
-	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
-	 Message-Id;
-	bh=VssKiVL4cBV1N+Z1twdxqbGLHRI3xVjWMejpo7GXvzE=;
-	b=jrsxhZheORjBFkfWqadjot29qUX7DFWeQuzKxNOTrqf7Qg4iP5caq+5mH2QVpOPoAUux
-	 4R18TH92CQO0gtfXJ8tT2ZNqQ4tmudsQZopzhKvXH5ZSMhtLJoUqY8pzY4TAEpPkpwL4v
-	 jiLy5UUhyKSN8HCPSK+TqwAlwcX1JkQTVu6j/FHNNbzm+RQbL6362bPv0JmLGIMEyD0DI
-	 GPayiZrkv4VMrxfKsDJ1t1Ls4b9zHoNtKsYmfbAHWqCJyfP5siYS9ssgv7zdWK7Drqodd
-	 P0H86OXD7buPoyi/KfFP5+GQS84VjrT2mKW1OfntuCoRRCeSZIIEKgWzj670b2uZq7A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798422885;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=vzu063YzEhA3mdGPDvMQLDNlNRJPgBiiGag/6uH2kU0=;
+	b=2zNh6WVubgc/iUf5HnH0Jlou8i5hEuy0fxV95ksFPz6D+86LuJPsPqooAYTyBl8+WH9R
+	 UudE8su5Va+RxBUZQe5lyGFWq/L182KQGfEulobQJPQ1Fuw+InKR+nwqGUvEBntR4N3fY
+	 8fRlKPJPDezxo+7qcwzAkLrufOFgn1a8OJeZmCvDBwnG1LoCfTWPjcbXPxoCg7v1IGkGg
+	 WdxqgR37g66VsDUrMwIESqTGePtY8CTCQSLBtq8GWg2cRBAcKG5ouITtgdbNDf+gC5JJJ
+	 e/hqaTYBLBCw4QTCLGZVkLt2yy3Hyal3udmPS1rzH2e57XQ5ezKkurVyoM9FwYXE2dA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=HeMFvauP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=tC3B6JOB;
+	arc=none smtp.remote-ip=115.124.30.118
+Received: from out30-118.freemail.mail.aliyun.com (out30-118.freemail.mail.aliyun.com [115.124.30.118])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 650FC606A31F;
-	Mon, 28 Dec 2026 01:53:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC3D9606A31F;
+	Mon, 28 Dec 2026 01:54:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC3D9606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=HeMFvauP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 674661F000DA;
-	Mon, 28 Dec 2026 01:53:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1798422824;
-	bh=VssKiVL4cBV1N+Z1twdxqbGLHRI3xVjWMejpo7GXvzE=;
-	h=Date:To:From:In-Reply-To:References:Subject;
-	b=HeMFvauPDMFDhwDM82SUipgoRKuEtEYMMf84kLc6GeM8x95d+EZ0QyPqeN7mFafUH
-	 7mj0wb/KVwe7UIYVWkKymGE3+IfdpYfBr9ZLjNbPOLCytlxK54yXxDs61itJyDpfVg
-	 +1Px/u48w+JjARD9puCy2nVgVTNrVl0MLisJhQlI=
-Date: Sun, 27 Dec 2026 17:53:43 -0800
-To: mm-commits@vger.kernel.org,vbabka@kernel.org,stable@vger.kernel.org,
-	rppt@kernel.org,mhocko@suse.com,liam@infradead.org,david@kernel.org,
-	nicolebarnes6102@outlook.com,akpm@linux-foundation.org
-From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <DM5PR20MB213466DD20C3082D6CC7BC2AD25E2@DM5PR20MB2134.namprd20.prod.outlook.com>
-References: <DM5PR20MB213466DD20C3082D6CC7BC2AD25E2@DM5PR20MB2134.namprd20.prod.outlook.com>
-Subject: + mm-cma_debug-use-debugfs_create_u32-for-order_per_bit.patch added to mm-hotfixes-unstable branch
-Message-Id: <20261228015344.674661F000DA@smtp.kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=tC3B6JOB
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1798422875; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=vzu063YzEhA3mdGPDvMQLDNlNRJPgBiiGag/6uH2kU0=;
+	b=tC3B6JOBDbz22XQ51sZrYkaVqV21BJwBs60hM9LhsGybcFiwuLtvssTmRXEG9zom0rQWS8t/mEvnxXc9r3q4i23lC3rjbzjFuS9Ya626WD/0o/OkQmV37kShetw8gmTd32SNRbrQQA4Shw/0IYqHmGwUy6Y5+JYxC86Z8a2R2Dg=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R161e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033068157011;MF=chengyou@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XIoCRLt_1798422875;
+Received: from 30.220.104.166(mailfrom:chengyou@linux.alibaba.com fp:SMTPD_---0XIoCRLt_1798422875 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Mon, 28 Dec 2026 09:54:35 +0800
+Message-ID: <d9f2c545-0004-4209-9d5c-b1f34327ce5f@linux.alibaba.com>
+Date: Mon, 28 Dec 2026 09:54:34 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,78 +53,95 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] RDMA/erdma: Clean up CEP on QP lookup failure in
+ erdma_accept()
+To: Junlin Li <junlin_0118@163.com>, Kai Shen <kaishen@linux.alibaba.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>
+Cc: Yang Li <yang.lee@linux.alibaba.com>, linux-rdma@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261227095510.1926162-1-junlin_0118@163.com>
+Content-Language: en-US
+From: Cheng Xu <chengyou@linux.alibaba.com>
+In-Reply-To: <20261227095510.1926162-1-junlin_0118@163.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
 
-The patch titled
-     Subject: mm/cma_debug: use debugfs_create_u32() for order_per_bit
-has been added to the -mm mm-hotfixes-unstable branch.  Its filename is
-     mm-cma_debug-use-debugfs_create_u32-for-order_per_bit.patch
 
-This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-cma_debug-use-debugfs_create_u32-for-order_per_bit.patch
+On 12/27/26 5:55 PM, Junlin Li wrote:
+> erdma_accept() marks the CEP in use with erdma_cep_set_inuse() and
+> drops the IWCM handover reference before looking up the QP via
+> erdma_qp_get_by_qpn(). If a concurrent erdma_destroy_qp() erases the
+> QP from dev->qp_xa in between iw_cm_accept() and erdma_accept(),
+> erdma_qp_get_by_qpn() returns NULL and erdma_accept() returns -ENOENT
+> directly.
+> 
+> Returning early leaves cep->in_use set to 1, leaks the CEP and its
+> associated TCP socket, and causes any subsequent CM worker or device
+> teardown calling erdma_cep_set_inuse() on that CEP to hang
+> indefinitely. In addition, the error path checks qp->cep without
+> verifying qp->cep == cep, which could drop the wrong reference if
+> validation fails on a QP already bound to another CEP.
+> 
+> Jump to the error path when QP lookup fails, guard QP teardown with
+> if (qp), and only clear qp->cep when it points to cep.
+> 
+> Found by LLM-assisted static analysis.
+> Tested in QEMU with KASAN by invoking erdma_accept() directly with a
+> missing QP; not tested on real hardware.
+> 
+> Fixes: 920d93eac8b9 ("RDMA/erdma: Add connection management (CM) support")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Junlin Li <junlin_0118@163.com>
+> ---
+>  drivers/infiniband/hw/erdma/erdma_cm.c | 20 ++++++++++++--------
+>  1 file changed, 12 insertions(+), 8 deletions(-)
+> 
 
-This patch will later appear in the mm-hotfixes-unstable branch at
-    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+Reviewed-by: Cheng Xu <chengyou@linux.alibaba.com>
 
-Before you just go and hit "reply", please:
-   a) Consider who else should be cc'ed
-   b) Prefer to cc a suitable mailing list as well
-   c) Ideally: find the original patch on the mailing list and do a
-      reply-to-all to that, adding suitable additional cc's
+Thanks,
+Cheng Xu
 
-*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
-
-The -mm tree is included into linux-next via various
-branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-and is updated there most days
-
-------------------------------------------------------
-From: luna chan <nicolebarnes6102@outlook.com>
-Subject: mm/cma_debug: use debugfs_create_u32() for order_per_bit
-Date: Wed, 16 Dec 2026 11:26:37 +0000
-
-cma_debugfs_add_one() registers the order_per_bit debugfs file with
-cma_debugfs_fops and passes &cma->order_per_bit as private data. 
-cma_debugfs_get() casts that pointer to unsigned long * and reads an
-unsigned long, while struct cma defines order_per_bit as unsigned int.
-
-On 64-bit architectures, reading order_per_bit performs an 8-byte load
-from a 4-byte field and reads 4 bytes past order_per_bit into the adjacent
-spinlock_t lock.  Userspace sees corrupted non-zero values that change
-after lock acquisitions on that CMA area.
-
-Use debugfs_create_u32() for order_per_bit so debugfs performs a 32-bit
-read and keeps the same decimal output format.
-
-Link: https://patch.msgid.link/DM5PR20MB213466DD20C3082D6CC7BC2AD25E2@DM5PR20MB2134.namprd20.prod.outlook.com
-Fixes: 28b24c1fc8c2 ("mm: cma: debugfs interface")
-Signed-off-by: luna chan <nicolebarnes6102@outlook.com>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Michal Hocko <mhocko@suse.com>
-Cc: <stable@vger.kernel.org>
-
- mm/cma_debug.c |    3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
-
---- a/mm/cma_debug.c~mm-cma_debug-use-debugfs_create_u32-for-order_per_bit
-+++ a/mm/cma_debug.c
-@@ -170,8 +170,7 @@ static void cma_debugfs_add_one(struct c
- 	debugfs_create_file("alloc", 0200, tmp, cma, &cma_alloc_fops);
- 	debugfs_create_file("free", 0200, tmp, cma, &cma_free_fops);
- 	debugfs_create_file("count", 0444, tmp, &cma->count, &cma_debugfs_fops);
--	debugfs_create_file("order_per_bit", 0444, tmp,
--			    &cma->order_per_bit, &cma_debugfs_fops);
-+	debugfs_create_u32("order_per_bit", 0444, tmp, &cma->order_per_bit);
- 	debugfs_create_file("used", 0444, tmp, cma, &cma_used_fops);
- 	debugfs_create_file("maxchunk", 0444, tmp, cma, &cma_maxchunk_fops);
- 
-_
-
-Patches currently in -mm which might be from nicolebarnes6102@outlook.com are
-
-mm-cma_debug-use-debugfs_create_u32-for-order_per_bit.patch
+> diff --git a/drivers/infiniband/hw/erdma/erdma_cm.c b/drivers/infiniband/hw/erdma/erdma_cm.c
+> index 70c5df566d9d..ec7da5adfe77 100644
+> --- a/drivers/infiniband/hw/erdma/erdma_cm.c
+> +++ b/drivers/infiniband/hw/erdma/erdma_cm.c
+> @@ -1154,8 +1154,10 @@ int erdma_accept(struct iw_cm_id *id, struct iw_cm_conn_param *params)
+>  	}
+>  
+>  	qp = erdma_qp_get_by_qpn(dev, params->qpn);
+> -	if (!qp)
+> -		return -ENOENT;
+> +	if (!qp) {
+> +		ret = -ENOENT;
+> +		goto error;
+> +	}
+>  
+>  	down_write(&qp->state_lock);
+>  	if (qp->attrs.iwarp.state > ERDMA_QPS_IWARP_RTR) {
+> @@ -1244,13 +1246,15 @@ error:
+>  		cep->cm_id = NULL;
+>  	}
+>  
+> -	if (qp->cep) {
+> -		erdma_cep_put(cep);
+> -		qp->cep = NULL;
+> -	}
+> +	if (qp) {
+> +		if (qp->cep == cep) {
+> +			erdma_cep_put(cep);
+> +			qp->cep = NULL;
+> +		}
+>  
+> -	cep->qp = NULL;
+> -	erdma_qp_put(qp);
+> +		cep->qp = NULL;
+> +		erdma_qp_put(qp);
+> +	}
+>  
+>  	erdma_cep_set_free(cep);
+>  	erdma_cep_put(cep);
 
