@@ -1,95 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798437235;
-	b=13d/77p5D/vRSv9SxP8aNqi73u1IHcMW4U11apW6U/SZOrfxHgHMC8vm8v8lBNpaOTdQ
-	 Cnc1W1csMNJkjoNgGX3VNbr+KVYRgI6qKVPFCOwNhIzgdJ2biHxQpdQktoy6+lJVtdF3y
-	 mqQa2hH2DojPSdSxrs3N8+ActrCqdZEw0H3mCwyZ4+2cFceuhymq7IYTWimeBF4SOUkK9
-	 YcZQbagoT2F3lGPfWUCBE4eEscen6UiJrOytpRXxt0KTniX+dUV8B7B9AvYjfbItKP0YC
-	 QfITJBEKiNxy12Q7Ol97molI9vSWD1jwsck8EM9i7nLi6eMbwBfKQwAuNBi1rmeqdkA==
+	t=1798437685;
+	b=3xRxLY9ErguqX4OhIY0NeosKl/RLYeZl4+t672/0j1BJIRsasA5yZIGJLXHanFJse80r
+	 6XBEpuYoEH+JuUguAULab23meoDre+bkGirpO7d4tqg9Y/caGLzkS6uMjsmLbbfv4Zlot
+	 1i67IuhgWg8Dcm5H/nCtqIcun3Lmj1OSwbNWKhfotXZfLQb/+SCsqsOKd9nKqwncLLZxV
+	 aKtRgnSLeWmkEgahi0vaIu+2Eztdj/1G6sLG9IGjqOez2TgqzBm7nXVIti4ez1+8arbm1
+	 ZiBiXqWN4tnhal5LeGM1Zt0ipmaz4+mH2xEiQiul2IOcpF3WtcREAQu+uI4N0rbhbLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798437235;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=LD0ZWGob7QKK5+18gLw27etLKWgjfrnu/EXKXDqb3uA=;
-	b=BwiPlMA28a5vHh+dDNTVGBp5dwbbvdaAHuRcmPcB3opCKZ7s+aOE3/ZhjJ589/0u3FWe
-	 mWk0pijDZV25FuqUlXWa6eBS8BQ7zToSc0UWigFW3fddRwUx7Uh3Yr3dp/j08CVkmGPUI
-	 EiTTyZzDHgzcmX3Qzg2XszAGjIMzyAroNxxvo/Ck7uwMg35aQPW/GKIyrqv3faqeK42Qj
-	 7CgEffD2zEwB6VqZ9z/OP7naQZMr+tRdmioCwsQE8qRDitX1xqHTRf9Nx3zSIG0z+yYrH
-	 aqbWeGGVnBT1UuwHCB5di5YXXdAbc3SbrvAri6kmU8MA5nVZXe+OGwXqLlaJF69cYHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798437685;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
+	 X-Debian-User;
+	bh=ZOlgzBWfzHFdd9jVibNVho3yz1Ndd5VMLOkPbL9WV/I=;
+	b=aI7ZcoxJArLshL2JeW+dwkn2nYLiDG7BB6QVaSz/RcQBEuuO8PEenI8Ihw/NLQgMxSo0
+	 WFyaQQgediDNMyWj3m69DHq1mTae57qEBpsNiA/i+bs41AXtK6fDh0ycRP2t/r0XO/RXC
+	 ZL7oBUbsr8TZqyxp0KJO3cFOWgwOddjqE+7mbUTBTW3utxXdkg2T/LyP3JU+rFXDkxSIh
+	 T9OnZlHQ4STgAqKaYKaHTCyh2oPrNeJFiftff38dN38pPrZoeFo6+V5IedJtG4WYrqTLE
+	 NYpRavHSAVT5jX3f98i7E2TQagKj/oVlGWvx5R1aYievfzT+SyU08PC0kOVAjZ8P3sA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U31IYMDn;
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=debian.org;
+	spf=pass smtp.mailfrom=debian.org;
+	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=KVHP7Yib;
+	arc=none smtp.remote-ip=82.195.75.108
+Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD384606A68C
-	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 05:53:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD384606A68C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE6C0606A31F;
+	Mon, 28 Dec 2026 06:01:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE6C0606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U31IYMDn
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38d03109f4cso1630986eec.0
-        for <stable@vger.kernel.org>; Sun, 27 Dec 2026 21:53:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798437234; x=1799042034; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LD0ZWGob7QKK5+18gLw27etLKWgjfrnu/EXKXDqb3uA=;
-        b=U31IYMDnLtd17IptHk2xy2v147o7SjBIwKJX2+OspXfLuvA5iHWIvRziyjZg3lLgyc
-         ITaS9euLEY1syyItyxpyrXdQnab7BGFGXHns+NPBkQ5N8TSxgZ7/1JHhHr8KkwcpQZZS
-         nqmB0qPCATY0Mo10yprK6j8K/Iva3bLlr2eJ149eTZK6bIph15BeWP0l1nU5pDhr7Ek7
-         Gsa3NJtLy5bNp7dsVZcmDR8FUd5IU2HlSbj7t8aWunfnlQwNBSBAQV2J3NMMe31a05K0
-         rQl7tU3jOBgV76XnxgnNGNzBdvtGuXeCduuSKNZt7KtTakXyOwVdN4J2YipirnCYb0Kk
-         s46A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798437234; x=1799042034;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=LD0ZWGob7QKK5+18gLw27etLKWgjfrnu/EXKXDqb3uA=;
-        b=nJlaWgO1roFHOmiqtNxOU8IBxVioB8H7REx/Z9DjzoD80Hjz/rJDD/aL/L+0uaZam1
-         IzfNXSct+pTkjzAdRIHQebFYWzZCO85nAex4y9maoYKEdRceE+Z0NcDf/fEfIfYXbUts
-         z+/jhgP901FoTfYzdwjO4IRR6FLDHBpBPV8Pp4ONbcUvBxcdZKY2H9jYKUXdPm+mPBhR
-         bpdqhQSFpUysAt/ZiMzbzAIezInk2W0NhG+4teyKkQ6OdOdn5A8Cs4wQ2j7vyA4J6LhX
-         0uLKXloZIlJgkbLsqpyup/B63qjjaVTCVTaaIpCjiHhahL0HysaXr4u4d4inQqhRW4iw
-         F2Qw==
-X-Forwarded-Encrypted: i=1; AL+hErH5LzcKPKWkD6lcOctHI38pG+mFOlBBGEAncOFFMmlXodv1FLgCh9S37VH1nDbQvbkJLXPNSp4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH9FeiovaJzwumC6oJlM9436c0VOqwOSkFyXms5rred5UkmM8D1
-	fujnAHL3T34UW8Kvqz8kF+tpByvavdtAoTY2nloTWY9hYXa6BUN/CFSY
-X-Gm-Gg: AZFdTZcchm3B6FXnV+u5864Sb6OPK2lhNRwR5d13r0Oxz9EwjOi7uc+4okhclu2AXab
-	OuFaoJUXco1QyCnfCYn7MNE8CF9/APbS6Yg3UNI9Tz0zX9TPOJoiR7Z1VbE0ZBcmhWwWXLzs6oT
-	QIu3LYdLjxuFY6CR6AyaMgZYLEOHNWr6/aiD3aNu9XMXnO47y+zsklwpG01RjIrOZNU5CpNalYs
-	oAygByxjzvIGHGEvjfHw/f2usBzSwihOi0mg8H7j/HqCAWRDgkApZJFw+VJBJsc6l7pAZWGqOK+
-	n5O+9BNqt0RoL+zZlCSEJ3nH4B93UTPgVYRCL4jzARdWg+BeFfPhJAjzfXfzs17H8OIsYnYyoqk
-	+VC4aNLP6jAoMdFG9rBRbr7BIJf6jjXpFTefHZdH/eUY63myGv9I7i0lRe+Q23sk9weZ4nOsoiK
-	Yn6Puqijo10YMbQj9Ua4QeGHw9Lba9QU23ZgGKPQEV77GZ+xe4Hs6zRrpumA/y/cNJ1ECLAuNfT
-	cT8k/AnXq2jlSi7BUlBZZpHK6H/8y67UkjS3ZyLQWJo9yg/xyVUjUgkBWUBADB48/PMFxXXWPV2
-	vyaVSEYsvyWrsnT4Fl1EDcLdvDffEwQrcB0/qVnkv1Ghqp8EjJmRgAC6FHAFH27GXueCDbKy6o8
-	FImlsaGSGPsmX
-X-Received: by 2002:a05:693c:a8cd:10b0:38d:3b1c:2c61 with SMTP id 5a478bee46e88-38d3b1c36b9mr7887749eec.32.1798437233791;
-        Sun, 27 Dec 2026 21:53:53 -0800 (PST)
-Received: from anon-laptop ([2401:4900:8903:521b:2e71:6672:3c24:e06a])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d297552bdsm41476312eec.11.2026.12.27.21.53.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 21:53:53 -0800 (PST)
-From: Wahid Khan <wahidzk0091@gmail.com>
-To: linkinjeon@kernel.org
-Cc: hyc.lee@gmail.com,
-	liubaolin12138@163.com,
-	ntfs@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Wahid Khan <wahidzk0091@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v2] ntfs: use ntfs_index_iget() for index allocations in fsync
-Date: Mon, 28 Dec 2026 11:23:44 +0530
-Message-ID: <20261228055344.2084116-2-wahidzk0091@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key, unprotected) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=KVHP7Yib
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
+	s=smtpauto.stravinsky; h=X-Debian-User:Content-Type:MIME-Version:Message-ID:
+	Subject:Cc:To:From:Date:Reply-To:Content-Transfer-Encoding:Content-ID:
+	Content-Description:In-Reply-To:References;
+	bh=ZOlgzBWfzHFdd9jVibNVho3yz1Ndd5VMLOkPbL9WV/I=; b=KVHP7YibL+Sj4/l4cA37LD73bt
+	UbLvDo6fZq303RPtYQ1JMt7pzzDvLZMvavsgdX8CjXCxKGz6PWQOgVFhZXcxJk6mHjw3Cye1+CHki
+	Cs7lqqNvRAhkuicYQ0CRaVnf7zJiYApau8PRqFMBF00HO9da657lko1TqCX72bMqcc+ceVULRjibC
+	1Pmb2T6HfAFwSlc+tqTBRHCyYs2mOKN50CCr1G7ps6KPUyPaCDDCtMo45Z5H8h6WDuCbcWs3bn4Wx
+	D4obKqEbgilGGJjA6rHmkNFuk4GHyGpManwB8ujfmpqtqXhpbaUE9uftWZrn6CEmZvZPX6ScwhvdZ
+	eKz3f0tg==;
+Received: from authenticated-user
+	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.96)
+	(envelope-from <carnil@debian.org>)
+	id 1xi3n3-005zex-0R;
+	Mon, 28 Dec 2026 06:01:01 +0000
+Received: by eldamar.lan (Postfix, from userid 1000)
+	id AB06FDC0B59; Mon, 28 Dec 2026 07:00:59 +0100 (CET)
+Date: Mon, 28 Dec 2026 07:00:59 +0100
+From: Salvatore Bonaccorso <carnil@debian.org>
+To: Jouni =?iso-8859-1?Q?H=F6gander?= <jouni.hogander@intel.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+	Mika Kahola <mika.kahola@intel.com>,
+	Andrea Bolognani <eof@kiyuko.org>
+Cc: 1158226@bugs.debian.org, stable@vger.kernel.org,
+	regressions@lists.linux.dev, Rodrigo Vivi <rodrigo.vivi@intel.com>,
+	Uma Shankar <uma.shankar@intel.com>,
+	Tvrtko Ursulin <tursulin@ursulin.net>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	intel-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org
+Subject: [regression] f1f5942c3fda ("drm/i915/display: Flush the fbdev
+ frontbuffer") breaks unl0kr on Surface Go 2 tablet
+Message-ID: <179843746433.653814.4167467911350292851@eldamar.lan>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -99,63 +77,90 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+X-Debian-User: carnil
 
-ntfs_file_fsync() walks every non-resident attribute of the base inode
-and gets each one with ntfs_attr_iget(). A named stream of a directory
-uses the same file operations, so fsync() on it walks the directory's
-attributes, including $INDEX_ALLOCATION, which must not be passed to
-ntfs_attr_iget():
+Control: forwarded -1 https://lore.kernel.org/regressions/179843746433.653814.4167467911350292851@eldamar.lan
 
-  WARNING: fs/ntfs/inode.c:258 at ntfs_attr_iget+0x1260/0x31d0
-  Call Trace:
-   ntfs_file_fsync+0x576/0x1290
-   vfs_fsync_range+0x1ab/0x2e0
-   do_fsync+0x42/0xa0
-   __x64_sys_fsync+0x32/0x50
+Hi
 
-  ntfs: (device loop0): ntfs_read_locked_attr_inode(): Failed with error
-  code -5 while reading attribute inode (mft_no 0x42, type 0x0, name_len
-  4).  Marking corrupt inode and base inode 0x42 as bad.  Run chkdsk.
+Andrea Bolognani reported in Debian (https://bugs.debian.org/1158226)
+that after commit f1f5942c3fda ("drm/i915/display: Flush the fbdev
+frontbuffer") unl0kr on Surface Go 2 tablet does not displayed
+correctly anymore.
 
-The volume is healthy, but it gets flagged with errors. With
-streams_interface=windows and errors=remount-ro, an unprivileged user
-with write access to a directory can turn the mount read-only:
+He did as well test 7.4-rc6 at time of writing and the regression was
+there on mainline as well. The bisect result shows f1f5942c3fda
+("drm/i915/display: Flush the fbdev as the culprit in
+https://bugs.debian.org/1158226#27.
 
-  open("dir:s", O_CREAT | O_RDWR), write(), fsync()
+For reference quoting the original report:
 
-Use ntfs_index_iget() for index allocation attributes.
+> From: Andrea Bolognani <eof@kiyuko.org>
+> Date: Fri, 18 Dec 2026 18:58:21 +0100
+> Subject: Bug#1158226: linux-image-amd64: Version 7.3.8 breaks unl0kr on Surface Go 2 tablet
+> Message-ID: <ayVznX31L28xgGv3@meyneth>
+> 
+> Source: linux
+> Version: 7.3.8-1
+> Severity: normal
+> X-Debbugs-Cc: debian-amd64@lists.debian.org
+> User: debian-amd64@lists.debian.org
+> Usertags: amd64
+> 
+> After upgrading my Surface Go 2 tablet running testing from kernel
+> 7.3.7 to 7.3.8, unl0kr (which is used to input the LUKS password) is
+> no longer displayed correctly.
+> 
+> Instead of being presented with the unl0kr screen right away, the
+> display quickly flashes, then the following messages are shown on the
+> console:
+> 
+>   stty: standard input: cannot perform all requested operations
+>   Ignoring invalid config file /usr/share/unl0kr/unl0kr.conf
+> 
+> After ~10s, unl0kr is actually displayed, but it appears inert: the
+> mouse pointer does not move when interacting with the touchpad,
+> on-screen buttons do not react when pressed, and the cursor in the
+> text entry does not periodically blink.
+> 
+> Despite appearances, unl0kr is actually operational: punching in the
+> LUKS password via the keyboard attached to the tablet allows to
+> proceed with booting, and even touch input is usable despite the lack
+> of visual feedback.
+> 
+> Messing with keyboard input can restore parts of the UI. For example,
+> switching to other ttys with Ctrl+Alt+F2 and similar can make the
+> text entry appear, complete with blinking cursor, after which further
+> keyboard input is reflected as expected. Touching the screen can also
+> sometimes make the corresponding part of the UI appear.
+> 
+> These symptoms remind me of #1124634, which I had filed several
+> months ago and affected the same hardware. The issues described there
+> are no longer present in the booted system, but the early boot
+> situation is somewhat similar.
+> 
+> The error messages reported above are likely red herrings. It is true
+> that the keyscript for unl0kr calls the stty command several times:
+> 
+>   https://salsa.debian.org/DebianOnMobile-team/buffybox/-/blob/debian/latest/debian/initramfs/scripts/unl0kr-keyscript
+> 
+> However, I've played back the recording of a successful boot and
+> verified they show up in that case too; they simply disappear quickly
+> because unl0kr is displayed pretty much right away.
+> 
+> I've also tried the most recent kernel available in testing, 7.3.9,
+> and can confirm that the behavior is the same.
 
-Fixes: ae6985a0d20d ("ntfs: flush sibling attribute mappings during stream fsync")
-Cc: stable@vger.kernel.org
-Signed-off-by: Wahid Khan <wahidzk0091@gmail.com>
----
-v2: correct the Fixes tag (Sashiko, Hyunchul Lee).
+The regression is thus as well present in the 7.3 series (where it was
+noticed first as the problematic commit was backported).
 
- fs/ntfs/file.c | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+#regzbot: introduced: f1f5942c3fdac3bb553d0019f60d11ca35f9b836
+#regzbot: link: https://bugs.debian.org/1158226
 
-diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
-index 0e168ed348b..ab3cf142a00 100644
---- a/fs/ntfs/file.c
-+++ b/fs/ntfs/file.c
-@@ -379,8 +379,14 @@ int ntfs_file_fsync(struct file *filp, loff_t start, loff_t end,
- 				err = -ENOMEM;
- 				break;
- 			}
--			attr_vi = ntfs_attr_iget(vi, ctx->attr->type,
--						 name, ctx->attr->name_length);
-+			/* A stream of a directory walks its index allocation here. */
-+			if (ctx->attr->type == AT_INDEX_ALLOCATION)
-+				attr_vi = ntfs_index_iget(vi, name,
-+							  ctx->attr->name_length);
-+			else
-+				attr_vi = ntfs_attr_iget(vi, ctx->attr->type,
-+							 name,
-+							 ctx->attr->name_length);
- 			if (IS_ERR(attr_vi)) {
- 				kfree(attr);
- 				continue;
--- 
-2.53.0
+Andrea is on recipients here as well in case he needs to perform some
+testing.
 
+Regards,
+Salvatore
