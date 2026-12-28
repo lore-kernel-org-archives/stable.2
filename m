@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798498829;
-	b=D4AyP8Xo0wu61oLFYL6LP4eCYyGDSwV104dNiW0oVcnI46F2wQwBIUboe0AGY9ngBQ3E
-	 ap8MCEQxkJkUZgVIBZFJNbsKQY/QL0CXHuJRWawFVQSmGsvwuIio0ce3i5YQv8WAuxYAy
-	 cAJE4cyDHPXqtFsLRMbDbxdvWRUqgOUNrzdgpV3Zxcqa2d7A0IkEUkQeOwciAVzJwVlu1
-	 7qthnZOSLzTCO2GTNk2q5WATEywPx6OCdtTbc5W/UEZsHfpV2qlIRy3/NTqiiM+F+vB/R
-	 TKN5+KLJ7HaADx81i3HHZLXgZVee5rJ8uig4nOP3b6x6NnNeex8w5j4PLaoxmG6+OsQ==
+	t=1798498830;
+	b=rjBZM4xZuzfsy8Q0mpTYnq75eRu9mjzSSzM/W0FhbagODisfa6e/7XHzjtz7i15Ly8tk
+	 SfoCy7013AWszY62L1cmzjIjK32QnzJnDsQY/ngJWnkBWTcefzd0outcVeSJ25aBt497N
+	 dBKpPY4/CxQmuFbZTwtPU055HRLe8oIPOhpzaZHf57iR5NLXTcKn7alT0xat0f9ZcGA0t
+	 k5zuZ9d0ZeFeRtv5EERHGQYjaJJjtxcF9GA/ko9dHsEuQkqe3LdBlWtKm8/NYvGh0GHEa
+	 9sLKJKtwiCP2NSMHqdyQIYCInLVlodtCE2Ofp7rlI53ZZlTGRW0qUEt41KiCd895Vyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798498829;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798498830;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=xF9J86pQN6NfYYZJJv9k3QfjQgvkyTjgkAjoI9FCR1k=;
-	b=msTcm9qWrWIdKuYCZsAcJkL/0EjgOwP4il7hUozWPyeW5UUURatTbG6IBrvhIq/bxEW6
-	 OA0+srstpYdQs24NrCrhpL6CdCiRdYB49KvfitRu03EFObkbLHKpZkHQGNRWGZ5AzLS57
-	 3Ue22a+fLUk7CNRLgFt2wShql7GaAqluuwNVYPmd5g4UVfvE5y3ZhDYLTU15elxTfocNu
-	 2VskZmbHM9Zxp6dLwr3IET6uxROvwIeBZJvk9aNhmpJx0DzZDkZrTMIeKW1tpT013701i
-	 vhkRWAZlSrODnLxDnNgZBdQzcrvvs3JTHHkvSIwWS8Kqcxpwm9+HUJcRvIUlpelD9Wg==
+	bh=3qf3ky+LZfYsgSWbwHWDgRt/YUCHsDAs7E2Hi6gTKMI=;
+	b=ieV/vU4WdoGPehmuu+rELjqhl6E9w7PmDMaq/jyCkZE8jqUiAaOHv+JIB43IRyVyoK0g
+	 SUcWMWcqNvjV3A29kjJxsqyigBkRjmjHspsBtypqQO9yh0bzIfx6cWF72xnLvAXPE4Von
+	 +hytkRMuFVdeaI2llOVR1bcpz3+OAUAKcCrSCyFLb9kcu2muzDtmIMTivUPa3U8FsOMlP
+	 NGobv/zKk41pQ1aZACfbkN7W7ds/yA7IC0mF3plYsQWYMz3wRbx9jj4ltmKM1GN6JDzBp
+	 43fIDlIb+LteXAwuqSuXXOG2zPzPZlR+3O+U6XWKikNyO4iKFZkJM2oHjblc4R3Epkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fP18xGXo;
-	arc=none smtp.remote-ip=209.85.167.44
-Received: from mail-lf1-f44.google.com (mail-lf1-f44.google.com [209.85.167.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cdGTENzJ;
+	arc=none smtp.remote-ip=209.85.208.181
+Received: from mail-lj1-f181.google.com (mail-lj1-f181.google.com [209.85.208.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21306606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0061606A697
 	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 23:00:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21306606A335
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0061606A697
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fP18xGXo
-Received: by mail-lf1-f44.google.com with SMTP id 2adb3069b0e04-5c5c2755cafso3898832e87.1
-        for <stable@vger.kernel.org>; Mon, 28 Dec 2026 15:00:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cdGTENzJ
+Received: by mail-lj1-f181.google.com with SMTP id 38308e7fff4ca-3c334d36a4bso44861511fa.1
+        for <stable@vger.kernel.org>; Mon, 28 Dec 2026 15:00:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798498827; x=1799103627; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798498828; x=1799103628; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=xF9J86pQN6NfYYZJJv9k3QfjQgvkyTjgkAjoI9FCR1k=;
-        b=fP18xGXowAAMxxtrtS0uH300V5OTpqKMF8QlL4MYeemoMn68IcsKBENypwcWN9xyg+
-         9Qa7qbCWHoN7jGdeuSeoY0ntJFhDiO3rShTBXz42Df9QG74kFMtlHL+sDPHfwskA8Zo4
-         deO86LEHiTlmHZY0ZBhdjjrrbpUufr3h31D8FboYCRRrqXn350Jd0MUhkp5rRT+QIT3h
-         censYDtIIuQNJwgbPjok1iLE3HbJRHxMXcuKZcp9gwRI6wheJKBrDUbFA3kRTWKnvHuI
-         xzFWO8SgzgWP2o1PAxII8HxtbzNLYT9e9BoBrR3Ixt9EJhTOvwdDloOhjv+1nDO2+y5T
-         sJ1w==
+        bh=3qf3ky+LZfYsgSWbwHWDgRt/YUCHsDAs7E2Hi6gTKMI=;
+        b=cdGTENzJ2UiIj+ijG3RDoaEnac1Sqmbhs3h8nYjSO1Vp5eanHd+bOLMI7tXz1hk0Mj
+         akJ1FMPDZx5fMP9uUoEGoebyCdTfNMxa9cOSfPAx6Gsfpdvy0rJxYM3f8FIbXubRXW8h
+         7KJHSho/zruNsHkKMUpr48MAqqmhGlyTeuGWO9eI4alMeF87Xos0KkdwPMZ5xAycbkQ0
+         l1bgFcYRWY61lexpiQY5FSYfsduatUY2bVq346dQnmTQmpIVRB+eI1glaujMqZukGCIe
+         x/lAjfOi/gf/yVpPseSoiEFmmDPFtbLTT/Vih7fNG/TRhHnMouOeB/lnNbkR300vZQWS
+         5nNA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798498827; x=1799103627;
+        d=1e100.net; s=20260707; t=1798498828; x=1799103628;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xF9J86pQN6NfYYZJJv9k3QfjQgvkyTjgkAjoI9FCR1k=;
-        b=2gchfyMyuxZxTdlrQjm23D00Lx88YCB+gNTdlN7MqFojY7Bbqh9SXzMjF03CZGdqjB
-         cUUB5n/iAeSthA12rResK5L15rlinw6HNpr2CAR+lYBsUZRtImKaxb6jd9SbyDmbT9CP
-         O6XJ5PMVwalgGvGXwNePXypELfwnGBnZ39m3h6FlLfnk+FOBCbmHSrS1rQyONDjFzi8J
-         qTa9kE4blyw19WMcWyWPhAisHpeEp9v9ckgTFjFWMqUbcbr1ZAEmqu6QeLZ1aMxggm+q
-         ooS+cUfTmSQWWlAPm5yBxYXHWU32zzyFE1syPBrSEj5VD6VsNdRD3vsaDhBdoXK6zJR6
-         betA==
-X-Forwarded-Encrypted: i=1; AL+hErEvYvUYXikeCffGnBtzZ2FKiIOHo51zv/M3WD2aRzNLB0JnkS+yfeiytnrA5T05MX7unzADD2Y=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFPJxLwVkCFkSKOxFmJl3V9olAJAQsvyLT0/mtMcQuiaV8Rl/Wg
-	Q5aTOc6oyppq7gahiXA5U8JoFjYvlAtlIRQe0Bp1vr643iuxBGLDax1n
-X-Gm-Gg: AZFdTZfXFY+RTYTpQI1g1xmLZSM9PAe9R4OppyeU/Hlc3StGjsWbx1BcufKnc5hwK2y
-	Vii+GWp5CqUaLhRk2AldGWECJ0SmO0jIqKXWUSWpRxI0q0kPwixPXwU+gnvsby/MNBXNAJnUl3v
-	3CAVZJ0xD2M/ghPUOeG/wdwBCwxf/Qp3zQeeO1CqJiaJavjeqdMswDG07fPhtquSPY0ts4zKMWp
-	HdZyi5M6tulvlFdm3xgFIZ8PYOSVVr1EvqDYtmoPzXQf+TrtylZwNkjGEnYI72hrq6E7W27D+PP
-	TsTuuTB4N1Oy9suenCMXGzmuF8xGqKoRbMmBqfzR9dVx5EURskP0H95FGJMIzzW+6MUwsxagqDx
-	xX+IUxt77hVNvgaBctpYKoV2DDPUkDmAFwUWIPiWDMvS01MofkVJ5luX6xL++BBf3vYp0iTEAgr
-	GJDrrdJPU9dRzMyU0GRQmi54BumwK7spe7Zja/pfpChmI21OUPXKdmYhnIg+9fZuOsq6sk2sEn4
-	9kSjexKMspx+RwOqJl4O7OX6rwvFMuHweO8tO2PN9CHEce3P/vZvQxl9y72MpzOzLoqxwhoTdzP
-	N4qbYztgiFHSBifhAWP+wie32NZm/8EmCauzr1REcMndOltTemILemR3EfjMDtXPdHLi2VluzxQ
-	cPdGgifUDZR853itawQZTUQml9jFkyCfuFOUPnKgijTJWwm/yX1xVTkUoMEAdrSLwCwlBD4tI
-X-Received: by 2002:a05:6512:1292:b0:5c4:fd2c:2388 with SMTP id 2adb3069b0e04-5c59ec376f4mr4049435e87.27.1798498827059;
+        bh=3qf3ky+LZfYsgSWbwHWDgRt/YUCHsDAs7E2Hi6gTKMI=;
+        b=eM//nolg+Zkl4vjzoGtLbR0mISGHQGW/R2m/e+sMmnV6ZMMIVwheE/ZhJk3zh655iM
+         dfvgaDfhO7CNq/LLEeAneM9rFDZEYzUJGqtbLvL8J2LJlxBy4ZgZCp0J0ICYAVj9i2OT
+         s7xFg3QtSzwgyEjiJazN/e8DR06/8xGe2d8Vs0FwHBr6xj5ZZuF9f6Ab3Tj5S+qK9Ud9
+         cbtFxzCv97lNpGkt01lH75Ie1Lm9+FyaNmPO+OLNOcFRLwIF1VRO8sx4Wf/6N0a2hnd0
+         4IUCHXcZ0IQyA4aDmF6xZfdS6lFKqCV7eiVAcYpU1LjwxtqJEFwlWMQroP5BvkQuF7UO
+         4zHw==
+X-Forwarded-Encrypted: i=1; AL+hErEv4u/OPv5Zvw4VnQZ12Xp9kX08owFR6eTuFkQ2PPisrSfXzOxbordS0hfgA2goivsD86g4crQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGA2hXZhpnNS0uCtDiM76hQQB9QJzgpF2QqwyWqNqPDaj1qGmoC
+	oGQljgtGz/zGo1FKsp7aUdu0/ZoLxsWPyBzp6+aMyx98J4neYP+TWcnC
+X-Gm-Gg: AZFdTZckuR2EaTc2T/njSuYeGeY56SrP+xxvv8NxVdP6P4wLvpluDwQGU3cJaTARdYf
+	Q9AD4enlVpnVfHyJKnUo8xTvwcBt4nynp3Yk9PLbSsx3EtfdEAkWVBiVMaAAPNRoGLaOiD8iTMz
+	hwacxIO17uREzddPb2CIdpQJaRD7TrReeBfy+/tlo6fKYwFrtQKjrap9vSLL3/yqy25WVQMGqb6
+	RYdopL875PvW1jmQPd9fVdQRnk/X4pM9cXbuLA13wPOgpTHh8t7etfowriNJ5N8gUZUQdxiZs5s
+	58UEiyxC0V9NvapYYqTCm8N00IbPp4bear5HevxhCKOl+GiCHKcxGq0nz2NVbaw13eCjMEPJyOl
+	Sk3i81RHYT3Vr5KgXUPU+xhwMftFc077NKqor9XhXFMh5enIUw/8exOuUNLYdTzKTqt7x/8PLz+
+	b4GYgjNwhoKmDfJXJY6vQxJLVGa4Cy6yTR3vck6iRiUd/RngiGCWLEEY9oMlCiyHKpiz6jyRjGb
+	G9A4Rcp6pG78j0fXDVPhatbSAmsuVchLeWJVqXTtOyWiWOzNky2PM26pVF2fzKcA2okfTroAlty
+	5cd/QwKO1xYQ7Vl4vmfNI6bhE2xVSOERnuEBifFDtRx1uHX6OuEcNb2mp+MeZHNJiiyQW0ZcMdO
+	25LjVhjRLC+SJKFgFtx0+a5H2wz3pik39su5wCVyAkhVLKlWpdKzDF2xYeNgzQzNgiy+1EsBQ/1
+	q9okgM6Z1upQ73mgfK
+X-Received: by 2002:a05:6512:2246:b0:5c5:8672:f6ac with SMTP id 2adb3069b0e04-5c5a3d07c8dmr4346901e87.43.1798498827865;
         Mon, 28 Dec 2026 15:00:27 -0800 (PST)
 Received: from nitro-v15.taild78ab1.ts.net (28-74-201-46.pool.ukrtel.net. [46.201.74.28])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c57ea1a040sm5551209e87.68.2026.12.28.15.00.26
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c57ea1a040sm5551209e87.68.2026.12.28.15.00.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 15:00:26 -0800 (PST)
+        Mon, 28 Dec 2026 15:00:27 -0800 (PST)
 From: Oleg Kucheryavenko <oleg.kucheryavenko2018@gmail.com>
 To: tiwai@suse.com
 Cc: perex@perex.cz,
@@ -88,9 +89,9 @@ Cc: perex@perex.cz,
 	linux-kernel@vger.kernel.org,
 	Oleg Kucheryavenko <oleg.kucheryavenko2018@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH 1/2] ALSA: hda/realtek: Wait for headset mic detection at probe
-Date: Tue, 29 Dec 2026 00:59:27 +0200
-Message-ID: <20261228225928.17700-2-oleg.kucheryavenko2018@gmail.com>
+Subject: [PATCH 2/2] ALSA: hda/realtek: Don't restart HP JD at each runtime resume
+Date: Tue, 29 Dec 2026 00:59:28 +0200
+Message-ID: <20261228225928.17700-3-oleg.kucheryavenko2018@gmail.com>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261228225928.17700-1-oleg.kucheryavenko2018@gmail.com>
 References: <20261228225928.17700-1-oleg.kucheryavenko2018@gmail.com>
@@ -105,26 +106,24 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Acer Nitro ANV15-41 (ALC245, 1025:1758), a headset that is already
-plugged in at boot is reported without its microphone: "Headset Mic Jack"
-stays off until the codec goes through a runtime suspend/resume cycle or
-the headset is replugged.
-
 alc2xx_fixup_headset_mic() restarts the HP jack detection at
-HDA_FIXUP_ACT_INIT. After that, pin 0x19 reads as unplugged for about
-700ms, and the codec notifies the end of the detection with an
-unsolicited event. At probe, the jack state is read right after the
-restart, and unsolicited events are ignored until the codec is
-registered, so the event is lost when it comes before the registration.
+HDA_FIXUP_ACT_INIT, which is also called at each runtime resume. The
+headset mic pin reads as unplugged for about 700ms after the restart, so
+the microphone disappears and comes back whenever the codec wakes up from
+the runtime suspend, e.g. at starting a playback after 10 seconds of
+silence. On Acer Nitro ANV15-41 (ALC245, 1025:1758), the jack input
+device reported this at 4 out of 4 runtime resumes, and disabling
+power_save avoided it.
 
-When something is plugged into the headphone jack at probe, wait for the
-microphone to be detected, for up to about one second. The headphones
-without a microphone always take the full timeout, but only at probe,
-which runs asynchronously.
+Restart the detection only at probe and at S3/S4 resume, like
+alc225_init() does for alc285_hp_init(). COEF 0x45 is still restored at
+each resume.
 
 Tested on Acer Nitro ANV15-41 with 7.3.11 plus this change and the
-following one: the microphone is detected right after booting with the
-headset plugged in.
+previous one: no jack event was reported at 4 runtime resumes, recording
+works after a runtime resume and after s2idle, and a headset plugged in
+while the codec is suspended is detected. The other machines using this
+fixup were not tested.
 
 An AI coding assistant (Claude) was used to analyze the problem, to write
 the code and to draft this changelog.
@@ -134,53 +133,32 @@ Cc: stable@vger.kernel.org
 Assisted-by: Claude:claude-opus-5-6
 Signed-off-by: Oleg Kucheryavenko <oleg.kucheryavenko2018@gmail.com>
 ---
- sound/hda/codecs/realtek/alc269.c | 24 ++++++++++++++++++++++++
- 1 file changed, 24 insertions(+)
+ sound/hda/codecs/realtek/alc269.c | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
 diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-index 4c0da98cfe42..c1ea5093462a 100644
+index c1ea5093462a..4a331ea60138 100644
 --- a/sound/hda/codecs/realtek/alc269.c
 +++ b/sound/hda/codecs/realtek/alc269.c
-@@ -4035,6 +4035,29 @@ static void alc287_fixup_bind_dacs(struct hda_codec *codec,
- 	}
- }
- 
-+/*
-+ * The headset mic pin reads as unplugged for a while (ca. 700ms on ALC245)
-+ * after HP JD restart.  The unsol event notifying the end of the detection is
-+ * dropped when it comes before the codec registration, so wait for the result
-+ * at probe.  Later on, the unsol event takes care of it.
-+ */
-+static void alc_wait_headset_mic_detect(struct hda_codec *codec, hda_nid_t nid)
-+{
-+	hda_nid_t hp_pin = alc_get_hp_pin(codec->spec);
-+	int i;
-+
-+	if (codec->core.registered || !hp_pin ||
-+	    !snd_hda_jack_detect(codec, hp_pin))
-+		return;
-+
-+	for (i = 0; i < 50; i++) {
-+		if (snd_hda_codec_read(codec, nid, 0, AC_VERB_GET_PIN_SENSE, 0) &
-+		    AC_PINSENSE_PRESENCE)
-+			return;
-+		msleep(20);
-+	}
-+}
-+
- /* Fix none verb table of Headset Mic pin */
- static void alc2xx_fixup_headset_mic(struct hda_codec *codec,
- 				     const struct hda_fixup *fix, int action)
-@@ -4054,6 +4077,7 @@ static void alc2xx_fixup_headset_mic(struct hda_codec *codec,
+@@ -4076,8 +4076,16 @@ static void alc2xx_fixup_headset_mic(struct hda_codec *codec,
+ 		break;
  	case HDA_FIXUP_ACT_INIT:
  		alc_update_coef_idx(codec, 0x45, 0xf<<12 | 1<<10, 5<<12);
- 		alc_combo_jack_hp_jd_restart(codec);
-+		alc_wait_headset_mic_detect(codec, 0x19);
+-		alc_combo_jack_hp_jd_restart(codec);
+-		alc_wait_headset_mic_detect(codec, 0x19);
++		/*
++		 * HP JD restart makes the headset mic look unplugged for a
++		 * while; do it only at boot or S3 and S4 resume time, not at
++		 * each runtime resume
++		 */
++		if (!codec->core.registered ||
++		    is_s3_resume(codec) || is_s4_resume(codec)) {
++			alc_combo_jack_hp_jd_restart(codec);
++			alc_wait_headset_mic_detect(codec, 0x19);
++		}
  		break;
  	}
  }
-
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
 -- 
 2.98.0
 
