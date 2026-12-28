@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798472818;
-	b=yr5ZIJb+NsCnGH3GJkYgncQHwPQsynXqcn0sVETUNvO5c7zUIuCPTVPSDvO2gHIft973
-	 kwQ/wKeDoX61XaqNoKok2Dph3IWJgUoK2ltbSXvYYV5ErswOg+SVsbugwgchsHFVfO3Bh
-	 nMQ2Al/mLB0bzWHqvtIlh+QKtmSEgWf2T1TEkAblGiFKIq0CW9/FbwU4Mrl9/piPr6Vmw
-	 0jhIVNPOhivn4WOE7KU0ZrMINZmKn83gxfZDixGN4OYw4rLojKaVbA6JoH2FDhqsMHlLF
-	 dd2HyRDdoiCm/bTZjORx4qgA15OCl4Vd7faNdBaSaOUexoZV+IC4C5sHOCQFsoGRo8Q==
+	t=1798472837;
+	b=pagIAvgfPCjSl19W7wewZPP7q2dASBWQW9ZUF1EWuMjssumXwI34b4N7uVXKcJV4qUhe
+	 5JG6/fbKe51FV+FJ/2El6DA3x5n3yuEYeAZAiJ0zU506UN9aC9QcdoMKMg6o3E06YqbRN
+	 3iojiRGcihVDKCuCYlV3OvNTWrjTkuHX2riJgaL/icgxPT6Y3dsAX2TNZUCnDtxha1JIv
+	 IB8mR62zuq2lPjkr5AGVbFfVsdTuXLIrwf3C09Zk2tbPQtWxB4wLDmDdWqSePyj2tRaMR
+	 VP6hABDL/S05U5iL6fcwcnidLuh3TIlsw0+aTDxc9ceA0qhsl7tuyhoB4i71I42UuOQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798472818;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798472837;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=F146r+ACeAn0VijFKAnSXrL7yDJue+g0ySBH/jz7UBE=;
-	b=bNoS7EW51QdBhUj2WC/zNGWWigEiRB/eQ9qyv9nSxwtbcU/jbvG07sNJj38B3oEMyMoi
-	 1eGXMU7pCn9OOqwgmIwkyxelTBgSt5rHK3VXbKVQZz9GgGB6Y0jAn7iamsdMgNz0NLtTQ
-	 yvbVRawph87xrX7lxEv5SrnF8F7BCAD57abFjW6D2DcFhgMVqNfWrgHctuTesEEQGrk3L
-	 I5hkNN/1rju5lvFWx+wRHo3ArI2f9366vzBw+5iZ2fXBk6a0zzyRvOyPbj3aiYFFeOs8F
-	 zuBsFQh1CshNMTTZc4Rpoj+IrcGXGJlkG0MWY7vweQzxP6bPz9uX+9SdlwWQ0JeAgjw==
+	bh=eNIqXqs21mEXz/ZMMgaU18VosKeZUWv9dcs5qdU2jxA=;
+	b=hcBaf95SgW5kZs8AEmLz+X7AQmc2XWs8kVNcT/jmKe2dyLh/wvl9Jf78GBFtXCZSMV4u
+	 cnoSnYGaEImYgjmqFJSgJ5eSkKLHHfwRAU3ghxL1qQbRBqrvjVexO2SJCkOB5l0hXY8SY
+	 Bhs/AIj38ErQ4t65im2eKftwdCeM/OSydh6HYk3Ac8BvFfzi4ghAuliJsnvw5iGy+q7/5
+	 1AzWY+9WONVvpSFkLCVECP8mfAFR8SnB1c/yLPaHclS4TBklSqfc8Ms4dg3e8GSB35WG2
+	 k3hvOJXQr/ssTXgOgtc0UMq56yq1jnr/st+7k3BO6saxUFbW6Ip2peUTSFXHjaVfotQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=boS8HJcG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DoVcbSIv;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FFD7606A31F;
-	Mon, 28 Dec 2026 15:46:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 071B0606A335;
+	Mon, 28 Dec 2026 15:47:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=boS8HJcG
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DoVcbSIv
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798472818;
-	b=vM2vSB9AqexjcTM4SAiW59juYuyVJ3dROGetuz6eGqnEesnsjH12HJA2i3IsInjJQlff
-	 s82e1FOpqLaUJ9Tjh6WkdSMPpymaHj9hDnk+ZNkRaRWSzzD2uCntFeoQ8f3cL/CEH1uoZ
-	 VW07K6oo26DhZ+eYeVFX300pYzwnAVFV/Wub7CQCOefH+EpEvRQkN3bVnST0xwiw468xA
-	 yis4i9CqpE9FArfCockOuJVaoMiPdNzHWY5RKtmb8rqEudD6oDDpPROzr+4UASnW6xjOx
-	 jFazzxt9PQkk9nzWXwlLYUNchIEb2ZVZ1w/zOfyiRnqNiEOuQYnbnLGLIGAIl1QdmkQ==
+	t=1798472836;
+	b=W8Kj1hxApfI8kWvfXH7FTImVOxuDQRbr6sxfOVYIRGMraqw7H+dVUrG44JB1oxdQ5lQk
+	 1OLsjiKW/oSy/7eej38fOP+rR+HQ/Nf54HuV0lsnu82VLpBCkrA9687u7SKOy2Mu5m8xO
+	 F3j6FbsfhaJg1LoFlqQKMIJazaTGNnNjQMI9B52VGtEbtGGrfkKtLS+vlJu/8IvNuYVBV
+	 qsstXG0MEq8LunnuJUEX5He9vT0TTFaO2j978l5CO8tlvmg04eVG8NzdQeldzUfRfpIsP
+	 5kUtLdo2dDRAB9zU++u6PI2zrj3KRj+c6b0pUTsiB+L6MhLKVmVDz3m2+U3S5Q7y6bw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798472818;
+	c=relaxed/relaxed; t=1798472836;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=F146r+ACeAn0VijFKAnSXrL7yDJue+g0ySBH/jz7UBE=;
-	b=0vyTjXvLk8PmMoNacvNvbTrUOL7Ldi7pPoPn8BexTpj9qfqL21W7mleezvlB49ME8zJ/
-	 VF1iTTURi+e9gdaPO1KaXDnwNt5WSeomOHvzeSkyzpFE/BBMp08Fc0bfV8iLxUV9i7sd+
-	 PS5dmWnZkaUQ2FPvCRytbC+FMGvnLEN1vM+NAjRtRiK+WqbESFm8BePJqYsGBdf1YMDiz
-	 E4jWeDMz8YeQ0L54+DPqorXIKoYbRsO/C05CdeszbXy4PYPO4HOZPgSdpkVewle6d1bqB
-	 Sv9DAwnl2wFmGpXFpHxwpbQ8HK3qSo69+Kk//7DKaNW9xo+lSP+sw3nAE89J8TRgAgg==
+	bh=eNIqXqs21mEXz/ZMMgaU18VosKeZUWv9dcs5qdU2jxA=;
+	b=ur/nkx3INJu3c97QB/0BaFLaFKdQmTCNN4lquqFQIAqb9HifnTZ4Xt3WDHgHfutVTSS2
+	 qCbUeTlIomLoYe8kjwx8l3uq2Xsw/HLQ7wVLcC/9icKsq1SYDEFggbtZRXQ27cPVx2R0Y
+	 daWu3UxiNK1JCmML1rDhorFOK/buILEPWn4uDEAG2oblKl5Pkq0g7AKOGhOE+LL4ufikV
+	 EwcN38FaaMHU9/ukrEKk6CVjcze3TP61cN4Z2DmjIz28I9Y+z2jaIcnCgSAG8EodeF7vE
+	 2BbX5FMusw5zn2tIDQhuYy1ACvO/aoYB1n9pyVfp7/+oIsTJZb0q37quudnMvJDyo3w==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 6EDEB1F000DA;
-	Mon, 28 Dec 2026 15:46:57 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 5F6161F000DB;
+	Mon, 28 Dec 2026 15:47:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798472818;
-	bh=F146r+ACeAn0VijFKAnSXrL7yDJue+g0ySBH/jz7UBE=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=boS8HJcGExVS1C79sr7x4IEYQ4DaD45IkW4Qz/WZTSxybQ9hjh6I8Gp4frxVyF46V
-	 V6ggXsSM1Fg2hsYxs2TDvlUE4zyvdaBlY8Pdrnz9zWKBUP0BOtNm55iKujDHVXhXny
-	 301GIXHL/y0bXrzE8wM5gxkVjOg6rZivzwu32fN/HO6zpLBnPcTqYoNQHxKPf6e5Wl
-	 3IJgYepwNlNfczclwy7MYj1fO7o33WLj1VbuxXCJx5xuhXERX8173NcnfXfSk8Jsr1
-	 vjz1OUe2EtGchCQPHYXciegQ4NL9rIR1RaPYcaij/GJNUvACozJiTa4P/HYcFmuIuV
-	 eg3y0TJJHBxkw==
+	s=k20260515; t=1798472836;
+	bh=eNIqXqs21mEXz/ZMMgaU18VosKeZUWv9dcs5qdU2jxA=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=DoVcbSIvjdX+T9K/31ZeguoTFnj/Ke+qBbOFKknpdA+8DyHwVbRLSKw5rfY/EAzMc
+	 fIeTaSdyGLSzZ02xuD7tvM1oc/7D3e73APdA4FGoryTHnahuT3cbFQ2kxvMuGTNx/M
+	 D9LyR427HUnPqmu6v6w/duhzCdA1iDGKGjiBGNbX7b8VnMbZRoUXaMPq+V9GsBBmYv
+	 ah7DtVv4bK0OZLzzgtQ9FSvGy4/h+Ls6yZqr8LCyRDsJ01HNPkL3zoZjTucNAy5TG9
+	 eVpxp9zEEJhTMqO42BoxuA04TSiVbjHUBFKtOCXCa8X48lmwWL6yK2N8LHc1Gsgmaw
+	 iuMjrHs/q5Oag==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id EF102583AC;
-	Mon, 28 Dec 2026 15:46:56 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id E6F75583A8;
+	Mon, 28 Dec 2026 15:47:15 +0000 (UTC)
 From: Christopher Griffin via B4 Relay <devnull+christophergriffin05.gmail.com@kernel.org>
-Date: Mon, 28 Dec 2026 09:46:56 -0600
-Subject: [PATCH net 1/4] net: ipa: Reset the right slots of the filter
- tables
+Date: Mon, 28 Dec 2026 09:47:16 -0600
+Subject: [PATCH] phy: qcom: qmp-pcie: Fix init of PHYs with serdes tables
+ per mode
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,21 +84,24 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261228-ipa-four-fixes-v1-1-644f89377e7d@gmail.com>
-References: <20261228-ipa-four-fixes-v1-0-644f89377e7d@gmail.com>
-In-Reply-To: <20261228-ipa-four-fixes-v1-0-644f89377e7d@gmail.com>
-To: Alex Elder <elder@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+Message-Id: <20261228-qmp-pcie-mode-serdes-v1-1-79a8e4cc834c@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAIOEMmsC/yXMQQ6CQAxG4auQrm3CNIGIVzEuYPqjNQHGqRoTw
+ t0Zdfkt3lvJkQ1Op2qljLe5LXNBOFQUb/18BZsWk9TSBpEjP6bEKRp4WhRcaoWzNj0ktGPodKC
+ SpozRPr/t+fK3v4Y74vP7om3bAetYpdp4AAAA
+X-Change-ID: 20261228-qmp-pcie-mode-serdes-d5ae216f19db
+To: Vinod Koul <vkoul@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>
+Cc: Manivannan Sadhasivam <mani@kernel.org>, 
+ Dmitry Baryshkov <lumag@kernel.org>, linux-arm-msm@vger.kernel.org, 
+ linux-phy@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, 
  Christopher Griffin <christophergriffin05@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798472816; l=2301;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798472835; l=2750;
  i=christophergriffin05@gmail.com; s=20261024; h=from:subject:message-id;
- bh=g79Rzp8Kk+83bAGBA7gvHFOU+lBvd9dTGgu1Qa4/Oo0=;
- b=bsaEmbxCu3KMNKmYujvtKyyjuZe13rbP4LqXa6KibeLsJ8GjTpzIuxUZX03oGwRcC0RRpEgl4
- lImht12TCAcDTe0rrwNiFcEYnaZaFC8NCFfusL+hBWFIidWRx7lsIfD
+ bh=8ctq6zQvX2q4dnnPHOv3imkaGepoRQ5ncMKsHI0my3I=;
+ b=d0s0s3o/RTDnoHmhoi82F7Xw8dVr7fvuCF3O4JVSbzlLwTK+3tI7DZVmXMn0OkwyWa4LkwAND
+ jfgvOH8UVFFBLXgMAW2rPWxD1lIwk1s4L7asOh4Wd6VDWX42RKKwQZL
 X-Developer-Key: i=christophergriffin05@gmail.com; a=ed25519;
  pk=oa9tkTNpiGoFWdGvpDHXLSobApmsh9BfrJRJrRJAvWA=
 X-Endpoint-Received: by B4 Relay for
@@ -109,64 +112,73 @@ Content-Transfer-Encoding: 7bit
 
 From: Christopher Griffin <christophergriffin05@gmail.com>
 
-A filter table starts with a bitmap of the endpoints that support
-filtering, followed by one slot for each bit set in it, in the order of
-the endpoint IDs. ipa_filter_reset_table() passes the endpoint ID to
-ipa_table_reset_add() where the index of the slot is needed. The two
-differ unless the filtering endpoints are numbered from 0 without a gap,
-which is not so for any supported version.
+qmp_pcie_init() returns -ENODATA with "Init sequence not available" when
+cfg->tbls has no serdes table. The gen3x2 PHY of the SAR2130P has none
+there: its serdes tables differ between Root Complex and Endpoint mode,
+so they are in cfg->tbls_rc and cfg->tbls_ep.
 
-The function runs after the modem has crashed. The slots of the modem's
-endpoints then keep pointing to rules in memory that the modem used to
-manage, and unused entries are written instead. For IPA v5.0 and v5.5 the
-write for endpoint 15 is past the end of the table: it replaces the
-endpoint bitmap at the start of the next table, or the first entry of the
-hashed IPv4 routing table, with the address of the zero rule.
+The check is skipped only for a PHY that has a "phy_nocsr" reset and was
+started by the boot loader. sar2130p.dtsi describes no such reset, so
+since the check was added the init of this PHY fails every time, before
+it touches the hardware.
 
-Count the slots while walking the bitmap.
+Accept a serdes table in the tables of the mode in use as well.
 
-Found by reading the code.
-
-Fixes: 2b9feef2b6c2 ("soc: qcom: ipa: filter and routing tables")
+Fixes: 0cc22f5a861c ("phy: qcom: qmp-pcie: Add PHY register retention support")
 Cc: stable@vger.kernel.org
 Signed-off-by: Christopher Griffin <christophergriffin05@gmail.com>
 ---
- drivers/net/ipa/ipa_table.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Found on a router with an SDX72, of the SDX75 family. Its gen3x2 PHY has
+its serdes tables per mode too; the patch that adds it is not merged yet.
 
-diff --git a/drivers/net/ipa/ipa_table.c b/drivers/net/ipa/ipa_table.c
-index 4e4a3f8aa..1d83c65e9 100644
---- a/drivers/net/ipa/ipa_table.c
-+++ b/drivers/net/ipa/ipa_table.c
-@@ -236,6 +236,7 @@ ipa_filter_reset_table(struct ipa *ipa, bool hashed, bool ipv6, bool modem)
- 	u64 ep_mask = ipa->filtered;
- 	struct gsi_trans *trans;
- 	enum gsi_ee_id ee_id;
-+	u16 slot = 0;
- 
- 	trans = ipa_cmd_trans_alloc(ipa, hweight64(ep_mask));
- 	if (!trans) {
-@@ -245,7 +246,8 @@ ipa_filter_reset_table(struct ipa *ipa, bool hashed, bool ipv6, bool modem)
- 	}
- 
- 	ee_id = modem ? GSI_EE_MODEM : GSI_EE_AP;
--	while (ep_mask) {
-+	/* The table has one slot for each bit set in the endpoint bitmap */
-+	for (; ep_mask; slot++) {
- 		u32 endpoint_id = __ffs(ep_mask);
- 		struct ipa_endpoint *endpoint;
- 
-@@ -255,7 +257,7 @@ ipa_filter_reset_table(struct ipa *ipa, bool hashed, bool ipv6, bool modem)
- 		if (endpoint->ee_id != ee_id)
- 			continue;
- 
--		ipa_table_reset_add(trans, true, hashed, ipv6, endpoint_id, 1);
-+		ipa_table_reset_add(trans, true, hashed, ipv6, slot, 1);
- 	}
- 
- 	gsi_trans_commit_wait(trans);
+This version is only compile tested. A backport to 6.18 ran on that
+router: without the fix the init of the gen3x2 PHY fails with the message
+above, with it the PHY brings up a link at 2.5 GT/s. Not tested on a
+SAR2130P; that part comes from reading the driver and sar2130p.dtsi.
 
--- 
-2.43.0
+This work was written with Claude, an AI coding assistant, from the
+analysis to the text.
+---
+ drivers/phy/qualcomm/phy-qcom-qmp-pcie.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/phy/qualcomm/phy-qcom-qmp-pcie.c b/drivers/phy/qualcomm/phy-qcom-qmp-pcie.c
+index 85c04c506..8a7b9a6a9 100644
+--- a/drivers/phy/qualcomm/phy-qcom-qmp-pcie.c
++++ b/drivers/phy/qualcomm/phy-qcom-qmp-pcie.c
+@@ -5714,9 +5714,15 @@ static int qmp_pcie_init(struct phy *phy)
+ {
+ 	struct qmp_pcie *qmp = phy_get_drvdata(phy);
+ 	const struct qmp_phy_cfg *cfg = qmp->cfg;
++	const struct qmp_phy_cfg_tbls *mode_tbls;
+ 	void __iomem *pcs = qmp->pcs;
+ 	int ret;
+ 
++	if (qmp->mode == PHY_MODE_PCIE_RC)
++		mode_tbls = cfg->tbls_rc;
++	else
++		mode_tbls = cfg->tbls_ep;
++
+ 	/*
+ 	 * We can skip PHY initialization if all of the following conditions
+ 	 * are met:
+@@ -5730,7 +5736,8 @@ static int qmp_pcie_init(struct phy *phy)
+ 		qphy_checkbits(pcs, cfg->regs[QPHY_START_CTRL], SERDES_START | PCS_START) &&
+ 		qphy_checkbits(pcs, cfg->regs[QPHY_PCS_POWER_DOWN_CONTROL], cfg->pwrdn_ctrl);
+ 
+-	if (!qmp->skip_init && !cfg->tbls.serdes_num) {
++	if (!qmp->skip_init && !cfg->tbls.serdes_num &&
++	    !(mode_tbls && mode_tbls->serdes_num)) {
+ 		dev_err(qmp->dev, "Init sequence not available\n");
+ 		return -ENODATA;
+ 	}
+
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20261228-qmp-pcie-mode-serdes-d5ae216f19db
+
+Best regards,
+--  
+Christopher Griffin <christophergriffin05@gmail.com>
 
 
