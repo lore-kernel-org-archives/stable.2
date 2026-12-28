@@ -1,55 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=130.117.225.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798451023;
-	b=p65sDpxAov+LmLWKGLU44dfY6BhBDd3jMdfolh921tcbIa4yJ9Jw+4WJHhD/bdnaRaDA
-	 SAUjryoTEFJpU/pjD1oH9MF6jv2CMSsx5TZ2scNZqQ7iJNTuUFbi/KD4AHpM7vHnsmt/w
-	 HODD9y/wuVjaRmCuUMbw6nCkdPtjNyHxIyWzE7j9m2FfoWxaxZzoSAz3x0LC2KW3Q7M1e
-	 WP3EWfEEAIPSWgPpWVmj6hxacukS7BRbwDRUveHa19E/IEC47NB5xcuAevTAKL2Zx9ppb
-	 p16ReJjoSZHZVfxS0SEYuCtVreqto0lJNvBcXytNiQIaVP0qQy7eYYt2qJtWQYf7VPg==
+	t=1798451994;
+	b=YYNAVO2NE/WlDSTDArrpqn7JgU4ZsAg0FC5geegRjoZcKQ52q4Ttkn0Bjmi6GvODDpY0
+	 Dke6ixY38ggu4/6xRZfbTjAylD9EGnFPXtRKzkmjEFMbSp4eQuDzKQSBDsWu71wNLM+sn
+	 bua+5jyjhyUOfH5teOojnbumf+elrb2W6oBjfnakLDXYdhmx7mGfd3bsxv2oum4Wa9aii
+	 XqHwV0mP2tvUoYTSrYaOxNeyqEyJjnqM5ZwtZTXP1X0fyDdkXGqYSuK+sIzrZwOCbK5R0
+	 kdrBglGsCBv3mNoo1TzoH/dV2zetQYzridW8yqk0MxOSPJqyzUmVW7XuIPmOb1dAoiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798451023;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=JmxNuou3sA7jZMACfXWIRJHm0gP2hzh2jXoAx1nQY7I=;
-	b=327dwcBOA8yTC1vKe2c7vJw1bETjksrNP8e/tuvRG5y7HQojdYYxpjcZgHN1iWpq0gaY
-	 36/zsWjGR8u33zz6ZD+QuFjimftiHEbNJJplOFqeHAjZj898gewkwAV+vot2HQcwZMVwH
-	 13nAzxgFc0m7khJwreb29rUWjyIexpaLVxiUa4RpqOgxIzj/oCNDdq5IIhAWMRi6KFenz
-	 PnEVTm4RLXAPnijiXIubpBMvipdbLomGEm3fcI5fjCMEMvuL9VIUxUwGOohaEb/jwJopw
-	 rvlEA/rj+yUk4vwKppeJ03awOWFpjBpRP/4uXL8Hm2Idys6BjG7vusyZO0afJ+Hb/AQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798451994;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=cAQBCKrghtP9VFV1RMhyNf1R1UwNvZlkyEj6nBP6y3g=;
+	b=17OazGYvsMhvoAnVsGcy+GMVvX4HLqL7rG6EndPnYOMJyn4N40cEkwPRKQa+YlCXdUfX
+	 2t6lp9G6by2tznD59kNnfAbsiTFAQdT6Yb5tDh2sNK2cUra62jcX3JDmufMtm/zSQ/OPT
+	 iB5p1V4O/JVpTMLmvEMuvjpt6MTxw+ntGP7leRyXLhSbrTjYqBuQ/SPPjP1TjMK/No29s
+	 vCPiWxupHPmeqpOheEPR3UnfwUXU3i8n7gqNu2JSpxfDWsIOnRqSHV/NQkaNIqw71C5vD
+	 PDjPubpYvYNI5/pFfW7NsP0t0dbwMolryJbMda8zquuMvm6lPxlYWBTIfRK5slwdF+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=igalia.com;
-	spf=pass smtp.mailfrom=igalia.com;
-	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=QkxaCOe4;
-	arc=none smtp.remote-ip=213.97.179.56
-Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
+	dmarc=pass header.from=virtuozzo.com;
+	spf=pass smtp.mailfrom=virtuozzo.com;
+	dkim=pass header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=TCzOgWOw;
+	arc=none smtp.remote-ip=130.117.225.111
+Received: from relay.virtuozzo.com (relay.virtuozzo.com [130.117.225.111])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB9B7606A682
-	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 09:43:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB9B7606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D6E4606A31F;
+	Mon, 28 Dec 2026 09:59:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D6E4606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=virtuozzo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=virtuozzo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=QkxaCOe4
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
-	s=20170329; h=Content-Transfer-Encoding:Content-Type:From:Cc:To:Subject:
-	MIME-Version:Date:Message-ID:From:Reply-To;
-	bh=JmxNuou3sA7jZMACfXWIRJHm0gP2hzh2jXoAx1nQY7I=; t=1798451021; x=2113811021; 
-	b=QkxaCOe4+m2V656slaTtS6/lCrEagSn+nkyBnOAmtzK3IvmiRozmiq9g4snAc/hZBRfqh5FdU9D
-	MDmKTqZ/ETEmdwhRaGYWUPF7hd2YOANTlwFexA2VN/FMrsSsJWcjshcWr7qirz969DZJhrV7tT76G
-	Ye+R1/doxKgRrXLItTqy2aWHn6gMIexUq8uelhTRag/wxnhCO7+BxnAOZQHKh1cSzg+cNVwXrh/Sv
-	y2jlVxxsfJbJF7/2yULUy00BpKIxYOzOrMs7KnDjY7n05MyS/nOQpDP+hsD4O6y1I0CtJFrODNTBV
-	72JPAs3cSorNmtF+0y3gVhgEv0oShy/J8iIA==;
-Received: from [81.79.79.1] (helo=[192.168.0.116])
-	by fanzine2.igalia.com with esmtpsa 
-	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128) (Exim)
-	(envelope-from <tvrtko.ursulin@igalia.com>)
-	id 1xi7GO-0000000AfvM-409b;
-	Mon, 28 Dec 2026 10:43:33 +0100
-Message-ID: <bdb5fd0f-9628-454e-9251-d9060d286552@igalia.com>
-Date: Mon, 28 Dec 2026 09:43:32 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=TCzOgWOw
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=virtuozzo.com; s=relay; h=MIME-Version:Message-ID:Date:Subject:From:
+	Content-Type; bh=cAQBCKrghtP9VFV1RMhyNf1R1UwNvZlkyEj6nBP6y3g=; b=TCzOgWOwl8uq
+	jHRMjTfftQb/QD9EvLfcXcmWR4ON7Mpf7QrGgMrce0qvl1B56ZRhhIN0MALR3uadoDK/18PKXI8aj
+	l0XhQF7wcCz9NZZmRDigoLe472Oh16c774PUL7irnOBNesgRffhS58t67dOWXJE+tkLQdZiprX3xU
+	9pk3i0ANqCwPJQ5PYYeTXICGpbzhU6YB2uOBoD4YkYioV/yqQ59eFJ1PMCUt0PKo/dpXTM8IuKTd3
+	aj/VIXkKj/9kpGTvDT3Y0zlw/WlGZscvQl85PEUaq4wQxUZntM6X/GSGfG/z9Zbh/iDXVTWSU+5pO
+	IagEF6LwM+sPt9US8AP3Dw==;
+Received: from ch-vpn.virtuozzo.com ([130.117.225.6] helo=LekKit-T14)
+	by relay.virtuozzo.com with esmtp (Exim 4.96)
+	(envelope-from <eva.kurchatova@virtuozzo.com>)
+	id 1xi7Vm-00BARm-12;
+	Mon, 28 Dec 2026 10:59:37 +0100
+From: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
+To: Alexander Viro <viro@zeniv.linux.org.uk>,
+	Christian Brauner <brauner@kernel.org>,
+	Jan Kara <jack@suse.cz>,
+	Dennis Zhou <dennis@kernel.org>,
+	Tejun Heo <tj@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Roman Gushchin <roman.gushchin@linux.dev>
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Eva Kurchatova <eva.kurchatova@virtuozzo.com>,
+	linux-fsdevel@vger.kernel.org
+Subject: [PATCH] writeback: put a clean inode switched off the root wb on b_attached
+Date: Mon, 28 Dec 2026 11:59:17 +0200
+Message-ID: <20261228095937.3788988-1-eva.kurchatova@virtuozzo.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,143 +70,71 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/amdgpu: bring back the bo list mutex
-To: Gyula Sebok <gyula.sbk@gmail.com>,
- Alex Deucher <alexander.deucher@amd.com>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- stable@vger.kernel.org
-References: <20261225032700.373286-1-gyula.sbk@gmail.com>
-Content-Language: en-GB
-From: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-In-Reply-To: <20261225032700.373286-1-gyula.sbk@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+The root wb keeps no b_attached list, so a clean inode attached to it
+is on no IO list. When inode_do_switch_wbs() moves such an inode to a
+cgroup wb, it only sets ->i_wb, and the inode stays on no list of the
+new wb either. cleanup_offline_cgwb() and switch_replaced_cgwb() find
+inodes only on the lists; commit 55b4a5cc4655 ("writeback: switch a
+replaced cgwb's inodes to its successor") names this case. After the
+cgroup dies, the inode keeps the wb, and with it the memcg and blkcg
+css, alive until it is evicted or written back again.
 
-On 25/12/2026 03:27, Gyula Sebok wrote:
-> The bo list entries still hold the hmm range of each userptr BO. When two
-> threads submit with the same list they overwrite and free each other's
-> range, and we end up with a use-after-free or a NULL pointer dereference.
-> 
-> Fixes: a300c90f0090 ("drm/amdgpu: Remove the bo list mutex")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Gyula Sebok <gyula.sbk@gmail.com>
-> ---
-> 
-> Notes:
->      Tested on an RX 6900 XT in a VM, with KASAN and lockdep. My reproducer
->      crashed the unpatched kernel in all five runs, with the patch five runs
->      were clean. I can send the reproducer off-list.
+The foreign inode detection makes such switches from wbc_detach_inode():
+a file of the root wb whose writeback is mostly another cgroup's pages
+moves to that cgroup's wb, and is usually clean by then. In trees
+without commit d75370b480d4 ("fs: account filesystem bdev caches as
+kernel files") the block device inode of a mounted filesystem, which
+is never evicted, can be switched the same way.
 
-Can you a include the call traces of the two threads hitting the race?
+Reproducer: create and sync a file from the root cgroup, then append to
+it from cgroup "t" and sync until it is switched to t's wb, and rmdir
+"t". While the file stays cached, t's wb is not released.
 
->      I also forced errors in amdgpu_cs_parser_bos() and amdgpu_cs_submit(), and
->      the list was still usable after each of them.
->      
->      Not a clean revert, amdgpu_cs_ioctl() frees the ranges on errors now and
->      the unlock has to come after that.
->      
->      I can move the fields into the parser instead if you prefer that.
+Put a clean inode that is on no list on the b_attached list of the new
+wb, as for one coming off another wb's b_attached list; a dirty one is
+put on a list by whoever dirties it. inode_cgwb_move_to_attached()
+leaves the inode on no list if the new wb is the root wb.
 
-Which fields would that be? You mean moving the local state from a 
-shared object into each submit? That would be better in principle I 
-think but without doing it I don't know how backportable it would be.
+Fixes: f3b6a6df38aa ("writeback, cgroup: keep list of inodes attached to bdi_writeback")
+Cc: stable@vger.kernel.org
 
-I assume the userptr checks cannot be moved a bit lower, until the dma 
-reservation has locked all the objects due locking ordering issues?
+Signed-off-by: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
+---
 
-The patch itself looks okay as a backportable fix, although now I see it 
-also does not fix everything. The problem which I think predated 
-a300c90f0090 was what it one userptr is on two bo lists. Then the 
-userpage_invalidated check under the bo_list_mutex but *before* the 
-dma-resv lock is/was also racy.
+Note: Before v6.19 there is no inode_state_read(); a stable
+backport should test (inode->i_state & I_DIRTY_ALL) instead.
 
-Maybe in the light of this it would make sense trying a proper/full fix 
-to see how it would end up looking. I mean moving local useptr state 
-from the bo list object into the parser object.
+ fs/fs-writeback.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-Regards,
-
-Tvrtko
-
-> 
->   drivers/gpu/drm/amd/amdgpu/amdgpu_bo_list.c | 2 ++
->   drivers/gpu/drm/amd/amdgpu/amdgpu_bo_list.h | 3 +++
->   drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c      | 5 +++++
->   3 files changed, 10 insertions(+)
-> 
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_bo_list.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_bo_list.c
-> index ce1d08f112a8..15b0a703fdc0 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_bo_list.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_bo_list.c
-> @@ -47,6 +47,7 @@ static void amdgpu_bo_list_free(struct kref *ref)
->   	amdgpu_bo_list_for_each_entry(e, list)
->   		amdgpu_bo_unref(&e->bo);
->   
-> +	mutex_destroy(&list->bo_list_mutex);
->   	kvfree(list);
->   }
->   
-> @@ -127,6 +128,7 @@ amdgpu_bo_list_create(struct amdgpu_device *adev, struct drm_file *filp,
->   
->   	trace_amdgpu_cs_bo_status(list->num_entries, total_size);
->   
-> +	mutex_init(&list->bo_list_mutex);
->   	return list;
->   
->   error_free:
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_bo_list.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_bo_list.h
-> index bde912150824..53ffe3d6af6e 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_bo_list.h
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_bo_list.h
-> @@ -50,6 +50,9 @@ struct amdgpu_bo_list {
->   	unsigned first_userptr;
->   	unsigned num_entries;
->   
-> +	/* protects range, user_invalidated and bo_va in the entries */
-> +	struct mutex bo_list_mutex;
-> +
->   	struct amdgpu_bo_list_entry entries[] __counted_by(num_entries);
->   };
->   
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c
-> index 71e2b83faa12..044b63a3e9c4 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c
-> @@ -911,6 +911,8 @@ static int amdgpu_cs_parser_bos(struct amdgpu_cs_parser *p,
->   	else
->   		list = p->bo_list;
->   
-> +	mutex_lock(&list->bo_list_mutex);
-> +
->   	/* Get userptr backing pages. If pages are updated after registered
->   	 * in amdgpu_gem_userptr_ioctl(), amdgpu_cs_list_validate() will do
->   	 * amdgpu_ttm_backend_bind() to flush and invalidate new pages
-> @@ -1026,6 +1028,7 @@ static int amdgpu_cs_parser_bos(struct amdgpu_cs_parser *p,
->   		amdgpu_hmm_range_free(e->range);
->   		e->range = NULL;
->   	}
-> +	mutex_unlock(&list->bo_list_mutex);
->   	return r;
->   }
->   
-> @@ -1405,6 +1408,7 @@ static int amdgpu_cs_submit(struct amdgpu_cs_parser *p,
->   	amdgpu_vm_move_to_lru_tail(p->adev, &fpriv->vm);
->   
->   	mutex_unlock(&p->adev->notifier_lock);
-> +	mutex_unlock(&p->bo_list->bo_list_mutex);
->   	return 0;
->   }
->   
-> @@ -1523,6 +1527,7 @@ int amdgpu_cs_ioctl(struct drm_device *dev, void *data, struct drm_file *filp)
->   		amdgpu_hmm_range_free(e->range);
->   		e->range = NULL;
->   	}
-> +	mutex_unlock(&parser.bo_list->bo_list_mutex);
->   error_fini:
->   	amdgpu_cs_parser_fini(&parser);
->   	return r;
+diff --git a/fs/fs-writeback.c b/fs/fs-writeback.c
+index e94a4f894343..fc738ade927b 100644
+--- a/fs/fs-writeback.c
++++ b/fs/fs-writeback.c
+@@ -473,8 +473,10 @@ static bool inode_do_switch_wbs(struct inode *inode,
+ 	 * Transfer to @new_wb's IO list if necessary.  If the @inode is dirty,
+ 	 * the specific list @inode was on is ignored and the @inode is put on
+ 	 * ->b_dirty which is always correct including from ->b_dirty_time.
+-	 * If the @inode was clean, it means it was on the b_attached list, so
+-	 * move it onto the b_attached list of @new_wb.
++	 * If the @inode was clean, it was on the b_attached list or on no
++	 * list at all, for example if @old_wb is the root wb, which keeps
++	 * none. Either way, put it on the b_attached list of @new_wb unless
++	 * that is the root wb, so that a dying @new_wb can find it.
+ 	 */
+ 	if (!list_empty(&inode->i_io_list)) {
+ 		inode->i_wb = new_wb;
+@@ -495,6 +497,8 @@ static bool inode_do_switch_wbs(struct inode *inode,
+ 		}
+ 	} else {
+ 		inode->i_wb = new_wb;
++		if (!(inode_state_read(inode) & I_DIRTY_ALL))
++			inode_cgwb_move_to_attached(inode, new_wb);
+ 	}
+ 
+ 	/* ->i_wb_frn updates may race wbc_detach_inode() but doesn't matter */
+-- 
+2.56.1
 
