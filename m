@@ -1,64 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=168.119.38.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798475298;
-	b=5A+Kuh4HjRlcy8BAuoiJOiWnIrFYuSkQqUvm5hkm3K1+tH7X62qVT6ee79lLlP1Vn9oz
-	 Int57KySP0oBR9xKD4oAU9cPUfap2Mwho9PC1zA7copKNVK7kruBIEJSqoqvQMBnvo9HX
-	 BSjNAIm9vYv0Fiprh99IEoULwOjXgi1ED68gbU2Pw4uwMP/KHX66/4XgYmjU6t88BXovm
-	 HGc9z/ELgIDHsKakDVG7tuERCPForiGeo1/4qYgof2kP4a+EuHVayxxZf1gakpe1c2TJB
-	 UOC3xRKfsEWZ7X7A1GBwm4LIAMo2M6TOx751iZ9kozWKKHLcS8n3TL7/qBjmFcyTh0g==
+	t=1798475520;
+	b=4gBrsinR4JEpANQb1L9fnSqNBEhWJWwLRDLBK3sVkAv1e9BCWtEaQjhleTZXWff0CIX5
+	 vot4/E9a6rQ6/xATQUtPVl0AN2Dmd/7zsFxwIN6JV5BWx+4cXH3+9VeSxMOye435YKgbl
+	 YxR4oi8xunir5RIftPD4ixl0uw+TpeqBeB5Vo2kEwJzjyDjsSqQxW3F7Nshfs07h5V3is
+	 mKagIJl1C4aI6F8napmHb0t68r9RfU/rMNvcg6zOTNFGOj2qKrJnRihz4hCVOgPPteNwq
+	 KfJXtE4CA5nuJ2zxf9+FPeSKx4JF70ZqTa6dXFABd8UUANCpjURbEGSeWhoTeW201+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798475298;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=okaEK4PpeK6NFJeodNbqtJLbDxxy4yXR274tu3ym/l0=;
-	b=dp9Kh13ZFJ4Nig5uwQ6Y4gRgnt85uPieVqAUVdPCUty3iKF1hKJjJiCKcz67R8dvVCSF
-	 sDqNp2JjaMt5eM5qAMc93A64y7Q6TNKfeXRut8+ERrBt142v5kxX+QAaFFVN1hIFg2cy1
-	 173Oc+4lANg4y4BwowJJ+ozSvKziVB7bFj6CCaywwqbTPKUCVVMfm9ubYljEKTcZSeEyU
-	 +CaBXuz8t06EH19CjOTS0I9Pfg2Xz1FqQ3Hhf7WsU0ShNVDyClAR2z7z49ho5AG970a0o
-	 Yc9Ow+HamrBefaDVj5NeTujtAcXzlK0/4PvCho+zswFsHUcGph7epjkO+etFQM7gj1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798475520;
+	h=DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version:X-malware-bazaar;
+	bh=ERMQrt2YgHeZ3xyfG7aSw8rctO3WRUuFEoC54otMydI=;
+	b=XO1CzP6ndZ/1h5QxDz5ovxnq2JDf3oGxuWuPYKofnJjQyj827w/T+DBVvkslYFjmOVfL
+	 p2WGC/z7MZgzWYKDu6bHOeaxwZPht2wsFZWoiVwu3WmN3AnvH76kuVl/qVIbzLTfhmhz3
+	 5fiogQv5Tg6Xh0iuFIxWCaUxdRj/ekTG15/2SW3j1ff6TccSHlhB4iBQxTCun6FB66YZJ
+	 6X802oHABSYJiBv+ak67t6eWtF12ypO2VkPO9+0m0HGYmdFSqxyaiAjqulpj+6Win9Vk+
+	 PN8VHcTAfNi9UG0qXjY0Nri5xsAisGoNSRgflZ0zTUb/UfFdhKNKH5SlKARHINg7VTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=nX5fWNRQ;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	dmarc=permerror header.from=sipsolutions.net;
+	spf=pass smtp.mailfrom=sipsolutions.net;
+	dkim=pass header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=PgVTFye0;
+	arc=none smtp.remote-ip=168.119.38.16
+Received: from sipsolutions.net (s3.sipsolutions.net [168.119.38.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F633606A31F;
-	Mon, 28 Dec 2026 16:28:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F633606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17526606A31F;
+	Mon, 28 Dec 2026 16:31:59 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; dmarc=permerror header.from=sipsolutions.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sipsolutions.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=nX5fWNRQ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=ok
-	aEK4PpeK6NFJeodNbqtJLbDxxy4yXR274tu3ym/l0=; b=nX5fWNRQzX7XqAzVWg
-	9Am688ls6LI9r5aZ5qJq2wEkDwrcidhZUbEbSdMvZwpb2WOWQu3d6NAeacKwIEhp
-	C311Mm72TUytwIvwtC/izXod8QHXRatUN92hSjBWbQ2TRsq9R1GQj61EkPAmrz5h
-	8qjHb8vVEWUzDKh1mpbteXHd8=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wD3N98PjjJrWS8KRA--.21068S2;
-	Tue, 29 Dec 2026 00:28:00 +0800 (CST)
-From: River Zhou <riverzhou2000@163.com>
-To: brgl@kernel.org
-Cc: marcel@holtmann.org,
-	luiz.dentz@gmail.com,
-	jjohnson@kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-wireless@vger.kernel.org,
-	linux-bluetooth@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=PgVTFye0
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=sipsolutions.net; s=mail; h=MIME-Version:Content-Transfer-Encoding:
+	Content-Type:References:In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-To:
+	Resent-Cc:Resent-Message-ID; bh=ERMQrt2YgHeZ3xyfG7aSw8rctO3WRUuFEoC54otMydI=;
+	t=1798475519; x=1799685119; b=PgVTFye0a/OvnKVnL5f/6RoRHdTnRxnh46iPrqoaUqm/UQJ
+	4XeOh9d/BEEbW1EhTz3ol6yL4+eKdJXZnRS46DONI+svnIgrYt4tfsjJrtvFqGQnOY6F270P9MBgw
+	C6kCWQis+15VY4XQB+Ew09acPZyoERClMeIl+HkouD4j2pZfTTpMU8E1vbLsr1lCU8b4JWFDP75Oh
+	2BdBkYLntnjnbG0SvF1XU2EepFkcjOj/JD0zrWHFcWEjCuUIBlQIpE6UXMmVb2DqlwxmVbSqJcvEE
+	R1LLkcUSCzIFLvgfgQ4Rd0JZlTth2F7kGDPSPCuyDOuPAD7YE+LJnXRiFHl2x9rw==;
+Received: by sipsolutions.net with esmtpsa (TLS1.3:ECDHE_X25519__ECDSA_SECP256R1_SHA256__AES_256_GCM:256)
+	(Exim 4.98.2)
+	(envelope-from <johannes@sipsolutions.net>)
+	id 1xiDdd-0000000DO56-2lls;
+	Mon, 28 Dec 2026 17:31:57 +0100
+Message-ID: <24f5c3762d49ba71b43e6ee45498f72b7228dabf.camel@sipsolutions.net>
+Subject: Re: [PATCH wireless] wifi: mac80211: don't build A-MSDUs on
+ slow-path frames
+From: Johannes Berg <johannes@sipsolutions.net>
+To: Jhong-Ken Chen <kenny.kuo.fs@gmail.com>
+Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org, 
 	stable@vger.kernel.org
-Subject: [PATCH v2 3/3] Bluetooth: hci_qca: apply two pending upstream candidates
-Date: Tue, 29 Dec 2026 00:27:59 +0800
-Message-ID: <20261228162759.6710-1-riverzhou2000@163.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <river-v2-10-wireless-cover-20261228@163.com>
-References: <river-v2-10-wireless-cover-20261228@163.com>
+Date: Mon, 28 Dec 2026 17:31:56 +0100
+In-Reply-To: <20261225082144.553604-1-kenny.kuo.fs@gmail.com> (sfid-20261225_092218_390939_85947E4F)
+References: <20261225082144.553604-1-kenny.kuo.fs@gmail.com>
+	 (sfid-20261225_092218_390939_85947E4F)
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -68,70 +70,43 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3N98PjjJrWS8KRA--.21068S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7CF1kuw4fZrykZFyfJr4DXFb_yoW8ur4xpF
-	Z5Was3CF18XrWxJanIya18XFWrC3Z2q3yDCrWDW3s3Ar4YqryYkr95AFyFqFW7KFWUtrW2
-	vF1kXryrCa1UKr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07joJP_UUUUU=
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7BAPE2syjhAG6QAA3I
+X-malware-bazaar: not-scanned
 
-- Reset the in-band sleep state on power off: stop IBS work/timers and put
-  tx/rx IBS state back to asleep when the controller loses power.
-- Break endless crash and recovery loop: flush hci tx, rx_work and cancel
-  error_reset before retrying BT power on.
-Signed-off-by: River Zhou <riverzhou2000@163.com>
+On Fri, 2026-12-25 at 16:21 +0800, Jhong-Ken Chen wrote:
+> ieee80211_amsdu_aggregate() appends to the last queued frame of a flow
+> and assumes that the header of that frame has the length given by
+> fast_tx->hdr_len. This isn't true if the frame was queued by the slow
+> path: fast_tx->hdr_len includes the space for the IV, but on the slow
+> path the IV is only inserted by the encrypt handler after dequeue.
+>=20
+> Both kinds of frames can meet in one flow queue when a station leaves
+> powersave. fast_tx is cleared while it sleeps, so its frames are queued
+> by the slow path, and further data can arrive on the fast path after it
+> wakes up, but before the driver has emptied the queue.
+>=20
+> ieee80211_amsdu_prepare_head() then puts the first subframe header 8
+> bytes too far (with CCMP), behind the LLC/SNAP header. The receiver
+> takes the SNAP header for the DA, and the last two bytes of the real DA
+> for the subframe length.
+>=20
+> This was seen with rtw88 (RTL8822BE) in AP mode. A Pixel 6a acknowledges
+> such frames and drops them, so their data is lost. A Pixel 10 that gets a
+> large one (2296 bytes; 1504 bytes did no harm) stops receiving anything,
+> including beacons, although it still acknowledges frames. It typically
+> loses its connection about 50 seconds later.
+>=20
+> Only aggregate onto frames that were queued by the fast path.
+>=20
+> The cause was found and the patch and this description were written with
+> Claude Opus 5.6, from a capture of the transmitted frames taken during a
+> stall.
+>=20
+> Fixes: bb42f2d13ffc ("mac80211: Move reorder-sensitive TX handlers to aft=
+er TXQ dequeue")
+> Cc: stable@vger.kernel.org
 
----
- drivers/bluetooth/hci_qca.c | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
+My whole TXQ rework fixes this bug and I'm not going to take such a
+long-standing issue through the wireless/stable channels myself. If you
+want it in stable eventually, you'll have to organise that yourself.
 
-diff --git a/drivers/bluetooth/hci_qca.c b/drivers/bluetooth/hci_qca.c
-index fda05b040..9225c95d8 100644
---- a/drivers/bluetooth/hci_qca.c
-+++ b/drivers/bluetooth/hci_qca.c
-@@ -2087,12 +2087,18 @@ static int qca_setup(struct hci_uart *hu)
- 		if (retries < MAX_INIT_RETRIES) {
- 			bt_dev_warn(hdev, "Retry BT power ON:%d", retries);
- 			if (hu->serdev) {
-+				if (hdev->flush)
-+					hdev->flush(hdev);
- 				qca_port_close(hu);
- 				ret = qca_port_open(hu);
- 				if (ret) {
- 					bt_dev_err(hdev, "failed to open port");
- 					return ret;
- 				}
-+				flush_work(&hdev->rx_work);
-+				if (cancel_work(&hdev->error_reset))
-+					bt_dev_warn(hdev, "Cancel hardware error 0x%2.2x recovery on retry",
-+						    hdev->hw_error_code);
- 			}
- 			retries++;
- 			goto retry;
-@@ -2261,7 +2267,22 @@ static void qca_power_off(struct hci_uart *hu)
- 	 */
- 	spin_lock_irqsave(&qca->hci_ibs_lock, flags);
- 	set_bit(QCA_IBS_DISABLED, &qca->flags);
-+	spin_unlock_irqrestore(&qca->hci_ibs_lock, flags);
-+
-+	/*
-+	 * The controller loses the IBS state with its power and comes back
-+	 * with both sides asleep, as qca_open() assumes.  Stop the IBS work
-+	 * and timers, drop what they queued and start over from there.
-+	 */
-+	cancel_work_sync(&qca->ws_awake_device);
-+	cancel_work_sync(&qca->ws_awake_rx);
-+	timer_delete_sync(&qca->wake_retrans_timer);
-+	timer_delete_sync(&qca->tx_idle_timer);
-+
-+	spin_lock_irqsave(&qca->hci_ibs_lock, flags);
- 	qca_flush(hu);
-+	qca->tx_ibs_state = HCI_IBS_TX_ASLEEP;
-+	qca->rx_ibs_state = HCI_IBS_RX_ASLEEP;
- 	spin_unlock_irqrestore(&qca->hci_ibs_lock, flags);
- 
- 	/* Non-serdev device usually is powered by external power
--- 
-2.43.0
-
+pw-bot: rejected
