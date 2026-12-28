@@ -1,104 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798435789;
-	b=VKyDZnoSSrSdrGRFLoe5w8kzNMPv3rFjSlXiz90AcT+H+Jc0tDW4QzQUHg64jSn5QB1w
-	 MpoIKtWqsO61tzmEEYPXHuGdXxChNpqmzxq6ALD2jIWOO/C3r3ynLGijWbGiQdLXkT5Of
-	 fabe4kf9TNev6OG0l0OZIEtcBEyP1jkDqfpWW9I7F5UnWSlljWD5KjPsRYBOMgzpI//bh
-	 +wUxFz2J8pFKmPeQMZY5ubOfOHB7ZAsyw6KAWNNHo2DkpNpGVWSYolRdZ3aqG6OG4z4Ri
-	 wnXwIH1unkZ/LN1W8Dtd04vEJy8urWtFJX6x1maDoOa+/Btf2w8/wH1rZxcsd2QlGKA==
+	t=1798435814;
+	b=uUH9LjChkSa49dgK2RUM1Ozt1BKSJF7OdRCW+c2bDsumcsP4mqOpBF0lY7Yyl0YFxhGH
+	 iYSRCEIepAZCSHhhwtnpJCmU0+q1v9gzoA7OGw6Uud1qQC2Mjc7Z9RS0l1E1JhIh1zLck
+	 vLIOot3NF0g4jJoHt6vFnZ1PsEEcbywn2VzMu19SoD6xzWFjb8vvA1H0z1HsBFXfDz4Bt
+	 SCijNiwCfEdOBvomVFweYM1vzBGdBlALXRtMnnIRVBUhXocALVTAoSv7t3fPu7zsnBYTQ
+	 qZC3YL+2kT1JkeMZ+v00CARmHDZmQyx2GriwdJjj3Huc22AMyhFlTwBuOCDs/FcNzrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798435789;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798435814;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:To:Cc:Subject:From:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=LufxbEDh2HxBOKfukrF7k7QKNHTLcmr2UCeJVUQe3LY=;
-	b=G19j23tLlTJywtyNOsN1rb2Dn749V8UEN0ngFvpOIBvScC7UrdsE2Gm/mZgWMS0BbJe7
-	 kQscLs+W7cCcK+6eXhRjhV7OSBr3B2KnJd6ayW5zaFSfGesc7JWQXVuCROGTmAnAm3sfJ
-	 JW3rbYJp4nxE5VxQP2yS8bsdEP7IZ3scgpUh/hnhi5busNgZcro1MXF7XMlsqX3W5yYiA
-	 Fjn+MfNjKRJnjI/R58cQA87KhjoLzOi9VM0jnub7fHDpP4zsDYOGHaaXv2WmV1UpcAnFr
-	 LXFc0PgfWk5qqOrG/08ROyErCNaIvPS4VcjjAiW7l1nlXiFVio/5Qm2qwo6Pck5ACAg==
+	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Os//u0U1XMC7x2Xs0M6CyTTgjucHT4xM2cn55Rg9D3M=;
+	b=LZyAB/I4RLREBIwBsazb1Rob6zbARu3IOG75NhA7uRqC6eF31iawEVfAKjxHLmzpvPn7
+	 T2Hw1OI3/RxvMQL//ee1/xxb53MJqbOADK8iR/OFYZ8Bc66gc45AKN4lklMhvsgStB9Kf
+	 RZZw11OCYqCxQp2ZmCDgK/LeIv70n6VPQZhBqux7cNqxrRKq4XM8RsRXPsCuwdlJKjFj5
+	 aPmDvszcgEL97ieckpJ+AuOHd74QvHCVgU7l/ZaKminAKx2Oi5G+1Kg1ciVj10NJx6AhN
+	 NvAFtEkhk73adh5fMCDzrr7PZqjxENXKZHwdGEU+3vsfgNv8rS5rRA/OtiwTElb553A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WmYhASwh;
-	arc=none smtp.remote-ip=209.85.217.49
-Received: from mail-vs1-f49.google.com (mail-vs1-f49.google.com [209.85.217.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="VZs/Ryxg";
+	arc=none smtp.remote-ip=209.85.128.180
+Received: from mail-yw1-f180.google.com (mail-yw1-f180.google.com [209.85.128.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82BCB606A684
-	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 05:29:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82BCB606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A9CB606A683
+	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 05:30:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A9CB606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WmYhASwh
-Received: by mail-vs1-f49.google.com with SMTP id ada2fe7eead31-7dd7d7a42dcso3092352137.3
-        for <stable@vger.kernel.org>; Sun, 27 Dec 2026 21:29:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VZs/Ryxg
+Received: by mail-yw1-f180.google.com with SMTP id 00721157ae682-8b7e7436bbeso39023857b3.2
+        for <stable@vger.kernel.org>; Sun, 27 Dec 2026 21:30:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798435788; x=1799040588; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:from
-         :subject:cc:to:message-id:date:content-type:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=LufxbEDh2HxBOKfukrF7k7QKNHTLcmr2UCeJVUQe3LY=;
-        b=WmYhASwhZf30lqW83XZqB2P+XJqkESgfCG/611ZzwBhSxbX1eYxcYha+MMwA2fbOdK
-         eFPFNs8gH7NQiG7JA+HzbObGc31hmpET++qVrhGKg86ZDhzIf63aAcsjgaLiOgW6cSdi
-         h4L6xA5RwedW1wU9zj6AmKwA8FRd48722JwzVOmxXQ+IgFjs3kXJ/8n2LrJAFJoGPxOc
-         s7zELCnxXn2nqz7BOTpCCy3H6dc43+VL9pUz5dzcZJ4v8h6AuPgnNHUVSZs43v5QEpZq
-         KvV0jm8OYTqIF4GPigaru+ePVV7boKIQnswhw2uZmVxuOknwFT2DMiBcPPTsZlNpjy06
-         kooA==
+        d=gmail.com; s=20260707; t=1798435813; x=1799040613; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Os//u0U1XMC7x2Xs0M6CyTTgjucHT4xM2cn55Rg9D3M=;
+        b=VZs/RyxgI1AbwFA8LhWyKx48tExoMtXR9cdz0o/KYD088M5bAgK6ZluvvTYcahg+K+
+         41RyhhYG74TXlOlP1GlfUdq0jzYRncdVq2QQPegl7Sz0d0QcuC6bzMbHSLOqbl1LMVu3
+         kYRDFx8+nOHYEKv/JAJ24Zqi2uhOUUToCZGYLyV8yC8Poz7cSdSLrJTDFICy4R9q160D
+         ENEhv/bFe3r/Kbi1Volfaj/ULqITuu0MiwcKx2U8JbdX3m7Q/OdAPp577EUUOXjR0+r5
+         qgV+/QFkRik7kPDCL7GhKO5KRgDhnzDpyDU5guEOaArV61agXjb2h54w8SvZZWRD6CUD
+         8IWg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798435788; x=1799040588;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:from
-         :subject:cc:to:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=LufxbEDh2HxBOKfukrF7k7QKNHTLcmr2UCeJVUQe3LY=;
-        b=yNc+0RyAQrCJUdbQ++KK6G94+MfChyAWRwPBFGT9ApijolOXg31Rd6+6ShZtnf5DI7
-         6Blp8FGBnPc1mN+YiXFxt+PtMfPFgrFEi7ky3rBiAxwR2vMXj2thUuRaYT2Q2Nj/JXvf
-         6QRN4nSc7x5NPqjtHHSfJ25QY9ZhxhrrKqSU1QkTq0zIzC6MOfZnP8ulrCB9G2auAWtc
-         h0I0YpjAIgrFmEivT0ZtNPuJqa7/bcb8FCMQSUoP9NdRecZJ/PASHOcIYtFrQKVhiSXc
-         4jwAoYWLl/DIGO2VwpReiCCdQh4bPbVbo0+apGRqehWlTNbLKb2jRe+ebIsctGdBASiz
-         f4Wg==
-X-Forwarded-Encrypted: i=1; AL+hErGQGxOWVxQAgo2nPsn8PWpkfXfa5uv+mZlnpUWfBYG1k6ao87qE/02awfBL/fvUImje0T9jxNc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFu+BVmGERtEEDomwJzF2YXiGqb6LCln2L5UClWRUONQ5f6xBhi
-	LeVXLppxnODEmMBuL++KV0ROPRDivqaJEAWmMBohAIEuBaTxKjeoPux2CAdFEg==
-X-Gm-Gg: AZFdTZfrfm5/UozuYgStuQP6GKCBnvLIRsFms9+Sm0ZuBCU++0q3IsZk7QUyXuertOV
-	wRF6ByZhdzbIhLM6JmQWyvmvQ6HhiS88ZUc7jXyVb5fRVtKBDgeDCBLNNBTcZX2Hn1Ppv+tWLK6
-	9ePWKhperhTXGeZzsH3lpQPD5lt2DQdicBz+JUG6OkitngK1eGOlLl+ETGL9GzKNu4bEY2wJ8Bq
-	PCEXAKYc9lANDupbm9ZUbAXBcDY1SuBLqc/ROpBSUnwpuwZUGSAv9P9Ebro6RlkmFQBRTnyfjZz
-	nz/fU5C8xUF+4f46oVRKrv4XlfjSwoSTJcybz78UzCrbo+k2kO1CPgFJsmyN9SmRoGBu1Ky8S9/
-	fh297BBnRIHNZyUzOfsGL2I+6EbJOehCB6lxWraz0Rs+UyeMQLHeo+EpVi8UrTQpqp71uJO7oqG
-	7/+mMIF+R9QelQgNpM/06UNS/nlyWBS0gazFNM+28kf+172pHCi99oNKjVGWELPEllSfPuy9edO
-	i0okD/hwf9snrZP9Caz8DIm6ploBr6BYmVgO6EKkwn8a3GHDi/5ldKUDT6KzJGYVbaqOtTmz8ez
-	e5I3i4pPwPm6Zq8l2Dq6rfprMrlFvpOG4+38avlQuIB7i1RVZUmK91BMShxBiS7UkhAHSSFC0AI
-	IipMqWt4ZGmiX0An7/wH00LxNRaJThyZYtR2BpITErAt8hS3nWre40V1iVUY+rLsjCZGMK8a8Ow
-	==
-X-Received: by 2002:a05:6102:2c02:b0:7cc:2c52:47aa with SMTP id ada2fe7eead31-7ddbfcad5b7mr6143278137.0.1798435788203;
-        Sun, 27 Dec 2026 21:29:48 -0800 (PST)
-Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
-        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7dd9037a9e2sm8609908137.1.2026.12.27.21.29.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 21:29:47 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Sun, 27 Dec 2026 21:29:45 -0800
-Message-Id: <DNW4A29NJGZU.1X208OLIFJCS1@gmail.com>
-To: <luob87709@gmail.com>, "Bin Luo via B4 Relay"
- <devnull+luob87709.gmail.com@kernel.org>, "John Fastabend"
- <john.fastabend@gmail.com>, "Jakub Sitnicki" <jakub@cloudflare.com>,
- "Jiayuan Chen" <jiayuan.chen@linux.dev>, "Kuniyuki Iwashima"
- <kuniyu@google.com>, "David S. Miller" <davem@davemloft.net>, "Eric
- Dumazet" <edumazet@kernel.org>, "Jakub Kicinski" <kuba@kernel.org>, "Paolo
- Abeni" <pabeni@redhat.com>, "Simon Horman" <horms@kernel.org>
-Cc: <netdev@vger.kernel.org>, <bpf@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
-Subject: Re: [PATCH bpf v2] unix/bpf: fix wait loop and ingress_skb check in
- unix_bpf_recvmsg()
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-In-Reply-To: <179843191967.388.7807124409604389024.unix-bpf-wait-data-v2@b4>
-References: <179843191967.388.7807124409604389024.unix-bpf-wait-data-v2@b4>
-Content-Transfer-Encoding: 8bit
+        d=1e100.net; s=20260707; t=1798435813; x=1799040613;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Os//u0U1XMC7x2Xs0M6CyTTgjucHT4xM2cn55Rg9D3M=;
+        b=MC7YHXdohiPf78vTIs4uv12ejsyQ1YDRVk4FNtZ9fi2nwd+o1py0zp/aUzC7x5Zh34
+         /+kFPTkPXyWlAbuReVIhsWR0X0E3QiO+/KU/CqVYxzbnV0RvEGnHyvGzeP6rL5JIxfTQ
+         DI6UQ0/FbRWmOiQejr2Uy+Pg1h+52eiojpJYXXqM5lf2mMSPcWOEs+JTilgggXaejOvR
+         edAv4sBPZzUIncnSdeFFmQIZGXm4UVfEdBCTnVUeQAbq+yvsIp5LQqTtzLXy7vplWYWr
+         OgfrJRuat39TTCGT7bTiJVdfTPMRo6ZTedZgnc2LwsbggxpFkstbor7ggUYYZKSZKEKZ
+         f9rg==
+X-Forwarded-Encrypted: i=1; AL+hErErg7i6xDZHLPTrL8XeH9uXbvUmumMohIrPFIClLcKiMoggi7if0+BlsiJ5aVyPEqHUx6k7cOk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHqvpaPxUFwcvFWnHmTYsyFHkX5Am9U3QVVqg2hWDLcIGjKvotk
+	Z6Fru4OD10NcpEIP7CftSwrw0E9xv4O2jNe7tr5L2NtPVVS/roFdTXuQ
+X-Gm-Gg: AZFdTZeAL7ZrnoJ15PxK6h+wILMHH6xNEUSLgevyZA+b3N58gRURiKjs0f6ROOf0qXH
+	1+ZEDTXt6DEEXPioVQ+z5fYVDAFwY2WnSqQfl2K3NcpVay3hiCaXwrmSEbr2XRPbeZcYwDsyYHV
+	rLprkhhOPSiCpTWTnM8Em/FFMiuluwalgdw+ATVekji6d4TtZOPOYAsPLU2JcUmLrO2s6dHB15S
+	v5FG7LOZjyYnrhus2MnB7D4Z+K/wa0rejkQGAezlcW2ZNPsF970tmE59az4lcyNTRhmzktY8sV5
+	vrji042oIVZTGuxIr7JAIhauw3WIQhj+6z5Gra+47PWBBX1wU8bsLKA3JJ1C8k26g8AezhUvCzx
+	nX2mSz1inSVNsj5bqekMAtmM/HnKefODEilzryvnbDXGThGZsyuJ6IWxaE1ViYcTQRJxPTnRuZt
+	CT0NTU6BBpr6rK3+O5JC3TNwpRaHm8hdpdsvn1Zml2K8b7oRVSOMSW85mTden0/H1wp2Oq4Ladp
+	UXDGmCqzVDQCB3JWjnudV6KCLer+9ULranK9jAiD5SRLgBwBerJrLbU+vcg0Kf+4OghJuZQwdPn
+	4XKSOfJ8GOEQr3NkOH4P8wMUnH0+AufasXvrkCApKt7ffrhVt4XOakzQXDArqWMXDZiFAfbqItY
+	7sKqaqNYPl1mH7fO4NwPabJuJfOsMuta3jHdhB4MIgesIHTlxxZlfMpUu3HQiMbA6kw==
+X-Received: by 2002:a05:690c:31a:b0:8b8:fb32:840 with SMTP id 00721157ae682-8b9192989b6mr42854487b3.73.1798435813270;
+        Sun, 27 Dec 2026 21:30:13 -0800 (PST)
+Received: from AC44917.jackstech.net ([2600:1701:480:546f:f1ec:9f37:2276:9675])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8e2ef25dbsm118987197b3.34.2026.12.27.21.30.12
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 27 Dec 2026 21:30:12 -0800 (PST)
+From: Jack Sweeney <jackhsweeney1@gmail.com>
+X-Google-Original-From: Jack Sweeney <JackHSweeney1@gmail.com>
+To: dlemoal@kernel.org,
+	cassel@kernel.org
+Cc: linux-ide@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] ata: libata-core: Quirk INTEL SSDSC2KB240G8 max_sectors
+Date: Mon, 28 Dec 2026 00:29:44 -0500
+Message-ID: <20261228052944.72682-1-JackHSweeney1@gmail.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -108,12 +98,100 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 27, 2026 at 08:21 PM Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org> wrote:
-> unix_msg_wait_data() has several issues when waiting for data on an
-> AF_UNIX socket in a sockmap:
+Commit 9b8b84879d4a ("block: Increase BLK_DEF_MAX_SECTORS_CAP") increased
+the default max_sectors_kb from 1280 KiB to 4096 KiB.
 
-Let's reject unix sockets in sockmap instead. See
-https://lore.kernel.org/all/DJHKW8E1F6PI.P3WUIG9DZE1K@gmail.com/
+INTEL SSDSC2KB240G8 with FW rev XCV10120 times out when sending I/Os of
+size 4096 KiB:
 
-pw-bot: cr
+  ata1.00: exception Emask 0x0 SAct 0xffffffff SErr 0x0 action 0x6 frozen
+  ata1.00: failed command: READ FPDMA QUEUED
+  ata1.00: cmd 60/00:40:e2:bb:81/20:00:0d:00:00/40 tag 8 ncq dma 4194304 in
+  ata1.00: status: { DRDY }
+  ata1: hard resetting link
+
+This reproduces on demand with parallel 4 MiB O_DIRECT reads: with
+max_sectors_kb set to 4096, commands start timing out immediately, while
+the same workload with max_sectors_kb set to 4095 completes without
+errors.
+
+INTEL SSDSC2KG480G8 and SSDSC2KB480G8 with the same FW rev have the same
+problem, and are already quirked with ATA_QUIRK_MAX_SEC, with value 8191
+(sectors). Do the same for the SSDSC2KB240G8. The SSDSC2KB240G8 keeps
+ATA_QUIRK_ZERO_AFTER_TRIM, which it previously got from the "INTEL*SSD*"
+entry.
+
+The timeouts were diagnosed, and this patch written and tested, with the
+help of Claude Code.
+
+Fixes: 9b8b84879d4a ("block: Increase BLK_DEF_MAX_SECTORS_CAP")
+Cc: stable@vger.kernel.org
+Assisted-by: Claude:claude-opus-5-6
+Signed-off-by: Jack Sweeney <JackHSweeney1@gmail.com>
+---
+
+Seen on a Supermicro SYS-5018D-FN8T (Intel 8086:8c02 AHCI) running the
+Proxmox VE kernel 7.0.14-36-pve.
+
+Tested on the unpatched kernel by changing queue/max_sectors_kb, using 24
+threads doing random 4 MiB O_DIRECT reads from hugepage backed buffers:
+
+  max_sectors_kb  duration  data read  avg request  timeouts
+  1280            19 s       9446 MiB  1021 KiB     none
+  4095            31 s      15835 MiB  2041 KiB     none
+  4096            142 s        96 MiB  3937 KiB     yes, 128 failed commands
+
+At 4095 each 4 MiB read is split in two, hence the lower average. All 10
+timeouts logged during the five days before the test also had a 4096 KiB
+command outstanding.
+
+Also tested with this patch applied to the Proxmox VE 7.0.14-36 kernel
+source (reduced driver config, started with kexec), with nothing else
+limiting max_sectors_kb:
+
+  ata1.00: Model 'INTEL SSDSC2KB240G8', rev 'XCV10120', applying quirks: zeroaftertrim maxsec
+  ata1.00: maxsec quirk is using value: 8191
+
+  max_hw_sectors_kb and max_sectors_kb both came up as 4095. The same
+  workload ran for 61 s and read 31567 MiB, with no timeouts and no
+  failed commands.
+
+Build-tested on mainline at a79543c10b20 (x86_64, drivers/ata only, W=1,
+no warnings). Not booted on mainline.
+
+Same problem as the recent SSDSC2KB480G8 fix:
+https://lore.kernel.org/linux-ide/20261203141140.1480089-2-cassel@kernel.org/
+I kept a separate entry instead of widening the 480G8 pattern, so that it
+does not match models I can't test.
+
+ drivers/ata/libata-core.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/drivers/ata/libata-core.c b/drivers/ata/libata-core.c
+index d4d6759..51ddd46 100644
+--- a/drivers/ata/libata-core.c
++++ b/drivers/ata/libata-core.c
+@@ -4203,6 +4203,7 @@ static const struct ata_dev_quirk_value __ata_dev_max_sec_quirks[] = {
+ 	{ "LITEON CX1-JB*-HP",		NULL,		1024 },
+ 	{ "LITEON EP1-*",		NULL,		1024 },
+ 	{ "DELLBOSS VD",		"MV.R00-0",	8191 },
++	{ "INTEL SSDSC2KB240G8",	"XCV10120",	8191 },
+ 	{ "INTEL SSDSC2K[BG]480G8",	"XCV10120",	8191 },
+ 	{ "INTEL SSDSCKKB240G8",	"XC311102",	8191 },
+ 	{ },
+@@ -4470,6 +4471,8 @@ static const struct ata_dev_quirks_entry __ata_dev_quirks[] = {
+ 
+ 	{ "Micron*",			NULL,	ATA_QUIRK_ZERO_AFTER_TRIM },
+ 	{ "Crucial*",			NULL,	ATA_QUIRK_ZERO_AFTER_TRIM },
++	{ "INTEL SSDSC2KB240G8", "XCV10120",	ATA_QUIRK_ZERO_AFTER_TRIM |
++						ATA_QUIRK_MAX_SEC },
+ 	{ "INTEL SSDSC2K[BG]480G8", "XCV10120",	ATA_QUIRK_ZERO_AFTER_TRIM |
+ 						ATA_QUIRK_MAX_SEC },
+ 	{ "INTEL*SSDSC2CT*",		NULL,	ATA_QUIRK_ZERO_AFTER_TRIM |
+
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+-- 
+2.56.0
+
