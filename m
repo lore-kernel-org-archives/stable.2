@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798441606;
-	b=pvjbH8+ItFHJu6NtO59afsxbHisn8CrB9YdxC/l9TZLj9uDQXVdQ7fwftGR0m5bnyVzA
-	 ErPLio9VWRTat1D3x9wESg+pUYktWyc0vgwEXjYVczIu3NdcdX5ZgcYd9KjmProlvVqtN
-	 u20l7gmUkZmCRxXg9iU2MkAqGxSF7s0hJiwQzD8gFy282oMdZVKu92HFEYdX2nRQBVkSf
-	 UdwXvPnYugbhP3wsh+5xpURCfQQvqOsf1FrFkjmpr/bUBhQv6r6uVNWd7juyz4IPyZ5pN
-	 1y4gPSM8HiFd1+8EkCwX74jkhRRxBGVQSvseYu7THZRr6C9Q1jjFYYX1gOWsqifXN/A==
+	t=1798441612;
+	b=XeLcYY5ehshhIU9xTAfPCSkNlBGHc2rFY5gABaY3xr/wN/P9UeZUtzgqG/rciHGCd84U
+	 ii/dD9JoD6qtqvLwi5xLaspVUreNA+Ow9mim9KrnkX2c0Gultk5MLyDt1lqQoi+dzhbbY
+	 zCmpDNKyLvvDBGdBq13gCDXcddXZthsqkX6yvdwCj9UcZXXzvDiXuqYrnVmJyYAZwd2jG
+	 U+2hvjUPtp2qVxr7A4bSfFoWSk5YPCqSJc1ikAHziDK3LZP9AR98YjKGsj0GT3uev5yTL
+	 LJunV2KKD698YQ+KsqkellnDZJsZH2OPMzJdFcuvzUtoZKLpEt8hkIIUeC4wHEDpGUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798441606;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798441612;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=UTCYSQGAca79EtPIydIZuJAq2dMPzo08Srd7MDKlwp8=;
-	b=mCalKDk5axy7Gl2woAZKvbP2ufoSyRIqFcAAfCT4AsdCnAO/feVAkKIGX2OIchJWqde/
-	 ruPUO3nBMtWwtHOTTN4BqPeVSpvikwzyFPnGk7J56N2oVr3rJO0oMY86+Ukh/44rWJhmj
-	 lxCevadJUHAnDNc3c1sIieoH65KQv+Ee6vYZ4KBBjg3gEAPWFlBpk9WOAyBfRLWP/qG+G
-	 x6/5qjBZxuiHg0HNAk+gFgr6gQ5yVMlaO/S1tzCn83xWFYP+TAPfOpHgN8RhRfI3sKaAn
-	 oxVwU5Q5rtXOgPcphSm+5BnNsU2mOHlYVWJy0zsh1MRXLbc4naFB1MYQm1FNbK/Q9dA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=j1RzMS5d0z4QBOg0YT1i1x3h2ZuxyD9aVd8BV9BKH9c=;
+	b=wjdXiryJ6iQV0i3uaMRBl+NDlaaG0zvzJ+l6UOUBwWYSV5OjEE5D1m7SLkw7UHcZnOn2
+	 IVMvnaaAFMA+8F6GIhfm5Z0mG8y4UH/XX4btlLEI2i9gCxy7PzFlosPw6DTlTYrS+PidI
+	 GGe8h5GfaclXvF4LkUtYgpDPKTIneXn03qL02XIWQak35m5AtoB4ah1znHveqqwBmfHp0
+	 1RDIuNEjw53x6fgzQZCKDtSSD5lQjOBfBSAwIq7Bb5tnk/eSIaQ12E5BvfQKgZzAZ7Jqu
+	 iZpgPhW79+/sahdEHfLis9pt8kwfWTHgAigHbiqBjp7OfAST96Tr99KRYXQNPiLyCwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HgzjOAwF;
-	arc=none smtp.remote-ip=209.85.216.45
-Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Fpq/wxrp";
+	arc=none smtp.remote-ip=209.85.215.182
+Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5656F606A682
-	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 07:06:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5656F606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A9B8606A31F
+	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 07:06:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A9B8606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HgzjOAwF
-Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3b9c2ca9474so2203467a91.0
-        for <stable@vger.kernel.org>; Sun, 27 Dec 2026 23:06:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Fpq/wxrp
+Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-ce1d4b727daso2686623a12.1
+        for <stable@vger.kernel.org>; Sun, 27 Dec 2026 23:06:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798441606; x=1799046406; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=UTCYSQGAca79EtPIydIZuJAq2dMPzo08Srd7MDKlwp8=;
-        b=HgzjOAwFgEpZT+kC+E7akeGGV46zSosCU+kifqKEtsSs/hGLGGx3GSrC7kbC2HzrO/
-         30zAF/CmdLMOrOnvDUHzUwb0pFjaSoLTNeZj+3MP76GV4/TWMYZRx4Xbe4sG9iXXKUBN
-         gxNYGWmTCMFdkn8cQ0/9GCOftHsmg9TsKUasyRbMhPiknzSgtaQ7ss+DFDqNq+6o/5dj
-         70B+G04vDVZyV1xBcGxSNYLz6unqVQpphYTUD2yvoLsRI8REDieWM4JWrl16jDeVXAh6
-         KI/biyhUJcsxQkpAO/L/CqcOB4hPVOA1Oi9tJZ3mqr6MlnrGquUKyNPnBqxRuC2YyKJ0
-         Az6w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798441606; x=1799046406;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798441611; x=1799046411; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=UTCYSQGAca79EtPIydIZuJAq2dMPzo08Srd7MDKlwp8=;
-        b=Ts23UISO8jMnBG68rVhZkQxYfxquiPh1hFYYgqCapED2AyGwuZwcu0Y2aB9XQc6Ue4
-         XdBT0zNcQYnQo14jmmCNjNfxu0+XckpTkYbZSv+rm6al1rKKWAmt07fj5P5DTxeTnq0t
-         mHzm3zIfe/SgMUBPy2wQHoNerB/+aE67I921yWzWvsY3Gxoq7wBXmEEO7NrQcA2pCgKF
-         ZeBJXqvwOA1cW9XMTRLh3RDgzRUzQIsQXqyH6/cQlug8NC6I1Noeiwd49biiEHXQo+CX
-         ee/51UWxC7eJr9XVolkhsZlQ6A0qPjpDHBHdbuLxItFUp7FzeqUjKEIfESztVy9JIBFb
-         5eHA==
-X-Forwarded-Encrypted: i=1; AL+hErHFIgNqPrMIFghJbwLTZkICZCE2NZfLFBqjBtGKncKKdnNGXUwegvUHokCB3oriywoaT6F6zJc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG3wUANA3wECdKK41cbzHNqdfZjd+hku/32SsPPesGsrFPpUUOn
-	IuSO5StfT00nZaCAi0HSNZrRNK0bCtoBJnGW5UWrji1Aw4qQ7WOWm6LH
-X-Gm-Gg: AZFdTZekpOeRbLM5rsoQ2E8+MoxjLxlotd93kz6mpbfdHNba8nqdTaR7J29iVCqC1/V
-	pYsJOcNSrljnZ9iXg6b3P1Nz7lGxHr8ZULjzgzPvAA/KKJ2xzLVaOdbHfEdoHlFcxBAVLpLEK2r
-	BvlBYvlg8o954QWvFRUM+2m4/Dp6hXSXOWELPfCwEWptdTxreJYeY9G6Pr3Pu87spmZa6NAOfx0
-	5ZorfeC7EsCbHwrRm1QHoOakTUWrb77/nja+iK3xiOEHmXR3X1liyWpos28PlJMDaMFtZP60fHH
-	qsFTS3VSZAY3/uUYNabk/fJtrRQ502s1aAPpy6U8s1kBVn+6ByvPePkQOdZHAUf0BWoHlETYbfD
-	2StyuF/TAzud3/u705yH3d8cCCzUjx12tYkwncBUW4RdT1BbsUHVNMPL6FAQ/3lu/rr6zaFbhvD
-	aWRNfRXKvV3nMYuJ9NJ7n3dCyDn/hThzlbeV0Du2PwFj8Fda09j9jAj53kB0Xbaa0iwh8BPBTsP
-	vAHGPZQT7T8SLplpLWnKdQ69F3GCHQRnQ9mtkLb9JjuFuNHSqDP2d0ibleqjFQQaApSmJ0rbgP0
-	e4dixterOWLO5utIu51uQgxKyXbobOd22WlU
-X-Received: by 2002:a17:90b:55c8:b0:3bb:bdac:ff1b with SMTP id 98e67ed59e1d1-3bbbdacff9emr13933320a91.51.1798441605509;
-        Sun, 27 Dec 2026 23:06:45 -0800 (PST)
+        bh=j1RzMS5d0z4QBOg0YT1i1x3h2ZuxyD9aVd8BV9BKH9c=;
+        b=Fpq/wxrp/b7GigL8o1j1EMRTq2U6/vTekllf/IA9lWHU/l5+glg5Rzq1qaiKqmN26J
+         L0mWkfs0bAMyu5mg+unoV85B8l3KXBS6AspWgyhS5DE8mmZiPmjgbmNA5bzXeUvKx0MI
+         Qdyw2lGXvvazl2c2cz2+DKc3Dl1VWgy4en048xvPhDOWifacRM58otuhSPYdQi10GF81
+         mu24y8B5VHP7QLUSzRqbZh7kZcQIhmcwXvMvY/GZFfKEbbx6RFpvy5KCBtPJmoA0oTRw
+         bNdOFbjwkAzXG/Lw3LVGZjt5G3/IhgWb1Xbzmqw7/k5JHR4xZBWI58j9cQ1t5tiZRS3W
+         NCIw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798441611; x=1799046411;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=j1RzMS5d0z4QBOg0YT1i1x3h2ZuxyD9aVd8BV9BKH9c=;
+        b=juHrAGmny0h3vmXZgT6p2WmpeDUDIylI3haidrZ+YQoMB9hTaDLFmR5w6+Lw3yQITq
+         l65owRgFxNbGUw5U+zWMGtbx63aMZESS6LMW9T45yYRyWcJccdaAluY81SpJ+eL6JbXO
+         eycPJpnFEpWIiuYODeADgH5egT+xy6zdLK8ZqSglcr6ltDF4S4vYT0vY++Mq3OL6iLLF
+         I30ua/abMxBF0w56pYAOjoIUuXnrT/z5eOApEBwRzUI71bln6+c9NIvF5mnEFqobLFkq
+         wqpXRBF4cc6pfvQKwt3OUNoAWiwKwcIsB1bU61NZAgKtVHVXkl6QH4Fbr1BuZYXIJ8Rz
+         rubw==
+X-Forwarded-Encrypted: i=1; AL+hErHgTwEJC2kQFD9K2gX9NT07LwgwF92rZELC2YsVqprQDFjvH726Vd1JtXTQURgb3l+wogGf5pk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGEuQkydNGOXx1OMqTNKg8HKt5MUy6ZgFBv8HI0nOh+TDp0NpCI
+	cRlDGDgTjVWxOH03rBO7zzN02jpkL144RYfyECtnnqxGTzwnEcVD4mbL
+X-Gm-Gg: AZFdTZfY5md3+hcSJ7/0NwzqMz+P+JkVM1Zldkd3JzNk79qkFB6hM9nkrpFxQcthuYI
+	1nIdamhsQK+0yVqiKgBeSAa/vUrxS1zELnBZISwHFKmpmp8guzVACW8wdNIcvzswrjdl2pDB4W1
+	elJFU6SdKuxQ37wcyMVit93uw0km7iUpnnCPvko2RhkuQo8gt1iNSW1mX+m+joxCjbwVMYnSOIp
+	BJ2ivskXC5j6R6VXnNjbYA3qFZXdc75A8PYq2DZdqdLFhzSgnHIrso0lArMh4VlSLbakffl/0DV
+	JLxh0V1eNMZZpmsk5cFQpOhaBSAd/P/HPZFw1UDg5YMoH7lU1UmwmqkHTZRSxUj/zjX05bKZqFy
+	XBRJ+l7Aa5cDHqXQG23UTWfK7s7p3mnwW9X3a6fwukpGPEgoniyTVC2a7owUp8/PhEDMYdK310t
+	oUjGXM/KqUp0xFM8k+CZWJn8TMVKZ3b13KeuTO5fCR5s0r9WQ/+xFTURjzKyb1YtEJF8hzlPKy+
+	wVgxW4E/6C0fzktvB4JHOoHnXcx8owTlfscAPM+kp0MtAFUa6F6qQSJjxCCHd0PcS+mJGMTsqH2
+	fbmcw6l8eBvneXd84Dzr1gzsJOA2AdTKKK3X
+X-Received: by 2002:a05:6a20:c786:b0:42f:2215:ddc7 with SMTP id adf61e73a8af0-43067ae65bamr13494950637.7.1798441611454;
+        Sun, 27 Dec 2026 23:06:51 -0800 (PST)
 Received: from dell ([58.246.183.50])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d34fc6csm19310342a12.23.2026.12.27.23.06.40
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d34fc6csm19310342a12.23.2026.12.27.23.06.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 23:06:45 -0800 (PST)
+        Sun, 27 Dec 2026 23:06:51 -0800 (PST)
 From: Yuansheng Yang <0xbeac@gmail.com>
 To: Krzysztof Halasa <khc@pm.waw.pl>,
 	Andrew Lunn <andrew+netdev@lunn.ch>,
@@ -86,10 +87,12 @@ To: Krzysztof Halasa <khc@pm.waw.pl>,
 	Paolo Abeni <pabeni@redhat.com>
 Cc: netdev@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH net v2 0/3] wan: wanxl: fix IRQ teardown and port index check
-Date: Mon, 28 Dec 2026 15:06:32 +0800
-Message-ID: <20261228070635.1922244-1-0xbeac@gmail.com>
+Subject: [PATCH net v2 1/3] wan: wanxl: widen card->irq to unsigned int
+Date: Mon, 28 Dec 2026 15:06:33 +0800
+Message-ID: <20261228070635.1922244-2-0xbeac@gmail.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261228070635.1922244-1-0xbeac@gmail.com>
+References: <20261228070635.1922244-1-0xbeac@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -101,41 +104,43 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series fixes the interrupt teardown bugs and the RX port index
-check in drivers/net/wan/wanxl.c:
+struct card stores the registered IRQ number in a u8 field, while
+wanxl_pci_init_one() requests the full unsigned int pdev->irq and
+truncates it when saving card->irq.
 
-  1. Widen struct card::irq from u8 to unsigned int so free_irq() always
-     releases the requested pdev->irq even when the IRQ number is >= 256.
-  2. Fix the off-by-one port index check (">" -> ">=") in
-     wanxl_rx_intr().
-  3. Mask PLX9060 PCI interrupts and call free_irq() before
-     unregister_hdlc_device() and free_netdev(), then ensure PCI
-     interrupt enables remain clear and acknowledge pending doorbells
-     after wanxl_reset().
+If the platform assigns an IRQ number >= 256, card->irq either wraps to
+0 (causing wanxl_pci_remove_one() to skip free_irq() completely) or
+truncates to an unrelated IRQ line. In both cases wanxl_intr() stays
+registered after the card and its net_device structures are freed.
 
-Changes since v1 (addressing the Sashiko AI review of v1):
-  - Widen card->irq from u8 to unsigned int (patch 1).
-  - Fix the off-by-one port bounds check in wanxl_rx_intr() (patch 2).
-  - Instead of only deferring free_netdev() past free_irq(), disable
-    PLX9060 PCI interrupts in PLX_INTERRUPT_CS and call free_irq() before
-    unregister_hdlc_device(), closing both the linkwatch net_device UAF
-    and the RX hdlc->proto NULL dereference windows, and acknowledge
-    pending doorbells after wanxl_reset() (patch 3).
+Widen struct card::irq to unsigned int so free_irq() always releases the
+IRQ that was requested.
 
-v1: https://lore.kernel.org/netdev/20261223060923.2131214-1-0xbeac@gmail.com/
+Found by the Sashiko AI review of v1 and confirmed by manual code
+inspection. Compile-tested with W=1 on x86_64 (0 warnings); the
+IRQ >= 256 truncation path was verified by code inspection only. Not
+tested on physical wanXL hardware.
 
-Each patch was compile-tested with W=1 on x86_64 (0 warnings). Patch 3's
-cable interrupt and linkwatch teardown paths were verified in an x86_64
-KASAN QEMU guest with mocked PLX and SRAM BARs (reproducing KASAN
-slab-use-after-free unpatched and with v1, and passing 10/10 iterations
-with 0 KASAN errors with v2); patches 1, 2, and the RX hdlc->proto path
-in patch 3 were verified by code inspection only. Not tested on physical
-wanXL hardware.
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
+---
+ drivers/net/wan/wanxl.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Yuansheng Yang (3):
-  wan: wanxl: widen card->irq to unsigned int
-  wan: wanxl: fix off-by-one port check in wanxl_rx_intr()
-  wan: wanxl: disable and free IRQ before unregistering netdevs
+diff --git a/drivers/net/wan/wanxl.c b/drivers/net/wan/wanxl.c
+index c9873f0..a1c6d2b 100644
+--- a/drivers/net/wan/wanxl.c
++++ b/drivers/net/wan/wanxl.c
+@@ -66,7 +66,7 @@ struct card_status {
+ 
+ struct card {
+ 	int n_ports;		/* 1, 2 or 4 ports */
+-	u8 irq;
++	unsigned int irq;
+ 
+ 	u8 __iomem *plx;	/* PLX PCI9060 virtual base address */
+ 	struct pci_dev *pdev;	/* for pci_name(pdev) */
+-- 
+2.53.0
 
- drivers/net/wan/wanxl.c | 33 ++++++++++++++++++++++++++-------
- 1 file changed, 26 insertions(+), 7 deletions(-)
