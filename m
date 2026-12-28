@@ -1,94 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798478127;
-	b=GR1Ti5shY9GGY3/LlhvnLgN/GttnXLAk3hPEvVtuZbVfJMV2r7wkZ2yzicLLiEx+APMs
-	 9W8pj2maOq8TanArGUL5JVxbca1uAumt7nx5d4WOvIrzIc9dpoZhPFb2A7TW2DMpjHWsU
-	 YuyX2hktI/+6jk2uo8m0fIYPdnPLwr1ClmuK5NgwCVBIHK9AAVuGWHmbndoggV9OYNnZ7
-	 PPLqrUKKErQp73m9c9f2yYtV0J192FNwXVhOvIeK4jje8nr4fE02BldlmVUuv0zoSlIjz
-	 AVNIn/9Hni8kniSp9mmweg8D9wMte/DOp3MUC/l2P2kbRm5eUw+T+Rcu764+hwcpQEQ==
+	t=1798478129;
+	b=bPSKpJjKbcpU46c2Qr8aKzCQEJHw2371diXQ/fLjIYCOQtBQ72i8veUv4ckicJ66FVwh
+	 T359YfVLH1afdQQaCKKi6Hp9lh2JZSsB/sa5s15lx0JGvckMnJmAVKtGyxEiunXyNp4Ox
+	 xs3uYo5xfsIaC4RhN/SX198Xn2tojjzCfLVyB9/KoDEl58aY89WSEh2zPY1H/Cgs3Sjfn
+	 KfGOSKvk51JA+5d7S2tQ8KrSMDGpA3L9vVm/km4t5y4Ce5618CEb4WVbUmGbzls8FXUt1
+	 /jZ9IJev+xqTrMu5hSY1Rvxu7p70b4s+hz3kvf+FvxxFMfoaWWdLR8Z+mbucGUk/2xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798478127;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798478129;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=iMV3jq3+QgipPRc6QQ4Pps5+X7MWUkIKVVcmLMti1OU=;
-	b=fBgccGH8MLZunnzvj7Zeu7l4JLW5IwBhIyIFERWT3d5JVdC/Vr30FoD0v7VUH175dadV
-	 sdMhHO476dCtDZOYsoq6dSqzWsM5DX2riNKLICS4Ra6//oyCqeUR4fXDPuB8058tFD9yW
-	 pQsLWWRJrYPUwogQ+VsSbJE97XYuu8B1jXHYGa/3MFuovt+dn5MrKNXoU20+yNdzN2jhu
-	 R3Gu6GVJiTnC2NIR9rIop+iF0a1On6yeEheaFaiOIvfZ7MSEABlgvF1+Qdd+Az8ZhF+5D
-	 tmmKCjGAaVxTzLgWJaw1/mJ/OmYgPmJc+tB7n1Qooi9F2lvOpfIjU4gCLq+BKK4zPKw==
+	bh=LU9dZGfpIMo2eR90i6YqmIjU2oNCbviLpbIcwWieLcY=;
+	b=ccg6dveKXMOXk+5qxiOVkLKgrWvln126HgxPwMaxgDV+L/oGjCBO3J+lbOeMh0aJNWcP
+	 uMauEd23K/b0cKytxBdRfhgzYFcUsZlGB7enPJaBhd+n0oOad8Lp2pE3+Hp/QUkxuRDFF
+	 dLQ06bXiU+feU7qAlYBobWbGoPyMfgQvhIPoWuoYRmD0bqgpCQ8He5FzswVrHp3rx8iPC
+	 Xz3hwHFRggCOVK+XHeUfaK0sG5hfmZ3H2CVNDWShkVUmVv/US7QHjeqz9LZYlTiLMVv6G
+	 VJsSygLEotkb70O+/QSeEii53/t6XaLQrO4WNS3dOCRsA7HMOmaIgdJj/XdjeHDqURQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PdMQwV9+;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IJy543OU;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4618606A684
-	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 17:15:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4618606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AFBC606A684
+	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 17:15:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AFBC606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PdMQwV9+
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bd97590eb2so45710465e9.2
-        for <stable@vger.kernel.org>; Mon, 28 Dec 2026 09:15:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IJy543OU
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bd8d604435so49698505e9.3
+        for <stable@vger.kernel.org>; Mon, 28 Dec 2026 09:15:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798478125; x=1799082925; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798478127; x=1799082927; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=iMV3jq3+QgipPRc6QQ4Pps5+X7MWUkIKVVcmLMti1OU=;
-        b=PdMQwV9+16L8FCVVQGC2thnr5TIhLqU5YmNyIFh5LfaijexmhM0VK25P8I3mki6tsX
-         VNuKUGee9NmcFj+xRu9BWMf69w7hZtu/sIJey6C2r70zPkjGITvlrxPI6gZHVvF27RL/
-         gMobptljx5n+/Sb5eOEIukXtsIXhiTy4Gjj0HWCcd4j16DJVFopyTBaRekmcmu0I2J3L
-         Sp/J6kcB0VJaarasQ4w3MOG/aLk8WG0wW5cNQwF7xQA8oV39x8YCwR2ZI+9YOOUaeK0F
-         MghOGqMCHm8W4Ehy4JL4WqkNkuxM++2uQdsI3KNfZ5XhKGMuUinv5kjLUO9noilWg+eB
-         dQTA==
+        bh=LU9dZGfpIMo2eR90i6YqmIjU2oNCbviLpbIcwWieLcY=;
+        b=IJy543OUsvdMy+1rut+zHDwhiyL7CJJKyWCALiwCEylo1HM/igNGWrdtm78Zq1Mr5m
+         SyemrVu8/4P1VX9kTUwR+gQ9v8MWucK9UTPfCIQ7O/r/K6Kgwf5xo2QYS6RCx35yHFn6
+         VhMcRQF5kNnJlGK4leHb7nK6M0KG83aQPAcJZESSw8K77C5oYONNcOsOEjlnOjDQKjlu
+         HHUqhRMKS3GHTb+Z2JahWIa9pC6lF5287RXZ2WSIaTzbzpo2+u1h/n3/8CEsgo7VecCM
+         GiVxajGYpdhPqxbkSyuUnLgf1JcFrCD8DYq+e+8pkqRASCr2Y6cNEvJqjuK4hQwNLlq8
+         v6ow==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798478125; x=1799082925;
+        d=1e100.net; s=20260707; t=1798478127; x=1799082927;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=iMV3jq3+QgipPRc6QQ4Pps5+X7MWUkIKVVcmLMti1OU=;
-        b=HGcSxGdCfe06HbFeeDjyL8GLAuRNWsWckH+jxGeJ0/nedPJAtxAbbOySLlIbYtZwGt
-         A/lmB5mavvWVryc8LdE5L0Wgbnd0e61sL3kHvUM2hsvAOQ9qGxAGPHYsQtlyag0SN0U+
-         28AIegBXOCBLdnc9+H5CPUMzFrv8BYFMMmZF+DPG3bVxTqm6ROqmVLmOWxXzKUk13Ys5
-         M6SISIv043rfcX7g0Sv9bSyQ6ziVlsVXGkv8BJhi46cBTdbgsD7SWl4Hr+wYlLeEdGpd
-         s4nu3ID0KNzzZYSxaDkU1dUys7E3HYdiPniaHCcCaSZktFLnaGdMAFK2oQsozNB05+6m
-         /eqg==
-X-Gm-Message-State: AB4q+uFTUpnZ67FX6wk8xm2F5z4mKIzrKl50401rBkhzCYFAFeicxyDf
-	Db2LAfRZcFK8+kGVQmiN0xmeESp9UkV18/zCho8JgHMQbVGNYzdljiUQx2R2vdD9bPs=
-X-Gm-Gg: AZFdTZeySy9dRjY9EM6XdMLWLRvfc20oN0ofMg/2ZfZS/CmAVNUGrTJ9p8X5ZefWXnO
-	k4WS7xpp+GwXpgzLYzKoh06B0opcweJJ06zIFZkVhAN8NGakvczYhdpkPf+enYBi2UiFIUsb7De
-	TABL6AKeDmChE+vAeuUKqsppifTbRM5otR7dWwq4gxKLxP5SxPqev56S9uaqEfZCgUOBIauOf6O
-	QF0MUWysZ9pjw0eBeILP1wWWf2e8U6NYAgOSrcjwv5Yso5pp/rxvFMHvZJz8wHMBxnhHKdYf+OF
-	nqN4lTgHjYBnBX2J3sbNkgREcB/BcNI8yV4LCel8EMdqDQApRRfld5TkTJVvxXuKNVx+7MIw9Ox
-	BTNBwO6TtU62ySHT344XZ4jvFGZ/eQsOu9yk9bcTeMKBkAs6moSgN/X2ejaVwDMkYLmxXyWZM31
-	jJsgy+Wn7DF7UFKC0MOmyDqPnnBFwg+yNZcoHTfhifTM4DHJwW7NxEAYOB+SojvzGVW0ll3elSS
-	KRSTOWciv2fPdJZgvOIkjlYn9UeduRc/ZFM+ML7xoGxyf9IZcX0IfjITPclXdjg/Tu/VV5PvrE6
-	TWr1QeRy7RSQm/nKGJdPm1at2eISd2hRBcsUqjOwNhF/MUBlXJH4vM7CMbT2s4bMno19bF1H3DB
-	muDJsNTfKOT8fig==
-X-Received: by 2002:a05:600c:4ed3:b0:4bd:c227:dead with SMTP id 5b1f17b1804b1-4bdcf8c6e60mr354943655e9.15.1798478124870;
-        Mon, 28 Dec 2026 09:15:24 -0800 (PST)
+        bh=LU9dZGfpIMo2eR90i6YqmIjU2oNCbviLpbIcwWieLcY=;
+        b=N3NsOzz37rd1/1t6IDfh+/AcJR2aCS468bcyAeNgcMKOy52CpodGfYMikaA44U6l3N
+         RFyPj5qC1X8DLjkGBSFg/28JgAY7cbVhxCybDoJILu94ts6GTgFzr/sIwiFlPg8rgvpJ
+         jW8pGwbz8qBXPwJTztV37U1knr91k/tWGyp/Mxp3x5l6KuX7XqIcTtrVKGrrfxT3P9Ls
+         PfElUVmo5AOKBVV3swFUqivzF5tKMX+8rIMwAQwf8E7etRop//XQAczLyl+7+0pr1W6X
+         XxVRUgxdN+uqIW367B9dOcjlCrt0fDOOyVKa7AZ4+oDLi1OwG6UelV7ZPcHfQ5vNFfa3
+         py1g==
+X-Gm-Message-State: AB4q+uHu5BnjIjORsd+Pmfjg1iQiS2jopzCdjAejk4/rWbtJ1t/KQI4l
+	1Gqb3fQNUb+RoCK/z0aougwlLFn8l8njYn4r3Xy0c2BLD1xY+Vlsm9rVabxV5Tbpd5I=
+X-Gm-Gg: AZFdTZfplu8GOb7tsNJV/3S7q6zbpXDzok3HU0zCi97dYHV4qU2SFT6XVXStjqzeYvh
+	Pu/GtTJWPCvpE3E40rh4gpxUoX3pZKbV7zglv+m2qovYGhaweiHVi3EB7xnbi0ZSuL/3ClKs8vE
+	pTLevwmaJ+sAZFJjDP0OuRy0+Wpk2RyfoQiBREgyPYdBVdEI6IIR37KJhrxi1ZF6FpuKNNEjo42
+	Fcskxsc3uEC8LcB9z+r8Htl/56jgOst4FakWuoyXUsp3xpGEw1xy4AOfB2N/jEqoNsFta3TwXC0
+	GV5Cgoc7tBLzm+JDXzs1cAvibFDXrFVyhGq2j81O26ohHsV6W44o2HpZcnOQrz2jUYe47Z7FL6K
+	+uzKZXj6I8ir/NpWNOr/auY62meXq0ZEngXlFVts7hiJwx7qItjmmFHz8A8NGYaMjem0TM5dwlK
+	NFPUoXhk/D0yUM1GBXGMJnZDjB62K34Bx9Zae2ypc1hw5PGbtVTAezwslBLvPhIGge2A2eKjenl
+	J8xJ6D4LcRmXiqAV7bGJddu1bIYWj9nic66KBiKSmkVNrAV1Fuy/swl3H+HJ5wLuPn1+2JUPQGj
+	y2iv8X+dqtDq/OOP/hgMiP4CH+rCwVkyRVI/6rEynUjCwkLI2iWBWFoAw2oVRlL+hjqG
+X-Received: by 2002:a05:600c:354a:b0:4bf:3357:2f1b with SMTP id 5b1f17b1804b1-4bf335732f7mr90153365e9.22.1798478127363;
+        Mon, 28 Dec 2026 09:15:27 -0800 (PST)
 Received: from localhost.localdomain ([2a02:810d:80b:7000:4753:7daf:a65e:5355])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2f8c51sm734351735e9.6.2026.12.28.09.15.23
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb734a072sm648575665e9.8.2026.12.28.09.15.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 09:15:24 -0800 (PST)
+        Mon, 28 Dec 2026 09:15:26 -0800 (PST)
 From: Arold Ngoumkoue <raskteg.dev@gmail.com>
 To: stable@vger.kernel.org
-Cc: Minase Ray <nemu1.2500.o.o@gmail.com>,
+Cc: Ayush Kumar <ayushkumar2.0ds@gmail.com>,
 	Guenter Roeck <linux@roeck-us.net>,
 	Arold Ngoumkoue <raskteg.dev@gmail.com>
-Subject: [PATCH 6.6.y] hwmon: (max6639) Fix NULL pointer dereference in suspend/resume
-Date: Mon, 28 Dec 2026 18:15:17 +0100
-Message-ID: <20261228171517.195217-1-raskteg.dev@gmail.com>
+Subject: [PATCH 6.6.y] hwmon: (adm1029) fix out-of-bounds read of fan_div in fan_show()
+Date: Mon, 28 Dec 2026 18:15:25 +0100
+Message-ID: <20261228171525.195245-1-raskteg.dev@gmail.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <2026121956-line-quill-db09@gregkh>
-References: <2026121956-line-quill-db09@gregkh>
+In-Reply-To: <2026121917-overdue-broadcast-62c0@gregkh>
+References: <2026121917-overdue-broadcast-62c0@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,48 +99,75 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Minase Ray <nemu1.2500.o.o@gmail.com>
+From: Ayush Kumar <ayushkumar2.0ds@gmail.com>
 
-[ Upstream commit 4ed2256743af12f2f2912ab38e633c01078889ac ]
+[ Upstream commit da769950efffad05ea688190a8c9ac920067bb53 ]
 
-The suspend and resume callbacks get their data from the driver data of
-the I2C client, but the driver never sets it. Registering the hwmon
-device only sets the driver data of the hwmon class device. Both
-callbacks therefore dereference a NULL pointer.
+fan1_min and fan2_min are fan_show() attributes with index 2 and 3,
+which fan_show() uses for data->fan[], a 4-entry array, and also for
+data->fan_div[], which has 2 entries and is the last member of
+struct adm1029_data. Every read of fan1_min or fan2_min with a fan
+reading other than 0 or 255 reads past the end of the driver's data:
 
-Set the client data in probe.
+  UBSAN: array-index-out-of-bounds in drivers/hwmon/adm1029.c:175:20
+  index 2 is out of range for type 'u8 [2]'
 
-Found by code inspection with the help of Claude Code, which also
-drafted the fix and this message.
-The Sashiko AI review had reported the same problem before.
+and computes the minimum with whatever follows the struct as its
+divisor.
 
-Fixes: 4e2271ea2751 ("hwmon: (max6639) Add regulator support")
+The minimums use the divisor of their fan: take fan_div[] modulo its
+size.
+
+Found by running the driver against random register contents with
+UBSAN enabled.
+
+Tested with the same change on Linux 6.8 against a simulated chip, with
+and without it: UBSAN stays quiet and both minimums are read back. Not
+tested on hardware.
+
+The patch was written with the help of an AI coding assistant (Claude),
+which also found the bug with a test harness that runs the driver's
+own source against simulated chips.
+
+Fixes: cae2caae7825 ("hwmon: New driver for the Analog Devices ADM1029")
 Cc: stable@vger.kernel.org
-Link: https://lore.kernel.org/r/20260905134840.424E51F00A3D@smtp.kernel.org
-Signed-off-by: Minase Ray <nemu1.2500.o.o@gmail.com>
-Link: https://patch.msgid.link/20261215-hwmon-max6639-suspend-v1-1-a5c282e3a844@gmail.com
+Signed-off-by: Ayush Kumar <ayushkumar2.0ds@gmail.com>
+Link: https://patch.msgid.link/20261211202751.72157-1-ayushkumar2.0ds@gmail.com
 Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 
-Backport note: 6.6.y returns dev_err() where mainline uses dev_err_probe(), so the
-context differs; the added i2c_set_clientdata() call is unchanged.
+Backport note: 6.6.y's fan_show() has no update_lock annotation, unlike the newer tree
+the original patch was made against, so the lock/unlock lines are omitted.
+The divisor index fix is unchanged.
 
 Signed-off-by: Arold Ngoumkoue <raskteg.dev@gmail.com>
 ---
- drivers/hwmon/max6639.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/hwmon/adm1029.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/hwmon/max6639.c b/drivers/hwmon/max6639.c
-index aa7f21ab2..c3f2254b9 100644
---- a/drivers/hwmon/max6639.c
-+++ b/drivers/hwmon/max6639.c
-@@ -536,6 +536,7 @@ static int max6639_probe(struct i2c_client *client)
- 		return -ENOMEM;
+diff --git a/drivers/hwmon/adm1029.c b/drivers/hwmon/adm1029.c
+index 9a465f3f7..2f4031e3a 100644
+--- a/drivers/hwmon/adm1029.c
++++ b/drivers/hwmon/adm1029.c
+@@ -169,15 +169,17 @@ fan_show(struct device *dev, struct device_attribute *devattr, char *buf)
+ {
+ 	struct sensor_device_attribute *attr = to_sensor_dev_attr(devattr);
+ 	struct adm1029_data *data = adm1029_update_device(dev);
++	/* fan1_min and fan2_min (index 2, 3) use the divisor of fan1 and fan2 */
++	int div = attr->index % ARRAY_SIZE(data->fan_div);
+ 	u16 val;
  
- 	data->client = client;
-+	i2c_set_clientdata(client, data);
+ 	if (data->fan[attr->index] == 0 ||
+-	    (data->fan_div[attr->index] & 0xC0) == 0 ||
++	    (data->fan_div[div] & 0xC0) == 0 ||
+ 	    data->fan[attr->index] == 255) {
+ 		return sprintf(buf, "0\n");
+ 	}
  
- 	data->reg = devm_regulator_get_optional(dev, "fan");
- 	if (IS_ERR(data->reg)) {
+-	val = 1880 * 120 / DIV_FROM_REG(data->fan_div[attr->index])
++	val = 1880 * 120 / DIV_FROM_REG(data->fan_div[div])
+ 	    / data->fan[attr->index];
+ 	return sprintf(buf, "%d\n", val);
+ }
 -- 
 2.43.0
 
