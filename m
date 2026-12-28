@@ -1,47 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798482554;
-	b=fwfNz8937H77YCEb8DGhP17qI3iJgL8EsgpxHiecrxtzRZspUFjrzNel2NQACKor5Cup
-	 fqobr2GZ9SzRfoC0ugODpKcvEmTaEFove0MOQ5G8/HqLnoHYYQargoYziluCcKhdC+4tp
-	 w/1jJLkOyb6XOBEHFDapjuxRW2pcEzuc8T0Kn3EWVmiytJez54xTcN2dbbbF9PjPKJpdU
-	 X7XSeGy1wOAZ9qBwtZcxQJktcKAc8XDyF/LWjElzPk1jNAZnCoTMysBw1WN2G+q5Y+S9p
-	 wNrlCH0ZkuTpEncXg6wHhzWeoX3ksb9k76Xq/w7feKZXz3Xt8Z00JAU5lWYxyd5qwTQ==
+	t=1798482580;
+	b=Fm3Pcjy3nZGmbfv8qjEOqEIQUyDL6rVeuJGecmyRwpN24/qpSamva1mkeF/0XXtgNSZS
+	 GkhSTQXeaArrXtRsllAZbfKpFM8kucx3MPP98pOuufhRVZg34BZhKXXgmKQonUFyScVzj
+	 f64071AA63CC/LzDOlapY6HTbUJ5Dm3Fio7rCX1Ma4/t2faconD2Go5bGdBhJWNTFmFrm
+	 Vch5v2HoJjFBmtt6ITz092P04sap/JY4rHz8VMwvEXGNRudVfMfiPHgHTGFvf3tDG2ojz
+	 K+QyP8fVY8VM7tqoLgHWaaTqnHrlNEibgrV89bbMFzTuxWUIUVqR053Iq/SZr1coIXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798482554;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=M5p0/ng4J3UWEVYd/CNc54VXnjtwDUXHgjexTWMmvU0=;
-	b=IIF+nAtTji/YFgpfJU1YbkmpB11+FskDksXLjHZSTzC9qpgrENlPGG40s5Ohpc48lp8M
-	 DEciEyPsRp6Lo4eSsxCOyHeoFFgYd2q4cqyU/vf/g5f+8sDmQG3CevfZIrRFeE1+fxCzQ
-	 AJGBiUq6GXC5eS0S3eS/SZeJOSnd2ljHV38p0HQofUNRTZOeKJrX4exPODF9jNyDhs6EK
-	 xpdphadxFiJPReF0fFFDWtePu6BUyyncdcZJk/fpmu3YcaQlU5zSihh8Ow6t0/vQ3NjyH
-	 12SNE1uI/l4ZPj+7Wv/EFN1quuX3cpu2ch83Il5y/fHp878Dm9B4M2u5+TJWKyHHUvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798482580;
+	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
+	 Message-Id;
+	bh=kwCRAlWYG9t9T8O19uburq7KWG5pM0c41y7FQIRBhTY=;
+	b=jwEZnIm5YyTHdLWke55W1U8CbOVpVQyjivWVTYlqSL8N6f5mL8/kkWuj8/uz4MHGzhm/
+	 B22Z8OpcaiuLC1V3fSwn3fpXPgbYZlTIIdJUu9OXsCPXPTiDkUw5JvcteEaQS/yoD6wKQ
+	 LvDEtyXSpeRh1SizL2NfZ9BHXpafNHI5XSEky3O597elzH+mHHUBslnLZbvaYQzFY+gqO
+	 yuu9KCsO2Bm8K77fPZgNmzYIdUW0M4KX/gE9oim8RRm24BWYbyX4mEPxNenpX01vilqH1
+	 jNLz4hUM7TqsYhGqJjLLPtb8oi9o16uJw6DfV7rKp7NrsWvhym6m7g8BPhQByCZ/4JQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MXDSdNVW;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=XBdVXJKJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34485606A31F;
-	Mon, 28 Dec 2026 18:29:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47E78606A31F;
+	Mon, 28 Dec 2026 18:29:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MXDSdNVW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5FACD1F000DA;
-	Mon, 28 Dec 2026 18:29:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798482553;
-	bh=M5p0/ng4J3UWEVYd/CNc54VXnjtwDUXHgjexTWMmvU0=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=MXDSdNVWQCHmzwcLq7naMfppjgpcE8xsgfF3Ho+6LR3ArXhwdNuo6MykMVsbI9R7p
-	 hv6M6l9WmSh3F4pa3FzRrhKDtwuNGg8EuWeN3lb2f+GiZrvUZwhAORGFRcNapDZtT2
-	 k5gH1EJjpnMYl3Qhk0FMXalELdhqx94HE2q9jjT0tvR/m0QIPg2d9ZbcbNkupDea/i
-	 qkqQdKxC0RPUs7+TUyrn12U6WIAr7YjLuEFH5COhS3MdKl1IUmL3Z97VWjJwIqt4Ox
-	 oxdT+S9hQOLolGpfo/LG5vVMjklOCvJRpeD2fxbvzRym7/TcfSIbcmhC9kK/Sv06q6
-	 bYqjcmOjVozVA==
-Message-ID: <530197be-04bf-4658-9352-c5afa5414870@kernel.org>
-Date: Mon, 28 Dec 2026 19:29:09 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=XBdVXJKJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE8221F000DA;
+	Mon, 28 Dec 2026 18:29:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1798482579;
+	bh=kwCRAlWYG9t9T8O19uburq7KWG5pM0c41y7FQIRBhTY=;
+	h=Date:To:From:In-Reply-To:References:Subject;
+	b=XBdVXJKJTZTf6BEvmj+TG+iHf0OXsw8ApCp+OSn29E4yXuZp7VmenF52Atv5utSMd
+	 cvdC4Jj/DJ05C7sQGSZS6RyeNaD9RaTViSAOPbuFjHYHqfN/A4L6MVPpC+S+U3Uh7o
+	 ZJMdAnIAMNMV1C4cMMB1wLBtWwh9DkOiHjuq6AjE=
+Date: Mon, 28 Dec 2026 10:29:39 -0800
+To: mm-commits@vger.kernel.org,stable@vger.kernel.org,mark@fasheh.com,
+	jlbec@evilplan.org,heming.zhao@suse.com,cucdylandeng@gmail.com,
+	joseph.qi@linux.alibaba.com,akpm@linux-foundation.org
+From: Andrew Morton <akpm@linux-foundation.org>
+In-Reply-To: <20261228111412.3681598-1-joseph.qi@linux.alibaba.com>
+References: <20261228111412.3681598-1-joseph.qi@linux.alibaba.com>
+Subject: + ocfs2-fix-inline-xattr-space-accounting-for-fast-symlinks.patch added to mm-nonmm-hotfixes-unstable branch
+Message-Id: <20261228182939.AE8221F000DA@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -50,106 +53,209 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH mptcp-net] mptcp: reset sendmsg info when switching
- subflows
-Content-Language: fr
-To: Minghui Zhang <zhangminghui01@kylinos.cn>
-Cc: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>,
- mptcp@lists.linux.dev, stable@vger.kernel.org,
- Sashiko <sashiko-bot@kernel.org>
-References: <20261228091507.92230-1-zhangminghui01@kylinos.cn>
-From: Matthieu Baerts <matttbe@kernel.org>
-Autocrypt: addr=matttbe@kernel.org; keydata=
- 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
- lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
-Organization: NGI0 Core
-In-Reply-To: <20261228091507.92230-1-zhangminghui01@kylinos.cn>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
-Hi Minghui,
 
-On 28/12/2026 10:15, Minghui Zhang wrote:
-> __mptcp_push_pending() shares one mptcp_sendmsg_info for all subflows.
-> mptcp_sendmsg_frag() updates mss_now and size_goal only after the
-> __tcp_can_send() check. If the next subflow is no longer sendable, it
-> returns -EAGAIN before that update. mptcp_push_release() can then call
-> tcp_push() with the previous subflow's MSS and size goal.
+The patch titled
+     Subject: ocfs2: fix inline xattr space accounting for fast symlinks
+has been added to the -mm mm-nonmm-hotfixes-unstable branch.  Its filename is
+     ocfs2-fix-inline-xattr-space-accounting-for-fast-symlinks.patch
 
-Thank you for the patch!
+This patch will shortly appear at
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/ocfs2-fix-inline-xattr-space-accounting-for-fast-symlinks.patch
 
-I don't think this can happen in net. I added a note about this comment
-from Sashiko in the v2 of my patch [1]: the in-kernel scheduler picks
-one subflow at a time, and only if it can send. If the next one can no
-longer send once it is locked, it can only be in TCP_CLOSE, where
-tcp_push() doesn't send anything.
+This patch will later appear in the mm-nonmm-hotfixes-unstable branch at
+    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
-But it can happen with the BPF schedulers, which are only in the MPTCP
-tree for the moment: they can pick several subflows at once, e.g.
-mptcp_bpf_red.c in the BPF selftests. The next subflow doesn't even need
-to be closed: if the previous one took all the data, tcp_push() is
-called for the next one without going through mptcp_sendmsg_frag(), so
-with the MSS of the previous one.
+Before you just go and hit "reply", please:
+   a) Consider who else should be cc'ed
+   b) Prefer to cc a suitable mailing list as well
+   c) Ideally: find the original patch on the mailing list and do a
+      reply-to-all to that, adding suitable additional cc's
 
-So this fix makes sense, but for mptcp-next. Can you please send a v2
-with this prefix, without the "Fixes" and "Cc: stable" tags, and with
-the BPF schedulers as the reason in the commit message?
+*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
 
-[1]
-https://lore.kernel.org/20261121-mptcp-cmason-fixes-v2-9-00327fd1de1f@kernel.org
+The -mm tree is included into linux-next via various
+branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+and is updated there most days
 
-(...)
+------------------------------------------------------
+From: Joseph Qi <joseph.qi@linux.alibaba.com>
+Subject: ocfs2: fix inline xattr space accounting for fast symlinks
+Date: Mon, 28 Dec 2026 19:14:12 +0800
 
-> +					info.mss_now = 0;
-> +					info.size_goal = 0;
+A fast symlink stores its target in id2.i_symlink, which is the same
+inline area that inline xattrs use, and it stores the terminating NUL as
+well.  The target therefore occupies i_size + 1 bytes, but
+ocfs2_xattr_has_space_inline() computes the free space as
+ocfs2_fast_symlink_chars() - i_size, one byte too many.
 
-Resetting mss_now is enough: size_goal is not used when mss_now is 0,
-and tcp_send_mss() always sets both.
+With 4096-byte blocks and the default 256-byte s_xattr_inline_size,
+ocfs2_fast_symlink_chars() is 3904 and the inline xattr header starts at
+dinode offset 3840.  For a 3648-byte target ocfs2_symlink() copies 3649
+bytes, so the NUL lands exactly on 3840, yet the free space is computed as
+256 and inline xattrs are still allowed.  ocfs2_xattr_ibody_init() shrinks
+nothing for a fast symlink, so writing the first entry sets xh_count,
+whose low byte overwrites the NUL.  After a remount
+ocfs2_dinode_has_unterminated_fast_symlink() then rejects the inode:
 
-Cheers,
-Matt
--- 
-Sponsored by the NGI0 Core fund.
+  strnlen((char *)di->id2.i_symlink, i_size + 1) != i_size
+
+For longer targets the free space does drop below s_xattr_inline_size, but
+ocfs2_calc_security_init() never learns the target length: it predicts
+inline space from the parent directory's blocksize and the xattr entry
+sizes alone.  So it reserves no external xattr block, while
+ocfs2_xattr_ibody_init() returns -ENOSPC and __ocfs2_xattr_set_handle()
+falls back to creating one with the allocation context that was never
+reserved:
+
+  kernel BUG at fs/ocfs2/suballoc.c:2213!
+  BUG_ON(!ac)
+  ocfs2_claim_metadata
+  ocfs2_create_xattr_block
+  ocfs2_xattr_block_set
+  __ocfs2_xattr_set_handle
+  ocfs2_xattr_set_handle
+  ocfs2_init_security_set
+  ocfs2_symlink
+
+Both need an actively labeling LSM (Smack or SELinux).  The NUL is
+overwritten at a target length of exactly ocfs2_fast_symlink_chars() -
+s_xattr_inline_size, and the BUG_ON triggers from one byte above that up
+to ocfs2_fast_symlink_chars() - 1.  With 4096-byte blocks and the default
+256-byte inline size those are 3648 and 3649..3903 respectively.  512-byte
+blocks already reserve the block unconditionally, and a slow symlink uses
+an extent list which leaves plenty of inline space, so neither is
+affected.
+
+Count the NUL in ocfs2_xattr_has_space_inline(), and pass the target
+length that will become i_size into ocfs2_calc_security_init() so that it
+reserves using the same expression.  Reserving the metadata block alone
+would not be enough, because the set path would still prefer the inline
+area and overwrite the NUL.  The reservation takes the existing branch, so
+the block and OCFS2_XATTR_BLOCK_CREATE_CREDITS are reserved together and
+the fallback no longer runs with a NULL context or on an unextended
+handle.  ocfs2_symlink() already frees xattr_ac on both the success and
+error paths.
+
+The runtime setxattr path does not have the reservation problem because
+ocfs2_calc_xattr_set_need() conservatively reserves a metadata block
+whenever the inode has no xattr block yet, and ocfs2_calc_xattr_init()
+likewise forces an external block for a new inline-data directory.
+
+Link: https://patch.msgid.link/20261228111412.3681598-1-joseph.qi@linux.alibaba.com
+Fixes: cf1d6c763fbc ("ocfs2: Add extended attribute support")
+Fixes: 534eadddc1de ("ocfs2: add ocfs2_init_security in during file create")
+Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reported-by: Yifan Deng <cucdylandeng@gmail.com>
+Closes: https://lore.kernel.org/ocfs2-devel/20261226064408.564922-1-cucdylandeng@gmail.com/
+Reviewed-by: Heming Zhao <heming.zhao@suse.com>
+Cc: Mark Fasheh <mark@fasheh.com>
+Cc: Joel Becker <jlbec@evilplan.org>
+Cc: <stable@vger.kernel.org>
+
+ fs/ocfs2/namei.c |    3 ++-
+ fs/ocfs2/xattr.c |   32 +++++++++++++++++++++++++++++---
+ fs/ocfs2/xattr.h |    3 ++-
+ 3 files changed, 33 insertions(+), 5 deletions(-)
+
+--- a/fs/ocfs2/namei.c~ocfs2-fix-inline-xattr-space-accounting-for-fast-symlinks
++++ a/fs/ocfs2/namei.c
+@@ -1917,7 +1917,8 @@ static int ocfs2_symlink(const struct mn
+ 
+ 	/* calculate meta data/clusters for setting security xattr */
+ 	if (si.enable) {
+-		status = ocfs2_calc_security_init(dir, &si, &want_clusters,
++		status = ocfs2_calc_security_init(dir, &si, l - 1,
++						  &want_clusters,
+ 						  &xattr_credits, &xattr_ac);
+ 		if (status < 0) {
+ 			mlog_errno(status);
+--- a/fs/ocfs2/xattr.c~ocfs2-fix-inline-xattr-space-accounting-for-fast-symlinks
++++ a/fs/ocfs2/xattr.c
+@@ -683,6 +683,7 @@ static int ocfs2_xe_entry_usage(struct o
+ 
+ int ocfs2_calc_security_init(struct inode *dir,
+ 			     struct ocfs2_security_xattr_info *si,
++			     unsigned int symlink_len,
+ 			     int *want_clusters,
+ 			     int *xattr_credits,
+ 			     struct ocfs2_alloc_context **xattr_ac)
+@@ -691,19 +692,39 @@ int ocfs2_calc_security_init(struct inod
+ 	int ret = 0;
+ 	struct ocfs2_super *osb = OCFS2_SB(dir->i_sb);
+ 	int s_size = 0;
++	unsigned int fast_chars = ocfs2_fast_symlink_chars(dir->i_sb);
++	bool want_meta;
+ 
+ 	for (i = 0; i < si->count; i++)
+ 		s_size += ocfs2_xattr_entry_real_size(
+ 				strlen(si->xattrs[i].name),
+ 				si->xattrs[i].value_len);
+ 
++	want_meta = dir->i_sb->s_blocksize == OCFS2_MIN_BLOCKSIZE ||
++		    s_size > OCFS2_XATTR_FREE_IN_IBODY;
++
++	/*
++	 * A fast symlink keeps its target, including the terminating NUL, in
++	 * the same inline area that inline xattrs use, so a long target leaves
++	 * less than s_xattr_inline_size bytes free there.
++	 * ocfs2_xattr_has_space_inline() then refuses the inline area and the
++	 * security xattr has to go into an external block, which the set path
++	 * cannot create without a context reserved here.  symlink_len is the
++	 * target length that will become i_size, and the free space computed
++	 * below must match ocfs2_xattr_has_space_inline() exactly, NUL
++	 * included.  A slow symlink uses an extent list instead and has plenty
++	 * of inline space left.
++	 */
++	if (symlink_len < fast_chars &&
++	    fast_chars - symlink_len - 1 < osb->s_xattr_inline_size)
++		want_meta = true;
++
+ 	/*
+ 	 * The max space of security xattr taken inline is
+ 	 * 256(name) + 80(value) + 16(entry) = 352 bytes,
+ 	 * So reserve one metadata block for it is ok.
+ 	 */
+-	if (dir->i_sb->s_blocksize == OCFS2_MIN_BLOCKSIZE ||
+-	    s_size > OCFS2_XATTR_FREE_IN_IBODY) {
++	if (want_meta) {
+ 		ret = ocfs2_reserve_new_metadata_blocks(osb, 1, xattr_ac);
+ 		if (ret) {
+ 			mlog_errno(ret);
+@@ -3036,8 +3057,13 @@ static int ocfs2_xattr_has_space_inline(
+ 		struct ocfs2_inline_data *idata = &di->id2.i_data;
+ 		free = le16_to_cpu(idata->id_count) - le64_to_cpu(di->i_size);
+ 	} else if (ocfs2_inode_is_fast_symlink(inode)) {
++		/*
++		 * The target is stored with its terminating NUL, so it takes
++		 * i_size + 1 bytes.  Counting only i_size would let the inline
++		 * xattr header start on the NUL and overwrite it.
++		 */
+ 		free = ocfs2_fast_symlink_chars(inode->i_sb) -
+-			le64_to_cpu(di->i_size);
++			le64_to_cpu(di->i_size) - 1;
+ 	} else {
+ 		struct ocfs2_extent_list *el = &di->id2.i_list;
+ 		free = (le16_to_cpu(el->l_count) -
+--- a/fs/ocfs2/xattr.h~ocfs2-fix-inline-xattr-space-accounting-for-fast-symlinks
++++ a/fs/ocfs2/xattr.h
+@@ -62,7 +62,8 @@ int ocfs2_init_security_set(handle_t *,
+ 			    struct ocfs2_alloc_context *);
+ int ocfs2_calc_security_init(struct inode *,
+ 			     struct ocfs2_security_xattr_info *,
+-			     int *, int *, struct ocfs2_alloc_context **);
++			     unsigned int, int *, int *,
++			     struct ocfs2_alloc_context **);
+ 
+ struct ocfs2_acl_state;
+ void ocfs2_calc_xattr_init(struct inode *dir, umode_t mode,
+_
+
+Patches currently in -mm which might be from joseph.qi@linux.alibaba.com are
+
+ocfs2-reserve-extend-credits-in-ocfs2_add_refcount_flag.patch
+jbd2-fix-null-superblock-deref-and-lost-error-on-journal-load-failure.patch
+ocfs2-fix-inline-xattr-space-accounting-for-fast-symlinks.patch
+ocfs2-uncache-and-release-quota-block-on-extension-error-path.patch
 
