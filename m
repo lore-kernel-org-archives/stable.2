@@ -1,45 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798498537;
-	b=NA2ItUGljl2sWGmnUE0MrT0U5Auf7k5oePZnEPt+TGyFu8MN34oPYSeWaSUfRv0XZNdO
-	 ppGPM8os8qz3Tu450js1KDP2vjRs6n65YUuE4WIoNzzBfLmpwEGg9+UR+022lqrfqZIcu
-	 P7Ae388IMChok5EADbGhOrIys6YkTFBdZ+jHywdrqpcUIH7IIDCRNJW5nQnCxh+VYXgE5
-	 +VjwbbvOE5Ma0j1W3Xl4IHwVNiZ6vvFAGy46hNdAYW3wr/FitqeXuzF3o48TPmC2yvMBV
-	 LaQJADGTbshvU8J0heFh1QQ37RSCVxtSyKA3TvUHi0FaaKYAAAY0q1o00rL0+FgkK9w==
+	t=1798498790;
+	b=hPXMPRdRG345ZN63ovQ2pp5HWQPp5NnHZMPxATJKpDPKnHgqJW3AjL/8m7ATuiFnVHNb
+	 3I55bUR5EmBpmLpRXVeytMHtxVTnKcP2+Q9RZ9688HmUcfTCyyGqLrEZyrr9rCOitBpXQ
+	 kcLiZXrHj0VMx/9uLuD8CzYytW1MRPqZnuRBwxDEMByqAew7E2RadcbVj3AQ82GOIoMLB
+	 yT6Tn/HzA181l3vBSm5rkftp7n3B+ZyCKFGwrRbcknfQmQuHRJF0Gg4RyWYNm1sAag490
+	 DqO/5de7w5FwcCLkeuTebxIG1smUxiTtafSEcSPsfOcyeeCbKcvhH1M6SNmM225utEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798498537;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=RjCDJJzfB165MMmAFFVG8sb0EZxsC/wS+jFvOZDb+3U=;
-	b=ytpMxtQnwa6k7I4J5SAaoOrcMxNWtPKzsFzzdYwx4KDHX3hVFk6HKM266fux/m6sB18C
-	 Bz9rljG5cyajRz0TWvewCd4n+RBZqPgG5gvxQ1vnxbHCleceMKWqi/pSntMp7TFXMNdnl
-	 lgBaUyzA00OzzzBf/k2bw5t890+FdW+T54aL6e5MghTO2R8R7AJc9HpBPcOgEKIhxxQoF
-	 cUAPN3wX8E+cWDy8MPJ0uM//MZBheiTj/5rwh90K+5t5M7QXV2yYn+l3JQYbNejfKTfi6
-	 MidBboZAsSB/cPoAz+/hxxYWLWQ6T86OIs2Ow+YZYEbDN9Dd0m9rWATDrqMCPHddwdQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798498790;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=BKnfg4DgIIRnuL+4uCyfzGiA6kt6dpQ39wDmDAjreLo=;
+	b=pO3ByKVOU3tDQdqyX0W/sJW31d66s03JFB1y8gzAjZ9m97Up1Er4ACQCKwLfPvwAWsWn
+	 /uZ/roaDaftDkEbDIqi6xHtODmriji894S7W71B0tVwDr81OLyo1P93DFXkjTXzr7cB6l
+	 60OUaTh/hBSp+oELGOONUYWXqKsbKgAi3AvbYgBTc5b67lhfe0hI8ZNLqEuli0alrX004
+	 JKRkWDDlXym+twR4altZWFZJoph1jk9QplkOPeI6XEBClB6WQfsX6etObtHlWCcckuqyu
+	 3HWGKz6hMpljhTYGoSwJPAbjW0H0UsYTBVawFQYqnJiuyuyhPd4DkjctLXtPKbwx0JA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I+pKsmWz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bf7LajqI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C85F8606A68E;
-	Mon, 28 Dec 2026 22:55:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D412E606A31F;
+	Mon, 28 Dec 2026 22:59:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I+pKsmWz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A199F1F000D9;
-	Mon, 28 Dec 2026 22:55:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bf7LajqI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D52161F000D9;
+	Mon, 28 Dec 2026 22:59:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798498537;
-	bh=RjCDJJzfB165MMmAFFVG8sb0EZxsC/wS+jFvOZDb+3U=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=I+pKsmWzyEaxHJY42xn8+hCaevg7XGGHqTfTTlq1mBxV97nwtMdKx4E3EB+zg4Y4u
-	 elo7/3X4b6gvJ2Q07Hx0V3OIPou9FZFpZGdJcwZPoMQPdwEMEfiiu1dg8MxDl7sz+t
-	 VLf48lo+TMPnjNLmDRAiTcfr9m5A0nAIxdcYpBofRTEHR9rUBhn1PF/yUyPRbzcPMs
-	 VhZK2frVpurGiOFF4xX4mCs32nkuf/UFTyHLOtfMaAgKkXl0e7CnrVpoX/g/8wIadN
-	 EbS0zj5Knq38Xe9XrYpt12lBTxyHFfma/4gpaCYvqyV9lEQlr9Lyhx5HGQVIu3Fi2B
-	 YB5vVwla+k4PQ==
-Content-Type: multipart/mixed; boundary="===============7336091254886489896=="
+	s=k20260515; t=1798498790;
+	bh=BKnfg4DgIIRnuL+4uCyfzGiA6kt6dpQ39wDmDAjreLo=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=bf7LajqISiPbcrfhkfgeiVdpY802E7BElp6gK5OYRb+cvfAXeu/KK5waG21BkRGrl
+	 9lY+4d/0t1LGvBXiedCxcdbM6LK7FuAJ18XBzU8ElNivLBtpgR/pYkGpYb7zbdRXKw
+	 fhCrTa9KxVH3OEfmR7e0J1MhtYkMhQHQyzMan2o2oypDxiGUg8Yrb3uRpBCQvd39dW
+	 Tosj4dZx5ODxr4D5X/KzEpA+/fG88BCqaTzLNxks/0rNJtrDc90dKca/T86eFAaLcK
+	 BLATQ+JdzwLRdWGzYooeNJk/Gn5R9uUp73vSKon0N/ksLShnKzPQnwRo3ezdIcavCH
+	 a2u+zGGxEu98g==
+Subject: Re: [PATCH net] gre: set SKB_GSO_GRE_CSUM when completing GRO
+From: netdev-bot+sashiko@kernel.org
+To: james@jamessawyer.co.uk
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ alexanderduyck@fb.com, bradfitz@tailscale.com, netdev@vger.kernel.org,
+ stable@vger.kernel.org
+Date: Mon, 28 Dec 2026 22:59:49 +0000
+Message-ID: <179849878938.2435140.8491465395640622703@kernel.org>
+In-Reply-To: <20261224-gre-gro-csum-v1-1-5c829728dafb@jamessawyer.co.uk>
+References: <20261224-gre-gro-csum-v1-1-5c829728dafb@jamessawyer.co.uk>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -49,100 +63,172 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <e0d541cc336e95e9e958ed9805d5c26b3849e502e2e18d21914c1a7cd394defc@mail.kernel.org>
-In-Reply-To: <20261228221547.711994-2-utkuerol71@gmail.com>
-References: <20261228221547.711994-2-utkuerol71@gmail.com>
-Subject: Re: [PATCH bpf 1/2] bpf, powerpc: Do not merge MOV with the next ALU instruction on PPC32
-From: bot+bpf-ci@kernel.org
-To: utkuerol71@gmail.com,bpf@vger.kernel.org
-Cc: linuxppc-dev@lists.ozlabs.org,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,hbathini@linux.ibm.com,chleroy@kernel.org,naveen@kernel.org,maddy@linux.ibm.com,mpe@ellerman.id.au,npiggin@gmail.com,ritesh.list@gmail.com,sshegde@linux.ibm.com,utkuerol71@gmail.com,stable@vger.kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Mon, 28 Dec 2026 22:55:34 +0000 (UTC)
 
---===============7336091254886489896==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-> bpf, powerpc: Do not merge MOV with the next ALU instruction on PPC32
+Critical: 0 · High: 1 (1) · Medium: 1 · Low: 0
 
-TL;DR: Commit message only: the patch looks correct, but the claim that the
-merge could be re-added with three conditions is questionable, since some JIT
-sequences (64-bit MUL by power of two, 16-bit BPF_END) read dst_reg directly.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-> bpf, powerpc: Do not merge MOV with the next ALU instruction on PPC32
->
-> When an ALU instruction follows a register MOV to the same destination,
-> the powerpc32 JIT drops the MOV and lets the ALU instruction read the
-> source of the MOV directly. The check for this only looks at the opcodes
-> and the destination registers, so it also merges when that changes the
-> result. For the merge to be correct, all of these would have to hold:
->
->  - insn[i] is not a jump target. Otherwise a branch that skips the MOV
->    lands on the merged instruction and still uses the source of the MOV
->    instead of the current value of the destination.
->
->  - The source register of insn[i], if it has one, is not its destination
->    register. Otherwise it is read as an operand while it still holds the
->    value from before the dropped MOV.
->
->  - The MOV is not sign extending (insn[i - 1].off == 0). Otherwise the
->    sign extension is lost.
->
-> None of them is checked. [ ... ]
->
-> Remove the merge. This costs a register move in the cases where it was
-> correct, but the JIT does not track jump targets, so keeping it would
-> need new code that is harder to backport. It can be added back on top
-> with the three conditions above. src2_reg is now always dst_reg, it is
-> left in place to keep the fix small.
+- [High] Setting SKB_GSO_GRE_CSUM in gre_gro_complete() breaks the GRE
+  checksum of every full-sized segment when the inner packet is UDP…
+- [Medium] The patch is tagged `Cc: stable@vger.kernel.org` with a Fixes:
+  tag from 2016, but its dependency on commit ab5b219a7340 ("net: gso:…
 
-[ ... ]
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but
+  gre_gro_receive() compares the wrong word when both GRE_KEY and…
 
-This isn't a bug in the code, but the changelog says the merge "can be added
-back on top with the three conditions above".  Are those three conditions
-sufficient?
+--
 
-Some emission sequences in bpf_jit_build_body() read dst_reg directly
-instead of src2_reg, so the old merge gave wrong results for them even when
-all three conditions hold.
+gre: set SKB_GSO_GRE_CSUM when completing GRO
 
-For example, ALU64 BPF_MUL by a power of two:
+This patch makes gre_gro_complete() set SKB_GSO_GRE_CSUM instead of
+SKB_GSO_GRE when the GRE header carries a checksum. gre_gso_segment() then
+recomputes the GRE checksum when a merged packet is forwarded and segmented
+again, which fixes the wrong checksum on a shorter last segment.
 
-	} else if (imm > 0 && is_power_of_2(imm)) {
-		imm = ilog2(imm);
-		EMIT(PPC_RAW_RLWINM(dst_reg_h, src2_reg_h, imm, 0, 31 - imm));
-		EMIT(PPC_RAW_RLWIMI(dst_reg_h, dst_reg, imm, 32 - imm, 31));
-		EMIT(PPC_RAW_SLWI(dst_reg, src2_reg, imm));
+> Fixes: 2e598af7135d ("gre: Use GSO flags to determine csum need instead of GRE flags")
+> Cc: stable@vger.kernel.org
 
-The rlwimi reads the top bits of dst_reg, not src2_reg.  For the
-straight-line sequence "r1 = r2; r1 *= 4" there is no jump target, the MUL K
-has no source register, and the MOV has off == 0, so the old check would
-still merge it.  The high word would then come out as
-(r2_hi << 2) | (old_r1_lo >> 30) instead of (r2_hi << 2) | (r2_lo >> 30).
+[Severity: Medium]
+Should the dependency on commit ab5b219a7340 ("net: gso: fall back to
+skb_segment when fraglist cannot satisfy checksum") be recorded on the stable
+tag? It is only mentioned below the --- line, so it is not in the committed
+changelog.
 
-The same applies to BPF_END with BPF_FROM_LE and imm 16:
+On a tree without that commit, with rx-gro-list enabled, a forwarded fraglist
+packet carrying a GRE checksum can take this path:
 
-	case 16:
-		/* Copy 16 bits to upper part */
-		EMIT(PPC_RAW_RLWIMI(dst_reg, src2_reg, 16, 0, 15));
-		/* Rotate 8 bits right & mask */
-		EMIT(PPC_RAW_RLWINM(dst_reg, dst_reg, 24, 16, 31));
+gre_gso_segment()
+  skb_mac_gso_segment()
+    ...
+      skb_segment_list()      <- does not set up SKB_GSO_CB() csum state
+  gso_make_checksum(skb, 0)   <- now reached, reads that state
 
-rlwimi keeps the low half of the old dst_reg.  With the merge,
-"r1 = r2; r1 = le16 r1" gives ((r2 & 0xff) << 8) | ((old_r1 >> 8) & 0xff)
-instead of the byte-swapped low half of r2.  BPF_END has no source register,
-so all three conditions hold here too.
+Would every segment then get a wrong GRE checksum, where previously only the
+short last segment did?
 
-Removing the merge fixes these cases as well, so the patch itself looks
-correct.  Could the changelog either add a fourth condition (the JIT
-sequence for insn[i] must read only src2_reg/src2_reg_h, never
-dst_reg/dst_reg_h, before writing them) or drop the sentence about adding
-the merge back?
+The note below the --- line says 6.1 and later already have the prerequisite.
+The stable branches were not available for this review, so that was not
+checked. The Fixes: tag points to a much older commit, and v5.10 for example
+has this path for UDP fraglist packets.
 
+Could the tag use the form from stable-kernel-rules.rst, for example:
 
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+Cc: <stable@vger.kernel.org> # 5.10.x: ab5b219a7340: net: gso: fall back to skb_segment when fraglist cannot satisfy checksum
 
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/52400728433
---===============7336091254886489896==--
+or be limited to the versions that already have the prerequisite?
+
+> diff --git a/net/ipv4/gre_offload.c b/net/ipv4/gre_offload.c
+> index c8129782d39de..98200c4dbc13f 100644
+> --- a/net/ipv4/gre_offload.c
+> +++ b/net/ipv4/gre_offload.c
+> @@ -242,7 +242,11 @@ static int gre_gro_complete(struct sk_buff *skb, int nhoff)
+>  	__be16 type;
+>  
+>  	skb->encapsulation = 1;
+> -	skb_shinfo(skb)->gso_type |= SKB_GSO_GRE;
+> +	/* gre_gso_segment() only updates the GRE checksum of the segments
+> +	 * if SKB_GSO_GRE_CSUM is set.
+> +	 */
+> +	skb_shinfo(skb)->gso_type |= (greh->flags & GRE_CSUM) ?
+> +				     SKB_GSO_GRE_CSUM : SKB_GSO_GRE;
+
+[Severity: High]
+Can this give every full-sized segment a wrong GRE checksum when the inner
+packet is UDP (SKB_GSO_UDP_L4) and the egress NIC has NETIF_F_GSO_GRE_CSUM in
+gso_partial_features, as ice and mlx5 do?
+
+The case in question is checksummed GRE with inner UDP, merged with
+rx-udp-gro-forwarding enabled and then forwarded to such a NIC. need_csum is
+now true for these packets, so the GSO_PARTIAL branch is taken:
+
+net/ipv4/gre_offload.c:gre_gso_segment() {
+    ...
+		if (gso_partial && skb_is_gso(skb)) {
+    ...
+			partial_adj = skb->len + skb_headroom(skb) -
+				      SKB_GSO_CB(skb)->data_offset -
+				      skb_shinfo(skb)->gso_size;
+			*pcsum = ~csum_fold((__force __wsum)htonl(partial_adj));
+    ...
+}
+
+This correction assumes that the inner checksum seed was built from the
+aggregate length. tcp_gso_segment() still does that:
+
+	mss *= skb_shinfo(segs)->gso_segs;
+
+Since commit 5f17ae0f595a ("udp: gso: Fix handling checksum in
+__udp_gso_segment"), the UDP side uses a single MSS instead:
+
+net/ipv4/udp_offload.c:__udp_gso_segment() {
+    ...
+	newlen = sizeof(*uh) + mss;
+	check = csum16_add(csum16_sub(uh->check, uh->len), htons(newlen));
+    ...
+}
+
+Does that leave the GRE checksum off by (gso_segs - 1) * gso_size, with the
+NIC then copying it into each wire segment?
+
+Before this patch, the full-sized segments of forwarded GRO packets kept the
+correct checksum of the first packet, and only a short last segment was wrong.
+The mismatch already existed for locally built UDP GSO over checksummed GRE,
+but this change newly sends forwarded GRO traffic through it.
+
+Should gre_gso_segment() skip or adapt partial_adj for SKB_GSO_UDP_L4, or
+should the UDP seed match what the GRE code expects?
+
+This comes from reading the code and was not confirmed on hardware. On ice,
+ice_tso() also subtracts the aggregate length from uh->check, so could the
+inner UDP checksum be wrong on this path as well?
+
+>  
+>  	type = greh->protocol;
+>  	if (greh->flags & GRE_KEY)
+
+[Severity: High]
+This is a pre-existing issue and was not introduced by this patch, but does
+gre_gro_receive() compare the wrong word when both GRE_KEY and GRE_CSUM are
+set?
+
+net/ipv4/gre_offload.c:gre_gro_receive() {
+    ...
+		if (greh->flags & GRE_KEY) {
+			/* compare keys */
+			if (*(__be32 *)(greh2+1) != *(__be32 *)(greh+1)) {
+				NAPI_GRO_CB(p)->same_flow = 0;
+				continue;
+			}
+		}
+    ...
+}
+
+With GRE_CSUM set, the word right after the base header holds the checksum and
+reserved field, and the key follows it. gre_build_header() writes the options
+in that order, and gre_parse_header() steps over the checksum before it reads
+the key.
+
+Two tunnels with different keys can have equal checksum words. For example,
+keys 0x00000001 and 0x00010000 contribute the same amount to the 16-bit
+ones' complement sum.
+
+If the outer addresses and the inner flow also match, can packets from both
+tunnels be merged under the GRE header of the first packet? The payload of one
+tunnel would then be delivered, or segmented again and forwarded, under the
+key of the other.
+
+With this patch, the re-segmented packets would also get a freshly computed
+valid checksum over the wrong key.
+
+Could the key comparison skip the checksum section when GRE_CSUM is set?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261224-gre-gro-csum-v1-1-5c829728dafb%40jamessawyer.co.uk
