@@ -1,94 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798478132;
-	b=LGQTL5PKniop+FFqZSAjjFNL2Ps8xxPScpK4IQEtti/GnlaLgNDKKHdjy+JeOcKQPxXb
-	 83QBTw9G9h4u+xNrh6mtupy6cAQI4kvXrskqzI68FrkelBYX74PpUIdO+9M3UUDab3/c3
-	 4lUiOnEpFUlSGi8DYTq4H2Jz346FA319J9Z+hUKYORvf3VOX0MoN3kU9lk+E+fPj7SuTX
-	 7bdI+0miSuxUCSpNzABxjyU5eccSjlBR1fPHzJhnFuwv9Thycpnsn1uAzHFti7VKlpbob
-	 phroUVh9wRrWmPYvgNAwECe/Od1DAjJwqLSqBgoX5I4ZoL+QSSzCKO9Xt2ys54N+nXQ==
+	t=1798478135;
+	b=NsuR0T70tLTIViIWDVNjol/zyS5ZGXcJEEVzDjpm++9YgNYQ3YHJCxVNAkg4TL/yQDbd
+	 G12dHPFHEYLU6QYcN3SxtdB377ZKqnAzspP9sCBiUNn82RFqjLQcdWQ41ue7QM4PSHln+
+	 bematBgv2vVwI3rtIgkGQwmSc7qmekpjmGZGpkTMPG9JR84OL/XvWpuDf1Erh+L7X88wK
+	 AAb85JiHCYflon0K2+Y/DBjbLPLq5N0vxsnR0oWKmsfbjpN5FqoJtIxaZ5fEDjMEF6/jW
+	 6/0cl8LiPh2cd0CCsamdkw6El/9k2lsHnFocHcdSXLugD6QYwujs5aorUi2CRdqcMBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798478132;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798478135;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=VCWLkf0ZQxi/3GQVjF78G7Qn+kyi/OLycbFp2d33SUo=;
-	b=oHJjrFVTUWF9lNETeNhmg23O+gIN56U/Ey7I/gKdKo5LlSdOt1jRP/jnchQvA+ROf1jd
-	 YLd2LkIkstj8wq92dfhgpiF0jk15/LhpLpIyQ39hk5aYvqgXEmsuKnTGvq/ZDk1v1tpnE
-	 rGy0VNw888Fnf5sBd7qHnul0iAvl1HEVDD1auihDW6WNWy6cd7wlC6HATAYIpKmuBtqVF
-	 fAYx0FoFvCOBPEmFZu6MWK2mwzVnFK1dQxYrsWWS9HUiETxTY1tJ4TyVtOUn3aWdFJRtp
-	 GorSohwkRYvSjpcPcvmwDdoAtC2c+CTIgJLydkRtchjJ39c8FiTEjDopJVN35xW3Q6Q==
+	bh=k262nSF8x8bY0mvoyGp0MADTJFLZPiuVOlGOU3os+64=;
+	b=SBMK9FgH3PpPg98ngrYWgOtP8oHOSLDVOixFo+bHTmWpGsQCOoZqLVRnQYlyqDWGWpCb
+	 +T0dRNHJnYyrwhkHHEXZH3Sgb7V3DFRkqOpQ4vgecd/jaUEqE479RP5RYDH+klFocpcXf
+	 /V+VtycZ+VuNxopYMfb+ChDFk7g020uQNqV5xI6wsOOURkYZYG6aYlYduWKag+12OosHG
+	 Z9LsC8ooXCpJ1f3eOw7FzaYDbNGqk3JlXOsMFDfsgRxiDDiL/nwgceXintSaBDAsVvvbN
+	 gKQ1eaKd+L3k8WQQTwTTYCkZpuD260QLA22Bq+P/MsGTZOvXtX3DQwr/JCg2b7aSfLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Slt0yeuG;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="GS9G/OBb";
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6462E606A31F
-	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 17:15:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6462E606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 500F5606A31F
+	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 17:15:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 500F5606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Slt0yeuG
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bdb7bf1054so36324505e9.1
-        for <stable@vger.kernel.org>; Mon, 28 Dec 2026 09:15:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GS9G/OBb
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4ef523ef9aeso5069006f8f.1
+        for <stable@vger.kernel.org>; Mon, 28 Dec 2026 09:15:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798478131; x=1799082931; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798478133; x=1799082933; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=VCWLkf0ZQxi/3GQVjF78G7Qn+kyi/OLycbFp2d33SUo=;
-        b=Slt0yeuG+e59/ZAvkX4n9ayEGKUSjlLjWYLDwoOyNWcusdK2s1UUJ5jQBTVxTAupQc
-         7qx0tRu88ci2n8OcaPHz18ZSJ9FO8DEovT3cLiWhBtKlKzuzlqloFlZnGMZLYDA5rMyH
-         OHlfFz1W1UprUi9pylV0cub1VmRK3VhckqGaAXK/OrN3Xx1NO7zjS243xqKVLgrRk6BJ
-         nyHTxOI8RaszAb+RrW0EF3fG91U31mfCV/LKjLS2WYFZ0mHYgiQyAtFXYx7ODXRXaUkK
-         bbEmReqvXaXu5mLqF39+3rq1gnPjq/XY4BPtvsg3ud7CfqvjxFL4dcq8BORPCVcUcPJ+
-         uoXA==
+        bh=k262nSF8x8bY0mvoyGp0MADTJFLZPiuVOlGOU3os+64=;
+        b=GS9G/OBbLn5UKLNDjt5lReMVn/j5Pm8+T8yN2Ufe0p5ebVc0QH65SIpc+LDr3IUFVA
+         KNm87BrPSNYLKCDFA222CovrcBUame9s1JueBKoM6emsBPvJ94Fz3sRChl3eK5rViWH3
+         upDko5SmTntsJPozLjLjTELJpob4yt0FAIXaBLhA/Z4RsZeNpYy4FBbClAn59H0Yl1yz
+         CU1kAvnjEi8ANQP8CP+WCJyfFwCUJS5Kl2ckbUpxq7cmd41SaUtmkZGK3r4w3TAlmGd+
+         6Wi0DAvcuLPwSOehgktBAuZxaEaiKqoYWwTEWEVTTYI+gcDEG02L7QlKoCjYJ2pXf6b1
+         SblA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798478131; x=1799082931;
+        d=1e100.net; s=20260707; t=1798478133; x=1799082933;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VCWLkf0ZQxi/3GQVjF78G7Qn+kyi/OLycbFp2d33SUo=;
-        b=V7juPgmtYg+xkii57FHp1YJAe+pQc9Nw8tzJJgy/Ff6U96UN/aI8ZQAVH731LjmUgZ
-         sO3iW4Ab2N9p/SQqxxVWDWhPaquTh+ehtL2docA1pJBV4bnsky6Sw11fAPfhn3Nn4ZyB
-         3RkiPo1cOMB88zCzBC76641JCk6lnmZeMsjhnxXMIP/cPdzdLI/dLRBw6vpLNpXMxTkr
-         EXjUDs1ULNcr2CYL3h/hco0HIq/V76lx4aBaS6EqmjBGLtuRF54BmihUzKuaADLA3jYf
-         9i0t6m2inwS6+IkCPbCFSmM2GRCm8xoOQoo6zM71qc52/JvrbTRYwLmOgOq7eb9OHVbM
-         /Zlg==
-X-Gm-Message-State: AB4q+uF9nvXm5oqnpf0pPSNQzcasRhXMqArFE4ecQqrmOTC5AbS09g4m
-	UHFtyaNVU87hPI5Q8uTCiEvEz65hbnWtcPFmenHFp2Q8xNNsOGOPbVN3XbFIl1UgphM=
-X-Gm-Gg: AZFdTZfs/O29M6PIGQXro2GteLIo0vwihFlhbRpUZHyK2qqJATBv7R6EVvPhhgJwz/g
-	48hmuCdnahPciZEPuMM4E0sl8KjA0H4JrlqejyiIBLS94DYH0SVG2oBlBPAwcJ7QCRwoCgXejf7
-	0q1OCCnLBPe3PWGuzwD6vVm+H6yRYgzAInVh2r1hfJrg3IXWYyrn+DkXmBohbaJtIXzZ+G/KIoI
-	vu/y4YIOGpS/WewC2dBHcumrzVIzD/OvQe9D+Ell1+qcF/ieU5tVUYeH5IVbK5W9VGYvhHg1R8P
-	ueFbfRxaGutodjlh8fe/laHRB1YheiPjznELAQQpslk7U+5J12KtW96Ht34OeBgiul7QuKm8tdv
-	y0wWuUkU1JiuD8SEqMdKrm/7yibcojj6LaauFSoy0mmtPaHqNYKGy8qe6equ4G7Q67iHYNvBMeE
-	BEtXSaV+2HLREjqMjYjLfoSuoWwn0H7/siunY2fzYljDjguJw6B1cFk37+eY8nSp86o3yEOHAOq
-	gxMekPbaLiS1aukYzcsBPPh3zHa13xaocL+8TYirpXtvHPF2jW0Wi6Jyeaqs5UVquS7e4w6OwhR
-	M+CW0tdnNrsb9Vvqxirt1S5wg4Ny3qvs3/mH/vGqV9YT44e9/RyoO8DjLkMnPoJDb0w4
-X-Received: by 2002:a05:600c:3b9d:b0:4bd:ca55:7184 with SMTP id 5b1f17b1804b1-4bdcf85be56mr329324135e9.3.1798478130771;
-        Mon, 28 Dec 2026 09:15:30 -0800 (PST)
+        bh=k262nSF8x8bY0mvoyGp0MADTJFLZPiuVOlGOU3os+64=;
+        b=hHvb6760Z0+wskc8da5ubcbF+6YxCr8uGenR/2KK0/Im40kERNeDM7EZUaY4iX/eNM
+         rbL6EVFi98ipQhmRNTSnAG9UP09LffYuXmwz2aUimjsqrCt1y2RUKI+kEpX/WsLVzdrQ
+         Cmj1iQ6UKOg5qoyq2nDfMHuFzeiNGldg/TZw1drYSozIaqDjqGd44lB+FflLmL2hOHMw
+         4Vs2TJG9ruaTcBkdA15l/AqsSbvVt9/o2gNLCxVVF7BrZsuIQ3iGp80e/DetQdcytE8h
+         OIYP8EOcMLQVj55kTc7baXnqvOuPDDRkA4+NRhlcN4cXfpEKpcPmi3oA9F51OtvXqZ/b
+         dGHA==
+X-Gm-Message-State: AB4q+uHbNkEruXZHrJfjRRjNA8ELJYTLS6brU9yHAfDkeXSIP2WYUVZr
+	xdzqK15EvH2zW+ZA5jUSFYlkPilc/p4XklwA5/VcBsgVFAADs6sX0A8ygix6ylpjYAk=
+X-Gm-Gg: AZFdTZdNqqP3/44u5t0d8uqazw6iLM4WHfh98cl+D54CKmUeO+9tbIqNIDldWutJVh2
+	mkuGFibNsrLMjsToxbL6MHOyUsbHuYZRF0+U1Zvf2MuE6MYwVeuzsWsTT7AEqUgzVSdx5oavApk
+	Vbc+42lDZ1RexGhP2i+34QxkTLqbOuLJ72DmpiRZwqDDu8NHZgElTHSoNV4Uu+Ih0uCaXPOY7ej
+	5JZzIGEd/oZ/J3YcMYfNI0sGfdipBM5UG45kP8rQBOYtBBBy6oDLPnJPK+tI1on57OeiqWRJlXa
+	pDMuj9layVQy0MuyFY4hqEbnIB6tXIkICcMiS62+Wh5S/aZAhMpOZOZk/q8tSE7KcfNs+c5j9/7
+	kjymvoIhmeEhf2FxZUbnqBxFvlX2VBgCAzaOppMaCyRFybjgljrKQU/AEhVHMtfLEfcbbJSVcFY
+	4j4558I5BWznQQCan49f1S+Sp4qPw0Q/9237g3Qqhd9lvxB1YeR/ySEGc5i006iswlNaMRS9gk3
+	7cHmxBAvipV5ueeRIlx6Bc0vnfPGPbl4awVrbVyhNGPZgFIY/4/Gl4litLrejFEEJYxfHmoz/ub
+	D44z0MIEqSgNMizh3QbMs3uPJjS3FrxAevWxoG6ZyL+JfGW/sIIfSKrAhMY7RBZCGd1d
+X-Received: by 2002:a5d:5f46:0:b0:4ef:f30f:28d8 with SMTP id ffacd0b85a97d-4f00dc00c8cmr33015591f8f.31.1798478133260;
+        Mon, 28 Dec 2026 09:15:33 -0800 (PST)
 Received: from localhost.localdomain ([2a02:810d:80b:7000:4753:7daf:a65e:5355])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef9d2c7288sm59211629f8f.58.2026.12.28.09.15.28
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f16cdb738dsm6374906f8f.22.2026.12.28.09.15.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 09:15:30 -0800 (PST)
+        Mon, 28 Dec 2026 09:15:32 -0800 (PST)
 From: Arold Ngoumkoue <raskteg.dev@gmail.com>
 To: stable@vger.kernel.org
-Cc: Bart Van Assche <bvanassche@acm.org>,
-	Tomer Maimon <tmaimon77@gmail.com>,
+Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
 	Guenter Roeck <linux@roeck-us.net>,
 	Arold Ngoumkoue <raskteg.dev@gmail.com>
-Subject: [PATCH 6.6.y] hwmon: (npcm750-pwm-fan) Allocate persistent IRQ names
-Date: Mon, 28 Dec 2026 18:15:27 +0100
-Message-ID: <20261228171527.195265-1-raskteg.dev@gmail.com>
+Subject: [PATCH 6.6.y] hwmon: (aspeed-pwm-tacho) init cooling device before publishing
+Date: Mon, 28 Dec 2026 18:15:31 +0100
+Message-ID: <20261228171531.195279-1-raskteg.dev@gmail.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <2026121957-gauntlet-igloo-4d59@gregkh>
-References: <2026121957-gauntlet-igloo-4d59@gregkh>
+In-Reply-To: <2026121958-knapsack-preachy-efb0@gregkh>
+References: <2026121958-knapsack-preachy-efb0@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,75 +99,77 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Bart Van Assche <bvanassche@acm.org>
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 
-[ Upstream commit d6353831588bdc225e0657a2c7b39e540c36dfa1 ]
+[ Upstream commit cdf37e29ae89ac756edc7ce3e4ac60224de6f3cc ]
 
-npcm7xx_pwm_fan_probe() declares a single stack buffer `char name[20]`,
-formats `"NPCM7XX-FAN-MD%d"` into it on every iteration of the fan
-module loop, and passes that pointer to devm_request_irq(). Because
-request_irq() stores the `devname` pointer directly in `irqaction->name`
-without copying the string, every loop iteration overwrites the buffer
-and returning from npcm7xx_pwm_fan_probe() leaves all eight
-`irqaction->name` pointers dangling on reused stack memory.
+aspeed_create_pwm_cooling() publishes the cooling device to the thermal
+core with devm_thermal_of_child_cooling_device_register() before assigning
+cdev->priv and cdev->pwm_port.  The registration reaches
+thermal_cooling_device_add() and completes device_add(), so
+/sys/class/thermal/cooling_deviceN/cur_state becomes writable while
+cdev->priv is still NULL: cdev is a zeroed devm allocation
+(devm_kzalloc_obj) and no other assignment writes cdev->priv.  A write
+to cur_state in that window reaches aspeed_pwm_cz_set_cur_state(), which
+dereferences cdev->priv to store the fan control value and crashes:
 
-Reading /proc/interrupts or /sys/kernel/irq/<irq>/actions later
-dereferences those dangling stack pointers and exposes corrupted stack
-bytes instead of `"NPCM7XX-FAN-MD0"`..`"NPCM7XX-FAN-MD7"`.
+  BUG: KASAN: null-ptr-deref in aspeed_pwm_cz_set_cur_state+0x8b/0xd0
+  Write of size 1 at addr 000000000000004e by task sh/81
 
-Remove the stack buffer and allocate a persistent per-IRQ string with
-devm_kasprintf() inside the loop, returning -ENOMEM on allocation
-failure. Because devres releases resources in reverse registration
-order, devm_request_irq() frees each IRQ before devres frees the
-corresponding devm_kasprintf() string on probe failure or device detach.
+  Call Trace:
+   aspeed_pwm_cz_set_cur_state+0x8b/0xd0 [aspeed_pwm_tacho]
+   cur_state_store+0xe1/0x140
+   kernfs_fop_write_iter+0x1f3/0x2b0
+   vfs_write+0x5fd/0x7d0
+   ksys_write+0xc9/0x160
 
-Fixes: f1fd4a4db777 ("hwmon: Add NPCM7xx PWM and Fan driver")
+The 0x4e offset matches offsetof(struct aspeed_pwm_tacho_data,
+pwm_port_fan_ctrl), i.e. NULL + offset of the array indexed through the
+uninitialized priv pointer.
+
+Move the two assignments ahead of the registration call.  They depend
+only on the function arguments, not on the registration result, and no
+failure path between them needs to undo them, so this only removes the
+window without changing any other behavior.
+
+Fixes: f198907d2ff6 ("hwmon: (aspeed-pwm-tacho) cooling device support.")
 Cc: stable@vger.kernel.org
-Signed-off-by: Bart Van Assche <bvanassche@acm.org>
-Reviewed-by: Tomer Maimon <tmaimon77@gmail.com>
-Link: https://patch.msgid.link/9307d0c76cbe589db9a28c05e30162533dda9d28.1797287344.git.bvanassche@acm.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Link: https://patch.msgid.link/20261212041915.2913945-1-yuanfuxie@stu.pku.edu.cn
 Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 
-Backport note: 6.6.y declares `int ret, cnt;` in one line instead of separate
-declarations, so the hunk context differs. The code change is identical.
+Backport note: 6.6.y registers the cooling device with
+devm_thermal_of_cooling_device_register() rather than the
+devm_thermal_of_child_cooling_device_register() helper used upstream.
+The assignment order fix is unchanged.
 
 Signed-off-by: Arold Ngoumkoue <raskteg.dev@gmail.com>
 ---
- drivers/hwmon/npcm750-pwm-fan.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ drivers/hwmon/aspeed-pwm-tacho.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/hwmon/npcm750-pwm-fan.c b/drivers/hwmon/npcm750-pwm-fan.c
-index 5c46afe41..37660fbc1 100644
---- a/drivers/hwmon/npcm750-pwm-fan.c
-+++ b/drivers/hwmon/npcm750-pwm-fan.c
-@@ -917,7 +917,6 @@ static int npcm7xx_pwm_fan_probe(struct platform_device *pdev)
- 	struct npcm7xx_pwm_fan_data *data;
- 	struct resource *res;
- 	struct device *hwmon;
--	char name[20];
- 	int ret, cnt;
- 	u32 output_freq;
- 	u32 i;
-@@ -969,13 +968,18 @@ static int npcm7xx_pwm_fan_probe(struct platform_device *pdev)
- 		mutex_init(&data->pwm_lock[cnt]);
+diff --git a/drivers/hwmon/aspeed-pwm-tacho.c b/drivers/hwmon/aspeed-pwm-tacho.c
+index 3b314ce8d..e32560ba9 100644
+--- a/drivers/hwmon/aspeed-pwm-tacho.c
++++ b/drivers/hwmon/aspeed-pwm-tacho.c
+@@ -832,14 +832,14 @@ static int aspeed_create_pwm_cooling(struct device *dev,
+ 	}
+ 	snprintf(cdev->name, MAX_CDEV_NAME_LEN, "%pOFn%d", child, pwm_port);
  
- 	for (i = 0; i < NPCM7XX_FAN_MAX_MODULE; i++) {
-+		const char *name;
++	cdev->priv = priv;
++	cdev->pwm_port = pwm_port;
 +
- 		spin_lock_init(&data->fan_lock[i]);
+ 	cdev->tcdev = devm_thermal_of_cooling_device_register(dev, child,
+ 					cdev->name, cdev, &aspeed_pwm_cool_ops);
+ 	if (IS_ERR(cdev->tcdev))
+ 		return PTR_ERR(cdev->tcdev);
  
- 		data->fan_irq[i] = platform_get_irq(pdev, i);
- 		if (data->fan_irq[i] < 0)
- 			return data->fan_irq[i];
+-	cdev->priv = priv;
+-	cdev->pwm_port = pwm_port;
+-
+ 	priv->cdev[pwm_port] = cdev;
  
--		sprintf(name, "NPCM7XX-FAN-MD%d", i);
-+		name = devm_kasprintf(dev, GFP_KERNEL, "NPCM7XX-FAN-MD%d", i);
-+		if (!name)
-+			return -ENOMEM;
-+
- 		ret = devm_request_irq(dev, data->fan_irq[i], npcm7xx_fan_isr,
- 				       0, name, (void *)data);
- 		if (ret) {
+ 	return 0;
 -- 
 2.43.0
 
