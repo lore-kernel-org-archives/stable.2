@@ -1,79 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798457608;
-	b=2yDOPcmsDC4pmFVgr82ahzGrjAq8KScxIlggoL0EcqWvIvWo257xvDR6wVImXuJW5gug
-	 ziVYMZQm2lGdzkjDOePYC9U/ZWybCARoPccY7aNO1lzuiy+zheVuVH8IxXlq0SyvHIIVe
-	 8aU0dA2R8alz6BpkroKIrfo9B2tNuLYHTol7uDqiyx6RTlQL7hHCrU0EJTRmt2JtGTM9h
-	 XnwbuwL6LpVAvK5t92/7OvHHLX5vmWKudXDnjdsTXi+NzXYfu0YJVziezeejHf/yGi5nm
-	 lNyaONFX28NvwJC6W06RiRC0ftPtfSY5CLgMpE4otqRv2S/OM6b/rUfgBcrCw4evUMQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798457608;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=flsSURsj5Xa1W9hPsT0KIf+IAxiH99YATFe9NockCsM=;
-	b=GfW58aeTJewmD2GyZrl6w5L8Y8YCd9p7Q5hRzCUFF2oY1ftIhXCuv5TXpgD5DzgZXg4p
-	 IM8mGzJfmAgwYUmv5xCnKNZSbAMLwLe1f9YHbMttCLLhb/BT5f2nclaYdZZRM9XOlrUXF
-	 Fz5d7qfwdrt9RzlGuDRuQ/YF+ho2MnSfg0VijS2amwsxO5/8JBks9oj5mg4cBTYzimG9t
-	 el2CJTRd/L/PESA8wcbR5NAoNTWtkPv9p8voUAZPCC+RY+l2GXsBlf9Ujo+CmLGDGWgEL
-	 YUEp5fpQkpBqrHcCPUpazcIhDmQ2RMYDK/xQvXHN9iWHedST5NaxOihaNsKo7x5KZ8w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GeNFVN3k;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C677606A686;
-	Mon, 28 Dec 2026 11:33:28 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GeNFVN3k
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798457607;
-	b=L+GkT7EmZppGoOfdp2jcAvJ1NLVdu4WCDemRGl228T1RwP5xDs6sF6w4my/nvQQERFkO
-	 Fk1oF7WbuDls6ZDuIUeFLgo1HtMyIh3S6hFI11hpDBZ0YEasT1BPQUjAMmzWMbTjGkxIC
-	 Bc5Og1UVPs7yYfdIiCkxkSxUhTfcMv/BJj5rAdRVN2D10wueG2qaBPD9c+VjjAJYlhBY4
-	 bcINR4+ph3kyqu7CpWGmgN0ZnbpOXx8wHYryzkgxOO7oUjqc5KS5BIfts6z/ajNagXzMv
-	 +ZPSoC/2syYQEk+j8WpsOvm/YtFt/lp7NLkmS0UhlthiM6FR4RRKVE+XHN6gUCacFUg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798457607;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=flsSURsj5Xa1W9hPsT0KIf+IAxiH99YATFe9NockCsM=;
-	b=UVw7h7/u9CZAPV5CFdjxwK65X9UtC75Li2oYay0bUXVca+BC7Qu0hTUghMQleUhnKTrx
-	 S5xJxcAMytma6DwIhx9BHSeJGyTnsqD0kicbcLs95WjhaprknRR4WnlJxtFP4i6Bh61su
-	 pe7pAcJ9eDshnZshPgxi5rpgFr9MowRVJhu5XlaeVNtv+B2eFZV+yURh4cNDuPtTd9wi2
-	 BlCg5TOHzN+WstZ7SxEkUGS2atIJ7WswgswSjZN+v5NJiuHoaCPDjw5UUHQe3or1MuquT
-	 YZe7vQB1E+gU6xNLSBtQJgs1n64ZFkUbNMkRoPm4v4VV9LnVA931UT+Kjp6Snr8MQgA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798458495;
+	b=DhL1epO4qycsHk7MFhLrjrnCsC2Z7he6DZs2DwCymTvtZ7ioOfYvXl8QKmOQJ4nqVYs0
+	 IQecA299Uzu8GkojS6JohlxSmfDTij6AJIatuGnEvF1crBPXf0ii9UZ/RmGDJnfaeynD7
+	 4CMnA3sUABIoXRSpFgaJ4wJBIRt2szp/OVgVrxib74n88080YobkoO3V+xsPAOXcOlCpg
+	 zuKx2jY5T+cVJZpxANimE3HKc4DdoQjgt6pvD3MW/0BfXAEbAEQCEYshCl5tOTtQyj0Hf
+	 mPJdq6AZwFUfkBJ9xroXNucZE0jD4Uhgrg58JynmFqc4jO003SJwH0uaYhUeq5PGhag==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798458495;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=556s7BFxN9ypOIhl+M28k+TlBiHXVyjbQtucNSJ4JtY=;
+	b=Fttu8yS3HzgmoACP/foP4r99g4M+nZJixpsEWfRKGiYymlY/I9SuitPT0EBoRxeDamzX
+	 gn0OAcRR0aOL2BhP6HUNf7faXzt9fB7Uiu9gAG2oh2teT8/RBiD3NVLOkEw5PnSgoaTTb
+	 bNwCaEMxJnzpyCqfd8IOaJcWI0VClqAmepQGQfDD5muSyJGm2FuGWkAkZLwHNJ4DBRHjn
+	 XijpS4vDEYKaBSlsYa2hVBia4iBXbd/GVYUmrv079cAV9m9yDqWfI81243hQvhTjojbz9
+	 SYK/VqVSD5xuqcH8JN8T4vxXdw+LRTP/N9NkKldEWusy+FX/AfgBWRwtI2hEFSdaeEg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nwTEg0qT;
+	arc=none smtp.remote-ip=209.85.210.181
+Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 406771F000DC;
-	Mon, 28 Dec 2026 11:33:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798457607;
-	bh=flsSURsj5Xa1W9hPsT0KIf+IAxiH99YATFe9NockCsM=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=GeNFVN3k9OaHwwnjfRxYOrjmzsPypyHDP/QhLOciP4Zg0e2kC1YDZXAM0oOz4jM/o
-	 SVpO6Tedf82vsbwZWG/iJ/SXv6L0Ww1qYsI9SBEI05Xg6JS02Dh90qqKPsVxsj1Plb
-	 URZNeRQILhHoKttmR8ZQYtc8RkOru+6VzPOdPdAsgLDWz4bZx+xfzG4d6YnywMkTTm
-	 bkCx3kmK7E1ObpaUh8WfTsMwd1BkXYHkwNzrGGXC5ZIfgPf9iNUly+oSzXjWrIzrMr
-	 NWIjBfNgvp6MmP5mP0thyrV33nHb4vL9XElmU77euBbHgy3Az4RfzBjRBjlUOPnmty
-	 rmWQNvxHrpuQw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id BF9595832A;
-	Mon, 28 Dec 2026 11:33:26 +0000 (UTC)
-From: Jing Lin via B4 Relay <devnull+kayano050408.gmail.com@kernel.org>
-Date: Mon, 28 Dec 2026 20:32:55 +0900
-Subject: [PATCH v13 2/5] usb: gadget: gadgetfs: fix ep0 setup_abort
- tracking and reporting
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19F4F606A683
+	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 11:48:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19F4F606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nwTEg0qT
+Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8b2f59de176so3655238b3a.2
+        for <stable@vger.kernel.org>; Mon, 28 Dec 2026 03:48:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798458494; x=1799063294; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=556s7BFxN9ypOIhl+M28k+TlBiHXVyjbQtucNSJ4JtY=;
+        b=nwTEg0qTvHFZhuLKL30sNewMyYIg/aQzvpoDsGxjyVK1ALztan0O1DX3AGiubZ1lJo
+         AnsXAdLYdDPCUlK1liGtcAiVRoHk1oLa8Kz9Y6PMPwAsuMKIFIq8w7u63EMFv/dxyaDc
+         c60glDvmpwfHCfGRgOaFQB3XokhiHv/jdXktJdcf3/k9GJyzfa2ePcns1CVTBrLN56JP
+         JHcNN27CaYpk6oQUYZgFF7++1rOTqPPHzo2mZ6v1kknLNs03o0OVgJFEXeL85RhIISW1
+         +iOZLBrKYU4W+W5zqYVPfupzknphlP2hRgEf8UVjF0nLFxkZ0xr5pV3P8wDA83Cd6vJF
+         pjKg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798458494; x=1799063294;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=556s7BFxN9ypOIhl+M28k+TlBiHXVyjbQtucNSJ4JtY=;
+        b=q0mP31xYwBJek/HC5+BHOhG/MQqCkchYDJ2Rj806egrr7w76q2D5vaXYyWwBUA1dw0
+         uSPmjNTcNRObhomD/tWrgabw6m79NJexueJiuQg2pgOTNBlnj+6I5pUUmJoOgTVLPb/A
+         tWT3yV2K0jLrvs4umzLSojytOYghyumEh2zEoUandLo4VJw4D/xNxCAfTcZYEfuZALAD
+         VIFFc++6a6i8CCMWUDixry8OliLs8/aUczTJw97UytbHxaDwlGEJWnvrx+UyMEIpRN0c
+         hmZG9rQ3RceY8p4YoI6mXrpuBuLN2IA2z+JfyfyTJtHa33uzj3U3lriwZJbzJMNngpST
+         tWpQ==
+X-Forwarded-Encrypted: i=1; AL+hErGznFq4aUXu2X3lP7GGYnhrsshaHLMq444F79WIZhdp2BIVrjhQfz0UoerzNUbqPcK0MhkQzZE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH3bGWoUwwLbQo+1OZ/nbOdZfDAPXdact94bCsMf66nsxybHThX
+	p8Nk8RcVg46vUvhhJB3dTn37eaekTcKpx+41D9g6NPw6+YKhpONWdmW/
+X-Gm-Gg: AZFdTZeyWpUOcAuZdqjxIQzAJG5eM29vPS4jDww9S6BlqHAUPHWU7hHhZS2RLC905vF
+	z9DVhAwRNx12CRBCYKIF9eWYHKwp5kRFqnOI997x5hqYjHSCJ0MVRTnuRw/3XO3lYm8IJfudl5o
+	orBlflLwLg1fE4wwLjyUkE5XOxzjFGnh2Ny6bMHcQiM8ju07AhGiUqrjJ9nlUaVk7/6J9Kd41D2
+	Piuu0ZWWr+rgJ76owXj89hw4O1zxQy3CtNCvtrmaUg/wNZsplZMoR3iRsbGsvnM18wlTr6oTOH0
+	XAv4SUakDX9TcChzn9Fzh5tAra8XUADnNURuxl1gAmnN/0skqh29d/ZXVRNcDZBJVj+Q1Vdkpu3
+	0MCqADFMpdJDtGe3j+ksjlje696J+cQkV7Fq2V0luMYR0tMDcBwyYHXU8eWEVXw5OXJMr/Ad4bZ
+	n0cVfwnhqq6JuTY4ayZFSZUmTGlPICxFJU9TmJsIsaGMuIoibl+4Vo8STpf+qKz7YmSRpSvvQ15
+	lIJDkdguh1U6JeORS7gsMd3Lu0iSdgGE+cceOJntXSs7tDCMSvEW2zf+efK5zL7gRSH0/PK69e2
+	iGgmVBwF9dT1gMH3BrVqFUsGmTPbmY56QdruhqlYPtWoPmUDF14P+++6VQ5w3ugP
+X-Received: by 2002:a17:90b:58e3:b0:3bc:283f:f619 with SMTP id 98e67ed59e1d1-3bc283ff795mr8608024a91.19.1798458494304;
+        Mon, 28 Dec 2026 03:48:14 -0800 (PST)
+Received: from WIN-3OK2JT0I48R ([124.56.48.153])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb79f00fd9sm42301096a91.14.2026.12.28.03.48.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 03:48:14 -0800 (PST)
+From: Minjun Choi <sbfmt06@gmail.com>
+To: Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S . Miller" <davem@davemloft.net>
+Cc: Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Christian Hopps <chopps@labn.net>,
+	netdev@vger.kernel.org,
+	ipsec@lists.linux.dev,
+	Minjun Choi <sbfmt06@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH ipsec] xfrm: iptfs: don't edit shared skb data when aggregating
+Date: Mon, 28 Dec 2026 20:47:11 +0900
+Message-ID: <20261228114711.779-1-sbfmt06@gmail.com>
+X-Mailer: git-send-email 2.56.1.windows.2
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,271 +104,146 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261228-gadgetfs-ep0-v13-2-f8b718b57bc1@gmail.com>
-References: <20261228-gadgetfs-ep0-v13-0-f8b718b57bc1@gmail.com>
-In-Reply-To: <20261228-gadgetfs-ep0-v13-0-f8b718b57bc1@gmail.com>
-To: Neill Kapron <nkapron@google.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Alan Stern <stern@rowland.harvard.edu>, linux-usb@vger.kernel.org, 
- linux-kernel@vger.kernel.org, 
- syzbot+c73e1942197af9f54ca3@syzkaller.appspotmail.com, 
- stable@vger.kernel.org, Jing Lin <kayano050408@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798457604; l=8436;
- i=kayano050408@gmail.com; s=20261106-gadgetfs-gmail;
- h=from:subject:message-id;
- bh=1sUuSdjNcQMMAE6arbWiOSRfrvIh4mjjQabamAHLhO4=;
- b=Ix+i9Bm5BxPz5yP6HyjNMrpa4Av6jg1lQBjkFuG3UeUb7mWgCJmDNzsEkbRhCvpV4GHOSGlKx
- WMC1cQE9JDpDGIXeIXNEn4yLS53ppS6HSQ3g76QRmwcmW40exKyVqVc
-X-Developer-Key: i=kayano050408@gmail.com; a=ed25519;
- pk=DtAI52kU3F0sVbAiS4n+5b4UKMnVF398eKHlj3H9KBY=
-X-Endpoint-Received: by B4 Relay for
- kayano050408@gmail.com/20261106-gadgetfs-gmail with auth_id=1433
-X-Original-From: Jing Lin <kayano050408@gmail.com>
-Reply-To: kayano050408@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Jing Lin <kayano050408@gmail.com>
+iptfs_output_queued() aggregates the queued inner packets by moving page
+frags into the first packet, or by splicing frag lists together. Both can
+edit data that other skbs still use:
 
-Several ep0 state transitions lose setup_abort notifications, leak stale
-aborts across rebinds, or leave dev->state stuck in STATE_DEV_SETUP:
+ - iptfs_consume_frags() moves the frags without new references and sets
+   nr_frags to 0, even if the skb is cloned. The clones then have a wrong
+   length. If two SAs process two clones at the same time on two CPUs, both
+   can take the frags, and the pages are freed twice.
 
-1. ep0_poll() clears dev->setup_abort when reporting EPOLLHUP, so the
-   following ep0_read() or ep0_write() never sees -EIDRM.  Returning
-   bare EPOLLHUP without clearing it would break select(writefds) and
-   busy-spin poll() loops waiting on POLLIN/POLLOUT.
+ - The first packet's frag list is extended through ->next of its last
+   member. After a clone was unshared, as in ipmr_queue_xmit(), the members
+   are shared with the other skb. When a second SA walks that list, it
+   finds the packet that the first SA added and already freed, and links
+   its own packet to it. A cloned first packet has the same problem, as
+   the frag list pointer itself is shared.
 
-2. gadgetfs_disconnect() sets dev->state to STATE_DEV_UNCONNECTED before
-   calling next_event(GADGETFS_DISCONNECT), skipping the STATE_DEV_SETUP
-   check that sets dev->setup_abort.
+KASAN reports for the two cases:
 
-3. gadgetfs_setup() clears dev->setup_abort on entry, leaves an
-   uncollected GADGETFS_SETUP event queued when a non-delegated request
-   supersedes it, and skips setting dev->setup_abort on early returns.
+  BUG: KASAN: use-after-free in skb_release_data
+   sk_skb_reason_drop
+   xfrm_output_resume
+   iptfs_output_queued
+   iptfs_delay_timer
 
-4. ep0_read() sleeping on event delivery or control-OUT completion does
-   not wake on setup_abort and jumps straight to scan: without
-   re-checking setup_abort or dev->state.
+  BUG: KASAN: slab-use-after-free in iptfs_output_queued
+   iptfs_delay_timer
+   __hrtimer_run_queues
 
-5. gadgetfs_bind() and gadget_dev_open() do not clear dev->setup_abort,
-   allowing a stale abort from a previous binding to leak across an
-   unbind/rebind while the ep0 fd stays open.
+An unprivileged user can set up both in a user and network namespace.
 
-Report EPOLLIN | EPOLLOUT in ep0_poll() without clearing setup_abort
-(matching ffs_ep0_poll(), after the STATE_DEV_UNBOUND check so unbind
-EPOLLHUP | EPOLLERR is never masked), consume setup_abort via
-ep0_check_abort() in ep0_read() and ep0_write(), clear setup_abort in
-gadgetfs_bind() and gadget_dev_open(), update dev->state after
-next_event() in gadgetfs_disconnect(), and discard stale GADGETFS_SETUP
-events and record setup_abort at the start of gadgetfs_setup().  Leave
-active ep0 transfer state intact across gadgetfs_suspend() because USB
-suspend/LPM does not reset UDC ep0 state machines or dequeue requests.
+Take ownership of the first packet, and of later packets with a frag list,
+before editing them. Do not take the page frags of other cloned packets,
+but append these to the frag list, which leaves their shared info alone.
 
-Fixes: 1da177e4c3f41 ("Linux-2.6.12-rc2")
+The bug was found, and this fix and changelog were written, with the help
+of an AI assistant (Claude). It was tested in QEMU on x86-64 with KASAN and
+lockdep, on mainline and 6.18.71.
+
+Fixes: 0e4fbf013fa5 ("xfrm: iptfs: add user packet (tunnel ingress) handling")
+Fixes: b96ba312e21c ("xfrm: iptfs: share page fragments of inner packets")
 Cc: stable@vger.kernel.org
-Signed-off-by: Jing Lin <kayano050408@gmail.com>
+Signed-off-by: Minjun Choi <sbfmt06@gmail.com>
 ---
- drivers/usb/gadget/legacy/inode.c | 87 ++++++++++++++++++++++++++++++---------
- 1 file changed, 67 insertions(+), 20 deletions(-)
+The reproducer is not posted here, I send it to the maintainers separately.
 
-diff --git a/drivers/usb/gadget/legacy/inode.c b/drivers/usb/gadget/legacy/inode.c
-index 8729ef1de..ccde61177 100644
---- a/drivers/usb/gadget/legacy/inode.c
-+++ b/drivers/usb/gadget/legacy/inode.c
-@@ -1118,6 +1118,23 @@ static void halt_ep0(struct dev_data *dev, unsigned long *flags)
- 	--dev->udc_usage;
+Traffic between two IPTFS peers was compared with and without the patch for
+small packets, packets with page frags and packets with frag lists: no
+damaged packets, and about the same number arrives. Some aggregated packets
+are lost on the receiving side in both cases (XfrmInBufferError), which
+looks like a separate problem.
+
+ net/xfrm/xfrm_iptfs.c | 44 ++++++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 41 insertions(+), 3 deletions(-)
+
+diff --git a/net/xfrm/xfrm_iptfs.c b/net/xfrm/xfrm_iptfs.c
+index 76272b0a182..5ded12e2ebd 100644
+--- a/net/xfrm/xfrm_iptfs.c
++++ b/net/xfrm/xfrm_iptfs.c
+@@ -2099,6 +2099,31 @@ static int iptfs_copy_create_frags(struct sk_buff **skbp, struct xfrm_iptfs_data
+ 	return err;
  }
  
-+/*
-+ * Consume a pending setup abort.  Called with dev->lock held.  Return to
-+ * the connected state so that the next event read is not misinterpreted
-+ * as a read of a control-OUT transfer buffer, but don't overwrite an
-+ * UNCONNECTED or UNBOUND state.
++/**
++ * iptfs_skb_unshare() - take ownership of the skb parts that aggregation edits
++ * @skb: the packet
++ *
++ * Aggregation adds to the shared info of the first packet, and splices frag
++ * lists together through skb->next. No other skb may depend on either of them.
++ * Even if @skb is not cloned, the members of its frag list can be shared.
++ *
++ * Return: 0 on success or a negative error code on failure
 + */
-+static bool ep0_check_abort(struct dev_data *dev)
++static int iptfs_skb_unshare(struct sk_buff *skb)
 +{
-+	if (!dev->setup_abort)
-+		return false;
++	struct sk_buff *iter;
 +
-+	dev->setup_abort = 0;
-+	if (dev->state == STATE_DEV_SETUP)
-+		dev->state = STATE_DEV_CONNECTED;
-+	return true;
++	if (skb_unclone(skb, GFP_ATOMIC))
++		return -ENOMEM;
++
++	skb_walk_frags(skb, iter) {
++		if (skb_shared(iter) || skb_has_frag_list(iter))
++			return __skb_linearize(skb);
++	}
++
++	return 0;
 +}
 +
- static ssize_t
- ep0_read (struct file *fd, char __user *buf, size_t len, loff_t *ptr)
- {
-@@ -1132,8 +1149,7 @@ ep0_read (struct file *fd, char __user *buf, size_t len, loff_t *ptr)
- 	}
- 
- 	/* report fd mode change before acting on it */
--	if (dev->setup_abort) {
--		dev->setup_abort = 0;
-+	if (ep0_check_abort(dev)) {
- 		retval = -EIDRM;
- 		goto done;
- 	}
-@@ -1181,13 +1197,19 @@ ep0_read (struct file *fd, char __user *buf, size_t len, loff_t *ptr)
- 				goto done;
- 			}
- 			retval = wait_event_interruptible_lock_irq(dev->wait,
--					dev->setup_out_ready != 0 ||
-+					dev->setup_out_ready ||
-+					dev->setup_abort ||
- 					dev->state != STATE_DEV_SETUP,
- 					dev->lock);
- 			if (retval)
- 				goto done;
- 
--			if (dev->state != STATE_DEV_SETUP) {
-+			if (ep0_check_abort(dev)) {
-+				retval = -EIDRM;
-+				goto done;
-+			}
-+			if (dev->state != STATE_DEV_SETUP ||
-+			    dev->setup_in || !dev->setup_out_ready) {
- 				retval = -ECANCELED;
- 				goto done;
- 			}
-@@ -1276,11 +1298,19 @@ ep0_read (struct file *fd, char __user *buf, size_t len, loff_t *ptr)
- 
- 		/* wait for events */
- 		retval = wait_event_interruptible_lock_irq(dev->wait,
--				dev->ev_next != 0 ||
-+				dev->ev_next != 0 || dev->setup_abort ||
- 				dev->state == STATE_DEV_UNBOUND,
- 				dev->lock);
- 		if (retval < 0)
- 			goto done;
-+		if (ep0_check_abort(dev)) {
-+			retval = -EIDRM;
-+			goto done;
+ /**
+  * iptfs_first_skb() - handle the first dequeued inner packet for output
+  * @skbp: the source packet skb (IN), skb holding the last fragment in
+@@ -2147,6 +2172,12 @@ static int iptfs_first_skb(struct sk_buff **skbp, struct xfrm_iptfs_data *xtfs,
+ 	 * including the basic IPTFS header.
+ 	 */
+ 	if (skb->len <= mtu) {
++		err = iptfs_skb_unshare(skb);
++		if (err) {
++			XFRM_INC_STATS(xs_net(xtfs->x), LINUX_MIB_XFRMOUTERROR);
++			kfree_skb(skb);
++			return err;
 +		}
-+		if (dev->state == STATE_DEV_SETUP) {
-+			retval = -ECANCELED;
-+			goto done;
-+		}
- 		goto scan;
+ 		iptfs_output_prepare_skb(skb, 0);
+ 		return 0;
  	}
- 
-@@ -1348,8 +1378,7 @@ ep0_write(struct file *fd, const char __user *buf, size_t len, loff_t *ptr,
- 	ssize_t			retval = -ESRCH;
- 
- 	/* report fd mode change before acting on it */
--	if (dev->setup_abort) {
--		dev->setup_abort = 0;
-+	if (ep0_check_abort(dev)) {
- 		retval = -EIDRM;
- 
- 	/* data and/or status stage for control request */
-@@ -1470,10 +1499,9 @@ ep0_poll (struct file *fd, poll_table *wait)
- 		goto out;
- 	}
- 
--	/* report fd mode change before acting on it */
-+	/* report fd mode change without consuming it before read/write */
- 	if (dev->setup_abort) {
--		dev->setup_abort = 0;
--		mask = EPOLLHUP;
-+		mask = EPOLLIN | EPOLLOUT;
- 		goto out;
- 	}
- 
-@@ -1602,6 +1630,24 @@ gadgetfs_setup (struct usb_gadget *gadget, const struct usb_ctrlrequest *ctrl)
- 	dev->setup_out_ready = 0;
- 	dev->setup_out_error = 0;
- 
-+	/*
-+	 * If userspace has not collected a previous GADGETFS_SETUP event,
-+	 * this SETUP supersedes it; drop it before any early return or
-+	 * in-kernel handling so ep0_read() cannot enter STATE_DEV_SETUP
-+	 * for an abandoned transfer.
-+	 */
-+	ep0_discard_event(dev, GADGETFS_SETUP);
-+
-+	/*
-+	 * Record abort of an active delegated transfer and return to the
-+	 * connected state before any early return or in-kernel response.
-+	 */
-+	if (dev->state == STATE_DEV_SETUP) {
-+		dev->setup_abort = 1;
-+		dev->state = STATE_DEV_CONNECTED;
-+		ep0_readable(dev);
-+	}
-+
- 	if (w_length > RBUF_SIZE) {
- 		if (ctrl->bRequestType & USB_DIR_IN) {
- 			/* Cast away the const, we are going to overwrite on purpose. */
-@@ -1615,7 +1661,6 @@ gadgetfs_setup (struct usb_gadget *gadget, const struct usb_ctrlrequest *ctrl)
+@@ -2274,7 +2305,7 @@ static void iptfs_output_queued(struct xfrm_state *x, struct sk_buff_head *list)
+ 				nextp = &(*nextp)->next;
  		}
- 	}
  
--	dev->setup_abort = 0;
- 	if (dev->state == STATE_DEV_UNCONNECTED) {
- 		if (gadget_is_dualspeed(gadget)
- 				&& gadget->speed == USB_SPEED_HIGH
-@@ -1631,14 +1676,7 @@ gadgetfs_setup (struct usb_gadget *gadget, const struct usb_ctrlrequest *ctrl)
- 		event = next_event (dev, GADGETFS_CONNECT);
- 		event->u.speed = gadget->speed;
- 		ep0_readable (dev);
--
--	/* host may have given up waiting for response.  we can miss control
--	 * requests handled lower down (device/endpoint status and features);
--	 * then ep0_{read,write} will report the wrong status. controller
--	 * driver will have aborted pending i/o.
--	 */
--	} else if (dev->state == STATE_DEV_SETUP)
--		dev->setup_abort = 1;
-+	}
+-		if (shi->frag_list || skb_cloned(skb) || skb_shared(skb))
++		if (shi->frag_list || skb_shared(skb))
+ 			share_ok = false;
  
- 	value = setup_req(gadget->ep0, req, 0);
- 	if (value < 0) {
-@@ -2020,6 +2058,7 @@ static int gadgetfs_bind(struct usb_gadget *gadget,
+ 		/* See if we have enough space to simply append.
+@@ -2304,16 +2335,23 @@ static void iptfs_output_queued(struct xfrm_state *x, struct sk_buff_head *list)
+ 				}
+ 			}
  
- 	INFO (dev, "bound to %s driver\n", gadget->name);
- 	spin_lock_irq(&dev->lock);
-+	dev->setup_abort = 0;
- 	dev->ep0_req_queued = 0;
- 	dev->ep0_zlp_queued = 0;
- 	dev->ep0_zlp_seq = 0;
-@@ -2049,10 +2088,10 @@ gadgetfs_disconnect (struct usb_gadget *gadget)
- 	dev->setup_out_pending = 0;
- 	dev->setup_out_ready = 0;
- 	dev->setup_out_error = 0;
--	dev->state = STATE_DEV_UNCONNECTED;
++			if (skb_has_frag_list(skb2) && iptfs_skb_unshare(skb2)) {
++				XFRM_INC_STATS(xs_net(x), LINUX_MIB_XFRMOUTERROR);
++				kfree_skb(skb2);
++				continue;
++			}
++
+ 			/* skb->pp_recycle is passed to __skb_flag_unref for all
+ 			 * frag pages so we can only share pages with skb's who
+-			 * match ourselves.
++			 * match ourselves. The frags of a cloned skb also belong
++			 * to its clones, so we can't take them away.
+ 			 */
+ 			shi2 = skb_shinfo(skb2);
+ 			if (share_ok &&
+ 			    (shi2->frag_list ||
+ 			     (!skb2->head_frag && skb_headlen(skb)) ||
+ 			     skb->pp_recycle != skb2->pp_recycle ||
+-			     skb_zcopy(skb2) ||
++			     skb_zcopy(skb2) || skb_cloned(skb2) ||
+ 			     (shi->nr_frags + shi2->nr_frags + 1 > MAX_SKB_FRAGS)))
+ 				share_ok = false;
  
- 	INFO (dev, "disconnected\n");
- 	next_event (dev, GADGETFS_DISCONNECT);
-+	dev->state = STATE_DEV_UNCONNECTED;
- 	ep0_readable (dev);
- exit:
- 	spin_unlock_irqrestore (&dev->lock, flags);
-@@ -2070,6 +2109,13 @@ gadgetfs_suspend (struct usb_gadget *gadget)
- 	case STATE_DEV_SETUP:		// VERY odd... host died??
- 	case STATE_DEV_CONNECTED:
- 	case STATE_DEV_UNCONNECTED:
-+		/*
-+		 * Unlike disconnect or bus reset, USB suspend/LPM does not
-+		 * reset the UDC ep0 state machine or dequeue requests.
-+		 * Preserve ep0 transfer state so hardware and software stay
-+		 * in sync across resume; a subsequent disconnect, reset, or
-+		 * new SETUP will abort it cleanly if needed.
-+		 */
- 		next_event (dev, GADGETFS_SUSPEND);
- 		ep0_readable (dev);
- 		fallthrough;
-@@ -2258,6 +2304,7 @@ gadget_dev_open (struct inode *inode, struct file *fd)
- 	spin_lock_irq(&dev->lock);
- 	if (dev->state == STATE_DEV_DISABLED) {
- 		dev->ev_next = 0;
-+		dev->setup_abort = 0;
- 		dev->ep0_req_queued = 0;
- 		dev->ep0_zlp_queued = 0;
- 		dev->ep0_zlp_seq = 0;
-
 -- 
-Git-155)
-
+2.43.0
 
