@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798491854;
-	b=hAfd/AaRsWBg4xvISd2niAyNvLH+XodKOaJLjinTuT8y8BvNLgf4OHJy5qL8UBx7BSQ7
-	 UtXC4l+kDY4+O2JgF2kSxv5HjQepzIP2xnfE58BBVgzyzycaNMgMxi5euUrRxopnblzVY
-	 6XcG1EyofmkvCx1de9bP/0Ek9hWSUYO1275alZZxD4ZeMukWfrlN/g061wuJ+F7h8Vb6o
-	 rRlOQMsNT32eKYfvDE0aRQVMX7O86bCJasZXlk3rgTgLNyt5zis1dk1JMLtE8lbyluxnz
-	 S2gEATDAyLNMxkvZHqy9g66kP1PenN1aXGGr6HSl7IV4irBFfO9kJQMePHjOT+CLpSg==
+	t=1798491855;
+	b=MQNOS1kLHPTuD2tbYziUZAAMK3smLYLUHlTznfgdOWcXJ6PjlrTD9ikr+nXyFmnNRVtg
+	 InLSENQFMi+2wIJsrrfz4Y3WDvhiv7MVtt2TgXzkzTUSJPvS/WOYt17SU/msyhD0jSZdY
+	 PddBaAuH2EorgfnbShmtjk9LEb4s3xQn25BpgIFfRi8tYxH2SlnbeDB/tC4QasuTkkdjr
+	 LJMPaTi+lwa7De2Zbz+7tP5yziZDEg/qoK/GhVMAIiNTpUGRGRQ+fi30sYFvSKG3KXfGV
+	 TNsMZS6DJU0QdXD2dl8hKGAmqJCtjfpckkHGWu98eS2m3SdVi9uR6Ryrx1CrbrrCL5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798491854;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798491855;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=+s9o8Ms4FiHl8AXGBYIhFOAiSVlOB3zkvAoXq3BB3u4=;
-	b=4kfoKK9RbMB8vHrp2wH+/ImVk+vA4+h02zaTAtgmimlUSo15tonPz3hMSq+gXH60KuVz
-	 Y5KdpTx6jGn0ZraByMR+IHq3bsIEzZhLNW8/rqftFqW5QTm3NiV9aeUdawBvmN8zmOG3q
-	 Gx5dsKoCcYFC6TfygMSfjjJ+9PRO7m3WdHauHgKog9b6MK3/qd0bvYxl3vpdki3D3cyfX
-	 x4rFoi82XEzgZHjxdRHSw32PEhr9pz3U2ByWZ9ThomSWamtqdV78D0ZsRWf9ZkMSP15YX
-	 pHP4VgA1a7AN5GHYsUZWGPmRhyhjNYdPO/3QUSsafOblS8YnAsyuqKLXfTfItox+6pw==
+	bh=jSeXwfhWm/Y+S4BBQPkLd6cx71bWYa0MNpj3d0aPzv4=;
+	b=dk+Jn/In6k2Jf3bG1GIDGt8Zh1Z1YYDWHvtzD4FHqD8AIkGIfkV3/xBlIy8FQGu6jBBp
+	 ZhQh9l5gz33DkONZLczDDq3XbZpSFasv9ymk5i594M+T0YL6wi3cKbuWT6lBPIDS1SECb
+	 bAkWt8IIPQ4XU3m1mCPl40xA9m5uq96pbWgRXFRpDCo90SKFf3eZ2LknCfro3cSq7vZXn
+	 Lknq4UdWF9fjqmdK1RpHAP7pmSzBju6lCPEFFKqWC3fbxvZkR9rSgFzDFHl39ssk7tZl1
+	 Gk4nFOnt5dqHzhOOc8zmBtFhJkIpcIW4PvLyNiA1MGYnMr1x/hNKrgnKccR0VU7C86w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S0QQLZ+S;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z1rhs0MQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76F4D606A31F;
-	Mon, 28 Dec 2026 21:04:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DAB4606A68B;
+	Mon, 28 Dec 2026 21:04:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S0QQLZ+S
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 475B11F000D9;
-	Mon, 28 Dec 2026 21:04:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z1rhs0MQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89BBA1F000DA;
+	Mon, 28 Dec 2026 21:04:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798491854;
-	bh=+s9o8Ms4FiHl8AXGBYIhFOAiSVlOB3zkvAoXq3BB3u4=;
+	s=k20260515; t=1798491855;
+	bh=jSeXwfhWm/Y+S4BBQPkLd6cx71bWYa0MNpj3d0aPzv4=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=S0QQLZ+S1k2UsBGujGUdTDRX/h70lkUjW9gBBY+kCqJNYYmaqt0w/xl74s/5lko6n
-	 daqMuNpTVXKzGR+5gGoPg0mhzqw8oTWYOPHsUIqakqC5VOjz0mcjeQ6FJS16PErZrn
-	 VxzBPDs1WbQPBrzHY6AK0lisvPUu/wu4NGoB0vLlqjTlCwD+WLHLpbPV3rf9Httdve
-	 KDi6lYgKif7ovRYO1xRnmrePT9f7kVryEDBqrJySYBbMZEULZh6k5RtAsZuu98wt/I
-	 i3/vPV/sOewR+UUIT0uHVTzgrU1C0spQO25ZQEvQrb4RsVdyaElVCow8K3KA5nMw9J
-	 EyvkwmaZ8mAjQ==
-Subject: Re: [PATCH net 1/2] net/sched: sch_sfq: serialise perturbation rehash
- with reset
+	b=Z1rhs0MQUAwVluW7uZ7DNVmk1YIWv4WM84RD2fn/GmTb0jeZCqFLQ1kYpIbEu9O0K
+	 7uf4kpocTLSKkzkhSLF9Ene01DgI0tqFFWr8Xt0uPhB0bCK5VuHZSlxawWsah9erN/
+	 nmX96pv5Zs1DfAlBloJTQ8RaDe9dk15UeeCh9kudNwWOW5HnDz0+o2SeRWvtQYO29G
+	 GtG7oe8EG3qG7UfdK02qpzw5DQvWk4ROOc3mwrsRNVPm5OpuQgHooyvs1ml3cXlOlX
+	 XB9/X9KkWdGLA2WB54D525Y9uRoYWhtBOQYKcAP9X1nACM/5EzWcfiotBO/n4Jypbh
+	 uny1PWwPc2o6w==
+Subject: Re: [PATCH net 2/2] net/sched: stop qdisc_tree_reduce_backlog() at a
+ detached parent
 From: netdev-bot+sashiko@kernel.org
 To: jhs@mojatatu.com
 Cc: netdev@vger.kernel.org, jiri@resnulli.us, davem@davemloft.net,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
  horms@kernel.org, vinicius.gomes@intel.com, victor@mojatatu.com,
  toke@redhat.com, stable@vger.kernel.org, sashiko-bot@kernel.org
-Date: Mon, 28 Dec 2026 21:04:12 +0000
-Message-ID: <179849185279.2435140.14892924783545825767@kernel.org>
-In-Reply-To: <SER-QDTR.v1.r0.20261224151213-1@mojatatu.com>
-References: <SER-QDTR.v1.r0.20261224151213-1@mojatatu.com>
-X-sashiko-severity: Medium
+Date: Mon, 28 Dec 2026 21:04:14 +0000
+Message-ID: <179849185414.2435140.11426003585430629905@kernel.org>
+In-Reply-To: <SER-QDTR.v1.r0.20261224151213-2@mojatatu.com>
+References: <SER-QDTR.v1.r0.20261224151213-2@mojatatu.com>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
@@ -65,10 +65,10 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 (1) · Medium: 1 · Low: 0 (1)
+Critical: 0 · High: 1 · Medium: 1 (4) · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -76,208 +76,305 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] net/sched: sch_sfq: perturb_lock still races unlocked parent
-  reset
+- [High] qdisc_tree_reduce_backlog() now runs cops->find() and
+  cops->leaf() on whatever qdisc the device-wide handle lookup returns,…
+- [Medium] qdisc_tree_reduce_backlog() now calls cops->leaf() on every
+  parent it finds, holding only rcu_read_lock() and possibly a qdisc…
+- [Low] The commit message says the new class lookup and leaf check run
+  'at every level on every drop' and cost 'well below the existing…
 
 Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but
-  sfq_perturbation() (net/sched/sch_sfq.c:619-620) reads the root lock…
-- [Low] This problem wasn't introduced by this patch, but the comment
-  above qdisc_reset() (net/sched/sch_generic.c:1110) says "Under…
+- [Medium] This problem wasn't introduced by this patch, but
+  taprio_graft() replaces a child without purging it or subtracting its…
+- [Medium] This problem wasn't introduced by this patch, but
+  taprio_graft() sets TCQ_F_NOPARENT on every grafted child, including…
+- [Medium] This problem wasn't introduced by this patch, but multiq never
+  adds packet lengths to its own qstats.backlog, while…
+- [Medium] This problem wasn't introduced by this patch, but
+  multiq_tune() ignores a NULL return from qdisc_create_dflt() and still…
 
 --
 
-net/sched: sch_sfq: serialise perturbation rehash with reset
+net/sched: stop qdisc_tree_reduce_backlog() at a detached parent
 
-This commit adds a private perturb_lock to struct sfq_sched_data so that
-sfq_rehash(), run from the perturbation timer, cannot run at the same time
-as sfq_reset() on a deleted or replaced qdisc tree. The lock is taken around
-the rehash in sfq_perturbation(), nested inside the root lock, and around the
-dequeue/free loop in sfq_reset().
+This commit makes qdisc_tree_reduce_backlog() walk up only to a parent whose
+class leaf is still the child, and drops the WARN_ON_ONCE() for a missing
+parent. qdisc_replace(), prio_tune() and multiq_tune() now purge a child
+before unlinking it, so that live trees still pass the new check.
 
-Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261030042312.74363-1-kylebot%40openai.com
-Link: https://lore.kernel.org/netdev/cover.1795540952.git.kylebot@openai.com/
+Link: https://sashiko.dev/#/patchset/20261106161455.2412769-1-edumazet%40kernel.org
+Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261106161455.2412769-1-edumazet%40kernel.org
 Link: https://lore.kernel.org/netdev/20261106161455.2412769-1-edumazet@kernel.org/
 
-> diff --git a/net/sched/sch_sfq.c b/net/sched/sch_sfq.c
-> index 8bbcfc9e85d94..62241d8b242c5 100644
-> --- a/net/sched/sch_sfq.c
-> +++ b/net/sched/sch_sfq.c
+> The class lookup and leaf check now run at every level on every drop
+> instead of only when the child becomes empty; classful lookups are O(1) or
+> short hash walks, well below the existing qdisc_lookup_rcu() cost.
+
+[Severity: Low]
+This isn't a functional bug, but is this description of the added cost
+accurate?
+
+The new lookups also run when nothing was dropped. tbf_segment() in
+net/sched/sch_tbf.c calls the helper after fully successful segmentation:
+
+	qdisc_tree_reduce_backlog(sch, 1 - nb, prev_len - len);
+
+The GSO enqueue path in net/sched/sch_dualpi2.c does the same, and
+sfq_rehash() in net/sched/sch_sfq.c ends with an unconditional call even when
+dropped is 0.
+
+On the relative cost, qdisc_match_from_root() returns after one handle
+comparison when the parent is the root qdisc:
+
+	if (!(root->flags & TCQ_F_BUILTIN) &&
+	    root->handle == handle)
+		return root;
+
+An htb, hfsc, drr or qfq parent then adds a class hash walk and an indirect
+->leaf() call on top of that.
+
+Could the changelog mention the callers that do not drop packets, and either
+qualify the cost claim or back it with measurements?
+
+> diff --git a/include/net/sch_generic.h b/include/net/sch_generic.h
+> index 07fce017061f0..484ae2a5b6417 100644
+> --- a/include/net/sch_generic.h
+> +++ b/include/net/sch_generic.h
+> @@ -1392,9 +1392,9 @@ static inline struct Qdisc *qdisc_replace(struct Qdisc *sch, struct Qdisc *new,
+>  
+>  	sch_tree_lock(sch);
+>  	old = *pold;
+> -	*pold = new;
+>  	if (old != NULL)
+>  		qdisc_purge_queue(old);
+> +	*pold = new;
+>  	sch_tree_unlock(sch);
+
+[Severity: Medium]
+This is a pre-existing issue and was not introduced by this patch, but should
+taprio_graft() in net/sched/sch_taprio.c also purge the old child before
+unlinking it?
+
+It does not use qdisc_replace(), and stores the new child directly:
+
+	q->qdiscs[cl - 1] = new;
+
+In software and txtime-assist modes, taprio_enqueue_one() counts each packet
+in the taprio root before handing it to the child:
+
+	qdisc_qstats_backlog_inc(sch, skb);
+	qdisc_qlen_inc(sch);
+
+When a backlogged child is replaced, the later qdisc_put() resets the child,
+but nothing subtracts its packets from the root's qlen and backlog.
+
+Since commit 47e8dbb6e763, taprio_graft() calls dev_deactivate(dev, false),
+which no longer resets the root on an interface that is up. Do the stale
+values then persist until a later full reset?
+
+> diff --git a/net/sched/sch_api.c b/net/sched/sch_api.c
+> index c3ea91560b90a..04245b53f11a8 100644
+> --- a/net/sched/sch_api.c
+> +++ b/net/sched/sch_api.c
 
 [ ... ]
 
-> @@ -519,10 +520,14 @@ sfq_dequeue(struct Qdisc *sch)
->  static void
->  sfq_reset(struct Qdisc *sch)
->  {
-> +	struct sfq_sched_data *q = qdisc_priv(sch);
->  	struct sk_buff *skb;
->  
-> +	/* A detached sfq can be reset without its root lock held. */
-> +	spin_lock_bh(&q->perturb_lock);
-
-[Severity: Low]
-This isn't a bug introduced by this patch, but should the comment above
-qdisc_reset() in net/sched/sch_generic.c be updated to match this one?
-
-It currently says:
-
-/* Under qdisc_lock(qdisc) and BH! */
-
-void qdisc_reset(struct Qdisc *qdisc)
-
-The destroy path calls it without taking the qdisc lock or disabling BH:
-
-net/sched/sch_generic.c:__qdisc_destroy() {
-	...
-	gen_kill_estimator(&qdisc->rate_est);
-
-	qdisc_reset(qdisc);
-	...
-}
-
-The new comment in sfq_reset() now contradicts the generic one.
-
-Could the generic comment mention the unlocked destroy path, so that other
-->reset() implementations do not rely on the root lock to exclude their
-timers?
-
->  	while ((skb = sfq_dequeue(sch)) != NULL)
->  		rtnl_kfree_skbs(skb, skb);
-> +	spin_unlock_bh(&q->perturb_lock);
->  }
->  
->  /*
-> @@ -613,9 +618,11 @@ static void sfq_perturbation(struct timer_list *t)
->  	rcu_read_lock();
->  	root_lock = qdisc_lock(qdisc_root_sleeping(sch));
->  	spin_lock(root_lock);
-> +	spin_lock(&q->perturb_lock);
+> @@ -863,17 +864,21 @@ void qdisc_tree_reduce_backlog(struct Qdisc *sch, int n, int len)
+>  		/* Notify parent qdisc only if child qdisc becomes empty. */
+>  		notify = !sch->q.qlen;
 
 [Severity: Medium]
-Does perturb_lock fully close the race with an unlocked reset, or can
-the timer still modify the parents of this sfq while they are being
-reset?
+This isn't a bug introduced by this patch, but can the walk in
+qdisc_tree_reduce_backlog() stop too early for children grafted under a
+software-mode taprio?
 
-sfq_rehash() does not only touch sfq state. It ends with an
-unconditional call, even when nothing was dropped:
+Just above this point the loop has:
 
-	qdisc_tree_reduce_backlog(sch, dropped, drop_len);
+	if (sch->flags & TCQ_F_NOPARENT)
+		break;
 
-That walks up into the parent qdiscs, which perturb_lock does not
-cover. After a root replace, qdisc_root_sleeping(sch) returns the new
-root, so the root lock taken here does not protect the old tree either.
+taprio_attach() in net/sched/sch_taprio.c sets that flag only under
+FULL_OFFLOAD_IS_ENABLED(), but taprio_graft() sets it in every mode:
 
-__qdisc_destroy() only unhashes the old root before calling
-qdisc_reset(). The intermediate qdiscs stay in dev->qdisc_hash with
-their leaf pointers intact until ->destroy() runs, so the walk still
-finds them. For the same reason, the check added by the follow-up patch
-"net/sched: stop qdisc_tree_reduce_backlog() at a detached parent" does
-not appear to stop it.
+	if (new != &noop_qdisc)
+		new->flags |= TCQ_F_ONETXQUEUE | TCQ_F_NOPARENT;
 
-Take tbf -> htb -> netem -> sfq, where htb has an inner class P in
-HTB_CANT_SEND and a leaf class L1 below it in HTB_MAY_BORROW. With
-packets queued in the sfq and the root being replaced, could this
-happen?
+In software mode the taprio root counts the packets held by its children. If
+sfq or fq_codel is grafted under a taprio class and later drops queued
+packets, the walk breaks before the parent lookup.
 
-CPU1 sfq_perturbation()
-    spin_lock(root_lock)              <- lock of the new root
-    spin_lock(&q->perturb_lock)
-    sfq_rehash(sch)
+Would the root's qlen and backlog then drift upwards?
 
-CPU0 __qdisc_destroy(tbf)
-    qdisc_reset(tbf)                  <- no root lock held
-        htb_reset()
-            P: clears cl->inner, sets cmode = HTB_CAN_SEND
-            L1: qdisc_reset(netem)    <- L1->prio_activity still set
-                netem_reset()
-                    qdisc_reset_queue()    <- netem q.qlen = 0
-                    sfq_reset()
-                        spins on perturb_lock
-
-CPU1 sfq_rehash()
-    qdisc_tree_reduce_backlog(sch, 0, 0)
-        netem q.qlen is 0, so notify is true for its parent
-        htb_qlen_notify(L1)
-            htb_deactivate_prios()
-                htb_remove_class_from_row(P)
-                    htb_safe_rb_erase()    <- WARN_ON(1)
-
-P was already off the row because it was in HTB_CANT_SEND, but
-htb_reset() has just set its cmode to HTB_CAN_SEND, so
-htb_deactivate_prios() tries to erase an empty node. That is a panic
-with panic_on_warn=1, which the reproducer in the commit message uses.
-
-Even without the warning, the walk updates q.qlen and qstats of the
-parents with no lock shared with the CPU resetting them.
-
-Would it be better to reset the old tree under its own root lock before
-dev_graft_qdisc() switches dev_queue->qdisc_sleeping, or to keep timers
-on a detached tree from walking up into their parents? sch_pie,
-sch_fq_pie, sch_red and sch_dualpi2 also have timers that can run
-against an unlocked reset, so is a fix outside sch_sfq worth
-considering here?
+>  		/* TODO: perform the search on a per txq basis */
+> +		child = sch;
+>  		sch = qdisc_lookup_rcu(qdisc_dev(sch), TC_H_MAJ(parentid));
+> -		if (sch == NULL) {
+> -			WARN_ON_ONCE(parentid != TC_H_ROOT);
+> +		/* Stop if child was detached from its parent, e.g. its tree
+> +		 * was deleted or replaced but not yet destroyed.
+> +		 */
+> +		if (!sch || !sch->ops->cl_ops)
+>  			break;
+> -		}
+>  		cops = sch->ops->cl_ops;
+> +		cl = cops->find(sch, parentid);
+> +		if (!cl || cops->leaf(sch, cl) != child)
+> +			break;
 
 [Severity: High]
-This is a pre-existing issue, but can sfq_perturbation() end up running
-sfq_rehash() under the wrong root lock when an offloaded HTB leaf is moved
-between tx queues?
+Can these find() and leaf() calls in qdisc_tree_reduce_backlog() read freed
+class data when the handle has been reused?
 
-The root lock pointer is read and then locked, with no recheck that it is
-still the lock protecting this sfq.
+In the handle-reuse case from the commit message, the qdisc returned by the
+lookup may be an unrelated one on another TX queue. The caller does not hold
+that qdisc's tree lock, and rcu_read_lock() covers struct Qdisc but not its
+private class data.
 
-htb_offload_move_qdisc() in net/sched/sch_htb.c detaches a live leaf and
-then reattaches it with its packets still queued:
+For htb, hfsc, drr and qfq, find() is a plain hash walk in
+qdisc_class_find():
 
-	if (dev->flags & IFF_UP)
-		dev_deactivate(dev, false);
-	qdisc = dev_graft_qdisc(queue_old, NULL);
-	...
-	cl_old->leaf.q->dev_queue = queue_new;
-	...
-	qdisc = dev_graft_qdisc(queue_new, cl_old->leaf.q);
-	if (dev->flags & IFF_UP)
-		dev_activate(dev);
+	hlist_for_each_entry(cl, &hash->hash[h], hnode) {
 
-Between the two grafts, qdisc_root_sleeping() on the sfq returns noop_qdisc.
-With an sfq leaf that has perturb set and no filters, could this happen?
+Classes are freed with kfree() in htb_destroy_class() and drr_destroy_class(),
+and the old bucket array is freed with kvfree() in qdisc_class_hash_grow(),
+none of them after a grace period. multiq_leaf() similarly dereferences
+q->queues, which multiq_destroy() frees with kfree().
 
-CPU0 htb_offload_move_qdisc()
-    dev_graft_qdisc(queue_old, NULL)
+The setup could look like this on a multiqueue device:
 
-CPU1 sfq_perturbation()
-    root_lock = qdisc_lock(qdisc_root_sleeping(sch));  <- noop_qdisc lock
-    delayed before spin_lock(root_lock)
+  - The root is htb 10: with a backlogged sfq child that has perturb enabled.
+  - A filter request on 10: takes a qdisc reference in __tcf_qdisc_find(),
+    then drops into request_module() without RTNL.
+  - The root is deleted. The extra reference keeps the old tree, its packets
+    and the sfq timer alive.
+  - An mq root is added, with a new htb 10: under TX queue 1. The old root was
+    never in the qdisc hash, so the handle is accepted.
 
-CPU0 htb_offload_move_qdisc()
-    dev_graft_qdisc(queue_new, cl_old->leaf.q)
-    dev_activate(dev)
+Then:
 
-CPU1 sfq_perturbation()
-    spin_lock(root_lock)
-    spin_lock(&q->perturb_lock)
-    sfq_rehash(sch)
+CPU0
+sfq_perturbation()               <- takes the TX queue 0 root lock
+  sfq_rehash()
+    qdisc_tree_reduce_backlog()
+      qdisc_lookup_rcu()         <- returns the new htb 10:
+      cops->find()               <- walks the new htb's class hash
 
-CPU2 __dev_xmit_skb()
-    takes the sfq's own qdisc lock
-    sfq_enqueue() or sfq_dequeue()
+CPU1
+htb_delete()                     <- takes the TX queue 1 root lock
+  htb_destroy_class()
+    kfree(cl)
 
-There is no grace period between the first graft and dev_activate(), so the
-rcu_read_lock() in the timer does not appear to hold this off.
+What serializes the walk on CPU0 with the kfree() on CPU1? This sequence comes
+from reading the code and has not been reproduced.
 
-sfq_enqueue() and the datapath sfq_dequeue() do not take perturb_lock, so
-CPU1 and CPU2 would share no lock while both modify the slot lists, dep[],
-ht[] and q->tail. Can that corrupt the lists, or free an skb that is still
-queued?
+Before this patch, find() ran only when the child was empty and the parent had
+->qlen_notify. A rehashed sfq still holds packets, so the first-level lookup
+did not touch private data on this path. It now does so on every perturbation
+of a non-empty queue, even with no drops.
 
-Would it make sense to recheck qdisc_root_sleeping(sch) after taking
-root_lock, and retry if it changed?
+Could the code establish that the qdisc is the real parent, or at least that
+it shares the child's root lock, before touching its private data? One option
+might be to mark the subtree as detached at graft time.
 
->  	q->perturbation = nkey;
->  	if (!q->filter_list && q->tail)
->  		sfq_rehash(sch);
-> +	spin_unlock(&q->perturb_lock);
->  	spin_unlock(root_lock);
+[Severity: Medium]
+Is the new cops->leaf() call in qdisc_tree_reduce_backlog() safe without RTNL
+when the parent is mq, cake_mq or mqprio?
+
+mq_leaf() in net/sched/sch_mq.c, which cake_mq also uses, and mqprio_leaf() in
+net/sched/sch_mqprio.c both end with:
+
+	return rtnl_dereference(dev_queue->qdisc_sleeping);
+
+rtnl_dereference() accepts only RTNL as protection, so the rcu_read_lock()
+held here does not satisfy it.
+
+If a detached sfq's parent handle has been reused by an mq, cake_mq or mqprio
+root, this path runs from timer softirq:
+
+sfq_perturbation()
+  sfq_rehash()
+    qdisc_tree_reduce_backlog()
+      mq_leaf()
+        rtnl_dereference()
+
+Would that trigger a "suspicious rcu_dereference_protected() usage" splat with
+CONFIG_PROVE_RCU? It also looks like an unmarked load of a pointer that RTNL
+holders can change concurrently.
+
+->leaf() was not called here before this patch. Would rcu_dereference_rtnl()
+in mq_leaf() and mqprio_leaf() match the new calling context?
+
+>  		if (notify && cops->qlen_notify) {
+
+[ ... ]
+
+> diff --git a/net/sched/sch_multiq.c b/net/sched/sch_multiq.c
+> index 66df30939aa5c..dd2438ac6b5cf 100644
+> --- a/net/sched/sch_multiq.c
+> +++ b/net/sched/sch_multiq.c
+> @@ -191,16 +191,16 @@ static int multiq_tune(struct Qdisc *sch, struct nlattr *opt,
+>  		return -ENOMEM;
+>  
+>  	sch_tree_lock(sch);
+> -	q->bands = qopt->bands;
+> -	for (i = q->bands; i < q->max_bands; i++) {
+> +	for (i = qopt->bands; i < q->max_bands; i++) {
+>  		if (q->queues[i] != &noop_qdisc) {
+>  			struct Qdisc *child = q->queues[i];
+>  
+> -			q->queues[i] = &noop_qdisc;
+>  			qdisc_purge_queue(child);
+> +			q->queues[i] = &noop_qdisc;
+
+[Severity: Medium]
+This is a pre-existing issue and was not introduced by this patch, but can
+this purge in multiq_tune() wrap the multiq qdisc's own qstats.backlog?
+
+multiq_enqueue() and multiq_dequeue() in net/sched/sch_multiq.c update only
+the packet count, through qdisc_qlen_inc() and qdisc_qlen_dec(). The byte
+backlog is never incremented.
+
+qdisc_purge_queue() passes the child's byte backlog up the tree, where
+qdisc_tree_reduce_backlog() does:
+
+	qstats_backlog_sub(sch, len);
+
+When a removed band holds 1500 bytes, the parent's u32 backlog would go from 0
+to 4294965796. Replacing a non-empty child in multiq_graft() reaches the same
+subtraction through qdisc_replace().
+
+>  			removed[n_removed++] = child;
+>  		}
+>  	}
+> +	q->bands = qopt->bands;
+>  
+>  	sch_tree_unlock(sch);
+>  
+> @@ -218,12 +218,11 @@ static int multiq_tune(struct Qdisc *sch, struct nlattr *opt,
+>  			if (child) {
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but should multiq_tune() in
+net/sched/sch_multiq.c report an error when child is NULL here?
+
+qdisc_create_dflt() returns NULL if the module reference, the qdisc allocation
+or ->init() fails. There is no else branch, so the loop moves on and
+multiq_tune() still returns 0. multiq_init() returns that result directly.
+
+The active band then stays backed by noop_qdisc, and noop_enqueue() drops
+every packet classified to it:
+
+	__qdisc_drop(skb, to_free);
+	return NET_XMIT_CN;
+
+Does the netlink request report success in that case while traffic for the
+band is discarded?
+
+>  				sch_tree_lock(sch);
+>  				old = q->queues[i];
+> +				if (old != &noop_qdisc)
+> +					qdisc_purge_queue(old);
+>  				q->queues[i] = child;
 
 [ ... ]
 
