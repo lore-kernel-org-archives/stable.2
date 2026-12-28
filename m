@@ -1,62 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798442438;
-	b=4bM+lFmu3XhuM7HTJa/4+8VyONChLpV53KTzPU6nPFOso45KXQFhHBTf9twW9b9QogZD
-	 Cxjjeh/c9SorASxaENJx+YWD/lgPQUP7ieVgB96JhOVHbB2F+/TemT1QzDWLb8dUIFmS0
-	 frsTGlfl7mtqf9NKl+EnnWcFWIYOPqGfgp/V+6lhspVYDQMhznCbcYePbxpMriFblIzbA
-	 JWNuH4tTn/E0jzfm/YuwBOnr6h0JdGqhDE8uSQ93vBnP4rfjMXPVtraw72HlmWNg/VhnV
-	 ODWE9hgi+MnBmR9coKauN4xpT94n3j3fUwv90QHhFMLv4RzO2nKyA/03lh7SnuuyyCQ==
+	t=1798442455;
+	b=A3av3wYWvs9FOzK2GJFqL1RZfzSUkqCFbZ3KSGcSonU42lJeVYZ5ylnwOKlQuHMed+nl
+	 IDSOoOjzWkiq6SNpsAzMjyIvO+b28gI/MYD/p2aZLydFyLXEqWAvban9MjSqbmvK3hBL1
+	 fMwu3tTWUKxyRU8QbLJATqCmePVp5uCzpmbz0SUszmXMnqZSTuyPGc99LhyniX/TAWcJh
+	 f6SLCK4xTHtXGqlTN7NzedkFP0td405LhN7DYSmIlGPacAJItJ4e+yRPXNLCwAzQXDHvQ
+	 hfFlbyYwKoNF99orUXGcQH0bjTcywDPN/HfNyJ/g5WsPIktMh1NXr848wAAkCTOKrGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798442438;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=W639eAAdByyFTvbPMb/Tp3M8ESZqFgt2dOiwgTJRH+M=;
-	b=YtGCoQyeLXqfCzEAiPgqGECCzjiOrMO8MrdjFtck6GjmmQRIA8hG2EFmbehAsqymonkB
-	 2ONBIligON0v4ARRScdRoOWH8CHdwP0/r0SGufWFKRYN8Tvf3o1Fg/+cn7zCIxIVlWoTc
-	 9kTbJPxOg6O88D1lHcPIhQJ3Zydk7cIEl8NiPvNs6QL5NZO0H00NomLQ/J3IluW/k5Sg6
-	 TlF4YCwmyI8ALju2s4IPO37MW6USFuzavD3V2GusRp6JEQM3Ek7Em4iUvHKAT5V1ntv1d
-	 FhBFZJkDRkGindHlgijXkF1kMRDZpI2EwsdTIwX3VPMM6RKqvCMJtDDc4zjupAM1BGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798442455;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=BaUZxAv5P0EUoBLAc/PVQ5zeIMKCoxUqcIoyJXcqhXY=;
+	b=d5EBY5GlNdgDQvsvtpnBAvX/T69o85g7RwtCbDOioMU0HGLsst3HViatbBpNEBMYFFtD
+	 7L4upOuMn/R5bH9xqaXg9GtLTvqLUOC0smFK+nDfBBOK2Hq7iNInpArUP7VgjLpXmdGOU
+	 2n2edv76OjROmdPQOh60MP6nQZexpvZ9SgUURIFrzia1rDTTkq2QE84B4n3kJctoscVBW
+	 AJVsAtNTY1ZbKwo0wf/Q4bY1nhFaTRHrl6raaNiOLviSB+TfM82MSoDXCKmFNOLESzyb5
+	 Lpwqygoql/Ra8yvgTgu9kP/icnepA6e7C0nIVgofN5JEJ0YSqXO33/C1zsT+uI1421A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gvpZYMRN;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bgtFQU60;
+	arc=none smtp.remote-ip=209.85.210.169
+Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F7A3606A68C;
-	Mon, 28 Dec 2026 07:20:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14EC5606A31F
+	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 07:20:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14EC5606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gvpZYMRN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 115F81F000DB;
-	Mon, 28 Dec 2026 07:20:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798442438;
-	bh=W639eAAdByyFTvbPMb/Tp3M8ESZqFgt2dOiwgTJRH+M=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=gvpZYMRNIvuAt1pHnXWmpma6h4beHQNh4j4NeieJOmal1RQbFd/nZD5W8wTIXWPVg
-	 TOKZ1pBuFEXnNqvHy7+0arclbww9U/H2YmOZPG2ARV1yjlNykNCI24z7qJauvkd9+/
-	 MWGfGZjyi77BMSxUz4W4HNcnDcadoep8jYDApkQV+FXukkVkfKS5FIK6bDdy7pvDrC
-	 z8P4q4bu1EqzTw75jpa/PBiNSK0XnMK1fdeiQq7u8YB/chleweUQYysXBdEpkWE3Rs
-	 tCU7hsYNgiZMX7tomnAFsudUVeyBkSUABDCGTjR/bZg0WoLgSe7eiQ/m1rKRQx8/n+
-	 44rDqEwbPaidA==
-Subject: Re: [PATCH net 3/4] net/smc: keep RDMA writes inside the send buffer
- and peer RMBE
-From: netdev-bot+sashiko@kernel.org
-To: mjambigi@linux.ibm.com
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@google.com,
- kuba@kernel.org, pabeni@redhat.com, alibuda@linux.alibaba.com,
- dust.li@linux.alibaba.com, sidraya@linux.ibm.com, hidayath@linux.ibm.com,
- pasic@linux.ibm.com, horms@kernel.org, tonylu@linux.alibaba.com,
- guwen@linux.alibaba.com, netdev@vger.kernel.org, linux-s390@vger.kernel.org,
- linux-rdma@vger.kernel.org, stable@vger.kernel.org
-Date: Mon, 28 Dec 2026 07:20:36 +0000
-Message-ID: <179844243658.179043.11936287436515117242@kernel.org>
-In-Reply-To: <20261224070622.31858-9-mjambigi@linux.ibm.com>
-References: <20261224070622.31858-9-mjambigi@linux.ibm.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bgtFQU60
+Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8e32ddf6faaso3183242b3a.1
+        for <stable@vger.kernel.org>; Sun, 27 Dec 2026 23:20:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798442454; x=1799047254; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=BaUZxAv5P0EUoBLAc/PVQ5zeIMKCoxUqcIoyJXcqhXY=;
+        b=bgtFQU602t+uVe0zBqazWRakCvVqSbSSw+gq2R0PCvq30RbZEFYeeAzu5HSARcOuvK
+         Ep1RnW9uwO/qP1ry0JBWvluwS6lkW68F42585JlpofKuUgXx0ClAf2rj0q+25ZrKsKsD
+         CzPKRvXNa2hzZhfkTQufySyBjkBSg9qcS4gK7YAZSiKDRScX/MW+qXT6bB9baWuriMhM
+         HbE/gYYYDMjkpkrWrhWir9Z76FG9BuhHM2LLombmNkxsQEV0kelf8i6v1+ftywtIGg02
+         RbBweieQPWCbbsr5irbcQ6A2RU/5uI+3DxlAxI0M/qLDHntBadhI3/PKQT8RyH3uDjbM
+         Tdnw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798442454; x=1799047254;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BaUZxAv5P0EUoBLAc/PVQ5zeIMKCoxUqcIoyJXcqhXY=;
+        b=V06VYfxjEGfZmCwu1je9lMdIrdqW/06qJp6QCbNVyiROSw4TAeLAG1hWsbk//FX+JY
+         zOziqK9gGfDf/HDh8LU6QpDZc7EhB0w768/Y6GERb9xKVrFNOfknaMbUxxslP7HZ8SlD
+         E+keb7GPS9oWjgnA7g7PR140DJhXA+8idPzq1KFYdFTIRtGddZDbtb14N4jxqTjDvl8q
+         EksqXPMhdD3hP50SuCwjV9xwjzjCu0O50dzWTfDuf/cSN7ylZYuCVk9qeIfIUTLuNtOj
+         cFrvJA4bhgWxVwfqssyJrGnNmZXC/yeYTrAxd0UL+zkoI1kR04nDDhEcpdPJ3clybG9X
+         qr6A==
+X-Forwarded-Encrypted: i=1; AL+hErGtN3N967knxWoUHnlHmx+QpEl/b2mG3yFFJPYMhCdmNkzMHGqFiapm4GO9EZslOOr9esSZl5I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFy0fRqjkzfr7hIwzlKZKLIw3x8cGcHPfThhkxXB5oAJt1+Ifdv
+	Hj1V+oj1E4PugzbmaumwXZMYDEldJ4ILzomlxiX8ExQOJl1juXiBr2T2uy/0pPcl
+X-Gm-Gg: AZFdTZfdxKWpm4lfgrVK1tGrTBA5rwEA2cYENSTxSzEJNJHFP0kvn1CuLYj+75GHuOJ
+	2mBnWWNr0dymp+AsAGwWBqTdqjBzh+/oIxj3TiNDdXUEjj6UJ+ARy0an5gsYW/mMeG3B5lHwn9H
+	tuXWVrT7Xt4WZkhGW51toDX9EHXs2qW53DFDravgXLSFKyrlvYuiU+JzBotZ0JxAKo5m/QkbvxF
+	MO54H4YF87hEXhfHn/hfkQVDT4X+dNY6AAULd9bF3fOkaxlpynAWPH4lVXdccgx97BOpQ04d4U0
+	XFd1kd8VZCQ1Z9iD+gz6xAes8EilQWsyVPLvJfOxMj8tCjqVmkQVdI/nrYUbwRo0EYxP9eLdWwJ
+	/JR6u/qMw4jkH09oVNqmXh3vdknwdmnr7kSZbVowZLIj+7m+kJxrsZDbAWoy6gg/0pRb3Orbuzw
+	EyiubuiC7RGu2N0EGPK7osP7iFqVGugdhPWnvsG4p1nUf78mNrIyfxkRNf8L9gy1yBeDKVAFpPT
+	CEnGIM6g2W1/pi1Kb1Hl8WGDGIhKnQ80wb2P0Dy53A7RsL7E+LbOuw/bb5Hp4FcaqtwI4qIpkYQ
+	XPnsVeDP2ec+q/gnY7FBe96Q6EKEF3O/Jbo7fPOmQU0xlL9gLvdMj1Tz5rozF+Q87A==
+X-Received: by 2002:a05:6a00:2da5:b0:8b6:5a07:7761 with SMTP id d2e1a72fcca58-8f26fc4c367mr11913630b3a.38.1798442454330;
+        Sun, 27 Dec 2026 23:20:54 -0800 (PST)
+Received: from WIN-3OK2JT0I48R ([124.56.48.153])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626ff9dsm19273642b3a.40.2026.12.27.23.20.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 23:20:54 -0800 (PST)
+From: Minjun Choi <sbfmt06@gmail.com>
+To: "David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Simon Horman <horms@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	MD Danish Anwar <danishanwar@ti.com>,
+	Xin Xie <xiexinet@gmail.com>,
+	Luka Gejak <luka.gejak@linux.dev>,
+	netdev@vger.kernel.org,
+	Minjun Choi <sbfmt06@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH net] net: hsr: reserve tailroom for padding in prp_create_tagged_frame()
+Date: Mon, 28 Dec 2026 16:20:15 +0900
+Message-ID: <20261228072015.344-1-sbfmt06@gmail.com>
+X-Mailer: git-send-email 2.56.1.windows.2
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,282 +103,65 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
-
-Critical: 0 · High: 0 (3) · Medium: 1 · Low: 2
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] net/smc: smc_tx_sendmsg() clamps negative writespace to full
-  sndbuf
-- [Low] The commit message says the first source SGE of the second
-  destination chunk in smcr_tx_rdma_writes() 'can run past the send…
-- [Low] The new comment in smc_tx_rdma_writes()
-  (net/smc/smc_tx.c:510-512) justifies the clamp to peer_rmbe_size by…
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but
-  peer_rmbe_space, which smc_tx_rdma_writes() uses as its send window,…
-- [High] This problem wasn't introduced by this patch, but after an SMC-R
-  link failover smcr_tx_rdma_writes() (net/smc/smc_tx.c:378-379) has the…
-- [High] This problem wasn't introduced by this patch, but
-  __smc_buf_create() (net/smc/smc_core.c:2503) clears is_dma_need_sync…
-
---
-
-net/smc: keep RDMA writes inside the send buffer and peer RMBE
-
-This patch sizes the source of the second destination chunk in
-smcr_tx_rdma_writes() from the running source offset instead of the initial
-send cursor. It also limits smc_tx_rdma_writes() to one RMBE per call and
-always ends the first destination chunk at the RMBE boundary, regardless of
-the cursor wraps.
-
-> The RDMA write path must not rely on cursor wraps alone to keep writes
-> inside the negotiated buffers. In smcr_tx_rdma_writes(), the first
-> source SGE of the second destination chunk is sized from the send cursor
-> as it was before the first chunk, so that SGE can run past the send
-> buffer.
-
-[Severity: Low]
-This isn't a bug in the code, but could the commit message say what is
-required for this SGE in smcr_tx_rdma_writes() (net/smc/smc_tx.c) to run past
-the send buffer?
-
-With paired, in-range SMC-R cursors and peer_rmbe_space <= peer_rmbe_size,
-the old calculation appears to stay in bounds:
-
-- Both SMC-R buffer sizes come from smc_uncompress_bufsize(), so they are
-  powers of two and the smaller one divides the larger one.
-
-- smc_tx_advance_cursors() moves sent and prod by the same length, so the two
-  cursors stay congruent modulo the smaller size.
-
-- The second chunk starts at an RMBE boundary. At that point src_off is
-  either 0, or a multiple of the RMBE size with at least one RMBE left in the
-  send buffer.
-
-The overrun seems to need an inflated window, or cursors already damaged by a
-failover.
-
-The earlier patch in this series, "net/smc: validate the peer consumer cursor
-in CDC messages", already blocks the inflated window and out-of-range forged
-consumer cursors in smc_cdc_msg_recv_action() (net/smc/smc_cdc.c):
-
-	if (!smc_curs_valid_advance(conn->peer_rmbe_size, &cons_old,
-				    &rx_ctrl.cons) ||
-	...
-	smc_atomic_add_bounded(&conn->peer_rmbe_space,
-			       diff_cons,
-			       conn->peer_rmbe_size);
-
-Would it make sense to state these preconditions and the dependency on that
-patch, so stable backporters don't conclude that ordinary SMC-R traffic reads
-past the send buffer?
-
-> diff --git a/net/smc/smc_tx.c b/net/smc/smc_tx.c
-> index 5db15ae92d8ce..87088cc76fcec 100644
-> --- a/net/smc/smc_tx.c
-> +++ b/net/smc/smc_tx.c
-> @@ -379,7 +379,6 @@ static int smcr_tx_rdma_writes(struct smc_connection *conn, size_t len,
->  		sg_dma_address(conn->sndbuf_desc->sgt[link->link_idx].sgl);
-
-[Severity: High]
-This isn't a bug introduced by this patch, but can the RNIC read stale data
-through this mapping after an SMC-R link failover?
-
-smcr_tx_rdma_writes() (net/smc/smc_tx.c) takes the source address from the
-current link's own DMA mapping. The send path only syncs the link that was
-active when the data was copied in:
-
-net/smc/smc_core.c:smc_sndbuf_sync_sg_for_device() {
-	...
-	smc_ib_sync_sg_for_device(conn->lnk, conn->sndbuf_desc, DMA_TO_DEVICE);
-}
-
-On failover, smc_switch_conns() changes conn->lnk, and smc_switch_cursor()
-rewinds the send cursor and queues tx_work:
-
-	smc_curs_copy(&conn->tx_curs_sent, &conn->tx_curs_fin, conn);
-
-The retransmission then goes through the new link's mapping, and nothing in
-the switch or retransmit path seems to sync that mapping for the data being
-resent.
-
-If the mapping needs syncing, for example with swiotlb bounce buffers, would
-the RNIC send stale bytes that the following CDC message then presents as
-valid data?
-
-The gap still seems to be there at the end of the series.
-
-[Severity: High]
-This is a pre-existing issue, but are DMA syncs lost for this send buffer
-when it was reused from the link group's buffer pool?
-
-__smc_buf_create() (net/smc/smc_core.c) clears the sync mask on reuse, while
-the buffer's DMA mapping is still live:
-
-	buf_desc = smc_buf_get_slot(lock, buf_list);
-	if (buf_desc) {
-		buf_desc->is_dma_need_sync = 0;
-
-smcr_buf_map_link() then returns early for the mapped buffer:
-
-	if (buf_desc->is_map_ib[lnk->link_idx])
-		return 0;
-
-so it never reaches the only code that sets the mask again:
-
-	buf_desc->is_dma_need_sync |=
-		smc_ib_is_sg_need_sync(lnk, buf_desc) << lnk->link_idx;
-
-After that, smc_sndbuf_sync_sg_for_device() and smc_rmb_sync_sg_for_cpu()
-both return early because the mask is 0.
-
-On systems where dma_need_sync() is true for the mapping, can
-smcr_tx_rdma_writes() have the RNIC send old bounce buffer contents,
-including data from the previous connection that used the buffer?
-
-Reused RMBs look affected in the same way, with the CPU reading received data
-without a sync. Ordinary buffer reuse by a second connection is enough to get
-here, no failover is needed, and the problem remains at the end of the
-series.
-
->  	u64 virt_addr = (uintptr_t)conn->sndbuf_desc->cpu_addr;
->  	int src_len_sum = src_len, dst_len_sum = dst_len;
-> -	int sent_count = src_off;
-
-[ ... ]
-
-> @@ -505,31 +503,24 @@ static int smc_tx_rdma_writes(struct smc_connection *conn,
->  		return 0;
->  	}
->  	smc_curs_copy(&prod, &conn->local_tx_ctrl.prod, conn);
-> -	smc_curs_copy(&cons, &conn->local_rx_ctrl.cons, conn);
->  
->  	/* if usable snd_wnd closes ask peer to advertise once it opens again */
->  	pflags = &conn->local_tx_ctrl.prod_flags;
->  	pflags->write_blocked = (to_send >= rmbespace);
-> -	/* cf. usable snd_wnd */
-> -	len = min(to_send, rmbespace);
-> +	/* cf. usable snd_wnd. The window follows the peer's consumer cursor,
-> +	 * which comes off the wire: write at most one RMBE per call.
-> +	 */
-
-[Severity: Low]
-This isn't a bug, but could this comment in smc_tx_rdma_writes()
-(net/smc/smc_tx.c) describe the clamp as defensive and say where the bound is
-enforced?
-
-As written, it suggests that peer_rmbe_space can exceed one RMBE. In this
-tree every writer keeps it at or below peer_rmbe_size.
-smc_cdc_msg_recv_action() validates the wire cursor before using it and then
-credits the window with an explicit upper bound:
-
-	smc_atomic_add_bounded(&conn->peer_rmbe_space,
-			       diff_cons,
-			       conn->peer_rmbe_size);
-
-The existing comment in smc_tx_advance_cursors() also documents the
-invariant:
-
-	/* guarantee 0 <= peer_rmbe_space <= peer_rmbe_size */
-
-> +	len = min_t(size_t, to_send, rmbespace);
-> +	len = min_t(size_t, len, conn->peer_rmbe_size);
-
-[Severity: High]
-This isn't a bug introduced by this patch, but can the rmbespace value used
-here in smc_tx_rdma_writes() (net/smc/smc_tx.c) be too large when an SMC-R
-link failover races with CDC receive?
-
-smc_cdc_msg_recv_action() publishes the new consumer cursor first and credits
-peer_rmbe_space later, without holding send_lock across the two steps.
-smc_switch_cursor() recomputes peer_rmbe_space from that same cursor while
-holding only send_lock:
-
-CPU0 smc_cdc_msg_recv_action()
-	smc_curs_copy(&conn->local_rx_ctrl.cons, &rx_ctrl.cons, conn);
-
-CPU1 smc_switch_conns()->smc_switch_cursor()
-	smc_curs_copy(&conn->local_tx_ctrl.prod, &fin, conn);
-	...
-	/* already reflects the new cons */
-	atomic_set(&smc->conn.peer_rmbe_space, smc_write_space(conn));
-
-CPU0 smc_cdc_msg_recv_action()
-	/* prod is still ahead of cons, so caught_up is false */
-	smc_atomic_add_bounded(&conn->peer_rmbe_space,
-			       diff_cons,
-			       conn->peer_rmbe_size);
-
-Does this count diff_cons twice?
-
-For example, take a 64K RMBE, cons moving from 0 to 20K, and fin at 60K. The
-real free space is 24K, but the window becomes 44K. With 44K to send, 20K of
-data the peer has not read yet would be overwritten.
-
-The new clamp to peer_rmbe_size keeps the write inside the RMBE, but it
-doesn't stop the write from passing the peer's consumer cursor. The race
-appears to remain at the end of the series.
-
-[ ... ]
-
-> @@ -425,8 +424,7 @@ static int smcr_tx_rdma_writes(struct smc_connection *conn, size_t len,
->  		dst_off = 0; /* modulo offset in RMBE ring buffer */
->  		dst_len = len - dst_len; /* remainder */
->  		dst_len_sum += dst_len;
-> -		src_len = min_t(int, dst_len, conn->sndbuf_desc->len -
-> -				sent_count);
-> +		src_len = min_t(int, dst_len, conn->sndbuf_desc->len - src_off);
->  		src_len_sum = src_len;
->  	}
->  	return 0;
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but does smc_tx_sendmsg()
-(net/smc/smc_tx.c) handle a negative sndbuf_space the wrong way round?
-
-The earlier patch in this series, "net/smc: validate the peer consumer
-cursor in CDC messages", added this clamp:
-
-	if (writespace < 0 || writespace > conn->sndbuf_desc->len)
-		writespace = conn->sndbuf_desc->len;
-
-A negative value means the send buffer is over-committed, but here it is
-treated as a completely empty buffer. The check earlier in the loop
-doesn't catch it either, since it only tests for zero:
-
-	if (!atomic_read(&conn->sndbuf_space) || conn->urg_tx_pend) {
-
-So with sndbuf_space < 0, smc_tx_sendmsg() skips smc_tx_wait() and can
-copy up to sndbuf_desc->len bytes over data that is unsent or still in
-flight. The copy stays inside the send buffer, but the peer can receive
-corrupted stream data. The following
-
-	atomic_sub(copylen, &conn->sndbuf_space);
-
-then makes the counter more negative, so later iterations don't block
-either.
-
-This looks hard to reach in practice. At this point in the series
-smc_cdc_tx_handler() and smc_switch_cursor() still credit sndbuf_space
-with a plain atomic_add(), and the next patch converts those to
-smc_atomic_add_bounded(). The clamp itself is unchanged at the end of
-the series, though, so if the accounting ever does go wrong, the guard
-turns that into data corruption instead of containing it.
-
-Should a negative value be treated as no space instead, with the sender
-waiting when sndbuf_space <= 0? The other zero/non-zero tests of
-sndbuf_space in this file, including the wait conditions in
-smc_tx_wait(), would probably need the same change, otherwise the wait
-would return immediately on a negative value.
-
+Content-Transfer-Encoding: 8bit
+
+prp_create_tagged_frame() copies the frame with HSR_HLEN bytes of extra
+tailroom for the PRP trailer (RCT). prp_fill_rct() first pads the copy to
+the minimum Ethernet frame size, and only then appends the RCT with
+skb_put(). For a short frame the padding can consume the tailroom that
+was meant for the RCT. skb_put_padto() makes sure that the padding fits,
+but leaves no room beyond it, so skb_put() can hit skb_over_panic().
+
+Most copies are saved by the slack of the rounded up allocation. This
+used to be the case for all of them while the copy had no headroom. Since
+the headroom of the original frame is preserved, the end of the padded
+frame can land right at the end of the buffer.
+
+Take the padding into account when allocating the copy.
+
+The bug was found, and this fix and changelog were written, with the help
+of an AI assistant (Claude). It was tested in QEMU on x86-64 with KASAN, on
+mainline and 6.18.71. The BUG triggers without the fix, and short frames
+are forwarded with it.
+
+Fixes: d977d7eb09fe ("net: hsr: Add VLAN support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Minjun Choi <sbfmt06@gmail.com>
+---
+ net/hsr/hsr_forward.c | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/net/hsr/hsr_forward.c b/net/hsr/hsr_forward.c
+index 44f6d9c8318..8414a0d8310 100644
+--- a/net/hsr/hsr_forward.c
++++ b/net/hsr/hsr_forward.c
+@@ -374,6 +374,8 @@ struct sk_buff *hsr_create_tagged_frame(struct hsr_frame_info *frame,
+ struct sk_buff *prp_create_tagged_frame(struct hsr_frame_info *frame,
+ 					struct hsr_port *port)
+ {
++	int min_size = frame->is_vlan ? VLAN_ETH_ZLEN : ETH_ZLEN;
++	int tailroom = HSR_HLEN;
+ 	struct sk_buff *skb;
+ 
+ 	if (frame->skb_prp) {
+@@ -390,8 +392,14 @@ struct sk_buff *prp_create_tagged_frame(struct hsr_frame_info *frame,
+ 		return skb_clone(frame->skb_std, GFP_ATOMIC);
+ 	}
+ 
++	/* prp_fill_rct() pads short frames before it appends the RCT, so the
++	 * copy needs tailroom for both.
++	 */
++	if (frame->skb_std->len < min_size)
++		tailroom += min_size - frame->skb_std->len;
++
+ 	skb = skb_copy_expand(frame->skb_std, skb_headroom(frame->skb_std),
+-			      skb_tailroom(frame->skb_std) + HSR_HLEN,
++			      skb_tailroom(frame->skb_std) + tailroom,
+ 			      GFP_ATOMIC);
+ 	return prp_fill_rct(skb, frame, port);
+ }
+
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261224070622.31858-6-mjambigi%40linux.ibm.com
+2.43.0
+
