@@ -1,56 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798478747;
-	b=o7peN4qckG1Mmx0+RoIAxVEN8GM5dDxBg0U8jDwHbSsWQk7IdsO9DVjU7msHTLVzv5jq
-	 0qFWjSQrIAzdYBu0gFdNjOOTb8wYpbY6ph/M9JfNJswEp4iWDjUpDw20s0x7jOWuBP4Gr
-	 PjofPXj4nnGyaKpzveg+3TlACbPjgK62PweACsNZJdY25leqvZrMm5Rmb8cg9qYrB2F8K
-	 qJEMVsT6BF43iBSr2uCLs7P09cgC7rbUeGclLhPWcMTlfvDQV6ER2IHoPL4yv6pXGZsDc
-	 Zh24Mwjc3TEssStole7qc7Xcx1Hail5w3gW2lIm8bEeXrgV3j4qLRCIP2e0hw+hB1ng==
+	t=1798478803;
+	b=Pvo+JSfK3AX7agR2LOE+ugJTzcvZkKxpPTJHtrf2UUNXuGlCWZtOxAY/0XdSPjGi2PmD
+	 gY7MZHSo23kMomTIXXxTijO3NByNmenUMrSov1MbO8erL9oXBwkJXLU5IPppEzF4B1dFo
+	 65qdcwH0iVbD0g8z8cxCGQvHVQKKguSQGuG+DoJ7lnn46y6eyuk4xXl++kzyhQ8QSgJ26
+	 vVMuRKxmFt3OKdd5RdQsvrV0yrlvpIzrHjHbtHnicfLm989g4ZHB8Fg9qFiicM+beml5c
+	 BtaYvZRNcPhufYl8ipifKh2BFqRn/Z+quBxtx8YVXDTjUWcLTa9K4w9hXjf/yD92s4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798478747;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798478803;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=sdi4LM4P6YoEXlMNo0opnPJX9pYgpkzxH8zW90WOBRQ=;
-	b=SeTes0NTHIA5ZcLccVutSGjVmJzJOVj2N4tnsguNC/1iym6PV4vz7Yraxy2OEGxMIaRI
-	 WkpT650WMg0G7RWvPT4Ui38+8x8DdA54e0YhUhKvst24iLrtdhyB72AFvfL4LhBjdEhm0
-	 vO2mZSPJJij7UPiTOPYddJ9VxxnzFvEMBicpSjismvivsoIPG7e8lQew/UAVt2ovLdWaT
-	 PG+I3c/xTkXyvfvto6B56UxGfxUnSNCOGorxmAdwpoCAr3g0/K5QCaha0ZIovAJ2Fsfxf
-	 QCHQFMpucM5lfrgPDZVgQfc06Bo2CN9VX4p2pCb0kVW5pklTrxxvV3Hi7n7BdNgpAMQ==
+	bh=ZFY0B/XJ4YG7/A38qXzLyElEIJbSTv+kWfftsQrvNsw=;
+	b=sqCzQdd/7ld1RIKJrNDpNfo+DnN7k0RKO0BK39fPRkl0uPzWJxANjHAEU6lTiA8pUyr1
+	 8G/DK3B9kJ8wMMdJ7ljjdsPlmNp+BREVbkatoqFTqDO4clQYs0VeKiDce3ZJXGoMoY+jS
+	 YJ7bINK7fe3MU3qCxrmm/TV6RupsP9npLNdTTsZ3vWYsivLTRKunw19mjW5aqbfCKxxGi
+	 SFweueGMYdrBpuhjli6VtiKPq/S9gkhVmgnLdIkdly7AyNWbA9XAbGEx82XkV8JT2fN4E
+	 ktIPVlhx12G03wkW6AKPBG9cwbKPRVvmEVwdHGgoUIvSVCRwXDo/jNP1QtX/NmBoO7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sve9CqBb;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yGpHQtWB;
+	arc=none smtp.remote-ip=74.125.82.45
+Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FD73606A31F;
-	Mon, 28 Dec 2026 17:25:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 963E4606A683
+	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 17:26:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 963E4606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sve9CqBb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 112431F000D9;
-	Mon, 28 Dec 2026 17:25:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798478747;
-	bh=sdi4LM4P6YoEXlMNo0opnPJX9pYgpkzxH8zW90WOBRQ=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Sve9CqBb4DpQSNa/g61kPv6nDfsJ2Tq6FQnH6ktgIT5ZmytQdDmLrmjIkAGarosV5
-	 zDNHb52f5sojaVHL4c6hxuJnxkuAv+hMdpclhgObINcOkwZZYQmKMZx3glItVlHrc0
-	 Nni09C0wY3RyxALZ8lYeKFkBqMknjHK4VY/Ae7mm6X5Q0Bilk0WX4kWIE8MqEnBUVt
-	 aZ+6sU3TKm4dcAdKVg40MoaG4cH5bHUNKebyf+JP/MQjmK1fUOYVOpUH899uiSYWGN
-	 U9AIlANAY27P+1+6tIgMcfWlXU6UAyqA7hHU0hg5K1Hch/07SoRxHdX/0ixwvIiLaO
-	 jz62wbeMuYjsg==
-Date: Mon, 28 Dec 2026 17:25:39 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Vineet Thakran <vineet789thakran@gmail.com>
-Cc: dlechner@baylibre.com, nuno.sa@analog.com, andy@kernel.org,
- crofts@kernel.org, linux-iio@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2] iio: humidity: hdc2010: disable automatic
- measurement with a devm action
-Message-ID: <20261228172539.1a132177@jic23-hlaptop>
-In-Reply-To: <20261225085417.40529-1-vineet789thakran@gmail.com>
-References: <20261225085417.40529-1-vineet789thakran@gmail.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yGpHQtWB
+Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so3144405c88.1
+        for <stable@vger.kernel.org>; Mon, 28 Dec 2026 09:26:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798478802; x=1799083602; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ZFY0B/XJ4YG7/A38qXzLyElEIJbSTv+kWfftsQrvNsw=;
+        b=yGpHQtWBfuC4UJIVNMEfN+lgK2XXSWqxOXbA9SSttGvn8tS2pRE+48QHiQohuCZtrR
+         2KOGIjpDxzeUhCAqs1NNrtEwhipiB13H8YnwRnl2GeTjAOWRdvaiUQcwzZphLbcb/Zma
+         0YRrvm6Yns1QEXpBu2lV31+uezEy7WmUgd5DIIoKacPh05D+TZIYdlnJjaOIuX1jAq0W
+         VPYTtuJqr5hbYA/qJZO4v1eY0Csp3KL/ehD5b6Xw9e2LEgV3vJJEyLXiQ/0+js+WeES3
+         j90Udh2w2g2LPWEl5bQICv5gQi1gn02gPn6PTHd6HDudKeskqppGui8biwcod7Up6w9D
+         afOw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798478802; x=1799083602;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ZFY0B/XJ4YG7/A38qXzLyElEIJbSTv+kWfftsQrvNsw=;
+        b=g0zjKdyyEIYCPfBu+BxiKyumM9uUW1+B8eVGh1NcwJkOcMvzifbK02DCxibVX5lNWC
+         jcyZJybQeahRBgAXpBQrl71rsSnOufck3hwB8Gm/tXCXXfQpMwMeLgXzDrw3abjz7hN3
+         crY2n2Ir4RqSkcSmMZwqf2zQdT2KhhbYapuoGLTc7s6NsDfd6Z+ZI2r3ju/v5O34yjRC
+         pEII8whYGi7d3wKglVik5LCdQ62TdeXfrjh7fcBIyxUsXIvHWocOml+3hWTa/xUY6rTO
+         XD7kB84wuLlMM+mE9RggBPBhoJwwa7Q0ViAo0rcM1c6ZkXoj7GHd5KTMauRpfXMQmiKF
+         c4LQ==
+X-Forwarded-Encrypted: i=1; AL+hErHffIrVJEUiEcfPYgB6YmninMzLzsXsrzGOG+ZRSFvxB+YKjdlnI9VJdtwDWtpI6ooNJexFGko=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFuNIr9si8EWvMcky163SKJg5Def18/EwidPaCI2hVBXEwxB6W6
+	0KxILDH1HKCF0EDCg9/jDObmmn3Q6DEuc2RReNk21/Jc0vLkKjt2p1Y3
+X-Gm-Gg: AZFdTZd5ZuOYoeWzam7wXtD+awageewXiLU8lnY8cjRPk6NeXMsUDJ6ehzjgaoOdCfD
+	vEikNn4m0oiupQLGArZDt/eVnVumhwhKAvjp1MJk24DIMiXHNqkSu23/JchlEgitR9t3OpF/uBU
+	gyaJsbke0LCPUGbPo9cb7kJ2ZKyVGb5m55CnLu6PJrph/qjhuAc5H9xfgvmmTngDey0wn3rdFwu
+	7r6f1I4CjFrXpEX3dYhrNj6VmqhG/6p6UQc10O5OrwGCxsb/3qGrpARmZ72urWlrU56Qmw9lRy/
+	0dvJj1Lkc3N/RUdOGv0g3fYXDEGDkMNwam+66jAlsisFFVMRAEia+MDBxDq8J8T43bzAGMfY+z2
+	2HLarHq0a4Ai+eyiuPyO5Sy7gLrGgq9tEdDRGyXHREvbjEOQL+ff/eljozL/PtxmQ8zr2Ie6amv
+	YSKQFioCgcprJCUWdoMxDg30DOv5Yd/TKnfrSdIbv15cqQWFKcc/u1niDPBXSg3WMFjMvPxcrzS
+	QCpcZVZzIl0WXoD6ZQnGDxkm/nwIFo/YGgrLR3OpbW/Olo78nWfRNmakQki7zpjK1QQWYjgLuMv
+	SHho86VllMcAsQE0VboYhzO2iFGdb7FZAZgANhfMP1FnTOZT9fFdjVswtMprOwpr2TNvcFZ57jm
+	+bPgFhz/anezp6/JLF4b/tew=
+X-Received: by 2002:a05:701a:698b:10b0:1b6:2693:9d1d with SMTP id a92af1059eb24-1c9b96c9121mr17849390c88.29.1798478801540;
+        Mon, 28 Dec 2026 09:26:41 -0800 (PST)
+Received: from Terra.tail0ac356.ts.net ([198.176.50.208])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb451f9sm84163430c88.7.2026.12.28.09.26.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 09:26:40 -0800 (PST)
+From: Weiming Shi <bestswngs@gmail.com>
+To: "Michael S. Tsirkin" <mst@redhat.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>
+Cc: virtualization@lists.linux.dev,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	co+705c4b84e2357b9d@bugs.sh,
+	Xiang Mei <xmei5@asu.edu>,
+	Weiming Shi <bestswngs@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] ALSA: virtio: skip PCM-less entries in virtsnd_pcm_build_devs()
+Date: Mon, 28 Dec 2026 09:26:00 -0800
+Message-ID: <20261228172556.1463887-5-bestswngs@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,147 +102,62 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Fri, 25 Dec 2026 08:54:17 +0000
-Vineet Thakran <vineet789thakran@gmail.com> wrote:
+virtsnd_chmap_parse_cfg() calls virtsnd_pcm_find_or_create() for each
+channel map's hda_fn_nid. When a device reports at least one PCM
+substream on one functional group node ID and a channel map on another
+node ID without PCM substreams, snd->pcm_list contains a virtio_pcm
+entry with zero substreams.
 
-> hdc2010_probe() enables Automatic Measurement Mode and then returns
-> iio_device_register() directly. If iio_device_register() fails, probe
-> fails with AMM still enabled, because remove() is not called for a
-> failed probe, and the sensor keeps converting at 5 Hz with no driver
-> bound.
-> 
-> Register a devm action that disables AMM as soon as it has been
-> enabled, and use devm_iio_device_register(). devm releases resources in
-> reverse order, so on remove the IIO device is still unregistered before
-> AMM is disabled, and every probe failure after AMM was enabled now
-> disables it too. This replaces the open-coded cleanup in the
-> measurement setup error path. Drop the now unused remove() callback.
-> 
-> While at it, use devm_mutex_init() for the lock, so that the probe does
-> not mix managed and unmanaged initialisation.
-> 
-> Fixes: 0115a63c9993 ("iio: humidity: Add TI HDC20x0 support")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Vineet Thakran <vineet789thakran@gmail.com>
+The first loop of virtsnd_pcm_build_devs() skips entries with no
+substreams and leaves vpcm->pcm NULL, but the final loop lacks that
+check and passes vpcm->pcm to snd_pcm_set_managed_buffer_all(), causing
+a NULL pointer dereference in preallocate_pages_for_all() during
+virtsnd_probe():
 
-https://sashiko.dev/#/patchset/20261225085417.40529-1-vineet789thakran%40gmail.com
-Notes that this enables an additional cleanup.
+  KASAN: null-ptr-deref in range [0x00000000000000d0-0x00000000000000d7]
+  RIP: 0010:snd_pcm_set_managed_buffer_all (sound/core/pcm_memory.c:404)
+  Call Trace:
+   virtsnd_pcm_build_devs (sound/virtio/virtio_pcm.c:489)
+   virtsnd_probe (sound/virtio/virtio_card.c:244)
+   virtio_dev_probe (drivers/virtio/virtio.c:349)
+   really_probe (drivers/base/dd.c:637 drivers/base/dd.c:715)
 
-Otherwise, can we also clean up that the driver is doing dev_warn on errors.
-Those need to be dev_err().  The one you touch in this patch should be fixed
-in here, the other maybe can be as well given you touch all the lines around it!
+Skip entries with a NULL vpcm->pcm in the final loop of
+virtsnd_pcm_build_devs(), matching virtsnd_chmap_build_devs().
 
+Found with an LLM-assisted code review and reproduced in QEMU; fix and
+changelog drafted with AI assistance and build-tested.
 
-> ---
-> 
-> Notes:
->     Changes in v2:
->      - Use devm_mutex_init() instead of mutex_init() (Joshua).
->     
->     v1: https://lore.kernel.org/r/20261213105125.235354-1-vineet789thakran@gmail.com
->     
->     Compile-tested only (W=1, sparse, checkpatch --strict); I don't have
->     HDC2010 hardware.
->     
->     linux-5.10.y has no devm_mutex_init(), so that branch would need a
->     manual backport.
-> 
->  drivers/iio/humidity/hdc2010.c | 33 ++++++++++++++++-----------------
->  1 file changed, 16 insertions(+), 17 deletions(-)
-> 
-> diff --git a/drivers/iio/humidity/hdc2010.c b/drivers/iio/humidity/hdc2010.c
-> index 82d68987556dc..a1bb8f7bf2969 100644
-> --- a/drivers/iio/humidity/hdc2010.c
-> +++ b/drivers/iio/humidity/hdc2010.c
-> @@ -248,6 +248,14 @@ static const struct iio_info hdc2010_info = {
->  	.attrs = &hdc2010_attribute_group,
->  };
->  
-> +static void hdc2010_disable_amm(void *data)
-> +{
-> +	struct hdc2010_data *hdc = data;
-> +
-> +	if (hdc2010_update_drdy_config(hdc, HDC2010_AMM, 0))
-> +		dev_warn(&hdc->client->dev, "Unable to restore default AMM\n");
+Fixes: 29b96bf50ba9 ("ALSA: virtio: build PCM devices and substream hardware descriptors")
+Cc: stable@vger.kernel.org
+Reported-by: <co+705c4b84e2357b9d@bugs.sh>
+Signed-off-by: Weiming Shi <bestswngs@gmail.com>
+---
+v2:
+  - Fix malformed Signed-off-by trailer missing closing '>' (Sashiko)
+v1: https://lore.kernel.org/linux-sound/20261227171446.1873479-3-bestswngs@gmail.com/
 
-dev_err()  That indicates something has gone very wrong.
+ sound/virtio/virtio_pcm.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-> +}
-> +
->  static int hdc2010_probe(struct i2c_client *client)
->  {
->  	struct iio_dev *indio_dev;
-> @@ -266,7 +274,9 @@ static int hdc2010_probe(struct i2c_client *client)
->  	data = iio_priv(indio_dev);
->  	i2c_set_clientdata(client, indio_dev);
->  	data->client = client;
-> -	mutex_init(&data->lock);
-> +	ret = devm_mutex_init(&client->dev, &data->lock);
-> +	if (ret)
-> +		return ret;
->  
->  	/*
->  	 * As DEVICE ID register does not differentiate between
-> @@ -284,6 +294,10 @@ static int hdc2010_probe(struct i2c_client *client)
->  	if (ret)
->  		return ret;
->  
-> +	ret = devm_add_action_or_reset(&client->dev, hdc2010_disable_amm, data);
-> +	if (ret)
-> +		return ret;
-> +
->  	/*
->  	 * We enable both temp and humidity measurement.
->  	 * However the measurement won't start even in AMM until triggered.
-> @@ -294,26 +308,12 @@ static int hdc2010_probe(struct i2c_client *client)
->  	ret = i2c_smbus_write_byte_data(client, HDC2010_REG_MEASUREMENT_CONF, tmp);
->  	if (ret) {
->  		dev_warn(&client->dev, "Unable to set up measurement\n");
+diff --git a/sound/virtio/virtio_pcm.c b/sound/virtio/virtio_pcm.c
+index ec2a0a883b2b..629104d7072c 100644
+--- a/sound/virtio/virtio_pcm.c
++++ b/sound/virtio/virtio_pcm.c
+@@ -472,6 +472,9 @@ int virtsnd_pcm_build_devs(struct virtio_snd *snd)
+ 	}
+ 
+ 	list_for_each_entry(vpcm, &snd->pcm_list, list) {
++		if (!vpcm->pcm)
++			continue;
++
+ 		for (i = 0; i < ARRAY_SIZE(vpcm->streams); ++i) {
+ 			struct virtio_pcm_stream *vs = &vpcm->streams[i];
+ 			struct snd_pcm_str *ks = &vpcm->pcm->streams[i];
 
-This existing code is silly.  It's a sufficient error that we are exiting.
-That's an error level thing not a warning!
-
-		return dev_err_probe(&client->dev, ret, "Unable to set up measurement\n");
-
-However you aren't touching those specific lines so can be a follow up if you want
-to do it.
-
-
-> -		if (hdc2010_update_drdy_config(data, HDC2010_AMM, 0))
-> -			dev_warn(&client->dev, "Unable to restore default AMM\n");
->  		return ret;
->  	}
->  
->  	data->measurement_config = tmp;
->  
-> -	return iio_device_register(indio_dev);
-> -}
-> -
-> -static void hdc2010_remove(struct i2c_client *client)
-> -{
-> -	struct iio_dev *indio_dev = i2c_get_clientdata(client);
-> -	struct hdc2010_data *data = iio_priv(indio_dev);
-> -
-> -	iio_device_unregister(indio_dev);
-> -
-> -	/* Disable Automatic Measurement Mode */
-> -	if (hdc2010_update_drdy_config(data, HDC2010_AMM, 0))
-> -		dev_warn(&client->dev, "Unable to restore default AMM\n");
-> +	return devm_iio_device_register(&client->dev, indio_dev);
->  }
->  
->  static const struct i2c_device_id hdc2010_id[] = {
-> @@ -336,7 +336,6 @@ static struct i2c_driver hdc2010_driver = {
->  		.of_match_table = hdc2010_dt_ids,
->  	},
->  	.probe = hdc2010_probe,
-> -	.remove = hdc2010_remove,
->  	.id_table = hdc2010_id,
->  };
->  module_i2c_driver(hdc2010_driver);
-> 
-> base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+-- 
+2.56.1
 
