@@ -1,60 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798501126;
-	b=JL6BtxlI0JW9uPXLOx7j5rSKvlkkMvj3P5msLgBB8+HpMjcozkJz/REYqiRG+ZqOpsUf
-	 uV01OhqcV9BVfqf6qcf2qY+qmXMpMeg/egERW+M8bj+jZAbzDGnhdhvWNPxu24S/ZN8A5
-	 zm6meVUWsSGJw9Yl5dDHkouId2pbiXkpVQYJxjiuKwb6rZwE9IqSO/+pSRth2efmj1CXo
-	 5x/jLw1AbOQEUp+qL0i8mrMHRXYHl3nliauUPM9AwvP9EeJrIdFsbhQNVAAniG6cN5twn
-	 I/rhI8IbpDgOTJMx98eZpa/vL4W1vjw12r3jv43h3gGL/NeEgWMddw01/vVuGu1/efg==
+	t=1798501206;
+	b=h6+89P1UpGQ0Yc3Csvt03nwxGAZkFJ2MO4I+HPoXvpX9VeVQntW23Ps5OmX3hhFbtnJf
+	 nvL6Hom0KDAG7YEwqnM7sMwrV3H1oFFVOKZ+mLNuqyfOLJum9ErK1VgTwXpubsrPJhb6n
+	 P0bp4W/xvLO8lRwBPpIDEcAmIQqCPSJ9aDFvqvI31nGrzLKUquTs5HsbByZL/T2/8q3w5
+	 Yf1izbile9mGPL7L4lZEB6asd1Xjs+NZX2w/x3L8GedcL5Y4c5PRyTkis/j1rgnEz5Ve1
+	 L4a3Ea+hO0RvRLZgnxTTzyW5SUzhWDYdkGtVkcYDkJJ0gioypFGYH0FStFIhNxRN8jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798501126;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 User-Agent:Date:Message-ID:MIME-Version:Content-Type;
-	bh=ihpE6tl3glfyasqV9nuq8qK6+0BB8rl1kJmkergEaHo=;
-	b=KyvsrRV6dTvPrj+yfKkfZYMBeh8RCiy0Dqw0I96zqdbar7zkd0JZmT6ag2fv6O6h75R6
-	 /EZOkWTR2wcpRSS5NaWdY2GWR/B+hbphDLprcm1ACVoDVgBAviUxy2Uo9pHdB87j4u6CO
-	 DVMFLRzJ8XUSdN+CBdkJwmAdGRCRH7Mj9tEeTaj5M7njGuLj2HvwPRWnL/J0RYZ7oxVBj
-	 NK5uyDpXXF1Afq2cjsq/BibFsYv7034Z0T2l3BDZOALgwh8AspWzvIaH6oEj2WbNiGoXA
-	 AuLCMtQs98IzdRLF5PPZE6/aGLYRYFqa2K87lJp57njMUp4jIXBXIl5Ar8y/6z7zOSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798501206;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=nNBfGltfRQYtssyKCkQIgUp2ex+cvMOrqwkPqcDItGg=;
+	b=2RDMSjRQsieI/8oxhmy05txyXXk5smTm8qMpFJx3EV9hbIMvBOzgqF5jFYoBiLdSaYe6
+	 9HvHyVGU1spwWnS37Pp8Zy/IFSBDM/C9reYxTXsugM1AyRKpO9CUP+6UC3aCgeLqZBOiW
+	 NjLimPJZAwUnoBJd8yz977izWBrGkvYN5AysdLb6I02zVuXMh210UoYaiPCPEDlEOBTDv
+	 siYzgZ4VWsbyD0DbwTrMpGUHUH5qlXyUs1t5xP0nx0xOvxQNB7Fx8ExSOT5ZGIAH4gKb4
+	 XTQnCOkQpcRQ/O4Ltz7ANtPFxGbWqsQEMejZ1DA9fHYODoIi35QZ2cdpFSE1o2Hwa/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AA09G4Sx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UUCbDq32;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34AAC606A31F;
-	Mon, 28 Dec 2026 23:38:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8461C606A31F;
+	Mon, 28 Dec 2026 23:40:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AA09G4Sx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9729D1F000D9;
-	Mon, 28 Dec 2026 23:38:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UUCbDq32
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10A521F000DA;
+	Mon, 28 Dec 2026 23:40:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798501125;
-	bh=ihpE6tl3glfyasqV9nuq8qK6+0BB8rl1kJmkergEaHo=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=AA09G4SxijtaSfgyEzf/Xxnvuc9Oc+MiTlsJUocCcvNOjQAH0LnUiWIA+oS4us27z
-	 BdxHMmNc1yg4bgcb1bFdZYS5gHyb6NBergKlOIcQqLcgzwTV+nhf8mbbwXOaZ4dSz0
-	 FT1AOjavfqlIrGrxJQCUbOlqP8kL3HlzB1uqxLzrZGOjlUd5jWNLAb5bu6HjVEKw/u
-	 sWRITosQqUPLkbvg4PSXIx46p2k5iTjPR47HNS72MTDbodL+SbMKII5HoqX9NALtmH
-	 ccVl5ELbCAq0tS8QL8fD9oCL3cfV9iz+xDBE8ubYOIjPLZENPdeZGD0ZxNcU/eFgMj
-	 5PvedFPFNZ81A==
-From: Roman Gushchin <roman@kernel.org>
-To: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
-Cc: Alexander Viro <viro@zeniv.linux.org.uk>,  Christian Brauner
- <brauner@kernel.org>,  Jan Kara <jack@suse.cz>,  Dennis Zhou
- <dennis@kernel.org>,  Tejun Heo <tj@kernel.org>,  Andrew Morton
- <akpm@linux-foundation.org>,  Roman Gushchin <roman.gushchin@linux.dev>,
-  linux-kernel@vger.kernel.org,  stable@vger.kernel.org,
-  linux-fsdevel@vger.kernel.org
-Subject: Re: [PATCH] writeback: put a clean inode switched off the root wb
- on b_attached
-In-Reply-To: <20261228095937.3788988-1-eva.kurchatova@virtuozzo.com> (Eva
-	Kurchatova's message of "Mon, 28 Dec 2026 11:59:17 +0200")
-References: <20261228095937.3788988-1-eva.kurchatova@virtuozzo.com>
-User-Agent: mu4e 1.14.2; emacs 30.2
-Date: Mon, 28 Dec 2026 23:38:45 +0000
-Message-ID: <7ia4wlot2cxm.fsf@castle.c.googlers.com>
+	s=k20260515; t=1798501206;
+	bh=nNBfGltfRQYtssyKCkQIgUp2ex+cvMOrqwkPqcDItGg=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=UUCbDq32dkx5x81FXbv+l/itkNxKSWY0UaJivWUOyFEiUd3sStdSdUwJK9QnBUAeh
+	 aNnIJdhr17e2ffFSnTtmKKeYOzo3ZFtxp2wzhPJUI8MCPHsmlK+ROrfyPuQ/nNQNMa
+	 wCBqjIxVIBXMjvPiWnd9rNeA/vST82AijJ/Hu/GRRo5VBsD5e2Qy/ukYyvHd+lhAmF
+	 ZyP4WFdCC7VdnH037/GLY1uvQeJ7AXoAAcr3TLd8ExBTDCs84LxCr1ZR+QpA2oXYss
+	 BxM81CGsJqHdEZRoPFPTp6Bf0YsLxWxgfQGM1Y5zkaRpH4tZYmOKDmZWX7lvX8yLvl
+	 MM5BAxx5P8+pA==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id F3D58393106A;
+	Mon, 28 Dec 2026 23:40:05 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,42 +53,46 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net] Revert "r8152: Use BMSR to detect the link state"
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179850120454.2065759.16492729939769862892.git-patchwork-notify@kernel.org>
+Date: Mon, 28 Dec 2026 23:40:04 +0000
+References: <20261221024059.3427569-1-lilinmao@kylinos.cn>
+In-Reply-To: <20261221024059.3427569-1-lilinmao@kylinos.cn>
+To: Linmao Li <lilinmao@kylinos.cn>
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, hayeswang@realtek.com,
+ nic_swsd@realtek.com, hsu.chih.kai@realtek.com, mail@birger-koblitz.de,
+ vladimir@vtimofeenko.com, sashal@kernel.org, regressions@lists.linux.dev,
+ stable@vger.kernel.org, linux-usb@vger.kernel.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
 
-Eva Kurchatova <eva.kurchatova@virtuozzo.com> writes:
+Hello:
 
-> The root wb keeps no b_attached list, so a clean inode attached to it
-> is on no IO list. When inode_do_switch_wbs() moves such an inode to a
-> cgroup wb, it only sets ->i_wb, and the inode stays on no list of the
-> new wb either. cleanup_offline_cgwb() and switch_replaced_cgwb() find
-> inodes only on the lists; commit 55b4a5cc4655 ("writeback: switch a
-> replaced cgwb's inodes to its successor") names this case. After the
-> cgroup dies, the inode keeps the wb, and with it the memcg and blkcg
-> css, alive until it is evicted or written back again.
->
-> The foreign inode detection makes such switches from wbc_detach_inode():
-> a file of the root wb whose writeback is mostly another cgroup's pages
-> moves to that cgroup's wb, and is usually clean by then. In trees
-> without commit d75370b480d4 ("fs: account filesystem bdev caches as
-> kernel files") the block device inode of a mounted filesystem, which
-> is never evicted, can be switched the same way.
->
-> Reproducer: create and sync a file from the root cgroup, then append to
-> it from cgroup "t" and sync until it is switched to t's wb, and rmdir
-> "t". While the file stays cached, t's wb is not released.
->
-> Put a clean inode that is on no list on the b_attached list of the new
-> wb, as for one coming off another wb's b_attached list; a dirty one is
-> put on a list by whoever dirties it. inode_cgwb_move_to_attached()
-> leaves the inode on no list if the new wb is the root wb.
->
-> Fixes: f3b6a6df38aa ("writeback, cgroup: keep list of inodes attached to bdi_writeback")
-> Cc: stable@vger.kernel.org
->
-> Signed-off-by: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
+This patch was applied to netdev/net.git (main)
+by Jakub Kicinski <kuba@kernel.org>:
 
-Oh, great catch!
+On Mon, 21 Dec 2026 10:40:59 +0800 you wrote:
+> This reverts commit 85b4bc79dde77aadda0929a22f3532b208a3e1f8.
+> 
+> With that commit, the carrier of an RTL8156B never comes up: the link
+> partner sees the link, but the interface stays NO-CARRIER. The commit
+> turns the carrier on only when BMSR_LSTATUS is set, and PLA_PHYSTATUS
+> only triggers a recheck, so the carrier stays off if BMSR keeps
+> reporting link down. The reporter confirmed that reverting the commit
+> on top of 6.18.68 restores the link.
+> 
+> [...]
 
-Reviewed-by: Roman Gushchin <roman@kernel.org>
+Here is the summary with links:
+  - [net] Revert "r8152: Use BMSR to detect the link state"
+    https://git.kernel.org/netdev/net/c/0c82fd813518
 
-Thanks!
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
