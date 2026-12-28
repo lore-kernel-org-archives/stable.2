@@ -1,62 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798475024;
-	b=2PEomhrkX+JgFmLA1lHjJUSHkLnZsGBXudme464vQrBT0Gdlb6krmunnuVXwjKxjunMG
-	 0NdEhS71BAR+sRM/ieA2kz14omKK17882Fy5jJ6ptNOgQMEur1t1pjuTmYI0NL7oTUWJ/
-	 TbdSqGtXuTdqYuIEZITCF0rduOUbr/3AxcavxcltKc+uA0BGEr8D50H4BhndETI7wanUC
-	 vRayC9MX+W5hvHxq+y1EPVQSjPDS3iToO+nAcED6L2JlKxEr2fB1izn+v4ZzVG9aSYJok
-	 0PmZzMVvBsOavRl4Thw0EaU123+H9dDbWC5v0zvp8iWWH9oKmpfcf8XwXbRcbexyhbg==
+	t=1798475026;
+	b=AGhLqauzetH/JA910pVHQNjK22JuVKG3n2orjrqcPjgXRcmd1si1LxOpAEi8DpfQRlYp
+	 U5w5D4kaCZbCXQ2T6wfmWXX3ZxQzI5q/tQPWpvijb/zy5wgDbXyaCg1WGshM/79hl2Ua5
+	 TcDxzmIdwqEVDd7urTokP6QYs/pwtEjpAkkO1NS+NOufxSlcVQWvW+X4TQzuiFNDtCMvf
+	 0dolY94LlrCl3owl+VMYxiSXaDS2vngB18WTUDxfrtr6PpiVSJvgR+u+gR1ENW5+7VV2c
+	 BE2QmD37RledXvWYIdTbJMIm4LeKnNDVXy2njkYH0X+wGK6TiTIiRLqJy2yA67tH4vg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798475024;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=cYlyP5xiSPp1KHiTjJQF65+KQagJQRmpw98bSBBzBUQ=;
-	b=oELehzQILbG+c9+TAS028QPy22bCsPmx1chhclsEhicf1j7DyJ9KY2EgthoIQBkfS7Nw
-	 J3q8VZaozmBCq4lW/dlNEALut09S/HncjY02H2TASPN9kkg+sddIQnqbWLDW0/cTB7+ei
-	 AXzojgNWcHDQ9cLcgCgTFtpwFaLziL5qLnbygCFgL6T2VbA5GpDgCEQjBZHQxTOVomgDe
-	 knb1A/Y0XFr9ukr9nB2IKZ7y2i6zt7I2k6GhMzCfEw7GpgK1/D6fYVHHRqpglKNe+SWAq
-	 XivpomMRDKj7phkYmUmkYYAa5LvOSV1VKNe24ZQR6zJ/DaRnAb+E/GlfTFzkHYtOwmw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798475026;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=0Hk7ldU9VroBQst4KT7Y0y1FWFh3GH04r2FJn7qZ3HM=;
+	b=I3P4XFZAgAVYSNqFmTVm5L3fk5rWWdlCiengUXNg+O7Tj+xLyWdly/b9qnkda0phzPIZ
+	 o3eGUbUoFCpGKz5xIeUGw4Vi9DwYj3SRzwzAaOo3NK5C/uDmMKyXQdf7QsSvTBmc2phQe
+	 EHsWDIafUgxxHL/JNJYtYbcH+8A4pZrVqDf+h9bLplJ28qhci5qqVa8Ms4YQMvGeBRI1Q
+	 0CLWiC33OQvDibYcGO+43D+1fafWknYBIBiFCXocNtpmZ3ZPNfD7P/CMCUItPDjroIB65
+	 B81r0gc0Fy7XGz997/9EhgLDwruWFf/Q6aqYWbEVM6EtHxxN3ZsHgVYhwbgOGc6lg9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=iS8UbkJO;
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hCWz8BYO;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E818606A31F;
-	Mon, 28 Dec 2026 16:23:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E818606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86B25606A682;
+	Mon, 28 Dec 2026 16:23:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=iS8UbkJO
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version:
-	Content-Type; bh=cYlyP5xiSPp1KHiTjJQF65+KQagJQRmpw98bSBBzBUQ=;
-	b=iS8UbkJOC3B/TueW3M6+WR9LsfgukDD7Fsaf0/5ITmpZuKDZMjjfCdckebGk5S
-	LqPPaKvDwk+mezoqNnOQAMX5YLQMZHGDSD3vdxYj6wjINL5hlIbJAkSOu/tBjV0H
-	4MkHJcV3pdYDyk83CQTmzSPMPPoo3pduvQlPILEbMKXf4=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wD3V2X3jDJr7DV0RQ--.25976S2;
-	Tue, 29 Dec 2026 00:23:19 +0800 (CST)
-From: River Zhou <riverzhou2000@163.com>
-To: vikash.garodia@oss.qualcomm.com
-Cc: dikshita.agarwal@oss.qualcomm.com,
-	abhinav.kumar@linux.dev,
-	bod@kernel.org,
-	mchehab@kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2 0/1] media: iris fixes for SM8250
-Date: Tue, 29 Dec 2026 00:23:18 +0800
-Message-ID: <river-v2-08-media-cover-20261228@163.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hCWz8BYO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F8BF1F000D9;
+	Mon, 28 Dec 2026 16:23:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798475026;
+	bh=0Hk7ldU9VroBQst4KT7Y0y1FWFh3GH04r2FJn7qZ3HM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=hCWz8BYOgUMipenCwsv6Aq+wOdrnWp4c8gwto/3cp62uB89KyabUn2ae7zjhboytl
+	 YYqYSAJbKN6U7Jc+O2OUCgQ5RVTdBYHM83b+/XKj+57kMYJMORQLVJiz8A02WsIEL5
+	 GdJBdtzln+f9zJaUwSn9bDSWgqh7ckOZUlgHh5XCN0uTaXW1qHUr7SlCzRRTSTVN2n
+	 xgb/9PsTu/8b4SIRnOj2HwBqkEk0g/AQnHA0rpKfEb+Cg2o0UmdbsVyF1CUhasz3yF
+	 tLGXwplSeH9XQxv/j/Vl/7Na/4GklvZB/72kO+OslPHYgGkXepo2ctUtbQeVNU5tGb
+	 cuuUwosFwSL6Q==
+Date: Mon, 28 Dec 2026 18:23:38 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
+Cc: robin.murphy@arm.com, joro@8bytes.org, will@kernel.org,
+	Sibi Sankar <sibi.sankar@oss.qualcomm.com>, logang@deltatee.com,
+	krzysztof.karas@intel.com, sebastian.brzezinka@intel.com,
+	joerg.roedel@amd.com, iommu@lists.linux.dev, stable@vger.kernel.org
+Subject: Re: [PATCH] iommu/dma: Only restore the scatterlist entries that
+ were prepared
+Message-ID: <20261228162338.GA20225@unreal>
+References: <20261224064103.3521954-1-gopikrishna.garmidi@oss.qualcomm.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,25 +59,35 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3V2X3jDJr7DV0RQ--.25976S2
-X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxUcasjUUUUU
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7BjIzGsyjPiQaQAA3k
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261224064103.3521954-1-gopikrishna.garmidi@oss.qualcomm.com>
 
-This is v2 of the River-authored series. v1 was missing
-Signed-off-by and had checkpatch issues; v2 adds the
-Signed-off-by, commit descriptions and checkpatch style fixes.
-checkpatch --strict reports no errors, warnings or checks.
-Please disregard v1.
+On Wed, Dec 23, 2026 at 10:41:03PM -0800, Gopikrishna Garmidi wrote:
+> iommu_dma_map_sg() stashes the IOVA offset and length of each entry in
+> its DMA fields and adjusts offset and length in a first pass. When that
+> pass fails part way (P2PDMA not supported, or a length overflow),
+> __invalidate_sg() is still run over all nents entries, and it adds
+> sg_dma_address() back to s->offset and replaces s->length with
+> sg_dma_len() for every one of them.
+> 
+> Entries the pass never reached still hold whatever the caller left in
+> their DMA fields. For a list that was mapped and unmapped before, that
+> is the old IOVA and length, so the caller gets back a list with
+> corrupted offsets and lengths.
+> 
+> Restore only the entries that were modified.
+> 
+> Fixes: 30280eee2db1 ("iommu/dma: support PCI P2PDMA pages in dma-iommu map_sg")
+> Fixes: 1c8f6308e557 ("iommu/dma: Catch scatterlist length overflows")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
+> ---
+> Found by reading the code with the help of an LLM.
 
-This is a corrected series containing only patches authored by River Zhou.
-The earlier mixed-author series was withdrawn.
+It is overly optimistic to expect some entries to remain valid after mapping
+part of an SG fails. iommu_dma_map_sg() is called by dma_map_sg_attrs(),
+which returns 0 for nents, the number of valid entries. Callers can no
+longer do anything with this SG.
 
-media: iris fixes for SM8250
-
-Testing was done on Lenovo Legion Y700 Gen1 (TB-9707F, SM8250-AC)
-with Linux 7.3.11 and the corresponding board support.
----
-
+Thanks
