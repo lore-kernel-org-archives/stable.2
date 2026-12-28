@@ -1,57 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.97
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798473689;
-	b=NdgD4DAeFTWbJESqCRwy6hJFYwNv82yAm7qgaBJ0cTjGjkq/opsGaUts3dO8izaX1dxu
-	 YgUJy9iudQLGoi+FQSOtJ39vThVyQvTa8bx4rSzkHuQ67aZ5cr8WnOvRtgT2qoGEY8ow+
-	 1XeFehjeLCoThox/fkZIrD9WF+qAna+IFZoFXMfTTP6ATQOeqABNiHRnTxTLAUBbAInNa
-	 uFMpja8M64QvCQ6OIUg7NSrZ6UWGqDY4ro8x4863P4nl/X1r1ppKdyYMFBTFlH59knz/4
-	 JZuA6b0mLg27a7/euBLW3kbqNi/5btUf/ynMzhu6cgS9CKFKgwttiwFtVh7tx+okZTg==
+	t=1798474282;
+	b=Jyt8oDfTvn/CWgZYGfzKVlpbIB5C1DmceuzNcjc3cLCZzJpT8tRLvJCKUhQZZR6TWQyq
+	 R6pQPN3Z2icNDY3pwIyIJ0/9LKPG/7QgR9cFrZh0aUR+WbkEzM8aeWPrNQmQV11sXCIK6
+	 3QsPz1ZsS+CNLa7nZQEM2le65SvEqPlctdewRuirqAfDhu75hk4Gct58h7Q5tFGHd5nti
+	 e6eWaoTmzUxYjbb1vBwMsu2aaX9S+b2+s83We6RVD1MDw3tmTyj9E8vjxMx+tOMQoh94c
+	 AzXNDlALbpZGDedfdMvxczfpyNDKJMrkkWUOFajEq8Fs9fh9PCl5/9rXZrau9z05JpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798473689;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=kdThVbMaJU7X5ViB9VhYuouPWbdN86iL1Bf90r1ZP+k=;
-	b=3BHb4+cw1Pay2ZxnX3frhePsM4BeqjI3jck0X3OXObRZw0dh2OophKE4u+nW3S9rJdPT
-	 7WOFv9BgIwwUXTLrbq1+kqMz4OI1+JKfwXwZNIKs+0lgmBHMRmNEX9lfbQ1hvs5Dm2068
-	 xD2+3bokWQYkHIwqNiwe6JDldVKtfJ22ZkUA8n6grPnPZa7y9wwWCgVL+9OVursjLrHrP
-	 aXsK4+LWz6uogo6zqxzJMO8D6bhqurkq7VpYMP3rskEeXxYmbhtTEYFScZAA6lM6I0iaD
-	 YBX2J9i4AqUoyPNPHVIVD1xF1IRp6yXWL3L+V1osFcyyek3DbWC+76BLu+ltodqmJdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798474282;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=QvjCrnqogli/7Ux/c12oYKj2nU6WiwdyfIFeQugJCPs=;
+	b=mT1WcfKMzvpyA5VNI8+Qsng0NWoOR/wz7vpv+iKXFPNzdF58QFXM81PyNkJkMJIhUds1
+	 GqsPwJ1Ar+8CAjRCWfUjSUp4Ktu3O6HMDom7B4+htRZWazMzeTl8PoeNd4Mf3IJb4x8gV
+	 7xlvDxSh/at9yphzyf/Kb+XqR0mMYC2ITQeosTUSAHDTJDixGNe5EKHXoSY7sdY8JMUFn
+	 jsh9Fn5fpIItZibqNZJ/2ov6ISuD8/80gPpjn6UwauBtKwJYKEvr9cB0kX6ucVKToGluI
+	 1zyFWZPNICsOCz/oJvCGrZFnYfu7blRAdSXm14vSu0aw+gHnYukYtF+bAaZ315r2GJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=cZ8EkIgI;
-	arc=none smtp.remote-ip=79.135.106.97
-Received: from mail-10697.protonmail.ch (mail-10697.protonmail.ch [79.135.106.97])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=AAySqBFS;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89643606A31F
-	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 16:01:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89643606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C628C606A31F;
+	Mon, 28 Dec 2026 16:11:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C628C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=cZ8EkIgI
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1798473686; x=1798732886;
-	bh=kdThVbMaJU7X5ViB9VhYuouPWbdN86iL1Bf90r1ZP+k=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=cZ8EkIgIom9fI9AYP8JvuGail6xvBSLcqcXGOcfs+BDHLC2MFnV+nEwiGkYROuHcL
-	 o72akT3uh+9rRk2IyWMe/VSIpAODP61P5k7zEbFK6mlDQR1KTvNJgILvQFGkxcJ5Ai
-	 jRy5brz3wWquem0hD2AGU/oBiATrMSZJ1J/Vp2cLzylRlohs6N23ybl5TydbSxqXqk
-	 sdwuzByGzpIebAgvt4Tnt2owxVDhS4q5gMAbNXWFCM3HmXJEUtMTOZKGa0SqlJmY8P
-	 +VqrECRa0Q2N39R8wOcCvBuJZGQlf9KB6Vuu1pV+U130P5/6zTTnFnwnTll8YDUUWP
-	 u6H1XD9ZcvMgQ==
-Date: Mon, 28 Dec 2026 16:00:52 +0000
-To: Karlos Abel <kabel@voidship.net>
-From: CKMz17 <CKMz17@protonmail.com>
-Cc: =?utf-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, Hans de Goede <hansg@kernel.org>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, Mark Pearson <mpearson-lenovo@squebb.ca>, Henrique de Moraes Holschuh <hmh@hmh.eng.br>, "Derek J. Clark" <derekjohn.clark@gmail.com>, Rong Zhang <i@rong.moe>, "platform-driver-x86@vger.kernel.org" <platform-driver-x86@vger.kernel.org>, "ibm-acpi-devel@lists.sourceforge.net" <ibm-acpi-devel@lists.sourceforge.net>, "linux-input@vger.kernel.org" <linux-input@vger.kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, "stable@vger.kernel.org" <stable@vger.kernel.org>, "sashiko-bot@kernel.org" <sashiko-bot@kernel.org>, "regressions@lists.linux.dev" <regressions@lists.linux.dev>
-Subject: Re: [PATCH] platform/x86: thinkpad_acpi: Sync initial switch states
-Message-ID: <2k2eIBI1Roojs3A6fAVtqh770YbDkNe2pFFD2h7ldMmKV7KcQt6c6DvO5nRbOrbVnPtgue5Jw7uZzpkw1z9m-edJsk1fHvO2EAKI4mmb3Ok=@protonmail.com>
-Feedback-ID: 244945115:user:proton
-X-Pm-Message-ID: 482df925f7b3236abacafd5236d118c8416fe8d2
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=AAySqBFS
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version:
+	Content-Type; bh=QvjCrnqogli/7Ux/c12oYKj2nU6WiwdyfIFeQugJCPs=;
+	b=AAySqBFSNTOp907OsGolkCcp4aDHX1XwT6fiHUzsPeBw66SNeFOVKtSkz2pw2U
+	JS8ZHHDhFTsMpji1gkB2nxrSqlOTvfeq16uuHD6CYag17gJs8aIOLittvyYEGpco
+	zi2PGDfHEmBk6w4upPLsbg6OuAEHCFWfG1roGwGhKQTnQ=
+Received: from localhost.localdomain (unknown [])
+	by gzsmtp4 (Coremail) with SMTP id PygvCgA3IJPwiTJr7KAMOg--.4187S2;
+	Tue, 29 Dec 2026 00:10:26 +0800 (CST)
+From: River Zhou <riverzhou2000@163.com>
+To: maarten.lankhorst@linux.intel.com
+Cc: mripard@kernel.org,
+	tzimmermann@suse.de,
+	airlied@gmail.com,
+	simona@ffwll.ch,
+	robin.clark@oss.qualcomm.com,
+	linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2 0/3] drm/msm: fixes and C-PHY dual-DSI support for SM8250
+Date: Tue, 29 Dec 2026 00:10:24 +0800
+Message-ID: <river-v2-01-drm-msm-cover-20261228@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,37 +68,25 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PygvCgA3IJPwiTJr7KAMOg--.4187S2
+X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxU2K9aUUUUU
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7BIGCmsyifI7qwAA3A
 
-Hi,
+This is v2 of the River-authored series. v1 was missing
+Signed-off-by and had checkpatch issues; v2 adds the
+Signed-off-by, commit descriptions and checkpatch style fixes.
+checkpatch --strict reports no errors, warnings or checks.
+Please disregard v1.
 
-This is a reply to the patch at
-https://lore.kernel.org/r/20261014014409.14579-1-kabel@voidship.net/
-sent as a new thread because my webmail can't set In-Reply-To.
+This is a corrected series containing only patches authored by River Zhou.
+The earlier mixed-author series was withdrawn.
 
-I hit this on my ThinkPad with 6.18.68 (Arch linux-lts), which already
-has the backport of c1d13bfdb9c7 ("Input: always accept EV_SYN in
-input_event()"). Radios soft-blocked at boot get unblocked once per
-boot. Xorg sets the keyboard LEDs after login, and that first
-SYN_REPORT delivers the stale SW_RFKILL_ALL=3D1 to rfkill-input.
+drm/msm: fixes and C-PHY dual-DSI support for SM8250
 
-I tested the same fix, an input_sync() right after the initial switch
-reports, on 6.18.68 with rfkill.master_switch_mode=3D0 removed from the
-command line. Writing one SYN_REPORT to the "ThinkPad Extra Buttons"
-device from a text console no longer returns anything, and Bluetooth
-stays blocked after login. Without the fix the same write returns
-EV_SW SW_RFKILL_ALL 1 and Bluetooth gets unblocked.
+Testing was done on Lenovo Legion Y700 Gen1 (TB-9707F, SM8250-AC)
+with Linux 7.3.11 and the corresponding board support.
+---
 
-The input core change is in mainline now, so this patch can go in on
-its own. Could it be applied? It already has the Fixes: tag and the
-stable Cc.
-
-I used an LLM for the analysis and the reproducer. The test ran on my
-laptop.
-
-#regzbot introduced: 0cd587735205
-#regzbot title: thinkpad_acpi: stale switch event unblocks radios
-#regzbot fix: platform/x86: thinkpad_acpi: Sync initial switch states
-
-Thanks
