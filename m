@@ -1,63 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.189.189.57
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798433619;
-	b=wLKbdH1pH7VDWocTYmS9JnBw5Tb4W3ltBDoIDhVXyBnciKM7br2WCcSd9tyTDD4V++RC
-	 kxbbpOlIbsnYT601APdNQdrCUeGkOgzr4Mcij67pmUwuAVtnTNSlyV9tdxttTW7NmtaoR
-	 Y+XKDpVoRHadCJNM3R4G4z9YkpVHsZmT0GQbiigRC7C231t90qs/nU8+iyN5K29tvu6Qc
-	 1XSmIVPhljnEBv8bK8TBQBca9uipPuw0Rao7hfVYWJ4vjCwxgM2dVTz6h6FAjZNULHLF1
-	 OoqGR87WamedTaROO6mO9GuL7Kxs/XJOP1ijAJfElcxU+bFenN1zf5J7takrFBx8djg==
+	t=1798434771;
+	b=nXglruB2b01VEHE0xIDCekS6Wzm/Emp4HWhmlA+dwyexWuo9FPijzlDLnghySw+41x1S
+	 +GzJEhlh/YDyscuRuRDNUVI8/kqZdLnsoxZat24U2qRnb7tc2yOqJE2odgCUawWmcIFoi
+	 1K1L1b3EfmLwNFrBx5pAC1PojzYV5HMGvefT2sPsqSuJAUHNKUdydUzG7+ACfRO8FXFlE
+	 qRtEQeXoQI9q72pbPhc9Ded+0fgvLyClvGVYtXoe5LGR6pgnkpiUjmHoH0d9Wzz7OzZkJ
+	 1rKtO3e24c9S8wMvLr2sAstPKb8cw5pIIHeoPylR640FSNUEKqY+cnKgDk6cMksJc1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798433619;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=jguIlTf4K9yl46a/PkWzo6uhiMFVePhvbukd8F08eZE=;
-	b=2Nhye3DUs5lgXf32o/ekUfT0E6/zv1E8FR0agxm6CqHwY60SXO130XEZ23JHno8seluy
-	 mXYM721drDGB9Blu/JnqsUMlFqG9njcd9FZDWSkUfld2qf4cqvW56fLtjrFQ5D+Hz6t9+
-	 QRrdmqJkHjqe3snT8V56R9fbOrRGXMNbBqtqHfGyXRJ9zsdsNHboyQArJXnKsCplC1Apz
-	 pV1x8vnjf3ac7FGaikH5OPus19W22sHqyUkcHKbXj5dgO10Mz2U3e7V17pM2w7JGm7LHu
-	 gakvF7B/YLQt3G9JQ8Eg3aYjeRta2hnohiWXPmNF3JU/yCmsWxVyEe6WxURYs6naoAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798434771;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=Ypim/7cee+zv/+nq/7vPtg+r3gtq9Wma9H9HE9PqQCQ=;
+	b=L38UQwgR0k+vTVQVMFQxIdC0M9tB897SLJ5ZCArThxFUCURRVFYMO1mQqdYMteQlw4j/
+	 MuCcy72OzWngHjXc042dkc7Gkam6Pf/0Q+DI1m1ThyyTAFscjgNjdm9MqJfpDwXoAG2C4
+	 vH6Nq4XLXb4MOCn5jZjFQ9HkYYCE3CoQiq8IEliifRYHsIbDo8XB52dltcrxbCTrOtISz
+	 4WMzKVbaTw9Sw7vf6mZQH+1U35shDDdrh6D7HjNo3EBXUEBo6txZ5GgFVd8EvlKw3B4st
+	 rEE+nQU91m1Rx7uMbisil9vzUe9HXn1pfAoNTMy1NeWmZIogOd9wJcHO+oCBPXMad4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ten.jp;
-	spf=pass smtp.mailfrom=ten.jp;
-	dkim=pass header.d=ten.jp header.i=@ten.jp header.a=rsa-sha256 header.s=hina header.b=myAuDgXj;
-	arc=none smtp.remote-ip=103.189.189.57
-Received: from b.same.jp (b.same.jp [103.189.189.57])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IxRE8fKX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9129606A682;
-	Mon, 28 Dec 2026 04:53:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9129606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ten.jp
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ten.jp
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C63D606A31F;
+	Mon, 28 Dec 2026 05:12:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ten.jp header.i=@ten.jp header.a=rsa-sha256 header.s=hina header.b=myAuDgXj
-Received: from b.same.jp (localhost [127.0.0.1])
-	by b.same.jp (HAKO) with ESMTP id 2DFF9164CED;
-	Mon, 28 Dec 2026 13:53:37 +0900 (JST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ten.jp; h=cc:cc
-	:content-transfer-encoding:date:from:from:in-reply-to:message-id
-	:mime-version:references:reply-to:subject:subject:to:to; s=hina;
-	 bh=jguIlTf4K9yl46a/PkWzo6uhiMFVePhvbukd8F08eZE=; b=myAuDgXjeKZZ
-	MKxaDsOtq5z9iarRTOtVb3sH3uUehaEu9h7QFrmiBtcGjzpZuEPeYhnaJYD84Mu1
-	F54z69fkPmuOEoSY0tX1Lc+saHvj7oi/7+fwl3iFvjSx2s1VopeQQCP1UCvRYrID
-	4M1w7+yX/1qMI6KOr7G85iVAZzA/P0Cu70HJRZz5U0dgj6P99EDDK8inJvgGOpvP
-	/b0Pcy4ZFm8x+Cw09qVDESAXp8we0onP56HRU/GM7rWApVafrg1C9H9HypJ+XBFQ
-	qmoAOesOhhHRpRn4XZ7+ggJZb08fh3lSgihR3KXp+kU2lzt153IRH9in0Kp0Ahio
-	T2NX/VSEQg==
-From: Haru Yang <haru@ten.jp>
-To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
-Cc: Marcin Sznurkowski <kerszx@gmail.com>,
-	ntfs3@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 2/2] fs/ntfs3: do not expose old data when a mapped file grows
-Date: Mon, 28 Dec 2026 13:53:03 +0900
-Message-ID: <20261228045304.36608-3-haru@ten.jp>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261228045304.36608-1-haru@ten.jp>
-References: <20261228045304.36608-1-haru@ten.jp>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IxRE8fKX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD4971F000D9;
+	Mon, 28 Dec 2026 05:12:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798434770;
+	bh=Ypim/7cee+zv/+nq/7vPtg+r3gtq9Wma9H9HE9PqQCQ=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=IxRE8fKXiJoHctqpj1SShGtRpaOdN79nxH5ljsa9Glk0+DJ4tL7mm4KAKFjM7KAvM
+	 U5faPN8AVDhd2GCuHXeE0tSJ65ydSsak4R6h4Dwo2tjUbYLS8PPWC2bUoTsgVYnmK0
+	 YRfQ/zXCNuDPvcgkZgGX/55O5waJmzKGjt7pZUuHzP4vjMII+lTvOQSg8N/UtrE+LE
+	 THS+DunKVegTPJcOztmAKdRt695x9Cl/nnNHse+QZ0BXmU5artrjyAPDUvr2aQR0y4
+	 3QJq9u8h6ZmINMcDfPLQNR/eSyxyloRinUkwKtYhfdrIPiTC9EQmsIlzplM6w3WGUA
+	 Kq17AtGYGGDGQ==
+Content-Type: multipart/mixed; boundary="===============8142006705280487511=="
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -67,180 +49,127 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Message-Id: <a7e97d45e5b91b363c9b38e672de61914cb0e3364969973ada45330a4b7de4c4@mail.kernel.org>
+In-Reply-To: <179843191967.388.7807124409604389024.unix-bpf-wait-data-v2@b4>
+References: <179843191967.388.7807124409604389024.unix-bpf-wait-data-v2@b4>
+Subject: Re: [PATCH bpf v2] unix/bpf: fix wait loop and ingress_skb check in unix_bpf_recvmsg()
+From: bot+bpf-ci@kernel.org
+To: luob87709@gmail.com,john.fastabend@gmail.com,jakub@cloudflare.com,jiayuan.chen@linux.dev,kuniyu@google.com,davem@davemloft.net,edumazet@kernel.org,kuba@kernel.org,pabeni@redhat.com,horms@kernel.org
+Cc: netdev@vger.kernel.org,bpf@vger.kernel.org,linux-kernel@vger.kernel.org,stable@vger.kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Mon, 28 Dec 2026 05:12:48 +0000 (UTC)
 
-ntfs_filemap_close() raises i_valid to the end of the mapping, but only
-the part of the file that existed at mmap() time has been zeroed. If a
-file is mapped while it is empty, then made longer with ftruncate() or
-fallocate() and unmapped, all of it counts as written and shows what the
-disk held there before:
+--===============8142006705280487511==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-  fd = open("f", O_RDWR | O_CREAT, 0600);
-  p = mmap(NULL, 1 << 20, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
-  ftruncate(fd, 1 << 20);
-  munmap(p, 1 << 20);
-  /* after a remount, f has 1 MiB of old clusters */
+> unix/bpf: fix wait loop and ingress_skb check in unix_bpf_recvmsg()
 
-So anybody who can write to the volume can read deleted files. Also, what
-is stored through the mapping is lost if fsync() is called before munmap()
-and the system goes down then, as i_valid is still 0.
+TL;DR: In unix_msg_wait_data(), an skb still in transit to a sockmap verdict
+program may make unix_bpf_recvmsg() fall back to __unix_recvmsg(), where a
+blocking recv() could sleep indefinitely or bypass the verdict.
 
-Do not raise i_valid in ntfs_filemap_close(). mmap() has already done it
-for the size at that time. When a file that has been mapped shared grows,
-zero the new part. Do this under the invalidate lock, so that no page of
-it can be faulted in and written before it is zeroed. For the same reason
-ntfs_setattr() must not set the new i_size before the lock is taken, so
-call truncate_setsize() only when the file shrinks.
+> diff --git a/net/unix/unix_bpf.c b/net/unix/unix_bpf.c
+> --- a/net/unix/unix_bpf.c
+> +++ b/net/unix/unix_bpf.c
 
-rw_mapped is set before mmap() reads i_size, and tested after the size has
-changed. mapping_writably_mapped() is not enough, as it only counts the
-mapping after ->mmap_prepare().
+[ ... ]
 
-mremap() can still make a writable mapping longer without calling
-->mmap_prepare(). So far ntfs_filemap_close() raised i_valid for that part
-as well, which kept what was stored there but also showed old data. Now
-i_valid stays, and what is stored there is lost. So this patch needs
-"ntfs3: prevent expansion of writable mappings" by Marcin Sznurkowski,
-which makes mremap() refuse it.
+>  static int unix_msg_wait_data(struct sock *sk, struct sk_psock *psock,
+> -			      long timeo)
+> +			      long *timeo)
+>  {
+>  	DEFINE_WAIT_FUNC(wait, woken_wake_function);
+>  	struct unix_sock *u = unix_sk(sk);
+>  	int ret = 0;
+>  
+> -	if (sk->sk_shutdown & RCV_SHUTDOWN)
+> -		return 1;
+> +	if (unix_sk_has_data(sk, psock) || unix_rx_done(sk))
+> +		return 0;
 
-Two older cases remain: a write() that stops halfway leaves i_size beyond
-i_valid, and a mapping that becomes writable with mprotect() has not
-raised i_valid. What is stored there is lost at munmap().
+With a stream_verdict or skb_verdict program attached, can an skb in
+sk->sk_receive_queue be in transit to the verdict program here, so that
+returning 0 sends the caller to __unix_recvmsg() and the reader sleeps there?
 
-Found with Claude.
+The sender queues the skb, drops the state lock and then calls sk_data_ready(),
+which is sk_psock_verdict_data_ready().  Its read_skb callback takes u->iolock
+to dequeue the skb and move it to psock->ingress_msg:
 
-Fixes: 099ef9ab9203 ("fs/ntfs3: implement iomap-based file operations")
-Cc: stable@vger.kernel.org
-Signed-off-by: Haru Yang <haru@ten.jp>
+unix_stream_sendmsg():
+	__skb_queue_tail(&other->sk_receive_queue, skb);
+	spin_unlock(&other->sk_receive_queue.lock);
+	unix_state_unlock(other);
+	READ_ONCE(other->sk_data_ready)(other);
+
+unix_stream_read_skb():
+	mutex_lock(&u->iolock);
+	spin_lock(&queue->lock);
+	skb = __skb_dequeue(queue);
+
+unix_bpf_recvmsg() holds u->iolock from the entry check, through
+sk_msg_recvmsg(), up to this new unix_sk_has_data() test.  A sender that
+queues in that window blocks on the iolock, and its skb stays visible in
+sk_receive_queue.
+
+Before this patch, finding unix_sk_has_data() true on entry made
+unix_msg_wait_data() return 0 and unix_bpf_recvmsg() return -EAGAIN.  Now it
+returns 0 and unix_bpf_recvmsg() takes the fallback:
+
+	if (sk_psock_queue_empty(psock)) {
+		mutex_unlock(&u->iolock);
+		sk_psock_put(sk, psock);
+		return __unix_recvmsg(sk, msg, len, flags);
+	}
+
+Once the iolock is dropped, the blocked sender dequeues the skb, runs the
+verdict and queues the data to ingress_msg:
+
+sk_psock_skb_ingress_self()
+  sk_psock_skb_ingress_enqueue()
+    sk_psock_data_ready()
+
+The reader in __unix_stream_recvmsg() -> unix_stream_read_generic() then finds
+sk_receive_queue empty and sleeps in unix_stream_data_wait(), which wakes up
+only when the tail changes:
+
+	tail = skb_peek_tail(&sk->sk_receive_queue);
+	if (tail != last ||
+	    sk->sk_err ||
+	    (sk->sk_shutdown & RCV_SHUTDOWN) ||
+	    signal_pending(current) ||
+	    !timeo)
+		break;
+
+sk_psock_data_ready() wakes it, but read_skb has already dequeued the skb, so
+the tail is still NULL and the reader sleeps again.  Later messages follow the
+same enqueue, read_skb dequeue and ingress_msg sequence.  A blocking recv()
+without SO_RCVTIMEO would then stay asleep until a signal arrives, while data
+piles up in ingress_msg where the native path cannot see it.  Dgram sockets
+behave the same way, since __unix_dgram_recvmsg() loops in
+__skb_wait_for_more_packets() until queue->prev changes.
+
+If the reader wins the iolock instead, unix_stream_read_generic() reads the skb
+straight from sk_receive_queue and bypasses the verdict program (SK_DROP or
+redirect).  In the old code that window returned -EAGAIN.
+
+The commit message names this hazard as the reason for handling sk_err under
+the iolock ("end up sleeping in __unix_recvmsg() where sockmap ingress data is
+not visible").  Doesn't this early return add another route into the same
+hazard for data that arrives right after sk_msg_recvmsg()?
+
+The comparison with tcp_bpf and vsock_bpf also doesn't seem to carry over,
+since AF_UNIX dequeues for the verdict in a separate u->iolock section after
+the enqueue, so the reader can see the in-transit skb while holding the lock.
+
+Should the sk_receive_queue part of unix_sk_has_data() be excluded when a
+verdict program is attached, or should the loop keep waiting while ingress_msg
+is empty and the queued skb is pending verdict processing?
+
+
 ---
- fs/ntfs3/file.c    | 67 ++++++++++++++++++++++++++++++++++++++++++++++--------
- fs/ntfs3/ntfs_fs.h |  2 ++
- 2 files changed, 59 insertions(+), 10 deletions(-)
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
 
-diff --git a/fs/ntfs3/file.c b/fs/ntfs3/file.c
-index 5fca8da..c26352d 100644
---- a/fs/ntfs3/file.c
-+++ b/fs/ntfs3/file.c
-@@ -356,19 +356,51 @@ static void ntfs_zero_tail(struct address_space *mapping, loff_t from)
- 	folio_batch_release(&fbatch);
- }
- 
-+/*
-+ * i_valid is not raised here: nobody has zeroed what is behind it, and the file
-+ * would show what the disk held there before.  It covers the mapping already,
-+ * see ntfs_file_mmap_prepare() and ntfs_grow_mapped().
-+ */
- static void ntfs_filemap_close(struct vm_area_struct *vma)
- {
- 	struct inode *inode = file_inode(vma->vm_file);
-+
-+	ntfs_zero_tail(inode->i_mapping, ntfs_i(inode)->i_valid);
-+}
-+
-+/*
-+ * ntfs_grow_mapped - Make a file longer that may be mapped.
-+ *
-+ * A mapping made before the file was this long can store there from now on,
-+ * and only up to i_valid is it kept: zero what the file gains, before anybody
-+ * can have a page of it.  The caller holds the inode's lock.
-+ */
-+static int ntfs_grow_mapped(struct inode *inode, loff_t new_size)
-+{
-+	struct address_space *mapping = inode->i_mapping;
- 	struct ntfs_inode *ni = ntfs_i(inode);
--	u64 i_size = i_size_read(inode);
--	u64 from = (u64)vma->vm_pgoff << PAGE_SHIFT;
--	u64 to = min(i_size, from + vma->vm_end - vma->vm_start);
-+	loff_t old_size = i_size_read(inode);
-+	int err;
- 
--	if (ni->i_valid < to) {
--		ni->i_valid = to;
--		mark_inode_dirty(inode);
-+	filemap_invalidate_lock(mapping);
-+
-+	err = ntfs_set_size(inode, new_size);
-+	if (err)
-+		goto out;
-+
-+	/* Pairs with ntfs_file_mmap_prepare(): it sees the size, or we it. */
-+	smp_mb();
-+	if (!READ_ONCE(ni->rw_mapped) || is_compressed(ni))
-+		goto out;
-+
-+	err = ntfs_extend_initialized_size(NULL, ni, new_size);
-+	if (err) {
-+		truncate_setsize(inode, old_size);
-+		ntfs_set_size(inode, old_size);
- 	}
--	ntfs_zero_tail(inode->i_mapping, ni->i_valid);
-+out:
-+	filemap_invalidate_unlock(mapping);
-+	return err;
- }
- 
- /* Copy of generic_file_vm_ops. */
-@@ -417,6 +449,13 @@ static int ntfs_file_mmap_prepare(struct vm_area_desc *desc)
- 		file->f_ra.ra_pages = 0;
- 	}
- 
-+	if (vma_desc_test(desc, VMA_SHARED_BIT) &&
-+	    vma_desc_test(desc, VMA_MAYWRITE_BIT)) {
-+		WRITE_ONCE(ni->rw_mapped, true);
-+		/* Pairs with ntfs_grow_mapped(). */
-+		smp_mb();
-+	}
-+
- 	if (rw) {
- 		u64 from = (u64)desc->pgoff << PAGE_SHIFT;
- 		u64 to = min_t(u64, i_size_read(inode),
-@@ -656,7 +695,9 @@ static long ntfs_fallocate(struct file *file, int mode, loff_t vbo, loff_t len)
- 			/*
- 			 * Allocate clusters, do not change 'valid' size.
- 			 */
--			err = ntfs_set_size(inode, new_size);
-+			err = mode & FALLOC_FL_KEEP_SIZE ?
-+				      ntfs_set_size(inode, new_size) :
-+				      ntfs_grow_mapped(inode, new_size);
- 			if (err)
- 				goto out;
- 		}
-@@ -740,14 +781,20 @@ int ntfs_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
- 		newsize = attr->ia_size;
- 
- 		if (newsize != oldsize) {
--			truncate_setsize(inode, newsize);
-+			if (newsize < oldsize)
-+				truncate_setsize(inode, newsize);
- 
--			err = ntfs_set_size(inode, newsize);
-+			err = newsize > oldsize ?
-+				      ntfs_grow_mapped(inode, newsize) :
-+				      ntfs_set_size(inode, newsize);
- 			if (err) {
- 				i_size_write(inode, oldsize);
- 				goto out;
- 			}
- 
-+			if (newsize > oldsize)
-+				pagecache_isize_extended(inode, oldsize, newsize);
-+
- 			ni->std_fa |= FILE_ATTRIBUTE_ARCHIVE;
- 			ni->ni_flags |= NI_FLAG_UPDATE_PARENT;
- 			inode_set_mtime_to_ts(inode,
-diff --git a/fs/ntfs3/ntfs_fs.h b/fs/ntfs3/ntfs_fs.h
-index 16e7eab..734ed90 100644
---- a/fs/ntfs3/ntfs_fs.h
-+++ b/fs/ntfs3/ntfs_fs.h
-@@ -371,6 +371,8 @@ struct ntfs_inode {
- 	 * Usually i_valid <= inode->i_size.
- 	 */
- 	u64 i_valid;
-+	/* A shared mapping that may write was made, see ntfs_grow_mapped(). */
-+	bool rw_mapped;
- 	struct timespec64 i_crtime;
- 
- 	struct mutex ni_lock;
--- 
-2.47.3
-
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/52225416519
+--===============8142006705280487511==--
