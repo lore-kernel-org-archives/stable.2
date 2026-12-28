@@ -1,48 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798439421;
-	b=RdK06Z2fWJjrMGqJ2AQ2WkKcVrEn2XSDYKNeRUT+q77l6qvJHJSBiJQMrQyu3VBRTx9b
-	 nzzcTT+63KkvmUV3F2oOHvmx2kLKdk02RciQgn01rIuGA5qIVSTfhMkF0Iko2uaVl3ZGf
-	 l7iRK4l9tTmQZ0X/qCI8YkiCnwjol9ofIpUG3DtmI1dB18ASfC9VrplMpHbmQm0kawvpp
-	 O0fskBJ1AGQFDV8S/n2U16X8/gYOsXn6JjlSFU0ILuzCXojh0UYbjJuUO8ORrH3QadtyW
-	 Hz2PLphDg+EOKivBI2xY7O8dbtRZ1OUCRkVptvSyVQoTPss1BDZO/GN7fohwIgCh8Zw==
+	t=1798439425;
+	b=Lu1nHE7L1vub3bRagkNmsJkPUlmxmfwnLkp/FRuz1gS3TmellgAkDyPU4kkpjy0/u/Rq
+	 MTqH4uI+ZtK3P6I8w0PswlYS+1nWwdPN+bqAwTywhuURyzBk42LB2mfkW1tKIZavVbmpX
+	 5tYQvJASxfkBswW+eJkKkk0w5hV2JIimRtM/IssxY77QAFpGM4RWAg0LIoHCCH9QrOqnI
+	 puAmBIAC9Kz8CraU3G+UuNy+GQ+34BTl9W5o7WfNPBBAlNWb2nxACRbJlDM/gmzoK7vL6
+	 aC4limiESVnsOWLVZSKmJpPSvcmHogJ9gud529HO35uVlJ/DcXzd/utofEYsGgk08nA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798439421;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798439425;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=XTVxd7HRK6A7Gc1oEfMBo7EhjOFzu0fdW8mTW3wXoBE=;
-	b=J0oDo4V1IZr48iNpG3+plwfG7TKAsn1yVEQcFT2sSNRjXnvUUzwb3Ku19Y0JfMwYVFyY
-	 TRQKVUjgnNH2US3RNn0qYloVxQRK1aMuoJNBroNnwMKxuFlZ3oUOirwhNdHaz634+0QAH
-	 dtDGdfUx8CirB2a7YFZijVKNw3RL9cKsR2YgnpOEZw+2wtBIl/rA9wyJ4ptvsNuCaJyAa
-	 g57N/+PCeKY7wxVOpWOKjGui7QlHJErOqyqy2JErXyMrQE/wwjx/5QBYhnUlv6af5983A
-	 cd3JJ/3/O6h2tSMAgEfFm1ouVGIco1uvO6jL84jPNCQJWPgjOljQt8D3k41e7RtBGbg==
+	bh=ueO1/rl1G5spYrmTfbPKGHDRjFqr5fiGV7m2Ml4D/7w=;
+	b=Tpvi01s4St+RFK4la8qZRP+rXI9FblDy412Yc3CoI5IjCezxYykyeHbQ8m2am2ioQTbc
+	 zTCkPjkrH7D1lGZ33X9SJHcdjSxLCQlbb9BmXB7bBly2ko4BxVuTzPfvoxDdgw52z1lkh
+	 3ugIdKvM0bD76VtQmrse3HVJKvDKbrFF9759sUUCnSVo2tATlemlGFX4/8+g5tyzyGUVQ
+	 xmVhzn29lbI9jn5QXvfvD0Yc6SkKoPYioDartT5m35dLL8P4Wu2psWyeXsv3bEoybIE6p
+	 93MqU3w3jDMlaCmKIRHMcqnA1trJzaLHi806UzszbrKGde64eoLQnP5I4iPe+QMExqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Tq3h+1E+;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=N8UBIcAa;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3755260A261F;
-	Mon, 28 Dec 2026 06:30:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3755260A261F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21659606A31F;
+	Mon, 28 Dec 2026 06:30:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21659606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Tq3h+1E+
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=N8UBIcAa
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=XT
-	Vxd7HRK6A7Gc1oEfMBo7EhjOFzu0fdW8mTW3wXoBE=; b=Tq3h+1E+SDdEugxceN
-	t9pDkyzxltRp+DbcyFYcM446Q1lsV39Wnu9QJDIv1O8YHr0ey2y6BNKzoZ1Aqsso
-	OOA94yj//KvNU71fW93+hfIwzvPfB2lXWULbG/950OWEjVUPf3AboyfPwlc66+O9
-	6WnAcHUQwncWw2I7pUulLGRmA=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=ue
+	O1/rl1G5spYrmTfbPKGHDRjFqr5fiGV7m2Ml4D/7w=; b=N8UBIcAaj08GssEp4s
+	m+jqQctdhn13WMzjM8J1q/oj2ktSGUucgrkk5178IZawXXWy9s2P0YLYSnV5idsS
+	b+rSrgfcY/KZYeozQzwbA5BRtn8kc/7Iwx+98X+cG6ErtibMT0irGOWnTMrsSES1
+	Bh6otfFPenQvoNM1eBRwi6ec8=
 Received: from localhost.localdomain (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCgvCgAniaCMATJrY0hnOQ--.52210S4;
-	Mon, 28 Dec 2026 14:28:31 +0800 (CST)
+	by gzsmtp5 (Coremail) with SMTP id QCgvCgAniaCMATJrY0hnOQ--.52210S3;
+	Mon, 28 Dec 2026 14:28:30 +0800 (CST)
 From: River Zhou <riverzhou2000@163.com>
 To: maarten.lankhorst@linux.intel.com
 Cc: mripard@kernel.org,
@@ -67,9 +67,9 @@ Cc: mripard@kernel.org,
 	freedreno@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 2/13] drm/msm/dsi: do not gate the command DMA on a TE signal nobody provides
-Date: Mon, 28 Dec 2026 14:28:14 +0800
-Message-ID: <20261228062827.1604-2-riverzhou2000@163.com>
+Subject: [PATCH 1/13] drm/msm/dsi: phy 7nm: program the lane config for C-PHY and start the PLL
+Date: Mon, 28 Dec 2026 14:28:13 +0800
+Message-ID: <20261228062827.1604-1-riverzhou2000@163.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <01-drm-msm-cover-20261228@163.com>
 References: <01-drm-msm-cover-20261228@163.com>
@@ -83,60 +83,67 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCgvCgAniaCMATJrY0hnOQ--.52210S4
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Aw4kCF4fJr43uF1DZryDAwb_yoW8ur17pF
-	9FyryrArW0yFsrKr4UZ3W8Za48AasaqayxWFy3K3sxAw4UAFyUXryqk3s5Ka47JF1xCFWY
-	9F97tr9xGF1kAaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jdtxhUUUUU=
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6w-KzmsyAY-fwwAA3r
+X-CM-TRANSID:QCgvCgAniaCMATJrY0hnOQ--.52210S3
+X-Coremail-Antispam: 1Uf129KBjvJXoWxZr18ur48XFyxXr1kKF1rJFb_yoW5GrW5pF
+	y8Ka10yr98AF9rXa97Za45Ca4rA392q3ZayFnFgF95u3Z8Z348JrWY9a93K34Yy34fKF4j
+	yrWxAFZ8uF1qyFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jkeOJUUUUU=
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7A7KzmsyAY4UqwAA3P
 
 From: ShioUmiusi <i@seaslug.moe>
 
-dsi_ctrl_enable() sets DSI_TRIG_CTRL_TE unconditionally and, on 6G v1.2+,
-also DSI_TRIG_CTRL_BLOCK_DMA_WITHIN_FRAME. Nothing in the msm driver ever
-requests the panel's TE GPIO, so the first bit gates on a signal that is not
-connected, and the second makes the command DMA wait for a frame boundary.
+Two register writes are missing for a three-lane C-PHY link.
 
-While video mode is off there is no frame boundary to wait for, so every
-command transfer times out with -110 and the panel never receives its init
-sequence. Program the software DMA trigger alone.
+LANE_CFG1 is hardcoded to 0x84, which is a four-lane D-PHY mapping; the
+comment above it admits the value should be calculated. In C-PHY mode the
+bootloader programs 0x04, and with 0x84 only the leftmost part of the panel
+updates. Select by cphy_mode, leaving D-PHY on the existing value. This still
+does not derive the mapping from phy->lanes, but it stops actively breaking
+the mode the rest of the function already branches on.
+
+PLL_SYSTEM_MUXES is left at whatever the bootloader programmed. For a bonded
+dual-link setup it has to be 0xc0 before the PLL comes out of shutdown, with a
+short settle delay; leaving it alone leaves the bonded PLL unconfigured.
 
 Signed-off-by: ShioUmiusi <i@seaslug.moe>
 ---
- drivers/gpu/drm/msm/dsi/dsi_host.c | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+ drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/msm/dsi/dsi_host.c b/drivers/gpu/drm/msm/dsi/dsi_host.c
-index d92659d80..d21438a5b 100644
---- a/drivers/gpu/drm/msm/dsi/dsi_host.c
-+++ b/drivers/gpu/drm/msm/dsi/dsi_host.c
-@@ -880,14 +880,21 @@ static void dsi_ctrl_enable(struct msm_dsi_host *msm_host,
- 			DSI_CMD_DMA_CTRL_LOW_POWER);
+diff --git a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c b/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c
+index 5d805a797..43f9182a3 100644
+--- a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c
++++ b/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c
+@@ -1096,7 +1096,9 @@ static int dsi_7nm_phy_enable(struct msm_dsi_phy *phy,
+ 	data = DSI_7nm_PHY_CMN_CTRL_0_DIGTOP_PWRDN_B |
+ 	       DSI_7nm_PHY_CMN_CTRL_0_PLL_SHUTDOWNB;
+ 	writel(data, base + REG_DSI_7nm_PHY_CMN_CTRL_0);
++	writel(0xc0, phy->pll_base + REG_DSI_7nm_PHY_PLL_SYSTEM_MUXES);
+ 	spin_unlock_irqrestore(&pll->pll_enable_lock, flags);
++	ndelay(250);
  
- 	data = 0;
--	/* Always assume dedicated TE pin */
--	data |= DSI_TRIG_CTRL_TE;
+ 	/* Assert PLL core reset */
+ 	writel(0x00, base + REG_DSI_7nm_PHY_CMN_PLL_CNTRL);
+@@ -1110,9 +1112,17 @@ static int dsi_7nm_phy_enable(struct msm_dsi_phy *phy,
+ 	    (readl(base + REG_DSI_7nm_PHY_CMN_REVISION_ID0) & (0xf0)) == 0x20)
+ 		writel(0x04, base + REG_DSI_7nm_PHY_CMN_CTRL_4);
+ 
+-	/* Configure PHY lane swap (TODO: we need to calculate this) */
 +	/*
-+	 * No dedicated TE pin.
++	 * Configure PHY lane swap (TODO: we need to calculate this)
 +	 *
-+	 * The TE bit is set unconditionally, but nothing in the msm driver ever
-+	 * claims a panel TE GPIO, so that bit has no signal behind it. Combined
-+	 * with DSI_TRIG_CTRL_BLOCK_DMA_WITHIN_FRAME the command DMA then waits
-+	 * for a frame boundary that never arrives while video mode is off, and
-+	 * the transfer times out with -110.
-+	 *
-+	 * Keep only the software DMA trigger, which is what the bootloader
-+	 * leaves in this register.
++	 * The 0x84 below is a four-lane D-PHY mapping. This controller runs
++	 * three lanes in C-PHY mode, where the bootloader programs 0x04, and
++	 * with 0x84 no data reaches the panel. Until the value is actually
++	 * derived from phy->lanes and phy->cphy_mode, pick it by mode.
 +	 */
- 	data |= DSI_TRIG_CTRL_MDP_TRIGGER(TRIGGER_NONE);
- 	data |= DSI_TRIG_CTRL_DMA_TRIGGER(TRIGGER_SW);
- 	data |= DSI_TRIG_CTRL_STREAM(msm_host->channel);
--	if ((cfg_hnd->major == MSM_DSI_VER_MAJOR_6G) &&
--		(cfg_hnd->minor >= MSM_DSI_6G_VER_MINOR_V1_2))
--		data |= DSI_TRIG_CTRL_BLOCK_DMA_WITHIN_FRAME;
- 	dsi_write(msm_host, REG_DSI_TRIG_CTRL, data);
+ 	writel(0x21, base + REG_DSI_7nm_PHY_CMN_LANE_CFG0);
+-	writel(0x84, base + REG_DSI_7nm_PHY_CMN_LANE_CFG1);
++	writel(phy->cphy_mode ? 0x04 : 0x84,
++	       base + REG_DSI_7nm_PHY_CMN_LANE_CFG1);
  
- 	data = DSI_CLKOUT_TIMING_CTRL_T_CLK_POST(phy_shared_timings->clk_post) |
+ 	if (phy->cphy_mode)
+ 		writel(BIT(6), base + REG_DSI_7nm_PHY_CMN_GLBL_CTRL);
 -- 
 2.43.0
 
