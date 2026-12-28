@@ -1,119 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798474789;
-	b=YTXKY2YX65JJIN/pPoPz3wvmkVlfwxfqDknGr9ZGqrvrh57hLQQ4N/KrfVF207YxZB51
-	 vai/AzF0/20BPSKSlUACYs0ql8lOluQpYg2BFS+yLTvI4dXqrHuCR1MZiGjlndyCPcsbl
-	 yfkHTDgBVVgvYGKuJVHBzVIJLCgLCroaAU8rp6UWeHTCy4aSIZ2cjWs333O/3iWbfQJOK
-	 zcwSynDvslU3t3AbAwudKASI0daJn7IA4DD3mepVca0W72jXKoTbpNYaAuaCNdyk3Gifn
-	 CzUT/6sqGyip8/e9RJexA94jB6qwFIH368Yir88uvXnwKenKQC+IVysyJbRxtxIdHzA==
+	t=1798474879;
+	b=p/jeDR1cWkDgrj1HR6q/fYZDXDSXsyrap6oK9s6gPwIXWWaNAKfKp5T+Algyd+De9hFN
+	 fUZxdyHM/z4rhjaBpprw911p+R/+O23M2QFKEmzTTKW3mtqQdKKIoz67Oa7/oISrQlos0
+	 P0cSn9zEHe3oV7WD91E5ypSSisI1G8vASBSvMIhTchZ7C62Yp5r8IucWvhhLd4qGTZEQB
+	 6xtRei38DoAAGWCIK+gdcWSAyTWEzDV8FaD/XAxy0NZ3moAsszM0vrM9TApTAR4dbiX7D
+	 4BkdlvhdnjXJqoN/PHJMpBCNej0xgT4BgrjyERixfvnmkDTGlGu/fa+VrNDYYVVM02w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798474789;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=JVhipFqHBvqPKUupFrTQpNY+kbdf1V29ufJ+UpwwSvU=;
-	b=W5X8wyZrPzFFleBqzvyVMotKJYYBc5Gwohizc19C5pK0fiR1MVW3365YKw3DgwCy/YFT
-	 4ockjE2BhctrNjE875AgPoMjuEQydjs2LdQasjKbKB5NgasDja/p882A0QFVRwcNZPInQ
-	 /8Vjagk6zsyzQxv/Hy6XyDyoZ1tzD9Tyig9nvRHg7hG+0/xT/QGyH2kHakmTrahlGMcpF
-	 cOLJ7R2Vt2hPn/Zvvh29EVzz6Xo8RYc8r0H6E2MWmXdW4s4AZVFOdq8x8LgMeNI6m85Y3
-	 18HSjHdU+bVuXhBE/V4jnhaBYyAKjq5i9CjLRkB08+2tcgpb2iWtJloswXPcPIYZ5Hw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798474879;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=PDGjuDZOsW1WMOcE0ez/71bzRIv8WM80jHxt8uDfJ9o=;
+	b=3X6vGmeNDJ/P0HfyPp4G8mTEJV60nzGcE5UQgNyZ0HJKHAnyz1chXm8HJB1UGsF/XRyT
+	 SDwqgG6hshSzhHfAXro8F/LTemLPcYKTo3qFfddVQ0ZjT/U8T1rtcQxnYbIKHANQkY6sK
+	 uC/ncIxeCYyhUJkY4SVJl8yzhJ49koYgJi8tINqhk96+7m2rL4e3lcjCBJtMCQQg8zJ8B
+	 sLLYG2bcMvuSea9kEMZrjHHkhEobLrmDhUJPjzIYtwDYZDi0q7yx1z28c3vSWMYgFHhdA
+	 unvVDaF0Gs4a+WBA28yXB+prU991Nv5KNSrNuBqmjjMtr2JuR9zFR+c8Azt7C/QPH2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="RdHGy/oh";
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=ZztzN9fw;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KGXCtxXk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EC7B606A68A
-	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 16:19:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1EC7B606A68A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AF14606A31F;
+	Mon, 28 Dec 2026 16:21:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=RdHGy/oh;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=ZztzN9fw
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1798474787;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=JVhipFqHBvqPKUupFrTQpNY+kbdf1V29ufJ+UpwwSvU=;
-	b=RdHGy/ohzl2HIItUvraSFr3+uCPg1j3a6kfvrU16owgoG6JDqBmFIvXSNfmCBiYYReZj6b
-	vNVLy/MPlAE7YJVc4uTUWzfFHQETc95JBCcECqkpNHMLIUE59H4VgMT8h/LdCrUdyIS2+l
-	Wm4QYXPDgbI7VTNigEvpgqVbeYzF6/g=
-Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
- [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-596-1trbbd-DPHWa9gHUOMjEkQ-1; Mon, 28 Dec 2026 16:19:44 +0000
-X-MC-Unique: 1trbbd-DPHWa9gHUOMjEkQ-1
-X-Mimecast-MFC-AGG-ID: 1trbbd-DPHWa9gHUOMjEkQ_1798474783
-Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-4f16611b2f6so857261f8f.0
-        for <stable@vger.kernel.org>; Mon, 28 Dec 2026 08:19:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1798474783; x=1799079583; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=JVhipFqHBvqPKUupFrTQpNY+kbdf1V29ufJ+UpwwSvU=;
-        b=ZztzN9fwVnMXUWg6rNBdYAuTzQ5R2gW6IMY6oaMnUtwUnKypoC00ybOqY6DWEXrKQT
-         W2Js07y81kAG8pT1nt7Xmj9x+DHYT8g3uZ6XkfHztmDgGrD+Zac1ddrdo9e1BGKs/CE+
-         8d/kc3BqcqRFNqxCRtP/9dD0nIjVJ8PZJ1TkRu3zELptN6ohKjfZ2ZwrlnM7tLmumu7X
-         JvgcqGLumIJ9wGXniZxLJsvloFbM41xXMUCdSGwacGP7ao/07vfBIJepa2VyGnpyMVXK
-         lPvHDYhPFKh/oDF8Vkx9WESbRhr3ZbnjxVFyLdDZ1lfG41lyekTP2X2MC8xvxgV7zZxN
-         bYug==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798474783; x=1799079583;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JVhipFqHBvqPKUupFrTQpNY+kbdf1V29ufJ+UpwwSvU=;
-        b=p8C3gfZEoq46FRPfaS6RB5VKlDi0CsArw5soNtorpgnlfqANWkERHvOujywVSQJVPU
-         Dq8O/7caoXHSsXohQJCdYXkKwuCSo7Y6Lhks9bjYJq99wX9PYTC/KWHSsredI/6ddW3U
-         tIYszi8i0e8NmlluKo3DYF2IzDLvOrOsIZGV2KkRlefr2a7cxeqNg8O/uBytVu+wXaBD
-         aSY88gdUwO6j+Rz3GCF4B33mXrGfQWzIwW/17q/aQrMMsrkiHuY9gWLrAponYGtYif/q
-         rV8WW+faoz8w6PMVwxbkBU8/1Gj2NeyMm4yLPTNL545uns2Z8yWCYw5lmbUBdLbAy3kf
-         ejzw==
-X-Forwarded-Encrypted: i=1; AL+hErGCTczeIzNfRL4+Z9FVrULYctHgtX3RSg11nMbmNZ/8jDkSwsPefdS9fTSK6eOmli0vtywVqiA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHF+abvYHlw7RxMBUuhr6l1nNsxxE3l/hX28L8KxKFfBgpR3s4o
-	0WPn04Fw6I/9dI/IcpYmlnN8UMQzWiaBxNstuxCsFDwQK/m44fudUwagaioZmF0umhbZJ3RoVXe
-	yMAkdoAsmzjWE61aOtoaQbQN83liksrhmuE6Yf7RFc6nBGO0mEcevVqYbqA==
-X-Gm-Gg: AZFdTZcT+UfcFiME73v/WWoS2ja4I/ktpizhuFyk4+S0A9J/di4v448fhgxZdV4jC3p
-	7T/ZeUunMLKelyRY+MSo846krDGyiXQzkj2S2r4pqvww+Xpez9jRv4Ir6yYyarD+wyM9HgvjkUL
-	22w6d7pv3BxGb75Yu0UdNBBveE5gdFoRJ7kTfHmnUv/P1zZQcC2hL59Yj5T531VeXsYYKI8OhFg
-	r7QuZdazZejU2rYnDa9jGKBQkGjc3581wgFGScROE97U/4KTQj5XA9nwExPZ3RcbqREAr+BTvSI
-	Pn/3mEm6R0YDuVXzVCJpvNhIg73z+z9tP335h3PATeHECqgvs59IzA60Q4nTnHMRuT1miKdSAUR
-	4Ocb0KBTBF1TIjrjtoSNRi01bxKvkZuk3qjDJjWIWOU1qt3P3FF8xR6k+
-X-Received: by 2002:a05:600c:6995:b0:4bd:a1a5:4503 with SMTP id 5b1f17b1804b1-4bdcf80943bmr319551425e9.0.1798474783416;
-        Mon, 28 Dec 2026 08:19:43 -0800 (PST)
-X-Received: by 2002:a05:600c:6995:b0:4bd:a1a5:4503 with SMTP id 5b1f17b1804b1-4bdcf80943bmr319551135e9.0.1798474783039;
-        Mon, 28 Dec 2026 08:19:43 -0800 (PST)
-Received: from redhat.com ([37.168.8.201])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdcc57fe06sm565918685e9.1.2026.12.28.08.19.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 08:19:42 -0800 (PST)
-Date: Mon, 28 Dec 2026 17:19:34 +0100
-From: Matias Ezequiel Vara Larsen <mvaralar@redhat.com>
-To: forfortuna@naver.com
-Cc: Harald Mommer <harald.mommer@oss.qualcomm.com>,
-	Marc Kleine-Budde <mkl@pengutronix.de>,
-	Vincent Mailhol <mailhol@kernel.org>,
-	Mikhail Golubev-Ciuchea <mikhail.golubev-ciuchea@oss.qualcomm.com>,
-	Francesco Valla <francesco@valla.it>,
-	"Michael S. Tsirkin" <mst@redhat.com>,
-	virtualization@lists.linux.dev, linux-can@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Jason Wang <jasowangio@gmail.com>,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2 1/2] can: virtio: fix RX/TX stall on interrupt before
- NAPI is enabled
-Message-ID: <azKMFvd95rdGxv_u@redhat.com>
-References: <20261120-virtio-can-ready-v2-0-0defda2af8cb@naver.com>
- <20261120-virtio-can-ready-v2-1-0defda2af8cb@naver.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KGXCtxXk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 592211F000D9;
+	Mon, 28 Dec 2026 16:21:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798474878;
+	bh=PDGjuDZOsW1WMOcE0ez/71bzRIv8WM80jHxt8uDfJ9o=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=KGXCtxXkTOjNIgIlIJtfrz3O+NxC7s2xNyjMkBfQ3i7lO0ds0dfuEsKK6GwwgmWfM
+	 iLxTa1YYlXWjdmH6Zy15erL969HcukgN+qycfVxUETBomXq2VO0k+2RY3XV/VHEdef
+	 vlcEIdkW06rwv99fZbktkWGNYM23UaqsG2Qmh5odH++RkyqUXo0LmbrRwegh+bV+W6
+	 uRrX4dqQXh08n65GREIeCibGVdv3SUpT+7Fj2TpI1IPz4SUNrMw0RzHjln1Sx8Jqcp
+	 fO7tprB5SacuM8cuB5wCLwfUL3CdvaNarx0T5V3C1wlPyMOuk62PwC6Xfn/H/nNP7z
+	 ytzSemMoL6Kpw==
+Date: Mon, 28 Dec 2026 10:21:17 -0600
+From: Rob Herring <robh@kernel.org>
+To: Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <ukleinek@debian.org>
+Cc: Florian Fainelli <florian.fainelli@broadcom.com>,
+	Ray Jui <ray.jui@broadcom.com>,
+	Scott Branden <scott.branden@broadcom.com>,
+	Gregor Herburger <gregor.herburger@linutronix.de>,
+	Stefan Wahren <wahrenst@gmx.net>, Eric Anholt <eric@anholt.net>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Artem Martus <artemmartus2012@gmail.com>,
+	Karl Mehltretter <kmehltretter@gmail.com>,
+	devicetree@vger.kernel.org, linux-rpi-kernel@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Arnd Bergmann <arnd@arndb.de>, stable@vger.kernel.org
+Subject: Re: [PATCH] arm64: dts: broadcom: bcm2712-d-rpi-5-b: Add fallback
+ compatible for brcm,bcm2712
+Message-ID: <20261228162117.GA608749-robh@kernel.org>
+References: <20261227142537.2488276-2-ukleinek@debian.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -123,61 +70,41 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <20261120-virtio-can-ready-v2-1-0defda2af8cb@naver.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261227142537.2488276-2-ukleinek@debian.org>
 
-On Fri, Nov 20, 2026 at 03:56:03PM +0900, Seonghyeon Lim via B4 Relay wrote:
-> From: Seonghyeon Lim <forfortuna@naver.com>
+On Sun, Dec 27, 2026 at 03:25:37PM +0100, Uwe Kleine-König wrote:
+> Without brcm,bcm2712 the bootrom loader on my rpi5 logs
 > 
-> virtio_can_open() sends the START command before it enables NAPI. Once
-> the device has started, an RX or TX interrupt can arrive in between.
-> The interrupt handler then disables the virtqueue callback and calls
-> napi_schedule(), which does nothing because NAPI is still disabled.
-> napi_enable() does not schedule a poll either, and only the poll
-> function re-enables the callback, so the queue can stall until the
-> device happens to send another interrupt.
+> 	...
+> 	 88.65 Read bcm2712-d-rpi-5-b.dtb bytes    27088 hnd 0xafb
+> 	 88.86 dt-match: compatible: raspberrypi,5-model-b-d0 match: brcm,bcm2712
+> 	 88.87 dt-match: compatible: brcm,bcm2712-d0 match: brcm,bcm2712
+> 	 88.80 DT: bcm2712-d-rpi-5-b.dtb does not match compatible string brcm,bcm2712
+> 	 88.87
+> 	 88.88 The installed operating system (OS) does not indicate support for Raspberry Pi 5
+> 	 88.95 Update the OS or set os_check=0 in config.txt to skip this check.
 > 
-> Schedule NAPI once after napi_enable(), as virtio-net does in
-> virtnet_napi_do_enable(). This processes buffers that are already used
-> and re-enables the callback.
+> and then fails to boot. While some people report that os_check=0 makes
+> the machine boot, it doesn't for me. Instead of reverting the commit
+> that switched from brcm,bcm2712 to brcm,bcm2712-d0 add the former as
+> fallback.
 > 
-> Fixes: 083082a4e6d8 ("can: virtio: Add virtio CAN driver")
+> Fixes: ef76568f5191 ("arm64: dts: broadcom: bcm2712-d-rpi-5-b: add compatible")
+> Closes: https://lore.kernel.org/all/ay5oircIf0RCLGqV@monoceros
 > Cc: stable@vger.kernel.org
-> Signed-off-by: Seonghyeon Lim <forfortuna@naver.com>
+> Signed-off-by: Uwe Kleine-König <ukleinek@debian.org>
 > ---
+> Hello,
+> 
+> I'm unsure if the binding change should be in a separate change, but as
+> then both commits should go in together, it feels right to update both
+> binding and dts in lockstep.
 
-Reviewed-by: Matias Ezequiel Vara Larsen <mvaralar@redhat.com> 
+I'm fine either way as long as separate goes in together.
 
->  drivers/net/can/virtio_can.c | 13 +++++++++++++
->  1 file changed, 13 insertions(+)
-> 
-> diff --git a/drivers/net/can/virtio_can.c b/drivers/net/can/virtio_can.c
-> index f67d0bf09681..9055d7e43235 100644
-> --- a/drivers/net/can/virtio_can.c
-> +++ b/drivers/net/can/virtio_can.c
-> @@ -116,6 +116,19 @@ static void virtio_can_napi_enable(struct virtio_can_priv *priv)
->  	if (!priv->napi_active) {
->  		napi_enable(&priv->napi);
->  		napi_enable(&priv->napi_tx);
-> +
-> +		/* An interrupt that arrived while NAPI was disabled has
-> +		 * disabled the virtqueue callback but could not schedule
-> +		 * NAPI, so no further interrupt may come. Schedule NAPI once
-> +		 * to process pending buffers and re-enable the callback.
-> +		 */
-> +		local_bh_disable();
-> +		virtqueue_napi_schedule(&priv->napi,
-> +					priv->vqs[VIRTIO_CAN_QUEUE_RX]);
-> +		virtqueue_napi_schedule(&priv->napi_tx,
-> +					priv->vqs[VIRTIO_CAN_QUEUE_TX]);
-> +		local_bh_enable();
-> +
->  		priv->napi_active = true;
->  	}
->  }
-> 
-> -- 
-> 2.43.0
-> 
-> 
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+
+Rob
