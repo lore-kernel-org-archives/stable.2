@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798472850;
-	b=4EwAmoBXpYPM1A20IjLbj5SQsJARmmyijR0TWSSGCKjz4+iq579ROmLDxt4VBbjRDrQW
-	 uos6udSdaw+2n94Jqx4PJ7WMZunxE13MQU+mYMvWpiBwW/tmOlvXQJ5qPrN3N6WiRUS8w
-	 ZIqWflsj/62tyzEMNttugvcn5kKjP2K2TiHchFZeZpaOBeBy4zaacrjsj9lzZbVyRu8r/
-	 bQX0vjD779dUbZMP0SIHfZRK/lHRDCGTxH4T3xf9UHjgk5GIKkxmmAawjSyLe45dMAyrl
-	 TivENqTqdZrcvr1GMd0O+PGIhDxHVEedDCcbmmpK32EeDdHUyiN69iP9WwtoIIUeC1g==
+	b=OxZBotZmmk8hEureptZH7qF5UK+WGp4hvJDfjy8pyTaegiCqGrVqE3TD/wQ+57RJqpfn
+	 rlRU00Wbf6LeBmIu1ghsHfHDrgw3pI4EttA630dzoJ1rNbNS2tmksfDXgFcTGZ8mFNYcX
+	 Me9ffUraJY8w1Y+w3PCfp73K59dlmIGBcWKvOg0sJ0/g5tyAVIwsOV8hk4xB05sNbLSMt
+	 SMVfrChld21U3jKjMvNW8lfCjJzCBaESHtXJoG3GjzMPyiAt+eNLGafvapx0WCg6GQ/6s
+	 w1MFDJgft0DhjG/dTFtuB+A3D+W8xNg/A5jY98dn9FXjg5RGIIhkAhOTjJ5BT2jZOZA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798472850;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=yJsH9BJJvlczyQsqQFOjPqYOqX6+Uc/IGB80M2UVUZQ=;
-	b=eHa1hTcqq/gTAitVTqaNq/W9Cd5E6cCq5P91SSyFwcRKNGfTE0kw07COQ87XpOXwzRxQ
-	 U7ymAy2kk60iQS6PSbKBW7ORq/xVHKQbMVtfHfVnAF7A8DcNHld/KaoOVRtbDX56xmiFg
-	 DK4p+mJh6G5Ck52c2NCBy9H+3MFT5jMxXst1yo7QEbY5iW8ojUrV5Y9up3Vm7uDL4qyQa
-	 d2yM7KTX0vgJyCXlBpiE2LOodpDNXFCIPOoO/lEmaRgzcRs5DVRO3ERPiZZGqhnLKoA+N
-	 99qUdkXUKr8D2iO8SIB6SrbmAn3vL1ZMrfdxiS/daBDZo6REn2+2T5BnXCS7iyTP/Cg==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=eKsku0eTVhR5KgWaLayUye9P7tttptZ9bXpBRdZc+BM=;
+	b=3zcqqkmwh6S9UnsDDZ2NenNUaOyuvAMRKZ5PeJoGKx9UbK1AXumg0Z5oW+GcWvYkNr9B
+	 0H0cSKfVtM11swZb5R5uRsYLYGjfe2GCRk8N1VgYqlXuDlX+1r1Kg2TBYeIIgsoir4V8B
+	 BkkttYMPXQvStUw1sY7AjnfWGn7Y6OJ3dUEkru2Du71fwR9xnZf3A30V1OxIe8nlKexuG
+	 CeaAFrg3U8zRA8c4jWReRBMfYEAjS2AuT1UgTqw93GxjpFfn1habtIBMvsrvG8r02+/VS
+	 g+wCnNPgFC6MBP7Df3SJQX83+71lJuKVEVVsC+LrFEEPzBVyR/xwNYxfia6wGiQoW7Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="glm/vr+M";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BXSJd9nM;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11719606A682;
-	Mon, 28 Dec 2026 15:47:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B794C606A692;
+	Mon, 28 Dec 2026 15:47:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=glm/vr+M
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BXSJd9nM
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798472849;
-	b=BXVzqZBFU3PzVGUx8fKNcZ7pub/fhGcCus0G92sy8TsYIOBPZP6iPI7ZJYdyaFLCoW4V
-	 P/qtGGoWA+ccMfmdtthAxfwG6jQv9pKpUwHPS4sWN5u31mWHNBgxHWXTE3I7f1iO/iG/O
-	 q7oBSKX4vEaq8ljUb097FG0RiRrHa98a7AMlDBQC8vSu2gnVdRZg2FZL329XHf1fV5aHP
-	 +gIyJEc32U6ruPO6fkihQHn+TlWrX+3oLO0CUKfo1omTwdyMfCYsDLzC0gmmZtdDkLmxT
-	 cmBktT434txsKTdclGjTYtCZlzeV91Cg/9r0n/lFV43uxofzsUcBjIEy1f/zjddgVpw==
+	t=1798472850;
+	b=Q8SXte/4AbUBbIw4wNKglifvAM4XPxQfkQWr0AUBCqqUZMLqDhoZW8oqTCIYmod88v5L
+	 ztNF99i9Ug6nNJsHg208eWE1nCEhc/erDYWSGh21UTk1NFe2r3SVazIr2o4nmexo00uur
+	 Kf8z+E6Lz1JTZDhtWvWBUCBxMuUqUOEaFp5/kTsmE2MFF/5ymriQf9ebYJg4Ji+KTxd5a
+	 09FqPbi5jReZtzk40CYty55cjLOVU4RthpLLRG5SlX/3GGk84UztnnWXH43KXb5NDG477
+	 rGgMO2wxn1BjX0viH8iU85ty8Nc87gSBE5/jtBVkKrJ60GYkFV0Ud/62pcOkHmv90PA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798472849;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=yJsH9BJJvlczyQsqQFOjPqYOqX6+Uc/IGB80M2UVUZQ=;
-	b=m/Q8dffLiw6ShIR9IsJVQ5ppWKe2UkyoTW2e7VgUoDZHJ1qofdTgsxSEEURcha3SU8ON
-	 YmQoWRr7fLYLKio2vqD72I/QY2XL4z/67RW3pHuxOHHGIXh7mPayiXSftuf5vwPMm/YV7
-	 N0wacKA1yOGLr25Es3fhe2AJ04GrE5KyYntP74XWtBLAynkG7APql4RmtsRmnwKNjxFL0
-	 HscYNWpcAxmzhIGIfzV1Kx8zfHC0SR9BdT+irx6XXRgbwpn567JXctxcmq4Evg3ybk9Ps
-	 mc6IBLV2eLw7hvemTKNc6WcAdw7gRb5zIvJM1zkJb0CI/0o5b1vs2ZbxOEKlrk1cyPw==
+	c=relaxed/relaxed; t=1798472850;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=eKsku0eTVhR5KgWaLayUye9P7tttptZ9bXpBRdZc+BM=;
+	b=SR6jf3wYCOXRTUPWq6vLIC6CzmPx9xNBxEQaqh3N0CVzRzD2Zx8oWJtZTd0Z1T85qy1u
+	 KOHTvnfGxsxh7qXCNXoa5xPOAb5jhQOGvyQGXr791YMrTAA9K4PIT95TAtJ2oDQ/HkLFE
+	 2yz1oCcqa73bjKQHMnlfSxNNO4Xu/NYaFNtSADnHQ8KMpNpDWpyB7iPVPPs1c7vDJws1q
+	 3pHYWC0R5fQJxMq0IBIQ6ojSOco2Ysxe+diHVsopqlLVYjEUXk2WpWu5YCmMpN0AF4Ast
+	 u3Ys5XZF4Kk2MzMqTH3ba9ykJQeYJ5M3Zkgy9KiUyG1K6RS3ueL1bl+CUVZJcXuhwBA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1D1FB1F000DB;
+	by smtp.kernel.org (Postfix) with ESMTPS id 5E7B01F000DC;
 	Mon, 28 Dec 2026 15:47:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798472849;
-	bh=yJsH9BJJvlczyQsqQFOjPqYOqX6+Uc/IGB80M2UVUZQ=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=glm/vr+MYQLD65vreKOKpiJSgiCCuDuBaX3ZYaLVuf/iu8uXAhyp1CqyFC+E16KXc
-	 7q8hqPqdSUxeGBMJzwqAzqKujr/m7YjwxnsihOLh6KGrMCtsgfA0RFJsSya3c9pxEm
-	 Kovuc64t3O01oKE13Oj8MWjwxciW/XDCt7V4AzsgZfnexGROMLz6TfBcaB5hR7Sb97
-	 mXGSg7zWknREngKYRZQ8yyZHKnkjV30CLaxx1lO++iM5QXsTWRQa5BxsjyVXIQA49g
-	 amx8uJHsRWMPHr2fkJDOUPvs38ou9ah43TiqoYOCbXVRl40b5X2ewmlMvT6wAO0hnV
-	 Qxp6aRNEcPSeA==
+	s=k20260515; t=1798472850;
+	bh=eKsku0eTVhR5KgWaLayUye9P7tttptZ9bXpBRdZc+BM=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=BXSJd9nMa2aT/slNQgvozERcLvEPVJgbLyvYauMtdckdvUs70ND/7e4wa+hNf8ld9
+	 8XOKys+kXnUq3P48tcUppysspEb9p6khmdEVCp4OiFSfXTS57rVbCpl0xOVU1S2ioN
+	 Sx7ezbYj92axbOyvuSUuQCtq04aVJJalkS2Jox9PS7fiqB2otG7UKsRW8hZkZX1MJr
+	 oEkYneqEkpC7QVxgV7eBpn+HFmIffdWG0BzZ7eHc6fa6l3QGM/shTSUauNN1hx9jQr
+	 LJkQqq9krt0ZzQ4Y4BIB8UHFCyxXTu2mxX/nyQ4b0ctEHYS1xkSvPV5QlTg9i6D846
+	 bWtNzc/YYhhtw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A372A583B9;
+	by lkml.kernel.org (Postfix) with ESMTP id E6081583C2;
 	Mon, 28 Dec 2026 15:47:28 +0000 (UTC)
 From: Christopher Griffin via B4 Relay <devnull+christophergriffin05.gmail.com@kernel.org>
-Subject: [PATCH 0/3] mtd: parsers: qcom: Accept partition tables with up to
- 80 entries
-Date: Mon, 28 Dec 2026 09:47:28 -0600
-Message-Id: <20261228-mtd-qcomsmem-80-v1-0-2c7aaee8ff16@gmail.com>
+Date: Mon, 28 Dec 2026 09:47:29 -0600
+Subject: [PATCH 1/3] mtd: parsers: qcom: Check the length of the partition
+ table
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -85,11 +84,9 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAJCEMmsC/yXMTQqDMBBA4avIrB1IBq3Sq4gLTcZ2CvEnoyKId
- 29ql9/ivROUo7DCMzsh8i4q05hg8wzcuxtfjOKTgQw9LFGNYfW4uClo4IC1wZIqKv1ge1MVkKo
- 58iDHfWzav3XrP+zW3wau6wsP3kvjcwAAAA==
-X-Change-ID: 20261228-mtd-qcomsmem-80-52725df1b074
+Message-Id: <20261228-mtd-qcomsmem-80-v1-1-2c7aaee8ff16@gmail.com>
+References: <20261228-mtd-qcomsmem-80-v1-0-2c7aaee8ff16@gmail.com>
+In-Reply-To: <20261228-mtd-qcomsmem-80-v1-0-2c7aaee8ff16@gmail.com>
 To: Miquel Raynal <miquel.raynal@bootlin.com>, 
  Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>, 
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -99,52 +96,108 @@ Cc: Manivannan Sadhasivam <mani@kernel.org>, linux-mtd@lists.infradead.org,
  linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
  Christopher Griffin <christophergriffin05@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798472848; l=1428;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798472848; l=3391;
  i=christophergriffin05@gmail.com; s=20261024; h=from:subject:message-id;
- bh=qruqK7JBBlp3+ff7vENxRtRCxW1Yfs70oMdNEYCi5WA=;
- b=bL3mgtssgOJYqUfUPc2PpOD8uyHhWt6euj0EFlyzsRHGfkfB4gSpIOTE3n42W/Tu3p9CI5H7t
- zobKQ0NStuRBwbI4Lsa2Zj0zuo708FXxjhtoa67j9wahDLBe4vJqMfB
+ bh=SJiSWHeuy5AxMkOZiPwzb4hHRlKcYdsdCpi3XuhK2Ig=;
+ b=+eb0XWOwbOtcoSsymLDxqF4B2SwiVDvn2AQHO4aEVJ9K0U2ALrfG/BDJ84IaLfzT/b2FqbNn6
+ F4lVQUt5NTZBRfRH0szaUF6TrATa65bM9N1bmiLPmzPSPqVQtaQIrv7
 X-Developer-Key: i=christophergriffin05@gmail.com; a=ed25519;
  pk=oa9tkTNpiGoFWdGvpDHXLSobApmsh9BfrJRJrRJAvWA=
 X-Endpoint-Received: by B4 Relay for
  christophergriffin05@gmail.com/20261024 with auth_id=1309
 X-Original-From: Christopher Griffin <christophergriffin05@gmail.com>
 Reply-To: christophergriffin05@gmail.com
+Content-Transfer-Encoding: 7bit
 
-The Inseego FX4200, a 5G router with a Qualcomm SDX72, has 56 partitions
-in the version 4 table that the boot loader leaves in SMEM. The parser
-stops at 48.
+From: Christopher Griffin <christophergriffin05@gmail.com>
 
-Patch 1 fixes a missing length check that is there without the new
-limit. Patches 2 and 3 raise the limit to that of the vendor's driver.
+The parser reads as many entries as the header of the table announces,
+but never checks that the SMEM item is that long. qcom_smem_get() does
+not take a length: it returns the size of the item, which overwrites the
+length calculated from the table version. That size is then ignored.
 
-This version is only compile tested. What ran is a backport of patches 1
-and 3 to 6.18.68, with the same code changes, on one FX4200, started from
-RAM. The parser found all 56 partitions. Two of them, and the first 16 MB
-of a third, had the same checksums as under the vendor's system. Nothing
-was written to the flash.
+The first call has already returned the whole item and its size. Use that
+size to check the header and the entries, and drop the calculation and
+the second call.
 
-Not tested: a table that is too short, which patch 1 refuses, and version
-3 tables.
-
-This work was written with Claude, an AI coding assistant, from the
-analysis to the text.
-
+Fixes: 803eb124e1a6 ("mtd: parsers: Add Qcom SMEM parser")
+Cc: stable@vger.kernel.org
+Signed-off-by: Christopher Griffin <christophergriffin05@gmail.com>
 ---
-Christopher Griffin (3):
-      mtd: parsers: qcom: Check the length of the partition table
-      dt-bindings: mtd: partitions: qcom,smem-part: V4 tables hold 80 entries
-      mtd: parsers: qcom: Accept up to 80 partitions
+ drivers/mtd/parsers/qcomsmempart.c | 32 ++++++++++++--------------------
+ 1 file changed, 12 insertions(+), 20 deletions(-)
 
- .../bindings/mtd/partitions/qcom,smem-part.yaml    |  2 +-
- drivers/mtd/parsers/qcomsmempart.c                 | 34 +++++++++-------------
- 2 files changed, 14 insertions(+), 22 deletions(-)
----
-base-commit: d9b68b04256078f8918d9f6bfeabcc85f98aa83c
-change-id: 20261228-mtd-qcomsmem-80-52725df1b074
+diff --git a/drivers/mtd/parsers/qcomsmempart.c b/drivers/mtd/parsers/qcomsmempart.c
+index 5856d2c91..6d4461707 100644
+--- a/drivers/mtd/parsers/qcomsmempart.c
++++ b/drivers/mtd/parsers/qcomsmempart.c
+@@ -17,9 +17,7 @@
+ 
+ #define SMEM_FLASH_PART_MAGIC1		0x55ee73aa
+ #define SMEM_FLASH_PART_MAGIC2		0xe35ebddb
+-#define SMEM_FLASH_PTABLE_V3		3
+ #define SMEM_FLASH_PTABLE_V4		4
+-#define SMEM_FLASH_PTABLE_MAX_PARTS_V3	16
+ #define SMEM_FLASH_PTABLE_MAX_PARTS_V4	48
+ #define SMEM_FLASH_PTABLE_HDR_LEN	(4 * sizeof(u32))
+ #define SMEM_FLASH_PTABLE_NAME_SIZE	16
+@@ -58,7 +56,7 @@ static int parse_qcomsmem_part(struct mtd_info *mtd,
+ 			       const struct mtd_partition **pparts,
+ 			       struct mtd_part_parser_data *data)
+ {
+-	size_t len = SMEM_FLASH_PTABLE_HDR_LEN;
++	size_t len;
+ 	int ret, i, j, tmpparts, numparts = 0;
+ 	struct smem_flash_pentry *pentry;
+ 	struct smem_flash_ptable *ptable;
+@@ -80,6 +78,11 @@ static int parse_qcomsmem_part(struct mtd_info *mtd,
+ 		return PTR_ERR(ptable);
+ 	}
+ 
++	if (len < SMEM_FLASH_PTABLE_HDR_LEN) {
++		pr_err("Partition table header is truncated\n");
++		return -EINVAL;
++	}
++
+ 	/* Verify ptable magic */
+ 	if (le32_to_cpu(ptable->magic1) != SMEM_FLASH_PART_MAGIC1 ||
+ 	    le32_to_cpu(ptable->magic2) != SMEM_FLASH_PART_MAGIC2) {
+@@ -94,27 +97,16 @@ static int parse_qcomsmem_part(struct mtd_info *mtd,
+ 		return -EINVAL;
+ 	}
+ 
+-	/* Find out length of partition data based on table version */
+-	if (le32_to_cpu(ptable->version) <= SMEM_FLASH_PTABLE_V3) {
+-		len = SMEM_FLASH_PTABLE_HDR_LEN + SMEM_FLASH_PTABLE_MAX_PARTS_V3 *
+-			sizeof(struct smem_flash_pentry);
+-	} else if (le32_to_cpu(ptable->version) == SMEM_FLASH_PTABLE_V4) {
+-		len = SMEM_FLASH_PTABLE_HDR_LEN + SMEM_FLASH_PTABLE_MAX_PARTS_V4 *
+-			sizeof(struct smem_flash_pentry);
+-	} else {
++	if (le32_to_cpu(ptable->version) > SMEM_FLASH_PTABLE_V4) {
+ 		pr_err("Unknown ptable version (%d)", le32_to_cpu(ptable->version));
+ 		return -EINVAL;
+ 	}
+ 
+-	/*
+-	 * Now that the partition table header has been parsed, verified
+-	 * and the length of the partition table calculated, read the
+-	 * complete partition table
+-	 */
+-	ptable = qcom_smem_get(SMEM_APPS, SMEM_AARM_PARTITION_TABLE, &len);
+-	if (IS_ERR(ptable)) {
+-		pr_err("Error reading partition table\n");
+-		return PTR_ERR(ptable);
++	/* The boot loader sizes the item: make sure that it holds all entries */
++	if (len < SMEM_FLASH_PTABLE_HDR_LEN +
++		  tmpparts * sizeof(struct smem_flash_pentry)) {
++		pr_err("Partition table is truncated\n");
++		return -EINVAL;
+ 	}
+ 
+ 	for (i = 0; i < tmpparts; i++) {
 
-Best regards,
---  
-Christopher Griffin <christophergriffin05@gmail.com>
+-- 
+2.43.0
 
 
