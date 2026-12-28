@@ -1,78 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.242
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798441403;
-	b=3eOq4WyNjLGe6qSd4RvQj0IQfudtBlv79Me/38E/wcaue9BQlraNZE1WWTH4JBr4mXsr
-	 33wbwb+xpyWpnHxjL6VpCW2bb28/okoR35DCsAz10YgQNuZpZ6m/lzy0pUJTq69SqXgqu
-	 LXRhyiHcC27HeaqJdU142uAHSX+xkj7zorOWBFYeFbZ1NEGRKQo8rvexUMYSEQWUMxKXp
-	 RB56he9gpYWPaOOKmHWPf/YLs/L/JR6ydyMlh4ehQpYwcqoDWAe6HLU6qfeOvj6bGAhzZ
-	 VOJ4F/Nr8APDCFOEAvxjPHzqFGT18oGMprcPiyudry30GyW2DZtcKvh+gg3icjvI2Ag==
+	t=1798441579;
+	b=XkE62/pbzAWZzh/v4mPEY9jZBxtWZGBdKnKo7r9nGNbxjGWOWenN2974cieiGfKkh1To
+	 mszHJQLHZP6CbgxSsW2qdpWgi0v84P9FD/iXED4vEpptsllmiKk5OeyGkUjQ/HDTjF9sX
+	 9phYRlUtC7S4n7IFE6ebSEe94Bf/G9gxXTL1081Dww90u9iWViUc7Ylf76a1RqbpQqT7X
+	 eojPc33QsGkWDg5kJHI3gfTLZ0cROUiT62jEbZgT9v6dkyJYWaF3gNic6Fkfv1uYKrSvi
+	 58mlbPCBtPJ6XcLsD9okvk2lTJojSCHvbrTIzBze954I49rAbqUC9aiX3GXH+NS6riQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798441403;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=SiGZqqQ0PnECZuV02sp3rxFGtXdRSUYE7vBZS1u9KyY=;
-	b=ZKET0H7XBMQwLz/9LmmK9w7Luzlchtyhr4gTo5uOQjtgri28iie4fV7j3GTQXaCKtpot
-	 4A5XvQL8l7sykNNqJnmpeUFHXkKr3s0cnoJy5D3MYf8VH2JbDznJKR/Ed7Fyk9hXM1401
-	 P1meWPs7Pj05TiYF27YiTqgbbo2fUiWqiZxyivI+jkrEWxmoNOX5o47KPNFiYtwcCMPLn
-	 MoeXoVE+iCFn4bg8d4GbxROt8xSQ9ocTFzBdsiMeQo6y3dFGDnRd3QF5gjFQgAQvnxgRo
-	 PZQ27YZ28G3FEQ50HRtx2/HMw1oBXyCv07iIvf1Zi2qaudzfmu3dSR2bAPUGIt2JuNA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798441579;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=vmwrg+ZCOtTPAAW/4iIpLHqBSTPHyt0NIByTAVMLuQ0=;
+	b=jKFnMMduYfehqPRKRCyBnw9kToHjFFSa1OSOsMyPZu4hGrLUJtkEVmE9pClZEnVun3c9
+	 qvDJUhGGaYzi0LltBMy7V0OMYyHFhLFImWa+RN5A/oSXU8ULLtYpq3qvEa6aUtNQFZ/If
+	 /EnSLV/HXckUoKXYNEOWPETWSSByxWe4K5uPWyuKIgf2EYY1PdVPpE64C7WvSO9SyXQH2
+	 0lxJhq46j8tQgFCaABYbKA66OFLY3z42O+1h3tH0GmnyseAbOeVT3vL4HDmqCqUtxAzPo
+	 sOCpaDO4qLaf5FJhBhDDqNWq7IkUYdSULyG5cKsgq49zAvg8HTVpNlaPtIR2OTIMHsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=FHIeevIs;
-	arc=none smtp.remote-ip=203.205.221.242
-Received: from out203-205-221-242.mail.qq.com (out203-205-221-242.mail.qq.com [203.205.221.242])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hcaySsdi;
+	arc=none smtp.remote-ip=209.85.215.179
+Received: from mail-pg1-f179.google.com (mail-pg1-f179.google.com [209.85.215.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A72F606A686;
-	Mon, 28 Dec 2026 07:03:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A72F606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D85A0606A682
+	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 07:06:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D85A0606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=FHIeevIs
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1798441394; bh=SiGZqqQ0PnECZuV02sp3rxFGtXdRSUYE7vBZS1u9KyY=;
-	h=From:To:Cc:Subject:Date;
-	b=FHIeevIsTCqr9xx4ttG4bWEieGLcYc1ZKVk4Mm2u5tjlqCc9RcLpeDvm4qouo1SqE
-	 OXIMOlRFAkO+tMi78JgW3Yi0SNKoN7Y5bU92SKfAijQaxjihCJ+G5Ww+acIrTbj9kX
-	 CTMT2wTx8FIUP/ui9grahBoz/zGIJljiRu9HcaTk=
-Received: from LAPTOP-CMUBEGLT ([121.249.15.193])
-	by newxmesmtplogicsvrszc43-0.qq.com (NewEsmtp) with SMTP
-	id CC38AE3; Mon, 28 Dec 2026 15:03:12 +0800
-X-QQ-mid: xmsmtpt1798441392txnl8jwsd
-Message-ID: <tencent_1B2F027D3732F58CF8C6D4145AF075A22C0A@qq.com>
-X-QQ-XMAILINFO: OKm+IaUOOLVaneE4Uv6IJjYpyvM7c6WiXrdGGspQ8qZYM4ILsQ/aqfXdpo6ev4
-	 faCaE8LvP1YP/nPS64rnNcNWRJ+1/aNvRFYypVjg2ZncU3t1W2FC2bT35INSNh0TWyRGppNlRqqo
-	 Dp5b7uLh4Lrnwt32ubfgLx7jCTOimbwccB2Z1v8R80Ip5fNqlr3LzekAgpcLw8FGmYufmEWM8fTi
-	 F/AOJMw5Zf9imvdYEjfex/tVsxNfaKcFdvjUBFxu9Gh1XJ2amO7XyUJMYw+myUQk5FpK2aLK6kKc
-	 tG2B23JOQ4LMZq1pJmdZCE4xMDlkh5YyiqvD8y4/JeXsHHCkjUrSwS//KFFx62e1PDzBLtBe6yzL
-	 UqzjOJszGumu75qsVoURg4XwFWUWpWHyemjRWIzthRJZHKQyTSgntgHizOdPcUvXOQYT9jWM9hrS
-	 99E6bxiObErv7mekbVPqknW/QoWvY4nMWXDJZVw8Qw4v9lxX4dJbMCN8xQ5AI6MgDtVQ2VnRpv/l
-	 r6m/H6Xkg0vU1u+yEgvW4XxG2qfJ0UMsaS2uf7v3UXncpADVArdng49c/BIcL+nwxiJmQ6gAWymF
-	 lvj/lvkn9JRITTbEZsBmQsjLir9urbf1gUvZziZ3mGZGLoEFqMkvh8onuck/B7W1SrAy5lps55k2
-	 CuSRnJbY3yABGRMvuZP8zwF20MCeev0REPDYuatAgrqqMpA/XAl1NHQDHORM0ofdBg3+0HV3vST7
-	 l8YL+tcwdr+z3eBgQVKHN6e+jOuaI+a7grHSqgavLiVM/14637P5ZWMkjeemOeWJuU9ZIewU+iUw
-	 XORSy5IM6OkN75ccWmp1qYhFw0s2P2qkd7f4dliC4QxbGZngyXGPI2CzpVkCg2G+OmiO0mC3UWK4
-	 032cHIQ6Ql9+BnO51L/G3U5TA4KJZLiCrzmcj4bey75Ui5L7DVxZgc8k+Ly40ufLpGdoOqGelbzz
-	 R097voGuA8puDSYhRN73Cplskf8h50aXcL08841VovI4N2pyY/42YO2hlk3gF3sAqfMfWVgc6azf
-	 affWsjmh/drm/72dyPMfqqkH7VQj2XnaB3cGbGCsldd9S/ETGJLmMMQUnr30YA43Mbkp0eovvwhS
-	 6iqsOLNX0Ga5e6NCz06l2YPdMsKfSwqIgPDuva
-X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
-From: Xiang Wang <2502644103@qq.com>
-To: Tomeu Vizoso <tomeu@tomeuvizoso.net>
-Cc: Heiko Stuebner <heiko@sntech.de>,
-	Oded Gabbay <ogabbay@kernel.org>,
-	dri-devel@lists.freedesktop.org,
-	linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Xiang Wang <2502644103@qq.com>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hcaySsdi
+Received: by mail-pg1-f179.google.com with SMTP id 41be03b00d2f7-ce1bf5f41deso1466624a12.3
+        for <stable@vger.kernel.org>; Sun, 27 Dec 2026 23:06:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798441578; x=1799046378; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vmwrg+ZCOtTPAAW/4iIpLHqBSTPHyt0NIByTAVMLuQ0=;
+        b=hcaySsdiDCrrc/wTXzNDTKPAiW4LK/XxkxoKkohTFcOI5R/7X2ovlWsZN2u8lvIj+E
+         hG+4Ki/SdBelKafKlCJs/K/IVuJpwpPOqF60qYGEOPedxw9ffdNAd8RvsTRASEQwG6yk
+         z7X/Rsu+fIJnJJ8+ppSVAfT0Z7WcIlpqb9+I1GonE1mu2WfdWA8hLK4B3JgZfgS9yD5y
+         8PQcNAJ3W8zypxqTxaLkrrXl6Vr6d/Iac9NDYHhlIc5bfYxJsrjq5NYqvqWtcazSgx4V
+         zBm8SjvR0fAhIX/RtqUdasEJ4/1BhkAfx5A6TWgMtDLpfIf0l8WfLCAg5DWutysQXa6i
+         iqbA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798441578; x=1799046378;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vmwrg+ZCOtTPAAW/4iIpLHqBSTPHyt0NIByTAVMLuQ0=;
+        b=E4tBkzy1DHFECayWwcJyrjCOhxkVY9OJFaulIAeHaeNAb302w9iVYjfRJEJYt/nMom
+         DXLDxVopFOTSLpu/C3Dow4+sUBJNwPZ67NX3iZIkqpysuK28Id5YplxulmWdAf5Fh5zx
+         +OKB0I8d8awjOoYeQObTMXZ3qkhCimrnRh640urqrJ4OKNtp7JpAsSh6wERCYs6cnxtG
+         xmicR7ZZU/Ql62FRlQnwFzkNq5/bHN71XA7DKDRZuQqK19a9f0zJtFBbTsJmUcvUy7lK
+         pCwaWIODB7PGnVSJV57g0OyDNMfQsxjSxSfQBKsOAhxbV7Glg3dTbSN86l00KiLB0lej
+         n6LA==
+X-Forwarded-Encrypted: i=1; AL+hErFPu+2nNULsP3juUcLEy//wCdWOECmiak6fEKzLLMZIjgHPL94gUsREmjl6GbKiRypS6JMwrI0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGZnk0IC0D/tkzZ6fasLNWnl+SU4qLy1iPVLZUuuE8Q0nOxp4QE
+	LDMdqX5tsxlWLkf4GJTXy7Ow+jw77D0piKFRAEqoRk5x7PRSjW0XFu/0
+X-Gm-Gg: AZFdTZfpud9KJMl7QjjfNA7MuvUtL8mrsn3Gv5aWXiKuzlPiPOZXyiDePQiZjkA8fmH
+	JvHqDX6+S1FMKkHNZBPvnp6gzhI999AD6ne1gfldAd8GcbzSDsq2Vy+/cvgYlgKS6w516PlDEjF
+	+mdnJiPLHKifQAsB43S/mslN+3iOR13pv3wUGD3xuDBA0tIoHkgqX3kGSUyadJKMQDZfiwWxNnH
+	FjXW89JF8/Y1D914dSeBv+r90U0q0gJE/Q27VzRLjHAaikEE9EMQf9ys0EozHTXYma4nrHy2Vgt
+	/LZKrRAzxOASlOis8U4A7a/ilZWLsUCNYOAy0d/xvUA0dEapordrVoGhKyvziLsGPpzAxnrQ8rP
+	AFJNqo5+w1PNdUAOMfpaBddDfhC9ZxJqK7FyH5i28VC2/ilhd0dVTBMX2RAtwKJpBcWo9zCsxrv
+	1s9FDbSbnoyUAqZ4n74ZK8pfpvRmi+je1itrcMv17gwxXYUKQG/FIpoRnQTIUWfgAhVzLdDkmeo
+	enuTZGtQ5VWLsdn+a0dZqnS+sCD+xABCiefpinZTIbiNw3ua2w/p19T7u6/tjU/C11slYJU03id
+	EEd/MuovUwSEZ9hBHVGE2+5LgHF1uBfQfQyedkaxmItNO3WbkCH1nUf4Xw==
+X-Received: by 2002:a17:90b:574f:b0:3bc:2cf:c48c with SMTP id 98e67ed59e1d1-3bc02cfc5e5mr10920642a91.43.1798441578025;
+        Sun, 27 Dec 2026 23:06:18 -0800 (PST)
+Received: from dell ([58.246.183.50])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbbae813c7sm32161822a91.8.2026.12.27.23.06.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 23:06:17 -0800 (PST)
+From: Yuansheng Yang <0xbeac@gmail.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: Krzysztof Halasa <khc@pm.waw.pl>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	netdev@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] accel/rocket: Fix iommu_map_sgtable() return handling and leak on short map
-Date: Mon, 28 Dec 2026 15:03:11 +0800
-X-OQ-MSGID: <20261228070311.1284-1-2502644103@qq.com>
-X-Mailer: git-send-email 2.54.0.windows.1
+Subject: Re: [PATCH net] wan: wanxl: free IRQ before freeing netdevs
+Date: Mon, 28 Dec 2026 15:06:07 +0800
+Message-ID: <20261228070607.1921956-1-0xbeac@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <179835278559.179043.14140298998938242547@kernel.org>
+References: <20261223060923.2131214-1-0xbeac@gmail.com> <179835278559.179043.14140298998938242547@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,81 +105,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-iommu_map_sgtable() returns ssize_t, but rocket_ioctl_create_bo() stores
-the return value in a 32-bit int. Because args->size is __u32, mapping a
-buffer of 2 GiB or larger succeeds in iommu_map_sgtable() and returns a
-positive ssize_t that truncates to a negative int, causing the driver to
-treat a successful mapping as an error and jump to err_remove_node
-without calling iommu_unmap(). This leaks the IOMMU page-table mappings
-while releasing the IOVA range back to vm->mm.
+Hi,
 
-Similarly, if iommu_map_sgtable() returns a positive mapped size smaller
-than args->size, iommu_map_sg() does not unmap it on return, so jumping
-to err_remove_node also leaks those mappings.
+Thanks for the review. All four points raised against v1 are valid:
 
-Store the return value in a ssize_t variable, compare using (size_t)
-after checking mapped < 0 to avoid signed/unsigned comparison issues on
-32-bit COMPILE_TEST builds, unmap any positive partial mapping before
-removing the drm_mm node, and propagate negative error codes from
-iommu_map_sgtable().
+- Deferring only free_netdev() past free_irq() leaves wanxl_cable_intr()
+  able to queue a linkwatch event on a NETREG_UNREGISTERED device,
+  leading to a net_device use-after-free in __linkwatch_run_queue().
+- An RX interrupt between unregister_hdlc_device() and free_irq() calls
+  hdlc_type_trans() after detach_hdlc_protocol() clears hdlc->proto,
+  causing a NULL pointer dereference in hard IRQ context.
+- struct card stores irq as u8 instead of unsigned int, truncating
+  pdev->irq values >= 256 so free_irq() can be skipped or target the
+  wrong IRQ line.
+- wanxl_rx_intr() checks "(desc->stat & PACKET_PORT_MASK) > card->n_ports"
+  instead of ">=", allowing out-of-bounds indexing on 1/2-port cards and
+  access to a freed port->dev during probe error unwind.
 
-Fixes: 658ebeac3351 ("accel/rocket: Add IOCTL for BO creation")
-Cc: stable@vger.kernel.org
-Signed-off-by: Xiang Wang <2502644103@qq.com>
----
-Testing notes:
-- Build-tested on arm64 (W=1, zero warnings) and 32-bit arm
-  (COMPILE_TEST, W=1 with -Wsign-compare, zero warnings in rocket_gem.c).
-- Verified boundary cases (mapped == size, 0 < mapped < size,
-  mapped < 0, and >= 2 GiB sizes) with a host-side ASan/UBSan model.
-- No Rocket hardware available locally for runtime testing.
+The pre-existing note about disabling the card's interrupt output before
+calling free_irq() on a shared line is also valid and fits directly into
+the teardown fix. In v2 I will mask the PLX9060 PCI interrupt enable
+bits in PLX_INTERRUPT_CS (and flush the write) before calling free_irq()
+and unregister_hdlc_device(), and then acknowledge any pending bits in
+PLX_DOORBELL_FROM_CARD after wanxl_reset(). Masking PLX_INTERRUPT_CS
+prevents the card from asserting the shared line during free_irq()
+without racing with an in-flight wanxl_intr() or still-running firmware
+over PLX_DOORBELL_FROM_CARD, while clearing the doorbell register after
+wanxl_reset() removes any latched bits once the firmware is stopped.
 
- drivers/accel/rocket/rocket_gem.c | 21 ++++++++++++---------
- 1 file changed, 12 insertions(+), 9 deletions(-)
+I will respin a 3-patch v2 series addressing these points and keep the
+other unrelated pre-existing issues out of this series.
 
-diff --git a/drivers/accel/rocket/rocket_gem.c b/drivers/accel/rocket/rocket_gem.c
-index 8f802df..2e3a305 100644
---- a/drivers/accel/rocket/rocket_gem.c
-+++ b/drivers/accel/rocket/rocket_gem.c
-@@ -66,6 +66,7 @@ int rocket_ioctl_create_bo(struct drm_device *dev, void *data, struct drm_file *
- 	struct drm_gem_object *gem_obj;
- 	struct rocket_vm *vm;
- 	struct sg_table *sgt;
-+	ssize_t mapped;
- 	int ret;
- 
- 	shmem_obj = drm_gem_shmem_create(dev, args->size);
-@@ -94,19 +95,21 @@ int rocket_ioctl_create_bo(struct drm_device *dev, void *data, struct drm_file *
- 	if (ret)
- 		goto err;
- 
--	ret = iommu_map_sgtable(vm->domain,
--				rkt_obj->mm.start,
--				shmem_obj->sgt,
--				IOMMU_READ | IOMMU_WRITE);
--	if (ret < 0 || ret < args->size) {
--		drm_err(dev, "failed to map buffer: size=%d request_size=%u\n",
--			ret, args->size);
--		ret = -ENOMEM;
-+	mapped = iommu_map_sgtable(vm->domain,
-+				   rkt_obj->mm.start,
-+				   shmem_obj->sgt,
-+				   IOMMU_READ | IOMMU_WRITE);
-+	if (mapped < 0 || (size_t)mapped < args->size) {
-+		drm_err(dev, "failed to map buffer: size=%zd request_size=%u\n",
-+			mapped, args->size);
-+		if (mapped > 0)
-+			iommu_unmap(vm->domain, rkt_obj->mm.start, mapped);
-+		ret = mapped < 0 ? mapped : -ENOMEM;
- 		goto err_remove_node;
- 	}
- 
- 	/* iommu_map_sgtable might have aligned the size */
--	rkt_obj->size = ret;
-+	rkt_obj->size = mapped;
- 	args->offset = drm_vma_node_offset_addr(&gem_obj->vma_node);
- 	args->dma_address = rkt_obj->mm.start;
- 
--- 
-2.43.0
+Regards,
+Yuansheng
 
+pw-bot: cr
