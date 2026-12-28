@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798467771;
-	b=Gzeef4ehZbQxjhCsZEhhGBiCdAj1dmGmzMyLksblzZXoCeUC1TSOcR9igIxXhWaWht46
-	 TEko4yYdqrMhxCLWWq2Pe6B7eHPodYAZQVck2KUBCdP5SaQfWlh+cd3O1jPZ9jLolnRCU
-	 NcH1TKT5yW4C3cLQHHTEN7VF2GIkTAjpD1or9q/Kg9NL0mM44DHQPgimAmlfYDFy0v1PL
-	 ZO11Kj9QxTWbYuOFfJpDCecvv10KvOLnPNOX7RbNXPKzi9cWpT/gCWFCq9H/3bs4fF/Y3
-	 dP6buplSYz+Oo7/+epMXZktWmhW1Un4s+U0SxV/uyt+MJMswhpVvZL9DTkAAuwaHLow==
+	b=koGCPpdGCmcAEogMqKuLMgdinJ0V4Sq33U/RbeQfipkazn0jsq3qCsI3nmHLY7c+ogdw
+	 DmlfX/7I6pZe8ilQCm296jkJV5sCrhFdIt56451pvFinYIPn/eoNQbhPW4tzQnVulSq+b
+	 GQzCNZV683firLTrfOpPT5ZHBqXchhNcjMZSf+VqMca2mO32t1SB3rOrO9Goc5otwZQ3y
+	 v8W2j3Vlt6/ll7LR2i+bekYN1LVD0tM8C/rASju+5YqauE46Luh757O15gpl6kEj2kcRo
+	 /JBNJRjU0fxqD5wvink0MIZBUesGAezmTlZNErMDS0TRtUITdfooPm3gaapMwnDLRmg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798467771;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=++bsiQp4YVRx6rqbWpKVRwR3DhNfglbj2scotQPMD/M=;
-	b=nG9lCsuBuu4Vv5C6UUPp5NoWPJ7zfT2HlPtF3mXJ5RBgDSFUyexp2rugR7vmR28Ke7OP
-	 aS4N66Pfjnuz1OHEP2lVAWsplaLXc6oeEEVlDlbb6n2sX0q2fQyprB/NJMTWp70yhXRnG
-	 GDBKLENyyMICcEiAfaMetnAm+udG/hVedNq6tlAUZMJ8UZ4svOqK5LN9TzTUuhT8ZmSvm
-	 DFd/WS8vMhHoNlj1/BNIV2a+djtbNhjXpsWm8vqxCehbySnSj2o6a5L+c9ESicykYHYsr
-	 OT/W1vTnlOwnr8sObL0xcUyXRa8srAHH5m95mBlyoZFSKEoGiu41rnv1hML5ZbhZK+g==
+	bh=fFLQQnojl+x5Kv9cBFIyvYzH8oBe9NzJZEPa7SFr6HA=;
+	b=yR/UxA3bAc4nlbYOipJglpQCAuVjgZh3UoM3Rtuud9X0r5ECeclZM3zfIcYutljbTTyy
+	 NZmWNPVf8Ruxoz0ixxoLG7XHPTQr4vWBJv/sGnjgIaa/4snihKuf/3yBT6EVXEKPfxrIr
+	 wdZIPAYlD+oXpwFdWAF05ApztfhKgfr02JTYde69nfyQagrJikbgBp6Zt9J7mB9yZuXth
+	 r/PLyLINB70k0g1+WIWZ9Vo3QrwH7Ba7hvDJIhbYZjnLBZ7GDGsty9K9GGwto+juKLh/f
+	 fFDknQ3uE94mIrW7Q0mZEFPWmjDhujdYZvAKajN2Sb3F0pqLoAv9OTccRTEqjlYSScA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MkSXfiXV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dgk9zg1t;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 259FC606A682;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56B48606A68C;
 	Mon, 28 Dec 2026 14:22:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MkSXfiXV
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dgk9zg1t
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798467770;
-	b=RFMoGrxHjIRDqoMXSIWozH7E0ZyS7YDu3ZOCsud3b0T9bLGw0HtBR2dNiirQaBErF2so
-	 +ZdjKYlXPpR9INyrhYG3LKzX5D9wNlc5jmDVN0q5xWh5ETW7s6fWNd3I+RegK2Si4nNLy
-	 2rCSc3j4w8vLVJdPTQo5TPp51Kodh1NH9KAH09b8kDgiZAY0SDRtF3wvRdK1zkBXI8x5o
-	 xenpqx2fHQAFHqLciaql1zFQgGPvg7+i0sv5GIITTSWRAG2ZAJddGy6G74xyZe36OkUz2
-	 LNfDyr8x6ypjq09PF1ZZtx3DEMC59/p0NvTbzJFA5j7CNRWcu1PePnIRGDuZ9Wq9fPA==
+	t=1798467771;
+	b=dhuWNOE1DUoVm7CJDh05VjHWjOXa/i8xDIhdPGVDu97YT37yLKsjEsagnEZgXLnMha+m
+	 d1n9KQ29P3WE1uPPxPJED73r0kh/pXMDAH0LZFDmdUzxvULxPW0daQhF7l03RbMm1ivvF
+	 7V890/jTx/qmRMoPK1xzcgz9+EE+zkR7/ZmuyhkNRwGQewsX2QAyh2omClHL6s1+apwI0
+	 ZAcN0PdzgZa/kxQ5jGrcHpIwBSF0gKQysRtM8Em1SERBaQzPUfWcdiQ+JOwV9vxnql5LD
+	 xavoTRG9e55KbRpndAlDsUyCziSgBSlFvcO0Sma3lmDbHY3plqoZwmxSEsFLR6dRBSA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798467770;
+	c=relaxed/relaxed; t=1798467771;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=++bsiQp4YVRx6rqbWpKVRwR3DhNfglbj2scotQPMD/M=;
-	b=BAs9ntr5AoTJWB3otmnqRDJauOcI4EAGm+dUVX5EjqYCmcafB4VefQLna/D8qjLvq49x
-	 kOWfpq9g91q2xLwyd+BzU4PXYX1eMUjEbSo6uN9tA8BWRsqblLW09CF5Fhq0eJk0fF1q5
-	 lhcQ5Bb/WwwFZ15P/ar7fVicZoQmp20h8AvBRVKEmj07YGdI6cHBIFdCyKgOXwDUvhCko
-	 Bnn8jCFgOAWBLLNGq7Xkzmzdl8nlfvUk7hrs9LXmme+DgTYTiGDQH+ObV+3STHIoVN4AN
-	 fXxxYuI7JBS5RGIug/kkTok5O+BYR6NiiiAf17hvlfxMSOUXO6pca6Bw7ACE50ipaig==
+	bh=fFLQQnojl+x5Kv9cBFIyvYzH8oBe9NzJZEPa7SFr6HA=;
+	b=SixMoersEONmoUdZ1SP6OwB/0Pyba6zRteU277nnQSoYE24HVuHk27HCboIIpsUqpmFr
+	 7lQE8kEKIoEur6KpxKJs0y8IsI9V4R4HIk8fcVMS5XrhNDbouatyhmZ43X+ZTZLE/lHIZ
+	 Zu27uakjGKuadsqQWAiEgLTEXQEap/iyXJ1uBENs36DjxZX2pJMw0RkvJ8H1Ao/NFa6WB
+	 6IEM9mavz01//zZzmPibfsOCfxb7zhTvzqsQdOPWd6ickEcoCcDaCeL78wPcdsxe3GHgR
+	 IFXjKQF/AgXJBDBbUzdYQzt9Wf7iv2GzY3qlbHeXcrvz+tGdac5v0BzWRUx/a1ooLCQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 576F21F000DA;
+	by smtp.kernel.org (Postfix) with ESMTPS id 951D41F000DB;
 	Mon, 28 Dec 2026 14:22:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798467770;
-	bh=++bsiQp4YVRx6rqbWpKVRwR3DhNfglbj2scotQPMD/M=;
+	s=k20260515; t=1798467771;
+	bh=fFLQQnojl+x5Kv9cBFIyvYzH8oBe9NzJZEPa7SFr6HA=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=MkSXfiXVD2Jy6BdrlkauMwxgcKrnyR62uvB0Qe8HE4tff9fx2nBuIG2vKgKUQLd5X
-	 8/rPlIR7Cv9UTXpcqrDB8y0r8WeEJhtZQhUvZjnO/ZdhrraecrlXz2n7El/qYZzVJk
-	 aFtfNq7JnUJVuW3JeStGQuF6rZ76Q6/ptaPFWCyD2kSSnJmRNTcviLVGf+5YIja5NL
-	 eQMT4ebJBuJtBqEl4FnZzuSv9xzrAovmrqAOuHE9NrKq0qo3Nxs2k+6vIfCIotUhUy
-	 auB4mfdnabR4WchREB/Bv6/MGntasEisIo3Wi1z9M6tOh3T+n1SJ9+qGWYLIRjboNQ
-	 UKowcbCzQ2hAw==
+	b=dgk9zg1tX3a04REznFkbi3/2/iZjDyOwQBDmeugeJKsOteFmm5PEKKYLKFyH81WMI
+	 g7iKoywivk3iP8UcXuiMoTfSAiwNNNvzKTcz+yWNzZfhO6UMYzrJev5ftRRFmVGqlU
+	 3wef0kFUWxFSVJ6wBq55bfuYiDve7De+ZijimqQn3h/UQxeyJqQTIpQd/P8gta2Ucx
+	 diHEBvsl1almGPx6bbQqxYfNuAJi16C1ywn2bAgFMDNRR+fmR0ZO03sARNdIJOzeLa
+	 Cz/zxY5Wzi9u7Qmt3hc2fN+BkbpvnZvpQ4br/BG+Ggye6eSReAgzdAxLsMduzQ3QEP
+	 eJ1bFs8+2iNEw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D9F2458380;
-	Mon, 28 Dec 2026 14:22:49 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 2460758383;
+	Mon, 28 Dec 2026 14:22:50 +0000 (UTC)
 From: Alexandre Rapaille via B4 Relay <devnull+arapaille.atlr-engineering.com@kernel.org>
-Date: Mon, 28 Dec 2026 15:22:49 +0100
-Subject: [PATCH 1/4] rpmsg: qcom_smd: Close the channel under recv_lock
+Date: Mon, 28 Dec 2026 15:22:50 +0100
+Subject: [PATCH 2/4] rpmsg: qcom_smd: Set fTAIL in our half of the channel
+ info
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,7 +84,7 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261228-smd-rx-fixes-send-v1-1-fe09cb9bc14d@atlr-engineering.com>
+Message-Id: <20261228-smd-rx-fixes-send-v1-2-fe09cb9bc14d@atlr-engineering.com>
 References: <20261228-smd-rx-fixes-send-v1-0-fe09cb9bc14d@atlr-engineering.com>
 In-Reply-To: <20261228-smd-rx-fixes-send-v1-0-fe09cb9bc14d@atlr-engineering.com>
 To: Bjorn Andersson <andersson@kernel.org>, 
@@ -95,11 +96,11 @@ Cc: Loic Poulain <loic.poulain@oss.qualcomm.com>,
  linux-kernel@vger.kernel.org, 
  Alexandre Rapaille <arapaille@atlr-engineering.com>, stable@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798467768; l=2466;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798467768; l=2349;
  i=arapaille@atlr-engineering.com; s=20261118; h=from:subject:message-id;
- bh=X+WGn562LKw7qGX1TwnF6IApZaZDOOgSh5sDOdyA0pU=;
- b=hJm5t6g7xBRpypPsL/U90bWdyX8LQBW5jdZJoWMPWTlFRDRdXnGploxod848iV/B8snaAhpSl
- vGcVaWyLze9CO+PQUzOmWPBUUBoojb2buIfUEh76w10dmny3t1+EavK
+ bh=eFtxGWJKHh0AKDvuLgaCC6VoajOMPiXEk8IoB+BnNjQ=;
+ b=Ln3+sbxcOLylhl42uggrcwx5qYs/IbbD4W2wUfBY9N6ZtApBYPaI1ZfHRSgBLg6tihE4Fk9yY
+ X0PR3vyxPCbB1NdvIa5anpfBp4gBthzzGEEMYTUDZdsxBIV3TaZyFlO
 X-Developer-Key: i=arapaille@atlr-engineering.com; a=ed25519;
  pk=xskH/sIiNU/aZCeGeBB1TK/AuiG3MXlX0m2wMlbMl08=
 X-Endpoint-Received: by B4 Relay for
@@ -110,81 +111,67 @@ Content-Transfer-Encoding: 7bit
 
 From: Alexandre Rapaille <arapaille@atlr-engineering.com>
 
-If data arrives while qcom_smd_channel_close() runs, the interrupt handler
-can call a NULL callback or write to the freed bounce buffer. With a
-200 ms delay added there, closing /dev/wwan0qmi0 on a Fairphone 2 gives:
+The modem waits for fTAIL when the fifo is full. We set it in the modem's
+half of the channel info instead of ours, so the modem never sees it.
 
-  Unable to handle kernel NULL pointer dereference at virtual address 00000000 when write
-  PC is at mmiocpy+0x54/0x334
-  Kernel panic - not syncing: Fatal exception in interrupt
+On a Fairphone 2, a few 1003 byte packets in a row on DATA5_CNTL (1024
+byte fifo) are enough to block /dev/wwan0qmi0 until it is reopened.
 
-Hold recv_lock during the close, as the interrupt handler does.
-
-Use the same function when an open times out, which leaked the bounce
-buffer.
+Set fTAIL in our half after reading, and clear the modem's when its
+interrupt arrives. Clearing ours is up to the modem, so stop doing that
+in __qcom_smd_send().
 
 Fixes: 53e2822e56c7 ("rpmsg: Introduce Qualcomm SMD backend")
 Cc: stable@vger.kernel.org
 Signed-off-by: Alexandre Rapaille <arapaille@atlr-engineering.com>
 ---
- drivers/rpmsg/qcom_smd.c | 34 +++++++++++++++++++---------------
- 1 file changed, 19 insertions(+), 15 deletions(-)
+ drivers/rpmsg/qcom_smd.c | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
 diff --git a/drivers/rpmsg/qcom_smd.c b/drivers/rpmsg/qcom_smd.c
-index 78673fa26719..1ff6be2b34e3 100644
+index 1ff6be2b34e3..e86a15e7a51c 100644
 --- a/drivers/rpmsg/qcom_smd.c
 +++ b/drivers/rpmsg/qcom_smd.c
-@@ -809,6 +809,24 @@ static int __qcom_smd_send(struct qcom_smd_channel *channel, const void *data,
- 	return ret;
+@@ -534,6 +534,10 @@ static void qcom_smd_channel_advance(struct qcom_smd_channel *channel,
+ 	tail += count;
+ 	tail &= (channel->fifo_size - 1);
+ 	SET_RX_CHANNEL_INFO(channel, tail, tail);
++
++	/* The remote must see the new tail once it sees fTAIL */
++	wmb();
++	SET_TX_CHANNEL_FLAG(channel, fTAIL, 1);
  }
  
-+/*
-+ * Helper for closing and resetting a channel
-+ */
-+static void qcom_smd_channel_close(struct qcom_smd_channel *channel)
-+{
-+	unsigned long flags;
-+
-+	/* The interrupt handler must not see an open channel without callback */
-+	spin_lock_irqsave(&channel->recv_lock, flags);
-+	channel->qsept->ept.cb = NULL;
-+	qcom_smd_channel_set_state(channel, SMD_CHANNEL_CLOSED);
-+	qcom_smd_channel_reset(channel);
-+
-+	kfree(channel->bounce_buffer);
-+	channel->bounce_buffer = NULL;
-+	spin_unlock_irqrestore(&channel->recv_lock, flags);
-+}
-+
  /*
-  * Helper for opening a channel
-  */
-@@ -850,24 +868,10 @@ static int qcom_smd_channel_open(struct qcom_smd_channel *channel,
- 	return 0;
+@@ -592,6 +596,9 @@ static bool qcom_smd_channel_intr(struct qcom_smd_channel *channel)
+ 	/* Indicate that we have seen any state change */
+ 	SET_RX_CHANNEL_FLAG(channel, fSTATE, 0);
  
- out_close_timeout:
--	qcom_smd_channel_set_state(channel, SMD_CHANNEL_CLOSED);
-+	qcom_smd_channel_close(channel);
- 	return -ETIMEDOUT;
- }
++	/* Indicate that we have seen the remote consuming data */
++	SET_RX_CHANNEL_FLAG(channel, fTAIL, 0);
++
+ 	/* Signal waiting qcom_smd_send() about the interrupt */
+ 	if (!GET_TX_CHANNEL_FLAG(channel, fBLOCKREADINTR))
+ 		wake_up_interruptible_all(&channel->fblockread_event);
+@@ -620,9 +627,6 @@ static bool qcom_smd_channel_intr(struct qcom_smd_channel *channel)
+ 		}
+ 	}
  
--/*
-- * Helper for closing and resetting a channel
-- */
--static void qcom_smd_channel_close(struct qcom_smd_channel *channel)
--{
--	qcom_smd_channel_set_callback(channel, NULL);
+-	/* Indicate that we have seen and updated tail */
+-	SET_RX_CHANNEL_FLAG(channel, fTAIL, 1);
 -
--	kfree(channel->bounce_buffer);
--	channel->bounce_buffer = NULL;
+ 	/* Signal the remote that we've consumed the data (if requested) */
+ 	if (!GET_RX_CHANNEL_FLAG(channel, fBLOCKREADINTR)) {
+ 		/* Ensure ordering of channel info updates */
+@@ -791,8 +795,6 @@ static int __qcom_smd_send(struct qcom_smd_channel *channel, const void *data,
+ 		goto out_unlock;
+ 	}
+ 
+-	SET_TX_CHANNEL_FLAG(channel, fTAIL, 0);
 -
--	qcom_smd_channel_set_state(channel, SMD_CHANNEL_CLOSED);
--	qcom_smd_channel_reset(channel);
--}
--
- static struct qcom_smd_channel *
- qcom_smd_find_channel(struct qcom_smd_edge *edge, const char *name)
- {
+ 	qcom_smd_write_fifo(channel, hdr, sizeof(hdr));
+ 	qcom_smd_write_fifo(channel, data, len);
+ 
 
 -- 
 2.43.0
