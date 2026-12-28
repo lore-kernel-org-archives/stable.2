@@ -1,101 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798491603;
-	b=rk4xWx69NufL8MvR56TiZJZKKYoHCIh4mEWwfUBlfGytX4xDu1ETssITuzQaDKXgRAf4
-	 sKsxApH8F0+PBrUH67ffrlTInIYE8bTl8uRdly8YpRcd1kd69Lf9kcnhPeQxRXRJS+16s
-	 OZapTLpXQWXoSkkJeerroithiI/eBQaUNKxD2EzdFzi/JjZSHsoxme5xxveG2Hxw3Ckf3
-	 H22SVdf/pb2snuCK/7BVG7pYaQmWU3Jp77tB4LvIsKQQrgoGrgin+kn46wWeqws0F2C6A
-	 1wcIvhn+kE0Y1BHXabx+U5+mEJ8/FKDzTGkraESeFgk5qKmbXOD1gqo6G5gaPadc3ig==
+	t=1798491854;
+	b=hAfd/AaRsWBg4xvISd2niAyNvLH+XodKOaJLjinTuT8y8BvNLgf4OHJy5qL8UBx7BSQ7
+	 UtXC4l+kDY4+O2JgF2kSxv5HjQepzIP2xnfE58BBVgzyzycaNMgMxi5euUrRxopnblzVY
+	 6XcG1EyofmkvCx1de9bP/0Ek9hWSUYO1275alZZxD4ZeMukWfrlN/g061wuJ+F7h8Vb6o
+	 rRlOQMsNT32eKYfvDE0aRQVMX7O86bCJasZXlk3rgTgLNyt5zis1dk1JMLtE8lbyluxnz
+	 S2gEATDAyLNMxkvZHqy9g66kP1PenN1aXGGr6HSl7IV4irBFfO9kJQMePHjOT+CLpSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798491603;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=OTEusX3QKLfCzHVg3fGrOxf7Ap5vAuxA/SFHe0T6zWk=;
-	b=mbejng24TLOhx/EczuQL7LPGg2P3Tp+NgKDwFoXFZSdcYYYyueTM3iCGBCYm3q8bC/BF
-	 vBIM+NEAU7orN/mAgwgqNUDDnX2+tD8wuLrTtRN6VOCtkjKwrYmumDGItSL1IHUQwmWUR
-	 RXrt26OfzoPdTqChyZuyyLtO0skUq8vCrSTqbZJnbzT6eAEoYAp0al25gNgpp0RdOYSAW
-	 AMA1cLa2vlLs3/x0GQb17uqhdASwWrmTmAR5201RHWi9gYSynt/WcTQOSgaqWGuckbx/F
-	 r8GA/77E0ncgI6DrfvRZucUEIGwMyeYYBXTR9ROj0INetqVMIYzVLnAck+3Mo9a+GwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798491854;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=+s9o8Ms4FiHl8AXGBYIhFOAiSVlOB3zkvAoXq3BB3u4=;
+	b=4kfoKK9RbMB8vHrp2wH+/ImVk+vA4+h02zaTAtgmimlUSo15tonPz3hMSq+gXH60KuVz
+	 Y5KdpTx6jGn0ZraByMR+IHq3bsIEzZhLNW8/rqftFqW5QTm3NiV9aeUdawBvmN8zmOG3q
+	 Gx5dsKoCcYFC6TfygMSfjjJ+9PRO7m3WdHauHgKog9b6MK3/qd0bvYxl3vpdki3D3cyfX
+	 x4rFoi82XEzgZHjxdRHSw32PEhr9pz3U2ByWZ9ThomSWamtqdV78D0ZsRWf9ZkMSP15YX
+	 pHP4VgA1a7AN5GHYsUZWGPmRhyhjNYdPO/3QUSsafOblS8YnAsyuqKLXfTfItox+6pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iQqy7Zgh;
-	arc=none smtp.remote-ip=209.85.210.176
-Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S0QQLZ+S;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA8DC606A335
-	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 21:00:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA8DC606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76F4D606A31F;
+	Mon, 28 Dec 2026 21:04:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iQqy7Zgh
-Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8f2ca837d99so789043b3a.3
-        for <stable@vger.kernel.org>; Mon, 28 Dec 2026 13:00:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798491602; x=1799096402; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=OTEusX3QKLfCzHVg3fGrOxf7Ap5vAuxA/SFHe0T6zWk=;
-        b=iQqy7ZghuFCDI7s0f5VlEkQVllCcEOMqfDmiGN6Jog4sq7NDk1ZEYoqEDIoTS3TqcK
-         E8pAbjf+AZja0jV7CyIBBr5k+zST7yxtQ4S/iTzcF08tbr9HaYxC/WVhHjlTr5roxnAf
-         jli/qzqgTPeZrCIprQN6vGxL1nEFlVCf6yZF3znjVQ5zKKPwxPUyBIZuss6cl24Bohpz
-         VEx5edC7d6aiOtDiJonhqxpKG1pJ8rSLUDblOUgGxVLQuXwSy/xtHyFdv1n/Z5/p6CCM
-         aR2oiSCqlhSzfIMAWVIUSIBYrrMn6Ub0DlWMhYbsz+/LvGfHP9bnl31G82uce4NDxGHA
-         M3wg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798491602; x=1799096402;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OTEusX3QKLfCzHVg3fGrOxf7Ap5vAuxA/SFHe0T6zWk=;
-        b=Q+WLz4gNEIjSnX61qWWGQQKDwOxfhCVu627lGHB1w+6gWUf7ev9mmREqDOzdW7pPp6
-         lz1Lte88w3uKuLCWYQFpsq2L1xQ9vPC9PP7uQk6ozMW0jjFKBSW1zZyJWAan09IKJUnh
-         BGmWFETBNi04r2Qj8YkNdamT1gpy23A6obCgb6Ls2N6vuRl70ZaO0GGy8UZE9w1pGgs8
-         /PAszbBsdKbTUDqPcFBO+PIvbS87lzmwuDGtnv7HgRFdNG6jPEqudxSUTjSmOkizCi8S
-         WwnCYUZJiNdoeY6uI9BYMQVWFNKx6K72C78Fk+ADrlFF9+K3SNGe/2VqeUf0F+oFZf6q
-         +XfQ==
-X-Forwarded-Encrypted: i=1; AL+hErEqcjUHTInmPWqm7T+eQmWKWINH3DFq31oIWW1CDeYcYIVWOlBrJDPJTqI4D7cvYbk6lkk/Xn8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEjOa4fDZ51LIP4uo6uVu1OZ7MfLTmqNhucNt6PWVVDgrhDOe0c
-	KtGD6bB18hdn+HFsxh4mXpQsecIMvptgiLaJbjn/2EhyHDoAeHVKjWqh
-X-Gm-Gg: AZFdTZfx5Z27JM70qFBrHFEEvIiDFRn+5XRlIVWEP1ILo0gw/i0qv/flzjTZaMegyVG
-	0lSrBH+0Qx4TlGJLYLU7QrhXYwn9OwsAnz+1VoqK5yTDxGXad/hpHuE2i4v/ZBoGdr7j11do5s5
-	J+sakHjCWHZYPmFaiabKQ+SnQ7LZlKRaKUIGGqBDHo9zq4ztBGnimy17FC/HDBx3fx/S6dz/56/
-	l4IbmTly9Q7eQE6b5QJeL7A2JySAO8St2WmD25mzpOscthGlXUPNtHudzJqpnj0rDliR44NhUpx
-	JbJpxq8RyKsMMAAkDxYg2PkmLKXr+ICukdRk8M+Oklwa/geoLNs4iuJ0CmdDiFbaofOlrLKgaAY
-	4Xc1OdjJPyGzgtx7A3RfbKsDEm8CnIGUBBcelhCc0uxC2tDxOD4H6PPn2uLYvr4dSRztw+im3v2
-	7lOXOhWKN/tVl7GyxAtriF4/y7XVrFmLM8TZh0RQ2WD1gLe8tiA2TJuVqIoQhCHgYbCagAfSrGg
-	x1rsEhdg7RyI8xhkEDf35su6DLw9nxFbaEOj1SIvfXmGMsGa6JyKuvHreq4yvLHgctZcMhUbv82
-	ZBYFPuD/yPb2cbLt7zLyCFA9XzfMpcXzAeVxpmIlDDt/O9rJ5xlQ4CM=
-X-Received: by 2002:a05:6a00:600b:b0:8c9:4ad:abec with SMTP id d2e1a72fcca58-8f274d79adamr17577031b3a.29.1798491602108;
-        Mon, 28 Dec 2026 13:00:02 -0800 (PST)
-Received: from fedora ([2409:40e3:4e:ea22:8249:a55f:bfb0:d4cf])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626cba8sm21346986b3a.35.2026.12.28.12.59.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 13:00:01 -0800 (PST)
-From: Farrukh Seyer Hasan <farrukh13hasan31@gmail.com>
-To: Mario Limonciello <mario.limonciello@amd.com>,
-	Huang Rui <ray.huang@amd.com>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Viresh Kumar <viresh.kumar@linaro.org>
-Cc: Perry Yuan <perry.yuan@amd.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Farrukh Seyer Hasan <farrukh13hasan31@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v2 2/2] cpufreq/amd-pstate: Ignore MIN_PERF at or above the highest performance
-Date: Tue, 29 Dec 2026 02:29:05 +0530
-Message-ID: <20261228205905.23305-3-farrukh13hasan31@gmail.com>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261228205905.23305-1-farrukh13hasan31@gmail.com>
-References: <20261203130758.38506-1-farrukh13hasan31@gmail.com>
- <20261228205905.23305-1-farrukh13hasan31@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S0QQLZ+S
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 475B11F000D9;
+	Mon, 28 Dec 2026 21:04:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798491854;
+	bh=+s9o8Ms4FiHl8AXGBYIhFOAiSVlOB3zkvAoXq3BB3u4=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=S0QQLZ+S1k2UsBGujGUdTDRX/h70lkUjW9gBBY+kCqJNYYmaqt0w/xl74s/5lko6n
+	 daqMuNpTVXKzGR+5gGoPg0mhzqw8oTWYOPHsUIqakqC5VOjz0mcjeQ6FJS16PErZrn
+	 VxzBPDs1WbQPBrzHY6AK0lisvPUu/wu4NGoB0vLlqjTlCwD+WLHLpbPV3rf9Httdve
+	 KDi6lYgKif7ovRYO1xRnmrePT9f7kVryEDBqrJySYBbMZEULZh6k5RtAsZuu98wt/I
+	 i3/vPV/sOewR+UUIT0uHVTzgrU1C0spQO25ZQEvQrb4RsVdyaElVCow8K3KA5nMw9J
+	 EyvkwmaZ8mAjQ==
+Subject: Re: [PATCH net 1/2] net/sched: sch_sfq: serialise perturbation rehash
+ with reset
+From: netdev-bot+sashiko@kernel.org
+To: jhs@mojatatu.com
+Cc: netdev@vger.kernel.org, jiri@resnulli.us, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, vinicius.gomes@intel.com, victor@mojatatu.com,
+ toke@redhat.com, stable@vger.kernel.org, sashiko-bot@kernel.org
+Date: Mon, 28 Dec 2026 21:04:12 +0000
+Message-ID: <179849185279.2435140.14892924783545825767@kernel.org>
+In-Reply-To: <SER-QDTR.v1.r0.20261224151213-1@mojatatu.com>
+References: <SER-QDTR.v1.r0.20261224151213-1@mojatatu.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -105,69 +64,222 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Since commit 0e850278016e ("cpufreq/amd-pstate: Remove the defensive
-check for bios_min_perf"), msr_init_perf() reads MIN_PERF from
-MSR_AMD_CPPC_REQ without a condition and stores it as bios_min_perf.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-On an ASUS TUF Gaming A17 FA706IC (BIOS FA706IC.302, Ryzen 7 4800H)
-the firmware leaves MSR_AMD_CPPC_REQ at 0xffff on a cold boot, so
-MIN_PERF is equal to the highest performance.  amd-pstate accepts this
-value as a BIOS request for a minimum performance and sets policy->min
-to the highest frequency on all CPUs:
+Critical: 0 · High: 0 (1) · Medium: 1 · Low: 0 (1)
 
-  amd_pstate: Found Requested CPU Min Frequency of 4300902KHz on CPU0
-  scaling_min_freq: 4300902
-  scaling_max_freq: 4300902
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-The CPU then stays at its highest frequency, also when it is idle.
-This BIOS has no "Requested CPU Min frequency" option, thus the value
-is not a request from the user.
+- [Medium] net/sched: sch_sfq: perturb_lock still races unlocked parent
+  reset
 
-A MIN_PERF value at or above the highest performance is not a valid
-minimum.  Ignore it.  A MIN_PERF value below the highest performance
-continues to set bios_min_perf, as before, including a value that the
-previous kernel left in the MSR on kexec.
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but
+  sfq_perturbation() (net/sched/sch_sfq.c:619-620) reads the root lock…
+- [Low] This problem wasn't introduced by this patch, but the comment
+  above qdisc_reset() (net/sched/sch_generic.c:1110) says "Under…
 
-Fixes: 0e850278016e ("cpufreq/amd-pstate: Remove the defensive check for bios_min_perf")
-Signed-off-by: Farrukh Seyer Hasan <farrukh13hasan31@gmail.com>
-Cc: stable@vger.kernel.org
-Link: https://lore.kernel.org/r/20261203130758.38506-1-farrukh13hasan31@gmail.com
+--
 
----
-Changes in v2:
-- Reject MIN_PERF >= highest_perf in msr_init_perf() instead of
-  ignoring a populated CPPC_REQ.  v1 broke kexec because
-  amd_pstate_suspend() leaves MAX_PERF and DES_PERF non-zero.
-- Link to v1: https://lore.kernel.org/r/20261203130758.38506-1-farrukh13hasan31@gmail.com
----
- drivers/cpufreq/amd-pstate.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+net/sched: sch_sfq: serialise perturbation rehash with reset
 
-diff --git a/drivers/cpufreq/amd-pstate.c b/drivers/cpufreq/amd-pstate.c
-index d2d7c11..71362c5 100644
---- a/drivers/cpufreq/amd-pstate.c
-+++ b/drivers/cpufreq/amd-pstate.c
-@@ -508,7 +508,7 @@ static inline int amd_pstate_cppc_enable(struct cpufreq_policy *policy)
- static int msr_init_perf(struct amd_cpudata *cpudata)
- {
- 	union perf_cached perf = READ_ONCE(cpudata->perf);
--	u64 cap1, numerator, cppc_req;
-+	u64 cap1, numerator, cppc_req, min_perf;
- 
- 	int ret = rdmsrq_safe_on_cpu(cpudata->cpu, MSR_AMD_CPPC_CAP1,
- 				     &cap1);
-@@ -533,7 +533,8 @@ static int msr_init_perf(struct amd_cpudata *cpudata)
- 	perf.nominal_perf = FIELD_GET(AMD_CPPC_NOMINAL_PERF_MASK, cap1);
- 	perf.lowest_nonlinear_perf = FIELD_GET(AMD_CPPC_LOWNONLIN_PERF_MASK, cap1);
- 	perf.lowest_perf = FIELD_GET(AMD_CPPC_LOWEST_PERF_MASK, cap1);
--	perf.bios_min_perf = FIELD_GET(AMD_CPPC_MIN_PERF_MASK, cppc_req);
-+	min_perf = FIELD_GET(AMD_CPPC_MIN_PERF_MASK, cppc_req);
-+	perf.bios_min_perf = min_perf < perf.highest_perf ? min_perf : 0;
- 	WRITE_ONCE(cpudata->perf, perf);
- 	WRITE_ONCE(cpudata->prefcore_ranking, FIELD_GET(AMD_CPPC_HIGHEST_PERF_MASK, cap1));
- 	WRITE_ONCE(cpudata->floor_perf_cnt, FIELD_GET(AMD_CPPC_FLOOR_PERF_CNT_MASK, cap1));
+This commit adds a private perturb_lock to struct sfq_sched_data so that
+sfq_rehash(), run from the perturbation timer, cannot run at the same time
+as sfq_reset() on a deleted or replaced qdisc tree. The lock is taken around
+the rehash in sfq_perturbation(), nested inside the root lock, and around the
+dequeue/free loop in sfq_reset().
+
+Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261030042312.74363-1-kylebot%40openai.com
+Link: https://lore.kernel.org/netdev/cover.1795540952.git.kylebot@openai.com/
+Link: https://lore.kernel.org/netdev/20261106161455.2412769-1-edumazet@kernel.org/
+
+> diff --git a/net/sched/sch_sfq.c b/net/sched/sch_sfq.c
+> index 8bbcfc9e85d94..62241d8b242c5 100644
+> --- a/net/sched/sch_sfq.c
+> +++ b/net/sched/sch_sfq.c
+
+[ ... ]
+
+> @@ -519,10 +520,14 @@ sfq_dequeue(struct Qdisc *sch)
+>  static void
+>  sfq_reset(struct Qdisc *sch)
+>  {
+> +	struct sfq_sched_data *q = qdisc_priv(sch);
+>  	struct sk_buff *skb;
+>  
+> +	/* A detached sfq can be reset without its root lock held. */
+> +	spin_lock_bh(&q->perturb_lock);
+
+[Severity: Low]
+This isn't a bug introduced by this patch, but should the comment above
+qdisc_reset() in net/sched/sch_generic.c be updated to match this one?
+
+It currently says:
+
+/* Under qdisc_lock(qdisc) and BH! */
+
+void qdisc_reset(struct Qdisc *qdisc)
+
+The destroy path calls it without taking the qdisc lock or disabling BH:
+
+net/sched/sch_generic.c:__qdisc_destroy() {
+	...
+	gen_kill_estimator(&qdisc->rate_est);
+
+	qdisc_reset(qdisc);
+	...
+}
+
+The new comment in sfq_reset() now contradicts the generic one.
+
+Could the generic comment mention the unlocked destroy path, so that other
+->reset() implementations do not rely on the root lock to exclude their
+timers?
+
+>  	while ((skb = sfq_dequeue(sch)) != NULL)
+>  		rtnl_kfree_skbs(skb, skb);
+> +	spin_unlock_bh(&q->perturb_lock);
+>  }
+>  
+>  /*
+> @@ -613,9 +618,11 @@ static void sfq_perturbation(struct timer_list *t)
+>  	rcu_read_lock();
+>  	root_lock = qdisc_lock(qdisc_root_sleeping(sch));
+>  	spin_lock(root_lock);
+> +	spin_lock(&q->perturb_lock);
+
+[Severity: Medium]
+Does perturb_lock fully close the race with an unlocked reset, or can
+the timer still modify the parents of this sfq while they are being
+reset?
+
+sfq_rehash() does not only touch sfq state. It ends with an
+unconditional call, even when nothing was dropped:
+
+	qdisc_tree_reduce_backlog(sch, dropped, drop_len);
+
+That walks up into the parent qdiscs, which perturb_lock does not
+cover. After a root replace, qdisc_root_sleeping(sch) returns the new
+root, so the root lock taken here does not protect the old tree either.
+
+__qdisc_destroy() only unhashes the old root before calling
+qdisc_reset(). The intermediate qdiscs stay in dev->qdisc_hash with
+their leaf pointers intact until ->destroy() runs, so the walk still
+finds them. For the same reason, the check added by the follow-up patch
+"net/sched: stop qdisc_tree_reduce_backlog() at a detached parent" does
+not appear to stop it.
+
+Take tbf -> htb -> netem -> sfq, where htb has an inner class P in
+HTB_CANT_SEND and a leaf class L1 below it in HTB_MAY_BORROW. With
+packets queued in the sfq and the root being replaced, could this
+happen?
+
+CPU1 sfq_perturbation()
+    spin_lock(root_lock)              <- lock of the new root
+    spin_lock(&q->perturb_lock)
+    sfq_rehash(sch)
+
+CPU0 __qdisc_destroy(tbf)
+    qdisc_reset(tbf)                  <- no root lock held
+        htb_reset()
+            P: clears cl->inner, sets cmode = HTB_CAN_SEND
+            L1: qdisc_reset(netem)    <- L1->prio_activity still set
+                netem_reset()
+                    qdisc_reset_queue()    <- netem q.qlen = 0
+                    sfq_reset()
+                        spins on perturb_lock
+
+CPU1 sfq_rehash()
+    qdisc_tree_reduce_backlog(sch, 0, 0)
+        netem q.qlen is 0, so notify is true for its parent
+        htb_qlen_notify(L1)
+            htb_deactivate_prios()
+                htb_remove_class_from_row(P)
+                    htb_safe_rb_erase()    <- WARN_ON(1)
+
+P was already off the row because it was in HTB_CANT_SEND, but
+htb_reset() has just set its cmode to HTB_CAN_SEND, so
+htb_deactivate_prios() tries to erase an empty node. That is a panic
+with panic_on_warn=1, which the reproducer in the commit message uses.
+
+Even without the warning, the walk updates q.qlen and qstats of the
+parents with no lock shared with the CPU resetting them.
+
+Would it be better to reset the old tree under its own root lock before
+dev_graft_qdisc() switches dev_queue->qdisc_sleeping, or to keep timers
+on a detached tree from walking up into their parents? sch_pie,
+sch_fq_pie, sch_red and sch_dualpi2 also have timers that can run
+against an unlocked reset, so is a fix outside sch_sfq worth
+considering here?
+
+[Severity: High]
+This is a pre-existing issue, but can sfq_perturbation() end up running
+sfq_rehash() under the wrong root lock when an offloaded HTB leaf is moved
+between tx queues?
+
+The root lock pointer is read and then locked, with no recheck that it is
+still the lock protecting this sfq.
+
+htb_offload_move_qdisc() in net/sched/sch_htb.c detaches a live leaf and
+then reattaches it with its packets still queued:
+
+	if (dev->flags & IFF_UP)
+		dev_deactivate(dev, false);
+	qdisc = dev_graft_qdisc(queue_old, NULL);
+	...
+	cl_old->leaf.q->dev_queue = queue_new;
+	...
+	qdisc = dev_graft_qdisc(queue_new, cl_old->leaf.q);
+	if (dev->flags & IFF_UP)
+		dev_activate(dev);
+
+Between the two grafts, qdisc_root_sleeping() on the sfq returns noop_qdisc.
+With an sfq leaf that has perturb set and no filters, could this happen?
+
+CPU0 htb_offload_move_qdisc()
+    dev_graft_qdisc(queue_old, NULL)
+
+CPU1 sfq_perturbation()
+    root_lock = qdisc_lock(qdisc_root_sleeping(sch));  <- noop_qdisc lock
+    delayed before spin_lock(root_lock)
+
+CPU0 htb_offload_move_qdisc()
+    dev_graft_qdisc(queue_new, cl_old->leaf.q)
+    dev_activate(dev)
+
+CPU1 sfq_perturbation()
+    spin_lock(root_lock)
+    spin_lock(&q->perturb_lock)
+    sfq_rehash(sch)
+
+CPU2 __dev_xmit_skb()
+    takes the sfq's own qdisc lock
+    sfq_enqueue() or sfq_dequeue()
+
+There is no grace period between the first graft and dev_activate(), so the
+rcu_read_lock() in the timer does not appear to hold this off.
+
+sfq_enqueue() and the datapath sfq_dequeue() do not take perturb_lock, so
+CPU1 and CPU2 would share no lock while both modify the slot lists, dep[],
+ht[] and q->tail. Can that corrupt the lists, or free an skb that is still
+queued?
+
+Would it make sense to recheck qdisc_root_sleeping(sch) after taking
+root_lock, and retry if it changed?
+
+>  	q->perturbation = nkey;
+>  	if (!q->filter_list && q->tail)
+>  		sfq_rehash(sch);
+> +	spin_unlock(&q->perturb_lock);
+>  	spin_unlock(root_lock);
+
+[ ... ]
+
 -- 
-2.98.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/SER-QDTR.v1.r0.20261224151213%40mojatatu.com
