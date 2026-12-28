@@ -1,109 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.226
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.225
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798498079;
-	b=iKLrxfzujnqFclY/q0XbK1h9pbufi2kslVbN2bBkhxC0FBY8uvwWwZWUcqhiP+K1P23g
-	 3k+vv/cAR+WczSBORqZ1uP2OUbzUkN3CWNlO3i1k6CLZjGuzS9CCV9588bp8o05ks6mPv
-	 2TvLHQ+nR7xQPCMxXPRcAS+OZJY/ahCyxHws5evLh6haBpYM8jeYGLLeM6nnai5uvGWAV
-	 i23ZbdlyovV5898bIe8IOc9N7HCTbAIzOTlaIln9ZJhg2Htvi2z2oHCmspSr6J01JwY+E
-	 zJzOtJI7mdWd4JBBT/SOzpKT+Ar2ApFSwq6Y/kUul2VHTU1a+OCATLh+2nwBpiDkdFA==
+	t=1798498083;
+	b=fpshbynQqmfYpQUraVMA26VZVbPaO9UlCVZpI2EC5h9YsURR3h/Ewgpu3gMENamc9ws5
+	 T1cvC7kiN+OBDuouDOlb/R9t7HhUs1f1xOE+CXPNvXEEMn7sJnoi2FWZlAqKdgGFREntC
+	 EWE95b8/bIXHI61kZbSiYFjvFsATjmhdCYsEoNan1DKs+KDrWlq5LfOQNOzP2AzXrhULX
+	 5KzjEYje8Pb09TsiAzITr0OhPhRF1XJL/0RzMw5HA4M/Hib3VVZC0ExRlpy6OtBeCr2J4
+	 NPk36jiPlAWb9WKYcZ1wy50l0V6dxnDBHAMvgLkKOePyAMYpLXpERkyh7wA0/us+3Fw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798498079;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798498083;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
 	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-DetectorID-Processed;
-	bh=kTGhsPQqmukmVgqzgZjlLxBtil3QPF5AX/CmVq1C0GQ=;
-	b=grIRceRf72R12zu97tMpIDcNp/F3u3LRtAZtQtPmpmEodAclO5RdYQqNP7XQQsYKskf5
-	 rYnzdM2Dtciv/NKsDQarDg7pUvZcFl955oG3Be/9c70aka42b98F+f/nFrWBZW3kZZpuB
-	 w8wu7FRG5AC8DmpHMWNOCyIWTs/XHHAgRwjgPsNCNfBSoRFD2VTeuK6qwadI2kQvRCHkG
-	 AIx8A1GAhg5p6LQQ+ZcobhlWC1kEd3WLxFdiwkNEs1n2ZeB+qUlFUCSRtmt9KLKjFGlWI
-	 0VGgT9fJ6XlGVBq97XfIGRAZRMKJc+lFol6SwRpPq0xgDABUgn3dV97KW4rDxB/z70g==
+	bh=gBvxTzbguebNjnC02g2/kJ0zQysXWpDFkTL1fjYuxsY=;
+	b=39Mf8E4ORL0LPOtCHvgMJXEWbU+53z2aq2mGWq8gNiu521qSRIUM5YEdWoVjx27OHCYb
+	 OHVkxj+kKRaH1qGhF3PNvUkOyrbc8O5KHpArLNTx+nmhP6ulbAAdkFpa1RLiULTi0UJpi
+	 voVqiYcCqv/nkI9dopoV4Knyf7fUNqIsw2XwKWl5vTUegBt760+0opno4Acttyfx+nKap
+	 jcWjJwsrLkCwswWHQ4sXdE4qBEu2tYgCZewtyzUdBigu/TlKaQZ9/Hm1oFEr+9HTdhkpc
+	 H5aaJUCOYbEQq0FxrMraueNAOkmSsrGFc0MSNVT9CKUCHvxxZgOeDBGGfVzST18LlSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=broadcom.com;
 	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=KAUMr9d1;
-	arc=none smtp.remote-ip=209.85.210.226
-Received: from mail-pf1-f226.google.com (mail-pf1-f226.google.com [209.85.210.226])
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=TUNCLQiy;
+	arc=none smtp.remote-ip=209.85.210.225
+Received: from mail-pf1-f225.google.com (mail-pf1-f225.google.com [209.85.210.225])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0EC4606A68C
-	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 22:47:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0EC4606A68C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F2D7606A683
+	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 22:48:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F2D7606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=KAUMr9d1
-Received: by mail-pf1-f226.google.com with SMTP id d2e1a72fcca58-8f24950ad78so2324801b3a.0
-        for <stable@vger.kernel.org>; Mon, 28 Dec 2026 14:47:58 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=TUNCLQiy
+Received: by mail-pf1-f225.google.com with SMTP id d2e1a72fcca58-8c70c2ab5a2so2757969b3a.3
+        for <stable@vger.kernel.org>; Mon, 28 Dec 2026 14:48:03 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798498077; x=1799102877;
+        d=1e100.net; s=20260707; t=1798498082; x=1799102882;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=kTGhsPQqmukmVgqzgZjlLxBtil3QPF5AX/CmVq1C0GQ=;
-        b=ZUIFwoFeG/sBIwWsrHaY2+XEOlmxHOpS5L6+ePxcy2mD7lovy6XcD/bhBQ0R9kglh8
-         1Kdy93HRZuoQ4jRNxYhhf/7Sm8IMR+gwvXshcGVrONZA5U7o+asH2+bejOG8qCuMym5U
-         TfcVCGoUCoXGSO5bsh4hIqMyq8hQJGN/gBdjqVvKv/GHPTEnMwUkFzP/w2OfrighPAyN
-         9G/XWn10F8T6d3sUctYBtd24ZeLeTmL27TmMiYHKosoFbZa0gPP99qGRFGZ0bXB7HdHV
-         nlSUN6gOXsmh7+JroGXMW2Hm3w+pNHYgraYyjMBtZQgy5z+9xoNX7nLCgEDmsGmBkYmC
-         7Kvg==
-X-Forwarded-Encrypted: i=1; AL+hErF6j8l15q9BfiopR/GIw1VrkjwsA2fmrGam7xFkNdLGumy4viP2x/oxlLWVUPrLETyqL9uSS04=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE8VR5UzncYONPo4ixOpe+50gwPTlFba582z2Zv2X6i7xpxd0+g
-	8mO5J87jU9zGtB+hTVBuoNjsLUiaovtWRvDpmtuTxNND/ugrd5c8Fk0yVWkZ0jW64vM/x/PsaPx
-	osT6mYdplKnHp4vxgSO6L+V1DoUs70vr8VWwCiHTO3Kt1zgNyjArPTSgXJvXT5WDKijkP7CzXGi
-	GP/tFN97vNRqv2u8MT40UbIxjtue5OGeelHZCNlKeNfzbvO4PGe5lY2quGciuwKLGwXX+ON4YhZ
-	9Y45v+p
-X-Gm-Gg: AZFdTZcEnzDro9fv5fumL1zSJfQy0ZIH5gen0xAGKYwpRkrG+3NHMnOOCsOP1Tgq+Dr
-	c5RG0WiBSqNh0XOF0uTOsXk7pYqBjUVTqVXWw1EpOiXazQdnT+UITYYvrPIUh49Z2X43rw05iGY
-	dlHue6s52GSBkC4C6wfo53pMj2Wbp8oYP4GO8jyrdSJ+9tnOqNa+dbiZdwpcgL/AXlPAd+lTusJ
-	ZxJM6rKUx42RiI938ddh1JUBzELof4URbafxod06o6EE3ZUOZyXyiPP2Z8RM4TSfmdxGlDVz9Rt
-	af7VRc/1wFStOoQ+zdvf9DQXtluOII6l/spY5wnAYYKzPeMwNmsI5xw1ZFok0x+pnRWaBZ8XLet
-	Za3jc+n0/v3QG0ZnP+L6Ys2RXTIhW2xOeVkEGFtQDRQ79qWoWZnMcqfkOxMZagXaH11t+1pDnrG
-	whVGIhYzahXYROcgDqYotmNkRGW/mHJ1BPOLwXK53P
-X-Received: by 2002:a17:90b:4d8e:b0:3bc:33f:6489 with SMTP id 98e67ed59e1d1-3bc033f68demr12210319a91.5.1798498077431;
-        Mon, 28 Dec 2026 14:47:57 -0800 (PST)
+        bh=gBvxTzbguebNjnC02g2/kJ0zQysXWpDFkTL1fjYuxsY=;
+        b=zoGU98pkmAxqkv4dgA7gV1lnlcosQkHdg9hyaCV47LWpSaS2iz1JCQtVrc9GXpBbQn
+         vqAK7ZSK2IRBPBIaMqMv0hxMnB/KS3ILsVS4FlY8t0UaAirPS7tUcD8Mtv8lN4BuVgGZ
+         UKM+YpZGvg8aCEoVn38P4cV6bznf/rsiisB143squFIPxabjv9X8+XRRWNEH6E2Y0LOb
+         pkPUi6wsM+OVAY+rWbqccx4SgQI2lp7TDs1aYnnc3uGMQq09HR2N8OfvQl2GQh1iBsZG
+         kG95WgEqr4qS9HwUMN5xbEah9JTvvH1MQ3Vm5pLwSj5xde90xTYpdLGpFyC/juU9cSbo
+         KXNw==
+X-Forwarded-Encrypted: i=1; AL+hErGbRIEAjbRSnn1Sh3qf7bZ/UZG3i4qNYdR9yg840QvBiM4nfv8/ZADRHvokf+4RQZSaU/7tPG0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE7z/64SR5TzccKDO6LpiNCx8ovWK/bXCv/lVWJGmSOIEybYbgF
+	vpq0lCc2s5yyjVtqkDBUh85E1NfmqF8OXxhz5rIrrba6fEpJk9zFykUSvFtjwY22uYbrzi19pHQ
+	yTpdwyYBHmnayoCmcUote5uQ8xTIkC5vMS4M604/IIOdhJ5sLSlMElCZQj5j9vTgx/S51aKs5my
+	RTLHpYdnp+waW9QpyCbl79govWPStTs6+jqFj1KDdIHxw8BiOGUhVHWzKGb+ohx3e9thCRdrXm1
+	2EJIirE
+X-Gm-Gg: AZFdTZdhB7uAUMPhT3ep/YcibI8mqwuIT83UWPmo4KIdmDA7FXc2OHCqqaQR9mdvcRU
+	WKo9pUvk6VB9DNdK7Tmv4KRIh3YM+ujB3M2nJl7NvYUSWblCaykMZkhTDhM89l3wVS6r/mAAbrW
+	DCarWSa/fTG59PiaD4/UuX5de0JdgWFgIW+ZVwVKlmVN53LH0z4fPCthtfZ4Lu7eSEDifTIzZo8
+	VdkC80RyrNvBS4VIwIUbjILP6NLkosWAKO1cZTL/4tQDq5m+UKmFjtRjMGDs0hgHFPlK5rwFIe2
+	dj0vEYH0p+vIAOa8L3ojgGOP8JA4lIV3naT2mU+bWt/dz8fkTOaaKQjJR5epnX87XWmqAcdYFkT
+	7XutLSl+meicbv1b28BOR/yu3GlbGe2VnmFexZRhl/m4cmL/fSEATK81H7lSXi2OVB4ZKYyeKmW
+	ACStVJsulQ07hQdoMdgzfR+xHieCqFRquW5s/9lVnd
+X-Received: by 2002:a17:90b:1dcd:b0:3b9:6a50:d4c9 with SMTP id 98e67ed59e1d1-3bbbb4c6d7amr15835880a91.47.1798498082465;
+        Mon, 28 Dec 2026 14:48:02 -0800 (PST)
 Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-0.dlp.protect.broadcom.com. [144.49.247.0])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b9b6ffc46fsm20509329a91.1.2026.12.28.14.47.56
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b9c7bc52b1sm20163766a91.4.2026.12.28.14.48.02
         for <stable@vger.kernel.org>
         (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Mon, 28 Dec 2026 14:47:57 -0800 (PST)
+        Mon, 28 Dec 2026 14:48:02 -0800 (PST)
 X-Relaying-Domain: broadcom.com
 X-CFilter-Loop: Reflected
-Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-56080ba06fbso42454821cf.3
-        for <stable@vger.kernel.org>; Mon, 28 Dec 2026 14:47:56 -0800 (PST)
+Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-5607df72d09so111451971cf.0
+        for <stable@vger.kernel.org>; Mon, 28 Dec 2026 14:48:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1798498076; x=1799102876; darn=vger.kernel.org;
+        d=broadcom.com; s=google; t=1798498081; x=1799102881; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=kTGhsPQqmukmVgqzgZjlLxBtil3QPF5AX/CmVq1C0GQ=;
-        b=KAUMr9d1PnbBPkeOOwqSFBOzYMyZxV3R+bEN+9+VSDYdyNzgdzlSOXKp/BIxw0Ua3h
-         XnmVM35hfmrkcktkhs3Ajb0IBxoNw8bq4Qz0UWr1Y6kJUoDAQ0EP8gtxeVTN2QSBGz/W
-         R3t82YYnbUB2Xa5JzN9Od8t7/qBCL8u9FQqKI=
-X-Forwarded-Encrypted: i=1; AL+hErHqYtf0x5apT0DUxYRZfROUspEK0vHgtpGC+OeYopL8AbvXhzfD2uHSUL9Icw4NGiPQ4jcxNPk=@vger.kernel.org
-X-Received: by 2002:ac8:6785:0:b0:560:56cf:4922 with SMTP id d75a77b69052e-5608f45da5dmr277021441cf.24.1798498076315;
-        Mon, 28 Dec 2026 14:47:56 -0800 (PST)
-X-Received: by 2002:ac8:6785:0:b0:560:56cf:4922 with SMTP id d75a77b69052e-5608f45da5dmr277021261cf.24.1798498075904;
-        Mon, 28 Dec 2026 14:47:55 -0800 (PST)
+        bh=gBvxTzbguebNjnC02g2/kJ0zQysXWpDFkTL1fjYuxsY=;
+        b=TUNCLQiyy13NaaOCcOojsfNDuxAv5zY9fjzi/V44zFgiJsMos7QpCluEaX+IE3vlq5
+         KAze0N726hBX0UcBDHc815j/v6j0M1cNHBEOVX+Bm2jv65RIKSVj/Khg8InQMv/jXFme
+         TMhSuNhRre/zx+7HFoDfek7rAEQVUIF5NsQwA=
+X-Forwarded-Encrypted: i=1; AL+hErFCz2ptqMo0VtH5hpv0vzsCJbwa3itI1xWIPFHB1trIO4E3mpoOc6WqyvVRI722bykyiw5oTC8=@vger.kernel.org
+X-Received: by 2002:a05:622a:ea0d:10b0:54d:ac62:b7f5 with SMTP id d75a77b69052e-5608f42f28bmr272105811cf.3.1798498081132;
+        Mon, 28 Dec 2026 14:48:01 -0800 (PST)
+X-Received: by 2002:a05:622a:ea0d:10b0:54d:ac62:b7f5 with SMTP id d75a77b69052e-5608f42f28bmr272105621cf.3.1798498080770;
+        Mon, 28 Dec 2026 14:48:00 -0800 (PST)
 Received: from vertex.localdomain (pool-173-49-113-140.phlapa.fios.verizon.net. [173.49.113.140])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5623f78a111sm23376981cf.14.2026.12.28.14.47.54
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5623f78a111sm23376981cf.14.2026.12.28.14.47.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 14:47:55 -0800 (PST)
+        Mon, 28 Dec 2026 14:47:57 -0800 (PST)
 From: Zack Rusin <zack.rusin@broadcom.com>
 To: dri-devel@lists.freedesktop.org
 Cc: bcm-kernel-feedback-list@broadcom.com,
 	linux-kernel@vger.kernel.org,
 	Martin Minkus <martin.minkus@gmail.com>,
 	Zack Rusin <zack.rusin@broadcom.com>,
-	Martin Minkus <martin.minkus@sonic.com>,
 	stable@vger.kernel.org
-Subject: [PATCH 1/3] drm/vmwgfx: Reset the device on probe if it is still configured
-Date: Mon, 28 Dec 2026 17:47:45 -0500
-Message-ID: <20261228224747.1196706-2-zack.rusin@broadcom.com>
+Subject: [PATCH 2/3] drm/vmwgfx: Fix the FIFO space check once the FIFO has wrapped
+Date: Mon, 28 Dec 2026 17:47:46 -0500
+Message-ID: <20261228224747.1196706-3-zack.rusin@broadcom.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261228224747.1196706-1-zack.rusin@broadcom.com>
 References: <20261228224747.1196706-1-zack.rusin@broadcom.com>
@@ -119,46 +118,34 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-kexec doesn't reset the SVGA device, so the next kernel's vmwgfx finds
-it still using the previous kernel's object tables, in memory that the
-new kernel now owns. Setting up new object tables can make the device
-write cached resources back through the old ones, and unhiding the
-display while the old screen target table is still defined makes it
-reset that table, which overwrites a page of the new kernel's memory.
+Once NEXT_CMD has wrapped around and is behind STOP, the free space in
+the FIFO is STOP - NEXT_CMD, but vmw_fifo_is_full() still counts
+MAX - NEXT_CMD plus STOP - MIN. FIFO reservations then keep retrying
+with fifo_mutex held instead of sleeping in vmw_fifo_wait(), forever if
+the device stops processing commands.
 
-If the device is still configured at probe, write 0 to
-SVGA_REG_CONFIG_DONE first, which makes it drop its object tables and
-guest-backed objects.
-
-Fixes: 3530bdc35e99 ("drm/vmwgfx: Add MOB management")
-Reported-by: Martin Minkus <martin.minkus@sonic.com>
-Closes: https://lore.kernel.org/r/20261222222511.3490860-1-martin.minkus@gmail.com
+Fixes: fb1d9738ca05 ("drm/vmwgfx: Add DRM driver for VMware Virtual GPU")
 Cc: stable@vger.kernel.org
 Signed-off-by: Zack Rusin <zack.rusin@broadcom.com>
 ---
- drivers/gpu/drm/vmwgfx/vmwgfx_drv.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ drivers/gpu/drm/vmwgfx/vmwgfx_cmd.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_drv.c b/drivers/gpu/drm/vmwgfx/vmwgfx_drv.c
-index 0f101aedb49a..78fa6a59a24d 100644
---- a/drivers/gpu/drm/vmwgfx/vmwgfx_drv.c
-+++ b/drivers/gpu/drm/vmwgfx/vmwgfx_drv.c
-@@ -995,6 +995,15 @@ static int vmw_driver_load(struct vmw_private *dev_priv, u32 pci_id)
- 		goto out_err0;
- 	}
+diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_cmd.c b/drivers/gpu/drm/vmwgfx/vmwgfx_cmd.c
+index d932e38d7942..209401678784 100644
+--- a/drivers/gpu/drm/vmwgfx/vmwgfx_cmd.c
++++ b/drivers/gpu/drm/vmwgfx/vmwgfx_cmd.c
+@@ -191,6 +191,10 @@ static bool vmw_fifo_is_full(struct vmw_private *dev_priv, uint32_t bytes)
+ 	uint32_t min = vmw_fifo_mem_read(dev_priv, SVGA_FIFO_MIN);
+ 	uint32_t stop = vmw_fifo_mem_read(dev_priv, SVGA_FIFO_STOP);
  
-+	/*
-+	 * After a kexec the device can still use the previous kernel's object
-+	 * tables, which are in memory that now belongs to this kernel. Clear
-+	 * CONFIG_DONE before changing display visibility so the device drops
-+	 * them.
-+	 */
-+	if (vmw_read(dev_priv, SVGA_REG_CONFIG_DONE))
-+		vmw_write(dev_priv, SVGA_REG_CONFIG_DONE, 0);
++	/* Once NEXT_CMD has wrapped, the free space ends at STOP. */
++	if (next_cmd < stop)
++		return stop - next_cmd <= bytes;
 +
- 	dev_priv->tdev = ttm_object_device_init(&vmw_prime_dmabuf_ops);
+ 	return ((max - next_cmd) + (stop - min) <= bytes);
+ }
  
- 	if (unlikely(dev_priv->tdev == NULL)) {
 -- 
 2.53.0
 
