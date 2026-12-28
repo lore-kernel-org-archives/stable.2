@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798418512;
-	b=VvfLXmYYbTjuxeHuKPiU7typ5Kd3cCohQBsh7IgaQvVyjFMII6aEv4eDnWlG386oh8go
-	 sysOqxH7iOwyuRAdJmacteEg4Ra85EAVTWFkxq0mFxviAA285Z+rUsZclKnWoHwRE61oh
-	 8xN2nnTqXAO0hiRjyoFmbbsuH4IyPCWh/+KEbVq9YILw/V2pdqiHqlCD5LciN2U2G7R5G
-	 nnzwGTc8Skazh/UNX1QVyxyd1xON4fJtU3MBQEFP63CV0LE5t6dkOhF97c9kIjDMhftjB
-	 ECuMptGgZZE1HEjP55H9VxKB/domltL2rS9S4aMKmwrpHpqE65se3hNdvyUzYIPKFHA==
+	t=1798419419;
+	b=HUI3P+O1TJx45rrDrlxT791mlp6/UX79ewY8i54QxPHKfRYikpxxG9bqt2O2h/CW3ZOf
+	 p/sO7nBg9GqZBNNvr0Qg4shYp4MdwyPFxh/DrtH+GHhJHrx5aJjhBrBTt2m/lQ1iBSOxN
+	 jZGx+vmPptaB5DNXi1J3s/0DGhdrxJ1EeUd1H16PGzJzir9CABC8ubDRBiubFU+XePe3o
+	 SCR6Q+O2OZSP0Hu3Faz/WvEgkx4Rgjj4zlt/+OA2HcoLi78KG/Ba4Qc5UqLDnJL474HOS
+	 NFLZWkK0wHMKD+4EpfikZjSEwRt5nOS6WDBwLaxo7F2+e0DiJO78vbk+guj5sWb8Mog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798418512;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798419419;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=4UJ1uJvFVyWtVDUCyN6SoJ9Z5EI9Edg0BdSZyRm/3MY=;
-	b=htMAVJypkeLNzBGhDJKLfAn9N/+qs3enmddm4NFSJe8wO73a276nYgwDASFN0R1ekLRL
-	 dXTw+nl7Oeh0KDobZDUPEhIwb84ysb/6vQOYawAVg55z59DQUM2h0gswdrK7iEK3ljF1v
-	 eaIi4h9CkM1Vyts84BNmVo8GTImxBLytH13jEYbrEMC1j+TcASAdOy60o1wHCgNbMWG4W
-	 l9x2hdG1uzTUe/mGYZZBR/ecAz+4eS3xIRXymM+/Uqh8D+BA6ZyjS5682y7GC5C8NePLg
-	 Y03Lcbm9TRLsnqQT+bHWWiCerlpghkzUAXmF41cdpy0iFGAc6UsemH5e/yQO9srOC0A==
+	bh=HXRAMpwAo/AEbk6g+2lwkhel5D4grD3zfZ/kYcj1Kyw=;
+	b=tD7fO1fzPVgSWVIThtF9Blc5q5RIshofqwaF0vCxHUEjgiY5wObi28i2NGPYIbyJlCmI
+	 op0MhVQ8ibgH8GH2ExPv4oAjYWdxH+unRQ71RCFEnY68HQ9oMeleqjjK63WQze3EWSyI1
+	 i3nvGjRa+iaQzQ3GI+qwnUudAwtWTsFICzoM+wWROq6FwBIjXWZuImTTRwIMTOhqo+T2U
+	 KbCm1V4W6LkIu8p1VqP5N0wi0BsWM0e1vXf0bgYZfTui2mEZgWESN7s7e4XIGnSKaSki3
+	 Hu9L5VFQPJ76bmtP9mNfiw1iVkEiqWx0SNtGA4C9UfUECBp8GSyQxO2TzDot2C7HfHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ai/0jlez";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hXMCslZd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ED13606A31F;
-	Mon, 28 Dec 2026 00:41:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75695606A31F;
+	Mon, 28 Dec 2026 00:56:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ai/0jlez
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BEAB71F000D9;
-	Mon, 28 Dec 2026 00:41:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hXMCslZd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7AA541F000D9;
+	Mon, 28 Dec 2026 00:56:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798418512;
-	bh=4UJ1uJvFVyWtVDUCyN6SoJ9Z5EI9Edg0BdSZyRm/3MY=;
+	s=k20260515; t=1798419419;
+	bh=HXRAMpwAo/AEbk6g+2lwkhel5D4grD3zfZ/kYcj1Kyw=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ai/0jlez1+RhBi6BybmQcUG2dzYQ4RHp0HgIYmVEmmwH23lN6sgK72F801ZI3s7oh
-	 KZ7jqlLVc/DtSMCc+RqE7ksiSSAitvBzGFfdr5Y0fKGvrCiavysgzgCeejoCcYTyQx
-	 eYfsugzGa1P8w+YfNr3emp3kglBFA+qrh6SCtwmyNPUOioVDOFJmT1KfL8uc8pid2e
-	 hdmAaHvdCySDo2vjtay5gc1+8tniPPAD3GjuC8J3WOy2Bsq0o3YPmnKDUURc8dLQVj
-	 9Bo8nKO4HeRe9rsQxyzfKV6NzXpYumgMyobx1GZhN3S2IpuE2vZReZk3NLBBLmWTdu
-	 sez9zy0oJVXtA==
+	b=hXMCslZdn0UYEYzfIO7m94BXtfGo+2TsCDZGgGBRHOd+bFZbUmqRak7U+b/7mxN6Z
+	 u8ECnXOyJ7vASfAQir/OvJwE64rH1qnwmwuOUS/ghdc4MauD2n+d3iaTFpKLG5X+Nm
+	 IDH9kKQMWdKXpxEDeJwhCCILBWZIHVHqGF3aCCnal2/4B73BmY8R/MpvUlGFAOA1sD
+	 H1W88+iFKLcgz/ltIN+G80wMPIEks7hcAaZgI3vwyyq5aWIms6tE0OUk868RqWPmoC
+	 +JMNjAXnRsAcD9s6kYt08b7SxY6O096RdNrnxGKZmY5nx+NLUm1K86maiGwEjUSjjF
+	 MuuGoDOoc3UNQ==
 Subject:
- Re: [PATCH net] net: gso: fall back to skb_segment for a misplaced csum_start
+ Re: [PATCH net] net: do not parse a link layer header that is not in the skb
 From: netdev-bot+sashiko@kernel.org
 To: xmei5@asu.edu
 Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, horms@kernel.org, nbd@nbd.name,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- co+827bbd373380a2af@bugs.sh, stable@vger.kernel.org
-Date: Mon, 28 Dec 2026 00:41:51 +0000
-Message-ID: <179841851127.179043.14660182369014960443@kernel.org>
-In-Reply-To: <20261224002314.3266624-1-xmei5@asu.edu>
-References: <20261224002314.3266624-1-xmei5@asu.edu>
+ pabeni@redhat.com, willemb@google.com, andrew+netdev@lunn.ch,
+ horms@kernel.org, netdev@vger.kernel.org, co+13e83f91cbf498cb@bugs.sh,
+ stable@vger.kernel.org
+Date: Mon, 28 Dec 2026 00:56:58 +0000
+Message-ID: <179841941804.179043.10780793240561255853@kernel.org>
+In-Reply-To: <20261224003554.3267917-1-xmei5@asu.edu>
+References: <20261224003554.3267917-1-xmei5@asu.edu>
 X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -65,10 +65,10 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issue(s) to consider.
 
-Critical: 0 · High: 3 · Medium: 0 · Low: 1
+Critical: 0 · High: 3 (1) · Medium: 2 (1) · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -76,207 +76,340 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] The fix is incomplete because the new test in
-  skb_gso_fraglist_ok() (include/net/gso.h:72-74) validates only…
-- [High] The new false return in skb_gso_fraglist_ok()
-  (include/net/gso.h:72-74) treats every CHECKSUM_PARTIAL head whose…
-- [High] The new test checks csum_start against the transport header on
-  the head skb only, but skb_segment_list() can make the two diverge on…
-- [Low] net: gso: inaccurate Fixes trailer citing 89add40066f9
+- [High] The new check in dev_parse_header()
+  (include/linux/netdevice.h:3589) uses dev->hard_header_len as the…
+- [High] The leak this patch claims to close stays reachable on devices
+  that parse with eth_header_parse() but have hard_header_len == 0.
+- [High] The new check in dev_parse_header()
+  (include/linux/netdevice.h:3586-3592) reads dev->hard_header_len and…
+- [Medium] The new check in dev_parse_header()
+  (include/linux/netdevice.h:3589) does not handle an unset or inverted…
+- [Medium] net: dev_parse_header() breaks raw TX taps with zero
+  skb_mac_header_len
+- [Low] The new comparison in dev_parse_header()
+  (include/linux/netdevice.h:3589) reads dev->hard_header_len with a…
+
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but
+  __build_packet_message() in net/netfilter/nfnetlink_log.c (lines…
+- [Medium] This problem wasn't introduced by this patch, but act_mirred
+  still hands Ethernet devices frames that have no link-layer header.
 
 --
 
-net: gso: fall back to skb_segment for a misplaced csum_start
+net: do not parse a link layer header that is not in the skb
 
-This commit adds a test to skb_gso_fraglist_ok() so that a CHECKSUM_PARTIAL
-fraglist skb whose csum_start does not point at the transport header is no
-longer passed to skb_segment_list(). Such skbs take the skb_segment()
-fallback instead. The goal is to stop lco_csum() from reading out of bounds
-on frag_list members that inherited a bad csum_start from the head.
+This commit makes dev_parse_header() return 0 when the MAC header in the skb
+is shorter than dev->hard_header_len. It is meant to stop eth_header_parse()
+from reading past a short frame after act_mirred has pulled the MAC header,
+which exposed slab bytes to userspace through sockaddr_ll.sll_addr.
 
-> diff --git a/include/net/gso.h b/include/net/gso.h
-> index 6cf6a6dee234c..df7f20e0af92d 100644
-> --- a/include/net/gso.h
-> +++ b/include/net/gso.h
-> @@ -69,6 +69,10 @@ static inline bool skb_gso_fraglist_ok(const struct sk_buff *skb,
->  	    !can_checksum_protocol(features, proto))
->  		return false;
+> diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
+> index e7a91d3febc04..4c4e36d86d0fa 100644
+> --- a/include/linux/netdevice.h
+> +++ b/include/linux/netdevice.h
+> @@ -3585,6 +3585,10 @@ static inline int dev_parse_header(const struct sk_buff *skb,
 >  
-> +	if (skb->ip_summed == CHECKSUM_PARTIAL &&
-> +	    skb_checksum_start(skb) != skb_transport_header(skb))
+>  	if (!dev->header_ops || !dev->header_ops->parse)
+>  		return 0;
+> +
+> +	if (skb_mac_header_len(skb) < dev->hard_header_len)
+> +		return 0;
+
+[Severity: Medium]
+Does this check in dev_parse_header() also drop the address for valid raw
+frames seen by a TX tap? skb_mac_header_len() is network_header -
+mac_header, so it only says how long the link layer header is when the
+sender placed network_header after it. Some raw TX paths leave both at
+skb->data even though the full header is present in the linear area.
+
+One case is net/ieee802154/socket.c:raw_sendmsg():
+
+	skb_reset_mac_header(skb);
+	skb_reset_network_header(skb);
+
+	err = memcpy_from_msg(skb_put(skb, size), msg, size);
+
+The user supplies the complete 802.15.4 frame, but the span is 0:
+
+raw_sendmsg()
+  dev_queue_xmit()
+    dev_queue_xmit_nit()
+      skb_reset_mac_header(skb2)     <- mac_header == network_header
+      packet_rcv()
+        dev_parse_header()           <- 0 < 2, returns 0
+
+mac802154 sets hard_header_len to IEEE802154_MIN_HEADER_LEN - 1, so
+mac802154_header_parse() is no longer reached for any frame sent this
+way. That parser goes through ieee802154_hdr_peek_addrs(), which already
+checks its reads against the skb tail.
+
+The other case is net/packet/af_packet.c:packet_snd() for SOCK_RAW:
+
+	if (len < reserve + sizeof(struct ipv6hdr) &&
+	    dev->min_header_len != hard_header_len)
+		skb_reset_network_header(skb);
+
+Short raw frames on devices where the two lengths differ, such as ipgre,
+mac802154 and firewire, then also reach the tap with a zero span.
+dev_queue_xmit_nit() only corrects network_header when it is outside the
+data, so it stays equal to mac_header.
+
+In both cases packet_rcv() and tpacket_rcv() would now report
+sll_halen = 0 for outgoing frames whose address was parsed correctly
+before this patch. This isn't a memory safety problem, but it is a
+user-visible regression for packet captures, and the patch is tagged for
+stable.
+
+The zero span here looks the same as the one left by act_mirred, so
+skb_mac_header_len() can't tell the two apart. Would it be better to
+compare what each ->parse() reads with the linear bytes available from
+skb_mac_header(skb) to skb_tail_pointer(skb)? That should stop the
+out-of-bounds read, but a longer headerless frame from mirred would
+still have payload bytes reported as an address. Is that acceptable, or
+should that case be handled in act_mirred?
+
+[Severity: High]
+Can this check in dev_parse_header() reject complete, valid headers on devices
+where hard_header_len is larger than the header on the wire?
+
+The kernel-doc for struct net_device describes the field as an upper bound:
+
+	@hard_header_len: Maximum hardware header length.
+
+Several Ethernet drivers add TX framing overhead to it. For example,
+drivers/net/usb/smsc95xx.c:smsc95xx_bind() has:
+
+	dev->net->hard_header_len += SMSC95XX_TX_OVERHEAD_CSUM;
+
+which gives 14 + 12 = 26. On receive, the MAC header is always 14 bytes:
+
+usbnet_skb_return()
+  eth_type_trans()                 <- pulls the 14 byte Ethernet header
+  ...
+  __netif_receive_skb_core()
+    skb_reset_network_header()     <- skb_mac_header_len() is now 14
+    packet_rcv()
+      dev_parse_header()           <- 14 < 26, returns 0
+
+On such a device, wouldn't packet_rcv() and tpacket_rcv() report
+sll_halen = 0 for every frame?
+
+nfnetlink_log and nfnetlink_queue would also stop emitting NFULA_HWADDR and
+NFQA_HWADDR, since __build_packet_message() and nfqnl_build_packet_message()
+skip the attribute when dev_parse_header() returns 0.
+
+The same pattern appears in smsc75xx, dm9601, sr9700, cdc_eem, rndis_host
+(14 + 44), thunderbolt and br2684 bridged mode, plus any vlan or macvlan
+stacked on those devices.
+
+ipgre looks affected too. ipgre_tunnel_init() derives hard_header_len from the
+output GRE options, while the MAC header span in __ipgre_rcv() follows the
+options actually received. A tunnel with only an output key has a bound of 28
+but receives 24 byte headers, and ipgre_header_parse() needs only the first
+16 bytes.
+
+The commit message doesn't mention this change in behavior, and the patch is
+tagged for stable. Would it be better to bound each parser by what it reads,
+for example ETH_HLEN in eth_header_parse() and sizeof(struct iphdr) in
+ipgre_header_parse()?
+
+[Severity: High]
+What happens in dev_parse_header() when a device uses eth_header_parse() but
+has hard_header_len == 0? With an empty MAC header the test becomes 0 < 0,
+which is false, so ->parse() still runs and eth_header_parse() copies bytes
+6..11 from past the end of a short frame.
+
+It looks possible to build such a device with CAP_NET_ADMIN in a network
+namespace:
+
+- Create an IFF_TUN device. drivers/net/tun.c:tun_net_initialize() sets
+  dev->hard_header_len = 0.
+
+- Set its link type to ARPHRD_ETHER with TUNSETLINK while it is down. This
+  changes only dev->type and dev->addr_len.
+
+- Stack a vlan or macvlan on it. vlan_dev_init() and macvlan_init() copy the
+  zero hard_header_len, and both device types parse with eth_header_parse().
+
+If act_mirred then redirects a short frame from the egress of an L3 device to
+that vlan or macvlan:
+
+tcf_mirred_to_dev()
+  mac_len = skb_network_offset(skb)       <- 0
+  skb_push_rcsum(skb_to_send, mac_len)    <- pushes nothing
+  ...
+  __dev_queue_xmit()
+    skb_reset_mac_header()
+    dev_queue_xmit_nit()
+      packet_rcv()
+        dev_parse_header()                <- 0 < 0 is false
+          eth_header_parse()
+
+Does this leave the disclosure described in the commit message reachable?
+
+drivers/net/usb/cx82310_eth.c:cx82310_bind() also sets hard_header_len = 0 on
+an Ethernet device, without any special configuration.
+
+This comes from code reading only, no reproducer was run. A length check
+inside each ->parse() implementation would cover this case as well.
+
+[Severity: High]
+Is it safe for dev_parse_header() to load dev->hard_header_len and
+dev->header_ops separately here? The check only holds if both values describe
+the same link type, and bonding and team can rewrite them under RTNL while the
+device is up.
+
+net/ethernet/eth.c:ether_setup() stores the parser before the length:
+
+	dev->header_ops		= &eth_header_ops;
+	dev->type		= ARPHRD_ETHER;
+	dev->hard_header_len 	= ETH_HLEN;
+
+Consider an empty bond that still has a tunnel type with hard_header_len 0
+from a previously released slave:
+
+CPU1
+bond_enslave()                       <- adding an Ethernet slave
+  bond_ether_setup()                 <- keeps IFF_UP, no dev_close()
+    ether_setup()
+      dev->header_ops = &eth_header_ops
+
+CPU2, sending a short frame on the bond from an AF_PACKET SOCK_RAW socket
+dev_queue_xmit_nit()
+  packet_rcv()
+    dev_parse_header()
+      0 < 0 is false                 <- old hard_header_len
+      eth_header_parse()             <- new header_ops
+
+CPU1
+      dev->hard_header_len = ETH_HLEN
+
+Can the out-of-bounds read happen again in that window?
+
+drivers/net/team/team_core.c:team_setup_by_port() has a similar pattern,
+writing header_ops first and hard_header_len afterwards with plain stores.
+
+READ_ONCE() on each field wouldn't help, because the pair has to be
+consistent. Moving the length check into each ->parse() implementation would
+avoid the dependency.
+
+Commit 03390aa32e66 ("packet: use consistent hard_header_len in non-ring send
+paths") dealt with a related concurrent change in the AF_PACKET send paths,
+and also cites bonding device type changes. The race above was found by code
+reading and has not been reproduced.
+
+[Severity: Medium]
+Should dev_parse_header() also handle a MAC header that is unset, or that lies
+beyond the network header? skb_mac_header_len() is an unchecked subtraction
+returning u32:
+
+include/linux/skbuff.h:skb_mac_header_len() {
+	DEBUG_NET_WARN_ON_ONCE(!skb_mac_header_was_set(skb));
+	return skb->network_header - skb->mac_header;
+}
+
+If mac_header is still 0xFFFF, or is greater than network_header, the result
+wraps to a very large value and the new test lets it through. In the unset
+case ->parse() would then read from skb->head + 0xFFFF plus the field offset.
+
+The commit message describes the problem as calling ->parse() "without checking
+that a MAC header is present", but the unset case isn't rejected here.
+
+nfnetlink_log and nfnetlink_queue test skb_mac_header_was_set() before calling
+dev_parse_header(). packet_rcv() and tpacket_rcv() don't.
+
+I did not find an in-tree receive path that delivers such an skb to a device
+with ->parse(), so this may only be a hardening question. Would adding a
+skb_mac_header_was_set() test before the length comparison make sense?
 
 [Severity: Low]
-This isn't a bug in the code, but is the first Fixes: tag accurate?
+Does this read of dev->hard_header_len in dev_parse_header() need READ_ONCE()?
+packet_rcv() and tpacket_rcv() reach it without RTNL, and the field can change
+on a running NBMA or broadcast GRE device:
 
-    Fixes: 89add40066f9 ("net: drop bad gso csum_start and offset in
-    virtio_net_hdr")
+ipgre_changelink()
+  ipgre_link_update()
+    dev->hard_header_len += len;
 
-That commit added the csum_start versus transport header tests to
-tcp_gso_segment() and __udp_gso_segment(), and the csum_offset
-validation for GSO packets in virtio_net_hdr_to_skb(). It did not touch
-tcp4_gso_segment(), tcp6_gso_segment() or skb_segment_list(), so it does
-not appear to have introduced the fraglist problem described in the
-commit message.
-
-The unchecked fraglist paths look older than that:
-
-  - For TCP, the early return into __tcp4_gso_segment_list() and
-    __tcp6_gso_segment_list() came with bee88cd5bd83 ("net: add support
-    for segmenting TCP fraglist GSO packets").
-
-  - For UDP, CHECKSUM_PARTIAL has been preserved on fraglist GRO skbs
-    since f0b8c3034556 ("udp: do not transition UDP GRO fraglist partial
-    checksums to unnecessary"), on top of 9fd1ff5d2ac7 ("udp: Support
-    UDP fraglist GRO/GSO."). b128ed5ab273, which is already cited, then
-    exempted SKB_GSO_FRAGLIST from the __udp_gso_segment() test.
-
-The sibling test in skb_gso_fraglist_ok() from ab5b219a7340 ("net: gso:
-fall back to skb_segment when fraglist cannot satisfy checksum") cited
-9fd1ff5d2ac7 and bee88cd5bd83.
-
-Since this is also marked for stable, a tag pointing at the wrong commit
-can mislead the tooling and people deciding which trees need the
-backport.
-
-Would it make sense to replace the 89add40066f9 tag with bee88cd5bd83
-for the TCP side, and to add f0b8c3034556 next to b128ed5ab273 for the
-UDP side? If 89add40066f9 was cited on purpose, could the commit message
-explain how it contributes to the fraglist case?
+The AF_PACKET send paths already use READ_ONCE(dev->hard_header_len) since
+commit 03390aa32e66. Could the read here be annotated in the same way, with a
+matching WRITE_ONCE() in net/ipv4/ip_gre.c:ipgre_link_update()?
 
 [Severity: High]
-Should this test in skb_gso_fraglist_ok() also validate csum_offset? It is
-controlled by the source in the same way as csum_start, and
-skb_segment_list() copies it from the head to every frag_list member through
-__copy_skb_header().
+This is a pre-existing issue and was not introduced by this patch, but can
+__build_packet_message() in net/netfilter/nfnetlink_log.c expose stale buffer
+bytes in a similar way?
 
-For a packet with VIRTIO_NET_HDR_GSO_NONE and NEEDS_CSUM,
-__virtio_net_hdr_to_skb() only relies on skb_partial_csum_set(), which bounds
-the offset against that packet's own linear length:
+It copies hard_header_len bytes starting at the MAC header:
 
-net/core/skbuff.c:skb_partial_csum_set() {
-    ...
-	if (unlikely(csum_start >= U16_MAX || csum_end > skb_headlen(skb))) {
-    ...
-}
+	if (hwhdrp >= skb->head &&
+	    nla_put(inst->skb, NFULA_HWHEADER,
+		    skb->dev->hard_header_len, hwhdrp))
+		goto nla_put_failure;
 
-udp_gro_receive_segment() and tcp_gro_receive() then compare ip_summed and
-csum_level when merging a shorter last packet, but not csum_offset.
+The only conditions are that the MAC header was set and that hwhdrp is not
+below skb->head. When hard_header_len exceeds the MAC header plus the packet
+data, the copy continues past the packet.
 
-Take a head of about 1450 linear bytes with csum_start equal to its transport
-header and csum_offset around 1400. It passes the new test, and a much
-shorter last member inherits the same csum_offset.
+Two cases where this seems possible:
 
-If that member goes out through a GRE device with checksums enabled that
-segments before xmit, can this still read past the end of the member's skb
-head?
+- An NBMA GRE tunnel with output key, checksum and sequence plus GUE
+  encapsulation has hard_header_len = 20 + 16 + 12 = 48. A minimal received
+  packet spans 20 + 4 + 20 = 44 bytes from the outer IP header.
 
-gre_build_header()
-  lco_csum()
-	partial = ~csum_unfold(*(__force __sum16 *)(csum_start +
-						    skb->csum_offset));
+- An rndis_host device has hard_header_len = 14 + 44 = 58, so a 42 byte
+  Ethernet/IP/ICMP frame would be over-read by 16 bytes.
 
-This looks like the same dereference as in the KASAN report, reached through
-a different virtio_net_hdr field. The two bytes read are also folded into the
-transmitted outer GRE checksum.
+The GRE case needs CAP_NET_ADMIN only in a network namespace. This was found
+by code reading, no reproducer was run.
 
-Could the gate also require csum_offset to match
-offsetof(struct udphdr, check) or offsetof(struct tcphdr, check), depending
-on gso_type? The UDP and TCP fallbacks already rewrite csum_offset.
+Could the copy be limited to skb_mac_header_len(skb)?
 
-[Severity: High]
-Is checking only the head skb in skb_gso_fraglist_ok() enough here?
-skb_segment_list() can make csum_start and transport_header diverge on each
-member even when they are equal on the head:
+[Severity: Medium]
+This isn't a bug introduced by this patch, but should act_mirred also stop
+handing frames without a link layer header to Ethernet devices?
 
-net/core/skbuff.c:skb_segment_list() {
-    ...
-		len_diff = skb_network_header_len(nskb) - skb_network_header_len(skb);
-		__copy_skb_header(nskb, skb);
+For a filter at the egress of an L3 device redirecting to a mac_header_xmit
+device, net/sched/act_mirred.c:tcf_mirred_to_dev() computes a zero mac_len and
+pushes nothing:
 
-		skb_headers_offset_update(nskb, skb_headroom(nskb) - skb_headroom(skb));
-		nskb->transport_header += len_diff;
-    ...
-}
+	mac_len = at_ingress ? skb->mac_len :
+		  skb_network_offset(skb);
+	...
+		/* target device/action expect data at mac */
+		skb_push_rcsum(skb_to_send, mac_len);
 
-len_diff is applied to transport_header but not to csum_start.
+The check added here protects dev_parse_header(), but other readers on the
+target's transmit path still treat the start of that frame as an Ethernet
+header. One example is macvlan_queue_xmit() in bridge mode, which reads
+eth->h_dest from skb_eth_hdr(skb).
 
-If the head's IPv6 header chain grew after GRO, len_diff is negative. This
-can happen with inline SRv6 insertion in __seg6_do_srh_inline() or IOAM6
-insertion in ioam6_do_inline(). Both push the new header on the head only,
-and neither sets SKB_GSO_DODGY or skb->encapsulation, so the head still
-passes every test in this function.
+The equivalent BPF path, net/core/filter.c:__bpf_redirect_common(), drops such
+frames:
 
-Each member then ends up with:
+	/* Verify that a link layer header is carried */
+	if (unlikely(skb->mac_header >= skb->network_header || skb->len == 0)) {
+		kfree_skb(skb);
+		return -ERANGE;
+	}
 
-    csum_start = transport_header + inserted header length
+A change in mirred alone wouldn't replace a check on the consumer side,
+because nf_do_netdev_egress() can also forward a frame with mac_len == 0 to an
+Ethernet device.
 
-On a GRE device with checksums enabled that segments before xmit, would
-lco_csum() then read the checksum field from the wrong place and run
-csum_partial() up to the wrong csum_start?
+Related to this, is the Fixes: tag pointing at the right commit? Before
+70cf3dc73132 the push/pull condition was:
 
-For a short member that goes past the packet data, and with a large enough
-inserted header it could go past the slab object. On other checksum offload
-devices, the checksum would be computed from and stored at the wrong offset.
-No malformed csum_start from the source is needed for this.
+	if (skb_at_tc_ingress(skb) != want_ingress && m_mac_header_xmit) {
 
-Could skb_segment_list() re-derive csum_start from the member's final
-transport_header? Alternatively, could the gate reject skbs whose head and
-frag_list network header lengths differ? The second option would also cover
-the members not receiving the inserted extension header.
-
-> +		return false;
-
-[Severity: High]
-Can this return false cause a regression for valid UDP tunnel traffic, where
-csum_start points at an inner L4 header?
-
-A virtio guest sending VXLAN or Geneve with inner checksum offload exports
-the inner csum_start through virtio_net_hdr_from_skb(). On the host, a
-packet without a tunnel GSO type keeps skb->encapsulation at 0, so this
-guard in udp_gro_receive() does not stop it from being aggregated:
-
-	if (skb->encapsulation)
-		goto out;
-
-With rx-gro-list enabled, no local tunnel socket and a non-zero outer UDP
-checksum, equal-sized packets are merged into a fraglist skb. At GSO time
-csum_start is not the outer transport header, so the new test sends the skb
-to the fallback:
-
-net/ipv4/udp_offload.c:__udp_gso_segment() {
-    ...
-		gso_skb->csum_start = skb_transport_header(gso_skb) - gso_skb->head;
-		gso_skb->csum_offset = offsetof(struct udphdr, check);
-		gso_skb->ip_summed = CHECKSUM_PARTIAL;
-    ...
-}
-
-This replaces the pending inner checksum request without resolving it first.
-
-Would each segment then be sent with only the pseudo-header seed in its inner
-checksum field, under a valid outer UDP checksum, so that the receiver drops
-the inner packet?
-
-Before this patch, on an egress device that passes can_checksum_protocol(),
-skb_segment_list() kept the inner csum_start and csum_offset on each member
-and the checksum was completed later.
-
-The commit message says:
-
-> Returning false rather than -EINVAL keeps the packet: every fallback
-> path re-derives csum_start before anything reads it
-
-In this case, doesn't re-deriving csum_start discard the checksum the source
-asked for?
-
-Could the pending checksum be resolved per member before the fallback, for
-example with skb_checksum_help(), or could such packets be kept out of
-fraglist aggregation in GRO?
+With that condition, an egress to egress redirect from an L3 device already
+passed the headerless frame through unchanged.
 
 > +
->  	return true;
+>  	return dev->header_ops->parse(skb, dev, haddr);
 >  }
 >
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261224002314.3266624-1-xmei5%40asu.edu
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261224003554.3267917-1-xmei5%40asu.edu
