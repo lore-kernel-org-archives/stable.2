@@ -1,102 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.169
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798477312;
-	b=1FpZ6i6IAMdIVsevNFIXfJW/DHZkGrQW2HlZ1vx7yIb2bD9+E9KV1shgUWQVtDud5UTV
-	 qHrjNI9u6iYqYKogp6NFCct7O4ob9ScFLFuZoiRwN3gcrOoEsfs/y5UUNcllDRiABz0Oa
-	 eHVrsOjGQvHsyo+/KmuQwTSB4s6zW5qNm8r8u1Y60Lrg93m/mIcKDyPoWAlfUOhfSgotq
-	 h80sm0VpryER8Yh0SivKPgGhuOIijZQ7xBlEwAr2OvGzDihGvrPs/Bs+UtXaVIit6oTxA
-	 Xyvnu9u7QGeAmobinxX1+nvfn/3ZYpJZgCc2Lsq2cH2v+jlhx1zcVInyGgMN66/7gGg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798477312;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:MIME-Version:
-	 Received:Received:Received:Received:Received:Received:Received:
-	 Received:From:X-Google-Nh-Sender:Date:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=j/emUMjprbdgP0Uf34KdAFMTHOLakmK2xBQ+4cd8OzY=;
-	b=aRZGnHlFUsrPlBZ3S769EyxYy5FgDmuyriLpzSGit/lGONTZu5JjJV7EHNXLfe+Ajwma
-	 oj9uG2A0n1iCDl04uf4XPqEWP4sDO7ZkE+HGGRNodWq3zlOcBg5hVkXASklEaIsnGGOrF
-	 Q8NMsiXLbUQDO90PNJZqA3+tH1rtGVmH2uwfEAODZr1BFbl+51IQ/QejJ5jlP2J0+XsjG
-	 2G4XQITn2BXDXJD2nNLo6oXYZ6c+4vlezVbnYlsjCHNiM4KQtWs4/32Ysz5jP1G4Dm86/
-	 LzQcMDvVb7XnLtp05xoqQfAmgJmMCRmbNheUgpJl9vWAjGdL7bfK013DMQXhtRFwdAw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QmAyFLFD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.169
-Received: from mail-qk1-f169.google.com (mail-qk1-f169.google.com [209.85.222.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.22
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798477448;
+	b=dMGwS+AXaDsDagM+wimce17grZaDxfZA6qe7MnwX3jtkiagBEcjJTrzNjnGPvANpQgj8
+	 PD50+KF5wD0M0ijL4nGziwZa1jzhx3NiuAZ8EGsmwzlzSYZTtslEcwYGlqiXg00uOoD8I
+	 wyaAtdxktuT1zNOJTlZqR5bbjt4MMC0ujTpyltP6jPadWjVWhkPihoYVyi0qj+n6gE065
+	 gQZPhDScHb023yn7FEYUTDvH3d9yx/D8jSK+y1aNLvBJI+8dLqOx10lxn0jFUTb+rt6AH
+	 jKLloYO1V3L79+wf0DvrOzAYRcYxG+kQyN88sQpbuauTIlGzwksaXYHmTr1HlsubTxA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798477448;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
+	 UI-OutboundReport;
+	bh=jsPa0nNDLeDgwW7NCwNWi+8nRbPor+LmQPmY7LFd+Hk=;
+	b=bBLUOv6wN1AQOJwwYSln+urhQ4jcGouM/dLLft3VJESxaBlB+KtnmLjOBaEm00GJzK5W
+	 CMAnfsm2ICyydu8hXqRwA1b0bYa3DLRMZjw1AXcKK93crNaDw3rK623zMm+LxD1cDd8ct
+	 x7m6h5B/wybkamUoXOgiBmgNkkSteoBPR0WIvL8w7lf2xah40OcxQK51oh1lmOII9Zu3n
+	 BLdOM4dbrRiXdON+WWPJCiHg1daBuFjLgELHQ2mLV26v1pQPogbdCEmumrbOJcg2Rdh1G
+	 +AewniFfHqd93Hlq/77ZWSjqR9HezfqEsGEJ4jMO0iPEsRXbzJMzvrma7IF4Vb3K+hw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmx.net;
+	spf=pass smtp.mailfrom=gmx.net;
+	dkim=pass header.d=gmx.net header.i=wahrenst@gmx.net header.a=rsa-sha256 header.s=s31663417 header.b=Q4V9z5S1;
+	arc=none smtp.remote-ip=212.227.17.22
+Received: from mout.gmx.net (mout.gmx.net [212.227.17.22])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A01A606A31F
-	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 17:01:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A01A606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC4A5606A335
+	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 17:04:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC4A5606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QmAyFLFD
-Received: by mail-qk1-f169.google.com with SMTP id af79cd13be357-95275a6db79so563284985a.0
-        for <stable@vger.kernel.org>; Mon, 28 Dec 2026 09:01:51 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798477310; cv=none;
-        d=google.com; s=arc-20260327;
-        b=sgvrB3iPwTI6FzsGsBSbYLP1S8yzRHxoXbCrbl1gLXsL9w9owZ1QVRjy5Y0qfDCQuU
-         hc8lJ0O3oaiQ0arElhuPM4oKD1acT7PTl+2nyuQHfJ2xgucoafjLwJ6ZF6DUmgfTHmT9
-         fB1HQhhqKwo54s0UfDUqtS1zuMz/rErpSsVZlPLJiDo8NYJDaKpOJkRc99NxnoMk9Edz
-         A88lApcSaxTUbFm/YVpb/+NQ2z7CH78QkzDwbKCIcbO8ilME9r4mqdhYe9Pvv+mULoph
-         SepdAqDfzc3KdOAu2optapr8dZryvWrWIcisI4akKAdWTA12LEwBMTytCsSgUHD6mUTR
-         uLeg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=j/emUMjprbdgP0Uf34KdAFMTHOLakmK2xBQ+4cd8OzY=;
-        fh=wpOCF01j22+ARsKo8Es1b9PwioyL5Eb9V3U1bDZrn3g=;
-        b=n+/9xwaS3gRvC0bJUWPmtnaVsKePpkpv91z3WgiE3dilOaeRrPGnwt3z2Son+n7DnG
-         udmSU3uwC+DDSK/auwrbihQjJIHDrTvY1BnZZEMeUKrCXg18PZfIMaI/UDMwW4F7315R
-         gVgi6zLkXVsB7F7EERAEFC60vpR9cW4EVL1UKPBUrwZfcsXljgxX53yz9omW+z6joxla
-         UgDf0OVuxkqD38dF7eGC8IYJ41N9m8yF+S4ZgJBa2eJjVKPZCbDTOHgIAMozB7tZtBPa
-         yGouzl3RwCleKFwyw6ivAaCmtFc9dwWglxPSKO+NGyAcdlOx4fXoVImVfPAeCEp1C0w5
-         s7dA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798477310; x=1799082110; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=j/emUMjprbdgP0Uf34KdAFMTHOLakmK2xBQ+4cd8OzY=;
-        b=QmAyFLFDmn8F1PyQ4vZB38ibzr99FxiZBEusKtyyc6Yig0uxAR6gDZLQBvt4fBKm6A
-         NVadxl6JIrj9e2fDkZRgv6jbBMO9hBejO+OwtVoYBjpAZ8LqzA/Ede96HO0dKwvHEEbX
-         QBRnU+RM2LPIdwtQ/odD1uJRfobasT+jOcU3dolqBq5GC+Gc9ZZ/FqYbN++jv/8BbFkD
-         5iRvMHwhY0pFTKgZhXzm++IS4g2I2rtjeyi+jCeMGgZjsnQok0XyOpahnQ/Wr7rX9eOQ
-         JKYYgYOQlNjZmxlepZHLpoMVrF/KqYNsucqqsyNP2zgMqnOLfjAIkebNSOmTSfH1rTkg
-         k+cw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798477310; x=1799082110;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=j/emUMjprbdgP0Uf34KdAFMTHOLakmK2xBQ+4cd8OzY=;
-        b=tXkYBebpJQfyQpAITNpPhsLYMe5jEzagCA/bh1vsWb41yzQMM/EG5gDH3DT0hlDWRz
-         iR+iTngaOOW9mjCc2FHCu3g08ifxZnWggyDLvhIHE2adksMGyNqRJHn1GuzZcVXgKmo6
-         HDnw7dQE4L9oKRwqfQS/wBsnUJyCBpQYotUFhVk0/n31RAlsldqKkWiHARUsJovJ69eP
-         IDhzTOVkqGlfyDh2jlYlTeqBcGHOXwN7NE6wUIkVwy+YbT4eRg4AST6CSmYaVJRXjFq/
-         dz0Z82zUtM3zr5P89O0QSyVDmkvvTu0OH0roiSMO9HUZJhNv4mey+6Tt8GNG/2yXincA
-         55ow==
-X-Gm-Message-State: AB4q+uFXRQ7W5S3muUqn9GdkCPQjD9tLvdyjPGhzH0U/J06h4TcQVUHx
-	ulp5haPelES75NavOkchK4R/4xipaVo7Mkk/lxjoDjojNNMrZAH+D7TTsucxi3vlSlgM2iFX2pF
-	A1yrQJiUBP3JozLWubAv7jfX+9+I5X02NnzN/SC6XKg==
-X-Gm-Gg: AZFdTZeXht00NCEx8+bqyZ85dq5OU9LDU8WkjxAfAO2B0qJiRsrFHnYMm1RMSBt1kra
-	aEGO351WXgJZNt8wnoMagfkScE/dI9u8alaRr3y6U/9yS+U04FJmTheIVkAI/ghs+ipp7li41Ou
-	tvPZTPvUfFtiwYrMs6vj/wHmFYvdf0S69NxBjzcpb/YnOpD+bKM/2e57wLZuUOdc+J6Yjiuxba/
-	XsC9ZCPAf3oNcqrrJwbXg/sfdilL79igXEUVEYrYoOQ9eJ01Zx3PWD8qpYJNWLgCIAxZBGdqXkE
-	htYX8oDDornwo6SELSAcCh2M7m6bcC/f30kH6Chs+bgYguN9lB1LF7soTQOedxOtkPMaSDQMN8s
-	qY6vp2s4Q7xkNNdXIBXnGsADEHEKld/LkAdnmFDVOL+2lfy94gerCeo1bxe7sjjQSPU43Xepl18
-	bD46M=
-X-Received: by 2002:a05:620a:c43:b0:958:d361:defd with SMTP id
- af79cd13be357-958d361e5aamr2554553485a.80.1798477309335; Mon, 28 Dec 2026
- 09:01:49 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Mon, 28 Dec 2026 12:01:47 -0500
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Mon, 28 Dec 2026 11:57:18 -0500
+	dkim=pass (2048-bit key) header.d=gmx.net header.i=wahrenst@gmx.net header.a=rsa-sha256 header.s=s31663417 header.b=Q4V9z5S1
+DKIM2-Signature:  i=1; m=1; t=1798477445;
+ mf=PHdhaHJlbnN0QGdteC5uZXQ+;
+ rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
+ d=gmx.net;
+ s=s31663417:rsa-sha256:fKVgmyko3WhkP03X5WqXgIOxqcna
+   vwFvCsOn5Rn8oTt/2zrMCJDWKE4za9oPXV6WBCE7utIU+V8WRDOqMJynm3arVtDS0Lr5uJLh4QF
+   f1iN2XSjgOevfenkE/I0Cxm2yq5TmzIuHvnnCUftBKeP7rK3IelSTqd/SBLKXaTK0Zl/DGBZUgv
+   fredUKL+5RLp9tTeMuMLapYc19RZg4PxIIpt0fAs6ggrzYsRX5NaeJhbzevpl5u1Aq1Ahg43pj5
+   Cl7XAGo9Qqa2PcMwbK1lRnVpWmz+jPNgLGDtblyxjZSy5WV0XT6KwDZtNEJCy06isenoNFILoEd
+   1kOdr0WykfeKSg==;
+Message-Instance:  m=1;
+ h=sha256:
+   aZFbOnBalqE6qtPiCqR6WB1QIrkGwI+W6YAD7qSLIkI=:
+   HXYhAL1qNn3zex3gmFYShTXgUC48ztCXRFMCnHb8y6E=,
+  sha512:
+   hdkXLk2v3fdyTJRaJvyad2gZDloza5abG+oKDJoxM42weVhbhJ0M76ZIRMkI08cXTSnI6GaFGrFgxlO4JoNnng==:
+   oHYQpUbOO4kYVvJss/x+D5Lk28pnq0FONOrn3sJcj0GxFlsYP3HvA0chnpXUVNcsVl+GLxiTyzIu4cqdzG+Zrg==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.net;
+	s=s31663417; t=1798477422; x=1799082222; i=wahrenst@gmx.net;
+	bh=jsPa0nNDLeDgwW7NCwNWi+8nRbPor+LmQPmY7LFd+Hk=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:cc:content-transfer-encoding:
+	 content-type:date:from:message-id:mime-version:reply-to:subject:
+	 to;
+	b=Q4V9z5S1JWpMevrkA+5ugCOYAgDt4mYHGh4ZUpV1Um+6So6k1bn+gYGRIMlG0/UA
+	 5qEMBn8gTJXoyioZrZHu5eMLI0Ri/oCeVJZfqUN/WBbSdREwYB9tDeWJ5adGW5uN5
+	 pcVBdv2yl5bJgOENKumPLWw8gU9m5AbZKzBV3siw5lLQxMX42fJiAO7FxgHhFlN/O
+	 hXSH0PIme345SnjCS7zNSXXUAYYmIPWlI8Si63pUt7C4fsxyFzHaDO4XDguEomuxu
+	 /GZO3/FBnUja24Wh+9QPVxFBzDwDWgXAdG7268cAYyT+XpmFR8hkMAFPE1vs4QUGP
+	 8hKVdsF5eydy3i8QIA==
+X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
+Received: from client.hidden.invalid by mail.gmx.net (mrgmx105
+ [212.227.17.168]) with ESMTPSA (Nemesis) id 1N95eJ-1yMany3jYV-0175ik; Mon, 28
+ Dec 2026 18:03:42 +0100
+Message-ID: <80bc0827-cd04-4843-bebf-b04da2539b59@gmx.net>
+Date: Mon, 28 Dec 2026 18:03:40 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -106,185 +81,181 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
- Mon, 28 Dec 2026 11:42:26 -0500
-Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
- Mon, 28 Dec 2026 11:41:07 -0500
-Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
- Mon, 28 Dec 2026 11:39:02 -0500
-Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
- Mon, 28 Dec 2026 11:18:25 -0500
-Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
- Mon, 28 Dec 2026 11:13:35 -0500
-Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
- Mon, 28 Dec 2026 11:02:45 -0500
-Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
- Mon, 28 Dec 2026 09:06:21 -0500
-Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
- Mon, 28 Dec 2026 08:55:42 -0500
-From: liu1298662399@gmail.com
-X-Google-Nh-Sender: AW_J_Uq_ng7uMHkxgJqP_rkNfXpjoLeNsjeSHdKx6WtA-cTEkVg02CwVl22ERGFY2HdwBtKAOUnxDbrMyBseRuuaRZjjPnySCwi4B9rab6PT_hUhwRam0veOs_hbDnLWPUP5fgL0DUKyQh405heopaS8fD2MBSgbF-MTJeLx4s_BZDqq5mRNKwS2hTgHuTjaP9LRYhyvgxzGZjdl1pJ8KkXyMjU6YhxANCeQKJIyWStkgz94mLe51tdF5yRbI-S8W9ojRw
-Date: Mon, 28 Dec 2026 12:01:47 -0500
-X-Gm-Features: Aa3M54oJLE65C3-F0s9E0dgwbzE8EmZeFEgyYL5s5owkmztKDh0RdfVQ2glaQQs
-Message-ID: <nh-34c4c517-9b38-4700-b8a7-8d6c1a65c5d9@google.com>
-Subject: [PATCH 6.1.y] net: usb: ipheth: fix carrier_work UAF on disconnect
-To: stable@vger.kernel.org
-Cc: doruk@0sec.ai, andrew+netdev@lunn.ch, netdev@vger.kernel.org, 
-	linux-usb@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] arm64: dts: broadcom: bcm2712-d-rpi-5-b: Add fallback
+ compatible for brcm,bcm2712
+To: =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@debian.org>,
+ Florian Fainelli <florian.fainelli@broadcom.com>,
+ Ray Jui <ray.jui@broadcom.com>, Scott Branden <scott.branden@broadcom.com>,
+ Gregor Herburger <gregor.herburger@linutronix.de>,
+ Eric Anholt <eric@anholt.net>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Broadcom internal kernel review list
+ <bcm-kernel-feedback-list@broadcom.com>,
+ Artem Martus <artemmartus2012@gmail.com>,
+ Karl Mehltretter <kmehltretter@gmail.com>, devicetree@vger.kernel.org,
+ linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+ Alexandre Belloni <alexandre.belloni@bootlin.com>,
+ Arnd Bergmann <arnd@arndb.de>, stable@vger.kernel.org,
+ Peter Robinson <pbrobinson@gmail.com>
+References: <20261227142537.2488276-2-ukleinek@debian.org>
+Content-Language: en-US
+From: Stefan Wahren <wahrenst@gmx.net>
+Autocrypt: addr=wahrenst@gmx.net; keydata=
+ xjMEZ1dOJBYJKwYBBAHaRw8BAQdA7H2MMG3q8FV7kAPko5vOAeaa4UA1I0hMgga1j5iYTTvN
+ IFN0ZWZhbiBXYWhyZW4gPHdhaHJlbnN0QGdteC5uZXQ+wo8EExYIADcWIQT3FXg+ApsOhPDN
+ NNFuwvLLwiAwigUCZ1dOJAUJB4TOAAIbAwQLCQgHBRUICQoLBRYCAwEAAAoJEG7C8svCIDCK
+ JQ4BAP4Y9uuHAxbAhHSQf6UZ+hl5BDznsZVBJvH8cZe2dSZ6AQCNgoc1Lxw1tvPscuC1Jd1C
+ TZomrGfQI47OiiJ3vGktBc44BGdXTiQSCisGAQQBl1UBBQEBB0B5M0B2E2XxySUQhU6emMYx
+ f5QR/BrEK0hs3bLT6Hb9WgMBCAfCfgQYFggAJhYhBPcVeD4Cmw6E8M000W7C8svCIDCKBQJn
+ V04kBQkHhM4AAhsMAAoJEG7C8svCIDCKJxoA/i+kqD5bphZEucrJHw77ujnOQbiKY2rLb0pE
+ aHMQoiECAQDVbj827W1Yai/0XEABIr8Ci6a+/qZ8Vz6MZzL5GJosAA==
+In-Reply-To: <20261227142537.2488276-2-ukleinek@debian.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:3VNVc/C9Mt76QjB8IDuqBhBfjHteIyJKyWtNvimu+lcRFkVlI/2
+ eaNFdAAAse2z2HhA2l6I2MVXYJuYatJ/xmZs9o5+fYvUaaoZSTBb8k+YpzccyVQoUyz7B4r
+ tOvxa8XLDiBf2KD4RiKtRVoI6bPp3BVFfVIh/qoq6dxit4fK6/bshieM+i8W3bWl1th94Ue
+ TGzhEjg1IOstcmDjcal5Q==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:xuW+UCgP17k=;pIj1nBPBDaqjka5PLT0dFH6c0Uq
+ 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
 
-From: Doruk Tan Ozturk <doruk@0sec.ai>
+[Add Peter]
 
-[ Upstream commit fde39b8a521780391fb4e5bda2c0aa4928947f12 ]
+Am 27.12.26 um 15:25 schrieb Uwe Kleine-K=C3=B6nig:
+> Without brcm,bcm2712 the bootrom loader on my rpi5 logs
+>
+> 	...
+> 	 88.65 Read bcm2712-d-rpi-5-b.dtb bytes    27088 hnd 0xafb
+> 	 88.86 dt-match: compatible: raspberrypi,5-model-b-d0 match: brcm,bcm27=
+12
+> 	 88.87 dt-match: compatible: brcm,bcm2712-d0 match: brcm,bcm2712
+> 	 88.80 DT: bcm2712-d-rpi-5-b.dtb does not match compatible string brcm,=
+bcm2712
+> 	 88.87
+> 	 88.88 The installed operating system (OS) does not indicate support fo=
+r Raspberry Pi 5
+> 	 88.95 Update the OS or set os_check=3D0 in config.txt to skip this che=
+ck.
+>
+> and then fails to boot. While some people report that os_check=3D0 makes
+> the machine boot, it doesn't for me. Instead of reverting the commit
+> that switched from brcm,bcm2712 to brcm,bcm2712-d0 add the former as
+> fallback.
+>
+> Fixes: ef76568f5191 ("arm64: dts: broadcom: bcm2712-d-rpi-5-b: add compa=
+tible")
+> Closes: https://lore.kernel.org/all/ay5oircIf0RCLGqV@monoceros
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Uwe Kleine-K=C3=B6nig <ukleinek@debian.org>
+> ---
+Maybe the commit log needs a little update, after your EEPROM update.
 
-ipheth_sndbulk_callback() re-arms the carrier-check work on any
-non-zero URB status:
+Eitherway I'm happy with the approach:
+Reviewed-by: Stefan Wahren <wahrenst@gmx.net>
 
-	else
-		schedule_delayed_work(&dev->carrier_work, 0);
-
-Nothing ties that to the interface being up, so the work can be armed
-again after ipheth_close() has already drained it, and stay armed
-until the netdev whose private area embeds it is freed.
-
-On unplug with a TX URB in flight, ipheth_disconnect() drains the work
-through unregister_netdev() -> ipheth_close() ->
-cancel_delayed_work_sync() and only then calls ipheth_kill_urbs().
-usb_kill_urb() completes the in-flight TX URB with -ENOENT, so
-ipheth_sndbulk_callback() runs after the drain and re-arms
-carrier_work.
-
-The same completion also re-arms the work if the interface is only
-brought down while a TX URB is in flight, and
-ipheth_carrier_check_work() then keeps re-queueing itself once a
-second. unregister_netdev() does not call ipheth_close() for an
-already-down interface, so nothing drains it on the later unplug
-either.
-
-In both cases free_netdev() frees the netdev while carrier_work is
-still pending, and ipheth_carrier_check_work() dereferences freed
-memory.
-
-Tie the work to the interface state instead of chasing the completion:
-disable it in ipheth_close() and enable it in ipheth_open(), so a
-schedule_delayed_work() from the URB completion is a no-op whenever
-the interface is not up. disable_delayed_work_sync() also waits for a
-running instance, so it fully replaces the cancel_delayed_work_sync()
-it takes the place of. The work starts out disabled in ipheth_probe()
-so the enable/disable counts balance from the first open.
-
-Reproduced under KASAN on linux-next (next-20260731) with dummy_hcd and
-raw-gadget standing in for the device, driving the second path above (the
-interface is already down, so unregister_netdev() does not call
-ipheth_close()): 15 of 15 unpatched boots report a slab-use-after-free in
-__run_timers(), freed by ipheth_disconnect() and re-armed from
-ipheth_sndbulk_callback() via queue_delayed_work_on(). The
-same trigger on a kernel differing only by this patch reports 0 of 15,
-and the carrier check still functions across open/close cycles.
-
-The reproducer needs an attached USB device that stops draining bulk OUT,
-plus a link down and unplug, driven as root. It is not a privilege
-boundary crossing and no exploit primitive was developed.
-
-Found by 0sec (https://0sec.ai).
-
-Fixes: bb1b40c7cb86 ("usbnet: ipheth: prevent TX queue timeouts when
-device not ready")
-Cc: stable@vger.kernel.org
-Signed-off-by: Doruk Tan Ozturk <doruk@0sec.ai>
-Link: https://patch.msgid.link/20260802120602.42595-1-doruk@0sec.ai
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ adapted to 6.6.y: serialize TX rearming with close on old workqueues ]
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
-[ jiawen: Apply 6.6.y commit 4a3f0b22d947 to 6.1. Its lock and
-  state flag replace disable_delayed_work_sync() on this branch. ]
-Assisted-by: Codex:GPT-6
-Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
----
-Backport validation: A 6.1.196 dummy_hcd/raw-gadget QEMU test reproduced
-ODEBUG: free active before the fix; the warning disappeared afterwards.
-The test did not observe a later use-after-free read.
-
- drivers/net/usb/ipheth.c | 23 +++++++++++++++++++----
- 1 file changed, 19 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/net/usb/ipheth.c b/drivers/net/usb/ipheth.c
-index 17844c07305c..38bffe69aafe 100644
---- a/drivers/net/usb/ipheth.c
-+++ b/drivers/net/usb/ipheth.c
-@@ -96,6 +96,8 @@ struct ipheth_device {
- 	u8 bulk_in;
- 	u8 bulk_out;
- 	struct delayed_work carrier_work;
-+	spinlock_t carrier_lock; /* protects carrier_work_enabled */
-+	bool carrier_work_enabled;
- 	bool confirmed_pairing;
- };
-
-@@ -216,6 +218,7 @@ static void ipheth_rcvbulk_callback(struct urb *urb)
- static void ipheth_sndbulk_callback(struct urb *urb)
- {
- 	struct ipheth_device *dev;
-+	unsigned long flags;
- 	int status = urb->status;
-
- 	dev = urb->context;
-@@ -229,11 +232,14 @@ static void ipheth_sndbulk_callback(struct urb *urb)
- 		dev_err(&dev->intf->dev, "%s: urb status: %d\n",
- 		__func__, status);
-
--	if (status == 0)
-+	if (status == 0) {
- 		netif_wake_queue(dev->net);
--	else
--		// on URB error, trigger immediate poll
--		schedule_delayed_work(&dev->carrier_work, 0);
-+	} else {
-+		spin_lock_irqsave(&dev->carrier_lock, flags);
-+		if (dev->carrier_work_enabled)
-+			schedule_delayed_work(&dev->carrier_work, 0);
-+		spin_unlock_irqrestore(&dev->carrier_lock, flags);
-+	}
- }
-
- static int ipheth_carrier_set(struct ipheth_device *dev)
-@@ -334,6 +340,7 @@ static int ipheth_open(struct net_device *net)
- {
- 	struct ipheth_device *dev = netdev_priv(net);
- 	struct usb_device *udev = dev->udev;
-+	unsigned long flags;
- 	int retval = 0;
-
- 	usb_set_interface(udev, IPHETH_INTFNUM, IPHETH_ALT_INTFNUM);
-@@ -346,6 +353,9 @@ static int ipheth_open(struct net_device *net)
- 	if (retval)
- 		return retval;
-
-+	spin_lock_irqsave(&dev->carrier_lock, flags);
-+	dev->carrier_work_enabled = true;
-+	spin_unlock_irqrestore(&dev->carrier_lock, flags);
- 	schedule_delayed_work(&dev->carrier_work, IPHETH_CARRIER_CHECK_TIMEOUT);
- 	return retval;
- }
-@@ -353,8 +363,12 @@ static int ipheth_open(struct net_device *net)
- static int ipheth_close(struct net_device *net)
- {
- 	struct ipheth_device *dev = netdev_priv(net);
-+	unsigned long flags;
-
- 	netif_stop_queue(net);
-+	spin_lock_irqsave(&dev->carrier_lock, flags);
-+	dev->carrier_work_enabled = false;
-+	spin_unlock_irqrestore(&dev->carrier_lock, flags);
- 	cancel_delayed_work_sync(&dev->carrier_work);
- 	return 0;
- }
-@@ -482,6 +496,7 @@ static int ipheth_probe(struct usb_interface *intf,
- 	if (retval)
- 		goto err_get_macaddr;
-
-+	spin_lock_init(&dev->carrier_lock);
- 	INIT_DELAYED_WORK(&dev->carrier_work, ipheth_carrier_check_work);
-
- 	retval = ipheth_alloc_urbs(dev);
+Thanks
