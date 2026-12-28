@@ -1,62 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798474636;
-	b=Cm0Pm6IsgRimMkFUtV/EQCRmPsMzcRbVof64gwv8IcjzDS1eO862NuUO+DjVvOCek+UL
-	 WK65DI1Gss71Q4IkR+P0OxoZdfrMCabte/0GC63pnrf+gsP3kHU/mzrmE6lbkFb0XM2sh
-	 g6Tg+6hDHiEvAV6zTIuurwIyOUofqYAnJ2SEQwJpw+7mC29pI1NO0UCX5Q/DxEaCWYFcc
-	 9uC3jdxF1ra8X4xG9O0q9Ed6YFlUzbmfKXrcTTHzsoriHYWgC9tHHQJLkfX/yNT+FtVij
-	 FkdPu/YIMUTpdEOreA0LcR5SbrJZE4sO2rjC7yNXNxw+GR6HfB3QqQmMEhyb7jlmuYw==
+	t=1798474644;
+	b=tq6Hik4ehzp6ttE1qjCv5QYdF4j2e6uw6hv4x+UPL7WABzCLIu5wOeW+wLoVZTkA9qRx
+	 6aaPK3dbsgBBdwRNC70sA3+WX0lQm28ESWbzl59u++HszzkhjPUvBbkKC0IpEQMjdygA2
+	 S3+ZAMFmoR1BJuKgEqTVmo64A+H5bYzTley7/brKMNSd7cN+I8OV7eWAfQXfrkxlOihq+
+	 f2T110cbL8RTCqpIThu6qKzSeJkuAysl1TtqmuMAPC2l2sxdo3kkna9b02IXzpMJqPSA2
+	 kwj8j6/GJppEyxkJ22jWOAKWGNxlxAO1+ZE6ksb4aHg9RR7RS0EA4YBavxFUcXhlffw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798474636;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=XBvHyd6AWjDAZvD7OGWCHOJZuXqHY+7crMHYNiRxntw=;
-	b=4oczm+6okMHLrwqRWnlv9GA9hdD2SQRv6JyjQ/9MJl+2FwNnMNyEz3U1QWLwLAgLudNa
-	 sTofDSAQDFLMw+m+cGVBNRNoeeBh4mBILFanNjgwr2jpx38A+A9goAMwrZaSSEDb80s1T
-	 KhnbcJw/gfR2WdVGfijONtJ3QD8KJG6WtkvguEuZNg9pesPfonn1OrFdmFGZOFqziJpUs
-	 y3/gtxHa0yrXz9fm0A8kcITUImkZPQnTNEOqhixkjM4DoxEhW7XhH7vjcJgpyv8FQUWuA
-	 5OXk0GyJXFWV0STxSExWemrFr0lDiGOybh6c6OXpgsXZW7MvCag+vUtnkgUSR/6VGwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798474644;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Sender:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding;
+	bh=P0ExWtrHg/CjYFbfOxuh2soZzEiBzQTalWUwg/9D9qo=;
+	b=DOOLPRlAEjk6171IS1IX8oNNFxP+ZBtGyqe8bg8DinWD3AGmUTgUF3QqCBs1AEfMMSwS
+	 n68IvMk5EYOXaOC+5Exkt+pkT5Cn1GDAUlCAjFwQRvxbMjVLHadwHDBQSBEyhhtCoCidl
+	 UNCFP3HdJpBFkw+7lqieOJsZ8j2lOslMGWhepuvXPx/xdWYQ+iBVXPhpD2n2KjqJmUtSP
+	 KTjd6JW0vWGAv6RSdhvXB1F90iIRZbJ3gE8dk9tgklj85wLp6Cj0Vf+2iO+0RSpJtbhdd
+	 1zSE6JJssZ++4kDt7RpURR5H3UZGex4/PpviL3oYKzr4krfL2W9dM4I52aZgaUSFkAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=EfULHykO;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pwMixCKS;
+	arc=none smtp.remote-ip=209.85.161.49
+Received: from mail-oo1-f49.google.com (mail-oo1-f49.google.com [209.85.161.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA127606A31F;
-	Mon, 28 Dec 2026 16:17:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA127606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 346DF606A682
+	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 16:17:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 346DF606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=EfULHykO
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=XB
-	vHyd6AWjDAZvD7OGWCHOJZuXqHY+7crMHYNiRxntw=; b=EfULHykOaAnMP2Vt3X
-	PsSKo7ojGWUvS6DR8wre/9eZSH2vMS3ZErBRE1yUFJEysDgMgZRrO/1v1KPZxknl
-	AaGr4jBuz4TMESM88vsRP3Gg2OFvDtuDjP0C0Zna5iTNfq/9P7grTDBCbq3THn9M
-	SnJxh57CF4SopC+BehkmPVpn0=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wAnFzl9izJrM1fkSA--.62124S2;
-	Tue, 29 Dec 2026 00:17:01 +0800 (CST)
-From: River Zhou <riverzhou2000@163.com>
-To: sre@kernel.org
-Cc: pali@kernel.org,
-	casey.connolly@linaro.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pwMixCKS
+Received: by mail-oo1-f49.google.com with SMTP id 006d021491bc7-72fdbc0d8d6so1888464eaf.3
+        for <stable@vger.kernel.org>; Mon, 28 Dec 2026 08:17:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798474642; x=1799079442; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:sender:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=P0ExWtrHg/CjYFbfOxuh2soZzEiBzQTalWUwg/9D9qo=;
+        b=pwMixCKSo6N1VgY/HPrr2/RXIMKkhowwKPERXO0ULOx9ZJhHt2XdmP3tT/2yZ1WDLQ
+         XGV4Uy2H/Ct5rgXZ7RVX2LVAIy3mNk+27Hh9nt90t+++tNOFUgWs1QktrfBQJyDRnemX
+         4nyWZIEN6Bh+npqdm7dIaBa+n8GUQQHmWomwMwQYRgCBVALulUMqHhUg9Equq/wB8SPQ
+         JgmKStAISLrss0DQVoI3DoEBa+27uNGg8tTEWQAupoIPcQKVVWt35BQvIcMH7kDfQBfj
+         isZJR2FwJDh6iwelkSbsAOCBjjkNNFgMa2K0ulIF615lW6QwB8QrHKCuPuaFSnNpYmFN
+         GH/w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798474642; x=1799079442;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:sender:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=P0ExWtrHg/CjYFbfOxuh2soZzEiBzQTalWUwg/9D9qo=;
+        b=09xp6Sn638p2/jqzCtnZ3N7GkVLp/qZ5VDwTc23lEP0PipCVLPWh3UHlUTnmobbFC+
+         PVYVC8ZC28hZszeY9H4LC7jnsHw5hSZAQf5dcr1GklTCzCI35YK+gH8VIckq4L+QMwg0
+         UAo00pVhVh5mrdKEDumHA4vPT0Fb8Z5BMv4WtgAhuygZ4G6DqtgGyKLTMSL2YlmdrDPD
+         foc6HxHRqBx4lFiShplydDcHTSi8ivwlYGNTUxSex2FAXMXjlNz6aM+htHyFa7k6q/QM
+         XfhRTbjeBuoF7AzeyoQBh6qarjmt4UZoK/qd6hEuiM4yjfKpiBPOW0UbUSo9DRWDpLD3
+         FqDA==
+X-Forwarded-Encrypted: i=1; AL+hErHXtdUsosgA9JFDJzjeGX/5luYuGyXScVbOPW9Y8VjHYW5KEQHvgOXeqC4NycFi8iADf3ciUBU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF81uott+I0WUo9+ktpP8UdWMG8hIRJMjZzfkirPDPKyQ6hLH9G
+	+ySgPrDClfC+XI+J/d3ZxGdkVhZx1hg4lsbVRs0Mt6HW/xLII7bdD/Od
+X-Gm-Gg: AZFdTZfow//U+Amj52vOlpRaIkHfbuSbWBhdPt25k4Sil3Y2rLFjxBX9PeO7akxzH9j
+	pBk2gKo5bMQW/yAL0sjkdbzjDAznGG3fN4BWPWynCMecp7SoKS+J6GDn5tgwrMAS6lvhcUagsWn
+	xXgddkHlbCswLqTznwTX0PlML19bsEaZZVyx9BgXoe+4ZEku3c+LcHzzNsg1WZUFxk8fWd45J50
+	lc1chJUoSzKiLbTtMZFPNb2KsxfCaluQfUdLGXtXDpTvnrlBtRMCjs9k6rk4jJH9amFZY4+mWFT
+	5AaQUdnI6jxYIxbd81oK4PuJfjqEsGADQWietHpwi2KqMVT4fUvaByWNvENuu/6Duo8UjMzrDub
+	kgAXRvVz1pAq2ok0Vn8a9v/0PIHM62nQc2GlR5lJ/Jr86WLCjCf1ei6m36X6SY4g9AjIRIEFDGX
+	95HuvIF2X0dgueCB7uLN98mSBghYUwSDmn3ldHpdv97kZQyK02eTMNCz6DnhoAKVbvNzVZLQfta
+	Mq/5oHtmqya4JBYss/fV6+vP13Mg2lxP6h/GDbopwXbwmFDNU0WPp2DpT9RaaKnLeX5RWpD/kMG
+	6QAYCI5a/nyzYViaki2MF7bNX9u1Ny08W4Q7ViiPXGaHp8A83lk/sOw7beM+LX6oUojkYWCqWl0
+	QIwflqGH7AzIM7A==
+X-Received: by 2002:a05:6820:a659:20b0:71b:e3e7:82c8 with SMTP id 006d021491bc7-73ac5fbd1f3mr10543748eaf.46.1798474642192;
+        Mon, 28 Dec 2026 08:17:22 -0800 (PST)
+Received: from linux (static-198-54-128-124.cust.tzulo.com. [198.54.128.124])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-5294c4dc7e2sm6040372fac.4.2026.12.28.08.17.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 08:17:21 -0800 (PST)
+Sender: George Gaidarov <gdgaidarov@gmail.com>
+From: George Gaidarov <gdgaidarov+lkml@gmail.com>
+To: linux-btrfs@vger.kernel.org
+Cc: dsterba@suse.com,
+	mason@kernel.org,
+	wqu@suse.com,
+	johannes.thumshirn@wdc.com,
+	fdmanana@suse.com,
+	gality369@gmail.com,
+	George Gaidarov <gdgaidarov+lkml@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH v2 1/2] power: supply: bq27xxx: expose the gauge charge voltage
-Date: Tue, 29 Dec 2026 00:17:00 +0800
-Message-ID: <20261228161700.6363-1-riverzhou2000@163.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <river-v2-05-power-cover-20261228@163.com>
-References: <river-v2-05-power-cover-20261228@163.com>
+Subject: [PATCH v2 2/2] btrfs: clean up the reloc roots if the recovery of a relocation fails
+Date: Mon, 28 Dec 2026 16:15:03 +0000
+Message-ID: <20261228161503.3697222-2-gdgaidarov+lkml@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261228161503.3697222-1-gdgaidarov+lkml@gmail.com>
+References: <20261228161503.3697222-1-gdgaidarov+lkml@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -67,98 +107,77 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wAnFzl9izJrM1fkSA--.62124S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxJFy5Ar1xXFykur1rtr1UWrg_yoW5ur4rpF
-	Z8CrnrCw40vFyUAFyDKF4293y2g3yqgrW0k34xG342y3W7Jryvgas0qrykKry8Jr4ruF4I
-	ga43t39rCF17Gr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jIQ6LUUUUU=
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6x1pbWsyi3009wAA3e
 
-bq27z561 reports its charge voltage in register 0x30.  Add
-BQ27XXX_REG_CHGVOLT to the bq27z561 register map, cache the value and
-expose it as POWER_SUPPLY_PROP_GAUGE_VOLTAGE.
+If merge_reloc_roots() fails while a mount finishes an interrupted
+relocation, btrfs_recover_relocation() skips clean_dirty_subvols(). The
+roots on rc->dirty_subvol_roots are then never released, and each failed
+mount leaks them and their extent buffers. With CONFIG_BTRFS_DEBUG and an
+injected -ENOMEM:
 
-The Y700 charger policy uses it to select the Lenovo EXFG
-battery-maintenance FV/recharge step.
-Signed-off-by: River Zhou <riverzhou2000@163.com>
+  BTRFS: error (device copy0) in merge_reloc_roots:2037: errno=-12 Out of memory
+  BTRFS warning (device copy0 state E): failed to recover relocation: -ENOMEM
+  BTRFS error (device copy0 state EI): open_ctree failed: -ENOMEM
+  BTRFS error (device copy0 state EI): leaked root TREE_RELOC offset=5 refcount 1
 
+Without CONFIG_BTRFS_DEBUG the leak is silent and has no other effect.
+
+Call clean_dirty_subvols() after an error, too, as relocate_block_group()
+does. After a fatal error no transaction can be started, so it only drops
+the references, and the relocation is left for the next mount. After
+-EAGAIN in zoned mode, it also drops the reloc trees that
+abort_reloc_roots() has put on the list.
+
+Fixes: e549093c11a2 ("btrfs: zoned: don't force read-only on transient -EAGAIN from reloc merge")
+CC: stable@vger.kernel.org
+Signed-off-by: George Gaidarov <gdgaidarov+lkml@gmail.com>
 ---
- drivers/power/supply/bq27xxx_battery.c | 8 ++++++++
- include/linux/power/bq27xxx_battery.h  | 1 +
- include/linux/power_supply.h           | 1 +
- 3 files changed, 10 insertions(+)
+v2:
+- New patch in this series.
+- Tested by injecting errors into the merge of the N-th reloc root, with
+  KASAN and CONFIG_BTRFS_DEBUG: -ENOMEM and -ENOSPC on RAID1 leaked in 8 of
+  8 cases before and in none after, -EAGAIN on a zoned device in 4 of 4
+  before and in none after. With the patch, btrfs check is clean after the
+  next mount in all cases.
+- The -EAGAIN case needed injection. Since 86c76a3fcde5 ("btrfs: zoned:
+  don't fail start_transaction() after a forced commit"),
+  start_transaction() only passes it on from a failed commit, and then the
+  filesystem is already aborted.
 
-diff --git a/drivers/power/supply/bq27xxx_battery.c b/drivers/power/supply/bq27xxx_battery.c
-index 3f5e21246..0e9ee328b 100644
---- a/drivers/power/supply/bq27xxx_battery.c
-+++ b/drivers/power/supply/bq27xxx_battery.c
-@@ -126,6 +126,7 @@ enum bq27xxx_reg_index {
- 	BQ27XXX_DM_CKSUM,	/* Block Data Checksum */
- 	BQ27XXX_REG_SEDVF,	/* End-of-discharge Voltage */
- 	BQ27XXX_REG_PKCFG,	/* Pack Configuration */
-+	BQ27XXX_REG_CHGVOLT,	/* Charge Voltage */
- 	BQ27XXX_REG_MAX,	/* sentinel */
- };
+ fs/btrfs/relocation.c | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
+
+diff --git a/fs/btrfs/relocation.c b/fs/btrfs/relocation.c
+index 3f5dc3bac0a24..51282b1c20c72 100644
+--- a/fs/btrfs/relocation.c
++++ b/fs/btrfs/relocation.c
+@@ -5779,17 +5779,23 @@ int btrfs_recover_relocation(struct btrfs_fs_info *fs_info)
+ 	release_recovered_fs_roots(&recovered_roots, false);
  
-@@ -500,6 +501,7 @@ static u8
- 		[BQ27XXX_REG_SOC] = 0x2c,
- 		[BQ27XXX_REG_DCAP] = 0x3c,
- 		[BQ27XXX_REG_AP] = 0x22,
-+		[BQ27XXX_REG_CHGVOLT] = 0x30,
- 		BQ27XXX_DM_REG_ROWS,
- 	},
- 	bq28z610_regs[BQ27XXX_REG_MAX] = {
-@@ -835,6 +837,7 @@ static enum power_supply_property bq27z561_props[] = {
- 	POWER_SUPPLY_PROP_POWER_AVG,
- 	POWER_SUPPLY_PROP_HEALTH,
- 	POWER_SUPPLY_PROP_MANUFACTURER,
-+	POWER_SUPPLY_PROP_GAUGE_VOLTAGE,
- };
+ 	ret = merge_reloc_roots(rc);
+-	if (ret)
+-		goto out_unset;
  
- static enum power_supply_property bq28z610_props[] = {
-@@ -1925,6 +1928,8 @@ static void bq27xxx_battery_update_unlocked(struct bq27xxx_device_info *di)
- 		cache.flags = -ENODEV; /* bq27000 hdq read error */
- 	if (cache.flags >= 0) {
- 		cache.capacity = bq27xxx_battery_read_soc(di);
-+		if (di->regs[BQ27XXX_REG_CHGVOLT] != INVALID_REG_ADDR)
-+			cache.charge_voltage = bq27xxx_read(di, BQ27XXX_REG_CHGVOLT, false);
+ 	unset_reloc_control(rc);
  
- 		/*
- 		 * On gauges with signed current reporting the current must be
-@@ -2211,6 +2216,9 @@ static int bq27xxx_battery_get_property(struct power_supply *psy,
- 	case POWER_SUPPLY_PROP_MANUFACTURER:
- 		val->strval = BQ27XXX_MANUFACTURER;
- 		break;
-+	case POWER_SUPPLY_PROP_GAUGE_VOLTAGE:
-+		val->intval = di->cache.charge_voltage;
-+		break;
- 	default:
- 		return -EINVAL;
++	/*
++	 * Even if the merge failed, some roots can be on rc->dirty_subvol_roots.
++	 * They hold references and must be cleaned up, as in
++	 * relocate_block_group().
++	 */
+ 	trans = btrfs_join_transaction(rc->extent_root);
+ 	if (IS_ERR(trans)) {
+-		ret = PTR_ERR(trans);
++		if (!ret)
++			ret = PTR_ERR(trans);
+ 		goto out_clean;
  	}
-diff --git a/include/linux/power/bq27xxx_battery.h b/include/linux/power/bq27xxx_battery.h
-index d56e1276a..235e762ad 100644
---- a/include/linux/power/bq27xxx_battery.h
-+++ b/include/linux/power/bq27xxx_battery.h
-@@ -49,6 +49,7 @@ struct bq27xxx_access_methods {
- struct bq27xxx_reg_cache {
- 	int capacity;
- 	int flags;
-+	int charge_voltage;
- };
- 
- struct bq27xxx_device_info {
-diff --git a/include/linux/power_supply.h b/include/linux/power_supply.h
-index 623360c1b..0da5946f6 100644
---- a/include/linux/power_supply.h
-+++ b/include/linux/power_supply.h
-@@ -182,6 +182,7 @@ enum power_supply_property {
- 	POWER_SUPPLY_PROP_MANUFACTURE_DAY,
- 	POWER_SUPPLY_PROP_INTERNAL_RESISTANCE,
- 	POWER_SUPPLY_PROP_STATE_OF_HEALTH,
-+	POWER_SUPPLY_PROP_GAUGE_VOLTAGE, /* bq27xxx: gauge Charge Voltage (mV) */
- 	/* Properties of type `const char *' */
- 	POWER_SUPPLY_PROP_MODEL_NAME,
- 	POWER_SUPPLY_PROP_MANUFACTURER,
+-	ret = btrfs_commit_transaction(trans);
++	ret2 = btrfs_commit_transaction(trans);
++	if (ret2 && !ret)
++		ret = ret2;
+ out_clean:
+ 	ret2 = clean_dirty_subvols(rc);
+ 	if (ret2 < 0 && !ret)
 -- 
-2.43.0
+2.56.1
 
