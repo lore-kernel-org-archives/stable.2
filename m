@@ -1,96 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798466042;
-	b=pFs8oBR/q4GD+h67wDqmCRYUbTKk1Eh39Tb0lrCLBDIrUee2KeL6yBVoD9CvTROD8jz6
-	 bXCUPonekP9CDEtydL2HFMJ4bEyd2ZvTAwFjlVJzqouJo6MgFNvrNP1D+fvV4k+yGXBpf
-	 fs/JGmbBsqWwJ2Zx8e4Tu4R52OPf06T5tg6PNEC4nZUSSxeFHIye7qhyM1w/D8GPoSV2/
-	 81N5he87wWq+L3YJ8IFk67xgWXgD1gkXnaM58rB84+/WMoM/mno+lssKjFyZEMRXN33Yz
-	 652AJ6/xCai9x2Kl9bYmbWsAba6KOfN4SmGAKtXNzw2VDp5rGaZeSxmn4BOKc0dfGfg==
+	t=1798466046;
+	b=x1seTCQlim6ywP5Wcgvt2XA6S97CPV9SuHSm3T0Z5pYC7fTe0WUwApfrVGbelnv8nZ2C
+	 3bX8u7mr7qqunHS76OVH9a4LW6DLHUnrmsUV27nNe6GsEbwBjq2BR/Z98Pe+rFt19/6JW
+	 3lnRiAu1qaH5NxmKvJ3/YDOwiVuRUlsniKT/Arx4nPM3IijT5hhiiF6iMvw2p6OBcdNHa
+	 hXEtEIRzsEG3/1ckacFJfRU7dEyNIJc+MlR0FZE58v+ldjACOal2lC6+2X8LWC1kXuMx5
+	 BLU7CXwHSHNd2teV/kb7TjLMn0+aKebZUhnocXO//qptfg/ModNu7PAFXtQzN/FEUgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798466042;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798466046;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=AGb3mzBz/fESvv8Wq6cgnzNWnWGyq63VgtWN8+2TVGA=;
-	b=Y8hnbh5t4GG2LizB1M0igOFfVk71A40codkb3AB3EeU+vSytcJSP3oYCVPgl6c306paF
-	 H7egucoI3FAfwXXhDPzW+yuXvDetgrBcPTWv8t9mqHF7IcJxRQJ2N68QT2spEsWKPfrpQ
-	 IxFgmkmfcPSUpvbg25YYV3eJw6BMBk7z/OQ5Uq81PeYziAg945haQqhCTzns0l8xunwLQ
-	 LTCU3XKPchtZf+9cIPuaC6/5duMm/iNHwP+skTL81HdcZQd2If4IkqM5PJgByYt90Pz6L
-	 qFDcRMyBzT3VfyMDaNIl3jndBBDSLj/vBmhABeGp3Y/Zm1YR35tlXJOk5QMgOZXL5bw==
+	bh=yQKPCbuv9cO2wc55Eta7neQ6HXaZTb4Fx9Fwb8sxNhk=;
+	b=fM0btFGBEatc3RJj0jW/s8SUshfZhLBJ5XOINLlie+oPgDx2hzyfC//A1f1f2kXDmSkF
+	 0W+QxeRoUYSb7NtXHTTkVMquy4u9/lcFQjrZRHENh2nMurxnBxHgDK+woRLeZIwDjWQWY
+	 YZlxkvIdJESwaPmERd1kvOQ0FPs0c3WZ8v5+Zg0vGeIeLMdQlp3k+X+JeO4mgX/x2Kib4
+	 MrqA2ryvzqiIa3cpaD3fK06jwkd67yqElWnywvi/vlQqYvcsIBoSAsob4ZrVUU+sbuL5X
+	 vLjmPlLfvCo6H2G7z/EjXB+7T0PIUuJzRJ5/MJGQBnTTZoE0/pQVenthYuK1TC17gyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="rXL6/Nwr";
-	arc=none smtp.remote-ip=209.85.210.41
-Received: from mail-ot1-f41.google.com (mail-ot1-f41.google.com [209.85.210.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z1o7xkzi;
+	arc=none smtp.remote-ip=209.85.160.44
+Received: from mail-oa1-f44.google.com (mail-oa1-f44.google.com [209.85.160.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B5A9606A31F
-	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 13:54:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B5A9606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B547606A682
+	for <stable@vger.kernel.org>; Mon, 28 Dec 2026 13:54:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B547606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rXL6/Nwr
-Received: by mail-ot1-f41.google.com with SMTP id 46e09a7af769-866bd3192b2so1750666a34.0
-        for <stable@vger.kernel.org>; Mon, 28 Dec 2026 05:54:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z1o7xkzi
+Received: by mail-oa1-f44.google.com with SMTP id 586e51a60fabf-52573bfc96aso2216837fac.1
+        for <stable@vger.kernel.org>; Mon, 28 Dec 2026 05:54:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798466041; x=1799070841; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798466045; x=1799070845; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=AGb3mzBz/fESvv8Wq6cgnzNWnWGyq63VgtWN8+2TVGA=;
-        b=rXL6/Nwr8laj5VQMN1TgGSVcEvF4Hq2fWnYjeWo6V5Uz0G4driy5gvhWQVUvQvT1kQ
-         nZ2zQoOBn8YZCkKIOIuW849cmUXyzQ/pDrNgoYBrC49xk2MvKO+ApvTwpoKwTSlEvqnO
-         imWXoEEUIBUihaAnQx2QetVgH+6kcGhKjJ3eOATiLKNEG+7PPC+CNboTiktnNOQuonvG
-         jDkuJnQaAx8XHaFXNckPE1mp3d2wuRNGRwvGUR/qFsbseJIRWScYPKhXBvuy8ZaMSw+q
-         CdwfQDhhn48ShZe76KN5JiG6rQmshntPlLzYjTPuKtJRnh3Kg9RGoqSimhAcZlIHQSE5
-         nVoQ==
+        bh=yQKPCbuv9cO2wc55Eta7neQ6HXaZTb4Fx9Fwb8sxNhk=;
+        b=Z1o7xkzilSwOdBEsT2VLkVEWmTUmdGoWNzYyUXbh0vOY/75GoZg9Edj+p86ocRkHi6
+         /6HOVVNMnDWKat1askAl5Qz0B3HsqL3fLZ6PLGZWqKciNCyjPGRjN7+U+LHSGYk9ySzN
+         LF4lsMvERKVcGhVFy7eCmUi0Ml9bFwOsQR4fjfBhAvzt4iYVRCZ8zZM8XyfO4IXYu4Xw
+         JwT7hTP1viGIwEU8tlJgAE6moq0pEPK/9+nDmPTEYfp4uget0qbzcK3bcqdR9Vifo1Qo
+         Si4KPTVnQBzrwfYgwMw/o2hDgu0BLp5eekrUHLXDCSwS4gA9Fp4Ow31uroQP7o+g/dZJ
+         Q49g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798466041; x=1799070841;
+        d=1e100.net; s=20260707; t=1798466045; x=1799070845;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AGb3mzBz/fESvv8Wq6cgnzNWnWGyq63VgtWN8+2TVGA=;
-        b=esqn8lncKrQtqBSgGhgj+1mvNHdY3n1L6mnCPhrsE7rTawC1fjSDl9BbJIH+53E7MQ
-         9DdUSqP+pxmWgWNz5dINMZiMo8ZgvySSsg0HKmxY3I2/SfVxPRKfPTxl+1lA5JARkspD
-         46AcJ1HIdzDe66zq+G7FDmZ4xImL69Z45a+4uZZsZtEoYFNTkO8Ggvjz+piZAWc10C9t
-         ljJyWb378rnZFaix980vTfB7Keh7sKc0KnwRy/B36zd6qxoiCQfvzjmg3/ItTTOu4Kwa
-         qTvrCUo9dUt6hjXRRPFYhEvoD/SrT2oBo9Yi0MsNqslzf1B1XYwgcbDg6S3e+GZSV+Ho
-         dWvA==
-X-Gm-Message-State: AB4q+uERPg12eFkzvlAm9x8L1ki36QjLK3xfJYkQmnI29i+sPlcnqUrv
-	yiYnWnpUyqQ4HXwozXXUHXS+NwsAFEGOraHk5kU88DUsRcFndVnxjcEEWRb0oXH0B3k=
-X-Gm-Gg: AZFdTZejYx4zEWfS4/84tSUE870rSsjXHC/jt6Y/ahjSk/5auM3WCh4rXydTKr+66eu
-	GdarJc9JnKOuvFzk183kICdwqvWJkQAMwhELWXFKdMUg3LFkyYe42TGUGZFH31wm18P1ao5HojT
-	oM2mZ/BIGDOm7h7SzLupbm5jCcWZP3nnsq46nk0+49dPkY/UnimNlBGc5TPcO6HDL5a8rA6MYLV
-	TlkqraYwGIYXU2rHf5gkjW1P7lN7NEE92jGmZV5KskH+nqqeK6GfQbLAJ++PLPTH/DqypPBVmJY
-	wtrixDjTYAVIymmha+IgSmgjjGMtktWh6NeFz3feTa1mlSWpW6o8+8DXl99JIhaRcb3ck82kfOT
-	kXn+nKN3/4o8KljDGeX2EB35jtlrHUewdTDcun11n2VEsMLLRO+66qX3QGdIG0asgRBhXOFTJQI
-	hZVhQvgsK6At72Hdlh1uMz6eawg7fEzUjy+fxl4svDefoF1sDRJQh/WcDVwDX8BV7FQuVwremha
-	Er8DZPRpG8cfBQ1OeRhE1HpqvD7wmVtWpB4GsMJ3fElh4UuLlw0PPIp7yrGPvXjgaKxvqg84VJ7
-	H9irOmOt9hsm4cb9jjKat8ho5UMrM28uUzqVkIOYpE9UBav0DMhjAyfwmQBH0PBitO9vSXDAWKN
-	/1UJZWTu1/RNXq5NS3NO+tHYziLcFqT35qShR3HzhWZkT82y0SdzHzQvFxelYkUje4QwIAeyZOg
-	Pp5FjwtFu+WRPsxJOBBwweW6XPzSPqbbCg0dknWx0=
-X-Received: by 2002:a05:6808:67c6:b0:594:17d:bb57 with SMTP id 5614622812f47-594017dc131mr2543121b6e.62.1798466041221;
-        Mon, 28 Dec 2026 05:54:01 -0800 (PST)
+        bh=yQKPCbuv9cO2wc55Eta7neQ6HXaZTb4Fx9Fwb8sxNhk=;
+        b=p2RBNK+3yQML5/k3eBE2h+qKWMBO/KmMwbMinuwOGaJwqGWBLH5F+5inpo4DlnfesO
+         B+658t/vx69fQL8ceB5oBhCgTeB7S0znThEbhYy7H10ZdfF6c8MRu00ehfedc29TR+sq
+         gxjqKX+091TCTmC+pnKX/YRVYXvCmQhoC1w9jXDRYGMua2gSFjRr2PpEs57x+Fb9YDqk
+         PMYWLC/hE7V7Reewxu+If4bLomLuuJxMETChWOunQFQC1HgHvrdQYD3ER7D4tDNQZoNN
+         7VZUpIqeqwU7c9IZ/rEWKcPHSIDikhGJKZ0m84f1WN57xyddc6lN3ljMGRWmhwbnWU5U
+         V5fw==
+X-Gm-Message-State: AB4q+uHZST5bs7nRF6xjsE4bLoQyIwpvj+em7jhtwYt/97T7ZedxuS9N
+	Qu+H7AolQf4laSrqyGvdmKn4u+PyOOX/dfTZ5osBdnGgOAbV+aNbnT0UG2lV3S2CZxs=
+X-Gm-Gg: AZFdTZd20JfdEIZimgP4lTRiC+2yaaukRtafbZh1Yz3TtFInzyEsdgWLjRZY+I+6BdS
+	/MFbFjSn3y8Rm2C2gwCNv2R0W39XV+aEMA1SZbv3L0wrNrOULPYeHEJ4VbXS0y32ruNTOsg2thj
+	EX3Tg8pLysD4xMGtf7kUymRYQVFqYI5N67sfFliVKq9NaPV21n1K+SB1FHtkszgp9Ru2hyAIDwt
+	3RJxXvv33i1CmGw8BrtkFQDBNHLjSWnbFndTyAdJGR5B8Tc1tYnU9JDCZtDBNkv3R32RgGewO5q
+	IhJhl1q3pe3MT8P8fa3CBqpV5ldtZ9qdZ4glNBeywjwipnj24dspQFZS9Hf7Fz4WLV/6x9/Pbor
+	R+tGX2v7dt6zah5aWriiuAgpOj1hTyw8rg5FsRhN4d2QVEbqaaHK4G0OSigmGSAllV736oXe1dO
+	FVphWV1I3rYeuGutz2ScK4UiSY5hWDdyf7nHY2SkiZlxxQNqW56fFi7oCcXZdTptcIzUK6plS5r
+	IscsH2tN5ahRW0ZGzqdY1N4Il989f2TAZX5j7Du69GlUpKUtn+7ZJywgP1ZIei1LBzp5SWVV1WP
+	xk9t2K/l7/Xf2Hp4oTFi2IRD1cIVTtJXsrIMu/kcYqp46lngtHBlDmxH2POEYhNfueh3NfDrkEd
+	dH8IwHxAv15p2HvCPXK2P5C7GApOraWfpnlWrbD4IEsfGsn/zuT3X5Pufd60OQY0lNF7xD3wYMz
+	Y5oPs8dc9/d8bvGI9TfVBC2vLpcjJk4AUcvlLyNNFC
+X-Received: by 2002:a05:6808:10c4:b0:580:4756:3426 with SMTP id 5614622812f47-5892d1904a6mr12561601b6e.19.1798466045361;
+        Mon, 28 Dec 2026 05:54:05 -0800 (PST)
 Received: from fedora-laptop.tail348456.ts.net ([172.245.82.59])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-585669ea5d0sm20286479b6e.11.2026.12.28.05.53.57
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-585669ea5d0sm20286479b6e.11.2026.12.28.05.54.01
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 05:54:00 -0800 (PST)
+        Mon, 28 Dec 2026 05:54:05 -0800 (PST)
 From: Ming Lei <tom.leiming@gmail.com>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Sasha Levin <sashal@kernel.org>,
 	Jens Axboe <axboe@kernel.dk>,
 	linux-block@vger.kernel.org,
+	Uday Shankar <ushankar@purestorage.com>,
+	Caleb Sander Mateos <csander@purestorage.com>,
 	Ming Lei <ming.lei@redhat.com>,
-	Ruikai Peng <ruikai@pwno.io>,
 	Ming Lei <tom.leiming@gmail.com>
-Subject: [PATCH 6.12.y 05/15] ublk: fix use-after-free in ublk_partition_scan_work
-Date: Mon, 28 Dec 2026 21:53:13 +0800
-Message-ID: <20261228135323.3014430-6-tom.leiming@gmail.com>
+Subject: [PATCH 6.12.y 06/15] ublk: properly serialize all FETCH_REQs
+Date: Mon, 28 Dec 2026 21:53:14 +0800
+Message-ID: <20261228135323.3014430-7-tom.leiming@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228135323.3014430-1-tom.leiming@gmail.com>
 References: <20261228135323.3014430-1-tom.leiming@gmail.com>
@@ -105,122 +106,149 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Ming Lei <ming.lei@redhat.com>
+From: Uday Shankar <ushankar@purestorage.com>
 
-[ Upstream commit f0d385f6689f37a2828c686fb279121df006b4cb ]
+[ Upstream commit b69b8edfb27dfa563cd53f590ec42b481f9eb174 ]
 
-A race condition exists between the async partition scan work and device
-teardown that can lead to a use-after-free of ub->ub_disk:
+Most uring_cmds issued against ublk character devices are serialized
+because each command affects only one queue, and there is an early check
+which only allows a single task (the queue's ubq_daemon) to issue
+uring_cmds against that queue. However, this mechanism does not work for
+FETCH_REQs, since they are expected before ubq_daemon is set. Since
+FETCH_REQs are only used at initialization and not in the fast path,
+serialize them using the per-ublk-device mutex. This fixes a number of
+data races that were previously possible if a badly behaved ublk server
+decided to issue multiple FETCH_REQs against the same qid/tag
+concurrently.
 
-1. ublk_ctrl_start_dev() schedules partition_scan_work after add_disk()
-2. ublk_stop_dev() calls ublk_stop_dev_unlocked() which does:
-   - del_gendisk(ub->ub_disk)
-   - ublk_detach_disk() sets ub->ub_disk = NULL
-   - put_disk() which may free the disk
-3. The worker ublk_partition_scan_work() then dereferences ub->ub_disk
-   leading to UAF
+[ Ming: adapted: 6.12.y has ublk_support_user_copy() instead of
+  ublk_need_map_io(). Pass tag and issue_flags to ublk_fetch(), since
+  ublk_prep_cancel() has to run before ublk_fill_io_cmd() there. ]
 
-Fix this by using ublk_get_disk()/ublk_put_disk() in the worker to hold
-a reference to the disk during the partition scan. The spinlock in
-ublk_get_disk() synchronizes with ublk_detach_disk() ensuring the worker
-either gets a valid reference or sees NULL and exits early.
-
-Also change flush_work() to cancel_work_sync() to avoid running the
-partition scan work unnecessarily when the disk is already detached.
-
-[ Ming: adapted: added ublk_get_disk() and ublk_put_disk(), which 6.12.y
-  does not have. ]
-
-Fixes: 7fc4da6a304b ("ublk: scan partition in async way")
-Reported-by: Ruikai Peng <ruikai@pwno.io>
+Reported-by: Caleb Sander Mateos <csander@purestorage.com>
+Signed-off-by: Uday Shankar <ushankar@purestorage.com>
 Signed-off-by: Ming Lei <ming.lei@redhat.com>
+Link: https://lore.kernel.org/r/20250416035444.99569-2-ming.lei@redhat.com
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
 Signed-off-by: Ming Lei <tom.leiming@gmail.com>
 ---
- drivers/block/ublk_drv.c | 56 +++++++++++++++++++++++++++++-----------
- 1 file changed, 41 insertions(+), 15 deletions(-)
+ drivers/block/ublk_drv.c | 80 +++++++++++++++++++++++++---------------
+ 1 file changed, 51 insertions(+), 29 deletions(-)
 
 diff --git a/drivers/block/ublk_drv.c b/drivers/block/ublk_drv.c
-index 35f4bf3eeab2..d9e0c4d54ddf 100644
+index d9e0c4d54ddf..584b03588fd6 100644
 --- a/drivers/block/ublk_drv.c
 +++ b/drivers/block/ublk_drv.c
-@@ -195,20 +195,6 @@ static bool ublk_abort_requests(struct ublk_device *ub, struct ublk_queue *ubq);
- static inline unsigned int ublk_req_build_flags(struct request *req);
- static inline struct ublksrv_io_desc *ublk_get_iod(struct ublk_queue *ubq,
- 						   int tag);
--static void ublk_partition_scan_work(struct work_struct *work)
--{
--	struct ublk_device *ub =
--		container_of(work, struct ublk_device, partition_scan_work);
--
--	if (WARN_ON_ONCE(!test_and_clear_bit(GD_SUPPRESS_PART_SCAN,
--					     &ub->ub_disk->state)))
--		return;
--
--	mutex_lock(&ub->ub_disk->open_mutex);
--	bdev_disk_changed(ub->ub_disk, false);
--	mutex_unlock(&ub->ub_disk->open_mutex);
--}
--
- static inline bool ublk_dev_is_user_copy(const struct ublk_device *ub)
+@@ -1817,8 +1817,8 @@ static void ublk_stop_dev(struct ublk_device *ub)
+ 
+ /* device can only be started after all IOs are ready */
+ static void ublk_mark_io_ready(struct ublk_device *ub, struct ublk_queue *ubq)
++	__must_hold(&ub->mutex)
  {
- 	return ub->dev_info.flags & UBLK_F_USER_COPY;
-@@ -1534,6 +1520,46 @@ static void ublk_abort_queue(struct ublk_device *ub, struct ublk_queue *ubq)
+-	mutex_lock(&ub->mutex);
+ 	ubq->nr_io_ready++;
+ 	if (ublk_queue_ready(ubq)) {
+ 		ubq->ubq_daemon = current;
+@@ -1830,7 +1830,6 @@ static void ublk_mark_io_ready(struct ublk_device *ub, struct ublk_queue *ubq)
  	}
+ 	if (ub->nr_queues_ready == ub->dev_info.nr_hw_queues)
+ 		complete_all(&ub->completion);
+-	mutex_unlock(&ub->mutex);
  }
  
-+static struct gendisk *ublk_get_disk(struct ublk_device *ub)
+ static void ublk_handle_need_get_data(struct ublk_device *ub, int q_id,
+@@ -1886,6 +1885,54 @@ static inline void ublk_prep_cancel(struct io_uring_cmd *cmd,
+ 	smp_wmb();
+ }
+ 
++static int ublk_fetch(struct io_uring_cmd *cmd, struct ublk_queue *ubq,
++		      struct ublk_io *io, unsigned int tag, __u64 buf_addr,
++		      unsigned int issue_flags)
 +{
-+	struct gendisk *disk;
++	struct ublk_device *ub = ubq->dev;
++	int ret = 0;
 +
-+	spin_lock(&ub->lock);
-+	disk = ub->ub_disk;
-+	if (disk)
-+		get_device(disk_to_dev(disk));
-+	spin_unlock(&ub->lock);
-+
-+	return disk;
-+}
-+
-+static void ublk_put_disk(struct gendisk *disk)
-+{
-+	if (disk)
-+		put_device(disk_to_dev(disk));
-+}
-+
-+static void ublk_partition_scan_work(struct work_struct *work)
-+{
-+	struct ublk_device *ub =
-+		container_of(work, struct ublk_device, partition_scan_work);
-+	/* Hold disk reference to prevent UAF during concurrent teardown */
-+	struct gendisk *disk = ublk_get_disk(ub);
-+
-+	if (!disk)
-+		return;
-+
-+	if (WARN_ON_ONCE(!test_and_clear_bit(GD_SUPPRESS_PART_SCAN,
-+					     &disk->state)))
++	/*
++	 * When handling FETCH command for setting up ublk uring queue,
++	 * ub->mutex is the innermost lock, and we won't block for handling
++	 * FETCH, so it is fine even for IO_URING_F_NONBLOCK.
++	 */
++	mutex_lock(&ub->mutex);
++	/* UBLK_IO_FETCH_REQ is only allowed before queue is setup */
++	if (ublk_queue_ready(ubq)) {
++		ret = -EBUSY;
 +		goto out;
++	}
 +
-+	mutex_lock(&disk->open_mutex);
-+	bdev_disk_changed(disk, false);
-+	mutex_unlock(&disk->open_mutex);
++	/* allow each command to be FETCHed at most once */
++	if (io->flags & UBLK_IO_FLAG_ACTIVE) {
++		ret = -EINVAL;
++		goto out;
++	}
++
++	WARN_ON_ONCE(io->flags & UBLK_IO_FLAG_OWNED_BY_SRV);
++
++	if (!ublk_support_user_copy(ubq)) {
++		/*
++		 * FETCH_RQ has to provide IO buffer if NEED GET
++		 * DATA is not enabled
++		 */
++		if (!buf_addr && !ublk_need_get_data(ubq))
++			goto out;
++	} else if (buf_addr) {
++		/* User copy requires addr to be unset */
++		ret = -EINVAL;
++		goto out;
++	}
++
++	ublk_prep_cancel(cmd, issue_flags, ubq, tag);
++	ublk_fill_io_cmd(io, cmd, buf_addr);
++	ublk_mark_io_ready(ub, ubq);
 +out:
-+	ublk_put_disk(disk);
++	mutex_unlock(&ub->mutex);
++	return ret;
 +}
 +
- /* Must be called when queue is frozen */
- static bool ublk_mark_queue_canceling(struct ublk_queue *ubq)
- {
-@@ -1785,7 +1811,7 @@ static void ublk_stop_dev(struct ublk_device *ub)
- 	put_disk(disk);
-  unlock:
- 	mutex_unlock(&ub->mutex);
--	flush_work(&ub->partition_scan_work);
-+	cancel_work_sync(&ub->partition_scan_work);
- 	ublk_cancel_dev(ub);
- }
- 
+ static int __ublk_ch_uring_cmd(struct io_uring_cmd *cmd,
+ 			       unsigned int issue_flags,
+ 			       const struct ublksrv_io_cmd *ub_cmd)
+@@ -1938,34 +1985,9 @@ static int __ublk_ch_uring_cmd(struct io_uring_cmd *cmd,
+ 	ret = -EINVAL;
+ 	switch (_IOC_NR(cmd_op)) {
+ 	case UBLK_IO_FETCH_REQ:
+-		/* UBLK_IO_FETCH_REQ is only allowed before queue is setup */
+-		if (ublk_queue_ready(ubq)) {
+-			ret = -EBUSY;
+-			goto out;
+-		}
+-		/*
+-		 * The io is being handled by server, so COMMIT_RQ is expected
+-		 * instead of FETCH_REQ
+-		 */
+-		if (io->flags & UBLK_IO_FLAG_OWNED_BY_SRV)
+-			goto out;
+-
+-		if (!ublk_support_user_copy(ubq)) {
+-			/*
+-			 * FETCH_RQ has to provide IO buffer if NEED GET
+-			 * DATA is not enabled
+-			 */
+-			if (!ub_cmd->addr && !ublk_need_get_data(ubq))
+-				goto out;
+-		} else if (ub_cmd->addr) {
+-			/* User copy requires addr to be unset */
+-			ret = -EINVAL;
++		ret = ublk_fetch(cmd, ubq, io, tag, ub_cmd->addr, issue_flags);
++		if (ret)
+ 			goto out;
+-		}
+-
+-		ublk_prep_cancel(cmd, issue_flags, ubq, tag);
+-		ublk_fill_io_cmd(io, cmd, ub_cmd->addr);
+-		ublk_mark_io_ready(ub, ubq);
+ 		break;
+ 	case UBLK_IO_COMMIT_AND_FETCH_REQ:
+ 		req = blk_mq_tag_to_rq(ub->tag_set.tags[ub_cmd->q_id], tag);
 -- 
 2.56.1
 
