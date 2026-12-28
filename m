@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798472850;
-	b=OxZBotZmmk8hEureptZH7qF5UK+WGp4hvJDfjy8pyTaegiCqGrVqE3TD/wQ+57RJqpfn
-	 rlRU00Wbf6LeBmIu1ghsHfHDrgw3pI4EttA630dzoJ1rNbNS2tmksfDXgFcTGZ8mFNYcX
-	 Me9ffUraJY8w1Y+w3PCfp73K59dlmIGBcWKvOg0sJ0/g5tyAVIwsOV8hk4xB05sNbLSMt
-	 SMVfrChld21U3jKjMvNW8lfCjJzCBaESHtXJoG3GjzMPyiAt+eNLGafvapx0WCg6GQ/6s
-	 w1MFDJgft0DhjG/dTFtuB+A3D+W8xNg/A5jY98dn9FXjg5RGIIhkAhOTjJ5BT2jZOZA==
+	t=1798473380;
+	b=y/JDmzHyQ0wq/Gif34fOnthOP1pV59OTmhe+IUaEyhhcXPKvr5A3ed93xeoMks3ntcgP
+	 +rb2897URuEMQgpsIephreWA2+s6r1QI4GNziXGcSTd8UsvvivgBXkjhJ7NXNW69wXxb5
+	 pByiPBI0alKSxhFsvHgm2fK7FRurVBl2jLlzLshlLhL1SwtmNwGEzVYc4YT5fWWwZPX1K
+	 G9dryJVFIeCTesK3PqIU6xu1baIECwqPK9Bug8zfFhxvRv/o/o0Irymzptn9UfoDK8Bkq
+	 i890XznGUpAY/lum+hM4HWjAFvJKVwKH9GJZIlP5SmWCln7BQf+NBgfdLPc+1ULtR1w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798472850;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798473380;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=eKsku0eTVhR5KgWaLayUye9P7tttptZ9bXpBRdZc+BM=;
-	b=3zcqqkmwh6S9UnsDDZ2NenNUaOyuvAMRKZ5PeJoGKx9UbK1AXumg0Z5oW+GcWvYkNr9B
-	 0H0cSKfVtM11swZb5R5uRsYLYGjfe2GCRk8N1VgYqlXuDlX+1r1Kg2TBYeIIgsoir4V8B
-	 BkkttYMPXQvStUw1sY7AjnfWGn7Y6OJ3dUEkru2Du71fwR9xnZf3A30V1OxIe8nlKexuG
-	 CeaAFrg3U8zRA8c4jWReRBMfYEAjS2AuT1UgTqw93GxjpFfn1habtIBMvsrvG8r02+/VS
-	 g+wCnNPgFC6MBP7Df3SJQX83+71lJuKVEVVsC+LrFEEPzBVyR/xwNYxfia6wGiQoW7Q==
+	bh=yYWmCxDaF1zENtHygh4kP8gBdh1BnXdB7rz4MX58Czg=;
+	b=Zkbe01bor6BTe9Vj5kNKykIIMUj0vgT0KIDBLWYBn1j3J47nC97/iNdkiJ0Y541o6Z1Z
+	 xVXsjbN1pdfesS+DOqkXA6Pc59aSklACy2zQwEPwJyko8PRo8n5Jvbh03vWwAjbG3JF7L
+	 3I9ek7DPr/PJeTlgfWcRbqjtvj/dBtWflbq0UlbzituSjsflkApjSPp0q8vFXM/wf12AE
+	 9jAeI2mzsiVIBldIANEFlOHMBRor3tHSi/Ya/7ehqmf74LUOH16XvY2OtnbDQ3ItkDEbO
+	 yQW20Zr66HQkUY51d8BGCkPLjJh35z+u59ie5+MOUyGtQS7ZADzHvp4oayGqF3ym8gA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BXSJd9nM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oZ8qenkt;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B794C606A692;
-	Mon, 28 Dec 2026 15:47:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09FE7606A335;
+	Mon, 28 Dec 2026 15:56:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BXSJd9nM
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oZ8qenkt
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798472850;
-	b=Q8SXte/4AbUBbIw4wNKglifvAM4XPxQfkQWr0AUBCqqUZMLqDhoZW8oqTCIYmod88v5L
-	 ztNF99i9Ug6nNJsHg208eWE1nCEhc/erDYWSGh21UTk1NFe2r3SVazIr2o4nmexo00uur
-	 Kf8z+E6Lz1JTZDhtWvWBUCBxMuUqUOEaFp5/kTsmE2MFF/5ymriQf9ebYJg4Ji+KTxd5a
-	 09FqPbi5jReZtzk40CYty55cjLOVU4RthpLLRG5SlX/3GGk84UztnnWXH43KXb5NDG477
-	 rGgMO2wxn1BjX0viH8iU85ty8Nc87gSBE5/jtBVkKrJ60GYkFV0Ud/62pcOkHmv90PA==
+	t=1798473379;
+	b=YqRD+o/IgQ8JG302gfLPAWH7iOnL/kv27gj96+Qzidwp0oTw1Tx1TsHg9b1Vv3Fk+Bat
+	 HYfRYJEkUH5S8zh81gus41Nu5m7sxuJsKhuwZQL+sE41ESZQlXpXGq7L0UjOushCtukjm
+	 OAAJXTJYx+XppvOZqfk/0EWFJ4CiUxBIUaiK/7E3pKbc8wcvnzWaAD5gsGtKBnK97YtG7
+	 hytI8bBxDYiwJaMvrka33u2Z+ty+c+NpkwNfaCTORmWGfioSYYUNcORAx8Uiwav88lbmY
+	 0SXkp1jO0sTk/9EQRVhSPYMkC48geqDdV+PSsF6jHou0XBNE9KHxe75EVCvW+sY7PiA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798472850;
+	c=relaxed/relaxed; t=1798473379;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=eKsku0eTVhR5KgWaLayUye9P7tttptZ9bXpBRdZc+BM=;
-	b=SR6jf3wYCOXRTUPWq6vLIC6CzmPx9xNBxEQaqh3N0CVzRzD2Zx8oWJtZTd0Z1T85qy1u
-	 KOHTvnfGxsxh7qXCNXoa5xPOAb5jhQOGvyQGXr791YMrTAA9K4PIT95TAtJ2oDQ/HkLFE
-	 2yz1oCcqa73bjKQHMnlfSxNNO4Xu/NYaFNtSADnHQ8KMpNpDWpyB7iPVPPs1c7vDJws1q
-	 3pHYWC0R5fQJxMq0IBIQ6ojSOco2Ysxe+diHVsopqlLVYjEUXk2WpWu5YCmMpN0AF4Ast
-	 u3Ys5XZF4Kk2MzMqTH3ba9ykJQeYJ5M3Zkgy9KiUyG1K6RS3ueL1bl+CUVZJcXuhwBA==
+	bh=yYWmCxDaF1zENtHygh4kP8gBdh1BnXdB7rz4MX58Czg=;
+	b=TeQsWCchn5bhsa3tPVqxwvGk8f6eDs50Bjh3/UMlNIpquRn3e3L0yZzUkHC2jugOyYKl
+	 q8zToHW1STZ++YBl/l/NhXMzUDPOawA07zow7gYWZOU8fkCgfvPAzOIcC6OswoBAdkP6R
+	 kmET65GnTpav7fj6L0lp2hb10q6gqt1ypMPzmDCbLyo7sWgcAjl84Qxan6HUo0Dn6vurt
+	 r53MdaU1G6PPituowkzaAQ/qEDSDaXKI8+Z/mqk3zRBe+nRHzbc2lV6lDa55DETLa9sNa
+	 BBBcqsaHq4wHVstgO/VovFPUHWBAWiRDFx2q4iZHPo42zNYoyif/9ttlkp73OJJr89w==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5E7B01F000DC;
-	Mon, 28 Dec 2026 15:47:29 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 39A861F000DB;
+	Mon, 28 Dec 2026 15:56:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798472850;
-	bh=eKsku0eTVhR5KgWaLayUye9P7tttptZ9bXpBRdZc+BM=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=BXSJd9nMa2aT/slNQgvozERcLvEPVJgbLyvYauMtdckdvUs70ND/7e4wa+hNf8ld9
-	 8XOKys+kXnUq3P48tcUppysspEb9p6khmdEVCp4OiFSfXTS57rVbCpl0xOVU1S2ioN
-	 Sx7ezbYj92axbOyvuSUuQCtq04aVJJalkS2Jox9PS7fiqB2otG7UKsRW8hZkZX1MJr
-	 oEkYneqEkpC7QVxgV7eBpn+HFmIffdWG0BzZ7eHc6fa6l3QGM/shTSUauNN1hx9jQr
-	 LJkQqq9krt0ZzQ4Y4BIB8UHFCyxXTu2mxX/nyQ4b0ctEHYS1xkSvPV5QlTg9i6D846
-	 bWtNzc/YYhhtw==
+	s=k20260515; t=1798473379;
+	bh=yYWmCxDaF1zENtHygh4kP8gBdh1BnXdB7rz4MX58Czg=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=oZ8qenktc027eJ+XYeuPGl9NQ2KK51e9uVd4eoUHPnw/Y2DOb0ghqALxXWdJbQIdJ
+	 1cobieo4E6DFSvnSew3V9ZEsr+6ktEEmjh3TXLJjagzFark8V0+eP4836k/AZqDwOp
+	 Eyx1CJXKDFK2XDPEKvbc6kjllIQYnxJJLQ8OOhZhXhud4XrHRD0o12RYz0ag10oyOJ
+	 HYB0L9wCPGcbVdbMOrCLkCdNMh/M9RaV2K5UnXKvNOO8FCAfgme6EYDcMF8IVFkYdd
+	 y9ESIdrIgRguYwo/rI0oDai4UrbBE4e0ZrQLqliPDBCNgDZqe92/KTfM8DqBPL6WKI
+	 jI/BbePEY9Wxw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E6081583C2;
-	Mon, 28 Dec 2026 15:47:28 +0000 (UTC)
-From: Christopher Griffin via B4 Relay <devnull+christophergriffin05.gmail.com@kernel.org>
-Date: Mon, 28 Dec 2026 09:47:29 -0600
-Subject: [PATCH 1/3] mtd: parsers: qcom: Check the length of the partition
- table
+	by lkml.kernel.org (Postfix) with ESMTP id 85BAA583A4;
+	Mon, 28 Dec 2026 15:56:18 +0000 (UTC)
+From: Bin Kong via B4 Relay <devnull+0x200kb.gmail.com@kernel.org>
+Date: Mon, 28 Dec 2026 23:55:58 +0800
+Subject: [PATCH v2] iio: adc: qcom-pm8xxx-xoadc: Assign amux_ip_rsv for
+ parsed channels
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,120 +84,110 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261228-mtd-qcomsmem-80-v1-1-2c7aaee8ff16@gmail.com>
-References: <20261228-mtd-qcomsmem-80-v1-0-2c7aaee8ff16@gmail.com>
-In-Reply-To: <20261228-mtd-qcomsmem-80-v1-0-2c7aaee8ff16@gmail.com>
-To: Miquel Raynal <miquel.raynal@bootlin.com>, 
- Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: Manivannan Sadhasivam <mani@kernel.org>, linux-mtd@lists.infradead.org, 
- devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
- Christopher Griffin <christophergriffin05@gmail.com>
+Message-Id: <20261228-lumia-02-xoadc-rsv-v2-1-52a1544a7177@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAI2GMmsC/22NwQ6CMBAFf4X07Jp2UwE9+R+GQ2kLrAFqWmgwh
+ H+3oEePk7w3s7JgPdnAbtnKvI0UyI0J8JQx3amxtUAmMUOOuUBeQD8PpIAjLE4ZDT5EUDKXiKr
+ URtYsHV/eNrQc0kf15TDXT6un3bQvOgqT8++jGsW++wXwbyAKEMCvF67KQjbG8Hs7KOrP2g2s2
+ rbtA/0mA9XGAAAA
+X-Change-ID: 20261207-lumia-02-xoadc-rsv-a46422a8cd4b
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: Andy Shevchenko <andy@kernel.org>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ David Lechner <dlechner@baylibre.com>, linux-arm-msm@vger.kernel.org, 
+ linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, Bin Kong <0x200kb@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798472848; l=3391;
- i=christophergriffin05@gmail.com; s=20261024; h=from:subject:message-id;
- bh=SJiSWHeuy5AxMkOZiPwzb4hHRlKcYdsdCpi3XuhK2Ig=;
- b=+eb0XWOwbOtcoSsymLDxqF4B2SwiVDvn2AQHO4aEVJ9K0U2ALrfG/BDJ84IaLfzT/b2FqbNn6
- F4lVQUt5NTZBRfRH0szaUF6TrATa65bM9N1bmiLPmzPSPqVQtaQIrv7
-X-Developer-Key: i=christophergriffin05@gmail.com; a=ed25519;
- pk=oa9tkTNpiGoFWdGvpDHXLSobApmsh9BfrJRJrRJAvWA=
-X-Endpoint-Received: by B4 Relay for
- christophergriffin05@gmail.com/20261024 with auth_id=1309
-X-Original-From: Christopher Griffin <christophergriffin05@gmail.com>
-Reply-To: christophergriffin05@gmail.com
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798473371; l=3065;
+ i=0x200kb@gmail.com; s=lumia-b4; h=from:subject:message-id;
+ bh=hjog4UQDYPZjb6mqDlxjXRdIcAm0tRFoGYeApDFN+X4=;
+ b=6qwJOisl0ZFSsWlQem8I234vY29CyGoPqDTi2AQk7Pn0GrSCBbP/fQLsi62Ugqda7NPa97ebH
+ ReAYcfrUZ+jC4hfR9VITt3vZmSyaV1kxdd5bYcyKShWXSnm6lHx4fKu
+X-Developer-Key: i=0x200kb@gmail.com; a=ed25519;
+ pk=JxrXstI7t0Ch0PtgQy9T7B6frkqCxfLPD8H4RK9kxxU=
+X-Endpoint-Received: by B4 Relay for 0x200kb@gmail.com/lumia-b4 with
+ auth_id=1779
+X-Original-From: Bin Kong <0x200kb@gmail.com>
+Reply-To: 0x200kb@gmail.com
 Content-Transfer-Encoding: 7bit
 
-From: Christopher Griffin <christophergriffin05@gmail.com>
+From: Bin Kong <0x200kb@gmail.com>
 
-The parser reads as many entries as the header of the table announces,
-but never checks that the SMEM item is that long. qcom_smem_get() does
-not take a length: it returns the size of the item, which overwrites the
-length calculated from the table version. That size is then ignored.
+pm8xxx_read_channel_rsv() uses ch->amux_ip_rsv to program the
+ADC_ARB_USRP_RSV reference selection bits on variants without
+broken_ratiometric (PM8018, PM8038, and PM8921), and
+pm8xxx_xoadc_parse_channel() validates the optional "qcom,ratiometric"
+property into local variable rsv. However, ch->amux_ip_rsv is never
+assigned anywhere in pm8xxx_xoadc_parse_channel(), leaving it stuck at
+0 (AMUX_RSV0) for every channel instead of the channel table default or
+the device-tree override.
 
-The first call has already returned the whole item and its size. Use that
-size to check the header and the entries, and drop the calculation and
-the second call.
+Check for "qcom,ratiometric" with fwnode_property_present(), propagate
+any property read error, and assign ch->amux_ip_rsv to the validated
+override or fall back to hwchan->amux_ip_rsv when absent.
 
-Fixes: 803eb124e1a6 ("mtd: parsers: Add Qcom SMEM parser")
+Fixes: 63c3ecd946d4 ("iio: adc: add a driver for Qualcomm PM8xxx HK/XOADC")
 Cc: stable@vger.kernel.org
-Signed-off-by: Christopher Griffin <christophergriffin05@gmail.com>
+Signed-off-by: Bin Kong <0x200kb@gmail.com>
 ---
- drivers/mtd/parsers/qcomsmempart.c | 32 ++++++++++++--------------------
- 1 file changed, 12 insertions(+), 20 deletions(-)
+Base: linux-next (next-20261221)
 
-diff --git a/drivers/mtd/parsers/qcomsmempart.c b/drivers/mtd/parsers/qcomsmempart.c
-index 5856d2c91..6d4461707 100644
---- a/drivers/mtd/parsers/qcomsmempart.c
-+++ b/drivers/mtd/parsers/qcomsmempart.c
-@@ -17,9 +17,7 @@
+Tool disclosure: an AI coding assistant assisted with investigating the
+PM8921 XOADC miscalibration and drafting this patch. The v1 fix was
+verified on Nokia Lumia 1020 (MSM8960 + PM8921) running Linux 6.12.
+This v2 was compile-tested for ARM.
+---
+Changes in v2:
+- Check for "qcom,ratiometric" with fwnode_property_present(), propagate
+  read errors, and assign the default in the else branch (Jonathan
+  Cameron).
+- Link to v1: https://patch.msgid.link/20261227-lumia-02-xoadc-rsv-v1-1-0950a874fdd0@gmail.com
+---
+ drivers/iio/adc/qcom-pm8xxx-xoadc.c | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/iio/adc/qcom-pm8xxx-xoadc.c b/drivers/iio/adc/qcom-pm8xxx-xoadc.c
+index bb86b2f3a..482f4651b 100644
+--- a/drivers/iio/adc/qcom-pm8xxx-xoadc.c
++++ b/drivers/iio/adc/qcom-pm8xxx-xoadc.c
+@@ -742,6 +742,7 @@ static int pm8xxx_xoadc_parse_channel(struct device *dev,
+ 	const char *name = fwnode_get_name(fwnode);
+ 	const struct xoadc_channel *hwchan;
+ 	u32 pre_scale_mux, amux_channel, reg[2];
++	const char *prop_name;
+ 	u32 rsv, dec;
+ 	int ret;
+ 	int chid;
+@@ -781,7 +782,12 @@ static int pm8xxx_xoadc_parse_channel(struct device *dev,
+ 	/* Everyone seems to use default ("type 2") decimation */
+ 	ch->decimation = VADC_DEF_DECIMATION;
  
- #define SMEM_FLASH_PART_MAGIC1		0x55ee73aa
- #define SMEM_FLASH_PART_MAGIC2		0xe35ebddb
--#define SMEM_FLASH_PTABLE_V3		3
- #define SMEM_FLASH_PTABLE_V4		4
--#define SMEM_FLASH_PTABLE_MAX_PARTS_V3	16
- #define SMEM_FLASH_PTABLE_MAX_PARTS_V4	48
- #define SMEM_FLASH_PTABLE_HDR_LEN	(4 * sizeof(u32))
- #define SMEM_FLASH_PTABLE_NAME_SIZE	16
-@@ -58,7 +56,7 @@ static int parse_qcomsmem_part(struct mtd_info *mtd,
- 			       const struct mtd_partition **pparts,
- 			       struct mtd_part_parser_data *data)
- {
--	size_t len = SMEM_FLASH_PTABLE_HDR_LEN;
-+	size_t len;
- 	int ret, i, j, tmpparts, numparts = 0;
- 	struct smem_flash_pentry *pentry;
- 	struct smem_flash_ptable *ptable;
-@@ -80,6 +78,11 @@ static int parse_qcomsmem_part(struct mtd_info *mtd,
- 		return PTR_ERR(ptable);
- 	}
- 
-+	if (len < SMEM_FLASH_PTABLE_HDR_LEN) {
-+		pr_err("Partition table header is truncated\n");
-+		return -EINVAL;
-+	}
+-	if (!fwnode_property_read_u32(fwnode, "qcom,ratiometric", &rsv)) {
++	prop_name = "qcom,ratiometric";
++	if (fwnode_property_present(fwnode, prop_name)) {
++		ret = fwnode_property_read_u32(fwnode, prop_name, &rsv);
++		if (ret)
++			return ret;
 +
- 	/* Verify ptable magic */
- 	if (le32_to_cpu(ptable->magic1) != SMEM_FLASH_PART_MAGIC1 ||
- 	    le32_to_cpu(ptable->magic2) != SMEM_FLASH_PART_MAGIC2) {
-@@ -94,27 +97,16 @@ static int parse_qcomsmem_part(struct mtd_info *mtd,
- 		return -EINVAL;
+ 		ch->calibration = VADC_CALIB_RATIOMETRIC;
+ 		if (rsv > XOADC_RSV_MAX) {
+ 			dev_err(dev, "%s too large RSV value %d\n", name, rsv);
+@@ -791,6 +797,9 @@ static int pm8xxx_xoadc_parse_channel(struct device *dev,
+ 			dev_err(dev, "%s invalid RSV value %d\n", name, rsv);
+ 			return -EINVAL;
+ 		}
++		ch->amux_ip_rsv = rsv;
++	} else {
++		ch->amux_ip_rsv = hwchan->amux_ip_rsv;
  	}
  
--	/* Find out length of partition data based on table version */
--	if (le32_to_cpu(ptable->version) <= SMEM_FLASH_PTABLE_V3) {
--		len = SMEM_FLASH_PTABLE_HDR_LEN + SMEM_FLASH_PTABLE_MAX_PARTS_V3 *
--			sizeof(struct smem_flash_pentry);
--	} else if (le32_to_cpu(ptable->version) == SMEM_FLASH_PTABLE_V4) {
--		len = SMEM_FLASH_PTABLE_HDR_LEN + SMEM_FLASH_PTABLE_MAX_PARTS_V4 *
--			sizeof(struct smem_flash_pentry);
--	} else {
-+	if (le32_to_cpu(ptable->version) > SMEM_FLASH_PTABLE_V4) {
- 		pr_err("Unknown ptable version (%d)", le32_to_cpu(ptable->version));
- 		return -EINVAL;
- 	}
- 
--	/*
--	 * Now that the partition table header has been parsed, verified
--	 * and the length of the partition table calculated, read the
--	 * complete partition table
--	 */
--	ptable = qcom_smem_get(SMEM_APPS, SMEM_AARM_PARTITION_TABLE, &len);
--	if (IS_ERR(ptable)) {
--		pr_err("Error reading partition table\n");
--		return PTR_ERR(ptable);
-+	/* The boot loader sizes the item: make sure that it holds all entries */
-+	if (len < SMEM_FLASH_PTABLE_HDR_LEN +
-+		  tmpparts * sizeof(struct smem_flash_pentry)) {
-+		pr_err("Partition table is truncated\n");
-+		return -EINVAL;
- 	}
- 
- 	for (i = 0; i < tmpparts; i++) {
+ 	/* Optional decimation, if omitted we use the default */
 
--- 
-2.43.0
+---
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+change-id: 20261207-lumia-02-xoadc-rsv-a46422a8cd4b
+
+Best regards,
+--  
+Bin Kong <0x200kb@gmail.com>
 
 
