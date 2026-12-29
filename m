@@ -1,79 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798515119;
-	b=ncxfvW35KKP1aQg3x7qyx2+Oectvb7aQaKFe5BVlFcfSv2un8RsAsuvXjnpwSaAmV2BL
-	 ecGiki/0Vz1IBeAE54ahdlEwhqYFz4ukQkCT7sq27i0ESH2lmLHtZA0QapWF3GvAbOWCs
-	 KAP7KAItcJIG7qetFDc/XiZk8IiGHGCWR37Xy9gL6G8ZddS1PhqHMtttCHVFq2+7m3FXT
-	 pIt5SYKvU0dpFTgTHBdZsYalbwD9tu/C9wpxHNEleolOXv1NOApTVlGNlF0yfHaEeCVoU
-	 hb6n+jIR1jh/SwNmphCcasahLuBXbe4qlehpX+QQvXQNT4ejpGDm5281JRN/lWmYPWw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798515119;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=/eSeaftk5fuwbFX0d/+CTCn0oXS58iRuS2/mo+MXsn4=;
-	b=OFfRGiXbq2zXDrt+hAUu+pOkPEJ5UpgTwB9hj+F0J1Dh1wfCk/20ZmZF8ZmM8Pzcun8x
-	 CasjmaGy3ufmxKyYs2N62PD9p06lJ/5DolQ7aQvOIeq4DE9Cq8+CYRWDz9q++0kJJdEl0
-	 lwfLJ19XfVpeFVOmicbj2XhhNjQMHYxDtDdDX0swA+KoMtO4IoPNQN5ASLYmDjc+9Z6ZT
-	 5uMKqEPh1e3GBVJ4sGLRjKUY63ntZGyLw5ADex++Xc3S8F7OccUmcogaorTL3t7sN7ipg
-	 8fxFl8JTx5g1Sh08R5au2IW2L+hD5Eqmz8RzqidYjpnnaQZfBdE5BSqpfASQOb2d1Kw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="lu/bfgMw";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCA9B606A31F;
-	Tue, 29 Dec 2026 03:31:59 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lu/bfgMw
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798515119;
-	b=kwb9Bunn2ScYi+tvTdOrpuk70YxE5M4itZIeAUzeFD6egVi+nvCKejGTQqX6y4jeYnzE
-	 Mw5bG6a7P6Xi6MPcWpnHormokREKiCX9IPFE83AL85wocmCfF5rLAlHKjaA1JkhGkINyQ
-	 T+6QfLg5XlWNMknxIavP7YsSiwyX+mbK0W00QeRr24dJa7Ug1PqZXrXBSrEH1TJS4x34S
-	 eSocSa6jBycLL2s3KVfhaN3pphqG52FHt5GHm/uHTtDc+jFMWGUqSq14cHfP0uxww6mXx
-	 z0cNtps8AiAo1k1zTPEPPopDYDoZfcn5BQdH/uFQ5kD9auPn8yjGfAevq54WwewPE8w==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798515119;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=/eSeaftk5fuwbFX0d/+CTCn0oXS58iRuS2/mo+MXsn4=;
-	b=EvpRtcV3emI63SlcY19o5R38sPOEZCT8jp0rHP57u30ah81htxoHPMxufM181dTSdnRo
-	 hs7ot/UJd8C4URd74chc/imgodFwWaWmdhnT6h41rdiqv62MKKhy4LyO5jpBtmCjcX6kl
-	 AhESg6vv+TXhCWEaPBx+5hSyxK+6V8B48vfSju5ik3oMItZcEpYrVjrBeWjHCj9UsXtlf
-	 PgHE2JJwBZ5I6JlUVRDkYCtun8BizuQaaQ9esjuNOBZ8M8WcWxvaTrWw9WJxEcLjb0RUz
-	 S2iyEIi2DXr5DL9LbD64o9S/5LvL8jbuMDfPjBQRHmRGxXhIhuIXiji5/p29domsfYg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798515449;
+	b=axAB6P5cRrhFoYtGBLpsGka071atUu+ls0IDTqqGsC59OPLhgtA6QX5J2o2tlZaQWqKw
+	 EPIxSfVT5HpRa4AzPpsXx/XY5eJ2F4ufu5pGSXa4U1P/HUrLph96y+uFQj2P5pxLo2rww
+	 tG+rnknJke725v/IgiNa/S4uvcOfpce6c6WgjGfrtcsIn6lRfwcPKKZBFZopKs53d1r9d
+	 TAe2XVSZJSWRWKoUVoZOFCW+FFFpAoT1Pc9aBMslHeLt6hosXPSa7KA7/Q9Q9X0/Ta6bS
+	 J/ZSAkFvqwDNOL3yHjJMghvsQEcTp+VpGc3Ln2DLoEDeCxbesSc5j7cqPetouZLM0/g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798515449;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=FHMFmxIkvHdiCjmG7GC5eJAFrwowDqzq6RcZR4A6YNs=;
+	b=xfrHKscgzShYhfNgd25kdeaLmTZ4s+haZv2zBRztu9Vro0PlIizaWpe6uy+xAD9CS24Q
+	 7PxyMk4SDEZnZDnOhBiND1wynAAmcKyC0kkReFv1wG3At9pFF6LHojCR+7cbImcCHYYw/
+	 CqSTxyLYigiPoO2njwm3bZRE9nGkd6SwerV3FdMHCemnp4VPOAKg50geyPV/Gy90EJ1I/
+	 DGY/Om+BWji2VpZFxHgEBzbWr6OwmX1A5cU8iiii4k7SiplaNo9+i6lE3wISam1s9qyaO
+	 rlgvfolb7kJ+7Fywxt5IaGzzBJtsbp+Q7GMv2bUPq7Fcr4FyTLoX8DetqBlKSxFDD7Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=clyso.com;
+	spf=pass smtp.mailfrom=clyso.com;
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b="Us/aBOIQ";
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id CD7A41F000DA;
-	Tue, 29 Dec 2026 03:31:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798515119;
-	bh=/eSeaftk5fuwbFX0d/+CTCn0oXS58iRuS2/mo+MXsn4=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=lu/bfgMwBnyyubD1GZ5xKuHsNVMz3OWg31OHwuj19WiRfT7V64fzJBawCvt7K0dz8
-	 VKlOSbQTdtoUnuv4fm/Hb0pul3fEcpemTzpIw9q3I5M43l/e+KCbljH+bBL9QSbCQA
-	 oopSy5HXwvhu8Cb56PgOIjrB9PIimZ844/XcYvBsrRV9ADSvdODKYOmXYml/pm8Ie/
-	 CGMbwTX4uqRSMT50fJ0j/7nH9syzWYKpy7u1DfqAmXX30Kn5Q26VTiqPW9Fw+uwuRx
-	 0NyTKFBwyUuGRAtJz1AdGYgndR1x/pccgefFcvObBg2PCjqDYrTNQ/H9ChvewwH7ZV
-	 DHV6h6SS9rAOw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3C6D758527;
-	Tue, 29 Dec 2026 03:31:58 +0000 (UTC)
-From: Jiasheng Jiang via B4 Relay <devnull+jiashengjiangcool.gmail.com@kernel.org>
-Date: Mon, 28 Dec 2026 22:31:56 -0500
-Subject: [PATCH] scsi: scsi_transport_fc: Complete bsg job if the rport is
- not ready
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8F6B606A335
+	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 03:37:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8F6B606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=Us/aBOIQ
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4f10ba7c8e8so3665250f8f.0
+        for <stable@vger.kernel.org>; Mon, 28 Dec 2026 19:37:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=clyso.com; s=google; t=1798515447; x=1799120247; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FHMFmxIkvHdiCjmG7GC5eJAFrwowDqzq6RcZR4A6YNs=;
+        b=Us/aBOIQAVo1h6d01/uD4OjtchJDTdFBuAzzkc94GoAQzaZT40L5Tcpjktc0wJ8wMs
+         pY7AMaE+5vYmMm2vbFeKUhYvMQX2CMbT/dhvUqJTmfSSrPcnX8CQZyBpuAu/iUr2HuQB
+         FIkUh2VxYpjxBeFI2xMideU059jlVdkbRYnLXIH+ZSIXQd+JyoSGYPFeBsbkUw7C1Bbx
+         LSh4yaGFshWE79ILmOIzZaeU24dqNtH/6S2WcauKwCq7qESpE51VOfkS16dAPNhAk083
+         NAeqZnE1KguJQ5LaSH6rZsgu1O4ExTsTlOqYU6517mNc7KdzEE5STL20MnUFuqFBQrBM
+         QNjQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798515447; x=1799120247;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=FHMFmxIkvHdiCjmG7GC5eJAFrwowDqzq6RcZR4A6YNs=;
+        b=RC/IRFmv5HrIjTo0mfE7iyflu7XiI2GyZv5JST258pTq8keXwk+/nDIf+fzQCAIbDi
+         Y35ZoySXtB4DPE1KswzTHSAnVBlb3+ReXxLeGOqPRyotUPA1vGiaEKUBOsLQ8Hkf4YvV
+         3BYu5Cxppc0jlz/TxP0pGk6aP+3m4wi1ZQEmu5t7H5lTDv6D8zcdWufwAZCYpOWA2peJ
+         mt1GTv5ojvyIwG3pxFbF6K7Qp0UI8dNqZ9uyz33i1cPaRet3bul1KmUvUrfgJmAmL1+V
+         266DDBIu3gaMdsYqQOhfs/u6lyTHz+O4m0wCTDlpanyv3HRKsCKnZ7C+VmjIYgiuFNjD
+         Bvmg==
+X-Forwarded-Encrypted: i=1; AL+hErHgVSXBNG6vIqAHFc5UVjdu5TUm4htn8IlwOUlOt+WV7KuEvbUGV4FjE1J5U5P/L0E54N8RphE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHdwq1af5wnaKFkxJJ/IUBiShiHs1SqMLXz1TpIdYMk6thAcHdK
+	75C0v8gEGnWMu4KiFGjjHY0TsZu3yxA9Aj8VgkGqgiaseifTSnYTrmQUSYbQYJqzaYk=
+X-Gm-Gg: AZFdTZf3M4PNv/+sF370g9iQHmVwJ/Wni88SsYiroRviZqNyRIgotobmF/HhzdmJuo3
+	hE+t/l0F7McgZUNFJozd6gj/hwPN1xztEtmGxrSUaPEgo8+bvD8/BzbPgMpl99opowSkCuMJhAD
+	PBl64L0+pJOMJqm7Fh0bTWVDUBzztut3COGTepdvnqQ90CjO2MpmdS0H+nOmAJ5B7zbc6LDjogZ
+	jC3DeUyZOcMDzPpvGefqZXXreSbIMkdjNWUuAkGBjrfR+MI778jwx92bFMrEG+wZ3P7ASoyWSnL
+	p9OtUPmAvskeQiQbm2JD9+QdMBR9RfnitoTQ6C4lN5xyhrb6KknYSVkrjzbjXupXcH8eoxhVW4D
+	HTTNOubfTxj1qB4Y3+HGEO4Djox5cEaC5IZJXED9iw8Hz8X025wOJcfYsTAIAnvaOB1Fag+7oZ2
+	PvCBwM4PYjZNIu1atHRWQGGTmLWDsZ3Av5SHIw0I79dYx1vxxUR9aLrqJAqvrd0IX3PM6t1dBAj
+	+VZTUXg15TypmPOuepyrDOL4Bzk9bsEpiIRKEPVkaC3j5nPnUelDCzoogKLJ6GgHktFK+kwf/1T
+	beoajwLD9N/L4ThWylsaHNfF+GAgnY7BusKlKJNS0ETCIjHwp+VeRKVEPaHV8GLBYtg3vSRKHOG
+	anUKxmnPIUQ27ayWheac6Jn8ZlvBTlaenJ0I2O5f1aK+dxrCnS2TQweb9QgZv/g1+JtQ+S7hhRr
+	RPmfIq66Typkfp1PeBJhdxAmkZoQ==
+X-Received: by 2002:a05:600c:37c8:b0:4bd:a1d9:f159 with SMTP id 5b1f17b1804b1-4bdcf895613mr348944635e9.6.1798515446484;
+        Mon, 28 Dec 2026 19:37:26 -0800 (PST)
+Received: from ?IPV6:2409:8a20:4ac5:d50:d72d:8be3:4778:2a6c? ([2409:8a20:4ac5:d50:d72d:8be3:4778:2a6c])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bae938e379sm26006473a91.4.2026.12.28.19.37.22
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 28 Dec 2026 19:37:25 -0800 (PST)
+Message-ID: <725dfa82-f30b-49b6-8d70-ba368f8d1d8e@clyso.com>
+Date: Tue, 29 Dec 2026 04:37:20 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,115 +94,47 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261228-fc-bsg-rport-prep-v1-1-86732c843e9f@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAKwpM2sC/yXMwQqDMBCE4VeRPXdBU0htX6X0YOLErgcNuyoF8
- d2b1uM3MP9OBhUYPaqdFJuYzFNBc6kovrtpAEtfTK52vnGu5RQ52MCaZ104KzLfcG3v0QckeCq
- /Mib5/JvP12lbw4i4/EJ0HF9ZgHADdQAAAA==
-X-Change-ID: 20261228-fc-bsg-rport-prep-7e389c6befe6
-To: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
- "Martin K. Petersen" <mkp@kernel.org>, 
- Johannes Thumshirn <jthumshirn@suse.de>, Jens Axboe <axboe@kernel.dk>, 
- Hannes Reinecke <hare@suse.com>, Omar Sandoval <osandov@fb.com>
-Cc: linux-block@vger.kernel.org, linux-scsi@vger.kernel.org, 
- stable@vger.kernel.org, Jiasheng Jiang <jiashengjiangcool@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798515118; l=2845;
- i=jiashengjiangcool@gmail.com; h=from:subject:message-id;
- bh=zMdV6rOQsY8X1QXRCyH10CjWLsf7ATn5+c/lBXYvnNs=;
- b=I/MjdwEWEI5iexLpmUrfk5SiPsv7v7Y+DeUABMaNe5y5MgHE8Xf+WznmZTKEHVBWzWeNLsDgB
- EaMq1tsQqO5D96cZTQUvz0n+VlSHacT1wvmWDvBaMF7eVyynqVHQc28
-X-Developer-Key: i=jiashengjiangcool@gmail.com; a=ed25519;
- pk=lrFAlNKofvrA4qAFkZ63F8OfpfzLX64KYGCzxbSx0jk=
-X-Endpoint-Received: by B4 Relay for jiashengjiangcool@gmail.com/default
- with auth_id=2032
-X-Original-From: Jiasheng Jiang <jiashengjiangcool@gmail.com>
-Reply-To: jiashengjiangcool@gmail.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] ceph: fix early return in queue_realm_cap_snaps() if
+ capsnap alloc fails
+To: Junwoong Doh <jdoh.kernel@gmail.com>, Ilya Dryomov <idryomov@gmail.com>,
+ Alex Markuze <amarkuze@redhat.com>, Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: Jeff Layton <jlayton@kernel.org>, ceph-devel@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261225144706.3042936-1-jdoh.kernel@gmail.com>
+Content-Language: en-US
+From: Xiubo Li <xiubo.li@clyso.com>
+In-Reply-To: <20261225144706.3042936-1-jdoh.kernel@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-From: Jiasheng Jiang <jiashengjiangcool@gmail.com>
+On Fri, Dec 25, 2026 at 11:47:06PM +0900, Junwoong Doh wrote:
+ > Fix it by retaking the spinlock and continuing the loop instead of
+ > returning. The reference is then dropped on the next iteration or after the
+ > loop as usual, and only the inode with allocation failure is skipped, as
+ > before the commit.
 
-If a BSG request is sent to an rport that is not ready, for example one
-that is blocked after its link was lost, fc_bsg_dispatch_prep() returns
--EAGAIN or -EIO without calling bsg_job_done(). bsg_queue_rq() then ends
-the request with BLK_STS_IOERR without running bsg_complete(), so
-bsg_teardown_job() is never called.
+Hi Junwoong,
 
-This leaks the request and reply scatterlists and the job's reference on
-the rport device. bsg_transport_sg_io_fn() also ignores the return value
-of blk_execute_rq() and only looks at job->result, which is still zero.
-So SG_IO reports success to user space and copies back whatever a
-previous request left in the reply buffer.
+This version looks good to me.
 
-Complete the job with the error code and return zero, as the other error
-paths in this file do. SG_IO now fails with -EAGAIN or -EIO. A blocked
-rport still does not cause the request to be requeued.
+I tested it on top of the testing branch with a KASAN + lockdep kernel,
+making the ceph_cap_snap allocations fail with failslab. The test leaves
+six files dirty with 'A', takes a snapshot and then overwrites them
+with 'B'.
 
-Found by AI-assisted code review. Compile tested only.
+With one failed allocation at the start of the list, all six files read
+'B' in the snapshot without the patch, and umount then hits "Busy inodes
+after unmount" and the BUG in generic_shutdown_super(). With the patch
+only the inode whose allocation failed is affected and umount is clean.
 
-Fixes: cd2f076f1d7a ("bsg: convert to use blk-mq")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jiasheng Jiang <jiashengjiangcool@gmail.com>
----
-This was found by static analysis and has not been run on FC hardware.
-It was compile tested with W=1 on x86_64.
+It is also clean when the allocation fails in the middle of the list,
+at its end, or for every inode, when the iput() in or after the loop
+drops the last reference, and in a snapshot create/delete stress with
+30% of the allocations failing.
 
-The issue is visible from the block layer's bsg-lib contract as well, so
-linux-block is copied.
+Reviewed-by: Xiubo Li <xiubo.li@clyso.com>
+Tested-by: Xiubo Li <xiubo.li@clyso.com>
 
-A blocked rport returned BLKPREP_DEFER before the blk-mq conversion. This
-patch fixes the leak and the false success only, and does not restore the
-requeue behaviour.
----
- drivers/scsi/scsi_transport_fc.c | 22 +++++++++++++++-------
- 1 file changed, 15 insertions(+), 7 deletions(-)
-
-diff --git a/drivers/scsi/scsi_transport_fc.c b/drivers/scsi/scsi_transport_fc.c
-index a935e0c723c2..76bba4aa9d38 100644
---- a/drivers/scsi/scsi_transport_fc.c
-+++ b/drivers/scsi/scsi_transport_fc.c
-@@ -4309,19 +4309,27 @@ static blk_status_t fc_bsg_rport_prep(struct fc_rport *rport)
- static int fc_bsg_dispatch_prep(struct bsg_job *job)
- {
- 	struct fc_rport *rport = fc_bsg_to_rport(job);
--	blk_status_t ret;
-+	struct fc_bsg_reply *bsg_reply = job->reply;
-+	int ret;
- 
--	ret = fc_bsg_rport_prep(rport);
--	switch (ret) {
-+	switch (fc_bsg_rport_prep(rport)) {
- 	case BLK_STS_OK:
--		break;
-+		return fc_bsg_dispatch(job);
- 	case BLK_STS_RESOURCE:
--		return -EAGAIN;
-+		ret = -EAGAIN;
-+		break;
- 	default:
--		return -EIO;
-+		ret = -EIO;
-+		break;
- 	}
- 
--	return fc_bsg_dispatch(job);
-+	/* return the errno failure code as the only status */
-+	bsg_reply->reply_payload_rcv_len = 0;
-+	bsg_reply->result = ret;
-+	job->reply_len = sizeof(uint32_t);
-+	bsg_job_done(job, bsg_reply->result,
-+		     bsg_reply->reply_payload_rcv_len);
-+	return 0;
- }
- 
- /**
-
----
-base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
-change-id: 20261228-fc-bsg-rport-prep-7e389c6befe6
-
-Best regards,
---  
-Jiasheng Jiang <jiashengjiangcool@gmail.com>
-
-
+Thanks,
+- Xiubo
