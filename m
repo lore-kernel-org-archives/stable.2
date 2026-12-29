@@ -1,65 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.8.197.176
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798560900;
-	b=ORn0NMowUt4DGVnR+Vrd9pC5mCZeGVq7JyjrVHYqy+lUjbPZsuHUabwpZpBVhmI3eGKq
-	 dxyjuZNKfs+9LaN62M1fkVao9+1mVDF0rjONy5fkIZFUyoHhflcwQB2iaByWGf9BUWfxc
-	 EVhHTB+0hPAT/oE3/cfYsCTtQ3skT8rTdWMAKBylpa1U2ZBzu3waEzdSaV4HVXs8y5b2Q
-	 QEH+kOXdWHcFrkcqEsV7BLEkxWt1/JtSd65OUx2iM5FMWUdN7j5hMiQaNvMXR+6MbpuCe
-	 BkODERmEf5XRPSs15KCsfl4+rsJQTyOtfxWpzlH+AjD03UwLksZBYZmVkrSrYtUI0SA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798560900;
-	h=DMARC-Filter:From:DKIM-Signature:To:Cc:Subject:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Spamd-Bar;
-	bh=lr+W1WvR0SkTG1pGmBub+mw4pQHlyadEbeDiVPhJpK4=;
-	b=JaiCkW3BKbDiByCTjLTuMeChT+2FQDsO3qcp58HRfPrCt8w2AlOJm1I/ZiC0oA0Jr3Pi
-	 JuFMVP1PUwup0yxzMxJxMc8JHRB7DHo/c+tPsRACE5wSYNLthIYQPkDsNCswiayjdB27O
-	 a3/Jx6up11z5de42cSiR+eFwAwyXjibS2ncqIuHbwGe1i0qd55DIQAkmL1F4Ei9JIh0Br
-	 J62ZRIfKQgHTTvrUbijkoWvZtI7d8CIM5ZLEV3JqTuRyUn9hlEA8hofdVUjuLIytMr9uS
-	 Yfr8nhH7fEu477YANppYgqiD5d6HV+LAC6FUwrhw4O0BZBNoRCBQR60khf06y8iKAfQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=polit.no;
-	spf=pass smtp.mailfrom=polit.no;
-	dkim=pass header.d=polit.no header.i=@polit.no header.a=rsa-sha256 header.s=dkim header.b=DusJLeNU;
-	arc=none smtp.remote-ip=185.8.197.176
-Received: from mx.antonionapolitano.net (unknown [185.8.197.176])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798561356;
+	b=170Nd7RakEZ7swOkg6cFBzYoG/qD3Z7DzVnQsUMxWHv8kVijLCknSgNOy1MqAuez/kZK
+	 7hdSkcc/66ASIvdxAEOTcNqHHlnxoDPK8ak7VdfjfnDUx+e5+5nKFcRC0135eCdRi4FbD
+	 BCdKs6SMCqppjhPOH5ggpjOTwKdADbZ4sYDj/oXVVYHbGkN7hFszNyInFl69hEAP9wKkF
+	 iE5yxTY6VVs+hkKjtFzgaKP3qw1PklARV6irov20/P8vD/lUr3Y3NNjyO5WA2Tr2LMBAS
+	 D1MQdA6m/tEWFeUtxChmWZ9MZ2ZL9sX60quHzLb32VDK0ZjYLMVHwNTXFNAhTSfTlTA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798561356;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
+	 In-Reply-To:References:X-Mailer:Content-Type:MIME-Version:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=uYlXassIuaisxsj4+bx7m8sAPW1zgr24LsvJHGXrZ4I=;
+	b=h0RlZbvDYMNx0crbF/o4PQPkWhEkDC1D/W78hUSFNA6bdps0x/51mDdiJ5WKIzUPDFnq
+	 5va7QfHY/BbdyLLtI7f9EiBmkFqMlrEmFyfc1c7YnxaovtdowGC8VPV9eGTFFRugLyvMk
+	 BGSPUMnBB8hkuJGdNXI7bKzd0d5hzMpMo+cXokZx65eb3Q1xQVzQd0+2sM/BWg/mOv45p
+	 CtaFKCvHay7RXxik3fr5uKW81pWvneMC5Q7k5HDAKDn/lWMvg6bUtj8bGPPziciM2Mkrt
+	 uD55gi6hnNB+ZEVHSL1r3bogbt5TllvdmO5siHw38wUDFIcBFUn65BIrMZxssZJyG0w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aUZWNbMK;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D91E606A509;
+	Tue, 29 Dec 2026 16:22:36 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aUZWNbMK
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798561355;
+	b=o1+aoScpGt/y+zGR9Ull+YqpJfhpbpy8/Gnp0qcrDWhafRu4E2RX0tIMmh2Da8NiYtGs
+	 6bEW9w3GaE80TLegtPAzPIeNhbOvaKX1iAvOQOjcvkdYHvvuZ0nhglA3GIqspk492LZ55
+	 nZ5BOI6JoSWajJ1T3/k4lhrH+072S4SDx2QNY/lnz8o0Hnx0DqVqdVw5O4vNY5bT+nvI9
+	 O/azrVbswFX740nMMRmsczhuZPcFiMRPKKjk6OEkxLaVG2020SXVPgeq84mkpFR99wZGb
+	 12h4sOb39PEOpmFPKUZJn2nuidmNfiJWv/4sD0GF2StXPi8dSdjAgnhSBu5j7PwSuoA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798561355;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
+	 In-Reply-To:References:X-Mailer:Content-Type:MIME-Version:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=uYlXassIuaisxsj4+bx7m8sAPW1zgr24LsvJHGXrZ4I=;
+	b=MUTfYDBU3G7sMB7nbhcn5R1uUve6GLulzLvIlGEev81I8fgXtGsHVrhNhfj1OX3dVnwY
+	 iCHQIiWQUuhn3g//ajN9KBWSgUl/h9prsizV7RQOhGLX7wyL5dqoAR4vNM/qcR9selYw2
+	 CUNFykg/cEH3A6YcSPIp3VzsVC/QruLu3nAAqArvFfdV3yh8zmhjM7XIPHCYpxgHoXXXY
+	 JVztp4oaIoVPVqc0xcjqobEu4SVn5jXzmYlrU+Qr4bS/n9hz1wgnJ9M/4gmLg1OE+PFxX
+	 eMZf2+fzSirNsQ3rIbo0TkrIuIDI2wzRAR005W+DPIoY76u3z3DhUxfwzsQpw2TFUWw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E353B60A261A;
-	Tue, 29 Dec 2026 16:14:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E353B60A261A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=polit.no
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=polit.no
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=polit.no header.i=@polit.no header.a=rsa-sha256 header.s=dkim header.b=DusJLeNU
-From: Antonio Napolitano <anton@polit.no>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=polit.no; s=dkim;
-	t=1798560891;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=lr+W1WvR0SkTG1pGmBub+mw4pQHlyadEbeDiVPhJpK4=;
-	b=DusJLeNUzXkB3xtinDMkgbq/PWn4lKw1ffOxTwb+KzQQBVDlH6evbP2b9BjO1wa8uHj+J/
-	dq9n17piHLBLkzmxjJv4cTjtPhBEifzMWN1aG/bTFVC5W+iLKSHmRXGLMBC3bCbRrrXu1Q
-	UJAiU1eH/g1oZJQYGliEBMIyCzdU8B3bhSlVmtea6kq0MI7C9GBFzvYhzYFI0sjRNzXtA0
-	D3pD0Xm6SIM6b7LN3CCpk7fw/kAZCF2w2DTVvxa2t+MRSij9uqYsu7zhrPQUpudwCqeMOS
-	8KQx0CUy/SHnHiRRZ09rLVQLGTWUdxBNHKBj9S2x0kxjYVpqWoOHFEhi5xstvQ==
-Authentication-Results: mx.antonionapolitano.net;
-	auth=pass smtp.mailfrom=anton@polit.no
-To: Harry Wentland <harry.wentland@amd.com>,
-	Leo Li <sunpeng.li@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>
-Cc: Rodrigo Siqueira <siqueira@igalia.com>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] drm/amd/display: Serialize I2C transfers on the shared engine
-Date: Tue, 29 Dec 2026 17:10:03 +0100
-Message-ID: <20261229161030.68914-1-anton@polit.no>
+	by smtp.kernel.org (Postfix) with ESMTPS id 462081F000E7;
+	Tue, 29 Dec 2026 16:22:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798561355;
+	bh=uYlXassIuaisxsj4+bx7m8sAPW1zgr24LsvJHGXrZ4I=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
+	b=aUZWNbMKl9rV17c+COIgHuaI73TEFcSfB3vOsXTlu1fp2VkZXHuYoI3598IYp6USa
+	 vgw5PQZvKXwzaYulA6e7rl0+jfZYmITApnKojNjUknUdjOmyoajkJdhOoP3axdNwy3
+	 GL/4IhJGbBsgym2P82djfefN7E9URDawKEqjB69uk7syco3fEbszMLfpoTyu8iVInU
+	 SeFMxxjyMh+lSzW1sUBBd05VDDjJEXGFz5BKrpwcO00PEToBaLm5jegtR6jsS23a7V
+	 s7Wc23lH0rRP0/9mA2UJj7+PlVbv8s62mUrjaGrlQWzZ5TS/oCPVAqYRUGHRg6JWez
+	 db/1dXahA++lw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C4BBF58790;
+	Tue, 29 Dec 2026 16:22:34 +0000 (UTC)
+From: Jialin Yang via B4 Relay <devnull+zeshimengxin71453.gmail.com@kernel.org>
+To: Rob Clark <robin.clark@oss.qualcomm.com>, 
+ Dmitry Baryshkov <lumag@kernel.org>, 
+ Abhinav Kumar <abhinav.kumar@linux.dev>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>, 
+ Marijn Suijten <marijn.suijten@somainline.org>, 
+ linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org
+Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ Jialin Yang <zeshimengxin71453@gmail.com>, stable@vger.kernel.org
+Subject: [PATCH 1/2] drm/msm/dpu: convert CTM S31.32 sign-magnitude to
+ Q3.15
+Date: Wed, 30 Dec 2026 00:22:34 +0800
+Message-Id: <20261229-dpu-ctm-pcc-fix-v1-1-87a29ea6a672@gmail.com>
+In-Reply-To: <20261229-dpu-ctm-pcc-fix-v1-0-87a29ea6a672@gmail.com>
+References: <20261229-dpu-ctm-pcc-fix-v1-0-87a29ea6a672@gmail.com>
+X-Mailer: b4 0.16.0
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -69,173 +97,89 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Spamd-Bar: --
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798561353; l=2599;
+ i=zeshimengxin71453@gmail.com; s=20261218; h=from:subject:message-id;
+ bh=qC0aXwRN3u0HhXtr9rjZdBqYP8jYGQem0EMeQssmUwc=;
+ b=o/2GmsCgzsQMeNrteYUkZUWxVL/YpfO2mzEHag8Ezpoti+eeVNK/IelIfQ2YdrlMqi6dxsL6E
+ ZUb/GcxUHQ4B3DSKWW0nsca9vedNfKeao3dpPuZkn+EhtY97nKGHONT
+X-Developer-Key: i=zeshimengxin71453@gmail.com; a=ed25519;
+ pk=xGA/zC6CKBm/ULj4hGbl9eLGeKlmdx5kfHaEtEOCjVI=
+X-Endpoint-Received: by B4 Relay for zeshimengxin71453@gmail.com/20261218
+ with auth_id=1923
+X-Original-From: Jialin Yang <zeshimengxin71453@gmail.com>
+Reply-To: zeshimengxin71453@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Every connector has its own i2c_adapter, and with it its own bus lock, but
-all of them share one hardware I2C engine. The only guard between them is
-resource_pool.i2c_hw_buffer_in_use, a plain bool that
-acquire_i2c_hw_engine() tests and later sets without a lock, and that
-dce_i2c_submit_command_hw() clears before release_engine() has finished
-with the registers. The engine's own arbitration does not help, because
-acquire_engine() accepts an engine that is already USED_BY_SW.
+From: Jialin Yang <zeshimengxin71453@gmail.com>
 
-Two transfers on different connectors, for example ddcutil on one and the
-driver reading EDID or SCDC on another, can therefore program the engine
-together. One of them can then run on the DDC lines selected by the other
-and return data from the wrong monitor, or have the engine reset under it
-by the other's release_engine().
+CONVERT_S3_15() stripped BIT_ULL(63) from struct drm_color_ctm entries
+without negating negative values or clamping magnitudes that exceed the
+18-bit signed Q3.15 range. Any negative off-diagonal color correction
+coefficient was therefore programmed as a positive coefficient.
 
-Freezes have been reported when user space reads several DDC buses in
-parallel.
+Use drm_color_ctm_s31_32_to_qm_n(val, 3, 15) masked to 18 bits instead,
+so sign-magnitude S31.32 inputs are properly clamped and converted to
+two's-complement Q3.15 values.
 
-Take one mutex per device around the submission. All DC I2C transfers go
-through amdgpu_dm_i2c_xfer(). A transfer that finds the engine busy with
-another connector now waits instead of falling back to software I2C.
-
-Fixes: c85e6e546edd ("drm/amd/display: Create new i2c resource")
+Fixes: 4259ff7ae509 ("drm/msm/dpu: add support for pcc color block in dpu driver")
 Cc: stable@vger.kernel.org
-Link: https://gitlab.freedesktop.org/drm/amd/-/issues/3672
-Link: https://gitlab.freedesktop.org/drm/amd/-/issues/5841
-Link: https://gitlab.freedesktop.org/drm/amd/-/issues/6375
-Signed-off-by: Antonio Napolitano <anton@polit.no>
+Signed-off-by: Jialin Yang <zeshimengxin71453@gmail.com>
 ---
-I found this while looking into two hangs of my Navi 31 on 7.4. Both times
-the card stopped answering register reads 0.2 to 0.3 s after "ddcutil
-detect" had started, while the driver was setting up a display again. I
-have not shown that this race caused them, or the freezes in the linked
-issues, so I left out Closes:. Please drop the stable tag if you think this
-does not belong there.
+ drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c | 29 ++++++++++++++++-------------
+ 1 file changed, 16 insertions(+), 13 deletions(-)
 
-With the lock held, i2c_hw_buffer_in_use is always false when it is tested.
-I left it in to keep the fix small. A separate cleanup can remove it.
-
-I tested it with a KUnit test that runs the driver's I2C code on two
-connectors at once against a fake register file, on this base with
-PREEMPT_RT and lockdep. In 5 seconds, with both connectors reading in a
-tight loop:
-
-                                    unpatched (3 runs)    patched (6 runs)
-  both in the engine at once        5867 to 6265 times    0
-  sent on the other's DDC lines     5576 to 5994          0
-
-The engine reset during the other's transfer showed up only once, in three
-earlier runs on 7.4. The test is not part of this patch, but I can send it.
-
-The existing amdgpu_dm KUnit suites give the same results with and without
-the patch. On real hardware I have only run it for about 20 hours, on 7.4.
-
-sashiko-bot pointed at the same unlocked flag in August:
-https://lore.kernel.org/all/20260826172156.AE0231F000E9@smtp.kernel.org/
-
-An LLM found the race and wrote the patch and the test. I have gone through
-all of it myself.
-
- drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c  |    2 ++
- drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h  |    8 ++++++++
- .../amd/display/amdgpu_dm/amdgpu_dm_connector.c    |    5 +++++
- .../amdgpu_dm/tests/amdgpu_dm_connector_test.c     |    5 +++++
- 4 files changed, 20 insertions(+)
-
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-index 83eb5a7a15c6..2ada7c44b2d6 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-@@ -592,6 +592,7 @@ static int amdgpu_dm_init(struct amdgpu_device *adev)
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
+--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
+@@ -14,6 +14,7 @@
  
- 	mutex_init(&adev->dm.dpia_aux_lock);
- 	mutex_init(&adev->dm.dc_lock);
-+	mutex_init(&adev->dm.i2c_lock);
- 	mutex_init(&adev->dm.audio_lock);
+ #include <drm/drm_atomic.h>
+ #include <drm/drm_blend.h>
++#include <drm/drm_color_mgmt.h>
+ #include <drm/drm_crtc.h>
+ #include <drm/drm_flip_work.h>
+ #include <drm/drm_framebuffer.h>
+@@ -41,8 +42,10 @@
+ /* timeout in ms waiting for frame done */
+ #define DPU_CRTC_FRAME_DONE_TIMEOUT_MS	60
  
- 	spin_lock_init(&adev->dm.dmub_lock);
-@@ -1081,6 +1082,7 @@ static void amdgpu_dm_fini(struct amdgpu_device *adev)
- 		adev->dm.power_module = NULL;
- 	}
- 	mutex_destroy(&adev->dm.audio_lock);
-+	mutex_destroy(&adev->dm.i2c_lock);
- 	mutex_destroy(&adev->dm.dc_lock);
- 	mutex_destroy(&adev->dm.dpia_aux_lock);
- }
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
-index b17bc1bfc45a..fdcfa91c9712 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
-@@ -489,6 +489,14 @@ struct amdgpu_display_manager {
- 	 */
- 	struct mutex dc_lock;
+-#define	CONVERT_S3_15(val) \
+-	(((((u64)val) & ~BIT_ULL(63)) >> 17) & GENMASK_ULL(17, 0))
++static u32 dpu_crtc_convert_s3_15(u64 val)
++{
++	return drm_color_ctm_s31_32_to_qm_n(val, 3, 15) & GENMASK(17, 0);
++}
  
-+	/**
-+	 * @i2c_lock:
-+	 *
-+	 * Serializes I2C transfers on all connectors. Each connector has its
-+	 * own i2c_adapter and bus lock, but they share one hardware engine.
-+	 */
-+	struct mutex i2c_lock;
-+
- 	/**
- 	 * @sw_counter_lock:
- 	 *
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-index 362a3c6ce7e3..79eec061a51b 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-@@ -3511,6 +3511,7 @@ STATIC_IFN_KUNIT int amdgpu_dm_i2c_xfer(struct i2c_adapter *i2c_adap,
+ static struct dpu_kms *_dpu_crtc_get_kms(struct drm_crtc *crtc)
  {
- 	struct amdgpu_i2c_adapter *i2c = i2c_get_adapdata(i2c_adap);
- 	struct ddc_service *ddc_service = i2c->ddc_service;
-+	struct amdgpu_device *adev;
- 	struct i2c_command cmd;
- 	int i;
- 	int result = -EIO;
-@@ -3556,6 +3557,9 @@ STATIC_IFN_KUNIT int amdgpu_dm_i2c_xfer(struct i2c_adapter *i2c_adap,
- 		cmd.payloads[i].data = msgs[i].buf;
- 	}
+@@ -802,17 +805,17 @@
+ 	if (!ctm)
+ 		return;
  
-+	adev = ddc_service->ctx->driver_context;
+-	cfg->r.r = CONVERT_S3_15(ctm->matrix[0]);
+-	cfg->g.r = CONVERT_S3_15(ctm->matrix[1]);
+-	cfg->b.r = CONVERT_S3_15(ctm->matrix[2]);
+-
+-	cfg->r.g = CONVERT_S3_15(ctm->matrix[3]);
+-	cfg->g.g = CONVERT_S3_15(ctm->matrix[4]);
+-	cfg->b.g = CONVERT_S3_15(ctm->matrix[5]);
+-
+-	cfg->r.b = CONVERT_S3_15(ctm->matrix[6]);
+-	cfg->g.b = CONVERT_S3_15(ctm->matrix[7]);
+-	cfg->b.b = CONVERT_S3_15(ctm->matrix[8]);
++	cfg->r.r = dpu_crtc_convert_s3_15(ctm->matrix[0]);
++	cfg->g.r = dpu_crtc_convert_s3_15(ctm->matrix[1]);
++	cfg->b.r = dpu_crtc_convert_s3_15(ctm->matrix[2]);
 +
-+	mutex_lock(&adev->dm.i2c_lock);
- 	if (i2c->oem) {
- 		if (dc_submit_i2c_oem(
- 			    ddc_service->ctx->dc,
-@@ -3568,6 +3572,7 @@ STATIC_IFN_KUNIT int amdgpu_dm_i2c_xfer(struct i2c_adapter *i2c_adap,
- 			    &cmd))
- 			result = num;
- 	}
-+	mutex_unlock(&adev->dm.i2c_lock);
++	cfg->r.g = dpu_crtc_convert_s3_15(ctm->matrix[3]);
++	cfg->g.g = dpu_crtc_convert_s3_15(ctm->matrix[4]);
++	cfg->b.g = dpu_crtc_convert_s3_15(ctm->matrix[5]);
++
++	cfg->r.b = dpu_crtc_convert_s3_15(ctm->matrix[6]);
++	cfg->g.b = dpu_crtc_convert_s3_15(ctm->matrix[7]);
++	cfg->b.b = dpu_crtc_convert_s3_15(ctm->matrix[8]);
+ }
  
- out:
- 	kfree(cmd.payloads);
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_connector_test.c b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_connector_test.c
-index 5b0f41d0d5e3..accdd8d69939 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_connector_test.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_connector_test.c
-@@ -6499,6 +6499,7 @@ static void dm_test_i2c_xfer_no_ddc_pin(struct kunit *test)
- 
- /* Fake i2c adapter chain used by the amdgpu_dm_i2c_xfer() tests. */
- struct dm_test_i2c_ctx {
-+	struct amdgpu_device *adev;
- 	struct amdgpu_i2c_adapter *i2c;
- 	struct ddc_service *ddc;
- 	struct dc_context *dc_ctx;
-@@ -6520,6 +6521,8 @@ static struct dm_test_i2c_ctx *dm_test_i2c_setup(struct kunit *test)
- 
- 	ctx = kunit_kzalloc(test, sizeof(*ctx), GFP_KERNEL);
- 	KUNIT_ASSERT_NOT_NULL(test, ctx);
-+	ctx->adev = kunit_kzalloc(test, sizeof(*ctx->adev), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, ctx->adev);
- 	ctx->i2c = kunit_kzalloc(test, sizeof(*ctx->i2c), GFP_KERNEL);
- 	KUNIT_ASSERT_NOT_NULL(test, ctx->i2c);
- 	ctx->ddc = kunit_kzalloc(test, sizeof(*ctx->ddc), GFP_KERNEL);
-@@ -6539,6 +6542,8 @@ static struct dm_test_i2c_ctx *dm_test_i2c_setup(struct kunit *test)
- 	ctx->ddc->ctx = ctx->dc_ctx;
- 	ctx->ddc->link = ctx->link;
- 	ctx->dc_ctx->dc = ctx->dc;
-+	ctx->dc_ctx->driver_context = ctx->adev;
-+	mutex_init(&ctx->adev->dm.i2c_lock);
- 	ctx->link->link_index = 0;
- 	ctx->link->ddc = link_ddc;
- 	ctx->dc->links[0] = ctx->link;
+ static void _dpu_crtc_get_gc_lut(struct drm_crtc_state *state,
 
-base-commit: e7b61e848adbfe70a19a9505852d853cd9c8ffde
+
