@@ -1,79 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.125
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798507833;
-	b=GiP1NKMDxAJuWXuDG/VWNJXib2vLj8FQsL1R95Kn9Xbp7cY96e+H2hcNhfqRqiLampdj
-	 NOb+rleh3uOlni5XdZxoMvDfurYEk6WveBgPAJA+p3d2AQHG7wkjgXWDYPne5iP5/zXBn
-	 g+/waNH//IGbMQDaWksu3Sl4uvfioIk4HwbxFGqw5QZExE0XEEQQwWQvjwe9DZ6SUdwdF
-	 adQWpyroMh1opBiINxem0vRuXX4V1IPXPepFkppNpp06uvjiu2CDD5qiQXYBdSNddD9Ft
-	 jb432byERWW69kJKhRzPPc+eEUFuSNKK9diQekWTovfXowYDw2LH5xHv6FOyqlpRB2A==
+	t=1798508618;
+	b=T7szg4QQGLGUx8QxgCnaWBDVvo6SGGOXQPoC2KrKSpqn+CVAjcYCuzt9y6yQFMAO8wo0
+	 P85oKwc8WgTNYkhZTQTmmxp45cc6Dyre06lpCsIG4bo1USIrXGNvKniqMqv7Fsw+vnP/M
+	 05STar7F3qL+zSzcSUOfHO4Osta+IKDwtUHJgBEvj3uj4T4DZRse8Hxsbq/9HL5aDE7GX
+	 KXxbBVs2CXWGqgG23nSYLpWXNNxoQxXQmuTDURQrRdgAGhT3n0POmmMzDeANSjMogiejv
+	 HSe642vHhbkXfLwUKcs8GT6FXEkC3zgJr8T64tsjvLTEpQK95jai6xEszXN2F26PIMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798507833;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
-	 References:In-Reply-To:Accept-Language:Content-Language:
-	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=+I20Mr7DAzzwtnVua+b15QZ5Bvjatyt1z1tvBYYjvGY=;
-	b=JNjiyCHTX1VCjQWSavNTqxzkby4Ovj9YVqC6VbtuahsveB70jnOdCY4goh8NeSvti0Mf
-	 4gQp5tKRnoIY4IapX0EQuK8F/8ThxghQbjveWOq1cAwf/kYy7iZU9a8OTZQIJF7GlDVys
-	 cxmoiT19sM4HA0pvvxd2vhwiXw/2X09enwcT74yU/TWG0DKxj9Vk33YjW4hL2LAo6YodW
-	 d6IqsYA5VLdMIkSrTHZad7WrX+/N4hi73qX0T+c0JgLwPYaZGHgAyzWEWTHX3WEkWPy8U
-	 V9yAoox2u56V/K5tRqHuqiMdmHjEZX0sn8zO9cIV6dglffxd0mCHyiUScWmrZcrM3qA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798508618;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=b3Qb5ViDXGCfI30qtrIZs5KlgJHdpbN5uRrSstU73CQ=;
+	b=SdwZLPJTnO/uQh3AeASi+rfS3/v2iP+AQFktPrDuYSRbCCsZ9b+YJIkqPborHKMxG/gT
+	 AzGS0+eK1z4sr6DHYJV2MEZ8C/lk0fEErkU5vZ8FUS0quUre8bGEkKIJkdotiW5y/cVKr
+	 PrjbYXYsQMcUPhcPaQU2AnbRM1FDS136RViyOPYwJP7IvtOymWJYyzBPpMhNkBWP1Xmek
+	 +R22aDPqj/AapoNEcyVNv+yfOA34v31k+ldF6QAwp/vstSJUEiXc13Bjs8QwVdSGDhzbO
+	 xSNI0kfF+2Qv8r9mZeWd6SiKkksspVtuZzMj292h0jDz0/L+MXD5Kc+uW+85EuGRQmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realtek.com;
-	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=Y0GmA1oL;
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lfemLOf2;
+	arc=none smtp.remote-ip=95.215.58.125
+Received: from out-125.mta1.migadu.com (out-125.mta1.migadu.com [95.215.58.125])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF8F3606A69E;
-	Tue, 29 Dec 2026 01:30:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF8F3606A69E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 103DC606A330
+	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 01:43:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 103DC606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=Y0GmA1oL
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BT1ULYz82868890, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1798507821; bh=+I20Mr7DAzzwtnVua+b15QZ5Bvjatyt1z1tvBYYjvGY=;
-	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	b=Y0GmA1oLkd2KRngzhHII8NC1YqZy+9uDcENWArZCosBea/JzYVsTNwWRO6DSH/+oW
-	 kg1DVau94iJYWLZTBJiK0VDQ5F7oPAq8EDmYODk1bIs40zrtjTz61EyUrY8LPoqWmp
-	 dsJLa8e1rZbj+PQF+9g3nmKEJwjCrAjROLzk3stEsRQNFxyZD1QIyaW8AlW3KLoq16
-	 fqYw6E9WGxiIAATz73sfRsimyXsoTwp36hbzsNLUsmMdQR1Zqq0XMHshJgJmXBAFxk
-	 2MsrxJGqLbqGMPVu8ZOE/GH4WCqhMTqOjvpxklQesbHGs/dK3bA0Y4iZzuMESM7Yvm
-	 k8xZTMIXo0WIw==
-Received: from mail.realtek.com (rtkexhmbs04.realtek.com.tw[10.21.1.54])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BT1ULYz82868890
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Tue, 29 Dec 2026 09:30:21 +0800
-Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS04.realtek.com.tw (10.21.1.54) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Tue, 29 Dec 2026 09:30:22 +0800
-Received: from RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3]) by
- RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3%10]) with mapi id
- 15.02.2562.058; Tue, 29 Dec 2026 09:30:22 +0800
-From: Ping-Ke Shih <pkshih@realtek.com>
-To: Jeremy Fareau <jeremy.fareau@gmail.com>
-CC: "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>,
-	Bitterblue Smith <rtl8821cerfe2@gmail.com>, Luka Gejak
-	<luka.gejak@linux.dev>, "stable@vger.kernel.org" <stable@vger.kernel.org>
-Subject: RE: [PATCH rtw-next v4] wifi: rtw88: restore the control frame filter
- after restart in monitor mode
-Thread-Topic: [PATCH rtw-next v4] wifi: rtw88: restore the control frame
- filter after restart in monitor mode
-Thread-Index: AQHdlsXZ1vHdWJBPFkieKAJYxhY+xbdzOhQg
-Date: Tue, 29 Dec 2026 01:30:21 +0000
-Message-ID: <560b532c4d8b4dd2b92ae91ef693431f@realtek.com>
-References: <20261228122027.110673-1-jeremy.fareau@gmail.com>
-In-Reply-To: <20261228122027.110673-1-jeremy.fareau@gmail.com>
-Accept-Language: en-US, zh-TW
-Content-Language: zh-TW
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lfemLOf2
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=99PKNJyhaehPN+FxDl5WbcPE47Z4TUrtVfHxwZ0Mees=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798508615; v=1; x=1799113415;
+ b=lfemLOf24OshYXp67u077SHVCiAjNth5KiTwy/43OxgyNd4C4WwquNPAcCsEwL/HjMhuGStt
+ xFA2OfqgewA3GTxvH24z8tgv8ROI3l8QWnDiyyC8Y1y3WkSfI9j6msloW9q7GX5NStKBCnxYSm9
+ 5RKo2Ekp1Wzu4i29G1QG4Dpk=
+X-Envelope-To: stable@vger.kernel.org
+Received: by mta12.migadu.com with ESMTPS id d83727d8209f6431;
+	Tue, 29 Dec 2026 01:43:35 +0000
+X-Mizu-Trace-ID: d83727d8209f6431
+X-Migadu-Flow: FLOW_OUT
+Date: Tue, 29 Dec 2026 09:43:11 +0800
+From: Hangbin Liu <hangbin.liu@linux.dev>
+To: Minjun Choi <sbfmt06@gmail.com>
+Cc: Jay Vosburgh <jv@jvosburgh.net>, Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Shmulik Ladkani <shmulik.ladkani@gmail.com>, netdev@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH net] bonding: don't write to a missing Ethernet header
+Message-ID: <azMQLzh8NAXTVvwp@fedora>
+References: <20261228115754.1007-1-sbfmt06@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,36 +67,115 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261228115754.1007-1-sbfmt06@gmail.com>
 
-Jeremy Fareau <jeremy.fareau@gmail.com> wrote:
-> In monitor mode, after an interface down/up cycle, the card does not
-> receive any control frame anymore: no RTS, no CTS and no ACK.
->=20
-> This happens because REG_RXFLTMAP1, the register that filters these
-> frames, is reset to the chip default when the chip is powered back on.
-> mac80211 does not call configure_filter() again, because from its point
-> of view nothing has changed.
->=20
-> Remember in configure_filter() whether control frames were requested.
-> Write REG_RXFLTMAP1 when monitor mode is enabled and control frames
-> were requested, to let all control frames through, and set it back to
-> the normal value otherwise.
->=20
-> Tested on an RTL8814AU and an RTL8812AU: after a down/up cycle, both
-> cards receive control frames again.
->=20
-> Fixes: ed51a86b787f ("wifi: rtw88: Enable receiving control frames in mon=
-itor mode")
-> Cc: stable@vger.kernel.org # 7.3.x: a8429ce158ef: wifi: rtw88: restore ch=
-annel when leaving idle in
-> monitor mode
-> Reviewed-by: Luka Gejak <luka.gejak@linux.dev>
-> Signed-off-by: Jeremy Fareau <jeremy.fareau@gmail.com>
+Hi Minjun,
+On Mon, Dec 28, 2026 at 08:57:54PM +0900, Minjun Choi wrote:
+> In balance-tlb and balance-alb mode, bond_do_alb_xmit() writes the address
+> of the slave to the source address in the packet. In balance-alb mode and
+> as a bridge port, bond_handle_frame() writes the address of the bond to
+> the destination address. Both don't check that the packet has an Ethernet
+> header.
 
-Acked-by: Ping-Ke Shih <pkshih@realtek.com>
+Maybe also describe why we put the check before bond_xmit_alb/tlb_slave_get,
+which also access the ethhdr.
 
-> - Keep the Reviewed-by from Luka: the rest of the code is unchanged.
+Thanks
+Hangbin
+> 
+> act_mirred can redirect packets from a device without link layer header,
+> for example an ip6gre tunnel, to a bond or to the ingress of a slave. If
+> the linear part of such a packet has only a few bytes left before
+> skb->end, the address is written to struct skb_shared_info. It can
+> overwrite nr_frags, and skb_release_data() then releases whatever is in
+> frags[], which is not initialized:
+> 
+>   BUG: kernel NULL pointer dereference, address: 0000000000000008
+>   RIP: 0010:skb_release_data+0xc8/0x200
+>    consume_skb
+>    dummy_xmit
+>    dev_hard_start_xmit
+>    __dev_queue_xmit
+>    bond_dev_queue_xmit
+>    bond_do_alb_xmit
+>    bond_tlb_xmit
+>    __bond_start_xmit
+>    bond_start_xmit
+>    dev_hard_start_xmit
+>    __dev_queue_xmit
+>    tcf_mirred_to_dev
+>   Kernel panic - not syncing: Fatal exception in interrupt
+> 
+> An unprivileged user can do this in a user and network namespace.
+> 
+> Drop packets that are too short for an Ethernet header when they are sent,
+> like other Ethernet devices do. When they are received, leave a packet
+> without Ethernet header as it is.
+> 
+> The bug was found, and this fix and changelog were written, with the help
+> of an AI assistant (Claude). It was tested in QEMU on x86-64: the
+> reproducers for both directions do not crash the kernel anymore, and ping
+> still works over bonds in both modes, also with a balance-alb bond as
+> bridge port.
+> 
+> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> Fixes: 53592b364001 ("net/sched: act_mirred: Implement ingress actions")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Minjun Choi <sbfmt06@gmail.com>
+> ---
+> The reproducer is not posted here, I send it to the maintainers separately.
+> 
+> act_mirred itself can't refuse these packets: redirecting packets without a
+> link layer header to an Ethernet device is a normal setup, for example from
+> ppp to ifb.
+> 
+> The bridge has a similar bug, I send that fix separately.
+> 
+>  drivers/net/bonding/bond_alb.c  | 6 ++++++
+>  drivers/net/bonding/bond_main.c | 3 ++-
+>  2 files changed, 8 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/net/bonding/bond_alb.c b/drivers/net/bonding/bond_alb.c
+> index a5a0f19a22a..6cec7148fc0 100644
+> --- a/drivers/net/bonding/bond_alb.c
+> +++ b/drivers/net/bonding/bond_alb.c
+> @@ -1437,6 +1437,9 @@ netdev_tx_t bond_tlb_xmit(struct sk_buff *skb, struct net_device *bond_dev)
+>  	struct bonding *bond = netdev_priv(bond_dev);
+>  	struct slave *tx_slave;
+>  
+> +	if (unlikely(!pskb_may_pull(skb, ETH_HLEN)))
+> +		return bond_tx_drop(bond_dev, skb);
+> +
+>  	tx_slave = bond_xmit_tlb_slave_get(bond, skb);
+>  	return bond_do_alb_xmit(skb, bond, tx_slave);
+>  }
+> @@ -1550,6 +1553,9 @@ netdev_tx_t bond_alb_xmit(struct sk_buff *skb, struct net_device *bond_dev)
+>  	struct bonding *bond = netdev_priv(bond_dev);
+>  	struct slave *tx_slave = NULL;
+>  
+> +	if (unlikely(!pskb_may_pull(skb, ETH_HLEN)))
+> +		return bond_tx_drop(bond_dev, skb);
+> +
+>  	tx_slave = bond_xmit_alb_slave_get(bond, skb);
+>  	return bond_do_alb_xmit(skb, bond, tx_slave);
 
-Luka, could you take a look at v4? Then I can take your Reviewed-by.
-
-
+>  }
+> diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
+> index 649741a9d8b..9b5b3b5c0a4 100644
+> --- a/drivers/net/bonding/bond_main.c
+> +++ b/drivers/net/bonding/bond_main.c
+> @@ -1648,7 +1648,8 @@ static rx_handler_result_t bond_handle_frame(struct sk_buff **pskb)
+>  
+>  	if (BOND_MODE(bond) == BOND_MODE_ALB &&
+>  	    netif_is_bridge_port(bond->dev) &&
+> -	    skb->pkt_type == PACKET_HOST) {
+> +	    skb->pkt_type == PACKET_HOST &&
+> +	    skb->data - skb_mac_header(skb) >= ETH_HLEN) {
+>  
+>  		if (unlikely(skb_cow_head(skb,
+>  					  skb->data - skb_mac_header(skb)))) {
+> -- 
+> 2.43.0
+> 
