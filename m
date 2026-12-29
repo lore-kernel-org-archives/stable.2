@@ -1,99 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798553998;
-	b=3EXIkBGT4NsJ5AoDheYeM15sZqN2lWFJeYbRF4eoljVUWodYYYheyX7rvvBfN7kbrLpL
-	 LMoF2pDWmyuCVL9s1WUsXFyq1yQaIxalqviGSjFzgq2zaf2NEBOb5+05SH1r8XmzMjQh9
-	 RYgOY4RE2lUrs0ztToCCNf4O11QwjAsMMEx3kNB9GODJ+Tf75NB4x3XlaOSIGLADv/QOw
-	 hK1EEakUdBNbz8CVSeuckQtlnKS+ZCDFLcN9rjX08CUqBeS3iXJ3dboUo1ifTe4Qwu8Tu
-	 MyhBFSX/HdMsdyi2O8p1W918qJyP1uysNb5kP9fZUqA0IwBiPF8Gxo4ecVsCu+eXDrg==
+	t=1798554088;
+	b=TV0klKq2ajnfbrG54sZK6eAjKEl9b5VJkZEK3mVifRZEyk11O6h8D2/XV9cfVQ7zcHq0
+	 FUiL59gkRYGZIpz3b7vmI+354vdU4ttpHIS4j/wHMnYYWxP0dPwjuoBkL+Lo2YiqyCi6a
+	 WhWYouq1fTu1Egs69Tqb8zhzKgGuHpSBkyrrN8RmxvqKgxgvuGa5rof8m8s+vWI0J1Ysa
+	 3e8WUANPEGg0UbHR0HIhQqOUIiC3foylEdRpeof+g1DlrEe4zR/VCm7GaWA92V7tAoNy6
+	 kNZrvA1+epYlxIynt1+mmcD2vOP8fJMyrzs1srajaXszW2DPg9PsDapLh7NzJF3p3nQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798553998;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798554088;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=+D/CZU3CZHch2eLL207fujiLbcJkY12e/nf84dAa9Cs=;
-	b=KYVFKM9Olpm4s5gLA317cnxXF7Rm4VaOIbyjjvYON4AAt9B+6yUzubzDPkJtF/SBk+9R
-	 055CwdTRmKhIhB3detlDBebhPaQPW7JavXjapqB57xLKbgaUs8TDWjYfcoEvWhJ92Cwd2
-	 a5HNmpuMfJSwlegBLfD2sLTqxbDe1X8IlAeNLYSgMw2E+XtSxGuXal23RU79FKNnXXLAH
-	 qKEMUTjkpxFmHBBFcOulgmMOOJ8zUN+zFJZyYvpXZjFZvd0tiXeGH20vwnVGpadpJRSEU
-	 xUU1acQtbaZhwmK+Eu053OSLPuz4wQPUVExLf3NrSnY3TEpifEP6LAvKNc1mmxoNSHQ==
+	bh=E7SaRaEcUwYUp9OTcLJ4aarq9yycftWQKviNQ7pFtCM=;
+	b=rSJXJaD8w8pBIXMD9i/UY7ng+nkf9Z7C6PGvAIzhn/MRATF/yjpk3e36KDgAlr2Lh3re
+	 ngilHpDVg3j1LPI8x08hyeWlrDVrgzVq9AYFscNgn7MrRycX5H8GOXXMUvFnuTSjMVPbt
+	 XwRJpMglq3f770HIDWyGKA+iktyrFghIDc00cQ71SDtDpgnvlscxTrMZ7u59zfX7ehBOH
+	 hT+6hzbFWNQW85IjNJNguXe2P1dp418tRAFVFQbJ1yV0ddMjWH4JHAGN1ciZnAywwu7Iz
+	 rAhRmlFhlDHQRZs4n+cjK5z39ZFv3dsrt2ydjIYf6tvabhfDNO2SQTOmsKgHmjPvX3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gwtnhBLK;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="A/q/N/3J";
+	arc=none smtp.remote-ip=209.85.215.180
+Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 959BE606A697
-	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 14:19:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 959BE606A697
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 754EF606A682
+	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 14:21:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 754EF606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gwtnhBLK
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bf379eea15so11966105e9.2
-        for <stable@vger.kernel.org>; Tue, 29 Dec 2026 06:19:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A/q/N/3J
+Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-ce1a6b24b52so3373802a12.3
+        for <stable@vger.kernel.org>; Tue, 29 Dec 2026 06:21:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798553997; x=1799158797; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798554088; x=1799158888; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=+D/CZU3CZHch2eLL207fujiLbcJkY12e/nf84dAa9Cs=;
-        b=gwtnhBLKrKwOyIVfHh/XwMofGiyKFK3BOopwG8ma8XLWPIibcxsK8qRymDi5bTK5EL
-         sOhQ1l8SNVd35T/4OEMgvVOoHaALuO52nNfOw+xEUuvvB03xUeXX21zxxezadK4slqP9
-         lL6T8IbwR/Xo3u15G+ljt2L1anTHToEcqTFXuNqwrZ4C2rSCPzJJwUvYLNvqpd/3WiK5
-         o9wjdUi6wzD1wxqYRdtzVQKpfwe2UNI9fj0q3qWMC01HVR1fFSShO127D+g6scyrT5EL
-         CmUKZp0xeYiCeUCMxk7HaQqSNvdsGTBjR+llLUnQW3FZQz2RUtTmSyY2sC050CyTz7yi
-         PY9A==
+        bh=E7SaRaEcUwYUp9OTcLJ4aarq9yycftWQKviNQ7pFtCM=;
+        b=A/q/N/3J7HHBSAZi8+cG4HuW64r0CSX4PtmhXJ+gK5DJmpTqeZ6oqnaUSIEwjhYH52
+         nrHdNNIC6xRvv8ta+wt8P2GBAD36CuZZjZSmVh3HOEuV6ukIMkfGEvWd6/jH94wficvr
+         ZxkdPXFAiMbP1CtM1OEraXp/aG2s54ZunFot2ltNOLf+OFNdTcTtskQ5tAOSVRHVNRET
+         zHupHf0fSHat53QHvNHIkNerC5KXYFfUu97Kz+UN5Y+GNAC8b71vubtRpR5kbcu8MVx4
+         AVpthd6Bz6ytzUcxgLp7cHQSbpOLh0HjGcWH1BePE4X5QlzabCR0cr5G5N0IrXz5UMEU
+         ZGtw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798553997; x=1799158797;
+        d=1e100.net; s=20260707; t=1798554088; x=1799158888;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+D/CZU3CZHch2eLL207fujiLbcJkY12e/nf84dAa9Cs=;
-        b=sWECKw7NBgvufNtyp2prNLGX9x7Dhy6bcfXCX3KUHnec6fY5qXVRNalf/ELjKNZjws
-         6pg/FoAarZlbhNqX+111M6XYsvjCM4KqWkJkM8tGPY4c5RFGt/c4dHNspFLVfBcbuCWD
-         IsL/I9thuLGyHalAZ/1aIXRpZs0KCQZTnMKso3dDHf3sagZXQOu5LwDaLVyHWMEKsolW
-         rC4fxg65b0j2AigzGwgZgriO3QPP48v//eCSmm3buYqWOUQINDHAsLtXSjWOFXEfHeIt
-         HfgnyY4l6Rl2zs/fE9P9iPHkpCosVQufwl9fCELo7t868OpBT7q0k+fMMB0rHwXDclja
-         1NpA==
-X-Forwarded-Encrypted: i=1; AL+hErFugaCM8HKl+3cttYBULvfWbip9IDUxYQulFmAPOlL5TidFlRnAszb9VnWfTXAWAGe7xIrlS6w=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH2CY3D3cy9VuDBaTY8iksYihTRYB4k7olUQ1HEGfaMm0MLs8rp
-	N8zMMPiceSJnIFiI1sauPOgzvVAEHe/fl4ajWPkOGN6MlQ9meNA+FZWI
-X-Gm-Gg: AZFdTZccex12nVV5u/fF3Jky8W5njZwqCL2D0dR0YhPYrFocbObTvk2agh0fI0ypDF9
-	8gi/11Dy3M4LLSXsDCRZwPBdeCd3pAfZ9BV9lbkHOUOAAJBoZYrhvCkHPcYipCNu4YfDqsz5fvy
-	kI3MYI3wWm49lFs+p+vBvhvU/5oG4pQtxt/Vc/EMoG2VXVVcZRjfvnlb6xegs/BJnf5s3U1Nw2f
-	sXosWuv6rNQB1ubsJkUjQlqffPYXQ04nd/MvgCPTc+6kc1DecVvdwoRS8JPOZ8/uaIsbmTe6b1w
-	uXq3CAtCWT9b+9Hno+5Cvmn/tYgbie/vOv4lutsCm20J8CL0sogJxuKsxp3m9w1USFOYjWRxqoR
-	lIUt1qesAUD75YacRZEcwBUya9QfodVZnz3/ZZ7WCfx84edBQHcRMcboGcUlHiNzw81pN1qPAEe
-	bbJ+mBTkjdNZdjO8u/TQDT8D29wOZK9am6szKHnT2XwKjSvNjHT5Z4l2xYfCZNEodsB1jB9iS02
-	UXtpC8LjlaqVsJBaRPCfsmamxJBCaiXO3i12Fb3ppcq94DUlOPck25r1COCVDdvLDBMs8utEDwO
-	c4WJz+0NkiAI4PU31EIYNzZGmbALEe5StJ+nocLMsVZJv+9KMy80bGvVWSgpShQWKaVT+azsJ6E
-	k+ASOex8BNfVADyqYF+HACyyFm9pFCevLEUejW4/p2inE7oPAfB7VDJC5QJQ2LRzPztOIVwPPXZ
-	pveNFS5O95YUy2hlzPzetJJLxSLo19c/ND0CG1
-X-Received: by 2002:a05:600c:a00e:b0:4bd:8449:7903 with SMTP id 5b1f17b1804b1-4bdcf8be546mr375505045e9.28.1798553996662;
-        Tue, 29 Dec 2026 06:19:56 -0800 (PST)
-Received: from MYL150-3871.blob.core.windows.net (57.11.28.93.rev.sfr.net. [93.28.11.57])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2a5171sm953391565e9.2.2026.12.29.06.19.56
+        bh=E7SaRaEcUwYUp9OTcLJ4aarq9yycftWQKviNQ7pFtCM=;
+        b=m7uQqd8TNjFHfngYJf1tlwspHDRpaGrXV9A777rrH35CyFnJ7zOF+pxLFsZf9w/n5r
+         M2yQEYiFpKRwmPKm1eLBG6SOODrqnRf+QwB/wXZWDDnJNF6gXw40XSMfMrcMUcEZ2uvT
+         qgpWMiKaRxMIf8+UAAVABNLLajOzfzILRvyk1yCBoCTKkrVC1lhpZ4oDZSLht5kXDCRx
+         udUfd5T2/ubdaEA554jPbJefCo1btpHR4HdK3WlzaDMZhI5mo49Q1jJgs/IZU3tNNjN2
+         UkFvK95pstSE38YlKPZmMUHmXDap3KrCZzpuIyeRzyDEFn+1PQ50i147WvjO5MuBTVEP
+         2U3g==
+X-Forwarded-Encrypted: i=1; AL+hErFGpavejIo2nU9DHmJ9ZrzCEZlmhLhQCgvTpMoqtKSINXX0yacp+NKJ1l2DIRnp7qlIXFt2Ve0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHH9y2f1D8JPuH16lb2pRDzrOYIdrONt/PnnY7rZ24XhPgEcwuJ
+	4OPAuC+nxKNBhmm/sjwSWV02hN/Su1nzEWHQHky5q5L9KWAG9XpKS/l4
+X-Gm-Gg: AZFdTZffe9RSLDQ+S0Fuasr8ncvJ2usphNmoxB/CatsLBO1/QpzgSoIemPWGpGhCuNt
+	jaF1XW3hkHs/O/1Ac2sR2dfRiLf9RWHQOMohMRPzaIIg9nF7CzrSb4lMa1bPYDT2f5shmjM5BZE
+	a4c92UUj/5V27tW9T1+bi4NojlUToJmqkI9ph5ORA/uI6oTCBTUv1kfMFcmkX8Fbck7Uc6Oxrkw
+	Uqlv8T5OtzI8gbLLzGn4l8O08NtRExsdtF5Yv2msjQU7eAAMJ/NbMR4TthQ/jGsEfYXwAonXNng
+	ULEjOtjyOLXpy4s9xHIIb7MHvK9jLP70uS4ypH6SMeuu0OZOvX9t5fe4ciJxS6d68PPBlaJr2AO
+	gH6/bW/dly1DKgqPfc0AY8AK038iXx6agTszIXE6R3UmxqKECchYkOsJ6Dbv0/YJdR19LhatzLs
+	fk5begvalsDAesUHiY9PxJUetw5B4gxaEaMbQMVSwiubEMPNCjGlO2/Y22W41DWYpCJOnLAbHpT
+	z8b597Qp/gGmGxIGxMPa+0UzLjLfT+VdfOwBxp3QDyTGwWOSpvDzqaaVzJmd2nHk46mdD1Bm9Sy
+	1U7TBNFzuFtjg6W1iQwCXzRE9Oux04//306axuDGPbQGfdSmZhVcxUCWHPhKDWICKF/lWj/ZzFS
+	IRZ7JHePlfOvUL/PebykMK+t+vILsvxhFbkO7l9qTXk+D+jYJxTDI+KSp3oELo6c3CIT8wyLmi+
+	Pd
+X-Received: by 2002:a17:90b:4fd2:b0:3bb:bd87:d2d7 with SMTP id 98e67ed59e1d1-3bbbd87d42fmr16670121a91.44.1798554087638;
+        Tue, 29 Dec 2026 06:21:27 -0800 (PST)
+Received: from Dangel ([119.67.6.144])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbf8da3b87sm32090820a91.6.2026.12.29.06.21.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 06:19:56 -0800 (PST)
-From: Nicolas Thibert <nithibert@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>
-Cc: linux-serial@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Heiko Schocher <hs@denx.de>,
+        Tue, 29 Dec 2026 06:21:27 -0800 (PST)
+From: Hyeonwoo So <sid753855@gmail.com>
+To: ms@dev.tdt.de,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com
+Cc: horms@kernel.org,
+	linux-x25@vger.kernel.org,
+	netdev@vger.kernel.org,
 	stable@vger.kernel.org,
-	Michael Uray <code@uray.io>
-Subject: [PATCH v5 2/2] serial: 8250_of: set UART_CAP_NOTEMT for the RS485 emulation
-Date: Tue, 29 Dec 2026 15:19:46 +0100
-Message-Id: <20261229141946.941129-3-nithibert@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261229141946.941129-1-nithibert@gmail.com>
-References: <20261229141946.941129-1-nithibert@gmail.com>
+	sid753855@gmail.com
+Subject: [PATCH net v5] x25: call sock_orphan() in x25_release() for every socket state
+Date: Tue, 29 Dec 2026 23:20:27 +0900
+Message-ID: <20261229142027.528-1-sid753855@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221145751.1143-1-sid753855@gmail.com>
+References: <20261221145751.1143-1-sid753855@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -105,68 +109,82 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Since commit 0c11b88883db ("tty: 8250_of: Use software emulated RS485
-direction control"), 8250_of uses the software RS485 emulation (em485).
-At the end of a transmission, em485 releases the direction line only
-once the transmitter is empty (TEMT). A 16550 has no interrupt on TEMT,
-so when the last THRE interrupt comes before the shift register is
-empty, __stop_tx() returns and nothing releases the direction line
-later: it stays asserted and the board cannot receive the answer from
-the other RS485 node.
+x25_release() only calls sock_orphan() in the STATE_1/STATE_3/STATE_4
+path.  When the socket is in STATE_0, STATE_2 or STATE_5, the function
+jumps to out: and skips sock_orphan().  This leaves sk->sk_wq and
+sk->sk_socket pointing at the about-to-be-freed socket inode.
 
-8250_dw solves the same problem by setting UART_CAP_NOTEMT, which makes
-__stop_tx() release the line one frame time later instead. Do the same
-in 8250_of, before the port is registered, so that the capabilities of
-a live port are never changed. When no capability was set from the
-device tree, start from the defaults of the port type, as
-serial8250_set_defaults() would, so that UART_CAP_FIFO is kept on ports
-without a fifo-size property.
+After x25_release() returns, any path that still holds a reference to
+the sock and later invokes sk->sk_write_space() will dereference the
+stale sk->sk_wq pointer, causing a slab-use-after-free in
+sock_inode_cache.  One such path is x25_kick(), which clones skbs
+charged to the socket via skb_set_owner_w() and hands them to LAPB.
+The clone stays on the LAPB ack_queue until acknowledged; when
+lapb_frames_acked() frees it, the clone destructor (sock_wfree) calls
+sk->sk_write_space() -> sock_def_write_space() ->
+rcu_dereference(sk->sk_wq) on freed memory.
 
-UART_CAP_NOTEMT is only used by the em485 stop path, so ports without
-RS485 are not affected.
+Move sock_orphan() before the switch statement so it runs
+unconditionally for every socket state.
 
-Tested on a QCA9531 board (ns16550a UART, no fifo-size property) with a
-CA-IS2092A RS485 transceiver whose DE/RE pins are driven by a GPIO
-(rts-gpios, linux,rs485-enabled-at-boot-time) and a Modbus RTU meter at
-9600 8N1. Without this patch the GPIO stays high after the first
-transmission and no answer is received. With it, 15000 requests out of
-15000 got a valid answer within 180 ms, and the GPIO was low after
-tcdrain() and at the end of every transaction. The same holds with
-RS485 disabled and enabled again with TIOCSRS485 every 10 requests, and
-with non-zero RTS delays. rx_trig_bytes still shows the FIFO trigger
-level.
+Also replace SOCK_INODE(s->sk_socket)->i_ino with sock_i_ino(s) in
+x25_seq_socket_show() to avoid a potential NULL dereference of
+sk_socket by /proc/net/x25/socket readers racing with sock_orphan().
 
-The problem was analysed and this patch written with the help of an AI
-coding assistant (Claude, Anthropic); the tests were run on hardware.
+Tested on v7.4.0+ with KASAN enabled.
 
-Fixes: 0c11b88883db ("tty: 8250_of: Use software emulated RS485 direction control")
+  BUG: KASAN: slab-use-after-free in sock_def_write_space+0x94/0x120
+  Read of size 8 at addr ffff888006960388 by task swapper/0/0
+  Call Trace:
+   sock_def_write_space+0x94/0x120
+   sock_wfree+0x124/0x130
+   skb_release_head_state+0xa0/0x1a0
+   kfree_skb_reason+0x85/0x1c0
+   lapb_frames_acked+0x65/0xd0
+
+This was found with AI assistance.
+
+Fixes: 4becb7ee5b3d ("net/x25: Fix x25_neigh refcnt leak when x25 disconnect")
 Cc: stable@vger.kernel.org
-Signed-off-by: Nicolas Thibert <nithibert@gmail.com>
+Signed-off-by: Hyeonwoo So <sid753855@gmail.com>
 ---
- drivers/tty/serial/8250/8250_of.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ net/x25/af_x25.c   | 2 +-
+ net/x25/x25_proc.c | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/tty/serial/8250/8250_of.c b/drivers/tty/serial/8250/8250_of.c
-index b41ca604083f..9dd025534373 100644
---- a/drivers/tty/serial/8250/8250_of.c
-+++ b/drivers/tty/serial/8250/8250_of.c
-@@ -292,6 +292,16 @@ static int of_platform_serial_probe(struct platform_device *ofdev)
- 			&port8250.overrun_backoff_time_ms) != 0)
- 		port8250.overrun_backoff_time_ms = 0;
+diff --git a/net/x25/af_x25.c b/net/x25/af_x25.c
+index b15046beb6c..eed6969c2b3 100644
+--- a/net/x25/af_x25.c
++++ b/net/x25/af_x25.c
+@@ -710,6 +710,7 @@ static int x25_release(struct socket *sock)
  
-+	/*
-+	 * A 16550 has no interrupt on TEMT: tell em485 to release the RS485
-+	 * direction one frame time after THRE instead of waiting for TEMT.
-+	 * Start from the port type defaults if none were set above, as
-+	 * serial8250_set_defaults() would.
-+	 */
-+	if (!port8250.capabilities)
-+		port8250.capabilities = serial8250_type_capabilities(port_type);
-+	port8250.capabilities |= UART_CAP_NOTEMT;
-+
- 	info->uport = serial8250_register_8250_port(&port8250);
- 	if (IS_ERR(info->uport)) {
- 		ret = PTR_ERR(info->uport);
+ 	sock_hold(sk);
+ 	lock_sock(sk);
++	sock_orphan(sk);
+ 	switch (x25->state) {
+ 
+ 		case X25_STATE_0:
+@@ -739,7 +740,6 @@ static int x25_release(struct socket *sock)
+ 			goto out;
+ 	}
+ 
+-	sock_orphan(sk);
+ out:
+ 	release_sock(sk);
+ 	sock_put(sk);
+diff --git a/net/x25/x25_proc.c b/net/x25/x25_proc.c
+index 7e0dbff8f53..d31bbcdf8a1 100644
+--- a/net/x25/x25_proc.c
++++ b/net/x25/x25_proc.c
+@@ -104,7 +104,7 @@ static int x25_seq_socket_show(struct seq_file *seq, void *v)
+ 		   x25->t21 / HZ, x25->t22 / HZ, x25->t23 / HZ,
+ 		   sk_wmem_alloc_get(s),
+ 		   sk_rmem_alloc_get(s),
+-		   s->sk_socket ? SOCK_INODE(s->sk_socket)->i_ino : (u64)0);
++		   sock_i_ino(s));
+ out:
+ 	return 0;
+ }
 -- 
-2.34.1
+2.53.0
 
