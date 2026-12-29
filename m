@@ -1,104 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=81.16.19.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798567311;
-	b=Xdp/WG2BUQ71qOJeJTH9ujStlsw1uL7f9j9LqYw5utaegs0cb5TczDAuX3LGK52KvC6W
-	 gam6wDZsRtlOzj3fL0fybykQ2lZpMlM5o7f5enImtnkZHCDHxjDwPNcBB2w6X9caBIPop
-	 I0YjJWVYWbloqD3nfS2gV/2mWPAzedyRm+S+qIQQQQttpS25Xlhnl6wRrKqtpAdgqtm4b
-	 wkUhY9rrBl6v/bUifTDk+H3J9unR4RHZ6jKueeUzewHajaDiTmTTYLG4BNSSwg+RRI+fL
-	 LOk+l37jhhi/b4nJUKtldLGTPn9wV9C1mzV81UoiurA+ieABPk7/UM1hr2SPVUPV4cA==
+	t=1798567781;
+	b=U3G91FlErONPnfjdEAamwTnTjV6H7+a7osorY9z/IlToPmnUm3nVkRHrV7/aE/s79Gag
+	 SJvA5juS/WQtbG1PRVGIvcHDrujewbpWDrbv1A1uP/w5Ybflk//7dtI60ecQcCQ7xJc3p
+	 e3mRMkK7LmzifbXnls8kFdETWh8IpY1PB44g6mQOVt+5WwF/WhZFbu9/U99+kdpIQ3ND0
+	 brQOB+4SLan5u4paZVyVBzOczCQwHpzeUOdStG8bdtuWFQWeKIuY9SACzKkz/ynSetJuI
+	 27qAsMIP3x93gL6bXA1VFFOCIBTkXQ9t1ZmXyTHkEzmRlXp0Mj5WxuNVDrrQhtccp2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798567311;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=pTtJ3nfuko++MNOv5ohTFBDYSp7Aq3hB/lAR1vFz4+M=;
-	b=J5QO96UvuvHoTw0tENNHAJBWTp7Ui5MHSxUGJmHC615m2X+lpMNyGLoO5CG6RPiVGFeL
-	 2qndp/JLFvbxph+llfjAsd7wMIFsOjrjHg5Tw5tF+nTpEXYqyUID1x9DQ8GCLJi9QjQKS
-	 ThxHeDAxKFcr7/xxDQGCuvQYspBO8iJIsY/C1iq7vgQ40WX2RbL8nErX9yroizVBKVph9
-	 lXRXpbBezc0CIU3rOtydnPKMpKNTtKGFVCsiLYVnDO/ImvnlA/zMtOnZqbq59Iz6jR1Ea
-	 p40kR1jElPCw0Pwr8Qj9ybV3ExTcJJN6foiroH5/4WHOzy3yg59KASUihQVhOlZbcHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798567781;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:Message-ID:From:To:Cc:
+	 Subject:In-Reply-To:References:Content-Type:
+	 X-Last-TLS-Session-Version;
+	bh=K2g9sek4XkFROhSvvwFnYmS/scnOvcfq6/5F48Ue4IM=;
+	b=OGQCl+wZgGZZ++tmfp7dTck1rEpUlJjMpRiImSOwV3AIchuvF8Dh3RWVM5lFPSwS7buI
+	 TKIHXKBvpQM3kRlmQ5eqTepjPdZOxktY3RlRQN/zwymccq4MzUvoIGCGKVFaF8UYfQZ2h
+	 A3oHjJt8viy2J0tF2djYOtpdAjX/QU/sVJ6HPhHkQend6hKijBUxz0i2aWg6pHxCPOsEp
+	 RGqykPirQQiDO5JVGBADnFS7n0f938NmSUCVwcmov8wNblO9PsxwRCqUL/CtmgBH2Bm8G
+	 B+WWIwu4+KoQqY72iFBDm45HxtyR0j3Y3uEEATo+H541kALM0J7otHph7P84BHuyVDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mojatatu.com;
-	spf=none smtp.mailfrom=mojatatu.com;
-	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=AYNCSf+b;
-	arc=none smtp.remote-ip=209.85.222.175
-Received: from mail-qk1-f175.google.com (mail-qk1-f175.google.com [209.85.222.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=uray.io;
+	spf=pass smtp.mailfrom=uray.io;
+	dkim=pass header.d=uray.io header.i=@uray.io header.a=rsa-sha256 header.s=dkim header.b="XhgsFy/7";
+	arc=none smtp.remote-ip=81.16.19.15
+Received: from mail.uray.io (mail.uray.io [81.16.19.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C10CF606A684
-	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 18:01:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C10CF606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEF5B606A683;
+	Tue, 29 Dec 2026 18:09:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEF5B606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=uray.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uray.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=AYNCSf+b
-Received: by mail-qk1-f175.google.com with SMTP id af79cd13be357-952a565e2b2so441984285a.1
-        for <stable@vger.kernel.org>; Tue, 29 Dec 2026 10:01:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mojatatu.com; s=google; t=1798567310; x=1799172110; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=pTtJ3nfuko++MNOv5ohTFBDYSp7Aq3hB/lAR1vFz4+M=;
-        b=AYNCSf+bop9JVUiFYvpzxOCZ3+j9hDqPUsHMq4m6T+UZZ+2/kQDtbqpFsi3e9V8bNF
-         dVNcpEVL44aRDEFS514jIaVYOgJCyWlT+p0+w2pdnxUanYP8/TzQWr/EgQbvZyhi4oMf
-         Nrf1usWb3LA71raGqegw6KxyrK4ceyDYblB3M=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798567310; x=1799172110;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pTtJ3nfuko++MNOv5ohTFBDYSp7Aq3hB/lAR1vFz4+M=;
-        b=KDHoGoZI8XNOLoSupNEPBYhA6rdAex5LFZBt1TioKh+Qn83AfZ9ZBjnjUn2Tif5rqH
-         CxsKEJ4IxGjU/nyQqrh/unUwHXEeskahHCtdPovl/0K11UNT7hfXfiyKuKlthykE601w
-         rIuisatk5E1j1FUAduHbHiSZNTRXPFc6hiTDyEMP6mxdBXhVOP5Lavs52qrlmUbJUNhe
-         +DFeovBGEAkduRAhj+3XZnKZ5D8VcVRRuNEabc4Z6soNnjMz9+ekOT3VIA5HMdjqzNEc
-         RXrPUxMjShbi7UUSrGe3dZxiVcGrLnquqoegC/8J0i9MPDMUiTI11G9BOFJ7HynGhSp8
-         aqxg==
-X-Forwarded-Encrypted: i=1; AL+hErG9p4b9dXARQMiH9PLLcOzAjrsGEPpJcRd16S+zGun3MIKi4xFTlu0EIGJF0bad4vcQPmzRgX4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEnajmF+zu6RFNKm2hEdrWoxM2wRdWkMOTuLb7lXNalL7wEHxha
-	ivgy942bfKiwcGV/QAoBbN5JEIXr5+r2eMTKzcWa6l48StWDt024jPXkdoQ3EJkHqA==
-X-Gm-Gg: AZFdTZfcaWEBRLZY/Nfvq42AGF3jk47qZqIlKrgEvfhjzV0gPiNZ7f31LwvJGHye1ZL
-	ei6SBQZEZDMzwT/7kwxH8mhnDhOG5HQvJaDUyNOn74830N39iaV4JBLc5+y1xeA/qhspxqqJ7sg
-	edNjJHcQBH5nNtfPQejrEraM0aKtVRNlJkCpGYsAq/HVjrtNcTc7gQuAf74VSV6a7l+YkRLx3eS
-	FA80g8wjM+3LfadubwrdOiqqYwSlxzoOI9lrqBj2Pd4c0M52OKR0MzY5xHp3uxJz9s2FXpclUi5
-	DIH8SXwDcWBuLIqQJCiUvdGAPIP3ZMb3t6ys9MoS0+yL1K0q8IVtvg+TVms2bY2t91eaPc8Dcxx
-	O7/77lSiV4d3RQCsEzHCuLsNqDocAf/s2+3D4/lJBKYtN7eD42nre23DVxstCIcxS19AsWOq1bi
-	AALuuM7l6urKF8o5XGlHQrzoXoWxoyOJt9VBfGDAl6g78u1XU1DN6E3Ib6Kt7jkuEuHvlYt3oxl
-	86ZPYE65Y0ksjqD2qMhyUCrijbkrsewEa/2TSdzgBbGYoEtDsfCcdnpHMS16AA1XEnyIoHamdbZ
-	p1iqeZnDi9Z3o5R0xAWu6CpebmOx9vN9IgiSOolm0ogU3kJcV5UKdTsvcfQg+XbZeAAuVKP4dOO
-	HaAb/SThK5T8aasT1xqe2X1DbkOo9SFbfoKi1E57ZYWAW6mB37t1uY599bKuQwY5PnIbv3rFrxP
-	xQtYKJ5hShtIIenPQ9Y6uA
-X-Received: by 2002:a05:620a:2981:b0:954:10e9:d9a1 with SMTP id af79cd13be357-9562d278effmr4271402685a.18.1798567309606;
-        Tue, 29 Dec 2026 10:01:49 -0800 (PST)
-Received: from tg.tail33bf8.ts.net ([174.94.28.232])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951dc34bdb9sm2352427385a.6.2026.12.29.10.01.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 10:01:49 -0800 (PST)
-From: Jamal Hadi Salim <jhs@mojatatu.com>
-To: netdev@vger.kernel.org
-Cc: Jamal Hadi Salim <jhs@mojatatu.com>,
-	Jiri Pirko <jiri@resnulli.us>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Vinicius Costa Gomes <vinicius.gomes@intel.com>,
-	Victor Nogueira <victor@mojatatu.com>,
-	=?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@redhat.com>,
-	stable@vger.kernel.org,
-	syzbot+9744ccaabe337c6fb123@syzkaller.appspotmail.com,
-	Sashiko <sashiko-bot@kernel.org>
-Subject: [PATCH net v2 2/2] net/sched: reset the replaced qdisc before unlinking it
-Date: Tue, 29 Dec 2026 13:01:21 -0500
-Message-ID: <SER-QDTR.v2.r0.20261229113907-2@mojatatu.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <SER-QDTR.v2.r0.20261229113907@mojatatu.com>
-References: <SER-QDTR.v2.r0.20261229113907@mojatatu.com>
+	dkim=pass (2048-bit key, unprotected) header.d=uray.io header.i=@uray.io header.a=rsa-sha256 header.s=dkim header.b=XhgsFy/7
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1228EA21D3;
+	Tue, 29 Dec 2026 19:09:31 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uray.io; s=dkim;
+	t=1798567772; h=from:subject:date:message-id:to:cc:content-type:in-reply-to:
+	 references; bh=K2g9sek4XkFROhSvvwFnYmS/scnOvcfq6/5F48Ue4IM=;
+	b=XhgsFy/79BuUHiyqMvAMqxnjn4ystGhoDYNfGGqq+1WBX3wA0CVmlyYxliP+Vp7crWi+2I
+	yPSXctX/9+v+odSm5Z4Zz4IquwOJi8CfgjOjVIXJuV3FEDzZIujysOmSpiACOsUdbu5Pcz
+	ewwqFUN2RvRZyPqxVK0LOtbQ/Y9xGOG/qOALbB6HbnC+I8cmT4AQWUGZ0OIt42Nv5PFH1L
+	8Gj5umxKB1bSw2r2ANmfx6RddtfITmx97TEbx2qzYL/edgb+BWn6jJMnLd3k1jJ+yeoYgy
+	6vrjLOD8Sfgy+GtuElbBN6c3MVnqUm6SLDnO5y/3gnWupMtELDO63adPR9TPWA==
+Date: Tue, 29 Dec 2026 19:09:31 +0100
+Message-ID: <179856777125.3973996.965430780445936474@uray.io>
+From: Michael Uray <code@uray.io>
+To: Nicolas Thibert <nithibert@gmail.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Jiri Slaby <jirislaby@kernel.org>, linux-serial@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Heiko Schocher <hs@denx.de>,
+ stable@vger.kernel.org
+Subject: Re: [PATCH v5 0/2] serial: 8250_of: set UART_CAP_NOTEMT
+ for the RS485 emulation
+In-Reply-To: <20261229141946.941129-1-nithibert@gmail.com>
+References: <20261229141946.941129-1-nithibert@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+X-Last-TLS-Session-Version: TLSv1.3
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -107,151 +65,43 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-This is a followup of commit 47e8dbb6e763 ("net/sched: do not reset queues
-in graft operations") as reported by Sashiko.
+Hi Nicolas,
 
-The issue:
-Since then a replaced qdisc is unlinked while it still holds packets, and
-is only drained later by __qdisc_destroy() without its tree lock. A child's
-timer, e.g. sfq_perturbation(), can then rehash while an ancestor is being
-reset, or walk its parent handle into a qdisc that has been removed or
-replaced.
+v5 fixes the stuck direction line on my QCA9531 board. I backported
+both patches to Linux 6.12.112 and 6.18.68 and tested at 57600 8N1
+with ttynull0 (rx_trig_bytes 8). DE was low after every tcdrain()
+and at the end of all 7200 transactions. A passive receiver on the
+bus saw 7200/7200 valid replies.
 
-The Fix:
-This partly restores the reset that commit 47e8dbb6e763 ("net/sched: do not
-reset queues in graft operations") removed, scoped to transmit root
-replacement, where every queue is being replaced anyway, and to the one
-replaced child. Other bands keep the benefit of 47e8dbb6e763, and an
-ingress/clsact replacement does not reset transmit queues.
+Reading the replies on the board itself wasn't quite as clean. Both
+kernels passed 300/300 reads, but with a 180 ms deadline the longer
+runs gave:
 
-Drain the qdisc being replaced under its sleeping-root lock before it is
-unlinked. Transmit root replacement resets the per-queue roots through
-dev_deactivate(), which also resets the empty ingress/clsact queue;
-ingress/clsact replacement leaves transmit queues untouched. mq, mqprio
-and taprio graft reset the old child under the same root lock before
-swapping it out.
+  6.12.112: 2995/3000 valid, 3 timeouts, 2 partial replies
+  6.18.68: 2997/3000 valid, 1 timeout, 2 partial replies
 
-A software taprio child is reset under the taprio root lock, because its
-tx queue points to the root. The root's own qlen and backlog still count
-the dropped packets, as they already do after a graft today; that is left
-to the software-taprio accounting follow-up.
+I also had one partial reply in 300 reads with v4 on 6.18.68, so
+this isn't new in v5.
 
-HTB offload is not covered: htb_graft_helper() unlinks the leaf without
-resetting it, then qdisc_replace() or htb_delete() purges the leaf before
-it is unhashed, so its children can still find it. The perturb_lock added
-for sfq_reset()/sfq_perturbation() in this series protects the SFQ lists
-against that purge.
+The v4 misses also occurred with ttynull. I can't separate write()
+and tcdrain() for the old 256 ms case. On 6.12.112 with v5 I saw
+a similar miss: write() took 0.069 ms and tcdrain() 264.483 ms.
+A passive USB receiver saw the request and the start of the reply
+in the same read, with the full valid reply 16 ms later. The
+request timestamp was within the usual range relative to write().
+That argues against a delayed send in this case. USB buffering
+and clock offset limit timing accuracy.
 
-Conditions to recreate the bug:
-Use a KASAN kernel booted with panic_on_warn=1 and nohz=off. Open 1024
-NETLINK_ROUTE sockets subscribed to RTNLGRP_TC to widen the notification
-window in qdisc_graft(), then on four dummy devices add a TBF root (rate
-100kbit burst 4k limit 100m) and an SFQ child (perturb 1 flows 1024
-divisor 1024 depth 127 limit 100000), queue 40000 UDP datagrams across
-1024 destination ports, busy wait 150-350 ms pinned to one CPU per device,
-and delete the root qdisc. The SFQ perturb timer fires after the old root
-is unlinked and before its child reset, reaching
-qdisc_tree_reduce_backlog() with the parent gone. This needs
-CAP_NET_ADMIN (root, or netns-local CAP_NET_ADMIN in a user namespace).
+In a separate 300-read run per kernel I disabled and re-enabled
+RS485 via TIOCSRS485 every ten reads. All 29 first reads after
+re-enabling failed my length check on each kernel (29 or 30 bytes
+instead of 28). The other 271 passed on each. I haven't isolated
+the cause.
 
-Fixes: 47e8dbb6e763 ("net/sched: do not reset queues in graft operations")
-Reported-by: syzbot+9744ccaabe337c6fb123@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=9744ccaabe337c6fb123
-Reported-by: Sashiko (gemini) <sashiko-bot@kernel.org>
-Link: https://sashiko.dev/#/patchset/20261106161455.2412769-1-edumazet%40kernel.org
-Reported-by: Sashiko (nipa) <sashiko-bot@kernel.org>
-Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261106161455.2412769-1-edumazet%40kernel.org
-Link: https://lore.kernel.org/netdev/20261106161455.2412769-1-edumazet@kernel.org/
-Link: https://sashiko.dev/#/patchset/SER-QDTR.v1.r0.20261224151213-2%40mojatatu.com
-Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/SER-QDTR.v1.r0.20261224151213%40mojatatu.com
-Link: https://lore.kernel.org/netdev/179849185414.2435140.11426003585430629905@kernel.org/
-Cc: stable@vger.kernel.org
-Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
----
-v1 -> v2:
-- Replace the leaf-identity check in qdisc_tree_reduce_backlog() with
-  resetting the replaced qdisc under its sleeping-root lock before it is
-  unlinked, covering the root, mq, mqprio and taprio graft paths. The
-  detached child is drained while its root lock still protects the timer,
-  so no class lookup runs under RCU.
-- Drop the mq/mqprio rtnl_dereference() and purge-before-repoint changes.
-- Transmit root replacement resets the per-queue roots (and the empty
-  ingress/clsact queue); ingress/clsact replacement does not reset them.
-  Graft paths reset the replaced qdisc with dev_reset_queue(), and
-  software taprio resets the replaced child under the root lock.
-- Considered comments from Sashiko on the v1 posting
-  (gemini: https://sashiko.dev/#/patchset/SER-QDTR.v1.r0.20261224151213-2%40mojatatu.com
-   nipa: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/SER-QDTR.v1.r0.20261224151213%40mojatatu.com):
-  the RCU class lookup and the rtnl_dereference() from softirq are removed
-  together with the leaf check.
+I've left out a Tested-by until I understand the extra bytes.
 
- net/sched/sch_api.c    | 2 +-
- net/sched/sch_mq.c     | 1 +
- net/sched/sch_mqprio.c | 1 +
- net/sched/sch_taprio.c | 5 +++++
- 4 files changed, 8 insertions(+), 1 deletion(-)
+An LLM assisted with the backports, tests, analysis and this reply.
 
-diff --git a/net/sched/sch_api.c b/net/sched/sch_api.c
-index c3ea91560b90..7c4a7332ac57 100644
---- a/net/sched/sch_api.c
-+++ b/net/sched/sch_api.c
-@@ -1198,7 +1198,7 @@ static int qdisc_graft(struct net_device *dev, struct Qdisc *parent,
- 		}
- 
- 		if (dev->flags & IFF_UP)
--			dev_deactivate(dev, false);
-+			dev_deactivate(dev, !ingress);
- 
- 		qdisc_offload_graft_root(dev, new, old, extack);
- 
-diff --git a/net/sched/sch_mq.c b/net/sched/sch_mq.c
-index 5a6b14557d85..2bebf199fc25 100644
---- a/net/sched/sch_mq.c
-+++ b/net/sched/sch_mq.c
-@@ -216,6 +216,7 @@ static int mq_graft(struct Qdisc *sch, unsigned long cl, struct Qdisc *new,
- 	if (dev->flags & IFF_UP)
- 		dev_deactivate(dev, false);
- 
-+	dev_reset_queue(dev, dev_queue, NULL);
- 	*old = dev_graft_qdisc(dev_queue, new);
- 	if (new)
- 		new->flags |= TCQ_F_ONETXQUEUE | TCQ_F_NOPARENT;
-diff --git a/net/sched/sch_mqprio.c b/net/sched/sch_mqprio.c
-index 6ced7008ef5c..01b3d2e42d60 100644
---- a/net/sched/sch_mqprio.c
-+++ b/net/sched/sch_mqprio.c
-@@ -471,6 +471,7 @@ static int mqprio_graft(struct Qdisc *sch, unsigned long cl, struct Qdisc *new,
- 	if (dev->flags & IFF_UP)
- 		dev_deactivate(dev, false);
- 
-+	dev_reset_queue(dev, dev_queue, NULL);
- 	*old = dev_graft_qdisc(dev_queue, new);
- 
- 	if (new)
-diff --git a/net/sched/sch_taprio.c b/net/sched/sch_taprio.c
-index 9902a87c28fa..0eaaa1446a17 100644
---- a/net/sched/sch_taprio.c
-+++ b/net/sched/sch_taprio.c
-@@ -2392,11 +2392,16 @@ static int taprio_graft(struct Qdisc *sch, unsigned long cl,
- 	 */
- 	*old = q->qdiscs[cl - 1];
- 	if (FULL_OFFLOAD_IS_ENABLED(q->flags)) {
-+		dev_reset_queue(dev, dev_queue, NULL);
- 		WARN_ON_ONCE(dev_graft_qdisc(dev_queue, new) != *old);
- 		if (new != &noop_qdisc)
- 			qdisc_refcount_inc(new);
- 		if (*old && *old != &noop_qdisc)
- 			qdisc_put(*old);
-+	} else if (*old && *old != &noop_qdisc) {
-+		sch_tree_lock(sch);
-+		qdisc_reset(*old);
-+		sch_tree_unlock(sch);
- 	}
- 
- 	q->qdiscs[cl - 1] = new;
--- 
-2.43.0
-
+Thanks,
+Michael
