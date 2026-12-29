@@ -1,68 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798533468;
-	b=sPRmYIOJtdSXlf3AVky7rXtrI56peRMjnBVK+9eVRx5PzEAHLlLQ+rpdK9PCdy3CWZbc
-	 ekTevy7elxsd6s7t0u49/A6ZYOeIBzXV6rzV99auvFYSDgvQdh2LeZUzfNgJkv6FJtUSi
-	 mUms4DujN2XsSHzVe/YHnqiJYfVw/t7kedNqRnZof6+Jkw1ASYRsJCvY2JUcB+x44f+wh
-	 CAbSt/XgCxDGkKBZCOD/oXlFDLuoEwYuFLVE7kdFlQ+zMbm2VAWlTY9pvteMze6fHbCKa
-	 7fbPVwWaeONhnRMLX9r069Vw8CPu8C5/kpbRN+rzzYmQf1lJZVxi+LFlRzzrSjbMVMg==
+	t=1798533746;
+	b=BERaYJblk4VNr5uJx/rc+azUpNKBUoDDcKQpE0ofVK29NLw5xVrTH0QvaYaVCR83nf1e
+	 D1GYy89NznC7RKkKfkm8dWF8YRghjpfqSk7HL+1PS/OQ20Hmc0V1+wi76Kz5j+snDJKDF
+	 7XBl/tA/9ee3ArlUPiwH/oJOl0mnEUjLHbn2sa+aLIouSqlPEyHKP2cq9/Oj0xQBJCjY3
+	 cvvnv5IFvHNWajAThpqA4CffLpD/5dDIhOtti2FyKZaFPc2wZW4SKY0NoWz67DTCTcGLA
+	 hLj01/Yw8jFf9ccqYf+cwZHJ2WIMfGQh1sg1dYpo2lc8KgDfMQqVYlmgdlAcDKiPlTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798533468;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=Xyw03eKRUL+E1h8SXba5cHG7Z8VX2l9S9z1/UiTCOg0=;
-	b=BJ2aLPMTPH5uFTWksvCAkbzpYmiMAVnKJRkxPewajcqkivzNHJ9y0nK0//R7qEeb1qjr
-	 YosFF36c4Qu0pX0EG5cb+dRc9o9BS76QiDOHG++a4IEs6ZY/EbOf1qAHFhno6BH0+K806
-	 PdZA3dLkfEgTWUN5Bbn6405LLQFlvDFVFSYKykvgtdij7vvqvMyN/Zd6Jj946FiQcf+x6
-	 zDehvqeAgoBV5o3qHkg9P6LvjsdxxKVa5CJ952+wQ/ZdLttuWIz5UBbaQGlmf8TtgD0Xf
-	 EwLHREYqUShE8BAu28kfgSRsr1HB/mBU9urD+Xpxn1TLz0DCM16sLfp0t0D7AF6YY8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798533746;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=uhFBUWrXClhjD3F+IHR/R3SSU4migT1L6Uj0ErKjv0A=;
+	b=krTC+rsh8D0nPLsdKcC9TX/egtDhtaFjfl2axIU/+NbPhUnDKaCs96VIvahPmssOL4mV
+	 XGh6HrwkQpsq6RiGDkXDnrzeXdF4MyRLZqgG4Fv6Z/Ig3Zxqth2ISOrNzL68jfBWU1gEm
+	 IXlU8renjfxTeN7CR/cowzqDwuqSCnRTGz0nyJ0QkdGJ1OEAeUZG2j67n1rsww7Obnxsr
+	 8uknBVBr9IiuY2Oh1O44yREtUOkGBzzcqZgwMvcUjQ6n+I8+mSFK0ETX0vfImNN5Eo0Xk
+	 ExB6o2OTWrTzIKKP41R3KF7IzBiaoU1a9EiiN6+56d4QEiwSMpjiA8KtMA2AbmmHL7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=aGMiuftH;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=aUJE42YF;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6229E606A31F;
-	Tue, 29 Dec 2026 08:37:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6229E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63DF3606A686
+	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 08:42:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63DF3606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=aGMiuftH
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version:
-	Content-Type; bh=Xyw03eKRUL+E1h8SXba5cHG7Z8VX2l9S9z1/UiTCOg0=;
-	b=aGMiuftHidsTkNsMH5b7nR84p7zUqVl74rrUv2ebcz9PlQo921RcAONLk+lp75
-	VdqH8iMagn0GhAQ0koLkcdQ0+dVnLEQKtRSbKosFSH0IyM2R+dFhrz+oQGEjtzb6
-	2K+Xljx3vfMLpvTRqQinBV9BD7/j/+0ccbtBhEpWFlQ8c=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wDHpBAScTNrbFdvSA--.38914S2;
-	Tue, 29 Dec 2026 16:36:35 +0800 (CST)
-From: Junlin Li <junlin_0118@163.com>
-To: netdev-bot+sashiko@kernel.org
-Cc: Aleksander Lobakin <aleksander.lobakin@intel.com>,
-	"Anthony L . Nguyen" <anthony.l.nguyen@intel.com>,
-	Przemyslaw Kitszel <przemyslaw.kitszel@intel.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	intel-wired-lan@lists.osuosl.org,
-	netdev@vger.kernel.org,
-	stable@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net v2] libie: clear FW log state on init failure and deinit
-Date: Tue, 29 Dec 2026 16:36:34 +0800
-Message-ID: <20261229083634.2225025-1-junlin_0118@163.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <179844934408.179043.6308138078126940335@kernel.org>
-References: <20261224090543.230473-1-junlin_0118@163.com> <179844934408.179043.6308138078126940335@kernel.org>
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=aUJE42YF
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4ef523ef9aeso5503064f8f.1
+        for <stable@vger.kernel.org>; Tue, 29 Dec 2026 00:42:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1798533745; x=1799138545; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=uhFBUWrXClhjD3F+IHR/R3SSU4migT1L6Uj0ErKjv0A=;
+        b=aUJE42YFg4EFS8Kx2Ulwg408q/UIb81k7njF8nUTn4SJnDtWkY723IM+ZkEZ2gpLw9
+         ZlkqbRuMX3k9FpKFR7pRycK1j9JtklrK/Vz+dN22rPiMlI738fmaAOX+eoEdM37CpEkz
+         N+qldkGZr0JLkJFnP6cZqo6Wzirjvzwb8ulWRD1HBaEMDdYcqWwK3Je93OPQcFRjvsRh
+         yduEiOfmJCUGe2pl4vlhedRwEgFjv9STIlI0EC3Nr0uvmiAX8oHhy3LlsuzsWdfmTT+B
+         JQ2SrNeGxGgE+cyu03Nat2V51bED12CJIJKpADUwNgM0zI/19I3bErAaBjBFH2LCtV5s
+         wdqQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798533745; x=1799138545;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=uhFBUWrXClhjD3F+IHR/R3SSU4migT1L6Uj0ErKjv0A=;
+        b=NmjKUpcifujQfIZYfnhdg2OLdgyhq0ndXi4Oza8aj2w15z2C8g82Nyl9/jiIFtEVHJ
+         1Fv9wePq10XV6KyfvupKG52wjbD+pPwt3z7tnFTKv4jEmZE5xQPhckDgYLwuZWsQZmL+
+         vZ7ZdKlB/40YEvNOql5IaBa2wJxbEnXxPSlxmzW9e6jQs6KmnwES8UqWFtDs7Ugaw8XF
+         WaVXW+NsT9beovKPa+gCLYUrtfr3PX3bxvqXRdUc4hSE1afQA7Gl5u1NzsVJHeS7J3p3
+         kJs95A53YBK776qyOuq/FV9Zvks21S6qf/aixlJ1G0D0oaf+7FKcHRESf1ZtNqclT5kJ
+         EGGA==
+X-Forwarded-Encrypted: i=1; AL+hErF73Y2KiWAM0W8DTkWhq5DTGQAm+SUnLiTr//qgkuvGXO3HfQHCpisipO+heQintJr8mT2O1rk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEPJI9HIlbtSZwj5eryb/UPxdTKhB/wm8ehdIXcLJ14s+ykDc8F
+	/YZiOj9v7u6nO//+tw54wkOTQT9dYvhYGvtDGXwU8CRJrwJF4ouptYTMw9cstSYFUWg=
+X-Gm-Gg: AZFdTZcxgmWQmagFYRXjxha/8ufEi/v3Who2hvMpkXVE6pOMQ2fBTut2fG8wSYhpqg6
+	P8pQMUsyazXJwAMyC2RufPw3khXvnaac9oab7BfhZBwRG6W+aKDP2mOHrYQnErmycHyOptiO/Io
+	EzlsKkpDdlniD8eFNa3gARbIyXCaXkf6xmNPwLw7XA1Ct82Kx70lVpQVXMWgVRD4rDDd0eNCizt
+	h+JMcRI/83NjwuH/20kcwXM4kiEP8PVJlpF6GhJBNTwkcMidbA4ibt/gr4b95WwAXN/axGinKrX
+	5I57JYIhnh6lWP3yB17u7pjfRaH8Al2yTHMyX51uOZcSINJNvv+mqThCO3r+NJ+KnBc4s6bvYCp
+	mmt2EQsgxr6mZ6etp71u9KKB9fi6d0lsSFKQT3TXOzvdidcVX6bopv9c5VDM6w2nBCn+57lqATr
+	5JJjBRSIUHzEsGaY76XybpEUW6yNgtnH352/PznQJ/ULoXEMBwYi2FnPHx5fqwChV3gqam7dHB4
+	xUPIy6ToCs1c2n54TVc42ayJme/JePeYkA9yYcx801u7TPR1WdKyU/e4DV4cf0yZ8TZkJxd9JUS
+	ukqIfaz/BfCq00ZUXJm2MhG1tcfqQkQcGhvMKAYu5LeuOcN8Gh1qq2W38QSsqkropLkq
+X-Received: by 2002:a05:6000:41d1:b0:4eb:b895:f01c with SMTP id ffacd0b85a97d-4f00e1d7096mr34238839f8f.53.1798533744853;
+        Tue, 29 Dec 2026 00:42:24 -0800 (PST)
+Received: from localhost.localdomain ([2a01:e0a:1264:e140:4d18:9bd3:e16:ab6f])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13e47cc58sm39350605f8f.36.2026.12.29.00.42.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 00:42:24 -0800 (PST)
+From: Jean-Michel Hautbois <jmhautbois@baylibre.com>
+To: Herbert Xu <herbert@gondor.apana.org.au>
+Cc: "David S. Miller" <davem@davemloft.net>,
+	Iuliana Prodan <iuliana.prodan@nxp.com>,
+	Chenghai Huang <huangchenghai2@huawei.com>,
+	linux-crypto@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jean-Michel Hautbois <jmhautbois@baylibre.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2 2/3] crypto: engine - finalize a request that do_one_request() failed
+Date: Tue, 29 Dec 2026 09:42:25 +0100
+Message-ID: <20261229084222.252318-7-jmhautbois@baylibre.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261229084222.252318-5-jmhautbois@baylibre.com>
+References: <20261229084222.252318-5-jmhautbois@baylibre.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -72,32 +102,39 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDHpBAScTNrbFdvSA--.38914S2
-X-Coremail-Antispam: 1Uf129KBjvdXoW7GrWftr43uw43WF1UtF43Wrg_yoW3ZFX_ur
-	ykZr48W398WF4DX3WrGr45uwnrKrWUZrn5Z3y0gr1fGrW8A395uFZY934SyF4rG34xZry5
-	A34fZw45J34IvjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IU0xHU3UUUUU==
-X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC3BMIm2szcRNIvQAA3T
 
-On Mon, 28 Dec 2026 09:15:44 +0000, netdev-bot+sashiko@kernel.org wrote:
-> - [High] The fix is incomplete for the 'deinit -> failed re-init ->
->   deinit' sequence that the commit message claims to close.
-> - [High] The new NULL/size check in libie_get_fwlog_data() does not make
->   the event path safe against teardown.
-> - [Medium] The new guard in libie_get_fwlog_data() treats a non-NULL
->   ring.rings and a non-zero ring.size as 'initialized', but…
+When do_one_request() fails, the request is completed but not finalized.
+Without retry support, cur_req still points at it and the engine never
+starts another request.
 
-Thanks for checking this. I looked at the ice_init_hw() unwind path and
-the ring lifetime/locking across libie, ice, and ixgbe, and those
-points are right. Addressing them properly would take a larger refactor
-across all three drivers, which I cannot test on real Intel hardware.
+Finalize it, with BH disabled as crypto_finalize_request() expects.
 
-Please drop this patch.
+With amlogic-gxl failing one request in five, 10 of 20 requests never
+completed. They all do with this patch.
 
-Best regards,
-Junlin
+Fixes: 6a89f492f8e5 ("crypto: engine - support for parallel requests based on retry mechanism")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jean-Michel Hautbois <jmhautbois@baylibre.com>
+---
+ crypto/crypto_engine.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-pw-bot: rejected
+diff --git a/crypto/crypto_engine.c b/crypto/crypto_engine.c
+index 3d07dd5de4fa..c644e20ef04c 100644
+--- a/crypto/crypto_engine.c
++++ b/crypto/crypto_engine.c
+@@ -152,7 +152,9 @@ static void crypto_pump_requests(struct crypto_engine *engine,
+ 	goto retry;
+ 
+ req_err_1:
+-	crypto_request_complete(async_req, ret);
++	local_bh_disable();
++	crypto_finalize_request(engine, async_req, ret);
++	local_bh_enable();
+ 
+ retry:
+ 	if (backlog)
+-- 
+2.47.3
 
