@@ -1,63 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798526640;
-	b=BsP++bcn6jJjAzMJbXLA67WfU2cc6h1s51f+kOV2Ko3GQDDQcmToeJE7Zt7kzZDOuGaM
-	 ploFLPk4mfSx5qlB0tjozV4kxQsq+nczkwLn5PmxypuEtwXwBgt6TA/vPovfOSZv+Amnq
-	 uFYKBEeIpMmgoa/NbZwgnkvPsoT9n0jEHU4EXCoyDfHmWe8gcwXYM1u1WsDxGMFk7Eobz
-	 WhfE7CosTIvG9f3fYMd6yl/V0imo1E+vavG3/e9eK7ZlT4Clw0jTUXDGKJbYNrrysPvF5
-	 js/84hPs1u4GGbyKhNq8JjVyMiOkFE3EveGGIAodsbMQz74GAErPqVffCdT3TqUskBw==
+	t=1798526769;
+	b=sC2ld0GKHQ4rQ3cFs31aLH7CZDBlEbYUDpWbcyzwkO8QzM6eCBZUQ8Et8z99yJY3MybX
+	 Av8N+w9KkwIJ64JlRRMdgCuXKyYG3CTexTbMVEy5rrsghW7i5NlHTZPPu+caoPOGu2LOo
+	 2UaLDYbTNoE0dLV9RIFfumpBSeZDq0HGSS6zVafLIygWMNoqbq36onWDf5v84/JePH4ZV
+	 nbcir1gjnxunwsYlC/EUj8mDXfky/2Z4kNLLqTF267vjEU4qMILnFNGTYv60ivBRnQg4N
+	 yoQY3VJZVJas4znYj7oBiyKUQnCSoF567iW9V47rY7v7527NJ7lq5q+2xoWRc20V8cw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798526640;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=5kjipcNqfrI1JhKxPzulFm9BdIVtEuwyKU21ddx91Y4=;
-	b=Aj7tE38Z1RUMHcZSDrQrqgjNqY6HdF4Dy4IRzM26WK2q15nWAzkdyFzlajLYZHapGeLh
-	 WciwuSgwm8VV8JoVP512L8E8xrbg7/0IGOv6mxGMpNDk2fPlvLRTEZj2VVVOplyUJytJ0
-	 0JF08X2zyItdbEsb6XvwV7NRh4RLVjp2Mf8G+Qu237177l62drrX5tnFO6xV24QuYHGd5
-	 7AfZ18eWIfIZZlb0N7MHGdKVy7uXojSYBp0WVl6nKhF4qtXPanURZ3CfSYrf7dACk14uZ
-	 KL80Ibfqgdc+A8p0n4m3BR1UJBzAgmPsj6Aeb7sK7R3KVPei66cOahTB9nASMNX+fjA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798526769;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=hE8ECq9lZ+2cHM7959ylanwDQe36C5U6dowRTCuAv28=;
+	b=LafWOWJ2okBt7u9GfeCYWY9iUid4VtMX7OkRMH70YRv7I/bs+6ixw+brwPH8b9daxfFi
+	 M3hf0ImtLNUgiYm7eoLqe4nogcgOYJjrbARVRvKBys85P0g3bpHF/IMjOwvDfmgfD18rU
+	 pTCbPI0vOIFNdCedtjvkvuHrsntSeq3rJY6MmwhbaqEI59HEt2mvUwua2Z4vLYoxzC3A3
+	 cFrunpASwYE0DQlIrWRYzXYXYTiVi9rIpM2mpy4daM6TuMZC+Mz36eyJKzDsVBUQqshNS
+	 v6YQ+tMHR1PiOAJ7YLc3XhDOeCoHNiAGb/YDs4T9jRNt0IQJs9YMshEyVrT7E+eeyFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="E/WoctEy";
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KhLXD8an;
+	arc=none smtp.remote-ip=209.85.210.181
+Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 040D4606A31F;
-	Tue, 29 Dec 2026 06:43:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 040D4606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EFD0606A31F
+	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 06:46:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EFD0606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=E/WoctEy
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=5k
-	jipcNqfrI1JhKxPzulFm9BdIVtEuwyKU21ddx91Y4=; b=E/WoctEyYWlGSPro5X
-	/c8yRm9DPP/yRIPDQsk7N3cYtzTD9AjijdTbQWUt6egrm3q5Czr/sxOgpvMpRUYT
-	M3yV69Y1g198EUVMuZNUvCTs3ddKOZIK4xBWfXCx0QClMLZXVeu1/FL9MOSXBgKU
-	jVBnJW9UA5/WXDxJdZNlAQTXc=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzsmtp2 (Coremail) with SMTP id PSgvCgD3MAh4VjNrDrz3Ng--.36029S2;
-	Tue, 29 Dec 2026 14:43:05 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: "Anthony L . Nguyen" <anthony.l.nguyen@intel.com>,
-	Przemyslaw Kitszel <przemyslaw.kitszel@intel.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	intel-wired-lan@lists.osuosl.org,
-	netdev@vger.kernel.org,
-	stable@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net v4] e1000e: close interface if reopen fails after offline self-test
-Date: Tue, 29 Dec 2026 14:43:02 +0800
-Message-ID: <20261229064302.2200260-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KhLXD8an
+Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8b4c8b51b58so3974363b3a.1
+        for <stable@vger.kernel.org>; Mon, 28 Dec 2026 22:46:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798526769; x=1799131569; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=hE8ECq9lZ+2cHM7959ylanwDQe36C5U6dowRTCuAv28=;
+        b=KhLXD8anddHFT/G+sAubTruOrw5WH2ZRUvkzbFSQE6aqhbhf9a2iq38cQ0rvbvTBqq
+         jWBsZqJ29H38dyvIhr85Gu7dnD28rtP4bxuVpx8Bx7OcZ7VUMfWEuA3OLpbX8vKQw877
+         3DbsaKZuCs5i/Ff0hlw+eie16M01kuEqUy0iZvjGX09yv8Y6l5e/nVCfuRYPL9NVAsIJ
+         dLif3S2mBBCUP3zEtJj+Nav3PHBMIzg1mN7FjlsWEYpRe0+uvJJK17P9+AG51K5yVnxQ
+         T8TKW7M0M+mtIsJ4skMnYSeEtDMuo73Mr7KFJKqDMHh2I7/VOjLjuV7KgbLf9uvtMknK
+         IPMg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798526769; x=1799131569;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=hE8ECq9lZ+2cHM7959ylanwDQe36C5U6dowRTCuAv28=;
+        b=IxhoRhYe1sD7XUFqZncqIIiWqPko3G1qeMGPF8qV3KOG6pjqAEJNsmSS5NY492mqma
+         ORh6JcE4gcRAmJCX2ZZQdB8cGpCCs6IhNyD08Dk4GPtM1ZJXHFryr/yI+vpuZC6uG7ko
+         6UDezPCPoK/Z4uUC5zjYpGIDJw0Zxq0J+TiB0llPROLdO0JAa6BpA3o9mFbskKjxKQLf
+         K4/9fakz/+n+rOoHuTQ/2APgCIq4TaJRWk5enOftf8eKiFM63DvAOqA8T0z99BJw2fw5
+         3NDvlJIedcDbTuOakH92yR2hEdp+8d9nBcl7FF119aVSXnztM8nwOlDHFFn7oEjnJfLR
+         vF9w==
+X-Forwarded-Encrypted: i=1; AL+hErFa5osZLsVcp7qlVnvHXzCLWzDS9gl+hNfeVVg94mZby5jC22wi9rCJMTwLt/fFNjWQnErgKos=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGM1R7Ki4QC8DZvmFVyIq/jt74v8VWBEp+LZoTrSbOpgNvPniLI
+	Y3bjNTH+h0B8kYWuMx7AaljXddIG2DBa6eR+7+19J5zUQyHNZNmg+yQG
+X-Gm-Gg: AZFdTZf5mS9HVh8n3uzKO+Q+CgOSl/SctZ0Fh03ytY9+3uOsaux9jvNTqPWBmepc/5y
+	On4CZgy6Go29r/BoQN0kI13ibf15cKXtrEmtal+gbQZzU+yF5uthNA6+wmqlLEgqujEyeKEhDQx
+	QtNUYmIS/3lx3R5cLnszq5UiClAo3memAS/NrHhE36mtiOaI6I4d7zeHjoXaHGUZgajTOL04F7t
+	12ZexlDzdP6SyHhJyFc2LMW2DX8V4tn0cLchqBn95ARvuHwgSbF3igGiHguY7r4YyPWvx5i4WB1
+	sZvdspNV1UH62DjmXnkpWu5m9WxowN0zcIgU/HboqC0iUAWbE7QpnIOQTyLvvtrJnU6czEuvzkO
+	g4T9DRdZalStLBLnTX20aNxa33GqCqGrjLKle4cpSoh0J7IybpGsw7yxbnjg98HEd4y4ar4s1Rs
+	ak/EFthmA2rKjDNJzneXDAS6Fgfeg8BPce0TA7k8SlWlehWnSRCKQ2YPpU9ObjKz16LF9G1PZ9i
+	6+CAiI2aPC0hlpcorS6aeLzZLMY5Gli535VlBpog9WamgGe3IMu3WyK7JO+x6yXgxVPBQEXTQSl
+	p4kzq0TctQLwBjPxwM14DuBnPEwQ+23U047NqofrLCUm0iZyAiPicLsB2ghftFHunln1C3SOPCo
+	t31ZuY4VkHB6R
+X-Received: by 2002:a05:6a00:f0e:b0:8f2:44e3:c23 with SMTP id d2e1a72fcca58-8f274c0eb86mr17287917b3a.3.1798526768619;
+        Mon, 28 Dec 2026 22:46:08 -0800 (PST)
+Received: from anon-laptop ([2401:4900:8901:5abd:e8c9:f171:1951:c115])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246097ed7sm21622283b3a.7.2026.12.28.22.46.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 22:46:08 -0800 (PST)
+From: Wahid Khan <wahidzk0091@gmail.com>
+To: linkinjeon@kernel.org
+Cc: hyc.lee@gmail.com,
+	liubaolin12138@163.com,
+	ntfs@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Wahid Khan <wahidzk0091@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] ntfs: free an inode's name only after it is unhashed
+Date: Tue, 29 Dec 2026 12:16:01 +0530
+Message-ID: <20261229064602.2823059-1-wahidzk0091@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -68,202 +100,98 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PSgvCgD3MAh4VjNrDrz3Ng--.36029S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW3AF1UKryUWrW3Xr48GF4kJFb_yoWfWry5pF
-	4UK3yDtrs5trnFqwn7Xa18GF95Aa1xJa95GF43u3sI9a45J3WrKrWxKFWj9F4Uuws7Xry7
-	Krn8Z3WxCF1DA3JanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jbKsbUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7Rpbq2szVnpmUQAA3E
 
-In e1000_diag_test(), the offline self-test calls e1000e_close()
-directly (keeping IFF_UP and netif_running() set so routes and
-addresses survive a normal self-test) and later calls e1000e_open()
-without checking its return value.
+__ntfs_clear_inode() frees ni->name from ->evict_inode, while the inode
+is still hashed. A concurrent lookup of an attribute of the same base
+inode runs ntfs_test_inode() on it before it looks at I_FREEING, and
+compares the freed name:
 
-If e1000e_open() fails, rings are left freed (and on err_req_irq the
-PM QoS request is also removed), IRQs remain released (from the initial
-self-test close or IRQ setup failure), and NAPI remains disabled, while
-IFF_UP and netif_running() remain set. A subsequent e1000e_close() (from
-ifdown, unregister_netdev(), or another offline self-test) or other
-netif_running()-gated paths (e1000_set_ringparam(), e1000_change_mtu(),
-e1000e_reinit_locked(), suspend) then call e1000e_down() on an
-already-closed adapter: hanging in napi_synchronize() under RTNL on SMP,
-faulting in e1000_clean_tx_ring()/e1000_clean_rx_ring() on !SMP
-(use-after-free on dangling buffer_info or NULL dereference), and
-double-tearing down IRQs, NAPI, and PM QoS.
+  BUG: KASAN: slab-use-after-free in ntfs_ucsncasecmp+0x188/0x1c0
+  Read of size 2 at addr ffff888005485c00 by task init/85
+  Call Trace:
+   ntfs_ucsncasecmp+0x188/0x1c0
+   ntfs_names_are_equal+0x68/0x140
+   ntfs_test_inode+0x410/0x530
+   find_inode+0x1b1/0x900
+   ilookup5_nowait+0x84/0xc0
+   ilookup5+0xa9/0x160
+   iget5_locked+0x33/0xa0
+   ntfs_attr_iget+0x12e/0x2e00
+   ntfs_ioctl_stream+0xeca/0x1870
 
-Check the return value of e1000e_open() in e1000_diag_test(). On
-failure, mark ETH_TEST_FL_FAILED, call netif_close() under the RTNL
-lock already held by dev_ethtool() (rather than dev_close(), since
-dev_ethtool() already calls netdev_lock_ops()) so IFF_UP and
-netif_running() are cleared, set if_running = false, and log the error
-after netif_close() so the new e_err() cannot trigger e1000_netpoll()
-before netif_close() disables netpoll. Setting if_running = false lets
-execution fall through to the existing if (!if_running) block at the
-end of e1000_diag_test(), which runs e1000e_reset() with
-!netif_running() to power down the PHY and handles AMT hardware control
-release (if FLAG_HAS_AMT is set) after netif_close() instead of calling
-e1000e_release_hw_control() directly before netif_close(). (Note: on
-err_req_irq, the pre-existing e1000e_open() unwind still calls
-e1000e_release_hw_control() before returning. On stable trees without
-netif_close(), such as v6.12 and older, use dev_close() under RTNL
-instead.)
+  Freed by task 1:
+   kfree+0x1b7/0x550
+   __ntfs_clear_inode+0x1a5/0x210
+   ntfs_evict_big_inode+0x201/0x10b0
+   evict+0x362/0xa00
+   prune_icache_sb+0x185/0x2b0
 
-Track open state with __E1000_OPEN (set at the end of e1000e_open(),
-tested and cleared at the start of e1000e_close()) so the ndo_stop()
-callback invoked by netif_close() becomes a safe no-op when
-e1000e_open() already unwound, without interfering with suspend/resume
-or reset paths where __E1000_DOWN is set while rings, NAPI, and PM QoS
-remain active. Update the e1000e_close() kernel-doc accordingly, and
-clear ring->buffer_info to NULL after vfree() in
-e1000e_setup_tx_resources() and e1000e_setup_rx_resources() error paths.
+An unprivileged user with write access to one file can hit this with the
+default mount options by creating and removing named streams with the
+stream ioctls while inodes are reclaimed.
 
-Found by LLM-assisted static analysis. Compile-tested with W=1 on
-x86_64; runtime-tested on v3 in QEMU (x86_64 SMP, -device e1000e,
-KASAN + lockdep) with clean and fault-injected modules prior to moving
-e_err() after netif_close(); not tested on real Intel hardware.
+Free the name in ->free_inode instead, which runs after the inode is
+unhashed and an RCU grace period has passed. Set name and name_len at
+allocation, as ->free_inode also sees inodes that were never set up.
 
-Fixes: d5ea45da1f04 ("e1000e: call ndo_stop() instead of dev_close() when running offline selftest")
+On ntfs-next with KASAN a reproducer reported this 663 times in one run
+without the patch, and not at all in two runs with it (the
+ntfs_writepages() fix was also applied in those).
+
+Fixes: 1e9ea7e04472 ("Revert "fs: Remove NTFS classic"")
 Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
+Signed-off-by: Wahid Khan <wahidzk0091@gmail.com>
 ---
-Changes in v4:
-- Move e_err() after netif_close() and if_running = false so the new
-  error log cannot invoke e1000_netpoll() before netif_close() disables
-  netpoll (reported by Sashiko AI review [High]; the pre-existing
-  offline self-test netpoll window itself is left for a separate fix).
-- Move the v6.12/older stable backport note (dev_close() under RTNL)
-  above the --- line into the permanent commit message (noted by
-  Sashiko AI review [Low]).
-- Update the e1000e_close() kernel-doc to document the early return
-  when __E1000_OPEN is clear (noted by Sashiko AI review [Low]).
-- v3: https://lore.kernel.org/r/20261224090628.230682-1-zihengw03@163.com
+ fs/ntfs/inode.c | 22 ++++++++++++++--------
+ 1 file changed, 14 insertions(+), 8 deletions(-)
 
-Changes in v3:
-- Remove the premature e1000e_release_hw_control() call before
-  netif_close() and set if_running = false after netif_close() so the
-  existing if (!if_running) block powers down the PHY via
-  e1000e_reset() with !netif_running() and releases AMT control after
-  netif_close() completes (reported by Sashiko AI review [Medium]).
-- v2: https://lore.kernel.org/r/20261220084649.83189-1-zihengw03@163.com
-
-Changes in v2:
-- Fix the root cause by checking e1000e_open() failure in
-  e1000_diag_test(), calling netif_close(), and gating e1000e_close()
-  on __E1000_OPEN instead of only adding NULL guards in ring free
-  helpers (reported by Sashiko AI review).
-- Keep buffer_info = NULL cleanup on ring setup error paths, update the
-  crash-site description accurately, and point Fixes: to d5ea45da1f04.
-- Leave the pre-existing e1000e_open() err_req_irq RX-disable-before-
-  free ordering issue for a separate patch.
-- v1: https://lore.kernel.org/r/20261214132621.227871-1-zihengw03@163.com
-
-QEMU (x86_64 SMP, -device e1000e, KASAN + lockdep) runtime test
-details from v3 (zero KASAN, lockdep, or oops reports):
-- Unmodified v3 module: up -> offline self-test (IFF_UP=1) -> down ->
-  up -> down -> rmmod (PASS).
-- Fault-injected v3 module (failing e1000e_open() at err_setup_tx,
-  err_setup_rx, and err_req_irq): offline self-test marked
-  ETH_TEST_FL_FAILED and cleared IFF_UP=0 in all 3 cases; follow-up
-  ifdown, sringparam, MTU 1400/1500, second offline self-test, re-up,
-  and rmmod all succeeded; e1000_power_down_phy() ran under
-  !netif_running() (PHY_POWERDOWN_CALLS=8 across the test sequence).
-
- drivers/net/ethernet/intel/e1000e/e1000.h   |  3 ++-
- drivers/net/ethernet/intel/e1000e/ethtool.c | 13 +++++++++++--
- drivers/net/ethernet/intel/e1000e/netdev.c  | 11 ++++++++++-
- 3 files changed, 23 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/net/ethernet/intel/e1000e/e1000.h b/drivers/net/ethernet/intel/e1000e/e1000.h
-index 63ebe00376f5..aa45c615352e 100644
---- a/drivers/net/ethernet/intel/e1000e/e1000.h
-+++ b/drivers/net/ethernet/intel/e1000e/e1000.h
-@@ -476,7 +476,8 @@ enum e1000_state_t {
- 	__E1000_TESTING,
- 	__E1000_RESETTING,
- 	__E1000_ACCESS_SHARED_RESOURCE,
--	__E1000_DOWN
-+	__E1000_DOWN,
-+	__E1000_OPEN
- };
- 
- enum latency_range {
-diff --git a/drivers/net/ethernet/intel/e1000e/ethtool.c b/drivers/net/ethernet/intel/e1000e/ethtool.c
-index 6f45a37b17d4..f0e1fe3cd8e8 100644
---- a/drivers/net/ethernet/intel/e1000e/ethtool.c
-+++ b/drivers/net/ethernet/intel/e1000e/ethtool.c
-@@ -1854,8 +1854,17 @@ static void e1000_diag_test(struct net_device *netdev,
- 		e1000e_reset(adapter);
- 
- 		clear_bit(__E1000_TESTING, &adapter->state);
--		if (if_running)
--			e1000e_open(netdev);
-+		if (if_running) {
-+			int err = e1000e_open(netdev);
-+
-+			if (err) {
-+				eth_test->flags |= ETH_TEST_FL_FAILED;
-+				netif_close(netdev);
-+				if_running = false;
-+				e_err("Failed to reopen interface after offline test: %d\n",
-+				      err);
-+			}
-+		}
- 	} else {
- 		/* Online tests */
- 
-diff --git a/drivers/net/ethernet/intel/e1000e/netdev.c b/drivers/net/ethernet/intel/e1000e/netdev.c
-index 6f85dab5c55c..75c329d6e665 100644
---- a/drivers/net/ethernet/intel/e1000e/netdev.c
-+++ b/drivers/net/ethernet/intel/e1000e/netdev.c
-@@ -2370,6 +2370,7 @@ int e1000e_setup_tx_resources(struct e1000_ring *tx_ring)
- 	return 0;
- err:
- 	vfree(tx_ring->buffer_info);
-+	tx_ring->buffer_info = NULL;
- 	e_err("Unable to allocate memory for the transmit descriptor ring\n");
- 	return err;
- }
-@@ -2422,6 +2423,7 @@ int e1000e_setup_rx_resources(struct e1000_ring *rx_ring)
+diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
+index d9020302481..33b23d66a99 100644
+--- a/fs/ntfs/inode.c
++++ b/fs/ntfs/inode.c
+@@ -373,6 +373,8 @@ struct inode *ntfs_alloc_big_inode(struct super_block *sb)
+ 		ni->state = 0;
+ 		ni->type = 0;
+ 		ni->mft_no = 0;
++		ni->name = NULL;
++		ni->name_len = 0;
+ 		return VFS_I(ni);
  	}
- err:
- 	vfree(rx_ring->buffer_info);
-+	rx_ring->buffer_info = NULL;
- 	e_err("Unable to allocate memory for the receive descriptor ring\n");
- 	return err;
- }
-@@ -4734,6 +4736,8 @@ int e1000e_open(struct net_device *netdev)
+ 	ntfs_error(sb, "Allocation of NTFS big inode structure failed.");
+@@ -381,7 +383,18 @@ struct inode *ntfs_alloc_big_inode(struct super_block *sb)
  
- 	e1000e_trigger_lsc(adapter);
- 
-+	set_bit(__E1000_OPEN, &adapter->state);
-+
- 	return 0;
- 
- err_req_irq:
-@@ -4759,7 +4763,9 @@ int e1000e_open(struct net_device *netdev)
-  * The close entry point is called when an interface is de-activated
-  * by the OS.  The hardware is still under the drivers control, but
-  * needs to be disabled.  A global MAC reset is issued to stop the
-- * hardware, and all transmit and receive resources are freed.
-+ * hardware, and all transmit and receive resources are freed.  If the
-+ * interface is not open (__E1000_OPEN is clear), this returns 0
-+ * immediately without touching hardware or resources.
-  **/
- int e1000e_close(struct net_device *netdev)
+ void ntfs_free_big_inode(struct inode *inode)
  {
-@@ -4767,6 +4773,9 @@ int e1000e_close(struct net_device *netdev)
- 	struct pci_dev *pdev = adapter->pdev;
- 	int count = E1000_CHECK_RESET_COUNT;
- 
-+	if (!test_and_clear_bit(__E1000_OPEN, &adapter->state))
-+		return 0;
+-	kmem_cache_free(ntfs_big_inode_cache, NTFS_I(inode));
++	struct ntfs_inode *ni = NTFS_I(inode);
 +
- 	while (test_bit(__E1000_RESETTING, &adapter->state) && count--)
- 		usleep_range(10000, 11000);
++	/*
++	 * ntfs_test_inode() compares the name of an inode that is being
++	 * evicted until it is unhashed, so free it only here, after that and
++	 * an RCU grace period.
++	 */
++	if (ni->name_len && ni->name != I30 &&
++	    ni->name != reparse_index_name &&
++	    ni->name != objid_index_name)
++		kfree(ni->name);
++	kmem_cache_free(ntfs_big_inode_cache, ni);
+ }
  
+ static int ntfs_non_resident_dealloc_clusters(struct ntfs_inode *ni)
+@@ -2451,13 +2464,6 @@ static void __ntfs_clear_inode(struct ntfs_inode *ni)
+ 		kvfree(ni->attr_list);
+ 		ni->attr_list = NULL;
+ 	}
+-
+-	if (ni->name_len && ni->name != I30 &&
+-	    ni->name != reparse_index_name &&
+-	    ni->name != objid_index_name) {
+-		WARN_ON(!ni->name);
+-		kfree(ni->name);
+-	}
+ }
+ 
+ void ntfs_clear_extent_inode(struct ntfs_inode *ni)
 -- 
-2.43.0
-
-base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
+2.53.0
 
