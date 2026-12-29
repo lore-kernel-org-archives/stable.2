@@ -1,102 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798526256;
-	b=cifyTLQTH1ca0mE2stbR5Gyny+zBW115GKhhGUfCIPHqBJ9yb0MPM+gFQpvFclkfMCnN
-	 Yqi5SVZSpPsqzncNlZ/uHg9FfY/1xBgXiKXcSE0nJTvsnjW5Iv0eTeljeeOpuHSCTWHL/
-	 oyJ3NjWIwDi4atHZRujK96DzVSjtsiBRVLO5TRtdPNbjga9wL6McA5ZCSgoSQCd4+1ONt
-	 0ahicrcL5EFkQxsaeTi0vseGnx6wRvTVyc1qMbMdSunCnsEHGDqWKflbb0/VRJyMPqbzi
-	 V76Czean0tddqiwLF8E0qcy/AyDt5IYYHnkY87+J37mGeQS/uGH2k3Z1NJVo1L10log==
+	t=1798526640;
+	b=BsP++bcn6jJjAzMJbXLA67WfU2cc6h1s51f+kOV2Ko3GQDDQcmToeJE7Zt7kzZDOuGaM
+	 ploFLPk4mfSx5qlB0tjozV4kxQsq+nczkwLn5PmxypuEtwXwBgt6TA/vPovfOSZv+Amnq
+	 uFYKBEeIpMmgoa/NbZwgnkvPsoT9n0jEHU4EXCoyDfHmWe8gcwXYM1u1WsDxGMFk7Eobz
+	 WhfE7CosTIvG9f3fYMd6yl/V0imo1E+vavG3/e9eK7ZlT4Clw0jTUXDGKJbYNrrysPvF5
+	 js/84hPs1u4GGbyKhNq8JjVyMiOkFE3EveGGIAodsbMQz74GAErPqVffCdT3TqUskBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798526256;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=AdRo7uIMdC3dGeeVANEthsmkgNLYvpGTwxVGikZnKfg=;
-	b=Wjxpl2ACbjapNL8dwuKJPcSelTmrCfLGidy4sTnqoi/HbUaMRk6GxztN+eOwVNGPCQ7l
-	 ybdm7oId8cm5Y9uYaa6FXyQa2VGfFvcLSwc+Lu9t2a3Ykc7tmohOL/HUh6Y27MRQ9JwEB
-	 rk8QVHInIMdQp5ShMn7NVbEf2wYJ9ojznO14JwGQF/yfhGS653WLYA+jt8qU+Y/VAo6VJ
-	 bW9cQm7NnSsIUkMrtX7gMbAnfcTiSgd+cJM3DKpmYX0HJY89Vx4VcWuo7bZ/YBr/kwFsn
-	 8yR+HGtn/ySdocsngh+OCmmAzhhu1KOZUkoTv4vQhnZnev+mHPJf7pq2JoUE3J+Cy0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798526640;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=5kjipcNqfrI1JhKxPzulFm9BdIVtEuwyKU21ddx91Y4=;
+	b=Aj7tE38Z1RUMHcZSDrQrqgjNqY6HdF4Dy4IRzM26WK2q15nWAzkdyFzlajLYZHapGeLh
+	 WciwuSgwm8VV8JoVP512L8E8xrbg7/0IGOv6mxGMpNDk2fPlvLRTEZj2VVVOplyUJytJ0
+	 0JF08X2zyItdbEsb6XvwV7NRh4RLVjp2Mf8G+Qu237177l62drrX5tnFO6xV24QuYHGd5
+	 7AfZ18eWIfIZZlb0N7MHGdKVy7uXojSYBp0WVl6nKhF4qtXPanURZ3CfSYrf7dACk14uZ
+	 KL80Ibfqgdc+A8p0n4m3BR1UJBzAgmPsj6Aeb7sK7R3KVPei66cOahTB9nASMNX+fjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Wf3/9yxA";
-	arc=none smtp.remote-ip=209.85.215.180
-Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="E/WoctEy";
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6E19606A68C
-	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 06:37:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6E19606A68C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 040D4606A31F;
+	Tue, 29 Dec 2026 06:43:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 040D4606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wf3/9yxA
-Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-ce1b8d16c31so2644717a12.1
-        for <stable@vger.kernel.org>; Mon, 28 Dec 2026 22:37:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798526255; x=1799131055; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=AdRo7uIMdC3dGeeVANEthsmkgNLYvpGTwxVGikZnKfg=;
-        b=Wf3/9yxAQU/CTErVZxPQLf2rFdRjNjD/Ln+0m9NXZ4+mZgn86PUPxDGgKwX1lnAaAl
-         pUVQHLe77cIILur4apKom8QMiDC9Gf4NSm5SFTxCV1MqAonxq/M87D+zWimYzY5qYj9U
-         GDT4NHVBJKPZ8XRU6muFYV5/o2DvWpp1WxDyrxUVPkU7EuXtO2ijZQgIVTW/GZ7JO7IT
-         jcxvXjqTV8PMHiAXiutiZwhtH58pliU4GRhx4IbQO39HvBuHrCEXf8oQ2g57hW1TJIWK
-         8q9kVXjipO0BwpO5gkWjsQ/yPhf+9KrJfm3kICJGtekTdeaWPzgH/8PqrEHLdAQHJVNI
-         mKIw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798526255; x=1799131055;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AdRo7uIMdC3dGeeVANEthsmkgNLYvpGTwxVGikZnKfg=;
-        b=pukYFyL/rsRJtECG4oH3mNt7CdwQpjhWECiehdefs6Rad5vxXgsH+t5K4FiZMXnjdz
-         jSrNWmgspEETR2pU81eEyQG2BmfK2luPqn+StgSw33DZWjmNPzOVAk5rxxG9rBHBRBqK
-         YEN2Ekxwey5HiiEX2FafhmUYFZi4nkiJrEVu/VAmD1EHj3fmgn98AS86PtEWVVXihQnX
-         VCCEgHq5QVbVPNvITSNYVFdlDtO82BTUHZoWnFA9CVfAxtVsC+c1uguhRLVS2YMbXr4O
-         VM2/T0fAbKxwxTdEClZilMLnCip47cUgHzUPivt/sTZAmzCFPdIaz5GQEYZEJWfOREXC
-         fxiQ==
-X-Forwarded-Encrypted: i=1; AL+hErHT+vl3BHueF1nXD/V7DmdF4Nqp/S+n+3munIH66eYFsx1EFrTSTf33ZOG6YFTDjfqQ/xkailY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHmpGZquAMBS3wixzKTLbVu6/4tOXxEhMj+x0um8xNNBWs1GDtK
-	peqswWU4vqE+V647I119PdZQCc/zN9QUC6qDfgQv7kQgYcQ++/sXC/RO
-X-Gm-Gg: AZFdTZfyXDpQPMgJAp0k2cgNtXqIVT815qmpVa2regEiLzsdQVlfn4CSjve2cfdBzg+
-	1oY1dogJKkP3iNSfhymPGqu9bKS9qXyCnk9mXHXZ+qGGvYMwMzcwbgKwVXVVaDfKvK13NKL+/r4
-	m3YB+sKO7sH6tEPjSNEUhW1nUxRHcZpAQEhavUbGbOzw70K2M/ZAhAWosovqKd4eKSxSgaWR6j8
-	j2OB8hlHwiFnAuYZRjuIcRD38iT9wMhgBW2Pk/Fh+veB0p3Gpam/UXJPODZ3Joybig4xcfVIijX
-	JT8ooYmN+SvkXRZnH9aq48Gh989QYZGLpkapgGv1frYq6+dYLN8wTPyi347+TpwmxWZG/BvgO1w
-	65BkJQbiS3bgld7B7ZTpLD/rOOHYYRkpye0mxfv9NYqgS6b7ymwDJ8N6PZj9Afx/Ydh6ukIGRrF
-	a3t5ToJSbYMHBKzHS6sq3OCWnerA6LI9eEn7p6CrzX4pJjPmcGrM25Lb7U62Rz6wte0EV6TVueI
-	x5Zb4c0dOKC/j7eGCklFFzBwPuDoScTQHenm8BSy+ut7e1pvk3f2e96S1+ZhywREvy5jXzo82KP
-	byrnxXQ+c54uNLBuhyycTB3lPo9j/qiPmJ9WPHOkORMy9s/8f3kvkUrdX8U8EfKiOmpoC7cdqHA
-	KohwF0TOdoQZ149Aavjxq5HzZPQNtPwI0SWZd3BuNMgnH7Pj3SU9Tzn+CTc96Nd2S6Uue05U/Xt
-	7oZip2OQuN8d39Jj14P7D9S98iFlz/v+E59AoPaiIsFnjYSBH1qmyPJIFH5237O9CzZgk=
-X-Received: by 2002:a17:90b:180c:b0:3b4:a923:a4e1 with SMTP id 98e67ed59e1d1-3bbbb9da875mr17088680a91.54.1798526254751;
-        Mon, 28 Dec 2026 22:37:34 -0800 (PST)
-Received: from spark-da2e.tail8e743c.ts.net ([211.105.22.106])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc95d30c93sm8796498a91.12.2026.12.28.22.37.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 22:37:34 -0800 (PST)
-From: Jinmo Yang <jinmo44.yang@gmail.com>
-To: ping.cheng@wacom.com,
-	jason.gerecke@wacom.com,
-	jikos@kernel.org,
-	bentiss@kernel.org
-Cc: killertofu@gmail.com,
-	dmitry.torokhov@gmail.com,
-	linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jinmo Yang <jinmo44.yang@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v3] HID: wacom: serialize mode changes with device removal
-Date: Tue, 29 Dec 2026 06:37:24 +0000
-Message-ID: <20261229063724.61200-1-jinmo44.yang@gmail.com>
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=E/WoctEy
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=5k
+	jipcNqfrI1JhKxPzulFm9BdIVtEuwyKU21ddx91Y4=; b=E/WoctEyYWlGSPro5X
+	/c8yRm9DPP/yRIPDQsk7N3cYtzTD9AjijdTbQWUt6egrm3q5Czr/sxOgpvMpRUYT
+	M3yV69Y1g198EUVMuZNUvCTs3ddKOZIK4xBWfXCx0QClMLZXVeu1/FL9MOSXBgKU
+	jVBnJW9UA5/WXDxJdZNlAQTXc=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzsmtp2 (Coremail) with SMTP id PSgvCgD3MAh4VjNrDrz3Ng--.36029S2;
+	Tue, 29 Dec 2026 14:43:05 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: "Anthony L . Nguyen" <anthony.l.nguyen@intel.com>,
+	Przemyslaw Kitszel <przemyslaw.kitszel@intel.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	intel-wired-lan@lists.osuosl.org,
+	netdev@vger.kernel.org,
+	stable@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net v4] e1000e: close interface if reopen fails after offline self-test
+Date: Tue, 29 Dec 2026 14:43:02 +0800
+Message-ID: <20261229064302.2200260-1-zihengw03@163.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261005035912.910925-1-jinmo44.yang@gmail.com>
-References: <20261005035912.910925-1-jinmo44.yang@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -107,142 +68,202 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PSgvCgD3MAh4VjNrDrz3Ng--.36029S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3AF1UKryUWrW3Xr48GF4kJFb_yoWfWry5pF
+	4UK3yDtrs5trnFqwn7Xa18GF95Aa1xJa95GF43u3sI9a45J3WrKrWxKFWj9F4Uuws7Xry7
+	Krn8Z3WxCF1DA3JanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jbKsbUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7Rpbq2szVnpmUQAA3E
 
-A mode change on one interface stops and re-registers both the pen
-and the touch interfaces. Removing the other interface only cancels
-its own work. The worker can therefore keep using that interface
-after HID core releases the driver's devres group.
+In e1000_diag_test(), the offline self-test calls e1000e_close()
+directly (keeping IFF_UP and netif_running() set so routes and
+addresses survive a normal self-test) and later calls e1000e_open()
+without checking its return value.
 
-KASAN reported a slab-use-after-free in wacom_mode_change_work()
-when removing the touch interface after the pen worker had read the
-sibling pointers. A reference on the HID device alone would still
-allow the driver's private data to be freed on unbind.
+If e1000e_open() fails, rings are left freed (and on err_req_irq the
+PM QoS request is also removed), IRQs remain released (from the initial
+self-test close or IRQ setup failure), and NAPI remains disabled, while
+IFF_UP and netif_running() remain set. A subsequent e1000e_close() (from
+ifdown, unregister_netdev(), or another offline self-test) or other
+netif_running()-gated paths (e1000_set_ringparam(), e1000_change_mtu(),
+e1000e_reinit_locked(), suspend) then call e1000e_down() on an
+already-closed adapter: hanging in napi_synchronize() under RTNL on SMP,
+faulting in e1000_clean_tx_ring()/e1000_clean_rx_ring() on !SMP
+(use-after-free on dangling buffer_info or NULL dereference), and
+double-tearing down IRQs, NAPI, and PM QoS.
 
-Serialize mode changes with the entire removal sequence. Taking the
-mutex after hid_hw_stop() would allow the worker to start the device
-again and rearm init_work behind the removal path's back.
+Check the return value of e1000e_open() in e1000_diag_test(). On
+failure, mark ETH_TEST_FL_FAILED, call netif_close() under the RTNL
+lock already held by dev_ethtool() (rather than dev_close(), since
+dev_ethtool() already calls netdev_lock_ops()) so IFF_UP and
+netif_running() are cleared, set if_running = false, and log the error
+after netif_close() so the new e_err() cannot trigger e1000_netpoll()
+before netif_close() disables netpoll. Setting if_running = false lets
+execution fall through to the existing if (!if_running) block at the
+end of e1000_diag_test(), which runs e1000e_reset() with
+!netif_running() to power down the PHY and handles AMT hardware control
+release (if FLAG_HAS_AMT is set) after netif_close() instead of calling
+e1000e_release_hw_control() directly before netif_close(). (Note: on
+err_req_irq, the pre-existing e1000e_open() unwind still calls
+e1000e_release_hw_control() before returning. On stable trees without
+netif_close(), such as v6.12 and older, use dev_close() under RTNL
+instead.)
 
-Disable our own work before taking the mutex so that we can wait for
-a running worker without deadlocking and subsequent reports cannot
-queue it again. Check for missing shared data in case a previous
-attempt to re-register the interface failed.
+Track open state with __E1000_OPEN (set at the end of e1000e_open(),
+tested and cleared at the start of e1000e_close()) so the ndo_stop()
+callback invoked by netif_close() becomes a safe no-op when
+e1000e_open() already unwound, without interfering with suspend/resume
+or reset paths where __E1000_DOWN is set while rings, NAPI, and PM QoS
+remain active. Update the e1000e_close() kernel-doc accordingly, and
+clear ring->buffer_info to NULL after vfree() in
+e1000e_setup_tx_resources() and e1000e_setup_rx_resources() error paths.
 
-Fixes: 4082da80f46a ("HID: wacom: generic: add mode change touch key")
+Found by LLM-assisted static analysis. Compile-tested with W=1 on
+x86_64; runtime-tested on v3 in QEMU (x86_64 SMP, -device e1000e,
+KASAN + lockdep) with clean and fault-injected modules prior to moving
+e_err() after netif_close(); not tested on real Intel hardware.
+
+Fixes: d5ea45da1f04 ("e1000e: call ndo_stop() instead of dev_close() when running offline selftest")
 Cc: stable@vger.kernel.org
-Signed-off-by: Jinmo Yang <jinmo44.yang@gmail.com>
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
 ---
-Thanks for the review, Jason. I've rebased v3 on HID for-next and
-used disable_work_sync() as you suggested. It prevents requeueing
-during removal, so the second cancellation in v2 is no longer needed.
+Changes in v4:
+- Move e_err() after netif_close() and if_running = false so the new
+  error log cannot invoke e1000_netpoll() before netif_close() disables
+  netpoll (reported by Sashiko AI review [High]; the pre-existing
+  offline self-test netpoll window itself is left for a separate fix).
+- Move the v6.12/older stable backport note (dev_close() under RTNL)
+  above the --- line into the permanent commit message (noted by
+  Sashiko AI review [Low]).
+- Update the e1000e_close() kernel-doc to document the early return
+  when __E1000_OPEN is clear (noted by Sashiko AI review [Low]).
+- v3: https://lore.kernel.org/r/20261224090628.230682-1-zihengw03@163.com
 
-I also implemented and tested a shared mode_change_work. As you
-anticipated, the changes went beyond moving the work item. The
-worker releases both interfaces' input resources while it runs,
-so the shared data has to outlive those resources. Removing one
-interface must also leave the work item available to its sibling.
-My prototype held a reference per bound interface and drained the
-work only when the last reference was dropped.
+Changes in v3:
+- Remove the premature e1000e_release_hw_control() call before
+  netif_close() and set if_running = false after netif_close() so the
+  existing if (!if_running) block powers down the PHY via
+  e1000e_reset() with !netif_running() and releases AMT control after
+  netif_close() completes (reported by Sashiko AI review [Medium]).
+- v2: https://lore.kernel.org/r/20261220084649.83189-1-zihengw03@163.com
 
-Keeping the shared data alive across mode changes also meant
-deciding which state to preserve. I saw two regressions in UHID
-tests of that prototype.
+Changes in v2:
+- Fix the root cause by checking e1000e_open() failure in
+  e1000_diag_test(), calling netif_close(), and gating e1000e_close()
+  on __E1000_OPEN instead of only adding NULL guards in ring free
+  helpers (reported by Sashiko AI review).
+- Keep buffer_info = NULL cleanup on ring setup error paths, update the
+  crash-site description accurately, and point Fixes: to d5ea45da1f04.
+- Leave the pre-existing e1000e_open() err_req_irq RX-disable-before-
+  free ordering issue for a separate patch.
+- v1: https://lore.kernel.org/r/20261214132621.227871-1-zihengw03@163.com
 
-- After I reattached the touch interface, it was back in direct
-  mode. An auxiliary interface requested indirect mode, but the
-  worker was never queued because the shared request still said
-  indirect. The duplicate check needs to account for the mode of
-  the interfaces being reconfigured.
-- After I muted touch and removed the interface providing the mute
-  switch, the re-registered touch device still advertised the switch
-  and ignored touch input. The driver needs to track whether any
-  remaining interface provides that switch.
+QEMU (x86_64 SMP, -device e1000e, KASAN + lockdep) runtime test
+details from v3 (zero KASAN, lockdep, or oops reports):
+- Unmodified v3 module: up -> offline self-test (IFF_UP=1) -> down ->
+  up -> down -> rmmod (PASS).
+- Fault-injected v3 module (failing e1000e_open() at err_setup_tx,
+  err_setup_rx, and err_req_irq): offline self-test marked
+  ETH_TEST_FL_FAILED and cleared IFF_UP=0 in all 3 cases; follow-up
+  ifdown, sringparam, MTU 1400/1500, second offline self-test, re-up,
+  and rmmod all succeeded; e1000_power_down_phy() ran under
+  !netif_running() (PHY_POWERDOWN_CALLS=8 across the test sequence).
 
-Both cases worked with this patch. The driver-wide mutex can delay
-removal of an unrelated tablet during a mode change. Would you be
-open to taking the removal fix now so it can be backported to
-stable, and discussing the shared worker as a separate follow-up?
+ drivers/net/ethernet/intel/e1000e/e1000.h   |  3 ++-
+ drivers/net/ethernet/intel/e1000e/ethtool.c | 13 +++++++++++--
+ drivers/net/ethernet/intel/e1000e/netdev.c  | 11 ++++++++++-
+ 3 files changed, 23 insertions(+), 4 deletions(-)
 
-I tested with UHID, KASAN and lockdep in x86-64 QEMU guests. With
-a test-only delay after reading the sibling pointers, the unpatched
-kernel hit the UAF in 3/3 boots. The removal test passed in 3/3
-boots with this patch and in 3/3 with the delay moved to just after
-stopping touch. I haven't tested physical tablets or older kernels.
-
-v2: https://lore.kernel.org/r/20261005035912.910925-2-jinmo44.yang@gmail.com
-
-Older trees without disable_work_sync() need an alternative such
-as the two cancel_work_sync() calls in v2, before taking the mutex
-and after releasing it. Trees without guard(mutex) also need
-explicit locking and unlocking.
-
- drivers/hid/wacom_sys.c | 31 +++++++++++++++++++++++++------
- 1 file changed, 25 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/hid/wacom_sys.c b/drivers/hid/wacom_sys.c
-index 5bacd016c686..069cf87b33aa 100644
---- a/drivers/hid/wacom_sys.c
-+++ b/drivers/hid/wacom_sys.c
-@@ -789,6 +789,7 @@ static bool wacom_compare_device_paths(struct hid_device *hdev_a,
+diff --git a/drivers/net/ethernet/intel/e1000e/e1000.h b/drivers/net/ethernet/intel/e1000e/e1000.h
+index 63ebe00376f5..aa45c615352e 100644
+--- a/drivers/net/ethernet/intel/e1000e/e1000.h
++++ b/drivers/net/ethernet/intel/e1000e/e1000.h
+@@ -476,7 +476,8 @@ enum e1000_state_t {
+ 	__E1000_TESTING,
+ 	__E1000_RESETTING,
+ 	__E1000_ACCESS_SHARED_RESOURCE,
+-	__E1000_DOWN
++	__E1000_DOWN,
++	__E1000_OPEN
+ };
  
- static LIST_HEAD(wacom_udev_list);
- static DEFINE_MUTEX(wacom_udev_list_lock);
-+static DEFINE_MUTEX(wacom_mode_change_lock);
+ enum latency_range {
+diff --git a/drivers/net/ethernet/intel/e1000e/ethtool.c b/drivers/net/ethernet/intel/e1000e/ethtool.c
+index 6f45a37b17d4..f0e1fe3cd8e8 100644
+--- a/drivers/net/ethernet/intel/e1000e/ethtool.c
++++ b/drivers/net/ethernet/intel/e1000e/ethtool.c
+@@ -1854,8 +1854,17 @@ static void e1000_diag_test(struct net_device *netdev,
+ 		e1000e_reset(adapter);
  
- static bool wacom_are_sibling(struct hid_device *hdev,
- 		struct wacom_hdev_data *data)
-@@ -2879,14 +2880,23 @@ static void wacom_remote_work(struct work_struct *work)
- static void wacom_mode_change_work(struct work_struct *work)
+ 		clear_bit(__E1000_TESTING, &adapter->state);
+-		if (if_running)
+-			e1000e_open(netdev);
++		if (if_running) {
++			int err = e1000e_open(netdev);
++
++			if (err) {
++				eth_test->flags |= ETH_TEST_FL_FAILED;
++				netif_close(netdev);
++				if_running = false;
++				e_err("Failed to reopen interface after offline test: %d\n",
++				      err);
++			}
++		}
+ 	} else {
+ 		/* Online tests */
+ 
+diff --git a/drivers/net/ethernet/intel/e1000e/netdev.c b/drivers/net/ethernet/intel/e1000e/netdev.c
+index 6f85dab5c55c..75c329d6e665 100644
+--- a/drivers/net/ethernet/intel/e1000e/netdev.c
++++ b/drivers/net/ethernet/intel/e1000e/netdev.c
+@@ -2370,6 +2370,7 @@ int e1000e_setup_tx_resources(struct e1000_ring *tx_ring)
+ 	return 0;
+ err:
+ 	vfree(tx_ring->buffer_info);
++	tx_ring->buffer_info = NULL;
+ 	e_err("Unable to allocate memory for the transmit descriptor ring\n");
+ 	return err;
+ }
+@@ -2422,6 +2423,7 @@ int e1000e_setup_rx_resources(struct e1000_ring *rx_ring)
+ 	}
+ err:
+ 	vfree(rx_ring->buffer_info);
++	rx_ring->buffer_info = NULL;
+ 	e_err("Unable to allocate memory for the receive descriptor ring\n");
+ 	return err;
+ }
+@@ -4734,6 +4736,8 @@ int e1000e_open(struct net_device *netdev)
+ 
+ 	e1000e_trigger_lsc(adapter);
+ 
++	set_bit(__E1000_OPEN, &adapter->state);
++
+ 	return 0;
+ 
+ err_req_irq:
+@@ -4759,7 +4763,9 @@ int e1000e_open(struct net_device *netdev)
+  * The close entry point is called when an interface is de-activated
+  * by the OS.  The hardware is still under the drivers control, but
+  * needs to be disabled.  A global MAC reset is issued to stop the
+- * hardware, and all transmit and receive resources are freed.
++ * hardware, and all transmit and receive resources are freed.  If the
++ * interface is not open (__E1000_OPEN is clear), this returns 0
++ * immediately without touching hardware or resources.
+  **/
+ int e1000e_close(struct net_device *netdev)
  {
- 	struct wacom *wacom = container_of(work, struct wacom, mode_change_work);
--	struct wacom_shared *shared = wacom->wacom_wac.shared;
- 	struct wacom *wacom1 = NULL;
- 	struct wacom *wacom2 = NULL;
--	bool is_direct = wacom->wacom_wac.is_direct_mode;
--	int error = 0;
-+	struct hid_device *pen, *touch;
-+	struct wacom_shared *shared;
-+	bool is_direct;
-+	int error;
-+
-+	guard(mutex)(&wacom_mode_change_lock);
-+
-+	/* A previous mode change may have failed to re-register us. */
-+	shared = wacom->wacom_wac.shared;
-+	if (!shared)
-+		return;
+@@ -4767,6 +4773,9 @@ int e1000e_close(struct net_device *netdev)
+ 	struct pci_dev *pdev = adapter->pdev;
+ 	int count = E1000_CHECK_RESET_COUNT;
  
--	struct hid_device *pen = rcu_access_pointer(shared->pen);
--	struct hid_device *touch = rcu_access_pointer(shared->touch);
-+	pen = rcu_access_pointer(shared->pen);
-+	touch = rcu_access_pointer(shared->touch);
-+	is_direct = wacom->wacom_wac.is_direct_mode;
- 
- 	if (pen) {
- 		wacom1 = hid_get_drvdata(pen);
-@@ -3004,6 +3014,16 @@ static void wacom_remove(struct hid_device *hdev)
- 	struct wacom_wac *wacom_wac = &wacom->wacom_wac;
- 	struct wacom_features *features = &wacom_wac->features;
- 
-+	/* Our own worker may be waiting for the mutex. */
-+	disable_work_sync(&wacom->mode_change_work);
++	if (!test_and_clear_bit(__E1000_OPEN, &adapter->state))
++		return 0;
 +
-+	/*
-+	 * A sibling's worker can restart this interface and rearm init_work.
-+	 * Exclude it from hid_hw_stop() until wacom_release_resources()
-+	 * clears our entry in the shared data.
-+	 */
-+	guard(mutex)(&wacom_mode_change_lock);
-+
- 	if (features->device_type & WACOM_DEVICETYPE_WL_MONITOR)
- 		hid_hw_close(hdev);
+ 	while (test_bit(__E1000_RESETTING, &adapter->state) && count--)
+ 		usleep_range(10000, 11000);
  
-@@ -3014,7 +3034,6 @@ static void wacom_remove(struct hid_device *hdev)
- 	cancel_work_sync(&wacom->wireless_work);
- 	cancel_work_sync(&wacom->battery_work);
- 	cancel_work_sync(&wacom->remote_work);
--	cancel_work_sync(&wacom->mode_change_work);
- 	timer_delete_sync(&wacom->idleprox_timer);
- 	if (hdev->bus == BUS_BLUETOOTH)
- 		device_remove_file(&hdev->dev, &dev_attr_speed);
+-- 
+2.43.0
 
-base-commit: 2bab49aaaa1c97aa7bb5a8ba8cbf80d2019981f1
+base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
+
