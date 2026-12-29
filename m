@@ -1,54 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798585530;
-	b=shsg9sXreSmNw7DZ9wTLX9Z3+l5LcCa83TxrISj1hHU7QxyZME/suwuIguouTTqo8GBp
-	 amMOHcbIDYpg3/Gi7BVcbqlCDLqzJXR+MFy7r81CQaAdVvRxX3PiNj6C3sPcSH5vm1IzG
-	 zu0aa/xqm60yZDn7/HBwZV3C/6QfbeSt0R/fiLMSFKTYf7kzMtY3dwUfW/gBs3VjHMYRN
-	 S2jmDPbn1kWO/xovzveXsmMm/n82szQo+6jkVtk5Nyk/p7BVOrxC/qc3oTdqmJGJzX6V1
-	 N7K0bXklEXa0G7c7kG4wyfmJbYhHo40k3eFxYxpZB3DXM7A3rWAGMA0Wk6Sj5mEAZnw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798585530;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ZohoMailClient;
-	bh=b2Zhc9J0pXSpAGxQ/yOao1bK3opQQPQi366hjE2oqos=;
-	b=DR1vZ5aLeiQT9/FpJ4/5nHBr3eq3fjnD4L4INNy9+WkR5CfMqbGPBZQsxXjMHUTH0lix
-	 X8buv5YW7qep3Iem3fg9cVra/LQoDHnIPPwXi3STX+hflLc5N1XQjEBohufTIvxH4GDoZ
-	 EAhT1jbtPO88FYvUFcanzydCjEuskQl+Pk3BhKXn69pX6qm4fNJ8Dpxu4PspSL1CCFMAh
-	 neSdrtRgD9St3Vx3pGyM8r0lpRHE47Njus0xJUWMgUV3d2pOHeWEDYm+WErdCfy6XjKoR
-	 L3Md0d/QZiZoap0SqjkrPzm6+JAy0gKQxlQrUz3Pw9XypI753w3rcAbcC+QGsHGvjwA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lucianonery.dev;
-	spf=pass smtp.mailfrom=lucianonery.dev;
-	dkim=pass header.d=lucianonery.dev header.i=@lucianonery.dev header.a=rsa-sha256 header.s=zmail header.b=LrBaLwmR;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.13
-Received: from sender-op-o13.zoho.eu (sender-op-o13.zoho.eu [136.143.169.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798585607;
+	b=2ypV939yOJWuDsJKCY0aGAsuAUNY0QTudedwunpzOrks5pFx5Im6uYnCZ7u5xZUN3VVj
+	 /7gODC1fpdu3tIjBh+YbR5mhf5xGrgtlcnixAkHf63YLlDlUPck683rKpbTSnGREFs19T
+	 9CjAFeKWmANGV6D53hD4bOxDbImfzhSgmbGN8ga4FCCfsvJGzpgCaZsXDv25kvyRXhtsU
+	 2BIov6U66lJl8lg6zXjAruwsSgu2AFN5TJzcK29GtQg+U3q8rjC2hBUFtcMPS9x+YuBcx
+	 336f98UGeyIa3DU1JnUiAPd1aUqbg08JEbYvpQ9GKGJWscAN+ObwTWOxj+T8YvDB0lw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798585607;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=G6H6RQrX1/V95rDbGRX73bZWIux3cddJZyT/HVO1oZo=;
+	b=IPAQVm+H8gD4F0sobk2x4xz+Vfy/8udH4MFhhXzq0heI2uwbqq6uugBwJE114xlHsbqv
+	 x7gje7bF6NpyJR+18wEJ6wOgLHF5uS9HuEsX8JLwhdbBQoW7nGEKlnx2+TxnKUplG0VjU
+	 SjrBUGcyubrzfqc3iYbzp2hl+UwF6u4A57eNIScwU26Uwkur1rGU1oQICTObZsvWGQZw+
+	 w0Ptk1wSHrQyN1ho5LRwnPvi3Vhr/KL3vB7OtKH/EsuEOd/OM7hdT3JFppAyoNGBq0nRw
+	 1zTWmBbWlrG8bIsb1fpiu0hdsCsj3agO9utwpiknyNWj/11sZq0EBPDYxTLfyxM5Ycg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U8tBnqX4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8F30606A31F
-	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 23:05:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8F30606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lucianonery.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lucianonery.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A40D4606A31F;
+	Tue, 29 Dec 2026 23:06:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lucianonery.dev header.i=@lucianonery.dev header.a=rsa-sha256 header.s=zmail header.b=LrBaLwmR
-ARC-Seal: i=1; a=rsa-sha256; t=1798585488; cv=none; 
-	d=zohomail.eu; s=zohoarc; 
-	b=BE0du1JgsUs4Juz5EV14GYNZDNlDyy7gmsRgwuI0UN78ZVMtmlY+dX0+DcdZf0GRVOUNEyBdnec06d8sEN4qYeQuooOtNfprTk44M5fvkntrRpsud5W1bqM/ogScSaed9xa/tJOIsrv2JZHYd8Sg+dpGBnRlhoRMfb5WZRIJUqk=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
-	t=1798585488; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=b2Zhc9J0pXSpAGxQ/yOao1bK3opQQPQi366hjE2oqos=; 
-	b=RPoQzTRznLJqrDbQpRWoGLUN8eLMyYciMKs4wDa7yLSZe6mUQzQ090XI3ovSxGSm/2fkevNBlQ5S8JUtEmJFQjqNh8sZPyYQlv/jOZLNK/DzUiQrEH6LUkun6PwQQhG/cEddk1aRv2NzawDMEbSSafmne2AmGhB+fKjBLAHPy50=
-ARC-Authentication-Results: i=1; mx.zohomail.eu;
-	dkim=pass  header.i=lucianonery.dev;
-	spf=pass  smtp.mailfrom=luciano@lucianonery.dev;
-	dmarc=pass header.from=<luciano@lucianonery.dev>
-DKIM-Signature: a=rsa-sha256; b=LrBaLwmR74HiSCNpjv20tpJ3NNLRR2mQVgxpCAfPXVpQ5nkylrl6eCI5DDyta4RYq0MPOTl9sBVijxhs8ud+cEwgrN+bzGsOApXmx4opcBYluLwiknb5VzmjNZDcIME+vq5K1qdrIKX3a31TF16ZnsZ50NAOGos2dYP0WviiKRY=; c=relaxed/relaxed; s=zmail; d=lucianonery.dev; v=1; bh=b2Zhc9J0pXSpAGxQ/yOao1bK3opQQPQi366hjE2oqos=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.eu with SMTPS id 1798585486709649.2050907387647;
-	Wed, 30 Dec 2026 00:04:46 +0100 (CET)
-Message-ID: <28d7c0e1-b62c-4aa5-a295-76a79c7cbe46@lucianonery.dev>
-Date: Wed, 30 Dec 2026 00:04:45 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U8tBnqX4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB7041F000D9;
+	Tue, 29 Dec 2026 23:06:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798585607;
+	bh=G6H6RQrX1/V95rDbGRX73bZWIux3cddJZyT/HVO1oZo=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=U8tBnqX4jJMgGUtrJFXApn/CWxFFMaCIoEETJu+3PQmUmShx7HQr0JWQKoms0Ua74
+	 HSRYXnhBM/zsFSW1GqLRSnrA61zt1dkmj3p0J8X2Q0JW6UaMtynkGT+/MqF4NkNlTr
+	 Z10qsAzrDAmIjKIzxFLbjbm9nTXZVnEToDD6nFsW3xuiMjsPNQD5HdHG2gfL00ENSU
+	 sV2o2MfjTCEqfWoj12YZ+iHOKXcDNfSJys42xxPlAXl5AkAf+o5jTjWQnWRMBoZE18
+	 DBl5y24Fq8h37GRX40i/dtSqxUGV16Sb3M78liTpsnuN47mbbnTzG6XrRXkyQv6kyW
+	 iqTNWymB8hBOg==
+Date: Tue, 29 Dec 2026 15:06:46 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Yuansheng Yang <0xbeac@gmail.com>
+Cc: Tony Nguyen <anthony.l.nguyen@intel.com>, Przemek Kitszel
+ <przemyslaw.kitszel@intel.com>, Andrew Lunn <andrew+netdev@lunn.ch>, "David
+ S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo
+ Abeni <pabeni@redhat.com>, intel-wired-lan@lists.osuosl.org,
+ netdev@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH net v2] igc: move MSI fallback into __igc_open() and
+ clear tx_buffer_info
+Message-ID: <20261229150646.473b03ab@kernel.org>
+In-Reply-To: <20261219024331.2242918-1-0xbeac@gmail.com>
+References: <20261219024331.2242918-1-0xbeac@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,28 +62,14 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH mptcp-net] mptcp: diag: fix listeners missing from the
- dump
-To: Matthieu Baerts <matttbe@kernel.org>
-Cc: martineau@kernel.org, geliang@kernel.org, fw@strlen.de,
- mptcp@lists.linux.dev, stable@vger.kernel.org
-References: <20261227213640.1851610-1-luciano@lucianonery.dev>
- <3114260e-5e02-4e93-a903-609f318344a9@kernel.org>
- <17146e90-3685-4c75-9d24-dbeb039cd7c6@kernel.org>
-Content-Language: en-US
-From: Luciano Nery <luciano@lucianonery.dev>
-In-Reply-To: <17146e90-3685-4c75-9d24-dbeb039cd7c6@kernel.org>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-ZohoMailClient: External
 
-hi Matthieu
+On Sat, 19 Dec 2026 10:43:31 +0800 Yuansheng Yang wrote:
+> Subject: [PATCH net v2] igc: move MSI fallback into __igc_open() and clear tx_buffer_info
 
-> I just applied this patch in our tree (fixes for -next) without the
-> mentioned line above:
+This is now the oldest patch in our queue.
 
-thanks for the review and for applying it, im new to contributing to the
-linux kernel so i appreciate it, and removing that line is fine with me
-
-Luciano
+Intel folks please take this via your queue.
+-- 
+pw-bot: au
