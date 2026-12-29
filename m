@@ -1,105 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798536386;
-	b=knNj4tIpYgbWgRjJ7eOQ+QPC7GBeySc6Gky5f/6lnHTXBMvDHDgRgzW+shveJLk2UCrg
-	 GcEQqzyyA4mRj8nGsBAbiNr2++g3JgCXS/FEbnIK2kYyS/ifcklTTDuWOdTd0TwrzmZ4F
-	 eFZWNoNnV4evY6cmcLAW3yFUqVpcKbzFr0dZsSZOVqwXTItz1XCUiLny0n7bCmSiscE2a
-	 lvwkzi5FeMlul6InGLITCQVWVjY6FCa8+5cSHldNB20ijMUkVQUvDPvXb7Ghxa8CEvwrJ
-	 p7jG8gO2HcVGsiTNTB9nSrBxJp8hTvS6w9ZiYDje7iOG0a9AKwIMT7GckrJMwfgb4tQ==
+	t=1798536916;
+	b=aqMS0JWhFMwI8F7zH9iur7vKzPM9ad84KzWFUIhcfsCwjeTjUq2V3+1PsdYWlHrIUtn1
+	 zNvULOuwz72yAZ5DH1zjO2E+SVjQ6xW8XcI2GDZW7UHoLUWQ0R6qWcjgUVcgk6S9Z6vcd
+	 seDq8cmxukaZwNuB/XLtEOVWDwR/Y5b36E6TyPebznHntGURYiWJsdyKmaNtlPjXeGhVQ
+	 CDPytgTJNgicOqyLvn4CBq9qUxihUDucP1Ctb1ix9YgDzPqJNZDvt6gs3n9qvTRB233gB
+	 EaWNJNu5FzjOxOZC//C9UiZIkBfoV/5Mx3JtXn1Ec+sPjYbdMcWE2z/3gF50L4w7vbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798536386;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=dWSvpfNKXGWuw5ey4oQd/3IbXBoxTnfxQkPnwv2jDU0=;
-	b=qijaPn7y/bnA6rn8wL1z16mN1RKYBo9/WJBfKPCNjjF4rmOELWsdSfwoMLP9QCu1tpJu
-	 RuFd2XUw7cDOMoxH/ZnTnGZOko9shSyENaSgbW1wysKN4+lYvCrK5MRUgJ3eu8M3uOncy
-	 z5yZSFFBNEAvcd+AQG3W5A3xYBDEQJJ0+7ZRiRJE1O/daCHHEbbGxuX8Qk4JnaPdUYo61
-	 h8ScwTiY6xI7ZPTMX+5mawmCroV8ASD86k57x2rzjWff8/4ttNggsdxMUM9iqrjOG3xus
-	 hrngPd4Hi6uPEw+F54oRJa4YFw/jn03JLF+gzN4D1kbjuOzGOZkaq5vWBFkhxUumSNA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798536916;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Received:
+	 X-Zmail-TransId:X-Mailer:Message-ID:Date:Mime-Version:From:To:Cc:
+	 Subject:Content-Type:X-MAIL:X-TLS:X-ENVELOPE-SENDER:X-SOURCE-IP:
+	 X-CLEAN:X-Fangmail-Anti-Spam-Filtered:X-Fangmail-MID-QID;
+	bh=mjgU87bf5IfAIxsvfmIU3eBDMtJ833C65SG/xfsm7sM=;
+	b=Vjgz3AtMv5qQCR9AZW9bMsfFEogu+LDWWI+ccybbAXgz4HJleorxHCBv/SHgtW/f++MH
+	 ToOT7/mo3cZYgB9+D2jdxGRV3KnmfBUnD5nHqKUMzAuMu7oleO3qqC2BIY657deBDhP56
+	 eaqyLRQTrv+BvAEYPrlu3v5vJcooBwII/8bSb9fHTZ88/+pm9HOXI8g3oq7QuArh3l/+V
+	 I1OtxjQb/Y3Ir6V4dE+oqg2cMUCi/sKPGDBDzKkYwUft3KSrDYmcOF/hbn5+vo+D61JhL
+	 Lvkdnmn+R9ScaJpWVoLVo+dBaSUYxhNIShHq6RQA0bnTmF5Krzy8beMxoGPq3wkRcPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QpUCb2yV;
-	arc=none smtp.remote-ip=209.85.210.176
-Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=zte.com.cn;
+	spf=pass smtp.mailfrom=zte.com.cn;
+	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=tkgLWh9O;
+	arc=none smtp.remote-ip=160.30.148.34
+Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.34])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E771606A335
-	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 09:26:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E771606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB8DA606A31F;
+	Tue, 29 Dec 2026 09:35:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB8DA606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QpUCb2yV
-Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8f22638ba4dso4148797b3a.2
-        for <stable@vger.kernel.org>; Tue, 29 Dec 2026 01:26:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798536385; x=1799141185; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dWSvpfNKXGWuw5ey4oQd/3IbXBoxTnfxQkPnwv2jDU0=;
-        b=QpUCb2yVFz60byd6oQCIt8tz5N280GOGxjbV5Iz7l/UucIFypAJqLYbSh9E79bIpWb
-         a36iUJRUBUaPkCY8cCSBcN+8+WFuy4jqXpnqAqi2sCuzJvRljXheV4oqOAaheeTroYzO
-         WRBdL3to2k5IayCyfQ3FPJW63IpHc65PtalAgqWp3PzWeHnVy1sVe3m4cAEwyfte/1C+
-         GHAnl0oqq6vsNNG+bdP6LXXTsCwTF+3kgfhgNfMhWpGtwpbdI06BbuMIprbfS7+2ETM6
-         1ePzU5bArWAv9a58V1TPhyA+rjDHM0xEi3a6fkFv1YeDoeFww+ZMcDdSyjG93/8vu5sz
-         uZFQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798536385; x=1799141185;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dWSvpfNKXGWuw5ey4oQd/3IbXBoxTnfxQkPnwv2jDU0=;
-        b=k5O6gHw7uOIJY91vppD4963lWCrsHSbQs8HTsQmL5+VIeXhv7iFkW6gHulV6vYiDwp
-         r/hxEcs/G9zDORekOwSo+qg5I9n84vtzv2IaAGZICVjNRKZBISmHp9PELoDTenPAu14T
-         1HeYQyX3MsU/NJm1az557Gje5jmchxEMWAZu1PD9mqICjRkUlQwhIzz9BOj/p2bu1fa4
-         AGoSdY0ek9MfyPNaEVWUG3GxGcZzQShhDoT3hdKIgQ+9HSrapDEjlmcmdJiOsOARkZf2
-         MZqZK32hBkcqV63H8Fq1GCYH361f9xQD6uL4vRFtV2QkNUJSEuLZrtpuoinWcz+cP51J
-         Kppg==
-X-Forwarded-Encrypted: i=1; AL+hErGjEMZyNH/n/MpEO5jTuIA2reqol1JmTfynndLz5swfnGIDoP3Eem7cdMxDCfc40NYuBoT0WSs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGzM4JF9avk2wTXF5HWByNuM58vIJvcDgu1lAGH3zLnzSQPpoHn
-	R/3b2vgDZueb433mxjN1jH2RCXvRfrnqTj1Un64aDZmTscS49sIGrCjWp/KyphpC
-X-Gm-Gg: AZFdTZfpAoKy8njO7wfgPWn0K22UjhKySGDfeK6DK3amn07R2KScB60O8vJ3P3K5J55
-	NWSL8H+/Ty8YD4PoBFjJs6F8MFkNKORJMB7xvU0WLtAWCcCDA3Qd9gSRRMCQuP94AcMwXGtru2f
-	4zAx+H9qV5fDY8H7PfovwMbkhGLqn4Tm9xpLCQxfQCf9EYe+YQXYHqL2vgAREPyXUgm2bmgPMIt
-	nWZIVdkMfrXx/aGaU0Cs9IuM49RLBjJ+cFKzW3GaOI29QHVEyGzROg9UGp3MFhK8sDy5vkjtPRj
-	o/ZOZoD6zmoBmCjezJrP05+MoDvVvfgR1nDydBHl7TNWVfIaUVqpAhUkU9nsq3q/lcxVUAL4Tzw
-	Tq462f/IZmR5yEreM3Bfpg/gOtyIxMfHJ5b9yAs6uYpgVyl9i+tKwbmN2a4JkZJS77aA+ru9GoA
-	Zs7kUDmrFe8ZNujb7uFIngxmgGnwecmAKY+T9ot9vuX48GTrcWTrT8bg4OCEezpSXFz/Pl7Ie6s
-	TRKxW2ZR+KKUiSM4HhABtc51qc2ZLCcyqpptUUU5SqZ9/WLtW4swvK7Z38FisUj8m9/bxKB0SzW
-	c8Qidaom4VQZ7PeQ6KR40Y/iNZFcybBn/bAC4JBkUuomj8GaFgudDaaV1FX67eOi2YvjxR0E+Gh
-	WlB/q9nvL86BJ0rlFo/ks5igfkKbh+0onEw==
-X-Received: by 2002:a17:90a:6c97:b0:3bb:bc7d:417 with SMTP id 98e67ed59e1d1-3bbbc7d06ffmr11716472a91.32.1798536384518;
-        Tue, 29 Dec 2026 01:26:24 -0800 (PST)
-Received: from anon-laptop ([2401:4900:8901:5abd:e8c9:f171:1951:c115])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbd1ef9af6sm20208371a91.1.2026.12.29.01.26.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 01:26:24 -0800 (PST)
-From: Wahid Khan <wahidzk0091@gmail.com>
-To: airlied@redhat.com,
-	kraxel@redhat.com,
-	dmitry.osipenko@collabora.com
-Cc: gurchetansingh@chromium.org,
-	olvaffe@gmail.com,
-	maarten.lankhorst@linux.intel.com,
-	mripard@kernel.org,
-	tzimmermann@suse.de,
-	simona@ffwll.ch,
-	dri-devel@lists.freedesktop.org,
-	virtualization@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Wahid Khan <wahidzk0091@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v3] drm/virtio: don't use freed virtqueues after a failed resume
-Date: Tue, 29 Dec 2026 14:56:16 +0530
-Message-ID: <20261229092616.2927058-1-wahidzk0091@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261229084509.2891465-1-wahidzk0091@gmail.com>
-References: <20261229084509.2891465-1-wahidzk0091@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=tkgLWh9O
+Received: from mxct.zte.com.cn (unknown [192.168.251.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jz7N95GZCz4yjjP;
+	Tue, 29 Dec 2026 17:35:05 +0800 (CST)
+Received: from mse-fl1.zte.com.cn (unknown [10.5.228.132])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mxct.zte.com.cn (FangMail) with ESMTPS id 4jz7N046qXz5B7RY;
+	Tue, 29 Dec 2026 17:34:56 +0800 (CST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
+	s=z202610; t=1798536896;
+	bh=xRIMLMRY2U2WUEbKoLvN2h0DcD4Mn4mmnNfBWcGig/s=;
+	h=Date:From:To:Cc:Subject;
+	b=tkgLWh9OBDltwK/BNTQ0FYiHBJXIScNh2J3QJrnj1rOsshg/jRPn/E8/wiNKXg/n6
+	 Tqmp469bnu+MxxQ9WejY9zcaPPgMzZVDiFxnTnvTyIm3/iG39S4mrY11nqvTGKUfOf
+	 PHAWX5b0b49lTASkV/R/aMAyog2jUg69PEVtgxsCjJMThWnNQoz7OI3idb2VpvrAa4
+	 gqm1799xgTVPvTkkfQsl4DP2P3FG6AfoJwH3KWdc/1eDD4cDPuVJLeYRjSVrP0rELg
+	 yj6RUQOFmGl0DBnB5io1iVjp853bzXY2VETm2j3SBjCcP+y/SIQ49EVaEq6BSJJpKI
+	 PksaNaPNAZtCw==
+Received: from xaxapp04.zte.com.cn ([10.99.98.157])
+	by mse-fl1.zte.com.cn with SMTP id 6BT9YmWo057353;
+	Tue, 29 Dec 2026 17:34:48 +0800 (+08)
+	(envelope-from shao.mingyin@zte.com.cn)
+Received: from mapi (xaxapp02[null])
+	by mapi (Zmail) with MAPI id mid32;
+	Tue, 29 Dec 2026 17:34:50 +0800 (CST)
+X-Zmail-TransId: 2afa6b337ebaa78-cfe4a
+X-Mailer: Zmail v1.0
+Message-ID: <20261229173450577WyKXVqkZ-Z34z0ozVqj6m@zte.com.cn>
+Date: Tue, 29 Dec 2026 17:34:50 +0800 (CST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -108,223 +75,101 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+From: <shao.mingyin@zte.com.cn>
+To: <viro@zeniv.linux.org.uk>, <brauner@kernel.org>,
+        <linux-fsdevel@vger.kernel.org>
+Cc: <jack@suse.cz>, <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
+Subject: =?UTF-8?B?W1BBVENIXSBmczogYWNjZXB0IE9fUEFUSCBmZHMgaW4gZmlsZV9nZXRhdHRyKCkgYW5kIGZpbGVfc2V0YXR0cigp?=
+Content-Type: text/plain;
+	charset="UTF-8"
+X-MAIL:mse-fl1.zte.com.cn 6BT9YmWo057353
+X-TLS: YES
+X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
+X-SOURCE-IP: 192.168.251.13 unknown Tue, 29 Dec 2026 17:35:05 +0800
+X-CLEAN: YES
+X-Fangmail-Anti-Spam-Filtered: true
+X-Fangmail-MID-QID: 6B337EC9.002/4jz7N95GZCz4yjjP
 
-virtgpu_freeze() deletes the virtqueues but keeps ctrlq.vq and cursorq.vq,
-and virtgpu_restore() replaces them only when virtio_gpu_find_vqs()
-succeeds. If it fails, or if the virtio core fails the resume before
-calling it, the driver stays bound and the render node stays usable, so
-the next command is added to a freed virtqueue. An ioctl from an
-unprivileged client of the render node does that:
+From: Shao Mingyin <shao.mingyin@zte.com.cn>
 
-  BUG: KASAN: slab-use-after-free in virtio_gpu_queue_fenced_ctrl_buffer+0x1146/0x13e0
-  Call Trace:
-   virtio_gpu_queue_fenced_ctrl_buffer+0x1146/0x13e0
-   virtio_gpu_cmd_create_resource+0x326/0x420
-   virtio_gpu_object_create+0x883/0xa10
-   virtio_gpu_resource_create_ioctl+0x431/0x9e0
-   drm_ioctl_kernel+0x1e8/0x3d0
-   drm_ioctl+0x5f7/0xbc0
+fs: accept O_PATH fds in file_getattr() and file_setattr()
 
-Unbinding the driver afterwards hits a BUG_ON() in
-virtqueue_detach_unused_buf().
+file_getattr() and file_setattr() support AT_EMPTY_PATH with an empty or
+NULL pathname.  With AT_EMPTY_PATH and a non-negative dirfd, an empty or
+NULL pathname takes a fast path that fetches the file with fdget()
+through CLASS(fd), which returns an empty fd for O_PATH descriptors.
+They therefore fail with -EBADF even though dirfd refers to the target
+file.
 
-Clear the pointers when the virtqueues are deleted. Commands are then
-dropped as they are once the device is unplugged, a second suspend returns
-early, and deinit leaves the virtqueues alone. A later resume which
-succeeds sets the pointers again. virtio_gpu_resource_create_ioctl() queues
-without notifying, so the notify functions check the pointer too.
+Other *at() system calls that accept AT_EMPTY_PATH, such as statx(),
+fchmodat2(), and utimensat(), accept O_PATH file descriptors when called
+with an empty pathname and AT_EMPTY_PATH.  The file_getattr(2) man page
+also documents that with AT_EMPTY_PATH dirfd can refer to any type of
+file, not just a directory.  O_PATH descriptors let callers refer to
+files by path without opening them for read or write, which is
+sufficient for the fileattr operations.
 
-A dropped command may carry a fence which would never be signaled, and
-userspace or the driver may be waiting for it. Signal it with -ENODEV.
+Use fdget_raw() via CLASS(fd_raw) for the AT_EMPTY_PATH fast path in both
+syscalls, so an O_PATH descriptor reaches the existing fileattr
+operations.  The descriptor already carries a valid path reference, and
+file_setattr() still performs the usual mount write-access and inode
+permission checks.  Behavior for non-O_PATH descriptors and for pathname
+lookups is unchanged.
 
-A dropped command never released the objects it carried. That happens on
-unplug too, but now userspace can reach it, so release them. Without this,
-unbinding after such a later resume warns "Memory manager not clean during
-takedown".
-
-Reproduced with KASAN in QEMU: suspend with pm_test=devices and use
-failslab to fail the allocations under virtio_gpu_find_vqs(). With this
-patch there are no reports after the failed resume, on unbind, or when a
-second suspend and resume brings the device back. Suspend without the
-fault still works, on virtio-gpu and virtio-gpu-gl.
-
-Fixes: cad6a879a7fb ("drm/virtio: Freeze and restore hooks to support suspend and resume")
-Cc: stable@vger.kernel.org
-Signed-off-by: Wahid Khan <wahidzk0091@gmail.com>
+Fixes: be7efb2d20d6 ("fs: introduce file_getattr and file_setattr syscalls")
+Cc: stable@vger.kernel.org # v6.17+
+Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
 ---
-v3, from the Sashiko review of v2:
-- Signal the fence of a dropped command. After a failed resume an
-  unprivileged execbuffer waited on its fence forever with v2.
-- Call drm_dev_exit() before releasing the objects, as releasing an
-  imported buffer can queue a command and wait for it.
+On ext4, the test clears NODUMP by pathname and opens the file with
+O_PATH.  It uses AT_EMPTY_PATH for both the empty string and NULL.
 
-v2, from the Sashiko review of v1:
-- Release the objects of a dropped command directly. v1 scheduled
-  obj_free_work, which on unplug could be after virtio_gpu_deinit() had
-  flushed it, and then run on a freed vgdev.
-- Check the pointer in virtio_gpu_notify() and virtio_gpu_panic_notify().
-- Clear the pointers before del_vqs(). This narrows, but does not close,
-  the window against a reader which does not hold the queue lock. That
-  window was there before this patch.
+It first reads the flags with the O_PATH fd and a regular fd, then tries
+to set NODUMP with the O_PATH fd and an empty string.  It reads the
+flags back through the regular fd and then through the O_PATH fd with
+NULL.  It clears NODUMP by pathname again before trying to set it with
+NULL.  It then reads the flags using an O_PATH directory fd and a
+relative pathname.  An invalid fd 999 is checked for both get and set,
+and file_setattr() is repeated on a read-only remount.
 
-Not covered: after a failed resume the ioctls still run and their commands
-are dropped. A blob mmap or a resource UUID query whose command was dropped
-still waits forever, and a dropped capset query leaves an invalid cache
-entry. Should restore() also stop userspace, for example with
-drm_dev_unplug()? That would not help when the virtio core fails the resume
-before calling restore().
+On the read-only remount, the unpatched kernel returns -EBADF before
+reaching the mount write check.  Neither run produced a warning or oops.
 
-Also tested with a client which keeps its fd and a buffer open across the
-failed resume, closing before or after unbind. Closing after unbind warns
-on the destroyed obj_restore_lock, with or without this patch.
+                                 unpatched                    patched
+  getattr, O_PATH + ""           -1, errno 9                  0, xflags 0x0
+  getattr, regular fd            0, xflags 0x0                0, xflags 0x0
+  setattr, O_PATH + ""           -1, errno 9                  0
+  readback, regular fd           0x0                          0x80 (NODUMP)
+  getattr, O_PATH + NULL         -1, errno 9                  0, xflags 0x80
+  setattr, O_PATH + NULL         -1, errno 9                  0
+  getattr, O_PATH dirfd + path   0, xflags 0x0                0, xflags 0x80
+  invalid fd get / set           -1, errno 9 / -1, errno 9    -1, errno 9 / -1, errno 9
+  setattr on read-only mount     -1, errno 9                  -1, errno 30 (EROFS)
 
- drivers/gpu/drm/virtio/virtgpu_drv.c |  7 +++++
- drivers/gpu/drm/virtio/virtgpu_kms.c |  7 +++--
- drivers/gpu/drm/virtio/virtgpu_vq.c  | 43 +++++++++++++++++++++-------
- 3 files changed, 45 insertions(+), 12 deletions(-)
+ fs/file_attr.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/virtio/virtgpu_drv.c b/drivers/gpu/drm/virtio/virtgpu_drv.c
-index 52c174f9bff..5a1d7dcde76 100644
---- a/drivers/gpu/drm/virtio/virtgpu_drv.c
-+++ b/drivers/gpu/drm/virtio/virtgpu_drv.c
-@@ -199,6 +199,10 @@ static int virtgpu_freeze(struct virtio_device *vdev)
- 	struct virtio_gpu_device *vgdev = dev->dev_private;
- 	int error;
+diff --git a/fs/file_attr.c b/fs/file_attr.c
+index 3b249a0a6b36..c1874dc15806 100644
+--- a/fs/file_attr.c
++++ b/fs/file_attr.c
+@@ -403,7 +403,7 @@ SYSCALL_DEFINE5(file_getattr, int, dfd, const char __user *, filename,
  
-+	/* A failed resume left nothing to suspend and no virtqueues. */
-+	if (!vgdev->ctrlq.vq)
-+		return 0;
-+
- 	error = drm_mode_config_helper_suspend(dev);
- 	if (error) {
- 		DRM_ERROR("suspend error: %d\n", error);
-@@ -226,6 +230,9 @@ static int virtgpu_freeze(struct virtio_device *vdev)
- 	}
+ 	CLASS(filename_maybe_null, name)(filename, at_flags);
+ 	if (!name && dfd >= 0) {
+-		CLASS(fd, f)(dfd);
++		CLASS(fd_raw, f)(dfd);
+ 		if (fd_empty(f))
+ 			return -EBADF;
  
- 	virtio_reset_device(vdev);
-+	/* Commands must fail until virtgpu_restore() finds new ones. */
-+	vgdev->ctrlq.vq = NULL;
-+	vgdev->cursorq.vq = NULL;
- 	vdev->config->del_vqs(vdev);
+@@ -465,7 +465,7 @@ SYSCALL_DEFINE5(file_setattr, int, dfd, const char __user *, filename,
  
- 	return 0;
-diff --git a/drivers/gpu/drm/virtio/virtgpu_kms.c b/drivers/gpu/drm/virtio/virtgpu_kms.c
-index 1d4d3bf46a2..368b45779d0 100644
---- a/drivers/gpu/drm/virtio/virtgpu_kms.c
-+++ b/drivers/gpu/drm/virtio/virtgpu_kms.c
-@@ -352,8 +352,11 @@ void virtio_gpu_deinit(struct drm_device *dev)
- 	flush_work(&vgdev->cursorq.dequeue_work);
- 	flush_work(&vgdev->config_changed_work);
- 	virtio_reset_device(vgdev->vdev);
--	virtio_gpu_reclaim_vbufs(vgdev);
--	vgdev->vdev->config->del_vqs(vgdev->vdev);
-+	/* There are no virtqueues left after a failed resume. */
-+	if (vgdev->ctrlq.vq) {
-+		virtio_gpu_reclaim_vbufs(vgdev);
-+		vgdev->vdev->config->del_vqs(vgdev->vdev);
-+	}
- 	mutex_destroy(&vgdev->obj_restore_lock);
- }
+ 	CLASS(filename_maybe_null, name)(filename, at_flags);
+ 	if (!name && dfd >= 0) {
+-		CLASS(fd, f)(dfd);
++		CLASS(fd_raw, f)(dfd);
+ 		if (fd_empty(f))
+ 			return -EBADF;
  
-diff --git a/drivers/gpu/drm/virtio/virtgpu_vq.c b/drivers/gpu/drm/virtio/virtgpu_vq.c
-index d99fb9e326e..3dd657c703a 100644
---- a/drivers/gpu/drm/virtio/virtgpu_vq.c
-+++ b/drivers/gpu/drm/virtio/virtgpu_vq.c
-@@ -397,6 +397,9 @@ static int virtio_gpu_panic_queue_ctrl_sgs(struct virtio_gpu_device *vgdev,
- 	if (vgdev->has_indirect)
- 		elemcnt = 1;
- 
-+	if (!vq)
-+		return -ENODEV;
-+
- 	if (vq->num_free < elemcnt)
- 		return -ENOMEM;
- 
-@@ -425,6 +428,30 @@ int virtio_gpu_wait_queue(struct virtio_gpu_queue *vgvq, unsigned int num_elem)
- 	return 0;
- }
- 
-+/*
-+ * A command which cannot be queued still has to give up its objects and
-+ * signal its fence, which would otherwise never happen.
-+ */
-+static void virtio_gpu_drop_vbuf(struct virtio_gpu_device *vgdev,
-+				 struct virtio_gpu_vbuffer *vbuf,
-+				 struct virtio_gpu_fence *fence)
-+{
-+	if (fence) {
-+		dma_fence_set_error(&fence->f, -ENODEV);
-+		dma_fence_signal(&fence->f);
-+		if (fence->e) {
-+			drm_send_event(vgdev->ddev, &fence->e->base);
-+			fence->e = NULL;
-+		}
-+	}
-+	if (vbuf->objs) {
-+		if (fence)
-+			virtio_gpu_array_unlock_resv(vbuf->objs);
-+		virtio_gpu_array_put_free(vbuf->objs);
-+	}
-+	free_vbuf(vgdev, vbuf);
-+}
-+
- static int virtio_gpu_queue_ctrl_sgs(struct virtio_gpu_device *vgdev,
- 				     struct virtio_gpu_vbuffer *vbuf,
- 				     struct virtio_gpu_fence *fence,
-@@ -436,10 +463,8 @@ static int virtio_gpu_queue_ctrl_sgs(struct virtio_gpu_device *vgdev,
- 	struct virtqueue *vq = vgdev->ctrlq.vq;
- 	int ret, idx;
- 
--	if (!drm_dev_enter(vgdev->ddev, &idx)) {
--		if (fence && vbuf->objs)
--			virtio_gpu_array_unlock_resv(vbuf->objs);
--		free_vbuf(vgdev, vbuf);
-+	if (!vq || !drm_dev_enter(vgdev->ddev, &idx)) {
-+		virtio_gpu_drop_vbuf(vgdev, vbuf, fence);
- 		return -ENODEV;
- 	}
- 
-@@ -459,10 +484,8 @@ static int virtio_gpu_queue_ctrl_sgs(struct virtio_gpu_device *vgdev,
- 		 * synchronize_srcu() wait in drm_dev_unplug().
- 		 */
- 		if (vgdev->vqs_released) {
--			if (fence && vbuf->objs)
--				virtio_gpu_array_unlock_resv(vbuf->objs);
--			free_vbuf(vgdev, vbuf);
- 			drm_dev_exit(idx);
-+			virtio_gpu_drop_vbuf(vgdev, vbuf, fence);
- 			return -ENODEV;
- 		}
- 		goto again;
-@@ -580,7 +603,7 @@ void virtio_gpu_panic_notify(struct virtio_gpu_device *vgdev)
- {
- 	bool notify;
- 
--	if (!atomic_read(&vgdev->pending_commands))
-+	if (!vgdev->ctrlq.vq || !atomic_read(&vgdev->pending_commands))
- 		return;
- 
- 	atomic_set(&vgdev->pending_commands, 0);
-@@ -594,7 +617,7 @@ void virtio_gpu_notify(struct virtio_gpu_device *vgdev)
- {
- 	bool notify;
- 
--	if (!atomic_read(&vgdev->pending_commands))
-+	if (!vgdev->ctrlq.vq || !atomic_read(&vgdev->pending_commands))
- 		return;
- 
- 	spin_lock(&vgdev->ctrlq.qlock);
-@@ -620,7 +643,7 @@ static void virtio_gpu_queue_cursor(struct virtio_gpu_device *vgdev,
- 	int idx, ret, outcnt;
- 	bool notify;
- 
--	if (!drm_dev_enter(vgdev->ddev, &idx)) {
-+	if (!vq || !drm_dev_enter(vgdev->ddev, &idx)) {
- 		free_vbuf(vgdev, vbuf);
- 		return;
- 	}
 -- 
-2.56.1
-
+2.43.0
