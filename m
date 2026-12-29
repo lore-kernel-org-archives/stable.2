@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798585442;
-	b=blM9y3rOGz4zT3Bv6kCCwyU2d1qi7w51At/d84ae8mZAlf7pltxD4rCdKMzdD35AMZCF
-	 rTtlBtPz9IkK15TorHI72AjnHzWF1KqtcMIwjhTklED0ejFCEFSJrwwAvneK29CXCGsdB
-	 Uk+cQ8bvPFMf68dsximAXeLEJhy+fDuIvUXXqtHJra9DWAHvTRUvE8WF09JTO+NPNfTQG
-	 bkoEWpNn4mYITwmwP7ZH+YcrZtCNE4dx11re4VmdGNooX+nwI+kHs1KQ+Df1qwRrdE8UF
-	 X7ciOgicvQ+1zlgmmyvPzCer4/B5+RNXoy0KY4rjUY6tdI4p9GE+sjuUjzlxTMGAvgQ==
+	t=1798585455;
+	b=yrlYBApAfB7nhMM1rDplTFE/BCr4QzzeEfj8n4olBBL4YGlcL69RYRepE+i7cX2jH4C2
+	 mhDTOGnfXe+DrbjSblMkZDRE20a4dEVwQzkizLLiIwypytE2KiYKC8pDMWP0NwY2Xk7uj
+	 DVyLBEuXJY+RTkh4DMq5fHAQ8xTEwRGxd2yaRAjrMksWfCYYW/4c5gbnNY8iYAPkbvw6j
+	 iS6RI0YXihHIqkFMf88GxRTgV8jwUa3cETDJ8TP2bWVtntTDZH0DpmRfoa+WQMM+DFTdc
+	 g13ZBoFK290gUN7Vh/gzrzzV8eDu439Po7das3VAxsOTNj2DcDEkwqzvEbCISnxzrGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798585442;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798585455;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Date;
-	bh=FKIGfxOep1mIdwji95Br31KXZ51wxb5Mw9byBlMJsUQ=;
-	b=IzrnDqZSyng922UTKS/sEgUuHgxNCv3f8l8FuTIwHNW/J8NIwKUtY6BiIQkyJagmLVOP
-	 1Rpa68rFz8Jhzsi15b9r+7Mlya0WpmVVFZNr2BN8fefyVQ8AbOUWyzrJTBUEvtABQTaKD
-	 HZR8MZSB9nJm1Ex+ZTh+2/FMGic/GLqbuDRKrypmYmoOgtDtv3/Tk5PT22f51rVBHBM0y
-	 aPliN4Wlzlphz6/92PpbXL0ZkVuPR7F9iq6GC9IMbDDVKNRyzfuaPljdNoP3DVzTiX8dx
-	 mxdrBalO5V13wdSdFPLEB0wXlzAxdG6df/EyyqMpVmvRV8WnI9DYijiEGKdSJNuihTQ==
+	bh=Ixw/VQ4R2B7jqi9POs9cdwnZI5GLScf4XAMcDug77nc=;
+	b=bfsLzO5292nxxdpiOX++H1LmRPCfdEWau7AGJH0hWYEl+APrFXL3ms8E2tmbqLi1hM+U
+	 5pcifezz8DA2ziS5C77uhvIOyPqO5/uMUQwvikQ17AhPiPXv0OxlDt7yXR5ZOVLOqb24q
+	 UujAMyWmmOLwvT7lTdc0+JUPLJi0NwMQobnrzBcmxErPlFD6r7+e+YN1trM7Di0tmbX09
+	 8WM7qa7ZRKDq4+gRjE4/90PW/GXNP5lQmW9Tq4L+SiAPw9vOh9GrON/+D+U9YyUe4FlNr
+	 kbbgkvfy7Bxr3UiMwgIMJNaEtAaL4KwWgxKph/bhN7ayJgRsSm2tnhsD6kkk+ChL+Yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=snowrabbit.org;
 	spf=pass smtp.mailfrom=snowrabbit.org;
-	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=xGB7zu1o;
+	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=Gu1oaqGj;
 	arc=none smtp.remote-ip=182.48.54.220
 Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A9DF5606A31F
-	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 23:04:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9DF5606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 049FF606A335;
+	Tue, 29 Dec 2026 23:04:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 049FF606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=xGB7zu1o
+	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=Gu1oaqGj
 Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id CBC7CC9336; Wed, 30 Dec 2026 08:03:59 +0900 (JST)
+	id 00F94C9313; Wed, 30 Dec 2026 08:04:13 +0900 (JST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
-	s=bambi; t=1798585439;
-	bh=zvs6XwgIT2IUCctj6GlSv05Xb0hU4dSA2XLapHnhlok=;
+	s=bambi; t=1798585454;
+	bh=mu6x4Zl/zFuf/3Byq0yQQND6GnlzIBa/+mblYEBAysQ=;
 	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
-	b=xGB7zu1ohRsbpNNjQ0qggGdVxaYPEYf1uKdegJe1e4YUdlPwVDLibSTUmDBOUYNDO
-	 SK4gtXI3/a4zUwvH5jMVrqQGjHh+2UtCJHQo5ZmHXPamPax1yVszDC3AGmE1SZWkSc
-	 UUKgI4bmmvDeWyJnIZMTS3ASN5FqDjkVKtqvBflW7UGIZI3XWuOckLUV4lpLZ87xLg
-	 oyjhxLvf6QwAuJcvjJFZHOpecuz5VeeqUenUqCjRIWDBqyGEeE0o7a37UN1w1GpuaF
-	 mSV5mbachuZo8YAVLKh7ge/SvxKlVtkPZtg7bR9AhRIVUfHMu6XNKgipzYF5hdg5tc
-	 26K8zrC6Bv2RA==
+	b=Gu1oaqGjCyM99nQ3FVcEFSkrpUtFed1CM7bPmXCVsGCHNNtbSRF1D/r8m6wZ0E8ah
+	 /j5zKJg7LNMgYYiJoFI4PvWizY6Rh7fdgmQ8XD680oXrKBnnWw2pm+5UrIciHl2sZb
+	 L47+Zd0j2hgruqgaBGQ2dJYIluuH3CF1PCcsLmyIRKHst28xwO8zdmvhfsQuO3RHWy
+	 xjOnIY3R9zQ/aSXTWvugubf6NJNdeKdYqIjL0EnJJbeF2KUNSjmsiSx7WY6YewIRbD
+	 eUdkcA2oCaOla/gW/wrf3F2opEsbJheFMUzrN9bk245AeTUR25TVU6tqla0jA2VpVB
+	 uoz346X0LxWTw==
 From: Showta Ishizaki <zakinko@snowrabbit.org>
-To: Shawn Shao <shawnq1@163.com>
-Cc: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>, ntfs3@lists.linux.dev, stable@vger.kernel.org, Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: Re: [PATCH] fs/ntfs3: preserve hole marker when trimming a run
-Message-ID: <20261229-ntfs3-re-hole-marker-1@snowrabbit.org>
-In-Reply-To: <179566442733.1993761.672618205872204854@163.com>
-References: <179566442733.1993761.672618205872204854@163.com>
+To: Ernest Borowski <ernest.borowski.git@proton.me>
+Cc: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>, Zhan Xusheng <zhanxusheng1024@gmail.com>, Joas Antonio dos Santos <joasantonio108@gmail.com>, ntfs3@lists.linux.dev, linux-kernel@vger.kernel.org, stable@vger.kernel.org, Showta Ishizaki <zakinko@snowrabbit.org>
+Subject: Re: [PATCH v3 0/3] fs/ntfs3: accept later attribute segments written by ntfs-3g and ntfs
+Message-ID: <20261229-ntfs3-re-extent-checks-1@snowrabbit.org>
+In-Reply-To: <20261222-b4-ntfs3-extent-checks-v3-0-8e0b50817fc2@proton.me>
+References: <20261222-b4-ntfs3-extent-checks-v3-0-8e0b50817fc2@proton.me>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,39 +60,30 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Date: Wed, 30 Dec 2026 08:03:59 +0900 (JST)
+Date: Wed, 30 Dec 2026 08:04:13 +0900 (JST)
 
-Hello,
+Hi Ernest,
 
-I ran into this without a crafted volume, and tested your patch on the
-ntfs3 master, 1d02cfd37283, with KASAN and lockdep.
+I ran into the same EINVAL with a compressed file that ntfs-3g wrote,
+and compared it with what Windows does.  Two results may be of use
+for 3/3.
 
-The file is a sparse one that ntfs-3g made on a volume whose free space is
-single clusters.  ntfs3 then wrote 900 clusters to it, which gave it eight
-segments.  For each segment after the first I took a copy of the volume,
-punched a hole that begins 20 clusters before the start of the segment and
-is 40 clusters long, or ends with the file, and wrote every other cluster
-of the hole.
+Windows Server 2025 writes 0 into the field.  On a volume that it
+made, a compressed file with 5 segments, sparse files with 10 and 12
+segments and a compressed named stream with 3 segments all have a
+compression unit of 0 in every segment after the first.
 
-Without the patch, with the hole over the start of the second segment the
-writes stopped after 13, and cluster 3 of the volume had data of the file
-in it.  With the hole over the start of the fourth, cluster 11, which
-belongs to $MFT, was overwritten, and the next mount failed with "mft
-corrupted".
+Windows also takes the value that ntfs-3g writes.  I let ntfs-3g
+write a compressed file of 300 frames onto a volume made by Windows.
+Its $DATA has two segments, and the second one has a compression
+unit of 4.  Windows Server 2025 read the file back with the SHA-256
+of what was written, compact showed it as compressed at 5.3 to 1,
+and chkdsk found no problems.  ntfs3 on the master, 1d02cfd37283,
+fails the open with EINVAL in mi_enum_attr() and marks the volume
+dirty.
 
-With the patch, all 20 writes went through in both cases, the file was
-right after them and after a new mount, the bitmap agreed with the runs,
-and the boot sector and $MFT were untouched.
-
-One hole more went wrong without the patch: the file was wrong after a new
-mount and one cluster had two owners.  With the patch the file was right
-there too, and one cluster stayed marked in the bitmap without an owner.
-That is another problem, in attr_data_get_block_locked(), and I have sent
-a patch for it: "fs/ntfs3: update the segment in which the frame begins".
-With both patches all seven holes were fine.  The other four were fine
-without either.
-
-Tested-by: Showta Ishizaki <zakinko@snowrabbit.org>
+I have not tried your patches yet.
 
 Thanks,
 Showta
+
