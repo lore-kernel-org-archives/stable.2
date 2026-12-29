@@ -1,54 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798532328;
-	b=h6ZmZM5SQ3GGwKk22NrFn8ZhCNitN4tIZSPYcybDYt0FNt75fZaGiU2xXhh/cYDr2lsK
-	 5Q/mWZq4pyuMmyM0Q92NU8O+kC8x0e8vplWPwjXbPAyduSpdluUfRufIqicsMEiuWQHeP
-	 ti+RhhPuIGPdiW9VZxUfa3Mtkswxc/wQh+CRCVK+GXq9d6buiAqHfv7ZlZ7lGjagz0CCv
-	 CUrvGn2TVEO0EHJuduXsQ5b/1k8WjS/PU3UuxENwuY2iA15YCraH+4aWVS+7Vy7687aWf
-	 HyGpoFX3hzJI/Tq5KXjq/sfgAWIZ/fWq0lH77WBMgZPbQP7Pp+wFtoHz7nP2+DQ/Haw==
+	t=1798532541;
+	b=NgU2C/5cVSxswH4huo4nxNNsX9zlkFHdVAKMYiTHYBIymPtnaTHBElnt0ne9++uVBc9v
+	 C7QD7EzC6NghzkdIhLsXr75dkuGzzDv7UU+XdlZEsEEtDc/caKxg/134bfKngZhSo5hG6
+	 Iurk/GQnO8lpKZWPm6plTC8FIefAM5SkGzZ7oPSQIm4YEvlIbZ8QhSX/LpO+xZspn4p3p
+	 c+WsMGD4PIXUbv4+1MRR8rFwyul5m8vaF0PGhe9EVaBuqbCos8Pif/mqUENlmGPAwaVly
+	 dL/SpqeQsI9I6pkIcTbedfQurELklpuJCowN359MDz3WT7OOwBIGyOiwSE0j73RNUPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798532328;
-	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-CM-SenderInfo:
-	 X-Coremail-Antispam;
-	bh=qFdCcFlb5dozsZyMUEm/m5m+VBb/NBejCng3vfZWifs=;
-	b=i4mqqvQpTgTZo/+raf7OSwqLUslpXexDHKgn8srGMrtE6d58vFcB+2KKCbSu4OzZefu+
-	 AKnXVvOfxm/gDp6rH2LvRv7748LHW+pesPY0uMvG8nV88+pe960PcNJbpizbpd1lQpF/Z
-	 /8TpxSjaAJ6hG1LGWZz8h6dXlk0I1uYqw9uC1UMosu9+1hO64QfkMKt9wESLzFUJFYWa/
-	 4vQ6fObnqoUH3nzf378fDStaN35myKdPiEV1l0Piw3RfTR8zkPJ765bUHymQOT1mHBEyJ
-	 XcGcACRNlUdUqd9PCFkpHgbTH63XUXHTAl6RDhybmNWoKzS9YDqLMSMMBoJqzWEFlBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798532541;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=fvQr9QPlRrITKWbSW4PtvLVWEOfd2mrBv57gdVwPrOs=;
+	b=vKO/JxwWQGBjhs7a8P561ugvCfCm3ZqhOSgAGrNOC/xEFhDb04uhIOy+kdVFWSeNkSbs
+	 eIxMoAoomLN1IMXBvJqxdhKSsqZzuUJUz+PUecNKjwFcadiGvrqehErKfvq6o77FAq6OX
+	 cMOqNprt4zTwD3UaVRANvVd/NnfJkdfVF+ZwKnENnhCVE+Th81kfOJleluA/Lbn/dJNfj
+	 AIe9CbjBGbBSKW1cL9kcMujZgLAQ7QCcmPUbuYPivmnfsWlr8VHcd7zvJMxmAacwdz27a
+	 IiceOzdwuB2Mro2ns9/4M70ySl4M5rmZIqL4Nejwmzd3U+Mdc2mx6q8t/z1oZ6U09oQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=loongson.cn;
-	spf=pass smtp.mailfrom=loongson.cn;
-	arc=none smtp.remote-ip=114.242.206.163
-Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B9C38606A6A9;
-	Tue, 29 Dec 2026 08:18:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9C38606A6A9
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
-Received: from loongson.cn (unknown [10.2.5.213])
-	by gateway (Coremail) with SMTP id _____8BxLtPgbDNrzRgtAA--.15337S3;
-	Tue, 29 Dec 2026 16:18:40 +0800 (CST)
-Received: from localhost.localdomain (unknown [127.0.0.1])
-	by front1 (Coremail) with SMTP id qMiowJBxUuHbbDNrBygAAA--.495S3;
-	Tue, 29 Dec 2026 16:18:38 +0800 (CST)
-From: Bibo Mao <maobibo@loongson.cn>
-To: Huacai Chen <chenhuacai@kernel.org>
-Cc: WANG Xuerui <kernel@xen0n.name>,
-	kvm@vger.kernel.org,
-	loongarch@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	cui.tao@linux.dev,
-	stable@vger.kernel.org,
-	Tao Cui <cuitao@kylinos.cn>
-Subject: [PATCH v3 1/5] LoongArch: KVM: Add lock protection with kvm_arch_flush_shadow_all()
-Date: Tue, 29 Dec 2026 16:18:07 +0800
-Message-Id: <20261229081811.3406003-2-maobibo@loongson.cn>
-X-Mailer: git-send-email 2.39.3
-In-Reply-To: <20261229081811.3406003-1-maobibo@loongson.cn>
-References: <20261229081811.3406003-1-maobibo@loongson.cn>
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I7Lk5New;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4755E606A330
+	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 08:22:20 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I7Lk5New
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFC3A1F000DA
+	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 08:22:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798532540;
+	bh=fvQr9QPlRrITKWbSW4PtvLVWEOfd2mrBv57gdVwPrOs=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=I7Lk5Newno+osBXILWX+O/ppWw1YmbJCUMJF+ymdEwpQh8mK8La9Jt9Jk1ZF/yDOV
+	 z/BFzestMVCm+i3Szk559PKWzXbhrKkCAZa1ZBFb1YJ326/XbotpLmyWoDhvCGw2Aa
+	 FB5nCq6+lp9sC+r2D7HhzGMFTo7OdKcIjsdILE2fP8O+2Xn639bO4qfJ78G5tglZ9W
+	 Q+dWdUHM8uQG13q9Sc6cpJwg4wvRSmt6t+SWRHCWWCcrkCUS2vb9joapYWeQmxd8Bc
+	 9Ouzjqa73QkX5SUli8nZ1sx3yI2eWubqMmjjOBQ754uwdWVM4kOLO/83HAWSXJwlrD
+	 Cy40l/1+aZh6A==
+Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6de557d8be2so1413170a12.3
+        for <stable@vger.kernel.org>; Tue, 29 Dec 2026 00:22:20 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHTXoFCiTRzoa4tQjaWiNXXjZlERpgqXB3+uq0ZQixGE6flSbqqJ1TagCN9fSZ8LE4/SYT0vgs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHJZ8vbkSlzw+nEz1MCBsTVuvTj/mN4cCkx82GA2fQXl53SFdXL
+	t6KgLK8cR/n0gCOwv0MZZ1qIlly3C1Lw0UFAw8PbJosDwV+uOqf4fV6nWPO7xNxDpBTIz9uHnW9
+	/wEiQM8QBGFGAA7EuVS1j3+1jnoIy9A4=
+X-Received: by 2002:a05:6402:190b:b0:6d3:7e3a:36d with SMTP id
+ 4fb4d7f45d1cf-6d37e3a0f36mr10953978a12.27.1798532539486; Tue, 29 Dec 2026
+ 00:22:19 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,82 +59,62 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:qMiowJBxUuHbbDNrBygAAA--.495S3
-X-CM-SenderInfo: xpdruxter6z05rqj20fqof0/
-X-Coremail-Antispam: 1Uk129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7KY7
-	ZEXasCq-sGcSsGvfJ3UbIjqfuFe4nvWSU5nxnvy29KBjDU0xBIdaVrnUUvcSsGvfC2Kfnx
-	nUUI43ZEXa7xR_UUUUUUUUU==
+References: <20261229064602.2823059-1-wahidzk0091@gmail.com>
+In-Reply-To: <20261229064602.2823059-1-wahidzk0091@gmail.com>
+From: Namjae Jeon <linkinjeon@kernel.org>
+Date: Tue, 29 Dec 2026 17:22:07 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd965by1fQgehZc2_MMpgsyk=4oP6PkgTRmqs2EHyjsbyA@mail.gmail.com>
+X-Gm-Features: Aa3M54q8ZUA_MXw6tdL1gS9khCJ4uCWibLY9ZMLFTDlWdHlYpiPdbUoJv7zq0uY
+Message-ID: <CAKYAXd965by1fQgehZc2_MMpgsyk=4oP6PkgTRmqs2EHyjsbyA@mail.gmail.com>
+Subject: Re: [PATCH] ntfs: free an inode's name only after it is unhashed
+To: Wahid Khan <wahidzk0091@gmail.com>
+Cc: hyc.lee@gmail.com, liubaolin12138@163.com, ntfs@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-There is a race condition between mmu_notifier_unregister() and
-__mmu_notifier_release(). Assume two tasks, task A calling
-mmu_notifier_unregister() as a result of a filp_close() ->flush() callout,
-and the other task B calling mmu_notifier_release() from an mmput().
-
-Here add lock protection with function kvm_arch_flush_shadow_all().
-
-Fixes: 752e2cd7b4fb ("LoongArch: KVM: Implement kvm mmu operations")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bibo Mao <maobibo@loongson.cn>
-Reviewed-by: Tao Cui <cuitao@kylinos.cn>
----
- arch/loongarch/kvm/mmu.c | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
-
-diff --git a/arch/loongarch/kvm/mmu.c b/arch/loongarch/kvm/mmu.c
-index 75a2b9eb052c..c79db04718d2 100644
---- a/arch/loongarch/kvm/mmu.c
-+++ b/arch/loongarch/kvm/mmu.c
-@@ -285,11 +285,10 @@ static int kvm_ptw_top(kvm_pte_t *dir, phys_addr_t addr, phys_addr_t end, kvm_pt
-  * @kvm:	KVM pointer.
-  * @start_gfn:	Guest frame number of first page in GPA range to flush.
-  * @end_gfn:	Guest frame number of last page in GPA range to flush.
-- * @lock:	Whether to hold mmu_lock or not
-  *
-  * Flushes a range of GPA mappings from the GPA page tables.
-  */
--static void kvm_flush_range(struct kvm *kvm, gfn_t start_gfn, gfn_t end_gfn, int lock)
-+static void kvm_flush_range(struct kvm *kvm, gfn_t start_gfn, gfn_t end_gfn)
- {
- 	int ret;
- 	kvm_ptw_ctx ctx;
-@@ -300,16 +299,14 @@ static void kvm_flush_range(struct kvm *kvm, gfn_t start_gfn, gfn_t end_gfn, int
- 	kvm_ptw_prepare(kvm, &ctx);
- 	INIT_LIST_HEAD(&ctx.list);
- 
--	if (lock)
--		spin_lock(&kvm->mmu_lock);
-+	spin_lock(&kvm->mmu_lock);
- 	ret = kvm_ptw_top(kvm->arch.pgd, start_gfn << PAGE_SHIFT,
- 			  end_gfn << PAGE_SHIFT, &ctx);
- 
- 	/* Flush vpid for each vCPU individually */
- 	if (ret)
- 		kvm_flush_remote_tlbs(kvm);
--	if (lock)
--		spin_unlock(&kvm->mmu_lock);
-+	spin_unlock(&kvm->mmu_lock);
- 
- 	/*
- 	 * free pte table page after mmu_lock
-@@ -494,7 +491,7 @@ void kvm_arch_commit_memory_region(struct kvm *kvm,
- 
- void kvm_arch_flush_shadow_all(struct kvm *kvm)
- {
--	kvm_flush_range(kvm, 0, kvm->arch.gpa_size >> PAGE_SHIFT, 0);
-+	kvm_flush_range(kvm, 0, kvm->arch.gpa_size >> PAGE_SHIFT);
- }
- 
- void kvm_arch_flush_shadow_memslot(struct kvm *kvm, struct kvm_memory_slot *slot)
-@@ -503,7 +500,7 @@ void kvm_arch_flush_shadow_memslot(struct kvm *kvm, struct kvm_memory_slot *slot
- 	 * The slot has been made invalid (ready for moving or deletion), so we
- 	 * need to ensure that it can no longer be accessed by any guest vCPUs.
- 	 */
--	kvm_flush_range(kvm, slot->base_gfn, slot->base_gfn + slot->npages, 1);
-+	kvm_flush_range(kvm, slot->base_gfn, slot->base_gfn + slot->npages);
- }
- 
- bool kvm_unmap_gfn_range(struct kvm *kvm, struct kvm_gfn_range *range)
--- 
-2.39.3
-
+On Tue, Dec 29, 2026 at 3:46=E2=80=AFPM Wahid Khan <wahidzk0091@gmail.com> =
+wrote:
+>
+> __ntfs_clear_inode() frees ni->name from ->evict_inode, while the inode
+> is still hashed. A concurrent lookup of an attribute of the same base
+> inode runs ntfs_test_inode() on it before it looks at I_FREEING, and
+> compares the freed name:
+>
+>   BUG: KASAN: slab-use-after-free in ntfs_ucsncasecmp+0x188/0x1c0
+>   Read of size 2 at addr ffff888005485c00 by task init/85
+>   Call Trace:
+>    ntfs_ucsncasecmp+0x188/0x1c0
+>    ntfs_names_are_equal+0x68/0x140
+>    ntfs_test_inode+0x410/0x530
+>    find_inode+0x1b1/0x900
+>    ilookup5_nowait+0x84/0xc0
+>    ilookup5+0xa9/0x160
+>    iget5_locked+0x33/0xa0
+>    ntfs_attr_iget+0x12e/0x2e00
+>    ntfs_ioctl_stream+0xeca/0x1870
+>
+>   Freed by task 1:
+>    kfree+0x1b7/0x550
+>    __ntfs_clear_inode+0x1a5/0x210
+>    ntfs_evict_big_inode+0x201/0x10b0
+>    evict+0x362/0xa00
+>    prune_icache_sb+0x185/0x2b0
+>
+> An unprivileged user with write access to one file can hit this with the
+> default mount options by creating and removing named streams with the
+> stream ioctls while inodes are reclaimed.
+>
+> Free the name in ->free_inode instead, which runs after the inode is
+> unhashed and an RCU grace period has passed. Set name and name_len at
+> allocation, as ->free_inode also sees inodes that were never set up.
+>
+> On ntfs-next with KASAN a reproducer reported this 663 times in one run
+> without the patch, and not at all in two runs with it (the
+> ntfs_writepages() fix was also applied in those).
+>
+> Fixes: 1e9ea7e04472 ("Revert "fs: Remove NTFS classic"")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Wahid Khan <wahidzk0091@gmail.com>
+Applied it to #ntfs-next.
+Thanks!
