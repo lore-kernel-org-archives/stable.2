@@ -1,105 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798584726;
-	b=eZ7hyRrPbK5Mm1hdTTMMkBWOVYLTrL6nLGoBgYfjWn6c07/lU+0BqcXIgK3ITv9wZWXB
-	 OycuM8DLzZ7rA+M7CHQE2zs5FHdaU020Oz7I/8pe4yfeLMhq/RnAOLwdxct/5LYonnke+
-	 0WW2+G01R31vkplBaYPAUnw+9yOqMvubPmugihNOy018nBnEcNpqyzYJLMcCN4rttTLUX
-	 yLpmFUnG6L3H/+iHg9pYzeGrBPyO6ChxfCUUQu3yzD5qWPGkg0710EUc3rvgVvmS8M7bL
-	 1NinO13MwFXw2DX6R2H3i36cN2IFjVhG3QY9FXpA99zcg0Ste4KFl4s9WBmFp9eIlDw==
+	t=1798585002;
+	b=o0f+ROIhREKf9eBEuQsbk/t0P1EaV1CpZvy0C373yEll1vL7Rsh7vcnOv7s3uMp09Y+B
+	 kJCuDb5sPsrDBxWTeOxX4uegW9kKYgrqoquHib/o6TPAsNx1jAbxSmXX8s+3YJtGmATYe
+	 ZA9WZOgXQfK6qIVc0otveXtyDMOzPijkyBep27tMPPYHZJUlCHa/9C8197bK7xIjc+xLy
+	 mFwCqWjXzXBHMlg7m1f1UIrA1ioVF0F8RiwpIfnYAXpdGyhGgcxFk5ntLnQvlsVBfwX6c
+	 wC4zn5gExZy0zCHyPxaPqTxA1ly29s1wer613dz7Cs/bF/CeIEdGozmwcYPesAtFt2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798584726;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798585002;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=shQF2plKHZZxamtKdNkliVfauPF77pUQESceMMMsyRA=;
-	b=FCkcM2bnDQCFvLMTg8aDU2HWLuvdJW0ocihiquil9mYHaNYTwk+0W9uHEHYE/15724co
-	 XBDeqILuqetHaGvELlkCXWJE7PLbNjppGovbT8myzzqwuV/TbrKbGjJlBa6ctL5pfyvwo
-	 uqq5MYrGgpqAPytuNFUMjm1QAtVZ1YF6u/CwfT2T0UTpvs1KXqpWRNOOETVzoFJIRSICY
-	 Ch+THYT974gok1iYfWbgX1sHYBpM7ghC6b9QgiD1/E4RFRO939yB2ZHAaCJkIEBOOzwKp
-	 y9lPEy4HfK1CSh20O6xvkRB+rlBeMd3vyVP0YtjmT2cnn//acm8Zjy3o9PLxG9AvcTA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Nv8SV8e79cyBbEEKQHjRVwd4zj661fkKC/EEfbc9NJE=;
+	b=Ch1KF+3rw4PeE1i47DNwBzGQx9XpoiaSwCpXYJhZkEMjgx/gPwaSGj/SHwryL9VBtT+b
+	 u/u4kNVH5vQ20OeYaj6C9Dr2w2LuYso7gsiiSxUw3ldzuGh10203QRW68gSbvMJeOq9ed
+	 KryVhHDvsXRItLWy3F1/kvWiEA185I7D8jE2igOHlqsi0YyD4EWDcuBdso6UJQ3xv51Xm
+	 5J2YiSRPsMiQS4amfY2vz9JuT91LdV2YyldLFkKb6kz2bgo2A44CYXr0NA7FHwvjWqLtB
+	 9DzHAkbrWFaiPeNnA+FB3bI482dmmUShFr2SWfjwKeAsLcZKoQnSh8MQUKPJ+ZpyDkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PkmVbXwm;
-	arc=none smtp.remote-ip=209.85.210.177
-Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LtV9fCQA;
+	arc=none smtp.remote-ip=209.85.222.179
+Received: from mail-qk1-f179.google.com (mail-qk1-f179.google.com [209.85.222.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B47B6606A31F
-	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 22:52:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B47B6606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4C10606A684
+	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 22:56:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4C10606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PkmVbXwm
-Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8e647b688a3so3576952b3a.0
-        for <stable@vger.kernel.org>; Tue, 29 Dec 2026 14:52:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LtV9fCQA
+Received: by mail-qk1-f179.google.com with SMTP id af79cd13be357-94caa6bc4d1so899243785a.1
+        for <stable@vger.kernel.org>; Tue, 29 Dec 2026 14:56:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798584725; x=1799189525; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=shQF2plKHZZxamtKdNkliVfauPF77pUQESceMMMsyRA=;
-        b=PkmVbXwmsAPcZ51dpl2ui68U144c7EutS3r3J1vzpVXrC8YbSw5xlcelrFaZF+1UuY
-         VTks3iLwoWP3yigIz2UcdgFsaMWbZd+4XTDaO1NiCVy8wS3aLPM0YWk3Ij+3PjuVKuJS
-         WgIVm9V5DSwROCFTA8oW+5fqhF9ooZCSv0gQ+sHjmiIqmt61dMZRNSSYYCaWOBbbD7FE
-         z/oIcod1HDoL5s9yFz2/g0Nd5Gvv/dAxHesA7Mn783YFTnwydpYELza899Drwx+9XLDR
-         MIexfF1qKkqgJu/X1j7LQ08HcrUmeF2rmRJB6qEaZktEIWMEvm/k9ATFkL4OF9Ktoi9X
-         mh2A==
+        d=gmail.com; s=20260707; t=1798585001; x=1799189801; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Nv8SV8e79cyBbEEKQHjRVwd4zj661fkKC/EEfbc9NJE=;
+        b=LtV9fCQAzDLp8ellDSL3w7bBW/tMUgEUnIn4KbQQxCu52s3ptde2fumSdwVLqERzHJ
+         f88H3fYlVVpD2YuZ4zMv2gmDc1wfamQ4KD4fzvRhe2QKSFMP1a5HXlXy+kS/YCD+cmm2
+         QlI/5ugafqoSvTHK7IfzvvDgicQiFyuAYy7ZfYYephbEOND+7pcpAbcBrDUhwNopXHnM
+         spqe521Zz1N9UN5kV23cZNW5QCOsusne9GqU9wpiIN7p7z0sw+80Ip0q16LV1T4UVUOp
+         bopfjIwj2auQiAQmfsqdXubLyRdghb4PWTP/3iUWaCdAGrWQh5vG4EC2TQ+fKRk7cds4
+         Fqlg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798584725; x=1799189525;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=shQF2plKHZZxamtKdNkliVfauPF77pUQESceMMMsyRA=;
-        b=BEan6NZvx0t8kQFqWH9ZD3H0es1h972gyN7l1RpBvzfRL3VobzEnbrYWleMrsaOMmT
-         QifSebDUHPdNR6xF6jScMUkx2PeZGu2Yjc22Z9vyM66+2uRxSbcV2dExXsAd32EmeKYD
-         c4mC5azoBag9dm6FHPMrpqWuLlVFfL/f12DWvRt0oRBgeGdc+9olFNWV2TexRQ7M8C2J
-         hkDr81VunT6ywzYvJdP0rGOlSmNEDwHwsgudPFlYbsx3hI8CJzSNGjtwTxEnLjkHXxdb
-         IFaKXR34QXGF5OJcHiLQbKOtbejbpF0ja5lbUvqpcPEZ6LpJBn438fzYtiUry9N2z3nz
-         Voig==
-X-Forwarded-Encrypted: i=1; AL+hErEzpkKmGrXwQSSMoetmQPCKFs0ya55NQZ/VT6+AfkM1oXmSnPQRM956wqq7Ih8/H7jZQq5oivs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEHdRwG3NvFHhjIlcVewCOk2zzSsQ+Jj4DM/Eq07Byacy+fL5VV
-	3v/H0KuaJ9DA8E/Gm55uCgxEaP0mCITEquV7LR/Ug9etNa5ZBqVHvG8c
-X-Gm-Gg: AZFdTZdDWr/o3NKTyq3rhQO+j72B/GeeA1qUbNXMOMLqoc5Z4COPHyErMTgjVeX6joM
-	4WtUB6/rUMy1bdKJZzR4N9wRirTRTKilbUSkANascZsBSNp4ZzQZtjoWGEVv57kvzeRbFZdCyV2
-	o34EkK05ZOs6GF5c3EG/rfjlFgOT3iKUDQnCv2xSRp7E0n0ghr+TbGXkMjYvk/Ny5NLkFJvbRs+
-	sZPP0z5YCVjmOYt8ni7xMZh2uvNiizBkqFTPx/ZSbkitqHqglJcsjbUbzZC5GJivMCTJydlsI2A
-	5Pd96wA1BI2AFtut42FvVd0e968weRq5LKqSj9snoWOk5fosEmjAm0GubfbY7X9XSZAP2PtH1zH
-	G54boj81pHWggt1V3Ja2L3AX7IBEW34ZEM3PHQmn9sJkzbxunCWN9oFuqXvObytvte3VB6dzBpv
-	dNBZLSbwEZnF1cBYqOfynYqLw0wxZmeAp2nLOenYh2B+0E8P0HwIa2K5qAe2y81v7Q+ogi02yWz
-	bdxHPXi6z0pvTY9+hSAUEvnNsbllnQibwMQsmWrmc3CGK9E9Pbb+i6ciI0tfovH+ORjcVDf/V0W
-	T5Cwf10ICLu1ImGEqys75oIWAXD29snwotoTw/paZb1wuzR2jck7rX9lB1B5THUeRnc/xzlwj0G
-	w9Wao5tQ7rbmS
-X-Received: by 2002:a17:90b:5346:b0:3b0:a7b5:c044 with SMTP id 98e67ed59e1d1-3bbbaead3b1mr12266853a91.1.1798584725008;
-        Tue, 29 Dec 2026 14:52:05 -0800 (PST)
-Received: from anon-laptop ([2401:4900:8901:5abd:e8c9:f171:1951:c115])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb9190443dsm47483088a91.3.2026.12.29.14.51.59
+        d=1e100.net; s=20260707; t=1798585001; x=1799189801;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Nv8SV8e79cyBbEEKQHjRVwd4zj661fkKC/EEfbc9NJE=;
+        b=iruMavipKx/XVHvDrwYjCAsDmvGlRPNXjDy8O4jdWtC4kCk8q8Ta00G6cuLIs6FjH+
+         LUvgIlWpHlgcNjYfJjwUsBWsZs631X3gdoQfjEQkGX5Stm21+bE3DXAR1IZBBh8eoTqc
+         bfrvATs2r2X0ZbEwwGY5VHY92nnLsyIv0mBXHC330vnw/YLJv/2MXfAVVmq9XGB8GBqB
+         6HVotFbCN5M5mOIErMkLcAEUkuDo9GXKCLOIOV5zKyD+dtqpyjtT2wq7rxnMfVDEFSv0
+         Rdo+N9YIEI+Z6zTa2lg0zWnZJvaeV/hF0wW3YiMoIbpLD8rXz/mGkhXxY0XKqCOw5qov
+         ZIog==
+X-Forwarded-Encrypted: i=1; AL+hErERCZflmzjyOqJb42QPGxC1dIqHdjZrhIcbIWz/e+lZb3OB/bXIxV4C3rRrbOyVNTLHAv8zEEk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFrzZGOua+biWrPFgUevZiOathPILFgBM3ngiZjIhZ7lEQsK+rK
+	pe7QZ3OsSTut7f991eMa40ts/tks6rQ/lPLXmw4sRzStLpdFc2JhGa4=
+X-Gm-Gg: AZFdTZctwKBNmK4MX26LHzNBs4hSuJ8260HydcaaRylz28n5xrDJpK4HAkh8jD5wpvk
+	1ssH+NjlPjC007e/kMaAFvATDGxf5vnUgS6Y8FaT+96iK55pI6n5+r4YRzx3vs38NAEFWL2kxPN
+	AODBT0eVnX20SrulRRcz1S2UhgMe4XNNTUbH8HMx/ONth/2Iydl0Jg5muJN9l73qbAZlQqWuyNQ
+	+E4KvLTvIwevahr/0JB4Nl655R3NKnpD9p7WeG8QcDGuABVwt9sLJMeBD43KTRHZYlQjNmOeFoo
+	CXib3aNOBiFgY02sfGXdC+2zm+2c+5RTN6qJtMNJO03qatAw2JyQo0fftJud8Oln11zKOVs40bd
+	0puVF9YrXHYehyaFnUaF3QSEAG/LtsyjY3ElpCdkkMLa9FpvXdY4cI3ImQ91KEK+dbf9zoGSbS/
+	RQWo2CYyxsCIWr29mY0/uEJv6GjUh5grWmFUh7pATCXkTJmsvbeV1BdFra4GVEbb5PuGzOml0T/
+	659j7hNoASCbebG0w7vV97W1jF0G3Fgbrx0CgLf+aFSACPsTyWd60AMcBLlPCbXVlUtMYUbvvqg
+	mSKTr45ONjF/iJ9+9WHRWJ7SdbcuObHJ6Z/znZPIzIT6V/EX3Kfg9qIqNQe58xCxmNs9zS9wHk6
+	0iOFMMqsx/ApJ5hL+ei4=
+X-Received: by 2002:a05:620a:c41:b0:94d:4dcf:4e71 with SMTP id af79cd13be357-9562926311fmr3963125185a.2.1798585000544;
+        Tue, 29 Dec 2026 14:56:40 -0800 (PST)
+Received: from earl.dab-ling.ts.net ([2601:46:900:b332:15c3:6348:9e4c:d2b6])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951dfafaadbsm2485024785a.30.2026.12.29.14.56.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 14:52:04 -0800 (PST)
-From: Wahid Khan <wahidzk0091@gmail.com>
-To: airlied@redhat.com,
-	kraxel@redhat.com,
-	dmitry.osipenko@collabora.com
-Cc: gurchetansingh@chromium.org,
-	olvaffe@gmail.com,
-	maarten.lankhorst@linux.intel.com,
-	mripard@kernel.org,
-	tzimmermann@suse.de,
-	simona@ffwll.ch,
-	dri-devel@lists.freedesktop.org,
-	virtualization@lists.linux.dev,
+        Tue, 29 Dec 2026 14:56:39 -0800 (PST)
+From: Burke Cates <burke.cates@gmail.com>
+To: andersson@kernel.org,
+	Konrad Dybcio <konradybcio@kernel.org>
+Cc: Abel Vesa <abelvesa@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>,
+	linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Wahid Khan <wahidzk0091@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH v9 3/4] drm/virtio: release the suspended state on unbind
-Date: Wed, 30 Dec 2026 04:21:38 +0530
-Message-ID: <20261229225139.3461470-4-wahidzk0091@gmail.com>
+Subject: [PATCH] arm64: dts: qcom: glymur-asus-zenbook-a16: Protect the OOB QUP clocks
+Date: Tue, 29 Dec 2026 17:55:24 -0500
+Message-ID: <20261229225524.52753-1-burke.cates@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261229225139.3461470-1-wahidzk0091@gmail.com>
-References: <20261229225139.3461470-1-wahidzk0091@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -111,42 +105,68 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-drm_mode_config_helper_suspend() keeps a duplicate of the modeset state in
-dev->mode_config.suspend_state until drm_mode_config_helper_resume() uses
-it. The state holds a reference on the drm_device. A device which fails to
-resume, or which is removed while suspended, does not get that far, so
-unbinding the driver leaves the reference in place and the drm_device is
-never released.
+TrustZone needs GCC_QUPV3_OOB_M_AHB_CLK and GCC_QUPV3_OOB_S0_CLK to write
+non-volatile EFI variables. The firmware leaves both running, but nothing
+in the device tree uses them, so clk_disable_unused() gates them during
+boot. After that, every non-volatile SetVariable call through uefisecapp
+stalls for about 3.4 seconds and fails with EFI_DEVICE_ERROR, which
+efivarfs reports as -EIO.
 
-Drop the state in virtio_gpu_remove().
+List the two clocks in protected-clocks, so that Linux doesn't register
+them and leaves them running. Writes then take about 0.6 seconds and the
+variables persist across a reboot.
 
-Fixes: cad6a879a7fb ("drm/virtio: Freeze and restore hooks to support suspend and resume")
+The firmware TPM needs the same two clocks.
+
+Fixes: e8fbbca94db7 ("arm64: dts: qcom: glymur: Add Asus Zenbook A16 (UX3607OA)")
 Cc: stable@vger.kernel.org
-Signed-off-by: Wahid Khan <wahidzk0091@gmail.com>
+Signed-off-by: Burke Cates <burke.cates@gmail.com>
 ---
- drivers/gpu/drm/virtio/virtgpu_drv.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
 
-diff --git a/drivers/gpu/drm/virtio/virtgpu_drv.c b/drivers/gpu/drm/virtio/virtgpu_drv.c
-index 196003a57a9..1eb8154be0b 100644
---- a/drivers/gpu/drm/virtio/virtgpu_drv.c
-+++ b/drivers/gpu/drm/virtio/virtgpu_drv.c
-@@ -142,6 +142,15 @@ static void virtio_gpu_remove(struct virtio_device *vdev)
- 	if (drm_core_check_feature(dev, DRIVER_ATOMIC))
- 		drm_atomic_helper_shutdown(dev);
+Notes:
+    Tested on the A16 (BIOS 314) on mainline a79543c10b20 with no patches
+    except this one. Same kernel image, with and without the property:
+     - without (1 boot): 3 of 3 non-volatile writes fail with -EIO after 3.4 s
+     - with (2 boots): 6 of 6 writes work and read back, in about 0.6 s
+    
+    Tested earlier on 7.4-rc3 with out-of-tree Glymur patches and BIOS 312:
+    the same result, and a variable was read back after a reboot. With an
+    out-of-tree TPM driver, the firmware TPM's first command fails and the TPM
+    stays in failure mode in 5 of 5 boots without the two clocks.
+    
+    Another A16 owner reports the same EFI write failure, fixed by TPM patches
+    that include this change:
+    https://github.com/FixItFoundry/zenbook-a16-linux/pull/45
+    
+    I don't know what TrustZone has on this serial engine. The other Glymur
+    boards reserve the same "OOB UART" pins, so they may need this too, but I
+    can only test the A16. Would you rather have it in glymur.dtsi?
+    
+    The cause was found and this patch drafted with an AI coding assistant
+    (Claude Code), including the tests, which ran on my laptop.
+
+ .../boot/dts/qcom/glymur-asus-zenbook-a16-ux3607oa.dts      | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/arch/arm64/boot/dts/qcom/glymur-asus-zenbook-a16-ux3607oa.dts b/arch/arm64/boot/dts/qcom/glymur-asus-zenbook-a16-ux3607oa.dts
+index 39d6706276b2..c65e80144522 100644
+--- a/arch/arm64/boot/dts/qcom/glymur-asus-zenbook-a16-ux3607oa.dts
++++ b/arch/arm64/boot/dts/qcom/glymur-asus-zenbook-a16-ux3607oa.dts
+@@ -500,6 +500,12 @@ vreg_s8f0: smps8 {
+ 	};
+ };
  
-+	/*
-+	 * A failed resume leaves the state saved by suspend behind, which
-+	 * holds a reference on the device.
-+	 */
-+	if (dev->mode_config.suspend_state) {
-+		drm_atomic_commit_put(dev->mode_config.suspend_state);
-+		dev->mode_config.suspend_state = NULL;
-+	}
++&gcc {
++	/* Used by TrustZone, e.g. to write EFI variables */
++	protected-clocks = <GCC_QUPV3_OOB_M_AHB_CLK>,
++			   <GCC_QUPV3_OOB_S0_CLK>;
++};
 +
- 	virtio_gpu_deinit(dev);
- 	drm_dev_put(dev);
- }
+ &gpu {
+ 	status = "okay";
+ };
+
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
 -- 
 2.56.1
 
