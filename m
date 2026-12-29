@@ -1,79 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798559872;
-	b=lPnzyBP18B/JCyaW1IPo0rOort2Q243aBTa10sFk9cCV7W67gQxIKdKD77/7iQGwZCM1
-	 spCSKYPqJadOcJG72lEmbHS2VAchLgxA1BMp0z3kN76LXZtYSoxIaRiwJZd3/nDQZHU7B
-	 FslqOsUXiDAjDUj/0YXI+vJxxM6l209vPrs3KPq8biT1Xcx0y0xI04adtuAjd4a9hwAm2
-	 gL+myKuJvxP+NJixorkaYbnmHu9LeycEbgF8Adiq+Oot3PNC+Ctctwt/axecI2oyQ745J
-	 voVPrBRKLHaqsD9ir6GH9Z3VbRR+6+3CXXEEtTgyP3SbmwkxBZy+72p7h63++7I3yow==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798559872;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jP6I8qN3AsOkFWVCofHYv7Y6OKfvfMEDvuIBsaaNLWw=;
-	b=Eh4YuVHppYrx8EbMUDwk6xEpxGZNUqjuXjTFA4La3xQ2dpwta1EDDHTbTtT7p4GXfig6
-	 T9SIeH3T6tAM667ZTuedVuf+z3B58WCjG+M2NOPwk12otiETXqomA+7zNqm2tYijCdeeA
-	 6RrxjAbau9Stm8Bu0HIm/+Eh3cRU+8AsRp8haD+X2guXNxpJgfP8WTnpBG1JoDUjgijeR
-	 eVhbcnS6s4PmlB1hIJh6uYbSuHKKmyMGTR/s2nIsLFYsZ0Uhjbvl/phXrpbG7mLgNjaQk
-	 uMsSgxey9EVmMPsSGvKLyD2HWQPj+rAK6ZSFjb6TqLapBNlo1ZSQp09SZitxnk6aRyw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QVGlHGbj;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798559954;
+	b=XC7Oztb5OWgYyltwd/cD6m9fQQAY/lgg8bqC+wxEniiaAnqMPVYR/UKfFcG4UBioZEBE
+	 Bm1Qxceu9A1tyw/P2DDh5ZeVlpSo9azdDmW6osMgo+qUmLG4dqo7GvNj9EvMncpulM32U
+	 UZ82InUWoZyokU6OIy+8itjdR+QgoegeakXMjh9gq6DhUDD7kV1VkEzJfOl+4uKJ74yTm
+	 Ml8GrlvmNheSJ3QR7vG3QRgLGZPfvq32tBVPXin0ZegL6w1NdacmHy5R8fXLC2QHcJkHi
+	 ReQYgQNSsxkcIidPmSyjGffpzGOptGcHZTMVivt5qN7dhQUJUzNRj1253+L0FhsBwCw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798559954;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=K+gkVikgk+NjAqrDN8R2Lem2gbjD3znSqCp4XTBi8k4=;
+	b=wkR3k3cOm2GTHDTtCfBL1BgZJ1s1KefUca+BRSqy7ZxkPE/cAsjiK4DOtisG1mXUmKgH
+	 9zj7aFMg+VmxHkAwGybvDXPgr4SLFpZOIIzfryLXWMleO44DYyZNnsWm9TP6rSfMV7b32
+	 R6eMLmpa4knFIt8IoRQUyuWXEini0qNHJKveynStSpn369ud3MbTHo5CobX1O8LEirdAg
+	 phjiHp3NF9N8F/b58XuG2K8SW1Sf83mcsjl8+jtOp9PEiqJbxcHsdLfspPUYjPFQM7/Uq
+	 pJz/HkCFHS+OylEgRaWByzeevFOf6AW1ZfB5Ms9YQg0Gr0G1HMZF0SrEcj7+8MrIN+Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kzIMNqSF;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 741C7606A31F;
-	Tue, 29 Dec 2026 15:57:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38CDE606A31F
+	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 15:59:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QVGlHGbj
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798559872;
-	b=Kf9MrmbbVJ0UUnKrPuJZ57qCXXx5RK/Xq+VeRRbGMk1c3aN8/jjYQyPCrKT3KsQC4piv
-	 CJoMhgiP/dEpMHKQ6QBKk4DmuaQhnJOjt+0Xh2KFYYN+DmR/kXR9GMEYsucO+G9Xo6+hk
-	 hZklcrw6hQYCO//NVeK4QieoOOBhj7eWeWpUU2u9rTLPqWOzFdsApggO+wSOwwHvh2EYM
-	 Z41QAqY31Szu80HQL/8EvivD9pM7WzEgAyD/3BHXkiDIfY7Cas8ABrUnGCjRdH6Jou2Bx
-	 lwKq9DQqIQ9x31X2ZjuPrJocs15FjjHTI3h7kClcJ93IIxTuzmM9oc5ofaLyEQ3Hg2A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798559872;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jP6I8qN3AsOkFWVCofHYv7Y6OKfvfMEDvuIBsaaNLWw=;
-	b=a6YpCqf6d3kqAS3TOlvnKps0bLq2GcVkpQQtlmQNPun0Ls2eIJEpt5M4HjmerIgpJ8my
-	 YS9NYp5VZTwMac5kowmXjmY5+TX+6skdTC9RBPr0tc/52tqOcj2wKfp4LQEjwM+I0I0tp
-	 WeZcnIVMYUlpq8ojQlpdTtSNWlsNZv729OT5r69YcWzd3EFqbPnrZuvk2BP611fboWFMT
-	 1Yt3MJ8AsYWiNOgGNV2t2wm4ykK3p6bYWa1bDVnMlsgquwMOTsuNqMj93rPFdkL6YaIMZ
-	 rBNxaDHmXbzQEQiCsxzRgZY9HDqszCyJ/1PQu+QVfeqEmDdtePh0s3ne1XkHjTWV2+A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 89A721F000D9;
-	Tue, 29 Dec 2026 15:57:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kzIMNqSF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A2461F000D9;
+	Tue, 29 Dec 2026 15:59:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798559872;
-	bh=jP6I8qN3AsOkFWVCofHYv7Y6OKfvfMEDvuIBsaaNLWw=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=QVGlHGbjT/rFYKqNzCgTJG5m8CeXo6d6f0XjM1bvjP71Gcg5rP/7hucTKLxNAnRjf
-	 ml6Xus2UfTuU8o1PF/8ECkWZMNvkUaMtP0LrfCgGVbLsafWr77NwuyK63yw4AmkN0z
-	 fK/i0/xa+PAe31nJIXJOvD585y1mMiJp1Wh5pG039vcosqzp344qeaQQKxTY90436L
-	 0Ci/RXfQnSgREFSvWNJNVEJ/FTPOgpWl3OZPlwv7dSh0Pkt1dh3Jcf7vnHKNg+SWeH
-	 ZiPSB+JHH/oLY1cMDdZx9EgHW3JcUK+W8EHGm6LUy0f5oL+mMIVM9m6kWmqZBNalWX
-	 iaKIBIws476og==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id DF4D95871B;
-	Tue, 29 Dec 2026 15:57:50 +0000 (UTC)
-From: Ardit Dulemata via B4 Relay <devnull+a.dulemata.endian.com@kernel.org>
-Date: Tue, 29 Dec 2026 16:57:42 +0100
-Subject: [PATCH v2] io_uring/sqpoll: fix unused SQPOLL thread spinning on
- 32-bit
+	s=k20260515; t=1798559953;
+	bh=K+gkVikgk+NjAqrDN8R2Lem2gbjD3znSqCp4XTBi8k4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=kzIMNqSFBTcoMWDkbCbTSdE9c2vqTJw2+Sxdgf2Z+lY+JRVL33slMfstSyH34xLrF
+	 D489pXsTXO0TFUADsoZ3zQ0eykcJcnZvsntYziLg9je0WvkjRVCgFosTZ2w/15YsGF
+	 EZCyO8ZsQxJfilw5nF5sbcQIhWVBT9OrFS2LCHFRg1964lxL4pOaaFcaRcUG5b95/N
+	 E3x/VUVmCd0KSAXGUnW/DvjewSGNiEleCDCIZ9yapclnYjw79qGA0JUWUNZVL7afbh
+	 j/RIwAgFUqpL8cPynsWZu031Hir41clVqtL+/T2WN055D0gx93w4PyPoZ3t6NAao+t
+	 nG3aTD+wGOUuQ==
+Date: Tue, 29 Dec 2026 15:59:11 +0000
+From: Harry Yoo <harry@kernel.org>
+To: Kalesh Singh <kaleshsingh@google.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	stable@vger.kernel.org, Vlastimil Babka <vbabka@kernel.org>, 
+	Sasha Levin <sashal@kernel.org>, Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
+	David Rientjes <rientjes@google.com>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, android-mm@google.com, 
+	android-kernel-team@google.com, Willy Huang <willyhuang@google.com>, 
+	Martin Liu <liumartin@google.com>, Suren Baghdasaryan <surenb@google.com>, 
+	Mike Rapoport <rppt@kernel.org>, Will Deacon <will@kernel.org>, 
+	Quentin Perret <qperret@google.com>, Oreoluwa Babatunde <oreoluwa.babatunde@oss.qualcomm.com>
+Subject: Re: [PATCH 6.18.y] mm/slub: tolerate faults when reading a stale
+ free pointer
+Message-ID: <azPFlPIhgugZa8jH@kernel.org>
+References: <20261222083919.1847464-1-kaleshsingh@google.com>
+ <2026122213-energy-unlovable-adf6@gregkh>
+ <CAC_TJve+KiWeu7XeXM95ww9f-vnXeyeCJPU7E0EmD0o7JCckHQ@mail.gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,64 +67,48 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-sqpoll-32bit-spin-v2-1-23cecf4eb849@endian.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NQQ6CMBBFr0JmbQ0dKUFX3MOwgHaQMdhiB4mGc
- HcB9y5f8v77MwhFJoFLMkOkiYWDXwEPCdiu9jdS7FYGTDHXiGclzyH0vTphw6OSgb3SWteErs2
- dMbDuhkgtv/fmtfqxvJo72XELbUbHMob42U8nvXn/+pNWWjVFZtPCoDVtVpJ3XPujDQ+olmX5A
- h8rtUfFAAAA
-X-Change-ID: 20261229-sqpoll-32bit-spin-111ae2df6d55
-To: Jens Axboe <axboe@kernel.dk>
-Cc: Pavel Begunkov <asml.silence@gmail.com>, io-uring@vger.kernel.org, 
- regressions@lists.linux.dev, stable@vger.kernel.org, 
- Ardit Dulemata <a.dulemata@endian.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798559870; l=1028;
- i=a.dulemata@endian.com; s=20261229; h=from:subject:message-id;
- bh=eZZ9xeFpZuolrqgqnqIfDY7JCI5mZ+8DNFPfVB+pvlo=;
- b=6NRdgVdRYMSbw3swKV1LFO4BY1whXoTS+dchb+SuuEj9U4hOSACP9pmT2/0cLJwKBs84C8Wq1
- IgvAdOrfNT1ARqHhYRzB7KN/x7tGPLietQV8EVg9zWuc+F+MFAlNRIf
-X-Developer-Key: i=a.dulemata@endian.com; a=ed25519;
- pk=4iHuIIZA5p/nOXAozNIc6mjZwVRwjMCLWIXMfo8oS+Y=
-X-Endpoint-Received: by B4 Relay for a.dulemata@endian.com/20261229 with
- auth_id=2036
-X-Original-From: Ardit Dulemata <a.dulemata@endian.com>
-Reply-To: a.dulemata@endian.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAC_TJve+KiWeu7XeXM95ww9f-vnXeyeCJPU7E0EmD0o7JCckHQ@mail.gmail.com>
 
-From: Ardit Dulemata <a.dulemata@endian.com>
+On Tue, Dec 22, 2026 at 07:21:13PM +0000, Kalesh Singh wrote:
+> On Tue, Dec 22, 2026 at 6:13 PM Greg Kroah-Hartman
+> <gregkh@linuxfoundation.org> wrote:
+> >
+> > On Tue, Dec 22, 2026 at 08:39:19AM +0000, Kalesh Singh wrote:
+> > > [ Stable-only: commit 17c38c88294d ("slab: remove cpu (partial) slabs
+> > >   usage from allocation paths") removed this code in v7.0 and cannot be
+> > >   backported on its own. ]
+> >
+> > Why can't the whole series be backported?  Why this one-off?  It will
+> > cause problems in the future for other fixes and backports as well, so
+> > we almost never want to do this.
+> 
+> Hi Greg,
+> 
+> Thanks for the quick look.
+> 
+> 17c38c88294d is part of a 19-patch series [1] that replaces SLUB's
+> per-cpu slabs with sheaves, and it depends on sheaves support added in
+> v6.18. Backporting the entire series to the LTS trees seems riskier
+> than this small fix.
 
-io_sq_thread() starts with timeout = 0 and only sleeps once jiffies is
-past it. On 32-bit, jiffies starts 300 seconds before it wraps to 0, so
-an unused SQPOLL thread spins until then. Start with jiffies - 1 instead.
+Agreed. Sheaves fixed it accidentally by replacing the existing
+implementation but it is too intrusive to backport and would cause more
+headache.
 
-Fixes: 7d41e8543d80 ("io_uring: remove indirect ctx into sqo injection")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ardit Dulemata <a.dulemata@endian.com>
----
- io_uring/sqpoll.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> The fix stays inside get_freepointer_safe(). Mainline no longer has
+> that function or the cpu slab code around it, so backports into this
+> area already need manual work, and I don't think this change makes
+> that any harder.
 
-diff --git a/io_uring/sqpoll.c b/io_uring/sqpoll.c
-index 4e31474121..e783576ffe 100644
---- a/io_uring/sqpoll.c
-+++ b/io_uring/sqpoll.c
-@@ -304,7 +304,7 @@ static int io_sq_thread(void *data)
- {
- 	struct io_sq_data *sqd = data;
- 	struct io_ring_ctx *ctx;
--	unsigned long timeout = 0;
-+	unsigned long timeout = jiffies - 1;
- 	char buf[TASK_COMM_LEN] = {};
- 	DEFINE_WAIT(wait);
- 
+Uh, unmapping the linear map appears to be way more common than enabling
+debug_pagealloc.
 
----
-base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
-change-id: 20261229-sqpoll-32bit-spin-111ae2df6d55
+I hope we don't have to introduce additional overhead in the SLUB
+fastpath tho... Hmm.
 
-Best regards,
---  
-Ardit Dulemata <a.dulemata@endian.com>
-
-
+-- 
+Cheers,
+Harry / Hyeonggon
