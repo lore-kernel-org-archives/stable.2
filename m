@@ -1,98 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.240.14.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798563018;
-	b=HVf3RheKWU708fKQkOZBVvNuPvczv5/1He1eEnvFRrJJrChzUzlksodG+Xigb8n1PtUe
-	 sUxWyT93aXlUoptHoy7w/4qCz2BObojVQzjo0OZEV7tq+aQsvgpG+2jEnr5PGTY194qlp
-	 zIu1Z3T3rZTJmJGiKCJ/m16UQcf+UBZvIMjtYEXxUsIXbTb9XG9mF710lmCPOBjGVp+KY
-	 40DCYWYrp2er6H4pxcmG97DmAy6XveclhuCHPyuJW8r/hKWjIYiGUYzZ/q1Xd6ncntHvL
-	 O3KpY+3FfZ4c33IMM0y1vLim2SKQXTGjZZSL/7mP5bCwmaXJvIiJjvzyaoqdPodfgJA==
+	t=1798563042;
+	b=OS6lu/pDXp7WWdB+vAVGuglO47TiRzN6CyJeBunKYsJluBUPYBSqJSTyJbUj7qZPqo8a
+	 BmlPwlPES5882sb6om4D34b5LwEbz8UnGyHxTC/JO9efnx9O/aLEAbju20bmljmYCCK+S
+	 zy9eare/islKBRF0/367McG13GFcNsUdHv9B69RzGSupg+K2O+9dWGCOq6GhPRl4jH1kT
+	 WK0ialUNJ+kkeLppaBbPBc/Aj7NbZ8UD/fIEcHsh9ypHMd5pUyT6HXv5gcAhSClAWT5Ov
+	 0Ju+HXmIxgCgROSu9iFbWsT742mG1EXRiMQa/f8LElt3dOT/Za8cx7wAXYpX86mASnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798563018;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=BBM0jrHsld87+AGsgXDzyKUM2St9b2WQZl2t/CpTPOk=;
-	b=yXSil/jeyNeW7PnScm6DY3OJu5JfyZzZhAi0hu+PQmMONiVpn/HXOXB2BaBfBIoLO4dn
-	 FYLozMkpDgMJl78dQtD1o2y3kGVj1YNmbZ9DFfm/MiGWw9Ad9DQF4Cv3NllhY+TMcL/sH
-	 3gV9bZkyi4RFDsSdEzVyAnelZe/SpuDMRmTeSWGtmdS4Kx4OEBwB+1jpSJSNOiJr8gpXT
-	 ZVZELP4pAo/HFoKODFSZ47aYAwz13bMCB3IGYZ0qc4wtPUl7rf9udYu+kHQqKPr4fwE9o
-	 7aqUdzJ+XAH5b19hTm4YfTFCF2basaH1WrSSNox/ielNsp29jIjpEX2ZnFBuHhnn2lg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798563042;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:From:To:Cc:Reply-To:
+	 Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:
+	 Content-Type:Feedback-ID:X-SES-Outgoing;
+	bh=aes+GhO3KMjfumTDOrRiZp7amY18hqK1bX86y1IxRK0=;
+	b=DTFi8WqHFt9tKsbOizp8/zmRR2VHUqoht7jN/+sXB5ACmPJxtyD06uW4qh8b9icZdwkY
+	 QSSZCLH9br1RfttuBa9OToldDi8t2PEPXhAmqIQ0ThgYxM75S2BeKFVwe59ADUTR3PYJ7
+	 5iWBNHHaKUxOuEyKjg1PLWBc8vV6KvQW0l6LcFa0QQTjnsrJHJI/vKIEJN5grxRrQmYy4
+	 0YJciPq4rPBN+Wnfsit3hhWzj9u95GkBQyC8Vl2lDIz4gBTuQmHZPkhl4W7ogV0BP27hQ
+	 CTheOoS9VIKZl4JFhFyq/gZM/r/xskyOxXZccjH7cY9A26acTZ8nN9bLx9VJL+/wVeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dFLMh1Vl;
-	arc=none smtp.remote-ip=74.125.82.54
-Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
+	dmarc=pass header.from=nicolasfalesy.com;
+	spf=pass smtp.mailfrom=send.nicolasfalesy.com;
+	dkim=pass header.d=nicolasfalesy.com header.i=@nicolasfalesy.com header.a=rsa-sha256 header.s=resend header.b=l1FybubQ;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=rcbEkqpL;
+	arc=none smtp.remote-ip=54.240.14.55
+Received: from a14-55.smtp-out.amazonses.com (a14-55.smtp-out.amazonses.com [54.240.14.55])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70045606A335
-	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 16:50:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70045606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7B2C606A31F;
+	Tue, 29 Dec 2026 16:50:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7B2C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=nicolasfalesy.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=send.nicolasfalesy.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dFLMh1Vl
-Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1b5d5f5a5adso6166625c88.1
-        for <stable@vger.kernel.org>; Tue, 29 Dec 2026 08:50:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798563016; x=1799167816; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BBM0jrHsld87+AGsgXDzyKUM2St9b2WQZl2t/CpTPOk=;
-        b=dFLMh1Vl9BUcyoEk/1oxIZuvhkIk4+eumD/zwbnCQfgHm6VirVzcidIvGrhVSli3O9
-         L2WyTwxlVgxYkgAZTpVSEgfzxGKjwqUgxfUye+JEajgHbiA0Shns492W1cIh+DrMBOLA
-         B4Lug/+nXNS7cIgjogvD2XZ6fUDODhoGsdWT3JpZyHOn20dHT1Y3f7qMjxBTFJeAFAqX
-         hoM+757OmbBaHnhtuiz8ntgKMBAleE9yzNcwm3l18Fdougw3LsKSsrAWR590j1RCXD0w
-         LHGSu0zS0Vk5TqE8bty4LICvEAFa5FBeKXlbIEXiuB85i/Yc7bxb5Z28IcLlol/PkcNP
-         ztyw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798563016; x=1799167816;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=BBM0jrHsld87+AGsgXDzyKUM2St9b2WQZl2t/CpTPOk=;
-        b=uZPZfHxPuri3zZ6jh/4PNOCKgy47VFQddDWDfOMhK8jG/7O8LLVTI6MjLTKBhGWNiX
-         XBsVsXiD9Bx94Q6LHf6RtUwSPrxgarRWPFM2qudSraUWZ92s00FyB74/zW/LGf9IE//O
-         liNy2yJf5xxwEypDbKnQWvk34oRHh4k+CLRVZfBHZNC3F+ay4HJD84QLa1R6oN0MU6nj
-         HqYbYC9xrgwj+C3Xq3QiXH3UFYjlK1DngjdQmuhOWGxG7ctD0dX8Kp60SR+9OJnAS3pR
-         o1xnq+p3zaW7WOr1ZHZb17M02sZr9AlatT6ZxaEZgoVafvXv7ek46Y5imwFxI+N693oU
-         EB0w==
-X-Forwarded-Encrypted: i=1; AL+hErGArr7dfMNcAzF+KFHwlaKyOv+ZXvxXIymhy/UOFJ07JBXsXwUvaxG2+HA9Y4LeE8p0fr6OQPg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHxdbY+le1lbEEmDYoLpaBAsnoeW+5TubfXyO2qnVWqDMERvhfZ
-	CCbqni2ybRwF2uDgB99SeqMyfX5aUOHxorMa0AJDH87ihMicgawPpFSc
-X-Gm-Gg: AZFdTZfdHms1LvA8hOaVayfZJc0H7BUSLp1xP5U9Ayh07C+j3MHute1IT7PXL3lf5Q9
-	cyjsz96e7NFIY5PZ3B82VVKNP1J0XJa24G73utOgOw895KBkZfHmethnR4NtpKL5frFPHpfabJG
-	SFQrmc/eCdZ9xjXSF93p7nPokiryQAp+dAeNK7FJPDroE9rMjVPPgB9s4+Zz1ATPQbZIzPJSLNO
-	A5Ek1SG9pA58jGVOCQo3HN41mTeUgIJGWMciFunFI79kPmQsxU+zPpv2dQNEDLOptTL9CLW7RcQ
-	Dv4ZgX2peZZnerwOWgaLokX8qk3rl0sNx2o0Nn/53SxzTbkwwWVhXsFjlHUeQ+2x995MvVQ2SVA
-	UGxa99UOuX54jI+Fio7LljLP7nsktzHuVpgK6TArS8Y2Mf41v9mJKOo0zoQEBel+hKGVvFFDRuX
-	j3SDhlo7Y0uml7stsSl3XLoKsVyuYJJrdpNZ2crn6v45WkPpvmpdHmlTucXERBoUE50TS4/5yLK
-	lpZIwJ27LBR3xqLocAs/RCGLVzwAorfy5mz9s+S8DQBnej4yia+8NkKvS0rdv+f6ZKCQDYXpdB+
-	tEmtYhmkcAfsEUgrSYUN0k/B/n5hAChEt664XhG3WpP/cRvLCg8nLGqj1/2fY4svN1dH8NGGnQT
-	FQIgUdG8FAz9bVnocb0+8GeUMboN2bmcy5TCt9TEY8f2dFwHHzp+T1bqM6oz0l5VpoIFNxLtsjV
-	8F1qE6
-X-Received: by 2002:a05:7022:b18b:10b0:1b5:ff72:bf58 with SMTP id a92af1059eb24-1c9b8753fb9mr22972052c88.28.1798563016320;
-        Tue, 29 Dec 2026 08:50:16 -0800 (PST)
-Received: from localhost.itotolink.net ([42.117.110.163])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c158ade5bfsm92518313c88.1.2026.12.29.08.50.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 08:50:15 -0800 (PST)
-From: Lee Seong Hyeon <ihopenre@gmail.com>
-To: dhowells@redhat.com,
-	jarkko@kernel.org
-Cc: paul@paul-moore.com,
-	jmorris@namei.org,
-	serge@hallyn.com,
-	keyrings@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] KEYS: bound the number of keyrings visited by a nested search
-Date: Tue, 29 Dec 2026 23:49:16 +0700
-Message-ID: <20261229164916.46379-1-ihopenre@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (1024-bit key, unprotected) header.d=nicolasfalesy.com header.i=@nicolasfalesy.com header.a=rsa-sha256 header.s=resend header.b=l1FybubQ;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=rcbEkqpL
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
+	d=nicolasfalesy.com; t=1798563040;
+	h=From:To:Cc:Reply-To:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
+	bh=JJP7w5JF4Q7cWqqCwuv1YFa/wGYcbFM92NDXc2l1BAY=;
+	b=l1FybubQUT7dViKvahYNlLf0dNQDJgcsj9LkQPdtu4xKqqHWFlhZVLYpq5tGQubl
+	hZbB8oaddyehnSL3iS0meEqfZcBUggqvZeFIpgkpSxMyajIXqDIhKCp0olsRN+ziS3x
+	XDUUZsqf/dLzS2Jzdwlr1jCae8J8fXCj5qFH23+8=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1798563040;
+	h=From:To:Cc:Reply-To:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
+	bh=JJP7w5JF4Q7cWqqCwuv1YFa/wGYcbFM92NDXc2l1BAY=;
+	b=rcbEkqpL0dIq9NiD72o4+90Zavi0wwgOz9yPPtZh/nX27wjUH8YXukz+VSY6wW6C
+	h17ThGwp5r7Jd76bse4FQazokR/3icIW+Nn14hGLktzZF64tDsXmOt3jJD0G2+VSfc0
+	xogE5sAAGEATS60rzXU+iTVPN7oEPpRxMVG+Ea/Y=
+From: Nicolas Falesy <contact@nicolasfalesy.com>
+To: miguel.vadillo@intel.com, sakari.ailus@linux.intel.com
+Cc: antti.laakso@linux.intel.com, mchehab@kernel.org, 
+	linux-media@vger.kernel.org, stable@vger.kernel.org, 
+	contact@nicolasfalesy.com
+Reply-To: contact@nicolasfalesy.com
+Subject: [PATCH] media: i2c: cvs: Don't fail runtime suspend over a missed
+ hand-back
+Message-ID: <010001a2c2b60dad-0a5a146f-32df-443c-abb1-71c8f39460d3-000000@email.amazonses.com>
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 29 Dec 2026 16:50:40 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -102,93 +69,90 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Feedback-ID: :1.us-east-1.ab+1BOhI2G8lKXniYmrQtu8hqInlQv0hMf7S3fw6DdXZuhPmWRop4As2nYC+PvMCg/MeYgni+TDnIGoO6UR5+695Ups99kH4xr2cW/T33RKlxcJfmzZvDG+/D2zFM008PnQSMHraaQXnsyHltCPK4i0yAdm73tum8YqlC4670Nc=:1.us-east-1.QSNtDRXSTq9sAuvRl56h5mypgasnQ5yDLNpVzTnziu0=:AmazonSES
+X-SES-Outgoing: 2026.12.29-54.240.14.55
 
-search_keyring_tree() limits the depth of a nested search, but not the
-number of keyrings it visits. A keyring that is linked from several parents
-is searched again through each path, so the amount of work can grow
-exponentially with the depth. The whole search runs under rcu_read_lock()
-and does not check for signals.
+cvs_runtime_suspend() returns an error when the CVS device has not taken
+the CSI-2 link back after 100 ms. The runtime PM core keeps that error in
+power.runtime_error, and from then on every resume of the device fails.
+The IPU is its consumer, so it cannot resume either, and no camera works
+until the next reboot.
 
-An unprivileged user can stay within the default key quota and still make a
-single system call search for tens of seconds. In a VM with 2 vCPUs this
-took about 25 s and triggered an RCU stall on 7.4.0+ (ec4bfec84). On
-6.12.123 it took about 73 s and also triggered a soft lockup. The task did
-not react to SIGKILL and another task bound to the same CPU did not run
-until the search ended.
+Seen on a Dell XPS 16 with a Synaptics SVP7xxx =
+(06cb:0701, firmware
+1.34.129). The same chip feeds the human presence =
+sensor behind the HID
+sensor hub (the "prox" IIO device). After that =
+sensor's buffer was read,
+the chip missed 7 of 7 hand-backs, against 0 of =
+11 before it. With the
+driver as it is, the webcam then gives no frames and=
+ the infrared camera
+fails to open with -EBUSY.
 
-Count the visited keyrings and fail the search with -ELOOP after 2^18. A
-search that reaches every keyring through one path only needs that many
-distinct keyrings to hit the limit, which is far above the default quota
-for non-root users.
+Log the failure and let =
+the suspend succeed. The request line stays at
+CVS, so the firmware can =
+still take the link, and the next resume asks for
+it again as usual.
 
-With the limit the same call returns -ELOOP in less than 10 ms. Finding a
-key in deeply nested and in 150 sibling keyrings, searching for a missing
-key and refusing a cycle give the same results as before.
+Tested on the laptop with 7.3.8, as part of a larger change that also
+polled the response line for up to 1 s: the 7 missed hand-backs were only
+logged, and both cameras kept opening. This version was compile-tested on
+mainline (a79543c10b20) and run against a simulated device in userspace,
+not on the laptop.
 
-The problem was found with the help of Claude (claude-opus-5-6), an AI
-assistant, which also wrote the fix, the tests and this description. A
-reproducer is available to the maintainers on request.
+Claude, an AI assistant by Anthropic, traced the bug, =
+ran the tests on my
+laptop, and wrote the fix and this message.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Fixes: 8e2b43d2c10b ("media: i2c: cvs: Add driver of Intel Computer Vision =
+Sensing Controller(CVS)")
 Cc: stable@vger.kernel.org
-Signed-off-by: Lee Seong Hyeon <ihopenre@gmail.com>
+Signed-off-by: Nicolas Falesy <contact@nicolasfalesy.com>
 ---
- security/keys/internal.h |  1 +
- security/keys/keyring.c  | 12 ++++++++++++
- 2 files changed, 13 insertions(+)
+ drivers/media/i2c/cvs/core.c | 14 ++++++++++++--
+ 1 file changed, 12 =
+insertions(+), 2 deletions(-)
 
-diff --git a/security/keys/internal.h b/security/keys/internal.h
-index 4cf6b8070..6009eb9df 100644
---- a/security/keys/internal.h
-+++ b/security/keys/internal.h
-@@ -134,6 +134,7 @@ struct keyring_search_context {
- 
- 	/* Internal stuff */
- 	int			skipped_ret;
-+	unsigned int		nr_visited;
- 	bool			possessed;
- 	key_ref_t		result;
- 	time64_t		now;
-diff --git a/security/keys/keyring.c b/security/keys/keyring.c
-index 5080047ae..092280854 100644
---- a/security/keys/keyring.c
-+++ b/security/keys/keyring.c
-@@ -31,6 +31,12 @@
+diff --git a/drivers/media/i2c/cvs/core.c =
+b/drivers/media/i2c/cvs/core.c
+index 991b26656..ab47f6826 100644
+--- a/drivers/media/i2c/cvs/core.c
++++ b/drivers/media/i2c/cvs/core.c
+@@ -1413,13 +1413,23 @@ static int __maybe_unused cvs_runtime_resume(struct=
+ device *dev)
+  * Called when the streaming reference is dropped by =
+cvs_csi_disable_streams
+  * via pm_runtime_put_autosuspend. Returns CSI-2 =
+link ownership to CVS firmware.
+  *
+- * Return: 0 on success or negative =
+errno.
++ * A failure is only logged. Returning it would make the runtime PM=
+ core store
++ * it as runtime_error, after which neither this device nor =
+the IPU, its
++ * consumer, could be resumed again. The request line stays =
+at CVS, so the
++ * firmware can still take the link later.
++ *
++ * Return: 0.
   */
- #define KEYRING_SEARCH_MAX_DEPTH 6
- 
-+/*
-+ * A keyring can be reached through many paths, so the depth limit alone does
-+ * not bound the search.  Bound the number of keyrings visited as well.
-+ */
-+#define KEYRING_SEARCH_MAX_VISITS (1U << 18)
+ static int __maybe_unused cvs_runtime_suspend(struct =
+device *dev)
+ {
+ 	struct icvs *ctx =3D dev_get_drvdata(dev);
++	int ret;
+=20
+-	return cvs_set_link_owner(ctx, ICVS_CSI_LINK_CVS);
++	ret =3D cvs_set_link_owner(ctx, ICVS_CSI_LINK_CVS);
++	if (ret)
++		dev_warn(dev, "failed to return the CSI-2 link: %d\n", ret);
 +
- /*
-  * Keyrings are inserted at the head of @list, other keys at the tail, so
-  * recursive search can stop at the first non-keyring.
-@@ -638,6 +644,11 @@ static int search_keyring_tree(struct key *keyring,
- 			      (1 << KEY_FLAG_REVOKED)))
- 		return 0;
- 
-+	if (++ctx->nr_visited > KEYRING_SEARCH_MAX_VISITS) {
-+		ctx->result = ERR_PTR(-ELOOP);
-+		return -ELOOP;
-+	}
-+
- 	if (search_keyring(keyring, ctx))
- 		goto found;
- 
-@@ -717,6 +728,7 @@ static bool search_nested_keyrings(struct key *keyring,
- 	}
- 
- 	ctx->skipped_ret = 0;
-+	ctx->nr_visited = 0;
- 
- 	if (search_keyring_tree(keyring, ctx, 0) <= 0) {
- 		kleave(" = false");
-
-base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
--- 
-2.53.0
-
++	return 0;
+ }
+=20
+ static const struct dev_pm_ops __maybe_unused =
+cvs_pm_ops =3D {
