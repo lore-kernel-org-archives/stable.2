@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798585455;
-	b=yrlYBApAfB7nhMM1rDplTFE/BCr4QzzeEfj8n4olBBL4YGlcL69RYRepE+i7cX2jH4C2
-	 mhDTOGnfXe+DrbjSblMkZDRE20a4dEVwQzkizLLiIwypytE2KiYKC8pDMWP0NwY2Xk7uj
-	 DVyLBEuXJY+RTkh4DMq5fHAQ8xTEwRGxd2yaRAjrMksWfCYYW/4c5gbnNY8iYAPkbvw6j
-	 iS6RI0YXihHIqkFMf88GxRTgV8jwUa3cETDJ8TP2bWVtntTDZH0DpmRfoa+WQMM+DFTdc
-	 g13ZBoFK290gUN7Vh/gzrzzV8eDu439Po7das3VAxsOTNj2DcDEkwqzvEbCISnxzrGQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798585455;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Date;
-	bh=Ixw/VQ4R2B7jqi9POs9cdwnZI5GLScf4XAMcDug77nc=;
-	b=bfsLzO5292nxxdpiOX++H1LmRPCfdEWau7AGJH0hWYEl+APrFXL3ms8E2tmbqLi1hM+U
-	 5pcifezz8DA2ziS5C77uhvIOyPqO5/uMUQwvikQ17AhPiPXv0OxlDt7yXR5ZOVLOqb24q
-	 UujAMyWmmOLwvT7lTdc0+JUPLJi0NwMQobnrzBcmxErPlFD6r7+e+YN1trM7Di0tmbX09
-	 8WM7qa7ZRKDq4+gRjE4/90PW/GXNP5lQmW9Tq4L+SiAPw9vOh9GrON/+D+U9YyUe4FlNr
-	 kbbgkvfy7Bxr3UiMwgIMJNaEtAaL4KwWgxKph/bhN7ayJgRsSm2tnhsD6kkk+ChL+Yw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=snowrabbit.org;
-	spf=pass smtp.mailfrom=snowrabbit.org;
-	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=Gu1oaqGj;
-	arc=none smtp.remote-ip=182.48.54.220
-Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 049FF606A335;
-	Tue, 29 Dec 2026 23:04:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 049FF606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798585530;
+	b=shsg9sXreSmNw7DZ9wTLX9Z3+l5LcCa83TxrISj1hHU7QxyZME/suwuIguouTTqo8GBp
+	 amMOHcbIDYpg3/Gi7BVcbqlCDLqzJXR+MFy7r81CQaAdVvRxX3PiNj6C3sPcSH5vm1IzG
+	 zu0aa/xqm60yZDn7/HBwZV3C/6QfbeSt0R/fiLMSFKTYf7kzMtY3dwUfW/gBs3VjHMYRN
+	 S2jmDPbn1kWO/xovzveXsmMm/n82szQo+6jkVtk5Nyk/p7BVOrxC/qc3oTdqmJGJzX6V1
+	 N7K0bXklEXa0G7c7kG4wyfmJbYhHo40k3eFxYxpZB3DXM7A3rWAGMA0Wk6Sj5mEAZnw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798585530;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ZohoMailClient;
+	bh=b2Zhc9J0pXSpAGxQ/yOao1bK3opQQPQi366hjE2oqos=;
+	b=DR1vZ5aLeiQT9/FpJ4/5nHBr3eq3fjnD4L4INNy9+WkR5CfMqbGPBZQsxXjMHUTH0lix
+	 X8buv5YW7qep3Iem3fg9cVra/LQoDHnIPPwXi3STX+hflLc5N1XQjEBohufTIvxH4GDoZ
+	 EAhT1jbtPO88FYvUFcanzydCjEuskQl+Pk3BhKXn69pX6qm4fNJ8Dpxu4PspSL1CCFMAh
+	 neSdrtRgD9St3Vx3pGyM8r0lpRHE47Njus0xJUWMgUV3d2pOHeWEDYm+WErdCfy6XjKoR
+	 L3Md0d/QZiZoap0SqjkrPzm6+JAy0gKQxlQrUz3Pw9XypI753w3rcAbcC+QGsHGvjwA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=lucianonery.dev;
+	spf=pass smtp.mailfrom=lucianonery.dev;
+	dkim=pass header.d=lucianonery.dev header.i=@lucianonery.dev header.a=rsa-sha256 header.s=zmail header.b=LrBaLwmR;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.13
+Received: from sender-op-o13.zoho.eu (sender-op-o13.zoho.eu [136.143.169.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8F30606A31F
+	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 23:05:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8F30606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lucianonery.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lucianonery.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=Gu1oaqGj
-Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id 00F94C9313; Wed, 30 Dec 2026 08:04:13 +0900 (JST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
-	s=bambi; t=1798585454;
-	bh=mu6x4Zl/zFuf/3Byq0yQQND6GnlzIBa/+mblYEBAysQ=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
-	b=Gu1oaqGjCyM99nQ3FVcEFSkrpUtFed1CM7bPmXCVsGCHNNtbSRF1D/r8m6wZ0E8ah
-	 /j5zKJg7LNMgYYiJoFI4PvWizY6Rh7fdgmQ8XD680oXrKBnnWw2pm+5UrIciHl2sZb
-	 L47+Zd0j2hgruqgaBGQ2dJYIluuH3CF1PCcsLmyIRKHst28xwO8zdmvhfsQuO3RHWy
-	 xjOnIY3R9zQ/aSXTWvugubf6NJNdeKdYqIjL0EnJJbeF2KUNSjmsiSx7WY6YewIRbD
-	 eUdkcA2oCaOla/gW/wrf3F2opEsbJheFMUzrN9bk245AeTUR25TVU6tqla0jA2VpVB
-	 uoz346X0LxWTw==
-From: Showta Ishizaki <zakinko@snowrabbit.org>
-To: Ernest Borowski <ernest.borowski.git@proton.me>
-Cc: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>, Zhan Xusheng <zhanxusheng1024@gmail.com>, Joas Antonio dos Santos <joasantonio108@gmail.com>, ntfs3@lists.linux.dev, linux-kernel@vger.kernel.org, stable@vger.kernel.org, Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: Re: [PATCH v3 0/3] fs/ntfs3: accept later attribute segments written by ntfs-3g and ntfs
-Message-ID: <20261229-ntfs3-re-extent-checks-1@snowrabbit.org>
-In-Reply-To: <20261222-b4-ntfs3-extent-checks-v3-0-8e0b50817fc2@proton.me>
-References: <20261222-b4-ntfs3-extent-checks-v3-0-8e0b50817fc2@proton.me>
+	dkim=pass (1024-bit key) header.d=lucianonery.dev header.i=@lucianonery.dev header.a=rsa-sha256 header.s=zmail header.b=LrBaLwmR
+ARC-Seal: i=1; a=rsa-sha256; t=1798585488; cv=none; 
+	d=zohomail.eu; s=zohoarc; 
+	b=BE0du1JgsUs4Juz5EV14GYNZDNlDyy7gmsRgwuI0UN78ZVMtmlY+dX0+DcdZf0GRVOUNEyBdnec06d8sEN4qYeQuooOtNfprTk44M5fvkntrRpsud5W1bqM/ogScSaed9xa/tJOIsrv2JZHYd8Sg+dpGBnRlhoRMfb5WZRIJUqk=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
+	t=1798585488; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=b2Zhc9J0pXSpAGxQ/yOao1bK3opQQPQi366hjE2oqos=; 
+	b=RPoQzTRznLJqrDbQpRWoGLUN8eLMyYciMKs4wDa7yLSZe6mUQzQ090XI3ovSxGSm/2fkevNBlQ5S8JUtEmJFQjqNh8sZPyYQlv/jOZLNK/DzUiQrEH6LUkun6PwQQhG/cEddk1aRv2NzawDMEbSSafmne2AmGhB+fKjBLAHPy50=
+ARC-Authentication-Results: i=1; mx.zohomail.eu;
+	dkim=pass  header.i=lucianonery.dev;
+	spf=pass  smtp.mailfrom=luciano@lucianonery.dev;
+	dmarc=pass header.from=<luciano@lucianonery.dev>
+DKIM-Signature: a=rsa-sha256; b=LrBaLwmR74HiSCNpjv20tpJ3NNLRR2mQVgxpCAfPXVpQ5nkylrl6eCI5DDyta4RYq0MPOTl9sBVijxhs8ud+cEwgrN+bzGsOApXmx4opcBYluLwiknb5VzmjNZDcIME+vq5K1qdrIKX3a31TF16ZnsZ50NAOGos2dYP0WviiKRY=; c=relaxed/relaxed; s=zmail; d=lucianonery.dev; v=1; bh=b2Zhc9J0pXSpAGxQ/yOao1bK3opQQPQi366hjE2oqos=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.eu with SMTPS id 1798585486709649.2050907387647;
+	Wed, 30 Dec 2026 00:04:46 +0100 (CET)
+Message-ID: <28d7c0e1-b62c-4aa5-a295-76a79c7cbe46@lucianonery.dev>
+Date: Wed, 30 Dec 2026 00:04:45 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,32 +58,28 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH mptcp-net] mptcp: diag: fix listeners missing from the
+ dump
+To: Matthieu Baerts <matttbe@kernel.org>
+Cc: martineau@kernel.org, geliang@kernel.org, fw@strlen.de,
+ mptcp@lists.linux.dev, stable@vger.kernel.org
+References: <20261227213640.1851610-1-luciano@lucianonery.dev>
+ <3114260e-5e02-4e93-a903-609f318344a9@kernel.org>
+ <17146e90-3685-4c75-9d24-dbeb039cd7c6@kernel.org>
+Content-Language: en-US
+From: Luciano Nery <luciano@lucianonery.dev>
+In-Reply-To: <17146e90-3685-4c75-9d24-dbeb039cd7c6@kernel.org>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-Date: Wed, 30 Dec 2026 08:04:13 +0900 (JST)
+Content-Transfer-Encoding: 7bit
+X-ZohoMailClient: External
 
-Hi Ernest,
+hi Matthieu
 
-I ran into the same EINVAL with a compressed file that ntfs-3g wrote,
-and compared it with what Windows does.  Two results may be of use
-for 3/3.
+> I just applied this patch in our tree (fixes for -next) without the
+> mentioned line above:
 
-Windows Server 2025 writes 0 into the field.  On a volume that it
-made, a compressed file with 5 segments, sparse files with 10 and 12
-segments and a compressed named stream with 3 segments all have a
-compression unit of 0 in every segment after the first.
+thanks for the review and for applying it, im new to contributing to the
+linux kernel so i appreciate it, and removing that line is fine with me
 
-Windows also takes the value that ntfs-3g writes.  I let ntfs-3g
-write a compressed file of 300 frames onto a volume made by Windows.
-Its $DATA has two segments, and the second one has a compression
-unit of 4.  Windows Server 2025 read the file back with the SHA-256
-of what was written, compact showed it as compressed at 5.3 to 1,
-and chkdsk found no problems.  ntfs3 on the master, 1d02cfd37283,
-fails the open with EINVAL in mi_enum_attr() and marks the volume
-dirty.
-
-I have not tried your patches yet.
-
-Thanks,
-Showta
-
+Luciano
