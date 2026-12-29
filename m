@@ -1,97 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798587156;
-	b=lfVL95hcdVIMh0ESkO1faKKpNKfRXe7cVtd9edfvFzj9S+6UMpp40Kr7utPSmztk/ZJF
-	 UINv8e7u2FmgmudgqHLm/+dtU+9WMlYZuixN9j/mXmY5UDyx+cJq3OULQOm7VGfLDWvit
-	 2EtNictmYA7aXhju559plOYBDVQrVN+QVH1y3904pPmU0voIp9jhWQ1aPODDKj7k4oaLF
-	 knDRG5sEzz0SiMBibsihI41tIrK2BgtAbZApIxMbyY3lnYjHgFL/gpPQa6+jDk0cMdfL8
-	 CJMyCorBpKFY2KiZ8rKDJtioDEWHPF3TSr4QRnK+qCK0J7WsVd84khHztBKaE11CNug==
+	t=1798587252;
+	b=jpNOkv8tvVD+gT0Br+O2Qz8Fg88YyiSQsmkPSpabxLC070F6AUmbPcAbS5XEyG9StuXv
+	 a902au+xdwzKzLZ28t4Y9TtHTyUPuio/iAJNvgBpOEn4cc4jRRxppEKDbjkVgerRHR4aP
+	 bAVcQvdnX39fE0qzMVa4NscYGkmfHYZLnia6ta7nufhXQneTCF7y1tR/y8MG6m86Njwg9
+	 hz0OJynH5ofVHACzWokr2tlR0zLGV8Ltv+HuLhhRhHcF579zTG37BCHO1RdmTHCsp0CAA
+	 tDK4h4AHuGu8RR8rT1UD9+ij19CHIEvVWM9EYFDAzsdHch/fLKcTf3/j1gqOWdDJDng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798587156;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798587252;
+	h=Received:DKIM-Signature:Date:From:To:Subject:Message-Id:In-Reply-To:
+	 References:X-Mailer:Mime-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=SRD0DDFy669Z3oRaqZ5pBU1GRluLns05EIUcpLl991k=;
-	b=qwpinZcX8XQMlMuU7Sy831zC2DQKvi/T1jYmpRHnr6ab9CcF1OSvFqa+k0IYrV5SJLLH
-	 TIjDjmuXHkZPWb22TA+ewzjE2zQ31pAwWl+jIlzpIlct2IZWEy8V4M9QiXtX7gUzbb+q6
-	 kKdmewTP1GbK08nMyU4altV11MeqmCkqqYERE/Fp0+uKpYTWig0G9kd0Hd8qWY2HymRg3
-	 qtDaPVMPUhr5NW3OpJlgsmq2sNQcsoMDonDemMTp+XkOgJSY8K6yUFPkElPdXgN+5Ivtx
-	 HgaRRFWbsdZ8rzkgU77pUYOL+U7LU0c1lpKmPtDt08WJ9fRCboEE/KTsl68EZcn9IEw==
+	bh=zTUNhK6SaYbMnkD7nF5+WhGxK3hJrnb2yE/j8Q8H9KY=;
+	b=TiK47nHC1P86A/+8111Idp078Y1tuUsgnl2gWmu7pcE396hBT9ykUib2163mwAt6aICN
+	 7c/sIJ48H1bCW8yIpzE/HYWNY0WADD+wSRS5WEnaY6GKA1qLTGzfSKLoptOIsk97LPZu8
+	 Za9h5JCGHZpQhKyJ6g2aqQ8BpMsIRDIoV8PyEq0lXkT2KTEjxanAdHdJeBhe0Bp41NZx6
+	 SjQnn3O+N0sTK4Xtb8AxwOXSXOY+NzKySarjqr/yZ5Fyom0by0IWCGduvJjZ+tbXz5hAC
+	 TTdIN22NftkGNwK2e7gGnzG5OQuHTKAgPAcyWuPmhnVl+wBeETFGgDmvPk9FMqJ5mRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L76lDewg;
-	arc=none smtp.remote-ip=209.85.218.46
-Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=2O7zxUG2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7C0D606A335
-	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 23:32:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7C0D606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13625606A31F;
+	Tue, 29 Dec 2026 23:34:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L76lDewg
-Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c56c8410f28so1244333066b.0
-        for <stable@vger.kernel.org>; Tue, 29 Dec 2026 15:32:35 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=2O7zxUG2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65DEA1F000D9;
+	Tue, 29 Dec 2026 23:34:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798587154; x=1799191954; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SRD0DDFy669Z3oRaqZ5pBU1GRluLns05EIUcpLl991k=;
-        b=L76lDewgPnqknlhTAnLZkquJY/2cN8svuNEn/030Wsp0cgjeTTOrHv8Y1Bw4pR7G9g
-         GeALILQKNPcYX7zirJRA++ZrrsfwOL+SB4thIAavYvAyHOD9VfOkrIM7cvROhbqeX2JD
-         17DU3WNIlnDWX2yGDtGO9m6O8NNScSDXd2VHxI7xApfnBcY4CmQJr6FFaKwed1tcwj9D
-         tQxJX7g8SwyfNIA0sFhsug1vME0hDRNc71i6jvU5l2Rws19FRT/KmDbrBwnN6RKK0Hqe
-         BIfAsKsQuNRH/HdinIEr36UdZqw1iIO1bYY4E5HjOrClRqI4UyyigBqXgi3RCIpszi2G
-         QuLg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798587154; x=1799191954;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=SRD0DDFy669Z3oRaqZ5pBU1GRluLns05EIUcpLl991k=;
-        b=Uj7y8I8TqWRNJHdsZsy1UBTJXH7eXGT28zHD2BjRpGct1P8kat0jcfQOUVAiGl92AA
-         sn3dNWzZsZ37P4Xi3vKLwZqp9prvdjqvQLpuDvU+UgSaSuLlyxAU74cQmg1yqK+XsKuq
-         EsBPyCyy0/USAJrhWq+6EEaYuRBVF9spSZoGbvkFqF185En5yY1MYWj1WT0vsk4WG7Ng
-         hxk8mes4SftHk90d6OM/DYWG0VQy7BeOIq3Pfaq4lRfDTUvlLX1dTkhaZiod1rnCyb08
-         fVTMIgJBn0KUe+OkKOVSJ/wkXhzhw25/6O2aa40aBI8FugGXBR+NQKa2n6J3+WQetJZ7
-         QYFg==
-X-Forwarded-Encrypted: i=1; AL+hErG0XS3phDNH8L28XD9B03X4J+dVCP5UUkI5MYYQVYwZd5K4u1UxEIaIz7/ZEuejHXNFM9mlY2Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFSqxM+9fZe/fC1JqFYaGWgIp1ROgU00JE34jEN/pOs5Gt3taNl
-	y72HYUBYqXyVkr01m56zPjNtcBRRlAOGpB/iek+fnKE/PzEkLK0xj39Z
-X-Gm-Gg: AZFdTZcU5A+HpEOkF25GfUp0UgGHPVpmLzT72Naqnw2ActbFjl415pBqEWBWGa7Zs+h
-	nExanA5sF+OmnHKAxiBnacOdZYP1PFRNta2IycAOu53nUk+Uu/hNKDQtV9YC5B9OWTg6ATsYdhR
-	qOu3wpYE5seG8XIJKEeuesDmf5bzHTc7n7aLxxH/cRd6dEvsaKhuP7lXx/jRwMg7DV7IZohsMJQ
-	BU/R35FSovw2k1fdlUNH4YX1nRcE7fATr2fWPPiLFbSlgVSLFq86BzizF1LdMbwzhlLrvMuJR4C
-	acXIBt/Ufy8IbD+bk87c3Vp8moaozjNKhnj/B/boGj80inmptji9XNidpMFRtDllOzod5uanfzh
-	583CbBTxalQHJ6i06yD09t2NQ1xMiNE135JVIqKcyyeXSK8AB5lpxCN+1ddFjdubGNDoosS1462
-	ak4M9G0847Np9F7XBkQpKk2hD86+isDJ2NZkFWBtYmIxFcMGr5xdOGnl+rIkPn4edStBM0CGzE3
-	/V1IL3RZ2GW3tUL5ZSJqRFC6+VrZHujlnqAFGsHMy9LF7DbtEhGjNCXqVIKH5laXSCsIplWWncG
-	kKGFnZtnYm9+F+Rm9A/lanSYRuedgWpjx0lFSfFgu9JNgb35eFSvIsKI8WVTulB8DFyoLvxihW3
-	iRKS3vZQyzCvpkl1IBqdAphLRTUgkzJAwrzfpLzbQI3Uh7SrUwpyng3VeDaKu0NVssPuYOduvrZ
-	JF1EalE1EyymJjECOZ63rLLngDNemY+wK63ybWGZ7d
-X-Received: by 2002:a17:907:3d52:b0:c55:1e95:d68 with SMTP id a640c23a62f3a-c59ea827582mr1510620266b.23.1798587154140;
-        Tue, 29 Dec 2026 15:32:34 -0800 (PST)
-Received: from DESKTOP-NFZVUTU.localdomain ([176.240.168.105])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a65ddf3sm914069566b.72.2026.12.29.15.32.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 15:32:33 -0800 (PST)
-From: Utku Erol <utkuerol71@gmail.com>
-To: Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>
-Cc: bpf@vger.kernel.org,
-	netdev@vger.kernel.org,
-	stable@vger.kernel.org,
-	Utku Erol <utkuerol71@gmail.com>
-Subject: [PATCH bpf] bpf: xfrm: Fix netns reference imbalance in bpf_xdp_get_xfrm_state()
-Date: Wed, 30 Dec 2026 02:32:25 +0300
-Message-Id: <20261229233225.1738174-1-utkuerol71@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	d=linux-foundation.org; s=korg; t=1798587251;
+	bh=zTUNhK6SaYbMnkD7nF5+WhGxK3hJrnb2yE/j8Q8H9KY=;
+	h=Date:From:To:Subject:In-Reply-To:References;
+	b=2O7zxUG2RznZinVd6lkaNZpBNp11NnirQbmvXKlc/WSw7lFRtebQWYY/c+FOhxPwj
+	 zixH2PL8kuc9xHYlEmM+VwURAU49QnR61Zj7v2PSE7B29hUy/bG4l86KCBM6bVgG7p
+	 nLZMqo7bqO+8lC9kOTSiQaj8hNlljHzBjvqjpRFU=
+Date: Tue, 29 Dec 2026 15:34:10 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: Qiliang Yuan <qiliang.yuan@linux.dev>, "Matthew Wilcox (Oracle)"
+ <willy@infradead.org>, Jan Kara <jack@suse.cz>, Vishal Moola
+ <vishal.moola@gmail.com>, fujunjie <fujunjie1@qq.com>, Roman Gushchin
+ <roman.gushchin@linux.dev>, Usama Arif <usama.arif@linux.dev>,
+ linux-fsdevel@vger.kernel.org, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v2 0/3] mm/filemap: read ahead for mmap readers that
+ move backwards
+Message-Id: <20261229153410.abb34894482769f02d9bcef5@linux-foundation.org>
+In-Reply-To: <20261227224653.0c5013ef4c3e02f3748ab255@linux-foundation.org>
+References: <20261109-bug-mm-mmap-readahead-descending-v2-0-abac52890a9c@linux.dev>
+	<20261227224653.0c5013ef4c3e02f3748ab255@linux-foundation.org>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,116 +60,251 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-The opts argument of bpf_xdp_get_xfrm_state() can point to a BPF map
-value that another CPU or user space may modify concurrently.  The
-kfunc reads opts->netns_id separately when acquiring the network
-namespace reference (get_net_ns_by_id()) and when releasing it
-(put_net()):
+(a little fyi status update)
 
-	if (opts->netns_id >= 0) {
-		net = get_net_ns_by_id(net, opts->netns_id);
-		...
-	}
-	x = xfrm_state_lookup(...);
-	if (opts->netns_id >= 0)
-		put_net(net);
+On Sun, 27 Dec 2026 22:46:53 -0800 Andrew Morton <akpm@linux-foundation.org> wrote:
 
-A concurrent write that flips netns_id between the two reads unbalances
-the get/put pair:
+> We should be very careful with changes to readahead.  It's total
+> whack-a-mole - improve one thing and another thing worsens.  
 
-	CPU 0                                  CPU 1
-	read opts->netns_id (-1)
-	skip get_net_ns_by_id()
-	                                       write opts->netns_id (id)
-	read opts->netns_id (id)
-	put_net(net)  /* no matching get */
+And boy I agree with myself now!  I've done ~7 rounds on this and every
+damn thing I tried ended up regressing some other case during testing.
 
-The unmatched put_net() drops a reference the kfunc never took on
-dev_net(xdp->rxq->dev); repeating it can destroy a live namespace and
-crash later users.  The reverse transition leaks a reference.
+Qiliang, am I correct in believing that we've never adequately handled
+this access pattern?  That there's no known previous kernel which did
+this well?
 
-This is the same bug class fixed for the conntrack kfuncs in commit
-fdeba03fea78 ("bpf: Fix netns reference imbalance in conntrack kfuncs");
-that fix did not cover xfrm.
+Here's what I presently have.  It's the only fix I can thus-far find
+which doesn't regress something else.  I don't like that it messes
+around with pte-walking to infer access direction.  This is new to
+readahead.  swap_readahead kinda does this, but it's constrained and is
+more justified with swap.
 
-Snapshot every input field of opts once (READ_ONCE(), and a single copy
-of daddr) before validating or using it, so the netns_id used for the
-get is identical to the one used for the put and the lookup inputs stay
-stable for the invocation.
+I'm presently trying to find an adequate solution which avoids adding a
+field to the vma to track corner-case readahead mmap access patterns
+and which avoids newly introducing page-table-peeking into readahead.
 
-Found by my audit of the kfunc set with AI assistance; analysed and
-fixed by me. I have not reproduced this on a live kernel; the report
-rests on the source defect and the conntrack precedent above.
 
-Fixes: 8f0ec8c68175 ("bpf: xfrm: Add bpf_xdp_get_xfrm_state() kfunc")
-Cc: stable@vger.kernel.org
-Signed-off-by: Utku Erol <utkuerol71@gmail.com>
+
+From: Andrew Morton <akpm@linux-foundation.org>
+Subject: mm/filemap: read ahead for backwards mmap faults
+Date: Tue, 29 Dec 2026 14:13:21 -0800
+
+Qiliang Yuan reports that reading a cold 2 GiB file backwards through
+a MADV_HUGEPAGE mapping slowed from 0.53 to 42.23 seconds after commit
+0b9c0aeba938 ("mm/filemap: count only the faulting address as a mmap hit").
+A single fault can map a whole large folio with a PMD.  Accesses to
+the rest of the folio then cause no faults to bring mmap_miss back
+down.  Once readahead stops, the reader can take a major fault for
+every base page.
+
+MADV_SEQUENTIAL has a longstanding problem with the same walk, which
+took 52.42 seconds in Qiliang's test.  Readahead goes forwards into
+the part of the file the reader has just visited.  Each read can
+bring in as little as one new page.
+
+This patch reads a window ending at the fault if the next window is
+cached and mapped in this VMA and the page below the fault is absent
+from the page cache.  Keep both windows aligned and inside the VMA.
+Limit their size to the lesser of VM_READAHEAD_PAGES and the file's
+readahead setting.  Leave asynchronous readahead on the file alone.
+
+Another mapping can populate the page cache, and fault-around
+can install PTEs during the fault itself.  Check for
+present PTEs across page table boundaries and skip backwards readahead
+if fault-around just mapped other pages.  These checks are only hints.
+Another thread can populate the same VMA.
+
+For MADV_HUGEPAGE, try this only after mmap_miss has stopped normal
+readahead.  Require the upper window to lie in the same hugepage region
+so that one fault per hugepage cannot sustain backwards readahead.
+
+In tests of the longer version, cold backwards walks were about 9x
+faster with MADV_HUGEPAGE and 18x faster with MADV_SEQUENTIAL.  The
+full walks read the same number of bytes as before.
+
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reported-by: Qiliang Yuan <qiliang.yuan@linux.dev>
+Closes: https://lore.kernel.org/20261109-bug-mm-mmap-readahead-descending-v2-0-abac52890a9c@linux.dev/
+Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
+Cc: Jan Kara <jack@suse.cz>
+Cc: Roman Gushchin <roman.gushchin@linux.dev>
 ---
- net/xfrm/xfrm_state_bpf.c | 29 ++++++++++++++++++++++-------
- 1 file changed, 22 insertions(+), 7 deletions(-)
+The measurements below are from the version before simplification.
+This shorter version has not been run.
 
-diff --git a/net/xfrm/xfrm_state_bpf.c b/net/xfrm/xfrm_state_bpf.c
-index 4180c317f9bc..5cb9e6056d9d 100644
---- a/net/xfrm/xfrm_state_bpf.c
-+++ b/net/xfrm/xfrm_state_bpf.c
-@@ -67,6 +67,12 @@ bpf_xdp_get_xfrm_state(struct xdp_md *ctx, struct bpf_xfrm_state_opts *opts, u32
- 	struct xdp_buff *xdp = (struct xdp_buff *)ctx;
- 	struct net *net = dev_net(xdp->rxq->dev);
- 	struct xfrm_state *x;
-+	s32 netns_id;
-+	u32 mark;
-+	xfrm_address_t daddr;
-+	__be32 spi;
-+	u8 proto;
-+	u16 family;
+The following are medians of three cold backwards walks of a 2 GiB
+file in an x86-64 guest with 4 KiB pages and 128 KiB readahead.
+
+                         Seconds             Major faults
+                       Before   After       Before   After
+  ext4 MADV_SEQUENTIAL  69.01    3.85       524288   16415
+  XFS  MADV_SEQUENTIAL  85.51    4.46       524288   16415
+  ext4 MADV_HUGEPAGE    62.80    6.95       473188   43528
+  XFS  MADV_HUGEPAGE    74.63    8.38       473188   43528
+
+The amount of data read was unchanged on these walks.  In a separate
+test another mapping first read the window above an isolated fault.
+Both kernels read just 4 KiB at the fault in all 24 trials per kernel.
+
+A backwards walk stopping 31 pages short of the start of the file
+read an extra 124 KiB, consistent with reading the rest of the final
+window.
+
+In a further 148 trials per kernel, 73 of 74 workload groups had
+identical read_bytes counts.  One concurrent ext4 trial read 44 KiB
+more with the patch.  The repeat showed no difference.
+
+Concurrent faults during remapping, mprotect(), MADV_DONTNEED and
+truncation produced no unexpected signals or stable data errors.
+Separate integrity checks verified all 131072 pages of a 512 MiB file
+on both filesystems.  Tests under memcg reclaim and block cgroup
+congestion completed without kernel warnings.
+
+Instrumentation confirmed the fault-around exclusion and the fallbacks
+for a missing PTE table and a nonpresent PTE.  It did not establish
+that PTE teardown raced with the lockless read or that a huge PMD
+transition occurred during the check.  mm_find_pmd() never returned
+NULL in the boundary tests.
+
+ include/linux/mm.h |    1 
+ mm/filemap.c       |   83 ++++++++++++++++++++++++++++++++++++++++++-
+ 2 files changed, 83 insertions(+), 1 deletion(-)
+
+--- a/include/linux/mm.h~mm-filemap-read-ahead-for-backwards-mmap-faults
++++ a/include/linux/mm.h
+@@ -745,6 +745,7 @@ struct vm_fault {
+ 	};
+ 	enum fault_flag flags;		/* FAULT_FLAG_xxx flags
+ 					 * XXX: should really be 'const' */
++	bool prefaulted;		/* Fault-around mapped only other pages */
+ 	pmd_t *pmd;			/* Pointer to pmd entry matching
+ 					 * the 'address' */
+ 	pud_t *pud;			/* Pointer to pud entry matching
+--- a/mm/filemap.c~mm-filemap-read-ahead-for-backwards-mmap-faults
++++ a/mm/filemap.c
+@@ -31,6 +31,7 @@
+ #include <linux/error-injection.h>
+ #include <linux/hash.h>
+ #include <linux/writeback.h>
++#include <linux/blk-cgroup.h>
+ #include <linux/backing-dev.h>
+ #include <linux/backing-file.h>
+ #include <linux/folio_batch.h>
+@@ -3364,6 +3365,76 @@ static int lock_folio_maybe_drop_mmap(st
+ 	return 1;
+ }
  
- 	if (opts__sz < sizeof(opts->error))
- 		return NULL;
-@@ -76,23 +82,38 @@ bpf_xdp_get_xfrm_state(struct xdp_md *ctx, struct bpf_xfrm_state_opts *opts, u32
- 		return NULL;
- 	}
- 
--	if (unlikely(opts->netns_id < BPF_F_CURRENT_NETNS)) {
-+	/*
-+	 * opts may live in a BPF map value that another CPU or user space can
-+	 * modify concurrently. Snapshot every input field once so that the
-+	 * netns_id used to acquire the namespace reference is the same value
-+	 * used to release it; reading opts->netns_id separately for the get
-+	 * and the put lets a concurrent writer unbalance the pair and underflow
-+	 * the netns refcount. Same class as commit fdeba03fea78 ("bpf: Fix
-+	 * netns reference imbalance in conntrack kfuncs").
-+	 */
-+	netns_id = READ_ONCE(opts->netns_id);
-+	mark = READ_ONCE(opts->mark);
-+	memcpy(&daddr, &opts->daddr, sizeof(daddr));
-+	spi = READ_ONCE(opts->spi);
-+	proto = READ_ONCE(opts->proto);
-+	family = READ_ONCE(opts->family);
++/* Check the faulting VMA, since another mapping can fill the cache. */
++static bool mmap_window_mapped(struct vm_fault *vmf, unsigned int nr)
++{
++	unsigned long addr = vmf->address + PAGE_SIZE;
++	pmd_t *pmd = vmf->pmd;
 +
-+	if (unlikely(netns_id < BPF_F_CURRENT_NETNS)) {
- 		opts->error = -EINVAL;
- 		return NULL;
++	while (nr) {
++		unsigned int i, count;
++		pte_t *pte;
++
++		/* The window may start in or extend into the next table. */
++		if (!pte_index(addr))
++			pmd = mm_find_pmd(vmf->vma->vm_mm, addr);
++		if (!pmd)
++			return false;
++		pte = pte_offset_map(pmd, addr);
++		if (!pte)
++			return false;
++
++		count = min_t(unsigned int, nr, PTRS_PER_PTE - pte_index(addr));
++		for (i = 0; i < count; i++)
++			if (!pte_present(ptep_get_lockless(pte + i)))
++				break;
++		pte_unmap(pte);
++		if (i != count)
++			return false;
++		nr -= count;
++		addr += count * PAGE_SIZE;
++	}
++	return true;
++}
++
++static bool mmap_read_backwards(struct vm_fault *vmf, struct file **fpin)
++{
++	struct vm_area_struct *vma = vmf->vma;
++	struct file *file = vma->vm_file;
++	struct address_space *mapping = file->f_mapping;
++	struct file_ra_state ra = { .ra_pages = READ_ONCE(file->f_ra.ra_pages) };
++	DEFINE_READAHEAD(ractl, file, &ra, mapping, 0);
++	unsigned int nr = min_t(unsigned int, ra.ra_pages, VM_READAHEAD_PAGES);
++	pgoff_t end = vmf->pgoff + 1;
++
++	/* Fault-around may have installed the very PTEs we'd check. */
++	if (vmf->prefaulted || !end || nr < 2)
++		return false;
++	nr = rounddown_pow_of_two(nr);
++	if (!IS_ALIGNED(end, nr) || end - vma_start_pgoff(vma) < nr ||
++	    vma_end_pgoff(vma) - end < nr || (file->f_mode & FMODE_RANDOM) ||
++	    blk_cgroup_congested())
++		return false;
++
++	/* Look for a hole below the fault and a full window above it. */
++	scoped_guard(rcu) {
++		if (page_cache_prev_miss(mapping, end - 2, 1) != end - 2 ||
++		    page_cache_next_miss(mapping, end, nr) - end != nr)
++			return false;
++	}
++	if (!mmap_window_mapped(vmf, nr))
++		return false;
++
++	/* Leave the file's asynchronous readahead window alone. */
++	ra.start = end - nr;
++	ra.size = nr;
++	ra.order = ilog2(nr);
++	ractl._index = ra.start;
++	*fpin = maybe_unlock_mmap_for_io(vmf, *fpin);
++	page_cache_ra_order(&ractl, &ra);
++	return true;
++}
++
+ /*
+  * Synchronous readahead happens when we don't even find a page in the page
+  * cache at all.  We don't want to perform IO under the mmap sem, so if we have
+@@ -3413,6 +3484,8 @@ static struct file *do_sync_mmap_readahe
+ 			return fpin;
+ 
+ 		if (vma_test(vma, VMA_SEQ_READ_BIT)) {
++			if (mmap_read_backwards(vmf, &fpin))
++				return fpin;
+ 			fpin = maybe_unlock_mmap_for_io(vmf, fpin);
+ 			page_cache_sync_ra(&ractl, ra->ra_pages);
+ 			return fpin;
+@@ -3429,8 +3502,14 @@ static struct file *do_sync_mmap_readahe
+ 		 * Do we miss much more than hit in this file? If so,
+ 		 * stop bothering with read-ahead. It will only hurt.
+ 		 */
+-		if (mmap_miss > MMAP_LOTSAMISS)
++		if (mmap_miss > MMAP_LOTSAMISS) {
++			/* One fault per hugepage need not mean a dense walk. */
++			if (force_thp_readahead &&
++			    !vma_test(vma, VMA_RAND_READ_BIT) &&
++			    !IS_ALIGNED(vmf->pgoff + 1, 1UL << thp_order))
++				mmap_read_backwards(vmf, &fpin);
+ 			return fpin;
++		}
  	}
  
--	if (opts->netns_id >= 0) {
--		net = get_net_ns_by_id(net, opts->netns_id);
-+	if (netns_id >= 0) {
-+		net = get_net_ns_by_id(net, netns_id);
- 		if (unlikely(!net)) {
- 			opts->error = -ENONET;
- 			return NULL;
- 		}
- 	}
- 
--	x = xfrm_state_lookup(net, opts->mark, &opts->daddr, opts->spi,
--			      opts->proto, opts->family);
-+	x = xfrm_state_lookup(net, mark, &daddr, spi, proto, family);
- 
--	if (opts->netns_id >= 0)
-+	if (netns_id >= 0)
- 		put_net(net);
- 	if (!x)
- 		opts->error = -ENOENT;
+ 	if (force_thp_readahead) {
+@@ -4060,6 +4139,8 @@ vm_fault_t filemap_map_pages(struct vm_f
+ 	} while ((folio = next_uptodate_folio(&xas, mapping, end_pgoff)) != NULL);
+ 	add_mm_counter(vma->vm_mm, folio_type, rss);
+ 	pte_unmap_unlock(vmf->pte, vmf->ptl);
++	if (!ret && rss)
++		vmf->prefaulted = true;
+ 	trace_mm_filemap_map_pages(mapping, start_pgoff, end_pgoff);
+ out:
+ 	rcu_read_unlock();
+_
+
