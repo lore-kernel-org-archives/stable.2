@@ -1,69 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.250.60.161
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798505695;
-	b=YsYoNsUTVe2lr5dG3n6L6dA8418JxTpxAtjFUt6eWgPQvocpxaYT/amPlcbvRETPzO6y
-	 amJPITgPRAOitKFKBto/BSkDkKr4KuVsf+g05m71REAQ3DMzY6yFiZQeoHyMJ86Z05iPC
-	 S9xMGqoMH/bc1zi0Wv72cNiuGj2LXChJ2q/pVkO3B4fK3+7yIdjg7U+XGO+tXwXfrfSv4
-	 DDR8vya2AQ9k5NWzgxBUXsC3n/z2PEB/3Sx1F1zwN28EiqNFgOr72vW9nXPgG9li9+I+q
-	 ZBH+1Oq4zIv2DyPo72ndCcMLoY6kpnepejXAZb30jpkQOmW8gkYUs9jxNdi0f7X8I2A==
+	t=1798506026;
+	b=qtSQLb7fvYyAM1l61/nOxzNXl+o/G55dGji7mbQCTC5HBy1S0iil+YCn94yuDnZJqd2b
+	 iSX76oFPZSXY8J5SsmmwWuZer/iLq5B1AY6N8tm249fZwVfxGfqJ+NT1yQKZFX+94KPKt
+	 MCvkavheLxS7n1Kw7hVLCipPi5C6cImoMm6XZJUa0x7LqqsK3fySisCWzVlRE5JvdPc0v
+	 kD9h7sxbhqnMm1PscJD1Mw0bNDhUtbJnsSJKcD5jSYVyEx/8mEuNw2/OeK168ihfEwDm+
+	 wV0g0CpUdbuoGsEDzGKyjNPvKI26DC+9tuTG4TOrIgJgzBU1MoQ+jF8GoYsbwOZEMGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798505695;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ZFLXvBVQZ1+5yVJiEzjRUgAtW+BwVhCC8r7+oVn3uhg=;
-	b=EH8uGNhnvM33YYnFZNN5/qDreKT2AyXvPXGkg5mHnsOglPbqnvqQUhyXMPYze66MYomh
-	 XXGAYCHQUS2e4Ill2CDXhQjcdrCv+UTNUlhwqmRPZfg0Tk0fFEbXDFNv8zGMy3yQfkTOn
-	 Vrai7E0FY/3nAneOBFy/Ja4jGQtrixTbNFJNTXCx+HSpN5tQomWHQxPFPt/BGvpel84E1
-	 R5c7A8MIXaPleTqN/eE5l7h3kNSdidQublS7leHt6d7MERVNC12LnPP/b4LEwhDe/0L6N
-	 SHbc6vsW0dvMb02qS1pdRBc3bIkrE6BaOqNGO/yvuMI/4CRYeNbjKLURBbhFl+PoPfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798506026;
+	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:From:To:
+	 Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=lFk3X0hVYVrOSYjBZath1RbAeAmu1KhlciTWWm/FqlQ=;
+	b=xWaUNPAMBAEQuWZDjbuJUNdR4XfabdfUwGtQj5Nf4Vx6dM/CCKUsYuADhBN8ALzzHTVt
+	 g5YfUsYdzlZjps7ETreDi5CEt7YZuS5ZfBsRrS8CgqrjOcOJ+YCrnwxmSIEK0TBS7C56B
+	 h40YYm0zqLae3my9VOU9i+KAYgz6NO4ztaMzpcUtcPqUES/5023vCf1OH3ojarSFNOmNb
+	 lO97yEWlKQydb0XK+BhVpCdB+HO37MaPVxUCESbBfC1GhezMfNyqjNATF983ZK+xN/RXW
+	 3rRPJfQdTxOU5BjdOz1ZvIGJrOAtFW7LEB217hfwvI47eTSzVGnVMtOZNH+em2XzX/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CJOSuJQE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=okhsunrog.dev;
+	spf=pass smtp.mailfrom=okhsunrog.dev;
+	dkim=pass header.d=okhsunrog.dev header.i=@okhsunrog.dev header.a=rsa-sha256 header.s=mail header.b=txIFSmcy;
+	arc=none smtp.remote-ip=51.250.60.161
+Received: from forward101d.mail.yandex.net (forward101d.mail.yandex.net [51.250.60.161])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C46F5606A31F;
-	Tue, 29 Dec 2026 00:54:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B165606A31F;
+	Tue, 29 Dec 2026 01:00:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B165606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=okhsunrog.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=okhsunrog.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CJOSuJQE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75C3A1F000DA;
-	Tue, 29 Dec 2026 00:54:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798505695;
-	bh=ZFLXvBVQZ1+5yVJiEzjRUgAtW+BwVhCC8r7+oVn3uhg=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=CJOSuJQEAHj04H8qHMYzZjtYF2zZnD/EVDEYsGdcGGnfuVCF36Kkb3X9W+MfbWMID
-	 nm8l8b8GJPEAjbZ6VsWLDmNILwYHk4Ml7HboFToP8eDTXXrk+UB+Bi0OD+XVM2eHsG
-	 OkAFr7Jf9HCxplXQMn7D4LETiUBR38tK+gZFHvCieP+gXdKgfzqUCyY/zu4l8CTHir
-	 Z9j1D7WXLnrbARma2coM8x3/uTndQ0a/euvQIuLujGl7KKGOfo/yS/wF+HGooQSBtT
-	 Ej6wRKqXfPSU4y0y/GQ5b70m4F5LwuenDX3mFQiLHZUs/QH4G9I7s80czjL2c5Gckd
-	 v1fL7M8OjwfqQ==
-Date: Mon, 28 Dec 2026 16:54:53 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Shengqiang Zeng <poilandgginchi@gmail.com>
-Cc: FUJITA Tomonori <fujita.tomonori@gmail.com>, Trevor Gross
- <tmgross@umich.edu>, Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit
- <hkallweit1@gmail.com>, Russell King <linux@armlinux.org.uk>, "David S.
- Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo
- Abeni <pabeni@redhat.com>, Miguel Ojeda <ojeda@kernel.org>, Boqun Feng
- <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, =?UTF-8?B?QmrDtnJu?= Roy
- Baron <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, Andreas
- Hindborg <a.hindborg@kernel.org>, Alice Ryhl <aliceryhl@google.com>, Danilo
- Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>,
- Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot
- <acourbot@nvidia.com>, Onur =?UTF-8?B?w5Z6a2Fu?= <work@onurozkan.dev>,
- Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers
- <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, Justin Stitt
- <justinstitt@google.com>, netdev@vger.kernel.org,
- rust-for-linux@vger.kernel.org, llvm@lists.linux.dev,
- stable@vger.kernel.org
-Subject: Re: [PATCH] net: phy: qt2025: request firmware before starting the
- MCU
-Message-ID: <20261228165453.1e4c3a61@kernel.org>
-In-Reply-To: <20261217-batch4-work-v1-1-c79d6dcf4262@gmail.com>
-References: <20261217-batch4-work-v1-1-c79d6dcf4262@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=okhsunrog.dev header.i=@okhsunrog.dev header.a=rsa-sha256 header.s=mail header.b=txIFSmcy
+Received: from mail-nwsmtp-smtp-production-main-55 (mail-nwsmtp-smtp-production-main-55.yp-c.yandex.net)
+	by forward101d.mail.yandex.net (postfix) with ESMTPS id A4BCCC0041;
+	Tue, 29 Dec 2026 04:00:19 +0300 (MSK)
+Received: by mail-nwsmtp-smtp-production-main-55 with ESMTPSA id E0aNXujYjiE0-hiKkmhLR;
+	Tue, 29 Dec 2026 04:00:18 +0300
+X-Yandex-Fwd: 1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=okhsunrog.dev;
+	s=mail; t=1798506018;
+	bh=lFk3X0hVYVrOSYjBZath1RbAeAmu1KhlciTWWm/FqlQ=;
+	h=Message-ID:Date:In-Reply-To:Cc:Subject:References:To:From;
+	b=txIFSmcyVxXgGNJO6N6RhOqHOpjB5UTTHEDWab/y+BZbfCCnNIjfzy0RkJ/3KYy2o
+	 yVqRJdxvCOkHkZ/rXCFiuBJRAbxNPBx2UMZDSfSQ5bD50c+d/Xt9gac+XkFthe3wYJ
+	 d5JQjRUeSdcSe5kW6VNevouxEBOZx8+rs2i1/YHs=
+Authentication-Results: mail-nwsmtp-smtp-production-main-55; dkim=pass header.i=@okhsunrog.dev
+From: Danila Gornushko <me@okhsunrog.dev>
+To: Pablo Neira Ayuso <pablo@netfilter.org>,
+	Florian Westphal <fw@strlen.de>
+Cc: Phil Sutter <phil@nwl.cc>,
+	netfilter-devel@vger.kernel.org,
+	coreteam@netfilter.org,
+	Shuah Khan <shuah@kernel.org>,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Danila Gornushko <me@okhsunrog.dev>,
+	stable@vger.kernel.org
+Subject: [PATCH nf 1/2] netfilter: ipv4: preserve socket UID in ip_route_me_harder()
+Date: Tue, 29 Dec 2026 04:00:13 +0300
+Message-ID: <20261229010014.897129-2-me@okhsunrog.dev>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261229010014.897129-1-me@okhsunrog.dev>
+References: <20261229010014.897129-1-me@okhsunrog.dev>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -73,27 +73,46 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Thu, 17 Dec 2026 15:40:28 +0800 Shengqiang Zeng wrote:
-> probe() starts the 8051 boot ROM before requesting and checking the
-> firmware image. A missing image or an image larger than the 24 KiB program
-> memory therefore leaves the micro-controller running after probe fails.
-> 
-> Request and validate the image before the first register write. The
-> successful initialization sequence is unchanged, while these firmware
-> errors leave the hardware untouched.
+After an OUTPUT mark change, ip_route_me_harder() constructs a new
+flowi4 but leaves flowi4_uid zero.  A packet from a non-root socket
+can therefore take a route selected by a uidrange 0-0 rule.
 
-Presumably it was running (boot code) already before we started
-try to load the prod FW. Entirely unclear to me what you are fixing
-exactly.
+Set the flow UID with sock_net_uid() as ip6_route_me_harder() does.
+This uses the socket owner when available and handles a missing
+socket.
 
-> Fixes: fd3eaad826da ("net: phy: add Applied Micro QT2025 PHY driver")
-> Cc: stable@vger.kernel.org
+Observed on Android and reproduced on unmodified Alpine Linux 6.18.71
+in an arm64 KVM guest.  With two dummy devices and a UID 0 rule, an
+echo request from UID 1000 switched devices after an nftables route
+output chain set the mark.  No routing rule matched the mark.
 
-and you even CC stable so you apparently think this is a major
-user-impacting bug? Please explain in the commit message.
+Tested with x86_64 kernels built from this tree and booted in QEMU
+with an Alpine 3.22 initramfs.  The reproducer fails before this change
+(marked UID 1000 packet on root0) and passes after it (both packets on
+app0).  The selftest in patch 2/2 passes, including the UID 0 control
+route.
+
+Fixes: e2d118a1cb5e ("net: inet: Support UID-based routing in IP protocols.")
+Cc: stable@vger.kernel.org
+Signed-off-by: Danila Gornushko <me@okhsunrog.dev>
+---
+ net/ipv4/netfilter.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/net/ipv4/netfilter.c b/net/ipv4/netfilter.c
+index ce9e1bfa4..6d1ca6757 100644
+--- a/net/ipv4/netfilter.c
++++ b/net/ipv4/netfilter.c
+@@ -49,6 +49,7 @@ int ip_route_me_harder(struct net *net, struct sock *sk, struct sk_buff *skb, un
+ 	fl4.flowi4_oif = sk ? sk->sk_bound_dev_if : 0;
+ 	fl4.flowi4_l3mdev = l3mdev_master_ifindex(dev);
+ 	fl4.flowi4_mark = skb->mark;
++	fl4.flowi4_uid = sock_net_uid(net, sk);
+ 	fl4.flowi4_flags = flags;
+ 	fib4_rules_early_flow_dissect(net, skb, &fl4, &flkeys);
+ 	rt = ip_route_output_key(net, &fl4);
 -- 
-pw-bot: cr
-pv-bot: slop
+2.56.1
+
