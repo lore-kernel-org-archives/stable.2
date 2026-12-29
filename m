@@ -1,79 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798583757;
-	b=WjCkdIjVBHLuwSLKnOOcbuhyH39gRFd+pFTN/LcmUE6rUbejGakpwKe2DlitYQXXqc0m
-	 O45a+XSbS6c1hXdqktEUQ9zJQ4X8UYVdzZ2hPqf3a3jUt4Kxr/BY4w5izgFZ1zyBG6r1K
-	 YEpwa2LTCUGUugr9lY0xi3T06jGdBDgIZp+e5QeQlUG7jyRCcYcV6ckAT1H8g/LlKj/Qk
-	 ZnIBnaz/wb+B+3DmbB3tyYe8U/6pCLe+7tlf9rGom1H86JAkZ2DAQcrQJkHYs0uqxT9n8
-	 y42R2HQaU8x4W3nsOIMSk/xMlQwijuCK7NZ1w7yvDOhr9r2UWSGJWZ4lqgJX1jei/0g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798583757;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=iFEuE4tjNREal0JgYwIf+IbCJi0JawQ8/O//ePW6sm8=;
-	b=cY3Mk/IoH5qWjp/anpjcDmKtb/c823yR01VVo6+y0Gzw11jtrSFLZwOgITi93Bm8JsjO
-	 6NC71ukeep/ruu5tWIiAcFlFfUrKHpL9t8JaLA8WpaILpmxUue29kphSNIPrqICJ2yeEo
-	 /VHzo/hT3gpWQb4h1Ccu7opVYXyiBK7DJQO9kEr/Y20L/yVGysynciUHKTtUpKNiNiPiP
-	 ESwZUqe6MS55nMrOMosnMwFDlYC+9VVkI0TwX1WqNG8O7QECNasmF539yXU2OSjHn/noi
-	 ORt0vfhncUpiYxXJNuXiMqFuepsmHYXHBrdFjC73Xs9nklGjeLfcwGlo+l108Q1/f+w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JQcgGmvC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 997B5606A31F;
-	Tue, 29 Dec 2026 22:35:57 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JQcgGmvC
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798583757;
-	b=RFGsRNv0AyU6hBQLrLItmNqQYy59q1+26zEvn6wcOl5vIPcCPUe6JuTnzFtnIj7LrXtW
-	 PRfhy1jBVIli8BSyvk/zCpvnBo/WE34eBPDsAATSBOCNGItLOK9oJB9tHf1WgIv/V9Bcu
-	 xDYvOodTmQhTJ29OlL/uYjRdrn1gS/hbxpvnxF9gr+/INUSo68QSTf0l/eWFydmx7virC
-	 JcaLItO4RzuCZpvG0CPK6AivQZTz7eHlv+s+h7KNbKxeCCSyTSU+saXDdARxmvKEEWiEt
-	 7l29LQ0Tsdo4pUPx2xgPXcU5tiXZ0HYzfTaFExi3Lm1oVFMfElG78RLz7x3KCQINg3Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798583757;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=iFEuE4tjNREal0JgYwIf+IbCJi0JawQ8/O//ePW6sm8=;
-	b=K5VBJFnDAgDpGsQT7PCQdAruLff59gVeY8uGAJKWZBMu/+GwC/Uz2DdlgT0N82H0KCTa
-	 /K522hQ4ZTuaVgTd6Yf7PfpEiElwEQNYGO0J/S1d0bcNNK2rX7hRMELB8HPXoO/+7tx7u
-	 Qgc2WWgNpvniL71vaWh471MNkO7b3czkM4/O0vB0ln65CsX0O1Et+3bv7nVdVkxE62hcE
-	 I9Bc7kiXeDwda02GmiYmACBdg6EpxnVoeFI1HdcEnpDbfaKN6yKH5l0ZnHi/OfGKuDUIl
-	 k54Ygup+aIYSCgYFTDSpcfH5V/PUuOmb/UoLx9MrDMEZSopj4tSEVqdQiiXNWuM+GrA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.54
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798583832;
+	b=Zx+gGTiv4aFFZ3PUAYMzfFSr4gzWsNUGQqqyNn6VAIrOwJGFzPRkckhsNejWIDWVEQym
+	 cGebSsZz8vktdcr5sHdxv5hNWg731w/9MOGvUCTXzspWliToTpB4GsyX7wJ/A5+R/vd/O
+	 dOF6RixMTzT/9R2F2lANp2AA+6kS2AE9Azlj9XpPTSgFp5AVHxjz1kX4lG5pFUUZX2oTg
+	 fvguBmKXSkcoJK6ZD8Lq2YyM7QkrPtmgBJu1zWS19OoBHaWM6ZoJaOAWCP6RzzyacKfjQ
+	 WQd6nIBDer+GwYfULxiilZKqif8Gz+6a4jWAoxkQpEHUl50bNr5TSuWIFJyVNXWprdg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798583832;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=z+H4yM3VrJGbqXVd3AYwo7xZGR43Pz5Ep8bJLsOiUSI=;
+	b=2vKOabchoKuMrDOU0+mREwMSKga0LdLVfF1dw/KdL1jJPRtM5CWXgdX+W6DBD5ACDva+
+	 Fu4E01LZjsBkssJZyk8F6eNB+GQnRlfckOwwWjU8Jm28g/VgPHq5cl+c8YjuMXlg2WieQ
+	 +LWKxlSxYI4HEg88ZFc0zReX5S6EXHjRx26LPCvltAvUtoUc3BBPM/ByB7OndeZVOuxJh
+	 JB3E9Hp/TWlAV+NQgs0uYLpgBHmOJb6xPdr+9nM8bNj5L7O0pfoLK9+msRsKKDLQTRHov
+	 I2aYllzbng5USfIimw3rKPzz2/HW4bMQVmtmX9Fd2Lu2etB4YdlSZD7HFsjSyR1K+Lg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ISps4Ify;
+	arc=none smtp.remote-ip=209.85.218.54
+Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id BC2971F000D9;
-	Tue, 29 Dec 2026 22:35:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798583757;
-	bh=iFEuE4tjNREal0JgYwIf+IbCJi0JawQ8/O//ePW6sm8=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=JQcgGmvCBys/fB67JIKSzU8srerjnoLclKoU2XJE3eGzL08TrRASn7Iu3C2IbxbP8
-	 Rq2pRMjfkAZeR2CFGfIh2n7IXaTlxi6Y1MhAnG76IxLXJsWX7ESiCDwPNsnEzBhNH0
-	 Gqm/ZERJpoQhK1xtiQw8iwUeRaYC/cK4DacKfwn3TtIq5RVGd9kKbOAEBbHWfk/7dU
-	 LZLIKUTy6oTvy0y1+Sy9d4/MAuSVqrKA0bBnjfrjKrp66jPY8YXCHw0lUyBb/AXD+z
-	 Fo+R2QD+zEkkf4N/t1fn4S392IKzgxGHodh6u4Zo/VgOvvOyHEcBrApZZWYzYukz2a
-	 U8p8AQGbiWDxQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4D47B588EE;
-	Tue, 29 Dec 2026 22:35:56 +0000 (UTC)
-From: Alexander Sowarka via B4 Relay <devnull+alexander.sowarka.linaro.org@kernel.org>
-Date: Tue, 29 Dec 2026 19:35:43 -0300
-Subject: [PATCH] PCI: dwc: wait for the MSI status clear before handling
- the interrupt
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C08A606A684
+	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 22:37:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C08A606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ISps4Ify
+Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c598e30a5a8so942325466b.2
+        for <stable@vger.kernel.org>; Tue, 29 Dec 2026 14:37:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798583830; x=1799188630; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=z+H4yM3VrJGbqXVd3AYwo7xZGR43Pz5Ep8bJLsOiUSI=;
+        b=ISps4Ify8LCiOzpQO8735+UDJpbUHnZpXnACLEjMZ7oUQDX1DtuyApd2qNbiWzByE8
+         teJ756VZMn4qJ5zEydNy2FeZYEODLf0yPbQ4MTUNev6wtCBDFnocEhab8rdLAXy9/JVs
+         q8DRShyW3M4qmVe9Nn0wUHaMr0ne4l7iRYd0kUEWcytHbMu7wtn1lW17QRkZsUnWGuwE
+         lA+DDA+OmF4qyOmFnHNxgGxpZTIL1GzxbWiKyihGdAqvwE7N5/2ow/bpP9oViTAhk9jp
+         1NimjOxMpbpGQnI/GjtyzC7FB0QcdOCIQixCoqpogZaCtK6xiN21nYT6CHpu57XO69NT
+         vOvw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798583830; x=1799188630;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=z+H4yM3VrJGbqXVd3AYwo7xZGR43Pz5Ep8bJLsOiUSI=;
+        b=XLzr/oDBzzE1RY7beQN9G8UMiXWt2GC19nHiwfEVa6M+BwL8VM5sKscw6t1h0FWfDx
+         LPVWNcf0ivkOS25LPTrTLgskfCZ/gIt6nPL25zTiZGIyJUxvqeZ/61EXPrttX0XXqUyV
+         tebr+3J/g+5EzgYXvqB7z3AxCqHEyQurqfSU+jIECR+indSgIea25j/7+FxJTvMjwB0/
+         maayxk1RiLT4tBG0ac2Uvcvypl4d9snV1ypZK5ADfzsrIOYIALWgCtyKb5BDcQ+I7NMd
+         jn7+7LPm2M6rHP4iXMSkI4FGghGhPfrNpwmVjQdr1qCyRgzf2atgqhT9yomCE+RwoWyb
+         Yh9g==
+X-Forwarded-Encrypted: i=1; AL+hErFxqrdbd01EWbN+lfa+0w1Y3TreX0NbgW7SofJwI4faHmdmNaN8uvdhL8PeHfNxZ6zwjxC8RT8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH3aqBVRi8D5TbOeBVGlPfgDSZjfEIxpjpAvrayPZ8QsTNR5o1e
+	1+g++uz/EyBDlz3IEFYOg7iybwNkBYnHeu6f6alRwKLRMAe2MvPl1vUrLJi1Q8P4P3g=
+X-Gm-Gg: AZFdTZcVe5PILh3KVAUbqOVxxN9Rr+5IOgucxwebDnf0k4rq06w+UNk+hUMFqtFt/yA
+	ru53w+ejxCXNvuLufYA2lYLUpjnmMgQumAONfxdMkf9BTTPshFiysKRzBy/lObQOvbgwCub49L8
+	E7H1FteDda5oHYVWdR/dV1CUQuRNnZkzhIm/yYUCxKfQeD9ClUssSROgAX2wsLrPVpx10OJ0spp
+	1d0UNMwqVrbe4KoEUpfZJRK0NpTm1qb6KQ6ajFiV/zgh6sUpW6DoqVC5DX4TpzKFLmtB5kzyYLa
+	sIbgnCnTJFkg5ITYOGlBw9w5mSy4CDEWWX5P/G4BAhIDr0iFP0VdgtQDRrbmSdmtkIsRAm3cpwx
+	+rr5a2EaWYYUu9AdEzBQu8BI3MJMJVME4Gm75SuUIBvUSOv8MRyaNmxBxnyI6ymU+DqBazPH1k7
+	lDr2z4PA8Yu96jpqiITuWtz+QKoOheXqY2erVp/z9MLsx72KjPCVgNp4jFCT7EBERy7HIRbeoxz
+	qGhqvwakA2Ou49UBJhK9/PmLSS1DVFtG0j+CZMIv9qDnuO/L7ZAcjR0GItq5YecwmBL57T9sq0r
+	+lbBGqARui3ldJ8vhBygGuzEXM/jKO4jVTKOVzFEZycvpNxoqPhQTFY4wnYR6qpvRee/o88YvhC
+	RwihB2uTdGUIHWJPeLWcjhS7LbfERGJ8Hf1IqHt3j7OZ4ZAbamxwxYzIjkqa52HBS1x1H3BoR26
+	+Vys1khBqqvA8ci9TkxwzFY7WKkAUglb0OcRYHFAz4
+X-Received: by 2002:a17:907:608c:b0:c55:8bbc:fb with SMTP id a640c23a62f3a-c59ea7f07bcmr1386913266b.9.1798583830480;
+        Tue, 29 Dec 2026 14:37:10 -0800 (PST)
+Received: from DESKTOP-NFZVUTU.localdomain ([176.240.168.105])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5a3f4116b2sm351434566b.69.2026.12.29.14.37.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 14:37:09 -0800 (PST)
+From: Utku Erol <utkuerol71@gmail.com>
+To: ast@kernel.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	eddyz87@gmail.com,
+	memxor@gmail.com,
+	davem@davemloft.net,
+	andreas@gaisler.com
+Cc: martin.lau@linux.dev,
+	song@kernel.org,
+	yonghong.song@linux.dev,
+	jolsa@kernel.org,
+	emil@etsalapatis.com,
+	ihor.solodrai@linux.dev,
+	bpf@vger.kernel.org,
+	sparclinux@vger.kernel.org,
+	Utku Erol <utkuerol71@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH bpf 1/2] bpf, sparc64: Sign extend the immediate of a 64-bit store
+Date: Wed, 30 Dec 2026 01:36:55 +0300
+Message-Id: <20261229223656.1655556-2-utkuerol71@gmail.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261229223656.1655556-1-utkuerol71@gmail.com>
+References: <20261229223656.1655556-1-utkuerol71@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,89 +113,40 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-dwc-msi-ack-v1-1-f6d9f4a07134@linaro.org>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDIyNL3ZTyZN3c4kzdxORsXVPzVMukRAtTQ8NUEyWgjoKi1LTMCrBp0bG
- 1tQDvVmD7XQAAAA==
-X-Change-ID: 20261229-dwc-msi-ack-57e9ba8511e4
-To: Jingoo Han <jingoohan1@gmail.com>, 
- Manivannan Sadhasivam <mani@kernel.org>, 
- Lorenzo Pieralisi <lpieralisi@kernel.org>, 
- =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
- Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
- Marc Zyngier <maz@kernel.org>
-Cc: linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Alexander Sowarka <alexander.sowarka@linaro.org>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798583755; l=2260;
- i=alexander.sowarka@linaro.org; s=20261210; h=from:subject:message-id;
- bh=mBswCoqlzDDGmxUacLnuyZ/74homT55grNl9a+7fHYc=;
- b=fL2zlnhInccT9ZFZbHYiJnWJ3oEoooS3x2flaRAq6okbJbvIydoawl3RIX4Jc8loNFJ7xJAEw
- +XwFQRJAFUkDOidXAAMUkSJcHvMpG5lGR1B4PbzdJmI5FVrzk1Chhc5
-X-Developer-Key: i=alexander.sowarka@linaro.org; a=ed25519;
- pk=oSYh11wid4qEzMbs6O8yuMq1qKM1+nALtONn8UHAEbA=
-X-Endpoint-Received: by B4 Relay for alexander.sowarka@linaro.org/20261210
- with auth_id=1826
-X-Original-From: Alexander Sowarka <alexander.sowarka@linaro.org>
-Reply-To: alexander.sowarka@linaro.org
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Alexander Sowarka <alexander.sowarka@linaro.org>
+BPF_ST | BPF_MEM | BPF_DW stores its immediate sign extended to 64 bits.
+The JIT loads it with emit_loadimm(), which zero extends any constant that
+does not fit into 13 bits. Storing 0x80000001 writes 0x0000000080000001
+instead of 0xffffffff80000001.
 
-dw_pci_bottom_ack() clears the MSI status bit, but nothing waits for the
-write to complete. The device's handler can run before the write reaches
-the controller. If the device raises the same MSI again after its handler
-has looked for work, the late write clears that MSI as well and it is
-lost.
+Use emit_loadimm_sext(). The narrower stores ignore the high word.
 
-With an NVMe SSD on a Qualcomm SM8550 and the MSI interrupt handled by a
-fast core (Cortex-X3), this shows up as
+Found using my test setup and fixed with AI assistance (Claude).
+Tested by comparing the JIT with the interpreter under qemu-system-sparc64
+(sun4u) with BPF_JIT_ALWAYS_ON=n: 90 test cases gave a different result
+than the interpreter before, and none after.
 
-  nvme nvme0: I/O tag 109 (b06d) QID 3 timeout, completion polled
-
-and the request hangs for 30 s. Only the last request before a queue
-goes idle is affected, otherwise the next interrupt picks up the
-completion.
-
-Read the status register back so that the write has completed before the
-device's handler runs.
-
-Fixes: 3f7bb2ec20ce ("PCI: dwc: Move interrupt acking into the proper callback")
+Fixes: 7a12b5031c6b ("sparc64: Add eBPF JIT.")
 Cc: stable@vger.kernel.org
-Signed-off-by: Alexander Sowarka <alexander.sowarka@linaro.org>
+Signed-off-by: Utku Erol <utkuerol71@gmail.com>
 ---
-Measured on a Qualcomm SM8550 with v6.18. By default its MSI interrupt is
-handled by a little core (Cortex-A510), where I could not reproduce the
-loss. I saw it after moving the interrupt to a faster core, which needs an
-additional patch that is not in mainline. The missing wait is in common
-code, so platforms that handle the interrupt on a fast core by default may
-be affected without that patch.
----
- drivers/pci/controller/dwc/pcie-designware-host.c | 3 +++
- 1 file changed, 3 insertions(+)
+ arch/sparc/net/bpf_jit_comp_64.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/pci/controller/dwc/pcie-designware-host.c b/drivers/pci/controller/dwc/pcie-designware-host.c
-index 869a39107a81..d7ac375c3b18 100644
---- a/drivers/pci/controller/dwc/pcie-designware-host.c
-+++ b/drivers/pci/controller/dwc/pcie-designware-host.c
-@@ -155,6 +155,9 @@ static void dw_pci_bottom_ack(struct irq_data *d)
- 	bit = d->hwirq % MAX_MSI_IRQS_PER_CTRL;
+diff --git a/arch/sparc/net/bpf_jit_comp_64.c b/arch/sparc/net/bpf_jit_comp_64.c
+index a2172100dba1..c8760ab98fcc 100644
+--- a/arch/sparc/net/bpf_jit_comp_64.c
++++ b/arch/sparc/net/bpf_jit_comp_64.c
+@@ -1308,7 +1308,7 @@ static int build_insn(const struct bpf_insn *insn, struct jit_ctx *ctx)
+ 			ctx->saw_frame_pointer = true;
  
- 	dw_pcie_writel_dbi(pci, PCIE_MSI_INTR0_STATUS + res, BIT(bit));
-+
-+	/* Read back to ensure the clear has landed, or it may drop a new MSI */
-+	dw_pcie_readl_dbi(pci, PCIE_MSI_INTR0_STATUS + res);
- }
+ 		ctx->tmp_2_used = true;
+-		emit_loadimm(imm, tmp2, ctx);
++		emit_loadimm_sext(imm, tmp2, ctx);
  
- static struct irq_chip dw_pci_msi_bottom_irq_chip = {
-
----
-base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-change-id: 20261229-dwc-msi-ack-57e9ba8511e4
-
-Best regards,
+ 		switch (BPF_SIZE(code)) {
+ 		case BPF_W:
 -- 
-Alexander Sowarka <alexander.sowarka@linaro.org>
-
+2.34.1
 
