@@ -1,60 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798551154;
-	b=ztxKFSuo0ksmXDl6Wv2rxvBRVGeqB5RJAltw3yq43/0xmWr0fZcn1kv6aMGXd409lyap
-	 HugkvlCsl+n1qhb4ML7Nlh9I4wCzYGfuCn+58CfZf/IKoP4vm3OhPFA744zdsDrtp4LIO
-	 hQ331XkkXFKRd+z/nU4RlKojxbRw9D7DflS/wcm/IkvJwqcJO1dNWOvcgfno765dkkszZ
-	 HU7Ei7IWqEz2sdJ/zqivy1Qbs8kxhavKrqof7u8xYkucKfOh3gaff+hdhtF74QoUxWskD
-	 8oFCP8uXaSolfHWpXdxQNiCXJNJvG6UawZ/2i6fwFTpfU27GGXrjxCnM9rGAlxzdnKg==
+	t=1798551220;
+	b=eZELRDQ1uTjsJIBlUPtbZWh6D2Pl1UrJQOk1uTMUynUqfQb6OrlICGZxaBOelmEcaGq9
+	 k61d+RMpuN0lyx3cSmLFYP/P6dLOd5LQFgi5YM45uPqMvUufkgasoWVdETz1Iz5teeyC5
+	 sW4qBHhQaikgmmJ87vzgVdqSnixepVFneZqnvNLMGgJlxE6+vfXxT3oPcrQqwkavqpIuz
+	 7U2M44ioTy9SXoMCnEvt1l2nKYwS0l1CeG1+xptPZSFwSTni4WBhqZQ42xm2RuFznOb+W
+	 plpwSzBMLf4PQJsSajyKTRfZ/Eqsr5O1PBAd9iDyfdTC6REpbzCeBmrucbaRsVgnR2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798551154;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798551220;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=RvvarX4wBQlsQfKgUbqAPeG/J12QAdE6XqesYxv60Uc=;
-	b=U/qAmQlXD5A4VqVyrH3wjUYV9/TAskIup9b4hnRmR4Zr+Auk9gKWiRKZ4L2TtWno3EPT
-	 D3b3aWX7SHrRa7uoOZGYldJs8RO1gWXCGq+8YG1tDCfyTbCHKuZ3tU9YDKrwCExD5nXUW
-	 iC1hIXMZWC4W0Hw4/AGHn5ix4ow+Aqjjn3YKZGLXUzIljKOcl3YGLYAC9/GjNMSEOfn5A
-	 PVbNuj/oX3YqktU4nJJTf27sU77UpiYZ1qvuyCzijOZOP522nysZDwXLWonc+4cHJ3Xc1
-	 I3n3NgswyVfm7NmQyvoH+JkPwCi1vTIWd4RZAyh659x3kXfq7zx6K/MhiLtI71dvhnQ==
+	bh=e4YO3GioqknDnKXPxYcjLfmbj9tj2ik4D73u3H9My1o=;
+	b=V96TKhtLxsQtbwscuQWT9IXWP2X2mTRrO2jhl0YzQSMTBFYQQS9quRymwT+8FUpE23aU
+	 Vamf3BKZD+1KRfcpP0V9hcgbpYPNFEgMmKjfwkIaogNfkMGFrfHsjyBoJskJ2YZQ3k1CA
+	 6kVP9cLLx1YoI+S4AXkmnI+Vq9/xXiNsQAqbiFxD8lXan7sHuiX4uxyHD6ybcSl1Y/o+X
+	 HNpKQQ35T5EoXV2aUXoqiWTy4w+I5S4jHiXKeagCEOqLT/i00NCT2gq/lApdgc7C1Lrc0
+	 8/5UQHw2d7cAoZvxXzIcWa7j9QHzCmFEOv1JFaOV98JHGHeJxjpFmwmILhG4eA3sTww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=exQWznQx;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=REtumgDo;
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC554606A31F;
-	Tue, 29 Dec 2026 13:32:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4575D606A335
+	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 13:33:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4575D606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=exQWznQx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6617D1F000D9;
-	Tue, 29 Dec 2026 13:32:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798551154;
-	bh=RvvarX4wBQlsQfKgUbqAPeG/J12QAdE6XqesYxv60Uc=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=exQWznQxYRqx2yWbDP49OWRpUpL9cuwNpp7pqxsbdNN0D+bAjL7p63ACfIoPwIX+G
-	 +rLJzGDf9/xdBhPATRYgV0ZyuOfXyapYTe2lInqmPgDN2429/9wPrOjwRE9/b7eEw0
-	 lDsOy0U+MAZDETyt8T0l+updOj4ZX1QKMBiCOPpPi7i1LcVdySgalEdRbydt+t1SjS
-	 eL+saC5oKUydmMv/k0h669me9faDzv4qeGxytGZjubY59fUJRcUIYSK44okhxTvA4Z
-	 1WE+sNTgijNHBmFmMIwEt3x67GtsMlU0d/kSyqJDlE+RMzgREmBN71i+GMObe91c0o
-	 niz0zKZVF+3Wg==
-Date: Tue, 29 Dec 2026 13:32:25 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Bin Kong via B4 Relay <devnull+0x200kb.gmail.com@kernel.org>
-Cc: 0x200kb@gmail.com, Andy Shevchenko <andy@kernel.org>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, David Lechner
- <dlechner@baylibre.com>, linux-arm-msm@vger.kernel.org,
- linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org, Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Subject: Re: [PATCH v2] iio: adc: qcom-pm8xxx-xoadc: Assign amux_ip_rsv for
- parsed channels
-Message-ID: <20261229133225.5e402e74@jic23-hlaptop>
-In-Reply-To: <20261228-lumia-02-xoadc-rsv-v2-1-52a1544a7177@gmail.com>
-References: <20261228-lumia-02-xoadc-rsv-v2-1-52a1544a7177@gmail.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=REtumgDo
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-33fb4680717so11709440eec.1
+        for <stable@vger.kernel.org>; Tue, 29 Dec 2026 05:33:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1798551219; x=1799156019; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=e4YO3GioqknDnKXPxYcjLfmbj9tj2ik4D73u3H9My1o=;
+        b=REtumgDowEp0XM9gkHLI+ec5sQhLw1EwX4MAfbhuAoN5f3ke2Ei1tyR69V0aWtZ5qX
+         7Mfy/7NHMZBbbEp7hu7NpMs8gKfLSp81lfIK/NbwR6owxBJGjlHASOQDk7uYRtqpqM8s
+         IdVxXyj4T1JZs1HHzdm66+tGA9cL3x5wZ7lZB3zxCt+MESSPqaUCGPcYhrODuEE4Lx0R
+         MhaCBvRDhYS98fLHMVi6BSV/oiU/kvQ1JVBWz8d3bPlvWrUpHWiiAawUHNDjgK+Pjqv4
+         xubqpW+3dCep3w2641+3li4Q+n5SkJNIxou5L6zNjPNvk6y1d0Ey7OkrubxNtK08lrsD
+         6jUg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798551219; x=1799156019;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=e4YO3GioqknDnKXPxYcjLfmbj9tj2ik4D73u3H9My1o=;
+        b=mp+3r9ZUM7kqnP/ixx1x91skHW/Fcgidhjp0FTzitwJVSyEcYfDy4NP6+XI+dugnSV
+         PMEHPk61KhnRRXdVBC52xDUGUauA06ZsJRSxtzY9gJK/Ar7qI4JF0t0XOn8dy/Qko/WL
+         uAnmQMVStrVbEEW56tW9odixUkndzTGuG1pOJ4DI7pZhKpJW8gWVztvjQAHhavof4xcq
+         ulnvyOTsvORYggca2q7v1Eyw6iw20JhtejwRHu9oq0+TY+5xHkkurYjTufv2pqPdaHgv
+         zLq1o7d7ezewLdcs26BVC0d1AJiGVfsLctN+IEmG2RvR8at6cFqvxYykKSZSA0o1YTRa
+         +akg==
+X-Forwarded-Encrypted: i=1; AL+hErGzCI9VH/Ion9fGdIAmZB4fEcPMAgjR9DwNpGc7kQO10t/sajCEA+zAoM6d2tz92jF+koxlJ6M=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGLEYUnNzHpemNP5X6o9Xn0dUn4nJP5R79qIKx0UNHST3L200xn
+	Sz5BtXkryxW8bhh1EZkw6JrrpBaTNNy6wu0M/nS+3H8rVT3RIsk9Ma7EP+lYvsf6AgU=
+X-Gm-Gg: AZFdTZdN0Zkz+D0i0kyXsCnuVP5FwqIcCeW3mAxnnPJvgK0k+ubPDBUr2TTYbmAfzHw
+	lSD3ZHSD59jHDEA1sJgcDWNbldVT6nh4ki03o5/zXy4uwhcZImmXn3XMjP11vG7fUI4TrNo6cki
+	wKjFMJdZKWC6GsM6KWaaALMc98JQTvajqQcPVnR3K+oSVRIOjMqLbizaBvqmLCrx7FLlwdoSgSh
+	9xHNDs6etX7qn3GfSq6Mh78MqsirPymog6RICNycDQJ3Vyw1vLeif5P5s1yanpizXeslS4GDZBY
+	cdVKdCgPFO2YvGASmFBLCY0T5U+ukUvLiwtso2qZ4THVSGOi2sfVUbyGwxnwek0G/qcTyQoe13a
+	R1cAZvQYX38J8mjpMajqvcpPyR2zINjoJCaFqqLDiJ3keQMDLk7eKpaN9sMecXQZOeN+ZUedsmq
+	3+FuMSpFEtW6HMfg0e81Y4hNlj4weJaBFFuOpalFEpCmG7R0QPuSkd6Q26ZPljgw5MmFTgxJC/J
+	XQqn12MCBVM5zOFVdIMtpEeDAe0Q5KD+W5+yKrIMq44sN5lCO+zhaH7j301N7+Qg84AL0TE2qRD
+	Gm5vJmrgSGR0ek4l6TD8QZE0yLuklytbtL8mipUPw3Uh33cscEfXcq4deHI770JK1lWCzcyyBk/
+	72dNHMdQv7QJI4UX+HLNZCeGsLD+jElqiPaKTavx7Mz7MbMC+dj4AmnfTC0NwvsZKo3MNg0/3
+X-Received: by 2002:a05:7300:1150:20b0:38d:1c2:d950 with SMTP id 5a478bee46e88-38d01c2dacamr22271596eec.31.1798551219188;
+        Tue, 29 Dec 2026 05:33:39 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38adaa0ad4fsm77603179eec.15.2026.12.29.05.33.38
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 29 Dec 2026 05:33:38 -0800 (PST)
+Message-ID: <a7783d5f-d462-429c-9ec3-98d6bd3d0548@kernel.dk>
+Date: Tue, 29 Dec 2026 06:33:36 -0700
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,97 +93,44 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] io_uring/sqpoll: fix unused SQPOLL thread spinning on
+ 32-bit
+To: a.dulemata@endian.com
+Cc: Pavel Begunkov <asml.silence@gmail.com>, io-uring@vger.kernel.org,
+ regressions@lists.linux.dev, stable@vger.kernel.org
+References: <20261229-sqpoll-32bit-spin-v1-1-b84c0852c5f4@endian.com>
+Content-Language: en-US
+From: Jens Axboe <axboe@kernel.dk>
+In-Reply-To: <20261229-sqpoll-32bit-spin-v1-1-b84c0852c5f4@endian.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On Mon, 28 Dec 2026 23:55:58 +0800
-Bin Kong via B4 Relay <devnull+0x200kb.gmail.com@kernel.org> wrote:
+> NOTICE : I used AI to help with the patch.
 
-> From: Bin Kong <0x200kb@gmail.com>
-> 
-> pm8xxx_read_channel_rsv() uses ch->amux_ip_rsv to program the
-> ADC_ARB_USRP_RSV reference selection bits on variants without
-> broken_ratiometric (PM8018, PM8038, and PM8921), and
-> pm8xxx_xoadc_parse_channel() validates the optional "qcom,ratiometric"
-> property into local variable rsv. However, ch->amux_ip_rsv is never
-> assigned anywhere in pm8xxx_xoadc_parse_channel(), leaving it stuck at
-> 0 (AMUX_RSV0) for every channel instead of the channel table default or
-> the device-tree override.
-> 
-> Check for "qcom,ratiometric" with fwnode_property_present(), propagate
-> any property read error, and assign ch->amux_ip_rsv to the validated
-> override or fall back to hwchan->amux_ip_rsv when absent.
-> 
-> Fixes: 63c3ecd946d4 ("iio: adc: add a driver for Qualcomm PM8xxx HK/XOADC")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Bin Kong <0x200kb@gmail.com>
-+CC Konrad and Dmitry who have both reviewed patches to this driver recently.
+Drop this, useless in a commit message as it's obvious.
 
-Seems fine to me, but good to get an additional sanity check if possible.
+> Fixes: af5d68f8892f ("io_uring/sqpoll: manage task_work privately")
 
-Jonathan
+Not related
 
-> ---
-> Base: linux-next (next-20261221)
-> 
-> Tool disclosure: an AI coding assistant assisted with investigating the
-> PM8921 XOADC miscalibration and drafting this patch. The v1 fix was
-> verified on Nokia Lumia 1020 (MSM8960 + PM8921) running Linux 6.12.
-> This v2 was compile-tested for ARM.
-> ---
-> Changes in v2:
-> - Check for "qcom,ratiometric" with fwnode_property_present(), propagate
->   read errors, and assign the default in the else branch (Jonathan
->   Cameron).
-> - Link to v1: https://patch.msgid.link/20261227-lumia-02-xoadc-rsv-v1-1-0950a874fdd0@gmail.com
-> ---
->  drivers/iio/adc/qcom-pm8xxx-xoadc.c | 11 ++++++++++-
->  1 file changed, 10 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/iio/adc/qcom-pm8xxx-xoadc.c b/drivers/iio/adc/qcom-pm8xxx-xoadc.c
-> index bb86b2f3a..482f4651b 100644
-> --- a/drivers/iio/adc/qcom-pm8xxx-xoadc.c
-> +++ b/drivers/iio/adc/qcom-pm8xxx-xoadc.c
-> @@ -742,6 +742,7 @@ static int pm8xxx_xoadc_parse_channel(struct device *dev,
->  	const char *name = fwnode_get_name(fwnode);
->  	const struct xoadc_channel *hwchan;
->  	u32 pre_scale_mux, amux_channel, reg[2];
-> +	const char *prop_name;
->  	u32 rsv, dec;
->  	int ret;
->  	int chid;
-> @@ -781,7 +782,12 @@ static int pm8xxx_xoadc_parse_channel(struct device *dev,
->  	/* Everyone seems to use default ("type 2") decimation */
->  	ch->decimation = VADC_DEF_DECIMATION;
->  
-> -	if (!fwnode_property_read_u32(fwnode, "qcom,ratiometric", &rsv)) {
-> +	prop_name = "qcom,ratiometric";
-> +	if (fwnode_property_present(fwnode, prop_name)) {
-> +		ret = fwnode_property_read_u32(fwnode, prop_name, &rsv);
-> +		if (ret)
-> +			return ret;
-> +
->  		ch->calibration = VADC_CALIB_RATIOMETRIC;
->  		if (rsv > XOADC_RSV_MAX) {
->  			dev_err(dev, "%s too large RSV value %d\n", name, rsv);
-> @@ -791,6 +797,9 @@ static int pm8xxx_xoadc_parse_channel(struct device *dev,
->  			dev_err(dev, "%s invalid RSV value %d\n", name, rsv);
->  			return -EINVAL;
->  		}
-> +		ch->amux_ip_rsv = rsv;
-> +	} else {
-> +		ch->amux_ip_rsv = hwchan->amux_ip_rsv;
->  	}
->  
->  	/* Optional decimation, if omitted we use the default */
-> 
-> ---
-> base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-> change-id: 20261207-lumia-02-xoadc-rsv-a46422a8cd4b
-> 
-> Best regards,
-> --  
-> Bin Kong <0x200kb@gmail.com>
-> 
-> 
+> diff --git a/io_uring/sqpoll.c b/io_uring/sqpoll.c
+> index 4e31474121..8a3a6c5dc0 100644
+> --- a/io_uring/sqpoll.c
+> +++ b/io_uring/sqpoll.c
+> @@ -304,7 +304,7 @@ static int io_sq_thread(void *data)
+>  {
+>  	struct io_sq_data *sqd = data;
+>  	struct io_ring_ctx *ctx;
+> -	unsigned long timeout = 0;
+> +	unsigned long timeout = jiffies;
 
+This now causes 64-bit systems to spin for a jiffy on creation, which is
+arguably worse. jiffies - 1 would work.
+
+If you resend a v2, cut that commit message down to a single concise
+paragraph, something like this does NOT warrant pages of text to explain
+the issue.
+
+-- 
+Jens Axboe
