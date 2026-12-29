@@ -1,99 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798585002;
-	b=o0f+ROIhREKf9eBEuQsbk/t0P1EaV1CpZvy0C373yEll1vL7Rsh7vcnOv7s3uMp09Y+B
-	 kJCuDb5sPsrDBxWTeOxX4uegW9kKYgrqoquHib/o6TPAsNx1jAbxSmXX8s+3YJtGmATYe
-	 ZA9WZOgXQfK6qIVc0otveXtyDMOzPijkyBep27tMPPYHZJUlCHa/9C8197bK7xIjc+xLy
-	 mFwCqWjXzXBHMlg7m1f1UIrA1ioVF0F8RiwpIfnYAXpdGyhGgcxFk5ntLnQvlsVBfwX6c
-	 wC4zn5gExZy0zCHyPxaPqTxA1ly29s1wer613dz7Cs/bF/CeIEdGozmwcYPesAtFt2g==
+	t=1798585207;
+	b=sDLOYm9JyymAfZe8B8xT8/Ii5i3j2oz8ZCO1Oh/ljuTXFsnCrbfutLC3B+Y5y6ruclqO
+	 G61+EyylXs/+xP/6ygqgj6V5tfyU2sE6SG68rlsepK5dzyS39c6KOlMK4xfnRe9s1FODn
+	 a7MfHKuzYynJaOkZnpHL5Q0lT+33bZ94tQ6vYkl68S5jX2P/tAyrXKstNKfs9hkER20Mg
+	 FwYYvXfVjlORQ+hi/cunKLfDqO1rQOZjbqDKjCllATtR2ljWJKMR6oj/53MdomV0Pc9Q2
+	 M6D/4n9vYL9chHTv/CWBI28Aein8TcIxsud09q8/Q96cY6a5EXtvgv+tEwJk+DcmoAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798585002;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Nv8SV8e79cyBbEEKQHjRVwd4zj661fkKC/EEfbc9NJE=;
-	b=Ch1KF+3rw4PeE1i47DNwBzGQx9XpoiaSwCpXYJhZkEMjgx/gPwaSGj/SHwryL9VBtT+b
-	 u/u4kNVH5vQ20OeYaj6C9Dr2w2LuYso7gsiiSxUw3ldzuGh10203QRW68gSbvMJeOq9ed
-	 KryVhHDvsXRItLWy3F1/kvWiEA185I7D8jE2igOHlqsi0YyD4EWDcuBdso6UJQ3xv51Xm
-	 5J2YiSRPsMiQS4amfY2vz9JuT91LdV2YyldLFkKb6kz2bgo2A44CYXr0NA7FHwvjWqLtB
-	 9DzHAkbrWFaiPeNnA+FB3bI482dmmUShFr2SWfjwKeAsLcZKoQnSh8MQUKPJ+ZpyDkQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798585207;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=1jFpgIWc4gkt7hpbP1ibeMhvsNVwMBzOTbUg49ODhnI=;
+	b=pP+fXakNicJCSIq+8FO3kNXMs04lYk+sZgosLAIUCJ8JhlghNB4+obAUAEX0v76bW7ba
+	 DtR3c4ERG78OK4/YASD4TRtK5ZdCz4EZnr21p9tNqO4dLdi10kWC28kM324/f5eIUXKQT
+	 03sfLM5ekIqMge4J56+N4ydxiZRGNpDpNx2x/PRds+DHH71mZAoxEyWRUPgDQa37K/5lz
+	 jHpFFOY3Kl+GyOLKS0Nexx4ls9d/O6QN33zx4W6hRu13o2Sc/4N5eTvcsm+GwShIGsqvJ
+	 6EQ0SpIPidnR64+/dKtjr+mjFGwNsIrCZTDPrm30SeP3yAiO8HFK1PirJ/hxKmZs4Zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LtV9fCQA;
-	arc=none smtp.remote-ip=209.85.222.179
-Received: from mail-qk1-f179.google.com (mail-qk1-f179.google.com [209.85.222.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KiUTL+Sg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4C10606A684
-	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 22:56:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4C10606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0C09606A31F;
+	Tue, 29 Dec 2026 23:00:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LtV9fCQA
-Received: by mail-qk1-f179.google.com with SMTP id af79cd13be357-94caa6bc4d1so899243785a.1
-        for <stable@vger.kernel.org>; Tue, 29 Dec 2026 14:56:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798585001; x=1799189801; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Nv8SV8e79cyBbEEKQHjRVwd4zj661fkKC/EEfbc9NJE=;
-        b=LtV9fCQAzDLp8ellDSL3w7bBW/tMUgEUnIn4KbQQxCu52s3ptde2fumSdwVLqERzHJ
-         f88H3fYlVVpD2YuZ4zMv2gmDc1wfamQ4KD4fzvRhe2QKSFMP1a5HXlXy+kS/YCD+cmm2
-         QlI/5ugafqoSvTHK7IfzvvDgicQiFyuAYy7ZfYYephbEOND+7pcpAbcBrDUhwNopXHnM
-         spqe521Zz1N9UN5kV23cZNW5QCOsusne9GqU9wpiIN7p7z0sw+80Ip0q16LV1T4UVUOp
-         bopfjIwj2auQiAQmfsqdXubLyRdghb4PWTP/3iUWaCdAGrWQh5vG4EC2TQ+fKRk7cds4
-         Fqlg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798585001; x=1799189801;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Nv8SV8e79cyBbEEKQHjRVwd4zj661fkKC/EEfbc9NJE=;
-        b=iruMavipKx/XVHvDrwYjCAsDmvGlRPNXjDy8O4jdWtC4kCk8q8Ta00G6cuLIs6FjH+
-         LUvgIlWpHlgcNjYfJjwUsBWsZs631X3gdoQfjEQkGX5Stm21+bE3DXAR1IZBBh8eoTqc
-         bfrvATs2r2X0ZbEwwGY5VHY92nnLsyIv0mBXHC330vnw/YLJv/2MXfAVVmq9XGB8GBqB
-         6HVotFbCN5M5mOIErMkLcAEUkuDo9GXKCLOIOV5zKyD+dtqpyjtT2wq7rxnMfVDEFSv0
-         Rdo+N9YIEI+Z6zTa2lg0zWnZJvaeV/hF0wW3YiMoIbpLD8rXz/mGkhXxY0XKqCOw5qov
-         ZIog==
-X-Forwarded-Encrypted: i=1; AL+hErERCZflmzjyOqJb42QPGxC1dIqHdjZrhIcbIWz/e+lZb3OB/bXIxV4C3rRrbOyVNTLHAv8zEEk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFrzZGOua+biWrPFgUevZiOathPILFgBM3ngiZjIhZ7lEQsK+rK
-	pe7QZ3OsSTut7f991eMa40ts/tks6rQ/lPLXmw4sRzStLpdFc2JhGa4=
-X-Gm-Gg: AZFdTZctwKBNmK4MX26LHzNBs4hSuJ8260HydcaaRylz28n5xrDJpK4HAkh8jD5wpvk
-	1ssH+NjlPjC007e/kMaAFvATDGxf5vnUgS6Y8FaT+96iK55pI6n5+r4YRzx3vs38NAEFWL2kxPN
-	AODBT0eVnX20SrulRRcz1S2UhgMe4XNNTUbH8HMx/ONth/2Iydl0Jg5muJN9l73qbAZlQqWuyNQ
-	+E4KvLTvIwevahr/0JB4Nl655R3NKnpD9p7WeG8QcDGuABVwt9sLJMeBD43KTRHZYlQjNmOeFoo
-	CXib3aNOBiFgY02sfGXdC+2zm+2c+5RTN6qJtMNJO03qatAw2JyQo0fftJud8Oln11zKOVs40bd
-	0puVF9YrXHYehyaFnUaF3QSEAG/LtsyjY3ElpCdkkMLa9FpvXdY4cI3ImQ91KEK+dbf9zoGSbS/
-	RQWo2CYyxsCIWr29mY0/uEJv6GjUh5grWmFUh7pATCXkTJmsvbeV1BdFra4GVEbb5PuGzOml0T/
-	659j7hNoASCbebG0w7vV97W1jF0G3Fgbrx0CgLf+aFSACPsTyWd60AMcBLlPCbXVlUtMYUbvvqg
-	mSKTr45ONjF/iJ9+9WHRWJ7SdbcuObHJ6Z/znZPIzIT6V/EX3Kfg9qIqNQe58xCxmNs9zS9wHk6
-	0iOFMMqsx/ApJ5hL+ei4=
-X-Received: by 2002:a05:620a:c41:b0:94d:4dcf:4e71 with SMTP id af79cd13be357-9562926311fmr3963125185a.2.1798585000544;
-        Tue, 29 Dec 2026 14:56:40 -0800 (PST)
-Received: from earl.dab-ling.ts.net ([2601:46:900:b332:15c3:6348:9e4c:d2b6])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951dfafaadbsm2485024785a.30.2026.12.29.14.56.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 14:56:39 -0800 (PST)
-From: Burke Cates <burke.cates@gmail.com>
-To: andersson@kernel.org,
-	Konrad Dybcio <konradybcio@kernel.org>
-Cc: Abel Vesa <abelvesa@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>,
-	linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] arm64: dts: qcom: glymur-asus-zenbook-a16: Protect the OOB QUP clocks
-Date: Tue, 29 Dec 2026 17:55:24 -0500
-Message-ID: <20261229225524.52753-1-burke.cates@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KiUTL+Sg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 772181F000D9;
+	Tue, 29 Dec 2026 23:00:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798585206;
+	bh=1jFpgIWc4gkt7hpbP1ibeMhvsNVwMBzOTbUg49ODhnI=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=KiUTL+SguwayeZSWRJLWCDJ14+v2HcBrD1mioVZXTHwZKTMTiRa7k4MujLrXx1FMJ
+	 x8D9TJxBhmtn41GkDvu2669vw9GRAO+S5Vo2GFY0edy2WgIeQwcUrjn8N/LTHwIpne
+	 m8z3IcxEZHaJYb4grz55KsuJcTUXRpsJz72wLHjIkiYcLvYNNGd5gXzAL6Dbc4lRZz
+	 xmOeKZsAbx/G555Jqt4Tjkb6LYS3T/CIIdfQPiAEmg/yF3q8s2gkD8isCR4Mtka5ON
+	 WBLh5zEyB8YwFltdtqXVAdUsXeBMOhYV7byPr/kPN0910UyhrIkDCC7tGomDZmX6OT
+	 0/gSHOsZ0GVIw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 67F43380820F;
+	Tue, 29 Dec 2026 23:00:06 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,69 +54,49 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net v2] netkit: limit IFLA_NETKIT_{HEAD,TAIL}ROOM in
+ netlink
+ policy
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179858520505.3100008.14667417454640042428.git-patchwork-notify@kernel.org>
+Date: Tue, 29 Dec 2026 23:00:05 +0000
+References: <20261227092827.19088-2-bestswngs@gmail.com>
+In-Reply-To: <20261227092827.19088-2-bestswngs@gmail.com>
+To: Weiming Shi <bestswngs@gmail.com>
+Cc: daniel@iogearbox.net, razor@blackwall.org, idosch@nvidia.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, bpf@vger.kernel.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, xmei5@asu.edu,
+ stable@vger.kernel.org, co+388b6aaeaf83499b@bugs.sh
 
-TrustZone needs GCC_QUPV3_OOB_M_AHB_CLK and GCC_QUPV3_OOB_S0_CLK to write
-non-volatile EFI variables. The firmware leaves both running, but nothing
-in the device tree uses them, so clk_disable_unused() gates them during
-boot. After that, every non-volatile SetVariable call through uefisecapp
-stalls for about 3.4 seconds and fails with EFI_DEVICE_ERROR, which
-efivarfs reports as -EIO.
+Hello:
 
-List the two clocks in protected-clocks, so that Linux doesn't register
-them and leaves them running. Writes then take about 0.6 seconds and the
-variables persist across a reboot.
+This patch was applied to netdev/net.git (main)
+by Jakub Kicinski <kuba@kernel.org>:
 
-The firmware TPM needs the same two clocks.
+On Sun, 27 Dec 2026 01:28:28 -0800 you wrote:
+> IFLA_NETKIT_HEADROOM and IFLA_NETKIT_TAILROOM accept any u16 value up to
+> U16_MAX and store it directly in dev->needed_headroom and
+> dev->needed_tailroom. An unbounded tailroom forces up to 64 KiB of
+> tailroom reservation on every locally generated skb, and when
+> LL_RESERVED_SPACE(dev) exceeds U16_MAX (for example with
+> IFLA_NETKIT_HEADROOM = 65535 under userns CAP_NET_ADMIN),
+> skb_reset_network_header() truncates the 16-bit skb->network_header
+> offset and leaves skb_network_offset(skb) negative (-65536). In
+> neigh_resolve_output(), __skb_pull() converts that to 0xffff0000 and
+> moves skb->data ~4 GiB past skb->head before dev_hard_header() writes
+> the link-layer header out of bounds:
+> 
+> [...]
 
-Fixes: e8fbbca94db7 ("arm64: dts: qcom: glymur: Add Asus Zenbook A16 (UX3607OA)")
-Cc: stable@vger.kernel.org
-Signed-off-by: Burke Cates <burke.cates@gmail.com>
----
+Here is the summary with links:
+  - [net,v2] netkit: limit IFLA_NETKIT_{HEAD,TAIL}ROOM in netlink policy
+    https://git.kernel.org/netdev/net/c/a9187d012cab
 
-Notes:
-    Tested on the A16 (BIOS 314) on mainline a79543c10b20 with no patches
-    except this one. Same kernel image, with and without the property:
-     - without (1 boot): 3 of 3 non-volatile writes fail with -EIO after 3.4 s
-     - with (2 boots): 6 of 6 writes work and read back, in about 0.6 s
-    
-    Tested earlier on 7.4-rc3 with out-of-tree Glymur patches and BIOS 312:
-    the same result, and a variable was read back after a reboot. With an
-    out-of-tree TPM driver, the firmware TPM's first command fails and the TPM
-    stays in failure mode in 5 of 5 boots without the two clocks.
-    
-    Another A16 owner reports the same EFI write failure, fixed by TPM patches
-    that include this change:
-    https://github.com/FixItFoundry/zenbook-a16-linux/pull/45
-    
-    I don't know what TrustZone has on this serial engine. The other Glymur
-    boards reserve the same "OOB UART" pins, so they may need this too, but I
-    can only test the A16. Would you rather have it in glymur.dtsi?
-    
-    The cause was found and this patch drafted with an AI coding assistant
-    (Claude Code), including the tests, which ran on my laptop.
-
- .../boot/dts/qcom/glymur-asus-zenbook-a16-ux3607oa.dts      | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/arch/arm64/boot/dts/qcom/glymur-asus-zenbook-a16-ux3607oa.dts b/arch/arm64/boot/dts/qcom/glymur-asus-zenbook-a16-ux3607oa.dts
-index 39d6706276b2..c65e80144522 100644
---- a/arch/arm64/boot/dts/qcom/glymur-asus-zenbook-a16-ux3607oa.dts
-+++ b/arch/arm64/boot/dts/qcom/glymur-asus-zenbook-a16-ux3607oa.dts
-@@ -500,6 +500,12 @@ vreg_s8f0: smps8 {
- 	};
- };
- 
-+&gcc {
-+	/* Used by TrustZone, e.g. to write EFI variables */
-+	protected-clocks = <GCC_QUPV3_OOB_M_AHB_CLK>,
-+			   <GCC_QUPV3_OOB_S0_CLK>;
-+};
-+
- &gpu {
- 	status = "okay";
- };
-
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+You are awesome, thank you!
 -- 
-2.56.1
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
 
