@@ -1,100 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798542886;
-	b=hPpoMH7QvRsdewGRsR8ELxI/NIAFZPwzeQSdr6LlY/2cZzeAlqTtowVp096fp4BuwubN
-	 XXossOFsN/Kenw91GoM3fpkTBg5cVB9BkxRcV7ZtpJCb7L/SV6AWl/W/EXvtcctQ7Sgro
-	 u+gO+VSttO6M+9O5b1x1KW0/kgXN+RLbSoMa9OXnSpYaLe+WZHADLVAaxSDq5QRpq1F4p
-	 EWNt+fC3Z8uyEp9+w0+ogY0DQVvJVit8Ue+6hZzRNAWcspgkXZkH0tZUlHwVypZY1c9ra
-	 js4s5E99aKrBURHFeDndJRU+v5VcN4myVeoJHE3vuV85bLsL3IEZ9D1CBzGUSH1bvXg==
+	t=1798542919;
+	b=XP9/w1/z67JgVYFv/3hTl0i4knQn6klFJb91JHj2b2JIyg6K9wqJWceBxsyR9hHeGEPG
+	 CIu6IQRqoHz+VzD2X60KBvF2l5+jFNNDVSvFxQ9EONEw1NfeTgmC0ctTwU5zEzhOlgkn0
+	 Ijfng4cZ8p2RrhP3xXlicvFV2rnCqiclvp9ktgQJDv5BVI9ACCYox3iIrUdel9w3iNJnu
+	 BG4NtIGWp7nQ+DZg/0OCDo8QpnhXB/tgC9C+ewUeGsY3hF942lukyLLX2vMMLN8IK30mu
+	 TdPPRKD911HaUUHAomA32UhDACf60QDW5N734xg0fXWD9i00yJTQIKRc3VrX7j45WQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798542886;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798542919;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=h9SiJjYwpEHTxJKGyIg8GR/IYkZm8BBdbQyZ9i/QUys=;
-	b=0u5J6tExpQtZZvQDENYsgQGaPAK/jVf5HHkRE20YlFWF581W7XnF/a74DBsT8hgR1CUl
-	 mPv1uLMgB+8T11h58wB7waNSb0GVuH47bJuaKxaxjG47JOZHVhWX8la3QwZh10yYKPkLv
-	 zZzYn4IKB+ldXy+VKN9aWg0167T4Yp6C3aF7Uawdhdo+eD/paTFm8gspSPfDa0QU1s/a3
-	 jeOPfyrLUbBD5fwvLIciqa3gDuLuPy5U//GLXdtjiLZD5tHR9cROiiLsoS8JfGYseb5uE
-	 ndf92OoK4e3XA+rdZLt0ieG45odyJpGuHSX1x2tO+THT2pbB4iNVO5Vkm8DpKsh+ddw==
+	bh=U2qbccyYVqYKV/S59uNSO5vMKz1nV+38kGdZ37s4jQE=;
+	b=JLJjMGrEvbUD1kvbxbBe2SZpoXE9HmeGnL/j7isbC8wdTB8J02NvcQZSJrCvOB7edNXn
+	 qIO5/ae3w01UyuizW/ZOuPCSbXVhUllYMX4dUtMMaGWKpof35PHUxvGafirpYGqBUA0F6
+	 kI8G7k+lzB6DUCAAPS62bsmaEec5li0HFzhP6g1eZSb7gCDZWTTQTDU3n4odlHD7jrMNY
+	 Us0mRISvLXO2Il9U1uZMfPrXpqPQFPknDklMasDf/01hhay35SpFxUyqgUWVZmTeyfDwD
+	 Wmq7bie3qS3mJBslYsomwWjl3WlqhLRAt8fNeg13IXA6Pi0LDXcAgYuj/z3PfGibdUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fuwQM+wX;
-	arc=none smtp.remote-ip=209.85.214.172
-Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
+	dmarc=pass header.from=clyso.com;
+	spf=pass smtp.mailfrom=clyso.com;
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=TCXW1WY2;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9C63606A330
-	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 11:14:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9C63606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 476AB606A335
+	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 11:15:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 476AB606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fuwQM+wX
-Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f7607efdb3so54203375ad.3
-        for <stable@vger.kernel.org>; Tue, 29 Dec 2026 03:14:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=TCXW1WY2
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bdb38d83adso43782445e9.3
+        for <stable@vger.kernel.org>; Tue, 29 Dec 2026 03:15:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798542885; x=1799147685; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=h9SiJjYwpEHTxJKGyIg8GR/IYkZm8BBdbQyZ9i/QUys=;
-        b=fuwQM+wXyM7eg/onakPJD6O98uGUaP7PC7GTqSU/6F+58B5fm2u0474v4Cufrtfilv
-         lW0AI33Z4t5yn+Hc3GypgHsYRx+Cg58SBV2aRzW6Gq2ylgoQ/Lq0/l5jbrrotAnVlCXY
-         g4D72QtUbACFNj+x3wCEHa7eto2GqAl+K7KVvsZLFQq/DIvyErOLOQGI703FztN6H+UF
-         OvMuKqulgPSY/Leoee8YXGPxmhwaPHmbD3Vs4S9t1ifNrwuC/bGGRM5NJJFMBZrWh0j7
-         fcIaT0Qz+lQYycxbAcvQint3hXpAqcTJXvB7ghGw2KZ5fAcIM1qB91dn0Kqh7a5ZzeWP
-         X9bw==
+        d=clyso.com; s=google; t=1798542917; x=1799147717; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=U2qbccyYVqYKV/S59uNSO5vMKz1nV+38kGdZ37s4jQE=;
+        b=TCXW1WY2/iF1RbLrdss9Lyife8v7wWtezlTmGKxlOi8ummnjMdjCRyRQlp9gT15uPv
+         CXF6kxraD3nZubSaqxGFHRP8FM4/o0BSw3gyisXEx7KjezRgsHrjXLIjadA2LXUvFmcu
+         GMVHdXfttBBb1jAT41Y4pF88puYh2w2wW3fWbNx3XDw10i8w+k2i21lG7z7C5ZQid3fz
+         l1woMl32uNCtFZXtkJMyso2iujiuQfxizgDcSA2Qlgtod7G9NOy2+CX1dLy11RHq0a7V
+         Q/vuuyNgrJMKmfpzlDDlHbuZE5uNrqdg7e+ASg/e2RuqRUKSSdR/R/BaFpP4/kDcaQrq
+         vpLg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798542885; x=1799147685;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1798542917; x=1799147717;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=h9SiJjYwpEHTxJKGyIg8GR/IYkZm8BBdbQyZ9i/QUys=;
-        b=QspBYztNavENgeF6Jo4Baf0h2JdTfI/zg65ClDwL5dYwMzivI39c3+gT1pLTjWhl9E
-         cVsOM9h41xSvJlwbVQSmKIahyuA2ofdMZLcjs50xYAu9bsbWYs+xZMJEPsUOXMnZR9O8
-         zKikM23QexMUCvnU1P+jIC3ndVPRTuSO/IK+fRur9mnMhhza6blYp5QuiefMM1ngq1E2
-         by63MEdqtUuOkSPU9vwt+CLAAaHLiP48b2BcrWc4+jiTrJNjDXuQOe/TN425yUSM1ZAj
-         DZBvjeGtmqeuB2Xs0Aaz1WNnFHk2+2E6hS11A5XXhWppBVZ6zQDlZkyKirv0mm+DNNO1
-         rbBw==
-X-Forwarded-Encrypted: i=1; AL+hErHdvDxH70q/ZUgmbu3uqLZ3NE1gQFGoqvN9to5SQAIccnK3bjpU14mRukhq5dUIqdCJIRW8PG0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEpxxxVL5+RAZNnjuCFt6+hSwd5kl0jfZ8/98UicCuRjGJ0OCYp
-	bNNMS4AzMAsMHDlaLMg52rFWl3ekmxuzgQNnIebE1MpAvo1f5j2nDe2q
-X-Gm-Gg: AZFdTZc1BnPzIZgR/pUP27hUwgPEO7P+FA+wvlRBLDscDKgqumk2aKZJu3IbADjHCiJ
-	QWCCixkVEwdffNGIauJ8vytN7ZTWHtyb+icurBA/yPo4NyiklY1nGL11gYKB9eWfQoCwqlWDgdu
-	dsblZSNwLhgrtEMBo4iJ4+B/85TGQG7lA5RFeNTGeSMCB4mL2MLp0yPtzZzVQQwvN3yAMZcKkgh
-	Ft7nAluhkyQrhJ1K0L8FmGD5NhxtCJx915n6+8LqN2HlZsXxTTc10bVREZgqhEaSyxA4ksT1VHu
-	nr5L9kEX+j5D6vEbRJBpHIEECz+6gx6i+ym458JCkf/b0isHuy5WCBkmP8RhNqKjTk9c8+1vhHy
-	NSxjl3t4q/mnRVLzO/tWXy/HGpoMLeGrzuDNtNKw6WpcVvJ1b2/JLG2jhzATgd/f0jwpSKQLfOl
-	bIJuCCqu+VL0KD6J2r11bQPpUZNVyoHs1Nqn3mAHQGa9zuiG7wjrYhRLwJAiBokbgNPWtHoW/Tu
-	9oZ9bWxgim5ppJqr1a7qmZKSpMmWBXfiskOAin+dWvHVdcVY3bnFM4oOmeP9dZ0D831VVvPiHsm
-	G4PZHtpKAk55S6FFwOReqYt7Z7AQt1BI1XOG0VhjnrqZu9k8aTf+LzU2cQx173fr
-X-Received: by 2002:a17:902:d987:b0:2f5:4aae:126e with SMTP id d9443c01a7336-2f7e33c77efmr89570005ad.32.1798542885018;
-        Tue, 29 Dec 2026 03:14:45 -0800 (PST)
-Received: from Lty-Desktop.localdomain ([114.245.32.185])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7c6e22920sm86716675ad.22.2026.12.29.03.14.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 03:14:44 -0800 (PST)
-From: Tianyu Li <lty2wxm@gmail.com>
-To: Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>
-Cc: Alexandre Ghiti <alex@ghiti.fr>,
-	Naveen N Rao <naveen@kernel.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	davem@davemloft.net,
-	Mike Rapoport <rppt@kernel.org>,
-	Luis Chamberlain <mcgrof@kernel.org>,
-	linux-riscv@lists.infradead.org,
-	linux-trace-kernel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] riscv: kprobes: call set_memory_rox() for kprobe insn page
-Date: Tue, 29 Dec 2026 19:14:41 +0800
-Message-ID: <20261229111441.7479-1-lty2wxm@gmail.com>
-X-Mailer: git-send-email 2.53.0
+        bh=U2qbccyYVqYKV/S59uNSO5vMKz1nV+38kGdZ37s4jQE=;
+        b=sQMjF/Ir485VrHFSvMnLvoT8bbujNHmBJ4lUkBpmS9VyR6zXswXA565qkCz3aaOEQP
+         1qH25r2DQbx5+vivpKe1iy0NGZ1Ubomqp5L5922tjZIWwiUgOSU3yjDr9SVJc8Vp7/FD
+         swpn0zyszMaO0JG1JYJAcdmmauBg24dYsmHahggI8nfbldxTGWHxHGZtN0ZYrcE4IwRR
+         /hF29HAthAC+SGfcPT3It/9msDParXbwNo7K24r6lO1QW51G5xInOxs03tCLsREkD4pw
+         Ta4W/NKdTbK9qMi7jgaGabZELKC2Tse4MTP0+HWa5XyyKa5QKzulKlzBhDTtPPj4PPNY
+         kiUQ==
+X-Forwarded-Encrypted: i=1; AL+hErEkRSlNedrUUZKgVFsG/ZVt02HpqltzXiniUQJrbWxFqgsC2VZOOnLKQh7iUx24Nj13nilKDTI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGGxbmXwh+vG9ZIFyIgB57kAesyndqY/cCsRfhAuPvxhX/9/Zpd
+	xnMYHhLR14JQIart7BeF3Ew6yaQH9HRnDaRNklOM1N6jC2XT/n7n+WT3m3UdIdaIPNo=
+X-Gm-Gg: AZFdTZeXumR7sLKd7Lf3HXKLmJ51QYHlhaBfhBnvRsd2V9OHO68GEtiwH8SL+3GcaZo
+	bS7w9NRoBH1lsOxb726bomxs+HmkXSX/Mgo12T8ZzTeB1Vk6XzXP7tmActsdues737U/9z/L9UN
+	U+42N6ysXpDf329hd535R1A9U0vUoKBZupi9/rAVw7/5NuCJUzR4wDU+VktS7G/BflHa232hyIL
+	IQ5AA9t4YRnbWDtngGxT62kQrKca8INBEEw53Bfo0cwZK6SPLJQ69ga3+LEUM6ZMyxf16BzFbwZ
+	4VCxWxOlYOKFSpFhaoeA1Y4QpWK6a2jAQS9tX3pCKSy+zswLzdxUspBx5PgSOBJ+iDDQDcRk+9n
+	DxNM7qx9agEiFspzI0mG17mw5k61xF1KWZsOlrcDsm1Tv3AIr77YwXa4+BM+qD6uXCM4WZeFGE7
+	sqBPBStS5OzUimJF3rTd6p66g2NvtE1p00GJvun9MMLy7Qw1lgvvUGr0xN6DURhEKGcZXDlZ0vO
+	PBe4rQyHL0hEm4N46oScUXAR9cO5VIx0nTpFdsIWSMIMPwQYd2EZ15JYU8jQynGlTnixIOJ9VHy
+	0I/21SoTdFWcsVuGw/99hyAlZq2mnncPCU7eNd5B+H4iaNeikIamyTUMH0CpyrnwZlZys3Vy9MG
+	kYy0iB9BQ9xz1Mexz286gxS9YvYvTQVAv1g6K1Z2pmoh/sxi3ftU7pWohoZPBxFQ356TgDTvJGa
+	d4vTT37yp9AlrlhnkXrMlQcrnukQ==
+X-Received: by 2002:a05:600c:1d22:b0:4bd:ccd3:7281 with SMTP id 5b1f17b1804b1-4bdcf8d9ddfmr360630255e9.28.1798542916527;
+        Tue, 29 Dec 2026 03:15:16 -0800 (PST)
+Received: from ?IPV6:2409:8a20:4ac5:d50:d72d:8be3:4778:2a6c? ([2409:8a20:4ac5:d50:d72d:8be3:4778:2a6c])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7415ffd7sm49028521a91.8.2026.12.29.03.15.08
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 29 Dec 2026 03:15:14 -0800 (PST)
+Message-ID: <b0a8ac3e-330c-474e-b0c3-5e188cad46cd@clyso.com>
+Date: Tue, 29 Dec 2026 12:15:06 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,79 +94,186 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3] ceph: re-pick stale writeback context after concurrent
+ truncate or snapshot
+To: Daolong Zhang <dlzhangak@isoftstone.com>,
+ Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>,
+ Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: Peng Yong <ppyy@pubyun.com>, ceph-devel@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <9337ec69-6dea-41c1-9a0d-13749c3e3c77@clyso.com>
+ <1798425651.6B31CC2F.011.4jyLDc0G3Bz22rr@fangwg01>
+Content-Language: en-US
+From: Xiubo Li <xiubo.li@clyso.com>
+In-Reply-To: <1798425651.6B31CC2F.011.4jyLDc0G3Bz22rr@fangwg01>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On RISC-V, commit 4d7b321a9ce0 ("riscv: extend execmem_params for
-generated code allocations") dropped the arch-specific alloc_insn_page()
-and relies on the generic execmem_alloc(EXECMEM_KPROBES, PAGE_SIZE).
+Hi Daolong,
 
-When CONFIG_STRICT_MODULE_RWX is enabled, EXECMEM_KPROBES allocates a
-vmalloc page with PAGE_KERNEL_READ_EXEC, but __vmalloc_node_range() only
-sets permissions on the vmalloc mapping and does not update the linear
-mapping alias of the underlying physical page. On riscv64 (7.4-rc6),
-registering a kprobe using an XOL slot (e.g. vfs_read+0x10) adds a 4K
-RX vmalloc PTE in /sys/kernel/debug/kernel_page_tables while leaving the
-corresponding linear mapping entry untouched and writable (RW).
+Thanks for the v3. Both cases in the changelog are fixed: the append after
+a truncate, and the tail of the snapshot. The remote shrink + extend case
+and the snapshot case I reported for v2 are fine as well.
 
-This leaves a writable direct-map alias to an executable kprobe
-instruction page, breaking W^X enforcement. arm64 fixed the same issue
-in commit 195a1b7d8388 ("arm64: kprobes: call set_memory_rox() for
-kprobe page") and commit 0ec364c0c95f ("arm64: kprobes: check the return
-value of set_memory_rox()").
+But there are two cases where the base is right and v3 is not, both with a
+snapshot, and scenario 2 still has a small window.
 
-Override alloc_insn_page() on CONFIG_MMU to call set_memory_rox() when
-CONFIG_STRICT_MODULE_RWX is enabled, preserving the behavior of
-commit bdc46e507b59 ("riscv: mm: make EXECMEM_KPROBES writable without
-CONFIG_STRICT_MODULE_RWX") when CONFIG_STRICT_MODULE_RWX is disabled, so
-that __set_memory() splits and updates the linear mapping alias
-accordingly. Check the return value of set_memory_rox() and free the
-page on failure.
+I tested on current testing (a4e6d643554f) with a KASAN + lockdep kernel
+and two mounts, using test hooks that hold a writeback pass, a write() or
+the vmtruncate to open the windows. For 1) and 2) the base was right in
+5 of 5 runs and v3 wrong in 5 of 5.
 
-Fixes: 4d7b321a9ce0 ("riscv: extend execmem_params for generated code allocations")
-Cc: stable@vger.kernel.org
-Signed-off-by: Tianyu Li <lty2wxm@gmail.com>
----
- arch/riscv/kernel/probes/kprobes.c | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+ > +		if (ceph_wbc.stale) {
+ > +			/* pick the context again, as a new pass would */
+ > +			folio_batch_release(&ceph_wbc.fbatch);
+ > +			goto retry;
+ > +		}
 
-diff --git a/arch/riscv/kernel/probes/kprobes.c b/arch/riscv/kernel/probes/kprobes.c
-index 9e2afabf94e8..27d448d46409 100644
---- a/arch/riscv/kernel/probes/kprobes.c
-+++ b/arch/riscv/kernel/probes/kprobes.c
-@@ -2,7 +2,9 @@
- 
- #define pr_fmt(fmt) "kprobes: " fmt
- 
-+#include <linux/execmem.h>
- #include <linux/kprobes.h>
-+#include <linux/set_memory.h>
- #include <linux/extable.h>
- #include <linux/slab.h>
- #include <linux/stop_machine.h>
-@@ -19,6 +21,23 @@
- DEFINE_PER_CPU(struct kprobe *, current_kprobe) = NULL;
- DEFINE_PER_CPU(struct kprobe_ctlblk, kprobe_ctlblk);
- 
-+#ifdef CONFIG_MMU
-+void *alloc_insn_page(void)
-+{
-+	void *addr;
+1) I missed this one when I suggested the retry. If a write() is in
+progress when the snapshot is taken, the cap_snap is still "writing", and
+its truncate_seq and truncate_size are 0 until __ceph_finish_cap_snap().
+get_oldest_context() returns these zeros:
+
+   write 8M, fsync, truncate to 1M	i_truncate_seq = 2
+   dirty 1M-12M, writeback pass starts	seq 2
+   a write() at 12M is in progress
+   mkdir .snap/s1			cap_snap takes over, still writing
+   pass goes on				re-picks, writes 4M-12M with seq 0
+
+4M-12M then reads as zeros from the other client, although fsync()
+returned 0. The base goes on with seq 2 here. A pass that starts during
+the write() has this problem without your patch too, but now the running
+pass gets it as well.
+
+ > +			ctl->truncate_size = ci->i_truncate_done_size;
+ > +			ctl->truncate_seq = ci->i_truncate_done_seq;
+
+2) The cap_snap needs the same. __ceph_finish_cap_snap() still copies
+i_truncate_seq, so when the snapshot comes while the truncate is pending,
+the folios from before the truncate get the new seq (the case Peng Yong
+asked about):
+
+   client A				client B
+   12M dirty, writeback pass running
+					truncate to 9M
+					truncate to 12M
+					mkdir .snap/s1
+   pass goes on, truncate still pending
+
+9M-12M must read as zeros, but the old 3M came back, in the snapshot and
+in the file. The base goes on with the old seq and is right. Again, a
+pass that starts after the snapshot is wrong on the base too. These
+fields of the cap_snap are only used for writeback and are not sent to
+the MDS, so they can take the done values.
+
+ > +		spin_lock(&ci->i_ceph_lock);
+ > +		stale = ceph_wbc->snapc != ci->i_head_snapc ||
+ > +			ceph_wbc->truncate_seq != ci->i_truncate_done_seq;
+ > +		spin_unlock(&ci->i_ceph_lock);
+
+3) i_size is read after this check. If the snapshot and the truncate both
+come in between, the folio is still dropped, and the snapshot has a 4K
+hole there. The base loses the whole tail in this case, so it is much
+better already, but reading i_size before the check closes it.
+
+This on top of v3 fixes all three, and all my other tests still pass:
+
+diff --git a/fs/ceph/addr.c b/fs/ceph/addr.c
+index 02bb9ee1fad0..ff87632e73ec 100644
+--- a/fs/ceph/addr.c
++++ b/fs/ceph/addr.c
+@@ -1008,14 +1008,20 @@ get_oldest_context(struct inode *inode, struct 
+ceph_writeback_ctl *ctl,
+
+  		if (ctl) {
+  			if (capsnap->writing) {
++				/*
++				 * __ceph_finish_cap_snap() did not fill in
++				 * the size and truncate fields yet.
++				 */
+  				ctl->i_size = i_size_read(inode);
++				ctl->truncate_size = ci->i_truncate_done_size;
++				ctl->truncate_seq = ci->i_truncate_done_seq;
+  				ctl->size_stable = false;
+  			} else {
+  				ctl->i_size = capsnap->size;
++				ctl->truncate_size = capsnap->truncate_size;
++				ctl->truncate_seq = capsnap->truncate_seq;
+  				ctl->size_stable = true;
+  			}
+-			ctl->truncate_size = capsnap->truncate_size;
+-			ctl->truncate_seq = capsnap->truncate_seq;
+  			ctl->head_snapc = false;
+  		}
+
+@@ -1583,6 +1589,7 @@ int ceph_check_folio_before_write(struct address_space 
+*mapping,
+  	struct ceph_fs_client *fsc = ceph_inode_to_fs_client(inode);
+  	struct ceph_client *cl = fsc->client;
+  	struct ceph_snap_context *pgsnapc;
++	loff_t isize;
+
+  	/* only dirty folios, or our accounting breaks */
+  	if (unlikely(!folio_test_dirty(folio) || folio->mapping != mapping)) {
+@@ -1604,6 +1611,13 @@ int ceph_check_folio_before_write(struct address_space 
+*mapping,
+  		return -ENODATA;
+  	}
+
++	isize = i_size_read(inode);
++	/*
++	 * Read i_size before i_head_snapc: if a truncate that came after a
++	 * snapshot shrank it, the check below sees the snapshot.
++	 */
++	smp_rmb();
 +
-+	addr = execmem_alloc(EXECMEM_KPROBES, PAGE_SIZE);
-+	if (!addr)
-+		return NULL;
-+	if (IS_ENABLED(CONFIG_STRICT_MODULE_RWX) &&
-+	    set_memory_rox((unsigned long)addr, 1)) {
-+		execmem_free(addr);
-+		return NULL;
-+	}
-+	return addr;
-+}
-+#endif
-+
- static void __kprobes
- post_kprobe_handler(struct kprobe *, struct kprobe_ctlblk *, struct pt_regs *);
- 
--- 
-2.53.0
+  	/*
+  	 * Re-pick the writeback context if a truncate completed or a snapshot
+  	 * took over i_head_snapc since this pass started.  Pending truncates
+@@ -1634,7 +1648,7 @@ int ceph_check_folio_before_write(struct address_space 
+*mapping,
+  		      folio->index, ceph_wbc->i_size);
 
+  		if ((ceph_wbc->size_stable ||
+-		    folio_pos(folio) >= i_size_read(inode)) &&
++		    folio_pos(folio) >= isize) &&
+  		    folio_clear_dirty_for_io(folio))
+  			folio_invalidate(folio, 0, folio_size(folio));
+
+@@ -1651,10 +1665,10 @@ int ceph_check_folio_before_write(struct address_space 
+*mapping,
+  	 * not look like a truncate.
+  	 */
+  	{
+-		loff_t isize = ceph_wbc->size_stable ? ceph_wbc->i_size :
+-						       i_size_read(inode);
+  		size_t start, end;
+
++		if (ceph_wbc->size_stable)
++			isize = ceph_wbc->i_size;
+  		ceph_folio_dirty_range(folio, &start, &end);
+  		if (folio_pos(folio) + start >= isize) {
+  			doutc(cl, "folio at %lu dirty range beyond eof %llu\n",
+diff --git a/fs/ceph/snap.c b/fs/ceph/snap.c
+index ec3b9a284259..58b709ba8e75 100644
+--- a/fs/ceph/snap.c
++++ b/fs/ceph/snap.c
+@@ -674,8 +674,12 @@ int __ceph_finish_cap_snap(struct ceph_inode_info *ci,
+  	capsnap->btime = ci->i_btime;
+  	capsnap->change_attr = inode_peek_iversion_raw(inode);
+  	capsnap->time_warp_seq = ci->i_time_warp_seq;
+-	capsnap->truncate_size = ci->i_truncate_size;
+-	capsnap->truncate_seq = ci->i_truncate_seq;
++	/*
++	 * While a truncate is pending, the dirty folios this cap_snap takes
++	 * over are from before the truncate.
++	 */
++	capsnap->truncate_size = ci->i_truncate_done_size;
++	capsnap->truncate_seq = ci->i_truncate_done_seq;
+  	if (capsnap->dirty_pages) {
+  		doutc(cl, "%p %llx.%llx cap_snap %p snapc %p %llu %s "
+  		      "s=%llu still has %d dirty pages\n", inode,
+
+Thanks,
+Xiubo
