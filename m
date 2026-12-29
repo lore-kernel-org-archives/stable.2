@@ -1,50 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798524006;
-	b=HjsE6yH7xm7bX+4QROJN3ZLxEmvf4X1oK9wsaWTAwCLILjg6q+PMAHrVUhBNcBtqiTZ1
-	 CO7oJ382y4E5kFBU0pM7ZAcoMS8DK76ahcGtT+FqsnBWT1ikNiNGvMij+qYMECCUTZXKE
-	 Rk4/g3mETwGKaGXLIDIzSQ6lcBqhtorEBzIjrfHjmZf0p7o8/Hv6Y7RFOTqHd5f2sdMuC
-	 /5UwfRH7NKxXYyOLEQ5N+PfL5ojD1FKte8N99b3yBB5z3yjdBhy5VhMVQszEWdo+vuTkZ
-	 npjHW2GrRW5bUM0y8aaQloGKu6inFlqawA+hlTdEM6lkHBghLmBye11/dNS6+z6NBeQ==
+	t=1798524015;
+	b=IRvhtU7tMbaFTix9l+rLZEdiMz/DjLFQRpx3+YwOKk2naIL88EhewqpMReUbbYdrH0tU
+	 HT6rzK243lqD2IKhzLh1UwIOengcjCoG6locSRFfbaQdjAdyVJAE6edOApZKck1n2BKv6
+	 gmgXR3hIBLeYZhzunrcR5+/Kl6s/f5XpePHnBSHDiaB++92PKFQspAjkII++hKLUORPT4
+	 GtkPlx8cK2qIF4eWIrAqTCEUQY6rAV56jvRoEaGgRDSEBt9gd+On25fFhBdGlwm5PCdu2
+	 92CJWX8mzi8/vuGl2ulga81/ZJWkHamNzx7VI/bAYic2iSH1OA1PwwsUxKVcZMqNMtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798524006;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798524015;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=Vd/GSeM3KnBHssRYKH4fXWr1/K4AY4WPy2TACOtyVjs=;
-	b=ZPBMYbIf0akatXM7fdoVOybbUpU0miAj1OAq1G/jxboQPHUgl/O1o8HSBuv/QbVtGdXy
-	 7a11Y6eAhpppqlzyFFLfKqwF17NH+QCK2fb2b5t5hQM1/wPNbMlLTElyYtqMcjwPh1SPr
-	 5O/8zxIy55g0TSWupnCb5IMas2X53+LQTkla31dg61e3NaJ0/my/aayvWNaqFyv8ib+0s
-	 JNFF+fIQocrbLX6aSQDcRpX/BZIChL/fht/tkxRKAO0+dx+av02R/cVVSNc/xgqCmmdOd
-	 2tyIwqrAzqkxkd5RMU4ceDDJRvTihPbwlpHFXW3RAdX9oq+8EJ+TpfNzXFiF6Eeq9JQ==
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=NOoc+eykscfwZDslOOhtoJPCRgTrMyXCnY5HtLYtmH8=;
+	b=V5i/S4g7cLdlloxtg+a7XSFlDcYV/h/6v3zO8UN8iSjYjGCsH3CuxavasH1H/CID9mim
+	 PvtfpLQoOZX1JZEZEIv6zRdVcOa4PEgINc55jZbjhm/6UFTOrTvZs2hJhSFKLCET2mkuc
+	 PfMx7dtnsgnlBSbMQCwmEskbi7zihZwfkhbZpdwb4tVUCgZPth6W2KGdBmErL4CW2y78S
+	 LcdOT+tWXC74CRIRydWpt01dHyG9tAwVKR9ZdyJLGYqjRYxZP5uJyso8GFiL2ib3kyeGT
+	 4iAwsIGLYxozHRPVrWKQsoxvyi73GnRNvgFm2W9SDXnRgxMB7YQTbw6HoFc1gBzw6Aw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ujvSAiPQ;
-	arc=none smtp.remote-ip=95.215.58.45
-Received: from out-45.mta1.migadu.com (out-45.mta1.migadu.com [95.215.58.45])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hnGP3+Jr;
+	arc=none smtp.remote-ip=95.215.58.51
+Received: from out-51.mta1.migadu.com (out-51.mta1.migadu.com [95.215.58.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81A43606A31F
-	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 06:00:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81A43606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 550D6606A31F
+	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 06:00:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 550D6606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ujvSAiPQ
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hnGP3+Jr
 X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=3DSMsAY8inv7REpr7meKfwVgsInlPHlktGZt74PUWKw=;
+DKIM-Signature: a=rsa-sha256; bh=NIa9qgmXl+QbLWznnSmQdnKtcyuyo/G/MTLUeI129J8=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798524002; v=1; x=1799128802;
- b=ujvSAiPQHOp9cl0qeGin/gUMnjCSDByldzHeVmGTXMf5m8gUQ/XGYwdZA3QnUXMcHEzj37S2
- GXQ9ic2yg7zSxB5CtbolaWTyKrVR7VCwJ6xRnP8JunI01lQvwPgj6pjr8xUugPBL/f2m/V4dhj6
- oig1bDN1KnpbeCrRiRqJaWO4=
+ t=1798524012; v=1; x=1799128812;
+ b=hnGP3+JrOZQyyA+FrixDOwxTsOlyZ2iE2vtvOqEN9p1RHczvvT1ib3840nlJys8wWxKbRILo
+ I0zAvEMJiUgJvMadtFpYvlC3du0L4v5DHR4V+qEicw/XK3GM/PMAwsC9nMYZqqybfvIrecLfFQO
+ 9wjo1zVGT0EOEk9AODOY0BW4=
 X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id ac33267c8d87da85;
-	Tue, 29 Dec 2026 06:00:02 +0000
-X-Mizu-Trace-ID: ac33267c8d87da85
+Received: by smtp.migadu.com with ESMTPS id 072bb70c0e3c6ee8;
+	Tue, 29 Dec 2026 06:00:11 +0000
+X-Mizu-Trace-ID: 072bb70c0e3c6ee8
 X-Migadu-Flow: FLOW_OUT
 From: Tao Cui <cui.tao@linux.dev>
 To: linux-erofs@lists.ozlabs.org
@@ -59,10 +60,12 @@ Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org,
 	cui.tao@linux.dev,
 	Tao Cui <cuitao@kylinos.cn>
-Subject: [PATCH 0/2] erofs: fix compressed mapping validation for corrupted images
-Date: Tue, 29 Dec 2026 13:59:42 +0800
-Message-ID: <20261229055945.677287-1-cui.tao@linux.dev>
+Subject: [PATCH 1/2] erofs: reject invalid physical addresses in 4-byte extent records
+Date: Tue, 29 Dec 2026 13:59:43 +0800
+Message-ID: <20261229055945.677287-2-cui.tao@linux.dev>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261229055945.677287-1-cui.tao@linux.dev>
+References: <20261229055945.677287-1-cui.tao@linux.dev>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -76,36 +79,65 @@ Content-Transfer-Encoding: 8bit
 
 From: Tao Cui <cuitao@kylinos.cn>
 
-Hi all,
+For 4-byte extent records, the physical address is derived from
+a shared 8-byte base address and the physical lengths of preceding
+extents.  Only the encoded length is stored in each record.
 
-This series fixes two missing checks when parsing compressed
-mapping metadata in zmap.c.
+However, z_erofs_map_blocks_ext() uses EROFS_NULL_ADDR to distinguish
+these records from 8-byte records that store a physical address in
+pstart_lo.
 
-Patch 1 rejects invalid physical addresses in 4-byte extent
-records to prevent an out-of-bounds read and incorrect physical
-mappings.
+If a corrupted image supplies a base address of EROFS_NULL_ADDR,
+z_erofs_map_blocks_ext() reads pstart_lo past the end of the
+4-byte record.  When the record ends at a page boundary, this
+results in a four-byte out-of-bounds read.  The resulting physical
+address can be reported to userspace through FIEMAP.
 
-Patch 2 rejects fragment mappings on the packed inode to prevent
-recursive folio locking when reading fragments.
+Reject EROFS_NULL_ADDR when reading the shared base address.
+Also check that the record contains pstart_lo before accessing it,
+since accumulating physical lengths can also cause the running
+physical address to reach EROFS_NULL_ADDR.
 
-Both issues were reproduced with corrupted EROFS images on
-x86_64 QEMU running next-20261221.  Test results are included
-in the individual patches.
+Fixes: 1d191b4ca51d ("erofs: implement encoded extent metadata")
+Cc: stable@vger.kernel.org
+Signed-off-by: Tao Cui <cuitao@kylinos.cn>
+---
+Tested on x86_64 QEMU with next-20261221.
 
-The two fixes are independent and can be backported separately.
+Before this patch, FIEMAP reports fe_physical=1 for a malformed
+image with 4-byte extent records and a shared base physical address
+of EROFS_NULL_ADDR.  Reading the file also returns data from an
+incorrect physical offset.
 
-Thanks,
-Tao
+With this patch, z_erofs_map_blocks_ext() rejects the invalid
+base address with -EFSCORRUPTED and FIEMAP fails as expected.
 
-Tao Cui (2):
-  erofs: reject invalid physical addresses in 4-byte extent records
-  erofs: reject fragment mappings on the packed inode
-
- fs/erofs/zmap.c | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
-
-
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+diff --git a/fs/erofs/zmap.c b/fs/erofs/zmap.c
+index e0d5987b742b..b39eeb74a65f 100644
+--- a/fs/erofs/zmap.c
++++ b/fs/erofs/zmap.c
+@@ -533,6 +533,8 @@ static int z_erofs_map_blocks_ext(struct inode *inode,
+ 			if (IS_ERR(ext))
+ 				return PTR_ERR(ext);
+ 			pa = le64_to_cpu(*(__le64 *)ext);
++			if (pa == EROFS_NULL_ADDR)
++				return -EFSCORRUPTED;
+ 			pos += sizeof(__le64);
+ 			lstart = 0;
+ 		} else {
+@@ -549,8 +551,11 @@ static int z_erofs_map_blocks_ext(struct inode *inode,
+ 			if (pa != EROFS_NULL_ADDR) {
+ 				map->m_pa = pa;
+ 				pa += map->m_plen & Z_EROFS_EXTENT_PLEN_MASK;
+-			} else {
++			} else if (recsz > offsetof(struct z_erofs_extent,
++						   pstart_lo)) {
+ 				map->m_pa = le32_to_cpu(ext->pstart_lo);
++			} else {
++				return -EFSCORRUPTED;
+ 			}
+ 			pos += recsz;
+ 		}
 -- 
 2.53.0
 
