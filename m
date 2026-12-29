@@ -1,79 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798538312;
-	b=oSOTelaQHbOMVMFl/yH5NJg+kSSdWOAE6cIeJUXFkCcKuL6Zp0hQx1NfwEWJqyWPjxrl
-	 7eb7vpxEwd9pQQe/fA2jvHk3xent2haQL2YaM5e0GNTVWAAY9al67Ez6Q1Vw3c4uKXdjM
-	 eOELqqKLLdlKLqO54aqFXbsSCdvzrAAP7dOz8167J7iW9pTzGntE1N18k/5P6Js/AVJX4
-	 6vY/AaXFb/LSumVP4FdUcgi2qulzMXXVZKy4C7MiURHlZ8k5pB93Em+BokHZcJQZwx4Hv
-	 fvOfBOEcchod2jCZ6yzPXJmktWBgb7kSBy5UpF1yYKsgKg7ficOTuYPKpPcp5U3F2UA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798538312;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=KgZBTO+XM8DY0aGfvbgAmWXkrK3PbCWusqby6mT+OVE=;
-	b=iQc5vwHZLIpt3EgBFJ+HA+vumOjvvSv4+jOu6oqmdJjsigkW4UqFtCmyQ+8wg8D8Az2I
-	 bwaT+uFyW3DqdrtEgHLuU3YEtiDkrq/z5flp7Ewy0S+UXFQkvSG2vANbkZqxKsYKrRAlE
-	 zw4rfGVGQ/9OKOR1cqpVCsgCqTZrig3Y0FrpBomf4+NbmePoY+McpYJU+fBaSR0isJkLm
-	 R+tAruAsSqQGXj5kbkj9sY3ErCP/N5PnVKU1iL+eJc9/1pZrgJ6GWte1EPVQaN8Vlz9f/
-	 bp37O2IUG5TXg8oHU6w7hudDJVA9vZKtsVBAWz4St++CkSkLiIsGv4bm0obU1ueYcYA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YLg/vWnS";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16E30606A31F;
-	Tue, 29 Dec 2026 09:58:31 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YLg/vWnS
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798538311;
-	b=QZPYoR/a0xkXRdy0Cv4ZGJ4jLZ+C0gIzZWFzSOh+XCMjVPc6tSQUoNLOODzE8H3a2FU4
-	 tFSo9/laItA1w7hNGkBnESW7UT1aFyE5nOuDPctLyW+eaTWorNOMpNZIit5Imtpa3H6TB
-	 4AVfm6wYnfoTvpQsAOEbaTj2juBydQ/KgujQpI4cNYFyDg1oJ7VinX0iDYW7CffTWTyB4
-	 dRjiYgqWlJ3/bGI7p5cSLWJGJWzLpA8PeoJzSuKeCzfMHYFyN1CpzKFHZNkeB2MxES550
-	 m3Xn2GFzRyK2oSFQ0a2izNlW6sanCGAq0Kvxz6EYK1sD3wyr4l2YQCkRsJ/xPMHq+rA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798538311;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=KgZBTO+XM8DY0aGfvbgAmWXkrK3PbCWusqby6mT+OVE=;
-	b=2d73+lIstKVF1xXrALPoDMauXT//YdQj4YFt3ZJBfZujrhN7LlQIbYZPRR52fdOjNNoQ
-	 PWbXbCNTPYWrllk+LwZfQzKBqfwphuhOHy47QBbBVbCtun7Ba9Tt3KORB/PfhJHbLhrGE
-	 T5hnovXeP5+K8y9R1AgaTppiE3Liqogp7eEKyOvBu9R6M09ROJ3BshEdztNrduzCQY2Xx
-	 RPPRYvkpHgttqFVn3HQdo02ibnUgyxuBy9Si+EDZ/xzLCoAeanMQrPG25MGbzFaz0kzju
-	 ukD4wFQt1ey6Lsf7lqQABXpj4sWU50hW1fLtgK63Slln8tH4SxsGaYyfSqDdiXecwqA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798538959;
+	b=VBahLzDdelKoAtQ7jsAElQncHPW3u/sJ3XPm6zqd8WEzvWKsBe6xL94rji7CTBrqc2Zp
+	 n03DxlqS2C4vKRuXJXzn/mjKT1XuUAPlF6oB4hwgQx87DQqvxmHqmAd/NoRcoVv+7SfRJ
+	 AYU9NcJG4uVvK2X+l3EY7SlDLZpvbfxiyw3bvYkwNnRA/d0GYLmbnWnM5Ey0BvqTTPNzG
+	 CEDH9zpkP9dJ1DoP78sEqJ+z6nypJniaWNuzXRPx9XbfCOvmgLQPZc4+irQsv6E6M5vrI
+	 p/u/aBe/3I+mjfJJqbQPT3KMbOLBh+zx23OCjAxSgzTXA0EI7eFOk/pk1JrG7uOgn6w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798538959;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Ul3EG5RxAU33cc2CUXtyUPlu1rEk8xmUG9UursbpR1c=;
+	b=cZsZWzrZgQvViwz2Shyz7UArTLyAT4sDkTWENx4DWGrci17H+aANmWdboJ0e+zcyUiP2
+	 wL4AvERrBv0HO+f4fZFbDN746PNk0F6uuoUPgSn6ZslWPO44lhl79liTl8W3e3gzbbiZK
+	 oKovCIreHBfOtujnzE4p5fHe0EgqANAFAB5tkJfeJvSWeLUPgfKXdUb8OFSoa3qKXHlD4
+	 RmtWCBZX8rdKz8tQogom38vwJIvWLHDh+up4FMXJVBDMK728LlgCV2fPnAdtnE3TOu3kG
+	 1nSkLji6su+rfg+k/It1lJuSVOU8gxoZ5Ma7Z3lhjXRHqEeM9eiqsGnSlYxU35RWrQw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xUfpPmT6;
+	arc=none smtp.remote-ip=209.85.216.50
+Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 227341F000D9;
-	Tue, 29 Dec 2026 09:58:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798538311;
-	bh=KgZBTO+XM8DY0aGfvbgAmWXkrK3PbCWusqby6mT+OVE=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=YLg/vWnSP6YnAPuVCS1WFcmv+HiyACyNbM1NqaXkIwBhAAMWTEykLdf05q2jwXxr7
-	 wz+rDaP8Vp5wIPzss3Pc43oF7Gg0EwZWCnxwUmNlmNN84S6xAsQDtoOl8GFjUpak8M
-	 08S15xcf1QaZShRm9T7NWo0xBUhmgnKg2wusnILUZiCqywf3vaX2GWf+Bc6ZnMMo26
-	 Rn3B0wFGHks4RdikmkrdRVWZbCyLMwQpky/po3Zs3caZor/LVPru9vWrY+UCEKbiT4
-	 t3wN9AMj+OcthJCxJfXMir6FV1ohFl4jd7QpxwBdqCMO70GACvGuV7HkY9G2h8PkRl
-	 ez/0NOJMpZ87g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7B8F5585F6;
-	Tue, 29 Dec 2026 09:58:30 +0000 (UTC)
-From: Ardit Dulemata via B4 Relay <devnull+a.dulemata.endian.com@kernel.org>
-Date: Tue, 29 Dec 2026 10:58:19 +0100
-Subject: [PATCH] io_uring/sqpoll: fix unused SQPOLL thread spinning on
- 32-bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F23B8606A31F
+	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 10:09:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F23B8606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xUfpPmT6
+Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3bba3c1e0ccso2511609a91.3
+        for <stable@vger.kernel.org>; Tue, 29 Dec 2026 02:09:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798538958; x=1799143758; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Ul3EG5RxAU33cc2CUXtyUPlu1rEk8xmUG9UursbpR1c=;
+        b=xUfpPmT64tRHEkYRidHvh/vYUWFp5SlxeEY9H8yBYqBRTZEIpTKoJRiA/tATtk0O5R
+         IBbkpcrj7O5hPKCcd5TeAZSnccB5rHiceeJ2JYmIrJti8KhFcqJqtER18FIVeUQA4+st
+         Qk76tlYiWnZExeAo648pJ0s0/Wm0fNCf55SXWzUQwaMW2LhBUUABUByDC8+0CtXES6WS
+         PzQViyuEeZf7t6PaYx5ztl/N6Zx56x9dnNKanAVIkezoXXuznQwcrB5UF7E07Fh5frs2
+         hRQIZxIs5MADvNaJAEeEjA5UHasyOs2zz6WV0Lwgw3zi5s72RMAoJb+eBLuPXUI4Zbbr
+         FIAA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798538958; x=1799143758;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Ul3EG5RxAU33cc2CUXtyUPlu1rEk8xmUG9UursbpR1c=;
+        b=K1sYEQ+2xB8XVU4xF5Xte+18Mpsirj+o28zOlWTnaQzcyftjzrrRIRCy7xkq+m3If8
+         WpkCaf3JC6nDgvRwNoa4ywJbCxheQI1ewTgVavF4GRoHxLM1/NQhPmEYdy3verRDlYq0
+         e+G27HmQ/6beL7/P6kBE4Nj3QfOKWgs063scRQ40vcSZM8YxoRc/ZpcYHj2hHJ+E/PGP
+         uiNKPLHvpvHe0ABr93FcyQ8hNnTJJeYOx/k+b8X9cyLR1MDJzOWGU8q9zVMwB4ZGEcPV
+         1u6MnhQMUdFEa23G48umx5EWxDt2PN+MQ/oOfOI2Na3OpWx7CCHfbdDQ9MfjVdECY5Eh
+         xfIw==
+X-Forwarded-Encrypted: i=1; AL+hErECkfBWdYgsmrE6VNV/riGfirxEtL2ziE92ZR562mcgsq2n5RXuTwdqLQ66886aoV7+cyFSHlo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH2Zg5ATK13ZXBPXffkW+F0y5o1JPmOd07Io9FuVTC3RV6Vn1I+
+	NAUwsFRURgl+anlfs5DciFrCZtS4xFKgkUrvEbS3CnW7Jpkvi7sxJQBFySkibd/ktd4=
+X-Gm-Gg: AZFdTZfdgwIDuC491JE4Rcg/BtW5HgB3d4VXYQviVjm7q+u5Csnc29vQu7a6LlUXNCU
+	AMn60jBCOJwJ/BSAZjZicn83b+RqXyy5EqdndKLoNNq1vx1iGFxCHAkopOI5o1VPluV3Gm1QKzo
+	sWMbtLuLDmszuZSDgtn9x2Pc9+fTAz+H9xdm3Bb1A4D1sdFu8cp8lH2skxXFSlVGmUhJND9gP0Q
+	La/YApALZFmPQT2m5jiUVjjL9Ku0G6XyQy0FtHOalwoOYx3FkYUGVWJ1V8py4CbauZuw/ua4mf4
+	NL34mvlO1eelqv8UyB4IGsNiXecjmiKbg19FsQ11jjHlM+9e59fGVWxcJ7kBj0l5JsUmY1we+pk
+	4aLsqOKV/ofpuui4sPbHLHM7jgeKz7JMn36FK4a8+3XOvxqlwSsBF/3smahXU8m3jgvLLNVbCDS
+	asuFyOB0Jb9MLE7yZVFuGSeMP5UWUozR6ZVwqVkVPAOIznnYOXzk4E5yj4rK3W2NSATNZegbfRy
+	RD9zzv9W2ijRCwlLxzcg+ZFqhofhl0NuKdr+8oJEEE80DmjulHYfn9PrvNgW2NyMcyijw9GpZQy
+	doULDdJRaqPLROxyeULt9mzMaFd23i6xOkJGAdbRtxP7lTj4kn5H3oFsxPUhVfS5
+X-Received: by 2002:a17:90b:4cc4:b0:3b3:b92a:aff9 with SMTP id 98e67ed59e1d1-3bbbb8e29c7mr18017164a91.56.1798538958089;
+        Tue, 29 Dec 2026 02:09:18 -0800 (PST)
+Received: from dell (n220246052102.netvigator.com. [220.246.52.102])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6fb3441asm47756567a91.5.2026.12.29.02.09.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 02:09:17 -0800 (PST)
+From: Yuansheng Yang <0xbeac@gmail.com>
+To: Mathias Nyman <mathias.nyman@intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] usb: xhci: dbc: remove sysfs groups before stopping DbC
+Date: Tue, 29 Dec 2026 18:09:07 +0800
+Message-ID: <20261229100907.2935134-1-0xbeac@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,105 +95,71 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-sqpoll-32bit-spin-v1-1-b84c0852c5f4@endian.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDQAxA0atI1gaaiIJepbhQJ9YUGacTWwTx7
- o52+Rb/72ASVQyabIcoPzVdfALlGQxT51+C6pKBH1wRc432Ccs8Y8G9rmhBPRJRJ+zGypUlpC5
- EGXW7n8/2b/v2bxnWawTHcQIRIZbzdQAAAA==
-X-Change-ID: 20261229-sqpoll-32bit-spin-111ae2df6d55
-To: Jens Axboe <axboe@kernel.dk>
-Cc: Pavel Begunkov <asml.silence@gmail.com>, io-uring@vger.kernel.org, 
- regressions@lists.linux.dev, stable@vger.kernel.org, 
- Ardit Dulemata <a.dulemata@endian.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798538310; l=2851;
- i=a.dulemata@endian.com; s=20261229; h=from:subject:message-id;
- bh=6IjkvDe33j4CRpYDZcBwoYrzJgYl6YmQaOvqhuR8q/4=;
- b=RBNRLlvmYpGDv97C6KQkWcWxXswT95Zrmi2yzsN01UF4A8EsjI/8vcUiG3kDL0+H3Rh0ah+OT
- 7aimdFHRFWOCBu0jpl5dN1TTaQpZOwJiqrG8+Vq/Q87FzHC7OsutaIE
-X-Developer-Key: i=a.dulemata@endian.com; a=ed25519;
- pk=4iHuIIZA5p/nOXAozNIc6mjZwVRwjMCLWIXMfo8oS+Y=
-X-Endpoint-Received: by B4 Relay for a.dulemata@endian.com/20261229 with
- auth_id=2036
-X-Original-From: Ardit Dulemata <a.dulemata@endian.com>
-Reply-To: a.dulemata@endian.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Ardit Dulemata <a.dulemata@endian.com>
+xhci_dbc_remove() stops DbC and drops dbc->enable_mutex before removing
+the sysfs attribute groups.  A concurrent write to the "dbc" sysfs file
+can acquire enable_mutex and call xhci_dbc_start() before
+sysfs_remove_groups() runs, re-enabling hardware and re-queuing
+dbc->event_work right before kfree(dbc).
 
-On 32-bit, an SQPOLL thread created in the first five minutes after boot
-uses 100% of a CPU until those five minutes are over, unless it gets work.
+In addition, dbc_poll_interval_ms_store() modifies dbc->poll_interval and
+unconditionally schedules dbc->event_work without holding enable_mutex or
+checking dbc->state.  When DbC is already in DS_DISABLED, xhci_dbc_stop()
+returns early without cancelling event_work, leaving the work item active
+across kfree(dbc).
 
-io_sq_thread() starts with timeout = 0 and only sleeps once jiffies is
-past it. On 32-bit, jiffies starts 300 seconds before it wraps to 0, so
-0 is still in the future. The same happens again to threads created after
-2^31 ticks (248 days at HZ=100).
+Remove dbc_dev_groups before acquiring enable_mutex and calling
+xhci_dbc_stop() in xhci_dbc_remove(), and serialize
+dbc_poll_interval_ms_store() with enable_mutex so it only schedules
+event_work while DbC is enabled.
 
-Start with the current time instead, so that a new thread without work
-can sleep right away, as it already does on 64-bit. Adding sq_thread_idle
-would only make it spin for that time first, with nothing to do.
-
-This is a regression. Commit 7d41e8543d80 ("io_uring: remove indirect ctx
-into sqo injection") removed the code that set the timeout for a new ctx:
-v5.11 is good, v5.12 is bad. In 6.6.y it shows since 6.6.164, which has
-the backport of commit af5d68f8892f ("io_uring/sqpoll: manage task_work
-privately"). Before that, unrelated task_work from the scheduler happened
-to end the loop.
-
-Found by our kernel regression test framework, which compares devices
-before and after a kernel update, here from 6.6.108 to 6.6.166. On small
-x86 boards running a 32-bit kernel (AMD GX-210UA, 2 cores, 2 GB RAM,
-HZ=100), four idle SQPOLL threads kept both cores busy for the first five
-minutes after every boot. With this change they use no CPU time (confirmed
-multiple times).
-
-Then reproduced in a 32-bit x86 VM on v7.4, with a program that only sets
-up an SQPOLL ring: the thread used 298 s of CPU time, and 0 s with this
-change (three boots each).
-
-NOTICE : I used AI to help with the patch.
-
-Fixes: 7d41e8543d80 ("io_uring: remove indirect ctx into sqo injection")
-Fixes: af5d68f8892f ("io_uring/sqpoll: manage task_work privately")
+Fixes: 534675942e90 ("xhci: dbc: refactor xhci_dbc_init()")
+Fixes: de3edd47a18f ("xhci: dbc: Allow users to modify DbC poll interval via sysfs")
 Cc: stable@vger.kernel.org
-Signed-off-by: Ardit Dulemata <a.dulemata@endian.com>
+Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
 ---
-To reproduce, run this as root on 32-bit within five minutes of boot and
-look at the CPU time of the iou-sqp thread in "top -H":
+Notes:
+  Found by code review; compile-tested with W=1 (not tested on physical xHCI DbC hardware).
 
-	struct io_uring_params p = {
-		.flags = IORING_SETUP_SQPOLL,
-		.sq_thread_idle = 100,
-	};
+ drivers/usb/host/xhci-dbgcap.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-	syscall(__NR_io_uring_setup, 8, &p);
-	pause();
-
-6.18.y and older need a small context change, I can send backports.
----
- io_uring/sqpoll.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/io_uring/sqpoll.c b/io_uring/sqpoll.c
-index 4e31474121..8a3a6c5dc0 100644
---- a/io_uring/sqpoll.c
-+++ b/io_uring/sqpoll.c
-@@ -304,7 +304,7 @@ static int io_sq_thread(void *data)
- {
- 	struct io_sq_data *sqd = data;
- 	struct io_ring_ctx *ctx;
--	unsigned long timeout = 0;
-+	unsigned long timeout = jiffies;
- 	char buf[TASK_COMM_LEN] = {};
- 	DEFINE_WAIT(wait);
+diff --git a/drivers/usb/host/xhci-dbgcap.c b/drivers/usb/host/xhci-dbgcap.c
+index 60ab1cb..a54aedb 100644
+--- a/drivers/usb/host/xhci-dbgcap.c
++++ b/drivers/usb/host/xhci-dbgcap.c
+@@ -1484,9 +1484,11 @@ static ssize_t dbc_poll_interval_ms_store(struct device *dev,
+ 	xhci = hcd_to_xhci(dev_get_drvdata(dev));
+ 	dbc = xhci->dbc;
  
++	mutex_lock(&dbc->enable_mutex);
+ 	dbc->poll_interval = value;
+-
+-	mod_delayed_work(system_percpu_wq, &dbc->event_work, 0);
++	if (dbc->state != DS_DISABLED)
++		mod_delayed_work(system_percpu_wq, &dbc->event_work, 0);
++	mutex_unlock(&dbc->enable_mutex);
+ 
+ 	return size;
+ }
+@@ -1559,12 +1561,12 @@ void xhci_dbc_remove(struct xhci_dbc *dbc)
+ {
+ 	if (!dbc)
+ 		return;
++	/* remove sysfs files before stopping so callbacks cannot restart DbC */
++	sysfs_remove_groups(&dbc->dev->kobj, dbc_dev_groups);
+ 	/* stop hw, stop wq and call dbc->ops->stop() */
+ 	mutex_lock(&dbc->enable_mutex);
+ 	xhci_dbc_stop(dbc);
+ 	mutex_unlock(&dbc->enable_mutex);
+-	/* remove sysfs files */
+-	sysfs_remove_groups(&dbc->dev->kobj, dbc_dev_groups);
+ 
+ 	kfree(dbc);
+ }
 
----
 base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
-change-id: 20261229-sqpoll-32bit-spin-111ae2df6d55
-
-Best regards,
---  
-Ardit Dulemata <a.dulemata@endian.com>
-
+-- 
+2.53.0
 
