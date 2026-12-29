@@ -1,90 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798542919;
-	b=XP9/w1/z67JgVYFv/3hTl0i4knQn6klFJb91JHj2b2JIyg6K9wqJWceBxsyR9hHeGEPG
-	 CIu6IQRqoHz+VzD2X60KBvF2l5+jFNNDVSvFxQ9EONEw1NfeTgmC0ctTwU5zEzhOlgkn0
-	 Ijfng4cZ8p2RrhP3xXlicvFV2rnCqiclvp9ktgQJDv5BVI9ACCYox3iIrUdel9w3iNJnu
-	 BG4NtIGWp7nQ+DZg/0OCDo8QpnhXB/tgC9C+ewUeGsY3hF942lukyLLX2vMMLN8IK30mu
-	 TdPPRKD911HaUUHAomA32UhDACf60QDW5N734xg0fXWD9i00yJTQIKRc3VrX7j45WQA==
+	t=1798543475;
+	b=vN5r1VDe/uNvYQH6YzlY0sr7vQCmok4hXhfenUfpMfhr5jAZK+bLAWwd9Z3iw+vwGLY1
+	 0YjVk94zoCbHxf+OEFPdZ6jE6Er50dobGOBMIxIQdfOH1yupX9AUEkEnDLuRCgIR3/M45
+	 sYjdeqsCgF7De69fiBdKh9TWidV4HfP03iQJ7RyzFbRx/fhDFq/JPlMJRu68Cf15XDLHt
+	 9B2Z5VYxCsqqL5wpa843b4hhCHUpTzKGd9FnfQBA5A9i2m/Y/nM7QNGJr+NpS2Pq7GySx
+	 3QHSSO8SdRJS+p6DpwqupZDWpg0SSBpwTkQuMOqvLmVpwEh62epjYVIVGEJ/hqcfN3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798542919;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=U2qbccyYVqYKV/S59uNSO5vMKz1nV+38kGdZ37s4jQE=;
-	b=JLJjMGrEvbUD1kvbxbBe2SZpoXE9HmeGnL/j7isbC8wdTB8J02NvcQZSJrCvOB7edNXn
-	 qIO5/ae3w01UyuizW/ZOuPCSbXVhUllYMX4dUtMMaGWKpof35PHUxvGafirpYGqBUA0F6
-	 kI8G7k+lzB6DUCAAPS62bsmaEec5li0HFzhP6g1eZSb7gCDZWTTQTDU3n4odlHD7jrMNY
-	 Us0mRISvLXO2Il9U1uZMfPrXpqPQFPknDklMasDf/01hhay35SpFxUyqgUWVZmTeyfDwD
-	 Wmq7bie3qS3mJBslYsomwWjl3WlqhLRAt8fNeg13IXA6Pi0LDXcAgYuj/z3PfGibdUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798543475;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
+	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
+	bh=oEWiXjVLSHMSAGeBXr1Mx9n0G4/uCjjF3wjPlD/QeTI=;
+	b=zDzUYLAiA4wd9o/lQoJx1MqQpnc9ZlmgE/PDnMLG1ZugpZTy6Ke7aaDf9uB/JLhD+uAJ
+	 cXm7UXVZl6RwR/YUpG/JfwcU/cZ6szbahx7OXvFf1NWvNYClItC3/dvswV0F6i04mItZk
+	 +Ym9seNnkg/IxCVQ+rjojTWTgdr6zfjZklSGTYhAWuA+uxM45jHVEqx6bg42iHF94nOjR
+	 NZ2SNr8NFAnzvT87brtAtrLxVIqfFYXRg+RIO8aL1vxshXitWdzNjc+rmoCJJXLHLf18t
+	 JfCbn9vE9lWc5gOd0+aWHTGJ22BdmOcOzwI3h5D+lu0WFXOsBjv1JEVkGdA3cNKRQkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=clyso.com;
-	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=TCXW1WY2;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Dl35ZAiE;
+	arc=none smtp.remote-ip=192.198.163.9
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 476AB606A335
-	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 11:15:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 476AB606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA4B0606A695;
+	Tue, 29 Dec 2026 11:24:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA4B0606A695
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=TCXW1WY2
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bdb38d83adso43782445e9.3
-        for <stable@vger.kernel.org>; Tue, 29 Dec 2026 03:15:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Dl35ZAiE
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1798542917; x=1799147717; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=U2qbccyYVqYKV/S59uNSO5vMKz1nV+38kGdZ37s4jQE=;
-        b=TCXW1WY2/iF1RbLrdss9Lyife8v7wWtezlTmGKxlOi8ummnjMdjCRyRQlp9gT15uPv
-         CXF6kxraD3nZubSaqxGFHRP8FM4/o0BSw3gyisXEx7KjezRgsHrjXLIjadA2LXUvFmcu
-         GMVHdXfttBBb1jAT41Y4pF88puYh2w2wW3fWbNx3XDw10i8w+k2i21lG7z7C5ZQid3fz
-         l1woMl32uNCtFZXtkJMyso2iujiuQfxizgDcSA2Qlgtod7G9NOy2+CX1dLy11RHq0a7V
-         Q/vuuyNgrJMKmfpzlDDlHbuZE5uNrqdg7e+ASg/e2RuqRUKSSdR/R/BaFpP4/kDcaQrq
-         vpLg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798542917; x=1799147717;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=U2qbccyYVqYKV/S59uNSO5vMKz1nV+38kGdZ37s4jQE=;
-        b=sQMjF/Ir485VrHFSvMnLvoT8bbujNHmBJ4lUkBpmS9VyR6zXswXA565qkCz3aaOEQP
-         1qH25r2DQbx5+vivpKe1iy0NGZ1Ubomqp5L5922tjZIWwiUgOSU3yjDr9SVJc8Vp7/FD
-         swpn0zyszMaO0JG1JYJAcdmmauBg24dYsmHahggI8nfbldxTGWHxHGZtN0ZYrcE4IwRR
-         /hF29HAthAC+SGfcPT3It/9msDParXbwNo7K24r6lO1QW51G5xInOxs03tCLsREkD4pw
-         Ta4W/NKdTbK9qMi7jgaGabZELKC2Tse4MTP0+HWa5XyyKa5QKzulKlzBhDTtPPj4PPNY
-         kiUQ==
-X-Forwarded-Encrypted: i=1; AL+hErEkRSlNedrUUZKgVFsG/ZVt02HpqltzXiniUQJrbWxFqgsC2VZOOnLKQh7iUx24Nj13nilKDTI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGGxbmXwh+vG9ZIFyIgB57kAesyndqY/cCsRfhAuPvxhX/9/Zpd
-	xnMYHhLR14JQIart7BeF3Ew6yaQH9HRnDaRNklOM1N6jC2XT/n7n+WT3m3UdIdaIPNo=
-X-Gm-Gg: AZFdTZeXumR7sLKd7Lf3HXKLmJ51QYHlhaBfhBnvRsd2V9OHO68GEtiwH8SL+3GcaZo
-	bS7w9NRoBH1lsOxb726bomxs+HmkXSX/Mgo12T8ZzTeB1Vk6XzXP7tmActsdues737U/9z/L9UN
-	U+42N6ysXpDf329hd535R1A9U0vUoKBZupi9/rAVw7/5NuCJUzR4wDU+VktS7G/BflHa232hyIL
-	IQ5AA9t4YRnbWDtngGxT62kQrKca8INBEEw53Bfo0cwZK6SPLJQ69ga3+LEUM6ZMyxf16BzFbwZ
-	4VCxWxOlYOKFSpFhaoeA1Y4QpWK6a2jAQS9tX3pCKSy+zswLzdxUspBx5PgSOBJ+iDDQDcRk+9n
-	DxNM7qx9agEiFspzI0mG17mw5k61xF1KWZsOlrcDsm1Tv3AIr77YwXa4+BM+qD6uXCM4WZeFGE7
-	sqBPBStS5OzUimJF3rTd6p66g2NvtE1p00GJvun9MMLy7Qw1lgvvUGr0xN6DURhEKGcZXDlZ0vO
-	PBe4rQyHL0hEm4N46oScUXAR9cO5VIx0nTpFdsIWSMIMPwQYd2EZ15JYU8jQynGlTnixIOJ9VHy
-	0I/21SoTdFWcsVuGw/99hyAlZq2mnncPCU7eNd5B+H4iaNeikIamyTUMH0CpyrnwZlZys3Vy9MG
-	kYy0iB9BQ9xz1Mexz286gxS9YvYvTQVAv1g6K1Z2pmoh/sxi3ftU7pWohoZPBxFQ356TgDTvJGa
-	d4vTT37yp9AlrlhnkXrMlQcrnukQ==
-X-Received: by 2002:a05:600c:1d22:b0:4bd:ccd3:7281 with SMTP id 5b1f17b1804b1-4bdcf8d9ddfmr360630255e9.28.1798542916527;
-        Tue, 29 Dec 2026 03:15:16 -0800 (PST)
-Received: from ?IPV6:2409:8a20:4ac5:d50:d72d:8be3:4778:2a6c? ([2409:8a20:4ac5:d50:d72d:8be3:4778:2a6c])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7415ffd7sm49028521a91.8.2026.12.29.03.15.08
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 29 Dec 2026 03:15:14 -0800 (PST)
-Message-ID: <b0a8ac3e-330c-474e-b0c3-5e188cad46cd@clyso.com>
-Date: Tue, 29 Dec 2026 12:15:06 +0100
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798543471; x=1830079471;
+  h=from:date:to:cc:subject:in-reply-to:message-id:
+   references:mime-version;
+  bh=oEWiXjVLSHMSAGeBXr1Mx9n0G4/uCjjF3wjPlD/QeTI=;
+  b=Dl35ZAiEOJM39+UmJaipIzBJZQ8Y58xSYwcmslGrtlm61L3BXLxqK81+
+   aa6RBNbMACMr6eI6ctkFyaIcoHF+8f+FDYU2dwufevVFSFPT2KbNBGv+A
+   3g/cZmNB1+w2mM5jlrzA8BnKWfIbvz2FFCO6beLHEEd9fPE4qvl4yXLJQ
+   EMMej6kQCTePMj9Sr64ytFpz5iOgYOAqXaxDLdsk4FPGnDXnx0ATLTdd5
+   uIf8Zk66FsADQ2lyQoeG/rIYFmrSaFzHhu4bfOHI+fgpDDYEbYFFh8i3m
+   xqVIGMPuEMGiNO4UcXYnpn/3BJWYrsyooLBF/Phhota4ZCrnGvhkl7CgJ
+   A==;
+X-CSE-ConnectionGUID: udidEuxbRPSdCTKgdCTXvQ==
+X-CSE-MsgGUID: 4Qxdtb1FT7eaFAkmPvhiuw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7345381"
+X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
+   d="scan'208";a="7345381"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 03:24:30 -0800
+X-CSE-ConnectionGUID: ZMdKeqENRM6ZUE0KUPRHCg==
+X-CSE-MsgGUID: PS9Xe0tVSMm98mYC1pdEEQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
+   d="scan'208";a="21138596"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.252])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 03:24:27 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Date: Tue, 29 Dec 2026 13:24:23 +0200 (EET)
+To: Gaobin Huang <huanggaobin23@semi.ac.cn>
+cc: bhelgaas@google.com, linux-pci@vger.kernel.org, tj@kernel.org, 
+    Lukas Wunner <lukas@wunner.de>, krishna.chundru@oss.qualcomm.com, 
+    rathodpriyank@google.com, LKML <linux-kernel@vger.kernel.org>, 
+    stable@vger.kernel.org
+Subject: Re: [PATCH v2] PCI/sysfs: Hold device reference across
+ device_remove_file_self() in remove_store()
+In-Reply-To: <20261224062223.1727139-1-huanggaobin23@semi.ac.cn>
+Message-ID: <6582d93e-f3e7-6b7d-1470-6197177c3de3@linux.intel.com>
+References: <20261224062223.1727139-1-huanggaobin23@semi.ac.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -94,186 +81,152 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] ceph: re-pick stale writeback context after concurrent
- truncate or snapshot
-To: Daolong Zhang <dlzhangak@isoftstone.com>,
- Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>,
- Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: Peng Yong <ppyy@pubyun.com>, ceph-devel@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <9337ec69-6dea-41c1-9a0d-13749c3e3c77@clyso.com>
- <1798425651.6B31CC2F.011.4jyLDc0G3Bz22rr@fangwg01>
-Content-Language: en-US
-From: Xiubo Li <xiubo.li@clyso.com>
-In-Reply-To: <1798425651.6B31CC2F.011.4jyLDc0G3Bz22rr@fangwg01>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/mixed; boundary="8323328-97573442-1798543463=:1145"
 
-Hi Daolong,
+  This message is in MIME format.  The first part should be readable text,
+  while the remaining parts are likely unreadable without MIME-aware tools.
 
-Thanks for the v3. Both cases in the changelog are fixed: the append after
-a truncate, and the tail of the snapshot. The remote shrink + extend case
-and the snapshot case I reported for v2 are fine as well.
+--8323328-97573442-1798543463=:1145
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: QUOTED-PRINTABLE
 
-But there are two cases where the base is right and v3 is not, both with a
-snapshot, and scenario 2 still has a small window.
+On Thu, 24 Dec 2026, Gaobin Huang wrote:
 
-I tested on current testing (a4e6d643554f) with a KASAN + lockdep kernel
-and two mounts, using test hooks that hold a writeback pass, a write() or
-the vmtruncate to open the windows. For 1) and 2) the base was right in
-5 of 5 runs and v3 wrong in 5 of 5.
+> Commit bc6caf02ccce ("pci: use device_remove_file_self() instead of
+> device_schedule_callback()") replaced device_schedule_callback() with
+> device_remove_file_self() in remove_store().
+>=20
+> Unlike device_schedule_callback(), which took an explicit kobject
+> reference before running asynchronously, device_remove_file_self()
+> breaks the kernfs active protection on the remove attribute without
+> holding a reference on @dev.
+>=20
+> When remove_store() on a child PCI device races with concurrent
+> removal of an ancestor PCI bridge (e.g., concurrent writes to a parent
+> bridge's and child endpoint's sysfs remove attributes, or hot-unplug):
+>=20
+>   1. The child remove_store() calls device_remove_file_self(),
+>      allowing device_del() on the child to proceed without waiting,
+>      and then blocks on pci_lock_rescan_remove().
+>   2. The ancestor removal holds pci_rescan_remove_lock, recursively
+>      runs pci_remove_bus_device() -> pci_destroy_dev() on the child,
+>      and drops the last reference via put_device(), freeing the child
+>      struct pci_dev synchronously.
+>   3. The child remove_store() acquires pci_rescan_remove_lock and
+>      passes the freed struct pci_dev to pci_stop_and_remove_bus_device():
+>=20
+> =09BUG: KASAN: slab-use-after-free in pci_stop_bus_device+0x1c/0xd0
+> =09Read of size 8 at addr ffff88810530e018
+> =09Call Trace:
+> =09 pci_stop_bus_device+0x1c/0xd0
+> =09 pci_stop_and_remove_bus_device+0x35/0x70
+> =09 pci_stop_and_remove_bus_device_locked+0x1f/0x30
+> =09 remove_store+0xf9/0x110
+> =09Freed by task 117:
+> =09 kfree+0x179/0x530
+> =09 device_release+0x81/0x140
+> =09 put_device+0x24/0x30
+> =09 pci_remove_bus_device+0x1c1/0x1e0
+> =09 pci_remove_bus_device+0x64/0x1e0
+> =09 pci_stop_and_remove_bus_device_locked+0x1f/0x30
+> =09 remove_store+0xf9/0x110
+>=20
+> Take a pci_dev reference before calling device_remove_file_self() and
+> release it after pci_stop_and_remove_bus_device_locked() returns,
+> keeping the struct pci_dev (and its pci_bus reference) alive until
+> removal finishes.
+>=20
+> Also return early in pci_stop_and_remove_bus_device() if
+> PCI_DEV_REMOVED is already set so a racing caller that loses the
+> pci_rescan_remove_lock does not issue spurious config-space accesses
+> in pci_stop_dev() -> pci_pme_active() against an already-removed
+> device.
+>=20
+> Fixes: bc6caf02ccce ("pci: use device_remove_file_self() instead of devic=
+e_schedule_callback()")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Gaobin Huang <huanggaobin23@semi.ac.cn>
+> Reviewed-by: Priyank Rathod <rathodpriyank@google.com>
+> ---
+> Changes since v1 [1]:
+> - Scoped pdev to the if (val) block in remove_store() and switched to
+>   __free(pci_dev_put) (Ilpo J=C3=A4rvinen).
+> - Trimmed the quoted diff lines and redundant pci_dev_get()/pci_dev_put()
+>   mentions from the commit message (Ilpo J=C3=A4rvinen).
+> - Added Priyank Rathod's Reviewed-by tag.
+>=20
+> [1] https://lore.kernel.org/linux-pci/20261221102306.85428-1-huanggaobin2=
+3@semi.ac.cn/
+>=20
+> Tooling note:
+> Surfaced during automated QEMU/KVM lifecycle testing.  An AI coding
+> assistant helped draft the initial analysis, patch, and changelog;
+> I reviewed all code changes and verified the fix under KASAN+LOCKDEP
+> in KVM.
+>=20
+>  drivers/pci/pci-sysfs.c | 9 +++++++--
+>  drivers/pci/pci.h       | 5 +++++
+>  drivers/pci/remove.c    | 2 ++
+>  3 files changed, 14 insertions(+), 2 deletions(-)
+>=20
+> diff --git a/drivers/pci/pci-sysfs.c b/drivers/pci/pci-sysfs.c
+> index 1f21856aa..eecfcd334 100644
+> --- a/drivers/pci/pci-sysfs.c
+> +++ b/drivers/pci/pci-sysfs.c
+> @@ -520,8 +520,13 @@ static ssize_t remove_store(struct device *dev, stru=
+ct device_attribute *attr,
+>  =09if (kstrtoul(buf, 0, &val) < 0)
+>  =09=09return -EINVAL;
+> =20
+> -=09if (val && device_remove_file_self(dev, attr))
+> -=09=09pci_stop_and_remove_bus_device_locked(to_pci_dev(dev));
+> +=09if (val) {
+> +=09=09struct pci_dev *pdev __free(pci_dev_put) =3D
+> +=09=09=09pci_dev_get(to_pci_dev(dev));
+> +
+> +=09=09if (device_remove_file_self(dev, attr))
+> +=09=09=09pci_stop_and_remove_bus_device_locked(pdev);
+> +=09}
+>  =09return count;
+>  }
+>  static DEVICE_ATTR_IGNORE_LOCKDEP(remove, 0220, NULL,
+> diff --git a/drivers/pci/pci.h b/drivers/pci/pci.h
+> index ba3c3fddd..71f9eaa31 100644
+> --- a/drivers/pci/pci.h
+> +++ b/drivers/pci/pci.h
+> @@ -840,6 +840,11 @@ static inline bool pci_dev_test_and_set_removed(stru=
+ct pci_dev *dev)
+>  =09return test_and_set_bit(PCI_DEV_REMOVED, &dev->priv_flags);
+>  }
+> =20
+> +static inline bool pci_dev_is_removed(const struct pci_dev *dev)
+> +{
+> +=09return test_bit(PCI_DEV_REMOVED, &dev->priv_flags);
+> +}
+> +
+>  static inline void pci_dev_allow_binding(struct pci_dev *dev)
+>  {
+>  =09set_bit(PCI_DEV_ALLOW_BINDING, &dev->priv_flags);
+> diff --git a/drivers/pci/remove.c b/drivers/pci/remove.c
+> index e711ac1d4..e61dee324 100644
+> --- a/drivers/pci/remove.c
+> +++ b/drivers/pci/remove.c
+> @@ -126,6 +126,8 @@ static void pci_remove_bus_device(struct pci_dev *dev=
+)
+>  void pci_stop_and_remove_bus_device(struct pci_dev *dev)
+>  {
+>  =09lockdep_assert_held(&pci_rescan_remove_lock);
+> +=09if (pci_dev_is_removed(dev))
+> +=09=09return;
+>  =09pci_stop_bus_device(dev);
+>  =09pci_remove_bus_device(dev);
+>  }
 
- > +		if (ceph_wbc.stale) {
- > +			/* pick the context again, as a new pass would */
- > +			folio_batch_release(&ceph_wbc.fbatch);
- > +			goto retry;
- > +		}
+Thanks for the update,
 
-1) I missed this one when I suggested the retry. If a write() is in
-progress when the snapshot is taken, the cap_snap is still "writing", and
-its truncate_seq and truncate_size are 0 until __ceph_finish_cap_snap().
-get_oldest_context() returns these zeros:
+Reviewed-by: Ilpo J=C3=A4rvinen <ilpo.jarvinen@linux.intel.com>
 
-   write 8M, fsync, truncate to 1M	i_truncate_seq = 2
-   dirty 1M-12M, writeback pass starts	seq 2
-   a write() at 12M is in progress
-   mkdir .snap/s1			cap_snap takes over, still writing
-   pass goes on				re-picks, writes 4M-12M with seq 0
+--=20
+ i.
 
-4M-12M then reads as zeros from the other client, although fsync()
-returned 0. The base goes on with seq 2 here. A pass that starts during
-the write() has this problem without your patch too, but now the running
-pass gets it as well.
-
- > +			ctl->truncate_size = ci->i_truncate_done_size;
- > +			ctl->truncate_seq = ci->i_truncate_done_seq;
-
-2) The cap_snap needs the same. __ceph_finish_cap_snap() still copies
-i_truncate_seq, so when the snapshot comes while the truncate is pending,
-the folios from before the truncate get the new seq (the case Peng Yong
-asked about):
-
-   client A				client B
-   12M dirty, writeback pass running
-					truncate to 9M
-					truncate to 12M
-					mkdir .snap/s1
-   pass goes on, truncate still pending
-
-9M-12M must read as zeros, but the old 3M came back, in the snapshot and
-in the file. The base goes on with the old seq and is right. Again, a
-pass that starts after the snapshot is wrong on the base too. These
-fields of the cap_snap are only used for writeback and are not sent to
-the MDS, so they can take the done values.
-
- > +		spin_lock(&ci->i_ceph_lock);
- > +		stale = ceph_wbc->snapc != ci->i_head_snapc ||
- > +			ceph_wbc->truncate_seq != ci->i_truncate_done_seq;
- > +		spin_unlock(&ci->i_ceph_lock);
-
-3) i_size is read after this check. If the snapshot and the truncate both
-come in between, the folio is still dropped, and the snapshot has a 4K
-hole there. The base loses the whole tail in this case, so it is much
-better already, but reading i_size before the check closes it.
-
-This on top of v3 fixes all three, and all my other tests still pass:
-
-diff --git a/fs/ceph/addr.c b/fs/ceph/addr.c
-index 02bb9ee1fad0..ff87632e73ec 100644
---- a/fs/ceph/addr.c
-+++ b/fs/ceph/addr.c
-@@ -1008,14 +1008,20 @@ get_oldest_context(struct inode *inode, struct 
-ceph_writeback_ctl *ctl,
-
-  		if (ctl) {
-  			if (capsnap->writing) {
-+				/*
-+				 * __ceph_finish_cap_snap() did not fill in
-+				 * the size and truncate fields yet.
-+				 */
-  				ctl->i_size = i_size_read(inode);
-+				ctl->truncate_size = ci->i_truncate_done_size;
-+				ctl->truncate_seq = ci->i_truncate_done_seq;
-  				ctl->size_stable = false;
-  			} else {
-  				ctl->i_size = capsnap->size;
-+				ctl->truncate_size = capsnap->truncate_size;
-+				ctl->truncate_seq = capsnap->truncate_seq;
-  				ctl->size_stable = true;
-  			}
--			ctl->truncate_size = capsnap->truncate_size;
--			ctl->truncate_seq = capsnap->truncate_seq;
-  			ctl->head_snapc = false;
-  		}
-
-@@ -1583,6 +1589,7 @@ int ceph_check_folio_before_write(struct address_space 
-*mapping,
-  	struct ceph_fs_client *fsc = ceph_inode_to_fs_client(inode);
-  	struct ceph_client *cl = fsc->client;
-  	struct ceph_snap_context *pgsnapc;
-+	loff_t isize;
-
-  	/* only dirty folios, or our accounting breaks */
-  	if (unlikely(!folio_test_dirty(folio) || folio->mapping != mapping)) {
-@@ -1604,6 +1611,13 @@ int ceph_check_folio_before_write(struct address_space 
-*mapping,
-  		return -ENODATA;
-  	}
-
-+	isize = i_size_read(inode);
-+	/*
-+	 * Read i_size before i_head_snapc: if a truncate that came after a
-+	 * snapshot shrank it, the check below sees the snapshot.
-+	 */
-+	smp_rmb();
-+
-  	/*
-  	 * Re-pick the writeback context if a truncate completed or a snapshot
-  	 * took over i_head_snapc since this pass started.  Pending truncates
-@@ -1634,7 +1648,7 @@ int ceph_check_folio_before_write(struct address_space 
-*mapping,
-  		      folio->index, ceph_wbc->i_size);
-
-  		if ((ceph_wbc->size_stable ||
--		    folio_pos(folio) >= i_size_read(inode)) &&
-+		    folio_pos(folio) >= isize) &&
-  		    folio_clear_dirty_for_io(folio))
-  			folio_invalidate(folio, 0, folio_size(folio));
-
-@@ -1651,10 +1665,10 @@ int ceph_check_folio_before_write(struct address_space 
-*mapping,
-  	 * not look like a truncate.
-  	 */
-  	{
--		loff_t isize = ceph_wbc->size_stable ? ceph_wbc->i_size :
--						       i_size_read(inode);
-  		size_t start, end;
-
-+		if (ceph_wbc->size_stable)
-+			isize = ceph_wbc->i_size;
-  		ceph_folio_dirty_range(folio, &start, &end);
-  		if (folio_pos(folio) + start >= isize) {
-  			doutc(cl, "folio at %lu dirty range beyond eof %llu\n",
-diff --git a/fs/ceph/snap.c b/fs/ceph/snap.c
-index ec3b9a284259..58b709ba8e75 100644
---- a/fs/ceph/snap.c
-+++ b/fs/ceph/snap.c
-@@ -674,8 +674,12 @@ int __ceph_finish_cap_snap(struct ceph_inode_info *ci,
-  	capsnap->btime = ci->i_btime;
-  	capsnap->change_attr = inode_peek_iversion_raw(inode);
-  	capsnap->time_warp_seq = ci->i_time_warp_seq;
--	capsnap->truncate_size = ci->i_truncate_size;
--	capsnap->truncate_seq = ci->i_truncate_seq;
-+	/*
-+	 * While a truncate is pending, the dirty folios this cap_snap takes
-+	 * over are from before the truncate.
-+	 */
-+	capsnap->truncate_size = ci->i_truncate_done_size;
-+	capsnap->truncate_seq = ci->i_truncate_done_seq;
-  	if (capsnap->dirty_pages) {
-  		doutc(cl, "%p %llx.%llx cap_snap %p snapc %p %llu %s "
-  		      "s=%llu still has %d dirty pages\n", inode,
-
-Thanks,
-Xiubo
+--8323328-97573442-1798543463=:1145--
