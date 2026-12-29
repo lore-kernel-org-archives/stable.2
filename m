@@ -1,77 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798543475;
-	b=vN5r1VDe/uNvYQH6YzlY0sr7vQCmok4hXhfenUfpMfhr5jAZK+bLAWwd9Z3iw+vwGLY1
-	 0YjVk94zoCbHxf+OEFPdZ6jE6Er50dobGOBMIxIQdfOH1yupX9AUEkEnDLuRCgIR3/M45
-	 sYjdeqsCgF7De69fiBdKh9TWidV4HfP03iQJ7RyzFbRx/fhDFq/JPlMJRu68Cf15XDLHt
-	 9B2Z5VYxCsqqL5wpa843b4hhCHUpTzKGd9FnfQBA5A9i2m/Y/nM7QNGJr+NpS2Pq7GySx
-	 3QHSSO8SdRJS+p6DpwqupZDWpg0SSBpwTkQuMOqvLmVpwEh62epjYVIVGEJ/hqcfN3A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798543475;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=oEWiXjVLSHMSAGeBXr1Mx9n0G4/uCjjF3wjPlD/QeTI=;
-	b=zDzUYLAiA4wd9o/lQoJx1MqQpnc9ZlmgE/PDnMLG1ZugpZTy6Ke7aaDf9uB/JLhD+uAJ
-	 cXm7UXVZl6RwR/YUpG/JfwcU/cZ6szbahx7OXvFf1NWvNYClItC3/dvswV0F6i04mItZk
-	 +Ym9seNnkg/IxCVQ+rjojTWTgdr6zfjZklSGTYhAWuA+uxM45jHVEqx6bg42iHF94nOjR
-	 NZ2SNr8NFAnzvT87brtAtrLxVIqfFYXRg+RIO8aL1vxshXitWdzNjc+rmoCJJXLHLf18t
-	 JfCbn9vE9lWc5gOd0+aWHTGJ22BdmOcOzwI3h5D+lu0WFXOsBjv1JEVkGdA3cNKRQkg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Dl35ZAiE;
-	arc=none smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.15
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798543596;
+	b=3sLMXMStQuSM7jOna3XiVgu7+kWYuOA3MvSqx2JiZDhQ/XKkYOUcLOERea+Cz54NGpc5
+	 F2tLS9L0MEfwbojdEldqzDHxlsnP1s6zV+/37kcSHYxoMwBpq1ZEtZO3rMrTRFKfT67qZ
+	 vJzAxb3rYb5kPDPBEqX2mE//lD1X4Iqj2FYECO6cLt0qiMXcNS5H+1I2sP7mZdUYklgYx
+	 78FYogRWhJJqjAK/Pg6fOqQEDRTS38uaQu4SG4GFmNy5vs9g8MXLcr6NWdkNSIcZuQJL3
+	 5hUbjGBqVHDNFS4/OQtPx4pf2n7+KUcVGBS4yUdQSiQrUz8CQ+AWWgYCLhnrssQbCpg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798543596;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Type:Content-Transfer-Encoding:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=iwqwhFCGIXKII++AMjxboWX6vS8RC3aLIs+A6tAcl+o=;
+	b=CGbtX+BkZze38Ejq7d9lKDgJ2jdMxaGzcO0pHF9Ka1y3b6vfHo4Ond1raLlLMwgxAl2I
+	 hrAPoP/vxxVNHp6f3IsR0ArtqRmUgRcmwh/YFg3RMpd2CIYm1Xp3Co1+WxOSrTkfDKV2n
+	 tcgI9+FsMVMY6faLO7+c83CJssUOBAnWP/ayUtADzMCB0jpKjkk3aPHr/9AZ2/9X19TKI
+	 BXHa/evDo4pvR0rx0bGJ/t2N/6H/AlpJnIldUH3CF6cNwGkBYaMpdnIJPy2BW190vb5Qx
+	 JQoUY4Vccf9ZPfeKGQ5dhmCBmGjdd17Ro3Si88C9ooKafjH1W/ycxvt1WT1X9C0QpgA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="m44a73g/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.15
+Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012015.outbound.protection.outlook.com [40.93.195.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA4B0606A695;
-	Tue, 29 Dec 2026 11:24:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA4B0606A695
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73643606A31F;
+	Tue, 29 Dec 2026 11:26:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73643606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Dl35ZAiE
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798543471; x=1830079471;
-  h=from:date:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=oEWiXjVLSHMSAGeBXr1Mx9n0G4/uCjjF3wjPlD/QeTI=;
-  b=Dl35ZAiEOJM39+UmJaipIzBJZQ8Y58xSYwcmslGrtlm61L3BXLxqK81+
-   aa6RBNbMACMr6eI6ctkFyaIcoHF+8f+FDYU2dwufevVFSFPT2KbNBGv+A
-   3g/cZmNB1+w2mM5jlrzA8BnKWfIbvz2FFCO6beLHEEd9fPE4qvl4yXLJQ
-   EMMej6kQCTePMj9Sr64ytFpz5iOgYOAqXaxDLdsk4FPGnDXnx0ATLTdd5
-   uIf8Zk66FsADQ2lyQoeG/rIYFmrSaFzHhu4bfOHI+fgpDDYEbYFFh8i3m
-   xqVIGMPuEMGiNO4UcXYnpn/3BJWYrsyooLBF/Phhota4ZCrnGvhkl7CgJ
-   A==;
-X-CSE-ConnectionGUID: udidEuxbRPSdCTKgdCTXvQ==
-X-CSE-MsgGUID: 4Qxdtb1FT7eaFAkmPvhiuw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7345381"
-X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
-   d="scan'208";a="7345381"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 03:24:30 -0800
-X-CSE-ConnectionGUID: ZMdKeqENRM6ZUE0KUPRHCg==
-X-CSE-MsgGUID: PS9Xe0tVSMm98mYC1pdEEQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
-   d="scan'208";a="21138596"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.252])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 03:24:27 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Tue, 29 Dec 2026 13:24:23 +0200 (EET)
-To: Gaobin Huang <huanggaobin23@semi.ac.cn>
-cc: bhelgaas@google.com, linux-pci@vger.kernel.org, tj@kernel.org, 
-    Lukas Wunner <lukas@wunner.de>, krishna.chundru@oss.qualcomm.com, 
-    rathodpriyank@google.com, LKML <linux-kernel@vger.kernel.org>, 
-    stable@vger.kernel.org
-Subject: Re: [PATCH v2] PCI/sysfs: Hold device reference across
- device_remove_file_self() in remove_store()
-In-Reply-To: <20261224062223.1727139-1-huanggaobin23@semi.ac.cn>
-Message-ID: <6582d93e-f3e7-6b7d-1470-6197177c3de3@linux.intel.com>
-References: <20261224062223.1727139-1-huanggaobin23@semi.ac.cn>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=m44a73g/
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=GmYBNG7ZDiLPsL6KovVhSC7QTj/MthvYkh8z3gFEZNPC/MSPqpWxIvnBzUXsVov0dU6G6bRIgnmqhxC31VKe0Z6vpQBNyJ3Hdz4gamIMFuTOtcXqPo+FXauVFlDnOspkYBNVvaF/C/1ooYlfR+0PzXBTy+Yi3WsqwowWlDQFVSABdjEafBriNq1yyQemNaDOr4By5Zy/4sHhFAu6Jgw08wXZDR6aRXAYVVC8GikfcoPxNYSWkmI/MU/p1FklfsU1xkLeNUXHzMtPgfVtKmvb7IUTmPDd71IwKCc9nrdcAaavqAgeNbAAmUEkTQ8pmgV56lKTXsLM3Lqd9+OP/Vz7hw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=iwqwhFCGIXKII++AMjxboWX6vS8RC3aLIs+A6tAcl+o=;
+ b=MkZlO/E0Xloi/FsZubQmm6gYqVhEBR4Azv3Pvoq1+O097YLyA3z8VK9EL/y43RXxE355UVGCSsFRI9HKK0npxni7aH8Igleeqhrp+m6i4yeg1g2njY4CAC0/0VIPYBM9qjiAbPlQz7MWv1kk+E/fezwz/RmuNYplYPdoC2Rz6wNv5XdPPzccHSke3IxkTkP7gp47coyq/p/Nd6QfUri8laQlM1TstrDxv/elzZrV3B1NdH8AaHA7krlOPu0m9dLR9LKzPxDcJMsUZQbmdIC8wUFahQSp/qmJhp1nL9A9gRcN6wM3d48xn5JzU6zDUgQTwL/1e897EuJv2nSq/yTelA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=iwqwhFCGIXKII++AMjxboWX6vS8RC3aLIs+A6tAcl+o=;
+ b=m44a73g/fQFD3OcfEpoQGCFX9FJ5n3sXO/cHV4vyPZxW48ng2+rb9WSKjC8x1k5ubuLdtjONUV4P+FcIaem6yMLLY+ncL4No9hsOMthzjRfdIM0Q5WkB8mTs34Jq0V4x/ddrkGYltkbkys5hYSFINt83yC4Dms0qRJHB8G61JFE3dVpg1DFKqlup/gA050U6k72kbqjZ9bleY6wDAlic+lKxpoqunc2gpeXBxwXv9vFgJUu5Q4c1ehq6k3Zv5fI1vXiZUPuRegNW9M5CB0GEUxSJZMrJuWiBx1Vl3lV4XsUmc27wR+183DSUOk9JQxHx9u1rAep3jVQUdwGWiV5KKg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from LV8PR12MB9407.namprd12.prod.outlook.com (2603:10b6:408:1f9::13)
+ by MN0PR12MB6032.namprd12.prod.outlook.com (2603:10b6:208:3cc::20) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Tue, 29 Dec
+ 2026 11:26:30 +0000
+Received: from LV8PR12MB9407.namprd12.prod.outlook.com
+ ([fe80::208b:424e:47e9:8a96]) by LV8PR12MB9407.namprd12.prod.outlook.com
+ ([fe80::208b:424e:47e9:8a96%4]) with mapi id 15.21.0755.013; Tue, 29 Dec 2026
+ 11:26:30 +0000
+From: Ido Schimmel <idosch@nvidia.com>
+To: netdev@vger.kernel.org
+Cc: davem@davemloft.net,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	edumazet@kernel.org,
+	willemb@google.com,
+	razor@blackwall.org,
+	horms@kernel.org,
+	jiri@resnulli.us,
+	bridge@lists.linux.dev,
+	karol@lacina.io,
+	Ido Schimmel <idosch@nvidia.com>,
+	stable@vger.kernel.org
+Subject: [PATCH net] bridge: Pass STP and LLDP frames through the LOCAL_IN hook
+Date: Tue, 29 Dec 2026 13:25:49 +0200
+Message-ID: <20261229112549.769437-1-idosch@nvidia.com>
+X-Mailer: git-send-email 2.98.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: TL0P290CA0009.ISRP290.PROD.OUTLOOK.COM (2603:1096:950:5::6)
+ To LV8PR12MB9407.namprd12.prod.outlook.com (2603:10b6:408:1f9::13)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -81,152 +103,127 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="8323328-97573442-1798543463=:1145"
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LV8PR12MB9407:EE_|MN0PR12MB6032:EE_
+X-MS-Office365-Filtering-Correlation-Id: c33bc046-ac26-470b-5de4-08df659e95a1
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|261223233116899003|376014|7416014|366016|23010399003|1800799024|11063799006|56012099006|261009223027099003|3023799007|18002099003|261026121527099003|261022105027099003|261022075727099003|261102123227099003|261028144727099003|261021123027099003|261021121427099003|261026140227099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	AwzD/nqOTgEMFgBvRhPD6dFu8nNle4TiFaTBVjRsEATpt5v4CVbNqQpv6Cyo6sO8W5Kt3DQNwbqdxdfb5f+yUC5/EqnUeQho/anfvXRszKMVGMGnGAvjTctzZtqkx3H3j/ebGWdDrpaW43Uc675qqLnISLArjNzDnraaL7XCUctUh98GMualVFDegChS2StZm87eszDi+skICECwW9UIZ5hhaaS+RNv5r6Qf6cS2ajFZIxi7i0yrMRIs107UG/QcIr/kcnUB1rmvuub9J9x7THr0sAoLqwX0MZKtaCcDuhuGIWKAA1ZFtumcKCgxvTPw2DGwez/Fsp/XTwOwwnbrqmOC3obd4MiLJRoUzchwTkUpCp4J8WMhnz6EyKn0act5AhurwqXS6Kj6pV+uo6OYLg0eZ6Mmy+xKHvxSbIpF1xNB+ZQFeRsH9EWyI6Ldc26dEBPkLAx1psAtq89ES+2Fy+UiXZG1CKU4UK1DFBu5b1tVL4zflD2L5+wdGTR7k5+4e0f2bhLioYOZjEUQfhRMa1ON3yDAnqlsE91fM6f+3YpyPnXRykp8Kq5LjifWo1nfUh6+8iaBMSpnBQ44swexeJIm2jtckXcWLyuSm0tz2nn6AMMfZoFspet/qKn8M0SL5rBxSoUPWq16x8n/WvLbOue8Z/moWHRq5uTo4ApCcI8=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV8PR12MB9407.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(376014)(7416014)(366016)(23010399003)(1800799024)(11063799006)(56012099006)(261009223027099003)(3023799007)(18002099003)(261026121527099003)(261022105027099003)(261022075727099003)(261102123227099003)(261028144727099003)(261021123027099003)(261021121427099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?NmI4eVdNazFaUzg4dHlUUGtIM3I5eGxmazJZMXBTeUQzV3dJU0hSMkNRMUxr?=
+ =?utf-8?B?STVFUStrL0lRY0xIWjdpdWxQOUg5Yzc1SkVIUDdIY0NaWmZJMnRPYkpaOFl5?=
+ =?utf-8?B?OWkzUnZ3UENpWC9XcEZBMnYvaEdGczVuRlBOTVAxN3p4ODhPSXJ5ZUFZTk1Y?=
+ =?utf-8?B?NWNpQXlzNURrNnQvc2lPWnpWUHQ0WmwvL0dZS0tScFNUME5FbHdPeXE0bGFN?=
+ =?utf-8?B?eklqZExYRGpqYlF0RnpYaDcyS3NlREJxUGZtYXNIekRPOWRRUlhuZnd3VWpr?=
+ =?utf-8?B?RWJ3WjYvaW9WbHhSNXk1R2ErK0IxTk9GS2VIKzhmdDN0VTR6eDJWODRjY3li?=
+ =?utf-8?B?am92Q1lJWTIyUGM1WkZ3aWtIT1Z6MGlHWWJVVjE0R1M0Z3ljZHB6MU04QTFM?=
+ =?utf-8?B?eC9yZGtxcTgxSHhWNnFOOTZJQnRPWVpPRW82SkJtbXlsZ0xKMlN0VS90dXhQ?=
+ =?utf-8?B?YVgxaGlQOWh0dURIdkJYV1RmeGdtZElWb3QyWWFMbWtGcGx0dmNlVVY3OTE4?=
+ =?utf-8?B?RGxwNC80OFJWdU5aUWdsbGNLbHlIUExuKzd1RWxUNkRhaGhReGJzQjdUSktn?=
+ =?utf-8?B?akFwVTByTFNKWmNzcHBXb2pNbEZrZWk0dTVQS2lCeGVzNWNIVmR3MVZ4V3R1?=
+ =?utf-8?B?bDI1ZmFPQnpXUHBIUU5ySlMzMGFjc2RJZC9HdE1RYjVnV2VJdVNkUVZKekVv?=
+ =?utf-8?B?ZkVzUkh0RjdaVkU4dXQ1dkNJNEtqczhPTk9vNjRwY2w4MTcrK01qWTVKaWxq?=
+ =?utf-8?B?b0U4dlhyMkdCQ2Z2OVRrS0ZTUGk4SFhWZXdCanZqRTdOSzRFdG9mbzJHUTdJ?=
+ =?utf-8?B?ZW15enZVZDV2WVd0OGtyRE5WVmgyeTZyaWhCTURkL2NxSVpwOHRjVDF3YUtZ?=
+ =?utf-8?B?RlU0aU9mV0grams5dHozU3pLVkdvRFhHNnFQTVNPak44OURSOFhVVDJXd1N5?=
+ =?utf-8?B?QURCWktQcE1TMlk5SUxkeWk1a0VRb3FNR1F1bXVTUkJVSEZLQkpiank0cUEr?=
+ =?utf-8?B?UUIrOEg1RW1UVXRGZ2JydU11YWFQN2UybEwwSHJoaSt5STgzRDZxdUZqRHhJ?=
+ =?utf-8?B?bVM3N3FxWmdvMFJQaFd2Z1JoRHg2RFBLRmdNRk8vNDRxQWpublB0eDdzSlAr?=
+ =?utf-8?B?eVBvb2o3c2xXNGs0SnRGTExOUzhNYjdzb0FvaHJHRXJxNnB1L0JmUU9WdHpX?=
+ =?utf-8?B?cDBnd21UVDVmV1A0a0Foc3dzeDFKMVQvWGxJS0ZTY1hCSmJpQTlGQmNwYjA5?=
+ =?utf-8?B?d2NhaWZtRDVzOWtZa1dvcnJaRHF5d21EMnlDemVhWTZILy91YzJJVU10WFpW?=
+ =?utf-8?B?Z0QxTTlaWTVCdFRYYWh6UlpVa0ZyODlHUUJkMmdFZGxNcEZrZVZ1NnJaSXk2?=
+ =?utf-8?B?SkNTN3RzdGdDelRGbjhjbmY4S2Q3OXhZdlN4L3BKeEt5c1lOYnFDVG9UekVJ?=
+ =?utf-8?B?TFl2U3hhbVVTbDltT2FKbVlDU1p2a1dQd3NQdzVzaVBGL2xrdk9WNXFvdlBD?=
+ =?utf-8?B?ZzQ3cVdULzJodk5iTHpIWXppU0NVeG5pcTFNUjk3aVF4djN4b29LSDI3cjhz?=
+ =?utf-8?B?RHYxL2lkeitwNXFyV0Z4Y2NJVlduOXBULzdOMlhRVFF1MEVZMWVySS9NUDQ3?=
+ =?utf-8?B?SVpRN3NHM2kzRW1reVB4Y2YrczNlR1JrYXR4WXM5dGdhZmRNRWtMSnNWMDBM?=
+ =?utf-8?B?UlA0QW0reUNPdUpsaHlwWkNYN2xNODdaQnc1T1hkdjVtRFVSVHgxWkZFYnFG?=
+ =?utf-8?B?QTVwR0pMdFBTSVNIMVhXODV0VkJMZlpIdXBkeHlKZmZ5NXNQSFdzaHd2SFpG?=
+ =?utf-8?B?NUxzUFNWMUUxdXppZU9uMWdObXpvK1J4RjErcEZrdzJQOW4xOWx3dlUwNnho?=
+ =?utf-8?B?Tyt2Y2l5THhyMElwSUFDSWNNWUpxb0c5azdSenFnWjV4R3V6Nm1FVGUyeHVL?=
+ =?utf-8?B?RE85UlY4RDhlZHJsdGN4M1pNdGhxaUVoOExvdTV0dFZkaDIvQytqN1FXU2x5?=
+ =?utf-8?B?Yy9aN0cxamtScWY3L1VKZmNyS2lVWGdPdFFoQ0pacFBCcWppNm5kZG9ydDcw?=
+ =?utf-8?B?L0RJV3JXMER5MDQySG1TR0VaZDdhTWhEK0JrZEdrN0FyL2lkWnAzMk8yVm1u?=
+ =?utf-8?B?MHBOOVRIcmlmV1JiaStFZ3pQeGE4Z05wVm1oKzlrQW5kbTNQMmJTWlZEVmpL?=
+ =?utf-8?B?eVdaY2UrRTFBcHlsMkoxNVdpTHgwLzkydjJBSlF1ejFBSTVpQ0F4RTZHRENB?=
+ =?utf-8?B?ZlZYUC90aUpneHhqdXFTdzdrcHFBVTJ4SFlZNGZEdTVVMjQ5c0NNZ3gxN3Zi?=
+ =?utf-8?Q?W1yB6JOXxuR4gxVtyG?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: c33bc046-ac26-470b-5de4-08df659e95a1
+X-MS-Exchange-CrossTenant-AuthSource: LV8PR12MB9407.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Dec 2026 11:26:30.0399
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 4YEjx+NB5Q6QtxbqRMjrpatxA265TEg8tU03NgsZb9a7SZiVit9CZotjujEtDfqr0Ifp9kent3wtXLPth8N4Cw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN0PR12MB6032
 
-  This message is in MIME format.  The first part should be readable text,
-  while the remaining parts are likely unreadable without MIME-aware tools.
+Frames sent to the LLDP address or to the Bridge Group Address (when STP
+is enabled) are passed up the stack on the bridge port without
+traversing the bridge's LOCAL_IN netfilter hook. Only the destination
+MAC address is checked, so any frame (e.g., IPv4, ARP) can bypass the
+rules configured in the input chain by using one of these addresses.
 
---8323328-97573442-1798543463=:1145
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: QUOTED-PRINTABLE
+These frames did traverse the hook until the commits cited below. At the
+time, frames accepted by the hook were re-injected to the Rx path with
+skb->dev set to the bridge device, which broke the kernel's STP and
+lldpad. This is no longer the case since commit 3b2e2904deb3 ("net:
+bridge: fix per-port af_packet sockets"), which made the bridge pass
+such frames up the stack on the bridge port.
 
-On Thu, 24 Dec 2026, Gaobin Huang wrote:
+Fix by restoring the original behavior and passing these frames through
+the hook, like the rest of the locally delivered link-local frames.
 
-> Commit bc6caf02ccce ("pci: use device_remove_file_self() instead of
-> device_schedule_callback()") replaced device_schedule_callback() with
-> device_remove_file_self() in remove_store().
->=20
-> Unlike device_schedule_callback(), which took an explicit kobject
-> reference before running asynchronously, device_remove_file_self()
-> breaks the kernfs active protection on the remove attribute without
-> holding a reference on @dev.
->=20
-> When remove_store() on a child PCI device races with concurrent
-> removal of an ancestor PCI bridge (e.g., concurrent writes to a parent
-> bridge's and child endpoint's sysfs remove attributes, or hot-unplug):
->=20
->   1. The child remove_store() calls device_remove_file_self(),
->      allowing device_del() on the child to proceed without waiting,
->      and then blocks on pci_lock_rescan_remove().
->   2. The ancestor removal holds pci_rescan_remove_lock, recursively
->      runs pci_remove_bus_device() -> pci_destroy_dev() on the child,
->      and drops the last reference via put_device(), freeing the child
->      struct pci_dev synchronously.
->   3. The child remove_store() acquires pci_rescan_remove_lock and
->      passes the freed struct pci_dev to pci_stop_and_remove_bus_device():
->=20
-> =09BUG: KASAN: slab-use-after-free in pci_stop_bus_device+0x1c/0xd0
-> =09Read of size 8 at addr ffff88810530e018
-> =09Call Trace:
-> =09 pci_stop_bus_device+0x1c/0xd0
-> =09 pci_stop_and_remove_bus_device+0x35/0x70
-> =09 pci_stop_and_remove_bus_device_locked+0x1f/0x30
-> =09 remove_store+0xf9/0x110
-> =09Freed by task 117:
-> =09 kfree+0x179/0x530
-> =09 device_release+0x81/0x140
-> =09 put_device+0x24/0x30
-> =09 pci_remove_bus_device+0x1c1/0x1e0
-> =09 pci_remove_bus_device+0x64/0x1e0
-> =09 pci_stop_and_remove_bus_device_locked+0x1f/0x30
-> =09 remove_store+0xf9/0x110
->=20
-> Take a pci_dev reference before calling device_remove_file_self() and
-> release it after pci_stop_and_remove_bus_device_locked() returns,
-> keeping the struct pci_dev (and its pci_bus reference) alive until
-> removal finishes.
->=20
-> Also return early in pci_stop_and_remove_bus_device() if
-> PCI_DEV_REMOVED is already set so a racing caller that loses the
-> pci_rescan_remove_lock does not issue spurious config-space accesses
-> in pci_stop_dev() -> pci_pme_active() against an already-removed
-> device.
->=20
-> Fixes: bc6caf02ccce ("pci: use device_remove_file_self() instead of devic=
-e_schedule_callback()")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Gaobin Huang <huanggaobin23@semi.ac.cn>
-> Reviewed-by: Priyank Rathod <rathodpriyank@google.com>
-> ---
-> Changes since v1 [1]:
-> - Scoped pdev to the if (val) block in remove_store() and switched to
->   __free(pci_dev_put) (Ilpo J=C3=A4rvinen).
-> - Trimmed the quoted diff lines and redundant pci_dev_get()/pci_dev_put()
->   mentions from the commit message (Ilpo J=C3=A4rvinen).
-> - Added Priyank Rathod's Reviewed-by tag.
->=20
-> [1] https://lore.kernel.org/linux-pci/20261221102306.85428-1-huanggaobin2=
-3@semi.ac.cn/
->=20
-> Tooling note:
-> Surfaced during automated QEMU/KVM lifecycle testing.  An AI coding
-> assistant helped draft the initial analysis, patch, and changelog;
-> I reviewed all code changes and verified the fix under KASAN+LOCKDEP
-> in KVM.
->=20
->  drivers/pci/pci-sysfs.c | 9 +++++++--
->  drivers/pci/pci.h       | 5 +++++
->  drivers/pci/remove.c    | 2 ++
->  3 files changed, 14 insertions(+), 2 deletions(-)
->=20
-> diff --git a/drivers/pci/pci-sysfs.c b/drivers/pci/pci-sysfs.c
-> index 1f21856aa..eecfcd334 100644
-> --- a/drivers/pci/pci-sysfs.c
-> +++ b/drivers/pci/pci-sysfs.c
-> @@ -520,8 +520,13 @@ static ssize_t remove_store(struct device *dev, stru=
-ct device_attribute *attr,
->  =09if (kstrtoul(buf, 0, &val) < 0)
->  =09=09return -EINVAL;
-> =20
-> -=09if (val && device_remove_file_self(dev, attr))
-> -=09=09pci_stop_and_remove_bus_device_locked(to_pci_dev(dev));
-> +=09if (val) {
-> +=09=09struct pci_dev *pdev __free(pci_dev_put) =3D
-> +=09=09=09pci_dev_get(to_pci_dev(dev));
-> +
-> +=09=09if (device_remove_file_self(dev, attr))
-> +=09=09=09pci_stop_and_remove_bus_device_locked(pdev);
-> +=09}
->  =09return count;
->  }
->  static DEVICE_ATTR_IGNORE_LOCKDEP(remove, 0220, NULL,
-> diff --git a/drivers/pci/pci.h b/drivers/pci/pci.h
-> index ba3c3fddd..71f9eaa31 100644
-> --- a/drivers/pci/pci.h
-> +++ b/drivers/pci/pci.h
-> @@ -840,6 +840,11 @@ static inline bool pci_dev_test_and_set_removed(stru=
-ct pci_dev *dev)
->  =09return test_and_set_bit(PCI_DEV_REMOVED, &dev->priv_flags);
->  }
-> =20
-> +static inline bool pci_dev_is_removed(const struct pci_dev *dev)
-> +{
-> +=09return test_bit(PCI_DEV_REMOVED, &dev->priv_flags);
-> +}
-> +
->  static inline void pci_dev_allow_binding(struct pci_dev *dev)
->  {
->  =09set_bit(PCI_DEV_ALLOW_BINDING, &dev->priv_flags);
-> diff --git a/drivers/pci/remove.c b/drivers/pci/remove.c
-> index e711ac1d4..e61dee324 100644
-> --- a/drivers/pci/remove.c
-> +++ b/drivers/pci/remove.c
-> @@ -126,6 +126,8 @@ static void pci_remove_bus_device(struct pci_dev *dev=
-)
->  void pci_stop_and_remove_bus_device(struct pci_dev *dev)
->  {
->  =09lockdep_assert_held(&pci_rescan_remove_lock);
-> +=09if (pci_dev_is_removed(dev))
-> +=09=09return;
->  =09pci_stop_bus_device(dev);
->  =09pci_remove_bus_device(dev);
->  }
+Note that BPDUs and LLDP frames are now subject to the rules in the
+input chain and need to be accepted by rulesets that drop or queue by
+default.
 
-Thanks for the update,
+Fixes: 56fae404fb2c ("bridge: Fix incorrect re-injection of STP packets")
+Fixes: baedbe55884c ("bridge: Fix incorrect re-injection of LLDP packets")
+Cc: stable@vger.kernel.org
+Reported-by: Karol Łacina <karol@lacina.io>
+Signed-off-by: Ido Schimmel <idosch@nvidia.com>
+---
+ net/bridge/br_input.c | 12 +-----------
+ 1 file changed, 1 insertion(+), 11 deletions(-)
 
-Reviewed-by: Ilpo J=C3=A4rvinen <ilpo.jarvinen@linux.intel.com>
+diff --git a/net/bridge/br_input.c b/net/bridge/br_input.c
+index 74f8436dd905..1eb5ab5f7a28 100644
+--- a/net/bridge/br_input.c
++++ b/net/bridge/br_input.c
+@@ -401,22 +401,12 @@ static rx_handler_result_t br_handle_frame(struct sk_buff **pskb)
+ 			if (p->br->stp_enabled == BR_NO_STP ||
+ 			    fwd_mask & (1u << dest[5]))
+ 				goto forward;
+-			*pskb = skb;
+-			__br_handle_local_finish(skb);
+-			return RX_HANDLER_PASS;
++			break;
+ 
+ 		case 0x01:	/* IEEE MAC (Pause) */
+ 			reason = SKB_DROP_REASON_MAC_IEEE_MAC_CONTROL;
+ 			goto drop;
+ 
+-		case 0x0E:	/* 802.1AB LLDP */
+-			fwd_mask |= p->br->group_fwd_mask;
+-			if (fwd_mask & (1u << dest[5]))
+-				goto forward;
+-			*pskb = skb;
+-			__br_handle_local_finish(skb);
+-			return RX_HANDLER_PASS;
+-
+ 		default:
+ 			/* Allow selective forwarding for most other protocols */
+ 			fwd_mask |= p->br->group_fwd_mask;
+-- 
+2.98.0
 
---=20
- i.
-
---8323328-97573442-1798543463=:1145--
