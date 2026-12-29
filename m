@@ -1,60 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.38.247.119
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798544693;
-	b=0CxIVoLbXTqZDM2TgV5TrEzegRc1R8p8++wmkH73rr813FtDRRqtnSdhw43S4dv4BJwQ
-	 PbRZLgp8AQ32DIO13cH7Z75hib5f0oWnfyzt2pzkIYm+Sw5mhOSw/44Ltbr7+8/kFdRz+
-	 eNf7Hepi3KocrucmGz6w4wTfUcG6jktAt8hqT0nUs/Z6lk8A+qgIrEy3827XWy2+Hwku1
-	 9dP+t39Y2uVo8DYHxHN0g6q7z4Qb1VIz1YspNv+xxz0/eX3uvHdJk9dqIbr+XYjeOiDcU
-	 McorA/D8HSsCH+i/VoPqEfXrIgAeQEud8DLWN+QJ39ZCKMy3zRJWTQF9F1Yjr5TN8VQ==
+	t=1798544768;
+	b=Qkmzy+h2okke175qmbWeYH6X8xSJnSY9Qda5tTtwhIAUJjAZ2IzssSXJNSERx4tmhsZr
+	 gf33TfKp42tpxWaBAqTqI+NxdKUPAG2zo7eXkNcnGJ3tYKHCGoUmoisHpONGGxLuhHT5g
+	 C6cJ5fGYkmz1cM67WcpG5qN4XRK84GRLGJ7jsGWjxaz8xNlky+E8OIchAutA5FlCZse7A
+	 yH1I6HSL2IHs1kzwkbpoCRvXX1MEVplux6vHIQjHEWmW7c9qUmWpSVxp546KHcvjRyT4P
+	 K1KbqpLzGpQ1I34favX73fl95Qqj/JW+PfRkrTbkPTugmv4gDGBMS/npCNGdwrcwDdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798544693;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=/QBjb629xlP/rTwv/GTXtbo8YQlPODMx605F0dRf2Bg=;
-	b=l5VUBDseAD8guqjWWxqOwj5ljyEjTf+afr5VYoUpPEHn1VRsujwgiCuKZvuBQBoLS87j
-	 NaD3qye6XL6K9DBh9GuK2aT0W/R9cY+vM+QKeIELeiPz7CilU+xpc1QXdSdXE1qfiQl2D
-	 QfZDnNKN49M60X1jwbknZxgXm1Kfkv7KkgO0np7jnRsBo0Ud3rTaZ/4ZGcZGjkFiRg3jn
-	 L8HW65EPwlc0selsF8fa367zO17YVpX2Gv7Xs8F9Ej2A42ruqahrquiq7aaZV31FGSyhn
-	 1Q/tBZe0vDiGD2+xIXBS6ifqaeidn7Pdo3lL2FsCmyQjS2l7iIjEU/cSN/vGFaGD/Dg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798544768;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Received:Received:
+	 Received-SPF:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:X-PPP-Message-ID:
+	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Rspamd-Action:X-NC-CID;
+	bh=HLTGB6/Af4TpxGpYP/oeK+PCYhPs00SDR50WDUXJnrw=;
+	b=kGnkdVT2AgddepPyEF3MFSDT2XTVvUl40ydE1ICCFk29HGfIydiDPD2e8Kv0Ssol3YXR
+	 xevvK0hIWCYY6sJ+yQv20YQ2GsgZCr60gLIh2hcmHe3OZOla27Mv9sU9LLwFjV2/5N9AW
+	 mHH+1NUd2SfUn9oyc9dZbPwqz1LH9qLRPHXqWlHNHEWNAPQcAMzG2LJKqKELWp1WKqlGk
+	 dJl9lIwnqc5lho4IufOB4w/2nMxYckjqGob9lnxN2t/e1wtvgcQtvWVDRLf6R0l2zMDUL
+	 mf8SeF8+RdyJI9YQCMCghVFII3vlw/xqvqW1AN9SYH/vhsRzIrx7SVcJMxJUle8VPVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=snowrabbit.org;
-	spf=pass smtp.mailfrom=snowrabbit.org;
-	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=zuRlpqqK;
-	arc=none smtp.remote-ip=182.48.54.220
-Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D97AE606A68F;
-	Tue, 29 Dec 2026 11:44:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D97AE606A68F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
+	dmarc=none header.from=phwe.de;
+	spf=pass smtp.mailfrom=phwe.de;
+	dkim=pass header.d=phwe.de header.i=@phwe.de header.a=rsa-sha256 header.s=key2 header.b=LF8VO7Xd;
+	arc=none smtp.remote-ip=46.38.247.119
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [46.38.247.119])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EF1F606A330;
+	Tue, 29 Dec 2026 11:46:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EF1F606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=phwe.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=phwe.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=zuRlpqqK
-Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id F1981C9336; Tue, 29 Dec 2026 20:44:51 +0900 (JST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
-	s=bambi; t=1798544691;
-	bh=vVQwnwnMikL+YPS4dMA9I0frxkA6OQr11K4VFe7wSk0=;
+	dkim=pass (2048-bit key, unprotected) header.d=phwe.de header.i=@phwe.de header.a=rsa-sha256 header.s=key2 header.b=LF8VO7Xd
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=phwe.de; s=key2;
+	t=1798544764; bh=/NkKN+EOH+fdOfthICGFrHsVnADmg97iK3FvrQsy6Y8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=zuRlpqqKGyL57dWW5EOO/RWK2/1w7udhMfeJbCE6iIw2TprNVxq7iuaR0hFtoXy83
-	 eQkYN/GkEwc7NVb3NlL9hFBGez/n4Ph/TV0LfQ6qDw2QXYEP8ZhlA4lSELJO9vD4uE
-	 RbJkJZg5nZH4/g3X59xYn/hyEgWPOMuu6sSO+fGo36Bxh5+ISSc7tWjAxynNwo4yss
-	 k4a3ULg10FFf70ckzvblUiFDBTqOzVKiiUfFTjOTNJkbbaz4Zaj3Wq5OqFl4W3+Y/y
-	 DE2EHESHa+wpXKrDh/gDIG1OEPJjyirsj7sjNhA82g5fs/si1JTWrSOIdnPO+d6Z3a
-	 sYODRAv5mEwlg==
-From: Showta Ishizaki <zakinko@snowrabbit.org>
-To: stable@vger.kernel.org
-Cc: Zhou Minqiang <zhouminqiang2@huawei.com>,
-	Yu Kuai <yukuai@fygo.io>,
-	Song Liu <song@kernel.org>,
-	linux-raid@vger.kernel.org,
-	Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH 6.18.y 6.12.y 6.6.y 6.1.y] md/raid10: fix stale bi_offset in
- sync_request_write()
-Date: Tue, 29 Dec 2026 20:44:33 +0900
-Message-ID: <20261229-raid10-stable-1@snowrabbit.org>
-In-Reply-To: <20261229-raid10-stable-0@snowrabbit.org>
-References: <20261229-raid10-stable-0@snowrabbit.org>
+	b=LF8VO7Xd3gJSI2wpayBCafT3N3yZ3FO6+0MAUODOL9pJtuHAHUJ6xq2oL5TOqts2s
+	 Ll92Z1BwACTmhohv4A1NLdecENBq6wPdd1hiH/Br8jO7zoKKAgtAqaYGoEQnM39D69
+	 vQrWfGHVjHfxJu5n72wjY7mtMKnFZaPYkaCDPCpoV/CQQpuaTGc+kapHHdTq+AySI5
+	 4wQScKETueIFgcg5Q9qHyTFwC90iPflOKBEp/dtQc2zYsk6ob4GdI37r9Zte0z+NxV
+	 ElrA6TCDuAh4TKS5Eh4up4diFb6XhgUBZ4T+kjZL1Uum4Z/wUZDIkrUcyxvdNTHNRR
+	 eiaaf56D7W+4g==
+Received: from mors-relay-8404.netcup.net (localhost [127.0.0.1])
+	by mors-relay-8404.netcup.net (Postfix) with ESMTPS id 4jzBHJ6ZMjz8PkS;
+	Tue, 29 Dec 2026 12:46:04 +0100 (CET)
+Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
+	by mors-relay-8404.netcup.net (Postfix) with ESMTPS id 4jzBHJ5rsKz4xqK;
+	Tue, 29 Dec 2026 12:46:04 +0100 (CET)
+Received: from mxe95c.netcup.net (unknown [10.243.12.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jzBHH5mJGz8sft;
+	Tue, 29 Dec 2026 12:46:03 +0100 (CET)
+Received: from mandalore (p5dd25616.dip0.t-ipconnect.de [93.210.86.22])
+	by mxe95c.netcup.net (Postfix) with ESMTPSA id 3BAC7802F4;
+	Tue, 29 Dec 2026 12:45:56 +0100 (CET)
+Authentication-Results: mxe95c;
+	spf=pass (sender IP is 93.210.86.22) smtp.mailfrom=kernel@phwe.de smtp.helo=mandalore
+Received-SPF: pass (mxe95c: connection is authenticated)
+From: Philipp Weber <kernel@phwe.de>
+To: Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>
+Cc: Abel Vesa <abelvesa@kernel.org>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Christopher Griffin <christophergriffin05@gmail.com>,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH 1/2] soc: qcom: pd-mapper: Make room for the crash report
+Date: Tue, 29 Dec 2026 12:45:16 +0100
+Message-ID: <20261229114547.322819-2-kernel@phwe.de>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261229114547.322819-1-kernel@phwe.de>
+References: <20261229114547.322819-1-kernel@phwe.de>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,89 +85,60 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-PPP-Message-ID: <179854475649.2697614.417371722954563521@mxe95c.netcup.net>
+X-Rspamd-Server: rspamd-worker-8402
+X-Rspamd-Queue-Id: 3BAC7802F4
+X-Rspamd-Action: no action
+X-NC-CID: nOw4nisyqkrhL3anR0QrIo0UOdOg9mjpQ1ixVsAZtQ==
 
-From: Zhou Minqiang <zhouminqiang2@huawei.com>
+The receive buffer has the size of the longest request for a domain list.
+SERVREG_LOC_PFR_REQ can be more than four times as long, since it contains
+the reason of a crash with up to 256 characters. The end of a long report
+is lost. As the decoder doesn't check the length, it reads beyond the end
+of the buffer, and the driver prints this data:
 
-[ Upstream commit 45c21dacd2992c46797d2af5a8244f3d5692e778 ]
+  BUG: KASAN: slab-out-of-bounds in qmi_decode_basic_elem+0x81/0x200
+  Read of size 1 at addr ffff88800341ccd1 by task kworker/u8:0/12
+  Workqueue: qmi_msg_handler qmi_data_ready_work
 
-sync_request_write() reuses the bio that completed the resync read (fbio)
-as the source bio of bio_copy_data(). Commit cc57858831e3 ("md/raid10:
-fix data corruption and crash during resync") restored bi_iter.bi_size and
-bi_iter.bi_idx, but missed bi_iter.bi_offset. When bi_offset is non-zero,
-bio_copy_data() starts copying from the middle of the first bvec and
-walks past the end of the bvec table:
+Any local process can send such a message.
 
-    BUG: KASAN: wild-memory-access in bio_copy_data+0x3d4/0x8f0
-    Read of size 1919 at addr 00050880ffff8881 by task md0_raid10/2674
-    CPU: 7 UID: 0 PID: 2674 Comm: md0_raid10 Not tainted
-    Call Trace:
-      bio_copy_data
-      raid10d
-      md_thread
+Use the size of the longest crash report for the buffer.
 
-Commit d4aa57a1cac3 ("block: don't bother iter advancing a fully done bio")
-added a fast path to bio_advance(): a bio that completes its full length
-returns without calling __bio_advance(), which makes a stale bi_offset
-possible and lets this bug be triggered.
-
-The residue is produced when the block layer splits the resync bio inside
-a merged bvec. The resync bio is built in raid10_sync_request() with a
-series of bio_add_page() calls, and bio_add_page() merges physically
-contiguous pages into one bvec. blk_mq_submit_bio() then passes the bio
-to __bio_split_to_limits(), where bio_may_need_split() checks the merged
-bvec against max_fast_segment_size (4096 bytes on loop), and exceeding
-it forces bio_split_rw() to cut in the middle of the bvec and resubmit
-the remainder. With all 16 resync pages merged into a single bvec:
-
-split 1:  orig 65536 offset=0     -> frag 4096 | orig 61440 offset=4096
-split 2:  orig 61440 offset=4096  -> frag 4096 | orig 57344 offset=8192
-...
-split 15: orig 8192  offset=57344 -> frag 4096 | orig 4096  offset=61440
-no split: orig 4096  offset=61440
-
-After these 15 splits, there is nothing left to cut, so the remaining
-4096 bytes are submitted as the original bio itself. When it completes,
-blk_update_request() calls bio_advance() with nbytes equal to bi_size,
-which takes the fast path and skips __bio_advance():
-
-    blk_mq_end_request
-      blk_update_request
-        bio_advance(bio, 4096)       /* 4096 == bi_size, fast path */
-          bi_size = 0                /* bi_offset left at 61440 */
-
-sync_request_write() then resets bi_idx to 0 but keeps bi_offset at
-61440, so bio_copy_data() starts at offset 61440 of bvec 0 while claiming
-to copy the full 64 KiB, and the crash above follows.
-
-Reuse fbio with bio_reuse() so the iterator always starts at the beginning
-of the first bvec, and no other field is left stale.
-
-Fixes: cc57858831e3 ("md/raid10: fix data corruption and crash during resync")
-Fixes: d4aa57a1cac3 ("block: don't bother iter advancing a fully done bio")
-Signed-off-by: Zhou Minqiang <zhouminqiang2@huawei.com>
-Link: https://patch.msgid.link/20261126080632.1598653-1-zhouminqiang2@huawei.com
-Signed-off-by: Yu Kuai <yukuai@fygo.io>
-[ There is no bio_reuse() here, so clear bi_bvec_done, which is the old
-  name of bi_offset. ]
-Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
+Fixes: 1ebcde047c54 ("soc: qcom: add pd-mapper implementation")
+Cc: stable@vger.kernel.org
+Signed-off-by: Philipp Weber <kernel@phwe.de>
 ---
- drivers/md/raid10.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/soc/qcom/pdr_internal.h   | 1 +
+ drivers/soc/qcom/qcom_pd_mapper.c | 2 +-
+ 2 files changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
-index 18b5695..51d8a3a 100644
---- a/drivers/md/raid10.c
-+++ b/drivers/md/raid10.c
-@@ -2334,6 +2334,7 @@ static void sync_request_write(struct mddev *mddev, struct r10bio *r10_bio)
- 	fbio = r10_bio->devs[i].bio;
- 	fbio->bi_iter.bi_size = r10_bio->sectors << 9;
- 	fbio->bi_iter.bi_idx = 0;
-+	fbio->bi_iter.bi_bvec_done = 0;
- 	fpages = get_resync_pages(fbio)->pages;
+diff --git a/drivers/soc/qcom/pdr_internal.h b/drivers/soc/qcom/pdr_internal.h
+index d867e9b5e973..48e0d62a42ce 100644
+--- a/drivers/soc/qcom/pdr_internal.h
++++ b/drivers/soc/qcom/pdr_internal.h
+@@ -19,6 +19,7 @@
+ #define SERVREG_GET_DOMAIN_LIST_REQ_MAX_LEN		74
+ #define SERVREG_STATE_UPDATED_IND_MAX_LEN		79
+ #define SERVREG_GET_DOMAIN_LIST_RESP_MAX_LEN		2389
++#define SERVREG_LOC_PFR_REQ_MAX_LEN			326
+ #define SERVREG_LOC_PFR_RESP_MAX_LEN			10
  
- 	vcnt = (r10_bio->sectors + (PAGE_SIZE >> 9) - 1) >> (PAGE_SHIFT - 9);
+ struct servreg_location_entry {
+diff --git a/drivers/soc/qcom/qcom_pd_mapper.c b/drivers/soc/qcom/qcom_pd_mapper.c
+index 9e2e7c8cf943..94f68a7d6a5b 100644
+--- a/drivers/soc/qcom/qcom_pd_mapper.c
++++ b/drivers/soc/qcom/qcom_pd_mapper.c
+@@ -736,7 +736,7 @@ static struct qcom_pdm_data *qcom_pdm_start(void)
+ 
+ 	INIT_LIST_HEAD(&data->services);
+ 
+-	ret = qmi_handle_init(&data->handle, SERVREG_GET_DOMAIN_LIST_REQ_MAX_LEN,
++	ret = qmi_handle_init(&data->handle, SERVREG_LOC_PFR_REQ_MAX_LEN,
+ 			      NULL, qcom_pdm_msg_handlers);
+ 	if (ret) {
+ 		kfree(data);
 -- 
-2.54.0 (Apple Git-157)
+2.53.0
 
