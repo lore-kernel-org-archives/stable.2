@@ -1,45 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798566557;
-	b=s6NgnHIn+mbRWaYZwAR1Eh7/RGj/Hcea8skb3S+1A/AwDurmrAhNVvw+Ps0vUot5GqzI
-	 KVNtQZ7+1akM7qXtvnTaIGYPUUyAT1bURh+vlb+nuabWE7puNGSI865NPdaHAJYtDyVSU
-	 02VM/8O9uBOyOsn5gptHpSH3D85hIvaR1hZPHh6B0WYUGhxZSEmUfBqoT+s7/Q9x3JWPI
-	 yJDkEblhetMRCqSdNhAbj7OINFNy0xgCWfJe/VaIGuW2GaZKds6/ZNzPhvBvxYDuThxEt
-	 G/M+MHW4GGtz7EHXPzDf1ltT9ckYOQrbN8TLil40wTiCHOwINNXVhLwWl+ctp+U2T6w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798566557;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=eXnugT/oREdSyEymu/sE4v56tAjTw1Kb12O1ajRFGHc=;
-	b=ZZwEEq7KCgNLhX+XD9Ee3m6Ou8CpuP1cZwohJSV70eYWR8UoNYHeaQBGPm4tZ9ik3XEE
-	 W2B9k6HFlzCKKtyRQ0XEOvtK3MAOCkWuKOy7OjOYUOwUtSzqACqvhWShQ3UpNmkYpyqc7
-	 ln2XpzCFfw2CWtU1tZtVKWiJa9zia6dZEF4YqbXsoaoAZkHVfIvmMFQ9+AHq49UmXFwtZ
-	 LEBazFBziaHniYuDIF/jWpyCO1uwBAU+PWAFKMaohwTeD4/I3J/vCE3jhytmZzYhbqnEh
-	 0meE2ktkMqIcrgG8d+GIPkrOHZvfDdgvugGXALI29uvaUSBJmWSnrkvGgLU+nSPH7Vg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YFwJELMQ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798566707;
+	b=lHTEIicy3VD0+ISm/5i/8vZE0QAF5oBXH8fMOf1BLeRuOGSj4dN+t8w749RFnLuOZmcA
+	 WLdF4ktlMn+MaBFTFJ6EhcFpr/eYEcokKTtdg7yW4PUI4vxVC+hb3m7J996FvmFIk00Kq
+	 HNsXtDC4CxcARxyYvL6ixVZR7dJ7VUonEEIgiGWPgywc0jIELqHlhVHOuOQN4JM6MOsig
+	 /VELTsSpvI9660Jqrxw/r/xIpSU6B5sVFqJhXDazLo05/WjSKvpysg7og9BMhl5nauoK2
+	 8bmLFg6zhLpbmHsW6VQ+J/AeElviphgaIaGXllMk+pFZgpFNiJjqoZYjpVmbKugGx/A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798566707;
+	h=DMARC-Filter:DKIM-Signature:Received:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-ZohoMailClient;
+	bh=PgVuytSTfaBqFdMQKMBELMtWrV3LcKSG8AosYK2vVJY=;
+	b=evooeDEB5SuX05dLuxPCL9zaCDHvXcnFMpuOyCxX1LlpHSwBcgeRu4SQOb7lLP3xyBLp
+	 E6APBFqPlRfiKYNqTVVNiQA8jwM+fw5zywDeZa0VDqJ5QFqDiy/VSjN/C4Jux68cIDj9s
+	 T6iBmoRImdSunajqRy6EdVDuG4eevjCdYOz3/80JvWwFmGUEMAajlmC4spiF2Ux17sbk2
+	 VzvnvJEHUF42RTHy+MX4/LMlo0jlN+sBoc3A4HF0Vo8uZKwKqCDZi8d5yYVOlCd/J+T9Q
+	 fTFg/V+nbtu6T5DvccsKgUZlE4Z8oCHON8iABXSNk7WBKkc8mKr9o3/EAwlYHQJYTVw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=HH2kYbP+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.13
+Received: from sender5-op-o13.zoho.com (sender5-op-o13.zoho.com [165.173.182.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBC96606A683;
-	Tue, 29 Dec 2026 17:49:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC779606A31F;
+	Tue, 29 Dec 2026 17:51:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC779606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YFwJELMQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE3761F000DD;
-	Tue, 29 Dec 2026 17:49:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798566557;
-	bh=eXnugT/oREdSyEymu/sE4v56tAjTw1Kb12O1ajRFGHc=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=YFwJELMQTxi6R5i2h4BVp2Ei4rFczDAes6wgQ6gnBBfeOrLZwxq6tvQurHKxlrdOw
-	 aTaKOXSdIcHiFdMQxUnf94T8bFwuLjRr2PnVENfcf4fwSjzWwviMfg2IPUDcxX/JdQ
-	 6XuVjLEWBJClbAeq5NrsXca2AiMtNETwBOqBxUAIP9/2VFE1TWXKzlM6A68sqD108i
-	 dUEc4J+88+ACxBhwqnBkdhYsb6YsxkmNvVEt58uYykd93wNZ0k0Vlo+o3zRA+pcQ9B
-	 2GDiCh9LMesomoXhFq4+y8BMuxuwm0qKCuPlt9C7OKFbh2rvRvha1T7/uBMWHoBsWL
-	 lulDde35hWM1A==
-Content-Type: multipart/mixed; boundary="===============5690910310820084182=="
+	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=HH2kYbP+
+ARC-Seal: i=1; a=rsa-sha256; t=1798566691; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=LXKcZRfqV83ErvOEBqziQbk1gtxngFBfUbpGzVCtBMHTxNoW4fBVyZL0E62etQUXRkGULg4GqmSNNwJ5w0P8IzKPwY9G+HxtrWfMvhr0zF9OryGCmuCqgvuiVPKi/ylAo16BLC8c0Uu+Mpyf0gYxUND7bJlTk0OjMu7UJmnsZuc=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1798566691; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=PgVuytSTfaBqFdMQKMBELMtWrV3LcKSG8AosYK2vVJY=; 
+	b=Orrvl660j1yKxUfSwz/UXLCfijXPY+M4gb+vYc2GV6N4oTKxXK5uX0P9SaMRcZ49VMc1dfAZLzMtN2999lxVs+pu8NPi9AgtcaO5WF5YYsqtZ/PkuebLTRnrlcoILPeRxmLOyVA6T8ZErQxc4b68zSmtr1yzyzp3UTI6WmacKGo=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=HH2kYbP+eZ3j4RTL9Lrc6pxFrkUd+BipgWZ9VjGxfI0+SXA4KwG1i/X3xLWSc/QCLgax+OMskvJZKJ9b7cQ+ntVReY8rAoKVlohANddtRa9GZqBwFHrRRJuTV5mb4UozaHBXB4qMsLf9YER2WeFgXSeyIgKbJ7DzBYO+l+GCkwHXoYObVvwb9csCkOCtogGsU+oyYqOk2iO6r7ZMR4Oe6R7o0iTuhfa1lsp1Z/nvw57girSHYRydf+oAuoTt0KdQiz9gPlvBnr9a/hiC0mgOjwtEnF6e9pbI3Ouwyg05yKkLOfZdtKm8Aw/uJjqVL3wRZKeAtv6SMZD2pvcTTbNQFQ==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=PgVuytSTfaBqFdMQKMBELMtWrV3LcKSG8AosYK2vVJY=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1798566689113271.37427669398687;
+	Tue, 29 Dec 2026 09:51:29 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -49,59 +56,45 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <0e80d4906c45575ed46e20bca3d29832c959ce59bfc30478ad36bced86ab0fce@mail.kernel.org>
-In-Reply-To: <20261229170450.1029249-1-utkuerol71@gmail.com>
-References: <20261229170450.1029249-1-utkuerol71@gmail.com>
-Subject: Re: [PATCH bpf v2] riscv, bpf: Do not count a NULL-slot tail call in the RV32 JIT
-From: bot+bpf-ci@kernel.org
-To: utkuerol71@gmail.com,luke.r.nels@gmail.com,xi.wang@gmail.com,pulehui@huawei.com
-Cc: ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,bjorn@kernel.org,bpf@vger.kernel.org,linux-riscv@lists.infradead.org,utkuerol71@gmail.com,stable@vger.kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Tue, 29 Dec 2026 17:49:15 +0000 (UTC)
-
---===============5690910310820084182==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH] platform/x86: thinkpad_acpi: Sync initial switch
+ states
+From: Rong Zhang <i@rong.moe>
+To: Karlos Abel <kabel@voidship.net>
+Cc: dmitry.torokhov@gmail.com, mpearson-lenovo@squebb.ca, hmh@hmh.eng.br, 
+ derekjohn.clark@gmail.com, hansg@kernel.org, ilpo.jarvinen@linux.intel.com, 
+ platform-driver-x86@vger.kernel.org, ibm-acpi-devel@lists.sourceforge.net, 
+ linux-kernel@vger.kernel.org, linux-input@vger.kernel.org, 
+ stable@vger.kernel.org, sashiko-bot@kernel.org, Rong Zhang <i@rong.moe>
+In-Reply-To: <20261014014409.14579-1-kabel@voidship.net>
+References: <98c68af25f9fc08500eb818a6d77d0d7@gmail.com>
+ <20261014014409.14579-1-kabel@voidship.net>
+Date: Wed, 30 Dec 2026 01:51:21 +0800
+Message-Id: <179856668157.638923.12756534975604630227.b4-review@b4>
+X-Mailer: b4 0.17-dev-106ec
+X-ZohoMailClient: External
 
-> riscv, bpf: Do not count a NULL-slot tail call in the RV32 JIT
+Hi Karlos,
 
-TL;DR: Nit only: in the RV32 tail call JIT, the comment "tcc = temp_tcc;"
-below the new counter decrement looks stale and contradicts the new comment.
-No functional issue is raised.
+Thanks for working on this.
 
-> diff --git a/arch/riscv/net/bpf_jit_comp32.c b/arch/riscv/net/bpf_jit_comp32.c
-> --- a/arch/riscv/net/bpf_jit_comp32.c
-> +++ b/arch/riscv/net/bpf_jit_comp32.c
+On Tue, 13 Oct 2026 21:44:09 -0400, Karlos Abel wrote:
+On Tue, 13 Oct 2026 21:44:09 -0400, Karlos Abel <kabel@voidship.net> wrote:
+> hotkey_init() reports the initial switch states before registering the
+> input device, but does not terminate the packet with input_sync(). Since
+> input event buffers are allocated before registration, these events can
+> remain queued until a later SYN_REPORT.
+> 
+> On a ThinkPad, a userspace LED update and SYN_REPORT delivered the initial
+> SW_RFKILL_ALL=1 event to the rfkill input handler after registration. This
+> undid a software radio block that had already been applied.
+> 
+> [...]
 
-[ ... ]
+Reviewed-by: Rong Zhang <i@rong.moe>
 
-> @@ -823,6 +827,9 @@ static int emit_bpf_tail_call(int insn, struct rv_jit_context *ctx)
->  	off = ninsns_rvoff(tc_ninsn - (ctx->ninsns - start_insn));
->  	emit_bcc(BPF_JEQ, RV_REG_T0, RV_REG_ZERO, off, ctx);
->  
-> +	/* The tail call will be taken, so consume one from the counter. */
-> +	emit(rv_addi(RV_REG_TCC, RV_REG_TCC, -1), ctx);
-> +
->  	/*
->  	 * tcc = temp_tcc;
->  	 * goto *(prog->bpf_func + 4);
+-- 
+Thanks,
+Rong
 
-This isn't a bug, but is the "tcc = temp_tcc;" line in the comment below
-the new decrement still accurate?
-
-There is no temp_tcc in this function any more, and the code under that
-comment only loads prog->bpf_func and emits the epilogue.  The new
-one-liner says the counter is consumed by the addi above, while the
-following comment says it is done by "tcc = temp_tcc", so the two adjacent
-comments describe the same update differently.
-
-Could the stale "tcc = temp_tcc;" line be dropped or folded into the new
-comment?
-
-
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/52575150334
---===============5690910310820084182==--
