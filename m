@@ -1,79 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798525569;
-	b=XRYwdGDhAAingZE6BGAW4vbqqDKj8CREDGi3sO58cAP7u49Cwho/Yc3xDZQUGa7SBL+h
-	 5HwjTSo2i8GZkJ9zbGou2kllmxvI9XXoo4/IAafwYAknkOGPFYjkBy+yeldvXFt2/0bRs
-	 n68PCY5bbUy1iFmGNsuL7jb+DxkmgAZXYx7aivVlC8/R+gWVujDT5uvFOGqN2GIZbz/JQ
-	 rdVsA2hjW7XOCGIbQaDpDt/HYKYgO76AuQShDq27OaSD1+98W4RFXoqgShnv/k4LJFYNq
-	 mJn5sfoG6MpgwE41gDNgChDLtYRwKw3J+gQBLFI7Pp4HulOgdYMjyUWR0mhlw567Rig==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798525569;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=87szzXF06KobXpQKMVkVcwo9bCb/diKKTfhqjrgddEA=;
-	b=2DxNoLOWUTGqrN+Z9A1VqCSyyqDKZbLZIf61wdg23dS7e/j2SsMJSVO9hhdktNE9GakQ
-	 3WsDZJKgABglkscOEoFIV25PmdHOjZjcSiyX/MuFCbVXxGPzO0mbnU/LrIwHhxhVY6/f4
-	 VPRCnamnwMIFIJNF0aX3HMKhwhMJDlp6QxSb0YT/Hq0sMvDcS2EsCToAvDJMnFJsAAGGP
-	 1SK6SOwWZllEqSly4Rfm9AjLkAhph+6iDhtuRxaLtt2hBJh3Zg5qGlIMCdUXZ+JOCAybd
-	 nTZ/u+8eNnKBdRCLv7xi9YjJkafbcpQHZmJ37gndEBgmIuDK57JnYNaRnz7LwaD02rw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eL8so739;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F055606A683;
-	Tue, 29 Dec 2026 06:26:08 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eL8so739
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798525568;
-	b=h+BM1A5Y6Zw50cSpJcBtWtwNxkjezTIdrhktbgS3PJtwD51+7oddTUE+Jl6My6isb0az
-	 +vAT5qHWv4UauID49UpP0xq0sgkRLIGgXKctgzKCjefedk1Uh2peMDzeKX8EAAEC20mHh
-	 Y4iD3L66RTQMhAaAZoYymO0+zBLwNdhS2fSQkLjTVrHFRSBKD+fuqYgQwDCXheWh1NoMU
-	 0T4wjofG+IPhAn1gfEB0VU9k4KfmUbsHXHeDTnUxGyl/2eipqmJ8z7MnmjBF1JWlgZGZJ
-	 cthWg4XeQG3BMftJcIjplyd3JplJAvrvLlEM8XJ1Jq4LLkWBhghlLC3mXDb8Dsdx9nw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798525568;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=87szzXF06KobXpQKMVkVcwo9bCb/diKKTfhqjrgddEA=;
-	b=j+dvWcREOrFDaQhu2MX5AtGoRshZfZfJSTkXEldx25rRybKUKu9NOz4SlRyp5M2DhqiY
-	 bXOQ+LLDqz0l6/sPZk7XXpEG7nu3eJEv7QeOm4/c7/74xYHIBiE0a/rOxvhrDftF1oErm
-	 MYgFRC/Dr/J1SBihSGr7kzzwLsx5A5cr0ZdkJ0/cFoZFuWZTEn4RPIrHTb0KdA5nLk7hp
-	 RCLKRGHrk+YqBMWc2Qrl4oaoHGSNeRuAvKMR+7YZyPnL1aHMdDYPHVf4A9T+06YrEbh1n
-	 MASfPiSg7mCuQtJ4ADtPHVe//D0ij3j+kBL4SLyUy+esEz6QV1HmEhgaD9u8uwB0mJQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.180
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798526256;
+	b=cifyTLQTH1ca0mE2stbR5Gyny+zBW115GKhhGUfCIPHqBJ9yb0MPM+gFQpvFclkfMCnN
+	 Yqi5SVZSpPsqzncNlZ/uHg9FfY/1xBgXiKXcSE0nJTvsnjW5Iv0eTeljeeOpuHSCTWHL/
+	 oyJ3NjWIwDi4atHZRujK96DzVSjtsiBRVLO5TRtdPNbjga9wL6McA5ZCSgoSQCd4+1ONt
+	 0ahicrcL5EFkQxsaeTi0vseGnx6wRvTVyc1qMbMdSunCnsEHGDqWKflbb0/VRJyMPqbzi
+	 V76Czean0tddqiwLF8E0qcy/AyDt5IYYHnkY87+J37mGeQS/uGH2k3Z1NJVo1L10log==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798526256;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=AdRo7uIMdC3dGeeVANEthsmkgNLYvpGTwxVGikZnKfg=;
+	b=Wjxpl2ACbjapNL8dwuKJPcSelTmrCfLGidy4sTnqoi/HbUaMRk6GxztN+eOwVNGPCQ7l
+	 ybdm7oId8cm5Y9uYaa6FXyQa2VGfFvcLSwc+Lu9t2a3Ykc7tmohOL/HUh6Y27MRQ9JwEB
+	 rk8QVHInIMdQp5ShMn7NVbEf2wYJ9ojznO14JwGQF/yfhGS653WLYA+jt8qU+Y/VAo6VJ
+	 bW9cQm7NnSsIUkMrtX7gMbAnfcTiSgd+cJM3DKpmYX0HJY89Vx4VcWuo7bZ/YBr/kwFsn
+	 8yR+HGtn/ySdocsngh+OCmmAzhhu1KOZUkoTv4vQhnZnev+mHPJf7pq2JoUE3J+Cy0A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Wf3/9yxA";
+	arc=none smtp.remote-ip=209.85.215.180
+Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A0ECD1F000DC;
-	Tue, 29 Dec 2026 06:26:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798525568;
-	bh=87szzXF06KobXpQKMVkVcwo9bCb/diKKTfhqjrgddEA=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=eL8so739GJ3nQWmdAMYi9yHg5SpYOuFDfJgnj9LovKV82s1/QDlfKvQ1lMBr8yRJ+
-	 RV2/jQm+pEZRwVmVw7l89au7V7gCZlRPOHcjsCBs9C+k2ZDfqd4+sN++50Sn8dDcYS
-	 XJKqAJBaqhb0KG07p+EPsi5txrm0U22hn7qCqY7ccEvog81v1cduDNDrN9npI8+H3o
-	 D2GBvxcYaa4xIFgM3RWasfVUYUXYLoU7RprZPV0via3GerDEEV7REn27KCfT+U0uVl
-	 Szcj5syjvG7xiVWx+7YV+GuDpqzKdWNbSxFN7Dk05JxHodXIS340DaMWIVi4uIyIyT
-	 3IRhKGs1CzhjQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 353E658581;
-	Tue, 29 Dec 2026 06:26:07 +0000 (UTC)
-From: David Zhuang via B4 Relay <devnull+i.dz.ax@kernel.org>
-Date: Mon, 28 Dec 2026 23:25:53 -0700
-Subject: [PATCH 2/2] io_uring/net: fix MSG_WAITALL retry of receives with
- MSG_TRUNC
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6E19606A68C
+	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 06:37:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6E19606A68C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wf3/9yxA
+Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-ce1b8d16c31so2644717a12.1
+        for <stable@vger.kernel.org>; Mon, 28 Dec 2026 22:37:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798526255; x=1799131055; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=AdRo7uIMdC3dGeeVANEthsmkgNLYvpGTwxVGikZnKfg=;
+        b=Wf3/9yxAQU/CTErVZxPQLf2rFdRjNjD/Ln+0m9NXZ4+mZgn86PUPxDGgKwX1lnAaAl
+         pUVQHLe77cIILur4apKom8QMiDC9Gf4NSm5SFTxCV1MqAonxq/M87D+zWimYzY5qYj9U
+         GDT4NHVBJKPZ8XRU6muFYV5/o2DvWpp1WxDyrxUVPkU7EuXtO2ijZQgIVTW/GZ7JO7IT
+         jcxvXjqTV8PMHiAXiutiZwhtH58pliU4GRhx4IbQO39HvBuHrCEXf8oQ2g57hW1TJIWK
+         8q9kVXjipO0BwpO5gkWjsQ/yPhf+9KrJfm3kICJGtekTdeaWPzgH/8PqrEHLdAQHJVNI
+         mKIw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798526255; x=1799131055;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=AdRo7uIMdC3dGeeVANEthsmkgNLYvpGTwxVGikZnKfg=;
+        b=pukYFyL/rsRJtECG4oH3mNt7CdwQpjhWECiehdefs6Rad5vxXgsH+t5K4FiZMXnjdz
+         jSrNWmgspEETR2pU81eEyQG2BmfK2luPqn+StgSw33DZWjmNPzOVAk5rxxG9rBHBRBqK
+         YEN2Ekxwey5HiiEX2FafhmUYFZi4nkiJrEVu/VAmD1EHj3fmgn98AS86PtEWVVXihQnX
+         VCCEgHq5QVbVPNvITSNYVFdlDtO82BTUHZoWnFA9CVfAxtVsC+c1uguhRLVS2YMbXr4O
+         VM2/T0fAbKxwxTdEClZilMLnCip47cUgHzUPivt/sTZAmzCFPdIaz5GQEYZEJWfOREXC
+         fxiQ==
+X-Forwarded-Encrypted: i=1; AL+hErHT+vl3BHueF1nXD/V7DmdF4Nqp/S+n+3munIH66eYFsx1EFrTSTf33ZOG6YFTDjfqQ/xkailY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHmpGZquAMBS3wixzKTLbVu6/4tOXxEhMj+x0um8xNNBWs1GDtK
+	peqswWU4vqE+V647I119PdZQCc/zN9QUC6qDfgQv7kQgYcQ++/sXC/RO
+X-Gm-Gg: AZFdTZfyXDpQPMgJAp0k2cgNtXqIVT815qmpVa2regEiLzsdQVlfn4CSjve2cfdBzg+
+	1oY1dogJKkP3iNSfhymPGqu9bKS9qXyCnk9mXHXZ+qGGvYMwMzcwbgKwVXVVaDfKvK13NKL+/r4
+	m3YB+sKO7sH6tEPjSNEUhW1nUxRHcZpAQEhavUbGbOzw70K2M/ZAhAWosovqKd4eKSxSgaWR6j8
+	j2OB8hlHwiFnAuYZRjuIcRD38iT9wMhgBW2Pk/Fh+veB0p3Gpam/UXJPODZ3Joybig4xcfVIijX
+	JT8ooYmN+SvkXRZnH9aq48Gh989QYZGLpkapgGv1frYq6+dYLN8wTPyi347+TpwmxWZG/BvgO1w
+	65BkJQbiS3bgld7B7ZTpLD/rOOHYYRkpye0mxfv9NYqgS6b7ymwDJ8N6PZj9Afx/Ydh6ukIGRrF
+	a3t5ToJSbYMHBKzHS6sq3OCWnerA6LI9eEn7p6CrzX4pJjPmcGrM25Lb7U62Rz6wte0EV6TVueI
+	x5Zb4c0dOKC/j7eGCklFFzBwPuDoScTQHenm8BSy+ut7e1pvk3f2e96S1+ZhywREvy5jXzo82KP
+	byrnxXQ+c54uNLBuhyycTB3lPo9j/qiPmJ9WPHOkORMy9s/8f3kvkUrdX8U8EfKiOmpoC7cdqHA
+	KohwF0TOdoQZ149Aavjxq5HzZPQNtPwI0SWZd3BuNMgnH7Pj3SU9Tzn+CTc96Nd2S6Uue05U/Xt
+	7oZip2OQuN8d39Jj14P7D9S98iFlz/v+E59AoPaiIsFnjYSBH1qmyPJIFH5237O9CzZgk=
+X-Received: by 2002:a17:90b:180c:b0:3b4:a923:a4e1 with SMTP id 98e67ed59e1d1-3bbbb9da875mr17088680a91.54.1798526254751;
+        Mon, 28 Dec 2026 22:37:34 -0800 (PST)
+Received: from spark-da2e.tail8e743c.ts.net ([211.105.22.106])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc95d30c93sm8796498a91.12.2026.12.28.22.37.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 22:37:34 -0800 (PST)
+From: Jinmo Yang <jinmo44.yang@gmail.com>
+To: ping.cheng@wacom.com,
+	jason.gerecke@wacom.com,
+	jikos@kernel.org,
+	bentiss@kernel.org
+Cc: killertofu@gmail.com,
+	dmitry.torokhov@gmail.com,
+	linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jinmo Yang <jinmo44.yang@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v3] HID: wacom: serialize mode changes with device removal
+Date: Tue, 29 Dec 2026 06:37:24 +0000
+Message-ID: <20261229063724.61200-1-jinmo44.yang@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261005035912.910925-1-jinmo44.yang@gmail.com>
+References: <20261005035912.910925-1-jinmo44.yang@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,105 +106,143 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261228-iouring-waitall-v1-2-102f3c6ab40c@dz.ax>
-References: <20261228-iouring-waitall-v1-0-102f3c6ab40c@dz.ax>
-In-Reply-To: <20261228-iouring-waitall-v1-0-102f3c6ab40c@dz.ax>
-To: Jens Axboe <axboe@kernel.dk>
-Cc: io-uring@vger.kernel.org, David Zhuang <i@dz.ax>, 
- stable@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798525566; l=3043;
- i=i@dz.ax; s=20261229; h=from:subject:message-id;
- bh=c5lXiMTQkzOhW25LUu7Q67Ruwry8RDsifF+v+hbzYdc=;
- b=2lfrSYWJNAVDEIR43hHBgPoJiuLdytUmDTjqPzAwwxYMgxdWFoEhapU1HpK72klIRadeV6i+R
- ndF20u/Ts4TDsBMfMUyi0EyKLeU1KRejo8/G1AmQoneRGLVziAuB8WU
-X-Developer-Key: i=i@dz.ax; a=ed25519;
- pk=TtanTREq5cWOG+6e8sZXtulzH2BkVckrxTxQ7i9Wna4=
-X-Endpoint-Received: by B4 Relay for i@dz.ax/20261229 with auth_id=2033
-X-Original-From: David Zhuang <i@dz.ax>
-Reply-To: i@dz.ax
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: David Zhuang <i@dz.ax>
+A mode change on one interface stops and re-registers both the pen
+and the touch interfaces. Removing the other interface only cancels
+its own work. The worker can therefore keep using that interface
+after HID core releases the driver's devres group.
 
-With MSG_TRUNC, TCP and MPTCP discard the data instead of copying it and
-don't advance the iterator. If such a receive also has MSG_WAITALL set and
-comes up short, the retry uses the iterator as it is and asks for the full
-length again, not just for the missing bytes. It discards data beyond the
-requested length, and if there isn't enough of that, the request doesn't
-complete.
+KASAN reported a slab-use-after-free in wacom_mode_change_work()
+when removing the touch interface after the pen worker had read the
+sibling pointers. A reference on the HID device alone would still
+allow the driver's private data to be freed on unbind.
 
-With 4 bytes queued, 6 more sent 50 ms later and a length of 8:
+Serialize mode changes with the entire removal sequence. Taking the
+mutex after hid_hw_stop() would allow the worker to start the device
+again and rearm init_work behind the removal path's back.
 
-  recv(2)               returns 8, 2 bytes left in the socket
-  IORING_OP_RECV        doesn't complete, 0 bytes left in the socket
+Disable our own work before taking the mutex so that we can wait for
+a running worker without deadlocking and subsequent reports cannot
+queue it again. Check for missing shared data in case a previous
+attempt to re-register the interface failed.
 
-Advance the iterator before the retry if the protocol didn't. This doesn't
-change receives that copy the data, as the iterator is then already where
-it should be. AF_UNIX and AF_VSOCK stream sockets do that even with
-MSG_TRUNC.
-
-IORING_OP_RECVMSG has had this problem since the retry was added.
-IORING_OP_RECV got it when it began to keep the iterator across retries.
-Before that, each retry set it up again with the remaining length.
-
-No application is known to be affected.
-
-The problem was found with the help of AI coding assistants (Claude Code
-among them), which also wrote the reproducer, this patch and the
-changelog, and tested it.
-
-Fixes: 7ba89d2af17a ("io_uring: ensure recv and recvmsg handle MSG_WAITALL correctly")
-Fixes: 4a3223f7bfda ("io_uring/net: switch io_recv() to using io_async_msghdr")
+Fixes: 4082da80f46a ("HID: wacom: generic: add mode change touch key")
 Cc: stable@vger.kernel.org
-Signed-off-by: David Zhuang <i@dz.ax>
+Signed-off-by: Jinmo Yang <jinmo44.yang@gmail.com>
 ---
- io_uring/net.c | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+Thanks for the review, Jason. I've rebased v3 on HID for-next and
+used disable_work_sync() as you suggested. It prevents requeueing
+during removal, so the second cancellation in v2 is no longer needed.
 
-diff --git a/io_uring/net.c b/io_uring/net.c
-index f3a72b635..0474471bf 100644
---- a/io_uring/net.c
-+++ b/io_uring/net.c
-@@ -176,6 +176,19 @@ static bool io_net_recv_retry(struct socket *sock, int flags)
- 	return sock->type == SOCK_STREAM || sock->sk->sk_family == AF_ALG;
- }
+I also implemented and tested a shared mode_change_work. As you
+anticipated, the changes went beyond moving the work item. The
+worker releases both interfaces' input resources while it runs,
+so the shared data has to outlive those resources. Removing one
+interface must also leave the work item available to its sibling.
+My prototype held a reference per bound interface and drained the
+work only when the last reference was dropped.
+
+Keeping the shared data alive across mode changes also meant
+deciding which state to preserve. I saw two regressions in UHID
+tests of that prototype.
+
+- After I reattached the touch interface, it was back in direct
+  mode. An auxiliary interface requested indirect mode, but the
+  worker was never queued because the shared request still said
+  indirect. The duplicate check needs to account for the mode of
+  the interfaces being reconfigured.
+- After I muted touch and removed the interface providing the mute
+  switch, the re-registered touch device still advertised the switch
+  and ignored touch input. The driver needs to track whether any
+  remaining interface provides that switch.
+
+Both cases worked with this patch. The driver-wide mutex can delay
+removal of an unrelated tablet during a mode change. Would you be
+open to taking the removal fix now so it can be backported to
+stable, and discussing the shared worker as a separate follow-up?
+
+I tested with UHID, KASAN and lockdep in x86-64 QEMU guests. With
+a test-only delay after reading the sibling pointers, the unpatched
+kernel hit the UAF in 3/3 boots. The removal test passed in 3/3
+boots with this patch and in 3/3 with the delay moved to just after
+stopping touch. I haven't tested physical tablets or older kernels.
+
+v2: https://lore.kernel.org/r/20261005035912.910925-2-jinmo44.yang@gmail.com
+
+Older trees without disable_work_sync() need an alternative such
+as the two cancel_work_sync() calls in v2, before taking the mutex
+and after releasing it. Trees without guard(mutex) also need
+explicit locking and unlocking.
+
+ drivers/hid/wacom_sys.c | 31 +++++++++++++++++++++++++------
+ 1 file changed, 25 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/hid/wacom_sys.c b/drivers/hid/wacom_sys.c
+index 5bacd016c686..069cf87b33aa 100644
+--- a/drivers/hid/wacom_sys.c
++++ b/drivers/hid/wacom_sys.c
+@@ -789,6 +789,7 @@ static bool wacom_compare_device_paths(struct hid_device *hdev_a,
  
-+/*
-+ * With MSG_TRUNC, protocols like TCP discard the data rather than copy it, and
-+ * leave the iter where it was. Advance it for them, so that a retry asks only
-+ * for the bytes that are still missing.
-+ */
-+static void io_net_recv_advance(struct io_async_msghdr *kmsg, size_t missing)
-+{
-+	size_t count = iov_iter_count(&kmsg->msg.msg_iter);
-+
-+	if (count > missing)
-+		iov_iter_advance(&kmsg->msg.msg_iter, count - missing);
-+}
-+
- static void io_netmsg_iovec_free(struct io_async_msghdr *kmsg)
+ static LIST_HEAD(wacom_udev_list);
+ static DEFINE_MUTEX(wacom_udev_list_lock);
++static DEFINE_MUTEX(wacom_mode_change_lock);
+ 
+ static bool wacom_are_sibling(struct hid_device *hdev,
+ 		struct wacom_hdev_data *data)
+@@ -2879,14 +2880,23 @@ static void wacom_remote_work(struct work_struct *work)
+ static void wacom_mode_change_work(struct work_struct *work)
  {
- 	if (kmsg->vec.iovec)
-@@ -1192,6 +1205,7 @@ int io_recvmsg(struct io_kiocb *req, unsigned int issue_flags)
- 			sr->done_io += ret;
- 			/* msg_name and msg_namelen are filled in, leave them */
- 			kmsg->uaddr = NULL;
-+			io_net_recv_advance(kmsg, min_ret - ret);
- 			return io_net_kbuf_recyle(req, sel.buf_list, kmsg, ret);
- 		}
- 		if (ret == -ERESTARTSYS)
-@@ -1365,6 +1379,7 @@ int io_recv(struct io_kiocb *req, unsigned int issue_flags)
- 			sr->len -= ret;
- 			sr->buf += ret;
- 			sr->done_io += ret;
-+			io_net_recv_advance(kmsg, min_ret - ret);
- 			return io_net_kbuf_recyle(req, sel.buf_list, kmsg, ret);
- 		}
- 		if (ret == -ERESTARTSYS)
+ 	struct wacom *wacom = container_of(work, struct wacom, mode_change_work);
+-	struct wacom_shared *shared = wacom->wacom_wac.shared;
+ 	struct wacom *wacom1 = NULL;
+ 	struct wacom *wacom2 = NULL;
+-	bool is_direct = wacom->wacom_wac.is_direct_mode;
+-	int error = 0;
++	struct hid_device *pen, *touch;
++	struct wacom_shared *shared;
++	bool is_direct;
++	int error;
++
++	guard(mutex)(&wacom_mode_change_lock);
++
++	/* A previous mode change may have failed to re-register us. */
++	shared = wacom->wacom_wac.shared;
++	if (!shared)
++		return;
+ 
+-	struct hid_device *pen = rcu_access_pointer(shared->pen);
+-	struct hid_device *touch = rcu_access_pointer(shared->touch);
++	pen = rcu_access_pointer(shared->pen);
++	touch = rcu_access_pointer(shared->touch);
++	is_direct = wacom->wacom_wac.is_direct_mode;
+ 
+ 	if (pen) {
+ 		wacom1 = hid_get_drvdata(pen);
+@@ -3004,6 +3014,16 @@ static void wacom_remove(struct hid_device *hdev)
+ 	struct wacom_wac *wacom_wac = &wacom->wacom_wac;
+ 	struct wacom_features *features = &wacom_wac->features;
+ 
++	/* Our own worker may be waiting for the mutex. */
++	disable_work_sync(&wacom->mode_change_work);
++
++	/*
++	 * A sibling's worker can restart this interface and rearm init_work.
++	 * Exclude it from hid_hw_stop() until wacom_release_resources()
++	 * clears our entry in the shared data.
++	 */
++	guard(mutex)(&wacom_mode_change_lock);
++
+ 	if (features->device_type & WACOM_DEVICETYPE_WL_MONITOR)
+ 		hid_hw_close(hdev);
+ 
+@@ -3014,7 +3034,6 @@ static void wacom_remove(struct hid_device *hdev)
+ 	cancel_work_sync(&wacom->wireless_work);
+ 	cancel_work_sync(&wacom->battery_work);
+ 	cancel_work_sync(&wacom->remote_work);
+-	cancel_work_sync(&wacom->mode_change_work);
+ 	timer_delete_sync(&wacom->idleprox_timer);
+ 	if (hdev->bus == BUS_BLUETOOTH)
+ 		device_remove_file(&hdev->dev, &dev_attr_speed);
 
--- 
-2.47.3
-
-
+base-commit: 2bab49aaaa1c97aa7bb5a8ba8cbf80d2019981f1
