@@ -1,79 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.49
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798555480;
-	b=lPjzokI/Nd0Xxy22LJb/NgGfRtgAPGi9CkSDG3ehUZ+j4FUzGPkn2x677KzGAcxqNdQu
-	 r6DajmkBLs9MqIkRU6fkz8QbJcOgtcnOpKWdpI14OzQhoF+oKBG5awQ7r/fGmBJgbX68v
-	 3KMsv7pJU5RgH2YZ+FV6rTAw48BzoKOoxp8J1F+DjSx8ao4EocoG6HdOtRrRxTciQdhqe
-	 CzasMU7R+EsJkBYbthXkDHUNdfYDAShWBLontS1yJRfjl12GI2Ex3DI4rxr07g95p88k9
-	 Rrx7CgyOEV4SdewzcrlebUf5vAxT059CE6J8lPLYgFX+FwO0Ofa+UgkWoZMXA+Gne9Q==
+	t=1798555684;
+	b=zvZ0FJQwMGYCOxRLBpyGI+xWSTIyFDvKbM/Ceyt3kpJmsoYDVTdHzAvdFR4rdg6G4Pj0
+	 RTO0e//+hTR5Jafmu8tXwsJAeQ8VR8FsJIvBxzAmcr2rWXWUIorCSzzUs3OYpuaHUmxbW
+	 t8/DhRMOvZjk4kfarGTNmjEywkj9L6eA3v7dhGo9KRSn9F5QNG6MFZ9njZUw146cVDfyB
+	 VUXAUNrNxZdv7VLljG1JxgQPqRtqOLke8NMCv2CLSYiTjCJdSFDk3KjAj7XpbYN+KZHSh
+	 WT/+6JGXqQfbPsTcCB519UCrqzBH5Gu1nLHW/aU3bkY8HaOih8sEWnnwRiBOAJUoTDg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798555480;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=TZ+jStLgjKfi7cA0/rcwpu4QGerFEcH7bKcyZQBsEo4=;
-	b=gwrT2Def6jOmMtmBVIgrPcszfeBGdU04J5eKwmXN0ZNyQj/u1sKLPG74F0izTVQ8ILFS
-	 f+g0K7E/dAwLqjLC07JfzpONd1skBJ9ncoxNFiTMdgmFIbNp+vl231k74Hm1Kah3PpU/j
-	 9gGLgn2SS6m66+ZinOaJrpnB/EYrI6r8010QEOiT96nrVah//DwjDSad41qqTpHrdRogy
-	 J9bjUlsCeraXRJEcXWNmEWS2mbULTRxTSZORUAlqxERNlEPVoTFIaDnatGvhMPFAQak8D
-	 NW+mR+LgHfUJiX2kUVNW8vLWgSNcjf4mjdHNMbWQlGlHzgoqzjVLpxPJQDDtjaPvSew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798555684;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:MIME-Version:
+	 Received:In-Reply-To:References:From:Date:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=TVST2e8192XG+I+p1XLqxeTHJxupa/Hz1sTjgZBgarA=;
+	b=DTPwXOokM62roNVa2/GK+IwTgIhmpeu7ASq3b+bVNwV8Scnwglw/Ag5EPBWe7V6j4vUa
+	 Qd2PtCaAWZgJrzqfv3TM1CSRqxgLKwp9QoAWV66CBUGJV8xpJ8gTRopvsIJhoKW/FaD3G
+	 CxB5qCwfVJGMi7PpyG6GSJ+rXmLyyafxJxD3ibhvUaIq27o6nNwfqv8YKot6xLqTZcnu+
+	 cCPAJyEp2jFTu8k0ZHkaNSDui9qEQSiQvORjtRusD7YP3Zdbqpj2tKB5Uem1AoFjO7M7d
+	 2RsfLPdAPgAWfCtiZWwPLK8BhSICg6OcEVJprkTxl6MK5w2n7B1kgBbapYRKxYVGIGw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WgLrmhQJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EB89606A335;
-	Tue, 29 Dec 2026 14:44:40 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WgLrmhQJ
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798555480;
-	b=f5/64mSrrPFIYR7KdG332sHCIeWezTHMpYOxrz3vWti0AwC1wNX9e+PmyRjRr/wyvjUZ
-	 wb2uvoWDpWCc+XJY6PtQe8dbNRBfkaccRd0ikFenwq2TCCaUydjEan+epCfi0F6CeYgdg
-	 W11+GfZC7AJYvldrgSJrq4ojxya/xvPygO8Z4tSkDYtLT4D/cQC0JKWrdR9RbcXM89yW2
-	 cg0uI1aBR8AC2i/Xyzrcwhtn1KJbH4TOMsZsSh/ScQs/FYdWD9DW0ZVZQypV1G49zKUSR
-	 0uiF1ucJOXYx0ga/c2wI4LKv1FWeRmbjR019aItQ2mQOGS+vPZmdElemX5qwdUP51uA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798555480;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=TZ+jStLgjKfi7cA0/rcwpu4QGerFEcH7bKcyZQBsEo4=;
-	b=HOGoUjKSqd73zFeHlY4CKqO8w4eqqbRUUyQqyRuuv9K+j55LiQ2eOkYb/iJFQhWM4aN+
-	 Bl3QHFfyeM+doC7JmIID9JNg4eNZ8CQLLc66/2UMgW5Z9TCDk+clfvttiWfyGGa42r7G2
-	 pfvjqN6xWGeo1OUZSsQoekTbXqJHJ7+FojcSrD7qUy5uY+z95oqdWYx/qVwkmWqaUdTPe
-	 snFCUD9h9UrR5D6At+tI8aLmAMHIXcm/GuW/L0ZfrWbEbIyWkIlSzm0mGJSTRi90SWyxv
-	 N9AvVMwFR+AQZffcOp63bo+campD1Q3/KSnWKxaIOjdfLJWPAJai2e/MimTWkYJtR7A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=certik.com;
+	spf=pass smtp.mailfrom=certik.com;
+	dkim=pass header.d=certik.com header.i=@certik.com header.a=rsa-sha256 header.s=google header.b=EXWOJJFX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.49
+Received: from mail-ua1-f49.google.com (mail-ua1-f49.google.com [209.85.222.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 10A561F000D9;
-	Tue, 29 Dec 2026 14:44:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798555480;
-	bh=TZ+jStLgjKfi7cA0/rcwpu4QGerFEcH7bKcyZQBsEo4=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=WgLrmhQJAaMyKtTQaLUkxol4kQ95bTHoO4/ag1QiA9LNAL/mXOgaVv681kW/ZkxH+
-	 hvqK4nKqCku32OP96JYpI2f/rrZjNPQElnY7fIbMfVNvbEPnSf1M3wuykV30camLLt
-	 qQpBLQAZKR+mKnM9ge4x1JTFpot40QKQ6tOVbK+3zFV2b2rkVeDvFSV1fVDBGLrKy2
-	 QTKxL/AimzpF4HQwybdoF+3V4BZnQeZYR+CbpxaWMZ2TjU9wgYch4TWAK+uNQfoZw2
-	 6XC6gkkpixXGjeTDRzo5OInwyBuBueyxKWuTqpZ2nRX2F3WI7FevXi80XR9QZYkOyN
-	 /SDF7vQtLRlsw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9511A586D9;
-	Tue, 29 Dec 2026 14:44:39 +0000 (UTC)
-From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
-Date: Tue, 29 Dec 2026 14:44:37 +0000
-Subject: [PATCH v2] usb: gadget: uvc: do not make configfs attributes
- world-writable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3D1F606A335
+	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 14:48:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3D1F606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=certik.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=certik.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=certik.com header.i=@certik.com header.a=rsa-sha256 header.s=google header.b=EXWOJJFX
+Received: by mail-ua1-f49.google.com with SMTP id a1e0cc1a2514c-9a3aee48916so2284472241.3
+        for <stable@vger.kernel.org>; Tue, 29 Dec 2026 06:48:03 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798555683; cv=none;
+        d=google.com; s=arc-20260327;
+        b=FKxbP7NSni4fePNVvp4Z5zYDgcGpN1DoibUKkvmsBvBqLjav4K3XX4yLjkeqG4k/1a
+         UUJ2W5XvlivK4r7aFPhffvOxgGluDZUUCiizjTq+AF2x+m1N1ttAJVRVmDhfs7Gc2g1J
+         XkdXD0PJ6mzZc0/2FkWQMZcGCBNNvDm+bLrlVKDX2s/MAW82SXrjupczJwpAfhMZ9EZR
+         LC58ri4cYh3zOUV89/AT1SUw7cfkI/c8b5sCNUu2wsBu8fhLCFcvlIq+EAyN1C1iP+cn
+         laNU0RuaG28CZAd5MpF2xNtnKW5xpQ6ao+cVhnv44rGHvLScxxAkCQECqNdubMCyRQeE
+         FBRw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:references:in-reply-to
+         :mime-version:dkim-signature;
+        bh=TVST2e8192XG+I+p1XLqxeTHJxupa/Hz1sTjgZBgarA=;
+        fh=SowBOt2ixz1QM9j8L+QCJ0ktek/G4BeRdJMrT6UFxsk=;
+        b=ezyCoXldkMGe2pQMcKACDHG4t8Kac+N0c8eG6y9xDFv12qeKVgw6+2gL++Bpi7woNZ
+         Jtmksk09OJhfOzowZmU0xI1C5w+X1s3W195Sb7CRVmVk3wpXqPE+Wh7xDnMb+1x2RsaK
+         NKil54g+T1M21a0P2VQ3cxhdcAmSkG/h/7Xxpb48li2rvOiR7uxDte39hXBeoqNeZVkE
+         SAI8nSmugd2xf7SBfYD1Kv0/WmKV+7EE2VY8jxsz7YFsUqPLSPCOv/kYqV4qKmA7rWD+
+         K2i6vOSiqXMyBnKbfFhpbOMYQODaIxt2OFrG51liWRBDcmn+rawp9xaVKzPbZa03Gmcr
+         CkNQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=certik.com; s=google; t=1798555683; x=1799160483; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=TVST2e8192XG+I+p1XLqxeTHJxupa/Hz1sTjgZBgarA=;
+        b=EXWOJJFXv5heU/YaPsSRBLZtNBnrxX2IzYcGaHW9amQbAe5/6jahO3yitFY78zxPvQ
+         9a8zYu+OlPw/iRk8VSJORnUhvBSJqlxwhmayXRp1YTUUJukbUsBQ1k4ns2NIPXGR0xrX
+         U160F+WPO4akQOwHcZo0aAGkaEbg2o8lqWjSY=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798555683; x=1799160483;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=TVST2e8192XG+I+p1XLqxeTHJxupa/Hz1sTjgZBgarA=;
+        b=xgP8t3P2fS/v4v6vyEoqEUj8JzIqGNTx5Dx3xRb0AIruyttYI7UOSyUDkPA6pLGVMW
+         Bj9XjSPgbYLBoFAMQ3chZrE7LPAJb2fRBqauCCAjVw6Gg1HnBgcBXjyNjZUwZG23G+Pm
+         p6Hl4lG6Ug5EnGYeCrkCP0yH/7RCQevZcAI8A6XdSV4/WlWOySns+mlCQGfD3nDyvbgU
+         UGxdOjf/kSk1eZCQMDa0r3CXcYBif7EgJOT0GUz/rFJ3zNV/UiE+KcqnIZMxaqSLSsP/
+         fIQP5Uli9r6EJ/gynMO5VHVtICyV0N+m3L+dpQPhuW7znTZfHfXMnUCB+N1p+eNiexnb
+         c/Rg==
+X-Gm-Message-State: AB4q+uHpnJUMDpWP+64uOyjBesIRKPcc3EsPOuSQaI9/N8yhZDCiq74E
+	N8Bz52x5rXV/0X8LT9PhXn48D4+Wt11cXPS+9DsXmSMqBrjHnZynsnMMT6L6yMqZBWJ/Jg2Ijpu
+	pVmGCGv1sV2+dNBmA1/NUe2YiTq1URUQsXoTC7Xcybg==
+X-Gm-Gg: AZFdTZeOZ915uzQnAGmhaIz9LuPcQSkUk1WAl0uKnV+6u3t6mpX8XNhp3AqrC6H/P3G
+	pfnvV0RBxr/QBhAZvu+4Y9ZezaTo5UA1dUcd94R539zI9cuNLUf6wO9PCS3s3FHGkJPSW9fQgE6
+	XH8ELNV9luppETHFfln1RcLGRnIGaBCVmcQ8OwcK5PHjI5bV2hxqvZ62Qadm7XqtYK5maFIMgnf
+	Syq6fvw6HWiROzmp+SWQMmhP93QXOrJIoLjBT4N9EC9okoEOg+0zSaX6xk9fAvASVVAJC0KWNnI
+	wFkKFgtHcYCpfA0yX8udS8kXi2hFxxMUpez54R27aEPkZI0mckMDAXCh2JIk1bsGTF7jHUYRYjG
+	WducDa6MsoLfzTtA88J/mDd/+8/wfXTvchKS8QIZ2YyYzPEpSQrZIMDxW+sDELQ39TK8WbieDhG
+	GNjy652ut+Wj9Y/E5oBfuzGmI+tL39Km2gpGqoRlXeVPpjcQPNYQ1ArbcBPMi66YarFc28N4COV
+	eql+mEZAKmadElmmZw7lhPRcFeJXXVy4PLiu+z1R+A2/rkhcANB48FXSJ8=
+X-Received: by 2002:a05:6102:2914:b0:7dd:b2b7:39e with SMTP id
+ ada2fe7eead31-7ddc0057937mr6964280137.14.1798555682704; Tue, 29 Dec 2026
+ 06:48:02 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Tue, 29 Dec 2026 09:48:02 -0500
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Tue, 29 Dec 2026 09:47:50 -0500
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,93 +105,39 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-usb-uvc-configfs-perm-v2-1-c2dec0c803ae@jamessawyer.co.uk>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNQQ6CMBREr0K6toQWRHHlPQyLUn/hY6Ckn1YJ4
- e4WPICZ1Utm5q2MwCEQuyUrcxCQ0I4R5ClhulNjCxyfkZnMZCmkzLmnhvugubajwdYQn8ANvMn
- BZJmpzFVeWNxODgx+jt9H/WPyTQ963s/2Roc0W7cc4iD23j9HEDymKotCq0Kdhbn3agAi9V7Ap
- dqm/sXqbdu+JQhf0dQAAAA=
-X-Change-ID: 20261223-usb-uvc-configfs-perm-b3ef00f9f827
-To: Neill Kapron <nkapron@google.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Keisuke Tsukuda <tkdkei@outlook.jp>, 
- James Sawyer <james@jamessawyer.co.uk>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798555479; l=2491;
- i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
- bh=5jSrONUWnIac9gM3jTmUmXKohkukWuxXXzfaoVsHaYY=;
- b=RoF1in6AhV99nvCrCMmXnQqypjqLXRLSUaAso7hURjqjH8pvMhOtFD2ouFfn0HAiXubGUGCdc
- ZY1g1xnI9SWD7SPMkc+yG/tYxRfawZ4291jsRqyhCPBOtar1a2uKk7D
-X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
- pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
-X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
- auth_id=1733
-X-Original-From: James Sawyer <james@jamessawyer.co.uk>
-Reply-To: james@jamessawyer.co.uk
-Content-Transfer-Encoding: 7bit
+Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
+ Tue, 29 Dec 2026 09:47:22 -0500
+In-Reply-To: <azOmJxDvmbyOFVke@kernel.org>
+References: <2026110450-golf-tricolor-c37d@gregkh> <20261206-slab-66c-v1-1-2eb068a9f5c6@certik.com>
+ <azOmJxDvmbyOFVke@kernel.org>
+From: Dickson Wu <dickson.wu@certik.com>
+Date: Tue, 29 Dec 2026 09:48:02 -0500
+X-Gm-Features: Aa3M54pelavpjcfW8uJY7-tis1leDsuQpRcxp5Im7BV3i6mxQ5zA39SsVgRJIOw
+Message-ID: <CAFaZ9eozobZMQe0S-X5zwdX7_5w1a8wBApy8KpD-P4SrSCHunQ@mail.gmail.com>
+Subject: Re: [PATCH 6.6.y] mm/slab: sample slab_state once in kmem_cache_destroy()
+To: Harry Yoo <harry@kernel.org>
+Cc: stable@vger.kernel.org, Imre Kaloz <kaloz@kernel.org>, azpijr@gmail.com, 
+	Vlastimil Babka <vbabka@kernel.org>, linux-mm@kvack.org
+Content-Type: text/plain; charset="UTF-8"
 
-From: James Sawyer <james@jamessawyer.co.uk>
+On Tue, 29 Dec 2026, Harry Yoo wrote:
+> What motivated you to backport this to v6.6, did you encounter
+> a real issue (without prompting an LLM to reproduce) this backport
+> will resolve?
 
-Commit 27681abc4295 ("usb: gadget: uvc: fix permissions of configfs
-attributes") restored write access to the UVC_ATTR() attributes with
-S_IWUGO instead of S_IWUSR, so every one of them has been mode 0666
-since. configfs directories are 0755, so any local user can rewrite the
-descriptors of a UVC function that root has set up but not yet bound:
-the control header, the processing unit, camera and output terminal
-fields, and the format, frame and color matching attributes. The host
-sees the result the next time the gadget is bound.
+No, I haven't hit it on a real system, and I didn't reproduce the race.
+I sent it because of the "FAILED: patch ... failed to apply to
+6.6-stable tree" mail for this commit [1]. The only real sighting I
+know of is the sparc64 one in Imre's changelog.
 
-For example, on a stock 7.0 kernel with a uvc.0 function created by
-root:
+> The race has been there for decades and I don't think it's worth
+> backporting this proactively unless we could observe this in the real
+> world.
 
-  $ cd .../uvc.0/control/terminal/camera/default
-  $ sudo -u nobody sh -c 'echo 0 > bmControls'; cat bmControls
-  0 0 0
+Fair enough. It does have a CVE (CVE-2026-142796), so 6.6.y will still
+show as affected, but I'm fine leaving it out. Please drop my patch.
 
-Use 0644, which matches CONFIGFS_ATTR() and every other configfs
-attribute in the tree. sysfs rejects other-writable attributes at
-build time with VERIFY_OCTAL_PERMISSIONS().
+Thanks,
+Dickson
 
-Fixes: 27681abc4295 ("usb: gadget: uvc: fix permissions of configfs attributes")
-Cc: stable@vger.kernel.org
-Tested-by: Keisuke Tsukuda <tkdkei@outlook.jp>
-Reviewed-by: Keisuke Tsukuda <tkdkei@outlook.jp>
-Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
----
-Found while auditing other-writable kernel interfaces with LLM
-assistance; reproduced as uid nobody on a stock 7.0 kernel.
----
-Changes in v2:
-- Changelog: the streaming header attributes are read-only and not
-  affected (Keisuke Tsukuda). No code change.
-- Add Tested-by and Reviewed-by from Keisuke Tsukuda.
-- Link to v1: https://patch.msgid.link/20261223-usb-uvc-configfs-perm-v1-1-19644ca4a51f@jamessawyer.co.uk
----
- drivers/usb/gadget/function/uvc_configfs.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/usb/gadget/function/uvc_configfs.c b/drivers/usb/gadget/function/uvc_configfs.c
-index 70a1415ea401..1f58291eb23d 100644
---- a/drivers/usb/gadget/function/uvc_configfs.c
-+++ b/drivers/usb/gadget/function/uvc_configfs.c
-@@ -24,7 +24,7 @@
- #define UVC_ATTR(prefix, cname, aname) \
- static struct configfs_attribute prefix##attr_##cname = { \
- 	.ca_name	= __stringify(aname),				\
--	.ca_mode	= S_IRUGO | S_IWUGO,				\
-+	.ca_mode	= 0644,					\
- 	.ca_owner	= THIS_MODULE,					\
- 	.show		= prefix##cname##_show,				\
- 	.store		= prefix##cname##_store,			\
-
----
-base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-change-id: 20261223-usb-uvc-configfs-perm-b3ef00f9f827
-
-Best regards,
---  
-James Sawyer <james@jamessawyer.co.uk>
-
-
+[1] https://lore.kernel.org/stable/2026110450-golf-tricolor-c37d@gregkh/
