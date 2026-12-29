@@ -1,105 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798533919;
-	b=Z9u3fcRAUeYtBZ9e7cPcKcyJ8STSvdG2GVZtrFH4pIeBmft7JcOm/fZNJzW0mvOwqa8k
-	 QaOkmUq3Z/VWz7eziNfje9yM7UhW/OIMMyCN/+iw031ee1gA8AwpsKTex0MvHp1d1XLHo
-	 1EGFdtOj1GKZx9nj5fI9vcW6iCDyyjkn7zLl5mpiuWE4jljx8dA4Fk4rcpMzydK0FO1E4
-	 MsTir5JPvhDh8CZ7baCLXOhs9PdxNqNjcawFB7ZDVaDupS/pmgvD+jZpU2z4m4n0XE17c
-	 fOLudO7gHhdaoyGtcHR0pPOLvetCUgCQXjS3ZHo47a7mZfCbuM/myUgo/eXR6dIwRjQ==
+	t=1798533976;
+	b=v1odaI0oa2MKk9FTJYo0SgWdYsSRYYepb4ZequX1+90YSRmkMv23yQi4F+rrEsSsLJBq
+	 mQqHYWcQ3vaHBwJqunSqMu+Svkc0vdROGzZ29yWp21MQXKEklO718rWE+i1NQXDdlivIV
+	 piuSzpUSBIzV3FNesmwmu2bgWUaMz6kjtn4SlqCnS6KhdJ+/PTdc8e66v7sy4Y+c01c+W
+	 J7ylDNjpq/GfvjvNFqI0L2N2OvrX2OKD2uL1NI96N9tRa/z2sxpddFwmNOqWHfVY/8DGP
+	 Ir8xDxKVTLpwKxoIU7YxsyXOIcO00QtqCjxkwdC7Ki9tmKLj768T1z0pQOhLq2MJZkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798533919;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798533976;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=BhKBrToThTOc62I5I6VJkplmqPWga9MYPU33ALV1N/Q=;
-	b=VCp9z2ZZ2Lhiffku2ztR8vZ9BoqAd4w4VJk2TavdpCrnq1YM53TYTsFGanZ+uomnCi8S
-	 /zgT6P7ruq51gJ3Oyv0lzvhCZtfgFq44VJniik3ZQw6jfQ3brNkP/v9kWAVxBZ70kkEk7
-	 8o3zpiUQUSSenMjeAXu/wMdI9UdK9ZoEC/ov7XpSvRaKvPqi8B/2mG112O/wiv+yiRxb1
-	 6r2+fLJrSiZUVYPUNSrF8liPZNTvEPWjveVf5b3SNSr0jx0qRj4wvCo46yBfk/u1EclUa
-	 WXuiVKp2zvlEriOUKlIqfUY88cfUzax6kndtO1QZY3bGCphgFSk4VoddE8Kt7bZytDA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=MDEgoPepVd9ih3nUNExmKfHnJwrNRTiwVopGVjGuam4=;
+	b=Imn6HVjdtGbA5TVCa9nFnuHuIScgH7YO7hGNZPBrkjyvG1KN0S+c2LyHopFRzGvudRT5
+	 nUk8qof6Vs6BwX9eu8K444o8DMY8hrBMcNfQpXdIMJB1d8tZO1dXPDRhdWaCzmAPv3eEU
+	 LcM3CO0Sdfr2egN52Q02KE0Jw/c9QSSdQnoGLUhYEhjAdMUAR+pHAbhdXdLo56LjwXtcc
+	 HEBbuh92iVQdNRRQvTLJ1z2i13yE4MqhR5o1PhUVRp8AtL6wB61fXq2heVAkRSlrykSN9
+	 J8sVy4B5sv48z5xJQuUNHL0J/QgBxnMM0fV8BuwMzSO4C2gnpvHmzTELEwpt/tEU/mw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jQjoayZb;
-	arc=none smtp.remote-ip=74.125.82.43
-Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=adKYqUTn;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00EA9606A683
-	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 08:45:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00EA9606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E574606A31F
+	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 08:46:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E574606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jQjoayZb
-Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1b7839816d1so7921170c88.1
-        for <stable@vger.kernel.org>; Tue, 29 Dec 2026 00:45:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=adKYqUTn
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-387486ad5abso11416353eec.0
+        for <stable@vger.kernel.org>; Tue, 29 Dec 2026 00:46:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798533918; x=1799138718; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=BhKBrToThTOc62I5I6VJkplmqPWga9MYPU33ALV1N/Q=;
-        b=jQjoayZbhOcbnK+843v+90G0PzCsIEY1xZGLZ1tVRabg6EEdMpq4wy8incAGrA386u
-         l7v36GpNtJcwMkpC7dre12jpT8jOWs+Qwh30SQi1X/LmIOwGavSJhODKthjcLjG9CWsU
-         qlgu+8hiKCFx7fpUxUSM8o76O6FGCTTUZYZTi2P9z3WAvy1nVdeplqVG1+lnivDH4mRb
-         CbBWGk0pFzGg37fsmfAf9u5GxDrKauze+aalz6H1amYdo75mEVhdSZPRyMzFfpQsHLYD
-         e5PJ4n4fzRmlbNNzuL/WcclxJBx+Uk985tFjjRoTwWk0yXTy4AWHlWdIJ84jlgO4ch7z
-         5pgw==
+        d=gmail.com; s=20260707; t=1798533974; x=1799138774; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=MDEgoPepVd9ih3nUNExmKfHnJwrNRTiwVopGVjGuam4=;
+        b=adKYqUTnvYoFx4AOGgHY3QOEwhuOpmUl/cUy0xV9Hs1QV/feAlaLJylttSQ/jZ8d8r
+         JPQdPk3UebWL6IjQQkjAhKMcMIumkI6P47FnkW5dcY+d45WQqa4+fNfENchfIzihxOKg
+         gXgXVwczDYLa6J0FRK3LOlzJckc9tDfcdG3vegigoJ6VakEvP5+IcctTNtGqok3Yt0/o
+         JGuj3efVm5LjT4GLD3rbQW/LFYeNt8lmn9QU9Efk30tYK3C0iWTu+5rUCOAEQBtQpgqj
+         c6Gn6kSORjkABPeu6doDKObXb2zwu3DS3QwtVdMjj8Cucjbx5gdcapDloun10X88Gbmt
+         fJYw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798533918; x=1799138718;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BhKBrToThTOc62I5I6VJkplmqPWga9MYPU33ALV1N/Q=;
-        b=2sGUigvM19J+2pzFmFYtKaZjEmX82K7zo2GiLUpiqBxyGQSxik5s7Qi7B1ItBsd+NL
-         gsQB/TAoYWd/csTZv93YoZhO6koovdeiq+2JDvGtc+HsLK8MSO0gnul3i/UvKjeV6GFP
-         UBmeSFhmWCEUcNcfCdjP+VZyMyXE9NoeN93+vf8s1wviFly+xYEf+Dwm1s7XXUEezbkW
-         yuivwVheUPlaA5EG9M8lfWDEiJpnCvbzctHKebo1XFQpiJLxHP6672z0bg1UfwUlQBSA
-         TSSi03b/IO7usE4pLh5LEHqNOUDpaBPj3ZRL4Zu3+OMrJwTSNvTXPDSX71Q+jCUMilDM
-         Zagw==
-X-Forwarded-Encrypted: i=1; AL+hErHnxDFDO5JLRXlNGG7gyUeOCkXRAE69cWJMQvbMQe63U+QRxTUnu4QkHfYdfX7jrG3d7n9j28k=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHsCprzcDtKaOGEYWi+zu6E+DPkAHlg1Q6A3LUmblHWnIsruj+8
-	d4x7Wqu3s72Ba7w6lAFdReBQHAsuy9SpQwOl/Nf5APh9NxtbHxOb8Ft/
-X-Gm-Gg: AZFdTZfxE9o4QCYg+dGipqjXIQtKDa2IYoKgj5U7nKiH1j9FAIl7IBboBB/HgwFLSDo
-	OjtlsCKWHRijTV5nCtejrEg2A2HEXYvSDfEhqhQOeosQZJ68zK1se4S73bn2c3hQYCtTdlqq6R4
-	EqqgMFZ7JRHntfxrOZ5d8nGrc6oUmd/WuwFqZWWzRA7G3PSSpMVsKzashhZKBiox0fRov0+s8Uo
-	vL0rDYkclK0Qi8W5hHbe/sDM54gjFGRbWqLV/TyN5RjKaUAR4mvDwOdoSpQHkOUqFFo25owbGEw
-	KvjKo6qzB/6a8kPDK2WbhU3R1qrL3uMva2oyo1mC5FnEIREBzNVD++hD0ixhRuqVJ/uAyqCXcvG
-	OPExdTxHrNxX9Xbt/KwNhmeGJ2qpGZ6xDIKmGolIk5jPSHyhCDYwwOZVNYrSnXmTWzR+H/vnaQA
-	U6JYvUS3Vuv7W7noZavYcjPDtklCri/qf40I+l8SDuL+PfFp/TvFJehJHveLq8xodJ2PkeK2rtZ
-	1AGCkX92I4dD9eNYjmZH3XazEFQzC6l3gckkMVM/SNngtpXt9tkBmuAreCFpptrStvwQ1f2iA0x
-	HNP5LwwtIKNuPoKVQRYKYGt6FsSWaIhrqrsK00+7/328pd3cbu+Hc1opPKr0AyVkTCm16SxrtTC
-	aCFAXmuUe+TdXZoQa0kZcPpNXqb3hQm7KHg==
-X-Received: by 2002:a05:701a:8152:10b0:1b7:7bb5:2d6 with SMTP id a92af1059eb24-1c9b373473emr24973587c88.3.1798533917775;
-        Tue, 29 Dec 2026 00:45:17 -0800 (PST)
-Received: from anon-laptop ([2401:4900:8901:5abd:e8c9:f171:1951:c115])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb451f9sm89018870c88.7.2026.12.29.00.45.12
+        d=1e100.net; s=20260707; t=1798533974; x=1799138774;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=MDEgoPepVd9ih3nUNExmKfHnJwrNRTiwVopGVjGuam4=;
+        b=Q+UCpGwcIlsOKY9ermSsSgHV0fiFsxbLFA85OgoMkqUV8PNAbms5e+Mie8NE/z6cvu
+         fudnpYUcMksoCn9H2MJsl1FDvrZgGM8BhJvIRihe35axPPAWuXZwtDvQi5Fim/1cguKx
+         L75naFZWDPfG6l7kgA+LT3n/nPwbkhenQOvlhf5KkExLGA75Jo4N4TWQUtIUx88fg4zg
+         f4kJUyBEzczqtHvrilXKDev3KO30H0ctsZ979VyXyB19WcoZAczgvzEZlfNt/KoT/s+S
+         AfVYshDjyQneUNbPQnFxD7ANTleTrqwutMzUP/zad2yHJuPzeOeNQE2uM0rFoZh5oHPU
+         L4TA==
+X-Forwarded-Encrypted: i=1; AL+hErF0zGpUsucGLvd9gjMp8h7cjzjbAzSjIM8qrCpKbXdBz0NoBWn8oqCZlVk8cRrhHqSN8QgZq0M=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFbCkz0Whw1TlVI/Ft0DCpZ78vjMMyN3TDfAeG0gYnCbXZMUPSm
+	Qr0Ywwaf+eEjXIPBFvhZ4A5UhKxRXy4LSqfyhcsrIFLDBtRv3BLK6ACY
+X-Gm-Gg: AZFdTZeUwQ8Xa3nOD1e0NXPjzk2Z7lE9nvGwgsJYoHuU6aoZ2Cb7vWo4MCmYc+b2e8X
+	nC3FOZ7yVYaOE8x6bq5/dbU5sKzLzP+Y4s5S1DwRnaRYg6c7T4GhqpvyPEq15n10110jvQxXVoc
+	fPGm6Wh3USGEpo2LOF7W9UaS5PbKs/XbxYdGiPolg+GEUP9SpCihMPXirrU6ki6TLizVC/ceYbn
+	ddGxOT/q/WXmF7xYeL3yvJNs5W8Ni5trYgVIAPYRtSskxh9oDMZlR+y3cUsca+TethP2YP84oPT
+	dA3/Wy3T7ylHmMCjOwbzXbtDf0bwg8aIeTNoKlnAu8dz5PO4u8TItcsxoW67jmfOz1oQRrC9Uvu
+	c8uJcIOrI2++swJssusmtP53MieNGvXwAIj9tYI5rSDfg6zrlQ6mF0x3eTXpilX/5slsNgQckof
+	jfXIdQHKMQ/gus5YJkoG3VTxZzFBeoNIrocC7V4Tx7aG2lcL2nGi9RHo8kMMyy6tudk9iz4adjF
+	3gqHMngybOJTEDthMAir2s3Y9wuD0MEkL1mOOFFbLkjIJZ6qL0F+ytk7iFFLfRaXaj1qSGV9k+h
+	c6CN0jkR9SUhcMgZtv9pS7pfS/sdm70rVr6aYleY4kDC0MZe2xlultc=
+X-Received: by 2002:a05:7300:fe0b:b0:387:47d9:aa0e with SMTP id 5a478bee46e88-38b27880f0dmr31991455eec.31.1798533974064;
+        Tue, 29 Dec 2026 00:46:14 -0800 (PST)
+Received: from yyh-VMware20-1.. ([45.32.131.238])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38bfd67a38asm73427816eec.3.2026.12.29.00.46.11
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 00:45:17 -0800 (PST)
-From: Wahid Khan <wahidzk0091@gmail.com>
-To: airlied@redhat.com,
-	kraxel@redhat.com,
-	dmitry.osipenko@collabora.com
-Cc: gurchetansingh@chromium.org,
-	olvaffe@gmail.com,
-	maarten.lankhorst@linux.intel.com,
-	mripard@kernel.org,
-	tzimmermann@suse.de,
-	simona@ffwll.ch,
-	dri-devel@lists.freedesktop.org,
-	virtualization@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Wahid Khan <wahidzk0091@gmail.com>,
+        Tue, 29 Dec 2026 00:46:13 -0800 (PST)
+From: Yanghan Ye <yyh94306@gmail.com>
+To: Pablo Neira Ayuso <pablo@netfilter.org>,
+	Florian Westphal <fw@strlen.de>
+Cc: Phil Sutter <phil@nwl.cc>,
+	netfilter-devel@vger.kernel.org,
+	coreteam@netfilter.org,
+	netdev@vger.kernel.org,
+	Yanghan Ye <yyh94306@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH v2] drm/virtio: don't use freed virtqueues after a failed resume
-Date: Tue, 29 Dec 2026 14:15:09 +0530
-Message-ID: <20261229084509.2891465-1-wahidzk0091@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261229080949.2868013-1-wahidzk0091@gmail.com>
-References: <20261229080949.2868013-1-wahidzk0091@gmail.com>
+Subject: [PATCH nf] netfilter: flowtable: trim packets to declared IP length
+Date: Tue, 29 Dec 2026 00:46:07 -0800
+Message-ID: <20261229084607.887461-1-yyh94306@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -111,198 +101,140 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-virtgpu_freeze() deletes the virtqueues but keeps ctrlq.vq and cursorq.vq,
-and virtgpu_restore() replaces them only when virtio_gpu_find_vqs()
-succeeds. If it fails, or if the virtio core fails the resume before
-calling it, the driver stays bound and the render node stays usable, so
-the next command is added to a freed virtqueue. An ioctl from an
-unprivileged client of the render node does that:
+The ordinary IPv4 and IPv6 receive paths (ip_rcv_core() and
+ip6_rcv_core()) validate the declared IP length against skb->len and
+strip trailing link-layer padding via pskb_trim_rcsum(). The software
+flowtable ingress hooks nf_flow_offload_ip_hook() and
+nf_flow_offload_ipv6_hook() bypass those receive paths and forward skbs
+without trimming.
 
-  BUG: KASAN: slab-use-after-free in virtio_gpu_queue_fenced_ctrl_buffer+0x1146/0x13e0
-  Call Trace:
-   virtio_gpu_queue_fenced_ctrl_buffer+0x1146/0x13e0
-   virtio_gpu_cmd_create_resource+0x326/0x420
-   virtio_gpu_object_create+0x883/0xa10
-   virtio_gpu_resource_create_ioctl+0x431/0x9e0
-   drm_ioctl_kernel+0x1e8/0x3d0
-   drm_ioctl+0x5f7/0xbc0
+This was discovered at runtime when forwarding wired LAN traffic through
+an nftables flowtable to an ARPHRD_NONE TUN device used by EasyTier
+v2.7.2 on Linux 6.18.68. With the 14-byte Ethernet header removed from
+60-byte minimum Ethernet frames (excluding FCS), 40-byte IPv4 TCP ACKs
+without TCP options arrived with skb->len == 46 (an IPv4 total length of
+40 bytes plus 6 trailing zero bytes) and were delivered untrimmed to the
+TUN device once offloaded. Because EasyTier v2.7.2 rejects packets whose
+buffer length differs from the IPv4 total length, it dropped the padded
+ACKs in the affected transfers and stalled TCP downloads after ~50-110 KB.
+By code inspection, the same omission can also affect 44-byte IPv6/GRE
+packets over Ethernet when CONFIG_NF_CT_PROTO_GRE is enabled, and
+untrimmed trailing bytes can also be included in outer header lengths
+written by nf_flow_pppoe_push(), nf_flow_tunnel_ip_push(), and
+nf_flow_tunnel_ip6_push().
 
-Unbinding the driver afterwards hits a BUG_ON() in
-virtqueue_detach_unused_buf().
+Validate the IPv4 total length or IPv6 payload length of the IP header
+selected for forwarding (accounting for encapsulation headers in
+ctx->offset) before pulling transport headers in nf_flow_tuple_ip() and
+nf_flow_tuple_ipv6(). Keep the full skb when the length field is zero on
+a TCP GSO skb, and fall back to the slow path for invalid lengths or
+other GSO length mismatches. Trim the skb with pskb_trim_rcsum() after
+the forwarding eligibility checks and before skb_ensure_writable() and
+flow_offload_refresh().
 
-Clear the pointers when the virtqueues are deleted. Commands are then
-dropped as they are once the device is unplugged, a second suspend returns
-early, and deinit leaves the virtqueues alone. A later resume which
-succeeds sets the pointers again. virtio_gpu_resource_create_ioctl() queues
-without notifying, so the notify functions check the pointer too.
+Runtime-tested on hardware running Linux 6.18.68 with the equivalent fix
+and software/hardware flowtable offload enabled: packet captures on tun0
+showed 40-byte IPv4 TCP ACKs instead of 46-byte padded packets, and
+previously stalled EasyTier v2.7.2 TCP transfers completed cleanly.
 
-A dropped command never released the objects it carried. That happens on
-unplug too, but now userspace can reach it, so release them. Without this,
-unbinding after such a later resume warns "Memory manager not clean during
-takedown".
-
-Reproduced with KASAN in QEMU: suspend with pm_test=devices and use
-failslab to fail the allocations under virtio_gpu_find_vqs(). With this
-patch there are no reports after the failed resume, on unbind, or when a
-second suspend and resume brings the device back. Suspend without the
-fault still works, on virtio-gpu and virtio-gpu-gl.
-
-Fixes: cad6a879a7fb ("drm/virtio: Freeze and restore hooks to support suspend and resume")
+Fixes: 97add9f0d66d ("netfilter: flow table support for IPv4")
+Fixes: 0995210753a2 ("netfilter: flow table support for IPv6")
 Cc: stable@vger.kernel.org
-Signed-off-by: Wahid Khan <wahidzk0091@gmail.com>
+Signed-off-by: Yanghan Ye <yyh94306@gmail.com>
 ---
-v2, all from the Sashiko review:
-- Release the objects of a dropped command directly. v1 scheduled
-  obj_free_work, which on unplug could be after virtio_gpu_deinit() had
-  flushed it, and then run on a freed vgdev.
-- Check the pointer in virtio_gpu_notify() and virtio_gpu_panic_notify().
-- Clear the pointers before del_vqs(). This narrows, but does not close,
-  the window against a reader which does not hold the queue lock. That
-  window was there before this patch.
+Notes:
+- Rebased onto netfilter/nf main (commit 4fce10a18a46, where
+  net/netfilter/nf_flow_table_ip.c also matches netdev/net main
+  commit 38541e187605).
+- This rebased nf patch was compile-tested with W=1 KCFLAGS="-Werror"
+  under both CONFIG_IPV6=y/CONFIG_NF_CT_PROTO_GRE=y and
+  CONFIG_IPV6=n/CONFIG_NF_CT_PROTO_GRE=n; runtime hardware testing was
+  performed with the equivalent fix on Linux 6.18.68 (not directly on
+  an nf.git kernel).
 
-Also tested with a client which keeps its fd and a buffer open across the
-failed resume, closing before or after unbind. Closing after unbind warns
-on the destroyed obj_restore_lock, with or without this patch.
+ net/netfilter/nf_flow_table_ip.c | 34 ++++++++++++++++++++++++++++++--
+ 1 file changed, 32 insertions(+), 2 deletions(-)
 
-Not covered: after a failed resume the ioctls still run and their commands
-are dropped, so a client waiting on a fence or a blob map from a dropped
-command can hang. This patch only closes the use after free. Should
-restore() also stop userspace, for example with drm_dev_unplug()? That would
-not help when the virtio core fails the resume before calling restore().
-
- drivers/gpu/drm/virtio/virtgpu_drv.c |  7 ++++++
- drivers/gpu/drm/virtio/virtgpu_kms.c |  7 ++++--
- drivers/gpu/drm/virtio/virtgpu_vq.c  | 32 +++++++++++++++++++---------
- 3 files changed, 34 insertions(+), 12 deletions(-)
-
-diff --git a/drivers/gpu/drm/virtio/virtgpu_drv.c b/drivers/gpu/drm/virtio/virtgpu_drv.c
-index 52c174f9bff..5a1d7dcde76 100644
---- a/drivers/gpu/drm/virtio/virtgpu_drv.c
-+++ b/drivers/gpu/drm/virtio/virtgpu_drv.c
-@@ -199,6 +199,10 @@ static int virtgpu_freeze(struct virtio_device *vdev)
- 	struct virtio_gpu_device *vgdev = dev->dev_private;
- 	int error;
- 
-+	/* A failed resume left nothing to suspend and no virtqueues. */
-+	if (!vgdev->ctrlq.vq)
-+		return 0;
-+
- 	error = drm_mode_config_helper_suspend(dev);
- 	if (error) {
- 		DRM_ERROR("suspend error: %d\n", error);
-@@ -226,6 +230,9 @@ static int virtgpu_freeze(struct virtio_device *vdev)
+diff --git a/net/netfilter/nf_flow_table_ip.c b/net/netfilter/nf_flow_table_ip.c
+index f120de02e..8ff2e8364 100644
+--- a/net/netfilter/nf_flow_table_ip.c
++++ b/net/netfilter/nf_flow_table_ip.c
+@@ -150,6 +150,7 @@ struct nf_flowtable_ctx {
+ 	__be16			ether_type;
+ 	u32			offset;
+ 	u32			hdrsize;
++	u32			pkt_len;
+ 	struct {
+ 		/* Tunnel IP header size */
+ 		u32 hdr_size;
+@@ -213,6 +214,27 @@ static void nf_flow_tuple_encap(struct nf_flowtable_ctx *ctx,
  	}
- 
- 	virtio_reset_device(vdev);
-+	/* Commands must fail until virtgpu_restore() finds new ones. */
-+	vgdev->ctrlq.vq = NULL;
-+	vgdev->cursorq.vq = NULL;
- 	vdev->config->del_vqs(vdev);
- 
- 	return 0;
-diff --git a/drivers/gpu/drm/virtio/virtgpu_kms.c b/drivers/gpu/drm/virtio/virtgpu_kms.c
-index 1d4d3bf46a2..368b45779d0 100644
---- a/drivers/gpu/drm/virtio/virtgpu_kms.c
-+++ b/drivers/gpu/drm/virtio/virtgpu_kms.c
-@@ -352,8 +352,11 @@ void virtio_gpu_deinit(struct drm_device *dev)
- 	flush_work(&vgdev->cursorq.dequeue_work);
- 	flush_work(&vgdev->config_changed_work);
- 	virtio_reset_device(vgdev->vdev);
--	virtio_gpu_reclaim_vbufs(vgdev);
--	vgdev->vdev->config->del_vqs(vgdev->vdev);
-+	/* There are no virtqueues left after a failed resume. */
-+	if (vgdev->ctrlq.vq) {
-+		virtio_gpu_reclaim_vbufs(vgdev);
-+		vgdev->vdev->config->del_vqs(vgdev->vdev);
-+	}
- 	mutex_destroy(&vgdev->obj_restore_lock);
  }
  
-diff --git a/drivers/gpu/drm/virtio/virtgpu_vq.c b/drivers/gpu/drm/virtio/virtgpu_vq.c
-index d99fb9e326e..1f43358f4a6 100644
---- a/drivers/gpu/drm/virtio/virtgpu_vq.c
-+++ b/drivers/gpu/drm/virtio/virtgpu_vq.c
-@@ -397,6 +397,9 @@ static int virtio_gpu_panic_queue_ctrl_sgs(struct virtio_gpu_device *vgdev,
- 	if (vgdev->has_indirect)
- 		elemcnt = 1;
- 
-+	if (!vq)
-+		return -ENODEV;
-+
- 	if (vq->num_free < elemcnt)
- 		return -ENOMEM;
- 
-@@ -425,6 +428,19 @@ int virtio_gpu_wait_queue(struct virtio_gpu_queue *vgvq, unsigned int num_elem)
- 	return 0;
- }
- 
-+/* A command which cannot be queued still has to give up its objects. */
-+static void virtio_gpu_drop_vbuf(struct virtio_gpu_device *vgdev,
-+				 struct virtio_gpu_vbuffer *vbuf,
-+				 struct virtio_gpu_fence *fence)
++static bool nf_flow_may_pull_l4(struct nf_flowtable_ctx *ctx,
++				struct sk_buff *skb, unsigned int base,
++				__be16 len, unsigned int needed)
 +{
-+	if (vbuf->objs) {
-+		if (fence)
-+			virtio_gpu_array_unlock_resv(vbuf->objs);
-+		virtio_gpu_array_put_free(vbuf->objs);
++	unsigned int end = base + ntohs(len);
++
++	if (unlikely(end != skb->len)) {
++		if (skb_is_gso(skb)) {
++			/* BIG TCP may leave the IP length field zero. */
++			if (len || !skb_is_gso_tcp(skb))
++				return false;
++			end = skb->len;
++		} else if (end < needed || end > skb->len) {
++			return false;
++		}
 +	}
-+	free_vbuf(vgdev, vbuf);
++
++	ctx->pkt_len = end;
++	return pskb_may_pull(skb, needed);
 +}
 +
- static int virtio_gpu_queue_ctrl_sgs(struct virtio_gpu_device *vgdev,
- 				     struct virtio_gpu_vbuffer *vbuf,
- 				     struct virtio_gpu_fence *fence,
-@@ -436,10 +452,8 @@ static int virtio_gpu_queue_ctrl_sgs(struct virtio_gpu_device *vgdev,
- 	struct virtqueue *vq = vgdev->ctrlq.vq;
- 	int ret, idx;
+ static int nf_flow_tuple_ip(struct nf_flowtable_ctx *ctx, struct sk_buff *skb,
+ 			    struct flow_offload_tuple *tuple)
+ {
+@@ -253,7 +275,8 @@ static int nf_flow_tuple_ip(struct nf_flowtable_ctx *ctx, struct sk_buff *skb,
+ 	if (iph->ttl <= 1)
+ 		return -1;
  
--	if (!drm_dev_enter(vgdev->ddev, &idx)) {
--		if (fence && vbuf->objs)
--			virtio_gpu_array_unlock_resv(vbuf->objs);
--		free_vbuf(vgdev, vbuf);
-+	if (!vq || !drm_dev_enter(vgdev->ddev, &idx)) {
-+		virtio_gpu_drop_vbuf(vgdev, vbuf, fence);
- 		return -ENODEV;
+-	if (!pskb_may_pull(skb, thoff + ctx->hdrsize))
++	if (!nf_flow_may_pull_l4(ctx, skb, ctx->offset, iph->tot_len,
++				 thoff + ctx->hdrsize))
+ 		return -1;
+ 
+ 	switch (ipproto) {
+@@ -502,6 +525,9 @@ static int nf_flow_offload_forward(struct nf_flowtable_ctx *ctx,
+ 		return 0;
  	}
  
-@@ -459,9 +473,7 @@ static int virtio_gpu_queue_ctrl_sgs(struct virtio_gpu_device *vgdev,
- 		 * synchronize_srcu() wait in drm_dev_unplug().
- 		 */
- 		if (vgdev->vqs_released) {
--			if (fence && vbuf->objs)
--				virtio_gpu_array_unlock_resv(vbuf->objs);
--			free_vbuf(vgdev, vbuf);
-+			virtio_gpu_drop_vbuf(vgdev, vbuf, fence);
- 			drm_dev_exit(idx);
- 			return -ENODEV;
- 		}
-@@ -580,7 +592,7 @@ void virtio_gpu_panic_notify(struct virtio_gpu_device *vgdev)
- {
- 	bool notify;
++	if (pskb_trim_rcsum(skb, ctx->pkt_len))
++		return -1;
++
+ 	if (skb_ensure_writable(skb, thoff + ctx->hdrsize))
+ 		return -1;
  
--	if (!atomic_read(&vgdev->pending_commands))
-+	if (!vgdev->ctrlq.vq || !atomic_read(&vgdev->pending_commands))
- 		return;
+@@ -1065,7 +1091,8 @@ static int nf_flow_tuple_ipv6(struct nf_flowtable_ctx *ctx, struct sk_buff *skb,
+ 	if (ip6h->hop_limit <= 1)
+ 		return -1;
  
- 	atomic_set(&vgdev->pending_commands, 0);
-@@ -594,7 +606,7 @@ void virtio_gpu_notify(struct virtio_gpu_device *vgdev)
- {
- 	bool notify;
+-	if (!pskb_may_pull(skb, thoff + ctx->hdrsize))
++	if (!nf_flow_may_pull_l4(ctx, skb, thoff, ip6h->payload_len,
++				 thoff + ctx->hdrsize))
+ 		return -1;
  
--	if (!atomic_read(&vgdev->pending_commands))
-+	if (!vgdev->ctrlq.vq || !atomic_read(&vgdev->pending_commands))
- 		return;
- 
- 	spin_lock(&vgdev->ctrlq.qlock);
-@@ -620,7 +632,7 @@ static void virtio_gpu_queue_cursor(struct virtio_gpu_device *vgdev,
- 	int idx, ret, outcnt;
- 	bool notify;
- 
--	if (!drm_dev_enter(vgdev->ddev, &idx)) {
-+	if (!vq || !drm_dev_enter(vgdev->ddev, &idx)) {
- 		free_vbuf(vgdev, vbuf);
- 		return;
+ 	switch (nexthdr) {
+@@ -1127,6 +1154,9 @@ static int nf_flow_offload_ipv6_forward(struct nf_flowtable_ctx *ctx,
+ 		return 0;
  	}
+ 
++	if (pskb_trim_rcsum(skb, ctx->pkt_len))
++		return -1;
++
+ 	if (skb_ensure_writable(skb, thoff + ctx->hdrsize))
+ 		return -1;
+ 
 -- 
-2.56.1
+2.43.0
 
