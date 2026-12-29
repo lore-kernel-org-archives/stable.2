@@ -1,80 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798522887;
-	b=M2vj8v4WCQKsnC5llMYj4abKvgnLAmBhvv93fPhH0AzbdaRfKfUVgKRRy4s3Q4r61yYM
-	 jAHtzsM0FJc3M4CB+6ySSR0tyVp5CI+UcguTuJKgaB9H9o7YzsATYSi9fQsRfEiIoPfQT
-	 ZjYs9izh6ptYIdqFb61+L9rQxVM7z8uv7Qr+2JYPw2NM5XOr5VXofihERpOe8XWiV6Das
-	 cDen2UO34w+lMBgOGZzQ+mygojm9U7UY7LlpnzsR/SAFph+lM9OHwvyH94t+GKPi6mG2r
-	 tzudatxoDcBdm/YeUyIMkbiiLo5Al5/F4YVJzz2FzTXBl6j5zGFWEAdskQ/YnZhIXzA==
+	b=FnBx79MA/cywDd7dcd5S6RV5YogpqgN3M0m+bKef5iTttSqf/iCvf6JuVGmS0iyVEY/d
+	 tl1J0RL0KBcM0+OrQj/aXZWVCbDBsZqfMk90SBNYLhcr+fRaVtQmlsCl2AnDkxMFiHs1s
+	 UUKsPQsT3jUGeDjW2tg7VZjx9w7amnYAh2q/BL76ElAbayU6os+bOLBb2fYUWCm8bFTAI
+	 wB6ZH1Oge3Fs12RHWIRE1an/tf2JSkoeuph8JUV0Q/SJ/4zVVNVRc6marAIS9Jy0Pu+pG
+	 uH5vmavC9DEzBMxjjrctohOkQLV/Y1bbtjsE4WI8KHCG8iNqLthM0cTplOyflJErJSw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798522887;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=aIz+/6gQlYW7SdOcc25cl0aX7d57QXuU9FBLWeIBDw8=;
-	b=BO42GmQBWzERXEb8LTnJTbnFF2EBjpdsf1+7byrDKVbIVb+HIKmA1qT1OMe8pUA1bgQS
-	 F3OqKoyTQiDbfcOjkwljukYJtOHC2lex6DtzEHmqsfHEfwMVQj3pZqF5vZJwOSlXrL8M2
-	 rSXDHbiuhF+/omenL4GyBq2TausHjBQ19jXwAsR6PqpMmYlibpo7zvlQHuy1q9ZuAjBSe
-	 x6vwp4bpEZOtBmKHLgshQeefiW+794Ns8agVh2E/KgaJgUm0yProF/+q0lWwGYvrWTu1V
-	 lg6AdLNTtkgudqQyNZD29c3lggVByX+vIP6FT/yeqj0TOszOdrraMEaA0a1EnhTP0wg==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=BHVP3m0rnRjB/iaEZ1gqTrst2HklKbc5bgSLQCAYY+E=;
+	b=cMS18EhSwqVm+IiNULZA+laG7Nt414dsLKtg+rJq+kIot9ovEnFx/X/hzuS/wUh4U3y3
+	 T/5wl7qN+NTQKrgWooabfX/TkGCu/7C1sHvqVuIpz0AziNwPmywvk1okcSfP6JihogPad
+	 b4Xp/nw6UwGjgBrSHR46Kc9WOx467c2dNX7JSXlIHwwt22eRfbfJzWXL3xkTsm8lxgBCJ
+	 Y6jozjsgwn68Zp2sJQ0lgEZsSugIPmlrm/y8HsLcokm0rD6RsT9CB/1nF9e4QStcIheVI
+	 QMrhT0pSfRz+YefZHImF8Be1xoQw2lOwmyvGFXZJOA6ty2zLWhwVMdf44ivmWuLGkhA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fliX9abO;
-	arc=fail smtp.remote-ip=100.103.45.18
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LTZ1CxVA;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14ED3606A330;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14F0F606A335;
 	Tue, 29 Dec 2026 05:41:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fliX9abO
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LTZ1CxVA
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798522886;
-	b=GFVQZ58AsAd5n9RqQArTdMI2HZhUxom0h6xf9Hl0wpY6cU+5FxKKXnWgzUMiZQlQotDl
-	 OJlNND+J4f7CkrRQsLG4gXx/pqlGUQBJKySJ52Y/cEsA2muLgdARF7KEmTZU4P5VID6RQ
-	 QKm47+IXed29OukCxM0U5/4h8uABA+R2AjsDTb52mAy4ykyTHFef0WXQoQzTHMHs6aqnr
-	 lhOxLyBVNWyq7INwg1KnR0YMBi3PhiuVEl0Bkz2lXobz72KI/5Dhc4zv7BY7swQJFowRn
-	 e1WacA/E8q85BqqZ0CbmZ0qnFqoaWxRUCE0LPmE99QnyD6lCB46cWuAstTMMeucGJxg==
+	b=iFzXVyA/7AKAyrWUIcZh/z93koTsC0HOS5nsNn+L9B9QUm+kqqxeplVsFTFHW4Kr9kwh
+	 l/dbvQuGI4C68/S/1ZVEMJZetPdL4rXRDaNmLJrb//qyLzTPiTyfUmWsQPClVUez2YoSM
+	 nKFYyVGGPg8GAmDLF3XCtHyzVH1pgOirdJYoe+AS4RqhczBMF2zCYynGo0qzgKuKsHBeh
+	 6Z/Le0WQmRMA3SIUvPRneUGROUZhil7QWfIrF8TVHPEMIqAuBoQRYKH1Bjo1DD41xZDFd
+	 TnrhAwNAgwVqpRp1zY57Kr+3eOD16bO2LqVjG4CY1UziPjt7iM8Db0MayG8xTXIpGYg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798522886;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=aIz+/6gQlYW7SdOcc25cl0aX7d57QXuU9FBLWeIBDw8=;
-	b=iOFIgVBh+3+OPzSa3sNkM6UvtvSJKv1bTMu2xO/t+wmMKzrkueiU8uEw/3MjOwajkF2G
-	 b/92rhOB405xJUJfLADp1xXXrxI+kpPsf+/djHAnigpUiZvNvg0d07SiXdsT1bfkHoTqB
-	 T64jUIgqBFEclCBZaedu+KCNqTsc+cSRj6AkIExroGbyl77GMPvWQrJrOpwWfgfr01b22
-	 SrBOeHgIBPV/G0Ov/WwrlA49G6iHjo0zTLbGmqw6G+FuXYGUytkyUNGEzrHcDgrb2t4Z8
-	 I7goDq9Dbhtp6m/50nHnVqOtpn649SMxsdTdZcFUpjR4234e3ERQgD5tkIdT59znGtg==
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=BHVP3m0rnRjB/iaEZ1gqTrst2HklKbc5bgSLQCAYY+E=;
+	b=RBF1KFwsvYIBOGAhRsl1114awEeyYbJVfDuLuh2ILS0OkZLZuU9kijfM6vQ8rE810qnp
+	 Ur0nD8DHYpq8ToS5/sir8vSOD39X2Rms75VAlQvv5ZwjwToVRbTjoagOxC7jGP7m/AaYY
+	 vBeMpvcan9r1ZFS5NXlCpo06CVFl0wnKLkbJPFu24CvB3BxYTbqYgYcu4zObiQiP0v6RO
+	 McU2b0S1Qw5NuppYcsStbVZKVLJITirngbFj6quw+3UrePlbr+RzXANXx0V36ZrRVDrFQ
+	 c9RfR7kchF9Ad+O3VvjgXoS8ewWwxhy1YAO0IG9uet+bNOikHLeQD/udDIApGXrnzdQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A6BB31F000DE;
+	by smtp.kernel.org (Postfix) with ESMTPS id F14BA1F000D9;
 	Tue, 29 Dec 2026 05:41:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798522886;
-	bh=aIz+/6gQlYW7SdOcc25cl0aX7d57QXuU9FBLWeIBDw8=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=fliX9abO89nC5f4R1dBmCiSgHquKaQY+juxFG438s9ibmMEUyg0di3EPHY+5xg6J8
-	 tjaZoVPGKCPhgR6gVAvYWrwfvG/ZNh9H9L7Iek/dox1PiRbxKUHrD9amb75mKs1bsW
-	 MjBRUt/imgpmBHZxGlgcRU73vnkhmk3nmVH5xoxbPJaBrI/VveKsQtY78OUtp30ZVq
-	 asl9FBWVlrY2e4rggwzJWhAU855jiy+ba2r5Tgjt8tLRCyKnlHQhpViGoORS0ijYA3
-	 5p7OOztlatfaEM9lWY3ACbAC8vp1NNbzoeCz0CY4IGeBhRTMEkSQRLexGnVUDAqKoO
-	 3GkpClEi+vvFg==
+	bh=BHVP3m0rnRjB/iaEZ1gqTrst2HklKbc5bgSLQCAYY+E=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=LTZ1CxVAhVtFGWZ5UJgaiBNm5Cnbgl9L9pnkQRdQ1ISjhKlcz3hP7BHgeUeKLm0bY
+	 Jdxa2t3h/tG1OUJGrAgqrMq7mxe2kvXWdyOPSKBKW4Y689avWRP2mjuGdHrT98q8ew
+	 Cu1gv8bTeYqGhfy6o7QD4SbPS8MX0A/JZ6YUxq+m/cDl+A4l2zkjgLYTt2/y1sBS4Y
+	 0awvlvAtAOU9UKmcwuqH06NSn0ohq+hKifwNSdY/B9C/zOw/Yyatoa4aDKWG+clP27
+	 XuyuTcEPF8qq+By54cg1tJ1jZWdNM9FvyVbsWAISUnLSvU41jAb1nNwnLuH4og8kqp
+	 3/RazbHv8qxRQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 34C2258564;
+	by lkml.kernel.org (Postfix) with ESMTP id 812CB58555;
 	Tue, 29 Dec 2026 05:41:25 +0000 (UTC)
 From: David Zhuang via B4 Relay <devnull+i.dz.ax@kernel.org>
-Subject: [PATCH 0/2] mm/mremap: keep soft-dirty when moving whole page
- tables
-Date: Mon, 28 Dec 2026 22:41:20 -0700
-Message-Id: <20261228-mremap-softdirty-v1-0-3c73d5dfbedc@dz.ax>
+Date: Mon, 28 Dec 2026 22:41:21 -0700
+Subject: [PATCH 1/2] mm/mremap: mark the VMA soft-dirty when moving whole
+ page tables
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -85,11 +84,9 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAABIM2sC/yXMSQ6DMAxA0asgr4kEbhnEVRCLFJzWSAyyQwVCu
- XtTWL7F/ycoCZNCk5wg9GXlZY7I0wT6j53fZHiIBsywzBFrMwlNdjW6OD+w+MNU+HBPyoqyQAs
- xW4Uc79ey7W7r9hqp9/8PhPAD4JF3OXQAAAA=
-X-Change-ID: 20261228-mremap-softdirty-723f4e05652a
+Message-Id: <20261228-mremap-softdirty-v1-1-3c73d5dfbedc@dz.ax>
+References: <20261228-mremap-softdirty-v1-0-3c73d5dfbedc@dz.ax>
+In-Reply-To: <20261228-mremap-softdirty-v1-0-3c73d5dfbedc@dz.ax>
 To: David Hildenbrand <david@kernel.org>, 
  "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
  Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
@@ -99,89 +96,113 @@ To: David Hildenbrand <david@kernel.org>,
 Cc: linux-mm@kvack.org, linux-kselftest@vger.kernel.org, 
  David Zhuang <i@dz.ax>, stable@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798522884; l=3668;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798522884; l=4108;
  i=i@dz.ax; s=20261229; h=from:subject:message-id;
- bh=ajXZXFHC+U41Y+Pzq1qkGuTIQzqyPowzFrYB8QR0Cv4=;
- b=P64lyqWnlfa1V5VBVq91MeOH3EvE5Lq2vfc87RpgNxsRRCIHQZy4AdmeiVy5h6JPCwSfKzzoI
- FCoB/18+VUKDUaXxMBFoYJCBtTzge8Z0VtKCiXcOgdSHpLKN4CmPhnV
+ bh=rYQh+C8WA+AT20XWHAcnlTNMxEZ03ScESkjrc+C8xJM=;
+ b=AhwfP3t6RcooAKKllLWvGQ78SK5kN/lAE/BGeQ8aAYZUbqCwlg30qpo/D+Os45ncRnqPgXyHR
+ HjdS768si4aDhJZa/Uo1doJLbKoAThy4bAyTVhmZtOemZ9RYGGFFV56
 X-Developer-Key: i=i@dz.ax; a=ed25519;
  pk=TtanTREq5cWOG+6e8sZXtulzH2BkVckrxTxQ7i9Wna4=
 X-Endpoint-Received: by B4 Relay for i@dz.ax/20261229 with auth_id=2033
 X-Original-From: David Zhuang <i@dz.ax>
 Reply-To: i@dz.ax
+Content-Transfer-Encoding: 7bit
 
-An incremental CRIU dump can restore stale data after a process moves
-memory with mremap(). If source and destination are both PMD- or
-PUD-aligned, mremap() relinks whole page tables and, unlike when it moves
-individual entries, does not mark the moved pages as soft-dirty. The
-destination then reads as clean although its contents changed.
+From: David Zhuang <i@dz.ax>
 
-Patch 1 marks the destination VMA soft-dirty when a page table was moved.
-The page table is still moved as a whole. Patch 2 adds a selftest.
+An incremental CRIU dump can restore stale data after mremap() moved a
+mapping, because the moved pages may not be reported as soft-dirty.
 
-A small reproducer populates the source, clears soft-dirty, calls mremap()
-and counts the moved pages that pagemap does not report as soft-dirty:
+mremap() is meant to report them: move_ptes() and move_huge_pmd() mark
+every entry they move, "so we can notice in userspace the ptes were
+moved". But when source and destination are both PMD- or PUD-aligned,
+move_normal_pmd() and move_normal_pud() relink a whole page table and
+never look at its entries. The entries keep their old soft-dirty state,
+and pagemap does not look for soft-dirty in non-leaf entries, so the
+destination reads as clean although its contents changed.
+MREMAP_DONTUNMAP takes the same paths.
 
-                                              pages   missed   missed
-                                                      before   after
-  8 MiB, PMD-aligned                           2048     2048        0
-  8 MiB, PMD-aligned, MREMAP_DONTUNMAP         2048     2048        0
-  8 MiB, not PMD-aligned (control)             2048        0        0
-  3 MiB, PMD-aligned                            768      512        0
-  1 GiB, PUD-aligned, one page per 2 MiB        512      512        0
+Walking the entries to mark them would defeat the purpose of moving the
+page table. Instead, remember in struct pagetable_move_control that a
+page table was moved, and let copy_vma_and_data() set VMA_SOFTDIRTY_BIT on
+the new VMA with vma_set_flags(), as is already done for the new memory
+of mmap() and brk(). Do this only once the move has succeeded, so that a
+failed and reverted move marks nothing.
 
-The trade-off: VM_SOFTDIRTY covers a whole VMA. If the destination was
-merged with an adjacent VMA, the clean pages of that neighbour are reported
-as soft-dirty too, until soft-dirty is cleared the next time. The next
-incremental dump can therefore be larger than necessary, but it is not
-missing any data. Marking the moved entries one by one would be precise,
-but it would bring back the walk that moving the page table avoids. Moves
-that do not relink a page table are not affected.
+The flag covers the whole VMA. If copy_vma() merged the destination into
+an adjacent VMA, or if the destination is larger than the moved range,
+the rest of that VMA is reported as soft-dirty as well until soft-dirty is
+cleared the next time. That can make an incremental dump larger, but it
+does not lose data. Moves that do not relink a page table are still
+tracked per entry and do not affect their neighbours.
 
-UFFDIO_MOVE had similar gaps, which were recently fixed in commit
-0d6153c3e4af ("userfaultfd: mark zero pages moved by UFFDIO_MOVE
-soft-dirty") and commit c1bbd603c642 ("userfaultfd: mark THPs moved by
-UFFDIO_MOVE soft-dirty"), with mremap() as the reference behaviour.
+UFFDIO_MOVE was recently fixed to report all moved pages, with mremap() as
+the reference, in commit 0d6153c3e4af ("userfaultfd: mark zero pages moved
+by UFFDIO_MOVE soft-dirty") and commit c1bbd603c642 ("userfaultfd: mark
+THPs moved by UFFDIO_MOVE soft-dirty").
 
-Testing, on x86-64 in a KVM guest, on the base commit with and without
-patch 1, with PROVE_LOCKING, DEBUG_VM and PAGE_TABLE_CHECK enabled:
+The problem was found, and this patch written and tested, with the help of
+AI coding assistants (Claude Code among them). See the cover letter.
 
- - soft-dirty: the two new PMD-aligned cases fail without patch 1 and pass
-   with it, in 3 out of 3 runs each. All other cases pass on both kernels.
- - mremap_test: no failures on either kernel.
- - With allocation failures injected into mremap() after it had moved a
-   page table, the move was reverted and the adjacent, merged VMA stayed
-   clean.
- - No lockdep, DEBUG_VM or page table check reports.
- - mm/mremap.c also builds with CONFIG_MEM_SOFT_DIRTY=n.
-
-Not tested: other architectures, and soft-dirty after moving file-backed or
-shared mappings. Performance was not measured.
-
-Use of tools: AI coding assistants (Pi among them) were used to
-find the problem, to write the reproducer, both patches, the changelogs and
-this cover letter, and to build and test the kernels as described above.
-
-Note for stable trees: trees without commit 6707915e030a ("mm: propagate
-VM_SOFTDIRTY on merge") need that commit as well, because a later VMA merge
-can otherwise drop the flag again.
-
+Fixes: 2c91bd4a4e2e ("mm: speed up mremap by 20x on large regions")
+Fixes: c49dd3401802 ("mm: speedup mremap on 1GB or larger regions")
+Cc: stable@vger.kernel.org
 Signed-off-by: David Zhuang <i@dz.ax>
 ---
-David Zhuang (2):
-      mm/mremap: mark the VMA soft-dirty when moving whole page tables
-      selftests/mm: test soft-dirty after moving a page table with mremap()
+ mm/internal.h |  1 +
+ mm/mremap.c   | 11 +++++++++++
+ 2 files changed, 12 insertions(+)
 
- mm/internal.h                           |  1 +
- mm/mremap.c                             | 11 +++++++
- tools/testing/selftests/mm/soft-dirty.c | 54 ++++++++++++++++++++++++++++++++-
- 3 files changed, 65 insertions(+), 1 deletion(-)
----
-base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
-change-id: 20261228-mremap-softdirty-723f4e05652a
+diff --git a/mm/internal.h b/mm/internal.h
+index cb8bcac72..31688ffd4 100644
+--- a/mm/internal.h
++++ b/mm/internal.h
+@@ -121,6 +121,7 @@ struct pagetable_move_control {
+ 
+ 	bool need_rmap_locks; /* Do rmap locks need to be taken? */
+ 	bool for_stack; /* Is this an early temp stack being moved? */
++	bool moved_pgtable; /* Was a whole PMD/PUD page table moved? */
+ };
+ 
+ #define PAGETABLE_MOVE(name, old_, new_, old_addr_, new_addr_, len_)	\
+diff --git a/mm/mremap.c b/mm/mremap.c
+index a06cbf63c..5ab2e48bf 100644
+--- a/mm/mremap.c
++++ b/mm/mremap.c
+@@ -367,6 +367,7 @@ static bool move_normal_pmd(struct pagetable_move_control *pmc,
+ 	VM_BUG_ON(!pmd_none(*new_pmd));
+ 
+ 	pmd_populate(mm, new_pmd, pmd_pgtable(pmd));
++	pmc->moved_pgtable = true;
+ 	flush_tlb_range(vma, pmc->old_addr, pmc->old_addr + PMD_SIZE);
+ out_unlock:
+ 	double_pt_unlock(old_ptl, new_ptl);
+@@ -414,6 +415,7 @@ static bool move_normal_pud(struct pagetable_move_control *pmc,
+ 	VM_BUG_ON(!pud_none(*new_pud));
+ 
+ 	pud_populate(mm, new_pud, pud_pgtable(pud));
++	pmc->moved_pgtable = true;
+ 	flush_tlb_range(vma, pmc->old_addr, pmc->old_addr + PUD_SIZE);
+ out_unlock:
+ 	double_pt_unlock(old_ptl, new_ptl);
+@@ -1305,6 +1307,15 @@ static int copy_vma_and_data(struct vma_remap_struct *vrm,
+ 		vrm->old_len = vrm->new_len;
+ 		vrm->addr = vrm->new_addr;
+ 	} else {
++		/*
++		 * Moving a whole page table leaves its leaf entries untouched.
++		 * Mark the destination VMA soft-dirty only after success so
++		 * rollback leaves any merged neighbour clean.  The flag covers
++		 * the entire VMA and survives subsequent merges.  See
++		 * commit 6707915e030a ("mm: propagate VM_SOFTDIRTY on merge").
++		 */
++		if (pmc.moved_pgtable && pgtable_supports_soft_dirty())
++			vma_set_flags(new_vma, VMA_SOFTDIRTY_BIT);
+ 		mremap_userfaultfd_prep(new_vma, vrm->uf);
+ 	}
+ 
 
-Best regards,
---  
-David Zhuang <i@dz.ax>
+-- 
+2.47.3
 
 
