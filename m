@@ -1,79 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798580082;
-	b=j6MFhpJOedvI1kmCdszX8rdKzAIhMmvQPt6h2okYgxrwNzR7jIU9QHRkIpOVwdqwZ4ue
-	 FRLrMwayl58O3kXKiv09GVlv59Z74HAu8KXgCPQXU3YrFzVvaIVYTYcPHnVqpTdy+aaE3
-	 ApZlIRPHY8Hqfs9psMysDkgnRyugbDpjvA57tCw0dP7LCmEW3uP87u4azcdN1vl8ujKkd
-	 BnMv+yIN21FMUv71sgVLx3wEaoQGeEcj7FOLlLep2y960BLgS11zYNuV9Mj5X/5Z08AlP
-	 NpJOB2uEmKZ5f7TbthWbgsNfZzXrIsbCQpgFEzlQAZYiOi8uxT68qWze5dlLx5EJnhQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798580082;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=oPraAFl1IvkeT4XKkRdD4uhD/vnRQD2sWxB8MI/RUeg=;
-	b=RhjDcvtpVGeRfToUAZhNa6Art6Iqr1OOnMJO49mT5aTB8CPf+1mFFPjlT0wxoFooAjw/
-	 3eQ12bQxFrWvFftrzE/7s/mfEle0yhJtWTW1tZZf60Y6fHj0U3LH84HA4h6bJ5As6rMU7
-	 AcigI2z5DP4n6KZxvuqIR0B3sWJgZ4cX1hrtb86ltkwELyFCYIZYvFx0siN5Qgjx04aTz
-	 IMbhwbnLhPXO3+o8S3b3Slk31GXW7EqnGSQdB5G/i/9xPwhzrJnfJ0/BdupKgDlZfuMqD
-	 QdzPzZdAiGj+mzeH+6eejIDB8LqWFSscuLfxIH/9B48fIVIboLQv1uWXYAYWe6G7Gag==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hsEwMH7Z;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3B97606A31F;
-	Tue, 29 Dec 2026 21:34:41 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hsEwMH7Z
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798580081;
-	b=OTpCm/7EmUFIpztaPxkoUxjWhQrE14gqyrjryZzxOAvtb4hG5jyC863lLok6ACGfuCy8
-	 7h5YH/izXVFIfEJa9jNc19EM7EAdAktFQLfTmftSIE0h8KBWOAQ4NFqcGZDNuj2/AWoes
-	 dCeU4RDrCjnFre5ErBkjFtj0OzeCoU6hEO4We4U1fojeDAZ3NhUVe8Uf0NDIOVYRtFbKt
-	 r2roETk/byY3djfC6UcYOuoZIhyntkDz07ZGEGF68jxsThkzVDdtVcRtrYLJYfrsw+MJ2
-	 49nhrmmMHwJ6JFzO7wtJpW5QnQW6QnFIvuQRhppxHx/ntT4oMeLmeVjVr1wFrzLgsQw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798580081;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=oPraAFl1IvkeT4XKkRdD4uhD/vnRQD2sWxB8MI/RUeg=;
-	b=xpsQoQ+LdZ+7SmIRKIHfT6Bimf90kkQZ9WgcAGF7KFgEUUOo6PixPORs2JqeCqYePP+t
-	 rxgVFl7wIrDNRfHrP6WUOjoqmv9BsP4ozH5ObimaypaaeEOvXGaZU/aYR5vMeU1V2tlJz
-	 mFrw9vtTk+l57dEfQCJ7w/zTGaFxkaPw/J9ZirNBQs4t2L8f8KSINfuldnymeFOO/9R8V
-	 n68Wa5Sa7jJ8/+6HeFn0KzNEsXMBrXEWNe2KnHWJlnCe+TkPde9ihbWC3OX7wNqdBAcCr
-	 XJefoenmg1+fKNQrZUaHuERSbZ0h0GymACXthhcUKco2RabjN0HGRQs/g4D2TBC0lRw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.50
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798581129;
+	b=iWhSl4ISLEWHDpdnvv0YHyFRC1pUBLO5MqbChYkWTA5K7uJ1BoM7KhVWwzwU7ThGj8lQ
+	 aX72uP8utJhtcqif90yp/cUNFzK/wmUH4eLeZHfpxt+vCNCqi3vcFsTZC3h7Jz0Au29L7
+	 Pv5Q8d+HP92C+aeBFVBWoyfnf3QO2dnnOMB2u5gLh+vxiauHiZz8G8pZRzX91UmS/f1uU
+	 9lqbbZ8+BnOQS5vQBPnOUWQw+NGGLd9KqGzQEOU5PO/2OgPBptXirNFaarMwX9lNzuHfK
+	 GVqbPWkim+siRwUkkkO/Y/6kgcPI0LS/9xikLVlkzGdPTKLhPJQ1jMXgEkwIphhp3rg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798581129;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:To:Cc:References:Subject:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=QhACowB+4q2BHMrI8nNIJIgBj/CLkjvClOxMHoGntYo=;
+	b=Y3mYD9h2FzQfuAjFSMn0Et4E0+lRrE001CikL+JTrbxzfya0N+s2zltSZC8xQc4uE7dA
+	 i0NDhWjBRErQ3pZK0PJMH+q8oGv83dc2ZBux3ryw2Tv852GqWaXTl4rv3BMCUW6T02RdF
+	 kyNUGqR8ZaCqRIDs+C1lB6h9fBgYv6lTFdUl6rOBXDHBI+F/AHEkSJLCo6fMTMKycKOUo
+	 kuJk5oSGlUZTffQZ/wPgTvTcxc5AdnBwXip4jCeQPg6RF6EFKqk1+zfcjLs3k/KCxJQUR
+	 8MIZlMIQE4aO1KILHILNt4m3nQ8o/xNXtkcOb+IqFVdQUzolVU0dosO4QtQuaf+JRlA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JRLaDnoh;
+	arc=none smtp.remote-ip=74.125.224.50
+Received: from mail-yx1-f50.google.com (mail-yx1-f50.google.com [74.125.224.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id F20651F000D9;
-	Tue, 29 Dec 2026 21:34:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798580081;
-	bh=oPraAFl1IvkeT4XKkRdD4uhD/vnRQD2sWxB8MI/RUeg=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=hsEwMH7ZN2gZTQTBP6RaKcvea+bBW2gqhrcGe49G7Iuc33yu6+1qPtlJ9YzPf2X3t
-	 hhPvZuq5Huo5VHpyVPcqujW8c1zPfy8xd/9YUOYjKXEp8sRGeDiv/pQMR9X9TD2Dqw
-	 68g5C0IUmVIga/UJ+8xNN4iNHm7VCKBu3b3SDlWVGKHdgvR/thIvB8cMlqo6A9cJx2
-	 xqoliCJ+aNE1ShgOXcfd91WqjpCUustemkFuTms3dRypitSnYITdqjyuFhieKI7NCe
-	 AZ4VdSaLEL6y2x2PjUZ8izogVDSlPJojexkyPSdFT/tG28JuxYxHovNpSEHGdG5Dh7
-	 PlVuygjNLQKEw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 55DE1588D7;
-	Tue, 29 Dec 2026 21:34:40 +0000 (UTC)
-From: David Heidelberg via B4 Relay <devnull+david.ixit.cz@kernel.org>
-Date: Tue, 29 Dec 2026 22:34:36 +0100
-Subject: [PATCH] nfc: port100: don't wait forever for a sync command to
- complete
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57EA8606A31F
+	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 21:52:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57EA8606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JRLaDnoh
+Received: by mail-yx1-f50.google.com with SMTP id 956f58d0204a3-6821b81b5fcso4448052d50.1
+        for <stable@vger.kernel.org>; Tue, 29 Dec 2026 13:52:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798581127; x=1799185927; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:subject:references:cc:to:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=QhACowB+4q2BHMrI8nNIJIgBj/CLkjvClOxMHoGntYo=;
+        b=JRLaDnoh0eewP0XERxIetlzo+4SQUMpFapM2dF1NfY/03GeYcG1MXWfQLxsaN8F36H
+         OttOUfh+Oglbi0aXRsHwoMHN67GYA7uZxE6x+tt0QM9hQV4a/Jv0LG7pDawBC6kQ6mZG
+         l8TC4iVCikSDnCIVO/C9LVbXbXuW3ReBFadfHSxonwaL6bOaGdQzscQpUqHabkssGLwI
+         Usa/nVwyiMG/dtxJhyqt4VUeew18bmlMiBmRQ/wrKiEB0DFCDlxXAM5vtG0cesdrYlWW
+         Zo8hLrJpl5c84/WCcBwJRwafBok2SfAGLMZaBEaghQs5uWC2xKBN36wi9e4/kv4UqQOL
+         SdJQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798581127; x=1799185927;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:subject:references:cc:to:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=QhACowB+4q2BHMrI8nNIJIgBj/CLkjvClOxMHoGntYo=;
+        b=1OYsjD0nQqVfMP9IFufJgQzwRcBfz+Bwv28VF2aXd3Yb3evx9SnGkEYtM43xLsv8kc
+         5UPgpLOE9kvAFHTBB2NzFUQRMOtkDi8BAyDAbt915X0c8sfs+dNLeko2mXj6QqqhF9da
+         lVC0zCamSpII3jfVw3mPtmZuxiDxABip5Ljl2nXGzVvsWZfJaJpm3RVoq3YnlDnzpoMn
+         xkXZ0WLfomJqePDVzGlP0s9JLqFa+XgnxTp8LHO5cLolWvmA1Ef98O/CVkDSKpUrXbt/
+         flhxgo+gWzF5JInLOUI6ikjQgwnLkEbblsHF7KZzBidmUOup0RPZudP1ax2LrqWXPdkh
+         xoBA==
+X-Forwarded-Encrypted: i=1; AL+hErGTUarbM+Hs5B5/w3ttkezcTpgCTrDxszi4ipLtZGuq+mSHNG56XhpyqWVnMHpxn96/W0UgC2w=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHP5xLcyY1pyp2ZALPlaQJli4xPgrQB8A9JPs0l24TE0W9UIV4I
+	xCMRLKZ/en4PoBjdriEUwl5pX8iA/wa9sZ0Ac4lWBWtXSd2frKknGi5U
+X-Gm-Gg: AZFdTZczkmNWwpdoyJGw/GrXszZKE0WvCVr26kMKwwdj90PezvVksNn9nBWQLl40ZfS
+	0zPyuz8rdmcB6P2Fczi/xqhVOKURSQVHrMALZoenCXI+FWdAahm9LgXSNP0ud/Dtba2j41Fte7C
+	DyVtaYImKpMneN2Dpf7GV9Yvxcj/GqhbjKpwKVCS7men41pcivlkFx/jF9AQkuXT4gJ0CfAFgjS
+	q5yw5wD5xZKIaWcggvZnqSGnxet5ENr5nA0mfthMNh1KM2GOVn2oghmK+NCus9yRgmDggIP4MIz
+	HcuG3lVobROmWkhoYl2yep3sHPyIigzEK+RZ3vAyRs52nO5kyuUZaEsrAtEvOKDrl9FWDdYS8qP
+	/+PIlNHZUVPCtjH8AHzGbCfQvtlYAgj/IE9q1t9sUFAoeebzKDojpmQ3T8fzDag8ESk6aecpRf4
+	ifuU2qR8FP6czrlhrnFnI0F6X2tV1k0zj6jkrRbrJkQd85b0Fkz2EiTibnyRRDYg87WF2lUdhAm
+	Zr2q9tKt1mLQjhu8HlzPygHLh3mXC9GrFP07b1GSrEGvSPvxbrxHHZmzKeyj6rNK4QQvU4iTt3r
+	1v/DLnXJVsd+zk0L3vdZnJaL1dy/w7FtMix+Q3U41Dp83XADa/gOysIAspo8nFa0dxhrIpsWZ/C
+	zrTNWV7GEFl3VK34tMDLGRtmo5fVMLW943bSg7u7HniU+JuljXydRTpcHwCZnc8wr
+X-Received: by 2002:a05:690e:1919:b0:682:62bd:78ac with SMTP id 956f58d0204a3-68262bd79damr2173215d50.46.1798581127374;
+        Tue, 29 Dec 2026 13:52:07 -0800 (PST)
+Received: from ?IPV6:2600:1700:4301:34c0:4519:ea06:8959:a8eb? ([2600:1700:4301:34c0:4519:ea06:8959:a8eb])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-681d94bd9b0sm14197353d50.9.2026.12.29.13.52.06
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 29 Dec 2026 13:52:06 -0800 (PST)
+Message-ID: <a1340efd-5643-4f88-bf59-c2c29cc6417b@gmail.com>
+Date: Tue, 29 Dec 2026 16:52:09 -0500
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,161 +93,40 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+To: ericchancf@google.com
+Cc: rafael@kernel.org, pavel@kernel.org, len.brown@intel.com,
+ gregkh@linuxfoundation.org, treapking@chromium.org,
+ jaemyung.lee@samsung.com, linux-pm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, jimmie.lin@gmail.com
+References: <20261211152825.652122-1-ericchancf@google.com>
+Subject: Re: [PATCH] PM: sleep: core: Skip inactive links when clearing
+ direct_complete
+Content-Language: en-US
+From: Matt Cabrices <mattcabrices@gmail.com>
+In-Reply-To: <20261211152825.652122-1-ericchancf@google.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261229-port100-sync-cmd-timeout-v1-1-40896b8137d6@ixit.cz>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQrCMBBA0auUWTuQDEWNVxEXbTrREZqUTCKW0
- rsbdfkW/2+gnIUVLt0GmV+ikmKDPXTgH0O8M8rUDGToaIkcLikXawzqGj36ecIiM6daMLjzSCd
- HJlAPLV8yB3n/1tfb31rHJ/vy/cG+fwDM63JufAAAAA==
-X-Change-ID: 20261229-port100-sync-cmd-timeout-f98b27920f24
-To: Thierry Escande <thierry.escande@linux.intel.com>, 
- Samuel Ortiz <sameo@linux.intel.com>
-Cc: oe-linux-nfc@lists.linux.dev, 
- Palla Raghunath <raghunathpalla.0209@gmail.com>, 
- syzbot+3decf7252f8521fa80ff@syzkaller.appspotmail.com, 
- stable@vger.kernel.org, David Heidelberg <david@ixit.cz>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4211; i=david@ixit.cz;
- h=from:subject:message-id;
- bh=IKfKx5T2MN/sxTyhHDPOjOd+7TH1s4XA3FeagXkAeB4=;
- b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrNCdvOPHcX39desaFqYl4ZCcVfYkGtEZv3oyXf
- Wq5HOVMscmJAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCazQnbwAKCRBgAj/E00kg
- ckCUEACMZfVloPrDOO5RMAq+MhGbOuIJtmoaTZ4xejdqLkpVyeyIKsnMUYxh8OXol/Vc+mTE48/
- m58XH9wn2CTXuGCqSsHuH2WSfb7GbL+sw3HpNNbRswplRsBsQelG6grP9oQmDOWwACaECFgYH0z
- R845fJkIHQ07OSl/tzbo2uL87RL/kUYeBhKMCAk5UrgSqhh43QXrY/f8FKVNqD9PsssdJjQoGHA
- TiyhgS91+q0Hv/6PF8ThERQtgFFh71xKSjCFRvgobQKvvuaGCdzDvcDwwb6d1tk/noU4cpjHJFM
- qAkwlfxloAPUUeaYLUyZkostVTulmcsjHCcDCb7qOP/oli9gvliauAwh025t9SnWyy92jHN/Q1X
- oFYNoiAuEJw0ETvRO+I39S/Id75fi6OKFQTNFnMBVrkOLTldFZ/zCT+R5XG5Joq+kjVLH+KGjWZ
- bRk56hnOElch4xNtVnv5WYvkBVVsPVUo1ntGgykuiLpYWZwHXbKqs5ImeU54krBOPD/FYxoum7E
- SrleRdohcje7luU+CUO9Bct5ftBd5GbjYbd7e93GQiVYP5hZIOxCYouN25GxiL5kLXN4AgqOHGj
- z3mONv2o6655qsXgQG/urXFIwhFd3J7HWDmEwWzb32hqVAkEkI8oCSvIURiVcepm1FYw1eYwDTd
- Rv/WjPNj/TwY17A==
-X-Developer-Key: i=david@ixit.cz; a=openpgp;
- fpr=D77A09CFEEDC2BBD53A7047460023FC4D3492072
-X-Endpoint-Received: by B4 Relay for david@ixit.cz/default with auth_id=355
-X-Original-From: David Heidelberg <david@ixit.cz>
-Reply-To: david@ixit.cz
 
-From: Palla Raghunath <raghunathpalla.0209@gmail.com>
+Hi Eric,
 
-port100_send_cmd_sync() sends a command and then sleeps in
-wait_for_completion() until the device answers. There is no timeout,
-so if the device never sends anything back, the caller sleeps forever.
+I hit the same bug on a Lenovo/Motorola tablet (MediaTek MT6835, arm64)
+running a 7.4-based kernel with out-of-tree support for this board.
 
-syzbot hit this in probe, with a fake RC-S380 that enumerates fine and
-then never answers GET_COMMAND_TYPE:
+The two affected devices are camera sensors on I2C with no driver bound.
+Their fw_devlink links to the camera receiver are dormant and
+SYNC_STATE_ONLY.
 
-  INFO: task kworker/0:1:10 blocked for more than 143 seconds.
-  Workqueue: usb_hub_wq hub_event
-   wait_for_completion+0x2ca/0x5e0
-   port100_send_cmd_sync drivers/nfc/port100.c:933 [inline]
-   port100_get_command_type_mask+0x1df/0x3a0 drivers/nfc/port100.c:1018
-   port100_probe+0x694/0xba0 drivers/nfc/port100.c:1549
-   usb_probe_interface+0x788/0xe50 drivers/usb/core/driver.c:399
+Without a fix, power.disable_depth of both sensors went up by one on
+every suspend, from 1 to 6 after five cycles. A sensor driver loaded
+after that could not power the sensor on.
 
-Probe runs from hub_event() with the USB device lock held, so it's not
-only this device that gets stuck. The hub worker is stuck too, and so
-is anything else that needs that lock. In the syzbot case the process
-behind the fake device is itself waiting for that lock in
-usbdev_open(), so it can never answer, and the two wait on each other
-for good.
+With your patch, disable_depth was 1 after each of five full
+suspend-to-idle cycles (rtcwake -m mem, s2idle, pm_test=none). Both
+sensor drivers then loaded and both cameras captured correctly, and
+there were no "Unbalanced pm_runtime_enable!" warnings.
 
-Use wait_for_completion_timeout() instead. On timeout, stop out_urb
-first under out_urb_lock (unless a cancel ACK owns it via cmd_cancel)
-so the USB host controller cannot still reference req->data when
-port100_send_async_complete() frees the request skb, then kill in_urb
-so the command finishes with an error via cmd_complete_work. Wait for
-that completion before returning since the completion handler still
-writes to arg on the stack.
+Tested-by: Matt Cabrices <mattcabrices@gmail.com>
 
-Fixes: 0347a6ab300a ("NFC: port100: Commands mechanism implementation")
-Reported-by: syzbot+3decf7252f8521fa80ff@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=3decf7252f8521fa80ff
-Cc: stable@vger.kernel.org
-Signed-off-by: Palla Raghunath <raghunathpalla.0209@gmail.com>
-Co-developed-by: David Heidelberg <david@ixit.cz>
-Signed-off-by: David Heidelberg <david@ixit.cz>
----
- drivers/nfc/port100.c | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/nfc/port100.c b/drivers/nfc/port100.c
-index 993cd2db74721..c521c55d1d525 100644
---- a/drivers/nfc/port100.c
-+++ b/drivers/nfc/port100.c
-@@ -1,16 +1,17 @@
- // SPDX-License-Identifier: GPL-2.0-only
- /*
-  * Sony NFC Port-100 Series driver
-  * Copyright (c) 2013, Intel Corporation.
-  *
-  * Partly based/Inspired by Stephen Tiedemann's nfcpy
-  */
- 
-+#include <linux/jiffies.h>
- #include <linux/module.h>
- #include <linux/usb.h>
- #include <net/nfc/digital.h>
- 
- #define VERSION "0.1"
- 
- #define SONY_VENDOR_ID		0x054c
- #define RCS380S_PRODUCT_ID	0x06c1
-@@ -81,16 +82,18 @@ static const u8 ack_frame[PORT100_FRAME_ACK_SIZE] = {
- #define PORT100_CMD_TYPE_IS_SUPPORTED(mask, cmd_type) \
- 	((mask) & (0x01 << (cmd_type)))
- #define PORT100_CMD_TYPE_0	0
- #define PORT100_CMD_TYPE_1	1
- 
- #define PORT100_CMD_STATUS_OK      0x00
- #define PORT100_CMD_STATUS_TIMEOUT 0x80
- 
-+#define PORT100_SYNC_CMD_TIMEOUT 5000
-+
- #define PORT100_MDAA_TGT_HAS_BEEN_ACTIVATED_MASK 0x01
- #define PORT100_MDAA_TGT_WAS_ACTIVATED_MASK      0x02
- 
- struct port100;
- 
- typedef void (*port100_send_async_complete_t)(struct port100 *dev, void *arg,
- 					      struct sk_buff *resp);
- 
-@@ -931,17 +934,27 @@ static struct sk_buff *port100_send_cmd_sync(struct port100 *dev, u8 cmd_code,
- 
- 	rc = port100_send_cmd_async(dev, cmd_code, req,
- 				    port100_send_sync_complete, &arg);
- 	if (rc) {
- 		dev_kfree_skb(req);
- 		return ERR_PTR(rc);
- 	}
- 
--	wait_for_completion(&arg.done);
-+	if (!wait_for_completion_timeout(&arg.done,
-+					 msecs_to_jiffies(PORT100_SYNC_CMD_TIMEOUT))) {
-+		/* Kill out_urb first (unless a cancel ACK owns it). */
-+		mutex_lock(&dev->out_urb_lock);
-+		if (!dev->cmd_cancel)
-+			usb_kill_urb(dev->out_urb);
-+		mutex_unlock(&dev->out_urb_lock);
-+
-+		usb_kill_urb(dev->in_urb);
-+		wait_for_completion(&arg.done);
-+	}
- 
- 	return arg.resp;
- }
- 
- static void port100_send_complete(struct urb *urb)
- {
- 	struct port100 *dev = urb->context;
- 
-
----
-base-commit: 853aea2671a074ebb7fa8c4412f571cfbe96d7ad
-change-id: 20261229-port100-sync-cmd-timeout-f98b27920f24
-
-Best regards,
---  
-David Heidelberg <david@ixit.cz>
-
-
+Thanks,
+Matt
