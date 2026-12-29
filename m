@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798555388;
-	b=WXC74/llkk4Ng2kUzVYvXH5AJx4v9DORy/HBSCe9Mw1GK5gvS3MT9KBttZZHivOz28dD
-	 vD9eekzDOLvhraIUlp/GCNeB1MPN3n644aB51enbeZNZuNCW2CHCmeIuhXPloiFlMZWb9
-	 iJo53wLA5MNm/e/WXdYijPq1xgks8jFWTAWlJietKSaUy3hxmB4KLWdHOJ46R2t+2EKyS
-	 TU53kwPzEQUJ5/o6VY3OyP+G9+ENQm4I4M4zKMvJUYSIkKhG51IyxqbDAbwN7MNdGWvZL
-	 CxfH6RQIeboN3EQNEMfRpAHpzh1iuZ7M68uDU55bi4bAGGSRMVJZQ18Dq/BQCHP7byQ==
+	b=wEJ28tpoTTotiWot7hEOp/tw+BDGGX4w+hIiENi5HluathMpd2h1bA2deJ5uaQn/bn8z
+	 +0Qwa1cIg6Dwg/jxbu/DuqShubHDL/GQwYE6YJz0t4XhDSEtNcakgkEo+edvi5gz1rMYq
+	 lYyLrFwSO0d2N32aaa924TWWumAnBfIC6ak9m3ZVMsGvZeq/60IgA5QA+BT27LRBQlaX7
+	 8Ohc2oE9eP8gdJufwEvel0wRc/VgXlVKCXl1EfU9dukVqQ4/+N9UYMukQxVhYXiATKZoA
+	 KvhpwJ4oxOh0iJOgmA06bj/mDhvKj0NPZsfHtqu2NEbji505DYdUpMSph+NmeTU1FYg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798555388;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=XPle7XN0lHijVOWPLWtmV55B6CBragc38l3E5B9qnco=;
-	b=IcFfFCbYdE4H+czSqJvkx1sHajsoUdLhCcbQVxGxHXIsOsjgoNZ870Yv8ElDsox4NTof
-	 n4utTLb3ReJVO7q48juGI0gxFP9SPWoL1v0sU11uhU6gfuqBudfaqra7q8ovR73tKswYK
-	 gli/sFH1Ele/LG+vxkXa0KVy1zT7bcv1hTjRNB1HC/WEE7lnZFPT9ZsZjhWZ4pSJgJ6CQ
-	 x1Eai9v9PpgSpTyNffBLOdsKehQABYzqtuDq/1njdQyUqr7eN50cqJi9zFT3oxnLsplTF
-	 u83J0QZlIM3lroSuPz+rtleSBWarThvXAOt5uESDvjOhkQFDwMq1G19Wv9kKyohN04A==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=bTgGPk5kXuIaIONlQLXpgYusXZX7/2pVTH/xV/TAyyA=;
+	b=uKqgb9mOHqk/pPn7VM/wHQjpW54z0SamS2tfH/juo2SfeJ6Gw7/8hH9V5bb6FBQCjoFE
+	 sLDKxAkNkv/9tUnpEVdbAUKMhlCGwmoLPMoevsvApUgjYTSbLneZdQgOqj25bkkGyiKYH
+	 59gQyfgrzbNWswjTNsF3T7YGKXJ34vpbBgXiQWnewCZx5+RBDEcUo8IB+B9DYBrZtlpX5
+	 +E/SG9uS17MfnIIyhzz+NaIS0NsF7/Y2mq5Vzz45qG9UaZsO6DRP88uEkWtvoDhOC0j5P
+	 qhD6V6UpE+R6Cs95KOUkTenMoTPwfSTSnalgA1Lymjg4Cleax0wrBqnXjUISxgMw4fQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d1sVbF8F;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="E/RCkwiM";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44BBC606A682;
-	Tue, 29 Dec 2026 14:43:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E425606A683;
+	Tue, 29 Dec 2026 14:43:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d1sVbF8F
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E/RCkwiM
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798555387;
-	b=I3l+vtinuX6S/DyNvz38Ot+k8tUQgfycLQTLSjVSzB+BHx0RMB3jE9yfH6xkvJicGaQR
-	 ZQxrWezR7N7IZ22hgBglib5oqjdwa9sXvJPXp5ffJPge5iNm2ZYEjDRJfr201lUMwIdPZ
-	 9e1auOHv8Q6m9k8ZGAO64ljOtvMzItIKs9da1Vl0RcqjIbhx5H9uJYXJVIagbuZzDmwaU
-	 glvR9znNhEkne//0HMyh7W9R17Rg/uO61O1GYZ9e+TCoW1Iup0vceyeQ3XaeFyjUKpvPF
-	 JA2VVhIk9eGmhE4fzv44T4uFVLNCKOIdaL/OYCOEgH0VgxV/oYMGqVZpUpVyTzqz1Ag==
+	t=1798555388;
+	b=F93FqCGIHOJCsJUdepax6IM6N6WmiydgICx8B4dGUMM57Ytj5iXI3EOz/s9LrLo8EQ14
+	 mSutzl/N3Ns8I3p4xiFGRqMZ6da7JFIhaQfeIfdBZLGybP4T6N8yf4oUcyZiXqrVDzQ3S
+	 OmO4xfHNUyZXCAKqkrJ6U33cOlE7ejBe8h82irHziVagYiWs6POobJG/rav5kaSKKi5OU
+	 WbA7nu9/QeiY398QSIY5aFRXjBBxOgcfWV7TbcQ+2Q9BbHNxcmM6AXt2VgswzQIs0mqf1
+	 jNXKzMTU1KooCscQEq0HUHym8QxkGUjU+dtxwZ3ch/MTliJZo+QGc3XmFYeRFgs8P+g==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798555387;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=XPle7XN0lHijVOWPLWtmV55B6CBragc38l3E5B9qnco=;
-	b=HK+ptXTlOXVUGknpmH5swnsfoq3NffUmZbimO/FK7oehl5Knyge3PTGW8k5F7Z7vtCFM
-	 IWcE9XilrVJXmYU35nlz2fkAb94e/kyc3GTj95KRFNhUgIFhcmKC8KBSKzCtgZn1ItYML
-	 EyBIEN0dTPKD8gDCJx2vbAkWiCHmqU+vh1c/T9bixVE3mJX6KlTHlazjmdPhGvrXYwqSN
-	 dwpP5FEHmAqJWHabOINSMNycE/YSPuV+dWbhHMRJ8U0tvW8drOVDjQbYMLDgTrG/ddJJX
-	 GBUzXzxVRS14E2vRgVqMVC33q2p4NeA2myIThU+Ksr3Ya6bAIPDowv75W48qEN0b1Ag==
+	c=relaxed/relaxed; t=1798555388;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=bTgGPk5kXuIaIONlQLXpgYusXZX7/2pVTH/xV/TAyyA=;
+	b=KIqffciNKWoQl2lC5tlcgb6ybxQdBO6asAGBlSyrhiJfU3P+XJqIojT1dcIRLGhfxOk1
+	 na0oD+lf4DUioiS8Pe8pcRRjcn0868l8NkkHdFqlYihX8wwbw9+WfRsB5/axuk/3CRUVX
+	 cNReMXmNm6C1vgKQqC3zDspLoMxvpTIWG2ojtcza8c7cnYCCJq4htJ7UC1SIi9FYuYPwj
+	 oHvazkE0iIXTMNUX0noNcMi+CgS19KQf/XaWxPVKe4WYca4YnL+Z9dOXAwMhSZNI1fhmC
+	 CU7HMhuTVCSThTWu0CZGBOX3ddcbU/I/dqG2cxXmGEdocOfJTbOL/DEAWa50b6UV5PA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4171E1F000DA;
+	by smtp.kernel.org (Postfix) with ESMTPS id 9E49B1F000D9;
 	Tue, 29 Dec 2026 14:43:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798555387;
-	bh=XPle7XN0lHijVOWPLWtmV55B6CBragc38l3E5B9qnco=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=d1sVbF8Fa6pTaD1+Gd3li1oL8Yu11V5dET0Vz7kLsrqMpJiBV3Cws4VmpH3heHz4t
-	 JpIChlNtC33t3T69u4HiBy3Bp6/wRCCw1WWrkzkwaHjSPf41GK6gGZJzPPUsl7nWe9
-	 5Odnjw17CetY9QmcHg0pTjgO7DOPbmvYNJD+2MEy91a+m4r+DTQUFQRegNMWzT0G3E
-	 iMMAIQhr42FvH578E9W36FHrkHiuo9hJz3auskykBSNbFdIReM/9C2BaS+qTvAgjz9
-	 upnMDBiN4xUmXWipx5DTZG4Rg39R0IOaJKCF+u5ZbjlE6gWu3mc3ZcJDf9xXGGt7dd
-	 QUqDepkb+dDYg==
+	s=k20260515; t=1798555388;
+	bh=bTgGPk5kXuIaIONlQLXpgYusXZX7/2pVTH/xV/TAyyA=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=E/RCkwiMgq8OYeBDO1bN3bcz3xiRv3BcBzv5weeNcc6uFQVJiboL3YZqg6dVqZgDg
+	 xyO27w0ThQ7i5Jx88Kl3c3MJYz8UEo7cNB9pq9qj0MaNdM/za5oaSe3sz8u7JDczJV
+	 Ky01aVWENZkF+CLb9KKf1+mjVALK4fE6FrTiutRO6l+4vAeKJCY2JhrpavASyjUhqm
+	 6mbIctNDPs2BbOXs8wkfrVzgqv+6lmd7Bc9XoMewbqr3mp9ln8WmE8THrysg9PQeJs
+	 6s+GZNBACP4vmgb4RV8mXMsLmSo+5b7IGn2rG/Q9pe983S88FuvW2D1CBtEAmsvetX
+	 G2oble7TBdulA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 94890586EC;
-	Tue, 29 Dec 2026 14:43:06 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 29A8D586D9;
+	Tue, 29 Dec 2026 14:43:07 +0000 (UTC)
 From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
-Subject: [PATCH net v2 0/2] ppp: fix two multilink reassembly bugs
-Date: Tue, 29 Dec 2026 14:43:00 +0000
-Message-Id: <20261229-ppp-mp-v2-0-1c8347fdf5d7@jamessawyer.co.uk>
+Date: Tue, 29 Dec 2026 14:43:01 +0000
+Subject: [PATCH net v2 1/2] ppp: do not overwrite the frag_list of
+ multilink fragments
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,66 +84,99 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/12NQQ6CMBBFr0JmbQkdCgIr72FYlDpIMUDTAZQQ7
- i7gzuX7eXl/BSZviaEIVvA0W7ZDvwNeAjCN7p8k7GNnwAhTiaiEc050TqS1qdIsxiRSOeyy81T
- bzxm6Q08jlL+Rp6olMx6JQ2ssj4NfzrtZnvJ/eZZCiuyKiapUkseob63uiFm/F/KhGcLpBeW2b
- V+kieYSuwAAAA==
-X-Change-ID: 20261224-ppp-mp-6fcb68325049
+Message-Id: <20261229-ppp-mp-v2-1-1c8347fdf5d7@jamessawyer.co.uk>
+References: <20261229-ppp-mp-v2-0-1c8347fdf5d7@jamessawyer.co.uk>
+In-Reply-To: <20261229-ppp-mp-v2-0-1c8347fdf5d7@jamessawyer.co.uk>
 To: Andrew Lunn <andrew+netdev@lunn.ch>, 
  "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
  Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
  Paul Mackerras <paulus@ozlabs.org>
 Cc: Qingfang Deng <qingfang.deng@linux.dev>, linux-ppp@vger.kernel.org, 
  netdev@vger.kernel.org, stable@vger.kernel.org, 
- James Sawyer <james@jamessawyer.co.uk>, Sashiko <sashiko-bot@kernel.org>
+ James Sawyer <james@jamessawyer.co.uk>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798555385; l=1359;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798555385; l=2660;
  i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
- bh=0CGmadmwVfsa/OP/yVLHDAvJYeH0mqxS+qZbLMM3GgM=;
- b=eovDdiglX823Tz1420L2Or6CrzrldPuznzf+m0ioHG76i3/RagjnmmsmvSn55+B9Qrzrz9T0Q
- VLdsisesn5KAifSTuXRbauCsMh+u79G24v8JaTCPHe5V8xyihJ13mr1
+ bh=SjnaGthNm70NMF6KTlBc8At4gS+tsh86LGvfhI1qag8=;
+ b=ZwKd/nWtWB0VzeWNmG1EpLVwLFmfhnhBBtaTjy+tKV9nHfggTf4/LzA8D/uaJKadUWj/PAuen
+ msK6U/jmFWkDoRP10mBpfNbGUf4lcYNycLwwZoa6gcr5H7N//K1RbPr
 X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
  pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
 X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
  auth_id=1733
 X-Original-From: James Sawyer <james@jamessawyer.co.uk>
 Reply-To: james@jamessawyer.co.uk
+Content-Transfer-Encoding: 7bit
 
-Patch 1 fixes a kernel panic when a multilink fragment arrives in an outer
-packet that was reassembled by IP defragmentation. Patch 2 fixes a
-use-after-free that Sashiko found while reviewing v1.
+From: James Sawyer <james@jamessawyer.co.uk>
 
-Tested on v7.4 with KASAN, using network namespaces in one VM. Fragment
-list support was turned off on the outgoing veth device, because veth has
-it and physical NICs generally do not. PPTP and L2TPv3 use the same
-receive path but were not tested.
+ppp_mp_reconstruct() rebuilds a packet by storing the second and later
+fragments in the frag_list of the first one. It assumes that this list is
+empty. It is not when the first fragment arrived in an outer packet that
+was itself reassembled by IP defragmentation, for example with L2TP over
+UDP: its own data is then on the frag_list.
 
-The PPP peer can trigger both bugs. The reproducers are available to
-maintainers on request.
+The old list is overwritten, but skb->len still counts its bytes. When the
+packet is forwarded to a device without NETIF_F_FRAGLIST, skb_linearize()
+runs out of data and the kernel panics:
 
+  kernel BUG at net/core/skbuff.c:3058!
+  RIP: 0010:__pskb_pull_tail+0xe3/0x550
+  Call Trace:
+   __skb_linearize
+   validate_xmit_skb
+   ip_forward
+  Kernel panic - not syncing: Fatal exception in interrupt
+
+The PPP peer controls the fragmentation of the outer packets, so an
+authenticated peer can trigger this when multilink is enabled and was
+negotiated.
+
+Linearize such fragments when they are received. Unclone other first
+fragments, because ppp_mp_reconstruct() writes to their shared info.
+Frames that hold a complete packet are not chained and need neither.
+
+Reproduced over L2TPv2 in a VM on mainline as of 22 December 2026, also
+with a CHAP-authenticated pppd session, and on a distribution 7.0 kernel.
+With this patch the same packets are delivered intact. A reproducer is
+available to maintainers on request.
+
+This issue was found and the fix written with AI assistance (Claude).
+
+Fixes: 212bfb9e94e8 ("ppp: Reconstruct fragmented packets using frag lists instead of copying.")
+Cc: stable@vger.kernel.org
+Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
 ---
-Changes in v2:
-- Patch 1: move the check after the test for old sequence numbers, and
-  skip frames that hold a complete packet (Sashiko).
-- Patch 1: unclone or linearize, not both, and unclone only first
-  fragments (Sashiko).
-- Patch 2: new, for a use-after-free that was there before (Sashiko).
-- Link to v1: https://patch.msgid.link/20261224-ppp-mp-v1-1-87254b45932a@jamessawyer.co.uk
+ drivers/net/ppp/ppp_generic.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
----
-James Sawyer (2):
-      ppp: do not overwrite the frag_list of multilink fragments
-      ppp: fix use-after-free of the multilink queue head
+diff --git a/drivers/net/ppp/ppp_generic.c b/drivers/net/ppp/ppp_generic.c
+index bf8885314465..5264bc6f17a7 100644
+--- a/drivers/net/ppp/ppp_generic.c
++++ b/drivers/net/ppp/ppp_generic.c
+@@ -2745,6 +2745,20 @@ ppp_receive_mp_frame(struct ppp *ppp, struct sk_buff *skb, struct channel *pch)
+ 		return;
+ 	}
+ 
++	/* ppp_mp_reconstruct() chains the following fragments on the frag_list
++	 * of the first one, which must be empty and not shared with a clone.
++	 * Linearize the others too, so that frag_lists do not nest.
++	 */
++	if ((PPP_MP_CB(skb)->BEbits & (B | E)) != (B | E)) {
++		if (skb_has_frag_list(skb)) {
++			if (skb_linearize(skb))
++				goto err;
++		} else if ((PPP_MP_CB(skb)->BEbits & B) &&
++			   skb_unclone(skb, GFP_ATOMIC)) {
++			goto err;
++		}
++	}
++
+ 	/*
+ 	 * Reevaluate minseq, the minimum over all channels of the
+ 	 * last sequence number received on each channel.  Because of
 
- drivers/net/ppp/ppp_generic.c | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
----
-base-commit: 4fce10a18a46651e1994b112e8fb44038d1c02b3
-change-id: 20261224-ppp-mp-6fcb68325049
-
-Best regards,
---  
-James Sawyer <james@jamessawyer.co.uk>
+-- 
+2.98.0
 
 
