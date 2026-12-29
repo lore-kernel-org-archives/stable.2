@@ -1,52 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.149.156.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798546581;
-	b=s8VJAFrUru+WwfxrXMH0VCkCNp7uj3JK8FSJq/DiiX8yClWHw9MHOVgqtC8E+k9Xdo3z
-	 MCYg98fXZB3pajXwAJYecDW2saHttiHK4ZscKBqHQO+4CrDb7pNvzLRU/9ZIvm+9ZROgq
-	 T8qLUQTSrOctarPrF7R0PCArn/p38yI2w4g+Uk3qsQWjGZn+MXMsOdUlcMmrHoZBHo5UT
-	 7vnofSwIXbIxI42wfV86ftWIfvmawgtfs1KHNAz7zU7co9yEeV7+n4LJl8LvyTtk41wbE
-	 ioAnkrDssUJJ/cwJSD8onQaPg99Cn2T5R/gFdZqwO4edH+aLQckhwruZpb0CPh+UEMA==
+	t=1798546753;
+	b=e0vXJ4+bI22zisbRkoiOm/dLos5L0bJP9Pvi6THlwLOcSgWbpLHGMnnI0o3aYwozX52n
+	 Ovc2UVia+hYPfnxIAGTOtRqAxzYp037oxkEL8HlIamE8336PBl/rjmltdtR/vwj8qbhHd
+	 akCX+/8HW84UXM5ma5HtTBi958H+R0LL9CZGDsOcsieTEwu3cwQEm1/doRtJ0Eyhs1nth
+	 ToMpSDg1y/4Q0xeK6duG/qCWNSwoRsBwhMg+r4VjpTDrMN2Zpqt0Dx2lBXxMaNWe6Zdos
+	 Vdw8X5D9Sh6qNxTkpRLigosE177vNLNuX/8QVd5hmqnNMh9rF5kU0bVfeGooZQEXaeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798546581;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:From:Subject:To:Cc:References:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CMAE-Envelope;
-	bh=0y+ri4L1UiuSf1crse8HJhG4v9vQImGKadQctlJwKWA=;
-	b=JXu2Igqg1KDvWEPh2zfqktiwV6jQf5LAD+Pi7TmeDepORoy2GDYl35FCGvjAVf1/JFS7
-	 aRqdcOAq45WmThMWWZblfIQcWD0Gtd6RmJIoSbG1S0YPxMZavmXUfczw6z9twDnfNNua2
-	 zxQkmfhQ4Teg51k/dRf4TH8Rr2GuPYXHa5D/57vs4lRgxNjttBMDeKVqBD3Fq5ZPqoM7P
-	 I0P3a5igaseKsMhkZHKBtNi1iKe2xbxNrB2ZmpPwctjj6eUVC5C3tM7xKN6lYg9Sw6JnK
-	 f2qbO7O7ExL5zz7vHrzUmRV2TCq/DTVdE0BJXArNT10ZfQKT8MNBxRiRtNKloDmRQdg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798546753;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=t41jpO1Vvcx6Z3zvn/wJ7RBe/q4UY8gTL5TNGbmzcxU=;
+	b=oKChwhJntMDmGPZ7FxHc1ZvMUnrnaW0zgshJwEKvHiNLj169FLF8Au0TOLodGfD4KsZm
+	 K9qFy95JO9/l0FOVK8y3jeZp8v6XhconHyb8qsyo9wLrSur5GgoPiZQVbWL/ahy0rp3T/
+	 U1jfZPEPCMqVVbhWTkMdP+uJCzSdUBbl8Vlfvb9Cwzyrt6CHDOwJ78YCq9WmTbQS3kBOG
+	 o5HA7yM9dMELI0QZDF/ud1GCNSh1VGehMBQG3s8fETavhC7Azi8M0020KxgKU5Vtz2DaE
+	 ye8c5KwQJ0puhYCdtbjWJdj0k7laVTGQKd40NPDxpQbK/8NJ3YgUdK7BzId6joLcACQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=enneenne.com;
-	spf=pass smtp.mailfrom=enneenne.com;
-	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=A+X3GOp4;
-	arc=none smtp.remote-ip=62.149.156.176
-Received: from smtpcmd15176.aruba.it (smtpcmd15176.aruba.it [62.149.156.176])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i4T9k3nF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8091606A683
-	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 12:16:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8091606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=enneenne.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=enneenne.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDB61606A31F;
+	Tue, 29 Dec 2026 12:19:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=A+X3GOp4
-Received: from [192.168.0.186] ([101.57.122.26])
-	by Aruba SMTP with ESMTPSA
-	id iW7UxisB275O9iW7oxRzLH; Tue, 29 Dec 2026 13:16:20 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
-	t=1798546580; bh=4riOYf+kUDL3hMK5glQUIJ7zrAPmWo7WAG3DpTT3zmI=;
-	h=Date:MIME-Version:From:Subject:To:Content-Type;
-	b=A+X3GOp48O3kHByluO4k8xQEVhqxCKZKGX1teA4nxrEIcz5ql6lyGQ+dWxAWOcHsf
-	 opxRUR2pupU6MU2giU5RjiHYJvJBHTCY6Exw0AxA61xk8W9B1efwYZ+89GMR3/4gef
-	 k+hNxZsf53nIPop/v1B8pFO1o+jgNUS6HIznlfWAFcPJBDN3HBsJInuvqXBL94e+4G
-	 1NWqorE1AmGurKDvjCu6+wu32KIBrvUQb+4u48sRfpqRZDds9gSYiqxW/5Oew6puCp
-	 YDrByNJXswMVOExPKa3i+ukqf0SFLmCCPBJupF5SCcI4nj0f9bXQ6Z6hKxCF3P+SRP
-	 2GhFWE2LP/PSQ==
-Message-ID: <f4e959a1-a389-4839-8c52-20c1dde56a8b@enneenne.com>
-Date: Tue, 29 Dec 2026 13:16:20 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i4T9k3nF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D5021F000D9;
+	Tue, 29 Dec 2026 12:19:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798546753;
+	bh=t41jpO1Vvcx6Z3zvn/wJ7RBe/q4UY8gTL5TNGbmzcxU=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=i4T9k3nFyn4UglhkebDYw3eKtoLa/BElpSnhu90PoDPGT45m4HhQZObI/KtkvG6qU
+	 pNW5A9QyH6UCARmwofOt5Ba0YwIEgbsQAJASd09bzjLlB8zOOpFMDJxarBH+9KUZKQ
+	 9UPcTb+KGCUXC5ZnBSNUI5Kj5ByEEOGCmt1y9TrmmWePS/dYzgBGznDmSaXvRURvHA
+	 HE/138ZWnTspXNW7sVfJ90i+yySEP2zjHzQDCSBXN1Gy0N3T6SvzCQDT47HmvcixJl
+	 AESpGxBb8hkKDHATJ3bjcDJH41Z1Ueg5yKHX+xCHrxp3HVF/817fm9fleJQN+UhxR2
+	 CNIjAL5fDnyow==
+Date: Tue, 29 Dec 2026 12:19:05 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Yuansheng Yang <0xbeac@gmail.com>
+Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Subject: Re: [PATCH v3] iio: trigger: loop: fix use-after-free on configfs
+ removal
+Message-ID: <20261229121905.3f20492b@jic23-hlaptop>
+In-Reply-To: <20261229095310.2922822-1-0xbeac@gmail.com>
+References: <20261229095310.2922822-1-0xbeac@gmail.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -56,56 +62,180 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Rodolfo Giometti <giometti@enneenne.com>
-Subject: Re: [PATCH 0/5] pps: generators: fix races in enable, disable and
- removal
-To: KhaiWenTan <khai.wen.tan@linux.intel.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Thomas Gleixner <tglx@kernel.org>,
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>, david.zage@intel.com,
- weifeng.voon@intel.com, hong.aun.looi@intel.com,
- christopher.s.hall@intel.com, khai.wen.tan@intel.com,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261224170008.2261788-1-khai.wen.tan@linux.intel.com>
-Content-Language: en-US
-In-Reply-To: <20261224170008.2261788-1-khai.wen.tan@linux.intel.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-CMAE-Envelope: MS4xfFpIOk1aUCugsf68LdYPfSrtqbMNd2mf8iFyGGU8D5J9VhSH0FUYRQBUJ1X9sJwny5/z0TI6xjETpR48UDck2WvrbMjOIhE4H/+RaIASFx5q1/F/RtlV
- 1ipM+Lj+LX98F75gw+0UrF2lQPoLmSYGQvLHUBrVDq+BpKKvQ2KuVZ+Kig+RzYeqw+FsB2zlrVDTYNgcjQy0sqUFvwjlvV4qgxUk6eoTq/uGf+bB92vf/O/W
- MrzKQpc9rBro7hcfFNs+uRqaAbvmR4rOg1cfV8+UlDjNsrxb5fhziLP/bqAsHqiq8GyGZIAgUqr9VXX3Oei0A2rIPzqe9Z5ERBZdQKAzpH3X35QqOCo3fzOo
- T+NwFCH9egqlBfTD43tqf7rBtWgTUDRiuOJdTD7P+2ba1jcN+v5MBCx6SIsPyPPRrxFQvgTHqHhuHwsk61BukscBb67HNeJMKS5NXpHVW7kNI8Ls3zq1bsw0
- 4nosiJUzKECZROw+FRhKD4vXMWiqxUNrEbt6pIVNWQpyEIGC8B/Sv7wZYOygdTjhxk6dq26coZnZ5qbl9mhTDw4XnqrJMdmLMsAgxQ==
 
-On 24/12/2026 17:59, KhaiWenTan wrote:
-> Voon Weifeng (5):
->   pps: generators: serialize sysfs callbacks with ioctls
->   pps: generators: reject opens and report a hangup after removal
->   pps: generators: handle character device registration failure
->   pps: generators: cancel TIO timer outside spinlock
->   pps: generators: stop TIO driver from writing pps_gen->enabled
+On Tue, 29 Dec 2026 17:53:10 +0800
+Yuansheng Yang <0xbeac@gmail.com> wrote:
 
-Isn't there one more race, in pps_gen_tio_probe()? It registers the
-source before the ioremap, hrtimer_setup() and spin_lock_init(): what
-happens if userspace enables the generator right there, or if the
-ioremap fails?
+> Removing a loop trigger via configfs frees struct iio_loop_info in
+> iio_loop_release() while the trigger is still referenced by an IIO
+> device, and leaves any running loop kthread behind. Later disabling or
+> re-enabling the buffer calls iio_loop_trigger_set_state(), dereferencing
+> the freed iio_loop_info via iio_trigger_get_drvdata():
+> 
+>   BUG: KASAN: slab-use-after-free in iio_loop_trigger_set_state
+>   Call Trace:
+>    iio_loop_trigger_set_state
+>    iio_trigger_detach_poll_func
+>    iio_disable_buffers
+>    __iio_update_buffers
+>    enable_store
+> 
+> Serialize iio_loop_trigger_set_state() and iio_trig_loop_remove() with
+> a mutex. In iio_trig_loop_remove(), stop any running kthread and clear
+> the trigger's drvdata to NULL before calling iio_trigger_free(). In
+> iio_loop_trigger_set_state(), return 0 on disable or -ENODEV on enable
+> when drvdata is NULL, and avoid storing an ERR_PTR() in loop_trig->task
+> if kthread_run() fails.
+> 
+> Fixes: bc2e1126eccb ("iio:trigger: Experimental kthread tight loop trigger (thread only)")
+> Cc: stable@vger.kernel.org # prereq: 8fb20cdf9c86: iio: trigger: free hrtimer and loop triggers on configfs release
+> Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
 
-After 5/5 pps_tio_disable() writes tio->hw_enabled and not
-tio->pps_gen->enabled, so can you add a patch on top that registers the
-source last? Something like this:
+A couple of comments inline and I'm fairly sure a higher level bug that
+should be fixed and will remove the need for one of the checks in here
 
-	platform_set_drvdata(pdev, tio);
+thanks,
 
-	tio->pps_gen = pps_gen_register_source(&tio->gen_info);
-	return PTR_ERR_OR_ZERO(tio->pps_gen);
+Jonathan
 
-Ciao,
+> ---
+> Changes in v3:
+> - Fold the NULL checks on loop_trig into the existing if (state) / else
+>   branches while keeping iio_trigger_get_drvdata(trig) inside
+>   guard(mutex)(&iio_loop_lock) to avoid a TOCTOU UAF against concurrent
+>   iio_trig_loop_remove() and iio_loop_release().
+> - Move the AI-assistance note below the '---' line.
+> - Annotate Cc: stable with prerequisite commit 8fb20cdf9c86 and rebase
+>   onto mainline (which now includes 8fb20cdf9c86).
+> 
+> Changes in v2:
+> - Rewrite the commit message to be concise and document the ERR_PTR()
+>   handling in iio_loop_trigger_set_state().
+> - Trim the KASAN backtrace per Documentation/process/submitting-patches.rst.
+> 
+> v2: https://lore.kernel.org/r/20261203193202.550807-1-0xbeac@gmail.com
+> v1: https://lore.kernel.org/r/20261202034718.2917551-1-0xbeac@gmail.com
+> 
+> Related hrtimer trigger UAF report:
+>   https://lore.kernel.org/lkml/20261201154946.904264-1-rongh7426@gmail.com/
+> 
+> Gemini was used to assist with code path verification, QEMU KASAN
+> reproduction, and drafting the initial patch; the final code and this
+> changelog were reviewed and edited by me.
+> 
+> Notes:
+>   Compile-tested with `make W=1 drivers/iio/trigger/iio-trig-loop.o`
+>   (0 warnings). Verified 10/10 iterations of the configfs mkdir/bind/
+>   enable/rmdir/disable/re-enable sequence in an x86_64 KASAN QEMU guest
+>   with 0 KASAN/BUG/WARNING diagnostics.
+> 
+>  drivers/iio/trigger/iio-trig-loop.c | 42 ++++++++++++++++++++++++-----
+>  1 file changed, 36 insertions(+), 6 deletions(-)
+> 
+> diff --git a/drivers/iio/trigger/iio-trig-loop.c b/drivers/iio/trigger/iio-trig-loop.c
+> index e6bea96cc565..29f57da59e73 100644
+> --- a/drivers/iio/trigger/iio-trig-loop.c
+> +++ b/drivers/iio/trigger/iio-trig-loop.c
+> @@ -18,8 +18,10 @@
+>   * element kfifo buffer.
+>   */
+>  
+> +#include <linux/cleanup.h>
+>  #include <linux/kernel.h>
+>  #include <linux/module.h>
+> +#include <linux/mutex.h>
+>  #include <linux/platform_device.h>
+>  #include <linux/slab.h>
+>  #include <linux/irq_work.h>
+> @@ -35,6 +37,12 @@ struct iio_loop_info {
+>  	struct task_struct *task;
+>  };
+>  
+> +/*
+> + * Serializes set_trigger_state() and remove(): iio_loop_info may be freed on
+> + * configfs release while a consumer still holds a reference to iio_trigger.
+> + */
+> +static DEFINE_MUTEX(iio_loop_lock);
+> +
+>  static void iio_loop_release(struct config_item *item)
+>  {
+>  	struct iio_sw_trigger *swt = to_iio_sw_trigger(item);
+> @@ -66,18 +74,28 @@ static int iio_loop_thread(void *data)
+>  
+>  static int iio_loop_trigger_set_state(struct iio_trigger *trig, bool state)
+>  {
+> -	struct iio_loop_info *loop_trig = iio_trigger_get_drvdata(trig);
+> +	struct iio_loop_info *loop_trig;
+> +	struct task_struct *task;
+> +
+> +	guard(mutex)(&iio_loop_lock);
+>  
+> +	loop_trig = iio_trigger_get_drvdata(trig);
+>  	if (state) {
+> -		loop_trig->task = kthread_run(iio_loop_thread,
+> -					      trig, trig->name);
+> -		if (IS_ERR(loop_trig->task)) {
+> +		if (!loop_trig)
+> +			return -ENODEV;
+> +		if (loop_trig->task)
+> +			return -EBUSY;
 
-Rodolfo
+What is the path to this condition?  Is it papering over a race? If so
+add a comment on what that race is.  A bit of ai exploration suggests
+that taking the trig->pool_lock up at the level of iio_trigger_attach_pollfunc
+/ iio_trigger_detach_pollfunc is the best way to close that race.
 
--- 
-GNU/Linux Solutions                  e-mail: giometti@enneenne.com
-Linux Device Driver                          giometti@linux.it
-Embedded Systems                     phone:  +39 349 2432127
-UNIX programming
+If you want to take on that fix go ahead, otherwise I'll get to it sometime
+soonish (361 emails to read in my iio folder first!)
+
+> +
+> +		task = kthread_run(iio_loop_thread, trig, trig->name);
+> +		if (IS_ERR(task)) {
+>  			dev_err(&trig->dev,
+>  				"failed to create trigger loop thread\n");
+> -			return PTR_ERR(loop_trig->task);
+> +			return PTR_ERR(task);
+>  		}
+> -	} else {
+> +		loop_trig->task = task;
+> +	} else if (loop_trig && loop_trig->task) {
+>  		kthread_stop(loop_trig->task);
+> +		loop_trig->task = NULL;
+>  	}
+>  
+>  	return 0;
+> @@ -123,7 +141,19 @@ err_free_trig_info:
+>  
+>  static int iio_trig_loop_remove(struct iio_sw_trigger *swt)
+>  {
+> +	struct iio_loop_info *trig_info;
+> +
+>  	iio_trigger_unregister(swt->trigger);
+> +
+> +	scoped_guard(mutex, &iio_loop_lock) {
+> +		trig_info = iio_trigger_get_drvdata(swt->trigger);
+
+Given scope of trig_info is in scoped_guard, move the declaration in here
+as well.
+
+> +		if (trig_info && trig_info->task) {
+
+How do we get here with trig_info == NULL?
+If there isn't a clear path to that I'd rather not imply one by adding
+the cehck.
+
+
+> +			kthread_stop(trig_info->task);
+> +			trig_info->task = NULL;
+> +		}
+> +		iio_trigger_set_drvdata(swt->trigger, NULL);
+> +	}
+> +
+>  	iio_trigger_free(swt->trigger);
+>  
+>  	return 0;
+> 
+> base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+
