@@ -1,117 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798503374;
-	b=KbBPyldP2Qw76s9mrxABJC2iPGP/+T9gI28ggX7AR6RogtouVRJnk2mgJxYSZHtBWkcl
-	 kFVf6UJwv86Ewl5VrlwyPeCdO48qIOf2p8cpvZfZay7RNRnG/iRU69ek67sDwZ5uHNYVA
-	 KMlvb3CzOnBjZF0Xn3txUgHxrgWiyKfgAYRKYZK+lGmAB7D9LKqRnTDyNepzw+1PCWvD5
-	 qCV1rnsl11A8qPNwWCL5mJPKgfyTvuDDDnljQWdx3VqTeojb2M668vi8O8IBZot+sF/Z/
-	 b1sRZg7zFCspEAS+u+RbatSAdPeycIf7lsYpbTBvIhszCuZFRp14M19YviUt8em/jLQ==
+	t=1798504131;
+	b=siTh8HhpojLHNjgh+OtqpsBmDxM7tSFxKM9t4f4II/XCbNQtzcdSlf+vptqdMLAgSHtW
+	 +1G7fkAM7wf6gWqPHdqPqrDfkMcMKVzEYSRpZdWaS6iwzt3GBmCGails/IB0V1N8Uo6Zk
+	 +P3cpIMQL5Qebmq9ixNb+tcjwieE0lF5w4Yw+lIIgR07DoKO/T9zwXMtQ11w93g1YRNsy
+	 XOB3Raxe6y3YiaAn39i41u7QFTzu79z9ZORs//HoxgZIZ/o5EOUpcHIv5hGmdPuWj38By
+	 1enO8vGK4w7J6Pirq3UJ9C/hWt1aV4WZXKqz1tKCpPf+gu/L+sdbsumKkHsnEXH3meA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798503374;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=SMp6VV1uNKG5xjl9UOnn4LpsNf6qK1CuFju8KeNB7kE=;
-	b=F/vi1SwRlNuB43ed4KL5z9q1FTcerCBxie5zYud1CXm283bDswOnuojiUT/ckxpoVsiP
-	 bA0tYzDzeX4Fs2H6IuEKHeyBMgtKDQ+NlGG/UczXr0HAeKaMJVRRs0j4NG+rXv/hOjTwR
-	 lMYWbM7/+5v6hlNwUnXOagG6Qm1rXt5wPKU+n5ZuKGADQEBL6uU9yPhg6WZvDtG34tP5h
-	 kBUMVtSTyR+ODYLMcP8XpIP4sTMub2fCrD4TWxgjxxvcUIoArA4FNomCPiKZHO43VmQ4x
-	 vFxLDwF4nPO1AgOb+NFR/Z9Uz2K1eHV1KbroEvVM+duEZuAh0k/DHoApnO+sACTf/mQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798504131;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ItMYYd4g00nFUKUA8UOnbwtDMdAZX2eg1ZYd7ohHtzM=;
+	b=ZtqisElq4VVz9GRPfPY4EHTtsj4wFkyALu73/UVBUg0/Bq1s3SGYtjvk2r+M0ahEvk6F
+	 E2rc4W/IxQw6mNPmw0Yxlq67xs8FU+rhrQgznYth/hXjh+1QFFNGFZ0ItxneLzKC+BlW/
+	 0SXICCl99vVb4ld8OvnMuUCaSzX3fv3cjAHGmeplGN627PTDbTgdHic3L2gGyAxac8Zx4
+	 mAUmTK27KoiZ+f+Jb1F+3YkwwdONVK9vaR/kXTLIkDg9rQTQVzyxCb3RH2PbVujJgwvHG
+	 lWNNpfvItCqj9nThHZPjiXvtigyKMRKJ0OcMsaN1e3HGGZQIfU8EG67TfK5zen/7AlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wQN9wgU4;
-	arc=none smtp.remote-ip=209.85.208.45
-Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OpgxgKss;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DAC6606A330
-	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 00:16:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DAC6606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAA89606A31F;
+	Tue, 29 Dec 2026 00:28:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wQN9wgU4
-Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6d1cbe8fcb0so6539003a12.1
-        for <stable@vger.kernel.org>; Mon, 28 Dec 2026 16:16:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798503372; x=1799108172; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=SMp6VV1uNKG5xjl9UOnn4LpsNf6qK1CuFju8KeNB7kE=;
-        b=wQN9wgU4wkV5tMEyEcS1jsefQjo9kctKCJ+SF9qq628CTD3cIHK6olSnoIYsAgGEC3
-         Y3IrFJLlkA4ONmKJy3ijsNY5q8XxcFm4iPBfp0Zb+7Lurvx1tPVaC+eZG8tom9o8DcMc
-         Rmh8csT9t9QtQV1IAA8JlSK+U5fcybNcvqIj/i51qbDOFd9JvBD2FRf3KlrKJ61tkf81
-         BOjpkEmyiswMnyHA/OdJGPd954/L9JEsHJOsEgd3pMetKRSyNyJpqXefYEyhAYJ0t6Aw
-         waTVBMSm/UsSfhjASZwX8qdSZF8bcHvjK9VnB7SvSd1ulQ5Q+Zmrj0L48y5aq47aSAZK
-         plsg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798503372; x=1799108172;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SMp6VV1uNKG5xjl9UOnn4LpsNf6qK1CuFju8KeNB7kE=;
-        b=ACVeKgUPWwVZwxp4OVVKHU5QJGG0/lmsWay+9rjQgZ+EiO2ktWzHuqu62R/AsYbFZo
-         34KpZa9sqymhMT86IW70DGcdRqb84BFqZi+8N6hTl0o2z4fZL1KqKVAflROSezjT55S1
-         W3vu5UZQ5WgUpSVTbVRmwnxbcK6/OB1HO9W47RKn05PYr3JkUudnRzLfMKuXZzwF/UX3
-         3R5n1jAYHOf2bcf/KnuwsEmp4JUYWq0vcnUZIb2P6RkLvHcrq6Y5ydExttOuUdPANJ7S
-         SPbOAC9O6IvA8sk67+JoqSvDUujikZIsMx+nrji61jRrFbJX8Qja6SeLIc2XcUe0NVMS
-         ZlFQ==
-X-Forwarded-Encrypted: i=1; AL+hErEvhybzwSIWBh8z6zd+hTVs4RqcMu7nBZ9r4S5Bd1w24bQ5eM0hr3PKIz5kLAWQQ1yaV9Rigks=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGs0lz854G4mC8lNvBJbMaGmVuXNuxNt/ezG7kDvYtQZhWPF2qR
-	TdFuYgbJaJn3OgfJ4O9s0XGvZiNldz4PKZ8FuCihtb671GYfMpvExQs7
-X-Gm-Gg: AZFdTZfUXEFEW7lJS91uMjhUylomAPfXID+Pgsbf+/SOmSSRbf5ezjlGYJIyxa2F0FP
-	+9W7C6TPL4VckG5msnFumLtuLPr6xNAcGTqVgRFaQKYB3plsLMnM5+pFVMsZnOeNIDeiwfS5iM+
-	cXeCy/qsJ+kCuUngIV2rhBBUGJShdT/duyX/L4xHW/ibzbLlNxBpoa/nxsFPd/FpDEA2jH9Cdst
-	9p5hQra/F8EssDlswH2r4t6pYA4WdQmug2/L9dWLzy1gHtyaqXJ81ADTlCZjdNbGiQMBaq1Be+e
-	0Fy93N2oMXqOdeBPNeqV/B1CiDiOrOJc6BBYaUH2Q7m22cp7Olw3O4CXieVl04crKSEWlSs8wWQ
-	zyWXKxijn8lAlbPnYsKNxsx7bTBFW0UC7DOoE1+6vmKrhHx0s6avk7aA1KTwdTqCHnAPJZRtqOp
-	Nri44UJHqy36Q52PGbgYtzTeEIAlBK8ldAF4N5+EYVm4p6B1Vq+edXL04w+lLvC1YHGjWFLgCqF
-	J+uhg4yBkhIVopuTHyn2Y2c1IAoVFjJn7ruYkTd9gvQAEzBwG4TdgjJDFB4KUX82g3Px9fnJvBl
-	Ki5mNA5JJ/FY/khgpo1qXXigzK8OKJdpEgnraAMEgxpxFaQCj0fuTtH75qaskp42mR2b7JGWMck
-	PdKEGBPTjHfpdOcss/UAqmk4neGdeUircNqAl5XeaZaTJrk2o+agxkBiW1dQ+F8ruu+PYtGIpoW
-	/7R8iU28d41hhNZuP3nlEf2FARbzYV0v4Aftr+kvkR
-X-Received: by 2002:a05:6402:1953:b0:6d6:8888:f142 with SMTP id 4fb4d7f45d1cf-6d688983f53mr7000752a12.42.1798503371799;
-        Mon, 28 Dec 2026 16:16:11 -0800 (PST)
-Received: from DESKTOP-NFZVUTU.localdomain ([176.240.168.105])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d51b307850sm4989121a12.2.2026.12.28.16.16.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 16:16:10 -0800 (PST)
-From: Utku Erol <utkuerol71@gmail.com>
-To: bpf@vger.kernel.org
-Cc: linuxppc-dev@lists.ozlabs.org,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Hari Bathini <hbathini@linux.ibm.com>,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	Naveen N Rao <naveen@kernel.org>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Utku Erol <utkuerol71@gmail.com>,
-	stable@vger.kernel.org,
-	Josef Schlehofer <pepe.schlehofer@gmail.com>
-Subject: [PATCH bpf v3 2/2] bpf, powerpc: Mask the count of 32-bit shifts by register on PPC32
-Date: Tue, 29 Dec 2026 03:15:00 +0300
-Message-Id: <20261229001500.742424-3-utkuerol71@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261229001500.742424-1-utkuerol71@gmail.com>
-References: <20261228230655.733979-1-utkuerol71@gmail.com>
- <20261229001500.742424-1-utkuerol71@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OpgxgKss
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A8D81F000D9;
+	Tue, 29 Dec 2026 00:28:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798504131;
+	bh=ItMYYd4g00nFUKUA8UOnbwtDMdAZX2eg1ZYd7ohHtzM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=OpgxgKssL2s1xBX5SItDB3SQEJXFftM8oF+eYHJMNredOrsm599L1rpQzl3iXL5qH
+	 ickk8BFegNAX65eZ+c/qq8/LYx1ncavSWrfJsbpJzxDNmjZwVMHPeJzOPPyju8uc8l
+	 a5fpTDT4c9l8WF0pTHCAlgJwYmC4Kx1sFY2843SBWKXu4S668e5SLBnllBEPQqApUb
+	 xmG2iNUi0z2DVLK4HewcQZB9OICU7vmkKQKRlVyLFKEb7+jGVDBEk+cMAxfzMNlaqn
+	 pQSxw9tmNFSadHLw04xVGYFABe0ZdO6UGK6oGCljG0jakaIcWcN3sXvuY4VMH3wU67
+	 8lGEW5WOIGewQ==
+Date: Mon, 28 Dec 2026 16:28:49 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: Shawn Shao <shawnq1@163.com>
+Cc: tytso@mit.edu, adilger.kernel@dilger.ca, libaokun@linux.alibaba.com,
+	jack@suse.cz, ojaswin@linux.ibm.com, ritesh.list@gmail.com,
+	yi.zhang@huawei.com, linux-ext4@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] ext4: reject encryption of indexed casefolded directories
+Message-ID: <20261229002849.GO2550@sol>
+References: <20261228140618.3605718-1-shawnq1@163.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -121,81 +58,80 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261228140618.3605718-1-shawnq1@163.com>
 
-RFC 9669 masks the count of a shift by register with 0x1F for 32-bit
-operations (Section 4.1), and the interpreter implements that.
+Hi Shawn,
 
-The powerpc32 JIT emits a bare slw, srw or sraw for these. They take the
-count from the low six bits of the register, so when bit 5 of the count
-is set the result is zero (or filled with the sign for sraw) instead of
-the value shifted by the count masked with 31. For example, with r1 = 32
-and w0 = 1, w0 <<= w1 gives 1 in the interpreter and 0 in the JIT.
+On Mon, Dec 28, 2026 at 02:06:18PM +0000, Shawn Shao wrote:
+> An indexed casefolded directory can be created before encryption is
+> enabled. Its htree may use a hash other than SIPHASH, while encrypted
+> casefolded directory entries require SIPHASH. Later lookups or
+> insertions then reject the existing htree as corrupt.
+> 
+> Reject installing an encryption context on an indexed casefolded
+> directory before converting inline data or storing the context.
+> Unindexed casefolded directories can still be encrypted before indexing.
+> 
+> Fixes: 471fbbea7ff7 ("ext4: handle casefolding with encryption")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Shawn Shao <shawnq1@163.com>
+> 
+> ---
+> Tested: The supplied QEMU evidence reports that the baseline later failed
+>         directory creation with EUCLEAN after encryption was enabled on an
+>         indexed casefolded directory. In the patched run, setting the
+>         encryption policy was rejected with EINVAL before the inconsistent
+>         state was created. The log identifies Linux 7.4.0-rc7+ but does not
+>         record the source commit.
+> 
+> fs/ext4/crypto.c |    5 +++++
+>  1 file changed, 5 insertions(+)
+> 
+> diff --git a/fs/ext4/crypto.c b/fs/ext4/crypto.c
+> index 002ba8837d33..000000000000 100644
+> --- a/fs/ext4/crypto.c
+> +++ b/fs/ext4/crypto.c
+> @@ -168,6 +168,11 @@ static int ext4_set_context(struct inode *inode, const void *ctx, size_t len,
+>  	if (inode->i_sb->s_blocksize > PAGE_SIZE)
+>  		return -EOPNOTSUPP;
+>  
+> +	/* An indexed casefolded directory cannot be encrypted safely. */
+> +	if (IS_CASEFOLDED(inode) &&
+> +	    ext4_test_inode_flag(inode, EXT4_INODE_INDEX))
+> +		return -EINVAL;
+> +
+>  	res = ext4_convert_inline_data(inode);
+>  	if (res)
+>  		return res;
 
-Mask the count into r0 before the shift. The source register is
-preserved, and r0 is already used as a scratch register by the 64-bit
-shifts.
+I suppose that rejecting makes sense here for simplicity, since hitting
+this requires filling a directory past one block and then emptying it.
+Please mention in the commit message that this is preferred over
+updating the empty htree in place.
 
-The 64-bit shifts by register are not affected: they are built from word
-shifts by count, 32 - count and count + 32, for which the 6-bit count
-gives the same result as masking the count with 63.
+However, the same bug exists in ext4_ioctl_setflags() when toggling
+EXT4_CASEFOLD_FL on an empty encrypted indexed directory:
 
-This was found and fixed with the assistance of an AI coding tool
-(Claude Code), as a follow-up to the same problem in the powerpc64 JIT.
-Tested under qemu-system-ppc (mac99, G4) with pmac32_defconfig, BPF_JIT=y
-and BPF_JIT_ALWAYS_ON=n, comparing the JIT with the interpreter for
-LSH/RSH/ARSH by register with 13 counts from 0 to 127 on two values. Over
-three boots each, 30 of 78 32-bit cases differed before and none after;
-none of the 78 64-bit cases differed before or after.
+* Setting EXT4_CASEFOLD_FL makes ext4_hash_in_dirent() true while
+  root->info.hash_version is still non-SIPHASH.
+* Clearing EXT4_CASEFOLD_FL makes ext4_hash_in_dirent() false while
+  root->info.hash_version is still DX_HASH_SIPHASH.
 
-Fixes: 51c66ad849a7 ("powerpc/bpf: Implement extended BPF on PPC32")
-Cc: stable@vger.kernel.org
-Tested-by: Josef Schlehofer <pepe.schlehofer@gmail.com>
-Signed-off-by: Utku Erol <utkuerol71@gmail.com>
----
- arch/powerpc/net/bpf_jit_comp32.c | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+Both hit the same dx_probe() mismatch and should be rejected too.
 
-diff --git a/arch/powerpc/net/bpf_jit_comp32.c b/arch/powerpc/net/bpf_jit_comp32.c
-index 86adafddc372..b27e418b3b82 100644
---- a/arch/powerpc/net/bpf_jit_comp32.c
-+++ b/arch/powerpc/net/bpf_jit_comp32.c
-@@ -666,8 +666,14 @@ int bpf_jit_build_body(struct bpf_prog *fp, u32 *image, u32 *fimage, struct code
- 			if (IMM_H(imm))
- 				EMIT(PPC_RAW_XORIS(dst_reg, src2_reg, IMM_H(imm)));
- 			break;
-+		/*
-+		 * slw/srw/sraw take a 6-bit count, but the BPF ISA masks the
-+		 * count of 32-bit shifts with 31, so mask it first. The 64-bit
-+		 * shifts below rely on the 6-bit count and need no masking.
-+		 */
- 		case BPF_ALU | BPF_LSH | BPF_X: /* (u32) dst <<= (u32) src */
--			EMIT(PPC_RAW_SLW(dst_reg, src2_reg, src_reg));
-+			EMIT(PPC_RAW_RLWINM(_R0, src_reg, 0, 27, 31));
-+			EMIT(PPC_RAW_SLW(dst_reg, src2_reg, _R0));
- 			break;
- 		case BPF_ALU64 | BPF_LSH | BPF_X: /* dst <<= src; */
- 			bpf_set_seen_register(ctx, tmp_reg);
-@@ -704,7 +710,8 @@ int bpf_jit_build_body(struct bpf_prog *fp, u32 *image, u32 *fimage, struct code
- 			}
- 			break;
- 		case BPF_ALU | BPF_RSH | BPF_X: /* (u32) dst >>= (u32) src */
--			EMIT(PPC_RAW_SRW(dst_reg, src2_reg, src_reg));
-+			EMIT(PPC_RAW_RLWINM(_R0, src_reg, 0, 27, 31));
-+			EMIT(PPC_RAW_SRW(dst_reg, src2_reg, _R0));
- 			break;
- 		case BPF_ALU64 | BPF_RSH | BPF_X: /* dst >>= src */
- 			bpf_set_seen_register(ctx, tmp_reg);
-@@ -742,7 +749,8 @@ int bpf_jit_build_body(struct bpf_prog *fp, u32 *image, u32 *fimage, struct code
- 			}
- 			break;
- 		case BPF_ALU | BPF_ARSH | BPF_X: /* (s32) dst >>= src */
--			EMIT(PPC_RAW_SRAW(dst_reg, src2_reg, src_reg));
-+			EMIT(PPC_RAW_RLWINM(_R0, src_reg, 0, 27, 31));
-+			EMIT(PPC_RAW_SRAW(dst_reg, src2_reg, _R0));
- 			break;
- 		case BPF_ALU64 | BPF_ARSH | BPF_X: /* (s64) dst >>= src */
- 			bpf_set_seen_register(ctx, tmp_reg);
--- 
-2.34.1
+Other notes:
 
+* In the commit message, explain how an empty directory can end up with
+  the INDEX flag.
+* In the commit message, "uses a hash other than SIPHASH" rather than
+  "may use a hash other than SIPHASH".
+* The code comment should explain that encrypted casefolded directories
+  require DX_HASH_SIPHASH, while an already-indexed unencrypted
+  directory uses a different hash.
+* The documentation for FS_IOC_SET_ENCRYPTION_POLICY in
+  Documentation/filesystems/fscrypt.rst should be updated to mention
+  this additional meaning of EINVAL.
+
+- Eric
