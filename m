@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798545425;
-	b=AwlxNpCIoA4YtZMGL3iuZR5MdOFkCAqdZBvfCwSgkhYjgLHlq62qmlWk9jrVPqum07t1
-	 t52NiG69bHVWGIUZKQufkOCQlqjxglHlt+vQHeHQNnuNE5HIr1C8ZAv+E//yQ4F2JKGOv
-	 VpJsXTH+UsbuGMxtAbtFKFjioIS7OkHKH3ydSmmgENA7dy78djV66sJ/VLf7qpvcPSDMS
-	 EmHK5+17XCGseypHQuqYhia4vkdOMeEuvxQBhmdRsCfY+baew84Jf4vtZnRqO7kofh2wI
-	 YvFiNq8QfYAQkUxg7P//FwisdkbTECrvuwR7gDyhUvKYHBPgUNFlCtC3ygtxrQ+35Lg==
+	t=1798545439;
+	b=ZG+m0qDiP9wtP7YM2+lj9vgoKn6ZUwZ1Df6z8g+OymDH9MCEW9SvWPDbzuqNwbEWYjJl
+	 6NMkIML2m8vUyf4nizBfjtu+cuxe2KERhcsRhKgS3xM0z1BTjVJqKbtjw0gVWJKW+HjFA
+	 7GU+6IkNQ47vJygx2j1yZQxf7+btrklqGvIJoENn+M4reVVWc3iAhQixfbPm0DIPpF4/k
+	 R6zj3oWSDF4h5NN+a6PyZBZZLLYH7x5qpaQutrsZ+rjvI3YS6OuALPITgCoqMoVxFE2ul
+	 wARzuItH9f+pwSeAqG+xMPmoooDTnO7L07LsfCMpPtzDnI5llympGpMELrfjgkEvMJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798545425;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798545439;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=IOe/QyT80OKjU9mCoqIkqrfW85kxPpJmsZTxLPpjW/A=;
-	b=VIPs0Tud3yzP921NpaaR7cJESYNJ+DqbV9UgolaewUYGbXaMXRM3tT9fycq6PINrHIYM
-	 y0DRMm00sGISCcHKtQF+8/iWD0QRcMakr/s5c949jomqNdN6c5WZiAXYrIRsPpNIN5IfZ
-	 50Qudmqfn97YgbKMS54qnAnsAryH+M3qcZ1gXDQMs7KR9VHu5I7haEoQwcQD8+Mhdslig
-	 nWyfwNitKzyCeurZDxWUO9UW3cbGT2iILhjohXXxbjx/eUhM1UA3417MDkoAXqGKbPtyK
-	 +REVP4IwyxL1X3BpJoLYsdhHXB6cttZ0L+3pwPW3nsSqLTAs3b/Cau9ZNH+gUpPK57Q==
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=CrPnMpxCBIJWv6U9DV7hgRRqBkeTbwXq32qhf+eRCrs=;
+	b=jCUkT3W6x14Cxq+bofVPU5cfvv6eQlbY2Rucs6abSDmZVgadBBmFRPGCANt6Wl0ulV1Z
+	 jqYYDZXGocOz674PrdHBDRe5uPea/ncDoAe9XXoZc+z8PCQSkhMN0TEY+xgvr9P/o8+0+
+	 iYojrcRPZVtCpbP1P5sEsuWzJdfrqCzuE1JD4FlA8QBeWzPrNHKEmjwONJXX6yPxCR6/G
+	 VmRiFyv7obbWPhK8P5yyCaAM2hZg/ChQd4atRW411dsbyWqxHb1Pldsx7sLin51+xMoya
+	 Hu28ip/+UmRJGnuvVH3gAvqpfgDKUrR/WLS5YeFHoLFrNHP0/ElBk6pn/MCOy/c2MIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o0KPhhM4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="MoE7MDY/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 792D7606A31F;
-	Tue, 29 Dec 2026 11:57:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92AB1606A31F;
+	Tue, 29 Dec 2026 11:57:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o0KPhhM4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D001B1F000D9;
-	Tue, 29 Dec 2026 11:57:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MoE7MDY/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63E6C1F008B0;
+	Tue, 29 Dec 2026 11:57:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798545425;
-	bh=IOe/QyT80OKjU9mCoqIkqrfW85kxPpJmsZTxLPpjW/A=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=o0KPhhM43xucgFW/e7TaTDFRuyk7VIUDB33jFMWRdzaZUx2xdlwvxiC7eZWUnF0f6
-	 Sm4NM3kW3/H6bVOtO3og2UO6owpgEW9JZPSomFC7JpdWuCRaZAJrwB2CH3cOXTMCA8
-	 keXaepOaHH1xYxUn06tCXWD5eH2XuJWtcPyAhwT/RwU/V7C26U/VAylSyIF29OWIi6
-	 tRXmGQKjqld8XJTMSYyRwh3kNV20yuCXaROqngtytoxPgi62ifgA4h4XHwP/eqHbGu
-	 MCzaxHU7BDlNUKercsDkpp+x4xeB7YjvT76FIWsbG7YCyl26Ib7yfkRUHfBEu7rVIx
-	 Q2wdBZYUZmLBw==
-Date: Tue, 29 Dec 2026 17:26:57 +0530
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: Aviv Bakal <avivb@amazon.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>, Lukas Wunner <lukas@wunner.de>, 
-	Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>, Bjoern Doebel <doebel@amazon.de>, linux-pci@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Zeev Zilberman <zeev@amazon.com>, stable@vger.kernel.org
-Subject: Re: [PATCH v4 1/2] PCI/PM: Keep hotplug ports out of D3 if they
- can't signal PME from D3hot
-Message-ID: <azOe74oxQKKE0D3X@debian>
-References: <20261216120436.3025160-1-avivb@amazon.com>
- <20261229072854.2096869-1-avivb@amazon.com>
- <20261229072854.2096869-2-avivb@amazon.com>
+	s=k20260515; t=1798545439;
+	bh=CrPnMpxCBIJWv6U9DV7hgRRqBkeTbwXq32qhf+eRCrs=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=MoE7MDY/7aTYWdohQMqFFV0urCD3vHJh3TPVgaC3+mSZNHn0SXNB5fPFpHqiP/P7F
+	 PyXO8/NPQ4AonESm62rAdZIYNp3Vlkh1s+YMKoJkVlY851cnbXwbgNGitUXf4/Yo+v
+	 v0N4mouUda3tunCIGeNyfzQBKHqVqZdWMilXcv67HI96RxCd4vVzze2FLRvwnNrJLy
+	 3Pt1kK0ML5+FSQLkVczM//2Zy857QYawYDU8vZ5hI4sylrPg53ni52LLCWluLuX/Nc
+	 TBxRqfWA3uEyJfuUCeD8Vr3VJo0Qjo6xDk0+av/tAPGgbM5toNtrtucSRYUjwHbf0m
+	 Zao/mVgB3wOyg==
+Date: Tue, 29 Dec 2026 11:57:11 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Vaibhav Chahar <vaibhav.chahar26@gmail.com>
+Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ linux-iio@vger.kernel.org, Abhash Jha <abhashkumarjha123@gmail.com>,
+ stable@vger.kernel.org
+Subject: Re: [PATCH v2] iio: light: vl6180: Add check for sampling frequency
+ input
+Message-ID: <20261229115711.5587be59@jic23-hlaptop>
+In-Reply-To: <20261229-vl6180-samp-freq-v2-1-181962843921@gmail.com>
+References: <20261229-vl6180-samp-freq-v2-1-181962843921@gmail.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,28 +62,69 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261229072854.2096869-2-avivb@amazon.com>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 29, 2026 at 09:28:53AM +0200, Aviv Bakal wrote:
-> On runtime suspend pciehp masks the hotplug interrupt and relies on
-> PME to resume the port on a slot event. pci_bridge_d3_possible() does
-> not check whether the port can signal PME from D3hot, so a port that
-> cannot is not resumed by slot events.
+On Tue, 29 Dec 2026 16:04:12 +0530
+Vaibhav Chahar <vaibhav.chahar26@gmail.com> wrote:
+
+> When sampling_frequency is written with 0 a division by zero occurs
+> in vl6180_meas_reg_val_from_mhz(). When it is written with a negative
+> value, that function returns 0 when an error is more appropriate.
 > 
-> Return false from pci_bridge_d3_possible() for such native hotplug
-> ports. pci_pm_init() computes bridge_d3 before it reads PME_Support,
-> so move that assignment after dev->pme_support is set.
+> Reject the case val <= 0 || val2 < 0 with -EINVAL, val <= 0 prevents both
+> divide-by-zero error and converting of negative values to large unsigned
+> values. Non negative val2 values are left accepted to avoid breaking
+> existing userspace scripts and are not accounted for in rounding to
+> hardware supported values.
 > 
-> Fixes: d4c79b63d82d ("PCI: Allow D3 for native hotplug-capable Root Ports on non-x86 platforms")
+> Fixes: 5d64ac92c7aa ("iio: light: vl6180: Add configurable inter-measurement period support")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Vaibhav Chahar <vaibhav.chahar26@gmail.com>
+Applied to the fixes-togreg branch of iio.git.  That will still be rebased
+on rc1 once available though, so it isn't a stable branch yet.
 
-I believe this tag is not accurate as this issue existed even before
-d4c79b63d82d. A recent x86 native hotplug port (post 2015) suffered from the
-same issue before d4c79b63d82d.
+Jonathan
 
-- Mani
+> ---
+> Note: Not hardware tested.
+> ---
+> Changes in v2:
+> - Shortened commit message and dropped the IIO_VAL_INT justification.
+> - Changed val2 != 0 to val2 < 0 to avoid breaking existing userspace
+>   scripts.
+> - Added a comment noting val2 is not accounted for in rounding.
+> - Link to v1: https://patch.msgid.link/20261227-vl6180-samp-freq-v1-1-9c5b7e9ca946@gmail.com
+> ---
+>  drivers/iio/light/vl6180.c | 7 +++++++
+>  1 file changed, 7 insertions(+)
+> 
+> diff --git a/drivers/iio/light/vl6180.c b/drivers/iio/light/vl6180.c
+> index 249d383b52..24457c175e 100644
+> --- a/drivers/iio/light/vl6180.c
+> +++ b/drivers/iio/light/vl6180.c
+> @@ -495,6 +495,13 @@ static int vl6180_write_raw(struct iio_dev *indio_dev,
+>  
+>  	case IIO_CHAN_INFO_SAMP_FREQ:
+>  	{
+> +		/*
+> +		 * val2 is not accounted for in rounding to hardware
+> +		 * supported values
+> +		 */
+> +		if (val <= 0 || val2 < 0)
+> +			return -EINVAL;
+> +
+>  		guard(mutex)(&data->lock);
+>  		switch (chan->type) {
+>  		case IIO_DISTANCE:
+> 
+> ---
+> base-commit: 7ef6c02e7230f47fc912cb0c86b7720814ae44b4
+> change-id: 20261227-vl6180-samp-freq-481ab2da168d
+> 
+> Best regards,
+> --  
+> Vaibhav Chahar <vaibhav.chahar26@gmail.com>
+> 
+> 
 
--- 
-மணிவண்ணன் சதாசிவம்
