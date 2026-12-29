@@ -1,49 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798585207;
-	b=sDLOYm9JyymAfZe8B8xT8/Ii5i3j2oz8ZCO1Oh/ljuTXFsnCrbfutLC3B+Y5y6ruclqO
-	 G61+EyylXs/+xP/6ygqgj6V5tfyU2sE6SG68rlsepK5dzyS39c6KOlMK4xfnRe9s1FODn
-	 a7MfHKuzYynJaOkZnpHL5Q0lT+33bZ94tQ6vYkl68S5jX2P/tAyrXKstNKfs9hkER20Mg
-	 FwYYvXfVjlORQ+hi/cunKLfDqO1rQOZjbqDKjCllATtR2ljWJKMR6oj/53MdomV0Pc9Q2
-	 M6D/4n9vYL9chHTv/CWBI28Aein8TcIxsud09q8/Q96cY6a5EXtvgv+tEwJk+DcmoAg==
+	t=1798585442;
+	b=blM9y3rOGz4zT3Bv6kCCwyU2d1qi7w51At/d84ae8mZAlf7pltxD4rCdKMzdD35AMZCF
+	 rTtlBtPz9IkK15TorHI72AjnHzWF1KqtcMIwjhTklED0ejFCEFSJrwwAvneK29CXCGsdB
+	 Uk+cQ8bvPFMf68dsximAXeLEJhy+fDuIvUXXqtHJra9DWAHvTRUvE8WF09JTO+NPNfTQG
+	 bkoEWpNn4mYITwmwP7ZH+YcrZtCNE4dx11re4VmdGNooX+nwI+kHs1KQ+Df1qwRrdE8UF
+	 X7ciOgicvQ+1zlgmmyvPzCer4/B5+RNXoy0KY4rjUY6tdI4p9GE+sjuUjzlxTMGAvgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798585207;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=1jFpgIWc4gkt7hpbP1ibeMhvsNVwMBzOTbUg49ODhnI=;
-	b=pP+fXakNicJCSIq+8FO3kNXMs04lYk+sZgosLAIUCJ8JhlghNB4+obAUAEX0v76bW7ba
-	 DtR3c4ERG78OK4/YASD4TRtK5ZdCz4EZnr21p9tNqO4dLdi10kWC28kM324/f5eIUXKQT
-	 03sfLM5ekIqMge4J56+N4ydxiZRGNpDpNx2x/PRds+DHH71mZAoxEyWRUPgDQa37K/5lz
-	 jHpFFOY3Kl+GyOLKS0Nexx4ls9d/O6QN33zx4W6hRu13o2Sc/4N5eTvcsm+GwShIGsqvJ
-	 6EQ0SpIPidnR64+/dKtjr+mjFGwNsIrCZTDPrm30SeP3yAiO8HFK1PirJ/hxKmZs4Zw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798585442;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Date;
+	bh=FKIGfxOep1mIdwji95Br31KXZ51wxb5Mw9byBlMJsUQ=;
+	b=IzrnDqZSyng922UTKS/sEgUuHgxNCv3f8l8FuTIwHNW/J8NIwKUtY6BiIQkyJagmLVOP
+	 1Rpa68rFz8Jhzsi15b9r+7Mlya0WpmVVFZNr2BN8fefyVQ8AbOUWyzrJTBUEvtABQTaKD
+	 HZR8MZSB9nJm1Ex+ZTh+2/FMGic/GLqbuDRKrypmYmoOgtDtv3/Tk5PT22f51rVBHBM0y
+	 aPliN4Wlzlphz6/92PpbXL0ZkVuPR7F9iq6GC9IMbDDVKNRyzfuaPljdNoP3DVzTiX8dx
+	 mxdrBalO5V13wdSdFPLEB0wXlzAxdG6df/EyyqMpVmvRV8WnI9DYijiEGKdSJNuihTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KiUTL+Sg;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0C09606A31F;
-	Tue, 29 Dec 2026 23:00:06 +0000 (UTC)
+	dmarc=none header.from=snowrabbit.org;
+	spf=pass smtp.mailfrom=snowrabbit.org;
+	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=xGB7zu1o;
+	arc=none smtp.remote-ip=182.48.54.220
+Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A9DF5606A31F
+	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 23:04:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9DF5606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KiUTL+Sg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 772181F000D9;
-	Tue, 29 Dec 2026 23:00:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798585206;
-	bh=1jFpgIWc4gkt7hpbP1ibeMhvsNVwMBzOTbUg49ODhnI=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=KiUTL+SguwayeZSWRJLWCDJ14+v2HcBrD1mioVZXTHwZKTMTiRa7k4MujLrXx1FMJ
-	 x8D9TJxBhmtn41GkDvu2669vw9GRAO+S5Vo2GFY0edy2WgIeQwcUrjn8N/LTHwIpne
-	 m8z3IcxEZHaJYb4grz55KsuJcTUXRpsJz72wLHjIkiYcLvYNNGd5gXzAL6Dbc4lRZz
-	 xmOeKZsAbx/G555Jqt4Tjkb6LYS3T/CIIdfQPiAEmg/yF3q8s2gkD8isCR4Mtka5ON
-	 WBLh5zEyB8YwFltdtqXVAdUsXeBMOhYV7byPr/kPN0910UyhrIkDCC7tGomDZmX6OT
-	 0/gSHOsZ0GVIw==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 67F43380820F;
-	Tue, 29 Dec 2026 23:00:06 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=xGB7zu1o
+Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
+	id CBC7CC9336; Wed, 30 Dec 2026 08:03:59 +0900 (JST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
+	s=bambi; t=1798585439;
+	bh=zvs6XwgIT2IUCctj6GlSv05Xb0hU4dSA2XLapHnhlok=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
+	b=xGB7zu1ohRsbpNNjQ0qggGdVxaYPEYf1uKdegJe1e4YUdlPwVDLibSTUmDBOUYNDO
+	 SK4gtXI3/a4zUwvH5jMVrqQGjHh+2UtCJHQo5ZmHXPamPax1yVszDC3AGmE1SZWkSc
+	 UUKgI4bmmvDeWyJnIZMTS3ASN5FqDjkVKtqvBflW7UGIZI3XWuOckLUV4lpLZ87xLg
+	 oyjhxLvf6QwAuJcvjJFZHOpecuz5VeeqUenUqCjRIWDBqyGEeE0o7a37UN1w1GpuaF
+	 mSV5mbachuZo8YAVLKh7ge/SvxKlVtkPZtg7bR9AhRIVUfHMu6XNKgipzYF5hdg5tc
+	 26K8zrC6Bv2RA==
+From: Showta Ishizaki <zakinko@snowrabbit.org>
+To: Shawn Shao <shawnq1@163.com>
+Cc: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>, ntfs3@lists.linux.dev, stable@vger.kernel.org, Showta Ishizaki <zakinko@snowrabbit.org>
+Subject: Re: [PATCH] fs/ntfs3: preserve hole marker when trimming a run
+Message-ID: <20261229-ntfs3-re-hole-marker-1@snowrabbit.org>
+In-Reply-To: <179566442733.1993761.672618205872204854@163.com>
+References: <179566442733.1993761.672618205872204854@163.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,50 +58,41 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v2] netkit: limit IFLA_NETKIT_{HEAD,TAIL}ROOM in
- netlink
- policy
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179858520505.3100008.14667417454640042428.git-patchwork-notify@kernel.org>
-Date: Tue, 29 Dec 2026 23:00:05 +0000
-References: <20261227092827.19088-2-bestswngs@gmail.com>
-In-Reply-To: <20261227092827.19088-2-bestswngs@gmail.com>
-To: Weiming Shi <bestswngs@gmail.com>
-Cc: daniel@iogearbox.net, razor@blackwall.org, idosch@nvidia.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, bpf@vger.kernel.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, xmei5@asu.edu,
- stable@vger.kernel.org, co+388b6aaeaf83499b@bugs.sh
+Date: Wed, 30 Dec 2026 08:03:59 +0900 (JST)
 
-Hello:
+Hello,
 
-This patch was applied to netdev/net.git (main)
-by Jakub Kicinski <kuba@kernel.org>:
+I ran into this without a crafted volume, and tested your patch on the
+ntfs3 master, 1d02cfd37283, with KASAN and lockdep.
 
-On Sun, 27 Dec 2026 01:28:28 -0800 you wrote:
-> IFLA_NETKIT_HEADROOM and IFLA_NETKIT_TAILROOM accept any u16 value up to
-> U16_MAX and store it directly in dev->needed_headroom and
-> dev->needed_tailroom. An unbounded tailroom forces up to 64 KiB of
-> tailroom reservation on every locally generated skb, and when
-> LL_RESERVED_SPACE(dev) exceeds U16_MAX (for example with
-> IFLA_NETKIT_HEADROOM = 65535 under userns CAP_NET_ADMIN),
-> skb_reset_network_header() truncates the 16-bit skb->network_header
-> offset and leaves skb_network_offset(skb) negative (-65536). In
-> neigh_resolve_output(), __skb_pull() converts that to 0xffff0000 and
-> moves skb->data ~4 GiB past skb->head before dev_hard_header() writes
-> the link-layer header out of bounds:
-> 
-> [...]
+The file is a sparse one that ntfs-3g made on a volume whose free space is
+single clusters.  ntfs3 then wrote 900 clusters to it, which gave it eight
+segments.  For each segment after the first I took a copy of the volume,
+punched a hole that begins 20 clusters before the start of the segment and
+is 40 clusters long, or ends with the file, and wrote every other cluster
+of the hole.
 
-Here is the summary with links:
-  - [net,v2] netkit: limit IFLA_NETKIT_{HEAD,TAIL}ROOM in netlink policy
-    https://git.kernel.org/netdev/net/c/a9187d012cab
+Without the patch, with the hole over the start of the second segment the
+writes stopped after 13, and cluster 3 of the volume had data of the file
+in it.  With the hole over the start of the fourth, cluster 11, which
+belongs to $MFT, was overwritten, and the next mount failed with "mft
+corrupted".
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+With the patch, all 20 writes went through in both cases, the file was
+right after them and after a new mount, the bitmap agreed with the runs,
+and the boot sector and $MFT were untouched.
 
+One hole more went wrong without the patch: the file was wrong after a new
+mount and one cluster had two owners.  With the patch the file was right
+there too, and one cluster stayed marked in the bitmap without an owner.
+That is another problem, in attr_data_get_block_locked(), and I have sent
+a patch for it: "fs/ntfs3: update the segment in which the frame begins".
+With both patches all seven holes were fine.  The other four were fine
+without either.
 
+Tested-by: Showta Ishizaki <zakinko@snowrabbit.org>
+
+Thanks,
+Showta
