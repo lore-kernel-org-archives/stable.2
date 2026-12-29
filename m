@@ -1,52 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.14
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798568996;
-	b=KCw6Z2gpwbYbfj9gCQ25kPNdoDmKhp78aRKWhPGnxMd5vMvjqDUHqyfEp922+QfwVJNw
-	 U6Q1JPNdDa7l9AevY+aClMdwkR2TfRWcP6bdonoRmzzpYNzWX8c4TuUSvsELYg5xLJ5Dl
-	 xnhIaCXHt6koxb6tZb5CQvH7kEVkrr/tITuMgnn5rMbjjufam2TTVYg1K28lhLyrf40Ni
-	 uHZ75aoeas6NQT8lTy+p6IYhTCDwwNF8yi5ib+rArMqc3adCYqk5R03dIxIAXvZeiywWH
-	 Dpzs0oOtYM7YNPlljGm31fYMbprBdPJycGg4R0GqBbX36hoaKD8/55LaDyCOO4lltAw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798568996;
-	h=DMARC-Filter:DKIM-Signature:Received:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-ZohoMailClient;
-	bh=Agc+wrXKsrrF+cHt65IQNV9D4YpC1DoPoWFnmVBiHkA=;
-	b=Gy4cKp/7OSkA7FJF9k8Nss7QHIBSMIPiUnFcYSplhOdHQNRXqjKd9DLWRhRQmEGGELM1
-	 u3955wTb5rGHmTRIjjIj6sbqOj2/QlCBxNr33QeANt2gDpuw/JHpcKARbExvkQksmICwX
-	 8AJHJYxiQBckg7mr7+ccJWMzpsKh9Q7k50shTklYmOWZNHkbCGOvXB+ynaPnxg/jpRyCf
-	 dgx1O20MzGfsN0xClm8Yi92cmWXawL//Bsddwcz1oQ2FLWXvcdR3SH1NgtzImfxkP0Tvo
-	 ToHnh938DOAiW6/0JhXN+S6A7IVIhZ7dUVJx6puchuP1HWmzbQPxCnw+75uodiw2d+A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=VVGk8DYZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.14
-Received: from sender6-op-o14.zoho.com (sender6-op-o14.zoho.com [165.173.180.14])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.5
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798569489;
+	b=j6zv9SDXIzpeAG3Gqc0yDiJhmzyhHWfNTBvt47YSBjtgIm7F1Iuh7d4obg9/2OmJgBiB
+	 jPvitaUNG5a3EeEW21ZUDp6SKVLI3i21K7oeDQHKx6FGzxwvzjCQhI6DCYiL8Y8HuXrvm
+	 hUEnCyvxH8k35byVXZCdK1RUi7y1BWGKWIzYp1upTVMAF4+hNGSkcLyyF6NuMdbTEf1ir
+	 iHZThdu4ap2mAPXXKJfOkiOv1fYM1HddkhBIylHjTgbxULi0dfJGP+O9hCxPOylHIxHuM
+	 cgUBf6L6ekfdr3vlA56N0c84RZPMM/jtTE2ZceKkc/V6Elc0UZ+rjBRchKmEguKfklA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798569489;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=LUBTzG4V2kjVpf1/vQV+PMJJ6h2bKKY5d++Tzk/XKAw=;
+	b=ggmRV/uLQb3XmZArZCBfSZWOVlm1JrEXdBi/wUHmVWY9jcWFRUNWpavMTDvwEQy6Nz4B
+	 1RFGJHn1pH2hT2Mk7xXxkRhVTrT9n4msFQRR+qcNnkjhT8sy9sp7FFNsqJ5dXWAcwLbFB
+	 aecHu8G2Az2EGdM3H8j4LCLeK27cBHvDui4KI6kqRgonWTzbTww92AGFR/ouydVeat3uh
+	 g1hNzy9Aik9rpgfYP5knVDnlPtmKU62cV82dMe0i887p0KpAsjBK0efgrtmxcPFfnEMVb
+	 9NI8usdsWmo9YyAZb5LzSpCHtC8ZhEjEBbU5jQl6T34yg7TSReyYjlw2oi3g6ReB8jQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i1lFwiyI;
+	arc=none smtp.remote-ip=74.125.229.5
+Received: from mail-dy2-f5.google.com (mail-dy2-f5.google.com [74.125.229.5])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3225C606A31F;
-	Tue, 29 Dec 2026 18:29:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3225C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AEEE606A682
+	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 18:38:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AEEE606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=VVGk8DYZ
-ARC-Seal: i=1; a=rsa-sha256; t=1798568980; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=LhLkIQtPE+vTmxi7I02hFE4BO1g+8URjlq3d+PS/jT4hO8Ishb3BwiB+9g3zCuN7ADJM6RswSOCw+nXL8qG3Lw5GLViS2bht2yAMhABIOdgi7aFXUk0GwR9w8hstkaDKWDPlER7uLOATu3VvfPPy2Ksb5ItF7TwskHUEG8m+tSY=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1798568980; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=Agc+wrXKsrrF+cHt65IQNV9D4YpC1DoPoWFnmVBiHkA=; 
-	b=JV/SQNKNdt+7WLAl+HEU7IRupGc8Jtp+qPa9+jx4zuOyO6cBhPIKo1E+nRR7mfmMIIfuHHMwB7wk4suE7nAN19JX7+icT1XJcFPFGUruBU49qoMuIvbIS45XNsJKNpkirevFK1z685e8o2gygGnmALDnB2Wv1TZkTex6h26yZ3w=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=VVGk8DYZ7v6oXg5P8PdZ5m2ATV5dTbbPPBNtFZB6dZfPIArG6B0Y65SDP2gP93WxcpLXDWDRsFY4DlbmDzl6NQXqabX5D5lIpnyS/R55boUpLVNEuSEaFk5oNCTLaXOe+IPlkrpWQpK3fuRk8X74gE6WL5NfGuQBdV8HDu1T0Er+I6EYwG/w7Ev/FVYWAuT40rhUVulFuJ063ZcZM2I5vIZK3T9ELlzHw6ccYwOU54sTYC6AcuPcw6ES8AH1gN6LGiiy36/8o8gD+GLBlqE8S3ioM8BfX+KOE/5yEJ+U3Y8HVtLq28cvNPXzsZYX3peS2T5Rb+21ubokFwCQYkvFZg==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=Agc+wrXKsrrF+cHt65IQNV9D4YpC1DoPoWFnmVBiHkA=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 179856897724081.84829957838099;
-	Tue, 29 Dec 2026 10:29:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i1lFwiyI
+Received: by mail-dy2-f5.google.com with SMTP id 5a478bee46e88-38ac0bf9bbfso5353198eec.0
+        for <stable@vger.kernel.org>; Tue, 29 Dec 2026 10:38:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798569487; x=1799174287; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=LUBTzG4V2kjVpf1/vQV+PMJJ6h2bKKY5d++Tzk/XKAw=;
+        b=i1lFwiyI0teEzYx6vIdkJop/TN4res7lhYCFJ9j56AdCBGUz0k7g58Y1bYbDEGPAw4
+         gU76fLLLo1M8VKuWNhzV7SqKgu5hdu/Zrr67Bz8jquRib622Tlyb6pUSeZZPHKINXz7Y
+         BuohIcWk8QzklXUuaRyhYgWrolkeCFPXblwzCBUJmzScSTrL9OAlRFHxReNOk6AODpKg
+         M/kCrRJ39o3if0YPMYzbs/LqhoUK2WSxhcJZ160Cb2NGfIqHA81ZQvCkWIF3Kf3/iQqG
+         wYV8K2foWqoMxTmG6VL5wBZqbKG2UhF8QpsGh5UMVmUtclQS4k9S8csYA6Fp59Bts7qn
+         YldA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798569487; x=1799174287;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=LUBTzG4V2kjVpf1/vQV+PMJJ6h2bKKY5d++Tzk/XKAw=;
+        b=s+G5o22Bo8mDgVT6Zk5RkLU32lbBf3SQeohBaroAWxa3l0NlaR1sFtOKBSH13roHeC
+         rI4/e0eikFVc5IkIkprXXuEThKkloYzxtCHSCCiHZuO+KEZmDAVBUViQHg3wvJI5wJOx
+         Yb8GFyleWjcpmrxzhbCFbIpQOKUFkSdGyU2UdzklVQOqFNGeSqck681gqswtSs2a0D9A
+         FE0iKkrKMLO7Z+CawNG1k/gilPubcx5u3xC/FQ96Hqzt1r39X4SMsq86RerTO62OlQmn
+         z1sa/KfMKbZjrVmsJTAfSI9nBm0wUNq/IQLxa8+rCj0homZCU+puesrQHcq1+qU3J34S
+         +nKg==
+X-Forwarded-Encrypted: i=1; AL+hErFKsLdcCmxeW3jTIkY1VMFolwE4c6WsjZ0E0RSJTonwIYN3RjBZNQMvs4hwphKlOZ3DzHcuuPI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHvBT5hJGterH+wZnAPFUId5ZV4D93FKf7peEn0kmKuELUdoR1h
+	7E/hevJKOjYslQ2BU4g6M276xjz4kbcpettLBu6jMb4z+tSSsk6lp7ZN
+X-Gm-Gg: AZFdTZfE/R5Q/SOFYeWjqCCRP2PXK3qdx0SGC2/LrrrqFoRCH8fDU6aZbL+UdejmV5S
+	XI6ck8JaM/D8JZheFqkOS0guPMfvGCNZhQpolx9sUaMboVtsiCIwCVMn7zsL+Itk6t6mTKephqn
+	CuN2dvs+kTmJGdH2rjUfRg+eOumbTtAx2iC7i60rM6EMaYwGwMkq62otc7idddOxxniWfG2+Wf8
+	XPK1x553CRpoU9GtxNWJkABRjfss4V3fzFMFeniD1fJLgl5b1pz35tmvrGwIYeF0MKWiCCl3TTo
+	s6bMUf+U/jxfx9Fuhi5rje7+MO2snCaTw6Zsj8HZ3rfGlXT1UWbjtU1qaOtKHbwEfGYjOEzOksj
+	0NfxJT2914JjUmRYg4qxWvbENCWYHrX3c838EPX1kZT9ZBfPopjXwrE/HCMxMyvc2TR3/wrmwJ2
+	YvqGoDqrDx0RZphm/cHYQ2zjE/jq+RtaLQyZiwj/yBB2S4TtIiwNv8LCa0ffIIqfvvEMfuk/i+u
+	SpAyPjDIm2V8i7loSVNpwgwKstEJHYojwBCWvs1WFRn2LFTA3KgNMA6xYhbOs802w/8sR+GKgD/
+	JNnVc08tgfdx4tontfykDYhy/QxsfJmCBod1TPkMI+PJ
+X-Received: by 2002:a05:7300:dc05:b0:38a:37a4:c403 with SMTP id 5a478bee46e88-38b18206227mr35378701eec.8.1798569487141;
+        Tue, 29 Dec 2026 10:38:07 -0800 (PST)
+Received: from localhost ([2a03:2880:9ff:41::])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d372e570esm40792086eec.21.2026.12.29.10.38.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 10:38:06 -0800 (PST)
+Date: Tue, 29 Dec 2026 10:37:59 -0800
+From: Stanislav Fomichev <sdf.kernel@gmail.com>
+To: Minjun Choi <sbfmt06@gmail.com>
+Cc: Magnus Karlsson <magnus.karlsson@intel.com>, 
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>, Stanislav Fomichev <sdf@fomichev.me>, 
+	=?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>, "David S . Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
+	Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
+	Willem de Bruijn <willemb@google.com>, Alexei Starovoitov <ast@kernel.org>, 
+	Daniel Borkmann <daniel@iogearbox.net>, Jesper Dangaard Brouer <hawk@kernel.org>, 
+	John Fastabend <john.fastabend@gmail.com>, netdev@vger.kernel.org, bpf@vger.kernel.org, 
+	stable@vger.kernel.org
+Subject: Re: [PATCH net v2] xsk: don't expose the TX metadata address as a
+ hardware timestamp
+Message-ID: <azP9GAn53MBOpQiR@devvm16445.scu0.facebook.com>
+References: <20261229140122.707-1-sbfmt06@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -56,159 +104,60 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH v3] platform/x86: ideapad-laptop: Fix DYTC profile
- use-after-free
-From: Rong Zhang <i@rong.moe>
-To: Luo Qiu <luoqiu@kylinsec.com.cn>
-Cc: =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
- Ike Panhc <ikepanhc@gmail.com>, Mark Pearson <mpearson-lenovo@squebb.ca>, 
- "Derek J. Clark" <derekjohn.clark@gmail.com>, Rong Zhang <i@rong.moe>, 
- Hans de Goede <hansg@kernel.org>, platform-driver-x86@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <F06BA9926C942537+20261228023508.182979-1-luoqiu@kylinsec.com.cn>
-References: <F06BA9926C942537+20261228023508.182979-1-luoqiu@kylinsec.com.cn>
-Date: Wed, 30 Dec 2026 02:29:31 +0800
-Message-Id: <179856897108.738135.6184790180406564112.b4-review@b4>
-X-Mailer: b4 0.17-dev-106ec
-X-ZohoMailClient: External
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261229140122.707-1-sbfmt06@gmail.com>
 
-Hi Luo,
-
-Thanks for working on this.
-
-On Mon, 28 Dec 2026 10:35:08 +0800, Luo Qiu wrote:
-> ideapad_dytc_profile_exit() is called from both
-> ideapad_acpi_remove() and the probe failure path. It destroys
-> priv->dytc->mutex and frees priv->dytc, but the platform profile
-> device is registered with devm_platform_profile_register().
+On 12/29, Minjun Choi wrote:
+> xsk_skb_metadata() stores the kernel address of the completion timestamp
+> field in skb_shinfo(skb)->xsk_meta, which is in a union with hwtstamps.
+> That is fine while the skb belongs to the sender. But a packet sent over a
+> virtual device such as veth is received with the same shared info, and
+> clones for packet sockets share it as well. A socket with
+> SOF_TIMESTAMPING_RAW_HARDWARE then gets the address as the hardware
+> timestamp of the packet:
 > 
-> Devres cleanup runs after the driver remove callback, so the profile
-> device remains registered after its drvdata has been freed. A concurrent
-> read of its profile sysfs attribute then calls into the driver with the
-> stale pointer:
+>   hardware timestamp -47801047.176400072 is address 0xff562d33803000c8
 > 
->   BUG: KASAN: slab-use-after-free in dytc_profile_get+0xb1/0xe0 [ideapad_laptop]
+> An unprivileged user can do this in a user and network namespace. It tells
+> them where the kernel maps the umem, that is memory whose content they
+> control.
 > 
->   Call Trace:
->     dytc_profile_get+0xb1/0xe0 [ideapad_laptop]
->     profile_show+0xe4/0x1d0
->     dev_attr_show+0x4a/0x90
->     sysfs_kf_seq_show+0x29e/0x4a0
+> The skb destructor already knows the umem address of the packet, and the
+> metadata is at a fixed offset in front of it. So don't store the pointer,
+> but calculate it in the destructor, and only remember that a timestamp was
+> requested. On 64-bit, use a bit of destructor_arg for that, which needs no
+> extra memory. The hwtstamps field then stays zero.
 > 
->   Allocated by task 411:
->     ideapad_acpi_add+0xd1f/0x2420 [ideapad_laptop]
+> An address that itself has one of the two flag bits set is now stored in
+> struct xsk_addrs, like all addresses on 32-bit. Without that, the timestamp
+> of a packet at an odd address would be written to the wrong place. It also
+> means that the completion ring returns such an address unchanged. So far
+> its lowest bit was lost.
 > 
->   Freed by task 7150:
->     kfree+0x1c7/0x500
->     ideapad_acpi_remove+0x148/0x3d0 [ideapad_laptop]
->     device_release_driver_internal+0x35c/0x560
->     unbind_store+0xde/0x100
+> The bug was found, and this fix and changelog were written, with the help
+> of an AI assistant (Claude). It was tested in QEMU on x86-64 over veth and
+> virtio-net, with single and multi-buffer packets, in aligned and unaligned
+> mode, with KASAN and with PREEMPT_RT.
 > 
-> Subsequent reads through the stale drvdata also observe corrupted
-> values. They trigger WARN_ON(val >= PLATFORM_PROFILE_LAST) in
-> get_class_profile() and fail with -EINVAL.
-> 
-> Keep the DYTC allocation and mutex lifetime under devres with
-> devm_kzalloc_obj() and devm_mutex_init(). Register the platform profile
-> last so reverse-order devres cleanup unregisters it before destroying the
-> mutex and freeing dytc.
-> 
-> The caller continues probing when DYTC setup fails. Wrap the optional
-> setup in a devres group and release the group on error so partially
-> initialized resources are cleaned up without a custom devres callback.
-> 
-> Fixes: 0d882fae334b ("platform/x86: ideapad-laptop: Use devm_platform_profile_register()")
+> Fixes: 48eb03dd2630 ("xsk: Add TX timestamp and TX checksum offload support")
 > Cc: stable@vger.kernel.org
-> Suggested-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-> Link: https://lore.kernel.org/4130b5c2-34e8-8a3f-562a-a39f64a314b7@linux.intel.com
-> Signed-off-by: Luo Qiu <luoqiu@kylinsec.com.cn>
+> Signed-off-by: Minjun Choi <sbfmt06@gmail.com>
 > ---
-> Changes in v3:
-> - Use devm_kzalloc_obj() and devm_mutex_init() and remove the custom
->   devres release callback.
-> - Wrap the optional DYTC setup in a devres group, release the group on
->   failure, and remove it on success because ideapad_acpi_add() logs the
->   error and continues probing.
+> v2:
+>  - Calculate the address in the destructor and only keep one bit, so that no
+>    extra memory is needed (Stanislav Fomichev)
+>  - Also handle addresses that use the flag bits themselves
 
-I am not in favor of the extra gotos.
+This still looks a bit more complex that I had imagined :-[ The parts
+in and around xsk_skb_init_misc are ok, the rest I hope can be simpler.
+When I was talking about a bit, I meant a bit in shinfo, so you won't have
+to have all this xsk_addr stuff. But thinking about it a bit more,
+can we have a new destructor co cover that?
 
-Could you try (on top of your patch, untested, feel free to add my
-Co-developed-by and Signed-off-by):
+xsk_destruct_skb_tx_stamp() {
+	xsk_skb_complete_tx_timestamp
+	xsk_destruct_skb
+}
 
-diff --git a/drivers/platform/x86/lenovo/ideapad-laptop.c b/drivers/platform/x86/lenovo/ideapad-laptop.c
-index 9c1bcb1b4405..510bc1186619 100644
---- a/drivers/platform/x86/lenovo/ideapad-laptop.c
-+++ b/drivers/platform/x86/lenovo/ideapad-laptop.c
-@@ -1203,11 +1203,13 @@ static const struct platform_profile_ops dytc_profile_ops = {
- 	.profile_set = dytc_profile_set,
- };
- 
-+DEFINE_FREE(ideapad_release_dr_group, struct ideapad_private *,
-+	    if (_T) devres_release_group(&_T->platform_device->dev, _T));
-+
- static int ideapad_dytc_profile_init(struct ideapad_private *priv)
- {
- 	struct device *dev = &priv->platform_device->dev;
- 	struct ideapad_dytc_priv *dytc;
--	void *devres_group;
- 	int err, dytc_version;
- 	unsigned long output;
- 
-@@ -1239,41 +1241,35 @@ static int ideapad_dytc_profile_init(struct ideapad_private *priv)
- 		return -ENODEV;
- 	}
- 
--	devres_group = devres_open_group(dev, NULL, GFP_KERNEL);
-+	void *devres_group __free(ideapad_release_dr_group) =
-+		devres_open_group(dev, priv, GFP_KERNEL);
-+
- 	if (!devres_group)
- 		return -ENOMEM;
- 
- 	dytc = devm_kzalloc_obj(dev, *dytc);
--	if (!dytc) {
--		err = -ENOMEM;
--		goto err_release;
--	}
-+	if (!dytc)
-+		return -ENOMEM;
- 
- 	err = devm_mutex_init(dev, &dytc->mutex);
- 	if (err)
--		goto err_release;
-+		return err;
- 
- 	dytc->priv = priv;
- 
- 	/* Create platform_profile structure and register */
- 	dytc->ppdev = devm_platform_profile_register(dev, "ideapad-laptop",
- 						     dytc, &dytc_profile_ops);
--	if (IS_ERR(dytc->ppdev)) {
--		err = PTR_ERR(dytc->ppdev);
--		goto err_release;
--	}
-+	if (IS_ERR(dytc->ppdev))
-+		return PTR_ERR(dytc->ppdev);
- 
--	devres_remove_group(dev, devres_group);
-+	devres_remove_group(dev, no_free_ptr(devres_group));
- 	priv->dytc = dytc;
- 
- 	/* Ensure initial values are correct */
- 	dytc_profile_refresh(priv);
- 
- 	return 0;
--
--err_release:
--	devres_release_group(dev, devres_group);
--	return err;
- }
- 
- /*
-
--- 
-Thanks,
-Rong
-
+And then conditionally set it in xsk_skb_init_misc and that's it, no?
