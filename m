@@ -1,104 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798552876;
-	b=sgErMzpkV15yzEoSwlKUjR4WENO//JmU6PyTfHlnXNOFEGp6aCYHULZD//hu9BApAMQp
-	 0kJ5Ug5/1kG8S4LUXEXRMF7msxWrjIG9cjBOXL6oMK/7RVGISqsv1ZwdnGFE0qkFZK5FZ
-	 txJHuq6HBaU+NjjenYS1tUrZhjscQw1v5NvILhzUgVBZNVB0lIB9GrUsM40KiKy5lPT/L
-	 vD7pkntEL0QUYCowkThu2bnVEvKoXptz5NHcqRdUh93VywEIzA9x8rZ7UKqFHfvcAqWVe
-	 L4198f5N7z5CWb9ebgsTvWuUiEHR+w/ImuoA1iyy4qZCe5bK2RDKaw8OWjRCT2abKnw==
+	t=1798552882;
+	b=i4Fig4XNWDH/ver1fvkPNBpz2jxTIp8CZN+HYGFvUWBIol/7Z6nsjsSTgr4zPBi0EO/i
+	 QAXCKURaZO7/o1LtmAHui0RNvoXWUV3OnHQ/A+i3YPt+BuzN4hz8tikaennq0sPKX2+Q+
+	 k9f4kiAkQBisJI4CbGI3+rb0jyBsMkKro93MW36ZdJOSWzYN5gcH+sgbOaLpSnFXCGwci
+	 CRbujQlHFe3B1U00TJXK+ltxwyfmVBWpJ1yDuLVFv6NNTTef9o1kdJ+YqXwDrPyY1nvJ4
+	 XxZOs2+0dPy7sLD5LDGmr4N8Cn79mgAXeiReZLH9YfKaG+kChqJEZ+eEme/ZL3hI78w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798552876;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798552882;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=SWs5viHWiABjD1WWDi1A3AAdK9Im6ia9ZL6F1wUus0s=;
-	b=a8MxGls+SVjKQTgWMzPZ9FbjM3FLtMuC99Rdv/QggQUXuBqociomhKfqzsm8bswClywJ
-	 jD0f9VypXMCqr4R79Z55eW7cZoB5xiqIKDjpXGhJyIKq18VHFCTbBLagdOETbxanRYGxj
-	 C2l8MWCK26TgDh6PL38L1pUtA7UmJcDcT+35EehjfqdB4BRRI41MaXimqdeX9ZiORQByo
-	 OoabkrTHTkzgqILkUtY6fkomZJzCjOQyA7c3pZDqd8K50PrIMz3PHsFRcs0L1OuTj86Ib
-	 8g6VfnYzOh3r0xIXJsZILR7XZ5gbv8fKx1uJkrVpP3J1K+JsSPSX7JXvhMhv3ugUJNg==
+	bh=W0i8Ugv4VSM+mOanPUYDpCwruAp0liZcZqEu2fVnoNQ=;
+	b=ykCyFgW3bzRUqTiVRgYm2ZIyhqZag8MPmxnQ1/ab5SYcU+rwynR8ktYpLpifpOFgBBJD
+	 Kzdf1jTh0GZMtV0h7ZezhBsnQkPYs/pohyTrEX//32kbtgf5d3lY/aGEH3fMQdw1tQ73g
+	 4WM4TG5CsI0x8hZm1EOS6EHAHPMu52BcjKruTmdqX7bMSBfJdmBqCIW6r6LZSVwT3Ow1A
+	 UWiwiPG4/FRpCvWWC9Vj+2S4jSBKxsgxIi0zy1M6YO5krGh5Rn2WXzPs4rI+LSU7d02NC
+	 bEsiYs8pllD06ene5aByEIafvR118WPYwIGbjwbA5cccfHnjTX7Jsc+XpD8R2wMkxZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fxFaZUrl;
-	arc=none smtp.remote-ip=209.85.215.180
-Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GoDZa8oS;
+	arc=none smtp.remote-ip=209.85.214.177
+Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC226606A335
-	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 14:01:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC226606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74497606A31F
+	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 14:01:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74497606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fxFaZUrl
-Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-ce3f051738eso3703695a12.2
-        for <stable@vger.kernel.org>; Tue, 29 Dec 2026 06:01:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GoDZa8oS
+Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f7a4fad4a4so32979155ad.1
+        for <stable@vger.kernel.org>; Tue, 29 Dec 2026 06:01:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798552874; x=1799157674; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798552882; x=1799157682; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SWs5viHWiABjD1WWDi1A3AAdK9Im6ia9ZL6F1wUus0s=;
-        b=fxFaZUrl3nUpTyvyJShhKDyl/xG0jCetshZxgYo3VGEHW4e/GzuD4S0nvApXN30Wkw
-         bSpXsxw7HHjQfDRwjYUFJaD7PCeDStEVFd1889atpyQfvwuYEEdWnX8mKT24cm3pDYHx
-         YfItr3vtoZ8DGdiHcL4ax1sQUbeWfePUUWJy7ujrWiWjcGUP+Lbywf+dQWen8bkDUCRB
-         ykS+7kV7mm+nW/p2u04EU/UXZ3gdlqk7ugVBPPQZW2UDZ6m3xpqJ9OS4bYpuHc+xIPRH
-         vHUfJHvph6/CCTOFyCDvzCJCyeNkYRsnbL3spgtE9sddwn7evECn0HQOJ0E5gJPvkKBm
-         mQjw==
+        bh=W0i8Ugv4VSM+mOanPUYDpCwruAp0liZcZqEu2fVnoNQ=;
+        b=GoDZa8oS1XvcoSgPwfh9/R3H/cw1ZT+38VqmlsM0gFyls+yWh2N1VzQZ4JiK5z+xiE
+         mEueVZ/G2gf+ZNXyecNjg/eB2sUnb5qhV1wDy1kwg77aed0XWozRvgA3WU5uRdRnIBLq
+         pMZWZzqElGkHrcInL9vZfPtmEc4T8kc59heiX6uMIsepEIGsfHpBqjJ/bFufG1uxv5I9
+         /pjCIM/KMJV5zxtGelbhBRwuixGedE/ql/UoZtTpWAnGfTMfaLvw11hQIG4S1nXwexIY
+         gbPg/vy2HfAl+7I2uMNY04Fyh8w4IhFcffpQuZ4vW0fbA75o7ZWyJGjyf2i5dXxNs7Tf
+         DzZg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798552874; x=1799157674;
+        d=1e100.net; s=20260707; t=1798552882; x=1799157682;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=SWs5viHWiABjD1WWDi1A3AAdK9Im6ia9ZL6F1wUus0s=;
-        b=UUOKaNGa4DLaaUK1UtzGRURUz3EOP+dWPFj6SwCXKqwfuq8voR9LsCDKCKJgpqWxE0
-         wfTa2aJAxuHeQHuLkcfbyCMuIXnhk4IWtSbLT6y0suPkNF6Y5R3OIXRQ0N3SNWgAs0e9
-         vi03JLtwFIXZTnhsQOtjRUPsRjvsxz9KjO019O/x/pvnL2d4zAn0V75nuyyZkE4fmL1g
-         kfkarFEOB4ZRZqWYGKmZnYp3xAyOx2/yUNh5HDWF0Rjr+ffTZyHbuPmaMs8cHy+K0f6I
-         v1SxB5rWSAYLiplTLAq3KUm4/NmrCXz4OAP3A43VeH5blo9ktGZIl3ZOJaq9+gJLu8UQ
-         6xbA==
-X-Forwarded-Encrypted: i=1; AL+hErHSDJisq6OgFGBcA1FQaUnbVLOcTxZrDiXtGMYzAWmDL99PgVmcFADhuEX9Ntrje8o1iDWNkf4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFnnw5wlTRC3+e2S/Ag+dLD4mbmVfPBaWnlcFvXottpi8PT5Nmf
-	i4Ep8U+xBBHJxFh5DnGSBbmU4RfKCx4ArIILx1CY0AL053uCNmO5MlYWmc/b6Q==
-X-Gm-Gg: AZFdTZe0e1041F2Pb5k2CYUJ/KeEDnhUP4n7wuwlKhiavoVM5fUdhMkFMR3e4lfNG7b
-	h/KyBW3FeMPUyUA0tnoU3a0WXxohjG1QSdtiL8J5fTXswaymairuWkOR7LHeOdw4VUnbOunV0QU
-	tPhaj92WoaTWPmMcUCT+QGafcpou5ylGUSfLpQMLog/V2RsGE1VtJBNvz2uGt+JvR+lYCNBvBxj
-	4bp8KV5f2eE4Wr0/5xA6h15E674FGLB1ueacODYqBfNWKCykzozFjabAFef70xoEz3dAeSIhKgu
-	xBAfVxsyTQ/nJU6vXEL+xDwS9zqhf2CHghIAZFHVSUln7f+BgZpt3eVWHYXNsgi26fM6awedYWM
-	28IryCiQJVOZ9D+vxTmTuFWkAX/YP5nKvpu9VIXj2GYi7+kkyPSB45Ts8HbogZ6V2wwQgJpKUgi
-	R5MaMs5Kw4TIBJMc4pkQhwdsITw5aWuTqKYFk5OYTzd/U3gudXmcscWAaoJLA6U2dCS3I0UC+WD
-	wov7Ml0/XpCgPGyjOjB3q/sTUR8nkLP0PYJ4bNCNNB6+mH2/3yfrYhfhDrzVbAEY78BpujcYgkC
-	CdiIR4LNXOLeWSR2o0MpqGInhheBNXlxXL6h6vaSKnSkUdkyu/C561kIp3dnCBiW
-X-Received: by 2002:a05:6a21:918f:b0:430:f67:f72b with SMTP id adf61e73a8af0-430dca37bd0mr21321942637.21.1798552874176;
-        Tue, 29 Dec 2026 06:01:14 -0800 (PST)
+        bh=W0i8Ugv4VSM+mOanPUYDpCwruAp0liZcZqEu2fVnoNQ=;
+        b=nXuk79M7PqQpnKc3Rfz74h4pxF/dVD2lVrYArjOc7OdW9XXiEmMQu5SbLsOuZD4DhT
+         U+eRUP2iEpEzU+n+JFrAY8rQUD/9VUu37p/WQ7eU/8+Os4zH+yAfjiL91ddSf7lxj/l7
+         Qf9qrC2lG1v3wMxvJx5KH9rf2mZWqPz+iqSJBkd8UvqY/egkJQocmdpjirgJEuF90rET
+         H0WR79Xa1xUB2cqoCg1UQiNFLgFj042AXSye4wihmeaNMPUuoMw4zYkFVsZBJ0KfT69f
+         08vy8WD7lblnjgUOe7IMN0iFbdPEh2ezTjZDpkhwt+vjmXWKZnsWMDLOJ38fBX2jq2xE
+         A6jw==
+X-Forwarded-Encrypted: i=1; AL+hErHCqCghYtu5LNejB3dZIKS3DdBvTN/bBlYv0jeJG1gvohmHowXm+qyYIVmUJ45Xfd4X/d9M3t4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHwQmWYUQeyUes/NTdbgniTSYm8/+MM3ZFFk+f+HyidRD4tQndn
+	2q506LhVpQPNgXTU0EGCpSG6UifYCrV5LB03l9Mq2g5mXlAu4vwr9mDP
+X-Gm-Gg: AZFdTZfsKM1uGsV5seXDLnvG7/Z1rjikOVz7B7CxMNQOViYGflb2V3+N0mRmllKB0Ft
+	bUOariwqIFYn9Nx4tR2aJOy8gV/fWUbMt12JVskAOG2CRYYb+rxek3+KItxdcTVxg4R14daoOs8
+	uDAkBR58W4fxNB1WFEpqdSyl51yjbD15Fu7+YRwEFjljVwSKgHLst+peDKHja0pvgL+UUq+ww9x
+	Ne0lD+JuFumIQj5LBPF6cfoBSH346o5jrWhl+YmcELarnBtlsgXjEr+yFJ1753EIkOWDBi46js8
+	3/tQu1J6MuK5kIUkglx/wonJ4xxFDk4tI5WYd8+sCw2nKIOF4gO0IGu1MjaJoFWWbBuIuoEWF9X
+	LHlSUsuqieWpcy07b5thNdKd/npKfEECTfXOoMoJodlkIli6UReDXK1/h8BPzjray5j6hf9CQq2
+	ZlQOOETTqG3iNCFffyKxWuUWVJ7z/RftGN0GXQY33zs8i4MXZYS2cnx3w0jjRa3dr4HkXtbkkjH
+	NpNs10XWpIVeUxLRQlJS9IV0WV/+SmncDy0XItSLWy0fbT1BaNqRlX7Noh04Z7IM6jYCSmlbe8J
+	sKdtiVL9ElpVivGAgj6daQB1rJsFqivyTFTzf+G2yJT+W20212X74LLPtp5PY0TM
+X-Received: by 2002:a17:902:d4c4:b0:2ef:da34:7573 with SMTP id d9443c01a7336-2f765888986mr160486925ad.13.1798552881767;
+        Tue, 29 Dec 2026 06:01:21 -0800 (PST)
 Received: from WIN-3OK2JT0I48R ([124.56.48.153])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce47a0ecf04sm5583962a12.28.2026.12.29.06.01.09
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f59abee659sm203511345ad.46.2026.12.29.06.01.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 06:01:13 -0800 (PST)
+        Tue, 29 Dec 2026 06:01:21 -0800 (PST)
 From: Minjun Choi <sbfmt06@gmail.com>
-To: Jamal Hadi Salim <jhs@mojatatu.com>,
-	Jiri Pirko <jiri@resnulli.us>,
-	Nikolay Aleksandrov <razor@blackwall.org>
-Cc: Ido Schimmel <idosch@nvidia.com>,
-	Jay Vosburgh <jv@jvosburgh.net>,
-	Hangbin Liu <hangbin.liu@linux.dev>,
-	Shmulik Ladkani <shmulik.ladkani@gmail.com>,
+To: Jay Vosburgh <jv@jvosburgh.net>
+Cc: Hangbin Liu <hangbin.liu@linux.dev>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S . Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
 	netdev@vger.kernel.org,
-	bridge@lists.linux.dev,
-	bpf@vger.kernel.org,
 	Minjun Choi <sbfmt06@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH net v2] net/sched: act_mirred: add an Ethernet header for Ethernet devices
-Date: Tue, 29 Dec 2026 23:01:06 +0900
-Message-ID: <20261229140106.657-1-sbfmt06@gmail.com>
+Subject: [PATCH net v2] bonding: don't write to a missing Ethernet header
+Date: Tue, 29 Dec 2026 23:01:15 +0900
+Message-ID: <20261229140115.682-1-sbfmt06@gmail.com>
 X-Mailer: git-send-email 2.56.1.windows.2
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -111,21 +103,15 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
+In balance-tlb and balance-alb mode, bond_do_alb_xmit() writes the address
+of the slave to the source address in the packet, but nothing checks that
+the packet has an Ethernet header.
+
 act_mirred can redirect packets from a device without link layer header,
-for example an ip6gre tunnel, to the ingress of an Ethernet device. The
-MAC header offset is then the start of the payload. The receive handlers
-of the Ethernet device take the payload for the Ethernet header, and don't
-check that it is long enough. Two of them write to it:
-
- - The ebtables targets snat, dnat and redirect, if the device is a bridge
-   port.
- - bond_handle_frame(), if the device belongs to a balance-alb bond that is
-   a bridge port.
-
-With a payload of a few bytes that ends at skb->end, a part of the MAC
-address is written to struct skb_shared_info. It can overwrite nr_frags,
-and skb_release_data() then releases whatever is in frags[], which is not
-initialized:
+for example an ip6gre tunnel, to a bond. If the linear part of such a
+packet has only a few bytes left before skb->end, the address is written to
+struct skb_shared_info. It can overwrite nr_frags, and skb_release_data()
+then releases whatever is in frags[], which is not initialized:
 
   BUG: kernel NULL pointer dereference, address: 0000000000000008
   RIP: 0010:skb_release_data+0xc8/0x200
@@ -133,108 +119,66 @@ initialized:
    dummy_xmit
    dev_hard_start_xmit
    __dev_queue_xmit
-   br_dev_queue_push_xmit
-   br_forward_finish
-   __br_forward
-   br_flood
-   br_handle_frame_finish
-   br_handle_frame
-   __netif_receive_skb_core
-   netif_receive_skb
+   bond_dev_queue_xmit
+   bond_do_alb_xmit
+   bond_tlb_xmit
+   __bond_start_xmit
+   bond_start_xmit
+   dev_hard_start_xmit
+   __dev_queue_xmit
    tcf_mirred_to_dev
   Kernel panic - not syncing: Fatal exception in interrupt
 
 An unprivileged user can do this in a user and network namespace.
 
-Add an Ethernet header with zero addresses and the protocol of the packet
-in this case. The bridge then drops the packet, because zero is not a valid
-source address.
-
-Dropping these packets in act_mirred would break setups that work today:
-if an L3 tunnel is redirected to the ingress of a dummy device, the packets
-reach the IP stack.
+Drop packets that are too short for an Ethernet header, like other Ethernet
+devices do. Check this before the slave is chosen, and not only before the
+write: bond_xmit_tlb_slave_get() and bond_xmit_alb_slave_get() already read
+the destination address from the Ethernet header.
 
 The bug was found, and this fix and changelog were written, with the help
 of an AI assistant (Claude). It was tested in QEMU on x86-64, with KASAN
-and with PREEMPT_RT: the reproducers for the bridge and for bonding do not
-crash the kernel anymore. Ping still works between bridge ports with a
-redirect to one of them, and from an L3 tunnel that is redirected to a
-dummy device, with and without a macvlan on it.
+and with PREEMPT_RT: the reproducer does not crash the kernel anymore, and
+ping still works over bonds in both modes, also as a bridge port.
 
-Fixes: 53592b364001 ("net/sched: act_mirred: Implement ingress actions")
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: stable@vger.kernel.org
 Signed-off-by: Minjun Choi <sbfmt06@gmail.com>
 ---
 v2:
- - Fix this in act_mirred instead of the bridge, so that all receive handlers
-   are covered (Nikolay Aleksandrov)
-v1: https://lore.kernel.org/netdev/20261228115219.875-1-sbfmt06@gmail.com/
-    "net: bridge: drop packets without an Ethernet header"
+ - Explain why the check is before the slave is chosen (Hangbin Liu)
+ - Remove the change to bond_handle_frame(). The receive side is fixed in
+   act_mirred instead, for the bridge and for bonding: "net/sched:
+   act_mirred: add an Ethernet header for Ethernet devices"
+v1: https://lore.kernel.org/netdev/20261228115754.1007-1-sbfmt06@gmail.com/
 
-Dropping these packets in the bridge or in bonding is not needed with this
-patch. The transmit side of bonding has the same problem without act_mirred,
-and gets its own patch: "bonding: don't write to a missing Ethernet header"
+ drivers/net/bonding/bond_alb.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-The reproducers are not posted here. The maintainers of the bridge and of
-bonding have them, and I can send them on request.
-
- net/sched/act_mirred.c | 29 +++++++++++++++++++++++++++++
- 1 file changed, 29 insertions(+)
-
-diff --git a/net/sched/act_mirred.c b/net/sched/act_mirred.c
-index 657dbc86c..01b8f0872 100644
---- a/net/sched/act_mirred.c
-+++ b/net/sched/act_mirred.c
-@@ -17,6 +17,7 @@
- #include <linux/init.h>
- #include <linux/gfp.h>
- #include <linux/if_arp.h>
-+#include <linux/etherdevice.h>
- #include <net/net_namespace.h>
- #include <net/netlink.h>
- #include <net/dst.h>
-@@ -251,6 +252,25 @@ tcf_mirred_forward(bool at_ingress, bool want_ingress, struct sk_buff *skb)
- 	return err;
+diff --git a/drivers/net/bonding/bond_alb.c b/drivers/net/bonding/bond_alb.c
+index a5a0f19a2..6cec7148f 100644
+--- a/drivers/net/bonding/bond_alb.c
++++ b/drivers/net/bonding/bond_alb.c
+@@ -1437,6 +1437,9 @@ netdev_tx_t bond_tlb_xmit(struct sk_buff *skb, struct net_device *bond_dev)
+ 	struct bonding *bond = netdev_priv(bond_dev);
+ 	struct slave *tx_slave;
+ 
++	if (unlikely(!pskb_may_pull(skb, ETH_HLEN)))
++		return bond_tx_drop(bond_dev, skb);
++
+ 	tx_slave = bond_xmit_tlb_slave_get(bond, skb);
+ 	return bond_do_alb_xmit(skb, bond, tx_slave);
  }
+@@ -1550,6 +1553,9 @@ netdev_tx_t bond_alb_xmit(struct sk_buff *skb, struct net_device *bond_dev)
+ 	struct bonding *bond = netdev_priv(bond_dev);
+ 	struct slave *tx_slave = NULL;
  
-+/* Give a packet from a device without link layer header an empty one */
-+static int tcf_mirred_add_eth_header(struct sk_buff *skb)
-+{
-+	struct ethhdr *eth;
-+	int err;
++	if (unlikely(!pskb_may_pull(skb, ETH_HLEN)))
++		return bond_tx_drop(bond_dev, skb);
 +
-+	err = skb_cow_head(skb, ETH_HLEN);
-+	if (err)
-+		return err;
-+
-+	eth = __skb_push(skb, ETH_HLEN);
-+	eth_zero_addr(eth->h_dest);
-+	eth_zero_addr(eth->h_source);
-+	eth->h_proto = skb->protocol;
-+	skb_reset_mac_header(skb);
-+	__skb_pull(skb, ETH_HLEN);
-+	return 0;
-+}
-+
- static int tcf_mirred_to_dev(struct sk_buff *skb, struct tcf_mirred *m,
- 			     struct net_device *dev,
- 			     const bool m_mac_header_xmit, int m_eaction,
-@@ -316,6 +336,15 @@ static int tcf_mirred_to_dev(struct sk_buff *skb, struct tcf_mirred *m,
- 		}
- 	}
- 
-+	/* Receive handlers of Ethernet devices rely on the Ethernet header */
-+	if (want_ingress && dev->type == ARPHRD_ETHER &&
-+	    skb_to_send->data - skb_mac_header(skb_to_send) < ETH_HLEN &&
-+	    tcf_mirred_add_eth_header(skb_to_send)) {
-+		if (skb_to_send != skb)
-+			kfree_skb(skb_to_send);
-+		goto err_cant_do;
-+	}
-+
- 	skb_to_send->skb_iif = skb->dev->ifindex;
- 	skb_to_send->dev = dev;
- 
+ 	tx_slave = bond_xmit_alb_slave_get(bond, skb);
+ 	return bond_do_alb_xmit(skb, bond, tx_slave);
+ }
 -- 
 2.43.0
 
