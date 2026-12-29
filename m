@@ -1,77 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=136.175.108.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798587636;
-	b=36R2PMJXIkLtd6nndTYAaRcXyX478WoZSB54EQYatjYsO+Xa5pwoCWiNnxb5HFauLw2l
-	 fQgx5mEfpAnz8lxpkCYW2CyajkQtQR5Kbt/nNUW+TIOYzbfc8ufH/LopNeDqBARkP64LL
-	 ahdNgQnlt3WmNDpfmujjC4rj8ysbb1NxkZwmwZ11EznwYQrwLIj7oyjqOOLXOBPc2oC3T
-	 LgZC+auUCe1kPCPoEjgEtfTB2sCkCSQomKWj7nxazPjmCDcfZkLoltdJMlPQ7PvD+Oa+r
-	 V1lgWMONoVAa7nA3v0qvg0hccfH6ioKtwBSEUzf7iDVrhZp9suZFC+dGZhgoFa2iENg==
+	t=1798588161;
+	b=hs6L4VDpuAw5iGH5oLVToHkM6RPl5fu4hkUADIYVcw6vhxfSE4Ug8e3uOMpnhvZu1gSE
+	 /7zeaeFmgawKYGL3EbA/W9hucJ6/ljQoCu0oI87CW6oP8CqURxR1yKOBcr6rM7/gZk7Jz
+	 rJqAYXlTP3LnL/pCIh47LODBYx6LCUn2X1lf7xarBeUgRmD0sEBDb1IUb74T54WjarXxb
+	 XjhJAFooZS3mSsnyVTuUXoswtcxvjnAjo/4mfYkJNI885hLXUMbLURpckzPRIFG0J7tvb
+	 v1ByyQFzMK1LvxCimB4X6zpP1D7TrOQXA4q0n+DpD3P9TGyGORxSwVXLJ4xKO9EmW1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798587636;
-	h=DMARC-Filter:Received:X-Zone-Loop:X-Originating-IP:Received:
-	 DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-Authenticated-Id;
-	bh=5ercxjr/FyJ3trYfibO3phVpnbC53XAMyYYvht0C1KM=;
-	b=V/VOjC89kG+PQniOZnNl7gS/lCnmqS8dVnqH36MXnaBOfJcN73t+sudJre1/Dv145Jzh
-	 vbRU7ieVx3JlR/XAD+1oOhSJU0Vaqf3X/nGBfLMUurP5RmWYXQVanaqntlFxzQP2qHCjU
-	 +DglsfJZpDX/Tme35oszttZSTHFUsN+J1LLxnKirPN6OemTPoi1kBRnU6qorEYt7kAP5x
-	 djgFroCTmPNSepzjbQNwM2PJj7SAERUrMbMyN7PslZs8pwvV4DkWBJZptKESGTUOriGlb
-	 e4HgJ0y8E3q10bjp4hIvqj1JLhcHp4uofmzuSBHYSr1lvejG0R3TsYlSdNPQWrBL+Pg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798588161;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=a5Te0b6+VEn1EBVJDZTJI8t/OrAx3uLGcyuxcf/LPRY=;
+	b=U5lkZWDH2eI1Ld0EfuKJvWjyk6aqKSvr9NKksxP9+lY4US33zmbmqbdyf+iRuPtm6ltG
+	 uNu13SElV/26f6TNty9KqNmPE5NQhyF7+tUwigAtQyJuWZt16nJ6xgKPo2NFizo8QoTZk
+	 DQ8G4LEkup7b1YzOMmJySV9O5yK7y2jCi0oYXr6pXXSlHneQPd6248guZF4d6lf8X3HlY
+	 6r3PLJKHEVHPqGZQyaj+mddQzKrFbWM9CZIXt0AWuYABmR9VA370XMNb+rN+hITn/9HTJ
+	 yF5e42ZNVbc1AbdmTEgfPwac+Qy/A4GTozr/OhEt2hmrAYAbuLyB0JKD9hbqpunLyEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bydra.dev;
-	spf=pass smtp.mailfrom=bydra.dev;
-	dkim=pass header.d=bydra.dev header.i=@bydra.dev header.a=rsa-sha256 header.s=x header.b=F0kiBO6+;
-	arc=none smtp.remote-ip=136.175.108.169
-Received: from mail-108-mta169.mxroute.com (mail-108-mta169.mxroute.com [136.175.108.169])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aeXfAU21;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15D92606A31F
-	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 23:40:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15D92606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bydra.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bydra.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D79FB606A31F;
+	Tue, 29 Dec 2026 23:49:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bydra.dev header.i=@bydra.dev header.a=rsa-sha256 header.s=x header.b=F0kiBO6+
-Received: from filter006.mxroute.com ([136.175.111.3] filter006.mxroute.com)
- (Authenticated sender: mN4UYu2MZsgR)
- by mail-108-mta169.mxroute.com (ZoneMTA) with ESMTPSA id 1a2c42d38d9000b42b.006
- for <stable@vger.kernel.org>
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
- Tue, 29 Dec 2026 23:40:27 +0000
-X-Zone-Loop: 7184a94367d3d618b83a721b09265a03018c6353114d
-Received: by filter007.mxroute.com (Postfix) id 4jzV7Z6dHvzWZpN;
-	Tue, 29 Dec 2026 23:40:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=bydra.dev;
-	s=x; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Date:
-	Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=5ercxjr/FyJ3trYfibO3phVpnbC53XAMyYYvht0C1KM=; b=F0kiBO
-	6+S9bERXNYITGbWcBi8lKKLcx0nYi3kRh+ACSJo1MDOHR9/4yrnUnnHueCWsEcT8juskXvM6kCOGx
-	iRGJ4G21fqfKr6Z4vgRYAl3GZ1a5S2vEcuIParPrJxnQ5PQQ2n6QdBl+/mqbZlv8XJHacga2OTDyT
-	mjpZHPsaN8SlvMVIhIZVpDU+xvc4zAtbNi2F0cXQMTUNfgAcEzy/12Am6NGGhiA9zh2XMCr0qVofL
-	BuaXwj71GdyIxoXsmPskQIIPJke93GEaHhOdJJEvoBdzhh43CAURRohw0KqHjbY32VoK77FNYCkkt
-	JZw+WNrJIP4qwdSJmb5OMkgRGKUQ==;
-Received: from submission.mxroute.com
-	by sunfire.mxrouting.net with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.100.2)
-	(envelope-from <oss@bydra.dev>)
-	id 1xignp-0000000GRRR-1WJk;
-	Wed, 30 Dec 2026 00:40:25 +0100
-From: Dra <oss@bydra.dev>
-To: sboyd@kernel.org,
-	bmasney+clk@redhat.com,
-	jbrunet+clk@baylibre.com
-Cc: linux@roeck-us.net,
-	linux-clk@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 1/2] clk: Unprepare critical clks that fail to enable
-Date: Wed, 30 Dec 2026 10:40:04 +1100
-Message-ID: <20261229234005.41505-2-oss@bydra.dev>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261229234005.41505-1-oss@bydra.dev>
-References: <20261229234005.41505-1-oss@bydra.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aeXfAU21
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D00E1F000D9;
+	Tue, 29 Dec 2026 23:49:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798588161;
+	bh=a5Te0b6+VEn1EBVJDZTJI8t/OrAx3uLGcyuxcf/LPRY=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=aeXfAU21/I6xsgfQbAeZxbtFHumd8QVqo8wItzzDeRnyGG07U04sRx0QZA7Oz2VXs
+	 9nasm2RLurEsY0zY5HpvZ9Fs1OckcfCMB0ghARGwoES17fACVSP02YA7ZXffhb3+JO
+	 Q6s62EGp8Ixuxq0FfXxQwsUkOV0Mqd5fDvqjSvwRY6yjeS4nt/HVbzYl5oJiM3Rwoh
+	 ffYjJpksD267InPsytjn74q5+t3QipTX3JSgk2eZ3D2nGLfzbsp08opj/g5KrsivIh
+	 IjIOrXWI/b83i5ZRrdRkEWuFG7CfUW8dUwtDCiApk5/8ulLL3aXTiM2HBC4g9XTGNv
+	 p3/XCsaYBetrw==
+Date: Tue, 29 Dec 2026 15:49:20 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Liu Chao <liuc63@xiaopeng.com>
+Cc: Ion Badulescu <ionut@badula.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S . Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Lin Qiaojie
+ <linqj@xiaopeng.com>, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Subject: Re: [PATCH net] net: starfire: reject receive descriptors with an
+ out of range entry
+Message-ID: <20261229154920.5a586dd0@kernel.org>
+In-Reply-To: <20261220060917.1694293-1-liuc63@xiaopeng.com>
+References: <20261220060917.1694293-1-liuc63@xiaopeng.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -81,67 +62,25 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Authenticated-Id: oss@bydra.dev
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-__clk_core_init() prepares and enables clks with CLK_IS_CRITICAL. If the
-enable fails, it calls clk_core_unprepare() to undo the prepare. That has
-never worked, because clk_core_unprepare() refuses to drop the last
-prepare count of a critical clk. It warns and returns early:
+On Sun, 20 Dec 2026 14:09:17 +0800 Liu Chao wrote:
+> __netdev_rx() takes the buffer index from the completion descriptor the
+> device wrote:
+> 
+> 	entry = (desc_status >> 16) & 0x7ff;
+> 
+> which spans 2048 values, while rx_info[] has only RX_RING_SIZE (256)
+> entries.  The index is then used to read rx_info[entry].skb and
+> .mapping, so a descriptor with the upper bits set makes the driver
+> dereference whatever follows the array as an skb and hand it to the
+> network stack.
+> 
+> Drop the descriptors whose index does not describe a ring entry, in the
+> same way as the other error cases in this loop.
 
-  __clk_core_init: critical clk 'critical-test-clk' failed to enable
-  Unpreparing critical critical-test-clk
-  WARNING: drivers/clk/clk.c:1122 at clk_core_unprepare+0x104/0x124
-  Call trace:
-   clk_core_unprepare+0x104/0x124
-   __clk_register+0x9a8/0xad0
-   clk_hw_register+0x38/0x4c
-
-The registration then fails and the clk_core is freed, so nothing can undo
-the prepare later. What stays behind depends on the clk and its provider:
-
- - If the clk has an .unprepare() callback, it isn't called.
- - If the clk has a parent, the parent stays prepared. If the clk also has
-   CLK_SET_RATE_GATE, the rate of the parent stays protected, and changing
-   it with clk_set_rate() fails with -EBUSY.
- - If runtime PM is enabled for the provider when it registers the clk, its
-   usage count stays elevated and it can't runtime suspend. The same goes
-   for the provider of the parent.
-
-If the provider is probed again and the clk fails again, more references
-leak.
-
-A clk that was never enabled and is about to be freed doesn't need the
-protection. Clear CLK_IS_CRITICAL before unwinding, so that
-clk_core_unprepare() does its job. Critical clks that did get registered
-keep the flag.
-
-The bug was found with OpenAI Codex while reviewing how a new driver uses
-CLK_IS_CRITICAL. Claude Code wrote the fix and this changelog. The leaks
-were reproduced with KUnit under QEMU, not observed on hardware.
-
-Fixes: 12ead77432f2 ("clk: Don't try to enable critical clocks if prepare failed")
-Cc: stable@vger.kernel.org
-Signed-off-by: Dra <oss@bydra.dev>
----
- drivers/clk/clk.c | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
-index 4f6396725057..8cfadf3290b9 100644
---- a/drivers/clk/clk.c
-+++ b/drivers/clk/clk.c
-@@ -4162,6 +4162,13 @@ static int __clk_core_init(struct clk_core *core)
- 		if (ret) {
- 			pr_warn("%s: critical clk '%s' failed to enable\n",
- 			       __func__, core->name);
-+			/*
-+			 * clk_core_unprepare() refuses to drop the last
-+			 * prepare count of a critical clk. This clk was never
-+			 * enabled and is about to be freed, so stop treating
-+			 * it as critical.
-+			 */
-+			core->flags &= ~CLK_IS_CRITICAL;
- 			clk_core_unprepare(core);
- 			goto out;
- 		}
+Ancient + PCI device. We can assume it's both not used by anyone
+and also not malicious in the first place
+-- 
+pw-bot: reject
