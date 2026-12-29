@@ -1,76 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798578044;
-	b=UfIfgHvFFQ9X2DCoVntjjZkO9o/+i/a6wWwPbOeL+7agkSDHVdW5qt2ENpNbBi/+6Hss
-	 hRm6BUBg/ex76xMUOfMLCcIoFGhzplWPw2TF+0/LPwjCc6TzZyOp7urRDfS5iW5b9/zED
-	 FStyyeksYfnbPRIU5+URX4f2u6kQGLPYd3rR77gslskPTSTM/6nmxqDnGlY/SQ7A1SodD
-	 LUpWh4b5qRfsSz7eaiT+A00xSsFeBFy3bUc40NrUxeG85uEJyAellTtY4LDrLU8FXDAS2
-	 p3C8drqLExGXuYw47hyJIekN5s9OCFnmIGuvG6cA2acVArlwRYBMIAEnd+2hIio9NMw==
+	t=1798578498;
+	b=ly5jI8AuBJMFp3ysfDSnax6kObmp/vw8iGCHp+LeiCP1szWA0swvnI3mvpCWW9lBUlIe
+	 GOtEZaemMJBCirjWV3lTTRKwCHD+tR9CmrDThnVKME+UQ6Wycqz+tS6Ghnk7sT+3jLIUa
+	 dwQIdaSimfgq86s2dOIaPSKdVvrKZPuT5kYQuQQkfCcG8kIgiMDBhCdePjAdrgDyz8w+n
+	 COU/4YSY8ZAQNMi8T48BspKK4vuhynX01GtW1pugphUQdKV+zDq5hX+d+uFHHtds4r3xR
+	 cydW+g8I1JwUW8/lEFMFWF2x9mNYjqGtXbMutT0S4osEOvdtW1uFBHTe2TMYHhOYcag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798578044;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798578498;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Gp4W79l7KNE8xlV1uZgR/7UixS/gk8OgYU31tpyn8ZI=;
-	b=Q8XAjlG0RTSofjXhp6FyAJ1bqzvwWGbtu+KxeLay+/sUQTwJsvJRZ7KabgDpakDraoaE
-	 y3buduVv7RoTB0K6cc5W/tcrDG9W1PeShvFG0nah6txTEkw1IdUSGV8jvZF+nN5tapMXv
-	 cvcAT+iixM56TDtfldR54KBlYeMnr8AC7owe4Y+irDEXGm2qS5WFgQ/aY0aZ7Zo/LenUF
-	 ZcOCVuZZZt02m6txYLU1ddlYxZEs5cIRdQeGOxfZq2ibuCJ45pkcq1HrpLu8VkocSeGKB
-	 jNstiffLVt6o3uxUEkhbsASHbLIajDKDPGbN2jzvZqVXz0qgPNOSUUtp9bglYSkGVlQ==
+	bh=6S/lLexdJiwV0PsXzIT1hL4FqIeZR/EYncslQ/TZpeY=;
+	b=MGLfH4K/wJ5oZ/q1lJMIPN7hbVQkiu/4bHqt23GVOh4Tnwq6b2UAL9TFF2c+PNAzIl/a
+	 bmdY1cDYOQr+UWSye8XMQSOInWI54bbIUSNaWifUP5i7QX/QJUepqOy/I0r9DPvQkBGut
+	 K44YjEGo4I7Z1fhsKAR3+TCpZtC/l19TdnRciYCsiydHjzQdnP73S8SYqfrv5eDGJiGl9
+	 ymHnXdsOYW052RMj5gDslMcgWwE/uhcrBBEKD60WgcmQ2s9KnRV3Glm2ZQnqVrRQlLwBS
+	 WIX8k5nGUP62E0o2SXdoQ/Vyn7RXSW8Pcsl5HGgveaKNveBzTVXilaxxLpHLnseM91w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Z8c1MLxt;
-	arc=none smtp.remote-ip=209.85.219.71
-Received: from mail-qv1-f71.google.com (mail-qv1-f71.google.com [209.85.219.71])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="a0DDhjB/";
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66802606A682
-	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 21:00:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66802606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4D22606A31F
+	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 21:08:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4D22606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Z8c1MLxt
-Received: by mail-qv1-f71.google.com with SMTP id 6a1803df08f44-9249fad1d57so117435606d6.3
-        for <stable@vger.kernel.org>; Tue, 29 Dec 2026 13:00:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a0DDhjB/
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bdc22dc8efso63745475e9.1
+        for <stable@vger.kernel.org>; Tue, 29 Dec 2026 13:08:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798578041; x=1799182841; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Gp4W79l7KNE8xlV1uZgR/7UixS/gk8OgYU31tpyn8ZI=;
-        b=Z8c1MLxtQnp+TVDstwlcpRyccDkHHQBYaWTlvxP1LmOAbgO91ihkFlBgAle8Mq/Irm
-         m23/jxldluJ6lkKLjQgwzBzwjPKT+Jewh7IajwEvncghAjVTwiPPNODai61+BdGEl8Po
-         51/frmZFPhgR7kPG6slp+6olKxqk7TCw8EoA1yHBeH5kc2DjASNKjS5GaQPMU4XLsDZb
-         khjHg2XEeNqPfrrqcy1RfEX5wTPjSBJJBm3uZp0J/GLoz0DIVp75crdYa9YxuQ3QRa4w
-         530RGuqNdCE74rkvwL3TLOU3jmSBFkur09DPF/Jz66FwYCn9ajaJXtWboExZrtf1HWfv
-         JYZg==
+        d=gmail.com; s=20260707; t=1798578496; x=1799183296; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=6S/lLexdJiwV0PsXzIT1hL4FqIeZR/EYncslQ/TZpeY=;
+        b=a0DDhjB/zQ6LD6JAif2DJwtD+HcU9YABnjxPabTCKmGxyE1s7Tn5hhihqJHbUpBbd4
+         3x/sllx3RiWTZnmVq+V1g4JelaN+kpvOHxTF7BFaQYYykrL/vDTBwTxFatKIRzpoUfzU
+         L9l8hGu36HjkzADFlHJbG4UJXdGzl/YF46Mbzq4zB20gg17CGwbqaWBE1kFuQXg5mgjx
+         eeXKEHujYL0NJdd15XAmX4h2nk3S4XyskW+aDdS7Uncmk2V0QUweaz3kOul8GXk/QD/7
+         SNQCzOsocTBqTuk+daY5TqACddbWp25x/bJsX7T0oJqlBLaOIu/c+8wc7bU3cM6WSz7H
+         oVHg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798578041; x=1799182841;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Gp4W79l7KNE8xlV1uZgR/7UixS/gk8OgYU31tpyn8ZI=;
-        b=YtoSO2JKCNgJs2yu6ZnRDpVYqzwQCjnRj6rUmgRzm0JadK3xfZ/LXzurQtV698CzGA
-         5dsXO4hz0F38XXkV2/vy1uQ4ETJYby94gRVzlCXWL4pNy6Q+nKu20VTstKafzyBqBjt/
-         YDq8K7X1u/qMC+eps5ORuJW2A6r+w4ysk0s7KKENqESc122nQkLitxvuRP0pn1lEYEFD
-         fkcs6F2Md05PX2Sdd0m0nr4f0f7KaDFB/jnlaUQelqL7FnAURLHEeaaMViGgxHTpCcsJ
-         FplizR3G1LumZQ7/iP1KrFyViEsFHAjpyLk1b0wHw9EFIGotbnvssyBHvJTRclJ66t7X
-         jiUQ==
-X-Forwarded-Encrypted: i=1; AL+hErHRygaaQ3sREDbbPq4W1cX/uVavr6ytJdFBdiQ7tnZqnX3FM7M1xUs1zwooLdlf5foJ5Yc///E=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGc1DUSchzSd7RvdFOw+SgzGGEWackFkkhdFsm3I/I+wwQdoiER
-	QbWfUierMU73EGHCIaJH7XJTz+3v8G9P/aCGRLLaBwTTqJry6vehWB9McyNwvkQgsTeCz0u00KO
-	+zt/8YPhLvg==
-X-Received: from qvos13.prod.google.com ([2002:ad4:500d:0:b0:91e:98d5:c2ae])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:ad4:5763:0:b0:924:92e2:4a29
- with SMTP id 6a1803df08f44-9249fe5de5bmr462514326d6.35.1798578040975; Tue, 29
- Dec 2026 13:00:40 -0800 (PST)
-Date: Tue, 29 Dec 2026 16:00:40 -0500
-In-Reply-To: <179794135370.3133.15088519853826572418@kernel.org>
+        d=1e100.net; s=20260707; t=1798578496; x=1799183296;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=6S/lLexdJiwV0PsXzIT1hL4FqIeZR/EYncslQ/TZpeY=;
+        b=wIA6ZApyLPF3iM1kPr4sa4jkEwn8cwybA/d61zTqGXCNdf8FuWeyxflw7nw9P16Jut
+         QV29WVNrmrph/wPTA/yO637ZY7kBu/pABt/gKGpsKDiDevRUc9Cp/dj8Mmc79Hw6d2VI
+         CAom5mRNHCym8JT6NDA9DOsOPBMWpcorIu1upFqDnNy4rVRPAIoSznbyaVtzLQW3oUeI
+         KHWO18pZKL2AraZ/kQRZkBfDXclqSv4Rh0n4/FWbPgZV20dwNbidqoqfm9mmHRvuQWak
+         yAtOOI38DRw5NFvEFDsH3OKEW1xa8YoJr0V9l6CNNRS/tDp3Zg6o6KvGz30MgN5UMxbS
+         5j9A==
+X-Forwarded-Encrypted: i=1; AL+hErEtveCnkm9T1ivcf3u19xWE0QAK/utRFqx5Rq1VQX0U9knwcuub8BxYvad4Xqt/FWQCjkxHls0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHWFe/OddZsrXlZSZRYQID+QpPZbo+K75LakolycWJ1g0t68CRl
+	9C3wjHbRRhW/l9pAt8Qu+CYbEoG1zo7EP6pShoF8nSBc9ShY1OLrZYLMix8rrty1
+X-Gm-Gg: AZFdTZcI3pGabL/hlQqx1TTLuMS3ORBo2up/lzSqHaxJw6DFp7exCEOodpj8/MB6PUM
+	Q0gQbp9wXk83etViKkBow+8aVBSBKNrjzdhglb3uFl6m77Nk82INILruHIL0Vf8a2tHVSqOsctR
+	6ggNS6qS0lOr2lVMlXzSfj/sIgBKtzUqf2hH40PDWg4AzEYIxCOmcS3aWoNot7zklvAaAPyDEkq
+	iKEjSCHCdnDNmFd2lQf3FjXUoawUrp2ak+bEHLfaoyHQGPVqcHuB7yP2dCjtW5eUghfs3Yket4k
+	eH9SiIPQBeBIFGIIHjHvCoEeaHSeaiuUJsZuAG4H4FNZRHHpghoU49ePhbCeu4NXTxfSlud0BOj
+	7j8X18PVsVUvotGmwxne5Y4D6jxlAWvETpVoBc0DhGXJpU5w0cBcZTA7hTpKpu5cZDlBnWfQR5w
+	64uO6Fpy0GLUYRU6quH6y5w9y/TDqd4jriC9/sbdzhnDcmHn3m+brPd7J1eDLc4Q2rxo5y7kG/3
+	AUrGwClemWW2BCjIEivhsOcGXGk9m8YaAlBKDkYZlyyDb3hoYEbbR0nb1kwt9ICd82naqiM4Jd9
+	i9qDOd7GZ+aV0iPtngvM0x1CsQQ0m7eYz+XCz4cIpdZvW23izxOTVfstQ8ucIQZUc1ZbI5w+AC8
+	STJ/Z6hLBPUwe+NQLDT/8AjmlLe/t/dW8sv28D0m6N5cHUstWPlPr846efw==
+X-Received: by 2002:a05:600c:3509:b0:4bf:3937:a99 with SMTP id 5b1f17b1804b1-4bf39370d84mr98633905e9.11.1798578496119;
+        Tue, 29 Dec 2026 13:08:16 -0800 (PST)
+Received: from fast-linux-poke (2a02-1810-4e2e-a00-dcd6-2c06-bf3c-f73c.ip6.access.telenet.be. [2a02:1810:4e2e:a00:dcd6:2c06:bf3c:f73c])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef02241455sm66180665f8f.23.2026.12.29.13.08.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 13:08:14 -0800 (PST)
+From: Igor Klochko <igor.klochko@gmail.com>
+To: daniel.lezcano@kernel.org,
+	tglx@kernel.org
+Cc: wens@kernel.org,
+	jernej.skrabec@gmail.com,
+	samuel@sholland.org,
+	megi@xff.cz,
+	felixonmars@archlinux.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
+	Igor Klochko <igor.klochko@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] clocksource/drivers/timer-sun4i: Never program an interval of 1 tick
+Date: Tue, 29 Dec 2026 22:08:05 +0100
+Message-ID: <20261229210805.189766-1-igor.klochko@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -79,175 +103,92 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261219010612.580663-1-tristmd@gmail.com> <179794135370.3133.15088519853826572418@kernel.org>
-Message-ID: <willemb.154affa27042d@google.com>
-Subject: Re: [PATCH v3 net] net/sched: cls_flow: pin file with get_file_active
- before reading f_cred
-From: Willem de Bruijn <willemb@google.com>
-To: netdev-bot+sashiko@kernel.org, tristmd@gmail.com
-Cc: jhs@mojatatu.com, jiri@resnulli.us, davem@davemloft.net, 
-	edumazet@google.com, kuba@kernel.org, pabeni@redhat.com, willemb@google.com, 
-	horms@kernel.org, brauner@kernel.org, netdev@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
-	tristan@talencesecurity.com
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-netdev-bot+sashiko@ wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issue(s) to consider.
->=20
-> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 2
->=20
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->=20
-> - [Medium] flow_get_skuid() and flow_get_skgid() in net/sched/cls_flow.c
->   now take a short-lived file reference (get_file_active() then fput())=
-=E2=80=A6
-> - [Low] flow_get_skuid() and flow_get_skgid() previously did only plain
->   loads.
-> - [Low] The patch adds #include <linux/fs.h> to net/sched/cls_flow.c for
->   get_file_active(), declared at include/linux/fs.h:1317.
->=20
-> --
->=20
-> net/sched: cls_flow: pin file with get_file_active before reading f_cred
->=20
-> This commit changes flow_get_skuid() and flow_get_skgid() in two ways. Th=
-ey
-> now take a READ_ONCE() snapshot of sk->sk_socket, and they pin the socket
-> file with get_file_active() before reading f_cred, dropping it with fput(=
-)
-> afterwards. This addresses a possible stale credential read since the fil=
-e
-> slab became SLAB_TYPESAFE_BY_RCU.
->=20
-> > diff --git a/net/sched/cls_flow.c b/net/sched/cls_flow.c
-> > index 2ef449706638b..6ff6f2064b35f 100644
-> > --- a/net/sched/cls_flow.c
-> > +++ b/net/sched/cls_flow.c
-> > @@ -17,6 +17,7 @@
-> >  #include <linux/ipv6.h>
-> >  #include <linux/if_vlan.h>
-> >  #include <linux/slab.h>
-> > +#include <linux/fs.h>
->=20
-> [Severity: Low]
-> This isn't a bug, but linux/fs.h is added for get_file_active(). The new
-> code also calls fput(), which is declared in include/linux/file.h, and th=
-at
-> header isn't included directly. It builds today only through indirect
-> includes.
->=20
-> Should linux/file.h be included here as well?
->=20
-> >  #include <linux/module.h>
-> >  #include <net/inet_sock.h>
-> > =20
-> > @@ -208,10 +209,21 @@ static u32 flow_get_rtclassid(const struct sk_buf=
-f *skb)
-> >  static u32 flow_get_skuid(const struct sk_buff *skb)
-> >  {
-> >  	struct sock *sk =3D skb_to_full_sk(skb);
-> > +	struct socket *sock;
-> > +	struct file *filp;
-> > =20
-> > -	if (sk && sk->sk_socket && sk->sk_socket->file) {
-> > -		kuid_t skuid =3D sk->sk_socket->file->f_cred->fsuid;
-> > +	if (!sk)
-> > +		return 0;
-> > +
-> > +	sock =3D READ_ONCE(sk->sk_socket);
-> > +	if (!sock)
-> > +		return 0;
-> > +
-> > +	filp =3D get_file_active(&sock->file);
->=20
-> [Severity: Low]
-> This isn't a bug, but the old code here did only plain loads. Every
-> classified packet now does two atomic RMWs on file->f_ref:
->=20
->   get_file_active()->__get_file_rcu()->file_ref_get()
->   fput()->file_ref_put()->atomic_long_dec_return()
->=20
-> A filter keyed on both skuid and skgid pays for two get/put pairs per
-> packet.
->=20
-> When several CPUs transmit for the same socket, the f_ref cacheline would
-> bounce between them. It would also contend with fdget()/fput() from the
-> owning process's own threads.
->=20
-> The commit message doesn't mention this fast-path cost. A lockless check
-> would avoid writing shared memory on every packet: read f_cred under RCU,
-> then re-check sock->file after a read barrier.
->=20
-> > +	if (filp) {
-> > +		kuid_t skuid =3D filp->f_cred->fsuid;
-> > =20
-> > +		fput(filp);
->=20
-> [Severity: Medium]
-> Can this fput() end up dropping the final reference on the socket file?
->=20
-> flow_classify() runs with BH disabled. It uses rcu_dereference_bh(tp->roo=
-t)
-> and is reached from __dev_queue_xmit() or softirq. The problem case is wh=
-en
-> the owning task's close() runs between get_file_active() and this fput():
->=20
-> CPU0                              CPU1 (BH disabled)
->                                   flow_get_skuid()
->                                     get_file_active(&sock->file)
-> close(fd)
->   fput()
->     file_ref_put() /* not last */
->                                     fput(filp)
->                                       file_ref_put() /* last */
->                                       __fput_deferred()
->=20
-> Because in_interrupt() is true, __fput_deferred() skips task_work and
-> instead does:
->=20
-> 	if (llist_add(&file->f_llist, &delayed_fput_list))
-> 		schedule_delayed_work(&delayed_fput_work, 1);
->=20
-> The whole release chain
-> __fput()->sock_close()->__sock_release()->ops->release() then runs in the
-> shared delayed_fput kworker, not in the closing task. close() returns to
-> userspace before the socket is released, and its address and port stay
-> bound until the work runs.
->=20
-> Take a TCP socket with SO_LINGER: inet_release() passes sk_lingertime to
-> tcp_close(). Wouldn't tcp_close()->sk_stream_wait_close() then sleep insi=
-de
-> the delayed_fput worker, where no signal can interrupt it, and hold up
-> every other deferred fput behind it?
->=20
-> The same thing can happen inside __get_file_rcu(). On a pointer mismatch =
-it
-> calls fput() on a recycled, unrelated file from BH context:
->=20
-> 	if (file =3D=3D file_reloaded_cmp)
-> 		return file_reloaded;
->=20
-> 	fput(file);
-> 	return ERR_PTR(-EAGAIN);
->=20
-> That put could be the final one for someone else's file.
->=20
-> The previous lockless read never took a file reference, so it could never
-> become the final fput. Would a lockless approach work here instead? For
-> example, read f_cred under RCU, then re-check that sock->file is unchange=
-d
-> after an smp_rmb().
+A sun5i board (PocketCHIP) stopped scheduling during a long write to NAND. It
+still answered pings, but every sleep and timeout lasted forever. The tick
+was overdue and no timer interrupt was pending:
 
-PTAL at this finding
+  TMR0_CTRL 0x85, TMR0_INTV_VALUE 238271, TMR0_CUR_VALUE 1
 
-pw-bot: cr
+Tests on the unused timer 2 of the same SoC, with the register accesses of
+this driver, show how it gets there:
+
+ - The timer is stopped when its counter is at 1. Its interrupt is already
+   pending at this point.
+ - The next start has no effect, the timer does not count.
+ - The interrupt handler acknowledges the interrupt and programs the next
+   event. This start works, unless the interval of the start before it was
+   1. In that case the timer stays dead, with no interrupt left to recover
+   from it.
+
+An interval of 1 is what sun4i_clkevt_next_event() programs for the
+shortest event since commit d21808328225 ("clocksource/drivers/timer-sun4i:
+Advertise a real minimum delta"). The core asks for that event since commit
+d6e152d905bd ("clockevents: Prevent timer interrupt starvation"), which
+uses min_delta_ticks directly. Before that, min_delta_ns kept every event
+at 1 us or more, which is far above the limit at 24 MHz.
+
+Raise the minimum delta by one more tick, so that the shortest interval is
+2. The start after a stop at 1 still has no effect then, but the pending
+interrupt always recovers from it.
+
+Results for the sequence above, about 780000 runs each:
+
+  shortest interval 1: stopped at 1 in 31841 runs, dead in 31841
+  shortest interval 2: stopped at 1 in 32379 runs, dead in 0
+
+Fixes: d21808328225 ("clocksource/drivers/timer-sun4i: Advertise a real minimum delta")
+Cc: stable@vger.kernel.org # 7.1+
+Signed-off-by: Igor Klochko <igor.klochko@gmail.com>
+---
+
+Notes:
+Validation and text for this patch was AI assisted.
+
+    Tested the register sequence, on an R8 (PocketCHIP), timer 2, through /dev/mem.
+    Other SoCs that use this driver (A10, A23, V3s, F1C100s, D1) were
+    not tested.
+    
+    "Wait for pending reload before CTRL write" by Ondrej Jirman reports the same
+    symptom on an A13. Waiting for TMR0_RELOAD does not help in the sequence
+    above: 15393 of 15393 stops at 1 ended dead. The bit was never set when the
+    timer was stopped in my tests. So this may be a second problem, or the same
+    one.
+    https://ratatoskr.run/linux-sunxi/2026/07/17318628/t
+    
+    An alternative is one more start and stop in sun4i_clkevt_time_stop() when
+    the counter is at 1. It also gives 0 dead timers and avoids the start without
+    effect, but needs one more register read for every event.
+    
+    Kernels before 7.1, and the longterm branches up to 6.18.y as of today, do not
+    have d6e152d905bd and should not need this.
+
+ drivers/clocksource/timer-sun4i.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/clocksource/timer-sun4i.c b/drivers/clocksource/timer-sun4i.c
+index c2d04ab7c..9624b9ab3 100644
+--- a/drivers/clocksource/timer-sun4i.c
++++ b/drivers/clocksource/timer-sun4i.c
+@@ -207,8 +207,13 @@ static int __init sun4i_timer_init(struct device_node *node)
+ 	/* clear timer0 interrupt */
+ 	sun4i_timer_clear_interrupt(timer_of_base(&to));
+ 
++	/*
++	 * A timer that is stopped when its counter is at 1 does not count
++	 * after the next start. The pending interrupt gets it going again, but
++	 * not if that start had an interval of 1. So never program less than 2.
++	 */
+ 	clockevents_config_and_register(&to.clkevt, timer_of_rate(&to),
+-					TIMER_SYNC_TICKS + 1, 0xffffffff);
++					TIMER_SYNC_TICKS + 2, 0xffffffff);
+ 
+ 	/* Enable timer0 interrupt */
+ 	val = readl(timer_of_base(&to) + TIMER_IRQ_EN_REG);
+
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+-- 
+2.98.0
+
