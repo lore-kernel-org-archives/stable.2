@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798511503;
-	b=ICifrzWtVPuh9YIu/Yn0z1ZV9VARl0inliVHpHb53rQ7RJTYug8xUVlhqMw8ija9sZNO
-	 WKYEJuq6UVhvjaso69Ip+3S/sE9eUZKrr2GocI+WMb1MDNvMZJ8hG/IgBYIezGcSKWyFs
-	 NK+pJ48Z3Zvk2gr7Y4dFctqQpey+vWrH1rnzNQ1xrNc3T4FLLvumVLWib7vqeomFfRRMh
-	 P2JkY6WsiuHO1HwksxnPkXYPtspq6m05+VCZFteQOkBkbNgiGtfd6ei9WRvlv/XQ18K1M
-	 e1qwT9vT44ctk9htt7aO2z21O8aF2pLJh1d9QZMug82OaA4QrZxf5th6gh+uGucwpiw==
+	t=1798511505;
+	b=IcdZz8oMOTlgPp9HzExlQN4mL4rAKTrUdOPWVTPSsn4P++53KzlQ+LjsWW25rOMr8JdA
+	 fDlI2r0b/+EJS3puobwZTv1iiZL/MJUlDTTrLAUgbbt/WCm8s9f5FbHEhvTMn1pfcGlou
+	 hdkmOBqx1W3e3rTPJyd890Vu6ZuZF43xdVyrGrTqd+jylGnuxVZ7D35O246LH3RWurq3P
+	 +FAl5QlYX0qtQ5VsjCI84DV23DraK8GnuBxoij5n9UHVDk8QGNDKo9miqhwO+UVr+a6l7
+	 sfahnWg7FZrHwJN47h2dHZwS7si2e4Rq/tIZqPJmF5RukzxfsmqKYGuG640wLQ9EJoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798511503;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798511505;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=dg5uZo07pN5UKGoXErqis66hkquHsj2qDx1OPdwMZFA=;
-	b=zgXLSev+qQqD7Nw2aEnhw19xMnu5MlcxXL4ip8AXfzRmw4XPM9nCGEE6L7Xf0QGp6YuR
-	 D1AX/agJbTj6FBDRz7rFwLCaZLU8f5Gxu7ax3Zqah7myVfja/v4iIonduNV8fCuPwp4Cv
-	 BHeK/IttcggEitsRXzBV2poqPECnkKtByyKeo/nKToRb+6VoP7JhDfxxqoeCyefP8tgqa
-	 uH4ItBQFE5uQEuN6qjAfGG5M0cXeVE3fx5Vluwc61L6QXKJuI9Ihxh0Tow4Y0ByqfbSQl
-	 f5RHqaMGGs5h7hBdjl0Cvg5yzOjhklY3VC/LvD39Sl6213iWVOugQ53xQEw2ui2aGzQ==
+	bh=yn3jC1Dq2yv1+dEUzGJuc2tEuqjJIaSKv0zSjCkSX2s=;
+	b=vFhzWreWQRLcaIbv/siVeLCsqEOXj75SpdvwcEHnIugnZb6+l2yFo0U07beeEyDATjmE
+	 i5bp10BiFPC5Kmm6KyJ8Rb+jMTX+8hoLD/hqUFKvsmuoY+fXzog9hym2yUPDcUbtPRa4N
+	 FSfqVpk0/lQgm/ufrbAi5C7Zm9fjgioVqXYLs7yXucJR3p/gG6oLy+K7++LQB2tXPcFlH
+	 C2jDAtiaqaV/hTvASgoG8Auglr7b4OljNXzR8LfSrxBRLDU+vhxCbIX2c5bS0mo83Mz8Q
+	 6obyZMtYkwLFeEOOnknhS96CZpnPZnG1sUp+EzIdL9RGVTM66HsUXeW5F1oyN14Ypcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dBx9ur1j;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eEDC2ABi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7116606A69B;
-	Tue, 29 Dec 2026 02:31:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA122606A6A4;
+	Tue, 29 Dec 2026 02:31:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dBx9ur1j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 586B01F000DC;
-	Tue, 29 Dec 2026 02:31:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eEDC2ABi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B37971F00ACA;
+	Tue, 29 Dec 2026 02:31:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798511503;
-	bh=dg5uZo07pN5UKGoXErqis66hkquHsj2qDx1OPdwMZFA=;
+	s=k20260515; t=1798511504;
+	bh=yn3jC1Dq2yv1+dEUzGJuc2tEuqjJIaSKv0zSjCkSX2s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dBx9ur1j3n4UqzyeohOtjZEmEChQvFkuTXDZiYXwZ6bvFdM0Ivv2oyBnlevfhUjIZ
-	 y6w3b43Uq2wBwCgvp71lUkk5RpxMos7eN2Y5tiQvWyJ8ie5g3MfjBqKLoXwAoVnhcN
-	 wtmPFZ6Jnp0XfUZK7PRblY/gd90pd/77BBzFahUNIO49RXhuU8lMQI7MfPYgY6J2Pj
-	 5EI+sbytPJabqr9ZL/ZUstBAUoI6z4uAvTL7Hh1KPnqgLc2ggjpd/5w296+tVhkiSu
-	 Cv97FfUtiKvZnd2BNjj8GePkJfIhu9OmsvR3koZFEGOMEN0gUYAM/X7/ZshKIFS6Di
-	 igslUCb90YgLw==
+	b=eEDC2ABikqviiHvVqO1ichdrzlmyctqFIUu8Fw/3PToWRqDbVztGnFywe0t61K6PH
+	 T3ROt4nLVToVQB7XeEqqBuoeGIqZ+t36PV13j5WNIK8al6sOgvnywxXGB/NXecgj6n
+	 s378WnrFHFdaJbQCoi3Eh7M5yhJ7bvlRXRFbdaE8FibdI0PtoMmOCuEVWqvp4Sp1wd
+	 G7SLDHn3tL8Ufeo1hVyrtPqHGNwQCeZ893mD6PPO8Diyqx8SESyR490gCobG+Uoafb
+	 CJpVfNeD0ZVVcjo1ZyHeiGR31Mk6x8uMTstzhAqQibto/R+nMYFmEgw9layf7B3ilh
+	 KHEz289Eu90fQ==
 From: Chao Yu <chao@kernel.org>
 To: jaegeuk@kernel.org
 Cc: linux-f2fs-devel@lists.sourceforge.net,
 	linux-kernel@vger.kernel.org,
 	Chao Yu <chao@kernel.org>,
-	syzbot+8a7eea50810efde15b0a@syzkaller.appspotmail.com,
+	syzbot+467d56faa7809a907f05@syzkaller.appspotmail.com,
 	stable@vger.kernel.org
-Subject: [PATCH v2 5/6] f2fs: fix to avoid dropping dirty node cache on footer check failure
-Date: Tue, 29 Dec 2026 02:31:36 +0000
-Message-ID: <20261229023131.2696015-11-chao@kernel.org>
+Subject: [PATCH v2 6/6] f2fs: fix to deny write access on quota file during quota_on
+Date: Tue, 29 Dec 2026 02:31:37 +0000
+Message-ID: <20261229023131.2696015-12-chao@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 In-Reply-To: <20261229023131.2696015-7-chao@kernel.org>
 References: <20261229023131.2696015-7-chao@kernel.org>
@@ -65,111 +65,192 @@ Content-Transfer-Encoding: 8bit
 
 From: Chao Yu <chao@kernel.org>
 
-syzbot reported hung tasks in f2fs_issue_checkpoint():
+syzbot reported a reference count leak and kernel BUG in f2fs_put_super()
+during unmount:
 
-  INFO: task f2fs_writeback-:1649 blocked for more than 60 seconds.
-  Call Trace:
-   <TASK>
-   rwsem_down_write_slowpath+0x509/0x1820
-   down_write+0x1ab/0x1e0
-   f2fs_down_write_trace+0xaf/0x320
-   f2fs_issue_checkpoint+0x393/0x5b0
-   f2fs_balance_fs_bg+0x4c8/0xe10
-   f2fs_write_node_caches+0xd1/0x360
-   f2fs_cache_writeback_kthread+0x4c4/0x910
-   </TASK>
+  F2FS-fs (loop3): detect filesystem reference count leak during umount, type: 2, count: -1, err: -5, cp_err: 1
+  kernel BUG at fs/f2fs/super.c:2084!
 
-This happens as follows:
+F2FS_DIRTY_QDATA (type 2) is incremented in inode_add_dirty_blocks() and
+decremented in inode_sub_dirty_blocks() conditionally on IS_NOQUOTA(inode)
+(S_NOQUOTA). This issue is a race between quotactl(Q_QUOTAON) and a
+concurrent userspace write on the same external quota file (other files
+are unaffected, and hidden quota sysfiles are not exposed to userspace).
 
-Thread A (repro)                       Thread B (f2fs_writeback)
-- open("./file1", O_CREAT)
- - f2fs_create
-  - f2fs_new_inode_cache               (nid=10, dirty, uptodate, NEW_ADDR)
-  - f2fs_mark_inode_dirty_sync         (set FI_DIRTY_INODE, in DIRTY_META)
-- ioctl(".", FS_IOC_SETFLAGS)          (set FS_DIRSYNC_FL on parent dir)
-- ftruncate(fd)
- - f2fs_setattr
-  - __get_node_cache(nid=10)
-   - read_node_cache                   (LOCKED_CACHE -> goto entry_hit)
-   - f2fs_sanity_check_node_footer
-    : injects FAULT_INCONSISTENT_FOOTER on dirty in-memory node cache
-    : returns -EFSCORRUPTED -> goto out_err
-   - f2fs_drop_cache_dirty             (clear uptodate & dirty on nid=10)
-   : cp_error is NOT set; nid=10 still has NEW_ADDR and FI_DIRTY_INODE
-- unlink("./file1")
- - f2fs_unlink
-  - f2fs_sync_fs                       (IS_DIRSYNC(dir))
-   - f2fs_issue_checkpoint             (lock gc_lock, cp_global_sem)
-    - f2fs_write_checkpoint
-     - block_operations
-      : F2FS_DIRTY_IMETA > 0
-      - f2fs_sync_inode_meta
-       - f2fs_update_inode_cache
-        - read_node_cache              (!uptodate, NEW_ADDR -> -ENOENT)
-        : returns without clearing FI_DIRTY_INODE
-      : loops forever on goto retry_flush_quotas while holding gc_lock
-                                       - f2fs_cache_writeback_kthread
-                                        - f2fs_write_node_caches
-                                         - f2fs_balance_fs_bg
-                                          - f2fs_issue_checkpoint
-                                           (wait for gc_lock, hung!)
+f2fs_quota_on() flushes dirty pages via filemap_fdatawrite()/fdatawait()
+and calls dquot_quota_on() without preventing concurrent userspace writes
+to that external quota file across the S_NOQUOTA transition:
 
-The same drop can also occur without fault injection if a corrupted image
-cross-references a dirty node nid with a mismatched node_type on cache
-hit, causing out_err to drop the innocent dirty node cache.
+Thread A (quota_on on quota_file)      Thread B (write on same quota_file)
+- f2fs_quota_on(quota_file)
+ - filemap_fdatawrite
+ - filemap_fdatawait
+                                       - vfs_write / page_mkwrite
+                                        - f2fs_dirty_data_folio
+                                         - inode_add_dirty_blocks
+                                          : S_NOQUOTA is not set yet
+                                          : F2FS_DIRTY_DATA += 1
+ - dquot_quota_on
+  - dquot_load_quota_inode
+   - vfs_setup_quota_inode             (set S_NOQUOTA)
+   - dquot_load_quota_sb
+    - sync_filesystem
+     - f2fs_write_cache_pages
+      - inode_sub_dirty_blocks
+       : IS_NOQUOTA(inode) is now true
+       : F2FS_DIRTY_QDATA -= 1         (drifts to -1)
+- umount
+ - f2fs_put_super
+  : F2FS_DIRTY_QDATA == -1 -> kernel BUG!
 
-An entry under writeback has a similar issue: it's clean, but if its
-uptodate flag is cleared, next lookup will read it again, then
-f2fs_bio_add_cache() resets entry->next_entry, which still links the entries
-of the inflight write bio, so that writeback of the rest entries will never
-be finished.
+Conversely, if a concurrent write on the same external quota file dirties
+a folio after S_NOQUOTA is set and sync_filesystem() completes (or when
+dquot_load_quota_sb() fails before flushing), before
+vfs_cleanup_quota_inode() clears S_NOQUOTA on an error path, it increments
+F2FS_DIRTY_QDATA and fails to decrement it when cleaned afterwards,
+driving F2FS_DIRTY_QDATA positive:
 
-Fix this by:
-- Skipping FAULT_INCONSISTENT_FOOTER injection on node caches which are dirty
-  or under writeback in f2fs_sanity_check_node_footer().
-- Only clearing uptodate on entries which are neither dirty nor under
-  writeback at out_err in __get_node_cache(), instead of dropping a dirty
-  node cache entry.
+Thread A (quota_on on quota_file)      Thread B (write on same quota_file)
+- f2fs_quota_on(quota_file)
+ - dquot_quota_on
+  - dquot_load_quota_inode
+   - vfs_setup_quota_inode             (set S_NOQUOTA)
+   - dquot_load_quota_sb
+    - sync_filesystem
+                                       - vfs_write / page_mkwrite
+                                        - f2fs_dirty_data_folio
+                                         - inode_add_dirty_blocks
+                                          : IS_NOQUOTA(inode) is true
+                                          : F2FS_DIRTY_QDATA += 1
+    - check_quota_file                 (returns -EINVAL)
+   - vfs_cleanup_quota_inode           (clear S_NOQUOTA)
+                                       - writeback / evict
+                                        - inode_sub_dirty_blocks
+                                         : IS_NOQUOTA(inode) is false
+                                         : F2FS_DIRTY_QDATA stays +1
 
-Reported-by: syzbot+8a7eea50810efde15b0a@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=8a7eea50810efde15b0a
-Fixes: 1788971e0bfa ("f2fs: introduce FAULT_INCONSISTENT_FOOTER")
-Fixes: 5b86eab84ac8 ("f2fs: fix to clear dirty flag on folio in error path")
+F2FS_QUOTA_DEFAULT_FL, which includes the immutable flag, is only set after
+quota is on. Fix this by setting it before flushing dirty pages, and restore
+it if quota_on fails. Still set it once quota is on, as it may be cleared by
+chattr before S_NOQUOTA is set.
+
+Also let quota_on fail w/ -ETXTBSY if the file is opened for write already.
+If an open which has passed the immutable check in may_open() increases
+i_writecount after that, its write() and truncate() will still fail w/ -EPERM,
+as they check the immutable flag under inode_lock.
+
+Fixes: 2c8a4a282334 ("f2fs: expose quota information in debugfs")
+Reported-by: syzbot+467d56faa7809a907f05@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=467d56faa7809a907f05
 Cc: stable@vger.kernel.org
 Signed-off-by: Chao Yu <chao@kernel.org>
 ---
 v2:
-- handle node cache under writeback as well, add one more Fixes tag.
+- set immutable flag before flushing dirty pages instead of changing
+  i_writecount, and restore it if quota_on fails.
 
- fs/f2fs/node.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ fs/f2fs/super.c | 57 ++++++++++++++++++++++++++++++++++++++-----------
+ 1 file changed, 45 insertions(+), 12 deletions(-)
 
-diff --git a/fs/f2fs/node.c b/fs/f2fs/node.c
-index 49cb52b87b1a..b00b5d6153ca 100644
---- a/fs/f2fs/node.c
-+++ b/fs/f2fs/node.c
-@@ -1581,7 +1581,9 @@ int f2fs_sanity_check_node_footer(struct f2fs_sb_info *sbi,
- 	default:
- 		break;
- 	}
--	if (time_to_inject(sbi, FAULT_INCONSISTENT_FOOTER))
-+	if (!f2fs_cache_test_dirty(entry) &&
-+	    !f2fs_cache_test_writeback(entry) &&
-+	    time_to_inject(sbi, FAULT_INCONSISTENT_FOOTER))
- 		goto out_err;
- 	return 0;
- out_err:
-@@ -1643,7 +1645,9 @@ static struct f2fs_cached_block *__get_node_cache(struct f2fs_sb_info *sbi, pgof
- 	if (!err)
- 		return entry;
- out_err:
--	f2fs_drop_cache_dirty(entry);
-+	/* the entry can not be reread until it is persisted */
-+	if (!f2fs_cache_test_dirty(entry) && !f2fs_cache_test_writeback(entry))
-+		f2fs_cache_clear_uptodate(entry);
- out_put_err:
- 	/* ENOENT comes from read_node_folio which is not an error. */
- 	if (err != -ENOENT)
+diff --git a/fs/f2fs/super.c b/fs/f2fs/super.c
+index 30f5043ba741..bce0de2726ce 100644
+--- a/fs/f2fs/super.c
++++ b/fs/f2fs/super.c
+@@ -3575,10 +3575,21 @@ static int f2fs_quota_sync(struct super_block *sb, int type)
+ 	return ret;
+ }
+ 
++static void f2fs_update_quota_file_flags(struct inode *inode,
++					 unsigned int flags)
++{
++	struct f2fs_inode_info *fi = F2FS_I(inode);
++
++	fi->i_flags = (fi->i_flags & ~F2FS_QUOTA_DEFAULT_FL) | flags;
++	f2fs_set_inode_flags(inode);
++	f2fs_mark_inode_dirty_sync(inode, false);
++}
++
+ static int f2fs_quota_on(struct super_block *sb, int type, int format_id,
+ 							const struct path *path)
+ {
+ 	struct inode *inode;
++	unsigned int old_flags;
+ 	int err = 0;
+ 
+ 	/* if quota sysfile exists, deny enabling quota with specific file */
+@@ -3598,27 +3609,51 @@ static int f2fs_quota_on(struct super_block *sb, int type, int format_id,
+ 
+ 	inode = d_inode(path->dentry);
+ 
++	/*
++	 * Make the file immutable before flushing dirty pages, so that no one can
++	 * dirty it while S_NOQUOTA is being changed.
++	 */
++	inode_lock(inode);
++
++	/* do not disturb existing writer, e.g. mmap write gets SIGBUS */
++	if (atomic_read(&inode->i_writecount)) {
++		inode_unlock(inode);
++		err = -ETXTBSY;
++		goto out;
++	}
++
++	old_flags = F2FS_I(inode)->i_flags & F2FS_QUOTA_DEFAULT_FL;
++	f2fs_update_quota_file_flags(inode, F2FS_QUOTA_DEFAULT_FL);
++
++	/* either we see the racing writer, or it sees the immutable flag */
++	smp_mb();
++	if (atomic_read(&inode->i_writecount)) {
++		f2fs_update_quota_file_flags(inode, old_flags);
++		inode_unlock(inode);
++		err = -ETXTBSY;
++		goto out;
++	}
++	inode_unlock(inode);
++
+ 	err = f2fs_quota_convert_inline(inode);
+ 	if (err)
+-		goto out;
++		goto out_restore;
+ 
+ 	err = filemap_fdatawrite(inode->i_mapping);
+ 	if (err)
+-		goto out;
++		goto out_restore;
+ 
+ 	err = filemap_fdatawait(inode->i_mapping);
+ 	if (err)
+-		goto out;
++		goto out_restore;
+ 
+ 	err = dquot_quota_on(sb, type, format_id, path);
+-	if (err)
+-		goto out;
+-
++out_restore:
++	/* it may be changed by chattr before S_NOQUOTA is set */
+ 	inode_lock(inode);
+-	F2FS_I(inode)->i_flags |= F2FS_QUOTA_DEFAULT_FL;
+-	f2fs_set_inode_flags(inode);
++	f2fs_update_quota_file_flags(inode, err ? old_flags :
++						F2FS_QUOTA_DEFAULT_FL);
+ 	inode_unlock(inode);
+-	f2fs_mark_inode_dirty_sync(inode, false);
+ out:
+ 	F2FS_SB(sb)->umount_lock_holder = NULL;
+ 	return err;
+@@ -3641,10 +3676,8 @@ static int __f2fs_quota_off(struct super_block *sb, int type)
+ 		goto out_put;
+ 
+ 	inode_lock(inode);
+-	F2FS_I(inode)->i_flags &= ~F2FS_QUOTA_DEFAULT_FL;
+-	f2fs_set_inode_flags(inode);
++	f2fs_update_quota_file_flags(inode, 0);
+ 	inode_unlock(inode);
+-	f2fs_mark_inode_dirty_sync(inode, false);
+ out_put:
+ 	iput(inode);
+ 	return err;
 -- 
 2.49.0
 
