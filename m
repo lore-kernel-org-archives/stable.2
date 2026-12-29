@@ -1,76 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.223
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798535342;
-	b=MSMqHW4HWe8lXXar7vpWW0iQUAWEuiYM28o015yPCwMbXupdqpc0sxr8weCR+GFyqwFo
-	 y6yOIBd9CsSImNVLVWlDjZVMM22yfrflJZBsdUY94f58usNcsPRo+yB3a4VP8Vidf78a8
-	 Qc2lE2t/C/J1nkVDvrs7UetYzi7npzI3uCx5MeGH7/ubzZO3N8h1oOsTXCxYW4KqFp8J2
-	 2oNod2ZodctnrEpsFP4wTLO1UF8aHFah3zR7sKlHum8Ane0yrHjaQsEa0pWQy2wIFIzhs
-	 cyQuuD59TRHH3SCb5Sl9+zGiwv62ApX0tlN662V65GhynIi+XgkVBWnwRWX/HlOTkwg==
+	t=1798535563;
+	b=e2hUrt5G+9y3rG5YfBR1brct5oITdl40SA9ArOzHFDFZUW/SaRsTNs/1qNwq5l+vCkzk
+	 XvGHNtjkkNjmVgWRbOwuNKaSJ70m/tHlOewK/tjwYBIjacwjDJdh0JatmafuaoSkq0THF
+	 /fxBwj+ZIGznKuOMDpunH2cuk/0hZA86/WKPRYKlPUnuTVpvUhhiTT6SW5ZH4GJAtH6Iv
+	 nfUlvT0+GJqe8tvZaLdfhXpW+WvJn2YJt7PWsw251zsM7hYYUEI8nQTZ2Nc1NsBCkMKq5
+	 91ik7kAUA20VY0nlpyjE1BDdca153wRJoMAvpPNYl1H8Sixj+FKBAVo8/4kzoIrywuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798535342;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=4IDWVJ5nwZ+SzVW/O2szwBZvneuaM7YXh2YDZd+W8Is=;
-	b=hYbpW+tkqcArHJH3a1O/P1GDJmT904jf3jcWeq3J40hQmKne6fZuEw7WwM6b3UDcrRPv
-	 +tMUIxImZVykaXB8/Hb4kGlFMHJSK9LhOQ0hTPWD+i0L1HRXd3e2L6eKs2iTdZiwaoaTJ
-	 ghEXtIQbzQRTLiDQ0fZfaM7Yx4R61wrrCZaiHYwnrQqP4G2tVMiZw7XhfgdAFz6+gekLV
-	 jR9TyufCR1DoGcuwZCeAeHUBmns00imCey9LXg2NrjdsX+tIAzdmCDQpxYKF6CeueNCYX
-	 fPkjrX4FJYec+xJJgDYfaEts++j6MazmhF9ZptFzNgkoeHTWhEOaFLS8DjAxdWupq6w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798535563;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=1Z6zm5+CGa29RPwGI9HVEsD96lG51Xbrz235NeP7jbA=;
+	b=1rl4dnCk99bifX8yk/tdXGpJAjzlTIEa91zzTOtNwGcdoDVvESLyLPDi/2NKwl/Rdm3e
+	 coOF9j5DfsGYOtOlSKLRq4kKndWCHwToh6MVOalpATLn6cOgQ+gXGwTOm80LyAtFEMz4J
+	 XIMjM9/EEXqyUutPNqz9CRa7unko6yyvW2peAg0eu6BaUvbQCjJdWfmvAmUX4Inr/ZcKv
+	 QY45LrCiFc3pydo5hYVRzFJLBgUHM24p3e1xuj5mLnsk0mAAkVPWySEILMLF6bBJvvpEU
+	 7eSht4Jt3Tu5xoPGnrcgK4xpT3T1IIM09OlE3oCzSV9qe4UCGUtPH/ar/3j3TShK0FA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=B4whC6xk;
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=0BaeDYlB;
+	arc=none smtp.remote-ip=113.46.200.223
+Received: from canpmsgout08.his.huawei.com (canpmsgout08.his.huawei.com [113.46.200.223])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0BFB606A31F;
-	Tue, 29 Dec 2026 09:09:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0BFB606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0429606A335;
+	Tue, 29 Dec 2026 09:12:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0429606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=B4whC6xk
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798535343; x=1830071343;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=4IDWVJ5nwZ+SzVW/O2szwBZvneuaM7YXh2YDZd+W8Is=;
-  b=B4whC6xklEGz1y/pCKS0Q/KCSTRdPXqou4S3GECpza7KIe15xahJULUI
-   c5CHSWR2jGPuAeOHYAqXnvhwMFFq4sxMt/kWkn3ydcoAINnQi6U2YlaH5
-   NW+2jtJDVm4lzFK8NasMGUuc1z1jP2OlGBYhpgSTuXHBzSU654hPxDHPJ
-   u5jGS7fMB97Y41/x7tAp4a7vcAlRByejrX0O74GKHqhyhG+AMxmkfymvo
-   E2GVOvZqiZsKzdWdfjIDlqK5Cv+IEi+60fifPqqMkjnF+xUUkuQxs+yYI
-   1ZZlB3JTUHlHkqXG67j/PUlJI/GBV/PgjRC7iR7q2Hhg55VdD6Y7umU9Q
-   g==;
-X-CSE-ConnectionGUID: bFKRgFsRQ96jZjanticemA==
-X-CSE-MsgGUID: bIhhmFNlQNyXAsrvZQU7Qg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7467359"
-X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
-   d="scan'208";a="7467359"
-Received: from fmviesa002.fm.intel.com ([10.60.135.142])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 01:09:02 -0800
-X-CSE-ConnectionGUID: 973byx0pSXe3cb1KH7J64Q==
-X-CSE-MsgGUID: r8QqbzMTQeu2b0DwKljFbw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
-   d="scan'208";a="17077565"
-Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.230])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 01:08:59 -0800
-Date: Tue, 29 Dec 2026 11:08:57 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Sasha Levin <sashal@kernel.org>
-Cc: Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>, linux-gpio@vger.kernel.org,
-	Kent Gibson <warthog618@gmail.com>, stable@vger.kernel.org
-Subject: Re: [PATCH] gpiolib: set desc->gdev before the device is added to
- gpio_devices
-Message-ID: <azN4qaUddhx-5WD0@ashevche-desk.local>
-References: <20261228165332.448997-1-sashal@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=0BaeDYlB
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=1Z6zm5+CGa29RPwGI9HVEsD96lG51Xbrz235NeP7jbA=;
+	b=0BaeDYlB/xBBmkj3dsAvx4kB0pP7G2aCIVbc0/HednHtRSbMAq6Aw6bNHdkSJNL6/xvkUDdnq
+	s88k/GaMfGXEoY5++gr7aEEzV170D0Qchc56eZu5Mk8C9yNBmeINM8eY2pGjuzA54kzBqU9nt8u
+	XWeTzYzBzjECd1Nn4J2G0aY=
+Received: from mail.maildlp.com (unknown [172.19.163.15])
+	by canpmsgout08.his.huawei.com (SkyGuard) with ESMTPS id 4jz6r06NRSzmV7y;
+	Tue, 29 Dec 2026 17:10:40 +0800 (CST)
+Received: from dggpemr500005.china.huawei.com (unknown [7.185.36.108])
+	by mail.maildlp.com (Postfix) with ESMTPS id 3252E4059C;
+	Tue, 29 Dec 2026 17:12:28 +0800 (CST)
+Received: from whupemq100015.china.huawei.com (7.152.185.230) by
+ dggpemr500005.china.huawei.com (7.185.36.108) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Tue, 29 Dec 2026 17:12:27 +0800
+Received: from [10.174.177.171] (10.174.177.171) by
+ whupemq100015.china.huawei.com (7.152.185.230) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Tue, 29 Dec 2026 17:12:26 +0800
+Message-ID: <0fa04f85-3953-4969-972d-7c327c249f44@huawei.com>
+Date: Tue, 29 Dec 2026 17:12:25 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -80,44 +66,92 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261228165332.448997-1-sashal@kernel.org>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3] ubi: fix out-of-range pread()/pwrite() in volume cdev
+To: Ziheng Wei <zihengw03@163.com>, Richard Weinberger <richard@nod.at>,
+	Miquel Raynal <miquel.raynal@bootlin.com>, Vignesh Raghavendra
+	<vigneshr@ti.com>
+CC: <linux-mtd@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
+	<stable@vger.kernel.org>
+References: <20261229083231.2224698-1-zihengw03@163.com>
+From: Zhihao Cheng <chengzhihao1@huawei.com>
+In-Reply-To: <20261229083231.2224698-1-zihengw03@163.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: kwepems500002.china.huawei.com (7.221.188.17) To
+ whupemq100015.china.huawei.com (7.152.185.230)
 
-On Mon, Dec 28, 2026 at 11:53:32AM -0500, Sasha Levin wrote:
-> Reading /sys/kernel/debug/gpio while a GPIO chip is being registered can
-> crash with a NULL pointer dereference:
+
+
+在 2026/12/29 16:32, Ziheng Wei 写道:
+> vol_cdev_read() treats only *offp == vol->used_bytes as EOF, and
+> vol_cdev_direct_write() does not check *offp >= vol->used_bytes at all.
+> vol_cdev_llseek() uses fixed_size_llseek(), but pread64()/pwrite64()
+> can pass *offp > vol->used_bytes. The following clamp then underflows
+> count because count is size_t:
 > 
->   KASAN: null-ptr-deref in range [0x0000000000000558-0x000000000000055f]
->   RIP: 0010:__srcu_check_read_flavor+0x61/0x2e0
->   Call Trace:
->    gpiolib_seq_show+0x56e/0x890
->    seq_read_iter+0x45d/0xb10
->    seq_read+0x1ff/0x2e0
->    full_proxy_read+0x103/0x1a0
->    vfs_read+0x18c/0x900
+> 	if (*offp + count > vol->used_bytes)
+> 		count = vol->used_bytes - *offp;
 > 
-> gpiochip_add_data_with_key() adds the new device to gpio_devices first
-> and sets desc->gdev later, in the loop that initializes the line
-> directions. The list is walked under SRCU only, so a reader can find the
-> device in between and gpiolib_dbg_show() dereferences the NULL
-> desc->gdev. The reader dies inside the SRCU read section, so the next
-> gpiochip_remove() hangs. A write to /sys/class/gpio/export can crash too.
+> The oversized read or write walks past the volume, and
+> ubi_eba_read_leb()/ubi_eba_write_leb() index
+> vol->eba_tbl->entries[lnum] with an out-of-range lnum.
 > 
-> Set desc->gdev right after the descriptors are allocated.
+> Treat *offp >= vol->used_bytes as EOF (returning 0) in vol_cdev_read().
+> In vol_cdev_direct_write(), return 0 for count == 0 and -ENOSPC for
+> non-zero writes when *offp >= vol->used_bytes, matching mtdchar_write()
+> and blkdev_write_iter().
 > 
-> Found while analysing a report from slockdep, a static lock-order checker.
-
-> Fixes: e348544f7994 ("gpio: protect the list of GPIO devices with SRCU")
-
-> Fixes: fa17f749ee5b ("gpiolib: unify two loops initializing GPIO descriptors")
-
-It seems to me that the code is plain revert of the above. Can we make it clear?
-
--- 
-With Best Regards,
-Andy Shevchenko
-
+> Found by LLM-assisted static analysis.
+> Compile-tested with W=1 on x86_64; earlier v2 was tested in QEMU with
+> KASAN and lockdep using nandsim and UBI_VOL_PROP_DIRECT_WRITE prior to
+> dropping the redundant clamp rewrite; not tested on real hardware.
+> 
+> Fixes: 801c135ce73d ("UBI: Unsorted Block Images")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ziheng Wei <zihengw03@163.com>
+> ---
+> v2 -> v3:
+> - Drop the two redundant '*offp + count > vol->used_bytes' clamp
+>    rewrites and the corresponding commit-message sentence to keep the
+>    change minimal (rw_verify_area() already guards '(loff_t)(pos + count)
+>    < 0' on the VFS path), as suggested by Zhihao Cheng.
+> - v2: https://lore.kernel.org/r/20261227144504.2042860-1-zihengw03@163.com
+> 
+> v1 -> v2:
+> - In vol_cdev_direct_write(), return -ENOSPC (instead of 0) for
+>    non-zero writes at or past vol->used_bytes, while keeping return 0
+>    for count == 0 (reported by Sashiko AI review).
+> - v1: https://lore.kernel.org/r/20261227095120.1925434-1-zihengw03@163.com
+> 
+>   drivers/mtd/ubi/cdev.c | 7 ++++++-
+>   1 file changed, 6 insertions(+), 1 deletion(-)
+Reviewed-by: Zhihao Cheng <chengzhihao1@huawei.com>
+> 
+> diff --git a/drivers/mtd/ubi/cdev.c b/drivers/mtd/ubi/cdev.c
+> index 8dd005ef376b..df949a163b86 100644
+> --- a/drivers/mtd/ubi/cdev.c
+> +++ b/drivers/mtd/ubi/cdev.c
+> @@ -189,7 +189,7 @@ static ssize_t vol_cdev_read(struct file *file, __user char *buf, size_t count,
+>   		ubi_err(vol->ubi, "damaged volume, update marker is set");
+>   		return -EBADF;
+>   	}
+> -	if (*offp == vol->used_bytes || count == 0)
+> +	if (*offp >= vol->used_bytes || count == 0)
+>   		return 0;
+>   
+>   	if (vol->corrupted)
+> @@ -264,6 +264,11 @@ static ssize_t vol_cdev_direct_write(struct file *file, const char __user *buf,
+>   	if (vol->vol_type == UBI_STATIC_VOLUME)
+>   		return -EROFS;
+>   
+> +	if (count == 0)
+> +		return 0;
+> +	if (*offp >= vol->used_bytes)
+> +		return -ENOSPC;
+> +
+>   	lnum = div_u64_rem(*offp, vol->usable_leb_size, &off);
+>   	if (off & (ubi->min_io_size - 1)) {
+>   		ubi_err(ubi, "unaligned position");
+> base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
 
