@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798548901;
-	b=zwJ02QEzwugVY4UlfwpSbnqB69bg1h2LNFi0QiP7JdOYghLJj7VJPC4KnZ9gQ3PYtRSZ
-	 aZFsD8ERD3xqMw6rIjTmAuaDpsh5bUctAmx1hXMo3SurUTxwU7EyCmHRmO0XuGCqMb6ji
-	 31/MvOQJKMu/lwxFsAkWTpPsTMVQsQvHmUttyU8jAJGwOJacjrRxU9TFLEiBqiMmmat1b
-	 1jBcxbpQFg9TJQuXnQEqcJQ6tPoz7FJg0cXPG0rJG+28TgnPbE2TSIMLsMsj1X+hlRgqP
-	 4G+qvqWK359JKcikkMrDdGXRACLYP1t8SEHkiPHVdMV3JLGqj4uMpR7jSXeug7x0OEQ==
+	t=1798548928;
+	b=ggeyws4B6HWQC8L7oaE2o8OkiqkqMd/47p2zI84tjZ4H/eq+9Fq+X07HxOBId3ffM44L
+	 yG62cOJ79qCyCIjRCPyVooJILQIuSgh9c56x68DfQipnOjDLtcgh6le+ILzyziY3/TnEN
+	 FNgPnleou0sPOfRMkeV3GDto0tXnEMGHdH4UD6O63cqCViU3d+wCBWoK76pOXyWpuhFng
+	 lA/479cV2OqwUL20Kdw+l2phU9Nygu1mc5oX7cD7ifYIWXKHSi8hS7wVM9DsG1RSrpCWh
+	 98jBSUAQGhhDjwDxajolcdR4ROfJCj48aJr20hPc+CVWCpoCvtLsflO0CKcQN/mRazg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798548901;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798548928;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=4y3mc/eXTmO6yfBA5VrZO2UgZ3APB4PJphmADf8cAR4=;
-	b=vcdiyRBOMLLG6Epbc7+1rytad64rTn0HTnC33/sPBtnsEXeM5uLbjvGh8iBt/nnSQ1oP
-	 ljHdJ3+DgSWCqFZtTHYR9fz31usPx9jNzpLl12EqewjjQvcZ53NsnAwNraNPr2LDI/hJS
-	 umoAk+Edome7++wIoKpXP76MzvFK3h9HyZ5CscP4cfPJfMA+z8KP2/civPbhtp4LfYEap
-	 o6U1CFHJOIhUGT6rE5xNnHD0bT6VfIsfBYsCyfChICltidfti7ZEkCtknFMxaFtw0GT8M
-	 fJEFWwG9UhmKpi86ba7TX9ddzpgoj3OfvkPg8SrRqeypJ0n5R7mM2NfC5KNANRDrTVw==
+	bh=uw9f51stt/CguhjQcdfaw1r/RjxIrUqfnz/ymi8YIJc=;
+	b=wURxIbCws0xqesqpxNG+TVYHUw/wM2swuYN0ihrk7rpGHiLZs7D2qVwpbiABiyMnMg6R
+	 hzLnW6vHRIcmP/wuWajiOl0odPGAGDAjYMLCg/IDpvRZQnJ1ejewIer9iDQRQlX9eGzTP
+	 aryIqe2Q7pOBVVClZhJ/qgR+FizFJTm0ZElSCaYaFHVtqZ/YC6oKF0n6gKIjkwl3CCgAF
+	 0uNLP2WcSrShT3Ckbe+5UYl+O0ZjXW9IduuJh9xwaCzZcq5INFDiFctG02yeU0Y0G+8IN
+	 ARbLSXfvJOpWCss3U7k1DeZaLHwm761t9GDqbN7Pz47EeLgrm7yD1zuFewiRWNtT94Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hdVNX1tT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j+hmyTxc;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC953606A699
-	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 12:55:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DF93606A69F
+	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 12:55:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hdVNX1tT
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j+hmyTxc
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798548901;
-	b=ORV25HCbJ1rRN6F77TfaEQ5hyAUs5apvfikwxT5X/tWQBZuY4zq9Clx65qHXITp122Jl
-	 qE7Qj8kTNmPIQjjVLpRNfrJby3H1w2us0vq2PN+bmY3RyWQO2Ahqox9/gvD1+ZG+biOF9
-	 Dk55w0DM9mky5sxWmA2QqsLQ3ex6+dddzOnZf+znhMGl47zH8MIzudcYwds6jI//Osk17
-	 XazmF7Jgw8xm1AOdP3MFSodzrNyQOBIzteiBDYPMCpAnAliLvAWiCs6iTsicUg2tKVvIi
-	 rNHi0OuiybKyXzQechllhYZmwokwPo2r8xh3j95PRHUuiiDNrupG9t7XVeU4RCpr0lQ==
+	t=1798548927;
+	b=V7yMhMJTuBaEnntgBgGsh2HVvA4bEjT7uSNDuDCzfTdCr6VMF1PjJQuFW8ZKtOMpQGaN
+	 M6V/WFzqR23KLMpv89dEjE82n2erTMJIaD3rKXuSNT7PHFuYQ7LJBfDM/ovel8OfZ1uAZ
+	 fok7yGCTQzP+ZOEJ/nfp2CHFeLiCJK6WfD3G+nbAfZQIlMV3epsO/K4TBgiF2Sn1ltIC8
+	 PgrpRXY6Gt1DAhr+KRFBqY81tXYgR7OFg6fzRDAOUrz/9pzG8U6ZwUK7NbxET3w5pRdVC
+	 RO52u99i3RV6e/3XvVSmCYJmjV/XGe+z2MeuvZVQ2+NEBjcMlMA1VKtfdGL8xo9enug==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798548901;
+	c=relaxed/relaxed; t=1798548927;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=4y3mc/eXTmO6yfBA5VrZO2UgZ3APB4PJphmADf8cAR4=;
-	b=rmtywXlO053hoJHIzT5yFkKN9eC+I5O+Xr7sJkUULl3e03cKPE0a012A+Y9/cBXJMq4O
-	 g7jiHbTndvbPlZzWnPY+nqH+r5A9ek+Qk34u09urIqmNOSjSZYdztbKuLGcztWXlRAy5m
-	 BIwHzqTObiX2YQlX7UkUGm8wsAt/WC6lQCwyuWtHre68B1pxlEgJs7PpkyUYU1MaeNA4M
-	 rfvcOH+bc65rXuNvQT5XvTWAbkvzyIdFyF67UlpGeageaEY0+WEL0UX5HW8mqKDM7VzDA
-	 fN2CHAlEb/ndkB/dC9WQ6VmJhlG6K2WBLh2A1s8emyU1pytLsVvWOe3G1OaCARfB6Sw==
+	bh=uw9f51stt/CguhjQcdfaw1r/RjxIrUqfnz/ymi8YIJc=;
+	b=UpHFzh66EVAZNxLYpTUNih5Q/rIjfR7CkW8K0yiEMJkrG58FLKtU6QSdIXbYF5LFXd64
+	 otbdao0WOdXB15kKzTigMsu6R5kDTMcbzZdtfVucfx87fu59++BQNbmrm4YnN8tqTl9So
+	 D/B6eznE8UC1Hy4pXHG0il0cD/wrHRM+2S16Oeqk2GMy3Svv1FjPMNaC1OzvptK7GffF3
+	 +oWZIbxOFPX8IGGPz03R4yvz28Z6L42Hiij2Nq53t4IzJOLfJLotj/duYruDsdJQqj9zr
+	 mPQL9dvZ59wgxWHkbm6Hh4bR5SE0+oqz4Xs/Dn6rHEy4mu2s7r2PT+rgO2CRazRo7AQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D1B981F000DD;
-	Tue, 29 Dec 2026 12:55:00 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 0B5B11F000D9;
+	Tue, 29 Dec 2026 12:55:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798548901;
-	bh=4y3mc/eXTmO6yfBA5VrZO2UgZ3APB4PJphmADf8cAR4=;
+	s=k20260515; t=1798548927;
+	bh=uw9f51stt/CguhjQcdfaw1r/RjxIrUqfnz/ymi8YIJc=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=hdVNX1tTRzhPyQduDT2CRweHcxvCBFhfkTFoRuOKtDo+obGyyUEhlL0qdG4pRXthG
-	 kuKtzcTM+WWgg4uPc5DnVyolHLPB3NmM7qbOndUzUpxi6TgBpLnIhPsTmKVnC27Okm
-	 eHaOmqUs/eskXCUQttX33RsRJ5GC5YiXweY/oJkkU1TY5ZNEwSp5qxEF0z3Y5mj9u/
-	 llhKvHRnXgcIWwcsJud6ZHl9roGhB+eU2kIVPIu8JUVU2vhA8Jquep3xRm6G0Ub6+6
-	 Zj8rqRtTsYyclKL4RW3/46jNpJB123VFGKADZRSftw+lqyPquE9c9oGfhjd0AmNeLN
-	 iB360T6hV6vOQ==
+	b=j+hmyTxcz3cD/szfNhiNQOBT3iWgnJntrpvDMKkAY+U38HLB0y35w8cvXhsuO8OfX
+	 pZBeNrlydAkPsXyNWd3tZ7ISxkdocwlIqoPsbODRPps8+oq1P5Evu3JU5OOkkeWfSE
+	 aiXVHMuDZKY6wIk7v85HY3ti0ZJr5mXGXwbF7aNEFS+G2RKegveCUh0wy5AaJP7LQz
+	 u1SOJAUrnA0iCoNUocL4kptc2vIVJxBHCAYSRGZTJFm1Q6q8uG19aMmdwpYiO40l05
+	 aqGLzX2twJZYoraLhc20a8HDYrPbN6q10n94/SsA/o9KGxumAg+Z9tQt4uAVwEaKr8
+	 re1q1HjX8tRzg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5C8CE5868C;
-	Tue, 29 Dec 2026 12:55:00 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 903905865C;
+	Tue, 29 Dec 2026 12:55:26 +0000 (UTC)
 From: Shahak Morag via B4 Relay <devnull+smorag.akamai.com@kernel.org>
-Date: Tue, 29 Dec 2026 14:55:00 +0200
-Subject: [PATCH] drm/radeon: fix UVD decode target min size calculation
+Date: Tue, 29 Dec 2026 14:55:26 +0200
+Subject: [PATCH] drm/radeon: look up the bo_va again in
+ radeon_gem_va_update_vm()
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,25 +84,23 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-p-11-v1-1-4ef91dc872b5@akamai.com>
-X-B4-Tracking: v=1; b=H4sIAKOtM2sC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDIyML3QJdQ0NdsxSTJAMLo+S0RENTJaDSgqLUtMwKsDHRsRB+cWlSVmp
- yCUivUm0tAKdPcSdoAAAA
-X-Change-ID: 20261228-p-11-6d4b082cfa15
+Message-Id: <20261229-p-12-v1-1-08faac2baebf@akamai.com>
+X-B4-Tracking: v=1; b=H4sIAL2tM2sC/yXMQQqAIBCF4avErBOcAUO6SrQom2paVGhFIN49q
+ +UH/3sRAnvhAHURwfMlQbY1A8sC3NytEysZsoE0VUhk1a6QlGV01hhCgxpyunse5f5umvZ3OPu
+ F3fFuIaUHsS4Rr2gAAAA=
+X-Change-ID: 20261228-p-12-8e1c85521510
 To: Alex Deucher <alexander.deucher@amd.com>, 
  =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Jerome Glisse <jglisse@redhat.com>
-Cc: =?utf-8?q?Christian_K=C3=B6nig?= <deathsimple@vodafone.de>, 
- amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
  Arad Cohen <arcohen@akamai.com>, stable@vger.kernel.org, 
  Shahak Morag <smorag@akamai.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798548899; l=2662;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798548926; l=4405;
  i=smorag@akamai.com; s=20261228; h=from:subject:message-id;
- bh=Q5GQZgKWConCCLC+bgIoBjNt98n++nnaMXfi1N8vdZg=;
- b=z6CaMNGt0vBVWgKrFa685aAZjyuYAGURz2AmQQCZPYIm4IT77ahjgi+n6yfST/iRTTYJxZDx2
- zSTbgs2TdrVDZrpPeQ0zkj9vePfLgM5tkxSoc6OpW0KMynhNbmhYsGi
+ bh=vYWQsJ58Fvlg8Xx+EhmfCMpj6xgW57e8E9GiXqMsiis=;
+ b=iOtjRmV7sYMRvrU18f7uirdubSqADvg4RruKfmnYxIxrtyi2x2H5o/6Yqky7xYwBy2vvMjp39
+ HsHo5W2jDFFB5XOrVqxlrvDuQEESNqpJEKLnxPjErK7MHUCdwhSX3G0
 X-Developer-Key: i=smorag@akamai.com; a=ed25519;
  pk=q1prGq9QL1BKPmff6tqQEAiGPqJMbq6axbIXMryVotQ=
 X-Endpoint-Received: by B4 Relay for smorag@akamai.com/20261228 with
@@ -112,74 +111,121 @@ Content-Transfer-Encoding: 7bit
 
 From: Shahak Morag <smorag@akamai.com>
 
-radeon_uvd_cs_msg_decode() checks the decode target buffer against
-width * height * 3 / 2, but the decoder writes the target with the
-pitch from the message, which only has to be at least the width. A
-pitch larger than the width therefore passes the check with a buffer
-that is too small for what the decoder writes. Width and height are
-also not bounded, so the size calculations can overflow 32 bits.
+radeon_gem_va_ioctl() finds the bo_va with the BO reserved, but
+radeon_vm_bo_set_addr() unreserves the BO before
+radeon_gem_va_update_vm() runs. A concurrent GEM_CLOSE of the same
+handle can then remove the bo_va with radeon_vm_bo_rmv(): a mapped
+bo_va is put on vm->freed and freed by the next radeon_vm_clear_freed(),
+which radeon_gem_va_update_vm() itself calls, and an unmapped one is
+freed at once. radeon_gem_va_update_vm() keeps using the bo_va pointer
+after that, which is a use-after-free.
 
-Commit b41c8cb12e20 ("drm/amdgpu: Fix UVD decode image min size
-calculation") and commit 05e1387d151f ("drm/amdgpu: Reject UVD message
-with dimensions above 4096") fixed this in amdgpu_uvd_cs_msg_decode(),
-but not in the radeon copy of the function.
+Commit 6fb15dcbcf4f ("drm/radeon: check bo_va->bo is non-NULL before
+using it") added a check of bo_va->bo after radeon_vm_clear_freed(),
+which avoids the NULL pointer dereference but not the use of the freed
+bo_va.
 
-Port both fixes: reject a width or height above 4096 and a pitch above
-4096, and compute the minimum decode target size from the pitch.
+Pass the VM and the BO to radeon_gem_va_update_vm() instead of the
+bo_va. The ioctl holds a reference to the GEM object, so the BO stays
+alive. Look the bo_va up again once the BO is reserved and vm->mutex is
+held; the bo_va list of the BO only changes under its reservation, so
+the bo_va cannot be removed while it is used. If it is gone, there is
+nothing to update.
 
 Found with an AI-assisted code review (Claude Code).
-Compile-tested only; not tested on UVD hardware.
+Compile-tested only; not tested on hardware.
 
-Fixes: f2ba57b5eab8 ("drm/radeon: UVD bringup v8")
+Fixes: 2f2624c23511 ("drm/radeon: update the VM after setting BO address v4")
 Cc: stable@vger.kernel.org
 Co-developed-by: Arad Cohen <arcohen@akamai.com>
 Signed-off-by: Arad Cohen <arcohen@akamai.com>
 Signed-off-by: Shahak Morag <smorag@akamai.com>
 ---
- drivers/gpu/drm/radeon/radeon_uvd.c | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/radeon/radeon_gem.c | 26 +++++++++++++++++---------
+ 1 file changed, 17 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/gpu/drm/radeon/radeon_uvd.c b/drivers/gpu/drm/radeon/radeon_uvd.c
-index ded5747a58d1..b353782cbb0d 100644
---- a/drivers/gpu/drm/radeon/radeon_uvd.c
-+++ b/drivers/gpu/drm/radeon/radeon_uvd.c
-@@ -365,6 +365,13 @@ static int radeon_uvd_cs_msg_decode(uint32_t *msg, unsigned buf_sizes[])
+diff --git a/drivers/gpu/drm/radeon/radeon_gem.c b/drivers/gpu/drm/radeon/radeon_gem.c
+index 8ce180e22d1d..a423e4b393b0 100644
+--- a/drivers/gpu/drm/radeon/radeon_gem.c
++++ b/drivers/gpu/drm/radeon/radeon_gem.c
+@@ -598,15 +598,22 @@ int radeon_gem_get_tiling_ioctl(struct drm_device *dev, void *data,
+  * radeon_gem_va_update_vm -update the bo_va in its VM
+  *
+  * @rdev: radeon_device pointer
+- * @bo_va: bo_va to update
++ * @vm: VM the bo_va belongs to
++ * @rbo: BO of the bo_va to update
+  *
+  * Update the bo_va directly after setting it's address. Errors are not
+  * vital here, so they are not reported back to userspace.
++ *
++ * The BO is not reserved when this is called, so the bo_va can be removed
++ * and freed concurrently (e.g. by closing the GEM handle). Look it up again
++ * once the BO is reserved.
+  */
+ static void radeon_gem_va_update_vm(struct radeon_device *rdev,
+-				    struct radeon_bo_va *bo_va)
++				    struct radeon_vm *vm,
++				    struct radeon_bo *rbo)
+ {
+ 	struct radeon_bo_list *vm_bos, *entry;
++	struct radeon_bo_va *bo_va;
+ 	struct list_head list;
+ 	struct drm_exec exec;
+ 	unsigned domain;
+@@ -614,7 +621,7 @@ static void radeon_gem_va_update_vm(struct radeon_device *rdev,
  
- 	unsigned image_size, tmp, min_dpb_size;
+ 	INIT_LIST_HEAD(&list);
  
-+	/* Reject dimensions that could overflow the size calculations */
-+	if (width > 4096 || height > 4096) {
-+		DRM_ERROR("Invalid UVD decoding dimensions (%ux%u)!\n",
-+			  width, height);
-+		return -EINVAL;
-+	}
-+
- 	image_size = width * height;
- 	image_size += image_size / 2;
- 	image_size = ALIGN(image_size, 1024);
-@@ -424,7 +431,7 @@ static int radeon_uvd_cs_msg_decode(uint32_t *msg, unsigned buf_sizes[])
- 		return -EINVAL;
+-	vm_bos = radeon_vm_get_bos(rdev, bo_va->vm, &list);
++	vm_bos = radeon_vm_get_bos(rdev, vm, &list);
+ 	if (!vm_bos)
+ 		return;
+ 
+@@ -628,7 +635,7 @@ static void radeon_gem_va_update_vm(struct radeon_device *rdev,
+ 				goto error_cleanup;
+ 		}
+ 
+-		r = drm_exec_prepare_obj(&exec, &bo_va->bo->tbo.base, 1);
++		r = drm_exec_prepare_obj(&exec, &rbo->tbo.base, 1);
+ 		drm_exec_retry_on_contention(&exec);
+ 		if (unlikely(r))
+ 			goto error_cleanup;
+@@ -642,16 +649,17 @@ static void radeon_gem_va_update_vm(struct radeon_device *rdev,
+ 			goto error_cleanup;
  	}
  
--	if (width > pitch) {
-+	if (width > pitch || pitch > 4096) {
- 		DRM_ERROR("Invalid UVD decoding target pitch!\n");
- 		return -EINVAL;
- 	}
-@@ -436,7 +443,8 @@ static int radeon_uvd_cs_msg_decode(uint32_t *msg, unsigned buf_sizes[])
- 	}
+-	mutex_lock(&bo_va->vm->mutex);
+-	r = radeon_vm_clear_freed(rdev, bo_va->vm);
++	mutex_lock(&vm->mutex);
++	r = radeon_vm_clear_freed(rdev, vm);
+ 	if (r)
+ 		goto error_unlock;
  
- 	buf_sizes[0x1] = dpb_size;
--	buf_sizes[0x2] = image_size;
-+	/* the decoder writes the target with the pitch, not the width */
-+	buf_sizes[0x2] = (pitch * height) * 3 / 2;
- 	return 0;
- }
+-	if (bo_va->it.start && bo_va->bo)
++	bo_va = radeon_vm_bo_find(vm, rbo);
++	if (bo_va && bo_va->it.start && bo_va->bo)
+ 		r = radeon_vm_bo_update(rdev, bo_va, bo_va->bo->tbo.resource);
  
+ error_unlock:
+-	mutex_unlock(&bo_va->vm->mutex);
++	mutex_unlock(&vm->mutex);
+ 
+ error_cleanup:
+ 	drm_exec_fini(&exec);
+@@ -757,7 +765,7 @@ int radeon_gem_va_ioctl(struct drm_device *dev, void *data,
+ 		break;
+ 	}
+ 	if (!r)
+-		radeon_gem_va_update_vm(rdev, bo_va);
++		radeon_gem_va_update_vm(rdev, &fpriv->vm, rbo);
+ 	args->operation = RADEON_VA_RESULT_OK;
+ 	if (r) {
+ 		args->operation = RADEON_VA_RESULT_ERROR;
 
 ---
 base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
-change-id: 20261228-p-11-6d4b082cfa15
+change-id: 20261228-p-12-8e1c85521510
 
 Best regards,
 --  
