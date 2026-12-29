@@ -1,83 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798547408;
-	b=VvsoH0ICECiimwvDaqjGCOnN1MCfzk/OtrM1S3wszxQe/ded4gImmFkq9yc2PGQNkyvS
-	 iqmGujuMtOTKFY1rbWybWZYCUU6JD8djTjPFihcMCKtd9JA0ZOAsQlhALBwBeN91LqPkc
-	 lBlDL3125ECub1uXoqyidT+DziHgd8EJ2RnQs7DdbMC0KmOmkvoKOlPMKhb1A8kY1Pk4k
-	 LbQX4vz7Rvzs6kT98ZTTGzdqCGjhC6XwNvOU+3+Q6Q94X86hE6c5wY3vWg+l5gC+75Iu4
-	 XFqiABhIv/EpuJTWnfh0PumyAz9Rw2oD/KaR4/rkAyiJ+VIbIHaWHKtRoVvMisMHZiA==
+	t=1798547428;
+	b=CXfA0Z42y1vc3jX4mb7WUeLyhqq1GmR2OV9Hj7SIPood0w/5ccfanwHmfftd/qfwyi4z
+	 ypjlRLErpWYomzjxPr7if7swEesOA1GQVTxUQE4Bcs7mHMLv5+dJGX3nmgYpduuCexkUP
+	 XqLD4JJHG+JsBB4RvcIIBu5+YMXUletM2XCEwCN3RXUGYwfBXbSU+Obq9WY8PiFLLfOlQ
+	 Ea1BXSaCMPpSkwE0YLUz06himrRT0qJzOQ2//HSkxlqcbzNRF5z68DFu5TSZm+KV/Tbnq
+	 Zq1jr+9RVjbsJvwAnhz/5lfaIitdJesMndR7njCIhYOsmdrK3tuJ2C+QepptBxo5dhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798547408;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Received:Received:
-	 Received-SPF:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
-	 X-Rspamd-Queue-Id:X-Rspamd-Action:X-NC-CID;
-	bh=UA2JZF9/vnjSSxnNDVxC9vV3xsxMJue3YYiRoukd9aQ=;
-	b=r6qISfadBwzF2IeE0LsSbsGLi7Ij5NG49lQhljpwDdQzizXCjLmaNalcKBGBlKqnsz1r
-	 uoDhvzBhTAzihFwujZwew7bSVXO1i3F7dHnkHyu66JO1gJp/Tq3iXsWaWqY7B/acVfzIt
-	 y+f0Y06w/mI6wPTwWyryNDpyTKos2T81rM/MyQJL0cJWnO2RngsCzN1z/INYsS3HshRiV
-	 MeV1oP8BA39Dg8Ai8YIkm6RQI/hLulR3qprK8u04D1Ki4NAzo8dbxF8N75ezlqk/6d9fq
-	 /cZYUgEBdV1efeUmKdDrrjw2mYZdtDCt98BFmPmxTZgDlkRdOCi1X34yqtvwIJ/i60w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798547428;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=aOZwdvazzx3gyeKYA8QdLFupylyi+hw0bk7W4rW8Xy8=;
+	b=YY1RBftbsJGad8jkuFHksNl5lODk1T5BOnKUa03Nm4Nog/1UcWUz8qDjKOmY78dBbe0w
+	 HXgqRnJQbz9GFsBhxiyMfwt1dJj3dV6v5dsoeyao9qeMeBcLgsItK/g6oJfNx26UgrVwn
+	 Jz/tgMXXoleEplhijspo2O0BhxcqbmjH8VD1gdEfnWZOuZY8BwmE5VhPFfgzOmuzbrm1u
+	 c1+FLAHeorFG/lI2hVKh+QFBewo72lC0+GUQW9/EwU+dPkZyO0Yt5vMgqs2MMO9+mFBE8
+	 Oz9+O4a1Ca5B5CSOtcHpmKWxeOsbRBBw6HThzeHiKOVVYX9FxXodz1ZqqnungLPc++A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=phwe.de;
-	spf=pass smtp.mailfrom=phwe.de;
-	dkim=pass header.d=phwe.de header.i=@phwe.de header.a=rsa-sha256 header.s=key2 header.b="du7Joy/2";
-	arc=none smtp.remote-ip=188.68.63.170
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.170])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="TMA/BTbD";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 933D2606A31F;
-	Tue, 29 Dec 2026 12:30:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 933D2606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=phwe.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=phwe.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEA07606A31F
+	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 12:30:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=phwe.de header.i=@phwe.de header.a=rsa-sha256 header.s=key2 header.b=du7Joy/2
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=phwe.de; s=key2;
-	t=1798547400; bh=GSyplexMytAvgCNNXiSJscbipf5Drs8dLc/W02sy3cU=;
-	h=From:To:Cc:Subject:Date:From;
-	b=du7Joy/2pjA8IVXpZ+a3xzay/ze5psk0AxR6nABQJcuR7dUjyGFaBYkcqU8sbHvYQ
-	 7Rx3eZZg+njldnTAIN5H2LcVop29EozgQQQVqoW7szoCuICxnuISddyeGy7sPTw1HN
-	 zLI6+Aw9BboLhsVCw64rLQZnf/xXqc1VcbMnLF5F5mQscPesF1NVYubGKAu5r5qr/N
-	 JR/IW+v5yDKYIvgi9TGmnsxCwPlbnwiY+zhVuFQZbZU2St7JEjPBxGKy920weht9TU
-	 aF0IYdW8N1RmfhNaM9QbQazhrC6b87xa6ILUSBDUb1VGzTofblhevhur0/TmmU0KKx
-	 dR9UwDZKRsMQQ==
-Received: from mors-relay8203.netcup.net (localhost [127.0.0.1])
-	by mors-relay8203.netcup.net (Postfix) with ESMTPS id 4jzCG02Mzyz8pdK;
-	Tue, 29 Dec 2026 12:30:00 +0000 (UTC)
-Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
-	by mors-relay8203.netcup.net (Postfix) with ESMTPS id 4jzCFy73vVz8sZq;
-	Tue, 29 Dec 2026 12:29:58 +0000 (UTC)
-Received: from mxe95c.netcup.net (unknown [10.243.12.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jzCFx4bFdz8sdW;
-	Tue, 29 Dec 2026 13:29:57 +0100 (CET)
-Received: from mandalore (p5dd25616.dip0.t-ipconnect.de [93.210.86.22])
-	by mxe95c.netcup.net (Postfix) with ESMTPSA id 63C1180168;
-	Tue, 29 Dec 2026 13:29:56 +0100 (CET)
-Authentication-Results: mxe95c;
-        spf=pass (sender IP is 93.210.86.22) smtp.mailfrom=kernel@phwe.de smtp.helo=mandalore
-Received-SPF: pass (mxe95c: connection is authenticated)
-From: Philipp Weber <kernel@phwe.de>
-To: Subash Abhinov Kasiviswanathan
- <subash.a.kasiviswanathan@oss.qualcomm.com>,
-	Sean Tranchetti <sean.tranchetti@oss.qualcomm.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH net] net: qualcomm: rmnet: Drop packets if the checksum field
- is cut off
-Date: Tue, 29 Dec 2026 13:29:49 +0100
-Message-ID: <20261229-rmnet-ingress-trim-v1-1-kernel@phwe.de>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TMA/BTbD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 72F871F000D9;
+	Tue, 29 Dec 2026 12:30:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798547427;
+	bh=aOZwdvazzx3gyeKYA8QdLFupylyi+hw0bk7W4rW8Xy8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=TMA/BTbDHlyCsTohvOnu86VZqVajDijoZLpzu3Fjwvqv/CS8LI3YykJts68OPvVyg
+	 OrDE0vJ3njPLBKbBIlJxNvw+UeVPCO8RWj2jgx9vG0/72vI9ahRNH4IaWJobMS1w99
+	 ontS65dvb6OF7WbLGkT64sguUgyfOZHU3yBdhuj5tlSf+MXFEl9UB9pypDlqYEeK0f
+	 Ao5SKY1NtetEuP0FlT1M2AV3S06l7AxMgZFEH4KmvYrx1w0EFGOqKy9gmAwsAv5Plh
+	 /Ma7rt5fwFjHq2PZxWz5RsbPztaBYnzuMse9fRHuebxfsapy0rf8acPk6donM4SFJm
+	 k6liB0+sx4oXg==
+Date: Tue, 29 Dec 2026 12:30:25 +0000
+From: Harry Yoo <harry@kernel.org>
+To: dickson.wu@certik.com
+Cc: stable@vger.kernel.org, Imre Kaloz <kaloz@kernel.org>, 
+	azpijr@gmail.com, Vlastimil Babka <vbabka@kernel.org>, linux-mm@kvack.org
+Subject: Re: [PATCH 6.6.y] mm/slab: sample slab_state once in
+ kmem_cache_destroy()
+Message-ID: <azOmJxDvmbyOFVke@kernel.org>
+References: <2026110450-golf-tricolor-c37d@gregkh>
+ <20261206-slab-66c-v1-1-2eb068a9f5c6@certik.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -87,75 +58,144 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-PPP-Message-ID: 
- <179854739673.3093735.13648056811845779995@mxe95c.netcup.net>
-X-Rspamd-Server: rspamd-worker-8402
-X-Rspamd-Queue-Id: 63C1180168
-X-Rspamd-Action: no action
-X-NC-CID: AHJrT7kJ+37EC6EmE2FyvytYAnpmiARiadT1q2UK0A==
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261206-slab-66c-v1-1-2eb068a9f5c6@certik.com>
 
-The ingress handler trims a packet to the length in the MAP header. It uses
-skb_trim(), which leaves ip_summed at CHECKSUM_PARTIAL, even if the
-checksum field is not in the packet anymore.
+On Sun, Dec 06, 2026 at 10:00:18PM +0000, Dickson Wu via B4 Relay wrote:
+> From: Imre Kaloz <kaloz@kernel.org>
+> 
+> commit 088bfdc0d7947d623f4899b9011c866e4445074d upstream.
+> 
+> kmem_cache_release() tests slab_state >= FULL after kmem_cache_destroy()
+> has dropped slab_mutex and unlinked the cache, and for a
+> SLAB_TYPESAFE_BY_RCU cache after rcu_barrier(). If slab_late_init() runs
+> before that test it sets slab_state to FULL but skips the unlinked cache,
+> which never got a sysfs entry, so sysfs_slab_release() calls kobject_put()
+> on a kobject that was never initialized:
+> 
+>   WARNING: lib/kobject.c:734 at kobject_put+0x64/0x2c0, CPU#1: kworker/u8:3/55
+>   kobject: '(null)' ((____ptrval____)): is not initialized, yet kobject_put() is being called.
+>   refcount_t: underflow; use-after-free.
+>   kobject_put+0x64/0x2c0
+>   sysfs_slab_release+0xc/0x20
+>   kmem_cache_destroy+0x104/0x1e0
+>   bioset_exit+0x13c/0x1e0
+>   disk_release+0x54/0x140
+>   put_disk+0x18/0x40
+>   floppy_async_init+0xbec/0xd10
+> 
+> slab_state >= FULL asks whether the cache has a kobject, which cache
+> creation skips while slab_state <= UP. UP is the state just below FULL,
+> so a false sample cannot skip a kobject_put() that was owed.
+> 
+> Seen on sparc64 at boot, where the asynchronous floppy init tears down
+> its bio slab while the late initcalls are running.
+> 
+> Sample slab_state once, under slab_mutex which slab_late_init() holds
+> when it sets FULL, and use the result for both the unlink and the
+> release.
+> 
+> The history of this problem dates back to v3.2:
+> 
+>   Commit 69cb8e6b7c29 ("slub: free slabs without holding locks") in
+>   v3.2 moved sysfs_slab_remove() outside slub_lock and introduced
+>   a race condition between kmem_cache_destroy() and slab_sysfs_init().
+> 
+>   Commit 945cf2b6199be ("mm/sl[aou]b: Extract a common function for
+>   kmem_cache_destroy") in v3.7 accidentally closed the race while
+>   extracting a common implementation for kmem_cache_destroy().
+> 
+>   Commit 5413dfba88d6 ("slub: drop mutex before deleting sysfs entry")
+>   in v3.8 re-opened the race by dropping slab_mutex around
+>   sysfs_slab_remove() in __kmem_cache_shutdown(), to avoid a lockdep
+>   splat between slab_mutex and the sysfs lock.
+> 
+>   Commit 657dc2f97220 ("slab: remove synchronous rcu_barrier() call in
+>   memcg cache release path") in v4.11 shifted from synchronous
+>   rcu_barrier() to asynchronous RCU work for SLAB_TYPESAFE_BY_RCU caches.
+>   That commit, again, accidentally closed the race by moving
+>   sysfs_slab_release() to shutdown_cache(), but only for
+>   !SLAB_TYPESAFE_BY_RCU caches because destruction of
+>   SLAB_TYPESAFE_BY_RCU caches is done in an RCU work.
+> 
+>   Commit 0495e337b703 ("mm/slab_common: Deleting kobject in
+>   kmem_cache_destroy() without holding slab_mutex/cpu_hotplug_lock") in
+>   v6.0 re-introduced the race for !SLAB_TYPESAFE_BY_RCU caches.
+> 
+> Fixes: 69cb8e6b7c29 ("slub: free slabs without holding locks")
+> Fixes: 5413dfba88d6 ("slub: drop mutex before deleting sysfs entry")
+> Fixes: 0495e337b703 ("mm/slab_common: Deleting kobject in kmem_cache_destroy() without holding slab_mutex/cpu_hotplug_lock")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Imre Kaloz <kaloz@kernel.org>
+> Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+> Reviewed-by: Harry Yoo (Meta) <harry@kernel.org>
+> Link: https://patch.msgid.link/20261014150844.8536-1-kaloz@kernel.org
+> Reviewed-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
+> Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
+> [ adapted to 6.6.y: guard sysfs teardown with kobject state bits ]
+> Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+> ---
+> 6.6.y still frees SLAB_TYPESAFE_BY_RCU caches from an async worker,
+> so a slab_state sample taken in kmem_cache_destroy() cannot follow the
+> cache to its release. Instead, the two sysfs helpers check the
+> per-cache kobject state, which does not change once the cache is off
+> slab_caches. Caches destroyed before FULL keep the 6.6 behaviour.
+> 
+> Tested on v6.6.164:
+> - x86_64 allmodconfig W=1 build of mm/slab_common.o and mm/slub.o,
+>   base vs patched, no new warnings
+> - booted base and patched kernels under QEMU/KVM: /sys/kernel/slab
+>   present and all six slub_test KUnit cases pass on both. The
+>   boot-time race with slab_late_init() was not exercised at runtime.
+> 
+> The backport and the test runs were prepared with AI coding tools
+> (OpenAI Codex agents, with review by Claude). I went over the result
+> before signing off.
 
-If such a packet is forwarded to a device without checksum offload, this
-triggers a warning:
+What motivated you to backport this to v6.6, did you encounter
+a real issue (without prompting an LLM to reproduce) this backport
+will resolve?
 
-  offset (210) >= skb_headlen() (64)
-  WARNING: net/core/dev.c:3700 at skb_checksum_help+0x305/0x520
-  Call Trace:
-   validate_xmit_skb
-   __dev_queue_xmit
-   ip_finish_output2
-   ip_output
-   ip_forward
+The race has been there for decades and I don't think it's worth
+backporting this proactively unless we could observe this in the real
+world.
 
-If it is forwarded to another rmnet device with uplink checksum offload,
-the hardware gets a position behind the end of the packet. An unprivileged
-user can trigger the warning from a user namespace, with rmnet on top of a
-tun device.
+> ---
+>  mm/slub.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+> 
+> diff --git a/mm/slub.c b/mm/slub.c
+> index 4ada836b8e972..b900ce7b689c8 100644
+> --- a/mm/slub.c
+> +++ b/mm/slub.c
+> @@ -6239,13 +6239,13 @@ static int sysfs_slab_add(struct kmem_cache *s)
+>  
+>  void sysfs_slab_unlink(struct kmem_cache *s)
+>  {
+> -	if (slab_state >= FULL)
+> +	if (s->kobj.state_in_sysfs)
+>  		kobject_del(&s->kobj);
+>  }
+>  
+>  void sysfs_slab_release(struct kmem_cache *s)
+>  {
+> -	if (slab_state >= FULL)
+> +	if (s->kobj.state_initialized)
+>  		kobject_put(&s->kobj);
+>  }
+>  
+> 
+> ---
+> base-commit: 5988c32aec6c8c13172e7cbec889a6f68e1baf6c
+> change-id: 20261206-slab-66c-bcf9ef38db44
+> 
+> Best regards,
+> --  
+> Dickson Wu <dickson.wu@certik.com>
+> 
+> 
 
-Commit 54970a2fbb67 ("net: drop bogus skb with CHECKSUM_PARTIAL and offset
-beyond end of trimmed packet") fixed the same problem for the callers of
-pskb_trim_rcsum(). Use this function here, too, and drop the packet if it
-fails.
-
-This was found while working on the uplink checksum of rmnet. It was
-reproduced in QEMU on an unmodified x86-64 kernel with rmnet on top of a
-tun device. With the fix, the packet is dropped. Packets that still contain
-the checksum field are forwarded as before. Not tested with Qualcomm
-hardware. The kernel selftests don't cover rmnet.
-
-Fixes: ceed73a2cf4a ("drivers: net: ethernet: qualcomm: rmnet: Initial implementation")
-Cc: stable@vger.kernel.org
-Signed-off-by: Philipp Weber <kernel@phwe.de>
----
-This is independent of the fix for the uplink checksum from Minjun Choi [1].
-Both patches can be applied in any order.
-
-[1] https://lore.kernel.org/netdev/20261228121530.1107-1-sbfmt06@gmail.com/
-
- drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c b/drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c
-index aa5523f4618e..3abda89a39cf 100644
---- a/drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c
-+++ b/drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c
-@@ -98,7 +98,9 @@ __rmnet_map_ingress_handler(struct sk_buff *skb,
- 			skb->ip_summed = CHECKSUM_UNNECESSARY;
- 	}
- 
--	skb_trim(skb, len);
-+	if (pskb_trim_rcsum(skb, len))
-+		goto free_skb;
-+
- 	rmnet_deliver_skb(skb);
- 	return;
- 
-
-base-commit: a786e9f71866ac875e994e166e555e1da57042c4
 -- 
-2.53.0
-
+Cheers,
+Harry / Hyeonggon
