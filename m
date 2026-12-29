@@ -1,101 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798519299;
-	b=HN2ZrhV2rCA0biHiW9PSzal3Mcqo6ux6y8vghZFu/gFF/UNqCLrwcbVr3Ef6Jgf0axCq
-	 0BeI7t5yAGui4CRPkzhwjrlAq8Gxy403kOysjGexTlQHSfQWcNooe+vccGO36+posIUHj
-	 7wRPSoKYC4yW12Y4LWhwsQaiUL3UDwSs+/13iGankDgUvm7SiVebiLFcKH40LZHjt2g7j
-	 rw6eKrGDdGmyf4nG102yMDV7yh3KR7fuLqT1VFoejOmDzs68LPP46Ug3IvYJgtOi0nPZI
-	 i3P3LWfmQwzHmczr2rFfdu1kI35jZ4BnH/o9aDzBIT1PXhIuQe8tiSVeXX+smP+TmhQ==
+	t=1798519482;
+	b=a3ooMauXmVs7lw/GFa19L5wi3yoDc3iiYHl+U5CyLPGcK0n9+tHVnhg6iZqXdh+sqbFJ
+	 C6TOMo6AbpGvHnLnwei5g3xNCOv1bIyz/P2mKoQMnxDKMIvoCS5VdiDkQsCIzEaa8qyJg
+	 5OgfjxrQAwFt2cqKNKGiudvqxn/55edH+ZPTj5SM4ZWAKuCqmFW87QO2wk6CJc5wzCSWK
+	 uEmzKlCV5ZpC+dhOVt4StYRAgL2QWHe/HMCXgPeva9iMCIjDnQVwsDFsXe5EAXl38aRmV
+	 AejwoEEd/NEHpwyMLWv0U17/r/epsVkmVq4Gp2AgDrQCzJMLlWCRvw5mPGTl32t4F2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798519299;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798519482;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=CzAtKDYZMJJZyettOAaseIdyTHDoSefMqs3ej7NUpn8=;
-	b=UnfRtH+41BPU/ddo6Yd8QpcUYOEOvD5Vdcp4MozT8XZC/Swjwq9aRKxfVR6L6paxzyXj
-	 wP/LTWgfNi+ih0Dxtav/+8ll+jYZDEPzsH8Ad9drXGlqfUqT+SbKMF/7lOA4byANdf38i
-	 hLE8dQzK3oW2avjrvR6ncPaks5XpGuOZwlG6y2DfTFg+EUEQtWMlOzfFLX5ccq5A4tM/v
-	 QZRHI+VTZMC2S0b9l/701eVYIhrGRIVC6m5SNRqzit0NYfirJHthLE+LOl08h2dlMLUaR
-	 nGsMwLSZxy/GslKiHdAzAw251RfioNklxdUK10nlm8Gq2ymxL5urPTuxpnW987rzeqg==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Pu7AFyJYMPYeC73IFzNqL9h7qSX46Mm7+PdvWkoDUxE=;
+	b=YUN//DIduaQt8sIIseEipkEArBMyerGMxxNaVUkUB3nvZ0qXDZY1Gd+uVF+0RIbeuPpl
+	 D2YuvFUtAYhXmzpLChsgVTplC+0pTP2S3dCid3xNeFjvCSEqlyvGT+vNJ/GAMeBf7OSA7
+	 mvWLjoMeMaZVLfWqog9DhYzQ+/zR59NDeQE6Ldb/tZ8MtA/uTc64QKMpaw6xaFz8gd4de
+	 LD8D90uU8n5ivf2uCt9MTww3RLAWy+fyVj72mWqn8BJuMOQ/nwrFVeDlCdUdnWo3vF40m
+	 cBBj2c+BeSpTycsHO7Dd7E16FSspV77tXBhJrMXRG/hxnr//ttN+qmARmYH1bWDY//Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gYIZ4CJA;
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0dE4mVRG;
+	arc=none smtp.remote-ip=209.85.216.45
+Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C00EA606A330
-	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 04:41:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C00EA606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C95A8606A31F
+	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 04:44:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C95A8606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gYIZ4CJA
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38aa42d64daso9945387eec.0
-        for <stable@vger.kernel.org>; Mon, 28 Dec 2026 20:41:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0dE4mVRG
+Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3bc45398fbdso1776408a91.3
+        for <stable@vger.kernel.org>; Mon, 28 Dec 2026 20:44:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798519298; x=1799124098; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=CzAtKDYZMJJZyettOAaseIdyTHDoSefMqs3ej7NUpn8=;
-        b=gYIZ4CJApyk1nEMnhZQMSgrCFDan/HkB8+UBAzjVFLnJg2pHQgOn42oMvV5f/6NO+1
-         MuQK9X+SKZP2mY5imv+jacX6m16E344e/O1BB12QF8DuCJ7Tro7sDkyxjTrpELax0wmw
-         Yx4YT7XQbPvac65mRAK4hyTBF+Vsh/Fbs/qrOFPEcD35DbS5PPwq/n85jsArN8qNMH1R
-         LGuqcZBc+GwFlBhdsH08zfu1xcd25cDbIrp5a8koty9Xl6Fa+CB0G8fpqDiwPf59AQv1
-         IMTda3aXUQV8TYwewH7F1CQG/lDj4F0GAivkpn6iN6tD2BeaVud1+BB54oH5ax7HNzq8
-         MFpA==
+        d=gmail.com; s=20260707; t=1798519481; x=1799124281; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Pu7AFyJYMPYeC73IFzNqL9h7qSX46Mm7+PdvWkoDUxE=;
+        b=0dE4mVRG7UFH/RNABN+l0ZX2XByb/rW6LMsWzXbCRqIBS4XNkmOEl++GYRILNy6Pz1
+         7et9Ide2MSPXDKx9NdOwa+Pxb/eVu6jagK63wZv3pZmViB4gBYxcIcgHJJnAkaTUzLT9
+         LZTpCe5tgVuCL2JhG/nklCcHpSFzBRELXXqfh+K56wBp7QcpC8CfktI8L4qVBp8DCR/2
+         RD6Q8hVC1ghr4p2MEOm0d9c2iqA2/Wr333sXMQ+tA+/5ThYnhlvntCiev1odmlBkMymH
+         +QGdsjNY0BDu3Np/eofRllT2I8i0xesFnU18L9KA290PqiRWWD747k1gZvRkBfZ+4BBh
+         l4rg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798519298; x=1799124098;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=CzAtKDYZMJJZyettOAaseIdyTHDoSefMqs3ej7NUpn8=;
-        b=E2ZISZg+aSdC8PLM5jGpzg5JmsO74JoLWcfLv++mSetD5RU8zORHScdPMg/iBRtMjP
-         1cKGHPTrazG3EkZepwFF7wbQkFurPeHyEeM6PWwaI6mS5M6rP5357mBaC6Xdfv8DhsvW
-         k5uBhIsvr8vjUSSNwMze5BF7DhJ1/Ely2skMdGWs+ENqns2v31aNv13hN/MGzwpSqJIU
-         fOiDkae7r7+3Fca4mgyRQ2lFizwPzHItlTO5WNlcdMydK68CMlVvpPpDx7QT/KXXNaXD
-         GDdxNS1IoQV9RN9GhcDvJLcDRGbT9XliPSzf2SgFR5xc85Pn2Q5/+QpIx4wEJz4+nsCG
-         p1EQ==
-X-Forwarded-Encrypted: i=1; AL+hErEAphOpqBT1uQrrQRcFU+4Jk5OSWfzqjWjmgCjy0J5ON5N5zhsApRdDJL5XvrGF9X7Exa9p0LM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHwhHxk3Cs4ci3jMiXQrW/zn52k0sqtWndWkkL20I4xPmGtf29I
-	bZUPDr4ZhcCbWRUD9Y4uH9RFz7boZnz3nyyy9JGLTa5NvSxaBUob2a1T
-X-Gm-Gg: AZFdTZe4Re9QKcxwi/0OJi5dd/QlSB6EGUyPyxc3Non5ajTc5iepS9pM/EQgVcqBPXp
-	A2wX5BejY1VHay0g5CJwo6I7IW+wjnRzWxjySoD/RyKw2H9UIi3DNJ/Nx3V2Fb1OZhSPqmlHIJb
-	o4wtoBvdbSFo95i0PrkJUvmzpxRvaomH/SKIUXWkpH8+bJjCtOsaM82y2fr04nfNSFRI9QiwEyJ
-	WGAQoyBSFMoW19d5BlLviGOurlA7Q4eMrjS0ffcwj7setsZg7QzbPc+tTzmERP5QQBgXk9D6O48
-	tsUzb3nrhu+wbZQYc0we185yohmmndEbx8MWEyX4MQu9fUlRcbt2dRD+wHYN82GiqvcVuE7rdrD
-	Ur+zh+ThoyAupJoYc1TCUOE8yoXBLUo5OJmcAFXK+QSaZlZJ/KFLf1R2ZDJN1Q1JyBQocwfntkm
-	KeyAZOb7RvvmitMuR2NBu6sjyK9lyQl+jVTPwGoshhQqbap8llTUjimu4kuU/hA0sNm2LteAyT8
-	Bvm6UHcWQAzefYT5Q8W3N0XQkQByA+vyiDZtFI14pYFL8drNd/uCt7vPdPY2YxawjlFt3f7DmKH
-	+Ci6ZlemquIlozqc56lmR7lIbODyx5wSl5Kf4z9nJK8GFiCKheq3AJ2NIc+4MKeHFQ3Gnqqb70A
-	Ir1RO4He6Z67fpXeoBTn8y6pzYgmPH4sIXaZtOk8lNfI2lT1wAPaUjw==
-X-Received: by 2002:a05:7300:2d06:b0:375:ed63:5f12 with SMTP id 5a478bee46e88-38b277ec329mr32722994eec.22.1798519297804;
-        Mon, 28 Dec 2026 20:41:37 -0800 (PST)
-Received: from lappy.taila8a9bd.ts.net (108-228-232-20.lightspeed.sndgca.sbcglobal.net. [108.228.232.20])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3c3397f5sm33102586eec.6.2026.12.28.20.41.34
+        d=1e100.net; s=20260707; t=1798519481; x=1799124281;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Pu7AFyJYMPYeC73IFzNqL9h7qSX46Mm7+PdvWkoDUxE=;
+        b=B2KsdSjxq44iQXoYp+qKMyWeoMZlxy7iSc8VLLPhrQRWCcjnxvJJ6Tgg+R5F0LuUR3
+         CEMLWGQVQH/oE9aFHELF9zkwWsKDUREFsEbrtWlfLzxGe6xmKyz2zJblqv86aIx2KTEC
+         XNQ/cBGZHogRoij8hOf5Q+tosjQNblg4fR0BOm2GPNCpk3qIchjalRPJBRqNn5g+eDQG
+         N9d9lIdLjxuYYq9jMzwEjonc+BDn5CBiImKgyNGBBp6b4DKj3BXtSsTBxsYygtqflkFh
+         zog34i7dBqqNTm6goZRbGI/FLytV2ZSW0kbRw0SRCZR1DE07naCu1yy0LOOv4rRY/ZZw
+         kfkA==
+X-Forwarded-Encrypted: i=1; AL+hErGaMbirOwnYo4cd/UTKDHbeb+bI0p9P2mEI+2I+1t96TDyVJVnd8sLsfInSZkWUJCd17WjrKbo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHJdI2T8t1yCpGwVy2c0SRL7AdMsgFc9H64oGOqAymPo6E2tjQr
+	e92ndzkJsxtcMDsqVtRrsOa9E3/nx4WbAhSMdFLEI7B+gPNb3cuGnziZl4qUQg==
+X-Gm-Gg: AZFdTZeALtLeWwdqtNYy0OTfAVRtuuWm1cW5HTVGBg/mF0dsYxEuJoWJmJOrpZDFEln
+	sJpqDU0YWDf1+JmF6YcimGcgL4eQxfyUlW4O5IcxgQt7UfTjAhXTymArSecTDE0WOW/QYDADKfD
+	2Y60iYI0CZLG0PowKdt7J2thFS17o5rOj2Gy/Nv3Cb3Z5pgRWzD+moylqZNmoo3WvP9B6DVQm6h
+	blq0PzIR8INF4IpvDRD5qPWQyq77iWcM2ZdPYpBJmvYJFKINrpy6nQmNW3AwgbPxTDnWzGQ2ixu
+	PmJTYic+GaH6L+Gbm2wHXVeJ9B6hb1v0IzsqxBRdr/Fr8dfAhb3zoeSsbV4PriVFSS+dpr0POrM
+	HZ8ZbmaNj7XsXL3PxXEqUCdspF/iNJEFiAxb2wvHbovmx6GbLB7YUUYgy+fr6rOjfE7yzDK70Kx
+	wiKJjdfVXL9KM+4h2w+FFsZlM/tXn7I+6tTG57CAr4yYP7Phs04zmedoAtxBqZbjNO47UNnyabn
+	gdqFoam1hRXBz4aaeVkniEck9nAKydai+tSr/+pq2tz9MRIDB826uCXt6BOc0rAdyhjRMnkGXVD
+	cfOPXNLDjDuIUF4ttscWHSDsJF+uramKcrbooq2jC1puIfF8DFrFvCKd8Tc=
+X-Received: by 2002:a17:90b:3f8f:b0:3b9:9252:b42f with SMTP id 98e67ed59e1d1-3bbbaeb8431mr18318386a91.1.1798519480789;
+        Mon, 28 Dec 2026 20:44:40 -0800 (PST)
+Received: from [127.0.1.1] ([216.195.223.48])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbd176597dsm33934425a91.11.2026.12.28.20.44.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 20:41:37 -0800 (PST)
-From: "Derek J. Clark" <derekjohn.clark@gmail.com>
-To: jikos@kernel.org,
-	bentiss@kernel.org
-Cc: linux-input@vger.kernel.org,
-	kernel@lists.opengamingcollective.org,
-	linux-usb@vger.kernel.org,
-	pgriffais@valvesoftware.com,
-	derekjohn.clark@gmail.com,
-	kenhou@kenhou.net,
-	green.koala2979@fastmail.com,
+        Mon, 28 Dec 2026 20:44:40 -0800 (PST)
+From: Yangxi Xiang <xyangxi5@gmail.com>
+To: "Martin K. Petersen" <mkp@kernel.org>
+Cc: linux-scsi@vger.kernel.org,
+	target-devel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yangxi Xiang <xyangxi5@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH v6 8/9] HID: hid-msi: Defer RGB updates while the MCU is suspended
-Date: Mon, 28 Dec 2026 20:40:55 -0800
-Message-ID: <20261229044056.600035-9-derekjohn.clark@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261229044056.600035-1-derekjohn.clark@gmail.com>
-References: <20261229044056.600035-1-derekjohn.clark@gmail.com>
+Subject: [PATCH] scsi: target: pscsi: Avoid use-after-free in pscsi_detach_hba()
+Date: Tue, 29 Dec 2026 12:44:35 +0800
+Message-Id: <20261229044435.197331-1-xyangxi5@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -107,180 +99,59 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-An RGB update that arrives while the MCU is suspended, or is still
-coming back after resume, is rejected with -EBUSY and lost. The sysfs
-store has already committed the new value, so it reports a setting the
-MCU never received.
+In pscsi_detach_hba(), scsi_host_put(scsi_host) is called before
+pr_debug() dereferences scsi_host->hostt->name. If the underlying
+Scsi_Host was already removed while the passthrough HBA held the last
+reference, scsi_host_put() frees scsi_host and the subsequent pr_debug()
+triggers a slab-use-after-free when debug logging is enabled:
 
-The queue worker now retries. A busy return re-arms at 500 ms unless the
-device is suspended: suspend owns the drain and a re-arm would survive
-its cancel, while the dirty flag replays the state on resume. A failed
-write re-arms up to three times, and the final give-up clears the flag with
-a warning so commit stops refusing for good. The worker holds off while a
-reset re-read is running, and a new store or a resume starts a fresh retry
-budget. A store that
-raced the work item start and lost its re-arm is picked up by the same
-path, which also makes the commit attribute's -EAGAIN refusal temporary
-instead of permanent.
+  BUG: KASAN: slab-use-after-free in pscsi_detach_hba+0x73/0x100 [target_core_pscsi]
+  Read of size 8 at addr ffff88800a35c178 by task rmdir/99
+  Call Trace:
+   pscsi_detach_hba+0x73/0x100 [target_core_pscsi]
+   core_delete_hba+0x62/0x160 [target_core_mod]
+   config_item_cleanup+0x8f/0xf0
+   configfs_rmdir+0x35f/0x580
 
-After a resync the re-read returns the MCU's ROM profile, not the user's
-pending values. While state is dirty, snapshot the LED class values into
-the driver instead of publishing the stale copy the re-read returned.
+Moreover, scsi_host_lookup() only holds a device reference on the
+Scsi_Host and does not pin the low-level driver module, so dereferencing
+scsi_host->hostt->name is unsafe if the driver module was unloaded.
 
-Fixes: f27e2e3c80ed ("HID: hid-msi: Add RGB control interface")
+Log scsi_host->host_no before calling scsi_host_put(scsi_host) instead
+of dereferencing scsi_host->hostt->name.
+
+Reproduced under KASAN by detaching a pSCSI passthrough HBA after
+removing the underlying Scsi_Host, and verified clean with this fix
+applied.
+
+Fixes: c66ac9db8d4a ("[SCSI] target: Add LIO target core v4.0.0-rc6")
 Cc: stable@vger.kernel.org
-Signed-off-by: Derek J. Clark <derekjohn.clark@gmail.com>
+Signed-off-by: Yangxi Xiang <xyangxi5@gmail.com>
 ---
- drivers/hid/hid-msi.c | 82 ++++++++++++++++++++++++++++++++++++-------
- 1 file changed, 69 insertions(+), 13 deletions(-)
+ drivers/target/target_core_pscsi.c | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/hid/hid-msi.c b/drivers/hid/hid-msi.c
-index 559824f8a64bb..c760264803f55 100644
---- a/drivers/hid/hid-msi.c
-+++ b/drivers/hid/hid-msi.c
-@@ -380,6 +380,7 @@ struct claw_drvdata {
- 	u8 rgb_brightness;
- 	bool rgb_enabled;
- 	bool rgb_dirty; /* A queued RGB update is pending, cleared on apply or give-up */
-+	u8 rgb_retries; /* Consecutive write failures by the RGB queue worker */
- 	u8 rgb_speed;
- 	u16 rgb_addr;
- 	u32 rgb_seq; /* Bumped on every queued update, guards rgb_dirty */
-@@ -1575,20 +1576,26 @@ static int claw_apply_frostfire(struct claw_drvdata *drvdata, u32 seq)
- 	return claw_write_rgb_state(drvdata, seq);
- }
+diff --git a/drivers/target/target_core_pscsi.c b/drivers/target/target_core_pscsi.c
+index 399dedd..ecae1fc 100644
+--- a/drivers/target/target_core_pscsi.c
++++ b/drivers/target/target_core_pscsi.c
+@@ -76,12 +76,10 @@ static void pscsi_detach_hba(struct se_hba *hba)
+ 	struct Scsi_Host *scsi_host = phv->phv_lld_host;
  
--/* multi_intensity_store() writes subled_info under led_access */
--static void claw_rgb_snapshot_color(struct claw_drvdata *drvdata)
-+/* Caller holds led_access and frame_lock */
-+static void claw_rgb_snapshot_color_locked(struct claw_drvdata *drvdata)
- {
--	struct led_classdev *led_cdev = &drvdata->led_mc.led_cdev;
- 	struct mc_subled *subleds = drvdata->led_mc.subled_info;
- 	struct rgb_zone color;
+ 	if (scsi_host) {
+-		scsi_host_put(scsi_host);
++		pr_debug("CORE_HBA[%d] - Detached SCSI HBA %u from Generic Target Core\n",
++			 hba->hba_id, scsi_host->host_no);
  
--	guard(mutex)(&led_cdev->led_access);
- 	color.red = subleds[0].intensity;
- 	color.green = subleds[1].intensity;
- 	color.blue = subleds[2].intensity;
- 
-+	lockdep_assert_held(&drvdata->led_mc.led_cdev.led_access);
-+	lockdep_assert_held(&drvdata->frame_lock);
-+	drvdata->rgb_color = color;
-+}
-+
-+static void claw_rgb_snapshot_color(struct claw_drvdata *drvdata)
-+{
-+	guard(mutex)(&drvdata->led_mc.led_cdev.led_access);
- 	scoped_guard(spinlock_irqsave, &drvdata->frame_lock)
--		drvdata->rgb_color = color;
-+		claw_rgb_snapshot_color_locked(drvdata);
- }
- 
- /* Apply current state to device */
-@@ -1647,12 +1654,51 @@ static void claw_rgb_queue_fn(struct work_struct *work)
- 			return;
- 	}
- 
-+	/* Pairs with smp_store_release from claw_resume and cfg_setup_fn */
-+	if (smp_load_acquire(&drvdata->resync)) {
-+		/* Re-arm until re-init finishes so a store during resync is not lost.
-+		 * Suspend owns the drain, and cfg_setup_fn re-arms the dirty store.
-+		 */
-+		if (!READ_ONCE(drvdata->suspended))
-+			queue_delayed_work(system_dfl_wq, &drvdata->rgb_queue,
-+					   msecs_to_jiffies(500));
-+		return;
-+	}
-+
- 	ret = claw_apply_rgb_state(drvdata);
--	if (ret == -EBUSY)
--		return; /* claw_resume_fn re-arms the queue on resume */
--	if (ret)
-+	if (ret == -EBUSY) {
-+		if (!READ_ONCE(drvdata->suspended))
-+			queue_delayed_work(system_dfl_wq, &drvdata->rgb_queue,
-+					   msecs_to_jiffies(500));
-+		return;
-+	}
-+
-+	if (ret) {
- 		dev_err(&drvdata->hdev->dev, "Failed to apply RGB state: %d\n", ret);
- 
-+		if (READ_ONCE(drvdata->suspended))
-+			return;
-+
-+		/* frame_lock: a store resetting the budget rules out give-up. */
-+		scoped_guard(spinlock_irqsave, &drvdata->frame_lock) {
-+			if (drvdata->rgb_retries < 3) {
-+				drvdata->rgb_retries++;
-+				queue_delayed_work(system_dfl_wq, &drvdata->rgb_queue,
-+						   msecs_to_jiffies(500));
-+				return;
-+			}
-+
-+			dev_warn(&drvdata->hdev->dev,
-+				 "Giving up on RGB update, device state is stale\n");
-+			/* Pairs with the loads in commit_store and cfg_setup_fn */
-+			smp_store_release(&drvdata->rgb_dirty, false);
-+		}
-+		return;
-+	}
-+
-+	scoped_guard(spinlock_irqsave, &drvdata->frame_lock)
-+		drvdata->rgb_retries = 0;
-+
- 	/* Pairs with smp_store_release from claw_rgb_schedule_locked */
- 	if (smp_load_acquire(&drvdata->rgb_dirty))
- 		queue_delayed_work(system_dfl_wq, &drvdata->rgb_queue,
-@@ -1663,6 +1709,7 @@ static void claw_rgb_schedule_locked(struct claw_drvdata *drvdata)
- {
- 	lockdep_assert_held(&drvdata->frame_lock);
- 
-+	drvdata->rgb_retries = 0;
- 	drvdata->rgb_seq++;
- 	/* Pairs with the loads in cfg_resume_fn and cfg_setup_fn */
- 	smp_store_release(&drvdata->rgb_dirty, true);
-@@ -2048,6 +2095,7 @@ static void cfg_setup_fn(struct work_struct *work)
- 			scoped_guard(spinlock_irqsave, &drvdata->frame_lock) {
- 				/* Pairs with the smp_load_acquire readers */
- 				smp_store_release(&drvdata->rgb_dirty, false);
-+				drvdata->rgb_retries = 0;
- 			}
- 			goto try_commit;
- 		}
-@@ -2114,11 +2162,16 @@ static void cfg_setup_fn(struct work_struct *work)
- 		/* led_access before frame_lock, matching claw_rgb_snapshot_color() */
- 		guard(mutex)(&drvdata->led_mc.led_cdev.led_access);
- 		scoped_guard(spinlock_irqsave, &drvdata->frame_lock) {
--			claw_rgb_publish_locked(drvdata);
--			/* The reload drops enabled state; push it */
--			if (was_resync && !drvdata->rgb_enabled) {
--				/* Pairs with the smp_load_acquire readers */
--				smp_store_release(&drvdata->rgb_dirty, true);
-+			/* Pairs with smp_store_release from claw_rgb_schedule_locked */
-+			if (smp_load_acquire(&drvdata->rgb_dirty)) {
-+				claw_rgb_snapshot_color_locked(drvdata);
-+			} else {
-+				claw_rgb_publish_locked(drvdata);
-+				/* The reload drops enabled state; push it */
-+				if (was_resync && !drvdata->rgb_enabled) {
-+					/* Pairs with the smp_load_acquire readers */
-+					smp_store_release(&drvdata->rgb_dirty, true);
-+				}
- 			}
- 		}
- 	}
-@@ -2379,6 +2432,9 @@ static int claw_resume(struct hid_device *hdev, bool resync)
- 	if (!drvdata)
- 		return -ENODEV;
- 
-+	scoped_guard(spinlock_irqsave, &drvdata->frame_lock)
-+		drvdata->rgb_retries = 0;
-+
- 	if (resync) {
- 		/*
- 		 * rom_mutex pins the re-check in the commit store: a sync
+-		pr_debug("CORE_HBA[%d] - Detached SCSI HBA: %s from"
+-			" Generic Target Core\n", hba->hba_id,
+-			(scsi_host->hostt->name) ? (scsi_host->hostt->name) :
+-			"Unknown");
++		scsi_host_put(scsi_host);
+ 	} else
+ 		pr_debug("CORE_HBA[%d] - Detached Virtual SCSI HBA"
+ 			" from Generic Target Core\n", hba->hba_id);
 -- 
-2.56.1
+2.34.1
+
 
