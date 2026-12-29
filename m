@@ -1,83 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.166
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798548531;
-	b=0SMY9aIwNZybSrdnA4iqyHPcInBKHjd5dyfysuaGU/a7Y4XjnQDmaTNyqYER0hYogy5e
-	 kW+08EAfsCWWz4g3pjh3v16/JVmLsl3KiACHyk6HtHXBeYyAsMCQvQF19TrYOJqDnVQiQ
-	 QC+InpxvQJNbYxVPAVQugK0cjcvTBEIyHMPQp7B0LQkIVTE5M+WdsTvbFsOGpJPCawATq
-	 4G+9sVRxMNRLp1akDScOlVFsELUgkXWMMa50Hau83LCAuwEOWDd3Bo6NcLy014/2PuvYt
-	 lagpuGlSI6TxPYJ3f6JvoAvz7yjiTOC6G4Nakk/ymet2PXLnlGTOIVd1UhmFZNPrn1Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798548531;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Received:Received:
-	 Received-SPF:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Queue-Id:
-	 X-Rspamd-Server:X-Rspamd-Action:X-NC-CID;
-	bh=qH71G9d8Jcnvv2TejFT4rWIHhWP6DlNiP6cHLjKF+ts=;
-	b=mJ3pOWUcfqGAIWUdhDZBZgxfd5/ebVQWPfcpZ5LWHgAIFzdKbHRg+sevF3avJMrhX/eB
-	 AwzyRRAA8jCoaQPH+q+9TEhkIAvgtVoVCD2ERrXV4dMrFjYloGOV6bahgRoLEcepKE7DQ
-	 cRdh+NB/dMeANzz0VDtErCg/8UKtuJ0qQ8oGqtdF7yyS32QQvnywQq8KZzPw5VEsFJHPG
-	 8Xf/PK/Wedy25Mtt8BjZ5yHVVQLPLSgyN1UOCbk3lsCD2xYBBw+jT4G8tlqkMKVlRogFU
-	 bmFVpO8BK13re7tFVcYM6ixGonVv2IQ3TdWcpmuf7LIHbRmvWIxdXY8gfpbPerqmJGw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=phwe.de;
-	spf=pass smtp.mailfrom=phwe.de;
-	dkim=pass header.d=phwe.de header.i=@phwe.de header.a=rsa-sha256 header.s=key2 header.b=TFUX79gi;
-	arc=none smtp.remote-ip=188.68.63.166
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.166])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798548532;
+	b=gMWAwRsbaXptfT+DYuntqsWV+xHNk7R0Jyv9DMDfHZdaxLo4axQTWEJabIyQsZzu+Emt
+	 DWZN3sjTIbRNS032+E2OdRG6neC9Zc/r4/UMUxAW7WkPVCCEVDzdh7GezA4IHIYLuHL1n
+	 2bVXIf7agTNEUiT09NbljblH2tXN+6zwEbK0Px+qmhOlv/In8AkrPV0tlIZsFaJ3xxJ49
+	 hnxOXeddq4anf8vNDy8dDRBhgWrSpq2yYBr2qiWT+yN0NzrkMWaw46fzTmFxiHo+EydWk
+	 IB39LPUzfgA5KBtg6+QejkWp9q/atOg0P1kLpenH+arEDQrIUoqPbDtfvtYGGVLW7jw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798548532;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=FANZGN5LQNamjilQAjRg2bamtOh4pxnk//YuLG2IPA4=;
+	b=yfoGlzPbbH9IYNZNIEXGBsC6EkPTEU/3hjfQj8v6ecwv49QHnbBzKgdsRKq7hh+hY4bn
+	 tBePDFTzbdXOe6miXq2p67x/EOruCrHn17AC/fL0mq++pwoUyXbFPWvQHS2lXh53khKpZ
+	 k93BZTImLSQJ6x/4zHDpud1pwXACsCuYKbroywLByM0VOCUwgFiqmdRkfADx7NE2W7SOm
+	 5hbUA6LinJkZ/FcDqz55KFbdmU5BURwI/SjUWsyq/mxEnpSHzYZjZ94AHCKWuCmgL6zjn
+	 GjYMkGB2j9srQwVvwum8SbVUk6yTTw+8SmyOPSF0rD2V2vJr/EVhemUNtQU7OtZHBDg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jfcZ+JsJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 286A7606A68C;
+	Tue, 29 Dec 2026 12:48:52 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jfcZ+JsJ
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798548532;
+	b=jSR5dLRgYpC6NON+YtVzyrdsG9v+rHAny9e/KMlBLr658KmURMKKRfIIoghBnbkkiXSH
+	 XGZOYL1m9Y66PKSE9bv5U4jebdgOZ/XvoWF+V5n2RMvXjInT2TF67wnqqPXSFyjQlHN3w
+	 5Wx56ZN850k/5++DB3YS+6OB+Gz/cE+3uAkFfoktviMHnXau0zr6wYz6K5H25uYSCEnFi
+	 afNTG44bFEdop49RpfS0eik0X3ekCG3dq38HWLeGydn8EF0dXYAkSJq9rFNBtKszz+vV1
+	 K3H29zbcll5GmvvZbUBPElCWbaLsW+ULqBalf7pBny7zcBUs8eYv9DODHFAKFe7UBeA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798548532;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=FANZGN5LQNamjilQAjRg2bamtOh4pxnk//YuLG2IPA4=;
+	b=beqFigI+VME3KJF9MY6rwtCwd/m+KbHr/S1Xy/oOnqU4HGzE7h6Appg+CZl0ymz44DdJ
+	 J7r7rLUo/O52lyQiMHVGTDsgoYhVA1VeXWFinR147/R+Om+pEGmFyuu+MDi/OMxsCIqfb
+	 qFj5FibEO8hCcqF+uDYnUeVbmY1IN0Y9ARSx6BPm35ozC4qvbjqbj6SZryr1Ba73spG2Y
+	 R7Ty9QS5ROHEoW+pLs2wSBAS7Z6MJ7smxO6F/rb8xB+XE/wRxdCI0psYVdpTHnKj1BVHm
+	 KYwaYeldLyJ6h1p9TVLcDbJ1LpbVI9Pne2jIt+yh11fdrwvtASAdWIcaa5ONzwJKXqg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B609606A330;
+	by smtp.kernel.org (Postfix) with ESMTPS id 186BE1F000DA;
+	Tue, 29 Dec 2026 12:48:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798548532;
+	bh=FANZGN5LQNamjilQAjRg2bamtOh4pxnk//YuLG2IPA4=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=jfcZ+JsJBHZMQApzaqPdefWmI0j/9mWGTqeUojkrEghXWJxR7NHLzHu2DzgD50q9l
+	 rXXSrvjtBmVj/FHUJKqZ3VueqAxFRCkgLIuyJa3H3LawS+g1iDeqQJcUc/N1tGdCd/
+	 CGgmFh3uKpGI8npkB8gETLgIt3yERfq6/epbmn5K0r6efpppwQlW6JcZ58eemvcWgN
+	 uUS+Ir1h3oeBJZg8X8Dpzak0CHfJlrycJb5y/GPSnGZ5OPCSYfAEnatY5y8grFx3Ml
+	 vsqwTiJ/MepOMiicpFZAuWjY43o1D4N6rjw9DNKLvAWOgH+ww4QlzEVfXB4FybnHi6
+	 scC3YfpyNpUPg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 986F25863F;
 	Tue, 29 Dec 2026 12:48:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B609606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=phwe.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=phwe.de
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=phwe.de header.i=@phwe.de header.a=rsa-sha256 header.s=key2 header.b=TFUX79gi
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=phwe.de; s=key2;
-	t=1798548528; bh=wQBM4R7t+KBbEmfqGThJgrYkuty2lxCst+CwuKxgOU0=;
-	h=From:To:Cc:Subject:Date:From;
-	b=TFUX79giJawLDgaV4xGnM0MtjsJSRPmppPl0nim+jBMY1k8rp86Bys7u/eQw2QQv/
-	 ZPSNe1UUmn28B7SxzpHjJLJB72kepta2x9q6QbL7admz9FhFxk2OKc48fdZfV0eWdk
-	 oDCubfp/QKPXKDhvrVJscl0UpE8YuCvMwsNJ6M8j6+YcidPCd86re6DODa6SFjsjHm
-	 fwkPXk0x4cxMzyMQ67N6EjzJFJZ6/9d1gb+qW2PmbyI5sLS9eJKQudfmdZOCXa5iqa
-	 Hhyj1bWGcgvRw5p3Zkp9kCBuFyWotCgdkUGja2Ep8sr64h22n1KIjPmmDOKgct4OfE
-	 2am5awBZJmpOg==
-Received: from mors-relay-8202.netcup.net (localhost [127.0.0.1])
-	by mors-relay-8202.netcup.net (Postfix) with ESMTPS id 4jzCgh4znyz4PDm;
-	Tue, 29 Dec 2026 13:48:48 +0100 (CET)
-Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
-	by mors-relay-8202.netcup.net (Postfix) with ESMTPS id 4jzCgh4DJFz4P1l;
-	Tue, 29 Dec 2026 13:48:48 +0100 (CET)
-Received: from mxe95c.netcup.net (unknown [10.243.12.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jzCgg2ymDz8sc6;
-	Tue, 29 Dec 2026 13:48:47 +0100 (CET)
-Received: from mandalore (p5dd25616.dip0.t-ipconnect.de [93.210.86.22])
-	by mxe95c.netcup.net (Postfix) with ESMTPSA id 31D3280189;
-	Tue, 29 Dec 2026 13:48:42 +0100 (CET)
-Authentication-Results: mxe95c;
-        spf=pass (sender IP is 93.210.86.22) smtp.mailfrom=kernel@phwe.de smtp.helo=mandalore
-Received-SPF: pass (mxe95c: connection is authenticated)
-From: Philipp Weber <kernel@phwe.de>
-To: Subash Abhinov Kasiviswanathan
- <subash.a.kasiviswanathan@oss.qualcomm.com>,
-	Sean Tranchetti <sean.tranchetti@oss.qualcomm.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH net] net: qualcomm: rmnet: Queue the acknowledgment of a MAP
- command
-Date: Tue, 29 Dec 2026 13:48:32 +0100
-Message-ID: <20261229124837.393465-1-kernel@phwe.de>
-X-Mailer: git-send-email 2.53.0
+From: Shahak Morag via B4 Relay <devnull+smorag.akamai.com@kernel.org>
+Date: Tue, 29 Dec 2026 14:48:46 +0200
+Subject: [PATCH] Bluetooth: ISO: drain the accept queue of a closed PA sync
+ socket
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -87,90 +83,85 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-PPP-Message-ID: 
- <179854852253.3232092.16083336056264551671@mxe95c.netcup.net>
-X-Rspamd-Queue-Id: 31D3280189
-X-Rspamd-Server: rspamd-worker-8401
-X-Rspamd-Action: no action
-X-NC-CID: 3VcJEt9KixYl2VrKhi9snE0ZtTZpruqNoS4hgrZpKQ==
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261229-p-24-v1-1-f1e0f48feafb@akamai.com>
+X-B4-Tracking: v=1; b=H4sIAC2sM2sC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIyML3QJdIxNdo0QDc0MzQwOTxMRkJaDSgqLUtMwKsDHRsRB+cWlSVmp
+ yCUivUm0tAPufzzxoAAAA
+X-Change-ID: 20261228-p-24-2a0716104aac
+To: Marcel Holtmann <marcel@holtmann.org>, 
+ Luiz Augusto von Dentz <luiz.dentz@gmail.com>, 
+ Iulia Tanasescu <iulia.tanasescu@nxp.com>
+Cc: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>, 
+ linux-bluetooth@vger.kernel.org, Arad Cohen <arcohen@akamai.com>, 
+ stable@vger.kernel.org, Shahak Morag <smorag@akamai.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798548525; l=1955;
+ i=smorag@akamai.com; s=20261228; h=from:subject:message-id;
+ bh=dnBWP6xCafdMP7MHcy7xWpzCdtHyjCxor5UExp6aCGY=;
+ b=M6QX+bayCkZXMD8gmRDfhr7Br4VHYEabz6uHNfvQ8DwTfeFY6LAj2lFejW6XTufH1/yaJSwrR
+ Cqth0ClBkY8AKgAQCQ2NX/iOYiViUdwd753aMoWsLrPOxyydCxkjlfT
+X-Developer-Key: i=smorag@akamai.com; a=ed25519;
+ pk=q1prGq9QL1BKPmff6tqQEAiGPqJMbq6axbIXMryVotQ=
+X-Endpoint-Received: by B4 Relay for smorag@akamai.com/20261228 with
+ auth_id=2027
+X-Original-From: Shahak Morag <smorag@akamai.com>
+Reply-To: smorag@akamai.com
+Content-Transfer-Encoding: 7bit
 
-rmnet_map_send_ack() passes the received skb to ndo_start_xmit() of the
-lower device. If the driver has recorded the receive queue, the queue
-mapping of the skb is still the number of this queue plus one. Drivers rely
-on the core to only pass queues that exist.
+From: Shahak Morag <smorag@akamai.com>
 
-If the command was received on the last of 256 queues of a tun device, this
-is beyond the array of queues, and tun_net_xmit() uses an invalid pointer:
+A PA sync socket is moved to BT_LISTEN before the BIG sync is
+requested, and BIS children are queued on it with only a raw parent
+pointer. If the PA sync is lost, iso_chan_del() sets the socket to
+BT_CLOSED but leaves the accept queue alone. Closing it then takes the
+default branch of __iso_sock_close(), which does not drain the queue,
+so the socket is freed while the children still point at it. When the
+BIG is lost later, iso_chan_del() on a child uses the freed parent.
 
-  BUG: KASAN: user-memory-access in do_raw_spin_lock+0x58/0xa0
-  Write of size 4 at addr 0000010100000704 by task rmn/45
-  Call Trace:
-   do_raw_spin_lock+0x58/0xa0
-   tun_net_xmit+0x9ef/0xd00
-   rmnet_map_command+0x1e3/0x200
-   rmnet_rx_handler+0x23f/0x330
-   __netif_receive_skb_core.constprop.0+0x96c/0xd60
+Drain the accept queue in the default branch of __iso_sock_close()
+too, as is already done for BT_LISTEN.
 
-An unprivileged user can trigger this from a user namespace. If the tun
-device has only one queue, the acknowledgment is sent to queue 1, which
-doesn't exist, and is lost.
+Found with an AI-assisted code review.
 
-The modem drivers ipa, mhi_net and qmi_wwan don't record the receive queue.
-The queue mapping is 0 there, and the acknowledgment is sent.
-
-Use dev_queue_xmit(), which selects a valid queue. The acknowledgment now
-goes through the qdisc of the lower device. It waits there if the device is
-stopped or busy, and can be dropped if the queue is full. Clear the state
-from the receive path that has a different meaning for transmission. Set
-the network header, since packet sockets on the lower device expect it.
-
-This was discovered by manual code inspection. It was reproduced in QEMU on
-an unmodified x86-64 kernel with rmnet on top of a tun device. With the
-fix, commands from the last of 256 queues and from the only queue are
-acknowledged. Not tested with Qualcomm hardware. The kernel selftests don't
-cover rmnet.
-
-Fixes: ceed73a2cf4a ("drivers: net: ethernet: qualcomm: rmnet: Initial implementation")
+Fixes: fbdc4bc47268 ("Bluetooth: ISO: Use defer setup to separate PA sync and BIG sync")
 Cc: stable@vger.kernel.org
-Signed-off-by: Philipp Weber <kernel@phwe.de>
+Co-developed-by: Arad Cohen <arcohen@akamai.com>
+Signed-off-by: Arad Cohen <arcohen@akamai.com>
+Signed-off-by: Shahak Morag <smorag@akamai.com>
 ---
-Tested with KASAN and lockdep, as an unprivileged user in a user namespace.
+Retested on linux-next 20261221 (x86_64, KASAN, QEMU/KVM): the bug
+reproduces without this patch and does not with it.
+Tested on a KASAN kernel in QEMU with an emulated LE controller on
+/dev/vhci; not tested on real hardware.
+---
+ net/bluetooth/iso.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-A reproducer is available on request.
-
- drivers/net/ethernet/qualcomm/rmnet/rmnet_map_command.c | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/net/ethernet/qualcomm/rmnet/rmnet_map_command.c b/drivers/net/ethernet/qualcomm/rmnet/rmnet_map_command.c
-index d334727e1f52..22f95807aa41 100644
---- a/drivers/net/ethernet/qualcomm/rmnet/rmnet_map_command.c
-+++ b/drivers/net/ethernet/qualcomm/rmnet/rmnet_map_command.c
-@@ -52,7 +52,6 @@ static void rmnet_map_send_ack(struct sk_buff *skb,
- {
- 	struct rmnet_map_header *map_header = (void *)skb->data;
- 	struct rmnet_map_control_command *cmd;
--	struct net_device *dev = skb->dev;
+diff --git a/net/bluetooth/iso.c b/net/bluetooth/iso.c
+index b77f62c395e9..6b2a7a52596a 100644
+--- a/net/bluetooth/iso.c
++++ b/net/bluetooth/iso.c
+@@ -1124,6 +1124,12 @@ static void __iso_sock_close(struct sock *sk)
+ 		break;
  
- 	if (data_format & RMNET_FLAGS_INGRESS_MAP_CKSUMV4)
- 		skb_trim(skb,
-@@ -64,9 +63,11 @@ static void rmnet_map_send_ack(struct sk_buff *skb,
- 	cmd = (struct rmnet_map_control_command *)(map_header + 1);
- 	cmd->cmd_type = type & 0x03;
- 
--	netif_tx_lock(dev);
--	dev->netdev_ops->ndo_start_xmit(skb, dev);
--	netif_tx_unlock(dev);
-+	/* The skb can still carry state from the receive path */
-+	skb->ip_summed = CHECKSUM_NONE;
-+	skb_clear_tstamp(skb);
-+	skb_reset_network_header(skb);
-+	dev_queue_xmit(skb);
- }
- 
- /* Process MAP command frame and send N/ACK message as appropriate. Message cmd
+ 	default:
++		/* A PA sync socket in BT_LISTEN may have been moved to
++		 * BT_CLOSED by iso_chan_del() while BIS children were still
++		 * queued on it. Those children only keep a raw parent
++		 * pointer, so drain them before the socket can be freed.
++		 */
++		iso_sock_flush_accept_q(sk);
+ 		sock_set_flag(sk, SOCK_ZAPPED);
+ 		break;
+ 	}
 
-base-commit: a786e9f71866ac875e994e166e555e1da57042c4
--- 
-2.53.0
+---
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+change-id: 20261228-p-24-2a0716104aac
+
+Best regards,
+--  
+Shahak Morag <smorag@akamai.com>
+
 
