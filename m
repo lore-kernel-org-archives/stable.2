@@ -1,57 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798511505;
-	b=IcdZz8oMOTlgPp9HzExlQN4mL4rAKTrUdOPWVTPSsn4P++53KzlQ+LjsWW25rOMr8JdA
-	 fDlI2r0b/+EJS3puobwZTv1iiZL/MJUlDTTrLAUgbbt/WCm8s9f5FbHEhvTMn1pfcGlou
-	 hdkmOBqx1W3e3rTPJyd890Vu6ZuZF43xdVyrGrTqd+jylGnuxVZ7D35O246LH3RWurq3P
-	 +FAl5QlYX0qtQ5VsjCI84DV23DraK8GnuBxoij5n9UHVDk8QGNDKo9miqhwO+UVr+a6l7
-	 sfahnWg7FZrHwJN47h2dHZwS7si2e4Rq/tIZqPJmF5RukzxfsmqKYGuG640wLQ9EJoA==
+	t=1798512275;
+	b=ouiFLpOAeOGKDXMDqrmTCy4COWnjv+deJ1C+7U+xqC/YX1YyUZpZq3Km+7ZzixFmtkPD
+	 rPzQBcnFhZU+5GHv3HI/f8QBABos+S+OkwAN4JHjF/l1yctLlE6UU6aVZMCPkt1qZeOmb
+	 TQ+/NAR9M7R0GOAQ5mkpy31oR4klXxencLrQiCvuxESEumeYDa8imfW8rPXYpuM6H3kYz
+	 5YSxlcHXCYcgT0aqrqdVXTonnu+Yv0qS40H8IQZ+DyrM0VaJ3Pzh8496Gokz9NK3We9Ha
+	 76giIiF0VA+fzBlTp8pmkp61j4n0R6/nr+khm8FLqGAS7+jIzyDfuSmbydlSdevHqyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798511505;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=yn3jC1Dq2yv1+dEUzGJuc2tEuqjJIaSKv0zSjCkSX2s=;
-	b=vFhzWreWQRLcaIbv/siVeLCsqEOXj75SpdvwcEHnIugnZb6+l2yFo0U07beeEyDATjmE
-	 i5bp10BiFPC5Kmm6KyJ8Rb+jMTX+8hoLD/hqUFKvsmuoY+fXzog9hym2yUPDcUbtPRa4N
-	 FSfqVpk0/lQgm/ufrbAi5C7Zm9fjgioVqXYLs7yXucJR3p/gG6oLy+K7++LQB2tXPcFlH
-	 C2jDAtiaqaV/hTvASgoG8Auglr7b4OljNXzR8LfSrxBRLDU+vhxCbIX2c5bS0mo83Mz8Q
-	 6obyZMtYkwLFeEOOnknhS96CZpnPZnG1sUp+EzIdL9RGVTM66HsUXeW5F1oyN14Ypcg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798512275;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=4S43SXFRPe0BAK7+pHMLuCVMcGoDb8gt43u9EP2U4rQ=;
+	b=H0tlEfguj+A4m5gWj9L/T2CxWtJxG4izFu9v+/i0ZPsSAN5qdA06alZMa5ZgKc7/iehm
+	 audECywAltKseyv6nRVbcB+FNCEag06MevXajQT5G5EMt8cwvQSD9bWnwU/KzcIAvwZWo
+	 wLKqpC4ZS00DfbQv4FDf1qny1w5Eg5+UXG50zCq7VyiPhxbRwNiQCVb2ELgg5TYEbsx2E
+	 cjf76v8L5OQYSdfjTmhlU9B3u9VyKhujMfnG813WUzr0QHRDh40qljlDwhinfm9A8djdi
+	 Sde1BY7R1iCAQBsA2a4zFD4CU7bwRJTiEHUemtY+0sM6oF4ai1J+SUb+7gH2T9PjJ3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eEDC2ABi;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jgRIi6Rj;
+	arc=none smtp.remote-ip=209.85.222.41
+Received: from mail-ua1-f41.google.com (mail-ua1-f41.google.com [209.85.222.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA122606A6A4;
-	Tue, 29 Dec 2026 02:31:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3877606A31F
+	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 02:44:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3877606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eEDC2ABi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B37971F00ACA;
-	Tue, 29 Dec 2026 02:31:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798511504;
-	bh=yn3jC1Dq2yv1+dEUzGJuc2tEuqjJIaSKv0zSjCkSX2s=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eEDC2ABikqviiHvVqO1ichdrzlmyctqFIUu8Fw/3PToWRqDbVztGnFywe0t61K6PH
-	 T3ROt4nLVToVQB7XeEqqBuoeGIqZ+t36PV13j5WNIK8al6sOgvnywxXGB/NXecgj6n
-	 s378WnrFHFdaJbQCoi3Eh7M5yhJ7bvlRXRFbdaE8FibdI0PtoMmOCuEVWqvp4Sp1wd
-	 G7SLDHn3tL8Ufeo1hVyrtPqHGNwQCeZ893mD6PPO8Diyqx8SESyR490gCobG+Uoafb
-	 CJpVfNeD0ZVVcjo1ZyHeiGR31Mk6x8uMTstzhAqQibto/R+nMYFmEgw9layf7B3ilh
-	 KHEz289Eu90fQ==
-From: Chao Yu <chao@kernel.org>
-To: jaegeuk@kernel.org
-Cc: linux-f2fs-devel@lists.sourceforge.net,
-	linux-kernel@vger.kernel.org,
-	Chao Yu <chao@kernel.org>,
-	syzbot+467d56faa7809a907f05@syzkaller.appspotmail.com,
-	stable@vger.kernel.org
-Subject: [PATCH v2 6/6] f2fs: fix to deny write access on quota file during quota_on
-Date: Tue, 29 Dec 2026 02:31:37 +0000
-Message-ID: <20261229023131.2696015-12-chao@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-In-Reply-To: <20261229023131.2696015-7-chao@kernel.org>
-References: <20261229023131.2696015-7-chao@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jgRIi6Rj
+Received: by mail-ua1-f41.google.com with SMTP id a1e0cc1a2514c-9851592ada1so1081668241.0
+        for <stable@vger.kernel.org>; Mon, 28 Dec 2026 18:44:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798512274; x=1799117074; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4S43SXFRPe0BAK7+pHMLuCVMcGoDb8gt43u9EP2U4rQ=;
+        b=jgRIi6RjJk9Q8hWyc0+akyHtg+Oa5gzNh3s30MA9+hvpxl+SjBvJLBzCWn33XHfeyd
+         1E0emdFAcQTDTO4TqjkxDVQI+1AhPoF4Cu2QHl8vpSet92dmJMV+go7aeGbT46f7zS8j
+         U+fmXRld1MUJN6lnQaFO+wOWyrgE9g1kwLdfNNBFIjwdL45eauwHF7DI9bBQ3IUeJEOk
+         Ua8xtiMuReFla0uO82fdnwkroSAUUwZDiqhYiyRC+YMsXL6JvLSl46+V2uh7bMRE6P69
+         hOtHDuOkOrVGOOqPnIUV9OBo3Si/YOfJLNKDAtRX80+oNSPcmma1k9rl97wmViiAq1zB
+         O4iw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798512274; x=1799117074;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=4S43SXFRPe0BAK7+pHMLuCVMcGoDb8gt43u9EP2U4rQ=;
+        b=BA7Ym0gNaZeir2jVyvFpBEzFNOJXmuXmGBhYO8jYVuqMgEMu5CAeNIorTDMcm2kXM4
+         Ac6IrPbNj+EiLx2opBSmwofak3zIIaKoO3Gbwy/c+vDHlXPtqPvBGpBnX4jT+VtxE9LC
+         uWwSYnbGU2VqQa4vKB0azkCyol4XYxsWz62xbgavKhAlMOMZt+J3gG3XS/NtTMFI8xLa
+         voi+oDEQVKLmtsLxwJ+IMBrVwZ926qVj6rj9sgb/fM/bkmvrY6j9KnR9B2jxipXOsNvM
+         D+lyhVNB+Zbluu2o5LVBZ+SvR+SlFUWSW5DenPWE9uP5mIAM5zdt20VwuwLBLLwIauRP
+         OzDw==
+X-Gm-Message-State: AB4q+uECFByE0yc4gbw9fbvjh+PmFNR3L95OVLaNIne0TcI6nvETISp8
+	5Hypg+ognQelb2OErANiY2QTV5ZYR+udf64t/BkjVnbP6AGM5qN5IXMbQnqA1fJll3E=
+X-Gm-Gg: AZFdTZfUVKv0zX4P6LK59umJ7K4ih44+Np6PeZNOCnUZG7XrWkCarqdyb0yAKg8iqwC
+	4I9njKLpOYL0pVJXUDPwLwGtgBeqXPQC7OHjrIWtUnIeqHGQzflvDDMfVDQGwNlAteeEE8pK72x
+	BHEsr0SzzM8QOacHScgmMHhnmm3I9pAzSVrrnpJnOBFDHlpBuDa4XjnWYS5FrcbwFHb7gXWwZxD
+	7bjR7HQeabh/9HuL1MGRYPXj8EH5C3gS7T4X22lKSMG19ZNQbenheFy1tVuaZk88w6T5BFr3ocd
+	f/VAfktC+3P6sdpO8DuopvXVj1pixb4G09LAGWU9bSgXioCsCbjr4oARj4LfERWoh9NVvFvGiph
+	5PARa2nOWMZsTdxK53krOv23+/Ad35JRYJ6MZdje9RvYhADP/dl8MM1L28b2CA9QV/Qi8tu9Moc
+	Xe+DT0htVQkcMqMwE1+zKcft968UmmdkkvmYznaTt9SExMDGAWmvWHBso2StgZaelfzwVR7nEpm
+	66VG4c10HL19ngIX4g2OYMEnVABW9xzDncWeqNk/Jk+/5Yjx10JDE0HtKotwUpjI+/bi6M5NHzJ
+	9FZeKymbEvruNaG42YCV4J0vvbmOuYTEVyR8KQhvOIBkhakaSgwVYIqXjKSXnkxt7Wrb5X6vn+c
+	LFNB673kk
+X-Received: by 2002:a05:6102:5088:b0:7db:1890:ba6b with SMTP id ada2fe7eead31-7ddbffe5467mr5400158137.13.1798512273733;
+        Mon, 28 Dec 2026 18:44:33 -0800 (PST)
+Received: from localhost.localdomain ([188.241.177.232])
+        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-9a3b0b43c8bsm3647486241.1.2026.12.28.18.44.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 18:44:33 -0800 (PST)
+From: Augusto Cesar Perin <augustocesarperin@gmail.com>
+To: stable@vger.kernel.org
+Cc: sashal@kernel.org,
+	gregkh@linuxfoundation.org,
+	johannes@sipsolutions.net,
+	linux-wireless@vger.kernel.org,
+	regressions@lists.linux.dev,
+	walt@mckelvie.org,
+	Augusto Cesar Perin <augustocesarperin@gmail.com>
+Subject: [PATCH 6.6.y] Revert "wifi: mac80211: chan: chandef is non-NULL for reserved"
+Date: Mon, 28 Dec 2026 23:44:24 -0300
+Message-ID: <20261229024424.981-1-augustocesarperin@gmail.com>
+X-Mailer: git-send-email 2.48.1.windows.1
+In-Reply-To: <b9a73b8f-d8bb-4967-a2ed-b81f41c68f18@app.fastmail.com>
+References: <b9a73b8f-d8bb-4967-a2ed-b81f41c68f18@app.fastmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,194 +104,54 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Chao Yu <chao@kernel.org>
+This reverts commit 32d0b58079eda1019c0c6d012d8a13f74852b532.
 
-syzbot reported a reference count leak and kernel BUG in f2fs_put_super()
-during unmount:
+The reverted commit relies on commit 0a44dfc07074 ("wifi: mac80211:
+simplify non-chanctx drivers"), which removed the last caller passing
+NULL. That one isn't in 6.6.y, where ieee80211_chsw_switch_hwconf()
+still passes NULL and has been failing with -EINVAL since 6.6.97.
 
-  F2FS-fs (loop3): detect filesystem reference count leak during umount, type: 2, count: -1, err: -5, cp_err: 1
-  kernel BUG at fs/f2fs/super.c:2084!
+Drivers without channel context support (most of them in 6.6, e.g. rtw88
+and mt7915) now warn and disconnect when the AP moves to another channel.
 
-F2FS_DIRTY_QDATA (type 2) is incremented in inode_add_dirty_blocks() and
-decremented in inode_sub_dirty_blocks() conditionally on IS_NOQUOTA(inode)
-(S_NOQUOTA). This issue is a race between quotactl(Q_QUOTAON) and a
-concurrent userspace write on the same external quota file (other files
-are unaffected, and hidden quota sysfiles are not exposed to userspace).
+The reverted commit was only picked as a dependency of commit
+d87c3ca0f8f1 ("wifi: mac80211: finish link init before RCU publish"),
+which doesn't need it.
 
-f2fs_quota_on() flushes dirty pages via filemap_fdatawrite()/fdatawait()
-and calls dquot_quota_on() without preventing concurrent userspace writes
-to that external quota file across the S_NOQUOTA transition:
+Newer trees have the missing commit and 6.1.y never got the reverted
+one, so only 6.6.y is affected.
 
-Thread A (quota_on on quota_file)      Thread B (write on same quota_file)
-- f2fs_quota_on(quota_file)
- - filemap_fdatawrite
- - filemap_fdatawait
-                                       - vfs_write / page_mkwrite
-                                        - f2fs_dirty_data_folio
-                                         - inode_add_dirty_blocks
-                                          : S_NOQUOTA is not set yet
-                                          : F2FS_DIRTY_DATA += 1
- - dquot_quota_on
-  - dquot_load_quota_inode
-   - vfs_setup_quota_inode             (set S_NOQUOTA)
-   - dquot_load_quota_sb
-    - sync_filesystem
-     - f2fs_write_cache_pages
-      - inode_sub_dirty_blocks
-       : IS_NOQUOTA(inode) is now true
-       : F2FS_DIRTY_QDATA -= 1         (drifts to -1)
-- umount
- - f2fs_put_super
-  : F2FS_DIRTY_QDATA == -1 -> kernel BUG!
+Tested on 6.6.166 with hostap's hwsim tests. 9 of the 11 ap_csa_* tests
+fail without this revert and all of them pass with it.
 
-Conversely, if a concurrent write on the same external quota file dirties
-a folio after S_NOQUOTA is set and sync_filesystem() completes (or when
-dquot_load_quota_sb() fails before flushing), before
-vfs_cleanup_quota_inode() clears S_NOQUOTA on an error path, it increments
-F2FS_DIRTY_QDATA and fails to decrement it when cleaned afterwards,
-driving F2FS_DIRTY_QDATA positive:
-
-Thread A (quota_on on quota_file)      Thread B (write on same quota_file)
-- f2fs_quota_on(quota_file)
- - dquot_quota_on
-  - dquot_load_quota_inode
-   - vfs_setup_quota_inode             (set S_NOQUOTA)
-   - dquot_load_quota_sb
-    - sync_filesystem
-                                       - vfs_write / page_mkwrite
-                                        - f2fs_dirty_data_folio
-                                         - inode_add_dirty_blocks
-                                          : IS_NOQUOTA(inode) is true
-                                          : F2FS_DIRTY_QDATA += 1
-    - check_quota_file                 (returns -EINVAL)
-   - vfs_cleanup_quota_inode           (clear S_NOQUOTA)
-                                       - writeback / evict
-                                        - inode_sub_dirty_blocks
-                                         : IS_NOQUOTA(inode) is false
-                                         : F2FS_DIRTY_QDATA stays +1
-
-F2FS_QUOTA_DEFAULT_FL, which includes the immutable flag, is only set after
-quota is on. Fix this by setting it before flushing dirty pages, and restore
-it if quota_on fails. Still set it once quota is on, as it may be cleared by
-chattr before S_NOQUOTA is set.
-
-Also let quota_on fail w/ -ETXTBSY if the file is opened for write already.
-If an open which has passed the immutable check in may_open() increases
-i_writecount after that, its write() and truncate() will still fail w/ -EPERM,
-as they check the immutable flag under inode_lock.
-
-Fixes: 2c8a4a282334 ("f2fs: expose quota information in debugfs")
-Reported-by: syzbot+467d56faa7809a907f05@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=467d56faa7809a907f05
-Cc: stable@vger.kernel.org
-Signed-off-by: Chao Yu <chao@kernel.org>
+Fixes: 32d0b58079ed ("wifi: mac80211: chan: chandef is non-NULL for reserved")
+Reported-by: Walter McKelvie <walt@mckelvie.org>
+Closes: https://lore.kernel.org/stable/b9a73b8f-d8bb-4967-a2ed-b81f41c68f18@app.fastmail.com/
+Suggested-by: Walter McKelvie <walt@mckelvie.org>
+Signed-off-by: Augusto Cesar Perin <augustocesarperin@gmail.com>
 ---
-v2:
-- set immutable flag before flushing dirty pages instead of changing
-  i_writecount, and restore it if quota_on fails.
+ net/mac80211/chan.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
- fs/f2fs/super.c | 57 ++++++++++++++++++++++++++++++++++++++-----------
- 1 file changed, 45 insertions(+), 12 deletions(-)
-
-diff --git a/fs/f2fs/super.c b/fs/f2fs/super.c
-index 30f5043ba741..bce0de2726ce 100644
---- a/fs/f2fs/super.c
-+++ b/fs/f2fs/super.c
-@@ -3575,10 +3575,21 @@ static int f2fs_quota_sync(struct super_block *sb, int type)
- 	return ret;
- }
+diff --git a/net/mac80211/chan.c b/net/mac80211/chan.c
+index 29a6ad65c9a8..9ae0ca1a528a 100644
+--- a/net/mac80211/chan.c
++++ b/net/mac80211/chan.c
+@@ -89,11 +89,11 @@ ieee80211_chanctx_reserved_chandef(struct ieee80211_local *local,
  
-+static void f2fs_update_quota_file_flags(struct inode *inode,
-+					 unsigned int flags)
-+{
-+	struct f2fs_inode_info *fi = F2FS_I(inode);
-+
-+	fi->i_flags = (fi->i_flags & ~F2FS_QUOTA_DEFAULT_FL) | flags;
-+	f2fs_set_inode_flags(inode);
-+	f2fs_mark_inode_dirty_sync(inode, false);
-+}
-+
- static int f2fs_quota_on(struct super_block *sb, int type, int format_id,
- 							const struct path *path)
- {
- 	struct inode *inode;
-+	unsigned int old_flags;
- 	int err = 0;
+ 	lockdep_assert_held(&local->chanctx_mtx);
  
- 	/* if quota sysfile exists, deny enabling quota with specific file */
-@@ -3598,27 +3609,51 @@ static int f2fs_quota_on(struct super_block *sb, int type, int format_id,
- 
- 	inode = d_inode(path->dentry);
- 
-+	/*
-+	 * Make the file immutable before flushing dirty pages, so that no one can
-+	 * dirty it while S_NOQUOTA is being changed.
-+	 */
-+	inode_lock(inode);
-+
-+	/* do not disturb existing writer, e.g. mmap write gets SIGBUS */
-+	if (atomic_read(&inode->i_writecount)) {
-+		inode_unlock(inode);
-+		err = -ETXTBSY;
-+		goto out;
-+	}
-+
-+	old_flags = F2FS_I(inode)->i_flags & F2FS_QUOTA_DEFAULT_FL;
-+	f2fs_update_quota_file_flags(inode, F2FS_QUOTA_DEFAULT_FL);
-+
-+	/* either we see the racing writer, or it sees the immutable flag */
-+	smp_mb();
-+	if (atomic_read(&inode->i_writecount)) {
-+		f2fs_update_quota_file_flags(inode, old_flags);
-+		inode_unlock(inode);
-+		err = -ETXTBSY;
-+		goto out;
-+	}
-+	inode_unlock(inode);
-+
- 	err = f2fs_quota_convert_inline(inode);
- 	if (err)
--		goto out;
-+		goto out_restore;
- 
- 	err = filemap_fdatawrite(inode->i_mapping);
- 	if (err)
--		goto out;
-+		goto out_restore;
- 
- 	err = filemap_fdatawait(inode->i_mapping);
- 	if (err)
--		goto out;
-+		goto out_restore;
- 
- 	err = dquot_quota_on(sb, type, format_id, path);
--	if (err)
--		goto out;
+-	if (WARN_ON(!compat))
+-		return NULL;
 -
-+out_restore:
-+	/* it may be changed by chattr before S_NOQUOTA is set */
- 	inode_lock(inode);
--	F2FS_I(inode)->i_flags |= F2FS_QUOTA_DEFAULT_FL;
--	f2fs_set_inode_flags(inode);
-+	f2fs_update_quota_file_flags(inode, err ? old_flags :
-+						F2FS_QUOTA_DEFAULT_FL);
- 	inode_unlock(inode);
--	f2fs_mark_inode_dirty_sync(inode, false);
- out:
- 	F2FS_SB(sb)->umount_lock_holder = NULL;
- 	return err;
-@@ -3641,10 +3676,8 @@ static int __f2fs_quota_off(struct super_block *sb, int type)
- 		goto out_put;
- 
- 	inode_lock(inode);
--	F2FS_I(inode)->i_flags &= ~F2FS_QUOTA_DEFAULT_FL;
--	f2fs_set_inode_flags(inode);
-+	f2fs_update_quota_file_flags(inode, 0);
- 	inode_unlock(inode);
--	f2fs_mark_inode_dirty_sync(inode, false);
- out_put:
- 	iput(inode);
- 	return err;
+ 	list_for_each_entry(link, &ctx->reserved_links,
+ 			    reserved_chanctx_list) {
++		if (!compat)
++			compat = &link->reserved_chandef;
++
+ 		compat = cfg80211_chandef_compatible(&link->reserved_chandef,
+ 						     compat);
+ 		if (!compat)
 -- 
-2.49.0
+2.98.0
 
