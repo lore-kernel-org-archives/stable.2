@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798519285;
-	b=uLnX6men93vIbi9mdIv0yfRiI6rlE/QmjBvak69NKBcqYLKTBp0mF4eRRNk9ToieGQOM
-	 J0L+Y6wTBfdvT4BqxN+urOETsUHaHPoWGOGIGq+qOHvi+wKAJBQF2O6fEwJnXXwWe1DlP
-	 9WU5z3DxDJh4UFuUFFKyGmDKLsChKTOsrrhRc3xh7lTewtkafSSS3A8FSjXZrrYY17e3B
-	 4w7Kfuck3lkDvS9SfqlzSsxWjB9+NXD4P6bjYPTyncLaJ8YI0tUI8BvporUddCi251YtA
-	 9pqb+O4vbp/jsMgqGZSV8x2QJPQg2p55X/UGO/3tPwUy4kcFHc6C9UsxXUxYaSy8zdQ==
+	t=1798519288;
+	b=iKtrIlyPnPObaJ3w4ADldhEuZY0BKyxXfNDvYTwBqGWDC5phs2O/977tREsROmoWKXrq
+	 IKMOS3BqF0L1VmBbCupnJ3qrOsupLJGwxtxGUswvQMt01MRgVIK0CzwehtdIQ8OHyQwaF
+	 Q63dIFB+cIC4IgASjuC79HnBvLwLKEctqMC4Ohi/+nuD+57/MrA/EZwHbLgBZ+yYMEo2l
+	 t4VLg4rly+tVBCkR9X8vzHgLnsj/iUHb7vrlBCL011oJKpH27V5hICgzAWzUwE12uVFRC
+	 grExOaN4bSaGmvVOz1thet/F33N/qdO5W4cNm+rd4Nvp2XqBwlC196Tu2mewYSo6nxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798519285;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798519288;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Hx1S3tCQPi8RdddO8Dmx4GW8TqjBHUenTMCk5aOqmZk=;
-	b=Ph6ParCZtIfTHrCA9gWbdizxyvRY6Ow6ruYfeEkzx10p5dOK1iOBy7M25hek11J4qi+r
-	 pZ6c/+TrbcVnKHncmgaDLvukGpTB75fSMoT1U1XfcwanyQ4mjKiDPzS2gai+u1x2cnKn9
-	 13CK2e9gUNCPpttqi5vHdvIAFp+os6uxSsfepMXACopnpcEDvNP0ndH9ltcAta7u4HanS
-	 6urBd6ZadZtqB4+cgijP0GiWnry3CJhKM0nBTW+SrctSM7WcXm4igjiJvL8h8kdSQot0M
-	 DSvEUyCXZ6YnIXtBUZeBrQ5Zl1o9wgwxeVMmTbgVYBJxZsLLki2crjXwcw+Lhzf8+HQ==
+	bh=Gx9vBeKSJ71G4x5DcR3ZKJSCy+U0xJgRiqPUT59+g7E=;
+	b=paHBdVMM6Ibq1XHfp3Ey2cAlj9hI44i0x0k2833tOD9ajt1Tbm52X2E0SMs1vX1W/gTx
+	 KwChencIrp5NFbCP7P9+FqdVybBux+hGPORFCrs5/T1NCxhNGrAG4lBi5GFVrvaYwLf3n
+	 Jdhas5O+Ssr33DH03JU8optMjVdNwoSSX/uRnFyvyUilzaGIr3HJz8UrfaLU/ouwVPaos
+	 aylLrLcUzJ77cygqvNfNc060SAt0UL7+bBEitCrpCXC9ltLD3J0g0/f1oqyr+Ez/qR1uv
+	 QvFOsaMU0u6K9Mm/2aE9RcZK5kxhV8JlP2ARAP7BLOiN2PHCu59P+PVSL6WI5RUH6uA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=avJ5mSTC;
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NYgCD3sh;
+	arc=none smtp.remote-ip=74.125.82.48
+Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DABF606A335
-	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 04:41:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DABF606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B536606A683
+	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 04:41:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B536606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=avJ5mSTC
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38adbe81e8dso7218325eec.1
-        for <stable@vger.kernel.org>; Mon, 28 Dec 2026 20:41:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NYgCD3sh
+Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so8628708c88.1
+        for <stable@vger.kernel.org>; Mon, 28 Dec 2026 20:41:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798519283; x=1799124083; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798519287; x=1799124087; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Hx1S3tCQPi8RdddO8Dmx4GW8TqjBHUenTMCk5aOqmZk=;
-        b=avJ5mSTCoRfhRoSr9vkftXUWjxbaHr7ung1kNx3bOpcqyEhOW6Sv5ruqXk57cliFLk
-         t86nXeCsUwbfU4TKm+lfTO/RmoPT/5u2F6Z0ZF7uTcuejDAOXsovgjhp6081Rl9hKWW6
-         et8HbNnolj70C2R8G21FE499FjgtvX+1KA1G5j/6BRI/AdJk2SV3kiKGbELqq+8GLQz6
-         Th6t4hGSzgrw2RuQKXoZBmSqTVl0LqmjBaeNhj52aPbtuL86OwttVperkuF3cV/HPsy0
-         hPjSQ2wc8yRwCbgPkoCcvysVTN/4cmB/OjMXwZNoQybucVqPFnyQsH9jkw+BFPoqkaqG
-         hUdA==
+        bh=Gx9vBeKSJ71G4x5DcR3ZKJSCy+U0xJgRiqPUT59+g7E=;
+        b=NYgCD3shsJm/cOWybwiYOUtiWy0onaeA7ujjOHRstTJjT+u/GTUsdPUlrKS6hZIotT
+         7QNhaUkVV1gz3vhTAAQqAITqGb1fN6HgekK9uysKaV5LQH5+QZ4JJTLL8QuNlB8iL7eo
+         s7BxikfRU4e6GhzI0df+vGTSOQf71y1sUIWiY1+vK6wSAE+/kLbx8xGt+954nyEbTfpW
+         upyrR/ekT7xT/cMMqeJ/x+c16raUUEIDKwggwF9M/7AqGrELiC/uKh/m4DXIxhGYxWbA
+         fbIrdOe4KBlhvBHddxAJd+5Z5NmVJWCZASiQHxLrdUQCSeRDGp0iROufVCtEZuMB3RGJ
+         qVCg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798519283; x=1799124083;
+        d=1e100.net; s=20260707; t=1798519287; x=1799124087;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Hx1S3tCQPi8RdddO8Dmx4GW8TqjBHUenTMCk5aOqmZk=;
-        b=dnjyLgRSFYsr0kC487z8HXJirsntlfNcVrzIt2nc0XFBBbHFVauhnYQH+WMk19KX14
-         +18tpIMd/GjZz6i589qASsS6pyojTBmrnc7OS6ks4UOOB+xrWVAyaOutDmA/V55HraBL
-         SEwlBfuVMjlzcTNcGNVz5E1KzFGsiFp8bk6bOdOWa5Bjd5I711w8bVowb0cNak/Sd0F2
-         6pDQ0YyFmOqrJzL0h3/3X4PXnPh9sz26sF5/tBB1lJFNnHwJX9SIYY7Xe6wvdjSEwAZO
-         k1OMoSV2TEFcVH/TYc88b470XgPy9srwgO+pVPpZVCBcT+dV8jHV2aJRD3KUkLM5Ufov
-         Z43A==
-X-Forwarded-Encrypted: i=1; AL+hErGjV82j8rhKRyJQa4I/0ICwf/hLrYHa/MbQVE65JbnEiPy13yJfQAKXyNOMprSt7WBKT3ZOiLE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG3MvGa4hhlGJRfewiG6odBFGPaET4rzzyR9yKmpP4J26FQFlLA
-	db8L5+6Zck/fGp6Q+JVquyhIyOKelbFKoeaLE6EX/Xf11TbH3qdY3OxW
-X-Gm-Gg: AZFdTZeeswR8ypNrw6f4jpXWhQZnRhFWHc0+CoS2hx2F3W/2yi6SfZ6SbaJtEKjPDV1
-	s65eE3fioAmiwemarpS66zNKoMjPhGEgpT606GHM751BYHJy6ukVX9pKw8L0gTuLusFV8ZUmnsx
-	l5tWlwWjs9RIFFqHNWO0ULGsolG9SjPIvJxI5bWK+cBc3sRP8pFC5UpjxJR5JesJYEh/PZld5lh
-	GtXyN4Zg6CvO1Uh/fMOF8ov3gExZU4lQBo8J3YjYsGp6/oyZiQzxsFxsWMx9aQMyNjheMBix8VT
-	f2LsZnypiIOjTWPLulO96MinhGMtxtmf3MWHg3jkRGezNWEcXXDphct48lMS6TZ65i0UB6519uW
-	e6Tt7cVJW6JAzfIFIi+slOUO8D+tZAeI6bkHWAa2+21onuWNECbcrKC7oOMVZJy2M0xpL0Vqh7L
-	v/yjfPpMN8Xdma5O2cpdcwVCsdx3fEoIWFoAJPuWDZhUalamX6uah8wH4CJIF0ohavXlf/jhjF3
-	95LNUdqkr3JYvZM4T3mXmsUlzo0XBqowutwmYExglOfX+6HYxDkkTIctEKQ/OoNZR0+XuPnKJma
-	ogRTj3S3GimBUNMjtLtCHUo8a7Dfrklm2espcoQpzvZkpAarpuaHtxJga9BZkpk8YoacfgAtaFU
-	OpJbEXw5n6Jx6NEVccZ/F1AwtEflSs+mK+Pxq84kICPrjSOSH71VzeA==
-X-Received: by 2002:a05:7300:504:b0:38a:b962:e61a with SMTP id 5a478bee46e88-38b180cde8fmr32852158eec.4.1798519283053;
-        Mon, 28 Dec 2026 20:41:23 -0800 (PST)
+        bh=Gx9vBeKSJ71G4x5DcR3ZKJSCy+U0xJgRiqPUT59+g7E=;
+        b=DiegMcKfLBJIR/bmI5PcBG596OLHw4vdm+OptrjIIXFIVOn3TtChVZRDinTrrlgq+S
+         LioC4SbUgsglSfYWzDpTFCcRYbbuVv2WxHIXiL6YNxx+CzOQvjvGifulS1YIpp+PAqpD
+         ZdkAE3Hm8UXt3BxI1TtB00nRnxY1Gv2TXD+qbGmjDKSccibhA4utFThQ8zH2P2YdsHdN
+         /bt9SfCKuc40ame08yy4/98qP/2jcoIrJ1pMH3oMl7k3E7HEXj2fFmpVR/gui3UNDDOk
+         8GP7+Q9jmEbXbLEmT9KsHwp+WUD+16QBDEKiVKeQTZ1b74zZ4aXeKlPXjS6qtt/tzCaC
+         EdrA==
+X-Forwarded-Encrypted: i=1; AL+hErFDG51adSNh1z2w81TfqBHYFkAsUOGiLZl5L2/tvtSUtgMxrimYStr7UScve/Oo+rsqzcTixtw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGUj8bGCc51Enfjnd3Gxn0Tfp/Ufuf4uTyLbwWXln3v1cZSTCxH
+	b/nx3APMYWn5H1Bw7GFUf0elll9Tw0IFF2+MNQ8M+8PUnTQ5Kp1/Da4K
+X-Gm-Gg: AZFdTZewtLfcDsD1Oc6VFiprN6LMU1i7WBtL+2lLINMMLueur/7Tx5pGwtu7OHQMwUu
+	yeqgV1GWVCYK8ywbCIk0ugtMxIAqb0HybMy0gDZ0k5zN2OU2voZb6eiDp0rwFUCVxef9tNGERS4
+	8YcGytKtuaCYQUqD8tBeUylNsWVK+Ymsa6IYQt43s/5EC4I036YEaDE5B92r3nb/lK/UFElTE8n
+	3va97Y2UtsStmpqWFzp89fUP4I3QIoxxyJ4XIvD96bn4y1ZyGmoJtFVIeCagto1hSBxdg5ob/mD
+	MOLPzBSnsB920VE5CqXpkTaadnD7Fc6xyJmEAIwOJQ/RIVi3qu1wTWA4Unx1yMjPMkDdtLIHGDn
+	ZrUw9JK4srV7SGYHZ9tXaDIEFMrh8Ouj8i3zARxEFlIa6RQCbeqJ+IBAA9L7xEAZLpAaKf3I+37
+	InwyPa/5Gm6+ByEiu2J2wVQ8nCi40hiOnrFPfv2sbfQIDBf5NruATBhRnT7xwEyHnCKcKxB8+Uw
+	mWmAypZAHdTbv0PL85vkzH1MJjEEvGbTfKhxm3rn8R5FpCrHUKGhxX38SYkEXDlpvqVINaQXpwk
+	nIKjCEi0+EZhvXE8Z1rTnJ/1UwhjEVZr0tDn3miaO7NzBZTbkwxBZ8hcM+Q0/un1Gs+ZTQnciQ7
+	eTLKmLuSktQK7KslaWuwW2YwW9pjR1ZwQOGoDSV+soD3dtWgUgaGpIw==
+X-Received: by 2002:a05:7301:4195:b0:38a:3cd6:10ee with SMTP id 5a478bee46e88-38b148103e0mr36401809eec.4.1798519287402;
+        Mon, 28 Dec 2026 20:41:27 -0800 (PST)
 Received: from lappy.taila8a9bd.ts.net (108-228-232-20.lightspeed.sndgca.sbcglobal.net. [108.228.232.20])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3c3397f5sm33102586eec.6.2026.12.28.20.41.18
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3c3397f5sm33102586eec.6.2026.12.28.20.41.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 20:41:22 -0800 (PST)
+        Mon, 28 Dec 2026 20:41:27 -0800 (PST)
 From: "Derek J. Clark" <derekjohn.clark@gmail.com>
 To: jikos@kernel.org,
 	bentiss@kernel.org
@@ -89,10 +89,11 @@ Cc: linux-input@vger.kernel.org,
 	derekjohn.clark@gmail.com,
 	kenhou@kenhou.net,
 	green.koala2979@fastmail.com,
+	kernel test robot <lkp@intel.com>,
 	stable@vger.kernel.org
-Subject: [PATCH v6 4/9] HID: hid-msi: Track queued RGB state with a dirty flag and sequence counter
-Date: Mon, 28 Dec 2026 20:40:51 -0800
-Message-ID: <20261229044056.600035-5-derekjohn.clark@gmail.com>
+Subject: [PATCH v6 5/9] HID: hid-msi: Add a commit attribute for MCU settings
+Date: Mon, 28 Dec 2026 20:40:52 -0800
+Message-ID: <20261229044056.600035-6-derekjohn.clark@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261229044056.600035-1-derekjohn.clark@gmail.com>
 References: <20261229044056.600035-1-derekjohn.clark@gmail.com>
@@ -107,380 +108,301 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-An RGB update that lands while a write is in flight, or while the work
-item is cancelled, is lost. The store has committed the new value but
-no pass ever sends it to the MCU.
+Four write paths end with SYNC_TO_ROM, the command that copies the MCU
+working copy to its internal flash: the M-key store behind button_m1
+and button_m2, rumble_intensity_left/right, and the RGB state write
+behind effect, speed and enabled.
 
-Track pending state with a dirty flag and a sequence counter. Stores
-bump the counter and set the flag under frame_lock. A write pass
-samples the counter before composing and clears the flag only if it is
-unchanged when its frames are out, so an update landing mid-loop
-replays. A failed write re-marks the flag under the same lock and only
-for the current pass, so the worker retries without reviving state that
-a newer store has already replaced. The worker re-arms while the flag
-is set, setup skips the RGB read-back while pending, resume replays,
-and frame 0 keeps its bytes but skips stale assignments. The brightness
-store ignores writes while the LED class is unregistering. The
-registration rollback clears the stale LED_UNREGISTERING flag left by
-led_classdev_unregister() so a later re-registration can still deliver
-LED updates, and discards pending RGB state so an interrupted store
-cannot re-arm the worker against an interface that failed to register.
-The resume replay needs an early return, so the registration condition
-and its pairing comments are re-bracketed around it, with no behavior
-change.
+Changes without SYNC_TO_ROM survive until the MCU is power cycled, so a
+write on every change adds unnecessary wear on the internal flash. Add a
+write-only attribute, commit, that issues SYNC_TO_ROM on demand and drop
+it from those four paths. The name matches the write-only commit
+attributes documented upstream, qat_svn/commit in 7.1 and
+/sys/bus/cxl/devices/regionZ/commit in v6.0. The attribute lives in its
+own group so a device whose gamepad interface never comes up can still
+flush RGB settings to flash, and it refuses with -EAGAIN while an RGB
+update is pending, since a queued write has not reached the MCU. The
+refusal while a reset re-read is running arrives with "HID: hid-msi:
+Re-init on reset during resume". The replay path that clears the pending
+state arrives with "HID: hid-msi: Defer RGB updates while the MCU is
+suspended".
 
+This changes how userspace interacts, though it isn't a critical
+difference. Users who want the changes to persist will need to do an
+additional step, but most users are using userspace tools that set the
+last configured state on startup already. Every store currently reaches
+the flash, causing excess wear, and the life of the chip outweighs
+userspace ABI stability in this case.
+
+Drop the update_kobjects label, whose last goto target is gone here.
+
+Reported-by: kernel test robot <lkp@intel.com>
+Closes: https://lore.kernel.org/oe-kbuild-all/20261216152341.uRF5WbXf-lkp@intel.com/
+Closes: https://lore.kernel.org/oe-kbuild-all/20261216210153.HjZRsIlx-lkp@intel.com/
+
+Standard LED class stores for brightness and multi_intensity reach the MCU
+through the same RGB path, so they also lose automatic flash
+persistence and require a commit write.
+
+Fixes: 93ff13ed1c4b ("HID: hid-msi: Add M-key mapping attributes")
+Fixes: 95547c53f1c6 ("HID: hid-msi: Add Rumble Intensity Attributes")
 Fixes: f27e2e3c80ed ("HID: hid-msi: Add RGB control interface")
 Cc: stable@vger.kernel.org
 Signed-off-by: Derek J. Clark <derekjohn.clark@gmail.com>
 ---
- drivers/hid/hid-msi.c | 138 +++++++++++++++++++++++++++++++++---------
- 1 file changed, 110 insertions(+), 28 deletions(-)
+ drivers/hid/hid-msi.c | 132 ++++++++++++++++++++++++++++++------------
+ 1 file changed, 94 insertions(+), 38 deletions(-)
 
 diff --git a/drivers/hid/hid-msi.c b/drivers/hid/hid-msi.c
-index 307ed2b5f0328..cf7719856a68e 100644
+index cf7719856a68e..2128baf5c471f 100644
 --- a/drivers/hid/hid-msi.c
 +++ b/drivers/hid/hid-msi.c
-@@ -372,8 +372,10 @@ struct claw_drvdata {
+@@ -340,7 +340,7 @@ struct claw_drvdata {
+ 	struct hid_device *hdev;
+ 	bool orphan_ack_pending;
+ 	struct mutex cfg_mutex; /* mutex for synchronous data */
+-	struct mutex rom_mutex; /* mutex for SYNC_TO_ROM calls */
++	struct mutex rom_mutex; /* Serialises profile writes and the ROM commit */
+ 	spinlock_t cmd_lock; /* Lock for cmd data read/write */
+ 	u8 waiting_cmd;
+ 	int cmd_status;
+@@ -367,6 +367,7 @@ struct claw_drvdata {
+ 	struct led_classdev_mc led_mc;
+ 	struct delayed_work rgb_queue;
+ 	struct rgb_zone rgb_color;
++	bool commit_registered; /* commit attr is exposed once for either interface */
+ 	spinlock_t frame_lock; /* Lock for RGB state read/write */
+ 	bool rgb_registered;
  	u8 rgb_frame_count;
- 	u8 rgb_brightness;
- 	bool rgb_enabled;
-+	bool rgb_dirty; /* A queued RGB update is pending, cleared on apply or give-up */
- 	u8 rgb_speed;
- 	u16 rgb_addr;
-+	u32 rgb_seq; /* Bumped on every queued update, guards rgb_dirty */
- };
- 
- static int get_endpoint_address(struct hid_device *hdev)
-@@ -454,6 +456,10 @@ static int claw_profile_event(struct claw_drvdata *drvdata, struct claw_command_
- 			if (f_idx != 0)
- 				break;
- 
-+			/* Pairs with smp_store_release from claw_rgb_schedule_locked */
-+			if (smp_load_acquire(&drvdata->rgb_dirty))
-+				break;
-+
- 			/* The vendor tool can leave out-of-range bytes */
- 			drvdata->rgb_speed = min_t(u8, frame->speed, 20);
- 			drvdata->rgb_brightness = min_t(u8, frame->brightness,
-@@ -1263,7 +1269,7 @@ static int claw_read_rgb_config(struct hid_device *hdev)
+@@ -862,6 +863,49 @@ static ssize_t reset_store(struct device *dev, struct device_attribute *attr,
  }
+ static DEVICE_ATTR_WO(reset);
  
- /* Send RGB configuration to device */
--static int claw_write_rgb_state(struct claw_drvdata *drvdata)
-+static int claw_write_rgb_state(struct claw_drvdata *drvdata, u32 seq)
- {
- 	struct claw_rgb_report report = { {0x01, 0}, CLAW_RGB_FRAME_OFFSET, 0x00,
- 			drvdata->rgb_frame_count, 0x09, 0, 0 };
-@@ -1293,13 +1299,25 @@ static int claw_write_rgb_state(struct claw_drvdata *drvdata)
- 		/* Serialize the rgb_report and write it to MCU */
- 		ret = claw_hw_output_report(drvdata->hdev, CLAW_COMMAND_TYPE_WRITE_PROFILE_DATA,
- 					    (u8 *)&report, sizeof(report), 25);
--		if (ret)
-+		if (ret) {
-+			scoped_guard(spinlock_irqsave, &drvdata->frame_lock) {
-+				if (drvdata->rgb_seq == seq)
-+					/* Pairs with smp_load_acquire from cfg_resume_fn */
-+					smp_store_release(&drvdata->rgb_dirty, true);
-+			}
- 			return ret;
-+		}
- 
- 		/* Increment the write addr by the offset for the next frame */
- 		write_addr += CLAW_RGB_FRAME_OFFSET;
- 	}
- 
-+	scoped_guard(spinlock_irqsave, &drvdata->frame_lock) {
-+		if (drvdata->rgb_seq == seq)
-+			/* Pairs with smp_load_acquire from cfg_resume_fn */
-+			smp_store_release(&drvdata->rgb_dirty, false);
++static ssize_t commit_store(struct device *dev, struct device_attribute *attr,
++			    const char *buf, size_t count)
++{
++	struct hid_device *hdev = to_hid_device(dev);
++	struct claw_drvdata *drvdata = hid_get_drvdata(hdev);
++	bool val;
++	int ret;
++
++	scoped_guard(spinlock_irqsave, &drvdata->registration_lock) {
++		/* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
++		if (!smp_load_acquire(&drvdata->gp_registered) &&
++		    /* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
++		    !smp_load_acquire(&drvdata->rgb_registered))
++			return -ENODEV;
 +	}
 +
- 	/* MCU will not send ACK until the USB transaction completes. ACK is sent
- 	 * immediately after and will hit the stale state machine, before the next
- 	 * command re-arms the state machine. Timeout 0 ensures no deadlock waiting
-@@ -1320,7 +1338,7 @@ static void claw_frame_fill_solid(struct rgb_frame *frame, struct rgb_zone zone)
- }
- 
- /* Apply solid effect (1 frame, no color) */
--static int claw_apply_disabled(struct claw_drvdata *drvdata)
-+static int claw_apply_disabled(struct claw_drvdata *drvdata, u32 seq)
- {
- 	struct rgb_zone off = { 0x00, 0x00, 0x00};
- 
-@@ -1329,11 +1347,11 @@ static int claw_apply_disabled(struct claw_drvdata *drvdata)
- 		claw_frame_fill_solid(&drvdata->rgb_frames[0], off);
- 	}
- 
--	return claw_write_rgb_state(drvdata);
-+	return claw_write_rgb_state(drvdata, seq);
- }
- 
- /* Apply solid effect (1 frame, all zones same color) */
--static int claw_apply_monocolor(struct claw_drvdata *drvdata)
-+static int claw_apply_monocolor(struct claw_drvdata *drvdata, u32 seq)
- {
- 	scoped_guard(spinlock_irqsave, &drvdata->frame_lock) {
- 		struct rgb_zone zone = drvdata->rgb_color;
-@@ -1342,11 +1360,11 @@ static int claw_apply_monocolor(struct claw_drvdata *drvdata)
- 		claw_frame_fill_solid(&drvdata->rgb_frames[0], zone);
- 	}
- 
--	return claw_write_rgb_state(drvdata);
-+	return claw_write_rgb_state(drvdata, seq);
- }
- 
- /* Apply breathe effect (2 frames: color -> off) */
--static int claw_apply_breathe(struct claw_drvdata *drvdata)
-+static int claw_apply_breathe(struct claw_drvdata *drvdata, u32 seq)
- {
- 	static const struct rgb_zone off = { 0, 0, 0 };
- 
-@@ -1358,11 +1376,11 @@ static int claw_apply_breathe(struct claw_drvdata *drvdata)
- 		claw_frame_fill_solid(&drvdata->rgb_frames[1], off);
- 	}
- 
--	return claw_write_rgb_state(drvdata);
-+	return claw_write_rgb_state(drvdata, seq);
- }
- 
- /* Apply chroma effect (6 frames: rainbow cycle, all zones sync) */
--static int claw_apply_chroma(struct claw_drvdata *drvdata)
-+static int claw_apply_chroma(struct claw_drvdata *drvdata, u32 seq)
- {
- 	static const struct rgb_zone colors[] = {
- 		{255,   0,   0},  /* red     */
-@@ -1382,11 +1400,11 @@ static int claw_apply_chroma(struct claw_drvdata *drvdata)
- 			claw_frame_fill_solid(&drvdata->rgb_frames[f], colors[f]);
- 	}
- 
--	return claw_write_rgb_state(drvdata);
-+	return claw_write_rgb_state(drvdata, seq);
- }
- 
- /* Apply rainbow effect (4 frames: rotating colors around joysticks) */
--static int claw_apply_rainbow(struct claw_drvdata *drvdata)
-+static int claw_apply_rainbow(struct claw_drvdata *drvdata, u32 seq)
- {
- 	static const struct rgb_zone colors[] = {
- 		{255,   0,   0},  /* red   */
-@@ -1409,7 +1427,7 @@ static int claw_apply_rainbow(struct claw_drvdata *drvdata)
- 		}
- 	}
- 
--	return claw_write_rgb_state(drvdata);
-+	return claw_write_rgb_state(drvdata, seq);
- }
- 
- /*
-@@ -1418,7 +1436,7 @@ static int claw_apply_rainbow(struct claw_drvdata *drvdata)
-  * Left joystick: ice blue -> dark -> fire red -> dark (counter-clockwise)
-  * ABXY: fire red -> dark -> ice blue -> dark
-  */
--static int claw_apply_frostfire(struct claw_drvdata *drvdata)
-+static int claw_apply_frostfire(struct claw_drvdata *drvdata, u32 seq)
- {
- 	static const struct rgb_zone colors[] = {
- 		{255,   0,   0},  /* fire red */
-@@ -1441,7 +1459,7 @@ static int claw_apply_frostfire(struct claw_drvdata *drvdata)
- 		}
- 	}
- 
--	return claw_write_rgb_state(drvdata);
-+	return claw_write_rgb_state(drvdata, seq);
- }
- 
- /* multi_intensity_store() writes subled_info under led_access */
-@@ -1465,6 +1483,10 @@ static int claw_apply_rgb_state(struct claw_drvdata *drvdata)
- {
- 	enum claw_rgb_effect_index effect;
- 	bool enabled;
-+	u32 seq;
++	ret = kstrtobool(buf, &val);
++	if (ret)
++		return ret;
 +
-+	scoped_guard(spinlock_irqsave, &drvdata->frame_lock)
-+		seq = drvdata->rgb_seq;
- 
- 	claw_rgb_snapshot_color(drvdata);
- 
-@@ -1474,19 +1496,19 @@ static int claw_apply_rgb_state(struct claw_drvdata *drvdata)
- 	}
- 
- 	if (!enabled)
--		return claw_apply_disabled(drvdata);
-+		return claw_apply_disabled(drvdata, seq);
- 
- 	switch (effect) {
- 	case CLAW_RGB_EFFECT_MONOCOLOR:
--		return claw_apply_monocolor(drvdata);
-+		return claw_apply_monocolor(drvdata, seq);
- 	case CLAW_RGB_EFFECT_BREATHE:
--		return claw_apply_breathe(drvdata);
-+		return claw_apply_breathe(drvdata, seq);
- 	case CLAW_RGB_EFFECT_CHROMA:
--		return claw_apply_chroma(drvdata);
-+		return claw_apply_chroma(drvdata, seq);
- 	case CLAW_RGB_EFFECT_RAINBOW:
--		return claw_apply_rainbow(drvdata);
-+		return claw_apply_rainbow(drvdata, seq);
- 	case CLAW_RGB_EFFECT_FROSTFIRE:
--		return claw_apply_frostfire(drvdata);
-+		return claw_apply_frostfire(drvdata, seq);
- 	default:
- 		dev_err(&drvdata->hdev->dev, "No supported rgb_effect selected\n");
- 		return -EINVAL;
-@@ -1511,6 +1533,20 @@ static void claw_rgb_queue_fn(struct work_struct *work)
- 	ret = claw_apply_rgb_state(drvdata);
- 	if (ret)
- 		dev_err(&drvdata->hdev->dev, "Failed to apply RGB state: %d\n", ret);
++	if (!val)
++		return -EINVAL;
++
++	flush_delayed_work(&drvdata->rgb_queue);
++
++	guard(mutex)(&drvdata->rom_mutex);
 +
 +	/* Pairs with smp_store_release from claw_rgb_schedule_locked */
 +	if (smp_load_acquire(&drvdata->rgb_dirty))
-+		queue_delayed_work(system_dfl_wq, &drvdata->rgb_queue,
-+				   msecs_to_jiffies(50));
++		return -EAGAIN;
++
++	ret = claw_hw_output_report(hdev, CLAW_COMMAND_TYPE_SYNC_TO_ROM, NULL, 0, 0);
++	if (ret)
++		return ret;
++
++	/* A store racing this sync misses the flash copy; make the caller retry. */
++	if (smp_load_acquire(&drvdata->rgb_dirty))
++		return -EAGAIN;
++
++	return count;
 +}
++static DEVICE_ATTR_WO(commit);
 +
-+static void claw_rgb_schedule_locked(struct claw_drvdata *drvdata)
-+{
-+	lockdep_assert_held(&drvdata->frame_lock);
-+
-+	drvdata->rgb_seq++;
-+	/* Pairs with the loads in cfg_resume_fn and cfg_setup_fn */
-+	smp_store_release(&drvdata->rgb_dirty, true);
- }
+ static int mkey_mapping_name_to_code(const char *name)
+ {
+ 	int i;
+@@ -928,12 +972,6 @@ static int claw_mkey_store(struct device *dev, const char *buf, u8 mkey)
+ 					    (u8 *)&report, sizeof(report), 25);
+ 		if (ret)
+ 			return ret;
+-		/* MCU will not send ACK until the USB transaction completes. ACK is sent
+-		 * immediately after and will hit the stale state machine, before the next
+-		 * command re-arms the state machine. Timeout 0 ensures no deadlock waiting
+-		 * for ACK that ill never come.
+-		 */
+-		ret = claw_hw_output_report(hdev, CLAW_COMMAND_TYPE_SYNC_TO_ROM, NULL, 0, 0);
+ 	}
  
- static ssize_t effect_store(struct device *dev,
-@@ -1532,8 +1568,10 @@ static ssize_t effect_store(struct device *dev,
- 	if (ret < 0)
- 		return ret;
- 
--	scoped_guard(spinlock_irqsave, &drvdata->frame_lock)
-+	scoped_guard(spinlock_irqsave, &drvdata->frame_lock) {
- 		drvdata->rgb_effect = ret;
-+		claw_rgb_schedule_locked(drvdata);
-+	}
- 
- 	mod_delayed_work(system_dfl_wq, &drvdata->rgb_queue, msecs_to_jiffies(50));
- 
-@@ -1600,8 +1638,10 @@ static ssize_t enabled_store(struct device *dev,
+ 	return ret;
+@@ -1064,15 +1102,6 @@ static ssize_t rumble_intensity_left_store(struct device *dev,
  	if (ret)
  		return ret;
  
--	scoped_guard(spinlock_irqsave, &drvdata->frame_lock)
-+	scoped_guard(spinlock_irqsave, &drvdata->frame_lock) {
- 		drvdata->rgb_enabled = val;
-+		claw_rgb_schedule_locked(drvdata);
-+	}
- 
- 	mod_delayed_work(system_dfl_wq, &drvdata->rgb_queue, msecs_to_jiffies(50));
- 
-@@ -1661,8 +1701,10 @@ static ssize_t speed_store(struct device *dev, struct device_attribute *attr,
- 	/* 0 is fastest, invert value for intuitive userspace speed */
- 	speed = 20 - val;
- 
--	scoped_guard(spinlock_irqsave, &drvdata->frame_lock)
-+	scoped_guard(spinlock_irqsave, &drvdata->frame_lock) {
- 		drvdata->rgb_speed = speed;
-+		claw_rgb_schedule_locked(drvdata);
-+	}
- 
- 	mod_delayed_work(system_dfl_wq, &drvdata->rgb_queue, msecs_to_jiffies(50));
- 
-@@ -1703,10 +1745,15 @@ static void claw_led_brightness_set(struct led_classdev *led_cdev,
- 	struct led_classdev_mc *led_mc = container_of(led_cdev, struct led_classdev_mc, led_cdev);
- 	struct claw_drvdata *drvdata = container_of(led_mc, struct claw_drvdata, led_mc);
- 
-+	if (led_cdev->flags & LED_UNREGISTERING)
-+		return;
-+
- 	/* LED core blink teardown hands over an unclamped value */
--	scoped_guard(spinlock_irqsave, &drvdata->frame_lock)
-+	scoped_guard(spinlock_irqsave, &drvdata->frame_lock) {
- 		drvdata->rgb_brightness = min_t(unsigned int, brightness,
- 						led_cdev->max_brightness);
-+		claw_rgb_schedule_locked(drvdata);
-+	}
- 
- 	mod_delayed_work(system_dfl_wq, &drvdata->rgb_queue, msecs_to_jiffies(50));
+-	/* MCU will not send ACK until the USB transaction completes. ACK is sent
+-	 * immediately after and will hit the stale state machine, before the next
+-	 * command re-arms the state machine. Timeout 0 ensures no deadlock waiting
+-	 * for ACK that ill never come.
+-	 */
+-	ret = claw_hw_output_report(hdev, CLAW_COMMAND_TYPE_SYNC_TO_ROM, NULL, 0, 0);
+-	if (ret)
+-		return ret;
+-
+ 	return count;
  }
-@@ -1764,6 +1811,7 @@ static void cfg_setup_fn(struct work_struct *work)
+ 
+@@ -1138,15 +1167,6 @@ static ssize_t rumble_intensity_right_store(struct device *dev,
+ 	if (ret)
+ 		return ret;
+ 
+-	/* MCU will not send ACK until the USB transaction completes. ACK is sent
+-	 * immediately after and will hit the stale state machine, before the next
+-	 * command re-arms the state machine. Timeout 0 ensures no deadlock waiting
+-	 * for ACK that ill never come.
+-	 */
+-	ret = claw_hw_output_report(hdev, CLAW_COMMAND_TYPE_SYNC_TO_ROM, NULL, 0, 0);
+-	if (ret)
+-		return ret;
+-
+ 	return count;
+ }
+ 
+@@ -1239,6 +1259,16 @@ static const struct attribute_group claw_gamepad_attr_group = {
+ 	.is_visible = claw_gamepad_attr_is_visible,
+ };
+ 
++/* Commit works with either interface, so it gets a group of its own */
++static struct attribute *claw_commit_attrs[] = {
++	&dev_attr_commit.attr,
++	NULL,
++};
++
++static const struct attribute_group claw_commit_attr_group = {
++	.attrs = claw_commit_attrs,
++};
++
+ /* Read RGB config from device */
+ static int claw_read_rgb_config(struct hid_device *hdev)
+ {
+@@ -1318,14 +1348,7 @@ static int claw_write_rgb_state(struct claw_drvdata *drvdata, u32 seq)
+ 			smp_store_release(&drvdata->rgb_dirty, false);
+ 	}
+ 
+-	/* MCU will not send ACK until the USB transaction completes. ACK is sent
+-	 * immediately after and will hit the stale state machine, before the next
+-	 * command re-arms the state machine. Timeout 0 ensures no deadlock waiting
+-	 * for ACK that ill never come.
+-	 */
+-	ret = claw_hw_output_report(drvdata->hdev, CLAW_COMMAND_TYPE_SYNC_TO_ROM, NULL, 0, 0);
+-
+-	return ret;
++	return 0;
+ }
+ 
+ /* Fill all zones with the same color */
+@@ -1811,6 +1834,7 @@ static void cfg_setup_fn(struct work_struct *work)
  	struct delayed_work *dwork = container_of(work, struct delayed_work, work);
  	struct claw_drvdata *drvdata = container_of(dwork, struct claw_drvdata, cfg_setup);
  	bool gamepad_ready = false, rgb_ready = false, gp_registered, rgb_registered;
-+	bool dirty;
++	bool commit_registered;
+ 	bool dirty;
  	int ret;
  
- 	ret = claw_hw_output_report(drvdata->hdev, CLAW_COMMAND_TYPE_READ_GAMEPAD_MODE,
-@@ -1776,6 +1824,13 @@ static void cfg_setup_fn(struct work_struct *work)
- 	gamepad_ready = true;
- 
- prep_rgb:
-+	/* Pairs with smp_store_release from claw_rgb_schedule_locked */
-+	dirty = smp_load_acquire(&drvdata->rgb_dirty);
-+	if (dirty) {
-+		rgb_ready = true;
-+		goto try_gamepad;
-+	}
-+
- 	ret = claw_read_rgb_config(drvdata->hdev);
- 	if (ret) {
- 		dev_err(&drvdata->hdev->dev,
-@@ -1825,6 +1880,16 @@ static void cfg_setup_fn(struct work_struct *work)
+@@ -1873,7 +1897,7 @@ static void cfg_setup_fn(struct work_struct *work)
+ 						       &drvdata->led_mc);
  		if (ret) {
- 			dev_err(&drvdata->hdev->dev, "Failed to create RGB attrs: %d\n", ret);
- 			led_classdev_multicolor_unregister(&drvdata->led_mc);
-+			/* Clear LED_UNREGISTERING left set by
-+			 * led_classdev_unregister
-+			 */
-+			drvdata->led_mc.led_cdev.flags &= ~LED_UNREGISTERING;
-+			cancel_delayed_work_sync(&drvdata->rgb_queue);
-+			/* Discard pending RGB state with the registration */
-+			scoped_guard(spinlock_irqsave, &drvdata->frame_lock) {
-+				/* Pairs with the smp_load_acquire readers */
-+				smp_store_release(&drvdata->rgb_dirty, false);
-+			}
- 			goto update_kobjects;
+ 			dev_err(&drvdata->hdev->dev, "Failed to create led device: %d\n", ret);
+-			goto update_kobjects;
++			goto try_commit;
  		}
  
-@@ -1840,19 +1905,36 @@ static void cfg_setup_fn(struct work_struct *work)
+ 		ret = device_add_group(drvdata->led_mc.led_cdev.dev, &claw_rgb_attr_group);
+@@ -1890,7 +1914,7 @@ static void cfg_setup_fn(struct work_struct *work)
+ 				/* Pairs with the smp_load_acquire readers */
+ 				smp_store_release(&drvdata->rgb_dirty, false);
+ 			}
+-			goto update_kobjects;
++			goto try_commit;
+ 		}
+ 
+ 		scoped_guard(spinlock_irqsave, &drvdata->registration_lock) {
+@@ -1900,7 +1924,29 @@ static void cfg_setup_fn(struct work_struct *work)
+ 		}
+ 	}
+ 
+-update_kobjects:
++	/* The commit attribute serves whichever interface registered */
++try_commit:
++	if (gp_registered || rgb_registered) {
++		scoped_guard(spinlock_irqsave, &drvdata->registration_lock)
++			/* Pairs with smp_store_release from below */
++			commit_registered = smp_load_acquire(&drvdata->commit_registered);
++
++		if (!commit_registered) {
++			ret = device_add_group(&drvdata->hdev->dev, &claw_commit_attr_group);
++			if (ret) {
++				dev_err(&drvdata->hdev->dev,
++					"Failed to create commit attr: %d\n", ret);
++			} else {
++				scoped_guard(spinlock_irqsave, &drvdata->registration_lock) {
++					/* Pairs with the loads in cfg_setup_fn and claw_remove */
++					smp_store_release(&drvdata->commit_registered, true);
++				}
++				if (!gp_registered)
++					kobject_uevent(&drvdata->hdev->dev.kobj, KOBJ_CHANGE);
++			}
++		}
++	}
++
+ 	if (gp_registered)
  		kobject_uevent(&drvdata->hdev->dev.kobj, KOBJ_CHANGE);
  	if (rgb_registered)
- 		kobject_uevent(&drvdata->led_mc.led_cdev.dev->kobj, KOBJ_CHANGE);
-+
-+	/* Pairs with smp_store_release from claw_rgb_schedule_locked */
-+	if (rgb_registered && smp_load_acquire(&drvdata->rgb_dirty))
-+		queue_delayed_work(system_dfl_wq, &drvdata->rgb_queue,
-+				   msecs_to_jiffies(50));
- }
- 
- static void cfg_resume_fn(struct work_struct *work)
+@@ -1916,15 +1962,17 @@ static void cfg_resume_fn(struct work_struct *work)
  {
  	struct delayed_work *dwork = container_of(work, struct delayed_work, work);
  	struct claw_drvdata *drvdata = container_of(dwork, struct claw_drvdata, cfg_resume);
-+	bool gp_registered, rgb_registered, rgb_dirty;
+-	bool gp_registered, rgb_registered, rgb_dirty;
++	bool gp_registered, rgb_registered, commit_registered, rgb_dirty;
  
  	guard(spinlock_irqsave)(&drvdata->registration_lock);
--	    /* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
--	if (!smp_load_acquire(&drvdata->gp_registered) ||
--	    /* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
--	    !smp_load_acquire(&drvdata->rgb_registered))
+ 	/* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
+ 	gp_registered = smp_load_acquire(&drvdata->gp_registered);
+ 	/* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
+ 	rgb_registered = smp_load_acquire(&drvdata->rgb_registered);
 +	/* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
-+	gp_registered = smp_load_acquire(&drvdata->gp_registered);
-+	/* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
-+	rgb_registered = smp_load_acquire(&drvdata->rgb_registered);
-+
-+	if (!gp_registered || !rgb_registered) {
- 		schedule_delayed_work(&drvdata->cfg_setup, msecs_to_jiffies(500));
-+		return;
-+	}
-+
-+	/* Pairs with smp_store_release from claw_rgb_schedule_locked */
-+	rgb_dirty = smp_load_acquire(&drvdata->rgb_dirty);
-+
-+	if (rgb_dirty)
-+		queue_delayed_work(system_dfl_wq, &drvdata->rgb_queue,
-+				   msecs_to_jiffies(50));
- }
++	commit_registered = smp_load_acquire(&drvdata->commit_registered);
  
- static void claw_features_supported(struct claw_drvdata *drvdata)
+-	if (!gp_registered || !rgb_registered) {
++	if (!gp_registered || !rgb_registered || !commit_registered) {
+ 		schedule_delayed_work(&drvdata->cfg_setup, msecs_to_jiffies(500));
+ 		return;
+ 	}
+@@ -2070,6 +2118,7 @@ static int msi_probe(struct hid_device *hdev, const struct hid_device_id *id)
+ static void claw_remove(struct hid_device *hdev)
+ {
+ 	struct claw_drvdata *drvdata = hid_get_drvdata(hdev);
++	bool commit_registered;
+ 	bool gp_registered;
+ 	bool rgb_registered;
+ 
+@@ -2088,8 +2137,15 @@ static void claw_remove(struct hid_device *hdev)
+ 		rgb_registered = smp_load_acquire(&drvdata->rgb_registered);
+ 		/* Pairs with smp_load_acquire in attribute show/store functions */
+ 		smp_store_release(&drvdata->rgb_registered, false);
++		/* Pairs with smp_store_release from cfg_setup_fn */
++		commit_registered = smp_load_acquire(&drvdata->commit_registered);
++		/* Pairs with the load in cfg_setup_fn above */
++		smp_store_release(&drvdata->commit_registered, false);
+ 	}
+ 
++	if (commit_registered)
++		device_remove_group(&hdev->dev, &claw_commit_attr_group);
++
+ 	if (gp_registered)
+ 		device_remove_group(&hdev->dev, &claw_gamepad_attr_group);
+ 
 -- 
 2.56.1
 
