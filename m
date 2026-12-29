@@ -1,47 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798547283;
-	b=DAXTtc/LjUw+JrfJrjaWTc7C+zTt+ZzfPZ4H3rHpKeouBKPePHORbVs4qTtUpGAZV0gJ
-	 HYaRuMTbMa7vwdqN5DKYkU8WpaMuqUAOTay9jRJgfjJvcEaOZ+UCspNSwBMdQNix8MRKx
-	 8cotUx5fqHuTgX4j2PqLbiKlQR4JuqtajNBDvL0MFPk3d+8wSvlDgG8yNo+fymE89gI82
-	 gizRih07ci290/8WFkH/VOHt/k66wjsLG3cRK1ka1dJHrV6AmFUL1/9hKnS2vbqOo7Cjy
-	 bwlKc6SUNMyre8EheKNTO2O7uAi9ToFm6h6wLKhyjq0d6BCQwPivWFwNuNGCSoDJrHA==
+	t=1798547408;
+	b=VvsoH0ICECiimwvDaqjGCOnN1MCfzk/OtrM1S3wszxQe/ded4gImmFkq9yc2PGQNkyvS
+	 iqmGujuMtOTKFY1rbWybWZYCUU6JD8djTjPFihcMCKtd9JA0ZOAsQlhALBwBeN91LqPkc
+	 lBlDL3125ECub1uXoqyidT+DziHgd8EJ2RnQs7DdbMC0KmOmkvoKOlPMKhb1A8kY1Pk4k
+	 LbQX4vz7Rvzs6kT98ZTTGzdqCGjhC6XwNvOU+3+Q6Q94X86hE6c5wY3vWg+l5gC+75Iu4
+	 XFqiABhIv/EpuJTWnfh0PumyAz9Rw2oD/KaR4/rkAyiJ+VIbIHaWHKtRoVvMisMHZiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798547283;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:Cc:
-	 Subject:To:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=TwIe4+5nY0yGgLLGwNPhBr07IbFEjueEENb2EanopOI=;
-	b=16osQc9HIbiUjqujfZ19xumjQviY3XH24T5DQR6JMaYkoHfEP0/C7SI+byVGREgKBjZU
-	 7q3GasV5DHxFc2MeqT3oQ0+IsoHXIpkW75OXrbpTnGN0plBqzJPJMKx+pbvXmouPZTqiG
-	 UYxksfRaP/p11LH9ObKzl+k5WAxeZGzLQc7TowVEGX16p7cPW8p9NrSv9FCZAMb5KHpWt
-	 J3dud6cMH8lyyQ3XHJ0xZEBspPxdgYyedL0LmYl+rudHKnUQZUk60AsVYePTX/8Q/jJ3V
-	 1OxhHDNxXpUyc6usxakRA3Peq+qgBpMjiXtEbO9Awhyvh1YY1IprWbmhTmJkBZ7Otyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798547408;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Received:Received:
+	 Received-SPF:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
+	 X-Rspamd-Queue-Id:X-Rspamd-Action:X-NC-CID;
+	bh=UA2JZF9/vnjSSxnNDVxC9vV3xsxMJue3YYiRoukd9aQ=;
+	b=r6qISfadBwzF2IeE0LsSbsGLi7Ij5NG49lQhljpwDdQzizXCjLmaNalcKBGBlKqnsz1r
+	 uoDhvzBhTAzihFwujZwew7bSVXO1i3F7dHnkHyu66JO1gJp/Tq3iXsWaWqY7B/acVfzIt
+	 y+f0Y06w/mI6wPTwWyryNDpyTKos2T81rM/MyQJL0cJWnO2RngsCzN1z/INYsS3HshRiV
+	 MeV1oP8BA39Dg8Ai8YIkm6RQI/hLulR3qprK8u04D1Ki4NAzo8dbxF8N75ezlqk/6d9fq
+	 /cZYUgEBdV1efeUmKdDrrjw2mYZdtDCt98BFmPmxTZgDlkRdOCi1X34yqtvwIJ/i60w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oQ8fB3zL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=phwe.de;
+	spf=pass smtp.mailfrom=phwe.de;
+	dkim=pass header.d=phwe.de header.i=@phwe.de header.a=rsa-sha256 header.s=key2 header.b="du7Joy/2";
+	arc=none smtp.remote-ip=188.68.63.170
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.170])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0F64606A31F;
-	Tue, 29 Dec 2026 12:28:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 933D2606A31F;
+	Tue, 29 Dec 2026 12:30:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 933D2606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=phwe.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=phwe.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oQ8fB3zL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 38ADB1F000D9;
-	Tue, 29 Dec 2026 12:28:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798547282;
-	bh=TwIe4+5nY0yGgLLGwNPhBr07IbFEjueEENb2EanopOI=;
-	h=Date:Cc:Subject:To:References:From:In-Reply-To;
-	b=oQ8fB3zLPsXuNQfiVB6DAnVVLbMfY9iom1K4W1Jx7sa89GM28WMmXL9+3kozUyrd4
-	 aNWX4v4CNx+TD+xxhEid/ge+H3DSLO/QuHUe8wMYzpBvloztJxVVdmyDtm1HShSofc
-	 Vr2+tWALQq2QPC9wYJh5g63R7NP8c67Yl7wtiWtBxSBFC64n56H5BA5fH6Pt4Gb+ye
-	 LGmWkEX9iDN1DVHJUl7Aa2JAbZEj1njBFSJQpZHBKytlpwSQdPOjsE6Lej8Uu1Bspk
-	 Ck9FiERr8vkfE+AGn7Qb3U1ID3oNFwnFd+g7E+NxZAtrWTr4gz2KMYi4DxYCavBvYS
-	 Ij1kxCQqtZyeg==
-Message-ID: <a73ae0f0-4e67-4ed1-92ee-df751ad5bf35@kernel.org>
-Date: Tue, 29 Dec 2026 20:27:58 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=phwe.de header.i=@phwe.de header.a=rsa-sha256 header.s=key2 header.b=du7Joy/2
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=phwe.de; s=key2;
+	t=1798547400; bh=GSyplexMytAvgCNNXiSJscbipf5Drs8dLc/W02sy3cU=;
+	h=From:To:Cc:Subject:Date:From;
+	b=du7Joy/2pjA8IVXpZ+a3xzay/ze5psk0AxR6nABQJcuR7dUjyGFaBYkcqU8sbHvYQ
+	 7Rx3eZZg+njldnTAIN5H2LcVop29EozgQQQVqoW7szoCuICxnuISddyeGy7sPTw1HN
+	 zLI6+Aw9BboLhsVCw64rLQZnf/xXqc1VcbMnLF5F5mQscPesF1NVYubGKAu5r5qr/N
+	 JR/IW+v5yDKYIvgi9TGmnsxCwPlbnwiY+zhVuFQZbZU2St7JEjPBxGKy920weht9TU
+	 aF0IYdW8N1RmfhNaM9QbQazhrC6b87xa6ILUSBDUb1VGzTofblhevhur0/TmmU0KKx
+	 dR9UwDZKRsMQQ==
+Received: from mors-relay8203.netcup.net (localhost [127.0.0.1])
+	by mors-relay8203.netcup.net (Postfix) with ESMTPS id 4jzCG02Mzyz8pdK;
+	Tue, 29 Dec 2026 12:30:00 +0000 (UTC)
+Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
+	by mors-relay8203.netcup.net (Postfix) with ESMTPS id 4jzCFy73vVz8sZq;
+	Tue, 29 Dec 2026 12:29:58 +0000 (UTC)
+Received: from mxe95c.netcup.net (unknown [10.243.12.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jzCFx4bFdz8sdW;
+	Tue, 29 Dec 2026 13:29:57 +0100 (CET)
+Received: from mandalore (p5dd25616.dip0.t-ipconnect.de [93.210.86.22])
+	by mxe95c.netcup.net (Postfix) with ESMTPSA id 63C1180168;
+	Tue, 29 Dec 2026 13:29:56 +0100 (CET)
+Authentication-Results: mxe95c;
+        spf=pass (sender IP is 93.210.86.22) smtp.mailfrom=kernel@phwe.de smtp.helo=mandalore
+Received-SPF: pass (mxe95c: connection is authenticated)
+From: Philipp Weber <kernel@phwe.de>
+To: Subash Abhinov Kasiviswanathan
+ <subash.a.kasiviswanathan@oss.qualcomm.com>,
+	Sean Tranchetti <sean.tranchetti@oss.qualcomm.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH net] net: qualcomm: rmnet: Drop packets if the checksum field
+ is cut off
+Date: Tue, 29 Dec 2026 13:29:49 +0100
+Message-ID: <20261229-rmnet-ingress-trim-v1-1-kernel@phwe.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,43 +87,75 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: chao@kernel.org, linux-f2fs-devel@lists.sourceforge.net,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org,
- Hengyu Liang <hengyul@cs.unc.edu>
-Subject: Re: [PATCH] f2fs: fix to drop stale dentries when dirsync checkpoint
- fails
-To: Jaegeuk Kim <jaegeuk@kernel.org>
-References: <20261217113318.3637829-2-chao@kernel.org>
- <20261229034947.a340107698b1@kernel.org>
-Content-Language: en-US
-From: Chao Yu <chao@kernel.org>
-In-Reply-To: <20261229034947.a340107698b1@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-PPP-Message-ID: 
+ <179854739673.3093735.13648056811845779995@mxe95c.netcup.net>
+X-Rspamd-Server: rspamd-worker-8402
+X-Rspamd-Queue-Id: 63C1180168
+X-Rspamd-Action: no action
+X-NC-CID: AHJrT7kJ+37EC6EmE2FyvytYAnpmiARiadT1q2UK0A==
 
-On 12/29/26 11:50, Jaegeuk Kim wrote:
-> On 12/17, Chao Yu wrote:
->> ...
->> diff --git a/fs/f2fs/namei.c b/fs/f2fs/namei.c
->> ...
->> @@ -624,6 +624,22 @@ static int __do_unlink(struct inode *dir, struct inode *inode,
->> ...
->> + * The VFS takes the error to mean that nothing happened and skips d_move(),
->> + * d_exchange(), d_delete() and S_DEAD, so unhash the dentries that no longer
->> + * match the directory and let the next lookup rebuild them from it.
->> + */
->> +static void f2fs_drop_stale_dentry(struct dentry *dentry, bool removed)
->> +{
->> +	struct inode *inode = d_inode(dentry);
->> +
->> +	/* don't allow new entries in a removed directory, as VFS does */
->> +	if (removed && inode && S_ISDIR(inode->i_mode))
->> +		inode->i_flags |= S_DEAD;
->> +	d_drop(dentry);
-> 
-> Per Sashiko review, do we need to use d_invalidate()?
+The ingress handler trims a packet to the length in the MAP header. It uses
+skb_trim(), which leaves ip_summed at CHECKSUM_PARTIAL, even if the
+checksum field is not in the packet anymore.
 
-Agreed, fixed in v2.
+If such a packet is forwarded to a device without checksum offload, this
+triggers a warning:
 
-Thanks,
+  offset (210) >= skb_headlen() (64)
+  WARNING: net/core/dev.c:3700 at skb_checksum_help+0x305/0x520
+  Call Trace:
+   validate_xmit_skb
+   __dev_queue_xmit
+   ip_finish_output2
+   ip_output
+   ip_forward
+
+If it is forwarded to another rmnet device with uplink checksum offload,
+the hardware gets a position behind the end of the packet. An unprivileged
+user can trigger the warning from a user namespace, with rmnet on top of a
+tun device.
+
+Commit 54970a2fbb67 ("net: drop bogus skb with CHECKSUM_PARTIAL and offset
+beyond end of trimmed packet") fixed the same problem for the callers of
+pskb_trim_rcsum(). Use this function here, too, and drop the packet if it
+fails.
+
+This was found while working on the uplink checksum of rmnet. It was
+reproduced in QEMU on an unmodified x86-64 kernel with rmnet on top of a
+tun device. With the fix, the packet is dropped. Packets that still contain
+the checksum field are forwarded as before. Not tested with Qualcomm
+hardware. The kernel selftests don't cover rmnet.
+
+Fixes: ceed73a2cf4a ("drivers: net: ethernet: qualcomm: rmnet: Initial implementation")
+Cc: stable@vger.kernel.org
+Signed-off-by: Philipp Weber <kernel@phwe.de>
+---
+This is independent of the fix for the uplink checksum from Minjun Choi [1].
+Both patches can be applied in any order.
+
+[1] https://lore.kernel.org/netdev/20261228121530.1107-1-sbfmt06@gmail.com/
+
+ drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c b/drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c
+index aa5523f4618e..3abda89a39cf 100644
+--- a/drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c
++++ b/drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c
+@@ -98,7 +98,9 @@ __rmnet_map_ingress_handler(struct sk_buff *skb,
+ 			skb->ip_summed = CHECKSUM_UNNECESSARY;
+ 	}
+ 
+-	skb_trim(skb, len);
++	if (pskb_trim_rcsum(skb, len))
++		goto free_skb;
++
+ 	rmnet_deliver_skb(skb);
+ 	return;
+ 
+
+base-commit: a786e9f71866ac875e994e166e555e1da57042c4
+-- 
+2.53.0
+
