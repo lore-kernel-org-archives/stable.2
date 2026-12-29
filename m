@@ -1,88 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798540521;
-	b=THfxM6lFchNT35LZJmZWAD3gA2jBvyqwrH8MqmvcfIM4qWk9ryyDHpAHUBW/ePE5PL/y
-	 4uXnpjeLP3tEFHonGN+AJfYDkwR2TCNgRNi+GJ/yUIjNAdW6nix/tfRo3rvIfqaBVin9x
-	 kqmrhfWGHhGw4lZpFIk1nBC2FpfkQDpdSJnpmFH/nfrQBUf8o+p0WptCtnTUnVdKqqi7w
-	 ZAkGLYlc1GtV1qB18EJ78OgCZraVuyS9ylWO69yY3BlsyPHXTfceVnes3V1d0rcenw7lJ
-	 XrZueSKKVrTpBX4w97UP3mt9NTgc0XEvaJqjO+1+44zz+ss40xt2grTJFJWqJpLZdaQ==
+	t=1798540617;
+	b=imSVWj3BapIgC4atDx9ntgAZXZOuQ6hWlWoLvUH9jNtxC28nv53mOzeu/FhRR/3zElrR
+	 b7LE8uG6ZeLsqwHsnVYrbYraY8v/pp7iFcQEDMXQz9hZUXyPdyHBaDMI2dD8JQSvQLV1S
+	 4MkFM5kgrxsWsVmKb+Yr06K5ObMlAaqYLVHSshtBHfcMSokEZRDi1i+jXcS24QYUnTi3u
+	 fwywNiPq9TUWGyks86GmJaDpIA6LkQWXtHGjqFjARBeqp1/xmfM7x3z8MY55xTGLzKqYU
+	 tzWrggZxbvtGHWhKBe7HxnHLALSviQDWnmzrUrX4VcJU62i32O2N74FnBM3t7HLvtXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798540521;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=Mm9u2onRTtQx3ngh9woI30c5JwMM3rmePUsAT2Ko+bI=;
-	b=zAm+fhlh550aZjthjmoUCSbTXKFfVbnUEvU4SeD3lPjlX1xZ689kGahDTQIWGeMQ/gRm
-	 BXWWWN86nCzxa6G1wIqZz2m6XzKmhAaFOQecfFr0PZya0AKj9MIM8kxKn1eaYyJwxX/K7
-	 8FdtZ2bMs9zUUBXMlWdaWEYAhx6Wy03q+I759OhL1onopYceIRzCXnQEs2zJANfLAmM5r
-	 LhIU6lMV2iNYIPp2JohAKwBjCvH8TobL/dakCjVP3h5sFetv4LOI8l6L1Rrjfce1mAiw2
-	 J9CqDZYJZzb1a4rKP8g9odbUON4F3fuXrSxZyDFXU0g0DLUMhKuVu+HJUA4rkxCdEkg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798540617;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:From:To:Cc:References:Autocrypt:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=vxcawpHjFct+oNZpEsd7pf9mlFvpnUdJvSNDZyZSLBk=;
+	b=nDqsbMN1Giu8QV3yLpY/xfStoe0OJ2b39geVuEsC4YNEddmpu36fb1y22MuWg9KwAjV8
+	 pFqggSfCAHFhpwlZqyTGeQZvTrhFqItg43mKCo0j0U36huC5R2FO/+Ujg7p6Q4YoymQZh
+	 PG2b3YPPzIeKJ0lqYS8ZSp3EtCAmiK5cFZYQGdi7SClaiJ4zzSitg3b/ZccTSuTRkwaVx
+	 Qjx631Hf+rY2IfV8oK2hPZ/2SqebQcUsKK/ZHxQA6ApIYgaqhjNvKdF5/Qu+Z0thWRnj6
+	 SYlM6KUQJZPgqzwNQVQTgoCyVl27U4vbBLpA146X9q/XoeUCRijY7vcOmSKvH9Sw+pQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OjfWRFMJ;
-	arc=none smtp.remote-ip=209.85.216.54
-Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hTmzSA1V;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FEB6606A31F
-	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 10:35:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FEB6606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA48D606A31F;
+	Tue, 29 Dec 2026 10:36:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OjfWRFMJ
-Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3bcb3cd4095so599509a91.0
-        for <stable@vger.kernel.org>; Tue, 29 Dec 2026 02:35:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798540520; x=1799145320; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=Mm9u2onRTtQx3ngh9woI30c5JwMM3rmePUsAT2Ko+bI=;
-        b=OjfWRFMJ5r4Bkyolb3BWfyM6wmq6T0ERb56YdIsuP2fsUwernv6K1InaxzosYq7m0v
-         1RCCG1n8xGjKZMrNN8fSh3awxCGDQCa9Pt9EHiwUCoh3Uy+lYZyZB6bkWyWbn4PVC+S3
-         NfhDU17V1dBKBfCJRmTw2qp8z8fjTTrQHRiJ1TcQxOavm3t2apL5G595dmBhhD/M6y9D
-         CHHDEKwm2pr5wGfrBfv/lM34JlSLTMW3iGP7VLO17adRD4a00c/IVtrwWz47Y0YAOuSQ
-         mM4FwerIvXQwe+NhuFrtfQ0czoc1OzOme9TRDm+GEo3chq53RODh2Ny+lqKqgv3I/Pjn
-         bI7Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798540520; x=1799145320;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=Mm9u2onRTtQx3ngh9woI30c5JwMM3rmePUsAT2Ko+bI=;
-        b=wBIyWlV1jVYadC/HHoS6oUsi/pTZrChSIJvndkdfMrX5mWa9wtbREqY9iva6PwlMEo
-         PbBpAl0s5BE5qEvHjQKBx9Y3juMo/h+NYyGjjc1GDlFwWQAcykyIEB4D7m6q7PZsRkwy
-         uC/BbShIl0cCtpjnDvXGaU93JEOnG2sEZ5VxAEWHnjXyKrONvp8ZraFvR4ZLRDwswH//
-         O8iTv0cxQdgTQ/HSj3PHzPLy6HsD5sktj1dOsiUIg+Hy0Yd1iSfH4PvMoeb/Ezm/yhuH
-         /HresIhBLT7buqz3usirxo5+4xh1lAQH/p4s/nBNftHoCBTOzSoKgqEqZJv2/6AYrDiQ
-         yX3A==
-X-Forwarded-Encrypted: i=1; AL+hErGMvAm4SEdq7Bxky0z2ii8JZ9une6VTfI0tDAl5J79QTR0HuMdsO9kmVQAXgjK9m0p9tNYEU8w=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHC6uD3RQmFj6AL2woF/KVtDQyGd02vugj7ESPuimsdUv7KguDi
-	FAC1BWD+RlPuex+o4NW2oK7opq7BiS7/CqmQsWpxiyaGdODmdVSPyw3/fGSy3VlJ
-X-Gm-Gg: AZFdTZf6G733tseOexxHSHIMvA6fIbc413AdL/yD3pedxB3jySqMMph/Zyz9j58DsRd
-	N2YrAE+aJmuWcq2oZ6YElD5tVk6ORI9e6SphqQMnFsXVP/hUMbwdIx8M2YizM/1dofUVWSpYmJ0
-	UDrHk3j7PO4+YOUdpJ33j+5SJ6JkFk9PTb34NkwbM9VjGW1KXxl/Kkyjt0o0HSMVxjJs5xNRtoL
-	eWW2wrIP4kDtzxiTZYEGDWyTrYLEulF9mtQNZgex3PhZirC/GLJdwOPfUp7JCmeLeFoSeJyHz6/
-	b5NFF3z3cpt6XPm7R+wKEo1l1LvILFc4itc/d+S+io2EsnR/A/SP1Z+WHAxVSrsktxxy8pAqMCD
-	+2Jp81+u6kAadUiyC4tkNHqB9HYrUR3aXMRFKBQQJlUVxIMx9W5+yPTr644v+P+FTOpTCrD2zkj
-	RxGLxyODIRbfFCZQkFVHyFJSCauXfFG3cYhXLg2/Nb/tnubb4WsIt+mSkbgdSzSQLR/uMGo5pD0
-	cxWK703mRjZu/Bo6m1Pt8Z88WA457B7rHWHhwa3bkzcKPaWKxLBgGPyoM3Tb+Ye2jl4+9FscXFd
-	Pqd8NYy/W4AizDrndaJ7kfp2fhYhoDOaUziKHhje9cFpn6sKz8qAkDkqOVL+/++5K74=
-X-Received: by 2002:a17:90a:e187:b0:3bb:fd48:efeb with SMTP id 98e67ed59e1d1-3bbfd48f11amr14769220a91.63.1798540519844;
-        Tue, 29 Dec 2026 02:35:19 -0800 (PST)
-Received: from [10.16.197.164] ([2401:4900:4e28:a021:100:c54e:ac0c:b7b0])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbd1ef9af6sm20401894a91.1.2026.12.29.02.35.15
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 02:35:19 -0800 (PST)
-From: Vaibhav Chahar <vaibhav.chahar26@gmail.com>
-Date: Tue, 29 Dec 2026 16:04:12 +0530
-Subject: [PATCH v2] iio: light: vl6180: Add check for sampling frequency
- input
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hTmzSA1V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33AE61F000DA;
+	Tue, 29 Dec 2026 10:36:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798540616;
+	bh=vxcawpHjFct+oNZpEsd7pf9mlFvpnUdJvSNDZyZSLBk=;
+	h=Date:Subject:From:To:Cc:References:In-Reply-To;
+	b=hTmzSA1VidnUAyIRK/5pGEoGwrJenL7nxWj5jF6Vebmb7e80bAYJJA4zAh1wTE/Qc
+	 9rw9IDTADM9p3zcNW3Bzvzz2fTNldLLf2QY/l6t/hkEcWhXwtoXZltQqp5uld+5+4o
+	 RtwWBaZI5KRfE4lEc3ZyGX3vOZFpnRX/prwOpuwwB+wTCjmSU/HnxEoxWItDv4COjj
+	 GbhUVbC5hEzxxB/EXkJFlLOiqfdru0K1IbUhJY8EsKy80KvO2WrVPgkW2DMLJz8Csj
+	 iM8nvyKyTGiyo94z5TmzpfCoD1AGEIMMBC1/zi1H1R3JFmgUQcLQfQFG/YFzXToXrw
+	 rc71TJTDwIVZw==
+Message-ID: <17146e90-3685-4c75-9d24-dbeb039cd7c6@kernel.org>
+Date: Tue, 29 Dec 2026 11:36:52 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -92,79 +51,116 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird Beta
+Subject: Re: [PATCH mptcp-net] mptcp: diag: fix listeners missing from the
+ dump
+Content-Language: fr
+From: Matthieu Baerts <matttbe@kernel.org>
+To: Luciano Nery <luciano@lucianonery.dev>
+Cc: martineau@kernel.org, geliang@kernel.org, fw@strlen.de,
+ mptcp@lists.linux.dev, stable@vger.kernel.org
+References: <20261227213640.1851610-1-luciano@lucianonery.dev>
+ <3114260e-5e02-4e93-a903-609f318344a9@kernel.org>
+Autocrypt: addr=matttbe@kernel.org; keydata=
+ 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
+ lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
+Organization: NGI0 Core
+In-Reply-To: <3114260e-5e02-4e93-a903-609f318344a9@kernel.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261229-vl6180-samp-freq-v2-1-181962843921@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32Nyw6CMBBFf4XM2jFMgwVc+R+GRSkDjOFli42G8
- O8C7l2e5NxzF/DshD1cowUcB/EyDhuoUwS2NUPDKNXGoGKlSakUQ6cpi9GbfsLa8ROTjEypKkM
- 6q2CbTY5reR/Je/Fj/yofbOe9sxut+Hl0n+Mz0O79yQdCwtxeypRza/JE35reSHe2Yw/Fuq5ft
- 1xxssIAAAA=
-X-Change-ID: 20261227-vl6180-samp-freq-481ab2da168d
-To: Jonathan Cameron <jic23@kernel.org>, 
- David Lechner <dlechner@baylibre.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>
-Cc: linux-iio@vger.kernel.org, Abhash Jha <abhashkumarjha123@gmail.com>, 
- stable@vger.kernel.org, Vaibhav Chahar <vaibhav.chahar26@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798540515; l=1862;
- i=vaibhav.chahar26@gmail.com; s=20261130; h=from:subject:message-id;
- bh=10zVvoZzRnn6bBDbFqm/KRkehC4vLDckHNHuPmx5bzs=;
- b=gbNZ+hPvGMhqUtykhAjQ0fkHHg4MMm/WkmZyuU9e7d94oqecOQSvCOPOymUnICmuAxsHQd2sW
- zo44N2lAHYjACwscGtJYbqsZOjfmepFW1k86j6bxujy8NJ5RRk1YNad
-X-Developer-Key: i=vaibhav.chahar26@gmail.com; a=ed25519;
- pk=46RnObmnPXqC7Gk+vqKgF6SXCr97IKJAgo1wLxQtosk=
 
-When sampling_frequency is written with 0 a division by zero occurs
-in vl6180_meas_reg_val_from_mhz(). When it is written with a negative
-value, that function returns 0 when an error is more appropriate.
+Hi Luciano,
 
-Reject the case val <= 0 || val2 < 0 with -EINVAL, val <= 0 prevents both
-divide-by-zero error and converting of negative values to large unsigned
-values. Non negative val2 values are left accepted to avoid breaking
-existing userspace scripts and are not accounted for in rounding to
-hardware supported values.
+On 28/12/2026 19:15, Matthieu Baerts wrote:
+> Hi Luciano,
+> 
+> On 27/12/2026 22:36, Luciano Nery wrote:
+>> "ss -Ml" does not show all MPTCP listeners when several of them share a
+>> bucket of the listening hash, for example with SO_REUSEPORT. With N
+>> listeners on the same address and port:
+>>
+>>   opened: 1 2 3 8 16
+>>   shown:  1 2 2 4 6
+> 
+> Thank you for the patch. I had almost the same one locally -- see below
+> -- but I didn't have time to send it.
+> 
+>> diff --git a/net/mptcp/mptcp_diag.c b/net/mptcp/mptcp_diag.c
+>> index 62d8f1fa7a40..8382f0c61f80 100644
+>> --- a/net/mptcp/mptcp_diag.c
+>> +++ b/net/mptcp/mptcp_diag.c
+>> @@ -131,7 +131,6 @@ static void mptcp_diag_dump_listeners(struct sk_buff *skb, struct netlink_callba
+>>  				return;
+>>  			}
+>>  			diag_ctx->l_num = num + 1;
+> 
+> This line can be removed: after a dumped socket, ++num makes num equal
+> to l_num, so nothing else is skipped in this bucket. l_num is then
+> always overwritten: with num when the message is full, or with 0 at the
+> end of the bucket.
+> 
+> Other than that, the patch looks good to me, I can drop the line above
+> when applying the patch if you are OK with that:
+> 
+> Reviewed-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+> 
+> I suggest applying it in mptcp-next, as a non-urgent fix, following
+> netdev rules. I might try to do that tomorrow if there are no other
+> comments.
+I just applied this patch in our tree (fixes for -next) without the
+mentioned line above:
 
-Fixes: 5d64ac92c7aa ("iio: light: vl6180: Add configurable inter-measurement period support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Vaibhav Chahar <vaibhav.chahar26@gmail.com>
----
-Note: Not hardware tested.
----
-Changes in v2:
-- Shortened commit message and dropped the IIO_VAL_INT justification.
-- Changed val2 != 0 to val2 < 0 to avoid breaking existing userspace
-  scripts.
-- Added a comment noting val2 is not accounted for in rounding.
-- Link to v1: https://patch.msgid.link/20261227-vl6180-samp-freq-v1-1-9c5b7e9ca946@gmail.com
----
- drivers/iio/light/vl6180.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+New patches for t/upstream:
+- 2593d51d1414: mptcp: diag: fix listeners missing from the dump
+- Results: f463f9c48591..0b79676b069c (export)
 
-diff --git a/drivers/iio/light/vl6180.c b/drivers/iio/light/vl6180.c
-index 249d383b52..24457c175e 100644
---- a/drivers/iio/light/vl6180.c
-+++ b/drivers/iio/light/vl6180.c
-@@ -495,6 +495,13 @@ static int vl6180_write_raw(struct iio_dev *indio_dev,
- 
- 	case IIO_CHAN_INFO_SAMP_FREQ:
- 	{
-+		/*
-+		 * val2 is not accounted for in rounding to hardware
-+		 * supported values
-+		 */
-+		if (val <= 0 || val2 < 0)
-+			return -EINVAL;
-+
- 		guard(mutex)(&data->lock);
- 		switch (chan->type) {
- 		case IIO_DISTANCE:
+Tests are now in progress:
 
----
-base-commit: 7ef6c02e7230f47fc912cb0c86b7720814ae44b4
-change-id: 20261227-vl6180-samp-freq-481ab2da168d
+- export:
+https://github.com/multipath-tcp/mptcp_net-next/commit/1cb4e6d36d3629e28ced13a5e7069e36e44942d3/checks
 
-Best regards,
---  
-Vaibhav Chahar <vaibhav.chahar26@gmail.com>
+Cheers,
+Matt
+-- 
+Sponsored by the NGI0 Core fund.
 
