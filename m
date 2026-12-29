@@ -1,86 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.162
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798547705;
-	b=PJOki9f37/f4XmbVlZvPBfmtZfWSaUezwgcOTpHno9x3emRSjzmP0CTM2xq5N+I2GwiM
-	 lNgxIP8xQvK9MdvztUWbGkXEWtOLWNVbv+Bi6rmV78Yh4qfD7AlfwgXLABQo+g4Mc2KHJ
-	 NwyBQcfEfg39JWWwAa/95xvu3obbw7606huqohvnwyVIV20cT4Bf9fFMcUPAuAuR6PDhA
-	 Rv7T5b3j7aE6jc0wyMyVmVIHD112mRvEe7ZpJ3bEOavfOWFnKNnxP8LsqW9A6QjMdkV/g
-	 keTcNLz/qro2iBF66nec+oOgGItsGvv4MQ2lRJSYEmNDsPXGBtvV48AfOC+9wsuHIHw==
+	t=1798548152;
+	b=OEQL9TucOHfXnqBEFKUiL1GVH5BUpyXPvfI5YtNOlZ6ZUMYD/MbZwVCseDkR2uUWtOlS
+	 t1vGO/K9DLApXiBo8tb7hECkDSkLKaUMxqVavcfFP6LS/2V870GTO2qTJzwQy51QveVhh
+	 BgnWMSlSYN4RauIoXmHQL0fS6N0wF3nO20jzG14nxSw30G1jznfSQ4MEa/m2vf/8yb7P5
+	 jA41dnGEXQ/JFTp3XoGUO84K1hR8e1a7Rd4vE1ImxOwqF30iasU5UilRfZi6xEP9oIBiN
+	 7t7KDd9ETs9skxvKAcNeNFQCOXUz0Ot74OhwQS2jTXHJUiN60GWegYmmO/NMoo53f1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798547705;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Received:Received:
-	 Received-SPF:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:X-PPP-Message-ID:
-	 X-Rspamd-Queue-Id:X-Rspamd-Server:X-Rspamd-Action:X-NC-CID;
-	bh=j1rdwCfDJ4tmFI4VcLogjA8yg6AmTZO5w0VpUpTwuZk=;
-	b=dsFr72LGoSdzvNEM9c/WjRxLC4LJ+VjJz7wI/2QUoTh+OO0P5xxp2WvZHaNS/DxoAw7c
-	 1A1y/k/rt8v6WW82Z2TK2pG9RdaZJt3I2Ys2CeTxP1G//bWXK3EdxtbwDJ29BfeEbXHpw
-	 yP9J5vaxt/7U+sbMeMiZifKO3AlvqLhRNKQpXPDW2r0Wk6JnmaxbNCk04VW1aL38KEw8M
-	 +s00MTlHBeJLXSdHyrrEzj7D34hlxPQwl1NtQvtRq1js1FSdHOkwMB+K/q4Fz4qO29VeF
-	 P37jLPKOyMQofcTRNxRq7VUSjzTk3mdeVioK6wU2KcDS406NRDVNBJcfy/cfaNsR/fQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798548152;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=SDmjIn/b9JYK2pjBN6MxkFGZzcinH/KDJmuQcLfByAw=;
+	b=xQW54kftrFFNogoIZ2a9lxZkSbm07kIzaoJ13Y0q3YQHV+nw19vfrcyShn+E3FYlBKJM
+	 oljdbhCI/HmTfy0thBGxUhVCJoLWtuSjS2eECzV+ksSefZz6LCvg401/jHJTbN/sJNURv
+	 XRx5d8o1w3E1D5yjyRUZXGk4DWurHNIW8ezEgHBjQwvDqdGLK1HWcu+BnbZ8ube5BaokZ
+	 0vZDbpSoLcN6STkwRdY4FuJkFw38a1pavNoBSepaZOD5sios4rRdH6L+ec/sRrLFpMIyg
+	 ZcooRmsv2jweeWSGB/Q9SygV3xsrzZwK8NcIrbpghgZA25k+ULKopq/MpMHY628E70Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=phwe.de;
-	spf=pass smtp.mailfrom=phwe.de;
-	dkim=pass header.d=phwe.de header.i=@phwe.de header.a=rsa-sha256 header.s=key2 header.b=DCI7hCNv;
-	arc=none smtp.remote-ip=188.68.63.162
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.162])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G3CCaBfM;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00537606A686;
-	Tue, 29 Dec 2026 12:35:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00537606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=phwe.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=phwe.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0B8C606A330
+	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 12:42:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0B8C606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=phwe.de header.i=@phwe.de header.a=rsa-sha256 header.s=key2 header.b=DCI7hCNv
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=phwe.de; s=key2;
-	t=1798547701; bh=j1rdwCfDJ4tmFI4VcLogjA8yg6AmTZO5w0VpUpTwuZk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=DCI7hCNvIure155DR1v15bumPfOXJUeX2dwpDuP8Liqu045OryqTkVk8SUuJ3W+UU
-	 7hOOk6Y6eSRZDWBNcWxNkHzjkgpl+AFG1Ncvv5rWsT2dfFZAJU6FiuTIFNDq0z7dbv
-	 Y8Z6GCl+aalTQ8oYrFcdGAlL6DW7XTUA9YIuVmhPOZ7N4RC31XCkyPBK/nzFwmDx2E
-	 UcZIuKPMqEOw8A3Ag/6HBm1WqQkVJf3b9jcoNZY7kmLskkGcbSEYNvbC8+V4FFndUH
-	 VK5UmPvFjbVG6ecw7zrYs61kIkYSIdnl7+pJsDqi2aYv48PAVQR33Jwfg45vRYs/Ce
-	 Y3rht7r9U5yDQ==
-Received: from mors-relay-8201.netcup.net (localhost [127.0.0.1])
-	by mors-relay-8201.netcup.net (Postfix) with ESMTPS id 4jzCMn01Slz4S12;
-	Tue, 29 Dec 2026 13:35:00 +0100 (CET)
-Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
-	by mors-relay-8201.netcup.net (Postfix) with ESMTPS id 4jzCMK4Hvmz4W3Q;
-	Tue, 29 Dec 2026 13:34:37 +0100 (CET)
-Received: from mxe95c.netcup.net (unknown [10.243.12.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jzCMJ5Xp4z8sZN;
-	Tue, 29 Dec 2026 13:34:36 +0100 (CET)
-Received: from mandalore (p5dd25616.dip0.t-ipconnect.de [93.210.86.22])
-	by mxe95c.netcup.net (Postfix) with ESMTPSA id AB85C801D0;
-	Tue, 29 Dec 2026 13:34:35 +0100 (CET)
-Authentication-Results: mxe95c;
-        spf=pass (sender IP is 93.210.86.22) smtp.mailfrom=kernel@phwe.de smtp.helo=mandalore
-Received-SPF: pass (mxe95c: connection is authenticated)
-From: Philipp Weber <kernel@phwe.de>
-To: Minjun Choi <sbfmt06@gmail.com>
-Cc: Subash Abhinov Kasiviswanathan
- <subash.a.kasiviswanathan@oss.qualcomm.com>,
-	Sean Tranchetti <sean.tranchetti@oss.qualcomm.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G3CCaBfM
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bc2a925194so50127795e9.3
+        for <stable@vger.kernel.org>; Tue, 29 Dec 2026 04:42:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798548150; x=1799152950; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=SDmjIn/b9JYK2pjBN6MxkFGZzcinH/KDJmuQcLfByAw=;
+        b=G3CCaBfM2HIR91nVzNqfcZhwqdkdzVQntCHsxqOd3XjWl5W+/L/lm4GSGf55XL0jb1
+         YkKhQ+erU2hX+zXsjYR58WwIKSqdueTleva8j8LWkUTf5kU1wMvf4v3192tdsk0nzQWJ
+         XEFPPxFlRbNRRNZtoLJgloY0NuBlMOfInAByPEh/3JzQmOQaE7dSU9jiR7S5Yz60bJ80
+         gXsNd1kHHBtxL+6nw4tx2d9dBrw5T3wPfxbeV+PZUKcj0PoNYMlS1eOXQPgeUcZaE0US
+         wFyXKDfClphCnOQUWKSgfeYqBzYW4g/tSVtnX0addWbM8mxWrnbL/pjXKSy1mnO7EYWG
+         wmFA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798548150; x=1799152950;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=SDmjIn/b9JYK2pjBN6MxkFGZzcinH/KDJmuQcLfByAw=;
+        b=ckUrVP5KqaY2kkRWeEg/oV0e4wFErlqh7HyNg6pyewO+NcKGqlORO8CiAqY7yaBeMv
+         ETH16dlR5Jwj7fQz6DvOpNRxSQIaP12kfBCDq1cGoGhH2qrxI8Z4+xVcJ/DxjWvCiHaX
+         wid11GLZworg8EoZ+Qt28RGNqA6mdo/9lFDt4Y9yQGNCGUhz9T2VPfWgnIiQGvqSR8Sv
+         eS9661ut3uwrRQzWLZ8/vbHSqRSAs1JVqmJbYdudwz+jvOsZYcVzmZ62000bvhPQP5HG
+         6Qe2a2u9kGML/Nt10Mw1zqcHXNy8IDoihGw7ANG64B3UWQnUxV9E1rhO7vji88VZIxPA
+         4+nw==
+X-Forwarded-Encrypted: i=1; AL+hErEBzStm86Y9pBDqB6kH6o7ik7huNuvNmTKc1OXUEfpVCDflIqbNPWk9Za4h4VqMV7ySfrgViAc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHCZF1Lj40NLApva9EuAu1VwS/FbgFsbcY6ZZWD41h3fwTXcesM
+	uj8l0c9aQQ9SAnTxn6ZAtzrQ3BT5NaJFf4EfCSukSMBddkyciVX9VunT
+X-Gm-Gg: AZFdTZczKyfHjOt25gv1nbPJIOC6ZEaHVmRoKb8NNlUWkyKMWPYOiIhwqCTbujvVOY2
+	PdyKCJRdmwocuL5r6PqZzPbAIGK8Cl8x3PXStHr6OaCCTeVQ6MEAeOzgicCQciOHiHcyKzKvwOO
+	7J8BdspnZPG83X6GHeGZrDwSH07zKdSZttqD+1wiD6MyTlX1i0Y4I7wcKIoebl1We6dzUik3zjw
+	3SivtxZfhe5D38dyTlipppQojIEg1giG9Mpp7AAMiHyQlfN42kfetoJzZJI2S41aZxdvPYS++ku
+	naWWVM/QPy5zvROiDG483ps4/MAjgLa3z3PK+WUbmLs/U186aW3ifidke3sQLDEdt7yundNRZog
+	5ZJ9a4LgugTJv9WXAgHxA6aa5B4dGKSlVLJMqbjmZPtqzwEh34IhxGkk/hpop32L1ikPkVwKKtz
+	ahk8bAqQiuF5c6aIk/lkAd7Pk70DXMooBj13kNLWaYSoUeste+LYl2pTCBuHpNHbV6NkMfs6Gm3
+	SaEEOZtpXUGmEqHBnsxhLM0jTXROpYBtedPAwP0wso6ZWWMlkrZoMQ6KBkp0E8vxfVSAne1GsbI
+	NN6otdUkQaY8bG7jH4wlezaQa/qCuzI6h4IDP194YCauCKMa1BB++5zCvNE0ksJUMovjV0JwDfA
+	ApqCqcpX5qlxv2BVELyNfxicuVr1+ONQxJw==
+X-Received: by 2002:a05:600c:a00e:b0:4bc:1aec:987e with SMTP id 5b1f17b1804b1-4bdcf8b5779mr369496775e9.20.1798548149782;
+        Tue, 29 Dec 2026 04:42:29 -0800 (PST)
+Received: from sebokgyul (20014C4E32CDF6001DBA4CC705D27875.dsl.pool.telekom.hu. [2001:4c4e:32cd:f600:1dba:4cc7:5d2:7875])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdcebd9c2csm466849505e9.2.2026.12.29.04.42.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 04:42:29 -0800 (PST)
+From: Gyula Sebok <gyula.sbk@gmail.com>
+To: Alex Deucher <alexander.deucher@amd.com>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>
+Cc: amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	=?UTF-8?q?Timur=20Krist=C3=B3f?= <timur.kristof@gmail.com>,
 	stable@vger.kernel.org
-Subject: Re: [PATCH net] net: qualcomm: rmnet: fix out-of-bounds write in
- uplink checksum offload
-Date: Tue, 29 Dec 2026 13:34:29 +0100
-Message-ID: <20261229123430.390764-1-kernel@phwe.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261228121530.1107-1-sbfmt06@gmail.com>
-References: <20261228121530.1107-1-sbfmt06@gmail.com>
+Subject: [PATCH v2 1/2] drm/amdgpu: don't set the valid bit for GDS/GWS/OA PTEs
+Date: Tue, 29 Dec 2026 13:40:41 +0100
+Message-ID: <20261229124042.63203-2-gyula.sbk@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261229124042.63203-1-gyula.sbk@gmail.com>
+References: <20261229124042.63203-1-gyula.sbk@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -91,40 +104,39 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-PPP-Message-ID: 
- <179854767615.3132547.10124934346319445751@mxe95c.netcup.net>
-X-Rspamd-Queue-Id: AB85C801D0
-X-Rspamd-Server: rspamd-worker-8403
-X-Rspamd-Action: no action
-X-NC-CID: EZLQOzrhzZnBeoxiYQnD44GyinQu4de6JU7Kze2RRA==
 
-Hi Minjun,
+When userspace maps a GDS, GWS or OA BO into its VM we write a valid
+PTE for it. GDS, GWS and OA are on-chip memory and not VRAM, but the
+PTE still gets a VRAM address and ends up pointing at the start of
+VRAM, at memory owned by other BOs.
 
-I ran my tests for this bug with your patch, and the crash is gone.
+radv maps every BO it creates, GDS and OA included, so we can't just
+refuse the mapping. Leave the valid bit off instead.
 
-On Mon, 28 Dec 2026 21:15:30 +0900, Minjun Choi wrote:
-> Use csum_start and csum_offset instead. They were checked when the checksum
-> was requested, and for packets from the stack they point to the same field.
+Fixes: d38ceaf99ed0 ("drm/amdgpu: add core driver (v4)")
+Cc: stable@vger.kernel.org
+Signed-off-by: Gyula Sebok <gyula.sbk@gmail.com>
+---
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-There is one case where they are not valid anymore. This is a bug in the
-ingress handler of rmnet, not in your patch. The handler trims a packet to
-the length in the MAP header with skb_trim(), but leaves ip_summed at
-CHECKSUM_PARTIAL. If the packet is then forwarded to a second rmnet device
-with uplink checksum offload, csum_start can be behind the end of the
-packet.
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
+index 9ad3b6fa6853..91b43c3a8815 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
+@@ -1451,7 +1451,11 @@ uint64_t amdgpu_ttm_tt_pde_flags(struct ttm_tt *ttm, struct ttm_resource *mem)
+ {
+ 	uint64_t flags = 0;
+ 
+-	if (mem && mem->mem_type != TTM_PL_SYSTEM)
++	/* GDS, GWS and OA offsets are not memory addresses */
++	if (mem && mem->mem_type != TTM_PL_SYSTEM &&
++	    mem->mem_type != AMDGPU_PL_GDS &&
++	    mem->mem_type != AMDGPU_PL_GWS &&
++	    mem->mem_type != AMDGPU_PL_OA)
+ 		flags |= AMDGPU_PTE_VALID;
+ 
+ 	if (mem && (mem->mem_type == TTM_PL_TT ||
+-- 
+2.56.1
 
-Your patch then inverts two bytes behind the end of the packet. They are
-still inside of the buffer, because csum_start was valid for the longer
-packet. The packet is also broken without your patch, because the hardware
-gets the same wrong position. So I don't think that your patch has to
-change.
-
-I have sent a fix for the ingress handler [1]. It can be applied before or
-after your patch.
-
-All of this was tested in QEMU, not with Qualcomm hardware.
-
-[1] https://lore.kernel.org/netdev/20261229-rmnet-ingress-trim-v1-1-kernel@phwe.de/
-
-Thanks,
-Philipp
