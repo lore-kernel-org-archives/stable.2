@@ -1,62 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798511107;
-	b=riNc4OexF0jboyg7kRtcMkTiNPc1+jwMJqG7WJqYp+q/a0q4j5aKqsjemulHJNnx/80V
-	 o+m9nNffM0XeqS0CLezpKZrgcBUqwPBLLSujHOmyzH0Ebm8Xz5k1/DEkYOP8xubU/XmUd
-	 h7qPBYNkqjx08ly7zN/Xtpu9dwoHjunjCJAFWuAtZrJ1VFWYSCE/Py3fiv0Fl3ALlipWJ
-	 mWNbIn48R47i9ZVKF/UcLYFHc/xQwZFkkQ0tXkotEKan58o3FmDb7h2YNG+P3Z+BuY9sh
-	 Cy/ReP9R5tWYFVXtJpp7aCcjC3K8CJYARARNmui+em5Rr/AThOWdHVuvsvqbEqDCc8g==
+	t=1798511218;
+	b=ZRth7r6QHo1ZDOM2SgbWCbO86CWuakmHoo9FrzjC8E7PpkDVC0X5jv8gAQ2pvMyDMA0E
+	 4ckAK45hig0KXG6ReNouR80NeQ+QAhniuCyJCUtJPXIWjyUjPlV0kJHN5RZDSNm0Rdp7L
+	 kXqG0F/F8rE8MP3zIW1WdrZ74+H6QPMpvX4IGz6bL5s9BCIEze8RwX52WmOPdu7Do6wvq
+	 bQpn49bPdIO6DAOKMdzZZZUmaRh6/p12cVEZxupECSACkT10CNgJhnCmZ7v8X1Oq32PpB
+	 UJiH9Wa9VgLXslVoQhkwP+5Trny5lopqqfUQOaV5TYUnePHWTFgZwEnHJ9ZuGzTGxew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798511107;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=vhJcz7DC1uqf2b162O8vWU6Ffkhc5/0lZWg15694zVY=;
-	b=wMbs454M6l6Onv1/WV0tnemZTWZ5Pjq7B5ppLbuF53ySKGjoDjgmabsCUxUtMT8kXtNn
-	 xrqGcjWS2wb4QJ3cD81c+5pcsAxBgk7RxTw20NJcAFuQRHWDaYD3P6UsdRwYi3eA2NmO0
-	 bpLGbyvUw81Q3BqxWS/l9udrTPzLnrjp7jYr04TrjjqQtAgL4vJQ+jcLeKChuih8EQ8kc
-	 U6kAQ0CGwUCLOhttlsPjjy8BRdrUv+6RAhkyVj5EQKr2hVK1EXOR1DQgB8k/dTktwF4m5
-	 Bmd+BjuUN2yUQlZGfNE5Lu5MuPkRXX3zJvHed0KdworiUEK7a0kYWfRPLP8BTAdAc1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798511218;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=RLSUyfBHeSfE9ow7XcvcxRScigz1AFKiMBtrp+AJWkY=;
+	b=mNODROpHoGNxVwXoGao+OWkrnuD6TXXEyPpwiPGeNOn2/5t0S1WJ6n74LtjGFR/ASiUD
+	 pQc5xINMH4ue7EqTradYhnCzko036sUltbcDOAhsiwqVclSQkYzKY8KnSJSgLugL93oUr
+	 iYxIun8tNW/BFPBovZ1bhIjgqjA0RoshgOvd++DAt3sFi+wwtTpxk69vqFe89B2zqekkN
+	 zakAApQqXtr5izY0y6ylvqJRPt6HEB2StzlmdjzTwgOfCD/AIROVk6m3xb5hgclt4AMap
+	 3k9lknB366VD0HXAfA5ZwvKWypcD/qiRJldpSFA/OuVqfrzy7Vv0BzGBPKy2rokjtbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=SJq9CQ+t;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ke7fXQa2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11D13606A31F;
-	Tue, 29 Dec 2026 02:25:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11D13606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37EF5606A683;
+	Tue, 29 Dec 2026 02:26:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=SJq9CQ+t
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=vh
-	Jcz7DC1uqf2b162O8vWU6Ffkhc5/0lZWg15694zVY=; b=SJq9CQ+tNE8Q5Nq70i
-	F4qJYH4pG+dbxJO+ANJ1FhMeGiBes/p+O/dy4XtkFJuD2ufxN6LEhlQEmq0KYMGD
-	PcruNg5ZoovxYWE+MHFYkovJ0chEOGfU26tCZxb6d3omBdct6i1oS8tKhEQ4Z43J
-	uwXndTvy6WXCjSj3UqfNWHvdg=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3_+vhGTNrS0zQTA--.44264S5;
-	Tue, 29 Dec 2026 10:24:36 +0800 (CST)
-From: "Li Youhong" <dayou5941@163.com>
-To: song@kernel.org,
-	yukuai@fygo.io
-Cc: magiclinan@didiglobal.com,
-	xiao@kernel.org,
-	linux-raid@vger.kernel.org,
-	Li Youhong <liyouhong@kylinos.cn>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ke7fXQa2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28F581F000D9;
+	Tue, 29 Dec 2026 02:26:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798511218;
+	bh=RLSUyfBHeSfE9ow7XcvcxRScigz1AFKiMBtrp+AJWkY=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Ke7fXQa29zXw4A6vxD29uzgA3Pfu/OdEPqEBEF01CCOz40zOliItO+8KP9HdQ5QeS
+	 +f3j9o7KtCrV593oWQP+RL6h7sH7w+z8PbLIFiDyV1gwI5ap7t31e46qGxHaRh6/GG
+	 cCDz8CNmKXGQLgaWQV5jm4MOhOOS60F7JyDAhvdZXdvo/XNoAKupgQIBwAC7i1707c
+	 wjXWgG7jrEDL0TfWggS6LOGz25OM+2w2mz1AnM/g403B15YEIl0gWaw2boJkzxXnrU
+	 tNLKS080vK4dGtlngWkcTtk0ukNhGih9UM8lg/tiIxqZFz6Wlf4a577TqfNuWxWRAf
+	 h5mUNwZfzs5JA==
+From: Sasha Levin <sashal@kernel.org>
+To: Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>
+Cc: Mark Rutland <mark.rutland@arm.com>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org,
+	Sasha Levin <sashal@kernel.org>,
 	stable@vger.kernel.org
-Subject: [PATCH v4 14/14] md/raid10: release the barrier while waiting for reshape metadata
-Date: Tue, 29 Dec 2026 10:24:32 +0800
-Message-Id: <20261229022432.3438712-4-dayou5941@163.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261229021733.3418651-1-dayou5941@163.com>
-References: <20261229021733.3418651-1-dayou5941@163.com>
+Subject: [PATCH 2/4] ftrace: Free only the new functions when ->init() of a probe fails
+Date: Mon, 28 Dec 2026 21:26:51 -0500
+Message-ID: <20261229022653.1252141-3-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261229022653.1252141-1-sashal@kernel.org>
+References: <20261229022653.1252141-1-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -67,84 +64,82 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3_+vhGTNrS0zQTA--.44264S5
-X-Coremail-Antispam: 1Uf129KBjvJXoWxCr4UWryDCr1DKry5GF4UArb_yoW5CryDp3
-	yxtFn8tryqkrZ0gr4vka4jkFyru34jgrWayrWvga1UZwn3tFWxCFy5Wry5JrWqvFZ3Aw45
-	Xa1Yyay7u3Wv9F7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jdXo7UUUUU=
-X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC3gQn1WszGeQOYgAA3h
 
-From: Li Youhong <liyouhong@kylinos.cn>
+When ->init() fails for a function of a new function probe,
+register_ftrace_function_probe() calls ->free() with an ip of zero,
+which frees the data of every function of that probe_ops, and clears
+probe->data. If ->init() fails for the first new function, it only
+clears probe->data, and the data leaks. The functions that earlier
+commands gave to the probe are still traced, but have lost their data.
 
-raid10_write_request() updates mddev->reshape_position and waits for the
-superblock, before a write is issued to the data that is moved by
-reshape but not checkpointed yet. The barrier is held during the wait,
-so the write IO holds the reference of conf->nr_pending.
+A traceon or traceoff probe with a count then crashes the task that
+calls its function. With failslab failing the allocation in
+ftrace_func_mapper_add_ip() for a second traceoff command:
 
-reshape_request() does the same when it checkpoints the reshape
-progress: it takes the barrier, updates mddev->reshape_position, and
-waits for the superblock with the reference of conf->nr_pending held.
+  KASAN: null-ptr-deref in range [0x0000000000000000-0x0000000000000007]
+  RIP: 0010:ftrace_traceoff_count+0x2f/0x80
+  Call Trace:
+   function_trace_probe_call+0xb6/0xe0
+   __x64_sys_personality+0x9/0xb0
+   do_syscall_64+0x15d/0x480
 
-raid10d writes the superblock, but it can't do that while it waits in
-freeze_array() for conf->nr_pending to drop. That is the case when it
-handles a read error at the same time:
+The other probes with a count lose it. An enable_event or disable_event
+probe no longer does anything and is no longer listed, and its event
+stays in soft mode for good.
 
-1) The write IO, or the reshape thread, is waiting for the superblock
-   and holds the reference of conf->nr_pending;
-2) raid10d is waiting in freeze_array(), and can't update the
-   metadata.
+Call ->free() for the functions that were initialized instead, as is
+done when the update of the hash fails, and leave probe->data alone.
+release_probe() frees the data when the probe has no function left.
+Do it with ftrace_lock held, as reading set_ftrace_filter looks at the
+data with only that lock.
 
-Fix this problem by releasing the barrier while waiting for the
-superblock, in both raid10_write_request() and reshape_request().
+Found while analysing a report from slockdep, a static lock-order checker.
 
-For a write IO, reshape can have made progress after the wait, and for
-a clustered array, another node can have started resyncing the range of
-the bio. So the write IO takes the barrier again, updates
-conf->reshape_safe, and starts again from the beginning of
-raid10_write_request().
-
-This was reproduced with a raid10 array during a data offset reshape,
-with read errors being handled all the time: a write IO, or the
-reshape thread at its checkpoint, waited for the superblock while
-raid10d waited in freeze_array(), and the array stopped responding.
-
-Fixes: 3ea7daa5d7fd ("md/raid10: add reshape support")
-Fixes: 2953079c692d ("md: separate flags for superblock changes")
-Cc: stable@vger.kernel.org
-Signed-off-by: Li Youhong <liyouhong@kylinos.cn>
+Fixes: 6e4443199e53 ("tracing/ftrace: Add a better way to pass data via the probe functions")
+Cc: stable@vger.kernel.org # 6.1.x: db29e94eb113: tracing: Fix double free of event probe data on registration failure
+Cc: stable@vger.kernel.org # 6.1.x
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/md/raid10.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ kernel/trace/ftrace.c | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
-index 1787641c706f..934de180c198 100644
---- a/drivers/md/raid10.c
-+++ b/drivers/md/raid10.c
-@@ -1378,10 +1378,14 @@ static bool raid10_write_request(struct mddev *mddev, struct bio *bio,
- 		md_wakeup_thread(mddev->thread);
- 		mddev_add_trace_msg(conf->mddev,
- 			"raid10 wait reshape metadata");
-+		allow_barrier(conf);
- 		wait_event(mddev->sb_wait,
- 			   !test_bit(MD_SB_CHANGE_PENDING, &mddev->sb_flags));
--
-+		wait_barrier(conf);
- 		conf->reshape_safe = mddev->reshape_position;
-+
-+		allow_barrier(conf);
-+		goto retry;
- 	}
+diff --git a/kernel/trace/ftrace.c b/kernel/trace/ftrace.c
+index 5b161959e7019..9655423bfa245 100644
+--- a/kernel/trace/ftrace.c
++++ b/kernel/trace/ftrace.c
+@@ -5587,11 +5587,8 @@ register_ftrace_function_probe(char *glob, struct trace_array *tr,
+ 						      entry->ip, data,
+ 						      &probe->data);
+ 				if (ret < 0) {
+-					if (probe_ops->free && count)
+-						probe_ops->free(probe_ops, tr,
+-								0, probe->data);
+-					probe->data = NULL;
+-					goto out;
++					mutex_lock(&ftrace_lock);
++					goto err_unlock;
+ 				}
+ 			}
+ 			count++;
+@@ -5634,12 +5631,17 @@ register_ftrace_function_probe(char *glob, struct trace_array *tr,
+ 	if (!probe_ops->free || !count)
+ 		goto out_unlock;
  
- 	/* first select target devices under rcu_lock and
-@@ -4724,8 +4728,10 @@ static sector_t reshape_request(struct mddev *mddev, sector_t sector_nr,
- 		conf->reshape_checkpoint = jiffies;
- 		set_bit(MD_SB_CHANGE_DEVS, &mddev->sb_flags);
- 		md_wakeup_thread(mddev->thread);
-+		allow_barrier(conf);
- 		wait_event(mddev->sb_wait, mddev->sb_flags == 0 ||
- 			   test_bit(MD_RECOVERY_INTR, &mddev->recovery));
-+		wait_barrier(conf);
- 		if (test_bit(MD_RECOVERY_INTR, &mddev->recovery)) {
- 			allow_barrier(conf);
- 			return sectors_done;
+-	/* Failed to do the move, need to call the free functions */
++	/*
++	 * Call the free functions for the @count new functions that were
++	 * initialized. The other functions of the probe still use its data.
++	 */
+ 	for (i = 0; i < size; i++) {
+ 		hlist_for_each_entry(entry, &hash->buckets[i], hlist) {
+ 			if (ftrace_lookup_ip(old_hash, entry->ip))
+ 				continue;
+ 			probe_ops->free(probe_ops, tr, entry->ip, probe->data);
++			if (!--count)
++				goto out_unlock;
+ 		}
+ 	}
+ 	goto out_unlock;
+-- 
+2.53.0
 
