@@ -1,59 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798534400;
-	b=pPKOuOF7Z7Bnfx0SBLtKYEhzt+Zd6gFZGtLfmx5nnpNxad+U1cjeA5dhEYfIPPUorQO2
-	 IoiRAmulvii8cM4COkGrfXLm39XqMZTiNr6EAlO3Y6UWGhViecxiuDmfFXHJzK7WHNbUZ
-	 BQkGELN0pwfV9M9jHcTeWLEj9G6VaxISTbORpAY4GMnmTrwgvrtvQ9KoTBaeZAgrKaKEn
-	 yueA61zz0zWSHvmaB84T03XoOzM7Vp9PxnkR/zD/4lXr7VGWL6zbtStANO/dMmlTmpFQ1
-	 KqftTDT/uEusKKNBtpkuXDW6pt+pmKxYLzIZw409oNxcc1Jth3xsHLFvX7P6oEYC0aQ==
+	t=1798534543;
+	b=BjKRBaIrfw5/bI7oCOSDBfL2u1kQ7TVFR4HnuVGH8VWz7+3pKJ8AQuJEj2ZvGTR63gvM
+	 T/8SQ9Ifh2g6Zkr1eI1Kao/46eU9POBQX3vqp9bbRYqujZ9R3Zk070f2Nzg7fZhBJUafB
+	 hqEIRgS4mv3ao0eThGSSoaLR1itxBBfYQjkjkIBOnEeZ86kIKWEUFomg0DGMmDlJGn3Ic
+	 7Ie2nMK5T0krIleJw8KTY4rFMul8LAUzukX/36htg7GInTxWI26xT+Ra41X9Xj/s7oEx3
+	 sT9y4JiFtD69JiDO3jZXArROgQnJpNoCKlyzNeYCHhbKyd0bb6cBlGn88+qsUzTsqJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798534400;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=BUaBxg4K+CBx/PycdcUSh5hBpL8P9cgSb2h+Uedg/A4=;
-	b=qH7HNQ6REfHGIEHPGOovCVFtpQKpiJyICJa5Xxqe+jczbii7mQIwiBpmbbm1cL+Sy9Kd
-	 wMCyl80dkH6VSTfhgLz2kaavKV1CF/DxYoE+l95yN7BBWhYgW53IVVqozdDq5tmPJ5Yq3
-	 /Nn1ux0r4a8Txen/qelneFj73z1SXVEPpa2WW4sOht7FonR4+/DCe23ejNMfsnhdIgKZy
-	 sG4cZZs+sPXDssf7KNTIJ8jdSn3UyLdyqA4OE1PLchbvx5x7H+TO/3DKzsKOxVritYF9U
-	 VEx2AMcBpjPITC55r5P8m4ZvA0YbsyqO0zS7w15SpQSTolT6lxIVedxPLoyhRG2JegA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798534543;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=rqRZHYWgRflHdmj6LhNF6pc+BXumC0AZUmi2nZYx9Mw=;
+	b=EyW/u7udrNp3ANKrqBSgFB+A2qAIuW8JELt72e40QKbQCevhkOpOvxARKNqx1EMcT/oZ
+	 ta3zdcOo3BpaQH2vdRuhC31vMJ2/DQtATmkVvRsnxoBjUuR3JLLj+FEugwkZZw/6pTNCL
+	 LgzBudYKbqAO2DLBOXvl45ZxQlsGw9K82uO3RWJzPajcL3CLPm0+w9rrx2nDw+l0r8PgR
+	 M45u2Amu4e2i5x1yMLGkWeMAqLyrcq/Zb4bdEwb5MmOIu8i4qg/cix9Qc/QzL/DQVGLM0
+	 nyiNesHgn7JDacE4iLIlzCUFnmqoOXkfEiNv4BoqU6zhjktBYHv86mR00TAcfnBiCyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=TQwBnKYS;
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d9zwzAoj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0419606A6AD
-	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 08:53:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0419606A6AD
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CC58606A697
+	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 08:55:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=TQwBnKYS
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=BU
-	aBxg4K+CBx/PycdcUSh5hBpL8P9cgSb2h+Uedg/A4=; b=TQwBnKYSgbQ15+A1iV
-	8BGi97ErmeZBFt1Z2dz5aicok5UTz25ISQb/6+3lw8NIA/WS1Vh88CgkkO0q5yyE
-	Cn/uOipNY8V5elxhcBq9VfZ7+dx2fCgpy+R9/u/bHO4m0VCgEYCyPZ43yXppDWTM
-	w5Mx7KNzO6U3wcyHDjJ+iSIR4=
-Received: from user-ThinkStation-P920.. (unknown [])
-	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wDnb6vndDNr7u+vRA--.16708S3;
-	Tue, 29 Dec 2026 16:52:57 +0800 (CST)
-From: Forest Huang <foresthhys@163.com>
-To: Jaegeuk Kim <jaegeuk@kernel.org>,
-	Chao Yu <chao@kernel.org>
-Cc: linux-f2fs-devel@lists.sourceforge.net,
-	stable@vger.kernel.org
-Subject: [PATCH 1/2] f2fs: remove file privileges during move range
-Date: Tue, 29 Dec 2026 16:52:53 +0800
-Message-ID: <20261229085254.3232230-2-foresthhys@163.com>
-X-Mailer: git-send-email 2.45.2
-In-Reply-To: <20261229085254.3232230-1-foresthhys@163.com>
-References: <20261229085254.3232230-1-foresthhys@163.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d9zwzAoj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17F3A1F000E4
+	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 08:55:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798534543;
+	bh=rqRZHYWgRflHdmj6LhNF6pc+BXumC0AZUmi2nZYx9Mw=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=d9zwzAojOT8G0FPNjDBwMJDcO0rw2ji9Iy5OT2xfAf0W6ffkAsfSKkt9TFHq2yPux
+	 sZ7ElQpMxuGot9otJ0HdX08FOFzfMoW4QmB+IegUdrC6ztr2Ds6tBwnYIBGgPVfy/S
+	 lfgWu4pxwsumepn+pY76wbcOXOiQDbU+F8v97QAAI5KWYyVjoMCMRHlU2kcjtkgJ10
+	 9kq71ytFbj8uxA54DjchILY91eTLxHFh8R8m5M3EhtlqC2QWOS3Wf2QJHYm7x29r2F
+	 xNslLHPT18qST2sITsmihedB8WLhxB8ENx/rD2mWM96ZOznTboODiDufFOcqydvGcY
+	 YH6e+1/btxAsg==
+Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c526cd606f0so772652866b.3
+        for <stable@vger.kernel.org>; Tue, 29 Dec 2026 00:55:43 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGlofjWaqVqe5VT4d87jJxXSW56JFl9r+oY3vHmaSllzBeAvd07EWxeYtdipQw5oV5wkEc+KFI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGYchMRWteD30xqR065n4I6e0od5xf5ypa8GBL2sLFLoh1ZJ63Z
+	YVV6t47t+b0peTogtQ5KurwXJz0NGhdpvaasH9QqL7EY5PYhV96+Dz2EfMTGd6p+gYBK6mLt397
+	Lf9bk4Fy87E79AP9bzDn4e2d7lVbV9cQ=
+X-Received: by 2002:a17:906:c10d:b0:c50:475d:980e with SMTP id
+ a640c23a62f3a-c59ea82e680mr1260400666b.38.1798534541737; Tue, 29 Dec 2026
+ 00:55:41 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,66 +59,64 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDnb6vndDNr7u+vRA--.16708S3
-X-Coremail-Antispam: 1Uf129KBjvJXoWxJrykGFW7tr1ktry8CFyDJrb_yoW8Ary8pF
-	W5KFZxtrykArWxWr92ka1DXas5KrWIgr47WFykW34kAw1qqw1FgrWSkFy3uF15GFyxXF4Y
-	qF1UK34UW3yjvFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07bbo7NUUUUU=
-X-CM-SenderInfo: 5iruv25wkk52i6rwjhhfrp/xtbCzwn+BmszdOlrHgAA3O
+References: <20261228234707.4104440-1-icb@fastmail.org>
+In-Reply-To: <20261228234707.4104440-1-icb@fastmail.org>
+From: Namjae Jeon <linkinjeon@kernel.org>
+Date: Tue, 29 Dec 2026 17:55:29 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd9n72GTfDy-bnMX1AD2HjwgLZt2XvBPtgsOvAAnLUxy+A@mail.gmail.com>
+X-Gm-Features: Aa3M54r7N2wZb8B1I4cpZ50FKrZtQAzrtsRKJDWSTZWj_N8vWOSSQrzyPPJz5sg
+Message-ID: <CAKYAXd9n72GTfDy-bnMX1AD2HjwgLZt2XvBPtgsOvAAnLUxy+A@mail.gmail.com>
+Subject: Re: [PATCH 0/3] smb: smbdirect: fix the error paths after ib_post_send()
+To: Ian Bridges <icb@fastmail.org>
+Cc: Stefan Metzmacher <metze@samba.org>, Paulo Alcantara <pc@manguebit.org>, Tom Talpey <tom@talpey.com>, 
+	linux-cifs@vger.kernel.org, samba-technical@lists.samba.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-F2FS_IOC_MOVE_RANGE changes the contents of both its source and
-destination, but updates only their timestamps directly. It never applies
-the normal VFS write cleanup, so setuid/setgid bits and file capabilities
-survive replacement of executable contents.
-
-Call file_modified() for both files after validating the ranges and while
-holding the inode locks. This removes file privileges and updates
-timestamps through the normal write path, so the manual timestamp updates
-can be removed.
-
-Fixes: 4dd6f977fc77 ("f2fs: support an ioctl to move a range of data blocks")
-Cc: stable@vger.kernel.org
-Signed-off-by: Forest Huang <foresthhys@163.com>
----
-
- fs/f2fs/file.c | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
-
-diff --git a/fs/f2fs/file.c b/fs/f2fs/file.c
-index cf095978fad4..4d99847e843d 100644
---- a/fs/f2fs/file.c
-+++ b/fs/f2fs/file.c
-@@ -3307,6 +3307,16 @@ static int f2fs_move_file_range(struct file *file_in, loff_t pos_in,
- 			!IS_ALIGNED(pos_out, F2FS_BLKSIZE(sbi)))
- 		goto out_unlock;
- 
-+	ret = file_modified(file_out);
-+	if (ret)
-+		goto out_unlock;
-+
-+	if (src != dst) {
-+		ret = file_modified(file_in);
-+		if (ret)
-+			goto out_unlock;
-+	}
-+
- 	ret = f2fs_convert_inline_inode(src);
- 	if (ret)
- 		goto out_unlock;
-@@ -3355,12 +3365,6 @@ static int f2fs_move_file_range(struct file *file_in, loff_t pos_in,
- 	if (ret)
- 		goto out_unlock;
- 
--	inode_set_mtime_to_ts(src, inode_set_ctime_current(src));
--	f2fs_mark_inode_dirty_sync(src, false);
--	if (src != dst) {
--		inode_set_mtime_to_ts(dst, inode_set_ctime_current(dst));
--		f2fs_mark_inode_dirty_sync(dst, false);
--	}
- 	f2fs_update_time(sbi, REQ_TIME);
- 
- out_unlock:
--- 
-2.45.2
-
+On Tue, Dec 29, 2026 at 8:47=E2=80=AFAM Ian Bridges <icb@fastmail.org> wrot=
+e:
+>
+> This series fixes what happens after ib_post_send() fails. Namjae asked
+> for it in the review of the send queue sizing patch [1].
+>
+> Patch 1 stops ksmbd from posting RDMA READs that siw can't start, as the
+> client accepts none. These led to an error for work requests that were
+> queued.
+>
+> Patch 2 waits for the device before the memory of a chain is freed, as
+> ib_post_send() can fail after it queued a part of it. It also refuses
+> RDMA transfers without data, which older kernels can request.
+>
+> Patch 3 fixes a small race in the negotiation of the client that turned
+> up in the same code.
+>
+> Two cases stay as they are. siw can also return an error for queued work
+> requests if no CPU is left for its TX thread. And ocrdma refuses the work
+> request that ib_drain_sq() posts, so nothing is drained there.
+>
+> This series was developed with LLM assistance.
+>
+> It was tested on ksmbd-for-next at 07903b99249a with KASAN, with ksmbd
+> and cifs.ko in one VM. Errors were forced with test changes in rxe and
+> siw, at the first work request and in the middle of a chain. The
+> connection is closed then and the client reconnects. Without the series
+> KASAN reports use-after-frees in the middle of a chain, and with siw for
+> a client that accepts no RDMA READs. With it there are none. Writes over
+> RDMA still work with siw for a client that uses MPA v1 and sends no
+> depth, and with rxe for a client that sends a depth of 0. A transfer
+> without data was tested on v7.2 with the new helper. The race of patch 3
+> was shown with an added delay and two VMs. Parallel reads and writes
+> without errors work with rxe and siw.
+>
+> Nothing was tested on RDMA hardware.
+>
+> [1] https://lore.kernel.org/linux-cifs/CAKYAXd_iVKD4nrV=3Dky6=3DTAsE4YzL3=
+quG8D3KjkwukO0Vxe=3DxaA@mail.gmail.com/
+>
+> Ian Bridges (3):
+>   smb: smbdirect: don't post RDMA READs that siw can't start
+>   smb: smbdirect: drain the send queue if ib_post_send() fails
+>   smb: smbdirect: arm the negotiate timer before the receive is posted
+Applied it to #ksmbd-for-next.
+Thanks!
