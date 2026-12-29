@@ -1,55 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798532541;
-	b=NgU2C/5cVSxswH4huo4nxNNsX9zlkFHdVAKMYiTHYBIymPtnaTHBElnt0ne9++uVBc9v
-	 C7QD7EzC6NghzkdIhLsXr75dkuGzzDv7UU+XdlZEsEEtDc/caKxg/134bfKngZhSo5hG6
-	 Iurk/GQnO8lpKZWPm6plTC8FIefAM5SkGzZ7oPSQIm4YEvlIbZ8QhSX/LpO+xZspn4p3p
-	 c+WsMGD4PIXUbv4+1MRR8rFwyul5m8vaF0PGhe9EVaBuqbCos8Pif/mqUENlmGPAwaVly
-	 dL/SpqeQsI9I6pkIcTbedfQurELklpuJCowN359MDz3WT7OOwBIGyOiwSE0j73RNUPg==
+	t=1798532699;
+	b=V4N/J3NaMERWAgZvlHVyimOa+P3k5czaVJ3MwjNpb8fztjfUdWo2VKZBo+iox1xT7/A+
+	 uEe/razEDpBrjHisC4WWiVioJoIvcI9n/0ZEM6KUlXqwhteg+SPvWS5qFueQfnH4uWXyy
+	 QGj8bcYPZbKh7MRw+VVZaq2oWpppZn7vjt/vNTsu/BL/J4ll41vVFwzDi/Fu3KsWVlAcE
+	 fVmyZ0vY8AWtFhlBjlvCU0kvadyFhXfTtGk4dSwXAi8/FvpZjCWulpIeSSiVvc5GAlDlt
+	 O9HZ2aCHfaZ16KaxYubVQuYdrVoLBRVDeUpEDv5tHv8oG4ZAESObGjvevdYHV5oXXAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798532541;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=fvQr9QPlRrITKWbSW4PtvLVWEOfd2mrBv57gdVwPrOs=;
-	b=vKO/JxwWQGBjhs7a8P561ugvCfCm3ZqhOSgAGrNOC/xEFhDb04uhIOy+kdVFWSeNkSbs
-	 eIxMoAoomLN1IMXBvJqxdhKSsqZzuUJUz+PUecNKjwFcadiGvrqehErKfvq6o77FAq6OX
-	 cMOqNprt4zTwD3UaVRANvVd/NnfJkdfVF+ZwKnENnhCVE+Th81kfOJleluA/Lbn/dJNfj
-	 AIe9CbjBGbBSKW1cL9kcMujZgLAQ7QCcmPUbuYPivmnfsWlr8VHcd7zvJMxmAacwdz27a
-	 IiceOzdwuB2Mro2ns9/4M70ySl4M5rmZIqL4Nejwmzd3U+Mdc2mx6q8t/z1oZ6U09oQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798532699;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=fnxr0ndV1nnckKa7MVDA09+TXz22y44k+By9qgayNB8=;
+	b=p6V3PWvG1nHx+0RzyH+BY+5WYtrbEEI4r+li9uxveyayKUXu+LJpBzD2c0VcC1k+C99S
+	 KgbFVVFtVlv0uckwGYEJ1KbpQz9MKI7TwsxC6yOsiJeV3mqsKMJialbUwSmVUk/Ltqh+r
+	 9Gpspmtm4M6D+qelWs31rKEBWdvSNj9M9cAJj+gGrlmrinjzSvpDpe+clzdfp3RhHWZYd
+	 MEiLz5TNmIOu2MBqjd6Fhd/UGSEC37CVJzoDP5CQna2SDnm9+jBbEtNlRuOGsvFUvbbrj
+	 SH5pzBQaYy+HhxTT00Fa1odEBJSm6PT6i52MLMjlG7Tcp4Zug+cTwJ+m0D5K5st2bIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I7Lk5New;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=WKZg4D8V;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4755E606A330
-	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 08:22:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADCB5606A31F;
+	Tue, 29 Dec 2026 08:24:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADCB5606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I7Lk5New
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFC3A1F000DA
-	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 08:22:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798532540;
-	bh=fvQr9QPlRrITKWbSW4PtvLVWEOfd2mrBv57gdVwPrOs=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=I7Lk5Newno+osBXILWX+O/ppWw1YmbJCUMJF+ymdEwpQh8mK8La9Jt9Jk1ZF/yDOV
-	 z/BFzestMVCm+i3Szk559PKWzXbhrKkCAZa1ZBFb1YJ326/XbotpLmyWoDhvCGw2Aa
-	 FB5nCq6+lp9sC+r2D7HhzGMFTo7OdKcIjsdILE2fP8O+2Xn639bO4qfJ78G5tglZ9W
-	 Q+dWdUHM8uQG13q9Sc6cpJwg4wvRSmt6t+SWRHCWWCcrkCUS2vb9joapYWeQmxd8Bc
-	 9Ouzjqa73QkX5SUli8nZ1sx3yI2eWubqMmjjOBQ754uwdWVM4kOLO/83HAWSXJwlrD
-	 Cy40l/1+aZh6A==
-Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6de557d8be2so1413170a12.3
-        for <stable@vger.kernel.org>; Tue, 29 Dec 2026 00:22:20 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHTXoFCiTRzoa4tQjaWiNXXjZlERpgqXB3+uq0ZQixGE6flSbqqJ1TagCN9fSZ8LE4/SYT0vgs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHJZ8vbkSlzw+nEz1MCBsTVuvTj/mN4cCkx82GA2fQXl53SFdXL
-	t6KgLK8cR/n0gCOwv0MZZ1qIlly3C1Lw0UFAw8PbJosDwV+uOqf4fV6nWPO7xNxDpBTIz9uHnW9
-	/wEiQM8QBGFGAA7EuVS1j3+1jnoIy9A4=
-X-Received: by 2002:a05:6402:190b:b0:6d3:7e3a:36d with SMTP id
- 4fb4d7f45d1cf-6d37e3a0f36mr10953978a12.27.1798532539486; Tue, 29 Dec 2026
- 00:22:19 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=WKZg4D8V
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
+	MIME-Version; bh=fnxr0ndV1nnckKa7MVDA09+TXz22y44k+By9qgayNB8=;
+	b=WKZg4D8Vf7kfvvm7M5TLYJZRjL5+isps1zES4jK2/jMqoe6hUyajizVaKHaoJh
+	HYsHC/iAQH2VI4vfQ38cNjG4mExOe2IDfwhXg3OX0qIPyuuRKzvyprYJamC5nyOz
+	0g2dYDHnnQ/8itbL++xLz4k6u9JvD5S14SDDCjV4sUrzA=
+From: Forest Huang <foresthhys@163.com>
+To: "Jori Koolstra (CIQ)" <jkoolstra@xs4all.nl>
+Cc: Alexander Viro <viro@zeniv.linux.org.uk>,
+ Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
+ linux-fsdevel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] fs: only set MAY_APPEND for writable opens
+Date: Tue, 29 Dec 2026 16:24:37 +0800
+Message-ID: <179853267745.3186645.13438375062951068437@163.com>
+In-Reply-To: <179823131445.17952.11775095514365435534.b4-review@b4>
+References: <20261225025644.1429379-1-foresthhys@163.com>
+ <179823131445.17952.11775095514365435534.b4-review@b4>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,62 +61,25 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261229064602.2823059-1-wahidzk0091@gmail.com>
-In-Reply-To: <20261229064602.2823059-1-wahidzk0091@gmail.com>
-From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Tue, 29 Dec 2026 17:22:07 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd965by1fQgehZc2_MMpgsyk=4oP6PkgTRmqs2EHyjsbyA@mail.gmail.com>
-X-Gm-Features: Aa3M54q8ZUA_MXw6tdL1gS9khCJ4uCWibLY9ZMLFTDlWdHlYpiPdbUoJv7zq0uY
-Message-ID: <CAKYAXd965by1fQgehZc2_MMpgsyk=4oP6PkgTRmqs2EHyjsbyA@mail.gmail.com>
-Subject: Re: [PATCH] ntfs: free an inode's name only after it is unhashed
-To: Wahid Khan <wahidzk0091@gmail.com>
-Cc: hyc.lee@gmail.com, liubaolin12138@163.com, ntfs@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-CM-TRANSID:_____wD3nxJFbjNrEK4VTQ--.16552S2
+X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxUxRRRDUUUU
+X-CM-SenderInfo: 5iruv25wkk52i6rwjhhfrp/xtbC8gZUW2szbka7twAA3H
 
-On Tue, Dec 29, 2026 at 3:46=E2=80=AFPM Wahid Khan <wahidzk0091@gmail.com> =
-wrote:
->
-> __ntfs_clear_inode() frees ni->name from ->evict_inode, while the inode
-> is still hashed. A concurrent lookup of an attribute of the same base
-> inode runs ntfs_test_inode() on it before it looks at I_FREEING, and
-> compares the freed name:
->
->   BUG: KASAN: slab-use-after-free in ntfs_ucsncasecmp+0x188/0x1c0
->   Read of size 2 at addr ffff888005485c00 by task init/85
->   Call Trace:
->    ntfs_ucsncasecmp+0x188/0x1c0
->    ntfs_names_are_equal+0x68/0x140
->    ntfs_test_inode+0x410/0x530
->    find_inode+0x1b1/0x900
->    ilookup5_nowait+0x84/0xc0
->    ilookup5+0xa9/0x160
->    iget5_locked+0x33/0xa0
->    ntfs_attr_iget+0x12e/0x2e00
->    ntfs_ioctl_stream+0xeca/0x1870
->
->   Freed by task 1:
->    kfree+0x1b7/0x550
->    __ntfs_clear_inode+0x1a5/0x210
->    ntfs_evict_big_inode+0x201/0x10b0
->    evict+0x362/0xa00
->    prune_icache_sb+0x185/0x2b0
->
-> An unprivileged user with write access to one file can hit this with the
-> default mount options by creating and removing named streams with the
-> stream ioctls while inodes are reclaimed.
->
-> Free the name in ->free_inode instead, which runs after the inode is
-> unhashed and an RCU grace period has passed. Set name and name_len at
-> allocation, as ->free_inode also sees inodes that were never set up.
->
-> On ntfs-next with KASAN a reproducer reported this 663 times in one run
-> without the patch, and not at all in two runs with it (the
-> ntfs_writepages() fix was also applied in those).
->
-> Fixes: 1e9ea7e04472 ("Revert "fs: Remove NTFS classic"")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Wahid Khan <wahidzk0091@gmail.com>
-Applied it to #ntfs-next.
-Thanks!
+Hi Jori,
+
+Thanks for the feedback.
+
+Yes, I found this with the help of an LLM. I noticed the inconsistency
+with the comment in inode_permission(), put together an IMA test case
+and thought it was a bug. I haven't encountered an actual security issue
+in practice.
+
+If that requirement is no longer intended to hold, I'm fine with
+dropping the patch.
+
+As for the testing details, I'll keep them shorter next time.
+
+Thanks,
+Forest
+
