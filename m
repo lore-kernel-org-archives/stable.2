@@ -1,59 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798511217;
-	b=JWsoIlogFtY0jgFPY1y41Lx8hphOlK7y+OSOdfZNRJ4ADoVHgJalH2SE03ASsEqDKZ0X
-	 FBC/lVVm85T5j76oXo/3zP7s244we/yHFxTdkHqIkZeNieevnCELl8JYe/6eikGs52y2y
-	 spwRBQYNxM78ZB4PTZTPHJMlgcYWxIbxapENJdQu60zdJU7oCdWU4Cc3qQZxQaIy1GTsC
-	 WZGzQ5pabPcHvsjOlDR1Mt7GzELmICToCSQAGswI4dT1OETMziZyRq42ueHkgab7mymOn
-	 0BGNH9Jx7QYvXt4p+lZu6vkJz5IkQew5safFA5CNffWDi0vKlhVEY3+WP2qAGdyaglw==
+	t=1798511242;
+	b=bx/n4FvvNVYMX01Nvs2kcUMQBRbIa8qT/xnftQtXqt8A0pa0NYFPjPOEsAuZOvUNg2Dq
+	 BMwm6/vT+kUDRTcZAqklTE3pOkcpRasvYuxCYyw086c452xbDQXf3pndz32HPn+SeddfJ
+	 Tjlp977mFi68nXkWEHE8XsYz+uqYBDrQZ/2Zx6l7CHdszV1NNnF6Q1PqtASNVgZzS9VvB
+	 pXmK02wFBUvNpkuBTTYhZi9zv8AAK/4Gpm29ggSyFdzOoHc1lz/+uTUlKX6PuEEUWiL7c
+	 V6PXItE4iibHkdWuNbDOufkzx2iBOXA3muYwm9sE/Jt0u5US/OrDZuKvfvV+uftNwFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798511217;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=QZ4gQnYxRcODshm06ovDEzUOQI1zVZH84m8i89olrfs=;
-	b=WxZ+p+GkS7N5kozn3D7wuN1vUW0CkgduK62lkjxzlp8D11KohuBoVDzf6jClwnMRLENx
-	 gGYCkLAoCs9gXsbSZW+Dgbk6lfrHqvkfuI9wbDm9g8Q50lBgk+t/Tw+Ywa3wJ6Xrg+1Qh
-	 6aPNtxBny3xUGIDD5op2P+xVGawXuEnszScKbAf3Fn0lFhAFBYQKjzsfTNXNPLLKr59Mm
-	 8XRitOkDNl3ATgLFZFG1H1kWBcwePyU4Wb4Wtteac5C04KjRoWB423cwkujIO7W8h6JZf
-	 g7Cowgw+BgQkys5qgf9E1wfnTASmLKFdtMrz5DYmDsvxVH5r3X6BKky+ybrGrL+8lhg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798511242;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=UoJICzV2kPJCqhr8jrbWPvf9iP8IGqRnXMUunQ3hR64=;
+	b=elVwe2aw78yVJzbcgkDVMKfI7X966cw7QME7JsvUhCE6jY3FQaJJcquZv9A0jW1TBrzW
+	 PGlGbaLY/YiMaJvmxffYdcbsFDQMSqWx3ViDtJ+S7+xqZRO4jjtWNQHHtud2RlDRmri6n
+	 aSP1cii+UMnxwURvYV+lMZjsvdd16Hzl8soaqUNx3m9r8c67rX2vFek3Emi9ChEVysdzK
+	 tw06ewkzMqgfBOLIDSJq9Nt+MYLja7k/fPMeCcn8GaWIalq3ptvcFniFg5UCXTT6EE0An
+	 zJRWAxI6dDe6RnRGuLguJiQjZn3u1v2BI43vIqpC+ZFbTQuePA/Mm6OG8CqrgzyOoXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lHKMW7GA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Jp3Y0Oe2;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BE4E606A68A;
-	Tue, 29 Dec 2026 02:26:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 632B8606A335;
+	Tue, 29 Dec 2026 02:27:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 632B8606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lHKMW7GA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1681C1F000DC;
-	Tue, 29 Dec 2026 02:26:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798511216;
-	bh=QZ4gQnYxRcODshm06ovDEzUOQI1zVZH84m8i89olrfs=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lHKMW7GAev4hCg3leZyF9WPLGEpmrfBArTjbTLKHsaximOlOiw/X4p/164jdZOZld
-	 9XaPYBBIYbMtyn+EDxkYG6+E+8YszeCHi9wH6MzU2OB8Ish6SVJ5UnRdIbKQ2NjzCf
-	 Wi3hPwUczGvRWEq6wK16whdP1pv8TaPl2KzgNr4yyB51sQve/C0XyBzv8/BOXyoklF
-	 l8Ch9b4Ce2XIV/lO8P+8oTodD6K6HSJXI91Yo9djgZYz7lMbVzYtrM05HikP6W1gRM
-	 MTKk9b51yPSbO+Rw+W5TWBRex9G/b5mfEAcep5rjboh8chCzOqb+anye1hon1zf7ur
-	 o8gmSAGGhJ2ig==
-From: Sasha Levin <sashal@kernel.org>
-To: Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>
-Cc: Mark Rutland <mark.rutland@arm.com>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	Sasha Levin <sashal@kernel.org>,
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Jp3Y0Oe2
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Uo
+	JICzV2kPJCqhr8jrbWPvf9iP8IGqRnXMUunQ3hR64=; b=Jp3Y0Oe2RUFlrAVnJh
+	qX2SzKgCYNDzKZeUqCl2hUP4PcJds+QM8zorWh4hlPT1tu9JON9hXf8NpaQsqfVS
+	mUc+1g0zPgF2JRFWuNLhFHexI8DFsMDiyDmpUMlBkBFHBqFDCot6h3jBWv6s3nfZ
+	9RazQuO7OLSVT4KjJ+a9Bh0s0=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wCnlDZpGjNrp8RHSQ--.20982S2;
+	Tue, 29 Dec 2026 10:26:49 +0800 (CST)
+From: "Li Youhong" <dayou5941@163.com>
+To: song@kernel.org,
+	yukuai@fygo.io
+Cc: magiclinan@didiglobal.com,
+	xiao@kernel.org,
+	linux-raid@vger.kernel.org,
+	Li Youhong <liyouhong@kylinos.cn>,
 	stable@vger.kernel.org
-Subject: [PATCH 1/4] tracing: Fix deadlock when an enable_event function probe is removed
-Date: Mon, 28 Dec 2026 21:26:50 -0500
-Message-ID: <20261229022653.1252141-2-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261229022653.1252141-1-sashal@kernel.org>
-References: <20261229022653.1252141-1-sashal@kernel.org>
+Subject: [PATCH v4 11/14] md/raid5-ppl: fix wrong device sector for PPL IO during reshape
+Date: Tue, 29 Dec 2026 10:26:46 +0800
+Message-Id: <20261229022649.3445252-1-dayou5941@163.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261229021733.3418651-1-dayou5941@163.com>
+References: <20261229021733.3418651-1-dayou5941@163.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,156 +67,119 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wCnlDZpGjNrp8RHSQ--.20982S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxXw43uw1UXF4UCw45Kw1rJFb_yoWrtryfpa
+	95tFySyrZ8XFyrJw47JFWkCFWFq3s5G3yUt343G34xuw43Kryvyay8AFy8Wa40yr98Aw47
+	J3y5trW5uFna9rJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07joWlkUUUUU=
+X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC+glI9mszGmndxQAA3+
 
-Removing an enable_event or disable_event function probe hangs when its
-event is still soft disabled and is a kprobe event on a function entry
-or an fprobe event:
+From: Li Youhong <liyouhong@kylinos.cn>
 
-  # cd /sys/kernel/tracing
-  # echo 'p:myevent vfs_read' > kprobe_events
-  # echo 'vfs_write:disable_event:kprobes:myevent' > set_ftrace_filter
-  # echo '!vfs_write:disable_event:kprobes:myevent' > set_ftrace_filter
+raid5-ppl passes the location of the PPL header and of the logged
+partial parity to sync_page_io() as rdev->ppl.sector - rdev->data_offset,
+so that sync_page_io() adds the data offset back and the bio reaches
+rdev->ppl.sector. The PPL is stored before the data area, so this sector
+is negative.
 
-  INFO: task sh:400 blocked for more than 15 seconds.
-  Call Trace:
-   __mutex_lock+0x5ea/0x1400
-   unregister_ftrace_function+0x2d/0x270
-   disarm_kprobe_ftrace+0xc8/0x270
-   __disable_kprobe+0x343/0x4a0
-   disable_kprobe+0x26/0x50
-   disable_trace_kprobe+0x22a/0x2b0
-   __ftrace_event_enable_disable+0x3ce/0x530
-   event_enable_free+0x98/0x1b0
-   unregister_ftrace_function_probe_func+0x7b0/0xa20
-   event_enable_func+0x12a/0x4e0
-   ftrace_process_regex+0x1d7/0x250
-   ftrace_regex_write+0x163/0x2c0
-  INFO: task sh:400 is blocked on a mutex likely owned by task sh:400.
+sync_page_io() compares the sector it receives with
+mddev->reshape_position to choose between rdev->data_offset and
+rdev->new_data_offset. That comparison only makes sense for an array
+sector. Once a reshape that increases the data offset is configured,
+mddev->reshape_position is not MaxSector and mddev->reshape_backwards is
+set. The comparison then holds for the negative PPL sector, and
+new_data_offset is used. The PPL header is read from and written to
+rdev->ppl.sector - data_offset + new_data_offset.
 
-The task keeps event_mutex and ftrace_lock, so every later user of them
-hangs as well. Removing a tracing instance that has such a probe hangs
-in the same way.
+RAID5 with PPL can not run a reshape, check_reshape() rejects it, but a
+reshape can still be configured:
 
-The function probe code calls ->free() with ftrace_lock held. For the
-last function of a probe, event_enable_free() takes the event out of
-soft mode, which unregisters an event that is still soft disabled, and
-that takes ftrace_lock again for these events. For other kprobe events
-it takes kprobe_mutex inside ftrace_lock, against the order in which a
-kprobe on a function entry is armed.
+	mdadm --grow /dev/md0 --data-offset=<new offset>
 
-Let the callback only queue the data, and release the event when the
-function probe code has returned, in event_enable_func() and in
-event_trace_del_tracer(), which run with event_mutex held all along.
-Calling ->free() outside of ftrace_lock is not enough: the regex_lock
-of the probe is held as well, and lockdep cannot tell it from the one
-that arming a kprobe takes inside kprobe_mutex.
+The reshape stays configured and never runs. The array is started with
+mddev->reshape_position set each time, and at each start:
 
-Found while analysing a report from slockdep, a static lock-order checker.
+- ppl_load_distributed() does not find the PPL header, so the entries
+  of the log are not recovered.
+- ppl_write_empty_header() zeroes the PPL space, then writes the header
+  to the wrong sector, which is in the data that still lives at
+  rdev->data_offset, and corrupts the array.
 
-Fixes: 3cd715de2611 ("tracing: Add function probe triggers to enable/disable events")
-Cc: stable@vger.kernel.org # 6.1.x: db29e94eb113: tracing: Fix double free of event probe data on registration failure
-Cc: stable@vger.kernel.org # 6.1.x
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+This was reproduced with a 3 disk raid5 with PPL enabled, a data offset
+of 4096 sectors and a new data offset of 34816 sectors. After the array
+was stopped and assembled again, the header was read from and written to
+sector 30736 of the member disks instead of sector 16, and a 1 MiB
+region of the array no longer matched the data written before.
+
+Fix this problem by passing rdev->data_offset to sync_page_io_at() for
+the IO of the PPL header and of the logged partial parity, so that the
+sector is used as given. sync_page_io_at() is added by the earlier patch
+"md: add sync_page_io_at()" in this series.
+
+Fixes: 4536bf9ba2d0 ("raid5-ppl: load and recover the log")
+Cc: stable@vger.kernel.org
+Signed-off-by: Li Youhong <liyouhong@kylinos.cn>
 ---
- kernel/trace/trace_events.c | 42 +++++++++++++++++++++++++++++++++----
- 1 file changed, 38 insertions(+), 4 deletions(-)
+ drivers/md/raid5-ppl.c | 27 ++++++++++++++-------------
+ 1 file changed, 14 insertions(+), 13 deletions(-)
 
-diff --git a/kernel/trace/trace_events.c b/kernel/trace/trace_events.c
-index de74a9da718d5..56ace39b93759 100644
---- a/kernel/trace/trace_events.c
-+++ b/kernel/trace/trace_events.c
-@@ -4307,8 +4307,19 @@ struct event_probe_data {
- 	unsigned long			count;
- 	int				ref;
- 	bool				enable;
-+	struct list_head		list;
- };
+diff --git a/drivers/md/raid5-ppl.c b/drivers/md/raid5-ppl.c
+index 2e459d4c65e5..377cc4740754 100644
+--- a/drivers/md/raid5-ppl.c
++++ b/drivers/md/raid5-ppl.c
+@@ -905,10 +905,10 @@ static int ppl_recover_entry(struct ppl_log *log, struct ppl_header_entry *e,
+ 			pr_debug("%s:%*s reading pp disk sector %llu\n",
+ 				 __func__, indent, "",
+ 				 (unsigned long long)(ppl_sector + i));
+-			if (!sync_page_io(log->rdev,
+-					ppl_sector - log->rdev->data_offset + i,
+-					block_size, page2, REQ_OP_READ,
+-					false)) {
++			if (!sync_page_io_at(log->rdev,
++					     ppl_sector - log->rdev->data_offset + i,
++					     block_size, page2, REQ_OP_READ,
++					     log->rdev->data_offset)) {
+ 				pr_debug("%s:%*s read failed!\n", __func__,
+ 					 indent, "");
+ 				md_error(mddev, log->rdev);
+@@ -983,8 +983,9 @@ static int ppl_recover(struct ppl_log *log, struct ppl_header *pplhdr,
+ 		while (pp_size) {
+ 			int s = pp_size > PAGE_SIZE ? PAGE_SIZE : pp_size;
  
-+/*
-+ * Probe data that has lost its last reference. The function probe code
-+ * calls event_enable_free() with ftrace_lock held, and removing the soft
-+ * mode can unregister the event, which takes ftrace_lock for a kprobe or
-+ * fprobe event. So the data waits here for release_probe_data(), which is
-+ * called once the function probe code has returned.
-+ * Protected by event_mutex.
-+ */
-+static LIST_HEAD(event_probe_free_list);
-+
- static void update_event_probe(struct event_probe_data *data)
- {
- 	if (data->enable)
-@@ -4420,14 +4431,27 @@ static int free_probe_data(void *data)
- {
- 	struct event_probe_data *edata = data;
+-			if (!sync_page_io(rdev, sector - rdev->data_offset,
+-					s, page, REQ_OP_READ, false)) {
++			if (!sync_page_io_at(rdev, sector - rdev->data_offset, s,
++					     page, REQ_OP_READ,
++					     rdev->data_offset)) {
+ 				md_error(mddev, rdev);
+ 				ret = -EIO;
+ 				goto out;
+@@ -1046,9 +1047,9 @@ static int ppl_write_empty_header(struct ppl_log *log)
+ 	pplhdr->signature = cpu_to_le32(log->ppl_conf->signature);
+ 	pplhdr->checksum = cpu_to_le32(~crc32c(~0, pplhdr, PAGE_SIZE));
  
-+	lockdep_assert_held(&event_mutex);
-+
- 	edata->ref--;
--	if (!edata->ref) {
-+	if (!edata->ref)
-+		list_add_tail(&edata->list, &event_probe_free_list);
-+	return 0;
-+}
-+
-+static void release_probe_data(void)
-+{
-+	struct event_probe_data *edata, *tmp;
-+
-+	lockdep_assert_held(&event_mutex);
-+
-+	list_for_each_entry_safe(edata, tmp, &event_probe_free_list, list) {
-+		list_del(&edata->list);
- 		/* Remove soft mode */
- 		__ftrace_event_enable_disable(edata->file, 0, 1);
- 		trace_event_put_ref(edata->file->event_call);
- 		kfree(edata);
+-	if (!sync_page_io(rdev, rdev->ppl.sector - rdev->data_offset,
+-			  PPL_HEADER_SIZE, page, REQ_OP_WRITE | REQ_SYNC |
+-			  REQ_FUA, false)) {
++	if (!sync_page_io_at(rdev, rdev->ppl.sector - rdev->data_offset,
++			      PPL_HEADER_SIZE, page, REQ_OP_WRITE | REQ_SYNC |
++			      REQ_FUA, rdev->data_offset)) {
+ 		md_error(rdev->mddev, rdev);
+ 		ret = -EIO;
  	}
--	return 0;
- }
+@@ -1083,10 +1084,10 @@ static int ppl_load_distributed(struct ppl_log *log)
  
- static void
-@@ -4523,8 +4547,11 @@ event_enable_func(struct trace_array *tr, struct ftrace_hash *hash,
- 	else
- 		ops = param ? &event_disable_count_probe_ops : &event_disable_probe_ops;
- 
--	if (glob[0] == '!')
--		return unregister_ftrace_function_probe_func(glob+1, tr, ops);
-+	if (glob[0] == '!') {
-+		ret = unregister_ftrace_function_probe_func(glob + 1, tr, ops);
-+		release_probe_data();
-+		return ret;
-+	}
- 
- 	if (param) {
- 		number = strsep(&param, ":");
-@@ -4567,6 +4594,9 @@ event_enable_func(struct trace_array *tr, struct ftrace_hash *hash,
- 	 * Consider no functions a failure too.
- 	 */
- 
-+	/* Its error paths call event_enable_free() as well */
-+	release_probe_data();
-+
- 	/* Just return zero, not the number of enabled functions */
- 	if (ret > 0) {
- 		data->ref--;
-@@ -4608,6 +4638,7 @@ static __init int register_event_cmds(void)
- }
- #else
- static inline int register_event_cmds(void) { return 0; }
-+static inline void release_probe_data(void) { }
- #endif /* CONFIG_DYNAMIC_FTRACE */
- 
- /*
-@@ -4843,6 +4874,9 @@ int event_trace_del_tracer(struct trace_array *tr)
- {
- 	lockdep_assert_held(&event_mutex);
- 
-+	/* For the function probes that clear_ftrace_function_probes() removed */
-+	release_probe_data();
-+
- 	/* Disable any event triggers and associated soft-disabled events */
- 	clear_event_triggers(tr);
- 
--- 
-2.53.0
+ 	/* searching ppl area for latest ppl */
+ 	while (pplhdr_offset < rdev->ppl.size - (PPL_HEADER_SIZE >> 9)) {
+-		if (!sync_page_io(rdev,
+-				  rdev->ppl.sector - rdev->data_offset +
+-				  pplhdr_offset, PAGE_SIZE, page, REQ_OP_READ,
+-				  false)) {
++		if (!sync_page_io_at(rdev,
++				     rdev->ppl.sector - rdev->data_offset +
++				     pplhdr_offset, PAGE_SIZE, page, REQ_OP_READ,
++				     rdev->data_offset)) {
+ 			md_error(mddev, rdev);
+ 			ret = -EIO;
+ 			/* if not able to read - don't recover any PPL */
 
