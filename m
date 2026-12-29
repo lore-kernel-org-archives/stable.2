@@ -1,69 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.250.60.161
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798506026;
-	b=qtSQLb7fvYyAM1l61/nOxzNXl+o/G55dGji7mbQCTC5HBy1S0iil+YCn94yuDnZJqd2b
-	 iSX76oFPZSXY8J5SsmmwWuZer/iLq5B1AY6N8tm249fZwVfxGfqJ+NT1yQKZFX+94KPKt
-	 MCvkavheLxS7n1Kw7hVLCipPi5C6cImoMm6XZJUa0x7LqqsK3fySisCWzVlRE5JvdPc0v
-	 kD9h7sxbhqnMm1PscJD1Mw0bNDhUtbJnsSJKcD5jSYVyEx/8mEuNw2/OeK168ihfEwDm+
-	 wV0g0CpUdbuoGsEDzGKyjNPvKI26DC+9tuTG4TOrIgJgzBU1MoQ+jF8GoYsbwOZEMGQ==
+	t=1798506115;
+	b=NbFKaL3ygXZoDBtcSWXStLY3iXu4aM+uc8KiYigOS7DvC/1XLTJzuV6ypcRH06OKmu0z
+	 cGkONrIHRNYw6W7TNt6+fgQ96cnSOfH4VbvRTmdAsZdg5LfKNhyDd1Z3J2yGDKHZXmJ9p
+	 s9rrHJKW74c8b/uW47FYJYcY/LFmSrtFSErIebjkoL/L+V45If+LO8gOWg+ryQ8HB1Y8U
+	 e9trswdBayKxGNSlUoRt5//Wsaqvg/K2JrEpildsC68gX08Nitbw8QXuiv4HnbzzTD0e5
+	 0mNsoytxE0yKCpdesJCGITghBNcM94EEO1K2vAeskyGWYL1+ibStth+cTyN4QqlIWnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798506026;
-	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:From:To:
-	 Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=lFk3X0hVYVrOSYjBZath1RbAeAmu1KhlciTWWm/FqlQ=;
-	b=xWaUNPAMBAEQuWZDjbuJUNdR4XfabdfUwGtQj5Nf4Vx6dM/CCKUsYuADhBN8ALzzHTVt
-	 g5YfUsYdzlZjps7ETreDi5CEt7YZuS5ZfBsRrS8CgqrjOcOJ+YCrnwxmSIEK0TBS7C56B
-	 h40YYm0zqLae3my9VOU9i+KAYgz6NO4ztaMzpcUtcPqUES/5023vCf1OH3ojarSFNOmNb
-	 lO97yEWlKQydb0XK+BhVpCdB+HO37MaPVxUCESbBfC1GhezMfNyqjNATF983ZK+xN/RXW
-	 3rRPJfQdTxOU5BjdOz1ZvIGJrOAtFW7LEB217hfwvI47eTSzVGnVMtOZNH+em2XzX/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798506115;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=3Iz8GL4s6OzjwAKJPuKQRaSvIkBDvR0MXnlOxxLB8as=;
+	b=aL93YK78kXp2uYOuyrU/nX191Yq9h59sbaPUW1D4hx7lnmirPPHwh9pm9i15prNVfNgo
+	 gcWhvDKKpRy/xCGsdU2jpBmWtCcWbxNBdU5FYr9+3h3u7GteniRC9/vorAobNwr1FenK8
+	 9ezxQz8mBlAz8MiyeD98ueknZfZjL43H+kIR5/SsUAftRoDTIP+eDC29qITTjKcQtp0+b
+	 jGagmGovUc1D3/wIY62m33yhbOu9CRj4EtuqKaQWXcAQhM0tkjmudTr+4faE8pAMSC9cX
+	 OXXRIbkzueyQuj9f5WFrO6iu4rnRvh38A9eRaTPpSAkPoioBoY7MIwxYwMUUQaxo/IA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=okhsunrog.dev;
-	spf=pass smtp.mailfrom=okhsunrog.dev;
-	dkim=pass header.d=okhsunrog.dev header.i=@okhsunrog.dev header.a=rsa-sha256 header.s=mail header.b=txIFSmcy;
-	arc=none smtp.remote-ip=51.250.60.161
-Received: from forward101d.mail.yandex.net (forward101d.mail.yandex.net [51.250.60.161])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=clyso.com;
+	spf=pass smtp.mailfrom=clyso.com;
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=JKBv6Gbj;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B165606A31F;
-	Tue, 29 Dec 2026 01:00:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B165606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=okhsunrog.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=okhsunrog.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63C2960A380C
+	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 01:01:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63C2960A380C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=okhsunrog.dev header.i=@okhsunrog.dev header.a=rsa-sha256 header.s=mail header.b=txIFSmcy
-Received: from mail-nwsmtp-smtp-production-main-55 (mail-nwsmtp-smtp-production-main-55.yp-c.yandex.net)
-	by forward101d.mail.yandex.net (postfix) with ESMTPS id A4BCCC0041;
-	Tue, 29 Dec 2026 04:00:19 +0300 (MSK)
-Received: by mail-nwsmtp-smtp-production-main-55 with ESMTPSA id E0aNXujYjiE0-hiKkmhLR;
-	Tue, 29 Dec 2026 04:00:18 +0300
-X-Yandex-Fwd: 1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=okhsunrog.dev;
-	s=mail; t=1798506018;
-	bh=lFk3X0hVYVrOSYjBZath1RbAeAmu1KhlciTWWm/FqlQ=;
-	h=Message-ID:Date:In-Reply-To:Cc:Subject:References:To:From;
-	b=txIFSmcyVxXgGNJO6N6RhOqHOpjB5UTTHEDWab/y+BZbfCCnNIjfzy0RkJ/3KYy2o
-	 yVqRJdxvCOkHkZ/rXCFiuBJRAbxNPBx2UMZDSfSQ5bD50c+d/Xt9gac+XkFthe3wYJ
-	 d5JQjRUeSdcSe5kW6VNevouxEBOZx8+rs2i1/YHs=
-Authentication-Results: mail-nwsmtp-smtp-production-main-55; dkim=pass header.i=@okhsunrog.dev
-From: Danila Gornushko <me@okhsunrog.dev>
-To: Pablo Neira Ayuso <pablo@netfilter.org>,
-	Florian Westphal <fw@strlen.de>
-Cc: Phil Sutter <phil@nwl.cc>,
-	netfilter-devel@vger.kernel.org,
-	coreteam@netfilter.org,
-	Shuah Khan <shuah@kernel.org>,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Danila Gornushko <me@okhsunrog.dev>,
-	stable@vger.kernel.org
-Subject: [PATCH nf 1/2] netfilter: ipv4: preserve socket UID in ip_route_me_harder()
-Date: Tue, 29 Dec 2026 04:00:13 +0300
-Message-ID: <20261229010014.897129-2-me@okhsunrog.dev>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261229010014.897129-1-me@okhsunrog.dev>
-References: <20261229010014.897129-1-me@okhsunrog.dev>
+	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=JKBv6Gbj
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bd92ae9808so42084095e9.0
+        for <stable@vger.kernel.org>; Mon, 28 Dec 2026 17:01:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=clyso.com; s=google; t=1798506113; x=1799110913; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3Iz8GL4s6OzjwAKJPuKQRaSvIkBDvR0MXnlOxxLB8as=;
+        b=JKBv6GbjK6mPlxHzTOEo8xTngOaICCs3zlLcJ5txGpGo+N6ONJUVdQykjPLYMrQ9On
+         QRcy5lbLDHCej291UalWWD57ctcjwszAjXW0+uOb3lUdxtcwJ5F4kmcblisHIGbDCXUx
+         SmM50tPNdswVtd+AmXgWHQvN6cIXu5wNbU0+IFYqchfsBnioIqfv0ek886P2NvoP823z
+         a5YJn8yhleXBUu/AprTUNLHrVJ+emSAfFuTWXuRq7smQCehLVkmbCw9MCZFbgnhB+mAR
+         P8f7o9uob1w9Q/zJsVRYqXLiv68oPmBsyJHxJg5mNO/e2buf9A5hn02B/1OqZiQLOnsD
+         ZKww==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798506113; x=1799110913;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=3Iz8GL4s6OzjwAKJPuKQRaSvIkBDvR0MXnlOxxLB8as=;
+        b=SzzQsSGN6er77O0I0NHvLlpnahD6pP9K1PQmq1kufrqmleF4xtBywO30gFslkUnqLC
+         eLhXKWHXuqflOmpm64cSkKvkwXhNVeaKG0e65WuwNzXhk4O4SpjTKjCqik+ZKOoyUnW8
+         GG2bEgcxM0RnNcdOQcrz0FVO0XOedU5NnMPk/N8ko+1V5twWHSAp3x706cikB53ymcWz
+         kQ/X78nJ2sQQUjUdQweLe3fP2bX4BmcLfsjGDqjd7dnuczSW4b3pUUTprEjX2DBZfOYc
+         3sBuIadVlouakfS/TUiYNHmN4IAHHTpCDghy3eT4J/S7B7hPlNJQEJhg3LiFgRjtZCr9
+         1yzA==
+X-Forwarded-Encrypted: i=1; AL+hErEukflQNNdgK/Zh3T8KfNyK29liuiHddKqKeP/26EnjX39fLGMuufBd0EgMyTBiakjL6hY06+4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHdMmb89RylqfniIa5Sc+iKfdJn9OCfu/a9i0ar/1OHsym0WKxf
+	rs1Enmu1LDxKenPKvKkmjiXiGJWZVI6KeYV6LmwV7PdjkwRQ3qEWtiJ247PVtrUPktk=
+X-Gm-Gg: AZFdTZetSLSP/nCF+KY5jDl+EvhItaY9z2ob/rySrVTBX0+buOTdAurSTmC1WXsPXFc
+	gWgZn+wmsbsE9f43GkbkbLzvx+zYWIBD4gET5ds66MqBNl++2ng7P/KJjYn1fw007EQTRair6qE
+	52Pgs5mjlv5X0naGY3OxEUggoCmgZCc0vB6sHHGhv+NRIH92Ly2nqOET0xWYZgmE0088rIaep88
+	wneS2AYGFneYcXbLQuV9y6wm+C9NqkTBYWNTQ1eA+Cmc/qqu3x65SKJTo0L7YDg/mh4s0AIndKO
+	sk3p40pdXUZMS33DUE9G1m8NBQHEMNho9HR4N9ilnIBytZ3MrPAHRfn1SkHnfTnp1feq82roAwk
+	a0N3UkWPw3LxRuIlGcyDmfYkplqTwALCUDzbOwHWMZmcMbU2qJDgfEQn7nNv3gR+UNOMwcopvwa
+	IgBg52xq8hth9/eyTDB8kOp338MUx9gBLVMpdx7L4K+VcdpCi27VKVIT0CO/BxxEXLrDSqkrqVz
+	YTIVwy2fVBGJeLToyLZXC9Fab5LHyl4KXLo7/jb/wOtH5rIYZjbiIRspeabdjCqmL7A23CBhKOq
+	xY7HwLSCs5O71RuBrtG+8X7F5+7RVcgTTq/ljy7a3izsPmyxlZawap55oO5c3GOwge1tvBQ9wh5
+	rMXz4H2bWzqToxoCe1CA3bhAv7CVJ+ro5F+G2hG4Mi1ay1pY640WNQPIRX7HusgU7zDBqko2k6i
+	95jsxn
+X-Received: by 2002:a05:600d:4:b0:4bd:df9d:577c with SMTP id 5b1f17b1804b1-4bddf9d58e4mr215176785e9.35.1798506112903;
+        Mon, 28 Dec 2026 17:01:52 -0800 (PST)
+Received: from ?IPV6:2409:8a20:4ac5:d50:d72d:8be3:4778:2a6c? ([2409:8a20:4ac5:d50:d72d:8be3:4778:2a6c])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58d8ad16esm193067945ad.60.2026.12.28.17.01.49
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 28 Dec 2026 17:01:51 -0800 (PST)
+Message-ID: <a9524170-ab75-48f8-9c9a-a39531483ebf@clyso.com>
+Date: Tue, 29 Dec 2026 02:01:48 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -73,46 +94,44 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/2] ceph: do not clobber writeback error in
+ ceph_fsync()
+To: Daolong Zhang <dlzhangak@isoftstone.com>,
+ Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>,
+ Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261225033034.350385-1-dlzhangak@isoftstone.com>
+ <1798169438.6B2DE35B.001.4jwWTR4s7Lzbr9@fangwg01>
+Content-Language: en-US
+From: Xiubo Li <xiubo.li@clyso.com>
+In-Reply-To: <1798169438.6B2DE35B.001.4jwWTR4s7Lzbr9@fangwg01>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-After an OUTPUT mark change, ip_route_me_harder() constructs a new
-flowi4 but leaves flowi4_uid zero.  A packet from a non-root socket
-can therefore take a route selected by a uidrange 0-0 rule.
+Hi Daolong,
 
-Set the flow UID with sock_net_uid() as ip6_route_me_harder() does.
-This uses the socket owner when available and handles a missing
-socket.
+On Fri, 25 Dec 2026 11:30:33 +0800, Daolong Zhang wrote:
+ > -	ret = ceph_wait_on_async_create(inode);
+ > -	if (ret)
+ > +	err = ceph_wait_on_async_create(inode);
+ > +	if (err) {
+ > +		if (!ret)
+ > +			ret = err;
+ >  		goto out;
+ > +	}
 
-Observed on Android and reproduced on unmodified Alpine Linux 6.18.71
-in an arm64 KVM guest.  With two dummy devices and a UID 0 rule, an
-echo request from UID 1000 switched devices after an nftables route
-output chain set the mark.  No routing rule matched the mark.
+This one no longer applies: the testing branch already has the same fix
+from Andrew Morton, 0d669be7d23a ("ceph: preserve data writeback errors
+in fsync()").
 
-Tested with x86_64 kernels built from this tree and booted in QEMU
-with an Alpine 3.22 initramfs.  The reproducer fails before this change
-(marked UID 1000 packet on root0) and passes after it (both packets on
-app0).  The selftest in patch 2/2 passes, including the UID 0 control
-route.
+The only difference left is the "if (!ret)", and userspace can't see it:
+ceph_wait_on_async_create() is only interrupted by a fatal signal, so the
+task is killed before fsync() returns.  I checked that with a simulated
+pending create, and the result is the same with and without it.
 
-Fixes: e2d118a1cb5e ("net: inet: Support UID-based routing in IP protocols.")
-Cc: stable@vger.kernel.org
-Signed-off-by: Danila Gornushko <me@okhsunrog.dev>
----
- net/ipv4/netfilter.c | 1 +
- 1 file changed, 1 insertion(+)
+So I dropped this one.  2/2 is still needed, see my reply there.
 
-diff --git a/net/ipv4/netfilter.c b/net/ipv4/netfilter.c
-index ce9e1bfa4..6d1ca6757 100644
---- a/net/ipv4/netfilter.c
-+++ b/net/ipv4/netfilter.c
-@@ -49,6 +49,7 @@ int ip_route_me_harder(struct net *net, struct sock *sk, struct sk_buff *skb, un
- 	fl4.flowi4_oif = sk ? sk->sk_bound_dev_if : 0;
- 	fl4.flowi4_l3mdev = l3mdev_master_ifindex(dev);
- 	fl4.flowi4_mark = skb->mark;
-+	fl4.flowi4_uid = sock_net_uid(net, sk);
- 	fl4.flowi4_flags = flags;
- 	fib4_rules_early_flow_dissect(net, skb, &fl4, &flkeys);
- 	rt = ip_route_output_key(net, &fl4);
--- 
-2.56.1
-
+Thanks,
+Xiubo
