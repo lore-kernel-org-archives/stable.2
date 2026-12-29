@@ -1,94 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798520046;
-	b=bOcTL1+RGKsUBa+TqMZJ+yV9WJYBrZuZ99Xm0meLozn52c/ZP7mSAbSx+a1J6aYOBQ74
-	 NTZ8s0oNnf/Othd0n5MeiQQ0VsOD4YRdFP2rjxBtL0v0M7UYyjL11ws/vOKUHak0TBqqt
-	 OA3YtOSn3fOGhntqN4QMWA4oC1ywxq5zi4aaSh5gI/5wuoLMjb9Rl+GSD6qTvvxj7R7jk
-	 5bQ2osaIoMHcN/cvZ3AnI20giY4pKG4lKE4pZ77l8CNMpHsCXajVC72+4lDQEbH+tZf/R
-	 USsqQ7D4m7/Wwy4AZmmwscx3DyJJqSfZBR9dtsyZFugLKDZ43+mO9pnzr6QuGePH+oQ==
+	t=1798521362;
+	b=rWHiDvTTFjI9eieQXUMoheZEaDMQAQV7G0kD5CRYTg0pY67EeETNKemKdndnvuGswQhk
+	 TYom1QUmuKyJMT4vSsPO7MrFgJtLLYvYEeEGV+Um/7N+2/f1j0t+7VBIpQQRv1SeckjWP
+	 vorUCUidltXA/7OV4D/mpiEfNkghxuj5y1EjXUuWDaMIpPg7wiKtPoN3gP7J2ThPVV9Yz
+	 8xxYy1aRQQySMZVIx0wtAfMd31p1VUjz7x+XTGlhTQZtabL9pEH1541HOeqsENqx0kA4G
+	 ug1PYeUWew2LrNoTakwBJRPzBym7rCRZ27waBCzoobdCLO4/cChSTaMhet+snezSfzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798520046;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=aFce+ZV9w/ETC7nA1eMlXHrWa0jtslPnGkxfZwGRu74=;
-	b=XVBedqkmLBHvT8ApgySAo3CqdTMRawGLV5wiyfWnfLnH6Ab7Kt4XjBQskmmNLnRpR2f9
-	 ZOi9cCbZEMfLq/qztW6ZoXg5jtRDfKMQA4NJAvb385eesUhyGzaWGmgmgq//RzARj2QNx
-	 LrsmRevXWDrjpVxCJsr2mW9Q9Jh0EM3o22amiwOvzwmV5mQQ/UV4Y3ebXOZO9rYa9p8Hk
-	 j6tOi50wyaBTpaVWPxMS6rx70XiFFo12ltBYFUa94ni19cnU+omGFrL5Is39oQG1W73uO
-	 HH07s3WFq5aiMF/Of5pnxg40w5xYbFA4o/0NvDUOxNKBkKmGGJrarytI54GQYI0fb2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798521362;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Y2A0TGUSD5GjMROZDt3gRHXYc13oX2Fgc8m8zfHvAu0=;
+	b=NZHNbtOaCiMHLJJhI93/MCmp5DnLcRo2QresQ77l5y3JkAjswXaXSQc+80SUw44D2nyb
+	 WStFyE7rXpBbdcuLczVrv6cRyIBDw6jtY8+Q8VT87b6m+9ryt3eW/KDFgyledpRKaTbW0
+	 pcXJJVmNkx6UPMt8lHuPhE3r2KrF0ihvLGQbeBRpNtFskVOCuYTCtsMCPwiJnlrttP//i
+	 sq7HiNB55OiPPAtDWOJ6JttzgSgfKjd6XiRLH4THsk1ifRCWY5sob+i7S14vMO/8ueIs1
+	 9vV1IjCGLyPiY2hOAHV6egyVj+Qbdlw8+GIN75jnhDbj1RqGPmZx6dNtp/61unM/62Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GQTvjAw2;
-	arc=none smtp.remote-ip=209.85.216.50
-Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E3xJOaYI;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7A48606A330
-	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 04:54:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7A48606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E4C2606A31F;
+	Tue, 29 Dec 2026 05:16:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GQTvjAw2
-Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3bba3afdf60so3170879a91.0
-        for <stable@vger.kernel.org>; Mon, 28 Dec 2026 20:54:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798520045; x=1799124845; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=aFce+ZV9w/ETC7nA1eMlXHrWa0jtslPnGkxfZwGRu74=;
-        b=GQTvjAw2woCMFHF+50X1Hq57M6FX9HjaqUSiOGRTycaGN72U3WRmy/I3VLAzjlEs9c
-         buZJ9zAYVzeHnls39iEvC5jtqzdnfXpD/c4aH1sBLWk3leFs0z/gI7E+OSLinsmbVoCO
-         j7uRBa3Dt3fESXNcdJKHtniCkOHSkGiYg/hzhk0/BaAYH+AcGGO8CIvYb3SPrhlJkUjz
-         V0DInSia6i2IArcRgEIZejzGz/MLS+eqPIxqjSbAlhwP2zUBo3QaGEHgVj5qswgBilzn
-         kstv55LeMv/K0uQHKrYkX2UUumjxxZYzI+NC3CiPQcTrVB8YRpTOFI1sG+bg+Jy1mOYy
-         Lucg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798520045; x=1799124845;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=aFce+ZV9w/ETC7nA1eMlXHrWa0jtslPnGkxfZwGRu74=;
-        b=LG92Apm25OF6f+6zVZn+phaeLc7CW5WbxMrkjaAWLPZgIkY5GmzjNNH2XpEBppauzk
-         nfCEKsUUztThDE10q+9QWuJeBipNv3IbFtqUW1lSj7dWOmprbGee+Gd+S/goGmCa6ebr
-         WpgxHHo7yHHAKYbOW2vWwcwiHPYawYwlJGy+ik/vL1NKTleUGaHmsUesc2MHXck9V/9W
-         GW0KaDH5wmF57G8e8laXJL89r5utEkXAzZZOTpffdYooeQCzrcjp4watmUGXb7ImkX/9
-         Ld/1Z1D52W9bCYumfZdXHDqWor1xyoY1jBQsAszBMsVJraGBEFyy1HMjyDwNzNhh3JAY
-         hjsg==
-X-Forwarded-Encrypted: i=1; AL+hErHd2xsJfX1x0z+LCGA7tTuEQdzsTBzHXdSCMj/oH2vgbClvBprUIt7/k8AxJ/+qEbvD91LnCNw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFYpf2Mhj8r56NXZTAW4axXEj4OWjx1dzg98pcPu+vhrZLBcdB2
-	LF6bgLA7fIjwWi4JkRy/RVhL+aKXVxB1luPCSdEveLYyKBZWV/GrTcKU
-X-Gm-Gg: AZFdTZd0Q4RVqb1sSyd1HrN42lGF8hKjX5z0DpRXYj602/wGSgdheO5QSBoQULOiyxL
-	+q2PQisHIYkQHCSgI0EaBMR9uinbkL2epqnUHcdnX/Iql/jN3vZLJTMMtjQVfUNSEKSujcVp6IP
-	VLJXCzyAWw7Jahsr0P1tE8G6/sZRq9cLU6423qVciATp4vH+cwlIemlt0Xe62+CXIdDSKtSGy5l
-	96snRinW3+Lm8y4z/Rid+Or+GN/ZEp3D7dzGW6PlvJ4BDECttR7oMMFXqG+teMir7zGTicHGsKV
-	5QOlU1wnIsBudHrT3Qpt1XfCT15IFETq4/Mm2X0UlbLb95YM4gR52A+HI42nDnoVYq054Apbc0O
-	RZ6ZqPBFbKomUlbXcxXsxZNuBITZ/b5HllsGJdwysAO9vpNZQCoDJn3jldW58v65z7MnRwUBre3
-	vwjzSlZHGRKUgaDcsKSz62FqXN19E8HEym6J3l8XhbBJslSvy+wTApAqmAhM0hPgqDFoQPaOFJf
-	yfuIYGQN5t4gSpL2K0X2ApSWbGsW3nik1yuaQXepTsp+8EHBpOzE3bSaSMjgUYwBrOYTb4n0pSV
-	CrxFR/0AS/eRKFq5NuLzVv0OnmWSYPAglqmzOranx8qY77X1GlHd0wYkBKvK6P3R14wpcvVeqzS
-	D9+0mIg==
-X-Received: by 2002:a17:90b:39cf:b0:3b3:ba43:54c3 with SMTP id 98e67ed59e1d1-3bbbb4672camr14863414a91.33.1798520044774;
-        Mon, 28 Dec 2026 20:54:04 -0800 (PST)
-Received: from localhost ([211.173.3.137])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24628fd41sm21093711b3a.50.2026.12.28.20.54.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 20:54:04 -0800 (PST)
-Date: Tue, 29 Dec 2026 13:54:01 +0900
-From: Hyunchul Lee <hyc.lee@gmail.com>
-To: Wahid Khan <wahidzk0091@gmail.com>
-Cc: linkinjeon@kernel.org, liubaolin12138@163.com, ntfs@lists.linux.dev,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2] ntfs: use ntfs_index_iget() for index allocations in
- fsync
-Message-ID: <azM86VzeMFXLs5dM@hyunchul-PC01>
-References: <20261228055344.2084116-2-wahidzk0091@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E3xJOaYI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6940C1F000D9;
+	Tue, 29 Dec 2026 05:16:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798521362;
+	bh=Y2A0TGUSD5GjMROZDt3gRHXYc13oX2Fgc8m8zfHvAu0=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=E3xJOaYIzt1iETeSTglHrORawUbArAzITgNNs7oEhR+7gVUlmfOmhakuVSMyE3a9j
+	 GLNYnvJPx8xv76OuekvK0D9jGsCQH2PPnyvVSJHdVlAzc0LnDT5QuyNEBrPrBaZ7XN
+	 iZ+CEYwqza1lwfPz5d1SbFykXCfheqvbwYDYu7pc3UG05WYRQadCfjMRhzJZdcM4vK
+	 RMxcq2efQJriLvVQ9BBtTSIRNO2U8e3lsprXra6jguJuvtu0HThu557rffJ6/GQ6I5
+	 jbR/8rp0Y2/5eGetdlEQP9VDyxFjfBwz7eOq5fvh1XmHUpHE0xqkqLYtlr0N2A2wZ5
+	 L0ag+Qrga8IUQ==
+Subject: Re: [PATCH net v4] x25: call sock_orphan() in x25_release() for every
+ socket state
+From: netdev-bot+sashiko@kernel.org
+To: sid753855@gmail.com
+Cc: ms@dev.tdt.de, davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ linux-x25@vger.kernel.org, netdev@vger.kernel.org, stable@vger.kernel.org
+Date: Tue, 29 Dec 2026 05:16:00 +0000
+Message-ID: <179852136097.2435140.8268838249063861697@kernel.org>
+In-Reply-To: <20261225050338.513-1-sid753855@gmail.com>
+References: <20261225050338.513-1-sid753855@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -98,44 +63,249 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261228055344.2084116-2-wahidzk0091@gmail.com>
 
-On Mon, Dec 28, 2026 at 11:23:44AM +0530, Wahid Khan wrote:
-> ntfs_file_fsync() walks every non-resident attribute of the base inode
-> and gets each one with ntfs_attr_iget(). A named stream of a directory
-> uses the same file operations, so fsync() on it walks the directory's
-> attributes, including $INDEX_ALLOCATION, which must not be passed to
-> ntfs_attr_iget():
-> 
->   WARNING: fs/ntfs/inode.c:258 at ntfs_attr_iget+0x1260/0x31d0
->   Call Trace:
->    ntfs_file_fsync+0x576/0x1290
->    vfs_fsync_range+0x1ab/0x2e0
->    do_fsync+0x42/0xa0
->    __x64_sys_fsync+0x32/0x50
-> 
->   ntfs: (device loop0): ntfs_read_locked_attr_inode(): Failed with error
->   code -5 while reading attribute inode (mft_no 0x42, type 0x0, name_len
->   4).  Marking corrupt inode and base inode 0x42 as bad.  Run chkdsk.
-> 
-> The volume is healthy, but it gets flagged with errors. With
-> streams_interface=windows and errors=remount-ro, an unprivileged user
-> with write access to a directory can turn the mount read-only:
-> 
->   open("dir:s", O_CREAT | O_RDWR), write(), fsync()
-> 
-> Use ntfs_index_iget() for index allocation attributes.
-> 
-> Fixes: ae6985a0d20d ("ntfs: flush sibling attribute mappings during stream fsync")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Wahid Khan <wahidzk0091@gmail.com>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Looks good to me.
+Critical: 0 · High: 0 · Medium: 1 (3) · Low: 1
 
-Reviewed-by: Hyunchul Lee <hyc.lee@gmail.com>
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+New issues:
+- [Medium] Moving sock_orphan() to the top of x25_release()
+  (net/x25/af_x25.c:713) exposes STATE_0, STATE_2 and STATE_5 sockets to…
+- [Low] The commit message misidentifies the skb whose destructor
+  triggers the use-after-free.
+
+Pre-existing issues:
+- [Medium] This problem wasn't introduced by this patch, but closing a
+  listening X.25 socket with unaccepted connections leaks one x25_neigh…
+- [Medium] This problem wasn't introduced by this patch, but an incoming
+  Call Request that races with x25_release() of the listener can queue a…
+- [Medium] This problem wasn't introduced by this patch, but
+  __x25_destroy_socket() modifies unaccepted child sockets without…
 
 --
-Thanks,
-Hyunchul Lee
+
+x25: call sock_orphan() in x25_release() for every socket state
+
+This commit moves sock_orphan() ahead of the state switch in x25_release()
+so that sk->sk_wq and sk->sk_socket are cleared for every socket state. It
+addresses a slab-use-after-free in sock_def_write_space() when an skb charged
+to the socket is freed by LAPB after the socket has been closed.
+
+> After x25_release() returns, any path that still holds a reference to
+> the sock and later invokes sk->sk_write_space() will dereference the
+> stale sk->sk_wq pointer, causing a slab-use-after-free in
+> sock_inode_cache.  One such path is LAPB: lapb_kick() clones skbs
+> charged to the socket via skb_set_owner_w(), and when the LAPB ack
+> arrives after close, the clone's destructor (sock_wfree) calls
+> sk->sk_write_space() -> sock_def_write_space() ->
+> rcu_dereference(sk->sk_wq) on freed memory.
+
+[Severity: Low]
+This isn't a bug in the code, but is lapb_kick() the right function to name
+here?
+
+The clone charged to the socket appears to come from x25_kick():
+
+net/x25/x25_out.c:x25_kick() {
+    ...
+		if ((skbn = skb_clone(skb, GFP_ATOMIC)) == NULL) {
+    ...
+		skb_set_owner_w(skbn, sk);
+    ...
+}
+
+lapb_data_request() then puts that clone on lapb->write_queue. lapb_kick()
+makes a separate full copy for transmission and keeps the skb it was given:
+
+net/lapb/lapb_out.c:lapb_kick() {
+    ...
+			skbn = skb_copy(skb, GFP_ATOMIC);
+    ...
+			skb_queue_tail(&lapb->ack_queue, skb);
+    ...
+}
+
+When the ack arrives, lapb_frames_acked() in net/lapb/lapb_subr.c dequeues
+from lapb->ack_queue and calls kfree_skb(), so it frees the clone made by
+x25_kick() and not a buffer created by lapb_kick().
+
+Could the changelog say that the skb cloned and charged in x25_kick() stays
+on the LAPB ack_queue until it is acknowledged?
+
+> diff --git a/net/x25/af_x25.c b/net/x25/af_x25.c
+> index b15046beb6c62..eed6969c2b3df 100644
+> --- a/net/x25/af_x25.c
+> +++ b/net/x25/af_x25.c
+> @@ -710,6 +710,7 @@ static int x25_release(struct socket *sock)
+>  
+>  	sock_hold(sk);
+>  	lock_sock(sk);
+> +	sock_orphan(sk);
+
+[Severity: Medium]
+Can this open a race with readers of /proc/net/x25/socket for sockets in
+X25_STATE_0, X25_STATE_2 and X25_STATE_5?
+
+x25_seq_socket_show() tests sk_socket and then uses it, holding only
+x25_list_lock:
+
+net/x25/x25_proc.c:x25_seq_socket_show() {
+    ...
+		   s->sk_socket ? SOCK_INODE(s->sk_socket)->i_ino : (u64)0);
+    ...
+}
+
+sock_orphan() clears sk_socket under sk_callback_lock, so no common lock
+covers both sides. With the call moved here, sk_socket becomes NULL while
+the socket is still linked on x25_list, because __x25_destroy_socket() only
+unlinks it later:
+
+CPU0                                CPU1
+x25_seq_socket_show()
+  s->sk_socket is non-NULL
+                                    x25_release()
+                                      sock_orphan()
+                                        sk->sk_socket = NULL
+  SOCK_INODE(s->sk_socket)->i_ino
+
+If the compiler emits two separate loads of s->sk_socket, would CPU0 then
+dereference SOCK_INODE(NULL)->i_ino?
+
+Before this patch, sockets in these three states were unlinked without
+sk_socket being cleared, so they did not have this window. Sockets in
+X25_STATE_1, X25_STATE_3 and X25_STATE_4 already did.
+
+Would it make sense to use sock_i_ino(s) in x25_seq_socket_show()? It does a
+single READ_ONCE(sk->sk_ino) and never dereferences sk_socket, which would
+cover all states.
+
+>  	switch (x25->state) {
+>  
+>  		case X25_STATE_0:
+
+[Severity: Medium]
+This is a pre-existing issue and was not introduced by this patch, but does
+closing a listening socket with unaccepted connections leak one x25_neigh
+reference per pending child?
+
+The child takes a reference when the call arrives:
+
+net/x25/af_x25.c:x25_rx_call_request() {
+    ...
+	x25_neigh_hold(nb);
+	makex25->neighbour     = nb;
+    ...
+}
+
+When the listener is closed, x25_release() calls __x25_destroy_socket(),
+which marks each queued child for destruction by the heartbeat:
+
+net/x25/af_x25.c:__x25_destroy_socket() {
+    ...
+			skb->sk->sk_state = TCP_LISTEN;
+			sock_set_flag(skb->sk, SOCK_DEAD);
+			x25_start_heartbeat(skb->sk);
+			x25_sk(skb->sk)->state = X25_STATE_0;
+    ...
+}
+
+The child is later destroyed through:
+
+x25_heartbeat_expiry()
+  x25_destroy_socket_from_timer()
+    __x25_destroy_socket()
+
+Nothing on that path calls x25_disconnect() or x25_neigh_put(), so is the
+reference in x25_sk(child)->neighbour lost when the child is freed?
+
+[Severity: Medium]
+This is also a pre-existing issue and was not introduced by this patch, but
+can an incoming Call Request queue a new child on a listener whose receive
+queue has already been drained?
+
+x25_rx_call_request() gets the listener from x25_find_listener() with only a
+refcount, and does not take the listener's socket lock. It does not recheck
+sk_state or SOCK_DEAD before queueing the child:
+
+net/x25/af_x25.c:x25_rx_call_request() {
+    ...
+	x25_insert_socket(make);
+
+	skb_queue_head(&sk->sk_receive_queue, skb);
+
+	x25_start_heartbeat(make);
+
+	if (!sock_flag(sk, SOCK_DEAD))
+		sk->sk_data_ready(sk);
+    ...
+}
+
+__x25_destroy_socket() drains sk_receive_queue only once:
+
+CPU0                                CPU1
+x25_rx_call_request()
+  x25_find_listener()
+                                    x25_release()
+                                      __x25_destroy_socket()
+                                        drains sk_receive_queue
+  x25_insert_socket(make)
+  skb_queue_head()
+  sock_put(sk)
+
+If CPU0 drops the last reference, the listener is freed with the skb still
+queued. Does that leak the skb and leave the child sock on x25_list with its
+heartbeat re-arming indefinitely?
+
+The child's x25_neigh reference would also stay held until the call is
+cleared or the link goes down.
+
+The new sock_orphan() position sets SOCK_DEAD earlier, but the flag is only
+tested after the skb has been queued, so the window remains.
+
+[Severity: Medium]
+This is another pre-existing issue that was not introduced by this patch, but
+can an unaccepted child lose the TCP_LISTEN marker that
+__x25_destroy_socket() relies on to have it reaped?
+
+__x25_destroy_socket() in net/x25/af_x25.c writes the child's sk_state,
+SOCK_DEAD flag, heartbeat timer and x25 state with only the listener locked.
+The child is still on x25_list with a valid neighbour, so either of these
+paths can find it:
+
+x25_kill_by_neigh_sync()
+  x25_disconnect()
+
+x25_kill_by_neigh()
+  x25_kill_sock()
+    x25_disconnect()
+
+x25_disconnect() sets sk_state to TCP_CLOSE. If the link goes down, or the
+peer sends a Restart Request, before the child's heartbeat fires about five
+seconds later, this check no longer matches:
+
+net/x25/x25_timer.c:x25_heartbeat_expiry() {
+    ...
+			if (sock_flag(sk, SOCK_DESTROY) ||
+			    (sk->sk_state == TCP_LISTEN &&
+			     sock_flag(sk, SOCK_DEAD))) {
+    ...
+}
+
+Would the child sock then stay on x25_list with its heartbeat re-arming and
+never be freed?
+
+Taking the child's socket lock in __x25_destroy_socket() would not be enough
+by itself, since sk_state can also be overwritten after the update completes.
+Could a persistent marker such as SOCK_DESTROY be set on the child as well?
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261225050338.513-1-sid753855%40gmail.com
