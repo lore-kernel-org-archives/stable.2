@@ -1,63 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.138
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798522396;
-	b=h+vkoNRIE0HqWoev3dPP0oiW8EPbpNXgaNKEPsnQxyGcGjNVlvFL5E5UN4NhzleMloIh
-	 P10uv5JCh63x1Z9HGiZ5ZFIjlncP3uwo54qqKgcsQGWONGw8sSc12KUVwo8/8RtgNjoMC
-	 G+4R3cTShjtV9k5JHEg4dQWxfiuEVwG71VrvG5aZG7GoZR1pGidg1d5yFadlbu0jGfk7r
-	 LjU6RKjxsqKUDyGgWFnmpgBEzaB6hWInIk0cLwAlKO+5HGOa5wqAcsPVeSKbrC+5sLwuX
-	 usW3q7pWsj8kctpxdE3C5GamUWy+HuXwFRLcK9T674VWNCKL0Jh8XBfET208KKOf9Mg==
+	t=1798522780;
+	b=mwPr43TIa45CyD09Mu5KwnmYFWX7kXSkqlMN37x6MSnEVaRYkJVc7z5si48eGgAkTi5s
+	 RubO3RNpM8k6o8Jvx2/wvc3/Y3WMu7FPEx8+T00FvLPQQ6kiizu2b0rVGYrLrhjvrUWtE
+	 ZHjMxJ+cqTZJeGLo7/yWKR/qDxE/lNT/VqCQQyCS9deCoAqML9hmoFohnwvpHkZR/aaNU
+	 nEI3C1YyZQz7779cfPL70jhHioIV46Yy5OYrwyNYyAUguRKqCbHKTJE+kgSYLJGnqWx6K
+	 qjrY8AIjUawMIv1ZvS3powKJNQzeeEjMMtXGnIkiZzn0azy73tHuTxG8oGxKWg/TpyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798522396;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798522780;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
-	 References:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=sN77ozD3oJWCKr/YS06aEDLkK0dAVD4jIoBrBkkDTyk=;
-	b=2nNeGPgAKz/mIei3No6NJEJKH1VQAwZln5hgMeQ2ogU5C/YYJ5lRZcVbUr0k+KatNM5D
-	 v2g2+bg+Sk8jZBQNZZzkjuTw324Z14BSyEyRf6kGT2vbvVv7za1G9yuYB6Ean3iPLD8GH
-	 oJNZ7p90Q5B7VHZ2J9a6Tgok+evTA7sEcO+nbwXBJhyi3W/CKFxJpzB46gFgK8tENhWxh
-	 mli/nb/v128fHN1dW/tDAtxaj7zpj+++qYfppxhNnha1k857erxLPSPLho80djO9OENEm
-	 dOHu6RR0FBgP+6reHS+ZxBQ08W7S0KTCH9gJejBDrSqeTm28hEOIyZKxj5cZOrbqTYw==
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=YNa7t5fd7wbRrlgDfqeDEoCNl0aVPpMvfGVFbr9j6Xo=;
+	b=37/761+T0OMiySqxh16T8IaxG9nxFSy2GDBmnAiFzto9xm0oU28pxM8PigG3xwJ0Ljmx
+	 bDVaz2Z50B7FsuCb0ToawmrioY9tIEvVwlPcQCc5WoduQ5xi3/lHDpIjDCdRgIv4hTF/E
+	 TR132kN9mzr9QVz7eXKc8kSCUUC19gfhq13K7zzo7wQHWqUeL66MXxWXrtezdjCACDXzc
+	 BX+nh6jw3xlXI7Tr1XXPn4C1OkAXzoB8fzOzCbOcs26CUouSfU8MNXsAOWZb1gjiW7Fix
+	 sDyHwKJSN7bpIYb7/MLb34KRQMSJBTWko5yxejMV2nJqciehzDsTQY4SF0k41ZgSGlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dyxExfqY;
-	arc=none smtp.remote-ip=91.218.175.138
-Received: from out-138.mta0.migadu.com (out-138.mta0.migadu.com [91.218.175.138])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=v30JP5NL;
+	arc=none smtp.remote-ip=91.218.175.184
+Received: from out-184.mta0.migadu.com (out-184.mta0.migadu.com [91.218.175.184])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9D15606A335
-	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 05:33:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9D15606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3ACF0606A330
+	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 05:39:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3ACF0606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dyxExfqY
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=v30JP5NL
 X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=EsyeGJblA0cNCEMwJ1fiwCa8p6M7Y6Ahx4xCDvYniJw=;
+DKIM-Signature: a=rsa-sha256; bh=ln41DFo8QYLqWzp3BWzNaRI0NuDBoVz/BuC1+uS6RNU=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798522393; v=1; x=1799127193;
- b=dyxExfqYV37qYYDUy5DFTX752jHl4IG0EJR+LFQeTxVuvyr8S9WQE8RoSP7A6Ts94Vt2aDEC
- t9lcSs5PdbJOqFSQDXeg97fNCe7moF/z5ds6dbFWJ5gqS3NyqQY/U9owX0Ck5DKVV2Roa3ZI3/3
- IfMGEeq2AZ7THI6qaZ6aOmdQ=
+ t=1798522777; v=1; x=1799127577;
+ b=v30JP5NLeN7L2xTYLbpYSP+0ATpzxbTp59sm42wwWAL2o1gvqtBusZAxiYpog5MWRKjg88FF
+ +ICpv/YkIIQXW1uZOCZHl+2SG6j6EoP44e8dv/hfcIS60AYUWRx404sHpNMf2hNYFR0mc/GUvNm
+ ms0rgvcF48AFfNxbgmw4j2zQ=
 X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 0fbce1996ecf9695;
-	Tue, 29 Dec 2026 05:33:12 +0000
-X-Mizu-Trace-ID: 0fbce1996ecf9695
+Received: by smtp.migadu.com with ESMTPS id f3812ee3e42f2c51;
+	Tue, 29 Dec 2026 05:39:36 +0000
+X-Mizu-Trace-ID: f3812ee3e42f2c51
 X-Migadu-Flow: FLOW_OUT
-Date: Tue, 29 Dec 2026 06:33:11 +0100
-From: Luka Gejak <luka.gejak@linux.dev>
-To: Ping-Ke Shih <pkshih@realtek.com>, Jeremy Fareau <jeremy.fareau@gmail.com>
-CC: "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>,
- Bitterblue Smith <rtl8821cerfe2@gmail.com>,
- "stable@vger.kernel.org" <stable@vger.kernel.org>
-Subject: =?US-ASCII?Q?RE=3A_=5BPATCH_rtw-next_v4=5D_wifi=3A_rtw88=3A_restore_the_?=
- =?US-ASCII?Q?control_frame_filter_after_restart_in_monitor_mode?=
-In-Reply-To: <560b532c4d8b4dd2b92ae91ef693431f@realtek.com>
-References: <20261228122027.110673-1-jeremy.fareau@gmail.com> <560b532c4d8b4dd2b92ae91ef693431f@realtek.com>
-Message-ID: <6A346E93-5154-4A66-9F26-7DF3F1863C85@linux.dev>
+From: Tao Cui <cui.tao@linux.dev>
+To: linux-erofs@lists.ozlabs.org
+Cc: linux-kernel@vger.kernel.org,
+	Binglei Wang <l3b2w1@gmail.com>,
+	Sheng Yong <shengyong1@xiaomi.com>,
+	Gao Xiang <xiang@kernel.org>,
+	Chao Yu <chao@kernel.org>,
+	Chunhai Guo <guochunhai@vivo.com>,
+	Hongbo Li <hongbohbli@tencent.com>,
+	Jingbo Xu <jefflexu@163.com>,
+	Sandeep Dhavale <dhavale@google.com>,
+	Yue Hu <zbestahu@gmail.com>,
+	stable@vger.kernel.org,
+	cui.tao@linux.dev,
+	Tao Cui <cuitao@kylinos.cn>
+Subject: [PATCH] erofs: account for fsoffset when decompressing tailpacked data
+Date: Tue, 29 Dec 2026 13:39:24 +0800
+Message-ID: <20261229053924.674324-1-cui.tao@linux.dev>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -67,45 +74,48 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-On December 29, 2026 2:30:21 AM GMT+01:00, Ping-Ke Shih
-<pkshih@realtek.com> wrote:
->Jeremy Fareau <jeremy.fareau@gmail.com> wrote:
->> In monitor mode, after an interface down/up cycle, the card does not
->> receive any control frame anymore: no RTS, no CTS and no ACK.
->> 
->> This happens because REG_RXFLTMAP1, the register that filters these
->> frames, is reset to the chip default when the chip is powered back on.
->> mac80211 does not call configure_filter() again, because from its point
->> of view nothing has changed.
->> 
->> Remember in configure_filter() whether control frames were requested.
->> Write REG_RXFLTMAP1 when monitor mode is enabled and control frames
->> were requested, to let all control frames through, and set it back to
->> the normal value otherwise.
->> 
->> Tested on an RTL8814AU and an RTL8812AU: after a down/up cycle, both
->> cards receive control frames again.
->> 
->> Fixes: ed51a86b787f ("wifi: rtw88: Enable receiving control frames in
->monitor mode")
->> Cc: stable@vger.kernel.org # 7.3.x: a8429ce158ef: wifi: rtw88: restore
->channel when leaving idle in
->> monitor mode
->> Reviewed-by: Luka Gejak <luka.gejak@linux.dev>
->> Signed-off-by: Jeremy Fareau <jeremy.fareau@gmail.com>
->
->Acked-by: Ping-Ke Shih <pkshih@realtek.com>
->
->> - Keep the Reviewed-by from Luka: the rest of the code is unchanged.
->
->Luka, could you take a look at v4? Then I can take your Reviewed-by.
->
+From: Tao Cui <cuitao@kylinos.cn>
 
-It looks good to me, you can take my Reviewed-by.
+For a tailpacked pcluster, z_erofs_pcluster_begin() calls
+erofs_bread() to get the page containing the compressed data.
+While erofs_bread() takes buf->off into account when looking
+up the page, z_erofs_pcluster_begin() computes the in-page
+input offset from map->m_pa alone.
 
-Best regards,
-Luka Gejak
+On block device mounts with a filesystem block size smaller
+than PAGE_SIZE and a non-page-aligned fsoffset, this causes
+the decompressor to read from the wrong offset within the
+page, which can lead to read failures or incorrect file
+contents.
+
+Include map->buf.off when computing pageofs_in, as erofs_bread()
+already does for mapped metadata.
+
+Fixes: c36ec00d7f67 ("erofs: add 'fsoffset' mount option to specify filesystem offset")
+Cc: stable@vger.kernel.org
+Signed-off-by: Tao Cui <cuitao@kylinos.cn>
+---
+Tested on QEMU x86_64 with 4 KiB pages, using a 1 KiB block
+size, LZ4 compression and ztailpacking.  SHA256 verification
+of 519 files failed with fsoffset=1024 and fsoffset=2048
+before the fix and passed afterwards.  No regressions were
+observed with page-aligned offsets or ztailpacking disabled.
+
+diff --git a/fs/erofs/zdata.c b/fs/erofs/zdata.c
+index 88ee75c0c4af..73d0ae7b5a04 100644
+--- a/fs/erofs/zdata.c
++++ b/fs/erofs/zdata.c
+@@ -871,7 +871,7 @@ static int z_erofs_pcluster_begin(struct z_erofs_frontend *fe)
+ 	} else {
+ 		folio_get(page_folio((struct page *)ptr));
+ 		WRITE_ONCE(fe->pcl->compressed_bvecs[0].page, ptr);
+-		fe->pcl->pageofs_in = map->m_pa & ~PAGE_MASK;
++		fe->pcl->pageofs_in = (map->buf.off + map->m_pa) & ~PAGE_MASK;
+ 		fe->mode = Z_EROFS_PCLUSTER_FOLLOWED_NOINPLACE;
+ 	}
+ 	/* file-backed inplace I/O pages are traversed in reverse order */
+-- 
+2.53.0
+
