@@ -1,90 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.246.1.125
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798541758;
-	b=fSpMCmDUhTkWDNPnEx3C0/n//m96yfgmh/+Y1HXZwhpqqOaYymaungEAKB+uBZCmxFQd
-	 OGzwDFuZDpwwPWK83NgpGLdKYcqwb2is14RNyX1sFar5rgGmyEwueihnNsoGx0isOUfcM
-	 yw+P6ikEGor59N05WhmfdCB47rw58f5WBW8gLL6b2D9oli4otJZjhfLc9g5Qp7SAwQj80
-	 71UD08CeKSLDfMig5n5DiZWBDFUK7IFM+pfZAmOwXA7NHwCKZ5rtyJJD4jDWLwYAgE/Uc
-	 soVkFwRcHxu81G4Ek5zJmudHkpj5qV4b0aFhPGI7RNw9uynEm74QvYPZt+DCMgYLVUg==
+	t=1798542732;
+	b=QqaC0j6GPYJBthRuE3ASZtpdcfIIP9DS7t7XpZKvgnGMlFHBk+8xazlZDbLStFr/Xob+
+	 wACoMZJd9ZKOB/iY+TmE6IcgP3fYuf0ckNJsl5Y2lCdPCY5W7bih6pNiV7YMQP9onClwP
+	 y2kG/K6ixxn2SYcigxTXWt31wstRdAkJIXGdEGsdhWhhyZk9x0pc0hwEdOIpoZYH5h4YS
+	 hKQrdQoT7IvhMHJhqUY+lnIkM/rIyS7ebTFo3vJTtUY0DaVfD6pSi2178W8pm4PalbKaV
+	 OVqRb1uOZ3vVuCoGoVRaZxQpL5sUm770LYX8JDS+K1Abnib/mKosCu223AFpm7dzjWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798541758;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=jCV5MnoLSm5UJ183gUPYN8BKkSmT0HCUH/Di1BdCo7I=;
-	b=hsRNsY+gRZ/Z3NOfH7VK4eIVYLBB/l0pjLxnPBl5p9s5GTX+Ux2bQaO5n0uGueLR/PpD
-	 i0YzPWqIMUIy9iH7ebDwJpOct70vSEWrEDt1jVLVqvyQHlpy+x+5bTPPEa16a0B6RuuEQ
-	 GwOplkOaUU4mE4v74E9aml1X5kcgx5LrbQGn76/XSxprWIr7SZVyA2nm8DaYSAyUrM456
-	 hSJ3b1oVgTQpqNXj9lkCOe9TniJPw64ixaW2G+T6gpNbRwCSsmGs0I139ATZhyRwWbEFv
-	 jX2FVNqV5fpTJgWO+ghvNNneVBQkhl2GtMuVqD0uzk6eKt56HBzdhjhCXXIt7wnYItQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798542732;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=IZKRufYu4OFNDMXq5KWuNhaaeTrcNtt+rSQdQX+TJ+s=;
+	b=pi2re5Z0FMkas8GV96lgK9MzivhFWeRaFiEZCQLUYtJLdYKO7VFYqDXVB6Zc/RcfFYxL
+	 h9WnjT91ZSNND16Y7NmobfU+LrKroi3fbsCfb7zshqW8YGndVBKbGLF+EMZHzrzEbMJdi
+	 dHsdayovnTcdnMorNXn9hEm+rC5iwMqQ4729qiPerGGbVOi9hf1X1kxVdCi+NYpepR/Hw
+	 GrLlsAwFUm+58pQdXP/ZJ/WqAiVxyX8i9bK13jo4NaLUldZ3ZWg4MEepF9SVkomnKb5QU
+	 rm//dTtnqc4G+mxUHxQJSGHjqjE/OMcsHAfd5wemvT7w7EdBK2O/En8eeUk8FcwEzyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=clyso.com;
-	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b="CicMe3d/";
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=amazon.de;
+	spf=pass smtp.mailfrom=amazon.de;
+	dkim=pass header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=eBlJ1SOi;
+	arc=none smtp.remote-ip=44.246.1.125
+Received: from pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.246.1.125])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C46E606A31F
-	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 10:55:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C46E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C37A5606A330
+	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 11:12:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C37A5606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=CicMe3d/
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so40524005e9.3
-        for <stable@vger.kernel.org>; Tue, 29 Dec 2026 02:55:56 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=eBlJ1SOi
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1798541755; x=1799146555; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jCV5MnoLSm5UJ183gUPYN8BKkSmT0HCUH/Di1BdCo7I=;
-        b=CicMe3d/vck9srC65mvdtZ4EW5jenBW3V8Sbb3bt71maoIx+XKO45tgpcNog3l2MOW
-         3UOmGuhrkO53KX5QAWYDqMYhWj5IZ2KL7zxWuUOMgeC8xAXHSDOjIPvlFznhn5XvyKKM
-         jmqxsSJ9v82kCzPv3z0SkuJ/JIxjbmo2iQkUJBWRrPY/JEIRy4thN/+cZgWkqUyNYZbe
-         mUZr/cQPXZEqlQK9UBhWX9FSZ0c8A2wCue7ZoRXv4hLrIlvOEklQWRHblk1T7ckWX/3V
-         D0DcdGo9MrT5TGM0K3Wff0mTyMD4rWdt+HA+I3RUXGRmqvTvSmgpq850h+sy72mnJosy
-         S2lw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798541755; x=1799146555;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jCV5MnoLSm5UJ183gUPYN8BKkSmT0HCUH/Di1BdCo7I=;
-        b=QplFnA5RLuKLAtuohOuafU61FNGFUN4XSVaIDXnvju8EnFMUvwq5YwRk+kyx3MFrbI
-         e9Hvv99b5iFIQ6cI3wGp/oIZvjlUspewoW2R/gnyIODcy/0rFqUc7r+os4gCbXjkvrPa
-         eNA3rHYx6+CPASwoIpefB1pCViaHcLhwthirx+OkL8zF9XRa2+usPmNbcDZyCldPM5Vd
-         u2U1o5ZEMbM1EKd7yaoREKxi2hUPZwQhIfZQDiiwJQ78G7wNnpBr/TMT5xRvh/3GcT6N
-         HvSWRE7oN3U6DAxQyDuIL+U3AqSEpsR9xgjQyJpv6mTTEKN4FV3EZdWOOYB4iz+VEtQH
-         TcKQ==
-X-Forwarded-Encrypted: i=1; AL+hErFtGdX5FHwksMpqP28vLCc9T9fRZ/k38mfDAa32A2vJJMkow58LfiWDUu62ovKwSvUn0yUcp+c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG21Ozt2S4tVhMJsJBcJZFG/jmRxvE76OWHYmZm24t5KDm9PEWe
-	+BrUhq5LDinuwX6lwfIGnv+GwpQwqq7I2Lmm0aIUObdEMm44ptfYEq9IGiECUTePd6o=
-X-Gm-Gg: AZFdTZdhCqSiK+SVurc5gUmPmbgZPqDIFT1fXgQQIWffgPgfNzqF+5kwUkD68G0Px9K
-	F9P9tsy7epTo2HX9fC7K4cmfbrlR0M35QIxy0HWOlr82U9/BNF1SO1cZQFVbMiLcZH8+llzCv0C
-	+nf/BU/UKzJLab9OzdEurKl9OYY0AV4OV/xZIvZlAsOfwqodb1l8zlVPANAJV6CockdXowY5aTZ
-	DwQCm6So60FFi35SiKiMtSUNMIIKNiyhIo1d3AAh/oxRwkmsDJyblRMQvDiZNaAx/bxXIP25oI6
-	r1yCML058ODROZ2/h0VuzcB0Dxr2Yut+l77rwN/1A7IpqMahVoNk+xS7ppI0eSY+5h9l1ELxJtI
-	Ilial6pH5MT/21L/raa63lEO+LLRkj2H/0IKohiH3DA1wvp4bVvcvnD+F2PVEtZVrxpAPEG21a5
-	PuPVjFuk9v4te+PCnLoZdCKJQyinPlgZVi1MkHkw5EEcxl5L2WKYtzB+IDfSGpx72eelEqI8sfl
-	qTRKYj3TJSiQf0GibphJI8UCc5gPvTs/6fi5rowAvVL8Mr/RYWhzPuBHGPleK2ja5moOyI04gjO
-	7yIT8lw70QLe51NHiy/ZH8MHzgSpsqKxJgmEqTidNrKk04qVYQQagLVXA3vFEO2+X3oVHyJrtKH
-	Z/rnS9MwJKryp7/8lCJ0OSZywXLlm/bCCf+ET6UGASdFqeTxqYDMlpQr2w3zMUb6NmU+5cSqs6t
-	i5lAzj
-X-Received: by 2002:a05:600c:c4a7:b0:4bc:3081:996 with SMTP id 5b1f17b1804b1-4bdcf8b9130mr349622875e9.25.1798541755644;
-        Tue, 29 Dec 2026 02:55:55 -0800 (PST)
-Received: from ?IPV6:2409:8a20:4ac5:d50:d72d:8be3:4778:2a6c? ([2409:8a20:4ac5:d50:d72d:8be3:4778:2a6c])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f84fadcdeesm14985995ad.71.2026.12.29.02.55.52
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 29 Dec 2026 02:55:54 -0800 (PST)
-Message-ID: <353fc8fa-0e4c-4e16-a91d-a503ba8d3b7c@clyso.com>
-Date: Tue, 29 Dec 2026 11:55:50 +0100
+  d=amazon.de; i=@amazon.de; q=dns/txt; s=amazoncorp2;
+  t=1798542731; x=1830078731;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=IZKRufYu4OFNDMXq5KWuNhaaeTrcNtt+rSQdQX+TJ+s=;
+  b=eBlJ1SOibc6YbrDkNWdZyzlOggkr0zfARHoxagj6AtHkFio/T9cUtj6e
+   tmiKWrRN6ku53RZsl8bJ4f5RHO8c4yaTMPFSZX2EvfW7eyPFxw+nyM1Nu
+   0Njm9/Qfh7qhYI9uDWTT5LmLmVvooFn+glxntnaVUugD0EhFaHgkouex6
+   YuEX8WrKiuoiZT1zQoTicxqhjd36m5rvRttwoa0VC0p7ojGUYe4FfUfh+
+   +nfQkCPaqlD8W/zLgLigfp2MogSJz/BpLAsuLtrvWthDPeuvrjZqJcCDd
+   OA2eqs/Lv9FmnuMVB6/Q4m0H495LIj+WjAv/Q/StXlm6hlNvY7VthSy+S
+   Q==;
+X-CSE-ConnectionGUID: H1LadofbT8Ctk1dw+x0YBg==
+X-CSE-MsgGUID: sxsLvqPdS9OU7wkAhTWnUw==
+X-IronPort-AV: E=Sophos;i="6.29,133,1794873600"; 
+   d="scan'208";a="38351634"
+Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
+  by internal-pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 11:12:08 +0000
+Received: from EX19MTAUWB001.ant.amazon.com [205.251.233.104:18577]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.45.7:2525] with esmtp (Farcaster)
+ id 073cdb7c-5b31-44df-8aaa-3613ab1e7d42; Tue, 29 Dec 2026 11:12:08 +0000 (UTC)
+X-Farcaster-Flow-ID: 073cdb7c-5b31-44df-8aaa-3613ab1e7d42
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWB001.ant.amazon.com (10.250.64.248) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58;
+ Tue, 29 Dec 2026 11:12:08 +0000
+Received: from dev-dsk-fparola-1b-85ea2014.eu-west-1.amazon.com
+ (10.13.236.104) by EX19D001UWA001.ant.amazon.com (10.13.138.214) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58; Tue, 29 Dec 2026
+ 11:12:05 +0000
+From: Federico Parola <fparola@amazon.de>
+To: <rppt@kernel.org>
+CC: <akpm@linux-foundation.org>, <alex@ghiti.fr>, <aou@eecs.berkeley.edu>,
+	<baoquan.he@linux.dev>, <bradley.morgan@linux.dev>, <fparola@amazon.de>,
+	<kexec@lists.infradead.org>, <linux-riscv@lists.infradead.org>,
+	<nh-open-source@amazon.com>, <palmer@dabbelt.com>,
+	<pasha.tatashin@soleen.com>, <pjw@kernel.org>, <pratyush@kernel.org>,
+	<stable@vger.kernel.org>, <thunder.leizhen@huawei.com>
+Subject: Re: [PATCH] crash: Fix crash memory reserve dead loop when low and high limits match
+Date: Tue, 29 Dec 2026 11:11:53 +0000
+Message-ID: <20261229111153.56105-1-fparola@amazon.de>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <awMYl7QyfPtbM-PC@kernel.org>
+References: <awMYl7QyfPtbM-PC@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -94,65 +89,72 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ceph: invalidate fscache on writeback failure
-To: Daolong Zhang <dlzhangak@isoftstone.com>,
- Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>,
- Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: Peng Yong <ppyy@pubyun.com>, ceph-devel@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <1798420715.6B31B8E9.005.4jyJPj6tq8z3jxQ@fangwg01>
-Content-Language: en-US
-From: Xiubo Li <xiubo.li@clyso.com>
-In-Reply-To: <1798420715.6B31B8E9.005.4jyJPj6tq8z3jxQ@fangwg01>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWC004.ant.amazon.com (10.13.139.246) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-Hi Daolong,
+Hello, apologies for the late reply,
 
-Thanks for the patch.  I tested it on top of ceph-client testing
-(a4e6d643554f) with KASAN and lockdep.  While the file is open it works in
-both places: after a failed write (-ENOSPC from a pool quota, or -ETIMEDOUT
-from osd_request_timeout) the local client reads the old data again, the
-same as another client.  Without the patch it keeps reading the unwritten
-data from the cache.  One case is still open:
+On Sun, 22 Nov 2026 18:30:15 +0200 Mike Rapoport <rppt@kernel.org> wrote:
+> On Thu, Nov 19, 2026 at 04:07:41PM +0000, Bradley Morgan wrote:
+> > On 19 November 2026 09:37:27 GMT, Federico Parola <fparola@amazon.de>
+> > wrote:
+> > >On arm64 with neither CONFIG_ZONE_DMA nor CONFIG_ZONE_DMA32,
+> > >arm64_dma_phys_limit is PHYS_MASK + 1, so CRASH_ADDR_LOW_MAX equals
+> > >CRASH_ADDR_HIGH_MAX. If the first crashkernel=size[KMG] attempt fails,
+> > >reserve_crashkernel_generic() falls back to [CRASH_ADDR_LOW_MAX,
+> > >CRASH_ADDR_HIGH_MAX), which is empty. That attempt fails too, and since
+> > >search_end still equals CRASH_ADDR_LOW_MAX the fallback is taken again,
+> > >forever. Boot stalls after the "Initmem setup" messages.
+>
+> This is really hard to read :/
 
-On 12/28/26 09:18, Daolong Zhang wrote:
- > @@ -1297,6 +1298,7 @@ static void writepages_finish(struct ceph_osd_request *req)
- >  	if (rc < 0) {
- >  		mapping_set_error(mapping, rc);
- >  		ceph_set_error_write(ci);
- > +		ceph_fscache_invalidate(inode, false);
+I agree, here's an alternative version that should be easier to read. If
+you like it I'll use it in rev 2:
 
-If the file was closed and the write fails more than 10 seconds later, this
-does nothing and the unwritten data still comes back from the cache.
+  When booting with crashkernel=size[KMG], the kernel first tries to
+  reserve the memory below CRASH_ADDR_LOW_MAX. If that fails, it retries
+  between CRASH_ADDR_LOW_MAX and CRASH_ADDR_HIGH_MAX.
 
-Nothing keeps the cookie in use while the OSD request is in flight: once no
-folio is dirty any more, ceph_write_inode() drops the use that was taken when
-the folios were dirtied.  10 seconds later fscache commits the object to disk
-and the cookie becomes quiescent.  __fscache_invalidate() does not touch the
-object in that state, and the next open() finds it valid.
+  On arm64 without CONFIG_ZONE_DMA and CONFIG_ZONE_DMA32, both limits
+  have the same value, so the retry searches an empty range and fails.
+  The code detects a failed low memory attempt by checking
+  search_end == CRASH_ADDR_LOW_MAX. This is still true after the retry,
+  so it falls back to high memory again. The kernel retries forever and
+  boot hangs.
 
-To reproduce, with "-o fsc,osd_request_timeout=15" and a file that already
-has a cache object: "ceph osd pause", make sure the client has seen the new
-osdmap, overwrite the first 8 pages, close() and let the flusher write them.
-/proc/fs/fscache/cookies shows the cookie going from A to - after about 11
-seconds, and the write fails after about 20.  Then unpause, open the file
-again, drop its page cache with POSIX_FADV_DONTNEED and read it:
+  I hit this on a kexec handover (KHO) boot, where early allocations are
+  limited to the KHO scratch areas and the first attempt can fail.
 
-   this client     new data in the first 8 pages
-   other client    old data
+  Only retry in high memory when CRASH_ADDR_HIGH_MAX is above
+  CRASH_ADDR_LOW_MAX. Otherwise print "cannot allocate crashkernel" and
+  continue booting without a crash kernel reservation.
 
-I got this in both runs with your patch.  Taking a use of the cookie around
-the invalidation, as ceph_fscache_resize() does, fixed it in both runs:
+> > >The first attempt can fail on a kexec handover (KHO) boot, where early
+> > >allocations are confined to the KHO scratch areas.
+> > >
+> > >Commit edb907a61333 ("crash: fix riscv64 crash memory reserve dead
+> > >loop") fixed the same loop for crashkernel=size[KMG],high. Skip the
+>
+> How is this related?
 
-		ceph_fscache_use_cookie(inode, true);
-		ceph_fscache_invalidate(inode, false);
-		ceph_fscache_unuse_cookie(inode, true);
+It fixed the same endless retry in the opposite direction:
+crashkernel=size,high falling back from high to low memory when
+CRASH_ADDR_LOW_MAX == CRASH_ADDR_HIGH_MAX. The low to high fallback was
+left as is. I'll drop it from the message if it doesn't help
+understanding the fix.
 
-I used the same three lines in write_folio_nounlock(), and the cases that
-already worked with your patch still pass.  Could you send a v2 with that,
-maybe as a small helper in cache.c?
+> > >fallback to high memory when there is none, so the reservation fails
+> > >with "cannot allocate crashkernel" and boot continues.
+> > >
+> > >Fixes: 0ab97169aa05 ("crash_core: add generic function to do reservation")
+> > >CC: stable@vger.kernel.org
+>
+> Do you see this in field or it's what some sort of analysis shows?
+
+Yes, I hit this hang booting an arm64 kernel without the two config
+options above, using KHO with limited scratch memory.
 
 Thanks,
-Xiubo
+Federico
