@@ -1,72 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.74.67.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798536916;
-	b=aqMS0JWhFMwI8F7zH9iur7vKzPM9ad84KzWFUIhcfsCwjeTjUq2V3+1PsdYWlHrIUtn1
-	 zNvULOuwz72yAZ5DH1zjO2E+SVjQ6xW8XcI2GDZW7UHoLUWQ0R6qWcjgUVcgk6S9Z6vcd
-	 seDq8cmxukaZwNuB/XLtEOVWDwR/Y5b36E6TyPebznHntGURYiWJsdyKmaNtlPjXeGhVQ
-	 CDPytgTJNgicOqyLvn4CBq9qUxihUDucP1Ctb1ix9YgDzPqJNZDvt6gs3n9qvTRB233gB
-	 EaWNJNu5FzjOxOZC//C9UiZIkBfoV/5Mx3JtXn1Ec+sPjYbdMcWE2z/3gF50L4w7vbw==
+	t=1798537296;
+	b=s+Ca/2ikcagZEgstFM84iqWsmUQ1oEj/EYH/9Jpe0muQgkuPIJfJ1r1jwnSGO/koh57l
+	 7fnoQlXlwXgEx5tpOHXAGhiFoHHsWgkymn2BZTCnJf4GSFGVP4w6WJ2oykYDt9RiXOZes
+	 IL6DvnKwTcCrmNJlu95f38AMvr8CgBmv78fABPNiToa3FTaG3psnPvfjNbEjVnKk5fEsR
+	 /l3BlST5cCtAOUkoBComt3h2WoKpbGbKlMYoWnFjiELGz/lZF0w4PRd2oejo2OnuhCskB
+	 LJ8mb35WbRRrRY26Ex7lrlwAFBqw8yngBRxeSgGpHMuNpULgXx+4ZNk5DKoZJ6YM9mA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798536916;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Received:
-	 X-Zmail-TransId:X-Mailer:Message-ID:Date:Mime-Version:From:To:Cc:
-	 Subject:Content-Type:X-MAIL:X-TLS:X-ENVELOPE-SENDER:X-SOURCE-IP:
-	 X-CLEAN:X-Fangmail-Anti-Spam-Filtered:X-Fangmail-MID-QID;
-	bh=mjgU87bf5IfAIxsvfmIU3eBDMtJ833C65SG/xfsm7sM=;
-	b=Vjgz3AtMv5qQCR9AZW9bMsfFEogu+LDWWI+ccybbAXgz4HJleorxHCBv/SHgtW/f++MH
-	 ToOT7/mo3cZYgB9+D2jdxGRV3KnmfBUnD5nHqKUMzAuMu7oleO3qqC2BIY657deBDhP56
-	 eaqyLRQTrv+BvAEYPrlu3v5vJcooBwII/8bSb9fHTZ88/+pm9HOXI8g3oq7QuArh3l/+V
-	 I1OtxjQb/Y3Ir6V4dE+oqg2cMUCi/sKPGDBDzKkYwUft3KSrDYmcOF/hbn5+vo+D61JhL
-	 Lvkdnmn+R9ScaJpWVoLVo+dBaSUYxhNIShHq6RQA0bnTmF5Krzy8beMxoGPq3wkRcPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798537296;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 DKIM-Signature;
+	bh=312f1FkAK0yWZRgH5LNqORzaLuV81dm9nghtkFF6nPU=;
+	b=iYcKsxo/+lF6cxN8i04+aLLbgtYN7PdKODyxeRjweMidZ4bRgZ2wb/oAFqkP1NGtDbug
+	 VUB3Eg38y3QyqQDV6DLk0WIur6dnRYmu7L2jvy8A31a5P47fuFUQmwWFa0Z2xJA7ZlTAD
+	 +Wx2ctjY4+uqKEQ+YOdrnYbcOPFv1ANw5vY/iqk6tV4nq754F6JMDfuT83Bnqm89NqEdb
+	 5llxVIM4zxoAppMAQAS9q7y04LJsktWblgx0adjwRT00n0DRBlCJ1oGtyG0FERAGJrMJR
+	 HbvrI8pSu5umQqMqIZwBAguCWYO11P+aLGqgPbpCD/nxa2k/LQauAzw/YCOxJwSI0rQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=zte.com.cn;
-	spf=pass smtp.mailfrom=zte.com.cn;
-	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=tkgLWh9O;
-	arc=none smtp.remote-ip=160.30.148.34
-Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.34])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=poczta.fm;
+	spf=pass smtp.mailfrom=poczta.fm;
+	dkim=pass header.d=poczta.fm header.i=@poczta.fm header.a=rsa-sha256 header.s=dk header.b=vv7Ly9tJ;
+	arc=none smtp.remote-ip=217.74.67.49
+Received: from smtpo49.interia.pl (smtpo49.interia.pl [217.74.67.49])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB8DA606A31F;
-	Tue, 29 Dec 2026 09:35:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB8DA606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7893D606A69F
+	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 09:41:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7893D606A69F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=poczta.fm
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=poczta.fm
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=tkgLWh9O
-Received: from mxct.zte.com.cn (unknown [192.168.251.13])
+	dkim=pass (1024-bit key) header.d=poczta.fm header.i=@poczta.fm header.a=rsa-sha256 header.s=dk header.b=vv7Ly9tJ
+Received: from localhost (unknown [80.68.231.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
 	(No client certificate requested)
-	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jz7N95GZCz4yjjP;
-	Tue, 29 Dec 2026 17:35:05 +0800 (CST)
-Received: from mse-fl1.zte.com.cn (unknown [10.5.228.132])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mxct.zte.com.cn (FangMail) with ESMTPS id 4jz7N046qXz5B7RY;
-	Tue, 29 Dec 2026 17:34:56 +0800 (CST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
-	s=z202610; t=1798536896;
-	bh=xRIMLMRY2U2WUEbKoLvN2h0DcD4Mn4mmnNfBWcGig/s=;
-	h=Date:From:To:Cc:Subject;
-	b=tkgLWh9OBDltwK/BNTQ0FYiHBJXIScNh2J3QJrnj1rOsshg/jRPn/E8/wiNKXg/n6
-	 Tqmp469bnu+MxxQ9WejY9zcaPPgMzZVDiFxnTnvTyIm3/iG39S4mrY11nqvTGKUfOf
-	 PHAWX5b0b49lTASkV/R/aMAyog2jUg69PEVtgxsCjJMThWnNQoz7OI3idb2VpvrAa4
-	 gqm1799xgTVPvTkkfQsl4DP2P3FG6AfoJwH3KWdc/1eDD4cDPuVJLeYRjSVrP0rELg
-	 yj6RUQOFmGl0DBnB5io1iVjp853bzXY2VETm2j3SBjCcP+y/SIQ49EVaEq6BSJJpKI
-	 PksaNaPNAZtCw==
-Received: from xaxapp04.zte.com.cn ([10.99.98.157])
-	by mse-fl1.zte.com.cn with SMTP id 6BT9YmWo057353;
-	Tue, 29 Dec 2026 17:34:48 +0800 (+08)
-	(envelope-from shao.mingyin@zte.com.cn)
-Received: from mapi (xaxapp02[null])
-	by mapi (Zmail) with MAPI id mid32;
-	Tue, 29 Dec 2026 17:34:50 +0800 (CST)
-X-Zmail-TransId: 2afa6b337ebaa78-cfe4a
-X-Mailer: Zmail v1.0
-Message-ID: <20261229173450577WyKXVqkZ-Z34z0ozVqj6m@zte.com.cn>
-Date: Tue, 29 Dec 2026 17:34:50 +0800 (CST)
+	by poczta.interia.pl (INTERIA.PL) with ESMTPSA;
+	Tue, 29 Dec 2026 10:41:24 +0100 (CET)
+From: Slawomir Stepien <sst@poczta.fm>
+To: "David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>
+Cc: bpf@vger.kernel.org,
+	netdev@vger.kernel.org,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Dudu Lu <phx0fer@gmail.com>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Tianyi Gao <tianyi@cloudflare.com>,
+	Matt Fleming <mfleming@cloudflare.com>,
+	Octavian Purdila <tavip@google.com>,
+	=?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@redhat.com>,
+	Alexander Lobakin <aleksander.lobakin@intel.com>,
+	Lorenzo Bianconi <lorenzo@kernel.org>,
+	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Shuah Khan <shuah@kernel.org>,
+	linux-kselftest@vger.kernel.org,
+	Slawomir Stepien <sst@poczta.fm>,
+	syzbot+ff145014d6b0ce64a173@syzkaller.appspotmail.com,
+	syzbot+237bbeed8dfe0699b7f5@syzkaller.appspotmail.com,
+	stable@vger.kernel.org
+Subject: [PATCH net v11 1/6] xdp: run generic XDP on frags with a copy of the rxq info
+Date: Tue, 29 Dec 2026 10:41:12 +0100
+Message-ID: <20261229094117.425334-2-sst@poczta.fm>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20261229094117.425334-1-sst@poczta.fm>
+References: <20261229094117.425334-1-sst@poczta.fm>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -75,101 +92,87 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-From: <shao.mingyin@zte.com.cn>
-To: <viro@zeniv.linux.org.uk>, <brauner@kernel.org>,
-        <linux-fsdevel@vger.kernel.org>
-Cc: <jack@suse.cz>, <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
-Subject: =?UTF-8?B?W1BBVENIXSBmczogYWNjZXB0IE9fUEFUSCBmZHMgaW4gZmlsZV9nZXRhdHRyKCkgYW5kIGZpbGVfc2V0YXR0cigp?=
-Content-Type: text/plain;
-	charset="UTF-8"
-X-MAIL:mse-fl1.zte.com.cn 6BT9YmWo057353
-X-TLS: YES
-X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
-X-SOURCE-IP: 192.168.251.13 unknown Tue, 29 Dec 2026 17:35:05 +0800
-X-CLEAN: YES
-X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B337EC9.002/4jz7N95GZCz4yjjP
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=poczta.fm; s=dk;
+	t=1798537288; bh=312f1FkAK0yWZRgH5LNqORzaLuV81dm9nghtkFF6nPU=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version;
+	b=vv7Ly9tJ4lowImzfNBMJNJeTniXkdvYFxfcQKWjrCZ2Es7KyA+jGpnJIDjrHL1AUS
+	 sW7nHc8NYwP7ncaD0jAelQobDWkYQWaPqz2wDQizQ0DnOFeXHi1UAVW6AwqgwqD+5J
+	 B6Jf9lL+OuFrIltJj1h8eMT3Wwht5qAu7seom+i4=
 
-From: Shao Mingyin <shao.mingyin@zte.com.cn>
+Since commit e6d5dbdd20aa ("xdp: add multi-buff support for xdp running
+in generic mode") generic XDP copies a non-linear skb into page_pool
+memory with skb_pp_cow_data() and gives the program its frags. The
+program still runs with the rxq info of the device queue,
+dev->_rx[i].xdp_rxq, which never has a memory model, so its mem type is
+MEM_TYPE_PAGE_SHARED. When the program shrinks a frag away with
+bpf_xdp_adjust_tail(), xdp_buff_shrink_data() frees the page_pool page
+with page_frag_free():
 
-fs: accept O_PATH fds in file_getattr() and file_setattr()
+  BUG: Bad page state in process ping  pfn:1f3ae
+  page dumped because: page_pool leak
 
-file_getattr() and file_setattr() support AT_EMPTY_PATH with an empty or
-NULL pathname.  With AT_EMPTY_PATH and a non-negative dirfd, an empty or
-NULL pathname takes a fast path that fetches the file with fdget()
-through CLASS(fd), which returns an empty fd for O_PATH descriptors.
-They therefore fail with -EBADF even though dirfd refers to the target
-file.
+and a later free of the same page can hit VM_BUG_ON_PAGE() in
+page_frag_free().
 
-Other *at() system calls that accept AT_EMPTY_PATH, such as statx(),
-fchmodat2(), and utimensat(), accept O_PATH file descriptors when called
-with an empty pathname and AT_EMPTY_PATH.  The file_getattr(2) man page
-also documents that with AT_EMPTY_PATH dirfd can refer to any type of
-file, not just a directory.  O_PATH descriptors let callers refer to
-files by path without opening them for read or write, which is
-sufficient for the fileattr operations.
+The mem type cannot be set in dev->_rx[i].xdp_rxq: it is shared by all
+CPUs that receive on that queue and by BPF_PROG_TEST_RUN, which borrows
+the rxq info of lo's queue 0. For a non-linear skb, run the program with
+a copy of the rxq info on the stack that says MEM_TYPE_PAGE_POOL. The
+frags of such an skb always come from skb_pp_cow_data(): when the copy
+is not possible, the skb is linearized instead. The program cannot free
+the head, so its memory does not matter here. The copy goes out of scope
+when the function returns, so point xdp->rxq back to the device rxq info
+after the program ran.
 
-Use fdget_raw() via CLASS(fd_raw) for the AT_EMPTY_PATH fast path in both
-syscalls, so an O_PATH descriptor reaches the existing fileattr
-operations.  The descriptor already carries a valid path reference, and
-file_setattr() still performs the usual mount write-access and inode
-permission checks.  Behavior for non-O_PATH descriptors and for pathname
-lookups is unchanged.
-
-Fixes: be7efb2d20d6 ("fs: introduce file_getattr and file_setattr syscalls")
-Cc: stable@vger.kernel.org # v6.17+
-Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
+Fixes: e6d5dbdd20aa ("xdp: add multi-buff support for xdp running in generic mode")
+Reported-by: syzbot+ff145014d6b0ce64a173@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=ff145014d6b0ce64a173
+Reported-by: syzbot+237bbeed8dfe0699b7f5@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=237bbeed8dfe0699b7f5
+Suggested-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://lore.kernel.org/all/DN3QVHST3PUQ.3NINFUW0FL9IW@gmail.com/
+Cc: <stable@vger.kernel.org>
+Signed-off-by: Slawomir Stepien <sst@poczta.fm>
 ---
-On ext4, the test clears NODUMP by pathname and opens the file with
-O_PATH.  It uses AT_EMPTY_PATH for both the empty string and NULL.
+ net/core/dev.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-It first reads the flags with the O_PATH fd and a regular fd, then tries
-to set NODUMP with the O_PATH fd and an empty string.  It reads the
-flags back through the regular fd and then through the O_PATH fd with
-NULL.  It clears NODUMP by pathname again before trying to set it with
-NULL.  It then reads the flags using an O_PATH directory fd and a
-relative pathname.  An invalid fd 999 is checked for both get and set,
-and file_setattr() is repeated on a read-only remount.
-
-On the read-only remount, the unpatched kernel returns -EBADF before
-reaching the mount write check.  Neither run produced a warning or oops.
-
-                                 unpatched                    patched
-  getattr, O_PATH + ""           -1, errno 9                  0, xflags 0x0
-  getattr, regular fd            0, xflags 0x0                0, xflags 0x0
-  setattr, O_PATH + ""           -1, errno 9                  0
-  readback, regular fd           0x0                          0x80 (NODUMP)
-  getattr, O_PATH + NULL         -1, errno 9                  0, xflags 0x80
-  setattr, O_PATH + NULL         -1, errno 9                  0
-  getattr, O_PATH dirfd + path   0, xflags 0x0                0, xflags 0x80
-  invalid fd get / set           -1, errno 9 / -1, errno 9    -1, errno 9 / -1, errno 9
-  setattr on read-only mount     -1, errno 9                  -1, errno 30 (EROFS)
-
- fs/file_attr.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/fs/file_attr.c b/fs/file_attr.c
-index 3b249a0a6b36..c1874dc15806 100644
---- a/fs/file_attr.c
-+++ b/fs/file_attr.c
-@@ -403,7 +403,7 @@ SYSCALL_DEFINE5(file_getattr, int, dfd, const char __user *, filename,
+diff --git a/net/core/dev.c b/net/core/dev.c
+index c28fc8e415ed..bd48bd9f3682 100644
+--- a/net/core/dev.c
++++ b/net/core/dev.c
+@@ -5711,6 +5711,7 @@ u32 bpf_prog_run_generic_xdp(struct sk_buff *skb, struct xdp_buff *xdp,
+ 	void *orig_data, *orig_data_end, *hard_start;
+ 	struct netdev_rx_queue *rxqueue;
+ 	bool orig_bcast, orig_host;
++	struct xdp_rxq_info rxq;
+ 	u32 mac_len, frame_sz;
+ 	__be16 orig_eth_type;
+ 	struct ethhdr *eth;
+@@ -5734,6 +5735,13 @@ u32 bpf_prog_run_generic_xdp(struct sk_buff *skb, struct xdp_buff *xdp,
+ 	if (skb_is_nonlinear(skb)) {
+ 		skb_shinfo(skb)->xdp_frags_size = skb->data_len;
+ 		xdp_buff_set_frags_flag(xdp);
++		/*
++		 * The frags came from skb_pp_cow_data(). xdp_rxq is shared
++		 * with other CPUs and with BPF_PROG_TEST_RUN, so use a copy.
++		 */
++		rxq = rxqueue->xdp_rxq;
++		rxq.mem.type = MEM_TYPE_PAGE_POOL;
++		xdp->rxq = &rxq;
+ 	} else {
+ 		xdp_buff_clear_frags_flag(xdp);
+ 	}
+@@ -5746,6 +5754,7 @@ u32 bpf_prog_run_generic_xdp(struct sk_buff *skb, struct xdp_buff *xdp,
+ 	orig_eth_type = eth->h_proto;
  
- 	CLASS(filename_maybe_null, name)(filename, at_flags);
- 	if (!name && dfd >= 0) {
--		CLASS(fd, f)(dfd);
-+		CLASS(fd_raw, f)(dfd);
- 		if (fd_empty(f))
- 			return -EBADF;
+ 	act = bpf_prog_run_xdp(xdp_prog, xdp);
++	xdp->rxq = &rxqueue->xdp_rxq;
  
-@@ -465,7 +465,7 @@ SYSCALL_DEFINE5(file_setattr, int, dfd, const char __user *, filename,
- 
- 	CLASS(filename_maybe_null, name)(filename, at_flags);
- 	if (!name && dfd >= 0) {
--		CLASS(fd, f)(dfd);
-+		CLASS(fd_raw, f)(dfd);
- 		if (fd_empty(f))
- 			return -EBADF;
- 
+ 	/* check if bpf_xdp_adjust_head was used */
+ 	off = xdp->data - orig_data;
 -- 
-2.43.0
+2.98.0
+
