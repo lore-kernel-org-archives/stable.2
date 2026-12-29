@@ -1,102 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.182
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798555389;
-	b=ozFY3ohD6OYEz5LYXLDwJD0lxKbJP37pcSWDo5SYGG6Kd4tzcsy8kzUdebD1hKBMZdhK
-	 3JpAjkNJfsIM9t47KPXEUiaNo3YTIUXODLAYvkPIen340wFq/uZRLAiUl7jf/uOgbDfm/
-	 dw3F8ufbQBZkIDHeyaYkF0m+J0n1N6YVM4/rh9tQiU9FWVPuxraesYVjzV6dll21tdveB
-	 QC1KnAPxsr1TGkav/kAQUBHvtCdOFf9qo5au5v7r3dwYZmPPKtAjxaUec+ltlDV0OB22W
-	 g+fJivvyIZchgOuS11oDkW1nCoETVOxPhmplzVZ73v3Qgj2ScoOfnoob7R6YlbidfMw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798555389;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=15E4mTqiG/1BSEgiYcrdabx6aeXL+l2h84W62XghSfU=;
-	b=UGm+QlT4nrXiKr96+pdfzu5yHndb2Yjm2Y3jG00pc8h/geRdf01fkZlXQ4BorffC9a0N
-	 e3zW8JjevJBuxtdImS0MtwOgYHNyf14Ir7c4sZC1KpB8dDBaFTgnLmtsxlVDQwA3MaZdW
-	 AR0Re7jNhzsKmYjyIxsBXEGuFZdch+kyR7Wa3mqNz5BsTwiJ3LSj6azY2r4nva/DK312Q
-	 LVfz7AR117PdU4f6BoAXc1FxHGCsbybwOW0Zk1l+LZP6HG10wDE4frwXxJAit1a3EHOPi
-	 oCINJkUeF8UvFkvkETMQ6ThHJyuRPevgruVxBWiCduCBdYx8FXc1hdIsUf8MJEDF/Yg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZrESTkpV;
-	arc=none smtp.remote-ip=209.85.215.182
-Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798555388;
+	b=D8Je2cJw9i4D/mt2GqjMVLFJgf0GXhfmpP4ccXCuGG0cM4NUaLJPyGN6O2Xn8pV33BRu
+	 BlXBHQuV8YKh4n+9HQJxJAzMq7l/ffM1pmrXXqYaKGGrpzXB3cLjn5wUWQL/gBbigSpem
+	 SM16VD2q2uJMpzqJ6rrYzL29dxNIp1f3y3gRwu7Pcp0xiwZcnyiSo9E0kfp42x3Q/+/H6
+	 CJm2kUxp/Dbjs8rTAGrnJLLd3dUnLG0QgfVa6ZfoJQagrOueSnIB7dvECIAgzCkmLHV3C
+	 oZXQaBAIBMllLp7JfWkkzzgTKfHGuOH+XWD9+TXOsXG2laA0NmXdlTTQ3JhAYvvOmIQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798555388;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=PhOxxqEJHFktTqK1lK9CQuGpqGFmBZp8uFN1nUMVzv4=;
+	b=PlKYy3BRI4jFNc07WEzzb8emM4lMjas6n9Pcl5baEUgFzR3+WRL33+FPbIp3tYPZw2j6
+	 RCrSt+95Smpf3s07Qgzah+QiXMgz15TZbEU9DgqaIWPBQKuXcW/qNqRFvUIoKaVCgPtKc
+	 fPOw7MC0UqiaYsxcyTp9AxLCtwybgPzjK4ypMiwKtMafozS/pIoaBgsiq779yOtt8iYI3
+	 Qkcy3sequ4LwiX6AxYc8Vs+NHdN3hP496mCoEFU+hdUsS5XR0lWtmNZD5LfDcTD/IZ8PN
+	 PL8+Pv0zvpPK+p0cj88NGvCQgI7/23EIPrF6iyMraU3l28yyMqgd5O6RNvWP3nzAB0g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KRHFuqF4;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C47A4606A692;
+	Tue, 29 Dec 2026 14:43:08 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KRHFuqF4
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798555388;
+	b=hUl/epOUDrhaX7XXutLup6vXi26tkS8KrC+IxdU6Qds/L+Na/HSbpKleb+De9jBO8qFP
+	 IjsRc1XaxfJtuq2usbUU4U2fJRo6T5/M5veNR/FkoPzQo5ci1cYYFXlC9bffM8mzhl8Vg
+	 3z5U3MoJ2izYyM9HTiv9PqXkXbnQ4Lg4fvtWTyz3st5pEt45TQuo+Umk1jT6egYB1ysmx
+	 066syCLlIj0CQfodEKv4WD+4e7EGatIThxaXap06OVR6jGrugo9CHWMGTi9AHltkcd/IX
+	 KXyqXu4WLzLSvgEmVAyud1FFDtT6f7fDwe2unnibYZyjoCxgmWlBd/GcHDql723udRg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798555388;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=PhOxxqEJHFktTqK1lK9CQuGpqGFmBZp8uFN1nUMVzv4=;
+	b=ASHzQz7xHJLocfXxm6ndOEbLItRpdBtkTbSwK8ODL6Fg8vQp9JcgU5DjuUASKBDOAU5b
+	 3Y3LDur6BsJVSG+Xr/qV1H1M0e3lxE2IF1rJMrE4rHpyL3J5BLGpnefDI4SlFdG5I1ciN
+	 6b0QCSkqLxACDdzA+fl0R1diV2IgQxewlKyvH50UfZLeEF6eaSZuWubInMHXcEJKj229Z
+	 79JlIfT/paexjnJAYn03+Z1nNze5Kkbsvlb02LLAHq4TtHkgBfG4GD7ZrG1ohGHMKSAEN
+	 WspV67OYgF4JxEJqCdjzroa0+Cwob6UzoGwOCqzKelbrWenZNGcHSvjUHbwS/045TzQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07CAE606A335
-	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 14:43:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07CAE606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZrESTkpV
-Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-ce1a6b24b52so3382112a12.3
-        for <stable@vger.kernel.org>; Tue, 29 Dec 2026 06:43:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798555387; x=1799160187; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=15E4mTqiG/1BSEgiYcrdabx6aeXL+l2h84W62XghSfU=;
-        b=ZrESTkpVMC+N3dMIOoeXjMTRQtCy+Dsxtl4cJCYsPrdtsG/VEw/E3PrP0fN4PHBaBg
-         C5BRpJAIlAg58acQoRELS8JKkm1EyOw83qEjuA2WV8a11flrmidS6tqqcC8gCBcYTsk2
-         CVpoRczOS5YNobJ+uopu++P0TZ41bTVX0bMMRMqclbsQBCwIA0h3WAwrWM07UFACC9Wh
-         SnSc3YvmWYe9fKsQnmEBonLcNalIxJPTIfy5/6YEXwz4WuB49JlpO0KqpgWdYIiQWXRj
-         YbdTO26dEpN2OIVz7OKC69NXBSx5DpPvWE7LWvHDkmcTUKbQ3nvus1ZJ1DIHdC39z7aR
-         O+8A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798555387; x=1799160187;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=15E4mTqiG/1BSEgiYcrdabx6aeXL+l2h84W62XghSfU=;
-        b=zs83V062gEpQ3aofyp8t4ulVOCslj2rZe0KJHQqnIoj3d1P4hdDxEjZrc/23KwxbMa
-         P25cwG/EO0asXJHxoNlDs+k+5sM6QTWJUrFSAUPjR2B9C2JsKbiBQuKWQrdJD5o9UY1+
-         5psQNbJTongHtcRRrg28Cq3dU6SE+KrlKyRLfZRsBMOEx5o8nhiNjfKhayZiQ67qO1gF
-         xboraHyGBrqzL5KHkVuhYJyG/w+GPz0vrsYbs7ihh2sSHt2643411ry0Vp86bLh82p8+
-         rdoFi/YjfHjrYHAWcTt+UCFd6K9ObDulWdCzdkYabiR5np4dluSNqRxVe2zR41ImkVPv
-         tj5A==
-X-Forwarded-Encrypted: i=1; AL+hErFBgDhF92VyxWjz9JuA1ZGlS7t7VWgEgmYOOaVfYfMHtXVMXVGf6czMJ9lb4B2Y8NhCpzxJ+fY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uET86FWTY3CM//nUDJv91geACk7rGiLUBaANSefN1hMXa9+qCra
-	NIBy7W8Gg0SjMIITig2XWMxMXyC0vIpRMWeBgiAuL4wy1rbqjGhacEEm
-X-Gm-Gg: AZFdTZeK1nW8b8D7dnYiYlAmTqmnaULXaOP2SxNp9g8rd2BPjc0K+5ZEFiT5oEK3BMM
-	G5ZRWgASbxX45mVU1rQw1Wy7+h3+44xrcKRKS8AXNPKP57nx+uRzYmCYtLJZnKF5/GsGPGyO9HN
-	ESXoPJ6dguVh8C3AvBUAYRXxvYlTk8DvyW4gq6svd2tbmm4ye2r+l1p/u63jt1Mnc8uqUuqEFV2
-	dRpTBVDAFtMvf5QFVy2lXmj+iZBomMzWjBDu75vwwmLX6H6WRQaB+QWLzlRVn7kUtVfUvO09dtl
-	OWKWed7qhU+DzFPg1UzqJo7i6Xlbstf8I9JmbdLbVXX+C3RvS0kgJ1TfgIJUaeXpvePlnKH1oZ1
-	wpindBZn8c2nehLuy02DJrcCXY4Mwen6IDhYr3/xAyoc2MKjaGPCJpcyFsgQoeCF6Evj2tMAeJj
-	mru3Dj6qx+zw1r17U3VIcKtNUmYWxartxH6ZSeuUC2N2Zs+Fj2KpG2Y2Q3BFcEsrwOp62acNEi3
-	XtEFH55ydWFrXBJC7DoCLN6lmrESQjO3CRzWb0LwIJ7H2N2fAYAvYuR5EruwwTziWY3zWliqMDJ
-	SUwv2H9CsdY2D93e96D6nTbG41P14dZYQJEFUXp+nXi7xDIqEJgkhL+KrMKbd1VD6ug++zuR0P9
-	rLSlyZmTJM4Eulrx+uhXsWyw+4FSRFmC+Zv34LohnI6Hb56tKATdghio=
-X-Received: by 2002:a17:90a:e7cf:b0:3b9:bbb6:ba56 with SMTP id 98e67ed59e1d1-3bbbb452e45mr17862387a91.27.1798555386758;
-        Tue, 29 Dec 2026 06:43:06 -0800 (PST)
-Received: from Dangel ([119.67.6.144])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d143adcsm21343328a12.14.2026.12.29.06.43.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 06:43:06 -0800 (PST)
-From: Hyeonwoo So <sid753855@gmail.com>
-To: 3chas3@gmail.com,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com
-Cc: horms@kernel.org,
-	linux-atm-general@lists.sourceforge.net,
-	netdev@vger.kernel.org,
-	stable@vger.kernel.org,
-	sid753855@gmail.com
-Subject: [PATCH net v3] atm: fix use-after-free in atm_pop_raw() and vcc_destroy_socket()
-Date: Tue, 29 Dec 2026 23:42:44 +0900
-Message-ID: <20261229144244.590-1-sid753855@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261222073241.492-1-sid753855@gmail.com>
-References: <20261222073241.492-1-sid753855@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id E1C351F000DE;
+	Tue, 29 Dec 2026 14:43:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798555388;
+	bh=PhOxxqEJHFktTqK1lK9CQuGpqGFmBZp8uFN1nUMVzv4=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=KRHFuqF4U5qRrlD4aSSwhGUWgvRUfNaDLKcx+JVNTAVrNEg4vtINHU3AhXE2JAkIW
+	 7k8kGendmBKxUY91+qst4qGqfiUm4HFNzeezPefMlUdPfNHWgxr/ZrCBYzsQ0xFvuO
+	 CDajNRJrqYnY8eO/ctDFKQetcBWehbio73wOCXV1xieHUC7Y/4wnPqeKbuLXIMmuww
+	 gxs1Oi8+CiOJR2Q+bkzuR854yIleoFcxHFpz826i+rzudpb2ihaSyN1LRB86rtftR9
+	 xuXLMkCQEZTQLdGUy50/2KlmA4Uo34n1qFSBNI3d2H48N6G8/E1t2QrGsArhOFgupQ
+	 29bqg9mp2dMGw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 6D854586F4;
+	Tue, 29 Dec 2026 14:43:07 +0000 (UTC)
+From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
+Date: Tue, 29 Dec 2026 14:43:02 +0000
+Subject: [PATCH net v2 2/2] ppp: fix use-after-free of the multilink queue
+ head
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -106,93 +83,77 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261229-ppp-mp-v2-2-1c8347fdf5d7@jamessawyer.co.uk>
+References: <20261229-ppp-mp-v2-0-1c8347fdf5d7@jamessawyer.co.uk>
+In-Reply-To: <20261229-ppp-mp-v2-0-1c8347fdf5d7@jamessawyer.co.uk>
+To: Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Paul Mackerras <paulus@ozlabs.org>
+Cc: Qingfang Deng <qingfang.deng@linux.dev>, linux-ppp@vger.kernel.org, 
+ netdev@vger.kernel.org, stable@vger.kernel.org, 
+ Sashiko <sashiko-bot@kernel.org>, James Sawyer <james@jamessawyer.co.uk>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798555385; l=1754;
+ i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
+ bh=9qcfWbb0HP/vsZY2n/cXNSl4ZXsNvlKt4djn32e1uB0=;
+ b=HwznxflfpEMCI3KJYcWrGNawBZJBceGCXu7hZ4MoN2n0I2BfZ8dz4txzT5cN/vjkfu/bx6IfR
+ HfQe1kYpVC7CZC1VqS0fHIKX9EHyv6FdnLBbRPH+7C8CXW3Bd00cA8P
+X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
+ pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
+X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
+ auth_id=1733
+X-Original-From: James Sawyer <james@jamessawyer.co.uk>
+Reply-To: james@jamessawyer.co.uk
+Content-Transfer-Encoding: 7bit
 
-vcc_destroy_socket() does not call sock_orphan(), so sk->sk_wq
-remains set after the socket inode is freed.  When a driver calls
-vcc->pop() after vcc_release() has completed (e.g. solos-pci
-pclose() failing its allocation or timing out with a TX skb still
-in card->tx_skb[]), atm_pop_raw() dereferences the stale sk->sk_wq
-through sk->sk_write_space(), causing a slab-use-after-free.
+From: James Sawyer <james@jamessawyer.co.uk>
 
-Additionally, an in-flight TX skb only pins the struct sock through
-sk_wmem_alloc, not sk_refcnt.  After vcc_release() -> sock_put()
-drops sk_refcnt to zero, sk_free() decrements the sk_wmem_alloc
-bias and defers __sk_free() to whoever drops the last wmem unit.
-But atm_return_tx() just passes the "reached zero" result to
-WARN_ON_ONCE and never calls __sk_free(), so the struct sock leaks
-when a TX completion arrives after close.
+When ppp_mp_reconstruct() finds a fragment with a sequence number before
+the expected one, it frees the fragment and continues. If that fragment
+is the first on the queue, head still points to it. head is then
+dereferenced when a later fragment completes a packet.
 
-Fix both issues:
+A PPP peer can cause this with a duplicate sequence number when the
+bundle has two channels:
 
-1. Add sock_orphan() in vcc_destroy_socket() after vcc_remove_socket()
-   to set SOCK_DEAD and clear sk->sk_wq before the socket inode is
-   freed.
+  ppp0: ppp_mp_reconstruct bad seq 2 < 3
+  BUG: KASAN: slab-use-after-free in ppp_input+0xa18/0xec0
+  Read of size 1 at addr ffff888001b05b6c by task python3/231
 
-2. Rewrite atm_pop_raw() to follow the sock_wfree() pattern from
-   net/core/sock.c.  When SOCK_DEAD is set, drop the full wmem charge
-   and call __sk_free() if wmem reaches zero.  Otherwise, hold back
-   one unit of sk_wmem_alloc across the sk_write_space() callback to
-   prevent __sk_free() from running concurrently, then drop the last
-   unit and call __sk_free() if needed.
+ppp_mp_reconstruct() is inlined in ppp_input() here. The kernel panicked
+right after these reports in both test runs. With this patch it survives
+the same fragments and delivers the packets that follow.
 
-Tested on v7.4.0+ with KASAN enabled.
-This was found with AI assistance.
+Move head to the new start of the queue before freeing the fragment.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+The fix was written and tested with AI assistance (Claude).
+
+Fixes: d52344a7ae8a ("ppp: Use SKB queue abstraction interfaces in fragment processing.")
 Cc: stable@vger.kernel.org
-Signed-off-by: Hyeonwoo So <sid753855@gmail.com>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/netdev/179844971018.179043.15342045624587635919@kernel.org/
+Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
 ---
- net/atm/common.c |  1 +
- net/atm/raw.c    | 19 +++++++++++++++++--
- 2 files changed, 18 insertions(+), 2 deletions(-)
+ drivers/net/ppp/ppp_generic.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/net/atm/common.c b/net/atm/common.c
-index 81195727fa1..488d309b481 100644
---- a/net/atm/common.c
-+++ b/net/atm/common.c
-@@ -190,6 +190,7 @@ static void vcc_destroy_socket(struct sock *sk)
- 	}
- 
- 	vcc_remove_socket(sk);
-+	sock_orphan(sk);
- }
- 
- int vcc_release(struct socket *sock)
-diff --git a/net/atm/raw.c b/net/atm/raw.c
-index 87d136c7554..936271591a9 100644
---- a/net/atm/raw.c
-+++ b/net/atm/raw.c
-@@ -33,12 +33,27 @@ static void atm_push_raw(struct atm_vcc *vcc, struct sk_buff *skb)
- static void atm_pop_raw(struct atm_vcc *vcc, struct sk_buff *skb)
- {
- 	struct sock *sk = sk_atm(vcc);
-+	unsigned int len = ATM_SKB(skb)->acct_truesize;
- 
- 	pr_debug("(%d) %d -= %d\n",
--		 vcc->vci, sk_wmem_alloc_get(sk), ATM_SKB(skb)->acct_truesize);
--	atm_return_tx(vcc, skb);
-+		 vcc->vci, sk_wmem_alloc_get(sk), len);
- 	dev_kfree_skb_any(skb);
-+
-+	if (sock_flag(sk, SOCK_DEAD)) {
-+		if (refcount_sub_and_test(len, &sk->sk_wmem_alloc))
-+			__sk_free(sk);
-+		return;
-+	}
-+
-+	/*
-+	 * Keep one unit of sk_wmem_alloc so that __sk_free() cannot
-+	 * run until after the sk_write_space() callback returns,
-+	 * following the same pattern as sock_wfree().
-+	 */
-+	WARN_ON_ONCE(refcount_sub_and_test(len - 1, &sk->sk_wmem_alloc));
- 	sk->sk_write_space(sk);
-+	if (refcount_sub_and_test(1, &sk->sk_wmem_alloc))
-+		__sk_free(sk);
- }
- 
- static int atm_send_aal0(struct atm_vcc *vcc, struct sk_buff *skb)
+diff --git a/drivers/net/ppp/ppp_generic.c b/drivers/net/ppp/ppp_generic.c
+index 5264bc6f17a7..d05c03222971 100644
+--- a/drivers/net/ppp/ppp_generic.c
++++ b/drivers/net/ppp/ppp_generic.c
+@@ -2852,6 +2852,8 @@ ppp_mp_reconstruct(struct ppp *ppp)
+ 			netdev_err(dev, "ppp_mp_reconstruct bad seq %u < %u\n",
+ 				   PPP_MP_CB(p)->sequence, seq);
+ 			__skb_unlink(p, list);
++			if (p == head)
++				head = skb_peek(list);
+ 			kfree_skb(p);
+ 			continue;
+ 		}
+
 -- 
-2.53.0
+2.98.0
+
 
