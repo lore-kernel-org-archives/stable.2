@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798509117;
-	b=jG7Mj/p3GXpeSrFFnlnlgJXpCTQ+ENEIfxrCt1qDN+y77cLt+HElVMpcIB63ps72q4qw
-	 AOJS4K79dCtcJZ0Xv5Hi79mC2zkmWw4otWMEeOjJPbg1lAExOqEXorhChlgLD/iC6m8EO
-	 4aABNld4JgBHLeDPcxCWdpOWLcbC5rGzS0CxkRonkgWEXMWcULFRJzbfQWcYPIeqYW7Ya
-	 PwUYGqv8hJ4STbndE82UUSORPRehXpKmLJMlgfPlrW3mVx7tbaRXkN/kYbdifocRDMSiq
-	 MOaWYDuw6SkmJuK0jXL9+t2UrxrHLEYP5GaTl/GWe6C4aUwypgCaiY4rKsepYhVEf0g==
+	t=1798509120;
+	b=zqpqGGIszXjTQP+nZJRZ2NtsNvlWLUFgTLSz9JW6clEf6SJfnWX6+Gq3VWLBpx/01fbh
+	 zJch+ZZz9c7W0gbtBp/fMIVPCidxBN+eNdqOC72GCek/O0E0kL4tLaQ5xl7BxniFOzrxd
+	 CygOMItlWjPJ4tgl4l4Fwks0N+OL9MQ61xvNpyZo6n3cTNypJ5LEs0j64Op5YtBuGw673
+	 eyFZ1BBjWFLRWfLkPxq3vyCwLATqCCutPIlWzK+HNswwHa70FK1GJWHB2CSM+O26kdpVx
+	 +SV3s2U9kA7AHkE1BGj46P8RxhN7GvcfywYCiPU6cmD6yGLrX5tBhF7ccft6hTbpxxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798509117;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798509120;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=uymdeipPdqXuKn7vekl3G10LpUIRkwtAmrJcWW44rho=;
-	b=0ByLyMf8Ay+a2qf+TLVYcXvqn0Bj5yaePWag+vYT2pzR2bUzd9wUW9jTtOuRMLMgpriU
-	 /STxUn4YfcSjM51scW2eJMXB9+F5pP9orPA9HDMumctzuYxXHIL7lSMxe6gyGePq9qY/G
-	 eTduRqDTSXL8ZM6B1CbMNH9LgDAprPYYZ1cBK0LVb3lvQ3TqzSPBFti414afloK5zoMo4
-	 6JRorpGXjKLMBnSp7/d0X3h7FqRnruFBoaBKixuFYz6+fbSwO7UO43KJfWnVNouoeJlG7
-	 fiShYZhul1xn5x6REvgWpYROKHkH7CvcaCyKrTKnnrzy+cvWVYCh3VOPUR6aDRst3aw==
+	bh=VFdcTKcCeNwvLMDj3DAnuppA1lD1Uubdbt/i4f+G3Jc=;
+	b=xkdar22NmKXAyIIVUZOPD4Uh4hqrOY5jJJ5DvRmUwSrrGcCX18qPwIaOCNZktj2A0fdL
+	 915BVMF/kyL/21KxvenZnOMxVwtNOIO8+E3h8PAE8kzcwppGDMQrFZf6SR48ty1l/ZJgd
+	 +LNr9bUCxeU4JuzQCZqjMinZnGPQ1VHidccrVS7HPcvTs1P1X6c9blbKlWwc6R+ulSd8o
+	 d0LTZIu/uu+gQb6BnUIX9789w854gokqJLZFnWT0qdwUaaq2XexDPREYHz/1dxU25d4J6
+	 DgzNkuR5iOQZ0bMRAgUbFLMNWXB12E5ek/cIFiyjg5Wl8xUaIHga+EKEN0tnsUr7shA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ho4pgZWg;
-	arc=none smtp.remote-ip=209.85.216.51
-Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UfsPu3O8;
+	arc=none smtp.remote-ip=209.85.215.173
+Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54A2B606A31F
-	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 01:51:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54A2B606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FE08606A335
+	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 01:52:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FE08606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ho4pgZWg
-Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3bbce259cf9so2734236a91.1
-        for <stable@vger.kernel.org>; Mon, 28 Dec 2026 17:51:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UfsPu3O8
+Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-ce3cb325425so2272407a12.1
+        for <stable@vger.kernel.org>; Mon, 28 Dec 2026 17:52:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798509116; x=1799113916; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798509119; x=1799113919; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=uymdeipPdqXuKn7vekl3G10LpUIRkwtAmrJcWW44rho=;
-        b=Ho4pgZWgReKlSIUjwt3niWbo416cmq1+CpL7Nt4J813mXlXB8fFHzXlVA3W+DkcfsE
-         ZIIfYlLB5WFqsgmK96gsCXqU1v7p6j5SUOBBW6UyXq8T2yFVjSup+9A0sHhejfEpdm2D
-         bV0MQLaBXsQiL76HdYsmUxKRXStXzDXOehMYQ0Vds56+Nb3arYDvpSXpsKRYmdeNvfjj
-         ZW3TzkhCIr+ODTw9UjDZ+7dsfKm+I+kfmIFRdztG5WXVD/IYD9BvIXLJ2GQJOobmfppc
-         r+BBCUDH2FFn0aIyQqAigxAOwwtgGmNkLZJ09R2u67nDxzpyJpYKetXhe0TsFIq6V43G
-         S/sg==
+        bh=VFdcTKcCeNwvLMDj3DAnuppA1lD1Uubdbt/i4f+G3Jc=;
+        b=UfsPu3O8lRHghV2OgzqAL1ySP4pZEs/+ERfsaROHwfkxCGq5A3VkAmoKypz9gzuYFw
+         eRHPpN/TSZyQGnxbTeMD4SB/mJitmFQrbhYhb81iBNpsobOGSkvVOE7c+g+dp1osmO++
+         SCC1XuDj/yffDtiSBCFIJd5YELuvuMPToYuqq2IboGqHcLHLxep0pziGyuFEfzjTtDZg
+         ucy/Jtai68qLAFV7XOzg+0a6/iI3xpAvJWEnIJtxm8r0SDFrxqW8hGUMVkxi8Er/exrd
+         RIhSXGgkn9von3FBb83kpBNCj8sNCnhAu+vP4YA6Gl+SFfH24Cqp+nZ/xSjwxdc/E5SM
+         nd1g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798509116; x=1799113916;
+        d=1e100.net; s=20260707; t=1798509119; x=1799113919;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=uymdeipPdqXuKn7vekl3G10LpUIRkwtAmrJcWW44rho=;
-        b=Qn9LFUKBA6SAF6ae46SmfAb9iDZl9xV+YaqZtqu7OSCxyxO9g9kgzbiPcqLUarHwQ4
-         x5UVYfD6IWF9JWfHrvfS3blTwiocsSoVugl2SQwh0XbXpoVo0WPFxlKGp2dE5eGu4s8V
-         +KA/3AQlTWmg0yyS7tlbcn24SIs8OJqrPV/qK0/SfTJrBVY3qmUbz2axa4gGyz2uNxeL
-         pQB26awGY8XIjrz7q8UxoTY8be54qf0PpicxUSFzPkRbix6BmHqSEfjFj9nTPEkKiQH5
-         cnYvryDnMKbZP7EXBGbDc6r3pa0cjrFj+JtvCg47+qOGWTjmUgBy5hF7fjYlflcTF3fd
-         iRjA==
-X-Forwarded-Encrypted: i=1; AL+hErG3s8IxPkyxOAu4YVBH6QRXuTLIbmLW5BMtv2AqkeVdx3jANm2kDLf9NeIxsNelzZ2UzRBUZyk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFF/5aSLk6YcpiQKiLQH3+fSRV0JTr5M+em0rXd5ignx9Ya9YIM
-	/FqIovqpyKvTri4hnMRMtN1Ng5BltcjGxNlfvRx1XvIy2e1F6dpWWAxE5qSKMw==
-X-Gm-Gg: AZFdTZdRfdfpdIhlbkQJX2rFAIoD9h3TdigWG6AX5nE6gh+X/dIIYv+YnmcChr1NkKF
-	bE2apRiX7AVYtSYFTfFhypvPVKkoQhd2/xS8fVbu4moOcHNCNEmIPPRTu351w8wb6MFx/k/OY7n
-	kCGphrTCfHOQXDTByUR1xTOc87XSjhmhoBi5r5UoHejrFeg73RcvWWDYHr7JGWwS85mrsyehdg6
-	Dsrc46grM14FUXdis6sVm2o24H1T4oUja5pLCbc1aYcH5yhjDsQWahPI99AKx2E+8ofC0fakF94
-	1QJQ2cWC/6JVfUqflwOUxPV8RdoKAUJx79Wl7LgESan7GHcAwjUsOQ2MR7jlNaWwoajuJqGtuzu
-	Msb01VA8OGKpt+m/bSjRi0gCOPn1fKO7+BDyEi1rjFXGBi4vSlJLKwiL9kPRCSgeY2lrb9R/D7q
-	SvrcBEdm62WhIjPT3AmRz3egBQxBR3oIbTnptBUpg0+DaYKpAO2W0Em+LBlCWVZSGmaFf5O1cBt
-	7vk1z0DrSIJS4PPOcOYA9eSRS4jVjB8Esj9ln9Fp62ys+cXqiVXVBfEiioiDsTWNs3h+Y1w1m9d
-	xhxZTJfkDiYd2z4N+TeBbEWoihI45KSoN0RrgMz8wIh9eI9dhDLjGQnIZxmuVtQU
-X-Received: by 2002:a17:90b:28c6:b0:3b8:70b2:456f with SMTP id 98e67ed59e1d1-3bbbb6be043mr10661531a91.29.1798509115553;
-        Mon, 28 Dec 2026 17:51:55 -0800 (PST)
+        bh=VFdcTKcCeNwvLMDj3DAnuppA1lD1Uubdbt/i4f+G3Jc=;
+        b=szeQzGSJ9yF+PIlloRIk25dv8GeKtvhikGWuf8FyKIWGpjWVs0zRDv0/skUbwDdo0P
+         DUyF8KUJEak4+M2otImooAvI4xy233NNKeGo5oeDBckQ8xK67GSaLLt+uBy79xoin1hs
+         XIAwn5StJdRAJHWrCDjrwms2fBkhZLL4CktukyMciMDGD4F8UkRz6bpdpTobqZ6BxI34
+         i0Q0O6mL1rkXMtH0Fqoky3FkOTEoTpho3zhzYtpko57GV41oIHEIdv1eqpv9hmkoEtwl
+         axieVh6jjLZsiAeCurf0joFuDIAlRFj+ZoiO1aruyefXyKC/dy13RXhTepP6534DG7vy
+         kDTQ==
+X-Forwarded-Encrypted: i=1; AL+hErGwvZBYPzsP5Rg/YdednzXL6b1WPHPAfSCKeONrVGALdqpHuSkl+6KMtAbu79s7n4aav3z0rWI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHXcLRhD186brymMuFtFH3hXGdJNM02M8RmxOURdpHCn0j75X/n
+	6RHoL7kZXlIZ18d3WYtabvCGrn7UjJfBOnfmu9kp8595DEF18zO3kGMi
+X-Gm-Gg: AZFdTZfjxG7FCdordKhN7+h93T/L1CQbDQ095NO/UoOxsGQhB0OK0bE5BG37UH5mdtt
+	qYQSgqMY+5Husm1REQC7dC7DhaD+YTW5yD8dIDoDPY1kufdYKoUEId/flJcvChrdVzHzRVcoriq
+	x8MTRHb9zUeqMx9jHvQ/HqEMQ0JOyzGb3WEyu0vXdJZM/GslgYv+WRF3TEx4PXp2Y4++WPIZH+a
+	sg8hckzH9N824/2FCTT9kMiQ+LOldyJlrdN6rXDWepMOc39QtuiIGVePGeeG9bcK1IJn6iQP1wd
+	WiKt2AdFoiiBTtV74sVM2BSJ+hax+zx8L6SgQSXM6VtsOQ7wZT69yaE1K/GZ/l3VjqrxDtcFW+7
+	pEahm6++yodtesUwnmePwOOlkHVf+dDwFOiAMFpW/CKh04YrEFz/KOKU7bTk6c8JfVW/SPiSpzJ
+	zOuayVNsS+XNYphjh9/mI2HDnntajwbXDK8T+o3LcOrsWIYZ2FnkZ2a/62xI7iw0/pCFNsh8IxB
+	IUOhHTwi0aJz+bsFXr6N33njujREiTKrTcAKVEXMi2tyi72N8D1yNbZrAK3JJAJ5FqpQ/auuCjF
+	qfd6u8eGqQkxPZRpmJk6EF4IYn2K+V0gLitJv4aseJMr4zRYeyuosb/ozBrrLB02
+X-Received: by 2002:a17:90b:35c8:b0:3bb:ce1e:62cd with SMTP id 98e67ed59e1d1-3bbce1e63e7mr15930735a91.67.1798509119456;
+        Mon, 28 Dec 2026 17:51:59 -0800 (PST)
 Received: from WIN-3OK2JT0I48R ([124.56.48.153])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b98c4ed87bsm30327164a91.2.2026.12.28.17.51.52
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b98c4ed87bsm30327164a91.2.2026.12.28.17.51.55
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 17:51:55 -0800 (PST)
+        Mon, 28 Dec 2026 17:51:59 -0800 (PST)
 From: Minjun Choi <sbfmt06@gmail.com>
 To: Eric Dumazet <edumazet@kernel.org>,
 	David Ahern <dsahern@kernel.org>,
@@ -92,9 +92,9 @@ Cc: "David S . Miller" <davem@davemloft.net>,
 	netdev@vger.kernel.org,
 	Minjun Choi <sbfmt06@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH net 1/2] inet: frags: fix use-after-free of sockets in reassembly
-Date: Tue, 29 Dec 2026 10:51:44 +0900
-Message-ID: <20261229015145.221-2-sbfmt06@gmail.com>
+Subject: [PATCH net 2/2] ip: fix use-after-free of sockets when fragmenting a frag_list
+Date: Tue, 29 Dec 2026 10:51:45 +0900
+Message-ID: <20261229015145.221-3-sbfmt06@gmail.com>
 X-Mailer: git-send-email 2.56.1.windows.2
 In-Reply-To: <20261229015145.221-1-sbfmt06@gmail.com>
 References: <20261229015145.221-1-sbfmt06@gmail.com>
@@ -109,89 +109,70 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Since commit 18685451fc4e ("inet: inet_defrag: prevent sk release while
-still in use") the fragment that completes a packet keeps its socket. This
-only handles the destructors that is_skb_wmem() knows. When act_ct,
-openvswitch or netfilter reassemble a packet that comes from another
-device, there can be others:
+ip_do_fragment() and ip6_fragment() have a fast path for skbs with a
+frag_list. Each fragment gets the socket of the head and sock_wfree() as
+its destructor. This is only right if the truesize of the whole skb is
+charged to the socket. With netem it is not, because skb_orphan_partial()
+replaces the charge with a reference to the socket and sock_efree().
 
-- xsk_destruct_skb(), from AF_XDP copy mode through veth. If the first
-  fragment arrives last, it becomes the head and keeps its socket. The
-  destructor uncharges head->truesize, which now includes the other
-  fragments, but these were not charged. The socket is freed too early:
+A vrf with a netem qdisc passes such skbs to ip_do_fragment(). If the user
+has closed the socket by then, the first fragment drops the last reference
+and the others use the socket after it was freed:
 
-  BUG: KASAN: slab-use-after-free in xsk_destruct_skb+0x71f/0x970
-  Read of size 8 at addr ff11000008ad6568 by task ip/68
-   xsk_destruct_skb+0x71f/0x970
+  BUG: KASAN: slab-use-after-free in sock_wfree+0x70/0x580
+  Read of size 8 at addr ff110000069f4aa0 by task swapper/0/0
+   sock_wfree+0x70/0x580
    skb_release_head_state+0x72/0x2a0
    sk_skb_reason_drop+0xcc/0x430
-   __rtnl_unlock+0x8a/0xe0
+   ip_rcv_core+0x64b/0xd20
 
-- sock_efree(), from netem, see skb_orphan_partial(). If another fragment
-  arrives last, skb_morph() drops the reference to the socket, but a vrf
-  has already passed the socket to the output functions:
+An unprivileged user can do this in a user and network namespace, with one
+large UDP packet.
 
-  BUG: KASAN: slab-use-after-free in __ip_finish_output.part.0+0x505/0x5c0
-  Read of size 1 at addr ff110000082ea012 by task swapper/0/0
-   __ip_finish_output.part.0+0x505/0x5c0
-   ip_output+0x2a8/0x620
-   vrf_xmit+0xdcb/0x1690
-
-An unprivileged user can do both in a user and network namespace. The
-first also reaches the host from a container that only has CAP_NET_RAW,
-if the host sends the packets of the container through the ct action of
-openvswitch.
-
-Charge skbs with sock_efree() to their socket again, so that they are
-handled like the others. Orphan the rest, as ip_defrag() did before the
-commit above. xsk_destruct_skb() can't move to another head because it
-needs the shared info of its skb. AF_XDP sockets are freed after an RCU
-grace period, so callers that still use the socket are safe.
+Take the slow path for these skbs. It charges each fragment to the socket.
 
 The bug was found, and this fix and changelog were written, with the help
 of an AI assistant (Claude). It was tested in QEMU on x86-64, on mainline
-and 6.18.71.
+and 6.18.71. There, is_skb_wmem() is still in net/core/sock_destructor.h.
 
-Fixes: 18685451fc4e ("inet: inet_defrag: prevent sk release while still in use")
+Fixes: f6ba8d33cfbb ("netem: fix skb_orphan_partial()")
 Cc: stable@vger.kernel.org
 Signed-off-by: Minjun Choi <sbfmt06@gmail.com>
 ---
- net/ipv4/inet_fragment.c | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ net/ipv4/ip_output.c  | 4 ++++
+ net/ipv6/ip6_output.c | 4 ++++
+ 2 files changed, 8 insertions(+)
 
-diff --git a/net/ipv4/inet_fragment.c b/net/ipv4/inet_fragment.c
-index f809ba8b5f7..afe71b940ea 100644
---- a/net/ipv4/inet_fragment.c
-+++ b/net/ipv4/inet_fragment.c
-@@ -571,6 +571,16 @@ void *inet_frag_reasm_prepare(struct inet_frag_queue *q, struct sk_buff *skb,
- 	struct sock *sk = skb->sk;
- 	int delta;
+diff --git a/net/ipv4/ip_output.c b/net/ipv4/ip_output.c
+index cc192ced800..89fca30fd58 100644
+--- a/net/ipv4/ip_output.c
++++ b/net/ipv4/ip_output.c
+@@ -826,6 +826,10 @@ int ip_do_fragment(struct net *net, struct sock *sk, struct sk_buff *skb,
+ 		struct sk_buff *frag, *frag2;
+ 		unsigned int first_len = skb_pagelen(skb);
  
-+	if (sk && skb->destructor == sock_efree) {
-+		/* skb_orphan_partial() left a reference without a charge.
-+		 * Charge skb again, so that the code below keeps sk alive and
-+		 * ip_do_fragment() can use sock_wfree() for the fragments.
-+		 */
-+		refcount_add(skb->truesize, &sk->sk_wmem_alloc);
-+		skb->destructor = sock_wfree;
-+		sock_put(sk);
-+	}
++		/* sock_wfree() below needs a truesize that is charged to sk */
++		if (skb->sk && !is_skb_wmem(skb))
++			goto slow_path;
 +
- 	if (sk && is_skb_wmem(skb)) {
- 		/* skb->truesize is already charged to sk, and is part of
- 		 * q->truesize. inet_frag_reasm_finish() settles the charge.
-@@ -584,6 +594,11 @@ void *inet_frag_reasm_prepare(struct inet_frag_queue *q, struct sk_buff *skb,
- 		 */
- 		orig_truesize = skb->truesize;
- 		destructor = skb->destructor;
-+	} else {
-+		/* xsk_destruct_skb() uncharges skb->truesize too, but it also
-+		 * needs the shared info of skb, so it has to run now.
-+		 */
-+		skb_orphan(skb);
- 	}
+ 		if (first_len - hlen > mtu ||
+ 		    ((first_len - hlen) & 7) ||
+ 		    ip_is_fragment(iph) ||
+diff --git a/net/ipv6/ip6_output.c b/net/ipv6/ip6_output.c
+index 9efc336e3a0..b79d4921e45 100644
+--- a/net/ipv6/ip6_output.c
++++ b/net/ipv6/ip6_output.c
+@@ -965,6 +965,10 @@ int ip6_fragment(struct net *net, struct sock *sk, struct sk_buff *skb,
+ 		struct ip6_fraglist_iter iter;
+ 		struct sk_buff *frag2;
  
- 	if (head != skb) {
++		/* sock_wfree() below needs a truesize that is charged to sk */
++		if (skb->sk && !is_skb_wmem(skb))
++			goto slow_path;
++
+ 		if (first_len - hlen > mtu ||
+ 		    ((first_len - hlen) & 7) ||
+ 		    skb_cloned(skb) ||
 -- 
 2.43.0
 
