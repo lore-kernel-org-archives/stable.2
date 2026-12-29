@@ -1,96 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.225
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798515761;
-	b=UPU4Wi3d8z5+z04LNe8SyhE2suRRA7WRQAPYvPbIFdMxX4endvLZ/+zpFEHwk0gdk64k
-	 aFV9+r664xScONevlZKxkT2eh2LpU6ZVg2D1fwkQJre2+Dk1kh55Fz8mEcw6NzpFG3BVy
-	 byRviLRKVpxjiAlVgtJXAY0G4mu03BoysekY4xqhd4AcqiNzp7r64WCUcARCsvdQ02wan
-	 Ycsh2sZHdRf+EWw0wzbEfoE0Lzr1dk5Y9A7LJc087tP/M1T2OlIaQ69gUMQVmVQdtFQ6T
-	 6uSMiVTjsfvUiY1uCZRqorbvC/AJRH+vhFb0RuTUx8tpURIv/frpT+1ErN4tMr5s5kw==
+	t=1798516186;
+	b=vqb4syK/SQXSF3mDGTzAYPr1s18gaK8c6Kl4IZVGLUoFiVgW4u3gfB7WXO4aSjrhYORg
+	 sbaVFh3NePBEvrjtXGfT9D6Ex6hzpAujnuooHSxbmSePbT616i04u8yl3UHhubxU6tb7x
+	 KhhpkzBBVd6r1sy+Aej9adrcOud4yZbVGU9lVbJI7Q2Cd/tOtA2skD1CtJLkCBk7t6S8u
+	 HPKUy7dAUfT9Aj8dGdljMaUGyGDoQeydgCC2b2fHGWZXPmBlWT7V95A5Soh2SSuzekELi
+	 lk+YJgK9rPz+bM2Ss7+HP6wh3QxnK+bdI8UjG0Q4wWTU6HgGaydJjXF8y/vQFmSbwGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798515761;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=pRcaSjr4agexch7d0gwFrqXBPYLSxan0FAigVrgo75I=;
-	b=Oruz10cJLGlMrZ0hxvmYx2XfzZtRFNNxp6mUY1F1Iqe8wD7VfLpld4bmHW8TuAQEi7lg
-	 FSQ+8Q69Ol7Bm25mgqSkUvLQDzbXy6X44MZinAantJ7dhvDl5wjTpYAMZr60l7sekiRtY
-	 pkfE7Qv1/yMHMd1Evn/rkzzA8AmUbLMMjSKR3AVzUM9JIZfCUWxEqygYvc/KPwEAfkfX0
-	 cVRQCkA3uO8nR9tYA9O7nAUn1L9k/vUH1LVTnpVOhnQhSOwZ0Dno7JHDWgoIfqAZv7ONH
-	 W6xEJh5T5fb/VG3lKHl2HGv6xyTAAlYTQmgmo/ztIFxiH2sNfRU0sudL1AnYK5d2Y0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798516186;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
+	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-DetectorID-Processed;
+	bh=baTmBR0RUB6oS6EqN1U5FPzwYpqULlXQ6jWukIwgdEw=;
+	b=MXaCVi87V1nK1SUx+/9OXRa0/xWmyX0RRcRZJBiinD8aMIDCcdXkLy6+9feMWThLDBzj
+	 tPQTzfhfsbmBfdpupAP0ne8zsEeYqm9WrFnY6R+SX01LUI5p14EsZOlzNvWtlhYw66Ptw
+	 5vBIs8zCJMpK0Gtzowft4ixvzPDzS2bp6VtV0oMAfwaAEIQwXJJK3qHkx+OnHWtFK0Pct
+	 UZ5R0WwsUYsGCEcGjHH7dettw5fMxnaOKpdYUAf4VKwIUQAlES4V7qSyOOzJZ1F4Ap6Q1
+	 /Qrs5ay4q1leGlz6tSCk1c+8lBCYKMakVNN3jbRbvFaU8eZFn5R43ey5b1ZkztHrUew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rowland.harvard.edu;
-	spf=fail smtp.mailfrom=g.harvard.edu;
-	dkim=pass header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=cgWp1+MT;
-	arc=none smtp.remote-ip=209.85.160.179
-Received: from mail-qt1-f179.google.com (mail-qt1-f179.google.com [209.85.160.179])
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=TGxuooMh;
+	arc=none smtp.remote-ip=209.85.215.225
+Received: from mail-pg1-f225.google.com (mail-pg1-f225.google.com [209.85.215.225])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92BC4606A31F
-	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 03:42:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92BC4606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rowland.harvard.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=g.harvard.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B528606A31F
+	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 03:49:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B528606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=cgWp1+MT
-Received: by mail-qt1-f179.google.com with SMTP id d75a77b69052e-56225046fb7so21721401cf.3
-        for <stable@vger.kernel.org>; Mon, 28 Dec 2026 19:42:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=rowland.harvard.edu; s=google; t=1798515759; x=1799120559; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=pRcaSjr4agexch7d0gwFrqXBPYLSxan0FAigVrgo75I=;
-        b=cgWp1+MTTtY/EzX2+EibMwuEjxC2jHlNxlzA9M7e3OVlLOCUlEdVCeHSTdGuU+heOq
-         i02xHQaKblg+sXbZKO2f5gkyTu7ok6pjT+4cq2hu8a36A+iUyWHf6iCR2jkQuRiDXaFZ
-         mW5TSM7z70mzvoFwDQlcxtc4zQSPmNOtMUYDZj4XepAKdyeYe6xwnRZnVpffgLJm5k+/
-         AeHsBnrTAf/xJK085Tu/sI4OKx0r8xoupP7yp8LvstlJxK/TEjfmkltC0fJvXMRazqBp
-         ay4K4ea84PlWSL8Rv4smBJw2XvVS9PWL8VAB41OtL0E/xEtVuM6bOfCpaweLKyROiZOz
-         chZQ==
+	dkim=pass (1024-bit key, unprotected) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=TGxuooMh
+Received: by mail-pg1-f225.google.com with SMTP id 41be03b00d2f7-ce48a9322f6so843198a12.1
+        for <stable@vger.kernel.org>; Mon, 28 Dec 2026 19:49:45 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798515759; x=1799120559;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=1e100.net; s=20260707; t=1798516185; x=1799120985;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:dkim-signature:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=baTmBR0RUB6oS6EqN1U5FPzwYpqULlXQ6jWukIwgdEw=;
+        b=EiiMCYkou5GMdc0TTzUlrFYramRmcYXSGkbV0QZrwT0hlLyEEPsEeqUxhNf1ImIRIf
+         nxgkkujknRURUArQMhQKqDG1A2qx4pkUy8vQ1NrnQSFX6nP4Rzwez45C/tUjpTEbND2N
+         YsTsVC+PCDCN1QaD/KCu00qfnFLqCNhPXMpUFCM7C91JWyyRnETs3KZWiPIQarMlTrV5
+         HlRsm3zm+EhsnP985UX1na0wtlQq+4b+4FOEc8yRUhl7M8YFahqfWVkGGnQBTbgLi5uW
+         DKW54ycR+K7+cDqp5mB8OE4iQNUvd+cZ9gAJic65rOyxXrjIbp/k1twqdNN4XIM81oDW
+         xBFQ==
+X-Forwarded-Encrypted: i=1; AL+hErHt6pBAj4mxsotLrTxu/0C0lfI30e8vjcS0Jq2jtAMrrjKCetGkaISbMDeGaGyVVja5kMES3rU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFdo1gpa37WrkIkDQMxzW317qNyan+17uBzNZuL0Pqu4kEqD52P
+	QodllEBUL6zJclQyRtvEx3y+L70j77yHtkj3Cr+RpZSDrlZFIxha8S+vkjvlRuwq4lKdGz8xsM1
+	7FTEgGdLAC41lQ6WH5eZyPxu6LdXHPprsDCsPZUN8PNbyFsClz1ktN3SJ9c1h7On35887+cvSYe
+	0eQ16BLQX92vNhUNDzXq6v4pX9zPZVzBW1LpKu7ScCL8ZYlVOc4ghEY37ZMJXmyq9zPkQrPSJzP
+	OgzYYEKlucY1csg
+X-Gm-Gg: AZFdTZf/h7jbrSvMY6DRHveRUoceNtbuqzUU34e/k1cjt7KkAII1gdn/f4gquhpPsyY
+	v+PrZmETYlBixqPY+KosnpEGTHrxFE0vADUFDWII6kMukRnPhs2NAwMnyim/3rerpYxCOO7oDxv
+	Fg7DzYOncEizgvkodF8Ivamnc+9bfCPS6b5BzZW1NPtofjqmNpipj+zVH/fbXbj6bm6Eg2kXq7f
+	x+P9+TKaaYLCe5rNoCcckfkUVEQQy8wdSC6GgH95sA1q1S5xrrhjFlylu29Q8Y1Uzp4hJdUDDWb
+	AkfUu06QDS9NH8ek12ypMSbv4OMgpjo8W4lt/GejPVnovKzAWJ9RYN+T2UVApG11bDCn6IGyaSt
+	r1/qIf4oo9TSyrZ3+oKrsaX+QKeO+LXacNVlNl06ngCja6RRzs8JLlzf/UORhZR88On6GZoBa/B
+	xOsIhDd5FStyEUqtez0MyhEbGsKRx995W4sFc/QdKeXl1w+JJP
+X-Received: by 2002:a17:90b:4a46:b0:3ad:ce34:f63c with SMTP id 98e67ed59e1d1-3bbbb48d143mr18398998a91.30.1798516184713;
+        Mon, 28 Dec 2026 19:49:44 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-0.dlp.protect.broadcom.com. [144.49.247.0])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3bb65770ff3sm9858361a91.3.2026.12.28.19.49.44
+        for <stable@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Mon, 28 Dec 2026 19:49:44 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-341eff9e381so7070511eec.1
+        for <stable@vger.kernel.org>; Mon, 28 Dec 2026 19:49:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1798516183; x=1799120983; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=pRcaSjr4agexch7d0gwFrqXBPYLSxan0FAigVrgo75I=;
-        b=QX7f+KmoCwicV/A9eP4j6wxbrmWuNVY25ZbCjiVWLG3KhjWj5RHd1jp8dTNFRy9x/4
-         oDu35YZv2r41mvFR7EuAyo5PdOqZenTllsXWewrVqVbndaE9I1QKXixFAvsGMufNIBNC
-         tQjlXMIHFO00S7wlUk+DjlwKY0QfRSWql6iD+mA895H26EO38EKpnqvYBdh456pRMJ5P
-         wF9iWRiq9R8X/HoPEX6Xcc/Ciza+X2uOFAhTaXrVFkTdW1kTpcFyVvBfFM9TUnz9wvro
-         Ir0BU/TAxuF1YdUnNjLqZClGVoeRgilOxupmYwllUEleK1nX7CyclIyIzIbN75AVZy+w
-         LKfQ==
-X-Forwarded-Encrypted: i=1; AL+hErEnU1Uoi+hLLJny+1wuPjt/inRt+9bf353BaIrOMM2QgZJsQVlxw0z6DVqwNUuCi7ZcP+BQwIU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEpwqjN7YBvByPPgkuYpX/oEEeaP97hVP6baQ9YQ1QdgmhQJc+p
-	b8OFKUCXVV3gAnWR4SNc1Pqg5DSoVj8kCN6d3fShHs8grvIPwltsHL+t3FjoBq3naA==
-X-Gm-Gg: AZFdTZcsfixikW+UligD54TY+aDj2qAbI1yfrDvaNMayMKMD7L6XGg0c0rxvPVV67ye
-	zoNFCmc59z04CqgkWT1lLGXlUalISSfNOlwoo9U7iZKiM4xJNU3ALw+byPhUFNKOiny9y5c/ku+
-	xbUejlhUDbm+H/Of1XpoaSRlmvVZOpn+txUWP+SU8692pC+cs05zQmLRwMBkT+E7F5NDrZE4kKe
-	LVo0i9JGXR1tJSvykp1OJMWLI/SkX2OhBXqFfTo5a8kFijoT7vACMxsYFS6Twp3GrSZB5EMtnJK
-	g6zharRFvRcfiCqm25hXD3BF2NmRSQTCchmgFLGv9fXqN3Au5mkzmk8izEzpwRzcLviP1xxr4Ai
-	08AE8InoLsFYxc/dGUk0hTzJiMAvEw5C8dSOIh6qhQZ2rTdVh5KOhS+YUeHTBlql1rgw7PIeMpc
-	HgUstwB8skUwWwOBddr0MGzPUeZc03MaWhbfC7x+CNmi3jOsMrpQH3xZbP4+rsbGWQnLNyoPgdl
-	RaJc6K07DyYSsiTIZ4duUwRjSx21A/K/KH7IlWs4S6tsSjJ5Z8/LJKaeJaofrdQx0NEs62NpYa2
-	8a50c2utiAJGbyk3i+n9NuGTHmbKH7jU0/ViQuPwAIL7v71qjvI=
-X-Received: by 2002:ac8:5f51:0:b0:560:7951:384d with SMTP id d75a77b69052e-5608f478454mr356669341cf.33.1798515759411;
-        Mon, 28 Dec 2026 19:42:39 -0800 (PST)
-Received: from rowland.harvard.edu ([2601:19b:d00:161a::83b6])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5606a4cfcdbsm243056861cf.2.2026.12.28.19.42.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 19:42:38 -0800 (PST)
-Date: Mon, 28 Dec 2026 22:42:36 -0500
-From: Alan Stern <stern@rowland.harvard.edu>
-To: kayano050408@gmail.com
-Cc: Neill Kapron <nkapron@google.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
-	syzbot+c73e1942197af9f54ca3@syzkaller.appspotmail.com,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v13 0/5] usb: gadget: gadgetfs: fix ep0 request lifetime
- and control races
-Message-ID: <0ce843b4-5fba-4656-a481-8a6e0e26afc3@rowland.harvard.edu>
-References: <20261228-gadgetfs-ep0-v13-0-f8b718b57bc1@gmail.com>
+        bh=baTmBR0RUB6oS6EqN1U5FPzwYpqULlXQ6jWukIwgdEw=;
+        b=TGxuooMh13rT8I5p6ga0Q7i6z6tsBk85hXXpj2kbZBaAezdG8d2i3F8cnu89GwTjXm
+         sCHtElH3DN/C9qY0hJz+bWpzicmURqk+LgCe6ELprRip5JrnT6+4YmUvQf0lUiYsWADK
+         C9a/ndh7dYr1/n4ySFg/w3DGNFebmard0PRZE=
+X-Forwarded-Encrypted: i=1; AL+hErGGj7FLzd/o77KPF1TqX4Kcl6ORDxDvMOjGJXpZGqKCqHakDFys5hKArpZ4SCgVfrI/LLJj20I=@vger.kernel.org
+X-Received: by 2002:a05:7300:d507:b0:386:a8a1:9855 with SMTP id 5a478bee46e88-38b1487aeb9mr32665224eec.1.1798516182805;
+        Mon, 28 Dec 2026 19:49:42 -0800 (PST)
+X-Received: by 2002:a05:7300:d507:b0:386:a8a1:9855 with SMTP id 5a478bee46e88-38b1487aeb9mr32665192eec.1.1798516182102;
+        Mon, 28 Dec 2026 19:49:42 -0800 (PST)
+Received: from [192.168.10.3] (ip70-187-214-22.oc.oc.cox.net. [70.187.214.22])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d297552bdsm52270264eec.11.2026.12.28.19.49.40
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 28 Dec 2026 19:49:41 -0800 (PST)
+Message-ID: <fa9f09e9-b989-415f-9e01-9e37de9ba0dd@broadcom.com>
+Date: Mon, 28 Dec 2026 19:49:38 -0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,62 +106,103 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261228-gadgetfs-ep0-v13-0-f8b718b57bc1@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] arm64: dts: broadcom: bcm2712-d-rpi-5-b: Add fallback
+ compatible for brcm,bcm2712
+To: Stefan Wahren <wahrenst@gmx.net>, =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?=
+ <ukleinek@debian.org>, Ray Jui <ray.jui@broadcom.com>,
+ Scott Branden <scott.branden@broadcom.com>,
+ Gregor Herburger <gregor.herburger@linutronix.de>,
+ Eric Anholt <eric@anholt.net>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Broadcom internal kernel review list
+ <bcm-kernel-feedback-list@broadcom.com>,
+ Artem Martus <artemmartus2012@gmail.com>,
+ Karl Mehltretter <kmehltretter@gmail.com>, devicetree@vger.kernel.org,
+ linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+ Alexandre Belloni <alexandre.belloni@bootlin.com>,
+ Arnd Bergmann <arnd@arndb.de>, stable@vger.kernel.org,
+ Peter Robinson <pbrobinson@gmail.com>
+References: <20261227142537.2488276-2-ukleinek@debian.org>
+ <80bc0827-cd04-4843-bebf-b04da2539b59@gmx.net>
+Content-Language: en-US
+From: Florian Fainelli <florian.fainelli@broadcom.com>
+Autocrypt: addr=florian.fainelli@broadcom.com; keydata=
+ xsBNBFPAG8ABCAC3EO02urEwipgbUNJ1r6oI2Vr/+uE389lSEShN2PmL3MVnzhViSAtrYxeT
+ M0Txqn1tOWoIc4QUl6Ggqf5KP6FoRkCrgMMTnUAINsINYXK+3OLe7HjP10h2jDRX4Ajs4Ghs
+ JrZOBru6rH0YrgAhr6O5gG7NE1jhly+EsOa2MpwOiXO4DE/YKZGuVe6Bh87WqmILs9KvnNrQ
+ PcycQnYKTVpqE95d4M824M5cuRB6D1GrYovCsjA9uxo22kPdOoQRAu5gBBn3AdtALFyQj9DQ
+ KQuc39/i/Kt6XLZ/RsBc6qLs+p+JnEuPJngTSfWvzGjpx0nkwCMi4yBb+xk7Hki4kEslABEB
+ AAHNMEZsb3JpYW4gRmFpbmVsbGkgPGZsb3JpYW4uZmFpbmVsbGlAYnJvYWRjb20uY29tPsLB
+ IQQQAQgAywUCZWl41AUJI+Jo+hcKAAG/SMv+fS3xUQWa0NryPuoRGjsA3SAUAAAAAAAWAAFr
+ ZXktdXNhZ2UtbWFza0BwZ3AuY29tjDAUgAAAAAAgAAdwcmVmZXJyZWQtZW1haWwtZW5jb2Rp
+ bmdAcGdwLmNvbXBncG1pbWUICwkIBwMCAQoFF4AAAAAZGGxkYXA6Ly9rZXlzLmJyb2FkY29t
+ Lm5ldAUbAwAAAAMWAgEFHgEAAAAEFQgJChYhBNXZKpfnkVze1+R8aIExtcQpvGagAAoJEIEx
+ tcQpvGagWPEH/2l0DNr9QkTwJUxOoP9wgHfmVhqc0ZlDsBFv91I3BbhGKI5UATbipKNqG13Z
+ TsBrJHcrnCqnTRS+8n9/myOF0ng2A4YT0EJnayzHugXm+hrkO5O9UEPJ8a+0553VqyoFhHqA
+ zjxj8fUu1px5cbb4R9G4UAySqyeLLeqnYLCKb4+GklGSBGsLMYvLmIDNYlkhMdnnzsSUAS61
+ WJYW6jjnzMwuKJ0ZHv7xZvSHyhIsFRiYiEs44kiYjbUUMcXor/uLEuTIazGrE3MahuGdjpT2
+ IOjoMiTsbMc0yfhHp6G/2E769oDXMVxCCbMVpA+LUtVIQEA+8Zr6mX0Yk4nDS7OiBlvOwE0E
+ U8AbwQEIAKxr71oqe+0+MYCc7WafWEcpQHFUwvYLcdBoOnmJPxDwDRpvU5LhqSPvk/yJdh9k
+ 4xUDQu3rm1qIW2I9Puk5n/Jz/lZsqGw8T13DKyu8eMcvaA/irm9lX9El27DPHy/0qsxmxVmU
+ pu9y9S+BmaMb2CM9IuyxMWEl9ruWFS2jAWh/R8CrdnL6+zLk60R7XGzmSJqF09vYNlJ6Bdbs
+ MWDXkYWWP5Ub1ZJGNJQ4qT7g8IN0qXxzLQsmz6tbgLMEHYBGx80bBF8AkdThd6SLhreCN7Uh
+ IR/5NXGqotAZao2xlDpJLuOMQtoH9WVNuuxQQZHVd8if+yp6yRJ5DAmIUt5CCPcAEQEAAcLB
+ gQQYAQIBKwUCU8AbwgUbDAAAAMBdIAQZAQgABgUCU8AbwQAKCRCTYAaomC8PVQ0VCACWk3n+
+ obFABEp5Rg6Qvspi9kWXcwCcfZV41OIYWhXMoc57ssjCand5noZi8bKg0bxw4qsg+9cNgZ3P
+ N/DFWcNKcAT3Z2/4fTnJqdJS//YcEhlr8uGs+ZWFcqAPbteFCM4dGDRruo69IrHfyyQGx16s
+ CcFlrN8vD066RKevFepb/ml7eYEdN5SRALyEdQMKeCSf3mectdoECEqdF/MWpfWIYQ1hEfdm
+ C2Kztm+h3Nkt9ZQLqc3wsPJZmbD9T0c9Rphfypgw/SfTf2/CHoYVkKqwUIzI59itl5Lze+R5
+ wDByhWHx2Ud2R7SudmT9XK1e0x7W7a5z11Q6vrzuED5nQvkhAAoJEIExtcQpvGagugcIAJd5
+ EYe6KM6Y6RvI6TvHp+QgbU5dxvjqSiSvam0Ms3QrLidCtantcGT2Wz/2PlbZqkoJxMQc40rb
+ fXa4xQSvJYj0GWpadrDJUvUu3LEsunDCxdWrmbmwGRKqZraV2oG7YEddmDqOe0Xm/NxeSobc
+ MIlnaE6V0U8f5zNHB7Y46yJjjYT/Ds1TJo3pvwevDWPvv6rdBeV07D9s43frUS6xYd1uFxHC
+ 7dZYWJjZmyUf5evr1W1gCgwLXG0PEi9n3qmz1lelQ8lSocmvxBKtMbX/OKhAfuP/iIwnTsww
+ 95A2SaPiQZA51NywV8OFgsN0ITl2PlZ4Tp9hHERDe6nQCsNI/Us=
+In-Reply-To: <80bc0827-cd04-4843-bebf-b04da2539b59@gmx.net>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-On Mon, Dec 28, 2026 at 08:32:53PM +0900, Jing Lin via B4 Relay wrote:
-> This series fixes the ep0 request lifetime on unbind, setup_abort state
-> races, lost completed control-OUT transfers and control-IN copy races,
-> event counter underflow, and the const cast in gadgetfs_setup().
+
+
+On 12/28/2026 9:03 AM, Stefan Wahren wrote:
+> [Add Peter]
 > 
-> 1/5 tracks active ep0 requests with separate dev->req (data stages) and
->     dev->status_req (0-length transfers), removes dynamic ep0 request
->     buffer allocation and clean_req(), unlocks dev->lock around
->     usb_ep_set_halt() (guarding UDCs without ep0 set_halt), protects
->     dev->gadget_registered under dev->lock, and dequeues and waits (with
->     a 1-second timeout) before freeing ep0 requests in gadgetfs_unbind().
+> Am 27.12.26 um 15:25 schrieb Uwe Kleine-König:
+>> Without brcm,bcm2712 the bootrom loader on my rpi5 logs
+>>
+>>     ...
+>>      88.65 Read bcm2712-d-rpi-5-b.dtb bytes    27088 hnd 0xafb
+>>      88.86 dt-match: compatible: raspberrypi,5-model-b-d0 match: 
+>> brcm,bcm2712
+>>      88.87 dt-match: compatible: brcm,bcm2712-d0 match: brcm,bcm2712
+>>      88.80 DT: bcm2712-d-rpi-5-b.dtb does not match compatible string 
+>> brcm,bcm2712
+>>      88.87
+>>      88.88 The installed operating system (OS) does not indicate 
+>> support for Raspberry Pi 5
+>>      88.95 Update the OS or set os_check=0 in config.txt to skip this 
+>> check.
+>>
+>> and then fails to boot. While some people report that os_check=0 makes
+>> the machine boot, it doesn't for me. Instead of reverting the commit
+>> that switched from brcm,bcm2712 to brcm,bcm2712-d0 add the former as
+>> fallback.
+>>
+>> Fixes: ef76568f5191 ("arm64: dts: broadcom: bcm2712-d-rpi-5-b: add 
+>> compatible")
+>> Closes: https://lore.kernel.org/all/ay5oircIf0RCLGqV@monoceros
+>> Cc: stable@vger.kernel.org
+>> Signed-off-by: Uwe Kleine-König <ukleinek@debian.org>
+>> ---
+> Maybe the commit log needs a little update, after your EEPROM update.
 
-This patch is getting more and more complicated.  Not to mention that 
-it's ridiculous to track 0-length ep0 requests specially just because 
-some UDC drivers are deficient.
+That would be appreciated since this gives useful information for 
+people. Uwe, do you mind resubmitting?
 
-I think this entire series should be put on hold for the time being, and 
-you should devote your efforts to fixing the following problems in the 
-UDC drivers and the gadget core.
+Thanks!
+-- 
+Florian
 
-First, all UDC drivers should call the completion handlers for all ep0 
-requests, with no exceptions.  Without this guarantee, it is completely 
-impossible for gadget drivers to obey the restriction in the kerneldoc 
-for usb_ep_free_request() that the request must not be queued.  (If the 
-requests's length is 0 then it's not really necessary for the request to 
-be complete when the completion handler runs, so long as the UDC driver 
-won't try to access the request structure any more -- but it would be 
-nice to wait until the transfer is complete.)
-
-Another thing is that some UDC drivers may not implement the 
-->set_halt() callback.  This is also unacceptable; all gadgets must be 
-able to halt endpoints (ep0 at least). That's a requirement of the USB 
-spec.
-
-One more thing: all UDC drivers should allow ep0 requests to be 
-cancelled.  This may be less feasible than the other changes, so I would 
-not give it as high a priority as them.
-
-Finally, we need to fix the race in the gadget API between queuing a 
-delayed response to a SETUP packet and the SETUP being superseded by a 
-newer one.  I have worked up an initial approach for how to do this, 
-with implementations for dummy_hcd.c and inode.c.  Ultimately this 
-approach will have to be implemented in every UDC driver and every 
-gadget and function driver.  To a large extent this should be doable by 
-an LLM, although the composite driver will prove more difficult -- it 
-has many of the same races as gadgetfs and some others of its own, since 
-it doesn't protect all of its key activities with a lock.
-
-I will post the new approach in a separate email message (starting a new 
-thread).
-
-Once all these changes are in place, the patches in your series should 
-become much simpler.
-
-Alan Stern
