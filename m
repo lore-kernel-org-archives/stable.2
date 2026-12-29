@@ -1,78 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798549133;
-	b=awIgj2xn339muJH61jEvuDL5NpU/89vqNrYqmER39wpefL2++XSQ9zAfXMmpOhuL+6Si
-	 elDtywg5N0G7c+3I4r/hUKsO0k9Y7oB5QVeus2cYaw+ZsQKrc7QXLim8OuJQMQiY7/U0R
-	 GkoutElYLAT8oKisg29XArPXF8bP6UQJxlB/Y4JFkJzjif2+ZnnXlGq+AIhDmtEKWDuYY
-	 br+9ahTD/o4fparWh5kGqAQ3SJXIU/NE1L0NiAC+1thkKRS/7Ivg/Ru00F06YlXIb5W/1
-	 bo6X9/kZNdzKaMPVjMC2lFsbAQqF7dsSMI2gQhxhCKZosZ3VlGgvKDUx7zjcomn2DJQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798549133;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=FtEhOmynf+4m/MGR3793R4gZEWmroVaJKeUKjqT6VXc=;
-	b=zmWmrcEv0u24QkrQ6ndHLTs1+yPCXSzHLda9xVfYmw3fEhkegKaflFwLIGjyizmQ10mU
-	 i0gc/VWNBWbUTPXlAAjQuDiRpCUJ0B4IWsCdzKsijibre5ABsU6pKPXYsOBqdVZZxxGuw
-	 0ZON16AEfmssSW9K3Fq9WvdLG58U9vwnOkFuut3tqyr7HwQtASB5kTPGm38XWAZfrnEnv
-	 knxuuw6eRCDp5iWKfJDXGlUL2gfY4g2xFpJ08YhcaA7oStSmXfdh6kifwdX2el+XxGd7w
-	 wAkbtkcZ5JHcNTlgWPhYLETHsfDBQg/0RbYAMYleE8dZXTQuhb9dvQxmAYmyUzp/Cjg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OxtNzsxs;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A058606A31F;
-	Tue, 29 Dec 2026 12:58:53 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OxtNzsxs
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798549133;
-	b=yHyb0sCXC/DXOYD/ynKfGuq2aW/Rl73BLWD6VVxXx5ZhR5o3+NOhLha/CEsVWuYzwjc+
-	 FGtGjOxHvlYF5iFc+T7iaM0luXQpJEaVAXtd8RgHErVYJjPsh9Tmsdmtit4ML+h6+JYo+
-	 MPo3o4GLH5/IECD0yFBFdo0pYMdtO9NeiI+x0Q+IA1HH32eLhYY1LhYSpve/ZCSs20ClK
-	 c4H4a9aq5Ovbzel8PBhd2MRxAI+hbuclvVfLhjWd7T3L36N0ody66K2noBXR5uZxlVN5x
-	 QlWKt/YyIP4yj24Tlb9AUIyy+Cm+jQIfzndt0yMLFJafc3sRt9V4EFD9RhIFXyvNlWA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798549133;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=FtEhOmynf+4m/MGR3793R4gZEWmroVaJKeUKjqT6VXc=;
-	b=RYUbl+8bmI308UItPhWHUTpD2LbSscnDucOCRSnGP9SsKmF/+fBlmTQanWt5FDao/0iF
-	 EvWBsXCeoUb1RrquUfj+pWHKLfZKF8X5OwYjj8fzlN/kpa/ZpoWS3+loFhvz+6NHMo2CW
-	 lNch3owFS7sopSlX6Ma9rKHwC/H5RyD/z841XhgqEhi7UZbIvXjh78jv2iDyk/sX7Qkbl
-	 /XAT+9lPbloKLx5oeXgAAHMhrN8osI1EnQeefm4vmG8vBERi4kWMZhWqjb4yfYJlX9efW
-	 99bEJa8jVQB/OgCOuTu4SSOugn6yMwN4oqf6QM5Ne/AtjH+OxwsUiK+DYL1WSt0/YVg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.45
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798549171;
+	b=EtV0v6ak5oDQ1ZIAIBDgOoYzgNXthDuN3U3MWO2radAUCI2/XIhXowsdcNMZgWuYC/Wm
+	 2kfobWpjuQTH24AKe/Z1DcCqDrgD0sYeSXJeLl76o5glG6mraBgrg8yzZbhIVDRfV1BA7
+	 Gf0em6x/SPPdQQs08ny08b2ZSmqkv+0aUvsrpCdMvdxmB7u6Iu/85HvoPQ5w5V/1ZDiPe
+	 /Kc2wXSbV9IazBWVn+hnSlG6BckweUKhrK40sKwgjiotpc1wgwESYqDFXpRAH4v28qRzN
+	 Mtdp3Vb3gCXIbohqqku7W9Ko5eGxrYNCuRqhKxTz5cODlQMYkpQhwtgCfHdZ56GVh2w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798549171;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=CjctHkoU024FX2pieOCM5I9jO2Obhv7GvJQq0hswOJ4=;
+	b=azgp5vHtURkmJkj+pHrCAstVHXTXMZdREmbHylzuv6CdluKaMmjXsq2bJaYvRKyHF8ID
+	 Zmvpyig41efUXB38eZ+jO9te8rC2vhh/UUGjwf2qGDgGtY+aDK2x2F1ra6zddVHx7yvJ6
+	 VxRlz38Q4ovqXLcCh1om5kq8opN0ndXlyUJwAILRf+t6e7PvtiZeYSB7esBXrSEcupC4S
+	 ngE3/64dMozJS0NRW/Ilap7ypN6/TNL94HVE2WIosQI6vrPKcDfekLZhl5fgoVQMZLjQ4
+	 E8U4HyaFUxEFo1OY0OfipPGQcWjmkmJftPqtBL7sJs2mBm5h7FxT4xjWCyz+6nt5fJA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JvfEHUhQ;
+	arc=none smtp.remote-ip=209.85.218.45
+Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id AE1271F000D9;
-	Tue, 29 Dec 2026 12:58:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798549133;
-	bh=FtEhOmynf+4m/MGR3793R4gZEWmroVaJKeUKjqT6VXc=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=OxtNzsxs2nTqgwe4kGxuMw9LvnwqK+uH1dhP27ojZk6FerQotWFdcti0FMOibVnSz
-	 TjHxn9Bm1kjv0ZxPUULdzOGjieBXZkXFZnIXovH6MthHgJQyF9yvA7LD5i5NtiCyUx
-	 upxroJxms70KabeWPenQMWmbg7I8TjhdvVVU48A6l4sa82YAX5v//5Ss6uoIQoBoTj
-	 qEnBKWo0ILc5jVy5AmFd2c8pbWDiMPfnTTepIL4IhWJ3zckXrgg0i8QQ0simfNgQ2n
-	 O6JRdyhysloskNPOBhAOWsk4qH/jPIg23HdxX/YkUCeB3NSdX7bt45G33CVcAy1YUI
-	 xjN/XhqdyZweg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3E79B5863F;
-	Tue, 29 Dec 2026 12:58:52 +0000 (UTC)
-From: Shahak Morag via B4 Relay <devnull+smorag.akamai.com@kernel.org>
-Date: Tue, 29 Dec 2026 14:58:52 +0200
-Subject: [PATCH] fbdev: omap2: take the mmap length from the pinned region
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCF94606A330
+	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 12:59:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCF94606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JvfEHUhQ
+Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c526cd606f0so795283566b.3
+        for <stable@vger.kernel.org>; Tue, 29 Dec 2026 04:59:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798549169; x=1799153969; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=CjctHkoU024FX2pieOCM5I9jO2Obhv7GvJQq0hswOJ4=;
+        b=JvfEHUhQfP3E2n6+7hhb66J/GMRa0lmdTXZ9I5htmvUtU0L8oGwCaydoUlAggm8yPO
+         ae3Z0ugMxn5ifuk8BtvK5sx3CoRKeERaqPpVKgv4+Hc7mnShC7sb1i4ZHBt+1jcgW+qM
+         Pu4JtbfaCdHYiHco5U8rU2t2kRBMInX07qEyyMJPV/5LJUY4gPun700Vq2yYuZtNwESz
+         8BLd6btKp+ubzMkAS8ZuDo6ng/Igth8Ou1qNiH/8pWBlQfVG7MF+a5SXOSFq4Bokfyxp
+         Y3pM75zTuT/Cvw8iESKKGpUC9a504Kvvi7i4rMJqh9MAn60rt9UJAKiU0Dz1jpHj2nA4
+         /1MQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798549169; x=1799153969;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=CjctHkoU024FX2pieOCM5I9jO2Obhv7GvJQq0hswOJ4=;
+        b=bSUvqRskpJ5bhhFjsnLEDYU69rvdqvyYkNzYqeUbl/SA+IN+T+RllEKGWE2OS/1HIi
+         FswBpcpA+JzwhCvmIZdLeJq3qGJtQAc/2ahw2rToGLge+VSYiWVgux1FRldnMfSGt9t2
+         boVO146OnJ3lyQ/ELBvq39P5FWoEWHPzawcFLYhdsfcjnLJwh0sz9AJsCYWy172YLQ0e
+         KMZeszkVY0gyO/XL9wbYfa4rchyJPFVt+MW1ZN7vPvF+0+K2ddysqwf7ptnGlm4huObp
+         HewlCmS9YPqG0qa58g90hNIkdsxTyzsqL82QksFf3aAwS5TImzK5OPGTJiE0zukcxLAN
+         /VZw==
+X-Forwarded-Encrypted: i=1; AL+hErH1aVz8UIoQUGxuqNXX7QJf0WpFcPrip1twwS5UBT5RK0Z1QHe0iEL/nEsdzmhQvWiBHTTSXLw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHBueEK/IOdo+secVBoghWJV6abtdV6O5nn/E1fNZ//eEGZUA5I
+	UehagHoSbe6m+ZY8QUDlmwkx9Ycw076Hj8mk6kJo6Zs4O89xHIg+UV/d
+X-Gm-Gg: AZFdTZevA3gDGuB0eRAimbLJ4cc2OPEhB9h21z0y92+dj8rC9YcgfvHMtwlUmVsyf24
+	aPVR6i6F/Finp1vGyCqhxnvm9ADTbfZ10pkUxuOnxnYm+TdFwqPkn/0mxh04BxJ4w4Z3dZmQkDf
+	jJX9fQom4ACjTqe6wDYMm6nQZU88c2WCMhPuc4OIt6KVxYo0aPB/nfyhZMs3Spxf/deTh7E/FUF
+	UiJCoweQ+gLq10CmRJCcLtlR/KMrK1O1WrOefXd0GHFMJDNqw+FnKygdfYB41NH4jMt1dGm71aG
+	qNAOLCzugUdqbIiH/Gd61j53q0pBW8gz0SqIux/TVHM8BjLYE/jI/OrM1v1w+0AtwYSYkLtakis
+	MYfwzHfeJ9nLT8gNJxRLiQOpznbCi+futrxCvcSD81Ww0FU9JeRLWy30JegEPBo4iAdpGMPPGL+
+	t0bvVf70bQGQ6aMT8OrDRaOW6ygxaURocM2+at1RvmtCbF/Xv2ycVLI1jUIoKCO7FpSfgmw7JR2
+	tm1rRbCTKwHAz9r42e0CiuJcqGQ430WpSqJAzIZ96cZW7Ta8aTPeUha3TYYf1ojKQYL2HXOa+eH
+	iFV5rZxYsD0Th5a6o63iv+F98Ebefxq6sKwRoIaYkIIHumVaCfaqkWLibu6kk4IY42Zf0xM2fwj
+	5zE8780JV65miIAx+Xf2qlaDd0+Rdd9QtSwmFH0MLGtObnrgsy84JG4HF3/WkoVPK1dEP9PeaZG
+	VjWIbEcWmjntz5JAPIX5dyvvnL/AVQtuOsH7bogsW0qLvnZhioVVAE/1zNdMmoAQ==
+X-Received: by 2002:a17:907:3e84:b0:c51:3b09:f7f8 with SMTP id a640c23a62f3a-c59ea808329mr1321846066b.25.1798549168719;
+        Tue, 29 Dec 2026 04:59:28 -0800 (PST)
+Received: from DESKTOP-NFZVUTU.localdomain ([176.240.168.105])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5f3312sm881888466b.42.2026.12.29.04.59.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 04:59:28 -0800 (PST)
+From: Utku Erol <utkuerol71@gmail.com>
+To: bpf@vger.kernel.org
+Cc: linux-arm-kernel@lists.infradead.org,
+	netdev@vger.kernel.org,
+	linux@armlinux.org.uk,
+	puranjay@kernel.org,
+	illusionist.neo@gmail.com,
+	ast@kernel.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	eddyz87@gmail.com,
+	memxor@gmail.com,
+	martin.lau@linux.dev,
+	song@kernel.org,
+	yonghong.song@linux.dev,
+	jolsa@kernel.org,
+	emil@etsalapatis.com,
+	ihor.solodrai@linux.dev,
+	Utku Erol <utkuerol71@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH bpf v2] bpf, arm32: Mask the shift count for register shifts
+Date: Tue, 29 Dec 2026 15:59:22 +0300
+Message-Id: <20261229125922.860042-1-utkuerol71@gmail.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261229120758.854973-1-utkuerol71@gmail.com>
+References: <20261229120758.854973-1-utkuerol71@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -82,106 +115,122 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-p-21-v1-1-1ae98ce64fea@akamai.com>
-X-B4-Tracking: v=1; b=H4sIAIuuM2sC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDIyML3QJdI0PdJAtDSyMj42QLY4sUJaDSgqLUtMwKsDHRsRB+cWlSVmp
- yCUivUm0tAIG0QuJoAAAA
-X-Change-ID: 20261228-p-21-b819223c838d
-To: Helge Deller <deller@gmx.de>, Hongling Zeng <zenghongling@kylinos.cn>
-Cc: linux-omap@vger.kernel.org, linux-fbdev@vger.kernel.org, 
- dri-devel@lists.freedesktop.org, Arad Cohen <arcohen@akamai.com>, 
- stable@vger.kernel.org, Shahak Morag <smorag@akamai.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798549131; l=2892;
- i=smorag@akamai.com; s=20261228; h=from:subject:message-id;
- bh=jRfsvhoI3+BIrFWfZUXw6V/vdMibMWX67k1htjJsC6k=;
- b=9kaUEHQV7ue2UuZaU/FnzbHdIAtYlkhFEtl2mGUtlWzQl7rsbCi7MGmO5KxEXGJxrJswh9e99
- OCGj9/f3QOVC1ja2I6dutQLT/zbRNkucl4ZgsMIjxFvWhwAJWWwaX4C
-X-Developer-Key: i=smorag@akamai.com; a=ed25519;
- pk=q1prGq9QL1BKPmff6tqQEAiGPqJMbq6axbIXMryVotQ=
-X-Endpoint-Received: by B4 Relay for smorag@akamai.com/20261228 with
- auth_id=2027
-X-Original-From: Shahak Morag <smorag@akamai.com>
-Reply-To: smorag@akamai.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Shahak Morag <smorag@akamai.com>
+The ARM shift instructions take the count from Rs[7:0], so a count of 32
+shifts everything out and a count of 64 shifts by 64, while BPF requires
+the count to be masked with 31 for 32-bit and with 63 for 64-bit
+operations. The JIT passes the count through unmasked, so the result
+differs from the interpreter.
 
-Commit 7958e67375aa ("fbdev: omap2: fix use-after-free in omapfb_mmap")
-made omapfb_mmap() take the start address from the region it pins (rg)
-instead of from ofbi->region, but the length is still taken from
-fbi->fix.smem_len. OMAPFB_SETUP_PLANE does not serialize against
-fb_mmap(): it can switch ofbi->region and update fix.smem_len in
-set_fb_fix() after omapfb_mmap() has pinned the old region. The mapping
-then starts at the old region but has the length of the new one, and
-vm_iomap_memory() maps whatever memory follows the old region into user
-space.
+For example, with the classic socket filter
 
-Take the length from rg too: rg->size, as set_fb_fix() uses, or in the
-VRFB case the size of the 0 angle view that omap_vrfb_map_angle()
-mapped, and 0 if that view is not set up (e.g. after the region was
-freed), so that mmap() fails then.
+    ldi #1
+    ldx #32
+    lsh x
+    ret a
 
-Found with an AI-assisted code review (Claude Code).
-Not tested on OMAP hardware.
+the interpreter returns 1 and the JIT returns 0. The filter was attached
+as uid 65534, so attaching it needs no privileges. ARSH leaks the sign
+bit instead: 0x80000000 arsh 32 gives 0x80000000 in the interpreter and
+0xffffffff on the JIT.
 
-Fixes: 7958e67375aa ("fbdev: omap2: fix use-after-free in omapfb_mmap")
+The upper half of a 32-bit result is already correct, bpf_jit_needs_zext()
+is true and the verifier inserts the zero extension, so this is a wrong
+value and not an out-of-bounds access.
+
+Mask the count with 31 in the 32-bit path and with 63 in the 64-bit
+helpers. The 64-bit helpers build the shift from two 32-bit shifts with
+a split at a count of 32, so an unmasked count of 64 or more would take
+the wrong branch; masking with 63 keeps the split correct.
+
+The 32-bit register shifts reach emit_alu_r() through
+emit_a32_alu_r64(); the 64-bit shifts have their own helpers. The mask
+is applied in these callers rather than in emit_alu_r(), which has no
+scratch register and would have to clobber the source, possibly a live
+BPF register, to mask it there.
+
+The same bug exists on powerpc64 and powerpc32; fixes for both are on the
+list:
+
+https://lore.kernel.org/bpf/20261228182723.664809-1-utkuerol71@gmail.com/
+https://lore.kernel.org/bpf/20261229001500.742424-1-utkuerol71@gmail.com/
+
+This was found by differential testing of the JIT against the interpreter
+after the same problem was found on powerpc32 and powerpc64, and fixed
+with the assistance of an AI coding tool (Claude Code). Tested under
+qemu-system-arm with BPF_JIT=y and BPF_JIT_ALWAYS_ON=n, over three boots
+each. On a battery of 1152 32-bit ALU programs, 31 differed before and
+none after. On 6075 programs with 64-bit shifts by register, 954 differed
+before and none after.
+
+Fixes: 39c13c204bb1 ("arm: eBPF JIT compiler")
 Cc: stable@vger.kernel.org
-Co-developed-by: Arad Cohen <arcohen@akamai.com>
-Signed-off-by: Arad Cohen <arcohen@akamai.com>
-Signed-off-by: Shahak Morag <smorag@akamai.com>
+Signed-off-by: Utku Erol <utkuerol71@gmail.com>
 ---
-Compile-tested on linux-next 20261221 (x86_64, COMPILE_TEST, W=1).
----
- drivers/video/fbdev/omap2/omapfb/omapfb-main.c | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
+Changes in v2:
+ - Drop the redundant ARM_MOV_R in the three 64-bit shift helpers.
+   ARM_AND_I() takes a separate source register, so the move is not
+   needed. Noted by the CI review.
+ - Correct the commit message: emit_alu_r()'s shift cases are reached
+   only for 32-bit shifts; the reason to mask in the callers is the lack
+   of a scratch register in emit_alu_r(). Noted by the CI review.
+ arch/arm/net/bpf_jit_32.c | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
-diff --git a/drivers/video/fbdev/omap2/omapfb/omapfb-main.c b/drivers/video/fbdev/omap2/omapfb/omapfb-main.c
-index b58ef8ed9113..32d51b092640 100644
---- a/drivers/video/fbdev/omap2/omapfb/omapfb-main.c
-+++ b/drivers/video/fbdev/omap2/omapfb/omapfb-main.c
-@@ -1089,7 +1089,6 @@ static const struct vm_operations_struct mmap_user_ops = {
- static int omapfb_mmap(struct fb_info *fbi, struct vm_area_struct *vma)
- {
- 	struct omapfb_info *ofbi = FB2OFB(fbi);
--	struct fb_fix_screeninfo *fix = &fbi->fix;
- 	struct omapfb2_mem_region *rg;
- 	unsigned long start;
- 	u32 len;
-@@ -1099,12 +1098,21 @@ static int omapfb_mmap(struct fb_info *fbi, struct vm_area_struct *vma)
+diff --git a/arch/arm/net/bpf_jit_32.c b/arch/arm/net/bpf_jit_32.c
+index 16ae9c435c61..c0d81ff2224f 100644
+--- a/arch/arm/net/bpf_jit_32.c
++++ b/arch/arm/net/bpf_jit_32.c
+@@ -829,6 +829,13 @@ static inline void emit_a32_alu_r64(const bool is64, const s8 dst[],
  
- 	rg = omapfb_get_mem_region(ofbi->region);
+ 		rs = arm_bpf_get_reg32(src_lo, tmp2[1], ctx);
  
--	if (ofbi->rotation_type == OMAP_DSS_ROT_VRFB)
-+	/*
-+	 * Take the length from rg as well: fix->smem_len can already
-+	 * describe a different region if OMAPFB_SETUP_PLANE has run.
-+	 */
-+	if (ofbi->rotation_type == OMAP_DSS_ROT_VRFB) {
- 		start = rg->vrfb.paddr[0];
--	else
-+		/* the 0 angle view, as mapped by omap_vrfb_map_angle() */
-+		len = 0;
-+		if (rg->vrfb.vaddr[0])
-+			len = rg->vrfb.yres * OMAP_VRFB_LINE_LEN *
-+			      rg->vrfb.bytespp;
-+	} else {
- 		start = rg->paddr;
--
--	len = fix->smem_len;
-+		len = rg->size;
-+	}
++		/* Rs[7:0] is the shift count, BPF requires count & 31 */
++		if (BPF_OP(op) == BPF_LSH || BPF_OP(op) == BPF_RSH ||
++		    BPF_OP(op) == BPF_ARSH) {
++			emit(ARM_AND_I(tmp2[0], rs, 0x1f), ctx);
++			rs = tmp2[0];
++		}
++
+ 		/* ALU operation */
+ 		emit_alu_r(rd[1], rs, true, false, op, ctx);
+ 		if (!ctx->prog->aux->verifier_zext)
+@@ -984,6 +991,10 @@ static inline void emit_a32_lsh_r64(const s8 dst[], const s8 src[],
+ 	rt = arm_bpf_get_reg32(src_lo, tmp2[1], ctx);
+ 	rd = arm_bpf_get_reg64(dst, tmp, ctx);
  
- 	DBG("user mmap region start %lx, len %d, off %lx\n", start, len,
- 			vma->vm_pgoff << PAGE_SHIFT);
++	/* Rs[7:0] is the shift count, BPF requires count & 63 */
++	emit(ARM_AND_I(tmp2[1], rt, 0x3f), ctx);
++	rt = tmp2[1];
++
+ 	/* Do LSH operation */
+ 	emit(ARM_SUB_I(ARM_IP, rt, 32), ctx);
+ 	emit(ARM_RSB_I(tmp2[0], rt, 32), ctx);
+@@ -1008,6 +1019,10 @@ static inline void emit_a32_arsh_r64(const s8 dst[], const s8 src[],
+ 	rt = arm_bpf_get_reg32(src_lo, tmp2[1], ctx);
+ 	rd = arm_bpf_get_reg64(dst, tmp, ctx);
+ 
++	/* Rs[7:0] is the shift count, BPF requires count & 63 */
++	emit(ARM_AND_I(tmp2[1], rt, 0x3f), ctx);
++	rt = tmp2[1];
++
+ 	/* Do the ARSH operation */
+ 	emit(ARM_RSB_I(ARM_IP, rt, 32), ctx);
+ 	emit(ARM_SUBS_I(tmp2[0], rt, 32), ctx);
+@@ -1033,6 +1048,10 @@ static inline void emit_a32_rsh_r64(const s8 dst[], const s8 src[],
+ 	rt = arm_bpf_get_reg32(src_lo, tmp2[1], ctx);
+ 	rd = arm_bpf_get_reg64(dst, tmp, ctx);
+ 
++	/* Rs[7:0] is the shift count, BPF requires count & 63 */
++	emit(ARM_AND_I(tmp2[1], rt, 0x3f), ctx);
++	rt = tmp2[1];
++
+ 	/* Do RSH operation */
+ 	emit(ARM_RSB_I(ARM_IP, rt, 32), ctx);
+ 	emit(ARM_SUBS_I(tmp2[0], rt, 32), ctx);
 
----
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
-change-id: 20261228-p-21-b819223c838d
-
-Best regards,
---  
-Shahak Morag <smorag@akamai.com>
-
+base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
+-- 
+2.34.1
 
