@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798555437;
-	b=ri1ILNikXicpWfNiRhSFaTy/619CpRQBg5ZUSNtpwr+Q8SyLEYeuFKjnQiET87bIpMfE
-	 DcnFVy7hBr2UpaGHzs/0jJh20S/odJb91if8A7IWz6/yCpIDM/RtlbxA/CqbbBirhIzKL
-	 GzWlnLWvSPhdm1ixCsROD24LRNmS3YEhgyAtC/nGyI8pUyPBq83vLzyDBUD5o1zLrgWqY
-	 JEN4eO36n8CEcDZLW+0DYC6/0ALNUsCupeoQKYUnpAdYOK3zKOrCbYu7dAqKxaQHhFshK
-	 wj+NU4BMLiqdPXEg/GOTvxR+qSQ9HaOJmNzRq/pjWDPYt6hjmhzVNh+z5DRKBI3vFIQ==
+	b=a1TKBjju1HswxTakrknguKVdi/CsjdTAC10PkhGe6aeMBGT4BqfQ+Lh7Woi1/cBlGDIV
+	 iDTB54EBG1LQArTbyFJu9O1C4a6MZQINxnfDvqKwMDaESa1oHFlGAo+VgLyvNLlBlqbbd
+	 9NQ6gzFp30tcwW9A4Sne8TRNnWlsKX2O7oZhcq/HbOrGUcql9rlYaxafjmOoOGQBuxp+8
+	 umXU3lMXPOsgAM/DVmSn9SnubpVxEAA5ehshi+oTxhSeYAxtw3q9h3rpw0VsXonmPLKH+
+	 KDaEXYL/bXFsxurp5slLxkCyBgsMzkCAF7ZPgaeDVrqkMx0WNoPlKQQZTCgnf3gYrCA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798555437;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=zJ3vDe4Mn8x9RARvL9L1dzkj8AqwMaLhwtQTCRFzGNc=;
-	b=QKnadSsjleJyiYI0b1rt5fGiCu7cifzku8ysR6oD8tNEc2IjVKwPx0c9vfb+HXDylwTX
-	 l7eQrPiELB3F1XiVEoFaCHmSAxIRmho5CGmtTwNGoNdRhdEuIBc6QGYZaxgRpPMluYxCB
-	 L1jTJbdFQ9Ukbsjwi4XKoEJMOU7FhHrmq8GOOd7JXGnAKAIJjEchGyyl8Ltj1T0slck2p
-	 DyG7HKa2cXvk8SxKcIFTf97SZwexsbGu14/GtH5SHAfbJrDXpDZ5alUp2Jrpgifm05T1d
-	 YKcvwbwI3douxdT+KRkE6q1f9vk022URkOO85NHWT0LaOW7jQqnMgduizafCN4IeVCQ==
+	bh=XVgkb9EBWFGLzRX9FRpoSZNzqluE3qQTN0bgNBVJrYI=;
+	b=xpox5h3I6lF2U4DywqM3OvjGTt4ogeyhfez7boDgz5Dz9+e5usqKIi5Gks3BxUtWi79k
+	 saoP6W1maDrT1ht3zoAwMu6kJJmelJ3Hbe0loEYb5qP8e5KVqfMhQe3M2zXs2Pg+WmXbc
+	 FEnynMChs6amZpAFU58s99+p/V62yToZ+e3+Rpr4Nx6bO0ruBTODMOlbisewfS5uIijMo
+	 aESIFYam3f7nuoLAqWZ7eF1y1JfqZbyjuXLhxykUV1bXP/9NTJdHxsXFBl6w6XCgBFLVm
+	 VhQdElczWjoJtn0pBgUHFDlBvMeothhTDPz9cyYT57kY3AOtlSVVF0X6A4Cw21y4dOQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J0oYlwLT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ROtW6HIb;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87ACE606A686;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD6F0606A68F;
 	Tue, 29 Dec 2026 14:43:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J0oYlwLT
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ROtW6HIb
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798555437;
-	b=u9QculWU2LGuJNeK9bQArRviKTcAe4aGnx4YanzHttguwUmQ3NWiSodiDJuKM8dm0sLt
-	 qMaZsPtvjAo59HaeXaIn2L3jLt9wWwAdE1yVy/JNoNKwLuuYGjEaEQOG26nvPqaOQbHcq
-	 OdqN6B304cJnZkq+7lzgA/Y+9vTOPcGy1JxzoGBv/j8d7UtOKuAqtFB36vvWxqtnyYlcc
-	 BydeR0xdH3T8L0FsQg01j/HcBjSE1K8V1gtzwSnElLYnQ+OuFP5ewEl7XHMEM2/YD14DZ
-	 DQztSaTOO7DdkmMgp4dOAwVdgf0YEJot9fJlOw4Ob+SK8ncgnhDanrKKqxyYkQH8D8A==
+	b=rLnOyaeif426BTOlwUKJXXOpw+fqDDds3ip+kyGR0K5TQbnhc4bGuxAfPWF12qO9oWE4
+	 SvIJLysDO3AjpU5aYcRewZwJyKdO8sThR92p9QKFH7HqaVZRA/4wgX2u4KEwulHWdwA+V
+	 xWSc2pHnT2pLGK9X4odSHHENRl29PWdGC9Efzh2+Rf0TiPTY+FCmNkH7WP256cuJFlJ0l
+	 OziHwcZMrtE6DLsnsQWksXbCPANKHD3hNw7gfVyGfiquKAlpGjg/GrcrKvRWp76Vgd6F1
+	 ggaCuTAaPUBDzLRC8ToeY2CdVjZlPLI2ECglxESOPe9ykIvsKC1Hl4zBBhGVKgfD1Gg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798555437;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=zJ3vDe4Mn8x9RARvL9L1dzkj8AqwMaLhwtQTCRFzGNc=;
-	b=p8MCbuu215iSbi9KnQmpTg9b4efun0DLH2tY8K+eA9FSGNxP/zLUn7JJk/P1/L/Zygdb
-	 QbOZWsPLOXnPsvJ37s4fg3ZXKRYFyY7qMoxVf8Mv+vqvLJnVktdNX3fYUr+F6+nlBZIrs
-	 hV5kakSB2b+jo4lI+tl9Gtge5mEKm+M99OmnT7lD9HSLwTos0aKB2UxmpZ0SADrRALjET
-	 yGnChw/u5EMBnmIzjklk+hfD/UBbePW0LyItxq49H7GGkAOw0WFZeu7exoxNZ0DWyaHXK
-	 8SRd4Ftod4u/++5t6/yHG/ZzhLvIb/A9TG4XR1kFerxqZv2nRkhXPd26RDXeUyaENSA==
+	bh=XVgkb9EBWFGLzRX9FRpoSZNzqluE3qQTN0bgNBVJrYI=;
+	b=RBW5n8SohTzFkg+TXzkxcwwRtr1jBWllw0cUAY/vnDKfWqXG6eI6IjgcZQlmXDJXA9FC
+	 USFqJlKINJlXXUgu3TzXLgAKkaWxLofqUy53f2VnWGGYrqD00IoY4c5dBtP4poo8kJCyd
+	 pWXeBxfIdR26nKWYlpwuhNfAssJ+3FH80cgVwXN163LNLvrJqDS+R4UzsFWKEK+YzFWHH
+	 AaxWGLDL56HvF9LXNn79guiuGJFQXUy5WY0je5W4TLkneYzBXAAic7PM7zBc+MIYbaY81
+	 FasfBDXBekj2p+kY4A6oRqAl4+WMXnn4ntRsYKDtYFRV/narppwwR2OQCvaTT3UgttQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DA5D91F000DD;
-	Tue, 29 Dec 2026 14:43:56 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 1FDAC1F000DE;
+	Tue, 29 Dec 2026 14:43:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798555437;
-	bh=zJ3vDe4Mn8x9RARvL9L1dzkj8AqwMaLhwtQTCRFzGNc=;
+	bh=XVgkb9EBWFGLzRX9FRpoSZNzqluE3qQTN0bgNBVJrYI=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=J0oYlwLTA1X2ra1ihL9M+rLLtp6f/NvNqwYAMYwzPXZWIy1B8bAv1dH52tODyyf58
-	 T6Cn3HRxs36dX1MuivJL0quNEIlkjmErenPwSeO6qRKcM8XhLkVf5suv5vK5SJosZV
-	 v9XanDSjJSw1YF+L/eTHrmDXvfrz7re0TPexcYP5paISsVjWKh/E5uDYGOB1Emq7cY
-	 DAAVkcxDcLm92fGAFg0nUUcuenUvTsgR8LeMdDxh8auuKeLcPNYYH+4GFGrA7c8LnC
-	 JU58Psl7m9C0QrSqJforYaBcEvUCmIG8Jg3MBcKUHVHTQd23JaQpY5C1YlIk1AdmWx
-	 Pl4rPa8KlBgUA==
+	b=ROtW6HIbOZ4CGhCn1OIT440i/V9JCf+QfTHpmrEEcWOT5s7Ph2fD0TrxEDhk89Dfz
+	 jIhTjAvm+NECmPYQUA+s2Hra+WdScZV+JSRI+uSHCPZoOMZ6QndHTm80g4X2t6hB+r
+	 9bfnoHnwqQKPQpz7xvvttDxAygz1wrwxs+/hyj64ifk2mzWyLPJzY3n5ULo3lSPjmV
+	 znLMho7+yVWjRtdKUR/c7AKCVXwyR35dloM5r0DiJwY08FH/+6TJiz+hqa/di0v4pN
+	 wtvSeqvd1sngeAlQMuDRsiMj5QAgfeG9Iv/Oc7t52JoN2eZcWdDyu8ix7U9E4aD6ht
+	 +e7oM9CId6uwg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6CD69586FC;
+	by lkml.kernel.org (Postfix) with ESMTP id A6119586FE;
 	Tue, 29 Dec 2026 14:43:56 +0000 (UTC)
 From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
-Date: Tue, 29 Dec 2026 14:43:53 +0000
-Subject: [PATCH net v2 1/3] gre: fix the checksum of partially segmented
- UDP packets
+Date: Tue, 29 Dec 2026 14:43:54 +0000
+Subject: [PATCH net v2 2/3] gre: set SKB_GSO_GRE_CSUM when completing GRO
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-gre-gro-csum-v2-1-5ce71096ac65@jamessawyer.co.uk>
+Message-Id: <20261229-gre-gro-csum-v2-2-5ce71096ac65@jamessawyer.co.uk>
 References: <20261229-gre-gro-csum-v2-0-5ce71096ac65@jamessawyer.co.uk>
 In-Reply-To: <20261229-gre-gro-csum-v2-0-5ce71096ac65@jamessawyer.co.uk>
 To: "David S. Miller" <davem@davemloft.net>, 
@@ -94,14 +93,13 @@ To: "David S. Miller" <davem@davemloft.net>,
  Alice Mikityanska <alice.kernel@fastmail.im>
 Cc: Alexander Duyck <alexanderduyck@fb.com>, 
  Brad Fitzpatrick <bradfitz@tailscale.com>, netdev@vger.kernel.org, 
- stable@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>, 
- James Sawyer <james@jamessawyer.co.uk>
+ stable@vger.kernel.org, James Sawyer <james@jamessawyer.co.uk>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798555435; l=1891;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798555435; l=2338;
  i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
- bh=Dp1a863IRqgay99lNq80kRx9ezJjLGdh/uABl0gUf7o=;
- b=jwKc/okTYTJgPOZY5gQnrPIsMwmHXXDLJzH7teWTsHHPxwQpPv7hGEvrKXIHTIur6QplT6fMI
- QcpaPeqLL7KDDYh2oi1EZUTQm0Gi4p0EQiT4CQXzer6gKPWJpsN3B7t
+ bh=8G41dUtWFK2UOMhf2byqkdVJl3F0Xp5up0rnIu+6Q0k=;
+ b=kZtG4odwBURIEqRMKSl6YgRCnn3WlURoDr9f7kcyoeiuxHyXSUddHk/ANUMwqOzdKEoCCsCdq
+ bbKIwReyKUfACguMk5zsCVBXTNSDSgMQD5MlQDdeknVenJZJWNKzqe2
 X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
  pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
 X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
@@ -112,50 +110,59 @@ Content-Transfer-Encoding: 7bit
 
 From: James Sawyer <james@jamessawyer.co.uk>
 
-With NETIF_F_GSO_PARTIAL, gre_gso_segment() adjusts the GRE checksum
-seed, because the partial checksum of the inner packet is normally based
-on the actual size and the headers need the MSS size.
+GRO merges GRE packets that carry a checksum, but gre_gro_complete()
+marks the result as SKB_GSO_GRE even then. If the packet is forwarded
+and segmented again, gre_gso_segment() takes need_csum from
+SKB_GSO_GRE_CSUM and leaves the GRE checksum of the first packet on
+every segment.
 
-Since commit 5f17ae0f595a ("udp: gso: Fix handling checksum in
-__udp_gso_segment") the inner UDP checksum is already based on the MSS
-size. The adjustment is then applied on top of it, and the segments that
-the device sends have a wrong GRE checksum.
+That value stays correct for segments of the same length. The inner IP
+and TCP or UDP checksums cancel out their own data, so what is left
+depends on the length. A shorter segment, normally the last one of a
+train, gets a wrong checksum, and a receiver that checks it drops the
+packet.
 
-Skip the adjustment for SKB_GSO_UDP_L4.
+Before commit 2e598af7135d ("gre: Use GSO flags to determine csum need
+instead of GRE flags") the segmentation code looked at the flag in the
+GRE header, so it did not depend on GRO setting the GSO type.
 
-I have no NIC with this feature. I tested with a dummy device that
-advertises the same GSO features as ice, and checked the GRE checksum of
-the first segment that the hardware would send. A UDP_SEGMENT send over
-a GRE tunnel with csum had a wrong checksum before and has a correct one
-now. TCP is correct in both cases.
+Set SKB_GSO_GRE_CSUM if the GRE header has a checksum, as
+gre_handle_offloads() does for locally built packets.
 
-The fix was written and tested with AI assistance (Claude).
+Tested in a VM that routes trains of 15 full packets and a short one.
+In every test where GRO merged them, 38 to 40 of the 40 short packets
+left with a wrong GRE checksum, and a GRE device with icsum dropped
+them. With this patch all 640 packets of each test are correct. This
+was the same for inner TCP and UDP, for GRE over IPv4 and IPv6, and
+with rx-gro-list. A TCP transfer of 3 MB through such a tunnel had 22
+to 47 retransmits before and none after.
 
-Fixes: 5f17ae0f595a ("udp: gso: Fix handling checksum in __udp_gso_segment")
-Cc: stable@vger.kernel.org
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/netdev/179849878938.2435140.8491465395640622703@kernel.org/
+This issue was found and the fix written with AI assistance (Claude).
+
+Fixes: 2e598af7135d ("gre: Use GSO flags to determine csum need instead of GRE flags")
+Cc: stable@vger.kernel.org # 6.1+
 Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
 ---
- net/ipv4/gre_offload.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ net/ipv4/gre_offload.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/net/ipv4/gre_offload.c b/net/ipv4/gre_offload.c
-index c8129782d39d..ef8c49145d80 100644
+index ef8c49145d80..b5dbde09fd1e 100644
 --- a/net/ipv4/gre_offload.c
 +++ b/net/ipv4/gre_offload.c
-@@ -101,6 +101,11 @@ static struct sk_buff *gre_gso_segment(struct sk_buff *skb,
- 			partial_adj = skb->len + skb_headroom(skb) -
- 				      SKB_GSO_CB(skb)->data_offset -
- 				      skb_shinfo(skb)->gso_size;
-+
-+			/* __udp_gso_segment() already uses the MSS size */
-+			if (skb_shinfo(skb)->gso_type & SKB_GSO_UDP_L4)
-+				partial_adj = 0;
-+
- 			*pcsum = ~csum_fold((__force __wsum)htonl(partial_adj));
- 		} else {
- 			*pcsum = 0;
+@@ -247,7 +247,11 @@ static int gre_gro_complete(struct sk_buff *skb, int nhoff)
+ 	__be16 type;
+ 
+ 	skb->encapsulation = 1;
+-	skb_shinfo(skb)->gso_type |= SKB_GSO_GRE;
++	/* gre_gso_segment() only updates the GRE checksum of the segments
++	 * if SKB_GSO_GRE_CSUM is set.
++	 */
++	skb_shinfo(skb)->gso_type |= (greh->flags & GRE_CSUM) ?
++				     SKB_GSO_GRE_CSUM : SKB_GSO_GRE;
+ 
+ 	type = greh->protocol;
+ 	if (greh->flags & GRE_KEY)
 
 -- 
 2.98.0
