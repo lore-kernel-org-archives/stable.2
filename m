@@ -1,81 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798554565;
-	b=i0EgtPHu8jrfDs5t9OHgnLAaUsuuAldXfISVswWpaIqjnlWpS8CiRud+/8+u6U1hHLZT
-	 xXHmvRgPIgN4iJCj0irAMNQasnpYfANLwvr4L0PC0SCQD/DT2wJ8UZIH0NVclLCQE+bnS
-	 utZEbu7+0CDH371Cvax66qj1aJ+i9tVkcogja2mkM0aYGMGKnESnpSmt2MPF3HHfvWmyH
-	 E68BSjKlquS3UlrB7xgx+tA3NyBjyMtud6Rto/heWMLob0j22Qd5tMVI2JrrV5OvttPLC
-	 xtuoPKud9IWbVjNnDXOtpsHQ+TjUZACkkQVK2JUYlFW5qJE9T4Ya/iXu6scnjPrckww==
+	t=1798554960;
+	b=jXoyIDvvtGM7562MDAH008ZH5svjYlaftnhgnDoq6I5j3CmwyDVO1aGStxQLXScTdyG9
+	 rM25/pv9EaT/zN4CIHCoQlbhtXNs8mh7doQSxg/z9NBzt9Rpp9NXsRFWNxpyQF3STPN5u
+	 pHvmdZt4YsDjK/Wl7NdF7q6kN5jUynyowv02gsgcMZ4WJ3nvmECXvQgImNdpRbIM4cgKb
+	 wQYblsbVixmm5AOp+CYqrh89zeLUl01Ix+ui9ZJnWF6Ni7KpQq+w7s6ylTvQ1+UKgJNfd
+	 tphZq2nJHzGnEmxvbr6R5gai4C27tLOuUPBTfAPApC6Zu7Fv4FHN8TySKDiAw37H+5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798554565;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=WGDjeoI8elgCyDkt1nCPhvy0FCwqIieoACKRtXuttkc=;
-	b=PU8DU4yC4VWylCPVnrC8AjCE4x5jOFJ2kJ8jMshemMAacujNEhtkc1eMNKNmNDw9871+
-	 YsmbKZ2rCTZ/nFTEZUP2NTIq01LVgMsNjtLqhD14juPXmX4CQO6u+aiRENWzCmwX24g9w
-	 wHVyC6rwmxNJKqY2LgYojq+omqf65qGZIgkQfdVbbiJzhf3SVEVFU1XR09D6seqkP9Qpl
-	 qb34sxO5rfLS7+Jt5O/+M4wh/qNvsXicqmmIYSK1WVN+CdH6dQNtdmlbz54/lpTHtebry
-	 YN782voYDxLd7Fft3xUlrGJgou0VriFAabrKHpbFwTh7uQZhz/oEwrJv42kDVNXAKAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798554960;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=fkeToctJYYj7KoXbozkHvx9P5lNJD5slJsoCYQ9QI8c=;
+	b=ekS9xEcmJDVEhEp4ihD3tWUbfjfhG16eChgNi1OCmF5t6Y+iD0yN+hvg4g3wbfvM9uMB
+	 ZF8nuoeW61qxhaQDEBjPiX8SQieflrkhbvqcCHbGykZeYEs6c/NahOiYOny5VctMAC5dj
+	 HfUPmvtKJTY4gSB9tEor5G9TsIrkRuLvrW6LNJ97TG0WkVD/yGGyNzDIh15BIljALIxZS
+	 A482PHdwLNhxbu9yQHUWaL042Biwe6i4iYe3LEU5eYRVxVyWWCtRuUaXkEJTbxcyws+9w
+	 M3XeOsm2hi+kTvqSA1ohBk73FgVvrapVZ9unVVd4p5cueODyUJHLPRlprQEKvN9V2pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Xu2fdVSp;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WHbKn4Df;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36659606A31F;
-	Tue, 29 Dec 2026 14:29:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36659606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F755606A31F;
+	Tue, 29 Dec 2026 14:36:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Xu2fdVSp
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798554565; x=1830090565;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=WGDjeoI8elgCyDkt1nCPhvy0FCwqIieoACKRtXuttkc=;
-  b=Xu2fdVSpbN2mBZ27W4sUb7FidsZkZ2xIMNmkB2g9g23HeP2pqKmW64Dw
-   KGtVjuhjvpavqWN23nrDUmrVgEZZQfBSxGO6I0WV9dEp1lmefdrkyJim+
-   VVJLFxm9vnYZ5mI+rLx/A2LapKp9gTIJLMKcJh6v+CinwXsub4qFKHLFV
-   QZdmUd+uzDnOi3pU05eKv0pCMHAYQvOlggJ4V5jGJqjZGFcHrwkz2Y4Ov
-   jy8z3OyedtnNY/uBF8XSuMA0nOj7/GMiivvEvde5FLwvCXf0pmOGuB7NF
-   Z/rzZk6v+B2v+xLxR6w5xm5EJpqD4PFtACB5fWJc8zOReBpLD7DISqONY
-   g==;
-X-CSE-ConnectionGUID: OTFtAPRzQ86wE7xLTZVxvA==
-X-CSE-MsgGUID: MqQOiDqQQjukgvbLr2xC7w==
-X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7483646"
-X-IronPort-AV: E=Sophos;i="6.29,134,1794902400"; 
-   d="scan'208";a="7483646"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 05:56:29 -0800
-X-CSE-ConnectionGUID: IybTwsTUTl2vf+NIDnrknQ==
-X-CSE-MsgGUID: qNomOGspQ8KMZEBqlUQp0w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
-   d="scan'208";a="20799128"
-Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.230])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 05:56:27 -0800
-Date: Tue, 29 Dec 2026 15:56:24 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Rodolfo Giometti <giometti@enneenne.com>
-Cc: KhaiWenTan <khai.wen.tan@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Thomas Gleixner <tglx@kernel.org>, david.zage@intel.com,
-	weifeng.voon@intel.com, hong.aun.looi@intel.com,
-	christopher.s.hall@intel.com, khai.wen.tan@intel.com,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 1/5] pps: generators: serialize sysfs callbacks with
- ioctls
-Message-ID: <azO8CBiDVqaY47rP@ashevche-desk.local>
-References: <20261224170008.2261788-1-khai.wen.tan@linux.intel.com>
- <20261224170008.2261788-2-khai.wen.tan@linux.intel.com>
- <74a95ff6-5d89-4891-8f3c-2dfecc13c814@enneenne.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WHbKn4Df
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 762941F000D9;
+	Tue, 29 Dec 2026 14:35:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798554960;
+	bh=fkeToctJYYj7KoXbozkHvx9P5lNJD5slJsoCYQ9QI8c=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=WHbKn4DfzN0l6r2qmx1dSlgc/YJDJLadAscrNWyqeg2N8778gYjgZuB7n9kHRK1UQ
+	 DxDAcksVMIbCCS4A5msmoIHhu/isonbkOMDwGh1Lzcr6n8e/wtYCz6QiGV1d3eE0ch
+	 ZZjXlOQFWINYsCnpppO7ZLGpFtl/Y/y7nMOC6s0xYtJ5iyW4Dby1ph6nV5viJ5jDti
+	 6qrvQZ4flT0RfTISCmuLiH9qk4SvHsdgpdSVrOwkVyvWvfNXtlASvf8kE/1DI8zW4P
+	 MvTTfo/Cy/MqXwReiOi6mQSO3zDjo+RGUYbFRmP47v7q5ZPT0XZy7alrHj1FF90Uex
+	 xJMKmHjSK3L8w==
+Date: Tue, 29 Dec 2026 14:35:51 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Batu Ada Tutkun <batuadatutkun@gmail.com>
+Cc: Jean-Baptiste Maneyrol <jean-baptiste.maneyrol@tdk.com>, David Lechner
+ <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
+ Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org,
+ stable@vger.kernel.org
+Subject: Re: [PATCH] iio: imu: inv_icm42600: fix negative calibration bias
+ conversion
+Message-ID: <20261229143551.59ffaec8@jic23-hlaptop>
+In-Reply-To: <20261221192644.1571-1-batuadatutkun@gmail.com>
+References: <20261221192644.1571-1-batuadatutkun@gmail.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -85,62 +62,45 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <74a95ff6-5d89-4891-8f3c-2dfecc13c814@enneenne.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 29, 2026 at 01:16:00PM +0100, Rodolfo Giometti wrote:
-> On 24/12/2026 17:59, KhaiWenTan wrote:
-> > 
-> > On a disabled TIO generator, writing 1 to the sysfs enable attribute
-> > while another thread issues PPS_GEN_SETENABLE with a value of 0 can
-> > leave the timer stopped even though pps_gen->enabled is true. A later
-> > enable request then succeeds without producing any pulses.
-> > 
-> > PPS_GEN_SETENABLE holds info_lock across the driver's enable callback
-> > and the update of pps_gen->enabled, but enable_store() does not. Once
-> > the sysfs callback starts the timer, the ioctl can cancel it and clear
-> > pps_gen->enabled before enable_store() writes true back to the flag.
-> > The TIO driver then skips restarting the timer on the next enable
-> > request because it sees the generator as already enabled.
-> > 
-> > Hold info_lock across the driver callback and the state update in
-> > enable_store() so that PPS_GEN_SETENABLE cannot run between them.
-> > Use the same lock in system_show() and time_show() to serialize their
-> > access to the source with enable and disable requests.
-> > 
-> > Unlike an open character device, a sysfs callback cannot outlive
-> > source removal. cdev_device_del() drains active sysfs callbacks before
-> > pps_gen_unregister_cdev() clears pps_gen->info, so the callbacks need
-> > no NULL check.
+On Mon, 21 Dec 2026 22:26:44 +0300
+Batu Ada Tutkun <batuadatutkun@gmail.com> wrote:
+
+> The IIO core represents negative fixed-point values with the
+> sign on the integer part, or on the fractional part when the
+> integer part is zero.
 > 
-> Then what does the lock protect in system_show() and time_show()? If it
-> protects nothing there, can you drop it and keep only the enable_store()
-> change? This patch goes to stable, so the smaller the better.
-
-If you want even smaller, it should use guard()() from cleanup.h.
-With that being done, the rest can be still in the fix for the sake
-of consistency.
-
-...
-
-> > +	mutex_lock(&pps_gen->info_lock);
-> >  	ret = pps_gen->info->enable(pps_gen, status);
-> > +	if (!ret)
-> > +		pps_gen->enabled = status;
-> > +	mutex_unlock(&pps_gen->info_lock);
-> >  	if (ret)
-> >  		return ret;
-> > -	pps_gen->enabled = status;
+> The accelerometer and gyroscope offset write functions
+> unconditionally add the fractional part to the scaled integer
+> part, resulting in incorrect negative calibration biases.
 > 
-> Can you use scoped_guard() here, as PPS_GEN_SETENABLE does?
+> The minimum calibration bias is also calculated using the
+> same incorrect sign convention.
+> 
+> For example, writing an accelerometer calibration bias of
+> -1.5 m/s^2 is interpreted as -0.5 m/s^2. Writing -10 m/s^2
+> is rejected despite being within the supported range, while
+> -10.9 m/s^2 is interpreted as -9.1 m/s^2 and incorrectly
+> accepted.
+> 
+> Writing a gyroscope calibration bias of -1 rad/s is also
+> incorrectly rejected.
+> 
+> Subtract the fractional part when the integer part is negative
+> and correct the calculation of the minimum calibration bias,
+> matching the conversion used by inv_icm45600 and the
+> accelerometer implementation in inv_icm42607.
+> 
+> Fixes: a47c1cdcb901 ("iio: imu: inv_icm42600: add accelerometer IIO device")
+> Fixes: a095fadb443b ("iio: imu: inv_icm42600: add gyroscope IIO device")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Batu Ada Tutkun <batuadatutkun@gmail.com>
 
-Why not guard()()?
+Looks correct to me but I'm going to wait for Jean-Baptiste's feedback
+on this one. 
 
--- 
-With Best Regards,
-Andy Shevchenko
+Thanks,
 
-
+Jonathan
