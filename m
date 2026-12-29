@@ -1,108 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798546087;
-	b=YpgniDYbq+nFtFRFE1V76xllPH5ViQzWvjqCSWRKNgFATp/5A1d4sq9mBvpczOrdZfIy
-	 twYcBtxDSocoSs0XOBcVlF58+RGtC+6YaCXX0HElO9Z0znzh9VzbXdkQi05uMGqpFhwVq
-	 gQZGLfRoViILBatikQPvP2s2w8KpGMZtTQuqualtcPOCdfP6gLetw5NdJoprUML9Ts+/6
-	 Lo4Hbm4yYg1BadKZKMVzhSy+cq9TY+W6CWNISHWxePZtLMe2yeoG0gItly00dyL3B/NPp
-	 QIFLaHXCvgDKlJtSwM9lqTyCL8qUiCpgB/ceIobrGepMf0ELFsVfShN4rrSbAw3/2Ag==
+	t=1798546230;
+	b=CZc+cxGDtx1FhfGc+on1Ef4cyJv1JjKSV/oKgcQ6eUo3L5ogNh23TaQFCIxJFgeePjVi
+	 G43bjD6k2I40Bqyvgb03LD0DUvZmFNKgQlHffyvhZyr66/0SV/RdRO9Ahf38o28mZv0Ne
+	 1t/7KFN42QKAOlM2iZl3U6gEmd8Ru3jFV7wN/IP4Rpl8BEKNUoLwEzzHj3DoEzreOcqn0
+	 am9tr8l84oQSarRHvsVgkCwJJRwelg6emIFjmSCkmaguP8GfsCrBM66uuNyZjmKgQkCxQ
+	 bu9IpR+bkIuAVlLFnW1NCMl7icPjEQyvJ/G0Bs/h2uJ+x2LU5ySHu5FuOej6vISqcZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798546087;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=VagU5hPKJmpi5Pa1Vv/YrL4Ncg54lgYD6y0scX2Gt2g=;
-	b=XcEHgAftTCKKex5Zmhce67BjWweyqED/uBDqUcjp0bMD6IAcQCNiXgqkYEfC0P2Mq3Ue
-	 YfD+pHBQbtniDQcrWGZte6jaQmaAYS5WIG0VKQf9NvxuVGYmBOA0W15vUYQoEh4L4EXGR
-	 o26LsKEabr0AE0h/+QIg8v/TCur2WQTAcPosoNVKXl3F8pvSOzXcrtCSYQQDii2OnjAd2
-	 zmtRnclfhCCpd7tsoOQZOU9JkoJ1VkozYipdV4la2WEBd2Xi13WE9/TNkUcF/LKevL2dy
-	 U+krZWrLxUtRpoWJymT4gyX5a2amYdGRNJiYWoXWTRIz6e7mtaLcENTbJyCgqTIyNlw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798546230;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=gS81Y9qeOBfG4+OmeGixhPakClSjFDMzU3zObhSdroQ=;
+	b=znr7Y1UboeiTCyGUcp82FdKNQzTcP9DmUbReSI4vGPVpiHDVmARUJ30apmH7x8iVasXp
+	 HDnOmmCQK+blXF3Ie7K7+sHC1wbX0yoq7fM+TDyW4gR0dj9rAQuBSKtMs9RQBnPiHR3lU
+	 9Gom1cpSKowmezcx+vOMfBh0ZF9pSharGs6p/eC2pxkrl7ebtp3Xm4Mb4xEZGRq/MpNV0
+	 bl2Jl1f5+XuWbZfxd+7k+zGyCqREhu143JYHqRY0kwDTNWKJFBQpriCkdg7j3zY4+F6tw
+	 T6aTkFKQ+z0Dz3E2KT6ELYkVgUaeZPpr5C6N9NiAhEghStg2CPYq5Jd8E6bkJgD7nDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="frGB/Aio";
-	arc=none smtp.remote-ip=209.85.218.52
-Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=AVk5hbPX;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1F1F606A31F
-	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 12:08:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1F1F606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88BA6606A31F;
+	Tue, 29 Dec 2026 12:10:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88BA6606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=frGB/Aio
-Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c55e785b41fso959989066b.2
-        for <stable@vger.kernel.org>; Tue, 29 Dec 2026 04:08:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798546085; x=1799150885; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VagU5hPKJmpi5Pa1Vv/YrL4Ncg54lgYD6y0scX2Gt2g=;
-        b=frGB/AioUP12pJXRt1XxFwPu5KknfAE6wwLfnj63Cxa/RURNmIIgT9mdlP/5zqqRim
-         R+JusbXwIivddRFS3s0x4elJU/+2ArakGFIB/ApwZ5uekMMwM7lIJ3n5+2okKPb5rslk
-         1pIE2BABitCejVlQFc6qCk+iibhz7HyCd4VyLkLfa15a3ZJSb7Mh3RzbVlP6vXPIGAlN
-         0ggAw41PHTHu84PixJ/XXjZKaOSTWQAauSL5/dvc1WiM89C5hblSd81pn2lO1Ek7wX8A
-         ZKw7De1GXWwM+gx6+KZBqb1mBKY89dAseFybP2GoODvqgdgtJnATj8xxGBQnfpRv2mG4
-         IEJQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798546085; x=1799150885;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=VagU5hPKJmpi5Pa1Vv/YrL4Ncg54lgYD6y0scX2Gt2g=;
-        b=qg4k+X64uyvTR5TMG5Dkcet4IbwGXvsm2j9gXg7Spzc8Pv+R0gzDsgPeQt1O73zA3X
-         YPpBPxNvfWiV3uFwS53Ti3VzZHPU7+0puvW2eFU+KneSAUieSCMju6nyGTfEEWYXQ27Z
-         j0dRLpGsK7IStKiT6uZBQBguoBuQoN3yNqgLmpySM9A2/d3tdzK5rLXhoHOuVnhKhRfH
-         1/4wfwLjHWxisGEUPwZXM68a6l5U/drvKx01B/BVG3sdajOFXJ6QYVT9QAoJG+nwTVRQ
-         3NLxrYYpEz3DCIJ6KaJmlnnZjTTebrDEiJEifDTPVc2KEVLHxBjpQb8lYXlCsbaJsMjV
-         xQhw==
-X-Forwarded-Encrypted: i=1; AL+hErGXIXHn++SzqPRqbTK02dNkYR0Vdwlp/KPEbuuvn2Dwj+w1vaIfI8Ww9cTsXH5yiZsYND9/d7E=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEjfou0/Sn9i3gpdd6Qjpc2rL1iOSa/4VmJ1dNnltDmhiESDxQN
-	5i1lCsdn26GJUFezWcvPMqfKLhcDhl1QKCIOXQ1GT0lJL6j7oPZmZYV8
-X-Gm-Gg: AZFdTZcnQJyRLLgzRdTwAchWAw/Dd2POMEp0Fnb0ktqfATGYcvAu7y3U3Fj+5JxgDw6
-	vpbzuQJ9n/FPcQnYcyhUZ3f86VUVmMjupDk+/o6+vJuVdcyPNn5u2fV2jvCbxXvp1Whl85QX2Qx
-	34QHJ4xwbxxa7XFGsGhbHeXghBXyzyezcgtu/5maUhUYjOITnsEyh8aLJQQN7jodMnbAwqDF+K4
-	gDfqEEqRWBPBEyWyxgXeXMEsPsvgaDsWPsBolZLgvB92ump8eUB4Mc4ng9G7M6i2h2Z4OfUTNPz
-	3L2jer+AVjvk1JqiWTvEeK4HKhQ0TXam61JXmE+Vv4pGwBcRrZBKlgXQ13NrV32ASwZmV89EbyE
-	lcnREhc7OyvbwfsPCgLJS/GVpA9sKSgnHdkdqkZk59ip1aZ9cTJ7wRYPfYQ2Tflkx4ZAODnSdYg
-	IfoRbEFbQR0CIW+HgDD3gZb2oQJiAQuzPmRCnha8zoDEp9oGtLAneEYB8NKZfYU31+pUG0JbnD9
-	hVKepk7t/XZeaADSpwjYlgiEJ37uUXNLRFSRglGmBTZCZTrC4ioz3SOBQFRvlTHowMeisyEh52G
-	PqRUte3UiEWob8lkIrF7fMG4vFeQN/UkLuHhI+oBTMBj6tASCG9o2JFe9dQCA0LrjxpWSgKuaXL
-	j5REBUyti0Z+3unSUNAd2PrP+RhtGmh4ITR9f3wEOkQHD1d52nVqJCXxHngrDWstW6MWNZLV8Rg
-	bIhX7Vm2+n+DLAxFd76372vC4k7zJYPU82u6LbnvkC
-X-Received: by 2002:a17:907:3d55:b0:c52:490d:70e0 with SMTP id a640c23a62f3a-c59ea80ee3cmr1261498066b.37.1798546084860;
-        Tue, 29 Dec 2026 04:08:04 -0800 (PST)
-Received: from DESKTOP-NFZVUTU.localdomain ([176.240.168.105])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5a3f4116b2sm305632966b.69.2026.12.29.04.08.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 04:08:04 -0800 (PST)
-From: Utku Erol <utkuerol71@gmail.com>
-To: bpf@vger.kernel.org
-Cc: linux-arm-kernel@lists.infradead.org,
-	netdev@vger.kernel.org,
-	linux@armlinux.org.uk,
-	puranjay@kernel.org,
-	illusionist.neo@gmail.com,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	eddyz87@gmail.com,
-	memxor@gmail.com,
-	martin.lau@linux.dev,
-	song@kernel.org,
-	yonghong.song@linux.dev,
-	jolsa@kernel.org,
-	emil@etsalapatis.com,
-	ihor.solodrai@linux.dev,
-	stable@vger.kernel.org,
-	Utku Erol <utkuerol71@gmail.com>
-Subject: [PATCH bpf] bpf, arm32: Mask the shift count for register shifts
-Date: Tue, 29 Dec 2026 15:07:58 +0300
-Message-Id: <20261229120758.854973-1-utkuerol71@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=AVk5hbPX
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=gS
+	81Y9qeOBfG4+OmeGixhPakClSjFDMzU3zObhSdroQ=; b=AVk5hbPXOP/EoNFl5c
+	z+pqTsrZqsvV6+soXeyZNfQxNmtDJhhGJwSYkIIDoH4CrgKVQmPK6rzhs2Szr5mV
+	/6sYdOFDM+3lR0tfoaEsBCjAn3D2Lw4IWRShQ9ba8dnaq41Aj+Qqxq/CQD31AMnI
+	4uw5TvBPt2KrAGwZqezNACdM8=
+Received: from user-ThinkStation-P920.. (unknown [])
+	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wDXH8ANozNrCxBlRw--.16552S2;
+	Tue, 29 Dec 2026 20:09:50 +0800 (CST)
+From: Forest Huang <foresthhys@163.com>
+To: Theodore Ts'o <tytso@mit.edu>,
+	Andreas Dilger <adilger.kernel@dilger.ca>
+Cc: Baokun Li <libaokun@linux.alibaba.com>,
+	Jan Kara <jack@suse.cz>,
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+	Ritesh Harjani <ritesh.list@gmail.com>,
+	Zhang Yi <yi.zhang@huawei.com>,
+	Oleg Kiselev <okiselev@amazon.com>,
+	linux-ext4@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] ext4: reject resizing bigalloc filesystems with partial clusters
+Date: Tue, 29 Dec 2026 20:09:48 +0800
+Message-ID: <20261229120948.3499384-1-foresthhys@163.com>
+X-Mailer: git-send-email 2.45.2
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -113,116 +67,70 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDXH8ANozNrCxBlRw--.16552S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Zr1Dur1ruw47Gw48GrykZrb_yoW5JF4kpF
+	Z8AF15KrWSgF18uanFkw17X3y8uw1UCF45WFWkGw1YyryDJ3WftrnrtFyrZF4j9rs3Zrn0
+	qrn0gryj9ryDWa7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jKMKAUUUUU=
+X-CM-SenderInfo: 5iruv25wkk52i6rwjhhfrp/xtbCzw6Tmmszow6HOAAA3C
 
-The ARM shift instructions take the count from Rs[7:0], so a count of 32
-shifts everything out and a count of 64 shifts by 64, while BPF requires
-the count to be masked with 31 for 32-bit and with 63 for 64-bit
-operations. The JIT passes the count through unmasked, so the result
-differs from the interpreter.
+ext4_resize_fs() rounds the requested filesystem size down to a
+cluster boundary when bigalloc is enabled, but assumes that the
+current filesystem size is already cluster-aligned.  ext4_fill_super()
+does not enforce that assumption, so a filesystem with a partial last
+cluster can be mounted.
 
-For example, with the classic socket filter
+When such a filesystem is grown past its current group, the resize
+code may extend the group starting at the unaligned block count.  The
+group-add path converts that block number to a cluster number and can
+therefore free the cluster already containing live filesystem blocks.
+The subsequent flex-group setup also requires the old block count to
+be at a group boundary and hits BUG_ON(last).  Thus a resize can
+corrupt allocation metadata or panic the kernel.
 
-    ldi #1
-    ldx #32
-    lsh x
-    ret a
+Reject online resizing when a bigalloc filesystem's existing block
+count is not cluster-aligned.  Do this before changing filesystem
+metadata so that the unsupported geometry fails safely without freeing
+an active cluster.  Filesystems with a valid cluster-aligned size, and
+the existing rounding of the requested size, are unaffected.
 
-the interpreter returns 1 and the JIT returns 0. The filter was attached
-as uid 65534, so attaching it needs no privileges. ARSH leaks the sign
-bit instead: 0x80000000 arsh 32 gives 0x80000000 in the interpreter and
-0xffffffff on the JIT.
-
-The upper half of a 32-bit result is already correct, bpf_jit_needs_zext()
-is true and the verifier inserts the zero extension, so this is a wrong
-value and not an out-of-bounds access.
-
-Mask the count with 31 in the 32-bit path and with 63 in the 64-bit
-helpers.
-
-The mask is applied at the call sites because emit_alu_r() is also used
-for the 64-bit ALU operations, so it cannot tell a 32-bit shift from a
-64-bit one.
-
-The same bug exists on powerpc64 and powerpc32; fixes for both are on the
-list:
-
-https://lore.kernel.org/bpf/20261228182723.664809-1-utkuerol71@gmail.com/
-https://lore.kernel.org/bpf/20261229001500.742424-1-utkuerol71@gmail.com/
-
-This was found by differential testing of the JIT against the interpreter
-after the same problem was found on powerpc32 and powerpc64, and fixed
-with the assistance of an AI coding tool (Claude Code). Tested under
-qemu-system-arm with BPF_JIT=y and BPF_JIT_ALWAYS_ON=n, over three boots
-each. On a battery of 1152 32-bit ALU programs, 31 differed before and
-none after. On 6075 programs with 64-bit shifts by register, 954 differed
-before and none after.
-
-Fixes: 39c13c204bb1 ("arm: eBPF JIT compiler")
+Fixes: d77147ff443b ("ext4: add support for online resizing with bigalloc")
 Cc: stable@vger.kernel.org
-Signed-off-by: Utku Erol <utkuerol71@gmail.com>
+Signed-off-by: Forest Huang <foresthhys@163.com>
 ---
- arch/arm/net/bpf_jit_32.c | 25 +++++++++++++++++++++++++
- 1 file changed, 25 insertions(+)
 
-diff --git a/arch/arm/net/bpf_jit_32.c b/arch/arm/net/bpf_jit_32.c
-index 16ae9c435c61..72bf82fa9ab1 100644
---- a/arch/arm/net/bpf_jit_32.c
-+++ b/arch/arm/net/bpf_jit_32.c
-@@ -829,6 +829,13 @@ static inline void emit_a32_alu_r64(const bool is64, const s8 dst[],
- 
- 		rs = arm_bpf_get_reg32(src_lo, tmp2[1], ctx);
- 
-+		/* Rs[7:0] is the shift count, BPF requires count & 31 */
-+		if (BPF_OP(op) == BPF_LSH || BPF_OP(op) == BPF_RSH ||
-+		    BPF_OP(op) == BPF_ARSH) {
-+			emit(ARM_AND_I(tmp2[0], rs, 0x1f), ctx);
-+			rs = tmp2[0];
-+		}
-+
- 		/* ALU operation */
- 		emit_alu_r(rd[1], rs, true, false, op, ctx);
- 		if (!ctx->prog->aux->verifier_zext)
-@@ -984,6 +991,12 @@ static inline void emit_a32_lsh_r64(const s8 dst[], const s8 src[],
- 	rt = arm_bpf_get_reg32(src_lo, tmp2[1], ctx);
- 	rd = arm_bpf_get_reg64(dst, tmp, ctx);
- 
-+	/* Rs[7:0] is the shift count, BPF requires count & 63 */
-+	if (rt != tmp2[1])
-+		emit(ARM_MOV_R(tmp2[1], rt), ctx);
-+	emit(ARM_AND_I(tmp2[1], tmp2[1], 0x3f), ctx);
-+	rt = tmp2[1];
-+
- 	/* Do LSH operation */
- 	emit(ARM_SUB_I(ARM_IP, rt, 32), ctx);
- 	emit(ARM_RSB_I(tmp2[0], rt, 32), ctx);
-@@ -1008,6 +1021,12 @@ static inline void emit_a32_arsh_r64(const s8 dst[], const s8 src[],
- 	rt = arm_bpf_get_reg32(src_lo, tmp2[1], ctx);
- 	rd = arm_bpf_get_reg64(dst, tmp, ctx);
- 
-+	/* Rs[7:0] is the shift count, BPF requires count & 63 */
-+	if (rt != tmp2[1])
-+		emit(ARM_MOV_R(tmp2[1], rt), ctx);
-+	emit(ARM_AND_I(tmp2[1], tmp2[1], 0x3f), ctx);
-+	rt = tmp2[1];
-+
- 	/* Do the ARSH operation */
- 	emit(ARM_RSB_I(ARM_IP, rt, 32), ctx);
- 	emit(ARM_SUBS_I(tmp2[0], rt, 32), ctx);
-@@ -1033,6 +1052,12 @@ static inline void emit_a32_rsh_r64(const s8 dst[], const s8 src[],
- 	rt = arm_bpf_get_reg32(src_lo, tmp2[1], ctx);
- 	rd = arm_bpf_get_reg64(dst, tmp, ctx);
- 
-+	/* Rs[7:0] is the shift count, BPF requires count & 63 */
-+	if (rt != tmp2[1])
-+		emit(ARM_MOV_R(tmp2[1], rt), ctx);
-+	emit(ARM_AND_I(tmp2[1], tmp2[1], 0x3f), ctx);
-+	rt = tmp2[1];
-+
- 	/* Do RSH operation */
- 	emit(ARM_RSB_I(ARM_IP, rt, 32), ctx);
- 	emit(ARM_SUBS_I(tmp2[0], rt, 32), ctx);
+Environment:
+- Base commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24.
+- Kernel: Linux 7.4.0-rc7, x86-64, KASAN-enabled VM build.
+- Compiler: GCC 14.2.0, Ubuntu LLD 19.1.1.
 
-base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
+Testing:
+- Unmodified kernel: The ioctl accepted a resize from 65535 to 65536
+  blocks; ext4 reported block 65534 already freed and diagnosed a
+  corrupt block bitmap.
+- Patched kernel: The resize was rejected with EINVAL and ext4
+  reported that the filesystem has an unaligned block count.
+
+Reproducer and logs:
+https://gist.github.com/ForestHYS/96ef630df598499896113e09a84ad12c
+
+diff --git a/fs/ext4/resize.c b/fs/ext4/resize.c
+index 8bc79819ef16..4ae059a510c1 100644
+--- a/fs/ext4/resize.c
++++ b/fs/ext4/resize.c
+@@ -2036,6 +2036,12 @@ int ext4_resize_fs(struct super_block *sb, ext4_fsblk_t n_blocks_count)
+ retry:
+ 	o_blocks_count = ext4_blocks_count(es);
+ 
++	if (ext4_has_feature_bigalloc(sb) &&
++	    (o_blocks_count & ((1 << EXT4_CLUSTER_BITS(sb)) - 1))) {
++		ext4_warning(sb, "can't resize filesystem with unaligned block count");
++		return -EINVAL;
++	}
++
+ 	ext4_msg(sb, KERN_INFO, "resizing filesystem from %llu "
+ 		 "to %llu blocks", o_blocks_count, n_blocks_count);
+ 
 -- 
-2.34.1
+2.47.1
 
