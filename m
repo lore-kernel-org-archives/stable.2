@@ -1,62 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798511242;
-	b=bx/n4FvvNVYMX01Nvs2kcUMQBRbIa8qT/xnftQtXqt8A0pa0NYFPjPOEsAuZOvUNg2Dq
-	 BMwm6/vT+kUDRTcZAqklTE3pOkcpRasvYuxCYyw086c452xbDQXf3pndz32HPn+SeddfJ
-	 Tjlp977mFi68nXkWEHE8XsYz+uqYBDrQZ/2Zx6l7CHdszV1NNnF6Q1PqtASNVgZzS9VvB
-	 pXmK02wFBUvNpkuBTTYhZi9zv8AAK/4Gpm29ggSyFdzOoHc1lz/+uTUlKX6PuEEUWiL7c
-	 V6PXItE4iibHkdWuNbDOufkzx2iBOXA3muYwm9sE/Jt0u5US/OrDZuKvfvV+uftNwFw==
+	t=1798511498;
+	b=of38MPfs4RlrvODiMJo18Y6hLjYXebUV8exvrunBCvuO9ltA8FIELBKkQDVGvPzbXb80
+	 3eSlACXfj9iadMEoPEFJBN0H5wmDjAod5XbGIzqwyNu93g+LwtWtI1zn9tZCDE21fXTuN
+	 h9kEqfRBdd2+w3gHSAIYM8WqIGWRd/gEHne28GbQfse4/mQ2GP0UYxPjBN+z2OXmWrcSt
+	 +w0q1uY9qYz/rbq0KklngaT+lVG/Ex34Y8IXAboQsoTulYO4nlYd428HKGYRSqnJfTR4D
+	 rth0hK252/lJyjxBrhPX4qqwNPr55TWwOugvVydqbn/QoMdAHt//QvApDdb0C8KPHPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798511242;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=UoJICzV2kPJCqhr8jrbWPvf9iP8IGqRnXMUunQ3hR64=;
-	b=elVwe2aw78yVJzbcgkDVMKfI7X966cw7QME7JsvUhCE6jY3FQaJJcquZv9A0jW1TBrzW
-	 PGlGbaLY/YiMaJvmxffYdcbsFDQMSqWx3ViDtJ+S7+xqZRO4jjtWNQHHtud2RlDRmri6n
-	 aSP1cii+UMnxwURvYV+lMZjsvdd16Hzl8soaqUNx3m9r8c67rX2vFek3Emi9ChEVysdzK
-	 tw06ewkzMqgfBOLIDSJq9Nt+MYLja7k/fPMeCcn8GaWIalq3ptvcFniFg5UCXTT6EE0An
-	 zJRWAxI6dDe6RnRGuLguJiQjZn3u1v2BI43vIqpC+ZFbTQuePA/Mm6OG8CqrgzyOoXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798511498;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=At4/8RCxsMTZC60+m/fOKfmsNu5MNvWG9dkKqHBPR+I=;
+	b=PDpPlhVu278w5aHhuGxFTyYQ5zZ5iHBNP7GhVle5vvjPmxtFCoyvJycsTfsBYjkhKm3c
+	 fJtF1XKb+PiLIc1Pjcenb5QptNpzYCK6dtLyb+S/IL9UsAWzdr3UMWAU+BxfGyE1gBVpv
+	 /6t3AFW/gALiMLYQcUzgrZEkhMTKeroiWe7yXjzgyXZOqChoBH7lCx7v1wfTq+OcmsU1V
+	 OTOGXJ3Lk1Inq/2E1QZbfWcjly2TQhBBnGxoLLKnCXEHlcI1FBuP/dwCqleeCRwFz9/FL
+	 wB3gZsnuPWg6wSNs3ioHuH9S4JrX7rEzzl6VKI2gng5nI48ViWkguBjYGgeQdnRgQyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Jp3Y0Oe2;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Bvb/zo1r";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 632B8606A335;
-	Tue, 29 Dec 2026 02:27:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 632B8606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 932F0606A31F;
+	Tue, 29 Dec 2026 02:31:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Jp3Y0Oe2
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Uo
-	JICzV2kPJCqhr8jrbWPvf9iP8IGqRnXMUunQ3hR64=; b=Jp3Y0Oe2RUFlrAVnJh
-	qX2SzKgCYNDzKZeUqCl2hUP4PcJds+QM8zorWh4hlPT1tu9JON9hXf8NpaQsqfVS
-	mUc+1g0zPgF2JRFWuNLhFHexI8DFsMDiyDmpUMlBkBFHBqFDCot6h3jBWv6s3nfZ
-	9RazQuO7OLSVT4KjJ+a9Bh0s0=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wCnlDZpGjNrp8RHSQ--.20982S2;
-	Tue, 29 Dec 2026 10:26:49 +0800 (CST)
-From: "Li Youhong" <dayou5941@163.com>
-To: song@kernel.org,
-	yukuai@fygo.io
-Cc: magiclinan@didiglobal.com,
-	xiao@kernel.org,
-	linux-raid@vger.kernel.org,
-	Li Youhong <liyouhong@kylinos.cn>,
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bvb/zo1r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 081FD1F000DA;
+	Tue, 29 Dec 2026 02:31:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798511498;
+	bh=At4/8RCxsMTZC60+m/fOKfmsNu5MNvWG9dkKqHBPR+I=;
+	h=From:To:Cc:Subject:Date;
+	b=Bvb/zo1rd4XFdtoe+f2EpU+5oSfJzuQN8y4z0plFe41nMvx6QwrVpkdAXW1F5rgPu
+	 GgMJ2sowu452/AGzNGMIaNeLrTaMPaHhC1RS6BaI72l9X8qPFJgaGgN6uJ8OONveuI
+	 6xXlwlhRr/JaRX02lve6nbnD7Li91oGzwm5+IB3mFwNHa4h3pM+ARjoFrCiR490p7z
+	 /geZ2AScn5jpz5lYoH8UeubBk3+r5KiDEonQ9P6N1mAQj5RStJo5+83Gw3IAMvpbix
+	 7/X3b8xqhx/XwECPk9dqWFZFCUN33ebM4kKCZOgVjWy71ILAvEqiaYV6BQoVEWynj5
+	 ufkXxTip1Xbsw==
+From: Chao Yu <chao@kernel.org>
+To: jaegeuk@kernel.org
+Cc: linux-f2fs-devel@lists.sourceforge.net,
+	linux-kernel@vger.kernel.org,
+	Chao Yu <chao@kernel.org>,
+	syzbot+8b85865808c8908a0d8c@syzkaller.appspotmail.com,
+	syzbot+942fb6ce3ac2843a1420@syzkaller.appspotmail.com,
 	stable@vger.kernel.org
-Subject: [PATCH v4 11/14] md/raid5-ppl: fix wrong device sector for PPL IO during reshape
-Date: Tue, 29 Dec 2026 10:26:46 +0800
-Message-Id: <20261229022649.3445252-1-dayou5941@163.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261229021733.3418651-1-dayou5941@163.com>
-References: <20261229021733.3418651-1-dayou5941@163.com>
+Subject: [PATCH v2 1/6] f2fs: fix to do sanity check on block_count in sanity_check_raw_super()
+Date: Tue, 29 Dec 2026 02:31:32 +0000
+Message-ID: <20261229023131.2696015-7-chao@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -67,119 +61,188 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wCnlDZpGjNrp8RHSQ--.20982S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxXw43uw1UXF4UCw45Kw1rJFb_yoWrtryfpa
-	95tFySyrZ8XFyrJw47JFWkCFWFq3s5G3yUt343G34xuw43Kryvyay8AFy8Wa40yr98Aw47
-	J3y5trW5uFna9rJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07joWlkUUUUU=
-X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC+glI9mszGmndxQAA3+
 
-From: Li Youhong <liyouhong@kylinos.cn>
+From: Chao Yu <chao@kernel.org>
 
-raid5-ppl passes the location of the PPL header and of the logged
-partial parity to sync_page_io() as rdev->ppl.sector - rdev->data_offset,
-so that sync_page_io() adds the data offset back and the bio reaches
-rdev->ppl.sector. The PPL is stored before the data area, so this sector
-is negative.
+syzbot reported hung tasks in f2fs_balance_fs() and f2fs_llseek() on
+crafted images whose superblock declares a block_count (e.g. 16384
+blocks) larger than the backing device (5053 blocks / 40427 sectors):
 
-sync_page_io() compares the sector it receives with
-mddev->reshape_position to choose between rdev->data_offset and
-rdev->new_data_offset. That comparison only makes sense for an array
-sector. Once a reshape that increases the data offset is configured,
-mddev->reshape_position is not MaxSector and mddev->reshape_backwards is
-set. The comparison then holds for the negative PPL sector, and
-new_data_offset is used. The PPL header is read from and written to
-rdev->ppl.sector - data_offset + new_data_offset.
+  attempt to access beyond end of device
+  loop0: rw=0, sector=88936, nr_sectors = 8 limit=40427
 
-RAID5 with PPL can not run a reshape, check_reshape() rejects it, but a
-reshape can still be configured:
+  INFO: task kworker/u8:12:3318 blocked for more than 143 seconds.
+        Not tainted syzkaller #0
+  Workqueue: writeback wb_workfn (flush-7:0)
+  Call Trace:
+   <TASK>
+   __schedule+0x1760/0x5ba0
+   rt_mutex_schedule+0x76/0xf0
+   __rt_mutex_slowlock_locked+0x1f86/0x25f0
+   rwbase_write_lock+0x14c/0x780
+   f2fs_down_write_trace+0x34/0x1f0
+   f2fs_balance_fs+0x5d1/0x810
+   f2fs_write_inode+0x369/0x510
+   __writeback_single_inode+0x6a0/0x1230
+   writeback_sb_inodes+0x9db/0x1aa0
+   __writeback_inodes_wb+0x114/0x250
+   wb_writeback+0x42f/0xad0
+   wb_workfn+0xc98/0x10f0
+   </TASK>
 
-	mdadm --grow /dev/md0 --data-offset=<new offset>
+  INFO: task syz.1.23:6086 blocked for more than 143 seconds.
+        Tainted: G        W           syzkaller #0
+  Call Trace:
+   <TASK>
+   __schedule+0x16f3/0x4c20
+   rt_mutex_schedule+0x77/0xf0
+   __rt_mutex_slowlock_locked+0x1e04/0x25e0
+   __rwbase_read_lock+0xbc/0x180
+   down_read+0x127/0x1f0
+   f2fs_llseek+0x1e5/0x1840
+   __x64_sys_lseek+0x155/0x1f0
+   </TASK>
 
-The reshape stays configured and never runs. The array is started with
-mddev->reshape_position set each time, and at each start:
+In sanity_check_raw_super(), raw_super->block_count is validated only
+against segment_count and never against the backing block device size.
+On an oversized image, mount succeeds and the main area extends past
+the end of the device. When foreground GC (f2fs_balance_fs() ->
+f2fs_gc()) selects a victim segment beyond the device end, every read
+fails in bio_check_eod(). Because no blocks can be migrated
+(seg_freed == 0) and no write error triggers stop_checkpoint, f2fs_gc()
+loops indefinitely while holding gc_lock (and callers such as
+f2fs_fallocate() hold i_rwsem), hanging writeback, checkpoint, and
+concurrent lseek() threads.
 
-- ppl_load_distributed() does not find the PPL header, so the entries
-  of the log are not recovered.
-- ppl_write_empty_header() zeroes the PPL space, then writes the header
-  to the wrong sector, which is in the data that still lives at
-  rdev->data_offset, and corrupts the array.
+Validate raw_super->block_count against the backing device capacity
+during mount:
+- For single-device mounts, check in sanity_check_raw_super() using
+  bdev_nr_bytes(sb->s_bdev) >> le32_to_cpu(raw_super->log_blocksize)
+  (since sb->s_blocksize_bits is not yet updated at that point).
+  Also check the end of main area in sanity_check_area_boundary(), as
+  segment0_blkaddr plus segment_count can still exceed the device when
+  block_count doesn't.
+- For multi-device mounts, check each device's expected block count
+  against its bdev size and verify raw_super->block_count against the
+  sum of all device capacities in f2fs_scan_devices().
 
-This was reproduced with a 3 disk raid5 with PPL enabled, a data offset
-of 4096 sectors and a new data offset of 34816 sectors. After the array
-was stopped and assembled again, the header was read from and written to
-sector 30736 of the member disks instead of sector 16, and a 1 MiB
-region of the array no longer matched the data written before.
-
-Fix this problem by passing rdev->data_offset to sync_page_io_at() for
-the IO of the PPL header and of the logged partial parity, so that the
-sector is used as given. sync_page_io_at() is added by the earlier patch
-"md: add sync_page_io_at()" in this series.
-
-Fixes: 4536bf9ba2d0 ("raid5-ppl: load and recover the log")
+Reported-by: syzbot+8b85865808c8908a0d8c@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=8b85865808c8908a0d8c
+Reported-by: syzbot+942fb6ce3ac2843a1420@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=942fb6ce3ac2843a1420
+Fixes: aff063e266cb ("f2fs: add super block operations")
 Cc: stable@vger.kernel.org
-Signed-off-by: Li Youhong <liyouhong@kylinos.cn>
+Signed-off-by: Chao Yu <chao@kernel.org>
 ---
- drivers/md/raid5-ppl.c | 27 ++++++++++++++-------------
- 1 file changed, 14 insertions(+), 13 deletions(-)
+v2:
+- check the end of main area against device size as well.
 
-diff --git a/drivers/md/raid5-ppl.c b/drivers/md/raid5-ppl.c
-index 2e459d4c65e5..377cc4740754 100644
---- a/drivers/md/raid5-ppl.c
-+++ b/drivers/md/raid5-ppl.c
-@@ -905,10 +905,10 @@ static int ppl_recover_entry(struct ppl_log *log, struct ppl_header_entry *e,
- 			pr_debug("%s:%*s reading pp disk sector %llu\n",
- 				 __func__, indent, "",
- 				 (unsigned long long)(ppl_sector + i));
--			if (!sync_page_io(log->rdev,
--					ppl_sector - log->rdev->data_offset + i,
--					block_size, page2, REQ_OP_READ,
--					false)) {
-+			if (!sync_page_io_at(log->rdev,
-+					     ppl_sector - log->rdev->data_offset + i,
-+					     block_size, page2, REQ_OP_READ,
-+					     log->rdev->data_offset)) {
- 				pr_debug("%s:%*s read failed!\n", __func__,
- 					 indent, "");
- 				md_error(mddev, log->rdev);
-@@ -983,8 +983,9 @@ static int ppl_recover(struct ppl_log *log, struct ppl_header *pplhdr,
- 		while (pp_size) {
- 			int s = pp_size > PAGE_SIZE ? PAGE_SIZE : pp_size;
+ fs/f2fs/super.c | 57 ++++++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 56 insertions(+), 1 deletion(-)
+
+diff --git a/fs/f2fs/super.c b/fs/f2fs/super.c
+index d72369f45e61..30f5043ba741 100644
+--- a/fs/f2fs/super.c
++++ b/fs/f2fs/super.c
+@@ -4028,6 +4028,14 @@ static int __f2fs_commit_super(struct f2fs_sb_info *sbi, struct folio *folio,
+ 	return ret;
+ }
  
--			if (!sync_page_io(rdev, sector - rdev->data_offset,
--					s, page, REQ_OP_READ, false)) {
-+			if (!sync_page_io_at(rdev, sector - rdev->data_offset, s,
-+					     page, REQ_OP_READ,
-+					     rdev->data_offset)) {
- 				md_error(mddev, rdev);
- 				ret = -EIO;
- 				goto out;
-@@ -1046,9 +1047,9 @@ static int ppl_write_empty_header(struct ppl_log *log)
- 	pplhdr->signature = cpu_to_le32(log->ppl_conf->signature);
- 	pplhdr->checksum = cpu_to_le32(~crc32c(~0, pplhdr, PAGE_SIZE));
++/* sbi->log_blocksize and sb->s_blocksize_bits are not initialized yet */
++static u64 raw_super_dev_blocks(struct f2fs_sb_info *sbi,
++				struct f2fs_super_block *raw_super)
++{
++	return bdev_nr_bytes(sbi->sb->s_bdev) >>
++				le32_to_cpu(raw_super->log_blocksize);
++}
++
+ static inline bool sanity_check_area_boundary(struct f2fs_sb_info *sbi,
+ 					struct folio *folio, pgoff_t index)
+ {
+@@ -4094,7 +4102,18 @@ static inline bool sanity_check_area_boundary(struct f2fs_sb_info *sbi,
+ 			  main_blkaddr, seg_end_blkaddr,
+ 			  segment_count_main << log_blocks_per_seg);
+ 		return true;
+-	} else if (main_end_blkaddr < seg_end_blkaddr) {
++	}
++
++	/* multi-device image is checked in f2fs_scan_devices() */
++	if (!RDEV(0).path[0] &&
++	    main_end_blkaddr > raw_super_dev_blocks(sbi, raw_super)) {
++		f2fs_info(sbi, "MAIN_AREA end (%llu) exceeds device size (%llu blocks)",
++			  main_end_blkaddr,
++			  raw_super_dev_blocks(sbi, raw_super));
++		return true;
++	}
++
++	if (main_end_blkaddr < seg_end_blkaddr) {
+ 		int err = 0;
+ 		char *res;
  
--	if (!sync_page_io(rdev, rdev->ppl.sector - rdev->data_offset,
--			  PPL_HEADER_SIZE, page, REQ_OP_WRITE | REQ_SYNC |
--			  REQ_FUA, false)) {
-+	if (!sync_page_io_at(rdev, rdev->ppl.sector - rdev->data_offset,
-+			      PPL_HEADER_SIZE, page, REQ_OP_WRITE | REQ_SYNC |
-+			      REQ_FUA, rdev->data_offset)) {
- 		md_error(rdev->mddev, rdev);
- 		ret = -EIO;
+@@ -4255,6 +4274,16 @@ static int sanity_check_raw_super(struct f2fs_sb_info *sbi,
+ 		return -EFSCORRUPTED;
  	}
-@@ -1083,10 +1084,10 @@ static int ppl_load_distributed(struct ppl_log *log)
  
- 	/* searching ppl area for latest ppl */
- 	while (pplhdr_offset < rdev->ppl.size - (PPL_HEADER_SIZE >> 9)) {
--		if (!sync_page_io(rdev,
--				  rdev->ppl.sector - rdev->data_offset +
--				  pplhdr_offset, PAGE_SIZE, page, REQ_OP_READ,
--				  false)) {
-+		if (!sync_page_io_at(rdev,
-+				     rdev->ppl.sector - rdev->data_offset +
-+				     pplhdr_offset, PAGE_SIZE, page, REQ_OP_READ,
-+				     rdev->data_offset)) {
- 			md_error(mddev, rdev);
- 			ret = -EIO;
- 			/* if not able to read - don't recover any PPL */
++	/* multi-device image is checked in f2fs_scan_devices() */
++	if (!RDEV(0).path[0] &&
++	    le64_to_cpu(raw_super->block_count) >
++				raw_super_dev_blocks(sbi, raw_super)) {
++		f2fs_info(sbi, "block_count (%llu) exceeds device size (%llu blocks)",
++			  le64_to_cpu(raw_super->block_count),
++			  raw_super_dev_blocks(sbi, raw_super));
++		return -EFSCORRUPTED;
++	}
++
+ 	if (__F2FS_HAS_FEATURE(raw_super, F2FS_FEATURE_DEVICE_ALIAS) &&
+ 	    (!RDEV(0).path[0] || !RDEV(1).path[0])) {
+ 		f2fs_info(sbi, "Device aliasing requires a multi-device configuration");
+@@ -5102,6 +5131,7 @@ static int f2fs_scan_devices(struct f2fs_sb_info *sbi)
+ 	unsigned int max_devices = MAX_DEVICES;
+ 	unsigned int logical_blksize;
+ 	blk_mode_t mode = sb_open_mode(sbi->sb->s_flags);
++	u64 total_dev_blocks = 0;
+ 	int i;
+ 
+ 	/* Initialize single device information */
+@@ -5174,6 +5204,24 @@ static int f2fs_scan_devices(struct f2fs_sb_info *sbi)
+ 		/* to release errored devices */
+ 		sbi->s_ndevs = i + 1;
+ 
++		if (max_devices > 1) {
++			u64 bdev_blocks = bdev_nr_bytes(FDEV(i).bdev) >>
++					sbi->log_blocksize;
++			u64 expected_blocks =
++				((u64)FDEV(i).total_segments <<
++					sbi->log_blocks_per_seg) +
++				(i == 0 ?
++				 le32_to_cpu(raw_super->segment0_blkaddr) : 0);
++
++			if (expected_blocks > bdev_blocks) {
++				f2fs_info(sbi, "Device [%2d] (%s) expected blocks (%llu) exceeds device size (%llu blocks)",
++					  i, FDEV(i).path, expected_blocks,
++					  bdev_blocks);
++				return -EFSCORRUPTED;
++			}
++			total_dev_blocks += bdev_blocks;
++		}
++
+ 		if (logical_blksize != bdev_logical_block_size(FDEV(i).bdev))
+ 			sbi->aligned_blksize = false;
+ 
+@@ -5201,6 +5249,13 @@ static int f2fs_scan_devices(struct f2fs_sb_info *sbi)
+ 			  FDEV(i).total_segments,
+ 			  FDEV(i).start_blk, FDEV(i).end_blk);
+ 	}
++	if (max_devices > 1 &&
++	    le64_to_cpu(raw_super->block_count) > total_dev_blocks) {
++		f2fs_info(sbi, "block_count (%llu) exceeds total device size (%llu blocks)",
++			  le64_to_cpu(raw_super->block_count),
++			  total_dev_blocks);
++		return -EFSCORRUPTED;
++	}
+ 	return 0;
+ }
+ 
+-- 
+2.49.0
 
