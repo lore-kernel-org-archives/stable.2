@@ -1,115 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798584219;
-	b=kCNIYIZuT65h3PIMF2Kze35ZDWFGQ3joEHPjGuPvF6BOP/6B+pIzf8vSb6oFbCKNhySa
-	 PKWt3dOUwcUKfEnck4frT0OkYbN2AMuUnXnLFNHJdB92NQKzdZlK+z9dNA+S+JZ/pvJoA
-	 Hq4ytd0yXsYhKHXr8JTD9LES5a2X/O9nZ1+IodHVcdv/E4qlF0TuDt9Dx8ZC+td4RTylC
-	 KViQbUWTAQPQ1AlG63AfPBK/AEamRTd7Etnz2Rk1xVOu5rJ1EV0HIx/A2/5B4gAFBOg+o
-	 LNtU2FIDDZuYSuHEyEn5OVHI1Z7a2L7f7EiO4rB+QxOfqt64SlBxN+NXQEB0kFlNZoA==
+	t=1798584695;
+	b=BZQD1Dixqqlg6Y4TbP3AfT19jtZPSNUSCGxgDxud8Dc6PJF4v/pxmK+Qw1w37hv1jaQm
+	 oIcnypDQG4fPCTGAHaY+nwUUTCG7AlP2gdaawyT8XogENdussQKY6p0Y7SD+Dm8w2p9GW
+	 b+sQ3nNFL+pd49gC5V5ZuLvqV3WaZac/zVmNcsIWLV4Df5zfoat5ov8jC29uWt658EozL
+	 b7c1oWrG3u3Xtkp8gcjbnPLZccAaJ2vhfAgwAK8PGi7NgMwcKghXOO/9vgFrG0ozTxzb/
+	 mubP8OJWNWXatM8sJFG9q+Kdcz4JbysvDAIaezXtV3BZJeJ9LO+Lka8tK9xczalqx7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798584219;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=CybHvfCMPK3bDZ28ERAzxArnM1pzWKNlCjJXb7sf/3k=;
-	b=R6ELHAiQTCndkeCaqwUc+gG+hzEqdFv+iUtIDdaF3y7EJdgdRVJ7qVM/d3pmU9YCpNvg
-	 z+S6z+pgYVSUYm+I+KPT9LZah5InmuhW1oX1qIg7HDwMpAFLKxnBemgXhqzITSzPoDQCx
-	 3KhFzUCvm2RCF+FWnZS2DT+JWf+5Jhk7SkD3qrdyvi1whJC+MRmILZMBgV7mM7Hp0vMaG
-	 wQAWXbtXcNmJAkHR/JNmQblHuvWH9S+J9OVvc+hCrs67IQ0WjR5v3PzqHdERPtY3h0cZU
-	 VzvTdsvrNbG8AyB/nA9foBQnYdf+mBXOebWl0nX3s3dNU57bndrsxLdURYrF27RLxZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798584695;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=hUD2sboXxSVV7HiElUKOQmnptkNIWX+A9zBXcPKVPkQ=;
+	b=i4pZ4bEuuk4/Yp4VQY5Fn9dJETauvJUcGbonR2GXlIgFzcFp9Dz+hKDHL//6Vpqmtvdp
+	 4H/Pky+ubanGi+/ZmXO7MAVCH5U4dNJ2PPtbuksfg+/KctUbjAvBkkuY+RgRqIgfczPxk
+	 pZZoxNezF7gXIYNBW7CkZx3TOUIDj9NVJgPgZvO+JIRoObJV7oDogbwZQSC3BBZcbYVXQ
+	 x7Zis0cJkz3HTySq6nMew2awL+XI0yjNJjPFi5Csd5RVIYOj85x1QnRjIA9FTtrtR+XMa
+	 QdHea31B8OVmn8FZHH0CxISD9V1sCEl58RJiBaAhwZdn7ufFX4+jUCCmaM8e2IhwCgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x2Cnx8TO;
-	arc=none smtp.remote-ip=209.85.218.50
-Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jMz3Sa8I;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02E0D606A335
-	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 22:43:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02E0D606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B886606A31F;
+	Tue, 29 Dec 2026 22:51:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x2Cnx8TO
-Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c599178442fso978324866b.2
-        for <stable@vger.kernel.org>; Tue, 29 Dec 2026 14:43:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798584217; x=1799189017; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=CybHvfCMPK3bDZ28ERAzxArnM1pzWKNlCjJXb7sf/3k=;
-        b=x2Cnx8TOusy4iW67ln+2eoGKIA9fxq3jkkre2sRb0oLosRt0Oi/JwPcURWGGWwt85L
-         cUOxo9dSxKRDbYe1CiGi0iu5oe0vQ1FBIRyzVizRgThcxC04mZuBsKmze19XMf/3ywDZ
-         qnfiSDytTTPediuFnLascLPu4HzzROhdhtUi4E7jpjx1oU1PnDvNfMLtCAKqVRZrrBdS
-         2b0sGKoAwFk6vXcae65wWSplKx/AGh5+eSQKQs+XI0iFYQVmmABMcuATktRhir9X5/a9
-         /vt56ufmtPmIQF9qN83LiibBlaNHMRTxT+0apt5uuG1OLh4r6+CgsgW3S0MA8BpNkRgx
-         fs6A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798584217; x=1799189017;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=CybHvfCMPK3bDZ28ERAzxArnM1pzWKNlCjJXb7sf/3k=;
-        b=AOg2oRTApAdSaO5EeWn1w1qsnMGXESTAcC/0iz2wbrK3nOhfmmXkNncA3m25aI/7Gg
-         dSpiRNrnBoK3WYwA6U+L7wDSx+fU0kv9j7A2/DtS6dCYOn+5jDrt8VSskA3rZ/E2ZqQ8
-         BZ56JK0R6avxIsQgoXSNJeQG+09Ybm2YnQsiwYBnLvJaS0PLmnBZlvLa2F7oTvPSGSZ7
-         Umx5RwGHa/Qd4P+GvlWkvui5MS323I/Bzfdmt7u7wJwYxmb+MicqB7yWNcaTpu5u7GVr
-         XBwFyRf3T8y9TB/oRx3GYwF7KVefzZnrHp4VxY7+rC51On/qyZHpIhT21N1Oyfg6iv2G
-         4OHw==
-X-Forwarded-Encrypted: i=1; AL+hErEVNREfID7L+RhmqsufiaWndW5gbIHTALVJc/i92lOME7yKd4JSYcGSut18v0xpCowiWTD2AXI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF1zJVRtQjMK+kW9vd/peihXlQWEQiJi/nHT+HHqk/UGLX90m2u
-	pPxQ01AolOmWQm8jKiihz8CRRM7HhlOPyQE+cu22+wU2BgQ/CDKd6hwI
-X-Gm-Gg: AZFdTZdVkHE4lTugYqRvgpVoBLfMKapD5kjMDBD86BdWqWmdG2893rpowsOXw3nOsNZ
-	sYOJI9cGAW4mRU5g9r6zdFSa5EhtiMsjy5lrh91/snB3viQI4fWBTlG2reWBN6SLgl9Qvya5zZ9
-	Gh3HoIGXrqG9jjpJtvnV5to2Ijksn5hAWn6zoXaGdvSdsbxDfd0lkS53Qs164aFpAnsn361UZVz
-	81q11vxgNGqaprwpNM79+JUfUvgplV/HJ5NhbMip1aLZwwA9JHNT7uPcKADllGhCd44azC3FL0S
-	GxYqXMe8/Lz0Prwl93IMbN6FaO7wXvo3YD5YlUVvUbhksN/6RteVX5gso+koj2qP2Ed97oBIo0K
-	d4fdUF8vswpUuk7cnQY/am4S4BfwIUVvIBhLp0YQhlpbnyTr9xPlqaJQ0JKw7hIVD2A9vpirdg9
-	+W+DhzHelNjdOb3qfZBHWFANZCSwt8xK39kZ0n2ZbZS9a0Sp3TK8f9SrEbQodgFiEwtNy8gYusA
-	B+3kTqqkVyJjZFB7MCrMaAGiig7ZJOP57kHQnBjPRg9wM1EtZcii2NLPEKQopjybkvy9gdKiw3j
-	qt64vs1Ags/oafUQS7jojbYStt8rTEd7CkdzmzSZTABY4zSmM8XlNc+/cdvyLjfelLOdOkrSsws
-	tJvOHnabsMB80rb6CYmuYWaey7i7AFM4cFTI2k/I8txVGRt8lWnrJgQkrOuk4Vmhcf8tNWVNrlq
-	9MPKH41VX7kcY6fJXw0ea4MhuhkaSPG+aBoenovsFs
-X-Received: by 2002:a17:907:7904:b0:c52:590f:5919 with SMTP id a640c23a62f3a-c59ea803c29mr1518967366b.13.1798584217237;
-        Tue, 29 Dec 2026 14:43:37 -0800 (PST)
-Received: from DESKTOP-NFZVUTU.localdomain ([176.240.168.105])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d02e5279d1sm8084924a12.25.2026.12.29.14.43.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 14:43:36 -0800 (PST)
-From: Utku Erol <utkuerol71@gmail.com>
-To: ast@kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	eddyz87@gmail.com,
-	memxor@gmail.com,
-	hbathini@linux.ibm.com,
-	chleroy@kernel.org,
-	naveen@kernel.org
-Cc: martin.lau@linux.dev,
-	song@kernel.org,
-	yonghong.song@linux.dev,
-	jolsa@kernel.org,
-	emil@etsalapatis.com,
-	ihor.solodrai@linux.dev,
-	bpf@vger.kernel.org,
-	maddy@linux.ibm.com,
-	mpe@ellerman.id.au,
-	npiggin@gmail.com,
-	ritesh.list@gmail.com,
-	sshegde@linux.ibm.com,
-	linuxppc-dev@lists.ozlabs.org,
-	Utku Erol <utkuerol71@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH bpf 3/3] bpf, powerpc: Always sign extend BPF_MEMSX loads on PPC32
-Date: Wed, 30 Dec 2026 01:43:23 +0300
-Message-Id: <20261229224323.1656722-4-utkuerol71@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261229224323.1656722-1-utkuerol71@gmail.com>
-References: <20261229224323.1656722-1-utkuerol71@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jMz3Sa8I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83CC11F000DA;
+	Tue, 29 Dec 2026 22:51:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798584695;
+	bh=hUD2sboXxSVV7HiElUKOQmnptkNIWX+A9zBXcPKVPkQ=;
+	h=From:Subject:Date:To:Cc;
+	b=jMz3Sa8I4VYHyOzJa8Es4oWW0EsCt4bplxmJlSLpAPjmdKCf+zBtk5rO87FP8+wjL
+	 Ij7TARNX5pwXubBgQA9mO3kIjjQK+4tZuGZXbiGdKcx/0gxPy8LisGqjz1WfMe3TYn
+	 hQIH7CpiBhQsigiVg8GWB06Laboq6u2Qx3rvuDPH1sEKpzrz4gDdGOG9ecChwuIB4H
+	 vbSprhX5rWiAuK/izhHT0zJQmPhWRle56XqL4Y0G6uKvUri5h4gp8mH29MjLqDiyjn
+	 yf72dopUv3TiRAyiCfyrblkTvtvsc/3SfuBjgTO1Dri574PtGrkAz6d+BTNNKkC5eJ
+	 4Qp7hI63JmBag==
+From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
+Subject: [PATCH net 0/4] tcp: fix crashes when cloning a listener
+Date: Tue, 29 Dec 2026 23:51:03 +0100
+Message-Id: <20261229-net-tcp-ulp-listener-v1-0-ef9578898453@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -119,43 +53,73 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAFc5NGsC/yWMwQqDMBAFf0XeuQu6WNH+SulB42q3SBqyUQTx3
+ 5u2xxmYOWASVQy34kCUTU3fPkN1KeCevZ+FdMwMLrmpmDvykii5QOsSaFFL4iVSy1N/bbtyrAd
+ GTkOUSfff9o5c4PGXtg4vcek7xHl+AMW6f259AAAA
+X-Change-ID: 20261229-net-tcp-ulp-listener-82fa5890d4b2
+To: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+ Neal Cardwell <ncardwell@google.com>, Kuniyuki Iwashima <kuniyu@google.com>, 
+ Florian Westphal <fw@strlen.de>
+Cc: netdev@vger.kernel.org, mptcp@lists.linux.dev, 
+ "Matthieu Baerts (NGI0)" <matttbe@kernel.org>, stable@vger.kernel.org, 
+ Steffen Klassert <steffen.klassert@secunet.com>, 
+ Herbert Xu <herbert@gondor.apana.org.au>, 
+ Sabrina Dubroca <sd@queasysnail.net>, Yonghong Song <yhs@fb.com>, 
+ Andrii Nakryiko <andriin@fb.com>, Martin KaFai Lau <kafai@fb.com>, 
+ Alexei Starovoitov <ast@kernel.org>, bpf@vger.kernel.org
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1708; i=matttbe@kernel.org;
+ h=from:subject:message-id; bh=2f0eKphrtrZSdnccg8AlIhpOjA3siSJePrdjp5tpIEg=;
+ b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLJNLHMdHrydY/XKhInzJdfl7eyruN7VfXFJqN/erlfXJ
+ CR0O6m0o5SFQYyLQVZMkUW6LTJ/5vMq3hIvPwuYOaxMIEMYuDgFYCLP1zMyvPMNk1CRFMrbvtLK
+ 6X3GxuJfxxfoR67c9XiaiHB1rOsuboZ/RuK79vPOdSsLWzOpjXdf1yZ1tjWnmLekNoi+mKbf/iu
+ eDwA=
+X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
+ fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
 
-The JIT writes the high word of the destination of a sign-extending load
-only if the verifier does not insert zero extensions. But BPF_MEMSX
-defines a 64-bit register, so the verifier never inserts anything for it,
-and the high word keeps its old value.
+A listener is cloned without its lock when accepting a connection: its
+ULP, or its congestion control, can be modified during the copy.
 
-Always write the high word.
+- Patch 1: do not release the MPTCP context of the listener twice, when
+  its ULP has just been released. A fix for v5.7.
 
-Found using my test setup and fixed with AI assistance (Claude).
-Tested by comparing the JIT with the interpreter under qemu-system-ppc
-(mac99) with BPF_JIT_ALWAYS_ON=n, over three boots each: 240 test cases
-gave a different result than the interpreter before, and none after.
-BPF_PROBE_MEMSX was not tested.
+- Patch 2: do not use a pointer to the ULP ops cleared in the middle of
+  the copy, when closing an MPTCP listener. A fix for v5.6.
 
-Fixes: 8ecf3c1dab1c ("powerpc/bpf/32: Fix failing test_bpf tests")
-Cc: stable@vger.kernel.org
-Signed-off-by: Utku Erol <utkuerol71@gmail.com>
+- Patch 3: refuse espintcp on a former listener: it might still be being
+  cloned, which this ULP doesn't support. A fix for v5.6.
+
+- Patch 4: similar to patch 2, but for the congestion control ops, when
+  switching from or to a BPF one. A fix for v5.6.
+
+I initially wrote Patch 2 because I found this issue while validating
+a229aea7c95a ("mptcp: diag: do not dump a released subflow context"),
+but then Sashiko/Clashiko found other existing and related issues that
+seemed valid to me, so here are the suggested fixes.
+
+Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 ---
- arch/powerpc/net/bpf_jit_comp32.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Matthieu Baerts (NGI0) (4):
+      mptcp: don't release the listener's context twice
+      tcp: ulp: fix torn ops when cloning a listener
+      tcp: ulp: deny espintcp on a former listener
+      tcp: fix torn CC ops when cloning a listener
 
-diff --git a/arch/powerpc/net/bpf_jit_comp32.c b/arch/powerpc/net/bpf_jit_comp32.c
-index 3acef5dac17c..856727bf97d1 100644
---- a/arch/powerpc/net/bpf_jit_comp32.c
-+++ b/arch/powerpc/net/bpf_jit_comp32.c
-@@ -1099,8 +1099,8 @@ int bpf_jit_build_body(struct bpf_prog *fp, u32 *image, u32 *fimage, struct code
- 					EMIT(PPC_RAW_LWZ(dst_reg, src_reg, off));
- 					break;
- 				}
--				if (!fp->aux->verifier_zext)
--					EMIT(PPC_RAW_SRAWI(dst_reg_h, dst_reg, 31));
-+				/* A 64-bit result: the verifier does not extend it */
-+				EMIT(PPC_RAW_SRAWI(dst_reg_h, dst_reg, 31));
- 
- 			} else {
- 				switch (size) {
--- 
-2.34.1
+ net/ipv4/inet_connection_sock.c |  6 ++++++
+ net/ipv4/tcp_ulp.c              |  7 +++++--
+ net/mptcp/subflow.c             | 16 +++++++++++++++-
+ 3 files changed, 26 insertions(+), 3 deletions(-)
+---
+base-commit: a786e9f71866ac875e994e166e555e1da57042c4
+base-tree: https://git.kernel.org/pub/scm/linux/kernel/git/netdev/net.git main
+change-id: 20261229-net-tcp-ulp-listener-82fa5890d4b2
+
+Best regards,
+--  
+Matthieu Baerts (NGI0) <matttbe@kernel.org>
 
