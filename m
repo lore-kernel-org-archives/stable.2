@@ -1,57 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798545807;
-	b=0JAoqzT4aiSK2xYZRrWTnApVb4RCQloKyj9+RLM2uj5V8VBHV5FJEEbIuFVivcA87V+k
-	 7JA5aUbDH89OUyzkapvgtemKq1Nyhkfl+mxNC+shGdr5I39Nk3Zok13nPK7g1HUkqU+86
-	 DQQVizj4iMc8EBMsULf5Yuy2t9yUj12fdWEQV5/Pm8UEQTe+XaXuYBT6tlEI+jErp8Fv5
-	 Gr6vkz8BOIh9F+1Jhh/lqodrtZPq1oNDEs+/zpv2KXVtNZjQR8N/Zn80BfZGN0xk4pcoY
-	 /l0ERaP0YXJ3wAGavb0s8R6SuWoc0WkVfFqWEpN8YrZR9lPrnEu5ClLCBk5fNRH72gg==
+	t=1798546087;
+	b=YpgniDYbq+nFtFRFE1V76xllPH5ViQzWvjqCSWRKNgFATp/5A1d4sq9mBvpczOrdZfIy
+	 twYcBtxDSocoSs0XOBcVlF58+RGtC+6YaCXX0HElO9Z0znzh9VzbXdkQi05uMGqpFhwVq
+	 gQZGLfRoViILBatikQPvP2s2w8KpGMZtTQuqualtcPOCdfP6gLetw5NdJoprUML9Ts+/6
+	 Lo4Hbm4yYg1BadKZKMVzhSy+cq9TY+W6CWNISHWxePZtLMe2yeoG0gItly00dyL3B/NPp
+	 QIFLaHXCvgDKlJtSwM9lqTyCL8qUiCpgB/ceIobrGepMf0ELFsVfShN4rrSbAw3/2Ag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798545807;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:X-Developer-Signature:X-Developer-Key:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798546087;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=mBoOnhtKm94kDbFCQeaIjtVkb/1v/CFw3BcY6l3+6mI=;
-	b=0raQ9cAUYXhG4z3UQq7k+mlVdjRa9uSZ4Ilmy8o2i1aKEzEfCO0Y9O+nIQ8hLpJCiRpR
-	 wCVk5dVSL5b7mC6Coflhpcf1fsFnQZgX/GaebTuKjBFNvg0VyvpdqHBusYtRH14TzfHFD
-	 GyPswc47IpESWEtjz3nYxw7DEW5H2xvm3Zwe/9ZznuqsOiLd4j+YRuPVzqmjugKGHG7lV
-	 f0bRWMZ0gpYc8F3wARp9v+UgeTLDT1Dr2OIM2uJNO9t3QQmDuKDe3y0QpH37vCZ+bRnuU
-	 XFyb3jnP8qXNaa+V3q4fzqmL7rfSGDzatistFk5SI4/39QbMLIDZHrMdqSSG+ImAkug==
+	bh=VagU5hPKJmpi5Pa1Vv/YrL4Ncg54lgYD6y0scX2Gt2g=;
+	b=XcEHgAftTCKKex5Zmhce67BjWweyqED/uBDqUcjp0bMD6IAcQCNiXgqkYEfC0P2Mq3Ue
+	 YfD+pHBQbtniDQcrWGZte6jaQmaAYS5WIG0VKQf9NvxuVGYmBOA0W15vUYQoEh4L4EXGR
+	 o26LsKEabr0AE0h/+QIg8v/TCur2WQTAcPosoNVKXl3F8pvSOzXcrtCSYQQDii2OnjAd2
+	 zmtRnclfhCCpd7tsoOQZOU9JkoJ1VkozYipdV4la2WEBd2Xi13WE9/TNkUcF/LKevL2dy
+	 U+krZWrLxUtRpoWJymT4gyX5a2amYdGRNJiYWoXWTRIz6e7mtaLcENTbJyCgqTIyNlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jb1ur+hz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="frGB/Aio";
+	arc=none smtp.remote-ip=209.85.218.52
+Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1B2F606A31F
-	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 12:03:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1F1F606A31F
+	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 12:08:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1F1F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jb1ur+hz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CD8F1F000D9;
-	Tue, 29 Dec 2026 12:03:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798545806;
-	bh=mBoOnhtKm94kDbFCQeaIjtVkb/1v/CFw3BcY6l3+6mI=;
-	h=From:To:Cc:Subject:Date;
-	b=Jb1ur+hzmGTkmjmyvMkF8viY1TR0li8M/yFJ2UZCSz+RS18QVnjt1aITIWXg1TzJt
-	 lgTGwxhZYgcNb+hxHjeRFoc1M+XBLujxfw/DvTsTqtDLp11jPyD2pDWlwFqNr9hvAy
-	 2XVX/57EqL406JQCgcCB/jy9GyMuCLJ+KEMaoIgFduBB/vAHFlRsDvN7pfoazKRl9I
-	 MjlGf4ZUsz2muyUl/ZPsRSOuKZT/J5e6HkWVxNXStK3k9ILzigkycwER/ZBaGwjt0j
-	 CHaJxSV3zXCDiEMvKyKSu8RHMgpBmhTL7OJl6s9AJLb/L0kf/oraTzDzJkVWKyps1q
-	 F3ae96Joksmtw==
-From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-To: stable@vger.kernel.org,
-	gregkh@linuxfoundation.org,
-	sashal@kernel.org
-Cc: Kuniyuki Iwashima <kuniyu@google.com>,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Willem de Bruijn <willemb@google.com>,
-	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Subject: [PATCH 6.6.y] tcp: Use icsk_bind_hash->l3mdev in __inet_bhash2_update_saddr() and __inet_inherit_port().
-Date: Tue, 29 Dec 2026 13:03:03 +0100
-Message-ID: <20261229120302.805316-2-matttbe@kernel.org>
-X-Mailer: git-send-email 2.55.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=frGB/Aio
+Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c55e785b41fso959989066b.2
+        for <stable@vger.kernel.org>; Tue, 29 Dec 2026 04:08:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798546085; x=1799150885; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=VagU5hPKJmpi5Pa1Vv/YrL4Ncg54lgYD6y0scX2Gt2g=;
+        b=frGB/AioUP12pJXRt1XxFwPu5KknfAE6wwLfnj63Cxa/RURNmIIgT9mdlP/5zqqRim
+         R+JusbXwIivddRFS3s0x4elJU/+2ArakGFIB/ApwZ5uekMMwM7lIJ3n5+2okKPb5rslk
+         1pIE2BABitCejVlQFc6qCk+iibhz7HyCd4VyLkLfa15a3ZJSb7Mh3RzbVlP6vXPIGAlN
+         0ggAw41PHTHu84PixJ/XXjZKaOSTWQAauSL5/dvc1WiM89C5hblSd81pn2lO1Ek7wX8A
+         ZKw7De1GXWwM+gx6+KZBqb1mBKY89dAseFybP2GoODvqgdgtJnATj8xxGBQnfpRv2mG4
+         IEJQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798546085; x=1799150885;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=VagU5hPKJmpi5Pa1Vv/YrL4Ncg54lgYD6y0scX2Gt2g=;
+        b=qg4k+X64uyvTR5TMG5Dkcet4IbwGXvsm2j9gXg7Spzc8Pv+R0gzDsgPeQt1O73zA3X
+         YPpBPxNvfWiV3uFwS53Ti3VzZHPU7+0puvW2eFU+KneSAUieSCMju6nyGTfEEWYXQ27Z
+         j0dRLpGsK7IStKiT6uZBQBguoBuQoN3yNqgLmpySM9A2/d3tdzK5rLXhoHOuVnhKhRfH
+         1/4wfwLjHWxisGEUPwZXM68a6l5U/drvKx01B/BVG3sdajOFXJ6QYVT9QAoJG+nwTVRQ
+         3NLxrYYpEz3DCIJ6KaJmlnnZjTTebrDEiJEifDTPVc2KEVLHxBjpQb8lYXlCsbaJsMjV
+         xQhw==
+X-Forwarded-Encrypted: i=1; AL+hErGXIXHn++SzqPRqbTK02dNkYR0Vdwlp/KPEbuuvn2Dwj+w1vaIfI8Ww9cTsXH5yiZsYND9/d7E=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEjfou0/Sn9i3gpdd6Qjpc2rL1iOSa/4VmJ1dNnltDmhiESDxQN
+	5i1lCsdn26GJUFezWcvPMqfKLhcDhl1QKCIOXQ1GT0lJL6j7oPZmZYV8
+X-Gm-Gg: AZFdTZcnQJyRLLgzRdTwAchWAw/Dd2POMEp0Fnb0ktqfATGYcvAu7y3U3Fj+5JxgDw6
+	vpbzuQJ9n/FPcQnYcyhUZ3f86VUVmMjupDk+/o6+vJuVdcyPNn5u2fV2jvCbxXvp1Whl85QX2Qx
+	34QHJ4xwbxxa7XFGsGhbHeXghBXyzyezcgtu/5maUhUYjOITnsEyh8aLJQQN7jodMnbAwqDF+K4
+	gDfqEEqRWBPBEyWyxgXeXMEsPsvgaDsWPsBolZLgvB92ump8eUB4Mc4ng9G7M6i2h2Z4OfUTNPz
+	3L2jer+AVjvk1JqiWTvEeK4HKhQ0TXam61JXmE+Vv4pGwBcRrZBKlgXQ13NrV32ASwZmV89EbyE
+	lcnREhc7OyvbwfsPCgLJS/GVpA9sKSgnHdkdqkZk59ip1aZ9cTJ7wRYPfYQ2Tflkx4ZAODnSdYg
+	IfoRbEFbQR0CIW+HgDD3gZb2oQJiAQuzPmRCnha8zoDEp9oGtLAneEYB8NKZfYU31+pUG0JbnD9
+	hVKepk7t/XZeaADSpwjYlgiEJ37uUXNLRFSRglGmBTZCZTrC4ioz3SOBQFRvlTHowMeisyEh52G
+	PqRUte3UiEWob8lkIrF7fMG4vFeQN/UkLuHhI+oBTMBj6tASCG9o2JFe9dQCA0LrjxpWSgKuaXL
+	j5REBUyti0Z+3unSUNAd2PrP+RhtGmh4ITR9f3wEOkQHD1d52nVqJCXxHngrDWstW6MWNZLV8Rg
+	bIhX7Vm2+n+DLAxFd76372vC4k7zJYPU82u6LbnvkC
+X-Received: by 2002:a17:907:3d55:b0:c52:490d:70e0 with SMTP id a640c23a62f3a-c59ea80ee3cmr1261498066b.37.1798546084860;
+        Tue, 29 Dec 2026 04:08:04 -0800 (PST)
+Received: from DESKTOP-NFZVUTU.localdomain ([176.240.168.105])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5a3f4116b2sm305632966b.69.2026.12.29.04.08.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 04:08:04 -0800 (PST)
+From: Utku Erol <utkuerol71@gmail.com>
+To: bpf@vger.kernel.org
+Cc: linux-arm-kernel@lists.infradead.org,
+	netdev@vger.kernel.org,
+	linux@armlinux.org.uk,
+	puranjay@kernel.org,
+	illusionist.neo@gmail.com,
+	ast@kernel.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	eddyz87@gmail.com,
+	memxor@gmail.com,
+	martin.lau@linux.dev,
+	song@kernel.org,
+	yonghong.song@linux.dev,
+	jolsa@kernel.org,
+	emil@etsalapatis.com,
+	ihor.solodrai@linux.dev,
+	stable@vger.kernel.org,
+	Utku Erol <utkuerol71@gmail.com>
+Subject: [PATCH bpf] bpf, arm32: Mask the shift count for register shifts
+Date: Tue, 29 Dec 2026 15:07:58 +0300
+Message-Id: <20261229120758.854973-1-utkuerol71@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,210 +112,117 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=9197; i=matttbe@kernel.org; h=from:subject; bh=6G7Gu7WT98kQHN3bhmOuDlGxTfGEE8qkNMOuLlU535k=; b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLKNF5aV7o5L629sOXnoyou6jJnX54is2Kn89MfTF2dut 254+/FjV0cpC4MYF4OsmCKLdFtk/sznVbwlXn4WMHNYmUCGMHBxCsBEpr5l+O+emPU1ej6/1fvf BfMWPpPLfzL/h8sX+2N/ly1+L8NY/CGG4RfzfK9vkb+0U779mieXkmv46OjhBBGd8p8bNlk8+Vj wOIwBAA==
-X-Developer-Key: i=matttbe@kernel.org; a=openpgp; fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
 Content-Transfer-Encoding: 8bit
 
-From: Kuniyuki Iwashima <kuniyu@google.com>
+The ARM shift instructions take the count from Rs[7:0], so a count of 32
+shifts everything out and a count of 64 shifts by 64, while BPF requires
+the count to be masked with 31 for 32-bit and with 63 for 64-bit
+operations. The JIT passes the count through unmasked, so the result
+differs from the interpreter.
 
-commit c104c8e6afc39691823f37d5f4ab3fd6fa5a7b9b upstream.
+For example, with the classic socket filter
 
-__inet_bhash2_update_saddr() is called when a socket bind()ed
-to a wildcard address connect()s to a destination.
+    ldi #1
+    ldx #32
+    lsh x
+    ret a
 
-It finds a new bhash2 bucket with inet_bind2_bucket_find() and
-sets inet_csk(sk)->icsk_bind2_hash to it.
+the interpreter returns 1 and the JIT returns 0. The filter was attached
+as uid 65534, so attaching it needs no privileges. ARSH leaks the sign
+bit instead: 0x80000000 arsh 32 gives 0x80000000 in the interpreter and
+0xffffffff on the JIT.
 
-However, it uses inet_sk_bound_l3mdev(), and the effective
-l3mdev could change between bind() and connect(), as mentioned
-in the previous patch.
+The upper half of a 32-bit result is already correct, bpf_jit_needs_zext()
+is true and the verifier inserts the zero extension, so this is a wrong
+value and not an out-of-bounds access.
 
-Then, inet_csk(sk)->icsk_bind2_hash is overwritten with a wrong
-one which does not correspond to inet_csk(sk)->icsk_bind_hash,
-leading to UAF and general protection fault below. [0]
+Mask the count with 31 in the 32-bit path and with 63 in the 64-bit
+helpers.
 
-Also, __inet_inherit_port() has the same problem.
+The mask is applied at the call sites because emit_alu_r() is also used
+for the 64-bit ALU operations, so it cannot tell a 32-bit shift from a
+64-bit one.
 
-While the previous patch returns an error, we should not do
-that in both functions.
+The same bug exists on powerpc64 and powerpc32; fixes for both are on the
+list:
 
-__inet_bhash2_update_saddr() is called from failure paths, and
-changing net.ipv4.tcp_l3mdev_accept would drop all new connection
-requests for a VRF listener in __inet_inherit_port().
+https://lore.kernel.org/bpf/20261228182723.664809-1-utkuerol71@gmail.com/
+https://lore.kernel.org/bpf/20261229001500.742424-1-utkuerol71@gmail.com/
 
-So, let's use inet_csk(sk)->icsk_bind_hash->l3mdev in
-__inet_bhash2_update_saddr() and __inet_inherit_port().
+This was found by differential testing of the JIT against the interpreter
+after the same problem was found on powerpc32 and powerpc64, and fixed
+with the assistance of an AI coding tool (Claude Code). Tested under
+qemu-system-arm with BPF_JIT=y and BPF_JIT_ALWAYS_ON=n, over three boots
+each. On a battery of 1152 32-bit ALU programs, 31 differed before and
+none after. On 6075 programs with 64-bit shifts by register, 954 differed
+before and none after.
 
-[0]:
-BUG: KASAN: slab-use-after-free in inet_put_port (./include/linux/list.h:1037 net/ipv4/inet_hashtables.c:105 net/ipv4/inet_hashtables.c:245 net/ipv4/inet_hashtables.c:252)
-Read of size 8 at addr ffff88810e83c7c0 by task python3/964
-
-CPU: 39 UID: 0 PID: 964 Comm: python3 Not tainted 7.4.0-rc5-00375-g06fe740f7bec #17 PREEMPT(lazy)
-Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.17.0-debian-1.17.0-1 04/01/2014
-Call Trace:
- <TASK>
- dump_stack_lvl (lib/dump_stack.c:120)
- print_address_description (mm/kasan/report.c:378)
- print_report (mm/kasan/report.c:482)
- kasan_report (mm/kasan/report.c:595)
- inet_put_port (./include/linux/list.h:1037 net/ipv4/inet_hashtables.c:105 net/ipv4/inet_hashtables.c:245 net/ipv4/inet_hashtables.c:252)
- tcp_v4_destroy_sock (net/ipv4/tcp_ipv4.c:2471)
- inet_csk_destroy_sock (net/ipv4/inet_connection_sock.c:1302)
- __tcp_close (net/ipv4/tcp.c:3311)
- tcp_close (net/ipv4/tcp.c:3323)
- inet_release (net/ipv4/af_inet.c:443)
- __sock_release (net/socket.c:735)
- sock_close (net/socket.c:1529)
- __fput (fs/file_table.c:512)
- fput_close_sync (fs/file_table.c:618)
- __x64_sys_close (fs/open.c:1574 fs/open.c:1597 fs/open.c:1584 fs/open.c:1584)
- do_syscall_64 (arch/x86/entry/syscall_64.c:61 arch/x86/entry/syscall_64.c:89)
- entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
-RIP: 0033:0x7fa746ec50ee
-Code: 4d 89 d8 e8 94 bd 00 00 4c 8b 5d f8 41 8b 93 08 03 00 00 59 5e 48 83 f8 fc 74 11 c9 c3 0f 1f 80 00 00 00 00 48 8b 45 10 0f 05 <c9> c3 83 e2 39 83 fa 08 75 e7 e8 03 ff ff ff 0f 1f 00 f3 0f 1e fa
-RSP: 002b:00007ffecc397970 EFLAGS: 00000202 ORIG_RAX: 0000000000000003
-RAX: ffffffffffffffda RBX: 00007fa746ac5b70 RCX: 00007fa746ec50ee
-RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000000000003
-RBP: 00007ffecc397980 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000202 R12: 0000000000000003
-R13: 00007fa74768f528 R14: 00007fa746b2c130 R15: 00007ffecc397bf8
- </TASK>
-
-Allocated by task 964:
- kasan_save_track (mm/kasan/common.c:57 mm/kasan/common.c:79)
- __kasan_slab_alloc (mm/kasan/common.c:354 mm/kasan/common.c:380)
- kmem_cache_alloc_noprof (./include/linux/kasan.h:257 mm/slub.c:4720 mm/slub.c:5033 mm/slub.c:5047)
- inet_bind_bucket_create (net/ipv4/inet_hashtables.c:84)
- inet_csk_get_port (net/ipv4/inet_connection_sock.c:546)
- __inet_bind (net/ipv4/af_inet.c:544)
- __sys_bind (net/socket.c:1947 net/socket.c:1978)
- __x64_sys_bind (net/socket.c:1983 net/socket.c:1981 net/socket.c:1981)
- do_syscall_64 (arch/x86/entry/syscall_64.c:61 arch/x86/entry/syscall_64.c:89)
- entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
-
-Freed by task 0:
- kasan_save_track (mm/kasan/common.c:57 mm/kasan/common.c:79)
- kasan_save_free_info (mm/kasan/generic.c:599)
- __kasan_slab_free (mm/kasan/common.c:267 mm/kasan/common.c:299)
- __rcu_free_sheaf_prepare (./include/linux/kasan.h:239 mm/slub.c:2780 mm/slub.c:3041)
- rcu_free_sheaf (mm/slub.c:6182)
- rcu_core (kernel/rcu/tree.c:2650)
- handle_softirqs (kernel/softirq.c:669)
- __irq_exit_rcu (kernel/softirq.c:703 kernel/softirq.c:542 kernel/softirq.c:786)
- sysvec_apic_timer_interrupt (arch/x86/kernel/apic/apic.c:1062)
- asm_sysvec_apic_timer_interrupt (./arch/x86/include/asm/idtentry.h:674)
-
-Last potentially related work creation:
- kasan_save_stack (mm/kasan/common.c:57)
- kasan_mark_rcu_free_pending (mm/kasan/generic.c:561 mm/kasan/generic.c:571)
- __kfree_rcu_sheaf (mm/slub.c:6306)
- kvfree_call_rcu (mm/slab_common.c:1693 mm/slab_common.c:2048)
- inet_put_port (net/ipv4/inet_hashtables.c:107)
- tcp_v4_destroy_sock (net/ipv4/tcp_ipv4.c:2471)
- inet_csk_destroy_sock (net/ipv4/inet_connection_sock.c:1302)
- __tcp_close (net/ipv4/tcp.c:3311)
- tcp_close (net/ipv4/tcp.c:3323)
- inet_release (net/ipv4/af_inet.c:443)
- __sock_release (net/socket.c:735)
- sock_close (net/socket.c:1529)
- __fput (fs/file_table.c:512)
- fput_close_sync (fs/file_table.c:618)
- __x64_sys_close (fs/open.c:1574 fs/open.c:1597 fs/open.c:1584 fs/open.c:1584)
- do_syscall_64 (arch/x86/entry/syscall_64.c:61 arch/x86/entry/syscall_64.c:89)
- entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
-
-The buggy address belongs to the object at ffff88810e83c780
- which belongs to the cache tcp_bind_bucket of size 88
-The buggy address is located 64 bytes inside of
- freed 88-byte region [ffff88810e83c780, ffff88810e83c7d8)
-...
-Oops: general protection fault, probably for non-canonical address 0xfbd59c0000000024: 0000 [#1] SMP KASAN NOPTI
-KASAN: maybe wild-memory-access in range [0xdead000000000120-0xdead000000000127]
-
-Fixes: 28044fc1d495 ("net: Add a bhash2 table hashed by port and address")
-Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
-Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-Link: https://patch.msgid.link/20261209114629.3120399-3-kuniyu@google.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
-[ This patch has been backported earlier with dependences but one of
-  them was causing troubles, see [1]. Here is an alternative without
-  dependences, but with a small adaptation: passing the "l3mdev" from
-  the "bhash" bucket when creating the "bhash2" one. ]
-Link: https://lore.kernel.org/d4fc8332-58f2-4c9f-96a7-d7a22ccfd7a8@kernel.org [1]
-Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+Fixes: 39c13c204bb1 ("arm: eBPF JIT compiler")
+Cc: stable@vger.kernel.org
+Signed-off-by: Utku Erol <utkuerol71@gmail.com>
 ---
- net/ipv4/inet_hashtables.c | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+ arch/arm/net/bpf_jit_32.c | 25 +++++++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
 
-diff --git a/net/ipv4/inet_hashtables.c b/net/ipv4/inet_hashtables.c
-index 950e40a61535..68f5d27cf3ab 100644
---- a/net/ipv4/inet_hashtables.c
-+++ b/net/ipv4/inet_hashtables.c
-@@ -228,7 +228,7 @@ int __inet_inherit_port(const struct sock *sk, struct sock *child)
- 	bool update_fastreuse = false;
- 	struct inet_bind2_bucket *tb2;
- 	struct inet_bind_bucket *tb;
--	int bhash, l3mdev;
-+	int bhash;
+diff --git a/arch/arm/net/bpf_jit_32.c b/arch/arm/net/bpf_jit_32.c
+index 16ae9c435c61..72bf82fa9ab1 100644
+--- a/arch/arm/net/bpf_jit_32.c
++++ b/arch/arm/net/bpf_jit_32.c
+@@ -829,6 +829,13 @@ static inline void emit_a32_alu_r64(const bool is64, const s8 dst[],
  
- 	bhash = inet_bhashfn(net, port, table->bhash_size);
- 	head = &table->bhash[bhash];
-@@ -244,7 +244,7 @@ int __inet_inherit_port(const struct sock *sk, struct sock *child)
- 		return -ENOENT;
- 	}
- 	if (tb->port != port) {
--		l3mdev = inet_sk_bound_l3mdev(sk);
-+		int l3mdev = tb->l3mdev;
+ 		rs = arm_bpf_get_reg32(src_lo, tmp2[1], ctx);
  
- 		/* NOTE: using tproxy and redirecting skbs to a proxy
- 		 * on a different listener port breaks the assumption
-@@ -269,14 +269,12 @@ int __inet_inherit_port(const struct sock *sk, struct sock *child)
++		/* Rs[7:0] is the shift count, BPF requires count & 31 */
++		if (BPF_OP(op) == BPF_LSH || BPF_OP(op) == BPF_RSH ||
++		    BPF_OP(op) == BPF_ARSH) {
++			emit(ARM_AND_I(tmp2[0], rs, 0x1f), ctx);
++			rs = tmp2[0];
++		}
++
+ 		/* ALU operation */
+ 		emit_alu_r(rd[1], rs, true, false, op, ctx);
+ 		if (!ctx->prog->aux->verifier_zext)
+@@ -984,6 +991,12 @@ static inline void emit_a32_lsh_r64(const s8 dst[], const s8 src[],
+ 	rt = arm_bpf_get_reg32(src_lo, tmp2[1], ctx);
+ 	rd = arm_bpf_get_reg64(dst, tmp, ctx);
  
- 		goto bhash2_find;
- 	} else if (!inet_bind2_bucket_addr_match(tb2, child)) {
--		l3mdev = inet_sk_bound_l3mdev(sk);
--
- bhash2_find:
--		tb2 = inet_bind2_bucket_find(head2, net, port, l3mdev, child);
-+		tb2 = inet_bind2_bucket_find(head2, net, port, tb->l3mdev, child);
- 		if (!tb2) {
- 			tb2 = inet_bind2_bucket_create(table->bind2_bucket_cachep,
- 						       net, head2, port,
--						       l3mdev, child);
-+						       tb->l3mdev, child);
- 			if (!tb2)
- 				goto error;
- 		}
-@@ -912,10 +910,9 @@ static int __inet_bhash2_update_saddr(struct sock *sk, void *saddr, int family,
- 	struct inet_hashinfo *hinfo = tcp_or_dccp_get_hashinfo(sk);
- 	struct inet_bind_hashbucket *head, *head2;
- 	struct inet_bind2_bucket *tb2, *new_tb2;
--	int l3mdev = inet_sk_bound_l3mdev(sk);
- 	int port = inet_sk(sk)->inet_num;
- 	struct net *net = sock_net(sk);
--	int bhash;
-+	int bhash, l3mdev;
++	/* Rs[7:0] is the shift count, BPF requires count & 63 */
++	if (rt != tmp2[1])
++		emit(ARM_MOV_R(tmp2[1], rt), ctx);
++	emit(ARM_AND_I(tmp2[1], tmp2[1], 0x3f), ctx);
++	rt = tmp2[1];
++
+ 	/* Do LSH operation */
+ 	emit(ARM_SUB_I(ARM_IP, rt, 32), ctx);
+ 	emit(ARM_RSB_I(tmp2[0], rt, 32), ctx);
+@@ -1008,6 +1021,12 @@ static inline void emit_a32_arsh_r64(const s8 dst[], const s8 src[],
+ 	rt = arm_bpf_get_reg32(src_lo, tmp2[1], ctx);
+ 	rd = arm_bpf_get_reg64(dst, tmp, ctx);
  
- 	if (!inet_csk(sk)->icsk_bind2_hash) {
- 		/* Not bind()ed before. */
-@@ -946,6 +943,7 @@ static int __inet_bhash2_update_saddr(struct sock *sk, void *saddr, int family,
- 		return -ENOMEM;
- 	}
++	/* Rs[7:0] is the shift count, BPF requires count & 63 */
++	if (rt != tmp2[1])
++		emit(ARM_MOV_R(tmp2[1], rt), ctx);
++	emit(ARM_AND_I(tmp2[1], tmp2[1], 0x3f), ctx);
++	rt = tmp2[1];
++
+ 	/* Do the ARSH operation */
+ 	emit(ARM_RSB_I(ARM_IP, rt, 32), ctx);
+ 	emit(ARM_SUBS_I(tmp2[0], rt, 32), ctx);
+@@ -1033,6 +1052,12 @@ static inline void emit_a32_rsh_r64(const s8 dst[], const s8 src[],
+ 	rt = arm_bpf_get_reg32(src_lo, tmp2[1], ctx);
+ 	rd = arm_bpf_get_reg64(dst, tmp, ctx);
  
-+	l3mdev = inet_csk(sk)->icsk_bind_hash->l3mdev;
- 	bhash = inet_bhashfn(net, port, hinfo->bhash_size);
- 	head = &hinfo->bhash[bhash];
- 	head2 = inet_bhashfn_portaddr(hinfo, sk, net, port);
-@@ -968,7 +966,8 @@ static int __inet_bhash2_update_saddr(struct sock *sk, void *saddr, int family,
- 	head2 = inet_bhashfn_portaddr(hinfo, sk, net, port);
- 
- 	spin_lock(&head2->lock);
--	tb2 = inet_bind2_bucket_find(head2, net, port, l3mdev, sk);
-+	tb2 = inet_bind2_bucket_find(head2, net, port,
-+				     inet_csk(sk)->icsk_bind_hash->l3mdev, sk);
- 	if (!tb2) {
- 		tb2 = new_tb2;
- 		inet_bind2_bucket_init(tb2, net, head2, port, l3mdev, sk);
++	/* Rs[7:0] is the shift count, BPF requires count & 63 */
++	if (rt != tmp2[1])
++		emit(ARM_MOV_R(tmp2[1], rt), ctx);
++	emit(ARM_AND_I(tmp2[1], tmp2[1], 0x3f), ctx);
++	rt = tmp2[1];
++
+ 	/* Do RSH operation */
+ 	emit(ARM_RSB_I(ARM_IP, rt, 32), ctx);
+ 	emit(ARM_SUBS_I(tmp2[0], rt, 32), ctx);
+
+base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
 -- 
-2.55.0
+2.34.1
 
