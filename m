@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798586115;
-	b=qu6dVRYXE9v4mB9PRNc6dSmFL8pIci8SlWyINTyr7SF9b6HbV+bLGWgvwQbnEEemdbLG
-	 5e8/LvBerCunz484EYmuY6Axj2rb/78uQLNMTTZpyc6tvi7eHlju/013XXlXUc2+yTWtN
-	 PpRLC80JRnKhK/UmL4No3LV71HiyGfbnMcRLHhrJOxvpKAm8lVeKDicfoZXRcPaKwwwy2
-	 1aENJ1i64DAHzb0Uof5tXJgxpcBSeugUunPwS0yC+KbHZPWbfQUJXxOTPTUTX4EysXQAs
-	 lt/BNOoI3ixl+3YCW+R7d1dN+YCSCJ+utLWJAGBwHuxvaKPCK7dM1ftlwaDF3RME/Kg==
+	t=1798586116;
+	b=bKSGgEgpNHJACfpHfrBwiteUA6NZc/xrGReR1V8/kRmg+Y184K8IZUfDMNeF2ju4PkQx
+	 hVJq+t4Sd7kIPmn0oqaG6ThbkUlND0hrAlt4CSboiiZARPy7SKR9Zl+6XHo29N57LWHBm
+	 L50ItoCDnrz6R6vsYP4kPyYO5Kl1V85ZkF88Tz800ZR3YhawXWEgETDzX/OWXqMqJthod
+	 dZM1u6REXdX24Rhk13zhNUoeEfoljVmvR8UCVGmPTcA19u5ljAkOwhlsnnUiqmRElBn43
+	 hT380/MUz2GrUVjlkwzdiF9lxuNRnNq0RMotL17fFRA7Nc/m0wZfQmzJEKMEl+loKKQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798586115;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798586116;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=fNPx0DGrjr/OslaK92wFGjePjJk7hXWdpyRiHuYN8yY=;
-	b=4xtDClFeb1ItgZxq7YOHyoMPfj/dmi/XCb5J4Eqv3FZnSsO2lsyuV3YGyL+1sOdExoL3
-	 TlQIFMNfzGBND3J5e1OJ0dE0GmOZFl0SBVN/vA1BAmgor/6ztAfj83s+tXq8Kgk4GnS1m
-	 3Mq/67i8JKhJGDiGrRoidVkPTVvbWo7FpoOYwqLtE8cqoYUzNfWU4IXzLmHE74zCFon5f
-	 09l4ibvQpB69o2G1aiTa8OIQIDDFn/TKc+bAgTdvcbtf4bYj8WlXu7+Y+fEu+6ONWiy+n
-	 62I6ljIddAWdajqwBVgtoLZhiBC6C/4ddtGwXcnD6GWPytY+JGLZ538g7wOhxZeUctw==
+	bh=VlYZQaQZHkcEHPzwokyrGOdCT9LCsssiLcwqJdaXySU=;
+	b=hq9kc/lABsYrSNu+vfVl+a181gFeTbmH0WMA2q1jmy2e0CFNYhB04OljFtiA6cW4PsJX
+	 UCXVpReeb84s3HtIFCcIvIrzZekNS5L3m9+xCcpgBl2f3sHj96Vp8RNWA43rkDqkHfYt9
+	 QKVIxp+tdQfQzPgFE17Q06x88sBEODVWlr+gMwaj0dk/u8rqKNaH2QmVnGhz24dyFMU3R
+	 iIQvZWuWJD12Hv/Yz2VMluptxoqq/ov1QOMma4mLh918HgdLQx1Z5m8ZXqKcCktbmk9xh
+	 H054xcwUo3zKO92PIkpkp8cIqf+OAg533nhejUhzimZDSk62TGk+RgsT7CDSYL8f3Ew==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ktdG8K7y;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DeNLR1RH;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7181C606A683;
-	Tue, 29 Dec 2026 23:15:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33D0D606A692;
+	Tue, 29 Dec 2026 23:15:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ktdG8K7y
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DeNLR1RH
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798586115;
-	b=OgL0ZSHfedEPTmXtWyK9t38t3SMrutOT0J/KNaBDhYqNZOSU9XRqOFlpfyYyWpObABxh
-	 DJRwkpaKXMeihjbF4QOpJdX6QEf1vRC4uroL3DfeUTLPKJAjKrVbBniKh35FM7I9J1kMF
-	 DBurD4s5T1HLY7GXisCiraiqI+OU2ZMpgQpPtxJDuT8ulf2YxPH1KiWShL9G1DfwpDhsc
-	 +NczCLELV+uuIb7PRpK0Vc2bu15TOecfrNcrgE+iNqnymFlDefwajZ37UwddB6e/79xOp
-	 jX+qCZN6gwvPxSLLlLxH2/pLk6puRpOOhkZBFsPGHzU9ZHdmX7OuRpsFA3VGfQ8XRnA==
+	b=X81QbOiWhb39TivG0IUq+LrQ8M1gBuAn6iPhzvNOk/bIgGHua7onJJKZJVOYK/PN41Qv
+	 qkk3vXMlfQGfV5mj90R5J/uqKq3P7Ix+TdDAfu3Z9uMDrTbq03SxV8UC2W5vIcLqfQzyZ
+	 q8BdL3Y9EkzkRrPPY6AZUW7GoP2ayvJVwFxFvu1kI5dg55CrqZXTfmlIMMK8w3ctzsddI
+	 nFN/BTJfcSzavoGMT041C3/YNrZH7PZUaDCmkN1ism0t6w2H8BwBL0Jfazf13HeMQPiiP
+	 vrKkt5VGu3A2lDRe7EBwyU4Fc7Oe0WOWdMl/RqBta2b2Q+2p0I/xCYTe+BLVrJG1D6Q==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798586115;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=fNPx0DGrjr/OslaK92wFGjePjJk7hXWdpyRiHuYN8yY=;
-	b=2mpKC6xMt9oePRffQl0Q1jedpndis/CvX+AdZXIMiIvDOl2wcq90lhjcAccy46hG7RxV
-	 KB+Whs07dB0oxII2ovEsL/MEV18GosulAx2JMPT5ujsCbEFd3c9c8YE2+w46JJF6uO3yZ
-	 bAH8CkNC7EsoXliSGOfsa8iV8mlqlIRFzXihiaT6zf0yRKWYV8t+bLNYvTYv4vJqUDe/U
-	 h6jay0Lz7zi70VjWMvu9bkTRQry8yLNFNceyYtRniF8wUIQs27ukRAQL/3eL3kWVx2AIF
-	 MnZ5TZ70yg8/R5CVvEp23cf/6d8MXldvPAGnagiI1Kx4GPkLL5qg5qA62FF6qmEcTDA==
+	bh=VlYZQaQZHkcEHPzwokyrGOdCT9LCsssiLcwqJdaXySU=;
+	b=H/JaoypKJ3bHc/LbO41DBm0c+7rWFhlcTEgykFTnCIiPMYidJYnsfV2REaAOGHlR4kyr
+	 2sksMMilA5wPY6Hjnz64munOnzINH+WIq8vWi9HCIMVKgp2qkf1aTmvTWESVqGI1KByTg
+	 SYNcRTW82Ow6PMgbmGvcEblEdgLuE2S5fNXtONuedsNx+2c5pjVngBrUsn1gFmGwkZt/o
+	 JsPLItEHeToIU/MAVbIyuNiPvOdhtVGwWloHQDh4g+EFB+r7aEPEbAbK55+CROTfosKN2
+	 X7sTdTiCxLXlViqf2qMrMdJoczxjWx1fxm0GIbvGzQJb60Ef6GbHv45JvJt6cUmIB6w==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 43C061F000DC;
+	by smtp.kernel.org (Postfix) with ESMTPS id 7BCB71F000DD;
 	Tue, 29 Dec 2026 23:15:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798586115;
-	bh=fNPx0DGrjr/OslaK92wFGjePjJk7hXWdpyRiHuYN8yY=;
+	bh=VlYZQaQZHkcEHPzwokyrGOdCT9LCsssiLcwqJdaXySU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ktdG8K7yRof3OyNoLnaQfTjs+gjG0vxGm7BIocb/aZ9XlkiAe2fraY1UyBo/9Rl+w
-	 IvLF9I72G3dToiHNZ1x7e2F3XXin4it1Ar8UZCKjt09WV6vbh+yoZMWskyG9iWjjk1
-	 zHncfyeK8O7FJBTLeUCLbX1B7KRHy+k4WHtCoxvojTNArm4c3lDls3RjVIpRS0wDBG
-	 4B/ZseurIv1tkRyt1siQzx/QMO99kRC3cOchMsaBN8IioQSlb3n6xPx0mYaG2Tlu7a
-	 aUO7v29QB6y50yBBtgxhSciKAhzGMqGQ5vytOtXUtz1e3SRAaajBhNRW3ieQUY+9Zl
-	 qSS6IHkakPMNw==
+	b=DeNLR1RHtpblKekh8r7CT/xG2y2actAH90H0h4jJ4JgL6P4IfSAhorKNBRKWbHXT/
+	 RNU7RiHMt+Pnz39VUrmk8s+UBrjBPPvkdWLYZFg7VcEv2aMWk0HIVGQtwFF4m/o0/C
+	 zQZ9VKXAhUDCE1BY4Suh0DD+lcHNY5XpkD7G71yeKZDiUJtMWs31zH3k5Llybp6Bmu
+	 QwoN0RcXblVDnUCSuIvyqIzS9gfa7KEYuY53jn7CU1AidfjFgvhGsQibUafMNia2tb
+	 7OmPAKkfnt5QwTHyNIRYSA/JBI2P97NcDxv+CFyAZ3DAEbpnK6oRuH8hH5Zo/vjcyq
+	 tT53rPJXOaU6Q==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C4E52588FD;
-	Tue, 29 Dec 2026 23:15:13 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 08C3E58910;
+	Tue, 29 Dec 2026 23:15:14 +0000 (UTC)
 From: Lewis Lakerink via B4 Relay <devnull+lewis.retsim.com@kernel.org>
-Date: Wed, 30 Dec 2026 10:14:37 +1100
-Subject: [PATCH 1/2] mailbox: mtk-gpueb: clear rx_status before
- mbox_chan_received_data()
+Date: Wed, 30 Dec 2026 10:14:38 +1100
+Subject: [PATCH 2/2] mailbox: mtk-gpueb: request IRQ with IRQF_NO_SUSPEND
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261230-upstream-mtk-gpueb-mbox-v1-1-e451d8ded5b2@retsim.com>
+Message-Id: <20261230-upstream-mtk-gpueb-mbox-v1-2-e451d8ded5b2@retsim.com>
 References: <20261230-upstream-mtk-gpueb-mbox-v1-0-e451d8ded5b2@retsim.com>
 In-Reply-To: <20261230-upstream-mtk-gpueb-mbox-v1-0-e451d8ded5b2@retsim.com>
 To: Jassi Brar <jassisinghbrar@gmail.com>, 
@@ -96,11 +95,11 @@ Cc: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
  linux-kernel@vger.kernel.org, Lewis Lakerink <lewis@retsim.com>, 
  stable@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798586112; l=3249;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798586112; l=3116;
  i=lewis@retsim.com; s=default; h=from:subject:message-id;
- bh=Adeg5uVzTMdY6IKgTwvlHOeFM1HcZ9heQ5tEKvEg4YE=;
- b=gfkQyFkyRMUzUluWRWvOJE5l3yLgIvkT91LIERreD8MWq47xtucuizJnMJjEWTx8E/gF4A7a4
- ExI4VBK9vigDITHb3MyfMGE+DFRD+goSmsmAPsVMXjikybDq0V9XI4f
+ bh=5kh5Qd1/OkHRwm1DDKLHi0a4Z07cU5rnkGOeiGnaPD8=;
+ b=3L+bwhzLS7AIfOAYcyHocuI/sWwTJl/nbizARcgA25GNHdVW25KJos74MhOJk7w9xOp1g0/05
+ apePnhKzTBiC/pBrj7aKKFXomSvIzemBJdmd81fdSSt4zjXChwlDFiI
 X-Developer-Key: i=lewis@retsim.com; a=ed25519;
  pk=CexlkDNYh7/WrDMRbcGAlwteGmxj/CqQNuMsW1iGNOs=
 X-Endpoint-Received: by B4 Relay for lewis@retsim.com/default with
@@ -111,69 +110,68 @@ Content-Transfer-Encoding: 7bit
 
 From: Lewis Lakerink <lewis@retsim.com>
 
-mtk_gpueb_mbox_thread() calls mbox_chan_received_data() before clearing
-ch->rx_status, so the client's rx_callback runs while ch->rx_status is
-still GPUEB_MBOX_FULL.
+mtk-mfg-pmdomain registers a generic_pm_domain whose power_off() and
+power_on() callbacks send synchronous GPUEB IPIs and wait up to 500 ms
+for an RX IRQ reply.
 
-In mtk-mfg-pmdomain, mtk_mfg_mbox_rx_callback() completes rx_done and
-wakes mtk_mfg_send_ipi() on another CPU. During mtk_mfg_power_on(),
-mtk_mfg_power_control() is immediately followed by mtk_mfg_set_oppidx()
-on the same gpufreq channel. If that second send reaches
-mtk_gpueb_mbox_send_data() before the IRQ thread clears ch->rx_status,
-atomic_read(&ch->rx_status) is still non-zero and send_data() returns
--EBUSY.
+During system suspend, genpd_prepare() increments genpd->prepared_count,
+which prevents runtime genpd_power_off() from powering down an active
+domain and defers power_off() to genpd_suspend_noirq(), after
+suspend_device_irqs() has disabled regular device IRQs. On resume,
+genpd_resume_noirq() calls power_on() before resume_device_irqs().
 
-Because mtk-mfg-pmdomain has tx_block set to false on the gpufreq
-channel and this controller uses txdone_poll, msg_submit() in
-drivers/mailbox/mailbox.c leaves the stack-allocated message pointer
-from mtk_mfg_set_oppidx() in chan->msg_data[] with chan->active_req
-still MBOX_NO_MSG, and doesn't start poll_hrt. mbox_send_message() still
-returns a non-negative ring-buffer index, so mtk_mfg_send_ipi() waits
-500 ms and fails with -ETIMEDOUT, returning while chan->msg_data[] still
-points at the popped stack frame.
+Because mtk_gpueb_mbox_startup() requests the mailbox IRQ without
+IRQF_NO_SUSPEND, the IRQ is masked during noirq suspend and resume.
+mtk_mfg_power_control(mfg, false) then times out inside noirq suspend
+and leaves the GPUEB mailbox wedged across resume:
 
-Clear ch->rx_status from GPUEB_MBOX_FULL to 0 with atomic_cmpxchg()
-before calling mbox_chan_received_data(). Using atomic_cmpxchg() avoids
-overwriting GPUEB_MBOX_BLOCKED if mtk_gpueb_mbox_shutdown() runs
-concurrently, and orders the clear before the callback even for clients
-that don't use a lock or completion. Because buf is already copied out
-of MMIO, GPUEB_MBOX_CTL_IRQ_CLR is already written, and IRQF_ONESHOT
-keeps the IRQ masked until mtk_gpueb_mbox_thread() returns, clearing
-rx_status here doesn't allow concurrent RX re-entry.
+  PM: late suspend of devices complete after 4.821 msecs
+  mtk-mfg-pmdomain 4b09fd00.performance-controller: power_control failed: -ETIMEDOUT
+  PM: noirq suspend of devices complete after 602.521 msecs
+  ...
+  PM: suspend exit
+  mtk-mfg-pmdomain 4b09fd00.performance-controller: Cannot send sleep command: -ETIME
+  mtk-mfg-pmdomain 4b09fd00.performance-controller: eb_off failed: -ETIME
+  mtk-mfg-pmdomain 4b09fd00.performance-controller: Failed to set OPP 51: -ETIMEDOUT
+  panthor 48000000.gpu: [drm] *ERROR* Soft reset timeout
+  ...
+  mtk-gpueb-mbox 4b09fd80.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+  mtk-mfg-pmdomain 4b09fd00.performance-controller: Cannot send GPUFreq IPI command: -ENOBUFS
 
-On a Lenovo Chromebook Plus 14 (google,navi-sku5, MT8196) running v7.4
-with the cabochon/linux rauru-7.3 patches and local mtk-mfg-pmdomain
-GHPM/clock fixes, mtk_mfg_power_on() hit "Failed to set OPP 51:
--ETIMEDOUT" 7 times across 4 of 5 boots before this change (I didn't log
--EBUSY directly). Moving the clear before mbox_chan_received_data()
-stopped the timeouts across 6 subsequent boots, excluding an
-intermediate failed clock-gating test boot. Five of those boots ran an
-earlier atomic_set() version (including 11,556 genpd power cycles on one
-boot), and a follow-up boot ran this exact atomic_cmpxchg() patch across
-600 genpd power cycles and 5/5 s2idle cycles, all with zero mailbox
-errors.
+Request the IRQ with IRQF_NO_SUSPEND so GPUEB mailbox replies keep
+working through noirq suspend and resume. Although IRQF_SHARED is set,
+the hardware IRQ (GIC_SPI 608 on MT8196) is dedicated to this mailbox
+controller and only shared internally across channels opened in
+mtk_gpueb_mbox_startup(), so every action on the line passes
+IRQF_NO_SUSPEND (matching drivers/mailbox/mailbox-th1520.c and
+drivers/mailbox/imx-mailbox.c).
+
+Tested on a Lenovo Chromebook Plus 14 (google,navi-sku5, MT8196)
+running v7.4 with the cabochon/linux rauru-7.3 patches and local
+mtk-mfg-pmdomain GHPM/clock fixes: 16/16 s2idle cycles passed with no
+mailbox or panthor errors.
 
 Fixes: dbca0eabb821 ("mailbox: add MediaTek GPUEB IPI mailbox")
 Cc: stable@vger.kernel.org
 Signed-off-by: Lewis Lakerink <lewis@retsim.com>
 ---
- drivers/mailbox/mtk-gpueb-mailbox.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/mailbox/mtk-gpueb-mailbox.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/mailbox/mtk-gpueb-mailbox.c b/drivers/mailbox/mtk-gpueb-mailbox.c
-index cb5d830f76..6640ae33bc 100644
+index 6640ae33bc..c445bcbac7 100644
 --- a/drivers/mailbox/mtk-gpueb-mailbox.c
 +++ b/drivers/mailbox/mtk-gpueb-mailbox.c
-@@ -116,8 +116,8 @@ static irqreturn_t mtk_gpueb_mbox_thread(int irq, void *data)
+@@ -164,7 +164,8 @@ static int mtk_gpueb_mbox_startup(struct mbox_chan *chan)
+ 	writel(BIT(ch->num), ch->ebm->mbox_ctl + GPUEB_MBOX_CTL_IRQ_CLR);
  
- 		mtk_gpueb_mbox_read_rx(buf, ch);
- 		writel(BIT(ch->num), ch->ebm->mbox_ctl + GPUEB_MBOX_CTL_IRQ_CLR);
-+		atomic_cmpxchg(&ch->rx_status, GPUEB_MBOX_FULL, 0);
- 		mbox_chan_received_data(&ch->ebm->mbox.chans[ch->num], buf);
--		atomic_set(&ch->rx_status, 0);
- 		return IRQ_HANDLED;
- 	}
- 
+ 	ret = devm_request_threaded_irq(ch->ebm->dev, ch->ebm->irq, mtk_gpueb_mbox_isr,
+-					mtk_gpueb_mbox_thread, IRQF_SHARED | IRQF_ONESHOT,
++					mtk_gpueb_mbox_thread,
++					IRQF_SHARED | IRQF_ONESHOT | IRQF_NO_SUSPEND,
+ 					ch->full_name, ch);
+ 	if (ret) {
+ 		dev_err(ch->ebm->dev, "Failed to request IRQ: %pe\n",
 
 -- 
 2.53.0.697.g625c4fb2daa
