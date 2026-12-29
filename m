@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798548826;
-	b=O4eOM4Y+VEneHvhqLj9DnPfOwn2k5H62iwsyB8HcGUUNUge7d2zCL0vhyiTfi3JbIBd2
-	 MdtT7juAGC+130nVyJxJrFyVpBagdb1RpoE941N8FiJidwtbM8gefaXQ8JQ2n17IIfVf2
-	 AmdEwJhJVPpCXaUSd99LBDTb4kLlqwY9XUAr4A5p7TUSZ9gYMYs2bW6L26HeLyoYa3oRX
-	 3Cb0p7YrzUJZ487OL3bMOhO/56nElcirwvzuJj+chpFDbjXEiMqYxkRTzKEuFvaLmQs8P
-	 Zbc6ARn6UGVA7/gGndd3nv7pABbmh71LqKoGBmU9qIpssF46A0ne7B62U3E8ZeVnxcg==
+	t=1798548858;
+	b=vEXr62SoxFh5FNq/r38D/3uL8ce/cVat3FGGJXIpN+3K4xnt1jYDegZ2GHL2md28WR86
+	 c9acmmpiO+KN1t5r06q0jMD7K5/dSNFCeTHagoz1STL9RZ2RaOoDYPTkeZ9OnJWm0VXFY
+	 gf4yq8wHBaBcLsgPf5osq856VHz8ANe5R+4oGVRW4pNlg2JJMDO/Tmm0/uw0lfx02zpTe
+	 cZcw0STPENJM1YqADNKXKmHzC7qXynszImebt/R2QuERLhadXgPBY+/3T3jwvB1EA5ndL
+	 mwfNNrqwNgZ1QiS7g5ggPQupCdXqkJ4fUxJCUmJjyA5B0n8rmF+wgvoz/eY9yg8a8Hg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798548826;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798548858;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ga+t/rZzcWboE7HvLTKdtdLCyPn93Zl5E0eHkv2OTHE=;
-	b=d0gR1qMKqw92b7H0J/pXjQIfaL7TQrQ2eiYQLN+sRB1AQWujuZ+CKK4KL1XqXtRxgp4Q
-	 94yFhWYiJTOcoZ0nrmZW0X9SEBYTdtbErue5y+4NDn+zGY6uLsFSHPd5K8drf7QQbhE8F
-	 Gj6AMilDLAM6QOHn3kkg0F2MVl0//4oP3c8shWqLGf7BaErUmnpVesddXU6c6VUDtuLCj
-	 rKDhO00ltBTAV3Yo7+y27WEXpifHqIAr1S0htx30ALZfTZpa10cct1M2iPlgroIZJsVIy
-	 Oz2ye4d+DbPKlh6mEfl7W/ZSpD87QGeCiUo0X0owa4XpZDoGuFviI7CRMmUthkf4uaw==
+	bh=AsOcWqPjChtz2adJ273gu36QMicKa+0Gw9xKtSICSlw=;
+	b=VVEMT1d8L3wbbhVSg8t+RJ6GnFvVK/7ym9vfANkrG1/D7DGrK3YWm2wvr5QFhxsdFce7
+	 sNfWmOG77z8IRToaz33Y3+E6ybm4Cvx2eJR8/DB2qv11OM/4pE0Xl5HmFtwaoQTFOGrWB
+	 3SkCqAZh/OMqy9O99iDyISMe7iWELDGLEvayxRxmjeHgykEJ/R/bdQCnn+0bvcwgMbOgs
+	 8l8yyTjewSpx8WF9ViAvgnks3AQGypyt/c0Pt54TeIf3+1rvNtt/wWedeECtVJ4K/vHdC
+	 IFmP5J0sY6nUNcWEARy0Ba6YBpbU+8hhALcVk65ikV7NhlZcbSFLBrcTF5XUv9MGheQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=drTjZgPT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TEqEC2q2;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2288D606A683;
-	Tue, 29 Dec 2026 12:53:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86366606A31F
+	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 12:54:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=drTjZgPT
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TEqEC2q2
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798548826;
-	b=cAxRT84uFoYtdUW+oHlYPr/WZZZzHJr76H07dqQ/YhKT/PLApHo3+sg1WRTcHlDy844d
-	 Wsg9KSkJUSibdN9f9r8kP6aDVfLClKjZY4nsg5VfHn9N4RUVRkMubMNwb2Cucj8sbsMQx
-	 1sxp3U/Kz5YdoeHhjOt9eJ2LrydbSdAgPbwVNmwqhFp1W5pBV7cweauiHRZ9LFTem8Rd+
-	 xKjh4wX4d1xGwJs+dLzy5sgwsu24lyllFuarIFWaGfVvCUxg+IO6qsRrewKETu6XFy10R
-	 Vm2OQ+cGGSqOd8vkOsiKLNlTOCkfHI1wHq9TIoWzOguT7yxNYO2THzffHYmN7SSEaJA==
+	t=1798548858;
+	b=3Py86+NbGOX5N0pu/JLXQC6155DsWqzkr/N9RNVr4wdIGAwzqOWWQHU3W3uFXaN3XfhM
+	 p6eT/uER3PpnAhNV/csiD/RG7BtazqU46yuS31OOuIos8E2KkK+V9yHodv3AUDHag5TO3
+	 RvQ8nPD3bQfo3FflceFTOKWTnoWymKfWwIiNyk/WdRGwlZzDoRiumHnKYazZ1aoAKizgh
+	 R55xJnXO6/Ld+gzvJQbNMIq3T7AAQlvqjGVSWZFAvAAjLXG87O64Fp+PIYeW6ippHkyo7
+	 a+fgwllsRBxL2hX3zPxq777zh/07S5cWUZOt6P7hvDtOLH9VXD7RaSiI2n7P/oJ7V4g==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798548826;
+	c=relaxed/relaxed; t=1798548858;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ga+t/rZzcWboE7HvLTKdtdLCyPn93Zl5E0eHkv2OTHE=;
-	b=np0BnJ93gZo1MxOLgWXQCKYyi83QEq9k5kemkaSb2zLw51WzpKR0NYKgoOj4DDCMeafN
-	 Pp7tqA/UA5z5QxBQiCu476DC399XtZuW4MncI3yAa3x46LQpRLLQ/sRkvfoP5Oy76f5ba
-	 hT/YekTr9h2oG0s4Mk6rDPPO2XmoP/zJHbL/X9oarkqNIa4SGnEgmnweIzd9k6mhXNhbx
-	 NNjkF/+Ue1PhPhUiq9nYZmBQBTSvaw9kIekbo/lxb2SnD/LBg1MRqV34uj6s3DB7UNh20
-	 rmeDqz7e2T1sSdqxv9XGh5UCnbTM9vZd/T9rxFxZQqeWEEFdmYf9d94TL2fitAc2NTw==
+	bh=AsOcWqPjChtz2adJ273gu36QMicKa+0Gw9xKtSICSlw=;
+	b=dmwT/zfGHJLieLUS/wlAa61k/oyUrblvtV39B8VzdBBCSO3toBkhd+hPgqxrgccEy93M
+	 5H0zkSOTI1jqjeBXpXIlXKnTTAom25GBjEBayCfMMxGsBOU4D/9g4CuIW/rP7i/t3Tubw
+	 ezi/r6kooCM+4cIiBYRBShU8KqZdCm3MSZAAHDHA4IH6Z6ZenyvnFmlmpqjd2K7KaeVq3
+	 vJBH43UPh1Fn4bTkDSSN/I+U+jb9lX8Gh/zR78G0yyST4Ofvy1Yu1eNH+BJ5Hvk0IeK8G
+	 gNZOKBHzzUT49EeodqHxZv0sdSTIWpaSO3NjarfWmteD3yMYp3pegdXDGvMs8UYvoow==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 89A451F000DC;
-	Tue, 29 Dec 2026 12:53:45 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id D2D8E1F000D9;
+	Tue, 29 Dec 2026 12:54:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798548826;
-	bh=ga+t/rZzcWboE7HvLTKdtdLCyPn93Zl5E0eHkv2OTHE=;
+	s=k20260515; t=1798548858;
+	bh=AsOcWqPjChtz2adJ273gu36QMicKa+0Gw9xKtSICSlw=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=drTjZgPT1UJeThSx9oIYDzf9/f9BSQ8AIjtlBIyO7gimMjbv14Cj8TgFAnCuVt8/Z
-	 YTYPLKOOcCaxZ9Pvds3p9XChZYm3x+Rx5oi5MJnfPpBr7Ee3rjUpqI3ELEBKcHPRcD
-	 xmj/6T9T1Vh4VlQvQ9NWcEw9AXR7b14B8wZntb4YegdruSHLXaVCBV8AzYa//SFPUg
-	 CGvw4gN9tBi1u9yBRzHUL0Tf7FEScHwuSPAnqxmgemGZY1yGtPewO4EzKEjF95eHQY
-	 WjZQDx8JJwS+BVzr6VABQtASMH4fvTs6gbt25Y9/oNlSOkp9Uyex++EPGpoyVTRykL
-	 8AmWjHfcBAcWg==
+	b=TEqEC2q29yW7HXPHYe0FJ1T5sHjUjr1b++P2rQZpGXKCcJX6uH/B9d4MWZXaq3p11
+	 +2efnDeosE18idVJCAec+HlvZXC6TPrYtkM4iZ0dY2FcJN7wLAgXsjJpG7QNJq8tpv
+	 7WEm6SCACSaimYQcGpk+GyMM9nerbltcybg89RfG+I58sd+7CIx3qHlAtVI6tQET69
+	 BkGhHEhBWrBG6PUDnE9prZjeAvMFWs26fecYVDrc2Nw4RHRa1/wNHPvysYQ94g61eW
+	 Ch5WLtuVV/tqmsEMXAPDU2SF9Ruo8TWshtbe9jhRCXfjLukfOSi9q0JPU7OjWTgUlb
+	 CepAkyZ1jPtuQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 137E25865C;
-	Tue, 29 Dec 2026 12:53:45 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 63A5B58682;
+	Tue, 29 Dec 2026 12:54:17 +0000 (UTC)
 From: Shahak Morag via B4 Relay <devnull+smorag.akamai.com@kernel.org>
-Date: Tue, 29 Dec 2026 14:53:45 +0200
-Subject: [PATCH] fs/ntfs3: validate dirty page entry size in log replay
+Date: Tue, 29 Dec 2026 14:54:16 +0200
+Subject: [PATCH] drm/radeon: check VCE image size in create and encode
+ commands
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,21 +84,24 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-p-15-v1-1-50729319c3f4@akamai.com>
-X-B4-Tracking: v=1; b=H4sIAFitM2sC/yXMQQ5AMBCF4avIrDXpjBRxFbFAB2OBtIikcXfF8
- kv+9wJ4dsIeqiSA41O8rEsEpgn0U7uMrMRGA2nKkahUm0KjtMkICzbWEkJMN8eDXN9N3fz2Rzd
- zv79buO8HroaAIWgAAAA=
-X-Change-ID: 20261228-p-15-053217e5dd21
-To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
-Cc: ntfs3@lists.linux.dev, linux-kernel@vger.kernel.org, 
+Message-Id: <20261229-p-10-v1-1-7e1cc1ebd3e6@akamai.com>
+X-B4-Tracking: v=1; b=H4sIAHetM2sC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIyML3QJdQwPdRAtzS5NUs6TkZBNDJaDSgqLUtMwKsDHRsRB+cWlSVmp
+ yCUivUm0tAPH/jSxoAAAA
+X-Change-ID: 20261228-p-10-a8794e6bcc41
+To: Alex Deucher <alexander.deucher@amd.com>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Leo Liu <leo.liu@amd.com>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
  Arad Cohen <arcohen@akamai.com>, stable@vger.kernel.org, 
  Shahak Morag <smorag@akamai.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798548824; l=2768;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798548855; l=3916;
  i=smorag@akamai.com; s=20261228; h=from:subject:message-id;
- bh=OxbUbtffJ7PEAfbdnWUUdK5c/p6Xgto61yDC8E4qfrE=;
- b=UmWo7O3UEmEF25Gf1kdt6AfvunJxCDSnLk45g4vnwNqweN1RIuxE4A2qw8alys61AWl6G+A2O
- rNFLAjOyFkjCb+wqoXb+DCKa0n0ydyttG0mQ099TIz25rPVp4jHEHrJ
+ bh=AemF4qSIpcBouUJS9RJjRqJuBw5VuRiAa9xTRRBew0U=;
+ b=demp8Pih48wp7S0h2gg7lC4Ye7CrBJtXztpV+TvY6+BiMXH2NB81E9gjUVW+CJIAnoZOYB8Ql
+ 6b2o5+xqxfQDCkvcp29nD3/d4+r3VVLD7BBqvOh5SfycwI5AQOseusL
 X-Developer-Key: i=smorag@akamai.com; a=ed25519;
  pk=q1prGq9QL1BKPmff6tqQEAiGPqJMbq6axbIXMryVotQ=
 X-Endpoint-Received: by B4 Relay for smorag@akamai.com/20261228 with
@@ -108,82 +112,104 @@ Content-Transfer-Encoding: 7bit
 
 From: Shahak Morag <smorag@akamai.com>
 
-check_dp_table() accepts a dirty page table whose entry size is smaller
-than sizeof(struct DIR_PAGE_ENTRY). log_replay() then computes a wrapped
-lcns_follow and writes the entry header and page_lcns[] past the end of
-the table when a crafted image is mounted.
+radeon_vce_cs_parse() computes the session image size from the create
+command as width * height * 8 * 3 / 2 in 32 bits, without bounds. Large
+values wrap the result, possibly to 0, and the size checks of the
+context buffer and input surface relocations then accept buffers that
+are far too small. The input surface relocations are also checked
+against the size of the reference pictures from the create command
+instead of the pitch and height of the encode command itself.
 
-alloc_rsttbl_from_idx() also follows the on-disk free list without
-checking for its end, so it can walk off the table.
+Commit 186bfdc4e26d ("drm/amdgpu/vce: fix integer overflow in image
+size") and commit 87a841d8c0b7 ("drm/amdgpu: Fix VCE buffer size check
+for DPB and input surface") fixed this in amdgpu_vce_ring_parse_cs(),
+but the radeon copy of the parser was not changed.
 
-Require the dirty page entry size to cover a DIR_PAGE_ENTRY, and stop
-alloc_rsttbl_from_idx() at the end of the free list.
+Port both fixes: in the create command, reject a zero or too large
+luma pitch, chroma pitch or height (encRefYHeightInQw, in units of 8
+lines) and compute the reference picture size from them; in the encode
+command, validate the input picture height, luma pitch and chroma pitch
+and use them to check the luma and chroma surface relocations.
 
-Found with an AI-assisted code review.
+Found with an AI-assisted code review (Claude Code).
+Compile-tested only; not tested on VCE hardware.
 
-Fixes: b46acd6a6a62 ("fs/ntfs3: Add NTFS journal")
+Fixes: 2fc5703abda2 ("drm/radeon: check VCE relocation buffer range v3")
 Cc: stable@vger.kernel.org
 Co-developed-by: Arad Cohen <arcohen@akamai.com>
 Signed-off-by: Arad Cohen <arcohen@akamai.com>
 Signed-off-by: Shahak Morag <smorag@akamai.com>
 ---
-Retested on linux-next 20261221 (x86_64, KASAN, QEMU/KVM): the bug
-reproduces without this patch and does not with it.
----
- fs/ntfs3/fslog.c | 22 ++++++++++++++++++++++
- 1 file changed, 22 insertions(+)
+ drivers/gpu/drm/radeon/radeon_vce.c | 33 ++++++++++++++++++++++++++++-----
+ 1 file changed, 28 insertions(+), 5 deletions(-)
 
-diff --git a/fs/ntfs3/fslog.c b/fs/ntfs3/fslog.c
-index da5c4523dce8..8a87ba892158 100644
---- a/fs/ntfs3/fslog.c
-+++ b/fs/ntfs3/fslog.c
-@@ -916,6 +916,16 @@ static bool check_dp_table(const struct RESTART_TABLE *dptbl)
- 	u32 rsize = le16_to_cpu(dptbl->size);
- 	struct DIR_PAGE_ENTRY *dp = NULL;
+diff --git a/drivers/gpu/drm/radeon/radeon_vce.c b/drivers/gpu/drm/radeon/radeon_vce.c
+index ed631c0e5e28..ea956320003d 100644
+--- a/drivers/gpu/drm/radeon/radeon_vce.c
++++ b/drivers/gpu/drm/radeon/radeon_vce.c
+@@ -559,6 +559,7 @@ int radeon_vce_cs_parse(struct radeon_cs_parser *p)
+ 	int session_idx = -1;
+ 	bool destroyed = false, created = false, allocated = false;
+ 	uint32_t tmp = 0, handle = 0;
++	uint32_t luma_pitch, chroma_pitch, height;
+ 	uint32_t *size = &tmp;
+ 	int i, r = 0;
  
-+	/*
-+	 * log_replay() creates new entries in this table and fills the
-+	 * fixed DIR_PAGE_ENTRY header, deriving lcns_follow from
-+	 * (rsize - sizeof(struct DIR_PAGE_ENTRY)) / sizeof(u64).  A smaller
-+	 * entry size makes that wrap and the header overrun the entry,
-+	 * even when no entry is allocated yet.
-+	 */
-+	if (rsize < sizeof(struct DIR_PAGE_ENTRY))
-+		return false;
-+
- 	while ((dp = enum_rstbl((struct RESTART_TABLE *)dptbl, dp))) {
- 		if (struct_size(dp, page_lcns, le32_to_cpu(dp->lcns_follow)) >
- 		    rsize)
-@@ -1094,6 +1104,9 @@ static inline void *alloc_rsttbl_from_idx(struct RESTART_TABLE **tbl, u32 vbo)
- 	 * interested and the previous entry.
- 	 */
- 	off = le32_to_cpu(rt->first_free);
-+	if (!off)
-+		return NULL;
-+
- 	e = Add2Ptr(rt, off);
+@@ -599,9 +600,19 @@ int radeon_vce_cs_parse(struct radeon_cs_parser *p)
+ 				goto out;
+ 			}
  
- 	if (off == vbo) {
-@@ -1115,6 +1128,15 @@ static inline void *alloc_rsttbl_from_idx(struct RESTART_TABLE **tbl, u32 vbo)
- 
- 		/* Lookup up the next entry the list. */
- 		off = le32_to_cpu(*last_e);
+-			*size = radeon_get_ib_value(p, p->idx + 8) *
+-				radeon_get_ib_value(p, p->idx + 10) *
+-				8 * 3 / 2;
++			luma_pitch = radeon_get_ib_value(p, p->idx + 8);
++			chroma_pitch = radeon_get_ib_value(p, p->idx + 9);
++			height = radeon_get_ib_value(p, p->idx + 10); /* encRefYHeightInQw */
 +
-+		/*
-+		 * The on-disk table may hold free entries that are not on
-+		 * the free list.  Do not walk past the end of the list or
-+		 * outside of the table.
-+		 */
-+		if (!off || off > bytes_per_rt(rt) - esize)
-+			return NULL;
++			if (luma_pitch == 0 || chroma_pitch == 0 || height == 0 ||
++			    luma_pitch > 4096 || chroma_pitch > 4096 || height > 2304 / 8) {
++				DRM_ERROR("invalid VCE ref image size: (%u %u)x%u\n",
++					  luma_pitch, chroma_pitch, height * 8);
++				r = -EINVAL;
++				goto out;
++			}
 +
- 		e = Add2Ptr(rt, off);
++			*size = luma_pitch * height * 8 + chroma_pitch * height * 8 / 2;
+ 			break;
  
- 		/* If this is our match we are done. */
+ 		case 0x04000001: // config extension
+@@ -613,13 +624,25 @@ int radeon_vce_cs_parse(struct radeon_cs_parser *p)
+ 			break;
+ 
+ 		case 0x03000001: // encode
++			height = radeon_get_ib_value(p, p->idx + 13);
++			luma_pitch = radeon_get_ib_value(p, p->idx + 14);
++			chroma_pitch = radeon_get_ib_value(p, p->idx + 15);
++
++			if (luma_pitch == 0 || chroma_pitch == 0 || height == 0 ||
++			    luma_pitch > 4096 || chroma_pitch > 4096 || height > 2304) {
++				DRM_ERROR("invalid VCE image size: (%u %u)x%u\n",
++					  luma_pitch, chroma_pitch, height);
++				r = -EINVAL;
++				goto out;
++			}
++
+ 			r = radeon_vce_cs_reloc(p, p->idx + 10, p->idx + 9,
+-						*size);
++						luma_pitch * height);
+ 			if (r)
+ 				goto out;
+ 
+ 			r = radeon_vce_cs_reloc(p, p->idx + 12, p->idx + 11,
+-						*size / 3);
++						chroma_pitch * height / 2);
+ 			if (r)
+ 				goto out;
+ 			break;
 
 ---
-base-commit: 1d02cfd3728388f8a2faf25e251e4bb7ac664898
-change-id: 20261228-p-15-053217e5dd21
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+change-id: 20261228-p-10-a8794e6bcc41
 
 Best regards,
 --  
