@@ -1,99 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798554120;
-	b=FtdTKXijhwNG2gT9bk6kCqLhq2OepTzyskyFySHjpoeFq8j7fnVU7GzH2V+qbA7H2w9r
-	 GH8IZaZgTAgunp50OhXSvHek4vP2bfHzcaQWn2UwvSOw1mrpTCPB2M+gLZl0nxfTaaR45
-	 cIrho2ZCEFO6Otd2D55K/PS6orxU66nMOiI4obZr4AbrBcffKM2AnzVDdu9RJ5UvmLJIV
-	 zxASaq4fNKPYUMPqZKXryD8tL4OpJpmJ/bufjO4MoJuvftmbvJ9zHIFnxz+jCcxsDK56O
-	 2H+Nb2xLEwr87+pGbzlSpx/sP0Jd7OnR+jOIh83MRzqOB8lLtCZDXomxqfqcmuJG5XA==
+	t=1798554254;
+	b=UlY0Nw+FlR2oIUvUlXCb6A6TAyDNk8vlExPF292jkPYPh0rN+85fGf1q43hI2G+qDgmz
+	 Yi+kZhE6Cs7DRBZRzpezJr5WpuHqY6OL2y0Nd2hWmR+fJVZ24+sm49NbxWxWvdSKZD6m7
+	 T7vxkbFntvStYsK78GOZMai3IAev1O2iaCqvy43XgGiVfPUM73agg+92QpQLlHuMPJy6L
+	 eJlwtaT1gycoNBr7eliQnhKHzNYnHUNVRYeHHrQOd5vCsNfiqbJQgW5mLOQ0AUC9sXjok
+	 UkGOO0RsJW4voyNSuBJfYzN9wlfC/b4NLHJZpAFQT+O6/EN9STS+D6B53BMfRYcHbWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798554120;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=i4N204wVLSKH7AyXYQ3rCM36behqn6MQYFi/7u7sag8=;
-	b=ypyBKEM83XQv6ykqjmxJsj/olYeygG3L7+P/B68XFUsC93jZWPrPmwF3EySG0+38FeR7
-	 WIMT3+pKERZ4JhD2rCT4WhPjBx5RQEEQa8HeZ9g0jGv2Y6VwdcqpLA4HNIaEoWCAjWGWX
-	 ELuG/3Cj1dVlhERYTNqogiY59kOezpOALlwXcb/OjfslCj8CV0/VmPpBm6S3imEhcMOl+
-	 4RLdXpAhyhLljJQQTMrriIbWHefBuzmhpTC4qj6I/WspVHm15P0OUZtIw05a1ZMmTGoW3
-	 8cEOtyi7cb7jS2DDHnEw0yC98u+t2BzHTOkkFnLDZtcgxlXTCh6/HD9E1tqDylnPIjw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798554254;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Date;
+	bh=YlIQpAVY5dR6gvMboO2hwQsDjv8VABpQErKhNodoWGg=;
+	b=CLVO+0d/uNxGa9MnFyVKc8nmJEve+v6AnbvKbX+BxT5YWCaDkWdJyK/kBy46802qB31t
+	 XFhiSGb60h0cIDAp1GDJnneprMV0+qYSzdogFWOKHkaQwCixCBttYFrE6ufBn5zT9uO9v
+	 TMxLQxuyBO95NqPSGeHkMIG0/6eR71uaBm850CX3o7iPLN1vuaHDmuKuS7Ln+7lzYNvzw
+	 pZ1RgDgcT0VCEmIoD01sH0fLx4pFi3PgJAQkx3VrkqIRSIdKHbkTZs03l8ct74K2n8LmT
+	 uBeGdxHNsOtUgWUG5IxUnNBc5RZakGUZ3zdmzgfb646y4D2MEgxw38cwqQ01Vh/hcqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sCKJaLe9;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z6LJIVnv;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C227606A335
-	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 14:22:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C227606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 389B4606A31F;
+	Tue, 29 Dec 2026 14:24:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sCKJaLe9
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bd84544573so41796265e9.0
-        for <stable@vger.kernel.org>; Tue, 29 Dec 2026 06:22:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798554119; x=1799158919; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=i4N204wVLSKH7AyXYQ3rCM36behqn6MQYFi/7u7sag8=;
-        b=sCKJaLe9poOFMS0YznguhgG4rslxMf/nOUJRH72HZpmizIE3PAbgC6yYXJ9pdlS4CG
-         RvQJk/tX67J7aVSKTSbX/8hR7SLM0RidRCuzDZB0Rzr81DemL6jNRaZlhJpLYjPB6Et2
-         hU+QNv7X3MNL81Jtx4XH211HVpiG7SR5459xP1v57mCSZGRMNqGZb1YMkId7EO6X8liC
-         tCLjULx9h6R378M2scy896EO70J9QOMYQkALWqyFGSvK8l4RkYz3UNGmMSvVPkISiMqU
-         cTNc3uKFFXBMEDd7KZBiGtjeWK+1tNu2qK3KtLL9+wf9eaSdAlsJO7Z0B425TDpN56Sy
-         bR6Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798554119; x=1799158919;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=i4N204wVLSKH7AyXYQ3rCM36behqn6MQYFi/7u7sag8=;
-        b=dUYhLHAwW1QF/ECAa2D2deqVoa1nG1g9NaUqa4bIZK6JNzg9C4AGB4kfKEtIOKJ9xS
-         2X8fZQ6ZFaXP8t+mMc8dS2O3HVN9Sm5MuELst5OFvETarV7zuZRWDzjawoRo2M9dNNcf
-         XbyZbJrKE7zLbReXHEtNpf1YpSQHoz+JenNY1ESz2wyMa/sHM+oPjBIbY92GFpBlCnY0
-         2KragZTIeuNVlGaedlQ92oomc7FoDLJl8eYY9//lllfdhtPyVFRGITuQMkRLU7BpEH4m
-         MApbLFBYNz9716TXsS0Z4TyzXANEW61Hf2Ly+t0x+la9346HJ3pMCmqCcz+GdikOfXYC
-         xnMQ==
-X-Forwarded-Encrypted: i=1; AL+hErEZvaxItFcbHs7WCpHfAEITjpqYO+bCeOzNfpcxzfM3GpwI2K/RZHpcrKcokT9iwr8tWuei/p8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHnRSuCQy8GjPSKyBNiHSZvoBWAyxbrfACfQSe1uSGDC4bGEYYk
-	ERw2FatByKWfrlNssbpg5WNpA34K6gHDjXZ/KUA+nTTbx5eC9AJjELrK
-X-Gm-Gg: AZFdTZcqqEy2WBj4yehwklu6kXbAdeG8DSQsQdylNpdxU4VzXzkNr4+0lkCDZxImW/4
-	SuWYRlX8pTFttiet3ZJ6m6JjMX2aDyKYjFeXpMGDWF6QEmJZJ+USAqG5xECRMkmPIRMNSnpKa/Z
-	Xp9tiwVBwuIZZQU2lSq3vKArTvNlh0U/0tcdRYD7dM30D59GspPFPIr5Vj8AH2PF2lwKVA0tyoN
-	IWcHma4/El2VB8ZdAoMSBw72mOYx+vtoGOoEHIY9DxKsQEnR8nHEcVKdV0mxgMbe6nh9NVZPWI8
-	9rQnXmTIkIRnj1Vq6bxIHnMYlUFmyBUq5ibhlgF/3UeZxDajz7VKyJvmK27p3VfpyQqm5GeRtDm
-	5uaIS39VDp3CUCwxeCC1b2cVbta6/l7E4tgd1EYv5y+0W1yIslbzpzFPmvwI53NxJYnrKSbwMPf
-	Magz9k4u+jPvUAxaEDCnQDZkZ6vbkQ3b4oRjOvROob/v7PuNUYX6yjKnuWCvGwXXvL4IyfFc9pt
-	NficrNpwhxCWWEBi1rq5ZYtk1+1AAM6UXyuC4vCwOIgc/W4+XhvpYb8LACwValUnYsg4+2b8ybM
-	gCs0/1biu0RzksQ5z2Y9WxzE1Fcq+VdYSuTvtL+owdkSre4yZO9jR40KK99iy4N1PvqTvoWdOSp
-	XCqD0DJh14TemEJ+fGJvlSjDHCDoJ0ICZo4V2u/KwLByMf7R04PqEbzrRy5rKz8BYXkgKRMUA7P
-	sCixdUZ1MMgGLFABytYTLeScPGtIS/B2QsAcZr
-X-Received: by 2002:a05:600c:8709:b0:4bd:cf90:1525 with SMTP id 5b1f17b1804b1-4bdcf9018eamr375336325e9.13.1798554118757;
-        Tue, 29 Dec 2026 06:21:58 -0800 (PST)
-Received: from MYL150-3871.blob.core.windows.net (57.11.28.93.rev.sfr.net. [93.28.11.57])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13e2bfac3sm40947614f8f.39.2026.12.29.06.21.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 06:21:57 -0800 (PST)
-From: Nicolas Thibert <nithibert@gmail.com>
-To: Michael Uray <code@uray.io>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>,
-	linux-serial@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Heiko Schocher <hs@denx.de>,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v4] serial: 8250_of: set UART_CAP_NOTEMT for the RS485 emulation
-Date: Tue, 29 Dec 2026 15:21:47 +0100
-Message-Id: <20261229142147.941313-1-nithibert@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261220212704.5dc4517e43a9@uray.io>
-References: <20261208152059.1280771-1-nithibert@gmail.com> <20261220212704.5dc4517e43a9@uray.io>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z6LJIVnv
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 669041F000D9;
+	Tue, 29 Dec 2026 14:24:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798554253;
+	bh=YlIQpAVY5dR6gvMboO2hwQsDjv8VABpQErKhNodoWGg=;
+	h=From:To:Cc:Subject:Date;
+	b=Z6LJIVnvmen3B6u+bcBGxesZlyc8sBto8Vi+DpmAN8KD2smwnl7WjLi8Ng8+6j353
+	 RT4MHVDPncV9ufkQwN7UP5p5WYZTwh0fbxRC7pKn18CXp+8AAdJKZGpxpPR6HVNUUw
+	 O0i9SaIu0FWZ3I6t04L94bg08uDvheIhFMhpopLWxT7sF2PdR34x9S+4NqyiEWE9N5
+	 iSv5c+FluCsB0Xgp6ubJnpygYsDWpQAHtpySSLTlGI76quPEVvQ55RSE8X4jT96qg4
+	 EOpwu0uZa65iTjKPBYC4w12uTMLPYtsZHmh37EOLk2ov6zSzPvdy8LOuyCyQ3wxao0
+	 Fety/tKOOw7lg==
+From: "syzbot" <syzbot@kernel.org>
+To: syzkaller-bugs@googlegroups.com, Bart Chronowski <immersa.bartosz.chronowski@gmail.com>, "Alasdair Kergon" <agk@redhat.com>, "Benjamin Marzinski" <bmarzins@redhat.com>, <dm-devel@lists.linux.dev>, "Mikulas Patocka" <mpatocka@redhat.com>, "Mike Snitzer" <snitzer@kernel.org>
+Cc: nogikh@google.com, stable@vger.kernel.org, syzbot@lists.linux.dev
+Subject: [PATCH] dm: reject empty request-based tables on bio-based devices
+Message-ID: <d94ef8f0-22c0-405a-a29c-3048de56e77e@mail.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,31 +53,86 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Date: Tue, 29 Dec 2026 14:24:13 +0000 (UTC)
 
-Hi Michael,
+From: Bart Chronowski <immersa.bartosz.chronowski@gmail.com>
 
-Thank you for testing v4 and for the detailed report.
+In dm_table_determine_type(), the request-based verification path
+overwrites t->type with the live table's type when the new table's device
+list is empty. If a bio-based mapped_device is active and userspace loads
+an empty request-based table such as a multipath target with zero priority
+groups, the target retains its request-mode private state while t->type is
+overwritten from DM_TYPE_REQUEST_BASED to DM_TYPE_BIO_BASED (or
+DM_TYPE_DAX_BIO_BASED). This hides the type mismatch from the
+is_valid_type() check in table_load() and binds a request-based target onto
+a bio-based device whose md->queue->requeue_work was never initialized.
+Subsequent suspend calls multipath_presuspend(), which reaches
+dm_mq_kick_requeue_list() on the uninitialized requeue_work, triggering
+debugobjects and workqueue warnings ("ODEBUG: assert_init not available"
+and warnings in __queue_delayed_work() and __queue_work()).
 
-The Sashiko review is right: serial8250_rpm_get() reads up->capabilities
-without the port lock, so v4 must not change it on a live port. I have
-sent a v5 that sets UART_CAP_NOTEMT in the probe, before the port is
-registered, as in your variant. Instead of setting UART_CAP_FIFO for
-PORT_16550A only, it starts from the defaults of the port type through a
-new helper, serial8250_type_capabilities(), so other port types keep
-their defaults too. You are in Cc of v5 [1]. As the code changed, I did
-not carry your Tested-by: a test of v5 on your board would be very
-welcome.
+Request-only type inheritance already existed before commit 6936c12cf809,
+and it was restricted to a request-based live device. Commit 6936c12cf809
+moved that handling under the verify_rq_based label so it could also copy
+all_blk_mq. However, that move dropped the request-based check and allowed
+copying a bio-based live type. Later, commit 6a23e05c2fe3 removed the
+legacy request-based I/O path and all_blk_mq, and commit 953923c09fe8
+renamed the remaining mode to DM_TYPE_REQUEST_BASED. Only one request-based
+type remains, so compatible empty request-based tables no longer need to
+copy the live type.
 
-On the missed deadlines with a console on the UART: I could not
-reproduce them with the console on ttynull. With v5, 15000 requests out
-of 15000 at 9600 8N1 were answered within 180 ms, the longest write plus
-tcdrain() took 31 ms, and the direction GPIO was low after every
-transaction. Your 256 ms write plus tcdrain() looks like the request
-itself was held back before it left the UART, rather than a late release
-of the direction line.
+Remove the live_table type inheritance from the request-based path in
+dm_table_determine_type() while keeping the early return when the device
+list is empty. Since DM_TYPE_REQUEST_BASED is the only request-based mode,
+keeping the selected t->type lets is_valid_type() in table_load() reject
+incompatible bio-based devices. Valid empty request-based tables still pass
+is_valid_type() on request-based devices and keep the empty-device early
+return.
 
-Thanks,
-Nicolas
+For table loading, a live bio-based device with an empty request-mode
+multipath table is rejected with EINVAL, a live bio-based device with an
+explicit queue_mode bio multipath table is accepted, and a live
+request-based device with an empty request-mode multipath table is
+accepted, including table replacement. This has been confirmed in
+validation testing.
 
-[1] https://lore.kernel.org/r/20261229141946.941129-1-nithibert@gmail.com
+Fixes: 6936c12cf809 ("dm table: fix 'all_blk_mq' inconsistency when an empty table is loaded")
+Assisted-by: Gemini:gemini-helium Gemini:gemini-3.8-flash syzbot
+Reported-by: syzbot+f6d204856e6c74e2d2e6@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=f6d204856e6c74e2d2e6
+Link: https://syzkaller.appspot.com/ai_job?id=c3ba3e76-0a32-4962-9555-e09a42e2acd4
+Signed-off-by: Bart Chronowski <immersa.bartosz.chronowski@gmail.com>
+
+---
+diff --git a/drivers/md/dm-table.c b/drivers/md/dm-table.c
+index 48f25ab6b..a95a0ecc0 100644
+--- a/drivers/md/dm-table.c
++++ b/drivers/md/dm-table.c
+@@ -983,16 +983,8 @@ static int dm_table_determine_type(struct dm_table *t)
+ 		return -EINVAL;
+ 	}
+ 
+-	if (list_empty(devices)) {
+-		int srcu_idx;
+-		struct dm_table *live_table = dm_get_live_table(t->md, &srcu_idx);
+-
+-		/* inherit live table's type */
+-		if (live_table)
+-			t->type = live_table->type;
+-		dm_put_live_table(t->md, srcu_idx);
++	if (list_empty(devices))
+ 		return 0;
+-	}
+ 
+ 	ti = dm_table_get_immutable_target(t);
+ 	if (!ti) {
+
+
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+-- 
+See https://goo.gle/syzbot-ai-patches for information about AI-generated patches.
+The person who has signed off on the patch is responsible for
+addressing comments.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
