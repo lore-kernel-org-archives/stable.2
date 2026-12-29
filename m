@@ -1,79 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798548486;
-	b=E307hvSi/r+rGpNfWA2Ud6OzLaNB2LAeH3YF6RJAmWNehxOqWHEOd8r6UrtY4CZ/GB9C
-	 3NwuUAeHPOxkDyAUB14xVgNseV5P26WAXq4BXUx6e5jkNJ0OwQcC4YEP/Ys5aADSzH2vk
-	 EsFwoJ30sETaqqIP0+oybq8Uq/CjPxeyCngqMQEMobReAUJeqXAWKX2IGhaZ2YKVD5rQv
-	 Xb15eQNFtfGLWZt8VosNmaOWxjspzZHDkA843cKolkEKFy3X0lF5ij7IJzfTDUGQzypLZ
-	 Dn/DruXZw+AwWso+JaKUrxGwkJArkH3YgFqFZDQDWV5TmX1Wq7j8J+fkfTyktnGdozw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798548486;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=VcfgVkNhnPYrO/AMUgkM72eXrO/rUquRVn1xZ7Xlw/8=;
-	b=4PmN1PTZAvYdVGK23o9GvjTUOLW5utc81PhXexUFgnTLnJ73KADocb09Xa6GeLKrnWjQ
-	 nqHtY7ua4buc3hkCoBM8VNhGVhQ89bKAL/fAHp9EFG6kI1JIvqvRokUFPWRsWjZ5UJVkT
-	 UUxMzIGYew/KVCAZyEUJ4xTLPnnicUfEFBlkHhKlZEbzPp7HoK7TDxFvTg/Tirm+UNjkP
-	 X2Y7snzdySzT5xenVz2DZRxPyU3f2MgxaF52oAt0iTlnAcbEQPkhZfCcdL3ajAx1QZKdB
-	 yRl0tgtnbNjfi/H6Ik5Er4n6UvVUGS28p8iGenVtWCGWzskve8q6cRSvub2bkjPHAGA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RJOgYwRF;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED6F6606A31F;
-	Tue, 29 Dec 2026 12:48:05 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RJOgYwRF
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798548485;
-	b=eQEAMQwRdJznjJ5gmckycizKGycJgurivZWxG2UkFfc6QtiEPs/BZ6JlFQcFOXT189D1
-	 KOqf69FQ2IT7VOciTvvf/SLYECvt4LBwM/T8TXy/Ss1ND3ARntK1Q10yLKRn3AQ577uzn
-	 K0ub5RHYMpbsJWgvnQ/idW2W9bzJau74RMy8h/vb9vHvldwDny1Sj1TO2BaMGqAC3YYET
-	 yyekCLymElgZLSwOP/gCKArTyf40Lexzj9CGZf5x/dbwMzZTyv+7uDtxRlxGfSJE3GnD5
-	 pv5q4kuJM1dY2mc48K3X+nMB08fxqpNLEbWUGtJ0HDafdf052TFg4cUtyeqejrwla/g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798548485;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=VcfgVkNhnPYrO/AMUgkM72eXrO/rUquRVn1xZ7Xlw/8=;
-	b=DT30a5tZ+DOW2zh9ebmS2Z+BXvRgbx9KyED/1lE+xaBQvA2r08UcaV098b/77icGtb7Y
-	 RupChLoRHiS+CitgJkKwko6J0rXDAJhYvxjoL5rl47zaVOOiZqDo0XIeFGooUfu8uxGpo
-	 9qPCLp9FOKpR4/+QzoszViZ4iXVBCFbC825NahzUC4UCpsmm/yoU0bo4gSMbsZU0IxOfr
-	 j/qMEV3w0kSn371JpyXHQl51zpOSQllkZL1nTLMG/EGS1XpdcxnWJ6HWZZxEq5KFC2pWQ
-	 2v0gPCg4JVJkNxDhu3Yb3aTtlhcn+Q8gnzKijJCq5TlpgS/ikt4pNv1lEB+5ClK6lMg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.166
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798548531;
+	b=0SMY9aIwNZybSrdnA4iqyHPcInBKHjd5dyfysuaGU/a7Y4XjnQDmaTNyqYER0hYogy5e
+	 kW+08EAfsCWWz4g3pjh3v16/JVmLsl3KiACHyk6HtHXBeYyAsMCQvQF19TrYOJqDnVQiQ
+	 QC+InpxvQJNbYxVPAVQugK0cjcvTBEIyHMPQp7B0LQkIVTE5M+WdsTvbFsOGpJPCawATq
+	 4G+9sVRxMNRLp1akDScOlVFsELUgkXWMMa50Hau83LCAuwEOWDd3Bo6NcLy014/2PuvYt
+	 lagpuGlSI6TxPYJ3f6JvoAvz7yjiTOC6G4Nakk/ymet2PXLnlGTOIVd1UhmFZNPrn1Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798548531;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Received:Received:
+	 Received-SPF:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Queue-Id:
+	 X-Rspamd-Server:X-Rspamd-Action:X-NC-CID;
+	bh=qH71G9d8Jcnvv2TejFT4rWIHhWP6DlNiP6cHLjKF+ts=;
+	b=mJ3pOWUcfqGAIWUdhDZBZgxfd5/ebVQWPfcpZ5LWHgAIFzdKbHRg+sevF3avJMrhX/eB
+	 AwzyRRAA8jCoaQPH+q+9TEhkIAvgtVoVCD2ERrXV4dMrFjYloGOV6bahgRoLEcepKE7DQ
+	 cRdh+NB/dMeANzz0VDtErCg/8UKtuJ0qQ8oGqtdF7yyS32QQvnywQq8KZzPw5VEsFJHPG
+	 8Xf/PK/Wedy25Mtt8BjZ5yHVVQLPLSgyN1UOCbk3lsCD2xYBBw+jT4G8tlqkMKVlRogFU
+	 bmFVpO8BK13re7tFVcYM6ixGonVv2IQ3TdWcpmuf7LIHbRmvWIxdXY8gfpbPerqmJGw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=phwe.de;
+	spf=pass smtp.mailfrom=phwe.de;
+	dkim=pass header.d=phwe.de header.i=@phwe.de header.a=rsa-sha256 header.s=key2 header.b=TFUX79gi;
+	arc=none smtp.remote-ip=188.68.63.166
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.166])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 56C041F000DB;
-	Tue, 29 Dec 2026 12:48:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798548485;
-	bh=VcfgVkNhnPYrO/AMUgkM72eXrO/rUquRVn1xZ7Xlw/8=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=RJOgYwRFnpEWolYrvosa5jpoFqwNXL4dxeHrluF0quCU91f2spdrbLeQSZBByDXb1
-	 B2ZTsJvpQAZUMgOOIe2zUGBrpQtwin+j/QxJtlBcMfq83Lcmq7BCBm2hDXwnwoPUcz
-	 cda4SNsiW58HwT8bF0fejWqylPbGMYw5HdC+Rc1GsyxVvkkXmiPE/BV0dY2c+E9AG1
-	 0lafvbbNr8AY8MwgVbk0ZL+T+eE7uKEfDI/lwZ9D4AFrRH/ED4hCsH30AYEG5Mdr+y
-	 hF70axtRijBF1klufZG0ZKCY6Ja/zNO9aPHi4h6LAUi3CwQIZ746L2cyOr4WhS+CCB
-	 0eFLhIhJTfCyw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id DB7305863F;
-	Tue, 29 Dec 2026 12:48:04 +0000 (UTC)
-From: Shahak Morag via B4 Relay <devnull+smorag.akamai.com@kernel.org>
-Date: Tue, 29 Dec 2026 14:48:05 +0200
-Subject: [PATCH] NFS: free the losing client of nfs_get_client() via
- nfs_put_client()
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B609606A330;
+	Tue, 29 Dec 2026 12:48:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B609606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=phwe.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=phwe.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=phwe.de header.i=@phwe.de header.a=rsa-sha256 header.s=key2 header.b=TFUX79gi
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=phwe.de; s=key2;
+	t=1798548528; bh=wQBM4R7t+KBbEmfqGThJgrYkuty2lxCst+CwuKxgOU0=;
+	h=From:To:Cc:Subject:Date:From;
+	b=TFUX79giJawLDgaV4xGnM0MtjsJSRPmppPl0nim+jBMY1k8rp86Bys7u/eQw2QQv/
+	 ZPSNe1UUmn28B7SxzpHjJLJB72kepta2x9q6QbL7admz9FhFxk2OKc48fdZfV0eWdk
+	 oDCubfp/QKPXKDhvrVJscl0UpE8YuCvMwsNJ6M8j6+YcidPCd86re6DODa6SFjsjHm
+	 fwkPXk0x4cxMzyMQ67N6EjzJFJZ6/9d1gb+qW2PmbyI5sLS9eJKQudfmdZOCXa5iqa
+	 Hhyj1bWGcgvRw5p3Zkp9kCBuFyWotCgdkUGja2Ep8sr64h22n1KIjPmmDOKgct4OfE
+	 2am5awBZJmpOg==
+Received: from mors-relay-8202.netcup.net (localhost [127.0.0.1])
+	by mors-relay-8202.netcup.net (Postfix) with ESMTPS id 4jzCgh4znyz4PDm;
+	Tue, 29 Dec 2026 13:48:48 +0100 (CET)
+Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
+	by mors-relay-8202.netcup.net (Postfix) with ESMTPS id 4jzCgh4DJFz4P1l;
+	Tue, 29 Dec 2026 13:48:48 +0100 (CET)
+Received: from mxe95c.netcup.net (unknown [10.243.12.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jzCgg2ymDz8sc6;
+	Tue, 29 Dec 2026 13:48:47 +0100 (CET)
+Received: from mandalore (p5dd25616.dip0.t-ipconnect.de [93.210.86.22])
+	by mxe95c.netcup.net (Postfix) with ESMTPSA id 31D3280189;
+	Tue, 29 Dec 2026 13:48:42 +0100 (CET)
+Authentication-Results: mxe95c;
+        spf=pass (sender IP is 93.210.86.22) smtp.mailfrom=kernel@phwe.de smtp.helo=mandalore
+Received-SPF: pass (mxe95c: connection is authenticated)
+From: Philipp Weber <kernel@phwe.de>
+To: Subash Abhinov Kasiviswanathan
+ <subash.a.kasiviswanathan@oss.qualcomm.com>,
+	Sean Tranchetti <sean.tranchetti@oss.qualcomm.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH net] net: qualcomm: rmnet: Queue the acknowledgment of a MAP
+ command
+Date: Tue, 29 Dec 2026 13:48:32 +0100
+Message-ID: <20261229124837.393465-1-kernel@phwe.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,104 +87,90 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-p-09-v1-1-5a795cf685a2@akamai.com>
-X-B4-Tracking: v=1; b=H4sIAASsM2sC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDIyML3QJdA0tdM8s0C6MUc3MLA+NUJaDSgqLUtMwKsDHRsRB+cWlSVmp
- yCUivUm0tAEy+/JZoAAAA
-X-Change-ID: 20261228-p-09-69f82d77803e
-To: Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>, 
- Benjamin Coddington <bcodding@hammerspace.com>, 
- Andy Adamson <andros@netapp.com>
-Cc: Trond Myklebust <Trond.Myklebust@netapp.com>, linux-nfs@vger.kernel.org, 
- Arad Cohen <arcohen@akamai.com>, stable@vger.kernel.org, 
- Shahak Morag <smorag@akamai.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798548484; l=3006;
- i=smorag@akamai.com; s=20261228; h=from:subject:message-id;
- bh=U2Y6hYFqqbjACdz1wiJX3uJPKt+zjhgm6EFiZR+/1Xo=;
- b=28mvjEjDrWLqukJADvS6aGKL9AhJrWQekNURCEBk2qjn8Xlhnb/9eMdbus/pCtliXcEnu5PEU
- kI7jB+MlNUZDNqbtybaNOkxaC6VE/184yx7wKq9OIdX+CwTUBusDJ+1
-X-Developer-Key: i=smorag@akamai.com; a=ed25519;
- pk=q1prGq9QL1BKPmff6tqQEAiGPqJMbq6axbIXMryVotQ=
-X-Endpoint-Received: by B4 Relay for smorag@akamai.com/20261228 with
- auth_id=2027
-X-Original-From: Shahak Morag <smorag@akamai.com>
-Reply-To: smorag@akamai.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-PPP-Message-ID: 
+ <179854852253.3232092.16083336056264551671@mxe95c.netcup.net>
+X-Rspamd-Queue-Id: 31D3280189
+X-Rspamd-Server: rspamd-worker-8401
+X-Rspamd-Action: no action
+X-NC-CID: 3VcJEt9KixYl2VrKhi9snE0ZtTZpruqNoS4hgrZpKQ==
 
-From: Shahak Morag <smorag@akamai.com>
+rmnet_map_send_ack() passes the received skb to ndo_start_xmit() of the
+lower device. If the driver has recorded the receive queue, the queue
+mapping of the skb is still the number of this queue plus one. Drivers rely
+on the core to only pass queues that exist.
 
-When two mounts of the same server race in nfs_get_client(), the one
-that finds the other's client in nfs_match_client() frees the client
-it allocated with ->free_client(). For NFSv4.0, nfs4_alloc_client()
-has already registered that client in cb_ident_idr, and only
-nfs_put_client() removes it from there, so the IDR keeps a pointer to
-the freed client. A later CB_COMPOUND carrying that callback ident
-makes nfs4_find_client_ident() take a reference on freed memory.
-->free_client() also ignores any reference that such a lookup took
-while the new client was still registered.
+If the command was received on the last of 256 queues of a tun device, this
+is beyond the array of queues, and tun_net_xmit() uses an invalid pointer:
 
-Commit d05c2007b3d8 ("NFSv4: remove callback IDR entry on client
-allocation failure") fixed the nfs4_alloc_client() error path, but not
-this one.
+  BUG: KASAN: user-memory-access in do_raw_spin_lock+0x58/0xa0
+  Write of size 4 at addr 0000010100000704 by task rmn/45
+  Call Trace:
+   do_raw_spin_lock+0x58/0xa0
+   tun_net_xmit+0x9ef/0xd00
+   rmnet_map_command+0x1e3/0x200
+   rmnet_rx_handler+0x23f/0x330
+   __netif_receive_skb_core.constprop.0+0x96c/0xd60
 
-Release the losing client with nfs_put_client(), which removes the
-callback ident under nfs_client_lock and frees the client only when
-the last reference is dropped. The client was never added to
-nfs_client_list, so initialise cl_share_link in nfs_alloc_client() to
-make the list_del() in nfs_put_client() safe.
+An unprivileged user can trigger this from a user namespace. If the tun
+device has only one queue, the acknowledgment is sent to queue 1, which
+doesn't exist, and is lost.
 
-Found with an AI-assisted code review (Claude Code). Tested on a KASAN
-kernel in QEMU with a reproducer (fake NFSv4.0 server, two racing
-mounts, then a CB_COMPOUND for the loser's callback ident): before
-this patch KASAN reported a slab-use-after-free in
-nfs4_find_client_ident(); with it that CB_COMPOUND gets the same error
-reply as an unknown ident, with no KASAN report in 6 runs (3 with the
-loser racing, 3 with it killed while waiting in nfs_match_client()).
+The modem drivers ipa, mhi_net and qmi_wwan don't record the receive queue.
+The queue mapping is 0 there, and the acknowledgment is sent.
 
-Fixes: f4eecd5da342 ("NFS implement v4.0 callback_ident")
+Use dev_queue_xmit(), which selects a valid queue. The acknowledgment now
+goes through the qdisc of the lower device. It waits there if the device is
+stopped or busy, and can be dropped if the queue is full. Clear the state
+from the receive path that has a different meaning for transmission. Set
+the network header, since packet sockets on the lower device expect it.
+
+This was discovered by manual code inspection. It was reproduced in QEMU on
+an unmodified x86-64 kernel with rmnet on top of a tun device. With the
+fix, commands from the last of 256 queues and from the only queue are
+acknowledged. Not tested with Qualcomm hardware. The kernel selftests don't
+cover rmnet.
+
+Fixes: ceed73a2cf4a ("drivers: net: ethernet: qualcomm: rmnet: Initial implementation")
 Cc: stable@vger.kernel.org
-Co-developed-by: Arad Cohen <arcohen@akamai.com>
-Signed-off-by: Arad Cohen <arcohen@akamai.com>
-Signed-off-by: Shahak Morag <smorag@akamai.com>
+Signed-off-by: Philipp Weber <kernel@phwe.de>
 ---
-Retested on linux-next 20261221 (x86_64, KASAN, QEMU/KVM): the bug
-reproduces without this patch and does not with it.
-A reproducer is available to the maintainers on request.
----
- fs/nfs/client.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Tested with KASAN and lockdep, as an unprivileged user in a user namespace.
 
-diff --git a/fs/nfs/client.c b/fs/nfs/client.c
-index 400539cdb0ec..a724b8e2aa23 100644
---- a/fs/nfs/client.c
-+++ b/fs/nfs/client.c
-@@ -161,6 +161,7 @@ struct nfs_client *nfs_alloc_client(const struct nfs_client_initdata *cl_init)
- 	clp->rpc_ops = clp->cl_nfs_mod->rpc_ops;
+A reproducer is available on request.
+
+ drivers/net/ethernet/qualcomm/rmnet/rmnet_map_command.c | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/net/ethernet/qualcomm/rmnet/rmnet_map_command.c b/drivers/net/ethernet/qualcomm/rmnet/rmnet_map_command.c
+index d334727e1f52..22f95807aa41 100644
+--- a/drivers/net/ethernet/qualcomm/rmnet/rmnet_map_command.c
++++ b/drivers/net/ethernet/qualcomm/rmnet/rmnet_map_command.c
+@@ -52,7 +52,6 @@ static void rmnet_map_send_ack(struct sk_buff *skb,
+ {
+ 	struct rmnet_map_header *map_header = (void *)skb->data;
+ 	struct rmnet_map_control_command *cmd;
+-	struct net_device *dev = skb->dev;
  
- 	refcount_set(&clp->cl_count, 1);
-+	INIT_LIST_HEAD(&clp->cl_share_link);
- 	clp->cl_cons_state = NFS_CS_INITING;
+ 	if (data_format & RMNET_FLAGS_INGRESS_MAP_CKSUMV4)
+ 		skb_trim(skb,
+@@ -64,9 +63,11 @@ static void rmnet_map_send_ack(struct sk_buff *skb,
+ 	cmd = (struct rmnet_map_control_command *)(map_header + 1);
+ 	cmd->cmd_type = type & 0x03;
  
- 	memcpy(&clp->cl_addr, cl_init->addr, cl_init->addrlen);
-@@ -454,8 +455,7 @@ struct nfs_client *nfs_get_client(const struct nfs_client_initdata *cl_init)
- 		clp = nfs_match_client(cl_init);
- 		if (clp) {
- 			spin_unlock(&nn->nfs_client_lock);
--			if (new)
--				new->rpc_ops->free_client(new);
-+			nfs_put_client(new);
- 			if (IS_ERR(clp))
- 				return clp;
- 			return nfs_found_client(cl_init, clp);
+-	netif_tx_lock(dev);
+-	dev->netdev_ops->ndo_start_xmit(skb, dev);
+-	netif_tx_unlock(dev);
++	/* The skb can still carry state from the receive path */
++	skb->ip_summed = CHECKSUM_NONE;
++	skb_clear_tstamp(skb);
++	skb_reset_network_header(skb);
++	dev_queue_xmit(skb);
+ }
+ 
+ /* Process MAP command frame and send N/ACK message as appropriate. Message cmd
 
----
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
-change-id: 20261228-p-09-69f82d77803e
-
-Best regards,
---  
-Shahak Morag <smorag@akamai.com>
-
+base-commit: a786e9f71866ac875e994e166e555e1da57042c4
+-- 
+2.53.0
 
