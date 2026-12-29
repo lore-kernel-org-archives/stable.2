@@ -1,75 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798561356;
-	b=170Nd7RakEZ7swOkg6cFBzYoG/qD3Z7DzVnQsUMxWHv8kVijLCknSgNOy1MqAuez/kZK
-	 7hdSkcc/66ASIvdxAEOTcNqHHlnxoDPK8ak7VdfjfnDUx+e5+5nKFcRC0135eCdRi4FbD
-	 BCdKs6SMCqppjhPOH5ggpjOTwKdADbZ4sYDj/oXVVYHbGkN7hFszNyInFl69hEAP9wKkF
-	 iE5yxTY6VVs+hkKjtFzgaKP3qw1PklARV6irov20/P8vD/lUr3Y3NNjyO5WA2Tr2LMBAS
-	 D1MQdA6m/tEWFeUtxChmWZ9MZ2ZL9sX60quHzLb32VDK0ZjYLMVHwNTXFNAhTSfTlTA==
+	b=kHOfKxAOJHOWjSG57BOEmNPW7Zd5N7u7WEQZvfZLYU4jx+0fjIgRyhzRsdqZWj87j5Pl
+	 L0DMMb3FjTXMiT+rMn0LYzJRZyFXRH1Fe3pXS7C2QRwKO34OsXoe4Twh8xKDV9+0JFE4/
+	 P2eAGMDjRiyNUvpEDB+DPVVLdjfqeT29ZmTknB7N5p9n5rur1SuVf6eeiCY8BUms2GOxE
+	 QydCK54rBeKTfABg/vU2M1//3Fqa/bbz1uh2O9N9qR73TzIyFhXCSQFzcnYQJhnFU2AcP
+	 e1F5qpyh4020OdN0TgVAzZnbdL/K53cRd2NC1gHJy0+WZX3YEe+/gWxuLPxbaks88Lg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798561356;
 	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
 	 In-Reply-To:References:X-Mailer:Content-Type:MIME-Version:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=uYlXassIuaisxsj4+bx7m8sAPW1zgr24LsvJHGXrZ4I=;
-	b=h0RlZbvDYMNx0crbF/o4PQPkWhEkDC1D/W78hUSFNA6bdps0x/51mDdiJ5WKIzUPDFnq
-	 5va7QfHY/BbdyLLtI7f9EiBmkFqMlrEmFyfc1c7YnxaovtdowGC8VPV9eGTFFRugLyvMk
-	 BGSPUMnBB8hkuJGdNXI7bKzd0d5hzMpMo+cXokZx65eb3Q1xQVzQd0+2sM/BWg/mOv45p
-	 CtaFKCvHay7RXxik3fr5uKW81pWvneMC5Q7k5HDAKDn/lWMvg6bUtj8bGPPziciM2Mkrt
-	 uD55gi6hnNB+ZEVHSL1r3bogbt5TllvdmO5siHw38wUDFIcBFUn65BIrMZxssZJyG0w==
+	bh=mUrwlASlN429eAi4ZGcUxVyrXvupp7/Nwuo8ZYUiroU=;
+	b=n4ZARmplxfglpkPuI86aUeng4VSJcrgnpIpxOywdyTIdBrPOmphIPf45I4tJi5rf25/w
+	 229zyKn8hH6NBEX/QYnyMiA3mt1P9T4JiHOIS7NRy95RnUsCKW6MnFlLhgJtoUK7giNiA
+	 1UxJCR326fQybywzPc7Qnhw1DEgtwPufZr4OrALw4QngcANS4DQ9uEtji96+4WntqL5Tj
+	 4mKY4hhMNDbJnCeuIqY7IqLSzm3JANMmdvW1ar14k+Ak1XTSJOlq30tAHZnjA8o3A/Ty0
+	 3UABeIMeMXxYivomOGbSak53WAKGxNz4HSEOt4Tnyo798eVEXrVPvOA7Nxa2BU1fX3A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aUZWNbMK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cOhk2irs;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D91E606A509;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44795606A50A;
 	Tue, 29 Dec 2026 16:22:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aUZWNbMK
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cOhk2irs
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798561355;
-	b=o1+aoScpGt/y+zGR9Ull+YqpJfhpbpy8/Gnp0qcrDWhafRu4E2RX0tIMmh2Da8NiYtGs
-	 6bEW9w3GaE80TLegtPAzPIeNhbOvaKX1iAvOQOjcvkdYHvvuZ0nhglA3GIqspk492LZ55
-	 nZ5BOI6JoSWajJ1T3/k4lhrH+072S4SDx2QNY/lnz8o0Hnx0DqVqdVw5O4vNY5bT+nvI9
-	 O/azrVbswFX740nMMRmsczhuZPcFiMRPKKjk6OEkxLaVG2020SXVPgeq84mkpFR99wZGb
-	 12h4sOb39PEOpmFPKUZJn2nuidmNfiJWv/4sD0GF2StXPi8dSdjAgnhSBu5j7PwSuoA==
+	t=1798561356;
+	b=TKCBgy40R2EsB8YMs0ZVQils1wpCInyZrFIEjaMR4igRS6XSNxIGcx6wIBNuEJBpvftQ
+	 c+CuJm8n7Oy9C3y/e7Czz8TnKCYPfcKiPiKlVYvlof/2VzD+6onVhmOK9LLpY05h2q8e1
+	 YWU6daeuvVtzFL4L21IZsIkeg1VugxyWIzjoI7K1KXNYk0pbeMW0lhsY0xMkF3cHXGvSn
+	 tNYzChWMcXdmcJXBG1tP01HSLBgxTtqxLnXQNb0pu+n9h3b1BVxOus4MPgms0g2ukFG25
+	 IeLsZVgNn/zC3TaBwFbLgHr8YpeYJfWsEKC/+hqM1xGPtZjeLzS7jmwleGTgTyMdIrQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798561355;
+	c=relaxed/relaxed; t=1798561356;
 	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
 	 In-Reply-To:References:X-Mailer:Content-Type:MIME-Version:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=uYlXassIuaisxsj4+bx7m8sAPW1zgr24LsvJHGXrZ4I=;
-	b=MUTfYDBU3G7sMB7nbhcn5R1uUve6GLulzLvIlGEev81I8fgXtGsHVrhNhfj1OX3dVnwY
-	 iCHQIiWQUuhn3g//ajN9KBWSgUl/h9prsizV7RQOhGLX7wyL5dqoAR4vNM/qcR9selYw2
-	 CUNFykg/cEH3A6YcSPIp3VzsVC/QruLu3nAAqArvFfdV3yh8zmhjM7XIPHCYpxgHoXXXY
-	 JVztp4oaIoVPVqc0xcjqobEu4SVn5jXzmYlrU+Qr4bS/n9hz1wgnJ9M/4gmLg1OE+PFxX
-	 eMZf2+fzSirNsQ3rIbo0TkrIuIDI2wzRAR005W+DPIoY76u3z3DhUxfwzsQpw2TFUWw==
+	bh=mUrwlASlN429eAi4ZGcUxVyrXvupp7/Nwuo8ZYUiroU=;
+	b=jxuwD5VywJJvT/lfqahXQL2ftTJjemRLL0xsjps2bR6s1ZOwNR2JA+l+c87IvI6ewh9d
+	 DoK8j1H795IHWi4yuOQmnR+Xw8zn4nbxaYOVbhsWIQNd5GVbPRnil2q/2f4WnbA3SfSUd
+	 W0ULd+RWlEjrWXDuRbfcI9Y+ompor3WTiRpDW8qkeKane/ODhLEyjNqs12Wvj5mygkROL
+	 lNHHKiz59aWC63QKjzzWzA/0y3j0GuG9oBUz49QWz/P2DVTQDpdyqjKQjKAY7bxNmqNHO
+	 1jL02zQwNo2jbsEYNGUcId31n+pYJh3+OH118/07OwU+dAZL1S2cKuLGK7reoTEgEaA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 462081F000E7;
+	by smtp.kernel.org (Postfix) with ESMTPS id 878421F00AEB;
 	Tue, 29 Dec 2026 16:22:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798561355;
-	bh=uYlXassIuaisxsj4+bx7m8sAPW1zgr24LsvJHGXrZ4I=;
+	s=k20260515; t=1798561356;
+	bh=mUrwlASlN429eAi4ZGcUxVyrXvupp7/Nwuo8ZYUiroU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
-	b=aUZWNbMKl9rV17c+COIgHuaI73TEFcSfB3vOsXTlu1fp2VkZXHuYoI3598IYp6USa
-	 vgw5PQZvKXwzaYulA6e7rl0+jfZYmITApnKojNjUknUdjOmyoajkJdhOoP3axdNwy3
-	 GL/4IhJGbBsgym2P82djfefN7E9URDawKEqjB69uk7syco3fEbszMLfpoTyu8iVInU
-	 SeFMxxjyMh+lSzW1sUBBd05VDDjJEXGFz5BKrpwcO00PEToBaLm5jegtR6jsS23a7V
-	 s7Wc23lH0rRP0/9mA2UJj7+PlVbv8s62mUrjaGrlQWzZ5TS/oCPVAqYRUGHRg6JWez
-	 db/1dXahA++lw==
+	b=cOhk2irsCD7kK1Gemge9qtWRM8GeJtxRIEpOrQxu//V0dm8SKRuEEmqkpBriaXJ/0
+	 9gufiUb8CejNtiyKKfobXvzNm5gyjuZGzT3ZE7ML2JNfkSYnlSarqVRFW66WrK/4Oq
+	 3xajIC5mJKMjhoD0Avytq3Ryz6RRSHPbA1SxXBQuO74IghKzJz442OfGANxzt8cKIu
+	 C7LeXHlS4JOKrqfWQmBeAh6loUb1FhSp55DMSsZ6/+3ISlpUDFpPknNRXf0YTkThRa
+	 QPZrqVHMRun2GITgIRue4iwcmIF38aWOHbXP4u9Uf1ioaIr8jkFikDp3rMrIdsHKwh
+	 Cxvo0dD4A6RoQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C4BBF58790;
-	Tue, 29 Dec 2026 16:22:34 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 12AE35878C;
+	Tue, 29 Dec 2026 16:22:35 +0000 (UTC)
 From: Jialin Yang via B4 Relay <devnull+zeshimengxin71453.gmail.com@kernel.org>
 To: Rob Clark <robin.clark@oss.qualcomm.com>, 
  Dmitry Baryshkov <lumag@kernel.org>, 
@@ -80,10 +80,10 @@ To: Rob Clark <robin.clark@oss.qualcomm.com>,
 Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
  freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
  Jialin Yang <zeshimengxin71453@gmail.com>, stable@vger.kernel.org
-Subject: [PATCH 1/2] drm/msm/dpu: convert CTM S31.32 sign-magnitude to
- Q3.15
-Date: Wed, 30 Dec 2026 00:22:34 +0800
-Message-Id: <20261229-dpu-ctm-pcc-fix-v1-1-87a29ea6a672@gmail.com>
+Subject: [PATCH 2/2] drm/msm/dpu: fix transposed PCC matrix in
+ _dpu_crtc_get_pcc_coeff()
+Date: Wed, 30 Dec 2026 00:22:35 +0800
+Message-Id: <20261229-dpu-ctm-pcc-fix-v1-2-87a29ea6a672@gmail.com>
 In-Reply-To: <20261229-dpu-ctm-pcc-fix-v1-0-87a29ea6a672@gmail.com>
 References: <20261229-dpu-ctm-pcc-fix-v1-0-87a29ea6a672@gmail.com>
 X-Mailer: b4 0.16.0
@@ -97,11 +97,11 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798561353; l=2599;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798561353; l=1841;
  i=zeshimengxin71453@gmail.com; s=20261218; h=from:subject:message-id;
- bh=qC0aXwRN3u0HhXtr9rjZdBqYP8jYGQem0EMeQssmUwc=;
- b=o/2GmsCgzsQMeNrteYUkZUWxVL/YpfO2mzEHag8Ezpoti+eeVNK/IelIfQ2YdrlMqi6dxsL6E
- ZUb/GcxUHQ4B3DSKWW0nsca9vedNfKeao3dpPuZkn+EhtY97nKGHONT
+ bh=KRdSLK0ImmA4opnxqVHwPffPROGuccKj9MR7gN7s2iM=;
+ b=Rj4t2dr2LjDkK6VCujATm0m6j75CnIiaGjQGgPKjrn9Sq999zjit+fF1DT0yZpHYJLF/WF2r3
+ G49qqOSDF6bAgCaby2aYhxNMbxWi6NlSceq4+jL0WhEjOJUH8dmT+Ib
 X-Developer-Key: i=zeshimengxin71453@gmail.com; a=ed25519;
  pk=xGA/zC6CKBm/ULj4hGbl9eLGeKlmdx5kfHaEtEOCjVI=
 X-Endpoint-Received: by B4 Relay for zeshimengxin71453@gmail.com/20261218
@@ -112,74 +112,49 @@ Content-Transfer-Encoding: 7bit
 
 From: Jialin Yang <zeshimengxin71453@gmail.com>
 
-CONVERT_S3_15() stripped BIT_ULL(63) from struct drm_color_ctm entries
-without negating negative values or clamping magnitudes that exceed the
-18-bit signed Q3.15 range. Any negative off-diagonal color correction
-coefficient was therefore programmed as a positive coefficient.
+dpu_setup_dspp_pcc() writes cfg->r.{r,g,b} to PCC_RED_{R,G,B}_OFF,
+cfg->g.{r,g,b} to PCC_GREEN_{R,G,B}_OFF, and cfg->b.{r,g,b} to
+PCC_BLUE_{R,G,B}_OFF, so struct dpu_hw_pcc_cfg is row-major by output
+channel.
 
-Use drm_color_ctm_s31_32_to_qm_n(val, 3, 15) masked to 18 bits instead,
-so sign-magnitude S31.32 inputs are properly clamped and converted to
-two's-complement Q3.15 values.
+_dpu_crtc_get_pcc_coeff() previously assigned the row-major DRM CTM
+array into columns (cfg->g.r = matrix[1], cfg->b.r = matrix[2], and so
+on), programming the transposed matrix into hardware. Assign each row
+of ctm->matrix to the matching output channel row in cfg.
 
 Fixes: 4259ff7ae509 ("drm/msm/dpu: add support for pcc color block in dpu driver")
 Cc: stable@vger.kernel.org
 Signed-off-by: Jialin Yang <zeshimengxin71453@gmail.com>
 ---
- drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c | 29 ++++++++++++++++-------------
- 1 file changed, 16 insertions(+), 13 deletions(-)
+ drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
 diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
 --- a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
 +++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
-@@ -14,6 +14,7 @@
- 
- #include <drm/drm_atomic.h>
- #include <drm/drm_blend.h>
-+#include <drm/drm_color_mgmt.h>
- #include <drm/drm_crtc.h>
- #include <drm/drm_flip_work.h>
- #include <drm/drm_framebuffer.h>
-@@ -41,8 +42,10 @@
- /* timeout in ms waiting for frame done */
- #define DPU_CRTC_FRAME_DONE_TIMEOUT_MS	60
- 
--#define	CONVERT_S3_15(val) \
--	(((((u64)val) & ~BIT_ULL(63)) >> 17) & GENMASK_ULL(17, 0))
-+static u32 dpu_crtc_convert_s3_15(u64 val)
-+{
-+	return drm_color_ctm_s31_32_to_qm_n(val, 3, 15) & GENMASK(17, 0);
-+}
- 
- static struct dpu_kms *_dpu_crtc_get_kms(struct drm_crtc *crtc)
- {
-@@ -802,17 +805,17 @@
- 	if (!ctm)
+@@ -806,15 +806,15 @@
  		return;
  
--	cfg->r.r = CONVERT_S3_15(ctm->matrix[0]);
--	cfg->g.r = CONVERT_S3_15(ctm->matrix[1]);
--	cfg->b.r = CONVERT_S3_15(ctm->matrix[2]);
+ 	cfg->r.r = dpu_crtc_convert_s3_15(ctm->matrix[0]);
+-	cfg->g.r = dpu_crtc_convert_s3_15(ctm->matrix[1]);
+-	cfg->b.r = dpu_crtc_convert_s3_15(ctm->matrix[2]);
 -
--	cfg->r.g = CONVERT_S3_15(ctm->matrix[3]);
--	cfg->g.g = CONVERT_S3_15(ctm->matrix[4]);
--	cfg->b.g = CONVERT_S3_15(ctm->matrix[5]);
+-	cfg->r.g = dpu_crtc_convert_s3_15(ctm->matrix[3]);
++	cfg->r.g = dpu_crtc_convert_s3_15(ctm->matrix[1]);
++	cfg->r.b = dpu_crtc_convert_s3_15(ctm->matrix[2]);
++
++	cfg->g.r = dpu_crtc_convert_s3_15(ctm->matrix[3]);
+ 	cfg->g.g = dpu_crtc_convert_s3_15(ctm->matrix[4]);
+-	cfg->b.g = dpu_crtc_convert_s3_15(ctm->matrix[5]);
 -
--	cfg->r.b = CONVERT_S3_15(ctm->matrix[6]);
--	cfg->g.b = CONVERT_S3_15(ctm->matrix[7]);
--	cfg->b.b = CONVERT_S3_15(ctm->matrix[8]);
-+	cfg->r.r = dpu_crtc_convert_s3_15(ctm->matrix[0]);
-+	cfg->g.r = dpu_crtc_convert_s3_15(ctm->matrix[1]);
-+	cfg->b.r = dpu_crtc_convert_s3_15(ctm->matrix[2]);
+-	cfg->r.b = dpu_crtc_convert_s3_15(ctm->matrix[6]);
+-	cfg->g.b = dpu_crtc_convert_s3_15(ctm->matrix[7]);
++	cfg->g.b = dpu_crtc_convert_s3_15(ctm->matrix[5]);
 +
-+	cfg->r.g = dpu_crtc_convert_s3_15(ctm->matrix[3]);
-+	cfg->g.g = dpu_crtc_convert_s3_15(ctm->matrix[4]);
-+	cfg->b.g = dpu_crtc_convert_s3_15(ctm->matrix[5]);
-+
-+	cfg->r.b = dpu_crtc_convert_s3_15(ctm->matrix[6]);
-+	cfg->g.b = dpu_crtc_convert_s3_15(ctm->matrix[7]);
-+	cfg->b.b = dpu_crtc_convert_s3_15(ctm->matrix[8]);
++	cfg->b.r = dpu_crtc_convert_s3_15(ctm->matrix[6]);
++	cfg->b.g = dpu_crtc_convert_s3_15(ctm->matrix[7]);
+ 	cfg->b.b = dpu_crtc_convert_s3_15(ctm->matrix[8]);
  }
  
- static void _dpu_crtc_get_gc_lut(struct drm_crtc_state *state,
 
 
