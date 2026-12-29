@@ -1,56 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.26.1.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798583332;
-	b=MCsC3O1Dd7t/iJe+DXgZiDJiAYYvhOmr6sapddDGeTpqlg5gAq/Dhe0CfEkyzYLcH4TG
-	 UFugJ55TNR/i6fqKsa4gQr+52igrEQkw2OT4xC+L/nXxdDzan8LDUtC3ZZROfpBcCOLZw
-	 0nqeqjZTHIRYU81qKIR0HfYAUV6rIvGUW27fmr5E4BLkb2wU9X7B1EoUt5lFs0Rwy0/wD
-	 X2xMlykI4sRE+GqxQoNzv1au9BrsfxTsqsg4FH1mVTCuVFSmlRkdJnoi2eUd6FONGVQ6p
-	 w/EyBfvarXIU3RNqEbwpZwHNJE+fLEe8RHFYFTAWXjQJ4qbnx8JZVWBZwBNqkcuXMZg==
+	t=1798583432;
+	b=oh4n04MzaRN6uwbmoNoh1rja1/sWKF6Q0mIF/HNLPwzPuQYBSuBCkUfFKCWRFD1p4V6Z
+	 Gzzb8pg0nNSt28DBE/6esz5tkplUG1WQRbNP0VKNAhU9mJBQJcpKqjwmJdgnbT75DFKqi
+	 6LkOtEzChBxiMPeQr5FYfbVCxW8CD/ttcLIXu88vlNpRG1o3NoWfRqaOPtzPlGGDGwDbY
+	 26Ykj0dvGTz0LNkU/zcJPUui4m72xCU/xSG+Xwcatpelgx2rM6NApTLXHwq4xQrD7mwNt
+	 wy7SRTbKzijld8RX/WHcw2gKkO9hCL/mTiKt5jr+nuexKqljhvCaK7wb9bOQYPFD/dQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798583332;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=5pU30Hhm2NuR0E92S2vgagxmZd/Ed00+17M/HyXCEBQ=;
-	b=3in3WswfcFkHeG26vQZk6WWBBOUtxH4jaGxMr2FktRn7m2mNnmu67nodRtFvlLwAvOgQ
-	 xtzhVn+t8P/d/gEZ7dDMmD0Pq8/McMiKQCRn0AHPgHbpc1xJ4FrfcmBTv6PIK7TrxC9RM
-	 2T0w3g+gdXh6zLZZ09XWstEA3N7TuUHdnQTuXc87Bkr1EgjpVwEPRnwnUBh1MApcEzwRr
-	 MijyddCr1gaA8hgOMLbH/7H9lpovQprlDyQcickV1WxrSZ7GTY2ZRzlsYdv58wEu7lcuS
-	 UUghYZgBuYIbcZKu6hqwC7pAAMdlk3m93rl1ukcTfpCxrZ5T9wbJWlaPNNyMleAluOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798583432;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=LooIQ+bdf9nxXUlKOdWJYq/fV0v7zSeNiPyG9qgMAS4=;
+	b=UeYlzQdMqHtATI1Fw/gHEHwNbMujCqktdh4CSZfzW963nYdI3v1sBfydHBFyk+hJfuP4
+	 nt/B94/+uWnNu/k8QdUpsUrYGs1WaJqOZLB3fu3hC1Nb89WU8yu0I1ztxKChIvFuHLYZs
+	 Fa5ig3Q60HKUjrL+nasUhQipJSU02O4wK3WKp/Uhw/JMxuDj8Hjcqg0g5tGjpNH1NT0Tt
+	 Rnd1DsPHVN1+50BuxdtQmOGb6efQyYFuwrpAoVzpZr/MMp4lTM7H+1fTvdLZJv0WesMgm
+	 k8AkeF559qYJDRgYctoLTYpPaO0EhV82H6f4FMTHx6tzL+KJ/Y8HDGJ8ZNB8Eeq4h+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M52bIsgZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.com;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=WS5Q0GkW;
+	arc=none smtp.remote-ip=52.26.1.71
+Received: from pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.26.1.71])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id D8A55606A31F;
-	Tue, 29 Dec 2026 22:28:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A49F6606A31F;
+	Tue, 29 Dec 2026 22:30:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A49F6606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M52bIsgZ
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id E20151F000D9;
-	Tue, 29 Dec 2026 22:28:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798583332;
-	bh=5pU30Hhm2NuR0E92S2vgagxmZd/Ed00+17M/HyXCEBQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=M52bIsgZqgjbNUOynRbta6nX+ulmh5FHd4l2WW5w7sDyN11de37fGVhZwsYEqTAZk
-	 6AOF7dlko+DdPtW1QB98RwPkIUhgDtRxDUBn6Itm5af/iGe1FjXCtZtNI+OvPBAC6/
-	 LcZDmut38Db2JmDJt3eU+I919U8Aj0HeSP7sqq7/hYGaV2U+VbyOySAEtwt9sw/rJe
-	 6K8vVG83SYG0zpla42sK9nWIetfarnPWM4CtfR5fh7iNhKhzYB0QIygS6K4Nt1R86o
-	 b54BitHbo2SH81iWMxD95NZqofapPckPwOCuWC95NXzov2ie5iQK4bJovIdbpwuMli
-	 i8quJii9DGAug==
-Date: Wed, 30 Dec 2026 00:28:48 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Mingyu Liu <Edwardliu0214@outlook.com>
-Cc: David Howells <dhowells@redhat.com>, keyrings@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Eric Biggers <ebiggers@kernel.org>,
-	Kees Cook <kees@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Guicai Ma <maguicai@kylinos.cn>, stable@vger.kernel.org
-Subject: Re: [PATCH v4 1/2] keys: Enforce keep guard when moving keys
-Message-ID: <azQ0IBG-dXltC6ZC@kernel.org>
-References: <ME0P300MB061815853C12C1296917B8EDAA21A@ME0P300MB0618.AUSP300.PROD.OUTLOOK.COM>
- <ME0P300MB06185D5F57F76AAF9D386CDFAA21A@ME0P300MB0618.AUSP300.PROD.OUTLOOK.COM>
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=WS5Q0GkW
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1798583431; x=1830119431;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=LooIQ+bdf9nxXUlKOdWJYq/fV0v7zSeNiPyG9qgMAS4=;
+  b=WS5Q0GkWAOISYIU7H9fZ3Q4KmNiNdOx5AsdULlqNehe9b7tiWYbZBrzu
+   RIrxnYKLF4bFD1e7e+2kxPS5XCtYibDKlLeUKW62yDZy6veUIODClLy7o
+   ciyzkb7Is7LyGTarJP35EIsHRYHNSUh6F+yaDs/VX8bIs2SFRhS7PdfcG
+   b5VbT/xHrLd9r1TcLxha049Xl/wk7Q/UMfdiyTaTFmtPP5qONn/+Q9sji
+   UXTg8MsjS++cU9dd/+C11wvaTkdcQiAE6cf1H4eiqIOi613KS05d78f2s
+   4EamR3vloxqFifZpGiq0x+NKbeQ/Mxs+qQBc8IX/4N6EXr4UrZaUECSv9
+   A==;
+X-CSE-ConnectionGUID: hqdCMw+zTICdQnyzVSMaVg==
+X-CSE-MsgGUID: dGh/3WPvT+eeHOkDaDuwcA==
+X-IronPort-AV: E=Sophos;i="6.29,135,1794873600"; 
+   d="scan'208";a="38460836"
+Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
+  by internal-pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 22:30:31 +0000
+Received: from EX19MTAUWC001.ant.amazon.com [205.251.233.53:4184]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.50.42:2525] with esmtp (Farcaster)
+ id 6bd5100f-f418-4664-aaff-5e4e4b88ed46; Tue, 29 Dec 2026 22:30:30 +0000 (UTC)
+X-Farcaster-Flow-ID: 6bd5100f-f418-4664-aaff-5e4e4b88ed46
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWC001.ant.amazon.com (10.250.64.174) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58;
+ Tue, 29 Dec 2026 22:30:30 +0000
+Received: from dev-dsk-wanjay-2c-d25651b4.us-west-2.amazon.com (172.19.198.4)
+ by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58;
+ Tue, 29 Dec 2026 22:30:30 +0000
+From: Jay Wang <wanjay@amazon.com>
+To: <stable@vger.kernel.org>
+CC: Jason Gunthorpe <jgg@nvidia.com>, Will Deacon <will@kernel.org>, "Mostafa
+ Saleh" <smostafa@google.com>, Pranjal Shrivastava <praan@google.com>,
+	"Nicolin Chen" <nicolinc@nvidia.com>, Vijayanand Jitta
+	<vijayanand.jitta@oss.qualcomm.com>, Robin Murphy <robin.murphy@arm.com>,
+	Joerg Roedel <joro@8bytes.org>, Jean-Philippe Brucker <jpb@kernel.org>,
+	<iommu@lists.linux.dev>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-kernel@vger.kernel.org>
+Subject: [PATCH 6.18.y] iommu/arm-smmu-v3: Handle ARM erratum for CONT under invalidation with SVA
+Date: Tue, 29 Dec 2026 22:30:28 +0000
+Message-ID: <20261229223028.15486-1-wanjay@amazon.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261107050817-failed-6.18-84c6089a365f@kernel.org>
+References: <20261107050817-failed-6.18-84c6089a365f@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,100 +89,209 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ME0P300MB06185D5F57F76AAF9D386CDFAA21A@ME0P300MB0618.AUSP300.PROD.OUTLOOK.COM>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWA001.ant.amazon.com (10.13.139.88) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-On Mon, Dec 28, 2026 at 10:41:06PM -0500, Mingyu Liu wrote:
-> KEYCTL_MOVE removes the source link as part of moving a key between
-> keyrings. keyctl_keyring_unlink() rejects removal of a
-> KEY_FLAG_KEEP-protected key from a KEY_FLAG_KEEP-protected keyring, but
-> key_move() is missing this check, so KEYCTL_MOVE can be used to take a
-> protected key out of a protected keyring.
-> 
-> Enforce the same restriction in key_move() with -EPERM when both the
-> source keyring and key are protected. Leave same-keyring moves as a
-> no-op so callers can continue to use KEYCTL_MOVE idempotently. Document
-> the errno so callers can distinguish the protected removal case.
-> 
-> Check the flags after __key_move_lock() has taken from_keyring->sem.
-> __key_instantiate_and_link() clears KEY_FLAG_USER_CONSTRUCT before it
-> sets KEY_FLAG_KEEP on a new key, while holding the semaphore of the
-> keyring that the key is being linked into. A check made without that
-> semaphore can run between the two, miss KEY_FLAG_KEEP and let the move
-> go ahead once the semaphore is released.
-> 
-> Fixes: ed0ac5c7ec37 ("keys: Add a keyctl to move a key between keyrings")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Mingyu Liu <Edwardliu0214@outlook.com>
-> ---
->  Documentation/security/keys/core.rst |  1 +
->  security/keys/keyctl.c               |  2 ++
->  security/keys/keyring.c              | 15 +++++++++++----
->  3 files changed, 14 insertions(+), 4 deletions(-)
-> 
-> diff --git a/Documentation/security/keys/core.rst b/Documentation/security/keys/core.rst
-> index a60b2f725..580803b1f 100644
-> --- a/Documentation/security/keys/core.rst
-> +++ b/Documentation/security/keys/core.rst
-> @@ -616,6 +616,7 @@ The keyctl syscall functions are:
->       A process must have link permission on the key for this function to be
->       successful and write permission on both keyrings.  Any errors that can
->       occur from KEYCTL_LINK also apply on the destination keyring here.
-> +     If the key and source keyring are protected, EPERM will be returned.
->  
->  
->    *  Unlink a key or keyring from another keyring::
-> diff --git a/security/keys/keyctl.c b/security/keys/keyctl.c
-> index 22cdec278..e3b1ee5ea 100644
-> --- a/security/keys/keyctl.c
-> +++ b/security/keys/keyctl.c
-> @@ -588,6 +588,8 @@ long keyctl_keyring_unlink(key_serial_t id, key_serial_t ringid)
->   * the caller Write permission.  There must also be a link in the from keyring
->   * to the key.  If both keyrings are the same, nothing is done.
->   *
-> + * If the key and source keyring are protected, -EPERM will be returned.
-> + *
->   * If successful, 0 will be returned.
->   */
->  long keyctl_keyring_move(key_serial_t id, key_serial_t from_ringid,
-> diff --git a/security/keys/keyring.c b/security/keys/keyring.c
-> index 5080047ae..26895a52c 100644
-> --- a/security/keys/keyring.c
-> +++ b/security/keys/keyring.c
-> @@ -1522,10 +1522,11 @@ EXPORT_SYMBOL(key_unlink);
->   * some of the user's key data quota to hold the link on @to_keyring.
->   *
->   * Returns 0 if successful, -ENOTDIR if either keyring isn't a keyring,
-> - * -EKEYREVOKED if either keyring has been revoked, -EDQUOT if there is
-> - * insufficient key data quota remaining to add another link or -ENOMEM if
-> - * there's insufficient memory.  If KEYCTL_MOVE_EXCL is set, then -EEXIST will
-> - * be returned if there's already a matching key in @to_keyring.
-> + * -EKEYREVOKED if either keyring has been revoked, -EPERM if this would remove
-> + * a protected key from a protected keyring, -EDQUOT if there is insufficient
-> + * key data quota remaining to add another link or -ENOMEM if there's
-> + * insufficient memory.  If KEYCTL_MOVE_EXCL is set, then -EEXIST will be
-> + * returned if there's already a matching key in @to_keyring.
->   *
->   * It is assumed that the caller has checked that it is permitted for a link to
->   * be made (the keyring should have Write permission and the key Link
-> @@ -1552,6 +1553,12 @@ int key_move(struct key *key,
->  	ret = __key_move_lock(from_keyring, to_keyring, &key->index_key);
->  	if (ret < 0)
->  		goto out;
-> +
-> +	ret = -EPERM;
-> +	if (test_bit(KEY_FLAG_KEEP, &from_keyring->flags) &&
-> +	    test_bit(KEY_FLAG_KEEP, &key->flags))
-> +		goto error;
-> +
->  	ret = __key_unlink_begin(from_keyring, key, &from_edit);
->  	if (ret < 0)
->  		goto error;
-> -- 
-> 2.43.0
-> 
+From: Jason Gunthorpe <jgg@nvidia.com>
 
-I'll have to look this later with time.
+[ Upstream commit 84c6089a365ff5547f9ea30cb407dc5fe3124fd3 ]
 
-Br, Jarkko
+The erratum (MMU-700: #3777127, S3: #3673557) deals with under
+invalidation of a CONT PTE grouping in the SMMU. The recommended work
+around is to use a range invalidation that spans the entire CONT. The only
+user of CONT in the kernel right now is through SVA sharing a CPU page
+table that contains a CONT created by the mm.
+
+Previously it was thought that this errata was dealt with because the
+driver always uses range invalidation. However, there is a subtle detail
+in the errata that the invalidation range must fully enclose the entire
+CONT for it to work.
+
+It seems that two sequential range invalidations, with a split point
+falling inside a CONT grouping, will not prevent the errata.
+
+The SMMU's range invalidation generation algorithm does not produce a
+single invalidation for a single SVA invalidation request, nor does the mm
+carefully align the SVA invalidation ranges to accommodate the splitting
+of the invalidation into several ranges.
+
+Thus, when processing a SVA invalidation, the range invalidation splitting
+routine can generate a range invalidation that is split in the middle of
+the CONT and risk under invalidation from this errata. This condition
+could be triggered by a malicious userspace manipulating the TLB gathers
+via mmap/mprotect/munmap.
+
+Update the errata list to the include the S3 variation, detect the IOMMUs
+that have it, and then have SVA invalidations use a simplified version of
+the over invalidation algorithm from the tlbi rework series. This ensures
+that a single range invalidation is issued for a single MMU notifier
+callback and now the range invalidation is guarenteed to cover any posible
+CONT.
+
+Future work to add CONT to iommu_domain page tables should either use this
+one-invalidate/one-range invalidation algorithm or disable CONT support in
+the iommu_domain.
+
+Cc: stable@vger.kernel.org
+Cc: Vijayanand Jitta <vijayanand.jitta@oss.qualcomm.com>
+Fixes: 3f1ce8e85ee0 ("iommu/arm-smmu-v3: Share process page tables")
+Reviewed-by: Mostafa Saleh <smostafa@google.com>
+Reviewed-by: Pranjal Shrivastava <peaan@google.com>
+Tested-by: Nicolin Chen <nicolinc@nvidia.com>
+Tested-by: Pranjal Shrivastava <praan@google.com>
+Signed-off-by: Jason Gunthorpe <jgg@nvidia.com>
+Signed-off-by: Will Deacon <will@kernel.org>
+[ 6.18: This tree does not have the arm_smmu_invs based invalidation
+  (arm_smmu_domain_inv_range(), added in v7.1). SVA invalidation still
+  goes through arm_smmu_tlb_inv_range_asid(), which has no other caller,
+  so issue the single range command from there, with the same scale and
+  num calculation, and fall back to invalidating the whole ASID when the
+  scale does not fit. Commit 3b793983834e ("iommu/arm-smmu-v3: Update Arm
+  errata") is not here either, so add the MMU S3 product ID and list only
+  the two errata this change handles. ]
+Signed-off-by: Jay Wang <wanjay@amazon.com>
+---
+ Documentation/arch/arm64/silicon-errata.rst   |  3 ++
+ .../iommu/arm/arm-smmu-v3/arm-smmu-v3-sva.c   |  7 +++
+ drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c   | 51 +++++++++++++++++++
+ drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.h   |  5 ++
+ 4 files changed, 66 insertions(+)
+
+diff --git a/Documentation/arch/arm64/silicon-errata.rst b/Documentation/arch/arm64/silicon-errata.rst
+index fb9bc2a710a6..1c42d8e0706b 100644
+--- a/Documentation/arch/arm64/silicon-errata.rst
++++ b/Documentation/arch/arm64/silicon-errata.rst
+@@ -272,6 +272,9 @@ stable kernels.
+ | ARM            | MMU-600         | #1076982,1209401| N/A                         |
+ +----------------+-----------------+-----------------+-----------------------------+
+ | ARM            | MMU-700         | #2268618,2812531| N/A                         |
++|                |                 | #3777127        |                             |
+++----------------+-----------------+-----------------+-----------------------------+
++| ARM            | MMU S3          | #3673557        | N/A                         |
+ +----------------+-----------------+-----------------+-----------------------------+
+ +----------------+-----------------+-----------------+-----------------------------+
+ | ARM            | GIC-700         | #2941627        | ARM64_ERRATUM_2941627       |
+diff --git a/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-sva.c b/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-sva.c
+index 80b56d1501b1..426c39783e37 100644
+--- a/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-sva.c
++++ b/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-sva.c
+@@ -237,6 +237,13 @@ bool arm_smmu_sva_supported(struct arm_smmu_device *smmu)
+ 	if (system_supports_haft())
+ 		feat_mask |= ARM_SMMU_FEAT_HAFT;
+ 
++	/*
++	 * The workaround for ARM_SMMU_OPT_FULL_CONT_RANGE_INV requires range
++	 * invalidation support.
++	 */
++	if (smmu->options & ARM_SMMU_OPT_FULL_CONT_RANGE_INV)
++		feat_mask |= ARM_SMMU_FEAT_RANGE_INV;
++
+ 	if ((smmu->features & feat_mask) != feat_mask)
+ 		return false;
+ 
+diff --git a/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c b/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c
+index 8a678910a18c..2a2f8ea9bf63 100644
+--- a/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c
++++ b/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c
+@@ -2447,6 +2447,38 @@ static void arm_smmu_tlb_inv_range_domain(unsigned long iova, size_t size,
+ 	arm_smmu_atc_inv_domain(smmu_domain, iova, size);
+ }
+ 
++/*
++ * Generate a range invalidation for ARM_SMMU_OPT_FULL_CONT_RANGE_INV by
++ * ensuring the entire SVA requested range is covered with a single range
++ * invalidation command. The scale is adjusted so that the range invalidation
++ * may extend past the end of the requested range. This ensures that any CONT
++ * the MM is invalidating is covered by a single range invalidation. TTL and
++ * LEAF are always 0 because this is only used by SVA.
++ */
++static bool arm_smmu_tlb_inv_single_range(struct arm_smmu_cmdq_ent *cmd,
++					  unsigned long iova, size_t size,
++					  struct arm_smmu_domain *smmu_domain)
++{
++	/* Get the leaf page size */
++	u8 tgsz_lg2 = __ffs(smmu_domain->domain.pgsize_bitmap);
++	u64 cur_tg = iova >> tgsz_lg2;
++	u64 num_tg = ((iova + size - 1) >> tgsz_lg2) - cur_tg + 1;
++	unsigned int scale = fls64((num_tg - 1) / 32);
++
++	if (scale > 31)
++		return false;
++
++	cmd->tlbi.num = DIV_ROUND_UP_ULL(num_tg, 1ULL << scale) - 1;
++	cmd->tlbi.scale = scale;
++	cmd->tlbi.leaf = false;
++	cmd->tlbi.ttl = 0;
++	/* Convert page size of 12,14,16 (log2) to 1,2,3 */
++	cmd->tlbi.tg = (tgsz_lg2 - 10) / 2;
++	cmd->tlbi.addr = cur_tg << tgsz_lg2;
++	arm_smmu_cmdq_issue_cmd_with_sync(smmu_domain->smmu, cmd);
++	return true;
++}
++
+ void arm_smmu_tlb_inv_range_asid(unsigned long iova, size_t size, int asid,
+ 				 size_t granule, bool leaf,
+ 				 struct arm_smmu_domain *smmu_domain)
+@@ -2459,6 +2491,16 @@ void arm_smmu_tlb_inv_range_asid(unsigned long iova, size_t size, int asid,
+ 			.leaf	= leaf,
+ 		},
+ 	};
++	/* SVA is the only user of this function */
++	bool single_range_inv =
++		smmu_domain->smmu->options & ARM_SMMU_OPT_FULL_CONT_RANGE_INV;
++
++	if (single_range_inv && size > granule) {
++		if (!arm_smmu_tlb_inv_single_range(&cmd, iova, size,
++						   smmu_domain))
++			arm_smmu_tlb_inv_asid(smmu_domain->smmu, asid);
++		return;
++	}
+ 
+ 	__arm_smmu_tlb_inv_range(&cmd, iova, size, granule, smmu_domain);
+ }
+@@ -4366,6 +4408,7 @@ static int arm_smmu_device_reset(struct arm_smmu_device *smmu)
+ #define IIDR_IMPLEMENTER_ARM		0x43b
+ #define IIDR_PRODUCTID_ARM_MMU_600	0x483
+ #define IIDR_PRODUCTID_ARM_MMU_700	0x487
++#define IIDR_PRODUCTID_ARM_MMU_S3	0x498
+ 
+ static void arm_smmu_device_iidr_probe(struct arm_smmu_device *smmu)
+ {
+@@ -4395,6 +4438,14 @@ static void arm_smmu_device_iidr_probe(struct arm_smmu_device *smmu)
+ 			smmu->options |= ARM_SMMU_OPT_CMDQ_FORCE_SYNC;
+ 			/* Arm errata 2268618, 2812531 */
+ 			smmu->features &= ~ARM_SMMU_FEAT_NESTING;
++			/* Arm errata 3777127 */
++			smmu->options |= ARM_SMMU_OPT_FULL_CONT_RANGE_INV;
++			break;
++		case IIDR_PRODUCTID_ARM_MMU_S3:
++			/* Arm errata 3673557 */
++			if (variant < 1 || (variant == 1 && revision < 1))
++				smmu->options |=
++					ARM_SMMU_OPT_FULL_CONT_RANGE_INV;
+ 			break;
+ 		}
+ 		break;
+diff --git a/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.h b/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.h
+index d65bbda8aac3..9afa24ffd155 100644
+--- a/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.h
++++ b/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.h
+@@ -779,6 +779,11 @@ struct arm_smmu_device {
+ #define ARM_SMMU_OPT_MSIPOLL		(1 << 2)
+ #define ARM_SMMU_OPT_CMDQ_FORCE_SYNC	(1 << 3)
+ #define ARM_SMMU_OPT_TEGRA241_CMDQV	(1 << 4)
++/*
++ * Range invalidation is mandatory and one range invalidation must fully span an
++ * invalidated CONT
++ */
++#define ARM_SMMU_OPT_FULL_CONT_RANGE_INV (1 << 6)
+ 	u32				options;
+ 
+ 	struct arm_smmu_cmdq		cmdq;
+
+base-commit: 68322516d3972657bbf338e17fd1dcad276aa2ad
+-- 
+2.47.3
+
