@@ -1,92 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798510441;
-	b=vZS1WnmgJTB9KrVWWFhuXmEdyhUaxYprwWB+AM8PbzYh97JfnQquY0CtHwLeGI4Fspiv
-	 45Ihz3brnfi+9BTAS6mE3fn7Ok1x7Id0yC9skMYmvtoljQP6xFxFU2JvQbfbfry6xKxmo
-	 rpIOFx/gwqs1JGqxuTyA1O+Sg4YtYZOgBULJPah1rnbxTSO5lYCoj4/ajNIyDLZkSxAVn
-	 wuNoTqagXvfsxFxJzmyKbqZk0A9Iv33uub2I4yrLYbNYO5G8JPOkACKzHxow21DgfgZ98
-	 uiILom/WD0Bugk+X4bhNcr4ZKNLlw4PjULEkhKRErx+DI6A7Dygmr8u2+A0wRmADxog==
+	t=1798510683;
+	b=wKoV55QQmtGq5AfONklisGX4EQX4pqapyt166i/Dgp+WtnrkBjmLhnUjV5sjZyymoCQc
+	 sQL2Jx7ni2F8WdwdwwA8KhES5EhJUh70st1xs0WsOCO/FXvHVLC5jopiAyXXg8F1r/gJJ
+	 iz5EkX7Opj+HhsyHiKqxEQcXmYB3mAoUz4N66u+YQxSPNvKA68M5oiFa8lnpfOnT12Llk
+	 rzkUWggTpWcIDFQl/RL1FPA/+Y1BoSBf/5GXsCGjGT4Rd7bNPlNTErdt7WpYIFyhByvDW
+	 PvztXqd8+JMT1LfPTGh9gfivsNLXM8QbSSIhXfJXwGyDkj9f8cJIwEkgpk4cMx6miCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798510441;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=RHd5n8CIqZvWAFbllAmykR5YCKw9OOpRwmsMp2lOLow=;
-	b=KMNBIXlMU44yy9d5dU9YYZaG8GTuxAiCcXPXR68aWpsu0a29CftlvhvK3XKHPguAribt
-	 cTbFbnWSSfhsuIF/2ZVAxR8aboKYhjrTQAgQwNQdrTzxIkdMbQsDvP5q8xR9hKx1hTR5S
-	 1qU1n9GICPqMmWqSjdhdAsNm05vBrqbRrVDx67jCQIG2wuIIORndCwEkUtYpKxfOmT4uS
-	 lX545Ay1HRennC5GBx9XZZAiOQyzhw7sntx5mV3yNxNGUfH8lFtI87nMgpzQPzybOjJFN
-	 pW5fS02v5hYOKUytZV5KQWy0bdHMQ+FyQii4NADu7mRp/CaLp40E+RdFUgHJZnTYLDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798510683;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=0a/wEbKIawdDWrRBYuH1vLeZ7sowlcxA+mNtQUY0OMQ=;
+	b=m2cJlQgPp4pixmQDDCRkgVzP5lbOLpO4uiQpHYmErySSyIajNoKB/Wmev6O7YW3srk+8
+	 h0F2fWz3GiIAH/Dh0O0YwV//KZQp+dFCABzSAX8qWClkUpiTKxL3zqKG/FLwTsl3S3tSb
+	 VH9/QMrE1BCM+5pAg8fWzLAWLo80ezDPD4SgKvT57x/FH/ODeV3M/KZkk65fXdQW0RLjE
+	 dJsSJ6DB72iOxOr7n/YJSd303sn361JJCJIJHYFvhj+kSHkQG3FBhJ77yfphDmpS8OaM7
+	 3QnbczHwS3UUmNoa8ozrHL9yIZz3ivZPs493oDiGYuRShJVXN1gNb3Dj14Q/6zkyImg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e87kf28w;
-	arc=none smtp.remote-ip=209.85.210.45
-Received: from mail-ot1-f45.google.com (mail-ot1-f45.google.com [209.85.210.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gmiY0ael;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B470D606A335
-	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 02:14:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B470D606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B966606A31F;
+	Tue, 29 Dec 2026 02:17:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B966606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e87kf28w
-Received: by mail-ot1-f45.google.com with SMTP id 46e09a7af769-8685a472b9bso1119400a34.1
-        for <stable@vger.kernel.org>; Mon, 28 Dec 2026 18:14:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798510440; x=1799115240; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RHd5n8CIqZvWAFbllAmykR5YCKw9OOpRwmsMp2lOLow=;
-        b=e87kf28wlO73irPh3yprDKSaxWmAGGHgrcKcCVZHo6Qsyogq9JN7yeliG8VEk1/IvW
-         1m0NOhmmcGNF3edovSst4hHGQ4bSaXeEBAubNZdkrhsceNwixL7RzPohwTLlJx0b2s1v
-         yrFQ6V6NlX8xuDDAnjjET99rBauQmWaMrF/i9c0BYXlMIujAH6zfnxBJrN71eGl5KjbR
-         Fqsw//QsQ7mUquI0lMRkrSx/NyrkBCfs3HuEF2wcRJi7pWBjdsDgwFJfF8xiXmrQz8Cz
-         AcgDvSc8R13uHSbAqOvhUMs0tvSUCSCqGbraSdvM7B+GCNwHRBmmWvmLLaPIoQEI5egE
-         Af5A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798510440; x=1799115240;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=RHd5n8CIqZvWAFbllAmykR5YCKw9OOpRwmsMp2lOLow=;
-        b=HZ09w4rMHfgchA+5LGCNseHnTOKnC+9tIogKsJzJ/DpwykjozD/CFCPEkhVsvqRnbb
-         fIMmZf8TNQtZf7eL6Bog+4t25ZIoZZ49GwoSKmKhP9wWpYvoRDVgxs55ewtMQh6wA47z
-         STJ+DOEaaRlkRAwML7IObOGbRNN3T37879AZYOlQwwlB3q7zSq+71anNIuwulQv7wvPt
-         C618U1SELMuIa2a02DCDK9DVwSXLOS3tQQb7Vg2Hroq4e5EjMlsTbg1yjN+UCUl30hbt
-         hwY20OilRbrLRsqIlVE/12gBwKyzVA5VwfXnNWGF2LQjEFfth5O0rSLL9Tu4DAJv7d21
-         IAyg==
-X-Gm-Message-State: AB4q+uFa+Cnu1eaJDMjOQPW8Y+QOcDkOTP2XsdGEVbWhUwnityoTLWsd
-	1SP7G5y8fDEGHUzufl7gpAi8EzjbArjX4iHQyWQUf7m7Jn86HYtbrSfzhZyCdFyyW4lUfA==
-X-Gm-Gg: AZFdTZekM85UwJpewDaCz9XLtgGrD8WRKViJnpESC6OrMNeaeI9ZcruXnMNqZJoAa7E
-	eDOch7oDBRb3C0hDvloMvP4rV2PwvugjZj5rrlItj06UcMKwue+BgJ1Dd9omupbxJaWC61Cjqt4
-	iRjGOTpmT81dZ9lE3npelKyiSgrQJbEbgFDePOSv7V7ZqJsTWZeuHyeA1ST7SK5l+2MH7bAoyrX
-	cgRaRXr2JZK6YIEdh/lKkUHekzW1SvAgqe9PiZd19idZfEFRy+XzLZ6T5LYXjTwG/KUyZPRPSr8
-	uE2i1EksuG7B7hGojIFzYYFdAxYvytxLED8JLkSj17xGEyzng0U2Cp3Hrtbv7LlRwVZgZptBYZW
-	n7kPH7BagFD/r+Yse0ORE564+PUTJ8F0A3PY8pdA1gblxqFvM8epnJwZVJ8mvHIxl0RWy6nrE99
-	Owog8R9T/PpPOvSsHbfZIcN/O2xh0+3M6RW11x2/UlmD5llTzFZFP7DYIDxHqwskZf/JhJ/F4f7
-	axMuIWr4fyItDWhU4hkI9zI3HIdAqaJfMKgP6qJtuc60U7XJXiWfOwwgOhseVU8gpqzk0bXZG0Q
-	Bo2k3moRHNEJT1936T8lrsWVFiYJeGlREZ9bQCjvy8E3xFjetkyUQJj+Jw6rm8PAB7IOcW9VDI3
-	FupT/JD0IOMWsJhEkevrpDNLxkcuYDdgcdnVZMvKt1VeGFWFILX+SJsLo9cE/2jJiF60lN1RWDU
-	5x+J8MJDMeyJ1T3GPwiDPlt0YJIADhMMDm975O38Y=
-X-Received: by 2002:a05:6808:5088:b0:587:ee90:1984 with SMTP id 5614622812f47-589a2727fbbmr19527160b6e.21.1798510439721;
-        Mon, 28 Dec 2026 18:13:59 -0800 (PST)
-Received: from fedora-laptop.tail348456.ts.net ([172.245.82.59])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-58942ed8d15sm15945986b6e.10.2026.12.28.18.13.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 18:13:59 -0800 (PST)
-From: Ming Lei <tom.leiming@gmail.com>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Sasha Levin <sashal@kernel.org>,
-	Jens Axboe <axboe@kernel.dk>,
-	linux-block@vger.kernel.org
-Subject: [7.4.y, 7.3.y] Please pick three ublk fixes
-Date: Tue, 29 Dec 2026 10:13:43 +0800
-Message-ID: <20261229021343.391232-1-tom.leiming@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gmiY0ael
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=0a
+	/wEbKIawdDWrRBYuH1vLeZ7sowlcxA+mNtQUY0OMQ=; b=gmiY0aelh0jEtDSVQ6
+	JYqSbRoeM6q6LF8F0vF+lIZ4Vn2FyRzNY+w/8blRu3GjfwfM3I3mMBhiFXxdRL2e
+	z4RBTPsWCMV1Vf8mtYFSXbIT8XUr+JuZU0rrZUfoZ5uGlaYk68k8i6QqwrLushUR
+	Oug9/pLtwuzGGU0CoVCSK/l+Y=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wD3F+5AGDNr8r1mRA--.34977S4;
+	Tue, 29 Dec 2026 10:17:43 +0800 (CST)
+From: "Li Youhong" <dayou5941@163.com>
+To: song@kernel.org,
+	yukuai@fygo.io
+Cc: magiclinan@didiglobal.com,
+	xiao@kernel.org,
+	linux-raid@vger.kernel.org,
+	Li Youhong <liyouhong@kylinos.cn>,
+	stable@vger.kernel.org
+Subject: [PATCH v4 2/14] md/llbitmap: wake up IOs waiting for the page if suspend timed out
+Date: Tue, 29 Dec 2026 10:17:21 +0800
+Message-Id: <20261229021733.3418651-3-dayou5941@163.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261229021733.3418651-1-dayou5941@163.com>
+References: <20261229021733.3418651-1-dayou5941@163.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -97,47 +67,56 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3F+5AGDNr8r1mRA--.34977S4
+X-Coremail-Antispam: 1Uf129KBjvJXoW7KFy5Gr4kuw4xGFyfKw1kuFg_yoW8AFykpF
+	WfGr4FkFs5JF42ga1UAwsxZF1Yvan7trZ3Cry8Aas5Za15KFZ5tw48GFW0q3Z7Crn5JF98
+	tw45Wa93Ga4UCrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jqeHDUUUUU=
+X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC+Qe+bWszGEe-NwAA3i
 
-Hi Greg and Sasha,
+From: Li Youhong <liyouhong@kylinos.cn>
 
-Please pick these mainline commits, in the order given.
+llbitmap_suspend_timeout() kills the percpu reference of a page and
+waits for in-flight writes to be done, so that daemon can clear dirty
+bits for the page. If it times out, the percpu reference is resurrected
+and the page is skipped.
 
-For 7.4.y:
+However, IOs that hit the page while the reference was dying are waiting
+in llbitmap_raise_barrier():
 
-  6e20d7392e86ea14c6a3e20a83cce9c2220106ec
-  ("ublk: don't wait for a completed flush data request in STOP_DEV")
+	wait_event(pctl->wait, !percpu_ref_is_dying(&pctl->active));
 
-  a302f0c1a03d626d07a5058f6493350ad47f563e
-  ("ublk: don't skip a completed flush data request in ublk_cancel_cmd()")
+percpu_ref_resurrect() doesn't wake them up, and if no other page is
+dirty but not expired, the daemon timer will not be armed again, in
+this case, the IOs will hang forever. And since those IOs hold the
+reference of mddev->active_io, mddev_suspend() will hang as well.
 
-For 7.3.y:
+Fix this problem by waking up the waiting IOs after the reference is
+resurrected.
 
-  7bf71ecab1c225d4f7d0717ec482638a03527be2
-  ("ublk: refuse to go live after an io command was canceled")
+Fixes: d119bd2e1643 ("md/md-llbitmap: fix percpu_ref not resurrected on suspend timeout")
+Cc: stable@vger.kernel.org
+Signed-off-by: Li Youhong <liyouhong@kylinos.cn>
+---
+ drivers/md/md-llbitmap.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-  6e20d7392e86ea14c6a3e20a83cce9c2220106ec
-  ("ublk: don't wait for a completed flush data request in STOP_DEV")
+diff --git a/drivers/md/md-llbitmap.c b/drivers/md/md-llbitmap.c
+index 1c9fcc746ec6..8af29a06e5c9 100644
+--- a/drivers/md/md-llbitmap.c
++++ b/drivers/md/md-llbitmap.c
+@@ -1112,7 +1112,13 @@ static int llbitmap_suspend_timeout(struct llbitmap *llbitmap, int page_idx)
+ 
+ 	if (!wait_event_timeout(pctl->wait, percpu_ref_is_zero(&pctl->active),
+ 			llbitmap->mddev->bitmap_info.daemon_sleep * HZ)) {
++		/*
++		 * IOs that hit this page while the reference was dying are
++		 * waiting on pctl->wait, wake them up after the reference is
++		 * resurrected, otherwise they will never be woken up.
++		 */
+ 		percpu_ref_resurrect(&pctl->active);
++		wake_up(&pctl->wait);
+ 		return -ETIMEDOUT;
+ 	}
+ 
 
-  a302f0c1a03d626d07a5058f6493350ad47f563e
-  ("ublk: don't skip a completed flush data request in ublk_cancel_cmd()")
-
-Why they are needed:
-
-- Without 6e20d7392e86, stopping a recoverable ublk device during FUA
-  writes can hang forever, if the device has a volatile cache but no FUA.
-
-- Without a302f0c1a03d, killing the ublk server during such writes can
-  hang forever too.
-
-- Without 7bf71ecab1c2, a device can go live after its io commands were
-  canceled, and then all of its I/O fails.
-
-They all apply cleanly. On 7.3.11 I reproduced the STOP_DEV hang and the
-I/O failure with the ublk selftests test_recover_06 and test_generic_18.
-Both tests pass with the three commits applied.
-
-If there is no further 7.3.y release, please just take the two for
-7.4.y. I will send the 6.18.y backports after that.
-
-Thanks,
-Ming
