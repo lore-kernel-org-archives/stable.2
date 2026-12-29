@@ -1,101 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798517145;
-	b=oVLPo7ywEzsHbsK6Gb00NzV6AbQ8NBuSUcAbPoiZryY1ghqAd9nOQ9QbZgkBeVlPVNh0
-	 l7BH0CBGlQQ8YIT/T6GByNi7f8iHtLCKrl/HX89tVvtkJV56anw9jA47z6ja2rehccdBs
-	 noTM8K8J7I+aYGaWpiaBzjG2nd7mtWQ+tj1ReeWWmMNMb5t+jTzs/DAfNVqqbwLJ6spOf
-	 JVeuUOKnbpqEvPPRUbWN6P3BTWqSvMRNtqcNuG13U81dqSioPvVN4yOH0Tmcfwi/FE+la
-	 /LgIuNBvcq37Dv31sXkVSn09oMn0FmPjNb6hMMu8+hT/BvNn1vBamzyWFioaFhjPpLQ==
+	t=1798518235;
+	b=og/8xNkdbYLKzVWkM0ECIRmRVIpX6/CnSX7V36eOnBO27Gqv4SV/5V0lj5hmAC7BANjK
+	 eG4LQcXalcO6dnT3D98//2E59Cq4DXKfi4EItKZalEeyXaq+fehNsi1kwNXXnUYH2VRoy
+	 J05xiWWDROd6iXt/8Rr+SI00PalNfxpfJWILwachuTEvSQWaEEpeq1/odb6XVlhW2GFGE
+	 3BLcmU6cmskL5i8ENf7tjuygoL0GKWu8rqcgnSfLG85aQR4umxZNZ2E5cV4Jbct4r1he3
+	 b7jv0Z1OFCb6jO6eAKJjBTls6U+Z2oPpCp0baSJ7U9sGVaL/sha9xDEs3dbduvUIE1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798517145;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798518235;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=v+rxQILdNygKBNxchfH1yyes4ycanGpZiStJOZ4Jx6w=;
-	b=1YdVSDxRGw2xFZwn04QReJAV0ZHmpnw0i8Mcf3abvxSw64Ecyrf0RzaYdfpD3VICj+oL
-	 ayZWhY7KyEoF8dfIg3vayi/KDUzboSke62s5XcHl78wSaQJDY9YT3yW8hwy2gaYYS7nDH
-	 8LrCoDeyoLxb1p8xNOevJp40mqm8J9N7ES/TJrS/i6oY2J0gbdd9s9OforcAFjGRV56Ik
-	 EMmLvmrqJzfQdBL5S5aQBl81em9Kcd3asRczwhjpS+9OU+4IxqEt94dzPQohvtViV0fYl
-	 rldMmdppDOwm0UNusnNhcyWS9C8mqW0tpbwD8yvSfIC1CsEI6QzoB0W2s4SfXpUWWSw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Xrz8u5I1U9Onv658ZpFIpSMza4BEbiccboWFyScDlvA=;
+	b=v+vbotrT/DrI4CvOEXenoRpfle6Sx8b4O49Yum9vG2OBBZ19ZgnjOhCkrJr2gF5mA3pN
+	 TOMy34XtqgpQyiM7bZ939vUv86Zp6L+djOPWW0Lbv2K2RjuSaeQmVxVwljL4JBqQzPh01
+	 QHZsKanrIhYspHC14mdDdru9OSVXZlHYk4+79uYE7hFW1GkVtmST+2MNi/jeEnDBm0eDl
+	 phN9WX5WZfOklbCLUm5P5toCAX2RK88G4kl37KGbqcZPxxmb5yDD2ViFvFd/VkF15gQj8
+	 KZO7JeLGlWzVIfTcAefwAPD9OxFhqp+Rl3HN1xXjHyyiBjHB8Fe6OCLQT8Y/q3NbxjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G0oQ3QjL;
-	arc=none smtp.remote-ip=209.85.214.173
-Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NKXcz11d;
+	arc=none smtp.remote-ip=74.125.82.178
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18134606A31F
-	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 04:05:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18134606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D785606A330
+	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 04:23:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D785606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G0oQ3QjL
-Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f59c999af7so40517395ad.2
-        for <stable@vger.kernel.org>; Mon, 28 Dec 2026 20:05:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NKXcz11d
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38aa42d64daso9931852eec.0
+        for <stable@vger.kernel.org>; Mon, 28 Dec 2026 20:23:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798517144; x=1799121944; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=v+rxQILdNygKBNxchfH1yyes4ycanGpZiStJOZ4Jx6w=;
-        b=G0oQ3QjL65/1BYTaJ/fNkKwZwnVsqLWjpTwZxMKYkwjRf9u6k8K+DWME+CJmd6QO15
-         kweeETSaUgj8k6IG+hrps+yvtqtdPKH4Usx9eSugvpJvq5Db1b0Qoef+Okswxn45eWNs
-         wc8kUKXw4my8Ykwc/NOdebBx5A/54uPstZuy0Kjt9CvOrzjz7i4kvXnw0e/dfC7LqDKh
-         B94YiikB/R513DSHDiuOP15X0k2srr0KmWempds+u2SOaUyOdDOEU9L1YKYu92O/+g6X
-         jNJCqgU2dtmrS58phT6+b3n1gIDu+6sW0fZLqs+1ZGzahBECp8I/ty7wnqOVr87HsYQ0
-         jR4Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798517144; x=1799121944;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798518234; x=1799123034; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=v+rxQILdNygKBNxchfH1yyes4ycanGpZiStJOZ4Jx6w=;
-        b=E0La7jAu7KVGg3jIyX/TDaulwFavMPpk7D5XTRyKT+NoD5WO/xgRZioZ4m0aIuiEwB
-         GbHLUjBQgxdb1cvnSIKFQcukGwA155U+jseIt+fgDfs38sd/rJb4TR0ZbETGCVeOx5Uq
-         pJHxyL9OYvIUA4XhmBySToLUu8OEdkdX0GeJmcY6vrh6c3MknuXSa/eq5tIq8rihr9ZK
-         dpQAaaYlzNXZqXuEr0auFwAgdGKIF8zv8o/XeY6/w8Dhn7OHu4Wr5A4rj1x0NabFzVGO
-         CnsRydQd9J8GKcsjRcKjxJIOj+u1O2IQB/WVXmsnHjDh/A2LldtLmFdQlMXOgR4xqU3d
-         apQA==
-X-Forwarded-Encrypted: i=1; AL+hErG2h6nE9mSs8RNl8t+r4sC0eXklJ1deG5E3Xqw0bX+AQZxGIQsCRwZprq7YQjRFwnlGdljpCQc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFOe21nfaF3XcSoBIJcEMZKcWUZoNX8/oJtet6GNxBHvFNGFWne
-	vYjP8S6rIyBX70PqTxn+rQr+XirV7aM3KUo3kOS49FjZbyImXPidc0F+
-X-Gm-Gg: AZFdTZem+djvOpo7mQdY3ipjgYu7SN3vCuK9MXjT3IYqsi+uHWUXnEXVhv+q03mh4Vi
-	eB7d11k7AoPFEWyvpWT3ZZ2+BaiQ7RUcKWKb7fFNQ9VniQceqHEgpUPD8Jp5iFxI919Y8AiLVB3
-	GREP8qvMsiKl47CgCc5fJCOoHkJHdiZyrojyZ5ACk/oO46/K+XpueU/pmVG4Tsg1zMlAFe8iu0g
-	ydqm70a2S6sSX2eK1WQZZfxa7KhKtxd5gWPKfaXmJM6wM/erDXtpilek43UZkhkwuu+XIOTTJOd
-	OgC0VPiVBVWWQVnPtBNRydBrMttOh+1WFlLZqxKK1ZCVW87W3Slxzex1oF57sc3TQJr154wkmW+
-	+1XGXEP6mDklwf4EayGL49Ax+OCqTGpoNad2gwWOlfs8+JpPuAvLU2I8nb0lEDD+v6FqBU2Bg2z
-	XV+a4o4eA9ku30Nm33640lz70zqljAXd2OlNbv0woBAic66edMXd/mpPvwjFM4o7PCWPGtcQw2l
-	Fpf3HH7pHKIHyqU5Vy+k84uBid2B9viU+eCyuQnp3GbQQzXaVtz0cVtwnZdWbv1CqlZ4oaLg0JW
-	ga37mYOn5Jn99EBtR+ZwEduuvovso8Bqhd2z6WqK6o+ZZlUAOCJSyXJJeMyRm9psPeYlhv6fR6D
-	X0AwY
-X-Received: by 2002:a17:902:e5c7:b0:2ef:e864:e0fd with SMTP id d9443c01a7336-2f7720fd023mr186864045ad.5.1798517144083;
-        Mon, 28 Dec 2026 20:05:44 -0800 (PST)
-Received: from [127.0.1.1] ([216.195.223.48])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f840ff1855sm12807465ad.51.2026.12.28.20.05.40
+        bh=Xrz8u5I1U9Onv658ZpFIpSMza4BEbiccboWFyScDlvA=;
+        b=NKXcz11dd9OCW197peitMu+6FoWerKyQq/N73xV5/BAa0GCkL732oz5Q0KXgKY3nL0
+         w3jOn4dmXR45bVJ0Ma8vNL8nHqgk76Ws5eZWT441LUsXGr/xlNn9eOzxXwPAqPb0vgog
+         qbSeOdMjuFuE7WWEuYzeCNDcYEYihBOlgqoxMazmWmd/GOt6ewHMIHkqRXAO3pcTBai8
+         5PmDh3IDUMOCNJhAQLVrP5e7oTcffM9Zjq/jefcDR5OnIfASybeQ7V/OB+s7Iys0HVNO
+         YFjipBBwzQ/Scmvggc7LG8iGPW4ftrm5ktC1e+QYqgXdoPfLe6/gRnVhzJ+Ha+sV7nGC
+         8wvw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798518234; x=1799123034;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Xrz8u5I1U9Onv658ZpFIpSMza4BEbiccboWFyScDlvA=;
+        b=z1zQ0Qy2Kk5rugU5T1gdfyGIbJgAf6qJpV/N9hCaUC5X2JMNrpvkFZIr0yjcj9IWMt
+         g8nS713nErKcDFPA+BIuukWK+tlmKvcS7M55wbKhtoW56LgdjKukURcZmURvK7PYGS18
+         K4pkwtePVctGPJWj33/yLcRClmEWewXyuh9BUBrzcCwsoXuzCQvHu+yI4Fdncy26LvNk
+         wzN1lHCoAb3vAHDe30b97kzDc4RpEqW2fldBYQCl9Gz8F3E/Bopm8aphMu4FtRG6LqVZ
+         OfUlGj1IiSmm+q5LX+imz14Mm1WbnIhqn3SJ6UlTITCjbsow2aQWXXcDIS7F1eTg2kRe
+         Vjew==
+X-Forwarded-Encrypted: i=1; AL+hErE92E+p8o7zK1JZPX4uNF6fsHK+tXK9WIbLNjfutpaAQqZFxmkTyDUZ37Cx1E2bys7Rv6+8kvM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEfOheRo5TuWF37q4yGtW/4Yxo0+xvQM2f9aQppQ6nDknQdNJ4s
+	4E6fjmgNcQ93958g38Bc9ZCgXyp7vJdLICKgDwi46jjDxGsfECSnIht5vIdQqEh6
+X-Gm-Gg: AZFdTZd6+Yt+pvGVeVZ7EqnH/rMb+83k1X5dCP1wwYrjchC5PErpu4rFX0xVFN0jM9o
+	3TlmlDes3djURKHtm/NVGXN64Fwl/SkJTLDtAhgxnf0IlUGm7i/z5czcpFGWoASZVgRCPgLyBbP
+	/AvEnCdc89ZT/YPVkTH562QSvnnLvuwQ7DweoCSpYxuLPXbZt9VRC4kpmHBELPlCIaC7BOsM6HM
+	Qj49A+fZqbez/lAtFx4dnRcXhBHSEPnsRrO0eTlnno0HR5KnQ3WEC8JgpEh30Pl8/x2FilwCsMI
+	ZduI57cbz6CsBZKRB8XoSN8opU5yWA9E/phm/Qv249/2MHyN0Qtg1V+DXZG+6soV7FnUCl4w0Wy
+	Nhgi7jgVpiiPlQxpIqILWTKxY8HpuDWD7IHzyvcyaEzuWNtWcQn30JtE0PQPBAGyTy7k6Opfu+7
+	rxEkrwTF5sszJwuG3y4zeFDK9pljozUU027zkmwX4S71ne5SeToaJxLWA3CNiEjPgF9EnmRfM5l
+	Mxq3Oxsr58tKa1mEpkFwBYm6eDTP7w42YPoKJeVPrDatUH27LIYiXWzQNYZm3BXoIfBxiuRr9UU
+	EGIFTZksBJ0ohCfI1XMCsfnJnsQgmu8/f+3Y9fcJqxqbrKlRWxgB2/13v56fp5U26nknscE5N9I
+	cE4EEmni7tS9aGa90flod8E0683IE+m1WL1cXdoZ5rlXnMcvsqAZ4uXY230fxWCbwePMDB7Q7Nr
+	oYmPVP75nqj8rf1uYhCJpzyx1ugE6wF+n3DtrY0hdHEA==
+X-Received: by 2002:a05:7300:a90c:b0:386:9f89:aa80 with SMTP id 5a478bee46e88-38b142e5dacmr33818965eec.0.1798518234404;
+        Mon, 28 Dec 2026 20:23:54 -0800 (PST)
+Received: from kdev.multipass (mx-ll-183.88.46-196.dynamic.3bb.co.th. [183.88.46.196])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38adaa0ad4fsm73197282eec.15.2026.12.28.20.23.51
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 20:05:43 -0800 (PST)
-From: Yangxi Xiang <xyangxi5@gmail.com>
-To: Jakub Kicinski <kuba@kernel.org>,
-	Simon Horman <horms@kernel.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@google.com>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Baowen Zheng <baowen.zheng@corigine.com>,
-	Louis Peens <louis.peens@corigine.com>,
-	oss-drivers@corigine.com,
-	netdev@vger.kernel.org,
+        Mon, 28 Dec 2026 20:23:53 -0800 (PST)
+From: Nichakul Cheevachukiat <nckcvckforwork@gmail.com>
+To: ammarnegm2023@gmail.com
+Cc: dmitry.torokhov@gmail.com,
+	linux-input@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org,
-	Yangxi Xiang <xyangxi5@gmail.com>
-Subject: [PATCH net v2] nfp: flower: fix qos_stats_work deadlock
-Date: Tue, 29 Dec 2026 12:05:38 +0800
-Message-Id: <20261229040538.185120-1-xyangxi5@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	syzbot+1e2ef9bcb29af666b2e6@syzkaller.appspotmail.com,
+	syzbot+f8a0f50ead274d8516d3@syzkaller.appspotmail.com
+Subject: Re: [PATCH] Input: atkbd - disable event_work before unregistering input device
+Date: Tue, 29 Dec 2026 11:23:48 +0700
+Message-ID: <20261229042348.2413-1-nckcvckforwork@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261216143800.461-1-ammarnegm2023@gmail.com>
+References: <20261216143800.461-1-ammarnegm2023@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -107,131 +105,18 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-nfp_flower_setup_meter_entry() holds meter_stats_lock while
-nfp_flower_del_meter_entry() calls cancel_delayed_work_sync() on
-qos_stats_work when qos_rate_limiters drops to zero. If
-update_stats_cache() is running and waiting for meter_stats_lock,
-deletion deadlocks waiting for the worker.
+Hi,
 
-Synchronous cancellation is not needed on deletion (meter table walks
-and removals use meter_stats_lock, VF representors use RCU, and removals
-while other limiters remain already race with stats requests), while
-nfp_flower_qos_cleanup() still drains the work on teardown. Since VF and
-meter paths update qos_rate_limiters under different locks, switch both
-to cancel_delayed_work() and protect qos_rate_limiters and the workqueue
-start/stop/rearm under qos_stats_lock so an in-flight worker cannot
-rearm while the count is zero.
+I tested this patch on mainline 19ccdec18fd3
+(v7.4-20033-g19ccdec18fd3) in a QEMU VM with 8 vCPUs and 8 GB RAM,
+with KASAN (generic) and lockdep (CONFIG_PROVE_LOCKING) enabled,
+using the syzbot C reproducer for extid=1e2ef9bcb29af666b2e6.
 
-Found by static analysis and verified with lockdep in QEMU using a
-synthetic driver harness, which reproduced the deadlock before the fix.
-Not tested on physical NFP hardware.
+Without the patch, the reproducer triggered "KASAN:
+slab-use-after-free Read in atkbd_set_repeat_rate" on the first run
+(1 of 1).
 
-Fixes: 776178a5cc67 ("nfp: add process to get action stats from hardware")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yangxi Xiang <xyangxi5@gmail.com>
----
-Changes in v2:
-- Switch deletion to cancel_delayed_work() instead of dropping
-  meter_stats_lock (Jakub Kicinski), and protect qos_rate_limiters and
-  workqueue start/stop/rearm under qos_stats_lock.
-- Fix Fixes: tag to 776178a5cc67, add testing details, and Cc blamed
-  commit authors.
+With the patch, I ran the reproducer 20 times: no KASAN report and
+no lockdep warning.
 
-v1: https://lore.kernel.org/netdev/20261218060909.55086-1-xyangxi5@gmail.com/
-
- .../ethernet/netronome/nfp/flower/qos_conf.c  | 43 ++++++++++++-------
- 1 file changed, 28 insertions(+), 15 deletions(-)
-
-diff --git a/drivers/net/ethernet/netronome/nfp/flower/qos_conf.c b/drivers/net/ethernet/netronome/nfp/flower/qos_conf.c
-index 8c7d838..ccaf3a3 100644
---- a/drivers/net/ethernet/netronome/nfp/flower/qos_conf.c
-+++ b/drivers/net/ethernet/netronome/nfp/flower/qos_conf.c
-@@ -161,6 +161,25 @@ static int nfp_policer_validate(const struct flow_action *action,
- 	return 0;
- }
- 
-+static void nfp_flower_qos_stats_get(struct nfp_flower_priv *fl_priv)
-+{
-+	spin_lock_bh(&fl_priv->qos_stats_lock);
-+	fl_priv->qos_rate_limiters++;
-+	if (fl_priv->qos_rate_limiters == 1)
-+		schedule_delayed_work(&fl_priv->qos_stats_work,
-+				      NFP_FL_QOS_UPDATE);
-+	spin_unlock_bh(&fl_priv->qos_stats_lock);
-+}
-+
-+static void nfp_flower_qos_stats_put(struct nfp_flower_priv *fl_priv)
-+{
-+	spin_lock_bh(&fl_priv->qos_stats_lock);
-+	fl_priv->qos_rate_limiters--;
-+	if (!fl_priv->qos_rate_limiters)
-+		cancel_delayed_work(&fl_priv->qos_stats_work);
-+	spin_unlock_bh(&fl_priv->qos_stats_lock);
-+}
-+
- static int
- nfp_flower_install_rate_limiter(struct nfp_app *app, struct net_device *netdev,
- 				struct tc_cls_matchall_offload *flow,
-@@ -277,10 +296,7 @@ nfp_flower_install_rate_limiter(struct nfp_app *app, struct net_device *netdev,
- 		}
- 	}
- 	repr_priv->qos_table.netdev_port_id = netdev_port_id;
--	fl_priv->qos_rate_limiters++;
--	if (fl_priv->qos_rate_limiters == 1)
--		schedule_delayed_work(&fl_priv->qos_stats_work,
--				      NFP_FL_QOS_UPDATE);
-+	nfp_flower_qos_stats_get(fl_priv);
- 
- 	return 0;
- }
-@@ -314,9 +330,7 @@ nfp_flower_remove_rate_limiter(struct nfp_app *app, struct net_device *netdev,
- 	}
- 
- 	memset(&repr_priv->qos_table, 0, sizeof(struct nfp_fl_qos));
--	fl_priv->qos_rate_limiters--;
--	if (!fl_priv->qos_rate_limiters)
--		cancel_delayed_work_sync(&fl_priv->qos_stats_work);
-+	nfp_flower_qos_stats_put(fl_priv);
- 	for (i = 0 ; i < NFP_FL_QOS_TYPE_MAX; i++) {
- 		if (i == NFP_FL_QOS_TYPE_PPS && !pps_support)
- 			break;
-@@ -458,7 +472,11 @@ static void update_stats_cache(struct work_struct *work)
- 	nfp_flower_stats_rlim_request_all(fl_priv);
- 	nfp_flower_stats_meter_request_all(fl_priv);
- 
--	schedule_delayed_work(&fl_priv->qos_stats_work, NFP_FL_QOS_UPDATE);
-+	spin_lock_bh(&fl_priv->qos_stats_lock);
-+	if (fl_priv->qos_rate_limiters)
-+		schedule_delayed_work(&fl_priv->qos_stats_work,
-+				      NFP_FL_QOS_UPDATE);
-+	spin_unlock_bh(&fl_priv->qos_stats_lock);
- }
- 
- static int
-@@ -591,10 +609,7 @@ nfp_flower_add_meter_entry(struct nfp_app *app, u32 meter_id)
- 		return NULL;
- 	}
- 
--	priv->qos_rate_limiters++;
--	if (priv->qos_rate_limiters == 1)
--		schedule_delayed_work(&priv->qos_stats_work,
--				      NFP_FL_QOS_UPDATE);
-+	nfp_flower_qos_stats_get(priv);
- 
- 	return meter_entry;
- }
-@@ -613,9 +628,7 @@ static void nfp_flower_del_meter_entry(struct nfp_app *app, u32 meter_id)
- 			       &meter_entry->ht_node,
- 			       stats_meter_table_params);
- 	kfree(meter_entry);
--	priv->qos_rate_limiters--;
--	if (!priv->qos_rate_limiters)
--		cancel_delayed_work_sync(&priv->qos_stats_work);
-+	nfp_flower_qos_stats_put(priv);
- }
- 
- int nfp_flower_setup_meter_entry(struct nfp_app *app,
--- 
-2.34.1
-
-
+Tested-by: Nichakul Cheevachukiat <nckcvckforwork@gmail.com>
