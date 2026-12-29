@@ -1,49 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.98
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798509504;
-	b=uMvo5gox5uNrHFGz4GyUowQ4wrPgld5kIUL3+xOWkn+56F58ONL9Oy1reCBV4ZdxCDW7
-	 uehj1Ib+PoNupRpoasvRfB9uhuxUekKXraXFXi+bwtx501G02oMKGO0sqSg2PfCtRLbWA
-	 16xwkUBmxavSx22mHzDgt74XTASn6cbhlzl10hmiefbbh7oqr/nwI2cnIgOxNZq+ON8O6
-	 gihhCtynef0Z9jGQfMaJN0blkWeGtnJYN+K2HlFemtfI2B4NoNrHqV2rNh+3hER37bkj5
-	 6nPTp4mQbmNyzOlS6EfzDO9KE9Bys8Q4AnWv6B3hHa/Eq5xAwRdz2zsanFLECmW/4Qg==
+	t=1798510095;
+	b=Xag/l5oFkXXIwZlHHqK352A4vSE2CywOptxKj+z08a6kkR1kWlLa3/yeO51hHVVWNZeo
+	 2Fn7R5mvSxNeleiY4wYd8qwqM+evW8fQmtTONTLr/Jr/NQxOC+BYzCqxWgYd+qrkejqrj
+	 1iHRa27LF//3YAxLDao412lnzsD0uWjUhZnKVG9t1U56co/EfOvMfPw2Iumj7YokrR/AH
+	 HCaBnzi+7wFjMvRZmn9c79Mnh5PoisQN++swQplme9aEXknDo4GCEseoySoUDZOV0yup2
+	 3L6DaUIfBPbvRmSEdlPdlA6EAPQrknH/Yr1Ha11YoguKiRRgGrGxeuMEssJEgb/hTTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798509504;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=JauST+SsZ6oaVkJ+xZ+Ib9kv+QEKtfl0P22wKFh0Mns=;
-	b=ogrvVMtTE8JETbqdZpaJXgSEBbiAbF/dxPhgNUm+nR+PJh/SWQPZawzFaQ0fQFadaQL7
-	 eX4z1bHrX5crXyDAuagnVTx31Q6SKrCgCK7hXWC2lSKLYPh7/b8QLTJ1t4YvAax7qh5I0
-	 kB6lXGH1DB3FUg4z3dVaVZwvjvXBXP/VN+gmJjxhQ+xEbtBjvk7P/fxdB8mcyIgDaPs+z
-	 GeTjNxNiDiIDuGQCb8744sE5ciycAmfQ5P9iE7B9Dn7UhjW0kIwOOZvFq34Jp0br6NDbs
-	 0wE/SVhLVvtKrMSQNBEp4GtPwSR/tSx+1QlOIPv/FVf0bEMYf723oN2sioM2jkFq6FA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798510095;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=xILL763aThSPLeKIA8cZJ8pMOBe8KJvJC7mqgvnL+f0=;
+	b=q96Ocdka3FKt1Lad3bTnXcdB9tSEvT9n94f+YVEZXd6B9ceUteWZClqB0Qln+uWmCmTI
+	 meaxoUJE3waFklOEYT8A9kZeh2vpzdyi0knTs1IVIStwp/eBWWwGNiATpv7wz5rZx26OX
+	 IrRZYhXoEuCCoPOHctOB8eY33hYejcrq8kgb9ooOkgql0sogFey9zjbNWB1YONSkqBnDj
+	 EXGQVDz4nUHFK62UAgxbU0i7UClpd2M5dj2HyUabcCw/XPXldzpOb+0MrYwr0fedXdGgk
+	 i3Yva12SBdPJTg7meiVhEVySyJ6TO20LyDpAR/7UHqbB7naFKR38qP7dQh0wQ1CGRXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=nBuQADfk;
-	arc=none smtp.remote-ip=115.124.30.98
-Received: from out30-98.freemail.mail.aliyun.com (out30-98.freemail.mail.aliyun.com [115.124.30.98])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TcBVBuJO;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88427606A697
-	for <stable@vger.kernel.org>; Tue, 29 Dec 2026 01:58:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88427606A697
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96453606A31F;
+	Tue, 29 Dec 2026 02:08:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=nBuQADfk
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1798509491; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=JauST+SsZ6oaVkJ+xZ+Ib9kv+QEKtfl0P22wKFh0Mns=;
-	b=nBuQADfkBbeEp5VeUSU47xiL86GVW+W2f1ZJ0P/WDsUP75WHrtLmvu9NyT1hcgOvViuNZrPWECBKSWbZnw/uY9c1AzCiTUZuQ4T+SzZUJJFbxUJ6ChNlfymdPK0VsrUKzir79CC/hhjp9NhmJuqbwov50jIcsNSz6bgXFRbxFuw=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R721e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037045043;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XJ-azQ._1798509490;
-Received: from 30.221.145.188(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XJ-azQ._1798509490 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Tue, 29 Dec 2026 09:58:11 +0800
-Message-ID: <1b8a9ebe-a14f-4a33-b29e-129802edec9c@linux.alibaba.com>
-Date: Tue, 29 Dec 2026 09:58:10 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TcBVBuJO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D50FB1F000DA;
+	Tue, 29 Dec 2026 02:08:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798510095;
+	bh=xILL763aThSPLeKIA8cZJ8pMOBe8KJvJC7mqgvnL+f0=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=TcBVBuJOLsyVAiFiquTOAelqt9edXgaOuV4xsqNrbzTCTiKiT7z4igPsq5TKf3T6l
+	 sE/Se3Z4OecGBzbxyWEreIOQrOK5v+S6F86DpRqwj6g01gT+FyVWsmKLlC/3kNGEWg
+	 XFKJmJczoAToVzSiYSYVRLfVU16PiVspKoFJ/9Fvd8YrST6eo6d5ZiD2xOJe1crR0S
+	 rWyr7PpCFIIuGQN1Ws87cv+L/yCE6gWWM3Rs+uZmn9CL3nZz8nXbhnextOqKSDb0ro
+	 ERDSsYC+gHQiLsXIj5K4ckTNXrl3f7Fm9Sj2EBSwBpkHi9mGhVb5QhLtXfxQzMCgdS
+	 6B7nwmH//bGQw==
+Date: Mon, 28 Dec 2026 18:08:14 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Jimmy Chen <chunchichen@linux.microsoft.com>
+Cc: Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ "David S . Miller" <davem@davemloft.net>, Simon Horman <horms@kernel.org>,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, Jamal Hadi Salim
+ <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>, Meagan Lloyd
+ <meaganlloyd@linux.microsoft.com>, Thara Gopinath
+ <tgopinath@linux.microsoft.com>, stable@vger.kernel.org
+Subject: Re: [PATCH net] net: sched: fix lost TX wakeup race in
+ net_tx_action()
+Message-ID: <20261228180814.69191706@kernel.org>
+In-Reply-To: <20261218060752.360161-1-chunchichen@linux.microsoft.com>
+References: <20261218060752.360161-1-chunchichen@linux.microsoft.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,114 +63,41 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] ocfs2: skip reclaim for discontiguous suballocator
- groups
-To: Michael Latman <mlatman@gmail.com>, Heming Zhao <heming.zhao@suse.com>
-Cc: ocfs2-devel@lists.linux.dev, Mark Fasheh <mark@fasheh.com>,
- Joel Becker <jlbec@evilplan.org>, Su Yue <glass.su@suse.com>,
- Andrew Morton <akpm@linux-foundation.org>, stable@vger.kernel.org
-References: <20261228142626.193626-1-mlatman@gmail.com>
-From: Joseph Qi <joseph.qi@linux.alibaba.com>
-In-Reply-To: <20261228142626.193626-1-mlatman@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
+On Fri, 18 Dec 2026 14:07:52 +0800 Jimmy Chen wrote:
+> net_tx_action() clears __QDISC_STATE_SCHED with clear_bit() and then
+> runs the qdisc. For a locked qdisc, the dequeue path then checks
+> whether the TX queue is stopped. clear_bit() does not imply a memory
+> barrier, so that later load of the queue state can be satisfied
+> before the SCHED clear becomes visible to other CPUs.
+> 
+> netif_tx_wake_queue() is the mirror image: it clears
+> __QUEUE_STATE_DRV_XOFF and then calls __netif_schedule(), which tests
+> SCHED with test_and_set_bit(). Both of those are fully ordered.
+> 
+> With only one side ordered, the following store-buffering outcome is
+> allowed:
+> 
+>   CPU0 (net_tx_action)              CPU1 (TX completion)
+>   clear_bit(SCHED)                  test_and_clear_bit(DRV_XOFF) == 1
+>   qdisc_run()                       __netif_schedule()
+>     queue stopped (DRV_XOFF == 1)     test_and_set_bit(SCHED) == 1
+>     -> nothing dequeued               -> no reschedule  
 
+Looks legit but our favorite pattern is to pay the cost of the barrier
+only after we found that DRV_XOFF, and do a re-check.
+Can we change qdisc_maybe_clear_missed() like this instead?
 
-On 12/28/26 10:26 PM, Michael Latman wrote:
-> _ocfs2_reclaim_suballoc_to_main() returns a single range of clusters
-> to the global bitmap starting at the group descriptor.  For a
-> discontiguous group, c_total includes blocks from all its extents.
-> Reclaim can therefore free live clusters between extents and leave
-> later extents allocated.  If the range crosses a bitmap group
-> boundary, the bounds check fails after the group has been detached
-> and OCFS2 can go read-only.
-> 
-> Skip discontiguous groups in _ocfs2_free_suballoc_bits() so the
-> suballocator can reuse them without queuing reclaim work.
-> 
-> Check the descriptor again in ocfs2_do_suballoc_reclaim().  A stale
-> work item identifies the group by block number, which may have been
-> reused for a discontiguous group in the same allocator.
-> 
-> OpenAI Codex assisted with log analysis, code, testing and the
-> changelog.
-> 
-> Fixes: 4a54331616b3 ("ocfs2: give ocfs2 the ability to reclaim suballocator free bg")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Michael Latman <mlatman@gmail.com>
-> ---
-> Changes in v3:
-> - Restore the reclaim comment and list discontiguous groups among
->   the exceptions, as Heming Zhao suggested.  No code changes.
-> - Trying git send-email this time.  Hopefully the Fixes: trailer
->   stays on one line.
-> 
-> Changes in v2:
-> - Skip discontiguous groups before queuing reclaim, as Heming Zhao
->   suggested.  Keep the worker check for stale work items.
-> - Shorten the diff hunk headers to avoid the line wrap seen in v1.
-> 
-> Tested v2 in x86-64 QEMU guests on mainline a79543c10b20 and with a
-> backport to Ubuntu 7.0.0-1021-gcp, which reclaims synchronously.
-> 
-> On each kernel, fsck.ocfs2 reported 1024 CLUSTER_ALLOC_BIT errors in
-> each of three unpatched runs and none in three patched runs.  A
-> separate boundary test on each unpatched kernel left the file system
-> read-only with 1024 errors.  Both patched kernels stayed writable
-> with no bitmap errors.
-> 
->  fs/ocfs2/suballoc.c | 7 ++++++-
->  1 file changed, 6 insertions(+), 1 deletion(-)
-> 
-> diff --git a/fs/ocfs2/suballoc.c b/fs/ocfs2/suballoc.c
-> index 8c7e7b5..3eed05d 100644
-> --- a/fs/ocfs2/suballoc.c
-> +++ b/fs/ocfs2/suballoc.c
-> @@ -2955,6 +2955,10 @@ ocfs2_do_suballoc_reclaim()
->  	if (status < 0)
->  		goto out_alloc_unlock;
->  
-> +	/* A stale work item may refer to a reused descriptor block. */
-> +	if (ocfs2_gd_is_discontig((struct ocfs2_group_desc *)group_bh->b_data))
-> +		goto out_group;
-> +
-
-ocfs2_do_suballoc_reclaim() was added by commit b4cc0016f8ea ("ocfs2: defer
-suballocator block group reclaim to workqueue").  Before that commit the
-reclaim ran inline in _ocfs2_free_suballoc_bits():
-
-  _ocfs2_reclaim_suballoc_to_main(handle, alloc_inode, alloc_bh, group_bh);
-
-And the buggy reclaim itself goes back to commit 4a54331616b3, which is older.
-So on stable branches that have 4a54331616b3 but not b4cc0016f8ea, it will fail
-to apply.
-
-I'd prefer split the 2 hunks into separate commits in order:
-1. Queue-time bypass in _ocfs2_free_suballoc_bits() - the real corruption fix.
-Fixes: 4a54331616b3.
-2. Worker re-check — guards the stale-work-item/reused-descriptor window.
-Fixes: b4cc0016f8ea.
-
-Thanks,
-Joseph
-
->  	main_bm_inode = ocfs2_get_system_file_inode(osb,
->  						    GLOBAL_BITMAP_SYSTEM_INODE,
->  						    OCFS2_INVALID_SLOT);
-> @@ -3121,9 +3125,10 @@ _ocfs2_free_suballoc_bits()
->  
->  	/*
->  	 * Reclaim suballocator free space.
-> -	 * Bypass: global_bitmap, non empty rec, first rec in cl_recs[]
-> +	 * Bypass: global_bitmap, discontig bg, non-empty rec, sole chain rec
->  	 */
->  	if (ocfs2_is_cluster_bitmap(alloc_inode) ||
-> +	    ocfs2_gd_is_discontig(group) ||
->  	    (le32_to_cpu(rec->c_free) != (le32_to_cpu(rec->c_total) - 1)) ||
->  	    (le16_to_cpu(cl->cl_next_free_rec) == 1)) {
->  		goto bail;
-> 
-> base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
-
+  -       if (!netif_xmit_frozen_or_stopped(txq))
+  -               set_bit(__QDISC_STATE_MISSED, &q->state);
+  -       else
+  +       if (netif_xmit_frozen_or_stopped(txq))
+                  set_bit(__QDISC_STATE_DRAINING, &q->state);
+  +       else if (q->flags & TCQ_F_NOLOCK)
+  +               set_bit(__QDISC_STATE_MISSED, &q->state);
+  +       else
+  +               __netif_schedule(q);
+-- 
+pw-bot: cr
