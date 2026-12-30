@@ -1,79 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798619359;
-	b=y3HRSgblW3/N8pbpsuvvqeFx/v6SNz8QymUnSCr+qkMtT3IazfzMxfjasx1Z0x/kexb5
-	 0g9xk7XqPnqhLQgSE/kiutSOQCsgS6zNtlR454Q+3UeN6ozzwEsZ5kQnFoAhmZxch+cpe
-	 FD8UEFIo/AS1PTEuyLQgV1DhQBNAcN6vyTzfo6TfTY3uRMJVmmfzg6ov0Wz0UqAhnJlBq
-	 2vs/6knBlZPIp59+jVLDrChIS33EW0sqvRDKAW0dAK76tf9zQCjMjsSQfuXzzs4mOTjqq
-	 MIRxVcWd/FYATXUdYqo0QBWj+5vg8LpTgpnGTHQlJ/xbbjkbEcimlGsCK4a7GsKobEg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798619359;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ysyJIA0ruMsIMVmaE9ssraq/t25JWm8JhgrSWHnEiAM=;
-	b=WYGWePAbJpRx3viDv8cgiTZPLxM4omMI5D6oyb4PB6PRbkcMuJbQYUfValL8ftZmbXI9
-	 C0ejT11C1ei8HNDyDtXXqOK7OPKhbXDykmbibbRl8euN7cJJ4sciDc5kRy3HkloxXWqIq
-	 1x//ZD0TASrszc9AHeZ8tyuKijwdGmhoxuQsQWfpSSk6THj6CN0qaGW2mpOtLrvxmDCTI
-	 bcMagbSFHqOADCJIdWi4BC0DcU9TDvwTeT0xjUZPHUUvYj2gimg8n7PUxFmclBL1s0UqL
-	 mTLbo/t7sZgM7RHSk89mmqPub0Y1yM8Jq9xXvg0LZf/HSEw7GgiS0UwJCSww0T8Pq0g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J0oiK2In;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B069D606A31F;
-	Wed, 30 Dec 2026 08:29:19 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J0oiK2In
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798619359;
-	b=laqHRtEB+Za1NTzBUO2fJkgVnqlVePAr3ou8QoG2AejfaLq0X0U+m+ksMXmyOTzgW4dm
-	 KuEiuya5Ew+3eQNA3VhZGjzwDGgikrl89EWng2LAM+0j2B+X4cSELI08RJylStBiNdE/Y
-	 ol2qs/TPtUZa+zVS3uJrsM9rtxzc5pVXkqJpksuYI2+A8TN5NHtnEd5WKXya6+feY69sd
-	 WjJHthTEgWmd6XgcuugoCySzPRpHm3gS9bqbROolryOborAtNkg8rpheZg3fjfMb1U8SZ
-	 +66VrivUyWdDElRp8FS5jOzK6JHF5mgggE6edjJ6jWAnsG6kXozrmVlaDE/JMNNpeVQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798619359;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ysyJIA0ruMsIMVmaE9ssraq/t25JWm8JhgrSWHnEiAM=;
-	b=gbQYmklB0fhrBCRQsfhgYZWqbsRdhGYpZsr3K3HmbYSzeYwbFJ75d+ddTBEAImJTeBSx
-	 l5QevYOy/oUdEmWUXEvsZet4WwOXrZiZf2xg524rV0WhkHa1haQMvZxiQPhzBCXxEgoie
-	 /DXbrEZC6zncrWzhvoo47cymLAUD7C0H5zfMwCFiZf9evcdSV99svFI/C9fQk0n9YNEP6
-	 Q5NjMR07ohV0HODTfZQRW8hcxSDP7u/NerAB6QbSDcOdJ4x3v4wmeZavxewYdcsx77Six
-	 mCB1ltGQulTk2BRSAToQluBi2xECCyFvjSG4d+tttHqJKnMHvp1PNtD6veO8debiX9A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.41
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798619373;
+	b=GZs/7Lt4zOfzuq8u0PRzPJdlWtEsFRtSiAAF62LiLeMf4fofmeOzPjNZ90n2mcJMo/W+
+	 ImGyIeGBJsw6GkEpZsnkCHQLSwrNBozI0LY391XqdLxRFFfbcUszaOm6v5jDd/dhGMrmt
+	 3nWhSQKzdQXcJiNn8wRPuhmAHSbRqVeNQc/1RvKPdZotuoCiSUKKTC4l2x3xVGTs4Hfgt
+	 nhwsGufKJnAFDNmxSVntzAczMU8LvZ9g3WGHc6IwceW1hehoOTODI91yGL0yYtURpgkm1
+	 LAqcqpbvF8cwUYJ41iWPCw2LtsL/PnwIe2+FiZknbcsth5foQdoGfEtgRSmAUEwu5nA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798619373;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=OZjhVRrvdQ0WYGZ5YUZkRV1NPGrBKHDgHJnzgOw9t3I=;
+	b=Px4BIY0FA09KZGWNSCL8CpsXK5iEMDtQspCnWjSndGW9d7kJ6JQRDdd4dLkBaQUjCciU
+	 hahsxokalMfq2QVdc4CvplLces6UisDkdZrS0mfGHMPNwvq/aWNP1m0oqY540H2OiE7SS
+	 Xu+c1eajFVg3IdKgyLpyoTGYY07VnHryROzaFeA4CL2Bn7Z6vMCaUrgE/TaX3rSgbGvTG
+	 urJj8CabgUaberMndDrihm9KfXPnEo1n6vv/FxvrF0iyfHDMJjmGpupNRltsXx/Swl0MG
+	 LCy0HvJiczFIxza++TuCvfG+6DSeHkohoAzMXnwAcOyyV6KPHJm4zhmFn7oih7LhS4w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="y/Lq/vkf";
+	arc=none smtp.remote-ip=209.85.216.41
+Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B48511F000D9;
-	Wed, 30 Dec 2026 08:29:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798619359;
-	bh=ysyJIA0ruMsIMVmaE9ssraq/t25JWm8JhgrSWHnEiAM=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=J0oiK2InIE3N21sDvX5Mf6U13kWrawWiUFgAl8txp2Hxgq6+1j4I1VBid+gihqifc
-	 y43IuPIsRqsDXsP1XW0SN0SvE5wpw9B07cF16nJXcLutX4TSCdlIl+NghbYY3C2r9t
-	 ySatCNVyjXKRIz6LiUTzeCNFFHtcsrGMmZtJ8fOXPPZEIGguhA6c9lWZyRC6DlvMkg
-	 6OMFbgVRtS/GH70IcqO2MDIwoTS3/e7gz2AtyATCnzop1XELznwBY4ZFWuvbYmjYnQ
-	 P0kO8Z8f4rPrwATQOjGYZ04sI3YaMJyMJzGR4weSoIlEWh+8XjvIkflVjjZYb6iPUp
-	 MhtCumi7fDw+A==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1577858A57;
-	Wed, 30 Dec 2026 08:29:18 +0000 (UTC)
-From: Weidong Wang via B4 Relay <devnull+weidongw.illinois.edu@kernel.org>
-Date: Wed, 30 Dec 2026 02:29:18 -0600
-Subject: [PATCH] usb-storage: sddr55: drop the card geometry together with
- the map
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A9AA606A31F
+	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 08:29:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A9AA606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y/Lq/vkf
+Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3b9c1371301so3226623a91.3
+        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 00:29:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798619372; x=1799224172; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=OZjhVRrvdQ0WYGZ5YUZkRV1NPGrBKHDgHJnzgOw9t3I=;
+        b=y/Lq/vkf2uuB2/4QPuNkfPsu73bFyvTJgxiXm4Ed0mhWwe7ZXj84rw5auFBZjClu38
+         6NbPC5EQVjb2H8Vf3XYQI4tjXrGlIHTmaPBRw2vUPF0euJi0lhQcez4D2K1/pbKgICoX
+         7L9B2J55vM0hWC5rl0E5TxdD19kZXbqE/3Rb2n9nXR8tGeP1Ht2L5HWN3d3cuxJCpG0M
+         SlPU5VL8pYvi3tA0GuDyPSUI6JaJTLCBefX1WXzIHmTBI37F46ObC3E6BhVpIKyZb6pY
+         h56wUy9DqZyG3cVJEoxMfoitxsZji9lGY/kKw2Og6XIugM8Bt5p3CBI2PsedihakzaxC
+         pEJQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798619372; x=1799224172;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=OZjhVRrvdQ0WYGZ5YUZkRV1NPGrBKHDgHJnzgOw9t3I=;
+        b=nPjjXryjMZf67jt3VwScupwDlrajkaW/Az9x9fxZsSp6hBOxsklr/9mM9ygEQWvSkX
+         b2Yl5v56UnoI22etOQJBv1Hl7ODvGwj15nYOC8bicH5CW+jdduroBZszy664yYISAF5T
+         y5P9mwawq/7zkN9Ek5gXBu8SPGuLPHaT+DvR6BAtup3BCLxXesyLjah+WJPk8b75q8Hg
+         2LAYaUuYO+QWVgTGNz99vhy5EgCWf7WT7QS2PdD2u6OEfrud+mZln/f1JSFWuaAB7yoC
+         MCHCLVPclLP+NBGQHJSf9fxLty0HAGjzK7+6dkl5TXpQAG94/asy52LXayAzjepM52Ee
+         A+RQ==
+X-Forwarded-Encrypted: i=1; AL+hErE4x3EW4mBiLBTh93uS+dWQxjOxNytH58oXPQWqvLovAC6Pnb5mcds1r4iIxp14b6xPsLoLQXk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGvYMzv+ziPQp2+7hAne6wO1R3n6WpdSaG887WdehxO0dqhi2VB
+	12BzQA/rHMk+Gg0P8O9OKCkurKWz2h/TiR0Q2voX/fHO7Zey/SuXM61lae9uaFYrzr8=
+X-Gm-Gg: AZFdTZdDar4DHYVKvYVxS1OEQTX1pMHAIEislz1Gn9RLhluPiv18Am0tsGIZxd2sNgZ
+	7uvZz0WBgHAgFmNtuVmqzFo+kfoLFJ6UTr08kVauVfsHn0l9+uAQAksf6xFXM+8s76LqXar04lX
+	bMfzpZeXcuWUK89c7Tsrst2vGKr7lkHUlSUpHG2J9c6rfVDBIg5U9BlLgxNWwmZ4gxFeNj2Hecu
+	r7BXqK5jZ3TGcRq9UZOfRdoKFoJnGR1KfqZveKNKVKCJdKmKzrIQdQ0a5L0ZxUGm9aRhlKQSCR5
+	gwKTjb2r+cismoCP4ChsuAEhbiZGp013s42FWGss8UWRI9dgZ0Vqgcldim/vXQLJgULnSjsziNJ
+	DCZwfecAPcIVC0PhBPwDMCczSLANdg/oOy5tXGR0HSi/wet5efy4NQJJYaHqPTr5RlKgpLZ5CWm
+	d6ugTwv1n0+1F60ajpbBBKKgKhlzxbGd5xeYU2CWyxj6enoFWZkoLvz2Ao43hoUpfgeD2JjAU/2
+	WrPQv+2VR3oJ4S+PrubrPJCc7ZVz0cLUaUZ63GDrpS+tYV/EM7cpDOcZisSlyMaTP84IWMatT72
+	HUd6KVFePmdl3X4rqF/LGzvCehBEsjeDy/H53RXmlpCXsMvveX+WjvC104VhlUIvxH6FmOumAno
+	bGnbHgidD
+X-Received: by 2002:a17:90a:d2d0:b0:3bc:74d:bab5 with SMTP id 98e67ed59e1d1-3bc074dbc70mr13989137a91.60.1798619371480;
+        Wed, 30 Dec 2026 00:29:31 -0800 (PST)
+Received: from localhost.localdomain ([182.69.132.232])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbd376a0c2sm42059416a91.13.2026.12.30.00.29.26
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 30 Dec 2026 00:29:31 -0800 (PST)
+From: Arnav Garg <gargarnav2007@gmail.com>
+To: sgarzare@osdev.it,
+	bobbyeshleman@meta.com
+Cc: mhal@rbox.co,
+	decui@microsoft.com,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	stable@vger.kernel.org,
+	netdev@vger.kernel.org,
+	virtualization@lists.linux.dev,
+	linux-hyperv@vger.kernel.org
+Subject: [PATCH net] vsock: drop the transport of a failed connect() in listen()
+Date: Wed, 30 Dec 2026 13:59:15 +0530
+Message-ID: <20261230082915.47911-1-gargarnav2007@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,131 +106,126 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261230-kbug-v019-v1-1-c701a80b45e7@illinois.edu>
-X-B4-Tracking: v=1; b=H4sIAN3ANGsC/yXMTQqAIBBA4avErBNU+rOrRAvNqaagQjOC6O5ZL
- T94vAs8OkIPdXKBw4M8rUuESBPoRr0MyMhGg+SyEFIqNpswsIMLxWyltOaVzcvMQOw3hz2d36t
- pf/tgJuz2dwD3/QAxvJkTbQAAAA==
-X-Change-ID: 20261229-kbug-v019-d89aa08d574b
-To: Alan Stern <stern@rowland.harvard.edu>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org, usb-storage@lists.one-eyed-alien.net, 
- stable@vger.kernel.org, Weidong Wang <weidongw@illinois.edu>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798619357; l=3360;
- i=weidongw@illinois.edu; s=20261108; h=from:subject:message-id;
- bh=7vI+xP8++zmqfynUZTztBAT4zAjGXtyZbFZpV02PbBY=;
- b=pLtzEHIfe/bTC62Zb0zU8B9NmBtSE5HgV+8slIx+FVkumaxSmUN2bTEyDCfnmvkrJfNBNXViZ
- mmP+J1QHAPkCiInUJp9obDi8LGqhLSpfLzGW3F9RoZ1O4+zSSeBc87e
-X-Developer-Key: i=weidongw@illinois.edu; a=ed25519;
- pk=DR2S1xPEa5sELrWPfOpvUphJQ2VHC+MDc/wJavE/ifg=
-X-Endpoint-Received: by B4 Relay for weidongw@illinois.edu/20261108 with
- auth_id=1449
-X-Original-From: Weidong Wang <weidongw@illinois.edu>
-Reply-To: weidongw@illinois.edu
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Weidong Wang <weidongw@illinois.edu>
+If connect() fails, the socket goes back to SS_UNCONNECTED but hangs on to
+its transport. listen() is fine with that, so you can end up with a
+listener that has vsk->transport and vsk->trans set.
 
-READ_CAPACITY ignores a failure of sddr55_read_map(), and
-sddr55_status() frees the map on card removal but keeps max_log_blks.
-READ_10 and WRITE_10 then index a NULL map, or one sized for a smaller
-card, up to max_log_blks.
+The virtio receive path doesn't expect that. It skips the transport check
+for TCP_LISTEN, and virtio_transport_space_update() uses vsk->trans as a
+struct virtio_vsock_sock as long as it isn't NULL. If the failed connect()
+went over virtio too, no harm done. But on a Hyper-V guest vsk->trans is a
+struct hvsock, so a loopback connection to the listener takes tx_lock on
+top of hvsock::vm_srv_id. That starts with the local port, so the lock
+looks taken and the CPU gets stuck. Any local user can hang the guest.
 
-Free the map together with the geometry, and fail READ_CAPACITY when
-the map cannot be read.
+Drop the old transport in listen(), same as connect() already does when it
+switches to a different one. listen() after a failed connect() still works.
 
-Found by a formal verification tool (CN) and AI-assisted code review.
-
-Fixes: 1da177e4c3f41 ("Linux-2.6.12-rc2")
+Fixes: c0cfa2d8a788 ("vsock: add multi-transports support")
 Cc: stable@vger.kernel.org
-Signed-off-by: Weidong Wang <weidongw@illinois.edu>
+Assisted-by: Claude:claude-opus-5-6
+Signed-off-by: Arnav Garg <gargarnav2007@gmail.com>
 ---
-Drafted with AI assistance (Claude Code), reviewed by the submitter.
+I hit this on a plain Ubuntu 24.04 VM on Azure (7.0.0-1027-azure). One CPU
+gets stuck in __pv_queued_spin_lock_slowpath(), under
+virtio_transport_recv_pkt(), and about 30 seconds later the VM is off the
+network. hv_sock and vsock_loopback weren't loaded beforehand, opening an
+AF_VSOCK socket as a normal user pulled both in.
 
-Alan pointed out the unchecked sddr55_read_map() in 2019:
-https://lore.kernel.org/all/Pine.LNX.4.44L0.1907290939250.22244-100000@netrider.rowland.org/
+I haven't run the fix on Hyper-V yet, only on mainline, with a small fake
+G2H transport that copies struct hvsock and hv_sock's init/connect. The
+crash is gone there, vsock_test over loopback gives the same results as
+before, and KASAN and lockdep are quiet. VMCI looks like it has the same
+problem, but that's just from reading the code.
 
-Tested under KASAN in QEMU with an emulated SDDR-55. When the map read
-fails after a card change, READ_10 and WRITE_10 cause a slab-out-of-bounds
-access or a NULL dereference without the patch, and are rejected with it.
----
- drivers/usb/storage/sddr55.c | 25 +++++++++++++++++++------
- 1 file changed, 19 insertions(+), 6 deletions(-)
+Michal's "vsock: enforce no-transport invariant for TCP_LISTEN sockets"
+from September would have closed this too. This one is smaller, and doesn't
+break listen() after a failed connect().
 
-diff --git a/drivers/usb/storage/sddr55.c b/drivers/usb/storage/sddr55.c
-index e05e824cd4d1..47c9dc98419e 100644
---- a/drivers/usb/storage/sddr55.c
-+++ b/drivers/usb/storage/sddr55.c
-@@ -119,6 +119,17 @@ sddr55_bulk_transport(struct us_data *us, int direction,
- 	return usb_stor_bulk_transfer_buf(us, pipe, data, len, NULL);
+I used Claude for a lot of this (finding it, the patch, testing). I have a
+reproducer and will send it to the maintainers off-list.
+
+ net/vmw_vsock/af_vsock.c | 51 +++++++++++++++++++++++++---------------
+ 1 file changed, 32 insertions(+), 19 deletions(-)
+
+diff --git a/net/vmw_vsock/af_vsock.c b/net/vmw_vsock/af_vsock.c
+index 4d37980..6455707 100644
+--- a/net/vmw_vsock/af_vsock.c
++++ b/net/vmw_vsock/af_vsock.c
+@@ -575,6 +575,27 @@ static void vsock_deassign_transport(struct vsock_sock *vsk)
+ 	vsk->transport = NULL;
  }
  
-+static void sddr55_free_map(struct sddr55_card_info *info)
++/* Drop the transport left by an earlier connect() so the socket can be reused.
++ * The binding is kept. Must be called with the sock lock held.
++ */
++static void vsock_drop_transport(struct vsock_sock *vsk)
 +{
-+	kfree(info->lba_to_pba);
-+	kfree(info->pba_to_lba);
-+	info->lba_to_pba = NULL;
-+	info->pba_to_lba = NULL;
-+	info->capacity = 0;
-+	info->max_log_blks = 0;
-+	info->force_read_only = 0;
++	struct sock *sk = sk_vsock(vsk);
++
++	if (!vsk->transport)
++		return;
++
++	vsk->transport->release(vsk);
++	vsock_deassign_transport(vsk);
++
++	/* transport's release() and destruct() can touch some socket state,
++	 * let's reset these fields to have a clean state.
++	 */
++	sock_reset_flag(sk, SOCK_DONE);
++	sk->sk_state = TCP_CLOSE;
++	WRITE_ONCE(vsk->peer_shutdown, 0);
 +}
 +
- /*
-  * check if card inserted, if there is, update read_only status
-  * return non zero if no card
-@@ -151,13 +162,9 @@ static int sddr55_status(struct us_data *us)
- 	/* expect to get short transfer if no card fitted */
- 	if (result == USB_STOR_XFER_SHORT || result == USB_STOR_XFER_STALLED) {
- 		/* had a short transfer, no card inserted, free map memory */
--		kfree(info->lba_to_pba);
--		kfree(info->pba_to_lba);
--		info->lba_to_pba = NULL;
--		info->pba_to_lba = NULL;
-+		sddr55_free_map(info);
+ /* Assign a transport to a socket and call the .init transport callback.
+  *
+  * Note: for connection oriented socket this must be called when vsk->remote_addr
+@@ -663,25 +684,11 @@ int vsock_assign_transport(struct vsock_sock *vsk, struct vsock_sock *psk)
+ 	 */
+ 	mutex_unlock(&vsock_register_mutex);
  
- 		info->fatal_error = 0;
--		info->force_read_only = 0;
+-	if (vsk->transport) {
+-		/* transport->release() must be called with sock lock acquired.
+-		 * This path can only be taken during vsock_connect(), where we
+-		 * have already held the sock lock. In the other cases, this
+-		 * function is called on a new socket which is not assigned to
+-		 * any transport.
+-		 */
+-		vsk->transport->release(vsk);
+-		vsock_deassign_transport(vsk);
+-
+-		/* transport's release() and destruct() can touch some socket
+-		 * state, since we are reassigning the socket to a new transport
+-		 * during vsock_connect(), let's reset these fields to have a
+-		 * clean state.
+-		 */
+-		sock_reset_flag(sk, SOCK_DONE);
+-		sk->sk_state = TCP_CLOSE;
+-		WRITE_ONCE(vsk->peer_shutdown, 0);
+-	}
++	/* This path can only be taken during vsock_connect(), where we have
++	 * already held the sock lock. In the other cases, this function is
++	 * called on a new socket which is not assigned to any transport.
++	 */
++	vsock_drop_transport(vsk);
  
- 		set_sense_info (2, 0x3a, 0);	/* not ready, medium not present */
- 		return USB_STOR_TRANSPORT_FAILED;
-@@ -637,6 +644,7 @@ static unsigned long sddr55_get_capacity(struct us_data *us) {
- 		return 0x08000000;
- 
- 	default: // unknown
-+		sddr55_free_map(info);
- 		return 0;
- 
+ 	if (sk->sk_type == SOCK_SEQPACKET) {
+ 		if (!new_transport->seqpacket_allow ||
+@@ -1994,6 +2001,12 @@ static int vsock_listen(struct socket *sock, int backlog)
+ 		goto out;
  	}
-@@ -871,6 +879,7 @@ static int sddr55_transport(struct scsi_cmnd *srb, struct us_data *us)
- 			return USB_STOR_TRANSPORT_FAILED;
- 		}
  
-+		sddr55_free_map(info);
- 		info->capacity = capacity;
++	/* A failed connect() leaves its transport assigned. Listeners must not
++	 * have one: packets for them can arrive from any transport, which would
++	 * then misinterpret vsk->trans.
++	 */
++	vsock_drop_transport(vsk);
++
+ 	sk->sk_max_ack_backlog = backlog;
+ 	sk->sk_state = TCP_LISTEN;
  
- 		/*
-@@ -892,7 +901,11 @@ static int sddr55_transport(struct scsi_cmnd *srb, struct us_data *us)
- 		((__be32 *) ptr)[1] = cpu_to_be32(PAGESIZE);
- 		usb_stor_set_xfer_buf(ptr, 8, srb);
- 
--		sddr55_read_map(us);
-+		if (sddr55_read_map(us)) {
-+			sddr55_free_map(info);
-+			set_sense_info(3, 0x11, 0);	/* unrecovered read error */
-+			return USB_STOR_TRANSPORT_FAILED;
-+		}
- 
- 		return USB_STOR_TRANSPORT_GOOD;
- 	}
-
----
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
-change-id: 20261229-kbug-v019-d89aa08d574b
-
-Best regards,
---  
-Weidong Wang <weidongw@illinois.edu>
-
+-- 
+2.50.1 (Apple Git-155)
 
