@@ -1,121 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.149
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798647324;
-	b=Sis1vgKSmjmQ0YCaNPs2Eeb/8HWyAOJPEU/4/Oqd9WNq254q2c4Q4fQLiHg3KdayyQDL
-	 zgzoN94/BxQalLZ6ZlJpz9UP4YAaKtk6btCcBCKT+VQFcdIhAxP2cjZzZ+4IE1Cq66v0u
-	 n9G0bTIA60+bKVn8+ERCLfNsIsbuKXVVeEfd6+jzo4rXbj/zE5FBCgLVfjJHnWahrq18T
-	 bOPqs2bGfxqei1BWlWR8a7hoe3fWPAfg12qfPd9HBbTcbrUyBksn860+gCCgpXLv7/Mo1
-	 FIYDQ5odeb6m5U4PLzFWzkRJXCF21bbLxjtq7Kr8gi8/ftDNyBCbIv3flBiNQqIBBgw==
+	t=1798647371;
+	b=Ma1W7Wu+37/71gLr8TWT/2FWNSr3+BJtMMO4JKsUZMBPTODAI2IayaJvf7nP1FkGgnYE
+	 o3tP9ocbaBKLLlSFKDDmUhKlFZ019CzRP5csozWiXz2NXD6pUEBeptkrzjUibFSVuLoaJ
+	 XZP/sL2mlQgQ/hYgLx3R2O+Io2lWg0+jxtsVrwGW+QsP1gU9SZqVma0aPaZvBdtOeY2Gu
+	 5IB9KAoP9m3muZ1uQ+fY6oCJ8N8Obpd+iXYsDUWNTJcbgQLjZ/eHNAewqbzK4xPRZDYC1
+	 8k7udpo5s+1q9ObNpXxyH5qcVxIv9es4nbU43bAzusenXGdnAlgAb6zy2Emyrf3W/GA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798647324;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=qw0v7hZFPRuDrgNG64TJaWGcBXyTRCu+/RAYjEpfUl0=;
-	b=ajiZnQflZZ4qvn8RwAiQTCZk9iRiTo4MaEaCmxlfzyLObn8TG3kWVcY4SMM8+Hg5rS6F
-	 IZKZHx5M2hkjA6gPkKm9LYqGNfgNCJSOT2N6RLnpbD3PgEfOvasFpftaz7AO93Sgj6FLP
-	 RNUuzuHMeMsDZiBf/Gk08CmCEQJjMDblGKN7j+/fqpGiihqXKHgMandR70HJTnlpsGuv/
-	 eR6WkT06JABi/IgPt9nCn5fS2dyF7Mg1/wiN0i4r/uyFk4k8Syw/ongFU9P7pRX6f2sXk
-	 4SdwI43Un3+zWK1uhfQL/9hIKJ+cQPeH7lkWxvhtXsnHO9GpltvVA1siQfTzq/IPVSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798647371;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Content-Language:To:Cc:From:Subject:Autocrypt:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=fXwhFHgLNZdpsPrC6MNnpGbXUi9SqLXbyl0fkjmYEcw=;
+	b=V/B54kzlvPPr5U6IyGoy7BrTRucgtziwYZTa0bl06Tw775/VS7asHiBbeska32Bk+zZ/
+	 Mh5Mcl6P8TmwepLFivBMcRZEh/Ib5jcPaZRSbFiDAs4PDs4Q95gb7Ue7w2fKjyfj0OpYG
+	 9sHe4tYVq7MBfv6ekJVVwQMlc/tFxdvuwSI5QGM37JbNyKr0AYLIMiWNJ47VZlCIjyawd
+	 b/GUNiwx2/Z7T3jvkSDGCUppPD9wN5iDyAyY19QwG/lKVHxAp2xwGm3BYhAAyRHF2bOv8
+	 SIcnR30+SOgoywssPzbHZaLxWlCxpsKqwj73dgzOssGE6oOSZdX8636CM48reX7sBew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fastmail.org;
-	spf=pass smtp.mailfrom=fastmail.org;
-	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=C8NEB2kc;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=IrG02+sa;
-	arc=none smtp.remote-ip=103.168.172.149
-Received: from fout-a6-smtp.messagingengine.com (fout-a6-smtp.messagingengine.com [103.168.172.149])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=northflank.com;
+	spf=pass smtp.mailfrom=northflank.com;
+	dkim=pass header.d=northflank.com header.i=@northflank.com header.a=rsa-sha256 header.s=google header.b=DJ0qwhKm;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9851606A683
-	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 16:15:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9851606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61832606A31F
+	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 16:16:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61832606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=northflank.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=northflank.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=C8NEB2kc;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=IrG02+sa
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfout.phl.internal (Postfix) with ESMTP id 03DA6EC0482
-	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 11:15:23 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-10.internal (MEProxy); Wed, 30 Dec 2026 11:15:23 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.org; h=
-	cc:cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
-	:to; s=fm1; t=1798647322; x=1798733722; bh=qw0v7hZFPRuDrgNG64TJa
-	WGcBXyTRCu+/RAYjEpfUl0=; b=C8NEB2kcEcIRculrnfe2JzkkctAROyYpZu6mg
-	OZYlDhFm2sYAaDtKtRo179TGKVFQ0mWyLFoYh0arhe8SKSeo5CsTnYcaF42omACm
-	Ec4rFHYuK66SWUfgeXLbM/0P6up+17kCA5ltzAtEERZF5gVCnEEI/i8cL2aBWu3d
-	lCgE9TREHnnEwRZ2/wrZ/tM7jmpIR1JeGNJ2WKWttYOj7WM7EF7BcjV1UKV4n39u
-	dYhRpVlzpkzIDYoGTJLgotW4bYUzr2iyg1iKx6InL5AedmRE5wI/PRrqbw/et6LC
-	ktjrFwUHyqmAehnk5diMWcKF8xmORnOsRq/Whs75ABSpnLN1A==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1798647322; x=1798733722; bh=qw0v7hZFPRuDrgNG64TJaWGcBXyTRCu+/RA
-	YjEpfUl0=; b=IrG02+sasA9rNrDKQkehhJAg0NQZxgbhVMPXOzGZEofXXQlG8ol
-	vlniXXaxxr2WP0TgJZp2miKCABy2zeBD93BNAiv/6cmXxIu3rwMLW2q5Y41utAGp
-	fqre23Ax+VGMbAFSMloAQNtkNU9O80lOtOLHpVfKQquoTqkRUJbGQmh5yw0ncwk2
-	dM0BQVAngM4EkWYmU8E+QFVJNaco1FhIb+hkmMDomyXZuP8C8zUjzlLdaUuNsGr8
-	i0QwK1c7dadatnsLR/TAJwIcCqFnym7d5a+5KI0Wiq6XVl2URvj3oPdE1MNe5CrC
-	I++6BkQrFGqPve4l3oPHRGYMJQQUN3bEPGw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=fastmail.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1798647322; d=fastmail.org;
-	mf=PGljYkBmYXN0bWFpbC5vcmc+;
-	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:Dvr7P3yFCL7T5+6j5sAg55wnnmx92MTswzEiC4SvAzt03NC
-	HpJQUw8wUA0sNfRFjp9I2wxri7H05vtqWjOfk8THwdSvCVbZ7x7JduVQR1/xCNVj
-	yPquvn1DoUZx+gxDtua2huKMuWiE1RAjT5XRmQ8TErNQpuLyQtAxmTmgn2knnv5y
-	P77g4snVVpEmre6bPc5uP4thHe17ONtc0YPmaIG/meKB8baVPjHu62yIeR2NXmA/
-	TdQ7fzAQxyB1fMX6FG7hy89MdEO0BIevsmZNTUETBI27veFFa+x+44WIw5c6IxEQ
-	jB06FzfV0vMOm0KQx8Zp3XeqE7fFCa6bbMgmyLw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=9;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:ovxlJnavHDNFfQ0E7iW9vWZfXmCSE6QiFlfTpCXqaQc=:OgvtWJBivxN8nPy8WHyC+jDXCS0HUfcY0d+SDR/r0Kw=;
-X-ME-Sender: <xms:GS41a7iCXxkF2y_reeGiwveRgY3o9XzbARuuu5hhECI2xaAitBlKgw>
-    <xme:GS41a4tmaz0KO_cUuyAGdmE9nO56PBoyFQGVvJT7uxKoQBT9BLwRcHOjhkW-Sve3_
-    SWDybhGzjaIWXyOiUWp5KcQUDD0L48-TTt-o49dRhkJTycWehLnHw6M>
-X-ME-Received: <xmr:GS41a5RftP5Ifh9D25tQ0DXRVArYCR61RRWoVLuy6TolQRjovyPJ9ilizkGFALZU>
-X-ME-Proxy-Cause: dmFkZTEknIHnuYPB1Eu4a4+JVYXxfqeYwXnnHw2f0RQu9ZEhnCdH+4st/x2pxKgGEEiyoO
-    lbm3xWG5kWKlaHjaZaBX/l5QNjnN8/J3Tcyx1+Vcd8pfrHC1D/bG2++MiDuYtkOXPzwD+u
-    fxT6kS/QmIWHl+wVzbFs9+tR3/hb6X6yat9+fJrcRScPAsHxLXoKCz7y6InXPjbmcrbVPm
-    4+vDzcY2rVVC8xmNbnyQm1UnEOPjHfllkr+xHp4SLru1qvQ6CdgEKP4nSKwWpgyvhUSLe6
-    C9qgMB4Qs9/PKJDudoUlhAicLyK8RTwMNc3cQV7D0tB4m5fsZGBs8UyxNxVHwgxdxvNKT/
-    L/K9L9VbD1g4uD/BCZTScR5TKAR9JdEDnCgQiW3muh2vILvpeJfu7c4DXr8S5Ml3W2OEWb
-    ftRiCZn9UFIOULZJSQHSe/iFiDWJGV7PiSLlh2x9dVH/VGQDUmJn3RHApU6B0US/Y59BMA
-    ts5RcJwYmjFpUWwL/N1oImsAg/5cpWNCwAcGkzELWD1kJT17f3AgR9Mq/5W2EXerjtZ4RV
-    AHj6NoAhmC4f8gafvuuOyhhk8F21IpjEmUaB/diFePyBoSlbJdti5/sOCcbNxp2MQxbPZL
-    iUOo14bQyoXzeoGDCyJkaT2hKxcQhhnduHVUNOLoAGTJGJeyk5v15TTJ78wg
-X-ME-Proxy: <xmx:GS41a80JaUdgxVeqYJPu5iYPgP3psoQGypVuVjcx6CAsPowxfvrFRQ>
-    <xmx:GS41a-u1XQn5qTSi5KcQR6t1oYR0Q_Re5H5Yno0jaHpQV1ryPPXg2g>
-    <xmx:GS41ayiSZDtLRfxCWRR1DrOIFz6IOWPbpA-F3pWOTAGRKlZDe8YCnA>
-    <xmx:GS41a__ojqVxL0g7GG35aulg-DrKu2i1Y2pQw6IKo0Hkwd-6BVkJcw>
-    <xmx:Gi41aylu7EzcJUiI-_VQa0KXP0NL27_IDHGihFTFVKwMQtvDBo8l-OQ4>
-Feedback-ID: ib53e4b78:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 30 Dec 2026 11:15:20 -0500 (EST)
-From: Ian Bridges <icb@fastmail.org>
-To: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Tom Talpey <tom@talpey.com>,
-	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
-	linux-cifs@vger.kernel.org,
-	Ian Bridges <icb@fastmail.org>,
-	stable@vger.kernel.org
-Subject: [PATCH] ksmbd: honour write-through for a named stream
-Date: Wed, 30 Dec 2026 10:15:08 -0600
-Message-ID: <20261230161508.774554-1-icb@fastmail.org>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key, unprotected) header.d=northflank.com header.i=@northflank.com header.a=rsa-sha256 header.s=google header.b=DJ0qwhKm
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4f16b711e33so2072381f8f.2
+        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 08:16:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=northflank.com; s=google; t=1798647370; x=1799252170; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:autocrypt:subject:from:cc:to
+         :content-language:user-agent:mime-version:date:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=fXwhFHgLNZdpsPrC6MNnpGbXUi9SqLXbyl0fkjmYEcw=;
+        b=DJ0qwhKmduupnheuItPVKiJucCISwQktY/TcI8TfM1eLlr+DjGy7/boSRWxm1kjyZY
+         f+8npkn7qSnqxDvnPRj5AenP1nYk214eHALQf2+iSbNjcrC48xElONc84TYceJf4sxs3
+         aSyKCfQZSdiccUldOkxPg4TeXUCIktODRl4/cGdi7TyJ9eM64rFOQYj6cMmVqs6YUrxY
+         uZlGm9znLredBp1qnfSRRPe/LVIicGx/VNmkdiLBJ/rv9Iasivtx1RLHV5ROHyDaFxU3
+         JX8+aU4whAmyPq7tDS8JzrbQomS9360Py3UU/FZcvTU9zsvfPDaKTOw7Dy+5Q2a51bGS
+         1YJw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798647370; x=1799252170;
+        h=content-transfer-encoding:content-type:autocrypt:subject:from:cc:to
+         :content-language:user-agent:mime-version:date:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=fXwhFHgLNZdpsPrC6MNnpGbXUi9SqLXbyl0fkjmYEcw=;
+        b=0/gBXyqXkmwSRzWkYQRWb+FfchAyPmUXUz7uE6KMfSGem2pW42w+Z6Zm76RTDqK301
+         sLVspifNuU3v0ctLxFk1fsc20A8+Pf/wW/Wk1h7SPKaL2ZSJxSo8jraIYcQDkyd7fdQO
+         9e2qy61aBG2Flw+7EkOH7Vug4CHry6EV8mMsesrI8A+VzDXDSCCoGwIXJeMC+wmHPuIY
+         Jmxrojc61qiuTgqW/8tPoPY8qVTWG7vpQJdW/S6ULqJ/QaCZO5BmIhffZgfA7AsxrDEr
+         T17q8zlTg8DQBCHme9a4sUQX2CJSLXjudAYeV8c02pZtViAtpNq76OPAt7KvLEVi95VK
+         SJfg==
+X-Gm-Message-State: AB4q+uGFeDDSSrJtQSAFX9G7iN7UaishVkra4MTiUOU8oHfBwlPeqn0X
+	QrpFA2QDKTwE9kQeiLCoqs4MvpNdnJggrzkRpmm7F5r93fHEUhZ7PVtjPlwLyMC6nDzifOBIxLj
+	R4J5x4kkmy9QmdY75hgGx9mYGz7CO1eZrqLcRAh//gCzcz8D5XiA9XN/nTgLAZkvoHY6mmp640o
+	3y23ZFxbtLdKEVZ/orCca9fK+EhTPnqNIXjPPtHpuYJgyEnxoO
+X-Gm-Gg: AZFdTZeZjQQRdhRfM5eTwK81ZIVFca8UytMLy4m3zeSEth1+HcT5Tl6WY37PC6XmL/W
+	ByGCKPwzw6U1//kAhq/2J3mLglnqvqtsNT+vowEXb71uXo3rMCN1cTqA2LIw8dCIFyRmCiKzy3R
+	GBgkzgxaePsMEFXxIgabYbdup833jr4pvWe0OgS6k4TzLKrz+KviYL53zjpHDgWFEi3OIgc0Bjt
+	+IHmIr3SRhcqOWyx307iKDgm9z5s+YZwla97MvBMZzDAQ74dSrZKANHnP+Tyq3KrN2LR5+t1l0M
+	e2rpbUtbiNUVON/W/AMwGg28Wy/7+4rkQirC8aPIVon27R+FyAdP+kPkQu8tqLlXmVof3vlbLYr
+	QbnGnAEEuxym7M3kFyr2IanX+QgEcg9vcH9gOi+h/mBmSoeIF/B+3m7dbyOCl44riDoeUzF5cKD
+	kqYbbvBzoyVABXZnzI66WskBSpgxI2fhcffeV/3s+n0UEk/b7CxiTKEpbS+KxHK3yygceS1KsLJ
+	cNIoX7zfmCB7KMkSqYbHb2bI1T2b+EsIcIT2CvsFuGRvKfGlyuVZzC+UP6FbgBcNBPhVTdogDU8
+	WXm/zSOYKRa8ik0lksh1I1Q382ql9DsdG0ZfQ+uuEd9kiYR+549MaIrdiqNgIB+XgLQntFCajkj
+	xOEode7x66yq5jVhv+TmvPUcruw==
+X-Received: by 2002:a05:6000:4201:b0:4ef:6649:4c97 with SMTP id ffacd0b85a97d-4effbcba0d4mr39775662f8f.10.1798647369346;
+        Wed, 30 Dec 2026 08:16:09 -0800 (PST)
+Received: from [100.120.212.1] (201.247.147.34.bc.googleusercontent.com. [34.147.247.201])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff4c22bf5sm60956704f8f.54.2026.12.30.08.16.08
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 30 Dec 2026 08:16:09 -0800 (PST)
+Message-ID: <c1e82356-9e98-4ece-b2f8-f30ccd7a436b@northflank.com>
+Date: Wed, 30 Dec 2026 16:16:08 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -125,51 +92,67 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Content-Language: en-US
+To: stable@vger.kernel.org
+Cc: netdev@vger.kernel.org, gmbnomis@gmail.com, edumazet@google.com,
+ kuba@kernel.org, matttbe@kernel.org
+From: Cameron McDermott <cameron@northflank.com>
+Subject: Please backport 0e24d17bd966 ("tcp: implement RFC 7323 window
+ retraction receiver requirements") to 6.18.y
+Autocrypt: addr=cameron@northflank.com; keydata=
+ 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
+ 4r2oTeBB4iAj79bdrHbupArmuSBRDl75ZOep
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: base64
 
-A write to a named stream ignores SMB2_WRITEFLAG_WRITE_THROUGH. The data
-can be lost in a crash after the client was told that it is on the disk.
-
-A stream is stored in an xattr, so its data is part of the metadata of the
-file. Sync that, but not the data of the file itself, which the client did
-not write. If the sync fails, so does the write. Directories of file
-systems that have no fsync for them are not synced.
-
-Fixes: f44158485826 ("cifsd: add file operations")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ian Bridges <icb@fastmail.org>
----
- fs/smb/server/vfs.c | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
-
-diff --git a/fs/smb/server/vfs.c b/fs/smb/server/vfs.c
-index b700bc6d6ee..b99c62526d2 100644
---- a/fs/smb/server/vfs.c
-+++ b/fs/smb/server/vfs.c
-@@ -583,8 +583,19 @@ int ksmbd_vfs_write(struct ksmbd_work *work, struct ksmbd_file *fp,
- 
- 	if (ksmbd_stream_fd(fp)) {
- 		err = ksmbd_vfs_stream_write(fp, buf, pos, count);
--		if (!err)
--			*written = count;
-+		if (err)
-+			goto out;
-+		*written = count;
-+		/*
-+		 * The stream is part of the metadata, do not wait for all data
-+		 * of the file. Some file systems have no fsync for a directory.
-+		 */
-+		if (sync && filp->f_op->fsync) {
-+			err = vfs_fsync_range(filp, 0, 0, 0);
-+			if (err < 0)
-+				pr_err("fsync failed for filename = %pD, err = %d\n",
-+				       filp, err);
-+		}
- 		goto out;
- 	}
- 
-
-base-commit: 34b91770e8859bfec71f2363fba7af4b71728a2f
--- 
-2.47.3
-
+SGksDQoNClBsZWFzZSBjb25zaWRlciB0aGVzZSBtYWlubGluZSBjb21taXRzIGZvciA2LjE4
+Lnk6DQoNCjBlMjRkMTdiZDk2NiAoInRjcDogaW1wbGVtZW50IFJGQyA3MzIzIHdpbmRvdyBy
+ZXRyYWN0aW9uIHJlY2VpdmVyIA0KcmVxdWlyZW1lbnRzIikNCjgxNzE0Mzc0YTI5YyAoIm1w
+dGNwOiBrZWVwIHJjdl9td25kX3NlcSBpbiBzeW5jIHdpdGggc3ViZmxvdyByY3Zfd25kIikN
+CjkxOTM0ZDQ0NDY4ZCAoInRjcDogcmVmaW5lIHRjcF9zZXF1ZW5jZSgpIGZvciB0aGUgRklO
+IGV4Y2VwdGlvbiIpDQoNCkFmdGVyIG1vdmluZyBDZXBoIHN0b3JhZ2Ugbm9kZXMgZnJvbSA2
+LjEyLjYwIHRvIDYuMTguNzEsIHdlIHNlZSByZXBlYXRlZCANCnJlcGxpY2F0aW9uIHN0YWxs
+cyBiZXR3ZWVuIE9TRHMuIE9uIHRoZSBzdGFsbGVkIGNvbm5lY3Rpb24gd2UgZXhhbWluZWQs
+IA0KYm90aCBlbmRzIGhlbGQgfjQgTUIgb2YgdW5zZW50IG9yIHVuYWNrZWQgZGF0YSBhbmQg
+ZHJvcHBlZCBlYWNoIG90aGVyJ3MgDQpyZXRyYW5zbWl0cywgd2l0aCBCZXlvbmRXaW5kb3cg
+YW5kIFRDUEFDS1NraXBwZWRTZXEgaW5jcmVhc2luZyBvbiBib3RoIA0Kc2lkZXMuIE91ciBt
+b25pdG9yaW5nIHNob3dzIG5vIHN1Y2ggc3RhbGxzIGluIDYwIGRheXMgb24gNi4xMi42MCwg
+YW5kIA0KZG96ZW5zIGluIDYgZGF5cyBvbiA2LjE4LjcxLg0KDQpBbGwgdGhyZWUgYXBwbHkg
+dG8gNi4xOC43MSB3aXRob3V0IGNvbmZsaWN0cy4gV2UgaGF2ZSBydW4gNi4xOC43MSB3aXRo
+IA0KdGhlIGZpcnN0IHR3bzogdGNwX3Jjdl93bmRfc2hyaW5rX2FsbG93ZWQucGt0IHBhc3Nl
+cywgYW5kIGZhaWxzIG9uIHN0b2NrIA0KNi4xOC43MS4gVGhlIHRoaXJkIHdlIGhhdmUgb25s
+eSB0ZXN0LWFwcGxpZWQuDQoNCldlIGhhdmUgbm90IHlldCBjb25maXJtZWQgdGhlIHJlc3Vs
+dCB1bmRlciB0aGUgQ2VwaCB3b3JrbG9hZCwgYW5kIHdpbGwgDQpmb2xsb3cgdXAgd2hlbiB3
+ZSBoYXZlLg0KDQpUaGFua3MsDQpDYW1lcm9uDQo=
