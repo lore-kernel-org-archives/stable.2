@@ -1,58 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798638268;
-	b=DJN9dtWIf8wJsbVMHTOpfH2YAXUMNDQL0n4u0rXO+Iu5PN/ZwfYvsKR//nJ2YX6EN6d4
-	 JTtl5CLK316G6MEpZqF1gu0xXOIoWH23k8xAmH25Tsd+aS+lordeOnurxonkUND958qbo
-	 w5IaJ+JEMJNhXgoVUA3J2dVKo4L99F2w3xhFJLzKb6Pmx+hvb084iSjQ9EK07wshSaFWL
-	 YpFqPJ3p0uXUqTpB7IE1mw94+ADFnDq+A6qbkrCfum79noYAlyUAxopKu9i2ySIphRson
-	 Z1e8HqPZxlrehwvaEnWJhj+ssW/e05CJWznfbPPmk8/L18BPhofErAhqcXm5I3DGeYQ==
+	t=1798638810;
+	b=EFys1eCW3p9YSfaOyuMoLuGE+nfq5E0sUqO4y9McSpS94nyuwQiMQwODPcZgd/yhpQed
+	 lANk3NtD7J4Pq+kPNXscaesEQWreAjtonsj93rQ/88PegjXcDVTh5y1lkuZ0bOby2RyKs
+	 0PYtlfvEW3dPriAHF1Fra6HoX263AoPlETIWvGoldkL+tZNY8tHTC7GzUCxnhiVLR9o4e
+	 XHtUAfO92nxsvI8mzaHE9QOpmn5Ao3uLCscYROWG0UVnEJUxBm/WBPc4jYdB1q1euabp+
+	 Vlq14WV44ujQP1WUdjuXf2ZDUigowDVd9vl0dCJ4Ap8x21/lam+YFlEefBL6TLfFQVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798638268;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=6TuleNOQaz0rw9ZI9pyGPISp+LeCCCUaxfv4ezvZzSA=;
-	b=AoqNtEhWtj9qIgZ1VT1zoS0kZQjNVLvvIUVXR6t2ABB8lgPJhH/sqwCTEdhKMp7RggQg
-	 fttXlswmh27VteNA0Uqnl+fMwW+3xyXIIFQ+bEa5spGfuy42U0ZieM9SBenIP+9F6Xl5S
-	 tSntJI9useFWpQkUq6kKM7Xs52JhOYQOS3FyD5eLii2Z10GfzQQYsZCOY3sKoPYxMQkCQ
-	 H6bIHX/wcshxUIw/Pc9z2Vn9VVU+571wqeiNlvNZTiy5y8gqPdZekigafOmAuJgP1AeLt
-	 BL3hsbFgitXIFQKd4LlWkuAXHqAKsRjFdkXHKiupDoOayNmm7I/eaAD87dE9oLiTQlw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798638810;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=9bUlSZkFAylzP084nvuEJq5ZPbOtGc4Y+4hyKa9T/z0=;
+	b=eazTykUVx+FARPF1GkE5YFNqmBSXl2yyf6CfGOY4nIQiWprgrobAoVPG5nnLUqDep/FK
+	 Y6OhdNhi5dDN7idfDjVkpPSdIgc04M/woXH+eMaX5E44mLuw234AQCI2n/nnZEo18XcLh
+	 uRltdOtmqY2yEs3C7EB+mIDW23hE6itgTrqukTfCNf/EwTX8IhI8x34lp9SIpBrMJA0UX
+	 QT018uTE0NONe8fnVJlgoORtP5Jnl4PKy/sWQjJkkp0oVywBgmKiix+jrEfFKD+ck6key
+	 ALxpdBmkGXBzIK6k7fhD7NxVdNvukqClokNbueuSpcRNuG1GagzN8fr3jDenJRPCZKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cf+Pfj88;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=TTMZ7ltb;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D577F606A689;
-	Wed, 30 Dec 2026 13:44:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56123606A31F;
+	Wed, 30 Dec 2026 13:53:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56123606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cf+Pfj88
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4D1A1F000DA;
-	Wed, 30 Dec 2026 13:44:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798638268;
-	bh=6TuleNOQaz0rw9ZI9pyGPISp+LeCCCUaxfv4ezvZzSA=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Cf+Pfj88o6PAe60MQchHCykSWGqNBVq8QalMM9mri9E4URrFPN+PJj/sgOsRbLLyy
-	 AAgZ2zhSwIJ3YU6mTG3CoQrjQcoCAidIy2heegbwnr4t9/pwqbwmJFBj5C2F/4pbCE
-	 z6k0g+zGpnvZGgeYdQGaJmD5N1NbJY/B12c8u/u1ICOYHcBlcZWLwkRvNODI08jg4j
-	 hPpQl0rtFsKG5WdsguMDRRWtI7VIeHQ8ec+80ww2mWQhvYmoQM3DJbsfq5Gdh/5Ldi
-	 Sa7I/6uU8h6eMkMLeM1xaR2E/L5NUx/pCOYe8QhdeCxhBMRWByjR6pwk7xAXmgaPpO
-	 fOan7yFooKXZw==
-From: Sasha Levin <sashal@kernel.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Neill Kapron <nkapron@google.com>
-Cc: linux-usb@vger.kernel.org,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Sasha Levin <sashal@kernel.org>,
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=TTMZ7ltb
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=9b
+	UlSZkFAylzP084nvuEJq5ZPbOtGc4Y+4hyKa9T/z0=; b=TTMZ7ltbasMZ9OqEvX
+	R49qm9vMxT8VOJZspbxebLREcVEfB/RdULnwzNX9OP78lXjpSfHxzXiYJHE9QbXJ
+	L6EwI9O6Uy2DO+csIvNGM2yvIPccmDKYXscUEv7bY+4soRY8KOx8xasFrqarJVZ1
+	kuAVTYueQvh5XzjbJIXbFD9Es=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wAX386ZDDVrFXWCSA--.59937S2;
+	Wed, 30 Dec 2026 21:52:26 +0800 (CST)
+From: Junlin Li <junlin_0118@163.com>
+To: David Woodhouse <dwmw2@infradead.org>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Will Deacon <will@kernel.org>
+Cc: Robin Murphy <robin.murphy@arm.com>,
+	iommu@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 2/2] usb: gadget: udc: fix use-after-free in the usb_ep_queue() trace event
-Date: Wed, 30 Dec 2026 08:44:25 -0500
-Message-ID: <20261230134425.2400344-2-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261230134425.2400344-1-sashal@kernel.org>
-References: <20261230134425.2400344-1-sashal@kernel.org>
+Subject: [PATCH] iommu/vt-d: avoid overwriting cap in alloc_iommu_pmu()
+Date: Wed, 30 Dec 2026 21:52:23 +0800
+Message-ID: <20261230135223.2650060-1-junlin_0118@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,119 +65,70 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wAX386ZDDVrFXWCSA--.59937S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Cr1rWrWkXryfGw1DuryrXrb_yoW5JF15pF
+	1UGayY9w4fJr4fu3ZxJ3W0vFyY934kZayqgFy3K3yDXF4UGry3uasxKryrtFy7C3y8J347
+	tw15XFZrCa4DArJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jKdgAUUUUU=
+X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC9xpR5Gs1DJrxMwAA3S
 
-usb_ep_queue() reads the request for its trace event after the UDC's
-->queue() has returned. The request can have completed by then, and some
-completion handlers free it, for example those of gadgetfs AIO and f_eem.
-With the event gadget:usb_ep_queue enabled, AIO writes to a gadgetfs
-endpoint on dummy_hcd give:
+alloc_iommu_pmu() bounds its inner loop with iommu_cntrcap_egcnt(cap),
+using CNTRCAP for counter i. Each iteration overwrites cap with that
+entry's CNTREVCAP register. Both iommu_cntrcap_egcnt() and
+iommu_event_group() read bits [31:28]. Later iterations compare j
+against the previous entry's event group index instead of egcnt.
 
-  BUG: KASAN: slab-use-after-free in trace_event_raw_event_udc_log_req+0x420/0x5a0
-  Read of size 4 at addr ff1100011278ed20 by task python3/415
-  Call Trace:
-   trace_event_raw_event_udc_log_req+0x420/0x5a0
-   usb_ep_queue+0x1fe/0x220
-   ep_aio+0x34e/0x6b0
-   ep_write_iter+0x29a/0x490
-   aio_write+0x40d/0x5c0
-  [...]
-  Freed by task 0:
-   kfree+0x165/0x500
-   ep_aio_complete+0x389/0x4f0
-   dummy_timer+0x1cc7/0x3e30
+Even on spec-compliant hardware with egcnt >= 2, this breaks the loop
+bound. It stops early and drops event capabilities when the group index
+is <= j, or reads past the counter's CNTREVCAP registers when the index
+exceeds egcnt.
 
-Here the timer of dummy_hcd completed the request. gadgetfs can hit this
-since commit 4ea75eeaf4e5 ("USB: gadgetfs: Fix races and locking in
-asynchronous I/O"), which stopped holding dev->lock across the call. f_eem
-can hit it without that commit.
+Read CNTREVCAP into a separate local so cap keeps CNTRCAP across the
+loop. Warn once and skip any entry with eg >= iommu_pmu->num_eg before
+indexing cntr_evcap[i] and evcap.
 
-If the event is enabled, copy the request before it is queued and log the
-copy. The event then shows the request as it was submitted: status and
-actual can be left over from its last use, and num_mapped_sgs is from
-before the UDC maps the request. The event of
-usb_gadget_giveback_request() has the final status and actual.
+Found by LLM-assisted static analysis.
+Compile-tested only on x86_64; not tested on real hardware.
 
-usb_ep_dequeue() also logs after the UDC's operation. I found no
-completion handler that frees the request there, except that of gadgetfs
-AIO before the commit above. A copy made before the call would read the
-request while the UDC can still write to it, and would not show that it
-was cancelled, so leave it as it is.
-
-Found while analysing a report from slockdep, a static lock-order checker.
-
-Fixes: 5e42d710a108 ("usb: gadget: add tracepoints to the gadget API")
-Cc: stable@vger.kernel.org # 6.12.x
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: a6a5006dad57 ("iommu/vt-d: Retrieve IOMMU perfmon capability information")
+Cc: stable@vger.kernel.org
+Signed-off-by: Junlin Li <junlin_0118@163.com>
 ---
- drivers/usb/gadget/udc/core.c | 47 ++++++++++++++++++++++++-----------
- 1 file changed, 33 insertions(+), 14 deletions(-)
+ drivers/iommu/intel/perfmon.c | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/usb/gadget/udc/core.c b/drivers/usb/gadget/udc/core.c
-index e6e8583077b29..7e93b3947268f 100644
---- a/drivers/usb/gadget/udc/core.c
-+++ b/drivers/usb/gadget/udc/core.c
-@@ -224,6 +224,36 @@ void usb_ep_free_request(struct usb_ep *ep,
- }
- EXPORT_SYMBOL_GPL(usb_ep_free_request);
+diff --git a/drivers/iommu/intel/perfmon.c b/drivers/iommu/intel/perfmon.c
+index e40ed25..8d8c380 100644
+--- a/drivers/iommu/intel/perfmon.c
++++ b/drivers/iommu/intel/perfmon.c
+@@ -675,15 +675,23 @@ int alloc_iommu_pmu(struct intel_iommu *iommu)
  
-+static int __usb_ep_queue(struct usb_ep *ep, struct usb_request *req,
-+			  gfp_t gfp_flags)
-+{
-+	if (!ep->enabled && ep->address) {
-+		pr_debug("USB gadget: queue request to disabled ep 0x%x (%s)\n",
-+			 ep->address, ep->name);
-+		return -ESHUTDOWN;
-+	}
+ 		/* Override with per-counter event capabilities */
+ 		for (j = 0; j < iommu_cntrcap_egcnt(cap); j++) {
+-			cap = readl(iommu_pmu->cfg_reg + i * IOMMU_PMU_CFG_OFFSET +
+-				    IOMMU_PMU_CFG_CNTREVCAP_OFFSET +
+-				    (j * IOMMU_PMU_OFF_REGS_STEP));
+-			iommu_pmu->cntr_evcap[i][iommu_event_group(cap)] = iommu_event_select(cap);
++			u32 evcap, eg;
 +
-+	return ep->ops->queue(ep, req, gfp_flags);
-+}
-+
-+/*
-+ * The completion handler can free the request before the trace event reads it,
-+ * so log a copy. This is a separate function to keep the copy off the stack
-+ * when the event is disabled.
-+ */
-+static noinline int usb_ep_queue_traced(struct usb_ep *ep,
-+					struct usb_request *req,
-+					gfp_t gfp_flags)
-+{
-+	struct usb_request copy = *req;
-+	int ret;
-+
-+	ret = __usb_ep_queue(ep, req, gfp_flags);
-+	trace_usb_ep_queue(ep, req, ret, &copy);
-+
-+	return ret;
-+}
-+
- /**
-  * usb_ep_queue - queues (submits) an I/O request to an endpoint.
-  * @ep:the endpoint associated with the request
-@@ -295,21 +325,10 @@ EXPORT_SYMBOL_GPL(usb_ep_free_request);
- int usb_ep_queue(struct usb_ep *ep,
- 			       struct usb_request *req, gfp_t gfp_flags)
- {
--	int ret = 0;
-+	if (trace_usb_ep_queue_enabled() && req)
-+		return usb_ep_queue_traced(ep, req, gfp_flags);
++			evcap = readl(iommu_pmu->cfg_reg + i * IOMMU_PMU_CFG_OFFSET +
++				      IOMMU_PMU_CFG_CNTREVCAP_OFFSET +
++				      (j * IOMMU_PMU_OFF_REGS_STEP));
++			eg = iommu_event_group(evcap);
++			if (eg >= iommu_pmu->num_eg) {
++				pr_warn_once("IOMMU PMU counter %d event group %u >= num_eg %u, ignoring\n",
++					     i, eg, iommu_pmu->num_eg);
++				continue;
++			}
++			iommu_pmu->cntr_evcap[i][eg] = iommu_event_select(evcap);
+ 			/*
+ 			 * Some events may only be supported by a specific counter.
+ 			 * Track them in the evcap as well.
+ 			 */
+-			iommu_pmu->evcap[iommu_event_group(cap)] |= iommu_event_select(cap);
++			iommu_pmu->evcap[eg] |= iommu_event_select(evcap);
+ 		}
+ 	}
  
--	if (!ep->enabled && ep->address) {
--		pr_debug("USB gadget: queue request to disabled ep 0x%x (%s)\n",
--				 ep->address, ep->name);
--		ret = -ESHUTDOWN;
--		goto out;
--	}
--
--	ret = ep->ops->queue(ep, req, gfp_flags);
--
--out:
--	trace_usb_ep_queue(ep, req, ret, req);
--
--	return ret;
-+	return __usb_ep_queue(ep, req, gfp_flags);
- }
- EXPORT_SYMBOL_GPL(usb_ep_queue);
- 
--- 
-2.53.0
+base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
 
