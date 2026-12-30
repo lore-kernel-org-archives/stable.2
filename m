@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798642059;
-	b=N31qnWILx9H2uaCFJPgVLNEVvA5/QjZPl7i4aVBbTSNKHRuDAlghNb9GXiyO4E0MV4it
-	 2LsyaT+37zTATtXESIWviKwH+hBTGeDEl9jMKKYYvjrmJE/6aD+unjZ6DbnYFEwGwImo5
-	 mPkLsIadcLPaGHPq47pNjAZ8PVg0NxzZ4AoXJIpXkvx5qd3wJeJE0ovzKLfEgwxiqkDge
-	 6/rbZ8V3OXx0KswrE82cnFuobExY0klChOnY7COOhMHoFJh1sDzFHJXMps277rpLWy/4E
-	 sRzTG9F+GlzuMjxIdPwKO6gGNXPd6thsCl0Z8NOTfUhaFLQUBlgI9uN7Vc32ytGIpvg==
+	t=1798642085;
+	b=NDNZMFHc6A37AtuoeieKTpFedR7etjD1okHCdMRDV3GOrSHOljMvd8b55+OXs+qeLe98
+	 o9hr88CPXT/3TIYbxmxtSM03aD6Vf4XNkCboBSVXtWiLYoHUJAtCNeoF5fCCHSbC8ZxP7
+	 Y3xFZWV5DOBzFYjJIqvjUriKiWXD5L1qYCUDMa2IU+zSjziKzionXyiWjpaPnBak3UyZe
+	 yBF/9M67tC7UWFJY9EIZ3KZJgQxXwTokAnqGKJjtni4Wa6oggDPIhRbrAEpsTQ0fK2HiX
+	 swj+79EQDNZmn4yL4O8VDJu463wE0g0cQyPkrJ5ZbUa028n/tCeE3z66gfuTphudyAw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798642059;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798642085;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=VXdkTBz892zNTRDWZrzp6zf+CIoADf1b9tkaSE/DCF0=;
-	b=RmCgqXxzoIqFU+OzjSiPiR9HaDm1zg2BXZEVc3+iKdbKIdf3ytuzL5wncOlk9Xj9Q+q/
-	 7rygN5yRZd+N3MDIbyIb2MpN9L4MbYfzJIxdMQvIi41ReyijGfuiTLkYYQLV7WD4YeZFP
-	 AUUDcQJUrtUN50Gozh/7QJ+lzGKcBSfF6aCGR02UFaPYLvRHmrC9KxqvET31yTJNwfcWo
-	 ptVYcnLNvg4n54cerzLrfPRvgvFT/NdbpxQ/tMBZz+6Yp+ZD8VeNeVPRPbcwmaD3kMzwH
-	 n1uAlZSbLsjaLwsjklPh8ZQug7eToyQ339Xun4GFZm7tSi3o2HN4RFFRNEmu0RKDSQA==
+	bh=F0AXXoJSMjt8zEUrR6c7r7WNDHrXC18fFbjbIxhwPzs=;
+	b=0Aw6wH+6pMz4Hx2e54kQgaVXGT27+l4OyXYQjjDFMky3NoHFGfFpN4W2zbYuig91eWOS
+	 MipfbrBDfYxJJBcc+fUlBzQ/jF2AJ1KH/YyBRyN+LAJCL9KYfA9GIbo1Z3PRXl7Sypt6q
+	 UhNTlY+KGE8Y8cd0WORAqxq1V3MXr6Irfu5GcjpUWbxeHmOxwcPtLyP6CGEo7+UxVWuIS
+	 l7z1UpyJFdrhCsRA43z1bepSkYXk2vv2q2vkCRhciqMxYkjGwkSLX+YJLmu1A6mQaOPWP
+	 7qe9RTh0rMIy6NQjubpZcUw3g2+pdQKiEazHi0W0HRTZYfCYXMBu0YuHR3dzv+BO63w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mqpu5JmB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HYCe8VpM;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 415D1606A31F;
-	Wed, 30 Dec 2026 14:47:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 199DB606A685
+	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 14:48:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mqpu5JmB
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HYCe8VpM
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798642058;
-	b=qeq+Kn0n77qxexT2wkxzAHVApzWicG6K+vuFbdlnr1p6UzFNPNW2GipKGoYdTDLCtx33
-	 CKnRNq26dXjkSBj+tD389zJG1e5Dg3NJ3kBHNZgO7bvaVReRXiiIat0ZcgVoEd60pKpT6
-	 Md4Vwplw088/ZHuTWhPEpf4Fa0R4O58fR/o3gHnQ+fSflCm0B0wR58Z6S6og9BQnZgvXH
-	 CqNCZYRvGBTA0Ni6iEwUYhNJUPveDwlixIxemBaOIyBJNb9FtG/qCSdPHd2VBUadT7O69
-	 BFLAZ4qPDq9R91pPuLZSWwlejElnSnv8M9idRXbU916i8KkXoykCkPwUBY/erXVHGNg==
+	t=1798642084;
+	b=L3dL0nJ4yI03tORAaex3mNUM/QF/qxeFMy6v8Uo8nvC3TvzwvZJbjfCmSXaAuGKHfYTf
+	 XBUuJ5wjPXrTgmD+yecYqXl2epuqLGr9TtMpkbRfybvBlGe/sjBVeCZj8IL56uXgWpzq7
+	 T3c5CYjPTSSdQ8z7/2SdWGeTfvsaGa4HRjTnXtodnQwd0vFbNestt46cznAgV3YduTSlZ
+	 M/sAQY1YJHplyswuMc6fHQpjOk5A+4jO09V6aVGD4luwfEut2Hrnd/0ZESlamG8JmsBU5
+	 RbUxIWX7x/ThONuF9PUL38OTHfX4X5AzSNRi1S1Ja3zdApNL+kfIjyIAU5ibulxME0A==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798642058;
+	c=relaxed/relaxed; t=1798642084;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=VXdkTBz892zNTRDWZrzp6zf+CIoADf1b9tkaSE/DCF0=;
-	b=DzfjNv1kzdyKjomnnbl/W82imx4rPX3vsRrISAUIS25XSSH/wbtKF7RZu3y0xqRbXeBd
-	 u5b8OPeRnEydcqmsdMZcLVB1dba17UxNNrN/+L9fYeVPPIKNNITbys9RkTvEE//ncZAjs
-	 BuiJMDdfNfb2nKOPkyBxxDmyPrCSfYBltA8TsrUKbOjigAeSQmsWsI5VEgQac3QtLMeq7
-	 P25e13XJ36I18h/OHpTg5BrDkTYtsOVebDRKzcqRRUei5hG1y9S/DbtdMDtfATAq0pHmu
-	 9KFKcGP9lQRQQ6vYCOuBL+inxyAlCJYa9uMec56PZZh19olABgwjkTPNFkL/8MRudww==
+	bh=F0AXXoJSMjt8zEUrR6c7r7WNDHrXC18fFbjbIxhwPzs=;
+	b=sX/9mnTFkukQr/uaU7MUfCLujeEBZ/cTwyHS7fCKuQV6CZQC/2d6a7Z0LidpBGRdvgY7
+	 dm+1JOeQdMChiRFzouf5Zv3GjxfZi1y9AILYP+/wsvpX5dSVIk8vcaYMMzY1o+os8Cn1f
+	 BPutEChXtbjE+rcwk37kHVTm6WIXeE2DYA4hNZImDPC7aR1w+hZowTUjBPRbDRXQh3hf9
+	 zug+NmdxXvJsi5acKt6tFzo7ovVbMfGpjtnO/WboyhEBvutPT7IypW5DUgG/dVljIQD/X
+	 0ljs7E6kVE6O81Yx652fK9r3a1si//6bdwEngZjjX+Ywnsvc/N1eNiCaYgwc4VJJ9hg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 18D641F000D9;
-	Wed, 30 Dec 2026 14:47:38 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 3D3AB1F000DD;
+	Wed, 30 Dec 2026 14:48:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798642058;
-	bh=VXdkTBz892zNTRDWZrzp6zf+CIoADf1b9tkaSE/DCF0=;
+	s=k20260515; t=1798642084;
+	bh=F0AXXoJSMjt8zEUrR6c7r7WNDHrXC18fFbjbIxhwPzs=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=mqpu5JmB9hVs5dwSFiBlEOlXrqOZLU0Dq6c/EzNQJFrSUpzrLD92ctvrFc8b0BMKX
-	 5rNl+LNwzVu8IVF6Q72FhBrJyPepXCPPMl0achvaMuVT0nWeHvcv0S3rSiXuDC/WtD
-	 /M4SFSDYcQyxwZSuMjXXyJP7UNp0Mx1t5Q9hoAMbnNc0zHSDeaJryhB5elmiEmfCe3
-	 XKyODFPdT9WdtoOGVonLmx9jhUucj6fdkprsAd+iHd/aJHuRb8AZbVb4PX0ij9Qont
-	 3dZxELWKUQ/mQj7kp8OkCGIv95B2XX6tj13Z+5YL4QEFPhWzHER0WvOlC3JgLnH7q1
-	 21fqtCPK/fJbw==
+	b=HYCe8VpMul/Y5AZZtJ5XfDnFgSTfs7gB0HNSyjAOKr0wGYStp38cM2q3fylpkLfON
+	 OtRDSRdgRFeJ/hjbkxdG77EoSYyuArC5480BNKR7nhAmWA9J47zSZDXYFbRv79XE3T
+	 u2k4Yj/7KyEZNHKetcBSUcWi0D9yJ8UNbS1wYIaR05op1vDLjCLi2cCbpyjlrHdOql
+	 z6qKpT2EqF/7L0sJTxRjjYFirWqJTorVTphqAniURB6AcVqfzveO4J8jCqW+Eug3oZ
+	 GesEF+8c5Y/wkbTOVL+u495mckQzxZhfGqkL4STYr5LDVEjakIIRzhxbsZegtqSSJb
+	 bYLo6v9T2StHg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9A27158B5D;
-	Wed, 30 Dec 2026 14:47:37 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id BE56358B64;
+	Wed, 30 Dec 2026 14:48:03 +0000 (UTC)
 From: Shahak Morag via B4 Relay <devnull+smorag.akamai.com@kernel.org>
-Date: Wed, 30 Dec 2026 16:47:37 +0200
-Subject: [PATCH v2] ocfs2: validate group descriptors read by the move
- extents ioctl
+Date: Wed, 30 Dec 2026 16:48:03 +0200
+Subject: [PATCH v2] drm/radeon: fix UVD decode target min size calculation
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,24 +83,24 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261230-p-31-v2-1-3ec8c77be9c7@akamai.com>
-X-B4-Tracking: v=1; b=H4sIAIgZNWsC/zWNyw6CMBBFf4XM2pp2ULSs/A/DopSpjAZKWiQa0
- n+XR1ye5NxzZ4gUmCKU2QyBJo7s+wXwkIFtTf8gwc3CgBILhXgVg8iVcO7UFNoYTXSBRR0COf5
- smXu1c3zXT7Ljul2NluPow3f7mdTq/ZN6T05KKIH1OddSWlsg3czLdIaP1ndQpZR+cWi7GKsAA
+Message-Id: <20261230-p-11-v2-1-829fa9ae5f68@akamai.com>
+X-B4-Tracking: v=1; b=H4sIAKIZNWsC/zWNQQ6CMBBFr0JmbQ0zAQRX3sOwKO0go4GSFomGc
+ HcpxOVL3n9/gcBeOMA1WcDzLEHcsAGdEjCdHh6sxG4MlFKBRKUaFaIqbNakJZlWYw6bOnpu5bN
+ n7vXB4d082UxxG41OwuT8d/+ZMXr/ZHUkZ1SoMm4rtKa8UJPf9Ev3Ws7G9VCv6/oDILEn7qsAA
  AA=
-X-Change-ID: 20261228-p-31-ff4d69aa9ee7
-To: Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>, 
- Joseph Qi <joseph.qi@linux.alibaba.com>, Heming Zhao <heming.zhao@suse.com>, 
- Tristan Ye <tristan.ye@oracle.com>, 
- Andrew Morton <akpm@linux-foundation.org>
-Cc: ocfs2-devel@lists.linux.dev, Arad Cohen <arcohen@akamai.com>, 
- stable@vger.kernel.org, Shahak Morag <smorag@akamai.com>
+X-Change-ID: 20261228-p-11-6d4b082cfa15
+To: Alex Deucher <alexander.deucher@amd.com>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ Arad Cohen <arcohen@akamai.com>, stable@vger.kernel.org, 
+ Shahak Morag <smorag@akamai.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798642056; l=7333;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798642083; l=3571;
  i=smorag@akamai.com; s=20261228; h=from:subject:message-id;
- bh=RBZjFVrUsy+t/UrggrbgU/A9MxKWm8AmKU+m/gXIaN8=;
- b=FwDouGWgTAvLesYJ5cII5r/C2f/HPr/jO5xGv/tX0/DcOJM/klMPYkvILqwqZJ4bV7tutKDnC
- xhkCJBx+Z65CaZC4QE//vj+q1TVDFiEKH0ueU7EHvSPzBke+EpofHJQ
+ bh=CCKi/81LkKSAjlz48IkZSutQdzJa59ehBCiwry3kVR4=;
+ b=Xdt+zZaO70u4wWM8Xo8RLCT6fycGSuX265RFbyaAH3QpBBhhFopYdsQAWg8Z04za3c4EUnGKg
+ 2DgdrdPIUwgCOFBgburrCqnNLv5Yxp7mjZpr3A1Bztd8yMlelItcyPR
 X-Developer-Key: i=smorag@akamai.com; a=ed25519;
  pk=q1prGq9QL1BKPmff6tqQEAiGPqJMbq6axbIXMryVotQ=
 X-Endpoint-Received: by B4 Relay for smorag@akamai.com/20261228 with
@@ -112,210 +111,93 @@ Content-Transfer-Encoding: 7bit
 
 From: Shahak Morag <smorag@akamai.com>
 
-ocfs2_find_victim_alloc_group(), used by the goal-directed
-OCFS2_IOC_MOVE_EXT path, reads each global bitmap group descriptor
-with ocfs2_read_blocks_sync(). That bypasses
-ocfs2_validate_group_descriptor() and the bitmap size check in
-ocfs2_validate_gd_parent().
+radeon_uvd_cs_msg_decode() computes the minimum size of the decode
+target as width * height * 3 / 2, but the decoder writes the target with
+the pitch from the message, which only has to be at least the width. A
+pitch larger than the width therefore passes the check with a buffer
+that is too small for what the decoder writes. Width and height are
+also not bounded, so the size calculations can overflow 32 bits.
 
-The descriptor's bg_bits then bounds the bitmap walk in
-ocfs2_probe_alloc_group() and the bit updates and
-ocfs2_find_max_contig_free_bits() walk in
-ocfs2_block_group_set_bits(). A crafted descriptor claiming more bits
-than fit in its block makes them read and write past the end of the
-descriptor block.
+Commit b41c8cb12e20 ("drm/amdgpu: Fix UVD decode image min size
+calculation") and commit 05e1387d151f ("drm/amdgpu: Reject UVD message
+with dimensions above 4096") fixed this in amdgpu_uvd_cs_msg_decode(),
+but not in the radeon copy of the function.
 
-Read the descriptors with ocfs2_read_group_descriptor(), which validates
-them. It uses the metadata cache of the global bitmap inode, so the
-cluster lock on that inode must be held. ocfs2_move_extent() already
-holds it. Take it in ocfs2_validate_and_adjust_move_goal() as well, and
-use the dinode that comes with the lock instead of reading it from disk
-again.
+Port both fixes: reject a width or height above 4096 and a pitch above
+4096, and compute the minimum decode target size from the pitch.
 
-Found with an AI-assisted code review. The fix and this message were
-written with AI assistance.
+Also reject a width or height below 16, like amdgpu, but not for VC-1:
+for simple and main profile streams Mesa sends the size in macroblocks,
+so a 320x240 clip arrives as 20x15.
 
-Fixes: 1c06b9126130 ("Ocfs2/move_extents: find the victim alloc group, where the given #blk fits.")
+Found with an AI-assisted code review (Claude Code), not reproduced.
+The fix and this message were written with AI assistance.
+Compile-tested only; not tested on UVD hardware.
+
+Fixes: f2ba57b5eab8 ("drm/radeon: UVD bringup v8")
 Cc: stable@vger.kernel.org
 Co-developed-by: Arad Cohen <arcohen@akamai.com>
 Signed-off-by: Arad Cohen <arcohen@akamai.com>
 Signed-off-by: Shahak Morag <smorag@akamai.com>
 ---
-Tested on linux-next 20261221 (x86_64, KASAN, QEMU/KVM) with local
-mounts only, not in a cluster. The crafted image gives KASAN reports
-without the patch and is rejected with it. On a healthy 512 MB volume,
-with and without metaecc, 40 goal-directed moves, all to goals beyond
-the first cluster group, give the same result as without the patch (35
-succeed, 5 fail with ENOSPC) and fsck.ocfs2 finds no errors.
-A reproducer is available to the maintainers on request.
-
-Please do not apply v1. The goal check now also reads the group
-descriptors one by one with the global bitmap locked, as
-ocfs2_move_extent() already did. As I can only test local mounts, a look
-from someone with a cluster would help.
+The VC-1 case is from ruvd_end_frame() in Mesa (radeon_uvd.c). The
+minimum sizes for simple and main profile are still calculated from the
+macroblock counts and stay too small, as before and as in amdgpu. This
+patch does not change that.
 
 Changes in v2:
-- take the cluster lock on the global bitmap for the goal check, because
-  ocfs2_read_group_descriptor() uses its metadata cache (Sashiko)
-- use the dinode that comes with the lock instead of reading it again
-- Link to v1: https://patch.msgid.link/20261229-p-31-v1-1-2b53900cc62e@akamai.com
+- reject a width or height below 16, except for VC-1 (Sashiko)
+- keep rounding the minimum target size up to 1024 bytes (Sashiko)
+- Link to v1: https://patch.msgid.link/20261229-p-11-v1-1-4ef91dc872b5@akamai.com
 ---
- fs/ocfs2/move_extents.c | 77 +++++++++++++++++++++++++++----------------------
- 1 file changed, 42 insertions(+), 35 deletions(-)
+ drivers/gpu/drm/radeon/radeon_uvd.c | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
 
-diff --git a/fs/ocfs2/move_extents.c b/fs/ocfs2/move_extents.c
-index 93b45531bf7d..e7fbd87d6968 100644
---- a/fs/ocfs2/move_extents.c
-+++ b/fs/ocfs2/move_extents.c
-@@ -362,46 +362,31 @@ static int ocfs2_defrag_extent(struct ocfs2_move_extents_context *context,
- }
+diff --git a/drivers/gpu/drm/radeon/radeon_uvd.c b/drivers/gpu/drm/radeon/radeon_uvd.c
+index ded5747a58d1..c42df559354a 100644
+--- a/drivers/gpu/drm/radeon/radeon_uvd.c
++++ b/drivers/gpu/drm/radeon/radeon_uvd.c
+@@ -365,6 +365,17 @@ static int radeon_uvd_cs_msg_decode(uint32_t *msg, unsigned buf_sizes[])
  
- /*
-- * find the victim alloc group, where #blkno fits.
-+ * Find the global bitmap group that #vict_blkno fits in. The caller holds the
-+ * cluster lock on gb_inode, and gb_bh is the dinode it got with that lock.
-  */
--static int ocfs2_find_victim_alloc_group(struct inode *inode,
-+static int ocfs2_find_victim_alloc_group(struct inode *gb_inode,
-+					 struct buffer_head *gb_bh,
- 					 u64 vict_blkno,
--					 int type, int slot,
- 					 int *vict_bit,
- 					 struct buffer_head **ret_bh)
- {
--	int ret, i, len, bits_per_unit = 0;
-+	int ret, i, bits_per_unit;
- 	u64 blkno;
--	char namebuf[40];
+ 	unsigned image_size, tmp, min_dpb_size;
  
--	struct ocfs2_super *osb = OCFS2_SB(inode->i_sb);
--	struct buffer_head *ac_bh = NULL, *gd_bh = NULL;
-+	struct ocfs2_super *osb = OCFS2_SB(gb_inode->i_sb);
-+	struct buffer_head *gd_bh = NULL;
- 	struct ocfs2_chain_list *cl;
- 	struct ocfs2_chain_rec *rec;
- 	struct ocfs2_dinode *ac_dinode;
- 	struct ocfs2_group_desc *bg;
- 
--	len = ocfs2_sprintf_system_inode_name(namebuf, sizeof(namebuf), type, slot);
--	ret = ocfs2_lookup_ino_from_name(osb->sys_root_inode, namebuf, len, &blkno);
--
--	if (ret) {
--		ret = -ENOENT;
--		goto out;
--	}
--
--	ret = ocfs2_read_blocks_sync(osb, blkno, 1, &ac_bh);
--	if (ret) {
--		mlog_errno(ret);
--		goto out;
--	}
--
--	ac_dinode = (struct ocfs2_dinode *)ac_bh->b_data;
-+	ac_dinode = (struct ocfs2_dinode *)gb_bh->b_data;
- 	cl = &(ac_dinode->id2.i_chain);
- 	rec = &(cl->cl_recs[0]);
- 
--	if (type == GLOBAL_BITMAP_SYSTEM_INODE)
--		bits_per_unit = osb->s_clustersize_bits -
--					inode->i_sb->s_blocksize_bits;
-+	bits_per_unit = osb->s_clustersize_bits -
-+				gb_inode->i_sb->s_blocksize_bits;
- 	/*
- 	 * 'vict_blkno' was out of the valid range.
- 	 */
-@@ -431,7 +416,13 @@ static int ocfs2_find_victim_alloc_group(struct inode *inode,
- 				gd_bh = NULL;
- 			}
- 
--			ret = ocfs2_read_blocks_sync(osb, blkno, 1, &gd_bh);
-+			/*
-+			 * The descriptor's bg_bits bounds the bitmap probe and
-+			 * the bit updates done by the caller, so it must go
-+			 * through the group descriptor validator.
-+			 */
-+			ret = ocfs2_read_group_descriptor(gb_inode, ac_dinode,
-+							  blkno, &gd_bh);
- 			if (ret) {
- 				mlog_errno(ret);
- 				goto out;
-@@ -457,8 +448,6 @@ static int ocfs2_find_victim_alloc_group(struct inode *inode,
- 
- 	ret = -EINVAL;
- out:
--	brelse(ac_bh);
--
- 	/*
- 	 * caller has to release the gd_bh properly.
- 	 */
-@@ -473,7 +462,8 @@ static int ocfs2_validate_and_adjust_move_goal(struct inode *inode,
- {
- 	int ret, goal_bit = 0;
- 
--	struct buffer_head *gd_bh = NULL;
-+	struct inode *gb_inode;
-+	struct buffer_head *gb_bh = NULL, *gd_bh = NULL;
- 	struct ocfs2_group_desc *bg;
- 	struct ocfs2_super *osb = OCFS2_SB(inode->i_sb);
- 	int c_to_b = 1 << (osb->s_clustersize_bits -
-@@ -484,13 +474,27 @@ static int ocfs2_validate_and_adjust_move_goal(struct inode *inode,
- 	 */
- 	range->me_goal = ocfs2_block_to_cluster_start(inode->i_sb,
- 						      range->me_goal);
++	/* VC-1 simple and main profile streams give the size in macroblocks */
++	unsigned int min_dim = stream_type == 1 ? 1 : 16;
 +
-+	gb_inode = ocfs2_get_system_file_inode(osb, GLOBAL_BITMAP_SYSTEM_INODE,
-+					       OCFS2_INVALID_SLOT);
-+	if (!gb_inode) {
-+		mlog(ML_ERROR, "unable to get global_bitmap inode\n");
-+		return -EIO;
++	/* Reject invalid dimensions */
++	if (width < min_dim || height < min_dim ||
++	    width > 4096 || height > 4096) {
++		DRM_ERROR("Invalid UVD decoding dimensions (%ux%u)!\n",
++			  width, height);
++		return -EINVAL;
 +	}
 +
-+	inode_lock(gb_inode);
-+
-+	ret = ocfs2_inode_lock(gb_inode, &gb_bh, 0);
-+	if (ret) {
-+		mlog_errno(ret);
-+		goto out_unlock_gb_inode;
-+	}
-+
- 	/*
- 	 * validate goal sits within global_bitmap, and return the victim
- 	 * group desc
- 	 */
--	ret = ocfs2_find_victim_alloc_group(inode, range->me_goal,
--					    GLOBAL_BITMAP_SYSTEM_INODE,
--					    OCFS2_INVALID_SLOT,
-+	ret = ocfs2_find_victim_alloc_group(gb_inode, gb_bh, range->me_goal,
- 					    &goal_bit, &gd_bh);
- 	if (ret)
- 		goto out;
-@@ -521,6 +525,11 @@ static int ocfs2_validate_and_adjust_move_goal(struct inode *inode,
- 
- out:
- 	brelse(gd_bh);
-+	ocfs2_inode_unlock(gb_inode, 0);
-+out_unlock_gb_inode:
-+	inode_unlock(gb_inode);
-+	brelse(gb_bh);
-+	iput(gb_inode);
- 
- 	return ret;
- }
-@@ -655,9 +664,7 @@ static int ocfs2_move_extent(struct ocfs2_move_extents_context *context,
+ 	image_size = width * height;
+ 	image_size += image_size / 2;
+ 	image_size = ALIGN(image_size, 1024);
+@@ -424,7 +435,7 @@ static int radeon_uvd_cs_msg_decode(uint32_t *msg, unsigned buf_sizes[])
+ 		return -EINVAL;
  	}
  
- 	new_phys_blkno = ocfs2_clusters_to_blocks(inode->i_sb, *new_phys_cpos);
--	ret = ocfs2_find_victim_alloc_group(inode, new_phys_blkno,
--					    GLOBAL_BITMAP_SYSTEM_INODE,
--					    OCFS2_INVALID_SLOT,
-+	ret = ocfs2_find_victim_alloc_group(gb_inode, gb_bh, new_phys_blkno,
- 					    &goal_bit, &gd_bh);
- 	if (ret) {
- 		mlog_errno(ret);
+-	if (width > pitch) {
++	if (width > pitch || pitch > 4096) {
+ 		DRM_ERROR("Invalid UVD decoding target pitch!\n");
+ 		return -EINVAL;
+ 	}
+@@ -436,7 +447,8 @@ static int radeon_uvd_cs_msg_decode(uint32_t *msg, unsigned buf_sizes[])
+ 	}
+ 
+ 	buf_sizes[0x1] = dpb_size;
+-	buf_sizes[0x2] = image_size;
++	/* the decoder writes the target with the pitch, not the width */
++	buf_sizes[0x2] = ALIGN((pitch * height) * 3 / 2, 1024);
+ 	return 0;
+ }
+ 
 
 ---
 base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
-change-id: 20261228-p-31-ff4d69aa9ee7
+change-id: 20261228-p-11-6d4b082cfa15
 
 Best regards,
 --  
