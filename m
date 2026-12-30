@@ -1,71 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=219.143.121.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798608376;
-	b=UzUC1Cmor/MKcgNj0m8yacg5uOZGN9UJkkvIJK6S4dpl8pTgaZD0QyFkMIMISLzzvYM4
-	 dsKmNsAxqXZN7IeRZD0DaSGt8XIsQf7OYtdvu29zIdIOaHoD7qGcR5kHhIdywnvmGnDpP
-	 lBlUwOS78ERCgD1N+seaMN+0ulzIcuJKChMqzSZ3B//+ZAeQUzd2IkzP/2Dc8zmJG8Efo
-	 ZoVG48HQl4uW3URrNHtx0yS7LIo6UT1Is6tINHq0WTrqQiM2yYOQPlipzis4460Tro5NG
-	 Z9Fp2I0NzcQ0AVZFWNiYGJU90W/Wz5VnZARZxiq+543QFGtKNlh1y+D/X2ZlYTZrBUg==
+	t=1798609502;
+	b=pP5xtaVoAjAn0Eg+nJT/ECuYfLOFjqwY1cElReOjYkzbB1w+YhHYdb5wJbme9aeyyvQ1
+	 QzAi29twH9WN7s40cDN7AyIkv72ChoSU3OnLZXo+e0ybjZUaj4Xgzv1hH1qXSs2XOx84B
+	 PLBDfNs+ZbfZSDD2Hwm1zDXvf2NHCMimUSXrr4kFq2j9R5l8J5RvMrWefL3Cu0e1IIIZ0
+	 dsqwArT9Q47tkCwIBDW6rD3byPLInKxk8U0cs3PDk4sTEGXSXs+0IhzgUC8B/N4oNZlK/
+	 Cq7/TktyVQuRQwqmoi4eWorEzvjWE2d5BrnRZobucs+DrVgnldC9ybtzJyXjVnGNkPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798608376;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=udmXvE/V+HE5sACYhla53bk/chGplBALfJQ+92Pz0NI=;
-	b=hzpQlqhROUqcqjrN8/xnju9trf3ti7TI1lOXJvmMG0AkuIdLjMaklqx5vDyLgTfTgTz8
-	 NVaLIQGU5txJriYG31OjNYdlZSK+jNkuccbSExzUYEoffA0C8Fnnzh0U4nR+93/oUJOwJ
-	 6xURgxCi5fVN6L6f8yZdePJUk9TsMeFQsNMpaPaWnSNx9kk/G63sDb7+igXpNLVWTaGKJ
-	 PRH+bXlrpIeWcGLHTMhawoD4fPT56ds2f6P+4ykgsnPVATW4k9SsYIlHPUD9YTSFOhOr3
-	 3c/bDdlF8IPYCxppq5tlTiTJq7ZA30nBtjGrIcrA/7RSZhWlAK0/WVykghz7Jl1+kaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798609502;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:X-TLS:
+	 X-ENVELOPE-SENDER:X-SOURCE-IP:X-FangMail-Miltered:X-FangMail-Envelope:
+	 X-FangMail-Bounce-Flag:X-FangMail-Outinfo:X-CLEAN:Message-Id:
+	 X-Fangmail-Anti-Spam-Filtered:X-Fangmail-MID-QID;
+	bh=xmvnZsIbPlZ4wqGoAgUHic6OCu+yEPTxTEj/idT7H3w=;
+	b=Z0AR/IE7Bgxk8j15HWjidmcYzJiot7UoTG4wxhnOTAPsXBo2+GwjfBj6npI0oaU09TGr
+	 drLkiSRrYJdzqBRE6k0nFGoCwKgWwG+dG6OyoDZYC1TYkyXXDVAQ7CODq73aJSIs0EtUH
+	 bE4W9x63RFLYrxuo6H4vRx4HwPfmAEjyGlYC52RYGixKwmAEkgeP9IkNW2z/6siKjYng3
+	 UT//7YZHHZcRRJGDJfVUXNop6uXSqtrGAILLeJ6yDjOvE5ycF83csZofPdea3yKlLJnXc
+	 RqQT8lE/0mqNDWMcAMjf2bc+a+MGTMpb7f83byLETMoJi++Lt00kfrdFzx1xogcE+6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=l8IJBaAi;
-	arc=none smtp.remote-ip=95.215.58.5
-Received: from out-5.mta1.migadu.com (out-5.mta1.migadu.com [95.215.58.5])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=isoftstone.com;
+	spf=pass smtp.mailfrom=isoftstone.com;
+	arc=none smtp.remote-ip=219.143.121.9
+Received: from spam.isoftstone.com (smg.isoftstone.com [219.143.121.9])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31D57606A682
-	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 05:26:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31D57606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=l8IJBaAi
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=kwZ9Lcmk/o6Heoz74h1ZI0rAYIjwS/ubczStDL111iw=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798608368; v=1; x=1799213168;
- b=l8IJBaAiGU0UlS13jprkbAKRHjPGeKrc5Q5OQcvkUG2O12vNAuiX8VjtbWdEbq3XwgRg03+m
- ZUjg49xioGupWetqlCGuEgArJ8vjOrXS0bYj6L+kAUwhDuFeK6jL94JGj79y/MyghToAbmsB5JI
- gFb8G9v+r26VDF7m2FIFC/Jc=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id a158fac32dd163a3;
-	Wed, 30 Dec 2026 05:26:07 +0000
-X-Mizu-Trace-ID: a158fac32dd163a3
-X-Migadu-Flow: FLOW_OUT
-From: Qiliang Yuan <qiliang.yuan@linux.dev>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Qiliang Yuan <qiliang.yuan@linux.dev>,
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
-	Jan Kara <jack@suse.cz>,
-	Vishal Moola <vishal.moola@gmail.com>,
-	fujunjie <fujunjie1@qq.com>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Usama Arif <usama.arif@linux.dev>,
-	linux-fsdevel@vger.kernel.org,
-	linux-mm@kvack.org,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65CCE606A68B;
+	Wed, 30 Dec 2026 05:45:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65CCE606A68B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=isoftstone.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=isoftstone.com
+Received: from ldzh.. (unknown [221.226.109.28])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: dlzhangak@isoftstone.com)
+	by spam.isoftstone.com (FangMail) with ESMTPSA id 4jzfD66jLkz3Dtc0;
+	Wed, 30 Dec 2026 13:44:54 +0800 (CST)
+From: Daolong Zhang <dlzhangak@isoftstone.com>
+To: Ilya Dryomov <idryomov@gmail.com>,
+	Alex Markuze <amarkuze@redhat.com>,
+	Xiubo Li <xiubo.li@clyso.com>,
+	Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: Peng Yong <ppyy@pubyun.com>,
+	ceph-devel@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v3 0/2] mm/filemap: read ahead for mmap readers that move backwards
-Date: Wed, 30 Dec 2026 13:25:56 +0800
-Message-Id: <20261230052556.1678861-1-qiliang.yuan@linux.dev>
-X-Mailer: git-send-email 2.39.5
-In-Reply-To: <20261229203033.4d4cfd810bffaa77d05ee4ee@linux-foundation.org>
-References: <20261022-bug-mm-mmap-readahead-descending-v3-0-30401a597474@linux.dev> <20261229203033.4d4cfd810bffaa77d05ee4ee@linux-foundation.org>
+	stable@vger.kernel.org,
+	Daolong Zhang <dlzhangak@isoftstone.com>
+Subject: [PATCH v4] ceph: re-pick stale writeback context after concurrent truncate or snapshot
+Date: Wed, 30 Dec 2026 13:44:54 +0800
+X-Mailer: git-send-email 2.48.1
+In-Reply-To: <1798425651.6B31CC2F.011.4jyLDc0G3Bz22rr@fangwg01>
+References: <1798425651.6B31CC2F.011.4jyLDc0G3Bz22rr@fangwg01>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -75,207 +63,428 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-TLS: YES
+X-ENVELOPE-SENDER: dlzhangak@isoftstone.com
+X-SOURCE-IP: 221.226.109.28 unknown Wed, 30 Dec 2026 13:44:55 +0800
+X-FangMail-Miltered: at fangwg01 with ID 6B349A56.004 by FangMail milter!
+X-FangMail-Envelope: 1798609495/4jzfD66jLkz3Dtc0/6B349A56.004/221.226.109.28/[221.226.109.28]/ldzh../<dlzhangak@isoftstone.com>
+X-FangMail-Bounce-Flag: 1798609495.6B349A56.004
+X-FangMail-Outinfo: 1798609495/6B349A56.004/4jzfD66jLkz3Dtc0/dlzhangak@isoftstone.com/1
+X-CLEAN: YES
+Message-Id: <1798609497.6B349A56.004.4jzfD66jLkz3Dtc0@fangwg01>
+X-Fangmail-Anti-Spam-Filtered: true
+X-Fangmail-MID-QID: 6B349A56.004/4jzfD66jLkz3Dtc0
 
-On Tue, 29 Dec 2026 20:30:33 -0800 Andrew Morton <akpm@linux-foundation.org> wrote:
+ceph_writepages_start() snapshots the writeback context (snapc,
+truncate_seq, truncate_size, and i_size) once in get_oldest_context()
+before scanning folios, and reuses those cached values across the entire
+writeback pass.
 
-> Great, thanks, let me throw this into the testing grinder.
+This causes silent data loss in two concurrent scenarios:
 
-Thanks. One correction first: the cover letter says that patch 1 fixes the
-regression, and that is too much. It fixes only part of it.
+1. Concurrent shrinking ftruncate() followed by buffered append writes
+   (without an intervening fsync()): an active writeback pass started
+   before ftruncate() can scan newly dirtied post-truncate folios and
+   submit them to the OSD carrying the stale pre-truncate truncate_seq.
+   Depending on ordering against MDS TRIMTRUNC, PrimaryLogPG either
+   clamps the write to the truncated object size and returns 0, truncates
+   the newly appended bytes off the object, or leaves oi.truncate_seq
+   behind so subsequent writes physically truncate the appended range
+   into a permanent hole while the client marks those folios clean.
 
-Walks that go backwards without touching the last page of each folio first
-are still slow, as the cover letter says. Today I found that 0b9c0aeba938
-slowed those down too. Seconds to read a cold 2 GiB file backwards with
-MADV_HUGEPAGE; "parent" is the parent of 0b9c0aeba938, "change" is v3
-against parent, the chunks are read last one first, each forwards, and the
-8 threads read every page:
+2. Concurrent snapshot creation followed by a shrinking truncate during
+   an active head writeback pass: once cap_snap takes over the pass's
+   snapc, the pass still has head_snapc=true (size_stable=false), so the
+   EOF checks read the shrunk i_size and drop dirty folios belonging to
+   the snapshot beyond the new EOF, losing the tail of the snapshot.
 
-                ra (KiB) parent (s) 0b9c0ae (s) mainline (s) v3 (s)   change
-  every page         128       0.83       18.78        18.64   0.39   -52.6%
-  every page        8192       0.71       18.16        18.35   0.30   -57.3%
-  one in four        128       0.79        4.46         4.66   4.51  +469.6%
-  one in four       8192       0.75        4.62         4.60   4.62  +515.7%
-  64 KiB chunks      128       0.68       18.17        17.89  17.52 +2466.8%
-  64 KiB chunks     8192       0.75       17.96        17.37  17.57 +2233.1%
-  1 MiB chunks       128       0.50       18.19        17.94  17.60 +3392.1%
-  1 MiB chunks      8192       0.71       17.93        16.98  17.47 +2360.8%
-  8 threads          128       0.22        0.32         2.63   0.22    -0.2%
-  8 threads         8192       0.22        0.30         2.21   0.22    -1.1%
+Simply refreshing truncate_seq in place from ci->i_truncate_seq is not
+safe either: if a snapshot took over i_head_snapc, applying a newer
+truncate_seq under the old snapc truncates the object on the OSD without
+cloning it first; and if another client shrank and re-extended the file
+while local vmtruncate is still pending (i_truncate_pending), pre-truncate
+dirty folios would be stamped with the new truncate_seq and resurrected.
 
-Without the last-page check, one in four and the 1 MiB chunks take about
-0.3 s, but then 8 processes reading at random in a MADV_HUGEPAGE mapping
-read up to 36% more than on mainline. I do not have a check yet that
-covers both.
+Fix this by tracking the last truncate epoch actually applied to the
+page cache and re-picking the writeback context via get_oldest_context()
+when the head context becomes stale:
 
-In all tables, "ra" is read_ahead_kb and mainline is a79543c10b20. The
-values are medians over two rounds of booting each kernel in turn, on ext4
-in a 16 vCPU, 8 GB VM. Each table comes from one set of runs.
+- Track i_truncate_done_seq and i_truncate_done_size in ceph_inode_info,
+  synced in ceph_fill_file_size() when !i_truncate_pending and advanced
+  in __ceph_do_pending_vmtruncate() once truncate_pagecache() completes
+  with the truncate seq and size unchanged. Have get_oldest_context()
+  use i_truncate_done_{seq,size} for head_snapc and for a cap_snap whose
+  writing flag is still set (before __ceph_finish_cap_snap() populates
+  its truncate fields), and have __ceph_finish_cap_snap() copy
+  i_truncate_done_{seq,size} as well so pending truncates (including
+  stacked truncates, writeback from ceph_inode_work(), and snapshots
+  created while vmtruncate is pending) keep using the last completed
+  truncate epoch.
+- In ceph_check_folio_before_write(), read i_size (paired with smp_rmb())
+  before checking locklessly whether i_truncate_done_seq or i_head_snapc
+  changed for a head_snapc pass, so a snapshot followed by a shrinking
+  truncate cannot race between the stale check and the EOF check.
+  Re-verify under ci->i_ceph_lock; when stale, return -EAGAIN so any
+  already-locked folios flush under the old context first, and when
+  locked_pages == 0 save folio->index, mark ceph_wbc->stale, and retry
+  from get_oldest_context() in ceph_writepages_start().
+- On a stale retry in ceph_define_writeback_range(), preserve
+  should_loop for cyclic writeback continuing on the same head_snapc
+  (avoiding redundant tag_pages_for_writeback() re-tagging), and reset
+  the range to cover the whole cap_snap when transitioning from
+  head_snapc to a cap_snap.
 
-[...]
+Fixes: fc2744aa12da ("ceph: fix race between page writeback and truncate")
+Cc: stable@vger.kernel.org
+Link: https://tracker.ceph.com/issues/80704
+Suggested-by: Xiubo Li <xiubo.li@clyso.com>
+Suggested-by: Peng Yong <ppyy@pubyun.com>
+Signed-off-by: Daolong Zhang <dlzhangak@isoftstone.com>
+---
+Changes in v4 (all found and verified by Xiubo Li):
+- In get_oldest_context(), use ci->i_truncate_done_{size,seq} when
+  capsnap->writing is true (before __ceph_finish_cap_snap() fills in
+  capsnap->truncate_{size,seq}), instead of returning 0.
+- In __ceph_finish_cap_snap(), copy ci->i_truncate_done_{size,seq}
+  instead of ci->i_truncate_{size,seq} so a snapshot taken while
+  vmtruncate is pending does not stamp pre-truncate dirty folios with
+  the pending truncate_seq.
+- In ceph_check_folio_before_write(), read i_size before the stale
+  check (with smp_rmb()) so a snapshot + shrinking truncate cannot
+  race between the stale check and the EOF checks and leave a 4K hole.
 
-> - read()/pread() exist!  I'm not sure what a read-in-reverse pread()
->   access pattern actually looks like but are we even testing for that? 
+Changes in v3:
+- Replace in-place truncate_seq refresh with re-picking the writeback
+  context via get_oldest_context() on stale head_snapc or truncate
+  epoch, tracking i_truncate_done_{seq,size}, preserving cyclic
+  should_loop, skipping redundant WB_SYNC_ALL re-tagging, and resetting
+  range on head->capsnap transition.
 
-I had not, so I ran it today: pread() of a cold 2 GiB file in blocks, first
-block first or last block first, with no advice or POSIX_FADV_SEQUENTIAL.
-Seconds, and the number of reads sent to the disk with v3; "change" is v3
-against mainline:
+Changes in v2:
+- Check for stale truncate_seq before folio_clear_dirty_for_io() and
+  return -EAGAIN when locked_pages > 0 instead of taking i_ceph_lock on
+  every folio.
 
-  advice, block        ra (KiB) mainline (s) v3 (s) change reads (count)
-  NORMAL, 4 KiB, fwd        128         0.63   0.63  -1.1%         16399
-  NORMAL, 4 KiB, back       128        19.18  18.75  -2.3%        524358
-  NORMAL, 4 KiB, fwd       8192         0.40   0.38  -4.4%           528
-  NORMAL, 4 KiB, back      8192        19.20  18.93  -1.4%        524302
-  NORMAL, 64 KiB, fwd       128         0.60   0.56  -5.4%         16394
-  NORMAL, 64 KiB, back      128         1.97   1.95  -0.8%         32778
-  NORMAL, 64 KiB, fwd      8192         0.28   0.34 +22.4%           526
-  NORMAL, 64 KiB, back     8192         1.92   1.91  -0.6%         32778
-  NORMAL, 1 MiB, fwd        128         0.43   0.35 -18.2%          2058
-  NORMAL, 1 MiB, back       128         0.99   0.96  -3.4%          2060
-  NORMAL, 1 MiB, fwd       8192         0.30   0.34 +14.8%           526
-  NORMAL, 1 MiB, back      8192         1.05   1.05  +0.1%          2059
-  SEQ, 4 KiB, fwd           128         0.51   0.49  -5.0%          8210
-  SEQ, 4 KiB, back          128        18.79  19.08  +1.6%        524303
-  SEQ, 4 KiB, fwd          8192         0.41   0.37  -9.6%           526
-  SEQ, 4 KiB, back         8192        18.64  18.52  -0.6%        524302
-  SEQ, 64 KiB, fwd          128         0.43   0.44  +1.5%          8204
-  SEQ, 64 KiB, back         128         1.96   1.96  +0.1%         32779
-  SEQ, 64 KiB, fwd         8192         0.29   0.29  +0.3%           526
-  SEQ, 64 KiB, back        8192         2.01   1.83  -8.8%         32779
-  SEQ, 1 MiB, fwd           128         0.34   0.35  +2.6%          2058
-  SEQ, 1 MiB, back          128         0.96   0.84 -12.3%          2060
-  SEQ, 1 MiB, fwd          8192         0.33   0.30  -9.6%           526
-  SEQ, 1 MiB, back         8192         0.92   1.06 +14.6%          2059
+ fs/ceph/addr.c  | 99 ++++++++++++++++++++++++++++++++++++++++++-------
+ fs/ceph/inode.c | 18 ++++++++-
+ fs/ceph/snap.c  |  8 +++-
+ fs/ceph/super.h |  2 +
+ 4 files changed, 110 insertions(+), 17 deletions(-)
 
-Backwards there is no readahead: each block is one read from the disk,
-whatever read_ahead_kb or the advice says. page_cache_sync_ra() only looks
-for a stream below the offset, so it takes a small block for a random read.
-lseek() and read() of 4 KiB blocks behave the same. v3 only changes mmap
-faults and sends as many reads to the disk as mainline, so I take the
-differences between them as noise. I have not tried older kernels.
+diff --git a/fs/ceph/addr.c b/fs/ceph/addr.c
+index 7ded6c7d5bc8..67aa97555d0f 100644
+--- a/fs/ceph/addr.c
++++ b/fs/ceph/addr.c
+@@ -951,6 +951,7 @@ struct ceph_writeback_ctl
+ 	bool size_stable;
+ 
+ 	bool head_snapc;
++	bool stale;
+ 	struct ceph_snap_context *snapc;
+ 	struct ceph_snap_context *last_snapc;
+ 
+@@ -1007,14 +1008,20 @@ get_oldest_context(struct inode *inode, struct ceph_writeback_ctl *ctl,
+ 
+ 		if (ctl) {
+ 			if (capsnap->writing) {
++				/*
++				 * __ceph_finish_cap_snap() did not fill in
++				 * the size and truncate fields yet.
++				 */
+ 				ctl->i_size = i_size_read(inode);
++				ctl->truncate_size = ci->i_truncate_done_size;
++				ctl->truncate_seq = ci->i_truncate_done_seq;
+ 				ctl->size_stable = false;
+ 			} else {
+ 				ctl->i_size = capsnap->size;
++				ctl->truncate_size = capsnap->truncate_size;
++				ctl->truncate_seq = capsnap->truncate_seq;
+ 				ctl->size_stable = true;
+ 			}
+-			ctl->truncate_size = capsnap->truncate_size;
+-			ctl->truncate_seq = capsnap->truncate_seq;
+ 			ctl->head_snapc = false;
+ 		}
+ 
+@@ -1033,8 +1040,8 @@ get_oldest_context(struct inode *inode, struct ceph_writeback_ctl *ctl,
+ 		      ci->i_wrbuffer_ref_head);
+ 		if (ctl) {
+ 			ctl->i_size = i_size_read(inode);
+-			ctl->truncate_size = ci->i_truncate_size;
+-			ctl->truncate_seq = ci->i_truncate_seq;
++			ctl->truncate_size = ci->i_truncate_done_size;
++			ctl->truncate_seq = ci->i_truncate_done_seq;
+ 			ctl->size_stable = false;
+ 			ctl->head_snapc = true;
+ 		}
+@@ -1455,6 +1462,7 @@ void ceph_init_writeback_ctl(struct address_space *mapping,
+ 	ceph_wbc->locked_pages = 0;
+ 
+ 	ceph_wbc->done = false;
++	ceph_wbc->stale = false;
+ 	ceph_wbc->should_loop = false;
+ 	ceph_wbc->range_whole = false;
+ 
+@@ -1479,11 +1487,16 @@ void ceph_init_writeback_ctl(struct address_space *mapping,
+ static inline
+ int ceph_define_writeback_range(struct address_space *mapping,
+ 				struct writeback_control *wbc,
+-				struct ceph_writeback_ctl *ceph_wbc)
++				struct ceph_writeback_ctl *ceph_wbc,
++				bool *retag)
+ {
+ 	struct inode *inode = mapping->host;
+ 	struct ceph_fs_client *fsc = ceph_inode_to_fs_client(inode);
+ 	struct ceph_client *cl = fsc->client;
++	bool was_stale = ceph_wbc->stale;
++
++	ceph_wbc->stale = false;
++	*retag = true;
+ 
+ 	/* find oldest snap context with dirty data */
+ 	ceph_wbc->snapc = get_oldest_context(inode, ceph_wbc, NULL);
+@@ -1516,13 +1529,32 @@ int ceph_define_writeback_range(struct address_space *mapping,
+ 			doutc(cl, " not cyclic, %lu to %lu\n",
+ 				ceph_wbc->index, ceph_wbc->end);
+ 		}
+-	} else if (!ceph_wbc->head_snapc) {
++	} else if (ceph_wbc->head_snapc) {
++		if (wbc->range_cyclic && ceph_wbc->start_index > 0)
++			ceph_wbc->should_loop = true;
++		if (was_stale)
++			*retag = false;
++	} else {
+ 		/* Do not respect wbc->range_{start,end}. Dirty pages
+ 		 * in that range can be associated with newer snapc.
+ 		 * They are not writeable until we write all dirty pages
+ 		 * associated with 'snapc' get written */
+-		if (ceph_wbc->index > 0)
++		if (was_stale) {
++			ceph_wbc->end = -1;
++			if (!wbc->range_cyclic) {
++				ceph_wbc->start_index = 0;
++				ceph_wbc->index = 0;
++			} else if (ceph_wbc->index > 0) {
++				ceph_wbc->start_index = ceph_wbc->index;
++				ceph_wbc->should_loop = true;
++			}
++		} else if (ceph_wbc->snapc != ceph_wbc->last_snapc) {
++			ceph_wbc->end = -1;
++			if (ceph_wbc->index > 0)
++				ceph_wbc->should_loop = true;
++		} else if (ceph_wbc->index > 0) {
+ 			ceph_wbc->should_loop = true;
++		}
+ 		doutc(cl, " non-head snapc, range whole\n");
+ 	}
+ 
+@@ -1553,9 +1585,11 @@ int ceph_check_folio_before_write(struct address_space *mapping,
+ 				  struct folio *folio)
+ {
+ 	struct inode *inode = mapping->host;
++	struct ceph_inode_info *ci = ceph_inode(inode);
+ 	struct ceph_fs_client *fsc = ceph_inode_to_fs_client(inode);
+ 	struct ceph_client *cl = fsc->client;
+ 	struct ceph_snap_context *pgsnapc;
++	loff_t isize;
+ 
+ 	/* only dirty folios, or our accounting breaks */
+ 	if (unlikely(!folio_test_dirty(folio) || folio->mapping != mapping)) {
+@@ -1577,12 +1611,46 @@ int ceph_check_folio_before_write(struct address_space *mapping,
+ 		return -ENODATA;
+ 	}
+ 
++	isize = ceph_wbc->size_stable ? ceph_wbc->i_size : i_size_read(inode);
++	/*
++	 * Read i_size before i_head_snapc: if a truncate that came after a
++	 * snapshot shrank it, the check below sees the snapshot (paired with
++	 * ci->i_ceph_lock unlock/lock between ceph_queue_cap_snap() and
++	 * ceph_fill_file_size()).
++	 */
++	smp_rmb();
++
++	/*
++	 * Re-pick the writeback context if a truncate completed or a snapshot
++	 * took over i_head_snapc since this pass started.  Pending truncates
++	 * keep i_truncate_done_seq at the prior epoch so pre-truncate dirty
++	 * folios are still written with the old truncate_seq.
++	 */
++	if (ceph_wbc->head_snapc &&
++	    unlikely(READ_ONCE(ci->i_truncate_done_seq) != ceph_wbc->truncate_seq ||
++		     /* Re-checked under i_ceph_lock below */
++		     data_race(READ_ONCE(ci->i_head_snapc)) != ceph_wbc->snapc)) {
++		bool stale;
++
++		spin_lock(&ci->i_ceph_lock);
++		stale = ceph_wbc->snapc != ci->i_head_snapc ||
++			ceph_wbc->truncate_seq != ci->i_truncate_done_seq;
++		spin_unlock(&ci->i_ceph_lock);
++		if (stale) {
++			if (!ceph_wbc->locked_pages) {
++				ceph_wbc->index = folio->index;
++				ceph_wbc->stale = true;
++			}
++			return -EAGAIN;
++		}
++	}
++
+ 	if (folio_pos(folio) >= ceph_wbc->i_size) {
+ 		doutc(cl, "folio at %lu beyond eof %llu\n",
+ 		      folio->index, ceph_wbc->i_size);
+ 
+ 		if ((ceph_wbc->size_stable ||
+-		    folio_pos(folio) >= i_size_read(inode)) &&
++		    folio_pos(folio) >= isize) &&
+ 		    folio_clear_dirty_for_io(folio))
+ 			folio_invalidate(folio, 0, folio_size(folio));
+ 
+@@ -1599,8 +1667,6 @@ int ceph_check_folio_before_write(struct address_space *mapping,
+ 	 * not look like a truncate.
+ 	 */
+ 	{
+-		loff_t isize = ceph_wbc->size_stable ? ceph_wbc->i_size :
+-						       i_size_read(inode);
+ 		size_t start, end;
+ 
+ 		ceph_folio_dirty_range(folio, &start, &end);
+@@ -1784,7 +1850,7 @@ void ceph_process_folio_batch(struct address_space *mapping,
+ 			folio_put(folio);
+ 			ceph_wbc->fbatch.folios[i] = NULL;
+ 			continue;
+-		} else if (rc == -E2BIG) {
++		} else if (rc == -E2BIG || rc == -EAGAIN) {
+ 			folio_unlock(folio);
+ 			break;
+ 		}
+@@ -2141,6 +2207,7 @@ static int ceph_writepages_start(struct address_space *mapping,
+ 	struct ceph_fs_client *fsc = ceph_inode_to_fs_client(inode);
+ 	struct ceph_client *cl = fsc->client;
+ 	struct ceph_writeback_ctl ceph_wbc;
++	bool retag;
+ 	int rc = 0;
+ 
+ 	if (wbc->sync_mode == WB_SYNC_NONE && fsc->write_congested)
+@@ -2176,7 +2243,7 @@ static int ceph_writepages_start(struct address_space *mapping,
+ 	}
+ 
+ retry:
+-	rc = ceph_define_writeback_range(mapping, wbc, &ceph_wbc);
++	rc = ceph_define_writeback_range(mapping, wbc, &ceph_wbc, &retag);
+ 	if (rc == -ENODATA) {
+ 		/* hmm, why does writepages get called when there
+ 		   is no dirty data? */
+@@ -2184,7 +2251,7 @@ static int ceph_writepages_start(struct address_space *mapping,
+ 		goto dec_osd_stopping_blocker;
+ 	}
+ 
+-	if (wbc->sync_mode == WB_SYNC_ALL || wbc->tagged_writepages)
++	if (retag && (wbc->sync_mode == WB_SYNC_ALL || wbc->tagged_writepages))
+ 		tag_pages_for_writeback(mapping, ceph_wbc.index, ceph_wbc.end);
+ 
+ 	while (!has_writeback_done(&ceph_wbc)) {
+@@ -2211,6 +2278,12 @@ static int ceph_writepages_start(struct address_space *mapping,
+ 		ceph_process_folio_batch(mapping, wbc, &ceph_wbc);
+ 		ceph_shift_unused_folios_left(&ceph_wbc.fbatch);
+ 
++		if (ceph_wbc.stale) {
++			/* pick the context again, as a new pass would */
++			folio_batch_release(&ceph_wbc.fbatch);
++			goto retry;
++		}
++
+ 		/* did we get anything? */
+ 		if (!ceph_wbc.locked_pages)
+ 			goto release_folios;
+diff --git a/fs/ceph/inode.c b/fs/ceph/inode.c
+index ab5d556dc3f8..db6a2b491e00 100644
+--- a/fs/ceph/inode.c
++++ b/fs/ceph/inode.c
+@@ -694,6 +694,8 @@ struct inode *ceph_alloc_inode(struct super_block *sb)
+ 
+ 	ci->i_truncate_seq = 0;
+ 	ci->i_truncate_size = 0;
++	ci->i_truncate_done_seq = 0;
++	ci->i_truncate_done_size = 0;
+ 	ci->i_truncate_pending = false;
+ 	ci->i_truncate_shrank = false;
+ #ifdef CONFIG_FS_ENCRYPTION
+@@ -954,6 +956,11 @@ int ceph_fill_file_size(struct inode *inode, int issued,
+ 		}
+ #endif
+ 	}
++
++	if (!ci->i_truncate_pending) {
++		WRITE_ONCE(ci->i_truncate_done_seq, ci->i_truncate_seq);
++		ci->i_truncate_done_size = ci->i_truncate_size;
++	}
+ 	return queue_trunc;
+ }
+ 
+@@ -2421,7 +2428,8 @@ void __ceph_do_pending_vmtruncate(struct inode *inode)
+ {
+ 	struct ceph_client *cl = ceph_inode_to_client(inode);
+ 	struct ceph_inode_info *ci = ceph_inode(inode);
+-	u64 to;
++	u64 to, size;
++	u32 seq;
+ 	bool shrank;
+ 	int wrbuffer_refs, finish = 0;
+ 
+@@ -2452,6 +2460,8 @@ void __ceph_do_pending_vmtruncate(struct inode *inode)
+ 	/* there should be no reader or writer */
+ 	WARN_ON_ONCE(ci->i_rd_ref || ci->i_wr_ref);
+ 
++	seq = ci->i_truncate_seq;
++	size = ci->i_truncate_size;
+ 	shrank = ci->i_truncate_shrank;
+ 	to = ceph_get_truncate_pagecache_size(ci);
+ 	wrbuffer_refs = ci->i_wrbuffer_ref;
+@@ -2463,7 +2473,11 @@ void __ceph_do_pending_vmtruncate(struct inode *inode)
+ 	truncate_pagecache(inode, to);
+ 
+ 	spin_lock(&ci->i_ceph_lock);
+-	if (to == ceph_get_truncate_pagecache_size(ci)) {
++	if (to == ceph_get_truncate_pagecache_size(ci) &&
++	    seq == ci->i_truncate_seq &&
++	    size == ci->i_truncate_size) {
++		WRITE_ONCE(ci->i_truncate_done_seq, seq);
++		ci->i_truncate_done_size = size;
+ 		ci->i_truncate_shrank = false;
+ 		ci->i_truncate_pending = false;
+ 		finish = 1;
+diff --git a/fs/ceph/snap.c b/fs/ceph/snap.c
+index e42ae922f4c2..bca1b36ad138 100644
+--- a/fs/ceph/snap.c
++++ b/fs/ceph/snap.c
+@@ -674,8 +674,12 @@ int __ceph_finish_cap_snap(struct ceph_inode_info *ci,
+ 	capsnap->btime = ci->i_btime;
+ 	capsnap->change_attr = inode_peek_iversion_raw(inode);
+ 	capsnap->time_warp_seq = ci->i_time_warp_seq;
+-	capsnap->truncate_size = ci->i_truncate_size;
+-	capsnap->truncate_seq = ci->i_truncate_seq;
++	/*
++	 * While a truncate is pending, the dirty folios this cap_snap takes
++	 * over are from before the truncate.
++	 */
++	capsnap->truncate_size = ci->i_truncate_done_size;
++	capsnap->truncate_seq = ci->i_truncate_done_seq;
+ 	if (capsnap->dirty_pages) {
+ 		doutc(cl, "%p %llx.%llx cap_snap %p snapc %p %llu %s "
+ 		      "s=%llu still has %d dirty pages\n", inode,
+diff --git a/fs/ceph/super.h b/fs/ceph/super.h
+index 3eb052ac0423..30365643e517 100644
+--- a/fs/ceph/super.h
++++ b/fs/ceph/super.h
+@@ -500,6 +500,8 @@ struct ceph_inode_info {
+ 
+ 	u64 i_truncate_size;       /*  and the size we last truncated down to */
+ 	u32 i_truncate_seq;        /* last truncate to smaller size */
++	u64 i_truncate_done_size;  /* last truncate_size applied to pagecache */
++	u32 i_truncate_done_seq;   /* last truncate_seq applied to pagecache */
+ 	bool i_truncate_pending;   /*  still need to call vmtruncate */
+ 	bool i_truncate_shrank;		/* Truncate shrank the file */
+ 
+-- 
+2.48.1
 
-MADV_REVERSE and POSIX_FADV_REVERSE would be new interfaces, so I would
-keep them out of this series. Patch 1 is needed either way: programs that
-use MADV_HUGEPAGE today would not pick up a new flag.
-
-The rest answers your mail in the v2 thread:
-
-https://lore.kernel.org/r/20261229195800.4346e02d6ae8285f37fe9737@linux-foundation.org
-
-On Tue, 29 Dec 2026 19:58:00 -0800 Andrew Morton <akpm@linux-foundation.org> wrote:
-
-> Have you done much testing with MADV_NORMAL/MADV_RANDOM?
-
-Only some with MADV_NORMAL and none with MADV_RANDOM, so I ran both today.
-Seconds for a cold 2 GiB file, backwards unless noted; "random" is 20000
-single reads, and "change" is v3 against mainline:
-
-                          ra (KiB) parent (s) mainline (s) v3 (s) change
-  NORMAL, forwards             128       0.70         0.67   0.67  -0.7%
-  NORMAL, forwards            8192       0.33         0.36   0.31 -15.3%
-  NORMAL, every page           128       1.92         1.85   1.84  -0.5%
-  NORMAL, every page          8192       0.72         0.74   0.71  -4.6%
-  NORMAL, one in four          128       1.71         1.55   1.67  +7.1%
-  NORMAL, one in four         8192       0.70         0.69   0.67  -3.3%
-  NORMAL, 64 KiB chunks        128       1.40         1.32   1.29  -2.5%
-  NORMAL, 64 KiB chunks       8192       0.71         0.72   0.67  -6.9%
-  NORMAL, 1 MiB chunks         128       0.78         0.80   0.80  -0.9%
-  NORMAL, 1 MiB chunks        8192       0.71         0.71   0.68  -4.5%
-  NORMAL, random               128       0.95         0.72   0.72  +0.6%
-  NORMAL, random              8192       0.68         0.84   0.69 -17.8%
-  RANDOM, forwards            8192      20.12        20.04  19.38  -3.3%
-  RANDOM, every page           128      19.47        18.95  18.54  -2.2%
-  RANDOM, every page          8192      19.91        20.04  19.46  -2.9%
-  RANDOM, one in four         8192       4.78         4.92   4.81  -2.2%
-  RANDOM, 64 KiB chunks       8192      19.76        20.26  19.68  -2.9%
-  RANDOM, 1 MiB chunks        8192      19.86        19.85  19.79  -0.3%
-  RANDOM, random               128       0.78         0.74   0.75  +1.5%
-  RANDOM, random              8192       0.80         0.77   0.73  -5.6%
-
-v3 and mainline have the same median number of major faults in every row
-and read the same amount to within 0.1%, so I take the time differences
-between them as noise. Backward walks with MADV_NORMAL did not regress in
-0b9c0aeba938. MADV_RANDOM is slow in any direction because it turns
-readahead off.
-
-With 8 processes that read a cached 2 GiB file at random in a smaller
-memcg, with MADV_NORMAL and 20000 reads each, MB read (10 runs):
-
-  limit  ra (KiB) parent (MB) mainline (MB) v3 (MB) change
-  1536M       128        4188           537     537  +0.0%
-  1536M      8192      208901         38012   40274  +6.0%
-  1792M       128        2698           537     537  +0.0%
-  1792M      8192       75748         19349   19164  -1.0%
-
-The ranges of v3 and mainline overlap in all four rows. Mainline reads 74%
-to 87% less than the parent here, so I would not want to simply revert
-0b9c0aeba938.
-
-[...]
-
-> > I can send the
-> > code if it is useful to you.
-> 
-> Please do.
-
-That is v3, except that v3 also has the last-page check.
-
-> > I have not run your patch yet.
-> 
-> Not worth bothering, really.  Let's find a fix which uses the existing
-> readahead machinery without introducing that pte-peeking.
-
-I had run it by then, so here it is for comparison, in seconds. Both
-changes are against mainline:
-
-                       ra (KiB) mainline (s) v3 (s) change yours (s) change
-  HUGE, every page          128        17.62   0.37 -97.9%      2.05 -88.4%
-  HUGE, every page         8192        17.68   0.29 -98.4%      2.02 -88.6%
-  HUGE, one in four         128         4.46   4.56  +2.3%      4.25  -4.8%
-  HUGE, one in four        8192         4.38   4.56  +4.1%      4.42  +0.9%
-  HUGE, 64 KiB chunks       128        17.95  17.92  -0.1%     17.66  -1.6%
-  HUGE, 64 KiB chunks      8192        17.50  17.48  -0.1%     17.51  +0.1%
-  HUGE, 1 MiB chunks        128        18.03  16.97  -5.9%     17.64  -2.2%
-  HUGE, 1 MiB chunks       8192        18.08  17.41  -3.7%     17.91  -0.9%
-  HUGE, 8 threads           128         2.59   0.23 -91.2%      0.32 -87.7%
-  HUGE, 8 threads          8192         2.70   0.22 -92.0%      0.32 -88.0%
-  SEQ, every page           128        19.49   1.06 -94.6%      1.03 -94.7%
-  SEQ, every page          8192        43.80   0.51 -98.8%      1.06 -97.6%
-  SEQ, one in four          128         5.58   5.54  -0.8%      5.23  -6.4%
-  SEQ, one in four         8192        11.19  11.22  +0.3%     11.47  +2.5%
-  SEQ, 64 KiB chunks        128         1.94   1.91  -1.6%      1.88  -3.0%
-  SEQ, 64 KiB chunks       8192         3.05   3.11  +1.9%      3.07  +0.8%
-  SEQ, 1 MiB chunks         128         1.37   1.25  -8.8%      1.33  -3.0%
-  SEQ, 1 MiB chunks        8192         0.91   0.89  -2.8%      0.98  +7.9%
-
-For the chunks and one in four, all three kernels take the same number of
-major faults.
-
-MB read by 8 processes at random in a smaller memcg, as above but with
-MADV_HUGEPAGE and MADV_SEQUENTIAL (10 runs):
-
-  limit        ra (KiB) mainline (MB) v3 (MB) change yours (MB) change
-  HUGE, 1536M       128           562     558  -0.6%        557  -0.9%
-  HUGE, 1536M      8192           917     906  -1.3%        901  -1.7%
-  HUGE, 1792M       128           504     492  -2.3%        504  +0.0%
-  HUGE, 1792M      8192           714     722  +1.2%        720  +0.8%
-  SEQ, 1536M        128          3448    3452  +0.1%       3448  +0.0%
-  SEQ, 1792M        128          2268    2274  +0.3%       2267  -0.0%
-
-Eight threads that fault on the last pages of the same 400 blocks get 400
-of them mapped with a PMD in each of 10 runs with v3, 316 to 398 on
-mainline and 305 to 400 with your patch.
-
-v3 looks at the page cache and at PG_readahead only, not at page tables,
-and adds no field to the vma.
-
-[...]
-
-> Well that's the access patterm we're trying to fix, yes?
-
-Yes.
-
-Thanks,
-Qiliang
