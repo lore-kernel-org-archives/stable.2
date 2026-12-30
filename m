@@ -1,78 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798614390;
-	b=e9as7krVFy6CUZeMbLyPmy+U8TZFQbYHOG0/D3H168O7cn14QUwHAtCRcsz46UpQdIw8
-	 uAsJL2r//dZVczOCNR/Locj22ziXEoqDORYD4HG9wrtTzonjCu82FN1QySoMmZFHumGo7
-	 V6Ca521RkUnytv4iFNko4V6tbsqH6YsFJL7Ojcis5e3lPB4QmZ2gLlB0YSkCHrKjdOooc
-	 YkXloKwCpc1pfcXow8uk3wAvJxV7sWhKDFTqh/7MjAPW7wIDSByHYibWB+Qg1ZnggGt3t
-	 my/KQ/ExniP06RsGA4MfoMNNCwIn7YDPXvQpFkSYUCDdB57e98NfJQnoJFZA5+8pWhQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798614390;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=I7lwoM0pPDetCNKLQxqeHbOoaiQCz3Jj5JrJM/ixpFg=;
-	b=1QFHQtmdTQFDeK5f+WMVQog+p4honEVWRLlnI/h1Hkha04ee/o/G4dXkCMnQ/Gr5hBsO
-	 Dj/FHwvCMwLhkais8LybFtgvWF95SrNzTqYDkFsogfQiavdpxDHmXA4tDrm5be9DLuhun
-	 i+JDe6WzMvuF/rI/LrUnWK80dSv61lUkS9kMUIW5LIabeeKSGzNIrRdW1zAN6L5P4Zocs
-	 deHn118p1FETTx7IoAz2U3R/9IdCEyUEufZJgmoe/6aPVVBYfHX6KijSyskQ7wQ4xjtcd
-	 60u87Vv68Z2vd/pm9r1155ZeqMNm7AXdtL5SvBJIPOXs1bKZkHGtk6ooqIwz0wqVeKw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eqwY8Ocq;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798614570;
+	b=jTanSNWXeS1S5Zeq9QnMvJEP4gxTFJD084mtRi4PU/y9dHHzWeE/uyuNn4bVv2cz8n2f
+	 3FfJe1Abi29yMUkV2IqWVEGGGd3cAu5KnqBG5+ErMvwXn9sPSJ+HTMv9xnjMWBupDWGvN
+	 Os4FV66cbpX/f762ATUREJ60kWZPLEI505FZG5nuFWTdeXJFqKTmhjRe3HFxgpht17Voh
+	 0YLzI9UpgEJWr3V6GxE3fuLfxE/rZdxS9cU4uAT2hTHyaTz5BOkg7l3qll3srmnLu8NVU
+	 FyJF3/1qblqYdW2TjlY013E8/10jvsKflOtwKaKvb4bd2j8pm2KbXYkdBr/9sKzpiTA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798614570;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=g3oamYjWKBMe4x6HpWMSZ6c15FnSYx/T5GTJdHnX88k=;
+	b=p+XZF40IFMhujjjTIPlc7Y/IGjS5ULplmHiN7Vh0aGrVNc+RdAFEDTLjlQzgaH96n5yF
+	 V2jdweFM/KI6bH1Dc1uaWMSmTSu/RTKHov28RY5rI+BMw9QTUi2Fh0Zsf12wawszti75U
+	 xZLmneLAiBLbNTwD/bwV4LXkOCxtl2ibSvPkUgOTmXQgn/91N7NnNcAUGUFD6bpvSJZXk
+	 P+7EL+gQdPkTI43m8kvZ7kzTsXtwqeTnyZsE/ilU5YkHn1uv1AHX7pRJUlYKNkfySUrVu
+	 WfgnCL4c2l86p3Q/ui/HyTTwAgTB6HiGqs6RAsfVQrOJp2Pf1p0p2aIxy+sEVASv3Xg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TwylpL4Q;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2A1A606A31F;
-	Wed, 30 Dec 2026 07:06:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61698606A31F;
+	Wed, 30 Dec 2026 07:09:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eqwY8Ocq
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798614390;
-	b=CIbgUYfa0QpJLOgxJihidxhKVaG8gzrNTUzbqhF06EAhTrqSDGeIZ3h2B0SR6m1Oqtbr
-	 8YeCvi+7mUOzL+p+2cmaEjA1QTseNS5xxPter+G0JD3eucxGMb2Y0TJJ9ak6yKI06dffh
-	 rTgEFGtyHcuAqR6TeoVk68PeQrXLC32NPAqaqaveieAVy5l+A8rdwUNYJ+IrQVEkzbl2q
-	 4Hf1TePfNGm16ClVo56BqtDX4wkyWz7jZbE87kx0khyCTvIagQhnGhTjhhf/8QDasGlw8
-	 XHulf0L+PJnv5m7jQOLXZPg1JbDHDtU2GDRweq2K0Gm2D0CMNJ/SvSRzahlwFUa2zXA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798614390;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=I7lwoM0pPDetCNKLQxqeHbOoaiQCz3Jj5JrJM/ixpFg=;
-	b=n/fZ9meEeUHrg6XC9IEVNYlRCAspLxXYvN4755uICcqOxzuyaHTnNrVsoYlM7h57Nt8G
-	 y7u4ftTxmEFF/LCRw3iSwAKEaZ8td7v2eU5VHqBE4WvjBnJrHAyc60p1MQTm+irdGFSdg
-	 N3xqkecBixGr1L7AIBWKquEks5G84ELMhVsdY6kGArKa3znSL6IfvMyGUYnLDp46fXQ6l
-	 lPmo690Y2vEN9+tXqOditF8Ui1tx9aEjzUHLtEmbxyvqjAi/L6Y0nuA/bcvXXAs0krOBA
-	 CzlnrcJBYgzL3Ior5YOqgIA7U8oE6ZE921M2yWWWJTVCd70vJ1bqB75v238aODothwg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D73A91F000D9;
-	Wed, 30 Dec 2026 07:06:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TwylpL4Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8ABA1F000D9;
+	Wed, 30 Dec 2026 07:09:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798614390;
-	bh=I7lwoM0pPDetCNKLQxqeHbOoaiQCz3Jj5JrJM/ixpFg=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=eqwY8OcqODQ+pCED/9XwerKi8Y2IUFgwE5WOwu0YV7YNc79JzSYiQb4b0fl+XYw81
-	 Fpu1DVuLkGGQHYmgFl4/pDgyzR11R+0YwBeuoA94hAXwZq3o1OnzSCK1W7K7lYJSun
-	 whJwB92G+w0KixqkKWwv8NPDkmI2usGuqrEsdhhZfAprxzVTRp8J1Vgac0Kc2xO18M
-	 7PlFvxC0EkeoJP6FAPNCH7JiKMAb3k4KL6RdAWzleZEIMYY1zbkHTYgI+OeRPFNAfC
-	 daanICpeRpUB6krr0eeyOyRpJ6Q7qV+qZxihQJnzaGvyD9i0IDb2UXShJEtLB+YtzA
-	 vRMELU2Y6ZC/A==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3E2AF58A1D;
-	Wed, 30 Dec 2026 07:06:29 +0000 (UTC)
-From: Anh Nguyen Hoang via B4 Relay <devnull+anhnh.4work.gmail.com@kernel.org>
-Date: Wed, 30 Dec 2026 14:06:29 +0700
-Subject: [PATCH] usb: cdnsp: Fix mixed up num_sgs and num_mapped_sgs
+	s=k20260515; t=1798614570;
+	bh=g3oamYjWKBMe4x6HpWMSZ6c15FnSYx/T5GTJdHnX88k=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=TwylpL4Qk0asdxtkLdWoXrmYm6S1fja0/4bHpHvb+Ttk8J+av6HCxWy+paJW78/wv
+	 BFiVMMsLUlRCpltmr3UgOld4zC3zxcGTcmxHCHQm4Qi4Yd2mNAr/4NiiTwdV6mDPen
+	 HK4s5WZfHuwYTrQ23j0qNJotSGYy3vms4A0FXjQigQ8OJc5Y8yMJP5SLCpEkyotQKm
+	 YPXNyi/FzNpYEmcaqa4Ckt3rwNGvchAAHCrOdw3+cZ+m28zHYHCpO7SYEFsvk2V75/
+	 SJK45YqJeE2NtLkNoK4pTsL3GOXLcbvmKlvKwdxAdbs7KXGWqlxS3jMRGQQnCb5UO8
+	 o85EiW/y/+K9g==
+Subject: Re: [PATCH net v2 2/3] wan: wanxl: fix off-by-one port check in
+ wanxl_rx_intr()
+From: netdev-bot+sashiko@kernel.org
+To: 0xbeac@gmail.com
+Cc: khc@pm.waw.pl, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, stable@vger.kernel.org
+Date: Wed, 30 Dec 2026 07:09:29 +0000
+Message-ID: <179861456927.2435140.12219767048634121689@kernel.org>
+In-Reply-To: <20261228070635.1922244-3-0xbeac@gmail.com>
+References: <20261228070635.1922244-3-0xbeac@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -82,115 +63,296 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261230-kbug-l1231-v1-1-ae19bb1be64b@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAHStNGsC/yXMQQ5AMBCF4avIrDVpS2hcRSyKKYOUtCoScXfF7
- n2L91/g0RF6qJILHB7kabURIk2gG7UdkFEfDZLLQsiMs7kNA1viFCxXmpteS1WUCPGwOTR0frG
- 6+e1DO2G3vwW47wc1M79hbgAAAA==
-X-Change-ID: 20261230-kbug-l1231-48a0fda2867e
-To: Pawel Laszczak <pawell@cadence.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Peter Chen <peter.chen@kernel.org>, Roger Quadros <rogerq@kernel.org>, 
- linux-usb@vger.kernel.org, stable@vger.kernel.org, 
- Anh Nguyen Hoang <anhnh.4work@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798614388; l=3306;
- i=anhnh.4work@gmail.com; s=20261210; h=from:subject:message-id;
- bh=P+m3JOnYzN91Rd80cFUDfxpFGeHQMfwoj6NBhLE7Hto=;
- b=+He/pKwOamr88uwYlwS5j0fOJVVaLZDzSaqxpPzN/DErdJG7PuiVv81+PuPfdQPqbmlnl/YeH
- VQ00163ykIBB2agSlqNStjFhbSmOH/C0sqFTX9LHz0qRR99D316l4G/
-X-Developer-Key: i=anhnh.4work@gmail.com; a=ed25519;
- pk=qep3A1lIz9kbrRbJzMKJBUqwrN9O7QoQUSno6aVko3g=
-X-Endpoint-Received: by B4 Relay for anhnh.4work@gmail.com/20261210 with
- auth_id=1820
-X-Original-From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
-Reply-To: anhnh.4work@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-The queue functions walk the DMA addresses of an sg request for num_sgs
-entries. When the IOMMU merges entries, they step past the last mapped
-one, run off the end of the list and dereference a NULL pointer.
-cdnsp_align_td() has the opposite problem: it copies from the CPU side
-of the list with num_mapped_sgs, stops early and sends stale bounce
-buffer data to the host.
+Critical: 0 · High: 1 (5) · Medium: 1 · Low: 1
 
-Use num_mapped_sgs for the DMA side and num_sgs for the copy.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Found by a static analysis tool.
+New issues:
+- [High] The corrected bounds check in wanxl_rx_intr() can be bypassed by
+  a double fetch.
+- [Medium] With the stricter check, wanxl_rx_intr() drops valid packets
+  for a port that is registered and open but not yet counted in…
+- [Low] The commit message describes an out-of-bounds read and a use-
+  after-free in wanxl_rx_intr(), and tags the patch for stable, without…
 
-Fixes: 3d82904559f4 ("usb: cdnsp: cdns3 Add main part of Cadence USBSSP DRD Driver")
-Fixes: 82b0417e4bfc ("usb: cdnsp: : add scatter gather support for ISOC endpoint")
-Cc: stable@vger.kernel.org
-Signed-off-by: Anh Nguyen Hoang <anhnh.4work@gmail.com>
----
-Reproduced in an x86_64 QEMU VM with KASAN behind the emulated Intel
-IOMMU, using test code as the controller and no Cadence hardware. Merged
-lists gave stale bounce data on an IN request and a null-ptr-deref in
-cdnsp_queue_bulk_tx() and cdnsp_queue_isoc_tx(). All three pass now.
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but at this commit
+  wanxl_pci_remove_one() still unregisters and frees every netdev with…
+- [High] This problem wasn't introduced by this patch, but
+  wanxl_rx_intr() passes desc->length, a 32-bit value written by the…
+- [High] This problem wasn't introduced by this patch, but wanxl_close()
+  frees outstanding TX skbs (wanxl.c:437-442) with no lock or…
+- [High] This problem wasn't introduced by this patch, but the driver
+  hands descriptors to and from the card through desc->stat without…
+- [High] This problem wasn't introduced by this patch, but
+  wanxl_tx_intr() treats any TX descriptor status other than PACKET_FULL…
 
-This patch was drafted with AI assistance (Claude, claude-opus-5-6).
+--
 
-Testing:
-- Compile-tested on x86_64 (allmodconfig, W=1):
-  drivers/usb/cdns3/cdnsp-ring.o; no new warnings.
-- checkpatch.pl --strict: no errors or warnings.
----
- drivers/usb/cdns3/cdnsp-ring.c | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+wan: wanxl: fix off-by-one port check in wanxl_rx_intr()
 
-diff --git a/drivers/usb/cdns3/cdnsp-ring.c b/drivers/usb/cdns3/cdnsp-ring.c
-index 715658c981ff..f6fac5aee8fd 100644
---- a/drivers/usb/cdns3/cdnsp-ring.c
-+++ b/drivers/usb/cdns3/cdnsp-ring.c
-@@ -1732,7 +1732,7 @@ static unsigned int count_sg_trbs_needed(struct cdnsp_request *preq)
- 
- 	full_len = preq->request.length;
- 
--	for_each_sg(preq->request.sg, sg, preq->request.num_sgs, i) {
-+	for_each_sg(preq->request.sg, sg, preq->request.num_mapped_sgs, i) {
- 		len = sg_dma_len(sg);
- 		num_trbs += cdnsp_count_trbs(sg_dma_address(sg), len);
- 		len = min(len, full_len);
-@@ -1834,7 +1834,7 @@ static int cdnsp_align_td(struct cdnsp_device *pdev,
- 	/* Create a max max_pkt sized bounce buffer pointed to by last trb. */
- 	if (preq->direction) {
- 		sg_pcopy_to_buffer(preq->request.sg,
--				   preq->request.num_mapped_sgs,
-+				   preq->request.num_sgs,
- 				   seg->bounce_buf, new_buff_len, enqd_len);
- 		seg->bounce_dma = dma_map_single(dev, seg->bounce_buf,
- 						 max_pkt, DMA_TO_DEVICE);
-@@ -1887,8 +1887,8 @@ int cdnsp_queue_bulk_tx(struct cdnsp_device *pdev, struct cdnsp_request *preq)
- 
- 	full_len = preq->request.length;
- 
--	if (preq->request.num_sgs) {
--		num_sgs = preq->request.num_sgs;
-+	if (preq->request.num_mapped_sgs) {
-+		num_sgs = preq->request.num_mapped_sgs;
- 		sg = preq->request.sg;
- 		addr = (u64)sg_dma_address(sg);
- 		block_len = sg_dma_len(sg);
-@@ -2242,8 +2242,8 @@ int cdnsp_queue_isoc_tx(struct cdnsp_device *pdev,
- 
- 	td_len = preq->request.length;
- 
--	if (preq->request.num_sgs) {
--		num_sgs = preq->request.num_sgs;
-+	if (preq->request.num_mapped_sgs) {
-+		num_sgs = preq->request.num_mapped_sgs;
- 		sg = preq->request.sg;
- 		addr = (u64)sg_dma_address(sg);
- 		block_len = sg_dma_len(sg);
+This commit changes the port index check in wanxl_rx_intr() from > to >= so
+that an RX descriptor naming port card->n_ports is rejected. The old check let
+that index through, which could read past card->ports[] on 1-port and 2-port
+cards or use a just-freed port->dev during probe error unwind.
 
----
-base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
-change-id: 20261230-kbug-l1231-48a0fda2867e
+> When the port index equals card->n_ports, the check passes and indexes
+> card->ports[card->n_ports]. On 1-port and 2-port cards this reads past
+> the end of card->ports[]. During probe error unwind after a failed
+> register_hdlc_device(), it can also dereference the just-freed
+> port->dev pointer before wanxl_pci_remove_one() frees the IRQ.
 
-Best regards,
---  
-Anh Nguyen Hoang <anhnh.4work@gmail.com>
+[Severity: Low]
+This isn't a bug in the code, but could the commit message say what has to
+happen for wanxl_rx_intr() in drivers/net/wan/wanxl.c to see such an index?
 
+Both cases need the card to post an RX descriptor for a port the host never
+opened. The in-tree firmware only writes an RX descriptor status in its rx
+routine, using the index of the port being serviced:
 
+drivers/net/wan/wanxlfw.S:rx_ignore_data
+	movel packet_full(%d0), (%d2)	// update desc stat
+
+and it only enables the receiver at the end of open_port:
+
+drivers/net/wan/wanxlfw.S:open_port_3
+	orl #0x00000030, SCC_GSMR_L(%a2) // enable SCC
+
+So the impact looks limited to faulty or malicious hardware or firmware.
+
+Since the patch is tagged for stable, would a sentence noting that the index
+comes from device-written memory, and that a misbehaving card is required, be
+worth adding?
+
+> diff --git a/drivers/net/wan/wanxl.c b/drivers/net/wan/wanxl.c
+> index a1c6d2bd44582..57816c340c797 100644
+> --- a/drivers/net/wan/wanxl.c
+> +++ b/drivers/net/wan/wanxl.c
+> @@ -193,7 +193,7 @@ static inline void wanxl_rx_intr(struct card *card)
+>  
+>  	while (desc = &card->status->rx_descs[card->rx_in],
+>  	       desc->stat != PACKET_EMPTY) {
+> -		if ((desc->stat & PACKET_PORT_MASK) > card->n_ports) {
+> +		if ((desc->stat & PACKET_PORT_MASK) >= card->n_ports) {
+
+[Severity: High]
+Can card->ports[] still be indexed out of bounds here if desc->stat changes
+after the check?
+
+In drivers/net/wan/wanxl.h, desc_t declares the field as volatile, and the
+descriptors live in coherent memory that the card can write:
+
+	volatile u32 stat;
+
+wanxl_rx_intr() in drivers/net/wan/wanxl.c loads it once for the new check,
+then loads it again for the index:
+
+	struct port *port = &card->ports[desc->stat &
+					    PACKET_PORT_MASK];
+	struct net_device *dev = port->dev;
+
+If a faulty or hostile device presents port 0 for the check and a higher port
+for the second load, a 1-port or 2-port card would take port->dev from past
+the end of the array. That pointer is then used for dev->stats updates,
+hdlc_type_trans() and netif_rx().
+
+Would it be better to read desc->stat once into a local variable, and use that
+value for the empty test, the port check and the index?
+
+[Severity: Medium]
+Can the stricter check in wanxl_rx_intr() drop valid packets for a port that
+is registered and open, but not yet counted in card->n_ports?
+
+In drivers/net/wan/wanxl.c, wanxl_pci_init_one() makes the netdev visible
+before it increments the count:
+
+	if (register_hdlc_device(dev)) {
+		...
+	}
+	card->n_ports++;
+
+If the probing task is delayed between these two steps, userspace could attach
+an HDLC protocol and bring the interface up. Packets received on port i while
+n_ports == i were accepted by the old check, with a valid port->dev.
+
+With the new check they are discarded, and each one logs the pr_crit()
+message "received packet for nonexistent port".
+
+The window is short, but no lock appears to cover both the registration and
+the increment. Should the port be counted before it becomes openable, or
+should the check use a separate count of allocated ports?
+
+[Severity: High]
+This is a pre-existing issue, but does the probe unwind use-after-free
+described in the commit message stay reachable at this commit through port
+indices below card->n_ports?
+
+In drivers/net/wan/wanxl.c, wanxl_pci_remove_one() frees the netdevs while the
+handler is still registered and the card is running:
+
+	for (i = 0; i < card->n_ports; i++) {
+		unregister_hdlc_device(card->ports[i].dev);
+		free_netdev(card->ports[i].dev);
+	}
+
+	/* unregister and free all host resources */
+	if (card->irq)
+		free_irq(card->irq, card);
+
+If register_hdlc_device() fails for the second or a later port, or on normal
+removal, an interrupt arriving between free_netdev() and free_irq() can still
+reach the freed netdevs:
+
+wanxl_intr()
+  wanxl_tx_intr(&card->ports[i])
+  wanxl_cable_intr(&card->ports[i])
+  wanxl_rx_intr(card)
+
+The cable doorbell does not need an open port, because the firmware rings it
+from check_csr in its periodic timer.
+
+This appears to be resolved later in the series by "wan: wanxl: disable and
+free IRQ before unregistering netdevs", which masks the PLX interrupt enables
+and calls free_irq() before the loop.
+
+>  			pr_crit("%s: received packet for nonexistent port\n",
+>  				pci_name(card->pdev));
+>  		} else {
+
+[Severity: High]
+This isn't a bug introduced by this patch, but can desc->length trigger
+skb_over_panic() in this branch of wanxl_rx_intr() in drivers/net/wan/wanxl.c?
+
+The length is a 32-bit value written by the card, and it is used without being
+checked against BUFFER_LENGTH:
+
+	skb_put(skb, desc->length);
+
+A value larger than the skb tailroom would reach BUG() in hard interrupt
+context. A value that fits the tailroom but exceeds what the card wrote would
+pass uninitialized skb data up the stack.
+
+The bundled firmware has its own limit, but it is a signed 16-bit compare done
+after subtracting the parity size:
+
+drivers/net/wan/wanxlfw.S:rx_parity
+	subw parity_bytes(%d0), %d3	// D3 = packet length
+	cmpw #HDLC_MAX_MRU, %d3
+	bgt rx_bad_frame
+
+A negative result would pass and be stored as a length near 65535. It is not
+established whether the serial controller ever reports such a short frame as
+good.
+
+Should the host check the length before calling skb_put()?
+
+[Severity: High]
+This is a pre-existing issue, but are dma_wmb() and dma_rmb() missing around
+the desc->stat handoff in drivers/net/wan/wanxl.c?
+
+In wanxl_rx_intr(), nothing orders the new buffer address before the
+descriptor is given back to the card:
+
+	desc->address = skb ?
+		dma_map_single(&card->pdev->dev,
+		...
+	desc->stat = PACKET_EMPTY; /* Free descriptor */
+
+When the RX ring is full, the firmware polls the status and then reads the
+address:
+
+drivers/net/wan/wanxlfw.S:rx_good_frame
+	cmpl #PACKET_EMPTY, (%d2)	// desc stat
+	...
+	movel 4(%d2), %a1
+
+On a weakly ordered CPU, could the card see PACKET_EMPTY with the old address,
+and write a packet into a buffer already passed to netif_rx()? On x86 the
+remaining risk is compiler reordering, since desc->address is not volatile.
+
+wanxl_xmit() has the same gap between the address and length stores and
+desc->stat = PACKET_FULL. The receive path also reads desc->length after
+desc->stat without a read barrier, so a stale length could reach skb_put().
+
+[Severity: High]
+This isn't a bug introduced by this patch, but can wanxl_close() and
+wanxl_tx_intr() in drivers/net/wan/wanxl.c both free the same TX skb when an
+interface is brought down with traffic in flight?
+
+wanxl_close() reclaims descriptors with no lock or synchronize_irq() against
+the handler, and leaves port->tx_skbs[] pointing at the freed skb:
+
+	if (desc->stat != PACKET_EMPTY) {
+		desc->stat = PACKET_EMPTY;
+		dma_unmap_single(&port->card->pdev->dev,
+		...
+		dev_kfree_skb(port->tx_skbs[i]);
+	}
+
+The stock firmware can confirm the close and then run tx_end for the same port
+in the same main loop iteration:
+
+firmware                              host
+close_port
+  clrl STATUS_OPEN(%d1)
+                                      wanxl_close()
+                                        sees open == 0
+                                        stat = PACKET_EMPTY
+                                        dma_unmap_single()
+                                        dev_kfree_skb()
+tx_end
+  movel #PACKET_SENT, (%d2)
+rings the doorbell
+                                      wanxl_tx_intr()
+                                        reads skb->len
+                                        dma_unmap_single()
+                                        dev_consume_skb_irq()
+
+Here wanxl_tx_intr() would use the freed skb, unmap it a second time and free
+it again.
+
+A handler already running on another CPU could also process the same
+PACKET_SENT descriptor as the close loop. And if the card does not confirm the
+close within one second, wanxl_close() still frees buffers the card may be
+reading.
+
+[Severity: High]
+This is a pre-existing issue, but what happens in wanxl_tx_intr() in
+drivers/net/wan/wanxl.c if the device writes a TX status for a slot with no
+outstanding skb?
+
+Any status other than PACKET_FULL or PACKET_EMPTY is treated as a completion,
+and the skb is used without a check:
+
+	struct sk_buff *skb = port->tx_skbs[port->tx_in];
+
+	switch (desc->stat) {
+	...
+	default:
+		dev->stats.tx_packets++;
+		dev->stats.tx_bytes += skb->len;
+	}
+	...
+	dev_consume_skb_irq(skb);
+	port->tx_in = (port->tx_in + 1) % TX_BUFFERS;
+
+For a slot that was never used, skb is NULL and skb->len would oops. For a
+slot used before, port->tx_skbs[] still holds the old pointer, so this would
+be a use-after-free and a second free.
+
+This needs a faulty or hostile device, which is the same precondition as the
+port index check in this patch.
+
+Would it make sense to stop when the slot is NULL, and to clear
+port->tx_skbs[port->tx_in] after each completion?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261228070635.1922244-1-0xbeac%40gmail.com
