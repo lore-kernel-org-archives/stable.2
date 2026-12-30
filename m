@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.154.239.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798654120;
-	b=yE6ulyHS1UpCB114ZQJ6BQ9aSW3cZ5vDUQoZqgr5MjPVk0hyHE7h1s/phMzvoW1+g7PK
-	 UBVttt/M5B3KZDDPBsGRXXGXzRJPcsf4Ko4DeEUcQKQz1VTRnSeQTNUe+IozEiUnlk8Jj
-	 G1fU90SjmSIoEnb6mkl/oXLr95iJoY+aFtm46fWQpZwpXXtY0uDXQo5sh1NK4jrk1Fbla
-	 AGGJiv4fY3LL4a1CLr7OngzXabjS/08PIVAvh89lTuS9C8XssAyU/Gkyjfquz7ofAA8FO
-	 GP1iTV+CIh1+U3G4wELSDnjxEZWNdxiIUucR2u9pbMHL5Vy0pgHdBB7rEtdON2zfiWQ==
+	t=1798654121;
+	b=TtpfC4G4G8r6sngoWM7oeXRaN+IQYacJznV2s/hJirF0qm070DRUXQU0O6fdhkUA9Eo5
+	 5Gbp3mtEcvdkpDY5V6C8IxIIWBgB5hex4OeygZZtR92ECy55F9car5tf3Wd/68tjgwWI2
+	 wtr4XgQzxhJjwvmF5CBMkn4Wvdqh9TpUJCWAlbH90mWFKwb2D+cal3YSQe/S9BCrHzY12
+	 4K1eFx7YZMsq1nFSQVcS3fq1+YZxGlCoc5ytk1njVhzCZDwiEqB9J7v24k+xKmqG2oRMj
+	 ulVGgf5tpRrYr5wXIiXA3DFeRa3t1XI1xkHVFKvEaXt06kIuj4NjoAi87Ka+hgQ0qvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798654120;
-	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:From:
-	 Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=RRpjSKlTeMPUctwwuMiWS8oPDzIXiZePchjY97pCj6U=;
-	b=dlr8GxEuVmWpD2/paouISyL3OZP81Y+ua32dBpfrZ2WRbNWhyj0gLzZYJKt1zR66EACK
-	 kiypdMtkYWE8G0vmcrl58heFCQWRWFf1TXBYELAzliyi1GVuffk24mp7XO4rbl9YL+9aK
-	 W4OEqPcbzkHOlbUOlMlOTQ6r/SLXRR9MiI+cSZYbr91RoTMYB8pR3Ofl2ybu50dPdZO0g
-	 lQzCqbWigCxCFqVUHcjqjQcUr4VPT7noOGBKs6ZrGMfp9o96ZDTVZLheGX0RVXCm9sAae
-	 C9mN2odJOX3M7b1SRjSrnV62oh7+ty1BStiiQeiy+mdVkxm3DCWMztNVS1bfEvwYF1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798654121;
+	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
+	bh=D7zyblIRQGZ+aUeUWwY9bQwYm7rk3NOTcxKwydHWukI=;
+	b=iFceY9lmha2RTukRc1ITYUr/AwEi/EqoNTq5TJeYl6Z4qYcMrySsm+FYpckwwbgrRKkY
+	 ++Dl6PGA20kyWyfh6htAWGau6TZoBGQDuWl21/Al6EkcVsxkIe8m/EcLlBo4v7c1F6KIg
+	 yK6YmhBr4fgQ4KudPW9YfFKtsG5oWUasLjZ0XoTNdAFdIbbYdPa/Qs6TiVtojEru1zlbe
+	 4u5hmgOc54+/rPnz2rPxbPzz4F8cTen028B05c2lV1lX7UXPeFLu4lp+1ii+aWXrkdI9r
+	 y6WGTciMUug5C6mju1J4ejR8kxsJl1H1ZOUd030LpZbEhY8ybRG5GEuGdyuGWV3gbmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=yandex-team.ru;
 	spf=pass smtp.mailfrom=yandex-team.ru;
-	dkim=pass header.d=yandex-team.ru header.i=@yandex-team.ru header.a=rsa-sha256 header.s=default header.b=hFnQCCXd;
+	dkim=pass header.d=yandex-team.ru header.i=@yandex-team.ru header.a=rsa-sha256 header.s=default header.b=H+FMDaRk;
 	arc=none smtp.remote-ip=178.154.239.200
 Received: from forwardcorp1d.mail.yandex.net (forwardcorp1d.mail.yandex.net [178.154.239.200])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60FEA606A683;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60EBB606A31F;
 	Wed, 30 Dec 2026 18:08:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60FEA606A683
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60EBB606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yandex-team.ru
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yandex-team.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=yandex-team.ru header.i=@yandex-team.ru header.a=rsa-sha256 header.s=default header.b=hFnQCCXd
+	dkim=pass (1024-bit key) header.d=yandex-team.ru header.i=@yandex-team.ru header.a=rsa-sha256 header.s=default header.b=H+FMDaRk
 Received: from mail-nwsmtp-smtp-corp-main-68 (mail-nwsmtp-smtp-corp-main-68.yp-c.yandex.net)
-	by forwardcorp1d.mail.yandex.net (postfix) with ESMTPS id 1868280F86;
+	by forwardcorp1d.mail.yandex.net (postfix) with ESMTPS id C8C3E80E9C;
 	Wed, 30 Dec 2026 21:08:31 +0300 (MSK)
 Received: from [127.0.1.1]
-	by mail-nwsmtp-smtp-corp-main-68 with ESMTPSA id T8sGxH5UnqM0-cqZtLCHg;
-	Wed, 30 Dec 2026 21:08:30 +0300
+	by mail-nwsmtp-smtp-corp-main-68 with ESMTPSA id T8sGxH5UnqM0-FlSDKqQm;
+	Wed, 30 Dec 2026 21:08:31 +0300
 X-Yandex-Fwd: 1
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex-team.ru;
-	s=default; t=1798654110;
-	bh=RRpjSKlTeMPUctwwuMiWS8oPDzIXiZePchjY97pCj6U=;
-	h=Cc:To:Message-Id:Date:Subject:From;
-	b=hFnQCCXdiy8ocfX0v24zxT0RZMlYkgzInnJH8nb5YV5G9iv0LxeIARGHEsGzfelk6
-	 cyTphVNwZmzK/iEjCxVU+HPuxFjmvryRF2uaTBAXVJbtc/rdtay4btyDpplNywNnSK
-	 36AfEEOqmb1HB/+Sn1zUdbZ90sibBMbZk4iR3NiE=
+	s=default; t=1798654111;
+	bh=D7zyblIRQGZ+aUeUWwY9bQwYm7rk3NOTcxKwydHWukI=;
+	h=Cc:In-Reply-To:Message-Id:To:Date:References:From:Subject;
+	b=H+FMDaRkPNwpVVTRSGzlWKSDVK1uv0Tm87YrqrTlMqT81q5BmJlwE3yvLeDL1Olwl
+	 5pP9Il9DBn7naxFnHt4YANOQeV8fxQH6H2/Sjp/3yfEBUmKnF+woPTDds+xi1CbyDf
+	 c4HCHSq/z0bs6flaeFlCIvRMEb/J+b/aTRmBz39Q=
 Authentication-Results: mail-nwsmtp-smtp-corp-main-68; dkim=pass header.i=@yandex-team.ru
 From: Mikhail Rudenko <xyzzy@yandex-team.ru>
-Subject: [PATCH 6.12 0/2] selftests: net: Restore traceroute failure and
- skip handling on 6.12.y
-Date: Wed, 30 Dec 2026 21:08:18 +0300
-Message-Id: <20261230-b4-stable-6-12-selftests-traceroute-v1-0-356510d8a726@yandex-team.ru>
+Date: Wed, 30 Dec 2026 21:08:19 +0300
+Subject: [PATCH 6.12 1/2] selftests: net: lib: Move checks from
+ forwarding/lib.sh here
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,69 +63,209 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWNQQrCMBAAv1L27Eqy1oB+RTwkm61GSivZrQilf
- zfqceYws4JKLaJw7lao8ipa5qmB33XA9zjdBEtuDOQoeDo4TD2qxTQKBvSEKuNgoqZoNbLUeTF
- BZu4p5mMO7gSt9KwylPfvcoGw9wTXv9UlPYTtO4Bt+wD28Yo7jQAAAA==
-X-Change-ID: 20261230-b4-stable-6-12-selftests-traceroute-ccc42ad5d609
+Message-Id: <20261230-b4-stable-6-12-selftests-traceroute-v1-1-356510d8a726@yandex-team.ru>
+References: <20261230-b4-stable-6-12-selftests-traceroute-v1-0-356510d8a726@yandex-team.ru>
+In-Reply-To: <20261230-b4-stable-6-12-selftests-traceroute-v1-0-356510d8a726@yandex-team.ru>
 To: stable@vger.kernel.org
 Cc: Petr Machata <petrm@nvidia.com>, Ido Schimmel <idosch@nvidia.com>, 
  netdev@vger.kernel.org, Amit Cohen <amcohen@nvidia.com>, 
  Shuah Khan <skhan@linuxfoundation.org>, Jakub Kicinski <kuba@kernel.org>, 
- Mikhail Rudenko <xyzzy@yandex-team.ru>, 
- Nikolay Aleksandrov <razor@blackwall.org>, Paolo Abeni <pabeni@redhat.com>
+ Mikhail Rudenko <xyzzy@yandex-team.ru>
 X-Mailer: b4 0.15.2
 
-Please apply the two attached backports to 6.12.y. Without them,
-traceroute.sh can report success when a probe fails.
+From: Petr Machata <petrm@nvidia.com>
 
-Already backported in Linux 6.12.58
+[ Upstream commit af76b4431818cf7a73cf0ec19465ad3b01cdb159 ]
 
-  selftests: traceroute: Use require_command()
-  upstream 47efbac9b768 -> 6.12.y 51d35366f917
+For logging to be useful, something has to set RET and retmsg by calling
+ret_set_ksft_status(). There is a suite of functions to that end in
+forwarding/lib: check_err, check_fail et.al. Move them to net/lib.sh so
+that every net test can use them.
 
-  selftests: traceroute: Return correct value on failure
-  upstream c068ba9d3ded -> 6.12.y 317d3bbc2222
+Existing lib.sh users might be using these same names for their functions.
+However lib.sh is always sourced near the top of the file (checked), and
+whatever new definitions will simply override the ones provided by lib.sh.
 
-The script now calls require_command() to skip the test if a tool is
-missing and check_err() to record failed probes. On 6.12.y both helpers
-are still in forwarding/lib.sh, but traceroute.sh loads net/lib.sh.
+Signed-off-by: Petr Machata <petrm@nvidia.com>
+Reviewed-by: Amit Cohen <amcohen@nvidia.com>
+Acked-by: Shuah Khan <skhan@linuxfoundation.org>
+Link: https://patch.msgid.link/f488a00dc85b8e0c1f3c71476b32b21b5189a847.1731589511.git.petrm@nvidia.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 
-Running the imports and helper calls from traceroute.sh in isolation
-on 6.12.124 reproduced these Bash errors.
+[6.12: Insert after log_info().]
 
-  traceroute.sh: line 280: require_command: command not found
-  traceroute.sh: line 190: check_err: command not found
-
-Missing upstream prerequisites for 6.12.y, in application order
-
-  1. upstream af76b4431818cf7a73cf0ec19465ad3b01cdb159
-     selftests: net: lib: Move checks from forwarding/lib.sh here
-
-  2. upstream f802f172d78b8b96dcd1832dc7c8da8ee9dcbc29
-     selftests: forwarding: lib: Move require_command to net, generalize
-
-Patch 1 moves check_err() and its related helpers into net/lib.sh.
-Patch 2 makes require_command() available there too. Only the placement
-of the helpers differs from upstream. Both commits are in v6.18.
-
-In a focused shell test, the missing check_err left RET at zero after
-a forced failure. log_test printed [ OK ] and EXIT_STATUS stayed zero.
-With both patches, the same failure reports [FAIL] with status 1 and
-a missing traceroute6 reports [SKIP] with status 4.
-
+Signed-off-by: Mikhail Rudenko <xyzzy@yandex-team.ru>
 ---
-Petr Machata (2):
-      selftests: net: lib: Move checks from forwarding/lib.sh here
-      selftests: forwarding: lib: Move require_command to net, generalize
+ tools/testing/selftests/net/forwarding/lib.sh | 73 ---------------------------
+ tools/testing/selftests/net/lib.sh            | 73 +++++++++++++++++++++++++++
+ 2 files changed, 73 insertions(+), 73 deletions(-)
 
- tools/testing/selftests/net/forwarding/lib.sh | 83 ------------------------
- tools/testing/selftests/net/lib.sh            | 92 +++++++++++++++++++++++++++
- 2 files changed, 92 insertions(+), 83 deletions(-)
----
-base-commit: 09a2004a91529cb0d1d87b7b0b10c9c344595113
-change-id: 20261230-b4-stable-6-12-selftests-traceroute-ccc42ad5d609
+diff --git a/tools/testing/selftests/net/forwarding/lib.sh b/tools/testing/selftests/net/forwarding/lib.sh
+index c61da12d12e4b..6651fc7f1651d 100644
+--- a/tools/testing/selftests/net/forwarding/lib.sh
++++ b/tools/testing/selftests/net/forwarding/lib.sh
+@@ -445,79 +445,6 @@ done
+ ##############################################################################
+ # Helpers
+ 
+-# Whether FAILs should be interpreted as XFAILs. Internal.
+-FAIL_TO_XFAIL=
+-
+-check_err()
+-{
+-	local err=$1
+-	local msg=$2
+-
+-	if ((err)); then
+-		if [[ $FAIL_TO_XFAIL = yes ]]; then
+-			ret_set_ksft_status $ksft_xfail "$msg"
+-		else
+-			ret_set_ksft_status $ksft_fail "$msg"
+-		fi
+-	fi
+-}
+-
+-check_fail()
+-{
+-	local err=$1
+-	local msg=$2
+-
+-	check_err $((!err)) "$msg"
+-}
+-
+-check_err_fail()
+-{
+-	local should_fail=$1; shift
+-	local err=$1; shift
+-	local what=$1; shift
+-
+-	if ((should_fail)); then
+-		check_fail $err "$what succeeded, but should have failed"
+-	else
+-		check_err $err "$what failed"
+-	fi
+-}
+-
+-xfail()
+-{
+-	FAIL_TO_XFAIL=yes "$@"
+-}
+-
+-xfail_on_slow()
+-{
+-	if [[ $KSFT_MACHINE_SLOW = yes ]]; then
+-		FAIL_TO_XFAIL=yes "$@"
+-	else
+-		"$@"
+-	fi
+-}
+-
+-omit_on_slow()
+-{
+-	if [[ $KSFT_MACHINE_SLOW != yes ]]; then
+-		"$@"
+-	fi
+-}
+-
+-xfail_on_veth()
+-{
+-	local dev=$1; shift
+-	local kind
+-
+-	kind=$(ip -j -d link show dev $dev |
+-			jq -r '.[].linkinfo.info_kind')
+-	if [[ $kind = veth ]]; then
+-		FAIL_TO_XFAIL=yes "$@"
+-	else
+-		"$@"
+-	fi
+-}
+-
+ not()
+ {
+ 	"$@"
+diff --git a/tools/testing/selftests/net/lib.sh b/tools/testing/selftests/net/lib.sh
+index 32230e3508b99..6cd6390ce88ae 100644
+--- a/tools/testing/selftests/net/lib.sh
++++ b/tools/testing/selftests/net/lib.sh
+@@ -369,3 +369,76 @@ log_info()
+ 
+ 	echo "INFO: $msg"
+ }
++
++# Whether FAILs should be interpreted as XFAILs. Internal.
++FAIL_TO_XFAIL=
++
++check_err()
++{
++	local err=$1
++	local msg=$2
++
++	if ((err)); then
++		if [[ $FAIL_TO_XFAIL = yes ]]; then
++			ret_set_ksft_status $ksft_xfail "$msg"
++		else
++			ret_set_ksft_status $ksft_fail "$msg"
++		fi
++	fi
++}
++
++check_fail()
++{
++	local err=$1
++	local msg=$2
++
++	check_err $((!err)) "$msg"
++}
++
++check_err_fail()
++{
++	local should_fail=$1; shift
++	local err=$1; shift
++	local what=$1; shift
++
++	if ((should_fail)); then
++		check_fail $err "$what succeeded, but should have failed"
++	else
++		check_err $err "$what failed"
++	fi
++}
++
++xfail()
++{
++	FAIL_TO_XFAIL=yes "$@"
++}
++
++xfail_on_slow()
++{
++	if [[ $KSFT_MACHINE_SLOW = yes ]]; then
++		FAIL_TO_XFAIL=yes "$@"
++	else
++		"$@"
++	fi
++}
++
++omit_on_slow()
++{
++	if [[ $KSFT_MACHINE_SLOW != yes ]]; then
++		"$@"
++	fi
++}
++
++xfail_on_veth()
++{
++	local dev=$1; shift
++	local kind
++
++	kind=$(ip -j -d link show dev $dev |
++			jq -r '.[].linkinfo.info_kind')
++	if [[ $kind = veth ]]; then
++		FAIL_TO_XFAIL=yes "$@"
++	else
++		"$@"
++	fi
++}
 
-Best regards,
---  
-Mikhail Rudenko <xyzzy@yandex-team.ru>
+-- 
+2.56.1
 
