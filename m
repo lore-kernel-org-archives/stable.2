@@ -1,48 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798620785;
-	b=J4jp9G35TlCw3n9kAKcHcCMNhw7bQFcajvHLrTL72MTqJ4jl/114FKFXU2uT0oCysz6h
-	 IsCPMXWJwoCkgkbQ1m6k8igwJxjriH9acUpqy18JeZRf0Iwh+6JflhXQiW0V7e5Qm+iOH
-	 x6/UTyfY0OM9RtvtvMNOkOPVvt2QBxnj4ZhJyvNoZTs05UagzPeoTMyiUcP+fnGEt0e5v
-	 GWeww/Q+tg6MeKcmF7xDpVJNJyHw4KScSMbqEAPSsAbZ3NvkKtThJ7B6+KK5yzY+MPN0e
-	 uHrHAKAYcaHnDybr7snUmmjcIeDh54fFyjuc3HeKVfXJ+yqTO4qjyzoeiuLKOrKqTGQ==
+	b=QE7v4IjPbXV1zQzQ1f0ltu+uz1Kdv9uzPBKng8aNgkAb+Ksfpae2A5RB9bLoBA3j+2RP
+	 2hqz3cxeDJOAmuTXZrSoe+Xnm0fVUG/DALnaZ/E9hHVuba7+xDmgm4cz3qGjpHhMGjYDL
+	 LKesbNZBxgbZ+6A2plue/BQtMChQeXJDgWVCBQF/27xyd34UETgo3MFL8vaE+cl7C0i/J
+	 LtxKB/gIh+hRnIR2ZXgU/451dCCshDIkAypPBE3LNkv6tgY8eo0FIPzvl1h+9cEuwqOEP
+	 OnOYEHLCkWBojE3qjbliuGr5rCfH6J/ASCgU7dFzVvZX4JRWS+VRJ5/xlD5dwrPRyIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798620785;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
 	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=B1efq6mlSEjZFeulWO5Y/peMAEOtrq6+X29uLvJ4BaI=;
-	b=3Mjms8o20xDf9HXUCyezkoiMa+4aFkS9Q0UvCbbTDeCmE22r7v4GZAdHHYvxKxx0DysE
-	 RImTIBOSLRT2AgX2BQWrG+FaH7IJfjlSfoENh4Sk69kcPZ8LYOF8Ddph8NyQU9wr0TZ16
-	 iS0GA9c2Re8/KFqfYh6yvs6HcalYhmuJRO/aOtYl1sJ0yNpmEhmB0JpzYlGX54xYRvvre
-	 CCCauayp61PQtJGOnWD3VptDnw06F03RDMhBcrPKQaOYwMCfelOVIbFI7qEzykFb1Y4SZ
-	 KJ1y8eykpT0SYtp3j3AEuTdCW3yI8zCJtkqgYj1mtdi1CHNQjPeQ/h7spci94B00qPw==
+	bh=MWvwMAgD+L7Teip8XofTt39NIToxGn+cn7qcw7/x2Ek=;
+	b=lTU1+liI7gWEVaZz+wqXPWezEA6iulbuaP31CuAXPm0aV3PORxFihq0dEgjFhQtzaGhP
+	 32HPl/C0mFXKrFhmP880WryfzabqNxt+A2BV5nqLCdVC+6A4/BlWHFNs45Z+h5YI6Hz9u
+	 i2YCoNE+UkgYK0BNiRSHXWvGnMlC4o8UhrUc/vfbdel0fbYAjJOIZD2qvY4HqBQDT5f9N
+	 NtOWgGMf3bGOy+JngZKu5By9cM9i9cfT8kPXySgh3J3ZnbUfhWzYLICmZ0VstDKVfTSAG
+	 bk5iA5+dHJhmfqIGzqVeF1+6SPKM7rlAtkttOv66Dx0BSEANNoB3FnHCgBxqafdsEmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=N3oikWLo;
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=PivVVPtt;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C4D4606A335;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 402AD606A682;
 	Wed, 30 Dec 2026 08:53:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C4D4606A335
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 402AD606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=N3oikWLo
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=PivVVPtt
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
 	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
-	MIME-Version; bh=B1efq6mlSEjZFeulWO5Y/peMAEOtrq6+X29uLvJ4BaI=;
-	b=N3oikWLonPDtTywt3XtC2IigWOg76G/70YYQsZElMjorg59SWi42amxYIHTqSs
-	lVgtfrftBm+jIRP9hOTsMdq6HWuVvn4KJ+/AOxUc6L/EUE8IubO+LePKwaLbR0Tb
-	0QBRwAVTMiaFXLuYZJSOsB53ySHBS299tqXLEBNPhnPbQ=
+	MIME-Version; bh=MWvwMAgD+L7Teip8XofTt39NIToxGn+cn7qcw7/x2Ek=;
+	b=PivVVPttv6+gUf+xyXeZ0xOOG98VveC1z8Uy4HnlJcXyoqFNWx1J46g7qzIgYo
+	0oEwDxW2Ged1DCRghRuEOVjbHrCCCuJ5nqfhuX77TAKw7iOs2Cn6YUbZ0o4PJoF0
+	UKPp0uddQSrG03fNsZkOzgX9J1o2Nm9Mcrqi4myog2lz8=
 Received: from NUCI9.lan (unknown [])
-	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wD33yEWxjRrkA9hSQ--.8569S2;
-	Wed, 30 Dec 2026 16:51:35 +0800 (CST)
+	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wD3fywfxjRrCXMmSQ--.61281S3;
+	Wed, 30 Dec 2026 16:51:45 +0800 (CST)
 From: River Zhou <riverzhou2000@163.com>
 To: maarten.lankhorst@linux.intel.com
 Cc: mripard@kernel.org, tzimmermann@suse.de, airlied@gmail.com,
@@ -50,18 +50,17 @@ Cc: mripard@kernel.org, tzimmermann@suse.de, airlied@gmail.com,
  abhinav.kumar@linux.dev, jesszhan0024@gmail.com, sean@poorly.run,
  marijn.suijten@somainline.org, arpith99@gmail.com, hverkuil+cisco@kernel.org,
  gregkh@linuxfoundation.org, sakari.ailus@linux.intel.com, j@metarealtyinc.ca,
- i@seaslug.moe, arpit.saini@oss.qualcomm.com, jun.nie@linaro.org,
- dmitry.baryshkov@oss.qualcomm.com, linux-arm-msm@vger.kernel.org,
+ i@seaslug.moe, arpit.saini@oss.qualcomm.com, linux-arm-msm@vger.kernel.org,
  dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
  linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject:
- Re: [PATCH v3 1/2] drm/msm/dpu: delete timeout timer when encoder is not busy
-Date: Wed, 30 Dec 2026 16:51:34 +0800
-Message-ID: <179862069431.4840.2544611014450683415@163.com>
-In-Reply-To: <179861973820.18696.1014062924003890661@163.com>
-References: <179861973820.18696.1014062924003890661@163.com>
+Subject: [PATCH v4 1/1] drm/atomic-helper: hold modeset locks while resetting
+ modes during resume
+Date: Wed, 30 Dec 2026 16:51:44 +0800
+Message-ID: <179862070428.11628.4758812110471766304@163.com>
+In-Reply-To: <179862070322.11628.10402328506565040959@163.com>
+References: <179862070322.11628.10402328506565040959@163.com>
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -71,23 +70,48 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:_____wD33yEWxjRrkA9hSQ--.8569S2
-X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxUzFApUUUUU
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6xeeoms0xheJPwAA34
+X-CM-TRANSID:_____wD3fywfxjRrCXMmSQ--.61281S3
+X-Coremail-Antispam: 1Uf129KBjvJXoW7tF1fCw48CFWrZF48WF48JFb_yoW8Gry8pF
+	47KrZFk3yYvFs8Kan7u3WI9a43ua12yFWFgrs5tws3u3W5K3srZFWFqa15WFWUJryxuw1r
+	tr9Fy34UZF1UAFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jqlksUUUUU=
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7AGhpWs0xiGMCgAA3X
 
-Hi all,
+drm_mode_config_reset() destroys and reallocates the CRTC/plane state.
 
-I'm withdrawing this v3 1/2 patch. It duplicates Jun Nie's patch
-"drm/msm/dpu: delete timeout timer when encoder is not busy" posted in
-September 2026. Dmitry's review of that patch already explained why the
-non-atomic timer_delete approach is not correct and suggested always
-deleting the timer in dpu_encoder_virt_atomic_disable() and removing
-frame_done_timeout_ms. I'll leave that fix to Jun Nie and Dmitry.
+drm_atomic_helper_resume() calls it before acquiring the modeset locks, so
+a concurrent atomic commit can observe or use state that resume is
+replacing. Move the reset inside the DRM_MODESET_LOCK_ALL_BEGIN() block to
+serialize it with atomic commits.
 
-The independent drm_atomic_helper patch from this series is being resent
-separately as v4 1/1.
+On the Lenovo Legion Y700 Gen1 (TB-9707F, SM8250-AC) with Linux 7.3.11,
+the horizontal color stripes reproduced on the 6th s2idle resume cycle
+without this change; with it, 100 resume cycles and a further 50-cycle run
+completed without stripes.
 
-Thanks,
-River
+Signed-off-by: River Zhou <riverzhou2000@163.com>
+
+---
+ drivers/gpu/drm/drm_atomic_helper.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/drivers/gpu/drm/drm_atomic_helper.c b/drivers/gpu/drm/drm_atomic=
+_helper.c
+index 285aac355..d251f749e 100644
+--- a/drivers/gpu/drm/drm_atomic_helper.c
++++ b/drivers/gpu/drm/drm_atomic_helper.c
+@@ -3920,10 +3920,9 @@ int drm_atomic_helper_resume(struct drm_device *dev,
+ 	struct drm_modeset_acquire_ctx ctx;
+ 	int err;
+=20
+-	drm_mode_config_reset(dev);
+-
+ 	DRM_MODESET_LOCK_ALL_BEGIN(dev, ctx, 0, err);
+=20
++	drm_mode_config_reset(dev);
+ 	err =3D drm_atomic_helper_commit_duplicated_state(state, &ctx);
+=20
+ 	DRM_MODESET_LOCK_ALL_END(dev, ctx, err);
+--=20
+2.43.0
 
