@@ -1,41 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.69.201.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.134
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798635131;
-	b=hLg03tQOg2o23F/rkdKfQ9E8HBScATufemNJLd02Vcf6IhRmX8cLMCJ8uxbINY1SgHd9
-	 C8CS0Yv0FMzNUVKzamSb99wh9csF/LM6wAFLX/1A4wSqFXN5CJXj4pZ3Wjjds8aAAvlXM
-	 od8lR+7sQwjrg9qHW/dSbWOFaFX+eAGxj7Q6pvEWiDgTbV846hwTk7Qk6L4ouG3J+QfZA
-	 NL+xaXNuyacRovJdr58yXdibCsi0JAZWRfYk/TsyvfspfW+8LbfQwAoslF2rz5SJfZnQY
-	 sAuTEex8QLqyHez2dmKuD7MS5uUXJPLvCPfUYwA0ws6UGOIsDPfyGFCkwi9H9AZ/X5g==
+	t=1798635182;
+	b=E989WehDRjeB16i4lmITm7PPQCqwbBL0X9cJ+BBLbhi2qppTnTELOAfXNyoWqaPeQEWB
+	 3kG+9/UqRT4V4anbeBFuZCcRmPR/B85QEe6v4JVp19sIsP/ZEHF6WC1HxhbCkh03ER4mo
+	 ARcrJEQVK1x6q4hg82OMgEPJ+BH5WWvNU30vN/EBfP3KJAn5V0nNfVC/DmjtCAldT8cvR
+	 lbQmOAuEXkstQZNmwwHTVd91BY7HZIZIz2ekjIJGAsH2gL4m7Pd/G7ugDIfTKZl+a4aU3
+	 IRs59IbAU4uHTClo7Tb9hfS/bk5773Gqo0z5q+Zphznq9lsVyVLGFugDwnNfu0iecZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798635131;
-	h=DMARC-Filter:Received:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:Subject:Cc:From:To:X-Mailer:References:
-	 In-Reply-To;
-	bh=7ZjxHwmGH5rSEfpOHT/KU9/Tc/H0Lpm74z7OZRCaHRw=;
-	b=p2UOyzWHoyffdfGG6ijVHa3lmetCY/w54x19wk3ErVaeLWz0yrGOaCcCpnAm+aofK3mT
-	 766dDm19P1pfvIaEdneIbCOpvQwXxsil+b/bgqxoApmfMbX1potBq1RQImvbUquU8LvdT
-	 Nx6m15WbIDO34EqEpIZVjhioy2vpFuLw+mifradUPbdrIEmAyvMeZhrwELnTLMNYSlo5Q
-	 nFgqcXKq3HVfUm/5+9PNpKnOULOYJ/Zg4szR+azaynt6o24mzfHuffjfz/LPUPJ0J0cQz
-	 vJzh/LWjUezplVq1dddU4rhtdzGQsw1b5pJM5DjAfIwF2O6tnZCgNxGXFZAbNWnZKOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798635182;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=ps9tr1YkSh0uum0Uu7hm1TRA3UbWhN6rIRCUWFa1yAE=;
+	b=LlB0fAWVpPc/4m17vvEsqrtWBHWQyacyjrJc6ks55IvKfOlYvaSyqHGFPZFmkTjvI9nc
+	 ordLTRUMo+aQP8bsMUj2iSyMDhEaMHZPLW+qwQqL7MIu0xF2tmoftHjzpzVtFeVwpNWBy
+	 D2BBUSPAG62zDoiMFEBedGiRQzC895m7X4xk2qDUyvwHsgbMDcStd8nI2/YOtXAxobGZL
+	 aOqfcbq/CoWX8fwFbS6F2/EJ+OD9qKNjxczMFoK4wcSHlt6AnS0fT6ghMs5LPVXwJKPjO
+	 nIsEbr5eafAMNQplyATMZ5NeAintEJiCF49mkcKINDCdJUdjQWKSaQSbMyOTrQRuLqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=kernel.org;
-	spf=pass smtp.mailfrom=walle.cc;
-	arc=none smtp.remote-ip=159.69.201.130
-Received: from 0001.3ffe.de (0001.3ffe.de [159.69.201.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XHrHOTtI;
+	arc=none smtp.remote-ip=74.125.227.134
+Received: from mail-pj2-f6.google.com (mail-pj2-f6.google.com [74.125.227.134])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8AB9606A31F;
-	Wed, 30 Dec 2026 12:52:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8AB9606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=quarantine dis=none) header.from=kernel.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=walle.cc
-Received: from localhost (unknown [IPv6:2a02:810b:4320:1000:4685:ff:fe12:5967])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mail.3ffe.de (Postfix) with ESMTPSA id 0BC572D5;
-	Wed, 30 Dec 2026 13:52:01 +0100 (CET)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6DC8606A682
+	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 12:53:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6DC8606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XHrHOTtI
+Received: by mail-pj2-f6.google.com with SMTP id 98e67ed59e1d1-3bca033a6aaso565787a91.1
+        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 04:53:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798635181; x=1799239981; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ps9tr1YkSh0uum0Uu7hm1TRA3UbWhN6rIRCUWFa1yAE=;
+        b=XHrHOTtIfUxG9xIYcyOoHkgz96tCmY7P+oB9TM3JLQ8njBiwpRa2e5F5puWbSd0w5y
+         LiyGZyIkEwESd28YtkvRJOa5464mfRcELljzRFm5Vpz9Gf3yn/I86W8tiEZMuxJYGIzZ
+         mBgiXEznHByqdk1+DWsDxmkRgsYK3PiM2q5G0u/32yc8SIwbgO1CrJNFRK9TzhwKTyEP
+         VbfRDXKpX97KAt0LtxqtpCnlh/xi54MHZ+ojT06HN9H8w2c0DuFtn7G+xSG9/4OYUhdi
+         6HamBo0Wo9ao5SU2thyRukj6Uqs1RrIayz1FahgzVD8wFnfx5iCZifo9F9/u3Lnw5bMp
+         yy1Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798635181; x=1799239981;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ps9tr1YkSh0uum0Uu7hm1TRA3UbWhN6rIRCUWFa1yAE=;
+        b=ZVv4wqqYOQhcIJXjdX9exsdffFlCgYaw0Mz6mUw0li3W308n4jjj6KtTeQPcPCP/9k
+         lyznVHESTLuJD1RWPdBpKZ7jg1Tt6eDSqJHm8SO+w2QqxuymmaOiL8HLSLrgt2vcpAlE
+         QYjkwGeerPz1KGpQT6xamVckEQGx42ikzcXP4M+fQzborSKVvuJQ5szwgYKTu0q9pHiT
+         GcQbhVFJRbisBryGMwfzPhAjO5GTr7qr8mVUZMp0VcSTbxLWeQjpOckimUe77HSIotR8
+         NG8+gbkrWDqwKFFfZRKRWpt31q60IGPpgQqvxwKez2axU4aMWgnd8auvL5toHb0rMUa5
+         hVew==
+X-Forwarded-Encrypted: i=1; AL+hErFwVmrKj1iEX5FGixuSeBz7cXNQb3Gqnbb+b39PZIsX8+jBFcCO1RIEi++r3f7YVglq9CxW/Nk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFgP2BAA4U6ZOJ0Fm7+Eaz2+X1rvreNRTIcWzBQ2v8HvC63eHU/
+	MX2wDd6mbRU++ACSWNaacyUj40wkgAmPcn97/z55fFR6QP+ANLmDYZV6
+X-Gm-Gg: AZFdTZcmqqadD5bKa1Fkls889j5AJLA7NGwaQiy/DGlNEG6U5MoMenK79CJE3CpH1LP
+	E66elZpPyFCJJtLC5JYsFJw1Iqe5HTF4Y21H76TkdsJRweZrBAn0Mh5ms8iehH9gONRaTTtlFFB
+	Aua0BFQd2jEsT5hGGql3RZMEAcSuLxA7WEUCdGiHAfdfS6XoVUb4u6FsA+0oyBGPsdX744RIDek
+	EP1fHjI3mIEbnkG7BWIX9j1xBVXsCDQ0z2/jDMSU+GY4e+2KWBH6g8fC4ZYJDrHva0273BFSJXT
+	PuWqxl3RmZaTAJm2EwBXHZW4tQIaRvRVb7AM8A3I2Dkw/B9l2g51WNEYC7hvGGEp9X2TR7ahNB1
+	Zh8ZqUgoulk/5VERRTkaRAv6m+MdBC8eOeiRQeDGht4sZmrijlR9gLOMfL2AXKKS9MFJ80AV/pK
+	aJWm/3+7A6wnx4BCtKupTCXXhIwjByMzJUmU49uM7lrI3qKASUAdfnUNUxs5wfJeCTarFs6cWiA
+	2vyeKpgBjbBGK0d46bVblNHpeDDfUUyGjqt+u+GRgmDVnzc7hJ4ry6PLWi/obxFaWbNxSnFz3zE
+	Xp1oJMCaYrLOJv4Z1FpEWLwL/2i5k5OSv5tfvulmywZatkwC7tTsDCb6zC0=
+X-Received: by 2002:a17:90b:3c83:b0:3b4:9d6:5be3 with SMTP id 98e67ed59e1d1-3bbbb48d68bmr21348560a91.11.1798635180983;
+        Wed, 30 Dec 2026 04:53:00 -0800 (PST)
+Received: from amax.cluster.local ([115.233.223.43])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb830e7970sm52510238a91.15.2026.12.30.04.52.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 04:53:00 -0800 (PST)
+From: Haocheng Yu <l1za0.sec@gmail.com>
+To: Jakub Kicinski <kuba@kernel.org>
+Cc: Aaron Conole <aconole@redhat.com>,
+	Eelco Chaudron <echaudro@redhat.com>,
+	Ilya Maximets <i.maximets@ovn.org>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	netdev@vger.kernel.org,
+	dev@openvswitch.org,
+	linux-kernel@vger.kernel.org,
+	Yihe Zhang <l1zao@zju.edu.cn>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2] net: openvswitch: only export ND data for zero ICMPv6 code
+Date: Wed, 30 Dec 2026 20:52:49 +0800
+Message-Id: <20261230125249.4083194-1-l1za0.sec@gmail.com>
+X-Mailer: git-send-email 2.30.2
+In-Reply-To: <20261229173856.55fd25f2@kernel.org>
+References: <20261221112817.585657-1-l1za0.sec@gmail.com> <20261229173856.55fd25f2@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -44,132 +107,37 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
-Date: Wed, 30 Dec 2026 13:52:00 +0100
-Message-Id: <DNY2XRI6M0YX.1LUJZW21W9QAF@kernel.org>
-Subject: Re: [PATCH] mtd: spi-nor: do not read the status register on resume
-Cc: "Takahiro Kuwano" <takahiro.kuwano@infineon.com>, "Miquel Raynal"
- <miquel.raynal@bootlin.com>, "Pratyush Yadav" <pratyush@kernel.org>,
- "Richard Weinberger" <richard@nod.at>, "Vignesh Raghavendra"
- <vigneshr@ti.com>, <linux-mtd@lists.infradead.org>,
- <linux-kernel@vger.kernel.org>, <regressions@lists.linux.dev>,
- <stable@vger.kernel.org>
-From: "Michael Walle" <mwalle@kernel.org>
-To: <krokosik@pm.me>, "Mika Westerberg" <westeri@kernel.org>
-X-Mailer: aerc 0.20.0
-References: <20261229-spi-nor-resume-sr-v1-1-0811129592c8@pm.me>
-In-Reply-To: <20261229-spi-nor-resume-sr-v1-1-0811129592c8@pm.me>
+Content-Transfer-Encoding: 8bit
 
-On Tue Dec 29, 2026 at 11:48 AM CET, Wiktor Krokosz via B4 Relay wrote:
-> From: Wiktor Krokosz <krokosik@pm.me>
->
-> Commit b7b63475903c ("mtd: spi-nor: Create a local SR cache") added a
-> read of the status register to spi_nor_init(). The value goes into a
-> cache that is used only by debugfs. The commit message says that the
-> cache is initialized once during early init. However, spi_nor_resume()
-> also calls spi_nor_init(), so the flash is now read on every resume.
+On Tue, Dec 29, 2026 at 05:38:56PM -0800, Jakub Kicinski wrote:
+> The issue Sashiko complains about looks real / unintentional.
+> Can you try to address it or at least explain it away in the commit msg?
 
-Please not that this is not the only access to the flash in that
-code path depending on configuration and flash. So I'm not sure
-about this patch being correct in all cases.
+Yes, I agree that this is a real inconsistency rather than a false
+positive. The serializer change alone leaves match_validate() using the
+old type-only test, so a nonzero-code NS/NA key cannot be round-tripped
+and the ND/CT_ORIG_TUPLE_IPV6 mask rules disagree with key extraction.
 
-> On a Surface Pro 8 (Tiger Lake, intel-spi 8086:a0a4, Winbond w25q256jw),
-> this read can delay resume by 5 seconds. If a UEFI variable is written
-> while the system is running, the SPI controller stays busy until the
-> next reboot. The read then waits for the full INTEL_SPI_TIMEOUT, and
-> user space stays frozen during that time.
+I sent v3 which addresses this in three parts. The serializer and
+match_validate() now both use sw_flow_key_is_nd(), so ND is required,
+allowed in a mask, and treated as overlapping CT_ORIG_TUPLE_IPV6 only for
+code-zero ND keys. An ND mask is now accepted only when both the type and
+the code are matched exactly; otherwise a wildcarded code can still let
+the mask inspect the ND/ct_orig union for nonzero-code packets. I also
+zero-initialize the packet key in ovs_vport_receive() so stale union
+bytes cannot be consumed by masked lookup.
 
+I extended the QEMU test to exercise OVS_FLOW_CMD_NEW, GET and DEL
+without a UFID. The v3 kernel passed all 12 checks in three fresh boots:
+a code-1 flow without ND installs, looks up and deletes; code-1 keys with
+ND and ND masks with wildcarded code are rejected; a code-0 NS with ND
+still works; and a code-1 key with a CT_ORIG_TUPLE_IPV6 mask is accepted.
+The same test against v2 fails the nonzero-code flow installation and CT
+original tuple cases, and still accepts the wildcard-code ND mask.
 
-There is a related issue [1]. I wonder if they have the same root
-cause.
+Thanks,
+Haocheng, Yihe
 
-[1] https://lore.kernel.org/r/CAKBaGX3-KW1T0xXXewziRBKPEKuZv3Vb2Jxs=3DCMfs-=
-M-x9ZvDw@mail.gmail.com/
-
--michael
-
-> These are the times with pm_print_times enabled.
->
-> Before a UEFI variable is written:
->   mtd mtd0: PM: mtd_cls_resume [mtd] returned 0 after 42 usecs
->
-> On each resume after it is written:
->   mtd mtd0: PM: mtd_cls_resume [mtd] returned 0 after 5000068 usecs
->
-> To reproduce the problem:
->
->   efibootmgr --bootnext XXXX && efibootmgr --delete-bootnext
->   systemctl suspend
->
-> It is probably a firmware bug that the controller stays busy. Even so,
-> the kernel does not need to read this register on resume. Fill the cache
-> in spi_nor_scan() instead, so that the read happens only at probe. The
-> cache is still updated when the locking bits are changed.
->
-> Claude Code was used to find the cause and to write this patch.
->
-> Fixes: b7b63475903c ("mtd: spi-nor: Create a local SR cache")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Wiktor Krokosz <krokosik@pm.me>
-> ---
-> I found this on 7.3.1 with the linux-surface patches, which do not
-> change anything in drivers/mtd. I tested the fix on the same kernel.
-> After a UEFI variable was written, mtd_cls_resume took 1 usec in both of
-> the resumes that I tested, and the screen responded immediately.
->
-> The controller was still busy during that test. Reading 4 KiB from
-> /dev/mtd0ro took 3 ms before the variable was written. After the two
-> resumes, the same read failed with ETIMEDOUT after 5 seconds.
->
-> This version is rebased on spi-nor/next. I compiled it there with W=3D1
-> but have not run it.
->
-> I have not bisected this. In 6.19.8, the resume code does not read the
-> status register of this flash chip.
->
-> I used Claude Code to track down the cause from the system logs and the
-> kernel source, and to write the patch and this text. I ran the tests on
-> the laptop myself.
-> ---
->  drivers/mtd/spi-nor/core.c | 7 ++++++-
->  1 file changed, 6 insertions(+), 1 deletion(-)
->
-> diff --git a/drivers/mtd/spi-nor/core.c b/drivers/mtd/spi-nor/core.c
-> index 91e140f47..0a7015a50 100644
-> --- a/drivers/mtd/spi-nor/core.c
-> +++ b/drivers/mtd/spi-nor/core.c
-> @@ -3169,7 +3169,6 @@ static int spi_nor_init(struct spi_nor *nor)
->  	 * protection bits are volatile. The latter is indicated by
->  	 * SNOR_F_SWP_IS_VOLATILE.
->  	 */
-> -	spi_nor_cache_sr_lock_bits(nor, NULL);
->  	if (IS_ENABLED(CONFIG_MTD_SPI_NOR_SWP_DISABLE) ||
->  	    (IS_ENABLED(CONFIG_MTD_SPI_NOR_SWP_DISABLE_ON_VOLATILE) &&
->  	     params->flags & SNOR_F_SWP_IS_VOLATILE)) {
-> @@ -3532,6 +3531,12 @@ int spi_nor_scan(struct spi_nor *nor, const char *=
-name,
->  	if (ret)
->  		return ret;
-> =20
-> +	/*
-> +	 * Only debugfs uses this cache, so fill it once here. spi_nor_init() a=
-lso
-> +	 * runs on resume, where a busy controller stalls the read for 5 second=
-s.
-> +	 */
-> +	spi_nor_cache_sr_lock_bits(nor, NULL);
-> +
->  	/* Send all the required SPI flash commands to initialize device */
->  	ret =3D spi_nor_init(nor);
->  	if (ret)
->
-> ---
-> base-commit: ded8be76c0fa9ec26ffa03e8da27c0f60f0c8c1a
-> change-id: 20261229-spi-nor-resume-sr-40441f2e9661
->
-> Best regards,
-> -- =20
-> Wiktor Krokosz <krokosik@pm.me>
-
+pw-bot: cr
