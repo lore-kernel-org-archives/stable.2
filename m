@@ -1,62 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798618657;
-	b=t2vmIbQMV1qNUCcDgmEiPrYqO5PhA10WZ9YOpGrfNUl/Q5lLB2HH3wqsgpSn2ZFnTK8X
-	 NNBEeOb/9pOnlvAElGlWojvnU6Iq5muNNzMJz5hXnkiKnziXFWLW92cUgJF70rMnKhvDs
-	 P0KAjbEAxeRpdkdEBB4NGYNWRly5soxqvq/cvFXJ9jNPeqV1PlQ+rqb4YTqSAH58iVA/D
-	 v7NsV7uL+KM+DOsXIlc6u2FxupKTBqOEUr+24IfBz9sbnZEX8wnN5l3ExDYdeyat5kuce
-	 L+R/CE9ynQOCSRJlaz/JNBa9cAfspPmJk/DJH2FjZnx38y72nnd9yMyVE8Ya4kmWjoA==
+	t=1798618773;
+	b=EDi743uyAQNZ9MBpY1zoZDPM0uFLPl6rxb6WA6SKdjUlhGBrzpTEMd4nXtKoKNCQbvN1
+	 iCHLGmJkgTWCPs9YQlJ/jK1PVpKl4VKOhvoHPsuZDfmeJzWEtxtSnMCMVf1JpYKpK2eJp
+	 tmXlOBUcNIIYRw/KXesyb5QIvNHwpbx8oY2Q+WCOAuo+6sx2/fBYoyc1uJlKtgK5ePKd8
+	 h8s9LoX/XF7h/xf5bPZRfAx7iLxkDALcWquESs+f82w8GXzylcxUM/fA/dVi9hXfXkFQz
+	 ku97ejfKXvd7nKci6fi8vBGnnD2LHo7OyEDhoRQvJiPQFJ4ZKz19q1pSH+MOyQLoigw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798618657;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Spam-Status:X-Spam-Checker-Version;
-	bh=AtQNxg7eBkx4JWWgN07Y0/JOM/krZqBylONhC8NEHYo=;
-	b=gnyHlgG3dX94v30iUIbYAybvFempUjkDDPMkKQvswaupIbSgwyw2Uaif9nkh30NflFnN
-	 VtVlQnlxSvvsUBnrmkk9Gp0AEwk9HOVE+GmhHtpXxCmKZo+p78aCzl/28PzN3P7hOOSiw
-	 aKMmVS6IBXGnZgQ0n32TknEoKB4hjbRYidTCifPKDZZ0I10YNwr2z5h14S3G0tx+yeNOm
-	 EKjc1GXFW2pbd/jBZB67F+kLg+XICwrEO/rvtxbQKHDolhxGVAhz+kQLIYAY7ohrCBk59
-	 7hAWtP9+bQWrDPEnbXa7mZbcEfy+BxWrL4u/Wnzhy/jdCnpYdobQ9bMRtfkSgu1I5Ag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798618773;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=en2IJyjea8i0/jQFOEXVW2y6m8la8gNVfcTjcORHrHA=;
+	b=xg1v7L6ED4gERV+Gz5S7YBsTpRuK5z86x1hevOGzAQOuuXaAZVoT3MBV3zmkTBBxsJzj
+	 QCLM/gKgAZ8Q49n6njCacWzAplwA01OSt5kmPSnzzFYEh4+zpHUuKSEV8p9V1QW/zXFcg
+	 jVAhoKIYyPRonmhUhMddSYsmflZI0O/G0019n2n5PPD9z9dDCZXZRQib+XrNZ87TwBOZ9
+	 Xu1PveD76b9iNPGpOD75bVa5RdtnCfAB7x74OxK3GEUZ6Oe2/rEW1L5gzBpJal9ZXj0P1
+	 oZ6V8TL7RQXX9DuUAoiJnwwzVifaN9xCITqFSU4aDrWsMRWIWuD07wAsmj17COu4kUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=jmjMKKul;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B57BA606A31F;
-	Wed, 30 Dec 2026 08:17:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B57BA606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jfhR3zFV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4C49606A31F;
+	Wed, 30 Dec 2026 08:19:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=jmjMKKul
-Received: from CPC-chunc-XHYUH.localdomain (unknown [52.163.71.154])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 7C75D20B7167;
-	Wed, 30 Dec 2026 00:17:27 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 7C75D20B7167
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1798618651;
-	bh=AtQNxg7eBkx4JWWgN07Y0/JOM/krZqBylONhC8NEHYo=;
-	h=From:To:Cc:Subject:Date:From;
-	b=jmjMKKullhJ1ZbGiQZX4j8jgPII6BUEVcGByjGdNSw6npMqD7t1qz9XthRetAAGr2
-	 TOHL++WfgSd9NYPBiy8eBvS5s7KmbI12Ozedv51bkfHROsF6NzHp3vS6g+K4n/8v3r
-	 Z/onzL6vfOxaNI0HL4q7kdtfVT7Vuo+KrVwvcz9Y=
-From: Jimmy Chen <chunchichen@linux.microsoft.com>
-To: davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	netdev@vger.kernel.org
-Cc: jhs@mojatatu.com,
-	jiri@resnulli.us,
-	horms@kernel.org,
-	willemb@google.com,
-	bigeasy@linutronix.de,
-	stable@vger.kernel.org
-Subject: [PATCH net v2] net: sched: fix lost TX wakeup race for locked qdiscs
-Date: Wed, 30 Dec 2026 16:17:28 +0800
-Message-Id: <20261230081728.2667235-1-chunchichen@linux.microsoft.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jfhR3zFV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01AA21F000DA;
+	Wed, 30 Dec 2026 08:19:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1798618772;
+	bh=en2IJyjea8i0/jQFOEXVW2y6m8la8gNVfcTjcORHrHA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=jfhR3zFVkjU+uIrGitBiJ00tDOPjFZx1zthfFqoSLILrl5rNe3UFi3N8JPRBSOjz6
+	 6oaX4vrF7fLT5j16vcKVCx5JH+zUy03ueFuGJdw4F++6UUgKqZCC4AbIRUxheOrxEr
+	 O6BR/DhRe0vMZM34TTAdV9GW8hEydvIcaHmnWtRw=
+Date: Wed, 30 Dec 2026 09:20:05 +0100
+From: Greg KH <gregkh@linuxfoundation.org>
+To: l1ax@pm.me
+Cc: heikki.krogerus@linux.intel.com, linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] usb: typec: ucsi: acpi: Add quirk for ASUS Zenbook S 16
+ UM5606WA
+Message-ID: <2026123050-charcoal-eastward-f6b5@gregkh>
+References: <20261230-ucsi-um5606wa-quirk-v1-1-e7c076e38e94@pm.me>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,93 +54,66 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261230-ucsi-um5606wa-quirk-v1-1-e7c076e38e94@pm.me>
 
-net_tx_action() clears __QDISC_STATE_SCHED with clear_bit() and then
-runs the qdisc. For a locked qdisc, the dequeue path then checks
-whether the TX queue is stopped. clear_bit() does not imply a memory
-barrier, so that later load of the queue state can be satisfied
-before the SCHED clear becomes visible to other CPUs.
+On Wed, Dec 30, 2026 at 11:49:06AM +0500, exioz via B4 Relay wrote:
+> From: exioz <l1ax@pm.me>
+> 
+> The UCSI 1.1 PPM on the ASUS Zenbook S 16 UM5606WA (BIOS UM5606WA.321)
+> has three firmware bugs that hide all USB PD power information:
+> 
+> - GET_CAPABILITY reports no optional features, so the driver never
+>   issues GET_PDOS, although the PPM supports it. No PDOs are registered
+>   and the port power supply reports 0 V / 0 A.
+> - GET_CAPABILITY reports bcdPDVersion 0x0030 instead of 0x0300, shown
+>   as PD revision 0.3 in sysfs.
+> - GET_PDOS always sets the CCI data length to 16. For port Source/Sink
+>   and partner Sink Capabilities, MESSAGE_IN[0] holds the byte count of
+>   the PDOs, which follow from byte 1. Partner Source Capabilities start
+>   at byte 0, without the count.
+> 
+> For example, port Sink Capabilities read as 08 2c 91 01 3e 45 41 06
+> (5 V / 3 A, 20 V / 3.25 A), while the Source Capabilities of a USB-C
+> monitor that supplies 60 W read as 2c 91 11 3f 2c d1 02 00 2c b1 04 00
+> 2c 41 06 00 (5/9/15/20 V at 3 A).
+> 
+> Add a sync_control wrapper for this board that sets
+> UCSI_CAP_PDO_DETAILS, fixes the PD revision, and returns GET_PDOS data
+> without the count byte, with a matching CCI data length.
+> 
+> Cc: stable@vger.kernel.org
+> Signed-off-by: exioz <l1ax@pm.me>
+> ---
+> Tested on v6.18.68 (UM5606WA, BIOS 321) with the same change;
+> mainline build-tested only.
 
-netif_tx_wake_queue() is the mirror image: it clears
-__QUEUE_STATE_DRV_XOFF and then calls __netif_schedule(), which tests
-SCHED with test_and_set_bit(). Both of those are fully ordered.
 
-With only one side ordered, the following store-buffering outcome is
-allowed:
+Hi,
 
-  CPU0 (net_tx_action)              CPU1 (TX completion)
-  clear_bit(SCHED)                  test_and_clear_bit(DRV_XOFF) == 1
-  qdisc_run()                       __netif_schedule()
-    queue stopped (DRV_XOFF == 1)     test_and_set_bit(SCHED) == 1
-    -> nothing dequeued               -> no reschedule
+This is the friendly patch-bot of Greg Kroah-Hartman.  You have sent him
+a patch that has triggered this response.  He used to manually respond
+to these common problems, but in order to save his sanity (he kept
+writing the same thing over and over, yet to different people), I was
+created.  Hopefully you will not take offence and will fix the problem
+in your patch and resubmit it so that it can be accepted into the Linux
+kernel tree.
 
-Each CPU sees the other's old value. SCHED and DRV_XOFF both end up
-clear with a packet still queued, and nothing runs the qdisc until
-the next enqueue. On a low-rate request/response link this is a stall
-until the upper layer times out.
+You are receiving this message because of the following common error(s)
+as indicated below:
 
-Before commit 97604c65bcda ("net: sched: remove one pair of atomic
-operations"), qdisc_run_begin() used test_and_set_bit() on q->state
-for locked qdiscs, which supplied the needed full barrier after the
-SCHED clear. The running flag is now a plain store.
+- It looks like you did not use your "real" name for the patch on either
+  the Signed-off-by: line, or the From: line (both of which have to
+  match).  Please read the kernel file,
+  Documentation/process/submitting-patches.rst for how to do this
+  correctly.
 
-Every dequeue path that finds the queue stopped calls
-qdisc_maybe_clear_missed(), which already has a full barrier followed by
-a re-check of the queue state. (sch_direct_xmit() requeues and
-reschedules, so the next run takes the same path.) That re-check only
-helps lockless qdiscs today, because it sets __QDISC_STATE_MISSED, which
-locked qdiscs do not use. For a locked qdisc that sees the queue woken
-on the re-check, call __netif_schedule() instead. This pays for the
-barrier only after the queue was seen stopped, rather than on every
-net_tx_action() run.
+If you wish to discuss this problem further, or you have questions about
+how to resolve this issue, please feel free to respond to this email and
+Greg will reply once he has dug out from the pending patches received
+from other developers.
 
-This was found on an ARM64 SoC running MCTP over I3C with fq_codel,
-as rare ~5 s stalls.
+thanks,
 
-Fixes: 97604c65bcda ("net: sched: remove one pair of atomic operations")
-Cc: stable@vger.kernel.org
-Suggested-by: Jakub Kicinski <kuba@kernel.org>
-Signed-off-by: Jimmy Chen <chunchichen@linux.microsoft.com>
----
-v2:
-  - Rework per Jakub's suggestion: instead of a barrier in
-    net_tx_action(), reschedule locked qdiscs from
-    qdisc_maybe_clear_missed() once the queue is seen woken.
-  - Tested on arm64 with an MCTP-over-I3C stress test: 0 stalls in
-    1405 runs (3 stalls in 1098 runs without the fix).
-v1: https://lore.kernel.org/all/20261218060752.360161-1-chunchichen@linux.microsoft.com/
-
- net/sched/sch_generic.c | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
-
-diff --git a/net/sched/sch_generic.c b/net/sched/sch_generic.c
-index b9442dff0185..9d09b505b824 100644
---- a/net/sched/sch_generic.c
-+++ b/net/sched/sch_generic.c
-@@ -76,11 +76,20 @@ static void qdisc_maybe_clear_missed(struct Qdisc *q,
- 	 * make sure STATE_MISSED is set if the STATE_MISSED
- 	 * set by netif_tx_wake_queue()'s rescheduling of
- 	 * net_tx_action() is cleared by the above clear_bit().
-+	 *
-+	 * A locked qdisc does not use STATE_MISSED. If the queue was
-+	 * woken after it was seen stopped, netif_tx_wake_queue() may
-+	 * have found __QDISC_STATE_SCHED still set and skipped the
-+	 * reschedule, so reschedule here instead. The barrier above
-+	 * also orders net_tx_action()'s clear of STATE_SCHED before
-+	 * this check.
- 	 */
--	if (!netif_xmit_frozen_or_stopped(txq))
-+	if (netif_xmit_frozen_or_stopped(txq))
-+		set_bit(__QDISC_STATE_DRAINING, &q->state);
-+	else if (q->flags & TCQ_F_NOLOCK)
- 		set_bit(__QDISC_STATE_MISSED, &q->state);
- 	else
--		set_bit(__QDISC_STATE_DRAINING, &q->state);
-+		__netif_schedule(q);
- }
- 
- /* Main transmission queue. */
--- 
-2.34.1
-
+greg k-h's patch email bot
