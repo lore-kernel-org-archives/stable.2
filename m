@@ -1,91 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798653146;
-	b=ou7XMbbjAEaDkWdE4bbmUCj/Kub9XxoCYb/rFZxAucn/OHXzXqfmTmzP17HJ6SfLlClx
-	 iBcWfTHYG+p9lKeypVZLETZNWx9CRr6fa2wCZ0AGRzKP0o3YVPxWn/qtFN7VD8FeCPoJW
-	 6jNP1oe1T2ZIFcWkSiSAlkv/PmJI4ILGDsg8NmXmwUXX9k0n4AjdKR8wN00btKrKOH0au
-	 QDtMqj7mhIluRyaoMXMSDMLvxEjlja+JmzgC3Am54vTev3V82uXyrLqEqdlWc8oC/lJ7U
-	 MA7JVwuqSjcgBzLP0cbwIieu2Tg7EOLi8Bti0FPTPPo+9dI1MnUFm2vNHTqfQTqV45A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798653146;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.174
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798653216;
+	b=fdK6r+I3I2j/zk4UEWPPfEGlcSUaQdf7+YJhp7412gTrCmjmwwEywlhH9GXcYVBx04YA
+	 y1BqRSUQA87uZaMWztXgye6jZACgeeMrVjADwuz+Wq8C7JL1yu+JrGqgWeEY7XB4Hg24A
+	 QK6gGplaJlLbVLuiCOJeZc3+KmJFDaHiCG9Huz+EM/YEY16SbEJn6ZuFaWXttvm6c+LRF
+	 H54VnWhVFFPE/FIVJw6z+k0A6pN4PyJLr7idYCKO5Ou4HPADDTorr31FV3ckIqCRtXCZg
+	 T1+sRpJf4A1A4WltpBl93dHODi6KMXkc8u0YSBXNfVg1dbDoltYwqi/4v3BIOJr4B9A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798653216;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=6aCBV/ubb2Vf5UK9tHKUAvMBbNpluEcn9bCCo6vZDCE=;
-	b=sZs5xp7n83RujHVTIqIBZVafzRAd/CkBN8G3LM6ukJ87hR3JFOmM/WO+R+HkosCVFfgu
-	 JAsKIPPrWrB3nP7VdeBo9TOf8GzpGceQPxlD1jQno9rlEdVVFGPSt1DmUy9yDB9/BCpL1
-	 wTppkyLht2DasgFjiH5EehnASIGXAHZDrhXfbB8ijbqFxR7ZOsrgJ7WvW82dR9q3FKTsC
-	 w5lJDa9juseX1R09VW64JXACtphRXKuh8anhoU+mSn1L95GEVcinSrkwhidypVMIMXijM
-	 H245+pNXKnHV6XRYKqOQovoUsaeNy7zq+Xtu8Cu/ifT6OoVtNruviKYoMJRo3xHEzHw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=pOGQ0f9YgjMDLJzwDG+1ooaqN6x3nXjcSiMUepYRZlE=;
+	b=repCA2y8OdzF/XQsWs7k+LquHkjVekAj3Bz10+UESdWBlwiZEAiFpXoZLD5bIdk2Epa0
+	 CSCcPa3w77UWdroruH+p0PaP/UklwjJRfk9912XGUdTIGbzx+mqSONgatLVua0JiwXhs9
+	 fE7Ae4jevFQA3nA0sRM08OGa/qCtLXfsu4qMsT7wA0rKk8iPDRKSlTP1wr+DQgLGsu3Vp
+	 veWyG0kfGR5CKTjGIScLhG0RfHAo1i6DBdl9Qm6lWjLyXxcSBUwohcHuWAKQFD5UWlDCo
+	 8ztUkAW/cMI2m5PE9JsZBQbvTHYBhQEOmOEwEjh3Zv2h/oCejKfkNKGQwptwXk3+S5Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LRH1F24+;
-	arc=none smtp.remote-ip=209.85.210.170
-Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mpTAHNbP;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.174
+Received: from mail-yw1-f174.google.com (mail-yw1-f174.google.com [209.85.128.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93C17606A31F
-	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 17:52:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93C17606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03209606A683
+	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 17:53:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03209606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LRH1F24+
-Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8e9cec84da4so5125310b3a.3
-        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 09:52:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mpTAHNbP
+Received: by mail-yw1-f174.google.com with SMTP id 00721157ae682-8b8f73b7093so70302187b3.1
+        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 09:53:35 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798653215; cv=none;
+        d=google.com; s=arc-20260327;
+        b=XVbfaEN0yN7fIAfVEcpaaBanwlxzC3TC7qPyV99cf/mK7nRtC0pomIAJoA1r7LQftL
+         Gf8o4Wx+XwBuU4nINJzU+cQFD9NYA1Z7EebCK/aLZg48lzyGvbmzpB2VGvHn0dy11BYr
+         aMqDFJ+RRqlBimgyjNJv9SpzBf58eMxNOwYpJBDbvucsVeP+Siv4Os6Zg3A9Do+5Szsk
+         KVXz6vE2XlNEcURNFn8TuZFCvweWDy6PXVYs6V2/n7u4zHUPBJEANUHEGjYx8ooRcW6d
+         +T58SEMe6LPdP9NhmV0LFudOJaTRNeGjg4RrzA6ZI+8ZixO8AcAva+gg8A/YnjnFqJPu
+         8uNQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=pOGQ0f9YgjMDLJzwDG+1ooaqN6x3nXjcSiMUepYRZlE=;
+        fh=r+4khc+lvLi9MpvGOGSjPwCPDpi30vtcO0PtCaBqrX4=;
+        b=f9RwfNRQXcBNmZxz9UTnxIkXD/9x0jlJ7U2utNJqE0AEC3S3fmhxVrcYEo2jiJ1Yt+
+         Rn8kZ5xyu5AU4NmcQRS7kBPCYWqAOKh9yjg1wpOHiEphHjeaHKS5zFXm3v+Owyyd7Clf
+         4UHV0xRTe+g30DTkNY7sbHc8DmTmapb1yImWbesSfHguj04Bxd/XdVmcQdMmKjv+ZYl0
+         Iq0FTlN7N5TREFCYzkdTsBlerc9FLXl5b6pE1w2fRhrsKajnNkoThTmmX+HgS0VqPLrS
+         sUAwTOC+xqr70pI1aaLNUaput1e9G86LmV2ftd6p6k+JYLX2OwxnjxXcHxKDnKTz3JeM
+         YfTw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798653145; x=1799257945; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6aCBV/ubb2Vf5UK9tHKUAvMBbNpluEcn9bCCo6vZDCE=;
-        b=LRH1F24+v2CTSS3tqeG+W25M5HtlNEuGdgJKTtR69bM/Q+gTGEIICge83s7cGscUMp
-         v6HGOYhEdtkj136y+/3W7IGXEPANXuXNDblJngTGPy8jFm7/A9dsCC1N771S6WI06FeV
-         S/CYqhtU6I22jZy++gopIEnH8BKOfvuYB9Y6QbD40oM8vlwsJIqwlvDCQz1JwDGmoygn
-         JIJtppQ/sm/YvZdlFiMlondRJcfQO67sfSIZrJK/cNfwC0AgG87/WnqEeViK6YtFOz07
-         tOfZp4oG4tzCG1Kx+PPwT7+NbnINEEfMsaSrCJev3bEY2ewOBLrwenpjWo2uz8a15GRG
-         2sbA==
+        d=gmail.com; s=20260707; t=1798653215; x=1799258015; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=pOGQ0f9YgjMDLJzwDG+1ooaqN6x3nXjcSiMUepYRZlE=;
+        b=mpTAHNbPwsdeYfk2aG/suSvTFC0H/uSgHvr8DxRSpmP1Aj+41N7de+dndPeHCxTtwA
+         WNcFsnCLGvMw00Ff1MFM+lAGH/bulKglMzFYA+6evJQWAgNVDlRLIhOfP2vCVI3JNuib
+         ri8DmahdLBpgVnl2jQGVhwsJyJa6AjOAxccyGi/08GJ5VZHwKbrbLuY7/XUi2BBFBFJ5
+         Zo0Amr5nkM72eXrqM+c6PJzSeQNGyop2+dE5nEDC9pdMcBpZfLIeu0x/iF/AhgshgHP3
+         c/nChUfz7EDpKnA1ggr0vVKZSQkpUiSX58goWvh8JDWS/bD7dpVnUzz+NSZVtKQ1RLIz
+         fHVA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798653145; x=1799257945;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6aCBV/ubb2Vf5UK9tHKUAvMBbNpluEcn9bCCo6vZDCE=;
-        b=rwvzvh/ZPTu8jnJjouTiVtLfJRHn3QUtKfJvudLVRWH1tn3IDozOfHaCloI/9JeUSw
-         gR2+I2DqwwyzJR0xukn6qaLJzefSHdHUBzKsdAv0LAomeDvsES4f9FVRjg60ALvK+hcT
-         GWYy5qpyaqP5VxLaVz45imekAPCWAywUnouoOtQkKn7T6fIo6Zwox3POlX25FSG2dL6e
-         0NfqC+KX0hDI630BGx6ZbkbIO9sfy4sZlO0phdhWgMRmSUcrp4c1uubNRHCGWczsmp+Z
-         eDS56ZN3/HQrq7QdSvlkydfosD09eES5vX+SaQy7WZa8YBNS62unNbLrEZ/olodm/8B8
-         xxzw==
-X-Forwarded-Encrypted: i=1; AL+hErHp/UausFdGp6MyqimuBFEgGRV5dOnCZQX6uXkDAHGY1bxrh+LPkLvDY7o9IqKOrSnXqxhsggQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHi3M/UfG9Hq7YYB6VwUK55xh/hzrz8kdy4I+lVg/kB0fTaQhld
-	t4vrGi3/0hewQS2seFs/FVB+zWDtnIMpWDmUMKgph+z0aM6tbBzEkExHP/2WDUrbRq0=
-X-Gm-Gg: AZFdTZfId+Rhg6p+ThaO4s62kTbgUNRuROJ/T6WFUXLGrqM7zmPHjxuT01KiidAB1JR
-	sE/Tmh1CNxDtpGJfsO36BmLHreQyNLzT8a38uWPGxsmVaobkmYd+0FoGodK9UPWL91TW8IapPr7
-	/BNWWFXwMv6KVMkvt8wfSVIo0HBU3ii7mXjZJ8LAMt5ep5/1TWcxYJnfnTbLqcTsOOKaF+Nr5w7
-	8bupe3s8ej08jDQbuCjpualkwIv0I4E36S/z+YzHALGLsW46OgSABZ84j6YEgm3ypDrp54tv3My
-	anPb60LACH/NWRgG+iyYmSEIonRGsKsJVqjcn/xF0k3w3V+H39sHp9DltvVxT+2rHlrVzv/Keki
-	Vgwxb4bGZdP8d53A/c0NA4U0G9S5qRnrD/ZUhVvKxPX9cE3sh1xVGb/88FARvM228/J7lt1pI23
-	Cq3xqJXhZ4xiDopOaYkj+S2TEmlvjSYXKZMjOBUNN0UAO7c/NU/QxmURvIXKXsX9A/2ByUI5BvG
-	LL899oYROfQHuoFfvKyD65dhAwWYz3ed4YdkfKYlqqb9P6Iji6kVJGr+dAPWWYc1Rz0FHu0kHYl
-	tnpB9X7+yk4VIkCzE6OUyPJ4JLhEVB6S2kQUfgll++C448XqfzV4c6Z6
-X-Received: by 2002:a05:6a00:430b:b0:8e1:db8a:55d7 with SMTP id d2e1a72fcca58-8f274c0944bmr21822591b3a.8.1798653144772;
-        Wed, 30 Dec 2026 09:52:24 -0800 (PST)
-Received: from dell ([82.117.226.23])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246264330sm24977874b3a.32.2026.12.30.09.52.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 09:52:24 -0800 (PST)
-From: Yuansheng Yang <0xbeac@gmail.com>
-To: Ulf Hansson <ulfh@kernel.org>
-Cc: Ben Dooks <ben.dooks@codethink.co.uk>,
-	linux-mmc@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] mmc: sh_mmcif: free IRQs and disable timeout_work before disabling clocks
-Date: Thu, 31 Dec 2026 01:52:20 +0800
-Message-ID: <20261230175220.1827450-1-0xbeac@gmail.com>
-X-Mailer: git-send-email 2.53.0
+        d=1e100.net; s=20260707; t=1798653215; x=1799258015;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=pOGQ0f9YgjMDLJzwDG+1ooaqN6x3nXjcSiMUepYRZlE=;
+        b=J0cspqNd3w/VcESmG+P3YbYoLG4EJ/S6Nyp4o4FL9KaJ75qTYr490u4LLhBwkRT7mo
+         9wTaejlVG5tpb6m/OK5cl0yo138809ZnVAPe562yMnKQKhjkW00OU9P1rXXZfqFrAWOX
+         3EuvUux7X+a1WRpcI0/wMXloCFs3LBWtn9WSrYCwzD5uuHxZ3zj4X2yENbD+07apOAJp
+         bDQ05bwbxW2mEASq0GicIJuC2XZdM/ws9iW2iBVgatc/hcfNvcBwKn9LoVExqQpKkhVr
+         4/AsBxoFgHBQy9h45h+/s2cF0luAvIujy+Aiiukp5d3jgTX2DWu7FFHppsEm2U9Kdd3f
+         LzqQ==
+X-Forwarded-Encrypted: i=1; AL+hErGSCGmNJy/nQ93qLXZNyBIGXQGUJZkzIFvddSG50SzEAcTRBlnrNO6xkX7K4ljKYSvIb35mzps=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFtSHiVGjxTw3DZo9pOFNqGzP3SS1v/L4emeveM6C1nRiN7QIeQ
+	wP419RwKP75AgJUwjU0vBYnoCTEdPCAzzXAXqSMMKnmf+SgZtTlYtvFGvr+Gl10qRciNcMOmeb2
+	g1ZQi09P5m0ghPu5jWm9sMGUTdUtG4rE=
+X-Gm-Gg: AZFdTZc5drokqc+Cae+UBXvbSv/0+LGUTSV6Q0oCqdMTk4UpyMk3LpRHKH7ae7F3ZqR
+	Pco+r/Wp9dIoqOHou/XLCX4vP4LyXEESSiz4cs/WEeIE0UvQk3etldmLSYagcXL1UAM0McIgIKx
+	xBobexuMSHZEiPjQ6uOD2r5fdKSFLAY+OyFC+zqODqbTJRG72zF8QLvraKQzkeAdzvq4danEQBz
+	f+EMpJ2ea/TCbYcNIB9KmtfDQ2DIXjijVz+Agw22ARDEaCOxhrxljm0zKbUauMXyjP1a2uw1OqG
+	r/bADy7AO9AVzUOTCBrsvDb0eKz9htFKjUWPjnItHN4LzhojiMY29pmDxF1GyDSQ1anvHsQ7VmS
+	WqjZ2nw84U7F5euIT3E15b87jBctTnfD0bssmFADHBJQa5VSal8nYx9YudrLn00kFew2wgUj16K
+	Wz5dSizEurN6YCPIc=
+X-Received: by 2002:a05:690c:e691:20b0:8b4:deb1:4aee with SMTP id
+ 00721157ae682-8b919097566mr44496297b3.14.1798653214797; Wed, 30 Dec 2026
+ 09:53:34 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -95,120 +105,282 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261226114037.492521-4-bestswngs@gmail.com> <179860216436.2435140.10124923097756660623@kernel.org>
+In-Reply-To: <179860216436.2435140.10124923097756660623@kernel.org>
+From: Weiming Shi <bestswngs@gmail.com>
+Date: Thu, 31 Dec 2026 01:52:58 +0800
+X-Gm-Features: Aa3M54o0ZrkAC26Zjl4vO_1KzLcUEk44vkogi65P3PT97s5976qlUpdAEg6sdrY
+Message-ID: <CANgPUi15sNSxz3PDRMJCYYdaFUV=2PLSsjaboHYhm_B13UTbbw@mail.gmail.com>
+Subject: Re: [PATCH net] vlan: require skb->data at mac_header in __vlan_insert_inner_tag()
+To: netdev-bot+sashiko@kernel.org
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org, 
+	kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org, xmei5@asu.edu, 
+	stable@vger.kernel.org, co+48333d2905a05204@bugs.sh
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Commit 6f4789e6a81f ("mmc: sh-mmcif: use devm_ for irq management")
-removed the explicit free_irq() calls from sh_mmcif_remove(), leaving
-the devm-managed threaded IRQ handlers (sh_mmcif_intr() and
-sh_mmcif_irqt()) active until devres_release_all() runs after
-sh_mmcif_remove() or a failed sh_mmcif_probe() returns.
+On Wed, Dec 30, 2026 at 11:42=E2=80=AFAM <netdev-bot+sashiko@kernel.org> wr=
+ote:
+>
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issue(s) to consider.
+>
+> Critical: 0 =C2=B7 High: 1 (1) =C2=B7 Medium: 0 (1) =C2=B7 Low: 2
+>
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwor=
+k
+> know by including "pw-bot: cr" as a separate line at the end of your repl=
+y
+> (one such reply per series is enough).
+>
+> - [High] The patch does not fix the caller that the commit message
+>   blames.
+> - [Low] The Signed-off-by trailer in the commit message has a stray full-
+>   width parenthesis after the email address: 'Signed-off-by: Weiming Shi=
+=E2=80=A6
+> - [Low] The kernel-doc for __vlan_insert_inner_tag() and its wrapper
+>   __vlan_insert_tag() in include/linux/if_vlan.h was not updated for the=
+=E2=80=A6
+>
+> Pre-existing issues:
+> - [High] This problem wasn't introduced by this patch, but skbs with
+>   mac_len > ETH_HLEN still pass through the bridge whenever=E2=80=A6
+> - [Medium] This problem wasn't introduced by this patch, but bonding IPv6
+>   neighbor solicitation probes over stacked VLANs still get the inner=E2=
+=80=A6
+>
+> --
+>
+> vlan: require skb->data at mac_header in __vlan_insert_inner_tag()
+>
+> This commit makes __vlan_insert_inner_tag() return -EINVAL when mac_heade=
+r is
+> set but skb->data does not point at it. The aim is to prevent MAC header
+> corruption and a 16-bit mac_header wrap that led to an out-of-bounds read=
+ in
+> the bridge receive path. Callers with an unset mac_header are unaffected.
+>
+> > Signed-off-by: Weiming Shi <bestswngs@gmail.com>=EF=BC=88
+>
+> [Severity: Low]
+> This isn't a code bug, but there's a stray full-width parenthesis after t=
+he
+> closing angle bracket in the Signed-off-by trailer. Could it be removed?
+>
+> > diff --git a/include/linux/if_vlan.h b/include/linux/if_vlan.h
+> > index c0cfb87d66825..5433c151ca132 100644
+> > --- a/include/linux/if_vlan.h
+> > +++ b/include/linux/if_vlan.h
+> > @@ -367,6 +367,10 @@ static inline int __vlan_insert_inner_tag(struct s=
+k_buff *skb,
+> >       const u8 meta_len =3D mac_len > ETH_TLEN ? skb_metadata_len(skb) =
+: 0;
+> >       struct vlan_ethhdr *veth;
+> >
+> > +     if (unlikely(skb_mac_header_was_set(skb) &&
+> > +                  skb_mac_header(skb) !=3D skb->data))
+> > +             return -EINVAL;
+> > +
+>
+> [Severity: High]
+> Does this check cause every well-formed frame on the reported bridge path=
+ to
+> be dropped, rather than tagged and bridged?
+>
+> The commit message points at the VLAN protocol-mismatch branch of
+> __allowed_ingress(), but that caller is unchanged and still pushes a fixe=
+d
+> ETH_HLEN:
+>
+> net/bridge/br_vlan.c:__allowed_ingress() {
+>     ...
+>         skb_push(skb, ETH_HLEN);
+>         skb =3D vlan_insert_tag_set_proto(skb, skb->vlan_proto,
+>                                         skb_vlan_tag_get(skb));
+>         if (unlikely(!skb))
+>                 return false;
+>
+>         skb_pull(skb, ETH_HLEN);
+>     ...
+> }
+>
+> After a VLAN_FLAG_REORDER_HDR=3D0 receive and an act_mirred ingress redir=
+ect,
+> skb->data is 18 bytes past the MAC header. If the frame carries a hwaccel=
+ tag
+> whose protocol differs from br->vlan_proto, pushing 14 bytes leaves skb->=
+data
+> at skb_mac_header(skb) + 4.
+>
+> The new condition is then always true, regardless of headroom:
+>
+> __allowed_ingress()
+>   vlan_insert_tag_set_proto()
+>     vlan_insert_inner_tag()
+>       __vlan_insert_inner_tag()    returns -EINVAL
+>       dev_kfree_skb_any(skb)
+>
+> The out-of-bounds read and the header corruption in this branch are gone,=
+ but
+> the changelog only says "Return -EINVAL" and doesn't mention that this
+> traffic is lost.
+>
+> Could __allowed_ingress() push the real MAC offset, insert at the real
+> mac_len and pull back by the matching amount instead? vlan_do_receive()
+> already does this:
+>
+> net/8021q/vlan_core.c:vlan_do_receive() {
+>     ...
+>         unsigned int offset =3D skb->data - skb_mac_header(skb);
+>     ...
+>         skb_push(skb, offset);
+>         skb =3D *skbp =3D vlan_insert_inner_tag(skb, skb->vlan_proto,
+>                                             skb->vlan_tci, skb->mac_len);
+>         if (!skb)
+>                 return false;
+>         skb_pull(skb, offset + VLAN_HLEN);
+>         skb_reset_mac_len(skb);
+>     ...
+> }
+>
+> [Severity: Low]
+> Should the kernel-doc in include/linux/if_vlan.h be updated for this new
+> precondition? The comments above both __vlan_insert_inner_tag() and its
+> wrapper __vlan_insert_tag() still say:
+>
+>  * Does not change skb->protocol so this function can be used during rece=
+ive.
+>  *
+>  * Returns: error if skb_cow_head fails.
+>
+> Neither comment says that skb->data must point at the MAC header when
+> mac_header is set, or that -EINVAL is returned otherwise.
+>
+> On receive, skb->data is normally past the MAC header, so a caller follow=
+ing
+> the "can be used during receive" text without first pushing back to the M=
+AC
+> header would now get -EINVAL.
+>
+> [Severity: Medium]
+> This is a pre-existing issue and was not introduced by this patch, but ca=
+n
+> bonding IPv6 neighbor solicitation probes over stacked VLANs still get th=
+e
+> inner tag written into the ICMPv6 message?
+>
+> In drivers/net/bonding/bond_main.c, bond_ns_send() inserts the VLAN tags
+> before any IPv6 or Ethernet header exists:
+>
+> drivers/net/bonding/bond_main.c:bond_ns_send() {
+>     ...
+>         skb =3D ndisc_ns_create(slave_dev, daddr, saddr, 0);
+>     ...
+>         if (bond_handle_vlan(slave, tags, skb)) {
+>                 slave_update_last_tx(slave);
+>                 ndisc_send_skb(skb, &mcaddr, saddr);
+>         }
+> }
+>
+> At that point skb->data points at struct nd_msg. ndisc_alloc_skb() only s=
+ets
+> the transport header, so mac_header is unset and the new check is skipped=
+.
+>
+> For a nonzero inner VLAN ID, bond_handle_vlan() then calls:
+>
+>         skb =3D vlan_insert_tag_set_proto(skb, tags->vlan_proto,
+>                                         tags->vlan_id);
+>
+> This moves the first 12 bytes of struct nd_msg as if they were Ethernet
+> addresses, and writes the TPID and TCI inside the target address.
+>
+> ndisc_send_skb() also still finds icmp6_hdr(skb) at the old start of the
+> message, which is now skb->data + 4, so the checksum is stored at the wro=
+ng
+> offset too.
+>
+> Would these malformed probes go unanswered and lead bonding to mark the
+> slaves down when ns_ip6_target is reached through two stacked VLAN device=
+s?
+>
+> [Severity: High]
+> This isn't a bug introduced by this patch, but can skbs with
+> mac_len > ETH_HLEN still be forwarded by the bridge with a corrupted Ethe=
+rnet
+> header when __allowed_ingress() doesn't need to insert a tag?
+>
+> That is the case when VLAN filtering is off, when there is no hwaccel tag=
+, or
+> when the hwaccel tag protocol matches the bridge. __vlan_insert_inner_tag=
+()
+> is never called there, so the new check doesn't run.
+>
+> With VLAN_FLAG_REORDER_HDR=3D0, vlan_do_receive() leaves skb->data 18 byt=
+es past
+> the MAC header. If tc then redirects the skb to the ingress of a bridge p=
+ort,
+> tcf_mirred_to_dev() in net/sched/act_mirred.c finds skb->data at the netw=
+ork
+> header and makes no adjustment:
+>
+>         expects_nh =3D want_ingress || !m_mac_header_xmit;
+>         at_nh =3D skb->data =3D=3D skb_network_header(skb);
+>         if (at_nh !=3D expects_nh) {
+>
+> br_handle_frame_finish() in net/bridge/br_input.c uses eth_hdr(skb), the =
+real
+> header, for the locked-port check, FDB learning and destination lookup.
+>
+> On transmit, a fixed ETH_HLEN is pushed:
+>
+> net/bridge/br_forward.c:br_dev_queue_push_xmit() {
+>         skb_push(skb, ETH_HLEN);
+>         if (!is_skb_forwardable(skb->dev, skb))
+>                 goto drop;
+>     ...
+> }
+>
+> Doesn't this start the transmitted frame 4 bytes into the original MAC
+> header? With original destination D and source S, the wire addresses woul=
+d be:
+>
+>   destination: D[4..5] S[0..3]
+>   source:      S[4..5] TPID TCI
+>
+> These differ from the addresses used for the FDB, locked-port and ebtable=
+s
+> decisions. Once this topology is configured, any sender on the VLAN could
+> trigger it and would control most of the emitted address bytes.
+>
+> The commit message says broader mac_len normalization across act_mirred a=
+nd
+> bridge ingress is left to separate changes. Is this path intended to be
+> covered by those?
+>
+> >       if (unlikely(!pskb_may_pull(skb, mac_len)))
+> >               return -EINVAL;
+> >
+>
+> --
+> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
+set/20261226114037.492521-4-bestswngs%40gmail.com
 
-Masking MMCIF_CE_INT_MASK does not wait for an already-woken
-sh_mmcif_irqt() thread. That thread can call
-schedule_delayed_work(&host->timeout_work, host->timeout) after the
-transient cancel_delayed_work_sync(&host->timeout_work) returns, and can
-still access registers after clk_disable_unprepare(). Because
-devres_release_all() frees host without cancelling the newly queued
-work, sh_mmcif_timeout_work() can run on freed memory.
 
-Initialize host->timeout_work before any jump to err_clk, record the
-requested IRQ numbers in struct sh_mmcif_host, and free them with
-devm_free_irq() followed by disable_delayed_work_sync(&host->timeout_work)
-before disabling clocks in both sh_mmcif_remove() and sh_mmcif_probe()'s
-err_clk path.
+Hi,
 
-Fixes: 6f4789e6a81f ("mmc: sh-mmcif: use devm_ for irq management")
-Cc: stable@vger.kernel.org # v6.10+
-Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
----
-Notes:
-  Compile-tested on x86_64 gcc 15.2.0 (CONFIG_COMPILE_TEST=y,
-  CONFIG_MMC_SH_MMCIF=y/m, make W=1, 0 warnings). Reproduced pre-fix
-  KASAN slab-use-after-free on timer/work expiry (__run_timers /
-  delayed_work_timer_fn / assign_work) and verified 10/10 clean
-  iterations post-fix in QEMU with a DT-overlay harness; not tested on
-  physical hardware.
+the [High] item: frames with mac_len > ETH_HLEN were already
+corrupted here before (and bridge egress also assumes ETH_HLEN), while
+normal
 
- drivers/mmc/host/sh_mmcif.c | 24 ++++++++++++++++--------
- 1 file changed, 16 insertions(+), 8 deletions(-)
+REORDER_HDR=3D1 QinQ frames have mac_len =3D=3D ETH_HLEN and are
+unaffected.
 
-diff --git a/drivers/mmc/host/sh_mmcif.c b/drivers/mmc/host/sh_mmcif.c
-index a287256..4dffb05 100644
---- a/drivers/mmc/host/sh_mmcif.c
-+++ b/drivers/mmc/host/sh_mmcif.c
-@@ -236,6 +236,7 @@ struct sh_mmcif_host {
- 	bool ccs_enable;		/* Command Completion Signal support */
- 	bool clk_ctrl2_enable;
- 	struct mutex thread_lock;
-+	int irq[2];
- 	u32 clkdiv_map;         /* see CE_CLK_CTRL::CLKDIV */
- 
- 	/* DMA support */
-@@ -1452,6 +1453,9 @@ static int sh_mmcif_probe(struct platform_device *pdev)
- 
- 	spin_lock_init(&host->lock);
- 	mutex_init(&host->thread_lock);
-+	INIT_DELAYED_WORK(&host->timeout_work, sh_mmcif_timeout_work);
-+	host->irq[0] = -EINVAL;
-+	host->irq[1] = -EINVAL;
- 
- 	mmc->ops = &sh_mmcif_ops;
- 	sh_mmcif_init_ocr(host);
-@@ -1488,8 +1492,6 @@ static int sh_mmcif_probe(struct platform_device *pdev)
- 	if (ret < 0)
- 		goto err_clk;
- 
--	INIT_DELAYED_WORK(&host->timeout_work, sh_mmcif_timeout_work);
--
- 	sh_mmcif_sync_reset(host);
- 	sh_mmcif_writel(host->addr, MMCIF_CE_INT_MASK, MASK_ALL);
- 
-@@ -1498,12 +1500,14 @@ static int sh_mmcif_probe(struct platform_device *pdev)
- 					sh_mmcif_irqt, 0, name, host);
- 	if (ret)
- 		goto err_clk;
-+	host->irq[0] = irq[0];
- 	if (irq[1] >= 0) {
- 		ret = devm_request_threaded_irq(dev, irq[1],
- 						sh_mmcif_intr, sh_mmcif_irqt,
- 						0, "sh_mmc:int", host);
- 		if (ret)
- 			goto err_clk;
-+		host->irq[1] = irq[1];
- 	}
- 
- 	ret = mmc_add_host(mmc);
-@@ -1521,6 +1525,11 @@ static int sh_mmcif_probe(struct platform_device *pdev)
- 	return ret;
- 
- err_clk:
-+	if (host->irq[1] >= 0)
-+		devm_free_irq(dev, host->irq[1], host);
-+	if (host->irq[0] >= 0)
-+		devm_free_irq(dev, host->irq[0], host);
-+	disable_delayed_work_sync(&host->timeout_work);
- 	clk_disable_unprepare(host->clk);
- 	pm_runtime_put_sync(dev);
- 	pm_runtime_disable(dev);
-@@ -1540,12 +1549,11 @@ static void sh_mmcif_remove(struct platform_device *pdev)
- 	mmc_remove_host(host->mmc);
- 	sh_mmcif_writel(host->addr, MMCIF_CE_INT_MASK, MASK_ALL);
- 
--	/*
--	 * FIXME: cancel_delayed_work(_sync)() and free_irq() race with the
--	 * mmc_remove_host() call above. But swapping order doesn't help either
--	 * (a query on the linux-mmc mailing list didn't bring any replies).
--	 */
--	cancel_delayed_work_sync(&host->timeout_work);
-+	if (host->irq[1] >= 0)
-+		devm_free_irq(&pdev->dev, host->irq[1], host);
-+	if (host->irq[0] >= 0)
-+		devm_free_irq(&pdev->dev, host->irq[0], host);
-+	disable_delayed_work_sync(&host->timeout_work);
- 
- 	clk_disable_unprepare(host->clk);
- 	pm_runtime_put_sync(&pdev->dev);
-base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
--- 
-2.53.0
+Dropping misaligned skbs in __vlan_insert_inner_tag() is intentional.
 
+I will fix the Signed-off-by typo, update the kernel-doc comments, and
+note the drop in v2.
+
+pw-bot: cr
