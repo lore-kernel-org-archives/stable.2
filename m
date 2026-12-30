@@ -1,79 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798654848;
-	b=lR5r5M4uBfICdkHAGuoe2F1BmTJnYpZk2Wm2tExbwiYJWMJqd6WCNYZbqhkyJtbLFDGF
-	 +17NShEXz3UDVEtYD2kMyDJUwHt8IYjCWME+ZQA2H9OjVoFtbPP4qL2JA6vLsCRrVuK0F
-	 ++ZKUxxqw8HG86FuzG5bBPHC0ru9i3hUFBs0oDfrcUgQby+lFGeAn18LSYxQ5Zeotvo48
-	 OJj1Y4uYvHXaThK5UA7Y4mvYGMcrziWzgzCOqKMcCYWtpbtNWy7Zbkp/Kx5UDezJZCu/W
-	 GjXSe5rpsbL+JFE9vuDiG0AITiY0t5iMjGhcoH8JbbexxbIYu9RcIxIhPZ1iKjDRcCg==
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.160.179
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1798654905;
+	b=31Wfj4Db239ud0kKXyo5lb9IgKI4i+OMUkfHZSACLC3vBfhvduHAZbVu2NeIDEMr3ear
+	 zNp7Rgm5yO3If29CV8doIW0o99HOC97gn/vP1dqhodLD/gH/PzbocswwK7s9tRmNOpEjT
+	 3ZlktPpbJaa85h+dv+APj9ZLich6hUYfhonnX3o5HKyiPTAVaASGJ0mr9MYF7YIA2aw05
+	 EbtvdOw+1gUiCVtspmxRN464xMoRrTyUHJ7tJLDGX9xksVCulatiaR9x4Y3pNNr3ee3SD
+	 CaB2TYSLPOaj3tsmI8AxcBJEItLWm8dhx8/CFALsolYGqZEY6F29dS8m8Z4YVitQ63w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798654848;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=hAjDwgL5C1ZXDkC6b90tFe3RPrrOrJl+Ko5ilZ32nYw=;
-	b=ijtVxV0qvaR6Xt3GtGUGycSi0rAW5ghdLlid0/xVo53ANLgYn2RH6fo1mcXio5o7/ALF
-	 hRHiOG/4EQapRb/TTu+xCK00jtTyoi0FCDP6VS+T44dlzxcau9Xk/Y1VScLIqJKDv+6NQ
-	 eImdB1nexv9RNyK5gwCND/L/ZvQdgdrmTDCkdYygOdKe5iU6VcMRivnk4gPt1CvkMPqIT
-	 Ty9fcigx600GHnB7PZc3S7X19FoH5ypH+TdXK4VHQTsgwnuqZu/68cjJlFeO+d4KgNyow
-	 /WGal0JpsNY4zQR/V2JjaH1A8O8i6PLAPIo2Q+JsMFCUVhLfc8JpKuqoL+fMo+FlICQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798654905;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=gr4UJxC2RyFMAdKz5YZs0ag8nXb8m5M+1QhOIspdC6Q=;
+	b=TtqJ3GQGADkJ9E7bseG4GYhfxoT/3Co6+fZqIpTyIP9lsd30bMXTR4lIkyTvPqQFAxPW
+	 S13RaZsn0NPV9iCfUQ4kYHQzsy/aqsW4aPPH+iimziZ7vOd2ZeS+1Ifnd7pI5lLgEpvc9
+	 jo2yBZEYLHpCwcI0hB1Ht/NGG75InDHH41ijnnJzrEnr9mVRy0Rhc8uMizLMFBn+ipbuC
+	 GnUwyQWaWWVlIa61G5srPUJrdjwgXJ1S5BZM706Ld7zjR5t/7NhL2Gkfp3PniUUGNEost
+	 UnljFkAgZP4j3aA29D8mjktVkzZh1rtX5rujhDyfRyy2DNoIj7VuyQNvZMvMd1NENEg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e0CLO0I1;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DD09606A31F;
-	Wed, 30 Dec 2026 18:20:48 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e0CLO0I1
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798654848;
-	b=IkZZYUwnnl+/FoIqpCnQ1XL2iLlpy7B9n25AhwReNfNxhTUkHt2tl1qrBAc3vHli7vOx
-	 zysblcil8H+GGpKZ7QV4KAHsNzllC/wnrW4G+qwtUyvqK/P8IpMibBKBhTys0h76zXeWA
-	 LIpHLaM2PI6fihMPk4kgfrfJLm8LFdJ2qDU6RCotJvAswAEWJEhUsN+p8DxvgFfKgI0BD
-	 FCgBD5mzIWFlia414mVYHBRQqKerSw3AcLxaUqaIXQEsLME/KP+ff4b7eu/aSbaQYtY3M
-	 M0RcSh9FGPjQZyaafn3QXOsforD/+X1e2bVmVezxAd8/ty4g6QBs4tE+U6XAgmvs3rA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798654848;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=hAjDwgL5C1ZXDkC6b90tFe3RPrrOrJl+Ko5ilZ32nYw=;
-	b=cwmJNvmLSPr/mwyTKnDTG1v44AMBgwLCkRhZYTPl1idkGU8ZH+G0LG3V651nLco3r+pq
-	 rtwf+gyS/BKnzQlklu/96tmHS6+WVGkVZyNf/GGrM2LjLtkAXRNw22MHxWr334P3lkaOl
-	 nFzJ8xKOErzhtB+F23OfQwN+K+KGtbdjYqcbmk+qmT7lDuopJG/1IJqk+Hmt2O9lprChj
-	 t5HDQyksywVmlAiUpuslXbqEZzcw9WRJRS/ql9DtMNz50wxkdk5iYbkmwwhnnmyL08YEf
-	 V24C6/27/2xSvidMiPs0CUil62aKPR+lT8TL9ORJC9DT/q7c85Z2YrHfx/IEtu/rfQg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PHYtFpn4;
+	arc=fail smtp.remote-ip=209.85.160.179
+Received: from mail-qt1-f179.google.com (mail-qt1-f179.google.com [209.85.160.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id BA7DA1F000CE;
-	Wed, 30 Dec 2026 18:20:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798654848;
-	bh=hAjDwgL5C1ZXDkC6b90tFe3RPrrOrJl+Ko5ilZ32nYw=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=e0CLO0I1XjloBwLvcF+SI2ESkpeqouf/3mes2xkbpqK0KPaNP8NBnGi66w/wNqmFa
-	 CHII+NS88THW8LwdVJxLZ/zjNnnAajYZerr7ZJY0XPROGQdd/O7Pp58JjFBBXm3T29
-	 mIo05pt9lxAb25wxyvPOo8Or6kThNDyFkt1Db95Ta+DdKE290N4LZqgPn2UOzBLxYW
-	 J7LAoxzyMJN/yM69HWCLaJYmiUKyiNBNJXmH3Qp0FIsZB1Czh4S5kj27+Uf/cF6ZWL
-	 O9l9VGTqu8BybU4iSzi419Ly2eGOLrqqmkIUWzG5aOmM14e0dCa8PYli6L9ob2aCAb
-	 Yowb68qzKBRHQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1B97758BEF;
-	Wed, 30 Dec 2026 18:20:47 +0000 (UTC)
-From: Pablo Gonzalez via B4 Relay <devnull+pablogs.pablogs.dev@kernel.org>
-Date: Wed, 30 Dec 2026 19:20:41 +0100
-Subject: [PATCH] iio: imu: bmi270: export SPI device ID table for module
- autoloading
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7380606A31F
+	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 18:21:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7380606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PHYtFpn4
+Received: by mail-qt1-f179.google.com with SMTP id d75a77b69052e-5607be82928so120053901cf.1
+        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 10:21:44 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798654904; cv=none;
+        d=google.com; s=arc-20260327;
+        b=V/3M3M+76EWEnTisnaHPF5U5uWcru1v6iKmDMU87O7lNqRjfwfvaeQyPj9l/ZuTo2z
+         PYC4e+jFATKYpRtozMyrE7PXWUJXzmsXb9GjDdBFo9RqCJ3C2kBeqcXyn4ZrQDBy/f5O
+         huWLni5jVmTYiYq13i/nxXQKOR1QGTUva2fof79SvQ+w6Kg7330yX/lBZfqAxhxt07dV
+         5d0apmVjPhYGR7mSfokjsgMTSgVzyT2um8rWs7C4dsre4nc8ARLsB8dUuPD/9eVPhGjQ
+         z4eBWEXhCU2e/EkCUyUVS3dumjFIhMbXkCvV8IfOyoU1/bHOmz4iKX4yA8Xyp7Evoytp
+         ld0Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=gr4UJxC2RyFMAdKz5YZs0ag8nXb8m5M+1QhOIspdC6Q=;
+        fh=1R+pcLPpWz+hqv5PTpE2X7cq6Ia9MxooCYKOam9dmRM=;
+        b=l8SITDHRcvOmSOssc8omRbkAUpCZXYpxxS9cFt0taKfySO29hSQxizx+i8/k55yMCy
+         CIIFJ3HIhSzdzGWZY4FlcE9Ik/ctAtANUwi3mhs8K98n2j5dX4BaiWgYh27AyqLLuckq
+         o8OXgv4lXGWCpWqpR38Ix7FYFqsna9Se8J0veKCxmmLuEj1eqj6s+3wNv7AbPRRgQqz1
+         +rLBu4SKMZ8vsFkwtuMIUQqVW6G+zYgnxAUV6m5A5N4zQVrbul8o7ve2zIoNbhNwg9ur
+         ldcUcArLLGcRRWUQcCpvNfus5tUaIX64t7fJ30eYVYBVpqZMUTd03iiKc2/kDSfKgmMS
+         Jk/g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798654904; x=1799259704; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=gr4UJxC2RyFMAdKz5YZs0ag8nXb8m5M+1QhOIspdC6Q=;
+        b=PHYtFpn4k5Fj7p7OP3OlRKvBcQpMo56zPmQgGwTwc8yJlh9xHe3wZuN2ud9kyAgOXi
+         g1wHKaWopuguZvyrMKlgsB5TDHBiVAvsoaDxpIzPE1ciCiFGEloS2FzLJL9aMhJfReGg
+         wMIef0zuYHn93DYbVjG9zjg523vAZuo9H/nza+vRl5T/KrL7hgmfCaJu4t1esu9IGTnU
+         RJluOD0EkWCY3Ujaf16gvs+1DVJ5VNkyNrRUww9JAaLOEYrk+czKMlgCYCzL06l9Qicx
+         CkNMM4l8hbLnb//1wM94Am6hBCpt2WdehlZIWo7EXbe+1CLj39cnIfiSukJbeEYjJBz+
+         weRA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798654904; x=1799259704;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=gr4UJxC2RyFMAdKz5YZs0ag8nXb8m5M+1QhOIspdC6Q=;
+        b=uxiRt6YPhPvXELO8kFICpOddJiJSczniOoVwXs3/u6n4wPy/DhkTEWXtiPd39gIHTp
+         jrn4buqXd/IAkp2qxZhKAaGwzdyk7C9D5hGG6Z2MUckhUajJpUmN7NdzuEf6K+IvjhQh
+         SIC4W3mlNhpcpinPJ0hN/BgdyR7yviwSPzXiNqYgXjXJq8vdqRsop4sNaU+VRiTrqdz4
+         piD3boiF8iKxF6f0xi44az7KKNeMEBtdXCS5Dmdblfe0QgszdSgX/ZpiEkzLgs1Ohm19
+         fXy8PHhdifBd68YkRUaWk9BbPPnnqPAaIEdVKTzxgG+q7/9HZ1p0cv9b5r7NRyk5eSBP
+         FlGQ==
+X-Forwarded-Encrypted: i=1; AL+hErEvOGmnkrGp5lwM9/0XJHyd9RuOCif79Tlf1cBl5YiLtzqPh9CQMsPhrjftaWfnqJKiHDd2YoY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGgyOx091f/KzxMbe19/aWbtG8w6J86NN+Hosy8cMxDk2Og0T87
+	UriY8ECNcRBpqKCY63wRn24urV0JmA8tZ3c0E/7GbkpInB7me1+zNHEhl+vqyHJQRgzuEWiakvz
+	DT5MkC0S1SmXCj9p/ooi8p5RG1xAEu3I=
+X-Gm-Gg: AZFdTZcou2cWYQrt/C2Vr/Jd5j1bylKAyj+PPxEfFALpWwCyMfrEDpU+Fn0vnBfUZRg
+	PGaFBl0Kn2EFtZ4UAKReGzKYk+6e3Bknwlq7FG1GQSfv2qh10fchD44hrk/UKH+7ZibqOGzUrnP
+	HKnRkv66OMS0/QPXYWfsGEoR9BD8flLPBbr0tw2SzzUQQfKiGUhljbvBxMG2lgfqXfvfL0FzQZG
+	tAB07cfzId/m5KsVNLb21/MmLwPJlU6+RUxLoQq26t8WoYboo66R/SA45/fQqVzALGaIHGUnOs0
+	xMTdd8SqiWLP3kt1Ht8UUjarJjbOhI1AQu7MtNekffKr2gtKqTeiZPhLlmOi7rpDQsuHuxt65+b
+	1CY6/minfBulzVB8j1sw8nhA2XBQ6Aqbu6RgIHLslrQJLxM0Z4iTbEDSDah30
+X-Received: by 2002:a05:622a:8708:b0:560:8988:e9c8 with SMTP id
+ d75a77b69052e-5608f4c3d25mr434306041cf.22.1798654903875; Wed, 30 Dec 2026
+ 10:21:43 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,79 +104,79 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261230-bmi270-spi-modtable-v1-1-ccce15a4af91@pablogs.dev>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MWwqDMBAF0K0M99uBZJSK2Urph4mjDvgiKUUQ9
- y70LOBcKJpNCwJdyPqzYvuGQL4ipLnfJmUbEAji5OWldhxXk9ZxOYzXffj2cVFu2nr0yUmXmoi
- KcGQd7fyv7899P0T8nt1lAAAA
-X-Change-ID: 20261230-bmi270-spi-modtable-473f1c029c4b
-To: Alex Lanzano <lanzano.alex@gmail.com>, 
- Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>
-Cc: linux-iio@vger.kernel.org, Jonathan Cameron <jic23@kernel.org>, 
- stable@vger.kernel.org, Pablo Gonzalez <pablogs@pablogs.dev>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798654846; l=1902;
- i=pablogs@pablogs.dev; s=20261223; h=from:subject:message-id;
- bh=d9XtMam6sdsldKNO29sZ8WgHA77ZHmG3NVr+aUm3dS0=;
- b=fmnrLwd8RQknl10yJIEFdetQyX6xwiWNRgWsZXYqTc4sajdTit1MhgkF/9Q/DS1KdiNnVHM/9
- /ERSw3cFRIMAQQyCzm+Ewmvb3zrdyUoQxxh2S+QCQC7uNVdCyOsjqvF
-X-Developer-Key: i=pablogs@pablogs.dev; a=ed25519;
- pk=o5jCUNo3TDaOu/G/S0risOpKT1Uj1yZM+Vzjj61TPVY=
-X-Endpoint-Received: by B4 Relay for pablogs@pablogs.dev/20261223 with
- auth_id=1971
-X-Original-From: Pablo Gonzalez <pablogs@pablogs.dev>
-Reply-To: pablogs@pablogs.dev
-Content-Transfer-Encoding: 7bit
+References: <20261230082915.47911-1-gargarnav2007@gmail.com> <5e55fb80-5644-4da3-aa1b-e9d20c767b98@rbox.co>
+In-Reply-To: <5e55fb80-5644-4da3-aa1b-e9d20c767b98@rbox.co>
+From: Arnav Garg <gargarnav2007@gmail.com>
+Date: Wed, 30 Dec 2026 23:51:31 +0530
+X-Gm-Features: Aa3M54rBInxzrEpsmFJVA86gK9Bpn1SurH7BVxq8kaHBlcSxKBtVfy3j0C2uWMY
+Message-ID: <CADNP_krchnXiQfCLa9mqALgMPFROz5rrE+7XD-ahOqSpkafO+w@mail.gmail.com>
+Subject: Re: [PATCH net] vsock: drop the transport of a failed connect() in listen()
+To: Michal Luczaj <mhal@rbox.co>
+Cc: sgarzare@osdev.it, bobbyeshleman@meta.com, decui@microsoft.com, 
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
+	willemb@google.com, horms@kernel.org, stable@vger.kernel.org, 
+	netdev@vger.kernel.org, virtualization@lists.linux.dev, 
+	linux-hyperv@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Pablo Gonzalez <pablogs@pablogs.dev>
+Yeah, that's nicer. I went through it and I think you're right. Once a
+connection is established the socket never goes back to SS_UNCONNECTED, so
+there's nothing for release() to clean up here.
 
-The SPI core reports devices to user space with a "spi:" modalias, even
-when they are described in devicetree: spi_uevent() emits
-MODALIAS=spi:bmi270 for a "bosch,bmi270" node. The driver only exports
-its OF match table, so the module has no "spi:" alias and is not loaded
-automatically when the device is registered.
+I tried your version on mainline with my reproducer (fake G2H transport,
+not real Hyper-V). It crashes without it and is clean with it, KASAN and
+lockdep are quiet, and vsock_test over loopback passes.
 
-Export the SPI device ID table with MODULE_DEVICE_TABLE() so that the
-"spi:bmi260" and "spi:bmi270" aliases are generated.
+I'll send a v2 with that and add your Suggested-by, if that's ok.
 
-The issue was found with Claude, an AI assistant, which also helped to
-draft this changelog. The code change was written by hand. The new
-aliases were checked with modinfo, and modprobe -R resolves them to
-bmi270_spi. Not tested on hardware.
+Thanks,
+Arnav
 
-Fixes: 92cc50a00574 ("iio: imu: bmi270: Add spi driver for bmi270 imu")
-Cc: stable@vger.kernel.org
-Signed-off-by: Pablo Gonzalez <pablogs@pablogs.dev>
----
-Commit 87359c88846f ("iio: imu: bmi270: add missing
-MODULE_DEVICE_TABLE()") exported the OF match table of this driver. That
-is not enough for module autoloading, even with devicetree, because
-spi_uevent() never emits an "of:" modalias.
----
- drivers/iio/imu/bmi270/bmi270_spi.c | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/drivers/iio/imu/bmi270/bmi270_spi.c b/drivers/iio/imu/bmi270/bmi270_spi.c
-index 759b56b59e54..194c41bbbe0f 100644
---- a/drivers/iio/imu/bmi270/bmi270_spi.c
-+++ b/drivers/iio/imu/bmi270/bmi270_spi.c
-@@ -69,6 +69,7 @@ static const struct spi_device_id bmi270_spi_id[] = {
- 	{ .name = "bmi270", .driver_data = (kernel_ulong_t)&bmi270_chip_info },
- 	{ }
- };
-+MODULE_DEVICE_TABLE(spi, bmi270_spi_id);
- 
- static const struct of_device_id bmi270_of_match[] = {
- 	{ .compatible = "bosch,bmi260", .data = &bmi260_chip_info },
-
----
-base-commit: d0ac0ed03397698072d7b3b146b75cef734b70f9
-change-id: 20261230-bmi270-spi-modtable-473f1c029c4b
-
-Best regards,
--- 
-Pablo Gonzalez <pablogs@pablogs.dev>
-
-
+On Wed, Dec 30, 2026 at 10:06=E2=80=AFPM Michal Luczaj <mhal@rbox.co> wrote=
+:
+>
+> On 12/30/26 09:29, Arnav Garg wrote:
+> > If connect() fails, the socket goes back to SS_UNCONNECTED but hangs on=
+ to
+> > its transport. listen() is fine with that, so you can end up with a
+> > listener that has vsk->transport and vsk->trans set.
+> >
+> > The virtio receive path doesn't expect that. It skips the transport che=
+ck
+> > for TCP_LISTEN, and virtio_transport_space_update() uses vsk->trans as =
+a
+> > struct virtio_vsock_sock as long as it isn't NULL. If the failed connec=
+t()
+> > went over virtio too, no harm done. But on a Hyper-V guest vsk->trans i=
+s a
+> > struct hvsock, so a loopback connection to the listener takes tx_lock o=
+n
+> > top of hvsock::vm_srv_id. That starts with the local port, so the lock
+> > looks taken and the CPU gets stuck. Any local user can hang the guest.
+> > ...
+>
+> I'm not sure we need a full reset on listen(). Could the whole fix be
+> simplified to
+>
+> @@ -1986,6 +1986,12 @@ static int vsock_listen(struct socket *sock, int
+> backlog)
+>
+>         vsk =3D vsock_sk(sk);
+>
+> +       /*
+> +        * If a transport is inherited from a failed connect(), drop it.
+> +        * No point invoking transport->release() for unconnected sockets=
+.
+> +        */
+> +       vsock_deassign_transport(vsk);
+> +
+>         if (!vsock_addr_bound(&vsk->local_addr)) {
+>                 err =3D -EINVAL;
+>                 goto out;
+>
+> ?
+>
+> thanks,
+> Michal
+>
