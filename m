@@ -1,48 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798624634;
-	b=W+8oZZuNt133Jmg1diFERck/64ziT1Xal1U7bJRfB6oXLURDc7IENG84+7s9E/ULKnO4
-	 s+C9AUqkae4c64DdD7Wbfp1C0tAe0aCXM9P5A3hhHRb9U0CYP94Li2F0mreQf8j2DYlK+
-	 B/bw36UeDSoz6XBDhz847ghjW6gJoiCYQANP6NtgRMVf6fi7QP5oaO5qoNLgYP39NPhhO
-	 DfyYGYlQD40nEIrKQOxAmq/hKfZqi/KKZ27LpKJZdIlHiec0ukuap5mMnL/oCJe/5c1nC
-	 /t5UPlOLlLsEc4qVqzGbcphliAzN+LzS98OW2XXt9YCEMcFfuDoCUvEl59EPjWywnBg==
+	t=1798624635;
+	b=c17GXPBUvcXO3PQ1bAhgJFcm21Dvr8cozE9AaC7599AcXO+Tcg3r8Wg91QI+KSuxzefK
+	 ICslWxXEQ0KacZehdd7akhfbjOouOM8BmYVk339qDL1O8EFtxpWA/x8OpxLuuOd7oNXlZ
+	 ++M2n9rq3EndqVtE8CO2TBdG5tHYyUBuC0SOz677betCMky5EFcATFgkX59ahFzo2+E9o
+	 F/wav+8Ykhnddj0rZ9Oq7zjIxdgoiy11LLDFJ1Xbx7YAbG2WkfPVA3Y1kyhqCYKfAFIes
+	 Xa73Nie6jjZZEVEcFlegu7pb8XjehxmqaCDKEWEL3Yh6U5wuFIo5vYJ8cYAJ7+fCZ9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798624634;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798624635;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=d0ehtZQmXSajaYjhr6dIFBGfDsEvEabyuEvKjRIJKbA=;
-	b=W4GVzAlzgpGFUTHhn9w4Zkp/Ffg3GqR4CGs2QG0Cl74WiAtJgknXVH74SO5T3qt4ZuAI
-	 A7RnrevUzFUd6kM7HqPm4idujB6ebHt62zMStDmse/FmHILngo1o6OS5mg6h1YJUbuw7s
-	 0v7Htr13NYO0dU7I+iRHtd+eHQJyecekh4x4kanRHFJhCdVNoT1hzCln9zcfp6A/0TvCK
-	 uhSattis0r0e5TMGV5pN+ABXgrlXf0KtDEG1sCZ3ghV5KMaJE1VP9Tx75n1tRmKSzVIYl
-	 1N14rYVvXaCSr8jj3B2uh9nfb4mBbSZG734xBhS2haPaQjcJyc8/DPrV5TefYJ1zx9Q==
+	bh=JoaEIBVv3xMtNk4Ps4n09MbkvDyBqwr5So6m9Ah6G+k=;
+	b=sZsbWN/b5+2+aU9Er0+TeoNA4TObyA7nSttyY1Aa56YQem3jFZnNcMRGem+xXLxZf+L0
+	 SZNVpevRSGEYdq2L6gvPH0HXbLA5GiqC9HwFp2rh6SxsLfm8uVfFL2A32Wddvz7gl3t7H
+	 4w83gu1OzgGQAFsaS8TB6WbFLYtxTXHFft6n5t59cmNrxQNjawH1f2JUGW7jSpmz1j1/T
+	 K3g9mJkbnhHdQ4vklXhGtgwMpZIzLinpRZFmbz9oVfBQRkIjI+29sKacBxhEsYR/mDG59
+	 Ae1lHXBZFsyum4dr7WBxr2jkzyeRZ5Rgt0ssM6cQBDY8ny+tKVn3ZM7UfFEAFEnMVVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=nDnMUta5;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=IBX6g2qL;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A1B3606A682;
-	Wed, 30 Dec 2026 09:57:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A1B3606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBB6E606A684;
+	Wed, 30 Dec 2026 09:57:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBB6E606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=nDnMUta5
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=IBX6g2qL
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=d0
-	ehtZQmXSajaYjhr6dIFBGfDsEvEabyuEvKjRIJKbA=; b=nDnMUta57qQXE9946q
-	Ffi08R4S7nlJZCHJW2g22muRDiDku9rd5TCos3SMJqXz3HTHZDQLBZIBuBUJhhnw
-	+8uh0DvZwnCDC68iX6iCpAIMTpNqr/FvYErye8kydGUOA02Q6O5vAOyK0ShZRSqV
-	Hr4B216Gotpp75mead2KhXB1k=
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Jo
+	aEIBVv3xMtNk4Ps4n09MbkvDyBqwr5So6m9Ah6G+k=; b=IBX6g2qLL0TkFaEWmD
+	60YHPnmWl1scL8eGji4pZ03sLUtrRLRQKDFf2yQ30Z9q3m/hckdvOZz/6HMSmV7b
+	QzzbwYIkeZy8Xr2qXCFs46dAQOHq+4ZVq2DdIaTeoXUNrNcf2boLexheHmHRUs2H
+	qzTu6che0/sgZZpqq7wU+3Lx8=
 Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wD3H9Vd1TRrjJNfSA--.47830S5;
-	Wed, 30 Dec 2026 17:56:51 +0800 (CST)
+	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wD3H9Vd1TRrjJNfSA--.47830S10;
+	Wed, 30 Dec 2026 17:56:56 +0800 (CST)
 From: "Li Youhong" <dayou5941@163.com>
 To: song@kernel.org,
 	yukuai@fygo.io
@@ -51,9 +51,9 @@ Cc: magiclinan@didiglobal.com,
 	linux-raid@vger.kernel.org,
 	Li Youhong <liyouhong@kylinos.cn>,
 	stable@vger.kernel.org
-Subject: [PATCH v5 3/14] md/raid10: checkpoint reshape before write when reshape is frozen
-Date: Wed, 30 Dec 2026 17:56:32 +0800
-Message-Id: <20261230095643.801655-4-dayou5941@163.com>
+Subject: [PATCH v5 8/14] md/raid10: fix wrong page address for reshape read error
+Date: Wed, 30 Dec 2026 17:56:37 +0800
+Message-Id: <20261230095643.801655-9-dayou5941@163.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261230095643.801655-1-dayou5941@163.com>
 References: <20261230095643.801655-1-dayou5941@163.com>
@@ -67,40 +67,21 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3H9Vd1TRrjJNfSA--.47830S5
-X-Coremail-Antispam: 1Uf129KBjvJXoW7WFy5Wr1kXFW8KrWxWFWfKrg_yoW8tr4Dpa
-	9FkF95ZrWDAws0qa1Dta4xKry5C3yDJry3tw1DW34UArn5tFyIyF4YqFWqkFWDZr95Xr4Y
-	qa1DAFWUCF1j9a7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jlNtsUUUUU=
-X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC3gN1JGs01WOingAA3Z
+X-CM-TRANSID:_____wD3H9Vd1TRrjJNfSA--.47830S10
+X-Coremail-Antispam: 1Uf129KBjvdXoWrtFWDGry5KrW3Jw17JFW5KFg_yoWkXFbE93
+	Z5ZrZIqr1IkF1Sgr1ruw1a9rW2v3W8uryxGF4vqFZIv3yrZrn7ur45ury8tw1DCrWUXF98
+	Crn8Ww12yF1DAjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IU0eRRtUUUUU==
+X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC3Qh3Jms01WimCgAA3K
 
 From: Li Youhong <liyouhong@kylinos.cn>
 
-During a reshape, a write between reshape_safe and reshape_progress
-lands on the new layout. raid10_write_request() first updates
-mddev->reshape_position and waits for the superblock write, so that a
-crash cannot restart reshape from the old position and overwrite the
-write with the old data.
-
-This checkpoint is skipped unless MD_RECOVERY_RESHAPE is set:
-
-	if (test_bit(MD_RECOVERY_RESHAPE, &mddev->recovery) &&
-	    ...)
-
-MD_RECOVERY_RESHAPE means a reshape is running by the sync thread, and
-it's cleared once the sync thread is stopped, for example by writing
-'frozen' to sync_action. The reshape is not finished in this case,
-conf->reshape_progress and conf->reshape_safe are still valid, and
-normal writes can continue. A write to the already moved region can
-then go to new_data_offset without updating reshape_position. After a
-crash, reshape restarts from the old reshape_position and copies the
-old data over that write.
-
-Fix this problem by checking conf->reshape_progress instead of
-MD_RECOVERY_RESHAPE. Also skip the checkpoint when reshape_safe equals
-reshape_progress: reshape_position is already up to date in this case.
-Otherwise a bio that crosses reshape_progress would keep writing the
-superblock repeatedly.
+handle_reshape_read_error() calculates the address of each page with
+'idx * PAGE_SIZE', however idx is the index of the page and the
+address is in sector, as a result, data of other blocks will be read
+and written to all copies by reshape for pages other than the first
+one. Fix this problem by calculating the address of each page with
+'idx * (PAGE_SIZE >> 9)'.
 
 Fixes: 3ea7daa5d7fd ("md/raid10: add reshape support")
 Cc: stable@vger.kernel.org
@@ -110,17 +91,17 @@ Signed-off-by: Li Youhong <liyouhong@kylinos.cn>
  1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
-index 8a3bfd0421d3..62ba8442727a 100644
+index dfefc4373f93..95b6fc5fb877 100644
 --- a/drivers/md/raid10.c
 +++ b/drivers/md/raid10.c
-@@ -1344,7 +1344,8 @@ static bool raid10_write_request(struct mddev *mddev, struct bio *bio,
- 	sectors = r10_bio->sectors;
- 	regular_request_wait(mddev, conf, bio, sectors);
+@@ -4960,7 +4960,8 @@ static int handle_reshape_read_error(struct mddev *mddev,
+ 			    !test_bit(In_sync, &rdev->flags))
+ 				goto failed;
  
--	if (test_bit(MD_RECOVERY_RESHAPE, &mddev->recovery) &&
-+	if (conf->reshape_progress != MaxSector &&
-+	    conf->reshape_safe != conf->reshape_progress &&
- 	    (mddev->reshape_backwards
- 	     ? (bio->bi_iter.bi_sector < conf->reshape_safe &&
- 		bio->bi_iter.bi_sector + sectors > conf->reshape_progress)
+-			addr = r10b->devs[slot].addr + idx * PAGE_SIZE;
++			addr = r10b->devs[slot].addr +
++				idx * (PAGE_SIZE >> 9);
+ 			atomic_inc(&rdev->nr_pending);
+ 			success = sync_page_io_at(rdev,
+ 						  addr,
 
