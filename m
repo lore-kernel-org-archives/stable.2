@@ -1,116 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798666594;
-	b=5pLU0/b35qWFZRewuw93yh6DLWBZ4+47zu60ksedAltsTXx6LPvJ6O3T9rUkIbp+q9vJ
-	 ivbYSak/0RHppp29f01PwN03aQGCV3iOeDgZVWzQcgtZLYup4P6iGnfkjsV0ZLqYbyHgL
-	 FgHhluEp3g1yw+gECtbp2f6xzEdAj3Aa4kNBBvMM+OdxNyeKJGmEbCpW7g+XPVNKHsvsX
-	 N8NXiCuvFGU8/MP7fNT1qReGIe+SFX96Wwys7DbSo1nHFVG0AfdMNaPDc+pak5YXnlwx9
-	 2AoVw3ug/PxTswiJ1Rj/AkAuHJNgCACy0ZBthwHrPp4yzZc6LjkPj2Udt2R18lpXvpQ==
+	t=1798666955;
+	b=J6RspEM8xmBnimeizhomnZTsWRjDrpvcoiTCUWw9UJ5u0uZ6/xQa5qGOSHW3l1dE69Bo
+	 YMk2NjoQ4uV46QwwBb83rTNvOQA740yQZIGo1RASMqDcHc4ttrGmA4VnOEx2GBqGbuDdG
+	 OP+TvfA4j4dYHy1BaParVtP6OCVqsnn/wsPSt3L0/CamXxpf8RZsYdRNgJSsmjC6sK0yR
+	 6hFx7Wv5NZFLiahdLIpoo0yRxIk3yCx96P9tJ2FkBVUb7LpO4yQ/7LFdFQKaeg1GYEjWL
+	 aKxUVcK0CSVHTG2s8DWQigvhS0hCQkwcPyCvbrCigG4vjoYmJ73T7m+MMbDcSuYvbpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798666594;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=6L5Q0fKI4z5pjcXc51NNJOclcwpMVi500DxCiUw0pb0=;
-	b=Z/x4wObw/LPI1W2dfTYlN1PpOf8wEk9l9xOm4HwswbWAOEgzeJaejNbA74ywYpgo4MfL
-	 ZdgSR1N9wZyKnC/M4vi1gcQasAyCAYR7xwCzb6qenonOUI8dkUlgRRrh03FZvSt88H6xo
-	 qEaePRn4ECC4TuTRyQlzZvMEUFdv61MX8GgVckaFdxcB76nOlB+0i5T/QcgFG9pr8VTVB
-	 WfoiVyInTV8DpWPYmCPPLjNlF/gfB0+39vUDDsZAfaByUxN+2IIFiXrUGToHtm+/PDEM4
-	 XRIW3cPeZeZdbHKWjge3TrZZ/GA3UBRqIZI0f1QxYs/NxAg2xNiMIYTBm39Lz196/2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798666955;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=BhU3JqdGLFn8jb4t4NU8kcmX1/ekMCxiAq6MOD1A28s=;
+	b=f2urNK3G50xrvAP9aC1bqKjavbm2vdFC5Etlr/0j0cj8xL5Vc/KX3B3YZgvJz49uQ1+o
+	 L8uPFmQq0bOgif7TniMJoAiZXl/fy+WnFqjkQJU3T/OUXpd5zmmey8BYbEfcXYeYUr+Jk
+	 yPlxvTEFjxuM2GiBdN9TrInp04x3aTYiWtQlrY/UaomURWETZFvNNTWeH8QPyxZoXRgWU
+	 6SvtK7xOYL4D2pZOiHv8UUkWd0jMUxRv0Y2kTAfwPaNu+8JBqiTXVLEtU0VbYbKS8Zaf4
+	 Of1wTF+ZhF0BJk2qusJmVIrtQghNsmKarj9S4rIO5nUl4gaY9TTqSn9Jm8yOdMSdFAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=SYRwE6Cp;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=q4qpPSHi;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GESnfZwS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 130EE606A31F
-	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 21:36:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 130EE606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 3BEBC606A31F;
+	Wed, 30 Dec 2026 21:42:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=SYRwE6Cp;
-	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=q4qpPSHi
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1798666593;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=6L5Q0fKI4z5pjcXc51NNJOclcwpMVi500DxCiUw0pb0=;
-	b=SYRwE6CplluHp6XzsuA6UJhwc42Z6nsGswImjQ0CuWwikkQ4tKTnNnYpsBN5iBM6wKHY1p
-	CGv4/Ccux0sGIePTRa6TMJEcNWdlAvnaA2fThWNe1Pj0Uwk1jnGi4cIgrqTOMVi3y6vNdM
-	FyJef5ZMl/PvZwPG4fPIzyh15JNE6QU=
-Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
- [209.85.128.72]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-556-8iAQZhjhPqqu4Pe9cvhpwQ-1; Wed, 30 Dec 2026 21:36:30 +0000
-X-MC-Unique: 8iAQZhjhPqqu4Pe9cvhpwQ-1
-X-Mimecast-MFC-AGG-ID: 8iAQZhjhPqqu4Pe9cvhpwQ_1798666589
-Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4ba01393800so46203945e9.1
-        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 13:36:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1798666589; x=1799271389; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=6L5Q0fKI4z5pjcXc51NNJOclcwpMVi500DxCiUw0pb0=;
-        b=q4qpPSHigbh9wxUeP3X4KHjIxkaiTuEmx85VM+xr+bzf1WRx9zhT3D0k0juFrnCgJp
-         8/Rvu3qdF4sXVCoa4H9CdjwchPaWKqcwUcrliD8G4N1K+2Q0bf7tpDvc30IY2beGL/aF
-         RCk1itPvCXGls29ew9Bb368KHEmtLOABXbsTt2xFmH4zDOCcH7ZPqmwXUfr40hLWV8yM
-         3zOskzAxUGqOy78waSR6n+NWdTvh8qRbcKqf8hVLqNgbBOoCqkywgeJKs6dBsnFIs08i
-         Rn5BtXd7QdCnA+qRa4/ELCGJlka0fugVeXe+1GeKYjf3SgpPV+ClX/Goelv8rqphhXev
-         Ynjg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798666589; x=1799271389;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6L5Q0fKI4z5pjcXc51NNJOclcwpMVi500DxCiUw0pb0=;
-        b=MGAx56ifFYD7K2sLGGAUH0dUSTrlNksnNO5hhtotfE14/aA5ZH09uikkVMFxIos0qN
-         hZkP5UsVAaDeLr0QIxqagA2Vmu4QL9AEtblroxn7kaNVZr3lY4jH4TwGiiHnP2vFB7R/
-         v8d8NoA2oOjpMa34BtHJq5dNuG2TPg1nglB2UQzup3Azvlp1mro8eGLENwp7oo53Jhhn
-         ekMoKU7p0/76djWFokyRUQ2pvWMpw+Zu+5ESfv5xCgc6Zwhw1KGMOLgI28WGshoocD9a
-         kH4iuNLlSVFgGhKDBhlS/tF4GiNdVxlZPqADtsKVN8iNzIfofz0JRyw0zhAMnGoZGvo1
-         A8sA==
-X-Forwarded-Encrypted: i=1; AL+hErHIrR0hFTCTuu8z5J6Z7txnNyeAyfAAJ7FyS9j5g5qRr2o1ZKHeiU8TklF/qh/sMLXl21ahwqo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF0/l8q+4mPM4wXcaqR92N5ZA+8fEpKc0BSSJ1TnsG9GpTCCSWP
-	KmODm6z9ydomHWYTim7ShXnXBCtkVRmC+zksVjsPnyMwPMrhl5lP0qcl2WmrTmqGWJ5BuahLLwR
-	4RWiuHQXTnfCdbKnL2HnaGDqii3cefTIIYgcg0BBA6R2cUoeL/jgqS3+P8Q==
-X-Gm-Gg: AZFdTZe4H4CMrx3g7DUxjAUXEKoh1zABS/1M1EhT9tiE2m3+gC/j2p6IrI1sXfp4RyD
-	poMqR6WWkW77y8nXypgfM/xcnOTgMKV20gRIkN/fxhLnb+0XgMnrJHAPSp07dfnpxyO/a3wuwVB
-	LI8wDqfa2IHf8lQ9/BmF35ScdEIFDPou3MNbJhWuWddA5Tck02Ii7dBfp7aS/yFRGtx8hDW8BBf
-	XZQeu0+AU2eo+2ERyCem454Qb0ezVLw/v08HSKDW37r0g/mbT9y4jEfBPvdiE6Ot24D5bcO0rE1
-	pjHiY5qslvY1mgsQJ7IyLgIeA59412MGgB7kpBqa1I5cvdyowLW19JbHjSEgTMtvimIM0MCp7tn
-	DMARgk1DF6c40oORatQ13v5GARD5CxI3i3UYHMMie0tc9nxWh9OOq
-X-Received: by 2002:a05:600c:34c3:b0:4bd:813f:5585 with SMTP id 5b1f17b1804b1-4bdcf8ba15amr429429515e9.6.1798666589454;
-        Wed, 30 Dec 2026 13:36:29 -0800 (PST)
-X-Received: by 2002:a05:600c:34c3:b0:4bd:813f:5585 with SMTP id 5b1f17b1804b1-4bdcf8ba15amr429429385e9.6.1798666588933;
-        Wed, 30 Dec 2026 13:36:28 -0800 (PST)
-Received: from redhat.com ([2a0d:6fc0:1401:eb00:f6ac:f9d1:6f57:bfe])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f6307sm957541075e9.13.2026.12.30.13.36.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 13:36:28 -0800 (PST)
-Date: Wed, 30 Dec 2026 16:36:22 -0500
-From: "Michael S. Tsirkin" <mst@redhat.com>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: kvm@vger.kernel.org, virtualization@lists.linux-foundation.org,
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
-	bobbyeshleman@meta.com, cuitao@kylinos.cn, flyingpenghao@gmail.com,
-	flyingpeng@tencent.com, oss.patchbox@gmail.com,
-	physicalmtea@gmail.com, pulpannie@gmail.com, stable@vger.kernel.org,
-	stjepan.poljak@gmail.com, yangguikun19@qq.com,
-	yhlee@isslab.korea.ac.kr
-Subject: Re: [GIT PULL] vhost,virtio: fixes, memcg accounting
-Message-ID: <20261230163419-mutt-send-email-mst@kernel.org>
-References: <20261230094131-mutt-send-email-mst@kernel.org>
- <CAHk-=whqmn=Ogk5aX=SP=1j_OQS4Tgs91JYwksvPBwY71dwHqw@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GESnfZwS
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 5227D1F000DB;
+	Wed, 30 Dec 2026 21:42:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798666954;
+	bh=BhU3JqdGLFn8jb4t4NU8kcmX1/ekMCxiAq6MOD1A28s=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=GESnfZwSsaKBB5emN+AGC4zkcWN2qn5WuUxFMFeYt66gK6s4kmS4iQ4SeRP27Vu6q
+	 paydRzVsiC+6S7fhONTarALmF9Y5J/IXso1reSAHOqT/780r/lnVcQZcJ/GYZ4qeih
+	 D3kYjNYsuWO3sVi8nn8OMfe1sGRM3mo2oHUxYbBpS5jeY8aX0Dz0AhivZZvp4mybG4
+	 Y2fJUWbN3XmDcw7+S7w+aGiQaU5VbRUDtmET/fSdpYEFhzFz3XMWyAYkj2Oo4yRjEA
+	 qmetQYmxHKPfTjjT1PSyJ6QGPWT06nR8g2DZUgjSPQvkNm52rLScJAO1Sbfco7ZNwk
+	 V/bnfXaI+NjHw==
+Date: Wed, 30 Dec 2026 23:42:31 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Lee Seong Hyeon <ihopenre@gmail.com>
+Cc: dhowells@redhat.com, paul@paul-moore.com, jmorris@namei.org,
+	serge@hallyn.com, keyrings@vger.kernel.org,
+	linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2 1/2] KEYS: limit the number of links a nested keyring
+ search looks at
+Message-ID: <azV6x-z0yX6v_B6e@kernel.org>
+References: <20261230131743.1916-1-ihopenre@gmail.com>
+ <20261230131743.1916-2-ihopenre@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -122,43 +62,44 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <CAHk-=whqmn=Ogk5aX=SP=1j_OQS4Tgs91JYwksvPBwY71dwHqw@mail.gmail.com>
+In-Reply-To: <20261230131743.1916-2-ihopenre@gmail.com>
 
-On Wed, Dec 30, 2026 at 10:09:00AM -0800, Linus Torvalds wrote:
-> On Wed, 30 Dec 2026 at 06:41, Michael S. Tsirkin <mst@redhat.com> wrote:
-> >
-> > We now correctly account the vhost kernel memory allocations to memcg,
-> > which is the right thing to do, but of course there's always a
-> > small risk of some misconfigured userspace somewhere breaking.
+On Wed, Dec 30, 2026 at 08:17:42PM +0700, Lee Seong Hyeon wrote:
+> search_keyring_tree() limits how deep a search goes, but not how much work
+> it does. A keyring that is linked from several parents is searched again
+> through each of them, so the work can grow exponentially with the depth.
+> The search runs under rcu_read_lock() and does not check for signals.
 > 
-> So this merge window I've been doing LLM checks of all the pull
-> requests (ok, so some of them admittedly got more checking than
-> others, but they all got "some" checking).
+> An unprivileged user can build such a tree within the default key quota.
+> On 7.4.0+ in a VM with 2 vCPUs, a single request_key() call then ran for
+> about 25 s and triggered an RCU stall warning. The task ignored SIGKILL,
+> and another task bound to the same CPU did not run until the search ended.
 > 
-> And that check actually says that this
+> Count the links that the search looks at and fail it with -ELOOP after
+> 2^18 of them. Count links to revoked keyrings and to keyrings without
+> search permission as well, and all keys in a keyring if the key type needs
+> an iterative search. Skipping those is cheap, but it can be repeated just
+> as often.
 > 
-> > Tao Cui (1):
-> >       vhost: account the per-device kernel allocations to memcg
+> Let all keyrings searched by one search_process_keyrings_rcu() call share
+> the limit. Report -ELOOP from there even if another keyring was searched
+> without finding a match. Otherwise request_key() would treat the key as
+> missing and go on to construct a new one.
 > 
-> is misleading or incorrect.
+> keyring_detect_cycle() uses the same search, so linking a keyring whose
+> own tree exceeds the limit now fails with -ELOOP. In a tree over the
+> limit, a key may not be found even though it is linked. Reaching 2^18
+> links without linking keyrings repeatedly takes far more keys than the
+> default quota of 200 allows a non-root user.
 > 
-> The commit changes drivers/vhost/{scsi,vdpa}.c but the message talks
-> about vhost-net and vhost-vsock too.
+> With this change the call above returns -ELOOP within 10 ms.
 > 
-> Following the message-id in that commit, the original patch actually
-> *did* change those other cases, but this commit only does scsi/vdpa.
-> 
-> I've merged this locally, but I'll hold off on pushing it out for a
-> while in case you have a quick fix if it was a mistake.
-> 
->                   Linus
+> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Seong Hyeon <ihopenre@gmail.com>
 
-Thanks for pointing this out, Linus.  Ugh. Somehow I dropped part of
-that commit.  Question is what to do. I feel it's trivial enough to just
-fix it up and re-apply, so this is what I did.
+The underlying problem is that we traverse a DAG as a tree.
 
-Pull v2 sent.
+I don't see how this addresses the problem of repeated searches.
 
-
--- 
-MST
+Br, Jarkko
