@@ -1,121 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.159
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798649554;
-	b=SQeeslZOSyzjjZmevhApv2lAa7iU7pnGUHb5uClfi/y2KBC7iHcngA+Mmqlhffb7sVgE
-	 ELZafmDy2iVeODh+e/3/ZsL/or8OpfUbvQArKk9Lg2pZaVNW8OZsMC54NHEmN7+WTIRrW
-	 TpBakTORK/6KyuZRhBf497uw2x9m8pSFx7n3LCpAU1ESudd2+LlFAXUnbp3jOUmQokIyi
-	 FbpNKIZTRu0+iY6Eb22T0qRhqTP3um4+DJ2rFfcDcdQExAUvxZG4sGXg86r9r43ZZ0YQc
-	 ywzuawb95sg6gRBZ2W4rjXVdC5atF1RTuHRyibXE+mno0rTJhsOEwFbH2BZXR/ft/Bw==
+	t=1798650140;
+	b=H+YmOtH68pSP19z5z3kNDbO2FIag0dIoE5S2QhET1uI9A8PUKsbl3xURn/xLKDjxcMVK
+	 NYIRwgqwykFENOUXqg+fKO4rL0mryiCMG+NMK/FNi/6aYYTa2OF9jNo4WLr+dRPxliW+l
+	 ljXh1GCFpVkk9ISHEw8Cyv3UAYz5JPU6RIzEorJdVFqtmui+Qtc16k2F1D3SPweBv3/IS
+	 q+euxTKOooZVFw7WMwo+oXRNUrWojpYxEoK7tz9BoiSXZxsYCOZVx2cT1DwuyRfy+JSKO
+	 NBz1iOWljTpvzRRXYALOEDnJIU416TK3fgH3fdAhpVElGntVKAyuKJnP3j2gm5SP1wQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798649554;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=8Ybd2xebym42JXj964xxUoy1U42CTaBqlRM7QkZDpoA=;
-	b=qtFFMo1iWr6juVRDHO++ID8ULDPqzEvUo0dEodkH+5QNeiiCrFnEkGHhAAMS+PkShaDq
-	 9qZS2fcfv6e2JJVXJ4Mf+zLjICdReto47I5fYWa43ionS0pTPh3j99svDKL7zQvCuXu8K
-	 SB5QTOhtp8QHH3ZUZWRgE/yGSyWfp4D4w05x27JGPjHfvB0ynMJMHrXqX3++rcofEPm8q
-	 LMNT9379eoXN/+qQPyMbycFgIO2tsYv5xxikza3GZ/kq2Ne207ymHvSdUlHdOfpMK202M
-	 tLOKXB+0YIinnAJywTYSMOSikY2J2NwOfz6MApn2ZQ8pqQPZCFiuS9Nr38FyK3dKudQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798650140;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 Mail-Followup-To:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=+iKC+IHnMYnx7dfJUMYILrym2IVK2J2Rj2JXZAl05qw=;
+	b=L2Kq15vh611PRqtTQWI7AaFwAoJBXVrLNVskj6lfsl843FA5BxYTGxnJPaAP4RhSZidm
+	 qxTVDA0kdTFoDWN08OH5CiQoWhZXcZcy79Ooi/YkjOxY82dDKK64GKgenwxvleEhNhrL6
+	 Qp1TZmTXzlB2NQGoGLhnCuz8YMhoMCo8dGr3i9UfwOEP3w3dRlT0fPzKjXXYvwJakcYRX
+	 OsG5XRYEtBAKwpUldufBDx0bPUyx7ocfkLIjz5Vgq5qUmlAK+N93dk965VWOy8ic+apCi
+	 3yuinqf6w3U2HQtmuBTvmhJ8/JjszSafT1QpK8Ij0xxzQ7l/ZNPoktiQnVSRsuigW8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fastmail.org;
-	spf=pass smtp.mailfrom=fastmail.org;
-	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=jYapqO04;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=FS7Mq+JN;
-	arc=none smtp.remote-ip=103.168.172.159
-Received: from fhigh-a8-smtp.messagingengine.com (fhigh-a8-smtp.messagingengine.com [103.168.172.159])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XLlXDmFQ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C275606A31F
-	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 16:52:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C275606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2330606A31F;
+	Wed, 30 Dec 2026 17:02:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=jYapqO04;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=FS7Mq+JN
-Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id D389D1400324
-	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 11:52:32 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-06.internal (MEProxy); Wed, 30 Dec 2026 11:52:32 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.org; h=
-	cc:cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
-	:to; s=fm1; t=1798649552; x=1798735952; bh=8Ybd2xebym42JXj964xxU
-	oy1U42CTaBqlRM7QkZDpoA=; b=jYapqO04npRK4j0bfhLPfWYodpoyzii6usdLU
-	ZTy2jKXARFEISWB/D4w5IqH9PHwcsNo2WStvVMoO+b6gms2YC74GaSQ6jauEcQZZ
-	Yl5WIzFGemyjqIIAaXoaPHoY9aSHQ3QYkxAWr862q7qUNC4pGiH3HI+deLheA5WM
-	3e2vsqQA3fXycmm8G/u/88PYnWmipUzKtjreDge5KbdSNhHIVngvZgGdlBfkQVr6
-	iTKCUdrT9ts49hxWKs4OlDJ7y7kjUkK8nV+UhHR2oJCk5v5e6SBV0quwvFEDMXT1
-	9eUMYkj/S8nViz08BA1hwg34vrWxi4d9tWXRXu+nLZLgC/YfA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1798649552; x=1798735952; bh=8Ybd2xebym42JXj964xxUoy1U42CTaBqlRM
-	7QkZDpoA=; b=FS7Mq+JNTyRKtt3milFj2WryaxgSFf90NH7r3r/vXGWnLNcC7In
-	l0o8+niI4D25wQ2YYxGSDl03VGOBzjfC4UT5+wHMXfhE327p1g/g43xMxskr/0pV
-	iDRlcnI1907dr2QEfW+rLbmggybh/rkjz0kU7jptf7vb7ZI44QOgGGUigZPUXWlL
-	MRaVyPRH92eOnUhTUlNytZme5VgNYufmyOYnBiS3dJN8n7neYQSrlpoLHv0uqNZ3
-	TcKcMLjarhU/Ndozb7BCwDXko5JVYHCo7FbjmgVHCaEgEIjISq1msaeev720wLYb
-	QEK5rRY1STeZn22g1H0/3oD3a9YIXKENxrA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=fastmail.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1798649552; d=fastmail.org;
-	mf=PGljYkBmYXN0bWFpbC5vcmc+;
-	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:iY9LGtdR1XMA5x0ElFn6uLESxTXlkDkNHMxDYrDUOHEyAOh
-	Ci/MSSo+Jk3hqWDtHQGhwnq8viHSjLhPUaNug6mRz7f/3pXYt+ubzxTyPc4MQDGV
-	fGd3eFb1jTrLJrXDnMhOfdidsJtkG9l6mdqHAp1Xs0xFipjFqihlyQfnVgmHSOPX
-	5K+WeVdQ9afNP1R6JTr41zKQgwy2UdEcI3fT6dzNpdLJiRxqXBllWnaeF2d1z2Mj
-	itNU02sf+bMapefAKX7sJpNqw2NjKn/b5shpBBZG4ieZrLNB8Lz4hEXB2GsVXhuJ
-	UmfewVCl6hcm5/mBprHI4IxWKJO/WbtIkmPpgZg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=9;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:EzAbwe4HelFSxWEKio7aKCz90pQC+FJ1x+AqLtwZgF8=:rFXQAIbdkPAVcduCLcQM46R5NLxO3iAVo0WY5G5EOoc=;
-X-ME-Sender: <xms:0DY1azhRYl7DB4O3JrhZsxazW0UtI2F7b2PHjO0qEUxvF82IhqSgdg>
-    <xme:0DY1awtTJIO0WIKxhPb0HL34yD_sZpi2synfdw8NUhYaX49JT5PpMtG8P7AIk61kZ
-    IYW4SikYpQtszcPtxqZEc1afHcWXCVzUhM_R470j5TEWqqhOLLFekBv>
-X-ME-Received: <xmr:0DY1axQS7Niinu-ayq2WSSB-I-iIOg-psvBqpMzTKnZHm9NGfNK8lyNdBcGSY7Tm>
-X-ME-Proxy-Cause: dmFkZTGMoxzprSodMvFxp2aboppCw15T/UyVg6le76hR0qFRVucOFeDExMFKTQHmEql7Ce
-    Knk91mKwjzKs/PexUetlxcb2WD0NYYI+mq0DYjHxd9oZS/mO2Z/IuoHeRG7stH8vcAKRtC
-    +2P7PUtyv60n1oEm+WkLcWSCWwj2kyxinkdHsr5CfD+p7l2HFyDixH99jdFLj3EukJf2gU
-    Mf9uBdjAkWyNT4gaoMVDsgefEfiydgOxUBcs2MaJbPCtnei0sHR/jxAxSe6ZOnurJeC8Dd
-    gWz9r9Us9baYK7CpZyMEHOyU4my2Ioq2U/WFfMDCEyUDumsgeXycCVkJQpTy/2DGnb1zjy
-    Pb7i20qHDe+O+wWocxS/v2EOTcxAvdn/QyCXocaQ6vuPn0OmsGiJi/X+Sx5W38U0ViKnBh
-    s9H2vbnxjPEW0euQQ2EZOD8FTc1JaPB50q37ynVG529V9AjrSuW8beuOPRFy11xTJHjqqT
-    eL8Tl9wm32IY/4k8vVmLlVLRI6SqTfQf1Fsl2fTWLk8Mkouo5mzskVemSkX7oFzLPP8Z2t
-    hcxN+BlL3ZxmC7BCp8m0k5mwPzRQYuf0IVVSC6mI76d+MBb5oNsKuJ4LzU+2WN6PWsE5gR
-    u95mm9PBcHeLZi2AbIkoHj9lWefaREB1j+8lImtRWZ6+tgWkO/QRMshMvqxg
-X-ME-Proxy: <xmx:0DY1a00Kf8mz7s0_QEkQPPRt8zb3NOJvzQagqP2nJPyMb6zy_hZKBw>
-    <xmx:0DY1a2vsLqfAMXWPV2cE-lXxK4P2m-KGDoXFhAg2haRUL1kash4eWg>
-    <xmx:0DY1a6jGb6K6chIPvBD5U30dt76s98dL1M93zBGE-dQzF3iQZztqUg>
-    <xmx:0DY1a39Df_yw1rNAwS3bEkaT9AfjOc32UfNZmlXTfgb4Gt4eRxEgvw>
-    <xmx:0DY1a6laJkft_z5uYFTylh3vexL-JSgfjckS4Kf7m0W_8qUKDt9ZjtES>
-Feedback-ID: ib53e4b78:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 30 Dec 2026 11:52:31 -0500 (EST)
-From: Ian Bridges <icb@fastmail.org>
-To: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Tom Talpey <tom@talpey.com>,
-	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
-	linux-cifs@vger.kernel.org,
-	Ian Bridges <icb@fastmail.org>,
-	stable@vger.kernel.org
-Subject: [PATCH] ksmbd: report whether a named stream was created
-Date: Wed, 30 Dec 2026 10:52:12 -0600
-Message-ID: <20261230165212.784475-1-icb@fastmail.org>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XLlXDmFQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 570A51F000C2;
+	Wed, 30 Dec 2026 17:02:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798650139;
+	bh=+iKC+IHnMYnx7dfJUMYILrym2IVK2J2Rj2JXZAl05qw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=XLlXDmFQYNNHWw13JqesIvHiDPcycjuRjR6vziikApf77myAtnZ4pMBgysWPyAOrr
+	 KtezZ6heYqYdvO1usdiC++G/tfcFJk2ILJ52d9sRxszJ+EKQc7ydo0MZAeHAQJIEcp
+	 qFu4t4m+mCedMxiZ1STKzOcLPSasiNs4lJx51TKvuAwlDn3L2IF5/PBMpNiT8Xrp4o
+	 7XL9BBXzAB7vUqWTxEyQt91LRDN+7L903g6pI35/NVnxLz/2+1tweE8Jm1q+S5S5vo
+	 hmWJEblG65OHKCc7Cltq8aH0YxIBlffix4TGrd+iUwdbcGBFX2FOZXDNalhHFy9Ap6
+	 iOTrfoG+nuIFw==
+Date: Wed, 30 Dec 2026 18:02:11 +0100
+From: Gao Xiang <xiang@kernel.org>
+To: Tao Cui <cui.tao@linux.dev>
+Cc: linux-erofs@lists.ozlabs.org, linux-kernel@vger.kernel.org,
+	Binglei Wang <l3b2w1@gmail.com>, Sheng Yong <shengyong1@xiaomi.com>,
+	Gao Xiang <xiang@kernel.org>, Chao Yu <chao@kernel.org>,
+	Chunhai Guo <guochunhai@vivo.com>,
+	Hongbo Li <hongbohbli@tencent.com>, Jingbo Xu <jefflexu@163.com>,
+	Sandeep Dhavale <dhavale@google.com>, Yue Hu <zbestahu@gmail.com>,
+	stable@vger.kernel.org, Tao Cui <cuitao@kylinos.cn>
+Subject: Re: [PATCH] erofs: account for fsoffset when decompressing
+ tailpacked data
+Message-ID: <azU5E-kqnlTqsV9s@MacBookPro.fritz.box>
+Mail-Followup-To: Tao Cui <cui.tao@linux.dev>, linux-erofs@lists.ozlabs.org,
+	linux-kernel@vger.kernel.org, Binglei Wang <l3b2w1@gmail.com>,
+	Sheng Yong <shengyong1@xiaomi.com>, Gao Xiang <xiang@kernel.org>,
+	Chao Yu <chao@kernel.org>, Chunhai Guo <guochunhai@vivo.com>,
+	Hongbo Li <hongbohbli@tencent.com>, Jingbo Xu <jefflexu@163.com>,
+	Sandeep Dhavale <dhavale@google.com>, Yue Hu <zbestahu@gmail.com>,
+	stable@vger.kernel.org, Tao Cui <cuitao@kylinos.cn>
+References: <20261229053924.674324-1-cui.tao@linux.dev>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -125,50 +70,33 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261229053924.674324-1-cui.tao@linux.dev>
 
-The CreateAction in the response to an SMB2 CREATE tells the client whether
-the file or stream was opened, created, overwritten or superseded. For a
-named stream, smb2_open() always sets it to FILE_CREATED, even if the
-stream already existed and was only opened. A client cannot tell from the
-response whether it got a new stream or an existing one.
+On Tue, Dec 29, 2026 at 01:39:24PM +0800, Tao Cui wrote:
+> From: Tao Cui <cuitao@kylinos.cn>
+> 
+> For a tailpacked pcluster, z_erofs_pcluster_begin() calls
+> erofs_bread() to get the page containing the compressed data.
+> While erofs_bread() takes buf->off into account when looking
+> up the page, z_erofs_pcluster_begin() computes the in-page
+> input offset from map->m_pa alone.
+> 
+> On block device mounts with a filesystem block size smaller
+> than PAGE_SIZE and a non-page-aligned fsoffset, this causes
+> the decompressor to read from the wrong offset within the
+> page, which can lead to read failures or incorrect file
+> contents.
+> 
+> Include map->buf.off when computing pageofs_in, as erofs_bread()
+> already does for mapped metadata.
+> 
+> Fixes: c36ec00d7f67 ("erofs: add 'fsoffset' mount option to specify filesystem offset")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Tao Cui <cuitao@kylinos.cn>
 
-smb2_open() has already set the action for the file at this point, from the
-disposition that the client asked for. If the stream existed, the file did
-too, and that action is also the right one for the stream (MS-FSA
-2.1.5.1.2). Keep it, and only set FILE_CREATED if this open has created the
-stream.
+Reviewed-by: Gao Xiang <xiang@kernel.org>
 
-An AFP_AfpInfo stream that ksmbd synthesizes for a client that opens it is
-reported as opened, because the client did not create it.
-
-This only corrects what is reported. An existing stream still keeps its
-data if it is overwritten or superseded, which is a separate problem.
-
-Fixes: e2f34481b24d ("cifsd: add server-side procedures for SMB3")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ian Bridges <icb@fastmail.org>
----
- fs/smb/server/smb2pdu.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
-index e84b4374e96..03981d76336 100644
---- a/fs/smb/server/smb2pdu.c
-+++ b/fs/smb/server/smb2pdu.c
-@@ -5621,7 +5621,9 @@ int smb2_open(struct ksmbd_work *work)
- 		 * or creation cannot delete a stream when fp is closed.
- 		 */
- 		fp->stream = stream;
--		file_info = FILE_CREATED;
-+		/* Report a new stream as created, even if the file existed */
-+		if (stream_created)
-+			file_info = FILE_CREATED;
- 	}
- 
- 	fp->attrib_only = attrib_only;
-
-base-commit: 34b91770e8859bfec71f2363fba7af4b71728a2f
--- 
-2.47.3
-
+Thanks,
+Gao Xiang
