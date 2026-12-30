@@ -1,60 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.110
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798604837;
-	b=uz9a0tHpT8HfaXEFIq/C4aSNqo5ULVtV07GQjh3FU/oEVCDgPgcluV+SxVuvneFVYYK/
-	 yu5fUTOG90iaIWA5VmQlvQuZshe8DSfW1bFz5/DTYfPNRPJv8e5C2WjjDdIO3ycNnnn59
-	 xGGh4JhCa1e8WLLowWQ/rJxuFCkPP9MLxHM38cjnIjZfgYtsr6tebnmvgzOdsPznaH//J
-	 18qAsFSW+6PkruQJT9xa/72w6KVMW7G77Km3Xw1Dd37ghJoiH13tVgWTakV01gBSFGdeH
-	 2w88rsX5K/fAz6jaKON2nd7Sb3cR+HqZeOj6eph0DqiaH6iAL/0sudmdnDFjgsjuj8g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798604837;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798605035;
+	b=1vzyIockhFVCz7OA48ZB3hHKpuP8tJxsqVN5/gRkcbLlYz/a3ejTx4TE7S87LQtxKw9E
+	 pC5qmUIyyuS/phwxZ/odMkCORqB8p139hYcZdvDTavy5QIbeefqsJn/2wlzTfRqKtuHMZ
+	 pvX6RAAum+kRmjc9qLfIgNl1P5zcfg7/mpjGHON6xIaJ64fnokK4stSkTgeOrhQKNQtp7
+	 wWoVOuGYsTW2LLhRzQ4di2sXpaAtCAqPPFJqAn2/JNLrQNAzYfAOezQEvKRs/omzsursK
+	 Yyj8oDhcdsql/5gw4NjWDlVWvjV+GS+OjrwH9tqDPSxgM9PWsrDVUo8wCyRp6uxcg3Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798605035;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
+	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=GG5uJyi2PsvOB65KJxnuab0qoKpz5UE6KaZL2VkWzQk=;
-	b=x9qzo3dYiE/H3mFOMNlWGRILMGQAc1Oem60KJ6FyIeFGwaRj/puiEN5VFP+7kvXbFnDe
-	 OePXpDXGtC34FM4JNPIdpRpFd2lslvUW+0lV+WaOqhoLf7kZlD5kOWg1Eba+WwTRk+agO
-	 paD2xoIHMNm8Vdq8dtnHmJMnss0TmTVJGWsT9dAvDMNJna0arn5khhVRRVldijmWcJ2/R
-	 2Fa+XUujvbY9SXx/ZLcYJZNx2g5sYETovfLQIZPoD/SXtAghlTlo7ipp64U0viWo91sj7
-	 PF9iH2HWBY60dE2jgbGnHkhinaeG2b90iKCF+qkKv/ZkyCB54Lhi5fVNfsWUMzZi9zg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iav.lv;
-	spf=pass smtp.mailfrom=iav.lv;
-	dkim=pass header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b="d/t5PKKU";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.110
-Received: from sender-pp-f110.zoho.eu (sender-pp-f110.zoho.eu [136.143.169.110])
+	bh=OwvsAnX7C2UvmLMGnjs5F2ev7ETLcwY1iYggJ1DguzM=;
+	b=CoWCCS4ut2gex6Le25bg4uGNCikxDSs9qi9n8iH1BoE98XJWdGwTDMXzdavpznohXq4F
+	 0MH4l9khFSAhU0uMn5fWtbY7P4367xGNgfjovbOAK+/dQ4NbaXJUq7uz1pL0Ns6XG+6C8
+	 TroCFKGBysej7wnJV+W3cxyzBKhl6EBJ0IKqX+3czh65zWouItLtMF1i+BHEU26dUr/Tt
+	 jltiayiiWFRFIh9OuP3ryGx5lpcX/EcWmuAtypQvI9IOpCKZagZp4er6YCa8HGV1kBvKL
+	 p/PGX3gLPlkiYUIZoJlSBWT9m+VjOX3hNXdtJPpo2E6p5jWfYU9YkAxufHN3CEBNb0A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=iU1yK8Fm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87395606A31F;
-	Wed, 30 Dec 2026 04:27:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87395606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iav.lv
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iav.lv
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E81B606A31F;
+	Wed, 30 Dec 2026 04:30:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=d/t5PKKU
-ARC-Seal: i=1; a=rsa-sha256; t=1798604803; cv=none; 
-	d=zohomail.eu; s=zohoarc; 
-	b=JM8LOKd8WShgnwJehSJIQiz6B5YliQlJw6Yrh21sZRLW3wn5twe+Yir9Ciyfp0rl+AqIwMrAr18X5Kcl/ClZgRed6Ta68ASKGGuw8XhN2y2Xcu7exlBG1gUvtWpf1gwHMZOVaQQJRLXP0m0Tb4zmrKJqvpZpxevfS07l92lVaiU=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
-	t=1798604803; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=GG5uJyi2PsvOB65KJxnuab0qoKpz5UE6KaZL2VkWzQk=; 
-	b=eaz28imtqp/+DBGiywSDbTo+HJ3F8jBPYmnHq7527OI8siBi1JPHRa5L8lFuU5obdIk8MCg2/PZ7AKEdRfNuB6JwVxW8P5K8x3ilwt1+w5HR0LdKV7AyoLhOcrXU+yHQ706JCO7j3/2DVF4ZMfevk2u+egcZGWucbPaifong1mU=
-ARC-Authentication-Results: i=1; mx.zohomail.eu;
-	dkim=pass  header.i=iav.lv;
-	spf=pass  smtp.mailfrom=iav@iav.lv;
-	dmarc=pass header.from=<iav@iav.lv>
-DKIM-Signature: a=rsa-sha256; b=d/t5PKKUm5u9Dt4SGPRyBhVOLvvFeoocFGAAcRgIC+BvbXMavQvNuVsx1XghRBgga+wRylk9K6K0sXS8mcEYr5D/mlPwpzAIL5PWXNMrbUJzdttT4KfGTzdvxkk+F/uKJm4D+zwn/yvRaYYbDvu3OfeZq3S1dUQKbs0ylwLbaCA=; c=relaxed/relaxed; s=zoho; d=iav.lv; v=1; bh=GG5uJyi2PsvOB65KJxnuab0qoKpz5UE6KaZL2VkWzQk=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.eu with SMTPS id 1798604801800911.5579633221145;
-	Wed, 30 Dec 2026 05:26:41 +0100 (CET)
-Date: Wed, 30 Dec 2026 06:26:40 +0200
-From: Igor Velkov <iav@iav.lv>
-To: Jiaxing Hu <gahing@gahingwoo.com>
-Cc: Nicolas Dufresne <nicolas.dufresne@collabora.com>, Igor Velkov <iav@iav.lv>, Detlev Casanova <detlev.casanova@collabora.com>, Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>, Hans Verkuil <hverkuil+cisco@kernel.org>, Mauro Carvalho Chehab <mchehab@kernel.org>, Heiko Stuebner <heiko@sntech.de>, Diederik de Haas <diederik@cknow-tech.com>, Jonas Karlman <jonas@kwiboo.se>, Francesco Saverio Pavone <pavone.lawyer@gmail.com>, linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2] media: rkvdec: Do not keep the clocks enabled from probe
-Message-ID: <20261230-062009-re-ef6aebf6@iav.lv>
-In-Reply-To: <20261230041724.3140293-1-gahing@gahingwoo.com>
-References: <20261030-rkvdec-runtime-pm-clocks-v2-1-8ff510a231de@iav.lv> <179606297701.348956.13811482124364500509.b4-ty@collabora.com> <20261230041724.3140293-1-gahing@gahingwoo.com>
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=iU1yK8Fm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 746581F000D9;
+	Wed, 30 Dec 2026 04:30:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1798605034;
+	bh=OwvsAnX7C2UvmLMGnjs5F2ev7ETLcwY1iYggJ1DguzM=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=iU1yK8Fmt0EvH5XnyePuLw4n9gW00QukfJGYgrEhuD4rgKh3GuJjJV8K0pf7w3swg
+	 Vmzu9+2IitlLavf6631wwCq5IohLeSSf/OOyVgk6QydPO2gWLWnIb2DlS8cgAwH0c6
+	 Ob+MNu9Wbdme/cLicU3CxKjtv+XhDX8i11dUK4QU=
+Date: Tue, 29 Dec 2026 20:30:33 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: Qiliang Yuan <qiliang.yuan@linux.dev>
+Cc: "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara
+ <jack@suse.cz>, Vishal Moola <vishal.moola@gmail.com>, fujunjie
+ <fujunjie1@qq.com>, Roman Gushchin <roman.gushchin@linux.dev>, Usama Arif
+ <usama.arif@linux.dev>, linux-fsdevel@vger.kernel.org, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v3 0/2] mm/filemap: read ahead for mmap readers that
+ move backwards
+Message-Id: <20261229203033.4d4cfd810bffaa77d05ee4ee@linux-foundation.org>
+In-Reply-To: <20261022-bug-mm-mmap-readahead-descending-v3-0-30401a597474@linux.dev>
+References: <20261022-bug-mm-mmap-readahead-descending-v3-0-30401a597474@linux.dev>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,22 +59,43 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 30, 2026 at 17:17 +1300, Jiaxing Hu wrote:
-> The patch itself is fine, but it uncovers a missing clock: vdec_mmu in
-> rk3576.dtsi also needs ACLK_RKVDEC_ROOT_BAK.
+On Wed, 30 Dec 2026 10:53:08 +0800 Qiliang Yuan <qiliang.yuan@linux.dev> wrote:
 
-Thanks for tracking this down. Please send the DTS and binding change, and
-mark the DTS part for stable too.
+> A reader that walks a file mapping towards lower offsets gets almost no
+> readahead from mmap faults when the mapping asks for it. Both
+> MADV_HUGEPAGE and MADV_SEQUENTIAL read ahead only towards higher offsets,
+> so each fault of such a reader reads just the part it is missing.
+> 
+> MADV_SEQUENTIAL was slow for this before 7.2 as well. MADV_HUGEPAGE
+> became much slower in 7.2: since commit 0b9c0aeba938 ("mm/filemap:
+> count only the faulting address as a mmap hit"), the PTEs mapped around
+> a fault no longer count as hits and PMD mappings never did, so a
+> backward reader's mmap_miss passes MMAP_LOTSAMISS after about a hundred
+> folios and readahead stops. Each page after that is read on its own.
+> 
+> Patch 1 fixes the regression: a descending VM_HUGEPAGE fault also reads
+> the folio below and marks it, so that reaching it reads the next one.
+> Patch 2 reads the window that ends at the fault on a descending
+> VM_SEQ_READ fault. Both take a fault as descending only when it hits the
+> last page of an aligned block, with the page cache filled above and empty
+> below. A backward walk enters each block there, random reads seldom do.
+> This needs no new field and does not look at the page tables.
 
-> Since this is marked for stable,
-> could you hold it until that is in, or keep the clocks on from probe for
-> the RK3576?
+Great, thanks, let me throw this into the testing grinder.
 
-Holding it is fine with me: it should not reach a release or stable before
-the DTS change.
+Thoughts:
 
-Igor
+- isn't MADV_SEQUENTIAL a bit of a footgun for this workload?  We
+  don't say as much but it's assumed that this means "ascending offset
+  ordering" and that's what the code does.  It's proving so tricky that
+  I'd entertain a new MADV_REVERSE for this?
+
+- read()/pread() exist!  I'm not sure what a read-in-reverse pread()
+  access pattern actually looks like but are we even testing for that? 
+  If a new MADV_REVERSE seem viable then perhaps a new
+  POSIX_FADV_REVERSE is indicated...
+
