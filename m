@@ -1,58 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798620589;
-	b=2sHwK2K+BjPiYUYo7ex6F7HukVQpCqpmi52QXTROKJpER2XN1K0EqJUNTRddSa2h8P+7
-	 K1ogedcavg+BypvkVsTrrXgdWUPkanUQCH/FJ3DXD/l631v4VU5YQAObk7c7HRqQ0VrPH
-	 q5+zqGLA5PFAwmmwwcKP707gCC1IH1wOWTHNU5XJqYwM/Pl23xhlamdd8t9rKMT4ro/i+
-	 ZKGauzmI1nnJsEwiud5ORmKiGvRTGPi2ecOfJ2h9zhgKrg/5MwW6JT+UXqqaPJo9priP5
-	 qzA2ah986/Wex3krFn9XibdhqIpgqcjN02vgLLgCRLfQ3bRitf9iK95hdE4VJQvwF3w==
+	t=1798620751;
+	b=Bo0QtKhx4awUPo7P/20WEPIFYRVoWoWC7KdyPxeuPIwKreQXJDyDSjd82/mfRy1tfYCl
+	 4t3yfvigdiiPY67OnDcZq6e0n7qqPkZBIpPUhHzC20PdBT+pNY3bRiBEdVP0/eSSl3Y0z
+	 sfMLrjClSm51Hh3vcUxb9gy4/j48aRRu7W+ZY3gqgEKuozMQAKxx8XJ9NM6JbgllT8h66
+	 aHJ90Fc+kdiWtBD/wco3YtBpxWuXE+Gp0tZDKrLQYdbfN2ejf7YgluYAZPI/6ix1Rxvhm
+	 upJj2OvsjP5GO4K7u4Vl+KxLRRndHIKam9UKPl/gQBE+bCFZZF5H3iWcVW8iDrS7NRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798620589;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=EW+MEpxhVzzP+H2i5whCUGYwgwpATdy29z1HzCaLSYk=;
-	b=CKbsYCDLKHeGnC8AGcASoSrcDkjF4rrM5CCsgB2A1R7hRgC1iCd8LmGoSDXkQ0C6k7mv
-	 nvvlZ9JZfTcKivEHChU325NTq1eCZVDmgxMkCTdP+H/3K9Q9qHo2/A3nBZ6yPEfIAHGzU
-	 eM+oYHbU5gNyNwF/leI5ToM8VnnCooumEnnqw+sL8s8QJi5iHYgZJdGDU3XKr56lQyC2L
-	 l07ACyfUFfRjozd74TBgusxCQGb6gTr2sTrJ1wmGNN1EePq2wi+6GmFmmFtpRJc+tmGct
-	 gcXT68HY0SwifOqETGULsVtTZqrMdyvyOH8oc62v6oNeoc9DitvDwHQYm79jraooMMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798620751;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=75Phg5PxlTNMi7qsk5lE9Z/DwZ1bFtMftG9qTnPiaRA=;
+	b=eRW2nJM03RkEdMXQT2vahC7kIRLHX6B6wywOemQ8ZjjVC5cQOdLDfoA3bsop+8yVMccU
+	 //Y2UFexeZkn4UDdOhJoiPe+3SNmOdiFV7rVS7s3kv4bc8KoDb0MCAnBACS1H7ocA5poW
+	 3h26fK5Msbm8NyBz0041jnK0m5gN+P+zSb7sBDYtq+Ag7oVIMsXTarGeR4TsIIKpl1R+O
+	 dlE4GJzB3js1pWlodsjOC3d5bUTLcBkjOuKr620dk8O/aBmQN6ltihqAh9+2sFh91WXpt
+	 ItDSAx30BaaITwrXOWpLOblCBVSNE44h1SpnGOxmTTEWvelyjO5phDSSJX1CQggj/CA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="U/Gx/qQc";
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VLj3B05i;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6D7E606A335;
-	Wed, 30 Dec 2026 08:49:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6D7E606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AA18606A31F;
+	Wed, 30 Dec 2026 08:52:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=U/Gx/qQc
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
-	MIME-Version; bh=EW+MEpxhVzzP+H2i5whCUGYwgwpATdy29z1HzCaLSYk=;
-	b=U/Gx/qQcwEp4sBpjI2CXLy9FJ/kKgtEeRNbarF5HxuMFwBliTb57SsuvCF6rdL
-	av2EwEwIkV9v2ob870Hjm500PeMx/9vtKv5eZGU3+knhOsvts3DeQpTFC08ws0PD
-	U3HysYBFBjnDgaeqshatCfAHz/dDOoNVngyRe1BkdZzZA=
-Received: from NUCI9.lan (unknown [])
-	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wD3t62bxTRrGLFgSQ--.61088S2;
-	Wed, 30 Dec 2026 16:49:31 +0800 (CST)
-From: River Zhou <riverzhou2000@163.com>
-To: sre@kernel.org
-Cc: pali@kernel.org, casey.connolly@linaro.org, linux-arm-msm@vger.kernel.org,
- linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Subject: [PATCH v4 0/1] power: supply: bq27xxx: expose bq27z561/bq27z746
- charge voltage
-Date: Wed, 30 Dec 2026 16:49:31 +0800
-Message-ID: <179862057146.5288.17368376296591268571@163.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VLj3B05i
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BFA9F1F000DA;
+	Wed, 30 Dec 2026 08:52:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798620750;
+	bh=75Phg5PxlTNMi7qsk5lE9Z/DwZ1bFtMftG9qTnPiaRA=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=VLj3B05igK54xi78bWMvBV6hnPKsN5Pap7h3ZKIElUyGwoQSZHqeCPfi/hU804jx+
+	 Eqz8wHI9rsAzNI+lxeJl+sX346Jd3otBj3Yf0wxgDxvUPxAJs9xi9UEK5cKO61gsKc
+	 xmHRadx6i3gyRAPSHo/+Ra4iMzHfByMe6SLLRIdqDl5GCxPt48FwFgWM9e9joKjY36
+	 gAp1rciAB+EvTasUDU3mG87liaPXyOz4aTkocOh56YJx222Mcid13xMrmdLVyKcycy
+	 WQeL0zL8W2kSx/j1vwA3tsJvekCHMmWjepscG6BcUjNyAvcnrg9fZ+YDDRZqEucXxO
+	 IWA65sJW/tOKg==
+Message-ID: <8d8bedd8-156f-487a-b42a-f236d97c8185@kernel.org>
+Date: Wed, 30 Dec 2026 09:52:32 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,34 +51,44 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:_____wD3t62bxTRrGLFgSQ--.61088S2
-X-Coremail-Antispam: 1Uf129KBjvdXoW7Xw4rCw47tFy8Aw15CrW8tFb_yoWkAFg_u3
-	y7G3W8Xw1UurW29wn5AFnavrn2k3yUKrnrAFZrJF1ayrWUXa15GF9rZF93Xr1DJFZaqrZ2
-	gw1vvr4SyF1S9jkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IU8QdbUUUUUU==
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7Bt-g2s0xZtzCwAA3y
+Subject: Re: [PATCH v3] iio: dac: mcp47feb02: fix powerdown state read back at
+ probe
+To: Luciano Nery <luciano@lucianonery.dev>, jic23@kernel.org,
+ ariana.lazar@microchip.com
+Cc: vidhu.linux@gmail.com, dlechner@baylibre.com, nuno.sa@analog.com,
+ andy@kernel.org, linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261229231620.428139-1-luciano@lucianonery.dev>
+Content-Language: en-US
+From: Joshua Crofts <crofts@kernel.org>
+In-Reply-To: <20261229231620.428139-1-luciano@lucianonery.dev>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-This is v4 of the bq27xxx change. v3 used the standard
-POWER_SUPPLY_PROP_CONSTANT_CHARGE_VOLTAGE_MAX property, read register
-0x30 on demand, and propagated I2C errors. sashiko-bot pointed out that
-bq27z746_regs and bq27z746_props alias bq27z561, so the v3 commit message
-should not imply that only bq27z561 gets the new property.
+On 30-Dec-26 0:16, Luciano Nery wrote:
+> At probe the driver reads the power-down bits of each channel, but it
+> derives the powerdown flag from the mode index, which is the register
+> value minus one. For a channel that is powered down with 1 kOhm to
+> ground, the default mode, the index is 0, so out_voltageY_powerdown reads
+> 0 although the output is off. This happens when the driver is bound again
+> while the chip keeps its state.
+> 
+> It can also happen on the first probe after power-on. store_eeprom saves
+> the power-down register too, and the datasheet (DS20005375A, section
+> 4.1.1) says that the nonvolatile configuration bits are latched into the
+> volatile ones at power-on. Probe then reads 1 for a channel that was
+> stored while powered down with 1 kOhm to ground.
+> 
+> Use the register value instead.
+> 
+> Fixes: bf394cc80369 ("iio: dac: adding support for Microchip MCP47FEB02")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Luciano Nery <luciano@lucianonery.dev>
+> ---
 
-bq27z746 shares the bq27z561 standard register map and property list; its
-deviations are only in AltManufacturerAccess registers. Its standard
-command 0x30 is also Charging Voltage (mV), so the inherited property is
-correct for both chips. v4 updates the subject and commit message to say
-so; the code is unchanged from v3.
+Reviewed-by: Joshua Crofts <crofts@kernel.org>
 
-The Y700 charger policy will be rebased on the standard property
-separately; the generic bq27xxx patch does not contain Y700-specific code.
-
-Compile-tested on the Y700 7.3.11 tree (bq27xxx and charger driver objects);
-the gauge register 0x30 was observed as 4480 mV via the existing sysfs
-property. Runtime validation of the new standard property is pending a
-kernel reboot.
-
-River Zhou (1):
-  power: supply: bq27xxx: expose bq27z561/bq27z746 charge voltage
----
+-- 
+Kind regards,
+Joshua Crofts
 
