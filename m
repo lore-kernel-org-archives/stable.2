@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798591343;
-	b=RzyrzqoDFcgJy366Utk9aNzxbNuVrTV0A3LZlH0/DbvgzCLT66kkYw4mo2v0MxXzpBBv
-	 EPJuBKFVRO2AsN/BagI1TYUrHHij5rMxsd9L7l5Q4puW4wkjwylYVHFnAS1RHJQEOR3n/
-	 M8WXqmqWxmONUE6oXhDWtYu3z14Vc/gdZX8qNGC/Anixg6vqTrThQC1BjuKwB0GnQZlbc
-	 zIodrLU6yxjweJvtVCKkcV+/mbVDgVaYzYzIsDq4F16nm+kGPwT7DHj1KS75JttiONwfz
-	 5m3I+nbMaYYlOXN9MNNzIlABu00+EfkOAyBmcal6Pe10bQ3/2gA55B6m460XfktMzCw==
+	t=1798591345;
+	b=nlu/sBF7Ty7dRGh4UUjoVfyit/bCDfta7KfxSw7s8BThN8gEQYLUikW3aoXaCQ6MKa3h
+	 5Wv4MPOc2zq7pf4eZO9Q24/E6L0hSrWYByRT4imTLF/e/B+UDruA5DwMLJI7gzjfYfYJW
+	 BmYy+UZLzycFHlRFrAdfK+WFuJbslogQdcb8OBA1hk7r2KY17T6EqRW0cpg1vQvsVYL5G
+	 qqTJfuc9lvZTQoHII+eqUXvQvh8I6tid8y5odpV5ZYLejN0b4NBoFEDnuCEms0+QLMj9O
+	 Fsuj6sA4JF3027MjKQ8Lw3Upqof9I8t89hLVV3XPe74lWLoebFQ84bDslwBmVTGf14g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798591343;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798591345;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=LtFJVAM8VcuMaqBNlUgGDen9MIZz9w17r98Hz/Lz9mE=;
-	b=wJHnJEvDlBqZ2EONCRNLSxYXKzTTCAAe06q05FyWVVo5OcvQeEw/sIt73txmF+FaJ7/u
-	 9q82NaWdnFPMby67676/zVCBe0dF69ZN0FCJRqPMLPAwgYOj/4W2+sY85JEf2pbx/nfe4
-	 ToeCqdWYEJqxhvIzI4puJMPNT6is9h0zntFFI0Qme4W3tlbEMpRjviSmjLkjjo3rbkG1C
-	 RHXn+2ET26EKX4TETZU5RKdtiK0nPMoEpapIB3DHzaGjpiinwyGwvYmkCjY7g+OIzTH68
-	 3VpLVvb1o+pyGRj2VS8tz/XAoAdX96wHQ1adsCndoQ+0hbXHAZbxvtVCIiCMnzeeaSQ==
+	bh=UIRzmonmQiKbcDjWZFGtWVnCX4n6IP7UHuoz9tsPHsc=;
+	b=UvYLOi5DloNK7aoWukcrQsnDd/yRmXGwBeXKeYsO6NDped8yCtrZRZ6TvBy+zBxhGHDK
+	 TOzkcfxIJ8GVYjBs4L94XZeIThi4vBl2JL6To45moJMaYl8nPiH0c9LfHsjV5NbtFagWf
+	 fZa4kz90Jfxd14W0wbLcdaqK32sZHDsAxQrPrCKuowblD/TJVeKHsOydo1fXVAZU6pvUz
+	 /orvp77q7ql7iUKiLfCr+wOXlmfTAIY1sa5Ovk4u2V02kXsjqMIyxql8ZfoQpCYempXWl
+	 LzoDGaP9vFwSLFzS8Mi+WekcYRlELuHC6DCMLQm4pB+Rzq5rPxBl0gfLRvsgJTtobKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Q/b0JZWM";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AvE5eZ2d;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C78D7606A31F
-	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 00:42:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 677D2606A682
+	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 00:42:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q/b0JZWM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 151111F000DA;
-	Wed, 30 Dec 2026 00:42:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AvE5eZ2d
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5C1A1F000DB;
+	Wed, 30 Dec 2026 00:42:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798591343;
-	bh=LtFJVAM8VcuMaqBNlUgGDen9MIZz9w17r98Hz/Lz9mE=;
+	s=k20260515; t=1798591345;
+	bh=UIRzmonmQiKbcDjWZFGtWVnCX4n6IP7UHuoz9tsPHsc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Q/b0JZWMWj6FjEirJjTpCAAUM5qnoAT8o2qBcZQQdcMFteB7KWSQH4K6xtdymvDWj
-	 h61HSNRAvrnpAkqRo3Plv34wXOcxE2l4D9GWvzFwY/5Kv+JK/xYESj8jAYlPL97sVr
-	 64MBgSL51uONdVKdQC8XTLQiollhJSbn/MqIobkfzfYnl2EMsDiiZNHgJPJwk9yGzd
-	 XOG2PALYbHNeQwaSft37CTdz+NditbWiNfP9YpKzDEXpk+1CzPPwuLTUgN1LroGUKA
-	 TF5VrHplMt6XDtbwS0zKJ1Sonnzq/U5thfnVW2lM1PsUQ9dAEkN6/AEcagYDIvMNJB
-	 pMTE1r9U5lQcQ==
+	b=AvE5eZ2d3vjXhHs518uv20zp4qV3RXgpS4LK/qoOVHAdhJhPQhz6vrPasOrw9Ge/z
+	 Z1P/WyyVXFrjyEUIx6RY2ID5d0wv1xkeR6weqQSSlnECR08PNgOrwzWpKgwWNTVhAn
+	 Ab7Oi8pwVmJtxsJoie4PAwuVle2pz0bHp0SSgPSrrd4XzY/+kcGpw+NxO+OrKMHdfd
+	 kQxgR4M2PZZdfSc3AOb87XbZHqpux7XV9PGWMpgvAcyXsq5lwjUxKLwP1FsOE4jRFm
+	 CkxMJcrYFYJ5OmMiAg4rFxfO/DH3P9MFxyoj+mgFhimFbUfGxaipubOo5kkgJ+ABVl
+	 qrcztMCy+GSzg==
 From: Sasha Levin <sashal@kernel.org>
 To: Naresh Gottumukkala <nareshgottumukkala83@gmail.com>,
 	Paul Ely <paul.ely@broadcom.com>,
@@ -53,9 +53,9 @@ Cc: linux-nvme@lists.infradead.org,
 	Daniel Wagner <wagi@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
 	stable@vger.kernel.org
-Subject: [PATCH 2/4] nvme-fc: set up the LS response when the LS request is received
-Date: Tue, 29 Dec 2026 19:42:15 -0500
-Message-ID: <20261230004217.1613133-3-sashal@kernel.org>
+Subject: [PATCH 3/4] nvme-fc: format the Disconnect LS accept before it can be sent
+Date: Tue, 29 Dec 2026 19:42:16 -0500
+Message-ID: <20261230004217.1613133-4-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261230004217.1613133-1-sashal@kernel.org>
 References: <20261230004217.1613133-1-sashal@kernel.org>
@@ -70,86 +70,87 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-If a remote port is unregistered while an LS request from it waits for
-nvme_fc_handle_ls_rqst_work(), the work item rejects the request and
-gives the LLDD a response that was never set up. With nvme-fcloop:
+A Disconnect Association LS can be answered and freed while the work
+item is still in nvme_fc_ls_disconnect_assoc() with it. The response
+can then go out with length 0, and the work item uses a request that has
+been freed:
 
-  BUG: KASAN: null-ptr-deref in fcloop_t2h_xmt_ls_rsp+0xff/0x310 [nvme_fcloop]
-  Read of size 24 at addr 0000000000000000 by task kworker/5:1/89
+  BUG: KASAN: slab-use-after-free in nvme_fc_handle_ls_rqst_work+0xaa6/0x1860
+  Read of size 8 at addr ff11000004aea988 by task kworker/7:1/91
   Workqueue: events nvme_fc_handle_ls_rqst_work
   Call Trace:
-   __asan_memcpy+0x29/0x70
-   fcloop_t2h_xmt_ls_rsp+0xff/0x310 [nvme_fcloop]
-   nvme_fc_xmt_ls_rsp+0x180/0x210
-   nvme_fc_handle_ls_rqst_work+0xa5c/0x1860
+   nvme_fc_handle_ls_rqst_work+0xaa6/0x1860
   [...]
-  BUG: kernel NULL pointer dereference, address: 0000000000000000
-  RIP: 0010:0x0
-  Call Trace:
+  Freed by task 546:
+   kfree+0x195/0x500
+   nvme_fc_xmt_ls_rsp_free+0x2b5/0x2d0
    fcloop_t2h_xmt_ls_rsp+0x123/0x310 [nvme_fcloop]
    nvme_fc_xmt_ls_rsp+0x180/0x210
-   nvme_fc_handle_ls_rqst_work+0xa5c/0x1860
+   nvme_fc_delete_association+0x26c/0x9e0
+   nvme_fc_reset_ctrl_work+0x3d/0x1f0
 
-rspbuf, rspdma, done and nvme_fc_private of struct nvmefc_ls_rsp are
-set in nvme_fc_handle_ls_rqst(), which the work item calls only for a
-remote port that is online. For any other port it formats the reject
-itself and calls ->xmt_ls_rsp() with whatever the LLDD had in the
-structure. nvme-fcloop copies the response from rspbuf and calls done,
-as above. lpfc and qla2xxx normally refuse to send to such a port, but
-use rspdma and done if they do send.
+Once nvme_fc_match_disconn_ls() has stored the request in
+ctrl->rcv_disconn, nvme_fc_delete_association() or the error path of
+nvme_fc_create_association() can take it from there and send the
+response. The request is freed when the LLDD calls done. This can happen
+at once if the controller is already being reset when the LS arrives, for
+example because its commands failed first. The work item formats the
+accept only after the match.
 
-nvme-fc-driver.h says that the transport sets all of the structure for
-->xmt_ls_rsp(), and that it makes this call for an unregistered port too,
-so that the LLDD can call done. Commit dd677d059838 ("nvmet-fcloop: Check
-remoteport port_state before calling done callback") made nvme-fcloop
-return an error for such a port, but only when its target port is gone
-as well.
+The window is a few instructions long. The report is from a test with 64
+controllers on the port and a real-time task that kept taking the CPU
+away from the work item.
 
-Set the response up in nvme_fc_rcv_ls_req(), before the request is put
-on the list, so that it is valid whichever way the request is answered.
+Format the accept before the request is matched to a controller. If no
+controller matches, the reject overwrites it. nvmet-fc already formats
+its accept before it stores the request in the association.
 
 Found while analysing a report from slockdep, a static lock-order checker.
 
 Fixes: 14fd1e98afaf ("nvme-fc: Add Disconnect Association Rcv support")
-Cc: stable@vger.kernel.org # 5.10.x: 0164d1350a65: nvme-fc: do not reference lsrsp after failure
-Cc: stable@vger.kernel.org # 5.10.x
+Cc: stable@vger.kernel.org
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/nvme/host/fc.c | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ drivers/nvme/host/fc.c | 19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
 
 diff --git a/drivers/nvme/host/fc.c b/drivers/nvme/host/fc.c
-index c634172d931f5..0f828626fc739 100644
+index 0f828626fc739..cb08b309184c5 100644
 --- a/drivers/nvme/host/fc.c
 +++ b/drivers/nvme/host/fc.c
-@@ -1589,13 +1589,6 @@ nvme_fc_handle_ls_rqst(struct nvmefc_ls_rcv_op *lsop)
- 	struct fcnvme_ls_rqst_w0 *w0 = &lsop->rqstbuf->w0;
- 	bool ret = true;
+@@ -1535,6 +1535,16 @@ nvme_fc_ls_disconnect_assoc(struct nvmefc_ls_rcv_op *lsop)
  
--	lsop->lsrsp->nvme_fc_private = lsop;
--	lsop->lsrsp->rspbuf = lsop->rspbuf;
--	lsop->lsrsp->rspdma = lsop->rspdma;
--	lsop->lsrsp->done = nvme_fc_xmt_ls_rsp_done;
--	/* Be preventative. handlers will later set to valid length */
--	lsop->lsrsp->rsplen = 0;
+ 	ret = nvmefc_vldt_lsreq_discon_assoc(lsop->rqstdatalen, rqst);
+ 	if (!ret) {
++		/*
++		 * Format the accept before the request is matched to a
++		 * controller, which can send the response and release the
++		 * request as soon as it has it.
++		 */
++		lsop->lsrsp->rsplen = sizeof(*acc);
++		nvme_fc_format_rsp_hdr(acc, FCNVME_LS_ACC,
++				       fcnvme_lsdesc_len(sizeof(*acc)),
++				       FCNVME_LS_DISCONNECT_ASSOC);
++
+ 		/* match an active association */
+ 		ctrl = nvme_fc_match_disconn_ls(rport, lsop);
+ 		if (!ctrl)
+@@ -1554,15 +1564,6 @@ nvme_fc_ls_disconnect_assoc(struct nvmefc_ls_rcv_op *lsop)
+ 		return true;
+ 	}
+ 
+-	/* format an ACCept response */
+-
+-	lsop->lsrsp->rsplen = sizeof(*acc);
+-
+-	nvme_fc_format_rsp_hdr(acc, FCNVME_LS_ACC,
+-			fcnvme_lsdesc_len(
+-				sizeof(struct fcnvme_ls_disconnect_assoc_acc)),
+-			FCNVME_LS_DISCONNECT_ASSOC);
 -
  	/*
- 	 * handlers:
- 	 *   parse request input, execute the request, and format the
-@@ -1758,6 +1751,13 @@ nvme_fc_rcv_ls_req(struct nvme_fc_remote_port *portptr,
- 	lsop->rport = rport;
- 	lsop->lsrsp = lsrsp;
- 
-+	lsrsp->nvme_fc_private = lsop;
-+	lsrsp->rspbuf = lsop->rspbuf;
-+	lsrsp->rspdma = lsop->rspdma;
-+	lsrsp->done = nvme_fc_xmt_ls_rsp_done;
-+	/* Be preventative. handlers will later set to valid length */
-+	lsrsp->rsplen = 0;
-+
- 	memcpy(lsop->rqstbuf, lsreqbuf, lsreqbuf_len);
- 	lsop->rqstdatalen = lsreqbuf_len;
- 
+ 	 * the transmit of the response will occur after the exchanges
+ 	 * for the association have been ABTS'd by
 -- 
 2.53.0
 
