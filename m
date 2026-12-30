@@ -1,65 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=141.14.17.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798660628;
-	b=QWknWbnLywnDjQZjba+ivY4Br+YqxT2btwm0h3174370uquEMsHYb4pfZ1abbkf8IOyb
-	 ZbsaN7Z7fYJ8nPR99ShRttpvo17YQMccBjYGp7q1ETkS/iT3HBh+fAh+HsKnupT8PBSeB
-	 m21rf/xEhkhnmsnPE6+eTCfq4XQiajZ94tJSrMlBmVngbZlE6StIGB3dWwAgbMIhTDBET
-	 hK1tukRQZy+yZql8yaEXJ2UMDavGWtAvhzWMxwgPAkKpvxNCSUHSzYqWFf8q/yarDm/0B
-	 O2/HTQFSRklM1q1ymPZQPF/3YQfQtey1+ow6pwErU0yJFegSTmgbRYODXGc+hCC9Wsw==
+	t=1798660806;
+	b=CnnMzGBvAGViIRU2HZZQJzgwHyrZp2j6l4uSlqEg8LYwMS8A0O7FKEH+DsVa+qhtnSn1
+	 njPoyjcymcp2hWUNwFlValDwvlKlSfniqZqWi2DofWjb+xydBWs1l9rNk/s3pjUhHgcDt
+	 wjveN2EcUsOqRMmo4IBmPBM/J/VeRvENcZXfrcwKgz8wDpbar4elrrAHIWh/40brBnqpy
+	 ZSVHdO7JosPj6TK9KKoE7ROsBrmh0pdbyv0ZudldTESXfncLx/RJTeH57yC2UFbMzKKTQ
+	 KtiwK/QgF162k065VIwIz3mVAZDa2AkQo5ZMCHRnJrfwwi8T4fGrQyqxUSTD0WVdl7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798660628;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:DKIM-Signature;
-	bh=VqMAYOopwE4QW4ZI7QDBHja/3hk4Rf5UcMz/7j/XZTk=;
-	b=JrScVhxECUUvNBFqDFWDsKNPzYl9+v8+uDNLEoqwj0hznN/vClVP+4WRdXT3L3ovdfCy
-	 LtE+W4nuZPT8040VEEd3ayEvz2CLUJNnSu/5XKeHqIwbvRRSytk6puSK6SoFafCSZbB9w
-	 VrvbmeHvtaelc8R3J4DwHJsf9vLp3thsxLfR3wuNLbYEsopwUWvYtfT3y6iynBILTgw90
-	 ESnmHqwHf9CGrZFZwZHwXVj8js9P7gWlfyO9W0GMQwjHSgNCzIY91EBeD2xLw+UBb6BVt
-	 h5ApBP0tpgPHVlS3cMWEFvSVJzrENFP+MRVlPCb6o+MrK5Amt/rt3tziIBMiatLh5HQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798660806;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=qu75wMMA+ubDy220io6fFar5uMWbKr1QQZ6U653mW5M=;
+	b=Bl2BhwgmsKufsRGfZbYFK/MzaRUVfcfaMzJhjSn8wZOC59kjMYQFGDrAX6tsR3KqaDH1
+	 FVI8/spDuEaNXdBkaLjszim1LpTY+SlyVkVEUQANeBJnRRu7+KKkLJS3z0o1WeOLrJaVb
+	 xW6yHyYjGqDceI5BmpQy4bSzLg6R9pJvwH/GoFMQ1708kF/ib0zDLvft5Brl+Mb4P58gZ
+	 ctQx5r/3aJGeLClkW4wvhEr/n7UHJiq23x1MZYQdwik2fdvTUp/GJba/BSVM0WjcWGx+F
+	 u0A8a2Yms0HJ6yuxevsrkw7+8gs4yfh8suaqyUpRVHswlJxBRBTrYZfkeUZOubAwOHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=molgen.mpg.de;
-	spf=pass smtp.mailfrom=molgen.mpg.de;
-	dkim=pass header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=Fm7q7kql;
-	arc=none smtp.remote-ip=141.14.17.11
-Received: from mx3.molgen.mpg.de (mx3.molgen.mpg.de [141.14.17.11])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ccc6+7hs;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E36B606A31F
-	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 19:57:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E36B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=molgen.mpg.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=molgen.mpg.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4577F606A68D;
+	Wed, 30 Dec 2026 20:00:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=Fm7q7kql
-Received: from abreu (ip-095-090-243-043.vkd79.pools.vodafone-ip.de [95.90.243.43])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: pmenzel)
-	by mx.molgen.mpg.de (Postfix) with ESMTPSA id 57BF44C1511A21;
-	Wed, 30 Dec 2026 20:56:14 +0100 (CET)
-From: Paul Menzel <pmenzel@molgen.mpg.de>
-To: David Hildenbrand <david@kernel.org>,
-	Zi Yan <ziy@nvidia.com>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Nico Pache <nico.pache@linux.dev>,
-	Ryan Roberts <ryan.roberts@arm.com>,
-	Dev Jain <dev.jain@arm.com>,
-	Barry Song <baohua@kernel.org>,
-	Lance Yang <lance.yang@linux.dev>,
-	Usama Arif <usama.arif@linux.dev>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: Paul Menzel <pmenzel@molgen.mpg.de>,
-	stable@vger.kernel.org,
-	linux-mm@kvack.org
-Subject: [PATCH] mm/khugepaged: Allocate deposit table after checking for exiting mm
-Date: Wed, 30 Dec 2026 20:56:00 +0100
-Message-ID: <20261230195600.30336-2-pmenzel@molgen.mpg.de>
-X-Mailer: git-send-email 2.55.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ccc6+7hs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B17421F000DB;
+	Wed, 30 Dec 2026 20:00:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798660806;
+	bh=qu75wMMA+ubDy220io6fFar5uMWbKr1QQZ6U653mW5M=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=ccc6+7hspMrUYaCueGIe8AD0wQZErjHtfrqiK/jGd8vkuIl5grTtKlEsZIF2AUa+I
+	 yOR8ER7eTO8Pd8IDYDXam/nMoca6C6OZrmz/XwoA79DMK4KU3acMkQPNbF3Bvlpn/z
+	 lxK+HAkHAP+ttGkl3mNQTuHOTDbSp9tzLV14H58wqZFSIH+P9Oqs4ezwUUWb7tF7Lk
+	 rrM61OLF3ny7/3zEEYypYUq7gNJ9xcm5OnaM9Yfl6qxplKg+G5ed0OwJ/0iLuUvPUd
+	 0MJviJbgucUD1fRRS6UV02Zy0r216Mw/kxq/QBbtIouU5bwpMrlqQtQQ4huX6g9Bv8
+	 0+wseqDLfzKiQ==
+From: Yosry Ahmed <yosry@kernel.org>
+To: Sean Christopherson <seanjc@google.com>
+Cc: Paolo Bonzini <pbonzini@redhat.com>,
+	Jim Mattson <jmattson@google.com>,
+	Zide Chen <zide.chen@intel.com>,
+	Dapeng Mi <dapeng1.mi@linux.intel.com>,
+	Oliver Upton <oupton@kernel.org>,
+	kvm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yosry Ahmed <yosry@kernel.org>,
+	stable@vger.kernel.org
+Subject: [PATCH 1/3] KVM: nVMX: Sync shared PERF_GLOBAL_CTRL on nested transitions
+Date: Wed, 30 Dec 2026 19:59:51 +0000
+Message-ID: <20261230195953.608478-2-yosry@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+In-Reply-To: <20261230195953.608478-1-yosry@kernel.org>
+References: <20261230195953.608478-1-yosry@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -69,125 +65,123 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
-	t=1798660575; 
-	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
-	bh=VqMAYOopwE4QW4ZI7QDBHja/3hk4Rf5UcMz/7j/XZTk=; 
-	b=Fm7q7kqlvfr5c4Fvlj5TfznAxTY8PE/UXnYGL6NiXko8H1EY9iHmjAyouH6gbPaRDeKijq3LxcqL
-	YYJYwbvOV0k1FuQW1PLDVZ4WnRpt50Gb28hLD6qbeFzog1GtcIeJDpgTk3RsqzyNeEkChKXJSl3PQZ
-	Ep65xB5WfEtwScZbwlue8j5DdwT2P/QNz2GvdPQ3esKj9OIu2b/K3N5HzrRG2s45M9Rc5whvrabIJa
-	2YWbpzrQyX4hS5AbnMIEqLSBGtdSGg8MkzMIkXaTw/uGGzaZ8Rt0aTXnKhdhFYLch0bT6lXWx1aads
-	b1c4NmQpRnm8lZAj01xLNP6TYjRlEEZQ==
 
-On an IBM S822LC (8335-GCA, POWER8, hash MMU, 64 KB pages) an exiting
-process hit the reference count check for page table fragments:
+For a mediated vPMU, propagate global_ctrl into the active VMCS's
+GUEST_IA32_PERF_GLOBAL_CTRL field on nested VM-Enter and nested VM-Exit
+whenever PERF_GLOBAL_CTRL is not loaded from vmcs12.
 
-    [309062.005052] kernel BUG at arch/powerpc/mm/pgtable-frag.c:122!
-    [309062.005237] Oops: Exception in kernel mode, sig: 5 [#1]
-    [309062.005255] LE PAGE_SIZE=64K MMU=Hash  SMP NR_CPUS=2048 NUMA PowerNV
-    […]
-    [309062.005876] NIP [c00000000009643c] pte_fragment_free+0x50/0x108
-    [309062.005899] LR [c00000000073ee60] zap_huge_pmd+0x35c/0x3c0
-    [309062.005915] Call Trace:
-    […]
-    [309062.005966] [c0000092defe3980] [c000000000668af4] __zap_vma_range+0x540/0x7a8
-    [309062.006052] [c0000092defe3a50] [c0000000006692f0] unmap_vmas+0x98/0x1b0
-    [309062.006138] [c0000092defe3ae0] [c00000000067d8ac] exit_mmap+0x104/0x568
-    [309062.006156] [c0000092defe3c60] [c000000000181634] __mmput+0x5c/0x170
+Architecturally, when a VMCS does not load PERF_GLOBAL_CTRL on VM-Enter
+or VM-Exit (i.e. VM_{ENTRY,EXIT}_LOAD_IA32_PERF_GLOBAL_CTRL is clear),
+host and guest share PERF_GLOBAL_CTRL and the transition leaves it
+unmodified.
 
-Since commit eb823057e092 ("mm/khugepaged: deposit a newly allocated
-page table on collapse"), collapse_huge_page() allocates the page table
-to deposit before it takes the mmap_lock and calls
-hugepage_vma_revalidate(). khugepaged only holds a reference on
-mm_count, so the mm can already be exiting at that point.
+With a mediated vPMU, KVM unconditionally loads PERF_GLOBAL_CTRL from
+the VMCS on VM-Enter into both L1 and L2 (and zeros it on VM-Exit) so
+guest counters are only enabled while running in the guest and cannot
+count in the host.  Because KVM only writes GUEST_IA32_PERF_GLOBAL_CTRL
+in the active VMCS when emulating a write to PERF_GLOBAL_CTRL, vmcs02
+and vmcs01 are only updated across nested transitions when vmcs12 loads
+PERF_GLOBAL_CTRL (and the guest vPMU exposes it).
 
-powerpc splits a page into several PTE tables, and caches the unused
-fragments in mm->context.pte_frag. arch_exit_mmap() drops the
-references of these fragments, but leaves the pointer in place, as
-nothing is supposed to allocate page tables for the mm any more. If
-khugepaged does, it gets a fragment without a reference. Freeing it,
-once the revalidation has failed, drops one reference too many. So the
-page is freed while its other fragments are still in use, or a later
-free finds a count of zero as above.
+As a result, when vmcs12 does not load PERF_GLOBAL_CTRL:
 
-Allocate the page table under the mmap_lock after the revalidation. If
-mm_users is not zero there, __khugepaged_exit() waits for the mmap_lock
-before exit_mmap() is called, so the fragment cache is still valid.
-MADV_COLLAPSE is not affected, as the caller holds a reference on
-mm_users.
+  - On nested VM-Enter, hardware loads vmcs02's stale value (or 0 on
+    first entry, silently disabling all counters in L2) instead of L1's
+    value.
 
-Tested with a pseries guest (hash MMU, 64 KB pages, DEBUG_VM) emulated
-by QEMU under a THP stress test. Without the change, four out of four
-guests hit the BUG within 90 seconds, with it, four out of four guests
-ran for ten minutes without a problem.
+  - On nested VM-Exit, hardware loads vmcs01's stale value (from before
+    nested VM-Enter) instead of L2's up-to-date value.
 
-Fixes: eb823057e092 ("mm/khugepaged: deposit a newly allocated page table on collapse")
+This also applies to a v1 mediated vPMU, where the guest has no
+PERF_GLOBAL_CTRL, yet host hardware still relies on it to gate the
+guest's counters.
+
+Opportunistically move __kvm_emulate_msr_write() out of WARN_ON_ONCE()
+in both paths to avoid hiding side-effecting logic inside a WARN macro.
+
+Fixes: d3ba32d1ff2a ("KVM: x86/pmu: Load/save GLOBAL_CTRL via entry/exit fields for mediated PMU")
 Cc: stable@vger.kernel.org
-Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
+Signed-off-by: Yosry Ahmed <yosry@kernel.org>
 ---
+ arch/x86/kvm/vmx/nested.c | 40 +++++++++++++++++++++++++++++++--------
+ 1 file changed, 32 insertions(+), 8 deletions(-)
 
-Notes:
-    The analysis, the change, the test program and the commit message were
-    created with an LLM (Claude Opus 5.6 in Claude Code). It was given the BUG
-    line from the server, and asked to reproduce the problem and to write the
-    patch.
-    
-    The change was only tested in emulated (TCG) guests with the hash MMU, not
-    on real hardware. From reading the code, the radix MMU with 64 KB pages
-    uses the same fragment cache, so should be affected too, but that was not
-    tested.
-    
-    The reproducer can be sent to maintainers privately.
-
- mm/khugepaged.c | 24 ++++++++++++++++--------
- 1 file changed, 16 insertions(+), 8 deletions(-)
-
-diff --git a/mm/khugepaged.c b/mm/khugepaged.c
-index d0a07f83b0065..955f10819ae2b 100644
---- a/mm/khugepaged.c
-+++ b/mm/khugepaged.c
-@@ -1311,14 +1311,6 @@ static enum scan_result collapse_huge_page(struct mm_struct *mm,
- 		goto out_nolock;
+diff --git a/arch/x86/kvm/vmx/nested.c b/arch/x86/kvm/vmx/nested.c
+index d0e09d59c416f..5349ab95d360f 100644
+--- a/arch/x86/kvm/vmx/nested.c
++++ b/arch/x86/kvm/vmx/nested.c
+@@ -2718,7 +2718,9 @@ static int prepare_vmcs02(struct kvm_vcpu *vcpu, struct vmcs12 *vmcs12,
+ {
+ 	struct vcpu_vmx *vmx = to_vmx(vcpu);
+ 	struct hv_enlightened_vmcs *evmcs = nested_vmx_evmcs(vmx);
++	struct kvm_pmu *pmu = vcpu_to_pmu(vcpu);
+ 	bool load_guest_pdptrs_vmcs12 = false;
++	int r;
+ 
+ 	if (vmx->nested.dirty_vmcs12 || nested_vmx_is_evmptr12_valid(vmx)) {
+ 		prepare_vmcs02_rare(vmx, vmcs12);
+@@ -2838,11 +2840,21 @@ static int prepare_vmcs02(struct kvm_vcpu *vcpu, struct vmcs12 *vmcs12,
  	}
  
--	if (is_pmd_order(order)) {
--		pgtable = alloc_deposit_pte_table(mm);
--		if (!pgtable) {
--			result = SCAN_ALLOC_HUGE_PAGE_FAIL;
--			goto out_nolock;
--		}
--	}
--
- 	mmap_read_lock(mm);
- 	result = hugepage_vma_revalidate(mm, pmd_addr, /*expect_anon=*/ true,
- 					 &vma, cc, order);
-@@ -1333,6 +1325,22 @@ static enum scan_result collapse_huge_page(struct mm_struct *mm,
- 		goto out_nolock;
- 	}
- 
-+	/*
-+	 * khugepaged only holds a reference on mm_count, so the page table must
-+	 * not be allocated before hugepage_vma_revalidate() has checked that the
-+	 * mm is not exiting. From then on, the mmap_lock keeps exit_mmap() away,
-+	 * and with it arch_exit_mmap(), which on powerpc releases the page table
-+	 * fragments cached in the mm.
-+	 */
-+	if (is_pmd_order(order)) {
-+		pgtable = alloc_deposit_pte_table(mm);
-+		if (!pgtable) {
-+			mmap_read_unlock(mm);
-+			result = SCAN_ALLOC_HUGE_PAGE_FAIL;
-+			goto out_nolock;
+ 	if ((vmcs12->vm_entry_controls & VM_ENTRY_LOAD_IA32_PERF_GLOBAL_CTRL) &&
+-	    kvm_pmu_has_perf_global_ctrl(vcpu_to_pmu(vcpu)) &&
+-	    WARN_ON_ONCE(__kvm_emulate_msr_write(vcpu, MSR_CORE_PERF_GLOBAL_CTRL,
+-						 vmcs12->guest_ia32_perf_global_ctrl))) {
+-		*entry_failure_code = ENTRY_FAIL_DEFAULT;
+-		return -EINVAL;
++	    kvm_pmu_has_perf_global_ctrl(pmu)) {
++		r = __kvm_emulate_msr_write(vcpu, MSR_CORE_PERF_GLOBAL_CTRL,
++					    vmcs12->guest_ia32_perf_global_ctrl);
++		if (WARN_ON_ONCE(r)) {
++			*entry_failure_code = ENTRY_FAIL_DEFAULT;
++			return -EINVAL;
 +		}
++	} else if (kvm_vcpu_has_mediated_pmu(vcpu)) {
++		/*
++		 * For a mediated vPMU, vmcs02.GUEST_IA32_PERF_GLOBAL_CTRL is
++		 * loaded unconditionally on VM-Enter into L2.  Propagate
++		 * global_ctrl into vmcs02 whenever PERF_GLOBAL_CTRL is not
++		 * loaded from vmcs12.
++		 */
++		vmcs_write64(GUEST_IA32_PERF_GLOBAL_CTRL, pmu->global_ctrl);
+ 	}
+ 
+ 	kvm_rsp_write(vcpu, vmcs12->guest_rsp);
+@@ -4751,8 +4763,10 @@ static void prepare_vmcs12(struct kvm_vcpu *vcpu, struct vmcs12 *vmcs12,
+ static void load_vmcs12_host_state(struct kvm_vcpu *vcpu,
+ 				   struct vmcs12 *vmcs12)
+ {
++	struct kvm_pmu *pmu = vcpu_to_pmu(vcpu);
+ 	enum vm_entry_failure_code ignored;
+ 	struct kvm_segment seg;
++	int r;
+ 
+ 	if (vmcs12->vm_exit_controls & VM_EXIT_LOAD_IA32_EFER)
+ 		vcpu->arch.efer = vmcs12->host_ia32_efer;
+@@ -4819,9 +4833,19 @@ static void load_vmcs12_host_state(struct kvm_vcpu *vcpu,
+ 		vcpu->arch.pat = vmcs12->host_ia32_pat;
+ 	}
+ 	if ((vmcs12->vm_exit_controls & VM_EXIT_LOAD_IA32_PERF_GLOBAL_CTRL) &&
+-	    kvm_pmu_has_perf_global_ctrl(vcpu_to_pmu(vcpu)))
+-		WARN_ON_ONCE(__kvm_emulate_msr_write(vcpu, MSR_CORE_PERF_GLOBAL_CTRL,
+-						     vmcs12->host_ia32_perf_global_ctrl));
++	    kvm_pmu_has_perf_global_ctrl(pmu)) {
++		r = __kvm_emulate_msr_write(vcpu, MSR_CORE_PERF_GLOBAL_CTRL,
++					    vmcs12->host_ia32_perf_global_ctrl);
++		WARN_ON_ONCE(r);
++	} else if (kvm_vcpu_has_mediated_pmu(vcpu)) {
++		/*
++		 * For a mediated vPMU, vmcs01.GUEST_IA32_PERF_GLOBAL_CTRL is
++		 * loaded unconditionally on VM-Enter into L1.  Propagate
++		 * global_ctrl back into vmcs01 whenever L1 inherits L2's
++		 * PERF_GLOBAL_CTRL.
++		 */
++		vmcs_write64(GUEST_IA32_PERF_GLOBAL_CTRL, pmu->global_ctrl);
 +	}
-+
- 	if (cc->scan_unmapped) {
- 		/*
- 		 * __collapse_huge_page_swapin() will return with mmap_lock
-
-base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
+ 
+ 	/* Set L1 segment info according to Intel SDM
+ 	    27.5.2 Loading Host Segment and Descriptor-Table Registers */
 -- 
-2.56.1
+2.98.0.rc2.307.g244b56dba8-goog
 
