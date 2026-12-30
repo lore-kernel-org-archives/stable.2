@@ -1,48 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798624640;
-	b=39JzX8gZVeFIWykLxb9jOYAzns4OyE9cK8/BLIFcoK984R8K3QLaCrZ6oLudwEIs+ZPd
-	 64/P6WUILjlUIB9Q20vjJBNPNAN0GqkAJ6O4caG0XwMG4UXzDpBfQuMtyHgCq6ZDmkv+g
-	 EaqEZtwc7iwqMfY93VwChMZtTMHif7NnPCfPRiGHMLB9qhcSi3UTKBPYKX7VXYT9kcct1
-	 lhryqppBd342Vn+ys1AALrrAVmW46Tk35Yew79fdwtx0xqC9uDD4vEvw8egkjINB0IBIp
-	 7kLZ2Xbf8uIp35K6jvXyyIVyepzPVKe0osOBBfxy/2fFGelpfu65R8nYMtTcmduFEfQ==
+	t=1798624636;
+	b=x6gMjsfbQntg1ZEeyq2xc8UKR93hSwi65M0LalL8der+jmdGyOglsQ85Rl6EqrBLawEp
+	 uElX4B+uDxIUNXJ0/Jwu/uk7weOQ1y8MMB2PPyb2BrRDfQ9rl6trhfIBOyE/MPRv10cTT
+	 lpPdx0z5IDTFr+2FqNZA22N6/WgnKGSDUmpOw0+PN7qhg/vBPFwCx7yCyhczudh5iS1vS
+	 y0aoKhC3ptKzb17YStiDiKCZ8Mg6/ka2QpBShjEUs+45uhZWSjl4tXVYegHDRXhm8Im7U
+	 JvNHaiMGwEsepZgJvUmbf8yFWB6PkkJwBjYdQsfdxHU0CgObvIbv66FWZUjECPmVERg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798624640;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798624636;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=0a/wEbKIawdDWrRBYuH1vLeZ7sowlcxA+mNtQUY0OMQ=;
-	b=vnM9Nq9ZteLThQeR+IyalucIoi5FAKne5WUQK9pq0spagKTrYBHqEKjkNQQw31yfUN6F
-	 FcaQrNItPYV9jCJ3HX09xsjgWGeL8Mjf2lsbc1X+RA+joufFCxgNxP2sKQDevZK1rSuoE
-	 ZgJW4poMBxr/+SruEG/oyMCeqlVZuTTbx7HW7NzQ/o8pyn1h1YRWMIXpXibU61RTOeU9Y
-	 FPRxy/1LAny4XGVL7yf9ed5JtAu/xSCVe98Ka/OSCGAm/kWROC8VS4lgl2Z8i+T6DrLfj
-	 msJCmM/lXLtwTakF3ICjMajwwFjlboNerruvTSK9hT5imuhMnLOXDd0gcJ/xJMUHuFQ==
+	bh=yRiJXFTtJ4Oqckip18EgIt93bsiLNqkALTzLGyMLgsk=;
+	b=Mf9qZ7HB0l7MUfiQqb5bSFxnn/hjNBvbmmwJqZUmNIgyMPjdEcMLUmm9VXKyFlNTZSVu
+	 o7CgyHRJI9Ak4E2wN7nQ9EmkVZc8rg4flcY2EyYlZbQASiQmMT0CawlfmX87DPxC8a/L4
+	 5vjH03TtQRfpu6WO4zESwl/Fb1AR34lajCc2s0+u4hj3prlK7+CizObGGexo4Zquwhq3I
+	 NPq11Q9MqO4kKqTAgU1hHGD14jryo33PHm1aXUBnnLZIXnXBOkxj7TI9zQfnCX7P2YOJI
+	 /dWP/G0F1V4t9EolHVnx8LBbjWjxuzFkfRhfiUN3jY+J0I0rYM3z/jT/J0osGg8rfJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=SSpgRQSX;
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=bxxCL1Jj;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 734C0606A68F;
-	Wed, 30 Dec 2026 09:57:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 734C0606A68F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C22B3606A6A0;
+	Wed, 30 Dec 2026 09:57:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C22B3606A6A0
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=SSpgRQSX
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=bxxCL1Jj
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=0a
-	/wEbKIawdDWrRBYuH1vLeZ7sowlcxA+mNtQUY0OMQ=; b=SSpgRQSX/FwTTrZjl0
-	e5kZNdzbDMHbUzcyMeRjCWRJOXWV8CFf/EIj7nbYQbVeKB8ElloKRAYq9F97QDcU
-	149KiCSGBCRnP1k9pXnLVDtkOtg6rjK0xRLjnRwpKpJC0NeKa8WK9K4CQtvOZnDR
-	yQfbrOzqVJL/vh6jS/y5mytj0=
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=yR
+	iJXFTtJ4Oqckip18EgIt93bsiLNqkALTzLGyMLgsk=; b=bxxCL1JjCWUqgMbW6C
+	ziyJQ9nsuAjtZg3a7OI9l7BUgt51DtkQSgeCm1ejOGYAtfWiO3SivnxitnWVjj5m
+	XpmNyRQoJmbeEmV4/rDmW1CIj7jbmz3GW7ZuTlaj2x+aLLzuJ2QDHJ13toXx9WNY
+	2HJar7qVFZ4fpYAa8iZ6jsTdY=
 Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wD3H9Vd1TRrjJNfSA--.47830S4;
-	Wed, 30 Dec 2026 17:56:50 +0800 (CST)
+	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wD3H9Vd1TRrjJNfSA--.47830S11;
+	Wed, 30 Dec 2026 17:56:57 +0800 (CST)
 From: "Li Youhong" <dayou5941@163.com>
 To: song@kernel.org,
 	yukuai@fygo.io
@@ -51,9 +51,9 @@ Cc: magiclinan@didiglobal.com,
 	linux-raid@vger.kernel.org,
 	Li Youhong <liyouhong@kylinos.cn>,
 	stable@vger.kernel.org
-Subject: [PATCH v5 2/14] md/llbitmap: wake up IOs waiting for the page if suspend timed out
-Date: Wed, 30 Dec 2026 17:56:31 +0800
-Message-Id: <20261230095643.801655-3-dayou5941@163.com>
+Subject: [PATCH v5 9/14] md/raid1: fix deadlock between write IO and raid1d
+Date: Wed, 30 Dec 2026 17:56:38 +0800
+Message-Id: <20261230095643.801655-10-dayou5941@163.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261230095643.801655-1-dayou5941@163.com>
 References: <20261230095643.801655-1-dayou5941@163.com>
@@ -67,56 +67,109 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3H9Vd1TRrjJNfSA--.47830S4
-X-Coremail-Antispam: 1Uf129KBjvJXoW7KFy5Gr4kuw4xGFyfKw1kuFg_yoW8AFykpF
-	WfGr4FkFs5JF42ga1UAwsxZF1Yvan7trZ3Cry8Aas5Za15KFZ5tw48GFW0q3Z7Crn5JF98
-	tw45Wa93Ga4UCrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jqeHDUUUUU=
-X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC+QJ1JGs01WJ-agAA3X
+X-CM-TRANSID:_____wD3H9Vd1TRrjJNfSA--.47830S11
+X-Coremail-Antispam: 1Uf129KBjvJXoWxZw45Ww1rGw1xGr1kKF47CFg_yoW5KF15pw
+	40gF1UtFWUGryYqa1DAFWDC3WFvw47trW2yrWxWwnFvan3tF97Ka1rXryYgrnYkayfGrZ8
+	Z3WDCrW3Ca429F7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jI2NZUUUUU=
+X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC+Ql3Jms01Wl-yQAA30
 
 From: Li Youhong <liyouhong@kylinos.cn>
 
-llbitmap_suspend_timeout() kills the percpu reference of a page and
-waits for in-flight writes to be done, so that daemon can clear dirty
-bits for the page. If it times out, the percpu reference is resurrected
-and the page is skipped.
+Commit 88ed59c4cc6c ("md/raid1: factor out helper to handle blocked rdev
+from raid1_write_request()") factors out wait_blocked_rdev() from
+raid1_write_request(), however, allow_barrier() and wait_barrier() are
+dropped while waiting for the blocked rdev.
 
-However, IOs that hit the page while the reference was dying are waiting
-in llbitmap_raise_barrier():
+Hence, write IO will hold the reference of conf->nr_pending while
+waiting for the blocked rdev to be unblocked:
 
-	wait_event(pctl->wait, !percpu_ref_is_dying(&pctl->active));
+	wait_barrier(conf, sector);
+	wait_blocked_rdev(mddev, bio);
 
-percpu_ref_resurrect() doesn't wake them up, and if no other page is
-dirty but not expired, the daemon timer will not be armed again, in
-this case, the IOs will hang forever. And since those IOs hold the
-reference of mddev->active_io, mddev_suspend() will hang as well.
+On the other hand, the blocked rdev is unblocked after kernel metadata
+records the fault or bad blocks. If raid1d is handling a read error at
+the same time, freeze_array() will wait for the count of
+conf->nr_pending to drop, and deadlock will be triggered:
 
-Fix this problem by waking up the waiting IOs after the reference is
-resurrected.
+1) Write IO is waiting for the rdev to be unblocked, holding the
+   reference of conf->nr_pending;
+2) raid1d is waiting in freeze_array(), and can't update the
+   metadata.
 
-Fixes: d119bd2e1643 ("md/md-llbitmap: fix percpu_ref not resurrected on suspend timeout")
+Fix this problem by adding back allow_barrier() while waiting for the
+blocked rdev, so that raid1d can freeze the array and update the
+metadata to unblock the rdev.
+
+As the barrier is released while waiting for the blocked rdev, also
+handle the following two cases:
+
+- For a clustered array, the bio goes back to the area_resyncing()
+  check once the rdev is unblocked, since another node might start
+  resyncing the range of the bio while waiting.
+
+- wait_blocked_rdev() returns immediately after the wait, without
+  taking the barrier again. raid1_write_request() retries from the
+  beginning, which takes the barrier and reads conf->raid_disks again.
+
+Fixes: 88ed59c4cc6c ("md/raid1: factor out helper to handle blocked rdev from raid1_write_request()")
 Cc: stable@vger.kernel.org
 Signed-off-by: Li Youhong <liyouhong@kylinos.cn>
 ---
- drivers/md/md-llbitmap.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ drivers/md/raid1.c | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/md/md-llbitmap.c b/drivers/md/md-llbitmap.c
-index 1c9fcc746ec6..8af29a06e5c9 100644
---- a/drivers/md/md-llbitmap.c
-+++ b/drivers/md/md-llbitmap.c
-@@ -1112,7 +1112,13 @@ static int llbitmap_suspend_timeout(struct llbitmap *llbitmap, int page_idx)
+diff --git a/drivers/md/raid1.c b/drivers/md/raid1.c
+index 95f2d78e434e..1c52333a9e47 100644
+--- a/drivers/md/raid1.c
++++ b/drivers/md/raid1.c
+@@ -1405,13 +1405,13 @@ static void raid1_read_request(struct mddev *mddev, struct bio *bio,
+ 	raid_end_bio_io(r1_bio);
+ }
  
- 	if (!wait_event_timeout(pctl->wait, percpu_ref_is_zero(&pctl->active),
- 			llbitmap->mddev->bitmap_info.daemon_sleep * HZ)) {
-+		/*
-+		 * IOs that hit this page while the reference was dying are
-+		 * waiting on pctl->wait, wake them up after the reference is
-+		 * resurrected, otherwise they will never be woken up.
-+		 */
- 		percpu_ref_resurrect(&pctl->active);
-+		wake_up(&pctl->wait);
- 		return -ETIMEDOUT;
+-static void wait_blocked_rdev(struct mddev *mddev, struct bio *bio)
++static bool wait_blocked_rdev(struct mddev *mddev, struct bio *bio,
++			      sector_t sector)
+ {
+ 	struct r1conf *conf = mddev->private;
+ 	int disks = conf->raid_disks * 2;
+ 	int i;
+ 
+-retry:
+ 	for (i = 0; i < disks; i++) {
+ 		struct md_rdev *rdev = conf->mirrors[i].rdev;
+ 
+@@ -1428,10 +1428,13 @@ static void wait_blocked_rdev(struct mddev *mddev, struct bio *bio)
+ 			mddev_add_trace_msg(rdev->mddev, "raid1 wait rdev %d blocked",
+ 					    rdev->raid_disk);
+ 			atomic_inc(&rdev->nr_pending);
++			allow_barrier(conf, sector);
+ 			md_wait_for_blocked_rdev(rdev, rdev->mddev);
+-			goto retry;
++			return true;
+ 		}
  	}
++
++	return false;
+ }
  
+ static void raid1_start_write_behind(struct mddev *mddev, struct r1bio *r1_bio,
+@@ -1471,6 +1474,7 @@ static bool raid1_write_request(struct mddev *mddev, struct bio *bio,
+ 	bool is_discard = op_is_discard(bio->bi_opf);
+ 	sector_t sector = bio->bi_iter.bi_sector;
+ 
++retry:
+ 	if (mddev_is_clustered(mddev) &&
+ 	    mddev->cluster_ops->area_resyncing(mddev, WRITE, sector,
+ 					       bio_end_sector(bio))) {
+@@ -1487,7 +1491,8 @@ static bool raid1_write_request(struct mddev *mddev, struct bio *bio,
+ 	 */
+ 	wait_barrier(conf, sector);
+ 
+-	wait_blocked_rdev(mddev, bio);
++	if (wait_blocked_rdev(mddev, bio, sector))
++		goto retry;
+ 
+ 	r1_bio = alloc_r1bio(mddev, bio);
+ 	r1_bio->sectors = max_sectors;
 
