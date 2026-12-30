@@ -1,63 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798619690;
-	b=egZzm+5IFLhRBYtetM886faS/m4iWSd3TduCelD4nuZTT2o/tf1j0Tq2uxUb7HIW4HgB
-	 m/JAqWPXkbPrI+2XXbGqHsTSvY6kWNCSx3qWu/tD4kW06kL78btPuYE1cj9QWhCs7pAlS
-	 YHEjsX1+2LrfCEyIeFPqsnA5nhooOzM3xaB9KrsI2F9Pxb83+2MjXhQSgSUZF6CAg657W
-	 7uZa2cElLfBUx1X7eLnJ9/k6qMrRvQHQuzE/Nxy359stB1ODBHz9nrDgCYgEmlznr8XEO
-	 KAFF8htVyd1/u8zkmyloPfR+v+3B6egd9wBOFsQl3O4QQIIX5OM+04aNSiUMbHg/AEg==
+	t=1798619834;
+	b=CqqsPuhnP07xbSD6lYY5Q1reHA33rnzfNprLVxz1Bx79G8PgDenW/JlvCTxzP2wIX7ib
+	 G72JquPJiV7BNbNwhI+PV6igruDFKdO0KhvRj5XfwJLk6LLD7epHNFSeWWywau68DE+NB
+	 V37UywxxGLpJNuyhxoUbrXNRGjs31W5FALHdPn0Id8y8mWR7n5NuRMSnRdD+h9UbFLOrd
+	 SjA31eVV+A3ah13RI1ZyYTS54TQo625FbYlPcCda8os1lExNOFEFp0AeBL+RyXbvWUYnB
+	 rMj7CqD8G4iH/JDCP6ddiOvOw32wtWdBrpjTd/rz1dysKmhE70ntyM4AfUDY3vq4+bQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798619690;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798619834;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
 	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=qfN443L9p2dM/FytkaPpUfMbgW77y672c8x2h/yB/xo=;
-	b=WZ1R1VGTBy4KhtjyJUWHmSuEXPkFYgMRf59484OCcGrBbG9XyXwD9tzVWEaA/Pw3o5f1
-	 Z0cDVfg9VNmulFF9XTrHNsuF9LeGFhAtdkh3YINUhC6U7RSmAhlo8ZVY++aVYb54LQ8vG
-	 q+0msbAdiTXVRCswEnmcUvU0subub6v52q8Ub3zvNvrbuucYqAW+cFmyzuaDD8XpKj1gw
-	 1+VjQ2PtQpkzsj479byHxG8wMpbIJLNttspmVmGh62Hm2lPiAe4akBvRoyUATIbLjXRa1
-	 0YoVGBqaOdLvwr7dlV2MklVmiUQWu068fDlvq9uE0UUz+yWdIlqS5epu6d08CThv19g==
+	bh=QAc1XKlEkZWEJv64eLtW6L0K45P7uUIdfoaxfRsjTsA=;
+	b=MOhPpuviJaHuImq73PODxtxeDBuDnLwoihd34blm70B2B09ys1v5eFw187Ih/AQK2LFs
+	 RfNwM0pT9fh2ts6Ce5b0AvYEoaiTRY6LRCcKEwrge+qsWeCkNlDPtApqjpJ36bqkkNUjj
+	 znFXGO+eoNGF4R86vF7aG6FerxqFhsZjTFsie28Pf4tuyCdRgGJKWAPO15uTaHrpp7Auq
+	 F3JLUMMfSeFjx3kgoPVhsS2orxXKj0sr6ip+4+8m9SQ0Pv01us1K3fQ3ISOR9LbYHakIU
+	 O7gtWLO+71nB5cfVD3v+nfST8A5B4PYO71Z4viCRqMGWgcAu+4s652ErAoRCYHPGUwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=pHUJdq5y;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=btANf5cy;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B6BF606A335;
-	Wed, 30 Dec 2026 08:34:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B6BF606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC213606A31F;
+	Wed, 30 Dec 2026 08:37:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC213606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=pHUJdq5y
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=btANf5cy
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
 	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
-	MIME-Version; bh=qfN443L9p2dM/FytkaPpUfMbgW77y672c8x2h/yB/xo=;
-	b=pHUJdq5yERTzALkgOQ0eBLlNmszNKdfytut+be3WbvsIXdeunKljckBzbh4Daw
-	FimD/WM+YjY2y+fFIl03QrtGRs24vHH64jaHPG6G6VI+YLzKY4sbv/aPpbwqjBhr
-	c5yrHpWTzMT9ke/XCVNXPRVag4MOoh03tRAebu+APgW8A=
+	MIME-Version; bh=QAc1XKlEkZWEJv64eLtW6L0K45P7uUIdfoaxfRsjTsA=;
+	b=btANf5cyF545N89e0gT1rAsfK2zY6QANrJcl7xlj2cnM6kgLOTHvAOXb/24BYF
+	wkwVJXk534TRlzurlvqMswjFgureVNmIAH4gzLtmGE0l/VaENh7Iow2PTmlVWhj5
+	L4ScYkt3GYiihRWsY+MPXeQCEKAkF7vI/R83zOJxUz2p4=
 Received: from NUCI9.lan (unknown [])
-	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wAnL5jPwTRr1oiWRQ--.45088S3;
-	Wed, 30 Dec 2026 16:33:21 +0800 (CST)
+	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wCHdTdYwjRrStl+Sg--.5551S4;
+	Wed, 30 Dec 2026 16:35:42 +0800 (CST)
 From: River Zhou <riverzhou2000@163.com>
-To: vkoul@kernel.org
-Cc: yung-chuan.liao@linux.intel.com, pierre-louis.bossart@linux.dev,
- srini@kernel.org, david.rhodes@cirrus.com, rf@opensource.cirrus.com,
- lgirdwood@gmail.com, broonie@kernel.org, perex@perex.cz, tiwai@suse.com,
- i@seaslug.moe, j@metarealtyinc.ca, gregkh@linuxfoundation.org,
- arpith99@gmail.com, hverkuil+cisco@kernel.org, sakari.ailus@linux.intel.com,
- linux-arm-msm@vger.kernel.org, alsa-devel@alsa-project.org,
- linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Subject: [PATCH v4 1/1] ASoC: qcom: q6asm: allow 96 kHz capture
-Date: Wed, 30 Dec 2026 16:33:20 +0800
-Message-ID: <179861960049.8848.12380261147688923571@163.com>
-In-Reply-To: <179861959953.8848.1038507440272515679@163.com>
-References: <179861959953.8848.1038507440272515679@163.com>
+To: maarten.lankhorst@linux.intel.com
+Cc: mripard@kernel.org, tzimmermann@suse.de, airlied@gmail.com,
+ simona@ffwll.ch, robin.clark@oss.qualcomm.com, lumag@kernel.org,
+ abhinav.kumar@linux.dev, jesszhan0024@gmail.com, sean@poorly.run,
+ marijn.suijten@somainline.org, arpith99@gmail.com, hverkuil+cisco@kernel.org,
+ gregkh@linuxfoundation.org, sakari.ailus@linux.intel.com, j@metarealtyinc.ca,
+ i@seaslug.moe, arpit.saini@oss.qualcomm.com, linux-arm-msm@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: [PATCH v3 2/2] drm/atomic-helper: hold modeset locks while resetting
+ modes during resume
+Date: Wed, 30 Dec 2026 16:35:41 +0800
+Message-ID: <179861974124.18696.212078020173166813@163.com>
+In-Reply-To: <179861973715.18696.8491065538009957949@163.com>
+References: <179861973715.18696.8491065538009957949@163.com>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: stable@vger.kernel.org
@@ -69,60 +70,42 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:_____wAnL5jPwTRr1oiWRQ--.45088S3
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Cw13Gw4UCr18Jr4kGw17ZFb_yoW8Cr4fpa
-	y0kr47ur90qryfXr1Du3W8XF4fZayxJF9xKrZrZ3yIyrn8GFn5Xr17Cr1qgr45tFy7GFW8
-	Xw4qq34Y9FsxAw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jcGYJUUUUU=
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6xGMkGs0wdHKMQAA3S
+X-CM-TRANSID:_____wCHdTdYwjRrStl+Sg--.5551S4
+X-Coremail-Antispam: 1Uf129KBjvdXoWrKrWUCF4fCrWUCF4UXr15twb_yoWkGFb_CF
+	1UXrn2gr9xC340ka1FkFsavrySkFnrur4rG3yDKaySyr92qF13u3s0kFyruryUXF1rtFWD
+	XanFqw13Ar17AjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IUe038UUUUUU==
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7B6vs2s0wl7kNAAA39
 
-The q6asm capture DAI and snd_pcm_hardware advertised rates up to 48 kHz
-while the lpass-tx-macro already supports 96/192 kHz and the WCD938X TX
-rate mask includes 96 kHz. Raise both the DAI capture rates and the
-snd_pcm_hardware rates/rate_max so PipeWire/WirePlumber can use the
-default 96 kHz/24-bit target for recording. The component hardware still
-caps capture at 96 kHz.
+drm_mode_config_reset() destroys and reallocates the CRTC/plane state.
 
-Tested on the Lenovo Legion Y700 Gen1 (TB-9707F, SM8250-AC) with Linux
-7.3.11 and the corresponding board support.
-
+drm_atomic_helper_resume() calls it before acquiring the modeset locks, so
+a concurrent atomic commit can observe or use state that resume is
+replacing. Move the reset inside the DRM_MODESET_LOCK_ALL_BEGIN() block to
+serialize it with atomic commits.
 Signed-off-by: River Zhou <riverzhou2000@163.com>
----
- sound/soc/qcom/qdsp6/q6asm-dai.c | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/sound/soc/qcom/qdsp6/q6asm-dai.c b/sound/soc/qcom/qdsp6/q6asm-da=
-i.c
-index 57cbce2..fd87bf4 100644
---- a/sound/soc/qcom/qdsp6/q6asm-dai.c
-+++ b/sound/soc/qcom/qdsp6/q6asm-dai.c
-@@ -92,9 +92,9 @@ static const struct snd_pcm_hardware q6asm_dai_hardware_cap=
-ture =3D {
- 				SNDRV_PCM_INFO_PAUSE | SNDRV_PCM_INFO_RESUME),
- 	.formats =3D              (SNDRV_PCM_FMTBIT_S16_LE |
- 				SNDRV_PCM_FMTBIT_S24_3LE),
--	.rates =3D                SNDRV_PCM_RATE_8000_48000,
-+	.rates =3D                SNDRV_PCM_RATE_8000_192000,
- 	.rate_min =3D             8000,
--	.rate_max =3D             48000,
-+	.rate_max =3D             96000,
- 	.channels_min =3D         1,
- 	.channels_max =3D         4,
- 	.buffer_bytes_max =3D     CAPTURE_MAX_NUM_PERIODS *
-@@ -152,7 +152,11 @@ static const struct snd_pcm_hardware q6asm_dai_hardware_=
-playback =3D {
- 			.stream_name =3D "MultiMedia"#num" Capture",	\
- 			.rates =3D (SNDRV_PCM_RATE_8000_48000 |		\
- 				  SNDRV_PCM_RATE_12000 |		\
--				  SNDRV_PCM_RATE_24000),		\
-+				  SNDRV_PCM_RATE_24000 |		\
-+				  SNDRV_PCM_RATE_88200 |		\
-+				  SNDRV_PCM_RATE_96000 |		\
-+				  SNDRV_PCM_RATE_176400 |		\
-+				  SNDRV_PCM_RATE_192000),		\
- 			.formats =3D (SNDRV_PCM_FMTBIT_S16_LE |		\
- 				    SNDRV_PCM_FMTBIT_S24_3LE),		\
- 			.channels_min =3D 1,				\
+---
+ drivers/gpu/drm/drm_atomic_helper.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/drivers/gpu/drm/drm_atomic_helper.c b/drivers/gpu/drm/drm_atomic=
+_helper.c
+index 285aac355..d251f749e 100644
+--- a/drivers/gpu/drm/drm_atomic_helper.c
++++ b/drivers/gpu/drm/drm_atomic_helper.c
+@@ -3920,10 +3920,9 @@ int drm_atomic_helper_resume(struct drm_device *dev,
+ 	struct drm_modeset_acquire_ctx ctx;
+ 	int err;
+=20
+-	drm_mode_config_reset(dev);
+-
+ 	DRM_MODESET_LOCK_ALL_BEGIN(dev, ctx, 0, err);
+=20
++	drm_mode_config_reset(dev);
+ 	err =3D drm_atomic_helper_commit_duplicated_state(state, &ctx);
+=20
+ 	DRM_MODESET_LOCK_ALL_END(dev, ctx, err);
 --=20
-2.56.0.windows.1
+2.43.0
 
