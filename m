@@ -1,77 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.24
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798639185;
-	b=vYKT6F+uVC2GIQmQlw3/trqSm2KVdon7XjS5PYd5k+GWlb+CME+R44wYPBkB7vKtTh8C
-	 1x9P6Toxb4ZrO14+SFdkYRGVh/FzdYwHkAeymWXCpeN4PuXnUo+nnynNeF43WN44uox2g
-	 +MYNgY79gXvEwJUo3nX3V52pJi86o38W8lZdFjdmDjb7aRrgJyanf/sM9XHcKcetyDxbj
-	 5LuguXjelSJ5WwIuELTMeOqLrR5lckt+V6JbHv7TsoUAKwyRmxwdiHKbYukr1es8bCBl9
-	 1TwkA0cIrX04QJBYzfk8q/06sHnYghn8Mezz63SAyOvb2AgdPT/BTBtbxXLV3gN9Lzg==
+	t=1798639464;
+	b=y0KxHjGzS+OS14omMZAGeXFB0DPPMZdhAXJrvs2DWaiVWl3Xxvo4XSKHydOIXFxV+La3
+	 9kHkp3LpImdJSl0fUqnlYg/h3LcZTfY3NmCaLAOukZiltuu5pd/s5YWnuD9TULdfZ7zPh
+	 pjIFE3wvTgOgffU0lvhbCEjMUoJJHJkRAVLi1jOBbWBFK4cU2I1YDv7oR+3Bo1xLdq7Yn
+	 nA1JHOZdMP6W3pzXsE+qXaiNDVFv22FWlubpZfrM52ud3FEOnWFFH2tMvBfEFDfZEJWlm
+	 YfGH6egMnhpPI+jP8bIqc4tuj4bezQ4sQIE2kp9yfvr15OtC/GbUkqOpcR3k3mc5rVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798639185;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Received:Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding:X-CMS-MailID:X-Msg-Generator:Content-Type:
-	 X-Sendblock-Type:CMS-TYPE:X-CMS-RootMailID:References;
-	bh=bmsS8TOlZHu1vgRZ8SV8l7WeARhWjEY+73cW0TZoCvI=;
-	b=0/WdREaFkfRr7mTURQy81MkRqlnOztODrc9Ailnx6ZQZ5qVP+Nw2ZDFKbAzCBPw1p5fJ
-	 RYr/A++Hwpqb4rzBMDulEPoR0wTyJTGRAgOpiMf6hKDalMIzTqrBLRjanx3N0Ri37Saih
-	 wErbgbOaDE8OOwNtSt7OHRf2nqFcv/+bxadkpnbWCViYyo3O0ZOR/K4i0oPSelccuRsSE
-	 fUQwCcF5toyexEo/SPQz6+w4OzOaQWHvdu2aOIQ3315zDV22FWk2EhBY/MSfGZhOizwBB
-	 2GjAGGCWhUn/5Ts5OnPu7AK6vyr75r6iBdUru8987PrHIgTDoRH2nsHWz6+n10eK6Tw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798639464;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=dvexH/7PMa3DA0ROrJJO4QlWx/PbXyYvV6wIgjhcLbI=;
+	b=YHznt/ewr6tRC3Gje3DG9DbS+F65OCcRMMeHjcYcYF0nyIlliALWoy+LJ847xYHECKeQ
+	 BCKyra42jdaRIQoIXWCVIUvDjG8MS/MDRJr3NocEuQ/TrrhQQc+NQ5UxczmU8Ddo3CZTv
+	 Bh7/pEWrkzkm8JA1qGblz7VL6BmUy9LnRir02y7vVSZcc3371DJXJ6IikoN98i/Xo/0zU
+	 gbngKk9zgiWBF8iXC78JfYRHdlU69V42YTq1eXLI6Z+qNHs0eDsOV4SPFAHAX7hWzp7Fu
+	 C7yoOyGEdUUxO6wE7++8mi8kuhKEgDbIOhshjKIhugChhlT899meq3vq1iyvvxt6s7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=NoLgc2qy;
-	arc=none smtp.remote-ip=203.254.224.24
-Received: from mailout1.samsung.com (mailout1.samsung.com [203.254.224.24])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=NLtEqw4e;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29BB1606A683
-	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 13:59:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29BB1606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FB90606A690;
+	Wed, 30 Dec 2026 14:04:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FB90606A690
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=NoLgc2qy
-Received: from epcas2p3.samsung.com (unknown [182.195.41.55])
-	by mailout1.samsung.com (KnoxPortal) with ESMTP id 20261230135941epoutp0117361949e72475efd099de06dad3b1bc~2DM5iii-G3241732417epoutp01r
-	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 13:59:41 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.samsung.com 20261230135941epoutp0117361949e72475efd099de06dad3b1bc~2DM5iii-G3241732417epoutp01r
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1798639181;
-	bh=bmsS8TOlZHu1vgRZ8SV8l7WeARhWjEY+73cW0TZoCvI=;
-	h=From:To:Cc:Subject:Date:References:From;
-	b=NoLgc2qyWxKyFvQhoeCOr5B9+SJiQZ7H92TojLwoY+UO/btdw/28wXycrub6GQG7r
-	 FnVJbt8yY55TW+Fpbe6fU9yU+dny66xOMn4PewKW9kTrxDS7nOqW5RhJkUpkEvG21N
-	 OKLyjCJLjNBUBsOXjRvZn451gwOgpJ+Y46GyfTFQ=
-Received: from epsnrtp03.localdomain (unknown [182.195.42.155]) by
-	epcas2p3.samsung.com (KnoxPortal) with ESMTPS id
-	20261230135940epcas2p30dd01555c42d53b0e1c635725d82768b~2DM4myN8K1107311073epcas2p3O;
-	Wed, 30 Dec 2026 13:59:40 +0000 (GMT)
-Received: from epcas2p2.samsung.com (unknown [182.195.41.54]) by
-	epsnrtp03.localdomain (Postfix) with ESMTP id 4jzsC050LHz3hhT4; Wed, 30 Dec
-	2026 13:59:40 +0000 (GMT)
-Received: from epsmtip1.samsung.com (unknown [182.195.34.30]) by
-	epcas2p2.samsung.com (KnoxPortal) with ESMTPA id
-	20261230135940epcas2p2958d82a2e80a02e81629821bf223e338~2DM4It6WQ1763717637epcas2p24;
-	Wed, 30 Dec 2026 13:59:40 +0000 (GMT)
-Received: from [127.0.1.1] (unknown [12.23.89.60]) by epsmtip1.samsung.com
-	(KnoxPortal) with ESMTPA id
-	20261230135940epsmtip16b4a943cbf0ad2753f8af7d20c102f62~2DM4CoWLU0265002650epsmtip1-;
-	Wed, 30 Dec 2026 13:59:40 +0000 (GMT)
-From: Juhyun Song <juhy167.song@samsung.com>
-To: "D. Wythe" <alibuda@linux.alibaba.com>, Dust Li
-	<dust.li@linux.alibaba.com>, Sidraya Jayagond <sidraya@linux.ibm.com>,
-	Mahanta Jambigi <mjambigi@linux.ibm.com>, "David S. Miller"
-	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
-	<kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn
-	<willemb@google.com>
-Cc: Tony Lu <tonylu@linux.alibaba.com>, Wen Gu <guwen@linux.alibaba.com>,
-	Simon Horman <horms@kernel.org>, linux-rdma@vger.kernel.org,
-	linux-s390@vger.kernel.org, netdev@vger.kernel.org, stable@vger.kernel.org
-Subject: [PATCH net] net/smc: fix use-after-free in retried SMC-D handshake
-Date: Wed, 30 Dec 2026 22:29:42 +0900
-Message-ID: <179863720386.595627.12998386009994276731@samsung.com>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=NLtEqw4e
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=dv
+	exH/7PMa3DA0ROrJJO4QlWx/PbXyYvV6wIgjhcLbI=; b=NLtEqw4eMQxdjr3K8p
+	pWIQcOo3G7YzpkSiaclahdPMSzdjfQQfes/tUBc9F0xLxhNgSON8EH/CX3Fd3+iU
+	iUtkL3wroBiq1yTtbTx7KGp8K9pUM/ix/lTwDk0JHyFthtGuZRAQRGNifJn8mlwv
+	HwWuHNCId31QZo+LEDmamKxJ8=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzsmtp5 (Coremail) with SMTP id QCgvCgBHSpREDzVrSf0yOw--.41417S2;
+	Wed, 30 Dec 2026 22:03:49 +0800 (CST)
+From: Junlin Li <junlin_0118@163.com>
+To: loberman@redhat.com,
+	jmeneghi@redhat.com,
+	James.Bottomley@HansenPartnership.com,
+	mkp@kernel.org
+Cc: linux-scsi@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] scsi: st: validate EOM sense residual against transfer blocks
+Date: Wed, 30 Dec 2026 22:03:48 +0800
+Message-ID: <20261230140348.2653192-1-junlin_0118@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -82,62 +64,58 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261230135940epcas2p2958d82a2e80a02e81629821bf223e338
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-Sendblock-Type: AUTO_CONFIDENTIAL
-CMS-TYPE: 102P
-X-CMS-RootMailID: 20261230135940epcas2p2958d82a2e80a02e81629821bf223e338
-References: <CGME20261230135940epcas2p2958d82a2e80a02e81629821bf223e338@epcas2p2.samsung.com>
+X-CM-TRANSID:QCgvCgBHSpREDzVrSf0yOw--.41417S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Cw1UAw1fXw13Xr1fWw4Uurg_yoW8Zw1kp3
+	9xK3yYya98Ka4vyF17Ga13XFyay3s8tFy2gr15Wa45Za4DJry3uw1kKay2qa43GrZ7try2
+	gFsrWF9Y9F4qkaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jNUUbUUUUU=
+X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC9wX8kGs1D0UUsgAA3s
 
-smc_conn_free() drops the connection reference to its link group but
-leaves conn->lgr pointing to the link group. A failed handshake keeps the
-socket in SMC_INIT and a later connect() on the same socket enters
-smc_clc_wait_msg() again. When the peer answers with a first-contact CLC
-DECLINE, the stale pointer passes the NULL check. The kernel writes
-sync_err into the freed link group and calls smc_lgr_terminate_sched() on
-it.
+In st_write(), when WRITE(6) returns SENSE_EOM with remainder_valid
+set, cmdstatp->uremainder64 is cast to int without checking it against
+blks.
 
-  smc_clc_wait_msg()
-    smc->conn.lgr->sync_err = 1
-    smc_lgr_terminate_sched()
+In variable-block mode (STp->block_size == 0), blks == transfer ==
+do_count. A buggy or malicious target returning uremainder64 > do_count
+makes undone exceed do_count and enter the fixed-block EOT retry branch.
+That branch passes negative (transfer - undone) to move_buffer_data()
+(out-of-bounds memmove()) and then divides by STp->block_size == 0
+(kernel panic). Narrowing uremainder64 to int or multiplying by
+STp->block_size without an upper bound can also overflow byte counts.
 
-Clear conn->lgr in smc_conn_free() when the connection reference is
-dropped. A connection that is already unregistered also clears the
-pointer before returning. smc_conn_abort() keeps its own reference for
-the early cleanup, so the link group lifetime is unchanged.
+Require cmdstatp->uremainder64 <= blks before entering SENSE_EOM
+residual handling. Fall back to -EIO on invalid residuals. Because blks
+equals do_count in variable-block mode and transfer / block_size in
+fixed-block mode, this blocks both the negative offset and division by
+zero.
 
-The bug was found by source review and confirmed with a KASAN report of a
-use-after-free write in smc_clc_wait_msg(). The fix was tested with the
-same reproducer and with a normal SMC connection and data transfer.
+Found by LLM-assisted static analysis.
+Compile-tested only on x86_64; not tested on real hardware.
 
-Fixes: 61f434b0280ed65495831f1b6e1a5c21a90f47c6 ("net/smc: Resolve the race between link group access and termination")
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: stable@vger.kernel.org
-Signed-off-by: Juhyun Song <juhy167.song@samsung.com>
+Signed-off-by: Junlin Li <junlin_0118@163.com>
 ---
-This fixes a use-after-free write on a retried SMC-D handshake by
-clearing conn->lgr in smc_conn_free() when the connection drops its link
-group reference. The reproducer is not in this public patch and is
-available privately to the maintainers, and the fix was tested with
-normal SMC-D connections and data transfer on a patched kernel.
+ drivers/scsi/st.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
- net/smc/smc_core.c | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/net/smc/smc_core.c b/net/smc/smc_core.c
-index 747d13adcb7b..fdb8c9ddf8ca 100644
---- a/net/smc/smc_core.c
-+++ b/net/smc/smc_core.c
-@@ -1313,6 +1313,7 @@ void smc_conn_free(struct smc_connection *conn)
- 	if (!lgr->conns_num)
- 		smc_lgr_schedule_free_work(lgr);
- lgr_put:
-+	conn->lgr = NULL;
- 	if (!lgr->is_smcd)
- 		smcr_link_put(conn->lnk); /* link_hold in smc_conn_create() */
- 	smc_lgr_put(lgr); /* lgr_hold in smc_conn_create() */
-
-base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
+diff --git a/drivers/scsi/st.c b/drivers/scsi/st.c
+index e9d41e3cc2dd..018ef7b43e19 100644
+--- a/drivers/scsi/st.c
++++ b/drivers/scsi/st.c
+@@ -1825,7 +1825,10 @@ st_write(struct file *filp, const char __user *buf, size_t count, loff_t * ppos)
+ 			struct st_cmdstatus *cmdstatp = &STp->buffer->cmdstat;
+ 
+ 			DEBC_printk(STp, "Error on write:\n");
+-			if (cmdstatp->have_sense && (cmdstatp->flags & SENSE_EOM)) {
++			if (cmdstatp->have_sense &&
++			    (cmdstatp->flags & SENSE_EOM) &&
++			    (!cmdstatp->remainder_valid ||
++			     cmdstatp->uremainder64 <= blks)) {
+ 				scode = cmdstatp->sense_hdr.sense_key;
+ 				if (cmdstatp->remainder_valid)
+ 					undone = (int)cmdstatp->uremainder64;
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
 -- 
-2.43.0
+2.54.0 (Apple Git-157)
 
