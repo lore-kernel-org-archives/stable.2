@@ -1,49 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798599008;
-	b=V0E8LAg1Kz2l93gtQfUg4lRyiraaTA1zc8W+fixP4MO9n2GA51MVxE2CRnPiJrAG4z3M
-	 VGFh62PuCyI1C/lrJFRawvAw6mc525wW3KOJ+OvqC90X27YNZQp8oXuGHoKvUul6eWGEr
-	 2Mv71Kz+YhopOyu6Bo7vj99ZHEIkXsXhIrmcuyoDn16yPM1hUNLWQyZJOHSstjNOncsfJ
-	 rSRNapN/EaPDa++8yzUlqmDNSVD6eZrhhAEgMyR6rBo0VDE4qHtZalqhss1o7+u+5q2ig
-	 boEuxwkkpmWjR9lZWfo7symxbZq4svKgzmXH2qPFmluKvIfLebT6kj1n2DCrqacw9ew==
+	t=1798599201;
+	b=Z90mOIieQQ/2HjbdXHYZSQd3rxMtTHWy+15+PVRWPgse9K12Qhu781OWkstqE32jLDCa
+	 qehz2l6AURmWGIIdu3Ytk5c6cfmxjeAZlQxqnoypgkWJ/3NBpAP0IELvZUDUX2Gv1ATC0
+	 ReWqux58032ik94qJ6CSTy0FFVan0qMw9wctM0EdjZHQbSWmH0GPsUUkhCxqYdVZo1nid
+	 kViZNaoEyscvsW16RuKz6NPVGmggURvajitllScMYldCl3/FPyG4FFHRcxjOxoOXvIDRV
+	 YYdyk2LfEcrV9u7Qzt55kYMevxAgqNyAevQ63WEGjqdTUz2+fHhyr2vx7gf7Un/1IxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798599008;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=eyGlXPsYRCEgA02VZF4G4ttyQnBfF9txud/J4REHVoQ=;
-	b=oH3o72vQBvLBLwCgnSS0AelIO7Vr6DL+i9TdKe8rX5EjdA7mzyICrYEL7x/ny8TYg14K
-	 ao0ONomNJDr+dE5i1VxUkj8Z98H7TcTNtgOF6QihXhFByLOpWBTQ+pMj3Z32Op3eUKwI5
-	 DwCIuuHsIV4Bu07KrlGUHPG17AhXqkgY5YuvHwlQUr+gfjB8k0WfrY77GVYmGJ+0AeLQ1
-	 IAaLWOeL992FS2sQDe4okrETspS+apy+hQ6n5mpy+NOKnxgWyU3iFTvz2zOqHmibyFu03
-	 5uNtVn/o6iN/AaXvpWT2rnMZB3RjUegPxGrvlJMxfwRsgKRsX0O/HpcwGAPZz2YpoNg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798599201;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:
+	 Cc:X-Mailer;
+	bh=8+G9vgBbRqD3ByPUiK+7nBfGNg8TdrmaIh1AA0Idzes=;
+	b=y87tk4sEnR09cJl7OKcDIGfPLM7pcE5IjlNZeM7g3R47pRN9+RbgGgOFCBegLyT1E0qs
+	 Vn6jHPgjZ7ljcmmN+qsC2nTwsW8Wjn0B7LWv+vIs1bITTxArwJZfxwE6xV82jVGD5bpaQ
+	 2z96mR3Ki10TUpUE47EBSRWqRrtIf+lyMBFY97tONMAxUp3tKGJfL/qlCNZL9eUAWlP6y
+	 VsxoSCC0F7/fDc/0xgdO3VYbALchBDrN11261vd530zyIlxzua9qWvNSYrO3m+YG4fv7X
+	 thCVseX8QqVdMk4XnCXzQ+wZn7hdxhwLxQWrHQIByXDXIPRlnVwi689XhJgcwe3K5UA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=knsLHLEO;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LjXSPtqj;
+	arc=none smtp.remote-ip=95.215.58.30
+Received: from out-30.mta1.migadu.com (out-30.mta1.migadu.com [95.215.58.30])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E740606A31F;
-	Wed, 30 Dec 2026 02:50:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14CDA606A31F
+	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 02:53:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14CDA606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=knsLHLEO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C034C1F000D9;
-	Wed, 30 Dec 2026 02:50:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798599007;
-	bh=eyGlXPsYRCEgA02VZF4G4ttyQnBfF9txud/J4REHVoQ=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=knsLHLEOj40gTnSvAFMcGPeKCaioMmtvOrnodmZDO6X6Uo+c3GRn9Awn4cds4mNQg
-	 SBNSC4BEi9/H/V60E4IfxKz1REO4HbLN35t1RpqfOkb2UG1h/R1wD+cYKfnyoqLAXo
-	 FqM226eQw3FKSjyYYqCIlhX0dUU+qugRfWX2Dig5dIUHZQh19PawBin+lpd4sZBrk/
-	 fdaWsVlUEDqJmDOv52UWy1dd2qIJlIP4kWV8HokyLHukJ+si8xylGW8MGX8sq91XP3
-	 7OToeb2ORe8jP8sXZWPVZcUQbZhg7pqBns85qACB7cC6sTwC+qzIppZoHdNxfurHV2
-	 eR51mYzAkF86Q==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id B6CE9380820F;
-	Wed, 30 Dec 2026 02:50:07 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LjXSPtqj
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=OCCMboCBEtp3aOAkE19di4koAW1UTjAtYZnK1BLMM60=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798599198; v=1; x=1799203998;
+ b=LjXSPtqjg5a5G6GDDKnbdxQ6ybJGdeR/izoqtlmFNN0ubjTkmOh5uGqsu2n2G5y+rtnSYgs0
+ g9ig6AmOuArmgtBZTOHVwWTWbhsj591YI6+WiqBIAQDv2qBA9P3CtFIBNcC5fiYi9/fDyn5REEc
+ 246H/NYiIOfGoVy2ZHLe8NUc=
+X-Envelope-To: stable@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 37f23d140e12b845;
+	Wed, 30 Dec 2026 02:53:18 +0000
+X-Mizu-Trace-ID: 37f23d140e12b845
+X-Migadu-Flow: FLOW_OUT
+From: Qiliang Yuan <qiliang.yuan@linux.dev>
+Subject: [PATCH v3 0/2] mm/filemap: read ahead for mmap readers that move
+ backwards
+Date: Wed, 30 Dec 2026 10:53:08 +0800
+Message-Id: <20261022-bug-mm-mmap-readahead-descending-v3-0-30401a597474@linux.dev>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,46 +61,157 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v4] net: atlantic: drop redundant PCI state restore in
- atl_resume_common
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179859900629.3245766.17542216775605924893.git-patchwork-notify@kernel.org>
-Date: Wed, 30 Dec 2026 02:50:06 +0000
-References: <20261223-atlantic-net-v4-v4-1-ede15a635648@gmail.com>
-In-Reply-To: <20261223-atlantic-net-v4-v4-1-ede15a635648@gmail.com>
-To: Joshua Warren <joshua.s.warren@gmail.com>
-Cc: sukhdeeps@marvell.com, irusskikh@marvell.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, lukas@wunner.de, bhelgaas@google.com,
- rafael@kernel.org, linux-pci@vger.kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIABRyNGsC/5XNQQ6CMBAF0KuQri0pgyK44h7GxbQdYBIopJUGY
+ 7i71Y1bTSaT/L94/ykCeaYgLtlTeIoceHYplIdMmAFdT5JtygIUVIUCkHrt5TSlw0V6QotDetJ
+ SMOQsu142BnVdnVWptRaJWTx1vH0mrreUBw732T8+i7F4t3/gsZBKVlbVujzWFXTQ9hPymJt5E
+ m88whcsVPMDCAlEjeYEdaOwMe3Ibt1yS1Hc9n1/AS5BOAQhAQAA
+To: "Matthew Wilcox (Oracle)" <willy@infradead.org>, 
+ Jan Kara <jack@suse.cz>, Andrew Morton <akpm@linux-foundation.org>, 
+ Vishal Moola <vishal.moola@gmail.com>, fujunjie <fujunjie1@qq.com>
+Cc: Roman Gushchin <roman.gushchin@linux.dev>, 
+ Usama Arif <usama.arif@linux.dev>, linux-fsdevel@vger.kernel.org, 
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+ Qiliang Yuan <qiliang.yuan@linux.dev>, stable@vger.kernel.org
+X-Mailer: b4 0.12.0
 
-Hello:
+A reader that walks a file mapping towards lower offsets gets almost no
+readahead from mmap faults when the mapping asks for it. Both
+MADV_HUGEPAGE and MADV_SEQUENTIAL read ahead only towards higher offsets,
+so each fault of such a reader reads just the part it is missing.
 
-This patch was applied to netdev/net.git (main)
-by Jakub Kicinski <kuba@kernel.org>:
+MADV_SEQUENTIAL was slow for this before 7.2 as well. MADV_HUGEPAGE
+became much slower in 7.2: since commit 0b9c0aeba938 ("mm/filemap:
+count only the faulting address as a mmap hit"), the PTEs mapped around
+a fault no longer count as hits and PMD mappings never did, so a
+backward reader's mmap_miss passes MMAP_LOTSAMISS after about a hundred
+folios and readahead stops. Each page after that is read on its own.
 
-On Wed, 23 Dec 2026 11:59:19 -0600 you wrote:
-> From: Joshua Warren <joshua.s.warren@gmail.com>
-> 
-> aq_pm_ops uses generic dev_pm_ops callbacks and relies on the PCI PM core
-> to save and restore PCI configuration space and power state across sleep.
-> aq_suspend_common() never calls pci_save_state(), yet atl_resume_common()
-> unconditionally calls pci_set_power_state(pdev, PCI_D0) and
-> pci_restore_state(pdev), originally added by commit 8aaa112a57c1 ("net:
-> atlantic: refactoring pm logic").
-> 
-> [...]
+Patch 1 fixes the regression: a descending VM_HUGEPAGE fault also reads
+the folio below and marks it, so that reaching it reads the next one.
+Patch 2 reads the window that ends at the fault on a descending
+VM_SEQ_READ fault. Both take a fault as descending only when it hits the
+last page of an aligned block, with the page cache filled above and empty
+below. A backward walk enters each block there, random reads seldom do.
+This needs no new field and does not look at the page tables.
 
-Here is the summary with links:
-  - [net,v4] net: atlantic: drop redundant PCI state restore in atl_resume_common
-    https://git.kernel.org/netdev/net/c/fc023621abd9
+Reading one byte from each page of a 2 GiB file on ext4, last page first,
+with a cold page cache, in a 16 vCPU VM (median of three runs before, six
+after; "before" is mainline at a79543c10b20):
 
-You are awesome, thank you!
+                   read_ahead_kb   before (s)   after (s)   change
+  MADV_HUGEPAGE              128        17.77        0.31   -98.3%
+  MADV_HUGEPAGE             8192        17.58        0.34   -98.1%
+  MADV_SEQUENTIAL            128        19.41        1.06   -94.6%
+  MADV_SEQUENTIAL           8192        43.16        0.52   -98.8%
+
+Forward walks read the same amount with the same number of major faults.
+
+mmap_miss is kept per open file, so processes that inherit a mapping
+share it. To check that random readers still turn readahead off, map the
+2 GiB file with MADV_HUGEPAGE, fork eight processes in a memcg smaller
+than the file, and let each read 20000 single bytes at random offsets.
+With the file read once before the fork, so that it is mostly cached
+(median of 10 runs):
+
+  limit      read_ahead_kb   before (MB)   after (MB)   change
+  1536 MiB             128           561          562    +0.2%
+  1792 MiB             128           502          487    -3.0%
+  1536 MiB            8192           929          928    -0.1%
+  1792 MiB            8192           687          700    +1.9%
+
+With a cold page cache, a limit of 1792 MiB and read_ahead_kb 8192, over
+100 runs:
+
+                   before (MB)   after (MB)   change
+  read, mean              1428         1426    -0.1%
+  read, maximum           1488         1497    +0.6%
+
+Eight threads that fault on the last pages of the same 400 blocks, last
+block first, get all 400 mapped with a PMD in each of 45 runs (305 to 400
+before).
+
+Backward readers that do not touch the last page of a block first are as
+slow as before. With MADV_HUGEPAGE that includes reading 1 MiB chunks
+last chunk first but each one forwards, and reading every fourth page.
+
+The walk above, run as "revwalk FILE" for MADV_HUGEPAGE and "revwalk FILE
+seq" for MADV_SEQUENTIAL, is below. I can turn it into a selftest if that
+is wanted.
+
+  /* revwalk FILE [seq]: read each page of FILE, last page first */
+  #include <fcntl.h>
+  #include <stdio.h>
+  #include <string.h>
+  #include <sys/mman.h>
+  #include <sys/resource.h>
+  #include <sys/stat.h>
+  #include <unistd.h>
+
+  int main(int argc, char **argv)
+  {
+  	long ps = sysconf(_SC_PAGESIZE);
+  	int fd = open(argv[1], O_RDONLY);
+  	struct rusage ru;
+  	struct stat st;
+  	size_t i;
+  	char *p;
+
+  	fstat(fd, &st);
+  	posix_fadvise(fd, 0, 0, POSIX_FADV_DONTNEED);
+  	p = mmap(NULL, st.st_size, PROT_READ, MAP_PRIVATE, fd, 0);
+  	madvise(p, st.st_size, argc > 2 && !strcmp(argv[2], "seq") ?
+  		MADV_SEQUENTIAL : MADV_HUGEPAGE);
+  	for (i = st.st_size / ps; i > 0; i--)
+  		(void)*(volatile char *)(p + (i - 1) * ps);
+  	getrusage(RUSAGE_SELF, &ru);
+  	printf("major faults: %ld\n", ru.ru_majflt);
+  	return 0;
+  }
+
+Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
+---
+V2 -> V3:
+- Take a fault as descending only on the last page of an aligned block,
+  so that random reads are not mistaken for a backward stream
+- Patch 1: keep counting faults in mmap_miss as before instead of counting
+  PMD mappings as hits, which let random readers that share a file keep
+  readahead on, and drop the patch that split out the hit helpers
+  (Andrew Morton)
+- Patch 1: read the faulting folio before the one below it, in a call of
+  its own, so that a race on the lower folio does not cost the faulting
+  one its PMD mapping (Andrew Morton)
+- Patch 1: mark the lower folio, so that reaching it reads the next one
+- Patch 2: read only the faulting page in a congested cgroup and raise
+  the folio order as the stream goes on (Andrew Morton)
+- Drop the claim that loaders copying files out of a mapping hit this
+- Measure shared random readers and racing faults
+- Rebase onto the v7.5 merge window and remeasure
+
+V1 -> V2:
+- Split the mmap hit helpers out of the fix into patch 1
+- Patch 2: take a fault as descending only when the folio below it is
+  not cached either, so a hole between two cached ranges is still read
+  as one large folio (Sashiko review)
+- Rebase onto v7.4-rc2 and remeasure
+- Send from my linux.dev address
+
+v2: https://lore.kernel.org/r/20261109-bug-mm-mmap-readahead-descending-v2-0-abac52890a9c@linux.dev
+v1: https://lore.kernel.org/r/20261022-bug-mm-mmap-readahead-descending-v1-0-6d08b34862f2@gmail.com
+
+---
+Qiliang Yuan (2):
+      mm/filemap: read ahead downwards on descending VM_HUGEPAGE faults
+      mm/filemap: extend VM_SEQ_READ readahead below descending faults
+
+ mm/filemap.c | 139 +++++++++++++++++++++++++++++++++++++++++++++++++++++------
+ 1 file changed, 125 insertions(+), 14 deletions(-)
+---
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+change-id: 20261022-bug-mm-mmap-readahead-descending-9cab86703bbb
+
+Best regards,
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
+Qiliang Yuan <qiliang.yuan@linux.dev>
 
