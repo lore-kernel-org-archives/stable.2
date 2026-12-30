@@ -1,102 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798671010;
-	b=JyP0l5/DxshDa2gkW6wQVmE2mhHvydpX9u3JUKQbzpwVeu2oWo29qTo03JcaocS4T9Fk
-	 lZ1Ghfk3Nm/Ms4bV4/FZy3YMbihU440CqPo8QgDyV8cMhZBqcnO5oKrsFB64Xj2cmp12J
-	 t4vXDX09ZObXorbcFDdK8JihO0sByjLd2iol9IRsyiU1Cco+X0cWTO9AEPenKK77GigRw
-	 kaWwuHfBRpQSq0hhV7apzgBtRHEplFNDG17Ftxk/taVJiRHLA0TPPofJR6tt0WuejQEyU
-	 F56ElzlWDTy1j8GVObOlSQBIxOvXU8ViJLHC9FIbSBIC6BqRgb18cDCwCF9+ueWNssw==
+	t=1798671504;
+	b=FGyYFUN26cm2fHZtL6hMxRrEheeetKykE2mzEGqxUFkDSxJxtyU8ZcsjwiuEz/UF4a04
+	 Eo1yDiulVP0GarjMrVmmjkLcHhrkkuBWiq92Aic82qxGGh+XeDxj5RCJg/O4NYtBoYm9m
+	 TyiWlOlj4s2Epe0mTN1SskLk5sH8CV7WHGly8LPYvEPuoTi04bI7uvbtDReNDNmntckF8
+	 DqhB3kwpYLd4I9EMJJVYs6Zz3MKhhgz8JbpzIEf10faus7ViwqaerK1Y938JhVc2dONTX
+	 JCduEUhsX5BiqgwcjBI8swUu0Ldnr1kcdRee8eT3Hu7EVZtsLuFVlko/+E8C0yZa7mA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798671010;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=R8y/kXY2jST/Rh2cW+r11TJ7Jes3ojAOFY5oPkn8drE=;
-	b=MhBOCMXhL77IA9+d/GUgxZb3YSz6NPwJb39bDOcfS9/FOuCY7vSFZ/aYlcWSheXFdP8Z
-	 giF94Q4KCTg5jBVkZABTe93V9K/mJXMdw0Fn6Rwrh/AkU7IwVh0TGcRmns28a1qybEokT
-	 J63it9jiZ280MVNvFybF0Y8SSSw3/31tZoV+9sK9+sIsex1sM9P88nPzUICtgquZNr7Bk
-	 bajWa3GzhLJk3+CtKReXex3zCIsZukV/mW1G57Qdj/IVaxu550fmE0zmWZFq6bS54PoG0
-	 8QtPQwFvnBq8OYjJPmR4TL+H4Wd5wmA5f9Dhw1cJOaUh9Vli4PGx4kA4uShA3RmQlag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798671504;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=BF4Q0trTwvWIly2qC0RP/oyAQA54gg3cXV/DHls8T6w=;
+	b=UfexTCFw7fPF9bXdz8Qv1kZ+b/4A/zOL26MVMarGbzk7Y0pz1piXugYy3MtLbXuVTZ4u
+	 pdIoeWQ/Ll9W0gtY5uQ/LN8oTDIQgRSaC7B02jvG+N7M0S/NbC3uNjPzowHNnbf0etn7s
+	 4Yl5s4EFYwJvHQ9G/CgpMNCpChp3DLzDclXdglcl7O00c1UV+zl7Y0l55cwih2adkfO1h
+	 CtZkb1ntVIGQKG7Rk0mSUu4tJY/VUn8oEaf+gXBYa1E/KVTUulC7b3jN+iH4q9ty3bNbl
+	 r819OGZX4k6mIGTeOtYCNJoIn6C9vzluR2veraeoS15oBuSD7zjWksh6yIbcXOZDcPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=To6bfMe+;
-	arc=none smtp.remote-ip=209.85.214.175
-Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=monhfRKc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2771A606A683
-	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 22:50:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2771A606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBA0E606A31F;
+	Wed, 30 Dec 2026 22:58:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=To6bfMe+
-Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f5a104417eso60328605ad.0
-        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 14:50:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798671009; x=1799275809; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=R8y/kXY2jST/Rh2cW+r11TJ7Jes3ojAOFY5oPkn8drE=;
-        b=To6bfMe+ZH7a0W/QLS1uPooOWR0tOhN8YKyU8AlpbyuMJ1IETwhpg0U2evpHYaJ1Bb
-         VHf8qpM337mUd1L+tNj2XfQUhpvHpMFj5ZWR0ML+FF93LCqNbjIpcgZK43XKh9yK1nQJ
-         0UKhkf4TCuccxClb8JEgx3por6luN3b8xfY3afWGXCj7r1iJ1Von8XZw6hmJtWERctfG
-         LtB4hl5tgb57aPPux83d7V+ElzBhHZbWLit2L6lWI/wNCRu4OdkBGFd4ldv2ZwlORR9o
-         qXFKqL6ypeGnwj9PS1UGHyhFPNAvdmrBjmnoF3Q1wQzQcAdk6rKDB9IXlpozy5TqiRqE
-         8zCA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798671009; x=1799275809;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=R8y/kXY2jST/Rh2cW+r11TJ7Jes3ojAOFY5oPkn8drE=;
-        b=t3qQXedsoiSBZepjv1rEbZxoDKXyuIEeb1aLso0cdjUQ/j4JF65F9X4oGRrh/01uMG
-         ceadx3aOuIT8TqKGX2qAEMe4shbhr7PM0XQd6vIIMLR1UcsLk8K29LD9+VFksVbDq7fi
-         mlO9zrkwVBv3uMVq8LyCfV642zTeyhFSVa/5sDgaThyHsniHSweBSOtx0y5IoJ5Dvv3F
-         R7c0yCuS8ywXG5Bysf4Zg6Dxsi6UoBoV5rAWXHGYY9TEHpRsqcmxQrFxA+mdRZkh39EC
-         N7+cGjk6Np8SNhYborJS7TItbJm54SkbsAmth3u70sd5kXhuGelGs1axy9Hpe7I1nyVv
-         t1eA==
-X-Forwarded-Encrypted: i=1; AL+hErHRp2ysaPTMqx9lPSqgFCdDX91E+Z/UJW0GNYVxqfjAkq4k7QCShhM5RrkBXxQyFyRfZlF9TjI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFk/AaFR/oCkcDBnGRIijVkkUYBfY/UtB5I6uWz054ZZOrT7Hs7
-	KB4WgQleYAFG/dUshU6vLELn9GxKqYuNSqDgm/XIFWCWdWbw4GpIXrih
-X-Gm-Gg: AZFdTZfCAmOZ/RIgSKmdWUD/s6EkoM10RaL/rCaotuhLWeH8+0dg8UdhKUPMnzSHp0r
-	pZLwzCCzFs1/Iz2xdIyoZLHcAb0C/QQ8Mc5qbXL0UXUVnBlHBbSVf7/X54YmdZoIvCmhXv0W6lN
-	A95rM+KGKUafs1UvOe3B6PVRpeMjSVgOXvwoyCE4T9vuEuQRjoBpkCevU276cFMeZQlgIqZRGcw
-	Kle4J9crG1cVmzNiYnUAf1E+IX/EhTPPKFdRbrSGvoRebz02ZDJlWIDABowKZE/vFP2yWxWBzq7
-	oufV3J+/W3cx7g1xVse8tqUzWcjsQC8QCTCWY7LiZzIARCmM9gfezMDIEh0ArDzdzS6FTazkZFr
-	8dIHzK9miZ69t3eY7SCIQvYTZ+hjl/Xx0zNIOVHPhB8PxBLQ2DkWqPD4CSBuRRcAKFMLdyL6VXA
-	sDkRwUwh+TpyUV5ffSBWDp8BJZnE9zP+DFpqiu0MFSL+eKC08THK9fKv97pw0uoH/v0FVjpzQLU
-	Q82FGiIm5IVhsueYLI1YQb8Uducq4BSQMtL1Lqob/LYxEuZiU26C4O5Yi0YfcVhy1fUVnEgSA8F
-	cx7IrmUfe4uprWFbM3wIrdK7HP9cH9GBfYaILhdAVohogZ4qJzliV8qEWt/MhmgC
-X-Received: by 2002:a17:903:4584:b0:2f7:27b3:2c27 with SMTP id d9443c01a7336-2f772280507mr170846355ad.35.1798671009152;
-        Wed, 30 Dec 2026 14:50:09 -0800 (PST)
-Received: from WIN-3OK2JT0I48R ([124.56.48.153])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a511353sm236391515ad.54.2026.12.30.14.50.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 14:50:08 -0800 (PST)
-From: Minjun Choi <sbfmt06@gmail.com>
-To: Andrew Lunn <andrew+netdev@lunn.ch>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: "David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Simon Horman <horms@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	Sabrina Dubroca <sd@queasysnail.net>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Nikolay Aleksandrov <razor@blackwall.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Xiang Mei <xmei5@asu.edu>,
-	netdev@vger.kernel.org,
-	Minjun Choi <sbfmt06@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH net v2] net: limit the headroom that bridges take from their ports
-Date: Thu, 31 Dec 2026 07:50:00 +0900
-Message-ID: <20261230225000.966-1-sbfmt06@gmail.com>
-X-Mailer: git-send-email 2.56.1.windows.2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=monhfRKc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4DBF1F000DA;
+	Wed, 30 Dec 2026 22:58:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798671504;
+	bh=BF4Q0trTwvWIly2qC0RP/oyAQA54gg3cXV/DHls8T6w=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=monhfRKcfx122kWql4jQteN0Xjtp0ZGqI1uNJLwnmoy1OMkz3ShxsVrQ11hayyx57
+	 D6xLpqC+my1sbSv0G0QNyZ/m/0CZaYUOsAqOPk0w4k8O41pY5ouwNcX/74uaXfVV67
+	 +Zg3j+rTpWYUvCPuA006+QVfpbODr1hly/8QH6KHW+yX76wAKJ7sP9H3L4uQOj/D9g
+	 Udx0O+8pDwNdprWnUzmQ0AzanOJv44ZlFxGGfG3B+n0q+hEYGSB2VWpY4ZJHDy2vl0
+	 ODkL7voUuq+VWePsT0Wj76D7vNX0Q8BcriqxascwjzalUADuOYkJ54IRc4eY1ISzKs
+	 6vaOn1wACHAkQ==
+Subject:
+ Re: [PATCH net] ipv4: release fib_info cached routes after a grace period
+From: netdev-bot+sashiko@kernel.org
+To: mhun512@gmail.com
+Cc: netdev@vger.kernel.org, dsahern@kernel.org, idosch@nvidia.com,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, weiwan@google.com, ralf@mandelbit.com,
+ stable@vger.kernel.org
+Date: Wed, 30 Dec 2026 22:58:23 +0000
+Message-ID: <179867150320.2435140.9403373778301966781@kernel.org>
+In-Reply-To: <20261229222731.36451-1-mhun512@gmail.com>
+References: <20261229222731.36451-1-mhun512@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -106,100 +64,103 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-An unprivileged user can raise needed_headroom of a network device to about
-64 KiB in a user and network namespace:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
- - VLAN, macsec and batman-adv devices add their own header to the
-   needed_headroom of the device below.
- - A bridge takes the largest needed_headroom of its ports for itself, and
-   passes it to netdev_set_rx_headroom() for all ports.
- - veth copies this value to needed_headroom of the peer.
+Critical: 0 · High: 1 · Medium: 0 · Low: 0
 
-If a VLAN device is on top of the peer v1 of a bridge port v0, and is
-itself a port of that bridge, v1 gets the headroom of the VLAN device. A
-second VLAN device on v1 starts from there, and the first one can be
-deleted. The nesting limit does not stop this, because the two ends of a
-veth pair are not upper and lower devices of each other.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-This also works without veth. A bridge keeps the headroom of a port that
-has lowered its own value before it leaves. The bridge can then be the
-slave of a bond, a VLAN device on this bond the port of a second bridge,
-and so on.
+- [High] ipv4: chained dst_release() defers seg6 dst_cache past
+  ip6_route_net_exit()
 
-When needed_headroom reaches 65520, LL_RESERVED_SPACE() is 65536. The 16 bit
-header offsets of an skb with this headroom wrap around to 0. The neighbour
-code then calls __skb_pull() with a negative skb_network_offset(), which
-moves skb->data forward by almost 4 GiB, and eth_header() writes there:
+--
 
-  BUG: unable to handle page fault for address: ...
-  #PF: supervisor write access in kernel mode
-  RIP: 0010:eth_header+0x3c/0xb0
-   neigh_resolve_output
-   ip_finish_output2
+> diff --git a/net/ipv4/fib_semantics.c b/net/ipv4/fib_semantics.c
+> --- a/net/ipv4/fib_semantics.c
+> +++ b/net/ipv4/fib_semantics.c
+> @@ -143,13 +143,12 @@ static void rt_fibinfo_free(struct rtable __rcu **rtp)
+>  	if (!rt)
+>  		return;
+>  
+> -	/* Not even needed : RCU_INIT_POINTER(*rtp, NULL);
+> -	 * because we waited an RCU grace period before calling
+> -	 * free_fib_info_rcu()
+> +	/* Another owner such as sk->sk_rx_dst or sk->sk_dst_cache may have
+> +	 * dropped its reference without scheduling an RCU grace period while
+> +	 * we still held ours, so release @rt->dst after a grace period.
+>  	 */
+> -
+>  	dst_dev_put(&rt->dst);
+> -	dst_release_immediate(&rt->dst);
+> +	dst_release(&rt->dst);
+>  }
+>  
+>  static void free_nh_exceptions(struct fib_nh_common *nhc)
 
-This takes 1260 rounds with batman-adv, about 4100 with macsec, and 16380
-with VLAN.
+[Severity: High]
+Can this crash during netns teardown when the cached route carries an
+lwtstate with its own dst_cache?
 
-Commit d41c79e10ccb ("vxlan: cap the headroom inherited from the lower
-device") has fixed this for VXLAN, and IP tunnels were limited before, see
-commit 5ae1e9922bbd ("net: ip_tunnel: prevent perpetual headroom growth").
-For the other devices, use the same limit in netdev_get_fwd_headroom(),
-where bridges and Open vSwitch read the headroom of their ports. This limits
-the headroom that they keep and the one that they pass on. It is only a
-hint: a packet that needs more headroom is reallocated.
+rt_fibinfo_free() and rt_fibinfo_free_cpus() run from
+free_fib_info_rcu(), so dst_release() now queues a second, chained
+callback, dst_destroy_rcu(). The rcu_barrier() in netdev_run_todo()
+waits for free_fib_info_rcu(), but not for a callback queued from
+inside it. Previously dst_release_immediate() ran dst_destroy() and
+lwtstate_put() before that barrier returned.
 
-The bug was found, and this fix and changelog were written, with the help
-of an AI assistant (Claude). It was tested in QEMU on x86-64, also with
-KASAN: with the loops above needed_headroom now stops at 512, and pings and
-TCP transfers over veth, bridge, VLAN and VXLAN work as before.
+With an IPv4 route using LWTUNNEL_ENCAP_SEG6, the cached rtable can hold
+the last reference on the lwtstate, and cache_input/cache_output in
+struct seg6_lwt can hold an IPv6 PMTU or redirect exception route. Those
+are allocated by ip6_rt_cache_alloc() without DST_NOCOUNT, so they are
+accounted in the per-netns net->ipv6.ip6_dst_ops. This looks possible:
 
-Fixes: 163e529200af ("veth: implement ndo_set_rx_headroom")
-Cc: stable@vger.kernel.org
-Signed-off-by: Minjun Choi <sbfmt06@gmail.com>
----
-v2:
- - Limit the value where it is read from the ports, instead of in
-   netdev_set_rx_headroom(). With v1 a bridge still kept the full value for
-   itself, and the loop worked without veth (Sashiko)
- - Describe VLAN, macsec and batman-adv. The loops with VXLAN, also the one with
-   xfrm interfaces from the review of v1, are fixed by d41c79e10ccb meanwhile
-v1: https://lore.kernel.org/netdev/20261228135936.1576-1-sbfmt06@gmail.com/
+  cleanup_net()
+    fib_table_flush()
+      free_fib_info()
+        call_rcu(free_fib_info_rcu)
+    default_device_exit_batch()
+      netdev_run_todo()
+        rcu_barrier()
+          free_fib_info_rcu()
+            rt_fibinfo_free()
+              dst_release()
+                call_rcu_hurry(dst_destroy_rcu)
+    ip6_route_net_exit()
+      dst_entries_destroy(&net->ipv6.ip6_dst_ops)
 
-The reproducers are not posted, I can send them to the maintainers.
+  dst_destroy_rcu()   <- not covered by the barrier above
+    lwtstate_put()
+      seg6_destroy_state()
+        dst_cache_destroy()
+          dst_release(dst6)
+            dst_count_dec(dst6)
+              percpu_counter_add_batch()
 
- include/linux/netdevice.h | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+At that point the percpu counters of ip6_dst_ops have been freed and
+fbc->counters may be NULL, so this is a use-after-free or a NULL pointer
+dereference in softirq context. dst_dev_put() has already been called on
+both routes, so netdev_wait_allrefs_any() has no device reference left
+to wait for and does not issue another rcu_barrier().
 
-diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
-index fa95ce92fab..f412add01c3 100644
---- a/include/linux/netdevice.h
-+++ b/include/linux/netdevice.h
-@@ -2788,12 +2788,22 @@ struct netdev_queue *netdev_core_pick_tx(struct net_device *dev,
- 					 struct sk_buff *skb,
- 					 struct net_device *sb_dev);
- 
-+/* The headroom is only a hint that saves reallocations. A master device passes
-+ * it on to its other ports, and devices on top of these add to it. Limit it, so
-+ * that it does not grow every time it is passed on, until the 16 bit header
-+ * offsets in struct sk_buff overflow.
-+ */
-+#define NETDEV_MAX_FWD_HEADROOM	512
-+
- /* returns the headroom that the master device needs to take in account
-  * when forwarding to this dev
-  */
- static inline unsigned netdev_get_fwd_headroom(struct net_device *dev)
- {
--	return dev->priv_flags & IFF_PHONY_HEADROOM ? 0 : dev->needed_headroom;
-+	if (dev->priv_flags & IFF_PHONY_HEADROOM)
-+		return 0;
-+
-+	return min(dev->needed_headroom, NETDEV_MAX_FWD_HEADROOM);
- }
- 
- static inline void netdev_set_rx_headroom(struct net_device *dev, int new_hr)
+The timing has to line up, but the setup only needs CAP_NET_ADMIN in a
+netns, which an unprivileged user can get through a user namespace.
+
+dst_release() already resets the dst_cache synchronously for
+METADATA_IP_TUNNEL before call_rcu_hurry(), which addressed the same
+class of problem in commit 3a0a3ff6593d67, but nothing equivalent is
+done for a dst_cache reached through dst->lwtstate.
+
+Going back to dst_release_immediate() would reintroduce the
+use-after-free you are fixing, so how should this be handled? Would it
+make sense to drop the lwtstate dst_cache references earlier, or to make
+sure the chained callbacks have finished before ip6_route_net_exit()
+destroys the counters?
+
 -- 
-2.43.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261229222731.36451-1-mhun512%40gmail.com
