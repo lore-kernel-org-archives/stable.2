@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798651829;
-	b=hGiJRm65gTPjP0y5SvpBMz4LvhtjeUzRVwh19VOCn+Z5bG40zWDJW98BmE7tkatVTzG3
-	 87qra1dqMTWRcX7bw6wiQ/o7VM1zZN/R1JBNPBfvAZ8+TIdxYo8RXx9WYkRnQ9XFpSHJu
-	 ENa2sdAQoEdZDqBbNy7/YlQerJ1pSiOyStA+0i9tPB0TXIkHg1wOUbhnxQth08pDEbhkj
-	 lC43OFgy+t+bIctgQ0y4wie+Zqy8Gj6V2B8Lcc31TNCuwMb/qtgLKjUop3UrboBsGkduW
-	 CCjhcwmkhDQWOW2DmQHEqhUr6Rf/bX32DNwA0mW3NdhqQOb3Q+y1dNDay3w8B+DXoPA==
+	t=1798651943;
+	b=pA4KW3oI7ev1YsEa7TwbNMhrKG2ytigOda02W1x2AC8zWphkHu8+tHnO5nVb3OgCj+Lb
+	 5cpF+3mdFpdUN1rGTsrNR1RvWrvq333UryVr+xMUr5yjg1zH5gBf/kCK9xe3VvdepLmfs
+	 u7xdpP/wFlFzq0iBJjtUfoIMOPXCPorCDoV44PdpZguW340HFDsGWuMVFoP6NBN3R2Wdk
+	 YGyCeNls8Fxd7sRXnSLaJxiwmj1/SVkxWME78Zr8b9OezSxY9N+BjISeEmcb4Y0U/xVWH
+	 xq85EYwPdV8v0fXQrFDlsLa35njJ18I1qGgxTYSDVW+WYlq2WuLkXaI3x5REp71hWxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798651829;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Date:Message-ID;
-	bh=4t8DBsaufazuuc2TE1tTGIQTAxDTXJYL+7nSCxQ8DXA=;
-	b=Kvy+NSY3fnP6MopqdW+Q/Fbeno1DTM+UCm2WeJdjidhM5YdPzTte8EjChjyAEso05HS1
-	 LzCJtEd3dBXx/ivz1A4WA6rf7hEnRkbUluDgZAhvwHJ9hDPauvXZ+KmIJm22alJbR+K+q
-	 vw4DWdFkI+Kg0v7w8BQ+rR49+SX1lxzHVU8Hs9FF68qaoPzjN3MWxbjNdREP2ix9cFnuR
-	 32a1PJZlO/YI1coWoxF4Wq9JLlQQa0/3Gniyu+Zr+vlHNiiA/GyGtEFYAf1H5eFRweMh3
-	 hRjEKxleBFigQMwuMt7b5qoE7WQxC/etZmy7kZar3ViKPCRQVGY2fU+fKzpcRfImaMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798651943;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=At8ilaU2CAR6hkE4ppLxBCzLI++AxeHyxrLyhkvd3Os=;
+	b=1ewOqGaa+o97szJnMZSqQfNfPHRp9bf2am5TRJxtgs0mkg9hNg+hPrKYwpdwWUSAd+4p
+	 XchjRLfSMQnQuE7tTUvm2EQmtv+26tLVMc/kzhkfF5WyuaX1sOHPzr6cJkStwIq13d16n
+	 dsKOYf4jpLIA2d35cH5OZ0JqR1eWJiksSp7mVFKNDmJ+PnEuUAtrEig4a0E3mdOJEcIY+
+	 2w2TdH0hHEuBZEa5rKN8imLxVk3RgUMiP5DrtUy0j+dV+w/bDr5vhQQX5AdAccdq36XqA
+	 cp/JH2ijY5xCPEs7hmdofO9t2uANqG1oBVeVsEOmP8/m8uJF7TOELeJ9hQnAcQHp3SQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bNDbXF8F;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ag0RjN3Z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81174606A31F;
-	Wed, 30 Dec 2026 17:30:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 888EE606A31F;
+	Wed, 30 Dec 2026 17:32:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bNDbXF8F
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DA131F000C2;
-	Wed, 30 Dec 2026 17:30:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ag0RjN3Z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 991C81F000C2;
+	Wed, 30 Dec 2026 17:32:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798651829;
-	bh=4t8DBsaufazuuc2TE1tTGIQTAxDTXJYL+7nSCxQ8DXA=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=bNDbXF8FxHL1YraLMWhU7hKV9xP9TGMlaRz9DJFlLtmNRcsPI+bQC29KnBlcye0Q3
-	 cNuzN2xAZldoswzGruTsPCFk1VEVYACEAcpfKZugw8rQQZtsj9lQUqI0siY83Tooz/
-	 1uuYxLi2P+c/F20+tUuiPrTjCgxYPfxwqgVEnMbCKxy/TYGi8FpEuExhb9dsIM8X6k
-	 NwkkcadgSEREmSbyEDzxPDjkHkCp/jfM7N/LBDGSHrQHpxdwLN+vOUJ7e1SpI+QSt9
-	 1fYtEYfrrayzKJ3XLPO3v5uwQRcHWvlQRcbWgFw8dT3V9uXwJa3bIJn7fJKSK1o0km
-	 tP1SAMaEYFW2g==
-From: Konstantin Sinyuk <ksinyuk@kernel.org>
-To: Yuansheng Yang <0xbeac@gmail.com>
-Cc: Koby Elbaz <elbaz.koby@gmail.com>,
-    Oded Gabbay <ogabbay@kernel.org>,
-    dri-devel@lists.freedesktop.org,
-    linux-kernel@vger.kernel.org,
-    stable@vger.kernel.org
-Subject: Re: [PATCH] accel/habanalabs: fix double-free in
- vm_ctx_init_with_ranges()
-In-Reply-To: <20261205100058.1569600-1-0xbeac@gmail.com>
-References: <20261205100058.1569600-1-0xbeac@gmail.com>
+	s=k20260515; t=1798651943;
+	bh=At8ilaU2CAR6hkE4ppLxBCzLI++AxeHyxrLyhkvd3Os=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Ag0RjN3Zk602/WOFKMPAJRyMhIvYh1m9vW+hO2N54GvSPRXFXEHl43b5tfWUnzfp+
+	 487IiINX7nsgmJnCxbNyQlLPLHXUWxOf6LQznH91oO8p5I183WhLVnWkOp9mdAXP4/
+	 M8leetcaQNyoqDINQgDqLKnD8PkPt1DkFqNeanahes+/fh0GtbXtZSond2UPP6i8tH
+	 Y00l2W1AvGRTjpCsu0ENrgmHYo8k3pgEMnqPrupYjUEE8K/W2EvVUSrV7YE8kQXDL5
+	 94Oq6zN5XB92GT6KfvXd8jhqpIMJxcFMkJcf+wVo/GacWDKbocGD2sZSJd5XYQsNn/
+	 HJis9ii9ejWxQ==
+Date: Wed, 30 Dec 2026 18:32:16 +0100
+From: Christian Brauner <brauner@kernel.org>
+To: Shawn Shao <shawnq1@163.com>
+Cc: viro@zeniv.linux.org.uk, ptikhomirov@virtuozzo.com, 
+	alexander@mihalicyn.com, jack@suse.cz, linux-kernel@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] fs: require mount authority for restricted fsmount
+Message-ID: <20261230-empfehlen-nervt-eskapaden-517439fd3030@brauner>
+References: <20261228140626.3605826-1-shawnq1@163.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,31 +57,25 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
-Date: Wed, 30 Dec 2026 19:30:21 +0200
-Message-ID: <179865182113.70172.4932309489828455361@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261228140626.3605826-1-shawnq1@163.com>
 
-Hi Yuansheng,
+On Mon, Dec 28, 2026 at 02:06:26PM +0000, Shawn Shao wrote:
+> fsmount(FSMOUNT_NAMESPACE) checks mount authority in the caller's user
+> namespace but skips may_mount(). For filesystems marked
+> FS_USERNS_MOUNT_RESTRICTED, fsmount() then calls mount_too_revealing(),
+> which relies on may_mount() having checked authority in the mount
+> namespace. A caller can otherwise create a fresh procfs or sysfs mount
+> without the required authority in that namespace.
+> 
+> Require may_mount() for namespace mounts of restricted filesystems. Other
+> FSMOUNT_NAMESPACE mounts keep their existing permission checks.
+> 
+> Fixes: 5e8969bd1927 ("mount: add FSMOUNT_NAMESPACE")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Shawn Shao <shawnq1@163.com>
+> ---
 
-Thanks for the fix.
-
-> +	if (ctx->va_range[HL_VA_RANGE_TYPE_HOST_HUGE] ==
-> +	    ctx->va_range[HL_VA_RANGE_TYPE_HOST])
-> +		ctx->va_range[HL_VA_RANGE_TYPE_HOST_HUGE] = NULL;
-
-Comparing the pointers looks right to me. If HOST init fails,
-we still have two separate allocations even when the device
-uses a single range for both page sizes.
-
-I tested that case in QEMU with a mock context. I also tried
-failing DRAM init with shared and separate host ranges.
-No KASAN reports.
-
-I haven't tested this on physical hardware, but given
-the scope of the change, I don't see that as a blocker.
-
-Reviewed-by: Konstantin Sinyuk <ksinyuk@kernel.org>
-
-Thanks,
-Konstantin
+Fix already exists in vfs.fixes and this is the wrong way to fix this.
+Thanks.
