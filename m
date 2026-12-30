@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.28
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798621779;
-	b=kAOpqr3pzcwWEtPevEpFMajJz3N6MtKmPOvOBgCg194WmHQkwffiJtpWCAeTTMoaO3Re
-	 Jj+jPjBheyZhutpQb+8ecBtQWXiVoT0ucbo9ioUQk/+uqnuT1fs0AXKhX3hMRdrn5ZBiF
-	 BfzUEgQ8zDMcJ/trT9IosrKBCZ596tmiCoOPsmWJk6xeMknqTV2s9Pyfo20mqPT1D1VOd
-	 J9RDzwV3k8NVM5Eu6ZhafPnjpqnJMHlpWJ0f19/krHgXp2VVfne+ApUUo6xj5kRmmG0ON
-	 xjkB8cDoQAXAomVTAY3tKPREGKD6Rqr2hU8GuoJDWfc29n2x9/U6GO1wBz0fJhDEu4Q==
+	t=1798621853;
+	b=tisFImkvAGmUuhaq2DFLf7a3tKm6k9OZS9SdI9BzDM/DWyQY/VaHQinOgD2eHoWiRwme
+	 hJa1ZcKNGcXbduYWxP47/XkeSJstgYYqfsg+SQJaIPlXgAD0YgPGMr+7WdzKWT2CGjaj5
+	 1fantaWTzGddfAhVBZ1ih1whAvWULZbkVgWj4jHKBQZMPy99owFwR4mA8fxHZqJmBno6s
+	 plr01KRbhdFbajhGYOLzucyZVM8YCjc+2smTS3FFLxBk9NK3wSSF1KN5rRLV6ItyY2eWx
+	 RXtgEXrt2xGtypUxNBgGovghvljY4a9qM80OA5mtc3sEUCpCNRsFufgAciYbeEgACkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798621779;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=8vLuLRYgptbdYxt9W9r+rdTzK23JoCzbDzGLu/hl/B0=;
-	b=u+/P5FjrB1zhe/rBh89BYyw8Os8WLEFG6KQM0+aMrwcohJUOXbSk3W0sJITacNYrd5sO
-	 ZxKDhcVao//xnGCwtUCISGPxzdBb+6JGLz+aTCyrvZRlL8oRMRjDFmgvb8+MJ6wtoKDPY
-	 irj+wrAvAXvKmdCECdWs0DZeQeEtM/7WgcMiawoEdw5bG1b9ndwfMDQQ412e2Yyl4xzcF
-	 zhRrKSiZ4tvBqU3bbxPZDCyrBCfRihwRiXw2IyPVWTBzLAj9IaWEM1qtaT0eREFvGVRON
-	 ++x36B8jEud7w6nrbOxQx+25Zvbu89O4VcwhiEa5CHB8eGfU8DDLMHj5yikI2OxjMYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798621853;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=BaHPEFoUuyuffAlBL73R9Pm6xVwIVxSHdVxzSGVgO+I=;
+	b=F6rfj1UPwZ9Ouo9pchjvbSinpojgz99U9XqT/MBVJZHrT9TetJc568P/JNAePasnTAhs
+	 ezH/8kuEVRL7c6Mkojtvz+khKwWUgk06BKEd2bnsJ3NnHGNjEi6hRLB6CRofNbcGjxyfz
+	 ixL6K40HaPDiiTqrcDkOZ9qn7XuK497yySNnUW8A27B3QRi2MsWBUU6Sore2A/JHQLwv7
+	 dTph+LE+E8jAAHv7sxF+4uvbDKTbPUcoqbyJ4+XQC1Jt9RfVnqSqGT+yKd2/lzXMR3wLz
+	 SatojQi0EY4bd1gurzD7JpZKjQOdFP6qSZkrqRwnOOIhnfFFFWKOZ3V+TW9yrPW3VhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UH0Z0GcN;
-	arc=none smtp.remote-ip=95.215.58.28
-Received: from out-28.mta1.migadu.com (out-28.mta1.migadu.com [95.215.58.28])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cAE8pOhu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B48AB606A31F
-	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 09:09:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B48AB606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93E43606A682;
+	Wed, 30 Dec 2026 09:10:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UH0Z0GcN
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=IMe9c/CypjTlyiucH7Frb5Gl3NSK9+qzNo9cFzOAMUE=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798621775; v=1; x=1799226575;
- b=UH0Z0GcNriiKqAq+nn7OrjzE8V3ya3ATKmD2qL5pHqBmga5zlvo50RFyvy24GtlT5qVUbdn6
- JYQ9SombpSDGGFP8crLarsJoxwCYIDuISDsDFdjanM9jZ1Zwn2tvAVRn6UWMrHAVSp4qqLutdPn
- J0ynVuaw73DvIW38O0fjXuSg=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 2ea87c39772f475a;
-	Wed, 30 Dec 2026 09:09:35 +0000
-X-Mizu-Trace-ID: 2ea87c39772f475a
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <8dd363a1-4b85-4033-b9f9-1ef0c0ea76ff@linux.dev>
-Date: Wed, 30 Dec 2026 17:09:27 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cAE8pOhu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C0EF1F000D9;
+	Wed, 30 Dec 2026 09:10:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798621853;
+	bh=BaHPEFoUuyuffAlBL73R9Pm6xVwIVxSHdVxzSGVgO+I=;
+	h=From:To:Cc:Subject:Date;
+	b=cAE8pOhu2rPU0PcgzRxLWZ/P/h+XHAR7tcF+VwrtVOzdGNA8952aRWAaJS+fgneFQ
+	 7cjkTh8NO7BkG9yBNMmIU0Yw484ZdUJcvwTetzSy1fYGUyU1knTOyx9rV7PYkmtWGM
+	 j5o08KXhahVAwQIVwxUaZJghDEZhy5k8myTEUTqwTPagIfC9fOxJ4QOL90ZgjO4opm
+	 lUih/mH9VP90pw2dUGcmo1kyr5QlBNrRMOcRaiHgTu4TVNs+1Hk2RN9S9nM5GGdVeJ
+	 x449cJ9u+Om/p1k+jGuledFDOkz99v8lrlCGAwOflOcqiLJG3TpIv2x9Vy9GKY0cCQ
+	 gIoouORcG0Eyw==
+From: Chao Yu <chao@kernel.org>
+To: jaegeuk@kernel.org
+Cc: linux-f2fs-devel@lists.sourceforge.net,
+	linux-kernel@vger.kernel.org,
+	Chao Yu <chao@kernel.org>,
+	stable@vger.kernel.org
+Subject: [PATCH] f2fs: truncate cached xattr node in f2fs_recover_xattr_data()
+Date: Wed, 30 Dec 2026 09:10:45 +0000
+Message-ID: <20261230091044.3116306-2-chao@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,56 +58,60 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v2 0/2] ppp: fix two multilink reassembly bugs
-To: james@jamessawyer.co.uk, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Paul Mackerras <paulus@ozlabs.org>
-Cc: linux-ppp@vger.kernel.org, netdev@vger.kernel.org,
- stable@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>,
- James Carlson <carlsonj@workingcode.com>
-References: <20261229-ppp-mp-v2-0-1c8347fdf5d7@jamessawyer.co.uk>
-From: Qingfang Deng <qingfang.deng@linux.dev>
-In-Reply-To: <20261229-ppp-mp-v2-0-1c8347fdf5d7@jamessawyer.co.uk>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hi,
+From: Chao Yu <chao@kernel.org>
 
-On 2026/12/29 22:43, James Sawyer via B4 Relay wrote:
-> Patch 1 fixes a kernel panic when a multilink fragment arrives in an outer
-> packet that was reassembled by IP defragmentation. Patch 2 fixes a
-> use-after-free that Sashiko found while reviewing v1.
->
-> Tested on v7.4 with KASAN, using network namespaces in one VM. Fragment
-> list support was turned off on the outgoing veth device, because veth has
-> it and physical NICs generally do not. PPTP and L2TPv3 use the same
-> receive path but were not tested.
->
-> The PPP peer can trigger both bugs. The reproducers are available to
-> maintainers on request.
->
-> ---
-> Changes in v2:
-> - Patch 1: move the check after the test for old sequence numbers, and
->    skip frames that hold a complete packet (Sashiko).
-> - Patch 1: unclone or linearize, not both, and unclone only first
->    fragments (Sashiko).
-> - Patch 2: new, for a use-after-free that was there before (Sashiko).
-> - Link to v1: https://patch.msgid.link/20261224-ppp-mp-v1-1-87254b45932a@jamessawyer.co.uk
->
-> ---
-> James Sawyer (2):
->        ppp: do not overwrite the frag_list of multilink fragments
->        ppp: fix use-after-free of the multilink queue head
->
->   drivers/net/ppp/ppp_generic.c | 16 ++++++++++++++++
->   1 file changed, 16 insertions(+)
+During roll-forward recovery, f2fs_recover_xattr_data() invalidates
+prev_xnid by setting its NAT block address to NULL_ADDR, but never
+drops its cached node entry from NODE_CACHE(sbi) or clears
+i_xattr_nid.
 
-I don't think PPP Multilink has any active Linux users these days, as it 
-was designed for slow serial links, not for modern networks.
+If the same inode has multiple fsynced xattr node blocks to recover
+after sudden power-off, the first f2fs_recover_xattr_data() call
+allocates X1 and marks its node cache dirty, and the second call sets
+NAT[X1] to NULL_ADDR while leaving the dirty entry in NODE_CACHE(sbi):
 
-Given that it's outdated, unmaintained, and flawed, I'll consider 
-removing it sometime later.
+  - f2fs_recover_fsync_data
+   - recover_data
+    - do_recover_data            (xattr dnode #1)
+     - f2fs_recover_xattr_data
+      - f2fs_new_node_cache      (alloc X1, i_xattr_nid = X1)
+      - f2fs_mark_cache_dirty    (X1 dirty in NODE_CACHE)
+    - do_recover_data            (xattr dnode #2, same inode)
+     - f2fs_recover_xattr_data   (prev_xnid = X1)
+      - set_node_addr            (NAT[X1] = NULL_ADDR)
+      : X1 stays dirty in NODE_CACHE
+   - f2fs_write_checkpoint
+    - block_operations
+     - f2fs_writeback_node_caches
+      - __write_node_cache(X1)   (sees ni.blk_addr == NULL_ADDR)
+
+Drop the old xattr node cache entry with f2fs_truncate_node_caches()
+and clear i_xattr_nid via f2fs_i_xnid_write(inode, 0) after
+invalidating its NAT entry, matching f2fs_recover_inline_xattr().
+
+Cc: stable@vger.kernel.org
+Fixes: d260081ccf37 ("f2fs: change recovery policy of xattr node block")
+Signed-off-by: Chao Yu <chao@kernel.org>
+---
+ fs/f2fs/node.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/fs/f2fs/node.c b/fs/f2fs/node.c
+index d49ea1fbb326..3559244ce2f8 100644
+--- a/fs/f2fs/node.c
++++ b/fs/f2fs/node.c
+@@ -2909,6 +2909,9 @@ int f2fs_recover_xattr_data(struct inode *inode, struct f2fs_cached_block *entry
+ 	f2fs_invalidate_blocks(sbi, ni.blk_addr, 1);
+ 	dec_valid_node_count(sbi, inode, false);
+ 	set_node_addr(sbi, &ni, NULL_ADDR, false);
++	/* drop the cached xattr node, which may be dirty */
++	f2fs_truncate_node_caches(sbi, prev_xnid, 1);
++	f2fs_i_xnid_write(inode, 0);
+ 
+ recover_xnid:
+ 	/* 2: update xattr nid in inode */
+-- 
+2.49.0
 
