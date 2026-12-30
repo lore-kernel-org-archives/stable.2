@@ -1,79 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798622656;
-	b=SYI67D/AG+5OL9tbqqJ1ZX8zvsuHEfExHPpbfZuS9Bn/hNxLLN9C7KDqV+Dcn9b6wDAc
-	 Xb9loizzcGyweC1jos0TRt+234CT03dLZBeuBSfr81I50aiyyMsVnqDP1XIitxO3SyGsA
-	 UId5yPRh8RF3AhEKfoyOWumEJAjznij1fOIFZtAOczvuQwwslGa5cs62ZKjh31HTuosv4
-	 VXe9cgJ1D8gJx4dZh326FhNYZTWSF0UNjJGPNYRZMft4kLqM1+lSu6G8AOFFnuG7/r+Og
-	 YOkVyXMiX4+UPHwwdqNSBLZvph4089Ec5j9CG5HW85htzW+SD+om6StYF7TwBcc45qg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798622656;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=4vUrhScmwun/Lf6lD0yhcJmlLpH9mIMX/r/PWCrdywI=;
-	b=t70YBQlRR8zWetjNdeS8uAXvigl+xil2k6/RLd5g3stoQbkasvjUbqkn5Poxh9tquWDW
-	 6FEbUri1zxM2jTtk4A1HAtEAIFV735IhdWZURKaqySB1NZwPgNsaXcqtIwthakGeXe7cG
-	 37xj7nvvGkLspJILtI2hGb4VYRO0fCuX4nCN+MT5cou4ONJF6Ieu7Smo8dT2ez38dkKhO
-	 a61bF3fYfs91dnyDqy0rtQ69AIgXJJBONWUJyAkSHQQXecTp0Vjfu9dfagNDnV2FMGMv0
-	 YLdEwG4uUBwPihEqys8Hj9gxEffBZh1J+D3GKeIzfRORCrMx5kq5tkfBf6zh2lIlR1Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D1AywjSm;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8D7E606A31F;
-	Wed, 30 Dec 2026 09:24:15 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D1AywjSm
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798622655;
-	b=xSbnq3tqC+RXfZyIwrDrhMtCom2ThVsOCC7NWyJMdqyEm1GiyWhkdY8+dE61jOudjcZJ
-	 XVQWbURHw+aV/QkTZ/IIaUXh1iTiOd6FPioNLf9D/ajHcbrM+W684l9DUBREeRR8MdJ/4
-	 rMnSgBkSih/AIJevP5yuarjgrYgeu4c3nvl6Q9qQOyqmiEjPS6IvtRiaJnXj2PFEZwHxC
-	 5+EVjDSixZW4xG9lU09vkVUjLdUddw493g9o55F+P3NOE2xBQb8eFkRac8HE1WDxieQtQ
-	 y4tIdYvnu7yLr3Vsn9Tz6IMU8bWT6KiqIIIAu0D5MWlMXOA5kV0Ktq+1XO+Psb2sPRA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798622655;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=4vUrhScmwun/Lf6lD0yhcJmlLpH9mIMX/r/PWCrdywI=;
-	b=xkUZdjxfAdhWEGF6jX+pLmMztNd9xetQLwWB7HhSm9HarRGs2sl+ONhmmv07ikBSt120
-	 f7KqD162Di7hznzOZIcFcGvu6Lot7BZ4yb9WfpsO8PiHch7m/1QHH5KvUDHYeLzanGLof
-	 7vZZK668vre9KlfWRcPMSV7Qvfx6d39YVFQ6YYwN/5eNDzoYtwGfDgQQRTTzHFaLHMieC
-	 dh+iECxrmegwfRYqb03prerUZnnq1RocjHkTWYx+KEZWRBRmbd9becarZuDybv9kNCW+K
-	 fDxUJhBz3tBmTpp5w0GbYEE5uWtEmcYlvJCEQahsXkvAjFEZYTPCQNUWa2Ie35rkeCw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798622766;
+	b=i4Jw3aqL3GsLJZNSAkCW9mIeb6QfC2EZ5Qjp0tAGJbr0cd2ClaUOlvpmP/whMQ/eoVw8
+	 xHtnSA/PNb8b8ad5xD6523la/FjmORP1Uqiil8W7MWGnafQWag35nLGr8zetiI+w2Wzx6
+	 RxvhCVSA+H7y4qxbDntS2RTVWOCqWksUxPCosKB17ywEfqrjCA8s66RKozMAHLgCS29UH
+	 5E+yrOuXG7xKkhrtJCx7erlKjNuFanGWtwJQjcSx++HAENXBkT5UIHy7ZJIh0YgBaUD9Z
+	 37voMGu5GyErBjGPImTL3IHlzJuwlh5vB0apdkw1c0Zyy+ti6uhGzzPYet7PprnF9uQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798622766;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=D1/DJbQi2XlrAFehR1q0GHK2XVmKDWZQMOPy4dNZcZY=;
+	b=nuRNK+54SgQoyXKXFVSx2XLMFV47h4/4sjoJP9/H4dwxXw3uIfotUxCU7nlhtNiAVl+b
+	 YsTagREtUz+DuWBOz+IBJ68LZ+USZUVQYwLYaqDLo5tpABvfAyNvoarxpCpSRTpLAXiRk
+	 RfzYhH4W5QmpS/4eUpJSt4mvzz0oZWNzbWGCT2d2TGKaym8WDEgoj4UvJOQx/s5cuq19M
+	 QIDmZb+ejjWpMu97JWfvTLQNIUHlHfcjQXfrYHbAFGTAG1W9SmmOIuv9NhFQQbHhTJP+h
+	 IAdSM+ttclcBf2VTueptKa40g4D5KCfA0sYxlbCsMnOBX0DHknyx+ebhkBja7xJYXdw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qRotAvUQ;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3687B1F000DA;
-	Wed, 30 Dec 2026 09:24:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798622655;
-	bh=4vUrhScmwun/Lf6lD0yhcJmlLpH9mIMX/r/PWCrdywI=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=D1AywjSmEB89GT1i4BUmGZeS1lAcPq4Kqdow3V5fpcTnUDFqwyieeGqGZ8s0e6If6
-	 txEdvE5OXtABXlMM5akPwbsvImTXKb9fPvxx9MZ6RVTcnOmNQC4Dtj8lDZqf7AB1oc
-	 y2J80B38ZrHAvkYwNzzbp6LE3HCUVTC/dDjAH7Q9AFLt3cDphLJoKWhTyZxOGliWfz
-	 qLsm2JS/ONH/h9Epvflvg8ajlbasf2K8rlyGnb6FUGMZNu8fq/zB4H9/xL/HRIu+5v
-	 LgtogBW7mwBYUrPMQwxcIZQWEd0rg52y+521betOisimrjgFFRsXMQG0pKt7F7Ky5f
-	 EIvbweGclincw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 902ED58A7B;
-	Wed, 30 Dec 2026 09:24:14 +0000 (UTC)
-From: Shahak Morag via B4 Relay <devnull+smorag.akamai.com@kernel.org>
-Date: Wed, 30 Dec 2026 11:24:13 +0200
-Subject: [PATCH] fbcon: fix growing the consoles from another console than
- the first
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D80AE606A689
+	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 09:26:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D80AE606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qRotAvUQ
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38d03109f4cso2718056eec.0
+        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 01:26:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798622765; x=1799227565; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=D1/DJbQi2XlrAFehR1q0GHK2XVmKDWZQMOPy4dNZcZY=;
+        b=qRotAvUQYFDpHRGWkYdsko48pRocdBq9jHILe6i+n7MTHYvBqLGuOeIaLjJshtbz1/
+         g47KdjH2SYhpfp6Vrnj8ZaZ4QkGeLC7VN0XUL9UvwM30h5eiVtP7xjLNnWWGwO/GvVjA
+         6rsiuP7bVhC0jhSRdJ0jKZQC594tHPTZYR3vDTn+9YCW7NUO1l1tXXs1fgQk7t9q76MY
+         Yjbhj8I0wxsePqntHwI2jTwKNNh6ErgjWMUuJROlR9pf8LDGjc/fm/dkNmQLRM+gO9cD
+         a2pnkcJl2RPSp3ePtPF7U1Eyv/X7KC8P1hl4t0/OJxxt2J7vR76lm3+xUFN9y1nQZNH2
+         sASw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798622765; x=1799227565;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=D1/DJbQi2XlrAFehR1q0GHK2XVmKDWZQMOPy4dNZcZY=;
+        b=LLPDAfe0TVXOMOed7qsx5x2HNnDM4RNBqTF9zKDvBwNSArInU1pJG6XDCtq+GQYEXC
+         /1QkZAXvUGHTwnVkPzSKc2pF2a10vSL1UmxjdcaNkTgTVxh3hnWn7zuqMA09IXzxguta
+         uNz43GcUIid6UZHbpmiUMi0OhrSnHq7b71Gp2Xyo6VIW+4HH0owCuZDKORQcwALP953J
+         OJtqI8W2YYNhthIEYK2sRfodPjxJ0Sk8p7BotHcwvMp6TZJ21iFdLidDNDSE1XN0CsHc
+         DKNe3RB1n9gY7bymq9Oz1QCy+gNJO0XQM7Bq+B4vJsEBrwh/e4G/Ows+oX3MyQEwjhOY
+         Q+NQ==
+X-Forwarded-Encrypted: i=1; AL+hErG05N7qI8qXiDKEYVmhCJtYFh3ACqwewuop+s5IC+KakQfdOvZ1A9xgHyMQ1x4lnl10E+koiVk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEZzOcR4yy4b9g3t6DrHgZ5sPJ8P5lV2txIVtcxdcZ5ZCYzLl1B
+	zxBAV0Rf0f/zOi5CY4DXjYTviUY7wzPDPHOPGjJ4HARv2Xv/doAuJj/k
+X-Gm-Gg: AZFdTZdcOIoitLI0mnUvh5Du02nWcuXZ7akf6/t4GDZGjSYK2EdGSBpEwLjs+FfE126
+	cXpUhQxwPrDMM1SyN6esyVj3Rh61T4ffV+J0N/P13kI6d6a/CqrxWTdO8e5ogYm5ESKVV785/1H
+	QijmF72taLKtesFYX8ILSge8FQPzoMjs+jghVMEaD1U42OYToEgeyQ5NXN9S8Hgjfy4aHOYRvkZ
+	MWLrvcK/L/vXnnFEJ1POPM6MalU6naZnpWSeYfcMiNKsltZ03TisP+P8KDXbzNZiIpUy7PX0eFO
+	RV9FET6lsHtIM7CXBi+aouqGjMSf5gPvvAtAPXq0x40aUvm7QNsKmB4Hq6ygADUpo5nVf2G1xi0
+	bQQGqqg8uSqPHxn/ym1RQPEYRmnP4nvjDBN6zuMqi8MS0j3IzAUbADKDegWCp6hxWpk3XJ1wSIw
+	Grq671QtJwRrIFTSGvVszo/lCTEfkq39aI5tHPkQxzxCdcBXwjF/mtElaHZ9emUkOE5+Bshy5vj
+	d41YSm4eLWxocQPDRIYK8s/f1jY2FTe0egeodK42x6skHM0HpdiXldA+VneaebFH0jfyWIqV4Zk
+	+aUDNwa1wX2/HPlPr2awR2UDtgLDS55nMSe8UbReryKftuMHPbizd9w/PpSJJSMR4wOf/hpp/K3
+	pHrKPrXJlGj2rDV6gPihgbYNCCWwwr5yJMc5Ntf0Obc2CVePDtD7F3J9PNzjjXTIclcO1P5/1dz
+	qboCqfS8PW61+alKpH6Gmv/EkdOsL4XlLBDqXfWcVx8w==
+X-Received: by 2002:a05:7301:9f04:b0:386:9f4c:e07f with SMTP id 5a478bee46e88-38b1829e054mr37093072eec.14.1798622764849;
+        Wed, 30 Dec 2026 01:26:04 -0800 (PST)
+Received: from mini.taild15e12.ts.net ([2804:14c:55:497e:a5e1:a65:ffbb:b3fa])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d38c24c0asm43234505eec.18.2026.12.30.01.25.58
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 30 Dec 2026 01:26:04 -0800 (PST)
+From: Gabriel Rondon <grondon@gmail.com>
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Maxwell Doose <m32285159@gmail.com>,
+	linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Stepan Ionichev <sozdayvek@gmail.com>,
+	Yash Suthar <yashsuthar983@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v5 2/3] iio: accel: bmc150: take the lock before checking ev_enable_state
+Date: Wed, 30 Dec 2026 06:20:47 -0300
+Message-ID: <20261230092048.59286-3-grondon@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261230092048.59286-1-grondon@gmail.com>
+References: <20261230092048.59286-1-grondon@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,150 +106,48 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261230-p-32-v1-1-64799f558a57@akamai.com>
-X-B4-Tracking: v=1; b=H4sIALzNNGsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDI2MD3QJdYyNdQ0MDEzMLi2RL8zRzJaDSgqLUtMwKsDHRsRB+cWlSVmp
- yCUivUm0tAAdGBRRoAAAA
-X-Change-ID: 20261230-p-32-1104688c97f7
-To: Helge Deller <deller@gmx.de>, Thomas Zimmermann <tzimmermann@suse.de>, 
- Simona Vetter <simona@ffwll.ch>, Arad Cohen <arcohen@akamai.com>
-Cc: dri-devel@lists.freedesktop.org, linux-fbdev@vger.kernel.org, 
- stable@vger.kernel.org, Shahak Morag <smorag@akamai.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798622652; l=5127;
- i=smorag@akamai.com; s=20261228; h=from:subject:message-id;
- bh=EW+pgaKC3OrzlQBh7al+h3L+TxWaUKFCmdcP5G1TU3w=;
- b=ds0/NRN9jVLaKRnDJJAeHv63cKq4BEh90fyZ4nwLeYCk6KLN66PRRQ0x1I0nRcX4MOn5Ftonn
- bBoDbbkUhwsA+EeEj6RLqtp3Xb4ovJj8WcQ08UpjD7xZkBXnVPtQVgq
-X-Developer-Key: i=smorag@akamai.com; a=ed25519;
- pk=q1prGq9QL1BKPmff6tqQEAiGPqJMbq6axbIXMryVotQ=
-X-Endpoint-Received: by B4 Relay for smorag@akamai.com/20261228 with
- auth_id=2027
-X-Original-From: Shahak Morag <smorag@akamai.com>
-Reply-To: smorag@akamai.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Shahak Morag <smorag@akamai.com>
+bmc150_accel_write_event_config() compares the requested state against
+data->ev_enable_state before acquiring data->mutex. Each axis has its own
+event enable attribute, but all of them share ev_enable_state, so two
+concurrent writes of the same value can both pass the check and then both
+call bmc150_accel_set_interrupt(), which counts users.
 
-Commit 325077081703 ("fbcon: do not grow the text grid beyond the active
-video mode") rejects a grid that does not fit in the active mode.
-VT_RESIZE and VT_RESIZEX resize all consoles and stop at the first
-error. If another console than the first one is visible, a hidden
-console comes first. Its new grid does not fit in the old mode, so the
-ioctl now fails with -EINVAL before the mode is changed.
+After two such enables the count is 2 while ev_enable_state is 1. The next
+disable only drops the count to 1 and clears ev_enable_state, further
+disables return early, and the interrupt is left enabled.
 
-Before that commit the ioctl worked, but the hidden console remembered
-the old mode, and switching to it set the old mode again with a grid
-that was too large for it.
+Do the check with the lock held.
 
-Ask the driver for the new mode with FB_ACTIVATE_TEST before anything is
-changed, and reject the resize if the driver refuses the mode or if the
-grid does not fit in what the driver makes of it. Let a hidden console
-remember the new mode, which fbcon_switch() then sets when the console
-gets visible. For a hidden console also use its own rotation and not the
-one of the visible console. A visible console is still checked against
-the mode that is really set.
-
-The regression was found by the Sashiko review of that commit. This fix
-was written with AI assistance.
-
-Fixes: 325077081703 ("fbcon: do not grow the text grid beyond the active video mode")
+Fixes: 3e825ec98d36 ("iio: bmc150: introduce bmc150_accel_interrupt")
 Cc: stable@vger.kernel.org
-Co-developed-by: Arad Cohen <arcohen@akamai.com>
-Signed-off-by: Arad Cohen <arcohen@akamai.com>
-Signed-off-by: Shahak Morag <smorag@akamai.com>
+Signed-off-by: Gabriel Rondon <grondon@gmail.com>
 ---
-Tested on linux-next 20261221 (x86_64, KASAN, QEMU/KVM) with vfb, not
-rotated and rotated by 90 degrees: VT_RESIZE from tty2 to a larger mode
-works again, tty1 and tty2 both get the new mode, a grid that is too
-large is refused, and the out-of-bounds write that the first commit
-fixes does not come back. Not tested on real hardware.
+ drivers/iio/accel/bmc150-accel-core.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-Helge, this is on top of your for-next branch. If you prefer to drop
-325077081703, I can send both as one patch.
----
- drivers/video/fbdev/core/fbcon.c | 41 +++++++++++++++++++++++++---------------
- 1 file changed, 26 insertions(+), 15 deletions(-)
-
-diff --git a/drivers/video/fbdev/core/fbcon.c b/drivers/video/fbdev/core/fbcon.c
-index 1597394af5c8..fa4c49a680ec 100644
---- a/drivers/video/fbdev/core/fbcon.c
-+++ b/drivers/video/fbdev/core/fbcon.c
-@@ -2114,6 +2114,8 @@ static int fbcon_resize(struct vc_data *vc, unsigned int width,
- 	struct fbcon_display *p = &fb_display[vc->vc_num];
- 	struct fb_var_screeninfo var = info->var;
- 	int x_diff, y_diff, virt_w, virt_h, virt_fw, virt_fh;
-+	bool visible = con_is_visible(vc);
-+	int rotate = visible ? par->rotate : fbcon_display_rotation(info, p);
+diff --git a/drivers/iio/accel/bmc150-accel-core.c b/drivers/iio/accel/bmc150-accel-core.c
+index bd8fe1f..91642c4 100644
+--- a/drivers/iio/accel/bmc150-accel-core.c
++++ b/drivers/iio/accel/bmc150-accel-core.c
+@@ -807,11 +807,13 @@ static int bmc150_accel_write_event_config(struct iio_dev *indio_dev,
+ 	struct bmc150_accel_data *data = iio_priv(indio_dev);
+ 	int ret;
  
- 	if (font_data_size(p->fontdata)) {
- 		unsigned int size = vc_font_size(&vc->vc_font);
-@@ -2129,10 +2131,10 @@ static int fbcon_resize(struct vc_data *vc, unsigned int width,
- 			return -EINVAL;
- 	}
+-	if (state == data->ev_enable_state)
+-		return 0;
+-
+ 	mutex_lock(&data->mutex);
  
--	virt_w = FBCON_SWAP(par->rotate, width, height);
--	virt_h = FBCON_SWAP(par->rotate, height, width);
--	virt_fw = FBCON_SWAP(par->rotate, vc->vc_font.width, vc->vc_font.height);
--	virt_fh = FBCON_SWAP(par->rotate, vc->vc_font.height, vc->vc_font.width);
-+	virt_w = FBCON_SWAP(rotate, width, height);
-+	virt_h = FBCON_SWAP(rotate, height, width);
-+	virt_fw = FBCON_SWAP(rotate, vc->vc_font.width, vc->vc_font.height);
-+	virt_fh = FBCON_SWAP(rotate, vc->vc_font.height, vc->vc_font.width);
- 	var.xres = virt_w * virt_fw;
- 	var.yres = virt_h * virt_fh;
- 	x_diff = info->var.xres - var.xres;
-@@ -2151,22 +2153,31 @@ static int fbcon_resize(struct vc_data *vc, unsigned int width,
- 		if (virt_w > var.xres/virt_fw || virt_h > var.yres/virt_fh)
- 			return -EINVAL;
- 
-+		/*
-+		 * The drawing helpers do not clip, so the text grid must never
-+		 * outgrow the mode it is shown in. Ask the driver for the mode
-+		 * before anything is changed; it can refuse or shrink it.
-+		 */
-+		var.activate = FB_ACTIVATE_TEST;
-+		if (fb_set_var(info, &var) ||
-+		    virt_w > var.xres / virt_fw || virt_h > var.yres / virt_fh)
-+			return -EINVAL;
++	if (state == data->ev_enable_state) {
++		mutex_unlock(&data->mutex);
++		return 0;
++	}
 +
- 		pr_debug("resize now %ix%i\n", var.xres, var.yres);
--		if (con_is_visible(vc) && vc->vc_mode == KD_TEXT) {
-+		if (visible && vc->vc_mode == KD_TEXT) {
- 			var.activate = FB_ACTIVATE_NOW |
- 				FB_ACTIVATE_FORCE;
- 			fb_set_var(info, &var);
- 		}
--		/*
--		 * The mode is only changed for a visible text console, and
--		 * fb_set_var() may fail. Never let the text grid outgrow the
--		 * mode that is actually set: the putcs/clear/bmove helpers
--		 * (in particular the rotated ones) do not clip to it.
--		 */
--		if (virt_w > info->var.xres / virt_fw ||
--		    virt_h > info->var.yres / virt_fh)
--			return -EINVAL;
--		var_to_display(p, &info->var, info);
-+		if (visible) {
-+			if (virt_w > info->var.xres / virt_fw ||
-+			    virt_h > info->var.yres / virt_fh)
-+				return -EINVAL;
-+			var_to_display(p, &info->var, info);
-+		} else {
-+			/* fbcon_switch() sets this mode when vc gets visible */
-+			var_to_display(p, &var, info);
-+		}
- 		par->var = info->var;
- 	}
- 	updatescrollmode(p, info, vc);
-
----
-base-commit: 128c08f95455e47b13e11a5535530b3fd99339d2
-change-id: 20261230-p-32-1104688c97f7
-
-Best regards,
---  
-Shahak Morag <smorag@akamai.com>
-
+ 	ret = bmc150_accel_set_interrupt(data, BMC150_ACCEL_INT_ANY_MOTION,
+ 					 state);
+ 	if (ret < 0) {
+-- 
+2.56.1
 
