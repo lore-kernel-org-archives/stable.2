@@ -1,47 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798620751;
-	b=Bo0QtKhx4awUPo7P/20WEPIFYRVoWoWC7KdyPxeuPIwKreQXJDyDSjd82/mfRy1tfYCl
-	 4t3yfvigdiiPY67OnDcZq6e0n7qqPkZBIpPUhHzC20PdBT+pNY3bRiBEdVP0/eSSl3Y0z
-	 sfMLrjClSm51Hh3vcUxb9gy4/j48aRRu7W+ZY3gqgEKuozMQAKxx8XJ9NM6JbgllT8h66
-	 aHJ90Fc+kdiWtBD/wco3YtBpxWuXE+Gp0tZDKrLQYdbfN2ejf7YgluYAZPI/6ix1Rxvhm
-	 upJj2OvsjP5GO4K7u4Vl+KxLRRndHIKam9UKPl/gQBE+bCFZZF5H3iWcVW8iDrS7NRw==
+	t=1798620784;
+	b=P6d4TuEqIrICSlcieexa/rDUwUBNRxKzlUryP0nzFBBLRy/dSD679DGYOoAPBSqvIzS5
+	 v2HjbGUfHc49UIJtkKY0LP+jsf7+TTUMXFPTCu5i126aLQD61yhmE/GGNPffnLIjuE5eP
+	 5eBH2NxdnEaQ7CwY2WZc16Lij5SeseAi6xK3MIhF4gzIRDT+joctFdqNdiQiGp09A4Ixx
+	 D8bvV7aFjAE6N0bKFeHwrpIj7C7ubPRmcy7hO9+xuQeqPxf4JMnDndAek92pPujfB55R7
+	 JZfkHxW9ZX191TjCA6U7RAxGr/BBv9NGnwAJ3aR4WLOKZo/u+9zazNzBTQZa99BKezw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798620751;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=75Phg5PxlTNMi7qsk5lE9Z/DwZ1bFtMftG9qTnPiaRA=;
-	b=eRW2nJM03RkEdMXQT2vahC7kIRLHX6B6wywOemQ8ZjjVC5cQOdLDfoA3bsop+8yVMccU
-	 //Y2UFexeZkn4UDdOhJoiPe+3SNmOdiFV7rVS7s3kv4bc8KoDb0MCAnBACS1H7ocA5poW
-	 3h26fK5Msbm8NyBz0041jnK0m5gN+P+zSb7sBDYtq+Ag7oVIMsXTarGeR4TsIIKpl1R+O
-	 dlE4GJzB3js1pWlodsjOC3d5bUTLcBkjOuKr620dk8O/aBmQN6ltihqAh9+2sFh91WXpt
-	 ItDSAx30BaaITwrXOWpLOblCBVSNE44h1SpnGOxmTTEWvelyjO5phDSSJX1CQggj/CA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798620784;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=qQUbTecyUrYXV8NewXGZ2/qF3TJyz8gbdjWg9V4VEqI=;
+	b=18ElgMpsR52X2AXXZCktA13Rfv5ifNOf+IeoyoxCDrNjRHAeQKTeNWM/e6QzV2d4EOQZ
+	 FWJXy9pwpfezzHz1FHXLCIvk2eRyTCo3teamPsKNb/RCM+DzTAoebl78qxLXfmc4ESnYJ
+	 pRowwxraTzSi9/IWmUZmjASO5g0oEbmn/3b/9flovaRaE/ossV0bGeDYbAmYkmiNnU2VR
+	 /nYrq4FMYPj+1VirvMY7h0AIXI5UPl0IHkdbtaaUg9ZM1fz44h03ywGu4jqWpOuTZQGr2
+	 c3uaAVXuzLcTq9yj4ZysQfDfvLVey+j13/4F8NGdh+UGArladZpWft9NlcCq96DhyBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VLj3B05i;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=dL0CZLRh;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AA18606A31F;
-	Wed, 30 Dec 2026 08:52:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF236606A31F;
+	Wed, 30 Dec 2026 08:53:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF236606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VLj3B05i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BFA9F1F000DA;
-	Wed, 30 Dec 2026 08:52:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798620750;
-	bh=75Phg5PxlTNMi7qsk5lE9Z/DwZ1bFtMftG9qTnPiaRA=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=VLj3B05igK54xi78bWMvBV6hnPKsN5Pap7h3ZKIElUyGwoQSZHqeCPfi/hU804jx+
-	 Eqz8wHI9rsAzNI+lxeJl+sX346Jd3otBj3Yf0wxgDxvUPxAJs9xi9UEK5cKO61gsKc
-	 xmHRadx6i3gyRAPSHo/+Ra4iMzHfByMe6SLLRIdqDl5GCxPt48FwFgWM9e9joKjY36
-	 gAp1rciAB+EvTasUDU3mG87liaPXyOz4aTkocOh56YJx222Mcid13xMrmdLVyKcycy
-	 WQeL0zL8W2kSx/j1vwA3tsJvekCHMmWjepscG6BcUjNyAvcnrg9fZ+YDDRZqEucXxO
-	 IWA65sJW/tOKg==
-Message-ID: <8d8bedd8-156f-487a-b42a-f236d97c8185@kernel.org>
-Date: Wed, 30 Dec 2026 09:52:32 +0100
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=dL0CZLRh
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
+	MIME-Version; bh=qQUbTecyUrYXV8NewXGZ2/qF3TJyz8gbdjWg9V4VEqI=;
+	b=dL0CZLRh7J29mMldQB9SIoJ9BDYvw/dZbTNU91cglFsct4EFjXR3FuPoKfBgCO
+	XWF5Eq+0E25QSogKczOfEhGLfdDCAPJ4HCf9ZYHFQwSHICdmHeOgykCeah+/Ais7
+	omilcLV9RbU6D6cTCU3w/q0nkxONadueO8PdspQY61P4U=
+Received: from NUCI9.lan (unknown [])
+	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wD3fywfxjRrCXMmSQ--.61281S2;
+	Wed, 30 Dec 2026 16:51:44 +0800 (CST)
+From: River Zhou <riverzhou2000@163.com>
+To: maarten.lankhorst@linux.intel.com
+Cc: mripard@kernel.org, tzimmermann@suse.de, airlied@gmail.com,
+ simona@ffwll.ch, robin.clark@oss.qualcomm.com, lumag@kernel.org,
+ abhinav.kumar@linux.dev, jesszhan0024@gmail.com, sean@poorly.run,
+ marijn.suijten@somainline.org, arpith99@gmail.com, hverkuil+cisco@kernel.org,
+ gregkh@linuxfoundation.org, sakari.ailus@linux.intel.com, j@metarealtyinc.ca,
+ i@seaslug.moe, arpit.saini@oss.qualcomm.com, linux-arm-msm@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: [PATCH v4 0/1] drm/atomic-helper: hold modeset locks while resetting
+ modes during resume
+Date: Wed, 30 Dec 2026 16:51:43 +0800
+Message-ID: <179862070322.11628.10402328506565040959@163.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,44 +67,31 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Subject: Re: [PATCH v3] iio: dac: mcp47feb02: fix powerdown state read back at
- probe
-To: Luciano Nery <luciano@lucianonery.dev>, jic23@kernel.org,
- ariana.lazar@microchip.com
-Cc: vidhu.linux@gmail.com, dlechner@baylibre.com, nuno.sa@analog.com,
- andy@kernel.org, linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-References: <20261229231620.428139-1-luciano@lucianonery.dev>
-Content-Language: en-US
-From: Joshua Crofts <crofts@kernel.org>
-In-Reply-To: <20261229231620.428139-1-luciano@lucianonery.dev>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:_____wD3fywfxjRrCXMmSQ--.61281S2
+X-Coremail-Antispam: 1Uf129KBjvdXoWrtw15tFy8AFWUZrWkJw4Dtwb_yoWDCrb_Wr
+	1vqr9rGw1ftrWkKan3Kr42vFy3Kw1j9w1Yk3yfZFWaqa4DtwsI9Fs8A3sYvF17ZrWSyas8
+	ZF9Iyw1aywnYyjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IUnfhL5UUUUU==
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7AChpWs0xiCL1gAA3M
 
-On 30-Dec-26 0:16, Luciano Nery wrote:
-> At probe the driver reads the power-down bits of each channel, but it
-> derives the powerdown flag from the mode index, which is the register
-> value minus one. For a channel that is powered down with 1 kOhm to
-> ground, the default mode, the index is 0, so out_voltageY_powerdown reads
-> 0 although the output is off. This happens when the driver is bound again
-> while the chip keeps its state.
-> 
-> It can also happen on the first probe after power-on. store_eeprom saves
-> the power-down register too, and the datasheet (DS20005375A, section
-> 4.1.1) says that the nonvolatile configuration bits are latched into the
-> volatile ones at power-on. Probe then reads 1 for a channel that was
-> stored while powered down with 1 kOhm to ground.
-> 
-> Use the register value instead.
-> 
-> Fixes: bf394cc80369 ("iio: dac: adding support for Microchip MCP47FEB02")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Luciano Nery <luciano@lucianonery.dev>
-> ---
+This is v4 of the River-authored drm/msm series. The v3 1/2 patch
+("drm/msm/dpu: delete timeout timer when encoder is not busy") is
+withdrawn: it duplicates Jun Nie's patch posted in September 2026, and
+Dmitry Baryshkov's review of that approach indicated it is not correct
+and suggested always deleting the timer in
+dpu_encoder_virt_atomic_disable() and removing frame_done_timeout_ms.
+That fix is left to Jun Nie and Dmitry.
 
-Reviewed-by: Joshua Crofts <crofts@kernel.org>
+This v4 contains only the independent drm_atomic_helper patch. It moves
+drm_mode_config_reset() under the modeset locks in
+drm_atomic_helper_resume() so resume cannot race with atomic commits. The
+commit message now records the Y700 s2idle resume test: the horizontal
+color stripes reproduced on the 6th resume cycle without the change, and
+100 plus 50 resume cycles completed without stripes with it.
 
--- 
-Kind regards,
-Joshua Crofts
+The patch applies to current linux-next and passes checkpatch --strict.
+
+River Zhou (1):
+  drm/atomic-helper: hold modeset locks while resetting modes during resume
+---
 
