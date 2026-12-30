@@ -1,103 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798663121;
-	b=KmQUzRCfQXnbX8X/aX4kIcol4fMHyPTf6EQMZ++JBrB3/rQGdmuax882jBWr+OJLbLAW
-	 c3YgaaXEv5cvy8DRJl4HV5SSSxU87XqgNRettc3IGdAw6/RcJm8s/7JTGiZiNUcBK7cR1
-	 05foRfEViY1mPjMpBRDxklt8rost1E6Deh56ZXY4YWxkghulyDwPV0d1rOWtrlGK+drb1
-	 3SzDzMJ6FpGGPlCoKDbdcqon5KU1+NbPm4PyhQFVEqttCWk8JvzyOgWbejri/N9jXtxQS
-	 wUETowfKtuQHJGMn6eSDZuM9oOGe/DvaVxF4BMHYumKmxhztrEDmyvCf9d717uGz2wA==
+	t=1798663171;
+	b=x7/JrrIBMMvTEK8nttciThRpA6CgNHI5fZN8VRu5CngZiKEQjd4nCqqc8lYWKoRaHCrG
+	 jDv5HQ2kTvIJtNiMXdAIdh6NPw1xnGYU8dCsuOKZRU8SfDe5hzsduqhUVcfs4V30YCXPE
+	 +3Btv5sClTN/CwYpjBjzLLBsKH4bsBDoSYWRKW2hsYzdcUJdRW3HNXgmfgzfTazgs13i0
+	 wh5ZJRNWDOhqlfi4+Q1uojkBSPUkYhZmLUj4CWL60O0PYppTfaBuj8zY2UOJXfFtHjvmD
+	 xTjJedQaEM88EQEohp8Q44qfCWoaozXlND26jyQyX5cQ/FrXCRT6L3JwtYpKWyosNWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798663121;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798663171;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=RVhBCOZSs9TM4vUvt67sigCyBsewE3vVu7Oe3cnmwns=;
-	b=zKIo8OtcfrX4RcDU5P5FXG1vKXnhAGo06rqe+67vstN2HjpVB2bpynQa5NdWiY9BmiQk
-	 YMAKJWvEY+vbZyy9bOgHHyNDYL+14suvcr98lvys+NW/LhVucZr3BxDfidCCUiJgvGYyZ
-	 yscBGYfOXtPyyBzm7R7hgp3CVwAFFQDoUU8A4H8Uxq0Xd4Cq0R5zEqlxFpckcIYVxILux
-	 ME5eGpo9ZYqKbvXgDwqvZYAMCJwYfygUn+rQdWDp1Ss+opDKlpp4IwvS9tbwm0Ab4ZrDs
-	 NwRMQl6hD/grhvQx1HNCKcvYnKgCtBYMCN+FaMEYX29GYbv1bailkqBms4K50eoLIpQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=8ukMIt39J3S/Q37gQ2o8ckeWjJXprHL/TZygd3JWwJc=;
+	b=gJ+TUvpuTU/EumGcyARRQDSRKKQl3vraKQijr1lOb0DhLC7al3vM6sA8H0mOxKC58vAp
+	 9V3FAKkrFHQOp1PrlSqoaCSiz9qKow7QjYgHwKfmwupeCOpTXZgnIoswwBqPv71XPMOlG
+	 FrwmihFdfWlFY68BpUuL/UnA1FsOidTtKn0wgb44ME43/k4l8A2xbaxC3NDu5+9953wU7
+	 1kbIrHtslyTZ9YByy6dSzLSBnuLcXjqt08/Q6XZCzTX9077ZrUOy46VTEVZzf7D1fNAhm
+	 mjB2YmPqYjgb8kL5NqYfx6mCTGKTG217DLDs8odTx+dm8BP8J+E2ptFaoAG5YeMlU5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r+BWzySS;
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	dmarc=pass header.from=edera.dev;
+	spf=pass smtp.mailfrom=edera.dev;
+	dkim=pass header.d=edera.dev header.i=@edera.dev header.a=rsa-sha256 header.s=google header.b=ViFRK6GY;
+	arc=none smtp.remote-ip=209.85.160.175
+Received: from mail-qt1-f175.google.com (mail-qt1-f175.google.com [209.85.160.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4A3A606A684
-	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 20:38:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4A3A606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95388606A31F
+	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 20:39:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95388606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=edera.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=edera.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r+BWzySS
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4f1579078b9so4025222f8f.1
-        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 12:38:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=edera.dev header.i=@edera.dev header.a=rsa-sha256 header.s=google header.b=ViFRK6GY
+Received: by mail-qt1-f175.google.com with SMTP id d75a77b69052e-55f5dd35dd8so75115851cf.2
+        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 12:39:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798663119; x=1799267919; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=RVhBCOZSs9TM4vUvt67sigCyBsewE3vVu7Oe3cnmwns=;
-        b=r+BWzySSdvpwgGTsgbNbQ3Tknis86+XmrDcbSrfzwEx23fUAILISVhjM6PyYkEVZR/
-         yKggZAFduPHcHAgQS011PWpGFY+IvhIwiA3PPZLav+IG9Cr+1DLZP+e0DeW4RQJHM75t
-         o9eGNWNwwARUZutTwlTJQkLJ9miff7zhUz4z+eq2u9mDklwFkFRXClVDm5HxrNZ8aJlq
-         64x/+/TehTRjLg03PXR+A+yXlZB2/+FTRDnWHBTEpr2HNE0srNiCTcKG5DinHpE9xa47
-         QgjRti5QWzwGwi8VudFhJur+WsubKgbUsmtdx4VTjOgcs/UPdiFiD1+vhvWkkOsiBd6N
-         AmAA==
+        d=edera.dev; s=google; t=1798663169; x=1799267969; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=8ukMIt39J3S/Q37gQ2o8ckeWjJXprHL/TZygd3JWwJc=;
+        b=ViFRK6GYi5vFIYhrLZYmtwS6cJY5Di7U2QNdt45rQpV3O7CXxq/qW5YbqdqJDbaXTv
+         qaR1YAGHzA8c9i7cmijenklMhhxzqTO70VRlKzOR+8gBWM6+lB+V8YY8ckbjSaIHufmx
+         AHRbm65uWb47K+Mw2oyWRjRefKVaHz2RsL8rxgFuLCO+SBaaxZv82NtGry6XYqkBkSVK
+         XlEaukFfdvwErytuXmm70MpA0CE9hjrKXc2IbBsC9feT2/URxC0+BlAV/AGMVXnhi5t9
+         iYsHuV2h5KsfederW7gPNvPizzaQ34hK9WJqEBE2HNcLuin7tp3LRbI+o+jTaSejEPl9
+         jIdg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798663119; x=1799267919;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=RVhBCOZSs9TM4vUvt67sigCyBsewE3vVu7Oe3cnmwns=;
-        b=CAvL+B9lE5TcPXw6uwy0yg1a+uqK6F4vGfjBl/pOjY6EUq8CSgiGTAjp9dmTkRqAuN
-         W5ZzhQRU6Bic1PeIr3k/IcO+w6VBySgnOAuG/TxZvPIrOztCZQjF20D+J+f4lbn2XKfq
-         8iVnekqg+g8Fg1xswyBj8HZ9prJZwrXgfT2Y1KybG0ty+Kd0DdbawdyFtZXrWoOpDlyT
-         hQHPPsEyW1eT3H53P1wKBEvFYf5dj09vnSACGSco5BxEgkbn5RWGc6jQ2Nvuqk3uVIry
-         VTixcLDDBMBL+Ed2EUlSQt4CQjGW6rOWehS/7teZuJgBGgIidpPy+RpBAEFprvlcL832
-         u1/Q==
-X-Forwarded-Encrypted: i=1; AL+hErFx8yqXDF2NWO6UiJCmd6oGmbdFbWbaAW5zWp3K463uXiP8kj4MP90jodSshYppaspZzZNe91w=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFjgaZa0qg/AoinAu7jYd+u7GwlGPGihXOvv8IvMFrW5uLdNws4
-	tCOZPV8dEcNpBKqILTF1V33UzErWtAsbIyvB7MuYcyW7XeW1Oa28IlfZ
-X-Gm-Gg: AZFdTZerUPXn80vVZlelDS84ADC6D0NAamLqSlgUCK3wsIJRJcvLIIjP6yQ5tofXie5
-	aYabQPIj0mEiyGZgmH+KJ9I0cP3AxqxKRwECduw5m0cugyRs/+S+OtB6U6aMtZONzWzTqXPNGGM
-	Cyj2gVmrDKXnbdZ36dXrk8BNIJ7icUoz6+gYRzuNGXYK1dgVpcm4J9m411CIErnr9UGvCKzJwER
-	tNAzATv3SQcFu6ppyxwsBsaoWdKIxFVuu4YdJH2JYsYyLlmsPrvqnjnNLmimSM7A5vau2enj061
-	VDDTC/UIimUk4NzTxuvopmbGjTYxdkIldzTBFtUquJ+Z+0AmKr2sm42QF7QIhZLXTasJSWK5M0P
-	/DEgmtzw/Q7yGLh5nDy/uiMJd29a0Fh0560RGdGrszPR6gdxw3LopvhTchvRl+gPFH3+KpuKQJl
-	jSTSBms4zj3hpdJeMpiD4NhtJdFQuxjFYCnR8EdLtL1yXfEam4XwRfvnVk/7i4kxsqRvRYAz5ia
-	+g55rVNXE4bwQhGmsRFucmOSejrh0UXKJC2Afus4qy1zUXPI/kxgUNDkb4aezTRGMFgK7FJ0xvG
-	uOMTrXdlhSNyiLFhaBpKNNuZ4SMTAeGAMmlW4bfj8r7K0EKyPWtPqDIF6JtjhPcvnJwAfCnKa8m
-	mcjgo/kQT9o7NpwBOQX6AgEJcv5fxXvmMcc7aMNWCxXRN1U1kkM1Jhb4FLdZ+9Akgb7h38PxIoX
-	R687vljF6s8J+1LrUPMQBW5v++qQt0/tTGGcyWXLsUOlYK8/GWe5cj2z/Snz0YeG4vNU/qUduqn
-	FaT5XDvNc5fUQ3vUtH2bBO5
-X-Received: by 2002:a05:6000:4a12:b0:4f1:3640:a85b with SMTP id ffacd0b85a97d-4f13640a991mr43672557f8f.39.1798663119025;
-        Wed, 30 Dec 2026 12:38:39 -0800 (PST)
-Received: from localhost.localdomain (dynamic-2a00-1028-8388-a84e-e431-c441-f47f-61a6.ipv6.o2.cz. [2a00:1028:8388:a84e:e431:c441:f47f:61a6])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f16fd8fdc8sm16187844f8f.12.2026.12.30.12.38.38
+        d=1e100.net; s=20260707; t=1798663169; x=1799267969;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=8ukMIt39J3S/Q37gQ2o8ckeWjJXprHL/TZygd3JWwJc=;
+        b=j+lNJMsf73PNdmxe7FfjkBISrzezFJ9YidnL0St85Xt/G0rOH5zhGCWfV3XhlneyiH
+         hUBCmGK+EfffXWJz3RssLkpGvsCINELqyUNY1UC3v7Fl1Y/f0fl/bh+vqEVPV1Usz7Ea
+         Ts56KxJXKJaWCw0CvFHQe3wUK4NVnVBhWOyoCIMdZLcYh0kp5iV22hWm9x7O9ZSNqy54
+         v60L9DSnw/1yXxjbqVv6githEIrT9mSjJvv0FZwXsk+PRL0FQ5XRquQrDrcs9z24GQyk
+         0ezIhiUKiCdHe2BlL4mffLAbtgKK0o7DaU56OufrP1FK0AS46viZwi4qPyzvesG9xIeH
+         lkZA==
+X-Forwarded-Encrypted: i=1; AL+hErHYqAHKysjbv/pHUrRKPHPSo2+6FhGBkVB0JaD8jbQj0f/v9KBk2Al0low746KfGbaZAK7tnyg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFz49EVMcCk6a2laeBQpwhJhVqTR7tVmCy9BbvfXGdM2wQDFHJa
+	mgT4qG0CngN+870iOH5S46FnIniChaR00t4unSdbeMiERM3MgMjWKKJDDDSOJYIaE/M=
+X-Gm-Gg: AZFdTZeZ/3l4IswPMIcFe1+T4y5L2HfjCJXC0qHmug3W77D8MvQ4BpSZj3D9Wtn4Xa9
+	H5kPR8IWeKZlAUr9vCyhGYh16VdtlBcDPIplgI/al5lPi0/eU4Wf7o5y9wU18jsQp6Dpfn62BVS
+	6srqD53ucLs8s+JGa8IAGFEKaS6ZdyDZVKkJ/RaMjb/7jX1znatFAvZga4yHlhEV0HQwgnBXcfK
+	l49i6Oh/JZs7CTUhCrXq+AzVA9sZAfELj/AecVN6MpE7ZmFW0pBfebaMVtTeCC6NJYLp5aJNRlX
+	80Z3S0qizov31/sHl7jlmdk4SlDcVnbepBUtP/StRF0MGDs8lV2DQAvSupA5eMHRCyTXfcbQkLl
+	0htTSyf3ppyMVllvO8rieOBeYFgQclyKQkG37bWFI9rVghyp/qCZcqq6yGKX9U7e+kOp+UtkeCZ
+	+cJe6Ut9t4va3rxZ67Kw9bkUJPHEd7/ISYRPzHWKTkNq1dOTg+EE3ilwPQyrQM+Ss/2a1YYT1Js
+	y01XIH6wNj2x9GE26mrRTeFuT3GYi+A4TkMKm1wGNmxpJ63V66tNnTShYsxYQyikxSPUaw6Uq/1
+	mucA8KSL0D/qCGgdXM5Z/Dte5fhcP5di3KJRXoXQszSDAD3gv5J28f2wMolKV4YaHGQSaJwdYhH
+	70YXL+rDAeNxm
+X-Received: by 2002:ac8:5e52:0:b0:55e:299d:411b with SMTP id d75a77b69052e-5608f47e2b8mr535768501cf.43.1798663169443;
+        Wed, 30 Dec 2026 12:39:29 -0800 (PST)
+Received: from Mac.mynetworksettings.com ([2600:4040:2e8e:1200:1186:5e5a:69b5:2d93])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246edc58a6sm288337016d6.5.2026.12.30.12.39.28
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 30 Dec 2026 12:38:38 -0800 (PST)
-From: Josef Schlehofer <pepe.schlehofer@gmail.com>
-To: Jakub Kicinski <kuba@kernel.org>
-Cc: Madalin Bucur <madalin.bucur@nxp.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	netdev@vger.kernel.org,
+        Wed, 30 Dec 2026 12:39:29 -0800 (PST)
+From: Kavitha Daula <kavi@edera.dev>
+To: Juergen Gross <jgross@suse.com>,
+	Stefano Stabellini <sstabellini@kernel.org>
+Cc: Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>,
+	xen-devel@lists.xenproject.org,
 	linux-kernel@vger.kernel.org,
+	Kavitha Daula <kavi@edera.dev>,
 	stable@vger.kernel.org
-Subject: Re: [PATCH net] net: dpaa: Do not release a channel that was never allocated
-Date: Wed, 30 Dec 2026 21:38:18 +0100
-Message-ID: <20261230203818.2359-1-pepe.schlehofer@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261230113623.41ef51b4@kernel.org>
-References: <20261227201614.42268-1-pepe.schlehofer@gmail.com> <20261230113623.41ef51b4@kernel.org>
+Subject: [PATCH] xen/pciback: fix memory leak when a device is released
+Date: Wed, 30 Dec 2026 15:39:22 -0500
+Message-ID: <20261230203922.50076-1-kavi@edera.dev>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -107,84 +99,66 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello Jakub,
+pcistub_device_release() frees dev_data and clears the device's drvdata
+before it calls xen_pcibk_config_free_dyn_fields() and
+xen_pcibk_config_free_dev(). Both find the config space fields through
+drvdata, so they return without freeing anything, and the fields and
+their data are leaked each time a device is released from pciback.
 
-Please excuse the brevity in the commit message.
+For an e1000e NIC, that is 32 small allocations per release:
 
-On Wed, 30 Dec 2026 11:36:23 -0800, Jakub Kicinski wrote:
-> You tested this against the model of the HW? Is that what you're saying?
+  unreferenced object 0xffff888102c24240 (size 64):
+    backtrace:
+      __kmalloc_cache_noprof+0x304/0x370
+      xen_pcibk_config_add_field_offset+0x31/0xd0 [xen_pciback]
+      xen_pcibk_config_header_add_fields+0x3f/0x110 [xen_pciback]
+      xen_pcibk_config_init_dev+0x1b/0x40 [xen_pciback]
+      pcistub_init_device+0xc0/0x270 [xen_pciback]
+      pcistub_probe+0x1ff/0x2e0 [xen_pciback]
 
-Oh, no, no. I don't have DPAA HW and it was not emulated. I found this
-while digging into the fsl-dpaa1-net [1] package in OpenWrt, which is
-shipped for the generic armsr target (also runnable in QEMU [2]).
+Free the fields before dev_data, as was done before the commit below.
 
-So I tried it in an arm64 QEMU virt machine running Linux 6.18.68, where
-unloading fsl_dpa triggers the following kernel panic:
+Fixes: cd9db80e5257 ("xen/pciback: Support pci_reset_function, aka FLR or D3 support.")
+Cc: stable@vger.kernel.org
+Signed-off-by: Kavitha Daula <kavi@edera.dev>
+---
 
-root@OpenWrt:~# rmmod fsl_dpa
-[   55.151786] Unable to handle kernel access to user memory outside uaccess routines at virtual address 0000000000000000
-[   55.151980] Mem abort info:
-[   55.152191]   ESR = 0x0000000096000044
-[   55.152339]   EC = 0x25: DABT (current EL), IL = 32 bits
-[   55.152580]   SET =
-** replaying previous printk message **
-[   55.152580]   SET = 0, FnV = 0
-[   55.153634]   EA = 0, S1PTW = 0
-[   55.153714]   FSC = 0x04: level 0 translation fault
-[   55.153794] Data abort info:
-[   55.154459]   ISV = 0, ISS = 0x00000044, ISS2 = 0x00000000
-[   55.154539]   CM = 0, WnR = 1, TnD = 0, TagAccess = 0
-[   55.154594]   GCS = 0, Overlay = 0, DirtyBit = 0, Xs = 0
-[   55.154922] user pgtable: 4k pages, 48-bit VAs, pgdp=000000004155b000
-[   55.155047] [0000000000000000] pgd=0800000041f28403, p4d=0800000041f28403, pud=0800000041f22403, pmd=0000000000000000
-[   55.157245] Internal error: Oops: 0000000096000044 [#1]  SMP
-[   55.164689] Modules linked in: pppoe ppp_async nft_flow_offload nft_fib_inet nf_flow_table_inet nf_flow_table pppox ppp_generic nft_reject_ipv6 nft_reject_ipv4 nft_reject_inet nft_reject
-[   55.168030]  nls_iso8859_1 nls_cp437 e1000e i2c_mux_pca954x i2c_mux rtc_rx8025 vmxnet3 vfat fat ptp realtek marvell broadcom bcm7xxx bcm_phy_lib aquantia hwmon crc_itu_t pps_core phylink
-[   55.181327] CPU: 1 UID: 0 PID: 1747 Comm: rmmod Not tainted 6.18.68 #0 NONE
-[   55.182129] Hardware name: QEMU QEMU Virtual Machine, BIOS 2025.02-8+deb13u1 11/08/2025
-[   55.184255] pstate: 80400005 (Nzcv daif +PAN -UAO -TCO -DIT -SSBS BTYPE=--)
-[   55.184969] pc : __pi_memset_generic+0xc8/0x188
-[   55.187484] lr : qman_query_fq_np+0x3c/0x14c
-[   55.187913] sp : ffff80008321bcb0
-[   55.188228] x29: ffff80008321bcb0 x28: ffff0000010fc000 x27: 0000000000000000
-[   55.189100] x26: 0000000000000000 x25: 0000000000000000 x24: 0000000000000000
-[   55.189636] x23: 0000000080000000 x22: 0000ffff8fc4b0a0 x21: ffff80008321bd50
-[   55.189908] x20: ffff80008321bd20 x19: ffff00001fd30f80 x18: 0000000000000000
-[   55.190381] x17: 72643d4d45545359 x16: 000603d23646b4d0 x15: 00000000000002b7
-[   55.190887] x14: 0291e6718a3521ce x13: ffff800080d23738 x12: ffff00001fd33240
-[   55.191151] x11: 0000000000000001 x10: ffff0000018a30c0 x9 : ffff00001fd33240
-[   55.191810] x8 : fffffffffffffff0 x7 : 0000000000000000 x6 : 0000000000000001
-[   55.192823] x5 : fffffdffc005daa0 x4 : 0000000000000000 x3 : 0000000000000188
-[   55.194949] x2 : 0000000000000000 x1 : 0000000000000000 x0 : 0000000000000000
-[   55.197215] Call trace:
-[   55.198678]  __pi_memset_generic+0xc8/0x188 (P)
-[   55.200965]  qpool_cleanup+0x34/0xe0
-[   55.201214]  qman_release_pool+0x18/0x100
-[   55.201533]  cleanup_module+0x24/0x5d0 [fsl_dpa]
-[   55.202275]  __arm64_sys_delete_module+0x18c/0x290
-[   55.203645]  invoke_syscall.constprop.0+0x48/0xc0
-[   55.204420]  do_el0_svc+0x3c/0xc0
-[   55.204829]  el0_svc+0x40/0x170
-[   55.205161]  el0t_64_sync_handler+0xa0/0xe4
-[   55.205516]  el0t_64_sync+0x19c/0x1a0
-[   55.206614] Code: d503201f d503201f d1004108 d1010042 (a9011d07)
-[   55.207621] ---[ end trace 0000000000000000 ]---
-[   56.162264] Kernel panic - not syncing: Oops: Fatal exception
-[   56.163576] SMP: stopping secondary CPUs
-[   56.164804] Kernel Offset: disabled
-[   56.165137] CPU features: 0x080000,00007800,40000001,0400421b
-[   56.165687] Memory Limit: none
-[   57.906162] Rebooting in 3 seconds..
+Notes:
+    Tested on f69035c81d74 as a PV dom0 under Edera's Xen 4.22 tree (in
+    QEMU), binding an emulated e1000e NIC to pciback and releasing it 50
+    times. Without this patch, the number of live small slab objects grows by
+    about 1590 and kmemleak reports the fields. With it, the number stays the
+    same apart from background noise, and kmemleak reports nothing.
 
-That's how it was tested, for the sake of completeness, and you are
-right that I should have made the test scenario more explicit in the
-commit message. Mea culpa.
+ drivers/xen/xen-pciback/pci_stub.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-[1] https://github.com/openwrt/openwrt/blob/396cb9911d3bb5602696c0963861c1ebc3672c72/target/linux/armsr/modules.mk#L128
-[2] https://github.com/openwrt/openwrt/blob/396cb9911d3bb5602696c0963861c1ebc3672c72/target/linux/armsr/README#L8
+diff --git a/drivers/xen/xen-pciback/pci_stub.c b/drivers/xen/xen-pciback/pci_stub.c
+index 9eba7a982..f8f0d141d 100644
+--- a/drivers/xen/xen-pciback/pci_stub.c
++++ b/drivers/xen/xen-pciback/pci_stub.c
+@@ -150,13 +150,13 @@ static void pcistub_device_release(struct kref *kref)
+ 	/* Disable the device */
+ 	xen_pcibk_reset_device(dev);
+ 
+-	kfree(dev_data);
+-	pci_set_drvdata(dev, NULL);
+-
+-	/* Clean-up the device */
++	/* Clean-up the device. Both functions need drvdata. */
+ 	xen_pcibk_config_free_dyn_fields(dev);
+ 	xen_pcibk_config_free_dev(dev);
+ 
++	kfree(dev_data);
++	pci_set_drvdata(dev, NULL);
++
+ 	pci_clear_dev_assigned(dev);
+ 	pci_dev_put(dev);
+ 
 
-Regards,
-Josef
+base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
+-- 
+2.50.1 (Apple Git-155)
+
