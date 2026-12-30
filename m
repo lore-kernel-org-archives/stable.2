@@ -1,52 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.179
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798613163;
-	b=XE8kwqM10oLYYeO+7AfFF6tESF5W2ZqGovMSRPehz+r7ck0c3LpYKwIbLJ2c7vm/7Iod
-	 Ft889iihRI56wMkaiMtRPlEWFQcz+5x4CEEQDkP4ujLDlmWb2KgLA187iQIqdUhq2HdWz
-	 Th3A/GTITNp9jxaJC67avxD5Yu+xTa1LjWEbIVBGIzG5mBTDJO7Ljax+BtePmotG2MWVs
-	 IvWWipFuXfl2BjXFHDjU+n5dbKrdUxigWVXbmC42mqZyVK7VBkQj41F+bW3e25/yEv7C2
-	 ypsG/TkT86mkXabfj0560lfD8w5kJuk/2qYFjTjtRhy7qPv3EYR4YG527KeCSDP3tmw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798613163;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Message-Id:References:In-Reply-To:Subject:Cc:To:From:
-	 Date;
-	bh=NBAYBqZNvadP5tvuSjdLPYYFrQbMbUdQOWoMsoduvG8=;
-	b=0hBsWl/NrtjsBIuJIj0qpFlfImHXEb3u6udfJ/ChZwEupD6wZY0auTxMnwponjIi8Jop
-	 +MfMJpyX9KjnC62EMK7XGgT67zBIgGAmZ6LF2firZtuq0LBl1Vq/j9pOh+nMH73p1i/YF
-	 Iz2Xo57BTdBH8KT75cqelqvH38nijIwkNwvyaSZC0UvUdz7f+vPYwmcZ+mqCFd/UnKLox
-	 d8EOmH6CUMLncQ6EUKuaPfxTxlbDzi33JyqUTEDIVzMznHvgzaUmqXziWOUYnaDrzQRFx
-	 tPnoQ8dxf+QllpnNnLGHyunKfWaElFSddH6MZFPYityp9eQENlnU60tTdcAAzZ3RswQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PgN80uw8;
-	arc=none smtp.remote-ip=91.218.175.179
-Received: from out-179.mta0.migadu.com (out-179.mta0.migadu.com [91.218.175.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798613308;
+	b=aG1SeT2NLP14go4gD10vOdWO1N4pxWPo9xpDMVqWJgdgTw4H4XdXJL3iX7vAhaI7vOux
+	 kSv6E5DO14IQ05ojpRhp3c/5jt+P2KdtIQgaqjnfkeud3jbjBjS5272mIPjuLmBowpd3U
+	 gK7eKlRh3GnqQK2Kp3d6SLeFIRHeD6pfrypQsN38N7C38TpWmwT6HqcSGhbUzEB/2nkXX
+	 zlzmfhSLPMN1vNuUhEsv4g7nUpmIMLmq1RinZujHZrTvuKGm73N28v8/7hmOhmdrW+lTI
+	 kjXffO62wDd6G2om1u1kgbewLWdcJqtdTVXT6KL+Wp5aI37ZwXmT+3pdcHE5o2k/hOQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798613308;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=r6zLYdzkrVqfw66jvWc49KcqRjfKha9xPWHqxdRucwM=;
+	b=1C4pR7ZJORqqjSZw/0MENz1WZHnz+rtcgkYDHZVY3YsHnXli91MINJ5cvrPUciyJk2hW
+	 UeWhlHJHRZz1TiDVxMDbNTcQCXAqRGxfepQG4npNXgOVgRk59un3XzjUoa/zQtl1kkq+Z
+	 HL3QQlv7LSLOy6Nn0Osi2nSwrMMjzXsZz9+lxIxuCZ+BOQ4t9hLlEPwdpmS/x6MMFCYFx
+	 bm4SS0HIA3nVRIhivVgnlyQHYBbY1g8jX0LJZDHbWcUchNzPDV25cGLl6p6ouLcNq0Y95
+	 j4BugljbCNkWI+i/4L6o8h7KvCejDtsH1Y6A/V/DBopG/lU67Aw9PnjCk0cGFVCIOQQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f1kH5zYH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EA74606A31F
-	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 06:46:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EA74606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B053606A682;
+	Wed, 30 Dec 2026 06:48:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PgN80uw8
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=P8E5fACqGpKn4ATiEa8ThmuMr0C6CO6hQ1KO8wlSugA=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798613158; v=1; x=1799217958;
- b=PgN80uw8wcGHeov/xgPMPqiEvymrzMRXhsdLVRkAWakJVdcVSvgm7NXfclMSUR7Ek1scy8nG
- QCgsAiMZtD+48J44dk7h9Qjoldf/gAYeYIyWqkMOI5mERSj0x5wd78q+uDUe9aV8DqaXjRSGqNo
- RKu31YrOLN7T+6vnRRty9GM8=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id bb8b244cc02f5ea8;
-	Wed, 30 Dec 2026 06:45:58 +0000
-X-Mizu-Trace-ID: bb8b244cc02f5ea8
-X-Migadu-Flow: FLOW_OUT
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f1kH5zYH
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798613308;
+	b=1pjsJOlMoIQi6s0aZfQ1hgYo0kHVG/Px9B6VzszkGofoxFjM4QP9KJ77LupbTlRAO+Q5
+	 SxXa8ylSt8Khbj774ePL6kLDdCl2WryY2JE9qWwiJWkWJYst6929bTJ8Fq32a+KBFV8bm
+	 FendhmqIPfdqdkpCkxqURoeZxTNlvs1DTZhWKKpqDF6VNPDGmZxPu7REXf6Ep+9vui+qb
+	 YH6R/ZSDKcCd8mVBqm2Zmn7FIpJsXMCQfdUT3Uljb/f7rrZINkQwx+mBmKqdrJzP9jvYq
+	 vaeyqfcPgEiK7Ynp7+EPJHkYm+WSkJs19bNgIqhlop0oiRR8ewg3kjh6xUVqkKXcViQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798613308;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=r6zLYdzkrVqfw66jvWc49KcqRjfKha9xPWHqxdRucwM=;
+	b=UPfi5EbRwSV+lSSqdQvp6+E1rM32SI6nvUPhdvYaHXMV7re2vyQGKyTJ5Yh/9Lm+v2ED
+	 6zYs6D7oDM6bPP/Ows26CFsK24TugpE5lmBs1fWYLQ/2U1MHyea2nUnZ+Nr0cur6/Uqbg
+	 Gj4r0UnSxFnvPVQAd5j4lVc0caHGe0avFrJ6d7pu5VabWXXwEO7TpQ5Pb/WHF4xyvpODK
+	 bdfrxSJhLTjj0q9P1U7cElP2cdFQQMA2FPyQVEABE5svJUS/5jZXtyzZeG0tFMEQlyPp2
+	 s7p1hjLr3DHz18YDTT9j1IjznZvbhyBgX2K93QPe0Cs7WK0Fsnw/997CPzyuhOg9bMw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id A1F631F000DB;
+	Wed, 30 Dec 2026 06:48:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798613308;
+	bh=r6zLYdzkrVqfw66jvWc49KcqRjfKha9xPWHqxdRucwM=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=f1kH5zYHGkEle2HG3zC4RqIE2fcnJvo9T3IMkoLBGhA+9MDX3W0/diTqoTxvwCyo/
+	 seinp90zfyiAjZgYFAxfc49Z420Youd17OVxzDgqRtsWx0xi1Nlo0YiXXCCJfX5bsx
+	 B0maW4nPIrzxnnyp1GwnYfjRR89xwVT6eyiIq+CRUggg2XmeLhDlTfw9jW9On0Jg7H
+	 wVJY59YaX/UTmB5Dv83FZt5p0bwFmy4gq62AMOqyStvzQhYK8fGvjvvOCDaO8f1H0a
+	 DaW8IaDZ0bpa8BKK/L793Wi/USPYFHCzdu0QEj+BExKwSbEIenjxRZIFajZCFpt1CB
+	 u8yhtC9ahUDeg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3006B58A10;
+	Wed, 30 Dec 2026 06:48:27 +0000 (UTC)
+From: David Zhuang via B4 Relay <devnull+i.dz.ax@kernel.org>
+Date: Tue, 29 Dec 2026 23:48:25 -0700
+Subject: [PATCH v2 2/2] io_uring/net: fix MSG_WAITALL retry of receives
+ with MSG_TRUNC
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,143 +82,106 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=utf-8
-Message-Id: <DNXV5G6IIFDW.ADEGFFCTPSHI@alps0.migadu.com>
-References: <20261230-net-mptcp-misc-fixes-7-5-rc1-v1-0-ab56669a26ee@kernel.org>
-In-Reply-To: <20261230-net-mptcp-misc-fixes-7-5-rc1-v1-0-ab56669a26ee@kernel.org>
-Subject: Re: [PATCH net 00/11] mptcp: misc fixes for v7.5-rc1
-Cc: <netdev@vger.kernel.org>, <mptcp@lists.linux.dev>,
- <stable@vger.kernel.org>
-To: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-From: <gang.yan@linux.dev>
-Date: Wed, 30 Dec 2026 06:45:54 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261229-iouring-waitall-v2-2-5f6509f55e4f@dz.ax>
+References: <20261229-iouring-waitall-v2-0-5f6509f55e4f@dz.ax>
+In-Reply-To: <20261229-iouring-waitall-v2-0-5f6509f55e4f@dz.ax>
+To: Jens Axboe <axboe@kernel.dk>
+Cc: io-uring@vger.kernel.org, stable@vger.kernel.org, 
+ David Zhuang <i@dz.ax>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798613306; l=3015;
+ i=i@dz.ax; s=20261229; h=from:subject:message-id;
+ bh=mi8zegEk7eEjo/OHHw0RZHpaJQz1kvTUiVdpxA3VoNI=;
+ b=OVa0a10TxLfAAyq348nR3b5htlii+q87FIze7Xe4nR7vwR8G7hVWyd2R4nM3Hd9L8fYFab7Iq
+ lyf6ve38PgDAgeUt8CfEmT0Uo0LA4KsF9S7eC4HslUu5zRCJMRutq7X
+X-Developer-Key: i=i@dz.ax; a=ed25519;
+ pk=TtanTREq5cWOG+6e8sZXtulzH2BkVckrxTxQ7i9Wna4=
+X-Endpoint-Received: by B4 Relay for i@dz.ax/20261229 with auth_id=2033
+X-Original-From: David Zhuang <i@dz.ax>
+Reply-To: i@dz.ax
+Content-Transfer-Encoding: 7bit
+
+From: David Zhuang <i@dz.ax>
+
+With MSG_TRUNC, TCP, MPTCP and SMC discard the data instead of copying it
+and don't advance the iterator. If such a receive also has MSG_WAITALL set
+and comes up short, the retry uses the iterator as it is and asks for the
+full length again, not just for the missing bytes. It discards data beyond
+the requested length, and if there isn't enough of that, the request
+doesn't complete.
+
+With 4 bytes queued, 6 more sent 50 ms later and a length of 8:
+
+  recv(2)               returns 8, 2 bytes left in the socket
+  IORING_OP_RECV        doesn't complete, 0 bytes left in the socket
+
+Advance the iterator before the retry if the protocol didn't. This doesn't
+change receives that copy the data, as the iterator is then already where
+it should be. AF_UNIX and AF_VSOCK stream sockets do that even with
+MSG_TRUNC.
+
+IORING_OP_RECVMSG has had this problem since the retry was added.
+IORING_OP_RECV got it when it began to keep the iterator across retries.
+Before that, each retry set it up again with the remaining length.
+
+No application is known to be affected.
+
+The problem was found with the help of AI coding assistants (Claude Code
+among them), which also wrote the reproducer, this patch and the
+changelog, and tested it.
+
+Fixes: 7ba89d2af17a ("io_uring: ensure recv and recvmsg handle MSG_WAITALL correctly")
+Fixes: 4a3223f7bfda ("io_uring/net: switch io_recv() to using io_async_msghdr")
+Cc: stable@vger.kernel.org
+Signed-off-by: David Zhuang <i@dz.ax>
+---
+ io_uring/net.c | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+diff --git a/io_uring/net.c b/io_uring/net.c
+index 6bd2447b3..ecea439c1 100644
+--- a/io_uring/net.c
++++ b/io_uring/net.c
+@@ -179,6 +179,19 @@ static bool io_net_recv_retry(struct socket *sock, int flags)
+ 	return sock->type == SOCK_STREAM;
+ }
+ 
++/*
++ * With MSG_TRUNC, protocols like TCP discard the data rather than copy it, and
++ * leave the iter where it was. Advance it for them, so that a retry asks only
++ * for the bytes that are still missing.
++ */
++static void io_net_recv_advance(struct io_async_msghdr *kmsg, size_t missing)
++{
++	size_t count = iov_iter_count(&kmsg->msg.msg_iter);
++
++	if (count > missing)
++		iov_iter_advance(&kmsg->msg.msg_iter, count - missing);
++}
++
+ static void io_netmsg_iovec_free(struct io_async_msghdr *kmsg)
+ {
+ 	if (kmsg->vec.iovec)
+@@ -1195,6 +1208,7 @@ int io_recvmsg(struct io_kiocb *req, unsigned int issue_flags)
+ 			sr->done_io += ret;
+ 			/* msg_name and msg_namelen are filled in, leave them */
+ 			kmsg->uaddr = NULL;
++			io_net_recv_advance(kmsg, min_ret - ret);
+ 			return io_net_kbuf_recyle(req, sel.buf_list, kmsg, ret);
+ 		}
+ 		if (ret == -ERESTARTSYS)
+@@ -1368,6 +1382,7 @@ int io_recv(struct io_kiocb *req, unsigned int issue_flags)
+ 			sr->len -= ret;
+ 			sr->buf += ret;
+ 			sr->done_io += ret;
++			io_net_recv_advance(kmsg, min_ret - ret);
+ 			return io_net_kbuf_recyle(req, sel.buf_list, kmsg, ret);
+ 		}
+ 		if (ret == -ERESTARTSYS)
+
+-- 
+2.47.3
 
 
-
-On 2026/12/30 07:28, Matthieu Baerts (NGI0) wrote:
-> Here are some unrelated fixes for v7.5-rc1 (or newer):
->=20
-> - Patch 1: reset MP_JOIN subflows established with a crossed SYN, as the
->   HMAC of the peer has never been checked. A fix for v5.7.
->=20
-> - Patch 2: fix corrupted data with MSG_PEEK after a partly peeked skb. A
->   fix for a fix introduced in v6.18 and backported to v6.6.
->=20
-> - Patches 3-4: avoid a fallback, a warning, or a reset with subflows in
->   the join list. Fixes for a fix introduced in v6.4, backported to v6.1.
->=20
-> - Patches 5-6: close the subflows from the join list, instead of leaking
->   or forgetting them. Fixes for v5.17, backported to v5.15.
->=20
-> - Patch 7: detach the MP_JOIN subflows refused when closing the socket,
->   to avoid a use-after-free. A fix for v6.19.
->=20
-> - Patch 8: drop the data without mapping when resetting a subflow. A fix
->   for a fix introduced in v6.12 and backported to v5.10.
->=20
-> - Patch 9: userspace PM: keep refusing MP_JOINs when there is no daemon.
->   A fix for a fix introduced in v6.4 and backported to v6.1.
->=20
-> - Patches 10-11: userspace PM: limit the number of accepted MP_JOINs,
->   and avoid a warning after a disconnect. Fixes for v7.3.
->=20
-> Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-> ---
-> Matthieu Baerts (NGI0) (8):
->       mptcp: reset MP_JOIN subflows on simult connect
->       mptcp: fix MSG_PEEK after a partly peeked skb
->       mptcp: forbid fallback when queuing an MP_JOIN
->       mptcp: keep mapping when flushing the join list
->       mptcp: close subflows closed while in the join list
->       mptcp: detach refused MP_JOIN subflows from the socket
->       mptcp: don't pass unmapped data before a reset
->       mptcp: pm: userspace: don't set accept_subflow
->=20
-> Tao Cui (3):
->       mptcp: close the subflows from the join list
->       mptcp: pm: bound extra_subflows admission on userspace PM
->       mptcp: pm: tolerate extra_subflows reset on disconnect
->=20
->  net/mptcp/options.c      |  9 ++++++
->  net/mptcp/pm.c           | 14 ++++-----
->  net/mptcp/pm_userspace.c |  3 +-
->  net/mptcp/protocol.c     | 79 ++++++++++++++++++++++++++++++++++++------=
-------
->  net/mptcp/protocol.h     | 14 +++++++--
->  net/mptcp/subflow.c      |  9 ++++++
->  6 files changed, 98 insertions(+), 30 deletions(-)
-> ---
-> base-commit: a786e9f71866ac875e994e166e555e1da57042c4
-> base-tree: https://git.kernel.org/pub/scm/linux/kernel/git/netdev/net.git=
- main
-> change-id: 20261229-net-mptcp-misc-fixes-7-5-rc1-affdbc69d63e
->=20
-
-Hi, Matthieu,
-
-Thanks for preparing and sharing these fixes.
-
-Although they are described as unrelated fixes, I believe patches 5-7 are v=
-ery likely related
-to issue #583 [1]:
-
-I have a local reproducer for this issue and have been iterating on patches=
- to fix it completly
-with our local Sashiko reviews.
-=20
-The kmem_leak reported by my local reprocer is like:
-'''
-unreferenced object 0xffff888108888c40 (size 2968):
-  comm "softirq", pid 0, jiffies 4294700115
-  hex dump (first 32 bytes):
-    0a 00 01 02 0a 00 01 01 00 00 00 00 97 3c 10 27  .............<.'
-    02 00 07 11 00 00 00 00 00 00 00 00 00 00 00 00  ................
-  backtrace (crc 23754ae2):
-    kmem_cache_alloc_noprof+0x3d5/0x620
-    sk_prot_alloc.isra.0+0x56/0x1d0
-    sk_clone+0x4c/0x1240
-    mptcp_sk_clone_init+0x32/0xe10
-    subflow_syn_recv_sock+0xb99/0x15b0
-    tcp_check_req+0x604/0x26d0
-    tcp_v4_rcv+0xc91/0x2cb0
-    ip_protocol_deliver_rcu+0x96/0x460
-    ip_local_deliver_finish+0x375/0x610
-    ip_local_deliver+0x174/0x460
-    ip_rcv+0x423/0x4a0
-    __netif_receive_skb_one_core+0x14f/0x1b0
-    process_backlog+0x424/0x1450
-    __napi_poll+0x9d/0x3a0
-    net_rx_action+0x4f6/0xed0
-    handle_softirqs+0x212/0x980
-...
-'''
-Very similar to [1].
-
-The issue is related to a passive MP_JOIN completing while the msk socket i=
-s owned by a user
-thread. The subflow is then deferred through join_list, but the teardown pa=
-th can miss it or
-refuse it without properly completing the subflow cleanup.
-
-I applied patches 5-7 and tested them with the local reproducer. The test p=
-assed and I could no
-longer reproduce the kmemleak report.
-
-It is great to see these fixes included.
-
-Tested-by: Gang Yan <gang.yan@linux.dev>
-
-Thanks
-Gang
-
-[1] https://github.com/multipath-tcp/mptcp_net-next/issues/583
-
-
-> Best regards,
-> -- =20
-> Matthieu Baerts (NGI0) <matttbe@kernel.org>
->=20
->=20
->=20
