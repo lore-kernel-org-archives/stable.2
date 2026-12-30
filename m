@@ -1,79 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798655871;
-	b=bRKdKeo3PP9911CkBEEAe/78+roKrTW5l4c1DvmiCqTMgfq7vD6aWGNT+ULH0Ec+MfjW
-	 MQ1Ip3oZDJRKBQLAKqvc4cVHkJVz3CpsUUUSiHgQ63nt3vJy2rARNSdJHjeEHUKxzfjpf
-	 DRa7I3HiLAZlOWATiYpgetl3UrbqTwJFeheivnFYqtiDxvXsfJBWc8X1Etgj9Ack7phl/
-	 NWs35KfQ2xJ7EhFU3DJUdSRYTWqmf+nCjU5JbFkumgXKCSvn121IJ7jA4l0wb6beS7U2v
-	 Z2H9neBEb/YzErUgAehrg9NNXz3Lc432i9I4Ss8hpTGlnLnxW1MiW9yaO7gkYF6+8KA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798655871;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=F146r+ACeAn0VijFKAnSXrL7yDJue+g0ySBH/jz7UBE=;
-	b=qW4YO49N6MNUBCimg/A463kIRXOwBsiEXpMEijBqhH6+j/+3PO+8OGnfOKaBjFpEaCmz
-	 mOpIN4/uCTBrkztGyuV2KezlyYICJ3XKPjMvfT0gDB951QSM16hprt+kDpc6Vh0gsMSaX
-	 1DyScVdxnn5QKPD8ea6h/tMPw3ilCOFVQPcMVsSzdAqeYD3y6RrlCkkcXXX34VlHtfTbV
-	 atN1z5Q9TV1/eoM5L4+TdKOu/ZjjFSJ4oFY4XkSkWaIes4jmRUqmWdPuvHiXTxq97sDVb
-	 5/O3oVOprzEjuPk5dw+pkUciVSFa6/A2oLq+XVw5KdYpxZ9HTty7aDw2P1U1LFkRcqg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZkmSh98l;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0D79606A683;
-	Wed, 30 Dec 2026 18:37:51 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZkmSh98l
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798655871;
-	b=ANk1NRRv4UOsdALcZdaT0cjq387iu+AB1vX7rInIulsnYNmn0vpaxe6bJU+wENJDGrl7
-	 aGnZVR5UX6oOYkFoNum6geLrDSShvrHyjDukzK3HxkquvFLz+gJtxGcyBd5YrFD695jAy
-	 T4dr4u60qW+mxHbI7mt3kV9jP4JqsjuVvNWQXbDxo+F17AnDfPm8YiBax1hyKpqx69FM5
-	 BiBWVU01hJZr6SixgtZqOywOwiaKKEgm+Dz3FvHoC12XDwWDTNO8hutk89/xGEMaXhpu5
-	 lQealueTVUtoCUsb4fg1z2Il5uh+ym/mbyNxmQzDdGOzyLAP7Gx32uDbYE0E9bE2HCA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798655871;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=F146r+ACeAn0VijFKAnSXrL7yDJue+g0ySBH/jz7UBE=;
-	b=QkNivIlBCtRYpY2GR0t12eUnxoeW6CeinPhvTdF57fSeTcWxZk4Oh75WjY9POT3XLEuZ
-	 EyJOOBV+kZ3H672+aM8qVbP3l2ViVFwAB9+PL2utHnjrZXZ7gvun+g3qfrJ5AAB0syG4f
-	 dKEgWSfSxBoHDnvU1tnvw4jKsXMQujDYooe+GjKi6JCFSjV4y3h3QucweruIQLz5UxSZT
-	 kdi09nTGuYqzxzgcxbdIbOwrjRXQNj0SHwZe2jftVjIjxwrHT+E2C0ldhrvUkWVOjo3gk
-	 1Jx8sFdrHRY3FGxL8B0F2yZzgQmE5yuoVL9sXRfNtAwZwBucCQF3YsRJqf52ZC65jlg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798656432;
+	b=W8T8u/p6V6tDNkJf1PYrv7jUq/wWP9mlhFZXVMtBti9Q1Afl4BioxsKI0LhFYjDhOJw9
+	 Dn2zfE3LL6pywS8tMAuKEy2lpxVweKjxJs7k+3OjzO5faFqGArgyQEgBPZj3AiamHFGWQ
+	 owID23sb94MdeT3k1VG+n4GBD9XbHygUP0M800h9F57XeKBYfTXfWCW29u4qaWpwwXwDb
+	 UZlCEZR22Yjmz+9rI5FinUSNFOXj55+hMluNtZUAaOd+a9KuaE/kIcFJVLHWxr52OJg0A
+	 K41fEMAETn096jJML89jL9P4BgkjWfo46NZRDhsqCYh21SkfLzk0AWlz0CzxzcbHFtw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798656432;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=tc3bKeVuDzD4Wx6j1ygVcQBXmk/VjoLIocbM4l8c9AI=;
+	b=cPsFtIstFMfVyDGUkA/Y1jwdw5daiB822VaB2lkXBLqmKESVle0rOE4Kc/toYiGk4QuC
+	 euiV7UgJ07mXa1Ae4hZ+KQ0H9o3+BUJw20ikI42+R+pYgWYDyEa07GQisBdrDF+aFQnQZ
+	 YdbKB2GpYVBwYHjazt5yuJXTiEoINX24qeEO8+3mo1EexCM+hPpzJ+7KatNtuJ6yGLnjj
+	 2IRWcAIt/v4m8X5AM34/yYEQlsxj6p9iJ+PbOEZ/hvTgwXSdalILZwFJ9Hv+9jJMbDyLo
+	 NfuWNmrtqSd1H/j8X+oTwWco0USRmiIXDpW2stDudvyPR3+J9HiJAqmK6M93S/VRa/Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HYdsmVqc;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 03AFD1F000CE;
-	Wed, 30 Dec 2026 18:37:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798655871;
-	bh=F146r+ACeAn0VijFKAnSXrL7yDJue+g0ySBH/jz7UBE=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ZkmSh98lrezgVaDey5Zb1OrN73IACs8VKyi/kt/f6huORqrAShARAQzPqDNNAfp53
-	 QquH2XPiu7aQ7ZBaL3mF8nktWAxMLJ8CqtwRSJoP1Lwd0nqmoLPnSRRFleMNKSFxkq
-	 fvb2YtcDzw1wtSGxvQAvbRfGhiDWXHKytDBBM5Ltaz89WF3tHzdE3KeaG6LuvlmQoh
-	 xmALhFmJl+Spi44crScEdIokDFCVEtK25eVOmQQ0G8pQ+7jhRAM2qn23DUqAR0GSpH
-	 KelNxAUSTuDgCGiwXx4PsqIMi/3U3xocoRAF9grykw98JQWF7l8E+obX47LhPxN8/b
-	 k8QQiyJ9ozrZg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8099E58C08;
-	Wed, 30 Dec 2026 18:37:50 +0000 (UTC)
-From: Christopher Griffin via B4 Relay <devnull+christophergriffin05.gmail.com@kernel.org>
-Date: Wed, 30 Dec 2026 12:37:50 -0600
-Subject: [PATCH net v2 1/4] net: ipa: Reset the right slots of the filter
- tables
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A7E4606A685
+	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 18:47:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A7E4606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HYdsmVqc
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bd8159a322so58524055e9.1
+        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 10:47:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798656430; x=1799261230; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=tc3bKeVuDzD4Wx6j1ygVcQBXmk/VjoLIocbM4l8c9AI=;
+        b=HYdsmVqcPC8cbBEjSVp6Hv9cPQIANI4WC6FOTspr6BNmgaP9Nj7wzGHWr7Mkdt768c
+         8ubRfxYOalMIygPN5Dt/M3nUcNtc5TVkAwxCQTdqFAUu5bxbrQWc8MYFBj++Es2+SM+A
+         KZ3yK+ojwnMfJaqQsvDV7PdrPoyzZGDrGNNJa4BsNScs81itbv3bVZYjW9CHPAjQJ8AA
+         sBOZM9KS0wothpKNMCdCn6OtzPZzSO3XKLx8s58/9pMll6obyz7aN4Yz8rmzP2MoLGRl
+         020OJgxohXzLWi50PQi2OlqnVspIbclDCjjrL4tiyrQ/+r6YzNADv9ojq7TcESKVaH28
+         Ezhg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798656430; x=1799261230;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=tc3bKeVuDzD4Wx6j1ygVcQBXmk/VjoLIocbM4l8c9AI=;
+        b=eKbhoiz0rrAmRkh5BQ+53ycehj663TTD9hZmRY+0ZAbd5aIoLmJcqyA4mlLujdEDbI
+         uPX8DD0xztK8j/xnmWidJIlXYBwLRtqhKlvaYZw1Ef260RrRRZTzHJ5eCYoOsT23ke6g
+         okyOoEYmWAH3zJdANzVIgMyFf9dQyxeKxHQNvzwYJhnYsMVhRhuCp1qSPuOBGejb4qq+
+         VQ6XocjH6j5/tp9AKxZN81pB8Fo/3dvVEf+4zbxP4zTnNFYU5UPvbYdSErIwmHztAs9I
+         nlpqGCpKUT/x+AmERdPrawTw6gC5MYgqQIp0W/gQm1wk5lLh3vyCcLCtRsRDxnljiG1E
+         NDMA==
+X-Forwarded-Encrypted: i=1; AL+hErHGlyJa2Zz9rjfbiluQRggtApUnlVkxGRtPqNRZ+SZwdqwiOodOYlIIKqunknn4rR9Kt3GDcVc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFLsMH5DT+7uzGjC5VkoU0ViKeE7iQrkgrtTNpIo/fHXHXHQb1B
+	0RW2A3ZlUxGSsuBvQ/u0eu4wWr89bYXejiQdxbXIQWoQohj8n0X2STcJ
+X-Gm-Gg: AZFdTZeKoOgcBCBTrm53R3r/mt4TXEpZ4qQuHjt02mkQ+/TtmHndFihcCyW+JrsmCWq
+	3KIWMUaxaxdwq1jpvcKJB5sKBqmEN/YiILhogDLmTgzjk+RFn1FNESP3F5qhgYL4zNoXm/DV0GV
+	idYFsTK6k9nx7g4DWIYexBhwNXBU1hOdcCVVcaI7wL1uk7JS4AqnTMSW1xn9xxTLBspRPJcxQW7
+	zkp00kwYFdQ8ZzwX7iPFOYJlpHhE6x35M+2QrQUi7VX4APgkHXDBVL+wzhFDZ2kFdrgfXk4ZJM0
+	bBFtdDOe25ybNhwxe5FpeUdRZc2aT5Myh82ME4tLCWPltfXUUBnjxVLi5f5OQc4NdSpjjUzaN/r
+	hD4pc+UhM5PtEyoDfzOOHFTvP5xM1FrDdB/O2UDjglGKLMSC6WDf6hDd74UxQ6M+eDds9apo30/
+	iNqz2oiQK3PwVxLCQ6Iq7sYOHWSiXZLF6pJt8Nc8NWuysO9OHHJxvwk2RoHh38wnr30A5ojm25y
+	fG/gtpwoLiiHFvVIyKyltjClM3zE6Ere/KhE7mf3J0oizJt5eqQq7Ofomr+6ymQ9Ssl+kV9UZX/
+	nE/uxYxOTHpoaj+REexDuhyZ04OQM1x9TGkteL9vL5+L2j0vCTYI6/p44t3f59BuEqJZZZFgVAF
+	lqv0OtnfaqmM2YZk1bTyRc/gmwNA78FS/pUAM1z9RgDY6Teo1kTKsmzb3DA==
+X-Received: by 2002:a05:600c:34c6:b0:4bb:e992:1ddc with SMTP id 5b1f17b1804b1-4bdcf8e36d6mr396553085e9.31.1798656430269;
+        Wed, 30 Dec 2026 10:47:10 -0800 (PST)
+Received: from fast-linux-poke (2a02-1810-4e2e-a00-dcd6-2c06-bf3c-f73c.ip6.access.telenet.be. [2a02:1810:4e2e:a00:dcd6:2c06:bf3c:f73c])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5598671sm890199385e9.9.2026.12.30.10.47.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 10:47:09 -0800 (PST)
+From: Igor Klochko <igor.klochko@gmail.com>
+To: daniel.lezcano@kernel.org,
+	tglx@kernel.org
+Cc: wens@kernel.org,
+	jernej.skrabec@gmail.com,
+	samuel@sholland.org,
+	megi@xff.cz,
+	felixonmars@archlinux.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
+	Igor Klochko <igor.klochko@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v3] clocksource/drivers/timer-sun4i: Recover a timer stopped at a count of 1
+Date: Wed, 30 Dec 2026 19:47:04 +0100
+Message-ID: <20261230184704.226384-1-igor.klochko@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,92 +104,107 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261230-ipa-four-fixes-v2-1-b62d77b7ea6a@gmail.com>
-References: <20261230-ipa-four-fixes-v2-0-b62d77b7ea6a@gmail.com>
-In-Reply-To: <20261230-ipa-four-fixes-v2-0-b62d77b7ea6a@gmail.com>
-To: Alex Elder <elder@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: Manivannan Sadhasivam <mani@kernel.org>, Philipp Weber <kernel@phwe.de>, 
- Amit Bashan <bsnmyt594@gmail.com>, netdev@vger.kernel.org, 
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, 
- Christopher Griffin <christophergriffin05@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798655869; l=2301;
- i=christophergriffin05@gmail.com; s=20261024; h=from:subject:message-id;
- bh=g79Rzp8Kk+83bAGBA7gvHFOU+lBvd9dTGgu1Qa4/Oo0=;
- b=DybWc1eKKOcmr5yE+x5Yn0zlIAc1kHg8KfQjK6+8JIU5rvBY2j1iMjaulDRlj4ktKAU9xH592
- 7m/hEeT6r3QAmWTnzrmwkXlBCB0CS4dIOBP0DqZ9XwnfqyMMw53IB08
-X-Developer-Key: i=christophergriffin05@gmail.com; a=ed25519;
- pk=oa9tkTNpiGoFWdGvpDHXLSobApmsh9BfrJRJrRJAvWA=
-X-Endpoint-Received: by B4 Relay for
- christophergriffin05@gmail.com/20261024 with auth_id=1309
-X-Original-From: Christopher Griffin <christophergriffin05@gmail.com>
-Reply-To: christophergriffin05@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Christopher Griffin <christophergriffin05@gmail.com>
+A sun5i board (PocketCHIP) stopped scheduling during a long write to NAND. It
+still answered pings, but every sleep and timeout lasted forever. The tick
+was overdue and no timer interrupt was pending:
 
-A filter table starts with a bitmap of the endpoints that support
-filtering, followed by one slot for each bit set in it, in the order of
-the endpoint IDs. ipa_filter_reset_table() passes the endpoint ID to
-ipa_table_reset_add() where the index of the slot is needed. The two
-differ unless the filtering endpoints are numbered from 0 without a gap,
-which is not so for any supported version.
+  TMR0_CTRL 0x85, TMR0_INTV_VALUE 238271, TMR0_CUR_VALUE 1
 
-The function runs after the modem has crashed. The slots of the modem's
-endpoints then keep pointing to rules in memory that the modem used to
-manage, and unused entries are written instead. For IPA v5.0 and v5.5 the
-write for endpoint 15 is past the end of the table: it replaces the
-endpoint bitmap at the start of the next table, or the first entry of the
-hashed IPv4 routing table, with the address of the zero rule.
+Tests on the unused timer 2 of the same SoC, with the register accesses of
+this driver, show how it gets there:
 
-Count the slots while walking the bitmap.
+ - The timer is stopped when its counter is at 1. Its interrupt is already
+   pending at this point.
+ - The next start in oneshot mode has no effect, the timer does not count.
+ - The interrupt handler acknowledges the interrupt and programs the next
+   event. This start works, unless the interval of the start before it was
+   1. In that case the timer stays dead, with no interrupt left to recover
+   from it.
 
-Found by reading the code.
+An interval of 1 is what sun4i_clkevt_next_event() programs for the
+shortest event since commit d21808328225 ("clocksource/drivers/timer-sun4i:
+Advertise a real minimum delta"). The core asks for that event since commit
+d6e152d905bd ("clockevents: Prevent timer interrupt starvation"), which
+uses min_delta_ticks directly.
 
-Fixes: 2b9feef2b6c2 ("soc: qcom: ipa: filter and routing tables")
+In periodic mode the start after a stop at 1 usually works, but in rare
+cases the timer stays at its interval. Nothing starts it again then, as the
+handler does not program a periodic device.
+
+So the hang in oneshot mode needs both commits. The periodic case does not:
+it is possible since the stop and start sequence was added.
+
+The start after the one without effect works. So if the counter is at 1
+after a stop, start and stop the timer once more.
+
+Results on timer 2, as "dead after stops at 1":
+
+                                before          after
+  oneshot, shortest event       20825 of 20825  0 of 19091
+  switch to periodic mode          16 of 27668  0 of 25083
+
+Fixes: 96651a0732d1 ("clocksource: sun4i: Factor out some timer code")
 Cc: stable@vger.kernel.org
-Signed-off-by: Christopher Griffin <christophergriffin05@gmail.com>
+Signed-off-by: Igor Klochko <igor.klochko@gmail.com>
 ---
- drivers/net/ipa/ipa_table.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/ipa/ipa_table.c b/drivers/net/ipa/ipa_table.c
-index 4e4a3f8aa..1d83c65e9 100644
---- a/drivers/net/ipa/ipa_table.c
-+++ b/drivers/net/ipa/ipa_table.c
-@@ -236,6 +236,7 @@ ipa_filter_reset_table(struct ipa *ipa, bool hashed, bool ipv6, bool modem)
- 	u64 ep_mask = ipa->filtered;
- 	struct gsi_trans *trans;
- 	enum gsi_ee_id ee_id;
-+	u16 slot = 0;
- 
- 	trans = ipa_cmd_trans_alloc(ipa, hweight64(ep_mask));
- 	if (!trans) {
-@@ -245,7 +246,8 @@ ipa_filter_reset_table(struct ipa *ipa, bool hashed, bool ipv6, bool modem)
- 	}
- 
- 	ee_id = modem ? GSI_EE_MODEM : GSI_EE_AP;
--	while (ep_mask) {
-+	/* The table has one slot for each bit set in the endpoint bitmap */
-+	for (; ep_mask; slot++) {
- 		u32 endpoint_id = __ffs(ep_mask);
- 		struct ipa_endpoint *endpoint;
- 
-@@ -255,7 +257,7 @@ ipa_filter_reset_table(struct ipa *ipa, bool hashed, bool ipv6, bool modem)
- 		if (endpoint->ee_id != ee_id)
- 			continue;
- 
--		ipa_table_reset_add(trans, true, hashed, ipv6, endpoint_id, 1);
-+		ipa_table_reset_add(trans, true, hashed, ipv6, slot, 1);
- 	}
- 
- 	gsi_trans_commit_wait(trans);
+Notes:
+    v3:
+     - Change Fixes to the commit that added the stop and start sequence, and
+       drop the version from Cc: stable, as the Sashiko review of v2 suggested.
+       Explain in the changelog which case depends on which commit.
+     - No code change.
+    v2:
+     - Recover in sun4i_clkevt_time_stop() instead of raising the minimum delta.
+       The Sashiko review of v1 pointed out that no handler starts the timer
+       again in periodic mode. Tests confirm it, but it is rare there.
+     - Add results for periodic mode.
+    v1: "clocksource/drivers/timer-sun4i: Never program an interval of 1 tick"
+    
+    This was found and written with an AI assistant: it read the
+    timer registers of the hung board, wrote the register test, and wrote the
+    patch and this changelog.
+    Tested the register sequence, on an R8 (PocketCHIP), timer 2, through /dev/mem.
+    Other SoCs that use this driver (A10, A23, V3s, F1C100s, D1) were
+    not tested.
+    
+    "Wait for pending reload before CTRL write" by Ondrej Jirman reports the same
+    symptom on an A13. Waiting for TMR0_RELOAD does not help in the oneshot
+    sequence above: 10496 of 10496 stops at 1 ended dead.
+    https://ratatoskr.run/linux-sunxi/2026/07/17318628/t
 
+ drivers/clocksource/timer-sun4i.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/drivers/clocksource/timer-sun4i.c b/drivers/clocksource/timer-sun4i.c
+index c2d04ab7c..5a477bcf2 100644
+--- a/drivers/clocksource/timer-sun4i.c
++++ b/drivers/clocksource/timer-sun4i.c
+@@ -58,6 +58,20 @@ static void sun4i_clkevt_time_stop(void __iomem *base, u8 timer)
+ 	u32 val = readl(base + TIMER_CTL_REG(timer));
+ 	writel(val & ~TIMER_CTL_ENABLE, base + TIMER_CTL_REG(timer));
+ 	sun4i_clkevt_sync(base);
++
++	/*
++	 * If the counter is at 1 now, the next start in oneshot mode has no
++	 * effect, and in periodic mode it rarely fails too. The start after
++	 * that one works, so use up the bad one here.
++	 */
++	if (readl(base + TIMER_CNTVAL_REG(timer)) == 1) {
++		writel(~0, base + TIMER_INTVAL_REG(timer));
++		writel(val | TIMER_CTL_ENABLE | TIMER_CTL_RELOAD,
++		       base + TIMER_CTL_REG(timer));
++		sun4i_clkevt_sync(base);
++		writel(val & ~TIMER_CTL_ENABLE, base + TIMER_CTL_REG(timer));
++		sun4i_clkevt_sync(base);
++	}
+ }
+ 
+ static void sun4i_clkevt_time_setup(void __iomem *base, u8 timer,
+
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
 -- 
-2.43.0
-
+2.98.0
 
