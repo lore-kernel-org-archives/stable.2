@@ -1,98 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798644870;
-	b=ijgSjmUzYblXGyV3KSOJRz4DO5TfGFN+h2zyrrk2iZjcftzpF2ztiSI/fS6WlHbmjsG9
-	 vo2h0O1T7E/f2ydTO3vq4Ugpd1nDXY9yynqmDzAQsm/L77YKrcaEYAzhexaR28B1yy2Hm
-	 gG4+tbJcXMuwwcIdflzSOvKSATq1VCA6I/kcltkZHIdoSC6YP5ml9CUKsKpmJ4jCNBAVX
-	 DIsejYzxZHJY8WBocJAGWI4k1+N03HkJS2BhniuWu5pW44joYaWLkb++5ANtZ3EG+ZqOl
-	 AS2YWh7tlAmkn0P78SgG0o0ksRJUp2uHYKksRgNfz/8/FJeow6u32K1K3f76slPnGdA==
+	t=1798644879;
+	b=jidAoDgu07YYmo3IbKWNZF+DRNtwQX0aZwUqZ104toryYXyP+3qjackSTLfDkumO4rCc
+	 xoO4jiOWTKJauC49qcYehk52oO85zLIcfXYFvj/jzCQAd3L+rWbBSZQI8Aok/+egLGyCZ
+	 XXLuhMS3esMwRQ0/myIcDIw0pIjMVt2Wp0nCzLY+TkvwF7kUIPX0SJxjmcjcyeh9Xi+/L
+	 TGRCfx4oZBv1AMK15x29gjPVWbW53lZOSKJXnoHfZDCZAJwjuW4N2Mmx/lcWBSsF5gp3e
+	 wTrl3lL4+wW4178pN1pwCxNxq+UnndEwoLfDrYHMlD1FuSuAJ8EsDXNU0IzhqYvV4XA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798644870;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798644879;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=jLZxfWzy+mU+KM986fcKgzHtUsFQWFPVu0TH0mMT0PA=;
-	b=Wr4Vf7mYeF3dX+wQkJOK3aQyDkBnwqzzWrbHR+sZe73E5pKlWmceYQ/73/bx8PaPNGjz
-	 8DZj5gMk5xocEvN33mL/VtAJnVWSAs2Lr8SFE5uBKAKyHezrz7RRsGdJkWPwLUw3vO4vW
-	 tp7X8cKzEchNHiTzM09JxjdAKWVLhyGjUZwfykP4z7mYBsHtgmYrOP+MtrJpt0tm4oDwR
-	 U+Ad2c/iy2ZXpzQ3R1tupBtSlxl3QsizFff5Sw+nR0Opi2PCOzGSMqW947zOhfxevlxhz
-	 KNoEXlPQQG28UZUXnVEU2iT25d9qg5ncxIGjjUZItvmTxrD0C5JegwuPc7D3haFRE/w==
+	bh=UPJ30hO6+qNgq1lQZtSQYzAzCaymawbwT8F8BiT/x9U=;
+	b=VUJf9S2JlB/idcpAiDDeNMNJKveWYLpevvLgW4zvZB7NMda/Ukr0HyRnuket4P+maESs
+	 8vDnxgW9pFwahSUqrNHF7S+voCGMaaHiIeD5JCpthUbLYy51VELB7djddDy1/nrUjwfo8
+	 baKn76gjyzICICSKJRCFmruUYhJYu1IqWPbK4FGoz6BcMYhj7saduJzITa28dYyCCuHLi
+	 PM0VUTybHrF/sr8xlvgFHhONBiX7zednTKLDZbaiDdnY8NpN6jmcM0HAKnrpinZXuMJSh
+	 +LqAFe8yjKOTEJDKP1Yv6O+jzLRMVy7Qk3Dhk5xVwMkIX4G0UUMA9umFQnckHaz/NNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qb3bPJJb;
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M1i2IcCY;
+	arc=none smtp.remote-ip=209.85.215.177
+Received: from mail-pg1-f177.google.com (mail-pg1-f177.google.com [209.85.215.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1C7D606A684
-	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 15:34:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1C7D606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8353606A31F
+	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 15:34:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8353606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qb3bPJJb
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38acbc73b74so7034115eec.0
-        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 07:34:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M1i2IcCY
+Received: by mail-pg1-f177.google.com with SMTP id 41be03b00d2f7-ce3ef8368d2so4262958a12.0
+        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 07:34:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798644869; x=1799249669; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798644878; x=1799249678; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jLZxfWzy+mU+KM986fcKgzHtUsFQWFPVu0TH0mMT0PA=;
-        b=Qb3bPJJbb8tnBGiCYiyAFGRcJeUhwRFXyEp3+EMgHc3eghh+EO/RjWwmBqyuMPRyrV
-         Sx7y0Vya3GqF0ikKBDIkVnCJLrT6E33AgEQUrZVMrq4qMwUqiQtUnbeSBG3oZGkQF5E5
-         hmKCUQsgdqNn4YKrJDTXzs744rQNiVcvBC2Od2/hbOkgj+PhEfIRFL03Yi/ZOvTTppZy
-         lsiJW7Xw4KEGTPktNXjIVlpDBfEYFUgsnSgc1hczC1EMGbQB9jq4B5Onmg994Tx1fr8H
-         +4kQtQ1Wt999954NlSGQBq8Gcc8kPUzwvcwZjXzm8ZI4h9peGygur72gyhEfIY/Mr5RQ
-         daEQ==
+        bh=UPJ30hO6+qNgq1lQZtSQYzAzCaymawbwT8F8BiT/x9U=;
+        b=M1i2IcCYOlyB0ZGRP1isKJPpZUtetRy+YPQzcpwFqJfXrRVCPM3mX1I3LLMhNvITvs
+         ASZliVSUNwrbZyrhJ5QMyWvOZcBr39EgSi+6HZGsN0zQFuWw/3dfC2UAhAk+PS3VYlb1
+         1CTPPvg+aBOJhBKWj8eBd1gwgzo1SbACNnGnFX51Rsj8U+V8A1lnGngZxNtegu/jCX1E
+         TPfiEHwU3BJLPpAmwrtVSgAAW0YTh4wgDXSSgIi9TpBZvOiMT+gaZAOB7Mzjtecdqrtk
+         A0wM0Smc5SV1u3kAAIGedcjjZ+FZ0ReCVcuRR/N/R50eyS3Em3OkbMLeJqKBAgD4eKP9
+         CN3w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798644869; x=1799249669;
+        d=1e100.net; s=20260707; t=1798644878; x=1799249678;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=jLZxfWzy+mU+KM986fcKgzHtUsFQWFPVu0TH0mMT0PA=;
-        b=XQYLKe0KNfMbnl+G27tksOsmAOSysDmMOpr5taCSOl31PlL5nWI/18/7t0CBDDfOVS
-         L3LbGFYPIWAFUs7opH5Wd6Kk3kVcC1BRS26RDRdx3A9Zlk3RpEcwvoj+IGwPDjPL1jqA
-         KBr765uI5PlFM9zaUkG3FO9YTR5QH7mpusGLW5k5Y4mTSIMch3egbm6QkToeyEl0+Zco
-         vPu0kIM5Tls03wHLUQ7/vhHFhoTQE59IJQP4PYANa1pzHPVmAeIMj9orb1jAz9M4jah1
-         5IByLAE2J5WcXvpl04cK51Ia06IXvxHOaiOBSowKr/ZJGUNjZy5L7BKP3R3duTQE3+lt
-         zFgQ==
-X-Forwarded-Encrypted: i=1; AL+hErFLWw+CSEqGuOHge5+3nacN1sSW5ucSCWnLjoZEf4UzXq4LpP8U7Vn4cu2zieYqAVgENNa3el4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFXWFL6SqB1olm4+5ptsv6R5kWL3h0EF3eZaPF8LKm7k4k7N5CV
-	oC8V0UlBnUTp5tWcon3N1MjYqz0emT1Ya6tFJSj5lVa0r8Tc3yxiV2R8
-X-Gm-Gg: AZFdTZcjzyfcw0CUfnTTUqNEYJ0i92VKO4PxHztiXyAKZNSE6puczPBkmiBmj4W3iS6
-	bMYS3bELG9e2ZiJiLTUuccxBgSKOo4mfD2Y6TqqtQTYFaOprJQxXrqeECITd9bqLIzqXQCP6PJI
-	jEIXIfwlfsmEth5FgavZxY++H5NQfQuteq198ACq+Sjar6vWlTEdynz4aAUo3j1mCooALWapeKh
-	7U7jY7D1h6HHEVTdBLh64/Se/OER6afOSy0dRLw+y3XCcUqIWE8eCVVHxysqJZKWudx2Bz6H0yU
-	yl2HaccN0FLTqfuIeXUTLBgnWpG097pJRChM05PNcUZN048997uRzYihel+Tn+FWAqpaoKe2Gic
-	UHF5lOiHxr+fr9T7Kv3hLn+XyXTjAF8e5XBcUrRyshxCbEX0a02kNFb1s2xWrK+tDVEwfmU/rPf
-	5nmshnjH/o9GipR8Z9phY4kZOiCkmTwVKsj9Ihpd+070plPy51804A/+E1djeinpVz4UxcZcxDn
-	G5HI/gc5D6HgdOu0VodxpvyiIYSQM0P8fJ/Ei1eSyEFUj8iUN/dmJ5jisUMc0zM0h/QxOzfkRkf
-	L1f+ekQZcB6pyMC4K1vXTMMPvhOs8gNU3Eo=
-X-Received: by 2002:a05:7300:fd13:b0:38a:b66c:f8ef with SMTP id 5a478bee46e88-38b181e8bbbmr47079021eec.2.1798644868812;
-        Wed, 30 Dec 2026 07:34:28 -0800 (PST)
+        bh=UPJ30hO6+qNgq1lQZtSQYzAzCaymawbwT8F8BiT/x9U=;
+        b=oWPgOT5riak54tZnyDdBLxQPIpepJQvDOckVbKVnN3VgqO6XhndChPB32MYVv2TJ+b
+         /TkN76xu2I+Osb/lzZ0QxBLrLvjyhQkYzkE0w4fAwgTJtVj8KvdqtoTw6N4RG6jAn/c4
+         SLl2CyV2GUniiB4wpHiBY6fn7tNZND8UntwflYQ2r2wSGeCVdF6+VovKiGuU1m/Pg0Sp
+         21nnqathKlD7iDhhbAw4vnkN9rLKmjgJJ8a4XfpPX9HlghTCgug9TCnaI6aOTyjwCNGt
+         l1C8r6RuhqO410r/gBLQwKOda+mWfH7q9IHx6SJXyS8SNcWup0MaissAXJPcG2IMnWzr
+         I5Fg==
+X-Forwarded-Encrypted: i=1; AL+hErH/f8y4yF5WLaEkdUp6m3uT0kMZ8R+RKZJHeHWo/EGVOQ+3uUPyV8yKgVPxn6SA/O6364uc4Zs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFde4ussVpIvVIzEbYUElpGhYJCMXJfoAVwI8XOJ08A3J2wpFwp
+	ocbCEFmAFEC1L8MlYXDHlKPZr1OY3IKIsG0GanuUXxpExIJFK2XZqJBx4QVyz7KmK0I=
+X-Gm-Gg: AZFdTZf4uJcZeHNWyqXH4kfeIMuFeayQlVcb/AcX/FWBksNQI0ZR5HzXif1Hrw31XC5
+	jbypSYePeSumQsc62XA5KRefo1gj99hiRERSy3gsrpiNfPOgqwmvanyS1KhzJccROHrmrj7mcMe
+	Ns++pwUw2cgDKyfne4YwW57wUahJj477vP5gv56hM3HtQanJclVLlE04/uv3YlnFlHnE316dWKl
+	8+EpAAFecMcyK32XCzJPKXTvprgJ43BmV2E3UVujkAPKUKHxuBkR5Z+m4iQUhhqJhMPOSrn29bE
+	m+12HypG8W1cLr/PSHFUxpS89tuzcua/hqbiNE5OcZiy56btNOMAon1pFVZ2MfFBfX9iF68dSTm
+	+UgIHINBtWlPHo8Jj3Ehn8llL21paErABOQ7+XzM3xoScuxEbKwd4SM3CAWXV6iwIVtulUACrvI
+	ZFJspGxK5gi4U2a14TRj121H7sjUYGOmUOBMyhNmHVR6EMvra2bVLN+QwyOGLi9F0x3GM3uT1Bo
+	HWnA9vs6ly+4KAICuBGpP4LRbnctv0jh9pv7qWfnt7kTL0zr+Ct7H+UgMTXLelYe0evx5XK/ex5
+	TzH3KqRXRSycxf3wEqSKTZGs1dx4M8FFzww=
+X-Received: by 2002:a17:90b:5590:b0:3bb:88b7:ff74 with SMTP id 98e67ed59e1d1-3bbbaead447mr15252894a91.4.1798644877942;
+        Wed, 30 Dec 2026 07:34:37 -0800 (PST)
 Received: from dell ([82.117.226.23])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d217346eesm60205079eec.2.2026.12.30.07.34.23
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6848067asm29700945a91.4.2026.12.30.07.34.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 07:34:28 -0800 (PST)
+        Wed, 30 Dec 2026 07:34:37 -0800 (PST)
 From: Yuansheng Yang <0xbeac@gmail.com>
-To: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	=?UTF-8?q?Andreas=20F=C3=A4rber?= <afaerber@suse.de>,
-	Manivannan Sadhasivam <mani@kernel.org>
-Cc: Cristian Ciocaltea <cristian.ciocaltea@gmail.com>,
-	netdev@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-actions@lists.infradead.org,
+To: Song Xue <song.xue_1@nxp.com>,
+	Alex Zhou <alex.zhou@nxp.com>,
+	Amitkumar Karwar <amitkumar.karwar@nxp.com>,
+	Neeraj Kale <neeraj.sanjaykale@nxp.com>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Cc: linux-bluetooth@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH net] net: ethernet: actions: fix remove drvdata and teardown order
-Date: Wed, 30 Dec 2026 23:34:21 +0800
-Message-ID: <20261230153421.1756984-1-0xbeac@gmail.com>
+Subject: [PATCH] Bluetooth: btnxpuart: run ps_cleanup() after hci_unregister_dev()
+Date: Wed, 30 Dec 2026 23:34:32 +0800
+Message-ID: <20261230153432.1757162-1-0xbeac@gmail.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -105,133 +101,114 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-owl_emac_probe() stores struct net_device * via platform_set_drvdata(),
-but owl_emac_remove() casts platform_get_drvdata() directly to
-struct owl_emac_priv *. Since priv->netdev is at offset 0 of
-struct owl_emac_priv, phy_disconnect(priv->netdev->phydev) dereferences
-netdev->name as a pointer and netif_napi_del(&priv->napi) corrupts
-struct net_device on every unbind.
+In nxp_serdev_remove(), ps_cleanup() currently runs before
+hci_unregister_dev(). Inside ps_cleanup(), ps_control(PS_STATE_AWAKE)
+can schedule nxpdev->tx_work via btnxpuart_tx_wakeup(), after which
+ps_cleanup() cancels psdata->work and calls mutex_destroy(&ps_lock)
+while hdev and serdev are still active.
 
-In addition, owl_emac_probe() registers the interface with
-devm_register_netdev() and requests an IRQF_SHARED interrupt before
-enabling clocks and adding NAPI. As a result, owl_emac_remove() tears
-down NAPI, disconnects the PHY, and runs cancel_work_sync() while the
-netdev and IRQ are still live. devres then runs unregister_netdev()
-after owl_emac_remove(), calling owl_emac_ndo_stop() on a deleted NAPI
-and NULL netdev->phydev, while owl_emac_ndo_tx_timeout() or
-owl_emac_poll() can re-queue mac_reset_task past cancel_work_sync().
+A concurrent btnxpuart_tx_work() or HCI shutdown traffic initiated by
+hci_unregister_dev() can then call ps_wakeup(), locking the destroyed
+ps_lock mutex and re-scheduling psdata->work after cancel_work_sync().
+ps_work_func() may subsequently run after hci_free_dev(hdev) and devres
+release nxpdev, causing a use-after-free. If a wakeup IRQ was requested
+via devm_request_threaded_irq(), its handler can also dereference
+nxpdev->hdev after hci_free_dev(hdev).
 
-Fix owl_emac_remove() to retrieve netdev and netdev_priv(netdev), use
-explicit register_netdev()/unregister_netdev(), move devm_request_irq()
-after netif_napi_add(), free the IRQ and disable mac_reset_task after
-unregister_netdev() before disconnecting the PHY and deleting NAPI, and
-serialize owl_emac_reset_task() under rtnl_lock() with a netif_running()
-check.
+Wake the chip while serdev is still open via ps_control(), unregister
+the HCI device first, free the optional wakeup IRQ, and only then shut
+down ps_timer, disable psdata->work and tx_work, and destroy ps_lock
+before hci_free_dev(). Also clear psdata->wakeup_source and skip
+disable_irq()/device_init_wakeup() in ps_setup() if requesting the
+wakeup IRQ fails, so nxp_serdev_remove() never frees an unrequested
+IRQ.
 
-Fixes: de6e0b198239 ("net: ethernet: actions: Add Actions Semi Owl Ethernet MAC driver")
+Fixes: 35237475384a ("Bluetooth: btnxpuart: Fix random crash seen while removing driver")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
 ---
 Notes:
-  Based on netdev/net.git main (a522a9955927). Compile-tested on x86_64
-  gcc 15.2.0 (CONFIG_COMPILE_TEST=y, CONFIG_OWL_EMAC=y, make W=1,
-  0 warnings). Reproduced pre-fix general protection fault / KASAN
-  crash in owl_emac_remove() and verified 10/10 clean iterations
-  post-fix in QEMU with a DT-overlay harness; not tested on physical
-  hardware.
+  Compile-tested on x86_64 gcc 15.2.0 (CONFIG_BT_NXPUART=y, make W=1,
+  0 warnings). Reproduced pre-fix destroyed-mutex warning and KASAN
+  slab-use-after-free in ps_control/btnxpuart_tx_work and verified
+  10/10 clean iterations post-fix in QEMU with a mock serdev harness;
+  not tested on physical hardware.
 
- drivers/net/ethernet/actions/owl-emac.c | 46 ++++++++++++++++---------
- 1 file changed, 29 insertions(+), 17 deletions(-)
+ drivers/bluetooth/btnxpuart.c | 36 ++++++++++++++---------------------
+ 1 file changed, 14 insertions(+), 22 deletions(-)
 
-diff --git a/drivers/net/ethernet/actions/owl-emac.c b/drivers/net/ethernet/actions/owl-emac.c
-index b8f3040..c464acf 100644
---- a/drivers/net/ethernet/actions/owl-emac.c
-+++ b/drivers/net/ethernet/actions/owl-emac.c
-@@ -15,6 +15,7 @@
- #include <linux/platform_device.h>
- #include <linux/pm.h>
- #include <linux/reset.h>
-+#include <linux/rtnetlink.h>
- 
- #include "owl-emac.h"
- 
-@@ -1200,9 +1201,13 @@ static void owl_emac_reset_task(struct work_struct *work)
- 
- 	priv = container_of(work, struct owl_emac_priv, mac_reset_task);
- 
--	netdev_dbg(priv->netdev, "resetting MAC\n");
--	owl_emac_disable(priv->netdev, false);
--	owl_emac_enable(priv->netdev, false);
-+	rtnl_lock();
-+	if (netif_running(priv->netdev)) {
-+		netdev_dbg(priv->netdev, "resetting MAC\n");
-+		owl_emac_disable(priv->netdev, false);
-+		owl_emac_enable(priv->netdev, false);
-+	}
-+	rtnl_unlock();
+diff --git a/drivers/bluetooth/btnxpuart.c b/drivers/bluetooth/btnxpuart.c
+index f219bd4..31cf3f2 100644
+--- a/drivers/bluetooth/btnxpuart.c
++++ b/drivers/bluetooth/btnxpuart.c
+@@ -420,14 +420,6 @@ static void ps_start_timer(struct btnxpuart_dev *nxpdev)
+ 		cancel_work_sync(&psdata->work);
  }
  
- static struct net_device_stats *
-@@ -1508,13 +1513,6 @@ static int owl_emac_probe(struct platform_device *pdev)
- 	if (netdev->irq < 0)
- 		return netdev->irq;
- 
--	ret = devm_request_irq(dev, netdev->irq, owl_emac_handle_irq,
--			       IRQF_SHARED, netdev->name, netdev);
--	if (ret) {
--		dev_err(dev, "failed to request irq: %d\n", netdev->irq);
--		return ret;
--	}
+-static void ps_cancel_timer(struct btnxpuart_dev *nxpdev)
+-{
+-	struct ps_data *psdata = &nxpdev->psdata;
 -
- 	for (i = 0; i < OWL_EMAC_NCLKS; i++)
- 		priv->clks[i].id = owl_emac_clk_names[i];
- 
-@@ -1566,23 +1564,37 @@ static int owl_emac_probe(struct platform_device *pdev)
- 	netdev->ethtool_ops = &owl_emac_ethtool_ops;
- 	netif_napi_add(netdev, &priv->napi, owl_emac_poll);
- 
--	ret = devm_register_netdev(dev, netdev);
-+	ret = devm_request_irq(dev, netdev->irq, owl_emac_handle_irq,
-+			       IRQF_SHARED, netdev->name, netdev);
- 	if (ret) {
--		netif_napi_del(&priv->napi);
--		phy_disconnect(netdev->phydev);
--		return ret;
-+		dev_err(dev, "failed to request irq: %d\n", netdev->irq);
-+		goto err_napi_del;
+-	flush_work(&psdata->work);
+-	timer_shutdown_sync(&psdata->ps_timer);
+-}
+-
+ static void ps_control(struct hci_dev *hdev, u8 ps_state)
+ {
+ 	struct btnxpuart_dev *nxpdev = hci_get_drvdata(hdev);
+@@ -551,10 +543,13 @@ static int ps_setup(struct hci_dev *hdev)
+ 						NULL, ps_host_wakeup_irq_handler,
+ 						IRQF_ONESHOT,
+ 						dev_name(&serdev->dev), nxpdev);
+-		if (ret)
++		if (ret) {
+ 			bt_dev_info(hdev, "error setting wakeup IRQ handler, ignoring\n");
+-		disable_irq(psdata->irq_handler);
+-		device_init_wakeup(&serdev->dev, true);
++			psdata->wakeup_source = false;
++		} else {
++			disable_irq(psdata->irq_handler);
++			device_init_wakeup(&serdev->dev, true);
++		}
  	}
  
-+	ret = register_netdev(netdev);
-+	if (ret)
-+		goto err_free_irq;
-+
- 	return 0;
-+
-+err_free_irq:
-+	devm_free_irq(dev, netdev->irq, netdev);
-+err_napi_del:
-+	netif_napi_del(&priv->napi);
-+	phy_disconnect(netdev->phydev);
-+	return ret;
- }
- 
- static void owl_emac_remove(struct platform_device *pdev)
+ 	psdata->hdev = hdev;
+@@ -585,17 +580,10 @@ static bool ps_wakeup(struct btnxpuart_dev *nxpdev)
+ static void ps_cleanup(struct btnxpuart_dev *nxpdev)
  {
--	struct owl_emac_priv *priv = platform_get_drvdata(pdev);
-+	struct net_device *netdev = platform_get_drvdata(pdev);
-+	struct owl_emac_priv *priv = netdev_priv(netdev);
+ 	struct ps_data *psdata = &nxpdev->psdata;
+-	u8 ps_state;
+-
+-	mutex_lock(&psdata->ps_lock);
+-	ps_state = psdata->ps_state;
+-	mutex_unlock(&psdata->ps_lock);
  
-+	unregister_netdev(netdev);
-+	devm_free_irq(&pdev->dev, netdev->irq, netdev);
-+	disable_work_sync(&priv->mac_reset_task);
-+	phy_disconnect(netdev->phydev);
- 	netif_napi_del(&priv->napi);
--	phy_disconnect(priv->netdev->phydev);
--	cancel_work_sync(&priv->mac_reset_task);
+-	if (ps_state != PS_STATE_AWAKE)
+-		ps_control(psdata->hdev, PS_STATE_AWAKE);
+-
+-	ps_cancel_timer(nxpdev);
+-	cancel_work_sync(&psdata->work);
++	timer_shutdown_sync(&psdata->ps_timer);
++	disable_work_sync(&psdata->work);
++	disable_work_sync(&nxpdev->tx_work);
+ 	mutex_destroy(&psdata->ps_lock);
  }
  
- static const struct of_device_id owl_emac_of_match[] = {
-base-commit: a522a9955927556602df5ed2d8be68cd72531f16
+@@ -1992,8 +1980,12 @@ static void nxp_serdev_remove(struct serdev_device *serdev)
+ 		}
+ 	}
+ 
+-	ps_cleanup(nxpdev);
++	ps_control(hdev, PS_STATE_AWAKE);
+ 	hci_unregister_dev(hdev);
++	if (nxpdev->psdata.wakeup_source)
++		devm_free_irq(&serdev->dev, nxpdev->psdata.irq_handler,
++			      nxpdev);
++	ps_cleanup(nxpdev);
+ 	reset_control_assert(nxpdev->pdn);
+ 	if (nxpdev->pwrseq)
+ 		pwrseq_put(nxpdev->pwrseq);
+base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
 -- 
 2.53.0
 
