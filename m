@@ -1,71 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.24
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798593557;
-	b=SDVmcq2vjvyHjfoe2nUNRdDT6EXt+fPjUycsARFfm82k3LA7/Ipf9mkOK5hkWM0FrrBB
-	 Dx90bV9Se6CbA0jOVPdYUFI42CMf5jLOtobM7ZZW0znVUAihllk1cLeYW/Xts8KScYbzT
-	 jRCDxJkAx2MIiEO2U74Fz2kVopZyCpB153w9O6jnp4sXTtukrL3l5Zz8KfrdT8D1g8X7O
-	 CDKFcfB1DoIF+1/DgOO+aCZIsp8Smv/N6ReysHhJGrfRr2pxGcaboWMwxtBNkrxTU23NY
-	 7vUCEIrY/ASK+SWmOfowArK0OyvL9RyIxPl3RRuX4vjGbJIRDbA98qyYyUt8wyjA7Wg==
+	t=1798593605;
+	b=p6MSQ6tVCSqO52fgbnwwzact+fFmBvqQxbVciPY5OlUgp2eyqxvZY8CPtzJz/WQQSlgI
+	 Q8n3MFs6wLuYtjuZyYcPCjWaQ3s0wSd8MKo0VMqy+q5J3imFNp6zx1xprNvfSOCH9NGXU
+	 TDiPP4EZG0FJE7Z1p26W0XJL2p3OrBoZTjnfzbXQBK7HSDICc7/1qj8frjYtSjBXNt7jL
+	 a9xN1mXTw/J19JGvlZigaA0PzlbSxcRn/hgdCaNEdeYtGZ2PfHvA8GsIV12hDRElcvAZI
+	 cfIOW9y2RzsBM0AidY4SuyR93LwI3PaHCWfjagGcwIjrBW4oNVYUdm/gH2QdHtctJdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798593557;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=smm1UqxCTUgzYGVXTh8giHIrA5NqyxY+WsTXPUZhgi0=;
-	b=xM8PEFZGOB4Bqiy/imtFBPyMNSeynvNtXOU4lHb2ck6s41Wo2OuD6kH0/yNT/LLZ13Pw
-	 wjelB9rYUt2A5FesE5kBLN8iGhwn7FoxDqUJW81zomXNlWXd8GCmY2ejVXF9QJHhND4h8
-	 bL2Huv4Fu0nvrSjYC7nJZC6GEpqbEANuuyem0W7KOv2ThdBSSrW+dbCkWAxfCRwEfAABl
-	 PSagmn7Noev3ilB4cDcN4P3u6t3Uv8hWRlpbeZaFV6I1lKOfHjR7+pFggdeDUcI1Tuqpl
-	 1Jn35ruLmHQoVVQEqF3fs2YCxoEBocm5GsU0CpwPzs09SiJx+pzGJUpd5kH5s3JJWOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798593605;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=d1pkVo4dooJKVTW/9pqY8Q4Rl9Q6pKYwnQKyeLT7ICM=;
+	b=03svLkcr1qiI7l+kXLz964oW6KASCnBXnkk12WBa610E1wkEeHtywMINQQtIx097yVJe
+	 NNWANDcnKEANnVNgzOJEINjaq0AhOt8MuAZ4zxiBRlDgMzwKLzzKPdcgptLLvLO3h/W9w
+	 Tw5qZgayf2604yEqmwIqnRnF8hmzMjA7Zt/22qr2ojQRDNmrUojKmM5o7KEkEWQyb/gnM
+	 wayV2EUe9lTTi7ToZsM/GmTugpjk3RYi2R6RIuD/hgbwyzCw23ELlsIgQPKGP0+5mAg46
+	 MjhBDI98u8b9neHv+wNvMh7hpmKG4xvxv5R4kdJ69Ao5jvBdbB8hjERjlHancpAEHeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="Ti/HOC5U";
-	arc=none smtp.remote-ip=91.218.175.24
-Received: from out-24.mta0.migadu.com (out-24.mta0.migadu.com [91.218.175.24])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="kJce0hR/";
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E06A6606A68A
-	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 01:19:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E06A6606A68A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A80A606A31F
+	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 01:20:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A80A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Ti/HOC5U
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=VT6dgop8dG/xm/QEw9RJz9be+IYmvGoMqU/0+hdrfj0=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798593554; v=1; x=1799198354;
- b=Ti/HOC5USUHpg+KD6XQohEp6QR0KlibSzBxQIbz2trksG8lEsXhFMS76DDX/TExB6IPsyVek
- kOGmtIxyUdBlR5T5HVW3GDWcNAYmKQh9OeXoJkRsd5XijHaubPk7CPUw6fAZNWIzrHZrxjXzbAm
- GGLXoGho6LJZiIeD3sorIvSM=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 57a05989dae9b3e6;
-	Wed, 30 Dec 2026 01:19:10 +0000
-X-Mizu-Trace-ID: 57a05989dae9b3e6
-X-Migadu-Flow: FLOW_OUT
-From: Qiliang Yuan <qiliang.yuan@linux.dev>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Qiliang Yuan <qiliang.yuan@linux.dev>,
-	Matthew Wilcox <willy@infradead.org>,
-	Jan Kara <jack@suse.cz>,
-	Vishal Moola <vishal.moola@gmail.com>,
-	fujunjie <fujunjie1@qq.com>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Usama Arif <usama.arif@linux.dev>,
-	linux-fsdevel@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2 0/3] mm/filemap: read ahead for mmap readers that move backwards
-Date: Wed, 30 Dec 2026 09:19:01 +0800
-Message-Id: <20261230011901.1318728-1-qiliang.yuan@linux.dev>
-X-Mailer: git-send-email 2.39.5
-In-Reply-To: <20261229153410.abb34894482769f02d9bcef5@linux-foundation.org>
-References: <20261109-bug-mm-mmap-readahead-descending-v2-0-abac52890a9c@linux.dev> <20261227224653.0c5013ef4c3e02f3748ab255@linux-foundation.org> <20261229153410.abb34894482769f02d9bcef5@linux-foundation.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kJce0hR/
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bdb10988eeso52589865e9.1
+        for <stable@vger.kernel.org>; Tue, 29 Dec 2026 17:20:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798593603; x=1799198403; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=d1pkVo4dooJKVTW/9pqY8Q4Rl9Q6pKYwnQKyeLT7ICM=;
+        b=kJce0hR/nXUEUo4qVp1jyAtgbFxEuFYqHjPyfivrUJndxl5IRECaNgFNqQwJbCPSs2
+         qLV0XKlNn8BMUQlbNfyDxx38q3yVgHnwQJ7p49xq7EXNuGpnk4L74Q3575hFrjNmLCBn
+         oi5Frp360MR3V/6JIde42OnJI5Uy/7MOBQwq/KvSMBrtB5u/CFyW0AJQk3/kLnJqNx8a
+         oO2fJMEo6ocX4FTJla0hLgTnU8giVPpGYswH/21DlRG83ivsZuIfXPRTsbAIEyKSJwiG
+         8ZejUd6tnZPN3j6nFAC6AZsJ1vf4Vqd8li9osnaULD3Pwai9DztRC5lY0U7MLK4N493M
+         D05g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798593603; x=1799198403;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=d1pkVo4dooJKVTW/9pqY8Q4Rl9Q6pKYwnQKyeLT7ICM=;
+        b=hiU8NDk9anvxSjjrX/TB+HpeTblU37c4fgjegOUa+CvFsnuIg+VLmub/dn85JjYsfs
+         RxXnAunszEogUGarV2S4VPFK6OO7pxzm3AT994g+4JSBETLOZm7iv9HtqI6ED7uHE4Di
+         /CZ9dp+rZTGZkXJ+7AYbIGcs0awEiUMu3m4/ODmLRXSSvX9Jt27UIQH6T6+xvOVUgXN4
+         cCfrHdp8uQlp1r4CatW1HDFae1WvPn2HGZY/0K2lgO+DG3vUZnf/2s5dNOfsf5IsLIu2
+         K+M0zFsj5IJ2houE/HizWk823GWAwDYWYLKjJ/gEACRIvBUtYKEsk2HcSzCAugkR8kvr
+         1QiA==
+X-Forwarded-Encrypted: i=1; AL+hErG65u/noNGS3ckqA5PkLXXcW6NzqN1p9ML4gltBA8Dk1AwOnnWGnWWoggDMJ42YnrKBA05qVpQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE19V18yzUmUFAKkVlZPBZwn0ZSlv4XFN15p0By/3k2iwewead9
+	B4R9i5SlicWeDzXLjGdfiWFsI1/Dq5P2XoSOZ7VAOCMsI9CgY1D4mBvr
+X-Gm-Gg: AZFdTZdI+d4O9pzUVSuzzSILxeaBmIEwwoXmk4DW6KhVPzgfm1u3XR7qB9cZEQGLZKB
+	s2ycSLZmYWrj3oH7EvOLR6z6n/icrdZch+RvFxPXf1rpn2cRB5FgnXcdtjTrDj8vnZj0D9vc0eC
+	5ukt0+AMMPrS3uBP9LFS4gSXQrhvW5xhXMEPRNGor4rEx+mLC63V2/hiEgLlY3Q1sUXdq/aZNyx
+	tGVWX7lwagbvKpZWu8+tiLAFQ7vLUKzeX4zrhIwAZSUX5nUT9dO7yQ/jyHePF6gJ97UsPs4DTPb
+	kPeXqiYkYYc9HPm/JlT2PKv/i2sKoUOfRh9U47VLuooI4lQg4r34Sfz8uKPBEUTeo9mqy6kuT7G
+	DkX9fuM5CxzjJvyiyN3z6qHMnAvuUIlx6xyMRv+MLuVzsSGz9hRo/uOjDhsNtwnUPg6BuJFnNro
+	6dllrQ/WCvarbFShQH0oeEFEtXWkJSX1IiRvoMf8wf11+ESRpjpVHXELtmF/c7wsTReAxZmKb21
+	cY79Cdt+5UTf9n6ItG8gSV4uF/XLt2xsz4Kpchy0Rt0c//q/wvYMeUr3cOq+NxkCr0mdgmF6+Bb
+	x2c8SHdP6SnGM8EfPzmOZmMkA8noo2d7eIoM3ND00WzSzKdIEQgnaJeTkQ9B
+X-Received: by 2002:a05:600c:3e87:b0:4bd:b783:56e1 with SMTP id 5b1f17b1804b1-4bdcf85bc2emr371570935e9.4.1798593603568;
+        Tue, 29 Dec 2026 17:20:03 -0800 (PST)
+Received: from [192.168.1.131] ([79.117.174.140])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf43731596sm10754415e9.3.2026.12.29.17.20.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 17:20:03 -0800 (PST)
+Message-ID: <c5ac9aa02bad30dde14273cb0654b6e710895e4c.camel@gmail.com>
+Subject: Re: [PATCH v2 1/2] drm/amdgpu: don't set the valid bit for
+ GDS/GWS/OA PTEs
+From: Timur =?ISO-8859-1?Q?Krist=F3f?= <timur.kristof@gmail.com>
+To: Gyula Sebok <gyula.sbk@gmail.com>, Alex Deucher
+ <alexander.deucher@amd.com>,  Christian =?ISO-8859-1?Q?K=F6nig?=	
+ <christian.koenig@amd.com>, Natalie Vock <nat@pixelcluster.dev>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, David
+ Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ stable@vger.kernel.org
+Date: Wed, 30 Dec 2026 02:20:02 +0100
+In-Reply-To: <20261229124042.63203-2-gyula.sbk@gmail.com>
+References: <20261229124042.63203-1-gyula.sbk@gmail.com>
+	 <20261229124042.63203-2-gyula.sbk@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -75,75 +105,69 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
 
-On Tue, 29 Dec 2026 15:34:10 -0800 Andrew Morton <akpm@linux-foundation.org> wrote:
+On Tue, 2026-12-29 at 13:40 +0100, Gyula Sebok wrote:
+> When userspace maps a GDS, GWS or OA BO into its VM we write a valid
+> PTE for it. GDS, GWS and OA are on-chip memory and not VRAM, but the
+> PTE still gets a VRAM address and ends up pointing at the start of
+> VRAM, at memory owned by other BOs.
+> radv maps every BO it creates, GDS and OA included, so we can't just
+> refuse the mapping. Leave the valid bit off instead.
 
-> And boy I agree with myself now!  I've done ~7 rounds on this and every
-> damn thing I tried ended up regressing some other case during testing.
+Adding Natalie on the CC because it seems like this is the kind of
+problem she would be interested in.
 
-Thanks for spending that much time on it. I ran into the same thing.
+That sounds like there is a RADV bug as well. It looks like RADV indeed
+allocates VA space and maps these BOs. I was under the impression that
+GDS can indeed be mapped into the address space (otherwise the mapping
+would be refused). If GDS in fact can't be mapped into the GPUVM
+address space, then I think we need to decide what to do. I think we
+can handle it in one of the following ways:
 
-> Qiliang, am I correct in believing that we've never adequately handled
-> this access pattern?  That there's no known previous kernel which did
-> this well?
+(1) the proposed solution to not set the valid bit would work, but it
+feels wasteful as the end result is the same as leaving the PTEs
+unmapped
 
-For MADV_SEQUENTIAL, yes, as far as I have tested: it was already slow
-on 6.17.
+(2) we could refuse the mapping, which feels like the correct thing to
+do, but as you noted, it would break RADV (though I think we also need
+to acknowledge that RADV is wrong to try to map these BOs in the first
+place, if they in fact cannot be mapped)
 
-For MADV_HUGEPAGE, no, it worked until 7.2. The 2 GiB walk took 1.42 s
-on a 6.17 distro kernel and 0.53 s on the parent of 0b9c0aeba938, with
-read_ahead_kb 8192. That part is a regression.
+(3) we could make the mapping a no-op for memory domains that cannot
+actually be mapped and return 0 without actually writing anything to
+the page tables
 
-Without madvise(), current mainline does fine: 0.6 to 0.9 s and 514 major
-faults, because read-around also covers the pages below the fault.
+I would personally lean towards suggesting (3) but would also accept
+the other solutions. I'm curious what Natalie and Christian think about
+this issue, maybe they will have a different idea.
 
-[...]
+Thanks & best regards,
+Timur
 
-> I'm presently trying to find an adequate solution which avoids adding a
-> field to the vma to track corner-case readahead mmap access patterns
-> and which avoids newly introducing page-table-peeking into readahead.
-
-I tried something after your first mail that needs neither. When the 2 MiB
-range above a MADV_HUGEPAGE miss is cached and the one below is not, read
-the faulting folio, then the one below it in a separate call, and set
-PG_readahead on the lower one. The fault that reaches the marker reads the
-next folio down. Misses still count in mmap_miss as they do today, but a
-backward walk hardly has any.
-
-The walk then takes 0.38 s with 4 major faults. A mainline run earlier on
-the same day and VM took 16.85 s.
-
-It is not free either. With 8 forked processes reading a cached 2 GiB
-file at random in a smaller memcg, it reads more than mainline (medians
-of 10 runs, 20000 reads per process, measured on an earlier prototype of
-the same idea):
-
-  memcg   mainline (MB)   marker (MB)   change
-  1536M             928           981    +5.7%
-  1792M             729           840   +15.2%
-  1920M             547           622   +13.6%
-
-This comes from random misses that happen to have a cached range above
-and an uncached one below, until mmap_miss stops them. I can send the
-code if it is useful to you.
-
-I have not run your patch yet.
-
-On your first mail: two of the problems on that list are real in v2, so
-please don't take it. In the forked random read case with a cold cache
-and a 1792M memcg, mainline read 1430 MB on average and 1492 MB at most
-over 100 runs, v2 2914 MB and 18604 MB. And with 8 threads walking
-backwards, only 211 to 323 of 400 ranges were mapped with a PMD, against
-361 to 400 on mainline.
-
-I also have to correct my cover letter. I said that loaders copying large
-files out of a mapping hit this. I have since tested memcpy() of a 2 GiB
-file in chunks of 1 to 32 MiB, with 1 and 8 threads: mainline takes 0.3 to
-0.4 s, because the copy only runs backwards within a chunk while the chunks
-themselves move forwards. So far I have seen the slowdown only when a
-whole file is walked backwards.
-
-Thanks,
-Qiliang
+>=20
+> Fixes: d38ceaf99ed0 ("drm/amdgpu: add core driver (v4)")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Gyula Sebok <gyula.sbk@gmail.com>
+> ---
+> =C2=A0drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c | 6 +++++-
+> =C2=A01 file changed, 5 insertions(+), 1 deletion(-)
+>=20
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
+> b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
+> index 9ad3b6fa6853..91b43c3a8815 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
+> @@ -1451,7 +1451,11 @@ uint64_t amdgpu_ttm_tt_pde_flags(struct ttm_tt
+> *ttm, struct ttm_resource *mem)
+> =C2=A0{
+> =C2=A0	uint64_t flags =3D 0;
+> =C2=A0
+> -	if (mem && mem->mem_type !=3D TTM_PL_SYSTEM)
+> +	/* GDS, GWS and OA offsets are not memory addresses */
+> +	if (mem && mem->mem_type !=3D TTM_PL_SYSTEM &&
+> +	=C2=A0=C2=A0=C2=A0 mem->mem_type !=3D AMDGPU_PL_GDS &&
+> +	=C2=A0=C2=A0=C2=A0 mem->mem_type !=3D AMDGPU_PL_GWS &&
+> +	=C2=A0=C2=A0=C2=A0 mem->mem_type !=3D AMDGPU_PL_OA)
+> =C2=A0		flags |=3D AMDGPU_PTE_VALID;
+> =C2=A0
+> =C2=A0	if (mem && (mem->mem_type =3D=3D TTM_PL_TT ||
