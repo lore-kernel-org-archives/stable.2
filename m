@@ -1,49 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798663206;
-	b=GfxObCKxgzAeXbz6+MgeEyiSWAqqRPIXxDpcgktgZsMUYQuPVYinmTYx1wfqG0MHzhh8
-	 4uw+LilDpt6R9Cxl4kMiKonBBykUlRmjjzYH7ArvcZD+u7cGpcud/KOlUKlHHBwiFIQ8v
-	 T9ITtblcP14/Zpk70raJal4SHZixcLYhtj3MA0REB+mK/5Sv1SteoEKwoIw4MYa0Sf5/B
-	 USy6rkWDuPfYnFG7mOyDV1qFgrh7Z/Jeep2c4vJUlCTg7ozr/Sapu+UwhPCwgLdqEhBIj
-	 0Sq3W1zMhXEpwBQC5edG16OCK6G2U3N6YReZw3pJAZ2CixTFNCmynRVBddrPzqmcWZQ==
+	t=1798663267;
+	b=hush+RKjU8YUtITleqG4kOGetRY3ety55ATQqWaxh/8NHHUUXqcCG9vgz7E9dK/pMV47
+	 tjluqRk6Uw5jWyLNuswkKerj/6TkDgp43FagLs4FbXrN1mYDNygSZb8Uvgwvwkpgp18zp
+	 WmjoqT1RkH9zGFq/P8olA4C4kRmedTxMH14Nz+DIeFF9uchZasD+nM+1JINij8Wv8DkmW
+	 tH40IDsowoxQe9FHQm8hIwRAm6GhzhrgppKAxZaioTHApzVSTDCNtwAKkyljaVD+b7XWo
+	 AZU/ArZ+o3Vl2aVpqh/kjWvul+LZsKS39Yk8SbTKxfsLtSopTYTULP4J4LVg4hT2iZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798663206;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=Xg8LguqQFb0BCq6H3KPQakWn8IBYYLhbimRjuX22XwY=;
-	b=TrZ7geMWjusXYngPGBkyihBDKdg6cTWiO2WuzxvoOQfulMbk23iIWsrb6IbT0/kOm09l
-	 7YnrxylFKKPsAIpJecDbhz+WweM50YFGEhQd1yLrMckbkXYlrGmqbR7xQxDm7jbLHSnY+
-	 rbWyJpvpQDv6i0dI+w9BO/dRLPA7hVIyYzjG+Mau6yW8tuPfNyBRXyAq9MD6ENedPPPaw
-	 W8B38vkZNOzXit5+/JAWnSuhEMc615kjlLTqS6W7scWeN72zS4Ydzid2BlJAcojf/9o6O
-	 3+oyChOIpNiKmYXUQ9kvDP1cA6RNggTCtNoDQaQIG6PgEbb2Wcuo07BzK6URsh+37gA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798663267;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Y6VwuffeyzM1eDnFdQ1ex+x9v199QM+Vz3eNPyFG3gk=;
+	b=jh86hmd01ZY2OOrG9pKC85Pwhq0quBPwKe4zzBVGzw5SDz3v9t8S7N5+w6qJpcDjYeNX
+	 I+D9qKHlYdX1b4k6Q9JAtehs7jeBX4V1q3fPY8DwDxnthS0HOtr4L/6GdmGZDDqRwftYI
+	 k1slohDA5sGimjf4iY2/zJ5UcFSkfSeLgOJ7Zu+GIDKODgySV0ZVvGd6WvIeVWYVQqaMN
+	 pCa1pqPH42fBh0IrUYRArijTV1LnHMdLsv2p8es3EI9vWlhTwftnakL1OdTI7A9YwqZDh
+	 MDDs4PY4LRRDfdCyOA3wKNeNJm72mA35Ofz5ScVuDyvirvgzygUSGJco8WjoId8Myxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DyO0sEmA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LwqYPljF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 710EC606A31F;
-	Wed, 30 Dec 2026 20:40:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB7A6606A31F;
+	Wed, 30 Dec 2026 20:41:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DyO0sEmA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0894D1F000DC;
-	Wed, 30 Dec 2026 20:40:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LwqYPljF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E822F1F000DA;
+	Wed, 30 Dec 2026 20:41:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798663206;
-	bh=Xg8LguqQFb0BCq6H3KPQakWn8IBYYLhbimRjuX22XwY=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=DyO0sEmAx7uRADJ5hhiCLeAln/vrsX+bPrylWLdX0V85m2IK3p9qNsR/cBjaG18E2
-	 Iewpw+2bW0gW3XT7VZA1eW+2lnS1y/os008j2u4zkSu71EXhejJ7EVdAcS0XY7Fo68
-	 Jt0/d01lITea/EDIh+1y7tYUNgo9oEbSu/PvWfEYz8I0dqdTBKnsbhra/fKWOHD0kN
-	 /Lz9jDlPsfCFYdUDlankrLQIyQxz/jN+Juv8zcOj6Dh4Hmu3Uyp78j+BwW2vvaOeJ/
-	 QzfAGt2GtfJOTk+C7Wg78RZCychhewPsuy0KhbB0flH/G3WqUbD4kd4KLYqvpyvGL8
-	 lkcAZDQwM5Wcw==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id F3D2B380820F;
-	Wed, 30 Dec 2026 20:40:05 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1798663267;
+	bh=Y6VwuffeyzM1eDnFdQ1ex+x9v199QM+Vz3eNPyFG3gk=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=LwqYPljFJEtQb26/y9o5w63R+BIo4MnE6gF4KOSra9f+UdPAlVG48xobQV9EeRu02
+	 6oXj/0zts/i+XJo2r4DCSMr7VR80GMtCVYhP53fPkjXBvODoAFoaiDRcq6ZAj6c/PG
+	 qdAp4BT+9rSx9/WyxwfhFT/xLRe3uX4cHVXioBYfO0rkqPpHTSPEWB6OFQMfqK7T/D
+	 BcUfZtVHpRuOLyt286QlrVdXea6VFG+uH/TO2d4ff0NLSXS18oL7qjaVgqVqGrvzbg
+	 m/IhaqluWLH2q5oT1b7kmr97289xiCHZFiEB6AUPCcEEzNFHC6a1khvNicZgpyo3gj
+	 Iz4ZfjalnKLAQ==
+Date: Wed, 30 Dec 2026 12:41:06 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Minxi Hou <houminxi@gmail.com>
+Cc: netdev@vger.kernel.org, aconole@ovn.org, davem@davemloft.net,
+ dev@openvswitch.org, echaudron@ovn.org, edumazet@kernel.org,
+ horms@kernel.org, i.maximets@ovn.org, i.maximets@redhat.com,
+ jesse@nicira.com, jhs@mojatatu.com, linux-kselftest@vger.kernel.org,
+ matttbe@kernel.org, pabeni@redhat.com, paulb@nvidia.com, shuah@kernel.org,
+ stable@vger.kernel.org, tgraf@suug.ch, willemb@google.com,
+ zoltan.kiss@citrix.com
+Subject: Re: [PATCH net v9 2/4] net: openvswitch: do not record user
+ features when the change fails
+Message-ID: <20261230124106.5f013ed0@kernel.org>
+In-Reply-To: <20261224065246.3615325-3-houminxi@gmail.com>
+References: <20261224065246.3615325-1-houminxi@gmail.com>
+	<20261224065246.3615325-3-houminxi@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,47 +65,12 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] net: dsa: mv88e6xxx: remove MDIO bus from list when
- unregistering
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179866320479.3679625.15959515410502387520.git-patchwork-notify@kernel.org>
-Date: Wed, 30 Dec 2026 20:40:04 +0000
-References: <20261230001434.1608545-1-jinli@everpuredata.com>
-In-Reply-To: <20261230001434.1608545-1-jinli@everpuredata.com>
-To: Jingyi Li <jinli@everpuredata.com>
-Cc: andrew@lunn.ch, olteanv@gmail.com, netdev@vger.kernel.org,
- kuba@kernel.org, pabeni@redhat.com, edumazet@kernel.org, davem@davemloft.net,
- klaus.kudielka@gmail.com, f.fainelli@gmail.com, stable@vger.kernel.org
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hello:
+On Thu, 24 Dec 2026 01:52:44 -0500 Minxi Hou wrote:
+> Reported-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+> Link: https://lore.kernel.org/netdev/998d522f-e61d-420f-9834-6bdcbaab1361@kernel.org/
 
-This patch was applied to netdev/net.git (main)
-by Jakub Kicinski <kuba@kernel.org>:
-
-On Wed, 30 Dec 2026 00:14:34 +0000 you wrote:
-> mv88e6xxx_mdios_unregister() frees each MDIO bus, and with it the
-> mv88e6xxx_mdio_bus that is its private data, but leaves its entry on
-> chip->mdios.
-> 
-> Since the buses are registered in mv88e6xxx_setup() and unregistered in
-> mv88e6xxx_teardown(), the stale entries matter for a DSA tree with more
-> than one mv88e6xxx switch. Unbinding one switch tears down every switch
-> in the tree, and the switches that stay bound are set up again when it
-> is bound again. A switch set up again that way adds its new bus to a
-> list that still holds the freed one, and its next teardown walks freed
-> memory:
-> 
-> [...]
-
-Here is the summary with links:
-  - [net] net: dsa: mv88e6xxx: remove MDIO bus from list when unregistering
-    https://git.kernel.org/netdev/net/c/a1a0a0988360
-
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+I don't think the exchange here warrants adding Reported by and Link
+tags to the patch, it's a distraction.
