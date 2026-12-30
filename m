@@ -1,79 +1,157 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.32.40
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798642164;
-	b=XcSaFDCozL7DRwngOCoofzKvUVYp1l9PsW3cyZPc+Mk3vm5wsVdYleH0kfqEVUZIJFPa
-	 ffRJekN0yTXHyWp4l3W+6HRNwYHLZyB+stfWzfFPVKriN3VCWaSlsGDl6wy+uqnSzTNzK
-	 Daj3VcO/tQgE+X3EnDnXu7W/ARqKC6Td+efiVwR3MB1D3bpX6I0bAuR4VFegNRnNTjRs7
-	 ORD2IxHTMDmvbW5/n5dvtYTAxWkh84I9mavgZhVZ2ncxl6/H6nCVH7YfiAV/sH/DUrU6q
-	 p+mDW3FGPvX7788trH5hY0sx5Ky5n8iaqf/lq5N6g3G2NTT9nXgiJJ1kb2cahSTxwAQ==
+	t=1798642889;
+	b=Nvtc8UHOEx8Ti9ZFHudavg8cu6AlpY5I8fheH1sWO49wr/Ys0ZRIVh83ZrBpFeBLOXUZ
+	 LNNuq71PM2N0VrNY2zTo/H26vmmkDZRWODQaCqh8JntjLcNbLTShBlXjHT53veJx0v34n
+	 3TXoOdFpP91BEcb6NpBRMf6H6VJ+hy/tgEZ0D62w7UkVHJoYStTOE16QsqrizLLzD9e9I
+	 ggpfUfxpc2qOI44KM2c+pQ6S41UM5sqMVWSLvMpwbGtPRJUpsaSSeEDf7rPtK5bu5TUsR
+	 lZTVPBGK1hed+RyFJMjLPOrtq4kqld0p8hcKu2EbBxpK59qsWxvrqFcvjgBk3Ipxdag==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798642164;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=C4JjCAxf5TZQCHo545C6XernImYy1xmUy72oXCQQZUw=;
-	b=yzJeiMZvwKOmvhMzUEdCdUwhniP3OvLMjFK0u4OcT5Xja3Ih/7sXeLJbOtPA0LuFwlAq
-	 VSbi1c3X6e56b6Otnet1N8hAOqV+AF9/+3dNL3edjm8eXL5oCydt1NNAdg1Wo0k3hlchw
-	 JOp+JUthhFrtg7NGoaOSpfyn3GP+0dpaPeHdQub5AyRu1lAAv+D2aLh9G9rUI+/SBUglc
-	 1LqdozPyjnt5Hyo8hgzENtHeu2p/9vvNu7WCX2Fj4gSi68wgAyrUrH2h3ouQ1Wu/mElEo
-	 oo7tGvhS+eft0iQTM8huo6r/ZKEQe7Ejx5CZxBD3XRHXsX6Bn+ESHAGjbVEJeM5EDOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798642889;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
+	 request-id:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-slblob-mailprops:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:
+	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=KE1HEZXjGMjOkRxPlXmR3GKJrKZCEZcqD/sbEZKLsP0=;
+	b=zehTI7QiYe8etLlf3J9xKA9p9/3yYqsMIPUTazJ0nXjLdVRhUTaWu9F/GZecjvxk1PEh
+	 F9W9SC1GPM8Shj7ArZJZiFyYWgkH0/kQ+fZReQgI09qhditl0pZ8S6tT4NmiU42mMx8mO
+	 lFB+FsRERSomgmo2m+gLWmwKKcDxMF2FEsNrZVjeiWjjRjip1Q0Kt+rdoQgAkqjTmsQL5
+	 RbJ1H96MQ8KyGzp1h6PdD2GzRoCKaYnDNRXxqXS6CC1T/SNlzVrFUHh1qr3haLdSsJQSA
+	 LkvCRwhwWpGqCJjroadMLxLOURDWbUvC/vsyeUdCuLRRtM/uMEZg5+B2JJy3tZr2f0w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O+reU7El;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=outlook.com;
+	spf=pass smtp.mailfrom=outlook.com;
+	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=I7Y7qaLQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.32.40
+Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazolkn19012040.outbound.protection.outlook.com [52.103.32.40])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72443606A31F;
-	Wed, 30 Dec 2026 14:49:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61AC4606A687;
+	Wed, 30 Dec 2026 15:01:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61AC4606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O+reU7El
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798642164;
-	b=L9LNOyEaO/5gIA0jPFeNaAClD+nARi0HOCADhYqjjS1t6Z/ri9Ag3yl7B1DGXmWh/UKv
-	 sko7otVZqcrg/uqNjrc/j0WGs7Ms0gbBHGi55sVjiU5M4VrAUtL0w2UVMS6vB+p94Q//f
-	 R89Xlg/BX4OmBMnWXWkJHpcZPRglVM57pIpVcEKdphefyynM0Ghzv/HTwlU1YY1Sw4o8F
-	 8ekF4Ls7bxSsglNuYcdFanaaDuoTfpASiWqVVTr5I1FuDEuiwaNOFhKAC4rYGrbOz4foD
-	 SVX73HbOsEBJTk9T/65kBwYuhscQs0H3ngF7IrYsK36ufcBMlhvMK3k17FUSOi1RzWQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798642164;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=C4JjCAxf5TZQCHo545C6XernImYy1xmUy72oXCQQZUw=;
-	b=pDAPT5/w6CvPp7qrpjkr0d6vCUMcESMVmrLtItn5LAPgdu0xSaX5zaw3ycjlEdQR5QbM
-	 eVWCyoC5u84JNxEabBgKRF+ZLB+FHsDWmX7kUWpgqKkrLNdy96SdEySp5UQdzNbRC+VIh
-	 f1bzsRtlpSS3ALcfxJJi6MQbO8wVeH09/HHsfTbu2uE+pna1IUH42YBVYZj9YiKpV1Ezo
-	 lVEkTnhLPiqeXvm8gWKtXHuaKqb1aBO8hfT5yc3LVk1h4ZDf0drL962fL5of+vw3c0Yme
-	 By75eU3tKAqnDNIHMszKA7zRNiCUAxcfLrhJJ8iIgjehGGkARA9XJwrowxYWBT/Ssmw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7E1AD1F000DA;
-	Wed, 30 Dec 2026 14:49:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798642164;
-	bh=C4JjCAxf5TZQCHo545C6XernImYy1xmUy72oXCQQZUw=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=O+reU7ElLvTgQ2z35P0YVXH5ddK69AoKmbhpkgPy/0p72pg4xBSieC6dDtewFfQ8Y
-	 bYqSxatGCoBcwWtEmChnrSX4nnpSForBmHrTOhz7h4w+xeS/6Q8vK7HbC90zK79tad
-	 Vqub02Wi6E9CniAQ/Bd9czcE0jxiR1Qr9qEWzeXU+zRpFg6McjjEwgOoH4Op+qLrHg
-	 CgdUs91DPOAYguJk70nb7iqFpSq5RkdEWAhQjF1w+JPwOhjATWDsJR/rZDtFJfUXww
-	 Judb1jHqvhOKhtuKJeKUUgw9NTvdUG5Xrthf+HtxuaKS0069Jp8sqThJ1DmFNu3no/
-	 oRPw+K0zlzm8w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0B7B658B64;
-	Wed, 30 Dec 2026 14:49:23 +0000 (UTC)
-From: Shahak Morag via B4 Relay <devnull+smorag.akamai.com@kernel.org>
-Date: Wed, 30 Dec 2026 16:49:23 +0200
-Subject: [PATCH v2] accel/ivpu: Check the exported object in
- ivpu_gem_prime_handle_to_fd()
+	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=I7Y7qaLQ
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=mL+sfiM4S2Q9zGnyIRtUJBzQGMdzTy1+LUVdlSrlfNpj3o/B/Iqm6kHaP87cSHiBAz+vlIQCKNUsj8IIhYzPhoYU2ZPw1FY+2j6Dtn9rcGDrIcpNtRdqgIk5zRcjITTYwvBg/wEDsOxPLJAJlzmRQd6wy8HOncqw4zzN3Bbd5BvHZ1LcCc7aDxSy4JWV4G463Ayp7XjE4n50E5tbQ66EXnLFVs/z6TyOfmXwzboOmXe0/Z93gMcydas/eSKbHbu7Uffpdv2SRRMsg8UIvpNPpmpqBnr8RiiS93svZgpb0digx/Og/7umdjZ+xKmf0HMh1kxaH83m7J6e8CVxTUL+tA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=KE1HEZXjGMjOkRxPlXmR3GKJrKZCEZcqD/sbEZKLsP0=;
+ b=tRD8Dqn+BMfHObpBS859HjaBI9FOZgaFP5yn+dUHAbUhJyVy3HsZS5N2aUPIGK+y3sFflv3IZi/4mpClIGeOeSMOhqffjVGN4NRGVVv31/uO3E8CM6qj7zMk2zPPcrv/tjN2qzdMQ2NfIJ2OkmnuE26y1BRHO5p0nY0r9BDZ6yBc1wj+U+xKLwttM7KzusyPCtI8QkurT3yK2SRYxAvEdxuo4XEytdJFXD/mv2xwGY7q89yL6mBStklmbGMfzpEP+FM8Mm5lufOBCvNItKmrEPetBnzAsIxBrJSzNIa7o7VWerBbFgkIAHxhy8zQABF5RnMeKxD3ooExG2ShkDzVjQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=KE1HEZXjGMjOkRxPlXmR3GKJrKZCEZcqD/sbEZKLsP0=;
+ b=I7Y7qaLQ+yEZXLhX7lgd6CmZQC/EWGkTexGxBFZj3SWAwSrcPkfiqZnCzheaXbNnEvjCGpYlUtAtLRYtBS734ywEy1PE5wbZSVlW2ePkhc+n2X/N3L3RuPSZDKjPUKPr+qiCWFMRjHrtYUfeb9gunz4oPxnHwTDyKIR3yV5OULzGsmnI6Ra9aGFetMLKnDRKf+UaU2FqQy9q6SRguTwvmwVZjf706bn2TY0ii5cuGYzVY4iOsUp3kYWbNNKqcHIgHnP5VGa55s7TPCSh0RiSX8hVs3JskxV6XvWbEmK6muy2HQllCB2ePeu8TZy5db7oOxzr9qjFbBHDl3loMl0qYQ==
+Received: from DU4P194MB2971.EURP194.PROD.OUTLOOK.COM (2603:10a6:10:641::19)
+ by GVXP194MB1878.EURP194.PROD.OUTLOOK.COM with HTTP via P2P; Wed, 30 Dec 2026
+ 15:01:26 +0000
+Received: from DU4P194MB2971.EURP194.PROD.OUTLOOK.COM
+ ([fe80::e38e:ed60:52c6:4554]) by DU4P194MB2971.EURP194.PROD.OUTLOOK.COM
+ ([fe80::e38e:ed60:52c6:4554%7]) with mapi id 15.21.0779.007; Wed, 30 Dec 2026
+ 15:01:26 +0000
+From: James Sawyer <jamessawyer@outlook.com>
+To: Gal Pressman <gal@nvidia.com>
+CC: "David S. Miller" <davem@davemloft.net>, Eric Dumazet
+	<edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Simon Horman
+	<horms@kernel.org>, Alice Mikityanska <alice.kernel@fastmail.im>, Danish
+ Khateeb <danishkhateeb03@gmail.com>, Alexander Duyck <alexanderduyck@fb.com>,
+	Brad Fitzpatrick <bradfitz@tailscale.com>, "netdev@vger.kernel.org"
+	<netdev@vger.kernel.org>, "stable@vger.kernel.org" <stable@vger.kernel.org>,
+	Sashiko <sashiko-bot@kernel.org>
+Subject: Re: [PATCH net v2 0/3] gre: fix GRO and GSO of packets with a
+ checksum
+Thread-Topic: [PATCH net v2 0/3] gre: fix GRO and GSO of packets with a
+ checksum
+Thread-Index: AQHdmG6kt35K+29yLE+dftLUssq3Fg==
+Date: Wed, 30 Dec 2026 15:01:26 +0000
+Message-ID:
+ <DU4P194MB2971C9D1095B348956855444A720A@DU4P194MB2971.EURP194.PROD.OUTLOOK.COM>
+References: <20261229-gre-gro-csum-v2-0-5ce71096ac65@jamessawyer.co.uk>
+ <cceecd89-3ebe-46ee-b39d-2afb4cb660c0@nvidia.com>
+In-Reply-To: <cceecd89-3ebe-46ee-b39d-2afb4cb660c0@nvidia.com>
+Accept-Language: en-GB, en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+x-ms-traffictypediagnostic: DU4P194MB2971:EE_|GVXP194MB1878:EE_
+x-ms-publictraffictype: Email
+client-request-id: 6c0afc88-8de3-4180-8507-e885923d7073
+request-id: 62ce6a33-2c3f-4102-a16d-08df6685c6e3
+x-ms-office365-filtering-correlation-id: 62ce6a33-2c3f-4102-a16d-08df6685c6e3
+x-ms-exchange-slblob-mailprops:
+ CLk2x5OX5VamqICzye+315pYcDqahkiGUdChkUxCPMBrGYy+ZmNyUjr2dHjKSdfxNUJJT0YfB4Grwo/5hmNwcO0c85oeZl2cvca/nVqiEWxACWOSLV4nuGh5n7wIId6MCsbe6drWE0UzAQRep9Kw6htchjRgXPzHgE4vWNruPIudRyJUZqUjfycPKI89iwhgv3qmbi0gcJyNNCLu7SNokVRcKb0ej3/928uTqn0rioexrPpFqIXq7paexMMlA2DILYxODd9VVys68Lrwq46Pemsd9sz1V8AbVQbqt46A2mnnbU+kNn42Sd90EGUAJSnn2u5v/V/dqCB1vkQurj5n3OuHIDobm2PHFvhIeX5Zth1q2o8GM3v4WGpTWF7EQu2m5jmwVGa4MPLlIbOdhTQr8fAwTDrY7TEOcopAWjQsOc2losyU7PQKmZnTKnrg9oYu/abuK2BRFwYa6dc9m7Db+nUcqgZ5OfLMC5gg6zxLw5K0AmMETZhbjmufUfT5/xFMjn2w6fEk6i7ulkCBaFnyZsN/KAPANzJ/cKxGEg4zYfU09Euf90NXYg8nIr5Gl3maPVxmTSUMkUhPhZ+bn707bPKvFgGA7FUFr/6D7BfXgjG1aSMIAwe+WlcwUJz8ggiwYHtAlmxqyDeYbTztTN57clXdAfU+bEOrmhz2dwk8WjLw8bL0FzSPP4eH762s2PBzteymUiaBsTPAgYDWvshYDw==
+x-microsoft-antispam:
+ BCL:0;ARA:14566002|51005399006|8060799015|19110799012|8062599012|31061999003|38102599003|25010399006|4140399003|22091999003|25031999004|24121999003|261223233016899003|15080799012|24021099003|37011999003|55001999006|40105399003|102099032|3412199025|440099028;
+x-microsoft-antispam-message-info:
+ =?us-ascii?Q?BS0wESd7V0nqAqS9AabINjWa5hdYjbIPOqI6o9hXxTrEN7GkMNNrbK3hnbXe?=
+ =?us-ascii?Q?lAVtusXBvMx5HwlVdGskkJnXkE201pnhFRrcjITND7DakbFq2Rg1d+IJhR/b?=
+ =?us-ascii?Q?qAkeQIeGmzeRkXSEahtUZUnDkFDg4EhUS8nAvc0X7X8smR/vOivqeEAMcZG+?=
+ =?us-ascii?Q?1H7WDhyLjPyh6XDAdIuQp37ngffhas/RTZsHSxp8QLNa0gMWMxX1TyoiVGqg?=
+ =?us-ascii?Q?Osf1tK7P3CW/fDHri83ZH72N4pRx+m1Z3Op62AwxrrbTLIHe8pmhg0M5oezk?=
+ =?us-ascii?Q?bZpWr6wCJgm7PgxUPTY+VCdQROlLu8yru9esv1G92ZQrmH3XJyI4HMdXfl7p?=
+ =?us-ascii?Q?cCft5LzFl0XgN+YVAplfJswcYO8ETsi5dwf7IvNOEqTpwwUCajaac/n6nVE9?=
+ =?us-ascii?Q?YIsoNy4vdH9H2uS7B6dEpGTb5lsN7TVFaGxZCs2cNPkWj1Xl/as7WT4Mf+qZ?=
+ =?us-ascii?Q?/kot73JAV6W3GZxQPbcSTUyPmBuHex9AwDceWu9JQttI7sHbE0xTVi/30iki?=
+ =?us-ascii?Q?e36uRfkJA9chXOVdNcMWk+FUhr24hzHrYUVRtFdVW6+40RbW/SdeTpicS/Cv?=
+ =?us-ascii?Q?KU+0y9J32lV/M4GwghPKBbPY1h0StEmT9HEi4A5zGklphXcLs4JesXvInv4U?=
+ =?us-ascii?Q?VfaLnn3KYRjgl6nfmReIAeV8xZonksvV1HV622Q6FqkKIcD7aQVsg9vrP1TH?=
+ =?us-ascii?Q?YfCOW9hVqG57jEeXGP52kH2Q5mAoJKE7WNmHsGqG5XM4B7XZprtwvDyCZHVU?=
+ =?us-ascii?Q?+B4QjI/JYpC8Q72rcaMpR+MfvJP0a3qEfgdj8UQn6GgzfyRdKW5TJSkoIGP2?=
+ =?us-ascii?Q?eRRZARyLn1CXKkT/a/8nmCB2jvU3hCHlQtchTlUxgcFdTMQI9EgM/GaVHWNv?=
+ =?us-ascii?Q?a1u73Ri0WXT3rP7F7XLPtJjBBTRWcAyJ1nh4HAzCYNUFFja+drBB1Dv5QRHI?=
+ =?us-ascii?Q?Hcw+Byjn4uYca2Wq5DI1FwFkIjnNUT3ofAckNZtcfFuJLGX5MnDEC9utOW1h?=
+ =?us-ascii?Q?c4ACKuj9T3QXft05sX/wX6RsMuaWgy1RBumgS+hX6JUDSOf41AirV6oNGVr5?=
+ =?us-ascii?Q?sKvJQheIZ2lMdEr8yfztFKPVjyMJFAKtFhciY6vUmKkpGB+30EMoX29aIB0A?=
+ =?us-ascii?Q?JWa7oNqplqKA?=
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?DWIPyYIHt2vu9aspSXAnfyuaOEHVNz1L1my9mHFpM2f87VDash0HNehfbLWP?=
+ =?us-ascii?Q?YuncGfbvk9fB+smYriPPnTFiG0DjxIwqJuVgfNv/9uwlUAUFRUIpMx1YsIfg?=
+ =?us-ascii?Q?h6Sfvbi4EGhqx0/myNL5+DwinpkbRXPyGZb8ccyB3KuRVgwFxSCBCz3ND8Eg?=
+ =?us-ascii?Q?V1Yxd+nBBvM9lCTzt9mGwJ9TKNed25v9E2M4esNoxD8LZr+Q6BF2mgD9aUpx?=
+ =?us-ascii?Q?lBfuaBkFlIp1KTSUhz3DdloFDsLDAUl2inQOzr+/pv9iJH/n1EKefa8xeWXp?=
+ =?us-ascii?Q?T+UBtb3CW/y4g4xrA6iOhbLf1V9iRJKgiAhW0wy/gV18wVyuE+U/Oz1Gm7PP?=
+ =?us-ascii?Q?2/qoHk+H5B+eUr+N1oV31Fuj40zMYItzHmMQZa8VZl+nxEPyRevUNHlQXWf5?=
+ =?us-ascii?Q?k3xe4aJkzIIwUXgrNUh6+ZKDAc3XsbFmsnxlZO7J5xTEkZG72ZOWrlmSKzDy?=
+ =?us-ascii?Q?VsOOBu9Cnc6wUgvAMrl6WNM7C2T/uo5mt5CpIpCrLGAc2KoxAGzHZNl9Oo9z?=
+ =?us-ascii?Q?Nc6k8euTv//AtxtF76MVwx0yVGdm3+h4XRjf9OV3wqYDyE3FpBulIv61eVSr?=
+ =?us-ascii?Q?M0n118wmNQloikg96GHNk8dT3zg6qxjorxrcJwjzTcCTem03gIYyV2UpvJ3T?=
+ =?us-ascii?Q?GRMJAVvfkEdgz0vzOGL9fghQHMGMv4FUOL9cdN+O0614ZlIcTfZeCRRigWL0?=
+ =?us-ascii?Q?sTVMLeF9RY6f/ajMMnUDPg+upmNwCO5wuiElgMG50xVq63R87cCHnY57XiUu?=
+ =?us-ascii?Q?1nhfZ922ADX8bgPvz7kVIu2FOb9MXZnHYYklm9+ib4oMhq74veEFD9UYtJnj?=
+ =?us-ascii?Q?KMm+W9C/NMNfegUdpjmUfinqMZghuT+sYzbvfcqAL1Tt+j5BM8q22ddXBAa1?=
+ =?us-ascii?Q?8buDyc31MH2td+HiICOnRiuYbIKRl1M3x8SlJCKe1N22aoJWwxxkghD7Uidp?=
+ =?us-ascii?Q?QuJPOwyQTrSyyjWHBAfkrJbyXWmLejlH8CqOeVgSokOF10pMs+IAqh9A/TSA?=
+ =?us-ascii?Q?S/t8XTh9Kk0A1vAWj2aF921ajZJxduruNuGpD53hbLestgygHYnIbVY1xJ1v?=
+ =?us-ascii?Q?eNg1295i23m4tMuIBGxigFJxdrg1zkZywDWO8jKkBxF9+6VlbE3hrcoTV3Jb?=
+ =?us-ascii?Q?rd7EkFpF4glBciGAgAfMomb0K4X/OFN+44Aio5+MpkVELxwKp+4qDshvdD7n?=
+ =?us-ascii?Q?JgmyengzuVxLHboNlLuUXWgoptNRi4VgNnBjWh5C8EJurTOhG+jXMZ31oqCA?=
+ =?us-ascii?Q?Dyz5nJNXCFBjy1SSElQ8/t4bTUBCooQ3jRQJSOwtaJALlGLoDSmRf1yk1zL+?=
+ =?us-ascii?Q?/jOfL5HTKfYW9xYJHhmB/zAl3KNacgRBXxg7mMGDKys48Dh3Z8CwGyOvTJYc?=
+ =?us-ascii?Q?G53VBd7CVZmxyKe0DuyMaU+oQXqR?=
+Content-Type: text/plain; charset="us-ascii"
+Content-ID: <660E750A9335524EACCDD437A3A35511@EURP194.PROD.OUTLOOK.COM>
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,157 +161,44 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261230-p-17-v2-1-85a178f60c0d@akamai.com>
-X-B4-Tracking: v=1; b=H4sIAPIZNWsC/zWNyw6CMBBFf4XM2jHMRIW68j8Mi7YUGQ2PtNhoS
- P9dHnF5knPPnSE4Ly7ANZvBuyhBhn4BPmRgW90/HEq9MHDOF2IucUQq0FhDSp/pVKgGFnX0rpH
- PlrlXO4e3eTo7rdvVaCVMg/9uP5FW759UezISEirV1IZLVpQXN/3SnZajHTqoUko/PGFB9KsAA
- AA=
-X-Change-ID: 20261228-p-17-bcb19a51479f
-To: Karol Wachowski <karol.wachowski@linux.intel.com>, 
- Andrzej Kacprowski <andrzej.kacprowski@linux.intel.com>, 
- Dawid Osuchowski <dawid.osuchowski@linux.intel.com>, 
- Oded Gabbay <ogabbay@kernel.org>, Sumit Semwal <sumits@kernel.org>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- Philipp Stanner <phasta@kernel.org>
-Cc: dri-devel@lists.freedesktop.org, linux-media@vger.kernel.org, 
- linaro-mm-sig@lists.linaro.org, Arad Cohen <arcohen@akamai.com>, 
- stable@vger.kernel.org, Shahak Morag <smorag@akamai.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798642162; l=4046;
- i=smorag@akamai.com; s=20261228; h=from:subject:message-id;
- bh=0o7Z4GamUceFIEl39rs9B4mhCQwirWEtVDJHLdgvfBI=;
- b=NEjNcG9JhCWlQXRKll9oQN/+smmjOeDCry7QHRVHB1ZOI4UVWecT5qL1movtRimtX97Y/VbsF
- rsReGY4TsNxDuy8uS+FHvcX4PbdppJAYIV7Qvg07KThq3V7/nCynzUN
-X-Developer-Key: i=smorag@akamai.com; a=ed25519;
- pk=q1prGq9QL1BKPmff6tqQEAiGPqJMbq6axbIXMryVotQ=
-X-Endpoint-Received: by B4 Relay for smorag@akamai.com/20261228 with
- auth_id=2027
-X-Original-From: Shahak Morag <smorag@akamai.com>
-Reply-To: smorag@akamai.com
-Content-Transfer-Encoding: 7bit
+X-OriginatorOrg: outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: DU4P194MB2971.EURP194.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-CrossTenant-Network-Message-Id: 62ce6a33-2c3f-4102-a16d-08df6685c6e3
+X-MS-Exchange-CrossTenant-originalarrivaltime: 30 Dec 2026 15:01:26.3112
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVXP194MB1878
 
-From: Shahak Morag <smorag@akamai.com>
+Hi Gal,
 
-ivpu_gem_prime_handle_to_fd() looks up the handle, checks that the
-object is not imported, drops the reference and then calls
-drm_gem_prime_handle_to_fd(), which looks up the handle again. If the
-handle is closed and reused for another object in between, for example
-a userptr buffer (which is an imported object), the dma-buf of that
-object is exported after all. Importing it through another open file
-creates a buffer without the DRM_IVPU_BO_READ_ONLY flag of the userptr
-buffer, so the NPU can write to pages that were pinned for reading only.
+On Wed, 30 Dec 2026 15:30:34 +0200, Gal Pressman wrote:
+> Will this work conflict with Danish's?
 
-Commit 7dd57d7a6350 ("accel/ivpu: Disallow re-exporting imported GEM
-objects") added the check, but it is not done on the object that is
-exported.
+Yes, thanks for pointing it out. They apply together without a conflict,
+but my patch 1 is wrong once Danish's patch is in. It assumes that the
+partial UDP checksum covers one segment, and Danish's patch makes it
+cover the whole skb again.
 
-Keep the reference to the checked object, get the dma-buf with
-drm_gem_prime_handle_to_dmabuf() and compare dmabuf->priv with that
-object; drm_gem_prime_export() stores the exported object there. Only
-install a file descriptor if they match. Otherwise the handle now refers
-to another object and the export is rejected.
+I tested v7.4 with a dummy device that advertises the GSO features of
+ice, and checked the GRE checksum of the first segment of each partial
+GSO packet:
 
-Reserve the file descriptor first, like drm_gem_prime_handle_to_fd()
-does, so that running out of descriptors does not leave a new dma-buf
-cached on the object.
+  Danish's v4 and my series:           wrong for UDP, correct for TCP
+  Danish's v4 and my patches 2 and 3:  correct for both
 
-Found with an AI-assisted code review (Claude Code), not reproduced.
-The fix and this message were written with AI assistance.
-Compile-tested only; not tested on NPU hardware.
+Danish's patch also fixes the case that my patch 1 was for, a local
+UDP_SEGMENT send over a GRE tunnel with csum. So I will drop patch 1.
+Patches 2 and 3 are still needed. Patch 2 needs Danish's patch first, so
+I will send v3 once that is applied. Please don't apply v2.
 
-Fixes: 7dd57d7a6350 ("accel/ivpu: Disallow re-exporting imported GEM objects")
-Cc: stable@vger.kernel.org # v7.3+
-Co-developed-by: Arad Cohen <arcohen@akamai.com>
-Signed-off-by: Arad Cohen <arcohen@akamai.com>
-Signed-off-by: Shahak Morag <smorag@akamai.com>
----
-The stable tag starts at v7.3, because dma_buf_fd_install() does not
-exist before.
+I have not tested this on real hardware. An AI assistant (Claude) helped
+with the testing and this mail.
 
-Changes in v2:
-- reserve the file descriptor before the dma-buf is exported (Sashiko)
-- describe the check of dmabuf->priv
-- Link to v1: https://patch.msgid.link/20261229-p-17-v1-1-99fdb2829107@akamai.com
----
- drivers/accel/ivpu/ivpu_drv.c | 39 ++++++++++++++++++++++++++++++++++++---
- 1 file changed, 36 insertions(+), 3 deletions(-)
+Thanks,
+James
 
-diff --git a/drivers/accel/ivpu/ivpu_drv.c b/drivers/accel/ivpu/ivpu_drv.c
-index 2c761a6aa6ca..675224e0609e 100644
---- a/drivers/accel/ivpu/ivpu_drv.c
-+++ b/drivers/accel/ivpu/ivpu_drv.c
-@@ -3,6 +3,8 @@
-  * Copyright (C) 2020-2026 Intel Corporation
-  */
- 
-+#include <linux/dma-buf.h>
-+#include <linux/file.h>
- #include <linux/firmware.h>
- #include <linux/module.h>
- #include <linux/pci.h>
-@@ -617,6 +619,8 @@ static int ivpu_gem_prime_handle_to_fd(struct drm_device *dev, struct drm_file *
- 				       u32 handle, u32 flags, int *prime_fd)
- {
- 	struct drm_gem_object *obj;
-+	struct dma_buf *dmabuf;
-+	int ret, fd;
- 
- 	obj = drm_gem_object_lookup(file_priv, handle);
- 	if (!obj)
-@@ -624,13 +628,42 @@ static int ivpu_gem_prime_handle_to_fd(struct drm_device *dev, struct drm_file *
- 
- 	if (drm_gem_is_imported(obj)) {
- 		/* Do not allow re-exporting */
--		drm_gem_object_put(obj);
--		return -EOPNOTSUPP;
-+		ret = -EOPNOTSUPP;
-+		goto out_put;
- 	}
- 
-+	fd = get_unused_fd_flags(flags);
-+	if (fd < 0) {
-+		ret = fd;
-+		goto out_put;
-+	}
-+
-+	dmabuf = drm_gem_prime_handle_to_dmabuf(dev, file_priv, handle, flags);
-+	if (IS_ERR(dmabuf)) {
-+		ret = PTR_ERR(dmabuf);
-+		goto out_put_fd;
-+	}
-+
-+	/*
-+	 * The handle was looked up again and may now refer to another,
-+	 * possibly imported, object. Only export the object checked above.
-+	 */
-+	if (dmabuf->priv != obj) {
-+		dma_buf_put(dmabuf);
-+		ret = -EOPNOTSUPP;
-+		goto out_put_fd;
-+	}
-+
-+	dma_buf_fd_install(dmabuf, fd);
-+	*prime_fd = fd;
- 	drm_gem_object_put(obj);
-+	return 0;
- 
--	return drm_gem_prime_handle_to_fd(dev, file_priv, handle, flags, prime_fd);
-+out_put_fd:
-+	put_unused_fd(fd);
-+out_put:
-+	drm_gem_object_put(obj);
-+	return ret;
- }
- 
- static const struct drm_driver driver = {
-
----
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
-change-id: 20261228-p-17-bcb19a51479f
-
-Best regards,
---  
-Shahak Morag <smorag@akamai.com>
-
-
+pw-bot: cr
