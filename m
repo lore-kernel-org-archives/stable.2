@@ -1,57 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798613896;
-	b=ntDmWMx61/I95+JhsYrEZfmAhF1xyvQArvrCfE7KHAEoh6sDGfOQvrPBZB1OLpm+ilpU
-	 Qhqdrx5kuArR6KMP03Fe72QPwrsx79iqic8pzot1qSktFzoeUV5e6rWbmWtmn+Eaw4GCf
-	 NuhWBwAEPkgGVIpz1J2Z7GFTV3bIfuvnTtyr1dnnDRiThxqINLJpxKTJuIjq3HT29paXt
-	 5zbwj2OuwS/rw+EtteKrnHla1OG4Zym0sHLHq19GbkF9EJPkpGxbsPUW0ImafpEuFAjPY
-	 Snm2mvx51NE7q+M9X3pjxqKD309aeztvsT0fr/6xHFNyFXi3rrS4iQDbFYhTX0pyi4Q==
+	t=1798614094;
+	b=hUkaarsEuoLF7qv/oagg33iIMkuIRdyWxwGil/jx1wVCGcC6g1o9Efc+Yugww57hbq62
+	 2dRJhqZ4e5MFx7ms1ueGh8L26C/GlPKRs0tBrsBdih58hLYV66Ms78RIeZRKj1638wFf+
+	 zZAuOHfTiP9CmLI7G1vHIG5bXUiY3apiEXsPPL9AEMFEKe8tQTs7MxyaCO4bjcY0PpJlX
+	 KYRJVWgfIRrlUgo1WFEBvEPGQpKEGalw92/VE7HTnVbrTHPFQjF3c1Ab1eUTxQyfrqLV2
+	 6A9hzbPvRO0AYcJMfkb5hQzE7D1WWI+EMV+9wwAnMkK6ZEmlanC9V7evFHyTF0DTWQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798613896;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798614094;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=a2sndE1gJc0czW44GvJpGpGFaLpvRU+v3kAAlurHVfs=;
-	b=UDvWOLtApAvecZJ/BwVfwpylnYlV5hfcc033yCYW17elyIXkMxjs/mrmKdp/4hNsftd4
-	 /z/2tQsIqTEI1Y4pGSN2KB5oNwEjfHRCX7rKdDErhge3LZucOf9u56tapTsmQY4DBLGMU
-	 wz1RDcPqZzX206/Q76ZavaV3ZP7V7uKOV9D1IViHoXX0lgQU6MKUY4xAs0X0DA37IQy+V
-	 fTh3OrMqqP0N2vYMgmMI2ca+vSDJqxg+GHQus0joJbNg/hdvoMUvi/McTzLBR06F/vDni
-	 QM+1PsEW7m6KWfM+n42ayIjAjVolhfW9y4R3N0AXfLGrz5IZLsiFq9Kq5+4ypH8t/0Q==
+	bh=ZWMwfZUBHxq5yzCdnvjMgJ0T3Rx7NnQbqiHw9o/9WW4=;
+	b=DjGAA0KY4Lt99qfOp+4H4CYm5aAf7Edn6MJ/G9ZG7AWArGH1xkoIw7hdJjtx3b8abUO4
+	 8zvjfG9aFcKE8kPvYZTzut5eRwSk++mphU45b/ER/w+nzhCSxm8cqysNPa0j3/WGeEKR5
+	 JkJQHV/VKE8BbDQyFchGh4koIqd1k5bNsIaURwfEQJZUP/z5umheFoRhF0rl5WDi7fTcF
+	 +TiF4zA3znKvUV7wLPYe3VHNqfXDsJQ4DWM7pD2feAt+etUbN4NaVEnwng2/A1YQ55HOU
+	 jyO/U86/7nVw1oRP9LItXj/dBQaja2+jnXngglrjUVI2K7vfc0Lj/ESSnN8SVrk+YnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=V6OsYWs2;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=G788BNO5;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA8FD606A31F;
-	Wed, 30 Dec 2026 06:58:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA8FD606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21F2D606A31F;
+	Wed, 30 Dec 2026 07:01:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21F2D606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=V6OsYWs2
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=G788BNO5
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=a2
-	sndE1gJc0czW44GvJpGpGFaLpvRU+v3kAAlurHVfs=; b=V6OsYWs2CsPbW1/jA7
-	a+OLxX5XFWqRlVNCC/pelk3jlSTN9R3sqDWG+Kr7Ux1RXOmu8l8z/B8hYq6uX5lA
-	mdKPi+QPrZUXyRM29fPJPaipPCURObpQxpLtPlQc72XPECSDcyJGuyCwXlTYFYrg
-	vbukG0w7FRmlFf2MeS1fy2pPk=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=ZW
+	MwfZUBHxq5yzCdnvjMgJ0T3Rx7NnQbqiHw9o/9WW4=; b=G788BNO5w8S/yhejnH
+	2Mc2L4+6e1/fstQ464GwvVIAF78Oulqb/NPG/SlEIWvk7Jb854ZE+2QieUjQw8HV
+	WXmPOGlZe0hy6gcTNZ0XDLpre0G3KYAoRuCDKRen4rwtUx+RrF0P+c+TTsBB+VM3
+	bRwq3Y9tvbEKhUFSCY3OYHGU4=
 Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wD3XyN7qzRrwZA_SA--.4578S2;
-	Wed, 30 Dec 2026 14:58:04 +0800 (CST)
+	by gzsmtp3 (Coremail) with SMTP id PigvCgDXn0olrDRrazfdOw--.56215S2;
+	Wed, 30 Dec 2026 15:00:54 +0800 (CST)
 From: Ziheng Wei <zihengw03@163.com>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Hans Verkuil <hverkuil@kernel.org>,
-	Zhipeng Lu <alexious@zju.edu.cn>,
-	linux-media@vger.kernel.org,
+To: Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>
+Cc: linux-sound@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] media: cx231xx: Clear stale pointers and num_bufs on init OOM
-Date: Wed, 30 Dec 2026 14:58:03 +0800
-Message-ID: <20261230065803.2569726-1-zihengw03@163.com>
+Subject: [PATCH] ASoC: topology: validate standard kcontrol ops against header type
+Date: Wed, 30 Dec 2026 15:00:53 +0800
+Message-ID: <20261230070053.2570788-1-zihengw03@163.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -63,123 +64,99 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3XyN7qzRrwZA_SA--.4578S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxZr4kCF15JFyrGF4rAF47Jwb_yoWruF4kpa
-	yUXFyUJayUJryDurnrG343WF1jy3WDWFZ5GFy7J3WDWr1UGrn5Ja1Fvw129Fy5uan2vasY
-	vw18XrWUta1vya7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jn-B_UUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7hzxQms0q3ymeAAA3X
+X-CM-TRANSID:PigvCgDXn0olrDRrazfdOw--.56215S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxZF15Ar13JF1kZFy8Jr4fZrb_yoW5Kw4UpF
+	y0v3y3KF4UXr43ZanIkFy8uF1a9as3Cr9rGFZI93sIvFsFq348WFsrGw15KF13GryY9r97
+	XFWkXr4rGF4qy37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jTXdbUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7gYcbGs0rCbZmgAA3O
 
-cx231xx_init_isoc(), cx231xx_init_bulk(), and cx231xx_init_vbi_isoc()
-set num_bufs before allocating the urb and transfer_buffer arrays. On
-early OOM, cx231xx_init_isoc() frees dma_q->p_left_data or urb without
-clearing them. cx231xx_init_bulk() and cx231xx_init_vbi_isoc() free
-urb without clearing it either.
+Commit 758beab02529 ("ASoC: topology: Create kcontrols based on their
+type") dispatches kcontrol allocation on hdr->type.
+soc_tplg_kcontrol_bind_io() and driver control_load callbacks still pick
+handlers from hdr->ops without checking that standard ops match
+hdr->type.
 
-cx231xx_close() and cx231xx_usb_disconnect() call the matching uninit
-helpers unconditionally. Non-zero num_bufs sends teardown into loops
-over NULL or freed arrays. That causes a NULL dereference or
-use-after-free, followed by double-freeing urb (and p_left_data on the
-isoc path).
+A malformed topology file can pair SND_SOC_TPLG_TYPE_MIXER with
+SND_SOC_TPLG_CTL_BYTES and TLV flags. soc_tplg_kcontrol_bind_io() then
+casts struct soc_mixer_control to struct soc_bytes_ext and maps hdr to
+struct snd_soc_tplg_bytes_control via container_of(). When the component
+provides matching bytes_ext_ops (as in SOF), registration corrupts
+overlapping fields and TLV ioctls crash or call an invalid pointer.
 
-Set num_bufs only after both urb and transfer_buffer allocations
-succeed. Clear freed dma_q->p_left_data and urb pointers on error.
+The reverse mismatch pairs SND_SOC_TPLG_TYPE_BYTES with mixer or enum
+ops. That binds handlers expecting a larger struct onto
+struct soc_bytes_ext. On SOF, sof_control_load() writes dobj->private
+past the end of struct soc_bytes_ext.
+
+Validate standard SND_SOC_TPLG_CTL_* and SND_SOC_TPLG_DAPM_CTL_* info,
+get, and put op IDs against hdr->type in soc_tplg_kcontrol_bind_io().
+Vendor-specific op IDs stay allowed.
 
 Found by LLM-assisted static analysis. Tested in x86_64 QEMU (KASAN and
-lockdep) with a synthetic direct-call harness invoking
-cx231xx_init_isoc()/uninit_isoc() under failslab fault injection. Not
-tested on real USB cx231xx hardware.
+lockdep) with soc-topology-test KUnit (11/11 pass). A malformed
+TYPE_BYTES/CTL_VOLSW blob was accepted before this change and rejected
+with -EINVAL after; valid mixer and TLV bytes controls still pass.
 
-Fixes: e0d3bafd0258 ("V4L/DVB (10954): Add cx231xx USB driver")
-Fixes: 64fbf4445526 ("[media] cx231xx: Added support for Carraera, Shelby, RDx_253S and VIDEO_GRABBER")
-Fixes: 5d3c8990e2bb ("media: cx231xx: fix a memleak in cx231xx_init_isoc")
+Fixes: 758beab02529 ("ASoC: topology: Create kcontrols based on their type")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ziheng Wei <zihengw03@163.com>
 ---
- drivers/media/usb/cx231xx/cx231xx-core.c | 8 ++++++--
- drivers/media/usb/cx231xx/cx231xx-vbi.c  | 3 ++-
- 2 files changed, 8 insertions(+), 3 deletions(-)
+ sound/soc/soc-topology.c | 30 ++++++++++++++++++++++++++++++
+ 1 file changed, 30 insertions(+)
 
-diff --git a/drivers/media/usb/cx231xx/cx231xx-core.c b/drivers/media/usb/cx231xx/cx231xx-core.c
-index d8312201694f..2703ea8162f6 100644
---- a/drivers/media/usb/cx231xx/cx231xx-core.c
-+++ b/drivers/media/usb/cx231xx/cx231xx-core.c
-@@ -998,7 +998,6 @@ int cx231xx_init_isoc(struct cx231xx *dev, int max_packets,
- 		return -ENOMEM;
+diff --git a/sound/soc/soc-topology.c b/sound/soc/soc-topology.c
+index 4024a3899e0b..377d515b5c28 100644
+--- a/sound/soc/soc-topology.c
++++ b/sound/soc/soc-topology.c
+@@ -149,6 +149,30 @@ static const struct snd_soc_tplg_kcontrol_ops io_ops[] = {
+ 		snd_soc_dapm_put_pin_switch, snd_soc_dapm_info_pin_switch},
+ };
  
- 	dev->video_mode.isoc_ctl.isoc_copy = isoc_copy;
--	dev->video_mode.isoc_ctl.num_bufs = num_bufs;
- 	dma_q->pos = 0;
- 	dma_q->is_partial_line = 0;
- 	dma_q->last_sav = 0;
-@@ -1024,6 +1023,7 @@ int cx231xx_init_isoc(struct cx231xx *dev, int max_packets,
- 		dev_err(dev->dev,
- 			"cannot alloc memory for usb buffers\n");
- 		kfree(dma_q->p_left_data);
-+		dma_q->p_left_data = NULL;
- 		return -ENOMEM;
- 	}
++static bool soc_tplg_kcontrol_op_valid(u32 type, u32 op_id)
++{
++	switch (op_id) {
++	case SND_SOC_TPLG_CTL_VOLSW:
++	case SND_SOC_TPLG_CTL_VOLSW_SX:
++	case SND_SOC_TPLG_CTL_VOLSW_XR_SX:
++	case SND_SOC_TPLG_CTL_RANGE:
++	case SND_SOC_TPLG_CTL_STROBE:
++	case SND_SOC_TPLG_DAPM_CTL_VOLSW:
++	case SND_SOC_TPLG_DAPM_CTL_PIN:
++		return type == SND_SOC_TPLG_TYPE_MIXER;
++	case SND_SOC_TPLG_CTL_ENUM:
++	case SND_SOC_TPLG_CTL_ENUM_VALUE:
++	case SND_SOC_TPLG_DAPM_CTL_ENUM_DOUBLE:
++	case SND_SOC_TPLG_DAPM_CTL_ENUM_VIRT:
++	case SND_SOC_TPLG_DAPM_CTL_ENUM_VALUE:
++		return type == SND_SOC_TPLG_TYPE_ENUM;
++	case SND_SOC_TPLG_CTL_BYTES:
++		return type == SND_SOC_TPLG_TYPE_BYTES;
++	default:
++		return true;
++	}
++}
++
+ struct soc_tplg_map {
+ 	int uid;
+ 	int kid;
+@@ -466,8 +490,14 @@ static int soc_tplg_kcontrol_bind_io(struct snd_soc_tplg_ctl_hdr *hdr,
+ {
+ 	const struct snd_soc_tplg_kcontrol_ops *ops;
+ 	const struct snd_soc_tplg_bytes_ext_ops *ext_ops;
++	u32 type = le32_to_cpu(hdr->type);
+ 	int num_ops, i;
  
-@@ -1033,10 +1033,13 @@ int cx231xx_init_isoc(struct cx231xx *dev, int max_packets,
- 		dev_err(dev->dev,
- 			"cannot allocate memory for usbtransfer\n");
- 		kfree(dev->video_mode.isoc_ctl.urb);
-+		dev->video_mode.isoc_ctl.urb = NULL;
- 		kfree(dma_q->p_left_data);
-+		dma_q->p_left_data = NULL;
- 		return -ENOMEM;
- 	}
- 
-+	dev->video_mode.isoc_ctl.num_bufs = num_bufs;
- 	dev->video_mode.isoc_ctl.max_pkt_size = max_pkt_size;
- 	dev->video_mode.isoc_ctl.buf = NULL;
- 
-@@ -1135,7 +1138,6 @@ int cx231xx_init_bulk(struct cx231xx *dev, int max_packets,
- 	cx231xx_uninit_bulk(dev);
- 
- 	dev->video_mode.bulk_ctl.bulk_copy = bulk_copy;
--	dev->video_mode.bulk_ctl.num_bufs = num_bufs;
- 	dma_q->pos = 0;
- 	dma_q->is_partial_line = 0;
- 	dma_q->last_sav = 0;
-@@ -1168,9 +1170,11 @@ int cx231xx_init_bulk(struct cx231xx *dev, int max_packets,
- 		dev_err(dev->dev,
- 			"cannot allocate memory for usbtransfer\n");
- 		kfree(dev->video_mode.bulk_ctl.urb);
-+		dev->video_mode.bulk_ctl.urb = NULL;
- 		return -ENOMEM;
- 	}
- 
-+	dev->video_mode.bulk_ctl.num_bufs = num_bufs;
- 	dev->video_mode.bulk_ctl.max_pkt_size = max_pkt_size;
- 	dev->video_mode.bulk_ctl.buf = NULL;
- 
-diff --git a/drivers/media/usb/cx231xx/cx231xx-vbi.c b/drivers/media/usb/cx231xx/cx231xx-vbi.c
-index 338e10148465..ca3dd5134f6e 100644
---- a/drivers/media/usb/cx231xx/cx231xx-vbi.c
-+++ b/drivers/media/usb/cx231xx/cx231xx-vbi.c
-@@ -357,7 +357,6 @@ int cx231xx_init_vbi_isoc(struct cx231xx *dev, int max_packets,
- 				       dev->vbi_mode.end_point_addr));
- 
- 	dev->vbi_mode.bulk_ctl.bulk_copy = bulk_copy;
--	dev->vbi_mode.bulk_ctl.num_bufs = num_bufs;
- 	dma_q->pos = 0;
- 	dma_q->is_partial_line = 0;
- 	dma_q->last_sav = 0;
-@@ -383,9 +382,11 @@ int cx231xx_init_vbi_isoc(struct cx231xx *dev, int max_packets,
- 		dev_err(dev->dev,
- 			"cannot allocate memory for usbtransfer\n");
- 		kfree(dev->vbi_mode.bulk_ctl.urb);
-+		dev->vbi_mode.bulk_ctl.urb = NULL;
- 		return -ENOMEM;
- 	}
- 
-+	dev->vbi_mode.bulk_ctl.num_bufs = num_bufs;
- 	dev->vbi_mode.bulk_ctl.max_pkt_size = max_pkt_size;
- 	dev->vbi_mode.bulk_ctl.buf = NULL;
- 
++	if (!soc_tplg_kcontrol_op_valid(type, le32_to_cpu(hdr->ops.info)) ||
++	    !soc_tplg_kcontrol_op_valid(type, le32_to_cpu(hdr->ops.get)) ||
++	    !soc_tplg_kcontrol_op_valid(type, le32_to_cpu(hdr->ops.put)))
++		return -EINVAL;
++
+ 	if (le32_to_cpu(hdr->ops.info) == SND_SOC_TPLG_CTL_BYTES
+ 		&& k->iface & SNDRV_CTL_ELEM_IFACE_MIXER
+ 		&& (k->access & SNDRV_CTL_ELEM_ACCESS_TLV_READ
+
+base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
 -- 
 2.54.0 (Apple Git-157)
-
-base-commit: 870d766e75582759e2cb3d214a4c39aad4b031ea
 
