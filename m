@@ -1,82 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798644905;
-	b=nE6iub77zjy7qRTQOrWqeLM7fTvGcRUYdXXBwx4gIQx1r7dkMekD+eimMmNwFEY5D/Pf
-	 Gnk7j1JhLoiEn75RSeVT0yDRJTD/aZe7mkYWmwrT8xlJGBsvqO21Etf/oX2i/UbXuO2qM
-	 eDA9HTtbQzdDQDAxGAKq74Hu9xuJrMXAkQepU3Ni/oRFaEOPLwip0wCBu5T6uovYYBKyG
-	 zCPP3dVX6el2T12x5vP1F/OBXPi/9qs0PFZ3YmldUXGbEYrXHVfftHH+CoSkytwiYotaY
-	 I1MQirAf+39+Jy+SmHUyzj/NwqhcErC8DoJ5nGaziQ34NfZ3UYhnmRyrc1mGU1PQ+Mg==
+	t=1798644915;
+	b=5uCMBvNCbQ/hFW8jiSUaaJLQpqsZ2e7c2fweaGZq3pPZyz5TX+EiRRa+9VW7nDTBGbK1
+	 YAUJQdqYLPkgBGNFWXQI4GQI0Na87w4t+5NIVpD/7DdcUTCH+gUtOOxQgYsxRikg/tgHi
+	 4ZL7QKEMi5LFX6GcVjXMJDqZBRwGygzFBzJDRSmISghA8u2m3euBLjzPW7GaA+CAPNvR2
+	 0uB+LLiZkfLN9ueAXMlzvlg1/3dPX5GUnCKuSYnMn5z48UfoHm9yxy61w3QgbqEHXyG1A
+	 m5FX+YKqSLxnz6ZgsGMU98V0/V7oGiBkBnvXUrZZ7kaIMUZwRmU32AxfD7bvsZDS1YA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798644905;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798644915;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=3O/huBpQxAoY7EI2sB1sdBZ9DVe5Gk/1WFoj276ZxSo=;
-	b=Q5FwcOZCnbPOvRgJDBaDBIaJjKgtOqA3HA+eQq5AZNVBoP/4UhAyYxHtd+L1ZTZLheZh
-	 HUopgtFlCUMTNJ6oyWWPiCQVTL52FEPJgUcGVqAOXBSAqFtx7Q0ELLnoHl1mshAMEdPih
-	 xNbsipuixvC04DNIQpNG7bSi2eD0l20QMqYVQw6/UOd0yZgURlSkorEqrIDAdnHHqoLz+
-	 6rsoqMu7BHtw1jZSAMdmzApi3eYiBuLuf68P87g1PoRmXY9wHM/gOlYq3DnMs+LfU6ZaK
-	 Fgx1vtGSGyajaZcRGfIh15vYZo/+cvO2YWj4UceqzNUxAuOprx0YI6ET/ST0L3CxCuw==
+	bh=OdUPPtXqpo8w+2UkwvkMHddp6gi8iO7GOu/WsPBCo1Y=;
+	b=R07oGBDZoP0PzGYIlrZ/a4w+hWncsvP2ykcWCoBgIarARdAFK+lDFYvGke2dZN1znUxs
+	 sb+jQUC28oVPpelRGWTVqQyvmZt+Kh5D3pV3W9ERj3HbKnDEFbO+wax5QxeAy0jbPI5lq
+	 wlpEFjq2999mMvCOx3xPC6FIf7riJlwmu03JgyWt/zfKAvuaZvlUBvPomdWLgb8eEad74
+	 A/NqSWNbgwPgrhTvN5mfvh57pGavHObFrX3Un79OUiDyCoPpaBuKDCJtG+hMtDbvtfj6c
+	 R/dTGhXFc2ifSBLXczVOJ05BxnuwivrQtnduxMledCbxVlSQTFY7Zf4HgFCAkBQG69A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jxcInnaH;
-	arc=none smtp.remote-ip=209.85.216.48
-Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="g/t3dMr5";
+	arc=none smtp.remote-ip=209.85.210.179
+Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97634606A685
-	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 15:35:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97634606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DF73606A690
+	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 15:35:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DF73606A690
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jxcInnaH
-Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3b9b78c0fffso4635757a91.2
-        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 07:35:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g/t3dMr5
+Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8c70c2ab5a2so3591826b3a.3
+        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 07:35:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798644905; x=1799249705; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798644915; x=1799249715; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3O/huBpQxAoY7EI2sB1sdBZ9DVe5Gk/1WFoj276ZxSo=;
-        b=jxcInnaHto9sjMoDq8Hvkso4uz1qR7uPEUq33wjqtr8Tmj+higAPCTZv7aVeCHf/6S
-         3xHo8LPLDIC0tRfULayrZzgH7+7VBBHuOzChjXtAhm7X3n2R9Uxi9gn9Taifadkuv8i5
-         Vr+4gFE6gVpRAXLHsRLPMj+sC6eFObhu5IUJbWOsRsr8V7LrBUVxbUfsAu9rPcsbn098
-         W2kz51IzdDaYm42yta6QbuE4z1y/z8jCleLje9h5bBmM0zp1uSVXQzr7sHTL9jUIV+bu
-         LmPwCPQmBiRTpUevlpow2LcVX1X5obkaf/P2VfFzgVF+DyMXoP9Zvd7GHrRl7TtJrrq0
-         eohg==
+        bh=OdUPPtXqpo8w+2UkwvkMHddp6gi8iO7GOu/WsPBCo1Y=;
+        b=g/t3dMr5wAb58wbsJznLAN1IYqKCgeL7ZP+D2+61lrHDAkpS3fu8uSK7k7+VtKouDI
+         Jal1SjhDe7e1Lm/FLu4kNEE2kYm8TgOnV2Yf0Nk8F/oKBExR5nPaxPwcIvSTqHcxC65P
+         8fYtvqpID2SiRegjrl9X5KU9VVDqhLhsqWo9zJ3ocnt+PNo5migJLZZXJLV+ZCtrwnwM
+         sNQ/HJw4jlLymJnj/qr8Q66e16PJb9TWgYI4hwE4KuXvk7TbtJCv84Tr64I3w65QjVPN
+         miZ1dRVd+8GtYqSk+j+wCPoV3zhbN4pgPK9HdWr0ri9vAAqqwjPvcvkKiIKYr1FyjjIY
+         i4xw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798644905; x=1799249705;
+        d=1e100.net; s=20260707; t=1798644915; x=1799249715;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=3O/huBpQxAoY7EI2sB1sdBZ9DVe5Gk/1WFoj276ZxSo=;
-        b=aKHt352sfmpijCW0Ya6R8gTAUCNMi/AnNh1gXcYdXwszmDBD5DAJczRkg3hrGe2tkB
-         ii5i+VOZvSxJI1xGLQgmJh8EKIL6OynCtrc7hZrxkTaAsXN7D1rXLQuh//m41lALiwSO
-         /ljp/PPGtEKuRRgWtT5tkrKrhuUOmQZX0WohQj3WUIN6qvsB1CVI/T8/5MgJH3EDws0G
-         1W1p7yqHHulCalIQyTdJUty3YPeI59iLIdOt56RZOegmFJxDelMgbW+MhlyMlNqojXDs
-         KAiM0iaONEmacDIQiOXf6ox4jFkkg+4pQFzTkdJ7ln5xBnpSyWet3QniOue67yp7uNmw
-         ZIzw==
-X-Forwarded-Encrypted: i=1; AL+hErHnP4ZwOMxxrEBlh7kYLM0K6ftxLNeAm2N89ECIphxQuIGgnsgEdT+YEAtHvRRip8sZVgN7yzI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHMzR12jK5AMyE7UfMC2HK8P0zwsNY51v7nu67ckrR/j8i6CRn5
-	GQU7YfQmNmxdVx7wZUhbZ2jFU5GCyVxFrkMk0fOU5f0Jy7fBGDlSnL71
-X-Gm-Gg: AZFdTZeyuy3nkVv05RwOF6WMmiejhct0n/SGEiL658RTdSOUxzu/E02L4bZFP86kvAR
-	UAaYMcTMXbyS5a1QdpT0Z12/IMrZPb8uUgCz1NV7/N2Y/kurMBBkMQgE0n1A/bEdQQj8aU+23op
-	SMZCPE0hn80hbrS5Lg1yDT/cM+iqhCdcwS9ufPMDYqaLqkyCiV2B7aXK+kNNCWkbmR2hivJjmyM
-	+2qlp8bht5GSb5lroMYmIZlMxPGGHI1xvt7LOUHVDBSiDcqklaL3GxskYNivDnBu+l87aVP5ZB5
-	2ClTYSJ2DaHFwkZmbyQHynfQBB+7P/mgzoc+KhTVJUYK+tsOVU4KmCztZ581t/mp664zjNgzd4A
-	CIGaalRnMN2DXIQnIANX3cNNHCk3MgvezC0MvPk/91LYaNrx5hK8r1kvPtVM7tM5VPCr/xB4swJ
-	X05XOLOnXjzeuccsX21Pscte49dPyEUq/GnanQhmTZcvRsI7LzelOo9r41gAATlaeLp2fVDDI9F
-	Fl3qqP6U4Mj6B+FdQKpn2yy+PWG6ZLF6BmWa5KjRuLQizd0v+aSQR+rvM4MkDYnI7NkXR7Zemy+
-	DWw/oRGRu5OxehUW6Q4Wrsz4aZsXqok0LI4=
-X-Received: by 2002:a17:90a:e70e:b0:3bb:c3a0:bdf9 with SMTP id 98e67ed59e1d1-3bbc3a0bf54mr21044945a91.18.1798644904865;
-        Wed, 30 Dec 2026 07:35:04 -0800 (PST)
+        bh=OdUPPtXqpo8w+2UkwvkMHddp6gi8iO7GOu/WsPBCo1Y=;
+        b=VNitI+xBmx5WcJdUFQWH3AFaNRfX2tFAZkYcAgtuahTh7rDH583l2Fg75vnmi0D4pf
+         nSdVf9CywaK56a5BNywVUjNEqAZ7k766UjxbQAp6MKw5y5aLlxkZTS0S1X0O1xoMLyT9
+         Q5iv0IiVMpifhhpEq13l5EW/UQLCfOsKDp7/BsnwrjLHL0ZAQb3IhILDmzBOP5iVBtpE
+         uRSwcyiEjQPEz+bcQMYo5ES/y37kYSiBesg1jz8NEnQGHv6Xlh+xEpxm0qpa3GFxcGHx
+         6n/dONJjmAcH5/IFY0HYem1409YzpdO415XqdgUNhG80vrs9acH5wZ+0oVpmi7cl4E2t
+         eXJg==
+X-Forwarded-Encrypted: i=1; AL+hErGaE00mzt8oSsjiuOUtiNcLLZcNCdFPhfW4ylppslktY46Fn+KAPLWC+ppxXM82+w0O7LlGdDk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHWzI4Mr9/7bVBQ0puAFaD97mSvCvWwF70ATWb5Z4SMqJiqyHGY
+	WB2vgwDw6IhXb+nkerr0eYVyzAXkZitYD4h7/aaKdv0MhEYSjjbiyYlJ
+X-Gm-Gg: AZFdTZdrtBHU3ZIdwBWocNBDEIGjCT7UxIhgcY2seQAIElbzU6mO1VgEdQWFVimtErg
+	Ni/hT3pB4U2/mLrGZx1EVGWiQzpJMyzp9tO85AGti66ULjpQTvAmu9ahUOGV4a5HAzJC94hCY0B
+	0ly38R/cBsQgoZrSdZck68dq4pwndIZk7ocJMTYhlYmPL6uz62hD4jWd2hORf8m127HM5zBOKME
+	QOV274SiAJMaKsOuQNgTAZsMfiB1GuiVQ7o2TY7nAQEGxvKf6HJ6KBz6kxoYQLQZBjTXEqdTglk
+	GwiFqMFSOOtHXNSaEyezuoMC1Uu1KU/nIVT/LgbQjDxf4IWwKrzJr5ASAa5gcTPVouJGGqo8TYu
+	DcZJbEaLbX1glSRsR2gVVt5I51wCWlNIDM0MS4h3eVrqiwWYQThXAQOcsSyGyAOqGogNwfpi6Wx
+	UPhD651d/d8jy4FJORi1An5b+OkjrVyNrhOxTBfwlsWTxjLGqrdBBtCbbqJ/yEpT2oump6Ix9Hm
+	o/E9p9TpmxqezDUlOeWTTr6Iba12/J0iL0Vry8B0aN1V4tCfB/p5aiaTM79eoEoFMxlC8k0jPyR
+	PW27fvct9DaRu6cZL4RmyIDRY0qd4in/iNA=
+X-Received: by 2002:a17:902:d2c2:b0:2ef:e285:7086 with SMTP id d9443c01a7336-2f77237bf35mr193526395ad.13.1798644914493;
+        Wed, 30 Dec 2026 07:35:14 -0800 (PST)
 Received: from dell ([82.117.226.23])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9ae221f3esm60719630a91.0.2026.12.30.07.35.00
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f727ade693sm210349235ad.12.2026.12.30.07.35.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 07:35:04 -0800 (PST)
+        Wed, 30 Dec 2026 07:35:14 -0800 (PST)
 From: Yuansheng Yang <0xbeac@gmail.com>
 To: Neal Liu <neal_liu@aspeedtech.com>,
 	Herbert Xu <herbert@gondor.apana.org.au>,
@@ -89,9 +89,9 @@ Cc: Ryan Chen <ryan_chen@aspeedtech.com>,
 	linux-crypto@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	stable@vger.kernel.org
-Subject: [PATCH] crypto: aspeed - free IRQ before tasklet_kill() in aspeed_acry_remove()
-Date: Wed, 30 Dec 2026 23:34:58 +0800
-Message-ID: <20261230153458.1757591-1-0xbeac@gmail.com>
+Subject: [PATCH] crypto: aspeed - free IRQ before tasklet_kill() in aspeed_hace_remove()
+Date: Wed, 30 Dec 2026 23:35:07 +0800
+Message-ID: <20261230153507.1757728-1-0xbeac@gmail.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -104,88 +104,126 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-aspeed_acry_probe() registers aspeed_acry_irq() via devm_request_irq()
-before enabling the clock, initializing done_task, and allocating the
-DMA buffer. In aspeed_acry_remove(), crypto_engine_exit() and
-tasklet_kill(&acry_dev->done_task) run without freeing acry_dev->irq.
+aspeed_hace_probe() registers aspeed_hace_irq() via devm_request_irq()
+before enabling the clock, initializing the hash and crypto tasklets,
+and allocating the four DMA buffers. In aspeed_hace_remove(),
+crypto_engine_exit(), tasklet_kill(), and clk_disable_unprepare() run
+without freeing hace_dev->irq.
 
-As a result, aspeed_acry_irq() remains active across tasklet_kill(),
-dmam_alloc_coherent() teardown, and devm_clk_get_enabled() clock
-disable during devres unwinding. An interrupt arriving during removal
-or probe error can access unclocked registers and re-schedule
-acry_dev->done_task after tasklet_kill(), leading to a use-after-free
-after devres releases acry_dev.
+As a result, aspeed_hace_irq() remains active across tasklet_kill(),
+clock disable, and devres DMA teardown. An interrupt arriving during
+removal or probe error can touch unclocked registers and re-schedule
+either done_task after tasklet_kill(), causing a use-after-free once
+devres frees the DMA buffers and hace_dev.
 
-Move devm_request_irq() to right before aspeed_acry_register() (after
-the clock, crypto engine, tasklet, and DMA buffer are initialized),
-kill done_task on late probe failure, and call devm_free_irq() and
-tasklet_kill() before crypto_engine_exit() in aspeed_acry_remove().
+Move devm_request_irq() to right before aspeed_hace_register(), kill
+both tasklets on late DMA allocation or IRQ request failure, and call
+devm_free_irq() and tasklet_kill() before crypto_engine_exit() in
+aspeed_hace_remove().
 
-Fixes: 2f1cf4e50c95 ("crypto: aspeed - Add ACRY RSA driver")
+Fixes: 108713a713c7 ("crypto: aspeed - Add HACE hash driver")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
 ---
 Notes:
   Compile-tested on x86_64 gcc 15.2.0 (CONFIG_COMPILE_TEST=y,
-  CONFIG_CRYPTO_DEV_ASPEED=y, CONFIG_CRYPTO_DEV_ASPEED_ACRY=y,
-  make W=1, 0 warnings). Reproduced pre-fix KASAN use-after-free in
-  aspeed_acry_done_task and verified 10/10 clean iterations post-fix
-  in QEMU with a DT-overlay harness; not tested on physical hardware.
+  CONFIG_CRYPTO_DEV_ASPEED=y, CONFIG_CRYPTO_DEV_ASPEED_HACE_HASH=y,
+  CONFIG_CRYPTO_DEV_ASPEED_HACE_CRYPTO=y, make W=1, 0 warnings).
+  Reproduced pre-fix KASAN slab-use-after-free in
+  aspeed_hace_hash_done_task and verified 10/10 clean iterations
+  post-fix in QEMU with a DT-overlay harness; not tested on physical
+  hardware.
 
- drivers/crypto/aspeed/aspeed-acry.c | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+ drivers/crypto/aspeed/aspeed-hace.c | 28 ++++++++++++++++------------
+ 1 file changed, 16 insertions(+), 12 deletions(-)
 
-diff --git a/drivers/crypto/aspeed/aspeed-acry.c b/drivers/crypto/aspeed/aspeed-acry.c
-index 7ef7013..9ab0892 100644
---- a/drivers/crypto/aspeed/aspeed-acry.c
-+++ b/drivers/crypto/aspeed/aspeed-acry.c
-@@ -729,11 +729,6 @@ static int aspeed_acry_probe(struct platform_device *pdev)
- 	if (acry_dev->irq < 0)
- 		return acry_dev->irq;
+diff --git a/drivers/crypto/aspeed/aspeed-hace.c b/drivers/crypto/aspeed/aspeed-hace.c
+index 4c44304..dd5776e 100644
+--- a/drivers/crypto/aspeed/aspeed-hace.c
++++ b/drivers/crypto/aspeed/aspeed-hace.c
+@@ -128,11 +128,6 @@ static int aspeed_hace_probe(struct platform_device *pdev)
+ 	if (hace_dev->irq < 0)
+ 		return hace_dev->irq;
  
--	rc = devm_request_irq(dev, acry_dev->irq, aspeed_acry_irq, 0,
--			      dev_name(dev), acry_dev);
+-	rc = devm_request_irq(&pdev->dev, hace_dev->irq, aspeed_hace_irq, 0,
+-			      dev_name(&pdev->dev), hace_dev);
 -	if (rc)
 -		return rc;
 -
- 	acry_dev->clk = devm_clk_get_enabled(dev, NULL);
- 	if (IS_ERR(acry_dev->clk)) {
- 		dev_err(dev, "Failed to get acry clk\n");
-@@ -772,15 +767,22 @@ static int aspeed_acry_probe(struct platform_device *pdev)
- 						 GFP_KERNEL);
- 	if (!acry_dev->buf_addr) {
+ 	/* Get clk and enable it */
+ 	hace_dev->clk = devm_clk_get(&pdev->dev, NULL);
+ 	if (IS_ERR(hace_dev->clk)) {
+@@ -185,7 +180,7 @@ static int aspeed_hace_probe(struct platform_device *pdev)
+ 	if (!hash_engine->ahash_src_addr) {
+ 		dev_err(&pdev->dev, "Failed to allocate dma buffer\n");
  		rc = -ENOMEM;
--		goto err_engine_rsa_start;
+-		goto err_engine_crypto_start;
 +		goto err_tasklet_kill;
  	}
  
-+	rc = devm_request_irq(dev, acry_dev->irq, aspeed_acry_irq, 0,
-+			      dev_name(dev), acry_dev);
+ 	/* Allocate DMA buffer for crypto engine context used */
+@@ -197,7 +192,7 @@ static int aspeed_hace_probe(struct platform_device *pdev)
+ 	if (!crypto_engine->cipher_ctx) {
+ 		dev_err(&pdev->dev, "Failed to allocate cipher ctx dma\n");
+ 		rc = -ENOMEM;
+-		goto err_engine_crypto_start;
++		goto err_tasklet_kill;
+ 	}
+ 
+ 	/* Allocate DMA buffer for crypto engine input used */
+@@ -209,7 +204,7 @@ static int aspeed_hace_probe(struct platform_device *pdev)
+ 	if (!crypto_engine->cipher_addr) {
+ 		dev_err(&pdev->dev, "Failed to allocate cipher addr dma\n");
+ 		rc = -ENOMEM;
+-		goto err_engine_crypto_start;
++		goto err_tasklet_kill;
+ 	}
+ 
+ 	/* Allocate DMA buffer for crypto engine output used */
+@@ -222,16 +217,24 @@ static int aspeed_hace_probe(struct platform_device *pdev)
+ 		if (!crypto_engine->dst_sg_addr) {
+ 			dev_err(&pdev->dev, "Failed to allocate dst_sg dma\n");
+ 			rc = -ENOMEM;
+-			goto err_engine_crypto_start;
++			goto err_tasklet_kill;
+ 		}
+ 	}
+ 
++	rc = devm_request_irq(&pdev->dev, hace_dev->irq, aspeed_hace_irq, 0,
++			      dev_name(&pdev->dev), hace_dev);
 +	if (rc)
 +		goto err_tasklet_kill;
 +
- 	aspeed_acry_register(acry_dev);
+ 	aspeed_hace_register(hace_dev);
  
- 	dev_info(dev, "Aspeed ACRY Accelerator successfully registered\n");
+ 	dev_info(&pdev->dev, "Aspeed Crypto Accelerator successfully registered\n");
  
  	return 0;
  
 +err_tasklet_kill:
-+	tasklet_kill(&acry_dev->done_task);
- err_engine_rsa_start:
- 	crypto_engine_exit(acry_dev->crypt_engine_rsa);
- clk_exit:
-@@ -793,8 +795,9 @@ static void aspeed_acry_remove(struct platform_device *pdev)
- 	struct aspeed_acry_dev *acry_dev = platform_get_drvdata(pdev);
++	tasklet_kill(&crypto_engine->done_task);
++	tasklet_kill(&hash_engine->done_task);
+ err_engine_crypto_start:
+ 	crypto_engine_exit(hace_dev->crypt_engine_crypto);
+ err_engine_hash_start:
+@@ -249,13 +252,14 @@ static void aspeed_hace_remove(struct platform_device *pdev)
+ 	struct aspeed_engine_hash *hash_engine = &hace_dev->hash_engine;
  
- 	aspeed_acry_unregister(acry_dev);
--	crypto_engine_exit(acry_dev->crypt_engine_rsa);
-+	devm_free_irq(&pdev->dev, acry_dev->irq, acry_dev);
- 	tasklet_kill(&acry_dev->done_task);
-+	crypto_engine_exit(acry_dev->crypt_engine_rsa);
+ 	aspeed_hace_unregister(hace_dev);
+-
+-	crypto_engine_exit(hace_dev->crypt_engine_hash);
+-	crypto_engine_exit(hace_dev->crypt_engine_crypto);
++	devm_free_irq(&pdev->dev, hace_dev->irq, hace_dev);
+ 
+ 	tasklet_kill(&hash_engine->done_task);
+ 	tasklet_kill(&crypto_engine->done_task);
+ 
++	crypto_engine_exit(hace_dev->crypt_engine_hash);
++	crypto_engine_exit(hace_dev->crypt_engine_crypto);
++
+ 	clk_disable_unprepare(hace_dev->clk);
  }
  
- MODULE_DEVICE_TABLE(of, aspeed_acry_of_matches);
 base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
 -- 
 2.53.0
