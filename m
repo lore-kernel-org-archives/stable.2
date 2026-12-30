@@ -1,99 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798635010;
-	b=naFj/LNv+FPnRjX9ejNB6HMp/K6KJJP+9qFFIsYnQ6NFvNwgtCfKnA9gHsx9QcHOGdmv
-	 FhXnEteKWNHc9/+BqnJtrE07BRqquDlzqPWHlD1SrVVft1IbQ1qR/AVBzFywUvielMMO3
-	 fsBUmR3hy+9Z14dajKVcoQd4zLlYZtoEAB1CTd1Xb4MfHZLb08O6sA5sLdvvC56z//6Hv
-	 QXl6q/YswhMgGzSMvfOopuilXLKUYyaktBV0gw1Cs3O4bZcN8LwsYCrNyCS/mIGLxKOtv
-	 9VDMch04JmA+xHCi4NUme4Ow76qKy7xXdKdkt/j8pGRZJEv13c3lQAyuWVYCc9l/zUQ==
+	t=1798635118;
+	b=LoIOjfYBanY67byJ3d4MLYNbUqMoZJFrwaA+0IGn86G4RGe2EG1asvaWiobIQszH0a6L
+	 RQZgzQolxt3oTqMxwtDtnWpRJaNhN1jJLEmmE9+DKn721v4vpJwBqmrVyCy6ZFLvog8JW
+	 YH6BSSxwDV2oXEQPYmYw54cTxJ5Nm4oMn7mk5RslZZ/b3mCYt6A0CV/w20JRTMiT87DG4
+	 9D3uQZ1ii66IK6e3oLyuoGt+Oe01fSSyUO1zBntH8oj4bhztThkF24I2B6IVMwywnvMsX
+	 vpxdaFw5jAE1Q5gjErxKorIFuEJUYU1E2FWA+5iXbgg3YtkMpUQ/UMtoomm3PskGM3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798635010;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798635118;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=AKF16rzKYK3QgEMLoHtWhtZ09vp8U+XVAOZuDdC9Mkg=;
-	b=2j1JTYwIdU+FwmXfLzDfwaAeTyWLpsEPjiE8vufs4lkSYCC+MKMbJ/TfiLcYSBUY0jFK
-	 LXWEujGKGB6snlN6FHKi4JZJaYryAtmnf6XZCdByN6vCzgv2KIrEOB0aizF00zBQ6N7sN
-	 efL10FaBTVf/jT8rjAkcp794vIp86fU6bnMnDV/+T05XV0/g2rEM+sGD7hObX7U9fXG84
-	 77E3FxHSDmK9pQIKm9UUaPYbRDjs2k9gRZ5kV83gH9v3M7pKJ2VHnp4PB5Yp24gTEN3mM
-	 n5d/E6oF6pwNOc1syq9JXorPRIxnQADs04rnVj0S7E02CktmxRs3sc3OByKG+BmDG1A==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=jpeycP+/dI90lcZnBSSWqg0AM7KdNiYfJq1mViQhX6M=;
+	b=lVoh+tXWUuQh9ZavQxqkvKIq8rZ5gFmg+Unzn9sTUP/F8fm9rnGbmzfb369EEA9363rf
+	 MUlQfyw9kP6vEEUOYC7uVOag7Cz52zehrVivJ/wF9GQHAvICDQqJ4yFqJyKWX8JFe2Ua9
+	 5+LBiw8f373pmWP3TpiNjcoMu0IDlE4ERlZhIjlh0sO+QVokWDjGRhHiRFsZaG7t2y9Tb
+	 bjyjBhmjZV7SLGlnB/eD+Qwwvx4Ut8hwXA22K63jXq9O+i4dF60+A+NMXhNPmCpl/JM9M
+	 OM9P6FoyUzLdb3MVbnohVcGxQQtBUm3oVxjTQQl8lMyhbd8zIQ+19+/tNC2i7Pwwa7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hn4KG6YN;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kYn5q9BB;
+	arc=none smtp.remote-ip=74.125.227.133
+Received: from mail-pj2-f5.google.com (mail-pj2-f5.google.com [74.125.227.133])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17B57606A682
-	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 12:50:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17B57606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBB57606A31F
+	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 12:51:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBB57606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hn4KG6YN
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4eff4679153so6150513f8f.2
-        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 04:50:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kYn5q9BB
+Received: by mail-pj2-f5.google.com with SMTP id 98e67ed59e1d1-3bcb3fd35bcso1426179a91.0
+        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 04:51:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798635008; x=1799239808; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=AKF16rzKYK3QgEMLoHtWhtZ09vp8U+XVAOZuDdC9Mkg=;
-        b=Hn4KG6YN9YlROEX2g0Ry/EI5NAhg8Mj8BbtXUwIqzKzmzVG2JWjIgDhJLgqZ4M+I/8
-         lSjqn7PqMzZKGX3HiN732FZPUw0urmEnt/svmyZKMl2zbKi/XduJ0aiIjB4bkyi4P0fu
-         Wm41ffgWG0JTAyK0TukiXsOB+BIewy7mn3riZG+RDcdxrZ82DYlIyqpWwMLhPzDqLH+4
-         qX/QqDpp8VP2ZrEoiuUWblHiDY/iTp/A22wY88NnhX7jZgDDIzarZRqtZAjmxKGoF95J
-         FJVvcNPs7fMn6yYYYLrJKevvPMGiOCgtWlc5wOjcrETdg5vN9L97kajXMyJbRJmchhwJ
-         VzNw==
+        d=gmail.com; s=20260707; t=1798635117; x=1799239917; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=jpeycP+/dI90lcZnBSSWqg0AM7KdNiYfJq1mViQhX6M=;
+        b=kYn5q9BBIi9nUqQqasiE1WPKxvhaEUoq0K1c39Jc77krCmVRrSijhEKh1+jYwPGh31
+         hV5Volx8cBqURA/j0oWj/ix9vwWMsb0c23klQbcalXhzbC3rWaPc7O3IPVv2MLMgtWru
+         vl1RVRLglqLr86K/GCSgBGxFbee5k9rJNFngl7gIR6Bhe0AC4U3K0E/lQIWwHYH3wlYh
+         PISDLpKCPnGce/5JoBT/G1ZlTiB8fVGFbYHGBk46pGsBRlX6nf2Id6kEt8HqYybdXCDv
+         UIeK/xYBPPz3pwcX/U6RxOeFUl8uXeLOWNfHpwthh0Rut+0fyuqLlcfMx1DkmttWaxJi
+         BjCw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798635008; x=1799239808;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AKF16rzKYK3QgEMLoHtWhtZ09vp8U+XVAOZuDdC9Mkg=;
-        b=bbOTNyDDJu73Pk5xFnnrQ/euBDX2itlSXaX/Ce6et3r984h1/hKF3PpHXRfP9ax7j0
-         uCDDSgZ7aieNjzoftMohfT3JxmKQqPHrZMKRspsq2sLASSnTWN/FzXWjDpITqaKRL2JR
-         o1v+4KvxGlRO36uVAinhzCYY1i6GYzJX3BZmh9UzWOtfd6VbhvN48WpIBdbCiYdr2Ten
-         wFiZQUYk8Y5xnOMB57CVeONL1ytRqsgWzbPB4rUYMu4uEdp7ybleQ+HZ4FclyAhi0/N3
-         AlnTLWKbVBeL/5eqE7PMcsHWyDGRKjzQlpVwWFzqRSueypnePahsRY43cHG4AdoacSTF
-         40PQ==
-X-Forwarded-Encrypted: i=1; AL+hErHjxjObDIJ6qfA3ZR8lg1wUNg2xZW0/BYz4HGqV8y+Ok7YiWW3zYrrTvMzF6GLwptUlXt4LW1U=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHDGkmQa+rTsywEOX53pz55F8mweItkRloVDJHxPT6+ZBpqF5rS
-	mjZMjqW9XZRChe7UUWOU37YhfGb1NHtmeV1Q65BmzG3RsMCYsAA6Arm1t1ITYQ==
-X-Gm-Gg: AZFdTZfKNWkhtGmhMXtg35Nlk7vyhW9d32rQF8FOQ8Ys7CF+W3boWxUkUuFM3jUX5ab
-	9V8fBz3/c/2/iEONAVNy1MLJkBCHlaE6eXSWAGNePNKv/Ao58MWK/bHjm349FjeTWNrG5bzffJq
-	gRTI2H2q++TFpERH09P5irYE0GGxwGe81hJ5GyfG2G77zo6Poz2lWTjxXvqUmd2/6ETX7fss04f
-	UbyaraLYG3rHyo0csv5LtqM2kucph6H6/IBGEyDBZN2o7Ps2Uu5kmztX8csXciUxHdX7WHf8e6t
-	b9z3TRhQSGkIBNHR+nJvgE6QL000/cUNXBo80X571vQ7QcR1Fpln/s7g2GmvFd74xcrOBJ1Tx46
-	0AUGs5xTT79OoJE/EiVL+ycV2ugpFWcyAYRArmgd2V9+mKBt6RqcpTPQEFO61PoIdDU7GLSR8Ch
-	yblWW7GgSXPobbi2D2rhTa+B7lgaoOWoT642VxuwUjWWtNTD1yONsRm8iRmr30B95rEyQEthvCd
-	SvR75FJUs7mzcLOJY/UNLSwYpou6sSoL+dSZZTr51AfMLXoCOBTNSuY2xvsbCwUlGEUHmpKJ1h/
-	6utCiBpnlIq/avuFIbiPQfnKQsBJ6RO23ZV7J7tIh65b8tzvv6CB/qceAd1btxc8bU0O6u4QUwf
-	/4ZQCNqZ/CCAmQ4V971AbxOcHOSRshLpidxBGCudI
-X-Received: by 2002:a5d:64c7:0:b0:4f1:625a:b64b with SMTP id ffacd0b85a97d-4f1625aba72mr25502480f8f.33.1798635008238;
-        Wed, 30 Dec 2026 04:50:08 -0800 (PST)
-Received: from andrewsalko.domain.foss.kharkov.ua ([188.190.249.216])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13e2bfac3sm46290061f8f.39.2026.12.30.04.50.07
+        d=1e100.net; s=20260707; t=1798635117; x=1799239917;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=jpeycP+/dI90lcZnBSSWqg0AM7KdNiYfJq1mViQhX6M=;
+        b=SG6pWe/b6VheWcaxOiC05d7CIancUksyZ6zyymjmsn4xvcz5k+Gj1nyUDxi6/OpC8o
+         IrSKC2Ao/Ysz2yrUHI+zpb0pfkjw3wI/+aEtHYsPlfLbx2nwHSgwd1KWVIhOTdLzD4QS
+         9SVZi4xvdKewnSMfu2lBqVJ136lX/GUMUSaAKZwFT7gcN9XVwMWQQywhTIeE24fBemLL
+         ZY1Wd9iZJG4LqRxykIx+zbPKrKCb2sDcKQf5koIIM3xRZJg0+YpzT/f5s0r+6WDJacLL
+         OMzxnrD5veEEjLSCHOeApOzlSDCzPweTVvELyXetOmQz9Q7shXw0JbIDSIy6POx5bbxr
+         qxEA==
+X-Forwarded-Encrypted: i=1; AL+hErH489BACdeplwi75hR80zCq/Ue/XqVXJrZ8fJZsCqtXQNpewzx9KfOgtg9svMA8Zn5OcrgkWno=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG+FdK1gxvAA1W4M2lN87WEjBm6LaOXrTboW8ToCwe0d9G7l/v7
+	QZBF85ACRn+ctone21sYYlxyNRdjuioojclEknp+bMJ61dDi7cMmTFmS
+X-Gm-Gg: AZFdTZfdH2aurEvvyviJICLgWHx6Kl2doquDQC8WQQMYEjMF1sVKKSG2COogW9cI1Yd
+	lDwEJe1HYhvUShqAaReKrW4C/wNMhgocuVXWA8IUVwEIbdJqAqv5ERq/3dsY6QCOtcLY9hEjvRm
+	riFAi+PUQvdgwSmqc2cIAUwppLxXuDlC8daMHlz3emwSgYZcYqblzsTc1q7QTxo1BU2hUmduiuk
+	eFu9yqApouxUI53+OWxkSFcWPdKwKNwn+DZH2nHgOd5dEx9RPN+0eCEI3AOxx2dlCPFrwtDxp4V
+	hLXYPjTHVcG/xKXpgxaFuBjnCaukNTx1EHHef2D1S5FaqZvlonzcfkIt86NNvOvLzHykAU75pCS
+	gjTlFcE5tYq3Dh6L6c8mgo3VQm16hLKlNbwO5WJUculx5xG4/28aMFcN5LylyaMJwcKnzR+e5DC
+	2oHv3512H7IZT3y9HAnrjBQ2LSDouX6mdpRsaryKYFPFU7YhpcMJOE+g7SaG5oW2WhTPEjojym9
+	uiE9jS64DiwZD+lFaW9e4hKOeulpwJKMFqepZxSVbnXKNSr8EqzUx0T/hGyrvfRg/r361qLnEQx
+	vMT8kBk+8iWz6QMAjcWPTbxjkReoCKeZZoNzeRHhGT7O9euXBq9430oaQY4=
+X-Received: by 2002:a17:90b:48:b0:3b9:be4b:9850 with SMTP id 98e67ed59e1d1-3bbbb43f497mr19569304a91.14.1798635117048;
+        Wed, 30 Dec 2026 04:51:57 -0800 (PST)
+Received: from amax.cluster.local ([115.233.223.43])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc23208203sm31603016a91.15.2026.12.30.04.51.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 04:50:07 -0800 (PST)
-From: Vladyslav Tymoshchuk <tvlad744@gmail.com>
-To: sfsarfe@gmail.com
-Cc: srini@kernel.org,
-	broonie@kernel.org,
-	linux-sound@vger.kernel.org,
-	srinivas.kandagatla@oss.qualcomm.com,
-	linux-arm-msm@vger.kernel.org,
-	regressions@lists.linux.dev,
-	stable@vger.kernel.org
-Subject: Re: [REGRESSION] ASoC: qcom: q6asm-dai: playback stalls on MSM8974 after 222d04cf55bc
-Date: Wed, 30 Dec 2026 14:49:58 +0200
-Message-ID: <20261230124958.676-1-tvlad744@gmail.com>
-X-Mailer: git-send-email 2.45.1.windows.1
-In-Reply-To: <CANcvtg2jrFnQBCGcOohTH6XqowHmnjHwSy==qfLL=rriiDGt8A@mail.gmail.com>
-References: <CANcvtg1-60ekRS0MgeDHxR2A_WuyP+gZBuSg1f-WaMW+w_FcRA@mail.gmail.com> <20261229212501.383-1-tvlad744@gmail.com> <CANcvtg2jrFnQBCGcOohTH6XqowHmnjHwSy==qfLL=rriiDGt8A@mail.gmail.com>
+        Wed, 30 Dec 2026 04:51:56 -0800 (PST)
+From: Haocheng Yu <l1za0.sec@gmail.com>
+To: Aaron Conole <aconole@redhat.com>
+Cc: Eelco Chaudron <echaudro@redhat.com>,
+	Ilya Maximets <i.maximets@ovn.org>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	netdev@vger.kernel.org,
+	dev@openvswitch.org,
+	linux-kernel@vger.kernel.org,
+	Yihe Zhang <l1zao@zju.edu.cn>,
+	stable@vger.kernel.org,
+	Haocheng Yu <l1za0.sec@gmail.com>
+Subject: [PATCH v3] net: openvswitch: only use ND keys for zero ICMPv6 code
+Date: Wed, 30 Dec 2026 20:51:44 +0800
+Message-Id: <20261230125144.4078193-1-l1za0.sec@gmail.com>
+X-Mailer: git-send-email 2.30.2
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -105,53 +107,118 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi,
+parse_icmpv6() initializes the neighbor discovery fields only for ICMPv6
+Neighbor Solicitation and Advertisement messages with code zero.  The
+netlink serializer and the flow match validator both test only the
+message type.
 
-Thanks for the logs and for publishing the tree.
+Consequently, __ovs_nla_put_key() copies ipv6.nd for a nonzero-code NS/NA
+message even though those fields were never initialized.  At the same
+time, match_validate() requires OVS_KEY_ATTR_ND for such a key, allows an
+ND mask even if the code is wildcarded, and excludes the overlapping
+CT_ORIG_TUPLE_IPV6 mask, although conntrack fills that tuple for these
+non-ND messages.
 
-I think the silence comes from the wcd9320 driver in your tree, which
-does not recover from an underrun. My commit makes that visible, because
-the underrun is now detected. I have only read the code and the logs, so
-this needs a test on your side.
+Use sw_flow_key_is_nd() in both the serializer and match_validate().
+Only allow an ND mask when both the type and code are matched exactly.
+This keeps ND key and mask handling consistent with key extraction and
+conntrack, and restores round-tripping of keys and masks for NS/NA
+messages with a nonzero code.
 
-xrun_counter is 1 and trigger_time is 63.70s, while the last playback
-hw_params in dmesg is at 62.8s. So there was one xrun shortly after the
-start, and the stream was restarted with prepare and start only. After
-that Q6ASM looks fine: the trace has a period interrupt every 10 ms and
-no further xrun.
+Also zero-initialize the packet key in ovs_vport_receive().  Otherwise
+the uninitialized ipv6.nd/ct_orig union can still be consumed by a masked
+lookup even when it is no longer serialized.
 
-On that path I see two problems in wcd9320.c:
+The issue was found by a static-analysis tool using LLM-based analysis
+and was reproduced at runtime.
 
-1. wcd9320_prepare() writes 0x03 to WCD9320_CDC_CLK_RX_B1_CTL. This
-   clears bit 6, the clock of "RX7 MIX2" used by the speaker. DAPM still
-   has that widget powered up, so it does not set the bit again. The
-   earpiece uses RX1, which is bit 0 and stays set.
+Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
+Fixes: 7c988176b6c1 ("net: openvswitch: fix overwriting ct original tuple for ICMPv6")
+Cc: stable@vger.kernel.org
+Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
+---
+v3:
+- Use sw_flow_key_is_nd() in match_validate() as well.  Allow an ND mask
+  only when both the type and the code are matched exactly.
+- Zero-initialize the packet key in ovs_vport_receive() so uninitialized
+  union bytes cannot be consumed by a masked lookup.
+- Add runtime checks for flow installation, lookup and deletion, rejection
+  of invalid ND keys and masks, and CT original tuple masks.
 
-2. wcd9320_trigger() disables the SLIMbus ports on STOP
-   (disable_ports_on_stop), but only hw_params enables them again.
-   Mainline's wcd9335 leaves them enabled.
+Testing:
+Built with GCC on Linux 7.4.0-rc7 at base commit
+9e74372f2d5d53703018ea93805f0f3315399193, with CONFIG_OPENVSWITCH=y,
+CONFIG_INET6_AH disabled and CONFIG_INIT_STACK_NONE=y.
 
-With the old pointer calculation the underrun was probably missed, so
-the stream was never stopped. aplay probably did not have an underrun.
+The earlier QEMU reproducer still shows the nonzero-code upcall without
+OVS_KEY_ATTR_ND.  A second raw-netlink test exercises OVS_FLOW_CMD_NEW,
+GET and DEL without a UFID.  It verifies that a type 135/code 1 flow can
+be installed, looked up and deleted without ND; that a type 135/code 1
+key with an ND attribute or an ND mask with a wildcarded code is rejected;
+that a code 0 NS with ND still works; and that a nonzero-code key can use
+a CT_ORIG_TUPLE_IPV6 mask.  All 12 checks passed in three fresh QEMU
+boots with the v3 kernel.  The same test against v2 fails the nonzero-code
+flow installation and CT original tuple cases, and still accepts an ND
+mask with a wildcarded code.
 
-Could you test this on the same 7.3.11 tree, with q6asm unmodified?
+No sanitizer build was used.  The zero-initialization fix was verified by
+compiling the modified path and by code inspection; the runtime checks
+above cover the observable key and mask validation behavior.
 
-- Remove the WCD9320_CDC_CLK_RX_B1_CTL write from wcd9320_prepare().
-  DAPM already controls these bits.
-- Before starting playback, run:
+ net/openvswitch/flow_netlink.c | 11 +++++------
+ net/openvswitch/vport.c        |  2 +-
+ 2 files changed, 6 insertions(+), 7 deletions(-)
 
-  echo 0 > /sys/module/snd_soc_wcd9320/parameters/disable_ports_on_stop
+diff --git a/net/openvswitch/flow_netlink.c b/net/openvswitch/flow_netlink.c
+index de0053f70..d68d57b88 100644
+--- a/net/openvswitch/flow_netlink.c
++++ b/net/openvswitch/flow_netlink.c
+@@ -271,9 +271,7 @@ static bool match_validate(const struct sw_flow_match *match,
+ 				if (match->mask && (match->mask->key.ip.proto == 0xff))
+ 					mask_allowed |= 1 << OVS_KEY_ATTR_ICMPV6;
+ 
+-				if (match->key->tp.src ==
+-						htons(NDISC_NEIGHBOUR_SOLICITATION) ||
+-				    match->key->tp.src == htons(NDISC_NEIGHBOUR_ADVERTISEMENT)) {
++				if (sw_flow_key_is_nd(match->key)) {
+ 					key_expected |= 1 << OVS_KEY_ATTR_ND;
+ 					/* Original direction conntrack tuple
+ 					 * uses the same space as the ND fields
+@@ -281,7 +279,9 @@ static bool match_validate(const struct sw_flow_match *match,
+ 					 * at the same time.
+ 					 */
+ 					mask_allowed &= ~(1ULL << OVS_KEY_ATTR_CT_ORIG_TUPLE_IPV6);
+-					if (match->mask && (match->mask->key.tp.src == htons(0xff)))
++					if (match->mask &&
++					    match->mask->key.tp.src == htons(0xff) &&
++					    match->mask->key.tp.dst == htons(0xff))
+ 						mask_allowed |= 1 << OVS_KEY_ATTR_ND;
+ 				}
+ 			}
+@@ -2207,8 +2207,7 @@ static int __ovs_nla_put_key(const struct sw_flow_key *swkey,
+ 			icmpv6_key->icmpv6_type = ntohs(output->tp.src);
+ 			icmpv6_key->icmpv6_code = ntohs(output->tp.dst);
+ 
+-			if (swkey->tp.src == htons(NDISC_NEIGHBOUR_SOLICITATION) ||
+-			    swkey->tp.src == htons(NDISC_NEIGHBOUR_ADVERTISEMENT)) {
++			if (sw_flow_key_is_nd(swkey)) {
+ 				struct ovs_key_nd *nd_key;
+ 
+ 				nla = nla_reserve(skb, OVS_KEY_ATTR_ND, sizeof(*nd_key));
+diff --git a/net/openvswitch/vport.c b/net/openvswitch/vport.c
+index 083f7a8d9..a10944533 100644
+--- a/net/openvswitch/vport.c
++++ b/net/openvswitch/vport.c
+@@ -422,7 +422,7 @@ u32 ovs_vport_find_upcall_portid(const struct vport *vport,
+ int ovs_vport_receive(struct vport *vport, struct sk_buff *skb,
+ 		      const struct ip_tunnel_info *tun_info)
+ {
+-	struct sw_flow_key key;
++	struct sw_flow_key key = {};
+ 	int error;
+ 
+ 	OVS_CB(skb)->input_vport = vport;
 
-If the speaker then keeps playing through PipeWire with xrun_counter
-at 1 or more, please repeat it with disable_ports_on_stop back at 1, to
-see if the second problem matters too. If it does, the ports could be
-disabled in hw_free instead of on STOP.
-
-If it still goes silent, please send a snd_pcm trace and dmesg that
-cover the start of playback until the sound stops. The attached trace
-starts at 108s, after the xrun.
-
-xrun_counter while the earpiece plays would be useful too.
-
-Thanks,
-Vladyslav
+base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
+-- 
+2.51.0
