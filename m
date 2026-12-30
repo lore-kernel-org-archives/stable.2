@@ -1,56 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=93.77.172.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798654137;
-	b=RBfF7/jlWlr3zC/qHrqRExKKHXfeQOtPe2tMtVvDNT/KHt0mBJasq4MiDwW7SKfSRAwO
-	 EsDJ3vG1UMgwuMijubteUHxhn7js94oMtM8+KKzZjyKdetmQusrF5xKpiw+TeROmNanxo
-	 1/isFxORUqj8tJJ6AEZ9sAcsLLog/8CIiuS64XfN2bkUkkI/TIvrouLYufncCRAfoa4kU
-	 ZFiUfHrFsojYqMsB4TMxSLkqchnBe1IbleOh49EmC+k7FAwTWf8R/JMibZaxfsSSPhj4d
-	 VldhWCiqJ3FDrrYlc9n1I3ydPsGmpY5d2uMVXVGt+KKpKMTiqWlTFB11w2JTUgvtoJw==
+	t=1798654167;
+	b=3ntsEdFlpk5nJvtCtTAaJ8XWs4HVv9NskNGtd42nI9DiPqT7DxspO0YXtzqAK4DV7JiT
+	 eilzp1FH+3epZDFhnIRaXo+RJeoLGBKx4QfZEEedj6HDJIU3CgueeokMHLVOTafO3NLTg
+	 cztXxrBFCN9zolpzARYc8IcXQPbLzKXYltLw2GuZnDNPQAj5LbocVLCpH+yJ5hjt015k2
+	 T4iPhhfFmrkbnSNLqR6EH2gMTx/lNtUjyBfMnRszSTX6nWJidcJn6WCzN3SJyC/e5jWnV
+	 BMUWWlEpqBXmgwoTwXf8F/2Wl5bW4YOkj38Cuch/tep8QLLDPPH96nW/3g9ZvxGVBLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798654137;
-	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=w8lYZEHiQdYtjt3fOEYebyq13F5thFBNsDajYGAwzuI=;
-	b=WAjIXXEf6EpsSLSg1zH30c1fqO7ewJDIDjTpwjVB6XtXomH2ibvspKZGnMZPaZfohcm1
-	 F21tr4RaQ97h7ltQHQ7LO+efWDG9SZI2+6UezEgswDBgZhNDZjK/3MGN99I8wQ6r+moy+
-	 yupIXOb8W9CpD84QAP61+Z6P9ZKrj0Nqwsp8n5EsVwlZ4cP7EpC5zmOGbIDm8InqtrEGj
-	 6YPQXHeJe24s5m4eaAHmiIey2LOL1ucecc1SUYakYTPY0Pp3rx/OM5r3QPeAg64qN11Cn
-	 AHpGAsy+WxKlm0nSslxO1M0VKVpLAlEdFekSOIfbeaDfzY8m2kqVnPzeHHLJl6ZOs6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798654167;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=qKn1OILo9JY9E4DBuk8DLowmwQzN4+LYQi6rdgcvRj0=;
+	b=PZ2yCVA0Hkt/8OwRgXv4HAoVvvaKzcqichMy1Qw9GGa5TAPzZFJjyiaUudQZ/gQuieFG
+	 W6FYB8Revm2fWVKGUPUxMhwa7Dg22Z5/axcyn/YAUh9ijl3Q80fkOZPVDx9owqvFM0w9g
+	 dtFClgn/C7bQvS01VWkVSMYM21kDiINrlykKLb1AOZc2BBMTS9OTQptGZEwb5NPIUMzV0
+	 /rU/Wdt8AuaZ73zU0jYfggxhUVfWpE1FZe+jR6dvqoVJxQOnSSMqJEKhkk6gKAtPXZRnK
+	 O0qOj/Z9ftxc2NVURbpMdNZQnjwOsVEl4p47NhZTp82UFczJlCsEWVlz5RM4kSZaN1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yandex-team.ru;
-	spf=pass smtp.mailfrom=yandex-team.ru;
-	dkim=pass header.d=yandex-team.ru header.i=@yandex-team.ru header.a=rsa-sha256 header.s=default header.b="MN8JG/ly";
-	arc=none smtp.remote-ip=93.77.172.5
-Received: from forwardcorp2e.mail.yandex.net (forwardcorp2e.mail.yandex.net [93.77.172.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dm8l8jVS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4F6B606A684;
-	Wed, 30 Dec 2026 18:08:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4F6B606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yandex-team.ru
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yandex-team.ru
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F23B3606A68B;
+	Wed, 30 Dec 2026 18:09:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=yandex-team.ru header.i=@yandex-team.ru header.a=rsa-sha256 header.s=default header.b=MN8JG/ly
-Received: from mail-nwsmtp-smtp-corp-main-80 (mail-nwsmtp-smtp-corp-main-80.yp-c.yandex.net)
-	by forwardcorp2e.mail.yandex.net (postfix) with ESMTPS id 009C0C01E7;
-	Wed, 30 Dec 2026 21:08:55 +0300 (MSK)
-Received: from [127.0.1.1]
-	by mail-nwsmtp-smtp-corp-main-80 with ESMTPSA id r8swLg1YA8c0-VaWsmNrn;
-	Wed, 30 Dec 2026 21:08:54 +0300
-X-Yandex-Fwd: 1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex-team.ru;
-	s=default; t=1798654134;
-	bh=w8lYZEHiQdYtjt3fOEYebyq13F5thFBNsDajYGAwzuI=;
-	h=Cc:Message-Id:To:From:Date:Subject;
-	b=MN8JG/lyjQwItWB3nCaPhWm5YX6JY6nont6+cSV5s4f4d43Z96ZsBp+9Vimcjxjjo
-	 Dokw+v3XMvKSBQo6Dp4nmUhgYGGDHUaLFui61Y8vCo8pzZ8acL+CglWsif4CqZOoeG
-	 HAht4XqoM+APn/yVjAQW4taXwu8JABksSCYX8mjA=
-Authentication-Results: mail-nwsmtp-smtp-corp-main-80; dkim=pass header.i=@yandex-team.ru
-From: Mikhail Rudenko <xyzzy@yandex-team.ru>
-Date: Wed, 30 Dec 2026 21:08:41 +0300
-Subject: [PATCH 6.12] selftests: net: move wait_local_port_listen to lib.sh
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dm8l8jVS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03AB51F000C2;
+	Wed, 30 Dec 2026 18:09:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798654166;
+	bh=qKn1OILo9JY9E4DBuk8DLowmwQzN4+LYQi6rdgcvRj0=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=dm8l8jVS+Ndr6o1dKtxriABdihdH9aJymdyuLUXGrZdVdbM27l+87QHbNtsfyRlvQ
+	 r/Sy0DWvlBqtXI3YnU/ndXy1nSJUkZ7e3ps5DUH+CbkrXGFVWpwHND6opkx0QvKg/j
+	 fEsCCdKUIK2GVc9sQJ9BV8IgxsAnbk3W+TLFNLeVg30DKGJx1gsn1gSCQfdDJKZp0m
+	 ye/mqJ1P0UM4YsU3AMzX9TmiO6bRXYDgm02CJqbokt/tWk259IKuNL04R3XwVsrsf+
+	 4w/Jy+YxiHlbWx/hwrkNJdLzPm44b5wjC1LZEBrMBuqnNcKlZMpNOn0upRK29bbpzX
+	 eE14//s2UNpaw==
+Subject: Re: [PATCH net] l2tp: fix deadlock when a tunnel is routed over l2tp
+From: netdev-bot+sashiko@kernel.org
+To: sbfmt06@gmail.com
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, horms@kernel.org, willemb@google.com,
+ netdev@vger.kernel.org, stable@vger.kernel.org
+Date: Wed, 30 Dec 2026 18:09:25 +0000
+Message-ID: <179865416550.2435140.10234305588132833103@kernel.org>
+In-Reply-To: <20261228083846.631-1-sbfmt06@gmail.com>
+References: <20261228083846.631-1-sbfmt06@gmail.com>
+X-sashiko-severity: Critical
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,311 +62,430 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-b4-stable-6-12-selftests-netfilter-v1-1-7a1683345253@yandex-team.ru>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWNzQrCMBAGX6Xs2ZVmU+LPq4iHpv2ikRAlG0Uof
- XejHmcOMwspSoTSsVuo4BU13nMDs+louo75Ao5zY5JenBHbsx9Y6+gT2LERVqRQoVU5o4aYKgr
- LwQ4yY2fdHtRCj4IQ37/JidzWCJ3/Vp/+hql++7SuH9/PkjKMAAAA
-X-Change-ID: 20261230-b4-stable-6-12-selftests-netfilter-29342de7368e
-To: stable@vger.kernel.org
-Cc: Hangbin Liu <liuhangbin@gmail.com>, Florian Westphal <fw@strlen.de>, 
- netdev@vger.kernel.org, netfilter-devel@vger.kernel.org, 
- "Matthieu Baerts (NGI0)" <matttbe@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Mikhail Rudenko <xyzzy@yandex-team.ru>
-X-Mailer: b4 0.15.2
 
-From: Hangbin Liu <liuhangbin@gmail.com>
+Thank you for your contribution! Sashiko AI review found 6 potential
+issue(s) to consider.
 
-[ Upstream commit d9d836bfa5e6e255c411733b4b1ce7a1f8346c54 ]
+Critical: 1 · High: 2 (1) · Medium: 3 (3) · Low: 0
 
-The function wait_local_port_listen() is the only function defined in
-net_helper.sh. Since some tests source both lib.sh and net_helper.sh,
-we can simplify the setup by moving wait_local_port_listen() to lib.sh.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-With this change, net_helper.sh becomes redundant and can be removed.
+- [Critical] l2tp_xmit_queue() evaluates l2tp_sk_is_v6(sk) a second time
+  after the socket lock is dropped, to choose between ip6_xmit() and…
+- [High] The recursion check added to l2tp_xmit_core() does not stop the
+  loop described in the changelog when the l2tpeth devices use their…
+- [High] The changelog says that two tunnels routed over each other could
+  deadlock between two CPUs.
+- [Medium] Moving the route lookup into l2tp_route() silently changes how
+  route failures are reported.
+- [Medium] Socket fields that must match the route computed under the
+  lock are read again after the lock is released.
+- [Medium] l2tp: unconditional flowi and LSM hook on cached-route fast
+  path
 
-Signed-off-by: Hangbin Liu <liuhangbin@gmail.com>
-Reviewed-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Link: https://patch.msgid.link/20250526014600.9128-1-liuhangbin@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but the new
+  l2tp_route_v4() and l2tp_route_v6() still use __sk_dst_check(), which…
+- [Medium] This problem wasn't introduced by this patch, but
+  l2tp_route_v6() rebuilds an incomplete IPv6 routing key on a dst cache…
+- [Medium] This problem wasn't introduced by this patch, but
+  l2tp_xmit_queue() reports a dropped packet as sent when IP output…
+- [Medium] This problem wasn't introduced by this patch, but session->ns
+  is read, incremented and masked in l2tp_build_l2tpv2_header() and…
 
-[6.12: Remove the net_helper.sh import from netcons_basic.sh instead of
-lib_netcons.sh. Omit the hunk for the absent busy_poll_test.sh.]
+--
 
-Signed-off-by: Mikhail Rudenko <xyzzy@yandex-team.ru>
----
-Please apply the attached backport to 6.12.y so nf_nat_edemux.sh can
-wait for the socat listener on TCP port 5201 before connecting.
+l2tp: fix deadlock when a tunnel is routed over l2tp
 
-Already backported in Linux 6.12.54
+This patch routes the packet in l2tp_xmit_core() under the tunnel socket
+lock, then drops the lock before passing the packet to IP. This avoids the
+self-deadlock when the tunnel peer is reached over another session of the
+same tunnel. It also applies the recursion limit used by the other IP
+tunnels.
 
-  selftests: netfilter: query conntrack state to check for port clash resolution
-  upstream e84945bdc619 -> 6.12.y a794af484367
+> An unprivileged user can set this up in a user and network namespace, and
+> hang all CPUs by using one tunnel per CPU. Two tunnels which are routed
+> over each other could also deadlock between two CPUs.
 
-The backport added a call to wait_local_port_listen(). Upstream had
-already moved that helper into net/lib.sh, which the test loads through
-net/netfilter/lib.sh. On 6.12.y the helper is still in net_helper.sh,
-so the client can race the listener.
+[Severity: High]
+Is the two-tunnel, two-CPU deadlock still reachable for PPPoL2TP sessions?
 
-Running the imports and wait call in isolation on 6.12.124 reproduced
-the following error.
+In drivers/net/ppp/ppp_generic.c, __ppp_xmit_process() takes ppp->wlock and
+ppp_push() takes pch->downl. Both are held across the channel transmit:
 
-  nf_nat_edemux.sh: line 75: wait_local_port_listen: command not found
+ppp_start_xmit()
+  ppp_xmit_process()
+    __ppp_xmit_process()            takes ppp->wlock
+      ppp_push()                    takes pch->downl
+        chan->ops->start_xmit()
+          pppol2tp_xmit()
+            l2tp_xmit_skb()
+              ip_queue_xmit() or ip6_xmit()
 
-Missing upstream prerequisite for 6.12.y
+pppol2tp_connect() sets po->chan.direct_xmit = true, so the ppp device is
+noqueue and a nested transmit enters the next ppp device synchronously.
 
-  upstream d9d836bfa5e6e255c411733b4b1ce7a1f8346c54
-  selftests: net: move wait_local_port_listen to lib.sh
+If the peer of ppp0's tunnel is routed via ppp1, and the peer of ppp1's
+tunnel is routed via ppp0:
 
-This move is already in v6.18. It also makes the helper available to
-amt.sh and fcnal-test.sh, which source lib.sh and call the helper.
+CPU0 sends on ppp0                  CPU1 sends on ppp1
+  holds ppp0->wlock                   holds ppp1->wlock
+  spins on ppp1->wlock                spins on ppp0->wlock
 
-The backport moves the helper unchanged and updates the imports and
-installation lists. It handles netconsole directly in
-netcons_basic.sh and omits busy_poll_test.sh, which is absent in 6.12.
+The xmit_recursion->owner == current check in ppp_xmit_process() only
+catches re-entry on the same CPU. The new dev_recursion_level() check does
+not trigger either, because each CPU is only a few levels deep.
 
-All modified shell scripts pass bash -n. In a scripts-only netfilter
-install, sourcing lib.sh now exposes the helper. It detected a TCP
-listener in a loopback check with the namespace wrapper stubbed out.
-The full NAT test skipped at the iptables prerequisite check.
----
- tools/testing/selftests/drivers/net/Makefile       |  1 -
- .../testing/selftests/drivers/net/netcons_basic.sh |  1 -
- .../selftests/drivers/net/netdevsim/peer.sh        |  2 +-
- tools/testing/selftests/net/Makefile               |  2 +-
- .../selftests/net/ipv6_route_update_soft_lockup.sh |  1 -
- tools/testing/selftests/net/lib.sh                 | 21 ++++++++++++++++++
- tools/testing/selftests/net/mptcp/Makefile         |  2 +-
- tools/testing/selftests/net/mptcp/mptcp_lib.sh     |  1 -
- tools/testing/selftests/net/net_helper.sh          | 25 ----------------------
- tools/testing/selftests/net/pmtu.sh                |  1 -
- tools/testing/selftests/net/udpgro.sh              |  2 +-
- tools/testing/selftests/net/udpgro_bench.sh        |  2 +-
- tools/testing/selftests/net/udpgro_frglist.sh      |  2 +-
- tools/testing/selftests/net/udpgro_fwd.sh          |  2 +-
- 14 files changed, 28 insertions(+), 37 deletions(-)
+The PPP locks predate this patch, but should the changelog say that this
+case remains, or can it be handled as well?
 
-diff --git a/tools/testing/selftests/drivers/net/Makefile b/tools/testing/selftests/drivers/net/Makefile
-index 39fb97a8c1df2..8bee2e94049b2 100644
---- a/tools/testing/selftests/drivers/net/Makefile
-+++ b/tools/testing/selftests/drivers/net/Makefile
-@@ -1,7 +1,6 @@
- # SPDX-License-Identifier: GPL-2.0
- 
- TEST_INCLUDES := $(wildcard lib/py/*.py) \
--		 ../../net/net_helper.sh \
- 		 ../../net/lib.sh \
- 
- TEST_PROGS := \
-diff --git a/tools/testing/selftests/drivers/net/netcons_basic.sh b/tools/testing/selftests/drivers/net/netcons_basic.sh
-index 06021b2059b71..3c275a9f107e3 100755
---- a/tools/testing/selftests/drivers/net/netcons_basic.sh
-+++ b/tools/testing/selftests/drivers/net/netcons_basic.sh
-@@ -39,7 +39,6 @@ NSIM_DEV_2_ID=$((512 + RANDOM % 256))
- 
- # Used to create and delete namespaces
- source "${SCRIPTDIR}"/../../net/lib.sh
--source "${SCRIPTDIR}"/../../net/net_helper.sh
- 
- # Create netdevsim interfaces
- create_ifaces() {
-diff --git a/tools/testing/selftests/drivers/net/netdevsim/peer.sh b/tools/testing/selftests/drivers/net/netdevsim/peer.sh
-index aed62d9e6c0a4..1bb46ec435d45 100755
---- a/tools/testing/selftests/drivers/net/netdevsim/peer.sh
-+++ b/tools/testing/selftests/drivers/net/netdevsim/peer.sh
-@@ -1,7 +1,7 @@
- #!/bin/bash
- # SPDX-License-Identifier: GPL-2.0-only
- 
--source ../../../net/net_helper.sh
-+source ../../../net/lib.sh
- 
- NSIM_DEV_1_ID=$((256 + RANDOM % 256))
- NSIM_DEV_1_SYS=/sys/bus/netdevsim/devices/netdevsim$NSIM_DEV_1_ID
-diff --git a/tools/testing/selftests/net/Makefile b/tools/testing/selftests/net/Makefile
-index 2c4b6e404a7c7..0891b19b2340c 100644
---- a/tools/testing/selftests/net/Makefile
-+++ b/tools/testing/selftests/net/Makefile
-@@ -105,7 +105,7 @@ YNL_GEN_FILES := ncdevmem
- TEST_GEN_FILES += $(YNL_GEN_FILES)
- 
- TEST_FILES := settings
--TEST_FILES += in_netns.sh lib.sh net_helper.sh setup_loopback.sh setup_veth.sh
-+TEST_FILES += in_netns.sh lib.sh setup_loopback.sh setup_veth.sh
- 
- TEST_GEN_FILES += $(patsubst %.c,%.o,$(wildcard *.bpf.c))
- 
-diff --git a/tools/testing/selftests/net/ipv6_route_update_soft_lockup.sh b/tools/testing/selftests/net/ipv6_route_update_soft_lockup.sh
-index a6b2b1f9c641c..c6866e42f95c8 100755
---- a/tools/testing/selftests/net/ipv6_route_update_soft_lockup.sh
-+++ b/tools/testing/selftests/net/ipv6_route_update_soft_lockup.sh
-@@ -69,7 +69,6 @@
- # which can affect the conditions needed to trigger a soft lockup.
- 
- source lib.sh
--source net_helper.sh
- 
- TEST_DURATION=300
- ROUTING_TABLE_REFRESH_PERIOD=0.01
-diff --git a/tools/testing/selftests/net/lib.sh b/tools/testing/selftests/net/lib.sh
-index 32230e3508b99..c456c02c34b60 100644
---- a/tools/testing/selftests/net/lib.sh
-+++ b/tools/testing/selftests/net/lib.sh
-@@ -154,6 +154,27 @@ slowwait_for_counter()
- 	slowwait "$timeout" until_counter_is ">= $((base + delta))" "$@"
- }
- 
-+wait_local_port_listen()
-+{
-+	local listener_ns="${1}"
-+	local port="${2}"
-+	local protocol="${3}"
-+	local pattern
-+	local i
-+
-+	pattern=":$(printf "%04X" "${port}") "
-+
-+	# for tcp protocol additionally check the socket state
-+	[ ${protocol} = "tcp" ] && pattern="${pattern}0A"
-+	for i in $(seq 10); do
-+		if ip netns exec "${listener_ns}" awk '{print $2" "$4}' \
-+		   /proc/net/"${protocol}"* | grep -q "${pattern}"; then
-+			break
-+		fi
-+		sleep 0.1
-+	done
-+}
-+
- # Check for existence of tools which are built as part of selftests
- # but may also already exist in $PATH
- check_gen_prog()
-diff --git a/tools/testing/selftests/net/mptcp/Makefile b/tools/testing/selftests/net/mptcp/Makefile
-index 4524085784df2..4d971caf734d0 100644
---- a/tools/testing/selftests/net/mptcp/Makefile
-+++ b/tools/testing/selftests/net/mptcp/Makefile
-@@ -12,7 +12,7 @@ TEST_GEN_FILES = mptcp_connect pm_nl_ctl mptcp_sockopt mptcp_inq
- 
- TEST_FILES := mptcp_lib.sh settings
- 
--TEST_INCLUDES := ../lib.sh ../net_helper.sh
-+TEST_INCLUDES := ../lib.sh
- 
- EXTRA_CLEAN := *.pcap
- 
-diff --git a/tools/testing/selftests/net/mptcp/mptcp_lib.sh b/tools/testing/selftests/net/mptcp/mptcp_lib.sh
-index 1fa926036cee3..759170e26698f 100644
---- a/tools/testing/selftests/net/mptcp/mptcp_lib.sh
-+++ b/tools/testing/selftests/net/mptcp/mptcp_lib.sh
-@@ -2,7 +2,6 @@
- # SPDX-License-Identifier: GPL-2.0
- 
- . "$(dirname "${0}")/../lib.sh"
--. "$(dirname "${0}")/../net_helper.sh"
- 
- readonly KSFT_PASS=0
- readonly KSFT_FAIL=1
-diff --git a/tools/testing/selftests/net/net_helper.sh b/tools/testing/selftests/net/net_helper.sh
-deleted file mode 100644
-index 6596fe03c77f4..0000000000000
---- a/tools/testing/selftests/net/net_helper.sh
-+++ /dev/null
-@@ -1,25 +0,0 @@
--#!/bin/bash
--# SPDX-License-Identifier: GPL-2.0
--#
--# Helper functions
--
--wait_local_port_listen()
--{
--	local listener_ns="${1}"
--	local port="${2}"
--	local protocol="${3}"
--	local pattern
--	local i
--
--	pattern=":$(printf "%04X" "${port}") "
--
--	# for tcp protocol additionally check the socket state
--	[ ${protocol} = "tcp" ] && pattern="${pattern}0A"
--	for i in $(seq 10); do
--		if ip netns exec "${listener_ns}" awk '{print $2" "$4}' \
--		   /proc/net/"${protocol}"* | grep -q "${pattern}"; then
--			break
--		fi
--		sleep 0.1
--	done
--}
-diff --git a/tools/testing/selftests/net/pmtu.sh b/tools/testing/selftests/net/pmtu.sh
-index 8fd5e46c63990..870386e8f59b6 100755
---- a/tools/testing/selftests/net/pmtu.sh
-+++ b/tools/testing/selftests/net/pmtu.sh
-@@ -205,7 +205,6 @@
- #	Check that PMTU exceptions are created for both paths.
- 
- source lib.sh
--source net_helper.sh
- 
- PAUSE_ON_FAIL=no
- VERBOSE=0
-diff --git a/tools/testing/selftests/net/udpgro.sh b/tools/testing/selftests/net/udpgro.sh
-index 799dbc2b4b01c..b17e032a6d752 100755
---- a/tools/testing/selftests/net/udpgro.sh
-+++ b/tools/testing/selftests/net/udpgro.sh
-@@ -3,7 +3,7 @@
- #
- # Run a series of udpgro functional tests.
- 
--source net_helper.sh
-+source lib.sh
- 
- readonly PEER_NS="ns-peer-$(mktemp -u XXXXXX)"
- 
-diff --git a/tools/testing/selftests/net/udpgro_bench.sh b/tools/testing/selftests/net/udpgro_bench.sh
-index c51ea90a1395f..acea60b272c6c 100755
---- a/tools/testing/selftests/net/udpgro_bench.sh
-+++ b/tools/testing/selftests/net/udpgro_bench.sh
-@@ -3,7 +3,7 @@
- #
- # Run a series of udpgro benchmarks
- 
--source net_helper.sh
-+source lib.sh
- 
- readonly PEER_NS="ns-peer-$(mktemp -u XXXXXX)"
- 
-diff --git a/tools/testing/selftests/net/udpgro_frglist.sh b/tools/testing/selftests/net/udpgro_frglist.sh
-index 17404f49cdb68..e0f025521f4c6 100755
---- a/tools/testing/selftests/net/udpgro_frglist.sh
-+++ b/tools/testing/selftests/net/udpgro_frglist.sh
-@@ -3,7 +3,7 @@
- #
- # Run a series of udpgro benchmarks
- 
--source net_helper.sh
-+source lib.sh
- 
- readonly PEER_NS="ns-peer-$(mktemp -u XXXXXX)"
- 
-diff --git a/tools/testing/selftests/net/udpgro_fwd.sh b/tools/testing/selftests/net/udpgro_fwd.sh
-index 550d8eb3e224c..c4f16ab0d6b48 100755
---- a/tools/testing/selftests/net/udpgro_fwd.sh
-+++ b/tools/testing/selftests/net/udpgro_fwd.sh
-@@ -1,7 +1,7 @@
- #!/bin/bash
- # SPDX-License-Identifier: GPL-2.0
- 
--source net_helper.sh
-+source lib.sh
- 
- BPF_FILE="xdp_dummy.bpf.o"
- readonly BASE="ns-$(mktemp -u XXXXXX)"
+> diff --git a/net/l2tp/l2tp_core.c b/net/l2tp/l2tp_core.c
+> index aec84c8893b6b..fdf5e6381ac38 100644
+> --- a/net/l2tp/l2tp_core.c
+> +++ b/net/l2tp/l2tp_core.c
+> @@ -1214,19 +1214,92 @@ static int l2tp_build_l2tpv3_header(struct l2tp_session *session, void *buf,
+>  	return bufp - optr;
+>  }
 
----
-base-commit: 09a2004a91529cb0d1d87b7b0b10c9c344595113
-change-id: 20261230-b4-stable-6-12-selftests-netfilter-29342de7368e
+[Severity: Medium]
+This is a pre-existing issue, but can two CPUs transmitting on the same
+session with send_seq enabled emit duplicate sequence numbers here?
 
-Best regards,
---  
-Mikhail Rudenko <xyzzy@yandex-team.ru>
+l2tp_build_l2tpv3_header() updates session->ns with separate plain
+operations:
 
+	l2h = 0x40000000 | session->ns;
+	session->ns++;
+	session->ns &= 0xffffff;
+
+l2tp_build_l2tpv2_header() does the same with a 0xffff mask.
+
+l2tp_xmit_core() calls both builders before spin_lock_nested(), so nothing
+serialises the update. l2tp_eth sets dev->lltx = true, so with a noqueue
+qdisc two CPUs can get here for one session. pppol2tp_sendmsg() can also run
+concurrently with pppol2tp_xmit().
+
+> -/* Queue the packet to IP for output: tunnel socket lock must be held */
+> -static int l2tp_xmit_queue(struct l2tp_tunnel *tunnel, struct sk_buff *skb, struct flowi *fl)
+> +#if IS_ENABLED(CONFIG_IPV6)
+> +static int l2tp_route_v6(struct sock *sk, struct sk_buff *skb, struct flowi6 *fl6)
+> +{
+
+[ ... ]
+
+> +	fl6->saddr = np->saddr;
+> +	fl6->flowlabel = np->flow_label;
+> +	fl6->flowi6_oif = sk->sk_bound_dev_if;
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, since inet6_csk_route_socket()
+built the same reduced key, but is this IPv6 routing key complete enough for
+a userspace-provided datagram socket?
+
+ip6_datagram_flow_key_init(), which is used when the socket is connected,
+includes the traffic class:
+
+	fl6->flowlabel = ip6_make_flowinfo(np->tclass, np->flow_label);
+
+It also takes the output interface from sticky_pktinfo, mcast_oif and
+ucast_oif. l2tp_route_v6() uses only np->flow_label and sk_bound_dev_if.
+
+After setsockopt(IPV6_TCLASS) calls sk_dst_reset(), the next transmit does a
+new lookup with this key. fib6_rule_match() compares ip6_dscp(fl6->flowlabel)
+with the rule, so a DSCP rule that matched at connect time no longer matches.
+
+Can the packet then take a different route, while l2tp_xmit_queue() still
+sends it with inet6_sk(sk)->tclass?
+
+[ ... ]
+
+> +	dst = __sk_dst_check(sk, np->dst_cookie);
+
+[ ... ]
+
+> +	rt = dst_rtable(__sk_dst_check(sk, 0));
+
+[Severity: Medium]
+Does this now do the full route lookup setup for every packet, even when
+the cached route is still valid?
+
+l2tp_route_v4() calls inet_sk_init_flowi4() before __sk_dst_check().
+l2tp_route_v6() likewise clears and fills the whole flowi6 and calls
+security_sk_classify_flow() before it looks at the cached dst.
+
+Before this patch, __ip_queue_xmit() and inet6_csk_xmit() checked the
+cached dst first, and only built the flow and called the LSM hook when
+that check failed.
+
+On a cache hit most of this work is unused. __ip_queue_xmit() only takes
+saddr and daddr from the flowi4, and ip6_xmit() does not use
+flowi6_oif, flowi6_mark, flowi6_uid or flowi6_secid here.
+security_sk_classify_flow() only fills in flowic_secid, but with SELinux
+enabled it costs an out-of-line hook call and a dereference of
+sk->sk_security for each packet.
+
+All of this runs with sk->sk_lock.slock held. Every CPU that sends over
+the tunnel takes that lock, so this adds to the hold time in the transmit
+hot path.
+
+As the flow is on the stack now, some fields do have to be set on a cache
+hit as well: the addresses, including the source-route case for the IPv4
+daddr, and for IPv6 also the protocol, flow label and ports, which
+ip6_make_flowlabel() may hash.
+
+Could __sk_dst_check() come first, with the remaining setup and
+security_sk_classify_flow() done only when a new lookup is needed? Or is
+there a reason to build the complete flow each time?
+
+[ ... ]
+
+> +/* Route the packet to the tunnel peer. The tunnel socket lock must be held, it
+> + * protects the cached route. The caller must stay in the same RCU read-side
+> + * critical section until the packet is sent.
+> + */
+
+[Severity: High]
+This is a pre-existing issue, but does the tunnel socket lock really protect
+the cached route for UDP tunnel sockets, as the new comment says?
+
+udp_sendmsg() on a connected socket calls sk_dst_check() and sk_dst_set()
+without the socket lock. ip6_sk_dst_lookup_flow() also calls sk_dst_check()
+on the IPv6 UDP transmit path.
+
+l2tp_route_v4() and l2tp_route_v6() use __sk_dst_check(), which clears the
+cache with a plain store and then releases the dst it read earlier:
+
+	RCU_INIT_POINTER(sk->sk_dst_cache, NULL);
+	dst_release(dst);
+
+If a route change makes the cached dst obsolete, can this happen?
+
+CPU0 l2tp_route_v4()                CPU1 udp_sendmsg() on the tunnel fd
+  __sk_dst_check()
+    reads obsolete dst D
+                                      sk_dst_check()
+                                        sk_dst_reset()
+                                          xchg() removes D
+                                          dst_release(D)
+    sk_dst_cache = NULL
+    dst_release(D)
+
+That would drop the single reference owned by the cache twice. The plain
+store can also overwrite a dst that udp_sendmsg() has just installed, which
+would leak that dst reference.
+
+The old code had the same race through ip_queue_xmit() and inet6_csk_xmit().
+The notes below the changelog also mention a separate patch, "l2tp: fix
+double dst_release() on sk_dst_cache race".
+
+Could the comment at least avoid documenting a locking rule that does not
+hold for UDP sockets?
+
+[ ... ]
+
+> +static int l2tp_xmit_queue(struct sock *sk, struct sk_buff *skb, struct flowi *fl)
+>  {
+>  	int err;
+>  
+>  	skb->ignore_df = 1;
+> -	skb_dst_drop(skb);
+> +	dev_xmit_recursion_inc();
+>  #if IS_ENABLED(CONFIG_IPV6)
+> -	if (l2tp_sk_is_v6(tunnel->sock))
+> -		err = inet6_csk_xmit(tunnel->sock, skb, NULL);
+> +	if (l2tp_sk_is_v6(sk))
+
+[Severity: Critical]
+Can this second l2tp_sk_is_v6(sk) check give a different answer than the one
+in l2tp_route()?
+
+l2tp_route() picks the dst type and the member of fl to initialise while the
+socket lock is held. l2tp_xmit_queue() repeats the check after the lock has
+been dropped.
+
+For a userspace-provided AF_INET6 UDP tunnel socket, a concurrent connect()
+can switch sk->sk_v6_daddr between a v4-mapped and a native IPv6 address in
+that window:
+
+CPU0 l2tp_xmit_core()               CPU1 connect()
+  l2tp_route()
+    l2tp_route_v4()
+      attaches a struct rtable
+  spin_unlock()
+                                      __ip6_datagram_connect()
+                                        sk->sk_v6_daddr = *daddr;
+  l2tp_xmit_queue()
+    l2tp_sk_is_v6() is now true
+    ip6_xmit()
+
+__ip6_datagram_connect() stores the new address before it validates the
+route, so a connect() that later fails also opens this window.
+
+ip6_xmit() then calls ip6_dst_idev(), which casts the dst unconditionally:
+
+	return dst_rt6_info(dst)->rt6i_idev;
+
+Does this read past the end of the rtable, with IP6_INC_STATS() then using
+the result as a struct inet6_dev pointer? ip6_xmit() would also read
+addresses from an on-stack flowi that was only initialised as a flowi4.
+
+In the other direction, __ip_queue_xmit() would treat a struct rt6_info and a
+flowi6 as an rtable and a flowi4.
+
+Commit b954f94023dc ("l2tp: fix races with ipv4-mapped ipv6 addresses") fixed
+the same type confusion, and its changelog has a KASAN splat in
+ip6_dst_idev() called from ip6_xmit(). Before this patch both checks ran
+under the socket lock.
+
+Could the family be evaluated once under the lock and passed down, or be
+taken from skb_dst(skb)->ops->family?
+
+> +		err = ip6_xmit(sk, skb, &fl->u.ip6, READ_ONCE(sk->sk_mark),
+> +			       rcu_dereference(inet6_sk(sk)->opt),
+> +			       inet6_sk(sk)->tclass, READ_ONCE(sk->sk_priority));
+>  	else
+>  #endif
+> -		err = ip_queue_xmit(tunnel->sock, skb, fl);
+> +		err = ip_queue_xmit(sk, skb, fl);
+
+[Severity: Medium]
+Can the values read here be inconsistent with the route that was computed
+under the lock?
+
+For IPv6, l2tp_route_v6() uses np->opt and sk->sk_mark under the lock. The
+call above reads opt and sk_mark again after the lock is dropped, together
+with tclass, which is a plain read without READ_ONCE().
+
+For IPv4, ip_queue_xmit() and __ip_queue_xmit() read inet->tos,
+inet->inet_opt, inet->inet_daddr and sk->sk_mark, also without the lock now.
+
+A setsockopt() or connect() on another CPU can change these in between. For
+example, with an IPv4 source-route option:
+
+CPU0 l2tp_xmit_core()               CPU1 setsockopt(IP_OPTIONS)
+  l2tp_route_v4()
+    inet_sk_init_flowi4()
+      daddr = ip4_opt->opt.faddr
+  spin_unlock()
+                                      removes inet->inet_opt
+  l2tp_xmit_queue()
+    __ip_queue_xmit()
+      inet_opt is NULL
+
+Would this packet be addressed to the intermediate hop without the
+source-route option?
+
+Before this patch, all of these reads were done with the lock held and the
+socket not owned by the user.
+
+> +	dev_xmit_recursion_dec();
+>  
+>  	return err >= 0 ? NET_XMIT_SUCCESS : NET_XMIT_DROP;
+>  }
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but does this return expression
+report some dropped packets as sent?
+
+NET_XMIT_DROP is a positive value. When the qdisc of the underlying device
+drops the packet, for example in __dev_xmit_skb():
+
+	kfree_skb_reason(skb, SKB_DROP_REASON_QDISC_BURST_DROP);
+	return NET_XMIT_DROP;
+
+__ip_queue_xmit() and ip6_xmit() pass that value back, and the err >= 0 test
+turns it into NET_XMIT_SUCCESS.
+
+l2tp_xmit_skb() then increments tx_packets and tx_bytes instead of tx_errors,
+and l2tp_eth_dev_xmit() calls dev_dstats_tx_add().
+
+> @@ -1239,9 +1312,18 @@ static int l2tp_xmit_core(struct l2tp_session *session, struct sk_buff *skb, uns
+
+[ ... ]
+
+> +	/* Each nested tunnel uses more of the kernel stack */
+> +	if (unlikely(dev_recursion_level() > IP_TUNNEL_RECURSION_LIMIT)) {
+> +		net_crit_ratelimited("%s: dead loop on tunnel, fix it urgently!\n",
+> +				     tunnel->name);
+> +		kfree_skb_reason(skb, SKB_DROP_REASON_RECURSION_LIMIT);
+> +		return NET_XMIT_DROP;
+> +	}
+
+[Severity: High]
+Does this check stop the loop from the changelog when the l2tpeth devices use
+their default qdisc? l2tp_eth_dev_setup() does not set IFF_NO_QUEUE, so a
+real qdisc is attached by default.
+
+Take sessions l2tpeth0 and l2tpeth1 in one tunnel, with the tunnel peer
+routed via l2tpeth1. When the packet reaches l2tpeth1 for the second time,
+that device's qdisc is already running further up the stack:
+
+__qdisc_run() for l2tpeth1
+  l2tp_eth_dev_xmit()
+    l2tp_xmit_core()
+      l2tp_xmit_queue()             recursion level goes up
+        __dev_queue_xmit() to l2tpeth1
+          __dev_xmit_skb()
+            qdisc already running: enqueue, return success
+      l2tp_xmit_queue()             recursion level goes down
+  dequeues the same packet and sends it again
+
+The nested transmit is queued rather than recursing, so the level unwinds on
+each pass. When the quota is used up, NET_TX softirq continues from level 0.
+
+Can one packet then circulate indefinitely without the level ever exceeding
+IP_TUNNEL_RECURSION_LIMIT? Each pass adds a new IP header with a fresh TTL,
+so the TTL does not end the loop either.
+
+ignore_df is set and the outer IPv4 header is sent without DF, so the packet
+is also fragmented once it outgrows the MTU. Would each fragment then loop
+separately until the qdisc limit is reached?
+
+This would replace the deadlock with a softirq loop that does not end by
+itself.
+
+[ ... ]
+
+> @@ -1328,12 +1403,22 @@ static int l2tp_xmit_core(struct l2tp_session *session, struct sk_buff *skb, uns
+>  		break;
+>  	}
+>  
+> -	ret = l2tp_xmit_queue(tunnel, skb, &inet->cork.fl);
+> +	if (l2tp_route(sk, skb, &fl))
+> +		goto drop_unlock;
+
+[Severity: Medium]
+Is the change in how route lookup failures are reported intended?
+
+For IPv4 tunnels, __ip_queue_xmit() used to handle a failed lookup like this:
+
+	IP_INC_STATS(net, IPSTATS_MIB_OUTNOROUTES);
+	kfree_skb_reason(skb, SKB_DROP_REASON_IP_OUTNOROUTES);
+
+For IPv6 tunnels, inet6_csk_xmit() did this:
+
+	WRITE_ONCE(sk->sk_err_soft, -PTR_ERR(dst));
+	sk->sk_route_caps = 0;
+	sk_skb_reason_drop(sk, skb,
+			   SKB_DROP_REASON_IP_OUTNOROUTES);
+
+Now l2tp_route_v4() and l2tp_route_v6() only return the error, and
+l2tp_xmit_core() discards it and calls kfree_skb().
+
+When the tunnel peer has no route, this means:
+
+- IpOutNoRoutes is no longer incremented for IPv4 tunnels
+- the drop reason becomes SKB_DROP_REASON_NOT_SPECIFIED for both families
+- sk_err_soft and sk_route_caps are no longer updated for IPv6 tunnels
+
+l2tp_ip_sendmsg() still counts the same failure in IPSTATS_MIB_OUTNOROUTES.
+
+Could the previous accounting and drop reason be kept, or the change be
+mentioned in the changelog?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261228083846.631-1-sbfmt06%40gmail.com
