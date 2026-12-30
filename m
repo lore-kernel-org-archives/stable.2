@@ -1,100 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798663751;
-	b=dLPPIHUKp8PjisOHKrHlQqvcHtdgrzT+lt60nn3LH7mUAZzan/bt8Jvjzfy5GozCY5+4
-	 DF0+W/rlXCTukzOn7QZKNzuKXBgJUMVlM6PBz4nfzJeLq7MsZH9pQCwfn+j7sMySvZxYd
-	 sPi/41ravj5ck0ocArVYAfwMySoTgM5W2XCbSs6o1kuupv/h2NmuxbtezsYIbGyItirht
-	 vv+bKDbOQan1j7ApA9sy3IKEuC/2Ch+Eo+JPWZj+1dx65ib+Napnmg4scx37HJhKTEHaT
-	 enITpv70QLMCPaFBYnPGXjl3qU08nhmDQR78zmIcZuHQ0+Mu9gMo/Ma8gJGgLQ2WoUg==
+	t=1798664114;
+	b=CW4rXGete+wHbGRUsrkcep0fCTEDBm9fNAol/FDHkv85dnT8nX1bxpDNuiWieKD0hY0D
+	 y5EgTFx+3LyfjMol4Cz9nAJsLGDC6RGaT/5fpCQ4FIC+qogHzdRAPWSp9UT15F3RpXoSi
+	 SJeBemoa0yhr5M0QWqR7oSQoHYcnCTFyvFrmwhjax/NaUJ4SQnjWtOLb3Pl5pr56ezCuQ
+	 1QfLrrDOSmXnwdmm/D91RYx64+OokI1Bv/CmJm33eLyfPvTdH7RLdsL7GMcISyB4ocVHt
+	 NX3cNBkAed43gK9ik26LAPzD3+pgxV8EZicYW3NCyEcuXLAfD618gwjI4AHmeLf/82w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798663751;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798664114;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=fIc7WodUzBYtNxhHspJn3xYcv0dfIOLVIPI4zoBGNh0=;
-	b=GJKLZhfgoSuZvHbjwWjXDMN8M7GuiBwyqLFj6ljyp048T5chZCRLR9+9KtTRMXXBG6Wm
-	 q99ND0KIqpEpcfII2eAG1Ei2+JlJ6FBH3pmpVpPsar/Hu0Mv5rXo+9uUBjrDuBfeuc91q
-	 geUodOOwOlF+jh2uQOlKCGq87S7WXeRIOjY0h1dlRXl3OpOXpYqVI6z63XADPxI0MICD1
-	 ffGMx86d5DCAzZ4wSFXqCuSXDKXS/H/2Jj9RfV1f0qUvI+Gx0NwY/DBAmrNyKSZU+M6DM
-	 u878wNMNO17XDXqSZ/814HpgekPIASVaGHxTCoXzD6+JCaPUTW/ftlqkKTvWgpptvrw==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=PRGuEDHEfyVDiUk0+Q8kC6jaK7ye63KSYcKBh+kO9dE=;
+	b=YWay8nR5+bUTUQXbCpARYATqjf3EJiVUop8nkYdnvjFhFYn+tMfH73l+fczv3JTNjKlq
+	 CD6g8eCaBUkhjJT0up4ZAi+cYTjoDZuATjdB50l5q3fdq9oCb03K8oQcjYylbxJrz+LHC
+	 Ym94avqMg74uecr96woo7JEFLGErMfGjzO3gZsZA0k8j+i/sjNgjB9JA1w2zt5FyXX0oF
+	 D88JIteUa2qm+Mb/WqsbPadAkV5Wlkkjh1wdfpOiYLxr50YSIJ7RcazDCxpeyqHVorqM2
+	 vjavVCITTD9wDVPVCzpXzEzVa7rVXLWYjZt6eV2w2/iz58UWzpWbC4sO8thl4Vscx6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=edera.dev;
-	spf=pass smtp.mailfrom=edera.dev;
-	dkim=pass header.d=edera.dev header.i=@edera.dev header.a=rsa-sha256 header.s=google header.b=kxxYx+EI;
-	arc=none smtp.remote-ip=209.85.219.54
-Received: from mail-qv1-f54.google.com (mail-qv1-f54.google.com [209.85.219.54])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VPWVGWOQ;
+	arc=none smtp.remote-ip=209.85.218.52
+Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B22D3606A683
-	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 20:49:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B22D3606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=edera.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=edera.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89470606A684
+	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 20:55:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89470606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=edera.dev header.i=@edera.dev header.a=rsa-sha256 header.s=google header.b=kxxYx+EI
-Received: by mail-qv1-f54.google.com with SMTP id 6a1803df08f44-9265cc57429so55009296d6.2
-        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 12:49:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VPWVGWOQ
+Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c59fa9b695aso1088117166b.0
+        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 12:55:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=edera.dev; s=google; t=1798663750; x=1799268550; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=fIc7WodUzBYtNxhHspJn3xYcv0dfIOLVIPI4zoBGNh0=;
-        b=kxxYx+EItStU0OnqB1kxvhFoAqKBzNHWwa+WOF+yKeSR+9xIGstoKiTSYVy5OBEpcR
-         +G2KwBHBSNDBxVHO8OlLTudWNo8aXQbnxnWvujTL3UAm9MVd4nnOkN3h9BbzmtjxQSNe
-         3lhFmKh7cpOz+cjV1+lIH/nX1EhOF4d8KmnIptu9BllQ0p0FhenIDcByHhe0VZyfmh4Y
-         TcmMWCzk9yUJg8vdmV/VG1dWEhHIaxRnVZ03HMwMPmHss7ZBIxLR7cTRtmDo/O3ZqF9k
-         f0cb12KdAXFAZlBCzxadDlpOI80w2ZGQfQYBL8S9bpCEWO+KP//IFRGxDduCckrLrhkm
-         tqCQ==
+        d=gmail.com; s=20260707; t=1798664113; x=1799268913; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=PRGuEDHEfyVDiUk0+Q8kC6jaK7ye63KSYcKBh+kO9dE=;
+        b=VPWVGWOQR87Yjs+ZqFx2xKVue1xdKyM7Amyfgh+k3KrCKuSg/PWA1hvGTdD7/ASxEA
+         nFV38B9gbpM3aVtoumZwFK9UyYxZlcQqXZ0uJpRegZY8daZ26UN3UjOz12pLs55DMAxe
+         KNN1E5+UW8Xf4dQDVjHXoHRluWNxwOpbxTJtPlPVHrO34bc+9+FzX+53dOpFnf2Mo8Nc
+         I6VPZYPxgzPrQYxcTCcDxYMJt3NXQkK6syVNDUGxSth/9z/v6dFB6xrbELGkhFgL7TgM
+         QOIeaEENPzaRu0Olw6TilZykr2WMmOA9jIs+JwNX2bfLEfE5tZ+wvj9U628WC4Kv9//l
+         LpEw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798663750; x=1799268550;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=fIc7WodUzBYtNxhHspJn3xYcv0dfIOLVIPI4zoBGNh0=;
-        b=pO7X/NZpfBSkmncZ071JxVUMtRHaFr6uH9Flqg9jX7cq8mrHWXD+T26E1NXoB5Eb8R
-         dqUqddAL5wxj7TmGciT8ZeltS4z2bqMIYgX9JqYgGYq3k5RUtsa2Oqy0GOhAwRN9Jv9k
-         nm+u5hjW1snLYDIrTa2xPxkvsBfhG6qNR8j7EEBbScXPk/M4AL7YLpY36kdc+zYX5Aza
-         lyi88tWtgji4O27kQgCJP3abUA/bfjSOzVYkAlJqFJfkeMZ41BGbdgkkrTc4f/CZsQyi
-         NdLAtKqS4AQAFeE/Ume4HMrARxeFpLQ5/myp90AELMEDfdgnMOgIQ48vSlvxllrcE8DZ
-         7Qew==
-X-Forwarded-Encrypted: i=1; AL+hErEep53tZY3WHOf6BjfIEgf06S6HI0SuCB9hBWFiHMwQojQGI9nmsC3llQ1uofGM6Cx40QcAW8A=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHN2FiRSQfrPQxBqP+/SH5iBIXsT2pu/oa+aiiO5tYhGpddKraw
-	1YDgRPj4usvO3cduqr8/Qek+RYt2yriWICsYPkePspznaHjyn5ElDPsg671mQ/qcEPU=
-X-Gm-Gg: AZFdTZdV5gxFAgSW7MPZ3o3plXZXTyGZaoZ04rALVWmxmlVhqIn4/ybLU3HpQa+Uyq4
-	gXlWQaX+g6z4gkfUE9KSFTp3QFnE4GDuukqBbKk+Td9akthugbkyPoVIsVXNmYxHYF1l50dPlkQ
-	kP77jJoP3Cnd45LVdWeTcZPGgz6xcgGfUugbBcAfwcxTihooR/pK0UDBHWP7/z59w1yTApA7iuW
-	+YJkfC/TUEgG/1RtwzIQGDkNVuYgVzp7oSEe5J/BeZSGgVoot/6+8Mm0DAIczQWOuHUAUxVSpg9
-	MDN+z6EIJzGEmrfGxTuN7Ui/yFtySLx3GvEcoIirwlZK8zJX5gS05xEPTwar8YtLNKjjdMuUmPb
-	ntI3srz7XZa4izq8TJbx9tX8zl9/cqsAFFLSuIAhTxJQLD6QTJh7y8pCYzwLGTpddHy4gswrYA0
-	rJvRB5Cyzbc1Foz8NyR1EcxN2jYt+CocjINsfFhjalXJ99rfee3WvlQyb0dD4c0cIRf49Dpb7N3
-	o8TNT9sq/EbS8oAe1ezOostX4nggptHJ2CopGunpSqAn27uwQHxgQyV1pGJbkOfzhebzW2Cbe5g
-	O37feOYND+E2QhcOF9m9EPYHRtb7uL2wNkNVjirJrjYHuv+MSOXsvttzvZg1gfJsWW4Axqid3I4
-	4f2H1s0yPUhJY
-X-Received: by 2002:a0c:f40f:0:b0:926:550e:7ce8 with SMTP id 6a1803df08f44-926550e7de1mr425191266d6.38.1798663749469;
-        Wed, 30 Dec 2026 12:49:09 -0800 (PST)
-Received: from Mac.mynetworksettings.com ([2600:4040:2e8e:1200:1186:5e5a:69b5:2d93])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9248314a9basm270394986d6.21.2026.12.30.12.49.08
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 30 Dec 2026 12:49:09 -0800 (PST)
-From: Kavitha Daula <kavi@edera.dev>
-To: Juergen Gross <jgross@suse.com>,
-	Boris Ostrovsky <boris.ostrovsky@oracle.com>
-Cc: Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H . Peter Anvin" <hpa@zytor.com>,
-	x86@kernel.org,
-	xen-devel@lists.xenproject.org,
-	linux-kernel@vger.kernel.org,
-	Kavitha Daula <kavi@edera.dev>,
-	stable@vger.kernel.org
-Subject: [PATCH] x86/xen: clear the user pgd pointer when freeing it
-Date: Wed, 30 Dec 2026 15:49:03 -0500
-Message-ID: <20261230204903.50697-1-kavi@edera.dev>
-X-Mailer: git-send-email 2.50.1
+        d=1e100.net; s=20260707; t=1798664113; x=1799268913;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=PRGuEDHEfyVDiUk0+Q8kC6jaK7ye63KSYcKBh+kO9dE=;
+        b=h8MNFaxgpy3PiaX4nNa9rAXGZS5iBpaKn4zwVtFMMg8bQ4HNDvNTPglZWBptkYIP/S
+         XcQg7Oztd/BS6cLO1CCACKEwmZOllXu/ESDPjgmUIaCCm07MDwGUg/kLBkzlqSdldc/Y
+         XcfEPCsu6hyshjXOa/nGx0fy4ivzrsUegYgkMMT1YKKYI0osfakv29sakgw18pdwu9cF
+         6tzFFHQMVJ6i5/Bow+mq0hMdMdbZQXVJQ8/B8U/jrK+sVoc9hDFGVF7dA/zVXYewpZwC
+         Dij8y7utyv/7l0igpbbRNH4k2El/9MZcBmj1f52NWWBpg/5HrcJSRewLW26ARKGiHI64
+         TI2g==
+X-Forwarded-Encrypted: i=1; AL+hErEC2Zo8t9EAI7QQvTHUpVmKVUCE1cuTH+pW83dtcnUzrPGBdqZISQna64YA6rGF20k2HKICvDw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uECiHp6Q5w/e7IMWIXJbFd6N3ObR/EGLmqbC7WBInnHsTVwWYJi
+	B5nLGkOd8BKQWQl4KSHdjJsDomWvckcuWrd8bFNN+PMS5TnDJe0k7bLB
+X-Gm-Gg: AZFdTZcnADbptN21J+OFg81c5wSWc1ivP71oUE7FJWjEvjC+UtEhsLuLYoz12cUjL0y
+	fasos1+u2jzesF6KCDIJ2AI+pfq+Hjc/xV+tQjZi+4RfLEjRAhAXyyI/uqvI3xbdF3Zb3L8v4v+
+	oJQ02DJABjyI8bwYsUIwJ3s9nGLNMGAwM7nHyYXNYyiRJCts1S8QUdhrZqCaMZ4egoKQtgps0Xd
+	zzznNTSWy+N0iLGke79gYlYDQmvNklQCL5ImgNmAQCY6uh8Ph9jW6gOJSFrmSi5ATKNtOlCHEc1
+	KsAfxQyUyzc+Gag5bUQPplnaZ+I48/K2ajD3ytZxUV8pn1BtJ00zkqKpSssFMpuHhmgN4a/0ynq
+	L1eHROLZg/bYYCi5FK8nYRwh/CAvlNKFqFXn3fU2Ex0Sy/0iymMkhcYb+k0nGwBRwt4A5TI7Tqd
+	s7x9OZhkXM/jWBVvfkBntwUZ2fL06iuwwbCu2DSNf3N6iXcYuPQ3LOB6B4EHNYTIV4AwbnDAlz9
+	sFcTADM+FtMiudOvFfITO1+g82FGk2dDRZxkJ1LN2pRFP9DOMYP+c+NZSN6vv2Sn1k+9vgG5rat
+	LUyKZHn1yeFY6aiGIUISlktLFQCX49Q3gHEnY64xzJDPfgbKEBTtq/W5sU3ygHEXBfcdQ3cj
+X-Received: by 2002:a17:907:d40e:b0:c51:f967:649c with SMTP id a640c23a62f3a-c59ea7be693mr1581809266b.8.1798664112646;
+        Wed, 30 Dec 2026 12:55:12 -0800 (PST)
+Received: from hekasnap.home.hekalab.eu ([2a00:fd01:82a4:d100:34c4:da37:4e1c:e424])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a440391sm1029712666b.3.2026.12.30.12.55.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 12:55:11 -0800 (PST)
+Date: Wed, 30 Dec 2026 21:55:10 +0100
+From: Troels Vognbjerg <hekatombe@gmail.com>
+To: Burke Cates <burke.cates@gmail.com>
+Cc: andersson@kernel.org, Konrad Dybcio <konradybcio@kernel.org>, 
+	Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] arm64: dts: qcom: glymur-asus-zenbook-a16: Protect the
+ OOB QUP clocks
+Message-ID: <azVrVMEgNm1nfiE0@d846a13d4d58841d76ad46512da>
+References: <20261229225524.52753-1-burke.cates@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,70 +100,59 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261229225524.52753-1-burke.cates@gmail.com>
 
-For a 64-bit PV guest, xen_pgd_alloc() stores the address of the user pgd
-in page->private of the kernel pgd's page. xen_pgd_free() frees the user
-pgd, but leaves the pointer in place.
+On Tue, Dec 29, 2026 at 17:55:24 -0500, Burke Cates wrote:
+> TrustZone needs GCC_QUPV3_OOB_M_AHB_CLK and GCC_QUPV3_OOB_S0_CLK to write
+> non-volatile EFI variables. The firmware leaves both running, but nothing
+> in the device tree uses them, so clk_disable_unused() gates them during
+> boot. After that, every non-volatile SetVariable call through uefisecapp
+> stalls for about 3.4 seconds and fails with EFI_DEVICE_ERROR, which
+> efivarfs reports as -EIO.
+> 
+> List the two clocks in protected-clocks, so that Linux doesn't register
+> them and leaves them running. Writes then take about 0.6 seconds and the
+> variables persist across a reboot.
+> 
+> The firmware TPM needs the same two clocks.
+> 
+> Fixes: e8fbbca94db7 ("arm64: dts: qcom: glymur: Add Asus Zenbook A16 (UX3607OA)")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Burke Cates <burke.cates@gmail.com>
+> ---
+>
+> Notes:
+>     Tested on the A16 (BIOS 314) on mainline a79543c10b20 with no patches
+>     except this one. Same kernel image, with and without the property:
+>      - without (1 boot): 3 of 3 non-volatile writes fail with -EIO after 3.4 s
+>      - with (2 boots): 6 of 6 writes work and read back, in about 0.6 s
+>     
+>     Tested earlier on 7.4-rc3 with out-of-tree Glymur patches and BIOS 312:
+>     the same result, and a variable was read back after a reboot. With an
+>     out-of-tree TPM driver, the firmware TPM's first command fails and the TPM
+>     stays in failure mode in 5 of 5 boots without the two clocks.
+>     
+>     Another A16 owner reports the same EFI write failure, fixed by TPM patches
+>     that include this change:
+>     https://github.com/FixItFoundry/zenbook-a16-linux/pull/45
+>     
+>     I don't know what TrustZone has on this serial engine. The other Glymur
+>     boards reserve the same "OOB UART" pins, so they may need this too, but I
+>     can only test the A16. Would you rather have it in glymur.dtsi?
+[...]
 
-page->private shares its slot with ptdesc->ptl. Since the commit below,
-pagetable_dtor() is also called for the pgd, and it frees ptdesc->ptl if
-the page table locks are allocated separately. This is the case when
-spinlock_t is larger than a long, e.g. with DEBUG_SPINLOCK or PREEMPT_RT.
-The user pgd, which was already freed, is then passed to
-kmem_cache_free(). With PROVE_LOCKING enabled, a PV dom0 crashes during
-boot:
+At the very least Asus' Zenbook A14 (ux3407na) needs the same change
+as well.
 
-  BUG: kernel NULL pointer dereference, address: 0000000000000000
-  RIP: e030:kmem_cache_free+0x9f/0x430
-  Call Trace:
-   <TASK>
-   pgd_free+0x111/0x170
-   __mmdrop+0x57/0x160
-   dma_resv_lockdep+0x2b9/0x390
-   do_one_initcall+0x41/0x220
-   kernel_init_freeable+0x22d/0x440
+I applied the same change to ux3407na's dts file.
 
-Clear page->private after freeing the user pgd.
+Before: efibootmgr errors out with input/output error when trying
+to change the boot order or when adding a new boot entry
 
-Fixes: d95936a2267c ("mm: introduce ctor/dtor at PGD level")
-Cc: stable@vger.kernel.org
-Signed-off-by: Kavitha Daula <kavi@edera.dev>
----
+After: efibootmgr could change the boot order and it sticks across
+boots.
 
-Notes:
-    Tested on f69035c81d74 with PROVE_LOCKING, as a PV dom0 under Edera's Xen
-    4.22 tree (in QEMU). Without this patch, dom0 crashes during boot. When
-    booted with slab_debug=F, it warns that the object is not in a slab page
-    instead. With this patch, dom0 boots and runs 2000 short-lived processes
-    without warnings, with and without slab_debug=F. PREEMPT_RT was not
-    tested.
-
- arch/x86/xen/mmu_pv.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
-
-diff --git a/arch/x86/xen/mmu_pv.c b/arch/x86/xen/mmu_pv.c
-index 377c3c0d9..6263af162 100644
---- a/arch/x86/xen/mmu_pv.c
-+++ b/arch/x86/xen/mmu_pv.c
-@@ -1493,8 +1493,14 @@ static void xen_pgd_free(struct mm_struct *mm, pgd_t *pgd)
- {
- 	pgd_t *user_pgd = xen_get_user_pgd(pgd);
- 
--	if (user_pgd)
-+	if (user_pgd) {
- 		free_page((unsigned long)user_pgd);
-+		/*
-+		 * page->private shares its slot with ptdesc->ptl, which
-+		 * pagetable_dtor() frees if it is set.
-+		 */
-+		set_page_private(virt_to_page(pgd), 0);
-+	}
- }
- 
- /*
-
-base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
--- 
-2.50.1 (Apple Git-155)
-
+Regards,
+Troels
