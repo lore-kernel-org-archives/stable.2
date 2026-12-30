@@ -1,66 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.207.68.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798618227;
-	b=I/UMDTS9GP+G6EFDxW8ko9TOvccTzyB0PS1Y1Vh9/CIRlBlrWCJ7Gc21RhSM+Hvp1T/0
-	 RqS+y5WBgxJiLEcbqUtND8aXBjLNDKsDclXDYYzkgJqvIDkMayrCEbQhU3VCnFbV03qM+
-	 qsfOazJl+dFs/Mh83FGyHTt3QdCvb+wH2Ed2sphUnSvShQmkn4Yj6a34+oI4byhkSnv/l
-	 Hv/lFylMAJnzUPHJnN3spFEX10O+JSsDw73kZWgkC1XpKLpiKLasHe7xJ/ggsPQHhUYPZ
-	 cBofhSTNWFjCYEjo+y87KrRiy2PNyq49hS7H9J4xmCo0/gY1fLnjX4iNXdweRWxxMIQ==
+	t=1798618311;
+	b=coL95tYKkRMxHrCxKTnwznzjt4QIyeV0ccJ/lS77BufYS9tWl+OcRo4uV1UIrK+c7YN5
+	 h/qLBU2duLQ5Ig2CAQHY+U5udHE1mdkmp48jdqTAG+mfFMPQ4j3mRaUIcNj+f/KrzDgY+
+	 sW7MNL/6tpgatv5+EgQUWnfiGJwu/z2ZjLxvq299zEuu1AYOiwd6077OD2tPVGL7EMDrO
+	 gM9b/lr/xo+ePCfT61r4NQi1UJv2da7yEANmuVn8a24UcUTxIyR2vtZ5ynTqGFC42mDvb
+	 oovKWep3avYEF8J+6NXjTB/ywypPVTVvglJbZ4USgCOh4lBgQRVO48pZsZHrXEusqcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798618227;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:X-Envelope-From;
-	bh=gUlSwV82F6CMlVybJEZKInaOcCY4kIH86GUsrtqFYF8=;
-	b=NI/HpbPvjJWkhDHQ0R91SF4+FCfDOu+jsH5FEgpk9qT0oynWLdp44stZoZ4xEdjt/Xr+
-	 ELH/4rCxTNNx4n5vayhbLZwJhHxA8k49dw8kBd+zbDQ9ARui/u5pDeEql0OcDB9CxP/4z
-	 oSM0dCI7EhUh3UCOdaJQQs5X3bmkrVxf9ljaNw5bOcDwytvGA/xPaJjl8u5RulM6iMAQJ
-	 oVzmlnSvmn7yuqBtTQfTpS1tfJYeyKtNfBNYcqCi2mZ/oSG60+ZfmgAPXT+206JDkRCEH
-	 1lc/wciUCEWaQfSaS71n+Uk1a/kLT+//TIqIRVkRaxQHqnWjXGbvJFgROr6exzujnRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798618311;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=xSpum95aSbEhWGSDeHddK5uxwBf6GQ1Vk9htE8DTmcE=;
+	b=Nkqys2xaVNhz5wBk85Wv3gs11hDHSDANEr/l7wUJF0pE/E6tQ2nuf1ZFyaFPaLGEeWKs
+	 x6FSfdmVOueCuA4+fZF9gRb9wtnWS4whM0uW5MiGxP5fVj5/jnJC8J+L9N5Jb6P/ZRUaF
+	 bpYQNCgIuBr2G1Uo6sBQYQkbYBH04LT598UbHMApNRgPvWF44zrNo0tzvks3kdh/vI5ZI
+	 5gujkshgDcZUKPkunp3EWD5shWs+RlL8Js9QEfRSoK34QbOXoTgSR/l6O3d9IXOTABiPY
+	 pXLZ3MKxNQqY1JrD8rrjnY8Vs32Kaj7wd3wXnqEI8WK1sQObyxNa6ZKAaaMXyo+v+RA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=eltavine.com;
-	spf=pass smtp.mailfrom=eltavine.com;
-	arc=none smtp.remote-ip=104.207.68.14
-Received: from out-93wp-a14.jellyfish.systems (out-93wp-a14.jellyfish.systems [104.207.68.14])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=GU16JzUV;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB065606A31F
-	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 08:10:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB065606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=eltavine.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=eltavine.com
-Received: from localhost.localdomain (unknown [185.220.236.198])
-	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA512)
-	(No client certificate requested)
-	by mail.spacemail.com (Postfix) with ESMTPSA id 4jzjRj3FHVz2x9C;
-	Wed, 30 Dec 2026 08:10:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=eltavine.com;
-	s=spacemail; t=1798618214;
-	bh=gUlSwV82F6CMlVybJEZKInaOcCY4kIH86GUsrtqFYF8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=WQMffj3SfD6MvTpWMB4uC7C3faD8f69yaWAS3Jj8pCebC4Aaaq/yePv1ofw4A5TiZ
-	 gCexD69FD1qpQBNuIbLj4Yurzfy7n4rys7VX+Fq+0zi6MhL3uAGhS/9jw1AZbDAhn9
-	 hCp6WtPKR+9J6zFFDMPtmx+GesFtncvBXnor/eXb9hul3k376zEmgW1ap2OOYmyel5
-	 VXS+S5a1Imux5heoAOYlpFVL9YutuzXm7Q0SC1qVRsCZO8Pa10ZbhsKtZodeS03F8J
-	 SQTLXbFcUqdYQhEDqtkPSElaYqYjxYOE0e7MZYg+pHlSFApHzUnA7gKIb5nJtTpzdw
-	 3cw9BKEtWag1w==
-From: eltavine <me@eltavine.com>
-To: Jason Gunthorpe <jgg@ziepe.ca>,
-	Kevin Tian <kevin.tian@intel.com>,
-	Joerg Roedel <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>
-Cc: Robin Murphy <robin.murphy@arm.com>,
-	iommu@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] iommufd: Hold objects lock around iommufd_lock_obj() in unmap notify
-Date: Wed, 30 Dec 2026 16:10:01 +0800
-Message-ID: <179861789065.49394.1069518902594258177@eltavine.com>
-In-Reply-To: <20261214031558.26563-1-me@eltavine.com>
-References: <20261214031558.26563-1-me@eltavine.com>
-Content-Type: text/plain; charset="us-ascii"
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE35C606A335;
+	Wed, 30 Dec 2026 08:11:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE35C606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=GU16JzUV
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
+	MIME-Version; bh=xSpum95aSbEhWGSDeHddK5uxwBf6GQ1Vk9htE8DTmcE=;
+	b=GU16JzUVUyoMTpqu/g0iwh6YwJjoUaBSOvMJCEjoul1vV91jOIBDYzpKKYUTkH
+	hCgK6tE5N9i2TMwh+U7E4R4A4qqhCdafYwtUf5EMe8GWviTczxpHT/Jyux1lllPg
+	S4TTo+oFO71bJEV8ShKlJWKQwfeDEiyHrcr9YRqVKlob4=
+Received: from NUCI9.lan (unknown [])
+	by gzsmtp4 (Coremail) with SMTP id PygvCgD3P6OxvDRr7J5aOw--.47759S2;
+	Wed, 30 Dec 2026 16:11:29 +0800 (CST)
+From: River Zhou <riverzhou2000@163.com>
+To: vikash.garodia@oss.qualcomm.com
+Cc: dikshita.agarwal@oss.qualcomm.com, abhinav.kumar@linux.dev, bod@kernel.org,
+ mchehab@kernel.org, linux-arm-msm@vger.kernel.org,
+ linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Subject:
+ [PATCH v4 0/2] media: iris: SM8250 HFI Gen1 EOS fix and VA-API support
+Date: Wed, 30 Dec 2026 16:11:29 +0800
+Message-ID: <179861828923.16808.2897437674128774030@163.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -70,14 +63,27 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-X-Envelope-From: me@eltavine.com
+X-CM-TRANSID:PygvCgD3P6OxvDRr7J5aOw--.47759S2
+X-Coremail-Antispam: 1Uf129KBjvdXoWrtrW7CFW3Jw17trW8Jr17GFg_yoW3urbE93
+	98Wa4UWayxAF93Grs3GrsIvasIv348Jr1qvFn8Xr42kFy5Jrn8uayqyF1fJr4xZayvkFn8
+	tF9Yq392krZ0vjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IU1KiiDUUUUU==
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6xFDR2s0vLHeCQAA37
 
-Hi Jason and Kevin,
+This is v4 of the media iris series. v3 split the combined patch into the
+SM8250 EOS/drain fix and the VA-API/10-bit decode support. The VA-API patch
+was still based on 7.3.11 and did not apply to current linux-next, which now
+has additional AV1 and slice controls. Rebase that patch onto current
+linux-next; the EOS/drain patch is unchanged and still applies cleanly.
 
-When you have time, could you review this change to unmap
-notifications? I'd particularly appreciate your thoughts on the
-order of the access list and object table locks.
+The lab-only module parameter from the earlier version remains removed.
 
-Thanks,
-eltavine
+Testing was done on the Lenovo Legion Y700 Gen1 (TB-9707F, SM8250-AC)
+with Linux 7.3.11 and the corresponding board support. Both patches apply
+in order to current linux-next and pass checkpatch --strict.
+
+River Zhou (2):
+  media: iris: fix SM8250 HFI Gen1 decode EOS and drain handling
+  media: iris: add VA-API and 10-bit decode support for SM8250 HFI Gen1
+---
+
