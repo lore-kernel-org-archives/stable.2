@@ -1,98 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.188.122
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798614763;
-	b=LQksGeaAGivt15vkQsDmF3fA35pKKehJNXyXUfETGL9d3IYX0xYMf/QDdfZJjlyFx1/D
-	 rQ0vdAQ8hV1bMzp19omZAOza9/9CKpOT/MLk0B3J75L/NM8YyDa3BiVK6FdczsU86D9HN
-	 gl39lQW+uuGlotThyleEL2AzOTPnbHp6GGTnYQNIwGHGnEPsYnpKwWogG4Jlnqj+E1ASs
-	 a9aGCecP6hW2TXAMjE98XZf8OVM7BJfzc+2AS7wXYCcd4hKmUgmBLyWLY6re4zWDojbeZ
-	 sHwgmhdQ6v10c71UrjYMxPpxQ09J1x7T90U9oVNBmYd4zTBZjlrZd6uDkBsrTTSHcoQ==
+	t=1798615338;
+	b=eZhIIqDgvUYS5Zljkx5lYsV1+nWwEp+8I5cYZ/3MXWOq1VLupTOU0+2gBi1J1xdSNYqJ
+	 AcQ5L2HcvX2+PhWYxhgcqmczoP0jpAhlmkeYpdvf5bF0mOvX+QVlH+L5mVApHpjkHrrHw
+	 qjxnZqAllvytBphFoZLxEvJDif8TyHhyCn2zwoUK2tzAHIGuSiPH41HsupFg1U/980qeq
+	 WjOmHTKWRZZWV9fLAriSzl4Avshr5joMbnNHFjQnwdAkCgN9YsSXOim8NF1tlI3HOQRIE
+	 TURKG/TQcm2G95GVw9gvYU/sqLGX9SWtaCZHVu3hILyysnYUeEbfrth3Q+x03QypJOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798614763;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=e3UtXBhIUobZpRrMU1PS5pVk2REXG/fAWah9VLPHavw=;
-	b=Qh5OUSvBhOaStEjAYH8ahYO47cmdxSGENMPPiXVhwBp6jjwaozI2+PwTe5dzU8T5z4KX
-	 P1B36fgQsIaPCPaeqVRg5UJ/6s3i+rJk0UuqKtfN+AEYPWuA+iB/UQaA2xPYOAvHey9iF
-	 KfsQbRLdgb491thz4gBb2P3ur2qFPQySgRLn1Q43Sdi46ip8gbI9Ob5FsmgPivoVbnxqG
-	 cTuApg1ywbiJB8cjhMQTw2YtbtsXYB9327xX5RY77LYSCZKuH5wKKNDlQeVgrmR3SezIN
-	 nFRcXC6IT+ngawmCI3CV+PykRwedSqc1rtdWbcnvPVuun79rb9p30NKifg5Ff0d4Gog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798615338;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:
+	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=lCdUIHjodjCi6Af3yY0mvQcWEXFiZGMIj5+7S0VZdmQ=;
+	b=3AK47BSryW9277jVPL7gU8sRXS8bQubacNsyq1QEoQmnhRe86HL9R5eGmYYY0RRTFyuP
+	 3SJ/f4/qO2RrJhXsf1iK1HsnLbGjULf9WdFpf8EVYs4TRi3eW+Wf8tPd+UN5WumsyHRks
+	 pWgZwx0+0nFardSQ1MlMe1y+J3pAHXHueuxyqZTF5s8MjXkUJ2rzWpCaf7azJI3mkjmZG
+	 9QSxjcHDyN193aSOc1uP2eid+3Ke8y+VnCAjd4MilhvMIAHEEXR8vJ2xaTrLZuYW5lbMm
+	 wqzYh0WsJr93UN68Gq95GHS14m5Fms9jehYpwNK5OEBgPNcFCGF4afxH/5WvW/q+reg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bpZeuAdk;
-	arc=none smtp.remote-ip=209.85.216.49
-Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=canonical.com;
+	spf=pass smtp.mailfrom=canonical.com;
+	dkim=pass header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=RmLQGsPq;
+	arc=none smtp.remote-ip=185.125.188.122
+Received: from smtp-relay-internal-0.canonical.com (smtp-relay-internal-0.canonical.com [185.125.188.122])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 574BF606A335
-	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 07:12:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 574BF606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A263606A682
+	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 07:22:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A263606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=canonical.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=canonical.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bpZeuAdk
-Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3bc3322c126so1726620a91.2
-        for <stable@vger.kernel.org>; Tue, 29 Dec 2026 23:12:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798614763; x=1799219563; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=e3UtXBhIUobZpRrMU1PS5pVk2REXG/fAWah9VLPHavw=;
-        b=bpZeuAdkJ7LypZ9BVSQUht1deI9w3IeKiABU6WrKGH7iKqqA/YkEHuE1O2aTvCaUK2
-         mui200hoLW4UF19nSOLuqAttTm0kG4lloF8UNwhVDLoBJUNTj3xXJ0pJqIgfUr4HfE0O
-         YNuY4qS1SHvxUnE2patYbZsSSurk1tz6sEQE1VU6UMC1bjqFN5QxlWWtRV1Mc5z39zlS
-         zCHtejM1YvyHV0wPSA4zwKvF+CbpbOdRgJhTcQwMtF+vym32T826qDZh3mma2RJ7nz8N
-         +ExBC8HdFvLk7UMOptrH87WRrvRgxybBemR+hipb1aedoQBaNx75t7QeCHzQ1OHW2v1C
-         Nxwg==
+	dkim=pass (4096-bit key) header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=RmLQGsPq
+Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-relay-internal-0.canonical.com (Postfix) with ESMTPS id 3E9EC40229
+	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 07:22:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
+	s=20251003; t=1798615330;
+	bh=lCdUIHjodjCi6Af3yY0mvQcWEXFiZGMIj5+7S0VZdmQ=;
+	h=From:To:Cc:Subject:Date:Message-Id:MIME-Version;
+	b=RmLQGsPq9YXCXpHGrvHB0RAVjkdDrG4CTS02Aw3N+I6iCInSdB2+tWC6sM3h/BRoE
+	 B0KKC07vNSfuSX5FExPzd5gtW9Jk5cAWw+662ttaZxT2hIPVgl6QfSrzvddms6YP2m
+	 yXluGbeDH0JREORJ99HFnIcAiBhfJnHjM8+UWOhaeV70oSJYMooZAkSftkRyOINMtK
+	 kWcuylAkdZcD2B3dyBYgOJoDJKN7TENL3GOdDydkPPwp70yEPCCVIFQlZsWP/8iBch
+	 ypNfB7htOBa6u4TZt7W26akSMXKDJO2bbfNukKY5BImojs6A0gUPc+zGAcvP1SYd9H
+	 8L+BDsUzms7SE8Yo3qC1AcgkW+kyOADADyM80SEeZNpV1NRt2bu4zise3WRkkAPkkE
+	 TQNBWt0J+0WBunuAxEJj844O+yhKJiiRsSTLBnhnP/ZBo6d6ARLY79tR8EjqOKlnWy
+	 1UcWMhI7ikhPXvREMhIFGI8aYjGuIezNiZ9/pZV/9KM34C9rvm86csj1ltXwSoFVn5
+	 yjwj/2G654FbE0tVMrLK6u6ZosdJFZkwywJJf4WcplfEdsFMN9UPT5mGgDMHKaMYzb
+	 PP6AuZ07ePldRCP7uEZ9ZC+DAlkcJdgQRh1y5Yp2+w2egDRLFAtr+MYDhQ3RXuxIOO
+	 FpkaI4t0sQj4H73aM+fKch1c=
+Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f7276a5572so17519305ad.3
+        for <stable@vger.kernel.org>; Tue, 29 Dec 2026 23:22:10 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798614763; x=1799219563;
+        d=1e100.net; s=20260707; t=1798615329; x=1799220129;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=e3UtXBhIUobZpRrMU1PS5pVk2REXG/fAWah9VLPHavw=;
-        b=P/Q/ThSbF/n/FFc5p5DQPhi+5fkgQwDyO8uDklyVkaIgeUeb97ubqOY6MBe0jfnM/z
-         c7Mb6RiyxgGKvV3f8+6i1ZAmn1mwMc+povL4M3VCrWsmwdh90qAQ/rgl2gooot1yfAvd
-         9G5lN+e1Z7/AN3o+EkU3fBQn8RJMqPO+lEsiqc24k3KD6fx3eYscwbJp/TAaSToATbvS
-         qIIHFcGI9uhrh1NZRRLkqOmZp9U2nk27ut7swZcJJPejlnndSzKalgCnQH/owF3exhkG
-         TTuAaWNstWLXYfmF2Jy2re044wM9eIcnblsWBztzCznGNMCHjzrQCjhKaS5OYz0KYcJA
-         rGCw==
-X-Forwarded-Encrypted: i=1; AL+hErH0mCUPzzrjB6xrQidQuhTYnIP94GjPI3NNLX1z+60WzEGdto2DPcO4XZe/I4DU8srVMOF+Nz8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFrmzPc7rDLO9m+4H5pO4QvGIDyKnjMUcgx+0xAW8m3iYaavZ5U
-	NVKiQeJYQkbwzFjNXR1X+02fhDzjrgi+FherTjh9pW3QUCnghtpArMPA
-X-Gm-Gg: AZFdTZdFQmhsGubOtBO1n2DVwlcQ/naDBI0YBF5fdgr7G6MfqhmblxrdxR1IvBsT46/
-	CXk/W6vSJLPSkW1pLjGpOO/xnq9t3RRHsO0oCDZOZuPI4h63NnkTxlHdxUJMNstPc0JStS/6s7F
-	TNjXQlHwIWqhf7DcSufz82iK/whJmcP+MSic6Z4sumlCkoADQEqyfvauGqZ0SkTrtP+z0t9Yu0L
-	lpRx+LSKTTSBmaKVfw7i4AnFOXBmUQRYIgxGogRdYMGOKFkr+l0VwsGZ61wMoQbgeOMYoIbkcPB
-	emZLYb48qqH0Vmjd0T5YS0WdZIhqtyMTcbwyYOtRRr7rLBaqJdxeyWRe8RrzykE0EusxRbPn7rW
-	2gHfd9sJAFzh/l4t/bjGka62t5EXQcGP0kLzquJUTotVqSZ8dcJnM46/QmtkPpPtFUj8ILdU4bR
-	BUvkNQXWNJsIVbU0OYj72CM3inaci+wzxXcM2dv3o8Kn6ZqXdYZeHre2pEUtwAuwoU6JVx2W+2q
-	a45OFSylYZXuM0Na+PQGGJ8QjLsqHryEA8z6PUubgL8TG9Bi/wNbi7jej3ZX7p+dk68J98UJeJ5
-	btuCXl9vKKOmPsTBR7pFTgevaxAwVj7YY/0=
-X-Received: by 2002:a17:90b:5628:b0:3bc:be52:4255 with SMTP id 98e67ed59e1d1-3bcbe52441amr2667511a91.62.1798614762559;
-        Tue, 29 Dec 2026 23:12:42 -0800 (PST)
-Received: from dell ([82.117.226.23])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6df083f4sm29012300a91.0.2026.12.29.23.12.38
+        bh=lCdUIHjodjCi6Af3yY0mvQcWEXFiZGMIj5+7S0VZdmQ=;
+        b=aEcUqMwlTY7Mvp7S3nwnJ2UEYfy+ySfFWrKL/2hn9OhwHpSg7/TKAWRVKWVkgQeYQ3
+         Mmm3DUN0zrQ5hLLwwRZiL463h1rvMA1PWTCAsrZJCyqlr2BfkH+zcgGZg8DJCpVOCqcI
+         hNX1UDrAfqUf/Xxs5k1di3Z4oBXYa7Wvxl12OGzlMpNiAU+keDOTnb1hdDlo3W81uwHm
+         GxrSIwuWxLx4CwF5RqxVaHIfvwwh9qkgDD5y8UOiPAITTzsvPO9UZ8lKso75MEzPmCtX
+         rfSytNjLHKpMLDER85gfjBmHgc4NzOgF2P6Qbd7Ts/BSKCAOaIZvpm836/l3OfjLkA61
+         LRJA==
+X-Forwarded-Encrypted: i=1; AL+hErEKckuVeH6R27IbfMK6IRhIcZqMQU4hLF0gr4fJ2qPgEOalD08GhM/+JezLEcyDL2tuIFHK/Eo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHET9ep56tf7hOGenXEKJ1H/iKk9cDxQ858XVQBrSIenBjS1zlG
+	ctvJNIIQuI114fOaVEoi7NNR6zaHDeZiXl6kSDIWF+eFawfKZuslR/W6ac7yW8OB3PsouG7DjnG
+	zyDNo9ic5CDNUFhwxaNqktZijGSRTFVo7fnSoNd/MnoI+C0movPNum2LtaJY9AqBSCtvENq1Qow
+	==
+X-Gm-Gg: AZFdTZfpdnHONLZQ/fecYGWLMK4GQn4CqPmKJBHECXEXLV9FBHX9u3rsDl90ZLn7c8I
+	PsZ/XAYLF82t3wu140DHcBE7AyV33gy9rcbOuMC10XaRenQZnKuMCc/5Q5H6y8aylq6QIdTHPPM
+	N+VZ56Se4/ydZek/6BUYUEFeS60JL3EkeiAaxCTTMc08u1b1JVqq8lkWgqjhL55y5p3ysSGDu2T
+	Yg+iz6P9jIL8ttBg2qmL0oM73wTq1wO7ZnQ3yRn6Sn4KGzh5qHRSKZc73jQVMClohz17EJPifPY
+	T8yBTbNbH8Q52J2HZBleowJq8nXB/Yp2VbF1CrHJqS9gpASQ+r9ubmUz8L75lwxOaYwsOjVL5L9
+	y4LWYMvz5KTPUOOt7XQ5fBAcML9ywXMqMr+InYrUckWni6w1MVdz0ahGDg6fnxahgs4UpDuzkU2
+	bHnVOqFJnqEASljRDf3HMOKir8zd1I2JDkqE4H0rjulvRPUDzvoo913gwY/lmg1vL3YGfdT2Loj
+	3bhQrz3jLg3cPmPcAitOEGvW1/6WROuU/B0yjsJ73YC09WQyW7y1aWUbVViF60fH5pj+PEHyP4r
+	3wZQIqcx2Pdu5W1er4h5OJYTUQ==
+X-Received: by 2002:a17:902:f64c:b0:2ef:d8ce:83e6 with SMTP id d9443c01a7336-2f771ac3733mr332302675ad.0.1798615328578;
+        Tue, 29 Dec 2026 23:22:08 -0800 (PST)
+X-Received: by 2002:a17:902:f64c:b0:2ef:d8ce:83e6 with SMTP id d9443c01a7336-2f771ac3733mr332302525ad.0.1798615328155;
+        Tue, 29 Dec 2026 23:22:08 -0800 (PST)
+Received: from localhost.localdomain (2001-b011-2008-0239-9eea-6db7-f2f0-74b1.dynamic-ip6.hinet.net. [2001:b011:2008:239:9eea:6db7:f2f0:74b1])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a19dcd3sm222029135ad.11.2026.12.29.23.22.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 23:12:42 -0800 (PST)
-From: Yuansheng Yang <0xbeac@gmail.com>
-To: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
+        Tue, 29 Dec 2026 23:22:07 -0800 (PST)
+From: ChunAn Wu <an.wu@canonical.com>
+To: Dima Ruinskiy <dima.ruinskiy@intel.com>,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	intel-wired-lan@lists.osuosl.org,
+	netdev@vger.kernel.org
+Cc: Vitaly Lifshits <vitaly.lifshits@intel.com>,
+	Chia-Lin Kao <acelan.kao@canonical.com>,
+	Jacob Keller <jacob.e.keller@intel.com>,
+	Alexander Lobakin <aleksander.lobakin@intel.com>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
-	Finn Thain <fthain@linux-m68k.org>,
-	Geert Uytterhoeven <geert@linux-m68k.org>
-Cc: netdev@vger.kernel.org,
-	linux-m68k@lists.linux-m68k.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH net v2] net: macmace: free IRQs and DMA rings in mace_close()
-Date: Wed, 30 Dec 2026 15:12:35 +0800
-Message-ID: <20261230071235.1412991-1-0xbeac@gmail.com>
-X-Mailer: git-send-email 2.53.0
+Subject: [PATCH] e1000e: add more Dell Pro systems to disable K1 list
+Date: Wed, 30 Dec 2026 15:21:24 +0800
+Message-Id: <20261230072124.2122449-1-an.wu@canonical.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,190 +124,117 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-mace_open() requests dev->irq and mp->dma_intr and allocates mp->tx_ring
-and mp->rx_ring via dma_alloc_coherent(), but mace_close() does not free
-them. Instead, mac_mace_device_remove() unconditionally calls free_irq()
-and dma_free_coherent() for both rings.
+Since commit 578294b8b60d ("e1000e: Reconfigure PLL clock gate timeout
+and re-enable K1 on Meteor Lake"), the following Dell systems with an
+I219-LM do not enter SLP_S0 during s2idle:
 
-Removing a device that was never opened frees unrequested IRQs and NULL
-DMA buffers. If mace_open() fails to allocate mp->rx_ring, its error path
-frees mp->tx_ring and both IRQs without clearing mp->tx_ring, so
-mac_mace_device_remove() later double-frees them. Re-opening after close
-also fails request_irq() with -EBUSY.
+  Dell Pro 5 Tower P5T1270
+  Dell Pro 5 Slim P5S1270
+  Dell Pro 5 Micro P5M1270
+  Dell Pro 7 AIO 27 P727270
+  Dell Pro 5 AIO 24 P524270
+  Dell Pro 5 AIO 27 P527271
+  Dell Pro 5 14 P514270
+  Dell Pro 7 14 2-in-1 P704270
+  Dell Pro Precision 5 14S PW514270
 
-Move the free_irq() and dma_free_coherent() calls back into mace_close()
-and clear the ring pointers and DMA addresses after freeing. Allocate
-the DMA rings and disable PSC DMA before requesting IRQs in mace_open(),
-and call mace_dma_off() again after free_irq() in mace_close(), so an
-in-flight or early mace_dma_intr() cannot access unallocated or freed
-rings or re-enable RX DMA into buffers about to be freed. Also pair
-netif_start_queue() in mace_open() with netif_stop_queue() in
-mace_close() so the TX queue does not remain stopped across reopen if
-closed while a frame was in flight.
+The CPU cannot reach the deepest platform sleep state and the PMC
+hardware sleep counters do not increase. Disabling K1 on these systems
+restores SLP_S0:
 
-This issue was discovered by static analysis and verified by manual code
-inspection; it was not dynamically triggered. The fix was compile-tested
-with m68k-linux-gnu-gcc 15.2.0 using mac_defconfig with CONFIG_MACMACE=y
-(`make ARCH=m68k W=1 drivers/net/ethernet/apple/macmace.o`, 0 warnings),
-and was not tested on physical Macintosh hardware.
+  # ethtool --set-priv-flags <iface> disable-k1 on
 
-Fixes: 8b6aaab8c8bd ("m68k: macmace fixes")
-Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
+Add the systems to disable_k1_list so that K1 is disabled by default.
+
+This is a workaround until a proper fix for the underlying problem,
+which appears to be a handshake issue between the driver and CSME on
+I219-LM [1], is available.
+
+[1] https://lore.kernel.org/intel-wired-lan/867b03c6-258a-4b0a-a79d-c67f35f60876@intel.com/
+
+Cc: stable@vger.kernel.org
+Fixes: 578294b8b60d ("e1000e: Reconfigure PLL clock gate timeout and re-enable K1 on Meteor Lake")
+Signed-off-by: ChunAn Wu <an.wu@canonical.com>
 ---
-v2:
-  - Add m68k maintainers (Finn Thain, Geert Uytterhoeven) and linux-m68k
-    to recipients.
-  - Disable PSC DMA before request_irq() in mace_open() and again after
-    free_irq() in mace_close() so mace_dma_intr() cannot leave DMA active
-    on freed rings (Sashiko).
-  - Allocate tx_ring and rx_ring before request_irq() in mace_open() and
-    clear *_ring_phys on teardown so an early DMA IRQ cannot see stale or
-    NULL rings, and unwind in reverse order on failure.
-  - Call netif_start_queue() in mace_open() and netif_stop_queue() in
-    mace_close() so the TX queue is not left stopped across reopen
-    (Sashiko).
-v1: https://lore.kernel.org/netdev/20261229045003.2619124-1-0xbeac@gmail.com/
+ drivers/net/ethernet/intel/e1000e/netdev.c | 63 ++++++++++++++++++++++
+ 1 file changed, 63 insertions(+)
 
- drivers/net/ethernet/apple/macmace.c | 82 ++++++++++++++++------------
- 1 file changed, 48 insertions(+), 34 deletions(-)
-
-diff --git a/drivers/net/ethernet/apple/macmace.c b/drivers/net/ethernet/apple/macmace.c
-index 8989506..b8d46da 100644
---- a/drivers/net/ethernet/apple/macmace.c
-+++ b/drivers/net/ethernet/apple/macmace.c
-@@ -369,36 +369,38 @@ static int mace_open(struct net_device *dev)
- {
- 	struct mace_data *mp = netdev_priv(dev);
- 	volatile struct mace *mb = mp->mace;
--
--	/* reset the chip */
--	mace_reset(dev);
--
--	if (request_irq(dev->irq, mace_interrupt, 0, dev->name, dev)) {
--		printk(KERN_ERR "%s: can't get irq %d\n", dev->name, dev->irq);
--		return -EAGAIN;
--	}
--	if (request_irq(mp->dma_intr, mace_dma_intr, 0, dev->name, dev)) {
--		printk(KERN_ERR "%s: can't get irq %d\n", dev->name, mp->dma_intr);
--		free_irq(dev->irq, dev);
--		return -EAGAIN;
--	}
-+	int err;
- 
- 	/* Allocate the DMA ring buffers */
--
- 	mp->tx_ring = dma_alloc_coherent(mp->device,
- 					 N_TX_RING * MACE_BUFF_SIZE,
- 					 &mp->tx_ring_phys, GFP_KERNEL);
--	if (mp->tx_ring == NULL)
--		goto out1;
-+	if (!mp->tx_ring)
-+		return -ENOMEM;
- 
- 	mp->rx_ring = dma_alloc_coherent(mp->device,
- 					 N_RX_RING * MACE_BUFF_SIZE,
- 					 &mp->rx_ring_phys, GFP_KERNEL);
--	if (mp->rx_ring == NULL)
--		goto out2;
-+	if (!mp->rx_ring) {
-+		err = -ENOMEM;
-+		goto err_free_tx;
-+	}
- 
-+	/* reset the chip */
-+	mace_reset(dev);
- 	mace_dma_off(dev);
- 
-+	if (request_irq(dev->irq, mace_interrupt, 0, dev->name, dev)) {
-+		netdev_err(dev, "can't get irq %d\n", dev->irq);
-+		err = -EAGAIN;
-+		goto err_free_rx;
-+	}
-+	if (request_irq(mp->dma_intr, mace_dma_intr, 0, dev->name, dev)) {
-+		netdev_err(dev, "can't get irq %d\n", mp->dma_intr);
-+		err = -EAGAIN;
-+		goto err_free_irq;
-+	}
-+
- 	/* Not sure what these do */
- 
- 	psc_write_word(PSC_ENETWR_CTL, 0x9000);
-@@ -413,15 +415,22 @@ static int mace_open(struct net_device *dev)
- 	mb->maccc = ENXMT | ENRCV;
- 	/* enable all interrupts except receive interrupts */
- 	mb->imr = RCVINT;
-+	netif_start_queue(dev);
- 	return 0;
- 
--out2:
--	dma_free_coherent(mp->device, N_TX_RING * MACE_BUFF_SIZE,
--	                  mp->tx_ring, mp->tx_ring_phys);
--out1:
-+err_free_irq:
- 	free_irq(dev->irq, dev);
--	free_irq(mp->dma_intr, dev);
--	return -ENOMEM;
-+err_free_rx:
-+	dma_free_coherent(mp->device, N_RX_RING * MACE_BUFF_SIZE,
-+			  mp->rx_ring, mp->rx_ring_phys);
-+	mp->rx_ring = NULL;
-+	mp->rx_ring_phys = 0;
-+err_free_tx:
-+	dma_free_coherent(mp->device, N_TX_RING * MACE_BUFF_SIZE,
-+			  mp->tx_ring, mp->tx_ring_phys);
-+	mp->tx_ring = NULL;
-+	mp->tx_ring_phys = 0;
-+	return err;
- }
- 
- /*
-@@ -433,10 +442,25 @@ static int mace_close(struct net_device *dev)
- 	struct mace_data *mp = netdev_priv(dev);
- 	volatile struct mace *mb = mp->mace;
- 
-+	netif_stop_queue(dev);
-+
- 	mb->maccc = 0;		/* disable rx and tx	 */
- 	mb->imr = 0xFF;		/* disable all irqs	 */
- 	mace_dma_off(dev);	/* disable rx and tx dma */
- 
-+	free_irq(dev->irq, dev);
-+	free_irq(mp->dma_intr, dev);
-+	mace_dma_off(dev);
-+
-+	dma_free_coherent(mp->device, N_RX_RING * MACE_BUFF_SIZE,
-+			  mp->rx_ring, mp->rx_ring_phys);
-+	dma_free_coherent(mp->device, N_TX_RING * MACE_BUFF_SIZE,
-+			  mp->tx_ring, mp->tx_ring_phys);
-+	mp->rx_ring = NULL;
-+	mp->tx_ring = NULL;
-+	mp->rx_ring_phys = 0;
-+	mp->tx_ring_phys = 0;
-+
- 	return 0;
- }
- 
-@@ -742,18 +766,8 @@ MODULE_ALIAS("platform:macmace");
- static void mac_mace_device_remove(struct platform_device *pdev)
- {
- 	struct net_device *dev = platform_get_drvdata(pdev);
--	struct mace_data *mp = netdev_priv(dev);
- 
- 	unregister_netdev(dev);
--
--	free_irq(dev->irq, dev);
--	free_irq(IRQ_MAC_MACE_DMA, dev);
--
--	dma_free_coherent(mp->device, N_RX_RING * MACE_BUFF_SIZE,
--	                  mp->rx_ring, mp->rx_ring_phys);
--	dma_free_coherent(mp->device, N_TX_RING * MACE_BUFF_SIZE,
--	                  mp->tx_ring, mp->tx_ring_phys);
--
- 	free_netdev(dev);
- }
+diff --git a/drivers/net/ethernet/intel/e1000e/netdev.c b/drivers/net/ethernet/intel/e1000e/netdev.c
+index 6f85dab5c..38abab46c 100644
+--- a/drivers/net/ethernet/intel/e1000e/netdev.c
++++ b/drivers/net/ethernet/intel/e1000e/netdev.c
+@@ -74,6 +74,69 @@ static const struct dmi_system_id disable_k1_list[] = {
+ 			DMI_MATCH(DMI_PRODUCT_VERSION, "ThinkPad P14s Gen 5"),
+ 		},
+ 	},
++	{
++		.ident = "Dell Pro 5 Tower P5T1270",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Dell Pro 5 Tower P5T1270"),
++		},
++	},
++	{
++		.ident = "Dell Pro 5 Slim P5S1270",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Dell Pro 5 Slim P5S1270"),
++		},
++	},
++	{
++		.ident = "Dell Pro 5 Micro P5M1270",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Dell Pro 5 Micro P5M1270"),
++		},
++	},
++	{
++		.ident = "Dell Pro 7 AIO 27 P727270",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Dell Pro 7 AIO 27 P727270"),
++		},
++	},
++	{
++		.ident = "Dell Pro 5 AIO 24 P524270",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Dell Pro 5 AIO 24 P524270"),
++		},
++	},
++	{
++		.ident = "Dell Pro 5 AIO 27 P527271",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Dell Pro 5 AIO 27 P527271"),
++		},
++	},
++	{
++		.ident = "Dell Pro 5 14 P514270",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Dell Pro 5 14 P514270"),
++		},
++	},
++	{
++		.ident = "Dell Pro 7 14 2-in-1 P704270",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Dell Pro 7 14 2-in-1 P704270"),
++		},
++	},
++	{
++		.ident = "Dell Pro Precision 5 14S PW514270",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Dell Pro Precision 5 14S PW514270"),
++		},
++	},
+ 	{}
+ };
  
 
-base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
 -- 
-2.53.0
+2.34.1
 
