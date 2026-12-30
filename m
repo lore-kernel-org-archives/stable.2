@@ -1,66 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.125
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798617224;
-	b=Uk3ga5wJRCGLsR8t1iQiErANiok+0L+jnLOPaAGRj00XbkGMvz/+uMNQeWlQo24XUKDw
-	 /pUv+7e555sWGn7ghKAvg5PytqEqQulUa0TVDH4+0b/xKVPoBcadiSmu62kAvKalkmOEl
-	 TO25P8iJJ7jwngqXBbr/T0++4Lmqu/WnCWD/mho0ijT9+4XB3470rjFwUyd6kv+9wzcsK
-	 w2aDpjl9jQXPgzcb/3pyG5PwBBw7ranXO5rov0NoPVRAtOCjH+fPC1wufFhhvCDVL4fMA
-	 QcmnwFPyEdstNPvS9pJ71SglD9Vq5qvnw+Ra0Dm4zJxNp0U8Z7yBbrtLhWh3EyhTOfw==
+	t=1798617245;
+	b=oWk1/Mz4BP47+Lkt6AiOawUzdHyOmXpfb/68Qa0g7m8yQ3iI0LNL159UFuX6+nTCLAIT
+	 b3V7WFxvxNR2zSsANnqLOUizLHzAbkhn5DBP9DXj7EqnbiHc5GVyR3eEgVcnmWdpGa9ir
+	 JlKrXWYQtDRqF9vFmsF5ew2+bmxAZK4zTBXjXb9VSHb0NTzUGPv7ij0i0U4ju/jbnYcxR
+	 VsjFz8JHYyxU/zshcU49AAHGO/LOMm5zgQZaJ9yYH0D0TLVMoiN23IUB08sYovsymphnD
+	 0/fuQ7hklzziyBBerse5ZKxqHeM4D4wLEiLOgRx6wUxyseaPPCkwQ+XHCIB+egqH0uA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798617224;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=wM+dDGi+8PipcXnkxNjgJTlmwU0q+PORdNGcyCsrARk=;
-	b=YmGIMhYnE/nPJyoS7w8W2NaoxaI1sAsWdGPpH/3sfLw5QQ8gda2oVmHapVgRtRCftwEu
-	 EzjFD6a0rkFKyecIt84QuN4Tms3TSB1lIyNsJ3SXPjPlzD//6116gakmZSpsaKoIhxDAG
-	 IpCIyxADG/zwrW+tZuLiloSfQ3lgrwoLQ08Q2mHs6ey5oQ3va4ZiHyDApVJFXx11NMDvs
-	 1iffo0YK+msEPLz68mnInONwr1FVXT+fsreqUdowOP00qT48UJwUJVpDbDfk+DJfedStz
-	 ZAoBMldUgw9sbzxluIxezW9S8fe3SVCPgllMs+Sd5QfE9mv+wm0XefBa4/KAvZyDA8Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798617245;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=aFCcWiQa0XuJ24BbsSqSCnkvcCa7xJKy+kgBtorIA5c=;
+	b=xkSpHX+S75qXWgUoWmrvOPSEeXGhJGCcsNMZAdARCwj505WeaZUB20zviMkoyEWwXpBP
+	 x3UA5p8Cu3r2SYMIKqkIlEB7fyASS/rgpSE31+HWe7tsDq3cAMUyWEwu1OSupiF1jZkJy
+	 0I3CM7IO6sb4e+kI1P8Ke6cswzr3+mOaZL/g1mm5MZEwIuuKCtYZU514ID2VAiRbR6YGx
+	 lZ1s9Gzy7yGXYZ6trlkOKeKbocIu6qRvhYzfxiEEzDAzQwUHEle6ID9BVBdgsHXSXgJkt
+	 8Xvpv+BfLzyAtOKlrSdHUwgedFf2+TK8vIEjvf5A8MkDx/IQKxgxkBNAhsaSrKXycoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hfKhE7HK;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=bCY8kKCU;
+	arc=none smtp.remote-ip=91.218.175.125
+Received: from out-125.mta0.migadu.com (out-125.mta0.migadu.com [91.218.175.125])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 725B0606A31F;
-	Wed, 30 Dec 2026 07:53:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 725B0606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF845606A68B
+	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 07:54:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF845606A68B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hfKhE7HK
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
-	MIME-Version; bh=wM+dDGi+8PipcXnkxNjgJTlmwU0q+PORdNGcyCsrARk=;
-	b=hfKhE7HKTsajqRdgvA9EG9OzxRdWJuNk4n0CGkYiJEeuAmFFsP2fwfZ2xFCor8
-	Yv/kxnWaax9ymSt4I6miObleDH/mw40uzD2YEjUwPSomDgOKZoROSwM8XHsG89Ah
-	C3DLoK1J1yhVmujcMTGd3vtb15D1qUk6iHyFV+vkLzkJ0=
-Received: from NUCI9.lan (unknown [])
-	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wCHZhJPuDRrTm1WSQ--.17080S2;
-	Wed, 30 Dec 2026 15:52:48 +0800 (CST)
-From: River Zhou <riverzhou2000@163.com>
-To: "Rhodes, David" <drhodes@opensource.cirrus.com>
-Cc: vkoul@kernel.org, Ricardo Rivera-Matos <rriveram@opensource.cirrus.com>,
- yung-chuan.liao@linux.intel.com, pierre-louis.bossart@linux.dev,
- srini@kernel.org, david.rhodes@cirrus.com, rf@opensource.cirrus.com,
- linux-arm-msm@vger.kernel.org, alsa-devel@alsa-project.org,
- linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Subject:
- Re: [PATCH v2 1/4] ASoC: cs35l45: fix boot remap, SYNC and hibernate handling
-Date: Wed, 30 Dec 2026 15:52:47 +0800
-Message-ID: <179861716722.8572.11349460217121676981@163.com>
-In-Reply-To: <bc7ea74a-1a0f-4d49-b21f-bbc18ac3ba61@opensource.cirrus.com>
-References: <river-v2-03-audio-cover-20261228@163.com>
- <20261228161417.2804-1-riverzhou2000@163.com>
- <bc7ea74a-1a0f-4d49-b21f-bbc18ac3ba61@opensource.cirrus.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=bCY8kKCU
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=aFCcWiQa0XuJ24BbsSqSCnkvcCa7xJKy+kgBtorIA5c=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798617240; v=1; x=1799222040;
+ b=bCY8kKCUgD1LIDbZYZf/4U/QDXiW+4GVFc6jcysRBOPMtADU0HKcLRgwp64wYXOBjRw1VvQW
+ t8x6RI+VLhN+p2QQoy0nOzw3QNhX80UvekCFzGvNCHONGaPX0KIBq2IWbBMRf+/lvFHhZkp9EHq
+ tcehuLi1o51nBZItY2HRwtQc=
+X-Envelope-To: stable@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 757244e19d084937;
+	Wed, 30 Dec 2026 07:53:59 +0000
+X-Mizu-Trace-ID: 757244e19d084937
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <56b32e7f-ce96-4d67-87bf-ac589fd17969@linux.dev>
+Date: Wed, 30 Dec 2026 15:53:53 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -70,55 +58,91 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:_____wCHZhJPuDRrTm1WSQ--.17080S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7urWDKw18WrWrXrW3Jr1rtFb_yoW8uF4rpF
-	WrtFW7KF4kWF1S9a47tF4jk34rZ3s5Kay5JF95CryDXwn8KF17Kryayr40vay7Gr93Xa1I
-	qay0ywn7Ja4avrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U2fO7UUUUU=
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6xAqLms0uFAG-wAA3x
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] net: shaper: reset the node leaves count when
+ deleting a node shaper
+To: Mohsin Bashir <mohsin.bashr@gmail.com>, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org
+Cc: hmohsin@meta.com, p@1g4.org, jiri@resnulli.us, netdev@vger.kernel.org,
+ Chenguang Zhao <zhaochenguang@kylinos.cn>, stable@vger.kernel.org
+References: <20261216123516.2392578-1-chenguang.zhao@linux.dev>
+ <036776cb-f491-4031-b82f-defab28b8465@gmail.com>
+Content-Language: en-US
+From: Chenguang Zhao <chenguang.zhao@linux.dev>
+In-Reply-To: <036776cb-f491-4031-b82f-defab28b8465@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hi David,
 
-Thanks for the review and for looking at the series.
+在 2026/12/17 02:29, Mohsin Bashir 写道:
+>
+>
+> On 12/16/26 4:35 AM, Chenguang Zhao wrote:
+>> From: Chenguang Zhao <zhaochenguang@kylinos.cn>
+>>
+>> Deleting a node shaper re-parents its children before calling the
+>> driver's delete op, but nothing on that path updates the node's
+>> leaves count. If the delete then fails, the node is left behind
+>> childless with a stale count. Later set and group operations start
+>> from the stored shaper and keep the stale count alive, so the usual
+>> leaves cleanup never reclaims the node, and deleting it again sends
+>> the driver a group() call with no leaves.
+>>
+>> Zero the count once the children have been re-parented, so the
+>> leftover node stays consistent with its empty children list, as the
+>> recursive parent cleanup in __net_shaper_delete() already does.
+>>
+>> Fixes: bf230c497d31 ("net-shapers: implement delete support for NODE scope shaper")
+>> Cc: stable@vger.kernel.org
+>> Signed-off-by: Chenguang Zhao <zhaochenguang@kylinos.cn>
+>> ---
+>>
+>> This issue was caught by the Sashiko AI review while it was looking
+>> at my netdevsim patch. That patch still needs another spin to address
+>> a few remaining comments, so I'm sending this core fix to net first,
+>> on its own.
+>>
+>>    https://lore.kernel.org/all/20261207082349.1017115-1-chenguang.zhao@linux.dev/
+>>    https://lore.kernel.org/all/179686951767.3148.9460371893455684572@kernel.org/
+>>
+>>   net/shaper/shaper.c | 2 ++
+>>   1 file changed, 2 insertions(+)
+>>
+>> diff --git a/net/shaper/shaper.c b/net/shaper/shaper.c
+>> index b65b356da16b..2da838d4a4b9 100644
+>> --- a/net/shaper/shaper.c
+>> +++ b/net/shaper/shaper.c
+>> @@ -1229,6 +1229,8 @@ int net_shaper_nl_delete_doit(struct sk_buff *skb, struct genl_info *info)
+>>           ret = net_shaper_pre_del_node(binding, shaper, info->extack);
+>>           if (ret)
+>>               return ret;
+>> +
+>> +        shaper->leaves = 0;
+>
+> Hi Chenguang,
+>
+> Thanks for taking a look. AFAIU, the fix for this issue is not as simple as clearing the counter.
+>
+> On the delete path, the core first moves the children of the target node to its parent by issuing a group() operation, and only after that asks the driver to delete the node. So if the driver's delete() fails, the children have already been moved and the node is still left around. Your change fixes the stale leaves count in the core, but the operation is still only partially completed from userspace's point of view (userspace gets an error, while the hierarchy has already changed).
+>
+> For the device state, assuming the driver's group() succeeded, the device should also have the children moved to the parent and the node still present. So clearing leaves makes the leftover core node match that state better, but it does not address the larger problem that the failed delete already committed the reparenting.
+>
+> I am also not sure how likely this is without a driver bug or some prior core/driver state mismatch. It is not obvious to me that the node delete can fail after the reparenting has already succeeded.
+>
+> IMHO this needs to go beyond just dropping the count, or we need to be explicit that this path can partially succeed even though userspace sees an error.
 
-On the firmware download / boot sequence:
-The failure I'm fixing is on the Lenovo Y700 (SM8250) with two CS35L45
-amplifiers. With the current upstream sequence, the protection DSP starts
-from ROM instead of the loaded firmware. The first playback after boot fails
-with "Failed to set mailbox cmd 2 (status 1)" and
-"ASoC PRE_PMU: SPK1 DSP1 Preloader event failed: -42" (same on SPK2). The
-vendor driver does a core soft reset followed by CCM_CORE_CONTROL with
-PM_REMAP set before starting the core; the patch flushes the queued download
-work and follows that sequence.
+Hi, Mohsin
 
-I understand this is a generic boot path change. I'll split it into its own
-patch with the before/after logs and a full commit message. I have only
-tested it on Y700, so I would appreciate your guidance: do you prefer this
-sequence to be gated by a DT property for now, or do you think it is safe
-to apply unconditionally? I don't want to regress other boards.
+Thanks for the review.
 
-On SYNC:
-Yes. I'll drop the "SYNC Enable Switch" control from the patch and update
-the Y700 HAL to use the existing "SYNC Switch" from cs35l45_sync_controls.
-The HAL change will stay out of the kernel series.
+I don't think we can roll the reparenting back once the delete fails: after ops->group() succeeds, the device has already moved the children, and undoing that would take another group() that can fail on its own. So the best the core can do is keep the shadow state in sync with the device — children moved, node left childless, delete retryable. That's what the leaves = 0 change gets us.
 
-On cirrus,firmware-uid:
-Understood. I'll drop it from my series and defer to Ricardo's patch. I'll
-rebase the Y700 DTS on that patch and won't include Y700-specific comments.
+Fair point on likelihood — no in-tree driver can hit this today, so I see it as a core self-consistency fix for when node-scope drivers show up.
 
-On hibernate:
-The behavior I'm fixing: after the protection firmware is loaded, runtime
-autosuspend hibernates the DSP; on runtime resume the mailbox rejects
-RESUME (cmd 2, status 1), and the first playback after boot is silent. The
-current patch adds cirrus,allow-hibernate and disables hibernate by default,
-which would change the default for all boards - that is not my intention.
-I'll split the boot sequence and hibernate changes into separate patches.
-For hibernate I'll preserve the existing behavior by default and only
-disable it on Y700 via an opt-out property (e.g. cirrus,no-hibernate).
-Would that approach be acceptable?
+I'd like to take the second option: keep the fix and document in the delete op docs and a code comment that the reparenting is committed by the group() and not rolled back if the delete then fails. Does that work for you?
 
-I'll resend as a split v3 series with commit messages and checkpatch results.
+Thanks
 
-Thanks,
-River
+Chenguang
 
