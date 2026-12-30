@@ -1,67 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798652930;
-	b=SUhBoeRWPuEPm7kBebWzoVak7pFKJ5FuCO53ikmYOdDdD+ma5LiMCqMJgwVteDJUj9KI
-	 HcC6jy/25LMbPNTWuEGQjMDhQOzoNF8BrwM0DiYRum462Os49ZTyuBaI8UscKoNxcXNYB
-	 tYIbjVFzNpIBerT7LKwZMmPgpJx3yUMMkXxCuPpylN7e06LyJVJUPTAWWvYjw3LsdxskM
-	 mAL3XNzYRBhjmNHb+2voZQi/TvxM4TYRx/LmitWvmxufDc5+9e+pWeLYkyuqtULQMgFJ4
-	 fJdWbcLIrrZmGyHw0Vx+Mpk7H465m1TWcHhwaSE8imm8NvwzL7AVh3jGUNZs7Z/nB2A==
+	t=1798653114;
+	b=DjWPB9XYm6h6oFu7tevVo3+m4Lgth4GUmZ9MNCmtGDRCgQBR6ig9tyU6ERtImgJdiw5H
+	 2hic3YyW1XY58yloqUf94Rl6Y/RzWJ5R1nYnx46JzYdLpGdvz6O/F2Di55vzawhZyUFwj
+	 E3N8ao6QiRsiFgjXeja2x6bfjuJbdDQ0a2tZlf2hHIEFN1Gz86Wde+Om+5yXqhjoqRTf8
+	 e2neG2MxNu1O9nDedvILHaM3qGUzbdEqNWFwsh1WWT5lyH+q8uZQhMNdckhRTME7tdsp9
+	 chZVYFmNN0VyzQDZEX0QySEfeX3WhPAkBYRCudX917o6KL+I3LL5c/ooTLvBlJFZkOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798652930;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=YfxySuiSIisd8lGQfLNf1WPHCd29ZXx9Lf4Qzx1zPHo=;
-	b=AafCHqiEeePxMwTEOi15fgyD4jYxDP1j+eByjWbrQv1eavgVCxFPaEpe0/KIDE7mgDt+
-	 KnhZ9igL10SOxEUhpx0wltHLn7t6tMGajb63IyNwNW4axkU6+6KvyLw+KcBn0taGda/fl
-	 /yhKC6ANrmh0mbGLYh9goD55Z2hZzL/zcMwDqN/q/ucQZhWCAI7rmn0gBOpEcfG6u4YZz
-	 biO1XFtw2KTvJjo/c/dwhdUeK+1rPNcFH7yU431g/0V9ZnelcYNWf+2EKgkHNZiICEie8
-	 lSkmZ3Qyuyo7j91jZTcVPV1JTIMEVDyB7cjedmzzsza/OC37sYbbLhdIJf9kwOSlWvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798653114;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=b4vXhY+NNHv7obbscqxPlJLRtcvz6pcf1AO3UJ7k+BU=;
+	b=aXs6jX0i7Vl1+HujSJ6vO7uKkQ1CeXmoF0u0Xixds7+ktFL7Ica9mSdEgsEDBErXblRc
+	 xD7KRRuXr0n/D0SCBFsldj4mIa+cu2PLm4Tk0CQLuS9O5RNldFcSXfCxuZdf+IHQr0PIE
+	 sLhE4xXvgVIEX2mlZ3MQwJuknm6tmROUT1vs/IVU6rZuNY/pfkrAojYgHfMykQhpQvOf5
+	 vUBbhlvW5CB8bGF5CB4pDoOyG5yl/VWdwEDC5paMX5rooASHhMcum1TiqJGAo3grpKmtb
+	 VUQthupdFDeMAetJ4bkmGjaktN938lvgX+rS3/78rQuXFnqtcExqhkDfTaUkHdISS9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ideasonboard.com;
-	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=j7W3TDWe;
-	arc=none smtp.remote-ip=213.167.242.64
-Received: from perceval.ideasonboard.com (unknown [213.167.242.64])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=trP1vtyG;
+	arc=none smtp.remote-ip=209.85.216.50
+Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41AFC606A697;
-	Wed, 30 Dec 2026 17:48:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41AFC606A697
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8DB3606A31F
+	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 17:51:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8DB3606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=j7W3TDWe
-Received: from killaraus.ideasonboard.com (81-175-209-152.bb.dnainternet.fi [81.175.209.152])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 260ADFBE;
-	Wed, 30 Dec 2026 18:45:39 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1798652739;
-	bh=Oj7k2FdqI1RD3i0tS1ncF0OOxI6L3faM25E8IfOn5iA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=j7W3TDWeYguNY/diOZy9anMypB7ZTsbDvGp09LvN27681XOPHYIQrbjfClCw4Plf5
-	 +iAFmvTyno6uj6SqwV0E6Lf2vTBc0eXhmR/0pnFr0E6p9TYFkpaI1pG3IMQ1ic+WVf
-	 eg4mm3hmaxYqOzg4pdiWsUsNX3IQ/3KUW8HZSTXI=
-Date: Wed, 30 Dec 2026 19:48:37 +0200
-From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-To: Guoniu Zhou <guoniu.zhou@oss.nxp.com>
-Cc: Frank Li <Frank.Li@nxp.com>, Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Christian Hemp <c.hemp@phytec.de>,
-	Guoniu Zhou <guoniu.zhou@nxp.com>, Jacopo Mondi <jacopo@jmondi.org>,
-	Dong Aisheng <aisheng.dong@nxp.com>,
-	Stefan Riedmueller <s.riedmueller@phytec.de>,
-	linux-media@vger.kernel.org, imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=trP1vtyG
+Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3bbf590f4fdso2746840a91.1
+        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 09:51:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798653112; x=1799257912; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=b4vXhY+NNHv7obbscqxPlJLRtcvz6pcf1AO3UJ7k+BU=;
+        b=trP1vtyGBxz2NWl2/3RjQwvLy0cnF8SSqryQ+gZxuc0vWgzTN1Mf1l8CvuSUYmn7/q
+         1YTZxYFfhZIzG6WKzAjrC0te0fNeqjI8TXHK0RwLVoPZK6b8B2wsJ/Gcsl920u6CW8TF
+         q9tgaAuYrVrncx7TC7B6ZIKG2F1Zyk9VHnrNqZbSvEdRkdSJ4uAxC1ctZrpN9xB9xsrL
+         joQYbzWhbOCbUIcn3dsiO2JniMTjZLv/MxGZBKCrg+eKUmPGIHahCTZiNqX4R/SrQV0F
+         SFL8UNYalkX5oyXxDDRiDxLlnW3fQCxJDgXiQxwNHACeHMXAS4agpflD3GuT3AD+Aw9z
+         st9g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798653112; x=1799257912;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=b4vXhY+NNHv7obbscqxPlJLRtcvz6pcf1AO3UJ7k+BU=;
+        b=rfWXg4lkPmne1zghsYIVSSASxThdPDJDRM3GzcOdsTk5f1+0u1EPG8SYntrl4V4xMs
+         HtUFvEw/wAvCFw1sCGxeSTAh7SOac2WEw86ktFW+2ldNghlGGVNHiu0uTflHpGVorxwg
+         2PPTdcX7nGrNFPr2cnsYAc7RYNsJ3j6oEuk4DPvaHqTWUcoUVLwidkhq7EBIGtalVRJs
+         5WYLGc1X7JiYG8pus2N3rZlFepQylNRP2JzBN7gqEY63ZGm8pW+0+COKepEt9LgQWxRI
+         qBnq+PA85yJigAQ0KGCO44Rwb/07bn/AQ1Tx45gPFATaXi4k6EMwP3bPCECkJPk78Tfy
+         UVAw==
+X-Forwarded-Encrypted: i=1; AL+hErHbTXRNEuD2iJuRmDl3haJjEzw4vUCLukrYbd9yVWZO5940AORVrmf7oBZ0lXwWjJwWF3F4sr0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEUYQ4GBK9tIUVpm7IWceYFVdAD0h8xWIbshQnKLrse+mzkdNtQ
+	KQh2ecWffWD5P/V9ajEvLqADtOCkaeW1h84CvuIH518D2YgbrRHSXnSN
+X-Gm-Gg: AZFdTZe85Hki/NuGxNAB/3nFi+3kJWlWRx8p2TzO2p71RHT+yUmqO6lAmgyVltqpfA8
+	IhERT5GLF4+WRzo5IY5/bcsrLHPrEKvvDHQLJlFIoAhHD7uRl2HDXDm+bvsjmgm91Pp31WXYGhx
+	zQPxZ1BGjonruANZf5mVOlcNv/xvS5ZYb5/ADtCz5q7CvNINNKh4qB09IZCDyuzNElEekhQY4Lq
+	55TMfCfij0hCwmkRwEJNxocaENXeP18nVegpaOIK/WS3lAhIdCq59hp0U0v/cZDkCZYI3Cv4gV8
+	037U0L2nog/hGKyB2jk4NucAxPrYHV6NhqCwy7pb5CPahV0uoPFC2LKCBoM9oTswZCDzZhEJVN4
+	w/BUyd4ZAA/uyB+xGSSwk12vpLeMJhHXRjtgvS/YaDE6VweLaSqIHv8Mm5wS/TzaHlh/glg0YzV
+	CagH0U+pIlTAZygrCyE7EECQ6QRGJ2vY1Pb7jB6z0XR4c4e7Kcf/qLjVKikSuPLIFLyktX+rEUj
+	7Tzkt8MS0O6Cwd98bKWzGjOvqPE6Nf3yjNXA4cCvNLdMxPaOZZASJebEhls47u3VV0mNp/m7HBC
+	rtLdoQveHV2BxWrrsTW8IBGglrlJs608NjI=
+X-Received: by 2002:a17:90b:3bc3:b0:3b9:b547:abc6 with SMTP id 98e67ed59e1d1-3bbbb486d1bmr21483320a91.13.1798653112065;
+        Wed, 30 Dec 2026 09:51:52 -0800 (PST)
+Received: from dell ([82.117.226.23])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bcaa9cb2bfsm13439551a91.3.2026.12.30.09.51.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 09:51:51 -0800 (PST)
+From: Yuansheng Yang <0xbeac@gmail.com>
+To: Stefan Schmidt <stefan@datenfreihafen.org>,
+	Alexander Aring <alex.aring@gmail.com>,
+	Miquel Raynal <miquel.raynal@bootlin.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Fan Wu <fanwu01@zju.edu.cn>,
+	Hui Peng <benquike@gmail.com>,
+	linux-wpan@vger.kernel.org,
+	netdev@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: Re: [PATCH] media: imx8-isi: Fix chroma DMA addresses for discard
- buffers
-Message-ID: <20261230174837.GB274457@killaraus.ideasonboard.com>
-References: <20261215-isi_discard_buffer-v1-1-afb861e19c20@oss.nxp.com>
- <20261230164710.GA274457@killaraus.ideasonboard.com>
+Subject: [PATCH] ieee802154: cc2520: disable fifop_irqwork on probe failure
+Date: Thu, 31 Dec 2026 01:51:45 +0800
+Message-ID: <20261230175145.1826928-1-0xbeac@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -71,145 +104,52 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261230164710.GA274457@killaraus.ideasonboard.com>
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 30, 2026 at 06:47:11PM +0200, Laurent Pinchart wrote:
-> Hello Zhou,
-> 
-> On Tue, Dec 15, 2026 at 03:42:12PM +0800, Guoniu Zhou wrote:
-> > The driver allocates and initializes discard buffers at stream-on
-> > for use when no vb2 buffer is available.
-> > 
-> > For formats such as NV12, where multiple color planes share a single
-> > memory plane, the discard path initializes only the luma DMA address.
-> > This leaves the chroma DMA address unset, potentially causing the ISI
-> > to write chroma data outside the discard buffer and corrupt memory.
-> > 
-> > Reuse the existing chroma DMA address calculation for both vb2 and
-> > discard buffers.
-> > 
-> > Fixes: cf21f328fcaf ("media: nxp: Add i.MX8 ISI driver")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Guoniu Zhou <guoniu.zhou@oss.nxp.com>
-> > ---
-> >  .../media/platform/nxp/imx8-isi/imx8-isi-video.c   | 48 ++++++++++++++--------
-> >  1 file changed, 30 insertions(+), 18 deletions(-)
-> > 
-> > diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c b/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
-> > index af91bd65b2c1..439a16d9eaa7 100644
-> > --- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
-> > +++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
-> > @@ -767,9 +767,30 @@ static void mxc_isi_video_free_discard_buffers(struct mxc_isi_video *video)
-> >  	}
-> >  }
-> >  
-> > +static void
-> > +mxc_isi_video_fill_contiguous_chroma_dma_addrs(const struct mxc_isi_format_info *info,
-> 
-> That's a very long function name.
-> 
-> > +					       const struct v4l2_pix_format_mplane *pix,
-> > +					       dma_addr_t dma_addrs[3])
-> > +{
-> > +	unsigned int size;
-> > +	unsigned int i;
-> > +
-> > +	if (info->color_planes == info->mem_planes)
-> > +		return;
-> > +
-> > +	/* In a single memory plane, the chroma planes follow luma. */
-> > +	size = pix->plane_fmt[0].bytesperline * pix->height;
-> > +	for (i = 1; i < info->color_planes; ++i) {
-> > +		unsigned int vsub = i > 1 ? info->vsub : 1;
-> > +
-> > +		dma_addrs[i] = dma_addrs[i - 1] + size / vsub;
-> > +	}
-> > +}
-> > +
-> >  static int mxc_isi_video_alloc_discard_buffers(struct mxc_isi_video *video)
-> >  {
-> > -	unsigned int i, j;
-> > +	dma_addr_t dma_addrs[3] = { 0 };
-> > +	unsigned int i;
-> >  
-> >  	/* Allocate memory for each plane. */
-> >  	for (i = 0; i < video->pix.num_planes; i++) {
-> > @@ -783,19 +804,22 @@ static int mxc_isi_video_alloc_discard_buffers(struct mxc_isi_video *video)
-> >  			return -ENOMEM;
-> >  		}
-> >  
-> > +		dma_addrs[i] = buf->dma;
-> > +
-> >  		dev_dbg(video->pipe->isi->dev,
-> >  			"discard buffer plane %u: %zu bytes @%pad (CPU address %p)\n",
-> >  			i, buf->size, &buf->dma, buf->addr);
-> >  	}
-> >  
-> > -	/* Fill the DMA addresses in the discard buffers. */
-> > +	mxc_isi_video_fill_contiguous_chroma_dma_addrs(video->fmtinfo,
-> > +						       &video->pix, dma_addrs);
-> > +
-> > +	/* All discard buffers share the same memory. */
-> >  	for (i = 0; i < ARRAY_SIZE(video->buf_discard); ++i) {
-> >  		struct mxc_isi_buffer *buf = &video->buf_discard[i];
-> >  
-> >  		buf->discard = true;
-> > -
-> > -		for (j = 0; j < video->pix.num_planes; ++j)
-> > -			buf->dma_addrs[j] = video->discard_buffer[j].dma;
-> > +		memcpy(buf->dma_addrs, dma_addrs, sizeof(dma_addrs));
-> 
-> As the data will be discarded, we could set all dma_addrs to point to
-> the beginning of the buffer. That would allow decreasing the amount of
-> memory we allocate for discard buffers. The only thing I'm not sure
-> about is how the hardware will deal with concurrent DMA transactions
-> targetting the same addresses. Can that cause a significant slow down or
-> any other bad side effects ?
+cc2520_probe() registers the devm-managed cc2520_fifop_isr() handler
+before requesting the SFD IRQ and calling cc2520_register(). On
+failure, the err_hw_init path only calls flush_work(&priv->fifop_irqwork)
+before mutex_destroy(&priv->buffer_mutex) and returning.
 
-As that can be handled in a separate patch (it's an optimization
-compared to the existing code, not a regression introduced in this
-patch), I'll rename the mxc_isi_video_fill_contiguous_chroma_dma_addrs()
-function to mxc_isi_video_compute_chroma_addrs() and merge this.
+Because the devm-managed FIFOP IRQ remains active until
+devres_release_all() runs after cc2520_probe() returns,
+cc2520_fifop_isr() can fire after flush_work() returns and re-queue
+priv->fifop_irqwork. The worker then runs after buffer_mutex is
+destroyed and priv and priv->buf are freed by devres, causing a
+use-after-free.
 
-Reviewed-by: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+Use disable_work_sync(&priv->fifop_irqwork) in err_hw_init, matching
+cc2520_remove(). priv->fifop_irqwork is initialized before any jump to
+err_hw_init, so disabling it is safe on all error paths.
 
-Note that I haven't been able to test this change as it requires a
-non-raw sensor, and I'm currently lacking one I can easily connect to my
-i.MX8 development boards. I hope to fix that at some point in the not
-too distant future.
+Fixes: 0da6bc8cc341 ("ieee802154: cc2520: adds driver for TI CC2520 radio")
+Cc: stable@vger.kernel.org # v6.10+
+Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
+---
+Notes:
+  Compile-tested on x86_64 gcc 15.2.0 (CONFIG_IEEE802154_CC2520=y/m,
+  make W=1, 0 warnings). Reproduced pre-fix KASAN slab-use-after-free
+  (assign_work / move_linked_works) and verified 10/10 clean iterations
+  post-fix in QEMU with a mocked SPI/GPIO harness; not tested on
+  physical hardware.
 
-> >  	}
-> >  
-> >  	return 0;
-> > @@ -946,19 +970,7 @@ void mxc_isi_video_buffer_init(struct vb2_buffer *vb2, dma_addr_t dma_addrs[3],
-> >  	for (i = 0; i < info->mem_planes; ++i)
-> >  		dma_addrs[i] = vb2_dma_contig_plane_dma_addr(vb2, i);
-> >  
-> > -	/*
-> > -	 * For single-planar pixel formats with multiple color planes, split
-> > -	 * the buffer into color planes.
-> > -	 */
-> > -	if (info->color_planes != info->mem_planes) {
-> > -		unsigned int size = pix->plane_fmt[0].bytesperline * pix->height;
-> > -
-> > -		for (i = 1; i < info->color_planes; ++i) {
-> > -			unsigned int vsub = i > 1 ? info->vsub : 1;
-> > -
-> > -			dma_addrs[i] = dma_addrs[i - 1] + size / vsub;
-> > -		}
-> > -	}
-> > +	mxc_isi_video_fill_contiguous_chroma_dma_addrs(info, pix, dma_addrs);
-> >  }
-> >  
-> >  int mxc_isi_video_buffer_prepare(struct mxc_isi_dev *isi, struct vb2_buffer *vb2,
-> > 
-> > ---
-> > base-commit: fd568e1139cc43b39fad1108463d1f7681d82ce2
-> > change-id: 20261215-isi_discard_buffer-61ba310a3766
+ drivers/net/ieee802154/cc2520.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
+diff --git a/drivers/net/ieee802154/cc2520.c b/drivers/net/ieee802154/cc2520.c
+index 6d1e24b..49b7017 100644
+--- a/drivers/net/ieee802154/cc2520.c
++++ b/drivers/net/ieee802154/cc2520.c
+@@ -1153,7 +1153,7 @@ static int cc2520_probe(struct spi_device *spi)
+ 	return 0;
+ 
+ err_hw_init:
+-	flush_work(&priv->fifop_irqwork);
++	disable_work_sync(&priv->fifop_irqwork);
+ 	mutex_destroy(&priv->buffer_mutex);
+ 	return ret;
+ }
+base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
 -- 
-Regards,
+2.53.0
 
-Laurent Pinchart
