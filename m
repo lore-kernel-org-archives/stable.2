@@ -1,58 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798663524;
-	b=ousNBiybPXB/UgkLTQHR+8rYWTGfIEereSElTmfJzyAGpH9cG7NZgej1jPW8BNzjK1XX
-	 ObifU4FIEgMIE3JqK1ntowlZCYHFxbBs/UIE7xFj1kqk7VVFn28yaE/5ggmc+z4cpZd+w
-	 DcsbO+PKlYpF+G5Ce3J2NDtEIIZ3KH1dS+mvBNHEWv09yvEKS+N9/3lJR9TXM0TETup3m
-	 mPC07rqtK/579v82507H676T6EGIdZMm9jAqbdpiHHBsIoloXxBJWT94wsLS5yF3xAyFR
-	 pwLIrxgNWFcuNUr66HfVjn+eCWtPdVGqXIFTSHrqw5sPDJzJUJYxzXxhpZozaTNHYZw==
+	t=1798663526;
+	b=MlpMzk7EBKe6bPuBFAIzlYfWuYZMN4tl39FzZRIgHfz81tKDO7QXtRHQyEoNVtEIRfdP
+	 BVDIPlsTgxw7NhihABD+BJhOqxFfGSpJkIHV9ntmvRfNm/h/6/DZMba5n/1WmxWdRIHls
+	 DXNDMsgoihOei6julZ3Y1HvjNspODuEn1noCuDU8Zm+1VNLt4bV13VPl8UUsYeQzN7Vq3
+	 sr9Wm8RUfvZeOXwqz4MybrT84GylhRyIJK+NVRmWY896lLv03PBZanjUPSyz8UN+HOmej
+	 93jd3WCrlO+jH7zN96ZTbUZ2lwycmiCbqNglHbUePj/q6U8mJ77atowAQvBJTC6N4Ug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798663524;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798663526;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=kFmmGmRFEdMdMnzNjBAobKXMPsEmb5/XM3/AbtCi644=;
-	b=wgyjlYIRlzVyfG5sKLDuQ2hil7UW9yd30RkUOOfeWNLUJ4518cRyhli2SHYjPpEbjvWV
-	 p5GwPmp7SUD36zYsTaffs+vibHCha5rMohFTvZ9/N08oHM0R+nXSZwg7ssCGeS7uVm2wO
-	 aDUTct3u+Zwnd9lvSxLOu6gywNlnLSAazidFdzS2PhCkI8LfN/tmqKntjM0vA9GHgP4JM
-	 aMBbhNPGP5/OMW0wLcD1MPXBGhzGxbxyve52qUamltZ1R3l/6HTZHM5DhHrteqg0lHPLF
-	 ujY2yA2lP1QRCoHSMWTto7gNa3tUgPK0/skXVTBUa8dRwthYoeoOeXIsNxCvoXNOd0Q==
+	bh=JNyiJ+AuoihuK/ORsbDmrJkRudJjTpAnNL5B8hQ4egA=;
+	b=Z5HdtR/L3qgMvJW7G06XdZMhhKEeDmHTZu/4YE7Dm/G+mWqyWcY0xeTKQYKMNLLHnmXW
+	 lSg202PpqTHv1RDgTNjLXgK2DwDQ609O18cavMd28Br2+7lw2KseXzGNdpxkaQl+qje7Q
+	 9PjfuOJUhJgMjsxNvjMkzYMbu/Mo7NnQQZds26F0pfEHkBI+6ATkxLgT/YlX5Dcjmly6r
+	 ztoOjY0ZMA0b6rGC7KXulH0/ymCqfTM1kIBM257vPxSFErYRqOGzy4bsoGAe2XWm+xwVZ
+	 SJ+g44xRANLnr23kL6EO+PcQ5PJGvNVYU5C05oxwIoENkvzpTKOcj2NE0ZdVsZczUYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Mg2/GXS+";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="KI/E5GbY";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85CCB606A68C
-	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 20:45:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EF2B606A688;
+	Wed, 30 Dec 2026 20:45:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mg2/GXS+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 970271F000DB;
-	Wed, 30 Dec 2026 20:45:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KI/E5GbY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5AA81F000DB;
+	Wed, 30 Dec 2026 20:45:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798663524;
-	bh=kFmmGmRFEdMdMnzNjBAobKXMPsEmb5/XM3/AbtCi644=;
+	s=k20260515; t=1798663526;
+	bh=JNyiJ+AuoihuK/ORsbDmrJkRudJjTpAnNL5B8hQ4egA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Mg2/GXS+ONN2kMcjwIatYuOvpoTbKgbAJUjY6Rb1MrWEL9qfUx8+I9ondBUtcAyuW
-	 0ENLR32kRZn/NHyI3OFix05Z3cw2BU51zAvJW2tIHP7pIVYBaI8qu1MJDJ+awAdAYE
-	 OLtHqowuSrSW+zeB28yRf627B+lVwdkB9ks9yk8jcJhmtKMbgpt1KCC24vy76ym0nL
-	 qIjrpEaEd75tpzolcvOw6NOPdH8Ok8IA4OYRdFKHZmlqklAafcXLoWqXcxoq68oct4
-	 l9oQL38Z+eMI4hUQrrz8Y6brOK32sjh/zQq7tbLtIZYfUM9GLj1tI1DMehPvjeT3oV
-	 U/qiNeeFu6cJQ==
+	b=KI/E5GbYn9vgLxwOvZZxEGc0Niq9Hh3pgbg3ZZuNYVZY04TmaPHAw94lL2kiY8vqY
+	 x/QgYhlM4XBJHtVWxn19BTZ/wI7QZNwagB94vFCRuaRIiaeQW72EiwV63+a9g7cFWj
+	 eTpvWeUlJMGC/5fv2HQ7oxrmuQtIfztTcRDdffoB+Kc9H66mqm2QhJJkbsyEV2AjLh
+	 dB5Er6Dl3ZFDLmnWKMfDXSkExJPPRC03po53zKbuzeBdHsNUMYru2njcqWw0SfwV3d
+	 UGrIPknkQBzjlH4xw0HU6joIWx41VSsMyxIYKY0+O+aJUt3TfAHjL2ETbA4lQTvxM0
+	 OIV/o7qj2QIeQ==
 From: Sasha Levin <sashal@kernel.org>
-To: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
-	stable@vger.kernel.org,
-	gregkh@linuxfoundation.org
+To: Jay Wang <wanjay@amazon.com>,
+	stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Willem de Bruijn <willemb@google.com>
-Subject: Re: [PATCH 6.6.y] tcp: Use icsk_bind_hash->l3mdev in __inet_bhash2_update_saddr() and __inet_inherit_port().
-Date: Wed, 30 Dec 2026 15:44:51 -0500
-Message-ID: <2026-12-30-1-daily-reply-0019@kernel.org>
+	Jason Gunthorpe <jgg@nvidia.com>,
+	Will Deacon <will@kernel.org>,
+	Mostafa Saleh <smostafa@google.com>,
+	Pranjal Shrivastava <praan@google.com>,
+	Nicolin Chen <nicolinc@nvidia.com>,
+	Vijayanand Jitta <vijayanand.jitta@oss.qualcomm.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Joerg Roedel <joro@8bytes.org>,
+	Jean-Philippe Brucker <jpb@kernel.org>,
+	iommu@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 6.18.y] iommu/arm-smmu-v3: Handle ARM erratum for CONT under invalidation with SVA
+Date: Wed, 30 Dec 2026 15:44:52 -0500
+Message-ID: <2026-12-30-1-daily-reply-0020@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261229120302.805316-2-matttbe@kernel.org>
-References: <20261229120302.805316-2-matttbe@kernel.org>
+In-Reply-To: <20261229223028.15486-1-wanjay@amazon.com>
+References: <20261229223028.15486-1-wanjay@amazon.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,10 +72,10 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 29, 2026 at 01:03:03PM +0100, Matthieu Baerts wrote:
-> commit c104c8e6afc39691823f37d5f4ab3fd6fa5a7b9b upstream.
+On Tue, Dec 29, 2026 at 10:30:28PM +0000, Jay Wang wrote:
+> [ Upstream commit 84c6089a365ff5547f9ea30cb407dc5fe3124fd3 ]
 
-Queued for 6.6 and 6.1, thanks.
+Queued for 6.18, thanks.
 
 -- 
 Thanks,
