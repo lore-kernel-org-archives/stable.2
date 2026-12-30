@@ -1,49 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798659608;
-	b=IGqJTfX35DNoCE00Wg7ZF6c37uVQ/QL9EjBu9NJZ+DxPfUpunwVrFszanLedBFXeik4l
-	 kr/LMWxLwlN5F5boAi0rxR7taoYsb2lg0Ob1rDcAB5OpIleW8TzuPo05i19QDyxfNHECH
-	 W/uSOgPRVMmwYQxdoP64qNGWkt8MSVJ85I3Qh9YWsj1ff+GxD1l9ZdiG1ujNP59xv73GT
-	 fdAb2pSfQCG07wD7O1mQU7ErG0IE8qK0Wjo2+Zz6pZLXIwBIE1nMKY+wiZYGmElXHq7Zy
-	 iZAxlpiozIrjiL9rtbsHe8gKs6k2Yb4NhKmcsTMEeIL+nBv+0xXhxm17BQlhY1R11/Q==
+	t=1798659877;
+	b=kxua3zWhXf1oSSzXG9F+2hHPrDK6EE09UuJKQ/shjcZ1bmVwmROEl8IHuVrt2kx14y4i
+	 xBEDXag5/7TRswBkJXNWy+Lpi4HtLgbn9I6xt3/X3czIzQpMsDWrwiMpWcMYhpCDyqsEh
+	 FLAeDM6x4uUQFOuGMpsunU1S60HMmQmpQ64C88yJMct0n6iiTA6ChaCqP8M7Y/Yrctw9L
+	 LW7KlXv8YQB5FhiAdqQHtACxiajl3Yb06Tjpsurft2CvCXkkCQO/jGlxOmGo6VP1giOky
+	 JpUM/Km+IaJVVJYe+GMGOzUJYPOzTefPchpSP0P5oOsZ3yXxH9txoBbKhDNvu7KnZvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798659608;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=KuD2ZF0nXzBHyWYhiqIPQzaINCXXWBokZiEZLSssAOM=;
-	b=MGnOcYTQj/Gpaan7P3ZInWeURNlEupyN68YWJNFBxbs2GFBijESVTEit87WfI3qrsw8U
-	 64+mZfpy2ZXphxw+iPpqo896kmQJVItKz/lLlJsiQmQSkYaUFQfqGWE3As7IGeeYlZHAc
-	 PFLVCYGwnjacVgaGe6MNtcYcCKnbfLPinavdsdsDAtfvpSI26l1kL0+603u5g/J1dhr3z
-	 ZL9oI2UmYA2RFXXO3+ePy69u4THuAbZqtot/MO9K8e4rzqnAVX55zTNfdpVwjHzDAW9r9
-	 qViCBf6lI9Fy/CEA/DycOjRaQPjXfGoTcBJ0hgIXHittXUn0RBHQPyBL7LJHuhDw9NA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798659877;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=w+oWO0e2hQL7FZwWNxHFpPtatqWV2t+1WuCHPldSIXw=;
+	b=3j5P8dKx+f8iTqdK/orRGZRuayDiE7qNq35vw/J66AsZnCkRWWJrPo9xkjcb2VGGNsqE
+	 ywgvMaOFwW5Sx7txGrfTJfCSXUh6xD1rLhsy4uKinvJqceal217h/mO02QDnu/At+LFBd
+	 hEHcVUK0j7u0YKqyRq5NsmFcApX/Ox+MNkap6cFPf8zG08JoQlbtnlpkQn8RNPDyePWP9
+	 McZypUTMaKnCczMFnnP9FXEgJQbWbxy/lLiNBZybrV+p9RiKycaSfLjIDrtFBPvduE+2v
+	 CepkZtLPiiu+GL99MeYByoC6C17QhCuDaZSA9d4H0QqNRTgNfWOXlv817/TRSyaXojA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="mvA/6u03";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ASatFOi5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F0CC606A68C;
-	Wed, 30 Dec 2026 19:40:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 09C3D606A691;
+	Wed, 30 Dec 2026 19:44:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mvA/6u03
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 06AF31F000DC;
-	Wed, 30 Dec 2026 19:40:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ASatFOi5
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 57C091F000DC;
+	Wed, 30 Dec 2026 19:44:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798659608;
-	bh=KuD2ZF0nXzBHyWYhiqIPQzaINCXXWBokZiEZLSssAOM=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=mvA/6u03FOkAJSkdVrAOvk/iFTozeDtrAI+6Qb71tubrY+FonX8l6nMzVBGB2i6mg
-	 edGCuTXwgHq9UkEsLriv5IsN3Q7Tg/F1i7hk2AJMGWcLCWvXY2wWd7ABTUQqfO92J7
-	 OjvWoxjbLtqkKMEfmUdThJUh9UdRjbuFgIt/cXOeUyIbHdR8nbb9ICz65SbqK2WOip
-	 mAKdpUW5EhiJNKYiSc/1U+BGitkOnVggC7e5OmYFLwqyeK3N1oWr9NuNU20hZak7Qx
-	 CtVSE3xYQrvoY0rbmD8DmtO0SD3hw6c0rMQ3j8AbwhTtAKsU9lHWtW9QDKnA99mdm5
-	 yo+vAyl6zUFgQ==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id F3CF2380820F;
-	Wed, 30 Dec 2026 19:40:07 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1798659876;
+	bh=w+oWO0e2hQL7FZwWNxHFpPtatqWV2t+1WuCHPldSIXw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ASatFOi59zrnCsrZrwQWBWqBnzy7q6ZWhdGwb9IfM5Xvwq8uNjNb5HhwrPcQAGhpU
+	 6FMgY2lgFuXzJiAOtKcpbJuwFlwtZXQ92t0OjnFo2xi7DfG0azapOmM3F3lQy1ps+J
+	 KMeREfEwP6yu9kVvsaTAWl2u+f3XuaaiEHIGw5Oe/nadPrLKI6jW637/6zknrlczdh
+	 MdSaKlZqdjWEoFhSrrZ5oFv5L51wR2gtroT5Vr+hreBxnBlVvvIEmyou1kgFFP6013
+	 Szxgg9dz6OGOEOWvc2eVK1fKYpp9yvhlwd4jY1fQiNOKwxTc42RITAvwoHY3Outxw5
+	 hygm1zcN+p27g==
+Date: Wed, 30 Dec 2026 21:44:32 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Lee Seong Hyeon <ihopenre@gmail.com>
+Cc: dhowells@redhat.com, paul@paul-moore.com, jmorris@namei.org,
+	serge@hallyn.com, keyrings@vger.kernel.org,
+	linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2 0/2] KEYS: limit the work done by nested keyring
+ searches
+Message-ID: <azVfIO__RvatexPj@kernel.org>
+References: <20261230131743.1916-1-ihopenre@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,42 +59,26 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] net: dpaa: Do not release a channel that was never
- allocated
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179865960653.3652058.1100630409420862696.git-patchwork-notify@kernel.org>
-Date: Wed, 30 Dec 2026 19:40:06 +0000
-References: <20261227201614.42268-1-pepe.schlehofer@gmail.com>
-In-Reply-To: <20261227201614.42268-1-pepe.schlehofer@gmail.com>
-To: Josef Schlehofer <pepe.schlehofer@gmail.com>
-Cc: madalin.bucur@nxp.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261230131743.1916-1-ihopenre@gmail.com>
 
-Hello:
-
-This patch was applied to netdev/net.git (main)
-by Jakub Kicinski <kuba@kernel.org>:
-
-On Sun, 27 Dec 2026 21:16:14 +0100 you wrote:
-> The driver releases its pool channel when the module is removed. It gets
-> the channel in the probe function, so on a machine without DPAA there is
-> none. qman_release_pool() then uses a portal that was never set up, and
-> the kernel crashes on a NULL pointer in qman_query_fq_np().
+On Wed, Dec 30, 2026 at 08:17:41PM +0700, Lee Seong Hyeon wrote:
+> A search through nested keyrings has no limit on the total work, so an
+> unprivileged user can keep a CPU busy in the kernel for tens of seconds
+> with a single system call. Patch 1 adds a limit to the search. Patch 2
+> applies it to /proc/keys, which searches once per key with
+> key_serial_lock held.
 > 
-> Release the channel only if there is one. Tested in QEMU (arm64 virt).
+> Tested in a VM on top of ec4bfec84a86, also with PROVE_LOCKING and
+> PROVE_RCU. Finding a key six keyrings deep and in the last of 150 sibling
+> keyrings, searching for a missing key, refusing a cycle and listing nested
+> keys in /proc/keys work as before.
 > 
-> [...]
+> An AI assistant was used to find the problem and to write the patches, the
+> descriptions and the tests. A reproducer is available to the maintainers
+> on request.
 
-Here is the summary with links:
-  - [net] net: dpaa: Do not release a channel that was never allocated
-    https://git.kernel.org/netdev/net/c/38bfd3d78fa5
+It is available for anyone on LLM prompt request.
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+Br, Jarkko
