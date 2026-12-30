@@ -1,60 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798614322;
-	b=4PRArU4y7p/XSqLOlTd4OYOVhL80wa8LG7m3i4HNH4PEdP8hjuKVUPkaNsK4pl8DGEff
-	 ngq0Yv7NjowrYz6qXlliA5avD8bng2gyyCALqPFFnQEDuXYgfd4j2QP285PH0TWY0c+Qy
-	 Ki0qtIBv+P5+PF3KKi8mLQfwdNT9e8y6bcIEF5ae2EIf1eIQSjp1R3XgyUL418Dh2eyWN
-	 NuxXtV0rwqhFptuhoKkEuBfgv7D9oLgaXnmIUCtofoaGEQW/RGkSuHk/j5bh/x7S5Iq/D
-	 kOcH5KynlWa2qyrUHOJKtSZTaJrDlzRwlhpvSrDuI3ET9RRkj7PSsEgW24dAhwQISWg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798614322;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=QtJITUolQ8iCOr6SeF6kiVboDU5d1wjuwDlAH8zDLbg=;
-	b=LksY0MIca4aGWg6dGt1qHwFeDNmkBfZWMTkMLpOBtrbDgpziRyRKpGJmD+pgflc4WUxh
-	 34YhKqcaVpfMfkeE4cA09fs8smZfzN6eCHTWFTQJH8J38pn5Ts+3SfbbOMrH39GXRH/fQ
-	 XekK5+DKq0Qcmx8Yr70RJr/UXmOzKEBQJPZLExFh7FUQnnNBlyGTKIfJ0lT9u8mD39JRf
-	 pbYTXMgMo3RMSxLi0v5Qz4ORpUboeSnYbyIlPDkoHRxf+zCuwn2AbUzf4VGFlHCvgoPAi
-	 ycLkC1F7KRzmUomVGBHFSLycC1aOUG/ulxAeCN8Jfi1D00ir8bcoS20Ig0xlYDNEUWQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Tf6PY8iY;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798614390;
+	b=e9as7krVFy6CUZeMbLyPmy+U8TZFQbYHOG0/D3H168O7cn14QUwHAtCRcsz46UpQdIw8
+	 uAsJL2r//dZVczOCNR/Locj22ziXEoqDORYD4HG9wrtTzonjCu82FN1QySoMmZFHumGo7
+	 V6Ca521RkUnytv4iFNko4V6tbsqH6YsFJL7Ojcis5e3lPB4QmZ2gLlB0YSkCHrKjdOooc
+	 YkXloKwCpc1pfcXow8uk3wAvJxV7sWhKDFTqh/7MjAPW7wIDSByHYibWB+Qg1ZnggGt3t
+	 my/KQ/ExniP06RsGA4MfoMNNCwIn7YDPXvQpFkSYUCDdB57e98NfJQnoJFZA5+8pWhQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798614390;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=I7lwoM0pPDetCNKLQxqeHbOoaiQCz3Jj5JrJM/ixpFg=;
+	b=1QFHQtmdTQFDeK5f+WMVQog+p4honEVWRLlnI/h1Hkha04ee/o/G4dXkCMnQ/Gr5hBsO
+	 Dj/FHwvCMwLhkais8LybFtgvWF95SrNzTqYDkFsogfQiavdpxDHmXA4tDrm5be9DLuhun
+	 i+JDe6WzMvuF/rI/LrUnWK80dSv61lUkS9kMUIW5LIabeeKSGzNIrRdW1zAN6L5P4Zocs
+	 deHn118p1FETTx7IoAz2U3R/9IdCEyUEufZJgmoe/6aPVVBYfHX6KijSyskQ7wQ4xjtcd
+	 60u87Vv68Z2vd/pm9r1155ZeqMNm7AXdtL5SvBJIPOXs1bKZkHGtk6ooqIwz0wqVeKw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eqwY8Ocq;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2A1A606A31F;
+	Wed, 30 Dec 2026 07:06:30 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eqwY8Ocq
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798614390;
+	b=CIbgUYfa0QpJLOgxJihidxhKVaG8gzrNTUzbqhF06EAhTrqSDGeIZ3h2B0SR6m1Oqtbr
+	 8YeCvi+7mUOzL+p+2cmaEjA1QTseNS5xxPter+G0JD3eucxGMb2Y0TJJ9ak6yKI06dffh
+	 rTgEFGtyHcuAqR6TeoVk68PeQrXLC32NPAqaqaveieAVy5l+A8rdwUNYJ+IrQVEkzbl2q
+	 4Hf1TePfNGm16ClVo56BqtDX4wkyWz7jZbE87kx0khyCTvIagQhnGhTjhhf/8QDasGlw8
+	 XHulf0L+PJnv5m7jQOLXZPg1JbDHDtU2GDRweq2K0Gm2D0CMNJ/SvSRzahlwFUa2zXA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798614390;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=I7lwoM0pPDetCNKLQxqeHbOoaiQCz3Jj5JrJM/ixpFg=;
+	b=n/fZ9meEeUHrg6XC9IEVNYlRCAspLxXYvN4755uICcqOxzuyaHTnNrVsoYlM7h57Nt8G
+	 y7u4ftTxmEFF/LCRw3iSwAKEaZ8td7v2eU5VHqBE4WvjBnJrHAyc60p1MQTm+irdGFSdg
+	 N3xqkecBixGr1L7AIBWKquEks5G84ELMhVsdY6kGArKa3znSL6IfvMyGUYnLDp46fXQ6l
+	 lPmo690Y2vEN9+tXqOditF8Ui1tx9aEjzUHLtEmbxyvqjAi/L6Y0nuA/bcvXXAs0krOBA
+	 CzlnrcJBYgzL3Ior5YOqgIA7U8oE6ZE921M2yWWWJTVCd70vJ1bqB75v238aODothwg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FB67606A31F;
-	Wed, 30 Dec 2026 07:05:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FB67606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Tf6PY8iY
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Qt
-	JITUolQ8iCOr6SeF6kiVboDU5d1wjuwDlAH8zDLbg=; b=Tf6PY8iYkkYXUmMr/f
-	fc2JaNlV0MpKefD9xXp4YNxQ78aN2S36eytqOuj4hDon/vjad+GjdUTTK8Da/6ph
-	yCQ6i4t3qAbgoLoPmHz1W7mFW/eFcZTeIXQPNQNmFVIuYuFccslqKoB89r69pXOZ
-	2MwhIeueJoc3ewckMDL3TcBx8=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wDHpREhrTRrZzdNSQ--.1911S2;
-	Wed, 30 Dec 2026 15:05:06 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Jason Gunthorpe <jgg@ziepe.ca>,
-	Leon Romanovsky <leon@kernel.org>,
-	Michael Bommarito <michael.bommarito@gmail.com>,
-	Jiale Yao <yaojiale02@163.com>,
-	Li RongQing <lirongqing@baidu.com>
-Cc: linux-rdma@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] RDMA/mad: Reserve hi_tid with XA_ZERO_ENTRY before registering
-Date: Wed, 30 Dec 2026 15:05:04 +0800
-Message-ID: <20261230070504.2571168-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
+	by smtp.kernel.org (Postfix) with ESMTPS id D73A91F000D9;
+	Wed, 30 Dec 2026 07:06:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798614390;
+	bh=I7lwoM0pPDetCNKLQxqeHbOoaiQCz3Jj5JrJM/ixpFg=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=eqwY8OcqODQ+pCED/9XwerKi8Y2IUFgwE5WOwu0YV7YNc79JzSYiQb4b0fl+XYw81
+	 Fpu1DVuLkGGQHYmgFl4/pDgyzR11R+0YwBeuoA94hAXwZq3o1OnzSCK1W7K7lYJSun
+	 whJwB92G+w0KixqkKWwv8NPDkmI2usGuqrEsdhhZfAprxzVTRp8J1Vgac0Kc2xO18M
+	 7PlFvxC0EkeoJP6FAPNCH7JiKMAb3k4KL6RdAWzleZEIMYY1zbkHTYgI+OeRPFNAfC
+	 daanICpeRpUB6krr0eeyOyRpJ6Q7qV+qZxihQJnzaGvyD9i0IDb2UXShJEtLB+YtzA
+	 vRMELU2Y6ZC/A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3E2AF58A1D;
+	Wed, 30 Dec 2026 07:06:29 +0000 (UTC)
+From: Anh Nguyen Hoang via B4 Relay <devnull+anhnh.4work.gmail.com@kernel.org>
+Date: Wed, 30 Dec 2026 14:06:29 +0700
+Subject: [PATCH] usb: cdnsp: Fix mixed up num_sgs and num_mapped_sgs
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,69 +82,115 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDHpREhrTRrZzdNSQ--.1911S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7WFWrKw1UCr1Dur1fGrW3Jrb_yoW8tw47pr
-	WUJa4UtFyDJa1Sva1DAw1DZrySya4xWay8ZFW8Kw1IkFsIvr1xKrWDKFyavFyakry8ZF4q
-	vryUKw4kuay7CaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UQNVkUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7gJbq2s0rSIqzgAA3o
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261230-kbug-l1231-v1-1-ae19bb1be64b@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAHStNGsC/yXMQQ5AMBCF4avIrDVpS2hcRSyKKYOUtCoScXfF7
+ n2L91/g0RF6qJILHB7kabURIk2gG7UdkFEfDZLLQsiMs7kNA1viFCxXmpteS1WUCPGwOTR0frG
+ 6+e1DO2G3vwW47wc1M79hbgAAAA==
+X-Change-ID: 20261230-kbug-l1231-48a0fda2867e
+To: Pawel Laszczak <pawell@cadence.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Peter Chen <peter.chen@kernel.org>, Roger Quadros <rogerq@kernel.org>, 
+ linux-usb@vger.kernel.org, stable@vger.kernel.org, 
+ Anh Nguyen Hoang <anhnh.4work@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798614388; l=3306;
+ i=anhnh.4work@gmail.com; s=20261210; h=from:subject:message-id;
+ bh=P+m3JOnYzN91Rd80cFUDfxpFGeHQMfwoj6NBhLE7Hto=;
+ b=+He/pKwOamr88uwYlwS5j0fOJVVaLZDzSaqxpPzN/DErdJG7PuiVv81+PuPfdQPqbmlnl/YeH
+ VQ00163ykIBB2agSlqNStjFhbSmOH/C0sqFTX9LHz0qRR99D316l4G/
+X-Developer-Key: i=anhnh.4work@gmail.com; a=ed25519;
+ pk=qep3A1lIz9kbrRbJzMKJBUqwrN9O7QoQUSno6aVko3g=
+X-Endpoint-Received: by B4 Relay for anhnh.4work@gmail.com/20261210 with
+ auth_id=1820
+X-Original-From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+Reply-To: anhnh.4work@gmail.com
+Content-Transfer-Encoding: 7bit
 
-ib_register_mad_agent() publishes mad_agent_priv in ib_mad_clients via
-xa_alloc_cyclic() before registering mad_reg_req under
-port_priv->reg_lock. If add_nonoui_reg_req() or add_oui_reg_req()
-fails, error6 calls xa_erase() and frees mad_agent_priv immediately
-without waiting for existing references or an RCU grace period.
+From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
 
-A concurrent response MAD with a matching hi_tid can look up that entry
-in find_mad_agent() under rcu_read_lock(). It then bumps the refcount
-from 1 to 2 and dereferences freed memory in ib_mad_complete_recv()
-(use-after-free).
+The queue functions walk the DMA addresses of an sg request for num_sgs
+entries. When the IOMMU merges entries, they step past the last mapped
+one, run off the end of the list and dereference a NULL pointer.
+cdnsp_align_td() has the opposite problem: it copies from the CPU side
+of the list with num_mapped_sgs, stops early and sends stale bounce
+buffer data to the host.
 
-Reserve the hi_tid slot with XA_ZERO_ENTRY so xa_load() returns NULL
-until registration succeeds. Publish mad_agent_priv via xa_store()
-after dropping port_priv->reg_lock. The slot already exists, so
-xa_store() with gfp 0 cannot fail.
+Use num_mapped_sgs for the DMA side and num_sgs for the copy.
 
-Found by LLM-assisted static analysis.
-Compile-tested only on x86_64; not tested on real hardware.
+Found by a static analysis tool.
 
-Fixes: 9a41e38a467c ("IB/mad: Use IDR for agent IDs")
+Fixes: 3d82904559f4 ("usb: cdnsp: cdns3 Add main part of Cadence USBSSP DRD Driver")
+Fixes: 82b0417e4bfc ("usb: cdnsp: : add scatter gather support for ISOC endpoint")
 Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
+Signed-off-by: Anh Nguyen Hoang <anhnh.4work@gmail.com>
 ---
- drivers/infiniband/core/mad.c |    9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+Reproduced in an x86_64 QEMU VM with KASAN behind the emulated Intel
+IOMMU, using test code as the controller and no Cadence hardware. Merged
+lists gave stale bounce data on an IN request and a null-ptr-deref in
+cdnsp_queue_bulk_tx() and cdnsp_queue_isoc_tx(). All three pass now.
 
-diff --git a/drivers/infiniband/core/mad.c b/drivers/infiniband/core/mad.c
-index 8124e0b5a87d..6c8731a1c136 100644
---- a/drivers/infiniband/core/mad.c
-+++ b/drivers/infiniband/core/mad.c
-@@ -437,7 +437,7 @@ struct ib_mad_agent *ib_register_mad_agent(struct ib_device *device,
- 	 * function generated the MAD, so we must avoid using it.
- 	 */
- 	ret2 = xa_alloc_cyclic(&ib_mad_clients, &mad_agent_priv->agent.hi_tid,
--			mad_agent_priv, XA_LIMIT(0, (1 << 24) - 1),
-+			XA_ZERO_ENTRY, XA_LIMIT(0, (1 << 24) - 1),
- 			&ib_mad_client_next, GFP_KERNEL);
- 	if (ret2 < 0) {
- 		ret = ERR_PTR(ret2);
-@@ -487,6 +487,13 @@ struct ib_mad_agent *ib_register_mad_agent(struct ib_device *device,
- 	}
- 	spin_unlock_irq(&port_priv->reg_lock);
+This patch was drafted with AI assistance (Claude, claude-opus-5-6).
+
+Testing:
+- Compile-tested on x86_64 (allmodconfig, W=1):
+  drivers/usb/cdns3/cdnsp-ring.o; no new warnings.
+- checkpatch.pl --strict: no errors or warnings.
+---
+ drivers/usb/cdns3/cdnsp-ring.c | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/usb/cdns3/cdnsp-ring.c b/drivers/usb/cdns3/cdnsp-ring.c
+index 715658c981ff..f6fac5aee8fd 100644
+--- a/drivers/usb/cdns3/cdnsp-ring.c
++++ b/drivers/usb/cdns3/cdnsp-ring.c
+@@ -1732,7 +1732,7 @@ static unsigned int count_sg_trbs_needed(struct cdnsp_request *preq)
  
-+	/*
-+	 * hi_tid was reserved with XA_ZERO_ENTRY above, so replacing it
-+	 * cannot allocate or fail.
-+	 */
-+	xa_store(&ib_mad_clients, mad_agent_priv->agent.hi_tid,
-+		 mad_agent_priv, 0);
-+
- 	trace_ib_mad_create_agent(mad_agent_priv);
- 	return &mad_agent_priv->agent;
- error6:
+ 	full_len = preq->request.length;
+ 
+-	for_each_sg(preq->request.sg, sg, preq->request.num_sgs, i) {
++	for_each_sg(preq->request.sg, sg, preq->request.num_mapped_sgs, i) {
+ 		len = sg_dma_len(sg);
+ 		num_trbs += cdnsp_count_trbs(sg_dma_address(sg), len);
+ 		len = min(len, full_len);
+@@ -1834,7 +1834,7 @@ static int cdnsp_align_td(struct cdnsp_device *pdev,
+ 	/* Create a max max_pkt sized bounce buffer pointed to by last trb. */
+ 	if (preq->direction) {
+ 		sg_pcopy_to_buffer(preq->request.sg,
+-				   preq->request.num_mapped_sgs,
++				   preq->request.num_sgs,
+ 				   seg->bounce_buf, new_buff_len, enqd_len);
+ 		seg->bounce_dma = dma_map_single(dev, seg->bounce_buf,
+ 						 max_pkt, DMA_TO_DEVICE);
+@@ -1887,8 +1887,8 @@ int cdnsp_queue_bulk_tx(struct cdnsp_device *pdev, struct cdnsp_request *preq)
+ 
+ 	full_len = preq->request.length;
+ 
+-	if (preq->request.num_sgs) {
+-		num_sgs = preq->request.num_sgs;
++	if (preq->request.num_mapped_sgs) {
++		num_sgs = preq->request.num_mapped_sgs;
+ 		sg = preq->request.sg;
+ 		addr = (u64)sg_dma_address(sg);
+ 		block_len = sg_dma_len(sg);
+@@ -2242,8 +2242,8 @@ int cdnsp_queue_isoc_tx(struct cdnsp_device *pdev,
+ 
+ 	td_len = preq->request.length;
+ 
+-	if (preq->request.num_sgs) {
+-		num_sgs = preq->request.num_sgs;
++	if (preq->request.num_mapped_sgs) {
++		num_sgs = preq->request.num_mapped_sgs;
+ 		sg = preq->request.sg;
+ 		addr = (u64)sg_dma_address(sg);
+ 		block_len = sg_dma_len(sg);
 
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
--- 
-2.43.0
+---
+base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+change-id: 20261230-kbug-l1231-48a0fda2867e
+
+Best regards,
+--  
+Anh Nguyen Hoang <anhnh.4work@gmail.com>
+
 
