@@ -1,79 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798635466;
-	b=4pftgG5TAQyvWYexIqo3RfLhCSD8jYZ3iIy5TKVifO0DhwSX3EFlHiTeSbBuj/wKSMNU
-	 5xSO47CZiOjbIzALsleFnwaHMU9sTys8CHIUg/4wZt2dSepWD93awdVl1HduaM7GeGFEm
-	 S1BvEQZBiG9HxxndObm7FArUBE/jTatB0brUWgaVHUMk1CyEKwhMKUU45rJmuoCXQIAbf
-	 88oV4IsKdAkDnMcb3zBFUMnCP6AAxA7sWOcnk3wkuZ8207tS7sZ81m5HFsmxP+N4WtnKQ
-	 L/qCnAW4cz7+gyWsKkNKirD8mHRCJUKcPsQZliZZnnYCOmgtiz0a2e3151vAw31RHRA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798635466;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=rbe+8sdn7k9uZZnkL6LMpuePW6/cUnDOiiDjMyqT+7o=;
-	b=Y9PJFj4iEAB3y0oqlv5+5DR39asYLyqn4AXYVzlOR9xTFMfOCXXZ0IV9Eqo68qD1I8U0
-	 8u2UaaxRsA1Q/TiGISE8A/s8a9+vI5Csxc1nuT2Lnq2BwSw5MFPRwC8URRzzQOY+GWJdF
-	 BUA6JFzvl9KvJOAZVoNK2wYwZtZO0lfw7I0rW8Wj+BWsdwYMMhvXfU/XIYL0X821+a9ib
-	 brtYIK5StCv1B4tRTO8pepZ6mymE20adldQQpQ3TfYqPI09C9aDThNRIsEbk0d4nRHqqg
-	 1n2vlHgiSF4ZziP45xkcDJNOCrF6qA1Mi9+2Xm8tFKTaaW7ztEykobagpC+22rujhQg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fFfG/f5F";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.154
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798635472;
+	b=t73j+R2aFFPPCQsdFrCI2YobDH9my5Hlw9Nw5cC1gZ5oN7FlPmOHB/Nyl0Rs5T1Giit3
+	 WuhYT5HLrLNY8e3CScl787iF/wDtpSCLF5o9laGBPEM4yteRnRYmDuxT+m7fVIJ+DRiBg
+	 Ro7LRxeqYveBw+LsK4lT5c4+RwVB1fZyjPbA7IlyJ0OdhEd1l588vM6KTjbnQEUVb3oYt
+	 Wx5BtByy+aKi1lqiPkceIzbHnCHAiTPTwhCbJYf9v6ifkJ1I0Wdd30jNhhkumGLRXhuvc
+	 GI0rurkHYlL96HRaUucNwma7J/551IY6AJhv0ee0Rjzuw1S+Kn00MYJg6dEXZkeUCvw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798635472;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=plB/qw894KbN23y1882rpniqs2UpPBZxwxUwqLtKZO8=;
+	b=2lga0unGm7CxnOrJffoeG51M2+g/mLhuUIm/Wkm+t24TyQBI/08anlSB85SGKSUyfEHs
+	 ivm5yYLaeQAFQR1ImuNWuKLEwtUrINDWlRzeyuhEKWlChLu3bkrKkqwxsM9hbo3zuHAYF
+	 IJiGYJTFjGh0ckF14f8Sz+sUqGh5z/K7N53AMoIJjtgax/TzN+zyai/sIma7RYWDlxJd8
+	 2QMtZKlEKr/OOxX4XAcw6CpnwxUW0YyO3Anq5n4PB6HSTMxCsX77NXpl6GNiDvveQY5e1
+	 lM35cmXUlpUyFbWqaSZRWCd+uSCQWJSDYFNwFnNB/Tg3Skldd0Y1Mz7PaBD8zWGqm7g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wcmd8EIk;
+	arc=none smtp.remote-ip=91.218.175.154
+Received: from out-154.mta0.migadu.com (out-154.mta0.migadu.com [91.218.175.154])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BD0E606A31F;
-	Wed, 30 Dec 2026 12:57:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8197A606A68C
+	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 12:57:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8197A606A68C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fFfG/f5F
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798635466;
-	b=FBnkgF5YX76V3yUCjq+JpO9KxSI3akRfS1J7Ib3HQSHB3ETMEOw/WL6m174PdD7CjajG
-	 /vkUf50jP6D6C6g5s72k3nMNKz9v9CkfjpwzoTWo8MeQhaqxlkR5SopMqg18q+ItpY1Wz
-	 K4ukhVe7+AzD+3a7SEzwqRB/zTl8fOIesvmwGA237a794+nJ6UdaR3JhBuZc/9CytX9cc
-	 V8sPYyBW9XsnOKoBGCuyR2uF/hNecHOsJ1l06/42DM8ngaGw7m7KoJAEzfos22zWDztDP
-	 6gSXhvcV8NJubxJ/IvTcoY9WeKgg3NF1P1KZOPUtpVMShQIl/RA3WVUHhN4slvEB6vQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798635466;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=rbe+8sdn7k9uZZnkL6LMpuePW6/cUnDOiiDjMyqT+7o=;
-	b=B3d/nI0M3jH3/Qc/iuOBL0zmqIuu7I/oWloAHDNWP9lEf1N78H1wsEAUV/e0XLPeMkdv
-	 c086qwgrERwGsImb1elfGLXhHbIykdnaw6DGV5JABmz/3yrYmQLCy6yV5uhkGBEq/Chem
-	 4aJ6XX3x+zLbngOVYkeOWR1333u4NY/1Xzi2NCxNVm99ffWyW/cnXmsyiBA+m0ES3WHlI
-	 UzO5e4+DTuUZV6qH0q9dAa1ESq5TZuybNP46+BG5wiOK/uYW31/kMEZMymtmae76iJl3n
-	 7Hy90Vm3TI9fKHt4bd5gt5HY7d9Hezeg6Lo4k31Up6uIaiy/8fG2Cfa0Wo+B/lgDi+A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DE2641F000D9;
-	Wed, 30 Dec 2026 12:57:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798635466;
-	bh=rbe+8sdn7k9uZZnkL6LMpuePW6/cUnDOiiDjMyqT+7o=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=fFfG/f5FGv/tsXZaE9bACymB2eV3bUk3vf8OGkhdi8I8mFzezo0D8WStCxdKTrZEc
-	 B9cGNDY5sUQvuGxFdWWy0jSeVPZ/4dUP8SCpxo2vzJ06RGZFabZHKMn7kLHNroCCfx
-	 fXSFxKEIxvyqCaTyf9tHmSNNCusUrKI+M1O8xD7rmO6Vr4190xJ5aNLzGaIEV+Ot5q
-	 MHJKfeTgN3KTIRwe42NAQZfpsqDBL169HHOpVrEiIcbCX8rZFv3IAO1fnkPkGEDp4W
-	 4x2gO6uMlXAJysvi03+Mmyt/zfZHGeGst5qB59SjZ89ua/EcF5vS3rQPMXGqxrzYJh
-	 J/HDokRRWBqFQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 721D358B30;
-	Wed, 30 Dec 2026 12:57:45 +0000 (UTC)
-From: Henrique Carvalho via B4 Relay <devnull+haraujo-de-carvalho.tuxcare.com@kernel.org>
-Date: Wed, 30 Dec 2026 13:57:40 +0100
-Subject: [PATCH] NFSv4: remove callback ident when nfs_get_client() loses a
- race
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wcmd8EIk
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=EjkNldOSDj/k1FAjulHtVqfMJPHshw6E9e0t/6ZXWzQ=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798635469; v=1; x=1799240269;
+ b=wcmd8EIkoCTj1tTkjNrFOd5nwmq8iDDSRJRL2GvbQVfAsy4Smiwytd2yW//qaLRYR1ttaGkm
+ 7eCAMOCmXi+REWn3Dzklu+KzhnRP6WRSfb4udZBh0nglJbG1A5K3lIeJlTCUKuJmIy4/rQH5Q9g
+ LY5nCde6o4pgRVgiXDPl4yz0=
+X-Envelope-To: stable@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 981409863c0a337a;
+	Wed, 30 Dec 2026 12:57:49 +0000
+X-Mizu-Trace-ID: 981409863c0a337a
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <986f06d7-e04c-44b7-b526-33bd19e6bd63@linux.dev>
+Date: Wed, 30 Dec 2026 20:57:43 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,98 +58,44 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261230-b4-nfs-cb-ident-v1-1-8da39dae768e@tuxcare.com>
-X-B4-Tracking: v=1; b=H4sIAMT/NGsC/x2MywqAIBAAf0X23EKuPbBfiQ5Wa+3FQiOC8N+Tj
- sMw80LiKJxgUC9EviXJEQroSsGyu7AxyloYqKZOk6lxbjD4hMtcBIcLXU+erHbGcgulOiN7ef7
- jOOX8ASeWn9phAAAA
-X-Change-ID: 20261230-b4-nfs-cb-ident-a72f291a39e5
-To: Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>
-Cc: Benjamin Coddington <bcodding@hammerspace.com>, 
- linux-nfs@vger.kernel.org, stable@vger.kernel.org, 
- Henrique Carvalho <haraujo-de-carvalho@tuxcare.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798635465; l=2485;
- i=haraujo-de-carvalho@tuxcare.com; s=20261230; h=from:subject:message-id;
- bh=FOsIeARUp+N22KgzKZCW4kb7oC/ULm49lVD36e8yBxQ=;
- b=/GtxuNV/qSLAJZwuxzKFHA3GB38hEHzylhsJpEzFIV4HujMtocAIJdSRelX723zXPJXvjeB1m
- eP7iym7FC0fDxuVEsiipDWrCMJ6YfR0qdToxLU/DgF1YVuKPDwxEcSy
-X-Developer-Key: i=haraujo-de-carvalho@tuxcare.com; a=ed25519;
- pk=SCoN19f3P5jbeXhD7SbYFh0LcvsOFO6WM+xJsy/6O5Q=
-X-Endpoint-Received: by B4 Relay for
- haraujo-de-carvalho@tuxcare.com/20261230 with auth_id=2054
-X-Original-From: Henrique Carvalho <haraujo-de-carvalho@tuxcare.com>
-Reply-To: haraujo-de-carvalho@tuxcare.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v2 0/2] ppp: fix two multilink reassembly bugs
+To: James Sawyer <jamessawyer@outlook.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Paul Mackerras <paulus@ozlabs.org>,
+ "linux-ppp@vger.kernel.org" <linux-ppp@vger.kernel.org>,
+ "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+ "stable@vger.kernel.org" <stable@vger.kernel.org>,
+ Sashiko <sashiko-bot@kernel.org>, James Carlson <carlsonj@workingcode.com>
+References: <20261229-ppp-mp-v2-0-1c8347fdf5d7@jamessawyer.co.uk>
+ <8dd363a1-4b85-4033-b9f9-1ef0c0ea76ff@linux.dev>
+ <DU4P194MB2971A02F3E4C46B7C7E57B3EA720A@DU4P194MB2971.EURP194.PROD.OUTLOOK.COM>
+Content-Language: en-US
+From: Qingfang Deng <qingfang.deng@linux.dev>
+In-Reply-To: <DU4P194MB2971A02F3E4C46B7C7E57B3EA720A@DU4P194MB2971.EURP194.PROD.OUTLOOK.COM>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-From: Henrique Carvalho <haraujo-de-carvalho@tuxcare.com>
+On 12/30/2026 6:38 PM, James Sawyer wrote:
+> Hi Qingfang,
+> 
+> On Wed, 30 Dec 2026 17:09:27 +0800, Qingfang Deng wrote:
+>> Given that it's outdated, unmaintained, and flawed, I'll consider
+>> removing it sometime later.
+> 
+> I have no objection to removing it. I don't use multilink, and I don't
+> know of anyone who does.
+> 
+> I would still like these two fixes to go in first. A PPP peer can panic
+> the machine with either bug once multilink has been negotiated, and
+> stable kernels will keep the code after it is removed from mainline. The
+> fixes add 16 lines and are tagged for stable.
+> 
+> Do you see a problem with the patches themselves?
 
-nfs_get_client() drops nfs_client_lock while it allocates a new client.
-If another mount of the same server adds its client in the meantime, the
-new one is not needed and is freed with ->free_client(). The same is done
-if nfs_match_client() returns an error at that point.
+No. I agree that the fixes should go into the net branch.
 
-For NFSv4.0, nfs4_alloc_client() has already stored the new client in
-cb_ident_idr. This path never removes the entry, so the idr keeps a
-pointer to freed memory. A later callback with that ident makes
-nfs4_find_client_ident() take a reference on it:
-
-  BUG: KASAN: slab-use-after-free in nfs4_find_client_ident+0x7f/0xe0
-  Write of size 4 at addr ffff888005598000 by task NFSv4 callback/84
-  Call Trace:
-   nfs4_find_client_ident+0x7f/0xe0
-   nfs4_callback_compound+0x2f0/0x1430
-   nfs_callback_dispatch+0x85/0xf0
-   svc_process_common+0x104b/0x1950
-   svc_process+0x5ff/0xb80
-   svc_recv+0x18e6/0x2530
-   nfs4_callback_svc+0xbb/0x140
-
-A similar fix, commit d05c2007b3d8 ("NFSv4: remove callback IDR entry on
-client allocation failure"), fixed the error path of
-nfs4_alloc_client(), but not this one.
-
-Drop the new client with nfs_put_client() instead. The new client was
-never added to nfs_client_list, so initialise cl_share_link for the
-list_del() in nfs_put_client().
-
-Fixes: f4eecd5da342 ("NFS implement v4.0 callback_ident")
-Cc: stable@vger.kernel.org
-Assisted-by: Claude:claude-opus-5-6
-Signed-off-by: Henrique Carvalho <haraujo-de-carvalho@tuxcare.com>
----
- fs/nfs/client.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/fs/nfs/client.c b/fs/nfs/client.c
-index 400539cdb0ec..fa30bbf1449b 100644
---- a/fs/nfs/client.c
-+++ b/fs/nfs/client.c
-@@ -173,6 +173,7 @@ struct nfs_client *nfs_alloc_client(const struct nfs_client_initdata *cl_init)
- 			goto error_cleanup;
- 	}
- 
-+	INIT_LIST_HEAD(&clp->cl_share_link);
- 	INIT_LIST_HEAD(&clp->cl_superblocks);
- 	clp->cl_rpcclient = ERR_PTR(-EINVAL);
- 
-@@ -454,8 +455,7 @@ struct nfs_client *nfs_get_client(const struct nfs_client_initdata *cl_init)
- 		clp = nfs_match_client(cl_init);
- 		if (clp) {
- 			spin_unlock(&nn->nfs_client_lock);
--			if (new)
--				new->rpc_ops->free_client(new);
-+			nfs_put_client(new);
- 			if (IS_ERR(clp))
- 				return clp;
- 			return nfs_found_client(cl_init, clp);
-
----
-base-commit: 19ccdec18fd37b0d8444f1eccf231f2e344450a2
-change-id: 20261230-b4-nfs-cb-ident-a72f291a39e5
-
-Best regards,
--- 
-Henrique Carvalho <haraujo-de-carvalho@tuxcare.com>
-
-
+Kind regards,
+Qingfang
