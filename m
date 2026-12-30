@@ -1,74 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.234.15.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798654564;
-	b=0HcQVlvrZGIJX2K9im1n4n5n0cTQ5JaHVEANSOWNr8O1T2BS/NvFCaOn/gVTwX7qudn5
-	 oJpflnWdVicJ/FBbilr1Gyya/kmyyRyB3TxQx46rdWeQHaXKBFkIpnyMDNJUATs8kQ5lh
-	 uvuMduQikMiqoyFnhHAGP1x5t8owc8z86DAfhJbnltkAT/eZwV8nJ83ouBOveZeUKWM1/
-	 JRdt2adv2EG9ZSD6wvMUbhnqTatqJxK90oE00PD+tbQuYVvCXumgdTt9Pb5xRpXuodM5p
-	 FaIxXKQBVOp4IebUcS6N2TqP6u7zorYbU8YZ59FVjzHlkXvS93T3KkSpERFFb7qtEMw==
+	t=1798654586;
+	b=WzJrNeFK0qe1Zf+SeeHL+dk8XzGAqcB02/T4Gnt41orPdTow3sSiL+Z3tdMdaYDvI6id
+	 Q6vShFgviGcRq7PuOs1ZYGS1sT7DAeqsJ7DxvI+0itGUCo092eYIfIvOyOmMOSsOrIlqg
+	 MpZaafDeoA5ybKri0XNMc8KKr46/qreSXz4yyNgH/jfB3CNjOHUMl/SZE3SeWzFN4kIkH
+	 6/kVzkCahJ9g8GB/cIeZHqTfsgiJyyYHMW+8wFIQab+IHsmn68B7FcRO4unwxO1+c55+4
+	 +Miz5gUnHY+uzP7Ak43cDDpqAzI0cW4w3iLijKD6bcTwYjKRXjswn8oRgSByA9iuuBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798654564;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
-	 Received:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=DcbMYY1lT/YCCs1xE17E+7gzcICOG4j6GlYydQVsgLc=;
-	b=D46m8f8kqUx54cJJSHk6qBy0WbdRyCD85Q0s/OPLQHujHsB97VZ34q8NXNi936R/u1Oc
-	 Es6xXWOwGy90iYxlOj/xrD6WV6KAZ6LyQARF07Q225juQFRwRe6tOWO9Wpc0c8wRSM0f9
-	 0nCjtVVf4oMYuqNRD9ea+5hb7t1xFSNd2rddT8wjdzwkALn3MHeOXOPuC8OxucvRbn+V9
-	 gjFWxKe6nIj8H9LwfM8qYHM43IfFLZ7+E9uBtiBZqPuvpTPWrZCD5jd9werY4ip30MnGz
-	 ij4C2bRGz56kJZS0+ZxnhmVDCRzXBjB5OP/j1yCtslkUiV2SZiDS/0rHYrkLsMsQ2Dg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798654586;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=17ApPyJQWr0+kLacEl+c8puVNYcvZ02d+5S+kMA/Emg=;
+	b=AEgFASWi926+3DSp6ucTl6Pej7M8RiHVQJ2GS7PnALHAd+TQKNbPoGp+9JTsNteS/EbP
+	 gfXRRJsh1H9mT0V1Oe1+A4Aydy//iXmXqEZNaGc9L39E80CMarIkWn7aZR3LhPHCQbnPS
+	 wNVoY5M+n6yfekzzWAs6wdxf+CzDmO7RRzg78BSqStnJTxsAZV45/L/DgwSo+HfIypWcY
+	 bgu5xTc14PY4g6Nm3H2GiOQhWFg9lCI094bPrgCaHY6ZaKGPFuvygEAJNPYeEEcKCnQtz
+	 MxYNQWJzK0pVkoY1iWRUZd3x/qL6+gYDEwQLdQPTdB7qVwV4b3MiAM/WzOleSRsxTNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lindstrom-aberg.se;
-	spf=pass smtp.mailfrom=lindstrom-aberg.se;
-	dkim=pass header.d=lindstrom-aberg.se header.i=@lindstrom-aberg.se header.a=rsa-sha256 header.s=95fea5b461191e0f6eb1a29b803c64b2 header.b=iFaFzpbX;
-	arc=none smtp.remote-ip=193.234.15.44
-Received: from outgoing.fripost.org (giraff.fripost.org [193.234.15.44])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=linux-foundation.org;
+	spf=pass smtp.mailfrom=linuxfoundation.org;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=OZg7LbB6;
+	arc=none smtp.remote-ip=209.85.218.45
+Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12850606A31F;
-	Wed, 30 Dec 2026 18:16:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12850606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lindstrom-aberg.se
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lindstrom-aberg.se
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB26A606A31F
+	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 18:16:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB26A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux-foundation.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=lindstrom-aberg.se header.i=@lindstrom-aberg.se header.a=rsa-sha256 header.s=95fea5b461191e0f6eb1a29b803c64b2 header.b=iFaFzpbX
-Received: from localhost (localhost [127.0.0.1])
-	by outgoing.fripost.org (Postfix) with ESMTP id 9D56A3C8F1F2;
-	Wed, 30 Dec 2026 19:15:54 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=
-	lindstrom-aberg.se; h=content-transfer-encoding:content-type
-	:content-type:mime-version:x-mailer:message-id:date:date:subject
-	:subject:from:from; s=95fea5b461191e0f6eb1a29b803c64b2; t=
-	1798654554; x=1800468955; bh=udboDp7O1LBwE/yKyhXYrr6qvGSrPHSaRsD
-	4a91/4hQ=; b=iFaFzpbX8t2rtcXW6bdX7BajrUomTw+NuOsvZnpTDqoZX3BrKgc
-	Matmu/PY/+hBtgHGUnvGJwZ4QyuHMQtWu3o+4DEvzvCcFOdOy44792CJlbFxYub3
-	bGQtzSa2FORdIKUhzFIEy/0qsOUcwG8269UJY+Y24hAVRt+aAOFwnw2WM6nDuOCl
-	3EWvWQU6omGDTUv7iCiMKjx7FkYta7QnXOBXhR/5QTjcyjO2Sd+viCFAeXp8Y6xF
-	dBpmNgUlGb6ywbeA5p/pw7yxmgJA3Cb4fynE2F+/qM8rqdfDBicf4Mohc7oM553j
-	ylhHSe1FYOWdKs7fSRWJXqr0iDijNU4/3YA==
-X-Virus-Scanned: Debian amavis at fripost.org
-Received: from outgoing.fripost.org ([127.0.0.1])
- by localhost (giraff.fripost.org [127.0.0.1]) (amavis, port 10040) with LMTP
- id CYDzOftRY_jK; Wed, 30 Dec 2026 19:15:54 +0100 (CET)
-Received: from smtp.fripost.org (unknown [172.16.0.6])
-	by outgoing.fripost.org (Postfix) with ESMTP id 5FF1C3C8F1ED;
-	Wed, 30 Dec 2026 19:15:54 +0100 (CET)
-Received: from [127.0.0.1] (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	by smtp.fripost.org (Postfix) with ESMTPSA id 2216F10DCD818;
-	Wed, 30 Dec 2026 19:15:38 +0100 (CET)
-From: =?UTF-8?q?Andreas=20Lindstr=C3=B6m-=C3=85berg?= <andreas@lindstrom-aberg.se>
-To: Johannes Berg <johannes@sipsolutions.net>
-Cc: linux-wireless@vger.kernel.org,
-	Martin Willi <martin@strongswan.org>,
-	=?UTF-8?q?Andreas=20Lindstr=C3=B6m-=C3=85berg?= <andreas@lindstrom-aberg.se>,
-	stable@vger.kernel.org
-Subject: [PATCH wireless] wifi: nl80211: check the netns in the netlink release notifier
-Date: Wed, 30 Dec 2026 19:15:21 +0100
-Message-ID: <20261230181521.1849805-1-andreas@lindstrom-aberg.se>
-X-Mailer: git-send-email 2.98.0
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=OZg7LbB6
+Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c59fa9b695aso1069674166b.0
+        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 10:16:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linux-foundation.org; s=google; t=1798654584; x=1799259384; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=17ApPyJQWr0+kLacEl+c8puVNYcvZ02d+5S+kMA/Emg=;
+        b=OZg7LbB62dvVQFRHC9z1aZYQahUyX+L9ZbRLYkeAXPKZfmNnP3uhUXcErsU8pAhEIB
+         ZopqlOQCYfbT5CmJ/6rWhqv2vQ1VgeVq1MJKKyLxABLV7yGyoWNiX7OJCvTMDUIRUDI6
+         ilhMq0lYwT4Sq4v0bwOpZFse5OuUlBtVRULBE=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798654584; x=1799259384;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=17ApPyJQWr0+kLacEl+c8puVNYcvZ02d+5S+kMA/Emg=;
+        b=QLmuUe3M084Y91QdfRFnxhnK12D9qBqtI1ohYuIBuTULrQ5UD8El0c0fpdOINRPK9c
+         GHdBv+R+zUh+x56jMJK2FgE2n+iS5+u+v/sY2i2R0SKqpwHKIFmH0iOVCixppJa8PyNT
+         ctDU6Zx3egdsfH1gGuzX8f4QMVvIzWI6+LItk/Oi9GiKPeu0rsCreOWk2BjcOmB3703j
+         lWB/wopX/msB4q89+ZpjBGwm+yLiR+Xxs5q+zzuVkO3lC2M0pUgLCRGQaoWxpyhWpdEI
+         8Byx7nRwuVwFGZQlb2Q2KQcKQe1wZlRFYQpP5H8o9md1P8ocLiCo35o00AQfes3lHEMp
+         /ivQ==
+X-Forwarded-Encrypted: i=1; AL+hErFc8wmniiVFmotFz3Q6c0qK/QUfCRYL+7sgRzS+kSDacF5YN57eJt/J+pEDg8cs319Mmf7j4aw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFRgSbENGRN9DdqGDi7Jve9MNqDxkQKI/wc2/9dMuSmpGN+T8X4
+	BIn3ix7O5X9ZeCH9rM14RGlU/V1ylhn0ZHfm5FrdZbL8+459MOeeagred0tXa9jnuyqxTU2eHwJ
+	WzzLXWv4=
+X-Gm-Gg: AZFdTZdm80iWAwEh83l9ockqTYw5umLIbrJVBXSPH2+Eg13hjuix5tWtaNw2d0KCj4g
+	Q/QiMKxGRpABuwSq/sO2vn7mwGysP7PQdJMn+708bUMe1lj2GsZLncdnyPaxsIiApTAfv84A3Vr
+	9nw/HSqNdjiotyQayBkMMBfYt1TFkTPefN4sqsLhCX0A8FLxk6/aO/69Aze/8CFG0b2Xgt3kqJN
+	M6cbCsBZalRlHZUcdlN8+EfECnIOXx2DjLOI2NneQM4EQZ5A/wDnApRJHR7vA+qcDlND/f3M4NS
+	itnNCXIUGtVkR8XUH/SNGbqqoMp9jiSGkc2Hhd9QjWSYUPpktm1pd7bJsi7Ljg0vHJBy9IpjwOo
+	oAAkjxOtjG1uYHPnwEvr8rRle/WiR8F7LhnslNdzQRhxOFglTVqKNDYse3+xoW5U6McA5q14Rrg
+	nCI7S0XB/dbzBNso3OoYhQk20zHDAeYyigAPXID+GVtrNKBWcTG5Va9sbpgqScYBiAstIvQBrip
+	QEtGJgSvG7BH91K+37FKkykrWn8OzwMG+AdUa6kT0kYImiogrUUbku5Y5mvYW2rSRLn3+4GMZ2V
+	Gnq9mLpZsB4MkNH3LIfxeYswAK8GweFIKXLFVk7WEdQGyPjO0hxq/w2iN636yx5PVtLqrKISmWY
+	W6kjHyyxe4w8xCnVsz/Es3yHd
+X-Received: by 2002:a17:906:c10b:b0:c34:e9fe:82ed with SMTP id a640c23a62f3a-c59ea80ccafmr1620724466b.28.1798654584090;
+        Wed, 30 Dec 2026 10:16:24 -0800 (PST)
+Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com. [209.85.208.43])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a6326besm1011343666b.50.2026.12.30.10.16.23
+        for <stable@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 30 Dec 2026 10:16:23 -0800 (PST)
+Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6d9f4089debso6012003a12.3
+        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 10:16:23 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFEg9sp+DeYOnfEh4iTACGPQlXO5hYS24uPJYFAEozSK42PnEIvmZfKOJXUQF8WTlFttuA651U=@vger.kernel.org
+X-Received: by 2002:a17:906:7306:b0:c59:890d:92dc with SMTP id
+ a640c23a62f3a-c59ea825042mr1495237266b.39.1798654156906; Wed, 30 Dec 2026
+ 10:09:16 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -78,81 +94,47 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+References: <20261230094131-mutt-send-email-mst@kernel.org>
+In-Reply-To: <20261230094131-mutt-send-email-mst@kernel.org>
+From: Linus Torvalds <torvalds@linux-foundation.org>
+Date: Wed, 30 Dec 2026 10:09:00 -0800
+X-Gmail-Original-Message-ID: <CAHk-=whqmn=Ogk5aX=SP=1j_OQS4Tgs91JYwksvPBwY71dwHqw@mail.gmail.com>
+X-Gm-Features: Aa3M54rXRoFaaGt6sC1UnIAB0Gz6UFVjYeEF06GTc86dMWvVM0USJM-q5mkAUfs
+Message-ID: <CAHk-=whqmn=Ogk5aX=SP=1j_OQS4Tgs91JYwksvPBwY71dwHqw@mail.gmail.com>
+Subject: Re: [GIT PULL] vhost,virtio: fixes, memcg accounting
+To: "Michael S. Tsirkin" <mst@redhat.com>
+Cc: kvm@vger.kernel.org, virtualization@lists.linux-foundation.org, 
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, bobbyeshleman@meta.com, 
+	cuitao@kylinos.cn, flyingpenghao@gmail.com, flyingpeng@tencent.com, 
+	oss.patchbox@gmail.com, physicalmtea@gmail.com, pulpannie@gmail.com, 
+	stable@vger.kernel.org, stjepan.poljak@gmail.com, yangguikun19@qq.com, 
+	yhlee@isslab.korea.ac.kr
+Content-Type: text/plain; charset="UTF-8"
 
-nl80211_netlink_notify() cleans up what was tied to a released socket
-by comparing portids only: socket-owned interfaces and connections,
-scheduled scans, frame and beacon registrations, peer measurements.
-Netlink portids are only unique within a network namespace, and autobind
-takes them from the PID as seen in the caller's PID namespace, so a
-process in a container routinely gets the portid of an unrelated
-process on the host. When it closes its socket, everything the host
-process owns is torn down.
+On Wed, 30 Dec 2026 at 06:41, Michael S. Tsirkin <mst@redhat.com> wrote:
+>
+> We now correctly account the vhost kernel memory allocations to memcg,
+> which is the right thing to do, but of course there's always a
+> small risk of some misconfigured userspace somewhere breaking.
 
-This took down iwd's interfaces when a container health check ran
-"wg show" with a PID equal to iwd's portid. No privilege is needed.
+So this merge window I've been doing LLM checks of all the pull
+requests (ok, so some of them admittedly got more checking than
+others, but they all got "some" checking).
 
-Commands only reach a wiphy from the namespace it is in, so whatever
-is tied to a socket was set up from the wiphy's namespace. Skip the
-wiphys that are not in the namespace of the released socket.
+And that check actually says that this
 
-Not covered: a wiphy moved with NL80211_CMD_SET_WIPHY_NETNS keeps its
-recorded portids, and the indoor regulatory setting is not per wiphy.
+> Tao Cui (1):
+>       vhost: account the per-device kernel allocations to memcg
 
-The same was fixed for hwsim radios in commit c74619e7602e ("wifi:
-mac80211_hwsim: Limit destroy_on_close radio removal to netgroup"),
-where this case came up in review.
+is misleading or incorrect.
 
-Link: https://lore.kernel.org/linux-wireless/20251103082436.30483-1-martin@strongswan.org/
-Fixes: 026331c4d9b5 ("cfg80211/mac80211: allow registering for and sending action frames")
-Cc: stable@vger.kernel.org
-Assisted-by: Claude:claude-fable-5-2
-Signed-off-by: Andreas Lindström-Åberg <andreas@lindstrom-aberg.se>
----
+The commit changes drivers/vhost/{scsi,vdpa}.c but the message talks
+about vhost-net and vhost-vsock too.
 
-Notes:
-    Tested with mac80211_hwsim in a VM (KASAN, lockdep, PROVE_RCU; built in
-    and as modules), with a test client and with iwd 3.12: a release in
-    another netns no longer destroys owned interfaces, drops frame or beacon
-    registrations, leaves an owned IBSS or aborts a peer measurement, and
-    the owner's own release still cleans up. Not exercised: scheduled scans
-    and the critical protocol window (no hwsim support), real hardware.
-    
-    For stable: applies as is to 7.4. 7.3 down to 5.10 need one context
-    line changed; I can send the backport.
-    
-    A reproducer exists and goes to the maintainers privately.
-    
-    The patch, this changelog and the tests were written with the assistant
-    in a session that I directed. I have gone through the code paths myself
-    and am responsible for the change.
+Following the message-id in that commit, the original patch actually
+*did* change those other cases, but this commit only does scsi/vdpa.
 
- net/wireless/nl80211.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+I've merged this locally, but I'll hold off on pushing it out for a
+while in case you have a quick fix if it was a mistake.
 
-diff --git a/net/wireless/nl80211.c b/net/wireless/nl80211.c
-index deb0ae2ca5c4..f4aad975474c 100644
---- a/net/wireless/nl80211.c
-+++ b/net/wireless/nl80211.c
-@@ -24242,6 +24242,15 @@ static int nl80211_netlink_notify(struct notifier_block * nb,
- 	for_each_rdev(rdev) {
- 		struct cfg80211_sched_scan_request *sched_scan_req;
- 
-+		/*
-+		 * Netlink portids are only unique within a network namespace,
-+		 * so a socket in a different namespace can share the portid of
-+		 * an object's owner here. Only releases from the wiphy's own
-+		 * namespace can refer to its owners; skip all others.
-+		 */
-+		if (!net_eq(wiphy_net(&rdev->wiphy), notify->net))
-+			continue;
-+
- 		list_for_each_entry_rcu(sched_scan_req,
- 					&rdev->sched_scan_req_list,
- 					list) {
-
-base-commit: 8a4df7805a923c5064cfbd342a3a37816f262368
--- 
-2.98.0
-
+                  Linus
