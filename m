@@ -1,61 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=99.33.87.210
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798663307;
-	b=3ylt63KyDetalqOqEn6dGFCU61CUZKB46pKdXWGie67BWAZGnzx7ftPmusDTIlEnyj/f
-	 KrxxxBR9a5hQZd+ub0CEwfz3/4/3hpQ1foiWPVn6rEeAH6tGdpzGGLL8ydc0gM16KBAln
-	 g9xpEXJ3Au7ynniAr5Src0KqtfwWIbI4VgKCgJxFEvB5tRT6xcGc+tbCGwOCxBs43+sFd
-	 SbI5MiEwwMEHzNqbXk6XADiSuBDlvItL7XqzQ+930gqjds6TjWTOqEKx2AeEiUTuQzcbD
-	 QkNr0utJ1n7qqxjyZJkXHbyaJJOqvRVsJFA+Yu1lffURHZlMn1zSxZvn8hOr7ZFx/dw==
+	t=1798663373;
+	b=uuNVQn91XoXPX8VenbLT6V/U4dWhM/Z5XYE+KDy0tumNPExwNNTsUGR2RuT1D2HuvTF8
+	 VZUQXMZQCKkUzmKRe0kk6fKiCSKxt26b6VvKdXF2oWk+UAOd5uPq6lJiYRbJQR0CN16RZ
+	 te+vJHXUYrDNQb6lq8Gt8YAkUr5Cy/DXotTgu3nv+mdDXIVprHu0n4OgKLCb6tTE2XSkB
+	 jvHbLoQZlGauLZLNflgTr+QRq21OCYnHLUJOSj7eLP5OUz4HGHn8CyYWRaBvQP2zE4SBx
+	 fOwYLTcv0jGqNnv0QJFmxwKey+zAL42x6hbvVelFdHRfo6WxLTo9GdJBIzoCiOK7I+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798663307;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=sjQmbdGR0Hj2xElYohUTlCVoBQHjzP2kvcTpvk9/xZs=;
-	b=3AjSG6sj9M3M1p1fNvKKoBnA7W8smNd6zgvlgjCpVdDYV2CWAipYOT+NtiJoVWNSxSvD
-	 vKCt/9V6rlZpDPR9TTqFyN141IZmbkzSa8s1olwWOxcTnF5OdAPEtuRq5nD8DoXTnDmDm
-	 FPVBscxkq+MH6GgEuslRUB7WwOTKQ7MYuSPfdy9vkVBHpyZspxgzMFINTv6iq6QLfqcp6
-	 LuXvpQUoScDFoxMyyn1HrvHYrEZH+BlpdzVjESoJw0DpdKuHjCerDDZaKB4O0xmaNB+k9
-	 GJNZgRrJhZdRxzRoRdYEDqQ/tjP5S0YGQSa/5yiY5cwuPY1l3CoREQ97LWxuIpRKTzQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798663373;
+	h=DMARC-Filter:Received:Date:From:X-X-Sender:To:cc:Subject:In-Reply-To:
+	 Message-ID:References:MIME-Version:Content-Type;
+	bh=oz3doTblEeoAKqUPSzqjSTG1x5PFrRFl509Lof+gUR4=;
+	b=MuK5iDxmleAkZst2Sq9WpbxwncmBlo3+EsgVcNxo2eWzIV84cCybvfdBSbcZVUL2ezEU
+	 FXWFkcjyRTCAIJhH+27Mua3/qciyWyWX47tmoKHliirHF/TwjQmGegenj49oIa2aL/jtd
+	 SnIlSICt6pvhQN+Xtod3c34fxTVt/omrzXuuxMfe+qRsOlUPBymS883ufNtC0UG5H7p/l
+	 TfHRS8CrC/+43wJIQC5S4LXglDSwkmwaMzp8hJsMhxCyFaB04qHYlF0Sjbnc2ktgJteoD
+	 4ecert6FDYJDMAIieCeVIWj/+07O4OAoo+GnzLASj+ENfKtCYg0XRCYfNaGV0GN4tbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="BFj/X86S";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=aaazen.com;
+	spf=pass smtp.mailfrom=aaazen.com;
+	arc=none smtp.remote-ip=99.33.87.210
+Received: from mail.aaazen.com (99-33-87-210.lightspeed.sntcca.sbcglobal.net [99.33.87.210])
+	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDF0E606A31F;
-	Wed, 30 Dec 2026 20:41:46 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BFj/X86S
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 056961F000DC;
-	Wed, 30 Dec 2026 20:41:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798663306;
-	bh=sjQmbdGR0Hj2xElYohUTlCVoBQHjzP2kvcTpvk9/xZs=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=BFj/X86SalBs46EhVETqEILhrvzgAyv4TPTayfdJCqwV7BJYWNDvLhE7+oYPsU9xN
-	 2NDIBFxiPKVRY4kohvReBUgavrz4eYoM2VK9Z42LYY8WVgHbehubR+is9ZDpOWb+RQ
-	 I/f10GHZQuAiDgfV4eUWLFvaGPCBJJbnNC261wgYlyJM5o9IE01mUyL9E4qt1bnj5P
-	 hxE0T1fHREkKcy3BujlJprxcBFaj+pT7wcEZRPvGp5FNZuAQ2ALbYJ6umKqx5n3q3g
-	 YEpvxma/hrOHX/hZkkmO3A/rtRF62pWWFg6fwBx0SpXzyozPzLxi/0KbD4qEYvKK1/
-	 4ZE3FSW32yaXw==
-Date: Wed, 30 Dec 2026 12:41:45 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Minxi Hou <houminxi@gmail.com>
-Cc: netdev@vger.kernel.org, aconole@ovn.org, davem@davemloft.net,
- dev@openvswitch.org, echaudron@ovn.org, edumazet@kernel.org,
- horms@kernel.org, i.maximets@ovn.org, i.maximets@redhat.com,
- jesse@nicira.com, jhs@mojatatu.com, linux-kselftest@vger.kernel.org,
- matttbe@kernel.org, pabeni@redhat.com, paulb@nvidia.com, shuah@kernel.org,
- stable@vger.kernel.org, tgraf@suug.ch, willemb@google.com,
- zoltan.kiss@citrix.com
-Subject: Re: [PATCH net v9 4/4] selftests/net/openvswitch: check that a
- failed set keeps the features
-Message-ID: <20261230124145.2c92a3b0@kernel.org>
-In-Reply-To: <20261224065246.3615325-5-houminxi@gmail.com>
-References: <20261224065246.3615325-1-houminxi@gmail.com>
-	<20261224065246.3615325-5-houminxi@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E66B8606A31F;
+	Wed, 30 Dec 2026 20:42:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E66B8606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=aaazen.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aaazen.com
+Received: from localhost (localhost [127.0.0.1])
+	by thursday.test (OpenSMTPD) with ESMTP id 791417b5;
+	Wed, 30 Dec 2026 12:42:45 -0800 (PST)
+Date: Wed, 30 Dec 2026 12:42:45 -0800 (PST)
+From: Richard Narron <richard@aaazen.com>
+X-X-Sender: richard@thursday.test
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+cc: linux-kernel@vger.kernel.org, akpm@linux-foundation.org, 
+    torvalds@linux-foundation.org, stable@vger.kernel.org, lwn@lwn.net, 
+    jslaby@suse.cz
+Subject: Re: Linux 6.12.124
+In-Reply-To: <2026123052-passably-asleep-5e84@gregkh>
+Message-ID: <d256cd9-4e97-768c-34b-2d89f9c37964@aaazen.com>
+References: <2026123028-amusement-survey-0212@gregkh> <2026123052-passably-asleep-5e84@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,13 +53,22 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
 
-On Thu, 24 Dec 2026 01:52:46 -0500 Minxi Hou wrote:
->  .../testing/selftests/net/openvswitch/config  |   3 +
->  .../selftests/net/openvswitch/openvswitch.sh  | 497 ++++++++++++++++--
->  .../selftests/net/openvswitch/ovs-dpctl.py    |  67 +++
+On Wed, 30 Dec 2026, Greg Kroah-Hartman wrote:
 
-This test keeps growing and looks rather unreadable.
-Did someone specifically ask for a selftest?
-Maybe it's time to give up and push just a the fixes.
+> On Wed, Dec 30, 2026 at 02:19:27PM +0100, Greg Kroah-Hartman wrote:
+> > I'm announcing the release of the 6.12.124 kernel.
+> >
+> > All users of the 6.12 kernel series must upgrade.
+>
+> Just a short note to explain why there was a "no -rc announcement"
+> release for 6.1.y, 6.6.y, and 6.12.y....
+>
+
+6.12.124 is as high as I can go on an x86 system and it works fine on my
+64-bit systems too.
+
+Tested on   AMD  amd64 12-core and 4-core                systems
+and    on Intel x86-64             4-core and x86 1-core systems
+
+Richard Narron
