@@ -1,74 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=141.14.17.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798642934;
-	b=R3kYNpfWlJUBKd9hJ2P5mk2qNvoLB+/iyar0pB5kDd0D9zQP3IcWDYDOmB0QME110fFZ
-	 MgjjDmHSlcbmxOBMB6jOGOVQG+EmEhRTQXiPvzbbBWuk/5DhfetTMz8LdbTUMUkuSlFjD
-	 gQzqULEOvSeYDiIOLA8AWeJQRBOTihbLtst0ldTGdI/w9wnagjdyb8xpu8ukKENsHkVfT
-	 HovKYzG9f2iRpqQ3QfjU8t7XgDHjzCjazXic45LQgWQmayiuuEst85KBDFoQe9flgJtRO
-	 bE3tmXtmUtpaBkAjZUKJnR+lk96xQAUTBajPrgjX7wtSjoeC1vdmwuEnUo3JXjOhnkg==
+	t=1798643456;
+	b=nfYs+c4uENfES7Qer39YZN+4OxbvJA0p6Bdg8eURdQakwqWPcZWUUwBMajVoEVbc8fUi
+	 eSvF9uJJdvdvNmJ0shSsDsslS6PZih+2W0aUzXvLBmzMy5yZkAEMP/V46mj8XDwXdsDtp
+	 6NUIJso8dUkr+y9ILwhy4dSEKmHX4M+aclVfi2Zxff799xrluPf+pDHzQaMA984+ZBWWy
+	 zCJexIIiNG7nWK/124rtnaNKLQEEoBsx2BKLgBgnXexERMHXbudXvAIFFAwFO4H9T/DTF
+	 M6MXua2TN4OVJOFwkk1r0Z/UoQNwfzPFXPhJJ9MNAp7XDs+UfnirreSSpJChJyT+dfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798642934;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=6IlJzQmao8EkDBJDZQak4kTz5T6LecA4+EAFRVu7Nmw=;
-	b=eMmgeGjnAUr1mDnB6nhLcLIlQmi1WDBw2GnUF2jPW7fuCpeH6up0/LI186PaQDXQM0Ux
-	 uMYzLOOxmi8RJYWl+MvjLTYCRasK9e5ulhsN79wvIa3QkrUiBZnuABFN3i8fjLdEFA+w9
-	 4z5AuP2gfAJRilkLRAPzdRDl1DfZJQHeg3vQ7yF6uiGIyEusb/6lf9xUdK5zagfWuA8aH
-	 kY4ScF/EaDeiIy0AjelIE1wCi4Fmr55QC+CYhfr20gbNTV1h59V6uviIXGaOtr+asMsxZ
-	 sObJmsTdQ1O2vulR4Q2JZ20lT1PwCUz6iDq85Ynyy3qbAs1wAla8VNPU2hyraz9EFuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798643456;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:DKIM-Signature;
+	bh=p8ywVTTcO6XxrwRnXCLLPiN/wvzBHjiRMNsIclA9HhA=;
+	b=WKMx3YPgwTgeLRo28wIMogJ9fd0WChXyjt8xciwi8i/EhUocnvB2YP1wwpVoYKu9XBlM
+	 W/PWHKqy6vTEfoMmOiXdY50yfeATIMD5rnAG6mI7+aoidx6QBHRfRUsU7azlwC6WvJtSz
+	 AdEu7Y2KnaCdgQMBLyRatDAPDazUmBkfHbZyCCPuWtE3pCG259mvLa9V75Ft29hAIc7V9
+	 f1lvVm4dLjzrSV6CeenaLZXf5h2uQEq1pjSPyrb+0dRukn5cq5bFCVXYFIWhIkwXY02UR
+	 Km/8XT7pMzIfZt3rIczUt/oBLWrimj4j+TfsJdbe9d2dheWSfkQA86eYR16GnXmYYXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="jyay/zgK";
-	arc=none smtp.remote-ip=209.85.222.70
-Received: from mail-ua1-f70.google.com (mail-ua1-f70.google.com [209.85.222.70])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=molgen.mpg.de;
+	spf=pass smtp.mailfrom=molgen.mpg.de;
+	dkim=pass header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=RD+4hSZI;
+	arc=none smtp.remote-ip=141.14.17.11
+Received: from mx3.molgen.mpg.de (mx3.molgen.mpg.de [141.14.17.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80F47606A31F
-	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 15:02:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80F47606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 017D7606A31F;
+	Wed, 30 Dec 2026 15:10:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 017D7606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=molgen.mpg.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=molgen.mpg.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jyay/zgK
-Received: by mail-ua1-f70.google.com with SMTP id a1e0cc1a2514c-9a370e77cebso2166744241.0
-        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 07:02:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798642933; x=1799247733; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6IlJzQmao8EkDBJDZQak4kTz5T6LecA4+EAFRVu7Nmw=;
-        b=jyay/zgK3WL14d9XPSlB3VazdV1CgxRk/mWW0oEV0isqg9NvEngvM9eoljj6NqpNDC
-         0YC8ZLoNnIRzA4zXHoKgvbeMzc4GTeAcokVup1q//b1DCEpEPznZpS0BDVPMmF/u29Iy
-         uM4Z+bmxLqGsClq9P3Wy/a5Yq0cX0CFqRKMix7BI1IsZNSvsiIYDWxjykt285w/tD8w0
-         4Yaa+QtyK2wIKFqFwv7RxbDvt+uWTSun8mRY1RXXYtxR3Od8ct2jUaeuvlXn1qo91so4
-         kNFYgYFV/06iGaESMlmSmof5v4hP+6KYoCkIfBHWG+yRB6+TNVrrAeTqebkfgSZ+hEI9
-         zVUQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798642933; x=1799247733;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6IlJzQmao8EkDBJDZQak4kTz5T6LecA4+EAFRVu7Nmw=;
-        b=Rv+WVPwjPM1I9wQCJW1U1d35+iTq3dF5P/JDz+P0HBqdb9B5hA3juWELZktddxwDCb
-         csTmjiDsW22w+L9kkcKp/cmzkY1jyHU4n0BM3kKjFGdOVV0osqOL1jc0nX2VKQxCFCl5
-         9JDSZ7dnABsc+MijBxcGtoZgwwdhHYfboQ3hVpa4NEfVg9jeHjeVD51CsuQmfwf2KkwX
-         mSO2s5gD7OrVvkoV4dfQLevI+b49cDMQZQ0emeglOKIJi8AFuuSykE+1tFo+8mTXDXOA
-         YkZpS6PhDZnKhUcntVkO+3OwRXgZ4GFm5EWAHgUMxV1qZX1JWIL8N778o+Zs3LYYfdXu
-         yLtw==
-X-Forwarded-Encrypted: i=1; AL+hErGqih0GMzKCPd23m7A6U61PMGUoyTZepH2i6yoUhiDBXJssvOaRTChXAVGjm9g7DGINDY+y9d0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFMNpQfPQ3v0oqm8mH4G4wYPmdThtcqYlAn/P2Y5+rKhqir2dXl
-	T0WHO+T5LTtBvXjw0FSS9SU6574UjqQ4hizVU+jFfZZxjG7QYzqZ4bBQZyMg6NSHKRq28FLar9X
-	5ibM/Pj61jQ==
-X-Received: from qvbbu15.prod.google.com ([2002:ad4:55ef:0:b0:926:4f13:d8e8])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6102:2914:b0:7db:27aa:d702
- with SMTP id ada2fe7eead31-7ddbffe6206mr8684974137.8.1798642932687; Wed, 30
- Dec 2026 07:02:12 -0800 (PST)
-Date: Wed, 30 Dec 2026 10:02:12 -0500
-In-Reply-To: <CAMr8NgqbkRi==fiVqz2FpvO=uxvcyRhBHNu1k=0fjuYCwztUnA@mail.gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=RD+4hSZI
+Received: from abreu (ip-095-090-245-133.vkd79.pools.vodafone-ip.de [95.90.245.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: pmenzel)
+	by mx.molgen.mpg.de (Postfix) with ESMTPSA id 5CB004C1511A21;
+	Wed, 30 Dec 2026 15:31:29 +0100 (CET)
+From: Paul Menzel <pmenzel@molgen.mpg.de>
+To: "Rafael J. Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>,
+	"Mario Limonciello (AMD)" <superm1@kernel.org>
+Cc: Paul Menzel <pmenzel@molgen.mpg.de>,
+	stable@vger.kernel.org,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	linux-acpi@vger.kernel.org
+Subject: [PATCH] ACPI: scan: Do not reserve resources that overlap a part of a PCI BAR
+Date: Wed, 30 Dec 2026 15:31:23 +0100
+Message-ID: <20261230143124.550481-1-pmenzel@molgen.mpg.de>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -77,71 +59,164 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <CAMr8NgqbkRi==fiVqz2FpvO=uxvcyRhBHNu1k=0fjuYCwztUnA@mail.gmail.com>
-Message-ID: <willemb.37829786257@google.com>
-Subject: Re: [PATCH net v3] net/sched: em_meta: reject out-of-range INT shift values
-From: Willem de Bruijn <willemb@google.com>
-To: Azan ali <azaalijani06@gmail.com>, jiri@resnulli.us, jhs@mojatatu.com
-Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org, 
-	kuba@kernel.org, pabeni@redhat.com, Willem de Bruijn <willemb@google.com>, horms@kernel.org, 
-	stable@vger.kernel.org, syzbot+7721fa414292e0f5af61@syzkaller.appspotmail.com
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
+	t=1798641089; 
+	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
+	bh=p8ywVTTcO6XxrwRnXCLLPiN/wvzBHjiRMNsIclA9HhA=; 
+	b=RD+4hSZI4t1lZih+WHhYlbTaaEiSLpnsldxTPGwzCYAbyoGA98C0hlW54twETMMERCxo2k2dhjwo
+	BIIDvk7wRhzfWXO5kEIygVYMy3pEyrBbPLJg8JdyMe2RfZHz6z3KTYSa94c8JxPX0VzHojULhDSL6y
+	VtG0FAYHcu5t5jiK7HrsnyMWSoJ4a+T1jbGOZfGEU/3lNPopjtWHh+pI67iRabphw8jFK2bPOd/rkh
+	45Ddy1sFU8Fzi36E8vHFJIbkDraupCrSnCwabqZhtXj2DFkWMd5ER5rbtRldgVBFwnWYrFjICagInv
+	todTBaygC4guxCVMa3fC7QQUcTJaWcyA==
 
-Azan ali wrote:
-> The meta ematch stores the shift values from the userspace-supplied
-> header without any validation. When a packet is classified,
-> meta_int_apply_extras() shifts an unsigned long by that value, so a
-> shift of 64 or more is undefined behaviour and triggers a UBSAN
-> shift-out-of-bounds splat.
-> 
-> Reject such configurations in em_meta_change(): if either value is
-> of INT type and its shift is >= BITS_PER_LONG, fail with -EINVAL so
-> the invalid filter is never created. Reproduced with the syzbot C
-> reproducer: UBSAN splat before this change, clean run after.
-> 
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> Reported-by: syzbot+7721fa414292e0f5af61@syzkaller.appspotmail.com
-> Cc: stable@vger.kernel.org
-> Signed-off-by: yealux <azaalijani06@gmail.com>
-> ---
-> Resend in plain text only: the first v3 copy was rejected by the
-> netdev and stable lists for containing an HTML part. No code change.
-> 
-> v3:
-> - Rebase onto latest net as requested. No code change.
-> 
-> v2:
-> - Resend with [PATCH net v2] tag so CI runs. No code change.
-> 
->  net/sched/em_meta.c | 5 +++++
->  1 file changed, 5 insertions(+)
-> 
-> diff --git a/net/sched/em_meta.c b/net/sched/em_meta.c
-> index 48bdd77df..608b78c9a 100644
-> --- a/net/sched/em_meta.c
-> +++ b/net/sched/em_meta.c
-> @@ -936,6 +936,11 @@ static int em_meta_change(struct net *net, void
-> *data, int len,
->   memcpy(&meta->lvalue.hdr, &hdr->left, sizeof(hdr->left));
->   memcpy(&meta->rvalue.hdr, &hdr->right, sizeof(hdr->right));
-> 
-> + if (meta_type(&meta->lvalue) == TCF_META_TYPE_INT &&
-> +    (meta->lvalue.hdr.shift >= BITS_PER_LONG ||
-> +     meta->rvalue.hdr.shift >= BITS_PER_LONG))
-> + goto errout;
-> +
->   if (!meta_is_supported(&meta->lvalue) ||
->      !meta_is_supported(&meta->rvalue)) {
->   err = -EOPNOTSUPP;
-> -- 
-> 2.56.0
+The Lenovo ThinkPad SL300 (27388YG, BIOS 6AET50WW) has a PNP0C02 device with
+a memory resource inside of BAR 0 of the integrated graphics device. Since
+Linux 7.0 it is reserved, and mapping the GTT, which is the upper half of
+that BAR, triggers a warning, here with Linux 7.2.7:
 
-The patch still does not apply:
+    pci 0000:00:02.0: BAR 0 [mem 0xfdc00000-0xfdffffff 64bit]
+    acpi PNP0C02:04: Reserved [mem 0xfdefac00-0xfdf3abff]
+    resource: resource sanity check: requesting [mem 0x00000000fde00000-0x00000000fdffffff], which spans more than PNP0C02:04 [mem 0xfdefac00-0xfdf3abff]
+    caller intel_gmch_probe.cold+0x4b/0x49d mapping multiple BARs
 
-Applying: net/sched: em_meta: reject out-of-range INT shift values
-error: corrupt patch at /usr/local/google/home/willemb/src/kernel/netdev/.git/worktrees/del.11/rebase-apply/patch:21
-error: could not build fake ancestor
+The PNP core has quirk_system_pci_resources() to disable such resources of
+PNP0C01 and PNP0C02 devices, as claiming them can also prevent the PCI
+driver from requesting its BAR. Commit 3ad5df239104 ("ACPI: PNP: Drop
+PNP0C01 and PNP0C02 from acpi_pnp_device_ids[]") moved the reservation to
+the ACPI core, so no PNP device is created for these IDs anymore, and the
+quirk does not run.
 
-pw-bot: cr
+Skip these resources in acpi_scan_claim_resources() using the conditions of
+the PNP quirk.
+
+The error can be simulated in QEMU without the affected hardware. The
+standard VGA device has its 16 MiB framebuffer in BAR 0, and bochs-drm
+requests and maps all of it. So, add a PNP0C02 device with an extra SSDT,
+which has one range inside of that BAR, like on the SL300, one across its
+start, and one outside of all BARs, which has to stay reserved:
+
+    $ cat ssdt.dsl
+    DefinitionBlock ("", "SSDT", 2, "TEST", "BAROVLP", 1)
+    {
+        Device (\_SB.MBRD)
+        {
+            Name (_HID, EisaId ("PNP0C02"))
+            Name (_UID, 0x77)
+            Name (_CRS, ResourceTemplate ()
+            {
+                Memory32Fixed (ReadWrite, 0xFD1FAC00, 0x00040000) // inside
+                Memory32Fixed (ReadWrite, 0xFCFFF000, 0x00002000) // across
+                Memory32Fixed (ReadWrite, 0xF9EFC000, 0x00003000) // outside
+            })
+        }
+    }
+    $ iasl ssdt.dsl
+    $ make defconfig
+    $ scripts/config -e DRM_BOCHS
+    $ make olddefconfig
+    $ make -j$(nproc) bzImage
+    $ qemu-system-x86_64 -M pc -enable-kvm -cpu host -m 2G -vga std \
+          -display none -serial stdio -no-reboot \
+          -acpitable file=ssdt.aml -kernel arch/x86/boot/bzImage \
+          -append "console=ttyS0 panic=-1"
+
+No root filesystem is needed, as the messages are logged before the
+expected panic, which ends QEMU. The addresses in the SSDT have to match
+BAR 0 of the VGA device, so adapt them, if the firmware assigns a different
+one than below.
+
+Without this patch, bochs-drm fails to request its BAR, and mapping it
+triggers the warning:
+
+    pci 0000:00:02.0: BAR 0 [mem 0xfd000000-0xfdffffff pref]
+    acpi PNP0C02:00: Reserved [mem 0xfd1fac00-0xfd23abff]
+    acpi PNP0C02:00: Could not reserve [mem 0xfcfff000-0xfd000fff]
+    acpi PNP0C02:00: Reserved [mem 0xf9efc000-0xf9efefff]
+    [drm] Cannot request framebuffer, boot fb still active?
+    caller devm_ioremap_wc+0x49/0x90 mapping multiple BARs
+
+With it, both messages are gone, and only the range outside of the BARs is
+reserved:
+
+    acpi PNP0C02:00: Skipped [mem 0xfd1fac00-0xfd23abff] because it overlaps 0000:00:02.0 BAR 0 [mem 0xfd000000-0xfdffffff pref]
+    acpi PNP0C02:00: Skipped [mem 0xfcfff000-0xfd000fff] because it overlaps 0000:00:02.0 BAR 0 [mem 0xfd000000-0xfdffffff pref]
+    acpi PNP0C02:00: Reserved [mem 0xf9efc000-0xf9efefff]
+
+Fixes: 3ad5df239104 ("ACPI: PNP: Drop PNP0C01 and PNP0C02 from acpi_pnp_device_ids[]")
+Cc: stable@vger.kernel.org # v7.0+
+Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
+---
+
+Notes:
+    Prepared with Claude Code (claude-opus-5-6), including the testing below.
+    
+    Tested on the ThinkPad SL300 with v7.4-rc7-387-g1e61db4fe7c3 plus this patch and Debian's configuration: The four ranges, which partially overlap a PCI resource, are skipped, and the warning is gone. i915 initializes and provides the console framebuffer.
+    
+    The QEMU test from the commit message was run with QEMU 11.1.2 on v7.4-rc7-387-g1e61db4fe7c3 with and without this patch, with the machine types pc and q35. Without the SSDT, the unpatched kernel logs neither of the two messages.
+    
+    The quirks quirk_amd_mmconfig_area() (PNP0C01) and quirk_intel_mch() (PNP0C02) are no longer run for ACPI devices for the same reason. This patch does not address them.
+
+ drivers/acpi/scan.c | 38 ++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 38 insertions(+)
+
+diff --git a/drivers/acpi/scan.c b/drivers/acpi/scan.c
+index 9218264f8da1b..9eb0d897174b8 100644
+--- a/drivers/acpi/scan.c
++++ b/drivers/acpi/scan.c
+@@ -2698,6 +2698,41 @@ static void acpi_scan_postponed(void)
+ 	mutex_unlock(&acpi_dep_list_lock);
+ }
+ 
++/*
++ * Some BIOSes have motherboard devices with resources that overlap a part of a
++ * PCI BAR.  Reserving them may prevent the PCI driver from requesting the BAR
++ * later.  A resource that encloses the entire PCI resource is fine: This
++ * happens when it describes a bridge with PCI behind it, for example.
++ */
++static bool acpi_scan_overlaps_pci_bar(struct acpi_device *adev,
++				       struct resource *res)
++{
++	struct pci_dev *pdev = NULL;
++	struct resource *r;
++	unsigned int i;
++
++	for_each_pci_dev(pdev) {
++		pci_dev_for_each_resource(pdev, r, i) {
++			if (resource_type(r) != resource_type(res) ||
++			    resource_size(r) == 0 ||
++			    (r->flags & IORESOURCE_UNSET))
++				continue;
++
++			if (!resource_overlaps(res, r) ||
++			    resource_contains(res, r))
++				continue;
++
++			dev_info(&adev->dev,
++				 "Skipped %pR because it overlaps %s BAR %u %pR\n",
++				 res, pci_name(pdev), i, r);
++			pci_dev_put(pdev);
++			return true;
++		}
++	}
++
++	return false;
++}
++
+ static void acpi_scan_claim_resources(struct acpi_device *adev)
+ {
+ 	struct resource_entry *rentry;
+@@ -2720,6 +2755,9 @@ static void acpi_scan_claim_resources(struct acpi_device *adev)
+ 		if ((res->flags & IORESOURCE_DISABLED) || res->end < res->start)
+ 			continue;
+ 
++		if (acpi_scan_overlaps_pci_bar(adev, res))
++			continue;
++
+ 		if (resource_type(res) == IORESOURCE_IO) {
+ 			/*
+ 			 * Follow the PNP system driver and on x86 skip I/O
+-- 
+2.56.1
 
