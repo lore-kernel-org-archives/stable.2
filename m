@@ -1,89 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798657937;
-	b=UkYQwSZuvvuXzYAI02avUoysqrGedqxUI/u5DgKjPYkrCRGkzMA22NoE+pzrs1+L1eEk
-	 2oCHG433alLs2/CmO33ICITxUFOmB5L7XtQozzPLZtjdpmb2NX3G+NPHnNcG4TKp03ny8
-	 VKp1s040h3GiyM8gJz43B1Cj5qEyP/UQmeltP8fn/HU2hk2sRrsbDM88+hoH52eaX8IyT
-	 Z9VmSTx3Pwt3vbK5NbWAgXtTpKJxUFnmn4kCB4w6tiJWju4IKZSBaPppTFobs7u2MqZ8r
-	 MtXlUH9b9j7CBl5bd8qZuiIIX9IJmQc8XpQ0ms0pin79FcciMHk9/87JLCsroBKGQRw==
+	t=1798658810;
+	b=3KKJaVfE1+J+MCpJeR46jMD5OkN1i5e1BfApTGBc4IhIKcARRAzcK0SzVBD7ZSoydPp6
+	 UqAqTE1AT8QECH2E32PCxuHluAGWC2k3jvgpeFkljOMQ4japD11hmrcJJ7y7gVx31aypx
+	 EWmLzjOLGnkViogHTYonOuT8L8hoWjMbtUtXyYzuPL339CAwPCZ0b2TZFTArDmoZUfY9F
+	 c48R57wwDa2nRzdr5/SQGs5dHlG0GK42to7+4QfFtwQPXrKFVkrUBc5FDjl3v8e8dRC8G
+	 mtLoMMGlIDRASze6Q1MTkV9FabLupZkAVW7xtVLtspUAHNhdYD7ibJZPxiGengAR2Ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798657937;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=1PfEuSKFSMGvyBXlIBv5gF/vMw33eNx5D86J6F9tJ/k=;
-	b=1wjTvkcIQfZWGgsmn8SJgGz6CuB+/i/V/tPOr0ZIoiOGAKAHo3Yi5uPg6WGRz0FVN0Aa
-	 ybsFxm3fGHzEbBsqFrDOB3TUXZtiisRHyLJiWtRL1Q4/+bXMNUFfPXFr98BbF1ukanWc2
-	 43vr/7Fj1yUh4mFVTKn0q/vsQB/FK29TdytmPr9YppexfZSwAfJFhnuX3qNXyp7J876CL
-	 xyxR+TvEVkbB+Y11Ck6Gm4vAiSjITy11GSJlPYwBTJjNBGpXBIODev1UClyvzzBaB6V2J
-	 9ek/1KeuyHJVHLkkmoIWUk367j+kms8HuLbyjhmVgLJ818lLxZQdqUOhUfR0wusLkkg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798658810;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=He978OKnvVjBn+s/i+E3C+d7iSHfUMYWbGLDBc3QTqA=;
+	b=hANbzJy2VYZM1e3X++Yq+xIo1fiPme8gmLlEBjtZEqNjsYeoAYohPqWtvip1Ta1E9WX9
+	 B5KaPLWDxxDJkEF+OiAKG0hH46fEXnSPoGdSv08ftsxPGhM1ZDRM5RJa7afDhoANoK4BG
+	 BwDVJOYLtKwjBQJsKF0cbCkepK5eht3tMk7uUYl1dB9DTD9+8ETQkwOQ8cRyoalsQXgo9
+	 tpljt7B4Oco0Kvh8E1tkcl/9gTZWbDN5l3OrrKNMkKp3SfKW0h5Hp65okVxAFJvkCC+cU
+	 jBJRSgteZxpgwsS6DQcLD0yKtUh9UFniFUXUuEk6cwZvAbrMQczevvmiOo0MuA3R2fA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IH60zhtE;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Jf5LlYdN;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99EED606A31F
-	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 19:12:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99EED606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B125A606A683;
+	Wed, 30 Dec 2026 19:26:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B125A606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IH60zhtE
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so64073625e9.2
-        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 11:12:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Jf5LlYdN
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798657935; x=1799262735; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1PfEuSKFSMGvyBXlIBv5gF/vMw33eNx5D86J6F9tJ/k=;
-        b=IH60zhtE+vJywn/Wh82KUowNGWGyi3VkHeLiJW2TQ9cC2pO9OaULhZHi7eqVy7cwcH
-         JGEuTCU6lNaM9g9EbkpEkeL3hPb/wgPsVOA/MmCw6xn8SXpKL/BU9V9X3x5Q7Rb30A2j
-         Vb/lJ/ghhtpgKEvdoIaO4rdfEdypokIP8hB/nAUZdKDd22dMFxkokkyWjYBE6EFzZIx9
-         v+RGfEmO7dj7xUPOMyBFB5Bzat06/FyummqrwZwFAe+SSWhDbAhxmv6GPgaPZGvnbMqd
-         wnPhp/99NfBj9b1DPBTW7wPss4QI50w3z0/8rQrrREsR6W2xpCBzrJRfkOsZtChA70if
-         saWw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798657935; x=1799262735;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1PfEuSKFSMGvyBXlIBv5gF/vMw33eNx5D86J6F9tJ/k=;
-        b=j2iZ8w/lapAE+qqPNrVPQ+E8zBR3J+PBacykuIVwoOuXMuQbHGBpOR/BzaT58H4/fC
-         RBE+WSBLN+w/wc0cKNqBcrwjpH2Jxb990iY8Qw2j/EJSwm8AIugYvbhDj14SsOrrXko7
-         XWcTfmUzRuG42cuNE3tWx8mb698i1wv87y3dV0Iu8nXvEM/c6s2GfdiqQ0OsNXPralho
-         LBvxTAqAr3pmzHs2Akp8eBU+OIKG1u3Agd1ZWT37o7f/OKGlirAQGQ52quZQlDoCf/0Y
-         RelowOqqXN3FXdCjzUUddV6NFPgMrTl0PmSkt0KN2r+0OtvxnLKiYjToqTfWWve5NkX1
-         BHkw==
-X-Forwarded-Encrypted: i=1; AL+hErFWD2V3lR1h72lALB+h+vxUr1z4HwVyfcDgvsiO4LUuU8iPm6X5/tA3FzBluVdgVzOY+Sy52WQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGLAy7g4Z9Gp2FMuuwxdK9pmwO+dHgRk04dGX6K2R2iObUWkeCO
-	2zDR0xKrW7EUsCvCHroST2nOGIw7wVAdCdMr7xh4PqUaXLZR2eCxFdGz
-X-Gm-Gg: AZFdTZfidiyHF/hnuvjRL60Jze0c5wggkDPBPRppGf/2OIHtsosP4O5Qml+tM1PJ2QR
-	D/Cl8Pxbo5Len5icctYuoeeVrUQTOVikd5szOumBaDAppQOeVguKTO0ndQZl0yCH+/Bd2eYlWvx
-	QeLF/JSbmH8d/UzhdmKiC4ZaCW1o/1lmKWekeNn7hcsryBPx9eG1WBSg1bSV/nn0R2gHadRPS0F
-	Zs/XGwbTMnd0Wvj38d8bTp+/nErPfkqNUXQtslXWEdzmhsGBqoR3Ut0K3KD9N60fdn+/cDl62R7
-	WRbPjYwuKdmjZunMBQNd56OEMCefcVtpgdO4W70QPfChWkn5d7e2qfsZGSJvFeJIEPzuUivymSA
-	sWLx+cgURbI+uwPNqmTUoTg44a8uWUUSbiVeAQzGhJGmoaXpvWP0lCuR6Ap+0yCU94vU/Ws5DX2
-	7eB0FJh8wqBN6h6mDk/23y7fXBxtJFPifFcIzecUpa8MC9Bk/LLVMbbfM9L/PJERrRgD9s9VCOf
-	2nT9sUGbdVrTlsGVsQfbIHoIF5KYG++Glg8CC9n+5FXFgg/4EkYuX6SMBmXTYVUlen0c7aPRfGe
-	8sAyu78aYOZGRZe3DAwhwnXJctWiCy5Ed2JdyQfiuuGxXyupU6ZHZST5s4YRi/74SG24YNkvcq+
-	EpRdzMnSfWW0348N9V7usNYWWwLlCAjgqf8gbt9wOIiiCNGg=
-X-Received: by 2002:a05:600c:3507:b0:4bd:93a4:5101 with SMTP id 5b1f17b1804b1-4bdcf8b9125mr436621395e9.28.1798657934847;
-        Wed, 30 Dec 2026 11:12:14 -0800 (PST)
-Received: from ?IPV6:2a02:810d:7e08:8800:e4c4:7fd4:ae00:4773? ([2a02:810d:7e08:8800:e4c4:7fd4:ae00:4773])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2a5171sm1074220795e9.2.2026.12.30.11.12.12
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 30 Dec 2026 11:12:14 -0800 (PST)
-Message-ID: <440ea5b1-c68f-4361-9ea9-90623da8f703@gmail.com>
-Date: Wed, 30 Dec 2026 20:12:12 +0100
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798658810; x=1830194810;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=He978OKnvVjBn+s/i+E3C+d7iSHfUMYWbGLDBc3QTqA=;
+  b=Jf5LlYdNtq/N4A+55V4zpLEIJCghfvVcMk/gAZOQQWbP5N/J2TWpkzJn
+   2nWofH0YluqxlcsLVzd4WWxyv46TpyNP+FbbQ1WctdkYO9uKkcuwwmIy3
+   lGnZyGZcVqt5RPwBFGMtg3BXksGkgXTkQSyRRC3zI/inj4bXN84P6qX5L
+   vpQOaIDcfTwQWjMxUba1N7Yn2Xz1Q/l5TY7x93uCKhOpA8HZsMfLFIhaj
+   zqOU8YMOewaidaoGUvBlmMJ1wFXiULb5hKG3mozr99yS57FHk4VRWsMdx
+   +p8Y0xvR2zVYlihJBLEpdpQid9uV1plxZNg/ukn68qKHk9OvJmTnT0mLe
+   A==;
+X-CSE-ConnectionGUID: MoXXkp9SQUmOe7SpI7DClA==
+X-CSE-MsgGUID: JmKerrIpRxaKa8iOj0bdnw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7723721"
+X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
+   d="scan'208";a="7723721"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 11:26:49 -0800
+X-CSE-ConnectionGUID: oG1qt6wbTDCd/GjN7vk4Bw==
+X-CSE-MsgGUID: yl0O9ngNRaSyz6dxE6/X1A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
+   d="scan'208";a="20719839"
+Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.244.114])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 11:26:47 -0800
+Date: Wed, 30 Dec 2026 21:26:44 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Sasha Levin <sashal@kernel.org>
+Cc: Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>, linux-gpio@vger.kernel.org,
+	Kent Gibson <warthog618@gmail.com>, stable@vger.kernel.org
+Subject: Re: [PATCH] gpiolib: set desc->gdev before the device is added to
+ gpio_devices
+Message-ID: <azVa9J9Dq1hKBND1@ashevche-desk.local>
+References: <20261228165332.448997-1-sashal@kernel.org>
+ <azN4qaUddhx-5WD0@ashevche-desk.local>
+ <20261230001116.1580350-1-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -93,172 +82,32 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] scsi: target: tcmu: defer ring free on configure
- failure
-To: luob87709@gmail.com, "Martin K. Petersen" <mkp@kernel.org>
-Cc: linux-scsi@vger.kernel.org, target-devel@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261224040801.486-1-luob87709@gmail.com>
-Content-Language: en-US, de-DE
-From: =?UTF-8?B?Qm9kbyBTdHLDtsOfZXI=?= <bostroesser@gmail.com>
-In-Reply-To: <20261224040801.486-1-luob87709@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261230001116.1580350-1-sashal@kernel.org>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Hi Bin Luo,
+On Tue, Dec 29, 2026 at 07:11:16PM -0500, Sasha Levin wrote:
+> On Tue, Dec 29, 2026 at 11:08:57AM +0200, Andy Shevchenko wrote:
+> >On Mon, Dec 28, 2026 at 11:53:32AM -0500, Sasha Levin wrote:
+> >> Fixes: fa17f749ee5b ("gpiolib: unify two loops initializing GPIO descriptors")
+> >
+> >It seems to me that the code is plain revert of the above. Can we make it clear?
+> 
+> It's not quite a revert. The loop which that commit removed ran right after the
+> device was added to gpio_devices, so putting it back there would still leave a
+> small window where desc->gdev is NULL. The new loop runs before the device is
+> added.
+> 
+> The window came with e348544f7994 ("gpio: protect the list of GPIO devices with
+> SRCU"), and fa17f749ee5b ("gpiolib: unify two loops initializing GPIO
+> descriptors") made it longer. I can spell that out in the commit message.
 
-thank you for finding this issue.
+Ah, okay, please add a couple of words, indeed.
 
-While your patch AFAICS fixes the bug in tcmu, we still can end up with 
-a userspace process holding fd and mapping to an already unregistered 
-uio device, blocking further attempts to configure tcmu again.
-
-I'm wondering whether we better should wait in tcmu_open while 
-tcmu_configure_device has not succeeded yet and then check in tcmu_open, 
-whether configure was successful?
-Therefore in tcmu_configure_device we could acquire udev->cmdr_lock 
-before calling uio_register_device and release it after having checked 
-the result of tcmu_send_dev_add_event, resetting e.g. mb_addr in case of 
-error.
-In tcmu_open while holding udev->cmdr_lock we can check for successful 
-configuration (e.g. mb_addr is set). If the check fails, return -ENODEV 
-and thus refuse the open.
-
-Best regards,
-Bodo Stroesser
+-- 
+With Best Regards,
+Andy Shevchenko
 
 
-On 24/12/2026 05:08, Bin Luo via B4 Relay wrote:
-> From: Bin Luo <luob87709@gmail.com>
->
-> In tcmu_configure_device(), uio_register_device() exposes the UIO device
-> before tcmu_send_dev_add_event() waits for userspace to handle
-> TCMU_CMD_ADDED_DEVICE. Userspace can open and mmap the UIO device during
-> this window, taking a reference on udev->kref via tcmu_vma_mapped().
->
-> If tcmu_send_dev_add_event() then fails, the err_netlink path unregisters
-> the UIO device and immediately calls vfree(udev->mb_addr) even though an
-> active VMA still holds udev->kref. Unregistering UIO does not revoke
-> existing VMAs, so a subsequent page fault in tcmu_vma_fault() calls
-> vmalloc_to_page() on the freed mb_addr, gets NULL, and crashes in
-> get_page(NULL). Skipping tcmu_release() after UIO unregistration also
-> leaves udev->inode stale and TCMU_DEV_BIT_OPEN set.
->
-> Unregister the UIO device before dropping the configure reference, clear
-> udev->inode and TCMU_DEV_BIT_OPEN, and skip vfree(udev->mb_addr) when
-> kref_read(&udev->kref) > 1 so active VMAs remain valid until unmapped
-> (freed via tcmu_dev_kref_release() or on a subsequent configure). Keep
-> freeing udev->data_bitmap (under udev->cmdr_lock) and info->name on
-> err_netlink so configfs parameter updates continue to work once configure
-> fails. Serialize tcmu_configure_device() with a TCMU_DEV_BIT_CONFIGURED
-> flag to prevent concurrent enable writes from racing on udev->mb_addr
-> cleanup or double-configuring the device, and return -EBUSY while an old
-> VMA still holds a reference.
->
-> Fixes: 7c9e7a6fe11c ("target: Add a user-passthrough backstore")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Bin Luo <luob87709@gmail.com>
-> ---
-> Changes in v2:
-> - Only defer vfree(udev->mb_addr) when kref_read(&udev->kref) > 1; still
->    free udev->data_bitmap and info->name on err_netlink so configfs
->    parameter updates (max_data_area_mb, data_pages_per_blk,
->    cmd_ring_size_mb) remain allowed after a failed configure.
-> - Serialize tcmu_configure_device() with TCMU_DEV_BIT_CONFIGURED
->    (test_and_set_bit_lock / clear_bit_unlock) so concurrent enable writes
->    cannot race on kref checks or vfree(udev->mb_addr).
-> - Update Fixes tag to 7c9e7a6fe11c ("target: Add a user-passthrough backstore").
-> - Fix Signed-off-by capitalization to Bin Luo.
->
->   drivers/target/target_core_user.c | 44 +++++++++++++++++++++++++++++--
->   1 file changed, 42 insertions(+), 2 deletions(-)
->
-> diff --git a/drivers/target/target_core_user.c b/drivers/target/target_core_user.c
-> index 481b16f..4c5af81 100644
-> --- a/drivers/target/target_core_user.c
-> +++ b/drivers/target/target_core_user.c
-> @@ -123,6 +123,7 @@ struct tcmu_dev {
->   #define TCMU_DEV_BIT_BLOCKED 2
->   #define TCMU_DEV_BIT_TMR_NOTIFY 3
->   #define TCMU_DEV_BIT_PLUGGED 4
-> +#define TCMU_DEV_BIT_CONFIGURED 5
->   	unsigned long flags;
->   
->   	struct uio_info uio_info;
-> @@ -2214,9 +2215,30 @@ static int tcmu_configure_device(struct se_device *dev)
->   	size_t data_size;
->   	int ret = 0;
->   
-> +	if (test_and_set_bit_lock(TCMU_DEV_BIT_CONFIGURED, &udev->flags))
-> +		return -EBUSY;
-> +
-> +	/*
-> +	 * If a previous configure attempt failed while userspace still held a
-> +	 * mapping, defer re-enabling until all VMAs have been released.
-> +	 */
-> +	if (kref_read(&udev->kref) > 1) {
-> +		ret = -EBUSY;
-> +		goto err_configured;
-> +	}
-> +
-> +	/*
-> +	 * Pair with the release semantics of kref_put() in tcmu_vma_close()
-> +	 * before freeing the ring buffer kept alive from a prior failed
-> +	 * configure.
-> +	 */
-> +	smp_acquire__after_ctrl_dep();
-> +	vfree(udev->mb_addr);
-> +	udev->mb_addr = NULL;
-> +
->   	ret = tcmu_update_uio_info(udev);
->   	if (ret)
-> -		return ret;
-> +		goto err_configured;
->   
->   	info = &udev->uio_info;
->   
-> @@ -2306,17 +2328,34 @@ static int tcmu_configure_device(struct se_device *dev)
->   	return 0;
->   
->   err_netlink:
-> -	kref_put(&udev->kref, tcmu_dev_kref_release);
->   	uio_unregister_device(&udev->uio_info);
-> +	mutex_lock(&udev->cmdr_lock);
-> +	udev->inode = NULL;
-> +	mutex_unlock(&udev->cmdr_lock);
-> +	clear_bit(TCMU_DEV_BIT_OPEN, &udev->flags);
-> +	kref_put(&udev->kref, tcmu_dev_kref_release);
-> +	/*
-> +	 * Userspace may still hold an mmap VMA referencing udev->mb_addr.
-> +	 * Keep the ring buffer alive until the last VMA closes (freed via
-> +	 * tcmu_dev_kref_release() or on a subsequent configure), while still
-> +	 * freeing data_bitmap and info->name so configfs updates keep working.
-> +	 */
-> +	if (kref_read(&udev->kref) > 1)
-> +		goto err_vzalloc;
-> +	smp_acquire__after_ctrl_dep();
->   err_register:
->   	vfree(udev->mb_addr);
->   	udev->mb_addr = NULL;
->   err_vzalloc:
-> +	mutex_lock(&udev->cmdr_lock);
->   	bitmap_free(udev->data_bitmap);
->   	udev->data_bitmap = NULL;
-> +	mutex_unlock(&udev->cmdr_lock);
->   err_bitmap_alloc:
->   	kfree(info->name);
->   	info->name = NULL;
-> +err_configured:
-> +	clear_bit_unlock(TCMU_DEV_BIT_CONFIGURED, &udev->flags);
->   
->   	return ret;
->   }
-> @@ -2346,6 +2385,7 @@ static void tcmu_destroy_device(struct se_device *dev)
->   
->   	/* release ref from configure */
->   	kref_put(&udev->kref, tcmu_dev_kref_release);
-> +	clear_bit_unlock(TCMU_DEV_BIT_CONFIGURED, &udev->flags);
->   }
->   
->   static void tcmu_unblock_dev(struct tcmu_dev *udev)
