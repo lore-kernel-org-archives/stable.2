@@ -1,74 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798623590;
-	b=ywUGJckH16/IXtf8QQbS13d6aLikrRvncuVba02lCNqOF2MdlwXznCvTuDF5oJuc8ulj
-	 gETucGqWZWmv26+LhPXrWvbIh+xIFPjiTqgqbVBWkU38bS/HpdXe+/f6azDf4MRT9GL5y
-	 TKPRHboNV4xDqMbgxVotmipaAIr7HfD5S86ezotLzHWICodka0JMiOqfXAKZxuMWEiQ3+
-	 eCJWcMSN1e2oZJ4vGSjHNhoMhnigz5EnXfvYDj6umkRAA9G9RcD7FjLewg/bCp54kKuBd
-	 YRpIsCxSjnr6igF6OpFeDXzgdxzy7pldOk9qDxNvODEPpsRZYVLiMLQz+3lqVHFv/Fg==
+	t=1798623953;
+	b=UjS6E9ouJaGrKKxSbUy7jLD2XyW0B4pa/fJawWZE8VVJR3LAK5BzanH/Bb+BuzrHKyFQ
+	 LQU4/axUNsI1dqEEt0CDFuzz+K1spN9yjGr0kxPppprSTHRTNL5o2mhfNRa2mz45vv3ij
+	 Ky+rgUCCbL9Fh8SWDBjt1D2Eq5IhVyukIlpndzA+Tsu+dQ13VhpEH6QuEaMHdSajnEriI
+	 NS034KP+TvcegXDI24F6JgD9EWE9UY0trPB6K27C164r4MV+MonfR0psDn8+Np/JIb0li
+	 a3e+iTfwrYcDY63Wk6lAzg83ZcuVDqPCzonh1LReoiDOT9WQh7JimP0cgC7txdsZgVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798623590;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
-	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ysfi9xrtpCBaV0UCMMGA6ScSwoJY0gSLawqSN9CQthQ=;
-	b=PtjgYjSao0DqjhImxqMPXIJGrUCxTf9eJvoA4L71YKgaFfZKX9TF15TgrbtEHmhxmKxk
-	 BxlMFXs2c/hktRkhVzkrDQUQ48QpXS/sCEb5B+AW9aznQkOfvMDyq+N7Qn9vPxE8K9BW9
-	 3wO7tAg6in51hIrjMUUfTNOq2XiRD1Ii2tuC9HGCSiDwvL1rvksCyPhJRq/x66aepoqP5
-	 RZ0C9cI7SSC9FVikbr4kpcuOO5Pzj2UwNCe3nh2rFP5jUlyG95203S07Zx7RB676wJVyx
-	 wBC5h/MnuZeRDdEnkhE2qhsXqLO/gsciKNH9A9zTmSqLluQMAnxUX7D1hX4VabV36Zw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798623953;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=9PazINiac9ft4sCwHSibp34EhAU4SKBRxURGAMVNeh4=;
+	b=X/7IvbOWPer1uE/xNtrHQv5fhnzBeiOAfK5ovxelnFbQIhlawpqqheUfRwjvIMsDn6Ss
+	 sNGXf0hzL8ThatvgmsvHf9RUU5V8iKZiZbWCWgBIndoEyTOiK56SDsLKcQw1t/KLtwxub
+	 +f4BXH/nf6a7rGHUPmChotzYnHHNg15YSJN8e6To7wQ+WTFfHqkL9I878PD7HiPz5c5py
+	 7b1Vez1xi3in8LIFRyun+fm4WAefcwxT4vJED9oEtmTaqkCC6XAHnyoes8oE+ecSGrzIw
+	 rG/inEF0pjIMgNTEpL13S/7MYnP7NMkb/fx/wgoX/MxalZ912fhsBXa7C/ayX8FzVEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dbePta2r;
+	arc=none smtp.remote-ip=209.85.210.169
+Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15811606A682
-	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 09:39:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15811606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: eef6e3b4043411f29a56ed5b684f684d-20261230
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:8769da51-bb1b-436f-8c08-7393b515ab11,IP:0,U
-	RL:0,TC:0,Content:-5,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
-	N:release,TS:20
-X-CID-META: VersionHash:7db8b62,CLOUDID:282cfe27e3239b739dedf832b7853093,BulkI
-	D:nil,BulkQuantity:0,SF:102|850|865|898,TC:nil,Content:0|15|50|99,EDM:5,IP
-	:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,
-	LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: eef6e3b4043411f29a56ed5b684f684d-20261230
-X-User: heminhong@kylinos.cn
-Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
-	(envelope-from <heminhong@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 1690194560; Wed, 30 Dec 2026 17:39:39 +0800
-From: Minhong He <heminhong@kylinos.cn>
-To: Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>
-Cc: Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
-	Minhong He <heminhong@kylinos.cn>,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72939606A6B8
+	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 09:45:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72939606A6B8
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dbePta2r
+Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8f27d31fc4cso4657204b3a.0
+        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 01:45:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798623953; x=1799228753; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=9PazINiac9ft4sCwHSibp34EhAU4SKBRxURGAMVNeh4=;
+        b=dbePta2rXQos0zoA/YKnFMLdl0PAfgVNoHDlMsOy0k/2R3EniMCodGuHLmH0P/TW2q
+         Ggoe+1++xrVFobipGdk/8TWrMuvjpsG9hOO3BmFCj+rkd5X88gkz3rG8glPK1CUZsDwV
+         VkPFczhBT7G6JnDEkr6a/B+gr6TS+Sm2wie8M/MR6EUIWgPOOWwzx6rvhPemd4YbsfGj
+         RkEBIqZKJrwz87HkPx00tkHZ0fjpaNNbx6Qk24V6Mv1ptUP/uV/8UPuTt30FkOHZveRw
+         +foP4mC+VMyW/cb19HQHaws7+tOQZJEgvP7KOQwwgix8a9ReqMH3URHtLLIpj5+vNt/Q
+         UVNA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798623953; x=1799228753;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9PazINiac9ft4sCwHSibp34EhAU4SKBRxURGAMVNeh4=;
+        b=FEe+pnJt/R0I+VRXApj2dh1qWRHJywDVCKANBH0ktfX3yibuHPjbs9hyixY+zHwVp4
+         mGVilO45QgNdgcle7q6V1Q/nq32Nvs6d5GOzA0T7iFZu180NlgBmc1i+BJRTA1rRYld2
+         wU2J1hjQ3VzV3OqPcw0TuPSLDOL1YYi5rh1QqsrOAdym0Os1XKrdwnq1QkvItAtTe+C7
+         SFWkPok8x3ytOt1R5M2faDpofvHQB3ehravf5UCISutih7R80QBRNepRHfTiD8bqA2pm
+         YSc21nbzDgp2YqzC7UKKB07UhUCIN6KboB8zf/Ho9RX+M5M35YdU8RqoofQW5kLfHjVW
+         CGIg==
+X-Forwarded-Encrypted: i=1; AL+hErH1TmLJOCEaKPVbU7enT4Q/+N2V4rARoTgdxbkj4WiM/9qjz/rRpeN+4b9Tg8K5FN4OkZbdgGY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHaS27UmB4/u6EfWVLNnYg47Yh1ChgjqdohphG+7f9RtlGMTXSK
+	1j+2mmtbmBH8XSsbFrJneQMcIycZNspRHmqupw+RCx7X1X5bcOwV4YwR
+X-Gm-Gg: AZFdTZelS8WYHFeKnCsK/F7XLMumW59SvV0AXUgW/z01rifchnNdQW9T4djXpfpmWrD
+	Sh4eZ+ZPQafc+kXU59UBh+tjAlc298oVq5pYBZ/yJElh7SPAR/7rHi8xjkb2Zfv8sqvTYNH56MH
+	eQ4xweC2Au8/bazF2sdAOM0VTLZWJCBFsogsgC4jkLr5x6Ha/arxMVMS8IZ1/NmmxS0HW2tVRCT
+	jMMXKUkJXWp/Nu2w6M6CXoapbCP5utOsUHIT/w2FpM3biCrDoCNAnSqGQIsYoObWeL2o+sBRLaF
+	9qeRMQa/rcbeKn3oEpZrNc1w505rKwEc376Ilb7344TdfLT/5BNDefe5Wwlkka8OmKj3isTBX78
+	qvu5I6H/wGQgaygOiJcQDj9klO5FZo2RS6CrMk2ixiIbpJx+5e+6aEch+jj/MrBTt7mMWvk3GBW
+	Arq8Y7L9PcVuXpD2OBZwiKPWvkpD+CiiqdrVlWS5cul4uQ94MA2VywheC4XL+v0eBpOS9jH2jCB
+	siQSpM9DKdBOXbWEPS05a0JH1w4bIvQFVBv4HZt6mK1mBOQ/bmr7jRZ51wxUyDh4iVXyGYqNcCt
+	kv7P8BeMRX7lufeglkkANEqI71NdISj9m1s=
+X-Received: by 2002:a17:90b:2d47:b0:3bc:95c6:af4d with SMTP id 98e67ed59e1d1-3bc95c6afabmr6037491a91.42.1798623952699;
+        Wed, 30 Dec 2026 01:45:52 -0800 (PST)
+Received: from dell ([82.117.226.23])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb8c08bab0sm29904640a91.3.2026.12.30.01.45.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 01:45:52 -0800 (PST)
+From: Yuansheng Yang <0xbeac@gmail.com>
+To: Joshua Crofts <crofts@kernel.org>,
+	Jonathan Cameron <jic23@kernel.org>
+Cc: David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] KVM: arm64: Validate the host vCPU's VM in ctxt_has_mte()
-Date: Wed, 30 Dec 2026 17:39:29 +0800
-Message-Id: <20261230093929.528614-1-heminhong@kylinos.cn>
-X-Mailer: git-send-email 2.25.1
+Subject: Re: [PATCH v4 2/2] iio: trigger: loop: fix use-after-free on configfs removal
+Date: Wed, 30 Dec 2026 17:45:46 +0800
+Message-ID: <20261230094546.1519645-1-0xbeac@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <347d97d3-6658-4c67-9b33-d7072307d9e9@kernel.org>
+References: <20261230062749.1388607-1-0xbeac@gmail.com> <20261230062749.1388607-3-0xbeac@gmail.com> <347d97d3-6658-4c67-9b33-d7072307d9e9@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -78,67 +103,35 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Under pKVM, a host vCPU's ->kvm is host-writable, while ctxt_has_mte()
-follows it through kern_hyp_va() and dereferences kvm->arch.flags via
-kvm_has_mte() without validating it first.
+On Wed, Dec 30, 2026 at 09:13:18AM +0100, Joshua Crofts wrote:
+> On 30-Dec-26 7:27, Yuansheng Yang wrote:
+> >  static int iio_loop_trigger_set_state(struct iio_trigger *trig, bool state)
+> >  {
+> > -	struct iio_loop_info *loop_trig = iio_trigger_get_drvdata(trig);
+> > +	struct iio_loop_info *loop_trig;
+> > +	struct task_struct *task;
+> > +
+> > +	guard(mutex)(&iio_loop_lock);
+> >
+> > +	loop_trig = iio_trigger_get_drvdata(trig);
+> >  	if (state) {
+> > -		loop_trig->task = kthread_run(iio_loop_thread,
+> > -					      trig, trig->name);
+> > -		if (IS_ERR(loop_trig->task)) {
+> > +		if (!loop_trig)
+> > +			return -ENODEV;
+>
+> -ENODATA is better.
 
-A malicious host can therefore point ->kvm at any address in the hyp
-linear map: an unmapped one faults at EL2 and panics the hypervisor,
-taking every protected VM down with it, while a mapped one lets the
-host probe bit 1 of an arbitrary word indirectly through the TFSR_EL1
-save/restore decision.
+Thanks for the review. I used -ENODEV because a NULL drvdata here only
+means the loop trigger has already been removed via configfs, which
+matches how the IIO core reports access after unregistration
+(indio_dev->info == NULL -> -ENODEV), whereas -ENODATA is usually for
+missing match data or unavailable readings. I'm happy to switch if
+Jonathan prefers -ENODATA, either in v5 or when applying.
 
-Resolve the VM through vcpu_get_kvm()/vcpu_put_kvm(), as already done
-for enter_exception64() by commit cf533b4d3630 ("KVM: arm64: Validate the
-host vCPU's VM before reading it under pKVM"). A loaded (protected)
-vCPU resolves to the hyp VM directly; an unloaded host vCPU's ->kvm
-is read once and pinned, and a pointer the host never shared leaves
-TFSR handling disabled, matching the enter_exception64() behaviour.
-
-Note that this helper runs on both the host and guest save/restore
-paths, so a non-protected VM pays one pin/unpin pair per call, whereas
-protected VMs take the hyp VM fast path and are unaffected. The sibling
-ctxt_has_*() helpers share the same pattern and will be addressed
-separately.
-
-Fixes: ea7fc1bb1cd1b ("KVM: arm64: Introduce MTE VM feature")
-Cc: stable@vger.kernel.org
-Signed-off-by: Minhong He <heminhong@kylinos.cn>
----
- arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
-
-diff --git a/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h b/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
-index f033b6ff077b..7ab3b6df23b7 100644
---- a/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
-+++ b/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
-@@ -7,6 +7,8 @@
- #ifndef __ARM64_KVM_HYP_SYSREG_SR_H__
- #define __ARM64_KVM_HYP_SYSREG_SR_H__
- 
-+#include <hyp/adjust_pc.h>
-+
- #include <linux/compiler.h>
- #include <linux/kvm_host.h>
- 
-@@ -79,8 +81,14 @@ static inline void __sysreg_save_user_state(struct kvm_cpu_context *ctxt)
- static inline bool ctxt_has_mte(struct kvm_cpu_context *ctxt)
- {
- 	struct kvm_vcpu *vcpu = ctxt_to_vcpu(ctxt);
-+	struct kvm *kvm;
-+	bool has_mte;
-+
-+	kvm = vcpu_get_kvm(vcpu);
-+	has_mte = kvm && kvm_has_mte(kvm);
-+	vcpu_put_kvm(vcpu, kvm);
- 
--	return kvm_has_mte(kern_hyp_va(vcpu->kvm));
-+	return has_mte;
- }
- 
- static inline bool ctxt_has_s1pie(struct kvm_cpu_context *ctxt)
--- 
-2.25.1
-
+Thanks,
+Yuansheng
