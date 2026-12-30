@@ -1,90 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798636607;
-	b=1HZnzpr+Hs6vXHcqTnniFtl/NpHhEkE90pG1aeaTUDopmcpUBt2wvPNi8rG/cnqF7BH1
-	 Pj9gcqHP0xZbPmJWAQL3bIBK5Xo7ZOms+Tq1sHSrK6cs4V+JQb6HwDM7OH/808J8JLfUF
-	 AhxAW6ISolwkuSJ/anF5du8rBVc3S1cjvxd/owVHL15eDaQOg9xtS33WzTSWs1dAhGiso
-	 qK4Tz4QF4LJMjmLQcaxnCGN4Rl9uVnMG08lDI42eYV93Mi7pa6K+XnU8eLgFDax9y1fi4
-	 JqnwbimZ8gQaslgzCRVJrO3IrRSTMC5Nyyh0hgSxAWXejKsOvXuxH0LdlHELzTeprHA==
+	t=1798636635;
+	b=5kn+iGLJdHXNP5FxxZdTZF3tb09V+98ZrdYvmeTRLtNm3jC6QYap1zrlzgiv/gRvUdgI
+	 2GYIXXZc/UX8mFiswiS9unPbAEaxyG0yAXZUTfRY+jWWMAgpNTy4gFWP/TV6H7nQwDQnZ
+	 03+WYO7EnpzPWb5Q1XLn9ZcZaucBxv/be78xrFTX5IYfnVYrzDEIGQhtmFP9lxb7IWDZt
+	 YQDz2NAZIxXRdHC4K/qU8XQgXg03RiV4D9io+QL2AnQTcLVnpHVQPtOhu3chIvr5kNjEZ
+	 8Q7mJBypP1a1At9sOi0wNqyNiYlfiHPFv9WdYZiumAhNUrub2sDK2/fVVOsheJR8mww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798636607;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798636635;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=mVlx2CXyPw3vy7umaJ9GVDl4TMVyIb4yHu9NXuDCj0I=;
-	b=Y4wLSckFMPmWqHd6H4PDfQQx3fR/dPkV21IOy21+ufRu3Yt2z2Z1xj11KjAQhPzjRYje
-	 XhQJkywksAE97OStByM7fwx4JZ3mMTkYWo9GTRtRkhRRQyy8fmxC8ctjUqPCLjF6cZbv0
-	 QGL6CUkqyF0p1GsdWSPQ84OvYP3Rf/iYsiuKWJ/7Zyo17i+vUaY2JwlpgRq9JmkV+hUGY
-	 m6ZP22C+EU80+q2Gtd5kEeEBob25X4XLL3dUbWkb/poUIpWilydZgroIelNZ9MnFKKdCW
-	 e+4qM+8Psb5wMLQrV7iUQph+x3sTJ9nl6vL4V25Q0OOReAoqiUverY0nXtu9eRlF6uw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=L3dqlobB2ImqqLzu2AnM20Su5ZFOwTGRLDhlUm/4a8c=;
+	b=o9VDCdf7perw7EvQjH62+tqKgkE8qgDcUzQDNAOzPsHAvNsQgQg3IOvDJtAIzldtoZe4
+	 CREgnEhbh7Sv+wx/UNfJxetDWCjvz/fTZc+uf59NJxSu0EyvnRqcWBeEgva8EfCzvgPMh
+	 gsaauA9919wrHpzi7+IUjXtllMr164+nLK7B8r5odt7CGd2EC+nd2ngpNFTOYFv5Wfyhi
+	 MB9DOp9eVg/KnIqwIdY8516zVkyBSQELA0C22ubfc4oGXA5X1TxP4q0c0NGmBL/kBjyyM
+	 IANWHrTMRpYlcc5bhtouiZ7kzhYtZxBU0CDWn09I4bJyFocCyyF9pfzjo4drit+pK1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="oUBjh/Ou";
-	arc=none smtp.remote-ip=209.85.216.47
-Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ExmWCQEB;
+	arc=none smtp.remote-ip=209.85.216.51
+Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D236606A682
-	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 13:16:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D236606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E393606A682
+	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 13:17:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E393606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oUBjh/Ou
-Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b9515fb1b8so4471638a91.3
-        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 05:16:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ExmWCQEB
+Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3bcb13eb3a3so1078956a91.0
+        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 05:17:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798636606; x=1799241406; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mVlx2CXyPw3vy7umaJ9GVDl4TMVyIb4yHu9NXuDCj0I=;
-        b=oUBjh/OutHOY4IfINvwl9eEpt7EBH0gV3m2EZlpWuFIsZ1XNa+iacEVopUh69KszhW
-         zYtlw7S2G25mipT6zcg0aaZ5JmB9eyQpheFG+FHlwbGYLPB4oSatTftHRz/exz4IXpex
-         sIsydCb/lVPnt0dHce4udnPlmYi4ZKcyPJv+UAGeCKa4EhfmldfabuM67NlPQgxi++Gw
-         +QnOCa5TnDMa6JuK42lIr66lycdcRko0aMEimKuAZ7uItLXXkDpbZsW7C3+0orSwMWZp
-         C5I1npfBcnfLG7uNK3zv577EToRA3KV/E1a62RwdrYLJH0WwFKVVBJaycqn4G5nSzape
-         Fybw==
+        d=gmail.com; s=20260707; t=1798636634; x=1799241434; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=L3dqlobB2ImqqLzu2AnM20Su5ZFOwTGRLDhlUm/4a8c=;
+        b=ExmWCQEBXh0ezbwGgwG79+f0yKMpO65ECsEgLg1CX2T0B57fTU1pJtWKi6mQTfZehu
+         m6oG8eEMX1Lt4vbHIbK1l/jx36SLhnbrDj+NAy9gd/KA/m1uPPCqOGS25iS/Bh2IFjJ3
+         8EuEvWMCIjKH1XkgFrCypuqQje2CVdLaCrpZPlPPxE7qJ5tGH8FaNwg5iAaQQ9ZZmAiV
+         WOSe8HzlfEBgNYCKpqfrvNtivcnQ6nNXWLLmSgf9DSxl5N6p6wQSK1U5umZQz0RFEt7B
+         sb710ZM+EplFm0Ku5KFaEdhlpC11fq/ToTl67Bj5GjWE7YZsnGGTiMh50rm0+4TUQ4eI
+         nuig==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798636606; x=1799241406;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=mVlx2CXyPw3vy7umaJ9GVDl4TMVyIb4yHu9NXuDCj0I=;
-        b=0G1irgA17/S7EZJ8mJ/YibKW7d2IkiAaNuv5MaR8auJ4r7hCh4aW4ENDLtyrvcP35g
-         ch4NS+1oL57G0WA69WksdW8AfydSwAFTvz7DIlWmHb70BbjarQBJq2xOzBGwVVwuJdp2
-         IEhvrwrl9qWZ7DKKNUPftiCVjU3xWWwBVtqR7dwZC/NO0dAQtQMxZnHqoGKBo9zbSrRd
-         MwCwPKZca5cv81zJNLznXA7xcGG6Hl2oNVuJW+NK8urw7230zHUSE1YXGlUseGjPPMFO
-         q4Q7DPbl38jSdVhblqMgCSrU9Ztyg1aujbgGSki+T8SrDyM6oowXUW8Cvjl/+1n1r3CR
-         ORUQ==
-X-Forwarded-Encrypted: i=1; AL+hErHzhU7F7KkbyS/I4mQgSPfjiwoXUYOdMwLc8xEOOkbafRLcFeA9Z2ZkbKu3oxMY1PrT7ualnXA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGDwsEKvQOv1C/JcECpz6+MRcFoN+oJtiR/N21XBvtUPsIwMCx/
-	VHlRifJlrNEG5WowcTOLE1pKjBNko7lMQXO48Px/jbocXvcG67+zr9oW
-X-Gm-Gg: AZFdTZdmsZ6n0qeAwjBNZzSmRLVUeoFV3drOX76KTIEoi89oputAMrb1gIaTfnTNQUC
-	uZ1C3QKVgjbbF7cS4W8n75WtJ3gf2D5E32NB+v4FYErGWUTC8mtY2agb6zGRH5PKEMchLQrPtAG
-	adKTelC66fSul5uC1+RhPYJwEBNslDYI73re+Jq9jehRFsy12SRwDPK2H3CJ9qzYcXLETuEvKNU
-	BotgGjb2hzVCReYo262ag7Vmi3cbHHb2Pyt/4k5sZGDXJait/uq8kBnywbwynZho0Q+Sa8JPgx1
-	0iOtr0+y+/GbflQq2fPe13I9pSPCBmKeIvfptPORpxpZM9+t0xQ6p7eDlI4kn6JGhAC0FiKlWXc
-	JCAdnS4DJgWr8mq/WW3XWhUHrTLei+hcBqii2z1rvb9x8tkIXhzSohjHiC1wIUHuaWreat4E+6W
-	zsPK++XXEV6Umx2N+QGCfQOaOz2YqeecQNTKxdE4fSW38Wf5vNUWTGcKr20jHH+XrUVGOFwRxS+
-	XFrPIYySzX8yqy/obZ+h6/PTjlnygJOegjlZCjSNMbjVxhF+bpwyWaodLedxuP6fJb28BFFfr3+
-	RlVBlajNdXTVfad/7I+ElhZbRcoiz3leo0PBbLnKNx+re/nAiVjUpbAmDglt8w==
-X-Received: by 2002:a17:90b:4d86:b0:3ab:c80:9370 with SMTP id 98e67ed59e1d1-3bbbb4514ffmr18312531a91.20.1798636606486;
-        Wed, 30 Dec 2026 05:16:46 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798636634; x=1799241434;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=L3dqlobB2ImqqLzu2AnM20Su5ZFOwTGRLDhlUm/4a8c=;
+        b=HCBHsMl117EN+fXzRwVBe2cBj2CQ2JrC6ZTPXP98XVv1sR57YWkBI5ysYKpwmKd3Dt
+         bf0MMnYeNn8canmDpPN4DUB/ScEvzScnmDFsudC0kXSevr/uXIWLrHnzgK7gALTTRvg6
+         gGirdMd1atXPDn9ES4RTNdbaMSeFzhbbeOdzu2wMz/2gSrpSUAYViWDvbRfM3rh5jueF
+         BsUomX3EOWISUyNt91HW2kA4F80o4ILv2LS19lqHQSbdSBIVE6VV89gbSAXLlNmVioam
+         EkfE2WUWGMavCVzDPqnYOetxp/v/39upno5S7XXc2prHfRwL1e8bjjV8pTVqMbXrpjbU
+         4Cfg==
+X-Forwarded-Encrypted: i=1; AL+hErE5iDgQKKHWKJPcvZsgX1mlXILKM+5+4Tr9zTEB8S08byT1Em8RCEuyRxkksuOMFnApdU9V46I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGesi6po3QaUZhFGngTmaHEZZ+eD0Mmq+7E/IJxccVFeP37bRyn
+	TjFd4zfaGQUQarAumUVwgZC/KHAo/1QBq6x9ALCWyigvoIMQYDAFPxv7
+X-Gm-Gg: AZFdTZdikdqsChgQFpod0sHHQMjo0mmrLIZsq/R8UT38MTg4xKziR7VxxmM0ZFEOt+/
+	A4Lia2B1GhR+V1go3mEygVS++tOSWSz8MHoUPNFD4Gowp7Qe6fWsPqHvQKgPpsSl6MwgkDxSPAb
+	cFu9pt3zQiXMMMOqoYDUbhAm7GRCTaPcu1Eg57js749guSnUfz44PoLxg22o0ukqrKGNnFPamHn
+	Q3LDlmjLyRUWkKooYJKDgELkoLT33nUoVShcKolUTD2wK7kKFXcn4rlXlALJT83q3vrVrmZwIQZ
+	fhZN0oz2ZHRnAojhqAssqoY+R5wtm+8IzDUissdPEtnvAbUVbGzttSAf10BCegQGxf9QTmPdeOr
+	Hbd7daAkC9ptgfw69nBPbvAMKUVi7otryjzHDTABnXqQpUylwfcT+ghXP0aEKNQ35r7YVeFszxl
+	gas3VZ5NDpt19GVZHEpc4qDwNkPTX9RYFA8Y03hIHqzHXFNoPpeHHqKXJB+3TkPfx21GYcsHKgI
+	BenCfjhgjRbnDsMQRt2ABz0+dBbXdMb+/YZDUdLoKjVgaUBt4w7Ie+lDrrNiIYPkRcgXOod7lot
+	9G5kE2k82zQoFQ3U36FQB6/A9PMsycWUGcw1ml7MkMAh/RoVSbeS4w74Ql9+WW9maK+ln4jSdXn
+	uWum9Xbg5
+X-Received: by 2002:a17:90b:4c90:b0:3b9:c2b0:864f with SMTP id 98e67ed59e1d1-3bbbb7c8b8amr23324954a91.51.1798636634502;
+        Wed, 30 Dec 2026 05:17:14 -0800 (PST)
 Received: from localhost ([47.82.70.189])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc23208203sm31710260a91.15.2026.12.30.05.16.37
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbcb53e62asm25879573a91.0.2026.12.30.05.17.05
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 05:16:46 -0800 (PST)
+        Wed, 30 Dec 2026 05:17:14 -0800 (PST)
 From: Guangshuo Li <lgs201920130244@gmail.com>
-To: lpieralisi@kernel.org,
+To: marek.vasut@mailbox.org
+Cc: lpieralisi@kernel.org,
 	kwilczynski@kernel.org,
 	mani@kernel.org,
 	robh@kernel.org,
 	bhelgaas@google.com,
-	marek.vasut@mailbox.org
-Cc: s-vadapalli@ti.com,
+	s-vadapalli@ti.com,
 	Frank.Li@nxp.com,
 	cassel@kernel.org,
 	dbgh9129@gmail.com,
@@ -96,10 +99,12 @@ Cc: s-vadapalli@ti.com,
 	stable@vger.kernel.org,
 	dinghao.liu@sdu.edu.cn,
 	guoshanqing@sdu.edu.cn
-Subject: [PATCH v2] PCI: keystone: Deinitialize endpoint on remove
-Date: Wed, 30 Dec 2026 21:16:30 +0800
-Message-ID: <20261230131630.1745139-1-lgs201920130244@gmail.com>
+Subject: Re: [PATCH] PCI: keystone: deinitialize endpoint on remove
+Date: Wed, 30 Dec 2026 21:16:58 +0800
+Message-ID: <20261230131658.1745182-1-lgs201920130244@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <a3db8ebd-0a99-4436-821a-f12d353ea6fc@mailbox.org>
+References: <20260916080030.2960608-1-lgs201920130244@gmail.com> <736ff398-98fa-43bc-9771-1b0d4c2a591c@mailbox.org> <CANUHTR_AAKH13fRAwLY5wzMjhWuzwET=-359ZMNh0VU4tULrKg@mail.gmail.com> <a3db8ebd-0a99-4436-821a-f12d353ea6fc@mailbox.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -109,76 +114,37 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In endpoint mode, ks_pcie_probe() initializes the DesignWare endpoint
-via dw_pcie_ep_init() and notifies bound EPF drivers via
-pci_epc_init_notify(), while ks_pcie_remove() disables runtime PM and
-the PHYs without tearing down the endpoint state. This leaves the
-endpoint eDMA, debugfs, outbound iATU MSI mapping, and EPC memory
-windows active across driver unbind.
+Hi Marek,
 
-Cache the controller mode in struct keystone_pcie during probe and,
-when operating in DW_PCIE_EP_TYPE mode, call pci_epc_deinit_notify()
-followed by dw_pcie_ep_deinit() in ks_pcie_remove() before disabling
-runtime PM and the PHYs.
+On Mon, Sep 21, 2026 at 04:46:44PM +0200, Marek Vasut wrote:
+> >> Could you maybe cache the mode in struct keystone_pcie {} instead ?
+> >>
+> >>> +     if (data->mode == DW_PCIE_EP_TYPE) {
+> >>> +             pci_epc_deinit_notify(pci->ep.epc);
+> >>> +             dw_pcie_ep_deinit(&pci->ep);
+> >>
+> >> Would it make sense to make dw_pcie_ep_deinit() call
+> >> pci_epc_deinit_notify() , to avoid duplication in controller drivers ?
 
-Fixes: 23284ad677a9 ("PCI: keystone: Add support for PCIe EP in AM654x Platforms")
-Cc: stable@vger.kernel.org
-Signed-off-by: Guangshuo Li <lgs201920130244@gmail.com>
----
-Changes in v2:
-  - Cache mode in struct keystone_pcie instead of calling
-    of_device_get_match_data() again in ks_pcie_remove() (Marek Vasut).
-  - Keep pci_epc_deinit_notify() in ks_pcie_remove() rather than moving
-    it into dw_pcie_ep_deinit(): dw_pcie_ep_deinit() is also called on
-    probe error paths before pci_epc_init_notify() and on PERST#-driven
-    controllers where epc->init_complete may not be set, while
-    pcie-qcom-ep and pcie-stm32-ep already call pci_epc_deinit_notify()
-    explicitly before dw_pcie_ep_deinit().
-  - Rebase onto linux-next and capitalize the subject summary.
-  - Link to v1: https://lore.kernel.org/r/20260916080030.2960608-1-lgs201920130244@gmail.com
+While checking all callers of dw_pcie_ep_deinit() for v2, I found two
+issues with moving pci_epc_deinit_notify() inside dw_pcie_ep_deinit():
 
- drivers/pci/controller/dwc/pci-keystone.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+1. dw_pcie_ep_deinit() is called on probe error paths (such as
+   err_ep_init in pci-keystone) before pci_epc_init_notify() runs, and
+   on PERST#-driven controllers (such as pcie-tegra194) where
+   pci_epc_init_notify() is deferred until PERST# deassertion, whereas
+   pci_epc_deinit_notify() invokes epc_deinit unconditionally without
+   checking epc->init_complete.
+2. pcie-qcom-ep and pcie-stm32-ep already call pci_epc_deinit_notify()
+   explicitly before dw_pcie_ep_deinit(), so calling it inside
+   dw_pcie_ep_deinit() as well would notify EPF drivers twice.
 
-diff --git a/drivers/pci/controller/dwc/pci-keystone.c b/drivers/pci/controller/dwc/pci-keystone.c
-index 93332fa2fad7..2e65d060d4fd 100644
---- a/drivers/pci/controller/dwc/pci-keystone.c
-+++ b/drivers/pci/controller/dwc/pci-keystone.c
-@@ -137,6 +137,7 @@ struct keystone_pcie {
- 	/* Application register space */
- 	void __iomem		*va_app_base;	/* DT 1st resource */
- 	struct resource		app;
-+	enum dw_pcie_device_mode mode;
- 	bool			is_am6;
- };
- 
-@@ -1218,6 +1219,7 @@ static int ks_pcie_probe(struct platform_device *pdev)
- 
- 	ks_pcie->np = np;
- 	ks_pcie->pci = pci;
-+	ks_pcie->mode = mode;
- 	ks_pcie->num_lanes = num_lanes;
- 	ks_pcie->phy = phy;
- 
-@@ -1336,8 +1338,14 @@ static int ks_pcie_probe(struct platform_device *pdev)
- static void ks_pcie_remove(struct platform_device *pdev)
- {
- 	struct keystone_pcie *ks_pcie = platform_get_drvdata(pdev);
-+	struct dw_pcie *pci = ks_pcie->pci;
- 	struct device *dev = &pdev->dev;
- 
-+	if (ks_pcie->mode == DW_PCIE_EP_TYPE) {
-+		pci_epc_deinit_notify(pci->ep.epc);
-+		dw_pcie_ep_deinit(&pci->ep);
-+	}
-+
- 	pm_runtime_put(dev);
- 	pm_runtime_disable(dev);
- 	ks_pcie_disable_phy(ks_pcie);
+For v2 I cached mode in struct keystone_pcie as suggested and kept the
+explicit pci_epc_deinit_notify() call in ks_pcie_remove() to match
+pcie-qcom-ep and pcie-stm32-ep.
 
-base-commit: 7fb701e686ca2395cb196a473617499557d0e56c
--- 
-2.43.0
-
+Thanks,
+Guangshuo
