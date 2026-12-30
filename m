@@ -1,56 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798605035;
-	b=1vzyIockhFVCz7OA48ZB3hHKpuP8tJxsqVN5/gRkcbLlYz/a3ejTx4TE7S87LQtxKw9E
-	 pC5qmUIyyuS/phwxZ/odMkCORqB8p139hYcZdvDTavy5QIbeefqsJn/2wlzTfRqKtuHMZ
-	 pvX6RAAum+kRmjc9qLfIgNl1P5zcfg7/mpjGHON6xIaJ64fnokK4stSkTgeOrhQKNQtp7
-	 wWoVOuGYsTW2LLhRzQ4di2sXpaAtCAqPPFJqAn2/JNLrQNAzYfAOezQEvKRs/omzsursK
-	 Yyj8oDhcdsql/5gw4NjWDlVWvjV+GS+OjrwH9tqDPSxgM9PWsrDVUo8wCyRp6uxcg3Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798605035;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
-	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=OwvsAnX7C2UvmLMGnjs5F2ev7ETLcwY1iYggJ1DguzM=;
-	b=CoWCCS4ut2gex6Le25bg4uGNCikxDSs9qi9n8iH1BoE98XJWdGwTDMXzdavpznohXq4F
-	 0MH4l9khFSAhU0uMn5fWtbY7P4367xGNgfjovbOAK+/dQ4NbaXJUq7uz1pL0Ns6XG+6C8
-	 TroCFKGBysej7wnJV+W3cxyzBKhl6EBJ0IKqX+3czh65zWouItLtMF1i+BHEU26dUr/Tt
-	 jltiayiiWFRFIh9OuP3ryGx5lpcX/EcWmuAtypQvI9IOpCKZagZp4er6YCa8HGV1kBvKL
-	 p/PGX3gLPlkiYUIZoJlSBWT9m+VjOX3hNXdtJPpo2E6p5jWfYU9YkAxufHN3CEBNb0A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=iU1yK8Fm;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.179
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798607323;
+	b=IiDbJfFWpLJU13ETg9sZO5t8OFuk220iA6SXAsJv471UTMZ/6AbYSxGi3TpaDBMXtqh2
+	 n3ZH0cx1+8PJYMtmDaf5qvlxZBvKMxr2DUbNmubmdyXDq4SyGZyvQJJIQaeoCFw5vi7hd
+	 lk/50b9iaXTFEP0jd4QvxcheA+ZcDsFNAfycrMjBGk+PebTBxYZOeDTILu1PXSh9JNbi+
+	 DMVqSnhCpwKUgNqoL0WwDZkb2kOl+84VNBB+UqHVPlXqV+AKr37j+V59GyticnUVVxUxU
+	 83hTbltxOuuU9cpgVlPk7xLYNlmdw1IpmbEh4qPhVe1KEg4cOJN0oZD4D1owQ3NSJLg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798607323;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=VB9aoIo8HqgTBG6/bNILdLAwPhENY71WnNnx+ifzOYQ=;
+	b=oy+tZBo9zRa3H5xfJkM77jmW9jHUtWF3SnjeZqTMePt3l9/VdsNqcmDPq8Op/ofp/Pu/
+	 i6xx5RpvxAzShz2AnBL9Jhm1e5pvgRm/gMRMw1ex4Gm1rKFYjxRnGQXkqdnaUnAOTOs2s
+	 tiNZRaPD4pjCrxHNSGdeSpmEX4OBJAdHyfUx9NH/llyUu24S7PdhF6rbLYq0mij/YjyUa
+	 9v6y3hahHMnSCSxVfIjNz8dZOtJANNy3Kv+jo9lFhDyNqKY6aydO83V9QNQ8feHGq64d2
+	 w4MWTr59aQlWSDADGeCUmg4DHBUDammJG9LieMbRAgqKBAyyDBSnyxynMmMpOq++9LQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Sv4/QweC";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.179
+Received: from mail-qk1-f179.google.com (mail-qk1-f179.google.com [209.85.222.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E81B606A31F;
-	Wed, 30 Dec 2026 04:30:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87633606A31F
+	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 05:08:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87633606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=iU1yK8Fm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 746581F000D9;
-	Wed, 30 Dec 2026 04:30:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Sv4/QweC
+Received: by mail-qk1-f179.google.com with SMTP id af79cd13be357-95275a6db79so686195685a.0
+        for <stable@vger.kernel.org>; Tue, 29 Dec 2026 21:08:43 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798607322; cv=none;
+        d=google.com; s=arc-20260327;
+        b=G2QRKW55WVhM4HSKSarxnHYvQZ1mox8w37BOn90wWHnRjkOhDqtz6uv97mGuEtn5Qv
+         aDtbG+ATQhPPLAdAVHdu3eBaZYnAoRyBMKI5/a0veycoWjqkJ1nTaL3yKKyseu95cxR9
+         k4aEI5kXUbu5k1fN8/uR0fOrJbvd1VhdvuBlXvq4YqL/T8q0h9rc1F+GJbwRCLlRHf7U
+         HWSrhWcbGDwER1D/XhwFtmGAnmit/O38xA4bUhbDdoAV5EonaBd8KN0mjDBMAtgeBm2Y
+         qSVlb5TDHoGjHJ+wDvvdkjwIqJNorG05i9Z9cqtmEul3FusBP9xM2PGdEjG8B83HhB1K
+         yH3w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=VB9aoIo8HqgTBG6/bNILdLAwPhENY71WnNnx+ifzOYQ=;
+        fh=8jjVW8DZo7AQvboNiqRsnxHvD6uAZeKdiA8TXRMwcXs=;
+        b=eJJRHni4AU9BqYUrUWovhQhf93B6xfL7BA/Q7NKyOZ/CKYkM/liUBKVxXL3by81L35
+         lIzBe9qbeZhxdgDc+QpFIA+PsXYU6pVGBl1JexjGPxD4pVKhmdiUn2dbQJ0DT7OPkEiN
+         S/dhzMxIrJZnO16+8TDLzdqFef2cDo7Ai+BSltw6VSoNYyk80Vgyn+hDvhHRbJlqNuSR
+         J2TmlBytqIpAW9S+L5sQ+yVUW9oWPPKsTNMTgYzGWZer2WluE7u1Z7Brz+lrOyNWVPjM
+         3PG0o8hodca8nDids0GOtskLn7w4ByKPVsA963CLcEg211aagNR0SoSDa8oDUngXWKuu
+         pf0g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1798605034;
-	bh=OwvsAnX7C2UvmLMGnjs5F2ev7ETLcwY1iYggJ1DguzM=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=iU1yK8Fmt0EvH5XnyePuLw4n9gW00QukfJGYgrEhuD4rgKh3GuJjJV8K0pf7w3swg
-	 Vmzu9+2IitlLavf6631wwCq5IohLeSSf/OOyVgk6QydPO2gWLWnIb2DlS8cgAwH0c6
-	 Ob+MNu9Wbdme/cLicU3CxKjtv+XhDX8i11dUK4QU=
-Date: Tue, 29 Dec 2026 20:30:33 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: Qiliang Yuan <qiliang.yuan@linux.dev>
-Cc: "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara
- <jack@suse.cz>, Vishal Moola <vishal.moola@gmail.com>, fujunjie
- <fujunjie1@qq.com>, Roman Gushchin <roman.gushchin@linux.dev>, Usama Arif
- <usama.arif@linux.dev>, linux-fsdevel@vger.kernel.org, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v3 0/2] mm/filemap: read ahead for mmap readers that
- move backwards
-Message-Id: <20261229203033.4d4cfd810bffaa77d05ee4ee@linux-foundation.org>
-In-Reply-To: <20261022-bug-mm-mmap-readahead-descending-v3-0-30401a597474@linux.dev>
-References: <20261022-bug-mm-mmap-readahead-descending-v3-0-30401a597474@linux.dev>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+        d=gmail.com; s=20260707; t=1798607322; x=1799212122; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=VB9aoIo8HqgTBG6/bNILdLAwPhENY71WnNnx+ifzOYQ=;
+        b=Sv4/QweCsS/2OOlGsoMzajjzz1+NS7MC+sBlpBWQN2jzw7/GpI+FkG2fA08M37ow0M
+         UC371fv7uOhkKthO7g42XgiHg4z78eMHuMLEQCkLWpFTvafRHiAaxOVeGdjt9de8ik5l
+         yTIz7ZNvqYIDEP7DMk+fc1OLSXHtkxnX2dvANAUqZT+sbuuNHJgm151ENz8EHzXT8S4X
+         LjlbIgUAe7Wg5dSyE/gQQNK3mTCFG8x81mQTbx4tHFWZ5FTp5wziAMKZDBYg9j0EjWxb
+         rY2a08y/W1ETowbOMhcQPVSdz9Yp8YBiY610TINjYnTx0mT2G0OLyYxEQ+RmslBcQwtK
+         O/DA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798607322; x=1799212122;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=VB9aoIo8HqgTBG6/bNILdLAwPhENY71WnNnx+ifzOYQ=;
+        b=ldd4fPC9GRIibGsGwlc8ASCPlfPNZAzu+mJlAHWIpmeTIgX7MCYkdYzcwL6ra6g45M
+         IQ+Zheq5QnlXTm1iovzKG6eMKdPElthhvb8OdY1bDLq1yiDViyvM7ucth3Jhg62o/IMc
+         XaOXyTVcmTGHAX+Z40eGyOIPE43dbS8EWVhF5E2K6rBeLmkHVl3a3GVm1a28X7P/GBPX
+         JHTBNTQ4rmKz2mC365eHHu205cYwhWq0S8yt6xZtsT6YDnLOR875gwNs6XoDFliVWO2h
+         c2nNebCjapCI38xZ+w5sEs2ScGUj4WcgTgtDio+F7C0SLXR6Bt1IeXm9UVjS7lmlWEoW
+         oQTg==
+X-Forwarded-Encrypted: i=1; AL+hErHxUoHaebCF/qyXUG+BMWfYdLIEGt+I1LxgWTlJjTMNP47DNFuq8ReYOqyOZ6BhSsCuqj3YV+0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFcEtmsaEcRsitKDyIKjSSkvtu96Q4eV1oJn0bfHyMdEd0t059h
+	zHqFwYNSTAGdIxP/JwAWloiratmcvn+rb/BGP+BwIcyOifwdPx1Kxg7+nR4OCARMxZ7iQhVtB0S
+	pH4vnyNP5moAwogRrQkn3oziO4C9jnyo=
+X-Gm-Gg: AZFdTZfd05KXcptf4I/QxyaJ3qGajyOxSTJu2JnQ3gIbSfw5F63mMUK/C2fdasMcl8k
+	5T1BBqnn/L8zM5owEw01BoSWFlziQvpqpxPBtDRzPlN1yentNZW1Z0H5OexgasbIEVX4QvhtvVA
+	e1UkhKN+2vWltsbl4Rga/aenXt8q1jfEEZu0dZUOw53OarTjJ6UzKRDDuuf8h2bWkDgQ7rIC7Sn
+	kBGQSrVUkbP/Q72uwyXG9GUQg/gHOR6wDWm2LdxKfaVOrWyyLEtWpT6q27nwasbMip02UxVBeOf
+	6Gi9j6jhq1uqnyGg9HSI1Rtjfo2QBxslQcIRI8+40vCWC2WcM+s7aFMxcijMc/3kL8Jp/xxDDUX
+	vkVh/LvXNevLc+8CRL9QZLapy5cbthExBMKnW0cgHO47lzFetlnt/RqxRQrEtuSbakD8zE2ypJc
+	i6n9UpH4KOyWE5FthcaXPORHQtFWG+JVgXtYa8MRFhPz9/xWxiJ1JPQphB2ZuMoy+hZCcr/dI3r
+	GxMyJFr2xaVsOOqoiAx0Y1k
+X-Received: by 2002:a05:620a:4512:b0:954:e28a:f9e3 with SMTP id
+ af79cd13be357-9562d1841afmr4742081185a.67.1798607322449; Tue, 29 Dec 2026
+ 21:08:42 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,43 +104,48 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+References: <20261229151457.1399451-1-sashal@kernel.org>
+In-Reply-To: <20261229151457.1399451-1-sashal@kernel.org>
+From: Soumyadip Saha <soumyadipsaha1990@gmail.com>
+Date: Wed, 30 Dec 2026 10:38:19 +0530
+X-Gm-Features: Aa3M54ohCsQe9hXFX_Rkwb91RUT5d_ts9hoffM4bCE6bvRmB7fFlPcEXI2isThE
+Message-ID: <CAF+NdqFJ=Ud7tQKts4aTLCrOjJXSMqLELCc6=xbfU96L4ThhTg@mail.gmail.com>
+Subject: Re: [PATCH] nvme-fc: mark a completed AEN op idle before it can be resubmitted
+To: Sasha Levin <sashal@kernel.org>
+Cc: Naresh Gottumukkala <nareshgottumukkala83@gmail.com>, Paul Ely <paul.ely@broadcom.com>, 
+	Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>, 
+	Sagi Grimberg <sagi@grimberg.me>, linux-nvme@lists.infradead.org, 
+	James Smart <jsmart833426@gmail.com>, Yi Zhang <yi.zhang@redhat.com>, 
+	Shinichiro Kawasaki <shinichiro.kawasaki@wdc.com>, 
+	Mohamed Khalfella <mkhalfella@purestorage.com>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Wed, 30 Dec 2026 10:53:08 +0800 Qiliang Yuan <qiliang.yuan@linux.dev> wrote:
+Hi Sasha,
 
-> A reader that walks a file mapping towards lower offsets gets almost no
-> readahead from mmap faults when the mapping asks for it. Both
-> MADV_HUGEPAGE and MADV_SEQUENTIAL read ahead only towards higher offsets,
-> so each fault of such a reader reads just the part it is missing.
-> 
-> MADV_SEQUENTIAL was slow for this before 7.2 as well. MADV_HUGEPAGE
-> became much slower in 7.2: since commit 0b9c0aeba938 ("mm/filemap:
-> count only the faulting address as a mmap hit"), the PTEs mapped around
-> a fault no longer count as hits and PMD mappings never did, so a
-> backward reader's mmap_miss passes MMAP_LOTSAMISS after about a hundred
-> folios and readahead stops. Each page after that is read on its own.
-> 
-> Patch 1 fixes the regression: a descending VM_HUGEPAGE fault also reads
-> the folio below and marks it, so that reaching it reads the next one.
-> Patch 2 reads the window that ends at the fault on a descending
-> VM_SEQ_READ fault. Both take a fault as descending only when it hits the
-> last page of an aligned block, with the page cache filled above and empty
-> below. A backward walk enters each block there, random reads seldom do.
-> This needs no new field and does not look at the page tables.
+I could reproduce this and tested the patch in an x86_64 virtme-ng guest
+with KASAN and lockdep, on nvme-7.5 (aa83af9da4f6) plus my three pending
+nvme-fcloop fixes. The test is blktests nvme/058 with nvme_trtype=fc.
 
-Great, thanks, let me throw this into the testing grinder.
+To widen the window I added an msleep(50) right after
+nvme_complete_async_event() (test only), in both kernels:
 
-Thoughts:
+  without this patch: crash in the first round
+  with this patch: 10 rounds passed, no KASAN or lockdep report
 
-- isn't MADV_SEQUENTIAL a bit of a footgun for this workload?  We
-  don't say as much but it's assumed that this means "ascending offset
-  ordering" and that's what the code does.  It's proving so tricky that
-  I'd entertain a new MADV_REVERSE for this?
+The crash is the one from your changelog:
 
-- read()/pread() exist!  I'm not sure what a read-in-reverse pread()
-  access pattern actually looks like but are we even testing for that? 
-  If a new MADV_REVERSE seem viable then perhaps a new
-  POSIX_FADV_REVERSE is indicated...
+  KASAN: null-ptr-deref in range [0x0000000000000028-0x000000000000002f]
+  Workqueue: nvmet-wq fcloop_tgt_fcprqst_done_work
 
+Tested-by: Soumyadip Saha <soumyadipsaha1990@gmail.com>
+
+My use-after-free fix for nvme_fc_fcpio_done() [1] changes the same
+lines. I have rebased it on top of this patch and tested the two
+together, so I can send a v3 if this one goes in first.
+
+[1] "[PATCH v2] nvme-fc: fix use-after-free of the controller in
+nvme_fc_fcpio_done()"
+
+Thanks,
+Soumyadip
