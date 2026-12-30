@@ -1,84 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798630571;
-	b=iEt2bZCZhyAQMGkMZ7bqRhF4aduRC5QplHQzEwtIXU/arh8rkvSbPbU8j+f0VZCg5PuT
-	 EBO0ijBJySfOH8qTEfPK2DOpWnxjJYFiGrNOdEaLsCp7QwVWsx47Ee7HVXZQ8KHiKvPbE
-	 ZTV0SFlrbJ/i6v52EmcEbSR+So5408LcHSj5F48JCsyxSK5nRJTgvHlhGMGgglhQ0ojSJ
-	 bxeO1PZSu2oXWTac+Jgip06+1e0xed9qM/h3wIfuFgu35M61eRzjw03mSeIBVro2YA6Mt
-	 +2MsHfPZYv18m2Xyl0HugugaDI7EcxEKRI1WQEhCn2d28ZXzFzO3/X/mP6HZl+V5Ekg==
+	t=1798630621;
+	b=v1TfxvyKfBhp6LbNEZ+Rxu8Cvr03IV57j65jNB42j52rA9H/ESzA3dTKwCrURbnrRd4q
+	 Bw3sddVDMP57cMeVias5roUzdl8DSY/iWMUwb9jUVthB0wDFVKGj9ZlHY29kmAAHAee4F
+	 W8EL8gfhmxYuHmsL3In+ysGPL58kEsVog30mwEH6IjgzFwRwSEaPMTiSUFfORZne9Z5Rf
+	 BSzl3CxGFGDj2dTMFj34QtEtcUTPuzC3IJhXQeQKE28ltgIfIBMHY5uNXaG0C97tZjWh3
+	 o80CSJd9/jxY7PHBRtQa8aVkVtvfQxybJr6nDURkPrTuNT5aD8kyQFFQzNOBL6v6zYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798630571;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
-	bh=29QtX5tc0te5R2f5trt8fCrCV5kRQxefikqJe17fG9U=;
-	b=yiFIyAArPYgU6XeCPUk5yAeove5So2N6x6Nygb9HURuOfspe/M6ECoIvwZmQzasNKIMj
-	 ncvDTrLVYqFFoQ9fhrnaD/z/RTkCSS/AXTG+Qr6tfJoT1lZ6NjzBJ6avXZ8YdpY7due7K
-	 Yi5qMKYvhHpds/jTp5MheGmU+BvqKJCVdjcEU6601/weOxvyBeYR0JQbDFOuemg79s90l
-	 N36Pw8HczRWmAuJhPt5QdvAOtrosa0fRtBkdE+5dO3tpuxIz/4U2o/g0sYttyO/o0f55h
-	 PU10jg7LNbMzZHE2AUJ8N/KFH4Hx7xrQEM6Hb4m++KvamftEt6OH5IvXPdKTpxWTbIQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798630621;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=vpCLiESBEjGBUZlBmsHqwzxisvdR8mfcDjagpAnj/Tk=;
+	b=un+oxMMsKar5B5erFxesxI7615zTl55Gp50N3r7FSod3eQbiBlbRnV6qmSlfkTSkiBdO
+	 PFj7XS4/cRyQJuXRhso60B93i1/EPSiBgCvC9N+tMqyWeXutFnySbHwa375yRqjEZK0IL
+	 P/QzVnf/VKUPXSefzIusqC846IqlSwdxr0DsLRsiDlP3kBDOQbpSNaE9La+WQejNo810H
+	 rCYZdNxYhQ7XdjcEgbXJTfc0/Rj6HzMPQ+jcfkGJAaZBsIxTOEvnFEhgSeHzP/9EmM6z2
+	 jqwo3ziZxtJcZ2r1bLEHQ/2U4orHjez6K76EPQChc0ueY1DKNWLvxi6CGUqi+V6X6jA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=J1V9s5yg;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=OSsYjq7A;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44AA9606A31F
-	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 11:36:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44AA9606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09B75606A31F;
+	Wed, 30 Dec 2026 11:36:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09B75606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=J1V9s5yg
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1798630569;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=29QtX5tc0te5R2f5trt8fCrCV5kRQxefikqJe17fG9U=;
-	b=J1V9s5ygNWvtLvYXuHJU8ipkus/JBqq5qg8VeSrJ7D3MFGrjgZqnGgHvU75yKnNmOhddbd
-	YyTlVflsZl09l5HC/mc0Ahqr0LFULg/JtGBVbFq0DyxcOzK1Z21lVMhcafNia3hflAI3nG
-	xc/MR0dS2JBDOcU6KNML764aCJY5cL4=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-684-Kc9jPymJMpGlXPB5dmtpmA-1; Wed,
- 30 Dec 2026 11:36:04 +0000
-X-MC-Unique: Kc9jPymJMpGlXPB5dmtpmA-1
-X-Mimecast-MFC-AGG-ID: Kc9jPymJMpGlXPB5dmtpmA_1798630562
-Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 619C5180035E;
-	Wed, 30 Dec 2026 11:36:02 +0000 (UTC)
-Received: from localhost (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 3D1E81956088;
-	Wed, 30 Dec 2026 11:36:00 +0000 (UTC)
-From: Vaibhav Nagare <vnagare@redhat.com>
-To: anthony.l.nguyen@intel.com,
-	przemyslaw.kitszel@intel.com,
-	jacob.e.keller@intel.com,
-	aleksander.lobakin@intel.com
-Cc: netdev@vger.kernel.org,
-	intel-wired-lan@lists.osuosl.org,
-	maciej.fijalkowski@intel.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	konrad.knitter@intel.com,
-	gorcunov@gmail.com,
-	nagarevaibhav@gmail.com,
-	Vaibhav Nagare <vnagare@redhat.com>,
-	stable@vger.kernel.org
-Subject: [PATCH net] ice: fix use-after-free in ice_remove() on an unresponsive device
-Date: Wed, 30 Dec 2026 17:05:56 +0530
-Message-ID: <20261230113556.1410774-1-vnagare@redhat.com>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=OSsYjq7A
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
+	MIME-Version; bh=vpCLiESBEjGBUZlBmsHqwzxisvdR8mfcDjagpAnj/Tk=;
+	b=OSsYjq7AE0pJVlmYCc3GnnG63ZFtznM5bZYdZQxIa2VgmZ7aHkmcIGvgMAnB27
+	UxMqjqJUoWY+Fk+CCDcgB+uyY4DB6ABVDE/ryQyVyZNwwbKFYuOJyfNqkDpyPljE
+	DXdfavtQU3D2eda9E9AA6MrdJ7U3vBtqQk3C+mS2EHwmk=
+Received: from NUCI9.lan (unknown [])
+	by gzsmtp1 (Coremail) with SMTP id PCgvCgD3UXVm7DRr7EoeNQ--.63134S2;
+	Wed, 30 Dec 2026 19:35:03 +0800 (CST)
+From: River Zhou <riverzhou2000@163.com>
+To: vkoul@kernel.org
+Cc: yung-chuan.liao@linux.intel.com, pierre-louis.bossart@linux.dev,
+ srini@kernel.org, david.rhodes@cirrus.com, rf@opensource.cirrus.com,
+ lgirdwood@gmail.com, broonie@kernel.org, perex@perex.cz, tiwai@suse.com,
+ i@seaslug.moe, gregkh@linuxfoundation.org, arpith99@gmail.com,
+ hverkuil+cisco@kernel.org, sakari.ailus@linux.intel.com,
+ linux-arm-msm@vger.kernel.org, alsa-devel@alsa-project.org,
+ linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Subject: Re: [PATCH v7 0/1] ASoC: qcom: q6asm: allow 96 kHz capture
+Date: Wed, 30 Dec 2026 19:35:02 +0800
+Message-ID: <179863050229.17652.1734249037030575295@163.com>
+In-Reply-To: <179862194654.9920.5140754385607753267@163.com>
+References: <179862194654.9920.5140754385607753267@163.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -88,107 +69,47 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
+X-CM-TRANSID:PCgvCgD3UXVm7DRr7EoeNQ--.63134S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Cw43CFWkWr4kAr18Gr1DAwb_yoW8ArWkp3
+	95Kw13tr4Dta1xArsFyw47t340krWkKwn8G3WrW3yUC3s8GrW2qr92kayUCa47ua1fWF1Y
+	va1Sv348A3y2v3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UvZXOUUUUU=
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6wc8QGs07GdaxwAA3Z
 
-From: Cyrill Gorcunov <gorcunov@gmail.com>
+Hi all,
 
-ice_remove() chooses between the minimal FW recovery mode teardown and
-the full teardown by reading GL_MNG_FWSM back from the device.
-ice_is_recovery_mode() is a plain
-rd32(hw, GL_MNG_FWSM) & ICE_FW_MODE_REC_M (BIT(1)), and MMIO reads to an
-adapter that has left the PCIe bus return all-ones, so 0xFFFFFFFF reads
-as recovery mode for an adapter that was probed, and fully initialised,
-in normal mode.
+I am withdrawing the v7 q6asm 96 kHz capture submission
+(<179862194654.9920.5140754385607753267@163.com>) from upstream
+review.
 
-ice_remove() then returns without running ice_unload() or
-ice_vsi_release_all().  devres_release_all() frees the devm-allocated
-ice_vsi and its Rx ring array right afterwards, and the surviving PTP
-kworker writes through them:
+Jiekai He pointed out that the capture DAI rate-mask expansion in this
+submission overlaps with his published WIP patch (0042 in his TB-9707F
+tree, published 2026-12-13), and that the same changes are already in
+patch 0041 of the Y700 tree under his authorship. The DAI rate-mask
+changes in my v1-v7 submissions were derived from that work. I should
+have identified the overlap, credited the original work, and coordinated
+with him before submitting. Submitting overlapping changes under my own
+authorship without doing so was wrong, and I apologize for it and for
+the unnecessary review burden.
 
-  general protection fault, probably for non-canonical address 0x...
-  CPU: 1 PID: 1032 Comm: ice-ptp-0000:20
-  RIP: 0010:ice_ptp_update_cached_phctime+0xb3/0x130 [ice]
-  Call Trace:
-   ice_ptp_periodic_work+0x26/0x100 [ice]
-   kthread_worker_fn+0xa5/0x230
-   kthread+0xdd/0x100
+The v7 submission also changed the capture snd_pcm_hardware rate
+constraints and rate_max to 96 kHz. Extending the ALSA constraints does
+not by itself establish that the DSP supports the advertised rates; the
+DSP protocol, sample format, buffer calculations, and actual captured
+data must be verified, and runtime validation of this exact upstream
+mask was still pending. A local build/checkpatch and testing on a tree
+containing other patches are not sufficient evidence.
 
-Seen on a 5.14 based kernel after pciehp reported a presence/link
-change on an E810-XXV that had stopped answering MMIO reads.  In the
-dump the faulting store was vsi->rx_rings[j]->cached_phctime, with the
-ring array on the SLUB free list and the entry the loop reached holding
-the obfuscated free pointer.  pf->state had ICE_SERVICE_DIS set but not
-ICE_DOWN, pf->ptp.state was still ICE_PTP_READY with a live kworker,
-vsi->state still had ICE_VSI_NETDEV_REGISTERED set with ICE_VSI_DOWN
-clear, and the irdma auxiliary device was still bound; the full
-teardown had not run.  The devm-managed IRQs had also been freed with
-their affinity notifiers still registered, giving a WARN storm from
-free_irq(), and MSI-X was torn down while irdma still held its AEQ and
-CEQ interrupts.
+I will not resubmit the overlapping q6asm rate-mask change under my
+name. The prepared v8 series (not sent) is also on hold and will not be
+sent. Any future work in this area will be independently developed and
+validated against the target upstream baseline, will state its
+provenance and prerequisites, and will be coordinated with Jiekai He
+before submission.
 
-Record in pf->state whether the adapter was probed in recovery mode and
-test that in ice_remove(), so the teardown always matches the setup.
-ice_ptp_release() then cancels and destroys the PTP kworker before
-ice_vsi_release_all() frees the rings.  An adapter probed in recovery
-mode is unaffected; the only behaviour change is that a normally probed
-adapter now takes the full teardown even when the device has stopped
-responding, as it did before 1de25c6b984d.
+I have dropped Jake Steinman from the Cc list on this reply and will
+not CC him on correspondence intended for Jiekai.
 
-Found in a crash dump; the change was not tested on hardware.
-
-Fixes: 1de25c6b984d ("ice: support FW Recovery Mode")
-Cc: stable@vger.kernel.org
-Signed-off-by: Cyrill Gorcunov <gorcunov@gmail.com>
-Signed-off-by: Vaibhav Nagare <vnagare@redhat.com>
----
-
-Repost of
-  https://lore.kernel.org/all/20260522142517.498632593@gmail.com/
-which received no review. Subject and changelog rewritten around a
-production crash dump; Fixes and Cc: stable added.
-
- drivers/net/ethernet/intel/ice/ice.h      | 1 +
- drivers/net/ethernet/intel/ice/ice_main.c | 7 ++++++-
- 2 files changed, 7 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/net/ethernet/intel/ice/ice.h b/drivers/net/ethernet/intel/ice/ice.h
-index 743463235348..7464bf809a0f 100644
---- a/drivers/net/ethernet/intel/ice/ice.h
-+++ b/drivers/net/ethernet/intel/ice/ice.h
-@@ -309,6 +309,7 @@ enum ice_pf_state {
- 	ICE_PHY_INIT_COMPLETE,
- 	ICE_FD_VF_FLUSH_CTX,		/* set at FD Rx IRQ or timeout */
- 	ICE_AUX_ERR_PENDING,
-+	ICE_FW_RECOVERY_MODE,		/* probed in FW recovery mode */
- 	ICE_STATE_NBITS		/* must be last */
- };
- 
-diff --git a/drivers/net/ethernet/intel/ice/ice_main.c b/drivers/net/ethernet/intel/ice/ice_main.c
-index 4124a18e979b..0447718a9bc3 100644
---- a/drivers/net/ethernet/intel/ice/ice_main.c
-+++ b/drivers/net/ethernet/intel/ice/ice_main.c
-@@ -5087,6 +5087,8 @@ static int ice_probe_recovery_mode(struct ice_pf *pf)
- 
- 	dev_err(dev, "Firmware recovery mode detected. Limiting functionality. Refer to the Intel(R) Ethernet Adapters and Devices User Guide for details on firmware recovery mode\n");
- 
-+	set_bit(ICE_FW_RECOVERY_MODE, pf->state);
-+
- 	INIT_HLIST_HEAD(&pf->aq_wait_list);
- 	spin_lock_init(&pf->aq_wait_lock);
- 	init_waitqueue_head(&pf->aq_wait_queue);
-@@ -5332,7 +5334,10 @@ static void ice_remove(struct pci_dev *pdev)
- 		msleep(100);
- 	}
- 
--	if (ice_is_recovery_mode(&pf->hw)) {
-+	/* An unresponsive device reads back all-ones, which looks exactly
-+	 * like the FW recovery-mode bit; use the state recorded at probe.
-+	 */
-+	if (test_bit(ICE_FW_RECOVERY_MODE, pf->state)) {
- 		ice_service_task_shutdown(pf);
- 		scoped_guard(devl, priv_to_devlink(pf)) {
- 			ice_deinit_devlink(pf);
--- 
-2.56.0
+Thanks,
+River Zhou
 
