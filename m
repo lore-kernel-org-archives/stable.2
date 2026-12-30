@@ -1,53 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798655140;
-	b=gS3xGif9zhIlL8OZQ8vHkrzKETy1f3FoRX83cS5eJ7Rc0BoM3yIcbhxxs2DStdy4NEqT
-	 opYbHBHpCKhBGavNoSiAhTV4acTU5/L6WS670MPXQ+Y+8fgQr5ZbTu7Yl2/+7JdBQZLT0
-	 QsDe3bgbvlaS0QGiOJ1JzfyzSrn9K1przZKGtlnOSlKQNiRHDN6S6o/M2NhEUyv1E3tTU
-	 t5thhOa06ESeB4FUED7kJLd8vG1kO9YpgQnULmjgLCbRtT9uiIR3dziYcDDV6PvX5xPAI
-	 qGkspn2nGN2Ty5PCi7mSPgYZtvndELrTQnQV1Q9gPbGprB1YoE75ykOjROgg9yG3hww==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798655140;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=4/vBsxkLzARu8n6M24zTcGIeDwtXrgPQvAjD0HJqBWo=;
-	b=fFsDdqOxH66G2sH8Nx4RcIQ5/qDhizKXBWEyCxTbOj84Qnj3oFTXVMkfsaRMas22NnL/
-	 thfXOq6z3HdqYA34OxWxtk5nTcfdW9vHe+IgUW7TDF5YVgPFk+2+9fAf+95noo0YPa3on
-	 wc9buSkC2eMxvlnttYsGXzUzoGWaZYlRKTSUgg/Sycy0pVrY7M4KHupRt+r+p7Nfohiol
-	 hqVxW2gKTdBc0YRvaZfpCpq1m2om49Fd2VzMICaF8MQ5ppJfBzsQ2OLhyk7PMdLdGcJjL
-	 Zp9JCAYmiUd6vsQ781CixEJz9t/2VrtgOclaZCzCvbEGlLIAsZnXKMT8jqo4Lk2S2Sg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VbNNsvsY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798655254;
+	b=Sz19XuBmEoD/RGc+jB1C1prGV5/FZXORXqMDzltJtTg8qGy6lrqSnn9cZCuIUd/lPyfD
+	 sQX6dUCgx9oAZfRx4AebMpVvpNTOtm5Dh4dVyjl4iVzLjK6jRqL2Gd0tkz/87qHP7RwHA
+	 NQfBkMwR+i05bkj7P8GxvI9QF9JdBfxhCAvajozuQboXUl0UpeNQ6a/kNcWDZf6LtXUZ/
+	 SZHtnk+NaO+WIQUB7E7GIiBsY8cMyTf4iRkRyq6yDHI8fvXvKptlkfEVpuXIHkAWyCnSG
+	 haVXycz+hwmgS+CLi2FXeaBkP+ue7qKZxq0S/odExbzi9Jl97oM1b4VrilWb3/EeINA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798655254;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=KzZGddZXtYSeY3r2l+t9HsAs9TGApgdXgmXhHImClZ8=;
+	b=Uh2EeQIhIPZTMD6B005XD5KwYoeFQTlC4eQ6wCTIixleQ6np75mNiLdpS198pFMfF5c1
+	 pgKJR3iI1QDizPxANc4sFh36y8DMsTGNnz8ZGtpReu++CNFDxwhEkqSGpKgj34E4BNAk8
+	 PKNmv27+60IHCN1xLPYfXxQZ2q9pyPQljPZMky4GtZnwwvK1olNCDqcziHQq8agfkV58m
+	 n3JOSe9Wv2srTndhaDZEdZXl6DqHce+aExiyjQ/KSHQhFBda4amlSy+RTVIOS4j4UMG2k
+	 9UOCJl9WcjCQdfxAVkGuBJ8WwlS1tdNqlzWalqlnl0e6ZKCPPxZtgH1GZNZO+TzFJNw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Nx59zxmN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.52
+Received: from mail-lf1-f52.google.com (mail-lf1-f52.google.com [209.85.167.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32FD4606A31F;
-	Wed, 30 Dec 2026 18:25:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F47A606A31F
+	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 18:27:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F47A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VbNNsvsY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 603501F00934;
-	Wed, 30 Dec 2026 18:25:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798655139;
-	bh=4/vBsxkLzARu8n6M24zTcGIeDwtXrgPQvAjD0HJqBWo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=VbNNsvsYCxP5Cv9NYMCjoU9x+E7ZB6UJ8t91ZsSvzHrbWJDx7gu5gEZhkIShCkksy
-	 56xoZbWU9rp3z5egZZMFZFU3Zxjb6AniPlR4mrR8a852Y+t+9begwcRX72XyEznKiz
-	 MxjeSI9Rb8frYUHIHIxCpXBEvV5OUw0v5vo/n/WWfsmZrHsssVvJsf+j7qn2nS9K3J
-	 sVTwCwGryWjzHtzVqdShhn8CkGnQR+hj2vrgMpS+EwYf/EWD8vAUg9BJM6W6rXSABU
-	 MnBFLY84fwVZW9UGXv/ChXv6DhR7S91ZeiNQlWWGK+UnuZJ8uMr6ayt34JYLLlXiA3
-	 Qjnq2KbnSikTQ==
-Date: Wed, 30 Dec 2026 12:25:38 -0600
-From: Rob Herring <robh@kernel.org>
-To: Xiang Wang <2502644103@qq.com>
-Cc: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Oded Gabbay <ogabbay@kernel.org>,
-	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] accel/ethosu: Hold a reference for the active perfmon
-Message-ID: <20261230182538.GA2378766-robh@kernel.org>
-References: <tencent_141A510BEACE81654A20ADC68D1E26DF9007@qq.com>
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Nx59zxmN
+Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c5ae7750edso5956919e87.2
+        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 10:27:33 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798655252; cv=none;
+        d=google.com; s=arc-20260327;
+        b=cikOg4ZcAWyAWqCLn7twsM13biCGoHPH2eT6Mc+F6je26xpZkelHVH3Vl05mJjcOae
+         omF9MefGunvfUyLcnufWydk5mqLS+m+VpdSjl/TqYXzsN0p3uHdUUeVZ2JPlNSNrSgIj
+         bBXkLgd07Xqdu3zMq+lB2r1nCDrh2NbB2RJBqXVstFniPQEKARl+Pd8g8hSogwAoUbqs
+         sLleiSRXRFImTTI2cPdcAJeVWFIEtFh44yzI8XTG8jQoXfosHEdAMTM6VvQjii8QZycW
+         XkcdrI1yr16n0sT6vQQ0xbetlhQ1j51iWWyU9+cz6iTvaK/CyDGCL8HRXuj5sZmCnbxF
+         6O6Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=KzZGddZXtYSeY3r2l+t9HsAs9TGApgdXgmXhHImClZ8=;
+        fh=bxbSlclQiwHfWvJ3KP17x5UmGF2KrmYSSB4HV6JwkBk=;
+        b=dX1ZY3knk+PEtwrVYApTcDUqQ6nzgVeoEjI4o8JzLRS9O5GAhY9wgRaiMWzDhcvNXW
+         WfWQUDI5D2I5AT+b7LxiDxtuSURE9RYDLsTOVzOwT5vib8GmADEpU8L6dDRLaCjlakbJ
+         2CONjC3dvpTs5OsMTY9qpbNsGc0kFwAOTlKEknGjCUdnp2/w3JvReyqRAR7Hm6RDkUwY
+         7fRAP6DhTfdzMyXixF73S3acZGuD/XcVQVC7R0FuzisXYB82KZOm67j1MfPezEOyGMQU
+         lHBlX5GkIMSxC8TwApKdvKyMmlKXniJ5re7/e/pb1F6ie4vG2d3hhwjvzndtlyf0pA4s
+         BzsA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1798655252; x=1799260052; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=KzZGddZXtYSeY3r2l+t9HsAs9TGApgdXgmXhHImClZ8=;
+        b=Nx59zxmNKTyk2zTMiQj9CJH+1QzqgUq2tqfQuXcu4FM+h9VLGsPTSa6gzPz7ffNz2r
+         Cj9Lls/QBig8ia37MUigMd9Sd/moj2yhCMCZpHDYLaYOqFL7ZZSIe7JrwNINmLZPQO5V
+         3/jemK7GYZG/DuT1oRaTWEADSJyy2CQSxYMrW3bi6EYJ0Cc183sZvUZ8vRxIFtlV/wnc
+         3hsXoXZEwGAOPuDUI3UP//EzNSXj3hPpr4+eRzowFB+VfRKfSEDZ6qC0VeFnqZpWPjFv
+         RS4E4SV7hylNJ2NfhYwN6a4dnCVz8GmSkBjNIAtneqIyUgXNBO+Fiucq/u4MmkGNrR22
+         Uo8A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798655252; x=1799260052;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=KzZGddZXtYSeY3r2l+t9HsAs9TGApgdXgmXhHImClZ8=;
+        b=pSphcxwnI9Gp3WKljq2vZx5Bx2X9d2aSYi+nmUApYlokk0/oIa9T/kTttkfOP/7LFL
+         8Hek8I7k7WnF8XQS7IanHK5DD7aaM/w3TVTnui7+qKNSZ5WTYLKd7ngut06sAfNNYCAN
+         BSSXUrbiwN8gsgCU1CjPnG6xVl16JREt9VWZ1tdhgbhIdQXDMLF062wf+soDynUfv17D
+         NDvCwArJub5LpLO+LkKq1o4sikxcDySMpt9ImZ3eA/LLQiFzi20Qd0E9CzwBDzpEUpKA
+         nCDd/yISaIxxgWTXSqGMwFCS84+QhHlRkZJxczbpTyJcFrt/q10VZtQifa6DDmZIC5yB
+         r4xA==
+X-Gm-Message-State: AB4q+uEqlCg0Md1SAIQ9Wl0y6QgqJd5Er7o1mlMVVmmLIi4DWqwgVMrH
+	UWurUWO+QbBZzxQAqDd0SsBwljC8K2o4wj3D7DBHVtLbLWIEFQqh1TPKrFauFJAN/Py9+15wg6C
+	w02EzFqkIKKfyytZV8qrtkJPzd+qwLlwJEU8ibkqu6nRmVw3XIqRmssY=
+X-Gm-Gg: AZFdTZdjKnCcRAltqVQDC/2I8MJ8KbECSIkvOQziQRN2GiPiMGSAzGZGU8FHxONTsfT
+	tI0Lq0EZSGyrltYEZrl9t3K7spv9jRgZKPElDh+SriQivJj/kfu6pwzd2hYRAZVIBFOymIUG6KP
+	Gn1c0oVuN/bdujwJMa8N0SdfNXEuMqNuEIpO7jlobGvdfJ/r7nwgKWlgId76MJtJTQY5ttBlxkH
+	tmDk07JuKbBV90s9sBjsgBXqrt6Q+keB4/Y5RDDMm2/yk68NJFuaURy6JPTAlRPjIkcAqcI4frI
+	QWXVnAUCoKEOBRLFoOpfGiwiUZPYRpWdVl2bhBVfPydQnokqjENPHjtjBJIXQ1ExxpDY4IzYd52
+	49AvE5WLjBkny16h/DPu8WZ+fr5GKB6N5wl283SA70U1qRZCgp/X7Dx+rhrXNRuyx4cGOs/qx0z
+	CrL4Xg1Vb/WWJE
+X-Received: by 2002:a05:6512:6208:b0:5c5:71ab:7540 with SMTP id
+ 2adb3069b0e04-5c5a3d2e3d4mr5761710e87.63.1798655251645; Wed, 30 Dec 2026
+ 10:27:31 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -57,113 +104,87 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <tencent_141A510BEACE81654A20ADC68D1E26DF9007@qq.com>
+References: <20261215193751.1607768-1-rkolchmeyer@google.com> <2026121626-barricade-hamburger-6abe@gregkh>
+In-Reply-To: <2026121626-barricade-hamburger-6abe@gregkh>
+From: Robert Kolchmeyer <rkolchmeyer@google.com>
+Date: Wed, 30 Dec 2026 13:27:19 -0500
+X-Gm-Features: Aa3M54rKuEGIiXyUgvObhXPBZqEQ6fNg5kFlElbB8mwFeM8oirni2cznQ2yv9aI
+Message-ID: <CAJc0_fxWe2zT7JrO_n_bUG5X3ku3Lk9fiLzmvMDoGkQU1==cOw@mail.gmail.com>
+Subject: Re: [PATCH 6.12 6.18] idpf: avoid double-free of rx_ptype_lkup on
+ vport dealloc
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: stable@vger.kernel.org, Sasha Levin <sashal@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 28, 2026 at 03:02:56PM +0800, Xiang Wang wrote:
-> ethosu_perfmon_start() stores the perfmon pointer in
-> ethosu->perfmon_state.active without taking a reference, and jobs keep
-> the perfmon active until the next job switches it in
-> ethosu_switch_perfmon().
-> 
-> If userspace destroys a perfmon via DRM_IOCTL_ETHOSU_PERFMON_DESTROY
-> while a job referencing it is still queued (before ethosu_job_run()
-> activates it), ethosu_perfmon_delete() skips stopping it and drops the
-> xarray reference, leaving only job->perfmon holding the last reference.
-> When the job runs, ethosu_perfmon_start() sets perfmon_state.active
-> without incrementing refcnt; when the job subsequently finishes,
-> ethosu_job_err_cleanup() drops the final reference and frees the
-> perfmon while perfmon_state.active still points to it. The next
-> ethosu_switch_perfmon() call then reads and writes freed memory in
-> ethosu_perfmon_stop_locked().
-> 
-> Fix this by taking a reference in ethosu_perfmon_start() (under
-> perfmon_state.lock) and dropping it in ethosu_perfmon_stop_locked()
-> whenever perfmon_state.active is cleared. Also check
-> pm_runtime_get_if_active() <= 0 rather than !pm_runtime_get_if_active()
-> so that both suspended (0) and runtime-PM-disabled (-EINVAL) states drop
-> the active reference without touching PMU registers or calling an
-> unbalanced pm_runtime_put(). Finally, stop any remaining active perfmon
-> via ethosu_perfmon_fini() in ethosu_remove() after ethosu_job_fini() has
-> stopped the scheduler, so an orphaned active perfmon cannot leak on
-> device removal.
-> 
-> Fixes: 17cdb54644e7 ("accel: ethosu: Add performance counter support")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Xiang Wang <2502644103@qq.com>
-> ---
-> Testing notes:
-> - Build-tested only on arm64 (W=1, zero warnings); no Ethos-U hardware
->   available locally.
-> - Verified the reference-counting lifecycle and concurrent destroy/switch/
->   remove paths with a host-side ASan/UBSan model reproducing the UAF on
->   the unpatched code and confirming zero UAF/leaks with this fix.
-> - Keeps the existing lazy-switch behavior intact and is scoped strictly
->   to active perfmon reference ownership (general DRM unplug hardening
->   and the separate get_values() copy_to_user locking race are left out
->   of this patch).
-> 
->  drivers/accel/ethosu/ethosu_drv.c     |  1 +
->  drivers/accel/ethosu/ethosu_drv.h     |  1 +
->  drivers/accel/ethosu/ethosu_perfmon.c | 16 +++++++++++++++-
->  3 files changed, 17 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/accel/ethosu/ethosu_drv.c b/drivers/accel/ethosu/ethosu_drv.c
-> index 4a24bbd..a156dfb 100644
-> --- a/drivers/accel/ethosu/ethosu_drv.c
-> +++ b/drivers/accel/ethosu/ethosu_drv.c
-> @@ -389,6 +389,7 @@ static void ethosu_remove(struct platform_device *pdev)
->  
->  	drm_dev_unregister(&ethosudev->base);
->  	ethosu_job_fini(ethosudev);
-> +	ethosu_perfmon_fini(ethosudev);
+On Wed, Dec 16, 2026 at 8:11=E2=80=AFAM Greg Kroah-Hartman
+<gregkh@linuxfoundation.org> wrote:
+>
+> On Tue, Dec 15, 2026 at 11:37:51AM -0800, Robert Kolchmeyer wrote:
+> > Commit f6242b354605 ("idpf: fix memory leak in idpf_vport_rel()") added
+> > kfree(vport->rx_ptype_lkup) to idpf_vport_rel() to fix a memory leak
+> > during reset, but left the earlier kfree(vport->rx_ptype_lkup) in
+> > idpf_decfg_netdev() before unregister_netdev().
+> >
+> > Because idpf_decfg_netdev() runs without holding rtnl_lock(), it can
+> > race with a concurrent idpf_initiate_soft_reset() holding rtnl_lock():
+> >
+> >   CPU A (soft reset, rtnl_lock held)       CPU B (PCI unbind / remove)
+> >   ----------------------------------       ---------------------------
+> >   idpf_initiate_soft_reset():
+> >     memcpy(new_vport, vport, ...)
+> >       // snapshots vport->rx_ptype_lkup
+> >     idpf_send_add_queues_msg() // sleeps
+> >                                            idpf_vport_dealloc():
+> >                                              idpf_decfg_netdev():
+> >                                                kfree(vport->rx_ptype_lk=
+up)
+> >                                                vport->rx_ptype_lkup =3D=
+ NULL
+> >                                                unregister_netdev() // b=
+locks on rtnl_lock
+> >     memcpy(vport, new_vport, ...)
+> >       // restores stale freed rx_ptype_lkup
+> >     rtnl_unlock()
+> >                                              unregister_netdev() return=
+s
+> >                                              idpf_vport_rel():
+> >                                                kfree(vport->rx_ptype_lk=
+up) // double-free!
+> >
+> > This causes either an immediate SLUB freelist double-free BUG_ON in
+> > idpf_vport_dealloc() or silent kmalloc-4k freelist corruption leading t=
+o
+> > delayed GPFs in unrelated callers.
+> >
+> > Remove the premature kfree(vport->rx_ptype_lkup) from
+> > idpf_decfg_netdev(). idpf_decfg_netdev() is only called from
+> > idpf_vport_dealloc(), which unconditionally calls idpf_vport_rel() afte=
+r
+> > unregister_netdev() has serialized and drained all netdev operations.
+> >
+> > Mainline is not affected because commit 822cd0923344 ("idpf: avoid
+> > calling get_rx_ptypes for each vport") moved rx_ptype_lkup out of
+> > struct idpf_vport to the adapter level and removed both kfree() sites.
+> >
+> > Fixes: f6242b354605 ("idpf: fix memory leak in idpf_vport_rel()")
+> > Signed-off-by: Robert Kolchmeyer <rkolchmeyer@google.com>
+> > ---
+> > Note for stable maintainers:
+> > Applies cleanly to both linux-6.12.y and linux-6.18.y. Mainline fixed
+> > this incidentally via the larger refactor in 822cd0923344 ("idpf: avoid
+> > calling get_rx_ptypes for each vport"), which is not appropriate for
+> > stable backporting.
+>
+>
+> Not true, send the refactoring if it fixes a problem, don't do one-off
+> patches as that makes it impossible to apply future fixes as well.
+>
+> thanks,
+>
+> greg k-h
 
-I think this has to be done after the FD is closed. See the prior patch 
-posted for this issue.
+Ack, thanks - just sent a 6.18 and 6.12 backport of the refactor.
 
->  	if (ethosudev->sram)
->  		gen_pool_free(ethosudev->srampool, (unsigned long)ethosudev->sram,
->  			      ethosudev->npu_info.sram_size);
-> diff --git a/drivers/accel/ethosu/ethosu_drv.h b/drivers/accel/ethosu/ethosu_drv.h
-> index 2193bc5..b5f8211 100644
-> --- a/drivers/accel/ethosu/ethosu_drv.h
-> +++ b/drivers/accel/ethosu/ethosu_drv.h
-> @@ -58,6 +58,7 @@ void ethosu_perfmon_stop(struct ethosu_device *ethosu,
->  			 struct ethosu_perfmon *perfmon, bool capture);
->  void ethosu_perfmon_stop_locked(struct ethosu_device *ethosu, struct ethosu_perfmon *perfmon,
->  				bool capture);
-> +void ethosu_perfmon_fini(struct ethosu_device *ethosu);
->  struct ethosu_perfmon *ethosu_perfmon_find(struct ethosu_file_priv *ethosu_priv,
->  					   int id);
->  void ethosu_perfmon_open_file(struct ethosu_file_priv *ethosu_priv);
-> diff --git a/drivers/accel/ethosu/ethosu_perfmon.c b/drivers/accel/ethosu/ethosu_perfmon.c
-> index 26f6253..e43709a 100644
-> --- a/drivers/accel/ethosu/ethosu_perfmon.c
-> +++ b/drivers/accel/ethosu/ethosu_perfmon.c
-> @@ -54,6 +54,7 @@ void ethosu_perfmon_start(struct ethosu_device *ethosu, struct ethosu_perfmon *p
->  	writel_relaxed(mask, ethosu->pmu_regs + NPU_REG_PMCNTENSET);
->  	writel_relaxed(PMCR_CNT_EN | PMCR_EVENT_CNT_RST | PMCR_CYCLE_CNT_RST,
->  		ethosu->pmu_regs + NPU_REG_PMCR);
-> +	ethosu_perfmon_get(perfmon);
->  	ethosu->perfmon_state.active = perfmon;
->  }
->  
-> @@ -71,8 +72,14 @@ void ethosu_perfmon_stop_locked(struct ethosu_device *ethosu, struct ethosu_perf
->  
->  	ncounters = perfmon->ncounters - 1;
->  
-> -	if (!pm_runtime_get_if_active(ethosu->base.dev)) {
-> +	/*
-> +	 * pm_runtime_get_if_active() returns 0 when suspended and -EINVAL
-> +	 * when runtime PM is disabled; no usage count is acquired in either
-> +	 * case.
-> +	 */
-> +	if (pm_runtime_get_if_active(ethosu->base.dev) <= 0) {
-
-This is  a separate issue for which a patch was already posted. Please 
-see:
-
-https://lore.kernel.org/all/20261029-ethosu-fixes-v4-6-4aa25e22578e@kernel.org
-
-Rob
+Thanks,
+-Robert
