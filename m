@@ -1,70 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.54.127.153
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798618120;
-	b=h5+xbIS5Z/Xj/uzdudOmHZJH4/FPhEy0ZVnSUso25C8BUWKAA5oV6yK8BtTukC2Wn4lm
-	 sdgoMFN4y/A0P1mEkgXxuPxj1JYsp08eY4PDxF9zk7tqTF3rRm5eiFxb/ZEuyB8k2+qTl
-	 zb7DVbHjKG66DgkEnVof8U+LkhWeGRWIk4goBZOyBQXhKWeAn74V7KEwFdo1uUrWV4cjl
-	 w5RA0Ujz2AAkhn2sMyC50rGcPMZ175KLt7yft0cZspkhimhrzR0VltT/BLcFZXuxpLO/e
-	 ZB2bR05psIUURHlKTkgdwYqkdkni1qnYByaF88+gUHEhAF37Qe7Lto5mISCcR37Q+dg==
+	t=1798618121;
+	b=fb4iQfqBD7jhpPBshG9+2ret/Qv6Q1qe9/CpE0TNBKE84NLrp+tsKfAXSW8cloJuUGEg
+	 kO/a3Tcf9SUD7mOjuOJg2o/7HHkqJMI0YHHlSrJI9kpQk1y0vZnOheHQjvAo6zi9/ANlS
+	 H30h8v2QUhfJI5CchJnScWlGOqbDCT08fAuSxZ9jyfIgw9sjm/eOs69TpPVbeyisIP2zu
+	 DgSe0d22m1UsxFmcLQxkvxJL4MsnuIEPWkPk1d6ZjSWHIg6WIKkP1eBRjH9LpvoXuRBJL
+	 1A4vjt7E61RHfJY2mE4AWfot7+b6Ncx6xvmYeq5we6QxcPOfaLtlst7s+OVsEdpGPLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798618120;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
-	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=N7dRH0k54S1E9K+jDfoJ6PYOg3dD8+DSVz1iUmhqDKo=;
-	b=V5i1J7rDTkclpwST/RALANiPShO7ujc8LIxLkiyYMl1+hIxQUY4ggGF4AWm5PdwUcPaA
-	 Soskco97BMwNbUQ+fHnXPhcGRqjmlOuW/evaBgg+Vv411Y7EIr3Jud47EO27/UAxka85a
-	 GrqJ6n2VKNYLmkRDcYE6zKuq8XFzPR4fnwYYFNk3ogtOKlVtSYyTIUkBR7TH4xX6LZymy
-	 IP8VTsdhulWi4utGhINZFDDaQRLUi/iFzH+uBK58GiZNMBk5qRsY2VTXZ2G2xvkT/5lhX
-	 akTBpRpnzFwLi0oqloG/9+eA1weCcgQRBF/sddNvucupvZcL056grZ6vjRqY1aX9IKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798618121;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:X-Envelope-From;
+	bh=9wEOGPG8QSqaWvgS3vXdKgh8SIO4kSVHwY+Dxx5qhvw=;
+	b=WwAqck7v68Zo8P/5Z6uhTLsFMqmvhTaP4JGGcfWayliYDl6fPNiueo3rYSscMb7NVbZD
+	 QjhNnjD68WrtQhri6EUFZpNE5yZi5Gt5PiCzgKE20IA1JtF4kZFWtyLb7ChLF9jBRK8rQ
+	 gawNosGKAGKaLWZeWR4MXjOG0z7lUPfG9inHEqpZ1+AAJTL3DiJsFfUv9HQAOlr+Hj5ae
+	 pnh5t76KMyfKg9LOmbl7a/UbZw2YvtXKrgDDL7CXb4WJ923UIHNJyn/lamqtjiA8/kXej
+	 Dor4V0sNE3jeFaz4FTg7Uyif8ardGi+68WdE5lfkxCN4GXAbmdZqOXpJdImEEMkc2WA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	dmarc=pass header.from=eltavine.com;
+	spf=pass smtp.mailfrom=eltavine.com;
+	arc=none smtp.remote-ip=198.54.127.153
+Received: from out-2z4y-a153.jellyfish.systems (out-2z4y-a153.jellyfish.systems [198.54.127.153])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8AFC606A682;
-	Wed, 30 Dec 2026 08:08:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8AFC606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 34827982042811f29a56ed5b684f684d-20261230
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:2f336342-b26e-4942-a66e-a57185a59846,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:7db8b62,CLOUDID:d6cc4002c440da858e46d33e41825382,BulkI
-	D:nil,BulkQuantity:0,SF:81|82|102|850|865|898,TC:nil,Content:0|15|50|99,ED
-	M:-3,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:
-	0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 34827982042811f29a56ed5b684f684d-20261230
-X-User: zenghongling@kylinos.cn
-Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
-	(envelope-from <zenghongling@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 30795972; Wed, 30 Dec 2026 16:08:32 +0800
-From: Hongling Zeng <zenghongling@kylinos.cn>
-To: linkinjeon@kernel.org,
-	hyc.lee@gmail.com
-Cc: ntfs@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org,
-	liubaolin@kylinos.cn,
-	zhongling0719@126.com,
-	Hongling Zeng <zenghongling@kylinos.cn>,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF54B606A687
+	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 08:08:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF54B606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=eltavine.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=eltavine.com
+Received: from localhost.localdomain (unknown [185.220.236.198])
+	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA512)
+	(No client certificate requested)
+	by mail.spacemail.com (Postfix) with ESMTPSA id 4jzjPc5bznz2x99;
+	Wed, 30 Dec 2026 08:08:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=eltavine.com;
+	s=spacemail; t=1798618106;
+	bh=9wEOGPG8QSqaWvgS3vXdKgh8SIO4kSVHwY+Dxx5qhvw=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=HgYqJ4Ias1eKh5tJ4zQ0wXwjvZKCLw6tboUurXB0CUCwW2cvYQDts8lZOQwO93/5n
+	 5O2ocvB0yPZfuOH9uQ/YqVahZAw0NTjKEXJTEnEcP2lfQp9rVkCTCAq9UaZAgbm+oS
+	 2yQhedLYXEgxjJe6jhrXdtdhzhluBEZOUOKQyFUva2y/WwCmF5I1bQf5U3oUcLQSz3
+	 Yng1/8xXwVgu6qISAa40vmUrb6c6KPaekR0hrTKvAZ304dtJRW6ieIV6JuIxL8aGuB
+	 pRNHpbqUzc5ZR8vizcb2c/VXR0o78SyUam7UuFdFi3xZmcRsuFzJZzQqi+37S+LPAm
+	 mT3nI6jwd08BA==
+From: eltavine <me@eltavine.com>
+To: linux-mtd@lists.infradead.org,
+	Shuai Liu <847807867@qq.com>
+Cc: dwmw2@infradead.org,
+	richard@nod.at,
+	linux-kernel@vger.kernel.org,
+	syzbot+0727f46a0571de01bf93@syzkaller.appspotmail.com,
+	syzbot+48f2d47f83a4c223ad14@syzkaller.appspotmail.com,
+	syzbot+e4484dcf0982d86ca2e1@syzkaller.appspotmail.com,
+	sashiko-bot@kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v3 4/5] ntfs: read initialized_size under size_lock in the mmap prepare path
-Date: Wed, 30 Dec 2026 16:08:23 +0800
-Message-Id: <20261230080824.95984-5-zenghongling@kylinos.cn>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261230080824.95984-1-zenghongling@kylinos.cn>
-References: <20261230080824.95984-1-zenghongling@kylinos.cn>
+Subject: Re: [PATCH v2] jffs2: fix kernel BUG in jffs2_sum_write_sumnode on empty summary
+Date: Wed, 30 Dec 2026 16:07:22 +0800
+Message-ID: <179861779121.49196.5061084126336969837@eltavine.com>
+In-Reply-To: <tencent_9EF27B4D21B82E623513AEEE6ED2F92C7D08@qq.com>
+References: <179393007518.5660.257036208046697688@eltavine.com> <tencent_9EF27B4D21B82E623513AEEE6ED2F92C7D08@qq.com>
+Content-Type: text/plain; charset="us-ascii"
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -74,54 +72,14 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
+X-Envelope-From: me@eltavine.com
 
-ntfs_file_mmap_prepare() reads ni->initialized_size without the
-size lock when deciding whether a shared writable mapping needs
-its initialized size extended before the faults start. The field
-is published under size_lock, so the read is a data race on the
-protocol the other readers follow: a stale low value causes a
-redundant call that __ntfs_extend_initialized_size() re-checks
-under the lock, and a stale high value skips the extension and
-leaves it to the write faults.
+Hi David, Richard and Shuai,
 
-Take the snapshot under size_lock like the other readers.
+Shuai, thanks for testing and posting v2. David and Richard, could you
+take a look when you have a chance? I'd be happy to help with any
+further testing of the empty summary case.
 
-Fixes: 9c87959601e8 ("ntfs: update file operations")
-Cc: stable@vger.kernel.org
-Signed-off-by: Hongling Zeng <zenghongling@kylinos.cn>
-Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
-Reviewed-by: Hyunchul Lee <hyc.lee@gmail.com>
----
- fs/ntfs/file.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
-
-diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
-index 640bdbe82a33..b113baa0a94f 100644
---- a/fs/ntfs/file.c
-+++ b/fs/ntfs/file.c
-@@ -1290,14 +1290,20 @@ int ntfs_file_mmap_prepare(struct vm_area_desc *desc)
- 
- 	if (vma_desc_test_all(desc, VMA_SHARED_BIT, VMA_MAYWRITE_BIT)) {
- 		struct inode *inode = file_inode(file);
-+		struct ntfs_inode *ni = NTFS_I(inode);
- 		loff_t from, to;
-+		loff_t initialized_size;
-+		unsigned long flags;
- 		int err;
- 
- 		from = ((loff_t)desc->pgoff << PAGE_SHIFT);
- 		to = min_t(loff_t, i_size_read(inode),
- 			   from + desc->end - desc->start);
- 
--		if (NTFS_I(inode)->initialized_size < to) {
-+		read_lock_irqsave(&ni->size_lock, flags);
-+		initialized_size = ni->initialized_size;
-+		read_unlock_irqrestore(&ni->size_lock, flags);
-+		if (initialized_size < to) {
- 			err = ntfs_extend_initialized_size(inode, to, to);
- 			if (err)
- 				return err;
--- 
-2.25.1
-
+Thanks,
+eltavine
