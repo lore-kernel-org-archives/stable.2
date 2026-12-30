@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798614570;
-	b=jTanSNWXeS1S5Zeq9QnMvJEP4gxTFJD084mtRi4PU/y9dHHzWeE/uyuNn4bVv2cz8n2f
-	 3FfJe1Abi29yMUkV2IqWVEGGGd3cAu5KnqBG5+ErMvwXn9sPSJ+HTMv9xnjMWBupDWGvN
-	 Os4FV66cbpX/f762ATUREJ60kWZPLEI505FZG5nuFWTdeXJFqKTmhjRe3HFxgpht17Voh
-	 0YLzI9UpgEJWr3V6GxE3fuLfxE/rZdxS9cU4uAT2hTHyaTz5BOkg7l3qll3srmnLu8NVU
-	 FyJF3/1qblqYdW2TjlY013E8/10jvsKflOtwKaKvb4bd2j8pm2KbXYkdBr/9sKzpiTA==
+	t=1798614571;
+	b=NjJqZmOtXzOBIkoQLe8x/fD7qSj3p2gggphvimJeX950cPfL4ozYHk3UgdIs6Wp2GiC2
+	 3BfcJjpW11GLDGsnONq8WwxZBng3/2FeOvi9Xzx3v8Frnx0kHBo6r/DJdGgyah59TiFy1
+	 mGkhP/p5t5rEoWl1AjElLXRs/XliE/wboPQhjMC4n9jlg8t4noyMMBwNumjIgRojRA7WL
+	 hyp0TpOIplQ3AyRS4fXNcH1YV3YjKtKB4KF101/7vlsYHWPhZmmNg1kXwOE5Vga7I1e6q
+	 jbROgVG6rlIGlVthVuI/BU8O2MEeKrNN6V9BwTTMyiNPzckeVUYKfwJOZftX4B5V9WA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798614570;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798614571;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=g3oamYjWKBMe4x6HpWMSZ6c15FnSYx/T5GTJdHnX88k=;
-	b=p+XZF40IFMhujjjTIPlc7Y/IGjS5ULplmHiN7Vh0aGrVNc+RdAFEDTLjlQzgaH96n5yF
-	 V2jdweFM/KI6bH1Dc1uaWMSmTSu/RTKHov28RY5rI+BMw9QTUi2Fh0Zsf12wawszti75U
-	 xZLmneLAiBLbNTwD/bwV4LXkOCxtl2ibSvPkUgOTmXQgn/91N7NnNcAUGUFD6bpvSJZXk
-	 P+7EL+gQdPkTI43m8kvZ7kzTsXtwqeTnyZsE/ilU5YkHn1uv1AHX7pRJUlYKNkfySUrVu
-	 WfgnCL4c2l86p3Q/ui/HyTTwAgTB6HiGqs6RAsfVQrOJp2Pf1p0p2aIxy+sEVASv3Xg==
+	bh=1r2Z/vaJyuc5IfSmOZIMQodHkrcQklxwP2UZAPJbv+I=;
+	b=ftcFNou4DcJiZSMydHR3/FczZ5Bs1t44ZvxlDfrtAzp4Fykh+8InsGVyxB6Wek9wcw/Y
+	 X4H+rf4A0oP4yT/obRGDP9nekrW93rXMzlI1ZeojKoMbhUGZzxvjfVcVRinHeOvPYil+r
+	 iMMRTjEcOyIXmbg9trg0k5n5Y+6ErhZF0iIs42oAk8gcB6SQQubf6EOO2RlwW8el0N56q
+	 hL8eHoAm9MDs7m4Kz3zr6+E6M5IsUNoz7dZ4lyo51LnFr5L2OsSNTsvOF9Yw+EUCGFLIa
+	 rhGE5YoaOu7Z/FKZyl5xHrxRYYRPFPvOU1vOdMWadXJ9CbFa5b22fxXMzFAaqGxpakQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TwylpL4Q;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UliMu4V5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61698606A31F;
-	Wed, 30 Dec 2026 07:09:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 735AE606A68A;
+	Wed, 30 Dec 2026 07:09:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TwylpL4Q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8ABA1F000D9;
-	Wed, 30 Dec 2026 07:09:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UliMu4V5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD2251F000DA;
+	Wed, 30 Dec 2026 07:09:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798614570;
-	bh=g3oamYjWKBMe4x6HpWMSZ6c15FnSYx/T5GTJdHnX88k=;
+	s=k20260515; t=1798614571;
+	bh=1r2Z/vaJyuc5IfSmOZIMQodHkrcQklxwP2UZAPJbv+I=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=TwylpL4Qk0asdxtkLdWoXrmYm6S1fja0/4bHpHvb+Ttk8J+av6HCxWy+paJW78/wv
-	 BFiVMMsLUlRCpltmr3UgOld4zC3zxcGTcmxHCHQm4Qi4Yd2mNAr/4NiiTwdV6mDPen
-	 HK4s5WZfHuwYTrQ23j0qNJotSGYy3vms4A0FXjQigQ8OJc5Y8yMJP5SLCpEkyotQKm
-	 YPXNyi/FzNpYEmcaqa4Ckt3rwNGvchAAHCrOdw3+cZ+m28zHYHCpO7SYEFsvk2V75/
-	 SJK45YqJeE2NtLkNoK4pTsL3GOXLcbvmKlvKwdxAdbs7KXGWqlxS3jMRGQQnCb5UO8
-	 o85EiW/y/+K9g==
-Subject: Re: [PATCH net v2 2/3] wan: wanxl: fix off-by-one port check in
- wanxl_rx_intr()
+	b=UliMu4V5EkQ993EWkViQNXDyWQ/+L3Z2IFAkRNlUt8RgQRxfqwZ43siKlHWCHXYnh
+	 uZDT3efofHpw9SiRX6sSZDx4VCUQoCZs4TNY2ARRJAV5IrgOxGbvKIyUmUY/PPtmC+
+	 GNBHwlPOnen1DY4+weVBU8GJPHqu39hM7TIklM/gFhWqd1tO0qwXlCl/fjzwDQ2KpF
+	 pjypL1Vq4zciffyC2Mk/Qczf9FkBArf+VwqoJp45IU1p+AZWQrziaUteLV9JrPy0If
+	 YHcTUoKfiKA4HqgZvyjDc//YfBzZSa5eUl6dxtPSs/Hqu1E+bPTipQRfUNMbjwiO8T
+	 JJW4SZnQkTA5w==
+Subject: Re: [PATCH net v2 3/3] wan: wanxl: disable and free IRQ before
+ unregistering netdevs
 From: netdev-bot+sashiko@kernel.org
 To: 0xbeac@gmail.com
 Cc: khc@pm.waw.pl, andrew+netdev@lunn.ch, davem@davemloft.net,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
  netdev@vger.kernel.org, stable@vger.kernel.org
-Date: Wed, 30 Dec 2026 07:09:29 +0000
-Message-ID: <179861456927.2435140.12219767048634121689@kernel.org>
-In-Reply-To: <20261228070635.1922244-3-0xbeac@gmail.com>
-References: <20261228070635.1922244-3-0xbeac@gmail.com>
+Date: Wed, 30 Dec 2026 07:09:30 +0000
+Message-ID: <179861457042.2435140.3930766359364393605@kernel.org>
+In-Reply-To: <20261228072203.1944073-1-0xbeac@gmail.com>
+References: <20261228072203.1944073-1-0xbeac@gmail.com>
 X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -64,10 +64,10 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 (5) · Medium: 1 · Low: 1
+Critical: 0 · High: 1 (7) · Medium: 1 (2) · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -76,283 +76,382 @@ know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
 New issues:
-- [High] The corrected bounds check in wanxl_rx_intr() can be bypassed by
-  a double fetch.
-- [Medium] With the stricter check, wanxl_rx_intr() drops valid packets
-  for a port that is registered and open but not yet counted in…
-- [Low] The commit message describes an out-of-bounds read and a use-
-  after-free in wanxl_rx_intr(), and tags the patch for stable, without…
+- [High] The RX hdlc->proto NULL dereference named in the commit message
+  is only partly fixed.
+- [Medium] wanxl_pci_remove_one() in drivers/net/wan/wanxl.c now calls
+  free_irq() (line 506) before unregister_hdlc_device() (line 509).
 
 Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but at this commit
-  wanxl_pci_remove_one() still unregisters and frees every netdev with…
-- [High] This problem wasn't introduced by this patch, but
-  wanxl_rx_intr() passes desc->length, a 32-bit value written by the…
-- [High] This problem wasn't introduced by this patch, but wanxl_close()
-  frees outstanding TX skbs (wanxl.c:437-442) with no lock or…
-- [High] This problem wasn't introduced by this patch, but the driver
-  hands descriptors to and from the card through desc->stat without…
-- [High] This problem wasn't introduced by this patch, but
-  wanxl_tx_intr() treats any TX descriptor status other than PACKET_FULL…
+- [High] This problem wasn't introduced by this patch, but the same
+  teardown ordering bug exists in other HDLC drivers.
+- [High] This problem wasn't introduced by this patch, but the reordered
+  remove path still reaches it.
+- [High] This problem wasn't introduced by this patch, but removing an
+  active wanXL interface bypasses wanxl_close() entirely.
+- [High] This problem wasn't introduced by this patch, but wanxl_open()
+  in drivers/net/wan/wanxl.c returns -EFAULT (line 411) when the…
+- [High] This problem wasn't introduced by this patch, but on an ordinary
+  interface down wanxl_close() (drivers/net/wan/wanxl.c lines 436-446)…
+- [High] This problem wasn't introduced by this patch, but wanxl_intr()
+  in drivers/net/wan/wanxl.c (line 249) loops while…
+- [High] This problem wasn't introduced by this patch, but wanXL's
+  host/card descriptor handoff has no dma_wmb() or dma_rmb().
+- [Medium] This problem wasn't introduced by this patch, but wanxl_xmit()
+  in drivers/net/wan/wanxl.c checks the next descriptor (line 299) and…
+- [Medium] This problem wasn't introduced by this patch, but
+  wanxl_close() in drivers/net/wan/wanxl.c (lines 425-446) unmaps and…
 
 --
 
-wan: wanxl: fix off-by-one port check in wanxl_rx_intr()
+wan: wanxl: disable and free IRQ before unregistering netdevs
 
-This commit changes the port index check in wanxl_rx_intr() from > to >= so
-that an RX descriptor naming port card->n_ports is rejected. The old check let
-that index through, which could read past card->ports[] on 1-port and 2-port
-cards or use a just-freed port->dev during probe error unwind.
-
-> When the port index equals card->n_ports, the check passes and indexes
-> card->ports[card->n_ports]. On 1-port and 2-port cards this reads past
-> the end of card->ports[]. During probe error unwind after a failed
-> register_hdlc_device(), it can also dereference the just-freed
-> port->dev pointer before wanxl_pci_remove_one() frees the IRQ.
-
-[Severity: Low]
-This isn't a bug in the code, but could the commit message say what has to
-happen for wanxl_rx_intr() in drivers/net/wan/wanxl.c to see such an index?
-
-Both cases need the card to post an RX descriptor for a port the host never
-opened. The in-tree firmware only writes an RX descriptor status in its rx
-routine, using the index of the port being serviced:
-
-drivers/net/wan/wanxlfw.S:rx_ignore_data
-	movel packet_full(%d0), (%d2)	// update desc stat
-
-and it only enables the receiver at the end of open_port:
-
-drivers/net/wan/wanxlfw.S:open_port_3
-	orl #0x00000030, SCC_GSMR_L(%a2) // enable SCC
-
-So the impact looks limited to faulty or malicious hardware or firmware.
-
-Since the patch is tagged for stable, would a sentence noting that the index
-comes from device-written memory, and that a misbehaving card is required, be
-worth adding?
+This commit masks the PLX9060 PCI interrupt enables and calls free_irq()
+before the ports are unregistered and freed in wanxl_pci_remove_one(). After
+wanxl_reset() it masks the enables again and acknowledges any pending
+doorbell bits. The aim is to stop wanxl_intr() from running against
+unregistered or freed net_devices during removal.
 
 > diff --git a/drivers/net/wan/wanxl.c b/drivers/net/wan/wanxl.c
-> index a1c6d2bd44582..57816c340c797 100644
+> index 57816c340c797..c1568680e16f8 100644
 > --- a/drivers/net/wan/wanxl.c
 > +++ b/drivers/net/wan/wanxl.c
-> @@ -193,7 +193,7 @@ static inline void wanxl_rx_intr(struct card *card)
+
+[ ... ]
+
+> @@ -488,17 +499,25 @@ static void wanxl_pci_remove_one(struct pci_dev *pdev)
+>  	struct card *card = pci_get_drvdata(pdev);
+>  	int i;
 >  
->  	while (desc = &card->status->rx_descs[card->rx_in],
->  	       desc->stat != PACKET_EMPTY) {
-> -		if ((desc->stat & PACKET_PORT_MASK) > card->n_ports) {
-> +		if ((desc->stat & PACKET_PORT_MASK) >= card->n_ports) {
-
-[Severity: High]
-Can card->ports[] still be indexed out of bounds here if desc->stat changes
-after the check?
-
-In drivers/net/wan/wanxl.h, desc_t declares the field as volatile, and the
-descriptors live in coherent memory that the card can write:
-
-	volatile u32 stat;
-
-wanxl_rx_intr() in drivers/net/wan/wanxl.c loads it once for the new check,
-then loads it again for the index:
-
-	struct port *port = &card->ports[desc->stat &
-					    PACKET_PORT_MASK];
-	struct net_device *dev = port->dev;
-
-If a faulty or hostile device presents port 0 for the check and a higher port
-for the second load, a 1-port or 2-port card would take port->dev from past
-the end of the array. That pointer is then used for dev->stats updates,
-hdlc_type_trans() and netif_rx().
-
-Would it be better to read desc->stat once into a local variable, and use that
-value for the empty test, the port check and the index?
+> +	if (card->plx)
+> +		wanxl_disable_irqs(card);
+> +
+> +	if (card->irq)
+> +		free_irq(card->irq, card);
+> +
 
 [Severity: Medium]
-Can the stricter check in wanxl_rx_intr() drop valid packets for a port that
-is registered and open, but not yet counted in card->n_ports?
+Does this ordering leak the in-flight skbs in port->tx_skbs[], along with
+their DMA mappings, when a port is up and transmitting at removal?
 
-In drivers/net/wan/wanxl.c, wanxl_pci_init_one() makes the netdev visible
-before it increments the count:
+In drivers/net/wan/wanxl.c, TX skbs are freed only by wanxl_tx_intr() and by
+the loop at the end of wanxl_close(). After free_irq(), wanxl_tx_intr() can no
+longer run.
 
-	if (register_hdlc_device(dev)) {
-		...
+wanxl_close() does not run on this path either, because IFF_UP is cleared
+before the core decides whether to call ndo_stop:
+
+unregister_hdlc_device()
+  detach_hdlc_protocol()
+    hdlc_setup_dev()
+      dev->flags = IFF_POINTOPOINT | IFF_NOARP;
+  unregister_netdevice()
+    netif_close_many()
+      if (!(dev->flags & IFF_UP))
+          list_del_init(&dev->close_list);
+
+The rest of wanxl_pci_remove_one() drains only card->rx_skbs[] before
+kfree(card), so up to TX_BUFFERS skbs per port appear to be lost.
+
+wanxl_close() was skipped before this patch too, but TX completion interrupts
+were still serviced during unregistration and would normally reclaim these
+skbs.
+
+Could the remove path call dev_close() on each port before the protocol is
+detached, or drain port->tx_skbs[] after wanxl_reset()? The new comment
+"free remaining host resources" would then also match what the code does.
+
+[Severity: High]
+This is a pre-existing issue, but can wanxl_intr() loop forever if the card
+has been surprise-removed or has stopped responding on the bus?
+
+drivers/net/wan/wanxl.c:wanxl_intr() {
+    ...
+	while ((stat = readl(card->plx + PLX_DOORBELL_FROM_CARD)) != 0) {
+		handled = 1;
+		writel(stat, card->plx + PLX_DOORBELL_FROM_CARD);
+    ...
+}
+
+If the read returns 0xffffffff, the acknowledging writel() has no effect, so
+the condition stays true and the CPU is stuck in hard IRQ context.
+
+The handler can still be entered until free_irq() completes, either through
+another device on the shared line or through the extra handler call that
+__free_irq() makes with CONFIG_DEBUG_SHIRQ. The masking in
+wanxl_disable_irqs() does not help here, since its writes are lost as well.
+
+Would it make sense to return IRQ_NONE when stat is 0xffffffff?
+
+>  	for (i = 0; i < card->n_ports; i++) {
+>  		unregister_hdlc_device(card->ports[i].dev);
+
+[Severity: High]
+Is the RX hdlc->proto NULL dereference fully closed by moving free_irq()?
+The commit message describes it as:
+
+    an RX interrupt arriving after detach_hdlc_protocol() clears hdlc->proto
+    causes hdlc_type_trans() to dereference NULL in hard IRQ context
+
+The hard IRQ part is covered, but wanxl_rx_intr() hands frames to netif_rx(),
+which only queues them for softirq processing. free_irq() waits for hard IRQ
+handlers, not for softirqs or the per-CPU backlog.
+
+If an ETH_P_HDLC skb is still queued at that point, can this happen?
+
+CPU0                                 CPU1
+                                     wanxl_rx_intr()
+                                       netif_rx(skb)
+free_irq()
+unregister_hdlc_device()
+  detach_hdlc_protocol()
+    hdlc->proto = NULL;
+    kfree(hdlc->state);
+                                     NET_RX softirq
+                                       hdlc_rcv()
+                                         BUG_ON(!hdlc->proto->netif_rx);
+
+hdlc_rcv() in drivers/net/wan/hdlc.c has no NULL check and takes no lock. A
+protocol receive handler that is already running could also use hdlc->state
+after it is freed.
+
+The backlog flush and synchronize_net() happen later, inside
+unregister_netdevice(). Does softirq receive need to be quiesced before
+hdlc->proto is cleared, either here or in the hdlc core?
+
+[Severity: High]
+This isn't a bug introduced by this patch, but can a transmit on another CPU
+dereference a NULL hdlc->proto while this call is running?
+
+unregister_hdlc_device() detaches the protocol while the interface may still
+be up with an active TX queue, and hdlc_start_xmit() in
+drivers/net/wan/hdlc.c reads the pointer without a check:
+
+	if (hdlc->proto->xmit)
+		return hdlc->proto->xmit(skb, dev);
+
+detach_hdlc_protocol() runs under RTNL, which does not serialize
+ndo_start_xmit. Clearing IFF_UP in hdlc_setup_dev() does not stop the queue
+either, because __dev_queue_xmit() checks IFF_UP only on the path without a
+queueing qdisc. The qdisc stays active until dev_shutdown() in
+unregister_netdevice_many_notify().
+
+A protocol xmit handler that is already running could also use hdlc->state
+after it is freed.
+
+Would calling dev_close() on each port before unregister_hdlc_device() close
+this window?
+
+[Severity: High]
+This is a pre-existing issue, but does removing the card while an interface
+is up skip wanxl_close() entirely?
+
+As in the call chain above, a successful detach_hdlc_protocol() clears IFF_UP
+through hdlc_setup_dev(), and netif_close_many() then drops the device from
+the close list. ndo_stop, hdlc_close() and the NETDEV_GOING_DOWN and
+NETDEV_DOWN notifications do not run, and the firmware is not sent the port
+close command.
+
+With the X.25 protocol attached, x25_open() has called lapb_register(), which
+stores a raw net_device pointer and starts the T1 timer. Only x25_close()
+calls lapb_unregister(), and the X.25 hdlc_proto has no detach callback.
+
+If T1 is still armed, can this run after the detach or after free_netdev()?
+
+lapb_t1timer_expiry()
+  x25_data_transmit(lapb->dev, skb)
+    hdlc_type_trans(skb, dev)
+
+That would dereference a NULL hdlc->proto, or the freed net_device.
+
+>  		free_netdev(card->ports[i].dev);
+>  	}
+
+[Severity: High]
+This isn't a bug introduced by this patch, but do other HDLC drivers need the
+same reordering? fst_remove_one() in drivers/net/wan/farsync.c has:
+
+	for (i = 0; i < card->nports; i++) {
+		struct net_device *dev = port_to_dev(&card->ports[i]);
+
+		unregister_hdlc_device(dev);
+		free_netdev(dev);
 	}
-	card->n_ports++;
 
-If the probing task is delayed between these two steps, userspace could attach
-an HDLC protocol and bring the interface up. Packets received on port i while
-n_ports == i were accepted by the old check, with a valid port->dev.
+	fst_disable_intr(card);
+	free_irq(card->irq, card);
+	tasklet_kill(&fst_tx_task);
+	tasklet_kill(&fst_int_task);
 
-With the new check they are discarded, and each one logs the pr_crit()
-message "received packet for nonexistent port".
+If a TX underflow event arrives after free_netdev(), fst_intr() writes to the
+freed net_device without checking port->run:
 
-The window is short, but no lock appears to cover both the registration and
-the increment. Should the port be counted before it becomes openable, or
-should the check use a separate count of allocated ports?
+	port_to_dev(port)->stats.tx_errors++;
+	port_to_dev(port)->stats.tx_fifo_errors++;
 
-[Severity: High]
-This is a pre-existing issue, but does the probe unwind use-after-free
-described in the commit message stay reachable at this commit through port
-indices below card->n_ports?
+The fst_int_task tasklet can also reach fst_intr_rx(), which updates
+dev->stats and calls hdlc_type_trans(skb, dev).
 
-In drivers/net/wan/wanxl.c, wanxl_pci_remove_one() frees the netdevs while the
-handler is still registered and the card is running:
+These functions defer free_netdev() until after free_irq(), but they still
+call unregister_hdlc_device() before free_irq():
 
-	for (i = 0; i < card->n_ports; i++) {
-		unregister_hdlc_device(card->ports[i].dev);
-		free_netdev(card->ports[i].dev);
-	}
+  pci200_pci_remove_one() in drivers/net/wan/pci200syn.c
+  pc300_pci_remove_one() in drivers/net/wan/pc300too.c
+  n2_destroy_card() in drivers/net/wan/n2.c
 
-	/* unregister and free all host resources */
-	if (card->irq)
-		free_irq(card->irq, card);
+Doesn't that leave open the hdlc->proto and linkwatch windows described in
+this commit message?
 
-If register_hdlc_device() fails for the second or a later port, or on normal
-removal, an interrupt arriving between free_netdev() and free_irq() can still
-reach the freed netdevs:
+>  
+> -	/* unregister and free all host resources */
+> -	if (card->irq)
+> -		free_irq(card->irq, card);
+> -
+> -	if (card->plx)
+> +	/* reset card and free remaining host resources */
+> +	if (card->plx) {
+>  		wanxl_reset(card);
+> +		wanxl_disable_irqs(card);
+> +		writel(readl(card->plx + PLX_DOORBELL_FROM_CARD),
+> +		       card->plx + PLX_DOORBELL_FROM_CARD);
+> +		readl(card->plx + PLX_DOORBELL_FROM_CARD);
+> +	}
 
-wanxl_intr()
-  wanxl_tx_intr(&card->ports[i])
-  wanxl_cable_intr(&card->ports[i])
-  wanxl_rx_intr(card)
-
-The cable doorbell does not need an open port, because the firmware rings it
-from check_csr in its periodic timer.
-
-This appears to be resolved later in the series by "wan: wanxl: disable and
-free IRQ before unregistering netdevs", which masks the PLX interrupt enables
-and calls free_irq() before the loop.
-
->  			pr_crit("%s: received packet for nonexistent port\n",
->  				pci_name(card->pdev));
->  		} else {
+The remaining comments are about functions in drivers/net/wan/wanxl.c that
+this patch does not touch.
 
 [Severity: High]
-This isn't a bug introduced by this patch, but can desc->length trigger
-skb_over_panic() in this branch of wanxl_rx_intr() in drivers/net/wan/wanxl.c?
+This is a pre-existing issue, but should wanxl_open() call hdlc_close() when
+the firmware does not confirm the port open within one second?
 
-The length is a 32-bit value written by the card, and it is used without being
-checked against BUFFER_LENGTH:
+drivers/net/wan/wanxl.c:wanxl_open() {
+    ...
+	i = hdlc_open(dev);
+	if (i)
+		return i;
+    ...
+	netdev_err(dev, "unable to open port\n");
+	/* ask the card to close the port, should it be still alive */
+	writel(1 << (DOORBELL_TO_CARD_CLOSE_0 + port->node), dbr);
+	return -EFAULT;
+}
 
-	skb_put(skb, desc->length);
+The successful hdlc_open() is not undone on this path, and the core does not
+call ndo_stop after a failed ndo_open.
 
-A value larger than the skb tailroom would reach BUG() in hard interrupt
-context. A value that fits the tailroom but exceeds what the card wrote would
-pass uninitialized skb data up the stack.
-
-The bundled firmware has its own limit, but it is a signed 16-bit compare done
-after subtracting the parity size:
-
-drivers/net/wan/wanxlfw.S:rx_parity
-	subw parity_bytes(%d0), %d3	// D3 = packet length
-	cmpw #HDLC_MAX_MRU, %d3
-	bgt rx_bad_frame
-
-A negative result would pass and be stored as a length near 65535. It is not
-established whether the serial controller ever reports such a short frame as
-good.
-
-Should the host check the length before calling skb_put()?
-
-[Severity: High]
-This is a pre-existing issue, but are dma_wmb() and dma_rmb() missing around
-the desc->stat handoff in drivers/net/wan/wanxl.c?
-
-In wanxl_rx_intr(), nothing orders the new buffer address before the
-descriptor is given back to the card:
-
-	desc->address = skb ?
-		dma_map_single(&card->pdev->dev,
-		...
-	desc->stat = PACKET_EMPTY; /* Free descriptor */
-
-When the RX ring is full, the firmware polls the status and then reads the
-address:
-
-drivers/net/wan/wanxlfw.S:rx_good_frame
-	cmpl #PACKET_EMPTY, (%d2)	// desc stat
-	...
-	movel 4(%d2), %a1
-
-On a weakly ordered CPU, could the card see PACKET_EMPTY with the old address,
-and write a packet into a buffer already passed to netif_rx()? On x86 the
-remaining risk is compiler reordering, since desc->address is not volatile.
-
-wanxl_xmit() has the same gap between the address and length stores and
-desc->stat = PACKET_FULL. The receive path also reads desc->length after
-desc->stat without a read barrier, so a stale length could reach skb_put().
+With X.25 attached, the LAPB control block stays registered with a raw
+net_device pointer and a running T1 timer. A retried open then fails, because
+lapb_register() finds the existing entry. If the card is removed while T1 is
+pending, the timer can fire on a detached or freed device.
 
 [Severity: High]
 This isn't a bug introduced by this patch, but can wanxl_close() and
-wanxl_tx_intr() in drivers/net/wan/wanxl.c both free the same TX skb when an
-interface is brought down with traffic in flight?
+wanxl_tx_intr() both free the same port->tx_skbs[] entry on an ordinary
+interface down?
 
-wanxl_close() reclaims descriptors with no lock or synchronize_irq() against
-the handler, and leaves port->tx_skbs[] pointing at the freed skb:
+The card interrupt is still registered and enabled when wanxl_close() does:
 
 	if (desc->stat != PACKET_EMPTY) {
 		desc->stat = PACKET_EMPTY;
 		dma_unmap_single(&port->card->pdev->dev,
-		...
+				 desc->address, port->tx_skbs[i]->len,
+				 DMA_TO_DEVICE);
 		dev_kfree_skb(port->tx_skbs[i]);
 	}
 
-The stock firmware can confirm the close and then run tx_end for the same port
-in the same main loop iteration:
+wanxl_tx_intr() makes the same check, unmap and free. The two share no lock,
+and neither clears port->tx_skbs[].
 
-firmware                              host
+The firmware in drivers/net/wan/wanxlfw.S seems to widen the window. In one
+main loop pass, close_port can clear STATUS_OPEN and tx_end can then write
+PACKET_SENT to a completed descriptor:
+
+firmware                             host
 close_port
-  clrl STATUS_OPEN(%d1)
-                                      wanxl_close()
-                                        sees open == 0
-                                        stat = PACKET_EMPTY
-                                        dma_unmap_single()
-                                        dev_kfree_skb()
+  clrl STATUS_OPEN
+                                     wanxl_close()
+                                       sees open == 0
+                                       desc->stat = PACKET_EMPTY
+                                       dev_kfree_skb(port->tx_skbs[i])
 tx_end
   movel #PACKET_SENT, (%d2)
-rings the doorbell
-                                      wanxl_tx_intr()
-                                        reads skb->len
-                                        dma_unmap_single()
-                                        dev_consume_skb_irq()
+signal the host
+                                     wanxl_tx_intr()
+                                       reads skb->len from the stale skb
+                                       dma_unmap_single()
+                                       dev_consume_skb_irq(skb)
 
-Here wanxl_tx_intr() would use the freed skb, unmap it a second time and free
-it again.
+This patch avoids the overlap in the PCI removal path by calling free_irq()
+first, but the interface down path is unchanged.
 
-A handler already running on another CPU could also process the same
-PACKET_SENT descriptor as the close loop. And if the card does not confirm the
-close within one second, wanxl_close() still frees buffers the card may be
-reading.
+[Severity: Medium]
+This is a pre-existing issue, but can the TX queue stall if wanxl_tx_intr()
+empties the ring between these two lines in wanxl_xmit()?
+
+	if (get_status(port)->tx_descs[port->tx_out].stat != PACKET_EMPTY) {
+		netif_stop_queue(dev);
+
+wanxl_xmit() holds port->lock, but wanxl_tx_intr() never takes it. If every
+outstanding packet completes in that window, netif_wake_queue() runs before
+the queue is stopped and has no effect.
+
+The queue is then stopped with an empty ring and no further TX interrupt
+pending. wanxl_ops has no ndo_tx_timeout to recover it.
+
+Would rechecking the descriptor after netif_stop_queue() work here?
 
 [Severity: High]
-This is a pre-existing issue, but what happens in wanxl_tx_intr() in
-drivers/net/wan/wanxl.c if the device writes a TX status for a slot with no
-outstanding skb?
+This isn't a bug introduced by this patch, but are dma_wmb() and dma_rmb()
+missing from the descriptor handoff between the host and the card?
 
-Any status other than PACKET_FULL or PACKET_EMPTY is treated as a completion,
-and the skb is used without a check:
+wanxl_xmit() passes ownership to the card with:
 
-	struct sk_buff *skb = port->tx_skbs[port->tx_in];
+	desc->address = dma_map_single(&port->card->pdev->dev, skb->data,
+				       skb->len, DMA_TO_DEVICE);
+	desc->length = skb->len;
+	desc->stat = PACKET_FULL;
 
-	switch (desc->stat) {
-	...
-	default:
-		dev->stats.tx_packets++;
-		dev->stats.tx_bytes += skb->len;
-	}
-	...
-	dev_consume_skb_irq(skb);
-	port->tx_in = (port->tx_in + 1) % TX_BUFFERS;
+On a weakly ordered CPU, can the card see PACKET_FULL before the new address
+and length? The firmware tx routine loops and polls the next descriptor
+without waiting for a new doorbell, so the later writel() does not cover this.
 
-For a slot that was never used, skb is NULL and skb->len would oops. For a
-slot used before, port->tx_skbs[] still holds the old pointer, so this would
-be a use-after-free and a second free.
+wanxl_rx_intr() has the same pattern on refill, storing desc->address and then
+desc->stat = PACKET_EMPTY. If the firmware rx routine sees PACKET_EMPTY with
+the old address, it would DMA a received frame into a buffer that has already
+been unmapped.
 
-This needs a faulty or hostile device, which is the same precondition as the
-port index check in this patch.
+On the read side, wanxl_rx_intr() has no dma_rmb() between the desc->stat
+check and skb_put(skb, desc->length).
 
-Would it make sense to stop when the slot is NULL, and to clear
-port->tx_skbs[port->tx_in] after each completion?
+[Severity: Medium]
+This is a pre-existing issue, but can wanxl_close() unmap and free TX buffers
+that the card is still reading by DMA?
+
+If the close handshake times out, the function only logs the failure and then
+carries on to the TX cleanup loop:
+
+	if (get_status(port)->open)
+		netdev_err(dev, "unable to close port\n");
+
+	netif_stop_queue(dev);
+
+	for (i = 0; i < TX_BUFFERS; i++) {
+
+It also looks possible after a successful handshake. In the firmware main
+loop, close_port clears STATUS_OPEN, but a pending TX doorbell bit still leads
+to the tx routine in the same pass:
+
+main_l
+  bsr close_port
+    clrl STATUS_OPEN(%d1)
+  bsr tx
+    memcpy_from_pci %a0, %a1, %d2
+
+The tx routine does not check whether the port is open, so it can start a DMA
+from a buffer the host is already unmapping.
+
+If the remove path is changed to close the ports or drain port->tx_skbs[],
+could the TX mappings be reclaimed only once the card is quiescent, for
+example after wanxl_reset()?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261228070635.1922244-1-0xbeac%40gmail.com
