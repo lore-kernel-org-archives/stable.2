@@ -1,102 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798619373;
-	b=GZs/7Lt4zOfzuq8u0PRzPJdlWtEsFRtSiAAF62LiLeMf4fofmeOzPjNZ90n2mcJMo/W+
-	 ImGyIeGBJsw6GkEpZsnkCHQLSwrNBozI0LY391XqdLxRFFfbcUszaOm6v5jDd/dhGMrmt
-	 3nWhSQKzdQXcJiNn8wRPuhmAHSbRqVeNQc/1RvKPdZotuoCiSUKKTC4l2x3xVGTs4Hfgt
-	 nhwsGufKJnAFDNmxSVntzAczMU8LvZ9g3WGHc6IwceW1hehoOTODI91yGL0yYtURpgkm1
-	 LAqcqpbvF8cwUYJ41iWPCw2LtsL/PnwIe2+FiZknbcsth5foQdoGfEtgRSmAUEwu5nA==
+	t=1798619601;
+	b=3s7JjAGhu1wJ2jF/nEcUvGqUCQNxcW2ryyRu07gEj+VOSN3hir1PFi3Bn/Mvxm+9BU+P
+	 vJyDKfsSEbogejBQ4lwjU2bcFlyXehNVEX74CX/4mZU3URv2O4At9W182OkC8YTuvb2xK
+	 O/L7Bs58gJ0NgVWYiHHAW6kYhnq7rify81jeDLyvRVevV9ZbiFja4ihXxSe60d/RQcy9q
+	 pO73Xw+6yH3n1ex8V87P8p0W1T2AZDQPE8WGpQpcDbqlJlLtiypMcxWQHRKNOtUIGDsMd
+	 Vt6+u/3CLqxMyp4mIw0Er4odVenDmtILtqkUQofdfquurPR7PxsSkEwDaIwE8BZhpKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798619373;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798619601;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=OZjhVRrvdQ0WYGZ5YUZkRV1NPGrBKHDgHJnzgOw9t3I=;
-	b=Px4BIY0FA09KZGWNSCL8CpsXK5iEMDtQspCnWjSndGW9d7kJ6JQRDdd4dLkBaQUjCciU
-	 hahsxokalMfq2QVdc4CvplLces6UisDkdZrS0mfGHMPNwvq/aWNP1m0oqY540H2OiE7SS
-	 Xu+c1eajFVg3IdKgyLpyoTGYY07VnHryROzaFeA4CL2Bn7Z6vMCaUrgE/TaX3rSgbGvTG
-	 urJj8CabgUaberMndDrihm9KfXPnEo1n6vv/FxvrF0iyfHDMJjmGpupNRltsXx/Swl0MG
-	 LCy0HvJiczFIxza++TuCvfG+6DSeHkohoAzMXnwAcOyyV6KPHJm4zhmFn7oih7LhS4w==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=S8yBiJ4QlkFsH+96jfqcOVfg02jd5fUUSuP5c/yBPLI=;
+	b=RM/rNd8NCzYpA2o61vwdabMu3GWEzvda/xz7JILqtaN24NXqlvR/E6vRa5MsUzgLFI8E
+	 s0CWhHO5bUzndQFZehhKt5hEtVy9PpoEt5r6SgsYYNZyo0XnA/Ym8Kll+Y02+tAFptK/a
+	 OlYTnsplNPfNGhGo+Liw+1YlvuvXQhG2JWbD5vxjCps0+jjsgDj+qraA7SGyYmY2SC2hh
+	 Uyu8+7sV5qMo272QcuESZxGXDFZLFmdSsxrTr0DhGb8WIgH3Ej2TgorUJucX3VxUXFlru
+	 HrIP/lVkhYNTHFt2FBVDHkY9iSe3k2b4o0sNp/yM0tcYzfaVJUDXYVkCBEP7V41L6nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="y/Lq/vkf";
-	arc=none smtp.remote-ip=209.85.216.41
-Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wF1LNpLt;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A9AA606A31F
-	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 08:29:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A9AA606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92C28606A683
+	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 08:33:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92C28606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y/Lq/vkf
-Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3b9c1371301so3226623a91.3
-        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 00:29:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wF1LNpLt
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bd84544573so46055205e9.0
+        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 00:33:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798619372; x=1799224172; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OZjhVRrvdQ0WYGZ5YUZkRV1NPGrBKHDgHJnzgOw9t3I=;
-        b=y/Lq/vkf2uuB2/4QPuNkfPsu73bFyvTJgxiXm4Ed0mhWwe7ZXj84rw5auFBZjClu38
-         6NbPC5EQVjb2H8Vf3XYQI4tjXrGlIHTmaPBRw2vUPF0euJi0lhQcez4D2K1/pbKgICoX
-         7L9B2J55vM0hWC5rl0E5TxdD19kZXbqE/3Rb2n9nXR8tGeP1Ht2L5HWN3d3cuxJCpG0M
-         SlPU5VL8pYvi3tA0GuDyPSUI6JaJTLCBefX1WXzIHmTBI37F46ObC3E6BhVpIKyZb6pY
-         h56wUy9DqZyG3cVJEoxMfoitxsZji9lGY/kKw2Og6XIugM8Bt5p3CBI2PsedihakzaxC
-         pEJQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798619372; x=1799224172;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798619600; x=1799224400; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=OZjhVRrvdQ0WYGZ5YUZkRV1NPGrBKHDgHJnzgOw9t3I=;
-        b=nPjjXryjMZf67jt3VwScupwDlrajkaW/Az9x9fxZsSp6hBOxsklr/9mM9ygEQWvSkX
-         b2Yl5v56UnoI22etOQJBv1Hl7ODvGwj15nYOC8bicH5CW+jdduroBZszy664yYISAF5T
-         y5P9mwawq/7zkN9Ek5gXBu8SPGuLPHaT+DvR6BAtup3BCLxXesyLjah+WJPk8b75q8Hg
-         2LAYaUuYO+QWVgTGNz99vhy5EgCWf7WT7QS2PdD2u6OEfrud+mZln/f1JSFWuaAB7yoC
-         MCHCLVPclLP+NBGQHJSf9fxLty0HAGjzK7+6dkl5TXpQAG94/asy52LXayAzjepM52Ee
-         A+RQ==
-X-Forwarded-Encrypted: i=1; AL+hErE4x3EW4mBiLBTh93uS+dWQxjOxNytH58oXPQWqvLovAC6Pnb5mcds1r4iIxp14b6xPsLoLQXk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGvYMzv+ziPQp2+7hAne6wO1R3n6WpdSaG887WdehxO0dqhi2VB
-	12BzQA/rHMk+Gg0P8O9OKCkurKWz2h/TiR0Q2voX/fHO7Zey/SuXM61lae9uaFYrzr8=
-X-Gm-Gg: AZFdTZdDar4DHYVKvYVxS1OEQTX1pMHAIEislz1Gn9RLhluPiv18Am0tsGIZxd2sNgZ
-	7uvZz0WBgHAgFmNtuVmqzFo+kfoLFJ6UTr08kVauVfsHn0l9+uAQAksf6xFXM+8s76LqXar04lX
-	bMfzpZeXcuWUK89c7Tsrst2vGKr7lkHUlSUpHG2J9c6rfVDBIg5U9BlLgxNWwmZ4gxFeNj2Hecu
-	r7BXqK5jZ3TGcRq9UZOfRdoKFoJnGR1KfqZveKNKVKCJdKmKzrIQdQ0a5L0ZxUGm9aRhlKQSCR5
-	gwKTjb2r+cismoCP4ChsuAEhbiZGp013s42FWGss8UWRI9dgZ0Vqgcldim/vXQLJgULnSjsziNJ
-	DCZwfecAPcIVC0PhBPwDMCczSLANdg/oOy5tXGR0HSi/wet5efy4NQJJYaHqPTr5RlKgpLZ5CWm
-	d6ugTwv1n0+1F60ajpbBBKKgKhlzxbGd5xeYU2CWyxj6enoFWZkoLvz2Ao43hoUpfgeD2JjAU/2
-	WrPQv+2VR3oJ4S+PrubrPJCc7ZVz0cLUaUZ63GDrpS+tYV/EM7cpDOcZisSlyMaTP84IWMatT72
-	HUd6KVFePmdl3X4rqF/LGzvCehBEsjeDy/H53RXmlpCXsMvveX+WjvC104VhlUIvxH6FmOumAno
-	bGnbHgidD
-X-Received: by 2002:a17:90a:d2d0:b0:3bc:74d:bab5 with SMTP id 98e67ed59e1d1-3bc074dbc70mr13989137a91.60.1798619371480;
-        Wed, 30 Dec 2026 00:29:31 -0800 (PST)
-Received: from localhost.localdomain ([182.69.132.232])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbd376a0c2sm42059416a91.13.2026.12.30.00.29.26
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 30 Dec 2026 00:29:31 -0800 (PST)
-From: Arnav Garg <gargarnav2007@gmail.com>
-To: sgarzare@osdev.it,
-	bobbyeshleman@meta.com
-Cc: mhal@rbox.co,
-	decui@microsoft.com,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org,
-	stable@vger.kernel.org,
-	netdev@vger.kernel.org,
-	virtualization@lists.linux.dev,
-	linux-hyperv@vger.kernel.org
-Subject: [PATCH net] vsock: drop the transport of a failed connect() in listen()
-Date: Wed, 30 Dec 2026 13:59:15 +0530
-Message-ID: <20261230082915.47911-1-gargarnav2007@gmail.com>
-X-Mailer: git-send-email 2.50.1
+        bh=S8yBiJ4QlkFsH+96jfqcOVfg02jd5fUUSuP5c/yBPLI=;
+        b=wF1LNpLtYnlqHvteeKuR/91TArqMY4RrV3SxQ5bwHHl0ZnlwYbLLTOjRUEodI39Dv+
+         gAJmmkApj8NPwt8MMvr6Rql5MhluvqTs8ZcYDjrzGh6k1SE1Fn2rRccukTIfHuD/T5KT
+         EMeXzHmoU12Qm/ng4yUYQBzm2Rvlh31XuxEHbDyHEt39u7dePhOq6BIOO6ZdHBiXc9Av
+         +EjU3aOnNZh+XuB5AnQAvzB3YRgUXX+Uej9/q2SFsKaD4mOGupBMRrlLcMvOyxmKXxhR
+         N0nG36sCm9OLMljbQdmqfeM/1Tnrhnwmm9oNqWZLLjCPtaHHob/dA8ppEGxDHNY3mKLU
+         xg+A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798619600; x=1799224400;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=S8yBiJ4QlkFsH+96jfqcOVfg02jd5fUUSuP5c/yBPLI=;
+        b=JVUOFs5bB/mhoAhmGiSygrUm/oQfhJDwv46Ja+y8gILLFYerbwdQLsrjXh+zOZdUkS
+         C29GYW1PWsDMIBr2b+y9AHlTwoJyyUgXFw4choNOGutfYabhvSNlcyHgaGfQ6NMrvfnG
+         zvMzm7oldtcQaomPsJzg/cxN/Fcu9Y4n8CAhKPk4Ip4P+OnrPt14KNhmYd9ovWEDgsvn
+         Ja4lLKliZDv9a0k9IpChpLzdVmhfeQgLdMBP0kfURKM26HwQ5lhs++awmyXzaysIWZMT
+         WOUy2DGa2CPgmFcEvX9Xwk1Pqi1k01jaak7Gc45IHsdNfJNJ/CgaH7U16w4fHOmG0p3X
+         +39Q==
+X-Forwarded-Encrypted: i=1; AL+hErEecIs7hEsQIvi4l0oW4QeYze+a6K10nTTXc5DaCRdp5DNW7TbEsRw49V0qk8xotLTuyO+ivkk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFKxm8GBhcgLmZcsgI4POpaUtdqOjAUKCCctjtgwIbVJnEIIpLY
+	aRJCsGw6krVVwONNGlcLhHCxOIioKYCyBwAE3XL+GVy6Mn4bLX4r+6UA
+X-Gm-Gg: AZFdTZcqvoLfTkdPBoruDlWDTLJ0VwRIYZFZTMSTAny+PKgcxmz4fT3bUwtCBk1fo/0
+	QVOJaausCjzeDGF5ILH3fj/ETok995ix4uvO3rL+dyHfNDxkTgHwNFNcA4dkEzsMitwjSnKDbcP
+	A8TOnyDZtUsCQ6IcpJJJjnSO2Bp5L9ZrDvyFM/DMTy6l6jP9EMRD2dUK5VZkqLt6qO1S/XjSeQn
+	9Y8+PBbv5ZDU+qVLpQUM0osD4o0p/lgjs4oR2OC1r2PaEXTG/E+hV6xa5lG77eT4aF2f+2cyUCR
+	PezSVvxFhpoRhYVu9jk4C1nUkGCHsoPvwLeRqnx2Ak+chXCpwlsy8Ps/CAh29H1bPkU74QPz1fD
+	VFSU8l2ebt42TkRvXZJvvvekdGWLcdrAr2oWjkxoHMg/jL1s6UBOc3n0VIJMxoG/p/yT7rq/etn
+	LyOWu24V7Fru0Q/OXoS6QeaG0AOFNPtiu8OfAKhZa3bgjHvu3gPW0Mv39pKsfzTBHZ3k0paLHfk
+	sex0JvCTtIS/t6AxVdCG/SMP4Q3KdaFuHOxLiIgRboktANxtvAfVsn02zzqvLOx66auORjDQ0Dj
+	nCAGJTM5NqU5iyoKbIdsJj5Np+mOCESQQ1BwimTYj5Z05+G5xWL32NQ1eUMbwKDtFs6t+iCjdIw
+	AsprBhc3rdx8oxJdOOo+COfhJF880t3qoQ9g0Xp631OJyiqilJhjPfZuFB+gPcDFFwtccd30RSQ
+	05Z9XaUj+lWek8Kjb0LeV60L0=
+X-Received: by 2002:a05:600c:1d02:b0:4bd:d20f:7991 with SMTP id 5b1f17b1804b1-4bdd20f7c8dmr376269655e9.2.1798619599859;
+        Wed, 30 Dec 2026 00:33:19 -0800 (PST)
+Received: from MYL150-3871.localdomain (57.11.28.93.rev.sfr.net. [93.28.11.57])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb101d0a1sm843782205e9.5.2026.12.30.00.33.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 00:33:18 -0800 (PST)
+From: Nicolas Thibert <nithibert@gmail.com>
+To: Michael Uray <code@uray.io>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	linux-serial@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Heiko Schocher <hs@denx.de>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v5 0/2] serial: 8250_of: set UART_CAP_NOTEMT for the RS485 emulation
+Date: Wed, 30 Dec 2026 09:33:04 +0100
+Message-Id: <20261230083304.1393-1-nithibert@gmail.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <179856777125.3973996.965430780445936474@uray.io>
+References: <20261229141946.941129-1-nithibert@gmail.com> <179856777125.3973996.965430780445936474@uray.io>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -108,124 +105,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-If connect() fails, the socket goes back to SS_UNCONNECTED but hangs on to
-its transport. listen() is fine with that, so you can end up with a
-listener that has vsk->transport and vsk->trans set.
+Hi Michael,
 
-The virtio receive path doesn't expect that. It skips the transport check
-for TCP_LISTEN, and virtio_transport_space_update() uses vsk->trans as a
-struct virtio_vsock_sock as long as it isn't NULL. If the failed connect()
-went over virtio too, no harm done. But on a Hyper-V guest vsk->trans is a
-struct hvsock, so a loopback connection to the listener takes tx_lock on
-top of hvsock::vm_srv_id. That starts with the local port, so the lock
-looks taken and the CPU gets stuck. Any local user can hang the guest.
+Thank you for testing v5 on two kernels.
 
-Drop the old transport in listen(), same as connect() already does when it
-switches to a different one. listen() after a failed connect() still works.
+On the extra bytes after re-enabling RS485: when RS485 is disabled with
+TIOCSRS485, uart_set_rs485_config() restores the modem control lines
+with set_mctrl(port, port->mctrl). With the port open, RTS is set in
+mctrl, so the direction GPIO goes high and stays high while RS485 is
+disabled: the transceiver drives the bus. Enabling RS485 again drops it.
+On my board I see exactly that (GPIO low, high after disabling, low
+after enabling), but no extra bytes, even without tcflush() before the
+requests: 300/300 with RS485 disabled and enabled every ten requests.
+There, DE and /RE are tied together, so the receiver is off while the
+driver is on. If /RE is tied low on your board, your receiver stays on
+while DE toggles, and the edges on the bus may be read as one or two
+bytes in front of the next reply. Could you check how /RE is wired, and
+what the extra bytes are? A tcflush(TCIFLUSH) after enabling RS485
+should remove them. Either way, this path does not depend on
+UART_CAP_NOTEMT, so it should be the same without this series.
 
-Fixes: c0cfa2d8a788 ("vsock: add multi-transports support")
-Cc: stable@vger.kernel.org
-Assisted-by: Claude:claude-opus-5-6
-Signed-off-by: Arnav Garg <gargarnav2007@gmail.com>
----
-I hit this on a plain Ubuntu 24.04 VM on Azure (7.0.0-1027-azure). One CPU
-gets stuck in __pv_queued_spin_lock_slowpath(), under
-virtio_transport_recv_pkt(), and about 30 seconds later the VM is off the
-network. hv_sock and vsock_loopback weren't loaded beforehand, opening an
-AF_VSOCK socket as a normal user pulled both in.
+On the missed deadlines: I could not reproduce them here. With v5 on
+6.12 at 9600 8N1, 3000 requests out of 3000 were answered within 180 ms
+without tcflush(), write() took at most 0.2 ms and tcdrain() at most
+29 ms, and 1000 out of 1000 with flash writes running in the background
+(tcdrain() at most 27 ms). As your passive receiver saw the request and
+the full reply on time, the direction line was released, and the time
+was lost on the board before tcdrain() returned. Running the test with
+chrt -f 50 would tell whether it is scheduling latency.
 
-I haven't run the fix on Hyper-V yet, only on mainline, with a small fake
-G2H transport that copies struct hvsock and hv_sock's init/connect. The
-crash is gone there, vsock_test over loopback gives the same results as
-before, and KASAN and lockdep are quiet. VMCI looks like it has the same
-problem, but that's just from reading the code.
-
-Michal's "vsock: enforce no-transport invariant for TCP_LISTEN sockets"
-from September would have closed this too. This one is smaller, and doesn't
-break listen() after a failed connect().
-
-I used Claude for a lot of this (finding it, the patch, testing). I have a
-reproducer and will send it to the maintainers off-list.
-
- net/vmw_vsock/af_vsock.c | 51 +++++++++++++++++++++++++---------------
- 1 file changed, 32 insertions(+), 19 deletions(-)
-
-diff --git a/net/vmw_vsock/af_vsock.c b/net/vmw_vsock/af_vsock.c
-index 4d37980..6455707 100644
---- a/net/vmw_vsock/af_vsock.c
-+++ b/net/vmw_vsock/af_vsock.c
-@@ -575,6 +575,27 @@ static void vsock_deassign_transport(struct vsock_sock *vsk)
- 	vsk->transport = NULL;
- }
- 
-+/* Drop the transport left by an earlier connect() so the socket can be reused.
-+ * The binding is kept. Must be called with the sock lock held.
-+ */
-+static void vsock_drop_transport(struct vsock_sock *vsk)
-+{
-+	struct sock *sk = sk_vsock(vsk);
-+
-+	if (!vsk->transport)
-+		return;
-+
-+	vsk->transport->release(vsk);
-+	vsock_deassign_transport(vsk);
-+
-+	/* transport's release() and destruct() can touch some socket state,
-+	 * let's reset these fields to have a clean state.
-+	 */
-+	sock_reset_flag(sk, SOCK_DONE);
-+	sk->sk_state = TCP_CLOSE;
-+	WRITE_ONCE(vsk->peer_shutdown, 0);
-+}
-+
- /* Assign a transport to a socket and call the .init transport callback.
-  *
-  * Note: for connection oriented socket this must be called when vsk->remote_addr
-@@ -663,25 +684,11 @@ int vsock_assign_transport(struct vsock_sock *vsk, struct vsock_sock *psk)
- 	 */
- 	mutex_unlock(&vsock_register_mutex);
- 
--	if (vsk->transport) {
--		/* transport->release() must be called with sock lock acquired.
--		 * This path can only be taken during vsock_connect(), where we
--		 * have already held the sock lock. In the other cases, this
--		 * function is called on a new socket which is not assigned to
--		 * any transport.
--		 */
--		vsk->transport->release(vsk);
--		vsock_deassign_transport(vsk);
--
--		/* transport's release() and destruct() can touch some socket
--		 * state, since we are reassigning the socket to a new transport
--		 * during vsock_connect(), let's reset these fields to have a
--		 * clean state.
--		 */
--		sock_reset_flag(sk, SOCK_DONE);
--		sk->sk_state = TCP_CLOSE;
--		WRITE_ONCE(vsk->peer_shutdown, 0);
--	}
-+	/* This path can only be taken during vsock_connect(), where we have
-+	 * already held the sock lock. In the other cases, this function is
-+	 * called on a new socket which is not assigned to any transport.
-+	 */
-+	vsock_drop_transport(vsk);
- 
- 	if (sk->sk_type == SOCK_SEQPACKET) {
- 		if (!new_transport->seqpacket_allow ||
-@@ -1994,6 +2001,12 @@ static int vsock_listen(struct socket *sock, int backlog)
- 		goto out;
- 	}
- 
-+	/* A failed connect() leaves its transport assigned. Listeners must not
-+	 * have one: packets for them can arrive from any transport, which would
-+	 * then misinterpret vsk->trans.
-+	 */
-+	vsock_drop_transport(vsk);
-+
- 	sk->sk_max_ack_backlog = backlog;
- 	sk->sk_state = TCP_LISTEN;
- 
--- 
-2.50.1 (Apple Git-155)
-
+Thanks,
+Nicolas
