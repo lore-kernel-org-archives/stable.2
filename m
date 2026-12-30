@@ -1,57 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798627920;
-	b=GuhfbJeKPsuoli4QPPA3wM2m+ceRBbPxaAvy0XHvqQ1cFeSVMQrs/2YyIP2s/wgtCK2c
-	 U9TlfEmFRc2HFdlpmZpKUNPA6TvQGkMjYApHCPlJYwABmSFFpFYtQPURraIpnhQJI5Tru
-	 +DyOuT4uJ9B+VyCmbKVwkevI55pwgpywpM9ZrMOLNxfPkqFHdqJtIYp1zC3X91d+OuWJ5
-	 BNnNlbxX29k6AkecLwEz8VDgXKk6mKfrRNbOjeWQl27KGS2tY/96mSE4tSuw4tETd6pqS
-	 4yUsiJkOrcIOtMu+NydgwK/MA9kUOzFcrkWufpAJ2FHIQ8ouZ16PmS5RIzwWxv8AnoQ==
+	t=1798629702;
+	b=Nk4hQpSPvaImf48I0bnTkx6vkPZsCDb4aIk9UxiUeKMFAJX6K0Yplf8rNhMesLDcjNR2
+	 SrZVQl4rpizeQTzWVkWZ5urEZ8AklKy1D57ze2SOWpecUMQadTcXiJFLQq4dsNxRigfZX
+	 dOvTPUifDFI424eeHzq405n2K3vWX3P4D0Mg1cqvHjnsrK4mFScoxdgn3zDIr8pEYHCYa
+	 mat3low8lI4lJTOZg0XadK17TlBPWUwbygOC+4ZQ4uRmfocdG1b9UGoQQ8DuZ2hoLDSgI
+	 p/owEgtvdJTrh3NHpWj6cKFZfHmUHySRFHiK2ouHRjGefgZAYBQTt3Uz+ZJzHAc3xKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798627920;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=JyAttDB4fvQLZr+/KnZmGf0+LrkDdWPOOAmGzfpAx+0=;
-	b=nADaeH9khlX2ZmMt/At+sjtrcoIAQHuj+6dQyMVSifEiEZnLU1jTZN/lAD3P2enr6iQA
-	 nNP8OPl/adQZqPjgk7vPEO2JwOcRl3BJCEaRWkiPLeIHwimLh6K+5GROd2Mi3Orj5gwL0
-	 EvdWCXe5subb177Ah8HNx68PTv7F6nT2yOjIdIZSHpG2UKVt+GCOsOfjuyFBjed4zC1Kj
-	 Vr0OuV62YkKFVhSVbuf2Whrc9T3+NEiJoLUAMgKRZWBRCXcUHFEPkwDp0Eu3znztV9/y+
-	 1cw2O5YfHQ//g0qOqUUTOoukgGB01vDtYbfCWQTqdR8kUNiVWx/1Q+2biKizcpEFtqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798629702;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:X-CID-META:
+	 X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:
+	 From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=W+IQmXFaFeyrggm17xK5jpPKHYy/glNA2wYyAMx9ZE0=;
+	b=qGqR1poVSBvFMKKwW/NIamPfM4CYo5en/puhFoODKd++tYLuVECfSDEmqPKomJVJw5Ry
+	 zF3JTbw8gwhzhGSJZPw1oUniyuK4OnbxuFE1OwpPgoKoMLhDMq0e+5NxAnSRzpeJRTzl4
+	 xBIYDb0poB6DX8BZDTSxHDxFa4S7FCfV1BZQpXNGduWWL/GJ+6BflPPvYpjvT4QgWVHG4
+	 bEReeydHU4I4xmtYcjqRMnx9IZgEJ6RgBIdxCXDXQQZrob7LQsFigkQngkTxR/+t9fTuu
+	 2V1TWcNGeB+QQ8x175wg4K6ZbbuPF8U/sTb5DSJXh4RSnVXUT4XX3d0Ex1eYUi+7LRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UbTcpqnE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EE2C606A31F;
-	Wed, 30 Dec 2026 10:51:59 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UbTcpqnE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B9DD1F000D9;
-	Wed, 30 Dec 2026 10:51:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798627919;
-	bh=JyAttDB4fvQLZr+/KnZmGf0+LrkDdWPOOAmGzfpAx+0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=UbTcpqnEDv/9ztJI8hW9H+RxtOlG0mdWC+HHtHGCSmvLJ8KxMtF7wgkaJJ6b/BYjz
-	 9GpHOho/R6DqgimJyQlf4ceX/FLWbIPgI77m/zF90aWCT+IcDXgv0sNaCIEfQTSvjr
-	 pzCj7Bh80t1TWTIlDtffyTGyorcfFpKyhRegXGTWZ2kOmXDwRKJ5FYMx9duJ7Np2TE
-	 jcA1dls1sGv7qtRXR4KhmPRQlI7dRq7C+a4IqVRZEm0BNILfC2mOZnvnXzZaR/WziW
-	 zmWy5m11niyprYlhS81qC1ylTKFosjny7xsJeOerFEUBYD2d1lDOEnvn2iaB/JMRik
-	 qMVaMG6laOzSg==
-Date: Wed, 30 Dec 2026 11:51:54 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: James Reilly <jreilly1821@gmail.com>
-Cc: andersson@kernel.org, bod@kernel.org, linux-arm-msm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, konradybcio@kernel.org, abelvesa@kernel.org, mchehab@kernel.org, 
-	vladimir.zapolskiy@linaro.org, loic.poulain@oss.qualcomm.com, robh@kernel.org, 
-	krzk+dt@kernel.org, conor+dt@kernel.org, linux-media@vger.kernel.org, 
-	devicetree@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 2/2] arm64: dts: qcom: sc8280xp: Require nominal level
- for CAMSS
-Message-ID: <20261230-curvy-proficient-gorilla-baa9eb@quoll>
-References: <20261229192320.30-1-jreilly1821@gmail.com>
- <20261229192320.30-3-jreilly1821@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD142606A31F;
+	Wed, 30 Dec 2026 11:21:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD142606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: 296bc95c044311f29a56ed5b684f684d-20261230
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:af73016d-0adb-40f8-983c-275587f15bae,IP:20,
+	URL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
+	:release,TS:20
+X-CID-INFO: VERSION:1.3.19,REQID:af73016d-0adb-40f8-983c-275587f15bae,IP:20,UR
+	L:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:r
+	elease,TS:20
+X-CID-META: VersionHash:7db8b62,CLOUDID:a4a10994c19c7df4536c0250ec5c2e9d,BulkI
+	D:2612301534069EXAQ656,BulkQuantity:1,SF:17|19|66|78|81|82|83|102|127|153|
+	865|898,TC:nil,Content:0|15|50|99,EDM:-3,IP:-2,URL:0,File:nil,RT:nil,Bulk:
+	40,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BR
+	E:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_FAS,TF_CID_SPAM_FSD
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 296bc95c044311f29a56ed5b684f684d-20261230
+X-User: zhangminghui01@kylinos.cn
+Received: from [127.0.1.1] [(123.119.146.167)] by mailgw.kylinos.cn
+	(envelope-from <zhangminghui01@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 536616381; Wed, 30 Dec 2026 19:21:30 +0800
+From: Minghui Zhang <zhangminghui01@kylinos.cn>
+To: netdev-bot+sashiko@kernel.org
+Cc: radhey.shyam.pandey@amd.com, suraj.gupta2@amd.com, netdev@vger.kernel.org,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, michal.simek@amd.com,
+ linux-arm-kernel@lists.infradead.org, sashiko-bot@kernel.org,
+ stable@vger.kernel.org
+Subject:
+ Re: [PATCH net] net: xilinx: axienet: fix ethtool stats buffer overflow
+In-Reply-To: <179861603202.2435140.15249522542620579111@kernel.org>
+References: <20261228073152.586872-1-zhangminghui01@kylinos.cn>
+ <179861603202.2435140.15249522542620579111@kernel.org>
+Date: Wed, 30 Dec 2026 19:21:27 +0800
+Message-ID: <179862968763.51732.18165181705207285127@kylinos.cn>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,24 +79,11 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261229192320.30-3-jreilly1821@gmail.com>
 
-On Tue, Dec 29, 2026 at 07:23:20PM +0000, James Reilly wrote:
-> The camss node requires no performance level for its power domains, so
-> the camera does not raise MMCX. On a ThinkPad X13s running 7.3.11 or
-> next-20261229, the first capture after boot then hard resets the machine
-> and nothing is logged.
-> 
-> Require the nominal level. Capture then works. With SVS L1 instead, the
-> pipeline fails to power up with -5.
-> 
-> The problem was found, and this patch written, with an AI assistant
-> (OpenCode with Claude Sonnet 5.6).
+Thanks for the review.
 
-This does not belong to commit msg, but changelog.
+I agree that both callbacks need to check XAE_FEATURE_STATS.
+V2 adds these checks. The separate DSA issue is outside the scope
+of this patch.
 
-Best regards,
-Krzysztof
-
+pw-bot: cr
