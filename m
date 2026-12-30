@@ -1,50 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798611438;
-	b=axcU/KpbXVc+0xfyTl/kPXmTXhMJfwOgfuw05oBfHJfXnVmkVL6fizZdeFE1U45SOfql
-	 wtVUnW/Hdwn0FOM3Lj7hBzLB+yEn4tPNHPOj1GN64yGr7hAPbDL3ivooiqtNLYAAvvJLF
-	 B861NX+oQT1bPsvdGIB2m11VFrx/t9Y9hJqObTWrSIjn195H43syMK9iO2AOt9K1zkox9
-	 ehhgjT9WWuJr27HIHYgl2fohhacO2oNtrDmmCTxNtLc/muvdiuMCB2f1bNjWxIZk1X2fk
-	 N6rasRR5DAL6JdPfWTjA9/137AOlxF6syyPbxgsjzbCjKqjJavml/qKgWJ8t9xKn2qg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798611438;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=EmjAdeI0WWYpqrDxOiZ3CnBIVxRDGrVf6wkPiAKmxb8=;
-	b=v36GDhJJOr/NBs5DHViWB2Buma7alxYXM/bD7dLAsUn/loMozESJE8Wpdcu5IvHz1Shc
-	 F7ww3i3GUeplHShaHP/woQhGvebJVFQc+HKZaxDSe8S0HeofausPbshOJhYbwHxWwT5nN
-	 /i/s1ndrnRfe7ukTOfUVZKK3Zt3Ct9W3EaIULgiGS2IhTGqf6x+QXVMhBjwZi73Aq+zuD
-	 g7FY7hU5ocmbQ1P41T+LVOVVrkHBVOW8au95u9XFUx1Q3u1ZDxf3HoOBIt7zj+nvrDYNc
-	 x+tAqf0J74eGWgvTZRdovPolPMOQlSl+2W8XoX3e4aBHlcTayXtyy7wXbgyq7u3ys7g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=BBUErNs8;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798611789;
+	b=uxGzSq3/RnLgGV84+oVkmKv/iKvB97eHsSni4vrKYJ+SKtUlpVe61Wb0WkZImEHt7ZLW
+	 hI9YWXG7+hBNN/e7pLJp4gRQj958TxoDyNt4V91e81E+dHGvnP0rv5lOAOhsuAd4A8lxU
+	 IzVjg/U6vzQxeKVVRJK1mUl1F+jrlNT5LQjc1iWOfQnslw2JLeBfkXcNaLrOIGbPLilLJ
+	 KBMfOz3h+/IdeBPnSmJq76mDUs2VU43TsWOwcPdTtAZisIVI3kMuIBVfDcs0o+AImaLFp
+	 Nxiivsw5jTl1KfsPyN6M3w/p88YqBQQ3A7Ws3cAfZxS0poALv+hCZWizrXjXybJiRXA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798611789;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=UQz7jqDuqhAUsSJc4N/JDXLYtvBtwE7+Skg/feV9+dk=;
+	b=KiwZj355HklkJXsMCMR2hdMQubz8xEMCB1j6JCcG/BjuKa5VmUg17qk2rESEXWcSVR9X
+	 BUUEJSBBqecSLe/zK0wXPoXWn/M8s4i9xHXIFotS/QctzZOtcqoVtjMvqyLGzQFtN7JLW
+	 BbiHNsMwz0Q8wF4Q+Y7UUPp+gSR6N56tO8Qz771xDIgJ1ifxqGM6NJjik1DUsoMlu3plW
+	 seGI/LzuzRGyMyja9B/owP959wWytsrEf0Xel5uI4m6Vhucb47T4DmMkgEGhdOqatM+eU
+	 DCDELp0XJ8VHihA8ApEl4BhZtSYl2Satvkmld6k9bd6ChfDdAr7r/rNQCOZZTfbNB/w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GrHfUr3t;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDA8F606A31F
+	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 06:23:08 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GrHfUr3t
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798611788;
+	b=TuVmEfaEFd85do5L7ZNK0dCnsVqSw+LSxgzWwwxx8RLiX7V4LohLUVJsWo71RDp2qaUk
+	 rubrHRS0hE/KCF3hhuhF0dxHAxHYcr6H960GcOK1F1xlGtV0naig8U1cxJbUFvL1s3mOS
+	 TI8IyXclCVLHojAaZnBkAF47DRFCHESAE+SqT7SwvC5cKFUBnm77GEsk1Eq347C9wKVtY
+	 E+ozpgK1WUpF6CiqzH9flHhocBXpbqmI/72s2gXqt4x23n4dau5q9XsWWQveMQZ7FccFt
+	 afDXcc9Bk2/kYuVbjVUh9Ayr3pCoE1FqrSbq3HhUX708mtB+D7SMu4rLgT7ki47fJEg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798611788;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=UQz7jqDuqhAUsSJc4N/JDXLYtvBtwE7+Skg/feV9+dk=;
+	b=YEzlzEupQFqqn/h36Cg5PelW95VlNQVvqIjNta3DqenXwkr+8m2t+DCqhMXtRrk4N8bd
+	 tAamfpfq/inIR5lEKTQu9FJzNe6kSiF/J5BnEq/L+nuEHK81IQ2WMh8mLi+WNLhrSEMHO
+	 QOxHoEDHazr/2Vpf3Dxe8vSzmSTTQkk7G8NWRiP9eRGwEUJTnusOrbfTvSFOhmfgcrzid
+	 4Jaqs1g4FBT8CRuNe7Tb5Eexd7tO/WSFnBn59YtVgmXQRX1xy4xnAunwG1wTVum7A8JWQ
+	 x47DZ+rgZOArryywZPjWVF51xHMBt6181F6YkJ8ais2CGzEF2IIvD2RJX3HHf2tYrcg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7679606A688;
-	Wed, 30 Dec 2026 06:17:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7679606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=BBUErNs8
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
-	Content-Type; bh=EmjAdeI0WWYpqrDxOiZ3CnBIVxRDGrVf6wkPiAKmxb8=;
-	b=BBUErNs8Tm2+SDx9DN4ZABRiMggsm2l/SEYxEBOSf3f4lfnSxOtYpqoBBgZCFn
-	LmhTjcidNibuyqgiVR6DK+FZ90LptETv1zrUT/nPPE3NDQM/WbVqVu/5Cx0nuubQ
-	HR9YOUG05uURu7HrTnOs8mF+5u9iGpqNpILNco5DXRdDA=
-Received: from [IPV6:2409:8900:18f3:3cfd:f4a:2a87:7e08:22fc] (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCgvCgDnj6jOoTRrEtHxOg--.30384S2;
-	Wed, 30 Dec 2026 14:16:48 +0800 (CST)
-Message-ID: <c2cc3793-a467-473a-a81d-b28d083f532b@163.com>
-Date: Wed, 30 Dec 2026 14:16:46 +0800
+	by smtp.kernel.org (Postfix) with ESMTPS id 9648C1F000DA;
+	Wed, 30 Dec 2026 06:23:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798611788;
+	bh=UQz7jqDuqhAUsSJc4N/JDXLYtvBtwE7+Skg/feV9+dk=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=GrHfUr3t3aQzGBcwv9RghZ7Uu/Pb001l5hCM2KalIDEkmR54p84qcS2cpLjh3xie0
+	 Dpqz1c/Eghd5H/yjccGoqzDg8qnN9p0CNF2u04jD2smbhcsjNIQ3iQveDy1RXoHEq0
+	 K9i3PBBMRVwaVj49h23WL3VVaNPia2QLNkHVq+a5KlUZPYbQ5PALIYReP7IR4+cfgk
+	 Zd6wRogwWfKVccx2OkRYk9YCNS+No+Np73s6aoaAr6sUBVOk2rBQFvUAkex2qqsJpe
+	 EC5CLiPZy0ibFdqfRhtt9i7j9OxjRUBczJzDRcDPIZtTl3SLfa02qJGJGytSnvvXI1
+	 DMM6lo5PHSyVw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id EDBDC589F4;
+	Wed, 30 Dec 2026 06:23:06 +0000 (UTC)
+From: Dmitry Bakhmatov via B4 Relay <devnull+desmitry.gmail.com@kernel.org>
+Subject: [PATCH v7 0/3] drm/amd/display: Flips that wait for the longest
+ frame with VRR
+Date: Wed, 30 Dec 2026 11:23:05 +0500
+Message-Id: <20261230-amdgpu-vrr-flips-v7-0-6fc6881b138c@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -54,334 +84,195 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v10 1/2] ntfs: zero up to a page that a shared mapping
- makes writable
-To: Zhan Xusheng <zhanxusheng1024@gmail.com>, linkinjeon@kernel.org,
- hyc.lee@gmail.com
-Cc: ernest.borowski.git@proton.me, ntfs@lists.linux.dev,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, zhanxusheng@xiaomi.com
-References: <20261229141230.1692015-1-zhanxusheng1024@gmail.com>
- <20261229141230.1692015-2-zhanxusheng1024@gmail.com>
-Content-Language: en-US
-From: liubaolin <liubaolin12138@163.com>
-In-Reply-To: <20261229141230.1692015-2-zhanxusheng1024@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCgvCgDnj6jOoTRrEtHxOg--.30384S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW3tF15GF13tFWfCFW3Jw45GFg_yoWkCFy5pr
-	9IkrnxG3y3X3srGrnaqw1qqayFg34kGrWUC345Cw17Z3yktr1DKF4DtrZ5uFWxJrZ3A3Z0
-	qF4qkwsrC3WYv3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07Us2-5UUUUU=
-X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6hCET2s0odALoAAA30
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4XPy07DMBAF0F+pvMbIHid+dMV/IBZ+jFOjponsN
+ gJV+XfssoEIkeWV7pzRvZOCOWEhx8OdZFxSSdOlBvV0IP5kLwPSFGomwEByAEntGIb5RpecaTy
+ nuVDUGri0LlofSD2bM8b08SBf375zubl39NfmtMYpleuUPx8/F956//ALp4wq1IxH45jm7GUYb
+ To/+2kkjV/gJ6D+AKACRokIaL0Wot8CYg8QFdCdQ6+NET7oLdDtAV0FrDaWK1tHRNgC/R7Qtwm
+ 9BKN6x6LDLSD3AFmBoFUEwznz6teEdV2/ALVgTcgHAgAA
+X-Change-ID: 20261226-amdgpu-vrr-flips-e88216abfacd
+To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>, 
+ Rodrigo Siqueira <siqueira@igalia.com>, 
+ Alex Deucher <alexander.deucher@amd.com>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Matthew Schwartz <matthew.schwartz@linux.dev>, 
+ "Mario Limonciello (AMD)" <superm1@kernel.org>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ stable@vger.kernel.org, Dmitry Bakhmatov <desmitry@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798611785; l=8330;
+ i=desmitry@gmail.com; s=20261226; h=from:subject:message-id;
+ bh=QuWPUsU0/5SIVVhI0UgCHaQOk/AhLFa/h6oI0tx/7FQ=;
+ b=i08czA/PhF+w6pSHD0F1Z9QEOnCuUjphct3zO/MC91nWvL2U9g5atlEvxuhdha/mqlDyCwlzS
+ 8pCK+OQcUsgBDxdsHkq4GyL+ydzSfHLaH0+05xXBGF4tmHwzGhHIf8D
+X-Developer-Key: i=desmitry@gmail.com; a=ed25519;
+ pk=lJv59z4AIW1AfI0D9dlxK1pliw24aDiWFTmi63+OrQI=
+X-Endpoint-Received: by B4 Relay for desmitry@gmail.com/20261226 with
+ auth_id=2000
+X-Original-From: Dmitry Bakhmatov <desmitry@gmail.com>
+Reply-To: desmitry@gmail.com
 
+With adaptive sync, two things make a new frame wait on DCN for up to the
+longest refresh of the display, 33 ms on a 30-120 Hz panel:
 
+- since 7.2, a flip that is queued right after the one before it;
+- a flip that comes while BTR repeats a frame, for instance the first one
+  after a key press on an idle desktop.
 
-在 2026/12/29 22:12, Zhan Xusheng 写道:
-> From: Zhan Xusheng <zhanxusheng@xiaomi.com>
-> 
-> A write fault on a shared mapping moves the initialized size to the end
-> of the page without zeroing the gap before it.  With 64K clusters, write
-> 4K to a new file, map it 4M, ftruncate() it to 4M and store at 2M: after
-> a remount, [4K, 64K) holds old disk contents.
-> 
-> Zero the gap first, as a write does, but stop short of a cluster that is
-> not allocated yet: the fault allocates and zeroes that one itself.
-> 
-> The fault that allocates a cluster does not always zero all of it.  With
-> clusters larger than a page, a concurrent fault on a later page of the
-> cluster could move the initialized size over pages that nobody zeroed,
-> so take the invalidate lock exclusively for such a fault.
+The first showed up as a stutter: a compositor that scans out the buffers
+of a fullscreen client directly commits right after the flip event.
 
-Hi Xusheng,
-    The exclusive lock does what this says.  With 64K clusters and two
-threads storing at 64K and 72K of one unallocated cluster, the base
-kernel leaves old disk contents in [68K, 72K) in 16 to 25 of 60 rounds,
-and with this patch in none.
-    On Sashiko's first point, the window is between
-ntfs_cluster_unallocated() and iomap_page_mkwrite().  Writeback does not
-take the invalidate lock, so it can turn a delayed-allocation run into
-real clusters in between.  ntfs_cluster_unallocated() saw LCN_DELALLOC
-and took the cluster for unallocated, so nothing zeroed [cluster start,
-pos); the fault then finds the cluster allocated, balloc stays false, the
-edge in ntfs_dio_zero_range() is skipped, and
-ntfs_attr_set_initialized_size() still moves the initialized size over
-the gap.  It needs a pwrite() into the same cluster first and the
-writeback landing in that window, so it may be part of what the cover
-still sees with pwrite().
-    Would a second look at the cluster after ntfs_attr_map_cluster() be an
-option, so that a page which is not at the cluster start zeroes [old
-initialized size, pos) when it did not allocate the cluster itself?
-    What do you think? Looking forward to your opinion.
+The first patch is about frames with more than 8191 lines, the second needs
+it for the first point and the third is about the second one.
 
-Thanks,
-Baolin.
-> 
-> Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
-> ---
->   fs/ntfs/file.c  | 83 ++++++++++++++++++++++++++++++++++++++++++++++---
->   fs/ntfs/inode.c | 68 ++++++++++++++++++++++++++++++++++++----
->   fs/ntfs/inode.h |  5 +--
->   3 files changed, 143 insertions(+), 13 deletions(-)
-> 
-> diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
-> index ab3cf142a005..0e68214b8af4 100644
-> --- a/fs/ntfs/file.c
-> +++ b/fs/ntfs/file.c
-> @@ -1182,13 +1182,13 @@ ssize_t ntfs_file_write_iter(struct kiocb *iocb, struct iov_iter *from)
->   		ret = ntfs_expand_for_write(ni, end);
->   		if (!ret && NInoNonResident(ni) && !NInoCompressed(ni) &&
->   		    end > old_init_size)
-> -			ret = __ntfs_extend_initialized_size(vi, pos, end);
-> +			ret = __ntfs_extend_initialized_size(vi, pos, end, false);
->   		filemap_invalidate_unlock(vi->i_mapping);
->   		if (ret < 0)
->   			goto out;
->   	} else if (NInoNonResident(ni) && !NInoCompressed(ni) &&
->   		   end > old_init_size) {
-> -		ret = ntfs_extend_initialized_size(vi, pos, end);
-> +		ret = ntfs_extend_initialized_size(vi, pos, end, false);
->   		if (ret < 0)
->   			goto out;
->   	}
-> @@ -1224,11 +1224,25 @@ ssize_t ntfs_file_write_iter(struct kiocb *iocb, struct iov_iter *from)
->   	return ret;
->   }
->   
-> +static void ntfs_page_mkwrite_unlock(struct address_space *mapping,
-> +				     bool exclusive)
-> +{
-> +	if (exclusive)
-> +		filemap_invalidate_unlock(mapping);
-> +	else
-> +		filemap_invalidate_unlock_shared(mapping);
-> +}
-> +
->   static vm_fault_t ntfs_filemap_page_mkwrite(struct vm_fault *vmf)
->   {
->   	struct inode *inode = file_inode(vmf->vma->vm_file);
->   	struct address_space *mapping = inode->i_mapping;
->   	bool stream = ntfs_inode_is_named_stream(NTFS_I(inode));
-> +	struct ntfs_volume *vol = NTFS_I(inode)->vol;
-> +	loff_t pos, init_size, limit;
-> +	unsigned long flags;
-> +	bool extended = false, exclusive = false;
-> +	int unallocated;
->   	int err;
->   	vm_fault_t ret;
->   
-> @@ -1247,16 +1261,75 @@ static vm_fault_t ntfs_filemap_page_mkwrite(struct vm_fault *vmf)
->   		file_update_time(vmf->vma->vm_file);
->   	}
->   
-> +	pos = (loff_t)vmf->pgoff << PAGE_SHIFT;
-> +retry:
->   	/*
->   	 * Serialize against truncate/fallocate which hold the lock
->   	 * exclusively while invalidating pagecache and changing extents.
->   	 */
-> -	filemap_invalidate_lock_shared(mapping);
-> +	if (exclusive)
-> +		filemap_invalidate_lock(mapping);
-> +	else
-> +		filemap_invalidate_lock_shared(mapping);
-> +
-> +	/*
-> +	 * Making the page writable moves the initialized size up to its end.
-> +	 * If the page starts past the initialized size, zero what lies between
-> +	 * first, as a write there would, or the tail of the last initialized
-> +	 * cluster becomes readable with whatever the disk held.  Check under
-> +	 * the lock: the rollback of a failed write can lower the initialized
-> +	 * size.  Past the end of the file, iomap_page_mkwrite() fails the
-> +	 * fault.
-> +	 */
-> +	read_lock_irqsave(&NTFS_I(inode)->size_lock, flags);
-> +	init_size = NTFS_I(inode)->initialized_size;
-> +	read_unlock_irqrestore(&NTFS_I(inode)->size_lock, flags);
-> +	limit = 0;
-> +	if (NInoNonResident(NTFS_I(inode)) && !NInoCompressed(NTFS_I(inode)) &&
-> +	    pos + PAGE_SIZE > init_size && pos < i_size_read(inode)) {
-> +		unallocated = ntfs_cluster_unallocated(inode, pos);
-> +		if (unallocated < 0) {
-> +			err = unallocated;
-> +			goto out_unlock;
-> +		}
-> +		/* see ntfs_init_size_limit() */
-> +		limit = unallocated ? round_down(pos, vol->cluster_size) : pos;
-> +
-> +		/*
-> +		 * A fault that allocates a cluster does not zero it if its page
-> +		 * is the first of the cluster and past the initialized size.  A
-> +		 * concurrent fault on a later page would then move the
-> +		 * initialized size over the pages between, so keep it out.
-> +		 */
-> +		if (unallocated && vol->cluster_size > PAGE_SIZE && !exclusive) {
-> +			filemap_invalidate_unlock_shared(mapping);
-> +			exclusive = true;
-> +			goto retry;
-> +		}
-> +	}
-> +	if (limit > init_size) {
-> +		ntfs_page_mkwrite_unlock(mapping, exclusive);
-> +		/* lowered again meanwhile: let the fault be retried */
-> +		if (extended) {
-> +			sb_end_pagefault(inode->i_sb);
-> +			return VM_FAULT_NOPAGE;
-> +		}
-> +		err = ntfs_emergency_state(vol);
-> +		if (!err)
-> +			err = ntfs_extend_initialized_size(inode, pos, pos, true);
-> +		if (err)
-> +			goto out_error;
-> +		extended = true;
-> +		goto retry;
-> +	}
-> +
->   	ret = iomap_page_mkwrite(vmf, ntfs_page_mkwrite_iomap_next, NULL);
-> -	filemap_invalidate_unlock_shared(mapping);
-> +	ntfs_page_mkwrite_unlock(mapping, exclusive);
->   	sb_end_pagefault(inode->i_sb);
->   	return ret;
->   
-> +out_unlock:
-> +	ntfs_page_mkwrite_unlock(mapping, exclusive);
->   out_error:
->   	sb_end_pagefault(inode->i_sb);
->   	return vmf_error(err);
-> @@ -1295,7 +1368,7 @@ int ntfs_file_mmap_prepare(struct vm_area_desc *desc)
->   			   from + desc->end - desc->start);
->   
->   		if (NTFS_I(inode)->initialized_size < to) {
-> -			err = ntfs_extend_initialized_size(inode, to, to);
-> +			err = ntfs_extend_initialized_size(inode, to, to, false);
->   			if (err)
->   				return err;
->   		}
-> diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
-> index 33b23d66a99b..a6357f675a6d 100644
-> --- a/fs/ntfs/inode.c
-> +++ b/fs/ntfs/inode.c
-> @@ -2646,11 +2646,48 @@ int ntfs_show_options(struct seq_file *sf, struct dentry *root)
->   	return 0;
->   }
->   
-> +/*
-> + * Is the cluster that holds @pos still without clusters on disk, a hole or a
-> + * delayed allocation?  Return 1 if so, 0 if not, or a negative error.
-> + */
-> +int ntfs_cluster_unallocated(struct inode *vi, loff_t pos)
-> +{
-> +	struct ntfs_inode *ni = NTFS_I(vi);
-> +	struct runlist_element *rl;
-> +	s64 lcn;
-> +
-> +	down_write(&ni->runlist.lock);
-> +	rl = ntfs_attr_vcn_to_rl(ni, ntfs_bytes_to_cluster(ni->vol, pos), &lcn);
-> +	up_write(&ni->runlist.lock);
-> +	if (IS_ERR(rl))
-> +		return PTR_ERR(rl);
-> +	return lcn < 0;
-> +}
-> +
-> +/*
-> + * How far a write fault may initialize: a fault allocates a cluster and
-> + * zeroes it only after the runlist shows it, so no part of an unallocated
-> + * cluster may be below the initialized size by then.
-> + */
-> +static loff_t ntfs_init_size_limit(struct inode *vi, loff_t size)
-> +{
-> +	struct ntfs_volume *vol = NTFS_I(vi)->vol;
-> +	int ret;
-> +
-> +	if (!ntfs_bytes_to_cluster_off(vol, size))
-> +		return size;
-> +
-> +	ret = ntfs_cluster_unallocated(vi, size);
-> +	if (ret < 0)
-> +		return ret;
-> +	return ret ? round_down(size, vol->cluster_size) : size;
-> +}
-> +
->   /*
->    * The caller must hold @vi's mapping invalidate lock.
->    */
->   int __ntfs_extend_initialized_size(struct inode *vi, const loff_t offset,
-> -				   const loff_t new_size)
-> +				   const loff_t new_size, bool fault)
->   {
->   	struct ntfs_inode *ni = NTFS_I(vi);
->   	struct ntfs_inode *mrec_ni = ntfs_base_inode(ni);
-> @@ -2678,8 +2715,11 @@ int __ntfs_extend_initialized_size(struct inode *vi, const loff_t offset,
->   		/*
->   		 * Zeroing skips holes, so discard cached uninitialized bytes
->   		 * before making them visible to writes or shared mappings.
-> +		 * A fault makes nothing past @new_size visible, and its own
-> +		 * page holds zeroes, so keep it.
->   		 */
-> -		clear_size = max_t(loff_t, i_size_read(vi), new_size);
-> +		clear_size = fault ? new_size :
-> +			     max_t(loff_t, i_size_read(vi), new_size);
->   		truncate_pagecache_range(vi, old_init_size, clear_size - 1);
->   
->   		if (old_init_size < offset) {
-> @@ -2700,12 +2740,28 @@ int __ntfs_extend_initialized_size(struct inode *vi, const loff_t offset,
->   }
->   
->   int ntfs_extend_initialized_size(struct inode *vi, const loff_t offset,
-> -				 const loff_t new_size)
-> +				 const loff_t new_size, bool fault)
->   {
-> -	int err;
-> +	int err = 0;
->   
->   	filemap_invalidate_lock(vi->i_mapping);
-> -	err = __ntfs_extend_initialized_size(vi, offset, new_size);
-> +	/*
-> +	 * A write fault looks at the file without this lock, so a truncate
-> +	 * may have shrunk it since, or made it resident: don't initialize
-> +	 * past the end or a resident attribute.
-> +	 */
-> +	if (NInoNonResident(NTFS_I(vi)) && new_size <= i_size_read(vi)) {
-> +		loff_t size = new_size;
-> +
-> +		/* see ntfs_init_size_limit() */
-> +		if (fault)
-> +			size = ntfs_init_size_limit(vi, new_size);
-> +		if (size < 0)
-> +			err = size;
-> +		else
-> +			err = __ntfs_extend_initialized_size(vi,
-> +					min(offset, size), size, fault);
-> +	}
->   	filemap_invalidate_unlock(vi->i_mapping);
->   	return err;
->   }
-> @@ -4246,7 +4302,7 @@ s64 ntfs_inode_attr_pwrite(struct inode *vi, s64 pos, s64 count, u8 *buf, bool s
->   		 * invalidate lock.
->   		 */
->   		ret = __ntfs_extend_initialized_size(vi, pos + count,
-> -				pos + count);
-> +				pos + count, false);
->   		modified |= ni->initialized_size != old_init_size;
->   		if (!ret)
->   			ret = ntfs_attr_fallocate(ni, pos, count, true);
-> diff --git a/fs/ntfs/inode.h b/fs/ntfs/inode.h
-> index f8bb90376846..a18b2afd7c34 100644
-> --- a/fs/ntfs/inode.h
-> +++ b/fs/ntfs/inode.h
-> @@ -381,9 +381,10 @@ static inline void ntfs_commit_inode(struct inode *vi)
->   
->   int ntfs_inode_sync_filename(struct ntfs_inode *ni);
->   int __ntfs_extend_initialized_size(struct inode *vi, const loff_t offset,
-> -				   const loff_t new_size);
-> +				   const loff_t new_size, bool fault);
-> +int ntfs_cluster_unallocated(struct inode *vi, loff_t pos);
->   int ntfs_extend_initialized_size(struct inode *vi, const loff_t offset,
-> -		const loff_t new_size);
-> +				 const loff_t new_size, bool fault);
->   void ntfs_set_vfs_operations(struct inode *inode, mode_t mode, dev_t dev);
->   struct folio *ntfs_get_locked_folio(struct address_space *mapping,
->   		pgoff_t index, pgoff_t end_index, struct file_ra_state *ra);
+Tested with 7.4.0 on a Lenovo XiaoXin Pro 14 (83LR, Radeon 880M, DCN 3.5,
+eDP 2880x1800, 30-120 Hz), some of it also with the sync near the end of
+the blanking, as in CVT-RB2. A small program is the DRM master, flips
+between black buffers at given moments and compares the timestamps of the
+flip events. It can be shared.
+
+Flips with adaptive sync that were shown only after the longest frame:
+
+  0 to 4 ms after the event of the flip before             0 of 3640
+  after a pause, around the switch of VRR, and on the
+  event of a vblank                                        0 of 4500
+  0 to 1 ms after an immediate flip in the front porch     0 of 3600
+  0 to 12 ms after an immediate flip during the picture   10 of 1400
+  0 to 4 ms after a move of an overlay cursor             12 of 1500
+
+Without the patches, 107 of 280 flips got stuck that came 0 and 50 us after
+the event of the flip before. The last two rows are what the second patch
+leaves open. That could be closed without any waiting: if a flip is still
+pending at VUPDATE, the interrupt handler could let the next frame end
+early, by v_total_max = v_total_min or by another manual trigger as soon as
+the picture has begun. I have not tried it, and can do so if you prefer
+that to the wait.
+
+KUnit tests of amdgpu_dm: the new one passes, the others pass and fail with
+and without the patches alike. Built as modules, they link.
+
+Not tested: other generations of DCN, DCE, external displays, and the first
+patch on a display that needs it.
+
+Investigated and written with the help of Claude Code (Claude Opus 5.6).
+
+---
+Changes in v7:
+- 2/3: Record when the VUPDATE interrupt is switched on, instead of asking
+  whether the commit switches VRR on or is a modeset. That missed the first
+  flip after a CRTC was enabled with VRR on, and after a GPU reset. Found
+  by sashiko.
+- Only the first vblank after the interrupt was switched on is affected.
+  Compiled and run through KUnit, not measured again: the numbers are those
+  of v6.
+- Link to v6: https://patch.msgid.link/20261227-amdgpu-vrr-flips-v6-0-d87f29110c78@gmail.com
+
+Changes in v6, all but the last two found by sashiko:
+- Order: the patch for the scanout position comes first now, as the
+  throttling relies on it.
+- 2/3: Record times instead of vblank counts, and compare them with the
+  start of the vblank. They can't become valid again after a modeset, a
+  reset or an overflow, so there is nothing to forget and no flag for it.
+  It also takes one read of the position instead of a loop with the counter.
+- 2/3: Leave the hardware alone during a GPU reset.
+- 2/3: Skip the old wait on DCN with VRR, which never waited.
+- 2/3: Record a flip after it is programmed.
+- 3/3: No change in the code. Measured again: 6 of 700 first flips after a
+  pause took more than 9.5 ms.
+- The two flips of v5 that I couldn't explain weren't stuck: the test
+  program itself had queued them 20 and 25 ms after the flip before. One of
+  them was without adaptive sync, and so was half of the 10920, so that row
+  only counts flips with it now.
+- Link to v5: https://patch.msgid.link/20261227-amdgpu-vrr-flips-v5-0-9562975b0fbe@gmail.com
+
+Changes in v5, all found by sashiko:
+- 1/3: Read the vblank counter and the position in one loop. That takes
+  about a third of the register reads, also for immediate flips.
+- 1/3: Forget the recorded VUPDATE when VRR is switched on and at a
+  modeset, so that the first flip after a modeset isn't checked against an
+  old one.
+- 1/3: Don't wait in a front porch that is stretched already, which could
+  take the whole timeout when VRR was switched on.
+- 1/3: Take the front porch from the timing of the stream.
+- 2/3: No change in the code. Measured again: 8 of 700 first flips after a
+  pause took more than 9.5 ms.
+- 3/3: Add the Fixes tag.
+- Link to v4: https://patch.msgid.link/20261227-amdgpu-vrr-flips-v4-0-a89a17af9bf2@gmail.com
+
+Changes in v4:
+- 1/3: Wait in one place, right before programming, with dc_lock held and
+  not longer than the shortest frame takes. The interrupt handler only
+  records the VUPDATE, without a lock and only while VRR is active.
+- 1/3: Record the vblank whose front porch a flip ends when the flip is
+  programmed, not when its event is sent. This covers what sashiko-bot
+  found in v3: full updates, a commit that is preempted, and updates of an
+  overlay cursor, which have no event.
+- 1/3: Do that for flips during the picture as well. v3 missed them: an
+  ordinary flip in the vblank after one got stuck.
+- 2/3: No change in the code, measured again.
+- 3/3: New, also found by sashiko.
+- Link to v3: https://patch.msgid.link/20261227-amdgpu-vrr-flips-v3-0-84bec8993cd8@gmail.com
+
+Changes in v3:
+- 1/2: Record the vblank in the driver again, under event_lock, instead of
+  reading the private vblank->last of DRM, which is written under another
+  lock and can be ahead by one vblank (sashiko-bot). It is recorded at
+  VUPDATE before anyone is woken up, only for displays with VRR, and where
+  amdgpu_dm_commit_planes() sends the event itself.
+- 1/2: That includes immediate flips. sashiko-bot expected a stall after one
+  on an overlay, where the front porch might not end early. I could not
+  reproduce it: none of 1200 ordinary flips after immediate ones on an
+  overlay got stuck, and none of 1200 after those on the primary plane.
+- 2/2: No change in the code, measured again.
+- Link to v2: https://patch.msgid.link/20261227-amdgpu-vrr-flips-v2-0-973f2eac8335@gmail.com
+
+Changes in v2, all for defects that sashiko-bot found:
+- 1/2: Take the last vblank that DRM has counted instead of recording one
+  in the interrupt handler. It is known before anyone who waits for that
+  vblank is woken up, also when amdgpu_dm_commit_planes() sends the flip
+  event itself, and it needs no additional register reads.
+- 1/2: Drop the KUnit test. It compared two error codes and did not link
+  as a module, and what it tested is gone.
+- 2/2: Keep v_total_max of an inserted frame from getting one line below
+  v_total_min by rounding, and test that.
+- 2/2: Export the functions that the KUnit test calls, so that it links
+  with CONFIG_DRM_AMD_DC_KUNIT_TEST=m.
+- Link to v1: https://patch.msgid.link/20261226-amdgpu-vrr-flips-v1-0-7e801f9b0810@gmail.com
+
+To: Alex Deucher <alexander.deucher@amd.com>
+To: Christian König <christian.koenig@amd.com>
+To: David Airlie <airlied@gmail.com>
+To: Simona Vetter <simona@ffwll.ch>
+To: Harry Wentland <harry.wentland@amd.com>
+To: Leo Li <sunpeng.li@amd.com>
+To: Rodrigo Siqueira <siqueira@igalia.com>
+To: "Mario Limonciello (AMD)" <superm1@kernel.org>
+To: Matthew Schwartz <matthew.schwartz@linux.dev>
+Cc: amd-gfx@lists.freedesktop.org
+Cc: dri-devel@lists.freedesktop.org
+
+---
+Dmitry Bakhmatov (3):
+      drm/amdgpu: Don't cut the scanout position to 13 bits
+      drm/amd/display: Restore flip throttling with VRR on DCN
+      drm/amd/display: Let a flip end a BTR frame early
+
+ drivers/gpu/drm/amd/amdgpu/amdgpu_display.c        |  8 +--
+ drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c  | 82 +++++++++++++++++++++-
+ .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_crtc.c |  4 ++
+ .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c  |  8 +++
+ .../amd/display/amdgpu_dm/amdgpu_dm_irq_params.h   |  4 ++
+ .../amd/display/amdgpu_dm/tests/amdgpu_dm_test.c   | 58 +++++++++++++++
+ .../drm/amd/display/modules/freesync/freesync.c    | 18 +++--
+ 7 files changed, 171 insertions(+), 11 deletions(-)
+---
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+change-id: 20261226-amdgpu-vrr-flips-e88216abfacd
+
+Best regards,
+--  
+Dmitry Bakhmatov <desmitry@gmail.com>
+
 
