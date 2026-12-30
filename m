@@ -1,61 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798660807;
-	b=vLABhJ0OQIkAMqJ7dbvDPbz5X/KOPKmeuavszGggVJ6hK66v9KWJgiByQpBce6WAyRo0
-	 0LswtFfjGlkW0c3H4tslkMMk/xGyVGCChuRxKSBwKKuX2SaDsYfPIYG8WXtsIWzxOZW3q
-	 dDts9Px0oqR2ZinM3nLVjCgHKJ/wREIKkuiQhyBOsJErvBTXB2du46V6KvNuA4FTJ5Gw8
-	 PADlJBBJ5qCbU+4YqWYHP9DsWKEpDfRKOA7aGjx/f1b0SntrO837mbnD5u1vwUKxsFdd0
-	 sZz3VUSMyaLWpGuD1zRlXZdINCQkinNKv5Op8cNbDet9TzXubf6vLG1OXC8JBvIQxVw==
+	t=1798660819;
+	b=T/jfaxXklwSOxw8A3oPvHLEvZaJ0w+fTN7xssd2axIcWE0woLIhcaLXarsFBVZqqSevs
+	 7SA6craoaH1VGMEUF3w6YIiJfXHTyghpUkgzC/u5fHidxSdDIbTFk4fk39FI11DJEpVqi
+	 NpelKWaGWzVPGMIjcYSodJSO5OyaEWcP0FmJyXxW5XmISez0zjUfLkC2RNshSH4+vuv4j
+	 INT94CXv68NZTPzMtYsPUbugdXYfE7wf95cwj3mEqp8CALLGP/L+MApVjuEPTHvpUyANZ
+	 OPXIcTsrKj/r7SWW/whILuxGoogab0PV83XCesJQRQUsNzuwXtN1p6VCxHCh9YLgp9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798660807;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=1fiJwfMeLjlZ+CfggXfY4FempB/BGbXieg0DV0Fzh88=;
-	b=XZjs8xjfItaWbuQ3YqBVozq9HG9dZR2OP3rm1UZZaJKtRPJ/BkRbd2zE44EQVtTTCs8F
-	 SQqMCztrs6EBfp+iMd+KuGs87xM7apjczVp5TdcVrSGxbXFw1K1/uZmNs3A8nlRV70iic
-	 mphK3AE4yVenziGPq0Cgc1LSqNoxKzpY6i1OsHK0YQKJdKsnl+5hDYIoSWo1tZWrSKLcL
-	 ASrUIrRRU0swD9s7GF4CsV0rwGWsoF36Tece+3kdtNkyywwvwuvN9Q4w2TyWI0aZhgAuc
-	 XERh6bK68DYXvJ61AckQ/0qacxhdJMOd4HEyFVt2CKyMSiTGJiuZst6BRL4WuifuDgw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798660819;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=iqWLzSh9pCebfNim+X7dIIqtrftdVlifkZk1vYbzf38=;
+	b=sJ8zbct8ZdEmjayvXtsbAbNqs8pZ+FPSSvZ8EMPAYOSMj0iJEz16QDsuLo0oSiSKlGzN
+	 W1Yd4HoyhjSrswCW8lUx9hl0rcglh436QfCD9yyxZ8R/JzzWeZ7ACvtMxx8FSEigkDGyG
+	 otbCDY6tayS+URZdRp7tovm3BeqoExaEp68c5Ayr331pgt7wtji6nA6MvckxuD4t3+5UB
+	 FcOTgcenW8S4iNgz0NRnvSaAxo5sjdkdHWEJOVuYsdJk/ZMVpdsPTGdyKSDyD1gN3enLm
+	 FGOQbftnQafpxs5Q761UoIhcwcE7s4QgAHFPx976HlVFCvHSxeWihRPnnhhnyz5nFfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=af+ka9Yp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cUvOvAxA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8252D606A6A1;
-	Wed, 30 Dec 2026 20:00:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3233606A687;
+	Wed, 30 Dec 2026 20:00:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=af+ka9Yp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7DD31F000E8;
-	Wed, 30 Dec 2026 20:00:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cUvOvAxA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5157B1F000DB;
+	Wed, 30 Dec 2026 20:00:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798660807;
-	bh=1fiJwfMeLjlZ+CfggXfY4FempB/BGbXieg0DV0Fzh88=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=af+ka9Ypu7Z8iJS6T00YQd5rx3dv4fXESNUeiMHymLQX9Poay1DC4ml1N4jR0k7Dk
-	 I13S4zAaiccRU2f/ggO3gPVZKvg5RrWzf9PBDB1u6kxf+9cPqF0dAp2RJjfQMAMF7K
-	 KFdOPP2yS0nFu8GcIE+YbrEZcjGAykOQGQTzC41DFGOT95qijXUc7OB1AT6RlerwzS
-	 1c8QRs+NfakTq1ayJ9boPv4S6rW2CsHBJDhqTZY0Gnhw/TdJfV9a+9UG1+uPAPUNpE
-	 3zoSih4SLxcdOQfxSeRxwvr5i8UKR6z4WEki2rgfaxs8oNDkcxu4v0qyQF/JGr4xOU
-	 766I6JjH8jzFg==
-From: Yosry Ahmed <yosry@kernel.org>
-To: Sean Christopherson <seanjc@google.com>
-Cc: Paolo Bonzini <pbonzini@redhat.com>,
-	Jim Mattson <jmattson@google.com>,
-	Zide Chen <zide.chen@intel.com>,
-	Dapeng Mi <dapeng1.mi@linux.intel.com>,
-	Oliver Upton <oupton@kernel.org>,
-	kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Yosry Ahmed <yosry@kernel.org>,
-	stable@vger.kernel.org
-Subject: [PATCH 3/3] KVM: nVMX: Restore PERF_GLOBAL_CTRL on late hardware VM-Fail
-Date: Wed, 30 Dec 2026 19:59:53 +0000
-Message-ID: <20261230195953.608478-4-yosry@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-In-Reply-To: <20261230195953.608478-1-yosry@kernel.org>
-References: <20261230195953.608478-1-yosry@kernel.org>
+	s=k20260515; t=1798660819;
+	bh=iqWLzSh9pCebfNim+X7dIIqtrftdVlifkZk1vYbzf38=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=cUvOvAxAdh148bmKDKI150Y8tSPUZWOuf4GdqopObHf6ax47+d3GPhFmFkqClpDZL
+	 NMC9c4rjccuNI3ZWLj1Fe9LPHZwvm2/4ixEfO8CkwxclFgEZcjB0LIKkh68q4ylX0G
+	 FrvAERnmlaESSgYtu25njmo9+YR707K7d8/rcyCd/JukpgkfOWpCUz0PIaQqtc7U78
+	 L/bXpPl/iQBmBLNg6GqUkf2qYqlLPQqWQR37toLaoxP39OkFgdTPFfhIMA0f1Pk4o6
+	 fSbhJL63MVFe13It3wckGc0Uk0MYjUz8H8TGaHY0ffd/UAswYiMIEcM7Q9DKDyS1bW
+	 5e1gaPGpQeuHQ==
+Message-ID: <d2e74404-f30d-4d09-a4b8-09696b72ed2e@kernel.org>
+Date: Wed, 30 Dec 2026 21:00:13 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,114 +51,128 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/2] mm/mremap: keep soft-dirty when moving whole page
+ tables
+To: i@dz.ax, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Michal Hocko <mhocko@suse.com>, Andrew Morton <akpm@linux-foundation.org>,
+ Lorenzo Stoakes <ljs@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
+ Pedro Falcato <pfalcato@suse.de>, Shuah Khan <shuah@kernel.org>
+Cc: linux-mm@kvack.org, linux-kselftest@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261228-mremap-softdirty-v1-0-3c73d5dfbedc@dz.ax>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <20261228-mremap-softdirty-v1-0-3c73d5dfbedc@dz.ax>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Stash L1's global_ctrl before entering L2 and restore it in
-nested_vmx_restore_host_state() if hardware detects a VM-Fail
-consistency check that KVM missed.
+On 12/29/26 06:41, David Zhuang via B4 Relay wrote:
+> An incremental CRIU dump can restore stale data after a process moves
+> memory with mremap(). If source and destination are both PMD- or
+> PUD-aligned, mremap() relinks whole page tables and, unlike when it moves
+> individual entries, does not mark the moved pages as soft-dirty. The
+> destination then reads as clean although its contents changed.
+> 
+> Patch 1 marks the destination VMA soft-dirty when a page table was moved.
+> The page table is still moved as a whole. Patch 2 adds a selftest.
+> 
+> A small reproducer populates the source, clears soft-dirty, calls mremap()
+> and counts the moved pages that pagemap does not report as soft-dirty:
+> 
+>                                               pages   missed   missed
+>                                                       before   after
+>   8 MiB, PMD-aligned                           2048     2048        0
+>   8 MiB, PMD-aligned, MREMAP_DONTUNMAP         2048     2048        0
+>   8 MiB, not PMD-aligned (control)             2048        0        0
+>   3 MiB, PMD-aligned                            768      512        0
+>   1 GiB, PUD-aligned, one page per 2 MiB        512      512        0
+> 
+> The trade-off: VM_SOFTDIRTY covers a whole VMA. If the destination was
+> merged with an adjacent VMA, the clean pages of that neighbour are reported
+> as soft-dirty too, until soft-dirty is cleared the next time. The next
+> incremental dump can therefore be larger than necessary, but it is not
+> missing any data. Marking the moved entries one by one would be precise,
+> but it would bring back the walk that moving the page table avoids. Moves
+> that do not relink a page table are not affected.
+> 
+> UFFDIO_MOVE had similar gaps, which were recently fixed in commit
+> 0d6153c3e4af ("userfaultfd: mark zero pages moved by UFFDIO_MOVE
+> soft-dirty") and commit c1bbd603c642 ("userfaultfd: mark THPs moved by
+> UFFDIO_MOVE soft-dirty"), with mremap() as the reference behaviour.
+> 
+> Testing, on x86-64 in a KVM guest, on the base commit with and without
+> patch 1, with PROVE_LOCKING, DEBUG_VM and PAGE_TABLE_CHECK enabled:
+> 
+>  - soft-dirty: the two new PMD-aligned cases fail without patch 1 and pass
+>    with it, in 3 out of 3 runs each. All other cases pass on both kernels.
+>  - mremap_test: no failures on either kernel.
+>  - With allocation failures injected into mremap() after it had moved a
+>    page table, the move was reverted and the adjacent, merged VMA stayed
+>    clean.
+>  - No lockdep, DEBUG_VM or page table check reports.
+>  - mm/mremap.c also builds with CONFIG_MEM_SOFT_DIRTY=n.
+> 
+> Not tested: other architectures, and soft-dirty after moving file-backed or
+> shared mappings. Performance was not measured.
+> 
+> Use of tools: AI coding assistants (Pi among them) were used to
+> find the problem, to write the reproducer, both patches, the changelogs and
+> this cover letter, and to build and test the kernels as described above.
+> 
+> Note for stable trees: trees without commit 6707915e030a ("mm: propagate
+> VM_SOFTDIRTY on merge") need that commit as well, because a later VMA merge
+> can otherwise drop the flag again.
+> 
 
-When the guest vPMU exposes PERF_GLOBAL_CTRL, nested VM-Enter may
-update global_ctrl before entering vmcs02, either from vmcs12's guest
-field or via the VM-Entry MSR-load list.  If hardware then fails
-VM-Enter on vmcs02 with VM-Fail, nested_vmx_restore_host_state()
-unwinds KVM's software model back to L1's pre-VM-Enter state, but
-currently leaves global_ctrl clobbered with L2's value.
+https://lore.kernel.org/r/78c81b25-b867-4825-babe-329090390415@kernel.org
 
-Unlike PAT, PERF_GLOBAL_CTRL in vmcs01 does not track L1's value without
-a mediated vPMU; for an emulated vPMU, it holds host perf's mask rather
-than the guest's global_ctrl.  Stash L1's global_ctrl before entering L2
-and restore it after the MSR-load-list loop whenever the guest vPMU
-exposes PERF_GLOBAL_CTRL, rather than gating on
-VM_ENTRY_LOAD_IA32_PERF_GLOBAL_CTRL.  This avoids duplicating the
-control check and also unwinds modifications from the VM-Entry MSR-load
-list.
-
-While updating the comment for pre_vmenter_cr3 in struct nested_vmx,
-also fix its inaccurate "vmcs01.HOST_CR3" reference to "vmcs12's host
-state".
-
-Fixes: 71f7347025bf ("KVM: nVMX: Load GUEST_IA32_PERF_GLOBAL_CTRL MSR on VM-Entry")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yosry Ahmed <yosry@kernel.org>
----
- arch/x86/kvm/vmx/nested.c | 26 ++++++++++++++++++++------
- arch/x86/kvm/vmx/vmx.h    |  8 +++++---
- 2 files changed, 25 insertions(+), 9 deletions(-)
-
-diff --git a/arch/x86/kvm/vmx/nested.c b/arch/x86/kvm/vmx/nested.c
-index fbb1182be8b18..27b29e8770328 100644
---- a/arch/x86/kvm/vmx/nested.c
-+++ b/arch/x86/kvm/vmx/nested.c
-@@ -3630,14 +3630,15 @@ enum nvmx_vmentry_status nested_vmx_enter_non_root_mode(struct kvm_vcpu *vcpu,
- 				    &vmx->nested.pre_vmenter_ssp_tbl);
- 
- 	/*
--	 * Stash L1's CR3, so that in the event of a "late" VM-Fail, i.e. a
--	 * VM-Fail detected by hardware but not KVM, KVM can unwind its
--	 * software model to the pre-VM-Entry host state.  When EPT is
--	 * disabled, GUEST_CR3 holds KVM's shadow CR3, not L1's "real" CR3,
--	 * and so simply restoring from vmcs01.GUEST_CR3 would corrupt
--	 * vcpu->arch.cr3.
-+	 * Stash L1's CR3 and PERF_GLOBAL_CTRL, so that in the event of a
-+	 * "late" VM-Fail, i.e. a VM-Fail detected by hardware but not KVM, KVM
-+	 * can unwind the vCPU's software model to the pre-VM-Entry host state.
-+	 * When EPT is disabled, vmcs01.GUEST_CR3 holds KVM's shadow CR3, not
-+	 * L1's "real" CR3, and without a mediated vPMU,
-+	 * vmcs01.GUEST_IA32_PERF_GLOBAL_CTRL does not track L1's MSR value.
- 	 */
- 	vmx->nested.pre_vmenter_cr3 = kvm_read_cr3(vcpu);
-+	vmx->nested.pre_vmenter_perf_global_ctrl = vcpu_to_pmu(vcpu)->global_ctrl;
- 
- 	vmx_switch_vmcs(vcpu, &vmx->nested.vmcs02);
- 
-@@ -4943,6 +4944,7 @@ static void nested_vmx_restore_host_state(struct kvm_vcpu *vcpu)
- 	struct vmx_msr_entry g, h;
- 	gpa_t gpa;
- 	u32 i, j;
-+	int r;
- 
- 	vcpu->arch.pat = vmcs_read64(GUEST_IA32_PAT);
- 
-@@ -5038,6 +5040,18 @@ static void nested_vmx_restore_host_state(struct kvm_vcpu *vcpu)
- 		}
- 	}
- 
-+	/*
-+	 * Unconditionally restore L1's stashed PERF_GLOBAL_CTRL after the
-+	 * MSR-load-list loop so L1's pre-VM-Enter value is recovered whether
-+	 * PERF_GLOBAL_CTRL was loaded via vmcs12's guest field or the
-+	 * VM-Entry MSR-load list.
-+	 */
-+	if (kvm_pmu_has_perf_global_ctrl(vcpu_to_pmu(vcpu))) {
-+		r = __kvm_emulate_msr_write(vcpu, MSR_CORE_PERF_GLOBAL_CTRL,
-+					    vmx->nested.pre_vmenter_perf_global_ctrl);
-+		WARN_ON_ONCE(r);
-+	}
-+
- 	return;
- 
- vmabort:
-diff --git a/arch/x86/kvm/vmx/vmx.h b/arch/x86/kvm/vmx/vmx.h
-index 144ccf31be619..43f12ed0abe62 100644
---- a/arch/x86/kvm/vmx/vmx.h
-+++ b/arch/x86/kvm/vmx/vmx.h
-@@ -160,11 +160,13 @@ struct nested_vmx {
- 	bool preemption_timer_expired;
- 
- 	/*
--	 * Used to restore L1's CR3 if hardware detects a VM-Fail Consistency
--	 * Check that KVM does not, in which case KVM needs to unwind CR3 back
--	 * to its pre-VM-Enter state, NOT to vmcs01.HOST_CR3.
-+	 * Used to restore L1's CR3 and PERF_GLOBAL_CTRL if hardware detects a
-+	 * VM-Fail Consistency Check that KVM does not, in which case KVM needs
-+	 * to unwind CR3 and PERF_GLOBAL_CTRL back to L1's pre-VM-Enter state,
-+	 * NOT to vmcs12's host state.
- 	 */
- 	unsigned long pre_vmenter_cr3;
-+	u64 pre_vmenter_perf_global_ctrl;
- 
- 	/*
- 	 * Used to snapshot MSRs that are conditionally loaded on VM-Enter in
 -- 
-2.98.0.rc2.307.g244b56dba8-goog
+Cheers,
 
+David
