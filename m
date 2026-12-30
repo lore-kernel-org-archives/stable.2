@@ -1,60 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.188.122
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798619635;
-	b=kiJqIdO5gN7pFyCfCnBXG+R94mk0RNy5u0WdgE+J6YVvhx8NbK7KlieCAqwFPTZSsqwX
-	 RlJQYEmv0Er0Us/+ooKeLjFH+bCkJl4rpHP3cRj1nglWdQRPpaye8dpH76tRmCPrFgCPi
-	 K2uKlxs2mUGFQvIag+9QehWcwb0b2wLMixPIs/DYJRC9qwnLtuSjGLzbMD/FLB6m0NjYO
-	 GoX1bqaukvUppvAJKMdDGEsoy6GD/tYd5Bn2HUBrZWRr4Hrd3hoSGAkmWsdjZZR7k3LXw
-	 BWBBzqp+pj3g55ylbz/8pKcZ95tIyz0BB0nbVNcKdnCpCA0Bsm/e9Ek1JjWb5J6ElJA==
+	t=1798619651;
+	b=geB491maeenEbkYtvoaUHrfD2UJrcYGyCVs4XImqHdaP8bZEbl57VbNe1Ov/ictRifFb
+	 Y2EHFET1ncPtpSNB4byy3ZhSkntFZ3jjkKwoxh//NcvKrqUpj2EOL35kaNxauOwuQpEfb
+	 YIL+0i/7+375hwD5drj6k21k2gv8pr5MS0tTvxr3bRE5b+8U0dhv0cWGvuRyITtb86NWc
+	 c1tD9rIQPsRcbKYpWUTEHfj0hrdje8ZA3MClCBFFh5/Pu22Wq2a3TBcrNUhGK+mk+XKGC
+	 OJUkL0/uR8kcomRBhC9AH6kAcpBboS+vF8fE+dD/roHCYndqKzxqOB+XIvZCXDCt15g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798619635;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=qA0YwPUmC95r2eEIcJoKBHBQcbC3Dbj/F4KC07qxZHQ=;
-	b=d/zV7CELC4g4qrUlL0hCzt9FijgI08nzUcNjGnBXJs+kzI6hNEFc7Huolk7sAwntR4li
-	 c3kg0neRUV0zPLJvVrGj/u3XbEAkcvPL51K6ICpyAbdm9fwm6TblY2dJBj8KgA7pvHdcQ
-	 8rHSvxWEdkCrrRYdRPTekkMuTPBUdsRcCKd8am4et6aKyDCSZ9j4cB618dG0cw2OTOwpL
-	 3RxD1bYHs1kWzSkI1Rvo1y3HakeVdNCeE2yw8rcmU+63e9QWOjL/5lShWJn6gYHYqwoS/
-	 OO61uGTGWL1TsoKlvzrdi2/sxyRIE2IwmWOb+0F7tWyJSI9OFeTLYxUT/HSS9HCiAuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798619651;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:
+	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=wJNyqxK+mxQiqMttjPpdc3UvHkPkBdCxCHhCFk2nGQU=;
+	b=vWhJ0Gmt4koRpjC39dMtEb5lgWm8lc6FGN4XdMWnumJx7nspUxXWDJLf9jkx7MkFNivH
+	 np1JmH3pOK9hSrBLKKSrPxo56f2sOTUYHFeFXGWuruvkwTa7zUz9sWEK5r5rMpLq+q6f0
+	 DK6aKZm5GiXuxXMbmhKdy2R372dzwOBD+3Fzmx7XN1NW69nCY+0aEVVuJpJmYYfO/VBf7
+	 iqXHfANfVSDbnvIIAAdh95SIRNR/T1Hb+7NITJx+zKdorWs9Hvnb47FDqMw0K/CCcBwjV
+	 95Y+fxSfGv3SrtaojDx9NYWNnH6vPw6bDxfm4ZHpS5eZWv/3Yys0uMueCqPNdMFNXfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=DAwVmSzd;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	dmarc=pass header.from=canonical.com;
+	spf=pass smtp.mailfrom=canonical.com;
+	dkim=pass header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=pATTp4kk;
+	arc=none smtp.remote-ip=185.125.188.122
+Received: from smtp-relay-internal-0.canonical.com (smtp-relay-internal-0.canonical.com [185.125.188.122])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B66CD606A335;
-	Wed, 30 Dec 2026 08:33:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B66CD606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29AAF606A682
+	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 08:34:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29AAF606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=canonical.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=canonical.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=DAwVmSzd
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
-	MIME-Version; bh=qA0YwPUmC95r2eEIcJoKBHBQcbC3Dbj/F4KC07qxZHQ=;
-	b=DAwVmSzdbJuVF08HaxaJ636EJtC+YmRFM2J13iXB0I/7pLgqRCM5c3IJMMcbd3
-	0cxdf7VaFbjuOKW2ZAxN4GEFe6boM2HR4020PiOIX5c6kP4Q7oqQ0htOHnQ5DPSV
-	rWgQfCYC7UK1rYPSuIPy8XItt5pOo7y8F0URjtZXP60XM=
-Received: from NUCI9.lan (unknown [])
-	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wD3P6nfwTRrJ0cjSQ--.610S3;
-	Wed, 30 Dec 2026 16:33:36 +0800 (CST)
-From: River Zhou <riverzhou2000@163.com>
-To: sre@kernel.org
-Cc: pali@kernel.org, casey.connolly@linaro.org, linux-arm-msm@vger.kernel.org,
- linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Subject: [PATCH v3 1/1] power: supply: bq27xxx: expose bq27z561 charge voltage
-Date: Wed, 30 Dec 2026 16:33:36 +0800
-Message-ID: <179861961629.18852.2325486588847250428@163.com>
-In-Reply-To: <179861961588.18852.14684760817341920244@163.com>
-References: <179861961588.18852.14684760817341920244@163.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (4096-bit key) header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=pATTp4kk
+Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-relay-internal-0.canonical.com (Postfix) with ESMTPS id 761B240225
+	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 08:34:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
+	s=20251003; t=1798619648;
+	bh=wJNyqxK+mxQiqMttjPpdc3UvHkPkBdCxCHhCFk2nGQU=;
+	h=From:To:Cc:Subject:Date:Message-Id:MIME-Version;
+	b=pATTp4kkwlWEtMiii7eULJTF7sBkhg+EQ6lJ9nZts6nr0UBPC2+RSrGeOkJl3+84W
+	 y03CjJPeX+eo/OACOuLHPPXYGnGfmzDPpe7sC55N9NtpCbMxJfgrMLtduvo5m2C3ZL
+	 i1w6t2oJ8pMkbn2L6KiM7cvYxvu+k+rBopFexCUnvjhe/zP2RcjJbYPKGmCpVEh8MO
+	 UlyVX3R1PZeG41OYV0b3H8njXza6yIU+h5Jc9r9mSN4y8+QxP6AUBsLvwdHcaZz7ya
+	 dMWRNPCcMLehqV+IhfD5cdlBX2dCl6Syep9TfwWTurzF8ht5jEWgoVYIkiEAGoeiW5
+	 JWiOM1lDIhwYR2fk9iEcqLc5eRllWmJoB1+Rus6tmVZqgeLELYkyps0Bsng4a6bDOF
+	 cP8+UpbR3B5+Vr+LwsucZPieDtMPtACP8oCkKS0yth4YZCO4Z5HvSgYUWMRc++hExt
+	 rSXVkWWPYU1btxfC37l9Fy1Ux8zYN3OXGbXr9mWoU7NEqAHgBHVuuXvoDrssR1LJI7
+	 Y9TA3+WFdzpBAN4jpJkKhHVT1GsN8lJK1Ut4cu26VuP6s1ChDBHI4O4QEnJtVV2c0F
+	 bGx36EiXi3Xk2DRhESEcCbAbwQAznNN6iKcAGExYkEtdnEukN+4iCFtdTCj3W+qa8k
+	 bpH63hucEH/DztP702WVIixw=
+Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f712bf1655so13086175ad.2
+        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 00:34:08 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798619647; x=1799224447;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=wJNyqxK+mxQiqMttjPpdc3UvHkPkBdCxCHhCFk2nGQU=;
+        b=2IBNtIy+DNNEedcJx1F4TEFP5kCzvDyKgZCoZqxcbBrcuh7ZbACn2g1cxMOKvmigBp
+         EGIXE62OLlyAGZbJz0tMlWlA5UQ9tcqD+NiIjBne6QIo9BxO50jcxM4Tsv4xaC0FBPyL
+         +DXB8GAC2gM6XtOWPTk8SgDwJUDK3ZkUBjVV3mGy5TWTY3+w889ahl+ooJjuFD9v85yI
+         zpdavC/CWDERJDGlC4m2xOgAtoU1zmBrb/09y3UtY/JjllzyEe2m0ML6OQaPegKQRh30
+         +fOFQMy7F4Nhb44o7sJogtlRJCqxxVaDVmNim8A6gJARX0bn2Ar2gCG2kJ7ZSXcxjyjn
+         IzAg==
+X-Forwarded-Encrypted: i=1; AL+hErHUn/QUeWFIy/L/FOzk21WY6eDkHd0+idHh0+sjiPl9QGej+uiLcm5qt3/ZIIo5An9pt9N9GEo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEEuk4fy0RplWtZz1rLNx6IKpjdyvx5wp9ZxfzM6LQ7N12mgkP2
+	MRGWMaOQ52k7fzoiX3ob9HcLxIb4+zob3wJy+2/VLSUR+a/OOHYQebFeb5wIYwHQhxiTFunSB58
+	kJ9ouWqOuti/IRf17GzXagYSwkbBCy6RENoFoThhfytRH2Jy0Jue0IoGQ8tljZhRlfNthDDxOdQ
+	==
+X-Gm-Gg: AZFdTZeSDc1hbDaaE0JqHHGOOEJUbIu8WJ4ltOKffeCAaNTZEi8S2RnMPYTrnZHd1kg
+	oy1n8Lqs21zqhXBMFWBvn5Wc06xvd5g3uJ/mignUA9kXp9G86qDFhE9GdA7mAswnaElym1h/zH3
+	q9lmTIpX1r6JFhf8OcHpH1at809OYRPRaJla5IHpWo8w3Jb56X/NjUn9Wwd3gyLhwDEtnS942uG
+	mAyMXOwa12uUbv4fRL2p0FtXqxTZm9SBJFGMs4aUNl7gYOZwtNAYO3NWQAqr2WGSBc3Ime5FKGc
+	MT5UVwG0JsIfLwBmYdhFjlhnaNVms+0kMm9sNYFH67e3c+oCx8m7KKgSeiEw/JCaCP2O7gyQIqh
+	6q0b/e8TkL5kKlQI9kqb/pudqTbAildux6JlYgOyQancniRu4FsVk4J9R6XL4jH20Ang3WFFZst
+	pPXtUBk2Ii1lAvu6ZhWVgNOcdeDG7l35ILmbPepF3H8P7oI/jEdCUs/DsjcZ+BHq45XJfffbzZ8
+	+pKZyQ8vOEYbtChK0BezFfQPMntyDPfqchiNisdU1Vc4bmtevX67iTSn3ymnc5WTMGZ9lqwOduu
+	smSMqGkFMOXt/ESRMgH0VGqEEw==
+X-Received: by 2002:a17:903:230f:b0:2f7:2cbc:7532 with SMTP id d9443c01a7336-2f7722e55ebmr309064185ad.2.1798619646533;
+        Wed, 30 Dec 2026 00:34:06 -0800 (PST)
+X-Received: by 2002:a17:903:230f:b0:2f7:2cbc:7532 with SMTP id d9443c01a7336-2f7722e55ebmr309063935ad.2.1798619646108;
+        Wed, 30 Dec 2026 00:34:06 -0800 (PST)
+Received: from localhost.localdomain (2001-b011-2008-0239-9eea-6db7-f2f0-74b1.dynamic-ip6.hinet.net. [2001:b011:2008:239:9eea:6db7:f2f0:74b1])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a51c09dsm224141905ad.59.2026.12.30.00.34.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 00:34:05 -0800 (PST)
+From: ChunAn Wu <an.wu@canonical.com>
+To: Dima Ruinskiy <dima.ruinskiy@intel.com>,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	intel-wired-lan@lists.osuosl.org,
+	netdev@vger.kernel.org
+Cc: Vitaly Lifshits <vitaly.lifshits@intel.com>,
+	Chia-Lin Kao <acelan.kao@canonical.com>,
+	Jacob Keller <jacob.e.keller@intel.com>,
+	Alexander Lobakin <aleksander.lobakin@intel.com>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH iwl-net v2] e1000e: add more Dell Pro systems to disable K1 list
+Date: Wed, 30 Dec 2026 16:33:23 +0800
+Message-Id: <20261230083323.2324323-1-an.wu@canonical.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,237 +122,162 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:_____wD3P6nfwTRrJ0cjSQ--.610S3
-X-Coremail-Antispam: 1Uf129KBjvJXoWxuw1DuFy7tryDWrW8AFy8Grg_yoWxZF1UpF
-	n8u3WagF17Gr1kGFWI9FnF9a17Cr97Aryv93WxX34Iyw4UJry0qas8tF1kKr9xJFnYgr4U
-	Wry3trWDAF98JrUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jw9NsUUUUU=
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7ACQlGs0weDMDwAA3V
+Content-Transfer-Encoding: 8bit
 
-The bq27z561 reports its charge voltage in register 0x30. Add
-BQ27XXX_REG_CHGVOLT to its register map and expose the value through the
-standard POWER_SUPPLY_PROP_CONSTANT_CHARGE_VOLTAGE_MAX property in
-microvolts.
+Since commit 578294b8b60d ("e1000e: Reconfigure PLL clock gate timeout
+and re-enable K1 on Meteor Lake"), the following Dell systems with an
+I219-LM do not enter SLP_S0 during s2idle:
 
-Read the register on demand so I2C errors are returned to the caller, and
-mark the register INVALID_REG_ADDR in all other register maps. No new
-power_supply property, sysfs attribute or ABI is added.
+  Dell Pro 5 Tower P5T1270
+  Dell Pro 5 Slim P5S1270
+  Dell Pro 5 Micro P5M1270
+  Dell Pro 7 AIO 27 P727270
+  Dell Pro 5 AIO 24 P524270
+  Dell Pro 5 AIO 27 P527271
+  Dell Pro 5 14 P514270
+  Dell Pro 7 14 2-in-1 P704270
+  Dell Pro Precision 5 14S PW514270
+  Dell Pro 5 16 P516270
+  Dell Pro Precision 5 16S PW516270
+  Dell Pro Precision 5 14 PW514271
+  Dell Pro Precision 5 16 PW516271
 
-Signed-off-by: River Zhou <riverzhou2000@163.com>
+The CPU cannot reach the deepest platform sleep state and the PMC
+hardware sleep counters do not increase. Disabling K1 on these systems
+restores SLP_S0:
+
+  # ethtool --set-priv-flags <iface> disable-k1 on
+
+Add the systems to disable_k1_list so that K1 is disabled by default.
+
+This is a workaround until a proper fix for the underlying problem,
+which appears to be a handshake issue between the driver and CSME on
+I219-LM [1], is available.
+
+[1] https://lore.kernel.org/intel-wired-lan/867b03c6-258a-4b0a-a79d-c67f35f60876@intel.com/
+
+Cc: stable@vger.kernel.org
+Fixes: 578294b8b60d ("e1000e: Reconfigure PLL clock gate timeout and re-enable K1 on Meteor Lake")
+Signed-off-by: ChunAn Wu <an.wu@canonical.com>
 ---
- drivers/power/supply/bq27xxx_battery.c | 40 ++++++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
 
-diff --git a/drivers/power/supply/bq27xxx_battery.c b/drivers/power/supply/bq=
-27xxx_battery.c
-index 5cc0050..c799a80 100644
---- a/drivers/power/supply/bq27xxx_battery.c
-+++ b/drivers/power/supply/bq27xxx_battery.c
-@@ -132,6 +132,7 @@ enum bq27xxx_reg_index {
- 	BQ27XXX_DM_CKSUM,	/* Block Data Checksum */
- 	BQ27XXX_REG_SEDVF,	/* End-of-discharge Voltage */
- 	BQ27XXX_REG_PKCFG,	/* Pack Configuration */
-+	BQ27XXX_REG_CHGVOLT,	/* Charge Voltage */
- 	BQ27XXX_REG_MAX,	/* sentinel */
+Notes:
+    Changes in v2:
+    - Add more systems: Dell Pro 5 16 P516270, Dell Pro Precision 5 16S
+      PW516270, Dell Pro Precision 5 14 PW514271 and Dell Pro Precision 5 16
+      PW516271
+    - Rebase onto current net.git
+    - Reword commit message
+    
+    v1: https://lore.kernel.org/lkml/20261230072124.2122449-1-an.wu@canonical.com
+
+ drivers/net/ethernet/intel/e1000e/netdev.c | 91 ++++++++++++++++++++++
+ 1 file changed, 91 insertions(+)
+
+diff --git a/drivers/net/ethernet/intel/e1000e/netdev.c b/drivers/net/ethernet/intel/e1000e/netdev.c
+index 4a90caf62..212f28043 100644
+--- a/drivers/net/ethernet/intel/e1000e/netdev.c
++++ b/drivers/net/ethernet/intel/e1000e/netdev.c
+@@ -96,6 +96,97 @@ static const struct dmi_system_id disable_k1_list[] = {
+ 			DMI_MATCH(DMI_PRODUCT_VERSION, "ThinkPad T14 Gen 6"),
+ 		},
+ 	},
++	{
++		.ident = "Dell Pro 5 Tower P5T1270",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Dell Pro 5 Tower P5T1270"),
++		},
++	},
++	{
++		.ident = "Dell Pro 5 Slim P5S1270",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Dell Pro 5 Slim P5S1270"),
++		},
++	},
++	{
++		.ident = "Dell Pro 5 Micro P5M1270",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Dell Pro 5 Micro P5M1270"),
++		},
++	},
++	{
++		.ident = "Dell Pro 7 AIO 27 P727270",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Dell Pro 7 AIO 27 P727270"),
++		},
++	},
++	{
++		.ident = "Dell Pro 5 AIO 24 P524270",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Dell Pro 5 AIO 24 P524270"),
++		},
++	},
++	{
++		.ident = "Dell Pro 5 AIO 27 P527271",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Dell Pro 5 AIO 27 P527271"),
++		},
++	},
++	{
++		.ident = "Dell Pro 5 14 P514270",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Dell Pro 5 14 P514270"),
++		},
++	},
++	{
++		.ident = "Dell Pro 7 14 2-in-1 P704270",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Dell Pro 7 14 2-in-1 P704270"),
++		},
++	},
++	{
++		.ident = "Dell Pro Precision 5 14S PW514270",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Dell Pro Precision 5 14S PW514270"),
++		},
++	},
++	{
++		.ident = "Dell Pro 5 16 P516270",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Dell Pro 5 16 P516270"),
++		},
++	},
++	{
++		.ident = "Dell Pro Precision 5 16S PW516270",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Dell Pro Precision 5 16S PW516270"),
++		},
++	},
++	{
++		.ident = "Dell Pro Precision 5 14 PW514271",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Dell Pro Precision 5 14 PW514271"),
++		},
++	},
++	{
++		.ident = "Dell Pro Precision 5 16 PW516271",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Dell Pro Precision 5 16 PW516271"),
++		},
++	},
+ 	{}
  };
-=20
-@@ -170,6 +171,7 @@ static u8
- 		[BQ27XXX_DM_CKSUM] =3D INVALID_REG_ADDR,
- 		[BQ27XXX_REG_SEDVF] =3D 0x77,
- 		[BQ27XXX_REG_PKCFG] =3D 0x7C,
-+		[BQ27XXX_REG_CHGVOLT] =3D INVALID_REG_ADDR,
- 	},
- 	bq27010_regs[BQ27XXX_REG_MAX] =3D {
- 		[BQ27XXX_REG_CTRL] =3D 0x00,
-@@ -197,6 +199,7 @@ static u8
- 		[BQ27XXX_DM_CKSUM] =3D INVALID_REG_ADDR,
- 		[BQ27XXX_REG_SEDVF] =3D 0x77,
- 		[BQ27XXX_REG_PKCFG] =3D 0x7C,
-+		[BQ27XXX_REG_CHGVOLT] =3D INVALID_REG_ADDR,
- 	},
- 	bq2750x_regs[BQ27XXX_REG_MAX] =3D {
- 		[BQ27XXX_REG_CTRL] =3D 0x00,
-@@ -217,6 +220,7 @@ static u8
- 		[BQ27XXX_REG_SOC] =3D 0x2c,
- 		[BQ27XXX_REG_DCAP] =3D 0x3c,
- 		[BQ27XXX_REG_AP] =3D INVALID_REG_ADDR,
-+		[BQ27XXX_REG_CHGVOLT] =3D INVALID_REG_ADDR,
- 		BQ27XXX_DM_REG_ROWS,
- 	},
- #define bq2751x_regs bq27510g3_regs
-@@ -240,6 +244,7 @@ static u8
- 		[BQ27XXX_REG_SOC] =3D 0x2c,
- 		[BQ27XXX_REG_DCAP] =3D 0x3c,
- 		[BQ27XXX_REG_AP] =3D 0x24,
-+		[BQ27XXX_REG_CHGVOLT] =3D INVALID_REG_ADDR,
- 		BQ27XXX_DM_REG_ROWS,
- 	},
- #define bq27510g1_regs bq27500_regs
-@@ -263,6 +268,7 @@ static u8
- 		[BQ27XXX_REG_SOC] =3D 0x20,
- 		[BQ27XXX_REG_DCAP] =3D 0x2e,
- 		[BQ27XXX_REG_AP] =3D INVALID_REG_ADDR,
-+		[BQ27XXX_REG_CHGVOLT] =3D INVALID_REG_ADDR,
- 		BQ27XXX_DM_REG_ROWS,
- 	},
- 	bq27520g1_regs[BQ27XXX_REG_MAX] =3D {
-@@ -284,6 +290,7 @@ static u8
- 		[BQ27XXX_REG_SOC] =3D 0x2c,
- 		[BQ27XXX_REG_DCAP] =3D 0x3c,
- 		[BQ27XXX_REG_AP] =3D 0x24,
-+		[BQ27XXX_REG_CHGVOLT] =3D INVALID_REG_ADDR,
- 		BQ27XXX_DM_REG_ROWS,
- 	},
- 	bq27520g2_regs[BQ27XXX_REG_MAX] =3D {
-@@ -305,6 +312,7 @@ static u8
- 		[BQ27XXX_REG_SOC] =3D 0x2c,
- 		[BQ27XXX_REG_DCAP] =3D 0x3c,
- 		[BQ27XXX_REG_AP] =3D 0x24,
-+		[BQ27XXX_REG_CHGVOLT] =3D INVALID_REG_ADDR,
- 		BQ27XXX_DM_REG_ROWS,
- 	},
- 	bq27520g3_regs[BQ27XXX_REG_MAX] =3D {
-@@ -326,6 +334,7 @@ static u8
- 		[BQ27XXX_REG_SOC] =3D 0x2c,
- 		[BQ27XXX_REG_DCAP] =3D 0x3c,
- 		[BQ27XXX_REG_AP] =3D 0x24,
-+		[BQ27XXX_REG_CHGVOLT] =3D INVALID_REG_ADDR,
- 		BQ27XXX_DM_REG_ROWS,
- 	},
- 	bq27520g4_regs[BQ27XXX_REG_MAX] =3D {
-@@ -347,6 +356,7 @@ static u8
- 		[BQ27XXX_REG_SOC] =3D 0x20,
- 		[BQ27XXX_REG_DCAP] =3D INVALID_REG_ADDR,
- 		[BQ27XXX_REG_AP] =3D INVALID_REG_ADDR,
-+		[BQ27XXX_REG_CHGVOLT] =3D INVALID_REG_ADDR,
- 		BQ27XXX_DM_REG_ROWS,
- 	},
- 	bq27521_regs[BQ27XXX_REG_MAX] =3D {
-@@ -373,6 +383,7 @@ static u8
- 		[BQ27XXX_DM_BLOCK] =3D INVALID_REG_ADDR,
- 		[BQ27XXX_DM_DATA] =3D INVALID_REG_ADDR,
- 		[BQ27XXX_DM_CKSUM] =3D INVALID_REG_ADDR,
-+		[BQ27XXX_REG_CHGVOLT] =3D INVALID_REG_ADDR,
- 	},
- 	bq27530_regs[BQ27XXX_REG_MAX] =3D {
- 		[BQ27XXX_REG_CTRL] =3D 0x00,
-@@ -393,6 +404,7 @@ static u8
- 		[BQ27XXX_REG_SOC] =3D 0x2c,
- 		[BQ27XXX_REG_DCAP] =3D INVALID_REG_ADDR,
- 		[BQ27XXX_REG_AP] =3D 0x24,
-+		[BQ27XXX_REG_CHGVOLT] =3D INVALID_REG_ADDR,
- 		BQ27XXX_DM_REG_ROWS,
- 	},
- #define bq27531_regs bq27530_regs
-@@ -415,6 +427,7 @@ static u8
- 		[BQ27XXX_REG_SOC] =3D 0x2c,
- 		[BQ27XXX_REG_DCAP] =3D 0x3c,
- 		[BQ27XXX_REG_AP] =3D 0x24,
-+		[BQ27XXX_REG_CHGVOLT] =3D INVALID_REG_ADDR,
- 		BQ27XXX_DM_REG_ROWS,
- 	},
- #define bq27542_regs bq27541_regs
-@@ -439,6 +452,7 @@ static u8
- 		[BQ27XXX_REG_SOC] =3D 0x2c,
- 		[BQ27XXX_REG_DCAP] =3D INVALID_REG_ADDR,
- 		[BQ27XXX_REG_AP] =3D 0x24,
-+		[BQ27XXX_REG_CHGVOLT] =3D INVALID_REG_ADDR,
- 		BQ27XXX_DM_REG_ROWS,
- 	},
- 	bq27421_regs[BQ27XXX_REG_MAX] =3D {
-@@ -460,6 +474,7 @@ static u8
- 		[BQ27XXX_REG_SOC] =3D 0x1c,
- 		[BQ27XXX_REG_DCAP] =3D 0x3c,
- 		[BQ27XXX_REG_AP] =3D 0x18,
-+		[BQ27XXX_REG_CHGVOLT] =3D INVALID_REG_ADDR,
- 		BQ27XXX_DM_REG_ROWS,
- 	},
- 	bq27426_regs[BQ27XXX_REG_MAX] =3D {
-@@ -481,6 +496,7 @@ static u8
- 		[BQ27XXX_REG_SOC] =3D 0x1c,
- 		[BQ27XXX_REG_DCAP] =3D INVALID_REG_ADDR,
- 		[BQ27XXX_REG_AP] =3D 0x18,
-+		[BQ27XXX_REG_CHGVOLT] =3D INVALID_REG_ADDR,
- 		BQ27XXX_DM_REG_ROWS,
- 	},
- #define bq27411_regs bq27421_regs
-@@ -506,6 +522,7 @@ static u8
- 		[BQ27XXX_REG_SOC] =3D 0x2c,
- 		[BQ27XXX_REG_DCAP] =3D 0x3c,
- 		[BQ27XXX_REG_AP] =3D 0x22,
-+		[BQ27XXX_REG_CHGVOLT] =3D 0x30,
- 		BQ27XXX_DM_REG_ROWS,
- 	},
- #define bq27z746_regs bq27z561_regs
-@@ -528,6 +545,7 @@ static u8
- 		[BQ27XXX_REG_SOC] =3D 0x2c,
- 		[BQ27XXX_REG_DCAP] =3D 0x3c,
- 		[BQ27XXX_REG_AP] =3D 0x22,
-+		[BQ27XXX_REG_CHGVOLT] =3D INVALID_REG_ADDR,
- 		BQ27XXX_DM_REG_ROWS,
- 	},
- #define bq28z620_regs bq28z610_regs
-@@ -550,6 +568,7 @@ static u8
- 		[BQ27XXX_REG_SOC] =3D 0x02,
- 		[BQ27XXX_REG_DCAP] =3D 0x3c,
- 		[BQ27XXX_REG_AP] =3D 0x22,
-+		[BQ27XXX_REG_CHGVOLT] =3D INVALID_REG_ADDR,
- 		BQ27XXX_DM_REG_ROWS,
- 	},
- 	bq78z100_regs[BQ27XXX_REG_MAX] =3D {
-@@ -571,6 +590,7 @@ static u8
- 		[BQ27XXX_REG_SOC] =3D 0x2c,
- 		[BQ27XXX_REG_DCAP] =3D 0x3c,
- 		[BQ27XXX_REG_AP] =3D 0x22,
-+		[BQ27XXX_REG_CHGVOLT] =3D INVALID_REG_ADDR,
- 		BQ27XXX_DM_REG_ROWS,
- 	};
-=20
-@@ -843,6 +863,7 @@ static enum power_supply_property bq27z561_props[] =3D {
- 	POWER_SUPPLY_PROP_POWER_AVG,
- 	POWER_SUPPLY_PROP_HEALTH,
- 	POWER_SUPPLY_PROP_MANUFACTURER,
-+	POWER_SUPPLY_PROP_CONSTANT_CHARGE_VOLTAGE_MAX,
- };
-=20
- #define bq27z746_props bq27z561_props
-@@ -2106,6 +2127,22 @@ static int bq27xxx_battery_voltage(struct bq27xxx_devi=
-ce_info *di,
- 	return 0;
- }
-=20
-+static int bq27xxx_battery_read_chgvolt(struct bq27xxx_device_info *di,
-+					union power_supply_propval *val)
-+{
-+	int chgvolt;
-+
-+	chgvolt =3D bq27xxx_read(di, BQ27XXX_REG_CHGVOLT, false);
-+	if (chgvolt < 0) {
-+		dev_err(di->dev, "error reading charge voltage\n");
-+		return chgvolt;
-+	}
-+
-+	val->intval =3D chgvolt * 1000;
-+
-+	return 0;
-+}
-+
- /*
-  * Return the design maximum battery Voltage in microvolts, or < 0 if someth=
-ing
-  * fails. The programmed value of the maximum battery voltage is determined =
-by
-@@ -2267,6 +2304,9 @@ static int bq27xxx_battery_get_property(struct power_su=
-pply *psy,
- 	case POWER_SUPPLY_PROP_MANUFACTURER:
- 		val->strval =3D BQ27XXX_MANUFACTURER;
- 		break;
-+	case POWER_SUPPLY_PROP_CONSTANT_CHARGE_VOLTAGE_MAX:
-+		ret =3D bq27xxx_battery_read_chgvolt(di, val);
-+		break;
- 	default:
- 		return -EINVAL;
- 	}
---=20
-2.56.0.windows.1
+ 
+
+base-commit: a522a9955927556602df5ed2d8be68cd72531f16
+-- 
+2.34.1
 
