@@ -1,97 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798612121;
-	b=lSmJZrJ6777hESs0xvJ7VvfbHk+F8rG5rx/DKjBguOMgQcSYWGwSI/ZBDxd/NaUZFgXZ
-	 KHw4h7DS+P1FW/MBUvRw1hYDKWoUIiJP7cuSmI10sDSaWx64QRfLJFvC/DXIlSXSHUtu8
-	 R1XkteTMyQ2t98hEFwjaFXd2c2hxmyFshKjE+y+C1qn8akYeWDUw8qIavyUsgZ6MEY4QL
-	 8q4liD16C6zYO3LDikYvqjRS3B9Mc4K1gb9j5WRH3a2Lw1pz9K36aF2WGfGOVPV1B/dQc
-	 LDGeL+Dr5bWuRrdEGe1UPoG2k4Aht7diUjWA8hAniVp2baNoim4YgPEuQQUZILM5FQQ==
+	t=1798612926;
+	b=bz31pIIgUrGau5bpfKf3KesMltMeqCcc9zEM6+Pqy/3jGXwXkc1KPzab8YJBo7uq8zE8
+	 098L7HR4U7NEbI9Dyms2dXi3qWGLbmAGTCXuh5XXua7WZoVkQoEsJj6w2zdJYnkOPjbRe
+	 42DulzgjNYAWZ8xhj4HcaySq6snx8CL/HT18wqR4vzxZHUFTJSebSiPJS9FAT55DdAjLH
+	 34yWx7vXFq+Eorv/xEFilclxJnlWZZrInjcFOIpISqV8Zk6zRop4mHzzZH2jDhUitp/to
+	 d5Pmvp95dXWuLD3Hep90/Xw7Z1Ylr03PuJMuhMp+wJiDursAF5Y/PoX8o5h/uTfgMvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798612121;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=g3coiQqBFYIrOMw1AasdT3MiJ8nWiKgh4uuUdeDh1HM=;
-	b=x7OZWdMyv/fQi1/V2yUNm1SBot2AZdw2i0JW4aQMZ6Q6lqQNBWfOG+3mRuNCBBrIMQkK
-	 VKMTDmYWU48IrwFeCnuU6ZytGH6eukKJYTfhwV2w5yCa4OiGTn04pvZbjWJA7XDbuzYgK
-	 0jGrudEiNrb9zZWE1l/5tb8HrluDq9prfKpuL5Yw9kyuBY/Ez8/sMIElQ89D4Rg7outJG
-	 1aXLeWdUfn5Uz/xw4dVLrFuWVueGeZsInk1z4Oke8yMsEvkG8O1CUKuMfy6cNEHX84iFP
-	 NsQtIK5HiOFJoimyshh/wgP6FPuD1Ay8/CS3337u9PwT6l0Sx93PeU6YnVJBG84pU1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798612926;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=GJpisrnBqniMaC4wwlMWpNd8yOa89HN89UBPfyRy3po=;
+	b=zyjQkxuh+NN1h0+bkU1lGxe3Jpjds646v3n+xx7I0TVX2ke1vYDZ9rE93UD/7sV/lFYQ
+	 1xQC0TZZ+ju/HfaFw1kQHMCrVxHAzH8d93DkVbV2SA2sXU5Zzlc/wQpaNlzHVLPTbKkwK
+	 rWwx874Ec1RiorHgpK8aZEmbpeHWsQ5Lvt4ciLSoK6+1v5+eFLSSPEDFkH5ULvsTtZh7n
+	 z+LqdUJn4yEqf7KWtkcoqI1ql0JJFTssXWlGKcGaKjh1fD7NEIF60agq1FH+Svnj0jzIn
+	 pIqBH4x5wI2/hJwV0xPI6HxIrSpMOcPqWVZAknJX2jxs3cIVO8af/K9XqNIzcQBOb4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oUr+6m6t;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uh7raRkd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E543606A335
-	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 06:28:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E543606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBAB5606A31F;
+	Wed, 30 Dec 2026 06:42:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oUr+6m6t
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bf34cbec06so18317965e9.1
-        for <stable@vger.kernel.org>; Tue, 29 Dec 2026 22:28:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798612119; x=1799216919; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=g3coiQqBFYIrOMw1AasdT3MiJ8nWiKgh4uuUdeDh1HM=;
-        b=oUr+6m6tjlsEb5Nw6WT3n1U9wvyLoN//oek9QZ8MhvT0xipXx9AYC05Qcd7JTCSR3Y
-         /4eFUACW2uyDB8cxhcE8fJCJyP1O9aHdqFmHUxdSQNQgE2KsbbII5LH4+FTmf+c3IV2y
-         BW9FJOAEW17w64g410AReyDBn4hfps9wQMgeLd8IKSGNo1pQi3Y9oD7lqYvph6QvxNYY
-         w0hEswAWHC6yTXj5Pmir1CSPHM6Y6F+qcy6xiv4ex6uOr/f36oqiEY6aZfzFTq05kpNv
-         +Xv9f3zK8t+1oK3zrjUhuRxyG4KoeR+7rnVTp8iOq/8vaOj3T0/FXgA0iW3as8DTfO51
-         QhvA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798612119; x=1799216919;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=g3coiQqBFYIrOMw1AasdT3MiJ8nWiKgh4uuUdeDh1HM=;
-        b=CiQFnlsLKTmVSMKaOZydZclQ256i3Ol6EGpkaJjWa0uGnvbmxSQ2oKMWAVH4F5aAdu
-         x7FkGA/t4Fn4t+IkniAQlnKw18iZ1XE6zcOGgEnkgfPQKBxqnaE2saT60CQLjBhdBN5Y
-         0CABm6qGPgo+Pb8dJbu/nenno3+7TyEBZuoNuV5O6Yky2wBLOBqPtq04tnU9HrimxpJ5
-         p/TB1wvIxYlA7fsLEp2C4g/nssQjzgDZIpQtMXOqSP5RLd8r4djQ6fdKo/Fcc/6Sb9lF
-         +339POWPm9vOlgJ5tH31W6augGEy1bb761VufaPeZsSj3oRdan+1I5YW5JAXmTMd6RQA
-         dp4A==
-X-Forwarded-Encrypted: i=1; AL+hErHVFTPAzdyxw0xKrMe/Ic1632lhxvh7eF+XjO8teuxfMOaN4XvP30eG9vPhLYHAJUK/y13lvv4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF247QoyGDSPx0FIwHPDPWDloRVAMW1vMWmQV8k+taLMFnPOU93
-	B0/2zH2qe+fYKenKNUfR8/qERgySj4PUZ6H5NNUx6QQwXT3qXGmA9qORLL3mFrlgZq0=
-X-Gm-Gg: AZFdTZdg3/p/QKIU+XOmgNrg5AF1g6dj2XbMZMsAniK36a/nvNpOnNlCcDVhR21jiFD
-	tYw/wI7JsbanDRdPyvIBnGxWMsmav9MFS6l4ezyipDdL2EiHb5JxQxEOUq5A4u2Kh+FmszhqFO1
-	kB+arLCOIce6mCJy8VFJZ/TNXlrHH6rBZBiAv41lYNLosTPAwS6XzAjdMeXpGB9wyRdfnt+FXKt
-	gHlbtCunpb6UVr7NcunuU+k2Mddxonnk6si3Xaw5wPEeNypSSyvPaJfbSW6UfVN+mDn8r9MTc1W
-	A6+gCHeOB/SEOVkTClwH/DP4hbIH96vSQtH81jdX3sF7evcxkLrhOh3LoIzDmAu2figXyRNQwhY
-	y/ZxBxgoeSWirwIhyQF1l9MuzDHceLwK5QuEuBMaw307EfWmWYHM/IM41icl+R3XG72xhiBSJi4
-	qmspG7o/AM6AFfKPu5U91oAB7ZJ7ULX/dDtfn8YVmdetEmnIQBYOdxWLwPzBKuM8FcsXIj/g0RL
-	b8W1FhOnkOuFpMaOnb0sNV/aBJO8VaEUiKV/SkQuwsIiAGRYKmdcytnc70mcqp4mrRSVX3WkhOT
-	HA6oCSCAU2D7XC/zyJCxxsO8zjIs4ulXdnqwUCflVKjAQ5MTpBGflRBXFtLx+FPYaIVvjKrwff8
-	/dhWKbGxjDCTO7nXLxiAO5Cbm
-X-Received: by 2002:a05:600c:4e0b:b0:4bd:9a29:3cee with SMTP id 5b1f17b1804b1-4bdcf8f1f22mr387494255e9.34.1798612118845;
-        Tue, 29 Dec 2026 22:28:38 -0800 (PST)
-Received: from raspberrypi.tail8df3e9.ts.net ([5.195.128.145])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f134463fdesm46299367f8f.18.2026.12.29.22.28.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 22:28:38 -0800 (PST)
-From: Jizon S Arakka <asjizon@gmail.com>
-To: Neill Kapron <nkapron@google.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jizon S Arakka <asjizon@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v2] usb: gadget: f_midi: build the interface string table on the stack
-Date: Wed, 30 Dec 2026 10:28:29 +0400
-Message-Id: <20261230062829.46062-1-asjizon@gmail.com>
-X-Mailer: git-send-email 2.39.5
-In-Reply-To: <20261222074619.175142-1-asjizon@gmail.com>
-References: <20261222074619.175142-1-asjizon@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uh7raRkd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86CD41F000D9;
+	Wed, 30 Dec 2026 06:42:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798612926;
+	bh=GJpisrnBqniMaC4wwlMWpNd8yOa89HN89UBPfyRy3po=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Uh7raRkdpJOoZ5bVzCDjXu1585S8vRgsjEmvTSZ1t7xXJW0mdn1ou6kAjUoOvoXCX
+	 uL9z5PX8ovpSzIdyD0TbwPBn1sBhRyeonzoLcEC1cS53eJoGnDAtHEZLyGtdgGXd5o
+	 QBbBsWz4aQoBaFT8YtYIEcKJbIdBaSn40DPDZ24glkIoEFG02Jswkp5jE6dykLO7MD
+	 UZF3g3IqE58yAcbP9TvbL2JmZQwP3cwG1cRreD7qdBbtCnOKdsZk2dxuG+2zGer3q+
+	 s9WRNu7/swKeVf12EahPtI5rLzAw7J9vK8YFkVDW4aGXhIQCQgUvu6vXgasL21FSlS
+	 /79uhTjP0me7w==
+Subject: Re: [PATCH v2 1/2] net/handshake: pin consumer module across TLS
+ handshake callbacks
+From: netdev-bot+sashiko@kernel.org
+To: luob87709@gmail.com
+Cc: hch@lst.de, sagi@grimberg.me, kch@nvidia.com, cel@kernel.org,
+ kbusch@kernel.org, hare@suse.de, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ kernel-tls-handshake@lists.linux.dev, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Date: Wed, 30 Dec 2026 06:42:05 +0000
+Message-ID: <179861292510.2435140.4335849015293942450@kernel.org>
+In-Reply-To: <179828528297.375.9735988549923111688.nvmet-tcp-tls-teardown-v2-1@b4>
+References: <179828528297.375.9735988549923111688.nvmet-tcp-tls-teardown-v2-1@b4>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -101,130 +65,295 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-f_midi_bind() stores the per-instance configfs interface_string into the
-file-global midi_string_defs[] table and passes that table to
-usb_gstrings_attach(), which copies the string pointer into the gadget's
-cdev->gstrings. The pointer is left in the global table after the instance
-is gone, and the global table is shared by every f_midi function.
+Thank you for your contribution! Sashiko AI review found 5 potential
+issue(s) to consider.
 
-Two problems follow.
+Critical: 0 · High: 1 (1) · Medium: 0 · Low: 4 (1)
 
-1. Stale pointer. When a MIDI function with an interface_string is removed
-   (or the string is changed) and another MIDI function without one binds
-   later, the second function gets the stale pointer to the freed string.
-   The host reads it with the interface string descriptor:
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-     BUG: KASAN: slab-use-after-free in strlen+0xa0/0xa4
-     Read of size 1 at addr ffff000001921e80 by task swapper/1/0
-     Call trace:
-      strlen+0xa0/0xa4
-      usb_gadget_get_string+0xb4/0x2c4
-      composite_setup+0x46c/0x6b60
-      configfs_composite_setup+0xd0/0x11c
-      dummy_timer+0x13d0/0x2b68
+- [High] The module pinning is opt-in through
+  tls_handshake_args.ta_owner, and most modular consumers never opt in.
+- [Low] The commit fixes possible execution of unmapped module text and
+  carries Cc: stable@vger.kernel.org, but it has no Fixes: tag and no…
+- [Low] Documentation/networking/tls-handshake.rst reproduces struct
+  tls_handshake_args in full and explains how consumers fill it in, but…
+- [Low] tls_handshake_submit() adds a new -ENODEV return when
+  try_module_get(args->ta_owner) fails.
+- [Low] The KUnit suite does not exercise the callback contract this
+  patch adds.
 
-2. Shared-table race. gadget_bind_driver() drops udc_lock before calling
-   the gadget driver's bind(), so two gadgets binding on separate UDCs run
-   f_midi_bind() concurrently. Both write the one global table before
-   usb_gstrings_attach() copies it, so a function can advertise the other
-   one's string: a function with no interface_string shows a custom string,
-   or a configured function shows the default.
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but a successful
+  handshake cancellation does not synchronize with an in-flight…
+- [Low] This problem wasn't introduced by this patch, but both tls-
+  handshake.rst and the handshake_req_submit() kernel-doc promise a…
 
-f_midi2 already avoids this by building the string table on the stack in
-its bind function. Do the same here: drop the file-global midi_string_defs,
-midi_stringtab and midi_strings, and build equivalent tables as automatic
-variables in f_midi_bind() from this instance's interface_string (or the
-"MIDI function" default). usb_gstrings_attach() copies them, so they do not
-need to outlive the call. No shared state is mutated, which closes both the
-stale pointer and the race.
+--
 
-This supersedes the previous fix that set the global pointer on every bind;
-that closed the stale-pointer case but still mutated the shared table.
+net/handshake: pin consumer module across TLS handshake callbacks
 
-This was found by code review with an AI assistant (Claude). Both symptoms
-were reproduced in a QEMU arm64 guest with dummy_hcd (CONFIG_KASAN,
-dummy_hcd.num=2): the KASAN splat above from the stale pointer, and the
-cross-function string mix-up from two gadgets binding at once. With this
-patch each function always shows its own string and KASAN stays quiet.
+This commit adds an optional ta_owner module pointer to struct
+tls_handshake_args and an hp_cancel hook to struct handshake_proto. When
+ta_owner is set, a module reference is taken at submission and dropped from
+net/handshake code after ta_done() returns, on successful cancellation, or on
+error/destruction.
 
-Fixes: 1c93738177d3 ("usb: gadget: f_midi: allow customizing the USB MIDI interface string through configfs")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jizon S Arakka <asjizon@gmail.com>
----
-v2:
- - Rebuild the string table on the stack instead of writing the global
-   midi_string_defs pointer, so concurrent binds on separate UDCs no longer
-   share a table (raised by an automated review of v1).
- - v1: https://lore.kernel.org/all/20261222074619.175142-1-asjizon@gmail.com/
- drivers/usb/gadget/function/f_midi.c | 37 +++++++++++-----------------
- 1 file changed, 15 insertions(+), 22 deletions(-)
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Bin Luo <luob87709@gmail.com>
 
-diff --git a/drivers/usb/gadget/function/f_midi.c b/drivers/usb/gadget/function/f_midi.c
-index 48cda3439..4dbb6f9c6 100644
---- a/drivers/usb/gadget/function/f_midi.c
-+++ b/drivers/usb/gadget/function/f_midi.c
-@@ -210,21 +210,6 @@ static struct usb_ms_endpoint_descriptor_16 ms_in_desc = {
- 
- #define STRING_FUNC_IDX			0
- 
--static struct usb_string midi_string_defs[] = {
--	[STRING_FUNC_IDX].s = "MIDI function",
--	{  } /* end of list */
--};
--
--static struct usb_gadget_strings midi_stringtab = {
--	.language	= 0x0409,	/* en-us */
--	.strings	= midi_string_defs,
--};
--
--static struct usb_gadget_strings *midi_strings[] = {
--	&midi_stringtab,
--	NULL,
--};
--
- static inline struct usb_request *midi_alloc_ep_req(struct usb_ep *ep,
- 						    unsigned length)
- {
-@@ -878,8 +863,21 @@ static int f_midi_bind(struct usb_configuration *c, struct usb_function *f)
- 	struct usb_midi_out_jack_descriptor_1 jack_out_emb_desc[MAX_PORTS];
- 	struct usb_composite_dev *cdev = c->cdev;
- 	struct f_midi *midi = func_to_midi(f);
-+	struct f_midi_opts *opts = container_of(f->fi, struct f_midi_opts,
-+						func_inst);
-+	struct usb_string string_defs[] = {
-+		[STRING_FUNC_IDX].s = opts->interface_string ?: "MIDI function",
-+		{  } /* end of list */
-+	};
-+	struct usb_gadget_strings stringtab = {
-+		.language	= 0x0409,	/* en-us */
-+		.strings	= string_defs,
-+	};
-+	struct usb_gadget_strings *strings[] = {
-+		&stringtab,
-+		NULL,
-+	};
- 	struct usb_string *us;
--	struct f_midi_opts *opts;
- 	int status, n, jack = 1, i = 0, endpoint_descriptor_index = 0;
- 
- 	midi->gadget = cdev->gadget;
-@@ -887,13 +885,8 @@ static int f_midi_bind(struct usb_configuration *c, struct usb_function *f)
- 	if (status < 0)
- 		goto fail_register;
- 
--	opts = container_of(f->fi, struct f_midi_opts, func_inst);
--	if (opts->interface_string)
--		midi_string_defs[STRING_FUNC_IDX].s = opts->interface_string;
--
- 	/* maybe allocate device-global string ID */
--	us = usb_gstrings_attach(c->cdev, midi_strings,
--				 ARRAY_SIZE(midi_string_defs));
-+	us = usb_gstrings_attach(c->cdev, strings, ARRAY_SIZE(string_defs));
- 	if (IS_ERR(us)) {
- 		status = PTR_ERR(us);
- 		goto fail;
+[Severity: Low]
+This isn't a bug in the code, but should this carry a Fixes: tag alongside
+the Cc: stable? There is no affected-version annotation either, so it isn't
+clear which stable releases need the change.
+
+The ownerless callback storage in tls_handshake_req_init()
+(net/handshake/tlshd.c) appears to come from:
+
+  2fd5532044a8 ("net/handshake: Add a kernel API for requesting a TLSv1.3
+  handshake")
+
+and the nvmet_tcp consumer named in the commit message, in
+nvmet_tcp_tls_handshake() (drivers/nvme/target/tcp.c), from:
+
+  675b453e0241 ("nvmet-tcp: enable TLS handshake upcall")
+
+The later patch in this series, "nvmet-tcp: cancel pending TLS handshakes on
+teardown", has a Fixes: tag for 675b453e0241 and needs the ta_owner field
+added here in order to compile.
+
+> diff --git a/include/net/handshake.h b/include/net/handshake.h
+> index 8ebd4f9ed26e6..a1e2e2060d6f8 100644
+> --- a/include/net/handshake.h
+> +++ b/include/net/handshake.h
+> @@ -20,8 +20,11 @@ enum {
+
+[ ... ]
+
+>  struct tls_handshake_args {
+>  	struct socket		*ta_sock;
+> +	struct module		*ta_owner;
+>  	tls_done_func_t		ta_done;
+
+[Severity: Low]
+Could Documentation/networking/tls-handshake.rst be updated for ta_owner?
+That file reproduces struct tls_handshake_args in full and describes how
+consumers fill it in, but its copy still goes straight from ta_sock to
+ta_done. The field has no comment in include/net/handshake.h either.
+
+A consumer following the document isn't told that:
+
+  - modular callers should set ta_owner to THIS_MODULE
+  - tls_handshake_submit() accepts a NULL ta_owner and silently skips the
+    pinning
+  - a non-NULL ta_owner makes a normal rmmod fail while a handshake is
+    outstanding
+
+> diff --git a/net/handshake/request.c b/net/handshake/request.c
+> index ff739ee81cb82..fc660ae44901b 100644
+> --- a/net/handshake/request.c
+> +++ b/net/handshake/request.c
+> @@ -256,12 +256,16 @@ int handshake_req_submit(struct socket *sock, struct handshake_req *req,
+>  	int ret;
+>  
+>  	if (!sock || !req || !sock->file) {
+> +		if (req && req->hr_proto->hp_destroy)
+> +			req->hr_proto->hp_destroy(req);
+>  		kfree(req);
+>  		return -EINVAL;
+>  	}
+
+[Severity: Low]
+This isn't a bug, but would it make sense to extend the KUnit suite in
+net/handshake/handshake-test.c to cover the new callback calls?
+
+The early -EINVAL tests, handshake_req_submit_test2 and
+handshake_req_submit_test3, allocate with handshake_req_alloc_proto_good.
+That proto has no hp_destroy, so the new hp_destroy calls in
+handshake_req_submit() are never observed.
+
+No proto in the test file defines hp_cancel, so the new call in
+handshake_req_cancel() isn't observed either. The existing tests would still
+pass if these calls were removed, or if hp_cancel were also called when
+cancellation loses the race with completion.
+
+[ ... ]
+
+> @@ -380,6 +384,8 @@ bool handshake_req_cancel(struct sock *sk)
+>  out_true:
+>  	trace_handshake_cancel(net, req, sk);
+>  
+> +	if (req->hr_proto->hp_cancel)
+> +		req->hr_proto->hp_cancel(req);
+>  	fput(req->hr_file);
+>  	return true;
+>  }
+
+[Severity: High]
+This is a pre-existing issue and was not introduced by this patch, but can a
+successful cancel here race with an in-flight HANDSHAKE_CMD_ACCEPT and lead
+to a use-after-free read of th_peername?
+
+tls_handshake_req_init() in net/handshake/tlshd.c stores a borrowed pointer:
+
+	treq->th_peername = args->ta_peername;
+
+For the SunRPC client, xs_tls_handshake_sync() in net/sunrpc/xprtsock.c
+passes lower_xprt->servername, which is owned by the rpc_xprt.
+
+If the wait in xs_tls_handshake_sync() times out after the request has been
+dequeued but before th_peername is read, could this happen?
+
+CPU1 (handshake agent)
+handshake_nl_accept_doit()
+  handshake_req_next()            removes req from the pending list
+  tls_handshake_accept()
+    tls_handshake_private_keyring()
+    genlmsg_new(GFP_KERNEL)       can sleep
+
+CPU2 (SunRPC connect worker)
+xs_tls_handshake_sync()
+  tls_handshake_cancel()
+    handshake_req_cancel()
+      remove_pending()            false, already dequeued
+      test_and_set_bit(HANDSHAKE_F_REQ_COMPLETED)
+                                  was clear, so cancel returns true
+  xprt_put(lower_xprt)
+xs_tcp_tls_setup_socket()
+  rpc_shutdown_client(lower_clnt)
+    ...
+    xprt_destroy_cb()
+      kfree(xprt->servername)
+
+CPU1
+    nla_put_string(msg, HANDSHAKE_A_ACCEPT_PEERNAME, treq->th_peername)
+
+The accept path holds a reference on hr_file, which keeps the request and the
+sock alive but not servername. The freed bytes could then be copied into the
+netlink reply.
+
+Would duplicating the peer name into the request and freeing it in hp_destroy
+close this window?
+
+[Severity: Low]
+This is a pre-existing issue and was not introduced by this patch, but should
+the documented completion guarantee have an exception for cancellation?
+
+The kernel-doc for handshake_req_submit() in net/handshake/request.c says:
+
+ * A zero return value from handshake_req_submit() means that
+ * exactly one subsequent completion callback is guaranteed.
+
+and Documentation/networking/tls-handshake.rst says a zero return guarantees
+that @ta_done will be invoked.
+
+When handshake_req_cancel() sets HANDSHAKE_F_REQ_COMPLETED first and returns
+true, handshake_complete() sees the bit set and skips hp_done(), so ta_done
+is never called. The cancellation section of tls-handshake.rst already
+describes it that way.
+
+> diff --git a/net/handshake/tlshd.c b/net/handshake/tlshd.c
+> index 7567150c2a4f9..b6be113db4345 100644
+> --- a/net/handshake/tlshd.c
+> +++ b/net/handshake/tlshd.c
+
+[ ... ]
+
+> @@ -85,6 +86,39 @@ static void tls_handshake_remote_peerids(struct tls_handshake_req *treq,
+
+[ ... ]
+
+> +static int tls_handshake_submit(const struct tls_handshake_args *args,
+> +				struct handshake_req *req, gfp_t flags)
+> +{
+> +	struct tls_handshake_req *treq = handshake_req_private(req);
+> +
+> +	if (args->ta_owner) {
+
+[Severity: High]
+Does the unload race from the commit message stay reachable for the consumers
+that never set ta_owner?
+
+No consumer sets the field in this patch. The later patch "nvmet-tcp: cancel
+pending TLS handshakes on teardown" sets it in nvmet_tcp_tls_handshake()
+(drivers/nvme/target/tcp.c), but these callers still pass NULL at the end of
+the series:
+
+  nvme_tcp_start_tls()       drivers/nvme/host/tcp.c
+  svc_tcp_handshake()        net/sunrpc/svcsock.c
+  xs_tls_handshake_sync()    net/sunrpc/xprtsock.c
+
+For them, tls_handshake_submit() skips try_module_get() and
+tls_handshake_put_owner() does nothing.
+
+Taking nvme_tcp as an example, can this sequence occur?
+
+tlshd
+handshake_nl_done_doit()
+  handshake_complete()
+    tls_handshake_done()
+      nvme_tcp_tls_done()
+        complete(&queue->tls_complete);
+        <preempted before returning>
+
+connect task
+nvme_tcp_start_tls() returns
+nvmf_create_ctrl()
+  module_put(ops->module)
+
+rmmod
+nvme_tcp_cleanup_module()
+free_module()
+
+tlshd
+        <resumes in unmapped nvme_tcp text>
+
+nvme_tcp_cleanup_module() doesn't appear to wait for the tlshd syscall. With
+preemptible RCU, the synchronize_rcu() in free_module() doesn't wait for a
+preempted task that is outside a read-side section.
+
+svc_tcp_handshake_done() and xs_tls_handshake_done() have the same shape:
+they complete the waiter, drop a transport reference, and then return through
+sunrpc text.
+
+Could these callers set .ta_owner = THIS_MODULE as well, or could the
+tls_*_hello_*() functions capture THIS_MODULE through a macro wrapper so that
+it can't be omitted?
+
+> +		if (!try_module_get(args->ta_owner)) {
+> +			kfree(req);
+> +			return -ENODEV;
+
+[Severity: Low]
+This isn't a functional problem, but should -ENODEV be added to the
+kernel-doc "Return values" lists in net/handshake/tlshd.c?
+
+When ta_owner is set and that module is already being unloaded,
+try_module_get() fails and this new errno is returned by all five exported
+functions:
+
+  tls_client_hello_anon()
+  tls_client_hello_x509()
+  tls_client_hello_psk()
+  tls_server_hello_x509()
+  tls_server_hello_psk()
+
+None of their lists mention it, and the handshake_req_submit() kernel-doc
+doesn't cover it either.
+
+> +		}
+> +		treq->th_owner = args->ta_owner;
+> +	}
+> +
+> +	return handshake_req_submit(args->ta_sock, req, flags);
+> +}
+
+[ ... ]
+
 -- 
-2.39.5
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179828528297.375.18240648583500908070.nvmet-tcp-tls-teardown-v2-0%40b4
