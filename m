@@ -1,62 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798624636;
-	b=x6gMjsfbQntg1ZEeyq2xc8UKR93hSwi65M0LalL8der+jmdGyOglsQ85Rl6EqrBLawEp
-	 uElX4B+uDxIUNXJ0/Jwu/uk7weOQ1y8MMB2PPyb2BrRDfQ9rl6trhfIBOyE/MPRv10cTT
-	 lpPdx0z5IDTFr+2FqNZA22N6/WgnKGSDUmpOw0+PN7qhg/vBPFwCx7yCyhczudh5iS1vS
-	 y0aoKhC3ptKzb17YStiDiKCZ8Mg6/ka2QpBShjEUs+45uhZWSjl4tXVYegHDRXhm8Im7U
-	 JvNHaiMGwEsepZgJvUmbf8yFWB6PkkJwBjYdQsfdxHU0CgObvIbv66FWZUjECPmVERg==
+	t=1798624735;
+	b=4o75LiVpXuOljIZzPCDhrfY3Xolg+TvzO/2aS811o5R5Gs+NAXNEl2qHM23TAr23oxLL
+	 2XCnv9D0a3xfQ61D93bot5lx0/1fRBo31auVy96ERkiE+YwadYNRlvopShGaONZwFqvYW
+	 kDZ1qZRlJNtJZFX4khIszv9uZiAQS7R2YpYkn7seGlRAyDE91aqZwE6kiwYFEt05IeTsN
+	 0xGv/HRFkklyMtVVh/V1xEzwYZ2pmqGslIPaAr+QXk2YEtLanxTb9oqqNxHUjs9tP2GHE
+	 S/oZMFbPYPx8jPXb4jD+S5HZBmGD4b4cAx8YwcANmHxxomGzyR2R3Du1kYSXnJ8kBVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798624636;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=yRiJXFTtJ4Oqckip18EgIt93bsiLNqkALTzLGyMLgsk=;
-	b=Mf9qZ7HB0l7MUfiQqb5bSFxnn/hjNBvbmmwJqZUmNIgyMPjdEcMLUmm9VXKyFlNTZSVu
-	 o7CgyHRJI9Ak4E2wN7nQ9EmkVZc8rg4flcY2EyYlZbQASiQmMT0CawlfmX87DPxC8a/L4
-	 5vjH03TtQRfpu6WO4zESwl/Fb1AR34lajCc2s0+u4hj3prlK7+CizObGGexo4Zquwhq3I
-	 NPq11Q9MqO4kKqTAgU1hHGD14jryo33PHm1aXUBnnLZIXnXBOkxj7TI9zQfnCX7P2YOJI
-	 /dWP/G0F1V4t9EolHVnx8LBbjWjxuzFkfRhfiUN3jY+J0I0rYM3z/jT/J0osGg8rfJg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798624735;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=hcNXY02yen+nlOTok8XxDOSopRtFcSI8zue/2ndAKy0=;
+	b=eESMlOOxFS8TTXTcCCNaMcFnwSswqjAK0LFZVCxV21yJrqwOKMvApdtm4Wxi7DwLkAkq
+	 hvFl0Kyb6hX/OCdPoTx+xYs0WYBxXZc3AnZR6LmxlB2P1+F6TH13kVfAYnI1dx1VhvvFg
+	 qCN+HZDs07AR0enLNV2W3EMlTZ4ExKc37W3GbNUpwQz8SibMYch3XY+aV0tlZcx5/08tS
+	 pnY0ipmREc2e04zHuMFA7W2uoUF7cOuekHQIrvMc3b5ZRfW2AVPRqVjM/OOuOqr9L72bA
+	 32XFyLSyxszb0Qm1NmNq0TTl8VV6NPQUFxTaaXJvIvjXL/SBQmosy5ws86386PLEsVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=bxxCL1Jj;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dmarc=none header.from=mandelbit.com;
+	spf=pass smtp.mailfrom=mandelbit.com;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=aLEYhCqc;
+	arc=none smtp.remote-ip=195.10.208.42
+Received: from mout-b-112.mailbox.org (mout-b-112.mailbox.org [195.10.208.42])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C22B3606A6A0;
-	Wed, 30 Dec 2026 09:57:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C22B3606A6A0
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 353BE606A682;
+	Wed, 30 Dec 2026 09:58:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 353BE606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=bxxCL1Jj
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=yR
-	iJXFTtJ4Oqckip18EgIt93bsiLNqkALTzLGyMLgsk=; b=bxxCL1JjCWUqgMbW6C
-	ziyJQ9nsuAjtZg3a7OI9l7BUgt51DtkQSgeCm1ejOGYAtfWiO3SivnxitnWVjj5m
-	XpmNyRQoJmbeEmV4/rDmW1CIj7jbmz3GW7ZuTlaj2x+aLLzuJ2QDHJ13toXx9WNY
-	2HJar7qVFZ4fpYAa8iZ6jsTdY=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wD3H9Vd1TRrjJNfSA--.47830S11;
-	Wed, 30 Dec 2026 17:56:57 +0800 (CST)
-From: "Li Youhong" <dayou5941@163.com>
-To: song@kernel.org,
-	yukuai@fygo.io
-Cc: magiclinan@didiglobal.com,
-	xiao@kernel.org,
-	linux-raid@vger.kernel.org,
-	Li Youhong <liyouhong@kylinos.cn>,
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=aLEYhCqc
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-b-112.mailbox.org (Postfix) with ESMTPS id 4jzls02JWhz5ycj;
+	Wed, 30 Dec 2026 10:58:44 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
+	s=MBO0001; t=1798624724;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=hcNXY02yen+nlOTok8XxDOSopRtFcSI8zue/2ndAKy0=;
+	b=aLEYhCqc8lsi+bHeA4fkYE0Deir9gKVTbnLa6GMAvZDvOI76A36MZKfzRBUZXBlKop9NvO
+	bzVdzq8xmztSpD12TBbFLT5iXuFls0+Q1tz4wXLCHYTbS6REVkibEYytPMFcK4qRpAdKEP
+	fCYLkQO53b93Pl4GT10zCrwa0kLVvuwBSicO2/+Mt9yDUqqfWC9PSsq0TYnbKq2Z1gbiC9
+	gkzG7oFL3OYKWODQTiaQnYu6YdsQRCmBerb23cI2M9q6vvhPLf9peVUzysCkS1e4CK4Dah
+	Q4Ei8CAWdz3IYeHmsS3MsyGutX6fke6yFYeGId5dZCbXTfYlCXXWg9lc/8oeLA==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
+From: Ralf Lici <ralf@mandelbit.com>
+To: Myeonghun Pak <mhun512@gmail.com>
+Cc: netdev@vger.kernel.org,
+	dsahern@kernel.org,
+	idosch@nvidia.com,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	weiwan@google.com,
 	stable@vger.kernel.org
-Subject: [PATCH v5 9/14] md/raid1: fix deadlock between write IO and raid1d
-Date: Wed, 30 Dec 2026 17:56:38 +0800
-Message-Id: <20261230095643.801655-10-dayou5941@163.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261230095643.801655-1-dayou5941@163.com>
-References: <20261230095643.801655-1-dayou5941@163.com>
+Subject: Re: [PATCH net] ipv4: release fib_info cached routes after a grace period
+Date: Wed, 30 Dec 2026 10:58:34 +0100
+Message-ID: <20261230095834.250031-1-ralf@mandelbit.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261229222731.36451-1-mhun512@gmail.com>
+References: <20261229222731.36451-1-mhun512@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -67,109 +83,108 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3H9Vd1TRrjJNfSA--.47830S11
-X-Coremail-Antispam: 1Uf129KBjvJXoWxZw45Ww1rGw1xGr1kKF47CFg_yoW5KF15pw
-	40gF1UtFWUGryYqa1DAFWDC3WFvw47trW2yrWxWwnFvan3tF97Ka1rXryYgrnYkayfGrZ8
-	Z3WDCrW3Ca429F7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jI2NZUUUUU=
-X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC+Ql3Jms01Wl-yQAA30
+X-Rspamd-Queue-Id: 4jzls02JWhz5ycj
 
-From: Li Youhong <liyouhong@kylinos.cn>
+On Tue, 29 Dec 2026 17:27:31 -0500, Myeonghun Pak <mhun512@gmail.com> wrote:
+> rt_fibinfo_free() and rt_fibinfo_free_cpus() release the routes cached
+> in nhc_rth_input, nhc_pcpu_rth_output and fnhe_rth_input/output with
+> dst_release_immediate(), which frees the rtable synchronously when the
+> fib_info held its last reference.
+>
+> However, these routes are not private to the fib_info: sockets also
+> cache them in sk->sk_rx_dst and sk->sk_dst_cache, where lockless readers
+> such as tcp_v4_early_demux(), udp_v4_early_demux() and sk_dst_get() use
+> them under rcu_read_lock() before, or without, taking a reference.
+>
+> The grace period that precedes free_fib_info_rcu() does not cover a
+> reader that entered its critical section later and found the route
+> through a socket. If the socket then drops its reference, this is not
+> the last one and starts no grace period, and the fib_info frees the
+> route under the reader:
+>
+>   CPU 0 (RCU callback)      CPU 1 (RX softirq)      CPU 2 (socket RX)
+>   --------------------      ------------------      -----------------
+>   free_fib_info_rcu()
+>                             rcu_read_lock()
+>                             tcp_v4_early_demux()
+>                               dst = rcu_dereference(
+>                                       sk->sk_rx_dst)
+>                                                     tcp_v4_do_rcv()
+>                                                       RCU_INIT_POINTER(
+>                                                         sk->sk_rx_dst,
+>                                                         NULL)
+>                                                       dst_release(dst)
+>                                                         // 2->1, no GP
+>     rt_fibinfo_free()
+>       dst_release_immediate()
+>         // 1->0, immediate
+>         // dst_destroy() ->
+>         // kmem_cache_free()
+>                               dst->ops->family // UAF
+>                               dst_check(dst, 0) // UAF
+>
+> This mirrors the shared-route lifetime issue recently fixed for xfrm
+> bundles in commit f74c11a5edc9 ("net: dst: release a bundle's route
+> child after a grace period"), whereas IPv6 fib6_nh_release_dsts()
+> already uses dst_release().
+>
+> Use dst_release() in both functions instead, so that the routes are
+> freed only after a grace period of their own.
 
-Commit 88ed59c4cc6c ("md/raid1: factor out helper to handle blocked rdev
-from raid1_write_request()") factors out wait_blocked_rdev() from
-raid1_write_request(), however, allow_barrier() and wait_barrier() are
-dropped while waiting for the blocked rdev.
+The reasoning and the interleaving make sense and the code LGTM.
 
-Hence, write IO will hold the reference of conf->nr_pending while
-waiting for the blocked rdev to be unblocked:
+> Found by fuzzing and confirmed by code inspection. The KASAN report
+> below is from a separate reproducer, in which two CPUs send on one
+> connected UDP socket while the route is replaced:
+>
+>   BUG: KASAN: slab-use-after-free in sk_dst_check+0x5f/0x230
+>   Write of size 4 at addr ffff8880111d4c40 by task python3/203
+>   Call Trace:
+>    sk_dst_check+0x5f/0x230
+>    udp_sendmsg+0xb44/0x1d90
+>    __sys_sendto+0x363/0x410
+>   Freed by task 0:
+>    kmem_cache_free+0x21c/0x420
+>    dst_destroy+0x204/0x330
+>    rt_fibinfo_free_cpus.part.0+0xbc/0x150
+>    fib_nh_common_release+0x96/0x250
+>    free_fib_info_rcu+0x147/0x300
+>    rcu_core+0x55f/0x1830
 
-	wait_barrier(conf, sector);
-	wait_blocked_rdev(mddev, bio);
+I checked whether ref-taking readers could fix the issue, but the KASAN
+trace above already answers it. sk_dst_get, for example, already takes
+one via rcu_dereference(sk->sk_dst_cache) followed by
+rcuref_get(&dst->__rcuref), but freeing the dst between those two lines
+turns rcuref_get itself into the 4-byte write UAF reported by KASAN.
 
-On the other hand, the blocked rdev is unblocked after kernel metadata
-records the fault or bad blocks. If raid1d is handling a read error at
-the same time, freeze_array() will wait for the count of
-conf->nr_pending to drop, and deadlock will be triggered:
+> The same happens on receive in udp_v4_early_demux(). The TCP
+> interleaving above is from code inspection and was not reproduced.
+>
+> The reproducer uses a loadable module to widen the race: a kprobe delays
+> the reader for 40 ms right after it loaded the cached route, and a
+> kthread on another CPU holds RCU read sections of 12 ms, which makes
+> grace periods longer.
+>
+> Without the patch, sk_dst_check() reports the use-after-free in 21 of
+> 250 rounds, and udp_v4_early_demux() crashes the kernel on the first
+> report. With the patch, 250 rounds of each run without a report.
+> fib_tests.sh and the pmtu_ipv4_exception test of pmtu.sh give the same
+> results with and without the patch. One VRF check in fib_tests.sh fails
+> on both kernels, and some of its cases could not run in the test setup,
+> which has no VRF support, socat or mausezahn.
+>
+> The reproducer and this changelog were written with AI assistance.
+>
+> Fixes: b838d5e1c5b6 ("ipv4: mark DST_NOGC and remove the operation of dst_free()")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Myeonghun Pak <mhun512@gmail.com>
 
-1) Write IO is waiting for the rdev to be unblocked, holding the
-   reference of conf->nr_pending;
-2) raid1d is waiting in freeze_array(), and can't update the
-   metadata.
+As an additional note, fib_nh_common_release is also reached from
+nexthop_free_rcu, through fib_nh_release and fib6_nh_release, so the fix
+covers routes using nexthop objects as well.
 
-Fix this problem by adding back allow_barrier() while waiting for the
-blocked rdev, so that raid1d can freeze the array and update the
-metadata to unblock the rdev.
+Reviewed-by: Ralf Lici <ralf@mandelbit.com>
 
-As the barrier is released while waiting for the blocked rdev, also
-handle the following two cases:
-
-- For a clustered array, the bio goes back to the area_resyncing()
-  check once the rdev is unblocked, since another node might start
-  resyncing the range of the bio while waiting.
-
-- wait_blocked_rdev() returns immediately after the wait, without
-  taking the barrier again. raid1_write_request() retries from the
-  beginning, which takes the barrier and reads conf->raid_disks again.
-
-Fixes: 88ed59c4cc6c ("md/raid1: factor out helper to handle blocked rdev from raid1_write_request()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Li Youhong <liyouhong@kylinos.cn>
----
- drivers/md/raid1.c | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/md/raid1.c b/drivers/md/raid1.c
-index 95f2d78e434e..1c52333a9e47 100644
---- a/drivers/md/raid1.c
-+++ b/drivers/md/raid1.c
-@@ -1405,13 +1405,13 @@ static void raid1_read_request(struct mddev *mddev, struct bio *bio,
- 	raid_end_bio_io(r1_bio);
- }
- 
--static void wait_blocked_rdev(struct mddev *mddev, struct bio *bio)
-+static bool wait_blocked_rdev(struct mddev *mddev, struct bio *bio,
-+			      sector_t sector)
- {
- 	struct r1conf *conf = mddev->private;
- 	int disks = conf->raid_disks * 2;
- 	int i;
- 
--retry:
- 	for (i = 0; i < disks; i++) {
- 		struct md_rdev *rdev = conf->mirrors[i].rdev;
- 
-@@ -1428,10 +1428,13 @@ static void wait_blocked_rdev(struct mddev *mddev, struct bio *bio)
- 			mddev_add_trace_msg(rdev->mddev, "raid1 wait rdev %d blocked",
- 					    rdev->raid_disk);
- 			atomic_inc(&rdev->nr_pending);
-+			allow_barrier(conf, sector);
- 			md_wait_for_blocked_rdev(rdev, rdev->mddev);
--			goto retry;
-+			return true;
- 		}
- 	}
-+
-+	return false;
- }
- 
- static void raid1_start_write_behind(struct mddev *mddev, struct r1bio *r1_bio,
-@@ -1471,6 +1474,7 @@ static bool raid1_write_request(struct mddev *mddev, struct bio *bio,
- 	bool is_discard = op_is_discard(bio->bi_opf);
- 	sector_t sector = bio->bi_iter.bi_sector;
- 
-+retry:
- 	if (mddev_is_clustered(mddev) &&
- 	    mddev->cluster_ops->area_resyncing(mddev, WRITE, sector,
- 					       bio_end_sector(bio))) {
-@@ -1487,7 +1491,8 @@ static bool raid1_write_request(struct mddev *mddev, struct bio *bio,
- 	 */
- 	wait_barrier(conf, sector);
- 
--	wait_blocked_rdev(mddev, bio);
-+	if (wait_blocked_rdev(mddev, bio, sector))
-+		goto retry;
- 
- 	r1_bio = alloc_r1bio(mddev, bio);
- 	r1_bio->sectors = max_sectors;
-
+-- 
+Ralf Lici
+Mandelbit Srl
