@@ -1,76 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.64
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798598013;
-	b=otYGX1RnJ7QVm2asg0B3Py6aMV14gyvDWPin0P7lCr6bSQ7K0QVIcVI/n8mZkSEaqhHa
-	 fVCvS1S6hmPTen+S32+qbaGRzsgyM5AcLRzSwPA1cBUcHYIa353pAmurrVZ/O6xaT/PAO
-	 suuyfDHtbzBetbCqljZjHANS4IpTTk57tLtIi3zsEjnrTs1fsCmQ02HR8nPiRozhabnFJ
-	 bqMNk4tQhThqCmjBuTzqfY/rvkTyfu6KIhCrktu8Qwa14Bau8zZ/z4mLgEBaAFVc1bk0b
-	 SiWeY/IEDiWueCmdZoFgp1vYo5moElsJME3wq10jpqZBnzq49Adi8TfPgze5JRSXg6g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798598013;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=+ntyppE5FpvSLmt9i1mCA4OufhYD4hMqy9ScjI0z3RQ=;
-	b=L5rX3WgW4Tj9yAld+Kh7R1O7IwwIj2cCRubNsqtrFl79W0K5lgygUOGvZZrFUmb/i/da
-	 O/KdFsnJk8lDb/saq4ZMMDAzTf4QaNZ3R6u4uFWdGtHWnSiSmzTVuZRTAYasHmqRrRD5H
-	 WPPkonsKK4cmwVBDqTz8oKIIPFLOe1122O61O7Xi+4Os5AW8TZWnENQVyPDzjcPrAJjRS
-	 g7jecV1aWZ63gaZGClS3YqT4dCx5flJd0rJ73dMu6neZeUQQyiHwkK/OTtiw4vTr2OrXG
-	 G+wGIfKG8CYq2xxv2RLGix1l0egr8XBikYxWZAVMmYzaQhllzSLHROsr7yRMD2dME/g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=lDBUEVYT;
-	arc=none smtp.remote-ip=162.62.57.64
-Received: from out162-62-57-64.mail.qq.com (out162-62-57-64.mail.qq.com [162.62.57.64])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.44
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798598245;
+	b=wQaaFkQcTCBtCSRhIxt5PO0bLyBj+i+qggVTPghxLuxz6ddCjpqryj/loCRt5SrPU+d3
+	 6jSYqpk9cKmSWRexUI1Jea1Z60NjLx373g2soIbwBrhZm7xm9cy2GfQXNN0kqPFDXCvO/
+	 pn5Ph41D4/bNJvsonWXPerWIQrUqQD66E6VqkBbZN7TrKuFC5CE5z9IijCFZIUmtMsvRA
+	 o+9ax8TVH5S80rNQwQf9zfvFwV8j0XwIrI9F7f1ERKnqCVrJr3R4r5iTLkxvYJ+an9ILW
+	 ZJiZs5LE69xX5AeAl4q6QxBxFBix65e5a+FvzA+doRqJi2yRrf7V9vjoFE3oxqROX/w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798598245;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=00Yad6UyC+L2EoAL+3RF/Tqi80Q4v9Bt3Q0CCWuk7P4=;
+	b=Naxs5iiSTFbb+fuIB+ve9vAV11aak6Y4sJ+LLZ1H4/kl1yEVFJ/Whzqm+OSgTrIk0lGd
+	 +80z92hYtil/IQJ85lczL1HFCovPQPgKyIpTSZ7CqFaD9OKQv7eaWGR5E+ZRwMc2IBkGH
+	 jaWjsbO6L7N7S7Szho9kz58UZgFlqkgWpqp/jBijlLcOemL7DPOm4pDTK/huET9OzyEi2
+	 zsw/do9qjEysd9Ug+7FeVdFy9QxOuXjYUkyslXE82fzSvg5NhkdZCQ4HomYt0aLvO1Sqd
+	 8ybjjxBKiIh/FyyAlHQi4ck7tqYXsogJdMI0lWH3NK1tQX1I0TB/7PZQPxavkiROQFA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uwitDaZl;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB921606A335;
-	Wed, 30 Dec 2026 02:33:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB921606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8390606A335
+	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 02:37:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8390606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=lDBUEVYT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1798598000; bh=+ntyppE5FpvSLmt9i1mCA4OufhYD4hMqy9ScjI0z3RQ=;
-	h=From:To:Cc:Subject:Date;
-	b=lDBUEVYTVe0VZtXyP2m6JZ0NaR8APpYSUJLfMYtRVCaJuLm5t32qb5jxyJ5+7amTi
-	 D719RQJcO22la+44O4mmZgH6mEF1Xma64H0WcFsNOcCQYk9mlUKKtWf3Gb/EIS3ug4
-	 YiGCcTnnF14P+lr3ZaXDJQFjaDGpLGH1/rVPuTXE=
-Received: from DESKTOP-6LNKCJL.localdomain ([2400:dd01:103a:4062::44a])
-	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
-	id 850A2629; Wed, 30 Dec 2026 10:33:16 +0800
-X-QQ-mid: xmsmtpt1798597996t0h1g62z2
-Message-ID: <tencent_EE4C85A7903C3C23DA508BF3E987FBA1AE06@qq.com>
-X-QQ-XMAILINFO: MbJWO7vLYgc1cV3FbS+XJ97Yb6/t9EYmS4Q1Cbn/rvjs8a4grGRxAfFANOwhGJ
-	 SB7gmMK28ivepwas17jOsgokyNEYlOpMovE/q6aO+QVOE/XC7/IdBCHgzPYMJztOL1SCnz1BVTlS
-	 TIi/R2WgOQe0bgDtMiQytrb3XT+JQuHVPATpmkulNbFQareN1cCvVMO8tynTdf3NujuQbOVPmyxs
-	 Zl2tY6LdmY8/v2S/cFyra+hSCJYsrlDQ9tNuYElNC2Udr/uDMKCeH3NtN/qPAvOu88bVviSPSrtj
-	 wn8p545t5wlDzqDjN3hck/wWx9BmMIKBDdSKqwuwhzfQH5VTabT42p8adZphD6Xoa9ZpaB08r+bs
-	 wzJwKQ6t+NipiKUBmvD+is8kmf0tuiONh3jZpOcmGY5HVlHfzo61i6pZWKWuHdxTXwmckQjkyCOf
-	 xXGbmu3qoK3SNyululkRocXPCUVCDUJG3Ed69ojfEuYgpPktZQ/qWA0J11IzN7cAr+bGSuJKM/sr
-	 SA9gINL7tCCrh3yu6bchubrSChpprzH83+rkgkrPbxrPbGCb/+oAiJ2ae29GG0Nu0LzVhgVCkibp
-	 LCcwsQ/Lcvt3kujdJaYFz+hketAi3c9nva1facia7xGNr7P+IUTxKgYj2ucmBqyc9NA2iXeyF8G0
-	 m/WZq3c8zumop68aUdWYw6wzR4yhenr/N0XP4Cnb6e1HVU2Jb1PpPHgTJRuZNogwuUCG6ktCG0JX
-	 Jwwa2Qj2gKBkUclfrSoKnjJkAtdEzDOIYjxvIuRXlF3RiW7QrA8RZq5B1vjkbZjdQ8liqxXk44ua
-	 RXagZ642KOVo+Pi+1EgmR66UqPlnaLHQZrDqWVrZYiPjLAk5ZT1U0fRkuasHP1EdoGU2DwsaGvzg
-	 jE0xN9Pv0pk/myKrZPo2YypbAZ7vzc3OUN8E9ZepSYRw1HFmcXYYfb9iQB14SP0ZkOON+RsFjNBx
-	 idNA0aZd1VBxXBmIeYpJhfMHRt04EBNaOYyq/OF1M7+7m/sLcpsGpnhb8BbXJ6Ln9nsreMa6s2Ko
-	 FKYHTTOVxu3XkxfIADiV0254tjy4RUX2p2ENv2WdOaCCM43ukTRKVuHEBBklw=
-X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
-From: Jingyi Sun <1045704958@qq.com>
-To: Alexander Viro <viro@zeniv.linux.org.uk>,
-	Christian Brauner <brauner@kernel.org>
-Cc: Jan Kara <jack@suse.cz>,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Jingyi Sun <1045704958@qq.com>
-Subject: [PATCH] fs/file: use !IS_ENABLED(CONFIG_64BIT) in alloc_fdtable()
-Date: Wed, 30 Dec 2026 10:33:10 +0800
-X-OQ-MSGID: <20261230023310.13858-1-1045704958@qq.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uwitDaZl
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4efc3dab70bso3696207f8f.3
+        for <stable@vger.kernel.org>; Tue, 29 Dec 2026 18:37:24 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798598243; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ScKv8Du2g4/Yr4SPood61uBPMos8s/OicCdnWtp5G5dIL8hwUPTXNZkGU+ZId8hHv9
+         ZbQeS26VpDGCyFQc/QieNXfq6IezVAPvmjyC3To8Ueu37qTMwZbde4E5D+zTvcZr/w01
+         er2rKG9WbhcnfiDeDWYNQX9YVhIWa5VtOalWVDlbDdpmf7Y6AymYgH5unbcxGmI9+hlb
+         IBJKr5djpdGfTdwmzK81+0J2m47CiUVtcnfj/LI15gYPn76NrNKUPl8OpxKgJZCpu0Ny
+         gPjYHx6CTbzHTPpH1WcOjRTYvZHhT0qXfXKlihDIXuE7J7/kmfdQtBl95y3n1eAiVWqN
+         Y5MA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=00Yad6UyC+L2EoAL+3RF/Tqi80Q4v9Bt3Q0CCWuk7P4=;
+        fh=cSqkhQ5Ieke++Ukp/07AVaWoPs5wmxISVKpva5G4dfM=;
+        b=DUAN05bN+o2NMvDBfio82uoiUlG3JLHPepyUtxWtZFafNnujQRFay/WrTHeac4O8f5
+         B3dXXloA/47kOgqRrT+rpdyoLg/j0dP2SVMS3cmLDip5udCpY5nQkWfO5XhAfjqRjJeq
+         NojDXZsOsJm7Yfy+mGqka/hFQgCDyOgTY7GVD8FHq084PEsn5JygC/YfCLLt7/QmHOBo
+         zw2hLCZ1rZ4B00KLIchKxxIcpRZvCHV6a9U61dJ2U2vBwDnYSd3ubf6+kolbPz/WSbCi
+         u1AVpUuJyh2Dr/XfaPpk588aay5Z+7l80inxmAQLsiOpt2yMLmOilFKyYymUfH6P85in
+         WF+g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798598243; x=1799203043; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=00Yad6UyC+L2EoAL+3RF/Tqi80Q4v9Bt3Q0CCWuk7P4=;
+        b=uwitDaZlnfizxqroGUoKYPftMeJYOZD7uWpJ6PfkEhVt3iPeTqAlBYW/Dc6yjhNewg
+         rgvS5djYUIjb7OndFdnUiS8IfUouJHbrGsSSYrSoEb7HVUneMCxCeFunay/A3W8hnpo7
+         tvZamoCisgucn+ajPl+d/OXS9V/VlUZIBS+n6nMVxT2bQ8jDmPHAG+AoOW6942eXcQ7Z
+         Ck+KKV9Vx18vH9vPtkiU8C0OSTLjMFlELlaEomqT8dRaUoJEz7dLd6JBaXFtlcCWV8db
+         VarCIoDL1UigjZ8dRE8IdSPx7NmY2iSDoextZtvAhFS+Xejhnk1Be2YYYsuK2NInXK1V
+         Smiw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798598243; x=1799203043;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=00Yad6UyC+L2EoAL+3RF/Tqi80Q4v9Bt3Q0CCWuk7P4=;
+        b=0itD3GRcSiCYvzMOZjLKFHzvVTrSQbTcqOKcPSeewNkW7D0UDMnPxaBOvMyYha9JfJ
+         n7Ca3jojthh9nVog2IdRi0C5n4wJla7B0PeyaWrnch4oYiTVuvR/ByWl7pYOfQCAMMFa
+         k2wGeP5DV/IgxQ4XJmuQxcx68Jxt2e+Qb6BWYCrdpGQi7xx8fmGK+0aGAaCKC0palQTk
+         IhNQeD5oLbkvGVuQf57DIP+uqby8+LXKvlPGu4kUE1qi3oxBeRHUJRVJkun3rQBJCH9M
+         yisDQGuIpkNbpddcBcwyVH3TfRbT+Q6tsvI17Y+d3Cl+4p03pXbPmjZ6+3jtpNBIAwlB
+         Fi0w==
+X-Forwarded-Encrypted: i=1; AL+hErEmjdRYZP16oM3ygyektGlm5U8yISgZEijauATBGcKmg7a0zHUPLnGsSfnQWo0Skzvy46iYjXo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH+BKhAm15LUyT8alItHTiWS3jogFsnXX2UmZInIWtR9QH6oWC4
+	csYfivyyQ2QEuIPdfdHu/jw8GO+m7Dn8SOUYuTRjyAhG2SJoZC7OJAsSucsFrMleSZcmZq3Q4ua
+	ZHnfP0sa7gt9BCpek8n28cW/m0HixXuc=
+X-Gm-Gg: AZFdTZc6W36i/bL6zFyj93AMCoRg9J5A9sYTGk5F2JyjBTAbzbD+qRHT52Mfl4vfpbc
+	qD1TFP5m9l5kE8hFUnmKG8ROaCUfrOcprLlqS2SHz078wyb4Xn3a1xGATZ0onpDi9SC9uDXzCZW
+	b7cD2R8avQmCmaJZjFwKcFVIcgdcIiSF/0gVM2AfKHaa2nr+zUNqPNfqQNDlI5en6JHMc2cADYg
+	IatpKJ1SivXm1Apq/8DPljJlIzn+adAgI0xUxi5LNXlZQuFDQeNc9vyj6lT68ujFQEtyax7TMiD
+	Ar5GH1r9L1zInbzXyuDyD7NImzQU7PVAd0nui6UhRRjAT8cfh+XZwfkdE2X2zMHIkgbcs8kknQu
+	bad+UHs9y77SmSnB0jiv+L40EV9noVfcOPKSPyCmizrcPUBts+S9GoAGN+s+KIagBZ7C4sibKwM
+	G6vUkrQm+I9R1EfO/Xm5Q=
+X-Received: by 2002:a05:6000:40de:b0:4ef:c287:d032 with SMTP id
+ ffacd0b85a97d-4effe7bd73cmr37883684f8f.28.1798598242894; Tue, 29 Dec 2026
+ 18:37:22 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -80,49 +104,67 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261217-batch4-work-v1-1-c79d6dcf4262@gmail.com> <20261228165453.1e4c3a61@kernel.org>
+In-Reply-To: <20261228165453.1e4c3a61@kernel.org>
+From: Poil Zero <poilandgginchi@gmail.com>
+Date: Wed, 30 Dec 2026 10:37:10 +0800
+X-Gm-Features: Aa3M54q1Aa9Dg8CW20NQiOWM_FTOSX2xsLxl97PvKL13_KGnepw_BaEPaqrQZPw
+Message-ID: <CAGdLfDc0LkayUpfe33QyCfzL2eGb-z7EOMWshXH4hQNxiL8BzA@mail.gmail.com>
+Subject: Re: [PATCH] net: phy: qt2025: request firmware before starting the MCU
+To: Jakub Kicinski <kuba@kernel.org>
+Cc: FUJITA Tomonori <fujita.tomonori@gmail.com>, Trevor Gross <tmgross@umich.edu>, 
+	Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, 
+	Russell King <linux@armlinux.org.uk>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Miguel Ojeda <ojeda@kernel.org>, 
+	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+	=?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+	Alice Ryhl <aliceryhl@google.com>, Danilo Krummrich <dakr@kernel.org>, 
+	Daniel Almeida <daniel.almeida@collabora.com>, Tamir Duberstein <tamird@kernel.org>, 
+	Alexandre Courbot <acourbot@nvidia.com>, =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+	Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>, 
+	Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, netdev@vger.kernel.org, 
+	rust-for-linux@vger.kernel.org, llvm@lists.linux.dev, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-alloc_fdtable() intends to enforce a minimum capacity of 256 slots
-(1 KiB fd array) on 32-bit architectures, skipping 64- and 128-slot
-allocations:
+Hi Jakub,
 
-	if (IS_ENABLED(CONFIG_32BIT) && slots_wanted < 256)
-		nr = 256;
+> Presumably it was running (boot code) already before we started
+> try to load the prod FW. Entirely unclear to me what you are fixing
+> exactly.
 
-However, CONFIG_32BIT is not a tree-wide Kconfig symbol -- it is only
-defined by five architectures (loongarch, mips, powerpc, riscv, and sh)
-and is not defined at all on 32-bit arm, x86 (i386), m68k, parisc,
-sparc32, or xtensa. In fact, fs/file.c is the only user of CONFIG_32BIT
-in core kernel code outside arch/.
+My concern is that the MCU is explicitly released from reset
+during probe(), but is not put back into reset if the firmware
+request fails.
 
-As a result, IS_ENABLED(CONFIG_32BIT) evaluates to 0 on 32-bit arm and
-x86_32, compiling out the nr = 256 floor and causing alloc_fdtable() to
-fall back to 64- and 128-slot allocations via roundup_pow_of_two().
+For example, when the firmware is missing:
 
-Use !IS_ENABLED(CONFIG_64BIT), which is defined consistently across all
-architectures, so the 256-slot minimum applies on every 32-bit
-architecture as documented.
+    phy_probe()
+      -> qt2025::probe()
+        -> Assert MCU reset
+        -> Configure registers
+        -> Release MCU reset
+        -> Request firmware (-ENOENT)
+      -> phy_device_reset(phydev, 1)
+        -> mdio_device_reset()
+          -> No reset GPIO or reset controller
+          -> Return without resetting the PHY
 
-Fixes: 1d3b4bec3ce5 ("alloc_fdtable(): change calling conventions.")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jingyi Sun <1045704958@qq.com>
----
- fs/file.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+The TN40xx driver does not appear to provide either reset
+resource for the QT2025. Therefore, the PHY core's error path
+does not appear to reset the MCU in this configuration.
 
-diff --git a/fs/file.c b/fs/file.c
-index 628ca07dc4b1..4a1e3333853f 100644
---- a/fs/file.c
-+++ b/fs/file.c
-@@ -180,7 +180,7 @@ static struct fdtable *alloc_fdtable(unsigned int slots_wanted)
- 	 * 3.  on 64bit don't skip anything, 1Kb fd array means 128 slots there
- 	 * and we are never going to be asked for 64 or less.
- 	 */
--	if (IS_ENABLED(CONFIG_32BIT) && slots_wanted < 256)
-+	if (!IS_ENABLED(CONFIG_64BIT) && slots_wanted < 256)
- 		nr = 256;
- 	else
- 		nr = roundup_pow_of_two(slots_wanted);
--- 
-2.43.0
+Moving the firmware request before the first register write
+avoids this situation regardless of the initial MCU state.
 
+> and you even CC stable so you apparently think this is a major
+> user-impacting bug? Please explain in the commit message.
+
+I haven't verified whether leaving the MCU in this state causes
+any user-visible issues. I shouldn't have included the stable
+tag without confirming that.
+
+Thanks for your feedback.
+
+Best regards,
+Shengqiang
