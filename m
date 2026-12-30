@@ -1,110 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798636635;
-	b=5kn+iGLJdHXNP5FxxZdTZF3tb09V+98ZrdYvmeTRLtNm3jC6QYap1zrlzgiv/gRvUdgI
-	 2GYIXXZc/UX8mFiswiS9unPbAEaxyG0yAXZUTfRY+jWWMAgpNTy4gFWP/TV6H7nQwDQnZ
-	 03+WYO7EnpzPWb5Q1XLn9ZcZaucBxv/be78xrFTX5IYfnVYrzDEIGQhtmFP9lxb7IWDZt
-	 YQDz2NAZIxXRdHC4K/qU8XQgXg03RiV4D9io+QL2AnQTcLVnpHVQPtOhu3chIvr5kNjEZ
-	 8Q7mJBypP1a1At9sOi0wNqyNiYlfiHPFv9WdYZiumAhNUrub2sDK2/fVVOsheJR8mww==
+	t=1798636690;
+	b=Xszghz+CAagQzRtwCI75ZlY/wDb6gTwiMH75mT5xFiXj/wXax+ZuehAj0w3U1nEK0Jgw
+	 M60Y+U0AN2zcAYbLK8z3Fz0MvmkWlSMXnu7cfgT4U/G9bh55F46/ujicrw7mHDCKMg8iA
+	 leAky71EQBssKtOYaqhEgggKDRgb7MVz9o6sGSMrSDw+asyh/r9z/Nbtu4/3wG8Es6LJf
+	 RDe7IqxCwYdJ8BEP3WhqE60EwCcDo3rEU+oozJdS15oKEXMcMui9CDyWgjoDD7w4/Z8RN
+	 BRROgTDNixWuxf3bXxmIqwWO79PODaU8bxNwY4DgN6SmkIHYIRBdO5CFu8oE9Y2Lj6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798636635;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=L3dqlobB2ImqqLzu2AnM20Su5ZFOwTGRLDhlUm/4a8c=;
-	b=o9VDCdf7perw7EvQjH62+tqKgkE8qgDcUzQDNAOzPsHAvNsQgQg3IOvDJtAIzldtoZe4
-	 CREgnEhbh7Sv+wx/UNfJxetDWCjvz/fTZc+uf59NJxSu0EyvnRqcWBeEgva8EfCzvgPMh
-	 gsaauA9919wrHpzi7+IUjXtllMr164+nLK7B8r5odt7CGd2EC+nd2ngpNFTOYFv5Wfyhi
-	 MB9DOp9eVg/KnIqwIdY8516zVkyBSQELA0C22ubfc4oGXA5X1TxP4q0c0NGmBL/kBjyyM
-	 IANWHrTMRpYlcc5bhtouiZ7kzhYtZxBU0CDWn09I4bJyFocCyyF9pfzjo4drit+pK1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798636690;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=L91SgZ4bHBlpaDPGjeIjAGVfJqsBCECFvOp360dF3ts=;
+	b=k44GZhKwE9Gj0uLLU/BnYQdPfTSRpXAXWOaepxRnpU3JkJhGG5o9vPizolSaEIyYbrcE
+	 ZfcUCMNZOIot7OCVzY2Xy7flmh/ou+ji1Gc2zqalhVGum072o22VAdigvv9/2XRR1yNr4
+	 LqNMva8kG4wBBjcV+7c9eJKlodFFCHoYpddxItw2hbYUc/F4O90eKI2GKn4qpdup5nRXt
+	 Y4ZrsQBa/F6It8/CegXsbUmbNciFOSBiJjBfNTurZIUuoJ5oemnhR1wTgCawS/C0vhyW2
+	 F0M/mWohZ2Fq1WWPJPdo2m7N+tk9QOcGFRjW9/jtj4G93AxcLn71qqv7Zb2jGwRSZRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ExmWCQEB;
-	arc=none smtp.remote-ip=209.85.216.51
-Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="HM/X7q8B";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E393606A682
-	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 13:17:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E393606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02490606A688;
+	Wed, 30 Dec 2026 13:18:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ExmWCQEB
-Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3bcb13eb3a3so1078956a91.0
-        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 05:17:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798636634; x=1799241434; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=L3dqlobB2ImqqLzu2AnM20Su5ZFOwTGRLDhlUm/4a8c=;
-        b=ExmWCQEBXh0ezbwGgwG79+f0yKMpO65ECsEgLg1CX2T0B57fTU1pJtWKi6mQTfZehu
-         m6oG8eEMX1Lt4vbHIbK1l/jx36SLhnbrDj+NAy9gd/KA/m1uPPCqOGS25iS/Bh2IFjJ3
-         8EuEvWMCIjKH1XkgFrCypuqQje2CVdLaCrpZPlPPxE7qJ5tGH8FaNwg5iAaQQ9ZZmAiV
-         WOSe8HzlfEBgNYCKpqfrvNtivcnQ6nNXWLLmSgf9DSxl5N6p6wQSK1U5umZQz0RFEt7B
-         sb710ZM+EplFm0Ku5KFaEdhlpC11fq/ToTl67Bj5GjWE7YZsnGGTiMh50rm0+4TUQ4eI
-         nuig==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798636634; x=1799241434;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=L3dqlobB2ImqqLzu2AnM20Su5ZFOwTGRLDhlUm/4a8c=;
-        b=HCBHsMl117EN+fXzRwVBe2cBj2CQ2JrC6ZTPXP98XVv1sR57YWkBI5ysYKpwmKd3Dt
-         bf0MMnYeNn8canmDpPN4DUB/ScEvzScnmDFsudC0kXSevr/uXIWLrHnzgK7gALTTRvg6
-         gGirdMd1atXPDn9ES4RTNdbaMSeFzhbbeOdzu2wMz/2gSrpSUAYViWDvbRfM3rh5jueF
-         BsUomX3EOWISUyNt91HW2kA4F80o4ILv2LS19lqHQSbdSBIVE6VV89gbSAXLlNmVioam
-         EkfE2WUWGMavCVzDPqnYOetxp/v/39upno5S7XXc2prHfRwL1e8bjjV8pTVqMbXrpjbU
-         4Cfg==
-X-Forwarded-Encrypted: i=1; AL+hErE5iDgQKKHWKJPcvZsgX1mlXILKM+5+4Tr9zTEB8S08byT1Em8RCEuyRxkksuOMFnApdU9V46I=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGesi6po3QaUZhFGngTmaHEZZ+eD0Mmq+7E/IJxccVFeP37bRyn
-	TjFd4zfaGQUQarAumUVwgZC/KHAo/1QBq6x9ALCWyigvoIMQYDAFPxv7
-X-Gm-Gg: AZFdTZdikdqsChgQFpod0sHHQMjo0mmrLIZsq/R8UT38MTg4xKziR7VxxmM0ZFEOt+/
-	A4Lia2B1GhR+V1go3mEygVS++tOSWSz8MHoUPNFD4Gowp7Qe6fWsPqHvQKgPpsSl6MwgkDxSPAb
-	cFu9pt3zQiXMMMOqoYDUbhAm7GRCTaPcu1Eg57js749guSnUfz44PoLxg22o0ukqrKGNnFPamHn
-	Q3LDlmjLyRUWkKooYJKDgELkoLT33nUoVShcKolUTD2wK7kKFXcn4rlXlALJT83q3vrVrmZwIQZ
-	fhZN0oz2ZHRnAojhqAssqoY+R5wtm+8IzDUissdPEtnvAbUVbGzttSAf10BCegQGxf9QTmPdeOr
-	Hbd7daAkC9ptgfw69nBPbvAMKUVi7otryjzHDTABnXqQpUylwfcT+ghXP0aEKNQ35r7YVeFszxl
-	gas3VZ5NDpt19GVZHEpc4qDwNkPTX9RYFA8Y03hIHqzHXFNoPpeHHqKXJB+3TkPfx21GYcsHKgI
-	BenCfjhgjRbnDsMQRt2ABz0+dBbXdMb+/YZDUdLoKjVgaUBt4w7Ie+lDrrNiIYPkRcgXOod7lot
-	9G5kE2k82zQoFQ3U36FQB6/A9PMsycWUGcw1ml7MkMAh/RoVSbeS4w74Ql9+WW9maK+ln4jSdXn
-	uWum9Xbg5
-X-Received: by 2002:a17:90b:4c90:b0:3b9:c2b0:864f with SMTP id 98e67ed59e1d1-3bbbb7c8b8amr23324954a91.51.1798636634502;
-        Wed, 30 Dec 2026 05:17:14 -0800 (PST)
-Received: from localhost ([47.82.70.189])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbcb53e62asm25879573a91.0.2026.12.30.05.17.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 05:17:14 -0800 (PST)
-From: Guangshuo Li <lgs201920130244@gmail.com>
-To: marek.vasut@mailbox.org
-Cc: lpieralisi@kernel.org,
-	kwilczynski@kernel.org,
-	mani@kernel.org,
-	robh@kernel.org,
-	bhelgaas@google.com,
-	s-vadapalli@ti.com,
-	Frank.Li@nxp.com,
-	cassel@kernel.org,
-	dbgh9129@gmail.com,
-	kishon@kernel.org,
-	den@valinux.co.jp,
-	nm@ti.com,
-	linux-pci@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	dinghao.liu@sdu.edu.cn,
-	guoshanqing@sdu.edu.cn
-Subject: Re: [PATCH] PCI: keystone: deinitialize endpoint on remove
-Date: Wed, 30 Dec 2026 21:16:58 +0800
-Message-ID: <20261230131658.1745182-1-lgs201920130244@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <a3db8ebd-0a99-4436-821a-f12d353ea6fc@mailbox.org>
-References: <20260916080030.2960608-1-lgs201920130244@gmail.com> <736ff398-98fa-43bc-9771-1b0d4c2a591c@mailbox.org> <CANUHTR_AAKH13fRAwLY5wzMjhWuzwET=-359ZMNh0VU4tULrKg@mail.gmail.com> <a3db8ebd-0a99-4436-821a-f12d353ea6fc@mailbox.org>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HM/X7q8B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 20F561F000D9;
+	Wed, 30 Dec 2026 13:18:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1798636689;
+	bh=L91SgZ4bHBlpaDPGjeIjAGVfJqsBCECFvOp360dF3ts=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=HM/X7q8BH38bQvOVEsm8//hpAFfvssG4sXfBEnKo9qT5ZGhzdBh32k8nwm4uYFxaP
+	 rSBt/uJzpD5t1kZ3yVepmIJFjMoHHq32VPf03KoxOkqfiDCH0EclyJc8pZyB+/zRMD
+	 Tfm26Sdqiulu32pg57xdFiBdTFePTApLYyBQyWKw=
+Date: Wed, 30 Dec 2026 11:18:23 +0100
+From: Greg KH <gregkh@linuxfoundation.org>
+To: Ali Mohammadi Ruzbahani <security@ioarx.com>
+Cc: pablo@netfilter.org, fw@strlen.de, stable@vger.kernel.org, phil@nwl.cc,
+	netfilter-devel@vger.kernel.org, coreteam@netfilter.org,
+	hadis.karimipour@ucalgary.ca,
+	Ali Mohammadi Ruzbahani <ali@ruzbahani.com>
+Subject: Re: nf_tables: request to backport 1e3b9e1c77fe series to 6.18.y
+Message-ID: <2026123035-synopses-famine-8586@gregkh>
+References: <712EFB88-68B5-4B4C-B026-3DCA84C4B9E8@ioarx.com>
+ <2026123031-spill-baggage-950a@gregkh>
+ <6459AC40-F1FC-47C9-998E-CC9F51025B6F@ioarx.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -114,37 +57,32 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <6459AC40-F1FC-47C9-998E-CC9F51025B6F@ioarx.com>
 
-Hi Marek,
+A: http://en.wikipedia.org/wiki/Top_post
+Q: Were do I find info about this thing called top-posting?
+A: Because it messes up the order in which people normally read text.
+Q: Why is top-posting such a bad thing?
+A: Top-posting.
+Q: What is the most annoying thing in e-mail?
 
-On Mon, Sep 21, 2026 at 04:46:44PM +0200, Marek Vasut wrote:
-> >> Could you maybe cache the mode in struct keystone_pcie {} instead ?
-> >>
-> >>> +     if (data->mode == DW_PCIE_EP_TYPE) {
-> >>> +             pci_epc_deinit_notify(pci->ep.epc);
-> >>> +             dw_pcie_ep_deinit(&pci->ep);
-> >>
-> >> Would it make sense to make dw_pcie_ep_deinit() call
-> >> pci_epc_deinit_notify() , to avoid duplication in controller drivers ?
+A: No.
+Q: Should I include quotations after my reply?
 
-While checking all callers of dw_pcie_ep_deinit() for v2, I found two
-issues with moving pci_epc_deinit_notify() inside dw_pcie_ep_deinit():
+http://daringfireball.net/2007/07/on_top
 
-1. dw_pcie_ep_deinit() is called on probe error paths (such as
-   err_ep_init in pci-keystone) before pci_epc_init_notify() runs, and
-   on PERST#-driven controllers (such as pcie-tegra194) where
-   pci_epc_init_notify() is deferred until PERST# deassertion, whereas
-   pci_epc_deinit_notify() invokes epc_deinit unconditionally without
-   checking epc->init_complete.
-2. pcie-qcom-ep and pcie-stm32-ep already call pci_epc_deinit_notify()
-   explicitly before dw_pcie_ep_deinit(), so calling it inside
-   dw_pcie_ep_deinit() as well would notify EPF drivers twice.
+On Wed, Dec 30, 2026 at 03:10:37AM -0600, Ali Mohammadi Ruzbahani wrote:
+> Thanks for getting back to me.
+> We have no specific technical constraints preventing us from moving to 7.3.y, and upgrading is certainly an option for us. Our motivation for requesting the backport was that the rbtree interval set issue appears to be a regression introduced within the 6.18.y series itself, starting with 6.18.14 (commit 36ed9b6e3961).
 
-For v2 I cached mode in struct keystone_pcie as suggested and kept the
-explicit pci_epc_deinit_notify() call in ks_pcie_remove() to match
-pcie-qcom-ep and pcie-stm32-ep.
+That this is a regression fix was not obvious, sorry.
 
-Thanks,
-Guangshuo
+Submit these, as a tested and signed-off-by backported set of patches,
+and let the maintainer review them that way, making it easier for
+everyone involved.
+
+thanks,
+
+greg k-h
