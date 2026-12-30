@@ -1,97 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798612088;
-	b=xBXO7AUDfpxZqvCwwah34ml3st27J+PKSS7Mf/cudPdkwIMMRVHJ1zE+B4sJWBkAlvGL
-	 dLJ3gDfiFwl4E/0iefuFAlIv5L7P5ck476nvpbhZbvm81MgsCcIKKF+P1YpJxradqQk5C
-	 d47FMGWvaa4PfR50fR3zgN8e1EMofO6lXcX3aiNl0Kfj+qEtEbfHXi+nEpTe7YAjSiTbU
-	 SPR+lPAIBDi8pl21EMjmmCYv4FLDG5VilkmM2xiVyx9PSamyWzdPRo195siVzr7ajjuUt
-	 BZkMMRFleUfORv8SxwIpADw0CNYYN0HdZ0OYD6xDe9LNMuBhuRg2RjlVw8abrcWZQ2g==
+	t=1798612121;
+	b=lSmJZrJ6777hESs0xvJ7VvfbHk+F8rG5rx/DKjBguOMgQcSYWGwSI/ZBDxd/NaUZFgXZ
+	 KHw4h7DS+P1FW/MBUvRw1hYDKWoUIiJP7cuSmI10sDSaWx64QRfLJFvC/DXIlSXSHUtu8
+	 R1XkteTMyQ2t98hEFwjaFXd2c2hxmyFshKjE+y+C1qn8akYeWDUw8qIavyUsgZ6MEY4QL
+	 8q4liD16C6zYO3LDikYvqjRS3B9Mc4K1gb9j5WRH3a2Lw1pz9K36aF2WGfGOVPV1B/dQc
+	 LDGeL+Dr5bWuRrdEGe1UPoG2k4Aht7diUjWA8hAniVp2baNoim4YgPEuQQUZILM5FQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798612088;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798612121;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Cw1Xl7nXwwS+3I0Qx+INg+TU7rKgdOkKi5l4/zg9ilE=;
-	b=cGoC2VYaWa8qhGwoyYd8vx0pLFBwrXfcsW+MOncqOmM7hliZC4XU9/LKlfga81UAInwl
-	 HztPAL8gEuU2j5nVfKKSmdLOQfE1svwDKYv9uWJpUOsdGd5Y4rzd0LWaH4ENzBz9Azrl+
-	 UsovHU9GO+qliaYNOAXBfJ3Yy+K+wRuymuliiYnRrJV9ERiO8lmxBtmEUcBC/BR2iViIP
-	 fOn7Y3F9u6nMrqSxXXomGsbQsP74ShzRvoyA4951Z17aQwkvFbFECWlqJF0D0pMk2qvPm
-	 o+3n1JcucSgNqam198P2Pv0XNihF9f1UWLpgcv/lS9B2cbpUr5i3gbb36+gYhctlzTg==
+	bh=g3coiQqBFYIrOMw1AasdT3MiJ8nWiKgh4uuUdeDh1HM=;
+	b=x7OZWdMyv/fQi1/V2yUNm1SBot2AZdw2i0JW4aQMZ6Q6lqQNBWfOG+3mRuNCBBrIMQkK
+	 VKMTDmYWU48IrwFeCnuU6ZytGH6eukKJYTfhwV2w5yCa4OiGTn04pvZbjWJA7XDbuzYgK
+	 0jGrudEiNrb9zZWE1l/5tb8HrluDq9prfKpuL5Yw9kyuBY/Ez8/sMIElQ89D4Rg7outJG
+	 1aXLeWdUfn5Uz/xw4dVLrFuWVueGeZsInk1z4Oke8yMsEvkG8O1CUKuMfy6cNEHX84iFP
+	 NsQtIK5HiOFJoimyshh/wgP6FPuD1Ay8/CS3337u9PwT6l0Sx93PeU6YnVJBG84pU1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="myPsUm/Z";
-	arc=none smtp.remote-ip=209.85.216.50
-Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oUr+6m6t;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29E5A606A683
-	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 06:28:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29E5A606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E543606A335
+	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 06:28:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E543606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=myPsUm/Z
-Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3b9515fb1b8so4284873a91.3
-        for <stable@vger.kernel.org>; Tue, 29 Dec 2026 22:28:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oUr+6m6t
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bf34cbec06so18317965e9.1
+        for <stable@vger.kernel.org>; Tue, 29 Dec 2026 22:28:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798612087; x=1799216887; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798612119; x=1799216919; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Cw1Xl7nXwwS+3I0Qx+INg+TU7rKgdOkKi5l4/zg9ilE=;
-        b=myPsUm/ZY7P8I8Es9XxM72pw3fbZcVT1mnFPSpLqxwQt2Rl+hAfVbErRneiNKmLleM
-         T3cO1UOBmhuocuIdUjNQERZIdWnqrGvZgqSgcbz/CN5WnFFbWbsFZM/n0sIGLHDiAo1S
-         rsQxMoMFMOv7c/5nbpCD9JBc9gZ7DzfWx4U6zG9nEaoe02M8ev9YqcwXonx42pEb7pm0
-         0vJuLs89H1C1lFloexGzBOYHP7bp+xRIbQkbWWB+s/b5npot9D+GtvHCG27PtqPwiwlp
-         suZBXogxRFaQ2+FcP9tcKjAVALtWZS7xquiASNuyyITayW8/sHhMIeiEIgKzsYSzC2yJ
-         qONw==
+        bh=g3coiQqBFYIrOMw1AasdT3MiJ8nWiKgh4uuUdeDh1HM=;
+        b=oUr+6m6tjlsEb5Nw6WT3n1U9wvyLoN//oek9QZ8MhvT0xipXx9AYC05Qcd7JTCSR3Y
+         /4eFUACW2uyDB8cxhcE8fJCJyP1O9aHdqFmHUxdSQNQgE2KsbbII5LH4+FTmf+c3IV2y
+         BW9FJOAEW17w64g410AReyDBn4hfps9wQMgeLd8IKSGNo1pQi3Y9oD7lqYvph6QvxNYY
+         w0hEswAWHC6yTXj5Pmir1CSPHM6Y6F+qcy6xiv4ex6uOr/f36oqiEY6aZfzFTq05kpNv
+         +Xv9f3zK8t+1oK3zrjUhuRxyG4KoeR+7rnVTp8iOq/8vaOj3T0/FXgA0iW3as8DTfO51
+         QhvA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798612087; x=1799216887;
+        d=1e100.net; s=20260707; t=1798612119; x=1799216919;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Cw1Xl7nXwwS+3I0Qx+INg+TU7rKgdOkKi5l4/zg9ilE=;
-        b=SqgBqtuATw4HEfFKwrZ3A3q6dxKeSxPhJ2qMxTzDvuOng3Q+GckPS2a61nWQveC9z6
-         80fITF3zPi/e9w3yvnKaf0lj4Sgjtq6D2PB3NNWgSoLZFPpPLqcigKZ6e7BEQhr1mUaC
-         T7IXxbnyFLrB8Z+ncwy4a1WqxCaFpwHMGH5ZAbZP4DjMz8gaXK71qMY2uFY2pjuLxDqQ
-         L0sv8AIfzb4TY4ZhabB04iIGHJ9xdo2/sIqSWUz6NVUT9nIshXLAhshAdv32/qI8PzKI
-         TfRivmWLKNuMWCL+uJplPNE7UnRsqErWEE+lExMn56ARgYd07DuAGekKOL1f1OO6uEkh
-         bYeg==
-X-Forwarded-Encrypted: i=1; AL+hErHvbAXmoLHsuIs8yuChKblDeJKUb2I7G2BJjOXIB6DcbNqZGVKt6U6jmX644PtDRG2R9ztak14=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH0APcX4MEE96HiJDT0Vtq1ah0OkbJRjcrKxzif+SKhhdsuNHPd
-	kzeFNQWeC0wgUk6E6MDwiDn/zR6sf1YHeP4SXgDAgER6o7smy8+h5QLg
-X-Gm-Gg: AZFdTZcAtpXMdbAdHr490+fSuPqLbbZXhFzXnWYMBJTbPjbwOntl73pAlVsqqh0xYIL
-	EOLF2I3mKkNMsU7swtDPBzk9c9fdvzG6kZR1Fd8upBcW833y5BvcG+zhUK9CAw/AWbs4a9wuoh2
-	qS9zMWeFNP4gHW64AFA/WPxIRvXRKDseaSeNX8O/PMD5tCoyR8uRxXWBl0kg0il4mfkMi05scWz
-	LILrVDBQc1s9+0tGQggKVyfi1Cu6N+EPdcbS057Vi0Z5jVvDazgGLAcd64P8nMwjXnGHehBE1Ne
-	VfjrAUgEhh+Nquf69Y61tOsm/hMMJCyRmWCzeIkezAOn2eEwNvv3arHp2X24FM9wLIQQ23671B7
-	jD3eNf/VIMePdi8iqsvEyqAa5AAxKocYgPHRmpXINQQuyoUiZgNCb06U4dlHLMckCLe3NdyWXN9
-	6GO6Jg+G5KvmRnd6yXBrZ62bBqfb2T6OsRgZ6e7voy8zD0wjeYTZ7rKhjfNIG/PMSBkAzE9AFTi
-	mxt5zoQohSTFBjaIIkeOdLHgdwLWy5cYyBwHPgv5r509Phk4VW2fWGJ/zCfpT6yqW52x8lmi7/H
-	cW8533LqPjZIKgBMj4HmRtrbXtdDb77/jyQ=
-X-Received: by 2002:a17:90b:4c42:b0:3bc:a1cd:2e8b with SMTP id 98e67ed59e1d1-3bca1cd30a6mr5118584a91.36.1798612087350;
-        Tue, 29 Dec 2026 22:28:07 -0800 (PST)
-Received: from dell ([82.117.226.23])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb815599a7sm49909511a91.5.2026.12.29.22.28.00
+        bh=g3coiQqBFYIrOMw1AasdT3MiJ8nWiKgh4uuUdeDh1HM=;
+        b=CiQFnlsLKTmVSMKaOZydZclQ256i3Ol6EGpkaJjWa0uGnvbmxSQ2oKMWAVH4F5aAdu
+         x7FkGA/t4Fn4t+IkniAQlnKw18iZ1XE6zcOGgEnkgfPQKBxqnaE2saT60CQLjBhdBN5Y
+         0CABm6qGPgo+Pb8dJbu/nenno3+7TyEBZuoNuV5O6Yky2wBLOBqPtq04tnU9HrimxpJ5
+         p/TB1wvIxYlA7fsLEp2C4g/nssQjzgDZIpQtMXOqSP5RLd8r4djQ6fdKo/Fcc/6Sb9lF
+         +339POWPm9vOlgJ5tH31W6augGEy1bb761VufaPeZsSj3oRdan+1I5YW5JAXmTMd6RQA
+         dp4A==
+X-Forwarded-Encrypted: i=1; AL+hErHVFTPAzdyxw0xKrMe/Ic1632lhxvh7eF+XjO8teuxfMOaN4XvP30eG9vPhLYHAJUK/y13lvv4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF247QoyGDSPx0FIwHPDPWDloRVAMW1vMWmQV8k+taLMFnPOU93
+	B0/2zH2qe+fYKenKNUfR8/qERgySj4PUZ6H5NNUx6QQwXT3qXGmA9qORLL3mFrlgZq0=
+X-Gm-Gg: AZFdTZdg3/p/QKIU+XOmgNrg5AF1g6dj2XbMZMsAniK36a/nvNpOnNlCcDVhR21jiFD
+	tYw/wI7JsbanDRdPyvIBnGxWMsmav9MFS6l4ezyipDdL2EiHb5JxQxEOUq5A4u2Kh+FmszhqFO1
+	kB+arLCOIce6mCJy8VFJZ/TNXlrHH6rBZBiAv41lYNLosTPAwS6XzAjdMeXpGB9wyRdfnt+FXKt
+	gHlbtCunpb6UVr7NcunuU+k2Mddxonnk6si3Xaw5wPEeNypSSyvPaJfbSW6UfVN+mDn8r9MTc1W
+	A6+gCHeOB/SEOVkTClwH/DP4hbIH96vSQtH81jdX3sF7evcxkLrhOh3LoIzDmAu2figXyRNQwhY
+	y/ZxBxgoeSWirwIhyQF1l9MuzDHceLwK5QuEuBMaw307EfWmWYHM/IM41icl+R3XG72xhiBSJi4
+	qmspG7o/AM6AFfKPu5U91oAB7ZJ7ULX/dDtfn8YVmdetEmnIQBYOdxWLwPzBKuM8FcsXIj/g0RL
+	b8W1FhOnkOuFpMaOnb0sNV/aBJO8VaEUiKV/SkQuwsIiAGRYKmdcytnc70mcqp4mrRSVX3WkhOT
+	HA6oCSCAU2D7XC/zyJCxxsO8zjIs4ulXdnqwUCflVKjAQ5MTpBGflRBXFtLx+FPYaIVvjKrwff8
+	/dhWKbGxjDCTO7nXLxiAO5Cbm
+X-Received: by 2002:a05:600c:4e0b:b0:4bd:9a29:3cee with SMTP id 5b1f17b1804b1-4bdcf8f1f22mr387494255e9.34.1798612118845;
+        Tue, 29 Dec 2026 22:28:38 -0800 (PST)
+Received: from raspberrypi.tail8df3e9.ts.net ([5.195.128.145])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f134463fdesm46299367f8f.18.2026.12.29.22.28.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 22:28:07 -0800 (PST)
-From: Yuansheng Yang <0xbeac@gmail.com>
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: David Lechner <dlechner@baylibre.com>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	linux-iio@vger.kernel.org,
+        Tue, 29 Dec 2026 22:28:38 -0800 (PST)
+From: Jizon S Arakka <asjizon@gmail.com>
+To: Neill Kapron <nkapron@google.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
+	Jizon S Arakka <asjizon@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH v4 2/2] iio: trigger: loop: fix use-after-free on configfs removal
-Date: Wed, 30 Dec 2026 14:27:49 +0800
-Message-ID: <20261230062749.1388607-3-0xbeac@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261230062749.1388607-1-0xbeac@gmail.com>
-References: <20261230062749.1388607-1-0xbeac@gmail.com>
+Subject: [PATCH v2] usb: gadget: f_midi: build the interface string table on the stack
+Date: Wed, 30 Dec 2026 10:28:29 +0400
+Message-Id: <20261230062829.46062-1-asjizon@gmail.com>
+X-Mailer: git-send-email 2.39.5
+In-Reply-To: <20261222074619.175142-1-asjizon@gmail.com>
+References: <20261222074619.175142-1-asjizon@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,153 +103,128 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Removing a loop trigger via configfs frees struct iio_loop_info in
-iio_loop_release() while the trigger is still referenced by an IIO
-device, and leaves any running loop kthread behind. Later disabling or
-re-enabling the buffer calls iio_loop_trigger_set_state(), dereferencing
-the freed iio_loop_info via iio_trigger_get_drvdata():
+f_midi_bind() stores the per-instance configfs interface_string into the
+file-global midi_string_defs[] table and passes that table to
+usb_gstrings_attach(), which copies the string pointer into the gadget's
+cdev->gstrings. The pointer is left in the global table after the instance
+is gone, and the global table is shared by every f_midi function.
 
-  BUG: KASAN: slab-use-after-free in iio_loop_trigger_set_state
-  Call Trace:
-   iio_loop_trigger_set_state
-   iio_trigger_detach_poll_func
-   iio_disable_buffers
-   __iio_update_buffers
-   enable_store
+Two problems follow.
 
-Serialize iio_loop_trigger_set_state() and iio_trig_loop_remove() with
-a mutex. In iio_trig_loop_remove(), stop any running kthread and clear
-the trigger's drvdata to NULL before calling iio_trigger_free(). In
-iio_loop_trigger_set_state(), return 0 on disable or -ENODEV on enable
-when drvdata is NULL, and avoid storing an ERR_PTR() in loop_trig->task
-if kthread_run() fails.
+1. Stale pointer. When a MIDI function with an interface_string is removed
+   (or the string is changed) and another MIDI function without one binds
+   later, the second function gets the stale pointer to the freed string.
+   The host reads it with the interface string descriptor:
 
-Fixes: bc2e1126eccb ("iio:trigger: Experimental kthread tight loop trigger (thread only)")
-Cc: stable@vger.kernel.org # prereq: 8fb20cdf9c86: iio: trigger: free hrtimer and loop triggers on configfs release
-Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
+     BUG: KASAN: slab-use-after-free in strlen+0xa0/0xa4
+     Read of size 1 at addr ffff000001921e80 by task swapper/1/0
+     Call trace:
+      strlen+0xa0/0xa4
+      usb_gadget_get_string+0xb4/0x2c4
+      composite_setup+0x46c/0x6b60
+      configfs_composite_setup+0xd0/0x11c
+      dummy_timer+0x13d0/0x2b68
+
+2. Shared-table race. gadget_bind_driver() drops udc_lock before calling
+   the gadget driver's bind(), so two gadgets binding on separate UDCs run
+   f_midi_bind() concurrently. Both write the one global table before
+   usb_gstrings_attach() copies it, so a function can advertise the other
+   one's string: a function with no interface_string shows a custom string,
+   or a configured function shows the default.
+
+f_midi2 already avoids this by building the string table on the stack in
+its bind function. Do the same here: drop the file-global midi_string_defs,
+midi_stringtab and midi_strings, and build equivalent tables as automatic
+variables in f_midi_bind() from this instance's interface_string (or the
+"MIDI function" default). usb_gstrings_attach() copies them, so they do not
+need to outlive the call. No shared state is mutated, which closes both the
+stale pointer and the race.
+
+This supersedes the previous fix that set the global pointer on every bind;
+that closed the stale-pointer case but still mutated the shared table.
+
+This was found by code review with an AI assistant (Claude). Both symptoms
+were reproduced in a QEMU arm64 guest with dummy_hcd (CONFIG_KASAN,
+dummy_hcd.num=2): the KASAN splat above from the stale pointer, and the
+cross-function string mix-up from two gadgets binding at once. With this
+patch each function always shows its own string and KASAN stays quiet.
+
+Fixes: 1c93738177d3 ("usb: gadget: f_midi: allow customizing the USB MIDI interface string through configfs")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jizon S Arakka <asjizon@gmail.com>
 ---
-Changes in v4:
-- Drop `if (loop_trig->task) return -EBUSY;` in
-  iio_loop_trigger_set_state(), now that patch 1/2 serializes pollfunc
-  attach and detach under trig->pool_lock.
-- Move `struct iio_loop_info *trig_info` inside scoped_guard() in
-  iio_trig_loop_remove() and drop the redundant NULL check on trig_info.
+v2:
+ - Rebuild the string table on the stack instead of writing the global
+   midi_string_defs pointer, so concurrent binds on separate UDCs no longer
+   share a table (raised by an automated review of v1).
+ - v1: https://lore.kernel.org/all/20261222074619.175142-1-asjizon@gmail.com/
+ drivers/usb/gadget/function/f_midi.c | 37 +++++++++++-----------------
+ 1 file changed, 15 insertions(+), 22 deletions(-)
 
-Changes in v3:
-- Fold the NULL checks on loop_trig into the existing if (state) / else
-  branches while keeping iio_trigger_get_drvdata(trig) inside
-  guard(mutex)(&iio_loop_lock) to avoid a TOCTOU UAF against concurrent
-  iio_trig_loop_remove() and iio_loop_release().
-- Move the AI-assistance note below the '---' line.
-- Annotate Cc: stable with prerequisite commit 8fb20cdf9c86 and rebase
-  onto mainline (which now includes 8fb20cdf9c86).
-
-Changes in v2:
-- Rewrite the commit message to be concise and document the ERR_PTR()
-  handling in iio_loop_trigger_set_state().
-- Trim the KASAN backtrace per Documentation/process/submitting-patches.rst.
-
-v3: https://lore.kernel.org/r/20261229095310.2922822-1-0xbeac@gmail.com
-v2: https://lore.kernel.org/r/20261203193202.550807-1-0xbeac@gmail.com
-v1: https://lore.kernel.org/r/20261202034718.2917551-1-0xbeac@gmail.com
-
-Related hrtimer trigger UAF report:
-  https://lore.kernel.org/lkml/20261201154946.904264-1-rongh7426@gmail.com/
-
-Gemini was used to assist with code path verification, QEMU KASAN
-reproduction, and drafting the initial patch; the final code and this
-changelog were reviewed and edited by me.
-
-Notes:
-  Compile-tested with `make W=1 drivers/iio/industrialio-trigger.o
-  drivers/iio/trigger/iio-trig-loop.o` (0 warnings). Verified 10/10
-  iterations of the configfs mkdir/bind/enable/rmdir/disable/re-enable
-  sequence plus concurrent two-consumer shared-trigger attach/detach
-  stress loops in an x86_64 KASAN + PROVE_LOCKING QEMU guest with 0
-  KASAN/lockdep/BUG/WARNING diagnostics.
-
- drivers/iio/trigger/iio-trig-loop.c | 40 ++++++++++++++++++++++++-----
- 1 file changed, 34 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/iio/trigger/iio-trig-loop.c b/drivers/iio/trigger/iio-trig-loop.c
-index e6bea96cc565..fabd6ded8f58 100644
---- a/drivers/iio/trigger/iio-trig-loop.c
-+++ b/drivers/iio/trigger/iio-trig-loop.c
-@@ -18,8 +18,10 @@
-  * element kfifo buffer.
-  */
+diff --git a/drivers/usb/gadget/function/f_midi.c b/drivers/usb/gadget/function/f_midi.c
+index 48cda3439..4dbb6f9c6 100644
+--- a/drivers/usb/gadget/function/f_midi.c
++++ b/drivers/usb/gadget/function/f_midi.c
+@@ -210,21 +210,6 @@ static struct usb_ms_endpoint_descriptor_16 ms_in_desc = {
  
-+#include <linux/cleanup.h>
- #include <linux/kernel.h>
- #include <linux/module.h>
-+#include <linux/mutex.h>
- #include <linux/platform_device.h>
- #include <linux/slab.h>
- #include <linux/irq_work.h>
-@@ -35,6 +37,12 @@ struct iio_loop_info {
- 	struct task_struct *task;
- };
+ #define STRING_FUNC_IDX			0
  
-+/*
-+ * Serializes set_trigger_state() and remove(): iio_loop_info may be freed on
-+ * configfs release while a consumer still holds a reference to iio_trigger.
-+ */
-+static DEFINE_MUTEX(iio_loop_lock);
-+
- static void iio_loop_release(struct config_item *item)
+-static struct usb_string midi_string_defs[] = {
+-	[STRING_FUNC_IDX].s = "MIDI function",
+-	{  } /* end of list */
+-};
+-
+-static struct usb_gadget_strings midi_stringtab = {
+-	.language	= 0x0409,	/* en-us */
+-	.strings	= midi_string_defs,
+-};
+-
+-static struct usb_gadget_strings *midi_strings[] = {
+-	&midi_stringtab,
+-	NULL,
+-};
+-
+ static inline struct usb_request *midi_alloc_ep_req(struct usb_ep *ep,
+ 						    unsigned length)
  {
- 	struct iio_sw_trigger *swt = to_iio_sw_trigger(item);
-@@ -66,18 +74,26 @@ static int iio_loop_thread(void *data)
+@@ -878,8 +863,21 @@ static int f_midi_bind(struct usb_configuration *c, struct usb_function *f)
+ 	struct usb_midi_out_jack_descriptor_1 jack_out_emb_desc[MAX_PORTS];
+ 	struct usb_composite_dev *cdev = c->cdev;
+ 	struct f_midi *midi = func_to_midi(f);
++	struct f_midi_opts *opts = container_of(f->fi, struct f_midi_opts,
++						func_inst);
++	struct usb_string string_defs[] = {
++		[STRING_FUNC_IDX].s = opts->interface_string ?: "MIDI function",
++		{  } /* end of list */
++	};
++	struct usb_gadget_strings stringtab = {
++		.language	= 0x0409,	/* en-us */
++		.strings	= string_defs,
++	};
++	struct usb_gadget_strings *strings[] = {
++		&stringtab,
++		NULL,
++	};
+ 	struct usb_string *us;
+-	struct f_midi_opts *opts;
+ 	int status, n, jack = 1, i = 0, endpoint_descriptor_index = 0;
  
- static int iio_loop_trigger_set_state(struct iio_trigger *trig, bool state)
- {
--	struct iio_loop_info *loop_trig = iio_trigger_get_drvdata(trig);
-+	struct iio_loop_info *loop_trig;
-+	struct task_struct *task;
-+
-+	guard(mutex)(&iio_loop_lock);
+ 	midi->gadget = cdev->gadget;
+@@ -887,13 +885,8 @@ static int f_midi_bind(struct usb_configuration *c, struct usb_function *f)
+ 	if (status < 0)
+ 		goto fail_register;
  
-+	loop_trig = iio_trigger_get_drvdata(trig);
- 	if (state) {
--		loop_trig->task = kthread_run(iio_loop_thread,
--					      trig, trig->name);
--		if (IS_ERR(loop_trig->task)) {
-+		if (!loop_trig)
-+			return -ENODEV;
-+
-+		task = kthread_run(iio_loop_thread, trig, trig->name);
-+		if (IS_ERR(task)) {
- 			dev_err(&trig->dev,
- 				"failed to create trigger loop thread\n");
--			return PTR_ERR(loop_trig->task);
-+			return PTR_ERR(task);
- 		}
--	} else {
-+		loop_trig->task = task;
-+	} else if (loop_trig && loop_trig->task) {
- 		kthread_stop(loop_trig->task);
-+		loop_trig->task = NULL;
- 	}
- 
- 	return 0;
-@@ -124,6 +140,18 @@ err_free_trig_info:
- static int iio_trig_loop_remove(struct iio_sw_trigger *swt)
- {
- 	iio_trigger_unregister(swt->trigger);
-+
-+	scoped_guard(mutex, &iio_loop_lock) {
-+		struct iio_loop_info *trig_info =
-+			iio_trigger_get_drvdata(swt->trigger);
-+
-+		if (trig_info->task) {
-+			kthread_stop(trig_info->task);
-+			trig_info->task = NULL;
-+		}
-+		iio_trigger_set_drvdata(swt->trigger, NULL);
-+	}
-+
- 	iio_trigger_free(swt->trigger);
- 
- 	return 0;
+-	opts = container_of(f->fi, struct f_midi_opts, func_inst);
+-	if (opts->interface_string)
+-		midi_string_defs[STRING_FUNC_IDX].s = opts->interface_string;
+-
+ 	/* maybe allocate device-global string ID */
+-	us = usb_gstrings_attach(c->cdev, midi_strings,
+-				 ARRAY_SIZE(midi_string_defs));
++	us = usb_gstrings_attach(c->cdev, strings, ARRAY_SIZE(string_defs));
+ 	if (IS_ERR(us)) {
+ 		status = PTR_ERR(us);
+ 		goto fail;
 -- 
-2.53.0
+2.39.5
+
