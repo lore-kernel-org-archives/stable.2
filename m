@@ -1,68 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.166
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798632596;
-	b=Cd1AL+nsnhfpEz3OMpBtb0NTBG97Z8fEiZeifW/G/XL42yUUmJSBa2bVestkIH/+V7E6
-	 53LP95eFuhTNIZqFnitNVv8O+7U7KIdFv5O0LzD3weg1BR8XIHaIaw9YZevC46ErY8jC9
-	 sOeIr/zdeR8G4gbhFOODgjsJDt0ABHOrZKl9OOhuFoH7EKNDBM6HfkKpYjFUjVHUKsyub
-	 +N0RTJYWEWPy0RPmY5B7nqWdMQTPSb+n5i1TYdKKm6932JPVdtRDcWhXNAd3wQJ378qnP
-	 MKepQ0YkffMwnV0IoWiBQgUhElAHtzRJkicgTnDRivEFs5oFpAnR+UWAT1lMYtY/9Hw==
+	t=1798632880;
+	b=YS7N4gse3+F+3zmfM38LaMuvoPYeSs82QecQBw76+JTm8pc29exL5cV2M1IVolEMKyAv
+	 EEGS0uEjCqKTuQUlk6DjsLt4OuWiksSR1rtPx+4AmECBZEmeZ02WQJ1h4mRp2zF4fTetu
+	 W0PsZo7MGMnJ324WhCeelHbTuz5AYEaoU2obQ+HFONPWG4nYzDAmUgRwyNR6wwH84sTVr
+	 nKh2eK2Qk7xJNBCpXIojTpdB9tvxlhkxCbn0qQkOWVMLRmc6DxKIwhyDBX+6xCwfqb3HF
+	 Zn0pPzpTlAA0H2cTibhAw/g6Mk709kimfdnfTehmBuycY+yf4gaw48wgfgNm9YZSkFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798632596;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=19f3BDBjwXkVNRFD6S1+sMJaMifErZVQNpeTdT/RtSs=;
-	b=yYT9GPzH49SyZzQ/qVYIU7v1BSP1GPxoRmOMIweQzqlrXzVVe7QrgNFHgOpWlvqkHS24
-	 mz82QRUNSCUkDlXshx9Pv6tqE8eBHbix9rl7nVS/rMaqVGJXwER6LGfv3Ro/XG8oT1sPn
-	 rg6LQHcAW0FXnerP5G4dq5AEcEXooT3ZF8ZMzSNoZ9SJ3yonRGwj97CNkmFh4IS1nB9v3
-	 SJfiAqx05ol8v3izEnDPvL/NKF/eFQE9G5xneQIjpYPx47Vg7yvMHF4G++JbVK32C1n2j
-	 fXcAVTT27V6+V5LZO8PzXdpIp3kgQI/G9khoMMg5+NvgyZaUFdn4Hxu97zaB3kax8Pw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798632880;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Received:Received:
+	 Received-SPF:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:X-PPP-Message-ID:
+	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Rspamd-Action:X-NC-CID;
+	bh=OzQfSHWOPbmUUTlEhlXexnL/+R8/2IxBC0wWTqzHLkc=;
+	b=hrw8c+rZJPxgkw+uagxviqvCIi/JBNTmUog1NzmS/ZI9STQV0aPcN5yuBXQvdhZViZ7a
+	 kg0wviIscwV1OC789H2/IgaJ7Ck/0IG+QvltcmEeSNG50h50zqK9CDNJyBHi7RfvzZjaF
+	 TIiMFf+K4SvUJYgYjZWLziT676MT0LirDMWid+wnYTDBhXAr/G4NLdaRsQ/ACDDT3Vf7p
+	 bB1q107ey7IhAnS/RdVRqvKXd1wi8EMlEU9wuTpa1XJY9aRZxD9dVxRj3HSfC+pqYsqW4
+	 NvUyd71o8a/lNt7MEftEQqIwS6HUyHHtuGDkaGhsghj5Vr62zHiSV3xU2abt0ew1JUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=anonq3Xp;
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	dmarc=none header.from=phwe.de;
+	spf=pass smtp.mailfrom=phwe.de;
+	dkim=pass header.d=phwe.de header.i=@phwe.de header.a=rsa-sha256 header.s=key2 header.b=jGSevcC2;
+	arc=none smtp.remote-ip=188.68.63.166
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.166])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2621606A31F;
-	Wed, 30 Dec 2026 12:09:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2621606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D069606A682;
+	Wed, 30 Dec 2026 12:14:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D069606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=phwe.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=phwe.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=anonq3Xp
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=19
-	f3BDBjwXkVNRFD6S1+sMJaMifErZVQNpeTdT/RtSs=; b=anonq3Xp8b6x0pv6yW
-	ka1SWRQn8HWPVE3nUNdc1c8RJCYBtPtK2fCqnSPfyVU4bQj7U/MMVAH0qwIYJFvn
-	b/4BxWejiV1jWkkrI/lWD0qjHpPl5UDh6U8KUbY3VtTDV47cXGXYJ1YHU3KqKTYM
-	btQUcZkiWe6knKKCVWpEL2cwY=
-Received: from ubuntu.. (unknown [])
-	by gzsmtp3 (Coremail) with SMTP id PigvCgCHpiT18zRrNikJPA--.60459S4;
-	Wed, 30 Dec 2026 20:07:29 +0800 (CST)
-From: Ma Ke <make_ruc2021@163.com>
-To: maddy@linux.ibm.com,
-	mpe@ellerman.id.au,
-	npiggin@gmail.com,
-	chleroy@kernel.org,
-	ritesh.list@gmail.com,
-	sshegde@linux.ibm.com,
-	peterhuewe@gmx.de,
-	jarkko@kernel.org,
-	jgg@ziepe.ca,
-	stefanb@linux.vnet.ibm.com,
-	jason.gunthorpe@obsidianresearch.com
-Cc: linuxppc-dev@lists.ozlabs.org,
-	linux-integrity@vger.kernel.org,
-	akpm@linux-foundation.org,
-	Ma Ke <make_ruc2021@163.com>,
+	dkim=pass (2048-bit key, unprotected) header.d=phwe.de header.i=@phwe.de header.a=rsa-sha256 header.s=key2 header.b=jGSevcC2
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=phwe.de; s=key2;
+	t=1798632872; bh=PBAgJB/wzY46hEBdhWlVlSsZNhdI+Dh6CburXorPb/E=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=jGSevcC2WhlmZShhKBLA/3vEyTxweNkldFLAKXpF9rU2AeDb0QNlNQCy1xul0V9c8
+	 kH3QWWQWuOw7QgedBHfXz0ltKy+B+Iulk+2UisF7tTbe69rBJbgyAsMxxQ6w+3NMLu
+	 x9EPg72TU4yIZYrc9W8+u25z6b8F8wg3d5+bMuxb9IoEDSpKprmona4CwpMSGlAO5F
+	 P4Og/7W3KCZHWcQyvn5vdwReGVbDDOcSowERYrLhp2d0igjqruzE6Mebi9cBBr+fVj
+	 brV0KGJZDBlTZwQkmyVjq6DpyouJjdDrBihH5497wURP9dbWNx0CbolDVi2TYti+2r
+	 6DjBgQbhB0bRg==
+Received: from mors-relay-8202.netcup.net (localhost [127.0.0.1])
+	by mors-relay-8202.netcup.net (Postfix) with ESMTPS id 4jzpsh2PX2z4NbC;
+	Wed, 30 Dec 2026 13:14:32 +0100 (CET)
+Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
+	by mors-relay-8202.netcup.net (Postfix) with ESMTPS id 4jzpsh1cRFz4NVH;
+	Wed, 30 Dec 2026 13:14:32 +0100 (CET)
+Received: from mxe95c.netcup.net (unknown [10.243.12.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jzpsg6zs5z8sYN;
+	Wed, 30 Dec 2026 13:14:31 +0100 (CET)
+Received: from mandalore (p5dd25616.dip0.t-ipconnect.de [93.210.86.22])
+	by mxe95c.netcup.net (Postfix) with ESMTPSA id 2DEBD8019D;
+	Wed, 30 Dec 2026 13:14:27 +0100 (CET)
+Authentication-Results: mxe95c;
+	spf=pass (sender IP is 93.210.86.22) smtp.mailfrom=kernel@phwe.de smtp.helo=mandalore
+Received-SPF: pass (mxe95c: connection is authenticated)
+From: Philipp Weber <kernel@phwe.de>
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>,
+	Sergey Ryazanov <ryazanov.s.a@gmail.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Johannes Berg <johannes@sipsolutions.net>,
+	HW He <hw.he@mediatek.com>,
+	Zhaoping Shu <zhaoping.shu@mediatek.com>,
+	Daniele Palmas <dnlplm@gmail.com>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v2] tpm: ibmvtpm: Fix IRQ and resource leaks on probe failure
-Date: Wed, 30 Dec 2026 20:07:15 +0800
-Message-ID: <20261230120715.1005297-1-make_ruc2021@163.com>
-X-Mailer: git-send-email 2.43.0
+Subject: [PATCH net 2/2] net: wwan: mhi_wwan_mbim: Fix use-after-free in
+ mhi_mbim_ul_callback()
+Date: Wed, 30 Dec 2026 13:14:11 +0100
+Message-ID: <20261230121416.623279-3-kernel@phwe.de>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261230121416.623279-1-kernel@phwe.de>
+References: <20261230121416.623279-1-kernel@phwe.de>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -73,97 +93,126 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PigvCgCHpiT18zRrNikJPA--.60459S4
-X-Coremail-Antispam: 1Uf129KBjvJXoWxXF1kXr45ZF1Duw4fGw18AFb_yoW5Ar4kpF
-	4vgF90yrW0qanYgrsIq3WkuF1xGFWIgrW0krW2kwnrZFn0kr4F9r18Ary2vF4UJrWkCF4k
-	W39YvF4fuFyDuF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pi8hLrUUUUU=
-X-CM-SenderInfo: 5pdnvshuxfjiisr6il2tof0z/xtbC1AElMGs09AGbowAA3S
+X-PPP-Message-ID: <179863286756.3060438.103591679698024939@mxe95c.netcup.net>
+X-Rspamd-Server: rspamd-worker-8402
+X-Rspamd-Queue-Id: 2DEBD8019D
+X-Rspamd-Action: no action
+X-NC-CID: IDKm6aRwDL5S02ZA0HqKLWpT1HQq0neNcOj56pmo9Q==
 
-tpm_ibmvtpm_probe() requests the VIO IRQ and stores ibmvtpm as the
-handler cookie. If probe fails after request_irq(), the error path
-jumps to init_irq_cleanup. This happens in vio_enable_interrupts(),
-the CRQ init/version/RTCE-size commands, or the CRQ response timeout.
-The cleanup frees CRQ memory and kfree()s ibmvtpm. It does not call
-free_irq(). The IRQ handler can then run with a dangling pointer.
-This causes a use-after-free. A failed tpm_chip_register() also
-returns without running any cleanup.
+mhi_mbim_ul_callback() gets the link from skb->dev, but the netdev may
+already be freed. Deleting a link doesn't wait for queued transfers, and
+mhi_mbim_dellink() can't cancel them, because all links share the channel:
 
-Route all post-request_irq failures through a new label. This includes
-tpm_chip_register() failure. The new label calls free_irq() before
-releasing the CRQ, DMA mapping, RTCE buffer and ibmvtpm. Keep the
-request_irq() failure path free of free_irq().
+  BUG: KASAN: slab-use-after-free in mhi_mbim_ul_callback+0xfa/0x190
+  Read of size 8 at addr ffff8880066d0018 by task init/1
+  [...]
+  Oops: general protection fault [...]
+  RIP: 0010:__netif_schedule+0x35/0x160
 
-Fixes: afb5abc262e9 ("tpm: two-phase chip management functions")
+Store the session ID in the skb and look up the link in the callback, as is
+done for received packets. mhi_mbim_dellink() removes the link from the
+hash and waits for a grace period before it unregisters the netdev, so the
+link can be used under rcu_read_lock().
+
+If a session ID is reused while transfers are still pending, their
+completions are counted on the new link. This matches the receive path,
+which also looks up the link by its session ID.
+
+A reference to the netdev would also work, but deleting a link would then
+have to wait for all pending transfers to complete.
+
+This was discovered by manual code inspection. It was reproduced in QEMU
+with KASAN and a simulated modem that still has three packets of a link
+when the link is deleted. With the fix, KASAN reports nothing, even if
+links are created, used and deleted in a loop. Transfers that complete
+before the link is deleted are still counted. Not tested with a real modem.
+The kernel selftests don't cover this driver.
+
+Fixes: 668205b9c9f9 ("net: wwan: mhi: fix memory leak in mhi_mbim_dellink")
 Cc: stable@vger.kernel.org
-Signed-off-by: Ma Ke <make_ruc2021@163.com>
+Signed-off-by: Philipp Weber <kernel@phwe.de>
 ---
-Changes in v2:
-- Drop the last sentence as suggested by Jarkko.
----
- drivers/char/tpm/tpm_ibmvtpm.c | 22 +++++++++++++++++-----
- 1 file changed, 17 insertions(+), 5 deletions(-)
+ drivers/net/wwan/mhi_wwan_mbim.c | 35 +++++++++++++++++++++++++++-----
+ 1 file changed, 30 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/char/tpm/tpm_ibmvtpm.c b/drivers/char/tpm/tpm_ibmvtpm.c
-index 98e0fea94b59..f0b6d573d5f3 100644
---- a/drivers/char/tpm/tpm_ibmvtpm.c
-+++ b/drivers/char/tpm/tpm_ibmvtpm.c
-@@ -662,7 +662,7 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_dev,
- 	rc = vio_enable_interrupts(vio_dev);
- 	if (rc) {
- 		dev_err(dev, "Error %d enabling interrupts\n", rc);
--		goto init_irq_cleanup;
-+		goto free_irq_cleanup;
+diff --git a/drivers/net/wwan/mhi_wwan_mbim.c b/drivers/net/wwan/mhi_wwan_mbim.c
+index 030428912746..60b89c751fed 100644
+--- a/drivers/net/wwan/mhi_wwan_mbim.c
++++ b/drivers/net/wwan/mhi_wwan_mbim.c
+@@ -81,6 +81,18 @@ struct mbim_tx_hdr {
+ 	struct usb_cdc_ncm_dpe16 dpe16[2];
+ } __packed;
+ 
++/* The link may be gone when the transfer completes, so don't use skb->dev */
++struct mhi_mbim_skb_cb {
++	unsigned int session;
++};
++
++static struct mhi_mbim_skb_cb *mhi_mbim_skb_cb(struct sk_buff *skb)
++{
++	BUILD_BUG_ON(sizeof(struct mhi_mbim_skb_cb) > sizeof(skb->cb));
++
++	return (struct mhi_mbim_skb_cb *)skb->cb;
++}
++
+ static struct mhi_mbim_link *mhi_mbim_get_link_rcu(struct mhi_mbim_context *mbim,
+ 						   unsigned int session)
+ {
+@@ -162,6 +174,8 @@ static netdev_tx_t mhi_mbim_ndo_xmit(struct sk_buff *skb, struct net_device *nde
+ 	if (unlikely(!skb))
+ 		goto exit_unlock;
+ 
++	mhi_mbim_skb_cb(skb)->session = link->session;
++
+ 	err = mhi_queue_skb(mbim->mdev, DMA_TO_DEVICE, skb, skb->len, MHI_EOT);
+ 
+ 	if (mhi_queue_is_full(mbim->mdev, DMA_TO_DEVICE))
+@@ -499,20 +513,27 @@ static void mhi_mbim_ul_callback(struct mhi_device *mhi_dev,
+ {
+ 	struct mhi_mbim_context *mbim = dev_get_drvdata(&mhi_dev->dev);
+ 	struct sk_buff *skb = mhi_res->buf_addr;
+-	struct net_device *ndev = skb->dev;
+-	struct mhi_mbim_link *link = wwan_netdev_drvpriv(ndev);
++	unsigned int session = mhi_mbim_skb_cb(skb)->session;
++	struct mhi_mbim_link *link;
+ 
+ 	/* Hardware has consumed the buffer, so free the skb (which is not
+ 	 * freed by the MHI stack) and perform accounting.
+ 	 */
+ 	dev_consume_skb_any(skb);
+ 
++	rcu_read_lock();
++
++	/* The link may have been deleted while this transfer was queued. */
++	link = mhi_mbim_get_link_rcu(mbim, session);
++	if (!link)
++		goto unlock;
++
+ 	u64_stats_update_begin(&link->tx_syncp);
+ 	if (unlikely(mhi_res->transaction_status)) {
+ 		/* MHI layer stopping/resetting the UL channel */
+ 		if (mhi_res->transaction_status == -ENOTCONN) {
+ 			u64_stats_update_end(&link->tx_syncp);
+-			return;
++			goto unlock;
+ 		}
+ 
+ 		u64_stats_inc(&link->tx_errors);
+@@ -522,8 +543,12 @@ static void mhi_mbim_ul_callback(struct mhi_device *mhi_dev,
  	}
+ 	u64_stats_update_end(&link->tx_syncp);
  
- 	init_waitqueue_head(&ibmvtpm->wq);
-@@ -675,15 +675,15 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_dev,
- 
- 	rc = ibmvtpm_crq_send_init(ibmvtpm);
- 	if (rc)
--		goto init_irq_cleanup;
-+		goto free_irq_cleanup;
- 
- 	rc = ibmvtpm_crq_get_version(ibmvtpm);
- 	if (rc)
--		goto init_irq_cleanup;
-+		goto free_irq_cleanup;
- 
- 	rc = ibmvtpm_crq_get_rtce_size(ibmvtpm);
- 	if (rc)
--		goto init_irq_cleanup;
-+		goto free_irq_cleanup;
- 
- 	if (!wait_event_timeout(ibmvtpm->crq_queue.wq,
- 				ibmvtpm->rtce_buf != NULL,
-@@ -697,7 +697,14 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_dev,
- 	if (!strcmp(id->compat, "IBM,vtpm20"))
- 		chip->flags |= TPM_CHIP_FLAG_TPM2;
- 
--	return tpm_chip_register(chip);
-+	rc = tpm_chip_register(chip);
-+	if (rc)
-+		goto free_irq_cleanup;
+-	if (netif_queue_stopped(ndev) && !mhi_queue_is_full(mbim->mdev, DMA_TO_DEVICE))
+-		netif_wake_queue(ndev);
++	if (netif_queue_stopped(link->ndev) &&
++	    !mhi_queue_is_full(mbim->mdev, DMA_TO_DEVICE))
++		netif_wake_queue(link->ndev);
 +
-+	return 0;
-+
-+free_irq_cleanup:
-+	free_irq(vio_dev->irq, ibmvtpm);
- init_irq_cleanup:
- 	do {
- 		rc1 = plpar_hcall_norets(H_FREE_CRQ, vio_dev->unit_address);
-@@ -707,6 +714,11 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_dev,
- 			 DMA_BIDIRECTIONAL);
- cleanup:
- 	if (ibmvtpm) {
-+		if (ibmvtpm->rtce_buf) {
-+			dma_unmap_single(dev, ibmvtpm->rtce_dma_handle,
-+					ibmvtpm->rtce_size, DMA_BIDIRECTIONAL);
-+			kfree(ibmvtpm->rtce_buf);
-+		}
- 		if (crq_q->crq_addr)
- 			free_page((unsigned long)crq_q->crq_addr);
- 		kfree(ibmvtpm);
++unlock:
++	rcu_read_unlock();
+ }
+ 
+ static int mhi_mbim_ndo_open(struct net_device *ndev)
 -- 
-2.43.0
+2.53.0
 
