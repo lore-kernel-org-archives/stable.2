@@ -1,59 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=219.143.121.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798594539;
-	b=eULk6kZcLb75+OGyUL2I4MEXPflaF+JB8FgPCqvP2HRRECD1cV9hKJZEFIvF29i9w8oT
-	 3w9kv36D/x1bNtZRq3IaxNdnkLYSydoHiHj9uOB/lTdDkkrXOszywjF4F8moE0TspETJq
-	 RyMKy/NoPNr6Qmlw3SqvcFFKyuwuD/MpkRex6uhHW2e+KDQ2BOGXJmGgqbsZSAblBFiIE
-	 DQf4/CDVlVBb97eaDedqCLDGIu8H9J9zMpUfp9SOdIhAs+cgh5a4IYuOFIQiunagW8M/W
-	 1rWAHhXnsBtx7xIT7pfLvezvbYEV9y2UBRY3hEBEn7Ba6cUnnN2QHT870nwALf7axfQ==
+	t=1798594565;
+	b=sTiTFihamDMnzVMgxxNL/WLoCjQG0u0AaXqmNrbRdZmrwmJ8qhYCIwlLeQ3WsvA4tsSq
+	 Z6KV0FMGfinBIwe/6CgVtLF5mflJScT0Uoz6kudybYSZ4qT9+/K42Grxgj6FklZQXLEug
+	 /MUnMDLbIo0QedT7bIwo55MbT4OtOm/Z2R0SMNXABzaD8IZ3DzFtV1y/4vNxPZ4GA8Weo
+	 xNP95XrBpIF2FtEIWjBtL86upui13RtHIGVBN+EJwCJB15pHoHauK2MRwGbXYzjag9WMO
+	 FMOKxngNySdGo3qqqmwN9YqrvIxEOq7WAzZswTY+3iz4OqPvDX/l8slJWICkW4jB0Vg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798594539;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:X-TLS:
-	 X-ENVELOPE-SENDER:X-SOURCE-IP:X-FangMail-Miltered:X-FangMail-Envelope:
-	 X-FangMail-Bounce-Flag:X-FangMail-Outinfo:X-CLEAN:Message-Id:
-	 X-Fangmail-Anti-Spam-Filtered:X-Fangmail-MID-QID;
-	bh=OWOb9htijAQkh4AiFgWTddr+/l9vxW/L9uRWIrMvA6Q=;
-	b=RARUxHGrzvjev489pXm5t1KDStWsNKr8BJBJL0ZIXTxw/XZpXxJdUpvjgLOSnocvpQLu
-	 g5qbY5+OXZ71gXJattFZxbSM+XjfgoKy6CHhEZGfoqcJzk5bbPUHJ25OfH44MgxAEFq9I
-	 YK0AArxdvpBJK8+PbZLChFrDpDB3rUpCzpfSlu8SVob/2/3AE+KjSoNUMDTujgh/DuSNv
-	 62KWEKqpiERaFBT1qASFBX6QiCwsz82TNEPgbC4cPMJhY2tc6dofh29PRCibayVdfEg8z
-	 7o4wwrjvVos+kZHiHG2LlidujYJYopY5D5pcdiQuYDBP13t067nH7VLr0oUe6vdwudw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798594565;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ICd27oemImcwTOrYf9MLKnIjhRyPvShf7PZP0PBZ+T4=;
+	b=qS6dcYL/Itc9ivtk+YW6TpdoRZ8ZcgFll3/sfKoUSx7eMgaeAhlZftP4Aq8YSrT1Tj5v
+	 p42Hczm++MAEVkhlu+5i10zEInPMYwAKb/fqNRwbJdKyRoHMvsuQObT7ugYWwcBKUhAUY
+	 4FRQ8Qm7rZLipHxxriyYpoGhWP63w0RxSDIqhoAHZT4qEAHh7bvkTt1ipImCaIkCJ2w1f
+	 DVCU+3P8b45Ckbp9SIQ7VVeHFntM++SFZNo3kGMiTEhLzW+BDq2bws5aWYmrHQJ3zV7Tb
+	 YCxo50m24VVoe0dWNYTj1O10cuu/UpkpBqKubdcl7N00qojmJh3q5x8i2mX31od0YQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=isoftstone.com;
-	spf=pass smtp.mailfrom=isoftstone.com;
-	arc=none smtp.remote-ip=219.143.121.9
-Received: from spam.isoftstone.com (smg.isoftstone.com [219.143.121.9])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=cCCwgzXZ;
+	arc=none smtp.remote-ip=91.218.175.135
+Received: from out-135.mta0.migadu.com (out-135.mta0.migadu.com [91.218.175.135])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98C48606A31F;
-	Wed, 30 Dec 2026 01:35:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98C48606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=isoftstone.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=isoftstone.com
-Received: from ldzh.. (unknown [221.226.109.28])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: dlzhangak@isoftstone.com)
-	by spam.isoftstone.com (FangMail) with ESMTPSA id 4jzXhN3fmlz3mXs;
-	Wed, 30 Dec 2026 09:35:32 +0800 (CST)
-From: Daolong Zhang <dlzhangak@isoftstone.com>
-To: Ilya Dryomov <idryomov@gmail.com>,
-	Alex Markuze <amarkuze@redhat.com>,
-	Xiubo Li <xiubo.li@clyso.com>,
-	Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: Peng Yong <ppyy@pubyun.com>,
-	ceph-devel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Daolong Zhang <dlzhangak@isoftstone.com>
-Subject: [PATCH v2] ceph: invalidate fscache on writeback failure
-Date: Wed, 30 Dec 2026 09:35:32 +0800
-X-Mailer: git-send-email 2.48.1
-In-Reply-To: <1798420715.6B31B8E9.005.4jyJPj6tq8z3jxQ@fangwg01>
-References: <1798420715.6B31B8E9.005.4jyJPj6tq8z3jxQ@fangwg01>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F89B606A31F
+	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 01:36:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F89B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=cCCwgzXZ
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=DXjzLkBVpQDAlu92OYqWwd3uRa+EYgEdi0BSz+ICUkc=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798594561; v=1; x=1799199361;
+ b=cCCwgzXZpeCBro3x1c2yVVW4EGRHH7BGFcIVTUsDQ9oWyEEW5GS+ct2bx5c2iqcz5VhRrlK/
+ MmbSxZ9UNpmahDaYmX6g/lAbMQWT+JSmdDDSbxJoMlrZ4hb+sOX3Z2BPJtBVKBZio4CDj9UD6N0
+ vpcpRoAZjYEeHheQlDe0S4Gw=
+X-Envelope-To: stable@vger.kernel.org
+Received: by mta10.migadu.com with ESMTPS id 6e247155b8d527df;
+	Wed, 30 Dec 2026 01:36:01 +0000
+X-Mizu-Trace-ID: 6e247155b8d527df
+X-Migadu-Flow: FLOW_OUT
+Date: Wed, 30 Dec 2026 09:35:50 +0800
+From: Baoquan He <baoquan.he@linux.dev>
+To: Federico Parola <fparola@amazon.de>
+Cc: rppt@kernel.org, akpm@linux-foundation.org, alex@ghiti.fr,
+	aou@eecs.berkeley.edu, bradley.morgan@linux.dev,
+	kexec@lists.infradead.org, linux-riscv@lists.infradead.org,
+	nh-open-source@amazon.com, palmer@dabbelt.com,
+	pasha.tatashin@soleen.com, pjw@kernel.org, pratyush@kernel.org,
+	stable@vger.kernel.org, thunder.leizhen@huawei.com
+Subject: Re: [PATCH] crash: Fix crash memory reserve dead loop when low and
+ high limits match
+Message-ID: <azRf9lx50qNroJDo@fedora>
+References: <awMYl7QyfPtbM-PC@kernel.org>
+ <20261229111153.56105-1-fparola@amazon.de>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,128 +69,90 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-TLS: YES
-X-ENVELOPE-SENDER: dlzhangak@isoftstone.com
-X-SOURCE-IP: 221.226.109.28 unknown Wed, 30 Dec 2026 09:35:32 +0800
-X-FangMail-Miltered: at fangwg01 with ID 6B345FE4.002 by FangMail milter!
-X-FangMail-Envelope: 1798594532/4jzXhN3fmlz3mXs/6B345FE4.002/221.226.109.28/[221.226.109.28]/ldzh../<dlzhangak@isoftstone.com>
-X-FangMail-Bounce-Flag: 1798594532.6B345FE4.002
-X-FangMail-Outinfo: 1798594532/6B345FE4.002/4jzXhN3fmlz3mXs/dlzhangak@isoftstone.com/1
-X-CLEAN: YES
-Message-Id: <1798594534.6B345FE4.002.4jzXhN3fmlz3mXs@fangwg01>
-X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B345FE4.002/4jzXhN3fmlz3mXs
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261229111153.56105-1-fparola@amazon.de>
 
-Both ceph_submit_write() and write_folio_nounlock() copy dirty folios to
-the local fscache via ceph_fscache_write_to_cache() before the OSD write
-request completes.
+On 12/29/26 at 11:11am, Federico Parola wrote:
+> Hello, apologies for the late reply,
+> 
+> On Sun, 22 Nov 2026 18:30:15 +0200 Mike Rapoport <rppt@kernel.org> wrote:
+> > On Thu, Nov 19, 2026 at 04:07:41PM +0000, Bradley Morgan wrote:
+> > > On 19 November 2026 09:37:27 GMT, Federico Parola <fparola@amazon.de>
+> > > wrote:
+> > > >On arm64 with neither CONFIG_ZONE_DMA nor CONFIG_ZONE_DMA32,
+> > > >arm64_dma_phys_limit is PHYS_MASK + 1, so CRASH_ADDR_LOW_MAX equals
+> > > >CRASH_ADDR_HIGH_MAX. If the first crashkernel=size[KMG] attempt fails,
+> > > >reserve_crashkernel_generic() falls back to [CRASH_ADDR_LOW_MAX,
+> > > >CRASH_ADDR_HIGH_MAX), which is empty. That attempt fails too, and since
+> > > >search_end still equals CRASH_ADDR_LOW_MAX the fallback is taken again,
+> > > >forever. Boot stalls after the "Initmem setup" messages.
+> >
+> > This is really hard to read :/
+> 
+> I agree, here's an alternative version that should be easier to read. If
+> you like it I'll use it in rev 2:
+> 
+>   When booting with crashkernel=size[KMG], the kernel first tries to
+>   reserve the memory below CRASH_ADDR_LOW_MAX. If that fails, it retries
+>   between CRASH_ADDR_LOW_MAX and CRASH_ADDR_HIGH_MAX.
+> 
+>   On arm64 without CONFIG_ZONE_DMA and CONFIG_ZONE_DMA32, both limits
+>   have the same value, so the retry searches an empty range and fails.
+>   The code detects a failed low memory attempt by checking
+>   search_end == CRASH_ADDR_LOW_MAX. This is still true after the retry,
+>   so it falls back to high memory again. The kernel retries forever and
+>   boot hangs.
+> 
+>   I hit this on a kexec handover (KHO) boot, where early allocations are
+>   limited to the KHO scratch areas and the first attempt can fail.
 
-If the OSD write subsequently fails (e.g., with -ENOSPC, -EIO, or
--ETIMEDOUT), the local fscache retains the unwritten data and continues
-serving it on subsequent reads, even across page cache eviction or
-close()/open(), while other clients read the old on-OSD contents.
+So, on arm64 w/o CONFIG_ZONE_DMA and CONFIG_ZONE_DMA32, there's only one
+searching area and there should be one attempt to search and allocate.
+If it failed, just failed and print the failure message, no need to try
+2nd again. If you limit the system RAM to a smaller value, and try to
+reserve a big crashkernel region, say setting mem=512M in kernel
+cmdline, then crashkernel=512M, you should see the same error happening.
 
-Furthermore, if the file was closed and the write fails after the
-fscache LRU timeout (10 seconds by default), the cookie transitions to
-the quiescent state, where __fscache_invalidate() returns early without
-invalidating the cache object.
+Then it's a bug of corner case, and worth a fix. Usually we describe the
+problem encountered firstly, then why it happened, then how it's fixed:
+1, what
+2, why
+3, how
+This is how I usually organize the patch log. Hope it helps.
 
-Add a small helper, ceph_fscache_invalidate_writeback(), that acquires
-a temporary cookie use around ceph_fscache_invalidate() (as
-ceph_fscache_resize() does), and call it in the error paths of
-writepages_finish() and write_folio_nounlock().
+Thanks
+Baoquan
 
-Fixes: 1702e7973410 ("ceph: add fscache writeback support")
-Suggested-by: Peng Yong <ppyy@pubyun.com>
-Suggested-by: Xiubo Li <xiubo.li@clyso.com>
-Cc: stable@vger.kernel.org
-Link: https://tracker.ceph.com/issues/80704
-Signed-off-by: Daolong Zhang <dlzhangak@isoftstone.com>
----
-Changes in v2:
-- Add ceph_fscache_invalidate_writeback() helper in fs/ceph/cache.c that
-  acquires a temporary cookie use around ceph_fscache_invalidate(), so
-  invalidation still takes effect when the file was closed and the cookie
-  already became quiescent before writeback failed (found and tested by
-  Xiubo Li).
-- Drop Peng Yong's v1 Reviewed-by tag since ceph_fscache_use_cookie()
-  changes the locking/sleep context.
-
- fs/ceph/addr.c  |  2 ++
- fs/ceph/cache.c | 15 +++++++++++++++
- fs/ceph/cache.h |  5 +++++
- 3 files changed, 22 insertions(+)
-
-diff --git a/fs/ceph/addr.c b/fs/ceph/addr.c
-index 7ded6c7d5bc8..5e50aa3ef0f9 100644
---- a/fs/ceph/addr.c
-+++ b/fs/ceph/addr.c
-@@ -1246,6 +1246,7 @@ static int write_folio_nounlock(struct folio *folio,
- 		doutc(cl, "%llx.%llx setting mapping error %d %p\n",
- 		      ceph_vinop(inode), err, folio);
- 		mapping_set_error(&inode->i_data, err);
-+		ceph_fscache_invalidate_writeback(inode);
- 		wbc->pages_skipped++;
- 	} else {
- 		doutc(cl, "%llx.%llx cleaned page %p\n",
-@@ -1297,6 +1298,7 @@ static void writepages_finish(struct ceph_osd_request *req)
- 	if (rc < 0) {
- 		mapping_set_error(mapping, rc);
- 		ceph_set_error_write(ci);
-+		ceph_fscache_invalidate_writeback(inode);
- 		if (rc == -EBLOCKLISTED)
- 			fsc->blocklisted = true;
- 	} else {
-diff --git a/fs/ceph/cache.c b/fs/ceph/cache.c
-index 289615e58196..4c294ad1481e 100644
---- a/fs/ceph/cache.c
-+++ b/fs/ceph/cache.c
-@@ -85,6 +85,21 @@ void ceph_fscache_invalidate(struct inode *inode, bool dio_write)
- 			   dio_write ? FSCACHE_INVAL_DIO_WRITE : 0);
- }
- 
-+/*
-+ * Invalidate the fscache cookie even if it has already become quiescent
-+ * (e.g. after close() while writeback was still in flight).
-+ */
-+void ceph_fscache_invalidate_writeback(struct inode *inode)
-+{
-+	struct ceph_inode_info *ci = ceph_inode(inode);
-+
-+	if (ceph_fscache_cookie(ci)) {
-+		ceph_fscache_use_cookie(inode, true);
-+		ceph_fscache_invalidate(inode, false);
-+		ceph_fscache_unuse_cookie(inode, true);
-+	}
-+}
-+
- int ceph_fscache_register_fs(struct ceph_fs_client* fsc, struct fs_context *fc)
- {
- 	const struct ceph_fsid *fsid = &fsc->client->fsid;
-diff --git a/fs/ceph/cache.h b/fs/ceph/cache.h
-index 892b18c31741..45334dbbcb6a 100644
---- a/fs/ceph/cache.h
-+++ b/fs/ceph/cache.h
-@@ -25,6 +25,7 @@ void ceph_fscache_unuse_cookie(struct inode *inode, bool update);
- 
- void ceph_fscache_update(struct inode *inode);
- void ceph_fscache_invalidate(struct inode *inode, bool dio_write);
-+void ceph_fscache_invalidate_writeback(struct inode *inode);
- 
- static inline struct fscache_cookie *ceph_fscache_cookie(struct ceph_inode_info *ci)
- {
-@@ -91,6 +92,10 @@ static inline void ceph_fscache_invalidate(struct inode *inode, bool dio_write)
- {
- }
- 
-+static inline void ceph_fscache_invalidate_writeback(struct inode *inode)
-+{
-+}
-+
- static inline struct fscache_cookie *ceph_fscache_cookie(struct ceph_inode_info *ci)
- {
- 	return NULL;
--- 
-2.48.1
-
+> 
+>   Only retry in high memory when CRASH_ADDR_HIGH_MAX is above
+>   CRASH_ADDR_LOW_MAX. Otherwise print "cannot allocate crashkernel" and
+>   continue booting without a crash kernel reservation.
+> 
+> > > >The first attempt can fail on a kexec handover (KHO) boot, where early
+> > > >allocations are confined to the KHO scratch areas.
+> > > >
+> > > >Commit edb907a61333 ("crash: fix riscv64 crash memory reserve dead
+> > > >loop") fixed the same loop for crashkernel=size[KMG],high. Skip the
+> >
+> > How is this related?
+> 
+> It fixed the same endless retry in the opposite direction:
+> crashkernel=size,high falling back from high to low memory when
+> CRASH_ADDR_LOW_MAX == CRASH_ADDR_HIGH_MAX. The low to high fallback was
+> left as is. I'll drop it from the message if it doesn't help
+> understanding the fix.
+> 
+> > > >fallback to high memory when there is none, so the reservation fails
+> > > >with "cannot allocate crashkernel" and boot continues.
+> > > >
+> > > >Fixes: 0ab97169aa05 ("crash_core: add generic function to do reservation")
+> > > >CC: stable@vger.kernel.org
+> >
+> > Do you see this in field or it's what some sort of analysis shows?
+> 
+> Yes, I hit this hang booting an arm64 kernel without the two config
+> options above, using KHO with limited scratch memory.
+> 
+> Thanks,
+> Federico
