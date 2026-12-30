@@ -1,67 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.64.87
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798613072;
-	b=ajVX6YSf59Mj6eumL2ubmgOx1K1iI2oJ7EpSmvWN8MFtmpyAy9P6d265eWevexDBLYUC
-	 JujL4C7IC2pzN8ZwLnV46a7QKkeRpT94OOjKrRkzszL6fhn/2gmQ78x/0VZSV+EnKtz7g
-	 eC10eM0WPLZPAfx6Y1Azk5irFafzlwEofuq8ue6oNvsl4fcytnDPWF7yaimRo1Ot3CBQf
-	 Poa1hV2/wJFvUi0uZ3/9DhchHIB2TS5Wox+B3hzWb+GLVAYYOpaorMTcgVfrYXCHO0/oY
-	 I/VDBTC43L9Lv8+hbYolGBJPCY1Tc7az3xm3twVgEkM6c8zdO8rB3zJfhlZr89GijjQ==
+	t=1798613083;
+	b=ZyvhI0+DKeWAod1TIcZfLBFp4ACUM+I36exW565g2q061B/OJ/VL6qiq6tvsYvWdj6e3
+	 pMQV02/SpXohE0e/1xKVvI9KlbUrqNo00imhIM8v4eNuZzJkJcYryrEaFnspiFSRrfnLD
+	 zBnFpsXJPWp5lrHDGu7udeOoununiKezGQAFN/n4CxzAvJh7sdXOKk0zCoqNzqcbHvQ6N
+	 Ph9U24VpAV2c+EZv7ic6S/qcr+WUfynGszc07/xgWYc0NZffmneWR9yZi/ynq+fMpr/C4
+	 xy+qIBayd1c9AzejMuQR1oR+9Dhhri58VDJSweHwbU/xORTwLv/HeNB9gCEUmk3oVBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798613072;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Info-Out:X-JNJ;
-	bh=yJNNTral9XZ9iKsQBsmIKxspxeyFxKeOK2XDl5ic7Rc=;
-	b=dG+jZZKjaTN6VYDv/F8bVcWkIYk1UdnrXxVqQPAcTmoW/VPcqLY1c8MjX2iudly8FPXw
-	 IGV9mHva7a9xSsuX6c1i0dsCDsFtEGkVMHnCmI1cti5zkPLyncFGlINgr7P5aOnpCoKar
-	 rMv+US9Ef1NKrR/QBEtYtzG4Is/D8NVYvP3sbNjmtRNgdH6l9/kYXa+VDhsjYDs5ogRoD
-	 k7fGp8McC/WatrRo9Y1NW0wPFAZ8vtqUU1/9MIs4SEwVm3gLdVLYbd/oRY54lEnB4FS7/
-	 2w03OhKEMZerEJ/JTD75a4SfNvQzcY2zS7Xy+ETdoorXWpAuyUEjI3wcP81svlffI1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798613083;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=xOf3dIf/F/IiApOR8TC+TkmP0EkQD025fUUiHS463Zk=;
+	b=nR1wkcDvE9OYUe66qQPknQE8uibzYVZsD/GLK+vPszCQcnFQIlD//ajAapx0LD0NEBne
+	 b45VHcyWl6t44m26MguHj8hPj0BU4ZVCU63txFHrH8qOKSWrsdpS44GPUowrAGmgvEtrE
+	 4My0D8YAo/+C+Iem2GyDsfbVkOlSH4MdOxGtggoW9wnoDWaI5fKREIFYb2xPhIcQRA5UP
+	 J7VXI1FXzE2HrmQTjI9HzvwWFvgZ1lF4hGcond7axQLH7Qj+EuwSYUNJ4/uxbzy+3jxBG
+	 e+qjmaPkq4nq994Q+37XDuvDmKsz9V+UxoB6coDWn5Svr9asp7HopmSCcVF86htGBgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=icloud.com;
-	spf=pass smtp.mailfrom=icloud.com;
-	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=CBNLIsfP;
-	arc=none smtp.remote-ip=57.103.64.87
-Received: from outbound.pv.icloud.com (pv-2001i-snip4-4.eps.apple.com [57.103.64.87])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wGzAqnt2;
+	arc=none smtp.remote-ip=209.85.216.42
+Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8247606A335
-	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 06:44:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8247606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41B49606A689
+	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 06:44:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41B49606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=CBNLIsfP
-Received: from outbound.pv.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-west-1a-60-percent-3 (Postfix) with ESMTPS id 312BF1800220;
-	Wed, 30 Dec 2026 06:44:26 +0000 (UTC)
-X-ICL-RepId: 01a2c5b1-6531-761e-8118-8159be631948
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1798613071; x=1830149071; bh=yJNNTral9XZ9iKsQBsmIKxspxeyFxKeOK2XDl5ic7Rc=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=CBNLIsfPazU0qAP7G6J+zJTmpqZXBczGJyuk+MhDadtFBJ1qXuBigS0G7tFafq8PnrihgOqoJ9g5pNsmT1fLEgQiQXcxCZtCrJT8r2lgp3auUdbdcZUZkDFYYVZfmsyp9L+9Ac4KiOvE92y0lYM5TPD+SSoNUpRtTCUcHWspfuav9f/vfK+sIHlvE/qGam1UWnP6YowP7CA+AJzn65SBtDwqeEH2EnF3KoQFhu+/1G1ys33dFIKiCZS8tbHb3X3O0y1/TNo7spL5cj/bRbstcVdapd/cNU4tUIMdNYaw2z0kgryNXJYYlNYNiUjmTTCvM6CpK0X8dcHo3DzYLh+FOw==
-Received: from fedora (unknown [17.156.192.29])
-	by p00-icloudmta-asmtp-us-west-1a-60-percent-3 (Postfix) with ESMTPSA id AEA3018000AE;
-	Wed, 30 Dec 2026 06:44:22 +0000 (UTC)
-From: "Yuxiang (Kurath) Ji" <kurath0307@icloud.com>
-To: tytso@mit.edu
-Cc: adilger.kernel@dilger.ca,
-	baokun.li@linux.dev,
-	jack@suse.cz,
-	yi.zhang@huaweicloud.com,
-	ojaswin@linux.ibm.com,
-	ritesh.list@gmail.com,
-	haru@ten.jp,
-	linux-ext4@vger.kernel.org,
-	regressions@lists.linux.dev,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wGzAqnt2
+Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3bbdb234b1fso2896533a91.3
+        for <stable@vger.kernel.org>; Tue, 29 Dec 2026 22:44:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798613082; x=1799217882; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=xOf3dIf/F/IiApOR8TC+TkmP0EkQD025fUUiHS463Zk=;
+        b=wGzAqnt2QK/B5DRNU0GjWrQYcQHtl9Im1TRLkUdkm1xflfJLAaDUwwlx8wAF5GRgok
+         7mVXj8G49Ndf6Sa96bMl/DF+CYjjFyZHn38joz+041XshKiCJkzsLcY8QQIChtCSb/8b
+         rlsO5EiefXB14rVqZcNIkDxsNf5zNuzqSabrRoYe2otbRk7dQZtf40mf/ZR6C2802gEC
+         fQJxcUN7xebWyZ4ekrGLBnaRJ+hS4VJf5Kri5HejaByBpdRop+/NGJW9uiOYbzxWqwBm
+         1n0VvFDWS5uxX6EB1NuUhLTaZIOdchbMC+MRyR24YJTregqWFoIjO6J8yyxd7tpkZmSt
+         xWfg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798613082; x=1799217882;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=xOf3dIf/F/IiApOR8TC+TkmP0EkQD025fUUiHS463Zk=;
+        b=HFcamgb11dy78LMN84tBHuZOpWLk/fffhtqUF1yXWRVEJ9810t42HKUb2JH1zj9AqT
+         JToTvfiN2IYo05t5v3BHAFAFuRUCWsZ2ites7njKRKso6He9m0WhMZfXtcQmFiN6GfEq
+         2i48YqvZJHiHfPUuJBw8CqM3vZaLRxJ0t/eP/eEJ90CFwOh9vBwXtgWDhzc8l11g9XN0
+         AzO6CWOmpup7oJ4KmA+rLYqGZgw9VWsKBeLgAJVwSyhTUo80aBWvfj/Me0A3A7sAkEw0
+         bSQ7V84usdhNSjzjjN7PkxWP9l2kpmb6vi4l7YIPdxlpzKKY9uQ3jtfm1stVsuRrw0vY
+         wCnQ==
+X-Forwarded-Encrypted: i=1; AL+hErG+ecHbR3BoWHnhlQEuz8TpqQBoJzlDMQQQHioaNPzsVSoIEPh6ymvz97BVCg1FGoYAQf/GMYQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHL8Ig3zbur0VvBMEHLprvA7CQ6Uaf3wSJe73lQayUrR64WQ8ov
+	7VUIh428elXuY58IEeFl1RE7KyMTkcvDW7ML3FxYQIdlPu4msvetwIZ5
+X-Gm-Gg: AZFdTZcnQcz9mjW43zt1tpwOjA+9rCRYONVvlVzPpKD8cc8wp+NDxWXK0Teab+xsvoH
+	+XgNoCpiHHmMpgeubSJqA7iz4CwCucvqraSvTC6ONRJ8eLBCEf69JigmzTufCCt0JnFr7O1s0se
+	egsSeJ8eE6zJcY/2xe7GzlkwNhbjrgN5wXWGPxelbT8Zea70HzuPZ6kWNNVgtbXgyyEDpWkdWKn
+	P98DYGjX0fIrZPgFAb24wnJVP97RFhCfbvWqlgM7t2tEsrEovXVLSI9jQ1guqU01ZB1Guw5FW9l
+	oePW30oyHjeodlW5859Gy+3pnr0hnVQXy/Z+Zcxu2qRYZoqWtTpP4IrZKi/ZKwUE2NfPxpKx2Mq
+	MqLDa71Ug7+o69DIo6Osr2jju8FawTML462nnndAiazWQQ/3+nF3dbWP/z9gBTYVjJ55SktMp5j
+	gWfpd5q3jqCFrhF3mZAQdoNe+kMskvJfYtEb47zDwVQeIV/bpW+zhR0vjsvuClV6svcW6qmooiH
+	XeqKL51VudE7PgD6u5khEA4Z6eG6Ln5l/et0etOVGYp/s0MoHgEPHtRNZTyc0SEYHW76DhKiht8
+	YKEnIo0qCj2dOvXPJ7bFm3C0wrTFoF6LX/NK
+X-Received: by 2002:a17:90b:1c11:b0:3bc:188f:d86f with SMTP id 98e67ed59e1d1-3bc188fdbfcmr14447111a91.9.1798613082192;
+        Tue, 29 Dec 2026 22:44:42 -0800 (PST)
+Received: from dell ([82.117.226.23])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc3cbbeca6sm26931860a91.0.2026.12.29.22.44.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 22:44:41 -0800 (PST)
+From: Yuansheng Yang <0xbeac@gmail.com>
+To: Jean-Christophe Trotin <jean-christophe.trotin@foss.st.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: linux-media@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] ext4: set BH_Unwritten again when unwritten extents were not converted
-Date: Wed, 30 Dec 2026 14:44:11 +0800
-Message-ID: <20261230064411.4064260-1-kurath0307@icloud.com>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261230143000.417029-1-kurath0307@icloud.com>
-References: <20261230143000.417029-1-kurath0307@icloud.com>
+Subject: [PATCH v2] media: sti: hva: unregister video device before releasing m2m_dev
+Date: Wed, 30 Dec 2026 14:44:37 +0800
+Message-ID: <20261230064437.1395899-1-0xbeac@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -72,154 +97,107 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDAyNiBTYWx0ZWRfX7DqjnKJeelVl
- /5RglLn4IzsLArjouzdtYhzIt6gbaK6fQnU7UPPlDpFJkcs7XNTh4QVssFsGCRTn3fCm6G1QYe6
- zzc5fvvDmmN0J3drnc5QvM23xwWayok=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDAyNiBTYWx0ZWRfX4RBpSduHkrD7
- raMuTdqa1QRMUzo6EjsI9Ts/nv368a8fNNHob4aHwRny11Beh2TjgTjHXdSyxnY+5oEykJEKiT4
- 5ESqVp4FFPySmDW/XER3zxMJz0qVbkoVoynxearIyYecFMmrjlZguP2BShE69ndLWimbYIPGF51
- HCIUxXPXz8shlZ3CCmFVIYEOAG6o9Z8tvI4Ej5oh/sFSxY0PAMx24akOe4BHphVsqU1hoDQP1sa
- Cxne0StSz1Jb+GwTKacWGMb1wOkxqORXPmioQbs6JumG5T774H/dhYD/uM2ax9nXoITwZfBpwNs
- ukLB+rXNedqu99hY4vnC/jmVQsEn11QzuNE0jRUwh1Qk3AjhjYM8YwrAxroFDw=
-X-Proofpoint-GUID: qKG2jLUEyNHO3ejT64zXFSsA1zQxn2og
-X-Proofpoint-ORIG-GUID: qKG2jLUEyNHO3ejT64zXFSsA1zQxn2og
-X-Authority-Info-Out: v=2.4 cv=JespPkKV c=1 sm=1 tr=0 ts=6b34a84d
- cx=c_apl:c_pps:t_out a=aW9mcIavGNWWFvFFKOxBSA==:117
- a=aW9mcIavGNWWFvFFKOxBSA==:17 a=pUM-KoujPXoA:10 a=x7bEGLp0ZPQA:10
- a=O1aR1u3RWL4A:10 a=VkNPw1HP01LnGYTKEx00:22 a=51JdnUhQRHFq8RItG6ly:22
- a=WPebEea6oYzwWx9jdHmQ:22 a=VwQbUJbxAAAA:8 a=v3ZZPjhaAAAA:8
- a=MgxDkC761STRua4d004A:9
-X-JNJ: AAAAAAABTlG+P0/r5cxhj2vTI+fxSrJxzvHIsgz+QN003e+MPxy6MxsVGbBJD1PtPY1Zus
- B8CRsfOW3Ky91uRqLePAQ2Yim32rJR+c68bv107Z9GdBJV3gG7mcPzwVa5Fb6B6dpGbhxH
- KLTAVFAgUTeeCOLDRfEaNuXH1QQisvs/KhWp9jK+mi9/9oZnz5ys4b88s1njcW2tvxbcYW
- mHqTaNs5LY2QBmxE6h+M/Dxxhe3spLbrrvX8MS9rWsCjKZQngXI8m2iCYdL3GGuCn8F8Jz
- mmfIxS6mhbAWuh4HKHUY9ZtOZvaKtb1ohii1MP98Ad77juD3ZoYlcHug2fqwZ/K+PmRdKv
- Rbjp4baes/+6io++q1bB1Cc2XSUZby4lf1cViumpIA0choWMyacFYjWBWN8iGoHlHPInyt
- gTeihLpbRiB6+NXnJWIBs7UsEFs3O3WkQ7xhGrQInBmzhLoK1VZF7KalSo/4ULFSJh7EoX
- zWGehXDIrjKRQHERjXFWTOBm10gxkpBejndrbLmpTsbYD2YFZd1I4ZnsQdMMmooldK0dEX
- V6R4u62KkSgTZkPbhgX+RbXxyZooZ+fGi9nCpxy2tdLVM7PsHka9DZZHTJmHqb6HdbaAN8
- PUO1AMFMaa9e7kvfW1Nk2b+KDDUDn0owddUv6WmfmimoomW51fpXubzrbLLk649AZBTL/h
- 7vBPxWnEeplIKx3G2SSqdhQEwJ2RDBgwJRJNVUTIFZzg2ZLNh80T1p7LjVazeA7ygh/wHK
- wD3Fsu/c5Y5V5oMX5Xu0waTqG79YlXBEUtfUTLulVeZ/oYFSwadaqeStSsUII/xNBjy04z
- XZ1K/nJYIDf12OGNy4WmD8uw2YI3JdOcM3V1y4pIIP/B5/JG8mvoiqyW3WbeOybMloENRy
- tk2+qW+JvanwNDvsHDK5WaA+mIMX5ZLryv001nZYfiqGn8vOW0xc2Jo54edOJZbsHY1KqH
- CHU6+b+dkE/jI6E/bOXlUHpVu0vKzW37ENX36nnnn9+kE+JCyinY5q9NHvB2M01oec1gJo
- 7n2yXb/AkzZBOolT2X5DXvJpQl87KQKRuxn56YJVY5Qt5eWiOwN/Enm+dZmFmsZMnn5ISF
- wCT154Um7iBoTKR5A+XEzoACqlcY4xeqnWd6jPjCH7ioy4esu7HYo7VKW/pQZWP6Z0l3zd
- I5XMHP/OavalsEgpa3DjDWgVuPXs6kD4MVkTBztMPZQMtNVh5sI2lAphhNh9y836y4aXEg
- MyBs5ExUdV2V9T7hX87AEQJdnWiLrpwEQnx11t7uRthw3BUqXu6bP2B4cFCMbAJwmb4U9U
- vtFe4hWrKL6RtiJ50CPwm+iBhmZ/MFonKtBk9uWclGuayOEzcWgFvR3LFXQ9Izf7kNK87k
- vYyz75u0nvsBHZMl8w==
 
-mpage_process_folio() clears BH_Unwritten before the I/O is submitted.
-When the write then fails, or when the conversion of the extents fails,
-the extents stay unwritten, but nothing sets the flag again.  The buffers
-look like buffers of written blocks: a later write does not look the
-blocks up, the next writeback submits the folio without mapping it, and
-its io_end has nothing to convert.
+hva_unregister_device() calls v4l2_m2m_release(hva->m2m_dev) before
+video_unregister_device(hva->vdev), and hva_open() initializes its m2m
+context without serializing against teardown. A concurrent open() can
+enter hva_open() and pass the freed m2m_dev to v4l2_m2m_ctx_init(),
+causing a use-after-free when subsequent m2m operations (such as
+v4l2_m2m_ctx_release() on close) access m2m_dev:
 
-So data that a program writes again after fsync() has failed reaches the
-disk and is lost all the same.  The second fsync() returns 0, the page
-cache returns the data, and once the pages are dropped, or after a
-remount, the file reads as zeroes.  Appending to a block whose writeback
-has failed does the same.  Until commit e856f93e0fb2 ("ext4: do not
-convert the unwritten extents if data writeback fails") the extents were
-converted in spite of the I/O error, which stored data written again but
-exposed stale data when nobody wrote it.
+  BUG: KASAN: slab-use-after-free in do_raw_spin_lock
+  v4l2_m2m_cancel_job
+  v4l2_m2m_ctx_release
+  hva_release
 
-Set BH_Unwritten again on the buffers in the ranges of the io_end while
-their folios are still under writeback.  The next writeback of a buffer
-that is dirtied again then maps it and converts its extent.  Blocks that
-nobody writes again stay unwritten and read as zeroes, as before.  The
-path where the I/O and the conversion succeed does not change.
+Unregister the video device before tearing down hva->m2m_dev, detach and
+clear hva->m2m_dev under hva->lock, and hold hva->lock across
+v4l2_m2m_ctx_init() in hva_open() while checking video_is_registered()
+and hva->m2m_dev so in-flight open() calls past v4l2_open() cannot bind
+to a released m2m_dev.
 
-If the conversion fails half way, some of the buffers belong to extents
-that have been converted.  That is harmless: the next writeback finds the
-blocks written.
+Note that file descriptors already opened before unregistration (or an
+open() thread delayed until after remove frees the devm-allocated
+hva_dev) still require converting driver state to a reference-counted
+V4L2 release callback.
 
-Kernels before 7.3 write encrypted data from bounce pages, whose private
-pointer is not a list of buffers.  A backport to them has to look up the
-pagecache folio first, as ext4_finish_bio() does there.
-
-Found with a test that fails the first writeback of a file and writes the
-data again.  Assisted by Claude Code.
-
-Tested on v7.4 in an x86_64 KVM guest with dm-flakey (error_writes) and
-with a loop device on a full tmpfs, without and with the patch: 4k and 1k
-blocks, preallocated and encrypted files, no journal, several bios of
-which some fail, folios dirtied again during the failing writeback, a
-write through mmap, and a conversion that gets ENOSPC.  xfstests on ext4
-(groups quick, eio and shutdown) gives the same results without and with
-the patch.
-
-Fixes: e856f93e0fb2 ("ext4: do not convert the unwritten extents if data writeback fails")
-Closes: https://lore.kernel.org/r/20261230143000.417029-1-kurath0307@icloud.com/
-Cc: stable@vger.kernel.org # 7.3.x
-Signed-off-by: Yuxiang (Kurath) Ji <kurath0307@icloud.com>
+Fixes: 57b2c0628b60 ("[media] st-hva: multi-format video encoder V4L2 driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
 ---
- fs/ext4/page-io.c | 42 ++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 42 insertions(+)
+Changes in v2:
+- Detach and clear hva->m2m_dev under hva->lock in
+  hva_unregister_device(), and check video_is_registered() and
+  hva->m2m_dev under hva->lock across v4l2_m2m_ctx_init() in hva_open()
+  to close the race with in-flight v4l2_open() calls.
+- Clarify the remaining devm lifetime limitation in the commit message.
+- v1: https://lore.kernel.org/r/20261229044919.2618443-1-0xbeac@gmail.com
 
-diff --git a/fs/ext4/page-io.c b/fs/ext4/page-io.c
-index 059827b96..c03e64388 100644
---- a/fs/ext4/page-io.c
-+++ b/fs/ext4/page-io.c
-@@ -158,6 +158,46 @@ static void ext4_release_io_end(ext4_io_end_t *io_end)
- 	kmem_cache_free(io_end_cachep, io_end);
+Notes:
+  Compile-tested with `make W=1 drivers/media/platform/st/sti/hva/hva-v4l2.o`
+  (0 warnings). Reproduced the slab-use-after-free in an x86_64 KASAN
+  QEMU guest using an out-of-tree test module with mocked MMIO, and
+  verified 10/10 iterations pass cleanly with this patch applied. Not
+  tested on physical STi hardware.
+
+ drivers/media/platform/st/sti/hva/hva-v4l2.c | 22 ++++++++++++++++----
+ 1 file changed, 18 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/media/platform/st/sti/hva/hva-v4l2.c b/drivers/media/platform/st/sti/hva/hva-v4l2.c
+index 47d84b0..38e5f4e 100644
+--- a/drivers/media/platform/st/sti/hva/hva-v4l2.c
++++ b/drivers/media/platform/st/sti/hva/hva-v4l2.c
+@@ -1186,9 +1186,17 @@ static int hva_open(struct file *file)
+ 
+ 	mutex_init(&ctx->lock);
+ 
++	mutex_lock(&hva->lock);
++	if (!video_is_registered(video_devdata(file)) || !hva->m2m_dev) {
++		mutex_unlock(&hva->lock);
++		ret = -ENODEV;
++		goto err_ctrls;
++	}
++
+ 	ctx->fh.m2m_ctx = v4l2_m2m_ctx_init(hva->m2m_dev, ctx,
+ 					    &hva_queue_init);
+ 	if (IS_ERR(ctx->fh.m2m_ctx)) {
++		mutex_unlock(&hva->lock);
+ 		ret = PTR_ERR(ctx->fh.m2m_ctx);
+ 		dev_err(dev, "%s failed to initialize m2m context (%d)\n",
+ 			HVA_PREFIX, ret);
+@@ -1197,7 +1205,6 @@ static int hva_open(struct file *file)
+ 	}
+ 
+ 	/* set the instance name */
+-	mutex_lock(&hva->lock);
+ 	hva->instance_id++;
+ 	snprintf(ctx->name, sizeof(ctx->name), "[%3d:----]",
+ 		 hva->instance_id);
+@@ -1333,13 +1340,20 @@ err:
+ 
+ static void hva_unregister_device(struct hva_dev *hva)
+ {
++	struct v4l2_m2m_dev *m2m_dev;
++
+ 	if (!hva)
+ 		return;
+ 
+-	if (hva->m2m_dev)
+-		v4l2_m2m_release(hva->m2m_dev);
+-
+ 	video_unregister_device(hva->vdev);
++
++	mutex_lock(&hva->lock);
++	m2m_dev = hva->m2m_dev;
++	hva->m2m_dev = NULL;
++	mutex_unlock(&hva->lock);
++
++	if (m2m_dev)
++		v4l2_m2m_release(m2m_dev);
  }
  
-+/*
-+ * The extents of this io_end stay unwritten, but mpage_process_folio() has
-+ * cleared BH_Unwritten on their buffers before the IO was submitted. Set it
-+ * again. Otherwise, a later writeback would find the buffers mapped, submit
-+ * them right away and never convert the extents, so that data written again
-+ * would read as zeroes once it has left the page cache, without any error.
-+ *
-+ * The folios are still under writeback, so neither truncate nor another
-+ * writeback can get at the buffers before we are done. A buffer that was
-+ * dirtied again in the meantime stays dirty and gets mapped next time.
-+ */
-+static void ext4_restore_unwritten_buffers(ext4_io_end_t *io_end)
-+{
-+	struct ext4_io_end_vec *vec;
-+	struct folio_iter fi;
-+	struct bio *bio;
-+
-+	for (bio = io_end->bio; bio; bio = bio->bi_private) {
-+		bio_for_each_folio_all(fi, bio) {
-+			struct buffer_head *head = folio_buffers(fi.folio);
-+			struct buffer_head *bh = head;
-+
-+			do {
-+				loff_t pos = folio_pos(fi.folio) + bh_offset(bh);
-+
-+				if (bh_offset(bh) < fi.offset ||
-+				    bh_offset(bh) >= fi.offset + fi.length)
-+					continue;
-+				list_for_each_entry(vec, &io_end->list_vec, list) {
-+					if (pos >= vec->offset &&
-+					    pos < vec->offset + vec->size) {
-+						set_buffer_unwritten(bh);
-+						break;
-+					}
-+				}
-+			} while ((bh = bh->b_this_page) != head);
-+		}
-+	}
-+}
-+
- /*
-  * On successful IO, check a range of space and convert unwritten extents to
-  * written. On IO failure, check if journal abort is needed. Note that
-@@ -202,6 +242,8 @@ static int ext4_end_io_end(ext4_io_end_t *io_end)
- 			 "extents -- potential data loss!  "
- 			 "(inode %llu, error %d)", inode->i_ino, ret);
- 	}
-+	if (ret < 0 && io_end->flag & EXT4_IO_END_UNWRITTEN)
-+		ext4_restore_unwritten_buffers(io_end);
- 
- 	ext4_clear_io_unwritten_flag(io_end);
- 	ext4_release_io_end(io_end);
+ static int hva_probe(struct platform_device *pdev)
+base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
 -- 
-2.98.0
+2.53.0
 
