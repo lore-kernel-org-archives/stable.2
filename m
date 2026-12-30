@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798613308;
-	b=SHj0/3BW2NbMT7IoMYN7IUjS+idoVaI91PTCTkye7MWk4Vl51Be05ugL/6m67SciRcKj
-	 IRUR0k9jBUE7+hce/AWteTTDHnTm4IWwk5HZeVdIa5LWDngUJRpoTpGkB+VvubrMJ08B9
-	 lvC2D4CSvHDAKYLohdVV2+JcGBxZWNeFkrn/QcBFrebrnBS4Stj88PV4Xim3tcZBPY7fh
-	 rU/PpUWCy4ATxFUM8IoElwiNnvmLtVm+1oz4PfUoB+gzGx9XoswBK8GKt9b6XCLncJE7h
-	 WESKSdmw6iZ0eF3BSF4cJtD1ScFD42+zGcZ/Zz3kuyFprP87Db+InZNCIM+pnFXM+Fw==
+	t=1798613389;
+	b=va6qmwBetMkd1TshHPGyurG6NxKPs0OHaJ47ugd79601vCa+W1UhJnp7Gyg52buduFMJ
+	 fY6hNIKUZwUbUnyri3KoMbUc8I42SJ06IME+0j4yPMcUtWbNPX+JTuVq1I2wFR3KZxTDy
+	 LWljIeONPd2ZZOB8u9SGrWwXSjq0KuXNC8x9v2cB/SjcT62ecfIJWpPYupw2Waahw9m8T
+	 qbB42J5272ygoq2N5LnLtzdZVh64uIDyJQwhInm/wo1I7A1w+0N/XgfHbWL+BykpPlLOX
+	 OfhMr12byt9daRBXLzhxa9bE05GaBCwYLzOmrVGlbmgTIa1kEjLKRqp+su6cLr4ISxQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798613308;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798613389;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=6aOMrpsQMDM4vwBaJzxzEadt/iuR+vhqEzt3FoJY7rM=;
-	b=LO0y9uzQSPcSD+vIe+L+xw23d98ajhYL24aRXUdFS/3KCdDF9Nddkg1jELL6Cb0Q3lnI
-	 ql4F+CWRX/TTXOzG08vO6iZzBvLfqKu+sHsdlH8acNz4BqrzAUpecRonZAlRaz/G/9JfI
-	 XogkW6JvcD+HTheGBwryN0ALYbXxJETv1nKCJinnIJ2kPml/YWvco5k0yEcPSjJJ4e0+x
-	 GDj6W7A/ANS9BXeeR3hxj9vw/26BmDnHeiDF7SP3hRLNZhLSzVyU99DfWzewO2aXKZ8oa
-	 +1O1tXBpsiXrNrpztwgoMlyADouW/mj91c9aFlGgL9RER/LOndS5oBvoMdejj7QKrMA==
+	bh=uoqTeE71MdCagefv38by5nxxB20U3XAsQBgYi0FKJZk=;
+	b=1pMrRiE3izflZTQl6aiXonudKOE3zM4vQL5dKdaqYjcLMNd7ktMov6lvEmwldgydsYbd
+	 dg+77mViNO3+PTKojTGnd6atXdA5QsYFfdaWBRfiYFGq4Zp2RhR/rxYR1HlSagcdsROl1
+	 RRNtdvOfdiqWd0OZfndG4wPUEi9ES0oYnFPaNeOqjF+D2o2iWTRfAy/eZM2Gge4tQ0dUo
+	 czJxofODFSHmEj9jWOCOAXZ344mJapF3eO6Zfc/DwGni61iTz3PBblfo5E1prbdDOSV4Q
+	 3peTUyk5iE3PUciwCzjP8p8KgixmpsECAxrMCkoo4+/VmZlyNWXSfG0AZAJJm22iang==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qu9sTS+b;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hpw6lo+C;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CD63606A335;
-	Wed, 30 Dec 2026 06:48:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE12F606A31F;
+	Wed, 30 Dec 2026 06:49:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qu9sTS+b
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hpw6lo+C
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798613307;
-	b=GFrmXZvLhWU/3OL4rgSK0D4zr+1S9X8hXPS/q6aQor558fX/1Spu7g5XvKbwmSNyhNmF
-	 T1tsfNxO6caxl7IDZI70oUuEZOfn02cVhzawsUX4QHmPx4buW5Fxa5SH4MwIXW6ZAW8/K
-	 CDVytkVZbGbaUJHwCGWDGI3ey0Da/ltlBToxTEOg0P/qbzJkPhNy1eu6O/LBRyOGr0wR6
-	 /0jOcjCx892kTIWZ0sw/11lLOleuJJStfz0U4x0tAr42w9kACdbC1/o2U2eQVXqNZgqGt
-	 x6FzBCm0b7qLxNmZ0KeffzOPo6TPOvpTjFAIIZct3HoMAoSnzNzDmre0os3pmKL4H5g==
+	t=1798613388;
+	b=XQxvMKOoLQ6Hq06Du8gfRpA/oL7pqCtDDgOp7/6bNZnWLI3vI/kfTnYXmCXn1m03RBdh
+	 vjH6MuzpvSHjY+muupp1YYMxgM1oLu29torRZmMZyph9aPCbcA1U++/bYiffiDgdE+fYC
+	 lhDkj3Nu6djUwntsnAcnujz9IM9MvqNV27iiohCvj1WqLz+CGVePGslF9mlkQLIKT2bZg
+	 B3JmMp/zTg5Hw97zwXh1tzzgAGOieCqeADvQ/GgHBolKvED7N2nq51KeMEOLzwyIpCO9g
+	 t4897ukl62alatd95Ym4OClDuj6KfkDQNGF5pudskRKqvvcOYdvglPZ+ZYSurx2ZCzw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798613307;
+	c=relaxed/relaxed; t=1798613388;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=6aOMrpsQMDM4vwBaJzxzEadt/iuR+vhqEzt3FoJY7rM=;
-	b=L48kIwYQrExv3zpkzYMwJ6124RsY4h+4LjvD37ak3husS4HmeZ5YZYBjF8iuWRjou+j5
-	 s31lRLgKGb7y2W28Gw695JyWFSANVtlqssDL+qYLcniw9LuSjlU/gM3mJTUuDhLn65WWo
-	 6UcvKVav6UjnRyFOyN0hJm0eKfILZHScQ8s63SeEKcB7ILslzD8isSLecXnhioeXJ6zpx
-	 rukYHxvk0nsgtwVc1yXiD8CbRuvVMtmRo2tonYSX2FXP0GY9U7GobgBtaISIIG1tQe4Lj
-	 iPyU9h/3mkpV1b4Bf6bWp4hbtzYUk+yoBWztq5j5jKWLkfyyXzWPQgs6sarsjM7+rug==
+	bh=uoqTeE71MdCagefv38by5nxxB20U3XAsQBgYi0FKJZk=;
+	b=xnyHJz268UZ4uXGtskzIj5jeiw0KP18RbE6KHOsQ7mfQ7wTq5Sch/u2fvkOw2rzR+bBV
+	 xX1DyGqH5Wvgb5znleLnWhYpfrNuJosxSMOcF9aaqXaE3jyhEQ1Ocu/41zM5He4KiNwri
+	 fzC1QWPDEudE0TpisWw6TWV4pt/YOJM1RcRnJI1PM2yZmotHNWYOOCEjOJIrPUx/qinZF
+	 6hkovdluTpml5WO60RlWq9HQR/DAROVCuYyIkGidFmy47paETGPHOPL4xUmWK9DHX9Wqx
+	 FgSSBZlA3GRqMSfywGC5AHy9tKR/R8lxjC7rOg3rxf3vVMW28lWn0zXGIyxmZIDYpag==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 60ED41F000DA;
-	Wed, 30 Dec 2026 06:48:27 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 145881F000D9;
+	Wed, 30 Dec 2026 06:49:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798613307;
-	bh=6aOMrpsQMDM4vwBaJzxzEadt/iuR+vhqEzt3FoJY7rM=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Qu9sTS+bEWSSQh4n1NrPZzGRVVqS0JPezE+aTro/cD8FzJYtKOSXcoYNeF8kykwsq
-	 OK/gxcJb+2J8vpuRQ7QLlw4wNZ+LLoTdSa83bfZ/9OjLJy1RcPZV66ZNCWVU+DtUXM
-	 7HljULkCDihqntiSmVVzUCTaWDMRaFApPyQL8/oJ3Yrvcqlc6euO2VoGOuN7aVLwYR
-	 3zJg7PMI8MiQnxBlOvr2uCNehUzf4JQx0RcmiqG3RI4vwXFuZL/o9TQXxmu3Rf0uaS
-	 quuf1Ua30NFqTJrD4Y2i9P9EzRHZeTQlNzDjdZ+WDuDPeh/K5ky/S4wSp07Zw2BdYP
-	 dw9UuzYLFCV+g==
+	s=k20260515; t=1798613388;
+	bh=uoqTeE71MdCagefv38by5nxxB20U3XAsQBgYi0FKJZk=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=Hpw6lo+Cfp81AzvFA9mPYk6pmzfBj0uZYjB3e3K7MCauyj9TiMl8tUfW3MzozZTlX
+	 /8oVeOui38WThjLmT1WoDjxNK1SW/vk75m7rAMqconJ+ChsEQ8iBbarI5vy3+GVXrN
+	 loMtQSqRv2Lxs+VyxkkqTyiszYAQenE7uj+eY8K8IEY4bgydutL9EjmEFdsLjDwMEe
+	 Y5D/q+GChjizFJcp32vRYUgNbsxPzUGjT5QaINEOOjTWOg1NvjUjJI/2GEOpnF2Jha
+	 Y2bFd5tUfbX4vxQ5/jc0DLV5Yo+AEKRlT7iOIVLVmqzYMCUugLvneQprS9/tCWo6MR
+	 94t1V05CXil/Q==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E327058A04;
-	Wed, 30 Dec 2026 06:48:26 +0000 (UTC)
-From: David Zhuang via B4 Relay <devnull+i.dz.ax@kernel.org>
-Date: Tue, 29 Dec 2026 23:48:24 -0700
-Subject: [PATCH v2 1/2] io_uring/net: don't retry MSG_WAITALL receives with
- MSG_PEEK
+	by lkml.kernel.org (Postfix) with ESMTP id 9679D589F4;
+	Wed, 30 Dec 2026 06:49:47 +0000 (UTC)
+From: exioz via B4 Relay <devnull+l1ax.pm.me@kernel.org>
+Date: Wed, 30 Dec 2026 11:49:06 +0500
+Subject: [PATCH] usb: typec: ucsi: acpi: Add quirk for ASUS Zenbook S 16
+ UM5606WA
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,102 +84,155 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-iouring-waitall-v2-1-5f6509f55e4f@dz.ax>
-References: <20261229-iouring-waitall-v2-0-5f6509f55e4f@dz.ax>
-In-Reply-To: <20261229-iouring-waitall-v2-0-5f6509f55e4f@dz.ax>
-To: Jens Axboe <axboe@kernel.dk>
-Cc: io-uring@vger.kernel.org, stable@vger.kernel.org, 
- David Zhuang <i@dz.ax>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798613306; l=3204;
- i=i@dz.ax; s=20261229; h=from:subject:message-id;
- bh=ZEIXgCOPoWpkSkIGv9vXQ/PqErvV/QnoBrNmUIY2Clk=;
- b=U3DqlAnrs5mP+6Tw25U/btT/bKgBSAU6ISE1bafWF0IVH5I8FMGblp+K//eG5Gk2qKwkKodMq
- QWwtj83ZnOHC8uq4POatI6vdHVmYtRruUTfrxKJXEOL/uXaVfeWjE4v
-X-Developer-Key: i=i@dz.ax; a=ed25519;
- pk=TtanTREq5cWOG+6e8sZXtulzH2BkVckrxTxQ7i9Wna4=
-X-Endpoint-Received: by B4 Relay for i@dz.ax/20261229 with auth_id=2033
-X-Original-From: David Zhuang <i@dz.ax>
-Reply-To: i@dz.ax
+Message-Id: <20261230-ucsi-um5606wa-quirk-v1-1-e7c076e38e94@pm.me>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3Myw5AMBBA0V+RWZukBq34FbHwGEzEq02RiH/XW
+ J7FvQ84tsIOyugBy6c42daAJI6gm5p1ZJQ+GEiRTihV6Dsn6JdcK301eHixMypj2BClbZEVEMr
+ d8iD3f63q9/0A4k98EmUAAAA=
+X-Change-ID: 20261230-ucsi-um5606wa-quirk-077e7223b848
+To: heikki.krogerus@linux.intel.com, gregkh@linuxfoundation.org
+Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, exioz <l1ax@pm.me>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798613387; l=4449;
+ i=l1ax@pm.me; s=20261230; h=from:subject:message-id;
+ bh=ABF/baZ0DtVmwY63wkZHY8AB9/kj1QorLzK8bfozx/U=;
+ b=uCkMsoV0iSlBtF1rKmM+VGEAq0iCgLjBBu9WX5AHk/pF0mG2PtzQKLFbBp7eBTCHUWO+Cxu9i
+ +XuceUp9JvYA33lXJq30OkLVcEcEWyHP/vyFZfs3cw1UpY0aYJPPZRB
+X-Developer-Key: i=l1ax@pm.me; a=ed25519;
+ pk=say+rTluW9gIBC2haHMbzbgGbmkDcJvwFCrybBsQJT0=
+X-Endpoint-Received: by B4 Relay for l1ax@pm.me/20261230 with auth_id=2053
+X-Original-From: exioz <l1ax@pm.me>
+Reply-To: l1ax@pm.me
 Content-Transfer-Encoding: 7bit
 
-From: David Zhuang <i@dz.ax>
+From: exioz <l1ax@pm.me>
 
-If a MSG_WAITALL receive on a stream socket comes up short, io_recv() and
-io_recvmsg() retry it to get the rest. With MSG_PEEK the data is still
-queued, so the retry copies the same bytes again, right after the first
-copy. The request then completes with data that was never sent.
+The UCSI 1.1 PPM on the ASUS Zenbook S 16 UM5606WA (BIOS UM5606WA.321)
+has three firmware bugs that hide all USB PD power information:
 
-With "AAAA" queued, "BBBB" sent 50 ms later and an 8 byte buffer:
+- GET_CAPABILITY reports no optional features, so the driver never
+  issues GET_PDOS, although the PPM supports it. No PDOs are registered
+  and the port power supply reports 0 V / 0 A.
+- GET_CAPABILITY reports bcdPDVersion 0x0030 instead of 0x0300, shown
+  as PD revision 0.3 in sysfs.
+- GET_PDOS always sets the CCI data length to 16. For port Source/Sink
+  and partner Sink Capabilities, MESSAGE_IN[0] holds the byte count of
+  the PDOs, which follow from byte 1. Partner Source Capabilities start
+  at byte 0, without the count.
 
-  recv(2), TCP          8  AAAABBBB
-  recv(2), AF_UNIX      4  AAAA
-  IORING_OP_RECV        8  AAAAAAAA  (both)
+For example, port Sink Capabilities read as 08 2c 91 01 3e 45 41 06
+(5 V / 3 A, 20 V / 3.25 A), while the Source Capabilities of a USB-C
+monitor that supplies 60 W read as 2c 91 11 3f 2c d1 02 00 2c b1 04 00
+2c 41 06 00 (5/9/15/20 V at 3 A).
 
-If MSG_TRUNC is set as well, TCP copies nothing and doesn't advance the
-iterator, so the retries keep adding up. An 8 byte receive returned 520.
+Add a sync_control wrapper for this board that sets
+UCSI_CAP_PDO_DETAILS, fixes the PD revision, and returns GET_PDOS data
+without the count byte, with a matching CCI data length.
 
-Don't retry if MSG_PEEK is set. The request now returns what was queued.
-recv(2) does the same on AF_UNIX, but on TCP it waits for the full length.
-A short peek that would have been retried now fails an IOSQE_IO_LINK
-chain. IORING_OP_RECVMSG with control space already skips the retry, and
-can complete short with its link intact. That doesn't change.
-
-This includes sockets with SO_PEEK_OFF set, where each peek continues
-where the last one ended. TCP and AF_UNIX return the right data there
-even with the retry. But the peeked data keeps the socket readable, so an
-inline receive could use up all its poll retries in a loop before it
-blocked in io-wq. With IOSQE_ASYNC it could collect the full length
-without that loop. Both can now return short, with the offset after the
-bytes that were peeked. Also, an offset that is set need not be used:
-MSG_OOB on TCP, kTLS and sockets on a BPF sockmap ingress path ignore it,
-and there the retry repeats the data.
-
-AF_ALG keeps the retry. It ignores MSG_PEEK and doesn't leave the data it
-returned queued. A cipher whose input arrives in parts needs the retry to
-return the full length.
-
-The problem was found with the help of AI coding assistants (Claude Code
-among them), which also wrote the reproducer, this patch and the
-changelog, and tested it.
-
-Fixes: 7ba89d2af17a ("io_uring: ensure recv and recvmsg handle MSG_WAITALL correctly")
 Cc: stable@vger.kernel.org
-Signed-off-by: David Zhuang <i@dz.ax>
+Signed-off-by: exioz <l1ax@pm.me>
 ---
- io_uring/net.c | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+Tested on v6.18.68 (UM5606WA, BIOS 321) with the same change;
+mainline build-tested only.
+---
+ drivers/usb/typec/ucsi/ucsi_acpi.c | 70 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 70 insertions(+)
 
-diff --git a/io_uring/net.c b/io_uring/net.c
-index 5753d2727..6bd2447b3 100644
---- a/io_uring/net.c
-+++ b/io_uring/net.c
-@@ -162,13 +162,21 @@ static bool io_net_retry(struct socket *sock, int flags)
- /*
-  * A short SOCK_SEQPACKET receive is a whole record. Retrying it would append
-  * the next record. AF_ALG is SOCK_SEQPACKET without records and relies on
-- * the retry, so leave it as it was.
-+ * the retry, so leave it as it was. This includes MSG_PEEK, which AF_ALG
-+ * ignores.
-+ *
-+ * Elsewhere a peek leaves the data queued, and a retry could return the same
-+ * data again.
-  */
- static bool io_net_recv_retry(struct socket *sock, int flags)
- {
- 	if (!(flags & MSG_WAITALL))
- 		return false;
--	return sock->type == SOCK_STREAM || sock->sk->sk_family == AF_ALG;
-+	if (sock->sk->sk_family == AF_ALG)
-+		return true;
-+	if (flags & MSG_PEEK)
-+		return false;
-+	return sock->type == SOCK_STREAM;
- }
+diff --git a/drivers/usb/typec/ucsi/ucsi_acpi.c b/drivers/usb/typec/ucsi/ucsi_acpi.c
+index e685b65..547d2f3 100644
+--- a/drivers/usb/typec/ucsi/ucsi_acpi.c
++++ b/drivers/usb/typec/ucsi/ucsi_acpi.c
+@@ -249,6 +249,69 @@ static const struct ucsi_operations ucsi_dell_ops = {
+ 	.async_control = ucsi_acpi_async_control
+ };
  
- static void io_netmsg_iovec_free(struct io_async_msghdr *kmsg)
++/*
++ * ASUS Zenbook S 16 UM5606WA (UCSI 1.1): GET_CAPABILITY reports no optional
++ * features and PD revision 0x0030, but GET_PDOS works. CCI always reports 16
++ * bytes of data. MESSAGE_IN starts with the byte count of the PDOs that follow,
++ * except for partner Source Capabilities, which start at byte 0.
++ */
++static int ucsi_zenbook_s16_sync_control(struct ucsi *ucsi, u64 command,
++					 u32 *cci, void *val, size_t len,
++					 void *msg_out, size_t msg_out_size)
++{
++	struct ucsi_capability *cap = val;
++	u8 buf[16];
++	u8 *pdos = buf;
++	size_t n;
++	int ret;
++
++	if (UCSI_COMMAND(command) != UCSI_GET_PDOS) {
++		ret = ucsi_sync_control_common(ucsi, command, cci, val, len,
++					       msg_out, msg_out_size);
++		if (!ret && val && UCSI_COMMAND(command) == UCSI_GET_CAPABILITY &&
++		    (*cci & UCSI_CCI_COMMAND_COMPLETE)) {
++			cap->features |= UCSI_CAP_PDO_DETAILS;
++			if (cap->pd_version == 0x0030)
++				cap->pd_version = 0x0300;
++		}
++		return ret;
++	}
++
++	ret = ucsi_sync_control_common(ucsi, command, cci, NULL, 0, NULL, 0);
++	if (ret || !val || (*cci & UCSI_CCI_ERROR) ||
++	    !(*cci & UCSI_CCI_COMMAND_COMPLETE))
++		return ret;
++
++	ret = ucsi_acpi_read_message_in(ucsi, buf, sizeof(buf));
++	if (ret)
++		return ret;
++
++	if ((command & UCSI_GET_PDOS_PARTNER_PDO(1)) &&
++	    (command & UCSI_GET_PDOS_SRC_PDOS)) {
++		for (n = 0; n + 4 <= len && get_unaligned_le32(buf + n); n += 4)
++			;
++	} else {
++		pdos = buf + 1;
++		n = round_down(min3((size_t)buf[0], sizeof(buf) - 1, len), 4);
++	}
++
++	memcpy(val, pdos, n);
++	memset((u8 *)val + n, 0, len - n);
++	*cci = (*cci & ~GENMASK(15, 8)) | ((u32)n << 8);
++
++	return 0;
++}
++
++static const struct ucsi_operations ucsi_zenbook_s16_ops = {
++	.read_version = ucsi_acpi_read_version,
++	.read_cci = ucsi_acpi_read_cci,
++	.poll_cci = ucsi_acpi_poll_cci,
++	.read_message_in = ucsi_acpi_read_message_in,
++	.write_message_out = ucsi_acpi_write_message_out,
++	.sync_control = ucsi_zenbook_s16_sync_control,
++	.async_control = ucsi_acpi_async_control
++};
++
+ static const struct dmi_system_id ucsi_acpi_quirks[] = {
+ 	{
+ 		.matches = {
+@@ -264,6 +327,13 @@ static const struct dmi_system_id ucsi_acpi_quirks[] = {
+ 		},
+ 		.driver_data = (void *)&ucsi_acer_ops,
+ 	},
++	{
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "ASUSTeK COMPUTER INC."),
++			DMI_MATCH(DMI_BOARD_NAME, "UM5606WA"),
++		},
++		.driver_data = (void *)&ucsi_zenbook_s16_ops,
++	},
+ 	{
+ 		.matches = {
+ 			DMI_MATCH(DMI_SYS_VENDOR, "HP"),
 
+---
+base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
+change-id: 20261230-ucsi-um5606wa-quirk-077e7223b848
+
+Best regards,
 -- 
-2.47.3
+exioz <l1ax@pm.me>
 
 
