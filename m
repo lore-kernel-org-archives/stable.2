@@ -1,47 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798618397;
-	b=wnq0vTFdu0/F9csAvuuHH6TbdMWZaNRxY7Zi52ZqXjJoZti3cJUks7wypORnWPCEJ5W1
-	 vmFw3Z5pE1MUHIMGQv2FMTGnXG0Bkdlnx9pB0cnSCJLIt74iHL5Ecz9JjmA+lA+RNQ1I7
-	 6SmTPV/zyv3Mcs0X2OTmqKYWvCfQlLL5c7O5nzy8732JBGOX62oqYwLOQv79TDLrYDboe
-	 IBzc1xSJTzMG7fvOo7GcSjTbnsatJm2U0HTV3rlJOIeQcqTDUYLG41sshUilLcheS+Vxc
-	 HHsrCVZ/l1WeOJuxYEm2dWWF7fD1zUpEFsrAaleCotsNCmmCZ1E6bnZ6q2mkIFBLFBg==
+	t=1798618657;
+	b=t2vmIbQMV1qNUCcDgmEiPrYqO5PhA10WZ9YOpGrfNUl/Q5lLB2HH3wqsgpSn2ZFnTK8X
+	 NNBEeOb/9pOnlvAElGlWojvnU6Iq5muNNzMJz5hXnkiKnziXFWLW92cUgJF70rMnKhvDs
+	 P0KAjbEAxeRpdkdEBB4NGYNWRly5soxqvq/cvFXJ9jNPeqV1PlQ+rqb4YTqSAH58iVA/D
+	 v7NsV7uL+KM+DOsXIlc6u2FxupKTBqOEUr+24IfBz9sbnZEX8wnN5l3ExDYdeyat5kuce
+	 L+R/CE9ynQOCSRJlaz/JNBa9cAfspPmJk/DJH2FjZnx38y72nnd9yMyVE8Ya4kmWjoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798618397;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=yOYZlVJr210Us2cMGkfcDLj5TXWpVZxNOEvlTbVlykQ=;
-	b=qKuyNjrd4AlR2oUEWNeTIHpYdTv01WMJZ9ZQolTGIrZclMRr/AmTlwFCIKqVJHrcLlkt
-	 C/lowjDMDH0dh07Z6t3MyChljanXhWFbMkZlmHcNGpqqrFRUOZMJT2G3SpbQ9S+AsZFdv
-	 UlNIOWx4QgZ5qBOd07R+UNW+sob83HhMqGzCHkocF3zTF6obcU6oEtPhDVqjWtVKKkzeU
-	 L63/nnBp3G48FFyQ5J9lK8f35QAa3TD4wDnMfZB2NZAbiD4IHSNaSdVLcsdw0HM3vcWxt
-	 WiVT4LmcyLV/ePoF6llivimYWstw5cNtwtDKkPZAwCR0KubqK1MFM61F7qYUFNfb8zQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798618657;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Spam-Status:X-Spam-Checker-Version;
+	bh=AtQNxg7eBkx4JWWgN07Y0/JOM/krZqBylONhC8NEHYo=;
+	b=gnyHlgG3dX94v30iUIbYAybvFempUjkDDPMkKQvswaupIbSgwyw2Uaif9nkh30NflFnN
+	 VtVlQnlxSvvsUBnrmkk9Gp0AEwk9HOVE+GmhHtpXxCmKZo+p78aCzl/28PzN3P7hOOSiw
+	 aKMmVS6IBXGnZgQ0n32TknEoKB4hjbRYidTCifPKDZZ0I10YNwr2z5h14S3G0tx+yeNOm
+	 EKjc1GXFW2pbd/jBZB67F+kLg+XICwrEO/rvtxbQKHDolhxGVAhz+kQLIYAY7ohrCBk59
+	 7hAWtP9+bQWrDPEnbXa7mZbcEfy+BxWrL4u/Wnzhy/jdCnpYdobQ9bMRtfkSgu1I5Ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y8fGaxP2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD174606A31F;
-	Wed, 30 Dec 2026 08:13:17 +0000 (UTC)
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=jmjMKKul;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B57BA606A31F;
+	Wed, 30 Dec 2026 08:17:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B57BA606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y8fGaxP2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66F9D1F000DA;
-	Wed, 30 Dec 2026 08:13:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798618397;
-	bh=yOYZlVJr210Us2cMGkfcDLj5TXWpVZxNOEvlTbVlykQ=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Y8fGaxP2XSMjxqqnXGgs/TCnV1J35LGrcDEjBkjZthe4GaD6DTvxTEEndmugJmlR0
-	 yyVcbNlDLFfEy4d8Sf8pfyogbNR08Ey1Wm7+7FEZ+tam7cfIrUT3XT7zuieytLGU14
-	 z9UXyX+qmc+Sg4eWGTE1qD3RVhqQ4jXDhINuJO7oYZlTrm8NEgCTy04PEXGQ5DvKKj
-	 EkejaQCThKKAOhAMf3PjDVgJXO1kAS2Q7fcVT2oS3EHFovdsZTizpvIO5D+CVh8j8+
-	 FIqWI9je4LDsZmNls/e6QATt7zU2XNg/nXI/hkKu0WlZAdAMLWwH4DT7ArbPgpUm42
-	 u38e2a1b70l0g==
-Message-ID: <347d97d3-6658-4c67-9b33-d7072307d9e9@kernel.org>
-Date: Wed, 30 Dec 2026 09:13:18 +0100
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=jmjMKKul
+Received: from CPC-chunc-XHYUH.localdomain (unknown [52.163.71.154])
+	by linux.microsoft.com (Postfix) with ESMTPSA id 7C75D20B7167;
+	Wed, 30 Dec 2026 00:17:27 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 7C75D20B7167
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1798618651;
+	bh=AtQNxg7eBkx4JWWgN07Y0/JOM/krZqBylONhC8NEHYo=;
+	h=From:To:Cc:Subject:Date:From;
+	b=jmjMKKullhJ1ZbGiQZX4j8jgPII6BUEVcGByjGdNSw6npMqD7t1qz9XthRetAAGr2
+	 TOHL++WfgSd9NYPBiy8eBvS5s7KmbI12Ozedv51bkfHROsF6NzHp3vS6g+K4n/8v3r
+	 Z/onzL6vfOxaNI0HL4q7kdtfVT7Vuo+KrVwvcz9Y=
+From: Jimmy Chen <chunchichen@linux.microsoft.com>
+To: davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	netdev@vger.kernel.org
+Cc: jhs@mojatatu.com,
+	jiri@resnulli.us,
+	horms@kernel.org,
+	willemb@google.com,
+	bigeasy@linutronix.de,
+	stable@vger.kernel.org
+Subject: [PATCH net v2] net: sched: fix lost TX wakeup race for locked qdiscs
+Date: Wed, 30 Dec 2026 16:17:28 +0800
+Message-Id: <20261230081728.2667235-1-chunchichen@linux.microsoft.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,41 +66,93 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Subject: Re: [PATCH v4 2/2] iio: trigger: loop: fix use-after-free on configfs
- removal
-To: Yuansheng Yang <0xbeac@gmail.com>, Jonathan Cameron <jic23@kernel.org>
-Cc: David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-References: <20261230062749.1388607-1-0xbeac@gmail.com>
- <20261230062749.1388607-3-0xbeac@gmail.com>
-Content-Language: en-US
-From: Joshua Crofts <crofts@kernel.org>
-In-Reply-To: <20261230062749.1388607-3-0xbeac@gmail.com>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 30-Dec-26 7:27, Yuansheng Yang wrote:
->  static int iio_loop_trigger_set_state(struct iio_trigger *trig, bool state)
->  {
-> -	struct iio_loop_info *loop_trig = iio_trigger_get_drvdata(trig);
-> +	struct iio_loop_info *loop_trig;
-> +	struct task_struct *task;
-> +
-> +	guard(mutex)(&iio_loop_lock);
->  
-> +	loop_trig = iio_trigger_get_drvdata(trig);
->  	if (state) {
-> -		loop_trig->task = kthread_run(iio_loop_thread,
-> -					      trig, trig->name);
-> -		if (IS_ERR(loop_trig->task)) {
-> +		if (!loop_trig)
-> +			return -ENODEV;
+net_tx_action() clears __QDISC_STATE_SCHED with clear_bit() and then
+runs the qdisc. For a locked qdisc, the dequeue path then checks
+whether the TX queue is stopped. clear_bit() does not imply a memory
+barrier, so that later load of the queue state can be satisfied
+before the SCHED clear becomes visible to other CPUs.
 
--ENODATA is better.
+netif_tx_wake_queue() is the mirror image: it clears
+__QUEUE_STATE_DRV_XOFF and then calls __netif_schedule(), which tests
+SCHED with test_and_set_bit(). Both of those are fully ordered.
 
+With only one side ordered, the following store-buffering outcome is
+allowed:
+
+  CPU0 (net_tx_action)              CPU1 (TX completion)
+  clear_bit(SCHED)                  test_and_clear_bit(DRV_XOFF) == 1
+  qdisc_run()                       __netif_schedule()
+    queue stopped (DRV_XOFF == 1)     test_and_set_bit(SCHED) == 1
+    -> nothing dequeued               -> no reschedule
+
+Each CPU sees the other's old value. SCHED and DRV_XOFF both end up
+clear with a packet still queued, and nothing runs the qdisc until
+the next enqueue. On a low-rate request/response link this is a stall
+until the upper layer times out.
+
+Before commit 97604c65bcda ("net: sched: remove one pair of atomic
+operations"), qdisc_run_begin() used test_and_set_bit() on q->state
+for locked qdiscs, which supplied the needed full barrier after the
+SCHED clear. The running flag is now a plain store.
+
+Every dequeue path that finds the queue stopped calls
+qdisc_maybe_clear_missed(), which already has a full barrier followed by
+a re-check of the queue state. (sch_direct_xmit() requeues and
+reschedules, so the next run takes the same path.) That re-check only
+helps lockless qdiscs today, because it sets __QDISC_STATE_MISSED, which
+locked qdiscs do not use. For a locked qdisc that sees the queue woken
+on the re-check, call __netif_schedule() instead. This pays for the
+barrier only after the queue was seen stopped, rather than on every
+net_tx_action() run.
+
+This was found on an ARM64 SoC running MCTP over I3C with fq_codel,
+as rare ~5 s stalls.
+
+Fixes: 97604c65bcda ("net: sched: remove one pair of atomic operations")
+Cc: stable@vger.kernel.org
+Suggested-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Jimmy Chen <chunchichen@linux.microsoft.com>
+---
+v2:
+  - Rework per Jakub's suggestion: instead of a barrier in
+    net_tx_action(), reschedule locked qdiscs from
+    qdisc_maybe_clear_missed() once the queue is seen woken.
+  - Tested on arm64 with an MCTP-over-I3C stress test: 0 stalls in
+    1405 runs (3 stalls in 1098 runs without the fix).
+v1: https://lore.kernel.org/all/20261218060752.360161-1-chunchichen@linux.microsoft.com/
+
+ net/sched/sch_generic.c | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
+
+diff --git a/net/sched/sch_generic.c b/net/sched/sch_generic.c
+index b9442dff0185..9d09b505b824 100644
+--- a/net/sched/sch_generic.c
++++ b/net/sched/sch_generic.c
+@@ -76,11 +76,20 @@ static void qdisc_maybe_clear_missed(struct Qdisc *q,
+ 	 * make sure STATE_MISSED is set if the STATE_MISSED
+ 	 * set by netif_tx_wake_queue()'s rescheduling of
+ 	 * net_tx_action() is cleared by the above clear_bit().
++	 *
++	 * A locked qdisc does not use STATE_MISSED. If the queue was
++	 * woken after it was seen stopped, netif_tx_wake_queue() may
++	 * have found __QDISC_STATE_SCHED still set and skipped the
++	 * reschedule, so reschedule here instead. The barrier above
++	 * also orders net_tx_action()'s clear of STATE_SCHED before
++	 * this check.
+ 	 */
+-	if (!netif_xmit_frozen_or_stopped(txq))
++	if (netif_xmit_frozen_or_stopped(txq))
++		set_bit(__QDISC_STATE_DRAINING, &q->state);
++	else if (q->flags & TCQ_F_NOLOCK)
+ 		set_bit(__QDISC_STATE_MISSED, &q->state);
+ 	else
+-		set_bit(__QDISC_STATE_DRAINING, &q->state);
++		__netif_schedule(q);
+ }
+ 
+ /* Main transmission queue. */
 -- 
-Kind regards,
-Joshua Crofts
+2.34.1
 
