@@ -1,55 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798593846;
-	b=x/ayBseBWJzRu5fP3NkKxcRrg9VwgItpfDPaxnQIc/8O7tRPTr6Y96RhTSHdsV2E0AX0
-	 TyRKZ3f77eePIKIuHlIwyLI5CqjeNTN25+Gw0sth4F6DBZRH1HKTannFngOpIaznwuSGc
-	 REv1Z4GoGI6avHDLLtEsXbVnoHdp1CVoV+K78lz9+J1lQz4T54akgQXcuKYGR8CMzHuu6
-	 2brMto8XoUeiyyRRRFiK6RfF3ZJ5tEXnxRjs5Nizm8FHn/lBEtgZBX7VFjz00eZLBp1q/
-	 khmqYw1eBZzVUHGg+LM73bkgCzPwMxfb77xV7rNG/FFYAATtInWX8GbtX2f72F7IsNg==
+	t=1798594184;
+	b=bjZMEqn+5itcnRY5xaO1WgvuDwp0bVjAWncu4vJobzB/NjhBx70X5VKvaC8A2Pk4xRac
+	 WKoVcPy6SwfAmCHZs07ytKiL+swnmp3xJp/29uiX/3S6GHvrasrQq7rcDfAcUGIvbul6p
+	 4+JEHWv9xc/1jrzxnP33E/KPCp3fGR2U8RMAr7qWSlxPMPlAszfbPCugRWUHB5wvBR/xF
+	 zA/AEeB2QriwBCAb3dqcGxgF7df5z/rnJNmFaQ5i26MzJt2gFyDz2CifUSVafKT0qDg3a
+	 jtEwUnA/d5kzBXuqeWbMkW5MHCqalPFcArKJXR82oQiWQLYbMpGRXQz4Aio5eJZ/ajQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798593846;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=oRqWD9FJzetnLRcDubRpyn9mohXfMpPkhzMDcA/VrS0=;
-	b=Hor2TlPBHgGuIMFF9YKopqKjAwm80l6PZja5T+vxio6BJNVOyjVDh4cO7eq/I0wleaGZ
-	 wA0KTjoRnGgjBU/oDip6fVWDickzGCSphgEkZ8EZlnEoJyyh3GQ+0A1qpbXrGD99FaIso
-	 ZQM8l6womQJFLezrFNoCzzoxu7pAzVvBGdPPNWJO36XA7TI1Rk2QWlYl0wyKA7HdfR6t2
-	 ixZo04U2lyib4jVBbRiylxC3JkLyTnGzadcxeDDv+uYgrb4QUiynEXh9VgDPeZ8Xxx0yk
-	 9FVDnVmUw11EjB1LWQIVNjBK9Q3wb1A31tAxMpTh6vMNpuAzyVqwrXC56EYwZ0gvvkA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798594184;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=dz6zJlgVv/TYf0ZRtQx0Os2S9yL4uQ4HE5M0ihZMWeM=;
+	b=fIy56vmxMPeJwlOaZ4HYfNkoL53gZWq6ZiqURHmsJe3vTuVHQh2JmjWcRzssagmQjGqH
+	 gpF4/dJ1XIbBfrKwD98SQ7M+FMT+aRO/3ojVmx2UUvDzucdcGpzBSA7NlFaY0hqwh9zZi
+	 xDkjZskXzY81XiIgnCAriFA7jphT6N/RrnOeHc5gKGCtw59inE2l9hg1In+tEZf+mepqW
+	 kubePDcjjjUUClJVoDMhDpj7VfjcbGm/88rkBLbw4qPX13kHkh8M1HHtBM9lOi4JRmaz2
+	 RPSvRzFw6j17ghekPaQtz0MMdgxgg8yrgx0P3u8llrcjelko0X2s4/M6qLnGVJubTsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T05y1Kyt;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JWuy12Y5;
+	arc=none smtp.remote-ip=192.198.163.4
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 2502F606A682;
-	Wed, 30 Dec 2026 01:24:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DB7B606A335;
+	Wed, 30 Dec 2026 01:29:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DB7B606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T05y1Kyt
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 150271F000DA;
-	Wed, 30 Dec 2026 01:24:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798593845;
-	bh=oRqWD9FJzetnLRcDubRpyn9mohXfMpPkhzMDcA/VrS0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=T05y1KytysuZs+18baPXfwW4dJtAo4ndlj0W1CGSqkB+kpcJOTR/Njpuc1amSJ20Q
-	 SfoxYJtviZy/ThE3NuYQzfVSnp4LmO9pbumQUflv1H1azLK1z7bpBUhY+9FSJH25Wh
-	 +4AU0WdlOXKLuxY8cFIMpxNENRgD1C7/HPXFKoIacMYES6PQjAeWlBEh0ruAV93Q7P
-	 GGITzCtDvGsyv92+A7JizAWm/eTDx3cm5wJfmyWR3uI/F7gkRTp3nTcPkvzwCBLIHl
-	 slUbyySqM7Tr8FmgxZs1r1z6bW/sbt+Ew/nLRzVQdLZ2N2dtIupjCs4SqBgUM4dYVW
-	 h+4bDmRH/rcaA==
-Date: Wed, 30 Dec 2026 03:24:02 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Lee Seong Hyeon <ihopenre@gmail.com>
-Cc: dhowells@redhat.com, paul@paul-moore.com, jmorris@namei.org,
-	serge@hallyn.com, keyrings@vger.kernel.org,
-	linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] KEYS: bound the number of keyrings visited by a nested
- search
-Message-ID: <azRdMqiEz65dAk_6@kernel.org>
-References: <20261229164916.46379-1-ihopenre@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JWuy12Y5
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798594184; x=1830130184;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=GnjEuHlrqRFfRTyyv+wHKvNya4UYTj/9fcogYqHPDrA=;
+  b=JWuy12Y5s3y26+magIcnstJ/zyLBcUll6ZlKMkqIOlLA3SEZHK2lRcm6
+   /kX1dHouWuB6uoYu00erNXw8YDahXvIve6ub1Y9qo50T3NOQce/sUf+JN
+   u/rIr8FHliYbSA/tLnC1RAAHs742n/8l8dEZ+VmL5JyGjAoJZSbo5vh83
+   hFwGYD9lOWyHYlTH567Uso9yh3LUTsg26hF/oHqRPrFXLeX6iv2yUOgm3
+   txZOcoSmGRhnPc2E/OHxzZ/ofO64n292uq8fEupTXIhHIzv1qrHQ13PBD
+   1AzUTXQwkAEFfdOmAPnMqDhKmQduGekurxlFZLL/5vOvHjKsrI0vTgAuf
+   A==;
+X-CSE-ConnectionGUID: AjAKxMRTRUmBDfAM56VX9Q==
+X-CSE-MsgGUID: dyz9gO05RE+07J+D5wqYbA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="2270934"
+X-IronPort-AV: E=Sophos;i="6.29,135,1794902400"; 
+   d="scan'208";a="2270934"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 17:29:44 -0800
+X-CSE-ConnectionGUID: /UQBxkCdQ9m3WV3EZ0KRtQ==
+X-CSE-MsgGUID: kUmZ/pwsQS+4aS/vBOA8lA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,135,1794902400"; 
+   d="scan'208";a="22304555"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by fmviesa011.fm.intel.com with ESMTP; 29 Dec 2026 17:29:41 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xiiVW-000000004Sb-0WdW;
+	Wed, 30 Dec 2026 01:29:38 +0000
+Date: Wed, 30 Dec 2026 02:29:31 +0100
+From: kernel test robot <lkp@intel.com>
+To: Hyeonwoo So <sid753855@gmail.com>, 3chas3@gmail.com,
+	davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
+	pabeni@redhat.com, willemb@google.com
+Cc: oe-kbuild-all@lists.linux.dev, horms@kernel.org,
+	linux-atm-general@lists.sourceforge.net, netdev@vger.kernel.org,
+	stable@vger.kernel.org, sid753855@gmail.com
+Subject: Re: [PATCH net v3] atm: fix use-after-free in atm_pop_raw() and
+ vcc_destroy_socket()
+Message-ID: <20261230022331.YVOFqSv7-lkp@intel.com>
+References: <20261229144244.590-1-sid753855@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,98 +88,73 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261229164916.46379-1-ihopenre@gmail.com>
+In-Reply-To: <20261229144244.590-1-sid753855@gmail.com>
 
-On Tue, Dec 29, 2026 at 11:49:16PM +0700, Lee Seong Hyeon wrote:
-> search_keyring_tree() limits the depth of a nested search, but not the
-> number of keyrings it visits. A keyring that is linked from several parents
-> is searched again through each path, so the amount of work can grow
-> exponentially with the depth. The whole search runs under rcu_read_lock()
-> and does not check for signals.
-> 
-> An unprivileged user can stay within the default key quota and still make a
-> single system call search for tens of seconds. In a VM with 2 vCPUs this
-> took about 25 s and triggered an RCU stall on 7.4.0+ (ec4bfec84). On
-> 6.12.123 it took about 73 s and also triggered a soft lockup. The task did
-> not react to SIGKILL and another task bound to the same CPU did not run
-> until the search ended.
-> 
-> Count the visited keyrings and fail the search with -ELOOP after 2^18. A
-> search that reaches every keyring through one path only needs that many
-> distinct keyrings to hit the limit, which is far above the default quota
-> for non-root users.
-> 
-> With the limit the same call returns -ELOOP in less than 10 ms. Finding a
-> key in deeply nested and in 150 sibling keyrings, searching for a missing
-> key and refusing a cycle give the same results as before.
-> 
-> The problem was found with the help of Claude (claude-opus-5-6), an AI
-> assistant, which also wrote the fix, the tests and this description. A
-> reproducer is available to the maintainers on request.
-Please write a real commit messagee and stop mentioning Claude.
+Hi Hyeonwoo,
 
-I don't care about your text editor.
+kernel test robot noticed the following build errors:
 
-> 
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Seong Hyeon <ihopenre@gmail.com>
-> ---
->  security/keys/internal.h |  1 +
->  security/keys/keyring.c  | 12 ++++++++++++
->  2 files changed, 13 insertions(+)
-> 
-> diff --git a/security/keys/internal.h b/security/keys/internal.h
-> index 4cf6b8070..6009eb9df 100644
-> --- a/security/keys/internal.h
-> +++ b/security/keys/internal.h
-> @@ -134,6 +134,7 @@ struct keyring_search_context {
->  
->  	/* Internal stuff */
->  	int			skipped_ret;
-> +	unsigned int		nr_visited;
->  	bool			possessed;
->  	key_ref_t		result;
->  	time64_t		now;
-> diff --git a/security/keys/keyring.c b/security/keys/keyring.c
-> index 5080047ae..092280854 100644
-> --- a/security/keys/keyring.c
-> +++ b/security/keys/keyring.c
-> @@ -31,6 +31,12 @@
->   */
->  #define KEYRING_SEARCH_MAX_DEPTH 6
->  
-> +/*
-> + * A keyring can be reached through many paths, so the depth limit alone does
-> + * not bound the search.  Bound the number of keyrings visited as well.
-> + */
-> +#define KEYRING_SEARCH_MAX_VISITS (1U << 18)
-> +
->  /*
->   * Keyrings are inserted at the head of @list, other keys at the tail, so
->   * recursive search can stop at the first non-keyring.
-> @@ -638,6 +644,11 @@ static int search_keyring_tree(struct key *keyring,
->  			      (1 << KEY_FLAG_REVOKED)))
->  		return 0;
->  
-> +	if (++ctx->nr_visited > KEYRING_SEARCH_MAX_VISITS) {
-> +		ctx->result = ERR_PTR(-ELOOP);
-> +		return -ELOOP;
-> +	}
-> +
->  	if (search_keyring(keyring, ctx))
->  		goto found;
->  
-> @@ -717,6 +728,7 @@ static bool search_nested_keyrings(struct key *keyring,
->  	}
->  
->  	ctx->skipped_ret = 0;
-> +	ctx->nr_visited = 0;
->  
->  	if (search_keyring_tree(keyring, ctx, 0) <= 0) {
->  		kleave(" = false");
-> 
-> base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
-> -- 
-> 2.53.0
-> 
+[auto build test ERROR on net/main]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Hyeonwoo-So/atm-fix-use-after-free-in-atm_pop_raw-and-vcc_destroy_socket/20261229-234244
+base:   net/main
+patch link:    https://lore.kernel.org/r/20261229144244.590-1-sid753855%40gmail.com
+patch subject: [PATCH net v3] atm: fix use-after-free in atm_pop_raw() and vcc_destroy_socket()
+config: x86_64-randconfig-2200-20261230 (https://download.01.org/0day-ci/archive/20261230/20261230022331.YVOFqSv7-lkp@intel.com/config)
+compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
+smatch: v0.5.0-9187-g5189e3fb
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261230/20261230022331.YVOFqSv7-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261230022331.YVOFqSv7-lkp@intel.com/
+
+All errors (new ones prefixed by >>):
+
+>> net/atm/raw.c:44:4: error: call to undeclared function '__sk_free'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+      44 |                         __sk_free(sk);
+         |                         ^
+   net/atm/raw.c:44:4: note: did you mean 'sk_free'?
+   include/net/sock.h:1871:6: note: 'sk_free' declared here
+    1871 | void sk_free(struct sock *sk);
+         |      ^
+   net/atm/raw.c:56:3: error: call to undeclared function '__sk_free'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+      56 |                 __sk_free(sk);
+         |                 ^
+   2 errors generated.
+
+
+vim +/__sk_free +44 net/atm/raw.c
+
+    32	
+    33	static void atm_pop_raw(struct atm_vcc *vcc, struct sk_buff *skb)
+    34	{
+    35		struct sock *sk = sk_atm(vcc);
+    36		unsigned int len = ATM_SKB(skb)->acct_truesize;
+    37	
+    38		pr_debug("(%d) %d -= %d\n",
+    39			 vcc->vci, sk_wmem_alloc_get(sk), len);
+    40		dev_kfree_skb_any(skb);
+    41	
+    42		if (sock_flag(sk, SOCK_DEAD)) {
+    43			if (refcount_sub_and_test(len, &sk->sk_wmem_alloc))
+  > 44				__sk_free(sk);
+    45			return;
+    46		}
+    47	
+    48		/*
+    49		 * Keep one unit of sk_wmem_alloc so that __sk_free() cannot
+    50		 * run until after the sk_write_space() callback returns,
+    51		 * following the same pattern as sock_wfree().
+    52		 */
+    53		WARN_ON_ONCE(refcount_sub_and_test(len - 1, &sk->sk_wmem_alloc));
+    54		sk->sk_write_space(sk);
+    55		if (refcount_sub_and_test(1, &sk->sk_wmem_alloc))
+    56			__sk_free(sk);
+    57	}
+    58	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
