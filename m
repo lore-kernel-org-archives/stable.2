@@ -1,91 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798627805;
-	b=mWmVa+2V8nsHvLiUa2K/jB51hEA6uJmly8ZlTezFrGcFZUlcO/rL1IwoQ702My+6nuPV
-	 UFoRDIdUtKgKrujUBMSgc6f4X4bHgPb5MVcOl8x3IYIivs0lmR2jQ3DDLWDT9MEpJEnOo
-	 f9bTWkGJBcTbxJRch1TGkmi78lf/6B1Ll9PWHPO+NXYUW+ptSMAiVs2pX/d/plmMaU+Dq
-	 JXav4W3yCn3Z2WGPUxrzizrEeaDL9wBrB7nYXnj+y2ipqSld2blT6sYj3/KUgqGGLdQ6X
-	 aZyP7SbOonD4/eArftQ4w6sm59HzqDf8TOrqvrsdxZLQ4Q8ohlN072v1ebOmuLUIkGA==
+	t=1798627810;
+	b=NF1vJbiXmU0PHD0DiMowIDM93N1YBZxEMyj4I61RfHjMFxq3FXHXm5flOEwe+HvT3ySw
+	 JLEJpikix8VJ2ilRUVJ+X0ynAqu/7yySg9OwadoyQgnO+dmHVEjirpxbrdt/X4N3lyaVg
+	 fyMD8PR3KMUJaI1r1psje2rVCue+cFyqX6+wg6xe5DmtB8wUD5NRBpF2uqARFpCyLLmqx
+	 iEot3dtczmqHUCKQ/XeSaOKvYGqvos9p+sWxguShZ4w+ZAjiVpQqNBg4WmxUqmZnW3lDW
+	 pxSdRjCl2tFzEh3d/nk+1nmgr+1nuEHboNVlxs3DXNAJn+rKJssHT1KkU8uNT3ZSUPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798627805;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=Jr6O4jlsFjabArvuv8rZEaCOhFoxpMPFEBSeKHLnYbg=;
-	b=2ARrwuRsdcp8/dvg754KtCNxlI1iMvAW/vmUBk9Yc+KNQiKQbeFutexcvnzxq8hnb4F7
-	 Yy0jLXGMDYZ2leNC+8j6cUuOXpqCPneumDQN9KixymWjlX+xbRHxaOuAH3GHzjKRw0gxW
-	 /X7gMcDMByWEn2/YaLF0uPX7N+H8e5YqXKIGVU0gS0V1cgibb9R05yfo07gjvVBYYjzaF
-	 uXgWdjxb6Rq56MCShs1DV4Hpqjrz0+ORht1HETS7yYajgLlAvhWI0TZv2S/X4EiUPA5do
-	 kUdjtYsq6BFg0PNUlHNm0PyRfWj4eKhv2K5o1lT5q15B8FV20zqYqSCDIA6uIM2yRfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798627810;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
+	 References:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=bksrBXRyzQ9ItBYvM+WYU5R9+QLaNlaEv+wqgk0jjh0=;
+	b=iQOfIOQfG35Si0neUyExCv9cVZcTGpXGEzULLovF9RcHoMtggelqYW+5KlXS1ng0WyXx
+	 UG0zJXchG+izFnOWENMP/TB5V6plSeBT0lAd2hrBUMwtCFnHLx2xxdQF+i6X1L7U+m/Ju
+	 tzZh6K6hA6E4JZHuMn2AybUb7fAf1CSvW3c4rIboANB9dR/YuKGc0MWISITX2FbUk2cCu
+	 7SqMmLZtotzE4k9yGGpOKoeIJDi2jO9PjGnKLD0/Z4fJ5l9JTCuE+6qKwmn+a7Tqp9rhW
+	 BinGIj8ShgtQ9+GMVw10AdDzRzqL69RE3xK6vVKXhkc32wLBXIxPTGtG96EIXBhPISw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=V6bH6XjG;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pxf3TlyG;
+	arc=none smtp.remote-ip=91.218.175.9
+Received: from out-9.mta0.migadu.com (out-9.mta0.migadu.com [91.218.175.9])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58135606A31F
-	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 10:50:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58135606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D94F8606A682
+	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 10:50:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D94F8606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=V6bH6XjG
-Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BUA0Rax2147495;
-	Wed, 30 Dec 2026 10:49:52 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=Jr6O4jlsFjabArvuv
-	8rZEaCOhFoxpMPFEBSeKHLnYbg=; b=V6bH6XjG7ITKVZAad+kYQdOePeZ+dF0OG
-	3021+hvzrlziM/JMdjHnquExIlwP7I2kcMhekW2rw6JoiWFqriIl4e3X2QuWN1Eq
-	xyVZ4qUfIZ1sA1TUZj4CGxMbCO5zSWD0iZDahrWGPYw9pWODfM5gqoXITKSz0UeZ
-	z+qyEHUYr06iSPOdqx4GyXY3nvUKUY7HfHME388HeL5Jm14iXwYZuvVQ5U5KeVxe
-	2IZ8NPPpEMqrdJAQoYaLPUl9btgsSoGIe4aM5vnH5xCzg8hnfDx+fKDcLLs+9KSH
-	uyruWyHnpC8OzMsDf6mey5YXncvEgtOo5VW+D834T855jvUur9fgA==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jt30hwmw8-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 30 Dec 2026 10:49:51 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BU9nKnD059493;
-	Wed, 30 Dec 2026 10:49:50 GMT
-Received: from smtprelay02.dal12v.mail.ibm.com ([172.16.1.4])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jvh0hth98-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 30 Dec 2026 10:49:50 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
-	by smtprelay02.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BUAnnjn29491746
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 30 Dec 2026 10:49:49 GMT
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 9749458057;
-	Wed, 30 Dec 2026 10:49:49 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id D3E6158058;
-	Wed, 30 Dec 2026 10:49:43 +0000 (GMT)
-Received: from li-4f5ba44c-27d4-11b2-a85c-a08f5b49eada.ibm.com.domain.name (unknown [9.43.51.179])
-	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Wed, 30 Dec 2026 10:49:43 +0000 (GMT)
-From: Sourabh Jain <sourabhjain@linux.ibm.com>
-To: linuxppc-dev@lists.ozlabs.org, maddy@linux.ibm.com, mpe@ellerman.id.au,
-        ritesh.list@gmail.com, sshegde@linux.ibm.com
-Cc: npiggin@gmail.com, chleroy@kernel.org, shivangu@linux.ibm.com,
-        hbathini@linux.ibm.com, adityag@linux.ibm.com, venkat88@linux.ibm.com,
-        stable@vger.kernel.org, tasmiya@linux.ibm.com,
-        kexec@lists.infradead.org, Sourabh Jain <sourabhjain@linux.ibm.com>
-Subject: [PATCH 1/1] powerpc: Fix usable-memory parsing for skipped LMBs
-Date: Wed, 30 Dec 2026 16:19:22 +0530
-Message-ID: <20261230104923.929019-2-sourabhjain@linux.ibm.com>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261230104923.929019-1-sourabhjain@linux.ibm.com>
-References: <20261230104923.929019-1-sourabhjain@linux.ibm.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pxf3TlyG
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=2ZgwuFEGfJFEzjj0Z0k7GRyzbLAAbZ7SNiFXkKgvkAY=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798627807; v=1; x=1799232607;
+ b=pxf3TlyGWXD9p380lSMURyT9uknqdkXvYl1GJCDm8OY/sHpwfYODtGU8WsvTiCcDw00bpCOM
+ ayTYVcLuAD8mc3d5pyItlYigefRXXY00u6ufS6NYrMbAbv2/RhJMqTiD0u1k5yEwOd863Jv6z4f
+ 07weIztUbZtSji0xI+WM41wI=
+X-Envelope-To: stable@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 55f060e9293fc25e;
+	Wed, 30 Dec 2026 10:50:07 +0000
+X-Mizu-Trace-ID: 55f060e9293fc25e
+X-Migadu-Flow: FLOW_OUT
+Date: Wed, 30 Dec 2026 11:50:01 +0100
+From: Luka Gejak <luka.gejak@linux.dev>
+To: =?ISO-8859-1?Q?Eren_=D6zen?= <erenozen@protonmail.com>,
+ Ping-Ke Shih <pkshih@realtek.com>
+CC: linux-wireless@vger.kernel.org, stable@vger.kernel.org
+Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_rtw-next_5/5=5D_wifi=3A_rtw88=3A_keep_rec?=
+ =?US-ASCII?Q?eiving_all_beacons_in_monitor_mode_after_a_scan?=
+In-Reply-To: <20261229-rtw88-hw-scan-fixes-v1-5-d74a1b17213c@protonmail.com>
+References: <20261229-rtw88-hw-scan-fixes-v1-0-d74a1b17213c@protonmail.com> <20261229-rtw88-hw-scan-fixes-v1-5-d74a1b17213c@protonmail.com>
+Message-ID: <8CB143FD-86D6-4E1C-9945-9869FE538086@linux.dev>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -95,219 +66,32 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain;
+ charset=utf-8
 Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDAzOSBTYWx0ZWRfX8TSeUv8zWhk8
- SmOW9Ct67u9DpQjW/WQx96my4pdIlKpy1LSNclYJs00r8gEHX/AW/z4CpsbYLvnVhB0AQbePI0a
- lHZ1Ak103m9K40eleRRalGV5fwbb0as=
-X-Proofpoint-GUID: -P9SaVb6778_xlRYyIMXVRl0VTE5oXcC
-X-Proofpoint-ORIG-GUID: 0sBHabIBB0ckyYCKlJlYicTeUFOfz1ke
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDAzOSBTYWx0ZWRfX4J5dAl9u759L
- rT9uKhreq+kgFGehbXFgANNFnlZVuOVfZmYGiwxKvErlkfDOv8is/HhpL7W9BNBgRA6A3XWwK1A
- 4/zd5M1kzlR0CwVk4nTPbQm32HQNT2UGiSsfiqWy/EkK8tVI81N/KS/UOVnS9Pbi3HPYhe+QfzL
- edhJkLDi++tYV7s0tC3lTuFVvKy94KNCdHcpdwfPb//OWJO++cA5C1OVLaasFqsG0N/ywOVlic0
- +4O29VS7mb8fFp0TbHR0kLIGVSs8W2p+gAXZs+swYf+Wk+PSZju8xsTFpw9ucNzCSWEDmtKej0R
- 9nI2Tnyq9N64SMLiRDbBpAG4OIdfa8fcICQNs3spjr5sqp2vGWSIJ9SiaQqUwTCBZjgfCzUniC4
- wRrNtmnund0BktyFsPcubBtBre5IzthVX8f0vcgKsoXWfFNXd7qSYjq5eMv2DBZlbnvUv3pWCjV
- I/I1MFCafIGdJmBXQ2w==
-X-Authority-Analysis: v=2.4 cv=ScFi5fRu c=1 sm=1 tr=0 ts=6b34e1cf cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VnNF1IyMAAAA:8 a=7H5KSwL4fNBDYHEcjjsA:9
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-30_02,2026-12-29_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 suspectscore=0 malwarescore=0 priorityscore=1501 bulkscore=0
- lowpriorityscore=0 adultscore=0 impostorscore=0 spamscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612300039
 
-In a kexec/kdump kernel, linux,drconf-usable-memory holds one entry
-for each LMB in ibm,dynamic-memory (or ibm,dynamic-memory-v2): a
-counter 'p' followed by 'p' (base, size) pairs. The entries are
-parsed sequentially through the 'usm' cursor, so each LMB must
-consume its own entry.
+Hi Eren,
 
-early_init_drmem_lmb() returns early for reserved or unassigned LMBs
-without advancing 'usm'. Later LMBs then parse entries belonging to
-earlier ones. Here, the last two LMBs (a hotplugged 512M DIMM) read
-the entries of the first two, and apply their own hotplug flag to
-those ranges.
+Thanks for picking this up. One comment below.
 
-This was seen on a KVM pseries guest with crashkernel=512M and the
-following QEMU memory configuration:
+On December 29, 2026 4:09:09 PM GMT+03:00, Eren Özen
+<erenozen@protonmail.com> wrote:
 
-  -m 10G,maxmem=12G,slots=8
-  -object memory-backend-ram,id=dimm1,size=512M
-  -device pc-dimm,id=dimm1,memdev=dimm1
+[ ... ]
 
-First kernel, where the last region is correctly marked hotplug
-(flags: 0x1):
+> -     rtwdev->hal.rcr |= BIT_CBSSID_BCN;
+> +     if (!(rtwdev->hw->conf.flags & IEEE80211_CONF_MONITOR))
+> +             rtwdev->hal.rcr |= BIT_CBSSID_BCN;
+>       rtw_write32(rtwdev, REG_RCR, rtwdev->hal.rcr);
 
-MEMBLOCK configuration:
- memory size = 0x00000002a0000000 reserved size = 0x0000000026c80000
- memory.cnt  = 0x2
- memory[0x0]     [0x0000000000000000-0x000000027fffffff], 0x0000000280000000 bytes flags: 0x0
- memory[0x1]     [0x0000000280000000-0x000000029fffffff], 0x0000000020000000 bytes flags: 0x1
+rtw_ops_configure_filter() already gets FIF_BCN_PRBRESP_PROMISC from
+mac80211. Would it make sense to keep track of that flag there and use
+it here as well?
 
-kdump kernel, where the first region is wrongly marked hotplug:
+That way the two places deciding whether to set BIT_CBSSID_BCN would
+use the same setting under rtwdev->mutex. It would also save us having
+to read hw->conf.flags from the firmware event worker, which runs
+without the wiphy mutex.
 
-MEMBLOCK configuration:
- memory size = 0x0000000040000000 reserved size = 0x000000002591a67a
- memory.cnt  = 0x2
- memory[0x0] [0x0000000000000000-0x000000001fffffff], 0x0000000020000000 bytes flags: 0x1
- memory[0x1] [0x0000000020000000-0x000000003fffffff], 0x0000000020000000 bytes flags: 0x0
-
-The wrong hotplug flag is what breaks the kdump boot. memblock merges
-adjacent regions only if their flags match. If the first region were
-not wrongly marked hotplug, the kdump kernel would see a single region,
-0x0-0x3fffffff. Instead, it is split in two:
-
- 0x00000000-0x1fffffff  first kernel's memory, reserved so that it
-                        can be captured in the vmcore
- 0x20000000-0x3fffffff  memory available to the kdump kernel
-
-radix_init_pgtable() creates the linear mapping one memblock region
-at a time, and allocates the page tables for a region from within
-that same region. It starts with 0x0-0x1fffffff, which has no free
-memory because it is reserved. The free memory in the second region
-cannot be used for this, so the allocation fails and the kdump kernel
-panics:
-
-vpanic()
-panic()
-early_alloc_pgtable()
-early_map_kernel_page()
-__map_kernel_page()
-create_physical_mapping()
-radix_init_pgtable()
-radix__early_init_mmu()
-early_setup()
-start_here_multiplatform()
-
-numa_setup_drmem_lmb() has the same bug: skipping reserved or
-unassigned LMBs without advancing 'usm' causes subsequent LMBs to
-read earlier entries and assign those ranges to the wrong NUMA node
-via memblock_set_node().
-
-Read the counter before checking the LMB flags in both functions, and
-advance 'usm' past the pairs of any skipped LMB.
-
-Reported-by: Tasmiya Nalatwad <tasmiya@linux.ibm.com>
-Fixes: cf00085d8045 ("powerpc: Add support for dynamic reconfiguration memory in kexec/kdump kernels")
-Signed-off-by: Sourabh Jain <sourabhjain@linux.ibm.com>
----
- arch/powerpc/kernel/prom.c | 32 +++++++++++++++++---------------
- arch/powerpc/mm/numa.c     | 33 +++++++++++++++++++++------------
- 2 files changed, 38 insertions(+), 27 deletions(-)
-
-diff --git a/arch/powerpc/kernel/prom.c b/arch/powerpc/kernel/prom.c
-index d218c8cc1f73..8d190fb60583 100644
---- a/arch/powerpc/kernel/prom.c
-+++ b/arch/powerpc/kernel/prom.c
-@@ -536,30 +536,32 @@ static int  __init early_init_drmem_lmb(struct drmem_lmb *lmb,
- 	size = drmem_lmb_size();
- 	rngs = 1;
- 
--	/*
--	 * Skip this block if the reserved bit is set in flags
--	 * or if the block is not assigned to this partition.
--	 */
--	if ((lmb->flags & DRCONF_MEM_RESERVED) ||
--	    !(lmb->flags & DRCONF_MEM_ASSIGNED))
--		return 0;
--
--	if (*usm)
-+	if (*usm) {
- 		is_kexec_kdump = 1;
- 
--	if (is_kexec_kdump) {
- 		/*
--		 * For each memblock in ibm,dynamic-memory, a
--		 * corresponding entry in linux,drconf-usable-memory
--		 * property contains a counter 'p' followed by 'p'
--		 * (base, size) duple. Now read the counter from
--		 * linux,drconf-usable-memory property
-+		 * For each LMB in ibm,dynamic-memory (or ibm,dynamic-memory-v2),
-+		 * a corresponding entry in linux,drconf-usable-memory property
-+		 * contains a counter 'p' followed by 'p' (base, size) duple.
-+		 * Read the counter before any check that can skip this LMB.
- 		 */
- 		rngs = dt_mem_next_cell(dt_root_size_cells, usm);
- 		if (!rngs) /* there are no (base, size) duple */
- 			return 0;
- 	}
- 
-+	/*
-+	 * Skip this block if the reserved bit is set in flags
-+	 * or if the block is not assigned to this partition.
-+	 */
-+	if ((lmb->flags & DRCONF_MEM_RESERVED) || !(lmb->flags & DRCONF_MEM_ASSIGNED)) {
-+		/* Skip the ranges associated with this LMB. */
-+		if (is_kexec_kdump)
-+			*usm += rngs * (dt_root_addr_cells + dt_root_size_cells);
-+
-+		return 0;
-+	}
-+
- 	do {
- 		if (is_kexec_kdump) {
- 			base = dt_mem_next_cell(dt_root_addr_cells, usm);
-diff --git a/arch/powerpc/mm/numa.c b/arch/powerpc/mm/numa.c
-index 489f9cbc0b76..aa96826f11b1 100644
---- a/arch/powerpc/mm/numa.c
-+++ b/arch/powerpc/mm/numa.c
-@@ -866,27 +866,36 @@ static int __init numa_setup_drmem_lmb(struct drmem_lmb *lmb,
- 	unsigned long base, size, sz;
- 	int nid;
- 
--	/*
--	 * Skip this block if the reserved bit is set in flags (0x80)
--	 * or if the block is not assigned to this partition (0x8)
--	 */
--	if ((lmb->flags & DRCONF_MEM_RESERVED)
--	    || !(lmb->flags & DRCONF_MEM_ASSIGNED))
--		return 0;
--
--	if (*usm)
--		is_kexec_kdump = 1;
--
- 	base = lmb->base_addr;
- 	size = drmem_lmb_size();
- 	ranges = 1;
- 
--	if (is_kexec_kdump) {
-+	if (*usm) {
-+		is_kexec_kdump = 1;
-+
-+		/*
-+		 * For each LMB in ibm,dynamic-memory (or ibm,dynamic-memory-v2),
-+		 * a corresponding entry in linux,drconf-usable-memory property
-+		 * contains a counter 'p' followed by 'p' (base, size) duple.
-+		 * Read the counter before any check that can skip this LMB.
-+		 */
- 		ranges = read_usm_ranges(usm);
- 		if (!ranges) /* there are no (base, size) duple */
- 			return 0;
- 	}
- 
-+	/*
-+	 * Skip this block if the reserved bit is set in flags (0x80)
-+	 * or if the block is not assigned to this partition (0x8)
-+	 */
-+	if ((lmb->flags & DRCONF_MEM_RESERVED) || !(lmb->flags & DRCONF_MEM_ASSIGNED)) {
-+		/* Skip the ranges associated with this LMB. */
-+		if (is_kexec_kdump)
-+			*usm += ranges * (n_mem_addr_cells + n_mem_size_cells);
-+
-+		return 0;
-+	}
-+
- 	do {
- 		if (is_kexec_kdump) {
- 			base = read_n_cells(n_mem_addr_cells, usm);
--- 
-2.98.0
-
+Best regards,
+Luka Gejak
