@@ -1,67 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798663504;
-	b=2rjDIpSRqv4pa/RQ3lRy6rvnjJCEjRFtW5uZm4/H7JmULshuAYyfO0O5IB7sf058mjDy
-	 W9ce03Fbq3709+Qspy0+bcxcSFU2KoqSFaC6ePv1nV3mVF89z4XEVT3EeH9lhUWPa0vpC
-	 pVNRMQtrR+KpRd9ZQZHLYTC0H9yxJ7HVaNP1DdD6TRJMoBjG9liSmjIc37pkR0Ec8rm0v
-	 fh0TuxnjB0VrlzM6vtp9Svj4yYmteOV9QMs82593zAAApwAsn7tsFF68Y8gCZFQg4QMp/
-	 pLSIdrUSlfAu7MrrezBUg6/3l1uLwSt0Axz/iSwaOjy0f8VHa2qp+jigt+Y//ntYL7Q==
+	t=1798663506;
+	b=byhJmGueLIJo9ohzi5ZR0nJfKPA9SDa4Vr9F5k1e7tSkxYEuaOBokEvthUX8fIeTUjLs
+	 ktjFn6DS79GNKu36JDbQKWX2oKLzMHqhvcRP26G2VICPB5oheI/cOJvztkvCIDcBzQiFC
+	 owHkWGibEvdAvbWQ4Oh8yu+DUCf7IcAZr14runxtd7zdQbC3Fm5LKsVwMA6Ze9kmALmky
+	 panUnk00UWXxH3tEUJ7uzbb2QCtUKnu85HHufQKQz4CRowF6v/X5rOGHTSEJcS/7sWtGr
+	 WsvJIJkTUaRclQvR9pDOgNSjdyg6U/HvITJl3uwTaPsDBFGGJxlAr0srrOehofb61xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798663504;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798663506;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=iolhbONClF8QxC6Wcdtq1/xltgDFfsjtw6cUb70EWu0=;
-	b=QINI+qEX7SOp2kbpNTWKVK2ew92FwQFpMrWj77LobrWcj0FGIvNUeVm4IRqKi8Ud4Iet
-	 a3QH2+lNSrdDe680bRNb0SQv8KIjBFQ/l+7IqUJjrYJyIV/9bI0jbFyhIaMwPUPOJ7l5H
-	 H4c0+5wRbWFc9uhQRMlHc5aKNqcJN3Neb7F5OhFKgucnblJBSzWrs2I10s0FO7WfbLThV
-	 mJjmUm/U0D72de+vb+XlauILp5UUaTN+0+3szZhAAQqn4/NVEV886f21FlG6HfDxgG8g0
-	 4Az2QTubSsinMKgrTTkbODLskX6bUK7XvMC47SP/+N7L23/wgnEgZwIdMK9ltyDquNg==
+	bh=aUepgzDdQdJrGqwLBTfn6CbyBwTRAFTNT2oU9RMzvfo=;
+	b=a8y9YG9tFnRgV9UvWCBgnyXrODM19V3BO4y4R7vg92ompFJLipLX5hG8dD03OwguoXot
+	 eXATrIjZeKJCrGp2nqhTvjZHUCq/o4UsvsqeliM/DDSzfEHRaZfIV6QURusvegYUKCW0n
+	 xyu35evBos1cyTpbJLOtwMufw9VgnAT+fp1BvNUybq8gzSiYZxWwkJcO2MMKExMyI4lio
+	 szb5GnZKhPrpNQ58xEgjKZOJI721At8awbliEY+Y5IhRMu7XlWaHzIZwV7Sn95UHzjGCL
+	 etUIlBVjfiTI8OigDUvef/Bc3jxBZaZ0Exhf4ZRiSJcUn2NwLwGnJOElTz0VmbahSXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="JWa/oRQd";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mOmjukMS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7F86606A31F;
-	Wed, 30 Dec 2026 20:45:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30B6E606A685;
+	Wed, 30 Dec 2026 20:45:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JWa/oRQd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABFA71F000DA;
-	Wed, 30 Dec 2026 20:45:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mOmjukMS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 888331F000DD;
+	Wed, 30 Dec 2026 20:45:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798663504;
-	bh=iolhbONClF8QxC6Wcdtq1/xltgDFfsjtw6cUb70EWu0=;
+	s=k20260515; t=1798663505;
+	bh=aUepgzDdQdJrGqwLBTfn6CbyBwTRAFTNT2oU9RMzvfo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JWa/oRQd1pTWSBUX+D//xzg3bAf9lSr6BCpoLfHr5v+2Ur2byXuOVGiDX2WEIB4g3
-	 Qy2Cw2xVaUeQkx6NMpitvplSCcaRNRyL70k1D0XsnJDGWlMLt2s/d8EQsofnXTgYIR
-	 w16FRvIIO75VN1kKBJjWzmhyPqWv4QBEI8930p1wvpSwy6M1TeGxqZdmzpjSyRKIkR
-	 lPPKi/HqfQzC4p2ZMcGFiD0zf+4ec/xc1F7tZdlkJwh6hr6EY5efI6+W852S2JXF18
-	 8YUFBSoCefGnHeDPEEdRcT/dC9WE1W8B2VGh8VEy3a2nzZqiVvrAfztOVXnFd7NUh3
-	 TRd0qUlg74Ibw==
+	b=mOmjukMSl9wLbkxi6s7vo6Nk4ZTgud4w4uU2NjxHC3pwBIOSMCJzUnB8UIUf1F/es
+	 +Xt/KT7iINuwlOXlwLR1TaWlKK98t7eubzINeixIMe7CcqDE0vQ2/LMTgMq/1Lh32k
+	 eAQ8RSZxnzlQJznQL4fGpu6RnSh8PhIr1RZ/345+7aEx7X2OKgFgBhvRmBs78ejcL7
+	 qVq4GVmckWeJEluAG5tIckWvPy0R3jxx236tpdFECKm42AVsV+fW4EfuLicW/wFUq+
+	 ZAa1JRrmHTh+ZPWrcCHmKf9+gQIgcxreGdG2geewvywsHVZf9uslsA2uaw9pJjj3Dj
+	 zEHIu/GZU4Rmw==
 From: Sasha Levin <sashal@kernel.org>
-To: Yun Wang <arsenova@a7snv.com>
-Cc: Sasha Levin <sashal@kernel.org>,
+To: Hakana Shiomi <hakana@lunation.studio>,
 	stable@vger.kernel.org,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	YuanZhe Liu <25031212351@stu.xidian.edu.cn>,
-	ZhaoJinming <zhaojinming@uniontech.com>,
-	Michael McAllister <me@michaelmcallister.org>,
-	Ibrahim Abdelkader <iabdelka@qti.qualcomm.com>,
-	linux-bluetooth@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	regressions@lists.linux.dev,
-	Zhao Li <enderaoelyther@gmail.com>,
-	Shuai Zhang <shuai.zhang@oss.qualcomm.com>
-Subject: Re: [PATCH 6.12.y v2 0/5] Bluetooth: hci_serdev: fix hang when unbinding during setup
-Date: Wed, 30 Dec 2026 15:44:33 -0500
-Message-ID: <2026-12-30-1-daily-reply-0001@kernel.org>
+	gregkh@linuxfoundation.org
+Cc: Sasha Levin <sashal@kernel.org>,
+	tj@kernel.org,
+	hannes@cmpxchg.org,
+	mkoutny@suse.com,
+	ridong.chen@linux.dev,
+	lulie@linux.alibaba.com,
+	harshit.m.mogalapalli@oracle.com,
+	cgroups@vger.kernel.org
+Subject: Re: Please apply 94a4acfec146 ("cgroup/psi: Set of->priv to NULL upon file release") to 6.12.y, 6.6.y and 6.1.y
+Date: Wed, 30 Dec 2026 15:44:34 -0500
+Message-ID: <2026-12-30-1-daily-reply-0002@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <mjDo960Edrk-ApEpEpPDNxU3JgaJ6m3yYhLQxHYvi-ocfRrny8YvCImbSQCMkspnAcpGh3uTe5udsN76UBmzkQ2jEtJXWkYNHwMtOOFHK70=@a7snv.com>
-References: <mjDo960Edrk-ApEpEpPDNxU3JgaJ6m3yYhLQxHYvi-ocfRrny8YvCImbSQCMkspnAcpGh3uTe5udsN76UBmzkQ2jEtJXWkYNHwMtOOFHK70=@a7snv.com>
+In-Reply-To: <010601a2b378dc61-abaf0e28-7afc-4f3b-a50b-d006967435f6-000000@ap-northeast-1.amazonses.com>
+References: <010601a2b378dc61-abaf0e28-7afc-4f3b-a50b-d006967435f6-000000@ap-northeast-1.amazonses.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -73,29 +68,17 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 27, 2026 at 07:13:04PM +0000, Yun Wang wrote:
-> I reproduced it, and the problem is real. When the controller stops
-> taking data, close and reset hang on mainline (19ccdec18fd3) and on
-> 6.12.123 with my v2.
+On Sat, Dec 26, 2026 at 05:49:32PM +0000, Hakana Shiomi wrote:
+> Please apply this commit to 6.12.y, 6.6.y and 6.1.y:
+>
+>   94a4acfec14615e971eb2c9e1fa6c992c85ff6c6
+>   cgroup/psi: Set of->priv to NULL upon file release
+[...]
+> 6.6.y also lacks fadeedd7cfc5 ("sched/psi: Create the psimon kthread
+> outside of cgroup_mutex"), the follow-up fix for a5b98009f16d that
+> 6.12.y and 6.1.y have.
 
-Thanks for reproducing it.
-
-> A small change to patch 3 removes it, and I'll send v3 of both series
-> with that if you'd like.
-
-Yes please, and a v3 for 6.12 as well. I'm not taking the v2 series as
-they are.
-
-For 6.12, please use the form of the 6.6 series, without these two:
-
-  ee43bade37c4 ("Bluetooth: hci_serdev: serialize flush with transmit work")
-  62fd917f6d2d ("Bluetooth: hci_serdev: stop write_work before closing the port")
-
-and with the fix for the HCI_UNREGISTER race in the last patch, as on 6.6
-and 6.1. 6.12 can get those two once the hang is fixed upstream.
-
-Could you also report the hang to linux-bluetooth with your reproducer,
-or send a fix there?
+Queued for 6.12, 6.6 and 6.1, with the psimon fix for 6.6 as well, thanks.
 
 -- 
 Thanks,
