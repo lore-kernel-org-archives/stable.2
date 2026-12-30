@@ -1,121 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.149
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798646611;
-	b=ma5wMXyZwtUXp6/IH81bPp5aqFMzVHct0R/lB4WCCkv8XYu1rRFmS/LD7qV4sRg6EZfE
-	 4mZRKrnBb/Pk95aJkqvC8UCyUbSdbcpes/KoflMnMKsYvjbg3sLFzIym1VfL/yj1MvLkd
-	 j7ZBcUO2DW5GKZrhqzFExDQ61zC9/bOuvWDlZtVIUX7fwFYAH2bT4Dtcq+WAhnyKNwbCX
-	 cIg4v8DJQYBjgxvLlo4LDm16pgUMUPlpP3cPHekVx5+oa40kdvPGU5thYP1M04BKhoPCd
-	 EIZdEIxPcTQx0GM1sgRtKWLYVt+ngEyr2QamZzVBVT77Kja5ElyuuTSofab0ez1kPUw==
+	t=1798646772;
+	b=K3+1ikzEoqXittxln5WPYydKZH7DenU9i/PW/YiPd98Ifcaj3V2/rk5I88AvOgNvPium
+	 yewkYtTt6wZoemYlQLCxVC19anNvWy91cT79dUKS5psg0TGJ88plxFzR+NDXSz7hH5XDc
+	 ziAheNgzUcbOjtiCwYSXkbpZb4ZHnKKaRbjC5XVesTzNXjcZXhkSpy7bCTDxtUV02ZGVf
+	 Quo0dx65Qs5AEKg60/MN7l8AqMClthJbCghUT4dh3fe6DmhFW/xR8ZTAaMQNMrfsHKEqP
+	 BPlb4if0/19spZyb1/Y5ZpQXM1189GwFJM83poQdyfZJ1cEYv2Kvq5IsW4TcKXrIlhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798646611;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798646772;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=vETh82sKX8xjttN8HDMuE1oWZvQk0LenOUTVqNOBSmo=;
-	b=ATNtrpvTiMVbK/Jh0lY6qREpfgYexkZW5Jsx3w0r9oaR47mFp2d6LKViJrWHhEWcT7VZ
-	 w1Gy2MkKu3MYqwQowx8Fl7yyqsxkWmhJk904m3bRzjtlZHY1xgkjYXMSV+UrXGKqYd5VS
-	 SQlrjlx/qhx3PJ7zvS8F5O4Gpa0/UMGbSgYLYrS42qmTPERm6AduQ2BmGfnBa8SSeI7+N
-	 Pg4pehO21NLpPtyxu+WV2jukiEh+GGht8BjktqjBNyJ8VCHPUhsfFunWGfrrXPIwNrVjT
-	 gImK02/LIK2ODL5koU1l6aETbe4x7J+Y0fVo83FY1aolgxY3H6114GpZOG6XbR1nrPg==
+	bh=lzSRVYvX7hRJdGEaCYvcyrKQ1GwBkl0mFpPaYtKPLFc=;
+	b=wjnKZZtQwI4yugfffuW38vudp2KUTlNZih5mxa2sP2/6M/MOvuh8rx3hOTGCOHFn7TUd
+	 r6gquoEXz+efr73PYp6S2wHBsMKc0+K2WZC0y/RFl4Kj2S4a1QL3agE9Wosu340Z7Rw7+
+	 +xHwA/CQwdzPc3mCyB+JXhBgIKavIgj0B7lmB8UpoIDDI3NJ7sPEeUjGgXcBOeDXeBixZ
+	 12K9vzWHqvHi2BYc4FCfTooFMwK1hDjEUBRmN+9dEL0QO+YWMmnsDHG+p/zPNzVD5XEJL
+	 yMNat25RLU2q7BEMVbXh5rEPvURq4exY12xPRWkk4x68hDPZkabc1/ETm+fYAO9PVnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fastmail.org;
-	spf=pass smtp.mailfrom=fastmail.org;
-	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=rTPOl+6B;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=dqruK0JL;
-	arc=none smtp.remote-ip=103.168.172.149
-Received: from fout-a6-smtp.messagingengine.com (fout-a6-smtp.messagingengine.com [103.168.172.149])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Nqghf0VZ;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6C27606A683
-	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 16:03:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6C27606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 541A7606A31F
+	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 16:06:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 541A7606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=rTPOl+6B;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=dqruK0JL
-Received: from phl-compute-09.internal (phl-compute-09.internal [10.202.2.49])
-	by mailfout.phl.internal (Postfix) with ESMTP id 070CFEC042A
-	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 11:03:29 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-09.internal (MEProxy); Wed, 30 Dec 2026 11:03:29 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.org; h=
-	cc:cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
-	:to; s=fm1; t=1798646607; x=1798733007; bh=vETh82sKX8xjttN8HDMuE
-	1oWZvQk0LenOUTVqNOBSmo=; b=rTPOl+6B5aWkjxlWFsbqHOKYGD4dlOFAbNRvM
-	I+FlyZ46HhgWJ2HZNyrC8Hx2bqKNXGUN1BAo7IGvaPgzxqxo5TENm9BS19Y3mU/E
-	F+wD2HhCvIjH+j/qcdLSKhjGj0rsi6hdv8UGGzrHqHVFfSyFnrThRnmvp2VSMyMi
-	prFobg68Y5mL182lm3tVs+2IECbTqAWIfEbpaVmd4oyJN+PoA5Hk4b9kCowm/b1J
-	jcKGpLfmajiEJkpX5c2ezvMQLj/ysmNc3qYsHi52o+eHJvAsesFmRJDoIHF4oty9
-	FGW5NcrVoIy+to7etjTXgUuSStEsS9ErIy55Xp9yWj1HeSqog==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1798646607; x=1798733007; bh=vETh82sKX8xjttN8HDMuE1oWZvQk0LenOUT
-	VqNOBSmo=; b=dqruK0JLmrszEvEdjPg8+YgPce5OKVyRKyXlFCTjB+GTCyyClTo
-	mv8NVDO4c9fK94ZcDkKJeYWl+mJCQ7JKGDq45kgESzb04gF3AtbbiUyyMNTXci5/
-	J8Yc+ybMBqb0/jh8e8+Svvv9uMOtxcCEhoYNsn1KRbrWXJ/BKzk3Rl5fbOOm6EC4
-	d6gKJ//NtB9Lm4pr8S47PsHdWEdgdSiAFIRLH7rPv/KbJyj3BmEM8ZSRptELPLVA
-	Dsz6+lUaFhPgiMXjbBju6qoc8Y/XHZ8uBYiRVbrYSF1+LLP/OOL5v2bU//H1v5f5
-	Urp5f5J3hau61IA2yRDvzL3bYbDwJzh2xDQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=fastmail.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1798646607; d=fastmail.org;
-	mf=PGljYkBmYXN0bWFpbC5vcmc+;
-	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:RoumfELK/jNjHdDKdKL3nEbtXmwpu3RGQxmLPQiMmkQ2lrA
-	k7H7dGkoTV9CjgUEbebYweypJjI5/CSAlsozibOqU1CcAXhLAFgQYeKAlwISh45i
-	rIaQCb/DnqsWOlUssYtfNxIsz9cqcnw5c2jcAgxB7//VTowMKmgIxWG8/4hSqWDm
-	k683Ve6GpmlQbDFYm9UGsY5ikhqYe+Opwy94P0iUFrvbfvARuRfhTHjBBRf1Pfq/
-	Qr8jw837N8TFWqUVDPm35KI57SfnFA8YPlS2LRgiW9LfiEEnTmx2Z57e9QEwKIzX
-	Zdc6uFREiaT/FJK1aZVT9x4O60Z3dJGRbmkEsDw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=9;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:V4VwsKVtz/nA38OujxUkO1/z8hBtvMyNoQxEynHcf3c=:I4ipCQzk2/yr4CUzHZcwUDCG5MERgGzpdsNky+dSyFY=;
-X-ME-Sender: <xms:Tis1a1JPYkoSaLjEYDQh50D9lewdRM8OtJacSci_QCeTC7Dii4-EPQ>
-    <xme:Tis1ax3gZsnhMJF_FKNyMQU2jiaMAlBaazFfyB35nVGXSHi3fDbxrxOqb580TRWCS
-    48z1oGvy1VwtC5vqNVgW_VSFG0CRkg4U6fVKgDkzoe6D1Sv38Xyco1A>
-X-ME-Received: <xmr:Tis1a75OmDaNIZLcaVkoM8w2QApRIEkMGXWmozXvsZDGmK_uIwHTXF2PSBYX9fL6>
-X-ME-Proxy-Cause: dmFkZTE/41HQdmmDpW/peKO45ybmKgk/zFrmJ1+MguSvj4qMV1IzPIfe7wjCby1pOlcVUT
-    PwK3BC2IMvtYRSPFeyRQCjiUrGu/MgwYIX3swlRDJLrZ395ZJdZJ3khRBdpHRhQBvLt+Rf
-    QVCKCraUytzazTrS1LZvAGMjIp6/OmPQYaEKKKWqLoCVSmNh7W8I7HMgkSTo/7U9DG++r4
-    X/8MTiw9N6cdRia+TTgZegvBu2yC8SWq2IZXTTYDJ6t61JkW3QvQ8t1HHEinnY+6J2Dbw0
-    qVpRWsEA9EGsPs9/K+b/vYfWQkXvNRktlEZq0Jr8Xsip+Ry86wX/EKXyrHerc4dO3Te7h/
-    ozk9juCfL5qe6/mEdGh5MP9QdTP25pSvyYKVOW96KxESjgvdjP13WxnYFqQz6awhC04mkY
-    gnDYRnb2yx8XC+cw7D0PEDNXa5/Bfg9E4ySpjyav8eHkeYmG4wYx5SV3N9ceVO9ZIdYg/I
-    8CbYyQSU1ti6YAMI/TBfodynkRLVfH7ZBd9GOhbDpwH/gNrG/zRoOONn1qbzC59oaI+Jqo
-    a6ychE/3IPBf1SxMqveeUFB4nsAc1k0RTdB+vCN41RaGjFlEGVyyiuAHWJnFc0M73yeB8S
-    Tasa1pnvIFzb+OS5oevgqE0si7CXPdr3D2eRrDXnsHW9qwsalaV5Bd1RhIIg
-X-ME-Proxy: <xmx:Tis1a6-aDcPdOZcEaC58klZxZw5NUixgatjXZPVJYOHDlB8u1AnYBA>
-    <xmx:Tis1ayVy8hQTIfFJ6jYvmpwq2borvnNl-T5Mc24l6UYrlVZot8FJCw>
-    <xmx:Tis1a9rSTJw_4uxsETJEELZhNlDPM46pcpUZcBpSv2a4koLBHnTMrQ>
-    <xmx:Tis1a8lgqpLfSdHSHh0EJkkZUwWEUgZjhpMyZA2FIRgywH666CfRZA>
-    <xmx:Tys1a7urC48fhswDUkj_oq3B2DAFWrWBeYfirIidXtLNuPgP6U4z09bW>
-Feedback-ID: ib53e4b78:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 30 Dec 2026 11:03:25 -0500 (EST)
-From: Ian Bridges <icb@fastmail.org>
-To: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Tom Talpey <tom@talpey.com>,
-	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
-	linux-cifs@vger.kernel.org,
-	Ian Bridges <icb@fastmail.org>,
-	stable@vger.kernel.org
-Subject: [PATCH] ksmbd: do not use the length of an xattr that was not read
-Date: Wed, 30 Dec 2026 10:03:06 -0600
-Message-ID: <20261230160306.733316-1-icb@fastmail.org>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Nqghf0VZ
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bdb7bf1054so47978125e9.1
+        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 08:06:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1798646771; x=1799251571; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=lzSRVYvX7hRJdGEaCYvcyrKQ1GwBkl0mFpPaYtKPLFc=;
+        b=Nqghf0VZjiKs+wiuP9QWHM7vzwZPpQE+tm/0x0KcgHD5t3E3pmlKR8fR36QKL0aBTG
+         R/rIRIp8xgVFlG92Tw7PRri6zHMI0Rv724rMCurKH5t7GbMTIFkTJgC8kSzPNee2uqBH
+         ysa76leaQK74mmaB7E3M0yczWjVTLIKPEcGWQEQZjUHmP+w9IgPX+Bh8xqbR4q+EQG1B
+         mDBbdiLc0Oc1WJrbU6mq+twEBxgzrWRXsXYUbTDylmHus0h5JFxvw2s20YVjNkecQDDY
+         8fX7UkohAUBe01nb4lGBTu9WzoisnXblsoA/Jcas7e9kuwQVm/Dsru51Xo+OpfGDR1py
+         4HvQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798646771; x=1799251571;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=lzSRVYvX7hRJdGEaCYvcyrKQ1GwBkl0mFpPaYtKPLFc=;
+        b=xxzEjV81khlRM8reX16ptD7wqko/2JAq/Nh1kcsB9B6qaL273ybBXhnQMm2gFdZeAY
+         W4f5rvvWskD+N7nN4UtZuvWUBoqake5fzZ4nVpyjtPPQ19qO8U8Zh4EwecQZ1qn3pa6R
+         Z+aqpdhAwwIYhA4HWj4v3wYVQDz4FUeE8D93Hay8EJ+XmcukGkH4hos0hw3FS6DC4vac
+         egfeMvtaoVmevSfjgXE8TAqXWa86WlLBg6XOZJE5OReMqqZxPJA36Mnh1CWf3HuLpeM7
+         HhAGv5UA8IdrahN9XfL81kVrC8odUaadx7pD3qdtUkwDqZL1SK5WXs4pHWwGoftoEKf2
+         KPRA==
+X-Forwarded-Encrypted: i=1; AL+hErGRhoKMHRUZ5PpPMg2lD8aT52fqmxyUGHPlXQSfMv68HodkomhUfiBiXo8J6cX8AZhik5qE9f0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGsn7e5/MzgC2L0cmiyYMmVdz2XEANkWwIN15snHa6pJFjFQ93n
+	IiG9NAgMFM/Aa4IIM/fZNSjZBuW79rDChG3gfht80EsuD9mI3egKnBV7YdLtxNBKrs0=
+X-Gm-Gg: AZFdTZfxUxX1Yquvhg/8TPT7nV4MS2VkVvljYvLJpYGs0Weh+czfcA2zPgtTPtLoFgm
+	3r9BtLC4yLmu2iHDIR4u5jnoYnEni7PtRtL7qexU/tEkjtrHLjTtECWMwLbW/t6jIG8th5rVkuA
+	KEWxE0DYfhWccPz7NEL5YMNgUzLdN13qkQFVnv8o2TadF0WAi42n6DWgUtcdw/IzSZBMuueFdyI
+	WeVVL5iedbHJWn2rObmttITUbDok1SBF9AOJeaCeJWZA6o78qyT4/g3W4H8eUKEH9v/7ca3d4uL
+	Cy/dQyQxtZBZ1Rh21ZCY7jwZJTRAzLw8GFzI5T6HLhgocKQTbu2eoZPhCltiexZNKsvy35iRDNm
+	QSyUp+ci14/PXZudnEfeClGUcZtVyWYNErr4c+CsKuLW9pSwOxNYFr/vix+uUQLf+A0R2OQfelI
+	OQl1yvdpn7xCTpJzNE5tRYKVNUk9bEWlAzJfrKTXMIPQCxE7Pya5bkbVDL1jazakoPjkp4XO+jF
+	bv09c8/tWdSrYY/G7VjhGo1cxbM0r9X0INCkykWXvu+6CuLfU6xSo9zn4rqsBwMcJxTncmphpRF
+	q0g6i6mddgtkN7/YqOSOFidUlr2UH8iDPWpCxHgl076G7stPKnPXG3nYf/xhgeG5qFm/LcuVsWr
+	uPG/kpm/Q9/+SKM4=
+X-Received: by 2002:a05:600c:8b17:b0:4bd:a1a5:d500 with SMTP id 5b1f17b1804b1-4bdcf8b02camr438102755e9.21.1798646770594;
+        Wed, 30 Dec 2026 08:06:10 -0800 (PST)
+Received: from ?IPV6:2001:a61:13d0:5801:c7a:d8f8:a0f5:f179? ([2001:a61:13d0:5801:c7a:d8f8:a0f5:f179])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2f96d9sm1112575395e9.8.2026.12.30.08.06.08
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 30 Dec 2026 08:06:10 -0800 (PST)
+Message-ID: <f0e23a48-fa9a-42a6-91f0-de8b24569a68@suse.com>
+Date: Wed, 30 Dec 2026 17:06:01 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -125,49 +93,48 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [usb-storage] [PATCH v2] usb: storage: Ignore UAS for Initio
+ INIC-3639 (13fd:3961)
+To: Hafidh Musyafa <j5musyaf@gmail.com>,
+ Alan Stern <stern@rowland.harvard.edu>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ linux-usb@vger.kernel.org, usb-storage@lists.one-eyed-alien.net,
+ stable@vger.kernel.org
+References: <20261221104316.7654-1-j5musyaf@gmail.com>
+ <e542c5bb-e5fb-4246-9075-62b26cfc15d5@rowland.harvard.edu>
+ <CAExbPXh30Vo7BG+DhE4pmufj5QAOA6-eNkuzbXSMVx5B-UUbxA@mail.gmail.com>
+Content-Language: en-US
+From: Oliver Neukum <oneukum@suse.com>
+In-Reply-To: <CAExbPXh30Vo7BG+DhE4pmufj5QAOA6-eNkuzbXSMVx5B-UUbxA@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-ksmbd_vfs_getxattr() gets the length of an xattr, allocates a buffer, and
-reads the xattr with that length as the size of the buffer. If the xattr
-is empty, the size is 0. For some file systems, such as btrfs and XFS, this
-asks for the length only. If the xattr has changed between the two calls,
-the function returns the new length together with a buffer of one byte that
-was never written to.
 
-The callers trust the length and access memory past the end of the buffer:
 
-  BUG: KASAN: slab-out-of-bounds in ksmbd_vfs_write+0x6a1/0xb30
-  Write of size 14 at addr ffff888001a74e80 by task kworker/0:2/68
-  Call Trace:
-   __asan_memcpy+0x3c/0x60
-   ksmbd_vfs_write+0x6a1/0xb30
-   smb2_write+0xc94/0x1b50
+On 22.12.26 01:57, Hafidh Musyafa wrote:
+>> It's not clear why this should be solved with an unususal_devs entry,
+>> given that the USB-SATA bridge works with some drives and not with
+>> others.
+> 
+> Fair point, thanks for explaining. Since the problem only shows up with
+> this particular drive, a quirk on the bridge isn't the right fix. I'll
+> keep using usb-storage.quirks=13fd:3961:u locally, so please drop the
+> patch.
+> 
+> If it would help to look into why plain READ(10) commands stall with
+> this drive under UAS, I can capture a usbmon trace.
+Hi,
 
-Return early if the xattr is empty, as nfsd_getxattr() does. There is
-nothing to read then, and the size of the second call is never 0.
+at present we are looking at two issues
 
-Fixes: f44158485826 ("cifsd: add file operations")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ian Bridges <icb@fastmail.org>
----
- fs/smb/server/vfs.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+a) there are devices that cannot stand the full range of tags
+being used. We have a new quirk that restricts usage to 75%
 
-diff --git a/fs/smb/server/vfs.c b/fs/smb/server/vfs.c
-index b700bc6d6ee..8f8d15ee6fe 100644
---- a/fs/smb/server/vfs.c
-+++ b/fs/smb/server/vfs.c
-@@ -1005,7 +1005,7 @@ ssize_t ksmbd_vfs_getxattr(const struct mnt_idmap *idmap,
- 
- 	*xattr_buf = NULL;
- 	xattr_len = ksmbd_vfs_xattr_len(idmap, dentry, xattr_name);
--	if (xattr_len < 0)
-+	if (xattr_len <= 0)
- 		return xattr_len;
- 
- 	buf = kmalloc(xattr_len + 1, KSMBD_DEFAULT_GFP);
+b) there seem to be firmwares out there that have a race
+condition between READ_10 and TEST_UNIT_READY.
+Could you test disable polling for media change?
 
-base-commit: 34b91770e8859bfec71f2363fba7af4b71728a2f
--- 
-2.47.3
+	Regards
+		Oliver
 
