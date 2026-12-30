@@ -1,100 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798624163;
-	b=ZgqhPTjGPEQefZvZw6JAJkPymqpX+C+6Paqk9uQXG3VzxSaxNlfIrytf6W6X9rrF2d0k
-	 AgOmW9IE54wE8EmxSF2VCjT4PGDa83YGB30SBBzjPWEB7Z07j59LGkhuQdQmVi3ER71JQ
-	 F5PVK87312OteRvzOJrzWB6rQCFeKR346waA2YT7oEH3tsgpQaQ1szcHaiDOz09aS1jhi
-	 TE7E/PNpFFGU1ZyydqS2grzPdv5kA9PQ3gk5NsXFCEE2KJ1emUh5CZce+F/u7dwTrXHui
-	 Rez3tq+9DcJxF/B0R625cxvQaBLMJJtsLqmIzBpEHZw1YK7SoHsT0fMqRUsMGoaK+3A==
+	t=1798624634;
+	b=W+8oZZuNt133Jmg1diFERck/64ziT1Xal1U7bJRfB6oXLURDc7IENG84+7s9E/ULKnO4
+	 s+C9AUqkae4c64DdD7Wbfp1C0tAe0aCXM9P5A3hhHRb9U0CYP94Li2F0mreQf8j2DYlK+
+	 B/bw36UeDSoz6XBDhz847ghjW6gJoiCYQANP6NtgRMVf6fi7QP5oaO5qoNLgYP39NPhhO
+	 DfyYGYlQD40nEIrKQOxAmq/hKfZqi/KKZ27LpKJZdIlHiec0ukuap5mMnL/oCJe/5c1nC
+	 /t5UPlOLlLsEc4qVqzGbcphliAzN+LzS98OW2XXt9YCEMcFfuDoCUvEl59EPjWywnBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798624163;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=rUFbvIN/csKTWJXGn8qNg540ie4VMhRkSBCUAzxBg/U=;
-	b=VPx5M2yosAok5DMzXYaUXxjFlR/bVV+sJJPqr/IVmwMA4B+wTCVqsTYUf9qhSIh009ml
-	 2OzvmV3K95bJnjF7fwUSy1CS7tivChEGo+B6R/cAdIeMt857LZNPKhLRHa6fJGpXFAEAi
-	 A+HMtTx84kGxHH5mT+BVG7/gq/RCm2s7llARh03BuIoIb/MU/aBJZwnZV1gKepg+ckJwP
-	 t/Am9lc4V5R1HljcawCiGy/x4EU/qxSl/Cz2sEArsMAAB8+j5WGdB91USfQC1yNYm0WWg
-	 NHa5Yb/23IBevghmtFmr3ITvNbr8ulsPEAiVvm3UOXWJYklZzx55GgJTfarKBcTQo9g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798624634;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=d0ehtZQmXSajaYjhr6dIFBGfDsEvEabyuEvKjRIJKbA=;
+	b=W4GVzAlzgpGFUTHhn9w4Zkp/Ffg3GqR4CGs2QG0Cl74WiAtJgknXVH74SO5T3qt4ZuAI
+	 A7RnrevUzFUd6kM7HqPm4idujB6ebHt62zMStDmse/FmHILngo1o6OS5mg6h1YJUbuw7s
+	 0v7Htr13NYO0dU7I+iRHtd+eHQJyecekh4x4kanRHFJhCdVNoT1hzCln9zcfp6A/0TvCK
+	 uhSattis0r0e5TMGV5pN+ABXgrlXf0KtDEG1sCZ3ghV5KMaJE1VP9Tx75n1tRmKSzVIYl
+	 1N14rYVvXaCSr8jj3B2uh9nfb4mBbSZG734xBhS2haPaQjcJyc8/DPrV5TefYJ1zx9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I4Ub58yU;
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=nDnMUta5;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED3FE606A685
-	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 09:49:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED3FE606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A1B3606A682;
+	Wed, 30 Dec 2026 09:57:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A1B3606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I4Ub58yU
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-38d03109f4cso2754862eec.0
-        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 01:49:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798624162; x=1799228962; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=rUFbvIN/csKTWJXGn8qNg540ie4VMhRkSBCUAzxBg/U=;
-        b=I4Ub58yUN1znXUtlmFvZc+lTKqsyk3x2bwjgVptfNtXU8OBExMwsiEi31wR30/Rteq
-         dmltlfiRQ5nA8/WEU0YCdrTzK3osPqQJi99xr6OLLXXb2yvOLeOlVG0WH/EDXbbY24pk
-         +OV4ev+sTpAiMnUQoonZO5o78H2xqRm4RFZ2D7jycoYrVj2do6kQ6+QrwIiRYSOmw0h/
-         GdK9hvt6z8HlWzw6t1duKHZeP4GRgJ4vqBHX//jBnAEVCQTW3TA4jAhPTan/T6tqCmST
-         TrWrGxQztDfdMGCXKfAQq0gKei2pDkNASrqqQKrXdUKRIYZsufphcZoVQXFQO42y0UhI
-         QBtA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798624162; x=1799228962;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rUFbvIN/csKTWJXGn8qNg540ie4VMhRkSBCUAzxBg/U=;
-        b=xrVhDI2w2Yg9J6o24r3ajdxxG3jYZSkNLYwsZLM8RKrTJdoCWMfP4wlmxz3ja8uPpf
-         LLhAkkvWPxhHnUVm7jYVCClR50OhX3NxhSyF4dlG2g6N3QVJSyuUXJM6qrccvyPDDkLe
-         /IkD9jTuh/tTlemPXSQ2Llu/Dp67U2op7oKgq2dco2lYJgxH8+w31yNLpUvl09bkMJww
-         q4VZnIZKEfAq6Y/I0Kk4upgVpT+q8ruIGYsrQlQZf/HEhnwTMvd3009az2of5gUVXANl
-         w4NW6HhUbB9IkHGZvluwyt7YB5ceRYBN5w4mVklJq/pBnJEsOPbLRBd+2WbBZb0svXQL
-         tIdw==
-X-Forwarded-Encrypted: i=1; AL+hErFUKNvHHbfKMhsNj1uDx7jFI7V3DF25A8BEhDBnxCU3/yOag9DhloRJ5adC2gL9JSRONLXg3y4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGkrTJCVGTdyfUo4zltIvnjbgJWgfP2klL67X6AzRScoPBwEg3w
-	odYx6lTynH/K45g9p6KWL7lPjVetWk6eLw6xxMyvBuN+l+fruCX5rDmG
-X-Gm-Gg: AZFdTZc9GlJuTcCqAHLtLcuUa0DFMkPMpkfrggWchYjhVWXSmQaa+A++RjfBfMceYRD
-	qDur3V+YzSDnir1i9HZvGLECf7nYeftVoBWUworl9Oj5F2rC8e+lFxQxflPaPiQnw8njmedewvb
-	PuPcvLT1GqqcuZIX/72/Fp73xoMOmZ+uxd/DgBkMKdvc12ZcgFyyE5rI0wlYGKWJnPp+CL9dQsW
-	FPh4P1atjOTKhqYlH7e1MZ9SAPunHqfYBHpNObszxvlAg7E7MMCmu3HSSTSydsGWwsbG2Guw/JB
-	Jf5AOwKEbDBuc0NEH1CngzUkqPZKpq86HH84pj9XRBRI1tmdCo4ZM9OxLnLjLycVFVE7+9q3aTS
-	4k7ozz0VyYdJnjudyrPK53iv/pmlsbfJ0yaZ1W2I3GTNR9U4Eqd48cEzSFYlweMhw99Lv/X5qif
-	g+DljHm0HvC9x0WMCPysajLsILLj8QRLmTJr2Jfyj6Wgp0IT6Rf8ttR07fel/NINNHuvYU609lt
-	nv9W6I8ne7JaDWFS8ofWJRiGBYPGhwfCIQwLf6Xs27R9hkdl37zY4/YLaHPVwnpDuz/rydY5Gyi
-	33WjS3ueK3aHeV8Y6kIDpIfD1r1V1aK8tqOwEGXCl+2kSDhKrJxNoF8lqKPSezqOa2orcW19hkZ
-	TWpfXiRPR7op9wdu4pIRIbYyGwu2EyQPCdzJzYFveUsPn5W9vVHlPaVbXZVk+aWKj9CfTR0vK8i
-	txcvfKtzajv8aFeR+GGxg=
-X-Received: by 2002:a05:693c:87d4:10b0:38d:32e6:865e with SMTP id 5a478bee46e88-38d32e68c68mr15631481eec.24.1798624162026;
-        Wed, 30 Dec 2026 01:49:22 -0800 (PST)
-Received: from mini.taild15e12.ts.net ([2804:14c:55:497e:a5e1:a65:ffbb:b3fa])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d243a58afsm60263673eec.27.2026.12.30.01.49.17
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 30 Dec 2026 01:49:21 -0800 (PST)
-From: Gabriel Rondon <grondon@gmail.com>
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: David Lechner <dlechner@baylibre.com>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Maxwell Doose <m32285159@gmail.com>,
-	linux-iio@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=nDnMUta5
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=d0
+	ehtZQmXSajaYjhr6dIFBGfDsEvEabyuEvKjRIJKbA=; b=nDnMUta57qQXE9946q
+	Ffi08R4S7nlJZCHJW2g22muRDiDku9rd5TCos3SMJqXz3HTHZDQLBZIBuBUJhhnw
+	+8uh0DvZwnCDC68iX6iCpAIMTpNqr/FvYErye8kydGUOA02Q6O5vAOyK0ShZRSqV
+	Hr4B216Gotpp75mead2KhXB1k=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wD3H9Vd1TRrjJNfSA--.47830S5;
+	Wed, 30 Dec 2026 17:56:51 +0800 (CST)
+From: "Li Youhong" <dayou5941@163.com>
+To: song@kernel.org,
+	yukuai@fygo.io
+Cc: magiclinan@didiglobal.com,
+	xiao@kernel.org,
+	linux-raid@vger.kernel.org,
+	Li Youhong <liyouhong@kylinos.cn>,
 	stable@vger.kernel.org
-Subject: [PATCH 3/3] iio: imu: kmx61: fix runtime PM leak when event and trigger overlap
-Date: Wed, 30 Dec 2026 06:48:56 -0300
-Message-ID: <20261230094856.66025-4-grondon@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261230094856.66025-1-grondon@gmail.com>
-References: <20261230094856.66025-1-grondon@gmail.com>
+Subject: [PATCH v5 3/14] md/raid10: checkpoint reshape before write when reshape is frozen
+Date: Wed, 30 Dec 2026 17:56:32 +0800
+Message-Id: <20261230095643.801655-4-dayou5941@163.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261230095643.801655-1-dayou5941@163.com>
+References: <20261230095643.801655-1-dayou5941@163.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -105,47 +67,60 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3H9Vd1TRrjJNfSA--.47830S5
+X-Coremail-Antispam: 1Uf129KBjvJXoW7WFy5Wr1kXFW8KrWxWFWfKrg_yoW8tr4Dpa
+	9FkF95ZrWDAws0qa1Dta4xKry5C3yDJry3tw1DW34UArn5tFyIyF4YqFWqkFWDZr95Xr4Y
+	qa1DAFWUCF1j9a7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jlNtsUUUUU=
+X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC3gN1JGs01WOingAA3Z
 
-The motion event and the any-motion trigger share an interrupt, and each
-takes its own runtime PM reference when enabled. When one of them is
-disabled while the other is still on, the interrupt has to stay enabled,
-so the function returns early, but it does so without dropping the
-reference. The usage count never goes back to 0 and the device no longer
-suspends.
+From: Li Youhong <liyouhong@kylinos.cn>
 
-Drop the reference in both early return paths. This also clears acc_ps
-while the accelerometer is still in use, as a raw read already does. That
-is fine, because acc_ps only decides what to power up on a resume or when
-another user comes in, and the remaining reference keeps the device from
-suspending until then.
+During a reshape, a write between reshape_safe and reshape_progress
+lands on the new layout. raid10_write_request() first updates
+mddev->reshape_position and waits for the superblock write, so that a
+crash cannot restart reshape from the old position and overwrite the
+write with the old data.
 
-Fixes: fd3ae7a9f21c ("iio: imu: kmx61: Add support for any motion trigger")
+This checkpoint is skipped unless MD_RECOVERY_RESHAPE is set:
+
+	if (test_bit(MD_RECOVERY_RESHAPE, &mddev->recovery) &&
+	    ...)
+
+MD_RECOVERY_RESHAPE means a reshape is running by the sync thread, and
+it's cleared once the sync thread is stopped, for example by writing
+'frozen' to sync_action. The reshape is not finished in this case,
+conf->reshape_progress and conf->reshape_safe are still valid, and
+normal writes can continue. A write to the already moved region can
+then go to new_data_offset without updating reshape_position. After a
+crash, reshape restarts from the old reshape_position and copies the
+old data over that write.
+
+Fix this problem by checking conf->reshape_progress instead of
+MD_RECOVERY_RESHAPE. Also skip the checkpoint when reshape_safe equals
+reshape_progress: reshape_position is already up to date in this case.
+Otherwise a bio that crosses reshape_progress would keep writing the
+superblock repeatedly.
+
+Fixes: 3ea7daa5d7fd ("md/raid10: add reshape support")
 Cc: stable@vger.kernel.org
-Signed-off-by: Gabriel Rondon <grondon@gmail.com>
+Signed-off-by: Li Youhong <liyouhong@kylinos.cn>
 ---
- drivers/iio/imu/kmx61.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/md/raid10.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/iio/imu/kmx61.c b/drivers/iio/imu/kmx61.c
-index 591881f..1326397 100644
---- a/drivers/iio/imu/kmx61.c
-+++ b/drivers/iio/imu/kmx61.c
-@@ -941,6 +941,7 @@ static int kmx61_write_event_config(struct iio_dev *indio_dev,
+diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
+index 8a3bfd0421d3..62ba8442727a 100644
+--- a/drivers/md/raid10.c
++++ b/drivers/md/raid10.c
+@@ -1344,7 +1344,8 @@ static bool raid10_write_request(struct mddev *mddev, struct bio *bio,
+ 	sectors = r10_bio->sectors;
+ 	regular_request_wait(mddev, conf, bio, sectors);
  
- 	if (!state && data->motion_trig_on) {
- 		data->ev_enable_state = false;
-+		kmx61_set_power_state(data, false, KMX61_ACC);
- 		return ret;
- 	}
- 
-@@ -1013,6 +1014,7 @@ static int kmx61_data_rdy_trigger_set_state(struct iio_trigger *trig,
- 
- 	if (!state && data->ev_enable_state && data->motion_trig_on) {
- 		data->motion_trig_on = false;
-+		kmx61_set_power_state(data, false, KMX61_ACC);
- 		return ret;
- 	}
- 
--- 
-2.56.1
+-	if (test_bit(MD_RECOVERY_RESHAPE, &mddev->recovery) &&
++	if (conf->reshape_progress != MaxSector &&
++	    conf->reshape_safe != conf->reshape_progress &&
+ 	    (mddev->reshape_backwards
+ 	     ? (bio->bi_iter.bi_sector < conf->reshape_safe &&
+ 		bio->bi_iter.bi_sector + sectors > conf->reshape_progress)
 
