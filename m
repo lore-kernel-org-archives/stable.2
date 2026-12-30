@@ -1,52 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798614275;
-	b=TNT2VykYKwa1u9Yf+4iE1ovTMSXOZUavz/iGLzc6GjpgKXSLhTYWWIVrketM2DX8hQxY
-	 BtaFH6RvTu8iV6ClQUMP+A9yC2hM8+OlzlDXo+ZpvAhricHqO4WSbybHnZuQRFtaRQLq2
-	 MC8OI4L/hZahHMaVqnQ142Dxce6U20Cdj4P2zYNqLstCWlrxIg3Fz/ZRB/aCvvw9PwEr/
-	 TiYmtl5HbZmK4OptZUeOhLgd7/5h0dMiFwlP/wo8c25Ntc4nawMoZc5P/WZT1hkJpAA+J
-	 fZVORzrK/92S0oaO5FjGhEp4Xpv0y6COjGMBFKwN33S04aggNrya5nrMhFnVoEQhoNA==
+	t=1798614322;
+	b=4PRArU4y7p/XSqLOlTd4OYOVhL80wa8LG7m3i4HNH4PEdP8hjuKVUPkaNsK4pl8DGEff
+	 ngq0Yv7NjowrYz6qXlliA5avD8bng2gyyCALqPFFnQEDuXYgfd4j2QP285PH0TWY0c+Qy
+	 Ki0qtIBv+P5+PF3KKi8mLQfwdNT9e8y6bcIEF5ae2EIf1eIQSjp1R3XgyUL418Dh2eyWN
+	 NuxXtV0rwqhFptuhoKkEuBfgv7D9oLgaXnmIUCtofoaGEQW/RGkSuHk/j5bh/x7S5Iq/D
+	 kOcH5KynlWa2qyrUHOJKtSZTaJrDlzRwlhpvSrDuI3ET9RRkj7PSsEgW24dAhwQISWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798614275;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Message-Id:References:In-Reply-To:Subject:Cc:To:From:
-	 Date;
-	bh=Z2rgXb43l5/XKeP5tkFCYtIVO1MbJRA8PdWuVpHA8HA=;
-	b=s3JYNZoxQa+lECnNle1MCZpiMj1YOMNRC4eYJ//CPz6OgTwoH5i61sPHII8Cpw/dRUZu
-	 24ra8DS4FB4umXhfEGT22jPCg6hPq1B5XHUewI1ty/+cjXutSRhUh/6CQf9cGlBXayl+5
-	 EMu4CRL3jpIbRwgZm2FcdJd/Vl+CC563DCf7WLZPKSzAjx8tAxv/CriYEYpUT4egbNM0U
-	 5h7yg1fADQbBGPRY6NY1+5/MWwpDKO0vgSPBtMALoK0hPn2DLYLQeAAAiSNq1onqIZ1WO
-	 sqq0NVzbY+PtArqKDjFYklRcfVQmL5sxMC5pQQNoefntIInYQwUNbbchrzEWzoaxghw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798614322;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=QtJITUolQ8iCOr6SeF6kiVboDU5d1wjuwDlAH8zDLbg=;
+	b=LksY0MIca4aGWg6dGt1qHwFeDNmkBfZWMTkMLpOBtrbDgpziRyRKpGJmD+pgflc4WUxh
+	 34YhKqcaVpfMfkeE4cA09fs8smZfzN6eCHTWFTQJH8J38pn5Ts+3SfbbOMrH39GXRH/fQ
+	 XekK5+DKq0Qcmx8Yr70RJr/UXmOzKEBQJPZLExFh7FUQnnNBlyGTKIfJ0lT9u8mD39JRf
+	 pbYTXMgMo3RMSxLi0v5Qz4ORpUboeSnYbyIlPDkoHRxf+zCuwn2AbUzf4VGFlHCvgoPAi
+	 ycLkC1F7KRzmUomVGBHFSLycC1aOUG/ulxAeCN8Jfi1D00ir8bcoS20Ig0xlYDNEUWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=eu8JBYor;
-	arc=none smtp.remote-ip=95.215.58.56
-Received: from out-56.mta1.migadu.com (out-56.mta1.migadu.com [95.215.58.56])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Tf6PY8iY;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 887F7606A31F
-	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 07:04:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 887F7606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FB67606A31F;
+	Wed, 30 Dec 2026 07:05:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FB67606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=eu8JBYor
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Z/H5utC6RIUq6Q4nEGzdv0HZ+wUsKoqanez6aB6rtH4=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798614271; v=1; x=1799219071;
- b=eu8JBYorf2MeTbIvd4VUaEY4PU1+M20LkEjWPyDWDz+VxwHeywGP9sV089Jo2PEmfvdkJYck
- y0prtcai1Pa10LZR6Mix/egSbl74S97g3gHCuXOzi/VdsFG5dBvtZEUqJ6eV+O8G1IucJ5qivp4
- y6JGxgNIALlNIvEqNKivoPI8=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 495262f6eb08f3b0;
-	Wed, 30 Dec 2026 07:04:31 +0000
-X-Mizu-Trace-ID: 495262f6eb08f3b0
-X-Migadu-Flow: FLOW_OUT
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Tf6PY8iY
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Qt
+	JITUolQ8iCOr6SeF6kiVboDU5d1wjuwDlAH8zDLbg=; b=Tf6PY8iYkkYXUmMr/f
+	fc2JaNlV0MpKefD9xXp4YNxQ78aN2S36eytqOuj4hDon/vjad+GjdUTTK8Da/6ph
+	yCQ6i4t3qAbgoLoPmHz1W7mFW/eFcZTeIXQPNQNmFVIuYuFccslqKoB89r69pXOZ
+	2MwhIeueJoc3ewckMDL3TcBx8=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wDHpREhrTRrZzdNSQ--.1911S2;
+	Wed, 30 Dec 2026 15:05:06 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: Jason Gunthorpe <jgg@ziepe.ca>,
+	Leon Romanovsky <leon@kernel.org>,
+	Michael Bommarito <michael.bommarito@gmail.com>,
+	Jiale Yao <yaojiale02@163.com>,
+	Li RongQing <lirongqing@baidu.com>
+Cc: linux-rdma@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] RDMA/mad: Reserve hi_tid with XA_ZERO_ENTRY before registering
+Date: Wed, 30 Dec 2026 15:05:04 +0800
+Message-ID: <20261230070504.2571168-1-zihengw03@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,164 +63,70 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=utf-8
-Message-Id: <DNXVJPG65YFA.20UJNQG589ZIM@alps1.migadu.com>
-References: <DNXV5G6IIFDW.ADEGFFCTPSHI@alps0.migadu.com>
-In-Reply-To: <DNXV5G6IIFDW.ADEGFFCTPSHI@alps0.migadu.com>
-Subject: Re: [PATCH net 00/11] mptcp: misc fixes for v7.5-rc1
-Cc: <netdev@vger.kernel.org>, <mptcp@lists.linux.dev>,
- <stable@vger.kernel.org>
-To: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-From: <gang.yan@linux.dev>
-Date: Wed, 30 Dec 2026 07:04:31 +0000
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDHpREhrTRrZzdNSQ--.1911S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7WFWrKw1UCr1Dur1fGrW3Jrb_yoW8tw47pr
+	WUJa4UtFyDJa1Sva1DAw1DZrySya4xWay8ZFW8Kw1IkFsIvr1xKrWDKFyavFyakry8ZF4q
+	vryUKw4kuay7CaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UQNVkUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7gJbq2s0rSIqzgAA3o
 
+ib_register_mad_agent() publishes mad_agent_priv in ib_mad_clients via
+xa_alloc_cyclic() before registering mad_reg_req under
+port_priv->reg_lock. If add_nonoui_reg_req() or add_oui_reg_req()
+fails, error6 calls xa_erase() and frees mad_agent_priv immediately
+without waiting for existing references or an RCU grace period.
 
+A concurrent response MAD with a matching hi_tid can look up that entry
+in find_mad_agent() under rcu_read_lock(). It then bumps the refcount
+from 1 to 2 and dereferences freed memory in ib_mad_complete_recv()
+(use-after-free).
 
-On 2026/12/30 14:45, gang.yan@linux.dev wrote:
->=20
->=20
-> On 2026/12/30 07:28, Matthieu Baerts (NGI0) wrote:
-> > Here are some unrelated fixes for v7.5-rc1 (or newer):
-> >=20
-> > - Patch 1: reset MP_JOIN subflows established with a crossed SYN, as th=
-e
-> >   HMAC of the peer has never been checked. A fix for v5.7.
-> >=20
-> > - Patch 2: fix corrupted data with MSG_PEEK after a partly peeked skb. =
-A
-> >   fix for a fix introduced in v6.18 and backported to v6.6.
-> >=20
-> > - Patches 3-4: avoid a fallback, a warning, or a reset with subflows in
-> >   the join list. Fixes for a fix introduced in v6.4, backported to v6.1=
-.
-> >=20
-> > - Patches 5-6: close the subflows from the join list, instead of leakin=
-g
-> >   or forgetting them. Fixes for v5.17, backported to v5.15.
-> >=20
-> > - Patch 7: detach the MP_JOIN subflows refused when closing the socket,
-> >   to avoid a use-after-free. A fix for v6.19.
-> >=20
-> > - Patch 8: drop the data without mapping when resetting a subflow. A fi=
-x
-> >   for a fix introduced in v6.12 and backported to v5.10.
-> >=20
-> > - Patch 9: userspace PM: keep refusing MP_JOINs when there is no daemon=
-.
-> >   A fix for a fix introduced in v6.4 and backported to v6.1.
-> >=20
-> > - Patches 10-11: userspace PM: limit the number of accepted MP_JOINs,
-> >   and avoid a warning after a disconnect. Fixes for v7.3.
-> >=20
-> > Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-> > ---
-> > Matthieu Baerts (NGI0) (8):
-> >       mptcp: reset MP_JOIN subflows on simult connect
-> >       mptcp: fix MSG_PEEK after a partly peeked skb
-> >       mptcp: forbid fallback when queuing an MP_JOIN
-> >       mptcp: keep mapping when flushing the join list
-> >       mptcp: close subflows closed while in the join list
-> >       mptcp: detach refused MP_JOIN subflows from the socket
-> >       mptcp: don't pass unmapped data before a reset
-> >       mptcp: pm: userspace: don't set accept_subflow
-> >=20
-> > Tao Cui (3):
-> >       mptcp: close the subflows from the join list
-> >       mptcp: pm: bound extra_subflows admission on userspace PM
-> >       mptcp: pm: tolerate extra_subflows reset on disconnect
-> >=20
-> >  net/mptcp/options.c      |  9 ++++++
-> >  net/mptcp/pm.c           | 14 ++++-----
-> >  net/mptcp/pm_userspace.c |  3 +-
-> >  net/mptcp/protocol.c     | 79 ++++++++++++++++++++++++++++++++++++----=
---------
-> >  net/mptcp/protocol.h     | 14 +++++++--
-> >  net/mptcp/subflow.c      |  9 ++++++
-> >  6 files changed, 98 insertions(+), 30 deletions(-)
-> > ---
-> > base-commit: a786e9f71866ac875e994e166e555e1da57042c4
-> > base-tree: https://git.kernel.org/pub/scm/linux/kernel/git/netdev/net.g=
-it main
-> > change-id: 20261229-net-mptcp-misc-fixes-7-5-rc1-affdbc69d63e
-> >=20
->=20
-> Hi, Matthieu,
->=20
-> Thanks for preparing and sharing these fixes.
->=20
-> Although they are described as unrelated fixes, I believe patches 5-7 are=
- very likely related
-> to issue #583 [1]:
->=20
-> I have a local reproducer for this issue and have been iterating on patch=
-es to fix it completly
-> with our local Sashiko reviews.
-> =20
-> The kmem_leak reported by my local reprocer is like:
-> '''
-> unreferenced object 0xffff888108888c40 (size 2968):
->   comm "softirq", pid 0, jiffies 4294700115
->   hex dump (first 32 bytes):
->     0a 00 01 02 0a 00 01 01 00 00 00 00 97 3c 10 27  .............<.'
->     02 00 07 11 00 00 00 00 00 00 00 00 00 00 00 00  ................
->   backtrace (crc 23754ae2):
->     kmem_cache_alloc_noprof+0x3d5/0x620
->     sk_prot_alloc.isra.0+0x56/0x1d0
->     sk_clone+0x4c/0x1240
->     mptcp_sk_clone_init+0x32/0xe10
->     subflow_syn_recv_sock+0xb99/0x15b0
->     tcp_check_req+0x604/0x26d0
->     tcp_v4_rcv+0xc91/0x2cb0
->     ip_protocol_deliver_rcu+0x96/0x460
->     ip_local_deliver_finish+0x375/0x610
->     ip_local_deliver+0x174/0x460
->     ip_rcv+0x423/0x4a0
->     __netif_receive_skb_one_core+0x14f/0x1b0
->     process_backlog+0x424/0x1450
->     __napi_poll+0x9d/0x3a0
->     net_rx_action+0x4f6/0xed0
->     handle_softirqs+0x212/0x980
-> ...
-> '''
-> Very similar to [1].
->=20
-> The issue is related to a passive MP_JOIN completing while the msk socket=
- is owned by a user
-> thread. The subflow is then deferred through join_list, but the teardown =
-path can miss it or
-> refuse it without properly completing the subflow cleanup.
->=20
-> I applied patches 5-7 and tested them with the local reproducer. The test=
- passed and I could no
-> longer reproduce the kmemleak report.
+Reserve the hi_tid slot with XA_ZERO_ENTRY so xa_load() returns NULL
+until registration succeeds. Publish mad_agent_priv via xa_store()
+after dropping port_priv->reg_lock. The slot already exists, so
+xa_store() with gfp 0 cannot fail.
 
-Sorry for the confusion in my previous reply.=20
+Found by LLM-assisted static analysis.
+Compile-tested only on x86_64; not tested on real hardware.
 
-What I meant was that Patch 3, Patch 5, and Patch 6 are closely related
-to issue #583, and tested this whole series in export branch:
+Fixes: 9a41e38a467c ("IB/mad: Use IDR for agent IDs")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
+---
+ drivers/infiniband/core/mad.c |    9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-- Patch 3: mptcp: forbid fallback when queuing an MP_JOIN
-- Patch 5: mptcp: close the subflows from the join list
-- Patch 6: mptcp: close subflows closed while in the join list
+diff --git a/drivers/infiniband/core/mad.c b/drivers/infiniband/core/mad.c
+index 8124e0b5a87d..6c8731a1c136 100644
+--- a/drivers/infiniband/core/mad.c
++++ b/drivers/infiniband/core/mad.c
+@@ -437,7 +437,7 @@ struct ib_mad_agent *ib_register_mad_agent(struct ib_device *device,
+ 	 * function generated the MAD, so we must avoid using it.
+ 	 */
+ 	ret2 = xa_alloc_cyclic(&ib_mad_clients, &mad_agent_priv->agent.hi_tid,
+-			mad_agent_priv, XA_LIMIT(0, (1 << 24) - 1),
++			XA_ZERO_ENTRY, XA_LIMIT(0, (1 << 24) - 1),
+ 			&ib_mad_client_next, GFP_KERNEL);
+ 	if (ret2 < 0) {
+ 		ret = ERR_PTR(ret2);
+@@ -487,6 +487,13 @@ struct ib_mad_agent *ib_register_mad_agent(struct ib_device *device,
+ 	}
+ 	spin_unlock_irq(&port_priv->reg_lock);
+ 
++	/*
++	 * hi_tid was reserved with XA_ZERO_ENTRY above, so replacing it
++	 * cannot allocate or fail.
++	 */
++	xa_store(&ib_mad_clients, mad_agent_priv->agent.hi_tid,
++		 mad_agent_priv, 0);
++
+ 	trace_ib_mad_create_agent(mad_agent_priv);
+ 	return &mad_agent_priv->agent;
+ error6:
 
->=20
-> It is great to see these fixes included.
->=20
-> Tested-by: Gang Yan <gang.yan@linux.dev>
->=20
-> Thanks
-> Gang
->=20
-> [1] https://github.com/multipath-tcp/mptcp_net-next/issues/583
->=20
->=20
-> > Best regards,
-> > -- =20
-> > Matthieu Baerts (NGI0) <matttbe@kernel.org>
-> >=20
-> >=20
-> >=20
->=20
->=20
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+-- 
+2.43.0
+
