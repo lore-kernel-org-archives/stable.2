@@ -1,89 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.149
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798646574;
-	b=K3tk0s2JJKSLu01w+lwPko3IUwz5NlJoUiA0v3ngpoiIE7qckn30i9VzdCdwSukjLy83
-	 79dIXbQsX0tQhI+WI+6mnXDVjKCP1LthbXMwAVpyyf30xU+Kn1Oo7TdYuUYhGz3eAYfDK
-	 nIg4+DdMEEXS4H67AmtAeO4zFggReVPBb+tK7tGej2DAXP+sl5j+u6jsYPV7X1CiqjIO2
-	 +19AQwUATwWaYLkFR5N5+zqLpf/yZO4g8PshgEUAsx3LTYAYFQ+gBvxmia02eAulKDy9x
-	 Mk2C8RXH2TlNpEne8x0KtUfE4/+/wTpJb7tKVlfw9Rs0bYb85dKHlt7YqhFolqQxhQg==
+	t=1798646611;
+	b=ma5wMXyZwtUXp6/IH81bPp5aqFMzVHct0R/lB4WCCkv8XYu1rRFmS/LD7qV4sRg6EZfE
+	 4mZRKrnBb/Pk95aJkqvC8UCyUbSdbcpes/KoflMnMKsYvjbg3sLFzIym1VfL/yj1MvLkd
+	 j7ZBcUO2DW5GKZrhqzFExDQ61zC9/bOuvWDlZtVIUX7fwFYAH2bT4Dtcq+WAhnyKNwbCX
+	 cIg4v8DJQYBjgxvLlo4LDm16pgUMUPlpP3cPHekVx5+oa40kdvPGU5thYP1M04BKhoPCd
+	 EIZdEIxPcTQx0GM1sgRtKWLYVt+ngEyr2QamZzVBVT77Kja5ElyuuTSofab0ez1kPUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798646574;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798646611;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=1cddHBerSlShT85PSjabVt+USrkULVgn8QKn+2kRtrk=;
-	b=G3XKv1HEs2OrJhL/4cy8uCufPOSM0PpwOy21ywk3Umf71bwmX6XHFYJ5o7UXPRnNxFHG
-	 wON7oyy3gfoZQx/9Kchv24VJ2omqVNybcQBO7whQAMcGLet2mWR/2gFg+5/SlhvGSGHWP
-	 j84QJz10WrLHHIySaW0YSO3XG1dyTWhOdAli1t2SmPKA4A7McpBK+1rHjTZ67OM1AoxUf
-	 PWUe68KplKwGvuWHi6Z1sdeuaWWjZeWATqZ+9CUXtCGhsLAUprHHa4FJnv9pBs166YsKs
-	 nq9kj9OTyAL3FsunCQ83QdIlNewAXo4Uc8A/2+1cax5QZDfStESZn5KaIU5ciRENmSQ==
+	bh=vETh82sKX8xjttN8HDMuE1oWZvQk0LenOUTVqNOBSmo=;
+	b=ATNtrpvTiMVbK/Jh0lY6qREpfgYexkZW5Jsx3w0r9oaR47mFp2d6LKViJrWHhEWcT7VZ
+	 w1Gy2MkKu3MYqwQowx8Fl7yyqsxkWmhJk904m3bRzjtlZHY1xgkjYXMSV+UrXGKqYd5VS
+	 SQlrjlx/qhx3PJ7zvS8F5O4Gpa0/UMGbSgYLYrS42qmTPERm6AduQ2BmGfnBa8SSeI7+N
+	 Pg4pehO21NLpPtyxu+WV2jukiEh+GGht8BjktqjBNyJ8VCHPUhsfFunWGfrrXPIwNrVjT
+	 gImK02/LIK2ODL5koU1l6aETbe4x7J+Y0fVo83FY1aolgxY3H6114GpZOG6XbR1nrPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=epozrajo;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=fastmail.org;
+	spf=pass smtp.mailfrom=fastmail.org;
+	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=rTPOl+6B;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=dqruK0JL;
+	arc=none smtp.remote-ip=103.168.172.149
+Received: from fout-a6-smtp.messagingengine.com (fout-a6-smtp.messagingengine.com [103.168.172.149])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9DB1606A31F
-	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 16:02:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9DB1606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6C27606A683
+	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 16:03:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6C27606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=epozrajo
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bdc46187d0so49491295e9.3
-        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 08:02:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1798646572; x=1799251372; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1cddHBerSlShT85PSjabVt+USrkULVgn8QKn+2kRtrk=;
-        b=epozrajobjehHFqI7tzV/HNeK72c/qsU/G8ooyzGzBzH3B9jD+3wZTe/+3EHhNBUjD
-         QXlVn+lylwhAHuo2n5o+hfpxOe8kfW/VSeLCcCpCEb+gXkhDRSBl3o3zhjrpIFsSXu7N
-         reDFYtROhJ9PzEf84BwQ4Fy0FmdrCe6uRkPgqkAWkQ43wOScOkJgXvOBJZZTy9VZ2EGV
-         TjZdLcqToZlvQ5T2mP2iPDvCRGUz2QgZ7M5ofjd3LlAQYnoGTAWYszoHjAC9HW7fZqM0
-         epBiLTzUk73AUdYQVDOsSiNEC+Jo4xOsjW8oI2WC9vzRgdW5s4EyLVIeTubSfeE0uKwr
-         sEvg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798646572; x=1799251372;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1cddHBerSlShT85PSjabVt+USrkULVgn8QKn+2kRtrk=;
-        b=g8R3sDKWaOctj8JcDe3D3nGqogen+HRSCH9XZqB8zp2CJMhAh3Mqlj8DR5Mugp0AcE
-         GDCw2cEhdUkZATDOXvtpbqJcaYfiaPCmEVUAQe/yP86qhWea//uxTFhuGKtcJmdA/VLv
-         87hEU9wIlWaisagj28QtERb81cRhpVK0dq4VklgGDg6ViHWzG5wfMHFxlQVRDmodeb3G
-         zWxLANVUy5uN3K1SUxFnKeVJ/vMHfeN34CfRCalJz59hw+LTB6xZNZ4tbQXyiAVBVZzb
-         /80iOWlUxiRUQNJUpS5okn67MrnVP+wQWylmGYBYHZjJ1n1Zht4rf0voFk87OW+G+8w2
-         3ldw==
-X-Forwarded-Encrypted: i=1; AL+hErFx+Q/K27+R1vwswG6lJa/ZbdhzkCRisDb6LhaVsySxlEhr0WZuKaIVEKzg5+EAVvasUnxLzqQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEWnHPkBZs6Wp5X+ave7mgcnt4Rtraphw6IWqDO3Vc+MQ2FOo6Y
-	SgfqLQc4dS9BtR5ifASxyc0FXrboS5ivKfNJT5f5eO71OK32cWT7KgOAFxdRtVycwQ4=
-X-Gm-Gg: AZFdTZc7sX0l3earY98raQik9GK9CdJXNdfE0ubWULWv2p+Zi0RiNByLr1OQ37jBBFK
-	itKPcJDYXjfRizpWfnt7YjUD0t3T+1vU+qoH7nVXMuviaAOkWbBVXXs+9LXJc6SLWYTRnI5kU/p
-	Jsms0gXRnPF6uvE3JaBi5H8PlwBEXu4i6NIyoXAjgSVIrF2qjkHstFjTW84/W7sI7KJNMFtkmpT
-	rAIrIwRaFfIKtBRHUsbMBhDUTq1FL3CW4/uiRfo8olmy6Cxe7iqvR1KeHZx8+2KhNBW48rACgPE
-	t/KoFc3EwdUHEmNzB4Tcj9JXCN6B7rgcFB9KEW37cf3XnIr+PpAQn4hw0s9h+ZCaSVBrkx5vkKH
-	tMdPrXh+39U5Mkm0pZ7I5ic1YwkgeXzdEgAgndcqsn3Zl8DsZ/l+ETqrhyGEV99tbBDw92do5Go
-	068l68VsZnFI/rBDXPG59XDJJDd7Ge4YXQI4vSUWYZoEPdEH/F7TLhvgD4s+AS3ObLEwCjLdMX7
-	s3xoIQ22ZqsPjOHNAZkmQ1VBH+gM8SLDd/y7daRNOuQbKXFwYS0wIO+plneHJ2FgssNPSscviuS
-	yKSgodSpMzgJ8AUZSQbo2e6TqcIe3CcFXWIroiEGMLj0aTJKG/uuwhfNhRyP3TrMtB/LVxpR0GA
-	Fn6rzqaSgXos=
-X-Received: by 2002:a05:600c:4e4b:b0:4bd:d4b0:93f2 with SMTP id 5b1f17b1804b1-4bdd4b0941bmr399316475e9.16.1798646572249;
-        Wed, 30 Dec 2026 08:02:52 -0800 (PST)
-Received: from ?IPV6:2a07:de40:8100:0:89a9:fd0e:583d:4a53? ([2001:af0:8000:1409:193:86:92:181])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5d3a5f4sm827783425e9.15.2026.12.30.08.02.50
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 30 Dec 2026 08:02:50 -0800 (PST)
-Message-ID: <40dc1f37-a04d-4a73-9405-31f80aec1c68@suse.com>
-Date: Wed, 30 Dec 2026 17:02:50 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=rTPOl+6B;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=dqruK0JL
+Received: from phl-compute-09.internal (phl-compute-09.internal [10.202.2.49])
+	by mailfout.phl.internal (Postfix) with ESMTP id 070CFEC042A
+	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 11:03:29 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-09.internal (MEProxy); Wed, 30 Dec 2026 11:03:29 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.org; h=
+	cc:cc:content-transfer-encoding:content-type:date:date:from:from
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to; s=fm1; t=1798646607; x=1798733007; bh=vETh82sKX8xjttN8HDMuE
+	1oWZvQk0LenOUTVqNOBSmo=; b=rTPOl+6B5aWkjxlWFsbqHOKYGD4dlOFAbNRvM
+	I+FlyZ46HhgWJ2HZNyrC8Hx2bqKNXGUN1BAo7IGvaPgzxqxo5TENm9BS19Y3mU/E
+	F+wD2HhCvIjH+j/qcdLSKhjGj0rsi6hdv8UGGzrHqHVFfSyFnrThRnmvp2VSMyMi
+	prFobg68Y5mL182lm3tVs+2IECbTqAWIfEbpaVmd4oyJN+PoA5Hk4b9kCowm/b1J
+	jcKGpLfmajiEJkpX5c2ezvMQLj/ysmNc3qYsHi52o+eHJvAsesFmRJDoIHF4oty9
+	FGW5NcrVoIy+to7etjTXgUuSStEsS9ErIy55Xp9yWj1HeSqog==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1798646607; x=1798733007; bh=vETh82sKX8xjttN8HDMuE1oWZvQk0LenOUT
+	VqNOBSmo=; b=dqruK0JLmrszEvEdjPg8+YgPce5OKVyRKyXlFCTjB+GTCyyClTo
+	mv8NVDO4c9fK94ZcDkKJeYWl+mJCQ7JKGDq45kgESzb04gF3AtbbiUyyMNTXci5/
+	J8Yc+ybMBqb0/jh8e8+Svvv9uMOtxcCEhoYNsn1KRbrWXJ/BKzk3Rl5fbOOm6EC4
+	d6gKJ//NtB9Lm4pr8S47PsHdWEdgdSiAFIRLH7rPv/KbJyj3BmEM8ZSRptELPLVA
+	Dsz6+lUaFhPgiMXjbBju6qoc8Y/XHZ8uBYiRVbrYSF1+LLP/OOL5v2bU//H1v5f5
+	Urp5f5J3hau61IA2yRDvzL3bYbDwJzh2xDQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=fastmail.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1798646607; d=fastmail.org;
+	mf=PGljYkBmYXN0bWFpbC5vcmc+;
+	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:RoumfELK/jNjHdDKdKL3nEbtXmwpu3RGQxmLPQiMmkQ2lrA
+	k7H7dGkoTV9CjgUEbebYweypJjI5/CSAlsozibOqU1CcAXhLAFgQYeKAlwISh45i
+	rIaQCb/DnqsWOlUssYtfNxIsz9cqcnw5c2jcAgxB7//VTowMKmgIxWG8/4hSqWDm
+	k683Ve6GpmlQbDFYm9UGsY5ikhqYe+Opwy94P0iUFrvbfvARuRfhTHjBBRf1Pfq/
+	Qr8jw837N8TFWqUVDPm35KI57SfnFA8YPlS2LRgiW9LfiEEnTmx2Z57e9QEwKIzX
+	Zdc6uFREiaT/FJK1aZVT9x4O60Z3dJGRbmkEsDw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=9;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:V4VwsKVtz/nA38OujxUkO1/z8hBtvMyNoQxEynHcf3c=:I4ipCQzk2/yr4CUzHZcwUDCG5MERgGzpdsNky+dSyFY=;
+X-ME-Sender: <xms:Tis1a1JPYkoSaLjEYDQh50D9lewdRM8OtJacSci_QCeTC7Dii4-EPQ>
+    <xme:Tis1ax3gZsnhMJF_FKNyMQU2jiaMAlBaazFfyB35nVGXSHi3fDbxrxOqb580TRWCS
+    48z1oGvy1VwtC5vqNVgW_VSFG0CRkg4U6fVKgDkzoe6D1Sv38Xyco1A>
+X-ME-Received: <xmr:Tis1a75OmDaNIZLcaVkoM8w2QApRIEkMGXWmozXvsZDGmK_uIwHTXF2PSBYX9fL6>
+X-ME-Proxy-Cause: dmFkZTE/41HQdmmDpW/peKO45ybmKgk/zFrmJ1+MguSvj4qMV1IzPIfe7wjCby1pOlcVUT
+    PwK3BC2IMvtYRSPFeyRQCjiUrGu/MgwYIX3swlRDJLrZ395ZJdZJ3khRBdpHRhQBvLt+Rf
+    QVCKCraUytzazTrS1LZvAGMjIp6/OmPQYaEKKKWqLoCVSmNh7W8I7HMgkSTo/7U9DG++r4
+    X/8MTiw9N6cdRia+TTgZegvBu2yC8SWq2IZXTTYDJ6t61JkW3QvQ8t1HHEinnY+6J2Dbw0
+    qVpRWsEA9EGsPs9/K+b/vYfWQkXvNRktlEZq0Jr8Xsip+Ry86wX/EKXyrHerc4dO3Te7h/
+    ozk9juCfL5qe6/mEdGh5MP9QdTP25pSvyYKVOW96KxESjgvdjP13WxnYFqQz6awhC04mkY
+    gnDYRnb2yx8XC+cw7D0PEDNXa5/Bfg9E4ySpjyav8eHkeYmG4wYx5SV3N9ceVO9ZIdYg/I
+    8CbYyQSU1ti6YAMI/TBfodynkRLVfH7ZBd9GOhbDpwH/gNrG/zRoOONn1qbzC59oaI+Jqo
+    a6ychE/3IPBf1SxMqveeUFB4nsAc1k0RTdB+vCN41RaGjFlEGVyyiuAHWJnFc0M73yeB8S
+    Tasa1pnvIFzb+OS5oevgqE0si7CXPdr3D2eRrDXnsHW9qwsalaV5Bd1RhIIg
+X-ME-Proxy: <xmx:Tis1a6-aDcPdOZcEaC58klZxZw5NUixgatjXZPVJYOHDlB8u1AnYBA>
+    <xmx:Tis1ayVy8hQTIfFJ6jYvmpwq2borvnNl-T5Mc24l6UYrlVZot8FJCw>
+    <xmx:Tis1a9rSTJw_4uxsETJEELZhNlDPM46pcpUZcBpSv2a4koLBHnTMrQ>
+    <xmx:Tis1a8lgqpLfSdHSHh0EJkkZUwWEUgZjhpMyZA2FIRgywH666CfRZA>
+    <xmx:Tys1a7urC48fhswDUkj_oq3B2DAFWrWBeYfirIidXtLNuPgP6U4z09bW>
+Feedback-ID: ib53e4b78:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
+ 30 Dec 2026 11:03:25 -0500 (EST)
+From: Ian Bridges <icb@fastmail.org>
+To: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Tom Talpey <tom@talpey.com>,
+	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
+	linux-cifs@vger.kernel.org,
+	Ian Bridges <icb@fastmail.org>,
+	stable@vger.kernel.org
+Subject: [PATCH] ksmbd: do not use the length of an xattr that was not read
+Date: Wed, 30 Dec 2026 10:03:06 -0600
+Message-ID: <20261230160306.733316-1-icb@fastmail.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -93,56 +125,49 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] module: load codetags before parsing parameters
-To: desmitry@gmail.com
-Cc: Luis Chamberlain <mcgrof@kernel.org>, Daniel Gomez <da.gomez@kernel.org>,
- Sami Tolvanen <samitolvanen@google.com>, Aaron Tomlin <atomlin@atomlin.com>,
- Suren Baghdasaryan <surenb@google.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- Kent Overstreet <kent.overstreet@linux.dev>, Hao Ge <hao.ge@linux.dev>,
- linux-mm@kvack.org, linux-modules@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261227-module-codetag-params-v1-1-f1d036a153fc@gmail.com>
-Content-Language: en-US
-From: Petr Pavlu <petr.pavlu@suse.com>
-In-Reply-To: <20261227-module-codetag-params-v1-1-f1d036a153fc@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/27/26 6:59 AM, Dmitry Bakhmatov via B4 Relay wrote:
-> From: Dmitry Bakhmatov <desmitry@gmail.com>
-> 
-> The callback of a module parameter may allocate memory. With memory
-> allocation profiling enabled, the allocation is accounted to a tag of the
-> module, but load_module() calls parse_args() before codetag_load_module()
-> allocates the per-CPU counters of the tags. The kernel then writes through
-> a NULL per-CPU pointer:
-> 
->   BUG: unable to handle page fault for address: ffff88809db24008
->   RIP: 0010:__alloc_tagging_slab_alloc_hook+0xf7/0x130
->   Call Trace:
->    __kmalloc_noprof+0x17c/0x190
->    quirks_param_set+0xd7/0x340 [nvme]
->    parse_args+0x12c/0x260
->    load_module+0x168a/0x1890
-> 
-> This one is nvme.quirks= with nvme built as a module. When it happens in
-> the initramfs, the machine doesn't find its root disk.
-> 
-> Load the codetags right before parse_args(). Unload them when one of the
-> steps that follow fails; that wasn't needed as long as
-> codetag_load_module() came last.
-> 
-> Fixes: 12ca42c23775 ("alloc_tag: allocate percpu counters for module tags dynamically")
-> Cc: stable@vger.kernel.org
-> Assisted-by: Claude:claude-opus-5-6
-> Signed-off-by: Dmitry Bakhmatov <desmitry@gmail.com>
+ksmbd_vfs_getxattr() gets the length of an xattr, allocates a buffer, and
+reads the xattr with that length as the size of the buffer. If the xattr
+is empty, the size is 0. For some file systems, such as btrfs and XFS, this
+asks for the length only. If the xattr has changed between the two calls,
+the function returns the new length together with a buffer of one byte that
+was never written to.
 
-Looks ok to me from the module loader's perspective.
+The callers trust the length and access memory past the end of the buffer:
 
-Reviewed-by: Petr Pavlu <petr.pavlu@suse.com>
+  BUG: KASAN: slab-out-of-bounds in ksmbd_vfs_write+0x6a1/0xb30
+  Write of size 14 at addr ffff888001a74e80 by task kworker/0:2/68
+  Call Trace:
+   __asan_memcpy+0x3c/0x60
+   ksmbd_vfs_write+0x6a1/0xb30
+   smb2_write+0xc94/0x1b50
 
+Return early if the xattr is empty, as nfsd_getxattr() does. There is
+nothing to read then, and the size of the second call is never 0.
+
+Fixes: f44158485826 ("cifsd: add file operations")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ian Bridges <icb@fastmail.org>
+---
+ fs/smb/server/vfs.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/fs/smb/server/vfs.c b/fs/smb/server/vfs.c
+index b700bc6d6ee..8f8d15ee6fe 100644
+--- a/fs/smb/server/vfs.c
++++ b/fs/smb/server/vfs.c
+@@ -1005,7 +1005,7 @@ ssize_t ksmbd_vfs_getxattr(const struct mnt_idmap *idmap,
+ 
+ 	*xattr_buf = NULL;
+ 	xattr_len = ksmbd_vfs_xattr_len(idmap, dentry, xattr_name);
+-	if (xattr_len < 0)
++	if (xattr_len <= 0)
+ 		return xattr_len;
+ 
+ 	buf = kmalloc(xattr_len + 1, KSMBD_DEFAULT_GFP);
+
+base-commit: 34b91770e8859bfec71f2363fba7af4b71728a2f
 -- 
-Thanks,
-Petr
+2.47.3
+
