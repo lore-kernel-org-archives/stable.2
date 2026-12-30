@@ -1,59 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798639464;
-	b=y0KxHjGzS+OS14omMZAGeXFB0DPPMZdhAXJrvs2DWaiVWl3Xxvo4XSKHydOIXFxV+La3
-	 9kHkp3LpImdJSl0fUqnlYg/h3LcZTfY3NmCaLAOukZiltuu5pd/s5YWnuD9TULdfZ7zPh
-	 pjIFE3wvTgOgffU0lvhbCEjMUoJJHJkRAVLi1jOBbWBFK4cU2I1YDv7oR+3Bo1xLdq7Yn
-	 nA1JHOZdMP6W3pzXsE+qXaiNDVFv22FWlubpZfrM52ud3FEOnWFFH2tMvBfEFDfZEJWlm
-	 YfGH6egMnhpPI+jP8bIqc4tuj4bezQ4sQIE2kp9yfvr15OtC/GbUkqOpcR3k3mc5rVA==
+	t=1798639873;
+	b=BO6QPr96kt80GF8FEBl5TgFDC4j6tUe/V8uiwS3rUWkQyRBzmUU4q/ORgiYhOAybdSxt
+	 ND6EhwLJJfiw7VKmV7cXkYYhsOQaruea2BLX/M8YJt85nf2YrqKPfTAnQH9TENXR8IAt0
+	 ZEnXVoi5KeFlKGlu6f9x14h+8oAicVxSQu+5Vfz6uS0IrqD+2sHViljiGManmzb2B0SCt
+	 VG46daXxdAIKsF3WwFAOa3xoZA4yxBemiV/6eDApHQERmXF6/YDCpBTNzOBaec+8blUpD
+	 h01mGze4I8tsZQ0MrsQmWqadtsp74R/wd1tdmzr8h8Dedic+YylWsjpU+6kt1bix1pg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798639464;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=dvexH/7PMa3DA0ROrJJO4QlWx/PbXyYvV6wIgjhcLbI=;
-	b=YHznt/ewr6tRC3Gje3DG9DbS+F65OCcRMMeHjcYcYF0nyIlliALWoy+LJ847xYHECKeQ
-	 BCKyra42jdaRIQoIXWCVIUvDjG8MS/MDRJr3NocEuQ/TrrhQQc+NQ5UxczmU8Ddo3CZTv
-	 Bh7/pEWrkzkm8JA1qGblz7VL6BmUy9LnRir02y7vVSZcc3371DJXJ6IikoN98i/Xo/0zU
-	 gbngKk9zgiWBF8iXC78JfYRHdlU69V42YTq1eXLI6Z+qNHs0eDsOV4SPFAHAX7hWzp7Fu
-	 C7yoOyGEdUUxO6wE7++8mi8kuhKEgDbIOhshjKIhugChhlT899meq3vq1iyvvxt6s7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798639873;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=VRTYXMg0ycqZd6Wk3Wt6Y3/7H5XGDssj/etV3pr+ijQ=;
+	b=wRBpv0AJ2rBpdtqyCw94zxo2jJ7nmjMif0nlK4anPKrIdpAyR37hO1s1bE+APkxrJkoU
+	 zvKd79MxWSXaiH0lvNjQmpgcPxyXbQXxgZ/xNm055E/L2NEPnvwv9Vir07VOgjvyzwMLp
+	 JPcc2Nzoaxs/rJYJqDPBfj1L+L+x7NSHBHtkovJ0dWfGC816u116TO8yPKBgHlts8Tnj1
+	 X2gX01HnDUW1FPDHtldk8/oDD5ZaUZDwT/sVom9Bnhh2L6E3TFOLHlhVN0tpQkzPyOael
+	 02nzxo2Wk5Sw4Xpv54N+6p2WeziwnbEh4Xg2XCs2ZSNLfVHs9be/PBYTuLw+hHPDSIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=NLtEqw4e;
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rLJAwPWv;
+	arc=none smtp.remote-ip=209.85.210.182
+Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FB90606A690;
-	Wed, 30 Dec 2026 14:04:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FB90606A690
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9EBF606A335
+	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 14:11:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9EBF606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=NLtEqw4e
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=dv
-	exH/7PMa3DA0ROrJJO4QlWx/PbXyYvV6wIgjhcLbI=; b=NLtEqw4eMQxdjr3K8p
-	pWIQcOo3G7YzpkSiaclahdPMSzdjfQQfes/tUBc9F0xLxhNgSON8EH/CX3Fd3+iU
-	iUtkL3wroBiq1yTtbTx7KGp8K9pUM/ix/lTwDk0JHyFthtGuZRAQRGNifJn8mlwv
-	HwWuHNCId31QZo+LEDmamKxJ8=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCgvCgBHSpREDzVrSf0yOw--.41417S2;
-	Wed, 30 Dec 2026 22:03:49 +0800 (CST)
-From: Junlin Li <junlin_0118@163.com>
-To: loberman@redhat.com,
-	jmeneghi@redhat.com,
-	James.Bottomley@HansenPartnership.com,
-	mkp@kernel.org
-Cc: linux-scsi@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rLJAwPWv
+Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8f29820c39fso2240121b3a.0
+        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 06:11:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798639872; x=1799244672; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=VRTYXMg0ycqZd6Wk3Wt6Y3/7H5XGDssj/etV3pr+ijQ=;
+        b=rLJAwPWvZcTqrs3XI+cdcKBszfNw/Ze6qcWYOSCWZ5yDZICdg/qrjP6p+TuZsGa8Lo
+         4HpszW6eLwc+FPRN3LDG9pAkj5gjskubDCka+dUjjK9kbFXjEZbItdLfYBrSpf/Kuu0e
+         kQZOfm/PouWt0W8DTSP/jvseR9+aZdUXqJYtj7wIQ615/diU5DmMQcbB5FJMu3G8PDsS
+         2CslHulImguZChKULRco5tTMU6Ynlo7WL445W19FeZjlMpsyTJFquByswFNBLkUHb+ie
+         TpA2GgmM0418RtRQFLbYH5gBtVNhENjhKt2R76WrEvoTxhgF/8NSswJGrOALIwVgSCtN
+         Ewtw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798639872; x=1799244672;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=VRTYXMg0ycqZd6Wk3Wt6Y3/7H5XGDssj/etV3pr+ijQ=;
+        b=NIFqg8OlBRYnhJ1KgiTZbX1ZxLErUa08Ii7/S+OSU+5f5sx2DUeduLDLArgPej2p2Y
+         Ai9Ele4nRDMrXYnt5+3UCdO+k/dJRW6z4/TKXMjzSsoHX2Pis8GaymBhqGEtIpc+ic9y
+         O5xSXQallhUndj3UdJqYe033RiUMwDBrcKV5FsuEgpFEBVH7BZ9qmlduCEmIfDOYuToT
+         0v9b6jDQoI6vXol+oYmsyagvkZ4iHzXIM5ejXjb1AJmvAZwZVwpPHCWTy09ZN4YfxKfo
+         4dKoljyCQSWH/YzpHhoGN3pbcRreaU1cUOjDLr0ax14LtUGgrmhuhWlGmxTy4IDw7WlV
+         zvrw==
+X-Forwarded-Encrypted: i=1; AL+hErFyP+GwHipxXUeuUukJnY9PjtTb+Fa1leSji33PDlMDT9dMqQP8IQGxfaEraxSNkgIRP40pp3k=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGFB9/HgV2GodPnaNirnLX26h1lXA6DEiUuN5xj8g6pwuU3zGHm
+	Kg0phMBfCHPUgApvcb7hrOCQC9Tpsa6evItN2NqUdbbLi/qBzXPD1Io2
+X-Gm-Gg: AZFdTZd2tJHdqRR7OgGGmJIUZSJ11R9UsgS+TNwnkmGvTEkfSbFAsfTpnaZv64EbVLi
+	fctwcYy99ry4cVBAwWdG6kSBG3tMaINDnjlEH1RnvUEFQHr0sq9pQkb8JlHLyRvK+vE7ToZFlSJ
+	ZPz26zUB8HzFaRMSbh/nrcPFc3Tdq/OMeaM/9ZCKyvbRv7wWxO1M0T4/IC8WZW/MR7enkqEORob
+	vIwB1+gHuOGPisEjJRNfuJjCxLj+IW+sBCAD87tFkbNF6mTuTMOY/aQ1O4mM8RMRuSoAYuyf2rl
+	Y+3jwCGdDApiZG8mYRIx53M8ku3qD/IYtJDiqryAJkXV8MUg/7mH3lHf4fO1In7z3QRYmZMFuTF
+	46hnMNoVecCjnZuPr3QQIoJ0YR2oMci+R/EVyq320e/ImfPwKkGn3kNSgu4di+I4Kz4lw01I6FY
+	DhfEFd/6qYOZH9LUOJj3GIAZr2Rxu6Z+l+fOs97vKZ+UjfGs8s+cN5yYeTgD66Pj6qdaGWSOJJx
+	Za4/ZN6bTbha2oGdc65fX8scYc4Oye6m3h7fgE2pWALgOhENJpRM2he79P/ddoASXCn5o9bc+vz
+	QXO5RTIWrnxx6f2Ubeyt6wJcOviyvdayfqIwlcByke9tzCpSWDHAiaQowV77/qcS8xRIsyNX+/g
+	EwbMqp7jWYWSAX1Gs6aPJgyoCqg3VE4yz
+X-Received: by 2002:a05:6a00:f87:b0:8f2:3cdd:b8a9 with SMTP id d2e1a72fcca58-8f274b9f4afmr18709746b3a.6.1798639872104;
+        Wed, 30 Dec 2026 06:11:12 -0800 (PST)
+Received: from localhost ([223.166.247.34])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623c3d8sm23886048b3a.14.2026.12.30.06.11.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 06:11:11 -0800 (PST)
+From: Liang Hao <haohlliang@gmail.com>
+To: mani@kernel.org
+Cc: kwilczynski@kernel.org,
+	kishon@kernel.org,
+	Frank.Li@kernel.org,
+	bhelgaas@google.com,
+	cassel@kernel.org,
+	den@valinux.co.jp,
+	kees+treewide@kernel.org,
+	lpieralisi@kernel.org,
+	dlemoal@kernel.org,
+	linux-pci@vger.kernel.org,
+	Liang Hao <haohlliang@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH] scsi: st: validate EOM sense residual against transfer blocks
-Date: Wed, 30 Dec 2026 22:03:48 +0800
-Message-ID: <20261230140348.2653192-1-junlin_0118@163.com>
-X-Mailer: git-send-email 2.43.0
+Subject: [PATCH] PCI: endpoint: test: Flush posted writes before outbound unmap
+Date: Wed, 30 Dec 2026 22:06:14 +0800
+Message-ID: <20261230140614.18128-1-haohlliang@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,58 +106,71 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCgvCgBHSpREDzVrSf0yOw--.41417S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Cw1UAw1fXw13Xr1fWw4Uurg_yoW8Zw1kp3
-	9xK3yYya98Ka4vyF17Ga13XFyay3s8tFy2gr15Wa45Za4DJry3uw1kKay2qa43GrZ7try2
-	gFsrWF9Y9F4qkaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jNUUbUUUUU=
-X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC9wX8kGs1D0UUsgAA3s
 
-In st_write(), when WRITE(6) returns SENSE_EOM with remainder_valid
-set, cmdstatp->uremainder64 is cast to int without checking it against
-blks.
+CPU WRITE/COPY still have PCIe posted writes in flight when the outbound
+mapping is torn down, which can drop them and fail RC checksums.
 
-In variable-block mode (STp->block_size == 0), blks == transfer ==
-do_count. A buggy or malicious target returning uremainder64 > do_count
-makes undone exceed do_count and enter the fixed-block EOT retry branch.
-That branch passes negative (transfer - undone) to move_buffer_data()
-(out-of-bounds memmove()) and then divides by STp->block_size == 0
-(kernel panic). Narrowing uremainder64 to int or multiplying by
-STp->block_size without an upper bound can also overflow byte counts.
+commit 08cac1006bfc ("PCI: endpoint: test: Use pci_epc_mem_map/unmap()")
+moved unmap into the loop but kept a post-loop delay that no longer
+covered the mapped window. On the CPU path, read the last byte of the
+mapping before unmap so the non-posted read flushes the posted writes
+first.
 
-Require cmdstatp->uremainder64 <= blks before entering SENSE_EOM
-residual handling. Fall back to -EIO on invalid residuals. Because blks
-equals do_count in variable-block mode and transfer / block_size in
-fixed-block mode, this blocks both the negative offset and division by
-zero.
-
-Found by LLM-assisted static analysis.
-Compile-tested only on x86_64; not tested on real hardware.
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Fixes: 08cac1006bfc ("PCI: endpoint: test: Use pci_epc_mem_map/unmap()")
 Cc: stable@vger.kernel.org
-Signed-off-by: Junlin Li <junlin_0118@163.com>
+Signed-off-by: Liang Hao <haohlliang@gmail.com>
 ---
- drivers/scsi/st.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ drivers/pci/endpoint/functions/pci-epf-test.c | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/scsi/st.c b/drivers/scsi/st.c
-index e9d41e3cc2dd..018ef7b43e19 100644
---- a/drivers/scsi/st.c
-+++ b/drivers/scsi/st.c
-@@ -1825,7 +1825,10 @@ st_write(struct file *filp, const char __user *buf, size_t count, loff_t * ppos)
- 			struct st_cmdstatus *cmdstatp = &STp->buffer->cmdstat;
+diff --git a/drivers/pci/endpoint/functions/pci-epf-test.c b/drivers/pci/endpoint/functions/pci-epf-test.c
+index 2fa3c63c6958..0d4056e36337 100644
+--- a/drivers/pci/endpoint/functions/pci-epf-test.c
++++ b/drivers/pci/endpoint/functions/pci-epf-test.c
+@@ -351,6 +351,14 @@ static void pci_epf_test_print_rate(struct pci_epf_test *epf_test,
+ 		 op, size, dma ? "YES" : "NO", &ts, rate);
+ }
  
- 			DEBC_printk(STp, "Error on write:\n");
--			if (cmdstatp->have_sense && (cmdstatp->flags & SENSE_EOM)) {
-+			if (cmdstatp->have_sense &&
-+			    (cmdstatp->flags & SENSE_EOM) &&
-+			    (!cmdstatp->remainder_valid ||
-+			     cmdstatp->uremainder64 <= blks)) {
- 				scode = cmdstatp->sense_hdr.sense_key;
- 				if (cmdstatp->remainder_valid)
- 					undone = (int)cmdstatp->uremainder64;
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
++static void pci_epf_test_flush_posted_write(void __iomem *addr, size_t size)
++{
++	if (!addr || !size)
++		return;
++
++	readb(addr + size - 1);
++}
++
+ static void pci_epf_test_copy(struct pci_epf_test *epf_test,
+ 			      struct pci_epf_test_reg *reg)
+ {
+@@ -419,6 +427,7 @@ static void pci_epf_test_copy(struct pci_epf_test *epf_test,
+ 			memcpy_fromio(buf, src_map.virt_addr, map_size);
+ 			memcpy_toio(dst_map.virt_addr, buf, map_size);
+ 			buf += map_size;
++			pci_epf_test_flush_posted_write(dst_map.virt_addr, map_size);
+ 		}
+ 		ktime_get_ts64(&end);
+ 
+@@ -617,6 +626,7 @@ static void pci_epf_test_write(struct pci_epf_test *epf_test,
+ 			ktime_get_ts64(&start);
+ 			memcpy_toio(map.virt_addr, buf, map_size);
+ 			ktime_get_ts64(&end);
++			pci_epf_test_flush_posted_write(map.virt_addr, map_size);
+ 		}
+ 
+ 		dst_size -= map_size;
+@@ -630,12 +640,6 @@ static void pci_epf_test_write(struct pci_epf_test *epf_test,
+ 	pci_epf_test_print_rate(epf_test, "WRITE", orig_size, &start, &end,
+ 				flags & FLAG_USE_DMA);
+ 
+-	/*
+-	 * wait 1ms inorder for the write to complete. Without this delay L3
+-	 * error in observed in the host system.
+-	 */
+-	usleep_range(1000, 2000);
+-
+ unmap:
+ 	if (map_size)
+ 		pci_epc_mem_unmap(epc, epf->func_no, epf->vfunc_no, &map);
 -- 
 2.54.0 (Apple Git-157)
 
