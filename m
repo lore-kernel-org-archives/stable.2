@@ -1,77 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798630029;
-	b=G/ETeJ9MaiNypsp1wnsIeLJOt/7pd4ZelUFk5EmWYLywX6+k9I3/WNm2/3HtelWjK5Uw
-	 emh2zV0dSHVGi8qNHNJ5QFv5YeYz7xKTpzlbD16a0egQNBSh6ZeQBK9HD/YniDKTc28lK
-	 Av72uBtG/RfBY/vGGLc8taDqppH1FVvRNPTV6z00ROccugd0DWWIvqFEfWNcWbI6+wPXp
-	 Yj4nz2ejrAPRkIYGURh8vDHER3xwmTHezNhcsQhJR8GaoSUm9CLxbDWFoBwg2coH68f5V
-	 EgX8eNs9mfdgn7DGBUQdul4iu1PZNgyWo7JVx4Zkk8f7pMO3zdFQpyqsshnQPKvb4Gg==
+	t=1798630070;
+	b=mL6Leo3MoQk6KKfWuFngW656XtKZWHEfzQH8ZFSOMtxdBcXV2AqsZ7cI1TwUBAu6ginD
+	 1Z/PIddN8cZ7TnjVpgyFbTAl7kmSRpENlXL8aRZmMy4afRRbielSmEMlOlRDBQ63EOD87
+	 Mcx6pqBDWQ3WGU9RkTPiCyxhO8eneRxSIW2PTBVI3DX/lgKb+x1rnzREeWUWd+HkZqO/t
+	 nFlibVsgP8nvXLkno87d1yls0oe+ZU2Isd4z7YVLXEdmMGc0jTEEK6cyW5omP09rxgPWT
+	 2TuwMXB5aDjQKjplBtBccBNerLc5598BH9R4Sd/PSwxbhOIgQJQ5OS1gIOqOcfj2/uA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798630029;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:X-CID-META:
-	 X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:
-	 From:Date:Subject:To:Cc:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=4s1pxFYm12vDJndIQLelDv8FPIewFctNAzVg9FpP4Rw=;
-	b=FVhYPcSccpZ5onNLs69V/YGeK0zVO54IlqtV7P7CxAEQwIU/HvvF+1AgEGy5rjIYWDLJ
-	 0WFPFk7JjKg1kh2bgo90VRFhPRj5FukdjCmvfJiePq+GeRoEx/yYX7+WD5WggdOmy2b/t
-	 R1s98bYxsmK32NhuyuLTZQrEFwxWNVN5YdaX27yGNm3NBWqaKQSIyHqrRr7V2dknyqARM
-	 EyRginf0gvg4hgZeo3+YYnEPZ47VyYpY25eBErUfMo6dj8FdbWzRCbPRg0YVh/x9xCezD
-	 yP0MeDcocBfY8aThhUazYzaUd9NABp/npD83C8ierDBLIxNMKI5PtxyhSHDO4qEy4wg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798630070;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=vNF3k5Z9o3hxcXFBMRoujefXD4qxjE/WH2amfJMaQy4=;
+	b=5jEW4n4B31+YdcRSYZBVYLvyO/YQy4suPwCmN7Sf4V0g5ZK0cJP53T3Ge3LqNgFfJ5BX
+	 /2FJ7Cj53YQHkBMjBtVuqqyABd+L0cszgT/9Zmu6lmW8oGKWdrOEQDt7VPgtJyJRlJaw8
+	 O1q9eJc3ZTya6TVkdiI3mKkoaWkGJkfNIZgmkYOQqzAgzeVgYWlFP63NsKg3eodUbYqiq
+	 0Cyg1zSl3jmPHQGVesbOqcopPPjcbQFcv7b6yK9n8DHa2Q3OPnd3ju1xUMn8T1q9eFjCD
+	 zhrL7EMBMI+x0W7wr9uZ+prBr3OyfiT3tiscPFc20oALkbk3WyOK9pIkjNL2Fcy9SAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fP6MAkgk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67BEB606A31F;
-	Wed, 30 Dec 2026 11:27:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67BEB606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: ed45cfee044311f29a56ed5b684f684d-20261230
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:d376709e-2bdc-4e1c-8296-c05f82a0a4cc,IP:20,
-	URL:0,TC:0,Content:-25,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTI
-	ON:release,TS:-5
-X-CID-INFO: VERSION:1.3.19,REQID:d376709e-2bdc-4e1c-8296-c05f82a0a4cc,IP:20,UR
-	L:0,TC:0,Content:-25,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
-	:release,TS:-5
-X-CID-META: VersionHash:7db8b62,CLOUDID:fbc262217b112ccdeaae5a9606e8613b,BulkI
-	D:2612301927035OE3T53K,BulkQuantity:0,SF:17|19|38|66|78|102|127|153|841|86
-	5|898,TC:nil,Content:0|15|50|99,EDM:-3,IP:-2,URL:99|1,File:nil,RT:nil,Bulk
-	:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,
-	BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_FAS,TF_CID_SPAM_FSD,TF_CID_SPAM_ULS
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: ed45cfee044311f29a56ed5b684f684d-20261230
-X-User: zhangminghui01@kylinos.cn
-Received: from [127.0.1.1] [(123.119.146.167)] by mailgw.kylinos.cn
-	(envelope-from <zhangminghui01@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 1982204881; Wed, 30 Dec 2026 19:26:59 +0800
-From: Minghui Zhang <zhangminghui01@kylinos.cn>
-Date: Wed, 30 Dec 2026 19:26:56 +0800
-Subject: [PATCH net v2] net: xilinx: axienet: fix ethtool stats buffer
- overflow
-To: Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>,
-    Suraj Gupta <suraj.gupta2@amd.com>,
-    netdev@vger.kernel.org
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-    David S. Miller <davem@davemloft.net>,
-    Eric Dumazet <edumazet@kernel.org>,
-    Jakub Kicinski <kuba@kernel.org>,
-    Paolo Abeni <pabeni@redhat.com>,
-    Michal Simek <michal.simek@amd.com>,
-    Sean Anderson <sean.anderson@linux.dev>,
-    linux-arm-kernel@lists.infradead.org,
-    stable@vger.kernel.org,
-    sashiko-bot@kernel.org
-Message-ID: <179863001631.53197.12931595573526665271@kylinos.cn>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40AFB606A335;
+	Wed, 30 Dec 2026 11:27:50 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fP6MAkgk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 720521F000DA;
+	Wed, 30 Dec 2026 11:27:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798630070;
+	bh=vNF3k5Z9o3hxcXFBMRoujefXD4qxjE/WH2amfJMaQy4=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=fP6MAkgkwd8GNAdp7/mnrxqGl5f+Ud6wbEfaS9xml/PHuTV9aKaZLRQ1D7Ud629/t
+	 TVWSzm5WvjkCRVvVUjPCoG6l4XytOaBNOnVaUIwDjIPjuoKjL4zX0zKD8uynMSwmeg
+	 MMYgTJd5yk7x8ofOYEdTIcUpBTvNWWUB0VCi3XCe+hRYpU9W7t1XHJy4Se8I145oBd
+	 pn27bOibyDMElNpCI+D6IyMiB4BB1uVMYoUc/pDnOYBjQYBHQJkkl07rVg/4KR4lEc
+	 mY4trbtOukqhKzp2K5I+mvE7PtK9+COexHFrbjcAVBIbMQejIF2VL04kJuTv4r5D+G
+	 QAjroZ8397TPQ==
+Subject:
+ Re: [PATCH net] bridge: Pass STP and LLDP frames through the LOCAL_IN hook
+From: netdev-bot+sashiko@kernel.org
+To: idosch@nvidia.com
+Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
+ pabeni@redhat.com, edumazet@kernel.org, willemb@google.com,
+ razor@blackwall.org, horms@kernel.org, jiri@resnulli.us,
+ bridge@lists.linux.dev, karol@lacina.io, stable@vger.kernel.org
+Date: Wed, 30 Dec 2026 11:27:49 +0000
+Message-ID: <179863006900.2435140.8931680971187310191@kernel.org>
+In-Reply-To: <20261229112549.769437-1-idosch@nvidia.com>
+References: <20261229112549.769437-1-idosch@nvidia.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -81,85 +64,167 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 8bit
 
-The ethtool stats table has 9 entries. The stats callback skips
-entries 4 and 5 and writes to data[9] and data[10] instead. This
-writes 16 bytes past the buffer and returns incorrect counters.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-DSA can also call the stats and strings callbacks when the hardware
-has no stats counters. In this case, the driver must not write data.
+Critical: 0 · High: 0 · Medium: 1 · Low: 1 (2)
 
-Use indices 0 to 8 and check XAE_FEATURE_STATS in both callbacks.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Confirmed by code inspection. Not reproduced on hardware.
+- [Medium] BPDUs and LLDP frames that a bridge input rule sends to
+  NFQUEUE are dropped even when userspace returns NF_ACCEPT.
+- [Low] The patch is tagged Cc: stable but does not mention that the
+  shared LOCAL_IN path it now uses was corrected by 98382d41f92f ("net:…
 
-Fixes: 76abb5d675c4 ("net: xilinx: axienet: Add statistics support")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Link: https://lore.kernel.org/all/20260724141729.1126E1F000E9@smtp.kernel.org/
-Cc: stable@vger.kernel.org # 6.12+
-Signed-off-by: Minghui Zhang <zhangminghui01@kylinos.cn>
----
+Pre-existing issues:
+- [Low] This problem wasn't introduced by this patch, but
+  Documentation/networking/bridge.rst:81-82 says a port in the…
+- [Low] This problem wasn't introduced by this patch, but the comment
+  above br_handle_frame() (net/bridge/br_input.c:351) says 'Return NULL…
 
-Changes in v2:
-- Check XAE_FEATURE_STATS in both callbacks.
-- Leave the separate DSA negative offset issue for another patch.
+--
 
-Testing:
-- Cross-compiled the ARM64 driver object with Clang 21.1.8, W=1.
-- Ran extracted callback tests on x86_64 with GCC and Clang, using
-  ASan and UBSan. Both passed.
-- No AXI Ethernet hardware was available. No DSA runtime test.
+bridge: Pass STP and LLDP frames through the LOCAL_IN hook
 
-v1: https://lore.kernel.org/netdev/20261228073152.586872-1-zhangminghui01@kylinos.cn/
-v1 review: https://lore.kernel.org/all/179861603202.2435140.15249522542620579111@kernel.org/
+This commit makes frames sent to the Bridge Group Address (when STP is
+enabled) and to the LLDP address traverse the bridge's LOCAL_IN netfilter
+hook, instead of being passed up on the bridge port directly. It does so by
+removing the dedicated return paths for these two addresses in
+br_handle_frame() and using the path shared with the other link-local frames.
 
- .../net/ethernet/xilinx/xilinx_axienet_main.c  | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
+> Cc: stable@vger.kernel.org
 
-diff --git a/drivers/net/ethernet/xilinx/xilinx_axienet_main.c b/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
-index 131a6f752f2a..3b7d53e13b02 100644
---- a/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
-+++ b/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
-@@ -2409,17 +2409,20 @@ static void axienet_ethtools_get_ethtool_stats(struct net_device *dev,
- 	struct axienet_local *lp = netdev_priv(dev);
- 	unsigned int start;
- 
-+	if (!(lp->features & XAE_FEATURE_STATS))
-+		return;
-+
- 	do {
- 		start = read_seqcount_begin(&lp->hw_stats_seqcount);
- 		data[0] = axienet_stat(lp, STAT_RX_BYTES);
- 		data[1] = axienet_stat(lp, STAT_TX_BYTES);
- 		data[2] = axienet_stat(lp, STAT_RX_VLAN_FRAMES);
- 		data[3] = axienet_stat(lp, STAT_TX_VLAN_FRAMES);
--		data[6] = axienet_stat(lp, STAT_TX_PFC_FRAMES);
--		data[7] = axienet_stat(lp, STAT_RX_PFC_FRAMES);
--		data[8] = axienet_stat(lp, STAT_USER_DEFINED0);
--		data[9] = axienet_stat(lp, STAT_USER_DEFINED1);
--		data[10] = axienet_stat(lp, STAT_USER_DEFINED2);
-+		data[4] = axienet_stat(lp, STAT_TX_PFC_FRAMES);
-+		data[5] = axienet_stat(lp, STAT_RX_PFC_FRAMES);
-+		data[6] = axienet_stat(lp, STAT_USER_DEFINED0);
-+		data[7] = axienet_stat(lp, STAT_USER_DEFINED1);
-+		data[8] = axienet_stat(lp, STAT_USER_DEFINED2);
- 	} while (read_seqcount_retry(&lp->hw_stats_seqcount, start));
- }
- 
-@@ -2437,6 +2440,11 @@ static const char axienet_ethtool_stats_strings[][ETH_GSTRING_LEN] = {
- 
- static void axienet_ethtools_get_strings(struct net_device *dev, u32 stringset, u8 *data)
- {
-+	struct axienet_local *lp = netdev_priv(dev);
-+
-+	if (!(lp->features & XAE_FEATURE_STATS))
-+		return;
-+
- 	switch (stringset) {
- 	case ETH_SS_STATS:
- 		memcpy(data, axienet_ethtool_stats_strings,
+[Severity: Low]
+This isn't a bug in this tree, but should the changelog or the stable tag
+mention commit 98382d41f92f ("net: bridge: fix skb leak of reinjected
+link-local frames") as a prerequisite?
+
+The shared LOCAL_IN path in net/bridge/br_input.c that STP and LLDP frames now
+use was corrected by that commit. It added the *pskb update in
+br_handle_frame():
+
+	*pskb = skb;
+	__br_handle_local_finish(skb);
+	return RX_HANDLER_PASS;
+
+and the free in br_handle_local_finish():
+
+	__br_handle_local_finish(skb);
+	kfree_skb(skb);
+
+If a stable tree took this patch without 98382d41f92f, would STP or LLDP
+frames replaced by skb_share_check() be passed on through a stale *pskb, and
+would each queued and then accepted frame leak its skb?
+
+98382d41f92f carries its own stable and Fixes tags, so it may already be
+present everywhere this patch is going.
+
+> diff --git a/net/bridge/br_input.c b/net/bridge/br_input.c
+> index 74f8436dd905e..1eb5ab5f7a28c 100644
+> --- a/net/bridge/br_input.c
+> +++ b/net/bridge/br_input.c
+> @@ -401,22 +401,12 @@ static rx_handler_result_t br_handle_frame(struct sk_buff **pskb)
+
+[Severity: Low]
+This is a pre-existing issue, but the comment above br_handle_frame() in
+net/bridge/br_input.c looks stale:
+
+	/*
+	 * Return NULL if skb is handled
+	 * note: already called with rcu_read_lock
+	 */
+
+The function returns rx_handler_result_t, an enum from
+include/linux/netdevice.h, and reports handled frames with
+RX_HANDLER_CONSUMED. Could the comment be updated to match?
+
+>  			if (p->br->stp_enabled == BR_NO_STP ||
+>  			    fwd_mask & (1u << dest[5]))
+>  				goto forward;
+
+[Severity: Low]
+This is a pre-existing issue, but does the STP section of
+Documentation/networking/bridge.rst describe this check correctly? It says:
+
+  * Forwarding: The port is fully operational and forwards both BPDUs and
+    data frames.
+
+With STP enabled and no forwarding mask override, br_handle_frame() delivers
+received Bridge Group Address frames locally rather than forwarding them,
+regardless of the port state.
+
+> -			*pskb = skb;
+> -			__br_handle_local_finish(skb);
+> -			return RX_HANDLER_PASS;
+> +			break;
+
+[Severity: Medium]
+Are BPDUs and LLDP frames now lost when an input chain rule sends them to
+NFQUEUE, even if userspace returns NF_ACCEPT?
+
+With this break, and with the 0x0E case removed so that LLDP frames take the
+default case, both kinds of frame reach this call in br_handle_frame():
+
+	if (nf_hook(NFPROTO_BRIDGE, NF_BR_LOCAL_IN,
+		    dev_net(skb->dev), NULL, skb, skb->dev, NULL,
+		    br_handle_local_finish) == 1) {
+
+If a rule queues the frame, nf_hook() returns 0 and br_handle_frame() returns
+RX_HANDLER_CONSUMED, which ends receive processing for it. When userspace
+later accepts the frame, the sequence is:
+
+nf_reinject()
+  entry->state.okfn()
+    br_handle_local_finish()
+      __br_handle_local_finish(skb);
+      kfree_skb(skb);
+
+So the accepted frame is freed after source learning, and never reaches
+br_stp_rcv() or a packet socket on the port such as the one used by lldpad.
+Before this patch, these two addresses returned RX_HANDLER_PASS without
+entering the hook, so queue rules did not affect them.
+
+With the kernel's STP, if all BPDUs on a blocking port are lost this way, can
+the message age timer expire and move the port towards forwarding?
+
+br_message_age_timer_expired()
+  br_become_designated_port()
+  br_port_state_selection()
+
+Could that turn a redundant link into a loop?
+
+The changelog says:
+
+  Note that BPDUs and LLDP frames are now subject to the rules in the
+  input chain and need to be accepted by rulesets that drop or queue by
+  default.
+
+This seems to hold only if the ruleset itself accepts the frames without
+queueing them, since an accept verdict from the queue listener is not enough.
+
+Could reinjected frames be delivered on the port from the okfn, or could the
+changelog state explicitly that queueing these frames loses them?
+
+>  
+>  		case 0x01:	/* IEEE MAC (Pause) */
+>  			reason = SKB_DROP_REASON_MAC_IEEE_MAC_CONTROL;
+>  			goto drop;
+>  
+> -		case 0x0E:	/* 802.1AB LLDP */
+> -			fwd_mask |= p->br->group_fwd_mask;
+> -			if (fwd_mask & (1u << dest[5]))
+> -				goto forward;
+> -			*pskb = skb;
+> -			__br_handle_local_finish(skb);
+> -			return RX_HANDLER_PASS;
+> -
+
+[ ... ]
+
 -- 
-2.53.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261229112549.769437-1-idosch%40nvidia.com
