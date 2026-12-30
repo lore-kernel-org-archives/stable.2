@@ -1,48 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=99.33.87.210
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798663373;
-	b=uuNVQn91XoXPX8VenbLT6V/U4dWhM/Z5XYE+KDy0tumNPExwNNTsUGR2RuT1D2HuvTF8
-	 VZUQXMZQCKkUzmKRe0kk6fKiCSKxt26b6VvKdXF2oWk+UAOd5uPq6lJiYRbJQR0CN16RZ
-	 te+vJHXUYrDNQb6lq8Gt8YAkUr5Cy/DXotTgu3nv+mdDXIVprHu0n4OgKLCb6tTE2XSkB
-	 jvHbLoQZlGauLZLNflgTr+QRq21OCYnHLUJOSj7eLP5OUz4HGHn8CyYWRaBvQP2zE4SBx
-	 fOwYLTcv0jGqNnv0QJFmxwKey+zAL42x6hbvVelFdHRfo6WxLTo9GdJBIzoCiOK7I+w==
+	t=1798663414;
+	b=jhVTC8sqPeukCBiAsb9oNM9fV23WwMkt8fO8Qabarpbt5RcKc4L3PL26uKn6KTEPXipt
+	 Ze786/YdA0mOGXYqFPJUKlJLXEJEEIF0i+jZWFYO3ZRqy5aa6XvkJjQ8j6AM7c7+Apybi
+	 9YQLIfEgP0VbbkHq3L39MuY/vXSu/e1EwTSe3DE8dDqjopRgTuYUhQzl6XCyxaL/FMPnG
+	 Wviah+DCBdJpQznngwYxYJihFAv3sFtJrtvdEFpkTgXmmG+M6sZckO65kVxHKyOuR1qVH
+	 eGsciATmE8wiwvU0S9ooRSIzzAewrkpjlCXMSHJn/OR49+UkeJ3KtgfNxdz6qNgpN7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798663373;
-	h=DMARC-Filter:Received:Date:From:X-X-Sender:To:cc:Subject:In-Reply-To:
-	 Message-ID:References:MIME-Version:Content-Type;
-	bh=oz3doTblEeoAKqUPSzqjSTG1x5PFrRFl509Lof+gUR4=;
-	b=MuK5iDxmleAkZst2Sq9WpbxwncmBlo3+EsgVcNxo2eWzIV84cCybvfdBSbcZVUL2ezEU
-	 FXWFkcjyRTCAIJhH+27Mua3/qciyWyWX47tmoKHliirHF/TwjQmGegenj49oIa2aL/jtd
-	 SnIlSICt6pvhQN+Xtod3c34fxTVt/omrzXuuxMfe+qRsOlUPBymS883ufNtC0UG5H7p/l
-	 TfHRS8CrC/+43wJIQC5S4LXglDSwkmwaMzp8hJsMhxCyFaB04qHYlF0Sjbnc2ktgJteoD
-	 4ecert6FDYJDMAIieCeVIWj/+07O4OAoo+GnzLASj+ENfKtCYg0XRCYfNaGV0GN4tbQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798663414;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=pLmMl0+dv9erEygsGpWCdsgGIaoQJQ9sxAqItXIjhv4=;
+	b=wtbYpucZNwVmKNaW8gNiPvUYsVQ2Rn0PS4G0QSt1/ZMnLzl+Jc+S8fUAkz1OrZ9RYtZd
+	 F2dfi9EtNSxYymcVb0RQgofCZb0b+nWGxs0rxnr5kaxYttEbtAeGfRo9oOoMX1oafoknu
+	 2nNn1R9AriVxQ14wtVF6p32KU5pd30mZHkqpT+BpnKOL7fa251piJzY71mT7wQRAXGZWw
+	 rGdtKcuiRivm9lNbptT19NPw6GhMl581v2oP9ZcKyVGQ6pEFpqOicWqppC4BGpMh4ab1L
+	 mqJXfROOtDBGY6/ylOVahQYwsTfNDn0FzB9TkPiykP886esgzAVPSTnduMyhT5QeSuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=aaazen.com;
-	spf=pass smtp.mailfrom=aaazen.com;
-	arc=none smtp.remote-ip=99.33.87.210
-Received: from mail.aaazen.com (99-33-87-210.lightspeed.sntcca.sbcglobal.net [99.33.87.210])
-	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UtMBSXtz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E66B8606A31F;
-	Wed, 30 Dec 2026 20:42:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E66B8606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=aaazen.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aaazen.com
-Received: from localhost (localhost [127.0.0.1])
-	by thursday.test (OpenSMTPD) with ESMTP id 791417b5;
-	Wed, 30 Dec 2026 12:42:45 -0800 (PST)
-Date: Wed, 30 Dec 2026 12:42:45 -0800 (PST)
-From: Richard Narron <richard@aaazen.com>
-X-X-Sender: richard@thursday.test
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-cc: linux-kernel@vger.kernel.org, akpm@linux-foundation.org, 
-    torvalds@linux-foundation.org, stable@vger.kernel.org, lwn@lwn.net, 
-    jslaby@suse.cz
-Subject: Re: Linux 6.12.124
-In-Reply-To: <2026123052-passably-asleep-5e84@gregkh>
-Message-ID: <d256cd9-4e97-768c-34b-2d89f9c37964@aaazen.com>
-References: <2026123028-amusement-survey-0212@gregkh> <2026123052-passably-asleep-5e84@gregkh>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A83E2606A683;
+	Wed, 30 Dec 2026 20:43:34 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UtMBSXtz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 899551F000DB;
+	Wed, 30 Dec 2026 20:43:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798663414;
+	bh=pLmMl0+dv9erEygsGpWCdsgGIaoQJQ9sxAqItXIjhv4=;
+	h=From:To:Cc:Subject:Date;
+	b=UtMBSXtzI1r/jPrLBuGcqA8IhjQrIXuXwuil55dpVOCoKm3Z79bPNp6I6vklz7sD3
+	 i+Jgk8uvEe5g138tg5PNCx2HMdvJTKhTte024CaH7FwJiAjc6ElyQtsKSUv0BwGwX0
+	 5zL1ox6IwaIwr7liUBv/x8KU8XTA/4UtcDoOV5Me28FQdG3Pd5pIFfJ0DTpPUFAGg+
+	 WxMeuWwPPihdHQAmJ61mxK2uUNP+dJD3aQ0NaR0cwN3FTU+kLpQTG2JvWEIz2N53bu
+	 8iM2lc2XcOlDP9X7F7MNZf+GpCjQSfflp8LOL1mNeXXe7Kg6to7D5Mi3QVWBhFAXWW
+	 uV9SiiA8ApesA==
+From: Sasha Levin <sashal@kernel.org>
+To: Joseph Qi <joseph.qi@linux.alibaba.com>,
+	Mark Fasheh <mark@fasheh.com>,
+	Joel Becker <jlbec@evilplan.org>,
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: Heming Zhao <heming.zhao@suse.com>,
+	ocfs2-devel@lists.linux.dev,
+	Sasha Levin <sashal@kernel.org>,
+	stable@vger.kernel.org
+Subject: [PATCH] ocfs2/dlm: don't BUG() on a lock without an LVB in a migration
+Date: Wed, 30 Dec 2026 15:43:32 -0500
+Message-ID: <20261230204332.4149380-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -52,23 +61,66 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 8bit
 
-On Wed, 30 Dec 2026, Greg Kroah-Hartman wrote:
+A node that leaves an o2dlm domain, as ocfs2 does on unmount, can hit
+the BUG() in dlm_prepare_lvb_for_migration() ("Mismatched lvb"). If it
+stays up, the lock resource stays in the migrating state, and tasks on
+other nodes can hang waiting for their locks on it.
 
-> On Wed, Dec 30, 2026 at 02:19:27PM +0100, Greg Kroah-Hartman wrote:
-> > I'm announcing the release of the 6.12.124 kernel.
-> >
-> > All users of the 6.12 kernel series must upgrade.
->
-> Just a short note to explain why there was a "no -rc announcement"
-> release for 6.1.y, 6.6.y, and 6.12.y....
->
+A node that becomes master through recovery or migration rebuilds the
+locks of the other nodes in dlm_process_recovery_data(). It saves the LVB
+that came with them in the lock resource but, unless the holder was
+writing it, not in the rebuilt locks. A PR lock that it grants later gets
+the LVB from the lock resource. If a rebuilt PR lock then waits for EX on
+the converting list and the master leaves, the migration looks at the
+granted lock with the LVB first, and then at the rebuilt one without.
+Removing a dlmfs directory in that state gives
 
-6.12.124 is as high as I can go on an x86 system and it works fine on my
-64-bit systems too.
+ kernel BUG at fs/ocfs2/dlm/dlmrecovery.c:1200!
+ RIP: 0010:dlm_send_one_lockres+0x114e/0x1160
+ Call Trace:
+  dlm_empty_lockres+0x17f1/0x2500
+  dlm_unregister_domain+0x40a/0x11d0
+  o2cb_cluster_disconnect+0xa8/0xe0
+  ocfs2_cluster_disconnect+0x75/0x170
+  dlmfs_evict_inode+0x15f/0x270
+  evict+0x487/0x8b0
+  vfs_rmdir+0x380/0x5a0
 
-Tested on   AMD  amd64 12-core and 4-core                systems
-and    on Intel x86-64             4-core and x86 1-core systems
+Ignore a lock without an LVB instead. That is already what happens if it
+comes before the locks with one.
 
-Richard Narron
+Don't copy the LVB to the rebuilt locks, as that changes migrations that
+work today: while the nodes are updated one by one, a node without this
+change would then get the LVB, and could hit the BUG() when it leaves.
+
+Found while analysing a report from slockdep, a static lock-order checker.
+
+Fixes: 6714d8e86bf4 ("[PATCH] OCFS2: The Second Oracle Cluster Filesystem")
+Cc: stable@vger.kernel.org
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ fs/ocfs2/dlm/dlmrecovery.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/fs/ocfs2/dlm/dlmrecovery.c b/fs/ocfs2/dlm/dlmrecovery.c
+index dd4fccbccaba2..05806f882f536 100644
+--- a/fs/ocfs2/dlm/dlmrecovery.c
++++ b/fs/ocfs2/dlm/dlmrecovery.c
+@@ -1190,6 +1190,10 @@ static void dlm_prepare_lvb_for_migration(struct dlm_lock *lock,
+ 	if (!memcmp(mres->lvb, lock->lksb->lvb, DLM_LVB_LEN))
+ 		return;
+ 
++	/* A lock that was rebuilt on a new master can be without an lvb */
++	if (dlm_lvb_is_empty(lock->lksb->lvb))
++		return;
++
+ 	mlog(ML_ERROR, "Mismatched lvb in lock cookie=%u:%llu, name=%.*s, "
+ 	     "node=%u\n",
+ 	     dlm_get_lock_cookie_node(be64_to_cpu(lock->ml.cookie)),
+
+base-commit: f34ff739a99585897f622e3bb41623bf378e400a
+-- 
+2.53.0
+
