@@ -1,62 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.226.149.38
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.218.115.239
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798648568;
-	b=atJsDGmYA2tDAEPEJ45CfeR9YbpJjLfsqwgyBZ+p4B1FVMcCxskhnL7SAxAQouClrryG
-	 gWkY2eSLzpRBYFM9dblnJZbzuAzpVC6uqu2hUvsvLuncUiP8bBC8cNZzo1ZiMVEjDgtEe
-	 vtGmYsh16ga/6yz6WbC+xoU4bfIzPyYfF4kx6uHulSZCckJOhth7tpM14+d3+jhvtbva2
-	 woO5g0gkUROEPTiIXJvt5JI0+9ZRZTlWH479JUv/mBPeRvkuq91pAU+TUwBMTGJ1MfOR5
-	 /j4u8t/3OXyDs4UsCZp6zHPxd5uy4wj9D4p0AsxuULS/2zMkPhsJ5FAkkr7EpXx8ivQ==
+	t=1798648580;
+	b=CVK1SMUtQ7bphMjB+mcIQpLSeQHYqThRUgpItS8WgnTWYiNUTW8ctL0KBghluuWKC4Z5
+	 637P40HixbhPDM4hKwVBsSCGdZYY+bLbLLC7k1+8t1tcr1FMT1KKxD88LKcSW/kIjCapI
+	 exS3rB9IafVf/hKHimCEaOxPWBmENhML0T4j1Shd3bvfUKD/toUpTpt9DkYJTvlPkL1jT
+	 PTYnBtJAZJ+f57Qkjd0ZPb9psy2Zzm1+50bHoTL4vuDo93Dek9DXZKw7TWN2hWDYP5TLg
+	 mGA1qcH0nifHxXvd0wv8DtH6k1WnLQZljMoKxmARHrjznOpMxiHpJvAcaItlAeYGBVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798648568;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=TelGRLjpg180fcUMjLpGrk1LtynB1Ua2mD+OdM4uB/w=;
-	b=PykciCBZFcVAR4RCng1nHKNpEVYnqbg9XvbzPnl7Cs9QgAQlZ31Tip4Q7iyY9qcElj/3
-	 z1jV1MHXVwgYUDfLIYJUDnTd57nJNGuW+l/hO/Bz1LJwCK+KoSM8pV09r+ptlpf1icnM/
-	 ylV0n/Kl3KW7CLB9Y12CJbnck3KIfR5JwY9O2VTzhtiLfQ48M8UF8MgrvM2sKOMFCZnUL
-	 uUabMEjgg5pD2xNX//ChM+U+azY5f0dgB0BRsp3i8paxTBkUz1LXb/Kn8rxc3ccQr6UFS
-	 1eFRfhVvjxZw6sF4doDZCIiJHj45b2qXmOqAueAbyw61+CLbOqs3THJD1wbOzodg3Aw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798648580;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=I5ohfMDh1DnW9A7w/pazoFisCLtkmBVsBfI3sL4jXME=;
+	b=3+UJPCPYMi+QQvivjT/DbFeBmZnYwKuasUWClyN0sA2+FMCBbuvF5VdlC/CFQ6YYxWzg
+	 O8J8114mdAdSrfmb3O7i4b4TvhHE5XYerDqKUSt4qkwfhcKELuGCxhWIoEGf1aozFOKA0
+	 7bubMnGYLOLh1t7Cq76l8FVnRJ/EG87xIV0ouiw4Zu02FNzu7XI8GneisRnpFWkxx9rYK
+	 AU+rM3JzrPVc8VXrPwQTbIw85+xdtodltnKLYyw/DPLlVfK895fYxAj0m5XJX5E8olssN
+	 tZULJVSl6zKNP5hP4U13dscVw5HkWfViaXpIhHe8h4lO7k2kphE6zC3+8kY1W+hqtMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rbox.co;
-	spf=pass smtp.mailfrom=rbox.co;
-	dkim=pass header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector2 header.b=VCt3fUVf;
-	arc=none smtp.remote-ip=185.226.149.38
-Received: from mailtransmit05.runbox.com (mailtransmit05.runbox.com [185.226.149.38])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.com;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=WbRXu7Aj;
+	arc=none smtp.remote-ip=34.218.115.239
+Received: from pdx-out-013.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-013.esa.us-west-2.outbound.mail-perimeter.amazon.com [34.218.115.239])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98182606A684
-	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 16:36:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98182606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rbox.co
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rbox.co
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B045606A31F
+	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 16:36:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B045606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector2 header.b=VCt3fUVf
-Received: from mailtransmit03.runbox ([10.9.9.163] helo=aibo.runbox.com)
-	by mailtransmit05.runbox.com with esmtps  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
-	(Exim 4.93)
-	(envelope-from <mhal@rbox.co>)
-	id 1xiwee-00DKOH-3M; Wed, 30 Dec 2026 17:36:00 +0100
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rbox.co;
-	s=selector2; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:References:
-	Cc:To:Subject:From:MIME-Version:Date:Message-ID;
-	bh=TelGRLjpg180fcUMjLpGrk1LtynB1Ua2mD+OdM4uB/w=; b=VCt3fUVfp2904VJKgf81emzsmH
-	Q4wasJYAd3hsaBH8MHx77MFJKMo6tg7aGBtbcqd/wmpJbVVNF4wfx8xceFQigywhxEpfYdAxMZCRE
-	qE1Jk4FXDhGfBqOsebP+GQdnKJFQDCcy2gc4jNUW8otqHTgvdR3vLzYswO26hAf0DqUUP8657gHvM
-	k/dMsGf8jsVnqB0HwKS1C3f7g553sMr2aF4JCfTqby5OeCAbZN1AmJfITp48RaHShD7n8cvZIJwuT
-	THBrZgAHMfsdzkTLaFFcFPOl/JsLHerg6BBhR68v4dmNQpfv8L1uQb8jDABlgvIXyrBT8hpxRxb+c
-	DN0ZJMMQ==;
-Received: from [10.9.9.73] (helo=submission02.runbox)
-	by mailtransmit03.runbox with esmtp (Exim 4.86_2)
-	(envelope-from <mhal@rbox.co>)
-	id 1xiweY-0001yd-Gg; Wed, 30 Dec 2026 17:35:54 +0100
-Received: by submission02.runbox with esmtpsa  [Authenticated ID (604044)]  (TLS1.2:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
-	(Exim 4.95)
-	id 1xiweT-00AD8E-IW;
-	Wed, 30 Dec 2026 17:35:49 +0100
-Message-ID: <5e55fb80-5644-4da3-aa1b-e9d20c767b98@rbox.co>
-Date: Wed, 30 Dec 2026 17:35:48 +0100
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=WbRXu7Aj
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1798648580; x=1830184580;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=I5ohfMDh1DnW9A7w/pazoFisCLtkmBVsBfI3sL4jXME=;
+  b=WbRXu7AjCwnzEcn01Dl0P0FBdZFjQab76RrE1cdA9TXVyBCMU3Y3xgAg
+   Ds9woITapOh5LHWy1TmePKpqWvoq08bfj4if5HZg7yah9/m5+2HeMIfxD
+   wlrFP7bKCce8BNvnGoWlYHgUADaTqU7evUD9M1EcvQmRHp7bVufTyJjmd
+   W1Z4P5jYlL0buGAETGQk73jfwjq/Y8/7km14Bvlu+va6w553IIxG/FaSp
+   FTurFVkA+eypDD7E+fmIclxEJlBHvS2R8UVtbxEuAwSY5tgZ7ac1NgiGU
+   GTy0dvrHYsSMqUb4yWst8EyO1eAdkxGVw3IlqVenBqlKM50vunQvUXZAg
+   Q==;
+X-CSE-ConnectionGUID: I+b2nVJ6RlSYCkOB/M2tUQ==
+X-CSE-MsgGUID: Wy3yQKFWRJuTh0bBygybcQ==
+X-IronPort-AV: E=Sophos;i="6.29,136,1794873600"; 
+   d="scan'208";a="38297083"
+Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
+  by internal-pdx-out-013.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 16:36:19 +0000
+Received: from EX19MTAUWB001.ant.amazon.com [205.251.233.104:7295]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.1.42:2525] with esmtp (Farcaster)
+ id b6e06b4a-96cf-439a-9bfb-36c73e9f7dbe; Wed, 30 Dec 2026 16:36:19 +0000 (UTC)
+X-Farcaster-Flow-ID: b6e06b4a-96cf-439a-9bfb-36c73e9f7dbe
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWB001.ant.amazon.com (10.250.64.248) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58;
+ Wed, 30 Dec 2026 16:36:19 +0000
+Received: from dev-dsk-mkbund-2b-9ea2efba.us-west-2.amazon.com (10.2.100.138)
+ by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58;
+ Wed, 30 Dec 2026 16:36:19 +0000
+From: Mark Bundschuh <mkbund@amazon.com>
+To: <stable@vger.kernel.org>
+CC: Mark Bundschuh <mkbund@amazon.com>
+Subject: [PATCH 6.1.y 0/2] tcp: fix request_sock use-after-free during Fast Open accept()
+Date: Wed, 30 Dec 2026 16:36:13 +0000
+Message-ID: <20261230163612.218173-1-mkbund@amazon.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,56 +81,13 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Michal Luczaj <mhal@rbox.co>
-Subject: Re: [PATCH net] vsock: drop the transport of a failed connect() in
- listen()
-To: Arnav Garg <gargarnav2007@gmail.com>, sgarzare@osdev.it,
- bobbyeshleman@meta.com
-Cc: decui@microsoft.com, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- stable@vger.kernel.org, netdev@vger.kernel.org,
- virtualization@lists.linux.dev, linux-hyperv@vger.kernel.org
-References: <20261230082915.47911-1-gargarnav2007@gmail.com>
-Content-Language: pl-PL, en-GB
-In-Reply-To: <20261230082915.47911-1-gargarnav2007@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWC001.ant.amazon.com (10.13.139.241) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-On 12/30/26 09:29, Arnav Garg wrote:
-> If connect() fails, the socket goes back to SS_UNCONNECTED but hangs on to
-> its transport. listen() is fine with that, so you can end up with a
-> listener that has vsk->transport and vsk->trans set.
-> 
-> The virtio receive path doesn't expect that. It skips the transport check
-> for TCP_LISTEN, and virtio_transport_space_update() uses vsk->trans as a
-> struct virtio_vsock_sock as long as it isn't NULL. If the failed connect()
-> went over virtio too, no harm done. But on a Hyper-V guest vsk->trans is a
-> struct hvsock, so a loopback connection to the listener takes tx_lock on
-> top of hvsock::vm_srv_id. That starts with the local port, so the lock
-> looks taken and the CPU gets stuck. Any local user can hang the guest.
-> ...
-
-I'm not sure we need a full reset on listen(). Could the whole fix be
-simplified to
-
-@@ -1986,6 +1986,12 @@ static int vsock_listen(struct socket *sock, int
-backlog)
-
- 	vsk = vsock_sk(sk);
-
-+	/*
-+	 * If a transport is inherited from a failed connect(), drop it.
-+	 * No point invoking transport->release() for unconnected sockets.
-+	 */
-+	vsock_deassign_transport(vsk);
-+
- 	if (!vsock_addr_bound(&vsk->local_addr)) {
- 		err = -EINVAL;
- 		goto out;
-
-?
-
-thanks,
-Michal
-
+Also in this series:
+  - bc2550b4e195 ("tcp: fastopen: note that a child socket was created")
+    from v6.16-rc1 is included because it adds and sets
+    tcp_sock->syn_fastopen_child, which the fix's lockless check in
+    inet_csk_accept() reads.
