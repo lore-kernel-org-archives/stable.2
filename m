@@ -1,99 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.48
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798662123;
-	b=kWxNJSqkvsVFfnvMPEDyg0maaTBSTOENJ50WfS3NaaQrhYM8NAo276Ua4J9Z7ChzOW1y
-	 xtYh0opvEpgq5MhU/fyGZdLXD8T5f9GEvINZeYMOFxff2jZ30cnMAg/he2otMgRsS8MNA
-	 4bFTmYMFfxsSATbXCAXQZcX2UdSozKM1Dg4iAQbNR5Jpt9wBTrlEYy3EW++f/MbRLi6MK
-	 x1FWFglNJPGeeVohPqfl4lD1JP28k8kAbcUUQFvOZ7bosg/grBzsY8nqoKg9SI3ekQuFV
-	 VQLo9fbHzCw3QchP2UORnxVkTsfGQS3ZTmcQEnx0mbTuWkHemjsCSDsGGI8/fGgk//w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798662123;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.179
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798662378;
+	b=dCvG19MR9VgRdDu161+VimK1zWoi3RbFJUdbRaLreCPcFmTrjEtqaZcHgSOAuDV9hQSm
+	 Zh2i6F4c0NrGrN/yyoIeMZPWxUTYefzXMqkpOqq04erdnTSnElXsRDoXxO0+RvieWCEeQ
+	 YZK1x7jy4/vplUCy251guvMzyMTkOPzdjDNXjMs8pYDqabmHfxUw1vAxgVomqkZ22eaRB
+	 bneqEoTWas7BqMpfEEzzpmdbxYxzN3oe4ZXfJOv6QssiWhEUouqkUhrl7RzotFLcJTlvp
+	 WUDFpRyp4pN+lN7t9ZNydsFaRwmDcmTEb7BJRNBqy9MHlqj1ucVax2SiBL5DExsCbkg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798662378;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=h6VPsd9ua9anKhLtE47bmEb+P1T5FjikfJ9L8UOsu2I=;
-	b=wmvnND1LF7EdVXKUJC6weQbWhoJx5Ybxn/goe9nzXpWGhENxLD4/rZ9YMlZyIXvzkOM8
-	 5UyXe1omOAuXckHyQmn9RlXBWcXlbEHd6wLX0dtsHg+CaXHA4xlsBL8p82XRcDmilTnmk
-	 aQMgRQrWRA2YBKo7EI8SOAbjGGVgEYa+HMxgs7ChUh5IGpJhEer+EMxhjpYGrcEhAmGZt
-	 3dQEztAqwWP9ydDLcScOihMZK3FxdYLrmo28jah1hvzsXgls3B0kW3M0JiGtBJF+mA6Yl
-	 tF0xRvapZEqBJ5XNcUsEb7y+O6dM8A6n66832iVQseUSwNX/EJE54C3ZTzbNFI1H7fg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YXVmb6Dg;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.48
-Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=4oFmfnU8ZtqFMgVbM0Plplqm8KkpGOshLCM+NbhnkCk=;
+	b=X72Jj2Nzz0tExtnr+7jF+MADxFIqXTJicN+CyzHabTj+qIuPPZyUi2tQSOTxlxcn2R/H
+	 7GYKXHLXO1gMLE4qrX4g+RvXxkeJadUcL4pcsqyLQ1ZYqh8BJa5+alZiiLkCnhaM3SC7S
+	 Zc5XNOpy04+T7ca8/kQqJP5Ji9TX1xg0nEwDDjT3VPn3YH+68rqzXB1LveTBPAkkhsN6C
+	 I5oEtHun2TG8qmm/iQ47GiCPrFTuQxv/jQBBd0RSNXDjxyooDdcPRiiwWMM8i27iFBXh0
+	 TUGERkJqKQTAZ1r6epmvMBKttjAFdN0g2ITCKx6MPB7C0Paf9vhdwFdMNkW3hgJmtlQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=edera.dev;
+	spf=pass smtp.mailfrom=edera.dev;
+	dkim=pass header.d=edera.dev header.i=@edera.dev header.a=rsa-sha256 header.s=google header.b=JEonx8cU;
+	arc=none smtp.remote-ip=209.85.160.179
+Received: from mail-qt1-f179.google.com (mail-qt1-f179.google.com [209.85.160.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 870BA606A31F
-	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 20:22:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 870BA606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22B5E606A31F
+	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 20:26:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22B5E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=edera.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=edera.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YXVmb6Dg
-Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c598afac7ebso951589966b.1
-        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 12:22:02 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798662121; cv=none;
-        d=google.com; s=arc-20260327;
-        b=rFWYCvQaPHDQIGMBdadKygMuu0j6JkzuDiNiVK3Si+ssUgQ6ULIuFuF4ZfVhbNAJe1
-         Q4OlWkWbos3BS7cChoxlioRGA3euGDvrhL5Mk2ouTwmys0A6/xoNT+B4YB2fRPKIL+jc
-         Tv6I7rh93yq1liKQ6QNx0rer9LN7EgWQ7bcCTCI0V4cXEk0Xm5ue8TsKURuVObVvj8vo
-         zMuT5Bg9np6BfDFL3UjjAtq5DKuAVD7HbIwHVLl8rjH0Cvn0ym+ec87d1nzR1Bu4o375
-         zIN329MbfHCYe1/owbyiNF3q9H8cS2KdLOp0m0jnutFb11CShlkP5ndp9kmb3DN3b5UI
-         Y0lw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=h6VPsd9ua9anKhLtE47bmEb+P1T5FjikfJ9L8UOsu2I=;
-        fh=MDSBEN87+f2qTLOj5wsJatMUHnYQCZcoo2yrZt70zss=;
-        b=tDMWezNkIMmbrEzwuiSwuJ0z534r14ARgh/nXJ4yCXKNHXNpSj1i7VzmtOAPQbJNbj
-         QrRVM/07zt9Zq/yJSgJFy4A25+2A4Il4Sv0gAXjkhwLsadrKvb2l8PXRF+OoHTfwgzzX
-         TI4l+g2iyUQuvCoTtlYJM3j2HmxjwTlnVrcditVuas8X8D/TC4+uXZS/YvzBcUqQ+xlB
-         YD1SKx9SRgjuU7nGK+ynFGr22LOenxEVcyLBfIL3rQvbHup33qDLN/8MauzjF1L+jfqG
-         Q9jbblY0M5JgbVt8KRdv1tSQw1M0yyDwUymiRWE6uZRmMkb3d9NnHsa0BPNhDmRiiakQ
-         vtMw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=edera.dev header.i=@edera.dev header.a=rsa-sha256 header.s=google header.b=JEonx8cU
+Received: by mail-qt1-f179.google.com with SMTP id d75a77b69052e-55fc7e8596fso80636381cf.0
+        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 12:26:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798662121; x=1799266921; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=h6VPsd9ua9anKhLtE47bmEb+P1T5FjikfJ9L8UOsu2I=;
-        b=YXVmb6DgwLFpuF70tdq7oJEfFIUpma3rOftszQLBV8aDR/4idOxSXMgG9uSi9YxT8k
-         r4mhUddDiIZIGEX3zz+TVWRuydcOK7UBNdN2NexvNnjZSI5pl3QG+guB4qS6RsQsq9mX
-         v1UlWeVdJOfhBkbo0ebdtZmqdKgxyVQqPjOSvDZwY7mrHERLVC9HYQTEC7eszKadQ5nF
-         UuI5ZVFFz21l7WDdJGExtEg+8f1xIk5vY2anGQzvyQB9vr1U0qPNCFcpMu/nfs9eO61l
-         NT5+uj0unsaYGHYRlaGc2KsDZ/SXEKrR8UCGzwlYhvopbSAOHTKRbzbQdSNg3RHqaiRY
-         EtVQ==
+        d=edera.dev; s=google; t=1798662376; x=1799267176; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=4oFmfnU8ZtqFMgVbM0Plplqm8KkpGOshLCM+NbhnkCk=;
+        b=JEonx8cUkKiStTmTy//KR4H8IoBvV8a6E0lIObCw2/YpzWsO0jNrBX6RhQISYDmNhv
+         cLAw72PdSHxPmvup+bMbWFiXkc79Xa3Aj7Ym16Pkz85HvYy74SOjnxjiz/0ygoWV8lb3
+         0nC0F3htFj4CmLu3XnwwcEvDifymPkfhp/cddqqnnsU6O+XGfXgeMtUCG8hTNNvfKusT
+         1i8M2Qn+C5YyROB5HtiMAMvHZoqUJlKSJUxTlzDM8kAFOYDeiho2XeSH+L2eW8+/L6qs
+         X1uuvkzTcXkUCc2sKH2E1LdBWjm3Bn+POKi4EzFReztcMcZjEF9BgbKWM4oTvYXGtLN2
+         4AYg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798662121; x=1799266921;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=h6VPsd9ua9anKhLtE47bmEb+P1T5FjikfJ9L8UOsu2I=;
-        b=PJdjZmV8XKhE6NLMDRZFWdv1gkS6CbJFvuws2Epv+X3HvEWvI6RJLpQ1a+qw8JXsLV
-         eE2n+KHhR2Hp2Z59WihqBtpBHDJIXDi8dgFgNcE/mpecNJEZxM33m5rDaVu9JNCJkCFb
-         eFgYXx56uef0KA+vm04xs3Ay1MRwyUoXyYGZ2ARvwmMR3R5Eg24MWmJgcz80FQw00R6C
-         KtHVEOy6zrNBqwmz94WfhiiI5of7yEgC8RaX9J33opsnnJgK6UyyK9rHxTCsu/b/C1V7
-         QbWiAyWTLWoQdLg4fFiu6bZbIXNMtrmvY/ghtnZKxd2XBcpnEkjBWx2myinRcPffX5Em
-         y9eA==
-X-Forwarded-Encrypted: i=1; AL+hErHhvGEiiYqfOVftFH/KfT2XhEGQWBhlBJdZRqwJAK5MksQJqp6kwyoz6wi3lQpIRBDLGKvuO1o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFgz87kATAt7iHrY7A1BuGaGXam17D94O2IUU3IypaKy4PgKf9s
-	xhiEsbsrse0DW33rDne+DLbVuoD+Pmi4ez38v6O4xR5Rcir5ELJJCYpBQB8nVM3iApZzcgQRkmf
-	TOLJp9oMeXEiwuhyfTolsA02O7qkix5I=
-X-Gm-Gg: AZFdTZfmvhFrm1flQ6jN21KZs69Lpn/zhN28dARUGoDuvTER1D2tdKhgoqypLQqsylN
-	KgRg7AgaG52GRd1AvMCyyJXzQs0wesA+w1Nb/ZDkc9mBdthRQrmk5vKSqv2SP620deGWkHxoiJ0
-	i+UjB0EUzQqXCl+VYC0ZMKqsUen7D0sex48gLChhGoPvCxVLIAjepimDFhDmYgF65itjsYOSS5V
-	xIouhD8o1BgIr0xmfisWe5ZZ7hWSglD3SerZ8ptOtkjE6SPtdPNglH/Xh/iJvb7qepbZVd48Jud
-	ieJYGZxtRGiRFPazeWke2W7EOfmea8XJQ7NTuNBxulv1ddA+lfAMTAvbuFpE5NITzNNLQEouRZa
-	gUPBXEdzUl7evmgodhqbo/nZvkVwlDE1MQle+R5G1FqLk5dO6wlZ0y0hrRw==
-X-Received: by 2002:a17:907:7b91:b0:c52:58d6:d69d with SMTP id
- a640c23a62f3a-c59ea937367mr1580471566b.39.1798662120640; Wed, 30 Dec 2026
- 12:22:00 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798662376; x=1799267176;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4oFmfnU8ZtqFMgVbM0Plplqm8KkpGOshLCM+NbhnkCk=;
+        b=HYRib1CWtjkINAlVYHVaEkVcOYqoBGsDqwuhWWpVk2BoBeFUibrDt9gYJNl0Hq07Qi
+         um4kOkXOsp+//UjYzkCEi0cvP0tOULOgrhGEKg1TDPmuuXBhktkXL20KWexKF9OCyhge
+         a035v0AYx9IKAfGkqnKx8AFoDA6hmVNIRn5DkVwaNMUJD3Ph4ROOvQNzCx+0E58mk005
+         sjjvtH7VLVN+YVSIRFhOqQfGrOPmdKYkl/jB87QFFiB0m+a/yA4pT5AGqXHlkATv57F5
+         melCvXCJ1Y2yWyZyGhWsjFr2hYJXqXMLymzH3ADnCrgqhywpPRa9FJNK0lV2H/gbzM11
+         +otQ==
+X-Forwarded-Encrypted: i=1; AL+hErF5QoUvSgrvOL602EgkKFm3dJPUrcf0QfqQHuAZfY1fWVMv9BsGM6Jelal7zTeNnHJsQeQNM1Q=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEiqLNvy4t+qzIIbzwwYYb45LmUDZpLyycm9mApy1S+UPU8xQBD
+	Zv/+joCzk25NmP60IR/5f8LB00zCTe28Var0LqKtv/kLe1OzPjoVAh/btyATsuqL6w4=
+X-Gm-Gg: AZFdTZdKavf3Cr9/yEnBuJhaiukZhzuTFNBzcrRs5s+s13/Oxu7dwbybNBRl1rEPOLa
+	cWEZT1rV1pvwQ3MMgoLSO2Nvac20MGoK6FmOS8DVJcnsxcaCjAdT8qD+s1/LxFcWaBENPKJEvJn
+	QE+d+cciTEWIkQyi5wagkbexsEZkzM9KiMJOHs98uwGCtrOLR5NShw8VIHIz0znKMaO+Ylfm3X1
+	XRz4vVtxMv/jZU/sIOkPaDCsZVdhDJ28el0E/b344U/sQcMt594dY4CutpnJswlHJta62PAoMUj
+	r8HFqUir7/8x0qO36+ohENiMyfpj1alwb57q/phSKW54eWkasE0/j/Ps7H3IDJDqNUq1da1Y/+6
+	hsOEtcDVu8hbaNmdMQ1fLY3AwH8QrsXe8LMguVoGCwRORlTpA5zaqk+jzLB0Lfp4jY9pCqyIbiF
+	i39IcvWM6qn0eiiTPDT0ulclFjE8/1eubL87s9qwQXufV4nQn22VNNBHxiMhvlK0BWmi47t0wEB
+	4iWHLkQFvW1B/OZb1A9XYuf2EWRkJ5q2B89xr5PbhlIWF+9XBVa9braEXjQTQZIKHRlS15r5cFN
+	Nvj1ohI9kAa9RzpTrKIDXAu+ZGj0xM5PeFLHiFUylIN7XxliikNEjgHTdqqwJt33ZfHpkO7s4cp
+	J8noubDKDR2YX
+X-Received: by 2002:a05:622a:13c9:b0:562:54bc:3a71 with SMTP id d75a77b69052e-56254bc3ec7mr45849161cf.44.1798662375660;
+        Wed, 30 Dec 2026 12:26:15 -0800 (PST)
+Received: from Mac.mynetworksettings.com ([2600:4040:2e8e:1200:1186:5e5a:69b5:2d93])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246ef4244asm290157606d6.41.2026.12.30.12.26.14
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 30 Dec 2026 12:26:15 -0800 (PST)
+From: Kavitha Daula <kavi@edera.dev>
+To: Eric Van Hensbergen <ericvh@kernel.org>,
+	Latchesar Ionkov <lucho@ionkov.net>,
+	Dominique Martinet <asmadeus@codewreck.org>
+Cc: Christian Schoenebeck <linux_oss@crudebyte.com>,
+	Juergen Gross <jgross@suse.com>,
+	Stefano Stabellini <sstabellini@kernel.org>,
+	v9fs@lists.linux.dev,
+	xen-devel@lists.xenproject.org,
+	linux-kernel@vger.kernel.org,
+	Kavitha Daula <kavi@edera.dev>,
+	stable@vger.kernel.org
+Subject: [PATCH] 9p/xen: grant each ring page by its own frame
+Date: Wed, 30 Dec 2026 15:23:54 -0500
+Message-ID: <20261230202354.48797-1-kavi@edera.dev>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,65 +103,56 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261228120155.58498-1-pepe.schlehofer@gmail.com> <20261228120155.58498-3-pepe.schlehofer@gmail.com>
-In-Reply-To: <20261228120155.58498-3-pepe.schlehofer@gmail.com>
-From: Nicholas Dudar <main.kalliope@gmail.com>
-Date: Wed, 30 Dec 2026 15:21:48 -0500
-X-Gm-Features: Aa3M54pqomoVTEjQuPaMynsqzi_53YsB8sAbwIxRGrb1_q0t173a14m98o04ARs
-Message-ID: <CAJZwKki9zPOJOxJPaf9pa0aoHb-fgrG-WK6hST7dNzm+A_+3_A@mail.gmail.com>
-Subject: Re: [PATCH bpf 2/3] bpf, mips: Do not use gp as a temporary register
- in the 32-bit JIT
-To: Josef Schlehofer <pepe.schlehofer@gmail.com>
-Cc: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Andrii Nakryiko <andrii@kernel.org>, Johan Almbladh <johan.almbladh@anyfinetworks.com>, 
-	Paul Burton <paulburton@kernel.org>, Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
-	Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
-	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
-	"Maciej W . Rozycki" <macro@orcam.me.uk>, bpf@vger.kernel.org, linux-mips@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-On Mon, 28 Dec 2026 13:01:54 +0100, Josef Schlehofer wrote:
-> The 32-bit JIT uses the gp register for one half of BPF_REG_AX and
-> restores it only in the epilogue. But the kernel keeps the pointer to the
-> current thread_info in gp.
-[...]
-> Use the ra register instead. The JIT already saves and restores ra when a
-> program changes it, and nothing needs BPF_REG_AX after a call.
+xen_9pfs_front_alloc_dataring() looks up the frame of the first data page
+and grants the frames that follow it for the other pages. The pages come
+from alloc_pages_exact(), so they are contiguous in the guest's physical
+address space, but in a PV guest the machine frames behind them can be
+anywhere. The backend then maps the wrong frames, or fails to map them.
 
-I tested this patch on its own, on the bpf tree at 204d9a62039b, with
-./test_progs -t jit_insns under QEMU 10.0.13 (-M malta -cpu 24Kf), on
-32-bit little-endian and big-endian kernels with
-CONFIG_BPF_JIT_ALWAYS_ON.
+A PV guest can get into this state by ballooning down and up again. With
+xen-9pfsd as the backend, mounting a share then hangs, and the daemon
+logs:
 
-Without it (7.4.0-g204d9a62039b), both guests stop in jit_insns/alu_reg.
-The last console lines are:
+  xen-9pfsd: 1.0 specified illegal request length 0
 
-  batch_flush:PASS:alu64_mod_x magnitudes 0 nsec
-  load_prog:PASS:alu64_sdiv_x magnitudes: load 512 cases 0 nsec
+Look up the frame of each page instead. This doesn't change anything for
+guests other than PV, where the frames are always contiguous.
 
-With the stalling subtests skipped, they stop again at the start of
-jit_insns_blinded.
+This patch and its changelog were prepared and tested with Claude Code.
 
-With it (7.4.0-g5dcb88ff3df8), nothing is skipped and both guests run to
-the end:
+Fixes: 71ebd71921e4 ("xen/9pfs: connect to the backend")
+Cc: stable@vger.kernel.org
+Signed-off-by: Kavitha Daula <kavi@edera.dev>
+---
 
-  #204/5   jit_insns/alu_reg:OK
-  #204/8   jit_insns/alu_reg_pairs:OK
-  #204/9   jit_insns/alu_edges:OK
-  #204/14  jit_insns/xadd_chain:OK
-  #205/3   jit_insns_blinded/alu_edges:OK
-  #205/6   jit_insns_blinded/xadd_chain:OK
+Notes:
+    Tested on f69035c81d74 with a PV domU under Edera's Xen 4.22 tree (in
+    QEMU) and xen-9pfsd in dom0. After ballooning the domU from 512 MiB to
+    160 MiB and back, the mount hangs without this patch. With it, the mount
+    works and a 3 MB file reads back correctly. A domU that was not
+    ballooned works with and without the patch. Only compiled on Arm.
 
-The same 11 jit_insns subtests fail with and without the patch (arena,
-calls, tail calls, atomics, sign-extending loads), so the test as a
-whole still reports FAIL.
+ net/9p/trans_xen.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Patches 1/3 and 3/3 only affect CPUs older than MIPS32, so the tag is
-for this patch only.
+diff --git a/net/9p/trans_xen.c b/net/9p/trans_xen.c
+index 690d94123..4dfb60401 100644
+--- a/net/9p/trans_xen.c
++++ b/net/9p/trans_xen.c
+@@ -374,7 +374,8 @@ static int xen_9pfs_front_alloc_dataring(struct xenbus_device *dev,
+ 	}
+ 	for (; i < (1 << order); i++) {
+ 		ret = gnttab_grant_foreign_access(
+-				dev->otherend_id, virt_to_gfn(bytes) + i, 0);
++				dev->otherend_id,
++				virt_to_gfn(bytes + i * XEN_PAGE_SIZE), 0);
+ 		if (ret < 0)
+ 			goto out;
+ 		ring->intf->ref[i] = ret;
 
-Claude Mythos 5.2 assisted with this test.
+base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
+-- 
+2.50.1 (Apple Git-155)
 
-Tested-by: Nicholas Dudar <main.kalliope@gmail.com> # QEMU Malta, 32-bit
