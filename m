@@ -1,105 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798655819;
-	b=SO7SmG1xvRsjPYsn7HL+FD+upL2TGvuM+yRzjne/BYH3xzdckYeFGgATHgdS+5VPne74
-	 +blpIV/+MTFA5W8CKDE5Dhbwnr0iGjtMbYihJEo/M9qEfCPy6kGuCllwNkuT0PyztJg5b
-	 eI4k4ft0RpenzlJjxMDrg7hWGIPZYmL2SgkHxEgblCHkivoZItFdv7Q+9n0VscecdOcDr
-	 RyQwYbzgMRSHQNQABi47WPtcL6aIkmAfLOV4TWQfSH1FpJuN0mVJ0GaAAm0JCAGNq4dHj
-	 K8HL6CL8p0mspOEirRogAfu77imIBZsdUzmRSrNi/dZ8z5X/EmQFaL6fUpBtIS5Z0Pw==
+	t=1798655844;
+	b=ijKae1nFPBkqR1mH24u9nXH39vxXlLP318tIKeLPoM+8eRHEKUN909rQD+e9R0bvA+Td
+	 WYCcKu1NCN0++JhE6aWGzuck35AUNID0vS+dtZf5Y2szgtaUzvOw+74l1LwuiIiAMXw4H
+	 OQFq158mMJNVroNPMIbQBxQMk0UXxWZdhnGNzeDfO/2qVRhG1kQg0KIqZCmSMJ8tBnUoI
+	 urdMXrkuUSOIXo1ka2vX/+rkavCgSS+ssXMf0mayhbMYAfDm5juU1puU/WBKTC3Uf/lKf
+	 ux+SPOUQGDgRL5EIgGfiO9Y9TyTSgI0as8u0O95fjHeVzgCbMOwzTPRXRXzXGvIyAMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798655819;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798655844;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=1yAHK/4RrnnKwQmY8aK+tb50pwiPvNDgkh/w5gd9Wq0=;
-	b=uIvruzPkHC9wEvStWDxqM2ZnaaMeGyz8KmDe4/T5PJLo/KGSKNaPCaGw7hcn09DcELgm
-	 so75LKblPOE6FfNQ9QrdrxdzmRSjvcD46/Cajb0nDfhmAkVaHhXxAzP43r5VUhRgfThZb
-	 qdo06BlomIYsstUCqo/BrLEaIA91Zx0t5RZq25FG3wj8Nu5lEeeEXYhKVRg3g9QkcX3uC
-	 OtRrc79Fp9PeRIAgGdifobLMhvZVwGv/cVZEP8w5AC0fjogayny1zBgv6iEd1wA7XxPiL
-	 VFAwTvNAgOaCJYvzC8Jw4oR011FI9SPVdzZVAmdVaMHSfxn4JAe5ygVa47snF18uQ0Q==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=T0Xg7CCxuqBJ41d4Zu05cJxoIOFq3R98TxIB2wpHwWw=;
+	b=1+J3AWSKu4b1nixxuLJ2XmtHloRU9Fn34TxcQtLs5UEsJrdX/flIFdsfhn3WR+rFmmT5
+	 WCQxMMjIrctRu73dlRP3NY9jEub+NqhL7cx+JMrsTVW76F+KeMWksqTXXg5ter2GuyPLX
+	 j+pcIkLZ3AJnwjHhahIWN937UdAXKsQN1CYdJrB72Vnr0VA0OoxlWo4+wRnPtc//NGh4T
+	 9Cc86X1sMM2JcLaznLpMck0wSbyOvBG5rhqhbRl+jzNoJXkBDYDGETM/OgHBHZuVkZYyJ
+	 IL6IFGjlHV4QYaM4UTgGvs7FMLCSQCoCGANakLl63lKz77b/jToeZIgbV1AWr9qowxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=emv02h5R;
-	arc=none smtp.remote-ip=209.85.215.180
-Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Hn4mIl+/";
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FBFC606A31F
-	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 18:36:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FBFC606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AE4A606A68A
+	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 18:37:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AE4A606A68A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=emv02h5R
-Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-ce14d974ca7so2046617a12.0
-        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 10:36:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hn4mIl+/
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bc2a925194so59806395e9.3
+        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 10:37:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798655818; x=1799260618; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1yAHK/4RrnnKwQmY8aK+tb50pwiPvNDgkh/w5gd9Wq0=;
-        b=emv02h5Rd2QugorsB+dN02zueezhShS5T0U5Bi9IiXeQKUeUmNUd738l0TkCGu7bPk
-         i+5aiFXIWHSCDVfifdU+gBks0AmVNlwUaWOTYBQDEirdLZjwvp9AHXxDEcSzEMUzlyrr
-         Jtgpwz5jtKJ6A0je/Hd0fHWie7CH+zbMwKSkktjHWynyndVm95tmSoQnQE5paVDyjiIN
-         jW1agI+u09vs6OG7NR3VhJP3FKaC4yTgdG5pBy/M26Wz6EeTf85DpmCSPvsu1EnzsuLm
-         tHIgQl/qA/A5c4CTCRaonW5QdbyNy0erPBOS4Jes8r6nhweMGxDKlz8tdmKP8sHBZ57c
-         s6OA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798655818; x=1799260618;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798655842; x=1799260642; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=1yAHK/4RrnnKwQmY8aK+tb50pwiPvNDgkh/w5gd9Wq0=;
-        b=Ywg6S3bUEtBv/A124cLmcrmcTJUT29nd+UOJfjeMYaVZkiIbbTkWHYUSOC0RPSJgzx
-         hhrgNFGLGPH27JHHA+UbT9VDYFucdg0RrVi0SkE1K/DtPwUC0PhknljGH76ASZ6+/pTs
-         7n9VERLg1LzXkwG1rGixBnZJJQcvFAfUGtNyElvVVbd3pRcMJVj/7eo1X5TJU0INu83f
-         +q+i7Ppz7mamj0GLsdxQBLgXST+KYs9OyUwbNEX6rIkAoktkdgMU+C9MKPUQNZAHw0Za
-         X7r3TwbzgDcKQ3PZ0yNtmim+K+y9Qcao7F3l1XzwDC/oRI+c1icRL149HndHTcc///xY
-         zKLQ==
-X-Forwarded-Encrypted: i=1; AL+hErEe/Y4K565asyl6b184ac8MKq6qHeTtLVG95IrQVJiaPVlx4y6iM2G/TIPp+AhjXW0fNe4EBwQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uErCb3UeP4rOuKsBmBI/o46FwxSm2yyOA5Ggbkv8IyqQFlBgAJQ
-	h8/017yX235l5p00UeFlyQdbrUmeeTCnG3qbmXP4kql50IhSEs+FqQ3Z
-X-Gm-Gg: AZFdTZd0lnUDyRHmEhAkmZyTJnS+Po3GjmIlN16RPOkZboHgm3jAWvU94nB1rkhk8+m
-	roZ1cqPzC/234pv2KFTNRLcu2p38RBwWC8Vnlhm8NBK3+mzH6g1iJGEKSyNDYWAdPMbV6DIbKb4
-	NZ5WuhHf0dt+7k2nb4cPHrR5mnKgwZv9dCnC+3s9j8iXJgaWsZa0F1mkO0ozSWXXJpyUJl7Cg3m
-	8/oLZQ694TI/yo4sxZwKUU5JJ0VLe55zFLaUvxa0Wynzc17pOTo1b25l7X2N8XFAkXqkMXFNKpD
-	ZiDpfS1Z1yc3N8PTFPXzzVIkoiz16MzK1bByNSBGHSw8rAjToEc+xFfrUBkZHieopCXtv70W1We
-	H8CE7LHyD5AIG4tdidKunODJJ7voseNdAQ/a6IgQwFznq7jAA8pIGbTdRMe0IijjhbmLPEuvTNJ
-	ZY1FhzH7wagHHEOmr9LWn3IgO2SkAualPxRK5/1vm7cZWhALfqrtbxMvL6ZpBsXm/sD5J5b5FCF
-	aQnimOaHluES9muhnlwm6geZHUi7jc9JROTpz6ITYSDlv50AzosOdIC4W4UMFveTqcMnDhqCahh
-	PV5O03QCueGRoPIxX9Oh8mygIHMVyZ4hMLk61FtQN0lt6YdrIKtiWtKEfs/DMEKseQ==
-X-Received: by 2002:a05:6372:4592:b0:42e:e47:ee2f with SMTP id adf61e73a8af0-430dd323d34mr24150596637.33.1798655817694;
-        Wed, 30 Dec 2026 10:36:57 -0800 (PST)
-Received: from WIN-3OK2JT0I48R ([124.56.48.153])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce47a0ecf04sm7741001a12.28.2026.12.30.10.36.53
+        bh=T0Xg7CCxuqBJ41d4Zu05cJxoIOFq3R98TxIB2wpHwWw=;
+        b=Hn4mIl+/pjjl4aVbLchSAuWzOV3i9CR3/9cAjxZcAfO0XyCL1cgt+ZEvfq2mM/wqHf
+         DID7J7jX98/g+U9fdzIJhpbLZJAzyqCq1ZqbR0tctHobtcDtMRDBjWw4hk17aZIX+vos
+         rrv1RKRrFs14wKrUMcbBdiSOKwPaGiGHYKdZqi01O+C7OypihDN48vute5THvlH8NAoI
+         TAkyE4TKlZndNj+2zGsYKE45A+v8LwGJtWPKDHlugF1dLNY6WiP6lPAQZ+5o0xYsrr8E
+         ftz4uh/3hOJwK9lJCqqlntc6vCDuerCC2Lu6Oun2Ql7x1LvtIUKEyootEjYtn8m/jNhP
+         5Mbw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798655842; x=1799260642;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=T0Xg7CCxuqBJ41d4Zu05cJxoIOFq3R98TxIB2wpHwWw=;
+        b=0uZ8dlnHhPar4XNjUap5zclccaHty3Uz8U0UNPEmWKUSV/4L4eEkrf0wfU5CPITe0G
+         Y9BZDmyneRnYuxHarpmSxKGCpxL4FJMQiGfuDIiMACjMkWrpIU/DEg+0+C4k0XOSJEn5
+         3nzoGUJyVa0nsMrzct2Yko8j2/NP2kC9DJ4m54LSrUNpOVU8THrjLUrP5JHRoCLSz2wO
+         uh4B0xtH10Ay+rfh8oi/GJ4gPx0ywgjbDMtDsPavrpBkVFEkk9OGU6maJl9KCfFdNU+z
+         teBh+yOA/c4vFj4fIkE5Ke6DjmFnFQ3q/qWWJaVXdsSbcZhKk0vp/xI3IAZgcNrbV2Sv
+         FADw==
+X-Forwarded-Encrypted: i=1; AL+hErEfvBKHYPA3WBmi3ziAy2zw1pFTOX8mPOoiq4NEvXW71jzI1zGrnwrWRpjMFnGID4OZBwCnjq4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF5Ad100NsPsvvH5Eh+yY0mP2E2oc7n0hNGAhZYJqOIm2lWOjUZ
+	2HxKl4OHGye10C4uTSDWl8MOvXgooQ20C7sheOy5TEaQoh4ZuEXi5X6D
+X-Gm-Gg: AZFdTZf7lgMtcd8JQqD3N1lRPeQUCCsjIVbH9ydJddDJbejU4pNcl5PA7iEFHG0oIas
+	Cm8e+QChl8gVvvjgMxkQ3q9OPMV2QuPJ0ODpXvhCZG6Xum6/WMYd+hOJyqxSkxnpI9tE9ItnoQ/
+	9OOzBwn0ECDEruFkuRATlNYTpvBOi8eFj/gEuw0g5PTFzz3h12lpN8OdT7ARJMCaO7W4TMBkpXd
+	bzgd+PMAgyYIFIdWicglVrDkathCeUnArnshKbQPymerEJ8tbU+opZbdIBEBNxn0IzWNpd64Y5c
+	R0xYaGhsq4j2c6LOEhOouJ9XkHXF/WNFaEbo4753HJMLcJyfvlxXHqHbBtJ5PqJYVyP+60sf8gH
+	a7kpkWJTq9h7HuXXJvVVpJOtFliAprht3bB4NpV7Yj7wqzdouGTlfMB0EcvbspQY5Xy54KMvPCV
+	Ppzw4Z5wi1lCaqeMIn+LMhD+f6r4p9JetyfCxv0DRgIkSrgZrWpXdJL6MGPQCjYgttu2/0RQTbJ
+	tuOcdbOoBF5udsz8S7dQmim8bVbuY/vL9NcVCGzG32Y+wXy+z6um8CZVxB3xfZqbW6gHGTIamlK
+	ilvdNbASC+rrK/dFlKslpLkhZOBts2jaEsoAaPUfp1mA1m+usFfxftvOt0IzggnLVJVy5BBO7qf
+	JHRVlN6cD7dyuRmyS4l6MN5EZqpMAZAco8X+djqFVSswrsZygRxcIra8SwI6lptkdWg0EkUim5Y
+	/8rZYizrSonaOuWpYaQ1iQ4pQpPLnFgiGv1XQ=
+X-Received: by 2002:a05:600c:a00e:b0:4bd:8449:7903 with SMTP id 5b1f17b1804b1-4bdcf8be546mr433998105e9.28.1798655841969;
+        Wed, 30 Dec 2026 10:37:21 -0800 (PST)
+Received: from fedora.tail98ccd.ts.net (p200300e12739940006e5a3585e9de5de.dip0.t-ipconnect.de. [2003:e1:2739:9400:6e5:a358:5e9d:e5de])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdcebd9c2csm550995455e9.2.2026.12.30.10.37.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 10:36:57 -0800 (PST)
-From: Minjun Choi <sbfmt06@gmail.com>
-To: Magnus Karlsson <magnus.karlsson@intel.com>,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
-	Stanislav Fomichev <sdf@fomichev.me>
-Cc: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	netdev@vger.kernel.org,
-	bpf@vger.kernel.org,
-	Minjun Choi <sbfmt06@gmail.com>,
+        Wed, 30 Dec 2026 10:37:21 -0800 (PST)
+From: Christoph Loy <loy.christoph@gmail.com>
+To: bhelgaas@google.com
+Cc: linux-pci@vger.kernel.org,
+	linux-acpi@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	rathodpriyank@google.com,
+	Christoph Loy <loy.christoph@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH net v3] xsk: don't expose the TX metadata address as a hardware timestamp
-Date: Thu, 31 Dec 2026 03:36:50 +0900
-Message-ID: <20261230183650.896-1-sbfmt06@gmail.com>
-X-Mailer: git-send-email 2.56.1.windows.2
+Subject: [PATCH 2/4] PCI: hotplug: Assign bridge windows when rescanning non-hotplug bridges
+Date: Wed, 30 Dec 2026 19:37:02 +0100
+Message-ID: <20261230183704.20702-3-loy.christoph@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261230183704.20702-1-loy.christoph@gmail.com>
+References: <20261222111803.35010-1-loy.christoph@gmail.com>
+ <20261230183704.20702-1-loy.christoph@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -111,214 +106,108 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-xsk_skb_metadata() stores the kernel address of the completion timestamp
-field in skb_shinfo(skb)->xsk_meta, which is in a union with hwtstamps.
-That is fine while the skb belongs to the sender. But a packet sent over a
-virtual device such as veth is received with the same shared info, and
-clones for packet sockets share it as well. A socket with
-SOF_TIMESTAMPING_RAW_HARDWARE then gets the address as the hardware
-timestamp of the packet:
+On a Dell XPS 15 9570 with an Alpine Ridge Thunderbolt 3 controller,
+hot-plugging a Thunderbolt dock after boot left the Thunderbolt host
+controller (NHI, 8086:15d9) unusable: boltctl list did not show the dock
+and the thunderbolt driver failed to probe the NHI.  Booting with the
+dock already attached worked.
 
-  hardware timestamp -47801047.176400072 is address 0xff562d33803000c8
+The root port is managed by pciehp.  The NHI sits behind 03:00.0, a
+non-hotplug bridge that pciehp does not enumerate.  The Thunderbolt
+firmware powers the NHI up a few seconds later and sends an ACPI Notify
+event, which makes acpiphp_native_scan_bridge() rescan that bridge.
+Because the bridge was empty during the initial scan, its memory window
+had been disabled as unused:
 
-An unprivileged user can do this in a user and network namespace. It tells
-them where the kernel maps the umem, that is memory whose content they
-control.
+  pci 0000:03:00.0: disabling bridge window ... (unused)
 
-The skb destructor already knows the umem address of the packet, and the
-metadata is at a fixed offset in front of it. So don't store the pointer,
-but calculate it in the destructor. Packets with a requested timestamp get
-their own destructor for that, so nothing else has to be stored. The
-hwtstamps field then stays zero.
+acpiphp_native_scan_bridge() then only sized and assigned resources for
+the subordinate bus:
 
-On 64-bit, destructor_arg holds the address itself, and its lowest bit is
-a flag. An odd address loses that bit, and its timestamp would be written
-one byte too low. So store such an address in struct xsk_addrs, like all
-addresses on 32-bit. The completion ring then also returns it unchanged.
+  pcibios_resource_survey_bus(dev->subordinate);
+  pci_bus_size_bridges(dev->subordinate);
+  pci_bus_assign_resources(dev->subordinate);
 
-The bug was found, and this fix and changelog were written, with the help
-of an AI assistant (Claude). It was tested in QEMU, on x86-64 over veth and
-virtio-net with KASAN and with PREEMPT_RT, and on 32-bit x86 over
-virtio-net and e1000, with single and multi-buffer packets, in aligned and
-unaligned mode.
+pci_bus_size_bridges() turns the bridge window into a request with a
+size and alignment but no parent, and pci_bus_assign_resources()
+allocates the NHI BAR inside that unallocated window.  The allocator
+treats the sizing value as a real address and places the BAR at
+0x00100000, inside system RAM, while the bridge hardware does not
+forward that range at all:
 
-Fixes: 48eb03dd2630 ("xsk: Add TX timestamp and TX checksum offload support")
+  pci 0000:04:00.0: BAR 0 [mem 0x00100000-0x0013ffff]
+  thunderbolt 0000:04:00.0: BAR 0: can't reserve [mem 0x00100000-...]
+  thunderbolt 0000:04:00.0: error -EBUSY: cannot obtain PCI resources
+
+Assign resources for the bridge itself as well, using the helper that
+pciehp and shpchp already use.  pci_assign_unassigned_bridge_resources()
+sizes the bus below the bridge, allocates the bridge window on its
+parent bus, assigns the devices below the bridge inside that window,
+and programs the bridge's base/limit registers.  The NHI then lands in
+the free hole of the parent window:
+
+  03:00.0 window -> [mem 0xca000000-0xca0fffff]
+  04:00.0 BAR 0  -> [mem 0xca000000-0xca03ffff]
+
+Calling the helper on the enclosing hotplug bridge is not an option:
+commit 77adf9355304 ("ACPI / hotplug / PCI: Allocate resources directly
+under the non-hotplug bridge") moved away from that because resizing
+all hotplug bridges could reserve extra I/O space over ACPI GPE
+registers.  Assign resources only for the non-hotplug bridge that
+gained a new child.
+
+acpiphp_sanitize_bus() only walked &bus->devices.  Since enable_slot()
+now also assigns resources below bridges on that bus via
+acpiphp_native_scan_bridge(), a child below such a bridge whose
+assignment failed would never be checked, and the recursive
+pci_bus_add_devices(bus) would add it anyway despite its required
+resources not having been assigned.  Recurse into dev->subordinate in
+acpiphp_sanitize_bus() so such devices are removed before they are
+added, matching the existing cleanup for devices directly on the bus.
+
+Fixes: 77adf9355304 ("ACPI / hotplug / PCI: Allocate resources directly under the non-hotplug bridge")
 Cc: stable@vger.kernel.org
-Signed-off-by: Minjun Choi <sbfmt06@gmail.com>
+Signed-off-by: Christoph Loy <loy.christoph@gmail.com>
 ---
-v3:
- - Use a separate destructor for packets with a timestamp, so no bit is
-   needed (Stanislav Fomichev)
- - Keep only the check for odd addresses from v2
-v2: https://lore.kernel.org/netdev/20261229140122.707-1-sbfmt06@gmail.com/
-v1: https://lore.kernel.org/netdev/20261228121924.1200-1-sbfmt06@gmail.com/
+ drivers/pci/hotplug/acpiphp_glue.c | 18 +++++++++++++++++-
+ 1 file changed, 17 insertions(+), 1 deletion(-)
 
-6.18.y has the same bug, but the code around it differs, so this patch will
-need a backport there.
-
- include/linux/skbuff.h |  5 +---
- net/xdp/xsk.c          | 57 +++++++++++++++++++++++++++++-------------
- 2 files changed, 40 insertions(+), 22 deletions(-)
-
-diff --git a/include/linux/skbuff.h b/include/linux/skbuff.h
-index c609cafc7a1..2f1338ec2bb 100644
---- a/include/linux/skbuff.h
-+++ b/include/linux/skbuff.h
-@@ -613,10 +613,7 @@ struct skb_shared_info {
- 	/* Warning: this field is not always filled in (UFO)! */
- 	unsigned short	gso_segs;
- 	struct sk_buff	*frag_list;
--	union {
--		struct skb_shared_hwtstamps hwtstamps;
--		struct xsk_tx_metadata_compl xsk_meta;
--	};
-+	struct skb_shared_hwtstamps hwtstamps;
- 	unsigned int	gso_type;
- 	u32		tskey;
- 
-diff --git a/net/xdp/xsk.c b/net/xdp/xsk.c
-index 1e9f243de05..28584aa7a1c 100644
---- a/net/xdp/xsk.c
-+++ b/net/xdp/xsk.c
-@@ -836,7 +836,7 @@ static struct xsk_addrs *xsk_addrs_alloc(struct sk_buff *skb)
- 
- static int xsk_skb_destructor_set_addr(struct sk_buff *skb, u64 addr)
- {
--	if (IS_ENABLED(CONFIG_64BIT)) {
-+	if (IS_ENABLED(CONFIG_64BIT) && likely(!(addr & 0x1UL))) {
- 		skb_shinfo(skb)->destructor_arg = (void *)((uintptr_t)addr | 0x1UL);
- 		return 0;
+diff --git a/drivers/pci/hotplug/acpiphp_glue.c b/drivers/pci/hotplug/acpiphp_glue.c
+index fc95d5814ec..3d9af2dc6a8 100644
+--- a/drivers/pci/hotplug/acpiphp_glue.c
++++ b/drivers/pci/hotplug/acpiphp_glue.c
+@@ -465,7 +465,14 @@ static void acpiphp_native_scan_bridge(struct pci_dev *bridge)
+ 		max = pci_scan_bridge(bus, dev, max, 1);
+ 		if (dev->subordinate) {
+ 			pcibios_resource_survey_bus(dev->subordinate);
+-			pci_bus_size_and_assign_resources(dev->subordinate);
++			/*
++			 * The bridge may have been empty during an earlier
++			 * scan, leaving its windows unassigned (e.g. the
++			 * Thunderbolt NHI appearing after the root port was
++			 * hot-added).  Assign the bridge itself as well,
++			 * not just the devices below it.
++			 */
++			pci_assign_unassigned_bridge_resources(dev);
+ 		}
  	}
-@@ -918,22 +918,40 @@ static void xsk_cq_cancel_locked(struct xsk_buff_pool *pool, u32 n)
- 	spin_unlock(&pool->cq->cq_cached_prod_lock);
  }
+@@ -736,6 +743,15 @@ static void acpiphp_sanitize_bus(struct pci_bus *bus)
+ 	unsigned long type_mask = IORESOURCE_IO | IORESOURCE_MEM;
  
--INDIRECT_CALLABLE_SCOPE
--void xsk_destruct_skb(struct sk_buff *skb)
-+static void xsk_skb_complete_tx_timestamp(struct sk_buff *skb)
- {
--	struct xsk_tx_metadata_compl *compl = &skb_shinfo(skb)->xsk_meta;
-+	struct xsk_buff_pool *pool = xdp_sk(skb->sk)->pool;
-+	struct xsk_tx_metadata *meta;
-+	struct xsk_addrs *xsk_addr;
-+	u64 addr;
- 
--	if (compl->tx_timestamp) {
--		/* sw completion timestamp, not a real one */
--		*compl->tx_timestamp = ktime_get_tai_fast_ns();
-+	if (likely(xsk_skb_destructor_is_addr(skb))) {
-+		addr = xsk_skb_destructor_get_addr(skb);
-+	} else {
-+		xsk_addr = (struct xsk_addrs *)skb_shinfo(skb)->destructor_arg;
-+		addr = xsk_addr->addrs[0];
- 	}
- 
-+	meta = xsk_buff_raw_get_data(pool, addr) - pool->tx_metadata_len;
-+	/* sw completion timestamp, not a real one */
-+	meta->completion.tx_timestamp = ktime_get_tai_fast_ns();
-+}
+ 	list_for_each_entry_safe_reverse(dev, tmp, &bus->devices, bus_list) {
++		/*
++		 * Assignment in enable_slot() also covers devices below
++		 * bridges on this bus, so sanitize those hierarchies too;
++		 * otherwise pci_bus_add_devices() would add a device
++		 * whose required resources were never assigned.
++		 */
++		if (dev->subordinate)
++			acpiphp_sanitize_bus(dev->subordinate);
 +
-+INDIRECT_CALLABLE_SCOPE
-+void xsk_destruct_skb(struct sk_buff *skb)
-+{
- 	xsk_cq_submit_addr_locked(xdp_sk(skb->sk)->pool, skb);
- 	sock_wfree(skb);
- }
- 
-+static void xsk_destruct_skb_tx_stamp(struct sk_buff *skb)
-+{
-+	xsk_skb_complete_tx_timestamp(skb);
-+	xsk_destruct_skb(skb);
-+}
-+
- static int xsk_skb_init_misc(struct sk_buff *skb, struct xdp_sock *xs,
--			     u64 addr)
-+			     u64 addr, bool tx_timestamp)
- {
- 	int err;
- 
-@@ -946,7 +964,8 @@ static int xsk_skb_init_misc(struct sk_buff *skb, struct xdp_sock *xs,
- 	skb->dev = xs->dev;
- 	skb->priority = READ_ONCE(xs->sk.sk_priority);
- 	skb->mark = READ_ONCE(xs->sk.sk_mark);
--	skb->destructor = xsk_destruct_skb;
-+	skb->destructor = tx_timestamp ? xsk_destruct_skb_tx_stamp :
-+					 xsk_destruct_skb;
- 	return 0;
- }
- 
-@@ -962,7 +981,7 @@ static void xsk_drop_skb(struct sk_buff *skb)
- 
- static int xsk_skb_metadata(struct sk_buff *skb, void *buffer,
- 			    struct xdp_desc *desc, struct xsk_buff_pool *pool,
--			    u32 hr)
-+			    u32 hr, bool *tx_timestamp)
- {
- 	struct xsk_tx_metadata *meta = NULL;
- 	u16 csum_start, csum_offset;
-@@ -991,9 +1010,7 @@ static int xsk_skb_metadata(struct sk_buff *skb, void *buffer,
- 
- 	if (flags & XDP_TXMD_FLAGS_LAUNCH_TIME)
- 		skb->skb_mstamp_ns = READ_ONCE(meta->request.launch_time);
--	if (!(flags & XDP_TXMD_FLAGS_TIMESTAMP))
--		meta = NULL;
--	xsk_tx_metadata_to_compl(meta, &skb_shinfo(skb)->xsk_meta);
-+	*tx_timestamp = flags & XDP_TXMD_FLAGS_TIMESTAMP;
- 
- 	return 0;
- }
-@@ -1073,7 +1090,8 @@ static int xsk_skb_csum(struct sk_buff *skb, struct xsk_buff_pool *pool)
- }
- 
- static struct sk_buff *xsk_build_skb_zerocopy(struct xdp_sock *xs,
--					      struct xdp_desc *desc)
-+					      struct xdp_desc *desc,
-+					      bool *tx_timestamp)
- {
- 	struct xsk_buff_pool *pool = xs->pool;
- 	u32 hr, len, ts, offset, copy, copied;
-@@ -1095,7 +1113,8 @@ static struct sk_buff *xsk_build_skb_zerocopy(struct xdp_sock *xs,
- 
- 		skb_reserve(skb, hr);
- 		if (desc->options & XDP_TX_METADATA) {
--			err = xsk_skb_metadata(skb, buffer, desc, pool, hr);
-+			err = xsk_skb_metadata(skb, buffer, desc, pool, hr,
-+					       tx_timestamp);
- 			if (unlikely(err)) {
- 				kfree_skb(skb);
- 				return ERR_PTR(err);
-@@ -1153,10 +1172,11 @@ static struct sk_buff *xsk_build_skb(struct xdp_sock *xs,
- {
- 	struct net_device *dev = xs->dev;
- 	struct sk_buff *skb = xs->skb;
-+	bool tx_timestamp = false;
- 	int err;
- 
- 	if (dev->priv_flags & IFF_TX_SKB_NO_LINEAR) {
--		skb = xsk_build_skb_zerocopy(xs, desc);
-+		skb = xsk_build_skb_zerocopy(xs, desc, &tx_timestamp);
- 		if (IS_ERR(skb)) {
- 			err = PTR_ERR(skb);
- 			skb = NULL;
-@@ -1185,7 +1205,8 @@ static struct sk_buff *xsk_build_skb(struct xdp_sock *xs,
- 
- 			if (desc->options & XDP_TX_METADATA) {
- 				err = xsk_skb_metadata(skb, buffer, desc,
--						       xs->pool, hr);
-+						       xs->pool, hr,
-+						       &tx_timestamp);
- 				if (unlikely(err))
- 					goto free_err;
- 			}
-@@ -1224,7 +1245,7 @@ static struct sk_buff *xsk_build_skb(struct xdp_sock *xs,
- 	}
- 
- 	if (!xs->skb) {
--		err = xsk_skb_init_misc(skb, xs, desc->addr);
-+		err = xsk_skb_init_misc(skb, xs, desc->addr, tx_timestamp);
- 		if (unlikely(err))
- 			goto free_err;
- 	}
+ 		for (i = 0; i < PCI_BRIDGE_RESOURCES; i++) {
+ 			struct resource *res = &dev->resource[i];
+ 			if ((res->flags & type_mask) && !res->start &&
 -- 
-2.43.0
+2.56.1
 
