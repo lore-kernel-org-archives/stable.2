@@ -1,60 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798663513;
-	b=40qjAc9S4IMTCk+yXzD1/3S+AX+sJaX0/hHAsqTKHtlRqDYjJzJlYm4vwjPbKu2qBYix
-	 rJNINyCuGAP+ghKHXn+M153HlV37cE3u+TWVFTQPlOCOgQZpOKpw7OS+WIdWuvWp8njBw
-	 WfaDHu3fl7fJbKtWPbXYm0kJDMb5FKAgXR9OcOMuSrhecgbmh1nLrnqu+/XCHT1o/1tiN
-	 BazW+9hX1BbkN193J19O3gbEHs2Rr91d/5IqzdOuUbWsF1E3h4FQfZPPkVSCn6C6inHzI
-	 NkoRuI/1ZTysELx9wk1+5yYeRVi6LNKIdc7IhrV4FWS8gieTgyQHNObgv5pLe5VFdSw==
+	t=1798663514;
+	b=bHDrIR6vcmJz0dW6LZb74atysQTDAhFWXi6tWQuXvSMgG8mVLvMwabj4RtqPFGYBxJg1
+	 KyYSm6JfmWDFFjJpX272CN6QpTfBGGvvvw9mLUEEJbyLR3zeIneOfgL3vMp9v/w2uS0k9
+	 ARH6txw3xiGB68G2uz76yhdy0tJHqAFCMPIt1t4ZcZp9rlTQCUlOpSRZefA4Zw/2XyYlD
+	 VqhjjTPRURgHY8fYZrUzSvneGpJ2BFzKzmLPKa9J/bvtZYQUd1oPgqsqav1ser1KKjoQM
+	 ooRqnqkt8FMpP7TsFXrzZQl/PSGAW9rfqxXPjI3Z+vAqLHq+bRjYdJQ07kkczGilzQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798663513;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798663514;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=6F1rbHpMTC8FRw5zAuODD1/LsN0UWbcqudNff50kKaA=;
-	b=5HrD0mkT2MdMEd0mAG9GCVne7NGrUh4o+oKYgf2icqD2H+rSLCK5OI/CNcryh/rEkBAV
-	 OeDmTsQ8/xftusxXffGEyUtTIu3tQF9GAVWGFBypDybgiBvcq4e8Tzd1q3d+h9/XHiKHb
-	 lo/X9Gm52pUzXJg88KmgHF2K7iZWT6hz4Z0B0gvz1/r/mJ04rCL47uafVHrMrFrHW1WR/
-	 w6nCRyWygCLQpuZ/XzRtFCKH0mEifpbPhtaaMpvvjR2j2MSMHRlBpI3mw+n+ppCsMky18
-	 t/YvTTqa/OC9RYKIMh1HzQ3dsVAdOkpCHcyK6TusX1W7s5CkTIspn2+2nMBVYr5wIHw==
+	bh=wkHhTwgXJsHHhoFsx+Eeocseze8nQRQnzEQVwedlEzY=;
+	b=wZaGiEukbownrGFEpvuHXQE95rj/oUh5Y28aP/vzDBx/OOZLVJBYu87i0mWxCok9rKJU
+	 DaPiJNC6N3lHD7OD6ZTxGqF8UVKrRkyJxY1RKRhqD5cpU0cUtPqvFk0JUQk8LWeTXLe+L
+	 x7W49vc10w9jjgjBHhB6v756brh2qKislu27cRlpE5yZZL2KUVz1ScUIjZy3ILRQhtcGD
+	 EsbZJwBPH2GNraMJ8AqjxqJ0RsjbThAYbI0dk705j/71uN/VBr8MGxV7A6RPbtJ5vd4on
+	 L94qfh1uGwk8EjEHtrbMCsQeOaX+HdwPRCuiTfX0CKGJJe0HY+aecTUFJCXkj6hXgNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m2J2Rt2W;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Hc3Pe/wU";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0778606A683;
-	Wed, 30 Dec 2026 20:45:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A85A606A68E;
+	Wed, 30 Dec 2026 20:45:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m2J2Rt2W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E6001F000DB;
-	Wed, 30 Dec 2026 20:45:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hc3Pe/wU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E081A1F000E7;
+	Wed, 30 Dec 2026 20:45:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798663512;
-	bh=6F1rbHpMTC8FRw5zAuODD1/LsN0UWbcqudNff50kKaA=;
+	s=k20260515; t=1798663513;
+	bh=wkHhTwgXJsHHhoFsx+Eeocseze8nQRQnzEQVwedlEzY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=m2J2Rt2WDM2vO2gdUgYOA9iO2UElZmchstqlqlEwfr+F3/gOem6JuqYCpc3K9IeCA
-	 pwBb4ElKPyVEhPeIp7EUqMD4HRzvbpa97c/8S+AaDIDDT2n9cqbY0E3ERdGVKbZANU
-	 E4E1EQZFnvEuC5ZE3odySfZGaOsCBEMYC87sWymdi6L0Akw9c51HrV1zJlp1ItkNkJ
-	 MrPo+OvU2m0+olJ0T62/B6hgxzvJSuMK6Dw4FFqOy8xwGVNwJCelF3TYrq7IAtjB6j
-	 D/neGM9WjSpvLWNLrEnlZRLlrO7ZO870MLeTgr0SjU5xf/AnOUl9Uxam4S+vYHHZVV
-	 Xk14SU6Jfd61w==
+	b=Hc3Pe/wUQKd2fSzJyQoY81JNR0oOttml+5QCLNtH2FptIXTCFDXniIkv0CCvWnpzx
+	 /UGGdG/aqgW/t/lxWC+Q/bBn2Ac3hC9TsPoVy3f7xaP+S/j7SOSCw2tyWTDJ6vb55h
+	 z94OpX9ojThCK1rM4VcZLzhrYOadg3b+Ry6jIaUFIxZAhvmnCU7O/4U15AqPn7aWac
+	 L3HmpfjDnqobFcb7gDxjsT3DyR99hmxezlHlFqpK55kxd5aC2mC+3+m2waZUhZoTul
+	 gspCi02WktzpJlSPg/VDC4daFDMN0fFQ2l/OCrg/rYk+WByFxQdY+pp4aoYTvUTNLE
+	 Favy54MOFROHQ==
 From: Sasha Levin <sashal@kernel.org>
-To: liu1298662399@gmail.com,
+To: Jiawen Liu <liu1298662399@gmail.com>,
 	stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	netdev@vger.kernel.org,
-	ipsec@lists.linux.dev,
-	steffen.klassert@secunet.com,
-	herbert@gondor.apana.org.au,
-	Jeremy.Jean@oss.cyber.gouv.fr,
-	edumazet@kernel.org
-Subject: Re: [PATCH 6.12.y] inet: frags: prevent acceptance of partially authenticated reassembly
-Date: Wed, 30 Dec 2026 15:44:40 -0500
-Message-ID: <2026-12-30-1-daily-reply-0008@kernel.org>
+	hverkuil@kernel.org,
+	biren pandya <birenpandya@gmail.com>,
+	dickson.wu@certik.com,
+	linux-media@vger.kernel.org
+Subject: Re: [PATCH 6.1.y] media: cec: disable delayed work before freeing an interrupted transmit
+Date: Wed, 30 Dec 2026 15:44:41 -0500
+Message-ID: <2026-12-30-1-daily-reply-0009@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <nh-3778980e-62d7-4314-a63d-0b428c3f234c@google.com>
-References: <nh-3778980e-62d7-4314-a63d-0b428c3f234c@google.com>
+In-Reply-To: <nh-6927f715-bf89-41db-b141-1bc0ae82a919@google.com>
+References: <nh-6927f715-bf89-41db-b141-1bc0ae82a919@google.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,17 +64,15 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 28, 2026 at 12:00:41PM -0500, Jiawen Liu wrote:
-> @@ -443,6 +444,10 @@ int inet_frag_queue_insert(struct inet_frag_queue
-> *q, struct sk_buff *skb,
-[...]
-> @@ -381,8 +381,9 @@ static int ip_frag_queue(struct ipq *qp, struct
-> sk_buff *skb, int *refs)
+On Mon, Dec 28, 2026 at 12:00:50PM -0500, Jiawen Liu wrote:
+> diff --git a/drivers/media/cec/core/cec-adap.c
+> b/drivers/media/cec/core/cec-adap.c
 
-Your mailer wrapped these two hunk headers, so git rejects the patch as
-corrupt.
+Your mailer wrapped this line and two of the hunk headers, so the patch
+doesn't apply. It also carries my Signed-off-by, copied from the 6.6
+commit.
 
-The change itself is right for 6.12. Could you resend it with git
+The change itself is right for 6.1. Could you resend it with git
 send-email, unwrapped?
 
 -- 
