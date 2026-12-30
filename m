@@ -1,105 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798591328;
-	b=3WiHAMaGr3k4xuCXXha72+kPBDTZBJ6zNNIUhLP/4c6ih07k9AR5N9+MFxVdz5Z1rkGF
-	 IMYMN1mGUdIdhzWtKHn6jwntplf12AvhLH2ULkIY8GQynLX8Ejhrm6qVZP+mMnm67XQAF
-	 Wb3SG/8sl2m19I0Upj0aRhPRvikJsA2zLyiblhYBSPqeliQTNgiMpHvRBCfXvMp/Cmzkl
-	 4DtcajrMKTlHuSTjRRrl03JsI+W9KFhvHcraPN6GnJ+i+EJ1HgzaeELWz7R5pBpYApBaW
-	 LcrPYjVK9reoa0ZWiWHzazf1n0Eqep4m5MsmqXrbuSc/n05bsOWNQ8TrfmkHPKL9xUQ==
+	t=1798591342;
+	b=mTveajOrn/VVLlP0wRcZ4QTAuIa/paa9s7XGkngc3GoohCKli1ylsL3WcFKbF2FcHJAO
+	 aLyeh2jI/4+i2hspzcMDuDTjVo38rjN0c/+BA2KZfxoanEdDVjR9LhqAHMZLMRpKW/RnR
+	 O92+82Yt5SZeweoZjNkffEkijje/6eJTYn0ll041PebxRiFyKkklbswzWw8pIN3lTfQRe
+	 SHOGYyNWdV2JJdkzu2B5FlRLlfagB2cSYYLIhkpFWGM/8vIM7A3Xx9K9XZPr+OydOApWk
+	 ogsFlhEMr8Rq1QAitXZIZDOiOJPPI5UXEv6fbiOYySlI9j4eTpAOgCTzQafT6/+iCQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798591328;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=aSGAKDO3tkU3zXZa/Y1uzKf7rbn8qEjRJqNx8ASdPjk=;
-	b=tR4/3O4k6TQh3I9dmemI8+76mWu/VstC3diFgezu23q8goX+mfPxl8bHvOXsfU340f5g
-	 ouvGCbbzIOzwFfw+/ZRtjQcsj3qSCIL36bj/Ea0S3NwtmI9vqeqdUqXLEASX+UcYiM1VB
-	 pc24s/QKiCp8wPM8MeUhvLRr5NLKPYEhlQirjGghiAKOp3DhDp6Tn3NzFZ8IXPJkIJsgE
-	 8mzTcHxTqRyPfQ3pvw5/dJgmkKPJs2AHmH5rOCxybg8LtbgHOcI4Q0Kh+wOA4XR3Cbb5o
-	 uU26Pet+Sirz0vHQHtwslnBjzq9sIewWejCXuMrCWUyXsYMVx1G+RXmzZfu4+LS/T6w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798591342;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=DYEgeBfRsA/wZfcDi5/nJrtQekvzz65CocfU+ryp/HA=;
+	b=B7J0bRUSaAYK5kbSZhb6TDR7hbBUWl0+Eyv/fR64eeOP5CDvgslIjpkfnQrxtqu6Edab
+	 sEEfJ4GUWPLKoOcp7+eZaHI2JgjmANF3xvQC6A/HFSUlr0XOJMZR30T1NR5kM15Q8NpRq
+	 uoN3YetP+/dbIBkuViQU9CsD+/Zaczi5DLD5tfa7Q5q9s2hJgZKw6vLZaYdReg5Nc/VzO
+	 dvHnNf3y8HPk3ARIsO1ETAEnCxLJQ7tktUMoYU/zKT1/4mmNLmvvopOjLVhtJH+8+WTtp
+	 S6nAPrEPfB+4u67tIOfa850QoW7TxZsSgDTrgtNY+s9iw51hq+WKHvccTjpUdpxzvGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="y/qALKOk";
-	arc=none smtp.remote-ip=209.85.215.173
-Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hXyTFaDk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66827606A682
-	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 00:42:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66827606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 338CF606A31F
+	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 00:42:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y/qALKOk
-Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-ce1ded16011so3493577a12.1
-        for <stable@vger.kernel.org>; Tue, 29 Dec 2026 16:42:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798591328; x=1799196128; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=aSGAKDO3tkU3zXZa/Y1uzKf7rbn8qEjRJqNx8ASdPjk=;
-        b=y/qALKOkviKVq6UsbToBsronXkAHgrZ4A/POsXkDMKW8Lu8Z474j2gNxzaVNGhipn4
-         EdHtV984tBJV7jV7PiJWIMs76xrykvBCwAhhNSp1VjtsHjNOdoZ7xz/2iOBgQVM8ZTSP
-         mOcVH0rLvXfBqNS8U7rmVd+TIiV/IBvERMKIowmtkrwDATrM176fv4s0GzF3AH1fAE49
-         4WSrVAk9kwE6WKtG6P7xb2W7L8yXzykLS1ams6LCJaKMQJfltcfAVVn891Q74koIyukr
-         vzth+NgfleUyNiJn7OPPxSbwNQeg/2tBBsMw+be0bgDlZCNklTN8jJbR4y1G0ujBOt0W
-         2NXw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798591328; x=1799196128;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=aSGAKDO3tkU3zXZa/Y1uzKf7rbn8qEjRJqNx8ASdPjk=;
-        b=K9sgA5WCGFTFLMmvL1QDONt8ZsQGtZ3TDWWvZqVjuj5P0c3D//AEX0h+WyLVNOwZKi
-         1aCSsjk9ptP9jDtc0QWz9rl7NmdHeuAU4ZkO0IrnrVXYe4HZOP3MAp8rF+RbqeNn4CRY
-         +ffCnGlzqo3vlAhF/jupV6uKTKIihWIr7eSEi52hdwKSxKC3M+2hzZl4JJmxGnV72fwJ
-         DWodeTHYD8N7v4xq3N5poc+3agG3h3IppD90kJ7Q7v15ZNWh7bD2AV1TfM7o1ff1sHSi
-         MIHwE5ECiMmYbYHvjL3iDXShskJRxVq7EY+gf5BC8De6vC/Z1WpuOWf3mGN8ilsIUIPh
-         uPwQ==
-X-Forwarded-Encrypted: i=1; AL+hErGGbwUhQtvMl1OCyh/PYrxL3buI1GYN7j552eFte+qN92SWl1FgVynj6jKaJyeHbXXIu9zEym8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFpoqDb66hBwDfIXwXeuQmlWZFagKVifkHQLwHqSdYAt60NpcUn
-	JWz4mq9xyUhEVb/aI6z5EQpcfhALRKFQUwESrFCbSrMLwVLBKvqmEYjo
-X-Gm-Gg: AZFdTZfpC156jXIzJxzRyk3ZSv549rl0UI8pcaP2qfqwmupXRJn+0Uf+qmRwAtTApyf
-	i46K/r8Zbxuxsu17ISBtOWS8AG/EbUL/A55018n5cdtMPZnvh58RKim4aCAO4YYq20FIlcx2EM+
-	T5sQZOvuX5gx6HjIJFL/IvYUxz4gEP3dySitoxDiRS8UWlCC+qjM41krXEkTdF+BhGFPIG9W+Rj
-	eSuMvjXOVWgEXEc5D5w1udL1BBx+y37WTyZ225h3aW6CY8VWIfMBlqbNmrA5HmwNX+tEgVr3tEl
-	S1I5U5REgM9QJlqGmqiDuw/TV0Pk+8gy7cbTQJil8RjPGv6WTVGDZDIeZTepi77g/+oVtXn7NUT
-	3YIh0IKGWXoUB52zNN4caxH7HkbDkNtbPFT20Cgt+nfVFysnmjwkRxhPKfZXTNAB71QofaKQqvK
-	N83GEXVMY9diLWNGvLcCorjM0wN7SfpCHO2PxNNc1Pu5bSpG4B/CNh1cR635RKkdVkLUePUVUCh
-	8YnEIILe6vP8fHw1K+aa1pnm+Fs1WA6leYnNWCSU7AkZDGZyKg3aMFpQY68+Pv2U0k2WFuoJqcD
-	OF+7LgPdhLieq4KGcufhvFa7vrxKqTNftxpD+g/S6dKffLwQXSNL1KDnmXWnJK3AnamCPxWCULc
-	ErZpg5w+cglDL
-X-Received: by 2002:a05:6a21:8203:b0:3e2:8f64:e500 with SMTP id adf61e73a8af0-430dda185a2mr22285719637.62.1798591327538;
-        Tue, 29 Dec 2026 16:42:07 -0800 (PST)
-Received: from anon-laptop ([2401:4900:8901:5abd:e8c9:f171:1951:c115])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce4a0993963sm2669604a12.3.2026.12.29.16.42.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 16:42:07 -0800 (PST)
-From: Wahid Khan <wahidzk0091@gmail.com>
-To: airlied@redhat.com,
-	kraxel@redhat.com,
-	dmitry.osipenko@collabora.com
-Cc: gurchetansingh@chromium.org,
-	olvaffe@gmail.com,
-	maarten.lankhorst@linux.intel.com,
-	mripard@kernel.org,
-	tzimmermann@suse.de,
-	simona@ffwll.ch,
-	dri-devel@lists.freedesktop.org,
-	virtualization@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Wahid Khan <wahidzk0091@gmail.com>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hXyTFaDk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7752D1F000D9;
+	Wed, 30 Dec 2026 00:42:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798591341;
+	bh=DYEgeBfRsA/wZfcDi5/nJrtQekvzz65CocfU+ryp/HA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=hXyTFaDkQh1sMHLXQxZxfTofBjZNOiFGIHs3MNjP8s8jSstL6PFYqw5zc5eJpmMr3
+	 ySCFVGyLj6LF6WHTfn/RiEphBN7oKoF/Ff+E2yXbSK2T2gZEyz4gpPJ/shODLMb1XE
+	 kyGWxztrme65b2Sdbaw9OHgs/iihpmfcZZac5pKCjsrf2AaUHkc+EB/SkghsPYmBjq
+	 CBzOaLO54pBSAIyP4tpNdepZ+OMKj9hJq9p531T03Gc7ECX7DMh2EDSrIT3JhqrgML
+	 ZGN9cIVaMxBvx+WFtcKPimQF+mj1ucYXoCPbNAfs9fKRHA+ld1EM1cfn/DivGJNG6k
+	 sWiHJaE6eGBCQ==
+From: Sasha Levin <sashal@kernel.org>
+To: Naresh Gottumukkala <nareshgottumukkala83@gmail.com>,
+	Paul Ely <paul.ely@broadcom.com>,
+	Keith Busch <kbusch@kernel.org>,
+	Jens Axboe <axboe@kernel.dk>,
+	Christoph Hellwig <hch@lst.de>,
+	Sagi Grimberg <sagi@grimberg.me>
+Cc: linux-nvme@lists.infradead.org,
+	James Smart <jsmart833426@gmail.com>,
+	Hannes Reinecke <hare@suse.de>,
+	Justin Tee <justintee8345@gmail.com>,
+	Daniel Wagner <wagi@kernel.org>,
+	Sasha Levin <sashal@kernel.org>,
 	stable@vger.kernel.org
-Subject: [PATCH v10 3/4] drm/virtio: release the suspended state on unbind
-Date: Wed, 30 Dec 2026 06:11:40 +0530
-Message-ID: <20261230004141.3556022-4-wahidzk0091@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261230004141.3556022-1-wahidzk0091@gmail.com>
-References: <20261230004141.3556022-1-wahidzk0091@gmail.com>
+Subject: [PATCH 1/4] nvme-fc: hold a reference to the remote port for the LS receive work
+Date: Tue, 29 Dec 2026 19:42:14 -0500
+Message-ID: <20261230004217.1613133-2-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261230004217.1613133-1-sashal@kernel.org>
+References: <20261230004217.1613133-1-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -111,92 +70,77 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-drm_mode_config_helper_suspend() keeps a duplicate of the modeset state in
-dev->mode_config.suspend_state until drm_mode_config_helper_resume() uses
-it. The state holds a reference on the drm_device. A device which fails to
-resume, or which is removed while suspended, does not get that far, so
-unbinding the driver leaves the reference in place and the drm_device is
-never released.
+nvme_fc_handle_ls_rqst_work() can lock a remote port that has been
+freed:
 
-Add drm_mode_config_helper_discard_state(), which keeps suspend_state
-private to the helpers, and call it from virtio_gpu_remove().
+  BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave+0x43/0x60
+  Read of size 1 at addr ff1100010e0ef0b0 by task kworker/7:1/93
+  Workqueue: events nvme_fc_handle_ls_rqst_work
+  Call Trace:
+   _raw_spin_lock_irqsave+0x43/0x60
+   nvme_fc_handle_ls_rqst_work+0x4b/0x1860
+  [...]
+  Freed by task 406:
+   kfree+0x195/0x500
+   nvme_fc_rport_put+0x239/0x2f0
+   nvme_fc_unregister_remoteport+0x408/0x4a0
+   fcloop_delete_remote_port+0x202/0x2c0 [nvme_fcloop]
 
-Fixes: cad6a879a7fb ("drm/virtio: Freeze and restore hooks to support suspend and resume")
+The work item is part of the remote port, but only the LS requests on
+the port's list hold the port for it. Answering the last request drops
+its reference. If the port has been unregistered, that can free it. As
+above, the port can also be unregistered and freed right after that. The
+work item still goes back to "restart" and takes rport->lock.
+
+Give the work item a reference of its own. nvme_fc_rcv_ls_req() takes
+it before it adds the request to the list, because a work item that is
+already running can release the request as soon as the lock is dropped,
+and drops it again if the work item was queued already. Cancelling the
+work item in nvme_fc_free_rport() instead cannot work, as the last put
+can come from the work item itself.
+
+Found while analysing a report from slockdep, a static lock-order checker.
+
+Fixes: 14fd1e98afaf ("nvme-fc: Add Disconnect Association Rcv support")
 Cc: stable@vger.kernel.org
-Signed-off-by: Wahid Khan <wahidzk0091@gmail.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/drm_modeset_helper.c | 24 ++++++++++++++++++++++++
- drivers/gpu/drm/virtio/virtgpu_drv.c |  6 ++++++
- include/drm/drm_modeset_helper.h     |  1 +
- 3 files changed, 31 insertions(+)
+ drivers/nvme/host/fc.c | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/drm_modeset_helper.c b/drivers/gpu/drm/drm_modeset_helper.c
-index cca623eb23e..d78853668a1 100644
---- a/drivers/gpu/drm/drm_modeset_helper.c
-+++ b/drivers/gpu/drm/drm_modeset_helper.c
-@@ -22,6 +22,7 @@
- 
- #include <linux/export.h>
- 
-+#include <drm/drm_atomic.h>
- #include <drm/drm_atomic_helper.h>
- #include <drm/drm_client_event.h>
- #include <drm/drm_fourcc.h>
-@@ -262,3 +263,26 @@ int drm_mode_config_helper_resume(struct drm_device *dev)
- 	return ret;
+diff --git a/drivers/nvme/host/fc.c b/drivers/nvme/host/fc.c
+index f9e25261d408e..c634172d931f5 100644
+--- a/drivers/nvme/host/fc.c
++++ b/drivers/nvme/host/fc.c
+@@ -1662,6 +1662,9 @@ nvme_fc_handle_ls_rqst_work(struct work_struct *work)
+ 		goto restart;
+ 	}
+ 	spin_unlock_irqrestore(&rport->lock, flags);
++
++	/* pairs with the nvme_fc_rport_get() in nvme_fc_rcv_ls_req() */
++	nvme_fc_rport_put(rport);
  }
- EXPORT_SYMBOL(drm_mode_config_helper_resume);
-+
-+/**
-+ * drm_mode_config_helper_discard_state - drop the state saved by suspend
-+ * @dev: DRM device
-+ *
-+ * drm_mode_config_helper_suspend() keeps the modeset state, and with it a
-+ * reference on @dev, for drm_mode_config_helper_resume(). A driver whose
-+ * device can go away without having been resumed calls this when the device
-+ * is removed. It does nothing if there is no saved state.
-+ *
-+ * The caller must not run concurrently with suspend or resume.
-+ */
-+void drm_mode_config_helper_discard_state(struct drm_device *dev)
-+{
-+	struct drm_atomic_commit *state = dev->mode_config.suspend_state;
-+
-+	if (!state)
-+		return;
-+
-+	dev->mode_config.suspend_state = NULL;
-+	drm_atomic_commit_put(state);
-+}
-+EXPORT_SYMBOL(drm_mode_config_helper_discard_state);
-diff --git a/drivers/gpu/drm/virtio/virtgpu_drv.c b/drivers/gpu/drm/virtio/virtgpu_drv.c
-index 196003a57a9..d2f3c36eb0e 100644
---- a/drivers/gpu/drm/virtio/virtgpu_drv.c
-+++ b/drivers/gpu/drm/virtio/virtgpu_drv.c
-@@ -142,6 +142,12 @@ static void virtio_gpu_remove(struct virtio_device *vdev)
- 	if (drm_core_check_feature(dev, DRIVER_ATOMIC))
- 		drm_atomic_helper_shutdown(dev);
  
+ static
+@@ -1764,10 +1767,17 @@ nvme_fc_rcv_ls_req(struct nvme_fc_remote_port *portptr,
+ 		ret = -ENOTCONN;
+ 		goto out_unmap;
+ 	}
 +	/*
-+	 * A failed resume leaves the state saved by suspend behind, which
-+	 * holds a reference on the device.
++	 * The work item needs a reference of its own: it uses the remote
++	 * port after it has released the last LS request, and it can
++	 * release this one as soon as rport->lock is dropped.
 +	 */
-+	drm_mode_config_helper_discard_state(dev);
-+
- 	virtio_gpu_deinit(dev);
- 	drm_dev_put(dev);
- }
-diff --git a/include/drm/drm_modeset_helper.h b/include/drm/drm_modeset_helper.h
-index 7e3d4c5a7f6..68d8b977492 100644
---- a/include/drm/drm_modeset_helper.h
-+++ b/include/drm/drm_modeset_helper.h
-@@ -42,5 +42,6 @@ int drm_crtc_init(struct drm_device *dev, struct drm_crtc *crtc,
++	nvme_fc_rport_get(rport);
+ 	list_add_tail(&lsop->lsrcv_list, &rport->ls_rcv_list);
+ 	spin_unlock_irqrestore(&rport->lock, flags);
  
- int drm_mode_config_helper_suspend(struct drm_device *dev);
- int drm_mode_config_helper_resume(struct drm_device *dev);
-+void drm_mode_config_helper_discard_state(struct drm_device *dev);
+-	schedule_work(&rport->lsrcv_work);
++	if (!schedule_work(&rport->lsrcv_work))
++		nvme_fc_rport_put(rport);
  
- #endif
+ 	return 0;
+ 
 -- 
-2.56.1
+2.53.0
 
