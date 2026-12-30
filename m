@@ -1,76 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798656723;
-	b=TPjSxhFMUNuaec6rw1O0yRTVd2PPMIJ2XHZlJ+H10mOABB9+u/2SnF45/eLCntzqs4/L
-	 aNaHb3XwpY7RiT/xD+ffOLaCANPkGtwOSmuNhQXvLnZuuYhD/3B1SrJA9TMXTqGkouY5k
-	 +WUdj9UsUW+Hcm+SnZrU/Ps1rYZ6Kgh2N4U9Tdv63r9IGAJfI2vW1EU6xDVnL4HrN1sHI
-	 52YA3sJdS2HoLsAu4tV5j0TbtLcnwJRRffYYnM9/TpqAqwPOUG5hBx9+RH3A5nsW+EWhE
-	 B41RqqKeu5GD3YcP/1WQcYwopaNiJ+mnVO4lC9qQyd/dJK5JwsHslijkorJS4tVWp2w==
+	t=1798656868;
+	b=3aZdLi8Rf42dRPfHKlOeZZ3T9PfllGxMMf4deqrqYfplR0YRtGYo8kVwI0Am3WpYZf3y
+	 6AzKnshxvCsdBOnZFhuHvBtOpdIzPnVdNXAsPT0CFoaTjXRpu/2fHH6yUlxE01ePbu6dS
+	 0Xq0ExhC4sZMbKeN5TbTGpfm3/OqefNVP+zNMMozf5IpQxVneXUmqawqagz2TZCIOjFCl
+	 BoT9Xj+b7pRjLIZJgOrKHUgYNPIPnFOHEBzKU/lKCfFJm2aQe1XEfBQjYIkpw/94/2x1J
+	 aqLlZ10XIWUYVGLnhHC4LD1LGs2h/+cnwZjQBhc7BHr7sZ26R/psJTuf4XYkbTMTBTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798656723;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Sv2Kj8tH/uLTy8n722xfgjDbZsljjE/VY3+hslURbWo=;
-	b=4wIViawLj7zqQTvCSyOBJ0uqGXWbylnLB7hNufKcnoyFnl610mO6CSDJmXNik3kjTCM2
-	 PpdFBEE0r0m6MVomSoZbgae71oa698B16xP2rdbN0D4Iqis2ReLVNz1OH7esd+Nnp625t
-	 7cRu4FOAujNcoYWWLpHk8fIzd8aZKNaXUWRf5wI7Dabsd+WXxAIJVqy8qhMACCfeiDPRs
-	 6TFQ0wdsSkYdoiW53L/T3MnXImsZ6cXM0qX8D9QD2jE+J71krCkRyDvYkV/rvEeu6jcHd
-	 /TiN0K+GEVuCLNjUtEQhaZQrKP8omChaduPIMoYK95cAfnJUZAyMi4NkknyCaFuIfiQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798656868;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=2g/neWhvx+RWfcFFE2gB60QrGJwqijLtQQyJp6R3YWk=;
+	b=Exsn81qqngM92IVPtEI3mA7o7qaSVGDR+emGaPtNmubbTqySv5czCerPURSIRh+H3x92
+	 X1TEPCUnhnLUL3GBN0xssM0I31tRU4ig4/zLCwXfWOvhnu4V8e4pyXbifDqGvctgOpvu4
+	 tV/DDDh/hbUcK8K38pIiY+fAGnu4Iqc4QBUVGybGFwZGtxlM7JALAh3Ti0HMoPROfi0Fz
+	 YGt0Gc25jGm8Es0CkIqQ1UfiWuC0oJ941/XhUOqBqIGAR/jpI3MZRASAmaUDk8JkqIG/0
+	 KFxJUZ/27F3QcjqLmMtMTQznZxO619dAIKy1XgFyzjYeBu6qixJ8puLj8eNYyhIvj8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=C7IEt1gx;
-	arc=none smtp.remote-ip=209.85.222.200
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GnH65BfK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E28F606A683
-	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 18:52:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E28F606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 413B3606A31F;
+	Wed, 30 Dec 2026 18:54:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=C7IEt1gx
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-934963b2bc0so1357892985a.3
-        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 10:52:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798656722; x=1799261522; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Sv2Kj8tH/uLTy8n722xfgjDbZsljjE/VY3+hslURbWo=;
-        b=C7IEt1gxjfw5qVisDOydCCYVRmev1IbWyk5gDy3lkHVvQ9VuaEvwyyJDvL/VolHc6X
-         8Mh6iNFhj+39S9muL8MH36eDxTZfeAkte/WQXl90jz6ngfyMAeLXjxJ+dGQEYb7pTgg4
-         aaaGJtrX06QKMLdi+qyR16YwGjJHNVaM+BKz6GNMXoOj+ga02CCB/WDn/QkwA6XSiw14
-         iyRTk/ykP91WMyxTVrqMxn2TnqZ3+T6bjVRsckf4BjtHUSmimnZKkCq9Bpa/SiZ24+cD
-         rLcT1wPo1dBSXNVzaou2VfLXdyGjWmwVR+ycZGmtApw0THdb27tVqKHzOzXG+qvbCmVV
-         VVOA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798656722; x=1799261522;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Sv2Kj8tH/uLTy8n722xfgjDbZsljjE/VY3+hslURbWo=;
-        b=jLtBPaWzhRnpbC+X7WFabUmb3Rod+llypPv0G5mjysTGgbO+P3EW+9RS+D9f0sz9pi
-         NucqnFAnerpcos23LYppUQc/chsjh0u+d6hwT0AaSysnDoAQ/k0LSULPA87L1QxsIt60
-         6wxBkYmqr6IVnE2If0UlGW0d4hig9CuLmvEdYyC5cE6DZc/HJ0BJSzrkFzK1pLBmRHDT
-         j8e9sj4Lya5TZiTnTEyrgpdKqeX82Yndl4vDPmxvpvbJ8//A0+k4ZVNQKvDK/zMHn+hT
-         FCtW3VnaL3AHMM+qdc4ab66Cbkk3TGHZSQVil3Z416Ld9dwuqHEnwvT/3Rwygaa41AfM
-         /kEQ==
-X-Forwarded-Encrypted: i=1; AL+hErH8J7hH7VANE24J669ChWcCepjwjYt7N1euOR9kOGR+k1v/DdcSmH4ObcxwnMC5u+EDcRESqE0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFLKuv0nmHSBxhDukkrWeBn0qaltkEvGBEAcbGe6nJV0wk4azSZ
-	Z8p3pYemo78B/Xp+7V5+lWKbAB4t2x/ye4waQowkd9T4JBr6m1vfPY+x6chMDMGQf+yIr590FNs
-	xNPlosju8Gw==
-X-Received: from qkkk26.prod.google.com ([2002:a05:620a:7fa:b0:94a:cf62:b883])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:410b:b0:95c:5f1f:88b2
- with SMTP id af79cd13be357-95c5f1f8988mr3094362685a.27.1798656721802; Wed, 30
- Dec 2026 10:52:01 -0800 (PST)
-Date: Wed, 30 Dec 2026 13:52:01 -0500
-In-Reply-To: <CANgPUi2SoikKG=_B4d2CfpSbVsan2KnpL=RXVGV7Yk9QYj8GEw@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GnH65BfK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74B731F000DB;
+	Wed, 30 Dec 2026 18:54:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798656867;
+	bh=2g/neWhvx+RWfcFFE2gB60QrGJwqijLtQQyJp6R3YWk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=GnH65BfK15Z5U6brLtUNDyBwa4c8o3uZ4tUUZnCRpzvnrOeusksTUEYalsQV/U1NT
+	 l9PSYvAjeD7mSu9CLas0C+Jmi5y5a/SXiaEzi+roBhDJBHsZJR1IkQZDsGKybstxRR
+	 DJ0bZsT/1H8qiWKmJsuOQuJXXB/ig6WEJbWZuKusKBFd4HJb4A+eFKBoFV/VxZJlfO
+	 HziVVIAyZwMVLnwEvShLKJjHJ/AWNplJrjBmCDvpx2Cmd0GLjD14FJ6cLHPjnww2Jz
+	 fWsuabtpw3Z2RgtCu2ZWacM+pljJLp/jqANIV0iBZ6ewPilGtvccFhL/Mjdcx5YPal
+	 5T/7KXkCR7Tdw==
+Date: Wed, 30 Dec 2026 10:54:26 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: Shawn Shao <shawnq1@163.com>
+Cc: linux-fsdevel@vger.kernel.org, linux-ext4@vger.kernel.org,
+	fsverity@lists.linux.dev, jack@suse.cz, tytso@mit.edu,
+	adilger.kernel@dilger.ca, libaokun@linux.alibaba.com,
+	ojaswin@linux.ibm.com, ritesh.list@gmail.com, yi.zhang@huawei.com,
+	viro@zeniv.linux.org.uk, brauner@kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v4 1/2] fs: verify holes in block_read_full_folio
+Message-ID: <20261230185426.GC2498@sol>
+References: <20261225103900.2552712-1-shawnq1@163.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -79,52 +58,91 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261221180854.2398402-4-bestswngs@gmail.com> <179809259157.179043.1785032580392231265@kernel.org>
- <CANgPUi2SoikKG=_B4d2CfpSbVsan2KnpL=RXVGV7Yk9QYj8GEw@mail.gmail.com>
-Message-ID: <willemb.aaf6b7aa12af@google.com>
-Subject: Re: [PATCH net] gre: derive GSO outer header length from GRE entry mac_header
-From: Willem de Bruijn <willemb@google.com>
-To: Weiming Shi <bestswngs@gmail.com>, netdev-bot+sashiko@kernel.org
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, 
-	pabeni@redhat.com, willemb@google.com, horms@kernel.org, 
-	netdev@vger.kernel.org, co+e2314469e27fe82e@bugs.sh, xmei5@asu.edu, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261225103900.2552712-1-shawnq1@163.com>
 
-Weiming Shi wrote:
-> On Thu, Dec 24, 2026 at 2:09=E2=80=AFPM <netdev-bot+sashiko@kernel.org> w=
-rote:
-> >
-> > Thank you for your contribution! Sashiko AI review found 1 potential
-> > issue(s) to consider.
-> >
-> > Critical: 0 =C2=B7 High: 1 =C2=B7 Medium: 0 =C2=B7 Low: 0
-> >
-> > If you believe none of the issues are legitimate, please reply to each
-> > issue of Medium severity or higher and explain why the AI is wrong.
-> > If any of them are legitimate and you plan to respin, please let patchw=
-ork
-> > know by including "pw-bot: cr" as a separate line at the end of your re=
-ply
-> > (one such reply per series is enough).
-> >
-> > - [High] The fix covers GRE but leaves the UDP-tunnel sibling with the
-> >   same bug.
-> >
-> > --
->=20
-> Hi,
->=20
-> Yes, __skb_udp_tunnel_segment() has the same issue (fixing
-> nsh_gso_segment() alone would miss outer NSH). I sent a separate
-> fix for the UDP tunnel path here:
->=20
-> https://lore.kernel.org/all/20261224130228.2545831-2-bestswngs@gmail.com/
+On Fri, Dec 25, 2026 at 10:39:00AM +0000, Shawn Shao wrote:
+> fs: verify holes in block_read_full_folio
 
-Applied both.
+"fs:" is very broad.  Maybe use "fs/buffer.c:"
 
-In the future please bundle such patches in a series (but indeed as
-separate patches). That helps establish that no such gaps remain.
+> block_read_full_folio() zeroes unmapped buffers and marks them uptodate
+> without checking their contents against an fs-verity Merkle tree. A later
+> read can therefore return a hole whose zeroes do not match the
+> authenticated file data.
+> 
+> For an fs-verity inode whose folio begins before EOF, obtain the verity
+> info and verify each in-file hole buffer after zeroing it. Leave holes beyond EOF
+> unverified, and preserve the existing error handling for failed block maps.
 
+Text exceeds 72 columns.
+
+> Fixes: 4fa512ce7051 ("fs/buffer.c: support fsverity in block_read_full_folio()")
+> Cc: stable@vger.kernel.org
+> Reviewed-by: Eric Biggers <ebiggers@kernel.org>
+> Signed-off-by: Shawn Shao <shawnq1@163.com>
+> 
+> ---
+> Changes in v4:
+> - No code or commit-message changes from v3; add Eric Biggers' Reviewed-by.
+> 
+> Tested: xfstests generic/574 passed all 1 tests on ext4 in x86_64 QEMU
+> with CONFIG_FS_VERITY=y.
+> diff --git a/fs/buffer.c b/fs/buffer.c
+> index 185b076f7fd76..bdb95fdc69b43 100644
+> --- a/fs/buffer.c
+> +++ b/fs/buffer.c
+> @@ -2292,14 +2292,19 @@ int block_read_full_folio(struct folio *folio, get_block_t *get_block)
+>  	struct inode *inode = folio->mapping->host;
+>  	sector_t iblock, lblock;
+>  	struct buffer_head *bh, *head, *prev = NULL;
+> +	struct fsverity_info *vi = NULL;
+>  	size_t blocksize;
+>  	int fully_mapped = 1;
+>  	bool page_error = false;
+> -	loff_t limit = i_size_read(inode);
+> +	loff_t i_size = i_size_read(inode);
+> +	loff_t limit = i_size;
+>  
+> -	/* This is needed for ext4. */
+> -	if (IS_ENABLED(CONFIG_FS_VERITY) && IS_VERITY(inode))
+> +	if (IS_ENABLED(CONFIG_FS_VERITY) && IS_VERITY(inode)) {
+> +		if (folio_pos(folio) < i_size)
+> +			vi = fsverity_get_info(inode);
+> +		/* This is needed for ext4. */
+>  		limit = inode->i_sb->s_maxbytes;
+> +	}
+
+The "/* This is needed for ext4. */" comment should be left where it
+was.  Both "folio_pos(folio) < i_size" and "limit =
+inode->i_sb->s_maxbytes" are there for the same reason.
+
+>  	head = folio_create_buffers(folio, inode, 0);
+>  	blocksize = head->b_size;
+> @@ -2325,7 +2330,12 @@ int block_read_full_folio(struct folio *folio, get_block_t *get_block)
+>  			if (!buffer_mapped(bh)) {
+>  				folio_zero_range(folio, bh_offset(bh),
+>  						blocksize);
+> -				if (!err)
+> +				if (!err && vi &&
+> +				    bh_offset(bh) < i_size - folio_pos(folio) &&
+> +				    !fsverity_verify_blocks(vi, folio, blocksize,
+> +							    bh_offset(bh)))
+> +					page_error = true;
+> +				else if (!err)
+>  					set_buffer_uptodate(bh);
+>  				continue;
+>  			}
+> 
+
+As I mentioned on v1
+(https://lore.kernel.org/fsverity/20261218011006.GE1493153@google.com/):
+
+    Also, further down in block_read_full_folio(), the comment above "if
+    (prev)" still says "All buffers are uptodate or get_block() returned
+    an error when trying to map them".  This change makes that comment
+    outdated.  Please update it to mention verification errors too.
+
+- Eric
