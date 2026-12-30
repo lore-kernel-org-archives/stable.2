@@ -1,57 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798659538;
-	b=Z0QDLOJ9AnlsPhidG9tRbNMGhgAsB0mmfBZbugK7BBpVChI829LBTg5ZJOR6CLR8IP8C
-	 /JV5Y6PxC12SjCfS/mDB1ZvSe8rdfvGZ/LVFTCdeZXjtd32W6KJ/O6IW7l0klPA2904k6
-	 o8fWsJ2YpTZTo97U2wliaqrWmsHYgw9bPczWiRC8GskYt1eunYGoAHqwGqODfghEKGmKx
-	 6SP76OI0qGLeKIKiP0+piAzMaEo9g+c3QRmKmuNQf0kdFn5wqxjQtqP/XHMudgW7hx+2r
-	 yG0TjETQ3feYqFYh0eotcOC2aYw28lRcEN6tB1n1rnN+87xeYWS6uo2gVrvz1dBKa4w==
+	t=1798659608;
+	b=IGqJTfX35DNoCE00Wg7ZF6c37uVQ/QL9EjBu9NJZ+DxPfUpunwVrFszanLedBFXeik4l
+	 kr/LMWxLwlN5F5boAi0rxR7taoYsb2lg0Ob1rDcAB5OpIleW8TzuPo05i19QDyxfNHECH
+	 W/uSOgPRVMmwYQxdoP64qNGWkt8MSVJ85I3Qh9YWsj1ff+GxD1l9ZdiG1ujNP59xv73GT
+	 fdAb2pSfQCG07wD7O1mQU7ErG0IE8qK0Wjo2+Zz6pZLXIwBIE1nMKY+wiZYGmElXHq7Zy
+	 iZAxlpiozIrjiL9rtbsHe8gKs6k2Yb4NhKmcsTMEeIL+nBv+0xXhxm17BQlhY1R11/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798659538;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=hP+XS4I92aKX6h8auxrahO9xjoCn6C69+9eV3kQ4Iqc=;
-	b=nbtHg0vG8qYv0YI/GaWOmofbhMIa3sfCVCrB+Bdotul1ky6Cls7JItRMVNB1H34kfvHd
-	 BlYDkvqBvHCGrP2QvM+puLxGA1rnda4zBEXj0YGXHHn9/x7E15MNNEPQvCCNVN/R/3ktN
-	 mMzxoxf7s1bsU0YgYf3h5e1L1FbhJhO/b9Noc269UBBagUThZ40jv95G7Epv4wNhNy0tw
-	 e82Z29BIbe3tW9a7crMah3aCxQUhFKxdhPXUNLO5ykzArP6YUk4aZp96TsAhAbIpysYhI
-	 k2PtoEUDTBiNb1WUhzv69z9imYfrFZ6nks0eCtT1xfc/D+5c3aRO7sgOSG2dTmj8p+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798659608;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=KuD2ZF0nXzBHyWYhiqIPQzaINCXXWBokZiEZLSssAOM=;
+	b=MGnOcYTQj/Gpaan7P3ZInWeURNlEupyN68YWJNFBxbs2GFBijESVTEit87WfI3qrsw8U
+	 64+mZfpy2ZXphxw+iPpqo896kmQJVItKz/lLlJsiQmQSkYaUFQfqGWE3As7IGeeYlZHAc
+	 PFLVCYGwnjacVgaGe6MNtcYcCKnbfLPinavdsdsDAtfvpSI26l1kL0+603u5g/J1dhr3z
+	 ZL9oI2UmYA2RFXXO3+ePy69u4THuAbZqtot/MO9K8e4rzqnAVX55zTNfdpVwjHzDAW9r9
+	 qViCBf6lI9Fy/CEA/DycOjRaQPjXfGoTcBJ0hgIXHittXUn0RBHQPyBL7LJHuhDw9NA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gclf66jB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="mvA/6u03";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 6E044606A31F;
-	Wed, 30 Dec 2026 19:38:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F0CC606A68C;
+	Wed, 30 Dec 2026 19:40:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gclf66jB
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 31BBE1F000DA;
-	Wed, 30 Dec 2026 19:38:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mvA/6u03
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 06AF31F000DC;
+	Wed, 30 Dec 2026 19:40:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798659537;
-	bh=hP+XS4I92aKX6h8auxrahO9xjoCn6C69+9eV3kQ4Iqc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Gclf66jBOeND1ucMN2E5n20Ie6JhcOxtEjJZnHWwI2THZE4MaQOumCxcy4/1yD2vT
-	 gOjANnMxbKuzqaEdrlYvFdGN3tL9G9yE3+y0u30HeHrt2FgkGRadksS5qpF3nf/iAS
-	 tYXKL29u/9WZ+mmaURT5XPghsVzB5oxnh9TyDgOkR2qDglpuYlhkovLokAKaBwzH2w
-	 sAo0sgV4n5V1jFB0PHInjrhGvoxtD340nOoNUOkmNpiJrRs2YbC+2+3rnOonTt+t8t
-	 5x/c92bOVq4VY8B1K0OpUrltl/F+3L3q4o5LqSf+36vcY+PXjru1xzEJzebotix6x1
-	 favnLXvr72/rQ==
-Date: Wed, 30 Dec 2026 21:38:54 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Ma Ke <make_ruc2021@163.com>
-Cc: maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com,
-	chleroy@kernel.org, ritesh.list@gmail.com, sshegde@linux.ibm.com,
-	peterhuewe@gmx.de, jgg@ziepe.ca, stefanb@linux.vnet.ibm.com,
-	jason.gunthorpe@obsidianresearch.com, linuxppc-dev@lists.ozlabs.org,
-	linux-integrity@vger.kernel.org, akpm@linux-foundation.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2] tpm: ibmvtpm: Fix IRQ and resource leaks on probe
- failure
-Message-ID: <azVdzvKLS4LytogX@kernel.org>
-References: <20261230120715.1005297-1-make_ruc2021@163.com>
+	s=k20260515; t=1798659608;
+	bh=KuD2ZF0nXzBHyWYhiqIPQzaINCXXWBokZiEZLSssAOM=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=mvA/6u03FOkAJSkdVrAOvk/iFTozeDtrAI+6Qb71tubrY+FonX8l6nMzVBGB2i6mg
+	 edGCuTXwgHq9UkEsLriv5IsN3Q7Tg/F1i7hk2AJMGWcLCWvXY2wWd7ABTUQqfO92J7
+	 OjvWoxjbLtqkKMEfmUdThJUh9UdRjbuFgIt/cXOeUyIbHdR8nbb9ICz65SbqK2WOip
+	 mAKdpUW5EhiJNKYiSc/1U+BGitkOnVggC7e5OmYFLwqyeK3N1oWr9NuNU20hZak7Qx
+	 CtVSE3xYQrvoY0rbmD8DmtO0SD3hw6c0rMQ3j8AbwhTtAKsU9lHWtW9QDKnA99mdm5
+	 yo+vAyl6zUFgQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id F3CF2380820F;
+	Wed, 30 Dec 2026 19:40:07 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,106 +53,42 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261230120715.1005297-1-make_ruc2021@163.com>
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net] net: dpaa: Do not release a channel that was never
+ allocated
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179865960653.3652058.1100630409420862696.git-patchwork-notify@kernel.org>
+Date: Wed, 30 Dec 2026 19:40:06 +0000
+References: <20261227201614.42268-1-pepe.schlehofer@gmail.com>
+In-Reply-To: <20261227201614.42268-1-pepe.schlehofer@gmail.com>
+To: Josef Schlehofer <pepe.schlehofer@gmail.com>
+Cc: madalin.bucur@nxp.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
 
-On Wed, Dec 30, 2026 at 08:07:15PM +0800, Ma Ke wrote:
-> tpm_ibmvtpm_probe() requests the VIO IRQ and stores ibmvtpm as the
-> handler cookie. If probe fails after request_irq(), the error path
-> jumps to init_irq_cleanup. This happens in vio_enable_interrupts(),
-> the CRQ init/version/RTCE-size commands, or the CRQ response timeout.
-> The cleanup frees CRQ memory and kfree()s ibmvtpm. It does not call
-> free_irq(). The IRQ handler can then run with a dangling pointer.
-> This causes a use-after-free. A failed tpm_chip_register() also
-> returns without running any cleanup.
+Hello:
+
+This patch was applied to netdev/net.git (main)
+by Jakub Kicinski <kuba@kernel.org>:
+
+On Sun, 27 Dec 2026 21:16:14 +0100 you wrote:
+> The driver releases its pool channel when the module is removed. It gets
+> the channel in the probe function, so on a machine without DPAA there is
+> none. qman_release_pool() then uses a portal that was never set up, and
+> the kernel crashes on a NULL pointer in qman_query_fq_np().
 > 
-> Route all post-request_irq failures through a new label. This includes
-> tpm_chip_register() failure. The new label calls free_irq() before
-> releasing the CRQ, DMA mapping, RTCE buffer and ibmvtpm. Keep the
-> request_irq() failure path free of free_irq().
+> Release the channel only if there is one. Tested in QEMU (arm64 virt).
 > 
-> Fixes: afb5abc262e9 ("tpm: two-phase chip management functions")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ma Ke <make_ruc2021@163.com>
+> [...]
 
-Much better.
+Here is the summary with links:
+  - [net] net: dpaa: Do not release a channel that was never allocated
+    https://git.kernel.org/netdev/net/c/38bfd3d78fa5
 
-> ---
-> Changes in v2:
-> - Drop the last sentence as suggested by Jarkko.
-> ---
->  drivers/char/tpm/tpm_ibmvtpm.c | 22 +++++++++++++++++-----
->  1 file changed, 17 insertions(+), 5 deletions(-)
-> 
-> diff --git a/drivers/char/tpm/tpm_ibmvtpm.c b/drivers/char/tpm/tpm_ibmvtpm.c
-> index 98e0fea94b59..f0b6d573d5f3 100644
-> --- a/drivers/char/tpm/tpm_ibmvtpm.c
-> +++ b/drivers/char/tpm/tpm_ibmvtpm.c
-> @@ -662,7 +662,7 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_dev,
->  	rc = vio_enable_interrupts(vio_dev);
->  	if (rc) {
->  		dev_err(dev, "Error %d enabling interrupts\n", rc);
-> -		goto init_irq_cleanup;
-> +		goto free_irq_cleanup;
->  	}
->  
->  	init_waitqueue_head(&ibmvtpm->wq);
-> @@ -675,15 +675,15 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_dev,
->  
->  	rc = ibmvtpm_crq_send_init(ibmvtpm);
->  	if (rc)
-> -		goto init_irq_cleanup;
-> +		goto free_irq_cleanup;
->  
->  	rc = ibmvtpm_crq_get_version(ibmvtpm);
->  	if (rc)
-> -		goto init_irq_cleanup;
-> +		goto free_irq_cleanup;
->  
->  	rc = ibmvtpm_crq_get_rtce_size(ibmvtpm);
->  	if (rc)
-> -		goto init_irq_cleanup;
-> +		goto free_irq_cleanup;
->  
->  	if (!wait_event_timeout(ibmvtpm->crq_queue.wq,
->  				ibmvtpm->rtce_buf != NULL,
-> @@ -697,7 +697,14 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_dev,
->  	if (!strcmp(id->compat, "IBM,vtpm20"))
->  		chip->flags |= TPM_CHIP_FLAG_TPM2;
->  
-> -	return tpm_chip_register(chip);
-> +	rc = tpm_chip_register(chip);
-> +	if (rc)
-> +		goto free_irq_cleanup;
-> +
-> +	return 0;
-> +
-> +free_irq_cleanup:
-> +	free_irq(vio_dev->irq, ibmvtpm);
->  init_irq_cleanup:
->  	do {
->  		rc1 = plpar_hcall_norets(H_FREE_CRQ, vio_dev->unit_address);
-> @@ -707,6 +714,11 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_dev,
->  			 DMA_BIDIRECTIONAL);
->  cleanup:
->  	if (ibmvtpm) {
-> +		if (ibmvtpm->rtce_buf) {
-> +			dma_unmap_single(dev, ibmvtpm->rtce_dma_handle,
-> +					ibmvtpm->rtce_size, DMA_BIDIRECTIONAL);
-> +			kfree(ibmvtpm->rtce_buf);
-> +		}
-
-Can you explain this part?
-
-The commit message addresses only free_irq().
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
 
->  		if (crq_q->crq_addr)
->  			free_page((unsigned long)crq_q->crq_addr);
->  		kfree(ibmvtpm);
-> -- 
-> 2.43.0
-> 
-
-Br, Jarkko
