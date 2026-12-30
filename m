@@ -1,58 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798656987;
-	b=UVDvBumSZupTdE0BEjT8ak3uO2bbFKgn5MxvQ5Ap3BeYaaMAhyyM5yA6WUdSvThTlbmB
-	 FPdYZmaUJvdK6HTauWjyGF+e0Cx9J/CdIzEpfy6uolgroYqTltkfOwLW3/FOtvCn6pBzA
-	 yB35tblR7p21GWyPMH9Z4bPWlASSHHGsvz+RGzNoPz6qBFrJ+r7dqichtx3JfNqc8fZ71
-	 EgjDDL16w53AZ0Ngkw7BT4w7TaV+qxqAdpu5wBZRsW98dNYTD/S1sCRxNIbsaujy3tVWM
-	 Uj1YmhOKtxz8GWRqyso8KxhYXlf41mn+jzHQK7lM0uY6yZVMmA7ovae2FPlpmT6VVDA==
+	t=1798657209;
+	b=eVGLUVbdfJU8c2OMhALgCn7ZtmFvGLkXVFTb165AZbNsySd+MegTyQEIWepEemuNGwN9
+	 yCXqvqBc2TGST7s5QTJhGGOKvUH3sQyblLcGItwrvrA79kxExGrV3KetP6TSJP5DpK9gs
+	 xEc8170nMVvm/2/Waiq8MsAZLTumHesrjY02cptoAZWFREeTbOlhmsgPLU/2/Kd7R+BDM
+	 26qB2NBta28tRCb3afuWTWQFbB4jWZ7rIcc8Qiy9BBD0T7qDCxzWLUG6FZly3q08Qn5rh
+	 e12AFfp5MFQBI9dL6DTL5mX6akDRGt90PndrA7SCgHpgZeyLUyXQ/Ugig4LaNcG7Mxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798656987;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=2LGr/BGkWcfZaWEHM6L/8Cd1KMWuhDQieADjYr7JFWE=;
-	b=zxuLjh+SU5bIpFTBoBHxexXXkD7F4Bm1lsPJggGUZMQmo5QRcKsuzuojEawyKTH+4i5P
-	 L32PjUZ4lCxtRDYa1G40eMRLm8g3D1CHqDzsvJRoI+FPmQ4+cJ243tBUGkJW0rijngwA4
-	 359Pu6zbBtben7dTcQ7QdifVaRPXCvPNyFAtSAEwPbqn04dYVKQNeQ+3GPih6KpVWSubJ
-	 zgojcYwIfKxXK90LgmVO/MVQTEhKHsgWYZOo42PzZprVOlpze7drrp9VO/OaIpu1/L1kP
-	 hQUPsPhzdFrvYKMiFljvB+CtC4pCzBQ8rtMNLMMk9nnN/FhYEmHaI5/FA8qPZIVs06g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798657209;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=+wkuheT8pEJfj/AgKmEIhc+LMKE2r3Q5qCjaaZoFseg=;
+	b=NaOQFSGXDyUl17Gn57IvcJaK/x9P+jT32z/yQjgW/bGq0fdAEmIHIULlVtCiYCUSut+f
+	 4A6p2DBMZPnPD8YWF24OzKyIonFmr6pXyBHLQb8OmcrHIKc0IwoWZS7ukR4J1LWdJp//0
+	 RDrIQMItLEQGD5jtjFT32YpHdKEa14texlUBwfQhoe4kKvEdrYdXZ4GR2jxRD+tF3U/ZY
+	 MYo9ehg1+JlGRcYCRgSpv2T7kPegeH9MHx5gzOVT5bLT1b4kVXVn7/rlLDJOHSkJYmEAT
+	 CRsNUIyEgazlFHMR4eGWfkUnUqyMniRFK0lC3S+ijzIkPmt7mDHZxbUhmB4LoHUCw3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K8cl9hye;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cnl+6Fa5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92F41606A31F;
-	Wed, 30 Dec 2026 18:56:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E300E606A690;
+	Wed, 30 Dec 2026 19:00:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K8cl9hye
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 269FF1F000DA;
-	Wed, 30 Dec 2026 18:56:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cnl+6Fa5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF8521F000E4;
+	Wed, 30 Dec 2026 19:00:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798656987;
-	bh=2LGr/BGkWcfZaWEHM6L/8Cd1KMWuhDQieADjYr7JFWE=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=K8cl9hyecZHF1xlHLZHAq5JlIJIyC1TQ0934LH8h3NWCrV60X+WsbdCkl7KEwjSMh
-	 VOO5CJUAsjGh/nN0bmksnyw7pq3mCwz90M/aAZ74BWBfAsEGjPfUPITtpsCvtJaspa
-	 GWmBve9yBOvz0Pxs71EvJBJkbMfwmG3MpHzBeMnl7lZgRXKRL0KKCRUj32Jnfg49Jk
-	 aHok7otDpNHtEbn75RboR3ePATJmmTHKOJnWuajGlKnI1DIqP4S9s3ekWT4oJAiTo8
-	 XzaebUe2MmUZCQj+NLOF4a3xsV8u9lV3y/knPRWnhCzKrycRRagGM/wDFlYMrgp9Av
-	 E966NtkzPnuPw==
-Date: Wed, 30 Dec 2026 10:56:26 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Andrew Lunn <andrew@lunn.ch>
-Cc: Jingyi Li <jinli@everpuredata.com>, olteanv@gmail.com,
- netdev@vger.kernel.org, pabeni@redhat.com, edumazet@kernel.org,
- davem@davemloft.net, klaus.kudielka@gmail.com, f.fainelli@gmail.com,
- stable@vger.kernel.org
-Subject: Re: [PATCH net] net: dsa: mv88e6xxx: remove MDIO bus from list when
- unregistering
-Message-ID: <20261230105626.75105607@kernel.org>
-In-Reply-To: <5f911a98-fba6-43b9-b92f-c5852cb9529e@lunn.ch>
-References: <20261230001434.1608545-1-jinli@everpuredata.com>
-	<5f911a98-fba6-43b9-b92f-c5852cb9529e@lunn.ch>
+	s=k20260515; t=1798657208;
+	bh=+wkuheT8pEJfj/AgKmEIhc+LMKE2r3Q5qCjaaZoFseg=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=cnl+6Fa5Mln3hCK0Z3GMQbrmQCO4n5oXXPvDhG320/yxmO0kA0HoA6DTf6q9D9igh
+	 LoEgE+nEtENWFa5lYCWMLAYBqibzgVoaiF1wQJXWwZQLXMe88mVTzQq9SQ3Lmwj7OB
+	 dFJA2hJXpTRNBXE8e3b6h+OnOi/MuksBWx1QuGkVpfeV3Yzn/xYu0VGM8h53cGZB/9
+	 Nb9YQYHOtZqCiAc8CiC1il5UsczRD9+fgD+rbWCibJmbcYmX3v9wOIHy2+na9JwEui
+	 vUmvmmmgt6pCNF+lrpVL0sWln6H/628bg6i6kHSKnKvcQXB7ulHWHxxG1ODGLwtjo7
+	 6AdwZPlFo9A2w==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id B6D26380820F;
+	Wed, 30 Dec 2026 19:00:08 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,19 +53,45 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net] udp: derive tunnel GSO outer header length from entry
+ mac_header
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179865720728.3634766.11656415327241557938.git-patchwork-notify@kernel.org>
+Date: Wed, 30 Dec 2026 19:00:07 +0000
+References: <20261224130228.2545831-2-bestswngs@gmail.com>
+In-Reply-To: <20261224130228.2545831-2-bestswngs@gmail.com>
+To: Weiming Shi <bestswngs@gmail.com>
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ netdev@vger.kernel.org, xmei5@asu.edu, stable@vger.kernel.org
 
-On Wed, 30 Dec 2026 16:38:36 +0100 Andrew Lunn wrote:
-> However, do you have a real use case for unbinding a switch? There has
-> been push back on patches like this, since unbinding is normally a
-> developers tool and not used in production. So it does not actually
-> bother any users. So the patch should go via net-next.
+Hello:
 
-At the same time, if it crashes and the submitter has a HW to fix - why
-would we delay this after the merge window and have to look at this
-patch twice?
+This patch was applied to netdev/net.git (main)
+by Willem de Bruijn <willemb@google.com>:
 
-I'd prefer we didn't ask noobs to route the fixes to net-next. 
-The routing depends on where we are in the release cycle. 
-Let the person applying the patch push it to the right tree. 
+On Thu, 24 Dec 2026 05:02:29 -0800 you wrote:
+> __skb_udp_tunnel_segment() calculates the outer header length to push back
+> onto each segment after inner segmentation returns, measuring from the
+> outermost frame start to the parent skb's current MAC header.
+> 
+> When a UDP tunnel (e.g. VXLAN-GPE or Geneve) is stacked with NSH in either
+> order, that span includes the NSH header too, even though NSH GSO already
+> restores its own header on each segment. Pushing the NSH length a second
+> time can underflow skb->head and wrap the 16-bit MAC header offset, causing
+> out-of-bounds header writes.
+> 
+> [...]
+
+Here is the summary with links:
+  - [net] udp: derive tunnel GSO outer header length from entry mac_header
+    https://git.kernel.org/netdev/net/c/8e365e195d03
+
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
