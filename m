@@ -1,82 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798591724;
-	b=P+gDlSf7YXc6Np3mgRxV9cq6X3BuR+Cpyfq40IERFHXd89PTjtpu+PPLP7COjiQj3lCF
-	 iWv9g1pefVG+FpSRA0iC6B6t4dUdAtAqFpcOSiwyytvdDfrP10mIqa6AtcxISe1hnuezq
-	 Jl0mvhUT1EW2HtM8MOT6XAEuJiuDGNT8N4qgDJYTYT5fwsyEpDm04+dAEg51zCFoooQ93
-	 OHTqX9AezdYQUNlPhK/AmVnq2YUNS9BBh8Z3zryduVe8+bYhl3r8AHbqjNwGket1/NicI
-	 xcbvJruA9r88ZZZSOsKNp2DFNKs93bdkvZx3V+8pyd8X2/LOHIHcGlhqnWUNEXbPW2A==
+	t=1798592110;
+	b=TuVmFyDbbgkvckjV4pB7BUtEgAQdqaUYWXIsO2U5CZqjw00x2kk3/ljvwlZKJRlEU2+K
+	 rnvSVOisjOocCN6kujxC+yhXw2Cc3cqDzRIMsxIa3BjN87EagzChsflQ39oPvPggKDelZ
+	 PQmOpka9QkqkZX38RP11t/qklxGectgGXxqGW5a9NbfTINDmGx+ktaJzKpYh18Es/K2WY
+	 1bd98SH+hN2t/DcuPbzVaHeQ9p3A4DZ8+F6eZxP74x/sDzNqvOLcbhd2gRYb/7wP+jg/o
+	 R0YblvxvRkNxyTT8wO4wfc2CIDIzEKXY9EXDg6Jf83NLHS9VNMRLwkmG/MByoPlPQdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798591724;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=NiVYqgC6l+d4jjdnpWlDVkmI1OX2WgerWRKT8QRC9EE=;
-	b=19VA3kk16hxMukOiuTvav7yzyAoNnU4QwtHVs+Q0tL/fHcvk9jXTPHuEkR4viPvLi02Q
-	 byYgUlNaK7IJXaMmET2uZxo/Dq/rPsvD63gYL1CC2iMepOYH8gob/X8BBttAKA8fKuVkv
-	 Qo31eHQSFy4XVYs+GPLpSatGgAyZ9DaWyD+WxEpLUqWaagb2c415K1gYVoXjj5n9OWMXj
-	 ZCKOTJoFAUYj2+D4fB0ykw5ArbpCkuEzXmEQD7PablMqUeiM0+KNyZFw1J/4TTECcJeYu
-	 LSiJPrzWYUnFNofswyQm/hoLVazb32CmB4Rf89JnqPyaGHl3x/LqYnlGCRA3u2zyeeA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798592110;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=ti5QAJxGsCGfYjlFfB9R5dvMe4G2o277fLIpUES00C0=;
+	b=YqoBdPlBEOcWcyI6Ma3RF0tr6qBUSk8Km2QetlGeMLwSMk4XX3Tpnpr5vDyPTOW01QQy
+	 KNcyU6gwahR8ZkNyNU9ORlaNumjBQRaSUflswlpjH/oh3Nf8bgSUweclsh6Kq0s2ST0cJ
+	 Nfnob11gmHnWV1fcSGwE1aKqx7RKIQJXpE1sqrzyXIz2YjuEk2q2SXzH7SLSBO9obf35x
+	 XjkCyvk29H4xj+eIO24BgtV9bKcw/zIHsUQg5JUTSlrDFKPipGu+Yp9p+OBdsrZPi9G1q
+	 nZsWwF80LTBF3XIa3VrQU03g6calikjHRGMG+BYbelO5MeT559eE+5+XrYioSGi2IXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kUPy3oqI;
-	arc=none smtp.remote-ip=192.198.163.17
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AJDUmk3J;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47CAB606A682;
-	Wed, 30 Dec 2026 00:48:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47CAB606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12628606A31F;
+	Wed, 30 Dec 2026 00:55:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kUPy3oqI
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798591723; x=1830127723;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=NiVYqgC6l+d4jjdnpWlDVkmI1OX2WgerWRKT8QRC9EE=;
-  b=kUPy3oqIZuj7DqntLtj0m1iTZNTvP80Ob8R9lbyaVQqAQ9DzjhZNNYDq
-   VEg3Fz/D+N4wOP4sX/tFB/wufvVbGWQLl7IdCyAsTZsoTWfQv/epvH6Nq
-   x+X4u6zcWoGn1t2VV5QfQticofT6CWXcSuHNi8oeCK7jBnT1TAbWCK5AZ
-   ted8fAd+JZpIOr2kjS09uL+PpeaR6HLcUOElsmmRI/nETqhcszF9/2DZT
-   Kyv7ruFwdMsgXey5iX2rs0rOiBc7v6cRspPJGORERwMvouqrvndE97yat
-   dsIrELMFUJ9fYAWCDNlnBPBca2iBQSBn7sQH5eItVf8LfEU92cViiEui0
-   A==;
-X-CSE-ConnectionGUID: 3VbOz7w3RmGrYDgLqoAzJw==
-X-CSE-MsgGUID: VYQR6rUVRuimXQgLBbG+hQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7119596"
-X-IronPort-AV: E=Sophos;i="6.29,135,1794902400"; 
-   d="scan'208";a="7119596"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 16:48:42 -0800
-X-CSE-ConnectionGUID: ehx3DNTxTxq5Ys9GviJIww==
-X-CSE-MsgGUID: riNTc4fFTu6LwlzvFVuaPw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,135,1794902400"; 
-   d="scan'208";a="20422347"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa003.jf.intel.com with ESMTP; 29 Dec 2026 16:48:40 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xihrp-000000004S1-2NPl;
-	Wed, 30 Dec 2026 00:48:37 +0000
-Date: Wed, 30 Dec 2026 01:48:15 +0100
-From: kernel test robot <lkp@intel.com>
-To: Hyeonwoo So <sid753855@gmail.com>, 3chas3@gmail.com,
-	davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
-	pabeni@redhat.com, willemb@google.com
-Cc: oe-kbuild-all@lists.linux.dev, horms@kernel.org,
-	linux-atm-general@lists.sourceforge.net, netdev@vger.kernel.org,
-	stable@vger.kernel.org, sid753855@gmail.com
-Subject: Re: [PATCH net v3] atm: fix use-after-free in atm_pop_raw() and
- vcc_destroy_socket()
-Message-ID: <20261230014622.yeBJHWfL-lkp@intel.com>
-References: <20261229144244.590-1-sid753855@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AJDUmk3J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE8511F000D9;
+	Wed, 30 Dec 2026 00:55:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798592109;
+	bh=ti5QAJxGsCGfYjlFfB9R5dvMe4G2o277fLIpUES00C0=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=AJDUmk3JdT5rYbJDFbGO6/IlpbOa7dhwkC93sw1DGvO4+uOU1Fk68FMtJVkG39Wp7
+	 Z+q5KGoB+mPuN8ElCHPUZkE+xjOkNX+WQZ4wOGPA1vmBaAM+ubx4YN9RMCZ9RS77eQ
+	 URV4kTIsOQGmzFbg/sjAhAF4Xop4w5UPchCbykZO4/Iy2zVKiYMXiGqag4LWHvZBk0
+	 MY01Hy5hMcsbPKSGzX1dHSTLq1cgHVkXBt5s/kQYQ+0hO115cZjEn3TjIkBDcKujyy
+	 UpK+7xXa+VZvJDngIlE0KwRA4GO7kbUyHqRuLfAffE+ZN+j1L7JrptPT5456ilCg8l
+	 7bTMtVZsJ46Bw==
+Subject:
+ Re: [PATCH net v3] udp: gso: Fix checksums of tunneled GSO_PARTIAL packets
+From: netdev-bot+sashiko@kernel.org
+To: danishkhateeb03@gmail.com
+Cc: willemb@google.com, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, andrew+netdev@lunn.ch,
+ gal@nvidia.com, alice.kernel@fastmail.im, alexanderduyck@fb.com,
+ daniel.zahka@gmail.com, anthony.l.nguyen@intel.com, sonunix@gmail.com,
+ kernel-team@meta.com, netdev@vger.kernel.org,
+ intel-wired-lan@lists.osuosl.org, regressions@lists.linux.dev,
+ stable@vger.kernel.org
+Date: Wed, 30 Dec 2026 00:55:08 +0000
+Message-ID: <179859210843.2435140.11847738400182351066@kernel.org>
+In-Reply-To: <20261227035219.91079-1-danishkhateeb03@gmail.com>
+References: <20261227035219.91079-1-danishkhateeb03@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -86,70 +67,208 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261229144244.590-1-sid753855@gmail.com>
 
-Hi Hyeonwoo,
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-kernel test robot noticed the following build errors:
+Critical: 0 · High: 1 · Medium: 2 · Low: 0
 
-[auto build test ERROR on net/main]
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Hyeonwoo-So/atm-fix-use-after-free-in-atm_pop_raw-and-vcc_destroy_socket/20261229-234244
-base:   net/main
-patch link:    https://lore.kernel.org/r/20261229144244.590-1-sid753855%40gmail.com
-patch subject: [PATCH net v3] atm: fix use-after-free in atm_pop_raw() and vcc_destroy_socket()
-config: mips-randconfig-2200-20261230 (https://download.01.org/0day-ci/archive/20261230/20261230014622.yeBJHWfL-lkp@intel.com/config)
-compiler: mips-linux-gcc (GCC) 8.5.0
-smatch: v0.5.0-9187-g5189e3fb
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261230/20261230014622.yeBJHWfL-lkp@intel.com/reproduce)
+New issues:
+- [High] Tunneled GSO_PARTIAL packets can still leave with a wrong outer
+  UDP checksum when __skb_udp_tunnel_segment() segments its own…
+- [Medium] The changelog claims more for nested tunnels than the reported
+  testing supports.
+- [Medium] udp: u16 newlen truncates >=64K length in __udp_gso_segment()
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261230014622.yeBJHWfL-lkp@intel.com/
+--
 
-All errors (new ones prefixed by >>):
+udp: gso: Fix checksums of tunneled GSO_PARTIAL packets
 
-   net/atm/raw.c: In function 'atm_pop_raw':
->> net/atm/raw.c:44:4: error: implicit declaration of function '__sk_free'; did you mean 'sk_free'? [-Werror=implicit-function-declaration]
-       __sk_free(sk);
-       ^~~~~~~~~
-       sk_free
-   cc1: some warnings being treated as errors
+This commit makes the checksum of a UDP GSO_PARTIAL skb cover the whole skb
+again and uses skb->len as the old length in __udp_gso_segment(). uh->len is
+set to the length of one segment only for GSO_PARTIAL skbs, and mpnic is
+adjusted to match the changed checksum.
 
+Closes: https://lore.kernel.org/netdev/CAMTpurBvr-ebHNMB-KF_JD9O2sWL6ydvoqB45uVw8cfZcA4eRA@mail.gmail.com/
 
-vim +44 net/atm/raw.c
+> Cover the whole skb again, and use skb->len for the old length, since
+> uh->len can be the length of one segment. This also fixes nested
+> tunnels.
 
-    32	
-    33	static void atm_pop_raw(struct atm_vcc *vcc, struct sk_buff *skb)
-    34	{
-    35		struct sock *sk = sk_atm(vcc);
-    36		unsigned int len = ATM_SKB(skb)->acct_truesize;
-    37	
-    38		pr_debug("(%d) %d -= %d\n",
-    39			 vcc->vci, sk_wmem_alloc_get(sk), len);
-    40		dev_kfree_skb_any(skb);
-    41	
-    42		if (sock_flag(sk, SOCK_DEAD)) {
-    43			if (refcount_sub_and_test(len, &sk->sk_wmem_alloc))
-  > 44				__sk_free(sk);
-    45			return;
-    46		}
-    47	
-    48		/*
-    49		 * Keep one unit of sk_wmem_alloc so that __sk_free() cannot
-    50		 * run until after the sk_write_space() callback returns,
-    51		 * following the same pattern as sock_wfree().
-    52		 */
-    53		WARN_ON_ONCE(refcount_sub_and_test(len - 1, &sk->sk_wmem_alloc));
-    54		sk->sk_write_space(sk);
-    55		if (refcount_sub_and_test(1, &sk->sk_wmem_alloc))
-    56			__sk_free(sk);
-    57	}
-    58	
+[ ... ]
+
+> Cc: stable@vger.kernel.org # 7.3.x and older: 335a0378a755: net: gso: clear the GSO state of the last output segment
+> Tested-by: Phan Son <sonunix@gmail.com> # ixgbe X520, port to 7.0.14
+
+[Severity: Medium]
+Is "This also fixes nested tunnels" accurate for all the kernels covered by
+the stable tag?
+
+The notes below the --- line say this about the 7.0.14 test setup:
+
+    VXLAN in VXLAN over veth still drops as many as without the patch
+    there.
+
+No cause is given for that result. The nested GSO_PARTIAL path already
+exists in v7.0, where vxlan_build_skb() calls udp_tunnel_handle_partial(),
+so a missing feature doesn't seem to explain it.
+
+The notes are dropped when the patch is applied. The git history would then
+have the unqualified nested tunnel claim, 335a0378a755 as the only
+prerequisite for 7.3.x and older, and a Tested-by for the 7.0.14 port where
+the nested test still dropped packets.
+
+Could the cause of the 7.0.14 result be found, and any further prerequisite
+be listed in the stable tag? Otherwise, could the nested tunnel claim and the
+scope of the Tested-by be limited to what was shown to work?
+
+> diff --git a/net/ipv4/udp_offload.c b/net/ipv4/udp_offload.c
+> index 8c77f6f95fb1a..efd69bf2836a7 100644
+> --- a/net/ipv4/udp_offload.c
+> +++ b/net/ipv4/udp_offload.c
+
+[ ... ]
+
+> @@ -545,6 +546,12 @@ struct sk_buff *__udp_gso_segment(struct sk_buff *gso_skb,
+>  						  ip_hdr(gso_skb)->daddr, 0);
+>  	}
+>  
+> +	/* The checksum covers the whole skb, but after GSO_PARTIAL, uh->len is
+> +	 * the length of one segment.
+> +	 */
+> +	partial = csum_sub(csum_unfold(udp_hdr(gso_skb)->check),
+> +			   (__force __wsum)htonl(gso_skb->len));
+> +
+
+[Severity: High]
+This corrects the old length for the inner header when a GSO_PARTIAL skb is
+segmented again. Can the outer UDP checksum still be wrong in that case?
+
+With SKB_GSO_UDP_TUNNEL_CSUM set and the inner checksum offloaded, the first
+pass writes a one-segment uh->len and a finished outer checksum:
+
+net/ipv4/udp_offload.c:__skb_udp_tunnel_segment() {
+    ...
+	if (gso_partial && skb_is_gso(skb)) {
+		udp_set_len_short(uh, skb_shinfo(skb)->gso_size +
+				  SKB_GSO_CB(skb)->data_offset +
+				  skb->head - (unsigned char *)uh);
+    ...
+	if (skb->encapsulation || !offload_csum) {
+		uh->check = gso_make_checksum(skb, ~uh->check);
+    ...
+}
+
+If that skb is then segmented in software, the second pass does:
+
+	if (skb_shinfo(skb)->gso_type & SKB_GSO_PARTIAL)
+		partial = (__force __wsum)uh->len;
+	else
+		partial = (__force __wsum)htonl(skb->len);
+	partial = csum_sub(csum_unfold(uh->check), partial);
+
+This treats uh->check as a pseudo-header seed that contains uh->len. At this
+point it is a finished checksum that was built from the full length, so
+wouldn't every resulting segment get a wrong outer checksum?
+
+The notes say this happens with and without the patch, and was only seen with
+a test driver. From reading the code, bnxt VF representors look like an
+in-tree way to get there:
+
+bnxt_vf_rep_netdev_init()
+    dev->gso_partial_features = pf_dev->gso_partial_features;
+
+The representor has no ndo_features_check, so GSO_PARTIAL segmentation is
+done there first. The result is then passed on to the PF:
+
+bnxt_vf_rep_xmit()
+    dev_queue_xmit(skb)
+        bnxt_features_check()
+            bnxt_udp_tunl_check()
+
+If the UDP port of the tunnel is not one the PF offloads,
+bnxt_udp_tunl_check() returns false and bnxt_features_check() does:
+
+	return features & ~(NETIF_F_CSUM_MASK | NETIF_F_GSO_MASK);
+
+The skb is then segmented in software with SKB_GSO_PARTIAL still set. Inner
+TCP can take this path too. Inner UDP GSO also needs BNXT_FLAG_UDP_GSO_CAP.
+
+Using skb->len in __skb_udp_tunnel_segment() would not be enough on its own,
+since a finished checksum also has to be told apart from a seed.
+
+Could the tunnel handler be fixed as well, or could the changelog mention
+this remaining case, given that the subject is "Fix checksums of tunneled
+GSO_PARTIAL packets"?
+
+[ ... ]
+
+> @@ -573,7 +580,12 @@ struct sk_buff *__udp_gso_segment(struct sk_buff *gso_skb,
+>  
+>  	/* compute checksum adjustment based on old length versus new */
+>  	newlen = sizeof(*uh) + mss;
+> -	check = csum16_add(csum16_sub(uh->check, uh->len), htons(newlen));
+> +	if (skb_is_gso(segs))
+> +		mss *= skb_shinfo(segs)->gso_segs;
+> +	len = sizeof(*uh) + mss;
+> +	if (!(skb_shinfo(segs)->gso_type & SKB_GSO_PARTIAL))
+> +		newlen = len;
+> +	check = ~csum_fold(csum_add(partial, (__force __wsum)htonl(len)));
+>  
+>  	for (;;) {
+>  		if (copy_dtor) {
+
+[Severity: Medium]
+Can this assignment truncate the UDP length? newlen is still a u16, while
+len is now an unsigned int and check is computed from the full 32-bit
+htonl(len).
+
+For a GSO segment without SKB_GSO_PARTIAL and with a UDP length of
+68008, newlen becomes 2472. udp_set_len_short() writes that to uh->len,
+and its DEBUG_NET_WARN_ON_ONCE(len >= GRO_LEGACY_MAX_SIZE) can't fire
+because the value was already cut to 16 bits. The trailing segment after
+the loop has the same problem.
+
+udp_set_len() would store 0 for such a length, so that udp_get_len() can
+recover the real one from the skb. With 2472 in the header, udp_rcv(),
+udpv6_rcv() and udp_validate_len() in conntrack see a length that
+matches neither the skb nor the checksum, and can truncate or drop the
+packet.
+
+The notes say that such packets only come from a test module, since
+sendmsg() and GRO stop at 64K for UDP. From reading the code, virtio_net
+looks like an in-tree source:
+
+receive_mergeable()
+    virtnet_skb_append_frag()
+        nskb = alloc_skb(0, GFP_ATOMIC);
+
+Once MAX_SKB_FRAGS is reached, nskb is chained on the frag_list of the
+head skb. __virtio_net_hdr_to_skb() only limits the payload to
+gso_size * UDP_MAX_SEGMENTS, so 136000 bytes with a gso_size of 4000 are
+accepted.
+
+If that skb is forwarded to a macvlan or ipvlan device without
+NETIF_F_FRAGLIST and with gso_max_size raised above 64K, skb_segment()
+can split it at the frag_list into two GSO skbs with 68000 bytes of
+payload each, both without SKB_GSO_PARTIAL. Is there something that
+prevents this?
+
+There is also a related case with an untrusted gso_size between 65528
+and 65534, which __virtio_net_hdr_to_skb() accepts too. There
+sizeof(*uh) + mss wraps to 0..6 in newlen. That truncation is older than
+this patch, but the checksum now uses the untruncated length, so the two
+no longer agree.
+
+Would it work to make newlen an unsigned int and use udp_set_len() for
+both writes of uh->len, or is there a reason to keep
+udp_set_len_short() here?
 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261227035219.91079-1-danishkhateeb03%40gmail.com
