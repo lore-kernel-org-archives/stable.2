@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=63.250.43.97
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.207.68.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798618217;
-	b=bQ0435xlnISuwfEsP1W1K3SSU/BCJi6LqGh92KEf9qPfDzr1FiIh4QsmcneZDeuQxoQ7
-	 3la8SY9v0KNL8Jrqj1EZYJzZFGm9w37+tsP13ZNgiiK25GClK7OAEbPtBzDNfyYml2B8e
-	 t0pUnb+JZzuZ/LqAVt/6oye+FFr2YVOquqzhwhINWMl5GTQOoeajRDmZekz6LoSojXD48
-	 mzu00sP08EgjxvbIw+rPdzn+0c5K5NIf5KM3InkLWWlwrlvCYo8TFSSRYljjVflloz1sG
-	 NHoTeUMgStEsG3JWDHZrPL9GzfaRLEqHXsm2elEjcDLpSxVuNc67Ys2Um3HDUtQu0gw==
+	t=1798618227;
+	b=I/UMDTS9GP+G6EFDxW8ko9TOvccTzyB0PS1Y1Vh9/CIRlBlrWCJ7Gc21RhSM+Hvp1T/0
+	 RqS+y5WBgxJiLEcbqUtND8aXBjLNDKsDclXDYYzkgJqvIDkMayrCEbQhU3VCnFbV03qM+
+	 qsfOazJl+dFs/Mh83FGyHTt3QdCvb+wH2Ed2sphUnSvShQmkn4Yj6a34+oI4byhkSnv/l
+	 Hv/lFylMAJnzUPHJnN3spFEX10O+JSsDw73kZWgkC1XpKLpiKLasHe7xJ/ggsPQHhUYPZ
+	 cBofhSTNWFjCYEjo+y87KrRiy2PNyq49hS7H9J4xmCo0/gY1fLnjX4iNXdweRWxxMIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798618217;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798618227;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:X-Envelope-From;
-	bh=iSdNZKVGpEXA3wy2jGdObmi1ThNXdfsPqp3YV+WxXXA=;
-	b=c3NEN5UIDDTin3CP4uH2xKqsPEL+41CvI4zxxlKZsX/+lTvriyKcr29llv+B8MV3HOqO
-	 yT9dXuIjH21vzMgJsBC1UGmC4jxcf5/x/F0E96NR4MkqHMxejzVh8AqlVmtFdK9eYb5J1
-	 DiVF11Y/1d7/ATR7pdqikh+1ifw1/UsjXNp7E+rVdC60z5B/oVUddc2ou/WyY9pl1p7LA
-	 C2rykuWNAGqH8OQMnOgd25/x3ocEMqwqlcnlMds6yEzo2pwIENkUzJbfHC38P+L7yuJ88
-	 mXAR0AyxAm3P7/u0K5WfWhJxqih+L9hsH+ezs4/asGNTFtYtkl+4+iu8QuZ49GljBBQ==
+	bh=gUlSwV82F6CMlVybJEZKInaOcCY4kIH86GUsrtqFYF8=;
+	b=NI/HpbPvjJWkhDHQ0R91SF4+FCfDOu+jsH5FEgpk9qT0oynWLdp44stZoZ4xEdjt/Xr+
+	 ELH/4rCxTNNx4n5vayhbLZwJhHxA8k49dw8kBd+zbDQ9ARui/u5pDeEql0OcDB9CxP/4z
+	 oSM0dCI7EhUh3UCOdaJQQs5X3bmkrVxf9ljaNw5bOcDwytvGA/xPaJjl8u5RulM6iMAQJ
+	 oVzmlnSvmn7yuqBtTQfTpS1tfJYeyKtNfBNYcqCi2mZ/oSG60+ZfmgAPXT+206JDkRCEH
+	 1lc/wciUCEWaQfSaS71n+Uk1a/kLT+//TIqIRVkRaxQHqnWjXGbvJFgROr6exzujnRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=eltavine.com;
 	spf=pass smtp.mailfrom=eltavine.com;
-	arc=none smtp.remote-ip=63.250.43.97
-Received: from out-2uec-a97.jellyfish.systems (out-2uec-a97.jellyfish.systems [63.250.43.97])
+	arc=none smtp.remote-ip=104.207.68.14
+Received: from out-93wp-a14.jellyfish.systems (out-93wp-a14.jellyfish.systems [104.207.68.14])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2D78606A691
-	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 08:10:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2D78606A691
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB065606A31F
+	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 08:10:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB065606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=eltavine.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=eltavine.com
 Received: from localhost.localdomain (unknown [185.220.236.198])
 	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA512)
 	(No client certificate requested)
-	by mail.spacemail.com (Postfix) with ESMTPSA id 4jzjRR4LDtz8sWP;
-	Wed, 30 Dec 2026 08:09:55 +0000 (UTC)
+	by mail.spacemail.com (Postfix) with ESMTPSA id 4jzjRj3FHVz2x9C;
+	Wed, 30 Dec 2026 08:10:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=eltavine.com;
-	s=spacemail; t=1798618200;
-	bh=iSdNZKVGpEXA3wy2jGdObmi1ThNXdfsPqp3YV+WxXXA=;
+	s=spacemail; t=1798618214;
+	bh=gUlSwV82F6CMlVybJEZKInaOcCY4kIH86GUsrtqFYF8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=vIP8pUYjiMp1LMNgDy5d7fleqOxusXRT7KCTmPUo3xAIxKKNA9fi7o7hpdin+U1dk
-	 ZPXS3NmrQUAiGHvxxtizmqh/21OwxIIS6F7+yfiLr/nxZELvi3SkxE4NQRO4A+ydwd
-	 aTPaDaYhjaoe3oYDPDpbVIoZlxkniEdpHnq8z3ZaaxsyYsJ7ERoSy/3+a4B74mrGjs
-	 zT+OfkzNjZTBNUCkx3BUfggNPouUT8AJXhjz8xOzMukBkrZC0pjzZuRacVlXbFgZZv
-	 PCQUZzf0yMs4dqyObN74/bDDb/X1IKzgaEaPi+ZYxiEDApl/Rf3A4Uv/7HrbixZ5d6
-	 g3MUsbnYyt+3g==
+	b=WQMffj3SfD6MvTpWMB4uC7C3faD8f69yaWAS3Jj8pCebC4Aaaq/yePv1ofw4A5TiZ
+	 gCexD69FD1qpQBNuIbLj4Yurzfy7n4rys7VX+Fq+0zi6MhL3uAGhS/9jw1AZbDAhn9
+	 hCp6WtPKR+9J6zFFDMPtmx+GesFtncvBXnor/eXb9hul3k376zEmgW1ap2OOYmyel5
+	 VXS+S5a1Imux5heoAOYlpFVL9YutuzXm7Q0SC1qVRsCZO8Pa10ZbhsKtZodeS03F8J
+	 SQTLXbFcUqdYQhEDqtkPSElaYqYjxYOE0e7MZYg+pHlSFApHzUnA7gKIb5nJtTpzdw
+	 3cw9BKEtWag1w==
 From: eltavine <me@eltavine.com>
 To: Jason Gunthorpe <jgg@ziepe.ca>,
 	Kevin Tian <kevin.tian@intel.com>,
@@ -55,11 +55,11 @@ Cc: Robin Murphy <robin.murphy@arm.com>,
 	iommu@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: Re: [PATCH] iommufd: Use wake_up_all() for destroy_wait in iommufd_put_object()
-Date: Wed, 30 Dec 2026 16:09:49 +0800
-Message-ID: <179861789060.49394.18408061424480460261@eltavine.com>
-In-Reply-To: <20261214031547.26538-1-me@eltavine.com>
-References: <20261214031547.26538-1-me@eltavine.com>
+Subject: Re: [PATCH] iommufd: Hold objects lock around iommufd_lock_obj() in unmap notify
+Date: Wed, 30 Dec 2026 16:10:01 +0800
+Message-ID: <179861789065.49394.1069518902594258177@eltavine.com>
+In-Reply-To: <20261214031558.26563-1-me@eltavine.com>
+References: <20261214031558.26563-1-me@eltavine.com>
 Content-Type: text/plain; charset="us-ascii"
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -75,9 +75,9 @@ X-Envelope-From: me@eltavine.com
 
 Hi Jason and Kevin,
 
-I'm following up on the destroy_wait wakeup fix. Does using
-wake_up_all() here look right to you? Please let me know if any
-additional testing would help.
+When you have time, could you review this change to unmap
+notifications? I'd particularly appreciate your thoughts on the
+order of the access list and object table locks.
 
 Thanks,
 eltavine
