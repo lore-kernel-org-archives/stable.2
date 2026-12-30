@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798638268;
-	b=5fzPItBsxbjAdK8XsZXtEfE1FG/dVoydIoVoIKUHl0O5xoJUwGhpbzfz2bm9BJ1ZUDJs
-	 FdB5GP5jdh2Oxf1dPA3V6x466dsZvdlc7H51rDr0mkcVYoRpoetbGV8Y3sofIU3gtHw0d
-	 XI4NpZFMhel6rWv97QgFmtb3iF6ec61JAuTiCcbgjcT4JmJUeLT9RyXMkKYWqYxRJUulO
-	 vQ/B7wpZHdrVA7szk8OEsteHXzRV5ubsnpXAKbQibEEPolO8aJp6HNKBQ/xeL7tnbs3sX
-	 CTotjEUQhmkaDVX2tCar5k+wRnHPBpoh7QcCk0/NJOC6adcaJng+nOxMP7i8j2ngPCQ==
+	b=DJN9dtWIf8wJsbVMHTOpfH2YAXUMNDQL0n4u0rXO+Iu5PN/ZwfYvsKR//nJ2YX6EN6d4
+	 JTtl5CLK316G6MEpZqF1gu0xXOIoWH23k8xAmH25Tsd+aS+lordeOnurxonkUND958qbo
+	 w5IaJ+JEMJNhXgoVUA3J2dVKo4L99F2w3xhFJLzKb6Pmx+hvb084iSjQ9EK07wshSaFWL
+	 YpFqPJ3p0uXUqTpB7IE1mw94+ADFnDq+A6qbkrCfum79noYAlyUAxopKu9i2ySIphRson
+	 Z1e8HqPZxlrehwvaEnWJhj+ssW/e05CJWznfbPPmk8/L18BPhofErAhqcXm5I3DGeYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798638268;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=dAZjs+sQcLE00ZXTzysyH9K8dO1AIc1j3y5Vc6ZLZcU=;
-	b=Uv244TcF4UHFQyHzOrjOXssKxv5b/KjgtHBbq1YqWfbFAMovq9CLDnf54o2SC/Uezhnv
-	 yO/Q8M2+q8ITElsPl6YIz8FbIl5jFgPPJSsiYgEr4+aUosmZNGfI6e5ZR70tQ8RJnRszO
-	 Ti4ONAw6/NXg2z2wkt/o1nqacAiQyP4KvbjVCLQgwpY55bttKmhCeg+Kvw3+nmcV5+jkL
-	 2FPng2K6bfyJPPhBSBguYBIWqgV1/g60Iv2V9Q7xVCFpFJTVwD7iMs/TP2zrli1aCegn3
-	 /l5GyIagydKWbX4K4taOewfuTLREST+de0revYvDjd5KgJlsCSuYYoxScgXvhhu8X/A==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=6TuleNOQaz0rw9ZI9pyGPISp+LeCCCUaxfv4ezvZzSA=;
+	b=AoqNtEhWtj9qIgZ1VT1zoS0kZQjNVLvvIUVXR6t2ABB8lgPJhH/sqwCTEdhKMp7RggQg
+	 fttXlswmh27VteNA0Uqnl+fMwW+3xyXIIFQ+bEa5spGfuy42U0ZieM9SBenIP+9F6Xl5S
+	 tSntJI9useFWpQkUq6kKM7Xs52JhOYQOS3FyD5eLii2Z10GfzQQYsZCOY3sKoPYxMQkCQ
+	 H6bIHX/wcshxUIw/Pc9z2Vn9VVU+571wqeiNlvNZTiy5y8gqPdZekigafOmAuJgP1AeLt
+	 BL3hsbFgitXIFQKd4LlWkuAXHqAKsRjFdkXHKiupDoOayNmm7I/eaAD87dE9oLiTQlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XmzOsz3u;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cf+Pfj88;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09BE2606A31F;
-	Wed, 30 Dec 2026 13:44:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D577F606A689;
+	Wed, 30 Dec 2026 13:44:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XmzOsz3u
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA9D91F000D9;
-	Wed, 30 Dec 2026 13:44:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cf+Pfj88
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4D1A1F000DA;
+	Wed, 30 Dec 2026 13:44:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798638267;
-	bh=dAZjs+sQcLE00ZXTzysyH9K8dO1AIc1j3y5Vc6ZLZcU=;
-	h=From:To:Cc:Subject:Date;
-	b=XmzOsz3uPaRFcsca62ELNmlXv9P3rFmJuyAq1wS00IT7+3FB70oNXvxGmHnsGoZDO
-	 Ts04809V+wxvyVeBfsUI9OdLU42mwanbM9Sa+pAaPZ2mM5Y4sho86Q0j+G0rfDEJ7Z
-	 h4Sqc6xauTUMm/cTuNoyITJC1Ld0L0WaiCiaa3zhnWMbP/gDP2ADAJmDwKDbj1aBjH
-	 te3uNf9d6pJXMEujljp04r2CUJV6HQH3HwG9Y63AjfE63VxNOA5LrGToOEuP6ccMgl
-	 Ssu9yov8dX1doIraAghEp3w9Rh79wx9tHy7fLSMynuUrZVcJ/rFJpEFJzgmeh7rOQc
-	 9Kc2f/RJR9ZIg==
+	s=k20260515; t=1798638268;
+	bh=6TuleNOQaz0rw9ZI9pyGPISp+LeCCCUaxfv4ezvZzSA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Cf+Pfj88o6PAe60MQchHCykSWGqNBVq8QalMM9mri9E4URrFPN+PJj/sgOsRbLLyy
+	 AAgZ2zhSwIJ3YU6mTG3CoQrjQcoCAidIy2heegbwnr4t9/pwqbwmJFBj5C2F/4pbCE
+	 z6k0g+zGpnvZGgeYdQGaJmD5N1NbJY/B12c8u/u1ICOYHcBlcZWLwkRvNODI08jg4j
+	 hPpQl0rtFsKG5WdsguMDRRWtI7VIeHQ8ec+80ww2mWQhvYmoQM3DJbsfq5Gdh/5Ldi
+	 Sa7I/6uU8h6eMkMLeM1xaR2E/L5NUx/pCOYe8QhdeCxhBMRWByjR6pwk7xAXmgaPpO
+	 fOan7yFooKXZw==
 From: Sasha Levin <sashal@kernel.org>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Neill Kapron <nkapron@google.com>
@@ -47,10 +47,12 @@ Cc: linux-usb@vger.kernel.org,
 	Alan Stern <stern@rowland.harvard.edu>,
 	Sasha Levin <sashal@kernel.org>,
 	stable@vger.kernel.org
-Subject: [PATCH 1/2] usb: gadget: udc: add a values argument to the request trace events
-Date: Wed, 30 Dec 2026 08:44:24 -0500
-Message-ID: <20261230134425.2400344-1-sashal@kernel.org>
+Subject: [PATCH 2/2] usb: gadget: udc: fix use-after-free in the usb_ep_queue() trace event
+Date: Wed, 30 Dec 2026 08:44:25 -0500
+Message-ID: <20261230134425.2400344-2-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261230134425.2400344-1-sashal@kernel.org>
+References: <20261230134425.2400344-1-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,163 +64,118 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The events of the class udc_log_req log the address of a request and
-nine of its fields, and take both from the same pointer. That does not
-work for a caller whose request may already be freed.
+usb_ep_queue() reads the request for its trace event after the UDC's
+->queue() has returned. The request can have completed by then, and some
+completion handlers free it, for example those of gadgetfs AIO and f_eem.
+With the event gadget:usb_ep_queue enabled, AIO writes to a gadgetfs
+endpoint on dummy_hcd give:
 
-Add an argument for the pointer that the fields are read from. All
-callers pass the request itself, so the events log the same as before.
+  BUG: KASAN: slab-use-after-free in trace_event_raw_event_udc_log_req+0x420/0x5a0
+  Read of size 4 at addr ff1100011278ed20 by task python3/415
+  Call Trace:
+   trace_event_raw_event_udc_log_req+0x420/0x5a0
+   usb_ep_queue+0x1fe/0x220
+   ep_aio+0x34e/0x6b0
+   ep_write_iter+0x29a/0x490
+   aio_write+0x40d/0x5c0
+  [...]
+  Freed by task 0:
+   kfree+0x165/0x500
+   ep_aio_complete+0x389/0x4f0
+   dummy_timer+0x1cc7/0x3e30
 
-Cc: stable@vger.kernel.org # 6.12.x: 98c8c3afca40: usb: udc: Make tracing aware that usb_ep_alloc_request() can return NULL
-Cc: stable@vger.kernel.org # 6.12.x: d987db7e1792: usb: gadget: udc: avoid tracing failed request allocation
+Here the timer of dummy_hcd completed the request. gadgetfs can hit this
+since commit 4ea75eeaf4e5 ("USB: gadgetfs: Fix races and locking in
+asynchronous I/O"), which stopped holding dev->lock across the call. f_eem
+can hit it without that commit.
+
+If the event is enabled, copy the request before it is queued and log the
+copy. The event then shows the request as it was submitted: status and
+actual can be left over from its last use, and num_mapped_sgs is from
+before the UDC maps the request. The event of
+usb_gadget_giveback_request() has the final status and actual.
+
+usb_ep_dequeue() also logs after the UDC's operation. I found no
+completion handler that frees the request there, except that of gadgetfs
+AIO before the commit above. A copy made before the call would read the
+request while the UDC can still write to it, and would not show that it
+was cancelled, so leave it as it is.
+
+Found while analysing a report from slockdep, a static lock-order checker.
+
+Fixes: 5e42d710a108 ("usb: gadget: add tracepoints to the gadget API")
 Cc: stable@vger.kernel.org # 6.12.x
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/usb/gadget/udc/core.c  | 10 +++----
- drivers/usb/gadget/udc/trace.h | 52 ++++++++++++++++++++--------------
- 2 files changed, 36 insertions(+), 26 deletions(-)
+ drivers/usb/gadget/udc/core.c | 47 ++++++++++++++++++++++++-----------
+ 1 file changed, 33 insertions(+), 14 deletions(-)
 
 diff --git a/drivers/usb/gadget/udc/core.c b/drivers/usb/gadget/udc/core.c
-index e6bf83604e7f1..e6e8583077b29 100644
+index e6e8583077b29..7e93b3947268f 100644
 --- a/drivers/usb/gadget/udc/core.c
 +++ b/drivers/usb/gadget/udc/core.c
-@@ -201,7 +201,7 @@ struct usb_request *usb_ep_alloc_request(struct usb_ep *ep,
- 		return NULL;
- 
- 	req->ep = ep;
--	trace_usb_ep_alloc_request(ep, req, 0);
-+	trace_usb_ep_alloc_request(ep, req, 0, req);
- 
- 	return req;
- }
-@@ -219,7 +219,7 @@ EXPORT_SYMBOL_GPL(usb_ep_alloc_request);
- void usb_ep_free_request(struct usb_ep *ep,
- 				       struct usb_request *req)
- {
--	trace_usb_ep_free_request(ep, req, 0);
-+	trace_usb_ep_free_request(ep, req, 0, req);
- 	ep->ops->free_request(ep, req);
+@@ -224,6 +224,36 @@ void usb_ep_free_request(struct usb_ep *ep,
  }
  EXPORT_SYMBOL_GPL(usb_ep_free_request);
-@@ -307,7 +307,7 @@ int usb_ep_queue(struct usb_ep *ep,
- 	ret = ep->ops->queue(ep, req, gfp_flags);
  
- out:
--	trace_usb_ep_queue(ep, req, ret);
-+	trace_usb_ep_queue(ep, req, ret, req);
- 
- 	return ret;
- }
-@@ -335,7 +335,7 @@ int usb_ep_dequeue(struct usb_ep *ep, struct usb_request *req)
- 	int ret;
- 
- 	ret = ep->ops->dequeue(ep, req);
--	trace_usb_ep_dequeue(ep, req, ret);
-+	trace_usb_ep_dequeue(ep, req, ret, req);
- 
- 	return ret;
- }
-@@ -1006,7 +1006,7 @@ void usb_gadget_giveback_request(struct usb_ep *ep,
- 	if (likely(req->status == 0))
- 		usb_led_activity(USB_LED_EVENT_GADGET);
- 
--	trace_usb_gadget_giveback_request(ep, req, 0);
-+	trace_usb_gadget_giveback_request(ep, req, 0, req);
- 
- 	req->complete(ep, req);
- }
-diff --git a/drivers/usb/gadget/udc/trace.h b/drivers/usb/gadget/udc/trace.h
-index 05533eb1bae0c..030bf614fe3f4 100644
---- a/drivers/usb/gadget/udc/trace.h
-+++ b/drivers/usb/gadget/udc/trace.h
-@@ -220,9 +220,14 @@ DEFINE_EVENT(udc_log_ep, usb_ep_fifo_flush,
- 	TP_ARGS(ep, ret)
- );
- 
++static int __usb_ep_queue(struct usb_ep *ep, struct usb_request *req,
++			  gfp_t gfp_flags)
++{
++	if (!ep->enabled && ep->address) {
++		pr_debug("USB gadget: queue request to disabled ep 0x%x (%s)\n",
++			 ep->address, ep->name);
++		return -ESHUTDOWN;
++	}
++
++	return ep->ops->queue(ep, req, gfp_flags);
++}
++
 +/*
-+ * @req is only logged as an address. The fields come from @vals: the request
-+ * itself, or a copy if the request may be gone already.
++ * The completion handler can free the request before the trace event reads it,
++ * so log a copy. This is a separate function to keep the copy off the stack
++ * when the event is disabled.
 + */
- DECLARE_EVENT_CLASS(udc_log_req,
--	TP_PROTO(struct usb_ep *ep, struct usb_request *req, int ret),
--	TP_ARGS(ep, req, ret),
-+	TP_PROTO(struct usb_ep *ep, struct usb_request *req, int ret,
-+		 const struct usb_request *vals),
-+	TP_ARGS(ep, req, ret, vals),
- 	TP_STRUCT__entry(
- 		__string(name, ep->name)
- 		__field(unsigned, length)
-@@ -239,15 +244,15 @@ DECLARE_EVENT_CLASS(udc_log_req,
- 	),
- 	TP_fast_assign(
- 		__assign_str(name);
--		__entry->length = req ? req->length : 0;
--		__entry->actual = req ? req->actual : 0;
--		__entry->num_sgs = req ? req->num_sgs : 0;
--		__entry->num_mapped_sgs = req ? req->num_mapped_sgs : 0;
--		__entry->stream_id = req ? req->stream_id : 0;
--		__entry->no_interrupt = req ? req->no_interrupt : 0;
--		__entry->zero = req ? req->zero : 0;
--		__entry->short_not_ok = req ? req->short_not_ok : 0;
--		__entry->status = req ? req->status : 0;
-+		__entry->length = vals ? vals->length : 0;
-+		__entry->actual = vals ? vals->actual : 0;
-+		__entry->num_sgs = vals ? vals->num_sgs : 0;
-+		__entry->num_mapped_sgs = vals ? vals->num_mapped_sgs : 0;
-+		__entry->stream_id = vals ? vals->stream_id : 0;
-+		__entry->no_interrupt = vals ? vals->no_interrupt : 0;
-+		__entry->zero = vals ? vals->zero : 0;
-+		__entry->short_not_ok = vals ? vals->short_not_ok : 0;
-+		__entry->status = vals ? vals->status : 0;
- 		__entry->ret = ret;
- 		__entry->req = req;
- 	),
-@@ -262,28 +267,33 @@ DECLARE_EVENT_CLASS(udc_log_req,
- );
++static noinline int usb_ep_queue_traced(struct usb_ep *ep,
++					struct usb_request *req,
++					gfp_t gfp_flags)
++{
++	struct usb_request copy = *req;
++	int ret;
++
++	ret = __usb_ep_queue(ep, req, gfp_flags);
++	trace_usb_ep_queue(ep, req, ret, &copy);
++
++	return ret;
++}
++
+ /**
+  * usb_ep_queue - queues (submits) an I/O request to an endpoint.
+  * @ep:the endpoint associated with the request
+@@ -295,21 +325,10 @@ EXPORT_SYMBOL_GPL(usb_ep_free_request);
+ int usb_ep_queue(struct usb_ep *ep,
+ 			       struct usb_request *req, gfp_t gfp_flags)
+ {
+-	int ret = 0;
++	if (trace_usb_ep_queue_enabled() && req)
++		return usb_ep_queue_traced(ep, req, gfp_flags);
  
- DEFINE_EVENT(udc_log_req, usb_ep_alloc_request,
--	TP_PROTO(struct usb_ep *ep, struct usb_request *req, int ret),
--	TP_ARGS(ep, req, ret)
-+	TP_PROTO(struct usb_ep *ep, struct usb_request *req, int ret,
-+		 const struct usb_request *vals),
-+	TP_ARGS(ep, req, ret, vals)
- );
+-	if (!ep->enabled && ep->address) {
+-		pr_debug("USB gadget: queue request to disabled ep 0x%x (%s)\n",
+-				 ep->address, ep->name);
+-		ret = -ESHUTDOWN;
+-		goto out;
+-	}
+-
+-	ret = ep->ops->queue(ep, req, gfp_flags);
+-
+-out:
+-	trace_usb_ep_queue(ep, req, ret, req);
+-
+-	return ret;
++	return __usb_ep_queue(ep, req, gfp_flags);
+ }
+ EXPORT_SYMBOL_GPL(usb_ep_queue);
  
- DEFINE_EVENT(udc_log_req, usb_ep_free_request,
--	TP_PROTO(struct usb_ep *ep, struct usb_request *req, int ret),
--	TP_ARGS(ep, req, ret)
-+	TP_PROTO(struct usb_ep *ep, struct usb_request *req, int ret,
-+		 const struct usb_request *vals),
-+	TP_ARGS(ep, req, ret, vals)
- );
- 
- DEFINE_EVENT(udc_log_req, usb_ep_queue,
--	TP_PROTO(struct usb_ep *ep, struct usb_request *req, int ret),
--	TP_ARGS(ep, req, ret)
-+	TP_PROTO(struct usb_ep *ep, struct usb_request *req, int ret,
-+		 const struct usb_request *vals),
-+	TP_ARGS(ep, req, ret, vals)
- );
- 
- DEFINE_EVENT(udc_log_req, usb_ep_dequeue,
--	TP_PROTO(struct usb_ep *ep, struct usb_request *req, int ret),
--	TP_ARGS(ep, req, ret)
-+	TP_PROTO(struct usb_ep *ep, struct usb_request *req, int ret,
-+		 const struct usb_request *vals),
-+	TP_ARGS(ep, req, ret, vals)
- );
- 
- DEFINE_EVENT(udc_log_req, usb_gadget_giveback_request,
--	TP_PROTO(struct usb_ep *ep, struct usb_request *req, int ret),
--	TP_ARGS(ep, req, ret)
-+	TP_PROTO(struct usb_ep *ep, struct usb_request *req, int ret,
-+		 const struct usb_request *vals),
-+	TP_ARGS(ep, req, ret, vals)
- );
- 
- #endif /* __UDC_TRACE_H */
-
-base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
 -- 
 2.53.0
 
