@@ -1,48 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798621050;
-	b=e0CbhTtBYZKa2ZW04TWz1rx/SZdGBVUPMcIHc6PYELC4N05vE3zj1eb/XQrz3dnjXcD6
-	 cW8R8HiwdrnXRI+RO5PjXVEIdyxpeelyKcwjLif+/vJk7SXQrMLkjkMU0MmiEoYoL42H0
-	 Pg2uFidrQDf7kG0lZjlaQPXAR1xQc1XGaODNSmr0esZqCFoP/zw27eqVGCOYzLvqIEEYH
-	 uepd0mR+P285OnwP9NstuWbhnWZLbzfBxJDFPKWmHj7zQnHv9xc6ZD4k9BuHOowUwZWHo
-	 2Pn5cITNvl/UrRiwGaMg5N0I73Wa0i3S+MShbVpHNjlaS96Z+0uPT1S/mVo+fWtfxuw==
+	t=1798621121;
+	b=xXX0Wsehn02//ALQm93SbZZ7ye9iubcTK5efjRQ0+MaB/l+O+fSadpFXbPBDCiF1OWNA
+	 gsZHHXX5ZZ2QzXrr1PMI9ArjmurDgzcwqOY6ICkI0l1s7ctarDRttaaPxA5fq0SJc7c73
+	 5EPp5TrW0vhCUZfYG7MbsonFXA+aDZ1ABWVKO8ubjWnaSslMoJ3QtAN+gha6xivdNf31v
+	 V4SfFJsGBXupQJe1KHMEgk7KHmyXjmH61V+dv3P+tuaf5JYPHL2x9O43pszpQe97LUIc3
+	 8nEtSK7Z1MTDKTFs3A88Y0j18hyg4znEk2BBfOiNAktYLp1+/RqBX8UdDjsWFZJaAFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798621050;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798621121;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=hKv8GipSqm/bmwe2zjTgwdJJAQa2OsCuEmJ0wPM34Yg=;
-	b=j8mAZGI46tw9KAAI1S5fHjIYBjCEXse5lAAy+m+dEYh5IcrXts9EhaIAIcdr9JacjnFA
-	 srNPdWvBYcyAEqFvqowEvy+U0LYmsl539kR1PaFDYr4rfFh7h5QFf1ikWC943WpwES0d1
-	 X2WqjpHZ/ic1ghFCDwsjo6kdClwKDQG2YVK7ggPYMAnMsPkejF/3kGNS93BV58q9gTKi3
-	 7XqR56j0nCmSEI0KMBnj+IrCfSebWSNh2R9QIH96PjvMR2ueZla8U5UvaUcgGNDUP7b+u
-	 b83d6+CN+PoaGCGsg3fWAMoziNmqG58th5guGEZa4ty5cR3iUwNLSBeKfQQglzwCPdg==
+	 Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=j0BiZxd3V7jQannYXbCFmdYnO/uhi4E/PNlMTDYOufo=;
+	b=woApwNcsN8UTPbhUD2cNkEgFfQu2YbxgrR1twHPNiTJpT1GDjwHtVYoATW4yUH5nix7G
+	 /9Vy6XnP1vCQhPIkiOWCx2PIBJIjHWw3eZqVRlyQyvN7QiiDj2lsCe/RxdJ1hVpGMlRGo
+	 f123e+oWJnIYZU6dFX6egPJonbAZcGfQxUa3bB3Hvjl/2TxFMEIgHjqajijyUqqHsKszu
+	 ulAy93fYPihPzXFhcUpumQVvfZo/v4ZybmQ25/IhiMzEuspNbCfeUqdK5Oy3VlsGhZAZJ
+	 cC+Yy/qXgKAjpXC5fjNgZvDxGfgr8yl2X8NHLwtmZ3neEEAVXINfDnrXgn1bgGJs3Yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=HThMeI2A;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=TfJHMuUy;
 	arc=none smtp.remote-ip=220.197.31.5
 Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55D88606A31F;
-	Wed, 30 Dec 2026 08:57:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55D88606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51A80606A31F;
+	Wed, 30 Dec 2026 08:58:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51A80606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=HThMeI2A
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=TfJHMuUy
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
 	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
-	MIME-Version; bh=hKv8GipSqm/bmwe2zjTgwdJJAQa2OsCuEmJ0wPM34Yg=;
-	b=HThMeI2AKYqPFf8D1XRdyPg9TboBLVP3MQM1eyMDfP3pC5aUSWZp2pOkGmuyIg
-	BdHKfZNbU95+5u7+4QIMYq3s9LwHm/NFC23ibyjbxtR5uAAJx5cDWN9/zV5T5hu2
-	EuiCIDH62BbUOPmVgV7KnOpaojQf5mmQURu5v3Rlfzb6c=
+	MIME-Version; bh=j0BiZxd3V7jQannYXbCFmdYnO/uhi4E/PNlMTDYOufo=;
+	b=TfJHMuUy/U7BqtlSUkkvq7/qBrg/kqb4Qb0Au/0sWVn373e09jrbjhmUSpDfEp
+	FqOGiOhMuv+UWHg7rAH6x7D++u9U6MFjTzZYppICwkZF0E3X+woVEs6qLZb7wniw
+	iXpi6xYuVldsinwg/1ufigj/KyiUdwOtLMbWgW2omtl3E=
 Received: from NUCI9.lan (unknown [])
-	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wD3nxIkxzRreYCaRQ--.29103S3;
-	Wed, 30 Dec 2026 16:56:06 +0800 (CST)
+	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wD3nxIkxzRreYCaRQ--.29103S2;
+	Wed, 30 Dec 2026 16:56:05 +0800 (CST)
 From: River Zhou <riverzhou2000@163.com>
 To: vkoul@kernel.org
 Cc: yung-chuan.liao@linux.intel.com, pierre-louis.bossart@linux.dev,
@@ -53,13 +52,11 @@ Cc: yung-chuan.liao@linux.intel.com, pierre-louis.bossart@linux.dev,
  linux-arm-msm@vger.kernel.org, alsa-devel@alsa-project.org,
  linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
  stable@vger.kernel.org
-Subject: [PATCH v6 1/1] ASoC: qcom: q6asm: allow 96 kHz capture
-Date: Wed, 30 Dec 2026 16:56:06 +0800
-Message-ID: <179862096610.3992.11918646143100123953@163.com>
-In-Reply-To: <179862096512.3992.3158524164715507640@163.com>
-References: <179862096512.3992.3158524164715507640@163.com>
+Subject: [PATCH v6 0/1] ASoC: qcom: q6asm: allow 96 kHz capture
+Date: Wed, 30 Dec 2026 16:56:05 +0800
+Message-ID: <179862096512.3992.3158524164715507640@163.com>
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -69,82 +66,38 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:_____wD3nxIkxzRreYCaRQ--.29103S3
-X-Coremail-Antispam: 1Uf129KBjvJXoWxWw4UKF4xtF1kJrWftry7Jrb_yoW5XF4rpa
-	y0krsrCr95Jr1fXrnru3W0qFs3AayxJF9xKrsFk3yIkr15JFn8Xr47A3WvgF45Kr9rGFy8
-	Xw4qv34S9FsxA3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jcWrAUUUUU=
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6wfi5ms0xye6owAA3O
+X-CM-TRANSID:_____wD3nxIkxzRreYCaRQ--.29103S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Kw17Cr47Gr1kXrW7Wr47XFb_yoW8Gr1rp3
+	yIyF4rA397Ary0krnrCw10qr4rJayxGrWrKFWjv3yIkas8JF18GFyUA3Z293W5Gwn3G3s7
+	ta1Duw4a939F93DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j3zVbUUUUU=
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6wbi5ms0xya6eQAA3U
 
-The q6asm capture snd_pcm_hardware and Q6ASM_FEDAI_DRIVER capture DAI
-advertise only rates up to 48 kHz, while the lpass-tx-macro already
-supports 96 kHz and the WCD938X TX rate mask includes 96 kHz. This
-prevents PipeWire/WirePlumber from using the default 96 kHz/24-bit
-capture target.
+This is v6 of the qcom-only audio series. v5 used
+SNDRV_PCM_RATE_8000_96000, which adds 64 kHz (not supported by Q6ASM
+playback/compress) and drops the 12 kHz/24 kHz capture rates. v6 keeps
+SNDRV_PCM_RATE_8000_48000 | SNDRV_PCM_RATE_12000 | SNDRV_PCM_RATE_24000 |
+SNDRV_PCM_RATE_88200 | SNDRV_PCM_RATE_96000 in both the hardware capture
+table and Q6ASM_FEDAI_DRIVER capture, with rate_max 96000.
 
-Raise the capture snd_pcm_hardware rates/rate_max and the capture DAI
-rates/rate_max to 96 kHz. Keep the existing 12 kHz and 24 kHz capture
-rates and do not add 64 kHz, which is not supported by the Q6ASM
-playback/compress capabilities. The 96 kHz ceiling is kept in both
-rate_max fields.
+The v5 commit message also cited an S32_LE capture test, but upstream
+capture advertises S16_LE/S24_3LE (S32_LE is playback-only). v6 records
+the Y700 96 kHz stereo S16_LE capture test (384044-byte WAV, rc=0).
 
-The 4096-byte capture period cap is unchanged. It still allows 10 ms
-periods for 96 kHz stereo S16_LE capture; 96 kHz stereo S24_3LE is limited
-to 5 ms periods. Raising CAPTURE_MAX_PERIOD_SIZE would change capture
-buffer sizing for all rates and is left as a separate change.
+The 4096-byte capture period cap is a pre-existing limit. It still allows
+10 ms periods for 96 kHz stereo S16_LE capture (3840 bytes); 96 kHz stereo
+S24_3LE is limited to 5 ms periods. Raising CAPTURE_MAX_PERIOD_SIZE would
+change buffer sizing for all rates and is left for a separate change.
 
-Tested on the Lenovo Legion Y700 Gen1 (TB-9707F, SM8250-AC) with Linux
-7.3.11 and the corresponding board support: 96 kHz stereo S16_LE capture
-was recorded to a 384044-byte WAV file. The capture rate mask change was
-compile-tested in the Y700 7.3.11 tree; runtime validation of this exact
-mask is pending a reboot.
+The patch applies to current linux-next and passes checkpatch --strict.
+The exact upstream mask change is compile-tested in the Y700 7.3.11 tree;
+runtime validation of this exact mask is pending a reboot because the
+device is in active use.
 
-Signed-off-by: River Zhou <riverzhou2000@163.com>
+The v3 2/2 SM8250 playback cap remains withdrawn; it needs a
+Y700-specific/CS35L45-level design.
+
+River Zhou (1):
+  ASoC: qcom: q6asm: allow 96 kHz capture
 ---
- sound/soc/qcom/qdsp6/q6asm-dai.c | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
-
-diff --git a/sound/soc/qcom/qdsp6/q6asm-dai.c b/sound/soc/qcom/qdsp6/q6asm-da=
-i.c
-index 57cbce2..ff98047 100644
---- a/sound/soc/qcom/qdsp6/q6asm-dai.c
-+++ b/sound/soc/qcom/qdsp6/q6asm-dai.c
-@@ -92,9 +92,13 @@ static const struct snd_pcm_hardware q6asm_dai_hardware_ca=
-pture =3D {
- 				SNDRV_PCM_INFO_PAUSE | SNDRV_PCM_INFO_RESUME),
- 	.formats =3D              (SNDRV_PCM_FMTBIT_S16_LE |
- 				SNDRV_PCM_FMTBIT_S24_3LE),
--	.rates =3D                SNDRV_PCM_RATE_8000_48000,
-+	.rates =3D                (SNDRV_PCM_RATE_8000_48000 |
-+				 SNDRV_PCM_RATE_12000 |
-+				 SNDRV_PCM_RATE_24000 |
-+				 SNDRV_PCM_RATE_88200 |
-+				 SNDRV_PCM_RATE_96000),
- 	.rate_min =3D             8000,
--	.rate_max =3D             48000,
-+	.rate_max =3D             96000,
- 	.channels_min =3D         1,
- 	.channels_max =3D         4,
- 	.buffer_bytes_max =3D     CAPTURE_MAX_NUM_PERIODS *
-@@ -152,13 +156,15 @@ static const struct snd_pcm_hardware q6asm_dai_hardware=
-_playback =3D {
- 			.stream_name =3D "MultiMedia"#num" Capture",	\
- 			.rates =3D (SNDRV_PCM_RATE_8000_48000 |		\
- 				  SNDRV_PCM_RATE_12000 |		\
--				  SNDRV_PCM_RATE_24000),		\
-+				  SNDRV_PCM_RATE_24000 |		\
-+				  SNDRV_PCM_RATE_88200 |		\
-+				  SNDRV_PCM_RATE_96000),		\
- 			.formats =3D (SNDRV_PCM_FMTBIT_S16_LE |		\
- 				    SNDRV_PCM_FMTBIT_S24_3LE),		\
- 			.channels_min =3D 1,				\
- 			.channels_max =3D 4,				\
- 			.rate_min =3D     8000,				\
--			.rate_max =3D	48000,				\
-+			.rate_max =3D	96000,				\
- 		},							\
- 		.name =3D "MultiMedia"#num,				\
- 		.id =3D MSM_FRONTEND_DAI_MULTIMEDIA##num,			\
---=20
-2.43.0
 
