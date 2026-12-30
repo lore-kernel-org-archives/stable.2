@@ -1,66 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.147
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798650140;
-	b=H+YmOtH68pSP19z5z3kNDbO2FIag0dIoE5S2QhET1uI9A8PUKsbl3xURn/xLKDjxcMVK
-	 NYIRwgqwykFENOUXqg+fKO4rL0mryiCMG+NMK/FNi/6aYYTa2OF9jNo4WLr+dRPxliW+l
-	 ljXh1GCFpVkk9ISHEw8Cyv3UAYz5JPU6RIzEorJdVFqtmui+Qtc16k2F1D3SPweBv3/IS
-	 q+euxTKOooZVFw7WMwo+oXRNUrWojpYxEoK7tz9BoiSXZxsYCOZVx2cT1DwuyRfy+JSKO
-	 NBz1iOWljTpvzRRXYALOEDnJIU416TK3fgH3fdAhpVElGntVKAyuKJnP3j2gm5SP1wQ==
+	t=1798650210;
+	b=yjyMxWzw2Xyx5H6o5Nh7thMIU5Dbe9Z9GP5/+q8Te1kHyhZkyxHggi1PmpXFVAG1X9/1
+	 P5rfFxwLo2UKo4T06OpAN57tzIKwaZjCQCq8tMDsVuRClpPI+eSd7inSneBQPqvZEsRJm
+	 SywvozDVPR2nYop9kzipHUhMrfL5TXOWLnRTBEmGkMNNwHkrC/sVCOkU9GISyzd8pv9hI
+	 P1NnfmJcUryIXtJYDdcTbEFX1hxS7r01aaaZtvmFP6RPkg2bfLUsUAr2xbWrae+/I6h1i
+	 rFLfYcC7Jp7ycwT1ls5ArNpQhdlwWP+RDUYooz5qz8tP2Mi3V5LcBYOW6+tiwMdb4/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798650140;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 Mail-Followup-To:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=+iKC+IHnMYnx7dfJUMYILrym2IVK2J2Rj2JXZAl05qw=;
-	b=L2Kq15vh611PRqtTQWI7AaFwAoJBXVrLNVskj6lfsl843FA5BxYTGxnJPaAP4RhSZidm
-	 qxTVDA0kdTFoDWN08OH5CiQoWhZXcZcy79Ooi/YkjOxY82dDKK64GKgenwxvleEhNhrL6
-	 Qp1TZmTXzlB2NQGoGLhnCuz8YMhoMCo8dGr3i9UfwOEP3w3dRlT0fPzKjXXYvwJakcYRX
-	 OsG5XRYEtBAKwpUldufBDx0bPUyx7ocfkLIjz5Vgq5qUmlAK+N93dk965VWOy8ic+apCi
-	 3yuinqf6w3U2HQtmuBTvmhJ8/JjszSafT1QpK8Ij0xxzQ7l/ZNPoktiQnVSRsuigW8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798650210;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=otor9PxCUotggE4We5fPvbsFvIogOdpLnkUStlbNRZo=;
+	b=rfNHt45I1Fx9cXBUh7tJigDTMW2/EOvxm1sFnli9+H919bLx+DxdREw+W7eTwEh3+alV
+	 xik0wzczuoAwl7O7fP/8HipOLpFwq6rlvbg2O8X6XUA0nMzbpoCM8bb5XGvALUqJVXoUZ
+	 KiVuR6jLVbL74wBFTcVlI8eGMkyfxVdL7cSCm1XFSJeNPl+LpL7Xr+e+9mQa2QPUrSf29
+	 Jcau4e0KxvLTyF3fwXQshp0hsrxuhVYQ0rUwooZZK/lD67QKsna7O2MKXhfzi2WzvAEvJ
+	 kpAKCsgB5SShiQoEZCh9MR/s1ipC46V489U8afAaMPnp2Yi0rZB9NFl5rvPvXuA7J/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XLlXDmFQ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=fastmail.org;
+	spf=pass smtp.mailfrom=fastmail.org;
+	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=X1OmivWr;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=14jhrfYn;
+	arc=none smtp.remote-ip=103.168.172.147
+Received: from fout-a4-smtp.messagingengine.com (fout-a4-smtp.messagingengine.com [103.168.172.147])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2330606A31F;
-	Wed, 30 Dec 2026 17:02:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EAB5606A683
+	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 17:03:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EAB5606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XLlXDmFQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 570A51F000C2;
-	Wed, 30 Dec 2026 17:02:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798650139;
-	bh=+iKC+IHnMYnx7dfJUMYILrym2IVK2J2Rj2JXZAl05qw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=XLlXDmFQYNNHWw13JqesIvHiDPcycjuRjR6vziikApf77myAtnZ4pMBgysWPyAOrr
-	 KtezZ6heYqYdvO1usdiC++G/tfcFJk2ILJ52d9sRxszJ+EKQc7ydo0MZAeHAQJIEcp
-	 qFu4t4m+mCedMxiZ1STKzOcLPSasiNs4lJx51TKvuAwlDn3L2IF5/PBMpNiT8Xrp4o
-	 7XL9BBXzAB7vUqWTxEyQt91LRDN+7L903g6pI35/NVnxLz/2+1tweE8Jm1q+S5S5vo
-	 hmWJEblG65OHKCc7Cltq8aH0YxIBlffix4TGrd+iUwdbcGBFX2FOZXDNalhHFy9Ap6
-	 iOTrfoG+nuIFw==
-Date: Wed, 30 Dec 2026 18:02:11 +0100
-From: Gao Xiang <xiang@kernel.org>
-To: Tao Cui <cui.tao@linux.dev>
-Cc: linux-erofs@lists.ozlabs.org, linux-kernel@vger.kernel.org,
-	Binglei Wang <l3b2w1@gmail.com>, Sheng Yong <shengyong1@xiaomi.com>,
-	Gao Xiang <xiang@kernel.org>, Chao Yu <chao@kernel.org>,
-	Chunhai Guo <guochunhai@vivo.com>,
-	Hongbo Li <hongbohbli@tencent.com>, Jingbo Xu <jefflexu@163.com>,
-	Sandeep Dhavale <dhavale@google.com>, Yue Hu <zbestahu@gmail.com>,
-	stable@vger.kernel.org, Tao Cui <cuitao@kylinos.cn>
-Subject: Re: [PATCH] erofs: account for fsoffset when decompressing
- tailpacked data
-Message-ID: <azU5E-kqnlTqsV9s@MacBookPro.fritz.box>
-Mail-Followup-To: Tao Cui <cui.tao@linux.dev>, linux-erofs@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org, Binglei Wang <l3b2w1@gmail.com>,
-	Sheng Yong <shengyong1@xiaomi.com>, Gao Xiang <xiang@kernel.org>,
-	Chao Yu <chao@kernel.org>, Chunhai Guo <guochunhai@vivo.com>,
-	Hongbo Li <hongbohbli@tencent.com>, Jingbo Xu <jefflexu@163.com>,
-	Sandeep Dhavale <dhavale@google.com>, Yue Hu <zbestahu@gmail.com>,
-	stable@vger.kernel.org, Tao Cui <cuitao@kylinos.cn>
-References: <20261229053924.674324-1-cui.tao@linux.dev>
+	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=X1OmivWr;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=14jhrfYn
+Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
+	by mailfout.phl.internal (Postfix) with ESMTP id 861F0EC03FD
+	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 12:03:28 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-05.internal (MEProxy); Wed, 30 Dec 2026 12:03:28 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.org; h=
+	cc:cc:content-transfer-encoding:content-type:date:date:from:from
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to; s=fm1; t=1798650207; x=1798736607; bh=otor9PxCUotggE4We5fPv
+	bsFvIogOdpLnkUStlbNRZo=; b=X1OmivWrIUJ0gtnwJ/MGEit+PvYn7eCLMzyhN
+	JPDyh7H/WLI+zWajV6YU4Lv70OcwSMP0tUEAcD2Gmk/Fcfd91eQnU3mMbr8UOwY5
+	AleZz+yjJY3tMurvgHZY2hEahbHQeAYh+y1OYwmJUTMo05LDAG9xvFhBmsE+3u19
+	helDiRuore7ajCYx9+CBa+/AvWI0rOtRshEtGY9zH/T3IJfKJ67aMPtzT8s9iEWF
+	2N1wkKUXS6Xbl/4WFFdQx8Du9IeYcMbfRRO/KY2VHfYW7RWAmpcTS60Eo3nFJylX
+	M+XcU6srFZ+HFeQes33r8PFD1o95l1iCF/xBThvcwAS4MUIog==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1798650207; x=1798736607; bh=otor9PxCUotggE4We5fPvbsFvIogOdpLnkU
+	StlbNRZo=; b=14jhrfYnpDstcInXUtX03tDtVr99sDWTFCqwC6OJuKkgdVDX4Fb
+	NTN8FCHqPB8iOIMQUmfbVoe+AESySXWR80Sj2L3auDFYqt8bYdlPXpql1l81YDzI
+	IVDfVLHkUrva0x+fnONVTOkktCgmoY0b7ymcvjnRjeTkPBhzL33Fm6/VbQ8gXiE2
+	2U1xzffdctIV23P1iNKkxW7dUIvq2McHf2XvDaxJTQTLfqMip0OGHSUkXHZFgvFt
+	LGwUGhDh9nvHDfTtRwYErxDj5UCHVwXP3NMiw49bX0NzlF+Sf8wU0ZCy7xXwPScJ
+	WSrq6CwJMSh7t7ZdcvMIJIiCgZDN//H9uRw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=fastmail.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1798650207; d=fastmail.org;
+	mf=PGljYkBmYXN0bWFpbC5vcmc+;
+	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:IiSS6/akmdm1HsGfkiHGqfDKYSXAeVFlkJBOk2hIsaARSVZ
+	9jcgdXlG1xt2WEzrxQlLjsqlMxBJTboXptt0Iq5hPmiUw71f6ETCBRlVRdoUGCvu
+	uc59w+mmhTJ1QvY1oQx7UaZIfrsLDcrIvLt2lyghpS0rwFp8Qi3GMbtn+IndUfWQ
+	HBVlpVm0JsjsXAN7wi32W2LVorQ0XpM1NIwszLw4FhWO/s0/1ieHUSrfosdJ9L4j
+	aX4CFqWCQlZfRL8A80NUb9sgOajLN0cZlcxy7d0Vb8qQQrwGn8Cw18zuBcpOR4f+
+	FDsWlcjfuI7k1/KoTd8BwNyB6cIQiz6ia9T5gMg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=9;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:kcjBUPQJGIh/vJehpdB4IoaUB0RIHmZAfgkcTTtvzX4=:ZeS0c3wcSQMR0dNDAZtGTm9L+JZiRuAdGvKMoqDC3kA=;
+X-ME-Sender: <xms:Xzk1a5JbXod3RC5kV43NJ0wPDCLC-Fl9OL7iM6CHbEf_-FjDkUz7dA>
+    <xme:Xzk1a12Xuf7j8xjZcbfz-XGghbwkRuR090LUZQlSu0i-M_iR3sfVNbgS4r2FLTCHT
+    MPYyq1tUGm9p9jF-GUSAx9kASc9YP8Tn3dfwCg6Tbr4TIbGjCPZlaaO>
+X-ME-Received: <xmr:Xzk1a_7Uc6pd032BON3Fu9q8o6S67bfYM_DTcyoX_CzaN59hGP206gjg94yT0121>
+X-ME-Proxy-Cause: dmFkZTERYzqNzLWuMDS+hi4mEC3a4ISWFB5+iq13cBxQwo2nIRAlOG1P1k6O9huoVmN4rT
+    ug2KY3NZm/O/M4SavQJsSPjgeIT8gdAWL7nQGx8UJUqkmDrrSzddfj1qnJmMgMDD+Q36aR
+    mNtyXM05krbvSXIyd83vsOKh+8rlB5hQ5fJtAxaa002dmGSJyHh9PxX5ADFX9R1K4ij1HV
+    nQuIOsdJ4Y/ANxRNkPv+WfSlnxkSUTJ1v89OOBsl08f7QEnStkZynzVVOJ8hFHx/EmtmVA
+    db+j1zTcHrH6U2tq2M+e/GYmvsPArWSgkG124pq3qNEDXoqerLS+wpesLVhWSnQ6So+FHw
+    44m4L+XEp0y9NHzVCPVZ3Du4L6QKde79Z3UmM6MewBOND84gT7m5umgQPMyIpy+3cd/OO/
+    5EPQUEm/KFtoyulg5RKArcEE5cWA/I41q4AK6WrD9madfVx4a4ujCDEgRO8134HRbvQlzf
+    9wc8blTpkvjG/TPxGm7n9sxiQIb6YobwnmAhQgwGDkBAlB3K+ZaM4B4NFQl1fGBZYI2G7L
+    4j1V3TsnBZBPZf/kVS5ZX5laYjH/Ts/HDPyFudU0Rhb9P0DaO1Ftfl08P6kqtxMG05QFfU
+    1pCr/pidw7EyvvaX5jEnjvIKT7x7RF4sq2nmt/EbnB9b/6KcoNMaWT9gU4Cg
+X-ME-Proxy: <xmx:Xzk1a-9DI5XFDJMykTshgPBlu_mufVxFri1WQwdX4ciWYnTJN2Lhow>
+    <xmx:Xzk1a2UCO4Weff_DjRkgRQQqtC6qHbSbFuRIYh08zzYS4O3Srnlj4g>
+    <xmx:Xzk1axq-yxesKPb4CvTkgaqZKBHcn6wGAbqO8exS19egs2grnB2ZzQ>
+    <xmx:Xzk1awkLEI78TupmX91P5vW38EBf9bv-NZz-BCCKeFcpCI_4OyUwMQ>
+    <xmx:Xzk1a_vi8Oyb7w0kpiHfdXT6dK9HXkhO6GWcQ1A-adzOly628yHg9MpX>
+Feedback-ID: ib53e4b78:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
+ 30 Dec 2026 12:03:26 -0500 (EST)
+From: Ian Bridges <icb@fastmail.org>
+To: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Tom Talpey <tom@talpey.com>,
+	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
+	linux-cifs@vger.kernel.org,
+	Ian Bridges <icb@fastmail.org>,
+	stable@vger.kernel.org
+Subject: [PATCH] ksmbd: fix the position after a read of a named stream
+Date: Wed, 30 Dec 2026 11:03:17 -0600
+Message-ID: <20261230170317.787647-1-icb@fastmail.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -70,33 +125,42 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261229053924.674324-1-cui.tao@linux.dev>
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 29, 2026 at 01:39:24PM +0800, Tao Cui wrote:
-> From: Tao Cui <cuitao@kylinos.cn>
-> 
-> For a tailpacked pcluster, z_erofs_pcluster_begin() calls
-> erofs_bread() to get the page containing the compressed data.
-> While erofs_bread() takes buf->off into account when looking
-> up the page, z_erofs_pcluster_begin() computes the in-page
-> input offset from map->m_pa alone.
-> 
-> On block device mounts with a filesystem block size smaller
-> than PAGE_SIZE and a non-page-aligned fsoffset, this causes
-> the decompressor to read from the wrong offset within the
-> page, which can lead to read failures or incorrect file
-> contents.
-> 
-> Include map->buf.off when computing pageofs_in, as erofs_bread()
-> already does for mapped metadata.
-> 
-> Fixes: c36ec00d7f67 ("erofs: add 'fsoffset' mount option to specify filesystem offset")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Tao Cui <cuitao@kylinos.cn>
+ksmbd keeps the current position of a handle to a named stream in
+fp->stream.pos. A client can query it as CurrentByteOffset, with
+FilePositionInformation or FileAllInformation.
 
-Reviewed-by: Gao Xiang <xiang@kernel.org>
+ksmbd_vfs_stream_read() sets the position to the size of the stream,
+whatever part of it was read. After a read of the first 4 bytes of a stream
+of 10 bytes, the client gets 10 as the position instead of 4.
 
-Thanks,
-Gao Xiang
+The position has to be the offset after the last byte that was read
+(MS-FSA 2.1.5.3). Set it to that, as ksmbd_vfs_read() already does for the
+data of the file.
+
+Fixes: 4ea0bb8aaedf ("ksmbd: handle set/get info file for streamed file")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ian Bridges <icb@fastmail.org>
+---
+ fs/smb/server/vfs.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/fs/smb/server/vfs.c b/fs/smb/server/vfs.c
+index b700bc6d6ee..9fd89bda91d 100644
+--- a/fs/smb/server/vfs.c
++++ b/fs/smb/server/vfs.c
+@@ -313,7 +313,7 @@ static int ksmbd_vfs_stream_read(struct ksmbd_file *fp, char *buf, loff_t *pos,
+ 
+ 	if (v_len - *pos < count)
+ 		count = v_len - *pos;
+-	fp->stream.pos = v_len;
++	fp->stream.pos = *pos + count;
+ 
+ 	memcpy(buf, &stream_buf[*pos], count);
+ 
+
+base-commit: 34b91770e8859bfec71f2363fba7af4b71728a2f
+-- 
+2.47.3
+
