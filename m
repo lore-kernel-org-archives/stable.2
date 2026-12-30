@@ -1,52 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.149.155.132
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.149
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798647309;
-	b=sKBpcQtPE7WZm6T3l2KM6vBTf7aF1gfki4WPz72aGgKhlulkYeulKq+dDsFZfRIeB6Tb
-	 YS0OwjeCAijE3IrzPEed+FoeQLAUbFQg44kafxM4tc1kD0pfYz7MemukwOspuV5EzeVzP
-	 VsKZG9AVEY9KBYT7k1DJ7BqDwZXfdtoizGf/SoSDE9icFb1P5rCev/xzbOglczeOOrXap
-	 RQlUrJTMng2BdV/w2m/eiwHbiaKRCCKdXKNYLbqnjyfeloxRoU5x999WxQGE/nFhho4kp
-	 1HFAAPPZngXE6SE5swjG5oqSL6d88wKZ0mvc+rnX+mT7JnHXceZ2ur8DXGhnI11djqg==
+	t=1798647324;
+	b=Sis1vgKSmjmQ0YCaNPs2Eeb/8HWyAOJPEU/4/Oqd9WNq254q2c4Q4fQLiHg3KdayyQDL
+	 zgzoN94/BxQalLZ6ZlJpz9UP4YAaKtk6btCcBCKT+VQFcdIhAxP2cjZzZ+4IE1Cq66v0u
+	 n9G0bTIA60+bKVn8+ERCLfNsIsbuKXVVeEfd6+jzo4rXbj/zE5FBCgLVfjJHnWahrq18T
+	 bOPqs2bGfxqei1BWlWR8a7hoe3fWPAfg12qfPd9HBbTcbrUyBksn860+gCCgpXLv7/Mo1
+	 FIYDQ5odeb6m5U4PLzFWzkRJXCF21bbLxjtq7Kr8gi8/ftDNyBCbIv3flBiNQqIBBgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798647309;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:Content-Language:To:Cc:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CMAE-Envelope;
-	bh=bmEpzl51iHmUelnBnbr6cXne577d3eKp4WhsTvBYWe0=;
-	b=fmG8HXSvvQeCVfu5hQaDBFfoHqC1goU3H7O9UmlTzcCctVlO6x0PpWIN+T3eDrpYL+1e
-	 L3Xhs1ALg0ZQ5zSEysc5ig5nmvoLIYJisvYt8IcJyHSMW5Qdv/BrOS4JxgM9c1Tgnei0c
-	 c/Ic/C7g2TALXJEz6BU/LCRuhgSoCKsPArDL4rfUnP6VnfBYx4l+SgK/ZOOV+mZxjh4Fs
-	 25Pl9SKuvkmE+c6rXCHIfK9y3uU2awWNbnkACEE/YGPsOIT7yhIVTyV7O1R5UNw6xb99J
-	 1ewjceRV5qDUQCLFODYLx7G3MuwamgFrnxS5PwBllfpgRFz0cYf0/KKZyqVrO4LVuUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798647324;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=qw0v7hZFPRuDrgNG64TJaWGcBXyTRCu+/RAYjEpfUl0=;
+	b=ajiZnQflZZ4qvn8RwAiQTCZk9iRiTo4MaEaCmxlfzyLObn8TG3kWVcY4SMM8+Hg5rS6F
+	 IZKZHx5M2hkjA6gPkKm9LYqGNfgNCJSOT2N6RLnpbD3PgEfOvasFpftaz7AO93Sgj6FLP
+	 RNUuzuHMeMsDZiBf/Gk08CmCEQJjMDblGKN7j+/fqpGiihqXKHgMandR70HJTnlpsGuv/
+	 eR6WkT06JABi/IgPt9nCn5fS2dyF7Mg1/wiN0i4r/uyFk4k8Syw/ongFU9P7pRX6f2sXk
+	 4SdwI43Un3+zWK1uhfQL/9hIKJ+cQPeH7lkWxvhtXsnHO9GpltvVA1siQfTzq/IPVSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=enneenne.com;
-	spf=pass smtp.mailfrom=enneenne.com;
-	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=mMotz4Z9;
-	arc=none smtp.remote-ip=62.149.155.132
-Received: from smtpdh18-1.aruba.it (smtpdh18-1.aruba.it [62.149.155.132])
+	dmarc=pass header.from=fastmail.org;
+	spf=pass smtp.mailfrom=fastmail.org;
+	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=C8NEB2kc;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=IrG02+sa;
+	arc=none smtp.remote-ip=103.168.172.149
+Received: from fout-a6-smtp.messagingengine.com (fout-a6-smtp.messagingengine.com [103.168.172.149])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5438606A691
-	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 16:15:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5438606A691
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=enneenne.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=enneenne.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9851606A683
+	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 16:15:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9851606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=mMotz4Z9
-Received: from [192.168.0.186] ([101.57.122.26])
-	by Aruba SMTP with ESMTPSA
-	id iwKExeYmvFYYXiwKExj2Tx; Wed, 30 Dec 2026 17:14:55 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
-	t=1798647295; bh=K9g0UzYxk3QxqPBPDlwoTRtGdR+UdskruK2uy428xu0=;
-	h=Date:MIME-Version:Subject:To:From:Content-Type;
-	b=mMotz4Z9w67SziLxL3WcYQUu/ep0tyVOvrWH45HZCI9Itj9Tp2BHcEFkwnQXMoP12
-	 dJ8egn4LUEPh6XFd6UbLw78xNEzzjwEfGn/Iu5cxz7AdsAxo6w9aM2gqzx06V6qvTf
-	 rGakINPZaxYoh8W6jOCtkeIiv23Ub2NmN6tDN11F31ysGBT1QjWmKTkS2YSSi2j6cC
-	 GFGP/mqCr3Zc91CtVObi8wc1qyt3kpqgmaiA161fvvGIUs7at2o/bUWNN8kcyhm8FZ
-	 dmU20io/rHuSqhne+/EsRJ9R1FrmUsoI5Xs2R0zopwDqsmAP6Gm1Y2qgBrq1ANRZWY
-	 eh8UCdaDzS+HQ==
-Message-ID: <0ff02e3c-4356-44b6-9c32-73da8276bfbe@enneenne.com>
-Date: Wed, 30 Dec 2026 17:14:53 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=C8NEB2kc;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=IrG02+sa
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfout.phl.internal (Postfix) with ESMTP id 03DA6EC0482
+	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 11:15:23 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-10.internal (MEProxy); Wed, 30 Dec 2026 11:15:23 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.org; h=
+	cc:cc:content-transfer-encoding:content-type:date:date:from:from
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to; s=fm1; t=1798647322; x=1798733722; bh=qw0v7hZFPRuDrgNG64TJa
+	WGcBXyTRCu+/RAYjEpfUl0=; b=C8NEB2kcEcIRculrnfe2JzkkctAROyYpZu6mg
+	OZYlDhFm2sYAaDtKtRo179TGKVFQ0mWyLFoYh0arhe8SKSeo5CsTnYcaF42omACm
+	Ec4rFHYuK66SWUfgeXLbM/0P6up+17kCA5ltzAtEERZF5gVCnEEI/i8cL2aBWu3d
+	lCgE9TREHnnEwRZ2/wrZ/tM7jmpIR1JeGNJ2WKWttYOj7WM7EF7BcjV1UKV4n39u
+	dYhRpVlzpkzIDYoGTJLgotW4bYUzr2iyg1iKx6InL5AedmRE5wI/PRrqbw/et6LC
+	ktjrFwUHyqmAehnk5diMWcKF8xmORnOsRq/Whs75ABSpnLN1A==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1798647322; x=1798733722; bh=qw0v7hZFPRuDrgNG64TJaWGcBXyTRCu+/RA
+	YjEpfUl0=; b=IrG02+sasA9rNrDKQkehhJAg0NQZxgbhVMPXOzGZEofXXQlG8ol
+	vlniXXaxxr2WP0TgJZp2miKCABy2zeBD93BNAiv/6cmXxIu3rwMLW2q5Y41utAGp
+	fqre23Ax+VGMbAFSMloAQNtkNU9O80lOtOLHpVfKQquoTqkRUJbGQmh5yw0ncwk2
+	dM0BQVAngM4EkWYmU8E+QFVJNaco1FhIb+hkmMDomyXZuP8C8zUjzlLdaUuNsGr8
+	i0QwK1c7dadatnsLR/TAJwIcCqFnym7d5a+5KI0Wiq6XVl2URvj3oPdE1MNe5CrC
+	I++6BkQrFGqPve4l3oPHRGYMJQQUN3bEPGw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=fastmail.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1798647322; d=fastmail.org;
+	mf=PGljYkBmYXN0bWFpbC5vcmc+;
+	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:Dvr7P3yFCL7T5+6j5sAg55wnnmx92MTswzEiC4SvAzt03NC
+	HpJQUw8wUA0sNfRFjp9I2wxri7H05vtqWjOfk8THwdSvCVbZ7x7JduVQR1/xCNVj
+	yPquvn1DoUZx+gxDtua2huKMuWiE1RAjT5XRmQ8TErNQpuLyQtAxmTmgn2knnv5y
+	P77g4snVVpEmre6bPc5uP4thHe17ONtc0YPmaIG/meKB8baVPjHu62yIeR2NXmA/
+	TdQ7fzAQxyB1fMX6FG7hy89MdEO0BIevsmZNTUETBI27veFFa+x+44WIw5c6IxEQ
+	jB06FzfV0vMOm0KQx8Zp3XeqE7fFCa6bbMgmyLw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=9;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:ovxlJnavHDNFfQ0E7iW9vWZfXmCSE6QiFlfTpCXqaQc=:OgvtWJBivxN8nPy8WHyC+jDXCS0HUfcY0d+SDR/r0Kw=;
+X-ME-Sender: <xms:GS41a7iCXxkF2y_reeGiwveRgY3o9XzbARuuu5hhECI2xaAitBlKgw>
+    <xme:GS41a4tmaz0KO_cUuyAGdmE9nO56PBoyFQGVvJT7uxKoQBT9BLwRcHOjhkW-Sve3_
+    SWDybhGzjaIWXyOiUWp5KcQUDD0L48-TTt-o49dRhkJTycWehLnHw6M>
+X-ME-Received: <xmr:GS41a5RftP5Ifh9D25tQ0DXRVArYCR61RRWoVLuy6TolQRjovyPJ9ilizkGFALZU>
+X-ME-Proxy-Cause: dmFkZTEknIHnuYPB1Eu4a4+JVYXxfqeYwXnnHw2f0RQu9ZEhnCdH+4st/x2pxKgGEEiyoO
+    lbm3xWG5kWKlaHjaZaBX/l5QNjnN8/J3Tcyx1+Vcd8pfrHC1D/bG2++MiDuYtkOXPzwD+u
+    fxT6kS/QmIWHl+wVzbFs9+tR3/hb6X6yat9+fJrcRScPAsHxLXoKCz7y6InXPjbmcrbVPm
+    4+vDzcY2rVVC8xmNbnyQm1UnEOPjHfllkr+xHp4SLru1qvQ6CdgEKP4nSKwWpgyvhUSLe6
+    C9qgMB4Qs9/PKJDudoUlhAicLyK8RTwMNc3cQV7D0tB4m5fsZGBs8UyxNxVHwgxdxvNKT/
+    L/K9L9VbD1g4uD/BCZTScR5TKAR9JdEDnCgQiW3muh2vILvpeJfu7c4DXr8S5Ml3W2OEWb
+    ftRiCZn9UFIOULZJSQHSe/iFiDWJGV7PiSLlh2x9dVH/VGQDUmJn3RHApU6B0US/Y59BMA
+    ts5RcJwYmjFpUWwL/N1oImsAg/5cpWNCwAcGkzELWD1kJT17f3AgR9Mq/5W2EXerjtZ4RV
+    AHj6NoAhmC4f8gafvuuOyhhk8F21IpjEmUaB/diFePyBoSlbJdti5/sOCcbNxp2MQxbPZL
+    iUOo14bQyoXzeoGDCyJkaT2hKxcQhhnduHVUNOLoAGTJGJeyk5v15TTJ78wg
+X-ME-Proxy: <xmx:GS41a80JaUdgxVeqYJPu5iYPgP3psoQGypVuVjcx6CAsPowxfvrFRQ>
+    <xmx:GS41a-u1XQn5qTSi5KcQR6t1oYR0Q_Re5H5Yno0jaHpQV1ryPPXg2g>
+    <xmx:GS41ayiSZDtLRfxCWRR1DrOIFz6IOWPbpA-F3pWOTAGRKlZDe8YCnA>
+    <xmx:GS41a__ojqVxL0g7GG35aulg-DrKu2i1Y2pQw6IKo0Hkwd-6BVkJcw>
+    <xmx:Gi41aylu7EzcJUiI-_VQa0KXP0NL27_IDHGihFTFVKwMQtvDBo8l-OQ4>
+Feedback-ID: ib53e4b78:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
+ 30 Dec 2026 11:15:20 -0500 (EST)
+From: Ian Bridges <icb@fastmail.org>
+To: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Tom Talpey <tom@talpey.com>,
+	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
+	linux-cifs@vger.kernel.org,
+	Ian Bridges <icb@fastmail.org>,
+	stable@vger.kernel.org
+Subject: [PATCH] ksmbd: honour write-through for a named stream
+Date: Wed, 30 Dec 2026 10:15:08 -0600
+Message-ID: <20261230161508.774554-1-icb@fastmail.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -56,55 +125,51 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/5] pps: generators: serialize sysfs callbacks with
- ioctls
-Content-Language: en-US
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Cc: KhaiWenTan <khai.wen.tan@linux.intel.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Thomas Gleixner <tglx@kernel.org>, david.zage@intel.com,
- weifeng.voon@intel.com, hong.aun.looi@intel.com,
- christopher.s.hall@intel.com, khai.wen.tan@intel.com,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261224170008.2261788-1-khai.wen.tan@linux.intel.com>
- <20261224170008.2261788-2-khai.wen.tan@linux.intel.com>
- <74a95ff6-5d89-4891-8f3c-2dfecc13c814@enneenne.com>
- <azO8CBiDVqaY47rP@ashevche-desk.local>
-From: Rodolfo Giometti <giometti@enneenne.com>
-In-Reply-To: <azO8CBiDVqaY47rP@ashevche-desk.local>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-CMAE-Envelope: MS4xfKSxAE3wsY5ERuHW3rgV+mIiNfHqWZdRCGPZQPYyUKGbhiQCbN3naM3fw6prEAVxtbC9cL5D46cveKhiN9Kt3cOE5i5wm1fc3MYZipyucP61dNBkZJ2o
- uSaVvPW1KFXWQ2sFgK/+HECjAcAdMjilGpQoslaAMHf1cnOBWTrZLxiwQDPwIPW/9RvVPyaNUWDYwGu6L2whnXpCj2J36HQ6smxQJk8HdZKWlEvVA9vhgRde
- X4wCF5WZolTzYyzb44Ec8DbWWbr+5+qzOSidj9xEEI/1O4ETM4X5HTkxr8SnILO7rsHlLl3KejNcBu/k+ZKn2Hhb7mzmd1OFNIB9a9gm7GrsDo5U3R8BBCMz
- /i5IckWQuvXsV7R9J86/OkD1e93aN9yVmkQ2DgQ+G1/6JntbXniGgCeHzKAZdjJArFPBhs1izxI6+qO8n/S+e0Pz1+P+iCjRt3DzxTj3WtTMZezYRWuuV+W1
- zynUpiZsn01na07qznVAyuC2RnkLCa1E4SM8CeLcEt08beOQON5q3yPX3mdhrJVmtR/MlXcTaDNrDJxz5wkNe4mD5gI5EtMX9UzsBA==
+Content-Transfer-Encoding: 8bit
 
-On 29/12/2026 14:56, Andy Shevchenko wrote:
-> On Tue, Dec 29, 2026 at 01:16:00PM +0100, Rodolfo Giometti wrote:
->> On 24/12/2026 17:59, KhaiWenTan wrote:
->>> +	mutex_lock(&pps_gen->info_lock);
->>>  	ret = pps_gen->info->enable(pps_gen, status);
->>> +	if (!ret)
->>> +		pps_gen->enabled = status;
->>> +	mutex_unlock(&pps_gen->info_lock);
->>>  	if (ret)
->>>  		return ret;
->>> -	pps_gen->enabled = status;
->>
->> Can you use scoped_guard() here, as PPS_GEN_SETENABLE does?
-> 
-> Why not guard()()?
+A write to a named stream ignores SMB2_WRITEFLAG_WRITE_THROUGH. The data
+can be lost in a crash after the client was told that it is on the disk.
 
-It's the same to me, guard() is fine too.
+A stream is stored in an xattr, so its data is part of the metadata of the
+file. Sync that, but not the data of the file itself, which the client did
+not write. If the sync fails, so does the write. Directories of file
+systems that have no fsync for them are not synced.
 
-Ciao,
+Fixes: f44158485826 ("cifsd: add file operations")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ian Bridges <icb@fastmail.org>
+---
+ fs/smb/server/vfs.c | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
-Rodolfo
+diff --git a/fs/smb/server/vfs.c b/fs/smb/server/vfs.c
+index b700bc6d6ee..b99c62526d2 100644
+--- a/fs/smb/server/vfs.c
++++ b/fs/smb/server/vfs.c
+@@ -583,8 +583,19 @@ int ksmbd_vfs_write(struct ksmbd_work *work, struct ksmbd_file *fp,
+ 
+ 	if (ksmbd_stream_fd(fp)) {
+ 		err = ksmbd_vfs_stream_write(fp, buf, pos, count);
+-		if (!err)
+-			*written = count;
++		if (err)
++			goto out;
++		*written = count;
++		/*
++		 * The stream is part of the metadata, do not wait for all data
++		 * of the file. Some file systems have no fsync for a directory.
++		 */
++		if (sync && filp->f_op->fsync) {
++			err = vfs_fsync_range(filp, 0, 0, 0);
++			if (err < 0)
++				pr_err("fsync failed for filename = %pD, err = %d\n",
++				       filp, err);
++		}
+ 		goto out;
+ 	}
+ 
 
+base-commit: 34b91770e8859bfec71f2363fba7af4b71728a2f
 -- 
-GNU/Linux Solutions                  e-mail: giometti@enneenne.com
-Linux Device Driver                          giometti@linux.it
-Embedded Systems                     phone:  +39 349 2432127
-UNIX programming
+2.47.3
+
