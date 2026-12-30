@@ -1,97 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798637863;
-	b=Qyytopx4rtep2J4UAqGNrQAa21KMFqgVOkSbbNo9agb6txlukuHxlAD5BT0coZe0EtNm
-	 shFsg+NBr6sBWXFgQs/vObBx4m9Q1P1h2sNZdoaTFrLEXIUTMNwe0UJzho26yOTh7CWpb
-	 B+fnvwGINZIuAzWIJBzK/Bo8rkYnwwHCLuMaCMfB2w+3GepY9jGvBvEVWijgIZZVXaGRb
-	 vQTEb4e5IFi7CPSOrSWKSxq2SVpitzxyb25XoNyxWpEBwBGDonxYke8CMGGDFgY8/N/ji
-	 lZuhWbKPHtw0SR1RULLATxh+rn8zhkmNdWXgXEjpLy6cLzyR+mpq99vjkR1VaviHcvw==
+	t=1798638076;
+	b=m/+sYwjK0KQ57My9j91SiTjVe7PUCbxkMPHkbONS0y7LXqkeQQR/OTHaGmWDyOZfBv9Q
+	 N4dtEOanj12KvrfpwS3SWxpoRdtZkasY14TXoUdWK/D8Q0sQcp6f0A4L4wjXJ3v/1qQjk
+	 +GBHN9WNKASn1ISzjiER6hgXDZtNH97JhqwlSIe7oIB6dv7EcxmrOtFO55XeqzMDK5z4d
+	 zXr99dbZMlA7fbxYvT/GcER4GnBzA2FllHAoMDzzluaHkSLPdfFmiRm48jbwX1AWSM9vk
+	 OEcBoaS38gRGSE2CBZsV8t0OGXUywRyQC72yI3ydL2phVcE1H2IHMUuD2RiPhtn0m/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798637863;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798638076;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=x72gdE1Xj+O4H4CE9t/4o3VP3HBGCpU1FAxEMaU9Ado=;
-	b=wTbO5CJSDLH2ekON9kLVyjtgKUlFKw0+X770nvZALZfYWaCcw3554wAbDiA+eHRQwyE+
-	 SzHqLov7Jgq9b9WNmxMZdUGBKRePJxZznfh1Z/XbLcX48gzCMp/wP0gsPju1yk2En/JdC
-	 ZuTlmjgclVkQ5fB2M68BqcHLLvR4MqTPI9lIxUP56HIXOJvxysrSrvdY5PoacxUHPSBFW
-	 AVdzlbKsaotU0efrPLtRuvrTLhxelJJ/qIje2gwyAkebHCQnJ/N4ECppSOPEFZPIjKDZR
-	 EzQ3zDfgi3q1XccimtyThBaWJprgW49LDbCm08tBYtJkk6JsFXautDAp82RRoY9tyRw==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=kufbXot+/hvp1CYWndwAJKAMWJUhZ9NjPtEFWyl9qFw=;
+	b=Fh9WDMlgrxXzvh5MMgH1SrTxO2arFRMJd5yCQHqs4CvAdXbihlpoo6zLhpoMULwgyLcl
+	 vyySwKASSLRj6slI8u7PGx2z1bmJHpiyHpBM9bJRrElNO056IYjfp6oHxqAM4bOiXkaAn
+	 sY6TlEPrS0PXX/mD9P59Ousa6m5M+RSf8lcwq0+ZOJrnsNfYxt66ivyAgOf2+iqrS2ZSY
+	 wEtwnQj/gsdmuLciyDognz6GevIO2EVnEve9Hu4YQCOMgZ6O0gSPAZSCM0mpNmplmy8sj
+	 Lr7yDaZowTRJxA139sKf27r8KgJkU80GNmA0VCs3cLQtAA7NOq9X8NE9ABeGqfy9cdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=UG4YrdVN;
-	arc=none smtp.remote-ip=74.125.82.41
-Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mzwDOBK5;
+	arc=none smtp.remote-ip=74.125.227.135
+Received: from mail-pj2-f7.google.com (mail-pj2-f7.google.com [74.125.227.135])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90412606A31F
-	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 13:37:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90412606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 375C8606A682
+	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 13:41:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 375C8606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=UG4YrdVN
-Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1d46385cc95so4552852c88.0
-        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 05:37:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mzwDOBK5
+Received: by mail-pj2-f7.google.com with SMTP id 98e67ed59e1d1-3bb70a29d57so6087380a91.0
+        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 05:41:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1798637863; x=1799242663; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=x72gdE1Xj+O4H4CE9t/4o3VP3HBGCpU1FAxEMaU9Ado=;
-        b=UG4YrdVNmU8Grhao40YLYTTWSnbo7znbN6ZIixiTBr7t8T/XVzMH7bOx6zwVvErEu2
-         itKUiwmWWJVFIxvYC5FJ5bc16lebnYOM247Ila4zuOlcbRA7fQVaQU4KkjiG5pPZrN6k
-         shKZEP1AuINlVXmKeV4qLTkMFaIbJ6WbYmulDdOIwOOi3TBQVMpodlpyT6SUfowUl8D0
-         4Ly0I1LIwCl+urwokMaWYoDNziPJFx43I4XTI1NVeio6gEPPEn8gHkua94M3HMLn7Iw/
-         SWxSkPndvMtWjmy/hPpd9gNbHEKE62E5Xv0F/rHh6FoOCN+GPULELR5Kabaw/jjUsLYF
-         lauA==
+        d=gmail.com; s=20260707; t=1798638075; x=1799242875; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=kufbXot+/hvp1CYWndwAJKAMWJUhZ9NjPtEFWyl9qFw=;
+        b=mzwDOBK5TO/cYBJmRaQUHxx0UwYMduLCgZgeh7yIYY4InEmiTolcQB/4tePvvoP1KP
+         LELrMqHGmq7JyL3PDE1x9NXyjW+DxLKiJl63gjjzwrzsL2OqO+omodhlszh5gI8y8xT0
+         KADk0haY9ZJu16SQGkCqd52ybRuHvTm0QKmgSHGw3U7fS4iSZ0N06GyzaTbTcACT2jWj
+         hIHOYvgAQ+xOpfJ1fWK5YkJFLFz3C5GPq4zIk2mq9RCtPCCK4+2yhF+JCYKJzXMh+hc7
+         Bi8OHlvsUdyRTxrTUQStugzEVbnxt2erOM14NhPsxdAm8RAzoiMyir46k0O1shDT+Lic
+         d+FA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798637863; x=1799242663;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=x72gdE1Xj+O4H4CE9t/4o3VP3HBGCpU1FAxEMaU9Ado=;
-        b=m9E5EhcWjJtxhOBdrUVDNmzj9Txo5oieDGwupteKhsFVxbC3L+SnXrT28RkZsrfJt9
-         xmMWgq5nlUDPfmaaJcI8uOwne2kwZPvAQ3IDm+HzvoFXehFyK0eKHH5RjAlgL95w0AXp
-         Px1YxTDxnO1p7Aw3d2jCuyGUsAyFtzSpwNizuxrcU7Y9PNvdEduttRB7mEu53ALHEz/2
-         QR57MmF5aObtz5vxFIhSTVTLEJIn508tFB6ml4bT0+TRrs7ZnPFaZeT+TXsTPzFSj4Af
-         nF64HGKr4yMN+N6UIaTBVTvcpNmnAkGHGDjhTB/OzHuHJyzxGmqPJ5q6omQGOanfYWlT
-         FGiA==
-X-Forwarded-Encrypted: i=1; AL+hErFh6Bbj38xFA+7Qh8GyOZlyjtYtj2GUR3jouD6wx8d45mw8gdcPX8yM6gYDyQ4DvT30c8b4iaM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFUcqN1PSVjNXXzuV5ZMZsFp63nxBljHhDy2jBfWOgsG9qlL91A
-	dg1sy5HdI2NWVvr7DrV3yb4yXSNWeiFRCC91/zR3/X2ob5ikuzgWAAP+JoAjnNyGJI5tFKxbxDE
-	vPyQ+k4g=
-X-Gm-Gg: AZFdTZfgKCwqLLolQQDcrkpg38dDgoRRDo6HEy88TZxuPDzgyT76WMBIQw7A8OBt6he
-	9jLS0RxsDkVhlczAEIbJLjKD37NGB0noWgWSk8fQUQEST4Zivaod6MGB+7rGp7hW/bDq/8AhAH6
-	0XjVM1B2vzVMWr1n5NdPLKs7K1fqUdappHhhnNEVIGZFWeC0Zcktah/nVPyuqg0gEX6uIpMXvKL
-	Ua8AueVpMh8dUG2jANGRA2fS0/DNxZBVNYxUZ8C5zq+2CWhoke9SUTaAH4RPpc0FCq7M/2ttq1L
-	Am1ncGpAq/kGqZDApGBTTkVOnBWNpuar5W5iflqOnlEEYStZPQoY+mfmvv78tvA5rwouAyOTQcO
-	CInXvnVcP/aMQ3TtUqv1HXtIdul8GzH4lDiyMLnf8kl5Bg0td/6HIxtXBkfddgW2oJ7619zWyyX
-	7E77nrsFpMrdnGBHwXPApaTmS9tdk4K0ixNSVGLj11qZHd29LFJOsli+XHH4tU7PrEXS/cJFt6p
-	aUtekQz2ojJ+Z8Y9CTHxzsgxwe2tmGVsc+ueESKcY88g4VptW0vZPN97g0/jMqY45fqKZMJN8a2
-	98okQlOZFM7ez9shX7Fu9V9lzHO739znQIMWYd/t/R3JrkNo4lPQBV3EQhXNJF0+xKEeaDGyi3M
-	PnPof10Jz1k20GcRxj7Ha34EVi1DxI5OvwPg93fNX5k011q0EIAT6/u2g6H9IyHm9Sx5lVPMd
-X-Received: by 2002:a05:701a:8152:10b0:1b6:aa23:a37c with SMTP id a92af1059eb24-1c9b3738800mr27609521c88.3.1798637862753;
-        Wed, 30 Dec 2026 05:37:42 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c16074af22sm98735641c88.14.2026.12.30.05.37.42
+        d=1e100.net; s=20260707; t=1798638075; x=1799242875;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kufbXot+/hvp1CYWndwAJKAMWJUhZ9NjPtEFWyl9qFw=;
+        b=QUbj4oC1BTZA/JXd+5qb6yTQ6OiphxRexMiqFUlKCgf6UaUTt3XKvAGJPOrBJ6luSe
+         qr/qTNi5pz8zxxMVETiwunvvMk6gtgt9P/lU8I8f/FvUODUu8XymAEAqAOa41e1nQbTA
+         Ltbpimjk/kyS+NA7ZZ+gNkRNGdbhgBC/WMJYXTvrzUgxo5kf+R4ZNUuVu8NXBBeQ9J5c
+         /CVh725mLnC31fT82KCetW0/SeYaBLrG9RIzc9buWIecLu15xlSWBQnVcRt2ORBF7KxY
+         Rfpk/F8umNJ8jeCjB80v6vFiZy9ZGjjVy5PASQCW7P7v40928qtexdBDXqYOJ4vSQucY
+         8TXQ==
+X-Forwarded-Encrypted: i=1; AL+hErEwWZzpOeBP3SprHybbPWoIVsmYwU4y5kNq+YTD2Ch8347X3xsFiW2yh7UW8QLZsr/Om4XH0AA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE1Pab4p95uhvz/906xU2vsvjjvjXsO2qNTj4/KIDpFn/sGA5rH
+	sKAe+ondhv3OMFlUot/qZoXIyDI8zRJuqOfT/h3Ls2EZJ8PNv8fKkCdS
+X-Gm-Gg: AZFdTZedVKh6H+c7CyHsGhp+cVibNjfMrtXJXDFy1aFbwtliM8ZpIdW3XTxLM+xOzAp
+	ui8hpj0RT452PduP5Hi0HUryis1msxnibWuLQkQ7xZQXYZKR8FBWNMSBxj/UiEhs4/P9gjXsvUO
+	gD0w0HoQKaC08qBGZ+1eFh6Nj4BInG5Ukizgc/E1k6tLITBYSVKTbAFfcU5IMSXYxG5Rf2074An
+	9Mj5BCj1Zilfh10j09vWQlutq0gzvzBnQ+a/rOjAhNefkFih3G7LWls6x8aeNsKAeXyPXvatYmb
+	yKhK0I2F6Ju7KVL3LuKdxuVHcjzOrS8mcZ2D6rpOwF689B8Zu1VTbVZieak1VZ6wPmadm/XTjmk
+	NPHiO9+Db7VPRXsAvhlbGG3YaqYoIT4KWspUJwrriHNJfS+g+/vb+vzwDpny5lGSaLH0KVfM2jf
+	1oVevw9FR/wiGHzZL3Bw7MjGB50+bSztNld7wkuFZC6Ho9ViflDjCwxnDBlOIN4zakBo8/JOuSg
+	mX9HtzQEYg80oCCkeRZxIvDSFk4xEUdBTz/twWexWHFA7px+QM/Rro4s2wkUBeMz8lCjIZlkzJZ
+	Q38lNaEbaP4j5pgtIQl3r4bfXaMKTCrkM6HyzIyixOifcPfbttHXl4Flnlw=
+X-Received: by 2002:a17:90b:4c10:b0:3b5:cef6:12b5 with SMTP id 98e67ed59e1d1-3bbbb8e2bf4mr20103662a91.66.1798638075218;
+        Wed, 30 Dec 2026 05:41:15 -0800 (PST)
+Received: from amax.cluster.local ([115.233.223.43])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc23208203sm31810642a91.15.2026.12.30.05.41.11
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 05:37:42 -0800 (PST)
-From: Jens Axboe <axboe@kernel.dk>
-To: Bin Luo <luob87709@gmail.com>
-Cc: Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>, 
- Christoph Hellwig <hch@lst.de>, linux-block@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <179828246311.375.7896022133591245275.null-blk-lbs-oob-v2@b4>
-References: <179828246311.375.7896022133591245275.null-blk-lbs-oob-v2@b4>
-Subject: Re: [PATCH v2] null_blk: clamp cache flush and discard chunks to
- PAGE_SIZE
-Message-Id: <179863786193.30787.3263716314845426966.b4-ty@b4>
-Date: Wed, 30 Dec 2026 06:37:41 -0700
+        Wed, 30 Dec 2026 05:41:14 -0800 (PST)
+From: l1za0.sec@gmail.com
+To: john.johansen@canonical.com
+Cc: georgia.garcia@canonical.com,
+	paul@paul-moore.com,
+	jmorris@namei.org,
+	serge@hallyn.com,
+	apparmor@lists.ubuntu.com,
+	linux-security-module@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Haocheng Yu <l1za0.sec@gmail.com>,
+	Yihe Zhang <l1zao@zju.edu.cn>,
+	stable@vger.kernel.org
+Subject: [PATCH] apparmor: release replaced peer_lastupdate labels
+Date: Wed, 30 Dec 2026 21:41:02 +0800
+Message-Id: <20261230134102.113967-1-l1za0.sec@gmail.com>
+X-Mailer: git-send-email 2.30.2
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -101,30 +102,1083 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.15.2
+Content-Transfer-Encoding: 8bit
 
-On Sat, 26 Dec 2026 18:50:35 +0800, Bin Luo wrote:
-> Each page tracked in a memory-backed null_blk device's cache and data
-> xarrays is a single order-0 page (PAGE_SIZE). Since commit 47dd67532303
-> ("block/bdev: lift block size restrictions to 64k") allows logical block
-> sizes up to 64K when CONFIG_TRANSPARENT_HUGEPAGE is enabled, dev->blocksize
-> can exceed PAGE_SIZE.
-> 
-> While copy_to_nullb() and copy_from_nullb() clamp each chunk to PAGE_SIZE
-> via null_block_span(), two paths still assume dev->blocksize <= PAGE_SIZE:
-> 
-> [...]
+From: Haocheng Yu <l1za0.sec@gmail.com>
 
-Applied to block-7.5, thanks!
+peer_lastupdate owns a label reference. Both replacement paths take
+a new reference but lose the old one. Save and release the previous
+label under the socket lock when publishing the replacement.
 
-[1/1] null_blk: clamp cache flush and discard chunks to PAGE_SIZE
-      commit: 29979962f7b2a6cfeb7bcfc13f2b9cadbc8d8b88
+Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
+Fixes: 6d25e7b47616 ("apparmor: fix refcount leak when updating the sk_ctx")
+Cc: stable@vger.kernel.org
+Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
+---
+Testing:
+Validated on Linux 7.4.0-rc7 at commit
+9e74372f2d5d53703018ea93805f0f3315399193 in a QEMU TCG x86_64 guest
+(q35, 1 GiB, 2 vCPUs, no disk or network device). The kernel configuration
+enables AppArmor, SECURITYFS, KPROBES, KPROBE_EVENTS, KALLSYMS_ALL, DEBUG_FS,
+TRACING, FTRACE, FUNCTION_TRACER, DYNAMIC_FTRACE and DEVTMPFS. No KASAN,
+KCSAN, lockdep or panic_on_warn is enabled.
 
-Best regards,
+The reproducer uses observational kprobes only. It stacks ap_p0 on ap_base,
+creates one AF_UNIX stream socketpair, and has a child switch to fresh
+ap_p1..ap_p6 profiles while the parent switches to fresh ap_p7..ap_p12
+profiles before each read. The changing reader label defeats the cached
+file and unix revalidation shortcuts, so update_sk_ctx() is reached on each
+round. After the confined worker exits and closes the socket, a second,
+changed revision of the same policy is loaded. This marks the old labels
+stale, removes them from the label set and redirects their proxies. The
+trace snapshots the aa_label_alloc() return addresses still allocated at
+that point, then matches kfree() arguments after the refresh and an RCU wait.
+
+Five fresh baseline boots: each has 13 old labels active at the refresh
+snapshot, with 10 still allocated after the refresh. Ten fresh boots with
+this patch: each has the same 13 old labels at the snapshot and 0 remaining
+afterwards (all 13 are observed freed). Every run reaches aa_unix_file_perm()
+14 times; the six profile changes, six writes and six reads all succeed.
+All 15 runs exit QEMU with status 0 and contain no BUG, WARNING, Oops,
+panic or call trace. Summary: before, 5/5 runs leave 10 old labels
+unreclaimed; after, 0/10 runs leave any.
+
+This is an instrumented-fault result based on label reclamation after all
+legitimate task, socket and file references are gone; it is not a native
+crash or a sanitizer report. The fixed sequence exercises the old == plabel
+replacement branch; the old-is-a-subset branch was not reached by this
+reproducer.
+
+ security/apparmor/af_unix.c | 6 ++++--
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/security/apparmor/af_unix.c b/security/apparmor/af_unix.c
+--- a/security/apparmor/af_unix.c
++++ b/security/apparmor/af_unix.c
+@@ -652,7 +652,7 @@
+ static void update_sk_ctx(struct sock *sk, struct aa_label *label,
+ 			  struct aa_label *plabel)
+ {
+-	struct aa_label *l, *old;
++	struct aa_label *l, *old, *old_lu;
+ 	struct aa_sk_ctx *ctx = aa_sock(sk);
+ 	bool update_sk;
+ 
+@@ -679,12 +679,16 @@
+ 	if (plabel && rcu_access_pointer(ctx->peer_lastupdate) != plabel) {
+ 		old = rcu_dereference_protected(ctx->peer, lockdep_is_held(&unix_sk(sk)->lock));
+ 
++		old_lu = rcu_dereference_protected(ctx->peer_lastupdate,
++						   lockdep_is_held(&unix_sk(sk)->lock));
+ 		if (old == plabel) {
+ 			rcu_assign_pointer(ctx->peer_lastupdate,
+ 					   aa_get_label(plabel));
++			aa_put_label(old_lu);
+ 		} else if (!old || aa_label_is_subset(plabel, old)) {
+ 			rcu_assign_pointer(ctx->peer_lastupdate,
+ 					   aa_get_label(plabel));
++			aa_put_label(old_lu);
+ 			rcu_assign_pointer(ctx->peer, aa_get_label(plabel));
+ 			aa_put_label(old);
+ 		} /* else race or a subset - don't update */
+
+base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
 -- 
-Jens Axboe
+2.43.0
 
+===== af_unix_ref_probe.c =====
 
+#define _GNU_SOURCE
+#include <errno.h>
+#include <fcntl.h>
+#include <stdarg.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/mount.h>
+#include <sys/mman.h>
+#include <sys/reboot.h>
+#include <sys/socket.h>
+#include <sys/stat.h>
+#ifdef DIAG_MODULE
+#include <sys/syscall.h>
+#endif
+#include <sys/types.h>
+#include <sys/utsname.h>
+#include <sys/wait.h>
+#include <time.h>
+#include <unistd.h>
 
+#ifndef N_PROFILES
+#define N_PROFILES 6
+#endif
+#ifndef CLEANUP_SECONDS
+#define CLEANUP_SECONDS 3
+#endif
+#define TRACE_ROOT "/sys/kernel/tracing"
+#define AA_ROOT "/sys/kernel/security/apparmor"
+
+static int marker_fd = -1;
+
+static void say(const char *format, ...)
+{
+	char buffer[16384];
+	va_list args;
+	int length;
+
+	va_start(args, format);
+	length = vsnprintf(buffer, sizeof(buffer), format, args);
+	va_end(args);
+	if (length > 0) {
+		if (length >= (int)sizeof(buffer))
+			length = sizeof(buffer) - 1;
+		(void)write(STDOUT_FILENO, buffer, (size_t)length);
+	}
+}
+
+static void marker(const char *format, ...)
+{
+	char buffer[512];
+	va_list args;
+	int length;
+
+	va_start(args, format);
+	length = vsnprintf(buffer, sizeof(buffer), format, args);
+	va_end(args);
+	if (length > 0 && marker_fd >= 0)
+		(void)write(marker_fd, buffer, (size_t)length);
+}
+
+static int write_all(int fd, const void *data, size_t size)
+{
+	const char *p = data;
+
+	while (size) {
+		ssize_t n = write(fd, p, size);
+
+		if (n < 0) {
+			if (errno == EINTR)
+				continue;
+			return -1;
+		}
+		p += n;
+		size -= (size_t)n;
+	}
+	return 0;
+}
+
+static int write_file(const char *path, const void *data, size_t size,
+		      int truncate)
+{
+	int flags = O_WRONLY | O_CLOEXEC;
+	int fd;
+	int rc;
+	int saved;
+
+	if (truncate)
+		flags |= O_TRUNC;
+	fd = open(path, flags);
+	if (fd < 0)
+		return -1;
+	rc = write_all(fd, data, size);
+	saved = errno;
+	close(fd);
+	errno = saved;
+	return rc;
+}
+
+static int write_text(const char *path, const char *text, int truncate)
+{
+	return write_file(path, text, strlen(text), truncate);
+}
+
+static int append_text(const char *path, const char *text)
+{
+	int fd = open(path, O_WRONLY | O_APPEND | O_CLOEXEC);
+	int rc;
+
+	if (fd < 0)
+		return -1;
+	rc = write_all(fd, text, strlen(text));
+	close(fd);
+	return rc;
+}
+
+static int read_label(char *out, size_t size)
+{
+	int fd = open("/proc/self/attr/current", O_RDONLY | O_CLOEXEC);
+	ssize_t n;
+
+	if (fd < 0)
+		return -1;
+	n = read(fd, out, size - 1);
+	close(fd);
+	if (n < 0)
+		return -1;
+	out[n] = '\0';
+	while (n > 0 && (out[n - 1] == '\n' || out[n - 1] == '\0'))
+		out[--n] = '\0';
+	return 0;
+}
+
+static int set_self_label(const char *command, const char *name)
+{
+	char buffer[256];
+	size_t length;
+
+	length = (size_t)snprintf(buffer, sizeof(buffer), "%s %s", command, name);
+	if (length + 1 > sizeof(buffer))
+		return -1;
+	/* The procattr interface requires a terminating NUL. */
+	return write_file("/proc/self/attr/current", buffer, length + 1, 0);
+}
+
+static int load_file(const char *path, unsigned char **out, size_t *out_size)
+{
+	struct stat st;
+	int fd = open(path, O_RDONLY | O_CLOEXEC);
+	unsigned char *data;
+	ssize_t got;
+	size_t offset = 0;
+
+	if (fd < 0)
+		return -1;
+	if (fstat(fd, &st) < 0 || st.st_size <= 0 || st.st_size > 4 * 1024 * 1024) {
+		close(fd);
+		errno = EFBIG;
+		return -1;
+	}
+	data = malloc((size_t)st.st_size);
+	if (!data) {
+		close(fd);
+		return -1;
+	}
+	while (offset < (size_t)st.st_size) {
+		got = read(fd, data + offset, (size_t)st.st_size - offset);
+		if (got <= 0) {
+			free(data);
+			close(fd);
+			return -1;
+		}
+		offset += (size_t)got;
+	}
+	close(fd);
+	*out = data;
+	*out_size = offset;
+	return 0;
+}
+
+static int enable_event(const char *name)
+{
+	char path[256];
+
+	snprintf(path, sizeof(path), "%s/events/kprobes/%s/enable",
+		 TRACE_ROOT, name);
+	return write_text(path, "1", 0);
+}
+
+static int setup_trace(void)
+{
+	int failed = 0;
+
+	if (write_text(TRACE_ROOT "/tracing_on", "0", 0) < 0) {
+		say("IP_KPROBE_STEP=tracing_off errno=%d\n", errno);
+		return -1;
+	}
+	if (write_text(TRACE_ROOT "/trace", "", 1) < 0) {
+		say("IP_KPROBE_STEP=trace_clear errno=%d\n", errno);
+		return -1;
+	}
+	if (write_text(TRACE_ROOT "/kprobe_events", "", 1) < 0) {
+		say("IP_KPROBE_STEP=kprobe_clear errno=%d\n", errno);
+		return -1;
+	}
+	if (write_text(TRACE_ROOT "/buffer_size_kb", "32768", 0) < 0) {
+		say("IP_KPROBE_STEP=buffer_size errno=%d\n", errno);
+		failed++;
+	}
+
+	if (append_text(TRACE_ROOT "/kprobe_events",
+			"r:leak_label_alloc aa_label_alloc ret=$retval\n") < 0) {
+		say("IP_KPROBE_STEP=add_alloc errno=%d\n", errno);
+		failed++;
+	}
+	if (append_text(TRACE_ROOT "/kprobe_events",
+			"p:leak_label_free aa_label_free ptr=$arg1\n") < 0) {
+		say("IP_KPROBE_STEP=add_free errno=%d\n", errno);
+		failed++;
+	}
+	if (append_text(TRACE_ROOT "/kprobe_events",
+			"p:leak_label_kref aa_label_kref ref=$arg1\n") < 0) {
+		say("IP_KPROBE_STEP=add_kref errno=%d\n", errno);
+		failed++;
+	}
+	if (append_text(TRACE_ROOT "/kprobe_events",
+			"p:leak_unix_file_perm aa_unix_file_perm sk=$arg1 label=$arg2\n") < 0) {
+		say("IP_KPROBE_STEP=add_unix_file_perm errno=%d\n", errno);
+		failed++;
+	}
+	if (append_text(TRACE_ROOT "/kprobe_events",
+			"p:leak_kfree kfree ptr=$arg1\n") < 0) {
+		say("IP_KPROBE_STEP=add_kfree errno=%d\n", errno);
+		failed++;
+	}
+	if (failed)
+		return -1;
+
+	if (enable_event("leak_label_alloc") < 0 ||
+	    enable_event("leak_label_free") < 0 ||
+	    enable_event("leak_label_kref") < 0 ||
+	    enable_event("leak_unix_file_perm") < 0 ||
+	    enable_event("leak_kfree") < 0)
+		return -1;
+	if (write_text(TRACE_ROOT "/tracing_on", "1", 0) < 0)
+		return -1;
+	return 0;
+}
+
+struct ptr_set {
+	uint64_t *items;
+	size_t count;
+	size_t capacity;
+};
+
+static int set_find(const struct ptr_set *set, uint64_t ptr)
+{
+	size_t i;
+
+	for (i = 0; i < set->count; i++) {
+		if (set->items[i] == ptr)
+			return (int)i;
+	}
+	return -1;
+}
+
+static int set_add(struct ptr_set *set, uint64_t ptr)
+{
+	if (set_find(set, ptr) >= 0)
+		return 0;
+	if (set->count == set->capacity) {
+		size_t capacity = set->capacity ? set->capacity * 2 : 64;
+		uint64_t *items = realloc(set->items, capacity * sizeof(*items));
+
+		if (!items)
+			return -1;
+		set->items = items;
+		set->capacity = capacity;
+	}
+	set->items[set->count++] = ptr;
+	return 0;
+}
+
+static int set_remove(struct ptr_set *set, uint64_t ptr)
+{
+	int index = set_find(set, ptr);
+
+	if (index < 0)
+		return 0;
+	set->items[index] = set->items[--set->count];
+	return 1;
+}
+
+static char *read_trace(size_t *out_size)
+{
+	int fd = open(TRACE_ROOT "/trace", O_RDONLY | O_CLOEXEC);
+	size_t capacity = 65536;
+	size_t used = 0;
+	char *buffer;
+
+	if (fd < 0)
+		return NULL;
+	buffer = malloc(capacity);
+	if (!buffer) {
+		close(fd);
+		return NULL;
+	}
+	for (;;) {
+		ssize_t n;
+
+		if (used + 4096 > capacity) {
+			char *grown;
+
+			capacity *= 2;
+			if (capacity > 64 * 1024 * 1024) {
+				free(buffer);
+				close(fd);
+				errno = EFBIG;
+				return NULL;
+			}
+			grown = realloc(buffer, capacity);
+			if (!grown) {
+				free(buffer);
+				close(fd);
+				return NULL;
+			}
+			buffer = grown;
+		}
+		n = read(fd, buffer + used, capacity - used - 1);
+		if (n < 0) {
+			if (errno == EINTR)
+				continue;
+			free(buffer);
+			close(fd);
+			return NULL;
+		}
+		if (n == 0)
+			break;
+		used += (size_t)n;
+	}
+	close(fd);
+	buffer[used] = '\0';
+	*out_size = used;
+	return buffer;
+}
+
+static void say_file(const char *path, const char *prefix)
+{
+	int fd = open(path, O_RDONLY | O_CLOEXEC);
+	char buffer[4096];
+	ssize_t n;
+
+	if (fd < 0) {
+		say("%sOPEN_ERRNO=%d\n", prefix, errno);
+		return;
+	}
+	while ((n = read(fd, buffer, sizeof(buffer) - 1)) > 0) {
+		buffer[n] = '\0';
+		say("%s%s", prefix, buffer);
+	}
+	close(fd);
+}
+
+static void analyze_trace(char *trace)
+{
+	struct ptr_set active = { 0 };
+	struct ptr_set before_refresh = { 0 };
+	unsigned long long kref_events = 0;
+	unsigned long long unix_file_perm_events = 0;
+	unsigned long long kfree_events = 0;
+	unsigned long long kfree_tracked = 0;
+	unsigned long long alloc_events = 0;
+	size_t pre_refresh_active = 0;
+	char *line;
+	char *save = NULL;
+	int refresh_seen = 0;
+
+	for (line = strtok_r(trace, "\n", &save); line;
+	     line = strtok_r(NULL, "\n", &save)) {
+		char *field;
+		uint64_t ptr;
+
+		if (strstr(line, "tracing_mark_write:")) {
+			say("IP_TRACE_LINE %s\n", line);
+			if (!refresh_seen &&
+			    strstr(line, "PHASE_POLICY_REFRESH_BEGIN")) {
+				pre_refresh_active = active.count;
+				for (size_t i = 0; i < active.count; i++) {
+					if (set_add(&before_refresh,
+						    active.items[i]) < 0) {
+						say("IP_ANALYSIS_ERROR=ENOMEM\n");
+						exit(1);
+					}
+				}
+				refresh_seen = 1;
+			}
+			continue;
+		}
+		if (strstr(line, "leak_label_alloc:")) {
+			field = strstr(line, "ret=");
+			if (!field)
+				continue;
+			ptr = strtoull(field + 4, NULL, 16);
+			if (!ptr)
+				continue;
+			say("IP_TRACE_LINE %s\n", line);
+			if (set_add(&active, ptr) < 0) {
+				say("IP_ANALYSIS_ERROR=ENOMEM\n");
+				exit(1);
+			}
+			alloc_events++;
+		} else if (strstr(line, "leak_kfree:")) {
+			int was_active;
+
+			field = strstr(line, "ptr=");
+			if (!field)
+				continue;
+			ptr = strtoull(field + 4, NULL, 16);
+			kfree_events++;
+			was_active = set_remove(&active, ptr);
+			if (refresh_seen)
+				set_remove(&before_refresh, ptr);
+			if (was_active) {
+				kfree_tracked++;
+				say("IP_TRACE_LINE %s\n", line);
+			}
+		} else if (strstr(line, "leak_label_free:")) {
+			say("IP_TRACE_LINE %s\n", line);
+		} else if (strstr(line, "leak_label_kref:")) {
+			say("IP_TRACE_LINE %s\n", line);
+			kref_events++;
+		} else if (strstr(line, "leak_unix_file_perm:")) {
+			say("IP_TRACE_LINE %s\n", line);
+			unix_file_perm_events++;
+		}
+	}
+	say("IP_TRACE_ALLOC_EVENTS=%llu\n", alloc_events);
+	say("IP_TRACE_PRE_REFRESH_ACTIVE=%zu\n", pre_refresh_active);
+	say("IP_TRACE_PRE_REFRESH_LEAKED=%zu\n", before_refresh.count);
+	say("IP_TRACE_LIVE_LABELS=%zu\n", active.count);
+	say("IP_TRACE_KFREE_EVENTS=%llu\n", kfree_events);
+	say("IP_TRACE_KFREE_TRACKED=%llu\n", kfree_tracked);
+	say("IP_TRACE_KREF_EVENTS=%llu\n", kref_events);
+	say("IP_TRACE_UNIX_FILE_PERM_EVENTS=%llu\n", unix_file_perm_events);
+	say("IP_TRACE_SNAPSHOT_SEEN=%d\n", refresh_seen);
+	for (size_t i = 0; i < before_refresh.count; i++)
+		say("IP_PRE_REFRESH_LEAKED_LABEL_%zu=0x%llx\n", i,
+		    (unsigned long long)before_refresh.items[i]);
+	free(active.items);
+	free(before_refresh.items);
+}
+
+static void power_off(void)
+{
+	fflush(NULL);
+	sync();
+	(void)reboot(RB_POWER_OFF);
+	for (;;)
+		pause();
+}
+
+struct worker_result {
+	int errors;
+	int changes_ok;
+	int writes_ok;
+	int reads_ok;
+	int child_status;
+};
+
+static void run_workload(struct worker_result *res)
+{
+	char label[512];
+	char cached_label[2 * N_PROFILES + 1][512];
+	char byte;
+	int sockpair[2];
+	int cmdpipe[2];
+	int ackpipe[2];
+	int status = 0;
+	int writes_ok = 0;
+	int reads_ok = 0;
+	pid_t child;
+
+	marker("PHASE_WORKER_BASE");
+	if (set_self_label("changeprofile", "ap_base") < 0) {
+		say("IP_CHANGE_BASE_ERRNO=%d\n", errno);
+		res->errors++;
+		return;
+	}
+	if (read_label(label, sizeof(label)) == 0)
+		say("IP_BASE_LABEL=%s\n", label);
+	if (set_self_label("stack", "ap_p0") < 0) {
+		say("IP_STACK_P0_ERRNO=%d\n", errno);
+		res->errors++;
+		return;
+	}
+	if (read_label(label, sizeof(label)) == 0)
+		say("IP_COMPOUND_LABEL=%s\n", label);
+	else
+		say("IP_COMPOUND_LABEL_ERRNO=%d\n", errno);
+
+	if (socketpair(AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC, 0, sockpair) < 0) {
+		say("IP_SOCKETPAIR_ERRNO=%d\n", errno);
+		res->errors++;
+		return;
+	}
+	if (pipe2(cmdpipe, O_CLOEXEC) < 0 || pipe2(ackpipe, O_CLOEXEC) < 0) {
+		say("IP_PIPE_ERRNO=%d\n", errno);
+		res->errors++;
+		return;
+	}
+	child = fork();
+	if (child < 0) {
+		say("IP_FORK_ERRNO=%d\n", errno);
+		res->errors++;
+		return;
+	}
+	if (child == 0) {
+		char command[32];
+
+		close(sockpair[0]);
+		close(cmdpipe[1]);
+		close(ackpipe[0]);
+		for (int i = 1; i <= N_PROFILES; i++) {
+			if (read(cmdpipe[0], &byte, 1) != 1)
+				_exit(20);
+			snprintf(command, sizeof(command), "ap_p%d", i);
+			marker("PHASE_CHILD_CHANGE_%d", i);
+			if (set_self_label("changeprofile", command) < 0)
+				_exit(30);
+			if (read_label(cached_label[i], sizeof(cached_label[i])) == 0)
+				say("IP_CHILD_LABEL_%d=%s\n", i, cached_label[i]);
+			marker("PHASE_CHILD_WRITE_%d", i);
+			if (write(sockpair[1], "x", 1) != 1)
+				_exit(40);
+			marker("PHASE_CHILD_WROTE_%d", i);
+			if (write(ackpipe[1], "y", 1) != 1)
+				_exit(50);
+		}
+		close(sockpair[1]);
+		_exit(0);
+	}
+	close(sockpair[1]);
+	close(cmdpipe[0]);
+	close(ackpipe[1]);
+
+	for (int i = 1; i <= N_PROFILES; i++) {
+		if (write(cmdpipe[1], "c", 1) != 1 ||
+		    read(ackpipe[0], &byte, 1) != 1) {
+			say("IP_PIPE_IO_ERRNO=%d\n", errno);
+			res->errors++;
+			break;
+		}
+		writes_ok++;
+		{
+			char parent_profile[32];
+
+			snprintf(parent_profile, sizeof(parent_profile), "ap_p%d",
+				 N_PROFILES + i);
+			marker("PHASE_PARENT_CHANGE_%d", i);
+			if (set_self_label("changeprofile", parent_profile) < 0) {
+				say("IP_PARENT_CHANGE_%d_ERRNO=%d\n", i, errno);
+				res->errors++;
+				break;
+			}
+			if (read_label(cached_label[N_PROFILES + i],
+				       sizeof(cached_label[N_PROFILES + i])) == 0)
+				say("IP_PARENT_LABEL_%d=%s\n", i,
+				    cached_label[N_PROFILES + i]);
+		}
+		marker("PHASE_PARENT_READ_%d_BEGIN", i);
+		if (read(sockpair[0], &byte, 1) != 1) {
+			say("IP_PARENT_READ_ERRNO=%d\n", errno);
+			res->errors++;
+			break;
+		}
+		reads_ok++;
+		marker("PHASE_PARENT_READ_%d_END", i);
+	}
+	close(cmdpipe[1]);
+	close(ackpipe[0]);
+	close(sockpair[0]);
+	if (waitpid(child, &status, 0) < 0) {
+		say("IP_WAIT_ERRNO=%d\n", errno);
+		res->errors++;
+	}
+	if (WIFEXITED(status) && WEXITSTATUS(status) != 0)
+		say("IP_CHILD_EXIT=%d\n", WEXITSTATUS(status));
+
+	res->writes_ok = writes_ok;
+	res->reads_ok = reads_ok;
+	res->child_status = status;
+	res->changes_ok = WIFEXITED(status) && WEXITSTATUS(status) == 0 ?
+			  writes_ok : 0;
+	marker("PHASE_WORKER_LEAVE_FINAL");
+	if (set_self_label("changeprofile", "ap_base") < 0) {
+		say("IP_LEAVE_FINAL_ERRNO=%d\n", errno);
+		res->errors++;
+	} else if (read_label(label, sizeof(label)) == 0) {
+		say("IP_FINAL_LABEL=%s\n", label);
+	}
+	marker("PHASE_WORKER_EXIT");
+}
+
+int main(void)
+{
+	struct utsname uts;
+	unsigned char *policy = NULL;
+	size_t policy_size = 0;
+	char label[512];
+	struct worker_result *res = NULL;
+	int errors = 0;
+	int wstatus = 0;
+	int worker_exit = -1;
+	pid_t worker;
+
+	setvbuf(stdout, NULL, _IONBF, 0);
+	say("IP_PROBE_BEGIN\n");
+	if (uname(&uts) == 0)
+		say("IP_KERNEL=%s %s %s %s\n", uts.sysname, uts.release,
+		    uts.version, uts.machine);
+
+	(void)mkdir("/proc", 0755);
+	(void)mkdir("/sys", 0755);
+	(void)mkdir("/dev", 0755);
+	(void)mkdir("/sys/kernel", 0755);
+	(void)mkdir("/sys/kernel/security", 0755);
+	(void)mkdir("/sys/kernel/tracing", 0755);
+	if (mount("proc", "/proc", "proc", 0, NULL) < 0 && errno != EBUSY)
+		say("IP_MOUNT_PROC_ERRNO=%d\n", errno);
+	if (mount("sysfs", "/sys", "sysfs", 0, NULL) < 0 && errno != EBUSY)
+		say("IP_MOUNT_SYSFS_ERRNO=%d\n", errno);
+	if (mount("devtmpfs", "/dev", "devtmpfs", 0, NULL) < 0 && errno != EBUSY)
+		say("IP_MOUNT_DEVTMPFS_ERRNO=%d\n", errno);
+	if (mount("securityfs", "/sys/kernel/security", "securityfs", 0, NULL) < 0 &&
+	    errno != EBUSY) {
+		say("IP_MOUNT_SECURITYFS_ERRNO=%d\n", errno);
+		errors++;
+	}
+	if (mount("tracefs", TRACE_ROOT, "tracefs", 0, NULL) < 0 && errno != EBUSY) {
+		say("IP_MOUNT_TRACEFS_ERRNO=%d\n", errno);
+		errors++;
+	}
+
+	if (read_label(label, sizeof(label)) == 0)
+		say("IP_INITIAL_LABEL=%s\n", label);
+	else
+		say("IP_INITIAL_LABEL_ERRNO=%d\n", errno);
+
+	if (load_file("/policy.bin", &policy, &policy_size) < 0) {
+		say("IP_POLICY_READ_ERRNO=%d\n", errno);
+		errors++;
+	} else if (write_file(AA_ROOT "/.load", policy, policy_size, 1) < 0) {
+		say("IP_POLICY_LOAD_ERRNO=%d\n", errno);
+		errors++;
+	} else {
+		say("IP_POLICY_LOADED_BYTES=%zu\n", policy_size);
+	}
+	free(policy);
+	if (errors)
+		goto out;
+
+#ifdef DIAG_MODULE
+	{
+		int mfd = open("/aa_ref_probe.ko", O_RDONLY | O_CLOEXEC);
+		long mrc;
+
+		if (mfd < 0) {
+			say("IP_DIAG_MODULE_OPEN_ERRNO=%d\n", errno);
+		} else {
+			mrc = syscall(SYS_finit_module, mfd, "", 0);
+			say("IP_DIAG_MODULE_RC=%ld\n", mrc);
+			if (mrc < 0)
+				say("IP_DIAG_MODULE_ERRNO=%d\n", errno);
+			close(mfd);
+		}
+	}
+#endif
+
+	marker_fd = open(TRACE_ROOT "/trace_marker", O_WRONLY | O_CLOEXEC);
+	if (marker_fd < 0) {
+		say("IP_TRACE_MARKER_ERRNO=%d\n", errno);
+		errors++;
+		goto out;
+	}
+	if (setup_trace() < 0) {
+		say("IP_KPROBE_SETUP_ERRNO=%d\n", errno);
+		errors++;
+		goto out;
+	}
+	say("IP_KPROBE_SETUP_RC=0\n");
+
+	res = mmap(NULL, sizeof(*res), PROT_READ | PROT_WRITE,
+		   MAP_SHARED | MAP_ANONYMOUS, -1, 0);
+	if (res == MAP_FAILED) {
+		say("IP_MMAP_ERRNO=%d\n", errno);
+		res = NULL;
+		errors++;
+		goto out;
+	}
+	memset(res, 0, sizeof(*res));
+	worker = fork();
+	if (worker < 0) {
+		say("IP_WORKER_FORK_ERRNO=%d\n", errno);
+		errors++;
+		goto out;
+	}
+	if (worker == 0) {
+		run_workload(res);
+		_exit(0);
+	}
+	if (waitpid(worker, &wstatus, 0) < 0) {
+		say("IP_WORKER_WAIT_ERRNO=%d\n", errno);
+		errors++;
+	}
+	if (WIFEXITED(wstatus))
+		worker_exit = WEXITSTATUS(wstatus);
+	if (worker_exit != 0) {
+		say("IP_WORKER_EXIT=%d\n", worker_exit);
+		errors++;
+	}
+	errors += res->errors;
+	marker("PHASE_WORKER_REAPED");
+	marker("PHASE_POLICY_REFRESH_BEGIN");
+	if (load_file("/policy-refresh.bin", &policy, &policy_size) < 0) {
+		say("IP_REFRESH_READ_ERRNO=%d\n", errno);
+		errors++;
+	} else if (write_file(AA_ROOT "/.replace", policy, policy_size, 0) < 0) {
+		say("IP_POLICY_REPLACE_ERRNO=%d\n", errno);
+		errors++;
+	} else {
+		say("IP_POLICY_REPLACED_BYTES=%zu\n", policy_size);
+	}
+	free(policy);
+	policy = NULL;
+	marker("PHASE_POLICY_REFRESH_END");
+	sleep(CLEANUP_SECONDS);
+	marker("PHASE_CLEANUP_SLEEP_END");
+
+	if (write_text(TRACE_ROOT "/tracing_on", "0", 0) < 0) {
+		say("IP_TRACE_STOP_ERRNO=%d\n", errno);
+		errors++;
+	}
+	say_file(TRACE_ROOT "/kprobe_profile", "IP_KPROBE_PROFILE ");
+#ifdef DIAG_MODULE
+	say_file("/proc/aa_ref_report", "IP_REF_REPORT ");
+#endif
+	{
+		size_t trace_size = 0;
+		char *trace = read_trace(&trace_size);
+
+		if (!trace) {
+			say("IP_TRACE_READ_ERRNO=%d\n", errno);
+			errors++;
+		} else {
+			say("IP_TRACE_BYTES=%zu\n", trace_size);
+			analyze_trace(trace);
+			free(trace);
+		}
+	}
+
+out:
+	say("IP_PROFILE_CHANGES_OK=%d\n", res ? res->changes_ok : 0);
+	say("IP_CHILD_WRITES_OK=%d\n", res ? res->writes_ok : 0);
+	say("IP_PARENT_READS_OK=%d\n", res ? res->reads_ok : 0);
+	say("IP_EXIT_STATUS=%d\n", res ? res->child_status : 0);
+	say("IP_ERRORS=%d\n", errors);
+	if (errors || !res || res->changes_ok != N_PROFILES ||
+	    res->writes_ok != N_PROFILES || res->reads_ok != N_PROFILES)
+		say("IP_RESULT=INCOMPLETE\n");
+	say("IP_PROBE_END\n");
+	if (marker_fd >= 0)
+		close(marker_fd);
+	power_off();
+	return 0;
+}
+
+===== policy.profile =====
+
+#include <tunables/global>
+
+profile ap_base flags=(attach_disconnected) {
+  capability,
+  file,
+  unix,
+  change_profile,
+}
+
+profile ap_p0 flags=(attach_disconnected) {
+  capability,
+  file,
+  unix,
+  change_profile,
+}
+
+profile ap_p1 flags=(attach_disconnected) {
+  capability,
+  file,
+  unix,
+  change_profile,
+}
+
+profile ap_p2 flags=(attach_disconnected) {
+  capability,
+  file,
+  unix,
+  change_profile,
+}
+
+profile ap_p3 flags=(attach_disconnected) {
+  capability,
+  file,
+  unix,
+  change_profile,
+}
+
+profile ap_p4 flags=(attach_disconnected) {
+  capability,
+  file,
+  unix,
+  change_profile,
+}
+
+profile ap_p5 flags=(attach_disconnected) {
+  capability,
+  file,
+  unix,
+  change_profile,
+}
+
+profile ap_p6 flags=(attach_disconnected) {
+  capability,
+  file,
+  unix,
+  change_profile,
+}
+
+profile ap_p7 flags=(attach_disconnected) {
+  capability,
+  file,
+  unix,
+  change_profile,
+}
+
+profile ap_p8 flags=(attach_disconnected) {
+  capability,
+  file,
+  unix,
+  change_profile,
+}
+
+profile ap_p9 flags=(attach_disconnected) {
+  capability,
+  file,
+  unix,
+  change_profile,
+}
+
+profile ap_p10 flags=(attach_disconnected) {
+  capability,
+  file,
+  unix,
+  change_profile,
+}
+
+profile ap_p11 flags=(attach_disconnected) {
+  capability,
+  file,
+  unix,
+  change_profile,
+}
+
+profile ap_p12 flags=(attach_disconnected) {
+  capability,
+  file,
+  unix,
+  change_profile,
+}
+
+===== policy-refresh.profile =====
+
+#include <tunables/global>
+
+profile ap_base flags=(attach_disconnected) {
+  deny /__aa_refresh_marker__ rwklm,
+  capability,
+  file,
+  unix,
+  change_profile,
+}
+
+profile ap_p0 flags=(attach_disconnected) {
+  deny /__aa_refresh_marker__ rwklm,
+  capability,
+  file,
+  unix,
+  change_profile,
+}
+
+profile ap_p1 flags=(attach_disconnected) {
+  deny /__aa_refresh_marker__ rwklm,
+  capability,
+  file,
+  unix,
+  change_profile,
+}
+
+profile ap_p2 flags=(attach_disconnected) {
+  deny /__aa_refresh_marker__ rwklm,
+  capability,
+  file,
+  unix,
+  change_profile,
+}
+
+profile ap_p3 flags=(attach_disconnected) {
+  deny /__aa_refresh_marker__ rwklm,
+  capability,
+  file,
+  unix,
+  change_profile,
+}
+
+profile ap_p4 flags=(attach_disconnected) {
+  deny /__aa_refresh_marker__ rwklm,
+  capability,
+  file,
+  unix,
+  change_profile,
+}
+
+profile ap_p5 flags=(attach_disconnected) {
+  deny /__aa_refresh_marker__ rwklm,
+  capability,
+  file,
+  unix,
+  change_profile,
+}
+
+profile ap_p6 flags=(attach_disconnected) {
+  deny /__aa_refresh_marker__ rwklm,
+  capability,
+  file,
+  unix,
+  change_profile,
+}
+
+profile ap_p7 flags=(attach_disconnected) {
+  deny /__aa_refresh_marker__ rwklm,
+  capability,
+  file,
+  unix,
+  change_profile,
+}
+
+profile ap_p8 flags=(attach_disconnected) {
+  deny /__aa_refresh_marker__ rwklm,
+  capability,
+  file,
+  unix,
+  change_profile,
+}
+
+profile ap_p9 flags=(attach_disconnected) {
+  deny /__aa_refresh_marker__ rwklm,
+  capability,
+  file,
+  unix,
+  change_profile,
+}
+
+profile ap_p10 flags=(attach_disconnected) {
+  deny /__aa_refresh_marker__ rwklm,
+  capability,
+  file,
+  unix,
+  change_profile,
+}
+
+profile ap_p11 flags=(attach_disconnected) {
+  deny /__aa_refresh_marker__ rwklm,
+  capability,
+  file,
+  unix,
+  change_profile,
+}
+
+profile ap_p12 flags=(attach_disconnected) {
+  deny /__aa_refresh_marker__ rwklm,
+  capability,
+  file,
+  unix,
+  change_profile,
+}
