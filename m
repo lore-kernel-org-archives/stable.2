@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798663510;
-	b=NeAfribsinkUCjB0PS5H3ZPTVsDWSx/O/ulEwUwIyWnHznCTYN4ll/Kw3FgEFL37CnX1
-	 KXwCr1T8sXUtrMz0k4oPypV6YdMVu2lL5K5MlgOMIqkImvpXZII7dpeGPbApPSALcdSDS
-	 zJlxOH4+pC9vLyDpxZf+NXV7hrnb9b/Vg8AjOW85JorRTANBkSsoI1KzGBPIMRMI7COUO
-	 GqcVzrg+F2Ir/Raf85CQBk6CySOsI5QfFaRlmZ/+cD3YzAIAmRdSoPIPYhfVHFr6PqYIV
-	 SXzFtWWTBdSpEIojADUcuB/fgf442fIEDS9YMUAoisTmm+jA5PMsqG2gJjXFWd5jhzQ==
+	t=1798663511;
+	b=DimSBKLZwmAta3dRvpqYlYeN0XmChzfL9GR7b9VZWCOeBykZCyizEhUDadkCsJtybqDH
+	 yOUsSkh2o0CPhvzwRrzv6F19CxkkvIHitTG4mSszbg7bN8awZy6Exp6b8ewZSqA97w0ZM
+	 7ClRTf82/WzSpxPGMEffL5+mo8UD3U6Rae2lolUoyvH2HyJ1FykCj5B6Du1Rg8thKGrK4
+	 L6MJGJTyybpz17o9fgTnqZ7bNzDfJuvpWTzbimBEYrVRkJHXea3gaPn4d5mZGSY4c5v2g
+	 vcx84BuofYlCq2yhOX0bl1VMzXmnohuMwRooZEW11KqNg6U1gAnIIisYFO2S8L76PfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798663510;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798663511;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=UK4h54tNhe6EExeT51fMCEoe8udmjLySKKTUEFP32KM=;
-	b=N4gVEMuyudjV/tXRguRZ2FCA4Hk/lfzjuwDCiflP6/ZTZ1NuUvYH0N3J4e+fBFRMc7EH
-	 mT8tBMWi/S9O1ZJD4uGN1yTat/MgkIjyrg+kxKuVEnv8HiI8FZ5keDuHa8c62Hem1Sjo5
-	 5oklWDXYMTken5+8FbC0jrqECI5BlZ4jfAix9H72nLmBU+KpEMWdOO6WdiGQUJ+twBafz
-	 v3+tkhYwKB9oj+IrCvb0V+3cQxpAMS6bZ+qp8Q8ysFTX0r2p6r+EdoCo/xhuwcZSC76HW
-	 yrugjSOQnInn0CtfojJfsmKkyzR+y/PRScELnO64VTwHliOEBv4yf62AIo7LfyoZmXQ==
+	bh=AfUqe5UYusJDW42aG0oWoFWtEWIdtpbntq68xGRFP0s=;
+	b=cJ7vuFhm4f7zguCT637eHsowVMGbZCO6cTUJC+ztv+Pj8O7kbERhxoYSRPY5foQ3NaE8
+	 /WCKNbHv9PDfWUoekQXDqv+kO7/JNJckZdaDwTmY3k3Ytq5UgXYBMrhl/Xj0s62ecEjzE
+	 JH/DKVX8kQ6dWVNR2ew7M/VsP/Chqut5iu7QDnZf4HQ/gBtukUwOSRPp763jif5B/qzcw
+	 xTQXCRyIMPGwc6TsTee9B5qCnBU6/ixRYnfL6Q+j+wLpI7gySFEVOBE3WgvtxI52b6xoF
+	 iKT9ORNbWzjcNLZ1txjsRsPJr1wiG5XWL5M/tomiOuhzES2TcDmNywbizIl7S4pdIXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hCf6PZyE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ef315R6x;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9785A606A692;
-	Wed, 30 Dec 2026 20:45:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B33A8606A31F;
+	Wed, 30 Dec 2026 20:45:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hCf6PZyE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8432B1F000DB;
-	Wed, 30 Dec 2026 20:45:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ef315R6x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 774951F000E4;
+	Wed, 30 Dec 2026 20:45:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798663510;
-	bh=UK4h54tNhe6EExeT51fMCEoe8udmjLySKKTUEFP32KM=;
+	s=k20260515; t=1798663511;
+	bh=AfUqe5UYusJDW42aG0oWoFWtEWIdtpbntq68xGRFP0s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hCf6PZyEowh6ErEExcgvAsKlogUEM54EoTTPLY7lBxC/cStQWpl8j6ps8M+5V4Et9
-	 fgdGOPqJTc+sX3tYB6xKoiQ4PyeVDi9kEnyS5wgXXZZiGrkw+2356z8HY8OvCXNWV+
-	 ZGJ8QmKUWA68SBOHMX6pSX1UORSFKvpdVz2vJy6WN+wkV1Ot0T+Ohj3MviKjTlyB23
-	 T3xd4RCn+O9uat7aEl5GUMhoyU1PoBduyJMbsITwUBCn6TIZfjorE4jtstU/Qs0UDK
-	 f/9j5omZYOEtcFPuO2JFVx1aQDmhQkMc6GwUa6zag0wfMqob4ldy7H6noAMKbWFKzI
-	 8BRwxj2jcar9A==
+	b=Ef315R6xWVc4jyCdsByFAKvWs0vROUxZJ379agYunz4OkrszP9mI4V/97VtZzXGpS
+	 GkdV8D82S26S+QAkte6yaeH2R0gQ3hsAGcrpgbruzJrjQjcoF64uyNmnb7ykx9oLjA
+	 WsLFdLSwzj77H4iMhPSrms5ZFxN/gY+2YrgHtwF3dRYbl9b28hzEEtgvBcoH7Eidwt
+	 AtIiAB5u4LJAygB1FDNXtLn1KbxO06zRWNP1Mpisb5tFIR9+WvhtiFfZoi4Ixnq2HD
+	 IYFelShOLOjeFmU4F6lWWcsr33XYPJyggCs8i/b8pVvsc7e7xS9NLhZas3Qtn2Es0U
+	 Sn48HtkFzxk4Q==
 From: Sasha Levin <sashal@kernel.org>
-To: Ming Lei <tom.leiming@gmail.com>,
+To: liu1298662399@gmail.com,
 	stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jens Axboe <axboe@kernel.dk>,
-	linux-block@vger.kernel.org
-Subject: Re: [7.4.y, 7.3.y] Please pick three ublk fixes
-Date: Wed, 30 Dec 2026 15:44:38 -0500
-Message-ID: <2026-12-30-1-daily-reply-0006@kernel.org>
+	cel@kernel.org,
+	jlayton@kernel.org,
+	amir73il@gmail.com,
+	linux-fsdevel@vger.kernel.org,
+	linux-nfs@vger.kernel.org
+Subject: Re: [PATCH 6.1.y] exportfs: release get_name() file synchronously
+Date: Wed, 30 Dec 2026 15:44:39 -0500
+Message-ID: <2026-12-30-1-daily-reply-0007@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261229021343.391232-1-tom.leiming@gmail.com>
-References: <20261229021343.391232-1-tom.leiming@gmail.com>
+In-Reply-To: <nh-c58308a1-524a-432f-ad8b-7e2696f7094a@google.com>
+References: <nh-c58308a1-524a-432f-ad8b-7e2696f7094a@google.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,27 +65,16 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 29, 2026 at 10:13:43AM +0800, Ming Lei wrote:
-> Please pick these mainline commits, in the order given.
+On Mon, Dec 28, 2026 at 11:59:45AM -0500, Jiawen Liu wrote:
+> @@ -337,7 +337,14 @@ static int get_name(const struct path *path, char
+> *name, struct dentry *child)
 
-Queued the two for 7.4 and the three for 7.3, thanks.
+Your mailer wrapped this hunk header, so git rejects the patch as corrupt.
+The subject also differs from upstream's, which is "exportfs: Release the
+get_name() directory file synchronously".
 
-> I will send the 6.18.y backports after that.
-
-Your 6.12.y series waits for those: 6.18 still lacks seven of its 15
-commits. Could you also send a v2 of it that looks at these?
-
-- 03/15 has the same !(issue_flags & IO_URING_F_TASK_DEAD) check as the
-  copy of 845db023a8ae ("ublk: don't issue uring_cmd from fallback task work")
-  that I took off 6.12 on December 25. On 6.12 the flag is also set when
-  the ring is being closed, so a punted FETCH from the right task gets
-  cancelled. If that leaves ubq->ubq_daemon NULL,
-  ublk_uring_cmd_cancel_fn() warns and returns without cancelling the
-  queue's other commands. This is from reading the code.
-
-- sashiko's findings on 10/15, 11/15 and 12/15 [1].
-
-[1] https://sashiko.dev/#/patchset/20261228135323.3014430-1-tom.leiming%40gmail.com
+The change itself is right for 6.1. Could you resend it with git
+send-email, unwrapped and with the upstream subject?
 
 -- 
 Thanks,
