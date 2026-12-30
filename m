@@ -1,91 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798644896;
-	b=ZWefTdk1WGU9CFgMjcgw0yrLAN5zxFyrA5I6wd6Hya2RqkQQu1OAYg0X+U52EE+VfuUA
-	 522WXmWc02RzJNUmGzdJ9R+2FlRItOAJFyvGWxMLGar9tbQ7MIIAs9GbuqxEUTEv4dO41
-	 hZHYaN95WhiIh8aeznbEENpgLKs+iIlA9ZxWgX1580lns2dv8yyFbhLPrdDHgGwYLYSMy
-	 eK1uMCoIUp6/p9uk8U7AjDXxPSqYpp1cyJhktYuORL0rIdjFPh1fVPiV/JLHTI1NrNgCE
-	 8EdaQZJQFMGtF4Tz/yiB8D9z2ZUS9XvD0jwVY1pfHovxXPi8JjMTFOwb8rnKgIakcYw==
+	t=1798644905;
+	b=nE6iub77zjy7qRTQOrWqeLM7fTvGcRUYdXXBwx4gIQx1r7dkMekD+eimMmNwFEY5D/Pf
+	 Gnk7j1JhLoiEn75RSeVT0yDRJTD/aZe7mkYWmwrT8xlJGBsvqO21Etf/oX2i/UbXuO2qM
+	 eDA9HTtbQzdDQDAxGAKq74Hu9xuJrMXAkQepU3Ni/oRFaEOPLwip0wCBu5T6uovYYBKyG
+	 zCPP3dVX6el2T12x5vP1F/OBXPi/9qs0PFZ3YmldUXGbEYrXHVfftHH+CoSkytwiYotaY
+	 I1MQirAf+39+Jy+SmHUyzj/NwqhcErC8DoJ5nGaziQ34NfZ3UYhnmRyrc1mGU1PQ+Mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798644896;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798644905;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=zxrscVnS4qB0LLWBr69Jfc0jYrRJlvAcO3Ze3G677Xc=;
-	b=OlNY/Y9zgcot0XFAENYdoH3cPduvLQSWFMHsvUAYdv2YV729B+mrhjxHFiiIng/x9tL4
-	 yZ7E/YZWiPPuJBThVGSrZ8GpqRMBnf4gXIsJSzbYflpVxmxNOHfZ4pghcsYxFhrB3BNc9
-	 JraPFA/zrxTM+3AKscXdOFVuMQkmlzYePJ8bSlo9PTrpp7f8OTRap0i22P1cOayyV9Edr
-	 oUnvSPiEnIGZ7OxgkiIRyq3qbk2fvnHebX1qfcMsYzYwfT7CttT4X7XLuiClAoE5C6Pbj
-	 md56PNNcGiWcIHS66eK5X68t3d0qZNnMXWzpM8Qs2gbEgvGEwoKN6hVRBD9TydeY6xg==
+	bh=3O/huBpQxAoY7EI2sB1sdBZ9DVe5Gk/1WFoj276ZxSo=;
+	b=Q5FwcOZCnbPOvRgJDBaDBIaJjKgtOqA3HA+eQq5AZNVBoP/4UhAyYxHtd+L1ZTZLheZh
+	 HUopgtFlCUMTNJ6oyWWPiCQVTL52FEPJgUcGVqAOXBSAqFtx7Q0ELLnoHl1mshAMEdPih
+	 xNbsipuixvC04DNIQpNG7bSi2eD0l20QMqYVQw6/UOd0yZgURlSkorEqrIDAdnHHqoLz+
+	 6rsoqMu7BHtw1jZSAMdmzApi3eYiBuLuf68P87g1PoRmXY9wHM/gOlYq3DnMs+LfU6ZaK
+	 Fgx1vtGSGyajaZcRGfIh15vYZo/+cvO2YWj4UceqzNUxAuOprx0YI6ET/ST0L3CxCuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dRhl8dUV;
-	arc=none smtp.remote-ip=74.125.82.46
-Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jxcInnaH;
+	arc=none smtp.remote-ip=209.85.216.48
+Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 781C1606A69D
-	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 15:34:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 781C1606A69D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97634606A685
+	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 15:35:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97634606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dRhl8dUV
-Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-15ea896ddc8so8682028c88.0
-        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 07:34:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jxcInnaH
+Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3b9b78c0fffso4635757a91.2
+        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 07:35:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798644895; x=1799249695; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798644905; x=1799249705; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zxrscVnS4qB0LLWBr69Jfc0jYrRJlvAcO3Ze3G677Xc=;
-        b=dRhl8dUV+0jIvBUUN0PrIJGumSwP9XrB6xfkFJw1gqVze7m6lhMkqpq4HiAA6aq6IS
-         9oY16b67pnhe3GSXysFAQPkDKBmzq04Y56dVQrDlGeF6Eif+rhr/vOubwGWxO5v56WuU
-         AbP7KcNEHr2Nhl3qbeEjAsTT95+EKNPJWCDQdErB5Kid4HVoAzTO/j1iwi6CSjqRhGh9
-         bMt8ZzsUMAkMgfeTutNs91OwAetpBCXzzktAt6LQPsKG7NuB4UDq28+H9oE5y+PkK510
-         x431dMad9JGOPsKdgeq1aDCiuIAR+nCCyrVQbbeK8t7Vn2woHbEIdRJm8iJvAdv9BaU0
-         0Mtg==
+        bh=3O/huBpQxAoY7EI2sB1sdBZ9DVe5Gk/1WFoj276ZxSo=;
+        b=jxcInnaHto9sjMoDq8Hvkso4uz1qR7uPEUq33wjqtr8Tmj+higAPCTZv7aVeCHf/6S
+         3xHo8LPLDIC0tRfULayrZzgH7+7VBBHuOzChjXtAhm7X3n2R9Uxi9gn9Taifadkuv8i5
+         Vr+4gFE6gVpRAXLHsRLPMj+sC6eFObhu5IUJbWOsRsr8V7LrBUVxbUfsAu9rPcsbn098
+         W2kz51IzdDaYm42yta6QbuE4z1y/z8jCleLje9h5bBmM0zp1uSVXQzr7sHTL9jUIV+bu
+         LmPwCPQmBiRTpUevlpow2LcVX1X5obkaf/P2VfFzgVF+DyMXoP9Zvd7GHrRl7TtJrrq0
+         eohg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798644895; x=1799249695;
+        d=1e100.net; s=20260707; t=1798644905; x=1799249705;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=zxrscVnS4qB0LLWBr69Jfc0jYrRJlvAcO3Ze3G677Xc=;
-        b=VEbUahkpAHkbLT906W93QBwGIg0Zhv+bfsCTKNEsvAx+E9XThxjofGFMRnCkpOD7Po
-         3q3o9pQ4lpWGhIyQ8vJmloEEEcrh+sHWL1eNWNcgKbVeWBZkcQI4KehvaVt4+0iYsFJM
-         1w2nDsADHqkAApxKVfwAXLdmeVmDBevi5j4slFYhjt+736KKoT9fDW4zrOG3oIfMmy4H
-         Ih6f40jNMG95L/8vc1homVsTwBjZWboDntG+YKC/0/EDNR1cjdFBTP2eH0qMjO72bOVO
-         G+77ntP1ppjhQwkSb6FRKAw8r60PiExSdoWkld3GhTFLKZL9qqtK4icBB6Dqh2xBBKZi
-         VgFg==
-X-Forwarded-Encrypted: i=1; AL+hErE9yF47drQEwB+cehSKk/w+Bis4/ncMkLkibiuFbBSpRMM0sguKRFtSjVA6eEUw3MK5kQ+ZQ44=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGwtZgpUi3t2gu5fkuXjyE2PKHwwEIFN4GYcYbkIW+rGQDLZ/jP
-	Eb7i1J1kLKCRp+vsORimzURYp7oibKDh39MOnWWl179fX0W6FpR+gDOV
-X-Gm-Gg: AZFdTZeLAlbH20bIfEAWlcVfTuZWBnW6/QrS6bt9NHxTLZeri2pwsA4ss9jVrnu23P6
-	nK+j2dOwpKEsPeAn/PDvL8WSzSJSYfxoLm/qVne5gjAKAtBQKXtNvA0JXjoK1ztUGzsuTQHIaKf
-	kx0uBBIArGmsEcb79fvdCfku+jZobFDzhe1EwR79FStluZXqScmx3dZObMvEB22R1NffzaJ3Kkm
-	dcez8DFkXoPO4cJlxpi1p914xo2zmYccqRGO40e0xPFVO8Gd1PfotFvJsZICTfPLN1lQBI/EU1W
-	jXrdC08mUUKySb+7BlKJBWOab+DFlUP8lvl2HPuSaWH4/hriy5h/5NZ2sTF7KNj7fpweiAoZIzz
-	5otRJS8S4GRLFI/L/nco4yyCQ1mY1MLI/ndN4UhGC0081KwXaBlibcrVzVtnj4BD+TuHWFdWk0S
-	PSjvSy/GBL+fa4rL5rFlaDa0fpEr1V1VkoQrkoAWbl9RRyQe9YgQVpRrVXYBV2GcWXW2lhw0bgz
-	VCB3A5zmgvEayww7fPijpo68N3AYG2BqZIVnr2DdtOeA9n2N9RQWqXY1on7YHaPHQn7hIPeW2xo
-	0eAnFAatftnh5rZBMEtblfuLlZB1w+/9O20=
-X-Received: by 2002:a05:701a:cbdd:20b0:1b7:7637:2511 with SMTP id a92af1059eb24-1c9b731b75cmr24941212c88.13.1798644895173;
-        Wed, 30 Dec 2026 07:34:55 -0800 (PST)
+        bh=3O/huBpQxAoY7EI2sB1sdBZ9DVe5Gk/1WFoj276ZxSo=;
+        b=aKHt352sfmpijCW0Ya6R8gTAUCNMi/AnNh1gXcYdXwszmDBD5DAJczRkg3hrGe2tkB
+         ii5i+VOZvSxJI1xGLQgmJh8EKIL6OynCtrc7hZrxkTaAsXN7D1rXLQuh//m41lALiwSO
+         /ljp/PPGtEKuRRgWtT5tkrKrhuUOmQZX0WohQj3WUIN6qvsB1CVI/T8/5MgJH3EDws0G
+         1W1p7yqHHulCalIQyTdJUty3YPeI59iLIdOt56RZOegmFJxDelMgbW+MhlyMlNqojXDs
+         KAiM0iaONEmacDIQiOXf6ox4jFkkg+4pQFzTkdJ7ln5xBnpSyWet3QniOue67yp7uNmw
+         ZIzw==
+X-Forwarded-Encrypted: i=1; AL+hErHnP4ZwOMxxrEBlh7kYLM0K6ftxLNeAm2N89ECIphxQuIGgnsgEdT+YEAtHvRRip8sZVgN7yzI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHMzR12jK5AMyE7UfMC2HK8P0zwsNY51v7nu67ckrR/j8i6CRn5
+	GQU7YfQmNmxdVx7wZUhbZ2jFU5GCyVxFrkMk0fOU5f0Jy7fBGDlSnL71
+X-Gm-Gg: AZFdTZeyuy3nkVv05RwOF6WMmiejhct0n/SGEiL658RTdSOUxzu/E02L4bZFP86kvAR
+	UAaYMcTMXbyS5a1QdpT0Z12/IMrZPb8uUgCz1NV7/N2Y/kurMBBkMQgE0n1A/bEdQQj8aU+23op
+	SMZCPE0hn80hbrS5Lg1yDT/cM+iqhCdcwS9ufPMDYqaLqkyCiV2B7aXK+kNNCWkbmR2hivJjmyM
+	+2qlp8bht5GSb5lroMYmIZlMxPGGHI1xvt7LOUHVDBSiDcqklaL3GxskYNivDnBu+l87aVP5ZB5
+	2ClTYSJ2DaHFwkZmbyQHynfQBB+7P/mgzoc+KhTVJUYK+tsOVU4KmCztZ581t/mp664zjNgzd4A
+	CIGaalRnMN2DXIQnIANX3cNNHCk3MgvezC0MvPk/91LYaNrx5hK8r1kvPtVM7tM5VPCr/xB4swJ
+	X05XOLOnXjzeuccsX21Pscte49dPyEUq/GnanQhmTZcvRsI7LzelOo9r41gAATlaeLp2fVDDI9F
+	Fl3qqP6U4Mj6B+FdQKpn2yy+PWG6ZLF6BmWa5KjRuLQizd0v+aSQR+rvM4MkDYnI7NkXR7Zemy+
+	DWw/oRGRu5OxehUW6Q4Wrsz4aZsXqok0LI4=
+X-Received: by 2002:a17:90a:e70e:b0:3bb:c3a0:bdf9 with SMTP id 98e67ed59e1d1-3bbc3a0bf54mr21044945a91.18.1798644904865;
+        Wed, 30 Dec 2026 07:35:04 -0800 (PST)
 Received: from dell ([82.117.226.23])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c153320c87sm104800931c88.0.2026.12.30.07.34.52
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9ae221f3esm60719630a91.0.2026.12.30.07.35.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 07:34:54 -0800 (PST)
+        Wed, 30 Dec 2026 07:35:04 -0800 (PST)
 From: Yuansheng Yang <0xbeac@gmail.com>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Duoming Zhou <duoming@zju.edu.cn>,
-	Yogesh Gaur <yogeshgaur.83@gmail.com>,
-	linux-media@vger.kernel.org,
+To: Neal Liu <neal_liu@aspeedtech.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	Joel Stanley <joel@jms.id.au>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>
+Cc: Ryan Chen <ryan_chen@aspeedtech.com>,
+	Billy Tsai <billy_tsai@aspeedtech.com>,
+	linux-aspeed@lists.ozlabs.org,
+	linux-crypto@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
 	stable@vger.kernel.org
-Subject: [PATCH] media: usb: siano: poison URBs before cancelling work in smsusb_stop_streaming()
-Date: Wed, 30 Dec 2026 23:34:49 +0800
-Message-ID: <20261230153449.1757466-1-0xbeac@gmail.com>
+Subject: [PATCH] crypto: aspeed - free IRQ before tasklet_kill() in aspeed_acry_remove()
+Date: Wed, 30 Dec 2026 23:34:58 +0800
+Message-ID: <20261230153458.1757591-1-0xbeac@gmail.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -98,97 +104,88 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-smsusb_stop_streaming() uses transient usb_kill_urb() followed by
-cancel_work_sync(&dev->surbs[i].wq). However, smsusb_onresponse() only
-bails out on -ESHUTDOWN; when usb_kill_urb() completes an in-flight URB
-with -ENOENT, smsusb_onresponse() falls through and re-initializes and
-schedules surb->wq (do_submit_urb()).
+aspeed_acry_probe() registers aspeed_acry_irq() via devm_request_irq()
+before enabling the clock, initializing done_task, and allocating the
+DMA buffer. In aspeed_acry_remove(), crypto_engine_exit() and
+tasklet_kill(&acry_dev->done_task) run without freeing acry_dev->irq.
 
-Because usb_kill_urb() does not prevent resubmission once it returns, a
-concurrent do_submit_urb() -> smsusb_submit_urb() can call
-usb_submit_urb() after usb_kill_urb() finishes. cancel_work_sync() then
-returns while the URB is actively in flight, leaving smsusb_term_device()
-to free the buffer, URB, and smsusb_device_t while the completion
-callback can still run and cause a use-after-free. Calling INIT_WORK()
-repeatedly in interrupt context also races with cancel_work_sync().
+As a result, aspeed_acry_irq() remains active across tasklet_kill(),
+dmam_alloc_coherent() teardown, and devm_clk_get_enabled() clock
+disable during devres unwinding. An interrupt arriving during removal
+or probe error can access unclocked registers and re-schedule
+acry_dev->done_task after tasklet_kill(), leading to a use-after-free
+after devres releases acry_dev.
 
-Initialize surbs[i].wq once in smsusb_init_device(), silently return
-from smsusb_onresponse() on -ENOENT, -ECONNRESET, and -EPERM (without
-spamming error logs during normal teardown), use usb_poison_urb() before
-cancel_work_sync() in smsusb_stop_streaming(), and unpoison the URBs in
-smsusb_resume() before restarting streaming.
+Move devm_request_irq() to right before aspeed_acry_register() (after
+the clock, crypto engine, tasklet, and DMA buffer are initialized),
+kill done_task on late probe failure, and call devm_free_irq() and
+tasklet_kill() before crypto_engine_exit() in aspeed_acry_remove().
 
-Fixes: ebad8e731c1c ("media: usb: siano: Fix use after free bugs caused by do_submit_urb")
+Fixes: 2f1cf4e50c95 ("crypto: aspeed - Add ACRY RSA driver")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
 ---
 Notes:
-  This supersedes an earlier unmerged patch that only moved INIT_WORK()
-  out of smsusb_onresponse() without poisoning URBs or handling -ENOENT
-  completion (Yogesh Gaur is CC'd):
-  https://lore.kernel.org/lkml/20261006124545.1778-1-yogeshgaur.83@gmail.com/
+  Compile-tested on x86_64 gcc 15.2.0 (CONFIG_COMPILE_TEST=y,
+  CONFIG_CRYPTO_DEV_ASPEED=y, CONFIG_CRYPTO_DEV_ASPEED_ACRY=y,
+  make W=1, 0 warnings). Reproduced pre-fix KASAN use-after-free in
+  aspeed_acry_done_task and verified 10/10 clean iterations post-fix
+  in QEMU with a DT-overlay harness; not tested on physical hardware.
 
-  Compile-tested on x86_64 gcc 15.2.0 (CONFIG_SMS_USB_DRV=y, make W=1,
-  0 warnings). Reproduced pre-fix KASAN slab-use-after-free in
-  smsusb_onresponse and verified 10/10 clean iterations post-fix in QEMU
-  using USB dummy_hcd; not tested on physical hardware.
+ drivers/crypto/aspeed/aspeed-acry.c | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
 
- drivers/media/usb/siano/smsusb.c | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/media/usb/siano/smsusb.c b/drivers/media/usb/siano/smsusb.c
-index 0fdc2e0..97c42e7 100644
---- a/drivers/media/usb/siano/smsusb.c
-+++ b/drivers/media/usb/siano/smsusb.c
-@@ -88,6 +88,10 @@ static void smsusb_onresponse(struct urb *urb)
- 	struct smsusb_urb_t *surb = (struct smsusb_urb_t *) urb->context;
- 	struct smsusb_device_t *dev = surb->dev;
+diff --git a/drivers/crypto/aspeed/aspeed-acry.c b/drivers/crypto/aspeed/aspeed-acry.c
+index 7ef7013..9ab0892 100644
+--- a/drivers/crypto/aspeed/aspeed-acry.c
++++ b/drivers/crypto/aspeed/aspeed-acry.c
+@@ -729,11 +729,6 @@ static int aspeed_acry_probe(struct platform_device *pdev)
+ 	if (acry_dev->irq < 0)
+ 		return acry_dev->irq;
  
-+	if (urb->status == -ENOENT || urb->status == -ECONNRESET ||
-+	    urb->status == -EPERM)
-+		return;
-+
- 	if (urb->status == -ESHUTDOWN) {
- 		pr_err("error, urb status %d (-ESHUTDOWN), %d bytes\n",
- 			urb->status, urb->actual_length);
-@@ -143,7 +147,6 @@ static void smsusb_onresponse(struct urb *urb)
- 
- 
- exit_and_resubmit:
--	INIT_WORK(&surb->wq, do_submit_urb);
- 	schedule_work(&surb->wq);
- }
- 
-@@ -178,9 +181,8 @@ static void smsusb_stop_streaming(struct smsusb_device_t *dev)
- 	int i;
- 
- 	for (i = 0; i < MAX_URBS; i++) {
--		usb_kill_urb(dev->surbs[i].urb);
--		if (dev->surbs[i].wq.func)
--			cancel_work_sync(&dev->surbs[i].wq);
-+		usb_poison_urb(dev->surbs[i].urb);
-+		cancel_work_sync(&dev->surbs[i].wq);
- 
- 		if (dev->surbs[i].cb) {
- 			smscore_putbuffer(dev->coredev, dev->surbs[i].cb);
-@@ -405,6 +407,8 @@ static int smsusb_init_device(struct usb_interface *intf, int board_id)
- 	usb_set_intfdata(intf, dev);
- 	dev->udev = interface_to_usbdev(intf);
- 	dev->state = SMSUSB_DISCONNECTED;
-+	for (i = 0; i < MAX_URBS; i++)
-+		INIT_WORK(&dev->surbs[i].wq, do_submit_urb);
- 
- 	for (i = 0; i < intf->cur_altsetting->desc.bNumEndpoints; i++) {
- 		struct usb_endpoint_descriptor *desc =
-@@ -622,6 +626,8 @@ static int smsusb_resume(struct usb_interface *intf)
- 		}
+-	rc = devm_request_irq(dev, acry_dev->irq, aspeed_acry_irq, 0,
+-			      dev_name(dev), acry_dev);
+-	if (rc)
+-		return rc;
+-
+ 	acry_dev->clk = devm_clk_get_enabled(dev, NULL);
+ 	if (IS_ERR(acry_dev->clk)) {
+ 		dev_err(dev, "Failed to get acry clk\n");
+@@ -772,15 +767,22 @@ static int aspeed_acry_probe(struct platform_device *pdev)
+ 						 GFP_KERNEL);
+ 	if (!acry_dev->buf_addr) {
+ 		rc = -ENOMEM;
+-		goto err_engine_rsa_start;
++		goto err_tasklet_kill;
  	}
  
-+	for (i = 0; i < MAX_URBS; i++)
-+		usb_unpoison_urb(dev->surbs[i].urb);
- 	smsusb_start_streaming(dev);
++	rc = devm_request_irq(dev, acry_dev->irq, aspeed_acry_irq, 0,
++			      dev_name(dev), acry_dev);
++	if (rc)
++		goto err_tasklet_kill;
++
+ 	aspeed_acry_register(acry_dev);
+ 
+ 	dev_info(dev, "Aspeed ACRY Accelerator successfully registered\n");
+ 
  	return 0;
+ 
++err_tasklet_kill:
++	tasklet_kill(&acry_dev->done_task);
+ err_engine_rsa_start:
+ 	crypto_engine_exit(acry_dev->crypt_engine_rsa);
+ clk_exit:
+@@ -793,8 +795,9 @@ static void aspeed_acry_remove(struct platform_device *pdev)
+ 	struct aspeed_acry_dev *acry_dev = platform_get_drvdata(pdev);
+ 
+ 	aspeed_acry_unregister(acry_dev);
+-	crypto_engine_exit(acry_dev->crypt_engine_rsa);
++	devm_free_irq(&pdev->dev, acry_dev->irq, acry_dev);
+ 	tasklet_kill(&acry_dev->done_task);
++	crypto_engine_exit(acry_dev->crypt_engine_rsa);
  }
+ 
+ MODULE_DEVICE_TABLE(of, aspeed_acry_of_matches);
 base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
 -- 
 2.53.0
