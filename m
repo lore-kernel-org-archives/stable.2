@@ -1,60 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798662480;
-	b=ss4nurTNOKymsksJLmy3g7Jj/1WPDHdoueUVhXSREN6hr+GgLUEjHZXzcaBMlnt6bYGo
-	 h++OD1q1MP5td+DIefHc4F0svUkcTpwhUjylqJsZKiNOG+V5p7YHqrcQe1ZRYm/K6O4nh
-	 Q0sohWkCifkeFT24NhsqPAHK8JW+tHpFD5nfpyYOO18073liYUmuwsoTm79GNuRcC2zpq
-	 sj4bPYNC0W34ShfdYC8Z4YPr9MMqt7VNpil16c6YyTR+FsK97KCdKxuXxchK/cM59gLcp
-	 SFx5zNRcXMbSXIFbQ19Oei897S6eqzB5wzThxwsj28fJyFzdA83xztOVgQAh61llmOw==
+	t=1798662563;
+	b=SSXYw7Hj0AuGGJl2QrLMGV3vZU0BG6N2HD9VycNojrWCmiuINCAgD6nf0QtQb4Jj2+nz
+	 5S5nDt7y/JB8lSsDPFxOiG3vD+ISBpCwQcrlsLN4ZZf6v6tTLgR8coDB4toYlCIlJfcXk
+	 W17WFhFKYXYICyrPNkyNFaiDP3TXQOHs4D/EgkYppRL6hPJtYLjIz1Twrx1H1nj0VaOxi
+	 Gm7ALW4//S50SqxXYMUifixu3EFvK2KYFrtBdkKWM2tG762zAV8kUPSEulQao73I6Rd2f
+	 SKW3czDlzPr9eKxOgvT9aEnbKY0BUc3QC6v1MDOoHG3OG7x0kSgpZ+AKQX2YE42+9Aw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798662480;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=h7xpaCczGvVfjOreQ8WI+iH+CUL+9+4VKKuXZbKCR1c=;
-	b=uh1Bl7WCLS+jcHkw2ely+ZcfZk0ir85Wniu6rXO1qbSz1rhSM1E6Xbx8+jdZqAn9Vxzg
-	 8zScIanMLm/7TPzIaSz8CxqOxPOWtoFEFDRBuRo7ie22xN/S8ykgpKaQOB6d5Mpk5uv/0
-	 rgO9kt+SsZ3x7ToQ9Cwt20SP03Y8Bpyr5svEMZMgC4c/bI7cfkHl1HWk7FctDX2OFKKNU
-	 Y322gfP+YohNIvnN3snt9BRV2BhDko7DXuLa4Z6zhpnJvHkGjvDTYhe7wsMOzSIDIdk4v
-	 3oRvLbKLzQp36Qr1Q3sHtG2iSsuLv5taMfkG/GaFHmaLlAWuC1BQzjcULtXtAWReOAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798662563;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=ZCBNnpSQdp/bS6CkjzjZuchCH1gZ8t3cSZl/V6KgWF0=;
+	b=hP8bPCeOnZ6au+0l8QgNjt773ZG7dP5v1a+S74ZE3M3jsdBALbTudvI4lUyrjDZaoTxC
+	 Jc9FN2fHPb2jDDSA7J1BqmiVYNlv818+HsXDAuQDhYfu18tMh9cZwAX9p23aDEZGpA6mC
+	 o0pZ3HyHO6ie+Ai1LFoQRIblHFmIle0P4bbxIsGiHy/TCxWDNu+ahWur5xub7u3RURIRy
+	 4k1tz+3tgYt+jWaGxMVB5Lr6kvYVhKEsWUB6chKxS+ZjsgL+lQGHQxA2uhoYaOcoTSV+0
+	 irAS+cpGNToKPnfqxFBrvKsfQ+C+z3WeyDDz9YWjI1ZGWmwE1xuegNGV/m51NfHIssQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YO8tKm/O";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--domhuh.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lrRCl2Rt;
+	arc=none smtp.remote-ip=74.125.82.71
+Received: from mail-dl1-f71.google.com (mail-dl1-f71.google.com [74.125.82.71])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C4E6606A31F;
-	Wed, 30 Dec 2026 20:28:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DAA9606A687
+	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 20:29:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DAA9606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--domhuh.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YO8tKm/O
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F174F1F000DA;
-	Wed, 30 Dec 2026 20:27:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798662480;
-	bh=h7xpaCczGvVfjOreQ8WI+iH+CUL+9+4VKKuXZbKCR1c=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=YO8tKm/OG6ygAFN2588jJ6R8C4RK6A87vcGsngCYwso0oioM2WYiRpbUHpPxfLQzf
-	 SdegrnCpy0lStJ/OiddhuBe+R4HBz0iryepHl0tQonboB0XrwZ3I7neaXV6eQYqijQ
-	 PZJhpjtKYOnrz+u0isD0kxAzWZKEHDUekvDOsi+JyoV02QDGhZt+X58pi5M5XxbeMK
-	 9piyoTszTUP3tQgZSk5UrYlveoWd7rFiMcRJkUghYno5yJGx4nf5nRgJBG6nWOF7XW
-	 NJyWACMoDMP5TNPGBtIdwJb5WDzAKl+7FTiMayWr78ZbmrrS+j3c9KTGV3j5rf2CYs
-	 cZaP3DMgRTIJQ==
-Date: Wed, 30 Dec 2026 12:27:59 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: "Nikhil P. Rao" <nikhil.rao@amd.com>
-Cc: Brett Creeley <brett.creeley@amd.com>, Andrew Lunn
- <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, "Eric
- Dumazet" <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- <netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>, Eric Joyner
- <eric.joyner@amd.com>, Abhijit Gangurde <abhijit.gangurde@amd.com>, "Allen
- Hubbe" <allen.hubbe@amd.com>, Breno Leitao <leitao@debian.org>,
- <stable@vger.kernel.org>
-Subject: Re: [PATCH net v4 0/4] ionic: fix register reads racing the BAR
- unmap on PCI reset
-Message-ID: <20261230122759.3a7f2f44@kernel.org>
-In-Reply-To: <20261223-b4-pr60-v4-0-63aac19e6326@amd.com>
-References: <20261223-b4-pr60-v4-0-63aac19e6326@amd.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lrRCl2Rt
+Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-1c04a487203so16540981c88.1
+        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 12:29:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1798662562; x=1799267362; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ZCBNnpSQdp/bS6CkjzjZuchCH1gZ8t3cSZl/V6KgWF0=;
+        b=lrRCl2RtnYtTgSmdcNLmRvyTrE5BzAcjs0gNGE5f2E3WvT4WEw9rZhlKHkspT/Ygwt
+         puEAlLAs9VXhDLOvsFz+GHpIEDByc8+b3edb9oGPsOSDewjf3xvXoRAtf9BwKpAY4d/x
+         fF9nVgIfy9OHx68sw9p1pPyVxyf5OW9ALvFGn5p1GC4MKLX4pjcyBiCAiQKq2y/RHKbI
+         lWw29mV4cxHa03M3HXoYYkZ1d7e4vdtKrT5Gi3sqD1ztm5gpmT60DJYH9GbQ59Z6l5Am
+         DKgKOrEazHo1G22uYDHSiH90T64t6LSWpHov9Mcyo1E4Q7Dg+vPeYDQgpKuODiSNGdjn
+         z69w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798662562; x=1799267362;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ZCBNnpSQdp/bS6CkjzjZuchCH1gZ8t3cSZl/V6KgWF0=;
+        b=v5VZ3lFu6C3WD5dPzUIzlpGw1ZC8jzU4EkgdBC6Ewruq/3bRQQMe4RZOMrtsa5d6Yf
+         IegRPIl7o/MJ6btRnB2MMaTs+mymOG7pfBZs3jz+gdYRzmihlp4L2gxqKg3DXr92rUI+
+         m+FvZ+OgEyv5sc6XLs4Fv+6QoYgPcqvCX4Cwjdwjg6b+CqxYo2lNmFFEVo8y/N80u3vp
+         YJgZVSpTR+nVGBGRaiu6SEsLKI4/bN617TXafuRvw3HsFFQSF5d6QMMWdG6c7MQ6aE+E
+         /QFVR/UqzSXvt0mFeNtUvE/KihMGyDAesO62WWIri/XrLGzcuvwDo4qz8g6v1ddGY4HO
+         8F6g==
+X-Forwarded-Encrypted: i=1; AL+hErHpR0U1CYdaxbS8XsEbzU3Gti0VVnh8utCK6Q6bxHLbx/En6LOASHsAn5gfEpuLZcxAZnUsbXg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHAbq/BRd3o9yTGDE3fktEwk5/wSqm1gbM6SNn+ltlcLy0rGh/y
+	ZwmGmx0S1j7sjoTa21nnJ1oG+EI6pF7kDG1MAD+2OvsVpvFDXuw1yAoWEt+PG53o+LjcmG5REc9
+	5j7u/0A==
+X-Received: from dlea13-n2.prod.google.com ([2002:a05:701b:420d:20b0:1b7:76a8:c644])
+ (user=domhuh job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7023:e61:20b0:1a7:78a3:bda8
+ with SMTP id a92af1059eb24-1c9b8752e66mr27093791c88.27.1798662561450; Wed, 30
+ Dec 2026 12:29:21 -0800 (PST)
+Date: Wed, 30 Dec 2026 20:29:05 +0000
+In-Reply-To: <20261230202907.2066132-1-domhuh@google.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,28 +78,67 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+References: <20261230202907.2066132-1-domhuh@google.com>
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <20261230202907.2066132-2-domhuh@google.com>
+Subject: [PATCH 1/2] ext4: skip s_writepages_rwsem when mapping has no dirty pages
+From: Dom Huh <domhuh@google.com>
+To: "Theodore Ts'o" <tytso@mit.edu>
+Cc: Andreas Dilger <adilger.kernel@dilger.ca>, Baokun Li <libaokun@linux.alibaba.com>, 
+	Jan Kara <jack@suse.cz>, Ojaswin Mujoo <ojaswin@linux.ibm.com>, 
+	Ritesh Harjani <ritesh.list@gmail.com>, Zhang Yi <yi.zhang@huawei.com>, 
+	Eric Biggers <ebiggers@google.com>, linux-ext4@vger.kernel.org, 
+	Dom Huh <domhuh@google.com>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Wed, 23 Dec 2026 11:09:24 +0000 Nikhil P. Rao wrote:
-> A PCI reset of an ionic device runs ionic_reset_prepare(), which ends in
-> ionic_clear_pci(): it clears the driver's pointers into BAR0 and unmaps
-> it. Several readers test one of those pointers and then read through it
-> without synchronizing with that teardown, so a reset that lands between
-> the test and the read makes them access the unmapped BAR. Patches 1-3
-> close those windows, and patch 4 fixes ethtool -C updates that race the
-> queue teardown and BAR unmap of a reset in the same way.
+ext4_writepages() acquires the per-filesystem s_writepages_rwsem for read
+before calling ext4_do_writepages(), which then returns early when
+!mapping->nrpages || !mapping_tagged(mapping, PAGECACHE_TAG_DIRTY).
 
-Dunno, this complicates the code a lot for a PCIe reset
-which is rare and probably fatal 90% of the time.
+When concurrent tasks toggle FS_EXTENT_FL via FS_IOC_SETFLAGS (or
+EXT4_IOC_MIGRATE), ext4_ind_migrate() and ext4_ext_migrate() take
+s_writepages_rwsem for write. Because writeback_sb_inodes() processes one
+inode at a time, a sync() flusher with many metadata-only dirty inodes
+repeatedly queues behind waiting writers and can stall for minutes.
 
-Can we not unregister all the interfaces on PCIe reset
-and re-register them back?  I feel like we used to
-try to recover without unregistering the netdev because
-hotplug was unreliable and unit scripts wouldn't run
-again to configure the interfaces. Systemd solved that.
+Check for a non-empty mapping with PAGECACHE_TAG_DIRTY before taking
+s_writepages_rwsem so metadata-only dirty inodes bypass the lock. This
+also avoids the per-inode synchronization overhead added in the following
+patch for no-op writepages calls. Keep the existing check inside
+ext4_do_writepages() for the journalled_more_data retry and
+ext4_normal_submit_inode_data_buffers().
 
-Either way, the finding on the last patch looks new
-and needs to be addressed or answered so:
-pw-bot: cr
+Note that ext4_writepages() tracepoints are no longer emitted for
+mappings with no dirty pages. On a 6.18.67 QEMU/KVM reproducer (8 vCPU,
+throttled ext4, 64 FS_EXTENT_FL flippers, 16 fdatasync writers), this
+alone drops sync() on 200k empty dirty inodes from >90s to 0.99s, while
+inodes with dirty pages still starve until extent migration is moved off
+s_writepages_rwsem in the next patch.
+
+Fixes: 29bc9cea0e13 ("ext4: move percpu_rwsem protection into ext4_writepages()")
+Cc: stable@vger.kernel.org
+Signed-off-by: Dom Huh <domhuh@google.com>
+---
+ fs/ext4/inode.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
+index 07a62d8569d3..80f30f24811a 100644
+--- a/fs/ext4/inode.c
++++ b/fs/ext4/inode.c
+@@ -3243,6 +3243,9 @@ static int ext4_writepages(struct address_space *mapping,
+ 	if (unlikely(ret))
+ 		return ret;
+ 
++	if (!mapping->nrpages || !mapping_tagged(mapping, PAGECACHE_TAG_DIRTY))
++		return 0;
++
+ 	alloc_ctx = ext4_writepages_down_read(sb);
+ 	ret = ext4_do_writepages(&mpd);
+ 	/*
+
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+-- 
+2.98.0.rc2.307.g244b56dba8-goog
+
