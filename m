@@ -1,59 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798618311;
-	b=coL95tYKkRMxHrCxKTnwznzjt4QIyeV0ccJ/lS77BufYS9tWl+OcRo4uV1UIrK+c7YN5
-	 h/qLBU2duLQ5Ig2CAQHY+U5udHE1mdkmp48jdqTAG+mfFMPQ4j3mRaUIcNj+f/KrzDgY+
-	 sW7MNL/6tpgatv5+EgQUWnfiGJwu/z2ZjLxvq299zEuu1AYOiwd6077OD2tPVGL7EMDrO
-	 gM9b/lr/xo+ePCfT61r4NQi1UJv2da7yEANmuVn8a24UcUTxIyR2vtZ5ynTqGFC42mDvb
-	 oovKWep3avYEF8J+6NXjTB/ywypPVTVvglJbZ4USgCOh4lBgQRVO48pZsZHrXEusqcA==
+	b=rcAFuXPJTj5OrZkKqBdpD+qKpQl653KJaxmnMW/9meyLb19RZS6yf5C3U9I2fblNpNUq
+	 Ar+h75FV4JUq31ndpR6PJH61LMlzaVY0zpNWswHBTnlGnUctY/xVF0qmbeadGk4ZjD/wT
+	 cg3KKtUxP9fsL53xYDN58D20P32MezKDubyc7t4DjMay+CWa76gOuk/EFAWXBOSKDFFjx
+	 mdUXusHPzXiv8BOviRxPR4GFa0uFkXsun4O7ikZCWdmR5zKtD8qyCPsv8BsfgSFfwCBlv
+	 kWCzMNgR3YR0Cc8Bd320HBlGvHOdf3MCqNrvqazFP7e23f62Hal+mslkOrAtwMLtReQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798618311;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=xSpum95aSbEhWGSDeHddK5uxwBf6GQ1Vk9htE8DTmcE=;
-	b=Nkqys2xaVNhz5wBk85Wv3gs11hDHSDANEr/l7wUJF0pE/E6tQ2nuf1ZFyaFPaLGEeWKs
-	 x6FSfdmVOueCuA4+fZF9gRb9wtnWS4whM0uW5MiGxP5fVj5/jnJC8J+L9N5Jb6P/ZRUaF
-	 bpYQNCgIuBr2G1Uo6sBQYQkbYBH04LT598UbHMApNRgPvWF44zrNo0tzvks3kdh/vI5ZI
-	 5gujkshgDcZUKPkunp3EWD5shWs+RlL8Js9QEfRSoK34QbOXoTgSR/l6O3d9IXOTABiPY
-	 pXLZ3MKxNQqY1JrD8rrjnY8Vs32Kaj7wd3wXnqEI8WK1sQObyxNa6ZKAaaMXyo+v+RA==
+	 Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=shdihqK/QQXMzpM7MsplG9YPxZhNWFnzMouFzifrc1o=;
+	b=M76BgzbgtjEfDi69LwSyUTMPnV4q7IiP5LQKpbDeoDazCP1V26/JFja0JigBIyfDL0ye
+	 8R5Z8Vg4TKtxgpBV39Hh4lUsAZFM3UNA3vgjC7IdIqdo/lCvqJAvJ+WWjUxVU9mVXTtzs
+	 ffILMtU/93PKK65avjdAVFPQ4fZhJnMfbXgL4KONNxosLT+YScmXBKFkZr2kYSghwEYWt
+	 gwLfiwMZFH5TUYPNhQGZmgMorJrm0OECInacQx2WX3SIUVW41FBxDz7EfLV34ZbPuGe3N
+	 RyiRkQkAfDMV1rp+fYMztkG8rnB8kyssRruxPuNCT3FuGglmI2B832yLQvpvIfNIqvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=GU16JzUV;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="OlbF4/1I";
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE35C606A335;
-	Wed, 30 Dec 2026 08:11:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE35C606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B62D7606A68E;
+	Wed, 30 Dec 2026 08:11:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B62D7606A68E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=GU16JzUV
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=OlbF4/1I
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
 	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
-	MIME-Version; bh=xSpum95aSbEhWGSDeHddK5uxwBf6GQ1Vk9htE8DTmcE=;
-	b=GU16JzUVUyoMTpqu/g0iwh6YwJjoUaBSOvMJCEjoul1vV91jOIBDYzpKKYUTkH
-	hCgK6tE5N9i2TMwh+U7E4R4A4qqhCdafYwtUf5EMe8GWviTczxpHT/Jyux1lllPg
-	S4TTo+oFO71bJEV8ShKlJWKQwfeDEiyHrcr9YRqVKlob4=
+	MIME-Version; bh=shdihqK/QQXMzpM7MsplG9YPxZhNWFnzMouFzifrc1o=;
+	b=OlbF4/1IQ8posaTF+ZFjBGuScghTT4kh9fkmafYivGLS8t3RTGG3zh6gFGwkdM
+	ODER3iirOnMvjkWAaY5dBK1taEFu/R2GMNeWM/OZhUxVXCIaCx0m+YqzWNokQy0X
+	4iwm39DHPgDcKQiwH58PHG2M20+cwBwuTew2MLBJVZZQs=
 Received: from NUCI9.lan (unknown [])
-	by gzsmtp4 (Coremail) with SMTP id PygvCgD3P6OxvDRr7J5aOw--.47759S2;
-	Wed, 30 Dec 2026 16:11:29 +0800 (CST)
+	by gzsmtp4 (Coremail) with SMTP id PygvCgD3P6OxvDRr7J5aOw--.47759S4;
+	Wed, 30 Dec 2026 16:11:32 +0800 (CST)
 From: River Zhou <riverzhou2000@163.com>
 To: vikash.garodia@oss.qualcomm.com
 Cc: dikshita.agarwal@oss.qualcomm.com, abhinav.kumar@linux.dev, bod@kernel.org,
  mchehab@kernel.org, linux-arm-msm@vger.kernel.org,
  linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
  stable@vger.kernel.org
-Subject:
- [PATCH v4 0/2] media: iris: SM8250 HFI Gen1 EOS fix and VA-API support
-Date: Wed, 30 Dec 2026 16:11:29 +0800
-Message-ID: <179861828923.16808.2897437674128774030@163.com>
+Subject: [PATCH v4 2/2] media: iris: add VA-API and 10-bit decode support for
+ SM8250 HFI Gen1
+Date: Wed, 30 Dec 2026 16:11:32 +0800
+Message-ID: <179861829223.16808.995041389682383205@163.com>
+In-Reply-To: <179861828923.16808.2897437674128774030@163.com>
+References: <179861828923.16808.2897437674128774030@163.com>
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,27 +66,265 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:PygvCgD3P6OxvDRr7J5aOw--.47759S2
-X-Coremail-Antispam: 1Uf129KBjvdXoWrtrW7CFW3Jw17trW8Jr17GFg_yoW3urbE93
-	98Wa4UWayxAF93Grs3GrsIvasIv348Jr1qvFn8Xr42kFy5Jrn8uayqyF1fJr4xZayvkFn8
-	tF9Yq392krZ0vjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IU1KiiDUUUUU==
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6xFDR2s0vLHeCQAA37
+X-CM-TRANSID:PygvCgD3P6OxvDRr7J5aOw--.47759S4
+X-Coremail-Antispam: 1Uf129KBjvJXoW3Kw1kuFW5Xr4kGry5WF15Arb_yoWDZFyxpF
+	y5CrZI9rW8WF1jvw1DJw4UuF98twnYgFWjgFZ3Z343Ca15Wa929r10k3WfCr97JryIv3W3
+	Aw13Jrs0kw4YvrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jq1vsUUUUU=
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6xRESGs0vLTerwAA3V
 
-This is v4 of the media iris series. v3 split the combined patch into the
-SM8250 EOS/drain fix and the VA-API/10-bit decode support. The VA-API patch
-was still based on 7.3.11 and did not apply to current linux-next, which now
-has additional AV1 and slice controls. Rebase that patch onto current
-linux-next; the EOS/drain patch is unchanged and still applies cleanly.
+Add the DISPLAY_DELAY and DISPLAY_DELAY_ENABLE firmware capabilities, the
+HFI output-order property, and a larger capture buffer pool required by
+qcom-va-driver. Teach the Gen1 decoder the SM8250 0x20002 bit-depth value
+and the P010/TP10 buffer formats so HEVC Main10 and VP9 profile 2 decode
+correctly.
 
-The lab-only module parameter from the earlier version remains removed.
+Tested on the Lenovo Legion Y700 Gen1 (TB-9707F, SM8250-AC) with Linux
+7.3.11 and the corresponding board support.
 
-Testing was done on the Lenovo Legion Y700 Gen1 (TB-9707F, SM8250-AC)
-with Linux 7.3.11 and the corresponding board support. Both patches apply
-in order to current linux-next and pass checkpatch --strict.
-
-River Zhou (2):
-  media: iris: fix SM8250 HFI Gen1 decode EOS and drain handling
-  media: iris: add VA-API and 10-bit decode support for SM8250 HFI Gen1
+Signed-off-by: River Zhou <riverzhou2000@163.com>
 ---
+ drivers/media/platform/qcom/iris/iris_ctrls.c |  8 +++++
+ .../media/platform/qcom/iris/iris_hfi_gen1.c  | 10 ++++++
+ .../qcom/iris/iris_hfi_gen1_command.c         | 32 +++++++++++++++----
+ .../qcom/iris/iris_hfi_gen1_defines.h         |  5 +++
+ .../qcom/iris/iris_hfi_gen1_response.c        | 18 +++++++++--
+ .../platform/qcom/iris/iris_platform_common.h |  2 ++
+ drivers/media/platform/qcom/iris/iris_vidc.c  |  2 ++
+ 7 files changed, 68 insertions(+), 9 deletions(-)
+
+diff --git a/drivers/media/platform/qcom/iris/iris_ctrls.c b/drivers/media/pl=
+atform/qcom/iris/iris_ctrls.c
+index 2fd5cec..a9817e9 100644
+--- a/drivers/media/platform/qcom/iris/iris_ctrls.c
++++ b/drivers/media/platform/qcom/iris/iris_ctrls.c
+@@ -163,6 +163,10 @@ static enum platform_inst_fw_cap_type iris_get_cap_id(u3=
+2 id)
+ 		return SLICE_MAX_BYTES;
+ 	case V4L2_CID_MPEG_VIDEO_MULTI_SLICE_MAX_MB:
+ 		return SLICE_MAX_MB;
++	case V4L2_CID_MPEG_VIDEO_DEC_DISPLAY_DELAY:
++		return DISPLAY_DELAY;
++	case V4L2_CID_MPEG_VIDEO_DEC_DISPLAY_DELAY_ENABLE:
++		return DISPLAY_DELAY_ENABLE;
+ 	default:
+ 		return INST_FW_CAP_MAX;
+ 	}
+@@ -314,6 +318,10 @@ static u32 iris_get_v4l2_id(enum platform_inst_fw_cap_ty=
+pe cap_id)
+ 		return V4L2_CID_MPEG_VIDEO_MULTI_SLICE_MAX_BYTES;
+ 	case SLICE_MAX_MB:
+ 		return V4L2_CID_MPEG_VIDEO_MULTI_SLICE_MAX_MB;
++	case DISPLAY_DELAY:
++		return V4L2_CID_MPEG_VIDEO_DEC_DISPLAY_DELAY;
++	case DISPLAY_DELAY_ENABLE:
++		return V4L2_CID_MPEG_VIDEO_DEC_DISPLAY_DELAY_ENABLE;
+ 	default:
+ 		return 0;
+ 	}
+diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen1.c b/drivers/media=
+/platform/qcom/iris/iris_hfi_gen1.c
+index 1f87cef..ebc92fc 100644
+--- a/drivers/media/platform/qcom/iris/iris_hfi_gen1.c
++++ b/drivers/media/platform/qcom/iris/iris_hfi_gen1.c
+@@ -14,6 +14,16 @@
+ #define BITRATE_STEP		100
+=20
+ static const struct platform_inst_fw_cap inst_fw_cap_sm8250_dec[] =3D {
++	{
++		.cap_id =3D DISPLAY_DELAY_ENABLE,
++		.min =3D 0, .max =3D 1, .step_or_mask =3D 1, .value =3D 0,
++		.flags =3D CAP_FLAG_INPUT_PORT,
++	},
++	{
++		.cap_id =3D DISPLAY_DELAY,
++		.min =3D 0, .max =3D 0, .step_or_mask =3D 1, .value =3D 0,
++		.flags =3D CAP_FLAG_INPUT_PORT,
++	},
+ 	{
+ 		.cap_id =3D PIPE,
+ 		/* .max, .min and .value are set via platform data */
+diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen1_command.c b/drive=
+rs/media/platform/qcom/iris/iris_hfi_gen1_command.c
+index 06c8fea..cb1acdd 100644
+--- a/drivers/media/platform/qcom/iris/iris_hfi_gen1_command.c
++++ b/drivers/media/platform/qcom/iris/iris_hfi_gen1_command.c
+@@ -498,6 +498,10 @@ iris_hfi_gen1_packet_session_set_property(struct hfi_ses=
+sion_set_property_pkt *p
+ 	packet->data[0] =3D ptype;
+=20
+ 	switch (ptype) {
++	case HFI_PROPERTY_PARAM_VDEC_OUTPUT_ORDER:
++		packet->data[1] =3D *(u32 *)pdata;
++		packet->shdr.hdr.size +=3D sizeof(u32);
++		break;
+ 	case HFI_PROPERTY_PARAM_FRAME_SIZE: {
+ 		struct hfi_framesize *in =3D pdata, *fsize =3D prop_data;
+=20
+@@ -839,21 +843,24 @@ static int iris_hfi_gen1_set_raw_format(struct iris_ins=
+t *inst, u32 plane)
+ 		pixelformat =3D inst->fmt_dst->fmt.pix_mp.pixelformat;
+ 		if (iris_split_mode_enabled(inst)) {
+ 			fmt.buffer_type =3D HFI_BUFFER_OUTPUT;
+-			fmt.format =3D HFI_COLOR_FORMAT_NV12_UBWC;
++			fmt.format =3D pixelformat =3D=3D V4L2_PIX_FMT_P010 ?
++				HFI_COLOR_FORMAT_TP10_UBWC : HFI_COLOR_FORMAT_NV12_UBWC;
+=20
+ 			ret =3D hfi_gen1_set_property(inst, ptype, &fmt, sizeof(fmt));
+ 			if (ret)
+ 				return ret;
+=20
+ 			fmt.buffer_type =3D HFI_BUFFER_OUTPUT2;
+-			fmt.format =3D pixelformat =3D=3D V4L2_PIX_FMT_NV12 ?
+-				HFI_COLOR_FORMAT_NV12 : HFI_COLOR_FORMAT_NV12_UBWC;
++			fmt.format =3D pixelformat =3D=3D V4L2_PIX_FMT_P010 ? HFI_COLOR_FORMAT_P0=
+10 :
++				(pixelformat =3D=3D V4L2_PIX_FMT_NV12 ?
++				 HFI_COLOR_FORMAT_NV12 : HFI_COLOR_FORMAT_NV12_UBWC);
+=20
+ 			ret =3D hfi_gen1_set_property(inst, ptype, &fmt, sizeof(fmt));
+ 		} else {
+ 			fmt.buffer_type =3D HFI_BUFFER_OUTPUT;
+-			fmt.format =3D pixelformat =3D=3D V4L2_PIX_FMT_NV12 ?
+-				HFI_COLOR_FORMAT_NV12 : HFI_COLOR_FORMAT_NV12_UBWC;
++			fmt.format =3D pixelformat =3D=3D V4L2_PIX_FMT_P010 ? HFI_COLOR_FORMAT_P0=
+10 :
++				(pixelformat =3D=3D V4L2_PIX_FMT_NV12 ?
++				 HFI_COLOR_FORMAT_NV12 : HFI_COLOR_FORMAT_NV12_UBWC);
+=20
+ 			ret =3D hfi_gen1_set_property(inst, ptype, &fmt, sizeof(fmt));
+ 		}
+@@ -878,12 +885,14 @@ static int iris_hfi_gen1_set_format_constraints(struct =
+iris_inst *inst, u32 plan
+=20
+ 	pconstraint.buffer_type =3D HFI_BUFFER_OUTPUT2;
+ 	pconstraint.num_planes =3D 2;
+-	pconstraint.plane_format[0].stride_multiples =3D 128;
++	pconstraint.plane_format[0].stride_multiples =3D
++		inst->fmt_dst->fmt.pix_mp.pixelformat =3D=3D V4L2_PIX_FMT_P010 ? 256 : 128;
+ 	pconstraint.plane_format[0].max_stride =3D 8192;
+ 	pconstraint.plane_format[0].min_plane_buffer_height_multiple =3D 32;
+ 	pconstraint.plane_format[0].buffer_alignment =3D 256;
+=20
+-	pconstraint.plane_format[1].stride_multiples =3D 128;
++	pconstraint.plane_format[1].stride_multiples =3D
++		inst->fmt_dst->fmt.pix_mp.pixelformat =3D=3D V4L2_PIX_FMT_P010 ? 256 : 128;
+ 	pconstraint.plane_format[1].max_stride =3D 8192;
+ 	pconstraint.plane_format[1].min_plane_buffer_height_multiple =3D 16;
+ 	pconstraint.plane_format[1].buffer_alignment =3D 256;
+@@ -1132,6 +1141,15 @@ static int iris_hfi_gen1_session_set_config_params(str=
+uct iris_inst *inst, u32 p
+ 		}
+ 	}
+=20
++	if (inst->domain =3D=3D DECODER && V4L2_TYPE_IS_OUTPUT(plane) &&
++	    (inst->fw_caps[DISPLAY_DELAY_ENABLE].flags & CAP_FLAG_CLIENT_SET)) {
++		u32 order =3D inst->fw_caps[DISPLAY_DELAY_ENABLE].value ?
++			    HFI_OUTPUT_ORDER_DECODE : HFI_OUTPUT_ORDER_DISPLAY;
++
++		return hfi_gen1_set_property(inst, HFI_PROPERTY_PARAM_VDEC_OUTPUT_ORDER,
++					    &order, sizeof(order));
++	}
++
+ 	return 0;
+ }
+=20
+diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen1_defines.h b/drive=
+rs/media/platform/qcom/iris/iris_hfi_gen1_defines.h
+index 6981e6e..f419cd3 100644
+--- a/drivers/media/platform/qcom/iris/iris_hfi_gen1_defines.h
++++ b/drivers/media/platform/qcom/iris/iris_hfi_gen1_defines.h
+@@ -82,6 +82,9 @@
+ #define HFI_BUFFER_INTERNAL_SCRATCH_2			0x8
+=20
+ #define HFI_PROPERTY_SYS_CODEC_POWER_PLANE_CTRL		0x5
++#define HFI_PROPERTY_PARAM_VDEC_OUTPUT_ORDER		0x1203005
++#define HFI_OUTPUT_ORDER_DISPLAY			0x1000001
++#define HFI_OUTPUT_ORDER_DECODE			0x1000002
+ #define HFI_PROPERTY_SYS_IMAGE_VERSION			0x6
+=20
+ #define HFI_PROPERTY_PARAM_FRAME_SIZE			0x1001
+@@ -100,6 +103,8 @@
+ #define HFI_CORE_ID_1					1
+ #define HFI_COLOR_FORMAT_NV12				0x02
+ #define HFI_COLOR_FORMAT_NV12_UBWC			0x8002
++#define HFI_COLOR_FORMAT_P010				0x4003
++#define HFI_COLOR_FORMAT_TP10_UBWC			0xc002
+=20
+ #define HFI_MSG_SYS_INIT				0x20001
+ #define HFI_MSG_SYS_SESSION_INIT			0x20006
+diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c b/driv=
+ers/media/platform/qcom/iris/iris_hfi_gen1_response.c
+index 8026f9b..c253fa6 100644
+--- a/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c
++++ b/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c
+@@ -108,9 +108,21 @@ static void iris_hfi_gen1_read_changed_params(struct iri=
+s_inst *inst,
+ 	pixmp_ip->width =3D event.width;
+ 	pixmp_ip->height =3D event.height;
+=20
++	/* Gen1 reports 10-bit as 2 per component, unlike Gen2's 10. */
++	if (event.bit_depth =3D=3D 0x20002) {
++		inst->fw_caps[BIT_DEPTH].value =3D BIT_DEPTH_10;
++		pixmp_op->pixelformat =3D V4L2_PIX_FMT_P010;
++	} else if (!event.bit_depth) {
++		inst->fw_caps[BIT_DEPTH].value =3D BIT_DEPTH_8;
++		if (pixmp_op->pixelformat =3D=3D V4L2_PIX_FMT_P010)
++			pixmp_op->pixelformat =3D V4L2_PIX_FMT_NV12;
++	}
++
+ 	pixmp_op->width =3D ALIGN(event.width, 128);
+ 	pixmp_op->height =3D ALIGN(event.height, 32);
+-	pixmp_op->plane_fmt[0].bytesperline =3D ALIGN(event.width, 128);
++	pixmp_op->plane_fmt[0].bytesperline =3D
++		pixmp_op->pixelformat =3D=3D V4L2_PIX_FMT_P010 ?
++		ALIGN(event.width * 2, 256) : ALIGN(event.width, 128);
+ 	pixmp_op->plane_fmt[0].sizeimage =3D iris_get_buffer_size(inst, BUF_OUTPUT);
+=20
+ 	matrix_coeff =3D  FIELD_GET(GENMASK(7, 0), event.colour_space);
+@@ -167,7 +179,9 @@ static void iris_hfi_gen1_read_changed_params(struct iris=
+_inst *inst,
+ 	dst_q =3D v4l2_m2m_get_dst_vq(inst->m2m_ctx);
+ 	dst_q->min_reqbufs_allocation =3D inst->buffers[BUF_OUTPUT].min_count;
+=20
+-	if (event.bit_depth || !event.pic_struct) {
++	if ((event.bit_depth &&
++	     !(event.bit_depth =3D=3D 0x20002 && pixmp_op->pixelformat =3D=3D V4L2_=
+PIX_FMT_P010)) ||
++	    !event.pic_struct) {
+ 		dev_err(core->dev, "unsupported content, bit depth: %x, pic_struct =3D %x\=
+n",
+ 			event.bit_depth, event.pic_struct);
+ 		iris_inst_change_state(inst, IRIS_INST_ERROR);
+diff --git a/drivers/media/platform/qcom/iris/iris_platform_common.h b/driver=
+s/media/platform/qcom/iris/iris_platform_common.h
+index cddab9a..375d6c0 100644
+--- a/drivers/media/platform/qcom/iris/iris_platform_common.h
++++ b/drivers/media/platform/qcom/iris/iris_platform_common.h
+@@ -211,6 +211,8 @@ enum platform_inst_fw_cap_type {
+ 	SLICE_MODE,
+ 	SLICE_MAX_BYTES,
+ 	SLICE_MAX_MB,
++	DISPLAY_DELAY,
++	DISPLAY_DELAY_ENABLE,
+ 	INST_FW_CAP_MAX,
+ };
+=20
+diff --git a/drivers/media/platform/qcom/iris/iris_vidc.c b/drivers/media/pla=
+tform/qcom/iris/iris_vidc.c
+index 0101983..02ba14a 100644
+--- a/drivers/media/platform/qcom/iris/iris_vidc.c
++++ b/drivers/media/platform/qcom/iris/iris_vidc.c
+@@ -138,6 +138,8 @@ iris_m2m_queue_init(void *priv, struct vb2_queue *src_vq,=
+ struct vb2_queue *dst_
+ 	dst_vq->drv_priv =3D inst;
+ 	dst_vq->buf_struct_size =3D sizeof(struct iris_buffer);
+ 	dst_vq->min_reqbufs_allocation =3D MIN_BUFFERS;
++	if (inst->domain =3D=3D DECODER)
++		dst_vq->max_num_buffers =3D 64;
+ 	dst_vq->dev =3D inst->core->dev;
+ 	dst_vq->lock =3D &inst->ctx_q_lock;
+=20
+--=20
+2.56.0.windows.1
 
