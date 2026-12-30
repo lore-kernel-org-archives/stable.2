@@ -1,82 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=219.143.121.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798594184;
-	b=bjZMEqn+5itcnRY5xaO1WgvuDwp0bVjAWncu4vJobzB/NjhBx70X5VKvaC8A2Pk4xRac
-	 WKoVcPy6SwfAmCHZs07ytKiL+swnmp3xJp/29uiX/3S6GHvrasrQq7rcDfAcUGIvbul6p
-	 4+JEHWv9xc/1jrzxnP33E/KPCp3fGR2U8RMAr7qWSlxPMPlAszfbPCugRWUHB5wvBR/xF
-	 zA/AEeB2QriwBCAb3dqcGxgF7df5z/rnJNmFaQ5i26MzJt2gFyDz2CifUSVafKT0qDg3a
-	 jtEwUnA/d5kzBXuqeWbMkW5MHCqalPFcArKJXR82oQiWQLYbMpGRXQz4Aio5eJZ/ajQ==
+	t=1798594539;
+	b=eULk6kZcLb75+OGyUL2I4MEXPflaF+JB8FgPCqvP2HRRECD1cV9hKJZEFIvF29i9w8oT
+	 3w9kv36D/x1bNtZRq3IaxNdnkLYSydoHiHj9uOB/lTdDkkrXOszywjF4F8moE0TspETJq
+	 RyMKy/NoPNr6Qmlw3SqvcFFKyuwuD/MpkRex6uhHW2e+KDQ2BOGXJmGgqbsZSAblBFiIE
+	 DQf4/CDVlVBb97eaDedqCLDGIu8H9J9zMpUfp9SOdIhAs+cgh5a4IYuOFIQiunagW8M/W
+	 1rWAHhXnsBtx7xIT7pfLvezvbYEV9y2UBRY3hEBEn7Ba6cUnnN2QHT870nwALf7axfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798594184;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=dz6zJlgVv/TYf0ZRtQx0Os2S9yL4uQ4HE5M0ihZMWeM=;
-	b=fIy56vmxMPeJwlOaZ4HYfNkoL53gZWq6ZiqURHmsJe3vTuVHQh2JmjWcRzssagmQjGqH
-	 gpF4/dJ1XIbBfrKwD98SQ7M+FMT+aRO/3ojVmx2UUvDzucdcGpzBSA7NlFaY0hqwh9zZi
-	 xDkjZskXzY81XiIgnCAriFA7jphT6N/RrnOeHc5gKGCtw59inE2l9hg1In+tEZf+mepqW
-	 kubePDcjjjUUClJVoDMhDpj7VfjcbGm/88rkBLbw4qPX13kHkh8M1HHtBM9lOi4JRmaz2
-	 RPSvRzFw6j17ghekPaQtz0MMdgxgg8yrgx0P3u8llrcjelko0X2s4/M6qLnGVJubTsQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798594539;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:X-TLS:
+	 X-ENVELOPE-SENDER:X-SOURCE-IP:X-FangMail-Miltered:X-FangMail-Envelope:
+	 X-FangMail-Bounce-Flag:X-FangMail-Outinfo:X-CLEAN:Message-Id:
+	 X-Fangmail-Anti-Spam-Filtered:X-Fangmail-MID-QID;
+	bh=OWOb9htijAQkh4AiFgWTddr+/l9vxW/L9uRWIrMvA6Q=;
+	b=RARUxHGrzvjev489pXm5t1KDStWsNKr8BJBJL0ZIXTxw/XZpXxJdUpvjgLOSnocvpQLu
+	 g5qbY5+OXZ71gXJattFZxbSM+XjfgoKy6CHhEZGfoqcJzk5bbPUHJ25OfH44MgxAEFq9I
+	 YK0AArxdvpBJK8+PbZLChFrDpDB3rUpCzpfSlu8SVob/2/3AE+KjSoNUMDTujgh/DuSNv
+	 62KWEKqpiERaFBT1qASFBX6QiCwsz82TNEPgbC4cPMJhY2tc6dofh29PRCibayVdfEg8z
+	 7o4wwrjvVos+kZHiHG2LlidujYJYopY5D5pcdiQuYDBP13t067nH7VLr0oUe6vdwudw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JWuy12Y5;
-	arc=none smtp.remote-ip=192.198.163.4
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=isoftstone.com;
+	spf=pass smtp.mailfrom=isoftstone.com;
+	arc=none smtp.remote-ip=219.143.121.9
+Received: from spam.isoftstone.com (smg.isoftstone.com [219.143.121.9])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DB7B606A335;
-	Wed, 30 Dec 2026 01:29:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DB7B606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JWuy12Y5
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798594184; x=1830130184;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=GnjEuHlrqRFfRTyyv+wHKvNya4UYTj/9fcogYqHPDrA=;
-  b=JWuy12Y5s3y26+magIcnstJ/zyLBcUll6ZlKMkqIOlLA3SEZHK2lRcm6
-   /kX1dHouWuB6uoYu00erNXw8YDahXvIve6ub1Y9qo50T3NOQce/sUf+JN
-   u/rIr8FHliYbSA/tLnC1RAAHs742n/8l8dEZ+VmL5JyGjAoJZSbo5vh83
-   hFwGYD9lOWyHYlTH567Uso9yh3LUTsg26hF/oHqRPrFXLeX6iv2yUOgm3
-   txZOcoSmGRhnPc2E/OHxzZ/ofO64n292uq8fEupTXIhHIzv1qrHQ13PBD
-   1AzUTXQwkAEFfdOmAPnMqDhKmQduGekurxlFZLL/5vOvHjKsrI0vTgAuf
-   A==;
-X-CSE-ConnectionGUID: AjAKxMRTRUmBDfAM56VX9Q==
-X-CSE-MsgGUID: dyz9gO05RE+07J+D5wqYbA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="2270934"
-X-IronPort-AV: E=Sophos;i="6.29,135,1794902400"; 
-   d="scan'208";a="2270934"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 17:29:44 -0800
-X-CSE-ConnectionGUID: /UQBxkCdQ9m3WV3EZ0KRtQ==
-X-CSE-MsgGUID: kUmZ/pwsQS+4aS/vBOA8lA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,135,1794902400"; 
-   d="scan'208";a="22304555"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa011.fm.intel.com with ESMTP; 29 Dec 2026 17:29:41 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xiiVW-000000004Sb-0WdW;
-	Wed, 30 Dec 2026 01:29:38 +0000
-Date: Wed, 30 Dec 2026 02:29:31 +0100
-From: kernel test robot <lkp@intel.com>
-To: Hyeonwoo So <sid753855@gmail.com>, 3chas3@gmail.com,
-	davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
-	pabeni@redhat.com, willemb@google.com
-Cc: oe-kbuild-all@lists.linux.dev, horms@kernel.org,
-	linux-atm-general@lists.sourceforge.net, netdev@vger.kernel.org,
-	stable@vger.kernel.org, sid753855@gmail.com
-Subject: Re: [PATCH net v3] atm: fix use-after-free in atm_pop_raw() and
- vcc_destroy_socket()
-Message-ID: <20261230022331.YVOFqSv7-lkp@intel.com>
-References: <20261229144244.590-1-sid753855@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98C48606A31F;
+	Wed, 30 Dec 2026 01:35:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98C48606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=isoftstone.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=isoftstone.com
+Received: from ldzh.. (unknown [221.226.109.28])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: dlzhangak@isoftstone.com)
+	by spam.isoftstone.com (FangMail) with ESMTPSA id 4jzXhN3fmlz3mXs;
+	Wed, 30 Dec 2026 09:35:32 +0800 (CST)
+From: Daolong Zhang <dlzhangak@isoftstone.com>
+To: Ilya Dryomov <idryomov@gmail.com>,
+	Alex Markuze <amarkuze@redhat.com>,
+	Xiubo Li <xiubo.li@clyso.com>,
+	Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: Peng Yong <ppyy@pubyun.com>,
+	ceph-devel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Daolong Zhang <dlzhangak@isoftstone.com>
+Subject: [PATCH v2] ceph: invalidate fscache on writeback failure
+Date: Wed, 30 Dec 2026 09:35:32 +0800
+X-Mailer: git-send-email 2.48.1
+In-Reply-To: <1798420715.6B31B8E9.005.4jyJPj6tq8z3jxQ@fangwg01>
+References: <1798420715.6B31B8E9.005.4jyJPj6tq8z3jxQ@fangwg01>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -86,75 +63,128 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261229144244.590-1-sid753855@gmail.com>
+Content-Transfer-Encoding: 8bit
+X-TLS: YES
+X-ENVELOPE-SENDER: dlzhangak@isoftstone.com
+X-SOURCE-IP: 221.226.109.28 unknown Wed, 30 Dec 2026 09:35:32 +0800
+X-FangMail-Miltered: at fangwg01 with ID 6B345FE4.002 by FangMail milter!
+X-FangMail-Envelope: 1798594532/4jzXhN3fmlz3mXs/6B345FE4.002/221.226.109.28/[221.226.109.28]/ldzh../<dlzhangak@isoftstone.com>
+X-FangMail-Bounce-Flag: 1798594532.6B345FE4.002
+X-FangMail-Outinfo: 1798594532/6B345FE4.002/4jzXhN3fmlz3mXs/dlzhangak@isoftstone.com/1
+X-CLEAN: YES
+Message-Id: <1798594534.6B345FE4.002.4jzXhN3fmlz3mXs@fangwg01>
+X-Fangmail-Anti-Spam-Filtered: true
+X-Fangmail-MID-QID: 6B345FE4.002/4jzXhN3fmlz3mXs
 
-Hi Hyeonwoo,
+Both ceph_submit_write() and write_folio_nounlock() copy dirty folios to
+the local fscache via ceph_fscache_write_to_cache() before the OSD write
+request completes.
 
-kernel test robot noticed the following build errors:
+If the OSD write subsequently fails (e.g., with -ENOSPC, -EIO, or
+-ETIMEDOUT), the local fscache retains the unwritten data and continues
+serving it on subsequent reads, even across page cache eviction or
+close()/open(), while other clients read the old on-OSD contents.
 
-[auto build test ERROR on net/main]
+Furthermore, if the file was closed and the write fails after the
+fscache LRU timeout (10 seconds by default), the cookie transitions to
+the quiescent state, where __fscache_invalidate() returns early without
+invalidating the cache object.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Hyeonwoo-So/atm-fix-use-after-free-in-atm_pop_raw-and-vcc_destroy_socket/20261229-234244
-base:   net/main
-patch link:    https://lore.kernel.org/r/20261229144244.590-1-sid753855%40gmail.com
-patch subject: [PATCH net v3] atm: fix use-after-free in atm_pop_raw() and vcc_destroy_socket()
-config: x86_64-randconfig-2200-20261230 (https://download.01.org/0day-ci/archive/20261230/20261230022331.YVOFqSv7-lkp@intel.com/config)
-compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
-smatch: v0.5.0-9187-g5189e3fb
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261230/20261230022331.YVOFqSv7-lkp@intel.com/reproduce)
+Add a small helper, ceph_fscache_invalidate_writeback(), that acquires
+a temporary cookie use around ceph_fscache_invalidate() (as
+ceph_fscache_resize() does), and call it in the error paths of
+writepages_finish() and write_folio_nounlock().
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261230022331.YVOFqSv7-lkp@intel.com/
+Fixes: 1702e7973410 ("ceph: add fscache writeback support")
+Suggested-by: Peng Yong <ppyy@pubyun.com>
+Suggested-by: Xiubo Li <xiubo.li@clyso.com>
+Cc: stable@vger.kernel.org
+Link: https://tracker.ceph.com/issues/80704
+Signed-off-by: Daolong Zhang <dlzhangak@isoftstone.com>
+---
+Changes in v2:
+- Add ceph_fscache_invalidate_writeback() helper in fs/ceph/cache.c that
+  acquires a temporary cookie use around ceph_fscache_invalidate(), so
+  invalidation still takes effect when the file was closed and the cookie
+  already became quiescent before writeback failed (found and tested by
+  Xiubo Li).
+- Drop Peng Yong's v1 Reviewed-by tag since ceph_fscache_use_cookie()
+  changes the locking/sleep context.
 
-All errors (new ones prefixed by >>):
+ fs/ceph/addr.c  |  2 ++
+ fs/ceph/cache.c | 15 +++++++++++++++
+ fs/ceph/cache.h |  5 +++++
+ 3 files changed, 22 insertions(+)
 
->> net/atm/raw.c:44:4: error: call to undeclared function '__sk_free'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-      44 |                         __sk_free(sk);
-         |                         ^
-   net/atm/raw.c:44:4: note: did you mean 'sk_free'?
-   include/net/sock.h:1871:6: note: 'sk_free' declared here
-    1871 | void sk_free(struct sock *sk);
-         |      ^
-   net/atm/raw.c:56:3: error: call to undeclared function '__sk_free'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-      56 |                 __sk_free(sk);
-         |                 ^
-   2 errors generated.
-
-
-vim +/__sk_free +44 net/atm/raw.c
-
-    32	
-    33	static void atm_pop_raw(struct atm_vcc *vcc, struct sk_buff *skb)
-    34	{
-    35		struct sock *sk = sk_atm(vcc);
-    36		unsigned int len = ATM_SKB(skb)->acct_truesize;
-    37	
-    38		pr_debug("(%d) %d -= %d\n",
-    39			 vcc->vci, sk_wmem_alloc_get(sk), len);
-    40		dev_kfree_skb_any(skb);
-    41	
-    42		if (sock_flag(sk, SOCK_DEAD)) {
-    43			if (refcount_sub_and_test(len, &sk->sk_wmem_alloc))
-  > 44				__sk_free(sk);
-    45			return;
-    46		}
-    47	
-    48		/*
-    49		 * Keep one unit of sk_wmem_alloc so that __sk_free() cannot
-    50		 * run until after the sk_write_space() callback returns,
-    51		 * following the same pattern as sock_wfree().
-    52		 */
-    53		WARN_ON_ONCE(refcount_sub_and_test(len - 1, &sk->sk_wmem_alloc));
-    54		sk->sk_write_space(sk);
-    55		if (refcount_sub_and_test(1, &sk->sk_wmem_alloc))
-    56			__sk_free(sk);
-    57	}
-    58	
-
+diff --git a/fs/ceph/addr.c b/fs/ceph/addr.c
+index 7ded6c7d5bc8..5e50aa3ef0f9 100644
+--- a/fs/ceph/addr.c
++++ b/fs/ceph/addr.c
+@@ -1246,6 +1246,7 @@ static int write_folio_nounlock(struct folio *folio,
+ 		doutc(cl, "%llx.%llx setting mapping error %d %p\n",
+ 		      ceph_vinop(inode), err, folio);
+ 		mapping_set_error(&inode->i_data, err);
++		ceph_fscache_invalidate_writeback(inode);
+ 		wbc->pages_skipped++;
+ 	} else {
+ 		doutc(cl, "%llx.%llx cleaned page %p\n",
+@@ -1297,6 +1298,7 @@ static void writepages_finish(struct ceph_osd_request *req)
+ 	if (rc < 0) {
+ 		mapping_set_error(mapping, rc);
+ 		ceph_set_error_write(ci);
++		ceph_fscache_invalidate_writeback(inode);
+ 		if (rc == -EBLOCKLISTED)
+ 			fsc->blocklisted = true;
+ 	} else {
+diff --git a/fs/ceph/cache.c b/fs/ceph/cache.c
+index 289615e58196..4c294ad1481e 100644
+--- a/fs/ceph/cache.c
++++ b/fs/ceph/cache.c
+@@ -85,6 +85,21 @@ void ceph_fscache_invalidate(struct inode *inode, bool dio_write)
+ 			   dio_write ? FSCACHE_INVAL_DIO_WRITE : 0);
+ }
+ 
++/*
++ * Invalidate the fscache cookie even if it has already become quiescent
++ * (e.g. after close() while writeback was still in flight).
++ */
++void ceph_fscache_invalidate_writeback(struct inode *inode)
++{
++	struct ceph_inode_info *ci = ceph_inode(inode);
++
++	if (ceph_fscache_cookie(ci)) {
++		ceph_fscache_use_cookie(inode, true);
++		ceph_fscache_invalidate(inode, false);
++		ceph_fscache_unuse_cookie(inode, true);
++	}
++}
++
+ int ceph_fscache_register_fs(struct ceph_fs_client* fsc, struct fs_context *fc)
+ {
+ 	const struct ceph_fsid *fsid = &fsc->client->fsid;
+diff --git a/fs/ceph/cache.h b/fs/ceph/cache.h
+index 892b18c31741..45334dbbcb6a 100644
+--- a/fs/ceph/cache.h
++++ b/fs/ceph/cache.h
+@@ -25,6 +25,7 @@ void ceph_fscache_unuse_cookie(struct inode *inode, bool update);
+ 
+ void ceph_fscache_update(struct inode *inode);
+ void ceph_fscache_invalidate(struct inode *inode, bool dio_write);
++void ceph_fscache_invalidate_writeback(struct inode *inode);
+ 
+ static inline struct fscache_cookie *ceph_fscache_cookie(struct ceph_inode_info *ci)
+ {
+@@ -91,6 +92,10 @@ static inline void ceph_fscache_invalidate(struct inode *inode, bool dio_write)
+ {
+ }
+ 
++static inline void ceph_fscache_invalidate_writeback(struct inode *inode)
++{
++}
++
+ static inline struct fscache_cookie *ceph_fscache_cookie(struct ceph_inode_info *ci)
+ {
+ 	return NULL;
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.48.1
+
