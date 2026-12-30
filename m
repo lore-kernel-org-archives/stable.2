@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.83.208.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.83.220.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798668448;
-	b=Y4zdwBUIOep8prud7qVu2VrBiuKUZDcHtfsTjg+e3T5SxSlpJoHTUqyqSYDtVspSbk5l
-	 1X6jhj+lBDQHkg8/lp8llLa3eG22Fvw/5KPLGyqogdgHxYP2dYdc6ITJ4PwcoKUys1JxV
-	 EQlsrxgt9iSzN5sPz6jUAatm22rCooGJwU9G3RoWTeztCSROnAPlvkPXyd1c8sC4UcDIJ
-	 bCDO60CHPjwYgfG9nAOrv3nM2zSjqW/MrLoMDIrpB5eK6dg0qkRTZquD8yzBNMtvqODJK
-	 cIyg18dMd/9RqjLN2ZSyutnMQCr7IjZ+VwbHSWJhn/ACUmMUVRcqqa/+/eJUyNSvqgw==
+	t=1798668451;
+	b=EpRABppRevsQLSNE1R3IEfbjs8DhIjV96tdZidg2VnTowXiTQFWO6NT92eRA8kRxRbZp
+	 3f9lDJKP8/dT/ahs9bZHod+W2XyhkWhShXlK8xO76oGpYwJCIdEJEnlaea95Zndwui2GS
+	 d25AScOuQ0Www9TBFj97nDYgv9QeUXDz7Bgh7jzlTB9uzVqnUY178XAy4bifpxmd4yQru
+	 29LxFEmmscRHj6eG3ZWrTL70Vp7S7Rj0KdWuN5DY535sAW1kHnPxdOMOAbbGl0csXTPtR
+	 WUp83beaHZFWdvEnRQyVWFUwuc0eyGFCtip6PZa91OF/EoTu1e0eD+gou9HQZFUvERQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798668448;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798668451;
 	h=DMARC-Filter:X-Sender-Id:Received:Received:X-Sender-Id:X-MC-Relay:
-	 X-MailChannels-SenderId:X-MailChannels-Auth-Id:X-Well-Made-Bottle:
+	 X-MailChannels-SenderId:X-MailChannels-Auth-Id:X-Rock-White:
 	 X-MC-Loop-Signature:X-MC-Ingress-Time:Received:X-Hostinger-Mail-Ref:
-	 X-Hostinger-Mail-Id:Received:DKIM-Signature:X-AuthUser:X-CM-Analysis:
-	 X-CM-Envelope:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 X-Hostinger-Mail-Id:Received:DKIM-Signature:X-AuthUser:X-CM-Envelope:
+	 X-CM-Analysis:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=EZEh97wNmvTnwcY0oY+17JQnsQns6cEF7UyF1olOUro=;
-	b=e2VUYv+H7RdmH5cfutsHo0Kq4ojGro7h2S4z+PGl0Xd34kmtJjZtCdUBDl6EdqIuRheq
-	 cTuhkTil34rEOrACgNcFKCkjrsxTBE/1Mdu0k7R1FG7ihkrZTbQCrYO8AOdIshkpeJzsm
-	 0mXN7o6l45SybhsIR29K75XD0n3jRQ+0R7PsskSzgA1Jl4Wde76ZMhV3xiCQmQrO+W1To
-	 9G1PambmoewwO2Cf3mzD6FHTtka2x4JmDWfVAr+i+8072MIgB/OzuchKG6jqmSUBir3P6
-	 u3FkZ6gKZfqhesBI1bjPlwD7U7rCU/dTQE5RGsHbaC5rk4MEeUT0LiLSsOpAT88M1ZQ==
+	bh=ZnlX/dqQt52R2PuGMM8QkQ5YLZNGZc2iLW8/FbzJBLc=;
+	b=ixrymYrkhu+W23oBPgL1E99CrbX9zSyER4PzTd+ucP0TtZK6NzRvKxc5HPnPpkkjotwc
+	 cURU8xP9CzHFg/MXG4xxV3kwBEAVVP4jYyDhLPgfLiGND9iUoxbDph17IW5yDLCHZ39zv
+	 yKeH0A5p9Yy0H9MuIVrW8IXI0WQYuFY8+PjkfaaA/uTQVTS6AdDlNLLtgW0U2FfmgrngI
+	 WEy2qGxR4nWEujG66PG8NcaYVPXuO2p9fTtZGkJAA64esFHJIh4fry9SBsh3t0hMEEFfU
+	 VczenshRWDRiXg8Nt1YeDh+zpCavR62rXeOtQ1kvSgDWrsgpOaTlYldx5ZlVbxQEfZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ioarx.com;
 	spf=pass smtp.mailfrom=ioarx.com;
-	dkim=pass header.d=ioarx.com header.i=@ioarx.com header.a=rsa-sha256 header.s=hostingermail-a header.b=TwHgS0qh;
-	arc=none smtp.remote-ip=23.83.208.70
-Received: from glass.apple.relay.mailchannels.net (glass.apple.relay.mailchannels.net [23.83.208.70])
+	dkim=pass header.d=ioarx.com header.i=@ioarx.com header.a=rsa-sha256 header.s=hostingermail-a header.b=qxVxbi0a;
+	arc=none smtp.remote-ip=23.83.220.37
+Received: from cockroach.yew.relay.mailchannels.net (cockroach.yew.relay.mailchannels.net [23.83.220.37])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6410C606A689
-	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 22:07:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6410C606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20713606A31F
+	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 22:07:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20713606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ioarx.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ioarx.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ioarx.com header.i=@ioarx.com header.a=rsa-sha256 header.s=hostingermail-a header.b=TwHgS0qh
+	dkim=pass (2048-bit key, unprotected) header.d=ioarx.com header.i=@ioarx.com header.a=rsa-sha256 header.s=hostingermail-a header.b=qxVxbi0a
 X-Sender-Id: hostingeremail|x-authuser|security@ioarx.com
 Received: from relay.mailchannels.net (localhost [127.0.0.1])
-	by relay.mailchannels.net (Postfix) with ESMTP id 02F978C2968
-	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 22:07:22 +0000 (UTC)
-Received: from fir4.relay.mail.hostinger.com (100-103-61-80.trex-nlb.outbound.svc.cluster.local [100.103.61.80])
+	by relay.mailchannels.net (Postfix) with ESMTP id 18ADB4C3284
+	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 22:07:24 +0000 (UTC)
+Received: from fir8.relay.mail.hostinger.com (trex-green-8.trex.outbound.svc.cluster.local [100.103.62.29])
 	(Authenticated sender: hostingeremail)
-	by relay.mailchannels.net (Postfix) with ESMTPA id 4AA4A8C29DC
-	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 22:07:17 +0000 (UTC)
+	by relay.mailchannels.net (Postfix) with ESMTPA id 817EE4C331D
+	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 22:07:19 +0000 (UTC)
 X-Sender-Id: hostingeremail|x-authuser|security@ioarx.com
 X-MC-Relay: Good
 X-MailChannels-SenderId: hostingeremail|x-authuser|security@ioarx.com
 X-MailChannels-Auth-Id: hostingeremail
-X-Well-Made-Bottle: 4e7c9b8577f2e976_1798668441882_3498294436
-X-MC-Loop-Signature: 1798668441882:2136765106
-X-MC-Ingress-Time: 1798668441881
-Received: from fir4.relay.mail.hostinger.com (fir4.relay.mail.hostinger.com
- [148.222.54.64])
+X-Rock-White: 2d0cccad3785c6e5_1798668444007_360278844
+X-MC-Loop-Signature: 1798668444007:3571068659
+X-MC-Ingress-Time: 1798668444007
+Received: from fir8.relay.mail.hostinger.com (fir8.relay.mail.hostinger.com
+ [148.222.54.66])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384)
-	by 100.103.61.80 (trex/8.0.2);
-	Wed, 30 Dec 2026 22:07:21 +0000
+	by 100.103.62.29 (trex/8.0.2);
+	Wed, 30 Dec 2026 22:07:24 +0000
 X-Hostinger-Mail-Ref: eyJfQF8iOiJcXF8vIiwicmVjaXBpZW50Ijoic3RhYmxlQHZnZXIua2VybmVsLm9yZyIsInRlbmF
 	udCI6InNlY3VyaXR5PWlvYXJ4LmNvbSIsInhfY3VzdG9tZXIiOiJzZWN1cml0eUBpb2FyeC5jb2
 	0ifQ==
-X-Hostinger-Mail-Id: 5e26f38d049d11f29971bc2411963110
+X-Hostinger-Mail-Id: 5ca324b1049d11f29920bc2411963110
 Received: from smtp.hostinger.com (136.159.30.183)
   by smtp.hostinger.com (KumoMTA 172.65.255.143) 
-  with ESMTPSA (TLSv1_3:TLS13_AES_256_GCM_SHA384)  id 5e26f38d049d11f29971bc2411963110 for <stable@vger.kernel.org>;
-  Wed, 30 Dec 2026 22:07:13 +0000
+  with ESMTPSA (TLSv1_3:TLS13_AES_256_GCM_SHA384)  id 5ca324b1049d11f29920bc2411963110 for <stable@vger.kernel.org>;
+  Wed, 30 Dec 2026 22:07:11 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ioarx.com; s=hostingermail-a;
-	t=1798668433;
+	t=1798668431;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=EZEh97wNmvTnwcY0oY+17JQnsQns6cEF7UyF1olOUro=;
-	b=TwHgS0qh5a28N2uGDl9VxKVS3PCt3mCjHl1Zuevsso/8bs5tl90uRHFoMoo9m80EQBNjCu
-	W8bJw1jTZ/PgH4DUxUjjw0Hr3T0ChdzwmSMJqCHnulNKNkCORCaDCJrfKHD/U6bPwId7b9
-	pcweXilBHfYt61MpyjaE30NPtNdB562zqBgZlrqa4RfZmLw9gQQC9Og8MnclPfb32i/4/c
-	Q9YWIBOH0sQEMm782TypjbPeHhddXcpnEh37HvCnrNzH/dEzNuyYvi0rZbaOaI30wTxZE1
-	8Qf+YbsQfBVE49BOs6v1z+uTT4mUNActus3toQ97SO92iDPk+j3EkLWshIrhSA==
+	bh=ZnlX/dqQt52R2PuGMM8QkQ5YLZNGZc2iLW8/FbzJBLc=;
+	b=qxVxbi0a2vZV6v0NfT2izn75mpaX8Q4kxwNW2R/QXDRifz4qgh89UVYFyX4T3iouwVg838
+	cH9tvLpU9dC6b0/nD6xiA4Wk093xOXm/ZOpeBbucgGn3hqErfGGIuszSpI8TCAGO701CTe
+	Rz0Q5haf4ymsO4Ek5la44FUa2Hqz7AIt0nj2J/uwjs+lrufjldwdsVTaCZjlM+N7wF/PJZ
+	5ThsEWP5F+n8fZOzgZTuLes+ZLFFK4bHE7Zof/7w2vw494prhg5pOp5wtW+X9sGmSwqGJs
+	03uxZIELnP/bms52Fw1v8me0Lly/kDgegl5jiivb7PPilHQV+TNGD7nuK4lvAg==
 X-AuthUser: security@ioarx.com
-X-CM-Analysis: v=2.4 cv=UdEDS7SN c=1 sm=1 tr=0 ts=6b358091 a=E0bnLSsyYiZzMZiXWNkdgA==:117 a=E0bnLSsyYiZzMZiXWNkdgA==:17 a=pUM-KoujPXoA:10 a=3HDBlxybAAAA:8 a=YyWad-C4AAAA:8 a=2nUGIkLQ6qdObFAXxjoA:9 a=ZXulRonScM0A:10 a=laEoCiVfU_Unz3mSdgXN:22 a=axF2gdSAH91XkHQ5xmYM:22
-X-CM-Envelope: MS4xfFGPUDh7tNoyDhbCe4uvgoKutBOX4/2cLfUjcH6H4ia8vwg3CpNO8Tk5T4i2OSmqlPFJNRxjcOOQRPx6k4oYC7qyJ6vVaZmjS/8JyGThYmfThhpsA+Ol dlrJ7EAWXBtvi6gI6Q2hbTTGHEk6l9rnVhG9su7Iq0tD16hkcd9ZiIsDJxFnIB1ZQQsRQeP38TgRUH2gDIsrhaW1lfmXq2l+ZJSaQsMdKkaaAotO4w3ZB946 d0k32lkDcoXmd+R6OoI/deS3d0A/lYWdaF4UWNY1DOCpshb2j4gYNuOm92/R1COxgqInKX5dE6p0XmPlVTkVkQeAxvneFCjMqg8FLU0QQP4OPtdaKsC054kO Phu1Kg/tDe6E2ncoCZnOJmeGIUl18XKja0W4NKWL0k6675WPlMbBkd4y7RbDAXFU1zFii+gy
+X-CM-Envelope: MS4xfNS6fARhJ2+Q5rjH25Rc46X4pnVqfk5NODaXu2uWar0DV+FIN+6ivQnL6z/Yo02wW7ggB4F5i5is1UWI6bdsb71KHixtu5NMctrnlgiX+1Bap8MjQcW2 U+s0AVbjjn+fXbASowreTNHmN3prTL9OwlI+a33s2aXb2KHV0HIiP6EpaUyDWyn7rbGkiFBgyaM8hGEHrWS7Ug3S+oa3v01aWdFATpsZrj4FoENiuLDwQFBP d9BmdOeOyk9iqlPxApQQaElMLKvv23vNdnE3yAgGPV9UORng3F6GzopT/4pun61+CmqnKxx5zQ+VHsGUZQT5zH1OJPny/UCo/84qm2HtYhdnAx3VDO+d0NFt U/URG0hTcIi+SMxruijCCXa5TC1DdbQyw556ectdS/szRd/OvW/uAFmhuBoS0CxBdFcDi24d
+X-CM-Analysis: v=2.4 cv=ZJmFmm7b c=1 sm=1 tr=0 ts=6b35808f a=E0bnLSsyYiZzMZiXWNkdgA==:117 a=E0bnLSsyYiZzMZiXWNkdgA==:17 a=pUM-KoujPXoA:10 a=3HDBlxybAAAA:8 a=YyWad-C4AAAA:8 a=sof1Tq65SMVrRgeKqTMA:9 a=laEoCiVfU_Unz3mSdgXN:22 a=axF2gdSAH91XkHQ5xmYM:22
 Received: from Ruzbahani.ucalgary.ca ([136.159.30.183])
 	by smtp.hostinger.com with ESMTPSA
-	id kCChMIWANWugDToA1MgVLw:T5
-	(envelope-from <security@ioarx.com>); Wed, 30 Dec 2026 22:07:11 +0000
+	id kCChMIWANWugDToA1MgVLw:T4
+	(envelope-from <security@ioarx.com>); Wed, 30 Dec 2026 22:07:09 +0000
 From: Ali Mohammadi Ruzbahani <security@ioarx.com>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -92,9 +92,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Weiming Shi <bestswngs@gmail.com>,
 	netfilter-devel@vger.kernel.org,
 	coreteam@netfilter.org
-Subject: [PATCH 6.18.y 4/5] netfilter: nf_tables: remove leftover set_update_list
-Date: Wed, 30 Dec 2026 17:06:06 -0500
-Message-ID: <20261230220608.3513-5-security@ioarx.com>
+Subject: [PATCH 6.18.y 3/5] netfilter: nf_tables: set on dead bit when performing early element removal
+Date: Wed, 30 Dec 2026 17:06:05 -0500
+Message-ID: <20261230220608.3513-4-security@ioarx.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261230220608.3513-1-security@ioarx.com>
 References: <2026123035-synopses-famine-8586@gregkh>
@@ -112,30 +112,36 @@ Content-Transfer-Encoding: 8bit
 
 From: Pablo Neira Ayuso <pablo@netfilter.org>
 
-commit fc04229727d8fffbf02e0635de38413fe0102d02 upstream.
+commit 132a02beb46fc4d497c41c81ed0dda7956fa4171 upstream.
 
-This list has been moved to per-netns, remove onstack list which is not
-used anymore.
+.commit call for sets is skipped if set->dead flag is set on, but this
+flag is set on later in the commit path.
 
-Fixes: b343ededb3f9 ("netfilter: nf_tables: move set_update_list to nftables per-netns")
+This also reintroduces the bug fixed in commit 7315dc1e122c8
+("netfilter: nf_tables: skip set commit for deleted/destroyed sets").
+
+Fixes: 1e3b9e1c77fe ("netfilter: nf_tables: call set ops .commit when building new ruleset blob")
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 Signed-off-by: Ali Mohammadi Ruzbahani <security@ioarx.com>
 ---
- net/netfilter/nf_tables_api.c | 1 -
- 1 file changed, 1 deletion(-)
+ net/netfilter/nf_tables_api.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/net/netfilter/nf_tables_api.c b/net/netfilter/nf_tables_api.c
-index 27cc93bb0d85..1d71ced73e6b 100644
+index 0d0d291d9e6f..27cc93bb0d85 100644
 --- a/net/netfilter/nf_tables_api.c
 +++ b/net/netfilter/nf_tables_api.c
-@@ -11288,7 +11288,6 @@ static int __nf_tables_abort(struct net *net, enum nfnl_abort_action action)
- {
- 	struct nftables_pernet *nft_net = nft_pernet(net);
- 	struct nft_trans *trans, *next;
--	LIST_HEAD(set_update_list);
- 	struct nft_trans_elem *te;
- 	struct nft_ctx ctx = {
- 		.net = net,
+@@ -10867,6 +10867,10 @@ static void nft_set_commit_update(struct nft_ctx *ctx,
+ 		nft_ctx_update(ctx, trans);
+ 
+ 		switch (trans->msg_type) {
++		case NFT_MSG_DELSET:
++		case NFT_MSG_DESTROYSET:
++			nft_trans_set(trans)->dead = 1;
++			break;
+ 		case NFT_MSG_DELSETELEM:
+ 			te = nft_trans_container_elem(trans);
+ 			if (!te->set->ops->commit)
 -- 
 2.53.0
 
