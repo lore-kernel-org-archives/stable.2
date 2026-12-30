@@ -1,98 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.176
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798665251;
-	b=q/HotO90uxeoB5Uznv7HgVJsLbXStYj4Bw3f5yf27D6vRbhzWGlh1Cf9VxZ1dXfAFRwh
-	 PfDJLF+L/w8kaBIvfZJGvb92kza3Lcb/pUqboVLqem65MXW2FkEpuUwKi5Dv1ghSKMdUf
-	 MeDVkAQfpN8tNUyouxYb5JOcrsCpgth3ROJJb9HOxjQgwlc/SBNAgx+Le3Pf2Oz5cEU1R
-	 /ZT8UycTCzJJ5BbA+AeFZxXQGl6wxRuRv60rxc4ztDg0B5yZvsgny9fiacuMubn730KfF
-	 8Itm4tLeRzG7O3qXzWe3T+mV66BhUoLn/VYPKJoDmxVM0ZykXEVzDiqbmQTUhSxWHKw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798665251;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=HAl/yhTNFEZaFqZnKU6J2vRlohrealJ1lFUDhXnDa0A=;
-	b=RneypiZhUWcZklPov/ccXCE3eGA6fF34zwsb+qVPtl5cemt0OKjhC1KC9/hYAm45MT1f
-	 ZJT4CZx2anQl3xNXTxNQhRRLfsIDmfpOnOfpOFv7zXnEXAA+Paz+tJFX2CbwltmnCFC8n
-	 9Kld8Ic7I+HyoBdELPMbMlJE5BD6cl2L8LMgpxrvCvJeoXtcHZeDe/2BQU7KYbj2SQ4s6
-	 x8Ifk7elVgPl6iNjpefsOBckz181c8K32//I9r6OWDaH/GQ6XByrefAjIMaisKDzk2/41
-	 ivC08PePCfm9qn4Bwa2ARfP3zUmPCctYQHLkeNujkGyrrt4Oila0Y2f0BykkiTBZRfw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=asu.edu;
-	spf=pass smtp.mailfrom=asu.edu;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.176
-Received: from mail-pg1-f176.google.com (mail-pg1-f176.google.com [209.85.215.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798665409;
+	b=Tgs7M0a+mHq9kVeocaKZ7wg4+2NxNi6wTbMU6o+O1m8k5+r4+quDCU6PEtPV4CDyk+Cm
+	 MZ1lUhoV2bzFQYMt3m+HF6iZl2Mc+bP+0cetK6PEqxIq5MTnbTtNezCnHEEOPaQjNTQmg
+	 Ns88cZJ63OhZLp66mYGzYIKIzeGafpIQs+EUnEdQJY0Q02QUPUu2tnh99LfUsACSZFcuY
+	 WkXPOAUP4DGvsLBtiS+86HscZ6xXkfR+SuzG3OI68EJlN1EU0k+Pq6cfQBJ7JyDUoPN/M
+	 PLfPFdQ92EJW0ssVGmScxu1L1JIUQtS2XU3201aBiAxeVCm6EufQl+z8DbzIqGh90+g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798665409;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=bOwXV2UmRH1SGWiG7u5pWdCoTosF4W5nlyxMIZp01Pg=;
+	b=SXUYjHxehiZ4WJQHt4sVBIKMyfj3qGEb8MUdCN/T/LeyaqnYa5RNrL1ZuKHyzLny+3jx
+	 93GwAM0okINdZpo7T6vrTOrX1gqlumbAX4eArUsywBxvGM2jUwG8/RxYgjiBa7BaWIlpv
+	 mq3gPtOhy+TpSgA6fwgDstFib/NAe+zfJ7LaTJMUInQMefIdMeJkTQSMRVRIZymfjdkLU
+	 mNtQ06Ji8XxzWz81qd8i59y1G+I3peR6gTP7ALtv3AFZznIHLDKsExx2Ol49C13E/SNn/
+	 NganEA79jk8UwLVG4XbFWOX53WKI0tU8sLeSSVMjLg3E2NQSU2o2/LcIi8de8vKKccw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PZpWe+BT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D1EC606A683
-	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 21:14:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D1EC606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asu.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asu.edu
-Received: by mail-pg1-f176.google.com with SMTP id 41be03b00d2f7-cc751eddf25so5517391a12.3
-        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 13:14:05 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798665245; cv=none;
-        d=google.com; s=arc-20260327;
-        b=oN8NLZYQzhUvoM038nA08TXDWgS0Txy26cwq8+uvQpkvmYpU3w8wzzkeyFwS4Aj7Pr
-         wduGMhVMmQwdliT0CwChm3KBc0UVfQ8/j1aT5t6I8iD0E7otJmzjPP1TyjKMaASMfs7N
-         1+RxVy4AuKgHMxGomGPXLDFUQKji64lIhfqK8kOO6hJBZ/U6Mtq5eWI2HqgIB2cw2sIk
-         jXhB4LUbS3h8BWQOMD2QOzRGvmjY5liPEBQvbaNudjSJ1ev+mhYj7p5S9nDnry+rqw14
-         MAMbrRam+vSlsjQj9jFbbhDmjEcXSnPrNX00On9VxcUTImgR7f7oHpi0Qn9ESOKbsLZq
-         SD5g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=HAl/yhTNFEZaFqZnKU6J2vRlohrealJ1lFUDhXnDa0A=;
-        fh=gs6VS4e4jMTzc2lmbPx3WtyVacUqGU38MPQcjPoGq1o=;
-        b=cSak8mYHTr5Azh9vy+8x0RuKdAm/CXbdCfyotSK651oaj0Yr1/ho7d+i7hOhpHEs5+
-         JSyWNk20hQOoBEvJT4g8UmlRFjHPbK5XHe760esdWNoFQR3UJ4B5eNS6WQAJvcY/jv8T
-         LOV+Br7t3WJDxVwFV39Dz8MvDGgWztQgAcM8/NfjnekEOSxAfHnIrJGGH6ZwGZU/KP/t
-         75MOpK3z9VnGPxju5h/wgAn8ZvB1c76R0Ctqzk+UeiWpkFvJ4h3mYBB6/nK/t4Qn4YQX
-         g9UxM+LfNhec7/RiXUhaFya15Ei4ePflSMKMwGZagH0M32UzfxRFenU8wmq6DMjIPseK
-         hnTQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=asu.edu; s=google; t=1798665245; x=1799270045; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=HAl/yhTNFEZaFqZnKU6J2vRlohrealJ1lFUDhXnDa0A=;
-        b=eb3mbZOfdMMSUk0SNgK9JQdh0ybeqDOCiMFnilgrIDjtZ15nW+iQAF0w9Nejx/K39v
-         /cjxf3GQ2yU9T5CrIbJZjPFZqI4NtoXaLzwoqSoIOLuVZyzq74zCedGStYBt8pv26MYo
-         v+WKpv20mdrwYwWy5ecbwAD+erMFPseW6vNSQRidFV3o/7O0CmpX0IHjKZDhaCNx11li
-         JzPGhUqZDPAE3c45UUASRzfSERAE1YoEKsOehHqreQx2Q2fp50aX7DvfSMAdiUenrVRT
-         6Sk1UCQW37iHJfF+j+971prJXFweImFokLDxktAQlvmYpCK3hoacS1oW0THhItyx3fHZ
-         dPKw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798665245; x=1799270045;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=HAl/yhTNFEZaFqZnKU6J2vRlohrealJ1lFUDhXnDa0A=;
-        b=G65Ue15aTjXYzHxRn0IAnFRvW+q5ouIG2MG9KQe4KdWLeGwwEpS6+3aaMyCCCUNjsf
-         39+f5yKrzxfCD9dxvZFFvTFLp0K62xzqfDgQ07Y5Bhi9xMYsExoCMGyCYqPwujUtEdLP
-         V9LTdJQyv8hMnB+J8vdShddicTpVolgOuW87CuLH8SSJaVlrHkvMhtyiAQn2L36ZW2K9
-         9O8vzwI179f/2sTXJQXYU33ofDWvFhDMCrtm+2BodUC3N2jkMXYpxal6L/MMTJE6P1GJ
-         N3cotvKo0CwimskOyGx/QnObTmWLYCdLG9EYKwpIF5pKYGG9ODAEK8KNj7XDTBFrpPTi
-         stOg==
-X-Forwarded-Encrypted: i=1; AL+hErFzyYM6HmGIQQ7Qme3bWV0I3GuhJLfQr/ZMT+Lsw8zBagfwc0ZSXHvvN1w5Z6o7+HdvsAKv8VU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEzZ3DKuy7tZDXMp64u9b7mYx5fed2Hhf8WU4g8rxwJ24kM/icX
-	3JZGb9DLaeV4uMzTMOyPS2shE6LUg1LDn86KMzKVxE2IsCdeMfFR9ZSJHjvonpdY8DXUjNvEjSk
-	w/4mB5SzSj6A02WZB/G+C08hw9G8diwqT2k48yVWS
-X-Gm-Gg: AZFdTZdvuH6YmlS0B1fYfTortuYWx0GvGhVgPUgXIpyhhfwya9lGcc89rJ8UvRwIVpb
-	nozCTFp2vNxPhFY3sipp7XgUspm1NUL/z8TECswwMcPT1qvgQOpMjYRP3SsN7hNdg471y9Shexe
-	PKh8TFauFhHzIXse49Ns2Vi/lprXpkUFZz/TwC09/BP7HktXEssEQbnkfa6SUMDTYewwuChDFdW
-	26Ir6xylvLWZDa64QNlUjw1AezIYRBz9i2koyJPWYorLe3Je2MW2sehA4qkmcIxauvFIMHe0W3L
-	WYDxEqqlZn05UDrK8f/tSO8M+zA9YEnVU7c7Hw2gQD9WnxxHFnMRe4L8CtlsnKSlbM2YZH8pZnX
-	1YqGv/EvjOB3Qvx6osUUmEK7FoCIaXiJvIlTqw6ODtH9vDNPFrR42ufzVXq7cI8laFnn4iEX4rT
-	TYU8M0Qiq33wh9LZPA0A+8YSP7zy2pOQ/X1zLO06yCUTinSs7v
-X-Received: by 2002:a05:6a21:8b07:b0:414:98ed:1100 with SMTP id
- adf61e73a8af0-430e02b1723mr25686511637.57.1798665244900; Wed, 30 Dec 2026
- 13:14:04 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBFD4606A683;
+	Wed, 30 Dec 2026 21:16:48 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PZpWe+BT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52C591F000DA;
+	Wed, 30 Dec 2026 21:16:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798665408;
+	bh=bOwXV2UmRH1SGWiG7u5pWdCoTosF4W5nlyxMIZp01Pg=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=PZpWe+BTm7sxqW8HflpxDolr3bPAxDpCo4Zobq1Rq+JOu25H6TZJKcgWlgA+j6I4n
+	 hCAy2XFry5Mw9CNQ6EPemZMbknDP1OxtxwLZ7s/QhmaoXouyhGs3PFt7/d5XO5hFB0
+	 WhEILN4F7SP+GerXIWJ7YEcUAzwc5TxhTLoQ6N95Bx6OG/rNAOVw91DZU6vMm0dcWo
+	 AmzZkesFOdetS0LtgOQDvmCTy1kSPJWx5zusPD2zrQj/BSYdZ5xtBIOhEVjfxAZqEY
+	 xYpDZKusOBBos4bxXh5JtRrBbdHKco8/xZQa7gU9oHQbpkxOtbx5tHqCzVJjoCXOlO
+	 v/IZNxSF8va/Q==
+Date: Wed, 30 Dec 2026 13:16:47 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Josef Schlehofer <pepe.schlehofer@gmail.com>
+Cc: Madalin Bucur <madalin.bucur@nxp.com>, Andrew Lunn
+ <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric
+ Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Subject: Re: [PATCH net] net: dpaa: Do not release a channel that was never
+ allocated
+Message-ID: <20261230131647.1980848f@kernel.org>
+In-Reply-To: <20261230203818.2359-1-pepe.schlehofer@gmail.com>
+References: <20261227201614.42268-1-pepe.schlehofer@gmail.com>
+	<20261230113623.41ef51b4@kernel.org>
+	<20261230203818.2359-1-pepe.schlehofer@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -102,51 +64,17 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261218071846.497170-1-xmei5@asu.edu> <20261228181028.072744b5@kernel.org>
-In-Reply-To: <20261228181028.072744b5@kernel.org>
-From: Xiang Mei <xmei5@asu.edu>
-Date: Wed, 30 Dec 2026 14:13:53 -0700
-X-Gm-Features: Aa3M54rH1Wqdq1HTLlOU_VRYXOscmYwBlXamQsx9vwngaRaUzC7AIXrN_apdjBs
-Message-ID: <CAPpSM+TbbvC1Ar6y=9vMcQAqR+WDo5sp4M0feqPwkm=6O2uJGA@mail.gmail.com>
-Subject: Re: [PATCH net] net: core: reject out-of-range mac_len in skb_mpls_push()
-To: Jakub Kicinski <kuba@kernel.org>
-Cc: "David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	co+0c01f3aae4ccc28c@bugs.sh, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 28, 2026 at 7:10=E2=80=AFPM Jakub Kicinski <kuba@kernel.org> wr=
-ote:
->
-> On Fri, 18 Dec 2026 00:18:46 -0700 Xiang Mei wrote:
-> > Kyle Zeng's "net: preserve skb header offsets during headroom changes" =
-[1]
-> > fixes the same offset wrap, but only where an existing skb head is grow=
-n;
-> > skb_mpls_push() is untouched.  Here the headroom is reserved when the s=
-kb
-> > is first allocated, so those checks never run: with [1] applied and thi=
-s
-> > patch absent, the reproducer still hits the same out-of-bounds.  The tw=
-o
-> > are independent.
->
-> IIUC we're working thru the headroom reservations and clamping them,
-> so this fix is not needed. Please repost with a better explanation
-> if I'm wrong.
+On Wed, 30 Dec 2026 21:38:18 +0100 Josef Schlehofer wrote:
+> Please excuse the brevity in the commit message.
+> 
+> On Wed, 30 Dec 2026 11:36:23 -0800, Jakub Kicinski wrote:
+> > You tested this against the model of the HW? Is that what you're saying?  
+> 
+> Oh, no, no. I don't have DPAA HW and it was not emulated. I found this
+> while digging into the fsl-dpaa1-net [1] package in OpenWrt, which is
+> shipped for the generic armsr target (also runnable in QEMU [2]).
 
-You're right, it's not needed.
-
-I retested with a9187d012cab ("netkit: limit IFLA_NETKIT_{HEAD,TAIL}ROOM
-in netlink policy") applied and my guard absent. That patch works.
-
-Dropping this one. Thanks for the review.
-
-Thanks,
-Xiang
-
-
-> --
-> pw-bot: nap
+Ah, I see! Makes sense now. Weird driver..
