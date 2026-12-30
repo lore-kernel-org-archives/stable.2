@@ -1,49 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798636201;
-	b=EdWbTRrGUu5Lxme/gOOCHUc4TZUGAMa+8N1KPcv/RL63QO9YvFw68TcF+4SRN13B3rl+
-	 QpJ0aUg4OmBKtqiF23/9DpYz3HopnprlwBs+ghDsq2GxbBRnQ9/DFUcv6FkVhvjzh+kqd
-	 4ego8jPNNwcQNc5EBvwzjz9EruCSu8PD+OVWBWKuk6zg8ON0GPg1L4tbBMp+xSnlc8M8h
-	 3/SFL78KNj7gk3BH5UwIyMuMHPb4bVoyBB2SuIZqYbzpGoOBUQABXfu04ST5j+Vf+i+L/
-	 zOrbyQ06pdmZRySRFMSKiPePdaxCiCH0SX4YqIAdrloD5nteD21otYjUlc0fkIgeinA==
+	t=1798636607;
+	b=1HZnzpr+Hs6vXHcqTnniFtl/NpHhEkE90pG1aeaTUDopmcpUBt2wvPNi8rG/cnqF7BH1
+	 Pj9gcqHP0xZbPmJWAQL3bIBK5Xo7ZOms+Tq1sHSrK6cs4V+JQb6HwDM7OH/808J8JLfUF
+	 AhxAW6ISolwkuSJ/anF5du8rBVc3S1cjvxd/owVHL15eDaQOg9xtS33WzTSWs1dAhGiso
+	 qK4Tz4QF4LJMjmLQcaxnCGN4Rl9uVnMG08lDI42eYV93Mi7pa6K+XnU8eLgFDax9y1fi4
+	 JqnwbimZ8gQaslgzCRVJrO3IrRSTMC5Nyyh0hgSxAWXejKsOvXuxH0LdlHELzTeprHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798636201;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=fVEFFKtFA7LNNd1zwGgnfosS5tt7z/eGHX3z5b+U+XY=;
-	b=MMjnkjkQi7vpwCNehQ667vnlJvY0jF8w3+1IS5iKOKEmXf8eOzRonBczAJO3/BIc6bPX
-	 klUma1zhk6CO6roIxYMsOEx3PFTA9vVOHZYv91Msg9HHf172pON3KchxxHKLFXVEwgoG9
-	 PWW8pXFsg4Tv4xWNwW5rsQaG6cR9Dvus+AyxPWvY+24I0g0PuMh9/YkRMzksrU7PxhZnd
-	 lZ4OJv2bXYEOE4jekOulIs0QSYEYuzSjX4SS9jlxckZvyl2CYD6eCFp2A3oj7dlzvb7Wp
-	 46WmgZf6xU15CnLIzHsL45Nu/Vu85qPjOQwluljblVJVGKJjeG9na0ioC7WSgbxkHpw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798636607;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=mVlx2CXyPw3vy7umaJ9GVDl4TMVyIb4yHu9NXuDCj0I=;
+	b=Y4wLSckFMPmWqHd6H4PDfQQx3fR/dPkV21IOy21+ufRu3Yt2z2Z1xj11KjAQhPzjRYje
+	 XhQJkywksAE97OStByM7fwx4JZ3mMTkYWo9GTRtRkhRRQyy8fmxC8ctjUqPCLjF6cZbv0
+	 QGL6CUkqyF0p1GsdWSPQ84OvYP3Rf/iYsiuKWJ/7Zyo17i+vUaY2JwlpgRq9JmkV+hUGY
+	 m6ZP22C+EU80+q2Gtd5kEeEBob25X4XLL3dUbWkb/poUIpWilydZgroIelNZ9MnFKKdCW
+	 e+4qM+8Psb5wMLQrV7iUQph+x3sTJ9nl6vL4V25Q0OOReAoqiUverY0nXtu9eRlF6uw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i0EaI5j1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="oUBjh/Ou";
+	arc=none smtp.remote-ip=209.85.216.47
+Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21DB8606A31F;
-	Wed, 30 Dec 2026 13:10:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D236606A682
+	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 13:16:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D236606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i0EaI5j1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5EFB31F000DA;
-	Wed, 30 Dec 2026 13:09:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798636199;
-	bh=fVEFFKtFA7LNNd1zwGgnfosS5tt7z/eGHX3z5b+U+XY=;
-	h=From:Date:Subject:To:Cc;
-	b=i0EaI5j1TNDj17wDU+oEHxhdjxo+iVre6d6ULk8xAFUo0AWvmtrM47hg9Rk/yKpoW
-	 Xc7Pi8uoyRqmjz/uzUH6VSHgSSGN0dDisRdmwfzKS6GAiaMvOtLo6CeMNh7lI34DhA
-	 uji3rxkxOOa5ssgJ9ROMIkAQeZztxIClRNrsNkcc3ydo9xENiL1yXezP++k7curYkN
-	 mD/fApV/flEEJ6iECd3Z8gene5leOEcxDQyUDsRGtCPV9/hE3iAKFQHueTL0nN2IXS
-	 9d7595M2fHsgdlz/xhiUPY076CwwySCml6fVjQuk6ceEYa8MMC3nGRHaHejZGPq71k
-	 I6i9mIVW6cVrw==
-From: Joshua Crofts <crofts@kernel.org>
-Date: Wed, 30 Dec 2026 14:09:55 +0100
-Subject: [PATCH v2] usb: gadget: u_audio: fix use-after-free and leaks in
- stream start path
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oUBjh/Ou
+Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b9515fb1b8so4471638a91.3
+        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 05:16:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798636606; x=1799241406; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mVlx2CXyPw3vy7umaJ9GVDl4TMVyIb4yHu9NXuDCj0I=;
+        b=oUBjh/OutHOY4IfINvwl9eEpt7EBH0gV3m2EZlpWuFIsZ1XNa+iacEVopUh69KszhW
+         zYtlw7S2G25mipT6zcg0aaZ5JmB9eyQpheFG+FHlwbGYLPB4oSatTftHRz/exz4IXpex
+         sIsydCb/lVPnt0dHce4udnPlmYi4ZKcyPJv+UAGeCKa4EhfmldfabuM67NlPQgxi++Gw
+         +QnOCa5TnDMa6JuK42lIr66lycdcRko0aMEimKuAZ7uItLXXkDpbZsW7C3+0orSwMWZp
+         C5I1npfBcnfLG7uNK3zv577EToRA3KV/E1a62RwdrYLJH0WwFKVVBJaycqn4G5nSzape
+         Fybw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798636606; x=1799241406;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=mVlx2CXyPw3vy7umaJ9GVDl4TMVyIb4yHu9NXuDCj0I=;
+        b=0G1irgA17/S7EZJ8mJ/YibKW7d2IkiAaNuv5MaR8auJ4r7hCh4aW4ENDLtyrvcP35g
+         ch4NS+1oL57G0WA69WksdW8AfydSwAFTvz7DIlWmHb70BbjarQBJq2xOzBGwVVwuJdp2
+         IEhvrwrl9qWZ7DKKNUPftiCVjU3xWWwBVtqR7dwZC/NO0dAQtQMxZnHqoGKBo9zbSrRd
+         MwCwPKZca5cv81zJNLznXA7xcGG6Hl2oNVuJW+NK8urw7230zHUSE1YXGlUseGjPPMFO
+         q4Q7DPbl38jSdVhblqMgCSrU9Ztyg1aujbgGSki+T8SrDyM6oowXUW8Cvjl/+1n1r3CR
+         ORUQ==
+X-Forwarded-Encrypted: i=1; AL+hErHzhU7F7KkbyS/I4mQgSPfjiwoXUYOdMwLc8xEOOkbafRLcFeA9Z2ZkbKu3oxMY1PrT7ualnXA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGDwsEKvQOv1C/JcECpz6+MRcFoN+oJtiR/N21XBvtUPsIwMCx/
+	VHlRifJlrNEG5WowcTOLE1pKjBNko7lMQXO48Px/jbocXvcG67+zr9oW
+X-Gm-Gg: AZFdTZdmsZ6n0qeAwjBNZzSmRLVUeoFV3drOX76KTIEoi89oputAMrb1gIaTfnTNQUC
+	uZ1C3QKVgjbbF7cS4W8n75WtJ3gf2D5E32NB+v4FYErGWUTC8mtY2agb6zGRH5PKEMchLQrPtAG
+	adKTelC66fSul5uC1+RhPYJwEBNslDYI73re+Jq9jehRFsy12SRwDPK2H3CJ9qzYcXLETuEvKNU
+	BotgGjb2hzVCReYo262ag7Vmi3cbHHb2Pyt/4k5sZGDXJait/uq8kBnywbwynZho0Q+Sa8JPgx1
+	0iOtr0+y+/GbflQq2fPe13I9pSPCBmKeIvfptPORpxpZM9+t0xQ6p7eDlI4kn6JGhAC0FiKlWXc
+	JCAdnS4DJgWr8mq/WW3XWhUHrTLei+hcBqii2z1rvb9x8tkIXhzSohjHiC1wIUHuaWreat4E+6W
+	zsPK++XXEV6Umx2N+QGCfQOaOz2YqeecQNTKxdE4fSW38Wf5vNUWTGcKr20jHH+XrUVGOFwRxS+
+	XFrPIYySzX8yqy/obZ+h6/PTjlnygJOegjlZCjSNMbjVxhF+bpwyWaodLedxuP6fJb28BFFfr3+
+	RlVBlajNdXTVfad/7I+ElhZbRcoiz3leo0PBbLnKNx+re/nAiVjUpbAmDglt8w==
+X-Received: by 2002:a17:90b:4d86:b0:3ab:c80:9370 with SMTP id 98e67ed59e1d1-3bbbb4514ffmr18312531a91.20.1798636606486;
+        Wed, 30 Dec 2026 05:16:46 -0800 (PST)
+Received: from localhost ([47.82.70.189])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc23208203sm31710260a91.15.2026.12.30.05.16.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 05:16:46 -0800 (PST)
+From: Guangshuo Li <lgs201920130244@gmail.com>
+To: lpieralisi@kernel.org,
+	kwilczynski@kernel.org,
+	mani@kernel.org,
+	robh@kernel.org,
+	bhelgaas@google.com,
+	marek.vasut@mailbox.org
+Cc: s-vadapalli@ti.com,
+	Frank.Li@nxp.com,
+	cassel@kernel.org,
+	dbgh9129@gmail.com,
+	kishon@kernel.org,
+	den@valinux.co.jp,
+	nm@ti.com,
+	linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	dinghao.liu@sdu.edu.cn,
+	guoshanqing@sdu.edu.cn
+Subject: [PATCH v2] PCI: keystone: Deinitialize endpoint on remove
+Date: Wed, 30 Dec 2026 21:16:30 +0800
+Message-ID: <20261230131630.1745139-1-lgs201920130244@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,209 +109,76 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-usb-gadget-audio-fix-v2-1-3be97d5fadd8@kernel.org>
-X-B4-Tracking: v=1; b=H4sIAKICNWsC/4WNTQ6CMBCFr0Jm7RhaEcWV9zAs+jOUUdOaFoiGc
- HcLHsDl9/Le+2ZIFJkSXIoZIk2cOPgMcleA6ZV3hGwzgyxlLaQ445g0OmUdDahGywE7fqOtSFb
- dwVBtDeTpK1KOt9tb++M06juZYf1aGz2nIcTP5p3E2vujmAQKtFo3Zdkdm5PS1wdFT899iA7aZ
- Vm+RP5NOMsAAAA=
-X-Change-ID: 20261218-usb-gadget-audio-fix-d4e24f3ce6dc
-To: Neill Kapron <nkapron@google.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Ruslan Bilovol <ruslan.bilovol@gmail.com>, 
- Felipe Balbi <felipe.balbi@linux.intel.com>, 
- Jerome Brunet <jbrunet@baylibre.com>
-Cc: linux-usb@vger.kernel.org, stable@vger.kernel.org, 
- Joshua Crofts <crofts@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798636198; l=6110;
- i=crofts@kernel.org; s=20260422; h=from:subject:message-id;
- bh=wf9z+O9hqKUHwhiEDgPA7wnf9L50tci9yPNk+ICl9GQ=;
- b=mVAAVH4wLs8n+lvQTT6BulAW7AS5zEsZf8Opvm6Iw/fnCRp+GyXJcqSEHcsqFPlYXLYKAVBsK
- mECOLarszT/ALGpxNvu+x9z/DkvWTE4R590NfJSdgoOiKgBe7YwTuLa
-X-Developer-Key: i=crofts@kernel.org; a=ed25519;
- pk=Xd+UVoRPiiI0K3LHQ2XIcXmO0jvVuFTv9eTx3lgBphI=
+Content-Transfer-Encoding: 8bit
 
-u_audio_start_capture() and u_audio_start_playback() can be entered
-while the stream endpoint is already enabled, either when the USB host
-sends SET_INTERFACE(alt=1) twice in a row without an intervening alt=0,
-or after a prior allocation failure left the endpoint enabled and its
-requests queued.
+In endpoint mode, ks_pcie_probe() initializes the DesignWare endpoint
+via dw_pcie_ep_init() and notifies bound EPF drivers via
+pci_epc_init_notify(), while ks_pcie_remove() disables runtime PM and
+the PHYs without tearing down the endpoint state. This leaves the
+endpoint eDMA, debugfs, outbound iATU MSI mapping, and EPC memory
+windows active across driver unbind.
 
-Because usb_ep_enable() returns 0 immediately when the endpoint is
-already enabled, the request loop re-queues requests that are already on
-the UDC's request queue, corrupting the request list (and overwriting
-prm->req_fback, leaking the previously allocated feedback request).
-On the subsequent SET_INTERFACE(alt=0), disabling the endpoint hits a
-slab-use-after-free and RCU stall:
+Cache the controller mode in struct keystone_pcie during probe and,
+when operating in DW_PCIE_EP_TYPE mode, call pci_epc_deinit_notify()
+followed by dw_pcie_ep_deinit() in ks_pcie_remove() before disabling
+runtime PM and the PHYs.
 
-BUG: KASAN: slab-use-after-free in vep_disable+0x28b/0x2d0
-Read of size 8 at addr ffff888010f31b68
-Call Trace:
- vep_disable+0x28b/0x2d0
- usb_ep_disable+0x8e/0x1e0
- u_audio_stop_capture+0x400/0x690
- afunc_set_alt+0x281/0x330
- composite_setup+0x1236/0x7e60
-
-In addition, both stream start paths have incomplete error handling:
-- prm->ep_enabled is set before usb_ep_enable() succeeds.
-- Allocation failures in usb_ep_alloc_request() return -ENOMEM without
-  freeing previously allocated requests or disabling the endpoint.
-- Feedback request/buffer allocation failures in u_audio_start_capture()
-  return -ENOMEM without cleaning up the feedback or capture endpoints.
-
-Fix this by stopping the active stream first if prm->ep_enabled is
-already set, setting prm->ep_enabled only after usb_ep_enable()
-succeeds, and unwinding the feedback and data endpoints on all
-allocation failures.
-
-Fixes: eb9fecb9e69b ("usb: gadget: f_uac2: split out audio core")
-Fixes: 24f779dac8f3 ("usb: gadget: f_uac2/u_audio: add feedback endpoint support")
+Fixes: 23284ad677a9 ("PCI: keystone: Add support for PCIe EP in AM654x Platforms")
 Cc: stable@vger.kernel.org
-Signed-off-by: Joshua Crofts <crofts@kernel.org>
----
-Verified on x86_64 with usbip-vudc, vhci-hcd, KASAN, kmemleak and
-failslab: both duplicate SET_INTERFACE(alt=1) -> alt=0 (with
-req_number=1) and injected feedback buffer allocation failures now
-complete cleanly without KASAN reports, RCU stalls, or memory leaks.
+Signed-off-by: Guangshuo Li <lgs201920130244@gmail.com>
 ---
 Changes in v2:
-- Allocate req_fback->buf before assigning prm->req_fback and free
-  req_fback directly on kzalloc() failure to avoid calling usb_ep_dequeue()
-  on an unqueued request
-- Link to v1: https://patch.msgid.link/20261218-usb-gadget-audio-fix-v1-1-dbb900f597ab@kernel.org
+  - Cache mode in struct keystone_pcie instead of calling
+    of_device_get_match_data() again in ks_pcie_remove() (Marek Vasut).
+  - Keep pci_epc_deinit_notify() in ks_pcie_remove() rather than moving
+    it into dw_pcie_ep_deinit(): dw_pcie_ep_deinit() is also called on
+    probe error paths before pci_epc_init_notify() and on PERST#-driven
+    controllers where epc->init_complete may not be set, while
+    pcie-qcom-ep and pcie-stm32-ep already call pci_epc_deinit_notify()
+    explicitly before dw_pcie_ep_deinit().
+  - Rebase onto linux-next and capitalize the subject summary.
+  - Link to v1: https://lore.kernel.org/r/20260916080030.2960608-1-lgs201920130244@gmail.com
 
-To: Neill Kapron <nkapron@google.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Ruslan Bilovol <ruslan.bilovol@gmail.com>
-To: Felipe Balbi <felipe.balbi@linux.intel.com>
-To: Jerome Brunet <jbrunet@baylibre.com>
-Cc: linux-usb@vger.kernel.org
----
- drivers/usb/gadget/function/u_audio.c | 41 +++++++++++++++++++++++++----------
- 1 file changed, 30 insertions(+), 11 deletions(-)
+ drivers/pci/controller/dwc/pci-keystone.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/drivers/usb/gadget/function/u_audio.c b/drivers/usb/gadget/function/u_audio.c
-index 9459e8e11384..f87cfb958a57 100644
---- a/drivers/usb/gadget/function/u_audio.c
-+++ b/drivers/usb/gadget/function/u_audio.c
-@@ -599,6 +599,9 @@ int u_audio_start_capture(struct g_audio *audio_dev)
- 	int req_len, i, ret;
+diff --git a/drivers/pci/controller/dwc/pci-keystone.c b/drivers/pci/controller/dwc/pci-keystone.c
+index 93332fa2fad7..2e65d060d4fd 100644
+--- a/drivers/pci/controller/dwc/pci-keystone.c
++++ b/drivers/pci/controller/dwc/pci-keystone.c
+@@ -137,6 +137,7 @@ struct keystone_pcie {
+ 	/* Application register space */
+ 	void __iomem		*va_app_base;	/* DT 1st resource */
+ 	struct resource		app;
++	enum dw_pcie_device_mode mode;
+ 	bool			is_am6;
+ };
  
- 	prm = &uac->c_prm;
-+	if (prm->ep_enabled)
-+		u_audio_stop_capture(audio_dev);
-+
- 	dev_dbg(dev, "start capture with rate %d\n", prm->srate);
- 	ep = audio_dev->out_ep;
- 	ret = config_ep_by_speed(gadget, &audio_dev->func, ep);
-@@ -609,18 +612,21 @@ int u_audio_start_capture(struct g_audio *audio_dev)
+@@ -1218,6 +1219,7 @@ static int ks_pcie_probe(struct platform_device *pdev)
  
- 	req_len = ep->maxpacket;
+ 	ks_pcie->np = np;
+ 	ks_pcie->pci = pci;
++	ks_pcie->mode = mode;
+ 	ks_pcie->num_lanes = num_lanes;
+ 	ks_pcie->phy = phy;
  
--	prm->ep_enabled = true;
- 	ret = usb_ep_enable(ep);
- 	if (ret < 0) {
- 		dev_err(dev, "usb_ep_enable failed for out_ep (%d)\n", ret);
- 		return ret;
- 	}
+@@ -1336,8 +1338,14 @@ static int ks_pcie_probe(struct platform_device *pdev)
+ static void ks_pcie_remove(struct platform_device *pdev)
+ {
+ 	struct keystone_pcie *ks_pcie = platform_get_drvdata(pdev);
++	struct dw_pcie *pci = ks_pcie->pci;
+ 	struct device *dev = &pdev->dev;
  
-+	prm->ep_enabled = true;
-+
- 	for (i = 0; i < params->req_number; i++) {
- 		if (!prm->reqs[i]) {
- 			req = usb_ep_alloc_request(ep, GFP_ATOMIC);
--			if (req == NULL)
--				return -ENOMEM;
-+			if (!req) {
-+				ret = -ENOMEM;
-+				goto err_out_ep;
-+			}
- 
- 			prm->reqs[i] = req;
- 
-@@ -657,8 +663,17 @@ int u_audio_start_capture(struct g_audio *audio_dev)
- 	req_len = ep_fback->maxpacket;
- 
- 	req_fback = usb_ep_alloc_request(ep_fback, GFP_ATOMIC);
--	if (req_fback == NULL)
--		return -ENOMEM;
-+	if (!req_fback) {
-+		ret = -ENOMEM;
-+		goto err_fback_ep;
++	if (ks_pcie->mode == DW_PCIE_EP_TYPE) {
++		pci_epc_deinit_notify(pci->ep.epc);
++		dw_pcie_ep_deinit(&pci->ep);
 +	}
 +
-+	req_fback->buf = kzalloc(req_len, GFP_ATOMIC);
-+	if (!req_fback->buf) {
-+		usb_ep_free_request(ep_fback, req_fback);
-+		ret = -ENOMEM;
-+		goto err_fback_ep;
-+	}
- 
- 	prm->req_fback = req_fback;
- 	req_fback->zero = 0;
-@@ -666,10 +681,6 @@ int u_audio_start_capture(struct g_audio *audio_dev)
- 	req_fback->length = req_len;
- 	req_fback->complete = u_audio_iso_fback_complete;
- 
--	req_fback->buf = kzalloc(req_len, GFP_ATOMIC);
--	if (!req_fback->buf)
--		return -ENOMEM;
--
- 	/*
- 	 * Configure the feedback endpoint's reported frequency.
- 	 * Always start with original frequency since its deviation can't
-@@ -685,6 +696,8 @@ int u_audio_start_capture(struct g_audio *audio_dev)
- 
- 	return 0;
- 
-+err_fback_ep:
-+	free_ep_fback(prm, ep_fback);
- err_out_ep:
- 	set_active(prm, false);
- 	free_ep(prm, ep);
-@@ -719,6 +732,9 @@ int u_audio_start_playback(struct g_audio *audio_dev)
- 	unsigned int p_pktsize;
- 
- 	prm = &uac->p_prm;
-+	if (prm->ep_enabled)
-+		u_audio_stop_playback(audio_dev);
-+
- 	dev_dbg(dev, "start playback with rate %d\n", prm->srate);
- 	ep = audio_dev->in_ep;
- 	ret = config_ep_by_speed(gadget, &audio_dev->func, ep);
-@@ -750,18 +766,21 @@ int u_audio_start_playback(struct g_audio *audio_dev)
- 	req_len = p_pktsize;
- 	uac->p_residue_mil = 0;
- 
--	prm->ep_enabled = true;
- 	ret = usb_ep_enable(ep);
- 	if (ret < 0) {
- 		dev_err(dev, "usb_ep_enable failed for in_ep (%d)\n", ret);
- 		return ret;
- 	}
- 
-+	prm->ep_enabled = true;
-+
- 	for (i = 0; i < params->req_number; i++) {
- 		if (!prm->reqs[i]) {
- 			req = usb_ep_alloc_request(ep, GFP_ATOMIC);
--			if (req == NULL)
-+			if (!req) {
-+				free_ep(prm, ep);
- 				return -ENOMEM;
-+			}
- 
- 			prm->reqs[i] = req;
- 
+ 	pm_runtime_put(dev);
+ 	pm_runtime_disable(dev);
+ 	ks_pcie_disable_phy(ks_pcie);
 
----
-base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
-change-id: 20261218-usb-gadget-audio-fix-d4e24f3ce6dc
-
-Best regards,
---  
-Joshua Crofts <crofts@kernel.org>
+base-commit: 7fb701e686ca2395cb196a473617499557d0e56c
+-- 
+2.43.0
 
