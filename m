@@ -1,133 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798657903;
-	b=N8oVQo0earTyHyRg/rnfw+j65bB2/VZI+hD/xJzgPMywJx2xuDkIrVMLZPHQUfpHp27P
-	 n1BwnKIypKTXiKNc8fqKYBk6jyHop2hYh6ewjaBJ82NVI5p13gk3qYqntddE35qqYQwVY
-	 VRLaooIf+5v7twMraRiB3zHIGJWH0WI/mFwfPSX+ZjHGmjcNziyIHrD6O/+UqEMW1SxgD
-	 X0maBP4NQU4xleqyreNgyuXlTfP2i1CaBMdJ3VeO59KOfKuCgGIRgk1D55o7I6e4fMCSE
-	 BAWr27gOchMdOMzLp7+WE/JggdHB2BNuj4gxQoEOMcywFR4iyD206InBRpFgxcJzWLA==
+	t=1798657937;
+	b=UkYQwSZuvvuXzYAI02avUoysqrGedqxUI/u5DgKjPYkrCRGkzMA22NoE+pzrs1+L1eEk
+	 2oCHG433alLs2/CmO33ICITxUFOmB5L7XtQozzPLZtjdpmb2NX3G+NPHnNcG4TKp03ny8
+	 VKp1s040h3GiyM8gJz43B1Cj5qEyP/UQmeltP8fn/HU2hk2sRrsbDM88+hoH52eaX8IyT
+	 Z9VmSTx3Pwt3vbK5NbWAgXtTpKJxUFnmn4kCB4w6tiJWju4IKZSBaPppTFobs7u2MqZ8r
+	 MtXlUH9b9j7CBl5bd8qZuiIIX9IJmQc8XpQ0ms0pin79FcciMHk9/87JLCsroBKGQRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798657903;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798657937;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:Autocrypt:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=VGRQgsdQKdCti0INaZa3SGmbttn442ME6RVIHa/fCIU=;
-	b=DWScK9q7L4CGtSL3o9hFzUgODMMpMcoWOMUgftEMOd4U7CUxd0LYc9ne9m+FUXazG+cy
-	 N9OwAqt4eJO3j/QYhREKUvhx4o8fCJzDo/y70xzzZckpCjlvVcYfZMBTvmxzwq7GNMa2M
-	 xB3oR17HssT8N8JPBhwF6XW6VHoPmF1a07OYKYYrIXHhFVo7svS7ii+CK42uRugF6ez2Q
-	 P5RQbgUr+mevrVfFIdfQSFdq16mM+JpUfFK2sAph9fk1WbBPM+vtlQLtTEviDr0szUiaH
-	 ywtAQ25O/JnK0GHTTRPnocQ8Mj3VSRqp6o5NzG+1O+2iVDaj5xYHqbtbkH2Bj61jpLQ==
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=1PfEuSKFSMGvyBXlIBv5gF/vMw33eNx5D86J6F9tJ/k=;
+	b=1wjTvkcIQfZWGgsmn8SJgGz6CuB+/i/V/tPOr0ZIoiOGAKAHo3Yi5uPg6WGRz0FVN0Aa
+	 ybsFxm3fGHzEbBsqFrDOB3TUXZtiisRHyLJiWtRL1Q4/+bXMNUFfPXFr98BbF1ukanWc2
+	 43vr/7Fj1yUh4mFVTKn0q/vsQB/FK29TdytmPr9YppexfZSwAfJFhnuX3qNXyp7J876CL
+	 xyxR+TvEVkbB+Y11Ck6Gm4vAiSjITy11GSJlPYwBTJjNBGpXBIODev1UClyvzzBaB6V2J
+	 9ek/1KeuyHJVHLkkmoIWUk367j+kms8HuLbyjhmVgLJ818lLxZQdqUOhUfR0wusLkkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dubeyko.com;
-	spf=pass smtp.mailfrom=dubeyko.com;
-	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="GKTE/4x+";
-	arc=none smtp.remote-ip=74.125.224.45
-Received: from mail-yx1-f45.google.com (mail-yx1-f45.google.com [74.125.224.45])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IH60zhtE;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0356C606A685
-	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 19:11:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0356C606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99EED606A31F
+	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 19:12:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99EED606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=GKTE/4x+
-Received: by mail-yx1-f45.google.com with SMTP id 956f58d0204a3-681ea3db2b7so6040640d50.3
-        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 11:11:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IH60zhtE
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so64073625e9.2
+        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 11:12:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1798657901; x=1799262701; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VGRQgsdQKdCti0INaZa3SGmbttn442ME6RVIHa/fCIU=;
-        b=GKTE/4x+BxkJcuYKtDiQ9opJzR3vU8F/uMdPJjiwHBkGy0K/DVv/NHIvzTdCle/F2t
-         VZw66khm8BKIybwX2wx+Ly51RGD/xlgzoMKvmrzbRqS/n+FSaEDm7fu2hb8xIj4sflbJ
-         4yvLdm2wmhDhPv1wKNuOPay0bDzbMtYKLzTAyW+lcA8/PM4/QqWkzUzf48w671cVM9DB
-         mJcMZAIDeN1u+R3f6pjQK+9bg5MWnUY7YcfHxBpwFR6wXrym4IO2iJm258jhv+VDDL0x
-         EQ/hKLAsYOp0xVtxYgWkrDNQuPRqeZercSx2bK7ysPwso/0lORp7hfq0CqyZx0Vsx2ci
-         /+zw==
+        d=gmail.com; s=20260707; t=1798657935; x=1799262735; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1PfEuSKFSMGvyBXlIBv5gF/vMw33eNx5D86J6F9tJ/k=;
+        b=IH60zhtE+vJywn/Wh82KUowNGWGyi3VkHeLiJW2TQ9cC2pO9OaULhZHi7eqVy7cwcH
+         JGEuTCU6lNaM9g9EbkpEkeL3hPb/wgPsVOA/MmCw6xn8SXpKL/BU9V9X3x5Q7Rb30A2j
+         Vb/lJ/ghhtpgKEvdoIaO4rdfEdypokIP8hB/nAUZdKDd22dMFxkokkyWjYBE6EFzZIx9
+         v+RGfEmO7dj7xUPOMyBFB5Bzat06/FyummqrwZwFAe+SSWhDbAhxmv6GPgaPZGvnbMqd
+         wnPhp/99NfBj9b1DPBTW7wPss4QI50w3z0/8rQrrREsR6W2xpCBzrJRfkOsZtChA70if
+         saWw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798657901; x=1799262701;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=VGRQgsdQKdCti0INaZa3SGmbttn442ME6RVIHa/fCIU=;
-        b=kiTv16Sz82KY08i/30jkmP1/S1WhrZbtOPvOWqTJSSZg7KOYYAlv6SUAlXtsfqT1Lf
-         xMAjD46EbAoaDioag7DcQ7O63uPgL1ZXlgWDmpmT1GK/p7HCLx1L77ag5Rx63G+XWYHT
-         Jt6nrySsl1gIsUfoOcfxFir86h5Uca8hku5tdcL/fVqK5239nvFKY8s29G19B6D+eFUK
-         q5qJQQtb0sVFUN8a6xZrZBgEVO+s0vBqRaVEzhJA1ArgKWXgABGf4KJwkJGlefuRe31V
-         qGpPFPTVejL/Ie1dV+VIhJUCiLGR8FDBahqtiTEOtAyOHqLjCldkOqTEFWsqyVF40kqr
-         nkqQ==
-X-Forwarded-Encrypted: i=1; AL+hErELm+Mjnj32Q8NFs2E+Q1nOE903uzeNQbPqWeL8Rv0XmcMePxU1RLCoPvgLmnvmCcafoNFhcAs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEq4rqQqMnqWMa5x3kDII42aDVtZFyY+IRcJJdWKikWhWBQw8uF
-	J6v/JHESptrSiq52nRvqpe32ReqjYw+oOkXEKvYv75H6+xi5ToK1HeJo4PpY1ErM0cc=
-X-Gm-Gg: AZFdTZfj7OelvNtlO3CmPfMGnmuweeLt9u8JTw59dSVWkRZiJZD3eeAO8BLTuUcEnD4
-	K93l7kVr76JhtP92W91bgxNDEdvIbaHKlvf311/M8JxTdVbG+vUoyvOFXaTM7PLMeOdnw/YfsqQ
-	M6vwJfcyF8P6qnGeV5TbkK6HPDzU0C3TnDZRzpqUYX0VHIfgSi2f7pqFrq8YUoNePwd9/vqQwLx
-	CV+QmJ1pzN4BEmaE100QnTrEN2Ffe7uHLZ9R5gkvikCxFnmPixEuAhV78xaVs4NsUxgG3X6fEtU
-	A0+DwyZzcgxTL9TF6OKQOQIKR15tNT8ZFjWSnDWhXft5TRoWBDwfUCu5+wR52iiMwjlVbLh+9gF
-	o6UI1yS7TF3Z157aOU7JsmGjglaOuqgSJfj1Pcv8BZfJr8KJNFxVx+b/rO3D0esfpO6c/y00XMU
-	fo4h+GSlvVo6I5K369IG1LstRCFJFZ3dBtzhCaTXOxCQRD/qe03zflO5mN8z84DBirzZSZzOBn4
-	D9RM7keK0xVwrTds1BlC3gVfCrIFmbxjr9G2CIjwDsH5ugHdI9FAdlBT0QOtcPhgrFDZKaGvshL
-	GulqFTBCvu0rtQI/mQnWxeaF4ggzIjOETDq+lfI5yGlnTkI9Eq2km4pkaV0eLdl2Bue6MGJjPtt
-	i9v4bG7e2yQ+12aYJFALVW+K8ZyTbfvnKWHMMJX8F91A8qFUmnq1t2XVCkdFkd8pg3c97carnlB
-	USSRDvmxcLu4+Bq6FB3G64pE7EsawLjJxWpotaUg==
-X-Received: by 2002:a05:690e:c85:b0:683:869a:5bc2 with SMTP id 956f58d0204a3-683869a7238mr634145d50.103.1798657900594;
-        Wed, 30 Dec 2026 11:11:40 -0800 (PST)
-Received: from ?IPv6:2600:1700:6476:1430:4277:a497:a903:152? ([2600:1700:6476:1430:4277:a497:a903:152])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-681d941910esm15193560d50.2.2026.12.30.11.11.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 11:11:38 -0800 (PST)
-Message-ID: <735f1c87434956eab5bde1fa3ec9d75d3a0b6c66.camel@dubeyko.com>
-Subject: Re: [PATCH v2] hfs: release allocated blocks when extending a file
- fails
-From: Viacheslav Dubeyko <slava@dubeyko.com>
-To: Davy Felipe <davyfelipe34@gmail.com>
-Cc: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>, Yangtao Li
-	 <frank.li@vivo.com>, linux-fsdevel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Date: Wed, 30 Dec 2026 11:11:37 -0800
-In-Reply-To: <20261230113823.200-1-davyfelipe34@gmail.com>
-References: <20261230113823.200-1-davyfelipe34@gmail.com>
-Autocrypt: addr=slava@dubeyko.com; prefer-encrypt=mutual;
- keydata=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
- NFdvziOa4FgUBC4X71upsZIoZJeii2V/Jtc3B4g==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-9 
+        d=1e100.net; s=20260707; t=1798657935; x=1799262735;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=1PfEuSKFSMGvyBXlIBv5gF/vMw33eNx5D86J6F9tJ/k=;
+        b=j2iZ8w/lapAE+qqPNrVPQ+E8zBR3J+PBacykuIVwoOuXMuQbHGBpOR/BzaT58H4/fC
+         RBE+WSBLN+w/wc0cKNqBcrwjpH2Jxb990iY8Qw2j/EJSwm8AIugYvbhDj14SsOrrXko7
+         XWcTfmUzRuG42cuNE3tWx8mb698i1wv87y3dV0Iu8nXvEM/c6s2GfdiqQ0OsNXPralho
+         LBvxTAqAr3pmzHs2Akp8eBU+OIKG1u3Agd1ZWT37o7f/OKGlirAQGQ52quZQlDoCf/0Y
+         RelowOqqXN3FXdCjzUUddV6NFPgMrTl0PmSkt0KN2r+0OtvxnLKiYjToqTfWWve5NkX1
+         BHkw==
+X-Forwarded-Encrypted: i=1; AL+hErFWD2V3lR1h72lALB+h+vxUr1z4HwVyfcDgvsiO4LUuU8iPm6X5/tA3FzBluVdgVzOY+Sy52WQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGLAy7g4Z9Gp2FMuuwxdK9pmwO+dHgRk04dGX6K2R2iObUWkeCO
+	2zDR0xKrW7EUsCvCHroST2nOGIw7wVAdCdMr7xh4PqUaXLZR2eCxFdGz
+X-Gm-Gg: AZFdTZfidiyHF/hnuvjRL60Jze0c5wggkDPBPRppGf/2OIHtsosP4O5Qml+tM1PJ2QR
+	D/Cl8Pxbo5Len5icctYuoeeVrUQTOVikd5szOumBaDAppQOeVguKTO0ndQZl0yCH+/Bd2eYlWvx
+	QeLF/JSbmH8d/UzhdmKiC4ZaCW1o/1lmKWekeNn7hcsryBPx9eG1WBSg1bSV/nn0R2gHadRPS0F
+	Zs/XGwbTMnd0Wvj38d8bTp+/nErPfkqNUXQtslXWEdzmhsGBqoR3Ut0K3KD9N60fdn+/cDl62R7
+	WRbPjYwuKdmjZunMBQNd56OEMCefcVtpgdO4W70QPfChWkn5d7e2qfsZGSJvFeJIEPzuUivymSA
+	sWLx+cgURbI+uwPNqmTUoTg44a8uWUUSbiVeAQzGhJGmoaXpvWP0lCuR6Ap+0yCU94vU/Ws5DX2
+	7eB0FJh8wqBN6h6mDk/23y7fXBxtJFPifFcIzecUpa8MC9Bk/LLVMbbfM9L/PJERrRgD9s9VCOf
+	2nT9sUGbdVrTlsGVsQfbIHoIF5KYG++Glg8CC9n+5FXFgg/4EkYuX6SMBmXTYVUlen0c7aPRfGe
+	8sAyu78aYOZGRZe3DAwhwnXJctWiCy5Ed2JdyQfiuuGxXyupU6ZHZST5s4YRi/74SG24YNkvcq+
+	EpRdzMnSfWW0348N9V7usNYWWwLlCAjgqf8gbt9wOIiiCNGg=
+X-Received: by 2002:a05:600c:3507:b0:4bd:93a4:5101 with SMTP id 5b1f17b1804b1-4bdcf8b9125mr436621395e9.28.1798657934847;
+        Wed, 30 Dec 2026 11:12:14 -0800 (PST)
+Received: from ?IPV6:2a02:810d:7e08:8800:e4c4:7fd4:ae00:4773? ([2a02:810d:7e08:8800:e4c4:7fd4:ae00:4773])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2a5171sm1074220795e9.2.2026.12.30.11.12.12
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 30 Dec 2026 11:12:14 -0800 (PST)
+Message-ID: <440ea5b1-c68f-4361-9ea9-90623da8f703@gmail.com>
+Date: Wed, 30 Dec 2026 20:12:12 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -137,155 +93,172 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] scsi: target: tcmu: defer ring free on configure
+ failure
+To: luob87709@gmail.com, "Martin K. Petersen" <mkp@kernel.org>
+Cc: linux-scsi@vger.kernel.org, target-devel@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261224040801.486-1-luob87709@gmail.com>
+Content-Language: en-US, de-DE
+From: =?UTF-8?B?Qm9kbyBTdHLDtsOfZXI=?= <bostroesser@gmail.com>
+In-Reply-To: <20261224040801.486-1-luob87709@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Wed, 2026-12-30 at 08:38 -0300, Davy Felipe wrote:
-> hfs_extend_file() reserves a clump in the volume bitmap before it
-> knows
-> where the new extent will be recorded. Two error paths return without
-> releasing it, so the clump stays marked as used and belongs to no
-> file,
-> and each further attempt to extend the file leaks another one:
->=20
-> =C2=A0- hfs_add_extent() returns -EIO when the offset does not match the
-> end
-> =C2=A0=C2=A0 of any extent in the record. Only -ENOSPC is handled, so bot=
-h
-> callers
-> =C2=A0=C2=A0 fall through to "out" with the clump still allocated. This c=
-an
-> happen
-> =C2=A0=C2=A0 on a corrupted volume, where the catalog record reports a ph=
-ysical
-> =C2=A0=C2=A0 size smaller than the extents.
->=20
-> =C2=A0- On the insert_extent path, hfs_ext_write_extent() fails while
-> writing
-> =C2=A0=C2=A0 back the cached extent record.
->=20
-> Nothing refers to the new clump in either case, so clear its bitmap
-> bits
-> before bailing out.
->=20
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> Suggested-by: Viacheslav Dubeyko <slava@dubeyko.com>
+Hi Bin Luo,
+
+thank you for finding this issue.
+
+While your patch AFAICS fixes the bug in tcmu, we still can end up with 
+a userspace process holding fd and mapping to an already unregistered 
+uio device, blocking further attempts to configure tcmu again.
+
+I'm wondering whether we better should wait in tcmu_open while 
+tcmu_configure_device has not succeeded yet and then check in tcmu_open, 
+whether configure was successful?
+Therefore in tcmu_configure_device we could acquire udev->cmdr_lock 
+before calling uio_register_device and release it after having checked 
+the result of tcmu_send_dev_add_event, resetting e.g. mb_addr in case of 
+error.
+In tcmu_open while holding udev->cmdr_lock we can check for successful 
+configuration (e.g. mb_addr is set). If the check fails, return -ENODEV 
+and thus refuse the open.
+
+Best regards,
+Bodo Stroesser
+
+
+On 24/12/2026 05:08, Bin Luo via B4 Relay wrote:
+> From: Bin Luo <luob87709@gmail.com>
+>
+> In tcmu_configure_device(), uio_register_device() exposes the UIO device
+> before tcmu_send_dev_add_event() waits for userspace to handle
+> TCMU_CMD_ADDED_DEVICE. Userspace can open and mmap the UIO device during
+> this window, taking a reference on udev->kref via tcmu_vma_mapped().
+>
+> If tcmu_send_dev_add_event() then fails, the err_netlink path unregisters
+> the UIO device and immediately calls vfree(udev->mb_addr) even though an
+> active VMA still holds udev->kref. Unregistering UIO does not revoke
+> existing VMAs, so a subsequent page fault in tcmu_vma_fault() calls
+> vmalloc_to_page() on the freed mb_addr, gets NULL, and crashes in
+> get_page(NULL). Skipping tcmu_release() after UIO unregistration also
+> leaves udev->inode stale and TCMU_DEV_BIT_OPEN set.
+>
+> Unregister the UIO device before dropping the configure reference, clear
+> udev->inode and TCMU_DEV_BIT_OPEN, and skip vfree(udev->mb_addr) when
+> kref_read(&udev->kref) > 1 so active VMAs remain valid until unmapped
+> (freed via tcmu_dev_kref_release() or on a subsequent configure). Keep
+> freeing udev->data_bitmap (under udev->cmdr_lock) and info->name on
+> err_netlink so configfs parameter updates continue to work once configure
+> fails. Serialize tcmu_configure_device() with a TCMU_DEV_BIT_CONFIGURED
+> flag to prevent concurrent enable writes from racing on udev->mb_addr
+> cleanup or double-configuring the device, and return -EBUSY while an old
+> VMA still holds a reference.
+>
+> Fixes: 7c9e7a6fe11c ("target: Add a user-passthrough backstore")
 > Cc: stable@vger.kernel.org
-> Signed-off-by: Davy Felipe <davyfelipe34@gmail.com>
+> Signed-off-by: Bin Luo <luob87709@gmail.com>
 > ---
-> Hi Slava,
->=20
-> thank you for the careful review and for testing it.
->=20
-> Changes since v1:
-> =C2=A0- also release the clump when hfs_add_extent() fails (Slava)
-> =C2=A0- Fixes: now points to 2.6.12-rc2, since that case is older
-> =C2=A0- add Cc: stable
-> =C2=A0- new subject, as it is no longer only about writing the cached
-> extent
-> v1:
-> https://lore.kernel.org/r/20261229135901.763-1-davyfelipe34@gmail.com
->=20
-> Tested on UML on top of mainline (not for-next), with temporary
-> module
-> parameters forcing -EIO in the extent insert path or instead of
-> hfs_add_extent(). Two files are extended in turn on a 20 MB HFS image
-> and then removed. Free blocks, starting from 40305:
->=20
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 no error=C2=A0=C2=A0=C2=A0 insert erro=
-r=C2=A0=C2=A0=C2=A0 add_extent error
-> =C2=A0 without patch=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 40305=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 40001=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 39985
-> =C2=A0 v1=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 40305=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 40001=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 39985
-> =C2=A0 v2=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 40305=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 40297=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 40305
->=20
-> The "insert error" column does not exercise the v1 hunk, as it gives
-> the
-> same result with and without it. What leaks there is the second case:
-> after a failed truncate, hfs_add_extent() returns -EIO by itself (74
-> times in a run with only v1 applied), so it can also be reached
-> without
-> a corrupted image. The v1 hunk was covered by the test reported with
-> v1
-> (39969 without it, 40297 with it) and by yours. The 8 blocks still
-> missing with v2 come from the hfs_file_truncate() problem, which this
-> patch does not address.
-
-I see the hfs_file_truncate() leak too. If every write of the extent
-record fails, the files can't grow beyond the extents in the catalog
-record, so hfs_extend_file() fails before it allocates anything. But
-removing the files then leaks 512 blocks, with and without your patch,
-and fsck.hfs reports orphaned blocks. So, it will be good to fix it
-in the next patch.
-
->=20
-> I will look at hfsplus_file_extend() in a separate patch.
-
-Sounds great!
-
-As far as I can see, we have pretty the same logic for HFS+ case. Could
-you check that we need the same fix for HFS+ case?
-
->=20
-> Thanks,
-> Davy
->=20
-> =C2=A0fs/hfs/extent.c | 6 +++++-
-> =C2=A01 file changed, 5 insertions(+), 1 deletion(-)
->=20
-> diff --git a/fs/hfs/extent.c b/fs/hfs/extent.c
-> index 03f8e974fda9..feb216eba744 100644
-> --- a/fs/hfs/extent.c
-> +++ b/fs/hfs/extent.c
-> @@ -453,6 +453,8 @@ int hfs_extend_file(struct inode *inode)
-> =C2=A0		} else if (res =3D=3D -ENOSPC)
-> =C2=A0			goto insert_extent;
-> =C2=A0	}
-> +	if (res)
-> +		hfs_clear_vbm_bits(sb, start, len);
-> =C2=A0out:
-> =C2=A0	mutex_unlock(&HFS_I(inode)->extents_lock);
-> =C2=A0	if (!res) {
-> @@ -468,8 +470,10 @@ int hfs_extend_file(struct inode *inode)
-> =C2=A0insert_extent:
-> =C2=A0	hfs_dbg("insert new extent\n");
-> =C2=A0	res =3D hfs_ext_write_extent(inode);
-> -	if (res)
-> +	if (res) {
-> +		hfs_clear_vbm_bits(sb, start, len);
-> =C2=A0		goto out;
+> Changes in v2:
+> - Only defer vfree(udev->mb_addr) when kref_read(&udev->kref) > 1; still
+>    free udev->data_bitmap and info->name on err_netlink so configfs
+>    parameter updates (max_data_area_mb, data_pages_per_blk,
+>    cmd_ring_size_mb) remain allowed after a failed configure.
+> - Serialize tcmu_configure_device() with TCMU_DEV_BIT_CONFIGURED
+>    (test_and_set_bit_lock / clear_bit_unlock) so concurrent enable writes
+>    cannot race on kref checks or vfree(udev->mb_addr).
+> - Update Fixes tag to 7c9e7a6fe11c ("target: Add a user-passthrough backstore").
+> - Fix Signed-off-by capitalization to Bin Luo.
+>
+>   drivers/target/target_core_user.c | 44 +++++++++++++++++++++++++++++--
+>   1 file changed, 42 insertions(+), 2 deletions(-)
+>
+> diff --git a/drivers/target/target_core_user.c b/drivers/target/target_core_user.c
+> index 481b16f..4c5af81 100644
+> --- a/drivers/target/target_core_user.c
+> +++ b/drivers/target/target_core_user.c
+> @@ -123,6 +123,7 @@ struct tcmu_dev {
+>   #define TCMU_DEV_BIT_BLOCKED 2
+>   #define TCMU_DEV_BIT_TMR_NOTIFY 3
+>   #define TCMU_DEV_BIT_PLUGGED 4
+> +#define TCMU_DEV_BIT_CONFIGURED 5
+>   	unsigned long flags;
+>   
+>   	struct uio_info uio_info;
+> @@ -2214,9 +2215,30 @@ static int tcmu_configure_device(struct se_device *dev)
+>   	size_t data_size;
+>   	int ret = 0;
+>   
+> +	if (test_and_set_bit_lock(TCMU_DEV_BIT_CONFIGURED, &udev->flags))
+> +		return -EBUSY;
+> +
+> +	/*
+> +	 * If a previous configure attempt failed while userspace still held a
+> +	 * mapping, defer re-enabling until all VMAs have been released.
+> +	 */
+> +	if (kref_read(&udev->kref) > 1) {
+> +		ret = -EBUSY;
+> +		goto err_configured;
 > +	}
-> =C2=A0
-> =C2=A0	memset(HFS_I(inode)->cached_extents, 0,
-> sizeof(hfs_extent_rec));
-> =C2=A0	HFS_I(inode)->cached_extents[0].block =3D cpu_to_be16(start);
->=20
-> base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
-
-
-Looks good.
-
-I tested v2 in a KASAN/lockdep VM on top of 2c73838e66db (hfs.git
-for-next), with the same test as for v1. The error is forced 5 times,
-then both files are deleted. Free blocks, starting from 40305:
-
-                       no error   ext_write error   add_extent error
-  without the patch    40305      40285             40285
-  v2                   40305      40305             40305
-
-fsck.hfs says that the volume is OK in all v2 cases.
-
-xfstests -g quick on HFS gives the same picture as with v1. So, I don't
-see any new failures. KASAN and lockdep reported nothing.
-
-Reviewed-by: Viacheslav Dubeyko <slava@dubeyko.com>
-Tested-by: Viacheslav Dubeyko <slava@dubeyko.com>
-
-Thanks,
-Slava.
+> +
+> +	/*
+> +	 * Pair with the release semantics of kref_put() in tcmu_vma_close()
+> +	 * before freeing the ring buffer kept alive from a prior failed
+> +	 * configure.
+> +	 */
+> +	smp_acquire__after_ctrl_dep();
+> +	vfree(udev->mb_addr);
+> +	udev->mb_addr = NULL;
+> +
+>   	ret = tcmu_update_uio_info(udev);
+>   	if (ret)
+> -		return ret;
+> +		goto err_configured;
+>   
+>   	info = &udev->uio_info;
+>   
+> @@ -2306,17 +2328,34 @@ static int tcmu_configure_device(struct se_device *dev)
+>   	return 0;
+>   
+>   err_netlink:
+> -	kref_put(&udev->kref, tcmu_dev_kref_release);
+>   	uio_unregister_device(&udev->uio_info);
+> +	mutex_lock(&udev->cmdr_lock);
+> +	udev->inode = NULL;
+> +	mutex_unlock(&udev->cmdr_lock);
+> +	clear_bit(TCMU_DEV_BIT_OPEN, &udev->flags);
+> +	kref_put(&udev->kref, tcmu_dev_kref_release);
+> +	/*
+> +	 * Userspace may still hold an mmap VMA referencing udev->mb_addr.
+> +	 * Keep the ring buffer alive until the last VMA closes (freed via
+> +	 * tcmu_dev_kref_release() or on a subsequent configure), while still
+> +	 * freeing data_bitmap and info->name so configfs updates keep working.
+> +	 */
+> +	if (kref_read(&udev->kref) > 1)
+> +		goto err_vzalloc;
+> +	smp_acquire__after_ctrl_dep();
+>   err_register:
+>   	vfree(udev->mb_addr);
+>   	udev->mb_addr = NULL;
+>   err_vzalloc:
+> +	mutex_lock(&udev->cmdr_lock);
+>   	bitmap_free(udev->data_bitmap);
+>   	udev->data_bitmap = NULL;
+> +	mutex_unlock(&udev->cmdr_lock);
+>   err_bitmap_alloc:
+>   	kfree(info->name);
+>   	info->name = NULL;
+> +err_configured:
+> +	clear_bit_unlock(TCMU_DEV_BIT_CONFIGURED, &udev->flags);
+>   
+>   	return ret;
+>   }
+> @@ -2346,6 +2385,7 @@ static void tcmu_destroy_device(struct se_device *dev)
+>   
+>   	/* release ref from configure */
+>   	kref_put(&udev->kref, tcmu_dev_kref_release);
+> +	clear_bit_unlock(TCMU_DEV_BIT_CONFIGURED, &udev->flags);
+>   }
+>   
+>   static void tcmu_unblock_dev(struct tcmu_dev *udev)
