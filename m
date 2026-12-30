@@ -1,60 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798671504;
-	b=FGyYFUN26cm2fHZtL6hMxRrEheeetKykE2mzEGqxUFkDSxJxtyU8ZcsjwiuEz/UF4a04
-	 Eo1yDiulVP0GarjMrVmmjkLcHhrkkuBWiq92Aic82qxGGh+XeDxj5RCJg/O4NYtBoYm9m
-	 TyiWlOlj4s2Epe0mTN1SskLk5sH8CV7WHGly8LPYvEPuoTi04bI7uvbtDReNDNmntckF8
-	 DqhB3kwpYLd4I9EMJJVYs6Zz3MKhhgz8JbpzIEf10faus7ViwqaerK1Y938JhVc2dONTX
-	 JCduEUhsX5BiqgwcjBI8swUu0Ldnr1kcdRee8eT3Hu7EVZtsLuFVlko/+E8C0yZa7mA==
+	t=1798671607;
+	b=hOY29UkhibkTU33ay1a4SpI/aOHXY88Gr+EMtxbRitvLx/xWWKI2lEliw1d9flDTEB8t
+	 ymYDMooNw+1Ie4Y6bM26F1/Vz2Y3xvQX8g1ueEKINg9x7l1nKwV0QWEl0uNLPn/lPx9UQ
+	 DHN3XU50nsdAtjhAwORlttNu3Jz0Huud3NFKTexG+6+hcaRVpTaZpUfgKDZOI+L4tG+WW
+	 h4x2QRE0RgGvbKZBnQp/jRRmLRYWZGy8AvKA5iWDdbSVKQk57HXL79neczZ4aMDiEEYNd
+	 RIzpGYxdzb/0Sbdpdx6GOdB2p0JSqge5RjNqdf5vEzRVen0fRgLjMjFS545LRdVtmYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798671504;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=BF4Q0trTwvWIly2qC0RP/oyAQA54gg3cXV/DHls8T6w=;
-	b=UfexTCFw7fPF9bXdz8Qv1kZ+b/4A/zOL26MVMarGbzk7Y0pz1piXugYy3MtLbXuVTZ4u
-	 pdIoeWQ/Ll9W0gtY5uQ/LN8oTDIQgRSaC7B02jvG+N7M0S/NbC3uNjPzowHNnbf0etn7s
-	 4Yl5s4EFYwJvHQ9G/CgpMNCpChp3DLzDclXdglcl7O00c1UV+zl7Y0l55cwih2adkfO1h
-	 CtZkb1ntVIGQKG7Rk0mSUu4tJY/VUn8oEaf+gXBYa1E/KVTUulC7b3jN+iH4q9ty3bNbl
-	 r819OGZX4k6mIGTeOtYCNJoIn6C9vzluR2veraeoS15oBuSD7zjWksh6yIbcXOZDcPw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798671607;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=NmEFm+Gza1zrRp/NbkZqRgGqAKdX5lEp44cSAiOc7i4=;
+	b=uOKkUGvcpDg1NddnYNgtmrvN4Hi2SyPTfKSDNAn+i8T/dCIhQwuoSURDLsF9OBIp3uxn
+	 GPuvubowiOmhYrX0K7ZRIZdpS9UXNJCbJJFPvTsGT7WK1MKMBuHgxy6cNPywQbawLQc+b
+	 RwJk1d/xwDbTQ0AQZaO9Ol7gjipQ0y9HM311gRlvI7Uwx56FXVYgyyeUJiGm2Xlvd8vAV
+	 vwmQHVliASPVyaje8wibHBfKqReLEo02jQT1c0WF7bH6WQBQSHySzfsQ/gNCJYHHMKkrU
+	 KaDEiZ5iqOO2opMkyVeXldusbS09tzjsw7CGNrLFmQbQsc4izUHDv38rAu2eRwtleSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=monhfRKc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UR2BB0OO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBA0E606A31F;
-	Wed, 30 Dec 2026 22:58:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D26C606A68C;
+	Wed, 30 Dec 2026 23:00:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=monhfRKc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4DBF1F000DA;
-	Wed, 30 Dec 2026 22:58:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UR2BB0OO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 073391F000DC;
+	Wed, 30 Dec 2026 23:00:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798671504;
-	bh=BF4Q0trTwvWIly2qC0RP/oyAQA54gg3cXV/DHls8T6w=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=monhfRKcfx122kWql4jQteN0Xjtp0ZGqI1uNJLwnmoy1OMkz3ShxsVrQ11hayyx57
-	 D6xLpqC+my1sbSv0G0QNyZ/m/0CZaYUOsAqOPk0w4k8O41pY5ouwNcX/74uaXfVV67
-	 +Zg3j+rTpWYUvCPuA006+QVfpbODr1hly/8QH6KHW+yX76wAKJ7sP9H3L4uQOj/D9g
-	 Udx0O+8pDwNdprWnUzmQ0AzanOJv44ZlFxGGfG3B+n0q+hEYGSB2VWpY4ZJHDy2vl0
-	 ODkL7voUuq+VWePsT0Wj76D7vNX0Q8BcriqxascwjzalUADuOYkJ54IRc4eY1ISzKs
-	 6vaOn1wACHAkQ==
-Subject:
- Re: [PATCH net] ipv4: release fib_info cached routes after a grace period
-From: netdev-bot+sashiko@kernel.org
-To: mhun512@gmail.com
-Cc: netdev@vger.kernel.org, dsahern@kernel.org, idosch@nvidia.com,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, weiwan@google.com, ralf@mandelbit.com,
- stable@vger.kernel.org
-Date: Wed, 30 Dec 2026 22:58:23 +0000
-Message-ID: <179867150320.2435140.9403373778301966781@kernel.org>
-In-Reply-To: <20261229222731.36451-1-mhun512@gmail.com>
-References: <20261229222731.36451-1-mhun512@gmail.com>
-X-sashiko-severity: High
+	s=k20260515; t=1798671607;
+	bh=NmEFm+Gza1zrRp/NbkZqRgGqAKdX5lEp44cSAiOc7i4=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=UR2BB0OO55Mt7hI2g5H6QGI9bGP7LnhWGcR8D4uW7KbGHQhV04rSXIUxBU7W4lL99
+	 w09W76+hC6x0Oa/t3n+ChRJ28MtPHjZUD7OBDKVPBeuRLQqEngbFVOTHPqsxloNowQ
+	 DedZqYKPvEYdydKPL542VsBgQcDf3GMC1BrRA75ZiOUyDaXUvq+eAKsmAQBNggUkof
+	 KnXjlqGpMAmuBdD7ZLqhbvy9oWyfR4fTM9PHcUCmccGYIb7XkGw2JvkzyGXEbInPo2
+	 AXSMgYKOBn/fDbuIqScfvC2uN/DebQoBneFJpxfPwjAzUi71pg6lT7AU+iKwL0nsEK
+	 x5GfuziRZyDXA==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id F3D29380820F;
+	Wed, 30 Dec 2026 23:00:06 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,103 +53,46 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net] soreuseport: avoid reallocating skb->head in
+ run_bpf_filter()
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179867160553.3726138.10931057697597994253.git-patchwork-notify@kernel.org>
+Date: Wed, 30 Dec 2026 23:00:05 +0000
+References: <20261227085546.4102441-2-bestswngs@gmail.com>
+In-Reply-To: <20261227085546.4102441-2-bestswngs@gmail.com>
+To: Weiming Shi <bestswngs@gmail.com>
+Cc: edumazet@kernel.org, kuniyu@google.com, pabeni@redhat.com,
+ willemb@google.com, davem@davemloft.net, kuba@kernel.org, horms@kernel.org,
+ netdev@vger.kernel.org, bpf@vger.kernel.org, co+da31f7d6e2a04cbb@bugs.sh,
+ xmei5@asu.edu, stable@vger.kernel.org
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Hello:
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 0
+This patch was applied to netdev/net.git (main)
+by Jakub Kicinski <kuba@kernel.org>:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+On Sun, 27 Dec 2026 00:55:47 -0800 you wrote:
+> run_bpf_filter() only clones skb when skb_shared(skb) is true before
+> calling pskb_pull(skb, hdr_len). On an unshared, uncloned skb,
+> pskb_pull() can still call pskb_expand_head() and free skb->head when
+> hdr_len > skb_headlen(skb) with insufficient tailroom (or via
+> skb_might_realloc()), invalidating header pointers held across
+> reuseport_select_sock(). For example, ipt_do_table() caches ip_hdr(skb)
+> across matches; if xt_socket hits a SO_REUSEPORT cBPF listener on a
+> non-linear skb and rejects a wildcard match, the next rule reads the
+> freed skb->head:
+> 
+> [...]
 
-- [High] ipv4: chained dst_release() defers seg6 dst_cache past
-  ip6_route_net_exit()
+Here is the summary with links:
+  - [net] soreuseport: avoid reallocating skb->head in run_bpf_filter()
+    https://git.kernel.org/netdev/net/c/ed8cdad81d73
 
---
-
-> diff --git a/net/ipv4/fib_semantics.c b/net/ipv4/fib_semantics.c
-> --- a/net/ipv4/fib_semantics.c
-> +++ b/net/ipv4/fib_semantics.c
-> @@ -143,13 +143,12 @@ static void rt_fibinfo_free(struct rtable __rcu **rtp)
->  	if (!rt)
->  		return;
->  
-> -	/* Not even needed : RCU_INIT_POINTER(*rtp, NULL);
-> -	 * because we waited an RCU grace period before calling
-> -	 * free_fib_info_rcu()
-> +	/* Another owner such as sk->sk_rx_dst or sk->sk_dst_cache may have
-> +	 * dropped its reference without scheduling an RCU grace period while
-> +	 * we still held ours, so release @rt->dst after a grace period.
->  	 */
-> -
->  	dst_dev_put(&rt->dst);
-> -	dst_release_immediate(&rt->dst);
-> +	dst_release(&rt->dst);
->  }
->  
->  static void free_nh_exceptions(struct fib_nh_common *nhc)
-
-[Severity: High]
-Can this crash during netns teardown when the cached route carries an
-lwtstate with its own dst_cache?
-
-rt_fibinfo_free() and rt_fibinfo_free_cpus() run from
-free_fib_info_rcu(), so dst_release() now queues a second, chained
-callback, dst_destroy_rcu(). The rcu_barrier() in netdev_run_todo()
-waits for free_fib_info_rcu(), but not for a callback queued from
-inside it. Previously dst_release_immediate() ran dst_destroy() and
-lwtstate_put() before that barrier returned.
-
-With an IPv4 route using LWTUNNEL_ENCAP_SEG6, the cached rtable can hold
-the last reference on the lwtstate, and cache_input/cache_output in
-struct seg6_lwt can hold an IPv6 PMTU or redirect exception route. Those
-are allocated by ip6_rt_cache_alloc() without DST_NOCOUNT, so they are
-accounted in the per-netns net->ipv6.ip6_dst_ops. This looks possible:
-
-  cleanup_net()
-    fib_table_flush()
-      free_fib_info()
-        call_rcu(free_fib_info_rcu)
-    default_device_exit_batch()
-      netdev_run_todo()
-        rcu_barrier()
-          free_fib_info_rcu()
-            rt_fibinfo_free()
-              dst_release()
-                call_rcu_hurry(dst_destroy_rcu)
-    ip6_route_net_exit()
-      dst_entries_destroy(&net->ipv6.ip6_dst_ops)
-
-  dst_destroy_rcu()   <- not covered by the barrier above
-    lwtstate_put()
-      seg6_destroy_state()
-        dst_cache_destroy()
-          dst_release(dst6)
-            dst_count_dec(dst6)
-              percpu_counter_add_batch()
-
-At that point the percpu counters of ip6_dst_ops have been freed and
-fbc->counters may be NULL, so this is a use-after-free or a NULL pointer
-dereference in softirq context. dst_dev_put() has already been called on
-both routes, so netdev_wait_allrefs_any() has no device reference left
-to wait for and does not issue another rcu_barrier().
-
-The timing has to line up, but the setup only needs CAP_NET_ADMIN in a
-netns, which an unprivileged user can get through a user namespace.
-
-dst_release() already resets the dst_cache synchronously for
-METADATA_IP_TUNNEL before call_rcu_hurry(), which addressed the same
-class of problem in commit 3a0a3ff6593d67, but nothing equivalent is
-done for a dst_cache reached through dst->lwtstate.
-
-Going back to dst_release_immediate() would reintroduce the
-use-after-free you are fixing, so how should this be handled? Would it
-make sense to drop the lwtstate dst_cache references earlier, or to make
-sure the chained callbacks have finished before ip6_route_net_exit()
-destroys the counters?
-
+You are awesome, thank you!
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261229222731.36451-1-mhun512%40gmail.com
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
