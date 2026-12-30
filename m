@@ -1,60 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798602358;
-	b=Y1QOTsbfxFotMLW6EJ93elk+NoPVxn8LXWxG4hnmGhUUYqHVTIK5potO/oOt9SDyP4f9
-	 x+cX/p/QOeLXBRu0/OlfogTWclO0Oqb0D8q09KX1cjwGe44En2ltNNHMutHRpQYhVZfAn
-	 tfDQgGwYdczRomSxL88Hk0GYjO8ECptIxYWAembQB/YR/VhctZLWZ1vjfYCEcKNP1e/hV
-	 YEHzC5tpugyGSYqVfzFtb0Ug+OwFypzgEdzmFrcQVvozQjy6YHHXyFOOv8qmrgxCJS1UQ
-	 gr/CNnabarVJsNV4fX1+cvcoeSH5/jzBtJ5KFwxDQ0bfkmw345hZC3OTnYve3N8efsA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798602358;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798603081;
+	b=XJchOQGE3R43EhfhmKGLOXwcHwElRMOeUwTiTwQlOCHJ5xV5dAd5tfvfUmgVs7TK8KIg
+	 G3aWFggSwHBzhUzI4X9/2yZsFmfa9w2PXB/nO09nqTyxxt72PWNiJaA6QyCs+i+ZrwhRw
+	 hOm+Mn8wqU/hHXvc9y7X0wACnPiHXuRVEBLnEvtR8DCBkAaQHANCC0f0R80dpM3Fu6Buj
+	 ZcyxABNWBHTr2rFJQVOXPyXu8csZ33xyc9pwqdmSjd2u3EfWfYdgeNO48M7gvQKJ4YWUX
+	 0imEKRHPk8AwKRkqm4GKGS1LLO0+SQRFmWQdrH40NtEQSGF/FlKSVxGi0Xr9L44ePHw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798603081;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
+	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=LFgKg11MCiicHUOciOcnISR3OMUvs9B9un0UXkdPsHU=;
-	b=H5kAIlHnHrskvhcSuq2JaURv/NrJ20M2m9X/tleLDanholrsMAiry8PgqoipFBaEN3ZY
-	 BRc06om9mB0GamTUR8vwUM9iIpQLzQrJS+fBVhOPDgkM4i5I7jcZahMSAIvXMqhEFCjOg
-	 Pfmjx7hJxgdsmey8NjEVlV92mkbgaIuGo+kPDqUdVRpgng09iKxnUmIn/+q1ijFJwHFDw
-	 3Q2hh6GKUKogJRpOSSO3GzuJUxsZ7fgYqoSq/+sH9gQAbpeMjIu0Yh0mI7NJ9g5FxlJwV
-	 LGuMdsjnPoxgBLki+7liU1Eda4h2kA2xzUCB5YVbWxVmEcjhAREhozOKUJysp/Rn0Kw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iav.lv;
-	spf=pass smtp.mailfrom=iav.lv;
-	dkim=pass header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=EU560eAd;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.11
-Received: from sender-op-o11.zoho.eu (sender-op-o11.zoho.eu [136.143.169.11])
+	bh=iI/3ifE1h07ev0+/BWzrHdhlqzYUZ9GUaWOU6HfYJZg=;
+	b=sHrLIV/ZyutqocumE1JzHtU4bcbG/bqURAY644WSJ3gTQfus2V0Alx/Glq2vqzXjl+kY
+	 PxKps2ZM21D7spBG8jeNe9/H5h/D8h58q3vjt5lxeNfwufuX0sRqglu6XKAr67+uJzdTB
+	 ckQcsgCUF7S4jtkDTDqopWRgIbeK8G+Zh0jgKZwrKWkO5CMbARehsGd7qetwGQAoAiT0F
+	 caWcCi1PVTbwKFQoqtJ3/b+M9vRe6bThR/qnfyjIt7skZ+wPHuRGxuOEG3Hid5n1v6hmq
+	 43bMuns9ng07hHhV5DD2X3MpP6LtGTKPCbEtoUSQljwCIbSzEtKVQKwINzuk64sCfdg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=r6PXNznU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAFF2606A31F;
-	Wed, 30 Dec 2026 03:45:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAFF2606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iav.lv
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iav.lv
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE2E1606A31F;
+	Wed, 30 Dec 2026 03:58:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=EU560eAd
-ARC-Seal: i=1; a=rsa-sha256; t=1798602302; cv=none; 
-	d=zohomail.eu; s=zohoarc; 
-	b=gwkK1jWh7DU6zVJfWy856tdaISj2y/7ou4M2zNRHsrNKRjSlMCgg1hDaXJVnjvvicPUYlphVj10wUsr64pfHggFHSUaorzzqHKrxq10cuNt0i/TUrAFLw/XkmIjlWFheaJv6fxmt8gocyylZSaCLvMRTBT2U/ESKcyHEWdyMxNk=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
-	t=1798602302; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=LFgKg11MCiicHUOciOcnISR3OMUvs9B9un0UXkdPsHU=; 
-	b=RDOAql4eCFug8Rxua29RxlBZgrgFqfmPLTuw+MxP81AskQFVGbw1NnxlINd3cUXTpIQ+3UIw4qyIu94L/+xyv2oTKDDRETXCjbPnjwNJbIsJJBdaBJtdtetKL9lqtPXs7VKMD5DCzoYplvizBovhVBKOIyF5UFgY/ti+BFUoYPY=
-ARC-Authentication-Results: i=1; mx.zohomail.eu;
-	dkim=pass  header.i=iav.lv;
-	spf=pass  smtp.mailfrom=iav@iav.lv;
-	dmarc=pass header.from=<iav@iav.lv>
-DKIM-Signature: a=rsa-sha256; b=EU560eAd1yBCYYoKV2DiDHVWr7LtkL3eQTfm6Xkt5sFs59x/cmsf6A/JP9H+jLMIvLX+63e+5NqAXeJsSmle/yTkN1lQK8tUIid2dSrl43xV/k6iwuOce4nkwgVXYt7pgWm1Sq4fSvCsE0zSdj++6G+XU0ESncSYU2ybUlWiQ+s=; c=relaxed/relaxed; s=zoho; d=iav.lv; v=1; bh=LFgKg11MCiicHUOciOcnISR3OMUvs9B9un0UXkdPsHU=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.eu with SMTPS id 1798602301093519.9808476626785;
-	Wed, 30 Dec 2026 04:45:01 +0100 (CET)
-Date: Wed, 30 Dec 2026 05:44:59 +0200
-From: Igor Velkov <iav@iav.lv>
-To: netdev-bot+sashiko@kernel.org
-Cc: iav@iav.lv, andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com, biju.das.jz@bp.renesas.com, shenwei.wang@nxp.com, f.fainelli@gmail.com, kmehltretter@gmail.com, xiaoning.wang@nxp.com, netdev@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH net v2] net: phy: realtek: restore the RTL8211F interrupt enable on resume
-Message-ID: <20261230-053856-re-04713f58@iav.lv>
-In-Reply-To: <179860014514.2435140.18059383625753210905@kernel.org>
-References: <20261226-b4-rtl8211f-iner-v2-1-5b033956fadd@iav.lv> <179860014514.2435140.18059383625753210905@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=r6PXNznU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E9B61F000DA;
+	Wed, 30 Dec 2026 03:58:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1798603081;
+	bh=iI/3ifE1h07ev0+/BWzrHdhlqzYUZ9GUaWOU6HfYJZg=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=r6PXNznULxx+0yKBAGbJKrK5M8+xUk4NgzGi4SK89Jq8f5kYIYAvOLcY4yh89IRtO
+	 XDdQ6zWBTQ+Z1VaHvwSRkge75fuWdEark1tDol5X+h8JTGC/EpcsRovVduPGSorl0D
+	 XwmQhXm5BPIVa122S4inO5SehQedkBYY85cKmCIk=
+Date: Tue, 29 Dec 2026 19:58:00 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: Qiliang Yuan <qiliang.yuan@linux.dev>
+Cc: Matthew Wilcox <willy@infradead.org>, Jan Kara <jack@suse.cz>, Vishal
+ Moola <vishal.moola@gmail.com>, fujunjie <fujunjie1@qq.com>, Roman Gushchin
+ <roman.gushchin@linux.dev>, Usama Arif <usama.arif@linux.dev>,
+ linux-fsdevel@vger.kernel.org, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v2 0/3] mm/filemap: read ahead for mmap readers that
+ move backwards
+Message-Id: <20261229195800.4346e02d6ae8285f37fe9737@linux-foundation.org>
+In-Reply-To: <20261230011901.1318728-1-qiliang.yuan@linux.dev>
+References: <20261109-bug-mm-mmap-readahead-descending-v2-0-abac52890a9c@linux.dev>
+	<20261227224653.0c5013ef4c3e02f3748ab255@linux-foundation.org>
+	<20261229153410.abb34894482769f02d9bcef5@linux-foundation.org>
+	<20261230011901.1318728-1-qiliang.yuan@linux.dev>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,32 +62,77 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 30, 2026 at 03:09 +0000, netdev-bot+sashiko@kernel.org wrote:
-> If this phy_write_paged() fails, does the non-WoL resume path leak a
-> reference on priv->clk?
+On Wed, 30 Dec 2026 09:19:01 +0800 Qiliang Yuan <qiliang.yuan@linux.dev> wrote:
 
-Yes, the same way as the error returns already in rtl821x_resume().
-That needs its own fix for all of them.
+> On Tue, 29 Dec 2026 15:34:10 -0800 Andrew Morton <akpm@linux-foundation.org> wrote:
+> 
+> > And boy I agree with myself now!  I've done ~7 rounds on this and every
+> > damn thing I tried ended up regressing some other case during testing.
+> 
+> Thanks for spending that much time on it. I ran into the same thing.
+> 
+> > Qiliang, am I correct in believing that we've never adequately handled
+> > this access pattern?  That there's no known previous kernel which did
+> > this well?
+> 
+> For MADV_SEQUENTIAL, yes, as far as I have tested: it was already slow
+> on 6.17.
+> 
+> For MADV_HUGEPAGE, no, it worked until 7.2. The 2 GiB walk took 1.42 s
+> on a 6.17 distro kernel and 0.53 s on the parent of 0b9c0aeba938, with
+> read_ahead_kb 8192. That part is a regression.
+> 
+> Without madvise(), current mainline does fine: 0.6 to 0.9 s and 514 major
+> faults, because read-around also covers the pages below the fault.
 
-> Does the RTL8211F-VD still lose its interrupt enable in the same way?
+Have you done much testing with MADV_NORMAL/MADV_RANDOM?
 
-Likely yes. I have no VD board to test; the note after --- offers the
-same write to Karl and Clark.
+> [...]
+> 
+> > I'm presently trying to find an adequate solution which avoids adding a
+> > field to the vma to track corner-case readahead mmap access patterns
+> > and which avoids newly introducing page-table-peeking into readahead.
+> 
+> I tried something after your first mail that needs neither. When the 2 MiB
+> range above a MADV_HUGEPAGE miss is cached and the one below is not, read
+> the faulting folio, then the one below it in a separate call, and set
+> PG_readahead on the lower one. The fault that reaches the marker reads the
+> next folio down. Misses still count in mmap_miss as they do today, but a
+> backward walk hardly has any.
+> 
+> The walk then takes 0.38 s with 4 major faults. A mainline run earlier on
+> the same day and VM took 16.85 s.
+> 
+> It is not free either. With 8 forked processes reading a cached 2 GiB
+> file at random in a smaller memcg, it reads more than mainline (medians
+> of 10 runs, 20000 reads per process, measured on an earlier prototype of
+> the same idea):
+> 
+>   memcg   mainline (MB)   marker (MB)   change
+>   1536M             928           981    +5.7%
+>   1792M             729           840   +15.2%
+>   1920M             547           622   +13.6%
+> 
+> This comes from random misses that happen to have a cached range above
+> and an uncached one below, until mmap_miss stops them. I can send the
+> code if it is useful to you.
 
-> Is this write reached when Wake-on-LAN is handled by the MAC?
+Please do.
 
-No. The PHY is not suspended then, so its resume callback does not run.
-This patch does not cover a PHY that is reset in that state.
+> I have not run your patch yet.
 
-> Can enabling the link interrupt here cause the PHY to be powered down again
-> while phydev->state is still PHY_HALTED?
+Not worth bothering, really.  Let's find a fix which uses the existing
+readahead machinery without introducing that pte-peeking.
 
-That window is not new. rtl821x_suspend() does not touch INER, so a PHY
-that was not reset during sleep already resumes with the link interrupt
-enabled.
+> I also have to correct my cover letter. I said that loaders copying large
+> files out of a mapping hit this. I have since tested memcpy() of a 2 GiB
+> file in chunks of 1 to 32 MiB, with 1 and 8 threads: mainline takes 0.3 to
+> 0.4 s, because the copy only runs backwards within a chunk while the chunks
+> themselves move forwards. So far I have seen the slowdown only when a
+> whole file is walked backwards.
 
-Igor
+Well that's the access patterm we're trying to fix, yes?
