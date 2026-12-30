@@ -1,100 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798590613;
-	b=jU0GAUojm68eDB1KrHY7ybfd7Yk5tRqFfWIFhIOm0sWZPvDdjn1OswWHAD+J+pAYosF0
-	 7jCuyScuDwhH11sOc1sNw93LZebLkMrnd4Uo09fLlfqwzuPFz2GdXyFrS2D2B9w2too95
-	 D7PZeF2Z7U+QJE5VgMx3MyQwpk5uJTCP4LGyWn1EBA06QxbEsDxG2nnabmqzBf3BX6pym
-	 i8mp/mWZuLjYKGTLpzNNu0+qarbHHj9IhZBiBGZ5tL+q4azeEm0sgmsEf9bZ9aapo6sj1
-	 xCZgE/3/ByjxqQ7s1BgW/zDMHuRUsHFaJ1/eBqzgOQQ2eoS+kcx9QRiXqAyc7oZQPWQ==
+	t=1798591318;
+	b=s6jys/KLRFWyOmVHw43WphCCtFhULttYkU9aR077kAVP55Til0B++nmMLSYGrnI1ajKY
+	 PM44hIZ8YBnJlOf2LmTmme6r91wnbfv4r2xeD5Fgv1mPkNSqlinEkTf77NRQmPw9lsqBm
+	 7V8i1/NE17zwK3aZ2tajqD4LdIIQ01bR8tNKWmGCw3EpEF9KIxyaYKfcyNtmGC2021rig
+	 Ym/Mb//gDs49WSbSSDEiczaoUeYxcoQ0Yn0zF41dfFUJUuOhY8Uzw2UYuob3nPyXWSIr4
+	 xmWUQg3+9f3piYl1M/whNbpC6extTS2RGy1Mf2txnuh8O5YKWcmk+WzjLNBSYtvhQjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798590613;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798591318;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=MPDaI3sOksjTCPe2AOMsG1Ic7JcT5H7tbP35urQIQqc=;
-	b=VbOJ9+Q37EISwPu9ulgF6SuP49JFo8d66YO2hKP2tNMdj6o9GlTa21rl5py0oAkeCqNj
-	 NdiC5DCFXqwvfQywy1jUZze4DqDwv/te1v00P6p9jnLkrYT3eVwD6B7HSaPr+fQVOl6Db
-	 zketjqOcXxFvqNH4vCpWz+/ZcnuhYs8Q8BAdru+HQ6V/0F5t4JyjEttGBwvi6E0uuOZI2
-	 zOtsyF8e/hhZTqP+HVcD8gSTj/MwQ9p3JWs2lxUF0sZ6Z0y3dFSyYF3xYmVH3xb8h98B2
-	 ePTaZwt8rmJI3H2pTkNjPhRe7eMe1Fiw1pmM39/neOcNTO5UdePufOQfritS+rARe6g==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Cyu3sV4XPX5SLHnEi5t5KJOGgcYhhByMAGgZfSFtSgk=;
+	b=gfKsGt8gMUmzHz9zHVseBE1T62E7ph+gFw3QahgoXdF+Ji3my1sDqDnLfu0Ah+LI4Zzu
+	 0lg8jB/pqarcywD6E4JeRQ5YF9O9A9JAdbmq+fWcNzbUILOl7w1r0o1Q+UMlH3azQIlPh
+	 HFwiTrdK5DRnCzXuyhlbcMrA3NJxqgkqE5HlMf6diVXi6Ehji5QOdNFwM39NMKiK2Nb5B
+	 B2FnkWF2d5WC58IkNmiwvyXTVXZCD1yjfi7dU94WFq/v8zy5R/itRjzZq5d5TJ7sY4UYx
+	 81oBUOL0CRTsHuYNTgEjFGwe+QjBu3Dm7huNubNp/Cv+847ijvmDVrSN55tIan7NlkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=tle.id.au;
-	spf=none smtp.mailfrom=tle.id.au;
-	dkim=pass header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=QnpoJwRB;
-	arc=none smtp.remote-ip=209.85.216.53
-Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oyiIi3Zk;
+	arc=none smtp.remote-ip=209.85.215.177
+Received: from mail-pg1-f177.google.com (mail-pg1-f177.google.com [209.85.215.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E179606A683
-	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 00:30:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E179606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tle.id.au
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=tle.id.au
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 870C0606A682
+	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 00:41:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 870C0606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=QnpoJwRB
-Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3bbada0ffb8so2379644a91.2
-        for <stable@vger.kernel.org>; Tue, 29 Dec 2026 16:30:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oyiIi3Zk
+Received: by mail-pg1-f177.google.com with SMTP id 41be03b00d2f7-ce146f2b8f9so2865240a12.2
+        for <stable@vger.kernel.org>; Tue, 29 Dec 2026 16:41:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=tle.id.au; s=google; t=1798590611; x=1799195411; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=MPDaI3sOksjTCPe2AOMsG1Ic7JcT5H7tbP35urQIQqc=;
-        b=QnpoJwRBW9ic21/KcNXpCsb959i0AzPqBCI424dwu7lK9jzhz+2hOS98wlO9uMMMqR
-         as4zFOeKJK6YYxF/rElifrZ16Mv08prgOhORxCCgU7gg6PGH4B94NQsLi6P9wnmB2McE
-         Niy5qOKNX+UANbwR0Epsu2cPqq1b1AjtpjpwFOEPVFfHc+cjpUDT2IITZtVEiHaJpcuE
-         1Kr867cajOT9j8BS5u8pij2pw/n6NnVdmcrBhZPgVuZqJuH9fvpp5U878iDlYuKqIPs8
-         K//49My4l8g65x1CfvM4V0rHEGTASrRvyum4XNgFH5e6tvFaWu8j1vecP1T2I0uInQaA
-         X5oQ==
+        d=gmail.com; s=20260707; t=1798591317; x=1799196117; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Cyu3sV4XPX5SLHnEi5t5KJOGgcYhhByMAGgZfSFtSgk=;
+        b=oyiIi3ZkzLrny/voHPvh/mFnhwXgGpUtbmlpAuoVR8j1lDVaCmzZrqNlAToSLKiubi
+         q5EnbqJK6SXAtqG4mLP0T9OL8QmGMO/iK1pcXJS/aUi35f0i8wFO3c4F1DRD/pdKGKGb
+         c/Q+jJey/Z2BBQriJakXa1UJEBa4OmRjF7S12VriDkzWnl0X1S5nEsCop6++MAq20ADs
+         W0MMQcrlCw1pLHEQposVQPVYjZzOionktm0GnNDL8hyRTtEq4pB+7LFbcQoa80BsQp5R
+         QPpgAkLLpLj3aHo8K+rPgMRstnv2F8mPiRsNdPzbsr4pK9qdvQ71PB1OVWi7iyAimpmN
+         P85Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798590612; x=1799195412;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=MPDaI3sOksjTCPe2AOMsG1Ic7JcT5H7tbP35urQIQqc=;
-        b=ghLX1sFn2HWpZogz7krWv41f0xuExLHzCnMS2UxFaUU98NYnQt1Lbbs9qPR8OnslkU
-         lf7e/t6s2dq0zQARylrBXgJ2J5Wa0ASq81u1zn4nn5F63UTyCHsX15jT4zGcMbzh6BRM
-         o9kyQKiL9O8i7/bgteeBWav4Ur23UYc7v++X2DceHlhXYupgPWFIqzMIHHn9sxTuOzHr
-         gNx+1vW6xHWe1cKliUiIRVtJ0t0w/25qVYDFYJwt1P0QVT9KI4fP7oJCdj0GUKZdlG3v
-         eFhGKjzV72hG+JElQCb3VfisgEM0uyuRFPZfIiYmlcQv8weo2NX2H+4m6kEHtVOps5SU
-         GddA==
-X-Forwarded-Encrypted: i=1; AL+hErE1CUJve3I7dmHWxarJGXqpUX/IPzFJPmhMVI9qC1NBI7eOU2Gnq+PxzW/B0o/SXlXDKtCWXak=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGtWu/H81JtTIuxDKOIdijeLjRjvAzu+OPDKH1xwhQIVm0loawI
-	Yl1RsnuoqKB/73MJ/s6KiQqohxwLZxYKC2KA48mZmtG3uTzmPoMVwk7+dCp0cIaaLoQ=
-X-Gm-Gg: AZFdTZccKWQtOz342M21BXweN3Rfyky168FFGsi8nZaonoXwFKwB5dnezu2pAdfrTCw
-	MQDNEV2gzjtXNBPzzcSf6Gygp1He91Lyu/uKi/uf37SEKoWNbxq0gq3YeOlPNmc+4osDdncxSe9
-	rOWRqDWtzqFOT/5M4zDTebjMiCtHR/2oBSiQdiktfBI96Oom7ZQYsDoJyzqgPCJaip9P31gS7uX
-	M1ShuSILih8ZEJstYzHzxiEUF9rF9MYNlDsfNyCDuqp5qRzV9CPMfHRGfvJU/0PIhUPDw72IOTX
-	lI2A8nWoTLol/9OtoFecv/FtnZCCNwFBywM4wChx2+NdMrkt+mGolHT71n1sjJNccQbFGPpSpGE
-	gy4Tel1zoLqu8qwzBxnyUmyf/3kBcY4d3664dvdkKoDmqe0As1Ly1BA4s5T9ywgYJEjsN1NlLYj
-	cdkcpg5Ap66Ud+dN7LqHeQt8HWN66m1RkMKJF33JPK7Y2s05aF09tLAAwpATKd17BwwHT5pSXcF
-	FOCNTJc2OT3II2cVODdDprIPCt7FRL7MNC/WRm0mbSN3M2p8WulqPMqduWl9PcDnVCpjvMDS+Mr
-	gFNd/PloLD0arQsxw2sUV7Djv79zaf1omAZ25/Og89MRdXzS34LEHo+yFE0DBu0ICo0dOU932F+
-	ueQu+UZ7+yAuEFkJDm85KOTTH5IzgDU6IU2KK+c7IyGOoKKF9A6KqXJr5SZoGV0JJDVyJvemFkd
-	BMkvDLmLmZZvZ0BvKknzNdCiZe9QI1W+uy0Q==
-X-Received: by 2002:a17:90b:4c10:b0:3bb:a235:2ca7 with SMTP id 98e67ed59e1d1-3bbbb2255a9mr17543514a91.22.1798590611353;
-        Tue, 29 Dec 2026 16:30:11 -0800 (PST)
-Received: from MacBookPro.lan (2403-4800-34cf-9200-18e5-e23-e751-bf5a.sta.dodo.net.au. [2403:4800:34cf:9200:18e5:e23:e751:bf5a])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3ba0f1dd4a6sm56370273a91.10.2026.12.29.16.30.07
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 29 Dec 2026 16:30:10 -0800 (PST)
-From: =?UTF-8?q?Trung=20L=C3=AA?= <8@tle.id.au>
-To: Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>
-Cc: Nicholas Piggin <npiggin@gmail.com>,
-	Christophe Leroy <chleroy@kernel.org>,
-	Ritesh Harjani <ritesh.list@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Aboorva Devarajan <aboorvad@linux.ibm.com>,
-	linuxppc-dev@lists.ozlabs.org,
-	=?UTF-8?q?Trung=20L=C3=AA?= <8@tle.id.au>,
+        d=1e100.net; s=20260707; t=1798591317; x=1799196117;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Cyu3sV4XPX5SLHnEi5t5KJOGgcYhhByMAGgZfSFtSgk=;
+        b=x7RduSmB35Eyvzv1U0UeHZ8QeiiCbYKvhPoUfzKS8NGpJGQAOdxDhsJNfdn+mrgXw0
+         rl9A5xDgoIn1JWyD5Fidr+DcDuqVL94ssxowEZ//I86zyBagEc5AFnfSU8IwMgPbH7p7
+         Tyy96yPeh6EMDWqKG/ffvOuyQAH/5+lE5ts8RxPw2kk+Xp1jVEKfLbbhCfL+ZdqSmOeh
+         bBVoLS2mYOE/fhlQRFKxI9Wrj+Oy5Xplybgbsrjcy7v6lZ1VdZG+TVqzcJYpQIpEYJ4u
+         4QAlRY+G8xu/EMj1uao2dpYGMCxL1IrEjaGvetL/lkrXXlrGy2RnK/k3Pjy2BkbxFeBs
+         3riQ==
+X-Forwarded-Encrypted: i=1; AL+hErENNsZpZCg3CCL4/hvYE1wjzTfHxmWizlkLQCMcgKz/jYxLjVMk5Zw9dCdUMvJ4h00DxKx/ELk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFoweZY8wt+P75VY6hGI91hY7Ii6PBswb0jhoxqPdprVizXOhiJ
+	kAtc6Ldr1wKwBv5MufH2QXA+bSSdGa0PdCxIB6zp7Y8Ni78jojWFmp2u
+X-Gm-Gg: AZFdTZfmBkMxvHIOE3gpdV5KdxPxa+UZ2afi2j66Sbs86+SPXJVvu9c1YDmwjPPb2P0
+	XLrrhJTcpPz59Um0v65yrLtvMLRI2rZB2914ntzzpiV7aa0/aDUM66HawZHksCqdx5iQDUJqbPb
+	adprmyb/d75nfPUpO4NwovzcVGLMrLc+byvG4EioTBL4UdJByLorJ9a+ZsL8Tiupv9tCweDSX0X
+	nEwiM12zBsiIyjNqPhA07EYKGoKIlbMZpKlHqnTd/MTpxjGJIYrT7kxkkTpIc0XAY+c3rHirPoL
+	mJjFcS6Aytnk9+OsgD8H55VA6/BeLCoe/TBQmsNDmnLeUFNrUN+O8fThEKtGDSzBE1Bqbx2giOE
+	D2Xu3AxGAJ+zBksEZs1VH2sdOEaTf9FaIXXT1zOfp1o96zZSDaIs4c/yVsebqSIKF2s2pt+ffI3
+	cxgBqUYLrDAeIdbab0e+T381AG2+U6f/xHJu54H/6mecyAkXRklXvvi0c+PbQ0DKyzKUkAAQGTa
+	/jwGfyV6PwSQpjM92ZYkNhTUnJe0vrSClDUimUNl7yoA6+/2EWI6Zydt3GakcT+xXULPZBmBTNC
+	6p/q8bZ/021BQ2SHoYHhnEwXeVhBr83/6KjwJspAFqkV+EXCIl4/oY1xtJEyYY3qEmMnFo+kbEi
+	IcS2QrsE5GBOO
+X-Received: by 2002:a05:6a20:2444:b0:42e:9762:9a37 with SMTP id adf61e73a8af0-430dd31f60fmr23687127637.23.1798591316456;
+        Tue, 29 Dec 2026 16:41:56 -0800 (PST)
+Received: from anon-laptop ([2401:4900:8901:5abd:e8c9:f171:1951:c115])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce4a0993963sm2669604a12.3.2026.12.29.16.41.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 16:41:56 -0800 (PST)
+From: Wahid Khan <wahidzk0091@gmail.com>
+To: airlied@redhat.com,
+	kraxel@redhat.com,
+	dmitry.osipenko@collabora.com
+Cc: gurchetansingh@chromium.org,
+	olvaffe@gmail.com,
+	maarten.lankhorst@linux.intel.com,
+	mripard@kernel.org,
+	tzimmermann@suse.de,
+	simona@ffwll.ch,
+	dri-devel@lists.freedesktop.org,
+	virtualization@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Wahid Khan <wahidzk0091@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH] powerpc/kexec: Have current be init_task while the segments are copied
-Date: Wed, 30 Dec 2026 11:30:02 +1100
-Message-ID: <20261230003002.61960-1-8@tle.id.au>
-X-Mailer: git-send-email 2.50.1
+Subject: [PATCH v10 1/4] drm/virtio: don't use freed virtqueues after a failed resume
+Date: Wed, 30 Dec 2026 06:11:38 +0530
+Message-ID: <20261230004141.3556022-2-wahidzk0091@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261230004141.3556022-1-wahidzk0091@gmail.com>
+References: <20261230004141.3556022-1-wahidzk0091@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,234 +109,380 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-default_machine_kexec() sets the preempt count of the current task to
-HARDIRQ_OFFSET before the segments are copied to where they go. The
-copy is done with copy_page(), which uses VMX on CPUs that have
-CPU_FTR_VMX_COPY, and the count is what stops that: enter_vmx_ops()
-returns early when in_interrupt(). That is from commit 79c66ce8f644
-("powerpc/kexec: Fix kexec when using VMX optimised memcpy").
+virtgpu_freeze() deletes the virtqueues but keeps ctrlq.vq and cursorq.vq,
+and virtgpu_restore() replaces them only when virtio_gpu_find_vqs()
+succeeds. If it fails, or if the virtio core fails the resume before
+calling it, the driver stays bound and the render node stays usable, so
+the next command is added to a freed virtqueue. An ioctl from an
+unprivileged client of the render node does that:
 
-Since commit ed1cd6deb013 ("powerpc: Activate
-CONFIG_THREAD_INFO_IN_TASK") the count is in the task struct of the
-task that asked for the reboot, where before it was in the thread info
-of the static kexec_stack. That task struct is memory like any other
-outside the kernel image, and a segment may go on top of it. The
-comment above the two lines already warns of it:
+  BUG: KASAN: slab-use-after-free in virtio_gpu_queue_fenced_ctrl_buffer+0x1146/0x13e0
+  Call Trace:
+   virtio_gpu_queue_fenced_ctrl_buffer+0x1146/0x13e0
+   virtio_gpu_cmd_create_resource+0x326/0x420
+   virtio_gpu_object_create+0x883/0xa10
+   virtio_gpu_resource_create_ioctl+0x431/0x9e0
+   drm_ioctl_kernel+0x1e8/0x3d0
+   drm_ioctl+0x5f7/0xbc0
 
-	XXX: the task struct will likely be invalid once we do the copy!
+Unbinding the driver afterwards hits a BUG_ON() in
+virtqueue_detach_unused_buf().
 
-When the copy has replaced the count with something that has no
-interrupt bits, enter_vmx_ops() goes on: where preemption is counted
-it changes the count, which is now a word of the segment, and then it
-calls enable_kernel_altivec(). That
-reads current->thread.regs, also from what the segment has put there,
-and if it is not NULL loads regs->msr through it. If the word there
-has MSR_VEC set, the vector registers are saved into the task struct,
-which is part of the segment, and the bit is cleared through the
-pointer.
+Clear the pointers when the virtqueues are deleted. Commands are then
+dropped as they are once the device is unplugged, a second suspend
+returns early, and deinit leaves the virtqueues alone. The guest and the
+host no longer agree about what exists once commands have been dropped,
+so do not let a later resume bring the device back.
+virtio_gpu_resource_create_ioctl() queues without notifying, so the
+notify functions check the pointer too.
 
-On PowerNV the copy runs in real mode, and a load from an address that
-is not memory is a machine check. This was seen on a Raptor Blackbird
-(POWER9, 160 GB), where Petitboot's kernel loads the operating
-system's kernel with kexec. Two boots in a row ended in a checkstop,
+No reply will arrive for a dropped command, so end what would wait for
+one: signal its fence with -ENODEV, fail a pending blob mapping or UUID
+request, do not cache a capset which can never become valid, and give the
+pages of a transfer back to the CPU. Do not let the panic handler queue
+into the missing virtqueues either.
 
-	pu.core ... (COREFIR[14]) Machine check and ME = 0
+A dropped command never released the objects it carried. That happens on
+unplug too, but now userspace can reach it, so release them.
 
-and the third went through. QEMU's powernv9 machine with that memory
-size and 32 threads, the Petitboot kernel of that firmware (7.4) and
-two kernels with their initramfs from the machine, does it on 4 of 32
-boots. QEMU's log of one, from an earlier round of 16 boots with the
-same result at the same address:
+Reproduced with KASAN in QEMU: suspend with pm_test=devices and use
+failslab to fail the allocations under virtio_gpu_find_vqs(). With this
+patch there are no reports after the failed resume, on unbind, or on a
+further suspend and resume, and mmap() of a blob created afterwards fails
+instead of sleeping forever. Suspend without the fault still works, on
+virtio-gpu and virtio-gpu-gl.
 
-	Raise exception at c0000000000148c4 => MCHECK (1) error=200000
-	Raise exception at 0000000000000e40 => MCHECK (1) error=200000
-	Entering checkstop state: machine check with MSR[ME]=0
-
-The first address is the load of regs->msr in enable_kernel_altivec().
-A second machine check follows, at 0xe40 or 0xe44, and is what stops
-the machine; why that one happens has not been looked into.
-
-To see the overwrite, the 6.12.123 of op-build, with its patches and
-its skiroot configuration, was made to print the address of current
-and of the segments before the copy. In each of 40 boots the task
-struct is inside the segment of the kernel that is loaded, for
-example, with one of the two kernels,
-
-	current c000000003a6c100
-	segment 1 24d0000-59a0000
-
-and 3 of the 40 stop at the same load. Which do follows from what the
-loaded kernel has at that place. Taking from the file of the loaded
-kernel the word that lands on the count and the one that lands on
-thread.regs, a boot should stop when the first has no interrupt bits
-and the second is neither NULL nor an address in memory. That holds
-for 3 boots of the 40, and they are the 3 that stopped; in each the
-word on the count is 60000000, a nop. The address above has it for
-that kernel, came up twice and stopped both times. The 40 boots have
-31 different pairs of kernel and address, and the 3 that stopped have
-2 of them. One boot had a count without interrupt bits and came up:
-the word on thread.regs was 60000000484641c9, which in real mode is
-an address in memory. No boot had such a count with NULL. So the task
-struct is overwritten on every boot here, and the machine stops when
-the wrong piece of the loaded kernel lands on it, which is why it
-depends on the kernel that is loaded and on where the task struct
-happens to be, and was about one boot in ten here.
-
-Have current be init_task for the copy, and set the count there. That
-gives the count a place the copy leaves alone, as it had before the
-commit above: init_task is part of the kernel image, and
-machine_kexec_prepare() refuses a segment that starts below _end.
-current comes from the PACA, and the CPU is moved to the static
-kexec_paca at this point, so it is that PACA's pointer that is set.
-Keeping copy_page() off VMX some other way would leave current
-pointing into the segment for whatever else looks at it.
-
-None of it is done for a crash kernel, by the test that already decides
-kexec_prepare_cpus() above. No segment is copied then, and the dump
-keeps the task that crashed as current of its CPU, with its flags and
-count as they were, which the two lines that go also overwrote.
-
-With this, in the same QEMU set-up:
-
-	Petitboot kernel	without this	with this
-	7.4			4 of 32		0 of 64
-	6.12.123		3 of 40		0 of 40
-
-In all 40 boots of 6.12.123 with this the task struct of the caller
-is inside the segment as before, and 2 of them are ones that the rule
-above says would have stopped. The Blackbird has gone through
-Petitboot 6 times with the 7.4 kernel with this, which says little
-given how often it fails.
-
-The other ways in were tried in QEMU with the kernel this is based on:
-ppc64le_defconfig with kexec_file and crash dump added, ftrace,
-KEXEC_SIG and debug information off, and the print. It ran on powernv9
-and in a pseries guest under TCG, each with radix and with hash, 16 GB
-and 8 threads, and loaded the distribution's kernel of the machine
-with kexec_load and with kexec_file; on PowerNV also the machine's
-other kernel, and in a few boots the build of itself with this.
-Without this, 136 boots:
-
-				boots	inside	failed
-	PowerNV, kexec_load	38	20	1
-	PowerNV, kexec_file	38	21	4
-	guest, kexec_file	40	33	3
-	guest, kexec_load	20	0	0
-
-where inside counts the boots with the task struct inside a segment.
-Five of the failures are the machine check at the same load, at
-c000000000018e24 in this kernel: four on PowerNV, with radix and with
-hash, and one in the guest with radix, which takes five more in printk
-and is then silent. Two are in the guest with hash, where the copy
-runs with the MMU on: nothing comes after the switchover message.
-Those two got to the switchover at the usual speed and were silent for
-the rest of a limit of 200 seconds, some 165. The rule above picks six
-of these seven and no boot that went through. The seventh, one of the
-two with hash, has 0x16 for the pointer, which is memory in real mode
-and is not with the MMU on.
-
-The eighth is the half of the rule the Petitboot boots did not test.
-On PowerNV with hash the task struct was on the relocation entries of
-the loaded kernel, and both words were 0x16, R_PPC64_RELATIVE. What the
-running kernel has at 0x16 + 264 has MSR_VEC and a transaction state
-bit set, so check_if_tm_restore_required() stored it in
-thread.ckpt_regs.msr, which was the addend of a relocation. Nothing
-stopped; the loaded kernel started and took an Oops in
-event_create_dir() on the pointer made from it, 012040e217e05465.
-
-With this, 72 boots, 6 of each of the 12 kinds, have the task struct
-inside a segment in 32, and 68 get to the loaded kernel. The 4 that do
-not are in the guest with hash and were cut off by the same limit of
-200 seconds, on a machine that was then busy with other work: they
-got to the switchover in about twice the usual time, and 2 of them
-have the task struct outside every segment. 24 more boots of those
-two kinds with a limit of 15 minutes all got there, the whole run
-taking 144 to 223 seconds. Before the test for kdump was added, which
-changes nothing when it is not one, 136 boots of these kinds had the
-task struct inside a segment in 72, and none failed; the rule says 8
-of them would have stopped. In the guest the distribution's kernel,
-loaded with kexec_file, starts and then does not find its initramfs,
-with this and without, which is something else.
-
-For kdump, with this the capture kernel came up and read from
-/proc/vmcore in 37 of 40 boots, 5 of each machine and MMU with
-kexec_load and with kexec_file. The other 3 are in the guest and did
-not get to the capture kernel in 7 minutes. That happens without this
-too: with a limit of 15 minutes, 2 of 24 guest boots without it and 4
-of 24 with the earlier version. Two boots that stopped like that, one
-without this and one with the earlier version, have the CPU that
-panicked in pseries_cause_nmi_ipi(), before this function is called;
-none of the 3 was looked at. crash reads dumps taken with this from
-the guest, with radix and with hash, and they have the task that
-panicked as current of its CPU.
-
-The Petitboot numbers above for 7.4, and the Blackbird's boots, are
-also from before the test for kdump was added; those for 6.12.123
-have it. Not tested: a guest under KVM or PowerVM, and other than
-the Petitboot boots nothing on hardware, so no kdump there.
-
-The 7.4 kernels are those of a firmware build of my own for that
-machine. The 6.12.123 kernels differ from what op-build makes: they
-were built with the distribution's compiler, have the NVMe and ext4
-drivers built in where the configuration has modules, have the root
-file system of the 7.4 build inside, and both carry the print.
-
-Fixes: ed1cd6deb013 ("powerpc: Activate CONFIG_THREAD_INFO_IN_TASK")
-Cc: stable@vger.kernel.org # v5.1+
-Signed-off-by: Trung Lê <8@tle.id.au>
+Fixes: cad6a879a7fb ("drm/virtio: Freeze and restore hooks to support suspend and resume")
+Cc: stable@vger.kernel.org
+Signed-off-by: Wahid Khan <wahidzk0091@gmail.com>
 ---
- arch/powerpc/kexec/core_64.c | 21 ++++++++++++++-------
- 1 file changed, 14 insertions(+), 7 deletions(-)
+ drivers/gpu/drm/virtio/virtgpu_drv.c   |  16 ++++
+ drivers/gpu/drm/virtio/virtgpu_drv.h   |   2 +
+ drivers/gpu/drm/virtio/virtgpu_kms.c   |   7 +-
+ drivers/gpu/drm/virtio/virtgpu_plane.c |   4 +
+ drivers/gpu/drm/virtio/virtgpu_vq.c    | 128 ++++++++++++++++++-------
+ 5 files changed, 122 insertions(+), 35 deletions(-)
 
-diff --git a/arch/powerpc/kexec/core_64.c b/arch/powerpc/kexec/core_64.c
-index 58c13a59b93b..2e423bcaeccb 100644
---- a/arch/powerpc/kexec/core_64.c
-+++ b/arch/powerpc/kexec/core_64.c
-@@ -12,6 +12,7 @@
- #include <linux/smp.h>
- #include <linux/thread_info.h>
- #include <linux/init_task.h>
-+#include <linux/sched/task.h>
- #include <linux/errno.h>
- #include <linux/kernel.h>
- #include <linux/cpu.h>
-@@ -347,13 +348,6 @@ void default_machine_kexec(struct kimage *image)
+diff --git a/drivers/gpu/drm/virtio/virtgpu_drv.c b/drivers/gpu/drm/virtio/virtgpu_drv.c
+index 52c174f9bff..edd287e03e8 100644
+--- a/drivers/gpu/drm/virtio/virtgpu_drv.c
++++ b/drivers/gpu/drm/virtio/virtgpu_drv.c
+@@ -199,6 +199,12 @@ static int virtgpu_freeze(struct virtio_device *vdev)
+ 	struct virtio_gpu_device *vgdev = dev->dev_private;
+ 	int error;
  
- 	printk("kexec: Starting switchover sequence.\n");
- 
--	/* switch to a staticly allocated stack.  Based on irq stack code.
--	 * We setup preempt_count to avoid using VMX in memcpy.
--	 * XXX: the task struct will likely be invalid once we do the copy!
--	 */
--	current_thread_info()->flags = 0;
--	current_thread_info()->preempt_count = HARDIRQ_OFFSET;
--
- 	/* We need a static PACA, too; copy this CPU's PACA over and switch to
- 	 * it. Also poison per_cpu_offset and NULL lppaca to catch anyone using
- 	 * non-static data.
-@@ -370,6 +364,19 @@ void default_machine_kexec(struct kimage *image)
- 		printk("kexec: Unshared all shared pages.\n");
- 	}
- 
-+	/*
-+	 * The copy may overwrite the task struct of the task that got us
-+	 * here, and the preempt count that keeps copy_page() from using VMX
-+	 * with it. Have current be init_task, which is in the kernel image:
-+	 * no segment may go there, see machine_kexec_prepare(). Nothing is
-+	 * copied for a crash kernel, and the dump should show what ran here.
-+	 */
-+	if (!kdump_in_progress()) {
-+		init_task.thread_info.flags = 0;
-+		init_task.thread_info.preempt_count = HARDIRQ_OFFSET;
-+		kexec_paca.__current = &init_task;
++	/* A failed resume left nothing to suspend and no virtqueues. */
++	if (!vgdev->ctrlq.vq) {
++		vgdev->vqs_lost = true;
++		return 0;
 +	}
 +
- 	paca_ptrs[kexec_paca.paca_index] = &kexec_paca;
+ 	error = drm_mode_config_helper_suspend(dev);
+ 	if (error) {
+ 		DRM_ERROR("suspend error: %d\n", error);
+@@ -226,6 +232,9 @@ static int virtgpu_freeze(struct virtio_device *vdev)
+ 	}
  
- 	setup_paca(&kexec_paca);
+ 	virtio_reset_device(vdev);
++	/* Commands must fail until virtgpu_restore() finds new ones. */
++	vgdev->ctrlq.vq = NULL;
++	vgdev->cursorq.vq = NULL;
+ 	vdev->config->del_vqs(vdev);
+ 
+ 	return 0;
+@@ -244,6 +253,13 @@ static int virtgpu_restore(struct virtio_device *vdev)
+ 	struct virtio_gpu_device *vgdev = dev->dev_private;
+ 	int error;
+ 
++	/*
++	 * Commands dropped since the failed resume leave the guest and the
++	 * host disagreeing about what exists, so do not bring the device back.
++	 */
++	if (vgdev->vqs_lost)
++		return -ENODEV;
++
+ 	error = virtio_gpu_find_vqs(vgdev);
+ 	if (error) {
+ 		DRM_ERROR("failed to find virt queues\n");
+diff --git a/drivers/gpu/drm/virtio/virtgpu_drv.h b/drivers/gpu/drm/virtio/virtgpu_drv.h
+index f3bbbe4468b..7ff4ba6de92 100644
+--- a/drivers/gpu/drm/virtio/virtgpu_drv.h
++++ b/drivers/gpu/drm/virtio/virtgpu_drv.h
+@@ -266,6 +266,8 @@ struct virtio_gpu_device {
+ 	struct virtio_gpu_queue ctrlq;
+ 	struct virtio_gpu_queue cursorq;
+ 	bool vqs_released;
++	/* A resume failed and left no virtqueues, for good. */
++	bool vqs_lost;
+ 	struct kmem_cache *vbufs;
+ 
+ 	atomic_t pending_commands;
+diff --git a/drivers/gpu/drm/virtio/virtgpu_kms.c b/drivers/gpu/drm/virtio/virtgpu_kms.c
+index 1d4d3bf46a2..368b45779d0 100644
+--- a/drivers/gpu/drm/virtio/virtgpu_kms.c
++++ b/drivers/gpu/drm/virtio/virtgpu_kms.c
+@@ -352,8 +352,11 @@ void virtio_gpu_deinit(struct drm_device *dev)
+ 	flush_work(&vgdev->cursorq.dequeue_work);
+ 	flush_work(&vgdev->config_changed_work);
+ 	virtio_reset_device(vgdev->vdev);
+-	virtio_gpu_reclaim_vbufs(vgdev);
+-	vgdev->vdev->config->del_vqs(vgdev->vdev);
++	/* There are no virtqueues left after a failed resume. */
++	if (vgdev->ctrlq.vq) {
++		virtio_gpu_reclaim_vbufs(vgdev);
++		vgdev->vdev->config->del_vqs(vgdev->vdev);
++	}
+ 	mutex_destroy(&vgdev->obj_restore_lock);
+ }
+ 
+diff --git a/drivers/gpu/drm/virtio/virtgpu_plane.c b/drivers/gpu/drm/virtio/virtgpu_plane.c
+index 20aa3d108ec..ca6f9202fd4 100644
+--- a/drivers/gpu/drm/virtio/virtgpu_plane.c
++++ b/drivers/gpu/drm/virtio/virtgpu_plane.c
+@@ -551,6 +551,10 @@ static void virtio_panic_flush(struct drm_plane *plane)
+ 	struct virtio_gpu_device *vgdev = dev->dev_private;
+ 	struct drm_rect rect;
+ 
++	/* No virtqueues after a failed resume, queuing would only leak. */
++	if (!vgdev->ctrlq.vq)
++		return;
++
+ 	rect.x1 = 0;
+ 	rect.y1 = 0;
+ 	rect.x2 = plane->state->fb->width;
+diff --git a/drivers/gpu/drm/virtio/virtgpu_vq.c b/drivers/gpu/drm/virtio/virtgpu_vq.c
+index d99fb9e326e..f6bbfa53e1f 100644
+--- a/drivers/gpu/drm/virtio/virtgpu_vq.c
++++ b/drivers/gpu/drm/virtio/virtgpu_vq.c
+@@ -237,6 +237,32 @@ static void reclaim_vbufs(struct virtqueue *vq, struct list_head *reclaim_list)
+ 		DRM_DEBUG("Huh? zero vbufs reclaimed");
+ }
+ 
++static void virtio_gpu_vbuf_sync_for_cpu(struct virtio_gpu_device *vgdev,
++					 struct virtio_gpu_vbuffer *vbuf)
++{
++	struct virtio_gpu_object *bo;
++
++	if (!vbuf->sync_for_cpu)
++		return;
++
++	bo = gem_to_virtio_gpu_obj(vbuf->objs->objs[0]);
++	/*
++	 * A dropped command can get here after unbind has freed vgdev->vdev.
++	 * The drm_device keeps a reference on the same parent device.
++	 */
++	dma_sync_sgtable_for_cpu(vgdev->ddev->dev, bo->base.sgt,
++				 DMA_FROM_DEVICE);
++	/*
++	 * Release, so a transfer the other way that skips its wait on the
++	 * strength of this cannot go on to read the backing pages before the
++	 * sync above is visible. Nothing orders the two otherwise: where the
++	 * mapping bounces on a coherent device the sync is a plain copy, and
++	 * dma_direct_sync_sg_for_cpu() emits its barrier only for the
++	 * non-coherent case.
++	 */
++	smp_store_release(&bo->from_host_pending, false);
++}
++
+ void virtio_gpu_dequeue_ctrl_func(struct work_struct *work)
+ {
+ 	struct virtio_gpu_device *vgdev =
+@@ -263,25 +289,8 @@ void virtio_gpu_dequeue_ctrl_func(struct work_struct *work)
+ 	 * virtio_gpu_fence_event_process() also signals every earlier fence in
+ 	 * the same context, so any entry there may signal this entry's fence.
+ 	 */
+-	list_for_each_entry(entry, &reclaim_list, list) {
+-		if (entry->sync_for_cpu) {
+-			struct virtio_gpu_object *bo =
+-				gem_to_virtio_gpu_obj(entry->objs->objs[0]);
+-
+-			dma_sync_sgtable_for_cpu(vgdev->vdev->dev.parent,
+-						 bo->base.sgt, DMA_FROM_DEVICE);
+-			/*
+-			 * Release, so a transfer the other way that skips its
+-			 * wait on the strength of this cannot go on to read
+-			 * the backing pages before the sync above is visible.
+-			 * Nothing orders the two otherwise: where the mapping
+-			 * bounces on a coherent device the sync is a plain
+-			 * copy, and dma_direct_sync_sg_for_cpu() emits its
+-			 * barrier only for the non-coherent case.
+-			 */
+-			smp_store_release(&bo->from_host_pending, false);
+-		}
+-	}
++	list_for_each_entry(entry, &reclaim_list, list)
++		virtio_gpu_vbuf_sync_for_cpu(vgdev, entry);
+ 
+ 	list_for_each_entry(entry, &reclaim_list, list) {
+ 		resp = (struct virtio_gpu_ctrl_hdr *)entry->resp_buf;
+@@ -397,6 +406,9 @@ static int virtio_gpu_panic_queue_ctrl_sgs(struct virtio_gpu_device *vgdev,
+ 	if (vgdev->has_indirect)
+ 		elemcnt = 1;
+ 
++	if (!vq)
++		return -ENODEV;
++
+ 	if (vq->num_free < elemcnt)
+ 		return -ENOMEM;
+ 
+@@ -425,6 +437,31 @@ int virtio_gpu_wait_queue(struct virtio_gpu_queue *vgvq, unsigned int num_elem)
+ 	return 0;
+ }
+ 
++/*
++ * A command which cannot be queued still has to give up its objects and
++ * signal its fence, which would otherwise never happen.
++ */
++static void virtio_gpu_drop_vbuf(struct virtio_gpu_device *vgdev,
++				 struct virtio_gpu_vbuffer *vbuf,
++				 struct virtio_gpu_fence *fence)
++{
++	virtio_gpu_vbuf_sync_for_cpu(vgdev, vbuf);
++	if (fence) {
++		dma_fence_set_error(&fence->f, -ENODEV);
++		dma_fence_signal(&fence->f);
++		if (fence->e) {
++			drm_send_event(vgdev->ddev, &fence->e->base);
++			fence->e = NULL;
++		}
++	}
++	if (vbuf->objs) {
++		if (fence)
++			virtio_gpu_array_unlock_resv(vbuf->objs);
++		virtio_gpu_array_put_free(vbuf->objs);
++	}
++	free_vbuf(vgdev, vbuf);
++}
++
+ static int virtio_gpu_queue_ctrl_sgs(struct virtio_gpu_device *vgdev,
+ 				     struct virtio_gpu_vbuffer *vbuf,
+ 				     struct virtio_gpu_fence *fence,
+@@ -436,10 +473,8 @@ static int virtio_gpu_queue_ctrl_sgs(struct virtio_gpu_device *vgdev,
+ 	struct virtqueue *vq = vgdev->ctrlq.vq;
+ 	int ret, idx;
+ 
+-	if (!drm_dev_enter(vgdev->ddev, &idx)) {
+-		if (fence && vbuf->objs)
+-			virtio_gpu_array_unlock_resv(vbuf->objs);
+-		free_vbuf(vgdev, vbuf);
++	if (!vq || !drm_dev_enter(vgdev->ddev, &idx)) {
++		virtio_gpu_drop_vbuf(vgdev, vbuf, fence);
+ 		return -ENODEV;
+ 	}
+ 
+@@ -459,9 +494,7 @@ static int virtio_gpu_queue_ctrl_sgs(struct virtio_gpu_device *vgdev,
+ 		 * synchronize_srcu() wait in drm_dev_unplug().
+ 		 */
+ 		if (vgdev->vqs_released) {
+-			if (fence && vbuf->objs)
+-				virtio_gpu_array_unlock_resv(vbuf->objs);
+-			free_vbuf(vgdev, vbuf);
++			virtio_gpu_drop_vbuf(vgdev, vbuf, fence);
+ 			drm_dev_exit(idx);
+ 			return -ENODEV;
+ 		}
+@@ -580,7 +613,7 @@ void virtio_gpu_panic_notify(struct virtio_gpu_device *vgdev)
+ {
+ 	bool notify;
+ 
+-	if (!atomic_read(&vgdev->pending_commands))
++	if (!vgdev->ctrlq.vq || !atomic_read(&vgdev->pending_commands))
+ 		return;
+ 
+ 	atomic_set(&vgdev->pending_commands, 0);
+@@ -594,7 +627,7 @@ void virtio_gpu_notify(struct virtio_gpu_device *vgdev)
+ {
+ 	bool notify;
+ 
+-	if (!atomic_read(&vgdev->pending_commands))
++	if (!vgdev->ctrlq.vq || !atomic_read(&vgdev->pending_commands))
+ 		return;
+ 
+ 	spin_lock(&vgdev->ctrlq.qlock);
+@@ -620,7 +653,7 @@ static void virtio_gpu_queue_cursor(struct virtio_gpu_device *vgdev,
+ 	int idx, ret, outcnt;
+ 	bool notify;
+ 
+-	if (!drm_dev_enter(vgdev->ddev, &idx)) {
++	if (!vq || !drm_dev_enter(vgdev->ddev, &idx)) {
+ 		free_vbuf(vgdev, vbuf);
+ 		return;
+ 	}
+@@ -1064,6 +1097,7 @@ int virtio_gpu_cmd_get_capset(struct virtio_gpu_device *vgdev,
+ 	struct virtio_gpu_drv_cap_cache *cache_ent;
+ 	struct virtio_gpu_drv_cap_cache *search_ent;
+ 	void *resp_buf;
++	int ret;
+ 
+ 	*cache_p = NULL;
+ 
+@@ -1073,6 +1107,10 @@ int virtio_gpu_cmd_get_capset(struct virtio_gpu_device *vgdev,
+ 	if (version > vgdev->capsets[idx].max_version)
+ 		return -EINVAL;
+ 
++	/* The entry for a dropped command would never become valid. */
++	if (!vgdev->ctrlq.vq)
++		return -ENODEV;
++
+ 	cache_ent = kzalloc_obj(*cache_ent);
+ 	if (!cache_ent)
+ 		return -ENOMEM;
+@@ -1125,9 +1163,19 @@ int virtio_gpu_cmd_get_capset(struct virtio_gpu_device *vgdev,
+ 	cmd_p->capset_id = cpu_to_le32(vgdev->capsets[idx].id);
+ 	cmd_p->capset_version = cpu_to_le32(version);
+ 	*cache_p = cache_ent;
+-	virtio_gpu_queue_ctrl_buffer(vgdev, vbuf);
++	ret = virtio_gpu_queue_ctrl_buffer(vgdev, vbuf);
++	if (ret) {
++		/*
++		 * No reply will make the entry valid. It may already have been
++		 * looked up, so keep it, but under an id which no capset has.
++		 */
++		spin_lock(&vgdev->display_info_lock);
++		cache_ent->id = 0;
++		spin_unlock(&vgdev->display_info_lock);
++		*cache_p = NULL;
++	}
+ 
+-	return 0;
++	return ret;
+ }
+ 
+ int virtio_gpu_cmd_get_edids(struct virtio_gpu_device *vgdev)
+@@ -1455,7 +1503,13 @@ virtio_gpu_cmd_resource_assign_uuid(struct virtio_gpu_device *vgdev,
+ 	cmd_p->resource_id = cpu_to_le32(bo->hw_res_handle);
+ 
+ 	vbuf->objs = objs;
+-	virtio_gpu_queue_ctrl_buffer(vgdev, vbuf);
++	if (virtio_gpu_queue_ctrl_buffer(vgdev, vbuf)) {
++		/* Dropped: no reply will end the wait on uuid_state. */
++		spin_lock(&vgdev->resource_export_lock);
++		bo->uuid_state = STATE_ERR;
++		spin_unlock(&vgdev->resource_export_lock);
++		wake_up_all(&vgdev->resp_wq);
++	}
+ 	return 0;
+ }
+ 
+@@ -1504,7 +1558,15 @@ int virtio_gpu_cmd_map(struct virtio_gpu_device *vgdev,
+ 	cmd_p->offset = cpu_to_le64(offset);
+ 	vbuf->objs = objs;
+ 
+-	virtio_gpu_queue_ctrl_buffer(vgdev, vbuf);
++	if (virtio_gpu_queue_ctrl_buffer(vgdev, vbuf)) {
++		/* Dropped: no reply will end the wait on map_state. */
++		struct virtio_gpu_object_vram *vram = to_virtio_gpu_vram(bo);
++
++		spin_lock(&vgdev->host_visible_lock);
++		vram->map_state = STATE_ERR;
++		spin_unlock(&vgdev->host_visible_lock);
++		wake_up_all(&vgdev->resp_wq);
++	}
+ 	return 0;
+ }
+ 
 -- 
-2.98.0
+2.56.1
 
