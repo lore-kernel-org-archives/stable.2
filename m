@@ -1,121 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798664311;
-	b=ewpdyEXbn6FwElOzgG5BZoM0VQjjaloTMfq7V57l6VRdUjKzXa/gTNbRRi84+vdmcfPr
-	 YmttFzCANNGO9nsawOURFlnBkWp1S/6uOjkwHhMTo2zp/5jv+JOvi/lIPAB51mU9sySm+
-	 4T4StwkkqFqrcEfW27HlReV2hfVKml/FOKJPlLTKs6gXHXB798uiMYcLKZ2iV2o6h5YWz
-	 qpMgZtN46EnP5cyzALd87BCk9FUniQLturQ9uY0nRFpYVZSe0aQKk4g2O9IO+gUpt8L5J
-	 I3LSH3Qf8OCYJrH2QkxEmBz7c4x2Gs7R5WmISIpzUIv1ZqGuyxXybwr8whAJU9uNa8g==
+	t=1798664406;
+	b=LF7wF6y2VaUs97PLnZ3mD0PbKOGbhUddthsdjx/bNAa/WpNRaDzxOi/jdihaqo0JVYtx
+	 oRNxCX7xkuEiZAaYGY5jxhL+58L2Atc6jvgmhYr03IrfpB0C1P3hwmxeSW4rA01ZpzcNb
+	 o1PkZmH+zy3bKdmgyWi5lXKh1briZm7Jv3GiZVSinU+EAKXF13e4s7oS0POXeRg/C69YE
+	 +pMaajLQMnJAQAcI/8yCNUkT8vBHRP4d0Z3Yr9OelG3IBQUXiVlY1ZuhvrMRasGI6pU2i
+	 b1lNIDXCtjS0Ft89BBvFAz9Gmn4RvwnI3tpORVWkeARD7jc/iqmoKyH5Gm+U8WATmHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798664311;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=eHLJcqc6D47+YSnu/BMLXRLHljMqr9j3Pd6ObfVwcao=;
-	b=FRxJJHNVdBkRIPRY4uQyw1B07IEvzB4gP7H5BvBy1hlVaLM8HQD9poUmllJEozAkomez
-	 tayUhLP+AfE8wNM4ef7i4e4jJlxxUFlA3ECiJk8kOdi2M9XjoTkzQhzdfQa++WmuxiY2i
-	 UwS6CwfI420tcqp1tDzPgHIm4X5dhKjkHRh3uYMI7YI9db3sLHlnen0g8CALccumFHf51
-	 B4v2UWpPGxVq4CeiyCLeskkEeRGwPOilNdwBtRGfK6lSPshIzF49G16IrwfmNCVrvnl4F
-	 NTcITCdWHoTC+cmuVfVOYGHx/Gt1Q/QuFsJ2egJrZ1/hk5/LoiZOGRqrbeOwSOPJWIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798664406;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=rdN5e8fK3gGp28T8mznt/6EZ3HOdc9YR1GgKUSYR+Tc=;
+	b=JIw/wDRqKbsTdRM+sWHsyYd8h8uWUaOab5PWFrKkbxEs6zlnN/RID6mMsrPcXLsbsOyJ
+	 phyWYKkCAZ+8JAJg42QdX7aCXNRB8GS9ir1ST+pI9tQpgGAkyefeIQVIZH3opnyDINo4C
+	 M65Vzh5xqAPa4GNRmBYD/w5istmtiNynSl1aUQ+V5j89+kRzeKo+plT8/2cAC7bnrlFoe
+	 /B0iRCB45k+4bugmK/lSkNuHG4oh3/5ChNo6hIu8WDLEeRJcFyqbpo+s3xL6wTQyyG0fA
+	 /CixzOlPP/AWUdNiL8y0G5TnI/lXDIKqqXBXKI8J9TdA32MaWuvTOcbqqQTMYW2EzVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fastmail.org;
-	spf=pass smtp.mailfrom=fastmail.org;
-	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=D1PoHTUj;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Qfxaf9wb;
-	arc=none smtp.remote-ip=103.168.172.151
-Received: from fout-a8-smtp.messagingengine.com (fout-a8-smtp.messagingengine.com [103.168.172.151])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GS4jVbjH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DD40606A683
-	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 20:58:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DD40606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44C85606A683;
+	Wed, 30 Dec 2026 21:00:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=D1PoHTUj;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Qfxaf9wb
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfout.phl.internal (Postfix) with ESMTP id 742CBEC03BA
-	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 15:58:30 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-10.internal (MEProxy); Wed, 30 Dec 2026 15:58:30 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.org; h=
-	cc:cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
-	:to; s=fm1; t=1798664310; x=1798750710; bh=eHLJcqc6D47+YSnu/BMLX
-	RLHljMqr9j3Pd6ObfVwcao=; b=D1PoHTUj2OBGKnb7N5GXVJZjJWV98kVkon4LB
-	pu5gB7D+gpW/ZaYQTuVWqexXUWa1iVi0Qc2h/VTAJLlTQwhh00csCuMP1eBFLQqG
-	PtgmuG+gpXtlG0xKb5jpo0/mk3bnq0oVsLsDyZW1f2DKTat94lrFAupyNXr+/va7
-	ErKI/YdueBuZ8coi+kG0BdHaMWZXtfo3Ku/HR/7oZgBYrCb2WoOS//xUgWtOfDP6
-	dvQnxRAldExNXcv7VK7VYSkbaLmXv2tUOBi/Qmzar9gH50ZxC4ojWKayZLbuAZ5I
-	R7wEe5i+cbMYSl61U4YK13rNtQAAG4UuCh8hQ3HGa9CwNuhsw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1798664310; x=1798750710; bh=eHLJcqc6D47+YSnu/BMLXRLHljMqr9j3Pd6
-	ObfVwcao=; b=Qfxaf9wb+PxJEda1zL0kEHJkFE1l1voy1WgldjQ15soK+b1JCqE
-	8k+KoGdXttBC9LHyvXSUi7NiUiuvL0AhVitrSvCLUw0UHw9ypbAE9QMmX6zy3Qn9
-	AtKoNgv60J1j5eHOzRdPxj18QI51I+tdvrjykhNqDsNZCJpUtql3hX+FAAcsxFLG
-	UYm3jgkdOAftoSZSFPz6MHmOhAKNIc5h3ImqNmsMcokmWwi/njlDfqtbavWqI8ik
-	RRwui+vqnKrijRXOWpvYGbZjrXbeZnWKdZKfODI/zq9ytBmiGIYk/NWLeBTxV2JM
-	8YXD6Bn1Z8STeKxe9l2MoHNfl0tY8MQWeFQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=fastmail.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1798664310; d=fastmail.org;
-	mf=PGljYkBmYXN0bWFpbC5vcmc+;
-	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:MOJtaedPZ2ESGDI3CHGIOFeOahvE4yxHgeH15fFpWAewrCx
-	84klTNELNowE8WMjDFxABUqEQViIf4JvEbrfPWhLrlLreE2h0xXNjmqvBMD0e1Xh
-	q79FKSoRrc12v4R0O5OE+t6Eu8nzcb7bcCARFCuVn73bDrtgB1bEHiLGvmUDdLgI
-	dUttza2MfGf1R5NZu0dZf1/aiYuHuHSlkMKDit19HMMnULMoV4EgHRx5T6RXzjr6
-	D11Eaqm805nm3JGxQF7YN1gJqf9zlr707KUdH9Bb9NaCNYnA1xafK65eCHqB1Nng
-	Dq3Vk8nBk4A0/n6l2FiDC/m3qfLeap5YN8H0HDA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=9;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:Z1VTB4ce/900wl3jC2K5mALcmI2OUeCu1TLmuG7de50=:WPJz2rwi0zxfW21yR0T4m/I/EgmosWs/F20R3dnd/zM=;
-X-ME-Sender: <xms:dXA1a_w_gYHhvoAv_2pke5XMSnQsAArJGV3YBp0BI9tD0x5yqSL9yg>
-    <xme:dXA1a38UhFZ5gnCYSkdO_HXzl6WwdDMKUX9eAXW_xy6ZUpfhocdQ7PViPq10SbJ4o
-    4EjMTNB63C4PtR5_VA_jTilxDhibJxJAmAh8jdDbUBkg-ORSarNqLG_>
-X-ME-Received: <xmr:dXA1a3iob8_7-I2w-yuXdmv6i_N4T9I-lNrbyX64BcJKirhbnaknAjP0MRt3y95s>
-X-ME-Proxy-Cause: dmFkZTGf6iOGFo3ln1jGd1gjPCvLfr2JwpRgcCnGDkkXq6Ow2fzJV2orP8He1pkj7yredB
-    Y6wc9jas1E1XVDSl1otBt9sKPPbG3ZgWLbpNK5bcgUFoUOV5bJZ9a3MtNm3z3y8tLeIzv2
-    r0RR+L5WCotpT1K/LSzg1G1b+14CI5/24Grs8NVLWc98Bssbeyy/vuN1trmgfkQWsqvzNk
-    F+AdCjfjIc2t3lyq2pwvT+HJCR4zl9p/CWY4E9kQFag2mndxwldP3rLuwLXr1PWDuU8nkc
-    SMUEXCsTfdaPRHu7MDeFhEXP6wX6eQ58Ig5dAJDOzrdq1vxqoIU2QtX93vKplbNWKH8OZI
-    ts80KYB5G/nmbcPPBddShotON9B92BgUzVoCI39e4RTWe7nWB2ufRaHTigLceC16Oi+LIE
-    iq5VgodzUdZr1284HP4zSLNQGdTMTT5iSe/qVMLMKvyFj511F4Q5JBAGl7ZdL3II55VY2g
-    r80UHNcmQh8E73gmWyZegHQD4tjW2bSQo0V9mrdYr3axIiW4xxD2xCRFNfwbLeMaK7uccq
-    VRpxfm8sPWf2rKV9f7HBgX9IOL04TZyxKjN5i6+BVhjavxyeSAo7Ya31D4s11+vHjrd7fp
-    pL8L1uUg5ar6B5E0nhPe5vzfXGFq6/1O5EX1z6er+Dqmnff37j3qa8R/+jwQ
-X-ME-Proxy: <xmx:dXA1a-Hq01Q-yhqb5bd-8CPAGL4FeGhc4JeszAJS2BsgxxNRp3cMeQ>
-    <xmx:dXA1a2-Dh5xP_dJiAos16131F7-h0Y4f_gAg5JoKboLzjklfwI19Mg>
-    <xmx:dXA1a1yrhWAyUHlRoJscnaNXhRNy9v46epnOztIogF12laQ1Q8vb_A>
-    <xmx:dXA1ayNcO4XR-rPFZhdp6mQusKAKytlqPKLG4iduaQIzqQigt_w0vQ>
-    <xmx:dnA1ax1EG_qXqsYlUjGLBCz4EDztFff8iTzGQGO0OthNKRH8E8yCSHJt>
-Feedback-ID: ib53e4b78:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 30 Dec 2026 15:58:29 -0500 (EST)
-From: Ian Bridges <icb@fastmail.org>
-To: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Tom Talpey <tom@talpey.com>,
-	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
-	linux-cifs@vger.kernel.org,
-	Ian Bridges <icb@fastmail.org>,
-	stable@vger.kernel.org
-Subject: [PATCH v2] ksmbd: report whether a named stream was created
-Date: Wed, 30 Dec 2026 14:58:22 -0600
-Message-ID: <20261230205823.870844-1-icb@fastmail.org>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GS4jVbjH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC9961F000DC;
+	Wed, 30 Dec 2026 21:00:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798664405;
+	bh=rdN5e8fK3gGp28T8mznt/6EZ3HOdc9YR1GgKUSYR+Tc=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=GS4jVbjHK/iePYaaZCIh0d0uBzCdXXn49h31YZdUcPtqF42L6Fe5IzPnc5MPmeCAP
+	 VFd3y2ZKwJTGizXRHWI7HbgMywjjiJBJyE/qEXxt/DZhPKNVohuoiePOe10OUVRs0e
+	 LS95Y1F6reIud59gBJYgg9nQDpZ23e4WHuu8uCv80lZfoqRaJddY86/hM86CRNycET
+	 mx+mX65I38JIX3ZtXJ4kR6C64EDWyhfRwDdhkcObU2qWYD17eyHh0XtJo9KKl5PHsd
+	 wqxwzUqAv1YFAcJq/54lOqMZFE0rXdz87AaI74QpZ+ypSJa9D+GZBGMZaam/pGtQMw
+	 DX0ZriqN4eNkg==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id B6DA0380820F;
+	Wed, 30 Dec 2026 21:00:05 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -126,58 +54,45 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net v3] net/smc: skip CDC receive action after connection
+ teardown
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179866440428.3687966.3265717698002020432.git-patchwork-notify@kernel.org>
+Date: Wed, 30 Dec 2026 21:00:04 +0000
+References: <20261225075703.2659345-2-bestswngs@gmail.com>
+In-Reply-To: <20261225075703.2659345-2-bestswngs@gmail.com>
+To: Weiming Shi <bestswngs@gmail.com>
+Cc: alibuda@linux.alibaba.com, dust.li@linux.alibaba.com,
+ sidraya@linux.ibm.com, mjambigi@linux.ibm.com, tonylu@linux.alibaba.com,
+ guwen@linux.alibaba.com, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, xmei5@asu.edu,
+ stable@vger.kernel.org
 
-The CreateAction in the response to an SMB2 CREATE tells the client whether
-the file or stream was opened, created, overwritten or superseded. For a
-named stream, smb2_open() always sets it to FILE_CREATED, even if the
-stream already existed and was only opened. A client cannot tell from the
-response whether it got a new stream or an existing one.
+Hello:
 
-Only set FILE_CREATED if this open has created the stream. Otherwise the
-stream existed, and the action follows from the disposition that the client
-asked for (MS-FSA 2.1.5.1.2). Do not use the action that is already set for
-the file. It is FILE_CREATED if this open has created the file, but another
-client can have created the stream since then.
+This patch was applied to netdev/net.git (main)
+by Jakub Kicinski <kuba@kernel.org>:
 
-An AFP_AfpInfo stream that ksmbd synthesizes for a client that opens it is
-reported as opened, because the client did not create it.
+On Thu, 24 Dec 2026 23:57:04 -0800 you wrote:
+> smc_cdc_rx_handler() drops lgr->conns_lock after looking up a
+> connection, while smc_conn_free() calls smc_buf_unuse() before removing
+> the connection from lgr->conns_all. Because smc_conn_free() only holds
+> lock_sock() (sk_lock.owned) and smc_cdc_msg_recv() only takes
+> sk_lock.slock via bh_lock_sock(), smc_cdc_msg_recv_action() can
+> dereference conn->rmb_desc after smc_buf_unuse() returned or freed it.
+> 
+> [...]
 
-This only corrects what is reported. An existing stream still keeps its
-data if it is overwritten or superseded, which is a separate problem.
+Here is the summary with links:
+  - [net,v3] net/smc: skip CDC receive action after connection teardown
+    https://git.kernel.org/netdev/net/c/146365b7a8ae
 
-Fixes: e2f34481b24d ("cifsd: add server-side procedures for SMB3")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ian Bridges <icb@fastmail.org>
----
-v2: Do not use the action of the file for an existing stream. If two clients
-    created the same file and stream at the same time, both could be told
-    that they created the stream (Sashiko).
-v1: https://lore.kernel.org/linux-cifs/20261230165212.784475-1-icb@fastmail.org/
-
- fs/smb/server/smb2pdu.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
-
-diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
-index e84b4374e96..b2508974184 100644
---- a/fs/smb/server/smb2pdu.c
-+++ b/fs/smb/server/smb2pdu.c
-@@ -5621,7 +5621,13 @@ int smb2_open(struct ksmbd_work *work)
- 		 * or creation cannot delete a stream when fp is closed.
- 		 */
- 		fp->stream = stream;
--		file_info = FILE_CREATED;
-+		/* Report what was done to the stream, not to its file */
-+		if (stream_created)
-+			file_info = FILE_CREATED;
-+		else if (req->CreateDisposition == FILE_SUPERSEDE_LE)
-+			file_info = FILE_SUPERSEDED;
-+		else
-+			file_info = overwrite ? FILE_OVERWRITTEN : FILE_OPENED;
- 	}
- 
- 	fp->attrib_only = attrib_only;
-
-base-commit: 34b91770e8859bfec71f2363fba7af4b71728a2f
+You are awesome, thank you!
 -- 
-2.47.3
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
 
