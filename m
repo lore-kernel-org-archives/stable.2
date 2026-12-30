@@ -1,96 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798613102;
-	b=rJnLEITsHGA0YwNC7cGRFnCXW8jR081XPiVc1OWXCcM+KxIjmAmzZh5DqA5CX+hqP53A
-	 RX9wzWhrcq6yc/zSND28VWJbVXGGitKiUjjly/XSybACQqNSES0j9AC1K997TlRFVMyaG
-	 xQBjdxd+IqU32EbxAEgBDf8DsXGB46XCJ5ZSmuQbza3nk+0yHG8fVTddFNw6hvFFXpCzU
-	 hPQmD4ZuOTOIdW19UC/6uLc1rcQSrICq+vL3MTreUlDNledC7P0bpa5xEaHplrOE6d2/d
-	 BzRYBSfVe10YFvUtQLThrNOIeXvXk1b3dAgmjLoQRgpqyIwnDPNn3gPmsyYpCezj5/A==
+	t=1798613163;
+	b=XE8kwqM10oLYYeO+7AfFF6tESF5W2ZqGovMSRPehz+r7ck0c3LpYKwIbLJ2c7vm/7Iod
+	 Ft889iihRI56wMkaiMtRPlEWFQcz+5x4CEEQDkP4ujLDlmWb2KgLA187iQIqdUhq2HdWz
+	 Th3A/GTITNp9jxaJC67avxD5Yu+xTa1LjWEbIVBGIzG5mBTDJO7Ljax+BtePmotG2MWVs
+	 IvWWipFuXfl2BjXFHDjU+n5dbKrdUxigWVXbmC42mqZyVK7VBkQj41F+bW3e25/yEv7C2
+	 ypsG/TkT86mkXabfj0560lfD8w5kJuk/2qYFjTjtRhy7qPv3EYR4YG527KeCSDP3tmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798613102;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=BmCkYFM8VF9dVRCzWfmuTyVFjIFfGFgDfKaH/14xQck=;
-	b=VxQ6QlChP5Na3hovYBTzEQ+yuDIbUpAoXxdfm7arX4fXkqOEGkWZ4/lG+RWFS6UfyK+k
-	 stzkm+1q/5gLzOV1+XeBl3kfT2swIDxor1W14OmFOZ7TbyEz8jxS04fQmawEpw0kXKZW5
-	 +pWKudMYt1oR/DIWxIVsiiBn+YB10xDAezILEFRtoK1/x1fj8ElXqRjIL6FplQwVt6S/u
-	 eKao9ThAT8I7Sh+u1sKANjLIfrQXW4xT4eXgP39YA7vCbNc4OtUQpe609IX5n107De1Yq
-	 Q0AMEyQOok/Y4JL3Fx4j6cJFFiJzxXRYXqHmfqtgk6c8Z+nHRDuuDrewx8aGtnBKKNw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798613163;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Message-Id:References:In-Reply-To:Subject:Cc:To:From:
+	 Date;
+	bh=NBAYBqZNvadP5tvuSjdLPYYFrQbMbUdQOWoMsoduvG8=;
+	b=0hBsWl/NrtjsBIuJIj0qpFlfImHXEb3u6udfJ/ChZwEupD6wZY0auTxMnwponjIi8Jop
+	 +MfMJpyX9KjnC62EMK7XGgT67zBIgGAmZ6LF2firZtuq0LBl1Vq/j9pOh+nMH73p1i/YF
+	 Iz2Xo57BTdBH8KT75cqelqvH38nijIwkNwvyaSZC0UvUdz7f+vPYwmcZ+mqCFd/UnKLox
+	 d8EOmH6CUMLncQ6EUKuaPfxTxlbDzi33JyqUTEDIVzMznHvgzaUmqXziWOUYnaDrzQRFx
+	 tPnoQ8dxf+QllpnNnLGHyunKfWaElFSddH6MZFPYityp9eQENlnU60tTdcAAzZ3RswQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zljPjXhk;
-	arc=none smtp.remote-ip=209.85.214.181
-Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PgN80uw8;
+	arc=none smtp.remote-ip=91.218.175.179
+Received: from out-179.mta0.migadu.com (out-179.mta0.migadu.com [91.218.175.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70931606A686
-	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 06:45:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70931606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EA74606A31F
+	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 06:46:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EA74606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zljPjXhk
-Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f843a0e381so9114675ad.3
-        for <stable@vger.kernel.org>; Tue, 29 Dec 2026 22:45:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798613102; x=1799217902; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BmCkYFM8VF9dVRCzWfmuTyVFjIFfGFgDfKaH/14xQck=;
-        b=zljPjXhkaCLu4xaDJQ3ZXZoLCg1GH84IKWRSOowunz0rRlH7AzsjZ3jEkgGljQJIQr
-         llf9MaHHKowVIUxHKW42ChELXyTZI+kKaHFEnZLyq/qN727hOxMjpwlVrLMKi0AYhcMW
-         zoQuWRJOGqqxzhp21JHVxDYmMHBWL3QNzF4Xu8RsylC6R+1N52pI5trkCoMQTepszG7V
-         DKwLJ3G7jY0HAqwe33Y6WklFWHdALnq44m1weIZpTXoIyBg1QW7IUnse3pkL60QI/PP9
-         9axdoUH8g3mdzMFRvGa4IHtmKD9m/lk/7d1A8A4whGU4UWivFLJ6YCTB/vU/tmG3jotO
-         jetA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798613102; x=1799217902;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=BmCkYFM8VF9dVRCzWfmuTyVFjIFfGFgDfKaH/14xQck=;
-        b=hMaaLK0i7uwUVEdVNSQygHUu6RygRUC9PcfJjWpi1EDUwH5n+t92LL2WyB1Qnwv64C
-         nDwQIDz4zkGEH+1LbqmqH38jYYQNfh1rkdE8sUSYecfJcFUsaAbl2UYLBcw61e8tOkXh
-         PE/lsJYv1tCHzUppkJfqg9PBFBHAUUwKYQcO0AGwiC+clWbr5uBHC5nXqlNoPrnpVuIn
-         7PmEdgWQBBhL8/4mVP2IOz1Uae+8nszAnlu0H/8A62g6qC6l1mLFUHc9nrieb+AaG+Wv
-         IlG1b2OVHA3eb3SIFG3is2/oGAu70ybzm+4JWltmkqe8/DzxyTpdVmgYU+pqkCHVT9Da
-         pkBQ==
-X-Forwarded-Encrypted: i=1; AL+hErFFbdSWIb8h9G+AdzpGRZRyvTvf1Mor8TR45dB2PVn3FFxFBj72LxQ4ZbDqavnvlN/Mb6eudxk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH2BvmY3sS4z/zJmchnrRmiu8klyFeoobFoqBbu25xGq1u0GI6Z
-	oLErsKQXuzoKeax8tgr7KKdjtaVVNGJFiQ6SM3msVAfS9kTkXZIf/jBx
-X-Gm-Gg: AZFdTZdyOcVO09J+olzIeooPckssIA/4/AGyoM86MgV3h+z6cwVCKpwBar8RlpuHQQq
-	GD3MsouULc8z7vlkd53Z5lRXV/QR5lHCo+2bWo+PB7YVRyv6498G7tKHOHeE0WChsOkIZAgOzbp
-	kp2u1a26QanDu+Wk6Kq0c3APcTKnJnTxzchNAaoOZNcb08w/pPzxxOqfciAJWZOgKGUk3bkt/Jd
-	YbKw+iMKamyURiURZujSzt16vcIzQMamPIMWLhqEfdCDrxzX+MORFTh0ANWyL4T2vC3aqhOGNZP
-	hyju8uV4qzY5rcRKuaJq4NoNnyxqZRA7v4MdaGdvrY4wOwLPC2ZpP896YRJDFPIgeYvuhBLXDF+
-	pPID/plqr37FUoA9HH1laM/A5a/DCTy9qdo2222U7dTbo+PPhCyNo2XkWj8okTEm6virDH0lfUc
-	MQnCaS5saQGxTA/LatdjJbD2NnqRy1Cr8YGV5Uo718RgcnIyKU9DWEsyRdd5Neisvr3/yvC78GO
-	Sp/i8tKa1H63spKs/VhM05VWSRPEyC34mVyfVbcmRd9Qn7Yb00o9MzVRUvfS7alJxSLS8xPMpuD
-	JMANIw++bMwxXnRNAdsAj7b/LVqIG2aVpCw=
-X-Received: by 2002:a17:90b:17c2:b0:3bb:9469:3fa3 with SMTP id 98e67ed59e1d1-3bbbb44e530mr23271553a91.11.1798613101686;
-        Tue, 29 Dec 2026 22:45:01 -0800 (PST)
-Received: from dell ([82.117.226.23])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb75416c47sm53088514a91.13.2026.12.29.22.44.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 22:45:01 -0800 (PST)
-From: Yuansheng Yang <0xbeac@gmail.com>
-To: Eugen Hristev <ehristev@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Nicolas Ferre <nicolas.ferre@microchip.com>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Claudiu Beznea <claudiu.beznea@tuxon.dev>
-Cc: linux-media@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2] media: atmel-isi: stop streaming and free IRQ before freeing DMA descriptors
-Date: Wed, 30 Dec 2026 14:44:55 +0800
-Message-ID: <20261230064455.1396130-1-0xbeac@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PgN80uw8
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=P8E5fACqGpKn4ATiEa8ThmuMr0C6CO6hQ1KO8wlSugA=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798613158; v=1; x=1799217958;
+ b=PgN80uw8wcGHeov/xgPMPqiEvymrzMRXhsdLVRkAWakJVdcVSvgm7NXfclMSUR7Ek1scy8nG
+ QCgsAiMZtD+48J44dk7h9Qjoldf/gAYeYIyWqkMOI5mERSj0x5wd78q+uDUe9aV8DqaXjRSGqNo
+ RKu31YrOLN7T+6vnRRty9GM8=
+X-Envelope-To: stable@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id bb8b244cc02f5ea8;
+	Wed, 30 Dec 2026 06:45:58 +0000
+X-Mizu-Trace-ID: bb8b244cc02f5ea8
+X-Migadu-Flow: FLOW_OUT
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -99,118 +55,143 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Message-Id: <DNXV5G6IIFDW.ADEGFFCTPSHI@alps0.migadu.com>
+References: <20261230-net-mptcp-misc-fixes-7-5-rc1-v1-0-ab56669a26ee@kernel.org>
+In-Reply-To: <20261230-net-mptcp-misc-fixes-7-5-rc1-v1-0-ab56669a26ee@kernel.org>
+Subject: Re: [PATCH net 00/11] mptcp: misc fixes for v7.5-rc1
+Cc: <netdev@vger.kernel.org>, <mptcp@lists.linux.dev>,
+ <stable@vger.kernel.org>
+To: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
+From: <gang.yan@linux.dev>
+Date: Wed, 30 Dec 2026 06:45:54 +0000
 
-atmel_isi_remove() frees isi->p_fb_descriptors via dma_free_coherent()
-before unregistering the V4L2 async notifier and while the devm-managed
-IRQ handler is still active. Moreover, isi_graph_notify_unbind() calls
-video_unregister_device(), which does not stop active VB2 streaming, so
-hardware capture and callbacks can continue accessing the freed
-descriptors:
 
-  BUG: KASAN: use-after-free in buffer_prepare
-  __buf_prepare
-  vb2_core_qbuf
-  vb2_qbuf
-  vb2_ioctl_qbuf
 
-Use vb2_video_unregister_device() in isi_graph_notify_unbind() so active
-streaming is stopped via vb2_queue_release() before the device is torn
-down. Switch the IRQ from devm_request_irq() to request_irq() and
-explicitly free_irq() before dma_free_coherent() in both
-atmel_isi_remove() (after unregistering V4L2 devices and disabling
-runtime PM) and the isi_graph_init() error path in atmel_isi_probe().
+On 2026/12/30 07:28, Matthieu Baerts (NGI0) wrote:
+> Here are some unrelated fixes for v7.5-rc1 (or newer):
+>=20
+> - Patch 1: reset MP_JOIN subflows established with a crossed SYN, as the
+>   HMAC of the peer has never been checked. A fix for v5.7.
+>=20
+> - Patch 2: fix corrupted data with MSG_PEEK after a partly peeked skb. A
+>   fix for a fix introduced in v6.18 and backported to v6.6.
+>=20
+> - Patches 3-4: avoid a fallback, a warning, or a reset with subflows in
+>   the join list. Fixes for a fix introduced in v6.4, backported to v6.1.
+>=20
+> - Patches 5-6: close the subflows from the join list, instead of leaking
+>   or forgetting them. Fixes for v5.17, backported to v5.15.
+>=20
+> - Patch 7: detach the MP_JOIN subflows refused when closing the socket,
+>   to avoid a use-after-free. A fix for v6.19.
+>=20
+> - Patch 8: drop the data without mapping when resetting a subflow. A fix
+>   for a fix introduced in v6.12 and backported to v5.10.
+>=20
+> - Patch 9: userspace PM: keep refusing MP_JOINs when there is no daemon.
+>   A fix for a fix introduced in v6.4 and backported to v6.1.
+>=20
+> - Patches 10-11: userspace PM: limit the number of accepted MP_JOINs,
+>   and avoid a warning after a disconnect. Fixes for v7.3.
+>=20
+> Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+> ---
+> Matthieu Baerts (NGI0) (8):
+>       mptcp: reset MP_JOIN subflows on simult connect
+>       mptcp: fix MSG_PEEK after a partly peeked skb
+>       mptcp: forbid fallback when queuing an MP_JOIN
+>       mptcp: keep mapping when flushing the join list
+>       mptcp: close subflows closed while in the join list
+>       mptcp: detach refused MP_JOIN subflows from the socket
+>       mptcp: don't pass unmapped data before a reset
+>       mptcp: pm: userspace: don't set accept_subflow
+>=20
+> Tao Cui (3):
+>       mptcp: close the subflows from the join list
+>       mptcp: pm: bound extra_subflows admission on userspace PM
+>       mptcp: pm: tolerate extra_subflows reset on disconnect
+>=20
+>  net/mptcp/options.c      |  9 ++++++
+>  net/mptcp/pm.c           | 14 ++++-----
+>  net/mptcp/pm_userspace.c |  3 +-
+>  net/mptcp/protocol.c     | 79 ++++++++++++++++++++++++++++++++++++------=
+------
+>  net/mptcp/protocol.h     | 14 +++++++--
+>  net/mptcp/subflow.c      |  9 ++++++
+>  6 files changed, 98 insertions(+), 30 deletions(-)
+> ---
+> base-commit: a786e9f71866ac875e994e166e555e1da57042c4
+> base-tree: https://git.kernel.org/pub/scm/linux/kernel/git/netdev/net.git=
+ main
+> change-id: 20261229-net-mptcp-misc-fixes-7-5-rc1-affdbc69d63e
+>=20
 
-This does not cover a file descriptor opened before unbind and closed
-after remove returns: isi is devm-allocated, so isi_release() can still
-access freed driver state. Fixing that requires a reference-counted
-V4L2 device lifetime.
+Hi, Matthieu,
 
-Fixes: c52c0cbfa70c ("[media] v4l: atmel-isi: Use devm_* managed allocators")
-Fixes: d12c9088c0b2 ("[media] atmel-isi: remove dependency of the soc-camera framework")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
----
-Changes in v2:
-- Use request_irq() and free_irq() instead of devm_request_irq() and
-  devm_free_irq(), since every exit path now frees the IRQ explicitly
-  before dma_free_coherent().
-- v1: https://lore.kernel.org/r/20261229044947.2618850-1-0xbeac@gmail.com
+Thanks for preparing and sharing these fixes.
 
-Notes:
-  Compile-tested with `make W=1 drivers/media/platform/atmel/atmel-isi.o`
-  (0 warnings). Reproduced the use-after-free in an x86_64 KASAN QEMU
-  guest using an out-of-tree DT overlay test module with a mock sensor,
-  and verified 10/10 iterations pass cleanly with this patch applied. Not
-  tested on physical Atmel ISI hardware.
+Although they are described as unrelated fixes, I believe patches 5-7 are v=
+ery likely related
+to issue #583 [1]:
 
- drivers/media/platform/atmel/atmel-isi.c | 19 +++++++++++--------
- 1 file changed, 11 insertions(+), 8 deletions(-)
+I have a local reproducer for this issue and have been iterating on patches=
+ to fix it completly
+with our local Sashiko reviews.
+=20
+The kmem_leak reported by my local reprocer is like:
+'''
+unreferenced object 0xffff888108888c40 (size 2968):
+  comm "softirq", pid 0, jiffies 4294700115
+  hex dump (first 32 bytes):
+    0a 00 01 02 0a 00 01 01 00 00 00 00 97 3c 10 27  .............<.'
+    02 00 07 11 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  backtrace (crc 23754ae2):
+    kmem_cache_alloc_noprof+0x3d5/0x620
+    sk_prot_alloc.isra.0+0x56/0x1d0
+    sk_clone+0x4c/0x1240
+    mptcp_sk_clone_init+0x32/0xe10
+    subflow_syn_recv_sock+0xb99/0x15b0
+    tcp_check_req+0x604/0x26d0
+    tcp_v4_rcv+0xc91/0x2cb0
+    ip_protocol_deliver_rcu+0x96/0x460
+    ip_local_deliver_finish+0x375/0x610
+    ip_local_deliver+0x174/0x460
+    ip_rcv+0x423/0x4a0
+    __netif_receive_skb_one_core+0x14f/0x1b0
+    process_backlog+0x424/0x1450
+    __napi_poll+0x9d/0x3a0
+    net_rx_action+0x4f6/0xed0
+    handle_softirqs+0x212/0x980
+...
+'''
+Very similar to [1].
 
-diff --git a/drivers/media/platform/atmel/atmel-isi.c b/drivers/media/platform/atmel/atmel-isi.c
-index 08c65f6..47cae6c 100644
---- a/drivers/media/platform/atmel/atmel-isi.c
-+++ b/drivers/media/platform/atmel/atmel-isi.c
-@@ -1126,7 +1126,7 @@ static void isi_graph_notify_unbind(struct v4l2_async_notifier *notifier,
- 
- 	dev_dbg(isi->dev, "Removing %s\n", video_device_node_name(isi->vdev));
- 
--	video_unregister_device(isi->vdev);
-+	vb2_video_unregister_device(isi->vdev);
- 	isi->vdev = NULL;
- }
- 
-@@ -1284,7 +1284,7 @@ static int atmel_isi_probe(struct platform_device *pdev)
- 		goto err_req_irq;
- 	}
- 
--	ret = devm_request_irq(&pdev->dev, irq, isi_interrupt, 0, "isi", isi);
-+	ret = request_irq(irq, isi_interrupt, 0, "isi", isi);
- 	if (ret) {
- 		dev_err(&pdev->dev, "Unable to request irq %d\n", irq);
- 		goto err_req_irq;
-@@ -1293,13 +1293,15 @@ static int atmel_isi_probe(struct platform_device *pdev)
- 
- 	ret = isi_graph_init(isi);
- 	if (ret < 0)
--		goto err_req_irq;
-+		goto err_graph_init;
- 
- 	pm_suspend_ignore_children(&pdev->dev, true);
- 	pm_runtime_enable(&pdev->dev);
- 	platform_set_drvdata(pdev, isi);
- 	return 0;
- 
-+err_graph_init:
-+	free_irq(isi->irq, isi);
- err_req_irq:
- err_ioremap:
- 	dma_free_coherent(&pdev->dev,
-@@ -1319,16 +1321,17 @@ static void atmel_isi_remove(struct platform_device *pdev)
- {
- 	struct atmel_isi *isi = platform_get_drvdata(pdev);
- 
--	dma_free_coherent(&pdev->dev,
--			sizeof(struct fbd) * VIDEO_MAX_FRAME,
--			isi->p_fb_descriptors,
--			isi->fb_descriptors_phys);
--	pm_runtime_disable(&pdev->dev);
- 	v4l2_async_nf_unregister(&isi->notifier);
- 	v4l2_async_nf_cleanup(&isi->notifier);
- 	if (isi->vdev)
- 		video_device_release(isi->vdev);
- 	v4l2_device_unregister(&isi->v4l2_dev);
-+	pm_runtime_disable(&pdev->dev);
-+	free_irq(isi->irq, isi);
-+	dma_free_coherent(&pdev->dev,
-+			  sizeof(struct fbd) * VIDEO_MAX_FRAME,
-+			  isi->p_fb_descriptors,
-+			  isi->fb_descriptors_phys);
- }
- 
- #ifdef CONFIG_PM
-base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
--- 
-2.53.0
+The issue is related to a passive MP_JOIN completing while the msk socket i=
+s owned by a user
+thread. The subflow is then deferred through join_list, but the teardown pa=
+th can miss it or
+refuse it without properly completing the subflow cleanup.
 
+I applied patches 5-7 and tested them with the local reproducer. The test p=
+assed and I could no
+longer reproduce the kmemleak report.
+
+It is great to see these fixes included.
+
+Tested-by: Gang Yan <gang.yan@linux.dev>
+
+Thanks
+Gang
+
+[1] https://github.com/multipath-tcp/mptcp_net-next/issues/583
+
+
+> Best regards,
+> -- =20
+> Matthieu Baerts (NGI0) <matttbe@kernel.org>
+>=20
+>=20
+>=20
