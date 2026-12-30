@@ -1,58 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798663535;
-	b=XPRKpqvPcz9gg0gYc1BuYA86HYaAeR63+co/FHW+5dIOykvCf4zX1Ne4c8K/nZWgvfNM
-	 uR8Q8ghJfFEqgKuixg9jwW55bK4hIwz/IUSgZ2vheSWhhGnBxMXRaDFhY1iPkYcMj6R0m
-	 FZVAkBdvoFmLxKqtyuk3qk8HQ/cJ2ryDeBlhHzwRKeFX6mtiPO49d0NNnT1iS/48pwsig
-	 PNBGzC0Lh+37Rw0kWl38qn2El2CRY9baelBMuZyyI/zZzr6gHDol/irc6F7wWOfMMv2MB
-	 cvyd4n0z1w9P/ZppwnvVpr4T3A/LiIfmpl4yNklEFPqG61/PuQQEN1sjl5GO7v5ir2g==
+	b=5Ics6qPCJNTGTfgyyInnOdcVQuwjcJNGp5uMr/CkPEPaf7ZPYftms0zFxl3ytc6FJfVQ
+	 QB/Qbf3FmenPUnI3NoU9dvPukJRtjeQrHayv24CGNGnc99dYhxSufEDl2oRFUdp7O1T0g
+	 P6HYpghh4bb0LcOHtmJPL4XtkEMAr8tddUraAnjzpt+wDHqIu/BQf5xNuwtEdQPSHWam0
+	 lNUsKrae+d8Dk3PwixGD7DXTTyU2anLVlSBafetHd/BaKZlwFzSbifvcOBK/MrJYEVHka
+	 lFdIA7/FbPdqb7O/PpL38iifbieBhBGiDvDyCYpWDo8TtsWrGUpuWI/N3dnrfUSTczw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798663535;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=TGHQWZbkaGh8EUGNl2XRpG/OvxrDAX49apd16E8yg4I=;
-	b=z0EAU36ZRLQmDJarpPLoC20swkVkGsg32Sxkq2gcAwP/iTbC+s6eCjtdZC/Mi/Us+3Gd
-	 T6AmJj9V/sHSqSs4DBpTYrDj82XeCaF0YFvqnpqvvvSlQcEd2wjjkeQWmJA6k6dTTyFd3
-	 tUNQ/0roM/x0JKmYwmTVtthRCV/DWMPTglZtNrjEKLK538YJJ2zlDZkeqawCIecZ22WFK
-	 lYTXwWeaRLsC7C0wygThCv9dRkQAfU2xA8GJmCFktgXNXdyPdFVFg4rcGZIMR34VL5Aav
-	 IJvJaF6v7hbTSKapokkHBLAsCmlKOSn+mSPIJ5vKvpuPS3D//qXfwPRsI8d94RHMIFg==
+	bh=ALCzzgsa8hZRknZpos3HS5DXzq9m9IBSlsmd+IO6yC8=;
+	b=PR73w5+hwgbrqq+tJpEqbMu9FGm+Z9aqYigVw5+v4IfgtNxPmffCOWNo40ybJtd+kQ7L
+	 38L+n2x/5yATqFrlogQC98yeL46xhrbejZrApjvedDPnpHeYfUc3HWpUNqxb+RXMUDFTt
+	 jHJZv8Me+l7zrC6ttdMSpsr5GnEV9xK4ybEMLtfWyqPk18w+nDQzOVVCnxQNYTI+omVFU
+	 hyCjm0Fb4QYZW36fjZYSw4jpxxD83qMsPF4AIKB5pcd3jBiUBqDTsDDg4E/SF+D+zwDil
+	 qcBSO9Ux3NdAzBM36XbK68CbLupETIHnAFQJ1EOUNLn9A2Rm/EODMDkBcRXUO9ItCQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fDMBz8MQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dY02eVCM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BEFA606A684;
-	Wed, 30 Dec 2026 20:45:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4D42606A688
+	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 20:45:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fDMBz8MQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D95A81F00936;
-	Wed, 30 Dec 2026 20:45:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dY02eVCM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDA2B1F000DE;
+	Wed, 30 Dec 2026 20:45:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798663534;
-	bh=TGHQWZbkaGh8EUGNl2XRpG/OvxrDAX49apd16E8yg4I=;
+	s=k20260515; t=1798663535;
+	bh=ALCzzgsa8hZRknZpos3HS5DXzq9m9IBSlsmd+IO6yC8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fDMBz8MQ3cBIHwMs4q+jtxnBGbzffo276SVO6fdLOAlJrIUV1Iz8aWRJ29sfGJVE8
-	 WpgOkK/kE2ulUVmEgdAUPfVIJzedFj2i6yITjlFkhSzISnpEEkI/v+t/Z8ny+kvvhA
-	 A8QUH6DXHa+E1iW51thNUUIgVZy/ZWPwzz0pG4GY7DqwKA91fNW9TpkLF5O+iEEbMS
-	 Cv+SoMfOwxbPMbTu4ekjwWoDTK2qQZ1phbbI8mJ1QGbv6JjGY0JkG/3eIZcH9rDSo+
-	 WcGNW1uCPbp0pjRq09jKVvE+lauyq9du+38vTXDgh32FAqTwycWFwARYZg/68o3BrC
-	 j9GVyRjIXrvgg==
+	b=dY02eVCMQaTe2uRXId7M2goI5X2fht1FDFjPmjmhO1/8SAxs7zYcNobj+kVdyU+7W
+	 iq0yP+gE7m8EdVvU5uJZJEuEV8riNOEmQ+1jbBm+u7UUyD1RY9TAxAt2lJUdsVVUGs
+	 aVx0n4S0z+7x6F9Ih/49kD2N2k5Sld+FZXALT6LllMTQFwdRPKkNooFZvHHIYqyESI
+	 xl4e6qChS5uu6i5xCgPcDeJI9oIwYWJb4VtzZ5F6QTBA81uoA9OPyk9A1kjEr3/aZ9
+	 QfYiIaEaTYGmwDJHmKRu9/ZfS3Q1x2mp3y8tlvO6hWGTv+66ebcvD+NPoPNudBSl2z
+	 m5450hTsYlrQA==
 From: Sasha Levin <sashal@kernel.org>
-To: haru@ten.jp
+To: Arold Ngoumkoue <raskteg.dev@gmail.com>,
+	stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
-	patches@lists.linux.dev,
-	stable@vger.kernel.org,
-	ntfs3@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH AUTOSEL 7.3] fs/ntfs3: zero newly allocated clusters when the request is smaller than the frame
-Date: Wed, 30 Dec 2026 15:44:59 -0500
-Message-ID: <2026-12-30-1-daily-reply-0027@kernel.org>
+	Tian Xuechen <202300460064@mail.sdu.edu.cn>,
+	Ulf Hansson <ulfh@kernel.org>
+Subject: Re: [PATCH 6.6.y] pmdomain: sunxi: Unregister D1 PPU domains on driver removal
+Date: Wed, 30 Dec 2026 15:45:00 -0500
+Message-ID: <2026-12-30-1-daily-reply-0028@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261226221609.24269-1-haru@ten.jp>
-References: <20261226221609.24269-1-haru@ten.jp>
+In-Reply-To: <20261228171533.195304-1-raskteg.dev@gmail.com>
+References: <20261228171533.195304-1-raskteg.dev@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,25 +62,12 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 27, 2026 at 07:16:06AM +0900, haru@ten.jp wrote:
-> please don't take this one for 7.3. With it, an O_DIRECT write can
-> overwrite clusters that belong to another file.
+On Mon, Dec 28, 2026 at 06:15:33PM +0100, Arold Ngoumkoue wrote:
+> [ Upstream commit 9b3137eb3d70b01eb1d8c75d26515232620d12dc ]
 
-Dropped for 7.3, thanks for testing it.
-
-> v7.4 and mainline already have the commit (4ef75fe99826), and the code
-> there reads the same to me. I haven't tested those.
-
-From reading the code, v7.4 has the same call: attr_data_get_block_locked()
-passes one variable to attr_allocate_clusters() both as the total length
-and as the length of the first fragment. Mainline no longer does that since
-45ebf3c460d9 ("fs/ntfs3: account for delayed reservations in the cluster allocator"),
-but that one is too large for stable.
-
-Konstantin, could you send a small fix for 7.4.y, with a separate variable
-for the total length? Or are you fine with reverting
-4ef75fe99826 ("fs/ntfs3: zero newly allocated clusters when the request is smaller than the frame")
-there?
+Thanks for this one and the nine other 6.6.y backports you sent on
+December 28. They aren't needed: 6.6 already has all ten fixes queued,
+from earlier backports, so I'm keeping those.
 
 -- 
 Thanks,
