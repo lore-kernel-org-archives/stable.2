@@ -1,49 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798664406;
-	b=LF7wF6y2VaUs97PLnZ3mD0PbKOGbhUddthsdjx/bNAa/WpNRaDzxOi/jdihaqo0JVYtx
-	 oRNxCX7xkuEiZAaYGY5jxhL+58L2Atc6jvgmhYr03IrfpB0C1P3hwmxeSW4rA01ZpzcNb
-	 o1PkZmH+zy3bKdmgyWi5lXKh1briZm7Jv3GiZVSinU+EAKXF13e4s7oS0POXeRg/C69YE
-	 +pMaajLQMnJAQAcI/8yCNUkT8vBHRP4d0Z3Yr9OelG3IBQUXiVlY1ZuhvrMRasGI6pU2i
-	 b1lNIDXCtjS0Ft89BBvFAz9Gmn4RvwnI3tpORVWkeARD7jc/iqmoKyH5Gm+U8WATmHA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798664406;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=rdN5e8fK3gGp28T8mznt/6EZ3HOdc9YR1GgKUSYR+Tc=;
-	b=JIw/wDRqKbsTdRM+sWHsyYd8h8uWUaOab5PWFrKkbxEs6zlnN/RID6mMsrPcXLsbsOyJ
-	 phyWYKkCAZ+8JAJg42QdX7aCXNRB8GS9ir1ST+pI9tQpgGAkyefeIQVIZH3opnyDINo4C
-	 M65Vzh5xqAPa4GNRmBYD/w5istmtiNynSl1aUQ+V5j89+kRzeKo+plT8/2cAC7bnrlFoe
-	 /B0iRCB45k+4bugmK/lSkNuHG4oh3/5ChNo6hIu8WDLEeRJcFyqbpo+s3xL6wTQyyG0fA
-	 /CixzOlPP/AWUdNiL8y0G5TnI/lXDIKqqXBXKI8J9TdA32MaWuvTOcbqqQTMYW2EzVg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GS4jVbjH;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.176
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798665251;
+	b=q/HotO90uxeoB5Uznv7HgVJsLbXStYj4Bw3f5yf27D6vRbhzWGlh1Cf9VxZ1dXfAFRwh
+	 PfDJLF+L/w8kaBIvfZJGvb92kza3Lcb/pUqboVLqem65MXW2FkEpuUwKi5Dv1ghSKMdUf
+	 MeDVkAQfpN8tNUyouxYb5JOcrsCpgth3ROJJb9HOxjQgwlc/SBNAgx+Le3Pf2Oz5cEU1R
+	 /ZT8UycTCzJJ5BbA+AeFZxXQGl6wxRuRv60rxc4ztDg0B5yZvsgny9fiacuMubn730KfF
+	 8Itm4tLeRzG7O3qXzWe3T+mV66BhUoLn/VYPKJoDmxVM0ZykXEVzDiqbmQTUhSxWHKw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798665251;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=HAl/yhTNFEZaFqZnKU6J2vRlohrealJ1lFUDhXnDa0A=;
+	b=RneypiZhUWcZklPov/ccXCE3eGA6fF34zwsb+qVPtl5cemt0OKjhC1KC9/hYAm45MT1f
+	 ZJT4CZx2anQl3xNXTxNQhRRLfsIDmfpOnOfpOFv7zXnEXAA+Paz+tJFX2CbwltmnCFC8n
+	 9Kld8Ic7I+HyoBdELPMbMlJE5BD6cl2L8LMgpxrvCvJeoXtcHZeDe/2BQU7KYbj2SQ4s6
+	 x8Ifk7elVgPl6iNjpefsOBckz181c8K32//I9r6OWDaH/GQ6XByrefAjIMaisKDzk2/41
+	 ivC08PePCfm9qn4Bwa2ARfP3zUmPCctYQHLkeNujkGyrrt4Oila0Y2f0BykkiTBZRfw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=asu.edu;
+	spf=pass smtp.mailfrom=asu.edu;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.176
+Received: from mail-pg1-f176.google.com (mail-pg1-f176.google.com [209.85.215.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44C85606A683;
-	Wed, 30 Dec 2026 21:00:05 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GS4jVbjH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC9961F000DC;
-	Wed, 30 Dec 2026 21:00:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798664405;
-	bh=rdN5e8fK3gGp28T8mznt/6EZ3HOdc9YR1GgKUSYR+Tc=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=GS4jVbjHK/iePYaaZCIh0d0uBzCdXXn49h31YZdUcPtqF42L6Fe5IzPnc5MPmeCAP
-	 VFd3y2ZKwJTGizXRHWI7HbgMywjjiJBJyE/qEXxt/DZhPKNVohuoiePOe10OUVRs0e
-	 LS95Y1F6reIud59gBJYgg9nQDpZ23e4WHuu8uCv80lZfoqRaJddY86/hM86CRNycET
-	 mx+mX65I38JIX3ZtXJ4kR6C64EDWyhfRwDdhkcObU2qWYD17eyHh0XtJo9KKl5PHsd
-	 wqxwzUqAv1YFAcJq/54lOqMZFE0rXdz87AaI74QpZ+ypSJa9D+GZBGMZaam/pGtQMw
-	 DX0ZriqN4eNkg==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id B6DA0380820F;
-	Wed, 30 Dec 2026 21:00:05 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D1EC606A683
+	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 21:14:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D1EC606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asu.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asu.edu
+Received: by mail-pg1-f176.google.com with SMTP id 41be03b00d2f7-cc751eddf25so5517391a12.3
+        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 13:14:05 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798665245; cv=none;
+        d=google.com; s=arc-20260327;
+        b=oN8NLZYQzhUvoM038nA08TXDWgS0Txy26cwq8+uvQpkvmYpU3w8wzzkeyFwS4Aj7Pr
+         wduGMhVMmQwdliT0CwChm3KBc0UVfQ8/j1aT5t6I8iD0E7otJmzjPP1TyjKMaASMfs7N
+         1+RxVy4AuKgHMxGomGPXLDFUQKji64lIhfqK8kOO6hJBZ/U6Mtq5eWI2HqgIB2cw2sIk
+         jXhB4LUbS3h8BWQOMD2QOzRGvmjY5liPEBQvbaNudjSJ1ev+mhYj7p5S9nDnry+rqw14
+         MAMbrRam+vSlsjQj9jFbbhDmjEcXSnPrNX00On9VxcUTImgR7f7oHpi0Qn9ESOKbsLZq
+         SD5g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=HAl/yhTNFEZaFqZnKU6J2vRlohrealJ1lFUDhXnDa0A=;
+        fh=gs6VS4e4jMTzc2lmbPx3WtyVacUqGU38MPQcjPoGq1o=;
+        b=cSak8mYHTr5Azh9vy+8x0RuKdAm/CXbdCfyotSK651oaj0Yr1/ho7d+i7hOhpHEs5+
+         JSyWNk20hQOoBEvJT4g8UmlRFjHPbK5XHe760esdWNoFQR3UJ4B5eNS6WQAJvcY/jv8T
+         LOV+Br7t3WJDxVwFV39Dz8MvDGgWztQgAcM8/NfjnekEOSxAfHnIrJGGH6ZwGZU/KP/t
+         75MOpK3z9VnGPxju5h/wgAn8ZvB1c76R0Ctqzk+UeiWpkFvJ4h3mYBB6/nK/t4Qn4YQX
+         g9UxM+LfNhec7/RiXUhaFya15Ei4ePflSMKMwGZagH0M32UzfxRFenU8wmq6DMjIPseK
+         hnTQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=asu.edu; s=google; t=1798665245; x=1799270045; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=HAl/yhTNFEZaFqZnKU6J2vRlohrealJ1lFUDhXnDa0A=;
+        b=eb3mbZOfdMMSUk0SNgK9JQdh0ybeqDOCiMFnilgrIDjtZ15nW+iQAF0w9Nejx/K39v
+         /cjxf3GQ2yU9T5CrIbJZjPFZqI4NtoXaLzwoqSoIOLuVZyzq74zCedGStYBt8pv26MYo
+         v+WKpv20mdrwYwWy5ecbwAD+erMFPseW6vNSQRidFV3o/7O0CmpX0IHjKZDhaCNx11li
+         JzPGhUqZDPAE3c45UUASRzfSERAE1YoEKsOehHqreQx2Q2fp50aX7DvfSMAdiUenrVRT
+         6Sk1UCQW37iHJfF+j+971prJXFweImFokLDxktAQlvmYpCK3hoacS1oW0THhItyx3fHZ
+         dPKw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798665245; x=1799270045;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=HAl/yhTNFEZaFqZnKU6J2vRlohrealJ1lFUDhXnDa0A=;
+        b=G65Ue15aTjXYzHxRn0IAnFRvW+q5ouIG2MG9KQe4KdWLeGwwEpS6+3aaMyCCCUNjsf
+         39+f5yKrzxfCD9dxvZFFvTFLp0K62xzqfDgQ07Y5Bhi9xMYsExoCMGyCYqPwujUtEdLP
+         V9LTdJQyv8hMnB+J8vdShddicTpVolgOuW87CuLH8SSJaVlrHkvMhtyiAQn2L36ZW2K9
+         9O8vzwI179f/2sTXJQXYU33ofDWvFhDMCrtm+2BodUC3N2jkMXYpxal6L/MMTJE6P1GJ
+         N3cotvKo0CwimskOyGx/QnObTmWLYCdLG9EYKwpIF5pKYGG9ODAEK8KNj7XDTBFrpPTi
+         stOg==
+X-Forwarded-Encrypted: i=1; AL+hErFzyYM6HmGIQQ7Qme3bWV0I3GuhJLfQr/ZMT+Lsw8zBagfwc0ZSXHvvN1w5Z6o7+HdvsAKv8VU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEzZ3DKuy7tZDXMp64u9b7mYx5fed2Hhf8WU4g8rxwJ24kM/icX
+	3JZGb9DLaeV4uMzTMOyPS2shE6LUg1LDn86KMzKVxE2IsCdeMfFR9ZSJHjvonpdY8DXUjNvEjSk
+	w/4mB5SzSj6A02WZB/G+C08hw9G8diwqT2k48yVWS
+X-Gm-Gg: AZFdTZdvuH6YmlS0B1fYfTortuYWx0GvGhVgPUgXIpyhhfwya9lGcc89rJ8UvRwIVpb
+	nozCTFp2vNxPhFY3sipp7XgUspm1NUL/z8TECswwMcPT1qvgQOpMjYRP3SsN7hNdg471y9Shexe
+	PKh8TFauFhHzIXse49Ns2Vi/lprXpkUFZz/TwC09/BP7HktXEssEQbnkfa6SUMDTYewwuChDFdW
+	26Ir6xylvLWZDa64QNlUjw1AezIYRBz9i2koyJPWYorLe3Je2MW2sehA4qkmcIxauvFIMHe0W3L
+	WYDxEqqlZn05UDrK8f/tSO8M+zA9YEnVU7c7Hw2gQD9WnxxHFnMRe4L8CtlsnKSlbM2YZH8pZnX
+	1YqGv/EvjOB3Qvx6osUUmEK7FoCIaXiJvIlTqw6ODtH9vDNPFrR42ufzVXq7cI8laFnn4iEX4rT
+	TYU8M0Qiq33wh9LZPA0A+8YSP7zy2pOQ/X1zLO06yCUTinSs7v
+X-Received: by 2002:a05:6a21:8b07:b0:414:98ed:1100 with SMTP id
+ adf61e73a8af0-430e02b1723mr25686511637.57.1798665244900; Wed, 30 Dec 2026
+ 13:14:04 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,46 +102,51 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v3] net/smc: skip CDC receive action after connection
- teardown
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179866440428.3687966.3265717698002020432.git-patchwork-notify@kernel.org>
-Date: Wed, 30 Dec 2026 21:00:04 +0000
-References: <20261225075703.2659345-2-bestswngs@gmail.com>
-In-Reply-To: <20261225075703.2659345-2-bestswngs@gmail.com>
-To: Weiming Shi <bestswngs@gmail.com>
-Cc: alibuda@linux.alibaba.com, dust.li@linux.alibaba.com,
- sidraya@linux.ibm.com, mjambigi@linux.ibm.com, tonylu@linux.alibaba.com,
- guwen@linux.alibaba.com, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, xmei5@asu.edu,
- stable@vger.kernel.org
+References: <20261218071846.497170-1-xmei5@asu.edu> <20261228181028.072744b5@kernel.org>
+In-Reply-To: <20261228181028.072744b5@kernel.org>
+From: Xiang Mei <xmei5@asu.edu>
+Date: Wed, 30 Dec 2026 14:13:53 -0700
+X-Gm-Features: Aa3M54rH1Wqdq1HTLlOU_VRYXOscmYwBlXamQsx9vwngaRaUzC7AIXrN_apdjBs
+Message-ID: <CAPpSM+TbbvC1Ar6y=9vMcQAqR+WDo5sp4M0feqPwkm=6O2uJGA@mail.gmail.com>
+Subject: Re: [PATCH net] net: core: reject out-of-range mac_len in skb_mpls_push()
+To: Jakub Kicinski <kuba@kernel.org>
+Cc: "David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	co+0c01f3aae4ccc28c@bugs.sh, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hello:
+On Mon, Dec 28, 2026 at 7:10=E2=80=AFPM Jakub Kicinski <kuba@kernel.org> wr=
+ote:
+>
+> On Fri, 18 Dec 2026 00:18:46 -0700 Xiang Mei wrote:
+> > Kyle Zeng's "net: preserve skb header offsets during headroom changes" =
+[1]
+> > fixes the same offset wrap, but only where an existing skb head is grow=
+n;
+> > skb_mpls_push() is untouched.  Here the headroom is reserved when the s=
+kb
+> > is first allocated, so those checks never run: with [1] applied and thi=
+s
+> > patch absent, the reproducer still hits the same out-of-bounds.  The tw=
+o
+> > are independent.
+>
+> IIUC we're working thru the headroom reservations and clamping them,
+> so this fix is not needed. Please repost with a better explanation
+> if I'm wrong.
 
-This patch was applied to netdev/net.git (main)
-by Jakub Kicinski <kuba@kernel.org>:
+You're right, it's not needed.
 
-On Thu, 24 Dec 2026 23:57:04 -0800 you wrote:
-> smc_cdc_rx_handler() drops lgr->conns_lock after looking up a
-> connection, while smc_conn_free() calls smc_buf_unuse() before removing
-> the connection from lgr->conns_all. Because smc_conn_free() only holds
-> lock_sock() (sk_lock.owned) and smc_cdc_msg_recv() only takes
-> sk_lock.slock via bh_lock_sock(), smc_cdc_msg_recv_action() can
-> dereference conn->rmb_desc after smc_buf_unuse() returned or freed it.
-> 
-> [...]
+I retested with a9187d012cab ("netkit: limit IFLA_NETKIT_{HEAD,TAIL}ROOM
+in netlink policy") applied and my guard absent. That patch works.
 
-Here is the summary with links:
-  - [net,v3] net/smc: skip CDC receive action after connection teardown
-    https://git.kernel.org/netdev/net/c/146365b7a8ae
+Dropping this one. Thanks for the review.
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+Thanks,
+Xiang
 
 
+> --
+> pw-bot: nap
