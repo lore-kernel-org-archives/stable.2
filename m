@@ -1,71 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.87
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798613901;
-	b=p762EVEJfdAH6aEupMt/gJ4AAzAscIyO8+tvXSJTTRyYRizxJ28+mxYZB8l+yicmRhZ8
-	 uXj+Dez8HIDvnI2VPvOWMwBM8OX4iBarRYoEO6ddHk4+ZaKTC5q/vNdeu2eJ7JuBNpFiR
-	 p7sN7vXv5yITBchEVr3N22esMwOllLyOVt6NKjY7YADMNirOvB/wVTBej7P54wErTw1Ii
-	 F/FSfU+F5zUjN0iftv8X5j8DkOJGt8OQQj0QEgzCXKxzigJBRcdahZXIf16wXrG4fe2ok
-	 X7bRkSnqoCZU9kFJD5U75lYe33ybBVY7nUaD+bN2soYgRHee+e5rmMv3GYbdREAKi4w==
+	t=1798613896;
+	b=ntDmWMx61/I95+JhsYrEZfmAhF1xyvQArvrCfE7KHAEoh6sDGfOQvrPBZB1OLpm+ilpU
+	 Qhqdrx5kuArR6KMP03Fe72QPwrsx79iqic8pzot1qSktFzoeUV5e6rWbmWtmn+Eaw4GCf
+	 NuhWBwAEPkgGVIpz1J2Z7GFTV3bIfuvnTtyr1dnnDRiThxqINLJpxKTJuIjq3HT29paXt
+	 5zbwj2OuwS/rw+EtteKrnHla1OG4Zym0sHLHq19GbkF9EJPkpGxbsPUW0ImafpEuFAjPY
+	 Snm2mvx51NE7q+M9X3pjxqKD309aeztvsT0fr/6xHFNyFXi3rrS4iQDbFYhTX0pyi4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798613901;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=ci09Y0ZCiUFyma6PLpwgw2QYDh6+mY1SGL2yqnoXslM=;
-	b=kbw/V8iLyUoFfs5bwOE5/X2Yd5niQ+czoqzgHToix88wv31VhXPfgxilVBwUqjOtNX8K
-	 cUvx49wGgi0K54EZfJW6emvGDqXOE2zy5HEFNIpO/7tQBuJ+7/tlesxNZlN3I44BmZQfW
-	 LBCVEchyotplA2aGHzXW7nMnvF3RGTmkZ/41uocs4ab0IKfS7dcwEMW5KsPYjcQzLBCF8
-	 P2bigDl2TNcP7q7fSNskSAiUcUl2U2oIbeHY3LneYaf0fxMxsJYXkEzH/Wzesj1iSCzJw
-	 gK2M0UJWO78PVEZTmOaTdNtC0sx5el6jhx34yFsVZIik/nNnszgSF/YVzxhzlRioM9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798613896;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=a2sndE1gJc0czW44GvJpGpGFaLpvRU+v3kAAlurHVfs=;
+	b=UDvWOLtApAvecZJ/BwVfwpylnYlV5hfcc033yCYW17elyIXkMxjs/mrmKdp/4hNsftd4
+	 /z/2tQsIqTEI1Y4pGSN2KB5oNwEjfHRCX7rKdDErhge3LZucOf9u56tapTsmQY4DBLGMU
+	 wz1RDcPqZzX206/Q76ZavaV3ZP7V7uKOV9D1IViHoXX0lgQU6MKUY4xAs0X0DA37IQy+V
+	 fTh3OrMqqP0N2vYMgmMI2ca+vSDJqxg+GHQus0joJbNg/hdvoMUvi/McTzLBR06F/vDni
+	 QM+1PsEW7m6KWfM+n42ayIjAjVolhfW9y4R3N0AXfLGrz5IZLsiFq9Kq5+4ypH8t/0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=MBfyXXms;
-	arc=none smtp.remote-ip=162.62.57.87
-Received: from out162-62-57-87.mail.qq.com (out162-62-57-87.mail.qq.com [162.62.57.87])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=V6OsYWs2;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50989606A689;
-	Wed, 30 Dec 2026 06:58:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50989606A689
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA8FD606A31F;
+	Wed, 30 Dec 2026 06:58:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA8FD606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=MBfyXXms
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1798613889; bh=ci09Y0ZCiUFyma6PLpwgw2QYDh6+mY1SGL2yqnoXslM=;
-	h=From:To:Cc:Subject:Date;
-	b=MBfyXXmsHv/yA/dShdQbIkEWB/nIHLjiF46x2VTUUYG0P8Jazog7N1O+AJ4iA0Xsi
-	 KH/ajfWjMwShycM0xrRSkUEL0R3lyH/AMXRIQvS7dgpNglrGCLF7uZm7wFze6kYf1a
-	 rmcAB5qbISxoPU7yDnAtAnpFSKRWyeUChp2Xea7w=
-Received: from martis.localdomain ([110.178.14.218])
-	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
-	id E8318872; Wed, 30 Dec 2026 14:58:03 +0800
-X-QQ-mid: xmsmtpt1798613883t3bzcojmi
-Message-ID: <tencent_493075FF4A6C334AAFE237931D16693DB009@qq.com>
-X-QQ-XMAILINFO: N8xf3Kn/xs1HgZ8jBx0OPrceX3GOGhV6lio/PXw5olDgy8WP4NO6dGBLfd1R/Z
-	 hYUlXX234Hx0aS/+ZIgdJy9MCIZ6tM31uei2SkyEv+q9wLdtBEJlkvhkr1xrED81noEFDLOPJiJQ
-	 uF0ls4SrGRmKHbv6ZtuzsulL9Nav42nM3N+lsHElNOOpIDeQcKagzyOexOliUHi9A0ZwEi7WzJJo
-	 qPW8ZOZ2/WUt013UaQmLINY99QxRZaAvSBxssqNvyFC1H0x9H9uU+NkxMEgfdFIlku6oXZdqXnRN
-	 EEEuvvNUEBfgPlggTzXd/TAVfBRNhV50zIqcqxYFPHVtHIPnOKd+xETGAvBomgKNfcTZaO5EyLAm
-	 jbBVNiZOq+33CgongxFq0wtuMQ1cawJE1XUF1k1jp4FHGyIPazo3LyD7nCSqsitpn1cHsh5fSWN7
-	 p0WXcIs1G8FUznoiYVy9tFoEf//i5/3t9UyB+IXb5Gh4kf8g1K3HzsuBVyQbbcrcTGxLVAO6F6/j
-	 84eByMG7+aNdduT02ZvAnKApPQR4gB9q2hXIRyM6/b5WaXrQctotuh4UTALhGQaC/qmqcjuxzaLQ
-	 B2osZc1EsEdaIcq9tiUJkn2RaMEXCLUosLTWq6VMhIkaYd0UgvgIywcgcznzyWmqjHZCGXn6rAgR
-	 sO7eebapKDGDzA/QCJd2O3h2Hy3umB2qxkreRzBlFJYS9WBpmAI9GxDA4hE3kO7akTJtBVrTeAM+
-	 tB9LVGno1Iba5yo+Y3EytlZgMV3dRs5jA8PFAHQre+JKtp6vkWNgUhitBQ5ibcuwmmuxWIfNsRJA
-	 Qg1WTJZcXwrbMPVZc3/NoLfQZJa+7q9fR2WWoXnUnOauZXZ3JdttQvFOMsTms4XG31z9gfd5XRl4
-	 fhOf1D2Tip+dFo0wZLWQmw8IB0F8PTDwjl6X27dfHcSSnSTLPYu4fA74SfFTbEPIN43LM6VW2YU+
-	 iVCtFsNHixRMuD6mpAw7wMZ8SiTjB5al37RaqTsLpNF8T2vvT4nujuQxP97085QEPHjWnBiMj28e
-	 02xcwYJQ8sUiYHoGOEphrToDJ40DXiOKbLBl+ASDdL5iXPocn51XTnTEezyIvIlATqeCjmSCTGCB
-	 Zv5TIyy/jTIE975ajGk9+xw+16j+BvZrZo8/NmnYVqRdO3rzwVCfoBG0pQd5jiq2Y04yw3
-X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
-From: Haoxiang Lin <1328216639@qq.com>
-To: netfilter-devel@vger.kernel.org, Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>, coreteam@netfilter.org
-Cc: Shirong Qu <qc_n3ep@outlook.com>, stable@vger.kernel.org
-Subject: [PATCH nf v2] netfilter: nf_tables: do not mark reg_inited during set bind validation
-Date: Wed, 30 Dec 2026 01:58:03 -0500
-X-OQ-MSGID: <179861388355.43783.1556411427288649546@qq.com>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=V6OsYWs2
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=a2
+	sndE1gJc0czW44GvJpGpGFaLpvRU+v3kAAlurHVfs=; b=V6OsYWs2CsPbW1/jA7
+	a+OLxX5XFWqRlVNCC/pelk3jlSTN9R3sqDWG+Kr7Ux1RXOmu8l8z/B8hYq6uX5lA
+	mdKPi+QPrZUXyRM29fPJPaipPCURObpQxpLtPlQc72XPECSDcyJGuyCwXlTYFYrg
+	vbukG0w7FRmlFf2MeS1fy2pPk=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wD3XyN7qzRrwZA_SA--.4578S2;
+	Wed, 30 Dec 2026 14:58:04 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Hans Verkuil <hverkuil@kernel.org>,
+	Zhipeng Lu <alexious@zju.edu.cn>,
+	linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] media: cx231xx: Clear stale pointers and num_bufs on init OOM
+Date: Wed, 30 Dec 2026 14:58:03 +0800
+Message-ID: <20261230065803.2569726-1-zihengw03@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -75,69 +62,124 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3XyN7qzRrwZA_SA--.4578S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxZr4kCF15JFyrGF4rAF47Jwb_yoWruF4kpa
+	yUXFyUJayUJryDurnrG343WF1jy3WDWFZ5GFy7J3WDWr1UGrn5Ja1Fvw129Fy5uan2vasY
+	vw18XrWUta1vya7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jn-B_UUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7hzxQms0q3ymeAAA3X
 
-nft_validate_register_store() currently calls nft_saw_register_store()
-to mark bits in ctx->reg_inited. However, nft_validate_register_store()
-is also called from nft_setelem_data_validate() during
-nf_tables_bind_set() when binding a map set (NFT_SET_MAP) to a rule,
-passing the rule's live nft_ctx.
+cx231xx_init_isoc(), cx231xx_init_bulk(), and cx231xx_init_vbi_isoc()
+set num_bufs before allocating the urb and transfer_buffer arrays. On
+early OOM, cx231xx_init_isoc() frees dma_q->p_left_data or urb without
+clearing them. cx231xx_init_bulk() and cx231xx_init_vbi_isoc() free
+urb without clearing it either.
 
-When an nft_lookup expression references a non-anonymous map set without
-NFTA_LOOKUP_DREG (lookup-only), or with NFTA_LOOKUP_DREG targeting a
-register other than NFT_REG_1, nf_tables_bind_set() walks the set
-elements and calls nft_validate_register_store() with
-dreg = nft_type_to_reg(set->dtype), marking registers starting at
-NFT_REG_1 as initialized in ctx->reg_inited even though those registers
-are never written at runtime. Subsequent expressions in the same rule
-can then pass nft_parse_register_load() and read uninitialized
-struct nft_regs stack memory.
+cx231xx_close() and cx231xx_usb_disconnect() call the matching uninit
+helpers unconditionally. Non-zero num_bufs sends teardown into loops
+over NULL or freed arrays. That causes a NULL dereference or
+use-after-free, followed by double-freeing urb (and p_left_data on the
+isoc path).
 
-Move nft_saw_register_store() out of nft_validate_register_store() and
-into nft_parse_register_store(), so only expressions that actually
-parse and store to a destination register update ctx->reg_inited.
+Set num_bufs only after both urb and transfer_buffer allocations
+succeed. Clear freed dma_q->p_left_data and urb pointers on error.
 
-This issue was found via manual code inspection assisted by AI/LLM
-analysis and confirmed at runtime in an isolated x86-64 QEMU/KVM VM: a
-rule with immediate + lookup (non-empty map, no DREG) + dynset is
-accepted instead of returning -ENODATA, while identical control rules
-without the non-empty map lookup are rejected with -ENODATA.
+Found by LLM-assisted static analysis. Tested in x86_64 QEMU (KASAN and
+lockdep) with a synthetic direct-call harness invoking
+cx231xx_init_isoc()/uninit_isoc() under failslab fault injection. Not
+tested on real USB cx231xx hardware.
 
-Fixes: 14fb07130c7d ("netfilter: nf_tables: allow loads only when register is initialized")
+Fixes: e0d3bafd0258 ("V4L/DVB (10954): Add cx231xx USB driver")
+Fixes: 64fbf4445526 ("[media] cx231xx: Added support for Carraera, Shelby, RDx_253S and VIDEO_GRABBER")
+Fixes: 5d3c8990e2bb ("media: cx231xx: fix a memleak in cx231xx_init_isoc")
 Cc: stable@vger.kernel.org
-Co-developed-by: Shirong Qu <qc_n3ep@outlook.com>
-Signed-off-by: Shirong Qu <qc_n3ep@outlook.com>
-Signed-off-by: Haoxiang Lin <1328216639@qq.com>
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
 ---
-v2: add Cc: stable@vger.kernel.org tag; no code changes.
-v1: https://lore.kernel.org/netfilter-devel/tencent_6D6C0D4AFBE20992E717393CCC304FFF4609@qq.com/
+ drivers/media/usb/cx231xx/cx231xx-core.c | 8 ++++++--
+ drivers/media/usb/cx231xx/cx231xx-vbi.c  | 3 ++-
+ 2 files changed, 8 insertions(+), 3 deletions(-)
 
-Note: AI assistance was used during problem analysis and draft preparation;
-all code changes and commit text were reviewed by the authors.
-
- net/netfilter/nf_tables_api.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/net/netfilter/nf_tables_api.c b/net/netfilter/nf_tables_api.c
---- a/net/netfilter/nf_tables_api.c
-+++ b/net/netfilter/nf_tables_api.c
-@@ -11815,7 +11815,6 @@ static int nft_validate_register_store(const struct nft_ctx *ctx,
- 		break;
+diff --git a/drivers/media/usb/cx231xx/cx231xx-core.c b/drivers/media/usb/cx231xx/cx231xx-core.c
+index d8312201694f..2703ea8162f6 100644
+--- a/drivers/media/usb/cx231xx/cx231xx-core.c
++++ b/drivers/media/usb/cx231xx/cx231xx-core.c
+@@ -998,7 +998,6 @@ int cx231xx_init_isoc(struct cx231xx *dev, int max_packets,
+ 		return -ENOMEM;
+ 
+ 	dev->video_mode.isoc_ctl.isoc_copy = isoc_copy;
+-	dev->video_mode.isoc_ctl.num_bufs = num_bufs;
+ 	dma_q->pos = 0;
+ 	dma_q->is_partial_line = 0;
+ 	dma_q->last_sav = 0;
+@@ -1024,6 +1023,7 @@ int cx231xx_init_isoc(struct cx231xx *dev, int max_packets,
+ 		dev_err(dev->dev,
+ 			"cannot alloc memory for usb buffers\n");
+ 		kfree(dma_q->p_left_data);
++		dma_q->p_left_data = NULL;
+ 		return -ENOMEM;
  	}
  
--	nft_saw_register_store(ctx, reg, len);
- 	return 0;
- }
+@@ -1033,10 +1033,13 @@ int cx231xx_init_isoc(struct cx231xx *dev, int max_packets,
+ 		dev_err(dev->dev,
+ 			"cannot allocate memory for usbtransfer\n");
+ 		kfree(dev->video_mode.isoc_ctl.urb);
++		dev->video_mode.isoc_ctl.urb = NULL;
+ 		kfree(dma_q->p_left_data);
++		dma_q->p_left_data = NULL;
+ 		return -ENOMEM;
+ 	}
  
-@@ -11835,6 +11834,7 @@ int nft_parse_register_store(const struct nft_ctx *ctx,
- 	if (err < 0)
- 		return err;
++	dev->video_mode.isoc_ctl.num_bufs = num_bufs;
+ 	dev->video_mode.isoc_ctl.max_pkt_size = max_pkt_size;
+ 	dev->video_mode.isoc_ctl.buf = NULL;
  
-+	nft_saw_register_store(ctx, reg, len);
- 	*dreg = reg;
- 	return 0;
- }
+@@ -1135,7 +1138,6 @@ int cx231xx_init_bulk(struct cx231xx *dev, int max_packets,
+ 	cx231xx_uninit_bulk(dev);
+ 
+ 	dev->video_mode.bulk_ctl.bulk_copy = bulk_copy;
+-	dev->video_mode.bulk_ctl.num_bufs = num_bufs;
+ 	dma_q->pos = 0;
+ 	dma_q->is_partial_line = 0;
+ 	dma_q->last_sav = 0;
+@@ -1168,9 +1170,11 @@ int cx231xx_init_bulk(struct cx231xx *dev, int max_packets,
+ 		dev_err(dev->dev,
+ 			"cannot allocate memory for usbtransfer\n");
+ 		kfree(dev->video_mode.bulk_ctl.urb);
++		dev->video_mode.bulk_ctl.urb = NULL;
+ 		return -ENOMEM;
+ 	}
+ 
++	dev->video_mode.bulk_ctl.num_bufs = num_bufs;
+ 	dev->video_mode.bulk_ctl.max_pkt_size = max_pkt_size;
+ 	dev->video_mode.bulk_ctl.buf = NULL;
+ 
+diff --git a/drivers/media/usb/cx231xx/cx231xx-vbi.c b/drivers/media/usb/cx231xx/cx231xx-vbi.c
+index 338e10148465..ca3dd5134f6e 100644
+--- a/drivers/media/usb/cx231xx/cx231xx-vbi.c
++++ b/drivers/media/usb/cx231xx/cx231xx-vbi.c
+@@ -357,7 +357,6 @@ int cx231xx_init_vbi_isoc(struct cx231xx *dev, int max_packets,
+ 				       dev->vbi_mode.end_point_addr));
+ 
+ 	dev->vbi_mode.bulk_ctl.bulk_copy = bulk_copy;
+-	dev->vbi_mode.bulk_ctl.num_bufs = num_bufs;
+ 	dma_q->pos = 0;
+ 	dma_q->is_partial_line = 0;
+ 	dma_q->last_sav = 0;
+@@ -383,9 +382,11 @@ int cx231xx_init_vbi_isoc(struct cx231xx *dev, int max_packets,
+ 		dev_err(dev->dev,
+ 			"cannot allocate memory for usbtransfer\n");
+ 		kfree(dev->vbi_mode.bulk_ctl.urb);
++		dev->vbi_mode.bulk_ctl.urb = NULL;
+ 		return -ENOMEM;
+ 	}
+ 
++	dev->vbi_mode.bulk_ctl.num_bufs = num_bufs;
+ 	dev->vbi_mode.bulk_ctl.max_pkt_size = max_pkt_size;
+ 	dev->vbi_mode.bulk_ctl.buf = NULL;
+ 
 -- 
-2.47.0
+2.54.0 (Apple Git-157)
+
+base-commit: 870d766e75582759e2cb3d214a4c39aad4b031ea
 
