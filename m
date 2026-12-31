@@ -1,121 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.148
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798679490;
-	b=YPgQqnqHokykYuExFwy8Fi9kluFxJrkA96g2iKj7lNek2U0QXAmiA76vp3g5BUVItia1
-	 hE8MY6yxVrHxzW6RODrnjYNn0BgmLcKyYeJT7+CMvJuiZDewRzOvMLu3zstaQrSFujYDo
-	 PtbQeF1XunuOjc6reIQlbZ95h86wyfLxN5u/0Sww1tk50eH5+UloOWpL0Tba/m8OMSrJ+
-	 ImJPkRKdKFvwjR/L1JacZhZfhPCtur3hOt4uc5Ih3u57uDkMfwaDNcFgyACpfRzgbMSlm
-	 ZBUpi3AiDxLvFmXM59dWpvmBcmC/ZzASVTYFtfypebrOo5MmDOwXaQDHTh3xahXF3hA==
+	t=1798681101;
+	b=UeiPqsZrZquAnaIEJpecmny+LgIN64MCRpheisq4ETjUC9UDMzRwxS4+OQ86BMI6/dbK
+	 DPAB4Rt3XOknT6LNUy7K6Gn4yhrPh9lY1SnHceJPOE2/oppyfkXvT7gHTR1j79KK5Bie7
+	 s9bqUi0bDO6y84a4CAKNYQSRB6P7ANIQWgYoYR+ECcd1qXEgMqL2rslq0JtzlHEpeQiQJ
+	 PpxkyYSyatq8xQttmgsOT2JKm9cD71x64aQXdQuIc9HsALKnjkLXd6T0WjRQEllW603EB
+	 FE5czb0iI17MTIg0MvMzr/QdAMgbeuy6Gg97kR2eEGEeqrUbKQ85OTkcvwOiJD/E/Iw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798679490;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=JsOrEQbpXQaJhiJPyX3QqIHAnXv4VJ9UxvxJ78TLvcE=;
-	b=x8HCloxG/laA+PjIE3yrTD69V5zdpD2N+zXlnlal97jnsKe/ebw07fXBh6FiiM9W2xex
-	 fepO54AGWKbQ5gqW26W1jY16TJBk2vYS1Oi6x/PQh+OSZt1BCF/wfuFcC+/rT1cYt/rIc
-	 M6oRt6Bue+lvs9qb0vSb2i2y8E0rx0Kx6p685HeHB9aG9cOhFer6jGMCVtsoh1FlwEYR/
-	 xprVZy3Gvqv/sM8E7lXKesAqWfaEisb+zYAY/alIDGD1Q2/DKKIx5tyIN36mIyMCWEM+D
-	 u54r2UrOUX2/HromqUrs4WXLzJqht1PbpBQGzvYiNQzajNuv6G2C918QkV2AGeyEjKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798681101;
+	h=Received:DKIM-Signature:Date:To:Cc:From:Message-Id:Subject;
+	bh=PtHnH9ZbFSI2kmevGMlHc+n2RxIW9f5r/LjQdncaFfk=;
+	b=vg3Vwp55rNFFcuXraU68ZAE2jbJ4S+4EiQVs/cv4s1J/ff9JJA+y+5/VKuZlNoasqOIB
+	 M4nr8aoqtg5opz2g1sQ/xawo1SX6MKAihAkYU/6shI2+NG2FA3sc2vA/SzHt5ovKgtKAr
+	 OCGvS13/he5e3im6vn/RdUmWRD9EkQuSca8diZzLFyIyy73FQ6g0YPSZ8OOWJnxhQ52tB
+	 FTjrykVUhTTLuRw3L3C7qDWQQO/Y2ixPC4Qn0sqi89HeUB65rdb+oUFGjlV5S+T6OPh0N
+	 3TnB+CBLklPjWe5X8ejRve4JiWivC0R3IIhisM1WvVjwrQw+fNKjXc9mzT8+z/G4CLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fastmail.org;
-	spf=pass smtp.mailfrom=fastmail.org;
-	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=cpopThRK;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ZzMRazUD;
-	arc=none smtp.remote-ip=202.12.124.148
-Received: from fout-b5-smtp.messagingengine.com (fout-b5-smtp.messagingengine.com [202.12.124.148])
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=g7+HEKJG;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C552C606A683
-	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 01:11:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C552C606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69514606A31F;
+	Thu, 31 Dec 2026 01:38:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=cpopThRK;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ZzMRazUD
-Received: from phl-compute-09.internal (phl-compute-09.internal [10.202.2.49])
-	by mailfout.stl.internal (Postfix) with ESMTP id 185971D0007F
-	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 20:11:28 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-09.internal (MEProxy); Wed, 30 Dec 2026 20:11:28 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.org; h=
-	cc:cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
-	:to; s=fm1; t=1798679487; x=1798765887; bh=JsOrEQbpXQaJhiJPyX3Qq
-	IHAnXv4VJ9UxvxJ78TLvcE=; b=cpopThRKpKZGKQI0bgv8Tw+6sEdZN+7DusdLa
-	fPovcKX//DyPtuJhibLm3na7/ZPxCvFO3W8d5zr9X+bWr/asw7GIDQS+z8WOSkjp
-	TGDCF2XVK3KivPHAbpBH7uqs231lK2DNakif3RJd3zD0z5uVkGawpDcHs5mN0y4W
-	yUTaOGEF0c34Fna0CJBUeMnPMVr37qYvxu0ipKquz+MgXPoDWRFtVYXGNFrUVGZg
-	pVCI+RfXmMRVn/ed8Hl2qIZrprUYZfSoSwCskKf5NgKVgtsTpajypX7dPr9uL9ha
-	GSJguVVFympOH14s5kB5m9KJi9KImL5U9kTH6LF3IB/axQpOA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1798679487; x=1798765887; bh=JsOrEQbpXQaJhiJPyX3QqIHAnXv4VJ9Uxvx
-	J78TLvcE=; b=ZzMRazUDo3aLZmtG+DyarTES0tUHW9UK2522yrA9wOljtLPkwA3
-	8BUAf5r1llIjCp7OIbGtAGsbsQhvbBs23WLW5lMMR5g5tQ9ZLlMPXwqMoMYWJ6Fh
-	Yr/QZGynel5Un05lkB5zcsYASxkKkXNl+aC3Xl90PcfBTtrtXa4nyfnR0ZcKB6JI
-	dT/xS3we6Rw92WIYePhAQ/4lJjQOg4NnH4NOmnbD63nFKJG7po0O3VSadLp9uIfU
-	uzybY8highLkt6IZgkrX8Xajd+f9zu1KvblpoZDEjwx2E2NKW3Mh4ukb+cr5JA4H
-	EDId5m7XZ5UHzTSxe0munTBcLR3m5ZpTtag==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=fastmail.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1798679487; d=fastmail.org;
-	mf=PGljYkBmYXN0bWFpbC5vcmc+;
-	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:YrwEdNtXWlTmwD5Y+qNWRkUsCyPuQFI+JZ/aETu28buQOMR
-	RgcA0jxQwqA6NnWyy7Q/P0PTcLH5FhtGt2YeNjuiPH/y9/ViisNha+yV+6ljgeDC
-	t6t6XeZBvSlIKP8gteiCMFlBzBQnEUnc6TG4hIRceQ4mdBMVFIpuOiknbtxxqube
-	fQqp18cqzGSwTKXbtNtAH32SdGC65l79ODWWeqVhnx0sibJvTK5ap2X443zYwJPx
-	DsXmoqTm48ELgHHmLKIPgAqgwhO+wdWz1yjLE13N+LKkdJhFOxGpY4t6HsRHKYxg
-	P9/plJfjw23Q7EnVZnsjixSEERdQazWbHRd4ncA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=9;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:CsXc7FBnDpZq2R2gfkG5Cd1y12sqCv0XqvyHHUr97Hc=:KIasf4iTgxO0YMrHx3QkNL1fwA78lSxTbsR94PPxy8Y=;
-X-ME-Sender: <xms:vqs1a7EDT0gtMVdSdTBZ98YSVvr68dwPTWRObnXOR2VxiyLgrJ_iow>
-    <xme:vqs1a5AG0TqdX8zI_pnuta0T-VcxXblfYULJnHfPkq44CWvGCoFTPK6PuoK04bP_B
-    JxK7FuCw04Qirq2d3HsQXOl62W2qw36jw4lcBC8ZE70WwXIU8O6RrEL>
-X-ME-Received: <xmr:vqs1a7X_WQvN5Ba8FbjvQHo5sBwd9KNJiSPIoFAihQsYZcx6PvTYGaaUfIvKZAut>
-X-ME-Proxy-Cause: dmFkZTFJRPCOZJ/8AktgOC/5DILPqfPg6bOGFj/dhSKxhoZTHosunsdXdDFs/uZxGP3dKr
-    0gPjZnTt8MYTxV7PXVyjlFq4bL486BkDp4UYqQ7rAYAnMrS4Z5r0cNew1BiUSC4TeVw0K1
-    77jv1q3VoS8OrEIjoQeqz/p9HCq7+J/MTkmF9yYSWcuhkqYMi5SZQsSiKwzZomcOHmYajU
-    YxLqooE7N08TAxwnR9IwiO2j5mTFbfsMLpJmy5kIKoao1I182wxu3cmVGfHkqJHXg6vFHj
-    XWKK+kB+DXy/jz8E/0zLU7znKbFxUevUn9BMbaaaNHAsBKMgLrLVHoY2Qr/WmFn9V/Ofmk
-    SpoAgjIoLlctLfgN5VuhbkEatYXP/fALXks3OAhcLDUpRkFxe2wb6oaT+NUfXhwfp24Qyn
-    7mfYq8A0/xE2KVV3GxtheDRNhmh4EpWwj681AO23MtujTrqvwWNx1IGckhBp7BwygfYx8k
-    PkMz2DaBl6/Bb56rP8rW2OCrw1ejc4qnUylq+vMrYe7mhwU0xoIGmq6sOOm3X7qEyRGFIu
-    v9OyCWPIBANx6IZLUucDTyJFTUZfRgAO0IY4zCmk9AEX5v/p2v4Ls4sNa6qhMviEksoHMe
-    6Uj9h3fmXuokmp7ckO9E/FHAVVtyvSM8YQcRSKLKV/+9IMAeHJlRi4TRjUnw
-X-ME-Proxy: <xmx:vqs1a9rdN7TdlJorzT0PorvDw9hVZ4RVNgtcQTX9jCpBqZ1ZzfjYvA>
-    <xmx:vqs1a3St7fFIX9EIxrMuxIc-m3yewwUrU2O2U5OZ9SZ4Da6O2jO6pA>
-    <xmx:vqs1a30NYpmgfXjX3zVQoJUlrl40Tq6FaLyWcjWd_EIOw4u0tfTD4Q>
-    <xmx:vqs1azDKps_EOyTNThiZIf5rOLVgXrPMwiItrbZLCJcpM_pftDtrIg>
-    <xmx:v6s1ay4o1-eyjWLDjdaOLsc6c4MwqKWTqZH3WXudvgT50Eiz7OhOJIR_>
-Feedback-ID: ib53e4b78:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 30 Dec 2026 20:11:25 -0500 (EST)
-From: Ian Bridges <icb@fastmail.org>
-To: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Tom Talpey <tom@talpey.com>,
-	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
-	linux-cifs@vger.kernel.org,
-	Ian Bridges <icb@fastmail.org>,
-	stable@vger.kernel.org
-Subject: [PATCH v2] ksmbd: honour write-through for a named stream
-Date: Wed, 30 Dec 2026 19:11:17 -0600
-Message-ID: <20261231011117.993384-1-icb@fastmail.org>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=g7+HEKJG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 019E81F000DB;
+	Thu, 31 Dec 2026 01:38:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1798681101;
+	bh=PtHnH9ZbFSI2kmevGMlHc+n2RxIW9f5r/LjQdncaFfk=;
+	h=Date:To:Cc:From:Subject;
+	b=g7+HEKJGBskMhUeu+++gDIAHIQs6HCoIS6S12g/wf1+v1XDZairJcGkm2JimajMj3
+	 zkZR3xFjfVDk4vGElU3c1fhcGxnNWR96PxND6oN3nDQnAch5d0+bjExIu6W5edtupJ
+	 8kba/mqH983NdiqS3kCYw0FrjsLwtQwTy7i+EY7M=
+Date: Wed, 30 Dec 2026 17:38:20 -0800
+To: Michal Hocko <mhocko@suse.com>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Robert Kolchmeyer <rkolchmeyer@google.com>,
+ Johannes Weiner <hannes@cmpxchg.org>, Shakeel Butt <shakeel.butt@linux.dev>,
+ Muchun Song <muchun.song@linux.dev>,
+ Roman Gushchin <roman.gushchin@linux.dev>, Michal Hocko <mhocko@kernel.org>,
+ Roman Gushchin <roman@kernel.org>, stable@vger.kernel.org
+From: Andrew Morton <akpm@linux-foundation.org>
+Message-Id: <e0a356c2f0bc4db08483e21f4409601e.0@linux-foundation.org>
+Subject: [PATCH 0/4] memcg: reduce cached charges on 64K-page kernels
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -124,55 +55,36 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-A write to a named stream ignores SMB2_WRITEFLAG_WRITE_THROUGH. The data
-can be lost in a crash after the client was told that it is on the disk.
+Robert Kolchmeyer reported premature memcg OOM kills on a 72-CPU arm64
+machine with 64K pages: per-CPU stocks could reserve up to four MiB
+per CPU [1].  Michal Hocko proposed reducing the stock size, giving
+the memcg drain workqueue a rescuer, and retrying a scan after mutex
+contention [2].
 
-A stream is stored in an xattr, so its data is part of the metadata of the
-file. Sync that, but not the data of the file itself, which the client did
-not write. If the sync fails, so does the write. This is also the case for
-a stream of a directory if the file system has no fsync for directories.
+Size the stock in bytes while keeping MEMCG_CHARGE_BATCH at 64 pages
+for statistics, proactive BPF reclaim and memory.high.  Preserve the
+workqueue and drain changes, then scale the maximum memory.high sleep
+with the smaller charge size.
 
-A write of no data does not change the stream, so do not sync after it.
+The smaller stock still changes memory.high handling frequency.
+Small overages can receive too little throttling because the minimum
+sleep threshold remains unchanged.  A successful stock scan does not
+wait for remote drain workers to finish, and a scan can keep losing
+the mutex under sustained contention.
 
-Fixes: f44158485826 ("cifsd: add file operations")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ian Bridges <icb@fastmail.org>
----
-v2: Do not check for ->fsync, vfs_fsync_range() does that. Do not sync after
-    a write of no data (Namjae Jeon). Rebased.
-v1: https://lore.kernel.org/linux-cifs/20261230161508.774554-1-icb@fastmail.org/
+Link: https://lore.kernel.org/20261228175443.1531068-1-rkolchmeyer@google.com [1]
+Link: https://lore.kernel.org/20261230095927.237372-1-mhocko@kernel.org [2]
 
- fs/smb/server/vfs.c | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+Michal Hocko (3):
+  memcg: make the per-CPU charge stock page size aware
+  memcg: make memcg_wq WQ_MEM_RECLAIM
+  memcg: do not skip draining completely on contention
 
-diff --git a/fs/smb/server/vfs.c b/fs/smb/server/vfs.c
-index 30958acdc55..ccc9e28d610 100644
---- a/fs/smb/server/vfs.c
-+++ b/fs/smb/server/vfs.c
-@@ -597,8 +597,16 @@ int ksmbd_vfs_write(struct ksmbd_work *work, struct ksmbd_file *fp,
- 
- 	if (ksmbd_stream_fd(fp)) {
- 		err = ksmbd_vfs_stream_write(fp, buf, pos, count);
--		if (!err)
--			*written = count;
-+		if (err)
-+			goto out;
-+		*written = count;
-+		/* A stream is an xattr, so only sync the metadata of the file */
-+		if (sync && count) {
-+			err = vfs_fsync_range(filp, 0, 0, 0);
-+			if (err < 0)
-+				pr_err("fsync failed for filename = %pD, err = %d\n",
-+				       filp, err);
-+		}
- 		goto out;
- 	}
- 
+Andrew Morton (1):
+  mm/memcontrol: scale the memory.high delay cap with the charge size
 
-base-commit: a966d1f9bbf5c6bd12846ef05c2de157db24b6d9
--- 
-2.47.3
-
+ mm/memcontrol.c | 49 ++++++++++++++++++++++++++++++-------------------
+ mm/memcontrol-v1.c | 3 +--
+ mm/memcontrol-v1.h | 2 +-
+ 3 files changed, 32 insertions(+), 22 deletions(-)
