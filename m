@@ -1,71 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.65
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798709941;
-	b=bmdvw3y+9ASCK6kiUmRwj5BBexR9Z2q2bkg0gCeKDQt1BA9gViSg+UeES4Xn6Ww2xKGz
-	 1vCmQWngNsBxDSD4J1xloGMmYwDqAEGDiv/6FYstf4h8JzYVccD654q4Kfvj73nZ87fEb
-	 XzVvxVZFjJEcIQKRo9SO8UmLW+Kp7xwr6wa2g9P2GQqVbzu8JYRtGF8WBsxuBEiU/ylpz
-	 I7k/U0XQmdBRKbsBVvTxL68Ohi7kZhSoSfL4iixpdFXStr87miRc6daqe+eT82evZLdmO
-	 WNjKDgRwOMeUFza01XsZ8Y2vDtclW8m5aHv7ov9XIiA8pSCcKOeKFlW9uWKU7JXJZCQ==
+	t=1798710038;
+	b=r0bdWL5RZ/hJWFPTh1xrZn4o2C/BApwKnJFRWYBEZS31mCnZnlraO2nG0+rAqYH6MmvQ
+	 3+f8qUObDJyiB0eWc3xHutt2RoqC/bKqvamFpejOSuDfjovIPR4AlHWAPk+PQdSFQklHe
+	 ffAwl46vMYgu51eT1ilGLvK8B1gqGyNBV7hjEol9O2S+7Uu3Bti9e/p6IbwBTX8rL4cgf
+	 4hXnOzo19F42LF6VGZWhNaInIn1K184g9BkdyyJMQEyMGNMG0JcvYldM/f5Y8TDafFkJQ
+	 zhIpE35EjpeTDPdw5v+HZCnYvU6Qa++EGulfZhmQt//dQ+ugwtFHKxCE6icoQhATxVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798709941;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=SSJUhd/vxXVYr3pq7hp6a/MAqtPh+bDYO8myh8R53WA=;
-	b=xV6dAhK8FktMXIqBH5b61wQdEVNYyl91lTkFfakTw/DMS3CWWxBXuOe9qqJEPBQMf+Ml
-	 hQcj91DxAPcYSMdtq/59R5vlCr4UbyCluMWd9l1Y1ajwRIMbk/EQDi/jZL8rpkm5Y614z
-	 Nx+K9X1aWtH24OJCTv/uJP4WkmRIIyydeWSjbloQL63PI9AN7SZZTQJJyJmF6/G3MefeK
-	 55xpQTn/r4Ycc/skV+zGgMYZqY2JIDacqq5VuX8SwZaTvJ5A+qNXpQexodBxJUwUZduPU
-	 wcP183B7jnl1Mp7JLEYFytzHV7kRwHyvaZrXCZuFfcb+CLlCVPVlV+YIDlPp5PGrJxw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798710038;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=y5SkJ/qByamfMFE9Z40yx1xpvKcEjGC6YefISm12Y1Q=;
+	b=uW0UsBAsNkFMyXzvOnJ8YsfPtfVMCcbRtdQ8MhS1xCrqm8ncIFokApihaBrcOGdc0RWC
+	 WdRpYSebtpA9KIug7X9AmDVNsQWRI9vdqGxOsZU93EcjOYmE+OOT8dLnsB6L8Mf0+74A5
+	 OaxfExLgQaYZHrJzpiF40gq9YIywCwx6/Dmw0/YJJMn3IAmaWWYzNhOW9o5g926v98uOf
+	 MEIOuLdyYzPeWkAvl1bPMQ8+S7HCHUFaarAc06x0wLy0wMZzpm+ZFCLTeIbS+wElSQA8J
+	 W8bFystZwyCXSBwaAOjlVyVVmZkAti5r1c7OxtW7rBlxYQrVJ6KVAr0vGv4MpIUgEQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XfIuRyvJ;
-	arc=none smtp.remote-ip=95.215.58.65
-Received: from out-65.mta1.migadu.com (out-65.mta1.migadu.com [95.215.58.65])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Rh8D3Vf7;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF595606A68B
-	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 09:39:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF595606A68B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAC50606A31F;
+	Thu, 31 Dec 2026 09:40:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAC50606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XfIuRyvJ
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=SSJUhd/vxXVYr3pq7hp6a/MAqtPh+bDYO8myh8R53WA=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798709938; v=1; x=1799314738;
- b=XfIuRyvJHn0uV86kAH5sa+PKEvuewvhPpBu6DP8mie4pmVKKw4NwQ3+Nmx/yubT7WUO817m+
- BceEJHKK9zq6ro6ajcAdbHkNJQlqI+l/cnA2PEtxul5ZqW/FjHLlyx/AWETM++KDxDGQGWsN6Dh
- HuFWFYYClBhTnWDcbqsBV0WM=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 0d43a62ffe13d33b;
-	Thu, 31 Dec 2026 09:38:58 +0000
-X-Mizu-Trace-ID: 0d43a62ffe13d33b
-X-Migadu-Flow: FLOW_OUT
-From: Tao Cui <cui.tao@linux.dev>
-To: xiang@kernel.org
-Cc: chao@kernel.org,
-	cui.tao@linux.dev,
-	cuitao@kylinos.cn,
-	dhavale@google.com,
-	guochunhai@vivo.com,
-	hongbohbli@tencent.com,
-	jefflexu@163.com,
-	linux-erofs@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	zbestahu@gmail.com
-Subject: Re: [PATCH 1/2] erofs: reject invalid physical addresses in 4-byte extent records
-Date: Thu, 31 Dec 2026 17:38:44 +0800
-Message-ID: <20261231093844.1488792-1-cui.tao@linux.dev>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <azU0ELLC4_uG_r2s@MacBookPro.fritz.box>
-References: <azU0ELLC4_uG_r2s@MacBookPro.fritz.box>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Rh8D3Vf7
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=y5
+	SkJ/qByamfMFE9Z40yx1xpvKcEjGC6YefISm12Y1Q=; b=Rh8D3Vf74NtsSGSn1k
+	5WrlKEZCC0KpDiUPbZCqSiG+1Gp/Lq0815pjEwRQ1gHB4Oc3PkFG1UtKIAyz1/Js
+	ObhkeA/dsvUah1ODY8VWcB4yD8L74gIY5ISQyCn95aPQOvgk/Yr6NPjen4HudM2x
+	DVHB2X9LUnCs2ykmRa4LokbGw=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wD339D5IjZrvOP1Rw--.29916S2;
+	Thu, 31 Dec 2026 17:40:09 +0800 (CST)
+From: Junlin Li <junlin_0118@163.com>
+To: Matt Porter <mporter@kernel.crashing.org>,
+	Alexandre Bounine <alex.bou9@gmail.com>
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] rapidio: rio_cm: bound copy_to_user() length in cm_mport_get_list()
+Date: Thu, 31 Dec 2026 17:40:08 +0800
+Message-ID: <20261231094008.2932504-1-junlin_0118@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -76,17 +61,55 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD339D5IjZrvOP1Rw--.29916S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7WFW7tF4Dury7CF1DJry3twb_yoW8Ww4fpF
+	WYgr4akrn7X348CF1kua48Zas2va97ArWjgF18K34fAr15uFyfu34ktrWagFZrAr48Xr1j
+	9Fn09r909Fs5AwUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jTE_NUUUUU=
+X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC2xovwms2IvpXAgAA38
 
-On Thu, Dec 31, 2026 at 12:40:48AM +0800, Gao Xiang wrote:
-> It seems
-> https://lore.kernel.org/linux-erofs/20261230083850.696126-1-noiroao@gmail.com/
->
-> describes the same issue, and I think that fix looks better.
->
-> I will add you as Reported-by: instead, thank you for your report.
+cm_mport_get_list() allocates (entries + 1) u32 elements in buf,
+where entries is provided by userspace (1..RIO_MAX_MPORTS). While
+walking cm_dev_list, 'if (count++ < entries)' increments count even
+after count reaches entries, so count reflects the total number of
+registered mports.
 
-Agreed, dispatching by the record size is cleaner than validating
-the sentinel value.
+copy_to_user() then copies sizeof(u32) * (count + 1) bytes instead
+of capping the copy to the allocated buffer size. Whenever more
+mports are registered than entries requested, copy_to_user() reads
+past the end of the slab buffer and leaks kernel heap memory to
+userspace.
 
-Thanks,
-Tao
+Cap the copied entry count with min_t(u32, count, entries), while
+continuing to store the full count in buf[0] so userspace still
+learns the total number of available mports.
+
+Found by LLM-assisted static analysis.
+Compile-tested only on x86_64; not tested on real hardware.
+
+Fixes: b6e8d4aa1110 ("rapidio: add RapidIO channelized messaging driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Junlin Li <junlin_0118@163.com>
+---
+ drivers/rapidio/rio_cm.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/rapidio/rio_cm.c b/drivers/rapidio/rio_cm.c
+index c55af5924da2..97f70bd76740 100644
+--- a/drivers/rapidio/rio_cm.c
++++ b/drivers/rapidio/rio_cm.c
+@@ -1642,7 +1642,8 @@ static int cm_mport_get_list(void __user *arg)
+ 	up_read(&rdev_sem);
+ 
+ 	*((u32 *)buf) = count; /* report a real number of entries */
+-	if (copy_to_user(arg, buf, sizeof(u32) * (count + 1)))
++	if (copy_to_user(arg, buf,
++			 sizeof(u32) * (min_t(u32, count, entries) + 1)))
+ 		ret = -EFAULT;
+ 
+ 	kfree(buf);
+-- 
+2.54.0
+
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+
