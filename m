@@ -1,55 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798682505;
-	b=4Tpi37bnfRHLhElZHwK4TzoeVqlRgJ4jT6COoNLXSQnRcYTpwdYoBw0UD+x/yMeHVrCA
-	 TwSTLRH930ZH+X4vvtZzpRfNaDPWs1P8L2jD7n7+/xuqqjaM7DFUDV6adRwMhqIhXt0ld
-	 msj+cKmBJYuvnLaQ+2HEowo1dmpgxeYzPtWPjlrUZf2m8UhF0SpRFnkLhNj7ITMRroFT0
-	 D9hJVBwvWfNsCXeOLmp82vXBEPt/DLS78NMcOt2luE/3YUrteh6kFV2NOQ45OCMMw95yw
-	 Or+RTrcs/u/PHDnzD3CsHJhiZCL6oGgfVKS/De1jfGSj2QZxMkYPIq/8VevRukNIpqg==
+	t=1798682953;
+	b=p0ntBUq+lDiLqOxPy24TGLgPZX/uBacteU53aCdWinYElikT8KEFlRXIsoPdELhYJSas
+	 TyF406XJMCfg1YhvPpoukBGpDrwqn5oTSh7HBADWFAqgyRz7WeIrev+wrReM+EQnATR3A
+	 qW73E5YXqg31/bOzny3JVbGWOmxfqAzL8651oLxAVMqANR7g8pCaiKUT89G3z6LChIWki
+	 bcRJi/AhDd02S5rvuTxFrwJcqMmoLgNnB/dMI9DaRfRa1ajWcohp0R4ns/fQQiPH6rRVq
+	 GsyOKTjkUpHyI4oH5LPjQucV/DUBh7NpQofTD+Z1qUYA4m23aeVqMfkx3kkDQfEjuHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798682505;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798682953;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=6b6xHLp1Rl1GJPejFOyRiUyvbsMAKGp8pHqEYjRnLOM=;
-	b=ZiAjQBOQFPj1zmHc03/48C1GBtlCGUFxzPa71+fsBQjCmtOIX54cZ1WUcWKtGhcNGglB
-	 vGKq3RPFL9nkIsLcJ1mZzlbsOZsCXqBE5Zuzr1rG7uDlg/DZ5isZd9YB5o372lTfcf6Xi
-	 DHkhOnmKDXdwlsNwKH/Zfdan21hWnH9ooZmJgja+nrgjFYzUUetyifvzzKJ7r/sszJrH8
-	 SQXtwnkrS347Nssk8i+Wnt8AwQl585y2+skZnLz0B3cWDBBFxRYvNN4TB0gkPQWalVzST
-	 28kxZK/n4ovQ21GcwQB/S9EWYnRgdsQFs5UlPyA5t6+vmqUppv1Wf6qSp0P5khjxHBA==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=6KP0xz8oJJ0COmIHkIxLSxekG9yg5qndIq4sxPeUj/s=;
+	b=3DuiBnDymD+bFKQ27hkUdy10u9D85scoZ6RDNxkLt0sRq1BjDvDVaYhGI3h+kYfJyudB
+	 P8xn84OZajrkoTDAbOYRpmvvJLiiStu6sVK29EqwlSBVlIi6uYuNpegqbMhdr5BXqQQ23
+	 GK7jGCVEvYgNrMeYs93zVTunvQQ5RJFCzSdLsKVcZl1E7ethGLxgYbRbxTdx+kP7E3PW3
+	 MdFWP+ntddMlteYwSWlToJ11UdIxnfPJZgVl2X6Ql3KMbdYrKYJiOUyrS8uOg0CvCjsXw
+	 xz0jvMRGP8mKUCr18hQ8n9AwenkWrSa15Lo7LUe4MjlPdLBkb9iWJtM5TONFQwHEqNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RUzE6rBi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IYde8LqO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD37D606A31F;
-	Thu, 31 Dec 2026 02:01:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FFEF606A683;
+	Thu, 31 Dec 2026 02:09:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RUzE6rBi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE22E1F000DA;
-	Thu, 31 Dec 2026 02:01:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IYde8LqO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00A8F1F000DA;
+	Thu, 31 Dec 2026 02:09:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798682505;
-	bh=6b6xHLp1Rl1GJPejFOyRiUyvbsMAKGp8pHqEYjRnLOM=;
-	h=From:To:Cc:Subject:Date;
-	b=RUzE6rBifvQFSuL7j5nJo4/gzJKo5Xi/SQ8erIt9fyT8MUrWQUIYVt2dGIcIfcE02
-	 YE+r05WreV1otnf7T8kwkrEYYVXRpG/drtK3EU7M8Um3cxwWHjDz8JarCKveguU/GU
-	 0VipTuAApgPOvZe12KWCqviepg2y0QxFmycggBwHRfb5Z0/K1CeUeuk6ET3tcsrOcl
-	 h/A0CrniFkk8VEiBPOrv6xvicZ8haqMZ6p+AAzSjWlDScZ9MkK3/Z41rhKnR+z3nZb
-	 bSJve87y/46k8B3CHvxyaer7YOjgEU8Alepgr1fVlLkNPDBxM8tWhr57KHrUb1xihJ
-	 Y723NNsCJw4Gg==
-From: Sasha Levin <sashal@kernel.org>
-To: Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>
-Cc: linux-gpio@vger.kernel.org,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Kent Gibson <warthog618@gmail.com>,
+	s=k20260515; t=1798682952;
+	bh=6KP0xz8oJJ0COmIHkIxLSxekG9yg5qndIq4sxPeUj/s=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=IYde8LqOn++uygGstLbERE6DK+MkD46qT88hzHtR6+YZsxtrRBuRL48egTr3FPiGw
+	 K+NA48VVz7519M5C+nC6OmWcoFadB/KmY0DOz6WAUWN3NbFCcFXmWh/qpfsp/WddMt
+	 wZJWSykXy79ItnXV1Dzu8abQjdYE5aOXBxk8qLSRVHmEwQxmfwt/0btAPPYhbuOI0W
+	 5pBJDWmfyJzggChQK71hzQg4I/wiIgvFYHurRO/+GUGMfnjoJ/jDCJCo50vm3159al
+	 IGAWwQV/+Q0DfXl9WVWy6VTYDbNoNbPagBAgVbhDsENGEKkQcdY+ycGDfTKNaKVzT1
+	 TAlI+Q5MzagJw==
+From: Chao Yu <chao@kernel.org>
+To: linux-fscrypt@vger.kernel.org,
+	Eric Biggers <ebiggers@kernel.org>
+Cc: Jaegeuk Kim <jaegeuk@kernel.org>,
+	Xiubo Li <xiubo.li@clyso.com>,
+	linux-ext4@vger.kernel.org,
+	linux-f2fs-devel@lists.sourceforge.net,
+	linux-mtd@lists.infradead.org,
+	ceph-devel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Chao Yu <chao@kernel.org>,
 	stable@vger.kernel.org
-Subject: [PATCH v2] gpiolib: set desc->gdev before the device is added to gpio_devices
-Date: Wed, 30 Dec 2026 21:01:43 -0500
-Message-ID: <20261231020143.320491-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
+Subject: [PATCH v3 1/2] ceph: return -EPERM on inconsistent encryption context in ceph_atomic_open()
+Date: Thu, 31 Dec 2026 02:09:04 +0000
+Message-ID: <20261231020902.1116488-5-chao@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+In-Reply-To: <20261231020902.1116488-4-chao@kernel.org>
+References: <20261231020902.1116488-4-chao@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,78 +68,42 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Reading /sys/kernel/debug/gpio while a GPIO chip is being registered can
-crash with a NULL pointer dereference:
+From: Chao Yu <chao@kernel.org>
 
-  KASAN: null-ptr-deref in range [0x0000000000000558-0x000000000000055f]
-  RIP: 0010:__srcu_check_read_flavor+0x61/0x2e0
-  Call Trace:
-   gpiolib_seq_show+0x56e/0x890
-   seq_read_iter+0x45d/0xb10
-   seq_read+0x1ff/0x2e0
-   full_proxy_read+0x103/0x1a0
-   vfs_read+0x18c/0x900
+In ceph_atomic_open(), when fscrypt_has_permitted_context() fails, err is
+still 0, so jumping to out_req returns 0 without calling finish_open() or
+finish_no_open().  This triggers the VFS warning
+"->atomic_open() left file->f_path.dentry unset!" and returns -EIO instead
+of -EPERM.
 
-gpiochip_add_data_with_key() adds the new device to gpio_devices first
-and sets desc->gdev later, in the loop that initializes the line
-directions. The list is walked under SRCU only, so a reader can find the
-device in between and gpiolib_dbg_show() dereferences the NULL
-desc->gdev. The reader dies inside the SRCU read section, so the next
-gpiochip_remove() hangs. A write to /sys/class/gpio/export can crash too.
+Set err = -EPERM before jumping to out_req.
 
-The window came with commit e348544f7994 ("gpio: protect the list of GPIO
-devices with SRCU"), which dropped the lock held across both steps. Commit
-fa17f749ee5b ("gpiolib: unify two loops initializing GPIO descriptors")
-made it longer.
-
-Set desc->gdev right after the descriptors are allocated. This is not a
-plain revert of fa17f749ee5b: the loop removed there ran after the device
-was added to the list.
-
-Found while analysing a report from slockdep, a static lock-order checker.
-
-Fixes: e348544f7994 ("gpio: protect the list of GPIO devices with SRCU")
-Fixes: fa17f749ee5b ("gpiolib: unify two loops initializing GPIO descriptors")
 Cc: stable@vger.kernel.org
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: 94af0470924c ("ceph: add some fscrypt guardrails")
+Signed-off-by: Chao Yu <chao@kernel.org>
+Reviewed-by: Xiubo Li <xiubo.li@clyso.com>
+Tested-by: Xiubo Li <xiubo.li@clyso.com>
 ---
-v2: Commit message only: name the two commits that opened and widened the
-    window, and say why this is not a plain revert (Andy Shevchenko). No
-    code change.
-v1: https://lore.kernel.org/r/20261228165332.448997-1-sashal@kernel.org
+v3:
+- Rebase onto fscrypt/for-current.
+v2:
+- Add Reviewed-by and Tested-by tags from Xiubo Li.
 
- drivers/gpio/gpiolib.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ fs/ceph/file.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/gpio/gpiolib.c b/drivers/gpio/gpiolib.c
-index cf21816121917..a32f39f2decff 100644
---- a/drivers/gpio/gpiolib.c
-+++ b/drivers/gpio/gpiolib.c
-@@ -1271,6 +1271,13 @@ int gpiochip_add_data_with_key(struct gpio_chip *gc, void *data,
- 		goto err_put_device;
- 	}
+diff --git a/fs/ceph/file.c b/fs/ceph/file.c
+index 4a19a00be96f..4e3a5eeb46cb 100644
+--- a/fs/ceph/file.c
++++ b/fs/ceph/file.c
+@@ -992,6 +992,7 @@ int ceph_atomic_open(struct inode *dir, struct dentry *dentry,
+ 			pr_warn_client(cl,
+ 				"Inconsistent encryption context (parent %llx:%llx child %llx:%llx)\n",
+ 				ceph_vinop(dir), ceph_vinop(d_inode(dentry)));
++			err = -EPERM;
+ 			goto out_req;
+ 		}
  
-+	/*
-+	 * Walkers of the gpio_devices list dereference desc->gdev, so it must
-+	 * be set before the device is added to the list.
-+	 */
-+	for (desc_index = 0; desc_index < gc->ngpio; desc_index++)
-+		gdev->descs[desc_index].gdev = gdev;
-+
- 	gdev->label = kstrdup_const(gc->label ?: "unknown", GFP_KERNEL);
- 	if (!gdev->label) {
- 		ret = -ENOMEM;
-@@ -1344,8 +1351,6 @@ int gpiochip_add_data_with_key(struct gpio_chip *gc, void *data,
- 	for (desc_index = 0; desc_index < gc->ngpio; desc_index++) {
- 		struct gpio_desc *desc = &gdev->descs[desc_index];
- 
--		desc->gdev = gdev;
--
- 		/*
- 		 * We would typically want to use gpiochip_get_direction() here
- 		 * but we must not check the return value and bail-out as pin
-
-base-commit: 27791b886049fc664dc2cb1cd517807f0895450b
 -- 
-2.53.0
+2.49.0
 
