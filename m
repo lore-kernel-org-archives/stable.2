@@ -1,89 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798748983;
-	b=r2epo7jVw515BcY9Y7H75RpQz5iWfojSrZOSFj9e/wAdmF5dHKCT3afqZWrx9urv5C11
-	 pvsYsRQCSslDMvHaUpDRLcsbmfnn7iMMajuj1Hx50xkuU20VAk/CuN8zHybtl6tMgvH93
-	 NbiLGFpSiuyUeiJ957yCVlBsiIio5E5R/cs91bldHn5mWxdLAOQbuNIxUrCGvlo094kws
-	 mfx4aO+k+ThU6WXStQIPYsn+skuK25nuoKVnXnU5yfmvIcY1Dl/MejJ6AsBZoZuxlvAlD
-	 AYjlyIV4s3l5xMU/6y3/2v+NI7lhKxk5pwzSqT6EORPiiyRkv7xjyTqIHIcMcUdOvhw==
+	t=1798748991;
+	b=UowsFMkQRz2Kbvy9nTJ2WHprOmXjfdRLzj7GHFn+a+3yqqTfd/u1nvSDjU19fHMnRIa8
+	 XWKBQiApXL6sqT6GDqnjNCjJqBOBFb21JBGWgDWtrwFkmJNfvZz7nmufzA4g7TGH7vxr2
+	 W/UTldtk9xKnN6nZJSPry23/aqkwb1YwsM0pptarkgE55rCd/ujqvgd5sYsk0Huy4chxM
+	 OpByFtQbLSdbTjcvAtt2GnfRVSdUXRiUjIJQE28MvWn7saYgOO1Ku4Qmw7RINR/Xpt7eY
+	 aQs0yF+SqJ+CILhJr6wfBGF5QKYou+IPl2xYKf9csIpmd8NiK7I27CdJXP6sn1q5dyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798748983;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798748991;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=koFHsz4mhBau9LcCeJ8kI1VgV1bXYYkiGWaP9dgv3dc=;
-	b=aMFocJyo/JBqZZh1kEccSr2f/0NwdsYpIQvAIAJc0aBe61AaZzcttn/PB0M3kuXYPb9s
-	 6uT5ve2oZIoUtmziqMSognFFSGKYzEJnAd3A27VQfH/2PKcmZqFmU4NJ6yLoJjT+xDAlS
-	 /8kT9EXe+8q4EA1ekgmBCDAMT5QMMD0e6AV6Yx4Bo3QVAugfeBfAjeTX1vEfsLXOlD01N
-	 EX/4eA3Ej91msnxnor+VrL0fqwkX64P+r7HGpM+JOKUbo+hBRV8SagyCNoBVAnZYN6fhr
-	 DRxtdaWaqHd6/u3N+PlyGsu0vfvUDpJw+HLQepwFq1Z0PlFo3EqOACr02jbXlNzJDcA==
+	bh=GNMdE/todrGJWSlxkd36Kz1UY2a7iKzVaQx+OQrJWys=;
+	b=WUSPIoeqCBNK0to5u0wAr1DG3qSbSjnNMLRaOYZSct8PrGLi33Jbfm1BNyXvWfVjpB/3
+	 /6nzBCaf2mAt7nr+3LgOHnTSyFcjFAEsOeBTUigC9MJUIdqbSqVSz1MfmiqMQaDne86uK
+	 ZmdFsFR2gkTeUYrmyOY1EHy8PLg7o5N9cIjaoRJUtz9dx9DxkgIwwk6vz9OU8II5DS9/I
+	 3eiR2JRbdEUIkxzFjW/bVQFNinFpDR0lTMSk0G56IJGQH7zv0vBI9Gt2gO7AOyynz/fQb
+	 Sowv8NC35747DrBTKkht94KL1sNlyKFF8HfNh+zP2hd7U7X8MO61dQKozF5bNs0RRUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="EPtKpe/Q";
-	arc=none smtp.remote-ip=74.125.82.42
-Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WqQNQ05a;
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DF5E606A31F
-	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 20:29:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DF5E606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 039D5606A31F
+	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 20:29:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 039D5606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EPtKpe/Q
-Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1bbf8d5afe9so5216335c88.0
-        for <stable@vger.kernel.org>; Thu, 31 Dec 2026 12:29:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WqQNQ05a
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38ab8092b33so12577322eec.1
+        for <stable@vger.kernel.org>; Thu, 31 Dec 2026 12:29:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798748983; x=1799353783; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798748990; x=1799353790; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=koFHsz4mhBau9LcCeJ8kI1VgV1bXYYkiGWaP9dgv3dc=;
-        b=EPtKpe/Qrs0Z/tKe//rNmkSwP9S8G2e/xV4RI1lsd6vu/ADuiKkk+fazN+DxAtgbvn
-         r7HYgxg2HAMosASQD+uuXcvEyIWp85tM4yz0UD0wREDKoOvlZvrTpofUR9m83rkLYTRn
-         YfnSPMKxndd85bW0LzuvY9JjtVv7J8MHojilQ0ArAe5R0x0bFo0ATWb460nkDPoq9Evl
-         6NHB2IaOlPG2aYLYlTfo05mqjFLlfvIeqSGoF5ha0+C4l65F0ZSPAa8qVKDs+11VJHjW
-         2Oy7ZzFJ5s7SDiFNDe/c+likzmZ2+6mQt3e14RhPwck8gY1rFAo9BmCJi60mccRZMPJD
-         lpGQ==
+        bh=GNMdE/todrGJWSlxkd36Kz1UY2a7iKzVaQx+OQrJWys=;
+        b=WqQNQ05aZWn9kWjw80EW4C1sIhVVnrxjZ8dngWqkG8QDSgHyUjliXsTBns6ux1yvjU
+         yolqyxK/4mzb39khFwxpqvuii9vs4YKwYsvHmKCtcSmxwfoJ69QJ7J/UUYm7QH5PV5o+
+         7+evjo0zmHhtsLggNCjEGiqh8DKmwxReE9ZXj1KxRfFGakfQnKhAujii1G+thLMORxIF
+         /F+NXZjXgcQ3m+sQ1QPgpuZMuoXGR3JpwjbXbY6fTKXMnH8AA1xcDP0N+eIu8XHsOsNa
+         cAwEaikqUAwMPT3giTLmmwuVp3iqPl/5v/Z6dLS11bM9QLBQZ8w4ZNLo3a+bh8IB8i3o
+         C+rQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798748983; x=1799353783;
+        d=1e100.net; s=20260707; t=1798748990; x=1799353790;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=koFHsz4mhBau9LcCeJ8kI1VgV1bXYYkiGWaP9dgv3dc=;
-        b=tjFD8AYT6CTZXhLcvpY/HIWl7rmxEJnCawXWrGRttf3uzdYl7LvXOluHB/7PyFoFlp
-         C5CQBs/wOhJtMXUEbPafLHM09HwuydKaQ1c9vIm9fgzS6m6yyLoyAONmoHqDh2B+gnJE
-         I0U+tnzzm5jCGWdFUA6JEc/MigX648p7fA5MViQWEFvTfxf84f6LB0yw8wFroNNqwnMr
-         JzIyblWRxKqrgLjwyzdwDtFsini0vwNn7qu92rdgb8Qi8PgRL6V+x1uNrzB7w9qFOMaH
-         o0bCtm+8aGzDrG4XY1XqIxfx3qPEzSehocorZoahKV0XrjMDrt6/7LxY3PntF175KpHn
-         Veag==
-X-Forwarded-Encrypted: i=1; AL+hErGdYQKk+xIBkxfjxo75yqhKzIMWy1OB+m46c8kFpe5KyNL03vSJfmtoqmg7R28sJ9Q7GUQKlwA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG0o68lUqhx3DB79VStR45qDgM/rkk7NMas1pQ9u8wlNV4AzCpd
-	f6nAJTUuKh//ONYDBeTZgA2pIKMdaCKLVYmVT+debtxa8etWy4MYXfzJbY/ABsTTMT0=
-X-Gm-Gg: AZFdTZfePjFAtl2Gdl2DQsyKmbuLPGP6Ak0mRPn6cz6Om3Ii3oWFdgrihuMEaR4bk1M
-	/Csr7PYiFTRWNPiBvIvEj1bOtd73tIYQbEXFQlLUKLZ2gzRzYqLNhOZLhfGLMMIcWMO1+0bBind
-	bK2T4e5m1aLZQRv+dGOp/rzr93ZVd+yFeQc0S2NCi5laYX1Y6whftzvqt/20L8m8VlTdkMDQL0u
-	2MXnbJaTpQFxgeDUuOBUPF6ZRdbZx3dMGbFQHfgRqlOk8x1zQsXE5LdxI9o76ydV2ZLKASK3pwY
-	n0gBMNCz7ykGty0aCMi5LhClV7JkT/mL3ALn0/9tfXTJ7gN+6gtEGvcNVgw8JNHhjVKLEnJ4KBV
-	y+uArXBpNHEmJ9GB/Lr69F3AzZ06T7z2BmEs8OiEC4UhxTZjmqAIAOhqgizOmLoKqc3OoafsKyC
-	pMmeFAzy2RmD2yhidyueIYrJzSNDxSIkKU6JW3Jpsajg2i/WY2cu5nsgGAOrC1glDuiROdvpzqY
-	/yfefLIkuqNc/ekKov9OBuBpJTTQu59HwzFhWJekzms40hNe5E9LlhVrjg+XBdIzHjRxumDobFH
-	k3B82CYBhJ3EC1hK98l7Osb5R/JL/zncWRk=
-X-Received: by 2002:a05:7022:e887:b0:1b0:430d:d81c with SMTP id a92af1059eb24-1c9b98bdc98mr37841345c88.25.1798748982615;
-        Thu, 31 Dec 2026 12:29:42 -0800 (PST)
+        bh=GNMdE/todrGJWSlxkd36Kz1UY2a7iKzVaQx+OQrJWys=;
+        b=EqSHDuZilue1wClI9zbeezkDpIseI7IbEVTv2fZgkWr/hpquGN99K5T3sBiC6k+LjF
+         31PZRC7S1jRutxmVqgzy4eSsrJMfYZBP31Js9G+vfcNAkVaywx584hvFBByrcfzW419G
+         PZao9PzjK3YnKr+cTTRTm4u3L7r14tTNGYSddLsDjkjVQg8hHO5jYwom9k9MW1A+8xyo
+         FJJw7zPSnL541ww4jPfd1dd1VQBCCB77oRX8l8q1WFo/z/AH9Gt3QmwWC0WSch167rO4
+         cJMvdg95J6iqY04rjbaLjd4LJTg+bxTNunYBDbPpYM4gp3hAYq+UzV5+UdJEOsi0+FmP
+         03SQ==
+X-Forwarded-Encrypted: i=1; AL+hErHqayoqyetmXuZ9vO/aaNPVQPqqYRbRxCBpyp8Rq6b+uA3lqLxeWvWSLu6bhYQkv+iQIHa6yUY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEfKjdqL3jfMiUMMK0oixReBb4qsgOoJrw5znG+Jk5dDTPu57hg
+	3OqDSY+GRPkAW3EUTufOJDA899ExhFtXY+vzyJ4CSBUYd6gaK0QHJXco
+X-Gm-Gg: AZFdTZfV0A2sDKVAEab1g8//jurCOnqWWdMAwvwUor8zssdt+ZNbL75I30zzBgxiKoS
+	HKQeQZeaSzD7sEJovTj4TZ4vqQLyIm767BHdDW2dZ89UiIjk6tS2NdzMWflVboV5dCjA146pccP
+	q6imESyVm0oK+pZU3aTYMwSMbTIZ1H8GBUAMJpu3DwTCqGkqM11PYtZsrLFV+j7aqy7KamvFTL6
+	DWmxUni54om4pGp9EkW0NRpKl46ruMXoP7FVK3HumiTYP6Lg0sZ8ZRX2RCZjtLj0GuKgXLB2ctI
+	/OL/a3unm2xo+MBcDOdpSOmWgcwH4XvFCTZzYE7oLWBfZS3neRWYeLUga+ISBX7i8VxIwWzp1v8
+	gJg+c4xbssj5ZAKfdAYbYIFjYKxdaJsZ/AKMtWnxtxgn5tEB6eiwKlaAhlKHHPTsv3nmQs3FrIB
+	ZmOQZ9mbzhkyLX78OmBCeswuX6kEgQj25ugVBn0AmgZ5z9+lBAuAdDC6e6t8Pf0pcDoW3iB7cK4
+	fLzD9pRd+jMdLss5G2W88vkcxOTz05Sx/8dV1sBmQCXnmzP0qOYj0mTnjf5KshM7TqRYRDRsqg3
+	T2MyTiaVduVzwohoCHbbmZI5d208TLvmtFGNpCUdfpvOGnlMTyBBB5Tl
+X-Received: by 2002:a05:7300:6da4:b0:386:959c:11ac with SMTP id 5a478bee46e88-38b2787c0edmr42091067eec.6.1798748990094;
+        Thu, 31 Dec 2026 12:29:50 -0800 (PST)
 Received: from dell ([82.117.226.23])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15e18c351sm106315995c88.3.2026.12.31.12.29.40
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d10adacf8sm77037850eec.8.2026.12.31.12.29.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 12:29:42 -0800 (PST)
+        Thu, 31 Dec 2026 12:29:49 -0800 (PST)
 From: Yuansheng Yang <0xbeac@gmail.com>
-To: Miri Korenblit <miriam.rachel.korenblit@intel.com>
-Cc: linux-wireless@vger.kernel.org,
+To: Matthew Brost <matthew.brost@intel.com>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Philipp Stanner <phasta@kernel.org>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>
+Cc: =?UTF-8?q?Christian=20K=C3=B6nig?= <ckoenig.leichtzumerken@gmail.com>,
+	dri-devel@lists.freedesktop.org,
 	stable@vger.kernel.org
-Subject: [PATCH] wifi: iwlwifi: mei: unregister debugfs before mutex
-Date: Fri,  1 Jan 2027 04:29:38 +0800
-Message-ID: <20261231202938.3226286-1-0xbeac@gmail.com>
+Subject: [PATCH] drm/sched: stop workqueues after cancelling timeout work
+Date: Fri,  1 Jan 2027 04:29:43 +0800
+Message-ID: <20261231202943.3226501-1-0xbeac@gmail.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -96,48 +104,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-iwl_mei_remove() calls iwl_mei_dbgfs_unregister() while holding
-iwl_mei_mutex.  debugfs_remove_recursive() waits for active debugfs file
-references, while the req_ownership debugfs write callback takes
-iwl_mei_mutex in iwl_mei_get_ownership(), producing an AB-BA deadlock
-between removal and an active debugfs writer.
+drm_sched_fini() stops the scheduler workqueues and then waits for a
+possibly running work_tdr with cancel_delayed_work_sync().  The running
+timeout handler may call drm_sched_start(), which clears pause_submit and
+re-queues work_run_job and work_free_job after drm_sched_wqueue_stop()
+has already returned.
 
-Unregister the debugfs files before taking iwl_mei_mutex in
-iwl_mei_remove(), so any active writer can finish and drop its debugfs
-reference before the removal path acquires the mutex.
+Call drm_sched_wqueue_stop() once more after cancelling work_tdr to stop
+and cancel those newly queued works before the scheduler is torn down and
+sched_rq is freed.
 
-Fixes: 4ea7da5fad43 ("iwlwifi: mei: add debugfs hooks")
+Fixes: a6149f039369 ("drm/sched: Convert drm scheduler to use a work queue rather than kthread")
 Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
 ---
- drivers/net/wireless/intel/iwlwifi/mei/main.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/scheduler/sched_main.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/net/wireless/intel/iwlwifi/mei/main.c b/drivers/net/wireless/intel/iwlwifi/mei/main.c
-index b01c51b..caeb96a 100644
---- a/drivers/net/wireless/intel/iwlwifi/mei/main.c
-+++ b/drivers/net/wireless/intel/iwlwifi/mei/main.c
-@@ -2065,6 +2065,12 @@ static void iwl_mei_remove(struct mei_cl_device *cldev)
- 	struct iwl_mei *mei = mei_cldev_get_drvdata(cldev);
- 	int i;
+diff --git a/drivers/gpu/drm/scheduler/sched_main.c b/drivers/gpu/drm/scheduler/sched_main.c
+index 1ebda48..0046e88 100644
+--- a/drivers/gpu/drm/scheduler/sched_main.c
++++ b/drivers/gpu/drm/scheduler/sched_main.c
+@@ -1220,6 +1220,7 @@ void drm_sched_fini(struct drm_gpu_scheduler *sched)
  
-+	/* Remove debugfs files without holding iwl_mei_mutex: an active
-+	 * debugfs writer may take iwl_mei_mutex inside its callback, so
-+	 * removing the files under the mutex can deadlock with that writer.
-+	 */
-+	iwl_mei_dbgfs_unregister(mei);
-+
- 	/*
- 	 * We are being removed while the bus is active, it means we are
- 	 * going to suspend/ shutdown, so the NIC will disappear.
-@@ -2187,8 +2193,6 @@ static void iwl_mei_remove(struct mei_cl_device *cldev)
+ 	/* Confirm no work left behind accessing device structures */
+ 	cancel_delayed_work_sync(&sched->work_tdr);
++	drm_sched_wqueue_stop(sched);
  
- 	iwl_mei_free_shared_mem(cldev);
- 
--	iwl_mei_dbgfs_unregister(mei);
--
- 	mei_cldev_set_drvdata(cldev, NULL);
- 
- 	kfree(mei->nvm);
+ 	/* Avoid memory leaks if supported by the driver. */
+ 	if (sched->ops->cancel_job)
 base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
 -- 
 2.53.0
