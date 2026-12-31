@@ -1,98 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798749083;
-	b=rAGJ3ypD4CTXyIqlNVDlW8GP2NCV/MzeSrcHGGom27NZn3VG5y/HlDKpnFJ3NCePi5wC
-	 KOgy5/tGCtFPFH07b9mfg+9CuQuWQHzwFrx/SFwL4vDlJVic2dvC0N9/H36Z04ghbuGe7
-	 3pGzyODdRrQUq724BnlLfQDwWkX9/3BZNUP+OD93fksR5qfLquu+nTbPNQl5yd02c46FA
-	 oYhe7HtN/CPAQKMt0rLx452hvetDeaMyg9ymMhLEiD4XdzHgvO2UBE1a0GnrHv0enn9TA
-	 nc4IcHpEcrkiJQMr/+4/tO/o1h+8Y7UZllYRKgzZYcMEUIh7jxX8rIg3Eq+jM4bZYiw==
+	t=1798749088;
+	b=o/vR0nx56AN7O0F9fkyGwEdFORU216udQ+aAXPpmvhelcBO36Fqr5jpwW0ZdLCKw837H
+	 kGMfeD6gvnTXGSRq0aigz3aXBype3PEygImQQubU/xXBd7PX60sZlYS0LGBFSZKSxt0uy
+	 ZJZ4Ah32aIlQZdALi3X9ZAj4rpdGgKGoenKGf85FMmU9MgtW9SiWpBghriFKyS4PZtZCM
+	 knbZ7MFo5s/6B8t7MuGLXdNhFzwT/JgAuJRjBZR15nAYTjfnIY0rL36olerHmbT7heO0R
+	 pGV1kX7TFwUISOHQrmRhnh0PASNqmNtOLEm3tXbEctop7FTPC6CZV0DzaGnI0s7V8Mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798749083;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798749088;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=16akgkR3U2Cjd0+fuwH8SnIpngY6bdfjkdvpTsxYwlM=;
-	b=pGyFHMoYT+Pll4pGS8H/+9AaqOXRcv+DQl79UKFULd2bMEsGiuZaz4jQGHH0RIoJSAli
-	 NYmHrXsGCIQ7ltSP14sKP/gmTbiwGMYIvg+4pRSgweyK2vjG0jUrZzNN1dqhDOweZp1JL
-	 RoLRREVMw0RWRpdQeFqJtSGgZ2HDzhWx71c1CpjEndBgcVUQzVmxAKw6gxD2/Tdcg7h8P
-	 xeDSt/lX/aKM3SZyqmErv0BqU0+ft2THVmQKJWzjo2D6EFGY/+aBXhUisAu6rTvrcNkIM
-	 0tG9iRWSyKF6v33TLQqN4ypFs9qloOOro6Bw5uLkApEGgGNteke0tSlPaLO1Rj/EaTQ==
+	bh=tscOoJl7+wJaz8U4Dlqt2MCEB5eZI/X5BKK0e5g34Uw=;
+	b=3CadzGcsltMaab8PSqMOgoaO1XXP3q3DYomYwbu3C8/OCw00xRuRL4VBVyvZ49oLfYvS
+	 3zjMrub3VPTl/QcjsfZpFnt3a8Ai5hEDRbJePOD+874OwBGQjW11u6x4R+Y/2xEteoRTI
+	 Kp/wZBrwpz3vm0LgexbjRbbERn9LtBDtffKW/mvEGIKPSyWKUqzUCs5aRNKthPB+2W89/
+	 lnfdDG0JS5FiPAgx8jO9aQXEQQZ173wD4EMNb4UtrNKdBFPlBDXiJM9w+qPsd6xFqaZGj
+	 sfDnZ3k3DqKEhXAGIByeM2m/Wt65v6tX0eUv6dKgKRqbXEoT/OA/1sLC5kqwX/KmsNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ygVeFS56;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y5nDqlFj;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7EEC606A31F
-	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 20:31:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7EEC606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21C07606A684
+	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 20:31:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21C07606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ygVeFS56
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38ab58f2d41so19531496eec.0
-        for <stable@vger.kernel.org>; Thu, 31 Dec 2026 12:31:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y5nDqlFj
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38ab58f2d41so19531657eec.0
+        for <stable@vger.kernel.org>; Thu, 31 Dec 2026 12:31:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798749082; x=1799353882; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798749087; x=1799353887; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=16akgkR3U2Cjd0+fuwH8SnIpngY6bdfjkdvpTsxYwlM=;
-        b=ygVeFS56Lku3879Q4S+czjefNxN3PrYwbmNM9zbNnjW7DU7SvQSDZWwbBbpToNz8Qs
-         F3kUcBXC2tZPGveGA9Y/CoLljNlpH6q9/RPZ0f/urtr9QAnkOR/CSAhbRZ3JIqCGzIAT
-         fB4Rb456vyVGw0EOmEiwUC6VQEG8OIDaRDfHdvasrVOSqei6YHJ0jX8PMZVfgLfawHsB
-         mgBBRHePlkwyE0l2jO8ReoDxxPiT0VtARmDteeILRcQ68Bmf/V7b+6OP2E4nZirCiEtB
-         +Ob52vhBy918B8szPYSkg3Z/adLwuxT8RPQwYR/HTXxbJcyZ5qQTM80RZUbLL1bjiXvT
-         qloA==
+        bh=tscOoJl7+wJaz8U4Dlqt2MCEB5eZI/X5BKK0e5g34Uw=;
+        b=Y5nDqlFjr9XpOsDA1c1J9xAmYRWSXL9PnUwAGkGoJJJmM21jlJfSj4FChMjBcdqbhO
+         iAZ5moNNdERTYb+zzkOV68M+/DqEZJNh2/sOdQ5oOVC9M24OE8nPmltQziec0utr8qZ5
+         HYPqIYzgQZZPl2i1aLQh0ELQQ5hHTZjNfoCEZUU7C7dm7ybb2tQyO98/W39nKcQmw09J
+         XJtChDFQHpo94noGixzdr3ByctgFyv7WSO4/GrAhoF5OvIK+B49xmnfF+dovaDfsl52l
+         f2eGR8ZgWnvFno3s7tmbOFqj9oI1ocydeWShQmoG5NfSKO1qGNdAcIcdvecJIRV6FKpv
+         xOJA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798749082; x=1799353882;
+        d=1e100.net; s=20260707; t=1798749087; x=1799353887;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=16akgkR3U2Cjd0+fuwH8SnIpngY6bdfjkdvpTsxYwlM=;
-        b=cdPBgNx1kHUZdiOrLyRRSvdqM4fGdJ+lzA124CcMXxwLidTv3dfAj6Q+5fbPBDBSIv
-         wWe+QfxZ8XxP4KialmenlyP2OKDVj35pJJCVXtkBtbsO9x1dmAdWpKjxN6ymFNNzrxFA
-         gkmlGiuDFBr7qrqw/N8y5o0h8l6DU0g1FptSmTiCoxEVB9VUJ8I/2avvwWdJxIbIZBfG
-         DelJ+oApJEgJiIAKAga3Ebw/Run0B79/qHYnEJ0S8GZT5z7OM63E9eGvEnATvLNq9ns7
-         oyZzb3k4Z5g4hIyzwCLqM9IR6QpUVjXFilq31i6iGNfnFRRP+4AtQpKr9HYChjPnM3pS
-         CVtg==
-X-Forwarded-Encrypted: i=1; AL+hErFuRB7vD1zMgF0QJKpXKvGGhY7H76D8e0Q8Qw6LPmsaiE9yN5fixPsTx9YXsGx5ToqVI8YNLPY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEyKv6w+/vLTk8VljinU2xNsBEQ2m6wn6KHBPl2lwFiHFCQILz7
-	VwrmVC2XORTJrymF93v0bvvjhtkUJ/no5+SX2pyjyLM6klbeV3fxs6G3
-X-Gm-Gg: AZFdTZfvxHVkA7ulqWEJ3he+XmuXr2L8ajD8EVuKdNEH/7Z5bfz/DSaVCHPGe4mjAQx
-	7qOV1IIAEb3qWzFPxY0QsEoe62dThF51P6yE+LaScXhUQcPOzu+5yO3ub/92PXsuJs3VbJSOOOl
-	SoDWlICJhOT1CmqKnPS9/yVZ9IUYw6XgxR1SzaXzwmeAwMxvbQ9e9STcmcCmqroSucyM+jZE5xP
-	TffxsemrRz9z5fkPP5l2cOwV6/n4VkyqjQqJYOjvhh7Ey4OmCizw0dDFwbF4MvXjUXQBc6pEuaw
-	IpqzacPSWr3kqo3DK5gDcWIV7onI4tOTC6npItHnE0nzYw1nhiAv1Jx9ialSQejfh+hCoHG3QYA
-	y3dEawf9hC/mAmUzAf1oEFxXGD5MwcIoG+O75QHyN2eDWqAdU3CZYXYkjmCj7iqy5H7KGeCF33w
-	+9FdDIVGWkfvlXjqoX/9sveczjoYpLKQEV3e3k3WHU1/aKvNOTDmy/WIiY+PoY7HFI5o5jwuMWn
-	+R1lh00j1CBlZhBuSePHnK0HzwMjo4yvjRJFmF/Lyrg3X4kVZsoHIdTbNqm6bFHP6E/1oOCrq/A
-	LtDk9pT7+5jHAd57umLbjGdNhe2P01Shf7M=
-X-Received: by 2002:a05:7022:28b:10b0:1c3:7255:fa9 with SMTP id a92af1059eb24-1c9b5de4075mr29883953c88.9.1798749081807;
-        Thu, 31 Dec 2026 12:31:21 -0800 (PST)
+        bh=tscOoJl7+wJaz8U4Dlqt2MCEB5eZI/X5BKK0e5g34Uw=;
+        b=LKgb5gNTKv4IQqASEaAe3Ar7DvrRPVfoQ2CJhySk2HQaV3Bk3dtwPy3m7tSdpWvyRc
+         0T9yugpCgGMlO+xphalxICs7Cf+prHaA45YKhyNMAVfcw572z977bkeh7OrsHysohb+0
+         WTnsOK9t4XhlUgP6H4GN5T57jegARsGoocSWRduXkbW7XyzsVZl41h/bH+cN/VOxvpXF
+         4CpXxDwf9BaSETc1r1AdJzHO65qRFdL95KJUZjfAY8+ONK3i4UbxvyXyIC24dlMujSVp
+         yXeIPvJBe8lN+HaxY+KRV/W6crh0bJmleAZbYcfMU9eXpeMfsYbHINW5mbM2foe3Rs7N
+         VaaA==
+X-Forwarded-Encrypted: i=1; AL+hErG2lVLaMqYuHGzfxheGAvJWDX5iqkq+IT8moyVHv1DlPz1PkSemrRymRdwdHxt6FsTZo2T1dWo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFOHZxJN0fiAsC/WkEgMgV44eWbSkbbNv6HywjoP9wh/hwOUskK
+	s1jU6F7M2LPtYEnoGNCH7qwdIUMPjRE4A56BXvjrzyiQvZov5Wikq0q0
+X-Gm-Gg: AZFdTZdcl5P3mwAPAc8TgmIlWIMObJ0uzZTJJKEn9YzN+sSYKGEZy4ict5X4+1DIMji
+	ln8oUJMYegS7ZlXaUOeDw6dLJv1a0mazRilv7nCwx48AJIMyHSvEIi3kAQmdCDfu3BM2M6ikNYN
+	fYZVECuzFq9nuEDSdobojWLPl06xWjGc6QYcwYZTma0J99WwFUK6ebKwaenL3v/QuG72dJ1eDmK
+	qIw3JOQN1rqkQjrerVbfjigh6CKggkR7tT7MJw/q67sanpSris8ItLk1tR+sjkJv7mIasmg3StK
+	UU0kP2eQX+1vcBZ2BDEf4AH6y2ah0tZRd7A8XVzcGTQDOXRcCGTURn9+J3e5EfKf6o/6BZgdUL8
+	O8wGIGac4hiGfmukVaLxWSO0PJQbeZSs+CTBmhReSjEgmBeLaWavd85WMLZ4iJQeVcFoEmdXJ10
+	Us2B2z4mZNlh6e0kE18zI6LP8sGVzTspObdautOOfp+2js6uq4U8UNW+DSNNN/A2gIdr+v4AefW
+	NvSyJie1GDMDc/cs4X2kQGgXkHRFsG6UFsb5jx0Q613RwotDaCxN9DgdzMUh0SvGNICLD1B3ly+
+	0aPcsPsztOaRxVTutAOZDfEbF0LyefPOgn7g
+X-Received: by 2002:a05:7301:2f98:b0:36a:15cb:30bf with SMTP id 5a478bee46e88-38b278cfbf5mr43477420eec.13.1798749087292;
+        Thu, 31 Dec 2026 12:31:27 -0800 (PST)
 Received: from dell ([82.117.226.23])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f6d75a8sm107537226c88.9.2026.12.31.12.31.17
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38ab4b131c0sm118949161eec.4.2026.12.31.12.31.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 12:31:21 -0800 (PST)
+        Thu, 31 Dec 2026 12:31:27 -0800 (PST)
 From: Yuansheng Yang <0xbeac@gmail.com>
-To: Rob Clark <robin.clark@oss.qualcomm.com>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>
-Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
-	Jessica Zhang <jesszhan0024@gmail.com>,
-	Sean Paul <sean@poorly.run>,
-	Marijn Suijten <marijn.suijten@somainline.org>,
-	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	freedreno@lists.freedesktop.org,
+To: Bodo Stroesser <bostroesser@gmail.com>,
+	"Martin K. Petersen" <mkp@kernel.org>
+Cc: linux-scsi@vger.kernel.org,
+	target-devel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] drm/msm/hdmi: free the IRQ on unbind
-Date: Fri,  1 Jan 2027 04:31:15 +0800
-Message-ID: <20261231203115.3228281-1-0xbeac@gmail.com>
+Subject: [PATCH] scsi: target: tcmu: hold a reference while on timedout list
+Date: Fri,  1 Jan 2027 04:31:22 +0800
+Message-ID: <20261231203122.3228400-1-0xbeac@gmail.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -105,38 +98,45 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The HDMI IRQ is registered against the aggregate DRM device during
-component bind, but msm_hdmi_unbind() destroys the workqueue and I2C
-adapter while the IRQ can still fire, and sub-device removal can free
-the hdmi structure with the IRQ still requested.
+check_timedout_devices() removes a device from timed_out_udevs and drops
+the list lock before taking udev->cmdr_lock.  A concurrent
+tcmu_dev_kref_release() can see an empty timedout_entry and free udev
+before check_timedout_devices() locks cmdr_lock.
 
-Free the IRQ in msm_hdmi_unbind() before tearing down the HDMI state.
+Take a reference when adding udev to the timedout list and drop it after
+check_timedout_devices() is done with the device.
 
-Fixes: 152d394842bb ("drm/msm/hdmi: fix IRQ lifetime")
+Fixes: 488ebe4c355f ("tcmu: move expired command completion to unmap thread")
 Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
 ---
- drivers/gpu/drm/msm/hdmi/hdmi.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ drivers/target/target_core_user.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/msm/hdmi/hdmi.c b/drivers/gpu/drm/msm/hdmi/hdmi.c
-index 6c41d06..c476714 100644
---- a/drivers/gpu/drm/msm/hdmi/hdmi.c
-+++ b/drivers/gpu/drm/msm/hdmi/hdmi.c
-@@ -252,9 +252,12 @@ static void msm_hdmi_unbind(struct device *dev, struct device *master,
- 		void *data)
+diff --git a/drivers/target/target_core_user.c b/drivers/target/target_core_user.c
+index 481b16f..71f0fdc 100644
+--- a/drivers/target/target_core_user.c
++++ b/drivers/target/target_core_user.c
+@@ -1554,8 +1554,10 @@ static void tcmu_check_expired_queue_cmd(struct tcmu_cmd *cmd)
+ static void tcmu_device_timedout(struct tcmu_dev *udev)
  {
- 	struct msm_drm_private *priv = msm_drm_get_priv(master);
-+	struct hdmi *hdmi = priv->kms->hdmi;
+ 	spin_lock(&timed_out_udevs_lock);
+-	if (list_empty(&udev->timedout_entry))
++	if (list_empty(&udev->timedout_entry)) {
++		kref_get(&udev->kref);
+ 		list_add_tail(&udev->timedout_entry, &timed_out_udevs);
++	}
+ 	spin_unlock(&timed_out_udevs_lock);
  
--	if (priv->kms->hdmi) {
--		msm_hdmi_destroy(priv->kms->hdmi);
-+	if (hdmi) {
-+		if (hdmi->dev)
-+			devm_free_irq(master, hdmi->irq, hdmi);
-+		msm_hdmi_destroy(hdmi);
- 		priv->kms->hdmi = NULL;
+ 	schedule_delayed_work(&tcmu_unmap_work, 0);
+@@ -3312,6 +3314,8 @@ static void check_timedout_devices(void)
+ 
+ 		mutex_unlock(&udev->cmdr_lock);
+ 
++		kref_put(&udev->kref, tcmu_dev_kref_release);
++
+ 		spin_lock_bh(&timed_out_udevs_lock);
  	}
- }
+ 
 base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
 -- 
 2.53.0
