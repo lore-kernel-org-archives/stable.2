@@ -1,123 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798704346;
-	b=3m1qIDdvtmOHDsbKe057pIbIMWbPBupMuwT/2Qi2S3SMPcTsYvlQPj7iLriPu+e0MZgq
-	 bXGoHFb0U8Mi3LHL3/0b2d4HyfPGkUrI3YuI9hXPjPC8efti/m5LVMY5hOqu5kmJFQ1t9
-	 tStiuczNmt3zUOzIs4l0SDZeb09Uaj7qnt2GopXWRQLWGWclsvNhFu9+yKs3kH80+uogE
-	 cgaB8t1faKNQ4z9kFwBAS8x0lKyBVbWZU8qDPvgbHAtxoV5R416MgrBawgYmtPQrWNZIs
-	 o2LlyCO+C62gyxWgoICQmYZ1Y6KI3x51951w8ET6adaOf4EJ4wFOYJxfZZzcAA5yJ3w==
+	t=1798704427;
+	b=34xGP/mv9s1BnteMyDy500SL53vyNYERyW8e87UhVEGjzN2UGb4zc3yzIiokgSvENe6s
+	 bNfdOPaUwJz5qVq31+no6FxzUfM3DQN8YXMk2K/TXfzAV8GPGXPPGl++xya0RuwhAIada
+	 6VT9l5DcgvRUw67i0qkohSTDN9Tn+ekZb5ibcv4ybW2G2phNb+i78FfJ87ghbMIiQFdZX
+	 PubPfKehLhzLoIb/Ci0ml3IutQqX5sX7kgF4dUnhZmBRwo2MMoXBFTU7Cj5hGKguTGoNP
+	 8sTlD6lJRZuXF5w8b9n4QbDfdzHrxJvUFNf9XiCmueUmSnjCF/W5kJ3hNHRT2CD517A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798704346;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=kBhY4zCjHF9JEMnFG5SLCbuBN6dCQzahBXflWTgmrAY=;
-	b=0+jl+e8m5XB3f5SNk4l7CGRhEGkeMlzFxj7wEgOmGjb7AavphFSOQ4L+tyKBu972yUTW
-	 tojJ+y0mShjdI+NV8kTa7Cp4duGttR0vN7pKTtKoeJAQSwsn9QkFjwsEjcKJ9O00cvT0D
-	 WdMjUC7JddC3IznH5xDx7JFjPn4c/AiPtb1zhCVWoWSB1mFBYI14n4t7GUhrZSgnNMUsy
-	 CDcQ+7hgQYu9ZD4P32dWZx+i1XVhOixV0j1mRtyX1DBqFbkffl2MTF6R10GG+FiEH/J9G
-	 8VgTa+CzOaWBcF6FZhcAVMheH/W8HzU+28UVTVvQPqnt+FtrestBdUz1Kc9jIWZooFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798704427;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=oWqWRz0/rrMYT2v9hYsEYlalt/yz/OlttbFJ+DiOOcs=;
+	b=AhkvyiG3ZZWnbzu9KMD03bxkzBKQl0/YZO7pT+HeTawZdCK2u+XQDAyMVMvSHRVjjSRJ
+	 b3hn5JC2/h54UrohUZMK9BApy0lh/gPskBJO6DKCb6EfcARnb6rr9eFAW0zr2q6AB9/wv
+	 EccEj5sW6++XeWf50Nmu4s6zZDl0y9U8f8hG3aWX0Ljjv5N8dGfxWIf0KRDcsmlR1aL+f
+	 c/CmesTxjaP4iDnUUTNxiRAapURN4hb4vAhaIzOoLjcATk7pcgDr/tVyOnyhFNOi6DlIy
+	 2oyGB82q5jYAQxOthHRGAAslNGaZohA/2B0q5pZNmrAgTFecrmoSrNkWyvFpWjndI3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RptnWPUP;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TurjG8eH;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aq+j70xY;
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFB84606A684
-	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 08:05:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFB84606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4986606A31F;
+	Thu, 31 Dec 2026 08:07:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4986606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RptnWPUP;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TurjG8eH
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BV5tnxI3361348
-	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 08:05:45 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=kBhY4zCjHF9
-	JEMnFG5SLCbuBN6dCQzahBXflWTgmrAY=; b=RptnWPUPnEddwOsoG3uZGJ/RMSS
-	N2aM25zghRX4k/sge1KgqCPTsvBa4U0SN2iXSa8pS/rmIcMZM/cAOXxbN3E8Zyln
-	z6gzgidUi06fQYYpxRU+6BAnIqJUu8zqVgEpUTmBz35+2SoGFry7/M6NYvhcsUNP
-	fR0g+VVP6pS2KXxRJbKIMuKrc/58SghBJxbP5Hplk3lCS6ZYxV2iI86OWLVxFNp6
-	54HI/k7eDk2Ec9voRtZobQBnjoNq3Tfl7usy+WfVyeeUnbBvRIfQx8xO9lTBF80d
-	QSnKkVohXTFGAIjMjnJ3mI8bztTDpRvlcuTQEQCWQjWYiBvSDPxSuj+7ggQ==
-Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com [209.85.210.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jwdu40q70-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 08:05:44 +0000 (GMT)
-Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-8f2299aeab4so3880174b3a.2
-        for <stable@vger.kernel.org>; Thu, 31 Dec 2026 00:05:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aq+j70xY
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798704344; x=1799309144; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=kBhY4zCjHF9JEMnFG5SLCbuBN6dCQzahBXflWTgmrAY=;
-        b=TurjG8eH7Suolj2NTF+j4RYfvPYaho06pghaBTbQuQzgxkvqPpR+VA7phISTexu68S
-         PpmLu6AyXwjOAW/QFvuGRIbdSNREO+XAi4IVGpw10J5e6vvl27XsqF3ldnzHhDKrgnTX
-         AllI8t4AY1q2E5eEm5VsA0BwfjSk0Be3dNzrzFrxCarwmMfdnduFIY+Wu9DvmqUVPbbs
-         MQ4oJjLraUjSBq0Gbwn0V9LqGtZ331OxSG0neXM+mOWgu3kDlfDKYoD3CYWcp7Pm7MCd
-         vK6p82GlUZO1PPaUbay0ntSAYoTXEcehtT9pEX+O1rvqbUPDk4FvB04Lzd9yey2lL2sA
-         qxyA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798704344; x=1799309144;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kBhY4zCjHF9JEMnFG5SLCbuBN6dCQzahBXflWTgmrAY=;
-        b=p9b8F4+OTWvy1VVw6i8vLU4UqzmYR9c/k2mGvtIuHn8huO+Xby1kcWV4SbtgvQjyBB
-         oZ2U2k+iOMKs3Tf2nW0WGtjikWKNR3gGscdZ68Kv9RGlKOQWEMwvJoiMW1r2LQwR28Sc
-         RxBdyJyqzqp/0VEz7gT4zG7W5eJ2wVLyK8BTc2Av9KbkJdMHpb0IdUGvrSk8ql+XftU4
-         h4GwbJNvzsLzh2Wln2On0WieHqD2djXQDypeBLZYmwqJerkjvJcq2Ke8CuRLfaX7YybY
-         uNYTPtHEMlhiZLBxUuDqWc56/f8LaP0vgJqSCMqR9QhqWnzamP0pFUByELoCaCOP5+wZ
-         +2RA==
-X-Forwarded-Encrypted: i=1; AL+hErHJ1QBUNed6iyB6Pek8ZcL5q2MDwEDoOFl4zOazxItKbvvdtj9cjbR8jl/USqpcBaHOZQF6pVo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHDCxD0JG1lnTdPDFkkMryqXhiM7APZJk4BzpCHCASAvCLFhN9h
-	pxBRyqnZR6mjZzMtjF/30Ux0eR0dTq+Ik8sLqri5HSRvxn2krRZB5Q9C4XoXFkbpL2ErtM4faJH
-	sFODyREz7vODTv9d3JRKMHLgX6bHf5gapIfA/WB3lmXcVCj/bztITFPz23+w=
-X-Gm-Gg: AZFdTZdAUfhvmHtsXYCGCj4+8H4NxcFoLuvcF4j7RvDiDUbf3TfDsEWBKQqon9vDcpa
-	jmJW1pqpi0TtqBgF3nUiaUk+kZ+/eiYAvfn4FDz+tkOHVinlk9r1zb+bp/BslWem4YmPvxJFFNW
-	umXLeIVCM5naCqBjM0+q3ZtTBjmmFZ0FDYKZbUHPuR0PSUve2JWps1rrbny9h3fgca3CjC2scwT
-	VvyT2S/TsUfUhPPnhtlfJqqM9jVf124tmasm12nadWqOBN8HxLLYawHjnxBoJYIftkdDaZPwVEh
-	P3DH/uabQqwh+o8VF3/e36o7juMU+SL5rKpxmgdbdSfaEmUwRSmZOy2bQmwFaDSThZ4++lPDHQF
-	ArvTu5XKCxP9fhNw1GzGEraizzpagbpjqu3I4Br24P5lRLQaqxGe3ytNrzDCnrgqNHC0cY5Yhar
-	Q3Swu9E6aFOW5BhChUaSY=
-X-Received: by 2002:a05:6a00:3409:b0:8e2:eb7:35b3 with SMTP id d2e1a72fcca58-8f274d98b14mr21500054b3a.28.1798704344028;
-        Thu, 31 Dec 2026 00:05:44 -0800 (PST)
-X-Received: by 2002:a05:6a00:3409:b0:8e2:eb7:35b3 with SMTP id d2e1a72fcca58-8f274d98b14mr21500033b3a.28.1798704343511;
-        Thu, 31 Dec 2026 00:05:43 -0800 (PST)
-Received: from QCOM-aGQu4IUr3Y.qualcomm.com ([114.94.8.21])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246097e7bsm26437748b3a.4.2026.12.31.00.05.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 00:05:43 -0800 (PST)
-From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-To: Bartosz Golaszewski <brgl@kernel.org>
-Cc: Srinivas Kandagatla <srini@kernel.org>,
-        Ajay Kumar Nandam <ajay.nandam@oss.qualcomm.com>,
-        Gopi Chandra Sekhar Reddy Kanala <gopi.kanala@oss.qualcomm.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Linus Walleij <linusw@kernel.org>, linux-gpio@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Shawn Guo <shengchao.guo@oss.qualcomm.com>, stable@vger.kernel.org,
-        Sashiko <sashiko-bot@kernel.org>
-Subject: [PATCH v3 2/3] pinctrl: qcom: lpass-lpi: Don't mix up pin numbers and group indices
-Date: Thu, 31 Dec 2026 16:05:19 +0800
-Message-ID: <20261231080520.2256719-3-shengchao.guo@oss.qualcomm.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261231080520.2256719-1-shengchao.guo@oss.qualcomm.com>
-References: <20261231080520.2256719-1-shengchao.guo@oss.qualcomm.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798704427; x=1830240427;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=oWqWRz0/rrMYT2v9hYsEYlalt/yz/OlttbFJ+DiOOcs=;
+  b=aq+j70xYFUSl1cZW9woBzXWJI1qJZ73efR0Mb/TdkqKhlOw+cvWgFWg6
+   /JW75ITlX3HwqVEeOdXmlsnhgo3QQ/mtdQiNAydvoebxejWje7ptXpIYH
+   EQs3gCH5ohQxnROVidZQb6FSFQbwkl7Z7gnugxLijPb7EX6N7O7GTAirf
+   lFPt0Uk/w367jmdJxcHDkX4NOtW2ivCYo3FUQnt0uUnTIKE/JaKyDJZa6
+   GT4Q7zhip5Dmypt4TjPhZsLfqlznCqFi+qVM5KwHL4w4emHbVBZJCqPx2
+   z/G2ClT+bKdLsU8sEfc4vCNMwL7h2tEi67bci8Ma2NoC/JBwO5lB9lHAH
+   g==;
+X-CSE-ConnectionGUID: WXBm0+0BTJKC+kJN6H9FkA==
+X-CSE-MsgGUID: 0ACFo7v2TwKWU8QJtmZMCA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7507631"
+X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
+   d="scan'208";a="7507631"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 00:07:06 -0800
+X-CSE-ConnectionGUID: 1yVHt8EYRBy1Ake5y5gB1w==
+X-CSE-MsgGUID: WpZu7utJRrCb2ucO0A9NxQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
+   d="scan'208";a="21179003"
+Received: from linux.intel.com ([10.54.29.200])
+  by fmviesa009.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 00:07:06 -0800
+Received: from [10.247.120.52] (unknown [10.247.120.52])
+	by linux.intel.com (Postfix) with ESMTP id 896BA20B8CEE;
+	Thu, 31 Dec 2026 00:07:03 -0800 (PST)
+Message-ID: <2e004343-d16e-4071-9969-7454f441d111@linux.intel.com>
+Date: Thu, 31 Dec 2026 16:07:01 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -127,140 +76,68 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMxMDAzMiBTYWx0ZWRfX8b8rNgLOEDF+
- r1CPpewHrDqQJyIZ+KXjzsXxc8K4pLJRoZ7yeb19JMhyv5qQs1lGAd7dKPWacv8Zbk3rpmh8h/d
- CP6S6V1MsKiNB69aPLvV2TF2Ti2Rwks=
-X-Proofpoint-GUID: A-zTgxx63_6VgRafi5Dz43hVpsunIrOX
-X-Authority-Analysis: v=2.4 cv=dPYzC+Zb c=1 sm=1 tr=0 ts=6b360cd8 cx=c_pps
- a=m5Vt/hrsBiPMCU0y4gIsQw==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=GX1ubD9WeORT7HqlTqoA:9 a=IoOABgeZipijB_acs4fv:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMxMDAzMiBTYWx0ZWRfX31j8OP6Hk0Vn
- U1g5DMMRbkxlZT25GP3qcQZh8lKZL/7O3Ufj3z0obSqDm03I6h0EEaadrvdfpiwu7bOipQiPHCj
- qxo+ONgNeORDEXDc6OM8CwcQSpQihb9c+lzWGkoSh4cdWECYPUseeVmq9qZBL+j2FFgYav3nmzW
- p/7HEIjV1tCyWa7YcLAMARNIqJxAMPsCXUelpNGTnRlwwEBF/5YJj9F/vctWykThznC2ctaFWv+
- l/PAGEhYhE07ynCAbAIbe3SDvzLGqq3TVgH/qRmtU/jS+JHDvRS+TjP1pOy/nb9gurHiDLZl2hN
- KK6OMPqoom/4elcosJkoW//eXYFpu26FKtT1t2+j9plOz5/vhLtobIZS36jIG5gdK/B8F0Px7f4
- xtU93YRvFs3mxIyadwiD1eMS7oJksqXCZxfmOVPN5l0MBdTTVjVjSmxPFWwFJ8VZxX6kGVDvKoT
- v4QeqoCp67AqmNUXwuA==
-X-Proofpoint-ORIG-GUID: A-zTgxx63_6VgRafi5Dz43hVpsunIrOX
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-31_02,2026-12-30_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 impostorscore=0 phishscore=0 adultscore=0 bulkscore=0
- malwarescore=0 clxscore=1015 suspectscore=0 lowpriorityscore=0
- priorityscore=1501 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612310032
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/7] pps: generators: serialize sysfs enable requests
+ with ioctls
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+ Rodolfo Giometti <giometti@enneenne.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Thomas Gleixner <tglx@kernel.org>, david.zage@intel.com,
+ weifeng.voon@intel.com, hong.aun.looi@intel.com,
+ christopher.s.hall@intel.com, khai.wen.tan@intel.com,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261231153637.3736847-1-khai.wen.tan@linux.intel.com>
+ <20261231153637.3736847-2-khai.wen.tan@linux.intel.com>
+ <azYE9P7I6HdPkOqS@ashevche-desk.local>
+Content-Language: en-US
+From: KhaiWenTan <khai.wen.tan@linux.intel.com>
+In-Reply-To: <azYE9P7I6HdPkOqS@ashevche-desk.local>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-The driver assumes in two places that a pin's group has the same index
-as the pin, which isn't the case on SM4250: it has no group for gpio24,
-so its groups 24 and 25 are gpio25 and gpio26.
+On 12/31/2026 3:32 PM, Andy Shevchenko wrote:
+> On Thu, Dec 31, 2026 at 11:36:11PM +0800, KhaiWenTan wrote:
+>>
+>> On a disabled TIO generator, writing 1 to the sysfs enable attribute
+>> while another thread issues PPS_GEN_SETENABLE with a value of 0 can
+>> leave the timer stopped even though pps_gen->enabled is true. A later
+>> enable request then succeeds without producing any pulses.
+>>
+>> PPS_GEN_SETENABLE holds info_lock across the driver's enable callback
+>> and the update of pps_gen->enabled, but enable_store() does not. Once
+>> the sysfs callback starts the timer, the ioctl can cancel it and clear
+>> pps_gen->enabled before enable_store() writes true back to the flag.
+>> The TIO driver then skips restarting the timer on the next enable
+>> request because it sees the generator as already enabled.
+>>
+>> Hold info_lock across the driver callback and the state update in
+>> enable_store() so that PPS_GEN_SETENABLE cannot run between them.
+>>
+>> Unlike the ioctl handler, enable_store() does not need to check for
+>> a NULL pps_gen->info. cdev_device_del() drains active sysfs callbacks
+>> before pps_gen_unregister_cdev() clears the pointer.
+> 
+> ...
+> 
+>> +	guard(mutex)(&pps_gen->info_lock);
+> 
+> You should wait at least 24h from your last reply in the previous thread to
+> make sure nobody else has something to add. As I replied previously here is a
+> blank line missing.
+> 
+>>   	ret = pps_gen->info->enable(pps_gen, status);
+>>   	if (ret)
+>>   		return ret;
+> 
+Hi Andy, Rodolfo,
 
- - lpi_gpio_set_mux() addresses the configuration register of the pin by
-   its pin number, but the value register by the index of its group.
-   Muxing gpio25 or gpio26 to GPIO as an output for the first time then
-   reads the input level of the previous pin and may write it to that
-   pin's output, instead of keeping the current level of the pin being
-   muxed.
+Sorry, my mistakes. Will take extra cautious on this for following 
+patches submitting.
 
- - lpi_config_set() looks up the slew rate settings of a pin, which come
-   from its group, by indexing the groups with the pin number. For
-   gpio25 it uses those of gpio26, and for gpio26 it reads past the end
-   of the groups.
+I will be out for next week (Jan 4 till Jan 11 2027), will continue with 
+v3 update after I came back.
 
-Use the pin number for the value register, and look up the group of a
-pin by its pin number. A pin without a group, like gpio24 on SM4250, has
-no slew rate control either.
+Wish you all a Happy New Year! :-)
 
-This was found by review and hasn't been observed on hardware.
-
-Fixes: c2e5a25e8d88 ("pinctrl: qcom: Introduce SM4250 LPI pinctrl driver")
-Cc: stable@vger.kernel.org # 6.11.x
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/r/sashiko-outbox-273074@kernel.org
-Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
----
- drivers/pinctrl/qcom/pinctrl-lpass-lpi.c | 34 +++++++++++++++++++-----
- 1 file changed, 28 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c b/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c
-index e68c37913616..f4237cc357a5 100644
---- a/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c
-+++ b/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c
-@@ -110,6 +110,26 @@ static const char *lpi_gpio_get_function_name(struct pinctrl_dev *pctldev,
- 	return pctrl->data->functions[function].name;
- }
- 
-+/*
-+ * The group of a pin, or NULL if it has none. Pin numbers and group indices
-+ * differ on variants that have no group for some pins, e.g. SM4250.
-+ */
-+static const struct lpi_pingroup *lpi_pin_group(struct lpi_pinctrl *pctrl,
-+						unsigned int pin)
-+{
-+	const struct lpi_pinctrl_variant_data *data = pctrl->data;
-+	unsigned int i;
-+
-+	if (pin < data->ngroups && data->groups[pin].pin == pin)
-+		return &data->groups[pin];
-+
-+	for (i = 0; i < data->ngroups; i++)
-+		if (data->groups[i].pin == pin)
-+			return &data->groups[i];
-+
-+	return NULL;
-+}
-+
- static int lpi_gpio_get_function_groups(struct pinctrl_dev *pctldev,
- 					unsigned int function,
- 					const char *const **groups,
-@@ -178,16 +198,16 @@ static int lpi_gpio_set_mux(struct pinctrl_dev *pctldev, unsigned int function,
- 	 */
- 	if (i == GPIO_FUNC && (val & LPI_GPIO_OE_MASK) &&
- 	    !test_and_set_bit(group, pctrl->ever_gpio)) {
--		lpi_gpio_read_reg(pctrl, group, LPI_GPIO_VALUE_REG, &io_val);
-+		lpi_gpio_read_reg(pctrl, pin, LPI_GPIO_VALUE_REG, &io_val);
- 
- 		if (io_val & LPI_GPIO_VALUE_IN_MASK) {
- 			if (!(io_val & LPI_GPIO_VALUE_OUT_MASK))
--				lpi_gpio_write_reg(pctrl, group,
-+				lpi_gpio_write_reg(pctrl, pin,
- 						   LPI_GPIO_VALUE_REG,
- 						   io_val | LPI_GPIO_VALUE_OUT_MASK);
- 		} else {
- 			if (io_val & LPI_GPIO_VALUE_OUT_MASK)
--				lpi_gpio_write_reg(pctrl, group,
-+				lpi_gpio_write_reg(pctrl, pin,
- 						   LPI_GPIO_VALUE_REG,
- 						   io_val & ~LPI_GPIO_VALUE_OUT_MASK);
- 		}
-@@ -284,9 +304,10 @@ static int lpi_config_set_slew_rate(struct lpi_pinctrl *pctrl,
- 		return -EINVAL;
- 	}
- 
--	slew_offset = g->slew_offset;
--	if (slew_offset == LPI_NO_SLEW)
-+	/* A pin without a group has no slew rate control either */
-+	if (!g || g->slew_offset == LPI_NO_SLEW)
- 		return 0;
-+	slew_offset = g->slew_offset;
- 
- 	if (pctrl->data->flags & LPI_FLAG_SLEW_RATE_SAME_REG)
- 		reg = pctrl->tlmm_base + LPI_TLMM_REG_OFFSET * group + LPI_GPIO_CFG_REG;
-@@ -323,7 +344,8 @@ static int lpi_config_set(struct pinctrl_dev *pctldev, unsigned int group,
- 	u32 val;
- 	int i, ret;
- 
--	g = &pctrl->data->groups[group];
-+	/* The pin configuration groups are the pins */
-+	g = lpi_pin_group(pctrl, group);
- 	for (i = 0; i < nconfs; i++) {
- 		param = pinconf_to_config_param(configs[i]);
- 		arg = pinconf_to_config_argument(configs[i]);
--- 
-2.47.3
-
+Best Regards,
+KhaiWen
