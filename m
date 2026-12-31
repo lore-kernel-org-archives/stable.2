@@ -1,71 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798714995;
-	b=m3dJtxvcIIWw4L/fgl/UBPmM1h06FSKHbzyQxvHKF590KAOCH1prxT3y0VvtAwD7CfZM
-	 K7TeaBOxAih+kd66EE8pLmKmTphOE7mM+PyovHr7SzoSGXzjdrb4DZi9sDX3EqA1lJeCE
-	 mjpw0PEyqaCo8RbWHNdRBy79ucm1DyhRMKodZuAYsFR8I8vpBBi4Aro+YpRP+XAFls1Gd
-	 kOV9C6caXB25FvTinGXe7hOuV8qwHnIrdIWK4RdHWxLXqOfMYerfWmcdxaYCIq0YQlRLW
-	 tZUKeKX1HuWw0xjVF1u0yXfZ+hMOCMsVmxcVSu4jXzmmJX8Zx/GEYjBk/sLaper8zqQ==
+	t=1798715723;
+	b=5mUpP8NRoswWViX0YxLlNAaEQk+Y+L9zFfcznWdO6CQoQvB9MHnyz+GendrlpC0eHTqk
+	 TZsjytuyFl3V9EDGlKNNHeVACMFY89p+ut1HnmiMizA2tpzl+MBm4Fx9I3wXs+NnO9dc/
+	 spk/U0tooAAWILsuDp5kEe42v5fXavfGdmZM/WYN/1/g3i/f5oRrjgm2t1s9E0W2z/ZbW
+	 rVPGx5p6e7Mo47pC9S3r0npn9NwZt9p0pzp3/+DnAsLZ7k36iWV0hZpd6rrTyOlEjlnrb
+	 AcNGs+P8uBDZ+rf7C3Zv2UAw5Z4Jz935aE+HHH0fYS61eeoOL7LLumD4rlwUWW7dTSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798714995;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=/YemwbLrNkj32GErAuvUJdqeJnKEHCFIy5JcpwdOyik=;
-	b=xQicIB4egppZj5iVk3VGCYhftBDd262Ar/YvrM4fhRjAa2waKnH0o4Zkj5gAokBcfEEb
-	 c0O8TchAvrlVH1gk5nhAzrkp0d+jeNPqZTsAE/U7T9i/CRY9csXJbXKMwE94HUjQSG6fg
-	 +EZ3jJzUjxOujRXkJ5cVNslZEEbDI+kOQmB7ziLU8DlrZLcGdff/YfjSgzxQCH4/85A0U
-	 427OXok6f3jxYddaHXfJVD/NVq4oZnFbgL8yFfwSDffDOlZbQiCpXkvcBatX4CULVzEZ6
-	 L9AAfjCRt4S8IR1K23wSGFrHzajv4J3nxZ5puU35AkHZZBjch8RJYXPfwltjyQ1UD1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798715723;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=GjkuhMr0K50zH9PovcihkHw/QJFP9ZzZWbzNKbV/lxs=;
+	b=smiJ7NjD5PtWVEV4fcsqhEfv2oyA4HpSyKkSZuFqB0klfS0CDIuMbsRM7GP2RTfEKmUQ
+	 MJOWAvBBxvLhzyzJo21rwYGhVVDBRy4rVIg+bDC3vbiaYh/X69MGSMxXqe5lcf4eVMuZO
+	 I6z+zC377t1rk/QRsuOVXsacReJdXnS2E3vaC2nN6wJdNm23i+akgruNliLL9ccGIQQ1c
+	 2cP1/0mdWg8pPhRAeHrewK/HlMxmHNcPz1+PrF6wZx+/znm7X9s3+STJqesfgP6VYuypX
+	 0ic47JCCdoC3NzgsJiTxvIh1UkfzH8z5sQ7LuxIcE4dTUQ6ZLlPlA5kKGB2onf9pGbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b="dc/1Lcv8";
-	arc=none smtp.remote-ip=43.163.128.44
-Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.44])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FbN8rNEs;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22E9D606A31F;
-	Thu, 31 Dec 2026 11:03:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22E9D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 607BE606A31F;
+	Thu, 31 Dec 2026 11:15:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=dc/1Lcv8
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1798714989; bh=/YemwbLrNkj32GErAuvUJdqeJnKEHCFIy5JcpwdOyik=;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FbN8rNEs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10D321F000DA;
+	Thu, 31 Dec 2026 11:15:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798715723;
+	bh=GjkuhMr0K50zH9PovcihkHw/QJFP9ZzZWbzNKbV/lxs=;
 	h=From:To:Cc:Subject:Date;
-	b=dc/1Lcv8lW5/FnLgSgYGv8XKMYe4PxZZn7Vw3dZ/ncXDphjGzoMWc1g48qSbXo79s
-	 GHcu69lO4ke5GylB95maar7+dshjeu/zkwNAgJMulwpViuBp+0GBheeIL4me/Hz6ki
-	 8Y8jwSg6TnUOyu39+rGmDvtEG4Tvf8xCAtQ2LJDY=
-Received: from martis.localdomain ([1.71.187.85])
-	by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
-	id C686622; Thu, 31 Dec 2026 19:03:06 +0800
-X-QQ-mid: xmsmtpt1798714986twfpg9w0l
-Message-ID: <tencent_688698AF7F82B632A5A8F130C9FA8B051E08@qq.com>
-X-QQ-XMAILINFO: NT7uTz3cNku2CGUg7s74WzxJAS++xtogO2w0Ph9qhGPqvP1J4TMhc1NbKQTiAP
-	 fqC2obGe53Me8ZeLGFKjDaiJ5jt3A967lM0DUpV2ORcF4kPaMI1xEywEW9ytaD9cx39kqdJb4hxj
-	 dwinKcmkBPoih9xZ7iHEYnOXJCvf1UmK8fSqFYUrf6xpjCNdEcZvEiWdhR59W36iKvG1aC8+Y+ki
-	 qLPi1i7XrHQP6VDlIIn3/Y70ZyfgtV17H9uHjMcMvOAHiZo5lRDBvIKHSChE7kXF213pfzhKcw/A
-	 /n78SxFGx9mheJ6tdgufJXAFP3xIiJ+PoqjLYupHrguORcLT0qv0BnT5PQU+I2QH65xjVdiAqqaQ
-	 8tC8WMGSp8dxftfwzVaLs6ec5w4UTMpLAS7X0eDYJeuoHyhbqc8IQnRjaewTy2wAebU1z4+ayIny
-	 PYczwADiYnlsWEuvxQXvDmWAlEl9YFFIMs70Nf4YdLLQRGCtVffkfZjU8UQ0QzXGvj9Rrc2miH/9
-	 agiA+RDDDzp/Y7TbZw/JgutoHkzYDsj9Uvq+nf6vQ2GSAT5fnnc5Zcts5DAlAgQxU4PYkGvLYD3A
-	 PT80gCBRNkyyHwyfV4f40IOcxcqNmSqGaaDQrT5QspyTvz1FDML0iqFMbczIF6zQB0lwuo3qYxoC
-	 Gk6lRuxvqJAV72oEl///fjLY4BMqIYTFLR7v7tXF4M3sW0s3uYRBdEnCul1QvNV5KJe3mxeHMF6f
-	 HaqXUzIF1snvQJph7oZ24Zhrr+8aO3uz9UUnzMGb2mfn14eHWcU5XaU2FknHONX+gr8+DdgWysJD
-	 h+MzkjqK3UFIE3cIOFbSglX/Xo2bzznCVpBC917H4KtePR7pPljgyAvEdDTsGaiWNicKv1HvilLb
-	 njQC9vXQJEFuqvsSbFf8VjllDp7bAvOvXrZIx/69Sh1QEDr8SHP3f8bO6+yOB25y8LLwc+RGOiYj
-	 8Glw0LSUW21eCgYm5Y0b3Gq1/tWmGF3u9pmh9MTscggU36dJ16JBuF1irlX0iLWEWpPgZcQJiZea
-	 XXMvKMbWdXhekxlLo5rVU6gq3A7Mwl1KLXTz6xwwWj5Y9PL3rRtghnf7MOMcGv4Egds7TrhKmRha
-	 145kwuT1cuhyErznTjoGfHKuAOuQ==
-X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
-From: Haoxiang Lin <1328216639@qq.com>
-To: stable@vger.kernel.org
-Cc: netdev@vger.kernel.org, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, "David S. Miller" <davem@davemloft.net>, Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, Shirong Qu <qc_n3ep@outlook.com>, Yuxuan Liu <lyx050800@163.com>
-Subject: [stable] Please backport commit a970e67a3d50 ("tcp: restore IPv6 operations when reconnecting a reused dual-stack socket")
-Date: Thu, 31 Dec 2026 06:03:01 -0500
-X-OQ-MSGID: <179871498166.184553.1345156829981479312@qq.com>
+	b=FbN8rNEszvbwXqH8Kx/FEtZHoME92bV94eG32I4XsXCYzywpSmM5L782zJ2Ue2XWl
+	 mi9/HnoiP5XB3drz04o4NxH7oWr0Gl8C1f7ZGoT9+6/VPY8qm1AvGxQEFg692pRxoI
+	 phmO+DeoejEOIKp714TF8wIUbW+YRcnf0Ks5LXsvfJGeaBBO3B/1QWt1C4qkVoo02M
+	 BNklja1fz2Lly49sLyLwtSjU/H6clgZ5I86v25hgPyFSjcytawS8qyUdvxztV0CzmK
+	 ENvL79UB8vNqKlE/dUolod0cjHBEUiMj8tehpsvYozWm1L3Uh8EMy0jhk1yRHb3PKm
+	 e4G1SuoR2DOqg==
+From: Chao Yu <chao@kernel.org>
+To: jaegeuk@kernel.org
+Cc: linux-f2fs-devel@lists.sourceforge.net,
+	linux-kernel@vger.kernel.org,
+	Chao Yu <chao@kernel.org>,
+	stable@vger.kernel.org
+Subject: [PATCH] f2fs: fix to initialize dquots before converting inline dir in rename
+Date: Thu, 31 Dec 2026 11:15:14 +0000
+Message-ID: <20261231111513.2257101-2-chao@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -75,32 +58,99 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello stable and netdev maintainers,
+From: Chao Yu <chao@kernel.org>
 
-Please consider backporting upstream commit:
+f2fs_rename() converts the inline dentry of old_dir w/
+f2fs_try_convert_inline_dir() before it calls f2fs_dquot_initialize()
+for old_dir, new_dir and new_inode.
 
-  a970e67a3d506df5cde346100bfa6a81ff32ca72
-  ("tcp: restore IPv6 operations when reconnecting a reused dual-stack socket")
+The conversion allocates a dentry block for old_dir. If dquots of
+old_dir were not attached yet, e.g. the dir was evicted and looked up
+again, dquot_alloc_block() only updates i_blocks and charges no quota,
+so the quota usage of the dir's owner is one block less than it should
+be, then fsck.f2fs reports:
 
-to active stable trees.
+[QUOTA WARNING] Usage inconsistent for ID 320062:actual (4096, 1) != expected (0, 1)
 
-This commit fixes a stack-out-of-bounds write in __ip_options_echo()
-triggered when a reused dual-stack AF_INET6 socket keeps the IPv4-mapped
-receive path after reconnecting to a native IPv6 address. The commit
-carries:
+- echo 3 > /proc/sys/vm/drop_caches
+: old_dir is evicted, its dquots are released
+- rename(old_dir/a, old_dir/<200-char name>)
+ - f2fs_lookup
+  - f2fs_iget(old_dir)
+  : old_dir is read again, i_dquot[] are all NULL
+ - vfs_rename
+  - f2fs_rename2
+   - f2fs_rename
+    - f2fs_try_convert_inline_dir(old_dir)
+    : no room for the new name in the inline dentry
+     - f2fs_move_inline_dirents
+      - f2fs_reserve_block
+       - f2fs_reserve_new_blocks
+        - inc_valid_block_count
+         - dquot_reserve_block
+          - __dquot_alloc_space
+          : no dquot attached, only i_blocks is updated
+    - f2fs_dquot_initialize(old_dir)
+    : too late, the dentry block is not charged to the owner
 
-  Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Let's initialize dquots of old_dir, new_dir and new_inode before
+converting the inline dir.
 
-so released stable kernels are affected, and we confirmed the issue is
-reproducible on current stable releases (e.g. 7.3.x). It was not tagged
-with "Cc: stable@vger.kernel.org" when merged.
+Fixes: b06af2aff28b ("f2fs: convert inline_dir early before starting rename")
+Cc: stable@vger.kernel.org
+Signed-off-by: Chao Yu <chao@kernel.org>
+---
+ fs/f2fs/namei.c | 28 ++++++++++++++--------------
+ 1 file changed, 14 insertions(+), 14 deletions(-)
 
-Eric, Jakub, and netdev maintainers: could you please confirm whether
-this commit is suitable for stable inclusion?
-
-Thanks,
-Haoxiang Lin
+diff --git a/fs/f2fs/namei.c b/fs/f2fs/namei.c
+index 4a8170c7572b..be81dc8c15f8 100644
+--- a/fs/f2fs/namei.c
++++ b/fs/f2fs/namei.c
+@@ -1023,6 +1023,20 @@ static int f2fs_rename(const struct mnt_idmap *idmap, struct inode *old_dir,
+ 			F2FS_I(old_inode)->i_projid)))
+ 		return -EXDEV;
+ 
++	err = f2fs_dquot_initialize(old_dir);
++	if (err)
++		return err;
++
++	err = f2fs_dquot_initialize(new_dir);
++	if (err)
++		return err;
++
++	if (new_inode) {
++		err = f2fs_dquot_initialize(new_inode);
++		if (err)
++			return err;
++	}
++
+ 	/*
+ 	 * If new_inode is null, the below renaming flow will
+ 	 * add a link in old_dir which can convert inline_dir.
+@@ -1051,20 +1065,6 @@ static int f2fs_rename(const struct mnt_idmap *idmap, struct inode *old_dir,
+ 			return err;
+ 	}
+ 
+-	err = f2fs_dquot_initialize(old_dir);
+-	if (err)
+-		goto out;
+-
+-	err = f2fs_dquot_initialize(new_dir);
+-	if (err)
+-		goto out;
+-
+-	if (new_inode) {
+-		err = f2fs_dquot_initialize(new_inode);
+-		if (err)
+-			goto out;
+-	}
+-
+ 	err = -ENOENT;
+ 	old_entry = f2fs_find_entry(old_dir, &old_dentry->d_name, &old_block);
+ 	if (!old_entry) {
+-- 
+2.49.0
 
