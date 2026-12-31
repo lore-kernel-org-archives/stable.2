@@ -1,112 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798694320;
-	b=i5TS9QBQk+Ol5TVeeoVYaoDuA0S+vlUCJDRAetlKwpfYCjGBe96vT1FPrVip2O9xQuM5
-	 bD8rsiWIcNtxIyIgcpxOpmncEL6/tHoZIiXBLbir3a38imyxsZ48u3+hoCl6TkiFTeXrO
-	 JspStRvVnGjQSQcMLh/K5ctZG/Cp8uR7JrUyg1b/itwmcaBWQafeMNEJVCbZSyPpe6nWL
-	 XkAx/FtOf6t8UcYT7har0XaSBaQgMQ1GCtPD+/MZX04sQmn3LG9LQfQhbYC4RnyrvMx7w
-	 6W7+SZgPl0d2BTLNs2MNNl/hXluxMHx33qz9gayPjYelLAJ4delgpun00c0hNp79ilg==
+	t=1798694464;
+	b=EUnioGttifzR79kcAFQqykp7Qd4uvKSmMlIJXzQyslZk87m8yooIHAfGDIJJWfllsEig
+	 FQUIcAFKH4aTfcGCNEUDCu6cXEUnepZxK6h/EZJfVDSJ7W+gg6tcWKXUT335mg8Cuh1cp
+	 +qeZNZ0NqErzrG+2vic9yslOKWaQpx22mt5Lxh4jl0f+HZRs/2ZgZd+mKSzElF4g2/iyM
+	 0dVzIn/UXpl5rcUvsO3+SVpie4OlhSNmphyL1aU32Sp7BVj23YdTzKwdQ+eMNMPIi0bPj
+	 cMADSNi82tyOp206aEwxJ3KravQUQ9VRjxh7l9z38Unfi63WI2NgmCObG4S0tsr9xIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798694320;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=FLhJZv/NPDamPRdL3edKDo+voRfxSKKBmZMxvJe7Tjg=;
-	b=P8zLDLy9+vVUP7qSY62jsSG9qpsGkOsX6l2/UflnO5fxPWZuZBEC9MVZGm67zyIXWHzz
-	 toFUV7kdHKbRvuiGN0/tR/a4MVDMVw12I1OOJHj8NXCZVrRPgtiFNlleWt1+JkUBkVpOv
-	 I7mziZOxFa/rS9B0M+0JicWuV1PBWodv9RgS4Ww8aJxS+UtUjVn/wiFfIu9WbOqGTpeVy
-	 9g5eUU0aA5cVnYRSz6OJ3Y4nDt0gPzc1d22bfWBaCW8Dantbi8Swr0ddnQ4HuoB7BaFd9
-	 6flITbgh1Rwo8LQZ/Vbfqb5l0+bO5U8nbQ7AEa1AmIAQ7uHNnsZX/tJ0n2HTpqVmsWQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798694464;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=JWB+9BBsXeyeP2sGPpJyHpToXCG/zaKL5IOS1HfBtpI=;
+	b=MZlUVIhDaVWY9XTNehBISgH33dqB6bGVkoA3a9wx6vbnpIDSD2/e9Id/T4pC+Vswxl4X
+	 6lHeW1HXHg6yRftemjDPwdMAS7ikndYVW8P6OGR9T12s95K/MudLCreX0AdzIWjxO1QWG
+	 rTarKIGyES2IU38teCVvK5o6rsfiQw7WhdUIYa03cnrp3xGehRW3sv8zNninNXBiVaTgO
+	 Lw3b64tqHScOpDII1RNNNk4lpWsoNbwIGYKzaaioYYQOKAJH4PT3R7z43xWk1ORzlkaKG
+	 4Z96bz6Y2LTHRO91KaEYl4Cc6+OnZtFXYVTsqyqAJcagg50YjT9FXV30nPZbT2zBuKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=GqhWivm3;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=OWIVSOFO;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="AT6/bk8y";
+	arc=none smtp.remote-ip=209.85.167.175
+Received: from mail-oi1-f175.google.com (mail-oi1-f175.google.com [209.85.167.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD2D1606A683
-	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 05:18:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD2D1606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83B4B606A31F
+	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 05:21:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83B4B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=GqhWivm3;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=OWIVSOFO
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BV265xx3510829
-	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 05:18:39 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	FLhJZv/NPDamPRdL3edKDo+voRfxSKKBmZMxvJe7Tjg=; b=GqhWivm3r3P3EmWX
-	PeN0XYZrga6hthDiE/65joJO3YbCJzlyzL8Hk910fNEgZ5g4jC3seozn1D4ixBup
-	AVer4lKyeBcRPPx0GH3iY/F3WRPLMx38J9MxUrFLtvgbStURnIH3EGFfuUpgzwMQ
-	nmY+faduNIyUv4KVoDQRQFdJ7BqCjpnbu1rmrr6dpauq2aaPCzd5x+dg86vrYNn7
-	+wS74wHSacIrIBgDAdJrsYk7UC4GEWUDi3ctk+5Xa7aUf69UzNUG0J/M/ihFiUAE
-	FyekD1HbQMnbMLpFWEpz1rCG+04fcOoci4mk5aCA38KYUknyLfy43dgGGgGfJy+8
-	n4sCLw==
-Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jvuayufxh-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 05:18:38 +0000 (GMT)
-Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b9c4f48b8aso9659041a91.1
-        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 21:18:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AT6/bk8y
+Received: by mail-oi1-f175.google.com with SMTP id 5614622812f47-4ed6d69bdfaso4800587b6e.3
+        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 21:21:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798694318; x=1799299118; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FLhJZv/NPDamPRdL3edKDo+voRfxSKKBmZMxvJe7Tjg=;
-        b=OWIVSOFOHa2z8Pjeiz+P7MLWdS4OTZq1R4fdAexcVFd+wae7uCqAxLmtgIAnjKNP6q
-         7662exY6bAWIEnrOuiOy6sWe5VRPxOfKN6d4RANvHG2e5X6HfKnickMP5R1PtE1TvOk7
-         JyncJ7jrzn23UTMqWt55nSP3aVhYoB2+FxfXNYmJ55QVSMCLx6mnESD0TBtF6cFtLr9L
-         v0XLZD8Mmo0kGbp/jYxdrEIkNMeAp3VYF2zDtF/N0pBu4E4bfku/NCSpzl9P/rF7Q7Ew
-         WdK9+eswK9rKvnlf+8Oj7KTwySZpKPCHkziiHeQG6bisG6xg6oJTPPB2ZCSMBDNgkC8p
-         WzJQ==
+        d=gmail.com; s=20260707; t=1798694463; x=1799299263; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=JWB+9BBsXeyeP2sGPpJyHpToXCG/zaKL5IOS1HfBtpI=;
+        b=AT6/bk8yEIg82bRMtcv6gzUNhg2maR12/f/hry7Zffdsol1pB5fEh8yU6GBbWLo8nr
+         1Uk9qShXYIkrxnNlPVgzoVkIgnMOtp8IpYwt5C2Zw8C5n4A/RRmh5M3nsJBsJch4ahW/
+         tueuY2Ya6QKxq+GCZb5A70hF6kexxWaE1koLaPh4vDwEAhZ24a+IhbiC7NdGlb3Q5ISR
+         LkFdlrCu7gkeUwO0k0aHedvJ+4h9cV6GhObvg5jOg5EPnoITTgf5q4IRVdrtwmXW/451
+         EDwcENhdEDdO4LY9t+cn3vO68pTKecdpFwxFJhiA1DhD8Zqix/QVRbOZ/TZCR4u/kNJV
+         Dfaw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798694318; x=1799299118;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=FLhJZv/NPDamPRdL3edKDo+voRfxSKKBmZMxvJe7Tjg=;
-        b=YngcI3pcxvJx4vfAvsCaixBox+2O/Fl3T0l9yI10RJSUGICrk6hDlhBvYeGETF+gRq
-         Hf2CYt0l3cFB2X95ssO8o9MGJZcaeNt3pfZNpihwvUYP88XINDY/QqixtDlKs5UBZjh+
-         gW0akdiSy7jnoG7zHm2yKDrdQ0N+KVSfjlHTg0SyJTDDFrpG0gpsCS6DPGYCdWiHxHPn
-         biVrVCZizoO1qWn12oQbar6ifd5NpuZ2Ccs3S7i7JSViXWQQLV/dJMXl2QDTFHatdVZ2
-         +V9v8EQjx/QeuzEgHwYLiBSvKnyosWVd7tmLSgRxID/xoFeFXm+lWT8VUSXhmZFeb9et
-         dA7g==
-X-Forwarded-Encrypted: i=1; AL+hErGaEbGzTMonHN8Qw4D0hwK0u/pLqwpM2uI4aZficZ9DpU+cn+lhC8zHOtvsuOIsqjS1qQznCLA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHfJrQVcAUla7AZajmK7xa+ECdc0/I7Kh8DRGtf3ZdGBGXfSJkp
-	OMnseREtkXU0Z1O5/MXkPOGaf7obplFzQ1XQc6fTDx0ZkKELyhqy1ve8TkRMwauJdoHw4CC4OvP
-	ninfZRnqDHwLw6+2G9K330MC9mSWMrTLDFv/1K2YKlVfYn7wbTze58W6hABM=
-X-Gm-Gg: AZFdTZdTG1ldWZzY3aS4rlBX3yX8FzeLWrNYksuhN8yMWD/dLTqHBHKz0GrVDcS2q3o
-	CsiXhIQL+I6/baK5wCV+9tFq+vi0hTDwRoo7P7erFkHMeihijCAX+zSL1agSgR2SLYbVZaUKpYr
-	baR5ztlV0B+rDQX5jdM5EXrfysNyZOpZnKPndyqU3+rWGokBfjmYwYpEhkl4TiYeEe2mztzZrTg
-	3pUCe+kh4M0ngsKt1jRrVdc6PtuFIt/RJYx0RNEIoV8NbNvDyIVcdvZsESvmN5t4J1kkWG1t+jj
-	cZUXkalFQSH7jmasWakSGfCNmb1Uk1tyTs0nk/2cxU8jPw6m3uwDzREWw3/TdOy8KQil1L1Lmi1
-	xVEQS0eKAlACTcaPl5E54cyz80fpXh1mqrX0lg9UBDAumRLaIrXO/GU7zekTRch2SkP6k3fi9LS
-	Sb5bzLT+s2jAssyi8COaHPDFY4Rhg=
-X-Received: by 2002:a17:90a:e70d:b0:3b9:4926:7df2 with SMTP id 98e67ed59e1d1-3bbbb6b57ccmr25834938a91.31.1798694318247;
-        Wed, 30 Dec 2026 21:18:38 -0800 (PST)
-X-Received: by 2002:a17:90a:e70d:b0:3b9:4926:7df2 with SMTP id 98e67ed59e1d1-3bbbb6b57ccmr25834919a91.31.1798694317756;
-        Wed, 30 Dec 2026 21:18:37 -0800 (PST)
-Received: from [192.168.43.245] ([49.42.48.88])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bcbda8ac21sm6874371a91.1.2026.12.30.21.18.31
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 30 Dec 2026 21:18:37 -0800 (PST)
-Message-ID: <0f405033-614a-4d17-80da-76f270165080@oss.qualcomm.com>
-Date: Thu, 31 Dec 2026 10:48:28 +0530
+        d=1e100.net; s=20260707; t=1798694463; x=1799299263;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=JWB+9BBsXeyeP2sGPpJyHpToXCG/zaKL5IOS1HfBtpI=;
+        b=y2Yw+Eq1aBOBmT4ao8c6pwdGQ22ZwChH1aoxe9rCLMHdrfFtJmElKV4BMCgEj9Ljbu
+         /a73Wpbaji0iyN90PiMWH5RyXa49PiIlYMspYNmTUEYqLN6ai3C+JnT5OeZdQKSNh250
+         JP25c1OgspxBSmgU2+ZxEiAxQFnVLOi42O09QsPNVhaAhqfNXtBkNPVFKkm+V1FfoJa2
+         66X4FR3yHg3VXKScoI4XCP2xFREFD1F8YZ51MY1B7RFyXRK++GgPWJBqJEjtEGyV4xIq
+         9fecir83vGnOhL8DogchmOKjr4y8Wjb5oDRdFo1IIvUKty0rIIjBTFFGXTQ/4ihTpWyg
+         rXgg==
+X-Gm-Message-State: AB4q+uF28gTjg6rNKvHjZINx8VY+TRVMguX9us6aNasGiyNGG5Fk0UAG
+	/jy9a09uIMs1dQYNNj5D0uwE5vEyZ4oIGmRul1djLKFHLwWajYvgkuJFYifI/xPZCDs=
+X-Gm-Gg: AZFdTZdK8eJhKekNNor89LHgu26ON2ynIQV1VfbaFHBiKcLPrUcCcg6C/sgFzm9T4xx
+	FPo3wGdu1oofCuRh+hhudmSHV2lFS050TKEpg1mB618Jwrog0tnMhq+sxv5Ppl9Zpscpfu3oeBL
+	llmAMTYwslfue5U381co94tcuWcmo6gfylMa5jTN4K9iNupmwk4ho0rKKHrH4XCIsmUhghP/x/L
+	Srm2PRqsfSo6ZIieIaYanij33SnHt+ph9aHq1KfLMr3F5wcr5mR8bdxXXkaZt9MCcT41OexiCcn
+	YyoFwJnQXwmYceLnTb33fwUV2FNBbW2DR+synKWJkhbVa6YP6YS49iXylaoqmYDgPxQBKB05sfQ
+	If6CAyX6BZTy+1NLphkJzeeFI8nJiuGqwo4GnVZRHW+DDAK+YIEIGfGq3de/D3G+1bdgYb5U9Ew
+	DiGGSp/BSrqwePVPM4vGVRDIlbSq+CbBGP6gWtssBekXEa0+JeNT3YpC+nHfh4yP20gP+FhKTSo
+	jWoJKaU6PlNLkjhrAeRJH/5Psvyo/1P/6Io4NVNsSAUJub1M3OpN1UVldLta2z9iv1mckBn8pge
+	NOTXczbe8bnUkUpsDBZrt/mVzbgmz7F9ymG//U0x3EEnVweP/6OagxzjRVz53dcNrPPg37mVLT+
+	PiRKMWvGPl25c44RhAwx2N8dSLPyyamtqsiod3zSSBdtUmAwYfcNQ9pExfGLpbxtRh/zqUK2Apb
+	Bdo+58OOTmZ+0FC/It5ye2uJlkpwCkPref7Urjbg==
+X-Received: by 2002:a05:6808:6717:b0:595:4ecc:eba7 with SMTP id 5614622812f47-5954eccec09mr8691912b6e.38.1798694463351;
+        Wed, 30 Dec 2026 21:21:03 -0800 (PST)
+Received: from fedora-laptop ([172.245.82.59])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-58566e0f697sm25037262b6e.15.2026.12.30.21.21.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 21:21:02 -0800 (PST)
+Date: Thu, 31 Dec 2026 13:20:57 +0800
+From: Ming Lei <tom.leiming@gmail.com>
+To: Sasha Levin <sashal@kernel.org>
+Cc: stable@vger.kernel.org, Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jens Axboe <axboe@kernel.dk>, linux-block@vger.kernel.org
+Subject: Re: [7.4.y, 7.3.y] Please pick three ublk fixes
+Message-ID: <azXmOcycW3JSU2IY@fedora-laptop>
+References: <20261229021343.391232-1-tom.leiming@gmail.com>
+ <2026-12-30-1-daily-reply-0006@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -116,93 +98,133 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] iommu/dma: Only restore the scatterlist entries that were
- prepared
-To: Leon Romanovsky <leon@kernel.org>
-Cc: robin.murphy@arm.com, joro@8bytes.org, will@kernel.org,
-        Sibi Sankar <sibi.sankar@oss.qualcomm.com>, logang@deltatee.com,
-        krzysztof.karas@intel.com, sebastian.brzezinka@intel.com,
-        joerg.roedel@amd.com, iommu@lists.linux.dev, stable@vger.kernel.org
-References: <20261224064103.3521954-1-gopikrishna.garmidi@oss.qualcomm.com>
- <20261228162338.GA20225@unreal>
-Content-Language: en-US
-From: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
-In-Reply-To: <20261228162338.GA20225@unreal>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMxMDAyMCBTYWx0ZWRfX45eLp7rKKa1s
- Wqe3Uq7/NUmGsMFH9u8Rkvz8FYeFyLeny7QeYs6wkVWQIHL91o2b44YypvNizl8bo8dzxcn4h0C
- 0jccS/x23fuqtlIoZONm09+8uJgTKX0=
-X-Authority-Analysis: v=2.4 cv=cMx1IVeN c=1 sm=1 tr=0 ts=6b35e5ae cx=c_pps
- a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=BUIeSPa7+PbLi0adTp+T6g==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=iDdGaAKOy-2pGSrsxcUA:9 a=QEXdDO2ut3YA:10
- a=uKXjsCUrEbL0IQVhDsJ9:22
-X-Proofpoint-GUID: Gm17B8h_kXB2OoYsPmuT_7U5dOM5PIwW
-X-Proofpoint-ORIG-GUID: Gm17B8h_kXB2OoYsPmuT_7U5dOM5PIwW
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMxMDAyMCBTYWx0ZWRfX47igOCm37Kj0
- MZrGwLV/WhaT6FcWLvmyQxNvrVILCMODoXyhjAtbSAocr7/EI+zZCywUhAtFSFObTRAZAgrlyT5
- Sm2nKhSfhME6DmGR8195BXWcHQmFnP7XWAlJoESSh87YlIKbGyiMMAlb+u3v1tqB5ou1KaTlzsI
- ykmNHvvmTPZqUQ74xk4LRYjlXSHTJNKBs+50SAtI0d3hZ8MfvYLX1C+7p3TGQrHMlETPqZG/D5D
- zirR8woDT6uRGVYydLUfXhJ5NUK16MkmvflC+3FojhKszd8ajCf2KLT3Oaow6JpMqo5X3sfUAeu
- X4h5EENem2zc3UH6CSudpGFXsoCnS6PwNm6PnVbSBQWyEOe8adR3WOHQheLfhypAo62pdU1Sk8k
- dLGlEDuINixluNmdYiyh+8NovPzXXRIBaCmSWsbDq472PPk3ef5KcveV2MXm5xk18fbu1YrvSBl
- o+LglLHn8Sff1PMJqMg==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-31_01,2026-12-30_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 bulkscore=0 priorityscore=1501 clxscore=1015 adultscore=0
- malwarescore=0 phishscore=0 lowpriorityscore=0 suspectscore=0 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612310020
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <2026-12-30-1-daily-reply-0006@kernel.org>
 
+Hi Sasha,
 
-
-On 12/28/2026 9:53 PM, Leon Romanovsky wrote:
-> On Wed, Dec 23, 2026 at 10:41:03PM -0800, Gopikrishna Garmidi wrote:
->> iommu_dma_map_sg() stashes the IOVA offset and length of each entry in
->> its DMA fields and adjusts offset and length in a first pass. When that
->> pass fails part way (P2PDMA not supported, or a length overflow),
->> __invalidate_sg() is still run over all nents entries, and it adds
->> sg_dma_address() back to s->offset and replaces s->length with
->> sg_dma_len() for every one of them.
->>
->> Entries the pass never reached still hold whatever the caller left in
->> their DMA fields. For a list that was mapped and unmapped before, that
->> is the old IOVA and length, so the caller gets back a list with
->> corrupted offsets and lengths.
->>
->> Restore only the entries that were modified.
->>
->> Fixes: 30280eee2db1 ("iommu/dma: support PCI P2PDMA pages in dma-iommu map_sg")
->> Fixes: 1c8f6308e557 ("iommu/dma: Catch scatterlist length overflows")
->> Cc: stable@vger.kernel.org
->> Signed-off-by: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
->> ---
->> Found by reading the code with the help of an LLM.
+On Wed, Dec 30, 2026 at 03:44:38PM -0500, Sasha Levin wrote:
+> On Tue, Dec 29, 2026 at 10:13:43AM +0800, Ming Lei wrote:
+> > Please pick these mainline commits, in the order given.
 > 
-> It is overly optimistic to expect some entries to remain valid after mapping
-> part of an SG fails. iommu_dma_map_sg() is called by dma_map_sg_attrs(),
-> which returns 0 for nents, the number of valid entries. Callers can no
-> longer do anything with this SG.
+> Queued the two for 7.4 and the three for 7.3, thanks.
 > 
+> > I will send the 6.18.y backports after that.
+> 
+> Your 6.12.y series waits for those: 6.18 still lacks seven of its 15
+> commits. Could you also send a v2 of it that looks at these?
 
-Thanks for the review.
+Thanks! I checked both trees again for missing ublk fixes. Could you also
+pick the following mainline commits, in the order given, on top of the
+ones you queued?
 
-Agreed that the SG can't be used for DMA after a failure. The concern
-here is the CPU view (page, offset, length). The caller still owns the
-list, and some drivers, sh_mmcif for example, fall back to PIO on it
-when dma_map_sg() returns 0. For entries the first pass never reached,
-__invalidate_sg() can rewrite offset and length from stale DMA fields.
+For 7.4.y:
 
-This was found by reading the code; I have no reproducer and don't know
-of an in-tree caller that hits it. If you think it is worth changing, v2
-restores only the prepared entries and still invalidates the DMA fields
-of all nents entries.
+  b79225a8965f80b448dcdd236da2e1ca0690238e
+  ("ublk: cancel commits arriving after the quiesce scan")
 
-Thanks,
-Gopikrishna
+  fe48d1a8408ebc48459c864597533d7841818507
+  ("ublk: fail READ/WRITE if the result from the server is invalid")
 
+  2dd900656b484f73117d7dd56e67f5ab7ca2f100
+  ("ublk: don't complete a short request in full")
+
+  b5c19891e3117809460b16a82a2bbc9518d8ac53
+  ("ublk: fail a short zone append")
+
+  4fb9a1b3c51d390d76ddcddf175a48d4423db883
+  ("ublk: set BLK_MQ_F_STACKING on tag_set")
+
+  f0d3edf210feb89bd99a8c27e64fb0e1a73ae1de
+  ("ublk: prevent starting a device after deletion begins")
+
+  f8d8fbc25e945a5aa4aaeabe828fd28fbe86b4f7
+  ("ublk: don't complete requests with BLK_STS_AGAIN")
+
+  6ba9f090d5376e523a39e37ea00b20d01fbc7f16
+  ("ublk: pin ublk char device over the quiesce cancel")
+
+  7ab0a7ed643108f55682a9e60eb50a7b8c8e2d9e
+  ("ublk: let the cancel helpers take a drained flag")
+
+  86ca8cabfa5ec5a0ec44d7f2d8ca8d6d0c2bf23c
+  ("ublk: drain the requests owned by ublk server before quiesce cancels")
+
+  ad78e89530c1569bea8004a43c31213f9125351d
+  ("ublk: clear UBLK_F_NEED_GET_DATA for shmem zero copy")
+
+For 7.3.y:
+
+  812485c8ff2609489b164415befc7189965e1b38
+  ("ublk: drop the device reference outside ublk_ctl_mutex in DEL_DEV")
+
+  8067050e7226844fb32062b5cea947e5897d3d7e
+  ("ublk: don't take ublk_ctl_mutex in DEL_DEV")
+
+  b79225a8965f80b448dcdd236da2e1ca0690238e
+  ("ublk: cancel commits arriving after the quiesce scan")
+
+  fe48d1a8408ebc48459c864597533d7841818507
+  ("ublk: fail READ/WRITE if the result from the server is invalid")
+
+  2dd900656b484f73117d7dd56e67f5ab7ca2f100
+  ("ublk: don't complete a short request in full")
+
+  b5c19891e3117809460b16a82a2bbc9518d8ac53
+  ("ublk: fail a short zone append")
+
+  f0d3edf210feb89bd99a8c27e64fb0e1a73ae1de
+  ("ublk: prevent starting a device after deletion begins")
+
+  f8d8fbc25e945a5aa4aaeabe828fd28fbe86b4f7
+  ("ublk: don't complete requests with BLK_STS_AGAIN")
+
+  6ba9f090d5376e523a39e37ea00b20d01fbc7f16
+  ("ublk: pin ublk char device over the quiesce cancel")
+
+  7ab0a7ed643108f55682a9e60eb50a7b8c8e2d9e
+  ("ublk: let the cancel helpers take a drained flag")
+
+  86ca8cabfa5ec5a0ec44d7f2d8ca8d6d0c2bf23c
+  ("ublk: drain the requests owned by ublk server before quiesce cancels")
+
+  ad78e89530c1569bea8004a43c31213f9125351d
+  ("ublk: clear UBLK_F_NEED_GET_DATA for shmem zero copy")
+
+They all cherry-pick without conflicts or changes; b79225a8965f needs a
+3-way merge on top of the queued commits. Every 7.3.y commit is either
+in 7.4 already or in the 7.4.y list above.
+
+Two are preparation patches:
+
+- 7ab0a7ed6431 is needed by 86ca8cabfa5e
+- 812485c8ff26 is needed by 8067050e7226 (7.3.y only, 7.4 has both)
+
+I tested 7.4 and 7.3.11 with these and the queued commits applied, with
+KASAN, lockdep and UBSAN enabled. The mainline ublk selftests pass on
+both, without kernel warnings; only test_integrity_02 was skipped, my fio
+is too old for it. For each fix, a selftest or a reproducer fails without
+it and passes with it.
+
+4fb9a1b3c51d ("ublk: set BLK_MQ_F_STACKING on tag_set") is needed in
+7.3.y too, but doesn't apply cleanly there. I will send a backport.
+
+> 
+> - 03/15 has the same !(issue_flags & IO_URING_F_TASK_DEAD) check as the
+>   copy of 845db023a8ae ("ublk: don't issue uring_cmd from fallback task work")
+>   that I took off 6.12 on December 25. On 6.12 the flag is also set when
+>   the ring is being closed, so a punted FETCH from the right task gets
+>   cancelled. If that leaves ubq->ubq_daemon NULL,
+>   ublk_uring_cmd_cancel_fn() warns and returns without cancelling the
+>   queue's other commands. This is from reading the code.
+> 
+> - sashiko's findings on 10/15, 11/15 and 12/15 [1].
+
+I will look at your comments and sashiko findings on the 6.12.y series separately,
+after the 6.18.y backports.
+
+
+
+Thanks, 
+Ming
