@@ -1,98 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.62.65
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798697093;
-	b=zs6tp3CLFOvSt1h7dW6Y1OW57eC7k+sJrMTuMebIT+hbGliUrFQJjA/8f8EtjcrDQLtC
-	 3baAMVRSkZVRBPJTES+fdDoB/cWhrU2rAgeZEWtCunO4V3LCzoJsNxUApQ1DtKF27fZqP
-	 tS3U0uwaojvG0WkbIRCx1Yqsgbc+xHgK/2t1DzdyU/VBPhoI00WrCEUpBUK2TQR7lqflK
-	 DqTbnqsUeOpaUhJgFPbhHjA2N8D+8lNawzNGur0ES/DJKVtPbmVrjCmRPL74R6gJiI/rq
-	 miRA8O3x1h4bqveSTV7fN+NGxxib3KV86fnPQgDFUlFfsDOnXR5gBaz4f4EGSlBV4zw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798697093;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-ID:References:In-Reply-To:To:CC:
-	 X-Mailer:X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=PzUmNLSdO/+Y5iF/3bXG7uk0xxC9wdYY+pWjDCQ+D3c=;
-	b=khWbEock/bcE88ffkDsarSL+4I1QnK1HZD5Nxx586bkSrkszeVAW7rRBLLoAWbK5efiM
-	 bLkMfJZZzn4TvtgxmZFPvvnjNXP7/qJn/1UeOVql9Ua53BYDuFpiB8MoC74mGQ6B2X0CD
-	 T1kx0XgiP727opMtTWba923zNzjgdZ35ZXAZpLndeuCP1qUB2lcc46rkzesNC7x4DMds4
-	 phGyY7kkYNGd70VBifqyDzaiCxT382VzQRBSXFutavsA+kDlvjDqci1gqtHU6E6lpURjK
-	 Pk3yMotui12xPWFaerQT6OT0WQpzgv0jV4B6l8GAwzvyHfBr4XQ2i0Szh+TYqEZuJlg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b="UIVC/O+S";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.62.65
-Received: from DM5PR21CU001.outbound.protection.outlook.com (mail-centralusazon11011065.outbound.protection.outlook.com [52.101.62.65])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798697435;
+	b=TjA24pm7M7svfEAOQIpRHq2A+yf2wON0uOnJxUmlgk9gus1UKf5nQG+YwMKvsQVEMIt7
+	 cWOqm3blmYyNVUlClIOxktrXIMhs/aDrpGa9Jw4eJdRYD28v3IcPVBGgIkQ9CjTf4wwTf
+	 BOHJLtToWkyXWXvN+rs+U0A6P6TK5urps8nZeDxY3lRUgZ2ZosCXm5DpObYGmGRTiUq2U
+	 a7pfvb6/3kVde64SmuSQkAS5BGiIaaZzZgyEbs5iGthGlDycyE/Ao2QmLfKyasSEyf2cm
+	 asUIzeKdlCPqOhxUdWGWmPDGXFiKKZyu7IeopMTdTkyIWG1LlC/EIbAFQxlH6pTcjrw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798697435;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
+	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=gzPYon+Zg9LoX75my7Tjmb3pXsmYu/TYIcZdrPzL204=;
+	b=CPmNda6LAchwIE8TssHXZWxc1iPT1b+45ILkNdI+iNiQIqHJzRWetqx2twS/cj+RIiNt
+	 s1ebE8VhwtYqHTs7fufjIReciqYVFo0dswX78nTLpVEwz8Wx0oOU2EYV0yTBpsSj4LJai
+	 GBGFR6u9mDrnvJNqUaGvoX7lfwG0/lrgDGTm+qnIAq8PxAJOFblLf/UfrFY23LpmCmNWJ
+	 g8qOHHLNwgN7xw2+g3h1HyWKTo0VT30eGULlMSNNPnw44hcvH9LoaWnNRuKpg0cvz66pK
+	 CZTK3pC/WQhhnpPrSIhdcmmwXkfOVzK4QPlh43XuTI8uAJ6KvEoEhfs3knhZloFMHoA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 524E1606A31F;
-	Thu, 31 Dec 2026 06:04:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 524E1606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=UIVC/O+S
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=NLwOkxIviQaq72XY4VNWP9espfOzVEiN0eDrym8/s/Ya/ZlyaMxFkFSUreOb0L2bhmDk11X0BiwWp5vub1iq3bTOgjXQHcsJK/cya/gZfym0lqTaDPlIO0t/4PBPan01NO+X2FO2aVyuMeUUbhFxcFvkZptA7ORnC1fT9IgBi7X0gK70e9ZGNHZV+aUuUOLXwJDWHW0eqA9tE9uJRtalknjfFZ5WRUABN2fGtE5N8tmhMboJw2SxcfRQgy6bjzBPKqs7hMX7RL67UgTosyoACVO8uFFbxCCu9UFZJbAhh8Z1ayrb0erm+zj6dyy0y0R/wvDwSrtRFgcQgZ3ahfHS5Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=PzUmNLSdO/+Y5iF/3bXG7uk0xxC9wdYY+pWjDCQ+D3c=;
- b=qUJH5cGBeAtvmEY/k5FH+rvqLs0QO5r4uKLDDJXCFX0lr9R8vzRZfIZTFI2TuL/kwREPW9Xb9Qm1NK0HurS+s/lIDNdoXdcpHeTdkM7Yi7JvPT3lk+fIyv0p18VyrsQse6uk4jfUEuwj2OLsaRb/zrPh7F+1MestnGXwU4zKGxA9R4NQMYGEt2v/1zfPfDtsOXXGHCzH0Lt8s49JqjXmaLkqHkdnEtegCsEh3I176j05S/BSO06YpswZHSxGLxZZBdKz1LRWvXUTxj1VRjGjOR+obasyedA/5h7KGZUTQh+L9N3CWJSOHn1uhvI6XfkBr8SH9Potcc/OrSi1LF2GCw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=nxp.com smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=PzUmNLSdO/+Y5iF/3bXG7uk0xxC9wdYY+pWjDCQ+D3c=;
- b=UIVC/O+SiRMZ7VbOwTJ08I3tEgJFhOgdBxHUsl3XwCvvYDSxwyTzs2USKqUl6JDS8LkrQR2fGMHxT+Ozz5dr7dFybUpOu4vr3t1hExIUi4fgNpkHA9jsPnYO3GDAu0mElRUUQbb+Ax5bggHwO5iOiUMbKKb0YlQERTfFW0zXgcM=
-Received: from BN9PR03CA0145.namprd03.prod.outlook.com (2603:10b6:408:fe::30)
- by CH8PR12MB9839.namprd12.prod.outlook.com (2603:10b6:610:274::20) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.9; Thu, 31 Dec
- 2026 06:04:17 +0000
-Received: from BN3PEPF00022BD8.namprd03.prod.outlook.com
- (2603:10b6:408:fe:cafe::11) by BN9PR03CA0145.outlook.office365.com
- (2603:10b6:408:fe::30) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.779.8 via Frontend Transport; Thu, 31
- Dec 2026 06:04:17 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
-Received: from satlexmb10.amd.com (165.204.84.17) by
- BN3PEPF00022BD8.mail.protection.outlook.com (10.167.248.104) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.779.9 via Frontend Transport; Thu, 31 Dec 2026 06:04:17 +0000
-Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb10.amd.com
- (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 31 Dec
- 2026 00:04:13 -0600
-Received: from xhdshubhraj40.xilinx.com (10.180.168.240) by Satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Thu, 31 Dec 2026 00:04:11 -0600
-From: Shubham Patil <shubhamsanjay.patil@amd.com>
-Date: Thu, 31 Dec 2026 11:34:04 +0530
-Subject: [PATCH v2 1/2] i3c: dw: abort transfers on out-of-range response
- TIDs
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 519B5606A31F;
+	Thu, 31 Dec 2026 06:10:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 519B5606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: de75be3204e011f29a56ed5b684f684d-20261231
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:2a7c4017-8167-4bb7-8778-00ce542b5a8f,IP:0,U
+	RL:25,TC:0,Content:-25,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACT
+	ION:release,TS:25
+X-CID-META: VersionHash:7db8b62,CLOUDID:e4b4168ef3c4029730250dc3e457381b,BulkI
+	D:nil,BulkQuantity:0,SF:81|82|102|865|898,TC:nil,Content:0|15|50|99,EDM:5,
+	IP:nil,URL:99|85|11|1,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,
+	OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_ULN
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: de75be3204e011f29a56ed5b684f684d-20261231
+X-User: liupeng01@kylinos.cn
+Received: from t14 [(10.44.16.150)] by mailgw.kylinos.cn
+	(envelope-from <liupeng01@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 1875389874; Thu, 31 Dec 2026 14:10:25 +0800
+From: liupeng <liupeng01@kylinos.cn>
+To: lyude.paul@maintainer.cc,
+	dakr@kernel.org
+Cc: maarten.lankhorst@linux.intel.com,
+	mripard@kernel.org,
+	tzimmermann@suse.de,
+	airlied@gmail.com,
+	simona@ffwll.ch,
+	dri-devel@lists.freedesktop.org,
+	nouveau@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	liupeng <liupeng01@kylinos.cn>
+Subject: [PATCH v2] drm/nouveau/disp: use trained link config for DP SST watermarks
+Date: Thu, 31 Dec 2026 14:10:22 +0800
+Message-ID: <20261231061022.29343-1-liupeng01@kylinos.cn>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261231030750.17890-1-liupeng01@kylinos.cn>
+References: <20261231030750.17890-1-liupeng01@kylinos.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -102,76 +78,121 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261231-msft_tid_crash-v2-1-4c8d21d81b7d@amd.com>
-References: <20261231-msft_tid_crash-v2-0-4c8d21d81b7d@amd.com>
-In-Reply-To: <20261231-msft_tid_crash-v2-0-4c8d21d81b7d@amd.com>
-To: Alexandre Belloni <alexandre.belloni@bootlin.com>, Frank Li
-	<Frank.Li@nxp.com>
-CC: <linux-i3c@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
-	<stable@vger.kernel.org>, Maoyi Xie <maoyixie.tju@gmail.com>,
-	<meaganlloyd@linux.microsoft.com>, <git@amd.com>, Shubham Patil
-	<shubhamsanjay.patil@amd.com>
-X-Mailer: b4 0.14.2
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN3PEPF00022BD8:EE_|CH8PR12MB9839:EE_
-X-MS-Office365-Filtering-Correlation-Id: 32c164a6-36b1-41b5-7abb-08df6703e756
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|36860700016|376014|261223233116899003|82310400026|1800799024|22082099003|18002099003|10067099003|261026140227099003|261021121427099003|261022105027099003|261021123027099003|261009220027099003|261009223327099003|261009223027099003|261009221727099003|261009221227099003|261028144727099003|261102123227099003|56012099006|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	k70BuslPtzzzJmdeMMLHSdkaWCWBCBKrJAn7CFtlsV0jSZ1H0Mvxdk5WjREr1T209K8akic4nPHMXGoGtFKX6xIvqC2kH/Wk+G4DBRBjfLxkhzwEfy+vlNjY1UoeZUsq/n0df8On8nVveXdWAjCycSGCVdonx2j0E1SBsXB7IRyG474D9K/CwPtNGIQmIPpRiPHyjtISESB4a087HWfAWRYZoVKgDI653QgSB3kuM5Q0gDQHn6hedWSHcE+iZBYENtlJo1xcvae3rqRodmirWYS/aY7TqQIYq7eh5+bDpqXck2Sr/+3d4dOh9SEWJKtRVTO//UZp2uQT1Lz1mkTZjcU2iE380iqW6kUMQrwH0acU/tjZv7CIDE+w1QS6L27q+uaXkXhm81JTYHifqxBcwUL53xIoDrGNdIggRncRYQwEDnZOfC5r0dhM4qOwJHSKYBd3E6JqB+NMEf+jjF1TS7dPlHHv4rnqr3Sq36/MPv9J45ivhwI5VvcrnxIpdlOBuwcMZ5h/ebxSJzrq9S4tSQooFP/uJSysTy2BFr7jzx6MUbMY9GcV/A7W5Pe1fFhPAFskE/HqaPYefSuDhm894wkxunOBvgF9mmhbB5D9swizYFf4vFRTKUrpIk0jN1DFxW7WVX+SZL3oO9ldqLMF/GNgQRtsFJfoN+uLkjHCbDbzUjMJSbO7Zy5WumlxpxHqUXsKwF38R0zl1T1RGUH7Eg==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(36860700016)(376014)(261223233116899003)(82310400026)(1800799024)(22082099003)(18002099003)(10067099003)(261026140227099003)(261021121427099003)(261022105027099003)(261021123027099003)(261009220027099003)(261009223327099003)(261009223027099003)(261009221727099003)(261009221227099003)(261028144727099003)(261102123227099003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	Ve9FqTdHg/1mz/hPbQdv0SO5gmJkA2EQtJINWya470ry710vkuw142eXwfqLPb7lljdhB8oGbMQy3buwPC6BSv25bb7OvZXPtNSDMENc45ZalUX55mydG6pHCoKM01/UrEp7A/rAAXLqRfBDJUda7XMKhTpH3Zcap90EGY0SawGMR0PRlPoJ4ThS2aLLybq7nWKfqtBoaNJ1YGFFzAsqJ9Ti2Th65HM5NSeU2+J+Xok9NScgvhrPmfH28uKX38khPSLse0qaKBRJB5Lbxklb0+/hBKpqEFBY7oofLL4POOvI20CupOWe3M+NyT88JE9rHHaNWu1K8hRasACAkm2hcBgsO+jxVg0clLKJxgVizybTYbUWl4PXvUO4+whb8xlUN83KPPHbruwCPiHCSqbcc0rjtzb/h3+Xp5RUT9yVGyMS79buLU0nvT0t/wCBSZbp
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 31 Dec 2026 06:04:17.3255
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 32c164a6-36b1-41b5-7abb-08df6703e756
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb10.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	BN3PEPF00022BD8.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH8PR12MB9839
+Content-Transfer-Encoding: 8bit
 
-When a response has a TID outside the current transfer's command
-array, dw_i3c_master_end_xfer_locked() skips the response. If the
-response carries data, its payload remains at the head of the RX FIFO.
-A later valid response in the same batch can then read those bytes
-before the error path resets the FIFO.
+nv50_sor_atomic_enable() trains the DP link with nouveau_dp_train() and
+then calls nv50_sor_dp_watermark_sst(), which computes the watermark and
+the HBlank/VBlank symbol counts for nvif_outp_dp_sst().  Those values
+describe the link that carries the stream, so they must be derived from
+the configuration training selected in outp->dp.lt.
 
-Stop processing the response queue when an out-of-range TID is found.
-The existing error path resets the RX FIFO and response queue before
-starting the next transfer.
+The function uses outp->dp.link_bw and outp->dp.link_nr instead, which
+nouveau_dp_probe_dpcd() fills from the sink's DPCD MAX_LINK_RATE and
+MAX_LANE_COUNT.  When training falls back to a lower rate or lane count,
+for example with a marginal cable or an adapter, the calculation is
+sized for a link that does not exist: for 1920x1080@60 10bpc the
+function produces hblanksym 1449 and vblanksym 10241 for 4x810000, but
+960 and 6823 for 4x540000.
 
-Fixes: c117307d6000 ("i3c: dw: check the response TID against the command count")
+The nvkm supervisor already computes the same quantities from the
+trained ior->dp values; the GSP-RM path added in commit 9e9944449023
+("drm/nouveau/disp/r535: initial support") is the one using the
+advertised maximum.  Use dp.lt here as well.  No extra zero check is
+needed: the mode-fits-link test below already returns false for a zero
+dp.lt, and a failed training leaves dp.lt at the last attempted
+combination, like ior->dp in the supervisor.
+
+Measured on a TU116 (GSP-RM 570.144, 7.3.11) with drm.debug=0x106:
+
+  Lenovo T2214sA  DP->VGA  2x270000  1080p60         22 / 266 / 3642
+  Samsung G7      DP1.2    4x540000  1080p120 10bpc  25 / 473 / 3405
+  Samsung G7      DP1.4    4x810000  1080p60 10bpc   22 / 1449 / 10241
+
+The fallback path was exercised with a test-only change (not part of
+this patch) that skips the highest rate when the next lower rate still
+satisfies the mode: 1920x1080@60 10bpc advertised 4x810000 and trained
+at 4x540000 changed from 22/1449/10241 to 22/960/6823, and
+1920x1080@120 10bpc trained at 4x540000 changed from 24/715/5114 to
+25/473/3405.
+
+An AI coding assistant (OpenAI Codex) was used for the code analysis
+and to draft this changelog.  The submitter reviewed the change, ran the
+builds and measurements above, and is responsible for the submission.
+
+Fixes: 9e9944449023 ("drm/nouveau/disp/r535: initial support")
 Cc: stable@vger.kernel.org
-Signed-off-by: Shubham Patil <shubhamsanjay.patil@amd.com>
+Signed-off-by: liupeng <liupeng01@kylinos.cn>
 ---
- drivers/i3c/master/dw-i3c-master.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+v1 -> v2: drop the redundant zero check on dp.lt.bw/dp.lt.nr (the
+mode-fits-link test below already covers it, and a failed training
+leaves dp.lt set anyway).  Noted by Sashiko.
+---
+ drivers/gpu/drm/nouveau/dispnv50/disp.c | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/i3c/master/dw-i3c-master.c b/drivers/i3c/master/dw-i3c-master.c
-index 9e65268948af797134bd3e2b7f0f6c2183131af8..3904e7824efd29240d8fa3b0ca2296cea400c8f3 100644
---- a/drivers/i3c/master/dw-i3c-master.c
-+++ b/drivers/i3c/master/dw-i3c-master.c
-@@ -491,7 +491,7 @@ static void dw_i3c_master_end_xfer_locked(struct dw_i3c_master *master, u32 isr)
- 					    "response tid=%u, ncmds=%u\n",
- 					    tid, xfer->ncmds);
- 			ret = -EIO;
--			continue;
-+			break;
- 		}
+diff --git a/drivers/gpu/drm/nouveau/dispnv50/disp.c b/drivers/gpu/drm/nouveau/dispnv50/disp.c
+index 9966c02ffecc..c22422fdf75b 100644
+--- a/drivers/gpu/drm/nouveau/dispnv50/disp.c
++++ b/drivers/gpu/drm/nouveau/dispnv50/disp.c
+@@ -1618,8 +1618,10 @@ static bool
+ nv50_sor_dp_watermark_sst(struct nouveau_encoder *outp,
+ 			  struct nv50_head *head, struct nv50_head_atom *asyh)
+ {
++	const u32 link_bw = outp->dp.lt.bw;
++	const u32 link_nr = outp->dp.lt.nr;
+ 	bool enhancedFraming = outp->dp.dpcd[DP_MAX_LANE_COUNT] & DP_ENHANCED_FRAME_CAP;
+-	u64 minRate = outp->dp.link_bw * 1000;
++	u64 minRate = (u64)link_bw * 1000;
+ 	unsigned tuSize = 64;
+ 	unsigned waterMark;
+ 	unsigned hBlankSym;
+@@ -1637,7 +1639,7 @@ nv50_sor_dp_watermark_sst(struct nouveau_encoder *outp,
+ 	unsigned DSC_FACTOR = bEnableDsc ? 16 : 1;
+ 	u64 pixelClockHz = asyh->mode.clock * 1000;
+ 	u64 PrecisionFactor = 100000, ratioF, watermarkF;
+-	u32 numLanesPerLink = outp->dp.link_nr;
++	u32 numLanesPerLink = link_nr;
+ 	u32 numSymbolsPerLine;
+ 	u32 BlankingBits;
+ 	u32 surfaceWidthPerLink;
+@@ -1650,17 +1652,15 @@ nv50_sor_dp_watermark_sst(struct nouveau_encoder *outp,
+ 		watermarkMinimum = DP_CONFIG_INCREASED_WATERMARK_LIMIT;
+ 	}
  
- 		cmd = &xfer->cmds[tid];
-
+-	if ((pixelClockHz * depth) >= (8 * minRate * outp->dp.link_nr * DSC_FACTOR))
+-	{
++	if ((pixelClockHz * depth) >= (8 * minRate * link_nr * DSC_FACTOR))
+ 		return false;
+-	}
+ 
+ 	//
+ 	// For DSC, if (pclk * bpp) < (1/64 * orclk * 8 * lanes) then some TU may end up with
+ 	// 0 active symbols. This may cause HW hang. Bug 200379426
+ 	//
+ 	if ((bEnableDsc) &&
+-	    ((pixelClockHz * depth) < div_u64(8 * minRate * outp->dp.link_nr * DSC_FACTOR, 64)))
++	    ((pixelClockHz * depth) < div_u64(8 * minRate * link_nr * DSC_FACTOR, 64)))
+ 	{
+ 		return false;
+ 	}
+@@ -1672,7 +1672,7 @@ nv50_sor_dp_watermark_sst(struct nouveau_encoder *outp,
+ 	//
+ 	ratioF = div_u64((u64)pixelClockHz * depth * PrecisionFactor, DSC_FACTOR);
+ 
+-	ratioF = div64_u64(ratioF, 8 * minRate * outp->dp.link_nr);
++	ratioF = div64_u64(ratioF, 8 * minRate * link_nr);
+ 
+ 	if (PrecisionFactor < ratioF) // Assert if we will end up with a negative number in below
+ 		return false;
+@@ -1683,7 +1683,7 @@ nv50_sor_dp_watermark_sst(struct nouveau_encoder *outp,
+ 	//
+ 	//  Bounds check the watermark
+ 	//
+-	numSymbolsPerLine = div_u64(surfaceWidth * depth, 8 * outp->dp.link_nr * DSC_FACTOR);
++	numSymbolsPerLine = div_u64(surfaceWidth * depth, 8 * link_nr * DSC_FACTOR);
+ 
+ 	if (WARN_ON(waterMark > 39 || waterMark > numSymbolsPerLine))
+ 		return false;
 -- 
-2.34.1
+2.53.0
 
