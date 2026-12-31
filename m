@@ -1,74 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798697435;
-	b=TjA24pm7M7svfEAOQIpRHq2A+yf2wON0uOnJxUmlgk9gus1UKf5nQG+YwMKvsQVEMIt7
-	 cWOqm3blmYyNVUlClIOxktrXIMhs/aDrpGa9Jw4eJdRYD28v3IcPVBGgIkQ9CjTf4wwTf
-	 BOHJLtToWkyXWXvN+rs+U0A6P6TK5urps8nZeDxY3lRUgZ2ZosCXm5DpObYGmGRTiUq2U
-	 a7pfvb6/3kVde64SmuSQkAS5BGiIaaZzZgyEbs5iGthGlDycyE/Ao2QmLfKyasSEyf2cm
-	 asUIzeKdlCPqOhxUdWGWmPDGXFiKKZyu7IeopMTdTkyIWG1LlC/EIbAFQxlH6pTcjrw==
+	t=1798697565;
+	b=dwGhK2FhRjx1VZXUOyGs5zHo1v4Be/fZ42wdXS05wepYiNlt6cgNyF2pFLDrTIatFCew
+	 ObbrZ6Y5c4Vrq7hVKOPGDVHEHbJy0qRGvUnCtYB+jwR8snT84sXNGwygQiA1QXEVuGm07
+	 aNizzaXsUwwvupq6DPPV9tBreUkWcdjt/BCxKhpfg7PDKdI4WneWTwm4TCkEvFr0V1lZM
+	 +fWSx+dZLPz6Gw8NcjiIAusGRwrZvnK/rfaTxAtAdGGy0zJFbUhu/+ELWHsh4xMIBIPMk
+	 FyoGYALgIw6/d5ZhGnAIZkr8SYZ1dvheXTzmN+hMh6L4cFHEn3vJHprHp2gNKUn9LYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798697435;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
-	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=gzPYon+Zg9LoX75my7Tjmb3pXsmYu/TYIcZdrPzL204=;
-	b=CPmNda6LAchwIE8TssHXZWxc1iPT1b+45ILkNdI+iNiQIqHJzRWetqx2twS/cj+RIiNt
-	 s1ebE8VhwtYqHTs7fufjIReciqYVFo0dswX78nTLpVEwz8Wx0oOU2EYV0yTBpsSj4LJai
-	 GBGFR6u9mDrnvJNqUaGvoX7lfwG0/lrgDGTm+qnIAq8PxAJOFblLf/UfrFY23LpmCmNWJ
-	 g8qOHHLNwgN7xw2+g3h1HyWKTo0VT30eGULlMSNNPnw44hcvH9LoaWnNRuKpg0cvz66pK
-	 CZTK3pC/WQhhnpPrSIhdcmmwXkfOVzK4QPlh43XuTI8uAJ6KvEoEhfs3knhZloFMHoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798697565;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Cc:Subject:To:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=j9QM03L7fIfjSuuXBtR+hrGTpMlJ9nkr+gN5bCZ8BGI=;
+	b=yyLoq1TlUzE/BANN9CV3bOg/aQudoQgU1ixqQ/rfmjtBVDyr5zlnlrn8JPEdu3mFh6Xv
+	 0mkwFxsbqdm3jSqw5PPo1khWVtmnUWsfRl5ce8vPOcF8GeznA3N5tsDu7Blt/cAZDf97q
+	 IcA0G5PNdfBheH7I+F/n2xuxT//26zVL/DhPmB6EumGvraBNKu8jWCZrs0DuEryhMwxUC
+	 cf9E7BOWGX3/nY4IRcFkd6CI0GzoOu0gYgxZO1xCSTAjRPG1W/OHtKJ8A9AyEl4U7pU9Q
+	 750bzROVL4zSlKsa/d6F2A64aWkTFsth6DJOOwObm0gL46o8Ry3zsjqQv1x45Rp41uQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=p4jbK+69;
+	arc=none smtp.remote-ip=91.218.175.175
+Received: from out-175.mta0.migadu.com (out-175.mta0.migadu.com [91.218.175.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 519B5606A31F;
-	Thu, 31 Dec 2026 06:10:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 519B5606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: de75be3204e011f29a56ed5b684f684d-20261231
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:2a7c4017-8167-4bb7-8778-00ce542b5a8f,IP:0,U
-	RL:25,TC:0,Content:-25,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACT
-	ION:release,TS:25
-X-CID-META: VersionHash:7db8b62,CLOUDID:e4b4168ef3c4029730250dc3e457381b,BulkI
-	D:nil,BulkQuantity:0,SF:81|82|102|865|898,TC:nil,Content:0|15|50|99,EDM:5,
-	IP:nil,URL:99|85|11|1,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,
-	OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_ULN
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: de75be3204e011f29a56ed5b684f684d-20261231
-X-User: liupeng01@kylinos.cn
-Received: from t14 [(10.44.16.150)] by mailgw.kylinos.cn
-	(envelope-from <liupeng01@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 1875389874; Thu, 31 Dec 2026 14:10:25 +0800
-From: liupeng <liupeng01@kylinos.cn>
-To: lyude.paul@maintainer.cc,
-	dakr@kernel.org
-Cc: maarten.lankhorst@linux.intel.com,
-	mripard@kernel.org,
-	tzimmermann@suse.de,
-	airlied@gmail.com,
-	simona@ffwll.ch,
-	dri-devel@lists.freedesktop.org,
-	nouveau@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	liupeng <liupeng01@kylinos.cn>
-Subject: [PATCH v2] drm/nouveau/disp: use trained link config for DP SST watermarks
-Date: Thu, 31 Dec 2026 14:10:22 +0800
-Message-ID: <20261231061022.29343-1-liupeng01@kylinos.cn>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261231030750.17890-1-liupeng01@kylinos.cn>
-References: <20261231030750.17890-1-liupeng01@kylinos.cn>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D1B9606A683
+	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 06:12:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D1B9606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=p4jbK+69
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=bQiKnxHA6C3j4IJE6IhL2qLs2sWo8QQ0hC3XJMySVrE=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798697562; v=1; x=1799302362;
+ b=p4jbK+696vX26rqVGL7PTeCgm/CuooZ03S//RuasL5mCBZXDY3RNlYiwiap94gBx/keuDqZ1
+ SuEPd+GCJ6DhOGlsxHUN4CnmxzOiAUS3kl8Za0l065y2m9yzUpw1jPuDcRa7x1K5ZorF9hfgwdM
+ bjiUe9pCxLzcKTH1yZ41Kx6g=
+X-Envelope-To: stable@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 8ad8ed65989b3d63;
+	Thu, 31 Dec 2026 06:12:42 +0000
+X-Mizu-Trace-ID: 8ad8ed65989b3d63
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <2c48b027-a6ca-4155-8521-a47936122dea@linux.dev>
+Date: Thu, 31 Dec 2026 14:12:31 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -78,121 +58,82 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Cc: Theodore Ts'o <tytso@mit.edu>, libaokun@linux.alibaba.com,
+ Andreas Dilger <adilger.kernel@dilger.ca>, Jan Kara <jack@suse.cz>,
+ Ojaswin Mujoo <ojaswin@linux.ibm.com>, Ritesh Harjani
+ <ritesh.list@gmail.com>, Zhang Yi <yi.zhang@huawei.com>,
+ linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Subject: Re: [PATCH] ext4: avoid 32-bit truncation of writeback_index in
+ ext4_do_writepages()
+To: Jingyi Sun <1045704958@qq.com>
+References: <tencent_637E0D4DA9C5EC14D1BD4097AD6242A81005@qq.com>
+Content-Language: en-US
+From: Baokun Li <baokun.li@linux.dev>
+In-Reply-To: <tencent_637E0D4DA9C5EC14D1BD4097AD6242A81005@qq.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-nv50_sor_atomic_enable() trains the DP link with nouveau_dp_train() and
-then calls nv50_sor_dp_watermark_sst(), which computes the watermark and
-the HBlank/VBlank symbol counts for nvif_outp_dp_sst().  Those values
-describe the link that carries the stream, so they must be derived from
-the configuration training selected in outp->dp.lt.
+On 2026/12/9 20:56, Jingyi Sun wrote:
+> In ext4_do_writepages(), `writeback_index` has type pgoff_t (32-bit
+> unsigned long on 32-bit architectures), while mpd->start_pos and
+> mpd->end_pos are 64-bit loff_t byte offsets:
+> 
+>     mpd->start_pos = writeback_index << PAGE_SHIFT;
+>     ...
+>     mpd->end_pos = (writeback_index << PAGE_SHIFT) - 1;
+> 
+> On 32-bit kernels with 4 KiB pages, ext4 supports files up to 16 TiB
+> (MAX_LFS_FILESIZE), so mapping->writeback_index can exceed 0xfffff
+> (4 GiB). Shifting `writeback_index` left by PAGE_SHIFT without first
+> casting to loff_t truncates the byte offset modulo 4 GiB, causing
+> range_cyclic writeback to start at the wrong offset and wrap mpd->end_pos
+> on the cycled pass (potentially skipping dirty ranges above 4 GiB).
+> 
+> Note that ext4_iomap_wb_submit_zeroed_eof() in the same file already
+> uses `(loff_t)mapping->writeback_index << PAGE_SHIFT`.
+> 
+> Observed on QEMU ARM32 (multi_v7) with a mounted ext4 filesystem and a
+>> 4 GiB sparse file (writeback_index = 0x100010): range_cyclic
+> ext4_do_writepages() computed mpd->start_pos = 0x10000 and
+> mpd->end_pos = 0xffff instead of 0x100010000 and 0x10000ffff. With
+> the loff_t cast, ARM32 produces exact 64-bit offsets matching ARM64.
+> 
+> Cast `writeback_index` to loff_t before shifting by PAGE_SHIFT.
+> 
+> Fixes: 1bfe6354e097 ("ext4: process folios writeback in bytes")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Jingyi Sun <1045704958@qq.com>
 
-The function uses outp->dp.link_bw and outp->dp.link_nr instead, which
-nouveau_dp_probe_dpcd() fills from the sink's DPCD MAX_LINK_RATE and
-MAX_LANE_COUNT.  When training falls back to a lower rate or lane count,
-for example with a marginal cable or an adapter, the calculation is
-sized for a link that does not exist: for 1920x1080@60 10bpc the
-function produces hblanksym 1449 and vblanksym 10241 for 4x810000, but
-960 and 6823 for 4x540000.
+Nice catch. Feel free to add:
 
-The nvkm supervisor already computes the same quantities from the
-trained ior->dp values; the GSP-RM path added in commit 9e9944449023
-("drm/nouveau/disp/r535: initial support") is the one using the
-advertised maximum.  Use dp.lt here as well.  No extra zero check is
-needed: the mode-fits-link test below already returns false for a zero
-dp.lt, and a failed training leaves dp.lt at the last attempted
-combination, like ior->dp in the supervisor.
+Reviewed-by: Baokun Li <libaokun@linux.alibaba.com>
 
-Measured on a TU116 (GSP-RM 570.144, 7.3.11) with drm.debug=0x106:
-
-  Lenovo T2214sA  DP->VGA  2x270000  1080p60         22 / 266 / 3642
-  Samsung G7      DP1.2    4x540000  1080p120 10bpc  25 / 473 / 3405
-  Samsung G7      DP1.4    4x810000  1080p60 10bpc   22 / 1449 / 10241
-
-The fallback path was exercised with a test-only change (not part of
-this patch) that skips the highest rate when the next lower rate still
-satisfies the mode: 1920x1080@60 10bpc advertised 4x810000 and trained
-at 4x540000 changed from 22/1449/10241 to 22/960/6823, and
-1920x1080@120 10bpc trained at 4x540000 changed from 24/715/5114 to
-25/473/3405.
-
-An AI coding assistant (OpenAI Codex) was used for the code analysis
-and to draft this changelog.  The submitter reviewed the change, ran the
-builds and measurements above, and is responsible for the submission.
-
-Fixes: 9e9944449023 ("drm/nouveau/disp/r535: initial support")
-Cc: stable@vger.kernel.org
-Signed-off-by: liupeng <liupeng01@kylinos.cn>
----
-v1 -> v2: drop the redundant zero check on dp.lt.bw/dp.lt.nr (the
-mode-fits-link test below already covers it, and a failed training
-leaves dp.lt set anyway).  Noted by Sashiko.
----
- drivers/gpu/drm/nouveau/dispnv50/disp.c | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
-
-diff --git a/drivers/gpu/drm/nouveau/dispnv50/disp.c b/drivers/gpu/drm/nouveau/dispnv50/disp.c
-index 9966c02ffecc..c22422fdf75b 100644
---- a/drivers/gpu/drm/nouveau/dispnv50/disp.c
-+++ b/drivers/gpu/drm/nouveau/dispnv50/disp.c
-@@ -1618,8 +1618,10 @@ static bool
- nv50_sor_dp_watermark_sst(struct nouveau_encoder *outp,
- 			  struct nv50_head *head, struct nv50_head_atom *asyh)
- {
-+	const u32 link_bw = outp->dp.lt.bw;
-+	const u32 link_nr = outp->dp.lt.nr;
- 	bool enhancedFraming = outp->dp.dpcd[DP_MAX_LANE_COUNT] & DP_ENHANCED_FRAME_CAP;
--	u64 minRate = outp->dp.link_bw * 1000;
-+	u64 minRate = (u64)link_bw * 1000;
- 	unsigned tuSize = 64;
- 	unsigned waterMark;
- 	unsigned hBlankSym;
-@@ -1637,7 +1639,7 @@ nv50_sor_dp_watermark_sst(struct nouveau_encoder *outp,
- 	unsigned DSC_FACTOR = bEnableDsc ? 16 : 1;
- 	u64 pixelClockHz = asyh->mode.clock * 1000;
- 	u64 PrecisionFactor = 100000, ratioF, watermarkF;
--	u32 numLanesPerLink = outp->dp.link_nr;
-+	u32 numLanesPerLink = link_nr;
- 	u32 numSymbolsPerLine;
- 	u32 BlankingBits;
- 	u32 surfaceWidthPerLink;
-@@ -1650,17 +1652,15 @@ nv50_sor_dp_watermark_sst(struct nouveau_encoder *outp,
- 		watermarkMinimum = DP_CONFIG_INCREASED_WATERMARK_LIMIT;
- 	}
- 
--	if ((pixelClockHz * depth) >= (8 * minRate * outp->dp.link_nr * DSC_FACTOR))
--	{
-+	if ((pixelClockHz * depth) >= (8 * minRate * link_nr * DSC_FACTOR))
- 		return false;
--	}
- 
- 	//
- 	// For DSC, if (pclk * bpp) < (1/64 * orclk * 8 * lanes) then some TU may end up with
- 	// 0 active symbols. This may cause HW hang. Bug 200379426
- 	//
- 	if ((bEnableDsc) &&
--	    ((pixelClockHz * depth) < div_u64(8 * minRate * outp->dp.link_nr * DSC_FACTOR, 64)))
-+	    ((pixelClockHz * depth) < div_u64(8 * minRate * link_nr * DSC_FACTOR, 64)))
- 	{
- 		return false;
- 	}
-@@ -1672,7 +1672,7 @@ nv50_sor_dp_watermark_sst(struct nouveau_encoder *outp,
- 	//
- 	ratioF = div_u64((u64)pixelClockHz * depth * PrecisionFactor, DSC_FACTOR);
- 
--	ratioF = div64_u64(ratioF, 8 * minRate * outp->dp.link_nr);
-+	ratioF = div64_u64(ratioF, 8 * minRate * link_nr);
- 
- 	if (PrecisionFactor < ratioF) // Assert if we will end up with a negative number in below
- 		return false;
-@@ -1683,7 +1683,7 @@ nv50_sor_dp_watermark_sst(struct nouveau_encoder *outp,
- 	//
- 	//  Bounds check the watermark
- 	//
--	numSymbolsPerLine = div_u64(surfaceWidth * depth, 8 * outp->dp.link_nr * DSC_FACTOR);
-+	numSymbolsPerLine = div_u64(surfaceWidth * depth, 8 * link_nr * DSC_FACTOR);
- 
- 	if (WARN_ON(waterMark > 39 || waterMark > numSymbolsPerLine))
- 		return false;
--- 
-2.53.0
+> ---
+>  fs/ext4/inode.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+> 
+> diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
+> index 07a62d8569d3..7b9516d9d015 100644
+> --- a/fs/ext4/inode.c
+> +++ b/fs/ext4/inode.c
+> @@ -3067,7 +3067,7 @@ static int ext4_do_writepages(struct mpage_da_data *mpd)
+>  		writeback_index = mapping->writeback_index;
+>  		if (writeback_index)
+>  			cycled = 0;
+> -		mpd->start_pos = writeback_index << PAGE_SHIFT;
+> +		mpd->start_pos = (loff_t)writeback_index << PAGE_SHIFT;
+>  		mpd->end_pos = LLONG_MAX;
+>  	} else {
+>  		mpd->start_pos = wbc->range_start;
+> @@ -3208,7 +3208,7 @@ static int ext4_do_writepages(struct mpage_da_data *mpd)
+>  	blk_finish_plug(&plug);
+>  	if (!ret && !cycled && wbc->nr_to_write > 0) {
+>  		cycled = 1;
+> -		mpd->end_pos = (writeback_index << PAGE_SHIFT) - 1;
+> +		mpd->end_pos = ((loff_t)writeback_index << PAGE_SHIFT) - 1;
+>  		mpd->start_pos = 0;
+>  		goto retry;
+>  	}
 
