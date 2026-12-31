@@ -1,49 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798746606;
-	b=SP64wBcuAAZox/WEG710X8k/q/2zsiGrrjQrlznChl150BABHvmXc5ds1/G/Oq78pGHx
-	 dogfuTQCCmwi5XXjMQu5HNfPbw0o+JE8WcoTNe20LWLj3nlNhl69r78+dGRkZY3iw7RIV
-	 FqPIeWf1L7h/E1latiUQvJvuoUZyw90fxbuco1iL6OXCONiiCIZ4aM9wfQwihb/G59rCH
-	 sWsMwbgCGXcmnCgFQjW7CwK9QiBv1Ub9DNgvhqXdNewJiNu1bLsJnslLZu1W8zKirtivY
-	 AqAH8K54t+OIFPVm7f/U4c3vlsxnhWsHSw84HVjH8v9oLOqNbxP5SQOFseJAFc9oc8A==
+	t=1798746755;
+	b=1L3p2m0XjSja2NtLDuEhc07Yzb2A/TL/F7XDxVD+PdV9ZIDa4VHYE4hI3nTbaITd4hmQ
+	 FfRigVGI01CeOyFe00ydhPlc0FWVNvAY2mCbNx7UsB2EAH+WdOq8+KBhBg7h7H0KObDSP
+	 CCfrKJIXayOZHsQXKmqnBS8N/7/eCS3IyZ9Tf8hvGFNzTNLSjiO0KFQuoYFeT9AyBSFj9
+	 l04Iskyq/GpbT8lB4L53S5txXuWydfu9bDkN9d9btPpE95gDctLTQqg4zkyAbo5TMe3s5
+	 5gq4bTmbFVUO3jxveeSMIcV0b+k98wlo+T++ZO3GGOan/zTqb6wMhHlDQwNq6IVALoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798746606;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=SKGrZzjwvkHbYwsb42aTEh+2bteXSkFFoXnBnwv6264=;
-	b=p6FAuSqQS3B/1mCX3Bryz2UK909yM/vAEB7G8S4izYPZ5rXIPOmH2bYDTwqyQeKDewT7
-	 0kVNWEh+FtryaLvAeaYXiwjdrHPchy1kUblS0t0yvGqMi8yvHQ8mx8/V08r7jWDSGQc/G
-	 c9/t01G2NyI8i/Kg059z6jrO2Qt8IpMw2SK6L66wZnqDhv99TwaK+X5pTb9M6fhTCX6z9
-	 s9nCpbuQOZh+6Ym175ZtVltFd1XRiU5v85hn1EUgyTPSIpzissYeTCwGewIQzwwLUdHR2
-	 PaFAN6f4Pn705oWns4AfHngUvWjl1kfXZWq0idFnlkagkwFFzYN29RmCQXDrtN8zvpQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798746755;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=kXeY2YWU9EyxKNJv/+NlhK7qXHr6joPq2nLlZqL0EI8=;
+	b=HtrlCdW29G89wwtOrqHacJ93V6jWD+y1AIJUvavexRm+M2K8VrHGYc4sChK3O2e+viCi
+	 rHeFr10Om8KaK8rSc1WqD+Hu9v1yp9jmB8AYtpaj/TFooLk/TCf36MqNZ0pwRAkTCIiLn
+	 ilueErcgWZB7B3UBfxJg2mdGX8oABzTbHI/1lEUImlBlE3decWz3Xc/zxm8kl0aYBJ+gr
+	 lv+pGdwhAmvz7f9miGj7ILXPzH7GjTcbYJNzWxOVX9Zz9txq+h7Q8Jc/K7n4b9SBJf8y9
+	 XK2tPP+QJu88dQVUnokzNTVdvSFxsKiQemYfeYbOfB8MXKv5Bt8N31AV7cCCHu0J4ew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YQmjjK7P;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=olMWirHN;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A215606A31F;
-	Thu, 31 Dec 2026 19:50:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EB8F606A683
+	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 19:52:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EB8F606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YQmjjK7P
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 449A81F000CA;
-	Thu, 31 Dec 2026 19:50:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798746606;
-	bh=SKGrZzjwvkHbYwsb42aTEh+2bteXSkFFoXnBnwv6264=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=YQmjjK7P5ODKhgVnBI/b+LUr2/9nDUDQACKTZyEhimH1orbVzhZp2SLt/PoxmjFjk
-	 MPJBXUqVrqLxKfKizDnNrkqsgeZJOG5TF32/zyuqVWZ3xW3PgFYBTVYnUfEza/0PKv
-	 1GBnqVf19o9uC/scNh15WEan9IxCV1ll/dfnEh/m3zLp6bRc0F+isBgdVRv7FdcKpg
-	 7lU8ftXHOiGhaNIGDqTW1/VnxL03hhehupZ2n4zG1ipdyBO+awuIkRvM/6lhS5zEjT
-	 ZZLQXuavtPdYurRca4YtFu4CvK3PeVQBYNj/a5twocbzPWmYRqCyWwaZC8RGh5sagM
-	 6HqHIkt39Rmiw==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 3CC0F380820F;
-	Thu, 31 Dec 2026 19:50:06 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=olMWirHN
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-49d05d51553so58504475e9.2
+        for <stable@vger.kernel.org>; Thu, 31 Dec 2026 11:52:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798746753; x=1799351553; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=kXeY2YWU9EyxKNJv/+NlhK7qXHr6joPq2nLlZqL0EI8=;
+        b=olMWirHNGJkXxB9tiB5vQe2rUtuUOOnSz6VknblVAsAs0xCqglRUkkO8gUdtHldm4R
+         k4EJ7v/6uriLdLXHu6FakIDPqJOjvVcZXj+QAWzhAnEUhcW4EXDyGgRUdC8TpZEA+Zf5
+         MBQQGmQik8Y7Xo0FkksRbSgHfOtkRZKE3Q/DMHK4CYLIFTroIjAoSVmQxxz0M12SUmhJ
+         pJm165mTg9Xr1UpVzNv5Et63xp17uTfRGhgRhTiect8YvkfubgJNxOfyisc/Cmie781+
+         SwDnLDwK+sH4mTXdAa4bcpfpnmUYqFq7ltWfNzgHDG5vcVrHqHSCMb3wB3gX+EDrlivV
+         8RZQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798746753; x=1799351553;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kXeY2YWU9EyxKNJv/+NlhK7qXHr6joPq2nLlZqL0EI8=;
+        b=ZeZ8XhTk9qQAq1XlU5+bxqDpoOlqPDD7kaFUoEy+3HQqPMm9gLcHb0UW4N8zaBaNGk
+         f0IG4/hEBfEvhl97/5I5G+pKcgWp/hoxQZE0sDkndFd+3/FqpbhN1ZT7uadtHhCcNnp3
+         fEpAkraGRBNx+8hvGMdd9raU3+hFSktBEB6r7BO5XIi9K72tKulb3pabUfEMf0rZDU8p
+         lky3+5s94wOOdFwcJXM1B5aCKep4jER1ancsDYcSqhWH+Cv4o+unZgqJ4sMisoV2oyMn
+         lN8nilrv1i0RLVdsMFdSKfPsd3/TxUU4YN1v1bMveT4H2R0nM8zSIJV/q4Vz/Gj+gGL3
+         u1xw==
+X-Forwarded-Encrypted: i=1; AL+hErGckCvIJtLmZIVhCif/Mjk1QHC9dvo68qOjPcd2VTCVR/rRtxwApSxSIgTNhTUT1nZ5QGkbwu8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGPpthJN9MbzJ9a0BFeiMx7jbKcnj7C11/asGnZFr1FX6CESIgM
+	KpVrr75eNGwq9RonkQ9soKkh7T3xp0wXnZnx/jKNr6cAAg4i/iwpT2I=
+X-Gm-Gg: AZFdTZfpxauFWf9EqlvmI21leyu5zcB1Ml5I+OWB0veX0FHuuVoz+fnCAfJtulpooxy
+	zNbGUn7sKHgdYlVsAEQ6GapGTr1tknTjlan26sI1Da7TNVTpvnCpKYczbOzXaIoAcf2UOGwXOSe
+	mB0gKF6K9q/N4vgQ9vzVc9xVWOM/QmDuRm5zy0Hy+7LefQl4owLp76JL1CrQwsdlkA3yswyEerd
+	8kDVNm32cYh4RpsOGXtt0HrESc2XTXJVtl+F+OJaC9pVdWVzm+VN2juu0m5LE9XThh6NwIa4uSL
+	AzoTQlBIFLEcsRrwfB3t4jSkhvraWJXHqg/vJffxU1+9b+lMcVkOlXPAySWaOEPd5kgi9HjEjhN
+	YwNL1xa9bgedsKVziu3MAMDG8RrGRLBS2nXjC7EoFCshWPrbZcLA/QUvfIzLl8VtEb4AlEN3oiM
+	Gg8JKzGwjUgi0Ke5dqi1SAppuyInKV/NHNki7br9r2/uc87aOXmEdhprn0knySla/if6OItEEc6
+	W0r+FVsIKCUMVHrbQbLB7QDtEspblEA6n/uJ9TJFQ40sRLqzT8tMVOPruc1D77nqWFgvzPOAZGu
+	c5ph9HQFel8bwW0PKgQAGF4Jci0VY9afO/QUHO/fZw1243hisfcA3WPtGw==
+X-Received: by 2002:a05:600c:8b6c:b0:4bc:2f60:29e4 with SMTP id 5b1f17b1804b1-4bdcf8e8545mr466921675e9.34.1798746752589;
+        Thu, 31 Dec 2026 11:52:32 -0800 (PST)
+Received: from localhost.localdomain ([2001:41d0:303:db6b::])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb7f9889fsm778979465e9.1.2026.12.31.11.52.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 11:52:32 -0800 (PST)
+From: Tristan Madani <tristmd@gmail.com>
+To: Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>
+Cc: "K . Y . Srinivasan" <kys@microsoft.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Stephen Hemminger <stephen@networkplumber.org>,
+	Shachar Raindel <shacharr@microsoft.com>,
+	linux-hyperv@vger.kernel.org,
+	netdev@vger.kernel.org,
+	stable@vger.kernel.org,
+	Tristan Madani <tristan@talencesecurity.com>
+Subject: [PATCH net] net: mana: prevent integer overflow in DMA buffer allocation
+Date: Thu, 31 Dec 2026 19:52:22 +0000
+Message-ID: <20261231195222.4076988-1-tristmd@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -54,45 +107,50 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v3] virtio-net: ignore announce requests without
- GUEST_ANNOUNCE
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179874660478.4163851.18364820307388495751.git-patchwork-notify@kernel.org>
-Date: Thu, 31 Dec 2026 19:50:04 +0000
-References: <20261226032709.7310-1-17868388227@163.com>
-In-Reply-To: <20261226032709.7310-1-17868388227@163.com>
-To: Mingshu Liu <17868388227@163.com>
-Cc: mst@redhat.com, jasowangio@gmail.com, eperezma@redhat.com,
- netdev@vger.kernel.org, virtualization@lists.linux.dev,
- xuanzhuo@linux.alibaba.com, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org, byu@xidian.edu.cn, 26031212613@stu.xidian.edu.cn
 
-Hello:
+From: Tristan Madani <tristan@talencesecurity.com>
 
-This patch was applied to netdev/net.git (main)
-by Jakub Kicinski <kuba@kernel.org>:
+mana_hwc_alloc_dma_buf() computes q_depth * max_msg_size to
+determine the DMA buffer size. Both values originate from the
+hardware channel initialization. When their product exceeds
+U32_MAX, the multiplication wraps around, allocating a buffer
+much smaller than expected while the subsequent per-request
+pointer arithmetic writes past the allocation.
 
-On Sat, 26 Dec 2026 11:27:09 +0800 you wrote:
-> From: Mingshu Liu <26031212613@stu.xidian.edu.cn>
-> 
-> virtnet_config_changed_work() acts on VIRTIO_NET_S_ANNOUNCE whenever
-> VIRTIO_NET_F_STATUS is negotiated. It does not check whether
-> VIRTIO_NET_F_GUEST_ANNOUNCE was negotiated.
-> 
-> A device may use this status bit for announcement only after
-> GUEST_ANNOUNCE has been negotiated. Checking the bit unconditionally
-> means the device cannot use it for any other purpose.
-> 
-> [...]
+Add a check_mul_overflow() guard before the allocation. This
+mirrors the fix in commit 0c5517452422 ("RDMA/mana_ib: Fix
+integer overflow during queue creation") for the same pattern
+in the RDMA path.
 
-Here is the summary with links:
-  - [net,v3] virtio-net: ignore announce requests without GUEST_ANNOUNCE
-    https://git.kernel.org/netdev/net/c/8666f51d72f4
+Fixes: ca9c54d2d6a5 ("net: mana: Add a driver for Microsoft Azure Network Adapter (MANA)")
+Cc: stable@vger.kernel.org
+Signed-off-by: Tristan Madani <tristan@talencesecurity.com>
+---
+ drivers/net/ethernet/microsoft/mana/hw_channel.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-You are awesome, thank you!
+diff --git a/drivers/net/ethernet/microsoft/mana/hw_channel.c b/drivers/net/ethernet/microsoft/mana/hw_channel.c
+index fb9f38f65911c..9cacbc76fc339 100644
+--- a/drivers/net/ethernet/microsoft/mana/hw_channel.c
++++ b/drivers/net/ethernet/microsoft/mana/hw_channel.c
+@@ -470,13 +470,16 @@ static int mana_hwc_alloc_dma_buf(struct hw_channel_context *hwc, u16 q_depth,
+ 	int err;
+ 	u16 i;
+ 
++	if (check_mul_overflow((u32)q_depth, max_msg_size, &buf_size))
++		return -EOVERFLOW;
++
+ 	dma_buf = kzalloc_flex(*dma_buf, reqs, q_depth);
+ 	if (!dma_buf)
+ 		return -ENOMEM;
+ 
+ 	dma_buf->num_reqs = q_depth;
+ 
+-	buf_size = MANA_PAGE_ALIGN(q_depth * max_msg_size);
++	buf_size = MANA_PAGE_ALIGN(buf_size);
+ 
+ 	gmi = &dma_buf->mem_info;
+ 	err = mana_gd_alloc_memory(gc, buf_size, gmi, false);
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
+2.47.3
 
