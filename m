@@ -1,104 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798714637;
-	b=cnL6WLCtac7Ckb1BnJPz/lds+9FOHmoJTW7l1lovgsEtcsj1ZGSsupZTZ49S7elJ8UID
-	 YWWk1lJ2eK6ARzx2QgnaeQY66JgQZ4OP6davH/QSqINhUgc9G+KFgX0BNiBe1a/YK05UK
-	 W6ovFCuA1UNUFKzX220HeMoCaavNXwSb154tfIj368uG/G4TVSLdHHHfh1r6jQXlI5n4+
-	 cqqG5weeEbXnfGyQK/70YdC/QPB1tJv4HJ6TXxQL19ilAxe2Kale9g/GiT/dhyKUY8nfy
-	 OKuNyt89rxFd0g2/eDBo1FF5PPuYX/InEEofV/AmXnfaYYY8IEv7AEf7UO+0fvoXkIQ==
+	t=1798714755;
+	b=IwCSmgs+wxpqRptv0y1lH2d2O4Df3A/ctU7qoJhSRft2JuzoZYcLiWHyB9PsU9mwgYKG
+	 wpNEVLKKkTYUoADe2O9V0TzR36QVY95t4PL069Lz/iBNkeOROf9YAII7K7+a/eWimfyvY
+	 uDLHrgyWRUKErB4Dziv4WDeqn9dx3xkxbfGL34elMwSgl/HkYlJ+jOseB0fPsgEOp/D92
+	 mGR4ueFJgm7IGBJa8XRo9Cmx2OCYfJ4KhMRRC3pHgC4DPpsSJpt/fy/IBA5YHKBowu+FX
+	 NB2uAuVSstM/Uq7I4JQOo2YoSALiQvJBZfdP6I0i97Or/iSlcXmjFBIzVkQYjELQaJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798714637;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798714755;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=1uaqOHq8Ys+JEuja/lUqcSARdLi0V33mX0iu8x3qP2E=;
-	b=49S9xySngLBDPo7w9fnXLvM0cG43KZ27b2TvImPM5Gocy5osTmRQ0+CSzSMXyqBlRCHE
-	 ErUmUsAI0LOZYsrkZKHuT72TPGUlu1E0JKeg4lHgYz2vltwu74QzYmYQzPjkO9weE3AcS
-	 mfEvAQMIFG64J8sp0A8pzxuRxYVBsM+LXJUBh9zsjq6E2tTIemUmc20eqnGngSpKdxmCZ
-	 S1fCnk3UQH7nSTKqCCd/EJh2tijKgAMlRP0ska+gLJYsP9Lv74VzREG/I4aiHMOLhmhUq
-	 4EuZk/XmTIWd4IYsxqGVmd2wQ3veOgqcjN9TkBX/sOTdeUAi7/yPQIKkOodvk/MNvig==
+	bh=z/ZMDTnH1Zmw0nM+oVzdI+s0mIbJVxyvsbdD8CBJhhw=;
+	b=Z0kyl4oljAZT/5kVEWWfP+pXeEfNTAIgnASzGrYWNYG3BdmdtJNI6tP/KE4vjBpiVjIb
+	 EL4tIqRlXrr1R+tBVrai2Amy3PoFaeK6EOTJv66L85Shx+ajjWZVHCUhcvA9vh9SryvZS
+	 NTttNKHLLoIXLsZ/zn/0e0nqNHLG1x4Q5fJi2hvCwUYByzceBRxkR4ZC/9ByQSAqKUCHR
+	 iTmwXsyP+wzM/vSuVhro7B+4kKW9FvQIOFCr2h8jTsf1plVL93Ipq5UptcN8ifKMEAQ1K
+	 wMI8KjBbTXvCg+SOf+yt6Y9i7y7LDiTa730ph+0O0K9ofr4SHeoHVGPD1q4G+qRoUdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Trn03l7U;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kqrwaWVO;
+	arc=none smtp.remote-ip=209.85.214.182
+Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E693606A31F
-	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 10:57:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E693606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC950606A685
+	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 10:59:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC950606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Trn03l7U
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38d03109f4cso212834eec.0
-        for <stable@vger.kernel.org>; Thu, 31 Dec 2026 02:57:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kqrwaWVO
+Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f7a4fad4a4so44860545ad.1
+        for <stable@vger.kernel.org>; Thu, 31 Dec 2026 02:59:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798714636; x=1799319436; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798714754; x=1799319554; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=1uaqOHq8Ys+JEuja/lUqcSARdLi0V33mX0iu8x3qP2E=;
-        b=Trn03l7UhtjPQ3v2W+ifYll/tvFYzhETZpKh8qT7BLSaki9Dgr02l8jD1th9h4x6mQ
-         2TqXtPunlCddVVE4xtkJzL/EAj1dUzsqBdbQIhGt88ZE5Uee0lcdGlMWwLVQjfeK5ekb
-         W37j+bNuA+P5IPJFBLE5YKc1YXRdZm0A49HElj/uwRMkyXtnxQ8k42EDm+xy6Bghwzb9
-         jQI5nMdw884/AurHrdowr78KJVOVsaBQwakwfzugUoKuhCcofL7gnQXMLdfuocDqLtIx
-         UacnNy5B+qamtYKftYFCyTCQHCa9AZVXzxlNokWP+978/78MBMwyz/AleXRNkR9q3PFv
-         LJZA==
+        bh=z/ZMDTnH1Zmw0nM+oVzdI+s0mIbJVxyvsbdD8CBJhhw=;
+        b=kqrwaWVOaSa/9U6DcmG5EBZoMzTEwgW+T5PHORk4tSWy+oKsUMnZQUhd8Z4kYiNTJf
+         0ZInz/AEzCQyrpX0BLl7BfVBFsfypw1jQMT0TvKrym9im1gzlI2A+ic6l1dP+4fsHNNS
+         V4g9SmmMyX8z/PIl/F0UMGs8kerlHUjPfz0l6X38T1xBHUOQdF9rgZXQd2fIPFh2CjwP
+         xjRrnnexzcFlHrDN/V/XG7AgY4FO6N7jvjBvsd/+zWKaRhHBy0dbq4YSAAXXtDK5ymKm
+         jXHZ0lQ39iVCpK/K/raiOntkMRItLBy0DnVyKOKHOQlFTi4m00zsB3a0asi4RP0Gbs1U
+         hL2Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798714636; x=1799319436;
+        d=1e100.net; s=20260707; t=1798714754; x=1799319554;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1uaqOHq8Ys+JEuja/lUqcSARdLi0V33mX0iu8x3qP2E=;
-        b=CFtz76EKl2dP1PByJWABtT07300ZU3n8vyHZarS/egsWLQaB6NPSDDTNAnGIcr4nTQ
-         n1SalJiGdAfZ95VLgtn46VwMveD54T+1RuhtKGclfimp0eJiaLBfzbkR/+we5dnlCeiR
-         pdB57/CNcMZ9GJTAr+B4KnkJA3swe9Bt0bAabmzggE6f6pdMyfVDH2js/lrl6fbXnVPF
-         B9Qlpal6Imy1rOPb9NPrkKnwz6Pq0u8cBW525MAk8ERe9d9b6oyZboCtHKBMgDPWkfa1
-         IELu9LUVlrSia91Wxv8dMol9Kih0ww/3bs5iAT8hOSzAPzEAr5yruvIfRONxDvaozq1i
-         U1Zg==
-X-Forwarded-Encrypted: i=1; AL+hErG/mkRbBbswer04th9bq7y61OM1kp0sFGNWVERgPt+d2BTY6yZ8vei/Dx8IcpnfJZGn8+BbFhQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGNg2gAe4+b9ZJWyLZM3VFedGMMDhe7KmxGZIKOw1ICDLkmvbKL
-	+Wd43Se1X8B+VphviEnyM3YUrLbge1zELxbFkkm7tlGytL9470x0twyq
-X-Gm-Gg: AZFdTZf79mBTqUxngVwu5LeS0Ew6tKn3bwMdMlGuA+vJ4ADl5po8CaS0C9SZGQbd2ZF
-	Ehulg+cmTIljAh1tbtV9jobAN+TmNor8FDsHZIS9XIC0vIO/YYvpA86jf4xJ1nOQiz+t7xPD2xi
-	oxK3gvLV9fjOA4yWUU/T0sTHJ7hB7Q9Pd/gB+7WxEOCZ7x93P2U8t6T2T6loY1O15hjKZvuI/NL
-	ExzWIpn92RoJX4CGVtz5zxWzremZREGjrZ86dE+gkylgOadOPGVQc4OPKTFg/r6g5Ky39WfvNme
-	Toi7rbXiTbs7SgqoRvoTaBFIr7OMe/0EoqgBjFgE2c0sbLOjo/PBnhjbm8AtXtrQEHvjVhMZs9Z
-	yz83ONZSf8HZadZxpMo74csOhOehwHGKfjN/EEv9oQ1SLwC340Uc071HgmO7BgvpPOmIMGffH4W
-	KsYx2M5mEh4cziY+vBA8awr0utDKI2CbegaG+gElTHENVAUQMgI/BrTyhZ+/S+DuxasVHyb7Dub
-	kw5LSriWbzxZrW9XqHb8vTa8HNlhVqj6iDhBZdlHzovNodOB+QPUtwgKPKCsDagEAlmYDNqlLIk
-	BzsLrSguT0/Te99V/tk7L2QTmX5rDs8MTnn37Ydy772YZdayj28HdU7VL9hzQBVB
-X-Received: by 2002:a05:7300:e686:b0:382:61d0:f375 with SMTP id 5a478bee46e88-38b18205cbfmr46812916eec.7.1798714636306;
-        Thu, 31 Dec 2026 02:57:16 -0800 (PST)
-Received: from vineet-kernel.. ([115.242.144.166])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d032063cdsm77259929eec.29.2026.12.31.02.57.10
+        bh=z/ZMDTnH1Zmw0nM+oVzdI+s0mIbJVxyvsbdD8CBJhhw=;
+        b=U+vcD5I3YGu3cGOx6+RFpNWXWe6cOAoQUcZVA64vk9ey6Mo9nuewbma2nLKAvh1umX
+         Nz1god0DvUnCyjBjOrtDNKMrsrD1rKKvqfAuIHIBVW3oaYTfkQZKqDZn4KYmf8TT71ku
+         2wIUuKSeWJECvv+ERKeRHnpnqUsKxzuU7uNpbn8RxWFkfm7gmCSTvpVFbArLm79MGxBP
+         Jtem1tIi4RqFRctJKqcyUao3UfjSMXtSOIbBECn3ZWogXsXpOva4q3rorzTIDcuYXD/R
+         UmAzy0rvy68yCst8u2ZtodHr2ZdV9He+fmNSqBb5QIoFvXWZOkJz7NigS+F4jXitcrTw
+         Pb6Q==
+X-Forwarded-Encrypted: i=1; AL+hErELICBsjCQkUx6ygsH4Wu2KMkHiVcAOSXqGLgTMidRj17kTWdGtnTMXxCwvX1qof621Wu1Nppk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGe4K2Dlf3s5zrpfuYlVAtVerG1wGgZGsQ1T7EqAQbXfqv41GHV
+	cIWtKM/G5FVXvz6aqr0EBt4yzERW4KkQkIuNEiooqlEEKvHH74bMvxhZ
+X-Gm-Gg: AZFdTZeF2HwZrJiX3LpwNhTYvtlKcyDDkn42JydZGvTzRqXcuFSQqT9Oj/5pt0/jHAM
+	XSUwBBOGfZKYRjGREUaIeI7JJBmhX5shO6IQ1FJAoHe1qDy8G4W+06yQAHSnvEbUUEWO733zwpV
+	yEQvF0rKRY+0tRUFLuLblNYtg2BnDYSbcgSuK84Klx59kkaTOv3k4PeJkktoF7QtQHrhiqoVdsm
+	qmGclvVfCRws2mDALs59Ee005tvLfzsMtNVXrfhxUheyoevI+q3MCZQAzIs2whgUCen7BcIf+kt
+	y+D6IWzh0rJ45lu49WolS9MV3+KFGHswxKdEqaQB34TsHRUEVeo4YLMjJXAQP44+fvAUEW3JB97
+	M3+E/74RkG/N1BPbqFaMe1QxYY8f5Gh6EPiQLc5z0aOik8VGBb22SKOsB83CgZKU3Wyk8bDUBXu
+	PTkUUO7d70TPQ1iYJ/xP3PeDTnjD3X14yyAkW8lcMrSCbxuIBUZUO1fhzQ0IaLubshZuKQjnM7Z
+	IdQKEgXGSdHcdBDv2TjwucROkFScN6nbEzMvSNWADPTw0Jg3wG1xlyuX8XzGVbK+OaH+V7DddIL
+	BWBZele4QBqm0/1EC32YaDMmNeH76ZKKEbl2oBhkiHtOeZJFjhtSKk2crw4ztSk1OQ==
+X-Received: by 2002:a17:902:e84b:b0:2f7:5c1b:89b5 with SMTP id d9443c01a7336-2f765329481mr168878515ad.0.1798714754200;
+        Thu, 31 Dec 2026 02:59:14 -0800 (PST)
+Received: from WIN-3OK2JT0I48R ([124.56.48.153])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58d8ad16esm248742355ad.60.2026.12.31.02.59.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 02:57:15 -0800 (PST)
-From: Vineet Thakran <vineet789thakran@gmail.com>
-To: Ido Schimmel <idosch@nvidia.com>
-Cc: netdev@vger.kernel.org,
-	davem@davemloft.net,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	edumazet@kernel.org,
-	willemb@google.com,
-	razor@blackwall.org,
-	horms@kernel.org,
-	jiri@resnulli.us,
-	bridge@lists.linux.dev,
-	karol@lacina.io,
-	stable@vger.kernel.org,
-	Vineet Thakran <vineet789thakran@gmail.com>
-Subject: Re: [PATCH net] bridge: Pass STP and LLDP frames through the LOCAL_IN hook
-Date: Thu, 31 Dec 2026 10:47:21 +0000
-Message-ID: <20261231104721.337016-1-vineet789thakran@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261229112549.769437-1-idosch@nvidia.com>
-References: <20261229112549.769437-1-idosch@nvidia.com>
+        Thu, 31 Dec 2026 02:59:13 -0800 (PST)
+From: Minjun Choi <sbfmt06@gmail.com>
+To: Eric Dumazet <edumazet@kernel.org>,
+	David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>
+Cc: "David S . Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Florian Westphal <fw@strlen.de>,
+	Magnus Karlsson <magnus.karlsson@intel.com>,
+	Vineet Thakran <vineet789thakran@gmail.com>,
+	netdev@vger.kernel.org,
+	Minjun Choi <sbfmt06@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH net v2 1/2] inet: frags: fix use-after-free of sockets in reassembly
+Date: Thu, 31 Dec 2026 19:59:02 +0900
+Message-ID: <20261231105903.1151-2-sbfmt06@gmail.com>
+X-Mailer: git-send-email 2.56.1.windows.2
+In-Reply-To: <20261231105903.1151-1-sbfmt06@gmail.com>
+References: <20261231105903.1151-1-sbfmt06@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -110,53 +110,101 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 29, 2026 at 01:25:49PM +0200, Ido Schimmel wrote:
-> Frames sent to the LLDP address or to the Bridge Group Address (when STP
-> is enabled) are passed up the stack on the bridge port without
-> traversing the bridge's LOCAL_IN netfilter hook. Only the destination
-> MAC address is checked, so any frame (e.g., IPv4, ARP) can bypass the
-> rules configured in the input chain by using one of these addresses.
+Since commit 18685451fc4e ("inet: inet_defrag: prevent sk release while
+still in use") the fragment that completes a packet keeps its socket. This
+only handles the destructors that is_skb_wmem() knows. When act_ct,
+openvswitch or netfilter reassemble a packet that comes from another
+device, there can be others:
 
-Reproduced and fixed. Tested on arm64 QEMU with KASAN, on net at
-32e1a4804, before and after this patch, with a veth bridge port and an
-nft bridge input chain.
+- xsk_destruct_skb(), from AF_XDP copy mode through veth. If the first
+  fragment arrives last, it becomes the head and keeps its socket. The
+  destructor uncharges head->truesize, which now includes the other
+  fragments, but these were not charged. The socket is freed too early:
 
-UDP to the port's address, sent to each MAC, with a rule dropping that
-MAC:
+  BUG: KASAN: slab-use-after-free in xsk_destruct_skb (net/xdp/xsk.c:931)
+  Read of size 8 at addr ff11000014037568 by task ip/64
+   xsk_destruct_skb (net/xdp/xsk.c:931)
+   skb_release_head_state (net/core/skbuff.c:1188)
+   sk_skb_reason_drop (net/core/skbuff.c:1208 net/core/skbuff.c:1224 net/core/skbuff.c:1263)
 
-                              before                after
-  stp off, 01:80:c2:00:00:0e  delivered, 0 hits     dropped, 1 hit
-  stp on,  01:80:c2:00:00:00  delivered, 0 hits     dropped, 1 hit
-  stp on,  01:80:c2:00:00:0e  delivered, 0 hits     dropped, 1 hit
-  01:80:c2:00:00:03 (control) dropped, 1 hit        dropped, 1 hit
+- sock_efree(), from netem, see skb_orphan_partial(). If another fragment
+  arrives last, skb_morph() drops the reference to the socket, but a vrf
+  has already passed the socket to the output functions:
 
-A packet socket bound to ETH_P_LLDP on the port, 20 frames sent:
+  BUG: KASAN: slab-use-after-free in __ip_finish_output.part.0 (include/net/sock.h:2322 include/net/ip.h:530 net/ipv4/ip_output.c:307)
+  Read of size 1 at addr ff110000140c4012 by task swapper/0/0
+   __ip_finish_output.part.0 (include/net/sock.h:2322 include/net/ip.h:530 net/ipv4/ip_output.c:307)
+   ip_output (net/ipv4/ip_output.c:302 net/ipv4/ip_output.c:324 include/linux/netfilter.h:314 net/ipv4/ip_output.c:442)
+   vrf_ip_local_out (include/net/dst.h:472 drivers/net/vrf.c:485)
+   vrf_xmit (drivers/net/vrf.c:537 drivers/net/vrf.c:554 drivers/net/vrf.c:568)
+   dev_hard_start_xmit (include/linux/netdevice.h:5501 include/linux/netdevice.h:5510 net/core/dev.c:4078 net/core/dev.c:4094)
+   sch_direct_xmit (net/sched/sch_generic.c:411)
 
-                              before                after
-  accept rule                 20 received, 0 hits   20 received, 20 hits
-  drop rule                   20 received, 0 hits    0 received, 20 hits
-  queue rule, NF_ACCEPT       20 received, 0 queued  0 received, 20 queued
+An unprivileged user can do both in a user and network namespace. The
+first also reaches the host from a container that only has CAP_NET_RAW,
+if the host sends the packets of the container through the ct action of
+openvswitch.
 
-The last row is the case Sashiko raised. It behaves as you described:
-an LLDP ethertype sent to 01:80:c2:00:00:03 already gave the same "20
-queued and accepted, 0 received" result before the patch.
+Charge skbs with sock_efree() to their socket again, within the limit of
+inet_frag_wmem_reserve(), so that they are handled like the others. Orphan
+the rest, as ip_defrag() did before the commit above. xsk_destruct_skb()
+can't move to another head because it needs the shared info of its skb.
+AF_XDP sockets are freed after an RCU grace period, so callers that still
+use the socket are safe.
 
-I also looped two STP bridges with two veth pairs. With an accept policy
-one port stays blocking, before and after. With a rule dropping BPDUs on
-one bridge's ports, before the patch nothing changes (the rule is
-bypassed); after it, that bridge elects itself root, both of its ports
-go forwarding and the loop opens. That follows from the note in the
-commit message, but it may be worth knowing how it looks for someone
-whose input chain drops by default.
+Fixes: 18685451fc4e ("inet: inet_defrag: prevent sk release while still in use")
+Cc: stable@vger.kernel.org
+Signed-off-by: Minjun Choi <sbfmt06@gmail.com>
+---
+The bug was found, and this fix and changelog were written, with the help of an
+AI assistant (Claude). It was tested in QEMU on x86-64, also with PREEMPT_RT.
 
-With group_fwd_mask set for LLDP, the input counter and the port socket
-gave the same results before and after. No KASAN reports or warnings.
+ net/ipv4/inet_fragment.c | 21 +++++++++++++++++++--
+ 1 file changed, 19 insertions(+), 2 deletions(-)
 
-Not covered: VLAN filtering, userspace STP, ebtables, br_netfilter, a
-real lldpad, and a leak scan on the queued frames.
+diff --git a/net/ipv4/inet_fragment.c b/net/ipv4/inet_fragment.c
+index f809ba8b5f7..3f544928379 100644
+--- a/net/ipv4/inet_fragment.c
++++ b/net/ipv4/inet_fragment.c
+@@ -571,12 +571,24 @@ void *inet_frag_reasm_prepare(struct inet_frag_queue *q, struct sk_buff *skb,
+ 	struct sock *sk = skb->sk;
+ 	int delta;
+ 
+-	if (sk && is_skb_wmem(skb)) {
++	if (sk && (is_skb_wmem(skb) || skb->destructor == sock_efree)) {
++		unsigned int charge = q->truesize;
++
+ 		/* skb->truesize is already charged to sk, and is part of
+ 		 * q->truesize. inet_frag_reasm_finish() settles the charge.
+ 		 */
+-		if (!inet_frag_wmem_reserve(sk, q->truesize - skb->truesize))
++		if (is_skb_wmem(skb))
++			charge -= skb->truesize;
++		if (!inet_frag_wmem_reserve(sk, charge))
+ 			return NULL;
++		/* skb_orphan_partial() left a reference without a charge.
++		 * skb is charged now, so that the code below keeps sk alive
++		 * and ip_do_fragment() can use sock_wfree() for the fragments.
++		 */
++		if (skb->destructor == sock_efree) {
++			skb->destructor = sock_wfree;
++			sock_put(sk);
++		}
+ 		/* TX: skb->sk might have been passed as argument to
+ 		 * dst->output and must remain valid until tx completes.
+ 		 *
+@@ -584,6 +596,11 @@ void *inet_frag_reasm_prepare(struct inet_frag_queue *q, struct sk_buff *skb,
+ 		 */
+ 		orig_truesize = skb->truesize;
+ 		destructor = skb->destructor;
++	} else {
++		/* xsk_destruct_skb() uncharges skb->truesize too, but it also
++		 * needs the shared info of skb, so it has to run now.
++		 */
++		skb_orphan(skb);
+ 	}
+ 
+ 	if (head != skb) {
+-- 
+2.43.0
 
-Reviewed-by: Vineet Thakran <vineet789thakran@gmail.com>
-Tested-by: Vineet Thakran <vineet789thakran@gmail.com>
-
-Thanks,
-Vineet
