@@ -1,63 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798683530;
-	b=SfudHfVpi3z/q+h4YGZeZmYHWi5INymKQLA+XoHvY9GTp/tsLp/Gw5tFjnwYfxblap4c
-	 U0Bb2lvcOvUinyKUcT9Utphm4NgNfSD+B7C3es6IB/6gElQUY5CiIC9L0sEK3u2BmNZUS
-	 Wo43HRJQfTxPk4rvBSCkinOVnL4+Gpj2XpkhaJCBctaHAhYETHvC1+SVnjDrHylOUPK/O
-	 yCeBJzHAdyFKp54HqIVyQcdKm3s2tHedzC1c/1OqpML8GWooSVC/g8tfpfYQlh7eOCa/2
-	 iIVd2pqPK8A+t0nqTPGMZ5k5K808570xBg/XibFNiWYcHWvimKMEmlBg1zFjCCetL3g==
+	t=1798684207;
+	b=x10gXOx7RPu358GTaRDcLyaU/CU2FBnQisUUy6voLwiMIVDQ1eOGtXz87sZw0OCx3Hhe
+	 Vm3h+h4wYvPdPVYF+Ra/fn800tlk5I3H0X1sEaEgW6DdZAo4ymqZ3shJikJXS6QC0CkYl
+	 ZkHUZ/63+68rZqDHvqRDct7Mg1zW3jdirPiRz0pNJ4cb6yZuNtAfDfxk21Rj9thgOX6yx
+	 t9odOBOXC2Qq/Q1fcOzrebLbouLdH/qoYzHlmVM46K0GzcJmd2LpdjJ/TZR8LP+aOTZLx
+	 qmNR5Bch/WY61lNjTqKvXgDVnDgTe7a+W501BGXcQU9Kn6SYfG6hIKdr83AA46MvKOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798683530;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=w5p2cbG2pfmVuU8dZmjZsZZfGUsJlA3vEE63Mjq7xcg=;
-	b=3T1wiMaCw7+iG6J41YfZHtYE1GY2D8l+DyNkTps1EHrY4gp4k8E/jC8Gglja4nRCBRqI
-	 IRE2RtCKEHEEiI+d02XmN2OGwGzxYKDG4Ndf4YAqC1a7Z2y+1erWw8Id/LsTyXIHFN6/5
-	 HiHqphEg70sqJMHLZ7iUpP+6GVuU/TrDVoh2Hu08L+NVaEOqe9XHzwE9nzxe19Jr45AEK
-	 CgC49/0frwvs7YozI89QTgntI/E44mIpJ2tuYfmd1ECgVLYQUK8kmBL0NfwnHSJR2JcSy
-	 SBe0pGLWR+t0UuR9ov4LG+3Eq2lZyqdZEwlXDJzszxxKaeJUcXtPIQTF/XWczDdBqqg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798684207;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:
+	 MIME-Version:Content-Transfer-Encoding:Subject:From:To:Cc:Reply-To:
+	 Date:Message-ID;
+	bh=3pm/wwVvJ8Epma56xpUz8KZeDGVl2WsSAOcVMfc4kTI=;
+	b=AhAU1uMr835+IIDwlDiXzthfaP65T0SS3YQvXTL/ELDkiZRXZd7qTotntmgC4Ra0bjoI
+	 TlutuEa9f+D3HInp4VN8duVY6Fbok8eKg1Br9VWRG8+vBTEXmxT8FnYVuSHINhmC8zNho
+	 50vDJF9Na+lMbkCDqKHt3JaKNayBSdgrXUe9ghRn0aVKNoaU71h/mf8/q0e4JLGXGLR9X
+	 jAn8HUqBNEcn5loZW3GMuPKXrU2IerpEgjHpEySu4svsxhOzJ9tIGIQIJNMdUhVjTe+zy
+	 tcCxW63sLKftTbl1d8jpxh8N+e9Yqz4MX1X8zSHyTlG4Vt2ks2uKKlf1ZOL/h3ElaYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RAw9JNmc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=kernelci.org;
+	spf=pass smtp.mailfrom=kernelci.org;
+	dkim=pass header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b="NB8Ea1/L";
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4239F606A31F;
-	Thu, 31 Dec 2026 02:18:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E6D5606A684
+	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 02:30:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E6D5606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=kernelci.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernelci.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RAw9JNmc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C9851F000DA;
-	Thu, 31 Dec 2026 02:18:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798683529;
-	bh=w5p2cbG2pfmVuU8dZmjZsZZfGUsJlA3vEE63Mjq7xcg=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RAw9JNmcZbdd0eeKzzGP29LkttVRUwgX2Lwu3XGC9WjFmpvfkWulMqZ0/kUVzrDgs
-	 qQE+tDO/qTVWXTe9zTvGn12iWlCBB1kdFvGfxq5dMLyTc2SrDIlp0cOnPoTZNnCwYy
-	 qs2RKBo9QOhynZP2rBaC688g83iKR06md3ui8svnytXan1A6wgjCWe/V/aNWMBq6jf
-	 sGvre4iJ26IHLrOVW+dYCmseSORTDzd671AmCtOW/eRa0/le1oZa7pa3uvBv/gkxSX
-	 f1E+Ks8ti/zEnFRECsV6rmqBQ3ADWLU6AeXlndWSD2QdSy8UGrmhSSFddkblDvNjaE
-	 +qzGmQyaUe4Eg==
-From: Sasha Levin <sashal@kernel.org>
-To: Luca Ceresoli <luca.ceresoli@bootlin.com>
-Cc: patches@lists.linux.dev,
-	stable@vger.kernel.org,
-	Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	hjc@rock-chips.com,
-	heiko@sntech.de,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	dri-devel@lists.freedesktop.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org
-Subject: Re: [PATCH AUTOSEL 7.3-6.18] drm/rockchip: rk3066_hdmi: Convert to devm_drm_bridge_alloc() API
-Date: Wed, 30 Dec 2026 21:18:47 -0500
-Message-ID: <20261231021847.345967-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261231021417.335342-1-sashal@kernel.org>
-References: <20261221171316.1184659-1-sashal@kernel.org> <20261221171316.1184659-439-sashal@kernel.org> <DNX3AWV351I0.ROIT4KYHE995@bootlin.com> <20261231021417.335342-1-sashal@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=NB8Ea1/L
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-38aa699ce1cso13060201eec.1
+        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 18:30:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernelci.org; s=google; t=1798684206; x=1799289006; darn=vger.kernel.org;
+        h=message-id:date:reply-to:cc:to:from:subject
+         :content-transfer-encoding:mime-version:content-type:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=3pm/wwVvJ8Epma56xpUz8KZeDGVl2WsSAOcVMfc4kTI=;
+        b=NB8Ea1/LSmAKxRArYEpBEhxLZ6u1LHPOdV6VayQvoX7tQtzvIqMVA3X7/qGTk2ysW2
+         Lh3TdolcrR6movCvs3pBJjHkMcou7nZ7UO1LjP9HwLl2YX8QWSZfiPvehB+d1+IGtzVW
+         4zZhFmra0JDHra162ydeT0Cf/QgtE9qW+elsnghU9FyTaIdI635Yy9In65bAH9BxgQF4
+         elqKTLVM8T+Hy+V/kmbMUkIFC72WROwGsQ9m8QAkuDfOcRTxuamaID5JZjuybNQ7Ubgp
+         U7gJEwXU1JVlJ48e6jQK7qwu6fqCxvsgWnAurX2gKaD18Wy3O3aPCbU9qemfd0Jjg7TX
+         Spxg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798684206; x=1799289006;
+        h=message-id:date:reply-to:cc:to:from:subject
+         :content-transfer-encoding:mime-version:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3pm/wwVvJ8Epma56xpUz8KZeDGVl2WsSAOcVMfc4kTI=;
+        b=r2iN+FIMHpRqVbinakP6kJ7jpfGUKihdrH/IE/kZRf5UZsd50ZetDgNuLTg8p6aRdF
+         928SHtBaf5d4t0KdJqatHVG58Ku2gY8JlBygD+Pi0P6XG/lQTtKwfM6MzrGUj/B4vWRP
+         IyqRXjSEi6+Jd3+5TDlPf125GjwW1qgyDDWXUWP8gPrIIALQFP3K9fzm5a8LQS736wU0
+         Q3y+0BcDWXq2BRVmyrEE2rkvYMSGVK95NYjupCsQoPHpE80sNFnAf5Wfd175w3DAYoPB
+         PRleiKpXUPhCeJvhlD70lJN5R83OMkMJZ3HiQfef/Ak0AILdfftr2r7aLvqD7aIsyWss
+         TXGw==
+X-Gm-Message-State: AB4q+uGFcl3ORUaVqZcBtC4SczhUGb03pdgz/46C7Zym2T2wTXPhjWVw
+	Hxq0iEUct8tCflw+pym55JMc6Z7yx6J9Hzni0ksIkyrs4XrcLM4QwPaTHhcUTrm910FKzkT6A9K
+	sTInR
+X-Gm-Gg: AZFdTZfSr3XwEIBtLy3zsofVJX4TUjMwnlzowXHdUoqbUztFg5ARyv/fDAgseLWFVG3
+	lfF8ebakYs5l/yzP5CvxqGk8BzSBH+e+EL5mOjQZEl+5MlnNr3kXPH/6VGYXMMYwuAAuMMqKuyo
+	dHhkCHti3XDTfPXoZ71DfQGAt2t3aeqmgIP3XTM1oIC0W1u5lQ5WDHEQ1DbNf5uGVjJgD/49q16
+	RxKX8GqZVcjaLiD+N96fcZv1B9mWHLEbOuy4WSZ3hFgrzUVKggR8ZOov5m4W0OgAvX81T3WWySO
+	NkGEm+ozS36Ou7aOf0SRZis6xXlSy/lyEq+1wh8pftp8fEG/i3b+FflDtTEvzbiHfSsQ1V/wpCW
+	mMXDDLIJhDXVK7GspKpAPl3hdvVxecv+xDUboklckwE/lXD9vR2XIPscHqESTvaKjPJItHA+RvY
+	9/sOU4HafbRh38BWQHmTr+KXznRxz+4NjUi+HnJ4oNiap2PloLj7yPXs6XRPi/yotJ2KOmQidBT
+	wz1QQZHOZ09wl1bHmN76I3wcxM0ZrYBzNo/qphybMEs/Zs3ZBI9hAZAUHjgDSu6tHUWU15cvNfv
+	nTTwUsdBuWvDfSiaI8ZhGzy9KUJapDndk+IcA9Jn5xM=
+X-Received: by 2002:a05:7300:6da4:b0:386:d0f0:5f75 with SMTP id 5a478bee46e88-38b2783baf8mr36180854eec.6.1798684206012;
+        Wed, 30 Dec 2026 18:30:06 -0800 (PST)
+Received: from d6824bba8b18 ([20.38.40.137])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d1f6b7ad0sm79409878eec.12.2026.12.30.18.30.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 18:30:05 -0800 (PST)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -68,24 +90,78 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Subject: [STATUS] stable/linux-6.12.y -
+ 09a2004a91529cb0d1d87b7b0b10c9c344595113
+From: KernelCI bot <bot@kernelci.org>
+To: kernelci-results@groups.io
+Cc: stable@vger.kernel.org
+Reply-To: kernelci@lists.linux.dev
+Date: Thu, 31 Dec 2026 02:30:05 -0000
+Message-ID: <179868420493.503045.15850509245367678460@d6824bba8b18>
 
-On Wed, Dec 30, 2026 at 09:14:17PM -0500, Sasha Levin wrote:
->Dropped, thanks.
 
-Sorry, that was too quick. I've dropped it from 6.18, but I'd like to keep
-it for 7.3.
 
-Since 17805a15d175 ("drm/bridge: add list of removed refcounted bridges"),
-drm_bridge_add() calls list_del_init() on bridge->list unless it is an
-empty list head. rk3066_hdmi gets its bridge from devm_kzalloc(), so the
-list pointers are NULL and list_del_init() dereferences them when the
-driver binds. This is the case from [1], where the conclusion was to
-convert the driver.
+Hello,
 
-7.3 has 17805a15d175, 6.18 doesn't.
+Status summary for stable/linux-6.12.y
 
-[1] https://lore.kernel.org/all/DLKSY3W6CGW1.3C0J6DHKV8P2Z@bootlin.com/
+Dashboard:
+https://d.kernelci.org/c/stable/linux-6.12.y/09a2004a91529cb0d1d87b7b0b10c9c344595113/
+
+giturl: https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git
+branch: linux-6.12.y
+commit hash: 09a2004a91529cb0d1d87b7b0b10c9c344595113
+origin: maestro
+test start time: 2026-12-30 13:25:41.066000+00:00
+
+Builds:	   53 ✅    5 ❌    0 ⚠️
+Boots: 	   85 ✅    0 ❌    0 ⚠️
+Tests: 	12958 ✅  781 ❌ 2307 ⚠️
+
+### POSSIBLE REGRESSIONS
+    
+Hardware: bcm2711-rpi-4-b
+  > Config: defconfig+netdev+nfs-root-boot+ltp+crypto+ima
+    - Architecture/compiler: arm64/gcc-15
+      - ltp
+      last run: https://d.kernelci.org/test/maestro:6b352c95a12a50a48fddb9bc
+      history:  > ✅  > ✅  > ❌  
+            
+
+
+### FIXED REGRESSIONS
+
+  No fixed regressions observed.
+
+
+### UNSTABLE TESTS
+    
+Hardware: bcm2711-rpi-4-b
+  > Config: defconfig+netdev+nfs-root-boot+ltp+crypto+ima
+    - Architecture/compiler: arm64/gcc-15
+      - ltp.AD002
+      last run: https://d.kernelci.org/test/maestro:6b35858fa12a50a48fde863a
+      history:  > ⚠️  > ✅  
+            
+      - ltp.AD004
+      last run: https://d.kernelci.org/test/maestro:6b35858fa12a50a48fde8656
+      history:  > ⚠️  > ✅  
+            
+      - ltp.AD006
+      last run: https://d.kernelci.org/test/maestro:6b35858fa12a50a48fde8654
+      history:  > ⚠️  > ✅  
+            
+      - ltp.AD008
+      last run: https://d.kernelci.org/test/maestro:6b35858fa12a50a48fde8652
+      history:  > ⚠️  > ✅  
+            
+
+
+Sent every day if there were changes in the past 24 hours.
+Legend: ✅ PASS   ❌ FAIL  ⚠️ INCONCLUSIVE
 
 --
-Thanks,
-Sasha
+This is an experimental report format. Please send feedback in!
+Talk to us at kernelci@lists.linux.dev
+
+Made with love by the KernelCI team - https://kernelci.org
