@@ -1,59 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798744976;
-	b=3RCipTGs7du0TehnkUoE0//LeiovLdAKRPUfVvf98hq7Gtz8Y7wzDkH8k8wqQANeR++z
-	 KBclj8rW2u9f9GD1TV36JxWdePVsLk5WmF2+KEbfsixAOr6OMzyrDAF//TlhG+opXjX2H
-	 uZC5drnge4MSahUi0Axd2sblioUBsJ7ZhDTpR4YVMArfbLhhrV8360v3KuDFsvGDmfI9u
-	 6T71vfsvE3G99Z8Nk70i+e/JrZ2CSFWbpK8iIhfAk+S2DE3/72y0UsTs+2vEgxrXl5jWg
-	 o/cwYCBt0DbmltwXBn1HCLl9ZEi+ZQcsib7m/qbUQM2tI2eg8y46GCZDJTxlVG3QNog==
+	t=1798745410;
+	b=FeT50KIkYVxU3Ewer70jlLrUxsXajjNv006mkI1lyzlSaKdF0ILBUAWeYf3mlsYNqZ5m
+	 dhqJ+49LHXqAsZ1t/XcylnczDR89TtpxmGbR4Mc5mvdvFx3S2Ax/mfKBDQwc5nAQjZxky
+	 mKu/J3sRo6557kUSrlmJO4rkvR4VhVsOUiFCCC9Yhmq7nqBSmAbmSCsvz+PvbK23ur3e2
+	 jmEQN+eKIl7uDAWQv8DKwsjN2Gi+vbT7W+LZgUtZ4I9vNIjfP7nT2Re69CgS+mRDJYoje
+	 G1SqWYt6x8v6yASSf2VpyOYmTkzpjDnGUd1acCpUCnLTMV8VL83kHE+6PR2AoOrpW6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798744976;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=076hmuVbXytQkt+5WoFDpmd2tVHJDnErevWmuJVLlZw=;
-	b=ZWto17LJsiiBbqkCGdjK6mugn3LzCzeK9PHM2KGZilS9NavdrQ8Ljey271OuWepllFnx
-	 flIx3ovGDKObGpsLzZvhSP4zYqe0rJu9REqBmdF5+rHRmXhAbZTV9ZyeIY9A0e6WAw0vL
-	 IY6486OESotiS3OF7Wmb4apqiyjsQCe5RepftQwOvoe3CwkddmstBhVxAIF++Vg/ITyHi
-	 Xu1pMZ1ax/OOcEf5Q8nT0b5qWlF6NJeMak9KWiESLw6ngDtDE9eR0lGjkmx7ZNMrSNt2A
-	 /Cb9p7P5MOpqGOwZVyi+JzKm4cj6WtcujE6IN6aWO7eDxBioQ6wq/CI574vHbsdavzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798745410;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=+Vn1yzBLdaEqs8C7pAoD/UQv4M5DORCT6q38nElYCUs=;
+	b=DzAuKejKYhnyAVb7ahfm5LYDk9N0HsKv5R7DJj9dzKOaEODolhdnNByogJBqxtK9e+X3
+	 wWbfnwx5b08be0usIrgNsCe3QlbT8/GkDmYsgHq4L27BYod9PM/pAorIu06f0O8R3z6+3
+	 NYRI4xSA/xO8dCEVle7SKvdAx+lVwjPpEBFxXGJ9wtMpeJOE3QvoJvRqQfTh3le5XxPKx
+	 BIIl0BTGR90mhXHrHCNe6puX31w6bN6k4t5G0L3X7TLPQtKowFGD2ErM5GeC+ec1yIqJH
+	 gXvrkT3llVDZgvDG+IO6uTt1Xhc81OSNjqnzDAKMs1w7ogdGTRq9RroyOxm45v1VEgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WyAWT1SB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jQt07jRn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 104A2606A687;
-	Thu, 31 Dec 2026 19:22:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69C34606A31F;
+	Thu, 31 Dec 2026 19:30:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WyAWT1SB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0153A1F000E0;
-	Thu, 31 Dec 2026 19:22:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jQt07jRn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 422341F000C4;
+	Thu, 31 Dec 2026 19:30:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798744975;
-	bh=076hmuVbXytQkt+5WoFDpmd2tVHJDnErevWmuJVLlZw=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=WyAWT1SBsUF5fq0E8Tq2g0m63aNtfCWHuSbRkrZWX2MHkrw7cF2wemMYwK0YsHi1d
-	 quLJADbVtapdx0qvynEIAl4uby8w51Ms4N8O/I0S26+f6GGtln0q8K2jNfPYSFczbk
-	 dpmeDFxHVU5KcmSUiMuCwTP6I0gJmhHDZtKOOM6rN2iyYWumu1LV7npvt1PIkXFw3x
-	 N8S8XYuRWiGdVnYYFpaqVSIE7uVN4JJl/fu22o9XpIXGanF5VePPVziKPLj3L6r+wv
-	 RV9KWR4hzL/nZYffNBSbARpEyv0LCCOXZn2RoiQSVKRSljeSgVstEZK5LL3bgJvdco
-	 HwNUtAI82KC+A==
-Subject: Re: [PATCH net 3/3] loopback: drop unconfirmed conntrack entries
-From: netdev-bot+sashiko@kernel.org
-To: sbfmt06@gmail.com
-Cc: edumazet@kernel.org, dsahern@kernel.org, idosch@nvidia.com,
- davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, fw@strlen.de, andrew+netdev@lunn.ch, netdev@vger.kernel.org,
- stable@vger.kernel.org
-Date: Thu, 31 Dec 2026 19:22:54 +0000
-Message-ID: <179874497453.2435140.9553773349385762125@kernel.org>
-In-Reply-To: <20261229072014.143-4-sbfmt06@gmail.com>
-References: <20261229072014.143-4-sbfmt06@gmail.com>
-X-sashiko-severity: High
+	s=k20260515; t=1798745410;
+	bh=+Vn1yzBLdaEqs8C7pAoD/UQv4M5DORCT6q38nElYCUs=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=jQt07jRn3SFpFC5msBFRyrte0/uotoazLWuTZMW58E4sdSc1b2XELMYy3WrNrfg/M
+	 3/cfcdIa0UU6P3xcJB3UjLbvMClPVIse82JP27s3FGRuBZvfQ/RGkWjdmkJYNRloW6
+	 O1/vHrvhVm4CSlxSA+ojOTkYtPzloNMkloCQeSHd2n3Il46hZG8hEdiP3TLJJ4gd+P
+	 inLxKPIuZ+Qm67i0KbsovR/WGwagcNENd/KjX+/j4t1kvA781x0jfREHJquWgdqem5
+	 0kSbLMoYCisZwDdayFnTr01pd32wAaalXksvaXnyKyx7PhuYS/UYc5n08IiN10OS74
+	 DdQvV5m1zQ+MQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 3CCE2380820F;
+	Thu, 31 Dec 2026 19:30:10 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,275 +53,65 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net 00/11] mptcp: misc fixes for v7.5-rc1
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179874540903.4157065.1568939831968544866.git-patchwork-notify@kernel.org>
+Date: Thu, 31 Dec 2026 19:30:09 +0000
+References: 
+ <20261230-net-mptcp-misc-fixes-7-5-rc1-v1-0-ab56669a26ee@kernel.org>
+In-Reply-To: 
+ <20261230-net-mptcp-misc-fixes-7-5-rc1-v1-0-ab56669a26ee@kernel.org>
+To: Matthieu Baerts <matttbe@kernel.org>
+Cc: martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, fw@strlen.de, cuitao@kylinos.cn, netdev@vger.kernel.org,
+ mptcp@lists.linux.dev, stable@vger.kernel.org, quanyeyang@proton.me
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issue(s) to consider.
+Hello:
 
-Critical: 0 · High: 3 · Medium: 0 · Low: 2
+This series was applied to netdev/net.git (main)
+by Jakub Kicinski <kuba@kernel.org>:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+On Wed, 30 Dec 2026 00:28:08 +0100 you wrote:
+> Here are some unrelated fixes for v7.5-rc1 (or newer):
+> 
+> - Patch 1: reset MP_JOIN subflows established with a crossed SYN, as the
+>   HMAC of the peer has never been checked. A fix for v5.7.
+> 
+> - Patch 2: fix corrupted data with MSG_PEEK after a partly peeked skb. A
+>   fix for a fix introduced in v6.18 and backported to v6.6.
+> 
+> [...]
 
-- [High] The fix is incomplete: the ct->ext double free from the
-  changelog stays reachable through a VRF device.
-- [High] The fix also misses the VXLAN route-short-circuit (RSC) path,
-  another place where a transmitted skb is put back into the receive…
-- [High] Regression: the check 'ct && !nf_ct_is_confirmed(ct)' in
-  loopback_drop_unconfirmed_ct() also strips the conntrack entry from…
-- [Low] Undisclosed behaviour change: loopback_drop_unconfirmed_ct()
-  drops the entry from every packet on lo that carries an unconfirmed…
-- [Low] loopback: inaccurate Fixes tag and commit claim about unconfirmed
-  ct
+Here is the summary with links:
+  - [net,01/11] mptcp: reset MP_JOIN subflows on simult connect
+    https://git.kernel.org/netdev/net/c/841a9dbc930c
+  - [net,02/11] mptcp: fix MSG_PEEK after a partly peeked skb
+    https://git.kernel.org/netdev/net/c/8b69404d4a2c
+  - [net,03/11] mptcp: forbid fallback when queuing an MP_JOIN
+    https://git.kernel.org/netdev/net/c/8c184cd8ac1b
+  - [net,04/11] mptcp: keep mapping when flushing the join list
+    https://git.kernel.org/netdev/net/c/54661c7ce5ce
+  - [net,05/11] mptcp: close the subflows from the join list
+    https://git.kernel.org/netdev/net/c/977a48bdc255
+  - [net,06/11] mptcp: close subflows closed while in the join list
+    https://git.kernel.org/netdev/net/c/19f34eba3cac
+  - [net,07/11] mptcp: detach refused MP_JOIN subflows from the socket
+    https://git.kernel.org/netdev/net/c/aa170c6227d1
+  - [net,08/11] mptcp: don't pass unmapped data before a reset
+    https://git.kernel.org/netdev/net/c/8532f8c95010
+  - [net,09/11] mptcp: pm: userspace: don't set accept_subflow
+    https://git.kernel.org/netdev/net/c/8095f0c62017
+  - [net,10/11] mptcp: pm: bound extra_subflows admission on userspace PM
+    https://git.kernel.org/netdev/net/c/8d8a8f4f757e
+  - [net,11/11] mptcp: pm: tolerate extra_subflows reset on disconnect
+    https://git.kernel.org/netdev/net/c/9729efee048a
 
---
-
-loopback: drop unconfirmed conntrack entries
-
-This commit makes loopback_xmit() drop unconfirmed conntrack entries before
-the skb is queued to the receive path. It addresses a double free of ct->ext
-in nf_ct_ext_add(), seen when a qdisc duplicates or splits a packet whose
-unconfirmed entry was attached by act_ct and the results are received on
-different CPUs.
-
-> diff --git a/drivers/net/loopback.c b/drivers/net/loopback.c
-> index 1e6d1b7d71ba0..5fcbc2f0fcce7 100644
-> --- a/drivers/net/loopback.c
-> +++ b/drivers/net/loopback.c
-
-[ ... ]
-
-> @@ -64,6 +65,20 @@
->  struct net_device *blackhole_netdev;
->  EXPORT_SYMBOL(blackhole_netdev);
->  
-> +/* Copies and segments of a packet share its conntrack entry.  That is only
-> + * safe once the entry is confirmed: they can be received on several CPUs.
-> + */
-> +static void loopback_drop_unconfirmed_ct(struct sk_buff *skb)
-> +{
-> +#if IS_ENABLED(CONFIG_NF_CONNTRACK)
-> +	enum ip_conntrack_info ctinfo;
-> +	const struct nf_conn *ct = nf_ct_get(skb, &ctinfo);
-> +
-> +	if (ct && !nf_ct_is_confirmed(ct))
-> +		nf_reset_ct(skb);
-
-[Severity: Low]
-This isn't a runtime bug, but are the changelog's description of the
-trigger and the Fixes: tag accurate? The changelog says:
-
-    It is unconfirmed if tc act_ct attached it on egress.
-
-and:
-
-    Packets that the host sends to itself keep their entry, because it is
-    confirmed in the POSTROUTING hook.
-
-Locally generated replies to an OUTPUT reject don't seem to fit either
-statement. nf_send_reset() and icmp_glue_bits() call nf_ct_attach(), and
-nf_conntrack_attach() puts the rejected packet's unconfirmed entry on
-the reply as IP_CT_RELATED_REPLY. In POSTROUTING,
-__nf_conntrack_confirm() returns NF_ACCEPT for anything that isn't
-IP_CT_DIR_ORIGINAL, so the reply reaches loopback_xmit() with its entry
-still unconfirmed, and this patch drops it. act_ct isn't involved.
-
-The double free also looks reachable that way before this patch. If
-netem on lo duplicates such a reply and the copies are received on
-different CPUs, both can get to nft_ct_expect_obj_eval() or
-nft_ct_helper_obj_eval() with the same entry. Neither function skips
-IP_CT_RELATED_REPLY, so both CPUs could end up in the unlocked
-krealloc() of ct->ext in nf_ct_ext_add().
-
-If so, Fixes: b57dc7c13ea9 ("net/sched: Introduce action ct") names one
-way to trigger the problem rather than the commit that introduced it,
-and it suggests that kernels or configs without act_ct are not affected.
-
-Which commit should the tag point to? nf_conntrack_attach() goes back to
-9fb9cbb1082d ("[NETFILTER]: Add nf_conntrack subsystem."), and
-nf_ct_ext_add() to ecfab2c9fe55 ("[NETFILTER]: nf_conntrack: introduce
-extension infrastructure").
-
-Could the changelog also describe the reject reply case, both as a
-trigger without act_ct and as host-to-self traffic that loses its entry
-with this change?
-
-[Severity: High]
-Does this check in loopback_drop_unconfirmed_ct() also strip the entry from
-locally generated reject replies?
-
-When an OUTPUT rule rejects the first packet of a flow, that packet's entry
-is never confirmed or hashed. nf_send_reset() and icmp_glue_bits() call
-nf_ct_attach(), which puts the same entry on the RST or ICMP error:
-
-net/netfilter/nf_conntrack_core.c:nf_conntrack_attach() {
-	...
-	if (CTINFO2DIR(ctinfo) == IP_CT_DIR_ORIGINAL)
-		ctinfo = IP_CT_RELATED_REPLY;
-	...
-}
-
-In POSTROUTING such a reply is accepted without being confirmed:
-
-net/netfilter/nf_conntrack_core.c:__nf_conntrack_confirm() {
-	...
-	if (CTINFO2DIR(ctinfo) != IP_CT_DIR_ORIGINAL)
-		return NF_ACCEPT;
-	...
-}
-
-So the reply reaches loopback_xmit() with an unconfirmed entry, which seems
-to differ from this part of the changelog:
-
-    Packets that the host sends to itself keep their entry, because it is
-    confirmed in the POSTROUTING hook.
-
-Before this patch, INPUT saw these replies as RELATED.
-
-With the entry removed, nf_conntrack_inet_error() can't find the inner tuple
-of an ICMP error because the entry was never hashed, and a lone RST doesn't
-create a new entry in tcp_new(). nft_ct_get_eval() then reports INVALID.
-
-If a ruleset accepts "ct state established,related" and drops invalid packets
-before any general accept for lo, would a local TCP connect() that is
-rejected in OUTPUT now retry its SYNs until it times out, instead of failing
-right away? Neither act_ct nor netem is needed for this.
-
-Could the drop skip reply-direction packets, for example with
-CTINFO2DIR(ctinfo), or be limited to entries attached by act_ct?
-
-[Severity: Low]
-Should the changelog mention that uncommitted act_ct state no longer crosses
-lo? The condition has no test for sharing, so a single packet that was never
-duplicated or split loses its entry too.
-
-For setups that run act_ct without commit on lo egress and use the result on
-lo ingress:
-
-- flower matches on ct_state, ct_zone, ct_mark or ct_label no longer see the
-  entry, because skb_flow_dissect_ct() returns early when there is no ct and
-  post_ct is not set
-
-- receive-side netfilter does a fresh lookup in its own configured zone
-  instead of keeping the act_ct entry
-
-The changelog says that packets the host sends to itself keep their entry.
-Does that hold when act_ct on lo egress uses a different zone?
-
-net/sched/act_ct.c:tcf_ct_skb_nfct_cached() {
-	...
-	if (nf_ct_zone(ct)->id != p->zone)
-		goto drop_ct;
-	...
-}
-
-Here the entry confirmed in POSTROUTING is discarded, and tcf_ct_act() only
-confirms its replacement when commit is set. The replacement is then dropped
-by this patch.
-
-If that state is meant to be preserved, could the drop be limited to shared
-entries?
-
-> +#endif
-> +}
-> +
->  /* The higher levels take care of making this non-reentrant (it's
->   * called with bh's disabled).
->   */
-> @@ -85,6 +100,8 @@ static netdev_tx_t loopback_xmit(struct sk_buff *skb,
->  	 */
->  	skb_dst_force(skb);
->  
-> +	loopback_drop_unconfirmed_ct(skb);
-> +
-
-[Severity: High]
-The changelog says loopback_xmit() is "the one place that all of these
-packets go through". Can the same double free of ct->ext still be reached
-through a VRF device?
-
-vrf_local_xmit() also puts transmitted packets back into the receive path,
-and it leaves skb->_nfct in place:
-
-drivers/net/vrf.c:vrf_local_xmit() {
-	...
-	skb_orphan(skb);
-
-	skb_dst_set(skb, dst);
-	...
-	skb->protocol = eth_type_trans(skb, dev);
-
-	if (likely(__netif_rx(skb) == NET_RX_SUCCESS))
-	...
-}
-
-vrf_nf_reset_ct() isn't called on this path, and it only clears the
-IP_CT_UNTRACKED marker.
-
-The setup would be a VRF device with a local address, act_ct without commit
-on its clsact egress, and a netem root qdisc that duplicates packets (or a
-qdisc that splits GSO packets). For locally destined packets, the path after
-the qdisc is:
-
-vrf_xmit()
-  vrf_process_v4_outbound() or vrf_process_v6_outbound()
-    vrf_local_xmit()
-      __netif_rx()
-
-If the copies are dequeued on different CPUs, both can run PREROUTING with
-the same unconfirmed entry. nf_conntrack_in() keeps an entry that is already
-attached, so nft_ct_expect_obj_eval() can get to the unlocked krealloc() in
-nf_ct_ext_add() on both CPUs.
-
-POSTROUTING doesn't confirm the entry here either, because nf_confirm()
-returns early when in_vrf_postrouting() is true.
-
-This was traced in the code, not reproduced.
-
-Does vrf_local_xmit() need the same drop, or could the fix sit where the
-sharing is created or where the extension area is modified, so that it covers
-every egress-to-ingress path?
-
-[Severity: High]
-Is the VXLAN route short-circuit path another one that bypasses this drop?
-When the FDB remote is the any address and did_rsc is set, vxlan_xmit_one()
-does:
-
-drivers/net/vxlan/vxlan_core.c:vxlan_xmit_one() {
-	...
-	if (did_rsc) {
-		/* short-circuited back to local bridge */
-		vxlan_encap_bypass(skb, vxlan, vxlan, cfg,
-				   default_vni, true);
-		return;
-	}
-	...
-}
-
-vxlan_encap_bypass() then calls __netif_rx() with skb->_nfct intact.
-
-The caller in encap_bypass_if_local() runs skb_scrub_packet() first, which
-includes nf_reset_ct(). The did_rsc branch has no such step.
-
-The conditions would be:
-
-- a VXLAN device with RSC enabled and a router-flagged FDB entry
-- a neighbour entry whose MAC differs from the packet's destination MAC
-- an FDB entry with an any remote for the rewritten MAC
-- act_ct without commit on egress, and a netem root qdisc that duplicates
-
-Copies dequeued on different CPUs would then share one unconfirmed entry in
-PREROUTING, and could race in nf_ct_ext_add() as described in the changelog.
-This was also traced in the code, not reproduced.
-
-Should the did_rsc branch scrub the skb, or at least drop the conntrack
-entry, before calling vxlan_encap_bypass()?
-
->  	reason = eth_type_trans_careful(skb, dev);
->  	if (unlikely(reason)) {
->  		dev_core_stats_tx_dropped_inc(dev);
-
+You are awesome, thank you!
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261229072014.143-1-sbfmt06%40gmail.com
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
