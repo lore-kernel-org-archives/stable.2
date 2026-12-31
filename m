@@ -1,60 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798745528;
-	b=M2chNX89ZgivMGvH1wiPS036sLTknpjSgJ3HVuoJzJHLyqInzmS54ZVWYMXqja4Oingy
-	 tjRyjfGd1pGdLAxA34PSjpJIff3jRgbhWLu9ISSHHxl+yla0oBbx4+ZKM5A/DYOfHYPwX
-	 KtaDUv47lEf73eLptwdeF3oqZdm0a8Vavj05BzQYP4xbRKbUROMm8eZPmEFU7EqQBC3qK
-	 N5223sOphPQSm1a0/JAuHXbJFlKe+UBAzTE7YERUvHKSiOAGY/XuQKxx8oI4nlwlxYpcc
-	 oeOjQqLjsMqFpYovVDQNKY03Oz1XIdh+yam/AIqgao7N2ip4hD/ib+3nqGHhbBFZbmw==
+	t=1798745634;
+	b=pIgaEot2FgjWLeOWBZREUoRgQRn1xfvLrl9OqGnf4ZDHhvzlu6QOKaIbVVKMIyziTKto
+	 nYuaz/3jtJIFHQ9bYSiRHGcbxda+BoTnOzEt9miflFViYZRtqFOmjYn6g0Qgc5gs3wPbT
+	 WGePW4su7DiaQiBufFf/ENQAM0rdp1bb8J7aBFwq6zjrSGy8/FpGBwYkyC+04NP8FsxEA
+	 VTt6WjgjV92CJXW+WJXAKZb95X6ZKPRl56CMeP3XFXQ4tCl17ekdFgRoB578wsMpreVsc
+	 6RXph+/QoQHJvi4QS4rRq2OPaQyNtQPnftAjsgxePQM+fp4pMQJV9MttQf2r5opcGxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798745528;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=VVdg63Dhd5dddZAlW4nElMlYFurT2RCH48lvqDimmD8=;
-	b=zIxzhLqdIR2Y7YQsKKiqTDwgVW/sConed1dxjtR1o/ZJAKAp3tr23sc5ScVhRsAm+1+o
-	 gkJpwp6mmUz+MpDJzuIERIgSKvCBT2iJL9ZYmzTFm/3lnkCwBWxgkYh3rc1Pw2bdSvlp1
-	 nt4YsTCZLqUndhvUrRnA1BlVkXjSBvzu8VBV8fZrS+K0LIQT/uuiioB1QwlzHflB4KX7h
-	 FronSph2ZWZ4IwJdvRzwqrxBWHPPfg4Ip17Pr8Z8f8cHtD+UAJUQSlEc+oyjMo3+FrnLA
-	 dqdFomHaAXDTmcB1R8pfc7UCZ69c4u/xZDKfAvfxEr58PxfrqKjt3lKhiUDRQZr0OqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798745634;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=eWU11mPKStJ5LeKaMKYreGE+tRz2suLKvuwWra9J0lA=;
+	b=Qslkax8NCHfwlGrqxYtHduiDVd7kY3ZFfyUi8kKDBvPEndbk7vGAWLA9l8TzPuTzHaAd
+	 u/wLttGKbwjua9GCGv34xxQ30j3CoF1wM9fDLpKn/x1MNLz74Amuqc8hYAaO7sBHy9JU6
+	 9PqykYldXBmokwRiJaZ+0kU15m/N1NSC50ACPXPqN86bPwg1Hd4/lGFjyEAjYQHlcwvL/
+	 h/yLwIsPX0P3ye8+THckW5AWp9Iu7Sy22eRRBp8PqQ6UDR0dhzlwth3iZE6bBWLVE0JBt
+	 1+nskZcnp73MvAwbiihp2xgnNfN8GPweqY+5GTP+eM8Sj8MrKKhI6SbF5nugIIxbPJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=esPPcz44;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JiFJ5PCr;
+	arc=none smtp.remote-ip=209.85.216.44
+Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F7AE606A31F;
-	Thu, 31 Dec 2026 19:32:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32165606A31F
+	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 19:33:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32165606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=esPPcz44
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10D9B1F000CA;
-	Thu, 31 Dec 2026 19:32:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798745527;
-	bh=VVdg63Dhd5dddZAlW4nElMlYFurT2RCH48lvqDimmD8=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=esPPcz44LyTryyqqa9pxN9yndz73pJZS+LKsKcFzEsnoKen99sqB2l37ynvRsg+OV
-	 2udQRiHkGxCrM75J9x6MQA44GP8T+g0AEjbDkF+t0DCabnP1KbD7RVCKa29amSrKV3
-	 QXRwWaq/SHFTpg2ZlR48muGxYrcImYigh8o8gnAHlPpTdjLJKe2hOUxy9W0tRlB9F1
-	 H3n2Dx+YKmyALI7fKr+TKla4aKED5q0w+Bo+2ElYPTQkDzmelyKpjjaoV2Yzci62jH
-	 Iv3Hcnd5rH0PXpW4PJ3b8P2WmzA8+P2I3Rf6uEfYbs/2pJ0SYlQUBHa+5rUN5fpDhn
-	 KC2HUEyCL96MA==
-Subject:
- Re: [PATCH net] wireguard: receive: let the stack verify inner checksums
-From: netdev-bot+sashiko@kernel.org
-To: qingfang.deng@linux.dev
-Cc: Jason@zx2c4.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- wireguard@lists.zx2c4.com, netdev@vger.kernel.org, antonio@mandelbit.com,
- stable@vger.kernel.org
-Date: Thu, 31 Dec 2026 19:32:06 +0000
-Message-ID: <179874552661.2435140.14070526321097347259@kernel.org>
-In-Reply-To: <20261230072926.25330-1-qingfang.deng@linux.dev>
-References: <20261230072926.25330-1-qingfang.deng@linux.dev>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JiFJ5PCr
+Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3bba3afdf60so4336103a91.0
+        for <stable@vger.kernel.org>; Thu, 31 Dec 2026 11:33:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798745633; x=1799350433; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=eWU11mPKStJ5LeKaMKYreGE+tRz2suLKvuwWra9J0lA=;
+        b=JiFJ5PCrR90eJq4K9wOhackDiQ1ybyFOZG5qiipcsMLqZ1qUKXqa8B4RZadXBARqvq
+         lhU1K4izNGM/nwwXoLU/CCkZ+f92Pd/l11BIjBKCuf0cCyGQpjxTT7Xe1i0ckQT+T/4i
+         GzKyuPwL5Df8GIgIlW1TgDdKtTeKHWyjdaF5UpCT3BHe7gas18X1u/3TkLurypLVQ0ED
+         ZYRpteLrgYePOkqZpHKKX2+JuXf9fuF5CIYxeNiA7+12CCPf8TSFbNsfP557Ov/MQW+v
+         eGTzc8SlR5Nf1mlNPCXQvOYwEUcXhAIxGMCqcN6gekO1BSfh/KxMBwils7Imo6VgctU9
+         sSVQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798745633; x=1799350433;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=eWU11mPKStJ5LeKaMKYreGE+tRz2suLKvuwWra9J0lA=;
+        b=iEIy5kvlUdWGBNK/2884y98wXsCJYPQE0vSnaKKFP8bJAeQSPHKWCmC5dnekkUg5jZ
+         emEMBTcH9dvnPri/Yf23IfSzzqxzwyuxSZ3L4AZqnjtO3lpLQKzHDaplcYrY/0rAgTWv
+         v4VgacdzOPseFRGl5+oGSY0fR8Y06xWdTuA2c692eGaSVj3/CYcuoaW2D6t7yLlKcqgT
+         /mU5XC8kCEVrcZQNwFihy3baBjDL/RHcRhQB/PsIi9maVthFwQbRBf2prKStFLQvrc6x
+         6ySCGyHhI8m+7QQvVbkJOdGfLlvFUXzhrJfPaxVeLtLJ2bq16DkE3Yel5y7I9YfqQIFz
+         /73Q==
+X-Forwarded-Encrypted: i=1; AL+hErEbpefsE7Om1EVJRSe+9WYICF+LOrtpuGxQ5Rwij4+7hPhJeQus20BcwL5kx1AqHwudGjvT9v0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uETMDr3+1SP1WIfxPBNnzV7/Gg1hzcq8u6Bhl20AHSYw62LyEPF
+	TauwTcekQ38NyEQixjmR5ycqfilg1/NrlvJr7M9yKNFlvAGSxwz+g21hmrvJ6sQfhEI=
+X-Gm-Gg: AZFdTZet9WmvVuz4IaDJsYf+uZr6UllnvYP/r23kyWBEHGWiX499u+Sle0rKfiTEtTv
+	qYawiLIuN06T8W00WLFELXz+P7o7RWWDGXjSS3ofpc1sIe+NROii1TF6osobJ8jZc6D3UfdjfHr
+	tBwggY+WkNWmcb6R37hsxTGOOLHdzZLzqRSP8M4WDxZwvQTkg9nk0uz6CjmHIU2NV3idDaU2b6T
+	fC1X1+OAxbuFLqxjaaRinKvsa0tuJhbIfh6rVbGO7YEcJHlrqlCUTIleIVfX7sgupqjuGlJzkRw
+	z0uOVTlGom931IUejj0q5fnXMbi8B+0NDfFZMJRlMsq6BPocfA2ABXvM1Tw/xhQjfWpdotEHTnW
+	H5lthkZ/WoZVXeorzF1Fp8e1Gb5ZoejBC56Rp6aG6ajsFMNiMOiXP7s2h9J7tVY0mifjZ0jybv+
+	1g0ZgjrkLiMi9b7Gl4OyigOEYqzlwa2I8Ahs1japijTbznh+kaC/BLjUefagHK1CkjANCqaznhm
+	RxAg1I6gd4lWoZ2lRB7WVHjEi4U8y0ge+2/pnrdC5W26iG4K7BIMwPz6rv1SnUHdAm52L/9chmT
+	jbF4br7bTDx+zwMiUj7zEMJeUWqOKNxAezU2rofLE7WSOvdn7tD2wnjqDEYlnHcl/UI6Jm5uuOi
+	sMO9DknFS
+X-Received: by 2002:a17:90a:d443:b0:3bc:78ba:c891 with SMTP id 98e67ed59e1d1-3bc78ca215fmr10947517a91.21.1798745632472;
+        Thu, 31 Dec 2026 11:33:52 -0800 (PST)
+Received: from localhost.localdomain ([182.69.132.232])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6fb3441asm60595243a91.5.2026.12.31.11.33.46
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 31 Dec 2026 11:33:51 -0800 (PST)
+From: Arnav Garg <gargarnav2007@gmail.com>
+To: sgarzare@osdev.it,
+	bobbyeshleman@meta.com
+Cc: mhal@rbox.co,
+	decui@microsoft.com,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	stable@vger.kernel.org,
+	netdev@vger.kernel.org,
+	virtualization@lists.linux.dev,
+	linux-hyperv@vger.kernel.org
+Subject: [PATCH net v2] vsock: drop the transport of a failed connect() in listen()
+Date: Fri,  1 Jan 2027 01:03:41 +0530
+Message-ID: <20261231193341.8077-1-gargarnav2007@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,134 +106,60 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+If connect() fails, the socket goes back to SS_UNCONNECTED but hangs on to
+its transport. listen() is fine with that, so you can end up with a
+listener that has vsk->transport and vsk->trans set.
 
-Critical: 0 · High: 0 · Medium: 1 (1) · Low: 0
+The virtio receive path doesn't expect that. It skips the transport check
+for TCP_LISTEN, and virtio_transport_space_update() uses vsk->trans as a
+struct virtio_vsock_sock as long as it isn't NULL. If the failed connect()
+went over virtio too, no harm done. But on a Hyper-V guest vsk->trans is a
+struct hvsock, so a loopback connection to the listener takes tx_lock on
+top of hvsock::vm_srv_id. That starts with the local port, so the lock
+looks taken and the CPU gets stuck. Any local user can hang the guest.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Drop the old transport in listen(). There's no need to call its release()
+first, an SS_UNCONNECTED socket never got connected so there's nothing to
+shut down. listen() after a failed connect() still works.
 
-- [Medium] The commit message does not disclose the receive-side cost of
-  this change.
+Fixes: c0cfa2d8a788 ("vsock: add multi-transports support")
+Cc: stable@vger.kernel.org
+Suggested-by: Michal Luczaj <mhal@rbox.co>
+Assisted-by: Claude:claude-opus-5-6
+Signed-off-by: Arnav Garg <gargarnav2007@gmail.com>
+---
+v2:
+ - just call vsock_deassign_transport() in listen() instead of the full
+   reset, no new helper (Michal)
+v1: https://lore.kernel.org/netdev/20261230082915.47911-1-gargarnav2007@gmail.com/
 
-Pre-existing issues:
-- [Medium] This problem wasn't introduced by this patch, but the per-peer
-  byte counters have a data race.
+Tested on mainline with KASAN and lockdep, using a small fake G2H transport
+that copies struct hvsock and hv_sock's init/connect. It still crashes
+without the patch and is clean with it, and vsock_test over loopback
+passes. I saw the original hang on a real Hyper-V guest (Azure), but
+haven't run the fix there.
 
---
+ net/vmw_vsock/af_vsock.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-wireguard: receive: let the stack verify inner checksums
-
-This commit stops WireGuard from marking decrypted inner packets as
-CHECKSUM_UNNECESSARY and stops advertising NETIF_F_RXCSUM. Inner packets now
-reach GRO with CHECKSUM_NONE, so the stack detects TCP/UDP checksums that were
-already wrong before the peer encapsulated the packet.
-
-> diff --git a/drivers/net/wireguard/receive.c b/drivers/net/wireguard/receive.c
-> index 824bbefce61c7..c154dfda53c84 100644
-> --- a/drivers/net/wireguard/receive.c
-> +++ b/drivers/net/wireguard/receive.c
-> @@ -373,14 +373,6 @@ static void wg_packet_consume_data_done(struct wg_peer *peer,
->  		goto dishonest_packet_type;
->  
->  	skb->dev = dev;
-> -	/* We've already verified the Poly1305 auth tag, which means this packet
-> -	 * was not modified in transit. We can therefore tell the networking
-> -	 * stack that all checksums of every layer of encapsulation have already
-> -	 * been checked "by the hardware" and therefore is unnecessary to check
-> -	 * again in software.
-> -	 */
-> -	skb->ip_summed = CHECKSUM_UNNECESSARY;
-> -	skb->csum_level = ~0; /* All levels */
-
-[Severity: Medium]
-The correctness argument looks sound, but could the changelog also mention the
-receive-side cost of removing this? It currently says only:
-
-    The inner packet then reaches GRO with CHECKSUM_NONE and a zero csum_level
-    so the stack can verify checksums as usual.
-
-With ip_summed left at CHECKSUM_NONE, dev_gro_receive() in net/core/gro.c no
-longer sets a non-zero csum_cnt:
-
-	case CHECKSUM_UNNECESSARY:
-		NAPI_GRO_CB(skb)->csum_cnt = skb->csum_level + 1;
-		break;
-
-Inner TCP packets, and inner UDP packets with a non-zero checksum that GRO or
-the socket validates, then need a software checksum pass over the payload.
-
-For GRO-handled traffic, that pass runs inline from the per-peer NAPI poll:
-
-wg_packet_rx_poll()
-  wg_packet_consume_data_done()
-    napi_gro_receive()
-      dev_gro_receive()
-        tcp4_gro_receive()
-          skb_gro_checksum_validate()
-            __skb_gro_checksum_complete()
-
-This is the serialized per-peer stage, not the decrypt workers that run in
-parallel across CPUs. TCP traffic that a WireGuard gateway only forwards is
-also summed in GRO now, where it previously was not.
-
-Since this is tagged for stable, would it make sense to describe the tradeoff
-in the changelog, ideally with before/after single-peer receive throughput
-numbers?
-
->  	skb->protocol = ip_tunnel_parse_protocol(skb);
->  	if (skb->protocol == htons(ETH_P_IP)) {
->  		len = ntohs(ip_hdr(skb)->tot_len);
-
-[Severity: Medium]
-This is a pre-existing issue and was not introduced by this patch, but can the
-per-peer byte counters lose updates?
-
-Later in wg_packet_consume_data_done(), the packet is accounted through
-update_rx_stats() in drivers/net/wireguard/receive.c, which does a plain
-read-modify-write on a u64:
-
-	peer->rx_bytes += len;
-
-The handshake receive worker calls the same helper for the same peer from
-wg_receive_handshake_packet():
-
-	local_bh_disable();
-	update_rx_stats(peer, skb->len);
-	local_bh_enable();
-
-Disabling BH only excludes the local CPU, and the two contexts share no lock.
-If a handshake message is processed while data is flowing, can this happen?
-
-CPU0: wg_packet_rx_poll()           CPU1: wg_packet_handshake_receive_worker()
-  loads rx_bytes = X
-                                      stores rx_bytes = X + handshake len
-  stores rx_bytes = X + data len
-
-In that case the handshake bytes would be lost.
-
-peer->tx_bytes looks similar. wg_socket_send_skb_to_peer() in
-drivers/net/wireguard/socket.c updates it under only the shared side of
-endpoint_lock:
-
-	read_lock_bh(&peer->endpoint_lock);
-	...
-	if (likely(!ret))
-		peer->tx_bytes += skb_len;
-	read_unlock_bh(&peer->endpoint_lock);
-
-Doesn't that allow wg_packet_tx_worker() and the handshake senders to update
-tx_bytes concurrently?
-
-On the reader side, get_peer() in drivers/net/wireguard/netlink.c passes
-peer->tx_bytes and peer->rx_bytes to nla_put_u64_64bit() with plain loads and
-no exclusion against these writers. Can those 64-bit reads tear on 32-bit
-systems?
-
+diff --git a/net/vmw_vsock/af_vsock.c b/net/vmw_vsock/af_vsock.c
+index 4d37980f4..d755c3361 100644
+--- a/net/vmw_vsock/af_vsock.c
++++ b/net/vmw_vsock/af_vsock.c
+@@ -1989,6 +1989,11 @@ static int vsock_listen(struct socket *sock, int backlog)
+ 
+ 	vsk = vsock_sk(sk);
+ 
++	/* If a transport is inherited from a failed connect(), drop it.
++	 * No point invoking transport->release() for unconnected sockets.
++	 */
++	vsock_deassign_transport(vsk);
++
+ 	if (!vsock_addr_bound(&vsk->local_addr)) {
+ 		err = -EINVAL;
+ 		goto out;
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261230072926.25330-1-qingfang.deng%40linux.dev
+2.50.1 (Apple Git-155)
+
