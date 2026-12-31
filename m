@@ -1,72 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.240.48.63
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798704427;
-	b=34xGP/mv9s1BnteMyDy500SL53vyNYERyW8e87UhVEGjzN2UGb4zc3yzIiokgSvENe6s
-	 bNfdOPaUwJz5qVq31+no6FxzUfM3DQN8YXMk2K/TXfzAV8GPGXPPGl++xya0RuwhAIada
-	 6VT9l5DcgvRUw67i0qkohSTDN9Tn+ekZb5ibcv4ybW2G2phNb+i78FfJ87ghbMIiQFdZX
-	 PubPfKehLhzLoIb/Ci0ml3IutQqX5sX7kgF4dUnhZmBRwo2MMoXBFTU7Cj5hGKguTGoNP
-	 8sTlD6lJRZuXF5w8b9n4QbDfdzHrxJvUFNf9XiCmueUmSnjCF/W5kJ3hNHRT2CD517A==
+	t=1798705122;
+	b=FqtZCuYlTem8nJX6lyDdLpS2VINLA65HGDHN4ty1C3q/kDZbTyFxrwvXsvAfXMS/2BXM
+	 5hNp4ixQ1Zimsy8sdom4BKdKwABXAczv1Q+qtWDrXNHqEY0VQ5oJXoRKmt8NphGMyBxlX
+	 nFmAqOYlS6atMhsuRFHUR+kvfiJ7ZXznS5v8cMdn6myUTu52UVE9eFXuTTPqxsyOfrAwL
+	 nW3o/l8UVPSyYOjd6eAmTxHgHn7LMZNW7lzFWQTxoswiZJ2IgQtzO+naz6qih450AE926
+	 5VTP0q+/QFfPQ2OAtVfmGlBGgKGGMwxhQOvCQwqbnigxIl5cxSvE5L/Hv+pwXcCjVng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798704427;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=oWqWRz0/rrMYT2v9hYsEYlalt/yz/OlttbFJ+DiOOcs=;
-	b=AhkvyiG3ZZWnbzu9KMD03bxkzBKQl0/YZO7pT+HeTawZdCK2u+XQDAyMVMvSHRVjjSRJ
-	 b3hn5JC2/h54UrohUZMK9BApy0lh/gPskBJO6DKCb6EfcARnb6rr9eFAW0zr2q6AB9/wv
-	 EccEj5sW6++XeWf50Nmu4s6zZDl0y9U8f8hG3aWX0Ljjv5N8dGfxWIf0KRDcsmlR1aL+f
-	 c/CmesTxjaP4iDnUUTNxiRAapURN4hb4vAhaIzOoLjcATk7pcgDr/tVyOnyhFNOi6DlIy
-	 2oyGB82q5jYAQxOthHRGAAslNGaZohA/2B0q5pZNmrAgTFecrmoSrNkWyvFpWjndI3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798705122;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:In-Reply-To:References:
+	 From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:
+	 MIME-Version:Content-Type:Feedback-ID:X-SES-Outgoing;
+	bh=QSMGPtFVQ6kWpUg7sUkECFKvCMEmp79aCNoOP0zobf0=;
+	b=xXVxz/yp5ghfK7VXfz1V6rKEB/bWU9lrjOHO3YMzt3DiyCVeydcCozJVB3Y3P9in4jAD
+	 /tevYEim3WYOPiMBbMfPT0am5idAkt8hgGU7eXXaEHgzMfD9BtHTEBDP/rP9veNFpjZoe
+	 Hzp+8y3j0rBr7r84iHWlRXtKCDeFidjvOzRpmVgKNmqKo7/kNniiwSyyoa8yTYnlF3UCv
+	 1LuVkrXErVwf0cN5Z0tdgt23y7SUFXYEbqRzZZkplVmORbAO1bneyjZZbz4RnH6u9Le7i
+	 yr9RF5SU3if2vzbGliYfSzCEhOx0Ft2yNBJfZdFrZhGu3bBKVVfKjjL13Xb4wqNkPeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aq+j70xY;
-	arc=none smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=ahmedabdelfattah.dev;
+	spf=pass smtp.mailfrom=send.ahmedabdelfattah.dev;
+	dkim=pass header.d=ahmedabdelfattah.dev header.i=@ahmedabdelfattah.dev header.a=rsa-sha256 header.s=resend header.b=aszhzagY;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=fHWj8Ben;
+	arc=none smtp.remote-ip=54.240.48.63
+Received: from a48-63.smtp-out.amazonses.com (a48-63.smtp-out.amazonses.com [54.240.48.63])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4986606A31F;
-	Thu, 31 Dec 2026 08:07:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4986606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8EBB606A684
+	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 08:18:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8EBB606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ahmedabdelfattah.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=send.ahmedabdelfattah.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aq+j70xY
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798704427; x=1830240427;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=oWqWRz0/rrMYT2v9hYsEYlalt/yz/OlttbFJ+DiOOcs=;
-  b=aq+j70xYFUSl1cZW9woBzXWJI1qJZ73efR0Mb/TdkqKhlOw+cvWgFWg6
-   /JW75ITlX3HwqVEeOdXmlsnhgo3QQ/mtdQiNAydvoebxejWje7ptXpIYH
-   EQs3gCH5ohQxnROVidZQb6FSFQbwkl7Z7gnugxLijPb7EX6N7O7GTAirf
-   lFPt0Uk/w367jmdJxcHDkX4NOtW2ivCYo3FUQnt0uUnTIKE/JaKyDJZa6
-   GT4Q7zhip5Dmypt4TjPhZsLfqlznCqFi+qVM5KwHL4w4emHbVBZJCqPx2
-   z/G2ClT+bKdLsU8sEfc4vCNMwL7h2tEi67bci8Ma2NoC/JBwO5lB9lHAH
-   g==;
-X-CSE-ConnectionGUID: WXBm0+0BTJKC+kJN6H9FkA==
-X-CSE-MsgGUID: 0ACFo7v2TwKWU8QJtmZMCA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7507631"
-X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="7507631"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 00:07:06 -0800
-X-CSE-ConnectionGUID: 1yVHt8EYRBy1Ake5y5gB1w==
-X-CSE-MsgGUID: WpZu7utJRrCb2ucO0A9NxQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="21179003"
-Received: from linux.intel.com ([10.54.29.200])
-  by fmviesa009.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 00:07:06 -0800
-Received: from [10.247.120.52] (unknown [10.247.120.52])
-	by linux.intel.com (Postfix) with ESMTP id 896BA20B8CEE;
-	Thu, 31 Dec 2026 00:07:03 -0800 (PST)
-Message-ID: <2e004343-d16e-4071-9969-7454f441d111@linux.intel.com>
-Date: Thu, 31 Dec 2026 16:07:01 +0800
+	dkim=pass (1024-bit key, unprotected) header.d=ahmedabdelfattah.dev header.i=@ahmedabdelfattah.dev header.a=rsa-sha256 header.s=resend header.b=aszhzagY;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=fHWj8Ben
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
+	d=ahmedabdelfattah.dev; t=1798705120;
+	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
+	bh=QSMGPtFVQ6kWpUg7sUkECFKvCMEmp79aCNoOP0zobf0=;
+	b=aszhzagY4x2OFyEnQq0O2py2WltEWpQQ7JflgVLFLey9MTKjdRwyJusfAKZp7u2l
+	MyXvOCeR+LPAnSuRT+iGm0ef3H/jUJCxmIMXkblxq7V+gfiUXrbs/4LLNusHFJbKr+Z
+	m3f3p5x84ErES4frU+PHZklBK27XluUCtziDPc08=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1798705120;
+	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
+	bh=QSMGPtFVQ6kWpUg7sUkECFKvCMEmp79aCNoOP0zobf0=;
+	b=fHWj8BenAnEk5UqnLlnT0mRLO/dDYx/syNvDDjj8ifNK8xpd2QXgIQ0YtkP/JwPt
+	xRm7+5Ak1DZrsbBlVEN86XR8dXsmDK1SjzM5k/aREa4rXyl5pSFycmL/DU7hE+xEVhV
+	PfmHusUkFY8ly5miWd4osstMALoaQ5LYkbAX8rWE=
+In-Reply-To: <2026-12-26-1-daily-reply-0006@kernel.org>
+References:
+ <010001a2b177b6a2-491c2f7f-e70a-478b-816b-891c826702ec-000000@email.amazonses.com>
+ <2026-12-26-1-daily-reply-0006@kernel.org>
+From: Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
+To: "Michael S. Tsirkin" <mst@redhat.com>
+Cc: Sasha Levin <sashal@kernel.org>, stable@vger.kernel.org, 
+	Jason Wang <jasowangio@gmail.com>, 
+	=?utf-8?q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, 
+	Jon Kohler <jon@nutanix.com>
+Subject: Re: Please apply 3b34d6324d1f to 6.18.y, 6.12.y, 6.6.y and 6.1.y
+Message-ID: <010001a2cb2e0513-3b91e75f-a9ed-4fba-b9f0-c9fc10d4c4bd-000000@email.amazonses.com>
+Content-Transfer-Encoding: 7bit
+Date: Thu, 31 Dec 2026 08:18:40 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -76,68 +72,18 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/7] pps: generators: serialize sysfs enable requests
- with ioctls
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
- Rodolfo Giometti <giometti@enneenne.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Thomas Gleixner <tglx@kernel.org>, david.zage@intel.com,
- weifeng.voon@intel.com, hong.aun.looi@intel.com,
- christopher.s.hall@intel.com, khai.wen.tan@intel.com,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261231153637.3736847-1-khai.wen.tan@linux.intel.com>
- <20261231153637.3736847-2-khai.wen.tan@linux.intel.com>
- <azYE9P7I6HdPkOqS@ashevche-desk.local>
-Content-Language: en-US
-From: KhaiWenTan <khai.wen.tan@linux.intel.com>
-In-Reply-To: <azYE9P7I6HdPkOqS@ashevche-desk.local>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Feedback-ID: :1.us-east-1.uCKvsN4fow5iTxhgdfCiLkD52dLS8e5zeZeNIHIyObThYgWj6io55JEpA9Lr59BibvMHOQwybONW0pi/CZ0koY1A1i17AG2yWEV8SeTaUDUkRN5zlcaoQEhviEafOoOqtPZhQs319GE3nsx7+JZeBdmAUyq6td6+kg0Qy2oXHvo=:1.us-east-1.pAEstvQcjyhQNKGKcgSlzI7SVR8ZSG5wSmKwiz/A8Dg=:AmazonSES
+X-SES-Outgoing: 2026.12.31-54.240.48.63
 
-On 12/31/2026 3:32 PM, Andy Shevchenko wrote:
-> On Thu, Dec 31, 2026 at 11:36:11PM +0800, KhaiWenTan wrote:
->>
->> On a disabled TIO generator, writing 1 to the sysfs enable attribute
->> while another thread issues PPS_GEN_SETENABLE with a value of 0 can
->> leave the timer stopped even though pps_gen->enabled is true. A later
->> enable request then succeeds without producing any pulses.
->>
->> PPS_GEN_SETENABLE holds info_lock across the driver's enable callback
->> and the update of pps_gen->enabled, but enable_store() does not. Once
->> the sysfs callback starts the timer, the ioctl can cancel it and clear
->> pps_gen->enabled before enable_store() writes true back to the flag.
->> The TIO driver then skips restarting the timer on the next enable
->> request because it sees the generator as already enabled.
->>
->> Hold info_lock across the driver callback and the state update in
->> enable_store() so that PPS_GEN_SETENABLE cannot run between them.
->>
->> Unlike the ioctl handler, enable_store() does not need to check for
->> a NULL pps_gen->info. cdev_device_del() drains active sysfs callbacks
->> before pps_gen_unregister_cdev() clears the pointer.
-> 
-> ...
-> 
->> +	guard(mutex)(&pps_gen->info_lock);
-> 
-> You should wait at least 24h from your last reply in the previous thread to
-> make sure nobody else has something to add. As I replied previously here is a
-> blank line missing.
-> 
->>   	ret = pps_gen->info->enable(pps_gen, status);
->>   	if (ret)
->>   		return ret;
-> 
-Hi Andy, Rodolfo,
+On Sat, Dec 26, 2026 at 07:48:31PM -0500, Sasha Levin wrote:
+> Michael, Jason, Eugenio: do you want it in 6.18.y, 6.12.y, 6.6.y and
+> 6.1.y for that reason?
 
-Sorry, my mistakes. Will take extra cautious on this for following 
-patches submitting.
+Hi Michael,
 
-I will be out for next week (Jan 4 till Jan 11 2027), will continue with 
-v3 update after I came back.
+could you confirm this one for Sasha when you have a minute? A short
+Acked-by here should be enough for the backport to go ahead.
 
-Wish you all a Happy New Year! :-)
-
-Best Regards,
-KhaiWen
+Thanks,
+Ahmed
