@@ -1,120 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798729383;
-	b=jKXD6oKOejRKnkd1GULvMZNqXVQ/n+qlac/JAAcOBkKInUiZ4YpxDWTVfEaxKQH97ppv
-	 /xVoe2e7PQAKBdtebYXgjtQnoX1Abs3OXW+zp6iaGGOvn9fGHyf6xzI21RFzM48Gyzx5v
-	 ng5MqGIG7Epo+f5f1AhuY3qkAGMp6SMeb9n9DI3AHiKp43LMeu1N4kmI5yFvaCp3BQQRX
-	 xUXdsbCvqNwoCen1BxIjV6Uu/TERVRza3I+gDfh1tvFJnCkfp4oahe0L3O+CxEKC7NrYk
-	 4RTdc9mQTVsrF7sxNFtEs5b3QK7MTOj9yaSnBC3x2NvFCH8fNERDmSzUhOY6uwC0sMg==
+	t=1798729620;
+	b=d4457cfkMsFuehhWZHS/MuigIoGAQ3UQOASvcgUykkC6Jx1cKq33f5cRHbxY59lRp1pQ
+	 JhYztVCXyWuTD/AmKyDXEYOvtG6W6tuU4viStQbSt9ouzO/ilhm1bb9EnEZmVm2e+/v5O
+	 2TfpHt5+fsh0aHshuSHZoMKJnnvcnvrKh8BsIx34OxKIzW3NoMFDDvnjW485O5NuisIPf
+	 5Ldau+BYbpxzaUSHNZEWcOnJz4k3ecSsAxdQL/6EuQnQV4PSU3p7HRqVensgdWbwE62OW
+	 wqltEr55bfdftYC46TG8HibM/G2gnjv0lQfQvm8xVLxdzGbKKmEobFIw6/Tqbr6eDNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798729383;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
-	 References:Content-Type:Content-Transfer-Encoding:User-Agent:
-	 MIME-Version;
-	bh=dbuAM5i2DSFICYgMpXHcrtP/njZRmD2zWtShPaGD8oA=;
-	b=1kgTLr8RwYAEyMItSTOJJfQWQjpfl0GPusU5Pzktb9pWKrgxU+NbcTc0drvRXphYeEkq
-	 mI6Uufh82REyQRstCZ5XcmN1jGAM8plS+dv4OV4Wd82CjCOjJi6+C8UsDiNXQwtaFO9Yx
-	 +U3i69fIh4vDRhSMckW2+arX0V6BIdAuq0QUZYiXZTHjRmNRTgtqkYLTcbAZ8XL+7RFAJ
-	 vJgqN0isXiH6XWdtxs8SXy2jv+PZXt7NprDPDkp3ehqGU7Z6cNoAgu4QBwEIJkyZPguj9
-	 yHG8xzbmj6RXa8xy1iMbbSHmvFnzaLkHyJvwO3C8XSohRk7dj1qJBxfXHiXtMQpXsvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798729620;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=pB9WwcxrKBqv9mKjxs+6id3ipQUZVkGSV9H/oQ9k0Yo=;
+	b=mHEl0x1OFvYZG3b/1FzGxPYTHtXnOvWkztTfwplsqVZBbET5bRxbEWhc9gfGwkWbncq/
+	 T6L124JDNk8MDro7+8mwLHosaNAsh88//Brc2ucGpUeNQcnIc07ZbUlnMm08UVJh30hl+
+	 +y1bFZeLOTW8mPLeg+oU01NMFfj0yv26Vaq/g+zFcX46XOPOhHWwf6/WXNjvSMNQj9jhj
+	 +lKUp9Gji5qkFUNLrK+311fKOxpuVslYLM/70Nhldfm8eesUHD0c5VfE4Fq4s63oIMkf6
+	 avUZXyhM+UnLxZO0jKM7qUX4fMXgIcPp3MyY0vXQ6/i4YnLyYUjIyQ5BDZiXz4BXubA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Iz4UJ94C;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=bwWLzuyd;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nJvsi+1i;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F49A606A685
-	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 15:03:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F49A606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56F73606A683
+	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 15:06:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56F73606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Iz4UJ94C;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=bwWLzuyd
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1798729382;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=dbuAM5i2DSFICYgMpXHcrtP/njZRmD2zWtShPaGD8oA=;
-	b=Iz4UJ94C5NcI3MtdWHFIE2YzzkW5UW/LtV4+MK32u70HF+q0sdTUefEAZuDn23psWn9njv
-	1Ov+68JLQksWrZdUWhiiX8cm3qXIOs2yAw3lAeuKcaIj089hgSdvq5d9/xEYTST+ypPzyr
-	SE/+iMqatr0wjBVpCYmG7yEnTHw8A7c=
-Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com
- [209.85.222.199]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-156-TKZX8E8oNsC_YKC7Ejk6fw-1; Thu, 31 Dec 2026 15:02:59 +0000
-X-MC-Unique: TKZX8E8oNsC_YKC7Ejk6fw-1
-X-Mimecast-MFC-AGG-ID: TKZX8E8oNsC_YKC7Ejk6fw_1798729379
-Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-9538d0fc59aso1602509785a.1
-        for <stable@vger.kernel.org>; Thu, 31 Dec 2026 07:02:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nJvsi+1i
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bdd1aca7c7so50874135e9.2
+        for <stable@vger.kernel.org>; Thu, 31 Dec 2026 07:06:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1798729379; x=1799334179; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=dbuAM5i2DSFICYgMpXHcrtP/njZRmD2zWtShPaGD8oA=;
-        b=bwWLzuydOVLWMMGRYuB5/z0+oaCBkjSfzLZubRqM/vlIeHCEBtxBpWiv1IFMxmauND
-         TSg434aF69MTZOMP0vLrncIkSMoC5bLOZ45CTm/CA4RrkRUlRXumZHo+bBPJAKKHF/5L
-         ehZWk5ZuoTetQutxgERTY87R8Xl73RLYXUZiGFcX3ERTTwOIsOKXGCDd+MknepjVaLEm
-         EV3igCbBMBMkdbKalXH1GK62dmqaNdmF9BDTo/G/GRmsI/j/DV2pRiS/UcbSmgolICDb
-         zLf0DUOnXlv4MFE3NESWm2lKx+Cp3pMTP92pikUcHKWN9REO9Y62Yc78fQkNv7SxBQF0
-         MOHA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798729379; x=1799334179;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1798729618; x=1799334418; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=dbuAM5i2DSFICYgMpXHcrtP/njZRmD2zWtShPaGD8oA=;
-        b=sZMtYB0SqDVIvE9494jGGHDeUmJMdR4osOwy0aUsQYgsXIBQgfh/pseIT3QGls+X0f
-         cdjy+xPSMuQ+UaG7VUUBYe/RknUxlp5kik2R3WNKQBhQxGYG12E3bQ5cOLeTpnBLiRBd
-         p27vV5bxsZebgIplS6klNJPKCI2OfRycdzpnDgRCJ7TKI1l5lOvj3a85KeUuaOU14Prj
-         kIn4I9+rTPXZeIE2BL2l3sMPEzDAVV8K1ja7gNukv0Zmp7/sz1Q0ylMCBqBfEO3bc7rq
-         YBCOVu5RTbrgLjgEbuPzzggVHoyVFUEYwKgQc9IcWmd90kKE9TOGEtMoeca+/ATOtv3i
-         p6cQ==
-X-Forwarded-Encrypted: i=1; AL+hErEylnEuY2PrjhTBm59+BX6Yi642Hfs7siFwP9YNyPi3ovTJSN5xnhQsc7ElSb2yh31h+dtyJDw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF/mchY67X+0OUMTF9RD9s926oSZbVVMxnP0i8u8GSx1nHJc4b8
-	ML2Zg3KPsTPnVU3vJUY2tnh+ysg5HJzpbsq5gLriCTeqKErOF9M2Ej6vpSPBLDw35yyBVKuyxdI
-	vfuLBLcHFLOr9M/rD9Z1SI3eS4a56OPOo68z9IP5MrUWT8AFVSIyvnjx9jQ==
-X-Gm-Gg: AZFdTZeeA+ExMVzlFdW/RQWXNQuyiNcaKc1V1+r3+oGBX3BWaNPjBXTYvfXw6O7eW/O
-	shWLCdSfg1WjiQkxsgot343E85vOjTSA8UVtxjhWthwqZlKYwlvFZkoDDNNteQ6QnBOyoIsb2/L
-	GD/k7XF2vPA2R0Zo71Do0rEP5YdyrH5A8i8dJ+eLrYD1EOLMpNiJejVD2SCdDXWvuX5nDcyDprN
-	7eKaf57obm67VShMrgbrdKTUbxCu8CHOpDOHO5sOEuEKE61bMNFauWeJrJ/sozwQBqR0E4295Rx
-	kWjTR3UGBfQ7mD+/uLkjPGPJx9QHFQVP+ufyZ4KSJ5PGbQ8h0Iko1SbURIQXal7Bynsaqdu94uJ
-	ha6FPslxcRkAMZTqaeQSIxdiN+44FcCK9SnTjduKAgHOrBRQpZLUT4hU3wSovaFh2i7PjmaHSNY
-	RMTpQ9uRG88uHfCX6WN5jqHFZ4cOJCWP82HrXWpPApeiqG3KupA1/6XzVaWIxe/n1R/wbS2zGw5
-	/t8Cov9QKrWU3J1mjr5G9TqVfqFi44sKd8oGxmkJlgdlcDbitZGtxUgfO0=
-X-Received: by 2002:a05:620a:1988:b0:96d:5a08:ae58 with SMTP id af79cd13be357-96d5a08afcbmr538260685a.4.1798729378578;
-        Thu, 31 Dec 2026 07:02:58 -0800 (PST)
-X-Received: by 2002:a05:620a:1988:b0:96d:5a08:ae58 with SMTP id af79cd13be357-96d5a08afcbmr538253185a.4.1798729378021;
-        Thu, 31 Dec 2026 07:02:58 -0800 (PST)
-Received: from loberman-thinkpadp1gen5.rmtusma.csb ([47.14.99.77])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951def4cfb0sm2825865085a.13.2026.12.31.07.02.56
+        bh=pB9WwcxrKBqv9mKjxs+6id3ipQUZVkGSV9H/oQ9k0Yo=;
+        b=nJvsi+1iUmz/pCfSuse93lAlq4n+SlFaN9jQVVqCt+w1go+4i3so6paIdsP9nkvpUx
+         ZetuLTu70k5d5CTNx08vC4/CaqLbsTvW//Iu7+rekBwmqzUihf0LM4Ry/gGNghUAgXbp
+         O8rkYK990i230DMfATV/nU+OgOwWc6Q7tK3gdUOHu63tWO8pqeWmuSncIGUMdziL4Gjd
+         BNl0c5s8AFqp8FykvK+jqeh7XvsNv+E2QasIz+YQ7x0jP8cviy4x+Mic13SEesn5kb3V
+         sQleqIM1wSPKKBPL5d/HCBwO9QUxdvJ77smkxuxnrdtU+K5j4XkIlOoxB+a6EFOnlPKL
+         89Xg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798729618; x=1799334418;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=pB9WwcxrKBqv9mKjxs+6id3ipQUZVkGSV9H/oQ9k0Yo=;
+        b=jmMij60NGCnlPEjHdBkz7Rjjze1fT/DhSbOacV629uedgZ7HJhcLZQHZZrTTW4w7E+
+         /++AgcIrf6/eZpqc7I2M3gquF+wHnYIT9NlUyqm01q/vFlLjEGBZdKiC8gsYhG8qtDV+
+         1XMgetbWK/7RsLg+LDJJmLU75TzYpTiW3UTYpDBxEyG5iQtnuz/0KuSijO4CDyrcfMaQ
+         giAp7wIc5bExPeVzjMHFJ6+lctyzxoo76rP7hDqtFLN5mvT+FmKNSrCAk1M/PP4aHYiX
+         pVdzA6VJXdH/dvLke5Y2lX9uOVJ3491883THm/Pd1yzgBd2CinE219mWr/pZjKjj7g53
+         6fXw==
+X-Gm-Message-State: AB4q+uEZpvnFe1Px2PbbkVoNuJ7awf7b/mc2DRsUkTSBWGnm90xrUL48
+	/XlqJydIhSs9IH0oBl4gPzTB83DbnRklO/3fahpS85s5OPHoOL5zx/mZ
+X-Gm-Gg: AZFdTZd5pKj1UsKlLWNW9MUI+lQXs95bW+TDKo9xrkouvrAAemnK4ICPHI1ttFmoMT3
+	K8Vn2rJj+QotOE6NhXeAhv3dTZrzzSrZgTFN3c65nywu8rTGaPtOfpnpM8vYMzcJdQpKuVQ4yDO
+	8JDWS6HPj8bpAx6CH6IGEp4TPZtxWkkP0emyMY0z2xdJWnrmZkZ+QNlmZGnbQsU9OkgJT6p5bfI
+	00AsKdcqkHwaGb87ouCE9BkUDB8Ovxvxkx1sim7LFifMZ3WxLmNrHrZ9E0kelHG0rRGKPd5EcId
+	WCBKTDWaDXt4ukr09Rx9D24n+xQpIkFnkjopLlGfbo3KyPtNWf3vMBgHFpXfMvAty2oBpdaIRP4
+	eG+CCWJA5BEzpT19eU6d+N1XD6pagwD1eBVX5VxBlVtaRQKF4S5D2Wu6vEhVyGqUfaZ8Y1aG98I
+	3taDFRu1MzrS8cUKJ8yj8RpeCsYhVQ5EjdisTW4kR/rYzN7jwo9fBE6rnPzssUJ4iG0za08ZoqI
+	IYu/NE/FxpaDD66L9BMlp/xj3uhvHa/JDZnsZaALp2Kf47lRX6w4otlvJyhGMZDCd2l1wftwZmL
+	+f7cwtXD0Mx9EyoovCLN+9vrDS3XWiBdye4ZzetVXXkWaTAJ
+X-Received: by 2002:a05:600d:1c:b0:4bd:bed9:22ab with SMTP id 5b1f17b1804b1-4bdcf85bce6mr362173115e9.1.1798729618174;
+        Thu, 31 Dec 2026 07:06:58 -0800 (PST)
+Received: from metepc ([46.197.184.18])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f01653ea71sm60931691f8f.13.2026.12.31.07.06.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 07:02:56 -0800 (PST)
-Message-ID: <f11c6c863a15207a80efd60a5685ec46ea4aafbe.camel@redhat.com>
-Subject: Re: [PATCH v3] scsi: st: validate EOM sense residual against
- transfer blocks
-From: Laurence Oberman <loberman@redhat.com>
-To: Junlin Li <junlin_0118@163.com>, jmeneghi@redhat.com, 
-	James.Bottomley@HansenPartnership.com, mkp@kernel.org
-Cc: linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Date: Thu, 31 Dec 2026 10:02:55 -0500
-In-Reply-To: <20261231093134.2932018-1-junlin_0118@163.com>
-References: <20261231093134.2932018-1-junlin_0118@163.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+        Thu, 31 Dec 2026 07:06:57 -0800 (PST)
+From: =?UTF-8?q?=C3=96mer=20Mete=20Kaya?= <omermetekaya0@gmail.com>
+To: Pablo Neira Ayuso <pablo@netfilter.org>,
+	Florian Westphal <fw@strlen.de>
+Cc: stable@vger.kernel.org,
+	Phil Sutter <phil@nwl.cc>,
+	netfilter-devel@vger.kernel.org,
+	coreteam@netfilter.org
+Subject: [PATCH nf] netfilter: nft_inner: always store the parsed tunnel context
+Date: Thu, 31 Dec 2026 18:05:27 +0300
+Message-ID: <20261231150641.382225-1-omermetekaya0@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -124,145 +97,48 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Thu, 2026-12-31 at 17:31 +0800, Junlin Li wrote:
-> In st_write(), when WRITE(6) returns SENSE_EOM with remainder_valid
-> set, cmdstatp->uremainder64 is cast to int and multiplied by
-> STp->block_size without checking it against blks.
->=20
-> In variable-block mode (STp->block_size =3D=3D 0), blks =3D=3D transfer =
-=3D=3D
-> do_count. A buggy or malicious target returning uremainder64 > blks
-> makes undone exceed do_count and enter the fixed-block EOT retry
-> branch. That branch passes negative (transfer - undone) to
-> move_buffer_data() (OOB memmove()) and divides by STp->block_size =3D=3D
-> 0.
-> In fixed-block mode, large residuals can overflow int or byte counts.
->=20
-> Check uremainder64 > blks inside the SENSE_EOM block and route
-> out-of-range residuals straight to the ST_EOM_ERROR / -EIO lost-data
-> path. Also restore count with count +=3D do_count instead of
-> subtracting
-> do_count a second time in the ST_EOM_ERROR branch, matching the non-
-> EOM
-> error path. Subtracting twice underflows size_t count on single-chunk
-> writes and overwrites -EIO with positive (total - count) on multi-
-> chunk
-> writes.
->=20
-> Found by LLM-assisted static analysis.
-> Compile-tested with W=3D1 on x86_64; not tested on real tape hardware.
->=20
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Junlin Li <junlin_0118@163.com>
-> ---
-> v2 -> v3:
-> - Restore count with count +=3D do_count instead of subtracting
-> do_count
-> =C2=A0 a second time in the ST_EOM_ERROR branch, matching the non-EOM
-> error
-> =C2=A0 path (reported by Sashiko AI review).
->=20
-> v1 -> v2:
-> - Move the uremainder64 > blks check inside the SENSE_EOM block and
-> route
-> =C2=A0 out-of-range residuals to the ST_EOM_ERROR / -EIO path instead of
-> =C2=A0 skipping SENSE_EOM handling (reported by Sashiko AI review).
->=20
-> v2:
-> https://lore.kernel.org/r/20261231091004.2926086-1-junlin_0118@163.com
-> v1:
-> https://lore.kernel.org/r/20261230140348.2653192-1-junlin_0118@163.com
-> =C2=A0drivers/scsi/st.c | 13 ++++++++-----
-> =C2=A01 file changed, 8 insertions(+), 5 deletions(-)
->=20
-> diff --git a/drivers/scsi/st.c b/drivers/scsi/st.c
-> index e9d41e3cc2dd..441230b1c2ef 100644
-> --- a/drivers/scsi/st.c
-> +++ b/drivers/scsi/st.c
-> @@ -1827,16 +1827,19 @@ st_write(struct file *filp, const char __user
-> *buf, size_t count, loff_t * ppos)
-> =C2=A0			DEBC_printk(STp, "Error on write:\n");
-> =C2=A0			if (cmdstatp->have_sense && (cmdstatp->flags
-> & SENSE_EOM)) {
-> =C2=A0				scode =3D cmdstatp-
-> >sense_hdr.sense_key;
-> -				if (cmdstatp->remainder_valid)
-> +				if (cmdstatp->remainder_valid &&
-> +				=C2=A0=C2=A0=C2=A0 cmdstatp->uremainder64 > blks)
-> +					undone =3D -1;
-> +				else if (cmdstatp->remainder_valid)
-> =C2=A0					undone =3D (int)cmdstatp-
-> >uremainder64;
-> =C2=A0				else if (STp->block_size =3D=3D 0 &&
-> =C2=A0					 scode =3D=3D VOLUME_OVERFLOW)
-> =C2=A0					undone =3D transfer;
-> =C2=A0				else
-> =C2=A0					undone =3D 0;
-> -				if (STp->block_size !=3D 0)
-> +				if (undone >=3D 0 && STp->block_size
-> !=3D 0)
-> =C2=A0					undone *=3D STp->block_size;
-> -				if (undone <=3D do_count) {
-> +				if (undone >=3D 0 && undone <=3D
-> do_count) {
-> =C2=A0					/* Only data from this write
-> is not written */
-> =C2=A0					count +=3D undone;
-> =C2=A0					b_point -=3D undone;
-> @@ -1857,7 +1860,7 @@ st_write(struct file *filp, const char __user
-> *buf, size_t count, loff_t * ppos)
-> =C2=A0				} else {
-> =C2=A0					/* EOT within data buffered
-> earlier (possible only
-> =C2=A0					=C2=A0=C2=A0 in fixed block mode
-> without direct i/o) */
-> -					if (!retry_eot && !cmdstatp-
-> >deferred &&
-> +					if (undone >=3D 0 &&
-> !retry_eot && !cmdstatp->deferred &&
-> =C2=A0					=C2=A0=C2=A0=C2=A0 (scode =3D=3D NO_SENSE ||
-> scode =3D=3D RECOVERED_ERROR)) {
-> =C2=A0						move_buffer_data(STp
-> ->buffer, transfer - undone);
-> =C2=A0						retry_eot =3D 1;
-> @@ -1875,7 +1878,7 @@ st_write(struct file *filp, const char __user
-> *buf, size_t count, loff_t * ppos)
-> =C2=A0					else {
-> =C2=A0						/* Either error
-> within data buffered by driver or
-> =C2=A0						=C2=A0=C2=A0 failed retry */
-> -						count -=3D do_count;
-> +						count +=3D do_count;
-> =C2=A0						blks =3D do_count =3D 0;
-> =C2=A0						STps->eof =3D
-> ST_EOM_ERROR;
-> =C2=A0						STps->drv_block =3D (-
-> 1); /* Too cautious? */
->=20
-> base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
+nft_inner_save_tun_ctx() skips the store if the cookie matches.  The
+cookie is the skb address, which is reused quickly by the allocator.  If
+a new packet gets the address of the previous one, the first inner
+expression parses the packet but the result is not stored.  The next
+inner expression sees NFT_PKTINFO_INNER_FULL and restores the header
+offsets of the old packet.
 
+Store the context unconditionally.
 
-Hi Junlin,
+Found by Sashiko. Tested in QEMU with the rule
 
-Thanks for the patch. Unlike the earlier EOM cleanup, this fixes a real
-problem.
+  udp dport 4789 vxlan ip saddr 1.1.1.1 vxlan udp dport 100 counter
 
-Initial testing of v3 looks good. Using scsi_debug on 7.4 in fixed
-block mode, with a volume overflow inside previously buffered data, I
-can reproduce the count problem. Without the patch, a 48K write returns
-16384 although none of that write reached the tape. With v3 it returns
--EIO as it should.
+and 1000 matching VXLAN packets whose inner IP header is 20 and 60 bytes
+long in turn. The rule counted 501 packets before and 1000 with this patch.
 
-The check of the residual against blks looks correct from review, but I
-have not exercised it in testing.
+Fixes: 7b1d83da254b ("netfilter: nft_inner: incorrect percpu area handling under softirq")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ömer Mete Kaya <omermetekaya0@gmail.com>
+---
+How to test: the rule above, with inner IP headers of 20 and 60 bytes in turn on one CPU; the counter must equal the packets sent.
 
-I want to finish regression testing on a real LTO-5 drive, including
-writing to the real end of tape, before I Ack this. No need for a new
-version in the meantime.
+ net/netfilter/nft_inner.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-I had AI assistance (Claude) with the review and the test script.
+diff --git a/net/netfilter/nft_inner.c b/net/netfilter/nft_inner.c
+index 97fb4eea2d66..3af5ddd5ff32 100644
+--- a/net/netfilter/nft_inner.c
++++ b/net/netfilter/nft_inner.c
+@@ -265,8 +265,7 @@ static void nft_inner_save_tun_ctx(const struct nft_pktinfo *pkt,
+ 	local_bh_disable();
+ 	local_lock_nested_bh(&nft_pcpu_tun_ctx.bh_lock);
+ 	this_cpu_tun_ctx = this_cpu_ptr(&nft_pcpu_tun_ctx.ctx);
+-	if (this_cpu_tun_ctx->cookie != tun_ctx->cookie)
+-		*this_cpu_tun_ctx = *tun_ctx;
++	*this_cpu_tun_ctx = *tun_ctx;
+ 	local_unlock_nested_bh(&nft_pcpu_tun_ctx.bh_lock);
+ 	local_bh_enable();
+ }
+-- 
+2.43.0
 
-Regards,
-Laurence
