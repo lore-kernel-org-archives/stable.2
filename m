@@ -1,87 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798738159;
-	b=NVU+tDrZjfq+Q5Xq9H4rmredIOpKz2updMCcKUglBGbIqPDBMqBUTi9M/VU3LYS0ZxEJ
-	 49I3GAZJNdQMEJYXWcpkfF9dm4AzbnojTnMoEO/G5FYgPQNXtWvws+t0fnXFYZEAAibEc
-	 9qeOcVWBTjXPB7G40Md4NaBi3A37Lxan1GuMTziO0nhEyFjRZSU2mGgayxfnmd1qP4LVP
-	 MCpfjkLJqsPjykOrCLJkLhUbaR1XGOAgzu6PixO9rk4EK8bT6XVnEUI5I8u0/OkTKe1mR
-	 A3Wb6LGRlvJ1iMbgI0E8IWn5w//aPB5Wd5cN+fJc84Z+WQf7jO1TBnQ6hhye5wsM1hA==
+	t=1798738619;
+	b=a8fMeL1ff1iLdiITbtBKxUlXt5T8JA3ycGtwe9qMxxakza2BePhqRMoYKa3PBJKQgFCm
+	 6dGRfnDDsKtjrzLY1EoIx7Jm5UrXOAf19LapE1EQA+g6nirOtOJWm6/CHoV/lwuh34A+h
+	 wBzjSArVfmL1mPCnXg+Tkt5fwzRUIspA4TPig8JTfNFLLajnno7jApt6E9Cm2ANqk4gqN
+	 EmIvn6aZXSuJROkkDtbi8zSNypRqcZOhUQcW9TYYj9UyEpp5VQz0ra8z/wV/1vnbuI73X
+	 4mkG0rxJg6i4NygvP7l7neJ4vp89WUsBSO1sUzAd0PigZ4UbPF8fuVlPLhn9UQYvsmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798738159;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Mime-Version:Subject:From:In-Reply-To:Date:Cc:
-	 Content-Transfer-Encoding:Message-Id:References:To:X-Mailer;
-	bh=NjINkmy3+C5EV/X+6kaOxu4VRj24xRM/kls+yzkW5g4=;
-	b=MGTHC+u8X+KPXXR5Lvc3+tjPllVgKruH9DVsf43DBvZC9MiXoVkAhfxhDoVUZEeuarWM
-	 bG5m6mvayG8gIie+eBFIn5c8QgKwlih9QO/8HW2rZZB7KNoc8vEczeguQF9KeDM+A8s0Q
-	 4tZ2m3PAuAwdrwGhqMNKkyI+IFWkKo0aJlskKHwegtQ3syVDksmSdtqY+KCB9ZVzb57kE
-	 WOkX7M++cykNAHikdG0nO87fcx7g98DKmY+UbSLk/eajdYxbNb2/KdXtC5fTq/Tf5xYZz
-	 5hb5i1Nm0MvQalJBn045WJ5oWHTiHzMJx+2HjFy8gq1rc/vf80o+r5MSxWHKtMYE1fA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798738619;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=nGAghdzuCZBct39EdsWwJ6AJtwZKZi162qBzW17Uryw=;
+	b=VCDC3iRaPgGE9iL/eSWMFsUEua7s9phe6JyqefPQOavOALDN6tt9mn46Py7KRSsB89ko
+	 cojLvTCrVsa+ymWjSeDmHnv/XqYUENpR5pZsC/vZwa2t7lyfLKKYYhu3LfJNA+gk3x6um
+	 7ONuov/u3R5gaAghPTM0hc9V88BufVW36Y59KFsTnsO3DF9Mim/1vHcQRCEBGZni7fR9L
+	 YPb00iZOyB54GFPqPYc+KhIwyVLDN2sOHZBl3x/VhYiqGoP3OStoSsZc195kkD7+vifqX
+	 CG0/inJuDSxposrmmh+8cMCfeeeNFOyk91wKjhpZkqIuuOe12EXHab/oPgTZbtg0MFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DgfnCTbA;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TZZ1VXnB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1B64606A31F
-	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 17:29:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1B64606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 678A2606A31F;
+	Thu, 31 Dec 2026 17:36:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DgfnCTbA
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4f156d4b91cso3436104f8f.3
-        for <stable@vger.kernel.org>; Thu, 31 Dec 2026 09:29:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798738157; x=1799342957; darn=vger.kernel.org;
-        h=to:references:message-id:content-transfer-encoding:cc:date
-         :in-reply-to:from:subject:mime-version:content-type:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=NjINkmy3+C5EV/X+6kaOxu4VRj24xRM/kls+yzkW5g4=;
-        b=DgfnCTbAQuflbew1MRtURtE+b529H6y+amhS7pwJtHksUd474zb+Ct0P0uztOP1Pvn
-         wfkfwnYD/emESmHANWjE1nChdOE9wnR+feP0ZrPf+wzxXBemzt1rC6IHPtPohAQGRsbS
-         x+hNdwlOf4fyM06g7YR5ML5yoeEwVMwa7HiVgbM1N2JY1Lyi8gphOVW24hFawa0gdVk4
-         nEXsOk1ePDllX3sWsIc4vM9Ua635fL37odMHLqiXOApSXnAmkLpN+ocYXESfGvERAJEy
-         IxY4WIMZ7ulPSN4d80tmm9rBidum86DIye+03JJRS+pvMyuo3n+xrZYs0oOn8S7XLZI9
-         lSrQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798738157; x=1799342957;
-        h=to:references:message-id:content-transfer-encoding:cc:date
-         :in-reply-to:from:subject:mime-version:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=NjINkmy3+C5EV/X+6kaOxu4VRj24xRM/kls+yzkW5g4=;
-        b=W9ofovxs4uYNsv2GHC9/j9UT827Qd4Mtqb+jyNYc2kC6FmZOfDGfrCxrGKp9UWHuUQ
-         pxdNVSlmGLXbuIBC9QCQdd1lw9Y3tACkk9PRABIfZJVrB6e5DI5VEucGORaMsT+cw0di
-         f71S2IGqXFQN7jpcVCZAlJMlSNJpKlpQBoztjb3meNJ6mvtvKj/pxKRz6H61Bbcliv8Y
-         OtSywciql/wI1UGzRFiuIkmZlnoZ6hfruS5MdM4VZSzeGR2EWKpffjdumMWWsdZXuQwf
-         2P6Oyq48r3irtz/2JUT914XHw1bdapl/E0KPxM1b6k7kFdgfw3+CD5fE/7ZLIFH9U9bT
-         avow==
-X-Forwarded-Encrypted: i=1; AL+hErFzeHP7yleOBBbmSEEWu+2UaUisdjJ1Xk4IgkR3F6OVnjeV4yVlGcrbHzClbpUAXMRHjj0YQv4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGuJ7TXJZJDVzo/lisfaGjAKauhU7HEezEEHSHsfMeYoXy1ZT06
-	vCH7UHIdowmnPEGxYCvyKu3AUXhUkpu0K8JgQKdO1/hTRSn8ekWATko/1Svp
-X-Gm-Gg: AZFdTZeXrr7dDcnnDZa5BUjcAs6zEsIft3Kdw550jWHA3bneyy7Co+Inuc7PN4i91W8
-	THqV5hBpe4iRYujzeXDcYkET9wmx8HqFN4aj2pmvq+mzYpn36vwqcgkj7zBm42VMj6LeW9PUNjS
-	MAQ0iIcwYBN284PumD1eTo1TAbpQUl372bCxu8OvT5/0nXy2pSv++l2qE4Phr47ouC0+yEgDfwh
-	Y1DRIM7OXcBqvRnGmK2a/R7VcTElN58J6Ntf+Xb8t+glBRYtZgGMOr3WSbZ7WD+Vsx3kQGt4iq7
-	80bq1iBbB92ZcOpsgSQy9jy1ec+y4MTY3BVvPMkVXomrKfBK+yoLbTks2YN/r3wAj2EIq1azlk8
-	abcGZH08Sa1PP1g76X1MohvT1ex+UWsRG8eCnNEP+Ib7oRLPxiyjkRcM1w6a4gokNX1BHQMTKGs
-	elIcjDJDlV7IoW/UhwrR6FcPb/gYral7ez/J9Lzucsk8Qr16bYZG13dUzChNdXWkC6O5lEMDnaF
-	e1JcDA1RqayUFxNXb2UrIAZ3kaV+zO6Yqcy66OUmwaDvChnjI7ULuwYjR9uTr6Ra7lfEFIwI7Xn
-	9f1BANKg6XdHpiRB7QXnHRnS3luzOpUhmyINmVQGe/UDIAtEL9ia9B1GZbSdXkmwBArdvkeiUzY
-	5GNL1kYJxH/C+B2tGxU8ozrkDLa4lSf4=
-X-Received: by 2002:a05:6000:41d1:b0:4ef:d9c8:f7b2 with SMTP id ffacd0b85a97d-4f00e1d673bmr47348881f8f.49.1798738157230;
-        Thu, 31 Dec 2026 09:29:17 -0800 (PST)
-Received: from smtpclient.apple ([151.57.14.169])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff8187493sm60620856f8f.33.2026.12.31.09.29.14
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Thu, 31 Dec 2026 09:29:15 -0800 (PST)
-Content-Type: text/plain;
-	charset=us-ascii
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TZZ1VXnB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A0301F000C4;
+	Thu, 31 Dec 2026 17:36:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798738619;
+	bh=nGAghdzuCZBct39EdsWwJ6AJtwZKZi162qBzW17Uryw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=TZZ1VXnBVkPshmcfldHwqvER736xL/CL2hQkfoeK72ZRDxbngEbfVDzq8tXk7C+5Q
+	 N3S9X5LAv1oq0JXD4PiG3AK0HSDBqBwFj3vjlBD+Eri6IC9BSkxTVk20FG0n8D7Mae
+	 b+wuC19ga/GGwm7ZwsJu1b0ZchUlgG0SjVQXs0IQe5GaDwFIwMlP1xabo3mj8zvEnb
+	 pJCDg4nZxkiBVmjqU5a+dOLRJlyk3BxWbyez9YTWCP3DQGSuPrw/Ejj8K8+w/myx8o
+	 MQ15kc53iGb4lPym/GBGY2un7MbH82yRefwZugct01SAvrf46XVdCWH3bI4/ZRHmwX
+	 +tiJv0HYJP1yg==
+Date: Thu, 31 Dec 2026 17:36:58 +0000
+From: Jaegeuk Kim <jaegeuk@kernel.org>
+To: Shawn Shao <shawnq1@163.com>
+Cc: chao@kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
+	rdunlap@infradead.org, linux-f2fs-devel@lists.sourceforge.net,
+	linux-doc@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] f2fs: honor norecovery for orphan cleanup
+Message-ID: <20261231173432.dfcb9ac51374@kernel.org>
+References: <20261227081448.3016569-1-shawnq1@163.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -90,79 +56,219 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH v2] media: rkvdec: Do not keep the clocks enabled from
- probe
-From: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
-In-Reply-To: <2AA04ED1-75C6-4187-B18A-AB8F6245384C@gmail.com>
-Date: Thu, 31 Dec 2026 18:29:03 +0100
-Cc: Jiaxing Hu <gahing@gahingwoo.com>,
- Nicolas Dufresne <nicolas.dufresne@collabora.com>,
- Detlev Casanova <detlev.casanova@collabora.com>,
- Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>,
- Hans Verkuil <hverkuil+cisco@kernel.org>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- Heiko Stuebner <heiko@sntech.de>,
- Diederik de Haas <diederik@cknow-tech.com>,
- Jonas Karlman <jonas@kwiboo.se>,
- linux-media@vger.kernel.org,
- linux-rockchip@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <44C8C556-DFFA-49A1-AA8A-903E732E157E@gmail.com>
-References: <20261030-rkvdec-runtime-pm-clocks-v2-1-8ff510a231de@iav.lv>
- <179606297701.348956.13811482124364500509.b4-ty@collabora.com>
- <20261230041724.3140293-1-gahing@gahingwoo.com>
- <20261230-062009-re-ef6aebf6@iav.lv>
- <2AA04ED1-75C6-4187-B18A-AB8F6245384C@gmail.com>
-To: Igor Velkov <iav@iav.lv>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261227081448.3016569-1-shawnq1@163.com>
 
-Sorry, wrong thread.
+On 12/27, Shawn Shao wrote:
+> The NORECOVERY option skips roll-forward recovery, but
+> f2fs_need_recovery() checks for orphan inodes first and f2fs_fill_super()
+> always cleans them up. On a read-only mount this can temporarily enable
+> writes, update orphan metadata, and allow the changes to be checkpointed
+> on unmount.
+>
+> Honor NORECOVERY before quota recovery checks and skip orphan cleanup when
+> the option is set. Use the effective remount flags, reject a read-write
 
+I remember the norecovery mount option was designed to skip the
+roll-forward recovery only, not orphan.
 
-> Il giorno 31 dic 2026, alle ore 18:00, Francesco Saverio Pavone =
-<pavone.lawyer@gmail.com> ha scritto:
->=20
-> You're right, I missed that path. If the committed state has =
-scrambling or FRL, the reconnect already does the modeset, so my hunk =
-isn't needed for the case I described.
-> The only gap I still see is a mode that runs on TMDS at 340 MHz or =
-less, without scrambling. drm_connector_hdmi_sync_scdc() returns early =
-there. If the new sink supports FRL and its max TMDS clock is below that =
-rate, the next commit with the same mode switches the config to FRL =
-without a modeset. This is again from reading the code, and I don't know =
-of a display like that, so it probably belongs with your theoretical =
-cases.
-> I can test the next version on my ROCK 5B+ with an LG C1.
->=20
-> Happy new year!
->=20
-> Sav
->=20
->> Il giorno 30 dic 2026, alle ore 05:26, Igor Velkov <iav@iav.lv> ha =
-scritto:
->>=20
->> On Wed, Dec 30, 2026 at 17:17 +1300, Jiaxing Hu wrote:
->>> The patch itself is fine, but it uncovers a missing clock: vdec_mmu =
-in
->>> rk3576.dtsi also needs ACLK_RKVDEC_ROOT_BAK.
->>=20
->> Thanks for tracking this down. Please send the DTS and binding =
-change, and
->> mark the DTS part for stable too.
->>=20
->>> Since this is marked for stable,
->>> could you hold it until that is in, or keep the clocks on from probe =
-for
->>> the RK3576?
->>=20
->> Holding it is fine with me: it should not reach a release or stable =
-before
->> the DTS change.
->>=20
->> Igor
->=20
-
+> NORECOVERY remount before deferred superblock repair can write to disk,
+> and validate remount options before the read-only shortcut. Clarify the
+> difference between disable_roll_forward and norecovery in the mount
+> option documentation.
+>
+> Fixes: 2d834bf9ac8e ("f2fs: support norecovery mount option")
+> Cc: stable@vger.kernel.org
+>
+> Tested: build of fs/f2fs/super.o.
+> Signed-off-by: Shawn Shao <shawnq1@163.com>
+> ---
+>  Documentation/filesystems/f2fs.rst |    8 ++-
+>  fs/f2fs/super.c                    |   97 +++++++++++++++++++-----------------
+>  2 files changed, 57 insertions(+), 48 deletions(-)
+>
+> diff --git a/Documentation/filesystems/f2fs.rst b/Documentation/filesystems/f2fs.rst
+> index 55798421f2c45..fb333a342de0b 100644
+> --- a/Documentation/filesystems/f2fs.rst
+> +++ b/Documentation/filesystems/f2fs.rst
+> @@ -123,9 +123,11 @@ gc_merge		 When background_gc is on, this option can be enabled to
+>  			 GC operation when GC is triggered from a process with limited
+>  			 I/O and CPU resources.
+>  nogc_merge		 Disable GC merge feature.
+> -disable_roll_forward	 Disable the roll-forward recovery routine
+> -norecovery		 Disable the roll-forward recovery routine, mounted read-
+> -			 only (i.e., -o ro,disable_roll_forward)
+> +disable_roll_forward	 Disable roll-forward recovery. Orphan inode cleanup
+> +			 is still performed and may update filesystem metadata.
+> +norecovery		 Disable roll-forward and orphan inode recovery. Must be
+> +			 mounted read-only; pending recovery data is left on disk.
+> +			 A norecovery mount cannot be remounted read-write.
+>  discard/nodiscard	 Enable/disable real-time discard in f2fs, if discard is
+>  			 enabled, f2fs will issue discard/TRIM commands when a
+>  			 segment is cleaned.
+> diff --git a/fs/f2fs/super.c b/fs/f2fs/super.c
+> index 1071059f2cc22..344c86153e2b0 100644
+> --- a/fs/f2fs/super.c
+> +++ b/fs/f2fs/super.c
+> @@ -1506,9 +1506,12 @@ static int f2fs_check_opt_consistency(struct fs_context *fc,
+>  {
+>  	struct f2fs_fs_context *ctx = fc->fs_private;
+>  	struct f2fs_sb_info *sbi = F2FS_SB(sb);
+> +	unsigned int sb_flags = (sb->s_flags & ~fc->sb_flags_mask) |
+> +				 (fc->sb_flags & fc->sb_flags_mask);
+>  	int err;
+>  
+> -	if (ctx_test_opt(ctx, F2FS_MOUNT_NORECOVERY) && !f2fs_readonly(sb))
+> +	if ((ctx_test_opt(ctx, F2FS_MOUNT_NORECOVERY) ||
+> +	     test_opt(sbi, NORECOVERY)) && !(sb_flags & SB_RDONLY))
+>  		return -EINVAL;
+>  
+>  	if (f2fs_hw_should_discard(sbi) &&
+> @@ -2839,7 +2842,8 @@ static int __f2fs_remount(struct fs_context *fc, struct super_block *sb)
+>  	struct f2fs_sb_info *sbi = F2FS_SB(sb);
+>  	struct f2fs_mount_info org_mount_opt;
+>  	unsigned long old_sb_flags;
+> -	unsigned int flags = fc->sb_flags;
+> +	unsigned int flags = (sb->s_flags & ~fc->sb_flags_mask) |
+> +			      (fc->sb_flags & fc->sb_flags_mask);
+>  	int err;
+>  	bool need_restart_gc = false, need_stop_gc = false;
+>  	bool need_restart_wb = false, need_stop_wb = false;
+> @@ -2886,6 +2890,12 @@ static int __f2fs_remount(struct fs_context *fc, struct super_block *sb)
+>  	}
+>  #endif
+>  
+> +	default_options(sbi, true);
+> +
+> +	err = f2fs_check_opt_consistency(fc, sb);
+> +	if (err)
+> +		goto restore_opts;
+> +
+>  	/* recover superblocks we couldn't write due to previous RO mount */
+>  	if (!(flags & SB_RDONLY) && is_sbi_flag_set(sbi, SBI_NEED_SB_WRITE)) {
+>  		err = f2fs_commit_super(sbi, false);
+> @@ -2895,50 +2905,12 @@ static int __f2fs_remount(struct fs_context *fc, struct super_block *sb)
+>  			clear_sbi_flag(sbi, SBI_NEED_SB_WRITE);
+>  	}
+>  
+> -	default_options(sbi, true);
+> -
+> -	err = f2fs_check_opt_consistency(fc, sb);
+> -	if (err)
+> -		goto restore_opts;
+> -
+>  	f2fs_apply_options(fc, sb);
+>  
+>  	err = f2fs_sanity_check_options(sbi, true);
+>  	if (err)
+>  		goto restore_opts;
+>  
+> -	/* flush outstanding errors before changing fs state */
+> -	flush_work(&sbi->s_error_work);
+> -
+> -	/*
+> -	 * Previous and new state of filesystem is RO,
+> -	 * so skip checking GC and FLUSH_MERGE conditions.
+> -	 */
+> -	if (f2fs_readonly(sb) && (flags & SB_RDONLY))
+> -		goto skip;
+> -
+> -	if (f2fs_dev_is_readonly(sbi) && !(flags & SB_RDONLY)) {
+> -		err = -EROFS;
+> -		goto restore_opts;
+> -	}
+> -
+> -#ifdef CONFIG_QUOTA
+> -	if (!f2fs_readonly(sb) && (flags & SB_RDONLY)) {
+> -		err = dquot_suspend(sb, -1);
+> -		if (err < 0)
+> -			goto restore_opts;
+> -	} else if (f2fs_readonly(sb) && !(flags & SB_RDONLY)) {
+> -		/* dquot_resume needs RW */
+> -		sb->s_flags &= ~SB_RDONLY;
+> -		if (sb_any_quota_suspended(sb)) {
+> -			dquot_resume(sb, -1);
+> -		} else if (f2fs_sb_has_quota_ino(sbi)) {
+> -			err = f2fs_enable_quotas(sb);
+> -			if (err)
+> -				goto restore_opts;
+> -		}
+> -	}
+> -#endif
+>  	/* disallow enable atgc dynamically */
+>  	if (no_atgc == !!test_opt(sbi, ATGC)) {
+>  		err = -EINVAL;
+> @@ -2983,6 +2955,38 @@ static int __f2fs_remount(struct fs_context *fc, struct super_block *sb)
+>  		goto restore_opts;
+>  	}
+>  
+> +	/* flush outstanding errors before changing fs state */
+> +	flush_work(&sbi->s_error_work);
+> +
+> +	/*
+> +	 * Previous and new state of filesystem is RO,
+> +	 * so skip checking GC and FLUSH_MERGE conditions.
+> +	 */
+> +	if (f2fs_readonly(sb) && (flags & SB_RDONLY))
+> +		goto skip;
+> +
+> +	if (f2fs_dev_is_readonly(sbi) && !(flags & SB_RDONLY)) {
+> +		err = -EROFS;
+> +		goto restore_opts;
+> +	}
+> +
+> +#ifdef CONFIG_QUOTA
+> +	if (!f2fs_readonly(sb) && (flags & SB_RDONLY)) {
+> +		err = dquot_suspend(sb, -1);
+> +		if (err < 0)
+> +			goto restore_opts;
+> +	} else if (f2fs_readonly(sb) && !(flags & SB_RDONLY)) {
+> +		/* dquot_resume needs RW */
+> +		sb->s_flags &= ~SB_RDONLY;
+> +		if (sb_any_quota_suspended(sb)) {
+> +			dquot_resume(sb, -1);
+> +		} else if (f2fs_sb_has_quota_ino(sbi)) {
+> +			err = f2fs_enable_quotas(sb);
+> +			if (err)
+> +				goto restore_opts;
+> +		}
+> +	}
+> +#endif
+>  	/*
+>  	 * We stop the GC thread if FS is mounted as RO
+>  	 * or if background_gc = off is passed in mount
+> @@ -3173,14 +3177,14 @@ static void f2fs_shutdown(struct super_block *sb)
+>  #ifdef CONFIG_QUOTA
+>  static bool f2fs_need_recovery(struct f2fs_sb_info *sbi)
+>  {
+> +	if (test_opt(sbi, NORECOVERY))
+> +		return false;
+>  	/* need to recovery orphan */
+>  	if (is_set_ckpt_flags(sbi, CP_ORPHAN_PRESENT_FLAG))
+>  		return true;
+>  	/* need to recovery data */
+>  	if (test_opt(sbi, DISABLE_ROLL_FORWARD))
+>  		return false;
+> -	if (test_opt(sbi, NORECOVERY))
+> -		return false;
+>  	return !is_set_ckpt_flags(sbi, CP_UMOUNT_FLAG);
+>  }
+>  
+> @@ -5502,9 +5506,12 @@ static int f2fs_fill_super(struct super_block *sb, struct fs_context *fc)
+>  	quota_enabled = f2fs_recover_quota_begin(sbi);
+>  #endif
+>  	/* if there are any orphan inodes, free them */
+> -	err = f2fs_recover_orphan_inodes(sbi);
+> -	if (err)
+> -		goto free_meta;
+> +	err = 0;
+> +	if (!test_opt(sbi, NORECOVERY)) {
+> +		err = f2fs_recover_orphan_inodes(sbi);
+> +		if (err)
+> +			goto free_meta;
+> +	}
+>  
+>  	if (unlikely(is_set_ckpt_flags(sbi, CP_DISABLED_FLAG))) {
+>  		skip_recovery = true;
