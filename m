@@ -1,79 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798703088;
-	b=uiQD6L7jbPrUGhdGhriZSXNFWzgiZduk7y7mrOGbM4gKlqKRWTuOVK9duNu8/BE11fBL
-	 pwxCECmmxZEp4xVenghuWfEO14pEekAjJxVzdhYcdouml4k9mcO80SdPfUiNls6/PKNtV
-	 bmDpkmrUbzGl/pe0fzkhy9QHnNkQSSpKSR1rNI1kH8UesfND2KaSGwPFM6sREr24Vt+VQ
-	 LHPsJvR0W0jlq+cvjagpAXa7DjDId7dT7ALZw77WYXKtp35vb/tTPsWbPZftR/1Qiq+9U
-	 hFL3OQc8Dd98wyyXYV20+M5W+x0UDqVK4guKpNkIwqsik4pSjauETj43dUEW1oF4Itg==
+	t=1798703242;
+	b=nlt0FFo147gn32+K7PLK80L0o2bm4xpw7RwT8RwLddEqjPtqhx44UnupUgeZRjOSAAii
+	 6lmsrLt/EsbfaCMKJUZ9sghe6Ype7Z2K/MVDxEZvC01imZssIhPjxezzsuxz1vV6YUohx
+	 63AWLwhTnZzP0wAvbPKUqSHr2vfnYftY0iwpAgldwEIYmBgiS6Q9tZNNsqMvGVw/Lr6xo
+	 3HSZ7oQg18Xa5rJVr1/QmPlWXrc0bizpCWaEssWsYXqK9tBIUkcmNnWum/Ag4dkqdAQOW
+	 CXjPQ4yq2OK0Ts6m2r9lLBv7d/OTarg0Rm/PNgBh8bkcJDwXmPAOU47CXlEgeYUpYaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798703088;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=1LCoLmca3TXTj7yfx6xO82WTanOeZ9Njv/YRNFAffG0=;
-	b=ZcoxDlDMLE+wuRsUx1KNIqUHvRUZrl5Hq7jOv9Id29XrSbhbUL5Mz/zdb7630OC5npR4
-	 0T6VXsiZzTQBUPPHLy8jf5H6vOmWhbRzcUOEM1LINqAKOLLq+73E+gDh7gDxRkk3yrg9/
-	 kgz1ijeMHmg3ElSNiMfOQoLjzP4vpCIDfjs7xqp5RPjIiDonCnaP2Ax+ZydfOsJkOt6nf
-	 YK3XhHAfTvkUdfC3Dh3+n7KC5vJJU3Pylh7yvTqOLBH5FHCwYmAKWLbA2CZtOqKmMygmL
-	 sJflyc5ZqAZCVRnCervTt+ZjFcnwAMZJTqbtvnG+rKKdVQ60T2uP5kt56dlReRJiKlw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798703242;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=mv3gvTxJnRN7AEdFF7GKkhR1lhPHp4ULtgu7CIk5bMU=;
+	b=S3gwhhWSj89vqiHcyfBjpalW0QjdPreb/VpB87mWZFhyqcN2HmWA2yfhd6IbxoyYYIFx
+	 UjbBIGAtY7ntYX0c0hbOSZG6l2FeBg1Y+cFKFCZFXsYBKu1yiPQwqTuGkEGSnpUAHCQlG
+	 /jewxkNBn4K+JSiIkj36YvTX4IgkTrNzb50xXfjhmEHuOHfIu596UsJ0aLbwf5okVVdcQ
+	 4O81cIyyzs8wwNy61xaFPmlmohvdKgeGlvXebQaoHBqEceg++Ocr2Snb92GRBGPm6bL9N
+	 lIBv90O5K5f1aUU8jseOzVJoUKfJ7THYLKiBk2yyYn/cdxeEdUkykEadUOjDk9K3whw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Zf0bAqgP;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dd5OJleB;
+	arc=none smtp.remote-ip=209.85.214.176
+Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C0B1606A31F;
-	Thu, 31 Dec 2026 07:44:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C0B1606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ADE0606A31F
+	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 07:47:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8ADE0606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Zf0bAqgP
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dd5OJleB
+Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f776e574d7so77456825ad.2
+        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 23:47:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798703088; x=1830239088;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=1LCoLmca3TXTj7yfx6xO82WTanOeZ9Njv/YRNFAffG0=;
-  b=Zf0bAqgPEQW437jDC+A0SRXFXwOmhx4RnyVWUexM8bUe6YP1s7a8/gwV
-   sLn5UBUfPPB9HOOQ1tSJW9itoTV7x45f2K7m1ToIrOptJ5AnMx8O9yS0x
-   k8Dlb2ovp/QUWNOP+aP/IkMapZQQNiOY6nKfqtb5JheJQItP2XkWHGaXX
-   yJHU8qLOq+YxMMuFh9R00De3vf3jp0XA2240bmmuhqUi+hyfWgqaVmJ5Z
-   jcxG5TsbR0tE1KsNsYfq9Az3iiq4BbvxXNX41J4GNgOHAM/16y++IEZiS
-   CT2ITqGhaFV/FR/qM+MWBYR9Dqok3HYGzT4P1b5oIAVWxP9agcJjDR8Mi
-   Q==;
-X-CSE-ConnectionGUID: h30sbGxjTteXicOZJT47oQ==
-X-CSE-MsgGUID: QrCvpTs3QwmdfePK1EmnHg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7582960"
-X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="7582960"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 23:44:47 -0800
-X-CSE-ConnectionGUID: RGI7wV5uSyqjp/CzeSV+Ag==
-X-CSE-MsgGUID: PKxfT5ajSKOlRdA6tTNSCw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="22590975"
-Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.244.114])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 23:44:43 -0800
-Date: Thu, 31 Dec 2026 09:44:41 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: KhaiWenTan <khai.wen.tan@linux.intel.com>
-Cc: Rodolfo Giometti <giometti@enneenne.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Thomas Gleixner <tglx@kernel.org>, david.zage@intel.com,
-	weifeng.voon@intel.com, hong.aun.looi@intel.com,
-	christopher.s.hall@intel.com, khai.wen.tan@intel.com,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2 5/7] pps: generators: cancel TIO timer outside spinlock
-Message-ID: <azYH6YFwLtTR7n-M@ashevche-desk.local>
-References: <20261231153637.3736847-1-khai.wen.tan@linux.intel.com>
- <20261231153637.3736847-6-khai.wen.tan@linux.intel.com>
+        d=gmail.com; s=20260707; t=1798703242; x=1799308042; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mv3gvTxJnRN7AEdFF7GKkhR1lhPHp4ULtgu7CIk5bMU=;
+        b=dd5OJleB4sRzVGDZ1ecwo/Axm1P7AdrtQ1plk2tctGdYtm7Zc64ByAdR1oNHUmBb8T
+         YtIe6+xT+zARFfijLcncxi1Q5K54aSU+bTdFJsvzI3GBxjSYUkKxShrSuEvovQi9hDXU
+         W4NNiZBe/jnKaPvQBJpW4JdXT8t3v+0JcVuGJXm3viHRyDmqCdWbINDeYELklIk9BlU5
+         J3ylhg5zvWaOeMlptOGHZifLHs2Kc0o9LVaeNaXFGwWO/HtpZM5FePHCpW8lioKV6aUs
+         icPUnn0gSU27/OvFAMOwIZo3xhamXr9sg3QPyuZE5u+yuX18vVC+UDnwr56pxiDZYUnG
+         dAiw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798703242; x=1799308042;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=mv3gvTxJnRN7AEdFF7GKkhR1lhPHp4ULtgu7CIk5bMU=;
+        b=GzzT2xxDO8BqBGAOZsBwKgUUH+kpM0N+OOM6fZQBiFoWAT0E+7K9QU0aKSXi7bs2AI
+         La0YwhQTcpkeALI9Oa0jrQk88fWCQVyG667+HRv/kEWc+Uco4ZxM9pJNbylegej7+Y2J
+         INNHPYn3XVhAFPfuJUhpc5MlMTsEG2hwrWg8hSwxvnbfQ8mJLrplZJ1hLS7jh/ph6kch
+         CfKEbxUrypa6RfXLxovSZQ+6+bkgfKmkZlOU3KbIdX2I+HiEZcktVt3i2PszOmYVowD1
+         oHxfbJK11Hxqm8+Ko3VcEOk2ZUPnqyaQOep6Kyes19vpEh0q4CL+Z7hFZawlX83sHMDZ
+         gthw==
+X-Forwarded-Encrypted: i=1; AL+hErHkwXO4w+54Tmd1zRbhwbaQC6Uv6PSTs9K7GcJWbhX359cKy4cjZSWfh6E5XX3cfyHyPQDmTuk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEeUNx6LwvH441zcZ1VzdZLFvvcZc7cWB5Yh8wMKCABy0YKpd5N
+	kTmlqXNXAKSRftYuQQ7qdZftJNbLt0hMovQ69eL1BhR/b1i/88NbWC08
+X-Gm-Gg: AZFdTZcqnEky6A1ReCETynBAP8o2bnNEjKhXjd0VJVoNVnP1KGH1BApiY/LJYNSZAfo
+	QHW5FOZgqCmVL/oH3RIeQb4T/27VymaZ6peLANj33D6qG7srnBGqlnDUcU/G2MRsgwdz+CvImJ5
+	kocjLX8pkx0WXGxVAm7OBe1ey71ukpFSXGIc6heSbPrD/D41nnBtf8e7ctWYeHzYFbnu8vl64yE
+	T/Sp82jCN9sGYoh39/QeKSjhBXNYHCy8IHZL7MAfgioygOcfOPK002NZ2zrU9kmi3tm9FCGuOPB
+	TxFN13jYytfuh1HfGxMH+JsRbfJ2sO4T5fzcdSjpcsKK20SmdAie2E3Ql4PFWtcMU99MnunRYkI
+	iKPUPpEudq3xy9mZveIkuNpi2keKgPXZmGMuaHMzvdF97UaLSYitlG6CaD+6GVETG2nXT1+hLfl
+	5f7SBtkbls00RyRCwpecppD8h1lvm35/zk/zxmwVbP6E1Zo5/HCfDpAsi0NW3fgIx27wIpEJ0V4
+	BRWBThQCGW2qFtK4EIBMgaYbVDeTXRxxAWV6IpQdkPcKdpzosvEoXq+G6EXx2ytnHoYU7MvRx/W
+	8jqw9b0NvQcYWTEkYMm0F/od7e/5+504JJ4XX+xpFts+uqJ8AkBhkNiH7BBQnbo8Lg==
+X-Received: by 2002:a17:902:ce92:b0:2f5:a03b:1c2b with SMTP id d9443c01a7336-2f772161d59mr263780455ad.58.1798703241738;
+        Wed, 30 Dec 2026 23:47:21 -0800 (PST)
+Received: from WIN-3OK2JT0I48R ([124.56.48.153])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f594cb6e6fsm242316955ad.30.2026.12.30.23.47.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 23:47:21 -0800 (PST)
+From: Minjun Choi <sbfmt06@gmail.com>
+To: Jon Maloy <jmaloy@redhat.com>,
+	Tung Quang Nguyen <tung.quang.nguyen@est.tech>
+Cc: "David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	netdev@vger.kernel.org,
+	tipc-discussion@lists.sourceforge.net,
+	Minjun Choi <sbfmt06@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH net v2] tipc: orphan packets that arrive from a device
+Date: Thu, 31 Dec 2026 16:47:13 +0900
+Message-ID: <20261231074714.2001-1-sbfmt06@gmail.com>
+X-Mailer: git-send-email 2.56.1.windows.2
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,76 +103,72 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261231153637.3736847-6-khai.wen.tan@linux.intel.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 31, 2026 at 11:36:15PM +0800, KhaiWenTan wrote:
-> 
-> Disabling the TIO PPS generator through sysfs or PPS_GEN_SETENABLE
-> can hang if the timer callback is running on another CPU.
-> 
-> pps_tio_gen_enable() calls hrtimer_cancel() while holding tio->lock.
-> If the callback is waiting for that lock, hrtimer_cancel() waits for
-> the callback to finish, but the callback cannot proceed until the
-> caller releases the lock.
-> 
-> Cancel the timer before taking tio->lock in pps_tio_gen_enable()
-> so that the timer callback can finish.
-> 
-> Userspace can still issue enable or disable requests until the source
-> is unregistered. Protect pps_tio_disable() with tio->lock in
-> pps_gen_tio_remove() to serialize hardware access with those requests.
-> Keep timer cancellation outside the lock here as well.
+A packet from a device such as veth or tap can still be charged to the
+socket that sent it when it reaches TIPC, for example to an AF_PACKET or a
+tun socket. TIPC keeps the reference and tipc_buf_append() then breaks the
+accounting of that socket. It adds the truesize of each fragment to the
+first one, but the fragments in the frag list stay charged to the socket as
+well.
 
-...
+When the message is put in the receive queue of a TIPC socket, the first
+fragment is orphaned and uncharges the whole message. If the sending socket
+is closed after that, it is freed. The other fragments still point to it.
+When the message is read, sock_wfree() writes to sk_wmem_alloc of the freed
+socket and calls its sk_write_space():
 
-> +	if (!enable)
-> +		hrtimer_cancel(&tio->timer);
-> +
->  	guard(spinlock_irqsave)(&tio->lock);
->  	if (enable && !pps_gen->enabled) {
->  		pps_tio_direction_output(tio);
->  		hrtimer_start(&tio->timer, first_event(tio), HRTIMER_MODE_ABS);
->  	} else if (!enable && pps_gen->enabled) {
-> -		hrtimer_cancel(&tio->timer);
->  		pps_tio_disable(tio);
->  	}
+ BUG: KASAN: slab-use-after-free in sock_wfree (include/linux/instrumented.h:112 include/linux/atomic/atomic-instrumented.h:400 include/linux/refcount.h:389 include/linux/refcount.h:427 net/core/sock.c:2741)
+ Write of size 4 at addr ff11000012244294 by task tipc-frag-uaf/57
+ sock_wfree (include/linux/instrumented.h:112 include/linux/atomic/atomic-instrumented.h:400 include/linux/refcount.h:389 include/linux/refcount.h:427 net/core/sock.c:2741)
+ skb_release_head_state (net/core/skbuff.c:1188)
+ kfree_skb_list_reason (net/core/skbuff.c:1208 net/core/skbuff.c:1284 net/core/skbuff.c:1306)
+ skb_release_data (net/core/skbuff.c:1144)
+ sk_skb_reason_drop (net/core/skbuff.c:1210 net/core/skbuff.c:1224 net/core/skbuff.c:1263)
+ tsk_advance_rx_queue (include/linux/skbuff.h:1352 include/linux/skbuff.h:1361 net/tipc/socket.c:280)
+ tipc_recvmsg (net/tipc/socket.c:1989)
+ __sys_recvfrom (net/socket.c:1152 net/socket.c:1174 net/socket.c:2331)
 
-> @@ -235,7 +237,8 @@ static void pps_gen_tio_remove(struct platform_device *pdev)
->  	struct pps_tio *tio = platform_get_drvdata(pdev);
->  
->  	hrtimer_cancel(&tio->timer);
-> -	pps_tio_disable(tio);
-> +	scoped_guard(spinlock_irqsave, &tio->lock)
-> +		pps_tio_disable(tio);
->  	pps_gen_unregister_source(tio->pps_gen);
->  }
+Drop the reference to the sending socket when TIPC gets the packet, as
+ip_rcv() does.
 
-I'm wondering if this piece of code can be deduplicated from both functions as
+Fixes: b97bf3fd8f6a ("[TIPC] Initial merge")
+Cc: stable@vger.kernel.org
+Signed-off-by: Minjun Choi <sbfmt06@gmail.com>
+---
+v2: only the comment and the changelog changed, for the review by Tung and
+    Sashiko:
+ - Say that packets from tap can be charged too, not only from veth
+ - Decode the stack trace
+ - Use the Fixes tag that Tung asked for
+ - Remove the sentence about unprivileged users
+ - Move the note about the AI assistant below the ---
+v1: https://lore.kernel.org/netdev/20261229015223.359-1-sbfmt06@gmail.com/
 
-static void pps_tio_gen_quiescent(struct pps_gen_device *pps_gen, bool enable)
-{
-	if (enable)
-		return;
+The bug was found, and this fix and changelog were written, with the help of an
+AI assistant (Claude). It was tested with KASAN in QEMU on x86-64: v2 on net
+main, with packets from veth and from tap, and v1 also on 6.18.71. I sent the
+reproducer to the maintainers with v1.
 
-	hrtimer_cancel(&tio->timer);
+ net/tipc/bearer.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-	// see below comment
-	guard(spinlock_irqsave)(&tio->lock);
-
-	pps_tio_disable(tio);
-
-	// OR as it was in the remove in this patch
-
-	scoped_guard(spinlock_irqsave, &tio->lock)
-		pps_tio_disable(tio);
-}
-
+diff --git a/net/tipc/bearer.c b/net/tipc/bearer.c
+index bad8a513d91..6949ec50241 100644
+--- a/net/tipc/bearer.c
++++ b/net/tipc/bearer.c
+@@ -716,6 +716,11 @@ static int tipc_l2_rcv_msg(struct sk_buff *skb, struct net_device *dev,
+ 		rcu_dereference(orig_dev->tipc_ptr);
+ 	if (likely(b && test_bit(0, &b->up) &&
+ 		   (skb->pkt_type <= PACKET_MULTICAST))) {
++		/* The packet can still be charged to the socket that sent it,
++		 * e.g. when it comes from veth or tap. Reassembly changes the
++		 * truesize, which would break the accounting of that socket.
++		 */
++		skb_orphan(skb);
+ 		skb_mark_not_on_list(skb);
+ 		TIPC_SKB_CB(skb)->flags = 0;
+ 		tipc_rcv(dev_net(b->pt.dev), skb, b);
 -- 
-With Best Regards,
-Andy Shevchenko
-
+2.43.0
 
