@@ -1,56 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798725116;
-	b=zj2ht+jar4b/ahSqMaTpxvgdSPZ/CaczeXVScOMAiYXXIrobjEkq4gjC7qf5EN1miSkc
-	 yeicKgYTxCJiunNbcj3vXaS8xeDLZRbec6KOC3hBi2N7t+44m7gVYe+j096Qyiggh4kXF
-	 lCx6Liit2n8TKCYvY+eTKlAkYfXhBom1jKSjmMHDf76o1SLzy2uAhqzeohiSoJXwCLEVi
-	 GLwCmIvh9J7igSUDSvGclOll2n06XRVTlW4B/BmuBAufmCxoyCEHfAoE/ISrXWZdkmaoz
-	 mQpy4KZkNdDLfsFPQv/14G8MFu48Qc2RLD8fYAnhxH6d/nSVZ7ddnGGqSavW9eGxQ8g==
+	t=1798725300;
+	b=bZy7tqSKeigM87NFEpr4cwAvzV1sDJ+2EzOmfn1E9H45ap8jSeUavqnDaHNYXmi6hPvI
+	 HbL2h1S+fxc6YCIvdRlCI7TLaQ7YJGGW5GtSa7AE2vJyTomGZt8+L8ECnU5hi4RDaM+g0
+	 MkEzL/Ogpu/3HkUMK+mRGrd35lwS0mMTLKoW1H2WBsyHzhO6c1MmoxCA08DSqfzh8XDJw
+	 10MBQWZw/iTFAgeeOwvtA2Lpqj6i4ASARoX/VQjpsWijvtVIDJ3vRxlF9b79Q1ULxJB1/
+	 BXXCwdpxivV/A3ZRLTlgwQtdYA2oK715Bjhdgp+r70p4NvX/aGQ5io9UyZvd0T88GYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798725116;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798725300;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=VY4CDdFJhKmJpgY0so0O49/e/GAlG2oqe/opBFePgtg=;
-	b=sXb0eWlQkzUBdRAfG4DK9kdc/48WUCJYJukAjwxs/Tkym25TkC/JkZJcJYVNz1xi4n2t
-	 qLygLd1n1v8SSd9YWeN0X9x7wB55opv8j+ndmSv4AasF3SRgTe/o/tt5aiw77Jt7MupKE
-	 dmcjTp/I6jcaiSYYAl5eDSlfiy2oKufoYd+roHUA8FbAOWbT6/p8bOnKooYdnWjqB/nJy
-	 awQ/Hr6YxyplKGjmot7pXkeqVrri8G4jEini1yKv2nrrQww0x4Tb7uyy/ESzU8jJBFAui
-	 pM70/ymrA/FAngqoAjeoD8plCBhCt8oPZN4ppz9yhDXpeQJd5G0tG0LxvF/++LxxHwQ==
+	bh=I9eTKQwF+UzNgR5IPbMc1/8eNlFll8FYSbXUZmYpOJE=;
+	b=lW8AVyLUCUPi+NexJ5motOMQ83czqSQVq5s25KtvNmiUUFCpD9ZZZ1M6gOeQgyC6Hjj4
+	 wawJA+AKNKEaA/7Zk+4zIDf5WhgyqkqEVCm+sfxZ2+QbP+fHDMeDGzZitrGg2eEJ+L8Sw
+	 Apd4poxoYeeNLHjp3dFytMO4O0d1Fgbts3gSTsju0ic2bfQO6iVfo01Dp29tNxcBOw++p
+	 MMqdmoADQdsykEGpm7btKJP/fbrayARgZSuNVDS55Vou4ovvoXXKlZHb7DQZEp2VR4UTB
+	 3U2CNd6dzbyNnzkPEs4DS3BL9xujQiTExcUske1UZCiwIy0HBcUu67MNFmkeKq9ACgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B0Q85yhD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IaZ7gpJ0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7876D606A31F;
-	Thu, 31 Dec 2026 13:51:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FDF3606A31F;
+	Thu, 31 Dec 2026 13:55:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B0Q85yhD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CEE361F000DA;
-	Thu, 31 Dec 2026 13:51:55 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IaZ7gpJ0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 070441F000DB;
+	Thu, 31 Dec 2026 13:54:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798725116;
-	bh=VY4CDdFJhKmJpgY0so0O49/e/GAlG2oqe/opBFePgtg=;
+	s=k20260515; t=1798725299;
+	bh=I9eTKQwF+UzNgR5IPbMc1/8eNlFll8FYSbXUZmYpOJE=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=B0Q85yhDUjgvWbdKN0bD0RqUPLNsnoH+hCMfg3eDKds1myBp4l6f/TxaAQxFnwA5j
-	 9OO3nAjwtzVxFyuuZnZBh1t69a+aX3zAcvH4xT8MoIQtBa2PjPLb4kL2Az2N4kZpbI
-	 +tZtEZ3wYZZk7DXZ2O57UFafESkWE0qxxl4KlhyUHS4M52uBHUU7y6jLuKJ8dPG7hY
-	 GNyQmXz6qQYYh6FHI2b6Cs8ffXJW5OhUu7MMME57HkRRyP5YUhvSzrdoSmbTpbvSlB
-	 h2PdUK2qr0oyo1a73plidZYjWtPmufPLwvpZlMGLgCUgnzgviZIu6ngWj8mzZjXHEk
-	 t0wfKeFcVww6A==
-Subject: Re: [PATCH net] l2tp: fix use-after-free of the route and device in
- the reorder queue
+	b=IaZ7gpJ0FCmtiNq4RsWxt8B9d5OSrFMkMh+MtfUGjZqjzbq1YMKwpKYRBhpt6NqKo
+	 E7uxA6TQxd62TBeHYo6L6j6i3eL/rDU2zO5HBlPT1bsNpYDHSZUOuL45As0j8e9r3p
+	 PU6dhqSU0G9K0IE7fHJObFIFZCE0T5AILXpPHbQxmo9iokc4+bcdmF+dvOBJ9qtzoU
+	 IeK34BhUDfUx4cVVUUf5io/evX+1vc/E4hLGhTpw8es6dTRM5PplIHArnPt1XXinSf
+	 uwFTEhtVMqTT75OPPxyq7S/iCAlAajwk9eJ4yHqfNE7hjOIBzDim7cSL4HdNw9qwnO
+	 gsmuMv2dFbfpQ==
+Subject:
+ Re: [PATCH net] net: qrtr: Don't let remote nodes change local services
 From: netdev-bot+sashiko@kernel.org
-To: sbfmt06@gmail.com
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- netdev@vger.kernel.org, stable@vger.kernel.org
-Date: Thu, 31 Dec 2026 13:51:55 +0000
-Message-ID: <179872511535.2435140.6486232403411899308@kernel.org>
-In-Reply-To: <20261229015131.152-1-sbfmt06@gmail.com>
-References: <20261229015131.152-1-sbfmt06@gmail.com>
+To: kernel@phwe.de
+Cc: mani@kernel.org, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org, andersson@kernel.org,
+ courtney.cavin@sonymobile.com, loic.poulain@oss.qualcomm.com,
+ muralikrishna2444b@gmail.com, linux-arm-msm@vger.kernel.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Date: Thu, 31 Dec 2026 13:54:58 +0000
+Message-ID: <179872529853.2435140.7385141542959783491@kernel.org>
+In-Reply-To: <20261229135304.454244-1-kernel@phwe.de>
+References: <20261229135304.454244-1-kernel@phwe.de>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -64,10 +66,10 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 1 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 (1) · Medium: 1 (2) · Low: 1
+Critical: 0 · High: 0 · Medium: 1 (4) · Low: 0 (1)
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -75,214 +77,224 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] l2tp_recv_common() (net/l2tp/l2tp_core.c:990) now sets
-  skb->dev to the netns loopback device for every L2TP data packet, not…
-- [Low] The new comment in l2tp_recv_common()
-  (net/l2tp/l2tp_core.c:986-988) says that the outer route is not…
+- [Medium] The fix is incomplete in the endpoint layer: a remote node can
+  still claim the local node's ID through the NEW_SERVER payload.
 
 Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but skb->sk can
-  also be a pointer without a reference while an skb waits in…
 - [Medium] This problem wasn't introduced by this patch, but
-  l2tp_session_del_work() (net/l2tp/l2tp_core.c:1770-1771) unhashes the…
-- [Medium] This problem wasn't introduced by this patch, but the receive
-  sequencing state of a session is updated both with and without…
+  qrtr_ns_worker() (net/qrtr/ns.c:651) interprets every received message…
+- [Medium] This problem wasn't introduced by this patch, but name service
+  nodes and servers are not cleaned up on endpoint removal if they were…
+- [Medium] This problem wasn't introduced by this patch, but
+  ctrl_cmd_del_server() (net/qrtr/ns.c:536) looks up the node with…
+- [Medium] This problem wasn't introduced by this patch, but
+  qrtr_ns_remove() (net/qrtr/ns.c:789-808) does not free the name…
+- [Low] This problem wasn't introduced by this patch, but the check under
+  the comment 'Local servers may only unregister themselves' in…
 
 --
 
-l2tp: fix use-after-free of the route and device in the reorder queue
+net: qrtr: Don't let remote nodes change local services
 
-An skb that waits in session->reorder_q can outlive the RCU read-side section
-that protects its route and receiving device. This commit drops the outer
-route and points skb->dev at the loopback device of the tunnel's netns in
-l2tp_recv_common(), before the skb is queued.
+This patch drops packets from remote endpoints that use the local node ID as
+their source. It also makes the name service reject NEW_SERVER and DEL_SERVER
+commands from remote nodes when the payload names the local node.
 
-> diff --git a/net/l2tp/l2tp_core.c b/net/l2tp/l2tp_core.c
-> index aec84c8893b6b..f70ff6a9afebf 100644
-> --- a/net/l2tp/l2tp_core.c
-> +++ b/net/l2tp/l2tp_core.c
-> @@ -983,6 +983,12 @@ void l2tp_recv_common(struct l2tp_session *session, struct sk_buff *skb,
->  	L2TP_SKB_CB(skb)->expires = jiffies +
->  		(session->reorder_timeout ? session->reorder_timeout : HZ);
+> diff --git a/net/qrtr/af_qrtr.c b/net/qrtr/af_qrtr.c
+> index 45cb8e8c36ca2..7bc9049b57f9c 100644
+> --- a/net/qrtr/af_qrtr.c
+> +++ b/net/qrtr/af_qrtr.c
+> @@ -531,6 +531,10 @@ int qrtr_endpoint_post(struct qrtr_endpoint *ep, const void *data, size_t len)
+>  	    cb->type != QRTR_TYPE_RESUME_TX)
+>  		goto err;
 >  
-> +	/* The outer route and the receiving device are not refcounted, and
-> +	 * can go away while skb waits in reorder_q.
-> +	 */
+> +	/* Only local sockets can use the ID of the local node */
+> +	if (cb->src_node == qrtr_local_nid)
+> +		goto err;
+> +
+
+[Severity: Medium]
+Can a remote node still claim the local node ID through the NEW_SERVER
+payload? This check only looks at cb->src_node, but a few lines further down
+qrtr_endpoint_post() also assigns the node ID from the payload:
+
+	if (cb->type == QRTR_TYPE_NEW_SERVER) {
+		...
+		pkt = data + hdrlen;
+		qrtr_node_assign(node, le32_to_cpu(pkt->server.node));
+	}
+
+qrtr_node_assign() only filters out QRTR_EP_NID_AUTO, so with server.node set
+to the local ID, the remote endpoint's node is inserted into qrtr_nodes under
+that ID. ctrl_cmd_new_server() rejects the command later in the worker, but
+nothing removes the mapping again.
+
+When the endpoint goes away, qrtr_endpoint_unregister() queues a BYE for each
+index that maps to the node:
+
+	src.sq_node = iter.index;
+	...
+	qrtr_local_enqueue(NULL, skb, QRTR_TYPE_BYE, &src, &dst);
+
+One of these then has the local node as its source.
+
+In this tree, the check in ctrl_cmd_bye() rejects that BYE:
+
+	if (from->sq_node == qrtr_ns.local_node)
+		return -EINVAL;
+
+That check was added by commit 955ca0b401da ("net: qrtr: ns: reject BYE from
+local sockets"), which has no stable tag. This patch does have one, and it
+doesn't name 955ca0b401da as a prerequisite.
+
+If a stable tree takes this patch without 955ca0b401da, wouldn't the BYE
+delete all services of the local node and broadcast the removals? The commit
+message says:
+
+    With the fix, a remote node can't add or
+    remove a service of the local node anymore.
+
+Would it make sense to skip the assignment, or drop the packet, when
+pkt->server.node is qrtr_local_nid? The check in the name service would still
+be needed for packets whose header type differs from the payload command.
+
+>  	skb_put_data(skb, data + hdrlen, size);
+>  
+>  	qrtr_node_assign(node, cb->src_node);
+
+[Severity: Medium]
+This is a pre-existing issue, but can name service nodes and servers outlive
+the endpoint that created them if the header type and the payload command
+differ?
+
+Right after this line, qrtr_endpoint_post() registers the payload node ID only
+if cb->type is QRTR_TYPE_NEW_SERVER, while qrtr_ns_worker() dispatches on
+pkt->cmd.
+
+If a remote sends a QRTR_TYPE_DATA packet to QRTR_PORT_CTRL with cmd set to
+NEW_SERVER and an arbitrary non-local server.node:
+
+qrtr_endpoint_post()
+    payload node ID is not added to qrtr_nodes
+
+qrtr_ns_worker()
+    ctrl_cmd_new_server()
+        server_add()
+            node_get(node_id)    <- allocates the node
+
+qrtr_endpoint_unregister()
+    no qrtr_nodes entry for this ID, so no BYE is sent for it
+
+The node and its server then stay after the endpoint is gone. Lookups still
+report the server, and the node keeps counting against QRTR_NS_MAX_NODES.
+
+> diff --git a/net/qrtr/ns.c b/net/qrtr/ns.c
+> index 61310933fa1db..d925bb37f9d1f 100644
+> --- a/net/qrtr/ns.c
+> +++ b/net/qrtr/ns.c
+> @@ -484,6 +484,9 @@ static int ctrl_cmd_new_server(struct sockaddr_qrtr *from,
+>  	if (from->sq_node == qrtr_ns.local_node) {
+>  		node_id = from->sq_node;
+>  		port = from->sq_port;
+> +	} else if (node_id == qrtr_ns.local_node) {
+> +		/* Remote nodes can't change the servers of the local node */
+> +		return -EINVAL;
+>  	}
+>  
+>  	srv = server_add(service, instance, node_id, port);
+
+[Severity: Medium]
+This is a pre-existing issue, but can service, instance, node_id and port be
+left over from an earlier message here?
+
+qrtr_ns_worker() allocates recv_buf zeroed once and reuses it for every
+message in the loop. It only checks msglen for negative values before reading
+the buffer as a full struct qrtr_ctrl_pkt:
+
+	pkt = recv_buf;
+	cmd = le32_to_cpu(pkt->cmd);
+
+qrtr_endpoint_post() enforces the minimum size only for two header types:
+
+	if ((cb->type == QRTR_TYPE_NEW_SERVER ||
+	     cb->type == QRTR_TYPE_RESUME_TX) &&
+	    size < sizeof(struct qrtr_ctrl_pkt))
+		goto err;
+
+A 4-byte DEL_SERVER from a remote node, or a 4-byte NEW_SERVER command under
+another header type such as QRTR_TYPE_DATA, passes this check.
+
+If it is handled in the same worker run as an earlier full message, wouldn't
+ctrl_cmd_del_server() or ctrl_cmd_new_server() act on the fields of that
+earlier message, possibly from another sender? Should the worker compare
+msglen with the size that the command needs?
+
+> @@ -521,6 +524,9 @@ static int ctrl_cmd_del_server(struct sockaddr_qrtr *from,
+>  	if (from->sq_node == qrtr_ns.local_node) {
+>  		node_id = from->sq_node;
+>  		port = from->sq_port;
+> +	} else if (node_id == qrtr_ns.local_node) {
+> +		/* Remote nodes can't change the servers of the local node */
+> +		return -EINVAL;
+>  	}
+>  
+>  	/* Local servers may only unregister themselves */
 
 [Severity: Low]
-This isn't a runtime problem, but is the comment in l2tp_recv_common()
-(net/l2tp/l2tp_core.c) too absolute about the outer route?
+This isn't a bug introduced by this patch, but can the check under this
+comment in ctrl_cmd_del_server() ever reject anything?
 
-The local_input path of ip_route_input_slow() in net/ipv4/route.c only uses
-the noref setter when a valid cached route exists:
+	if (from->sq_node == qrtr_ns.local_node && from->sq_port != port)
+		return -EINVAL;
 
-	rth = rcu_dereference(nhc->nhc_rth_input);
-	if (rt_cache_valid(rth)) {
-		skb_dst_set_noref(skb, &rth->dst);
+For a local sender, the block above has already set port to from->sq_port, so
+the comparison is always false. A local DEL_SERVER with another port isn't
+rejected. The supplied port is ignored and the sender's own server is removed.
 
-When it allocates a new route, it ends with:
+[Severity: Medium]
+This is a pre-existing issue, but does a DEL_SERVER for an unknown node ID
+create a node here? A little further down, ctrl_cmd_del_server() does:
 
-	skb_dst_set(skb, &rth->dst);
-
-and the skb then owns a reference. skb_dst_drop() handles both cases, so the
-code is fine.
-
-The changelog says "usually not refcounted". Could the comment say that the
-outer route may not be refcounted?
-
-> +	skb_dst_drop(skb);
-
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch, but can
-skb->sk also be a pointer without a reference while the skb waits in
-session->reorder_q?
-
-On the L2TP/IP receive path, a TC ingress BPF program can call
-bpf_sk_assign() with a SOCK_RCU_FREE socket, for example a bound UDP socket.
-The helper in net/core/filter.c takes no reference in that case, and does not
-check that the socket matches the packet protocol:
-
-	if (sk_is_refcounted(sk) &&
-	    unlikely(!refcount_inc_not_zero_acquire(&sk->sk_refcnt)))
+	node = node_get(node_id);
+	if (!node)
 		return -ENOENT;
 
-	skb_orphan(skb);
-	skb->sk = sk;
-	skb->destructor = sock_pfree;
+	server_del(node, port, true);
 
-ip_rcv_core() keeps a prefetched socket, and neither l2tp_ip_recv() nor
-l2tp_ip6_recv() steals or orphans it before calling l2tp_recv_common().
+node_get() allocates and stores a new node if the ID is unknown. server_del()
+then finds no server and returns -ENOENT, which is ignored, so the empty node
+stays in the nodes xarray.
 
-With reorder_timeout set and a sequence gap, could this happen?
+qrtr_endpoint_post() doesn't add DEL_SERVER payload IDs to qrtr_nodes. Unless
+the ID is registered in another way, qrtr_endpoint_unregister() sends no BYE
+for it and the node is never freed.
 
-l2tp_ip_recv()
-  l2tp_recv_common()
-    l2tp_recv_data_seq()
-      l2tp_recv_queue_skb()     skb is held past the RCU section
+If a remote sends DEL_SERVER with enough distinct unknown IDs, node_count
+reaches QRTR_NS_MAX_NODES and node_get() fails for legitimate new nodes, even
+after that remote has disconnected.
 
-the assigned socket is closed and freed after a grace period
-
-l2tp_recv_dequeue_skb()
-  skb_orphan()
-    sock_pfree()
-      sk_is_refcounted(sk)      reads the freed socket
-
-The kfree_skb() calls on expiry and purge would reach sock_pfree() as well.
-If the memory was reused and SOCK_RCU_FREE appears clear, sock_gen_put() could
-also decrement a refcount that the skb does not own.
-
-The UDP encapsulation path looks unaffected, because the UDP receive code
-calls inet_steal_sock() first. This comes from reading the code, not from a
-reproducer.
-
-Would it make sense to call skb_orphan() here, next to the new
-skb_dst_drop(), instead of in l2tp_recv_dequeue_skb()?
-
-> +	skb->dev = tunnel->l2tp_net->loopback_dev;
+Could this path use xa_load() instead of node_get()?
 
 [Severity: Medium]
-Does this change what a socket filter sees for packets that are never held in
-reorder_q?
+This is a pre-existing issue outside of the quoted hunks, but does
+qrtr_ns_remove() in net/qrtr/ns.c leak the nodes, servers and lookups of the
+name service when the qrtr module is unloaded?
 
-The assignment in l2tp_recv_common() (net/l2tp/l2tp_core.c) comes before the
-has_seq check, so it applies to every L2TP data packet. That includes
-unsequenced packets, in-order packets and sessions with reorder_timeout == 0.
-Those are normally delivered in the same receive context, where the original
-device was still valid.
+	cancel_work_sync(&qrtr_ns.work);
+	synchronize_net();
+	destroy_workqueue(qrtr_ns.workqueue);
+	...
+	sock_release(qrtr_ns.sock);
 
-For a PPPoL2TP session socket that is not bound to a PPP channel, the filter
-runs before skb->dev is cleared:
+Nothing here walks the nodes xarray, the servers xarray of each node or the
+qrtr_ns.lookups list.
 
-pppol2tp_recv()
-  sock_queue_rcv_skb()
-    sock_queue_rcv_skb_reason()
-      sk_filter_reason()        filter reads skb->dev
-      __sock_queue_rcv_skb()    sets skb->dev to NULL
+The entry of the local node always remains once node_get() has created it,
+since ctrl_cmd_bye() is the only function that frees a node and it returns
+-EINVAL for the local node.
 
-convert_bpf_extensions() loads SKF_AD_IFINDEX and SKF_AD_HATYPE through
-skb->dev, and bpf_convert_ctx_access() does the same for __sk_buff->ifindex.
-A filter that accepts or drops on one of these would now always see the
-values of lo, and its verdict could silently change.
-
-__sk_buff->ingress_ifindex is read from skb->skb_iif, which is not changed
-here, so it would still report the original interface and disagree with
-ifindex.
-
-The changelog says that skb->dev is replaced and that a filter can read it,
-but not that the filter-visible value changes, or that it changes for packets
-that are never held.
-
-Could the replacement be limited to packets that are really held, or could
-the changelog describe this change?
-
-> +
->  	/* Add packet to the session's receive queue. Reordering is done here, if
->  	 * enabled. Saved L2TP protocol info is stored in skb->sb[].
->  	 */
-
-[Severity: Medium]
-This is a pre-existing issue and was not introduced by this patch, but can an
-skb queued from here be leaked when the session is being deleted?
-
-l2tp_session_del_work() in net/l2tp/l2tp_core.c does not wait for receivers
-that already hold a session reference:
-
-	l2tp_session_unhash(session);
-	l2tp_session_queue_purge(session);
-
-With reorder_timeout set, could this sequence occur?
-
-CPU0
-l2tp_udp_encap_recv()
-  looks up the session and takes a reference
-  l2tp_recv_common()
-
-CPU1
-l2tp_session_del_work()
-  l2tp_session_unhash()
-  l2tp_session_queue_purge()
-
-CPU0
-    l2tp_recv_data_seq()
-      l2tp_recv_queue_skb()     skb with ns != session->nr
-    l2tp_recv_dequeue()         leaves the skb on reorder_q
-  l2tp_session_put()            drops the last reference
-    l2tp_session_free()
-
-l2tp_session_free() puts the tunnel, calls kfree_rcu() on the session and
-drops the module reference, but it does not drain reorder_q. The skb would
-then be lost. l2tp_ip_recv() and l2tp_ip6_recv() look the same in this
-respect.
-
-Would purging reorder_q in l2tp_session_free(), or waiting for a grace period
-between the unhash and the purge, close this?
-
-[Severity: Medium]
-This is also a pre-existing issue and was not introduced by this patch, but
-is the receive sequencing state of the session properly serialized when two
-CPUs receive packets for the same session?
-
-l2tp_recv_dequeue() in net/l2tp/l2tp_core.c updates session->nr and
-session->reorder_skip under reorder_q.lock:
-
-	if (session->reorder_skip) {
-		session->reorder_skip = 0;
-		session->nr = cb->ns;
-
-l2tp_recv_dequeue_skb() updates session->nr after that lock was dropped:
-
-	session->nr++;
-	session->nr &= session->nr_max;
-
-l2tp_seq_check_rx_window() and l2tp_recv_data_seq() also use nr, nr_oos,
-nr_oos_count and reorder_skip with no lock.
-
-If CPU0 is in the nr++ and mask sequence while CPU1 finds an expired skb and
-assigns session->nr = cb->ns, can one of the two updates be lost? In-sequence
-packets would then stall in reorder_q until they expire.
-
-Can packets also be delivered out of order, if CPU1 delivers ns=N+1 after
-CPU0 has incremented nr, but before CPU0 has called recv_skb() for ns=N?
+Remote nodes and lookups can remain as well, if their BYE or DEL_CLIENT
+messages are still queued when cancel_work_sync() cancels the pending work.
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261229015131.152-1-sbfmt06%40gmail.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261229135304.454244-1-kernel%40phwe.de
