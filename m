@@ -1,96 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.206.34.216
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798702622;
-	b=BsoBN7ghcjIiQMRBNku5DuePTtBppeAmB+rdHYxYSqszzTAwLgo6iIJwKk4DJl9R+0dB
-	 DDkwqwlhERZJQU8sGKCLUbmdkPxructMDk5eQ1ByM6w20Z+J6LvUxr9AxH5zOCK2Rzgz0
-	 aLIm4BL4IhPQLNv+BXEEbPkpSt3/yDiQhMD8OAmQmR+EprIjwrT+RyNLXIzOgLF17eGYi
-	 +IHfZcaJhrux/Sofdj+q5VFDp15tgeXHEMj9y+sctd5Ag/AJsBrUfNoARCXqwguV3ybYj
-	 NUzbkDqtTjMxbTo7wkZ/vsmrWWB9m/eyOtOWThBkg74+BS2GX0vuRTewdus1iIv8bdg==
+	t=1798702680;
+	b=t+bz1VUJVmO+sEzquv5DnF7iXGlRydyIrVe60k6GoCjDKGXIpaKE7ClR2NUC6GrxzSSJ
+	 UwWGSwsdN0yM8UwNwV8e1Z67gokfSLdZmQw7TPfJd3XMokczln8LQKv0D/T5v/SivqGN7
+	 5iqhWzoz4h9MOSHPXA5nR/OwUjV7+Toc7ud1oAMEd8E9zDaSeVmOd+CueY9sj3etCBANt
+	 Us91F8ZEpC+3nsT5O2HjN13OGRUoGmeYY1BSfro3i/Dz0M8qF/g8qsm2plkfznTF84Wlp
+	 Pn4e9oq6IHblreTqNWNzJ7kS8PKOKld+F8ikS4fa4rDMRkbQ0CIy9/xKaXt07OGQs9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798702622;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=PiVXwUmtCgYT0Qa3YVp20u9yp80Lr7DKEXmzGdjrwdI=;
-	b=quUEeHwBQCII+GPBHp1wtYFCebCNYM33N6EhsIr1oh4dg/lR8dzu8xYVe0rBIUvTNAgd
-	 ja4+GM5IBfOekHGWWffe4+aMfNQ52lrqLLGIU2qDZPAIPvaLwBx7L8FNqgKpMrrc92Fsc
-	 MKCr8tbcQ0rEuGI17poKICdO2BdCOXe1tSQKsMfD/cVptWj1jknKCV67b5lv6MD8hhxW8
-	 ybQTaq0AsII5ap7gMAkKF79lly57176aEZa67tiQm5R3PYnA6A9PkgvmaZdLSI/e9BQz2
-	 ZhaIbICo5naoShdEi3JDiayBPVg8o0TwqlHM5GBDk7DeQsSAVvdts29COUJxbLzqxwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798702680;
+	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
+	 X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:
+	 X-QQ-RECHKSPAM;
+	bh=e0ra7OQvZOskowFRHicxN/pracZ60kW7Maq6UmCn74M=;
+	b=4gHYA896NUM1j+lgj11UHFXOvnfxs4baTLPv8g345OlQJTWtklH+ez9fXcXiNhRHHd+n
+	 hUTr3V87K6/uDrhbpxwNRNIBeUjemyuFPJEUvd+uzNXt3F9f3XghNqYuldRGPQ5MXpBhD
+	 x24h088bQ90oYnrwz7MK9ZjqyuECz/0s6GqSKBYRKmqeM/La+qIctyn+ZCE7pUsvPBg6U
+	 UbAUFNGsG9GPMgWUWumLenJ+87GRga82veiRkuzlc0CbMgX9zR2ZG3DyQYk6RJc6QBtXN
+	 kLOD+mwe/TyvgLAU4NMqrKb2Mzjax6OG57cUtfVeMmhbeaAUghGBOJfG4JGj04QCdmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sREZLk1y;
-	arc=none smtp.remote-ip=209.85.215.170
-Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=radxa.com;
+	spf=pass smtp.mailfrom=radxa.com;
+	arc=none smtp.remote-ip=54.206.34.216
+Received: from smtpbgau2.qq.com (smtpbgau2.qq.com [54.206.34.216])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC973606A683
-	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 07:37:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC973606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sREZLk1y
-Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-ce4b60621f4so708437a12.2
-        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 23:37:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798702620; x=1799307420; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=PiVXwUmtCgYT0Qa3YVp20u9yp80Lr7DKEXmzGdjrwdI=;
-        b=sREZLk1yumb4Bua5sx9XABHFizE85VnTE7Imhb0K70FFhPSYcQWhVzGJL1htHe89UR
-         AkuSWINLSJn5gVuVcmfGLYzJAEBesOl5jUSU46QXWxQLVUC2MOFsm1t9pOrkT3D+0utZ
-         C5w641yujKJLsZJYjbQ6bkfqfJTbsFKarM8bDLQIYAr0dLi7RSoFegrGVlDDEZWtx1kM
-         1Sd+2hpO48P3HihZtknOWocBRI6dAr96/YecVv9IU9VJlktGvR2P0rVT0lqlagKVUu6D
-         397EtVljNxRD++4Dw6wtN2PHoB0XqQGYDj4+1DTU7CXSL6l2ZPqiY9gH+oSgx/pvigQJ
-         uR2w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798702620; x=1799307420;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=PiVXwUmtCgYT0Qa3YVp20u9yp80Lr7DKEXmzGdjrwdI=;
-        b=AN/7+XRtgTzPOOEUPzTSuWBHXs3TvqhWHg16zPYXp3q4kmW+5BqfAG0ZeNlb4w+dMH
-         x9KpTaIGXRLa9qtdpjsaEMPpoQpKiBW41Ltg+3LJHV2UcQSWRTSIgcpS7MA2vYTMaQJJ
-         ABZRDrcdHg0N9GKgWqHfxVtnsvvCVyWSZmTZ7dVIMWltZ4J2hGtftmOh5zCgdUVdriZJ
-         tlpmpI2sQwUmlwlF00jxi4e5Y0ar/WONWIPKmBREv6shhsJ/KNRM/n1oOIUz+C/2X4ym
-         BF/qHHihk1a6FGCXL/+Duku30Wci/50EnLlnwVEOJ9J4M8WntxDMD08qO0YrAwxX50sb
-         DZsA==
-X-Forwarded-Encrypted: i=1; AL+hErHmgSnibKVb1MEZPmz78Oap96TsuvK6YELjglSdS5lizulZpbqtUmQHvndpj1j7HHf89YaTG4U=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFn++PeOq1+O3KLBsgC/aBKdyQEi10ZvoSURk0qRIWbsgreIw5H
-	Z9Lw4iwtcsjxXIErUyCeM+YchAoY/FrymN96tnD7/U130mhRiVM0dQFZ
-X-Gm-Gg: AZFdTZfBZodv5NNgijj2KIyDMnrbMqkgMwB37+zLgLlA5ZBG0vVEoDVoBSfbbXQ0R9q
-	xUfvu5IV8vt5jOn7jk8OUlXWwZebBGRDdo0yWmBZj88KGpGZGYUtrmQCbGwEw/NpCjklh0j74Ae
-	HgXCuyrD8TdvrWWxzMOFeZkdL275xR+7ITC6ZybJ4mAvlnbrUpnzXIQ2I8iFFhXIAF7AZWBgTgc
-	ZOS1aZR8YlSs6G0RdnUpm4QakceTQRug30WJND5zLZU6KtktSkon+GSUZkWiVsIq9Evq+ksmQAS
-	yIYJp59vb2g97kWkV6+ZPOHh0dFZ8Ewi1yDLEBN1QF/+4zj9gLWYscgzgBLS3PqVMac3L+WsheN
-	6IgwZEWGWL3Zapv4eW0urnds3SM7oPt9ntEnJKuf10vGwF+PulWxfEH4dCk14ZLMeet43vRk7f6
-	Bn8D2XsNFBrh5RZteQcQQloIDNInCtJOokCbnAEaC9GTKyDpyZJAkv+xBOdkKROE6LXcMwrgl9v
-	YXcidvowP2FkX0HPr/Jk7Yv+eTKYsfft++1Ly9KzY432be2Z+GZlAPMtVvwBH8V/fK0sBf7u7D+
-	hlyFGZACBHYwUtams5B80f+mdKhGC797DFo=
-X-Received: by 2002:a05:6a21:e081:b0:42d:5050:d1ef with SMTP id adf61e73a8af0-430df3e7cbcmr23914615637.51.1798702620026;
-        Wed, 30 Dec 2026 23:37:00 -0800 (PST)
-Received: from dell ([82.117.226.23])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce478d45112sm8959877a12.22.2026.12.30.23.36.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 23:36:59 -0800 (PST)
-From: Yuansheng Yang <0xbeac@gmail.com>
-To: Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	Nicolas Ferre <nicolas.ferre@microchip.com>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Claudiu Beznea <claudiu.beznea@tuxon.dev>
-Cc: Corentin Labbe <clabbe.montjoie@gmail.com>,
-	linux-crypto@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	stable@vger.kernel.org
-Subject: [PATCH v3] crypto: atmel - quiesce hardware and free IRQ on remove and probe error
-Date: Thu, 31 Dec 2026 15:36:53 +0800
-Message-ID: <20261231073653.2236148-1-0xbeac@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8705C606A31F;
+	Thu, 31 Dec 2026 07:37:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8705C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=radxa.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=radxa.com
+X-QQ-mid: zesmtpip4t1798702668t05b1d544
+X-QQ-Originating-IP: e8LMEoZof6kMgVafzFb03ydBIMTixtVoJjsUCMXxGIk=
+Received: from [192.168.30.32] ( [localhost])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Thu, 31 Dec 2026 15:37:41 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 5749175894093995126
+EX-QQ-RecipientCnt: 15
+From: Xilin Wu <sophon@radxa.com>
+Date: Thu, 31 Dec 2026 15:37:38 +0800
+Subject: [PATCH v2] arm64: dts: qcom: sc8280xp: reserve the Audio PD remote
+ heap
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,1090 +54,128 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261231-sc8280xp-audiopd-heap-v2-1-6336208351c1@radxa.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNQQ6CMBBFr0Jm7Zh2iICuvIdhUdqp1ETatNBgC
+ HcX8AAuX/L++wskjo4T3IoFImeXnB82oFMBulfDk9GZjYEEVZJKgUk31Ig5oJqM88Fgzyogy+5
+ K0pZVoyRs2xDZuvnoPtofp6l7sR732G70Lo0+fo7jLHfv30eWKFFVJLTtLrWu7T0qM6uz9m9o1
+ 3X9AljKq5/MAAAA
+X-Change-ID: 20261230-sc8280xp-audiopd-heap-e1b921f368a1
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Srinivas Kandagatla <srini@kernel.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jianping Li <jianping.li@oss.qualcomm.com>, 
+ Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+ dragon@radxa.com, stable@vger.kernel.org, Xilin Wu <sophon@radxa.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2877; i=sophon@radxa.com;
+ h=from:subject:message-id; bh=TAIEpDIJhVpqpZrnc0IexklC1H7j12/se2GtqEPpiqs=;
+ b=owGbwMvMwCVmdFg0fe08Iz/G02pJDNlmbG6nJZ3Ud274E75nyirP4y3e1+aKH3nh5n59k6fHN
+ c21byr2dJSyMIhxMciKKbIoxDPMZa/MvfZUrFQPZg4rE8gQBi5OAZjIoYmMDPO+HvuR8Yw1eM59
+ tc9WczzMQtwWt/An67y5OUV1+vS3kusY/ruaH9/fYWATtSdKuVmRVya0ztDoX84ssXkzVh3TfVK
+ eyAsA
+X-Developer-Key: i=sophon@radxa.com; a=openpgp;
+ fpr=205F009D07796DD6E516752E32C31567AD9E324E
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpip:radxa.com:qybglogicsvrsz:qybglogicsvrsz3b-0
+X-QQ-XMAILINFO: ORqNQdnYjakCZkr5WZUPcChqhj/Jn8cFp8RsHRlEC9gvy5uwuh9tLHa2
+	uGGAefz10MHUQkXfINwT2Qsrw3rSZ8/UBq+B0xYPXi7T8bmnseYqY73UTeGHAW681di7Get
+	ZiicBKL9y/UWB/zq8m9g8lYbJtqRBo4A0vNoyjIyjqJaYjt7avHW/apVCNZRGw8YFuMLtWF
+	r6TS5Gczi4add9hfd0YRn9ge/RSbAVt3E0UbIaZ6EOOLK4Z9hEK+6SWPa7glPHsMKVJ6Cxo
+	uVY8yVyloN2+RGEonK5ku/zuKzPyOQh6Uxz1EOjQkJadZDFi9/vMI88OSQf9nvXSmVy5MXC
+	QMZjnmYw/vL46H3aHIQ1bV0NOMuZE/C/nt6/mndvY8v9c3F2242QnnmILdZUjK5BxdrFO+w
+	mLwClmQoN/QUUgTETu3djgims/D788Q9iCKolm+afY6IVbAceOesSwhtJBBGHlHgNWjn+rS
+	6IDBIVWyDO2x54ibqoNV/ligDlw7dUW3sDH11oSovyir+ebnDCjkb/VIu4ytBEnsBDhlGkx
+	5dgEeaOI+HPnb2xnyrtYMCyaJsL3tqqFn3zEokDJAsnc95zZGazqg7lbAPkRV6+2ewp76GX
+	TF9AumqtM9fYsBL6rfJZ2aQioFzhKsgtb2o4oBxTNQtbCNCM0jI5OptUlgFbfAZsfRV935N
+	N8Fx2ItQO9QQBEcIbOgrDi6bBkRxE3ErrgirvdO+cfLGZyYGCMzegfUKd1IE75b1ZCJhh5s
+	LsAwJVC1P7JdIli5MMSvkxNmBDH8taiGJ6m23rh0rIBUSrQ/M7bt1BomwrDSxO8XSXYyQwP
+	KGnRiHkaDpfwaIKUlmPWPd5RHS1FuXiioxU0peo+5UM/7J530r6YJ06zcW9CyBVk8VuzcIq
+	05/3pwCa0Z16f++VcFnclzZ0s6bCZmQKLMRNnfQZzPZdIGdnDsJ6sup819gNSFWJULHhHD4
+	0OfIy2cgU3mwXOPWUTh1I9MijQAhg3/ha4aoMcS9RdhV302Tzhxi+tyZ7MKTuNJU1Etc5ez
+	GAn4R/daZELrXVCgUfv75/D36Dzs+qehYsGBYihw==
+X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
+X-QQ-RECHKSPAM: 0
 
-atmel-aes, atmel-sha, and atmel-tdes register an IRQF_SHARED interrupt
-via devm_request_irq() before acquiring clocks, buffers, and DMA
-channels, and none of them frees the IRQ before tasklet_kill(), DMA
-cleanup, and buffer cleanup on remove or probe failure.
+FastRPC now requires a reserved remote heap to create the audio
+protection domain. On SC8280XP, the ADSP FastRPC node lacks a
+memory-region property, so adsprpcd audiopd fails with -ENOMEM.
 
-Because the interrupt line is shared, atmel_{aes,sha,tdes}_irq() can
-fire after tasklet_kill() and after DMA channels, bounce buffers, or
-clocks have been torn down, re-scheduling done_task and leading to a
-use-after-free once devres releases the device structure.
+The firmware reserves 8 MiB at 0x84a00000 for the Audio PD remote
+heap. The device tree currently includes this range in a larger
+reserved region starting at 0x83b00000.
 
-Switch all three drivers to request_irq() and free_irq() requested
-after DMA and buffer initialization. Serialize clearing AES_FLAGS_BUSY
-and SHA_FLAGS_BUSY under dd->lock (matching atmel_tdes_finish_req()),
-move conditional queue_task scheduling under dd->lock, track the active
-clock state explicitly with clk_enabled so error paths do not underflow
-iclk (including atmel_sha_authenc_start() when atmel_sha_hw_init()
-fails), and track in-flight handle_queue(), async completion, and
-submitted DMA callback sections with dd->active.
+Split out the heap, retain the no-map property and reference it from
+the ADSP FastRPC node.
 
-Add a shared atmel_{aes,sha,tdes}_quiesce() helper used by both
-remove() and the err_algs probe error path. It marks stopping under
-dd->lock so new external submissions are rejected immediately (with
-atmel_sha_authenc_schedule() invoking its callback on rejection so
-atmel-aes does not wedge), waits on a completion for active and
-already-queued requests and DMA callbacks to finish without relying on
-dmaengine_synchronize(), masks hardware interrupts (*_IDR = ~0U),
-disables PDC when !has_dma, resets the block (*_CR_SWRST), flushes the
-posted writes with an *_IMR readback under iclk, detaches the shared
-IRQ via free_irq(), disables iclk, and kills done_task and queue_task
-(fixing the inverted kill order in atmel-sha).
+With memory-region alone, the Audio PD starts, but loading the FLAC
+decoder can reset the system. Set qcom,vmids so FastRPC assigns the
+heap to LPASS and ADSP_HEAP.
 
-This issue was found by static analysis and confirmed by manual code
-review.
-
-Fixes: b0e8b3417a62 ("crypto: atmel - use devm_xxx() managed function")
+Fixes: 9e47ad9c562e ("misc: fastrpc: Allocate entire reserved memory for Audio PD in probe")
 Cc: stable@vger.kernel.org
-Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
+Signed-off-by: Xilin Wu <sophon@radxa.com>
 ---
-Changes in v3:
-- Set stopping immediately under dd->lock to reject new external
-  requests without starving remove(), and let active and already-queued
-  requests drain via a completion instead of an msleep(20) polling loop
-  with forced timeout abort. Drop the early -ESHUTDOWN returns in
-  atmel_{aes,sha}_dma_start() and mid-transfer dmaengine_terminate_sync().
-- Report rejection (-ESHUTDOWN/-ENOSPC) from __atmel_sha_handle_queue()
-  back to atmel_sha_authenc_schedule() so it invokes cb(aes_dev, err,
-  false) instead of leaving atmel-aes wedged.
-- Track in-flight handle_queue(), async completion callbacks, and
-  submitted DMA callbacks (atmel_{aes,sha,tdes}_dma_callback() and
-  atmel_sha_dma_callback2()) with dd->active so quiesce() synchronizes
-  with process callers and DMA completion tasklets even on at_xdmac and
-  at_hdmac (which do not implement .device_synchronize), and signal
-  quiesce_done outside dd->lock.
-- Move tasklet_schedule(&dd->queue_task) inside dd->lock (only when
-  dd->queue is non-empty) in atmel_aes_complete(), atmel_sha_complete(),
-  and atmel_tdes_finish_req().
-- Track iclk enable state with clk_enabled instead of checking
-  *_FLAGS_BUSY on teardown, and release SHA_FLAGS_BUSY via
-  atmel_sha_complete() if atmel_sha_hw_init() fails in
-  atmel_sha_authenc_start().
-
-v2: https://lore.kernel.org/r/20261231055319.2177693-1-0xbeac@gmail.com
-
 Changes in v2:
-- Add shared atmel_{aes,sha,tdes}_quiesce() for remove() and err_algs,
-  mask hardware interrupts and reset the block under iclk before
-  free_irq(), switch to plain request_irq()/free_irq(), and fix the
-  inverted tasklet_kill() order in atmel-sha.
+- Set qcom,vmids to LPASS and ADSP_HEAP as suggested by Sashiko.
+- Cc stable as the FastRPC change was backported to v7.3.4.
+- Link to v1: https://patch.msgid.link/20261230-sc8280xp-audiopd-heap-v1-1-a620cfb57c7f@radxa.com
 
-v1: https://lore.kernel.org/r/20261230153518.1757883-1-0xbeac@gmail.com
+Tested on the Radxa Dragon Q8B and DragonStation 6 with a 7.3.6-based
+kernel. With both VMIDs set, the Audio Module Database (AMDB) loaded
+and unloaded the FLAC and AAC decoders 21 times each on both boards.
 
-Notes:
-  Compile-tested on x86_64 gcc 15.2.0 (CONFIG_COMPILE_TEST=y,
-  CONFIG_CRYPTO_DEV_ATMEL_AES=y, CONFIG_CRYPTO_DEV_ATMEL_SHA=y,
-  CONFIG_CRYPTO_DEV_ATMEL_TDES=y, both CONFIG_CRYPTO_DEV_ATMEL_AUTHENC=n
-  and =y, make W=1, 0 warnings). Verified in QEMU with KASAN using a
-  DT-overlay harness (10/10 clean real digest + quiesce + post-tasklet_kill
-  shared IRQ iterations, and 10/10 open-tfm live in-flight/queued drain +
-  -ESHUTDOWN rejection iterations); not tested on physical hardware.
+Codex helped prepare the patch and run the AMDB tests.
+---
+ arch/arm64/boot/dts/qcom/sc8280xp.dtsi | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
- drivers/crypto/atmel-aes.c  | 144 ++++++++++++++++++++++----
- drivers/crypto/atmel-sha.c  | 194 +++++++++++++++++++++++++++++++-----
- drivers/crypto/atmel-tdes.c | 142 ++++++++++++++++++++++----
- 3 files changed, 416 insertions(+), 64 deletions(-)
+diff --git a/arch/arm64/boot/dts/qcom/sc8280xp.dtsi b/arch/arm64/boot/dts/qcom/sc8280xp.dtsi
+index 6b5d4a065c5f..06a25a46fe5f 100644
+--- a/arch/arm64/boot/dts/qcom/sc8280xp.dtsi
++++ b/arch/arm64/boot/dts/qcom/sc8280xp.dtsi
+@@ -13,6 +13,7 @@
+ #include <dt-bindings/clock/qcom,sc8280xp-lpasscc.h>
+ #include <dt-bindings/clock/qcom,sm8350-videocc.h>
+ #include <dt-bindings/dma/qcom-gpi.h>
++#include <dt-bindings/firmware/qcom,scm.h>
+ #include <dt-bindings/interconnect/qcom,icc.h>
+ #include <dt-bindings/interconnect/qcom,osm-l3.h>
+ #include <dt-bindings/interconnect/qcom,sc8280xp.h>
+@@ -626,7 +627,12 @@ reserved-region@80b00000 {
+ 		};
+ 
+ 		reserved-region@83b00000 {
+-			reg = <0 0x83b00000 0 0x1700000>;
++			reg = <0 0x83b00000 0 0xf00000>;
++			no-map;
++		};
++
++		adsp_rpc_remote_heap_mem: adsp-rpc-remote-heap@84a00000 {
++			reg = <0 0x84a00000 0 0x800000>;
+ 			no-map;
+ 		};
+ 
+@@ -2970,6 +2976,9 @@ fastrpc {
+ 					compatible = "qcom,fastrpc";
+ 					qcom,glink-channels = "fastrpcglink-apps-dsp";
+ 					label = "adsp";
++					memory-region = <&adsp_rpc_remote_heap_mem>;
++					qcom,vmids = <QCOM_SCM_VMID_LPASS
++						      QCOM_SCM_VMID_ADSP_HEAP>;
+ 					qcom,non-secure-domain;
+ 					#address-cells = <1>;
+ 					#size-cells = <0>;
 
-diff --git a/drivers/crypto/atmel-aes.c b/drivers/crypto/atmel-aes.c
-index a321dcf..d86de33 100644
---- a/drivers/crypto/atmel-aes.c
-+++ b/drivers/crypto/atmel-aes.c
-@@ -16,6 +16,7 @@
- #include <linux/slab.h>
- #include <linux/err.h>
- #include <linux/clk.h>
-+#include <linux/completion.h>
- #include <linux/io.h>
- #include <linux/hw_random.h>
- #include <linux/platform_device.h>
-@@ -207,6 +208,10 @@ struct atmel_aes_dev {
- 	struct atmel_aes_caps	caps;
- 
- 	u32			hw_version;
-+	struct completion	quiesce_done;
-+	unsigned int		active;
-+	bool			stopping;
-+	bool			clk_enabled;
- };
- 
- struct atmel_aes_drv {
-@@ -419,6 +424,37 @@ static struct atmel_aes_dev *atmel_aes_dev_alloc(struct atmel_aes_base_ctx *ctx)
- 	return aes_dd;
- }
- 
-+static bool atmel_aes_is_quiesced(struct atmel_aes_dev *dd)
-+{
-+	lockdep_assert_held(&dd->lock);
-+
-+	return dd->stopping && !dd->active &&
-+	       !(dd->flags & AES_FLAGS_BUSY) &&
-+	       !crypto_queue_len(&dd->queue);
-+}
-+
-+static void atmel_aes_put_active(struct atmel_aes_dev *dd)
-+{
-+	unsigned long flags;
-+	bool done;
-+
-+	spin_lock_irqsave(&dd->lock, flags);
-+	dd->active--;
-+	done = atmel_aes_is_quiesced(dd);
-+	spin_unlock_irqrestore(&dd->lock, flags);
-+
-+	if (done)
-+		complete(&dd->quiesce_done);
-+}
-+
-+static void atmel_aes_clk_disable(struct atmel_aes_dev *dd)
-+{
-+	if (dd->clk_enabled) {
-+		dd->clk_enabled = false;
-+		clk_disable(dd->iclk);
-+	}
-+}
-+
- static int atmel_aes_hw_init(struct atmel_aes_dev *dd)
- {
- 	int err;
-@@ -427,6 +463,7 @@ static int atmel_aes_hw_init(struct atmel_aes_dev *dd)
- 	if (err)
- 		return err;
- 
-+	dd->clk_enabled = true;
- 	atmel_aes_write(dd, AES_CR, AES_CR_SWRST);
- 	atmel_aes_write(dd, AES_MR, 0xE << AES_MR_CKEY_OFFSET);
- 
-@@ -450,7 +487,7 @@ static int atmel_aes_hw_version_init(struct atmel_aes_dev *dd)
- 
- 	dev_info(dd->dev, "version: 0x%x\n", dd->hw_version);
- 
--	clk_disable(dd->iclk);
-+	atmel_aes_clk_disable(dd);
- 	return 0;
- }
- 
-@@ -515,16 +552,19 @@ static void atmel_aes_ctr_update_req_iv(struct atmel_aes_dev *dd)
- 
- static inline int atmel_aes_complete(struct atmel_aes_dev *dd, int err)
- {
--	struct skcipher_request *req = skcipher_request_cast(dd->areq);
-+	struct crypto_async_request *areq = dd->areq;
-+	struct skcipher_request *req = skcipher_request_cast(areq);
- 	struct atmel_aes_reqctx *rctx = skcipher_request_ctx(req);
-+	bool is_async = dd->is_async;
-+	bool done = false;
-+	unsigned long flags;
- 
- #if IS_ENABLED(CONFIG_CRYPTO_DEV_ATMEL_AUTHENC)
- 	if (dd->ctx->is_aead)
- 		atmel_aes_authenc_complete(dd, err);
- #endif
- 
--	clk_disable(dd->iclk);
--	dd->flags &= ~AES_FLAGS_BUSY;
-+	atmel_aes_clk_disable(dd);
- 
- 	if (!err && !dd->ctx->is_aead &&
- 	    (rctx->mode & AES_FLAGS_OPMODE_MASK) != AES_FLAGS_ECB) {
-@@ -534,10 +574,22 @@ static inline int atmel_aes_complete(struct atmel_aes_dev *dd, int err)
- 			atmel_aes_ctr_update_req_iv(dd);
- 	}
- 
--	if (dd->is_async)
--		crypto_request_complete(dd->areq, err);
-+	spin_lock_irqsave(&dd->lock, flags);
-+	dd->flags &= ~AES_FLAGS_BUSY;
-+	if (crypto_queue_len(&dd->queue))
-+		tasklet_schedule(&dd->queue_task);
-+	if (is_async)
-+		dd->active++;
-+	else
-+		done = atmel_aes_is_quiesced(dd);
-+	spin_unlock_irqrestore(&dd->lock, flags);
- 
--	tasklet_schedule(&dd->queue_task);
-+	if (is_async) {
-+		crypto_request_complete(areq, err);
-+		atmel_aes_put_active(dd);
-+	} else if (done) {
-+		complete(&dd->quiesce_done);
-+	}
- 
- 	return err;
- }
-@@ -794,6 +846,8 @@ static int atmel_aes_dma_transfer_start(struct atmel_aes_dev *dd,
- 	struct dma_slave_config config;
- 	dma_async_tx_callback callback;
- 	struct atmel_aes_dma *dma;
-+	dma_cookie_t cookie;
-+	int err;
- 
- 	memset(&config, 0, sizeof(config));
- 	config.src_addr_width = addr_width;
-@@ -825,7 +879,10 @@ static int atmel_aes_dma_transfer_start(struct atmel_aes_dev *dd,
- 		return -ENOMEM;
- 
- 	dmaengine_desc_set_callback(desc, callback, NULL, dd);
--	dmaengine_submit(desc);
-+	cookie = dmaengine_submit(desc);
-+	err = dma_submit_error(cookie);
-+	if (err)
-+		return err;
- 	dma_async_issue_pending(dma->chan);
- 
- 	return 0;
-@@ -838,6 +895,7 @@ static int atmel_aes_dma_start(struct atmel_aes_dev *dd,
- 			       atmel_aes_fn_t resume)
- {
- 	enum dma_slave_buswidth addr_width;
-+	unsigned long flags;
- 	u32 maxburst;
- 	int err;
- 
-@@ -858,11 +916,15 @@ static int atmel_aes_dma_start(struct atmel_aes_dev *dd,
- 
- 	dd->resume = resume;
- 
-+	spin_lock_irqsave(&dd->lock, flags);
-+	dd->active++;
-+	spin_unlock_irqrestore(&dd->lock, flags);
-+
- 	/* Set output DMA transfer first */
- 	err = atmel_aes_dma_transfer_start(dd, addr_width, DMA_DEV_TO_MEM,
- 					   maxburst);
- 	if (err)
--		goto unmap;
-+		goto drop_active;
- 
- 	/* Then set input DMA transfer */
- 	err = atmel_aes_dma_transfer_start(dd, addr_width, DMA_MEM_TO_DEV,
-@@ -874,7 +936,8 @@ static int atmel_aes_dma_start(struct atmel_aes_dev *dd,
- 
- output_transfer_stop:
- 	dmaengine_terminate_sync(dd->dst.chan);
--unmap:
-+drop_active:
-+	atmel_aes_put_active(dd);
- 	atmel_aes_unmap(dd);
- exit:
- 	return atmel_aes_complete(dd, err);
-@@ -887,6 +950,7 @@ static void atmel_aes_dma_callback(void *data)
- 	atmel_aes_unmap(dd);
- 	dd->is_async = true;
- 	(void)dd->resume(dd);
-+	atmel_aes_put_active(dd);
- }
- 
- static int atmel_aes_handle_queue(struct atmel_aes_dev *dd,
-@@ -899,16 +963,23 @@ static int atmel_aes_handle_queue(struct atmel_aes_dev *dd,
- 	int err, ret = 0;
- 
- 	spin_lock_irqsave(&dd->lock, flags);
--	if (new_areq)
-+	if (new_areq) {
-+		if (dd->stopping) {
-+			spin_unlock_irqrestore(&dd->lock, flags);
-+			return -ESHUTDOWN;
-+		}
- 		ret = crypto_enqueue_request(&dd->queue, new_areq);
-+	}
- 	if (dd->flags & AES_FLAGS_BUSY) {
- 		spin_unlock_irqrestore(&dd->lock, flags);
- 		return ret;
- 	}
- 	backlog = crypto_get_backlog(&dd->queue);
- 	areq = crypto_dequeue_request(&dd->queue);
--	if (areq)
-+	if (areq) {
- 		dd->flags |= AES_FLAGS_BUSY;
-+		dd->active++;
-+	}
- 	spin_unlock_irqrestore(&dd->lock, flags);
- 
- 	if (!areq)
-@@ -926,6 +997,8 @@ static int atmel_aes_handle_queue(struct atmel_aes_dev *dd,
- 
- 	/* WARNING: ctx->start() MAY change dd->is_async. */
- 	err = ctx->start(dd);
-+	atmel_aes_put_active(dd);
-+
- 	return (start_async) ? ret : err;
- }
- 
-@@ -2195,6 +2268,36 @@ static irqreturn_t atmel_aes_irq(int irq, void *dev_id)
- 	return IRQ_NONE;
- }
- 
-+static void atmel_aes_quiesce(struct atmel_aes_dev *aes_dd)
-+{
-+	unsigned long flags;
-+	bool idle;
-+	int clk_err;
-+
-+	spin_lock_irqsave(&aes_dd->lock, flags);
-+	aes_dd->stopping = true;
-+	idle = atmel_aes_is_quiesced(aes_dd);
-+	spin_unlock_irqrestore(&aes_dd->lock, flags);
-+
-+	if (!idle)
-+		wait_for_completion(&aes_dd->quiesce_done);
-+
-+	clk_err = clk_enable(aes_dd->iclk);
-+	if (!clk_err) {
-+		atmel_aes_write(aes_dd, AES_IDR, ~0U);
-+		atmel_aes_write(aes_dd, AES_CR, AES_CR_SWRST);
-+		(void)atmel_aes_read(aes_dd, AES_IMR);
-+	}
-+
-+	free_irq(aes_dd->irq, aes_dd);
-+
-+	if (!clk_err)
-+		clk_disable(aes_dd->iclk);
-+
-+	tasklet_kill(&aes_dd->done_task);
-+	tasklet_kill(&aes_dd->queue_task);
-+}
-+
- static void atmel_aes_unregister_algs(struct atmel_aes_dev *dd)
- {
- #if IS_ENABLED(CONFIG_CRYPTO_DEV_ATMEL_AUTHENC)
-@@ -2341,6 +2444,7 @@ static int atmel_aes_probe(struct platform_device *pdev)
- 
- 	INIT_LIST_HEAD(&aes_dd->list);
- 	spin_lock_init(&aes_dd->lock);
-+	init_completion(&aes_dd->quiesce_done);
- 
- 	tasklet_init(&aes_dd->done_task, atmel_aes_done_task,
- 					(unsigned long)aes_dd);
-@@ -2363,11 +2467,6 @@ static int atmel_aes_probe(struct platform_device *pdev)
- 		goto err_tasklet_kill;
- 	}
- 
--	err = devm_request_irq(&pdev->dev, aes_dd->irq, atmel_aes_irq,
--			       IRQF_SHARED, "atmel-aes", aes_dd);
--	if (err)
--		goto err_tasklet_kill;
--
- 	/* Initializing the clock */
- 	aes_dd->iclk = devm_clk_get_prepared(&pdev->dev, "aes_clk");
- 	if (IS_ERR(aes_dd->iclk)) {
-@@ -2397,6 +2496,11 @@ static int atmel_aes_probe(struct platform_device *pdev)
- 	if (err)
- 		goto err_buff_cleanup;
- 
-+	err = request_irq(aes_dd->irq, atmel_aes_irq, IRQF_SHARED,
-+			  "atmel-aes", aes_dd);
-+	if (err)
-+		goto err_irq;
-+
- 	spin_lock(&atmel_aes.lock);
- 	list_add_tail(&aes_dd->list, &atmel_aes.dev_list);
- 	spin_unlock(&atmel_aes.lock);
-@@ -2415,6 +2519,8 @@ err_algs:
- 	spin_lock(&atmel_aes.lock);
- 	list_del(&aes_dd->list);
- 	spin_unlock(&atmel_aes.lock);
-+	atmel_aes_quiesce(aes_dd);
-+err_irq:
- 	atmel_aes_dma_cleanup(aes_dd);
- err_buff_cleanup:
- 	atmel_aes_buff_cleanup(aes_dd);
-@@ -2436,9 +2542,7 @@ static void atmel_aes_remove(struct platform_device *pdev)
- 	spin_unlock(&atmel_aes.lock);
- 
- 	atmel_aes_unregister_algs(aes_dd);
--
--	tasklet_kill(&aes_dd->done_task);
--	tasklet_kill(&aes_dd->queue_task);
-+	atmel_aes_quiesce(aes_dd);
- 
- 	atmel_aes_dma_cleanup(aes_dd);
- 	atmel_aes_buff_cleanup(aes_dd);
-diff --git a/drivers/crypto/atmel-sha.c b/drivers/crypto/atmel-sha.c
-index d7f5c1b..1bd1ea5 100644
---- a/drivers/crypto/atmel-sha.c
-+++ b/drivers/crypto/atmel-sha.c
-@@ -16,6 +16,7 @@
- #include <linux/slab.h>
- #include <linux/err.h>
- #include <linux/clk.h>
-+#include <linux/completion.h>
- #include <linux/io.h>
- #include <linux/hw_random.h>
- #include <linux/platform_device.h>
-@@ -153,6 +154,10 @@ struct atmel_sha_dev {
- 	struct scatterlist	tmp;
- 
- 	u32	hw_version;
-+	struct completion	quiesce_done;
-+	unsigned int		active;
-+	bool			stopping;
-+	bool			clk_enabled;
- };
- 
- struct atmel_sha_drv {
-@@ -280,21 +285,67 @@ static inline void atmel_sha_write(struct atmel_sha_dev *dd,
- 	writel_relaxed(value, dd->io_base + offset);
- }
- 
-+static bool atmel_sha_is_quiesced(struct atmel_sha_dev *dd)
-+{
-+	lockdep_assert_held(&dd->lock);
-+
-+	return dd->stopping && !dd->active &&
-+	       !(dd->flags & SHA_FLAGS_BUSY) &&
-+	       !crypto_queue_len(&dd->queue);
-+}
-+
-+static void atmel_sha_put_active(struct atmel_sha_dev *dd)
-+{
-+	unsigned long flags;
-+	bool done;
-+
-+	spin_lock_irqsave(&dd->lock, flags);
-+	dd->active--;
-+	done = atmel_sha_is_quiesced(dd);
-+	spin_unlock_irqrestore(&dd->lock, flags);
-+
-+	if (done)
-+		complete(&dd->quiesce_done);
-+}
-+
-+static void atmel_sha_clk_disable(struct atmel_sha_dev *dd)
-+{
-+	if (dd->clk_enabled) {
-+		dd->clk_enabled = false;
-+		clk_disable(dd->iclk);
-+	}
-+}
-+
-+static void atmel_sha_update_dma_stop(struct atmel_sha_dev *dd);
-+
- static inline int atmel_sha_complete(struct atmel_sha_dev *dd, int err)
- {
- 	struct ahash_request *req = dd->req;
-+	bool do_complete = (dd->is_async || dd->force_complete) &&
-+			   req->base.complete;
-+	bool done = false;
-+	unsigned long flags;
-+
-+	atmel_sha_clk_disable(dd);
- 
-+	spin_lock_irqsave(&dd->lock, flags);
- 	dd->flags &= ~(SHA_FLAGS_BUSY | SHA_FLAGS_FINAL | SHA_FLAGS_CPU |
- 		       SHA_FLAGS_DMA_READY | SHA_FLAGS_OUTPUT_READY |
- 		       SHA_FLAGS_DUMP_REG);
-+	if (crypto_queue_len(&dd->queue))
-+		tasklet_schedule(&dd->queue_task);
-+	if (do_complete)
-+		dd->active++;
-+	else
-+		done = atmel_sha_is_quiesced(dd);
-+	spin_unlock_irqrestore(&dd->lock, flags);
- 
--	clk_disable(dd->iclk);
--
--	if ((dd->is_async || dd->force_complete) && req->base.complete)
-+	if (do_complete) {
- 		ahash_request_complete(req, err);
--
--	/* handle new request */
--	tasklet_schedule(&dd->queue_task);
-+		atmel_sha_put_active(dd);
-+	} else if (done) {
-+		complete(&dd->quiesce_done);
-+	}
- 
- 	return err;
- }
-@@ -627,6 +678,7 @@ static void atmel_sha_dma_callback(void *data)
- 
- 	/* dma_lch_in - completed - wait DATRDY */
- 	atmel_sha_write(dd, SHA_IER, SHA_INT_DATARDY);
-+	atmel_sha_put_active(dd);
- }
- 
- static int atmel_sha_xmit_dma(struct atmel_sha_dev *dd, dma_addr_t dma_addr1,
-@@ -635,6 +687,9 @@ static int atmel_sha_xmit_dma(struct atmel_sha_dev *dd, dma_addr_t dma_addr1,
- 	struct atmel_sha_reqctx *ctx = ahash_request_ctx(dd->req);
- 	struct dma_async_tx_descriptor	*in_desc;
- 	struct scatterlist sg[2];
-+	dma_cookie_t cookie;
-+	unsigned long flags;
-+	int err;
- 
- 	dev_dbg(dd->dev, "xmit_dma: digcnt: 0x%llx 0x%llx, length: %zd, final: %d\n",
- 		ctx->digcnt[1], ctx->digcnt[0], length1, final);
-@@ -677,7 +732,18 @@ static int atmel_sha_xmit_dma(struct atmel_sha_dev *dd, dma_addr_t dma_addr1,
- 	dd->flags |=  SHA_FLAGS_DMA_ACTIVE;
- 
- 	/* Start DMA transfer */
--	dmaengine_submit(in_desc);
-+	spin_lock_irqsave(&dd->lock, flags);
-+	dd->active++;
-+	spin_unlock_irqrestore(&dd->lock, flags);
-+
-+	cookie = dmaengine_submit(in_desc);
-+	err = dma_submit_error(cookie);
-+	if (err) {
-+		atmel_sha_put_active(dd);
-+		dd->flags &= ~SHA_FLAGS_DMA_ACTIVE;
-+		atmel_sha_update_dma_stop(dd);
-+		return atmel_sha_complete(dd, err);
-+	}
- 	dma_async_issue_pending(dd->dma_lch_in.chan);
- 
- 	return -EINPROGRESS;
-@@ -1014,6 +1080,7 @@ static int atmel_sha_hw_init(struct atmel_sha_dev *dd)
- 	if (err)
- 		return err;
- 
-+	dd->clk_enabled = true;
- 	if (!(SHA_FLAGS_INIT & dd->flags)) {
- 		atmel_sha_write(dd, SHA_CR, SHA_CR_SWRST);
- 		dd->flags |= SHA_FLAGS_INIT;
-@@ -1040,13 +1107,14 @@ static int atmel_sha_hw_version_init(struct atmel_sha_dev *dd)
- 	dev_info(dd->dev,
- 			"version: 0x%x\n", dd->hw_version);
- 
--	clk_disable(dd->iclk);
-+	atmel_sha_clk_disable(dd);
- 
- 	return 0;
- }
- 
--static int atmel_sha_handle_queue(struct atmel_sha_dev *dd,
--				  struct ahash_request *req)
-+static int __atmel_sha_handle_queue(struct atmel_sha_dev *dd,
-+				    struct ahash_request *req,
-+				    bool *rejected)
- {
- 	struct crypto_async_request *async_req, *backlog;
- 	struct atmel_sha_ctx *ctx;
-@@ -1055,8 +1123,17 @@ static int atmel_sha_handle_queue(struct atmel_sha_dev *dd,
- 	int err = 0, ret = 0;
- 
- 	spin_lock_irqsave(&dd->lock, flags);
--	if (req)
-+	if (req) {
-+		if (dd->stopping) {
-+			spin_unlock_irqrestore(&dd->lock, flags);
-+			if (rejected)
-+				*rejected = true;
-+			return -ESHUTDOWN;
-+		}
- 		ret = ahash_enqueue_request(&dd->queue, req);
-+		if (ret == -ENOSPC && rejected)
-+			*rejected = true;
-+	}
- 
- 	if (SHA_FLAGS_BUSY & dd->flags) {
- 		spin_unlock_irqrestore(&dd->lock, flags);
-@@ -1065,8 +1142,10 @@ static int atmel_sha_handle_queue(struct atmel_sha_dev *dd,
- 
- 	backlog = crypto_get_backlog(&dd->queue);
- 	async_req = crypto_dequeue_request(&dd->queue);
--	if (async_req)
-+	if (async_req) {
- 		dd->flags |= SHA_FLAGS_BUSY;
-+		dd->active++;
-+	}
- 
- 	spin_unlock_irqrestore(&dd->lock, flags);
- 
-@@ -1085,9 +1164,17 @@ static int atmel_sha_handle_queue(struct atmel_sha_dev *dd,
- 
- 	/* WARNING: ctx->start() MAY change dd->is_async. */
- 	err = ctx->start(dd);
-+	atmel_sha_put_active(dd);
-+
- 	return (start_async) ? ret : err;
- }
- 
-+static int atmel_sha_handle_queue(struct atmel_sha_dev *dd,
-+				  struct ahash_request *req)
-+{
-+	return __atmel_sha_handle_queue(dd, req, NULL);
-+}
-+
- static int atmel_sha_done(struct atmel_sha_dev *dd);
- 
- static int atmel_sha_start(struct atmel_sha_dev *dd)
-@@ -1376,6 +1463,38 @@ static irqreturn_t atmel_sha_irq(int irq, void *dev_id)
- 	return IRQ_NONE;
- }
- 
-+static void atmel_sha_quiesce(struct atmel_sha_dev *sha_dd)
-+{
-+	unsigned long flags;
-+	bool idle;
-+	int clk_err;
-+
-+	spin_lock_irqsave(&sha_dd->lock, flags);
-+	sha_dd->stopping = true;
-+	idle = atmel_sha_is_quiesced(sha_dd);
-+	spin_unlock_irqrestore(&sha_dd->lock, flags);
-+
-+	if (!idle)
-+		wait_for_completion(&sha_dd->quiesce_done);
-+
-+	clk_err = clk_enable(sha_dd->iclk);
-+	if (!clk_err) {
-+		atmel_sha_write(sha_dd, SHA_IDR, ~0U);
-+		if (!sha_dd->caps.has_dma)
-+			atmel_sha_write(sha_dd, SHA_PTCR, SHA_PTCR_TXTDIS);
-+		atmel_sha_write(sha_dd, SHA_CR, SHA_CR_SWRST);
-+		(void)atmel_sha_read(sha_dd, SHA_IMR);
-+	}
-+
-+	free_irq(sha_dd->irq, sha_dd);
-+
-+	if (!clk_err)
-+		clk_disable(sha_dd->iclk);
-+
-+	tasklet_kill(&sha_dd->done_task);
-+	tasklet_kill(&sha_dd->queue_task);
-+}
-+
- 
- /* DMA transfer functions */
- 
-@@ -1430,6 +1549,7 @@ static void atmel_sha_dma_callback2(void *data)
- 
- 	dd->is_async = true;
- 	(void)atmel_sha_wait_for_data_ready(dd, dd->resume);
-+	atmel_sha_put_active(dd);
- }
- 
- static int atmel_sha_dma_start(struct atmel_sha_dev *dd,
-@@ -1442,6 +1562,7 @@ static int atmel_sha_dma_start(struct atmel_sha_dev *dd,
- 	struct dma_chan *chan = dma->chan;
- 	struct dma_async_tx_descriptor *desc;
- 	dma_cookie_t cookie;
-+	unsigned long flags;
- 	unsigned int sg_len;
- 	int err;
- 
-@@ -1472,10 +1593,17 @@ static int atmel_sha_dma_start(struct atmel_sha_dev *dd,
- 	}
- 
- 	dmaengine_desc_set_callback(desc, atmel_sha_dma_callback2, NULL, dd);
-+
-+	spin_lock_irqsave(&dd->lock, flags);
-+	dd->active++;
-+	spin_unlock_irqrestore(&dd->lock, flags);
-+
- 	cookie = dmaengine_submit(desc);
- 	err = dma_submit_error(cookie);
--	if (err)
-+	if (err) {
-+		atmel_sha_put_active(dd);
- 		goto unmap_sg;
-+	}
- 
- 	dma_async_issue_pending(chan);
- 
-@@ -2139,7 +2267,18 @@ static int atmel_sha_authenc_start(struct atmel_sha_dev *dd)
- 	dd->force_complete = true;
- 
- 	err = atmel_sha_hw_init(dd);
--	return authctx->cb(authctx->aes_dev, err, dd->is_async);
-+	if (err) {
-+		atmel_aes_authenc_fn_t cb = authctx->cb;
-+		struct atmel_aes_dev *aes_dev = authctx->aes_dev;
-+		bool is_async = dd->is_async;
-+
-+		dd->is_async = false;
-+		dd->force_complete = false;
-+		(void)atmel_sha_complete(dd, err);
-+		return cb(aes_dev, err, is_async);
-+	}
-+
-+	return authctx->cb(authctx->aes_dev, 0, dd->is_async);
- }
- 
- bool atmel_sha_authenc_is_ready(void)
-@@ -2244,6 +2383,8 @@ int atmel_sha_authenc_schedule(struct ahash_request *req,
- 	struct crypto_ahash *tfm = auth->tfm;
- 	struct atmel_sha_ctx *tctx = crypto_ahash_ctx(tfm);
- 	struct atmel_sha_dev *dd;
-+	bool rejected = false;
-+	int err;
- 
- 	/* Reset request context (MUST be done first). */
- 	memset(authctx, 0, sizeof(*authctx));
-@@ -2261,7 +2402,11 @@ int atmel_sha_authenc_schedule(struct ahash_request *req,
- 	ahash_request_set_tfm(req, tfm);
- 	ahash_request_set_callback(req, 0, atmel_sha_authenc_complete, req);
- 
--	return atmel_sha_handle_queue(dd, req);
-+	err = __atmel_sha_handle_queue(dd, req, &rejected);
-+	if (rejected)
-+		return cb(aes_dev, err, false);
-+
-+	return err;
- }
- EXPORT_SYMBOL_GPL(atmel_sha_authenc_schedule);
- 
-@@ -2595,6 +2740,7 @@ static int atmel_sha_probe(struct platform_device *pdev)
- 
- 	INIT_LIST_HEAD(&sha_dd->list);
- 	spin_lock_init(&sha_dd->lock);
-+	init_completion(&sha_dd->quiesce_done);
- 
- 	tasklet_init(&sha_dd->done_task, atmel_sha_done_task,
- 					(unsigned long)sha_dd);
-@@ -2617,11 +2763,6 @@ static int atmel_sha_probe(struct platform_device *pdev)
- 		goto err_tasklet_kill;
- 	}
- 
--	err = devm_request_irq(&pdev->dev, sha_dd->irq, atmel_sha_irq,
--			       IRQF_SHARED, "atmel-sha", sha_dd);
--	if (err)
--		goto err_tasklet_kill;
--
- 	/* Initializing the clock */
- 	sha_dd->iclk = devm_clk_get_prepared(&pdev->dev, "sha_clk");
- 	if (IS_ERR(sha_dd->iclk)) {
-@@ -2645,6 +2786,11 @@ static int atmel_sha_probe(struct platform_device *pdev)
- 				dma_chan_name(sha_dd->dma_lch_in.chan));
- 	}
- 
-+	err = request_irq(sha_dd->irq, atmel_sha_irq, IRQF_SHARED,
-+			  "atmel-sha", sha_dd);
-+	if (err)
-+		goto err_irq;
-+
- 	spin_lock(&atmel_sha.lock);
- 	list_add_tail(&sha_dd->list, &atmel_sha.dev_list);
- 	spin_unlock(&atmel_sha.lock);
-@@ -2663,11 +2809,13 @@ err_algs:
- 	spin_lock(&atmel_sha.lock);
- 	list_del(&sha_dd->list);
- 	spin_unlock(&atmel_sha.lock);
-+	atmel_sha_quiesce(sha_dd);
-+err_irq:
- 	if (sha_dd->caps.has_dma)
- 		atmel_sha_dma_cleanup(sha_dd);
- err_tasklet_kill:
--	tasklet_kill(&sha_dd->queue_task);
- 	tasklet_kill(&sha_dd->done_task);
-+	tasklet_kill(&sha_dd->queue_task);
- 
- 	return err;
- }
-@@ -2681,9 +2829,7 @@ static void atmel_sha_remove(struct platform_device *pdev)
- 	spin_unlock(&atmel_sha.lock);
- 
- 	atmel_sha_unregister_algs(sha_dd);
--
--	tasklet_kill(&sha_dd->queue_task);
--	tasklet_kill(&sha_dd->done_task);
-+	atmel_sha_quiesce(sha_dd);
- 
- 	if (sha_dd->caps.has_dma)
- 		atmel_sha_dma_cleanup(sha_dd);
-diff --git a/drivers/crypto/atmel-tdes.c b/drivers/crypto/atmel-tdes.c
-index 562bff7..f8aec6e 100644
---- a/drivers/crypto/atmel-tdes.c
-+++ b/drivers/crypto/atmel-tdes.c
-@@ -16,6 +16,7 @@
- #include <linux/slab.h>
- #include <linux/err.h>
- #include <linux/clk.h>
-+#include <linux/completion.h>
- #include <linux/io.h>
- #include <linux/hw_random.h>
- #include <linux/platform_device.h>
-@@ -124,6 +125,10 @@ struct atmel_tdes_dev {
- 	struct atmel_tdes_caps	caps;
- 
- 	u32	hw_version;
-+	struct completion	quiesce_done;
-+	unsigned int		active;
-+	bool			stopping;
-+	bool			clk_enabled;
- };
- 
- struct atmel_tdes_drv {
-@@ -197,6 +202,37 @@ static struct atmel_tdes_dev *atmel_tdes_dev_alloc(void)
- 	return tdes_dd;
- }
- 
-+static bool atmel_tdes_is_quiesced(struct atmel_tdes_dev *dd)
-+{
-+	lockdep_assert_held(&dd->lock);
-+
-+	return dd->stopping && !dd->active &&
-+	       !(dd->flags & TDES_FLAGS_BUSY) &&
-+	       !crypto_queue_len(&dd->queue);
-+}
-+
-+static void atmel_tdes_put_active(struct atmel_tdes_dev *dd)
-+{
-+	unsigned long flags;
-+	bool done;
-+
-+	spin_lock_irqsave(&dd->lock, flags);
-+	dd->active--;
-+	done = atmel_tdes_is_quiesced(dd);
-+	spin_unlock_irqrestore(&dd->lock, flags);
-+
-+	if (done)
-+		complete(&dd->quiesce_done);
-+}
-+
-+static void atmel_tdes_clk_disable(struct atmel_tdes_dev *dd)
-+{
-+	if (dd->clk_enabled) {
-+		dd->clk_enabled = false;
-+		clk_disable_unprepare(dd->iclk);
-+	}
-+}
-+
- static int atmel_tdes_hw_init(struct atmel_tdes_dev *dd)
- {
- 	int err;
-@@ -205,6 +241,7 @@ static int atmel_tdes_hw_init(struct atmel_tdes_dev *dd)
- 	if (err)
- 		return err;
- 
-+	dd->clk_enabled = true;
- 	if (!(dd->flags & TDES_FLAGS_INIT)) {
- 		atmel_tdes_write(dd, TDES_CR, TDES_CR_SWRST);
- 		dd->flags |= TDES_FLAGS_INIT;
-@@ -231,7 +268,7 @@ static int atmel_tdes_hw_version_init(struct atmel_tdes_dev *dd)
- 	dev_info(dd->dev,
- 			"version: 0x%x\n", dd->hw_version);
- 
--	clk_disable_unprepare(dd->iclk);
-+	atmel_tdes_clk_disable(dd);
- 
- 	return 0;
- }
-@@ -242,6 +279,7 @@ static void atmel_tdes_dma_callback(void *data)
- 
- 	/* dma_lch_out - completed */
- 	tasklet_schedule(&dd->done_task);
-+	atmel_tdes_put_active(dd);
- }
- 
- static int atmel_tdes_write_ctrl(struct atmel_tdes_dev *dd)
-@@ -374,6 +412,9 @@ static int atmel_tdes_crypt_dma(struct atmel_tdes_dev *dd,
- {
- 	struct scatterlist sg_in, sg_out;
- 	struct dma_async_tx_descriptor *in_desc, *out_desc;
-+	dma_cookie_t cookie;
-+	unsigned long flags;
-+	int err;
- 
- 	dd->dma_lch_in.dma_conf.dst_addr_width = DMA_SLAVE_BUSWIDTH_4_BYTES;
- 	dd->dma_lch_out.dma_conf.src_addr_width = DMA_SLAVE_BUSWIDTH_4_BYTES;
-@@ -403,10 +444,25 @@ static int atmel_tdes_crypt_dma(struct atmel_tdes_dev *dd,
- 
- 	dmaengine_desc_set_callback(out_desc, atmel_tdes_dma_callback, NULL, dd);
- 
--	dmaengine_submit(out_desc);
-+	spin_lock_irqsave(&dd->lock, flags);
-+	dd->active++;
-+	spin_unlock_irqrestore(&dd->lock, flags);
-+
-+	cookie = dmaengine_submit(out_desc);
-+	err = dma_submit_error(cookie);
-+	if (err) {
-+		atmel_tdes_put_active(dd);
-+		return err;
-+	}
- 	dma_async_issue_pending(dd->dma_lch_out.chan);
- 
--	dmaengine_submit(in_desc);
-+	cookie = dmaengine_submit(in_desc);
-+	err = dma_submit_error(cookie);
-+	if (err) {
-+		dmaengine_terminate_async(dd->dma_lch_out.chan);
-+		atmel_tdes_put_active(dd);
-+		return err;
-+	}
- 	dma_async_issue_pending(dd->dma_lch_in.chan);
- 
- 	return 0;
-@@ -499,22 +555,27 @@ atmel_tdes_set_iv_as_last_ciphertext_block(struct atmel_tdes_dev *dd)
- 
- }
- 
--static void atmel_tdes_finish_req(struct atmel_tdes_dev *dd, int err)
-+static void atmel_tdes_finish_req(struct atmel_tdes_dev *dd, int err,
-+				  bool sched_queue)
- {
- 	struct skcipher_request *req = dd->req;
- 	struct atmel_tdes_reqctx *rctx = skcipher_request_ctx(req);
- 	unsigned long flags;
- 
--	clk_disable_unprepare(dd->iclk);
-+	atmel_tdes_clk_disable(dd);
- 
- 	if (!err && (rctx->mode & TDES_FLAGS_OPMODE_MASK) != TDES_FLAGS_ECB)
- 		atmel_tdes_set_iv_as_last_ciphertext_block(dd);
- 
- 	spin_lock_irqsave(&dd->lock, flags);
- 	dd->flags &= ~TDES_FLAGS_BUSY;
-+	if (sched_queue && crypto_queue_len(&dd->queue))
-+		tasklet_schedule(&dd->queue_task);
-+	dd->active++;
- 	spin_unlock_irqrestore(&dd->lock, flags);
- 
- 	skcipher_request_complete(req, err);
-+	atmel_tdes_put_active(dd);
- }
- 
- static int atmel_tdes_handle_queue(struct atmel_tdes_dev *dd,
-@@ -527,16 +588,23 @@ static int atmel_tdes_handle_queue(struct atmel_tdes_dev *dd,
- 	int err, ret = 0;
- 
- 	spin_lock_irqsave(&dd->lock, flags);
--	if (req)
-+	if (req) {
-+		if (dd->stopping) {
-+			spin_unlock_irqrestore(&dd->lock, flags);
-+			return -ESHUTDOWN;
-+		}
- 		ret = crypto_enqueue_request(&dd->queue, &req->base);
-+	}
- 	if (dd->flags & TDES_FLAGS_BUSY) {
- 		spin_unlock_irqrestore(&dd->lock, flags);
- 		return ret;
- 	}
- 	backlog = crypto_get_backlog(&dd->queue);
- 	async_req = crypto_dequeue_request(&dd->queue);
--	if (async_req)
-+	if (async_req) {
- 		dd->flags |= TDES_FLAGS_BUSY;
-+		dd->active++;
-+	}
- 	spin_unlock_irqrestore(&dd->lock, flags);
- 
- 	if (!async_req)
-@@ -564,11 +632,11 @@ static int atmel_tdes_handle_queue(struct atmel_tdes_dev *dd,
- 	err = atmel_tdes_write_ctrl(dd);
- 	if (!err)
- 		err = atmel_tdes_crypt_start(dd);
--	if (err) {
-+	if (err)
- 		/* des_task will not finish it, so do it here */
--		atmel_tdes_finish_req(dd, err);
--		tasklet_schedule(&dd->queue_task);
--	}
-+		atmel_tdes_finish_req(dd, err, true);
-+
-+	atmel_tdes_put_active(dd);
- 
- 	return ret;
- }
-@@ -836,7 +904,7 @@ static void atmel_tdes_done_task(unsigned long data)
- 			return; /* DMA started. Not finishing. */
- 	}
- 
--	atmel_tdes_finish_req(dd, err);
-+	atmel_tdes_finish_req(dd, err, false);
- 	atmel_tdes_handle_queue(dd, NULL);
- }
- 
-@@ -858,6 +926,39 @@ static irqreturn_t atmel_tdes_irq(int irq, void *dev_id)
- 	return IRQ_NONE;
- }
- 
-+static void atmel_tdes_quiesce(struct atmel_tdes_dev *tdes_dd)
-+{
-+	unsigned long flags;
-+	bool idle;
-+	int clk_err;
-+
-+	spin_lock_irqsave(&tdes_dd->lock, flags);
-+	tdes_dd->stopping = true;
-+	idle = atmel_tdes_is_quiesced(tdes_dd);
-+	spin_unlock_irqrestore(&tdes_dd->lock, flags);
-+
-+	if (!idle)
-+		wait_for_completion(&tdes_dd->quiesce_done);
-+
-+	clk_err = clk_prepare_enable(tdes_dd->iclk);
-+	if (!clk_err) {
-+		atmel_tdes_write(tdes_dd, TDES_IDR, ~0U);
-+		if (!tdes_dd->caps.has_dma)
-+			atmel_tdes_write(tdes_dd, TDES_PTCR,
-+					 TDES_PTCR_TXTDIS | TDES_PTCR_RXTDIS);
-+		atmel_tdes_write(tdes_dd, TDES_CR, TDES_CR_SWRST);
-+		(void)atmel_tdes_read(tdes_dd, TDES_IMR);
-+	}
-+
-+	free_irq(tdes_dd->irq, tdes_dd);
-+
-+	if (!clk_err)
-+		clk_disable_unprepare(tdes_dd->iclk);
-+
-+	tasklet_kill(&tdes_dd->done_task);
-+	tasklet_kill(&tdes_dd->queue_task);
-+}
-+
- static int atmel_tdes_register_algs(struct atmel_tdes_dev *dd)
- {
- 	int err, i;
-@@ -917,6 +1018,7 @@ static int atmel_tdes_probe(struct platform_device *pdev)
- 
- 	INIT_LIST_HEAD(&tdes_dd->list);
- 	spin_lock_init(&tdes_dd->lock);
-+	init_completion(&tdes_dd->quiesce_done);
- 
- 	tasklet_init(&tdes_dd->done_task, atmel_tdes_done_task,
- 					(unsigned long)tdes_dd);
-@@ -939,11 +1041,6 @@ static int atmel_tdes_probe(struct platform_device *pdev)
- 		goto err_tasklet_kill;
- 	}
- 
--	err = devm_request_irq(&pdev->dev, tdes_dd->irq, atmel_tdes_irq,
--			       IRQF_SHARED, "atmel-tdes", tdes_dd);
--	if (err)
--		goto err_tasklet_kill;
--
- 	/* Initializing the clock */
- 	tdes_dd->iclk = devm_clk_get(&pdev->dev, "tdes_clk");
- 	if (IS_ERR(tdes_dd->iclk)) {
-@@ -972,6 +1069,11 @@ static int atmel_tdes_probe(struct platform_device *pdev)
- 				dma_chan_name(tdes_dd->dma_lch_out.chan));
- 	}
- 
-+	err = request_irq(tdes_dd->irq, atmel_tdes_irq, IRQF_SHARED,
-+			  "atmel-tdes", tdes_dd);
-+	if (err)
-+		goto err_irq;
-+
- 	spin_lock(&atmel_tdes.lock);
- 	list_add_tail(&tdes_dd->list, &atmel_tdes.dev_list);
- 	spin_unlock(&atmel_tdes.lock);
-@@ -988,6 +1090,8 @@ err_algs:
- 	spin_lock(&atmel_tdes.lock);
- 	list_del(&tdes_dd->list);
- 	spin_unlock(&atmel_tdes.lock);
-+	atmel_tdes_quiesce(tdes_dd);
-+err_irq:
- 	if (tdes_dd->caps.has_dma)
- 		atmel_tdes_dma_cleanup(tdes_dd);
- err_buff_cleanup:
-@@ -1008,9 +1112,7 @@ static void atmel_tdes_remove(struct platform_device *pdev)
- 	spin_unlock(&atmel_tdes.lock);
- 
- 	crypto_unregister_skciphers(tdes_algs, ARRAY_SIZE(tdes_algs));
--
--	tasklet_kill(&tdes_dd->done_task);
--	tasklet_kill(&tdes_dd->queue_task);
-+	atmel_tdes_quiesce(tdes_dd);
- 
- 	if (tdes_dd->caps.has_dma)
- 		atmel_tdes_dma_cleanup(tdes_dd);
-base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
--- 
-2.53.0
+---
+base-commit: 7fb701e686ca2395cb196a473617499557d0e56c
+change-id: 20261230-sc8280xp-audiopd-heap-e1b921f368a1
+
+Best regards,
+--  
+Xilin Wu <sophon@radxa.com>
 
