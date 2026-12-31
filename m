@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798737103;
-	b=b/byxcJkFQBvADXx3zGza32pScweA7ijelq30FrJykkqdH1yYxf6ZIu2ZaOX/vMVX22e
-	 B0FKdUvozw9xP+pNKaaMifk1rxqQtfLu7lf4Za+XtGKVL3gkLd7YKtFZtVxiW6VZf+ST1
-	 uOjRG0ufd0qo0d8m3ya8eIoHWtu8d9pzAnzAQd8BV5L0L2UFpkeGt9M3NedJDUf9OL3jt
-	 /Fb8WmjIGoJjQU+kgfpxf2FX5Se43LSBg64Ro3A3C9CXfMwiAMTAfR5hklrm8S0LdbYpK
-	 nFSEoU7JRRv2R2kaJ7ceB173A4qxeJOTfs1P8Heb48jbeiPRCssXAEj0OLvK9iyqSSw==
+	t=1798737104;
+	b=LY8AnYWMiIC4Bz1iRyTQsCwJN40LvJNlo1Aaz42G+Rh1JsSd4/TB3KtG6rwY7+MprZbC
+	 wUM20OoDQXWC9Yy98A5Ibsbr7eiBSWn4+XILS1D0I/rkjg3mQTYhSUsxn8lYFvFNWqy5Q
+	 Mr8zHMvaSfO2s7vI7Bo2UaLIp0I/7BcBzElbx2TY6m2XnulFGoUfGdgtwrz2vSpwx60yt
+	 vPZVKcqQ+lNH55VJfrR9cwFc51/GETNu9Rrd6ht3yVRgiKgp0kHMSCefjE4pgdhcDnzbL
+	 oX8xTpi+HHuFeQy4miyyn/5hmYasBlnvigzHahVfdoAkMoqsmO40HwcULy7L9aF2D5g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798737103;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798737104;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=0NarbTcg/3/ipxmi5GQ/rUZbqvhgGAgDplZqlGagXDQ=;
-	b=ICAoktIR7Osh7Z5KwpiwLY7KWeRFtMdkqTiSRn8iACBWJMSGCwYtYnzdN7UJhYb+LD21
-	 IX+Pkc13zuCyfz4mMieHx3Wo4P/yoo7H8Zx19hYkD6W6u2nlTuIxcsCwlsuFSZyo6m22Q
-	 zuzbUFW9W4WDDcwMSDLjuCAp9hJpVpEeYPLQ5dzFm/DTb0C38UFMVnXhiujE4z3LltlNo
-	 juyXe3/9PXIqpA2ryi/YFLU2jg3qhNXYk7ORiPugyv/kr4o5TW7OSdV/EM52QH3MkCq85
-	 QxM2V2G3VOJ5o3QN+lKpVYkYtz7HNuawPUJpcXg79X0xEnzGXb3zaOD+1PCKn2t9aFw==
+	bh=BwSlONUF/fiYnVfikS6CwB+WbKPbHhQKvmMzkHCju9k=;
+	b=fbGRKFRu+DNGLgG70YktqqknxTYi4rVaxR/m6wN78B+xrBZzcxRSlTkJkCmU7MZJw0OZ
+	 9LMEtcdHpu4gfSc7ylYfGvW0pnFqHG/TXvHKBA/rorKfH7Ay5yOonHk042evj8Hv9Rs3Q
+	 X2rX/n65UWs22V45Om+QMVgYapvWx9KRmvmlVKZrjsfKQnxJCiLwNmvU3TQsGnr8GLBws
+	 tXHD54bxhdeN/jZaPT7h+FzIdNunXyftLSeb4UJLvq/W+8RDdVVPzoBZwhiDHuoCc17hG
+	 hx/o6ThO+k1i2QYc3H4QzSj+Vq4YzJ3qgU5DuK71PDpOT/BPztDxOYoJtau4Y/xSKyw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QRDZg6pk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aQpl9CY0;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA14D606A687;
-	Thu, 31 Dec 2026 17:11:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 415EC606A684;
+	Thu, 31 Dec 2026 17:11:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QRDZg6pk
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aQpl9CY0
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798737103;
-	b=tSI62NvF13EzLfZhPwKiZifhuTMo4ENMw/DbzSHp/NNpLP/gOWeExjS/eBAvFP3NdEW5
-	 JMomL7AWEi/Rvwn1fkTc7pJyBofjg87qSqruUHL7NYMjrWGIG/CEyFd6XZrAcAsICymVy
-	 WBoA7iO7kz45bjdFezpI+ItJFW2Fszv/4nLbqFXVa7Qx5mUXngnZo7ZBCte5RVxpol0N0
-	 82ys2iPtDGeh+hrgs7zXk80QJv1H0oJyaz3AeA/9K/HTt134GQuAgwUpLrCHa3Vsx5qQ9
-	 jy7EEBgbVLMpeszCUocYsMMy10T3YLnaR9uV84micZwQ4QOZuvpsSVndkkqhVa0F8aA==
+	t=1798737104;
+	b=X3vkou/vY9EwwucWuI7SyzknCeTEkK5PDenSxE1tp22XvoiP3wXA0rRJppJID7iBYFkg
+	 /dHaaM7883iSizWb7ebLNjN0TbDCvB68rV4JCGf8Pal5S8xOJb7b8QEnkgIMc3PBnu9Zl
+	 rrLpr/yp+ikGA34eTcZOdDRo2EEEYccFYC2+3laGAqIHDVFJFdMCKaTOEMO6gSyvIo/Bw
+	 c1kON8O+gFPqmtkp16AZsHK9I/nrk87CEqaboym+8CPRJzAhpshCts8UF0mQDp2rVSggY
+	 eK8Bvt9zKD2KlYmpbhKlR5gFNq5SMRoS6CzQQXL3StAFqSJeqdA+X3FUIYkCNb7D/wQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798737103;
+	c=relaxed/relaxed; t=1798737104;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=0NarbTcg/3/ipxmi5GQ/rUZbqvhgGAgDplZqlGagXDQ=;
-	b=Ly/9ThwMclVB2WdO0sgsqnkjDPPYRDEOQTXK9TM4sdF3bzsHXLFRu/ALbp/hrMJniSN4
-	 WIdJkDkZl8rgF6PVV/uUfNFn4I/QlCo3ZqICXNKbjo5oa31qMfcyiQCBoElKmW/Z1iy5O
-	 P2aM9I+rorJwVRny2gnGSep5X/ANAWpm2JElgS9JV2o6rUKxgc+LYoKNTIsxM0G2cyWdV
-	 8qrlduUQ2896AeAdeNt8kOQ/hijVItkAUIoNtUqzhpUp2vW5KA9l4jTsgrqZM0plbcx+3
-	 Zl57l7ouE3woiZe8oBJWtLpX5RIVdqdtvtFGZjy1nyR6pn8bkVI5I4u8MdUVdEKv3tQ==
+	bh=BwSlONUF/fiYnVfikS6CwB+WbKPbHhQKvmMzkHCju9k=;
+	b=Cx/m3nsjzqt7Eu8iORgku1mOVvXliGiPpqbPaHb/LK+3kPS9oPv7XWChgjnpfUm2koLU
+	 7ZFyQ+bINrDoH2cei27vpGaPS2pVlvx2IuoxfhsYuphdgEklfFZXusoCyqjlPk77dM3dN
+	 Jf27V11x3xGZlXku/puEhmRDCa6W56uS6RuICIE5HlaLXFuO+M2CVYRcwPA1lOj/KxnNP
+	 BbjNai5tN42hAdKMxYwUbsjDdSSrRH3mIVb3ASaFyFTjAfvkn9VkS5imRY4DQe3XNY9Kh
+	 DqHGOdg3fX/dtLaYd2V8q195QrnJ4k+nurenXEzvgvM71GQa+bLU7iNHTZpvirO+feg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 341EC1F000C4;
-	Thu, 31 Dec 2026 17:11:43 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id E75701F000E6;
+	Thu, 31 Dec 2026 17:11:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798737103;
-	bh=0NarbTcg/3/ipxmi5GQ/rUZbqvhgGAgDplZqlGagXDQ=;
+	s=k20260515; t=1798737104;
+	bh=BwSlONUF/fiYnVfikS6CwB+WbKPbHhQKvmMzkHCju9k=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=QRDZg6pkYgrL5iCbPT14K7q03p41tD1vM9m7N8VPPKcSPmu+pJlrOawk1bHQMe+Vt
-	 OGZTgtRuOVpRdb5CSKlr0pi15BQ9qNHmh2l9BGYY0RtnTTfgWsqPQCZcvcJ25nldIb
-	 gOVn6A5dEP0di+zOHAr5F7H0vougnxMbwleCzZsg6Ev+8qIvywV/PTtM0UmEz47xOK
-	 S6TXcfegA9TbDvdAIEM0pZMaL19p6oMAU08NDNjQyxkqRl1ANp3oJhuQqbtzPD9Sp5
-	 ADOSfM83yLou6VtcJmQ55/ZYJOMdOBnIOvtU31BlY7PlSQOCbXRgTcXZyJyQOy5Rfa
-	 BRgYTISw7JiGw==
+	b=aQpl9CY0uTckxc+m6gxe1qdqKHRRod9d6C3uq/2EC3qoc0odk8aorhGi6vU9fMssZ
+	 r1ElNJvsldResXj8U/9w35BupcmKTmNJLgJJJb/68jke6tncUeDoaEhlWLcbCNSLPs
+	 Hre+4VnV72ptlISG2YwSgjS1kuC612y/UUmvx8AEBpfweZwTSTaaEYB9ZkNU/phml4
+	 tAfhKAdQXv2THXKBZkxTrMMtywuFEDoMvWU/2AAGnZfboYvEZcxYzlXkXJOgFFpubf
+	 0BwgEZsNaz4I0GVd5WJwIGcAnL7e9kGERKlhHPuKraYxmOnJofYDbh9XAZG0qQQ8po
+	 179kUdqKJOXCA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B8EFC54E37;
+	by lkml.kernel.org (Postfix) with ESMTP id 7778654E35;
 	Thu, 31 Dec 2026 17:11:42 +0000 (UTC)
 From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
-Date: Thu, 31 Dec 2026 18:11:48 +0100
-Subject: [PATCH v9 16/16] ntfs: keep attributes resident that must be,
- whatever $AttrDef says
+Date: Thu, 31 Dec 2026 18:11:47 +0100
+Subject: [PATCH v9 15/16] ntfs: do not give a small compressed file 4 GiB
+ of allocated size
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261231-b4-ntfs-compress-fix-v9-16-42fb848c3f49@proton.me>
+Message-Id: <20261231-b4-ntfs-compress-fix-v9-15-42fb848c3f49@proton.me>
 References: <20261231-b4-ntfs-compress-fix-v9-0-42fb848c3f49@proton.me>
 In-Reply-To: <20261231-b4-ntfs-compress-fix-v9-0-42fb848c3f49@proton.me>
 To: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
@@ -92,13 +92,13 @@ To: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>,
 Cc: ntfs@lists.linux.dev, stable@vger.kernel.org, 
  Ernest Borowski <ernest.borowski.git@proton.me>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1425;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1561;
  i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
- bh=7clA2ynRtI3Ml8gj0HVdBSI/rF3Q23ghb9+zKg0ZtsM=;
- b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmyznuN39KI+FO7fWFW3SUZxTtGS39n9fnlvhdZ9r4i6e
- fV43tEpHaUsDGJcDLJiiiwd/2+E+IR8+7QsTqsPZg4rE8gQBi5OAZjIhRaGX8w2kQJ/nd9q9bUd
- n2g6tbBdgON0eP8xqbuWf2xNmZvztzMynGyrXFl2TKk4a22MbJrO37x3173mTOC8uHGG6waX9af
- XcQIA
+ bh=2tVGa4f8BrBD6N3ff0OItNUprsYJtj7r2VrFV1Ji7Bw=;
+ b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmyznuPTV38QPn5Nozr92XqTLt2UTH/X+xqZ6u9j3Fy7t
+ 3smlv/vKGVhEONikBVTZOn4fyPEJ+Tbp2VxWn0wc1iZQIYwcHEKwER6VzP8U7slKmkb4jyj29+A
+ Z8aHT57uy7uO7nvGqySgJfTovVSXO8P/6gObfgfnX1+XVa4qVm/tddJbyqo4vnjd6f/tfxonR/5
+ nBAA=
 X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
  fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
 X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
@@ -109,40 +109,44 @@ Content-Transfer-Encoding: 7bit
 
 From: Ernest Borowski <ernest.borowski.git@proton.me>
 
-ntfs_attr_can_be_non_resident() looks the attribute type up in $AttrDef
-of the volume. On a crafted volume, that file can allow a non-resident
-$INDEX_ROOT. When the index root grows, __ntfs_attr_make_non_resident()
-then converts it and stores the compressed sizes over the index geometry
-of the directory inode, and the directory code reads the header
-of the non-resident attribute as a resident one. Other types, such
-as $FILE_NAME, are refused by the driver itself when it reads them
-the next time.
+ntfs_expand_for_write() rounds the new size of a compressed file up
+to its compression block. A resident file has no compression unit yet,
+so the block size is zero and round_up() returns 4 GiB. When a write
+makes such a file non-resident, it gets an allocated size of 4 GiB. No
+clusters are lost, since all but the first block is a hole.
 
-Always refuse the types that ntfs_attr_type_is_resident_only() lists.
-Since compressed directories can grow their index root, they get here
-as well.
+Use the unit that the conversion sets.
 
-Fixes: 495e90fa3348 ("ntfs: update attrib operations")
+Reproducer: create a 100 byte file in a compressed directory with
+ntfs-3g and append 700 bytes to it with this driver.
+
+Fixes: fbd74e665e18 ("ntfs: file extension before write submission")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
 ---
- fs/ntfs/attrib.c | 3 +++
- 1 file changed, 3 insertions(+)
+ fs/ntfs/file.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
-index c9cdc2951e3..34e3eec90bb 100644
---- a/fs/ntfs/attrib.c
-+++ b/fs/ntfs/attrib.c
-@@ -1844,6 +1844,9 @@ static int ntfs_attr_can_be_non_resident(const struct ntfs_volume *vol,
- {
- 	struct attr_def *ad;
+diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
+index 7ffbff08292..76d0db82737 100644
+--- a/fs/ntfs/file.c
++++ b/fs/ntfs/file.c
+@@ -869,9 +869,13 @@ static int ntfs_expand_for_write(struct ntfs_inode *ni, loff_t end)
+ 		return 0;
  
-+	/* Whatever $AttrDef says: the driver does not read them otherwise. */
-+	if (ntfs_attr_type_is_resident_only(type))
-+		return -EPERM;
- 	/* Find the attribute definition record in $AttrDef. */
- 	ad = ntfs_attr_find_in_attrdef(vol, type);
- 	if (unlikely(!ad))
+ 	if (NInoCompressed(ni)) {
++		u32 cb_size = ni->itype.compressed.block_size;
++
++		/* Not set for a resident file, which has no unit yet. */
++		if (!cb_size)
++			cb_size = vol->cluster_size << STANDARD_COMPRESSION_UNIT;
+ 		if (end > ni->allocated_size)
+-			prealloc_size = round_up(end,
+-						 ni->itype.compressed.block_size);
++			prealloc_size = round_up(end, cb_size);
+ 	} else if (end > ni->allocated_size &&
+ 		   end < ni->allocated_size + vol->preallocated_size) {
+ 		prealloc_size = ni->allocated_size + vol->preallocated_size;
 
 -- 
 2.98.0
