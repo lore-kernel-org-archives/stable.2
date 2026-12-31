@@ -1,59 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798739305;
-	b=W7BYZneUcVlUHQU+bWr1EAij2fKKQCZuFluqzGhcc9L9VruJF+pkxD6gyNAqHOU7QayW
-	 0r7xjUflOfyMPvR9wsncoyYbnH/1NmTEed0J1GzgmP9xuwJ536NobbV92L3fWV3cC4bkV
-	 Tddm1fUhgui5UHaSI5xzEuVbzt8sqBScq7hNt3jMniogVN5zYF1eM3/x+nvrtCFQ728HI
-	 o9i0WkfPEdHFi8YiVWbWsoZZvR2B8ghsTb+6ZJHpdc8RAFCRAme+NwsoxJqCQQl5ZpMYN
-	 BHmQF3zCBzngGmWtzaW6wIwUmOth/ZYKW+a6qXPTO+8f5NCdLA15kf729lssuvYK5gw==
+	t=1798739543;
+	b=aQTzWzee+WxUeQVgx1EJquZ2zux3ixXIMjtGg9nvLPuXxOFEpC46TFkAfCyq7dyeXb+A
+	 JWMetfWC2ybX4SM3qabUW6QwN5YFxtqDj+kpXIgYzVyym6XsYMT1MsVFd5oEuLQ4Pk4Mh
+	 9E4UBeiWa/EWQcxMrEDa99QoYsKYGsntcguGozAwuIM5YjmrkdjTozL1RFZio3OVzfDyT
+	 5MBk2QsZHH9LxWWApiKM0ZG0kmSmEnQEoRi38jtN5X4ziPkeNqXcx70/RYY8//P9QbTd2
+	 6Qnu0JeJMb/F84JOS9+44wLxBVZe0NcbnKS/ynMgNd7XJPT4xsG3hKJMQ9m+lxlSliw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798739305;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=izzj9fUCJUxYnyJVmVzexxRa9IkePjsvU0sPiEBpUDQ=;
-	b=U7at0fexqvVFY9vCNTjtTKf9CyFQjlNKru5iW380CQB1S9GYBBmrLuAa4mB2c7nYH+BI
-	 ruPHdCdUfzLneepk7oBz5t7R0YNwgn+mt7PRQOsUtFlQy7DCJBd+tN4FuMO7RArzSslBd
-	 qa26ULMups7VW9mISCzY7NjvqNaVgevK+ImmSzOn/Eq96j2JyzSbabzpwDzo1lXKSJzxn
-	 0St4ii8DDp1K6+/r1zdApvq3gpYDsQmRLiO6xIis1OKa2WRFjfZt0v9MWKhsvtYqtemYo
-	 GgTSFHR+WCF7uLyZWJeqTEuorjp+l14i95sXMo895eyveM39oG1sBgcOMMuZHzd0zSQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798739543;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=oAayi4wxe339j2I3SrpB48KScjHLvUnxnaxfpJTII+A=;
+	b=yTthCc/xBMAQvXTJh1w5H0zaHYubjlF/GkOYqnr9520B8mmFIxfzOgtYeQmV9Md5Q2Ge
+	 w9gaSAy0QsOUCtbjDSjZrojnqRlEq/K6pksd2WPnn2cqDKmIwVtIe2hsrEJM4dC1nex9Y
+	 0qw9AtSR4o5dh1ENxdvHSw+/2XmSMwebH23n9rmJGF28+Xc6PyVPWPBuXJWam404t6yTC
+	 TYCTlIkZSMfMAlc8t95wAlP+REH8dy1WcePMcoQXQAWSzbKSv4oxGqmrCNVpjdXwtrXxg
+	 p6bFsj9CIn86p7UFIw6sNAENEImJnwfZ2NEuICKhKSAhhlUActqc84ZRe0driFsBTlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q6DSYwJa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MaoRoMme;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC105606A31F;
-	Thu, 31 Dec 2026 17:48:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49E67606A31F;
+	Thu, 31 Dec 2026 17:52:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q6DSYwJa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81E741F000C4;
-	Thu, 31 Dec 2026 17:48:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MaoRoMme
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C7AC1F000C4;
+	Thu, 31 Dec 2026 17:52:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798739304;
-	bh=izzj9fUCJUxYnyJVmVzexxRa9IkePjsvU0sPiEBpUDQ=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Q6DSYwJasbG8KydVS4W78XMdIR3sF+WeJb9kFRko9yM/qTp7kaogX53PQDLeGa+H1
-	 aM2YBzmWJw2meUu/ORiwEpheOTYWifLIAMb+KbzUaUGWQ1Gby7EPPAGJLGotQ8+eG0
-	 AykguMDe2nYKlLTeJh6d6CuHl2497Uui4PEwcMtwjqmu/AynLCCv1i5CDBkFtCWDaD
-	 kZ3PlT/xI44oo0d4NEYPT3LehnVHiFuRgIzCKFTTd4bzlFJcqDQdpB4e9JOgT6BG1j
-	 n8uW9ZfCD90IfaWaK9iYlq/eb/hWTsn7+U1PyHgK0AWeSkTZtUPWkU+cuA7nf4a7PM
-	 DY8LQqqzLSs4A==
-Date: Thu, 31 Dec 2026 17:48:16 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Joshua Crofts <crofts@kernel.org>
-Cc: Luciano Nery <luciano@lucianonery.dev>, ariana.lazar@microchip.com,
- vidhu.linux@gmail.com, dlechner@baylibre.com, nuno.sa@analog.com,
- andy@kernel.org, linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Subject: Re: [PATCH v3] iio: dac: mcp47feb02: fix powerdown state read back
- at probe
-Message-ID: <20261231174816.2effb2f0@jic23-hlaptop>
-In-Reply-To: <8d8bedd8-156f-487a-b42a-f236d97c8185@kernel.org>
-References: <20261229231620.428139-1-luciano@lucianonery.dev>
-	<8d8bedd8-156f-487a-b42a-f236d97c8185@kernel.org>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1798739542;
+	bh=oAayi4wxe339j2I3SrpB48KScjHLvUnxnaxfpJTII+A=;
+	h=From:To:Cc:Subject:Date;
+	b=MaoRoMmeE06rWMniFpaZ5Kzwuy5sfAOIVgS4SJcSNHFGZ2cMT+XhtN1W9uP7G1fe6
+	 SCLyoUAfa/UltqFoj7v0Qua3Jve7QjPLN3iM7R3iyLH6quU/NR60cXoffFgUxpRM0Q
+	 qwnMc9lvAyYVJtBEJd07Nst/xQZRxosCh4Lm8adZqfFhlp1l2RxlSYMQC6kWYUAaC+
+	 kVymqLqmNXQh6RSIO+nTDUGlARM9q0a69KQkp9ckKmvXsL29JfyEJ4fYM70S06ity4
+	 CunpXcSKtib/wUycTyZ0ohRkzJelBDxmruJNKDY+r43wCB/k/6QTq05XU/l5D4rKIA
+	 uDfFEDBVmfZUA==
+From: Imre Kaloz <kaloz@kernel.org>
+To: Bjorn Helgaas <bhelgaas@google.com>,
+	linux-pci@vger.kernel.org
+Cc: Thomas Gleixner <tglx@kernel.org>,
+	linux-mips@vger.kernel.org,
+	sparclinux@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] PCI/MSI: Clear desc->irq in the legacy teardown
+Date: Thu, 31 Dec 2026 18:52:19 +0100
+Message-ID: <20261231175219.26654-1-kaloz@kernel.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,34 +59,33 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Wed, 30 Dec 2026 09:52:32 +0100
-Joshua Crofts <crofts@kernel.org> wrote:
+msi_domain_free_descs() warns about and leaks a descriptor which still
+has an interrupt associated. The weak arch_teardown_msi_irqs() tears
+down every vector but leaves desc->irq set, so clear it.
 
-> On 30-Dec-26 0:16, Luciano Nery wrote:
-> > At probe the driver reads the power-down bits of each channel, but it
-> > derives the powerdown flag from the mode index, which is the register
-> > value minus one. For a channel that is powered down with 1 kOhm to
-> > ground, the default mode, the index is 0, so out_voltageY_powerdown reads
-> > 0 although the output is off. This happens when the driver is bound again
-> > while the chip keeps its state.
-> > 
-> > It can also happen on the first probe after power-on. store_eeprom saves
-> > the power-down register too, and the datasheet (DS20005375A, section
-> > 4.1.1) says that the nonvolatile configuration bits are latched into the
-> > volatile ones at power-on. Probe then reads 1 for a channel that was
-> > stored while powered down with 1 kOhm to ground.
-> > 
-> > Use the register value instead.
-> > 
-> > Fixes: bf394cc80369 ("iio: dac: adding support for Microchip MCP47FEB02")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Luciano Nery <luciano@lucianonery.dev>
-> > ---  
-> 
-> Reviewed-by: Joshua Crofts <crofts@kernel.org>
-> 
+Fixes: 2f2940d16823 ("genirq/msi: Remove filter from msi_free_descs_free_range()")
+Cc: stable@vger.kernel.org
+Signed-off-by: Imre Kaloz <kaloz@kernel.org>
+---
+ drivers/pci/msi/legacy.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-Applied to the fixes-togreg branch of iio.git.
+diff --git a/drivers/pci/msi/legacy.c b/drivers/pci/msi/legacy.c
+index db761adef652..f17485948555 100644
+--- a/drivers/pci/msi/legacy.c
++++ b/drivers/pci/msi/legacy.c
+@@ -45,6 +45,7 @@ void __weak arch_teardown_msi_irqs(struct pci_dev *dev)
+ 	msi_for_each_desc(desc, &dev->dev, MSI_DESC_ASSOCIATED) {
+ 		for (i = 0; i < desc->nvec_used; i++)
+ 			arch_teardown_msi_irq(desc->irq + i);
++		desc->irq = 0;
+ 	}
+ }
+ 
+
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+-- 
+2.47.3
+
