@@ -1,72 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798686498;
-	b=RcCeg6p1oD9MqMzMtfEyg34TKEc34HV2uPftbtEzmbZrsuCdP5NQ38FoY6EvyRMD0zJz
-	 veUkPSxjAjatYmzibkK9peKlp38wcu0CoYF+6gWaAxwdr5RHw2iG8LlOUNGdwR/hIXW9+
-	 xdpoPvzYInJsWuoY4/NMNtrfY+wLsrb/msI7GzalaR+PAkaA6W1rBiSKKSW2MVuL/8M77
-	 TuR30/ZAJ2i7B1dgxX+sb4Pcfvutt4+Lciigo2dCqzTnMAwcT1A7L6JLANrpuDDN0qWZt
-	 +18yVcRlmZlKA8bulc/8gWnpw7OSx2v1NwK6y4Ml1XlyQcItueKy9z7aaG7ZFvQZAWA==
+	t=1798686780;
+	b=Fzp/R6nQlaEd/JUVaY28QnfmdgsXscp8rSM0Xs/C4+IOgbjG1yY4M226OP39ZKXgrhOh
+	 5BmLzxXSl5ri5plAu+WyHaOFhsCMI2xdbbffGCglLuOzd44fEPBAvDbcn2UiBkEyDk4ee
+	 HFGQ17UmDRNlBkdUJETqLzqNCESM7lcyWs4uHY2H4QavjLQPERNJ31kOBUJbgKlXi4SsJ
+	 3Uv2M+NZiBuxivQptivEN9jrOmXmTWnLtc+cwcWEgHMPf71ti9t8yhZevMWcHYHuwk3Oq
+	 NmTP0uXzz2o6ZeR1uMMlx7vxhjz77RGR/ocDimQPqE/5vSSEk4Be7zEHy6TbJ6BfhhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798686498;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
-	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=BtpuFlilMbj3cSv5RpOLgGQKvH0XD9F0aswBvIl7yKI=;
-	b=pXBO7V8iDU+9KLuaYxF9FteEYlCRUu5m0eiYiGnNKeTAFsJOQmTYQEOVKWnN2pWxNyYZ
-	 EoRnNrNfp++NuBLi5sZlRocFgsuHwAiz3eSVc3CIcbrpSTnMXqystaAxik0qsmLz0Rg06
-	 hFqrQs7Povz8s74SSrU5LI8XfVYJ3vZtU4juUizbF9sEHFMnkY+vxHtSuV4+0gqHp9/OX
-	 s8HxHul4f0zxjS9hdWq7Z86Vix5zX2yE1Be4GiGHcq0o1QJu8gV1WRIHFUkYj/++yOpzI
-	 EbKL8+5qLFDxyC75U+mARutglT0Z15PpDFyso5h3KQ9UKHaF+EOZ0WU/5jomB0cmQag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798686780;
+	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
+	 Message-Id;
+	bh=jaH5GujxvrZnhH2RJcibTSoRe8zWYN6Li5jJR4/G8n0=;
+	b=uMJ0Nrcv7P3KGI+O6CW3+ThvzAajsZmWDTPKGFh0DlIpO5F/tw5H0ar7hBQuYWLGd+ql
+	 N6AoFVLR6lmFaTAsowTQncPR8PljwSnIpoxrlFTm6xBEQz0n8PftwyvGmOmHTLi1dxgQY
+	 U+mzcyC6B6L8Fv7TVjVYTz84XUVQRsvPPC1CeUKtkQlBKEUT2C8nKUapyLVXoKyqiFDj+
+	 jxwy0g96SlIT8NBZKTI8rIM4oMCGpvCO4pjwWIlflC/90nHa3u7oxeBuaZIOdoLZ778Qw
+	 6ByfeSFpt3xXEJdy5Wppem7pqsea+uiTd+M8bi33+8reoFlZ9oShxH71OlDD4TPesZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=xBHmqHiJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0773606A31F;
-	Thu, 31 Dec 2026 03:08:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0773606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 68e104d804c711f29a56ed5b684f684d-20261231
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:1ef116b2-4d99-4596-9213-6d0840de03da,IP:0,U
-	RL:0,TC:0,Content:-25,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
-	N:release,TS:-25
-X-CID-META: VersionHash:7db8b62,CLOUDID:b270cf387fc55614809c292d13afe90a,BulkI
-	D:nil,BulkQuantity:0,SF:102|865|898,TC:nil,Content:0|15|50|99,EDM:-3,IP:ni
-	l,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES
-	:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 68e104d804c711f29a56ed5b684f684d-20261231
-X-User: liupeng01@kylinos.cn
-Received: from t14 [(10.44.16.150)] by mailgw.kylinos.cn
-	(envelope-from <liupeng01@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 530893059; Thu, 31 Dec 2026 11:08:10 +0800
-From: liupeng <liupeng01@kylinos.cn>
-To: Lyude Paul <lyude.paul@maintainer.cc>,
-	Danilo Krummrich <dakr@kernel.org>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	dri-devel@lists.freedesktop.org,
-	nouveau@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	liupeng <liupeng01@kylinos.cn>
-Subject: [PATCH] drm/nouveau/disp: use trained link config for DP SST watermarks
-Date: Thu, 31 Dec 2026 11:07:50 +0800
-Message-ID: <20261231030750.17890-1-liupeng01@kylinos.cn>
-X-Mailer: git-send-email 2.53.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9535F606A31F;
+	Thu, 31 Dec 2026 03:13:00 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=xBHmqHiJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0209B1F000DA;
+	Thu, 31 Dec 2026 03:12:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1798686780;
+	bh=jaH5GujxvrZnhH2RJcibTSoRe8zWYN6Li5jJR4/G8n0=;
+	h=Date:To:From:In-Reply-To:References:Subject;
+	b=xBHmqHiJBfFe2m1KoGEMRImKiwEVol8EvP9PUELQ2nZzEjWMmrrzPfQmkqqeLsm7r
+	 kDyjnDjm3BPx/oQnYk1XaadSw32aHM4BY9GoPd4pDH9JKcHA+RBA3KiLy69xrgVvRI
+	 L97xWBMiizt1DD7tUn5mcRD4qTWz/HsBao1QBR6A=
+Date: Wed, 30 Dec 2026 19:12:59 -0800
+To: mm-commits@vger.kernel.org,stable@vger.kernel.org,mark@fasheh.com,
+	jlbec@evilplan.org,heming.zhao@suse.com,cucdylandeng@gmail.com,
+	joseph.qi@linux.alibaba.com,akpm@linux-foundation.org
+From: Andrew Morton <akpm@linux-foundation.org>
+In-Reply-To: <20261231030116.1879066-1-joseph.qi@linux.alibaba.com>
+References: <20261231030116.1879066-1-joseph.qi@linux.alibaba.com>
+Subject: + ocfs2-dont-retry-an-indexed-xattr-set-after-value-growth-failed.patch added to mm-nonmm-hotfixes-unstable branch
+Message-Id: <20261231031300.0209B1F000DA@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -75,125 +53,130 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-nv50_sor_atomic_enable() trains the DP link with nouveau_dp_train() and
-then calls nv50_sor_dp_watermark_sst(), which computes the watermark and
-the HBlank/VBlank symbol counts for nvif_outp_dp_sst().  Those values
-describe the link that carries the stream, so they must be derived from
-the configuration training selected in outp->dp.lt.
 
-The function uses outp->dp.link_bw and outp->dp.link_nr instead, which
-nouveau_dp_probe_dpcd() fills from the sink's DPCD MAX_LINK_RATE and
-MAX_LANE_COUNT.  When training falls back to a lower rate or lane count,
-for example with a marginal cable or an adapter, dp.lt is lower than
-dp.link_* and the calculation is sized for a link that does not exist:
-for 1920x1080@60 10bpc the function produces hblanksym 1449 and
-vblanksym 10241 for 4x810000, but 960 and 6823 for 4x540000.
+The patch titled
+     Subject: ocfs2: don't retry an indexed xattr set after value growth failed
+has been added to the -mm mm-nonmm-hotfixes-unstable branch.  Its filename is
+     ocfs2-dont-retry-an-indexed-xattr-set-after-value-growth-failed.patch
 
-The nvkm display supervisor already computes the same quantities from
-the trained ior->dp values copied by nvkm_dp_train(); the GSP-RM path
-added in commit 9e9944449023 ("drm/nouveau/disp/r535: initial support")
-is the one that uses the advertised maximum.  Use dp.lt here as well,
-and return early when training left no configuration behind (lt.bw or
-lt.nr is zero), as commit 449c2357bad7 does in the supervisor.
+This patch will shortly appear at
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/ocfs2-dont-retry-an-indexed-xattr-set-after-value-growth-failed.patch
 
-Measured on a TU116 (GSP-RM 570.144, 7.3.11) with drm.debug=0x106:
+This patch will later appear in the mm-nonmm-hotfixes-unstable branch at
+    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
-  Lenovo T2214sA  DP->VGA  2x270000  1080p60         22 / 266 / 3642
-  Samsung G7      DP1.2    4x540000  1080p120 10bpc  25 / 473 / 3405
-  Samsung G7      DP1.4    4x810000  1080p60 10bpc   22 / 1449 / 10241
+Before you just go and hit "reply", please:
+   a) Consider who else should be cc'ed
+   b) Prefer to cc a suitable mailing list as well
+   c) Ideally: find the original patch on the mailing list and do a
+      reply-to-all to that, adding suitable additional cc's
 
-The fallback path was exercised with a test-only change (not part of this
-patch) that skips the highest rate when the next lower rate still
-satisfies the mode: 1920x1080@60 10bpc advertised 4x810000 and trained at
-4x540000 changed from 22/1449/10241 to 22/960/6823, and 1920x1080@120
-10bpc trained at 4x540000 changed from 24/715/5114 to 25/473/3405.
+*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
 
-An AI coding assistant (OpenAI Codex) was used for the code analysis
-and to draft this changelog.  The submitter reviewed the change, ran the
-builds and measurements described above, and is responsible for the
-submission.
+The -mm tree is included into linux-next via various
+branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+and is updated there most days
 
-Fixes: 9e9944449023 ("drm/nouveau/disp/r535: initial support")
-Cc: stable@vger.kernel.org
-Signed-off-by: liupeng <liupeng01@kylinos.cn>
+------------------------------------------------------
+From: Joseph Qi <joseph.qi@linux.alibaba.com>
+Subject: ocfs2: don't retry an indexed xattr set after value growth failed
+Date: Thu, 31 Dec 2026 11:01:16 +0800
 
----
- drivers/gpu/drm/nouveau/dispnv50/disp.c | 19 +++++++++++--------
- 1 file changed, 11 insertions(+), 8 deletions(-)
+ocfs2_xa_prepare_entry() sets ctxt->set_abort when it cannot grow an
+external xattr value, so that the caller does not try the set again with
+an allocation context that has already been partly consumed. 
+ocfs2_xattr_block_set() and __ocfs2_xattr_set_handle() honour the flag,
+but the two indexed helpers only test for -ENOSPC and retry anyway.
 
-diff --git a/drivers/gpu/drm/nouveau/dispnv50/disp.c b/drivers/gpu/drm/nouveau/dispnv50/disp.c
-index 9966c02ffecc..c4f7d6286991 100644
---- a/drivers/gpu/drm/nouveau/dispnv50/disp.c
-+++ b/drivers/gpu/drm/nouveau/dispnv50/disp.c
-@@ -1618,8 +1618,10 @@ static bool
- nv50_sor_dp_watermark_sst(struct nouveau_encoder *outp,
- 			  struct nv50_head *head, struct nv50_head_atom *asyh)
- {
-+	const u32 link_bw = outp->dp.lt.bw;
-+	const u32 link_nr = outp->dp.lt.nr;
- 	bool enhancedFraming = outp->dp.dpcd[DP_MAX_LANE_COUNT] & DP_ENHANCED_FRAME_CAP;
--	u64 minRate = outp->dp.link_bw * 1000;
-+	u64 minRate = (u64)link_bw * 1000;
- 	unsigned tuSize = 64;
- 	unsigned waterMark;
- 	unsigned hBlankSym;
-@@ -1637,7 +1639,7 @@ nv50_sor_dp_watermark_sst(struct nouveau_encoder *outp,
- 	unsigned DSC_FACTOR = bEnableDsc ? 16 : 1;
- 	u64 pixelClockHz = asyh->mode.clock * 1000;
- 	u64 PrecisionFactor = 100000, ratioF, watermarkF;
--	u32 numLanesPerLink = outp->dp.link_nr;
-+	u32 numLanesPerLink = link_nr;
- 	u32 numSymbolsPerLine;
- 	u32 BlankingBits;
- 	u32 surfaceWidthPerLink;
-@@ -1645,22 +1647,23 @@ nv50_sor_dp_watermark_sst(struct nouveau_encoder *outp,
- 	u64 NumBlankingLinkClocks;
- 	u32 MinHBlank;
- 
-+	if (!link_bw || !link_nr)
-+		return false;
-+
- 	if (outp->outp.info.dp.increased_wm) {
- 		watermarkAdjust = DP_CONFIG_INCREASED_WATERMARK_ADJUST;
- 		watermarkMinimum = DP_CONFIG_INCREASED_WATERMARK_LIMIT;
+The first attempt can legitimately claim some clusters and then fail. 
+ocfs2_reserve_suballoc_bits() validates the reservation against the
+allocator's i_total - i_used, while each candidate bit is also filtered
+through ocfs2_test_bg_bit_allocatable(), which rejects bits still present
+in jbd2's b_committed_data.  With min_bits of 1 a short claim is allowed,
+so on a nearly full filesystem the value growth claims part of what it
+asked for and then returns -ENOSPC.  ac_bits_given is never rolled back,
+and ocfs2_xa_cleanup_value_truncate() deliberately leaves the claimed
+clusters alone.
+
+ocfs2_xattr_set_entry_bucket() then defragments the bucket and calls
+ocfs2_xa_set() again, and ocfs2_xattr_set_entry_index_block() adds a
+bucket and calls the bucket helper again.  Because
+ocfs2_add_clusters_in_btree() passes the requested length straight to
+__ocfs2_claim_clusters() without clamping it to the reservation remainder,
+the retry asks for the full length again and trips
+
+  kernel BUG at fs/ocfs2/suballoc.c:2084!
+  BUG_ON(bits_wanted > (ac->ac_bits_wanted - ac->ac_bits_given))
+  ocfs2_claim_suballoc_bits
+  __ocfs2_claim_clusters
+  ocfs2_add_clusters_in_btree
+  ocfs2_xattr_value_truncate
+  ocfs2_xa_value_truncate
+  ocfs2_xa_set
+  ocfs2_xattr_set_entry_bucket
+  ocfs2_xattr_set_entry_index_block
+  ocfs2_xattr_block_set
+  __ocfs2_xattr_set_handle
+  ocfs2_xattr_set
+
+With a 16 KiB value on a 4096 byte block and cluster size the reservation
+is six clusters; three get claimed, and the retry asks for four against a
+remainder of three.
+
+Honour set_abort in both gates.  Both are needed: with only the bucket
+gate fixed, the index helper still adds a bucket, which spends another
+cluster, and its retry re-enters the bucket helper whose first
+ocfs2_xa_set() asks for the full length again.  With only the index gate
+fixed, the panic above still happens inside the first bucket call, before
+that gate is reached.
+
+Bailing out early is safe.  ocfs2_xa_cleanup_value_truncate() has already
+restored the value, no new bucket or cluster has been allocated, and
+-ENOSPC propagates to ocfs2_xattr_set(), which commits the transaction and
+frees both allocation contexts.
+
+Link: https://patch.msgid.link/20261231030116.1879066-1-joseph.qi@linux.alibaba.com
+Fixes: 5f5261acb059 ("ocfs2: Don't retry xattr set in case value extension fails.")
+Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reported-by: Yifan Deng <cucdylandeng@gmail.com>
+Closes: https://lore.kernel.org/ocfs2-devel/20261230155512.2852332-1-cucdylandeng@gmail.com/
+Cc: Heming Zhao <heming.zhao@suse.com>
+Cc: Mark Fasheh <mark@fasheh.com>
+Cc: Joel Becker <jlbec@evilplan.org>
+Cc: <stable@vger.kernel.org>
+
+ fs/ocfs2/xattr.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+--- a/fs/ocfs2/xattr.c~ocfs2-dont-retry-an-indexed-xattr-set-after-value-growth-failed
++++ a/fs/ocfs2/xattr.c
+@@ -6162,7 +6162,7 @@ static int ocfs2_xattr_set_entry_bucket(
+ 		xs->here = loc.xl_entry;
+ 		goto out;
  	}
- 
--	if ((pixelClockHz * depth) >= (8 * minRate * outp->dp.link_nr * DSC_FACTOR))
--	{
-+	if ((pixelClockHz * depth) >= (8 * minRate * link_nr * DSC_FACTOR))
- 		return false;
--	}
- 
- 	//
- 	// For DSC, if (pclk * bpp) < (1/64 * orclk * 8 * lanes) then some TU may end up with
- 	// 0 active symbols. This may cause HW hang. Bug 200379426
- 	//
- 	if ((bEnableDsc) &&
--	    ((pixelClockHz * depth) < div_u64(8 * minRate * outp->dp.link_nr * DSC_FACTOR, 64)))
-+	    ((pixelClockHz * depth) < div_u64(8 * minRate * link_nr * DSC_FACTOR, 64)))
- 	{
- 		return false;
+-	if (ret != -ENOSPC) {
++	if ((ret != -ENOSPC) || ctxt->set_abort) {
+ 		mlog_errno(ret);
+ 		goto out;
  	}
-@@ -1672,7 +1675,7 @@ nv50_sor_dp_watermark_sst(struct nouveau_encoder *outp,
- 	//
- 	ratioF = div_u64((u64)pixelClockHz * depth * PrecisionFactor, DSC_FACTOR);
- 
--	ratioF = div64_u64(ratioF, 8 * minRate * outp->dp.link_nr);
-+	ratioF = div64_u64(ratioF, 8 * minRate * link_nr);
- 
- 	if (PrecisionFactor < ratioF) // Assert if we will end up with a negative number in below
- 		return false;
-@@ -1683,7 +1686,7 @@ nv50_sor_dp_watermark_sst(struct nouveau_encoder *outp,
- 	//
- 	//  Bounds check the watermark
- 	//
--	numSymbolsPerLine = div_u64(surfaceWidth * depth, 8 * outp->dp.link_nr * DSC_FACTOR);
-+	numSymbolsPerLine = div_u64(surfaceWidth * depth, 8 * link_nr * DSC_FACTOR);
- 
- 	if (WARN_ON(waterMark > 39 || waterMark > numSymbolsPerLine))
- 		return false;
--- 
-2.53.0
+@@ -6240,7 +6240,7 @@ static int ocfs2_xattr_set_entry_index_b
+ 	ret = ocfs2_xattr_set_entry_bucket(inode, xi, xs, ctxt);
+ 	if (!ret)
+ 		goto out;
+-	if (ret != -ENOSPC) {
++	if ((ret != -ENOSPC) || ctxt->set_abort) {
+ 		mlog_errno(ret);
+ 		goto out;
+ 	}
+_
+
+Patches currently in -mm which might be from joseph.qi@linux.alibaba.com are
+
+ocfs2-reserve-extend-credits-in-ocfs2_add_refcount_flag.patch
+jbd2-fix-null-superblock-deref-and-lost-error-on-journal-load-failure.patch
+ocfs2-fix-inline-xattr-space-accounting-for-fast-symlinks.patch
+ocfs2-dont-retry-an-indexed-xattr-set-after-value-growth-failed.patch
+ocfs2-uncache-and-release-quota-block-on-extension-error-path.patch
+
