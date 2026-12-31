@@ -1,79 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798687168;
-	b=On55JtJFX4N6kjA29g9IQVfs6waYIakSZKNETYW5X5kx0OIPmoxm2tVC3dkNwoL9et/x
-	 X2ToGyAA2u/39LboodS8C/iSXBBakS1C8EYMvG8Fi6UaGHupboNygEEyi5l1giIjxCV57
-	 6kI8I3QtB15yd9xQk2M7oappiHXmoLNSLV/CTR0jrMSa2Tm83OFxYxsn0djM7i+KOWy4o
-	 yQAiyGHsSJu0kYkV8jLJjEoNzXAgm1pyzCbqDvGh2JIcdKrwydHCtBuU8i9XEl/yVw1W6
-	 sYRJd6Sakv1OHltjDs5lsDgjhfdsZxcm2oCAL9ju/kxVzzVd8n0ZoPSaloX9yQX11mg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798687168;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=n3m/ZdFi/ib+swjZD1e49FRkI/sOJjszKdtQDvJOqeQ=;
-	b=cs6c1K0UTHYT1xVoDRR36zAE351OqlYqDCv0WfMOl7fKZaTusiET6dq7oW88c2McGt5F
-	 AWctyhvmMFT3KW0LbZLDG661kPJSR3jcu4mCO4NbBnMtfENiOVM8ieoWv/Y81u5vILX9C
-	 1gwCbpUOCKCq3Je8ZUFovyRtTxLVCuJb3w8jz41Whq4lwdEbuEfQxb4/dPbyHtPDT2tVZ
-	 AQ7aURkcycZTPZbgfX090z8gKQhPWPGhsAq4aj5PLhlWeYGdAhj5IZthba6U1E3wcpSKy
-	 VTAPE6w3vBK2Z3YhTD/m4AEeS60T1eIW7pDvhockDHufp4eOrXMGjJ1NX0oeaRRz0Vw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ae8hWi9M;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798687209;
+	b=p3ae9gcELyslVfZzxA+8DBZ2HOLDO5FfmXKbannLfVHiZTfB3pz9BoHXm5tPYHSVA5fW
+	 3X8B6eA9fnqB6954uRDDqkont7MlbygSP1F+gg4VRqVi9c/mVPyIrZuy17tJG2i0LPiJw
+	 hyukmixOyv4qZbjoZcWIuREOGfBMcsdF1LttGnjnqL3Vaayhi5wq6lzrkDnE9aX29RJO/
+	 XlaRkgCt9kEEXoWB9Mdb6Ij81uHM9cCxqIyIgNMWfkkUTM0MLQFehkSR1GvBVcRTrzsRm
+	 L/1MQYw7a2Df1qt4fTXwDms3npuG3LhTZEUmMLLvYHGbRyXcMBL06zuycXk39sHRjdg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798687209;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=bIqNAw7GrCB1OBtKwp34NpSSqpvxDYfZqDaKUzHUwZE=;
+	b=amXCaP8D5opdHfukS+diazyrEH/0crD1dc6nR3aOZWBPgWppQdG4Ba9Bl2yDzQPN8uuh
+	 gumWPbMAWAQkDftSLTvhuwgzOFrWHRTnsX4yd6z0qDcgU2Va739mwp2MAs5OxMOhnFNya
+	 20rFvw6stviZFYYYVoMSJJ1NT4g6q3kJwWSCTJyVjUUOMzn31flvH2d2SwDv4R5R00Nq2
+	 eiNIPiVnoZtoya5FtkU2h7emmzcVZjklQurE9IKJ0jsoxZX36jEC92Az3ZaIBAG8GTtdZ
+	 xMjoTwTF8ca7a2Mys/ljd2o/yy47MAEae2Lkhe2XoqLlWKk4gSI19LD/+ujH30VWx9Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e70r58FI;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56468606A31F;
-	Thu, 31 Dec 2026 03:19:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 01F4B606A683;
+	Thu, 31 Dec 2026 03:20:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ae8hWi9M
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798687168;
-	b=ZrYkamLDgVWLf8PQ308D1SfaK5V1aRbrDrLTB2FLViS+yyUZVr0nOEsSs3nh8IoskIta
-	 wsToem1sC8SYpp46t24hYkro4dtlempzpcSpHgdIbGXdT6bSvryNyUw00rP2jgXHWkylx
-	 /vtCRh93Hx+h5Ca4h/l5N+yAV+VuUwpNWXGpR9aoJY/9h7Au6Vz5+vzzoNB8FJaq5vfkz
-	 vYpb7+2xiF8CN6XLlj05zIg3ru0vRniILL4ersQY2CZ5Q5ABvzBEdQRi+/FwdjJHYe89Y
-	 s/i0cej/xiNHZWuF2tbZW+Wv4pLoOmUbJOwGnfTJ4ZdOjBJ9cyhZ1i56DVuKc+yqihg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798687168;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=n3m/ZdFi/ib+swjZD1e49FRkI/sOJjszKdtQDvJOqeQ=;
-	b=j6I7XJ5DkrYWDBmZH6KH2/9uRWexfpGYYHQncenjXHKTpOVolQKr6rT/6uIyechrELnk
-	 GJDNW0aDrrPc3m+eEwIp3UhGIk4QqCrAw7pA32JvDu5CzJ11qFA2bn5aec1n8hXiEfu9L
-	 Zl4CgPhxLFYlegUx0hT5CHhells7XO47aXbOpZqhTtnpbYoakMTm0f4ySxCFO9mhuM/b/
-	 jBdez52LhyB+r/dY+q9lOebmPlF4bHdt+5Amfm3ENQMEcNkLmMjip5IOZA7Ne12YQiNgk
-	 zLvSmBnXMD0ygT2oZdbHL4ly83Okss+kTDgy+P+V97Zqn5fRP7b6zcv6fS+ysgmi7mA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 77D8A1F000DB;
-	Thu, 31 Dec 2026 03:19:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e70r58FI
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 42A101F000DA;
+	Thu, 31 Dec 2026 03:20:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798687167;
-	bh=n3m/ZdFi/ib+swjZD1e49FRkI/sOJjszKdtQDvJOqeQ=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=ae8hWi9Mze7fvsQN6PlDA+C8ghfIZzuRYbDit/zFXeiYO7MsVkM7oeXVUergeBVNV
-	 BM758EVRyi4JzzsPZ1roEb8ajraPgA9Q/jkwjzy56CtWq7aH4KqWreo98MNlt+q35G
-	 gjJydMariPE49M0J6hdbRefB17qIoE7FBlJDU+QYi/7Q2ShxW21OJkxdkAVceKDgbI
-	 Dz9KpsdhIXBua+0qijXJuLF1Ps+GKL3XP4z3KyKa6DI46lPCbT6NPYhZFIe9t6JXfR
-	 VdFyp3OA6jEFLHyf/Dk2KC8gqN1Zd6Mgm2fsxJUQYEhfg928eckKW+kWVEG4pirQgu
-	 Q8i3hRUgb3vQQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C8E2D58D2B;
-	Thu, 31 Dec 2026 03:19:26 +0000 (UTC)
-From: Weidong Wang via B4 Relay <devnull+weidongw.illinois.edu@kernel.org>
-Date: Wed, 30 Dec 2026 21:19:27 -0600
-Subject: [PATCH] ALSA: usx2y: Check p4out_sent from the shared memory for
- negative values
+	s=k20260515; t=1798687208;
+	bh=bIqNAw7GrCB1OBtKwp34NpSSqpvxDYfZqDaKUzHUwZE=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=e70r58FIw4bOC/ZHdrvECKmtqoGuZpeAJKf3gpfAAnmb06cioRN0nALaG+r0aoy3U
+	 DrKCm5arQnmiTkHppYuC81FJtnVr4Wrq3zgbwwb8Iv9IGqa8hkuKNoF1rbRI4g4uKH
+	 WVlqt4cronYlAWTPO8qbwwUi8PtfsBtRVozKfYm8CF0/DEvPPcpabmta4AfmqMc4HZ
+	 Rr2Jvtb+dUrdU6eIpa4mKVFe/ZV0ivc2I5CMIyAY555CjFSKJOcTFFjRc2qAu2olCE
+	 VPLCeveS9yhT95spbQK6RrSLHJokO8iJ7iJOEsPBqGWkZWLfSNGevjnFnVImUrl9Lj
+	 c3e+ouPjAlLug==
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: Jarkko Sakkinen <jarkko@kernel.org>,
+	linux-security-module@vger.kernel.org,
+	David Howells <dhowells@redhat.com>,
+	James Morris <jmorris@namei.org>,
+	Lee Seong Hyeon <ihopenre@gmail.com>,
+	Paul Moore <paul@paul-moore.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	stable@vger.kernel.org
+Subject: [PATCH 1/2] KEYS: Cache repeated searches by keyring and depth
+Date: Thu, 31 Dec 2026 05:19:58 +0200
+Message-ID: <20261231031959.943157-2-jarkko@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261231031959.943157-1-jarkko@kernel.org>
+References: <20261231031959.943157-1-jarkko@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,84 +64,274 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261230-kbug-v161-v1-1-ebaac5f27801@illinois.edu>
-X-B4-Tracking: v=1; b=H4sIAL7JNWsC/yXM0QpAMBSA4VfRubZyRsKryMVmxxwKbUhp7264/
- Orvv8GTY/LQJDc4OtnzukRgmkA/qsWSYBMNMpMlyjwTsz6sOLFEUaDRqlZkcqwg9pujga/v1Xa
- //aEn6vd3ACE8Mf/N9G0AAAA=
-X-Change-ID: 20261230-kbug-v161-41dba9aed318
-To: Takashi Iwai <tiwai@suse.com>, Jaroslav Kysela <perex@perex.cz>
-Cc: linux-sound@vger.kernel.org, stable@vger.kernel.org, 
- Weidong Wang <weidongw@illinois.edu>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798687166; l=2093;
- i=weidongw@illinois.edu; s=20261108; h=from:subject:message-id;
- bh=zwmU8czOGR/K73JSW1Jrn1MAVxioZHQFXFKKkTvD8W0=;
- b=CHuYAjLNqmWlRxuhrH5wWNwMfGCc3hWvA01A+Micu1LgGIZUAk5EzBp0KZ45WSlYwcCflUezj
- l3ooaVaXvLDAXvEuEX5mGz1F+lfXFzQgM8r9TpQqelhA8KOqDZ7LuC7
-X-Developer-Key: i=weidongw@illinois.edu; a=ed25519;
- pk=DR2S1xPEa5sELrWPfOpvUphJQ2VHC+MDc/wJavE/ifg=
-X-Endpoint-Received: by B4 Relay for weidongw@illinois.edu/20261108 with
- auth_id=1449
-X-Original-From: Weidong Wang <weidongw@illinois.edu>
-Reply-To: weidongw@illinois.edu
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Weidong Wang <weidongw@illinois.edu>
+When several paths lead to the same keyring, search_keyring_tree() can
+traverse the same subtree once per path. The depth determines how far the
+search can descend below that keyring.
 
-i_usx2y_in04_int() reads the p4out ring index from p4out_sent, which
-user space maps writable, but bounds it only from above. A negative
-value indexes before the p4out array, leaking kernel memory to the
-device or oopsing.
+Address this by reusing the cached error on subsequent visits, and
+propagate -ENOMEM from xa_store() through search_cred_keyrings_rcu() and
+search_process_keyrings_rcu().
 
-Read p4out_sent once and clamp a negative index to 0, as already done
-for ctl_snapshot_last.
-
-Found by a formal verification tool (CN) and AI-assisted code review.
-
-Fixes: 1da177e4c3f41 ("Linux-2.6.12-rc2")
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: stable@vger.kernel.org
-Signed-off-by: Weidong Wang <weidongw@illinois.edu>
+Reported-by: Lee Seong Hyeon <ihopenre@gmail.com>
+Closes: https://lore.kernel.org/r/20261230131743.1916-2-ihopenre@gmail.com
+Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
-The fix and the changelog were drafted with AI assistance (Claude Code),
-then reviewed by the submitter.
+ security/keys/keyring.c      | 86 ++++++++++++++++++++++++++++++++----
+ security/keys/process_keys.c | 14 ++++--
+ 2 files changed, 88 insertions(+), 12 deletions(-)
 
-Testing:
-- Compile-tested on x86_64 (allmodconfig, W=1):
-  sound/usb/usx2y/usbusx2y.o; no new warnings.
-- checkpatch.pl --strict: no errors or warnings.
-- Tested under KASAN in QEMU with an emulated US-428. Without the patch,
-  a negative p4out_sent written through the mmapped control page makes
-  i_usx2y_in04_int() read before the p4out array: KASAN reports an
-  out-of-bounds read, unrelated kernel memory is sent to the device, and
-  a large negative value page-faults. With the patch the index is clamped
-  to 0 and no report occurs.
----
- sound/usb/usx2y/usbusx2y.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/sound/usb/usx2y/usbusx2y.c b/sound/usb/usx2y/usbusx2y.c
-index c33ee037557d..7f15c4954cbc 100644
---- a/sound/usb/usx2y/usbusx2y.c
-+++ b/sound/usb/usx2y/usbusx2y.c
-@@ -231,8 +231,8 @@ static void i_usx2y_in04_int(struct urb *urb)
- 		       us428ctls->p4out_last != us428ctls->p4out_sent) {
- 			for (j = 0; j < URBS_ASYNC_SEQ && !err; ++j) {
- 				if (!usx2y->as04.urb[j]->status) {
--					send = us428ctls->p4out_sent + 1;
--					if (send >= N_US428_P4OUT_BUFS)
-+					send = READ_ONCE(us428ctls->p4out_sent) + 1;
-+					if (send >= N_US428_P4OUT_BUFS || send < 0)
- 						send = 0;
+diff --git a/security/keys/keyring.c b/security/keys/keyring.c
+index 5080047ae4d7..592361a9c5ce 100644
+--- a/security/keys/keyring.c
++++ b/security/keys/keyring.c
+@@ -20,6 +20,7 @@
+ #include <linux/rhashtable.h>
+ #include <linux/siphash.h>
+ #include <linux/workqueue.h>
++#include <linux/xarray.h>
+ #include <keys/keyring-type.h>
+ #include <linux/uaccess.h>
+ #include <net/net_namespace.h>
+@@ -624,28 +625,73 @@ static int search_keyring(struct key *keyring, struct keyring_search_context *ct
+ 	return keyring_iterate(keyring, ctx->iterator, ctx);
+ }
  
- 					p4out = us428ctls->p4out + send;
-
----
-base-commit: e98de5351ed1f153c653cd434b09554201607764
-change-id: 20261230-kbug-v161-41dba9aed318
-
-Best regards,
---  
-Weidong Wang <weidongw@illinois.edu>
-
++/* Number of keyrings to visit before recording completed subtrees. */
++#define KEYRING_SEARCH_UNTRACKED 1024
++
++/* Record the last error (or zero) for each unsuccessful subtree search. */
++struct keyring_subtree_cache {
++	struct xarray done;
++	unsigned int visits;
++};
++
++static unsigned long keyring_cache_index(const struct key *keyring, int depth)
++{
++	BUILD_BUG_ON(sizeof(struct key) <= KEYRING_SEARCH_MAX_DEPTH);
++
++	return (unsigned long)keyring + depth;
++}
++
++static int keyring_cache_store(struct keyring_subtree_cache *cache,
++			       const struct key *keyring, int depth,
++			       key_ref_t result)
++{
++	return xa_err(xa_store(&cache->done, keyring_cache_index(keyring, depth),
++			       xa_mk_value(-PTR_ERR(result)),
++			       GFP_NOWAIT | __GFP_NOWARN));
++}
++
+ /*
+  * Depth-first search of @keyring and its nested keyrings.
+  */
+ static int search_keyring_tree(struct key *keyring,
+-			       struct keyring_search_context *ctx, int depth)
++			       struct keyring_search_context *ctx,
++			       struct keyring_subtree_cache *cache, int depth)
+ {
+ 	struct keyring_index *links;
+ 	struct keyring_link *link;
++	key_ref_t prev = NULL;
++	bool tracked = false;
++	bool nested = false;
++	void *entry;
+ 	int ret;
+ 
+ 	if (keyring->flags & ((1 << KEY_FLAG_INVALIDATED) |
+ 			      (1 << KEY_FLAG_REVOKED)))
+ 		return 0;
+ 
++	if (cache->visits < KEYRING_SEARCH_UNTRACKED) {
++		cache->visits++;
++	} else {
++		entry = xa_load(&cache->done, keyring_cache_index(keyring, depth));
++		if (entry) {
++			if (xa_to_value(entry))
++				ctx->result = ERR_PTR(-(long)xa_to_value(entry));
++			return 0;
++		}
++
++		tracked = true;
++		prev = ctx->result;
++		ctx->result = NULL;
++	}
++
+ 	if (search_keyring(keyring, ctx))
+ 		goto found;
+ 
+ 	if (!(ctx->flags & KEYRING_SEARCH_RECURSE))
+-		return 0;
++		goto done;
+ 	links = rcu_dereference(keyring->index);
+ 	if (!links)
+-		return 0;
++		goto done;
+ 
+ 	list_for_each_entry_rcu(link, &links->list, list) {
+ 		struct key *key = keyring_link_key(link);
+@@ -654,23 +700,37 @@ static int search_keyring_tree(struct key *keyring,
+ 			break;
+ 		if (depth >= KEYRING_SEARCH_MAX_DEPTH) {
+ 			if (!(ctx->flags & KEYRING_SEARCH_DETECT_TOO_DEEP))
+-				return 0;
++				break;
+ 			ctx->result = ERR_PTR(-ELOOP);
+ 			return -ELOOP;
+ 		}
++		nested = true;
+ 
+ 		if (!(ctx->flags & KEYRING_SEARCH_NO_CHECK_PERM) &&
+ 		    key_task_permission(make_key_ref(key, ctx->possessed),
+ 					ctx->cred, KEY_NEED_SEARCH) < 0)
+ 			continue;
+ 
+-		ret = search_keyring_tree(key, ctx, depth + 1);
++		ret = search_keyring_tree(key, ctx, cache, depth + 1);
+ 		if (ret < 0)
+ 			return ret;
+ 		if (ret)
+ 			goto found;
+ 	}
+ 
++	if (tracked &&
++	    (nested ||
++	     ctx->match_data.lookup_type == KEYRING_SEARCH_LOOKUP_ITERATE)) {
++		ret = keyring_cache_store(cache, keyring, depth, ctx->result);
++		if (ret) {
++			ctx->result = ERR_PTR(ret);
++			return ret;
++		}
++	}
++
++done:
++	if (tracked && !ctx->result)
++		ctx->result = prev;
+ 	return 0;
+ 
+ found:
+@@ -686,7 +746,9 @@ static int search_keyring_tree(struct key *keyring,
+ static bool search_nested_keyrings(struct key *keyring,
+ 				   struct keyring_search_context *ctx)
+ {
++	struct keyring_subtree_cache cache;
+ 	struct key *key;
++	int ret;
+ 
+ 	kenter("{%d},{%s,%s}",
+ 	       keyring->serial,
+@@ -718,7 +780,12 @@ static bool search_nested_keyrings(struct key *keyring,
+ 
+ 	ctx->skipped_ret = 0;
+ 
+-	if (search_keyring_tree(keyring, ctx, 0) <= 0) {
++	xa_init(&cache.done);
++	cache.visits = 0;
++	ret = search_keyring_tree(keyring, ctx, &cache, 0);
++	if (!xa_empty(&cache.done))
++		xa_destroy(&cache.done);
++	if (ret <= 0) {
+ 		kleave(" = false");
+ 		return false;
+ 	}
+@@ -764,7 +831,8 @@ static bool search_nested_keyrings(struct key *keyring,
+  * Returns a pointer to the found key and increments the key usage count if
+  * successful; -EAGAIN if no matching keys were found, or if expired or revoked
+  * keys were found; -ENOKEY if only negative keys were found; -ENOTDIR if the
+- * specified keyring wasn't a keyring.
++ * specified keyring wasn't a keyring; -ENOMEM if the search could not be
++ * completed for lack of memory.
+  *
+  * In the case of a successful return, the possession attribute from
+  * @keyring_ref is propagated to the returned key reference.
+@@ -777,7 +845,7 @@ key_ref_t keyring_search_rcu(key_ref_t keyring_ref,
+ 
+ 	ctx->iterator = keyring_search_iterator;
+ 	ctx->possessed = is_key_possessed(keyring_ref);
+-	ctx->result = ERR_PTR(-EAGAIN);
++	ctx->result = NULL;
+ 
+ 	keyring = key_ref_to_ptr(keyring_ref);
+ 	key_check(keyring);
+@@ -794,7 +862,7 @@ key_ref_t keyring_search_rcu(key_ref_t keyring_ref,
+ 	ctx->now = ktime_get_real_seconds();
+ 	if (search_nested_keyrings(keyring, ctx))
+ 		__key_get(key_ref_to_ptr(ctx->result));
+-	return ctx->result;
++	return ctx->result ?: ERR_PTR(-EAGAIN);
+ }
+ 
+ /**
+diff --git a/security/keys/process_keys.c b/security/keys/process_keys.c
+index c878a5f8d47c..549882225e27 100644
+--- a/security/keys/process_keys.c
++++ b/security/keys/process_keys.c
+@@ -399,7 +399,7 @@ void key_fsgid_changed(struct cred *new_cred)
+  *
+  * Returns a pointer to the key with the key usage count incremented if
+  * successful, -EAGAIN if we didn't find any matching key or -ENOKEY if we only
+- * matched negative keys.
++ * matched negative keys, or -ENOMEM if a search could not be completed.
+  *
+  * In the case of a successful return, the possession attribute is set on the
+  * returned key reference.
+@@ -433,6 +433,8 @@ key_ref_t search_cred_keyrings_rcu(struct keyring_search_context *ctx)
+ 		case -ENOKEY: /* negative key */
+ 			ret = key_ref;
+ 			break;
++		case -ENOMEM:
++			goto found;
+ 		default:
+ 			err = key_ref;
+ 			break;
+@@ -454,6 +456,8 @@ key_ref_t search_cred_keyrings_rcu(struct keyring_search_context *ctx)
+ 		case -ENOKEY: /* negative key */
+ 			ret = key_ref;
+ 			break;
++		case -ENOMEM:
++			goto found;
+ 		default:
+ 			err = key_ref;
+ 			break;
+@@ -476,6 +480,8 @@ key_ref_t search_cred_keyrings_rcu(struct keyring_search_context *ctx)
+ 		case -ENOKEY: /* negative key */
+ 			ret = key_ref;
+ 			break;
++		case -ENOMEM:
++			goto found;
+ 		default:
+ 			err = key_ref;
+ 			break;
+@@ -498,6 +504,8 @@ key_ref_t search_cred_keyrings_rcu(struct keyring_search_context *ctx)
+ 		case -ENOKEY: /* negative key */
+ 			ret = key_ref;
+ 			break;
++		case -ENOMEM:
++			goto found;
+ 		default:
+ 			err = key_ref;
+ 			break;
+@@ -527,7 +535,7 @@ key_ref_t search_process_keyrings_rcu(struct keyring_search_context *ctx)
+ 	key_ref_t key_ref, ret = ERR_PTR(-EACCES), err;
+ 
+ 	key_ref = search_cred_keyrings_rcu(ctx);
+-	if (!IS_ERR(key_ref))
++	if (!IS_ERR(key_ref) || key_ref == ERR_PTR(-ENOMEM))
+ 		goto found;
+ 	err = key_ref;
+ 
+@@ -548,7 +556,7 @@ key_ref_t search_process_keyrings_rcu(struct keyring_search_context *ctx)
+ 			key_ref = search_cred_keyrings_rcu(ctx);
+ 			ctx->cred = cred;
+ 
+-			if (!IS_ERR(key_ref))
++			if (!IS_ERR(key_ref) || key_ref == ERR_PTR(-ENOMEM))
+ 				goto found;
+ 			ret = key_ref;
+ 		}
+-- 
+2.47.3
 
