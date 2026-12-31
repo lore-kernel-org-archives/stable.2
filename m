@@ -1,121 +1,137 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.100
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798754835;
-	b=OHsC4lcwMlPms/UkSeGMZSl2yIn6iq0wytH6RUEBHX4bi0w4q+jxQPewlgPnr+tmDTsX
-	 i5cq6a3yZDh0bQ8tWAHayv/CcjUWl6uiBr61lt4IMvE3XZhaz7OCGw/NCKGkw8yHcKEA+
-	 dWQOISPlxpZXUi4l7pH6qRAAGKAyrUK01rThQK/4Xlbz/TWibmJwaHHXbHyCaaOdKcS3r
-	 gjtBNsJCLLKzc7YGjcGigXQ3f13LDnaYcpY7BLPJZpQ4TJnNMcs5nTwoB8P/HaRYXFxPM
-	 bhtuKn2GWBKmmwaGgHG4siowCtYbvFT040q4TU+86eBfpIMQVLmRga+IOS2+LCvYHXA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798754835;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 X-Relaying-Domain:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=nTg+AnbkVP7KlZD7JJU09feHgBmaubPYWgtmoRuWBlU=;
-	b=AilbuHAA/4mIkbeKFEs8LPbZ15iyfTnXNa58oKkhtmiWb4yD7nCORGdGaS/dfqLXGfZH
-	 e1m1zBsjGFrfFC1gdL+/0kLGDPt+qt5vt+p42jvEYG49+EG6NZ8trm1dMYJzugN6jOHcM
-	 EltwJZx3HMBWuwWXXZkJj+UQGq2wm0yD/YtqGD4/zdMmxUx9lWOt5VfJIj0HoJizbTrn+
-	 XvVQHe7t/DF6gg0ObgiGqQbnSzfLyLAoZhU3eEysRKD+YNisLZK3V/0fUvjKfO0eQpN8Z
-	 E/UHZmpQAvxll+9clELIjd6TuiebmhzZO/oegsPWSfLo0sLyrFajI1sWWACL+PlUvtg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=purestorage.com;
-	spf=pass smtp.mailfrom=purestorage.com;
-	dkim=pass header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b="OIv5y1/Y";
-	arc=none smtp.remote-ip=209.85.216.100
-Received: from mail-pj1-f100.google.com (mail-pj1-f100.google.com [209.85.216.100])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.150.75
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798756834;
+	b=UWquIkrU5KQhGI080BpfcDwMhu3LNmt72n07RMUcykqRb9UxFhboCEasE/06oGeuR/v+
+	 xNjK1mhsBKOr8DejPrN1UAL4Rvkc7kbVm7B6M97471sHpddR3GNbFsi+LvltrMEPq4/MA
+	 J8J4PYr7zA47lqhIJCQ5yq2ER6P58mgM7YJ/UupHG/b4tReZJNd/2waDpETABRjxaFBhj
+	 y7aDh3GQwF2c9ciWzAQ0gZy8i4WSv7QO/oG6RP8daYttfldk7H+tJdjntieC8e2tq0rm2
+	 kRzgYLylhmW1cTmKPc3PuppFZ+7Ypk5PaO5L7qpe0t+R3psN01h11cT4zBubqy3i7dQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798756834;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
+	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
+	 Received:Received:Received:Received:Received:From:To:CC:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=ASRs+hel/pt9UGAEULCQpy4k8UaEB5Zf2j9WxUNvMak=;
+	b=GY0v0VyJGYJSVATMtKcAjJmL0Ws/xXMbsw+8xjjj5Qcs8gNF114FKlnUy7+V5GlVsGZd
+	 GuMa7i1ZEBP1qbiDd7Lt5/+Bgr0mR1qRGO54tzmI5V1qlpJ8WYUm1piX6zE+G8aAvyNP4
+	 rTzEvCd0ieu58BFgipZfuYqwqRd/j5WM2lzvZbEfL2KM/ur1wuBApKO1fAaofUL/89f5R
+	 36QWHjKBrUeZh6gDY5HhtuYoSZ/dy8TyrxugIJDlIG51Fzt8al6qVHz+blgPBh1WDINm7
+	 DzhCmn5ObgDpFqUmtlnILuhCg7gD4rEbdXEJZSKXheVzYq0/XyHkblStZTu1roiW+Hg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=ti.com;
+	spf=pass smtp.mailfrom=ti.com;
+	dkim=pass header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=cJtUjuag;
+	dkim=pass header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=fRHJzXTp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.150.75
+Received: from mx0a-0002e601.pphosted.com (mx0a-0002e601.pphosted.com [148.163.150.75])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21D58606A689
-	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 22:07:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21D58606A689
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=purestorage.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=purestorage.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8822B606A31F;
+	Thu, 31 Dec 2026 22:40:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8822B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ti.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ti.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=OIv5y1/Y
-Received: by mail-pj1-f100.google.com with SMTP id 98e67ed59e1d1-3bcb13eb3a3so1769257a91.0
-        for <stable@vger.kernel.org>; Thu, 31 Dec 2026 14:07:14 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=cJtUjuag;
+	dkim=pass (1024-bit key, unprotected) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=fRHJzXTp
+Received: from pps.filterd (m0384305.ppops.net [127.0.0.1])
+	by m0384305.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6BVCIDBm1974062;
+	Thu, 31 Dec 2026 16:40:17 -0600
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
+	:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=proofpoint-05-2026; bh=ASRs+hel/pt9U
+	GAEULCQpy4k8UaEB5Zf2j9WxUNvMak=; b=cJtUjuagSQocEPhvVtiaTaXqjIS7z
+	K9AqZAKJWR2ZeteQx8Te/Z4r4aS3mlYKhtPuZM2EvRk9zvCg4hvt50srL5Ue+NqL
+	+YeKqAVA9taAAFy8RZSXO9xmrgPZa6zRdKDeP4rg/dWCQWs8PU6ury37bzbsDWsF
+	08QVCiwNr4wQ7VEZGSq6Pt3fBE7OOp9mCVWpgoYWpvGVWiI1iVF6pXev35TI0lqO
+	M9IB35zW+3Wr4M71AWTnfCmj4qb9RVICm9kyaakrd9O0JakIBR8TAlN5U2tMidBM
+	OZvQsUqjFS10/RikveUG3fl402oujJQiHJEuevY/i9gmSDjjMCKBzHJYg==
+Received: from cy3pr05cu001.outbound.protection.outlook.com (mail-westcentralusazon11013039.outbound.protection.outlook.com [40.93.201.39])
+	by m0384305.ppops.net (PPS) with ESMTPS id 4jwpx8t7x7-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 31 Dec 2026 16:40:17 -0600 (CST)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Rnek8rfASAIWcXyB671CEe+4ky0ENJSGTf5qxw0udiIF6dWOH/ruGkzupVAHcQwtzhR0ZZdlkxFjZFP6M5aqKbwb0ZdPOPW3dpRrYRxcBEpFJC6pTocmmJNLgoxk+hNhzQkex75X5lPAcVSwQ52qTG0j0xOZVKM62yAQrazNtL3HvfSVX3YW4peMtBA5GxVsOOa4YHIZYDn7uAi1+QG5KlMcqF4SVueOCeIb0WU2t4ziVWJX1I3FRjHdEsqhi3UqmLh+wni522fpyp2FBH6m88Tk8LLoMSqGt6icS+oM5hwLEVUXDc1GjrZn4FH4FzcDFxAmir4yio9hw7mc3ofH2w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ASRs+hel/pt9UGAEULCQpy4k8UaEB5Zf2j9WxUNvMak=;
+ b=w6TcclM8mskmyFWb8M7e9wohvxqu+ZdTVTRG7aCmsVQaIRsL3VQyV9OKpaQ8TP8nDBn8aGrk/oAwia5wTxj3zUE2ZD1hMCTJPT6cao5m5r6o8xJEoudX9mS1j4sVIsmFlwrHAZtqMU7DI7Q4qjXnL9bucuAJXKSzS350Popqvac1K5MqWoa+A6yCVIeeUbUq/hxK45hXoq1moI+zlqYXPeih02pEh6g0rYYHUgKO6DtxVDe5JwVPOv+4S60jAsgLtcbon61eHXTvSHX2ZllrxoyyQLXR8ZEApdjsgc1jcpnbTMC+cwZkC9Gu6hvlTe3tvGmIeJuBc5dT/VSx55nqGA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 198.47.21.194) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=ti.com;
+ dmarc=pass (p=quarantine sp=none pct=100) action=none header.from=ti.com;
+ dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=purestorage.com; s=google2022; t=1798754834; x=1799359634; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=nTg+AnbkVP7KlZD7JJU09feHgBmaubPYWgtmoRuWBlU=;
-        b=OIv5y1/YefBiT8s0iBU9opIEF28uV0vfNSz6FuP9LnlDexXbH6JJcGZF7Zq6sRp4Kl
-         kzP1qNqQhptFUZlA2XQRzNLtznaIUhzwhYfSduYRpuMhp/9vhzdlwObbJqSFX+i4/lmV
-         QbyP/7Kdo8QALZbU5sGspVQ7tFd4p/6uiuA97l/UvAp249Lbbf/ZIzmKKqrKpQgJJkpZ
-         ouVAVZWAV1yth1LD1XB6zUSB6Aigcwf4kKwbLzcfdl/ctWl7eLuB9IgA2UGKTursW3Gw
-         KhSsjbvKeRAHhlHwFonnupkbUwnjV44DvkOADTHn0+75G49Ynt623npV8/32esg74GHd
-         vfMg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798754834; x=1799359634;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nTg+AnbkVP7KlZD7JJU09feHgBmaubPYWgtmoRuWBlU=;
-        b=B+AkRZTNwl/qtyxscddcdejtjuEY1fkSQIpL5ClknEbBoF/aWs7HZdbMGMG+UpJ3vV
-         RJKtqVJF8SrTCGlQC3S67XcuGh08XA/B4Tm/HW9FwlbP3MaQeZiXt++IffNAbtB/bi60
-         ZheZgvLKr2vuVdL56l7Pak6lYZYB6X5zPB6JB1NtmbhB5hL6khNtpwxek+UBbT031vvv
-         uxIssU+rF12uIlpiihagSagAOHQ7gHi0t3oQIlOhkuP6tkg/Ta0N+ZL9eCgL52sbwTf/
-         7Wb+CLqskivEM/JLz45Qc9A5ruYiSfRvNHpI0n09zayfM3h/b1Gz4foVNkflKpgWh7HQ
-         VhhQ==
-X-Forwarded-Encrypted: i=1; AL+hErFdRK7PH5qhlWiffCjjvKLv3iGZN4kSR+AHWqLGoyS+dRRtyAAlH6xk7pp+LO6tVouKqqkzzP0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHy3emMrsF4c9s+ljb9VVm07/pSvl/CN3wl2aBA+yQ+LnhYbN7G
-	wvNBcluaHjFY+mYZfhZdoTJvNGgM95tE6U7Bv/uaawYFoC4D3m2YCJubsJBeYFys/M7TrcxBmXX
-	krehjRQ/DMXNWGACp6C1lCXv5onP005zNjPk9
-X-Gm-Gg: AZFdTZeAdbIH5TK2wCe/6GpP1/hrZQFCmJsUT0eSbTd6PZdlo9thV1xez+wgZGc/kgP
-	fu/KbhdEEcpYfIxQUYwpZO89ngTujNQwZ6iEA2K5UowrgALjrZZkQhz8UT4niR0C8vO6C79JpLg
-	UG8JsW28+/4+g436LWXynSr8nAWojXpbruXbqRxL2ny/Db4iIY2gQeZplOo6fWXogOJAOyVFtET
-	RfWtjsvRZUYZn6wYNWrrTHZDOM6mz6VSRj46s2pyzZ3Pk34rl6HEUmfvFoh8dTM7S/PFit0oypg
-	oyoRg15w6Q2lmaVwahGXFo4nZLcljZTRmtaHOf+MDzEQ2Ijei6StuBYfu6Kunw8JKh+HbRXPY2+
-	iaK6G7oSD3Pog1eckVu1rCEa9OZHp+XAmqfppKmQ5AwEqtw==
-X-Received: by 2002:a17:90b:4f89:b0:3bd:1aa7:3122 with SMTP id 98e67ed59e1d1-3bd1aa7341cmr1873421a91.21.1798754834347;
-        Thu, 31 Dec 2026 14:07:14 -0800 (PST)
-Received: from c7-smtp-2026.dev.purestorage.com ([208.88.159.129])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3bc472005a8sm7079778a91.2.2026.12.31.14.07.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 14:07:14 -0800 (PST)
-X-Relaying-Domain: purestorage.com
-Received: from dev-rjethwani.dev.purestorage.com (dev-rjethwani.dev.purestorage.com [IPv6:2620:125:9025:23::2ea])
-	by c7-smtp-2026.dev.purestorage.com (Postfix) with ESMTP id 9871140115;
-	Thu, 31 Dec 2026 15:07:13 -0700 (MST)
-Received: by dev-rjethwani.dev.purestorage.com (Postfix, from userid 1557719937)
-	id 951C7DC08EA; Thu, 31 Dec 2026 15:07:13 -0700 (MST)
-From: Rishikesh Jethwani <rjethwani@purestorage.com>
-To: netdev@vger.kernel.org
-Cc: Jakub Kicinski <kuba@kernel.org>,
-	Sabrina Dubroca <sd@queasysnail.net>,
-	John Fastabend <john.fastabend@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Willem de Bruijn <willemb@google.com>,
-	Tariq Toukan <tariqt@nvidia.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Joe Damato <joe@dama.to>,
-	Alice Mikityanska <alice.kernel@fastmail.im>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	linux-kselftest@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	Rishikesh Jethwani <rjethwani@purestorage.com>,
-	stable@vger.kernel.org,
-	Jay Vosburgh <jv@jvosburgh.net>,
-	Potnuri Bharat Teja <bharat@chelsio.com>,
-	Ilya Lesokhin <ilyal@mellanox.com>,
-	Boris Pismenny <borisp@mellanox.com>,
-	Aviad Yehezkel <aviadye@mellanox.com>
-Subject: [PATCH net v6 03/10] tls: device: don't let the NIC encrypt fallback output again
-Date: Thu, 31 Dec 2026 15:03:40 -0700
-Message-ID: <20261231220634.2990932-4-rjethwani@purestorage.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261231220634.2990932-1-rjethwani@purestorage.com>
-References: <20261231220634.2990932-1-rjethwani@purestorage.com>
+ d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ASRs+hel/pt9UGAEULCQpy4k8UaEB5Zf2j9WxUNvMak=;
+ b=fRHJzXTpsB+IPEZTLEa+hi7WnXeq0SRej1eRjL05NfD8LZgSlQ9zOhXv4YOD7fZ33pE9DPw8FenCLZ9uQ/bN4iUzJq+DYMCzREV/YDxH0l4tYuRcBkcsJFEj9fHbFGSQzEURxnd3j/yrooX89FjoVvNZDoWT3G4Jy4lZQvaa/1Q=
+Received: from BN0PR02CA0024.namprd02.prod.outlook.com (2603:10b6:408:e4::29)
+ by EAYPR10MB997828.namprd10.prod.outlook.com (2603:10b6:303:2c1::11) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.9; Thu, 31 Dec
+ 2026 22:40:13 +0000
+Received: from MN1PEPF000793FA.namprd05.prod.outlook.com
+ (2603:10b6:408:e4:cafe::7a) by BN0PR02CA0024.outlook.office365.com
+ (2603:10b6:408:e4::29) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.779.9 via Frontend Transport; Thu, 31
+ Dec 2026 22:40:13 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 198.47.21.194) smtp.mailfrom=ti.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=ti.com;
+Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
+ 198.47.21.194 as permitted sender) receiver=protection.outlook.com;
+ client-ip=198.47.21.194; helo=flwvzet200.ext.ti.com; pr=C
+Received: from flwvzet200.ext.ti.com (198.47.21.194) by
+ MN1PEPF000793FA.mail.protection.outlook.com (10.167.249.196) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.804.2 via Frontend Transport; Thu, 31 Dec 2026 22:40:11 +0000
+Received: from DFLE208.ent.ti.com (10.64.6.66) by flwvzet200.ext.ti.com
+ (10.248.192.31) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Thu, 31 Dec
+ 2026 16:39:43 -0600
+Received: from DFLE203.ent.ti.com (10.64.6.61) by DFLE208.ent.ti.com
+ (10.64.6.66) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Thu, 31 Dec
+ 2026 16:39:43 -0600
+Received: from lelvem-mr05.itg.ti.com (10.180.75.9) by DFLE203.ent.ti.com
+ (10.64.6.61) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
+ Transport; Thu, 31 Dec 2026 16:39:43 -0600
+Received: from localhost (mz02jj9v.dhcp.ti.com [128.247.75.230])
+	by lelvem-mr05.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6BVMdhO41068569;
+	Thu, 31 Dec 2026 16:39:43 -0600
+From: Sen Wang <sen@ti.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        Jiri Slaby
+	<jirislaby@kernel.org>
+CC: Sen Wang <sen@ti.com>, Tony Lindgren <tony.lindgren@linux.intel.com>,
+        "Andy Shevchenko" <andriy.shevchenko@linux.intel.com>,
+        <linux-serial@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+        <stable@vger.kernel.org>
+Subject: [PATCH] serial: core: Resume the port before taking the port lock
+Date: Thu, 31 Dec 2026 16:39:23 -0600
+Message-ID: <20261231223927.3577062-1-sen@ti.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -126,159 +142,188 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MN1PEPF000793FA:EE_|EAYPR10MB997828:EE_
+X-MS-Office365-Filtering-Correlation-Id: be0a7973-7008-42a8-4065-08df678f079b
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|36860700016|23010399003|1800799024|376014|261223233116899003|82310400026|18002099003|261026140227099003|10067099003|261022075727099003|261022115727099003|261021130227099003|261021135927099003|261021133027099003|261021121427099003|261009221227099003|261021123027099003|261022113327099003|261026130827099003|261022105027099003|261102123227099003|261009223027099003|261026135527099003|261026121527099003|261028144727099003|6133799003|56012099006;
+X-Microsoft-Antispam-Message-Info:
+	95otT5iWkl8ld/+304XoFwW0yFjI6lMXSe/ZR5xEeBHWSV06kQuDSwpHBjr+28T1A3/dL/Uw/lL6TOecI5gvEJFyFcKOA1rvBJQl9Rm9avz6fojeCVM943qwlWo69s57GB49GVhBaVQPqfGLk/Uf7yvIgK79o5HgFg2/EJGD//o83BYo8jkrq82TXZrcUncL7l8uJX/bxUcC8Ko1266vQn7J6frTC+fIkhM8HqUWuEibU+Fbswpmw3v0O07ShFj5N4DOH42r3eWyP8NrH//YqoPjuyVRib3KCC+3l2jDsY/utXWZ7kq97FHg4Dv8qjVrXPobiCKM2l1vk4HrQbKUQsAn2tTnjvL3U0/szsqjTDP4x7KE8LO8+5XJuqYRPifDOM1ZXkwjJXcXJbnBse/EfDeXOyrA5J0vpeXtbjkJJxFVqGd0JlweLj/8mNBf3sws3CRdhhHzZ3Xq93nQiTVEVDrB98n2q55C0a40Hxy77AcvHjIZalR6Gpd93eutDog/Ba8ASnMAjGT5JT8IE1GOQO5c6aq8KL1oaFbdtmvvEphrensBJhyNVD4hqMpD64gbpP01M6VOl1t2jvrRZKctOXh7C+wB1/4RqkB2t/WcF64jvYDkgnrs00kaMpCdOE7WDCsuWXrgvqaFsf81XXg1OIiR8yDGSIHmPsfawYXuifI=
+X-Forefront-Antispam-Report:
+	CIP:198.47.21.194;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:flwvzet200.ext.ti.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(376014)(261223233116899003)(82310400026)(18002099003)(261026140227099003)(10067099003)(261022075727099003)(261022115727099003)(261021130227099003)(261021135927099003)(261021133027099003)(261021121427099003)(261009221227099003)(261021123027099003)(261022113327099003)(261026130827099003)(261022105027099003)(261102123227099003)(261009223027099003)(261026135527099003)(261026121527099003)(261028144727099003)(6133799003)(56012099006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	yHP3YlkhKVWNSVQAJXarzRWn/phJ7iP4W5/TFvzoL2KLTqsinPC84UKpMzrJM+UwZWRTdDz7QuLk8PRGCXrtGXwi/hBa7XTsqu5YsoSmn3+KupQnhYPeSe1uTXGy18+LpkzpcTzaDzr/ioKjwHT9ylcr7zQbS8DcipDR2VmTXIP0qxrvGwGSvpBip1opnG8a5K+UyETTiHtX1aGREmKfDg4uIuQbnlYongHZrWE+DWKVk0ojDFtPMhIhfbLtFjCRxOOmJ0OYQka8uyvPGd0q2PnAjB3IAMkrKc6aYqv1qLkX3c3x+qeJ6O5ZjOczifrCZqOiplL2UXmK0MybyrraxUhWTDIyfkyiNFBWsppW696FHPaGFVKlqAuCHMpxP5BPKyC2UHve0UMqiN7PdAed1B1DiROwS47T5i8w4gi+ohqJbVpaBGkd/AaCQZbXVxOQ
+X-Exchange-RoutingPolicyChecked:
+	I+XpRqjuCsIpoKDbC/T/RjN4CpmoXaaelDJopoDkPoU5hZ8Fasggyi1ZR9brZC7Vr+09qhENcqM8Jefp0zoYFEqFUHfIdcjOQnrYh8LBASIIBlS22XlJEeTcyugevWcqy3+/+8qfZNHvdscal3+3mfCZzeQpV9yl5UG5JwHhHQ/FyXs8p4oGu3qDlz5y9iL2wmR6k6nUJy4zAiigIBjYcGYIk9Hjssn2N0SXf1yCYPnWRct+vrZsmDl+Ufrzao8BQwPtpXGB/LmNhKIJH6Hgi158NZ5/00TMFr5xNlhPMC7or9NhoA2Nq8eLcGZMFBkb43upKMx7oJ+SkTk8ipCTyQ==
+X-OriginatorOrg: ti.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 31 Dec 2026 22:40:11.4370
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: be0a7973-7008-42a8-4065-08df678f079b
+X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.21.194];Helo=[flwvzet200.ext.ti.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	MN1PEPF000793FA.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: EAYPR10MB997828
+X-Proofpoint-GUID: 9OTddxpQIJge0rK9BWw3Xoe1yzI_Je04
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMxMDA5MCBTYWx0ZWRfX5Fwn25tg2zSz
+ qn9tcUeG5AOCk7jyz4hef+S+5qrGmOdtmpuAHaHOWKrsW2X9iVjYB5dppDwq750ePOmc1DUkdEo
+ CYuDPdQ4+1/DPNO81YX6H2Wt19rRFrvr2gGdQyhjZLqc/L4aKm6lYCQRZqBsNUo3b0nuUkRfnoC
+ TQt7veXHg4SZa5+lL19MgaLIbg0KUq5N4BtJdUYaF2eGR3kTHSH8fLTjOilZzVaz0V1eMYkHsOt
+ t5AzHEEU28bIKa2M8TO93Q6Pw1QVQZ+u/kqe5vmahWh93Y0rObf1bStKrn6n9+23s6y1FDEdyxR
+ rmajQJDVb+ehIq1fcDlfcqvZ98HQTNMgVtjtGaHd78zLZbzvmBHFB8HW/s3XhGcXkI6azH7vJBS
+ d/QWRHEf9LyNumlV22Jxw2NPI9Io0h3NOs+Kkmor+5yfe0Th4AWi2QP5rWggFCkNVKEW/fj8k9G
+ GGRH3Pck3QDja7rTl4w==
+X-Proofpoint-ORIG-GUID: 9OTddxpQIJge0rK9BWw3Xoe1yzI_Je04
+X-Authority-Analysis: v=2.4 cv=McP5KJ/f c=1 sm=1 tr=0 ts=6b36d9d1 cx=c_pps
+ a=OPuTCcLOD/60NKbq+Taa8g==:117 a=iwqwCZQqcuTv3JOpYdM7/Q==:17
+ a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=pUM-KoujPXoA:10 a=AlMIdn_sM9wA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=Z8NIEmU8O1QQgoT56wFK:22 a=taLDd7a_hP9WKsMzeGRc:22
+ a=VwQbUJbxAAAA:8 a=QyXUC8HyAAAA:8 a=sozttTNsAAAA:8 a=OxvGx8BZnMRu8m873nsA:9
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMxMDA5MCBTYWx0ZWRfXwLzYXNjNEbtp
+ YO8l4lNwDy5zzKdnAr2hc6nEUFSXLYjJEzLCj8VreW17P1IMsQg7wG86yBtXGrKWfXgeTCve6hs
+ MnAqP5ZDbZaJa/jcfNynruNBu05snbQ=
+X-Proofpoint-Virus-Version: vendor=nai engine=6900 definitions=12012
+ signatures=596817
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 impostorscore=0 lowpriorityscore=0 bulkscore=0 phishscore=0
+ spamscore=0 suspectscore=0 clxscore=1011 priorityscore=1501 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612310090
 
-Fallback ciphertext still belongs to the offloaded socket. Checking
-the socket alone can make the NIC encrypt it again and expose plaintext.
-Require skb_is_decrypted() in tls_is_skb_tx_device_offloaded().
+The serial core calls port ops such as get_mctrl() with the port lock held,
+but doesn't make sure that the port is runtime active. A driver can't
+resume the port in these ops, since that can sleep or need the port lock.
 
-Move the socket check into tls_skb_tx_device_bound() and use it for
-bond member selection and cxgb4 TX queue selection. Checking the skb
-mark there could steer pure ACKs and data from the same connection to
-different bond members or TX queues.
+On a BeagleY-AI with Bluetooth on an 8250_omap port, reading
+/proc/tty/driver/serial while that port is suspended hangs the board:
 
-Drivers no longer count pre-offload data in tx_tls_skip_no_sync_data.
+  BUG: scheduling while atomic: cat/6987/0x00000002
+  Call trace:
+   rpm_resume+0x190/0x668
+   __pm_runtime_resume+0x58/0xa8
+   serial8250_do_get_mctrl+0x48/0x100
+   serial8250_get_mctrl+0x30/0x48
+   uart_proc_show+0x144/0x4f0
 
-Backport "tcp: stop plaintext writers once TLS device offload owns TX"
-and "tls: device: keep tls_sw_fallback() from encrypting its own output"
-first so only offload plaintext carries the mark.
+After a bit of digging, this turns out to be a known issue discussed in
+[1], where Tony also suggested the change to be in the serial core instead.
 
-Sashiko flagged the upper-device case during review. On mlx5 (TLS 1.2
-AES-GCM-128), rerouting through an upper device corrupted the echo
-before the fixes and passed with the series. Other drivers were checked
-by inspection only.
+Furthermore, other similar ops paths have the same problem, replicable in a
+similar setup when:
+  - a serdev driver opens the port
+  - with autosuspend enabled by userspace, and modem control, termios, line
+    discipline and RS485 changes, TIOCMIWAIT, close and system suspend
 
-Fixes: e8f69799810c ("net/tls: Add generic NIC offload infrastructure")
-Cc: <stable@vger.kernel.org> # 6.1.x: 7a4b2f431908: net: don't fragment decrypted skbs
-Cc: <stable@vger.kernel.org> # 6.1.x
-Signed-off-by: Rishikesh Jethwani <rjethwani@purestorage.com>
+They all call get/set_mctrl(), stop_tx/rx() or a similar op with
+the port lock held, and most of those paths don't hang the board, but do
+trigger a BUG as below:
+
+  BUG: sleeping function called from invalid context at drivers/base/power/runtime.c:1190
+
+Therefore, resume the port before the lock is taken, and use guard() where
+it holds until the end of the scope. uart_wait_modem_status() uses explicit
+calls, since it sleeps until a modem line change.
+
+Fixes: 8b45503776b6 ("serial: 8250: lock port for omap8250_restore_regs()")
+Fixes: 8700a7ea5519 ("serial: 8250_omap: Drop pm_runtime_irq_safe()")
+Cc: stable@vger.kernel.org
+Link: https://lore.kernel.org/r/alSv8BPCOiyKvOI2@tlindgre-MOBL1 [1]
+Suggested-by: Tony Lindgren <tony.lindgren@linux.intel.com>
+Signed-off-by: Sen Wang <sen@ti.com>
 ---
- Documentation/networking/tls-offload.rst      | 20 ++++++++++++++-----
- drivers/net/bonding/bond_main.c               |  4 ++--
- .../net/ethernet/chelsio/cxgb4/cxgb4_main.c   |  2 +-
- include/net/tls.h                             |  7 ++++++-
- net/tls/tls_device.c                          |  4 ++--
- 5 files changed, 26 insertions(+), 11 deletions(-)
+ drivers/tty/serial/serial_core.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/Documentation/networking/tls-offload.rst b/Documentation/networking/tls-offload.rst
-index cf0e599c06a1..e35165874218 100644
---- a/Documentation/networking/tls-offload.rst
-+++ b/Documentation/networking/tls-offload.rst
-@@ -38,10 +38,10 @@ intercepts them, inserts record framing, performs encryption (in ``TLS_SW``
- mode) and then hands the modified scatter list to the TCP layer. From this
- point on the TCP stack proceeds as normal.
- 
--In ``TLS_HW`` mode the encryption is not performed in the TLS ULP.
--Instead packets reach a device driver, the driver will mark the packets
--for crypto offload based on the socket the packet is attached to,
--and send them to the device for encryption and transmission.
-+In ``TLS_HW`` mode, the TLS ULP leaves encryption to the NIC. The driver
-+uses ``tls_is_skb_tx_device_offloaded()`` to check that the socket is
-+bound for TLS TX offload and that ``skb->decrypted`` is set. On TX, this
-+bit means the packet still needs encryption.
- 
- RX
- --
-@@ -138,6 +138,14 @@ through the driver and which belong to the offloaded socket will be after
- the expected sequence number and will have kernel record information.
- In particular, already encrypted data may have been queued to the socket
- before installing the connection state in the kernel.
-+Such segments do not have ``skb->decrypted`` set, and
-+``tls_is_skb_tx_device_offloaded()`` returns false for them, as it does for
-+the output of the software fallback. Drivers must not apply TLS offload to
-+them.
-+
-+Use ``tls_skb_tx_device_bound()`` for TX queue or bond member selection.
-+It checks the socket's TX offload binding regardless of whether the skb
-+needs encryption, so pure ACKs and data use the same selection policy.
- 
- RX
- --
-@@ -518,7 +526,9 @@ by the driver:
-  * ``tx_tls_skip_no_sync_data`` - number of TX packets which were part of
-    a TLS stream and arrived out-of-order, but skipped the HW offload routine
-    and went to the regular transmit flow as they were retransmissions of the
--   connection handshake.
-+   connection handshake. Such packets do not have ``skb->decrypted`` set, so
-+   ``tls_is_skb_tx_device_offloaded()`` keeps them from the offload routine
-+   and this counter no longer increments.
-  * ``tx_tls_drop_no_sync_data`` - number of TX packets which were part of
-    a TLS stream dropped, because they arrived out of order and associated
-    record could not be found.
-diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
-index 6692583044c9..9aec35ef33b8 100644
---- a/drivers/net/bonding/bond_main.c
-+++ b/drivers/net/bonding/bond_main.c
-@@ -5632,7 +5632,7 @@ static netdev_tx_t bond_tls_device_xmit(struct bonding *bond, struct sk_buff *sk
+diff --git a/drivers/tty/serial/serial_core.c b/drivers/tty/serial/serial_core.c
+index 0b588273f..c706ff83b 100644
+--- a/drivers/tty/serial/serial_core.c
++++ b/drivers/tty/serial/serial_core.c
+@@ -184,6 +184,7 @@ uart_update_mctrl(struct uart_port *port, unsigned int set, unsigned int clear)
  {
- 	struct net_device *tls_netdev = rcu_dereference(tls_get_ctx(skb->sk)->netdev);
+ 	unsigned int old;
  
--	/* tls_netdev might become NULL, even if tls_is_skb_tx_device_offloaded
-+	/* tls_netdev might become NULL, even if tls_skb_tx_device_bound()
- 	 * was true, if tls_device_down is running in parallel, but it's OK,
- 	 * because bond_get_slave_by_dev has a NULL check.
++	guard(pm_runtime_active_auto)(port->dev);
+ 	guard(uart_port_lock_irqsave)(port);
+ 	old = port->mctrl;
+ 	port->mctrl = (old & ~clear) | set;
+@@ -223,6 +224,7 @@ static void uart_change_line_settings(struct tty_struct *tty, struct uart_state
+ 	/*
+ 	 * Set modem status enables based on termios cflag
  	 */
-@@ -5651,7 +5651,7 @@ static netdev_tx_t __bond_start_xmit(struct sk_buff *skb, struct net_device *dev
- 		return NETDEV_TX_OK;
++	guard(pm_runtime_active_auto)(uport->dev);
+ 	guard(uart_port_lock_irq)(uport);
+ 	if (termios->c_cflag & CRTSCTS)
+ 		uport->status |= UPSTAT_CTS_ENABLE;
+@@ -1120,6 +1122,7 @@ static int uart_tiocmget(struct tty_struct *tty)
+ 	    state->pm_state != UART_PM_STATE_ON)
+ 		return -EIO;
  
- #if IS_ENABLED(CONFIG_TLS_DEVICE)
--	if (tls_is_skb_tx_device_offloaded(skb))
-+	if (tls_skb_tx_device_bound(skb))
- 		return bond_tls_device_xmit(bond, skb, dev);
- #endif
++	guard(pm_runtime_active_auto)(uport->dev);
+ 	guard(uart_port_lock_irq)(uport);
  
-diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c
-index e21162a86f38..e4c8985e8453 100644
---- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c
-+++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c
-@@ -1175,7 +1175,7 @@ static u16 cxgb_select_queue(struct net_device *dev, struct sk_buff *skb,
- 		txq = netdev_pick_tx(dev, skb, sb_dev);
- 		if (xfrm_offload(skb) || is_ptp_enabled(skb, dev) ||
- 		    skb->encapsulation ||
--		    tls_is_skb_tx_device_offloaded(skb) ||
-+		    tls_skb_tx_device_bound(skb) ||
- 		    (proto != IPPROTO_TCP && proto != IPPROTO_UDP))
- 			txq = txq % pi->nqsets;
+ 	return uport->mctrl | uport->ops->get_mctrl(uport);
+@@ -1255,10 +1258,12 @@ static int uart_wait_modem_status(struct tty_struct *tty, struct uart_state *sta
+ 		goto out_deref;
+ 	}
  
-diff --git a/include/net/tls.h b/include/net/tls.h
-index 1df534117b2d..4b4b8d10abe7 100644
---- a/include/net/tls.h
-+++ b/include/net/tls.h
-@@ -358,7 +358,7 @@ struct sk_buff *
- tls_validate_xmit_skb_sw(struct sock *sk, struct net_device *dev,
- 			 struct sk_buff *skb);
++	pm_runtime_get_sync(uport->dev);
+ 	uart_port_lock_irq(uport);
+ 	memcpy(&cprev, &uport->icount, sizeof(struct uart_icount));
+ 	uart_enable_ms(uport);
+ 	uart_port_unlock_irq(uport);
++	pm_runtime_put_autosuspend(uport->dev);
  
--static inline bool tls_is_skb_tx_device_offloaded(const struct sk_buff *skb)
-+static inline bool tls_skb_tx_device_bound(const struct sk_buff *skb)
- {
- #ifdef CONFIG_TLS_DEVICE
- 	struct sock *sk = skb->sk;
-@@ -371,6 +371,11 @@ static inline bool tls_is_skb_tx_device_offloaded(const struct sk_buff *skb)
- #endif
+ 	mutex_unlock(&port->mutex);
+ 
+@@ -1521,6 +1526,7 @@ static int uart_set_rs485_config(struct tty_struct *tty, struct uart_port *port,
+ 	uart_set_rs485_termination(port, &rs485);
+ 	uart_set_rs485_rx_during_tx(port, &rs485);
+ 
++	guard(pm_runtime_active_auto)(port->dev);
+ 	scoped_guard(uart_port_lock_irqsave, port) {
+ 		ret = port->rs485_config(port, &tty->termios, &rs485);
+ 		if (!ret) {
+@@ -1680,6 +1686,7 @@ static void uart_set_ldisc(struct tty_struct *tty)
+ 	if (!uport || tty_io_error(tty))
+ 		return;
+ 
++	guard(pm_runtime_active_auto)(uport->dev);
+ 	if (uport->ops->set_ldisc)
+ 		uport->ops->set_ldisc(uport, &tty->termios);
  }
+@@ -1777,6 +1784,7 @@ static void uart_tty_port_shutdown(struct tty_port *port)
+ 	if (WARN(!uport, "detached port still initialized!\n"))
+ 		return;
  
-+static inline bool tls_is_skb_tx_device_offloaded(const struct sk_buff *skb)
-+{
-+	return tls_skb_tx_device_bound(skb) && skb_is_decrypted(skb);
-+}
-+
- static inline struct tls_context *tls_get_ctx(const struct sock *sk)
- {
- 	const struct inet_connection_sock *icsk = inet_csk(sk);
-diff --git a/net/tls/tls_device.c b/net/tls/tls_device.c
-index 8f0287c591a7..7a5d9e7337b6 100644
---- a/net/tls/tls_device.c
-+++ b/net/tls/tls_device.c
-@@ -1197,8 +1197,8 @@ int tls_set_device_offload(struct sock *sk)
- 	WRITE_ONCE(ctx->tx_conf, TLS_HW);
- 	tls_device_attach(ctx, sk, netdev);
- 	/* following this assignment tls_is_skb_tx_device_offloaded
--	 * will return true and the context might be accessed
--	 * by the netdev's xmit function.
-+	 * will return true for skbs marked decrypted, and the context
-+	 * might be accessed by the netdev's xmit function.
- 	 */
- 	smp_store_release(&sk->sk_validate_xmit_skb, tls_validate_xmit_skb);
- 	up_read(&device_offload_lock);
++	guard(pm_runtime_active_auto)(uport->dev);
+ 	scoped_guard(uart_port_lock_irq, uport)
+ 		uport->ops->stop_rx(uport);
+ 
+@@ -2078,6 +2086,7 @@ static void uart_line_info(struct seq_file *m, struct uart_state *state)
+ 		pm_state = state->pm_state;
+ 		if (pm_state != UART_PM_STATE_ON)
+ 			uart_change_pm(state, UART_PM_STATE_ON);
++		guard(pm_runtime_active_auto)(uport->dev);
+ 		scoped_guard(uart_port_lock_irq, uport)
+ 			status = uport->ops->get_mctrl(uport);
+ 		if (pm_state != UART_PM_STATE_ON)
+@@ -2422,6 +2431,7 @@ int uart_suspend_port(struct uart_driver *drv, struct uart_port *uport)
+ 		tty_port_set_suspended(port, true);
+ 		tty_port_set_initialized(port, false);
+ 
++		guard(pm_runtime_active_auto)(uport->dev);
+ 		scoped_guard(uart_port_lock_irq, uport) {
+ 			ops->stop_tx(uport);
+ 			if (!(uport->rs485.flags & SER_RS485_ENABLED))
+
+base-commit: c8b3ebc879ac946457c9c316eec02c249f79c07d
 -- 
-2.50.1
+2.56.1
 
