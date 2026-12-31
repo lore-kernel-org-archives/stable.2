@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798681907;
-	b=JcruZN/3C0/zdlc4Mxv57c9aUts3C4sK8Gtb+MrLyToH5GLHFlULa6d7BhrQWkObDZrp
-	 vTXg3k+bF2Wbe9NkIe7i0T1R//qoGDZMcG7DxRklNaMnf4VULCp8evFtA2WboeF4UIWsH
-	 fLsDMVKWVYDq/sapPAMVYEZuHBegt614idAFsJX56kYax8NS/rdouHM23FS9gmiI1uo+3
-	 Aiql/V9I0XbXgrgPwxdma8yeIISnHWAzF+gtu9VAG+ePJT8mZQ2ZjSOvu0jwIVnh4AELg
-	 WboHPnt4GJ5lgBG9RM7lDXdYNSfYPxZQzLxx4zsWQxoVZ6ueuzPGOiWaI1tjO9HJPgQ==
+	t=1798681908;
+	b=3UZB6n/EoGhPaAVBQiUZmxu8OmHAjfpxiT9fkLy2HbTiUzJJhfsQ8b9nfxp7VHQJs/RK
+	 rU0pIUyARkrNxBrykJcNWu8Nx/Zpkmd2zmWiU3BDH0nxKuUeusVEseGtDp0jG6o/0tP+H
+	 ENsoJubsTo5d4dkZvuptBg3VcxKbD+KQCFk85JaEG0OZflPvDust0FM9NADA+8Aqz83W6
+	 /JeQbhGjwhoHRhoT7gNBDG8Zetyd07Krq5Wiw2+EqyXR2NthwBUcPT0/to5MLnbD6rMqa
+	 0TTk1SWuP6JY3TfZnYedafmPWuPrw9IBxHxCUTA06oVciOmcqHn28WvNisjySJ1ls6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798681907;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798681908;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=Feh0g0D778QE/Xj0zCb08cJlkDzi05KFqyz4Uu/MMaU=;
-	b=SXlhWIiYF2mTYdP58jcAEgNuPYwdhbGE0/6WjZ/4lzKArWNmtbvYayvuDYcZVEX4TXm1
-	 09flyTd8Q2peiYrthGVZuNDUqYazOViqwjgFy+NrsKy1ZAw56huhZjotT8j/te8TAuOkl
-	 lFaoo1X8jitPWrXSSpO6/51/7CuEBR0zXwVNtOYrLnhQGyvZFX3xpUwtEU/eD85z35zuk
-	 CBGHCVSwPPkx2sWkik/kJi9RIcYs7hhyszmtzejBDiiignw6TdMcVKgS0JKiDLmfmRqpj
-	 Tczvo6RZvTViOoCPm433NCJnflov9LaXjTRoVKezNS8lFN9N1H88g0MunOofHIZCT7w==
+	bh=4cqDVkDq0ex+OsgIdWHE5qQdr5Vw1r8OEuTKZhb19hQ=;
+	b=mh4bXOV0ji8ZrgeIhR6NzhkSt1u2c5me4L0s8RKmCbz/A746d+UXpK4gIrAOZU0GdsKX
+	 jvjObPtvCqdkweIEmyAo5PsqmdFafnyQaclxaLb39yxWh11NbhUjGb4wiaArNLBl8Vj4z
+	 eDrzATFglfYaSOsdkX/NEUY8RQFeJQ4GtXGeYRplVkOrTLHpYCG4XIH/CHL4rLolYTFon
+	 21hsz3boEesYMwzmwAxb65rh6gpCWuNE6xampRXTiDI29V6HAmQE+HwMvT4hmTCGADglv
+	 rUh+HYeNsDkwHGknXNPFIAGMJe0aGFL4dSW880UVIwSNLTipsXkjEMfN7ka62ycO2nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OSLtV8Vq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RlzzHZIH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 303AA606A31F;
-	Thu, 31 Dec 2026 01:51:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FC1E606A683;
+	Thu, 31 Dec 2026 01:51:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OSLtV8Vq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AA471F000DA;
-	Thu, 31 Dec 2026 01:51:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RlzzHZIH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B7ED1F000DA;
+	Thu, 31 Dec 2026 01:51:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798681906;
-	bh=Feh0g0D778QE/Xj0zCb08cJlkDzi05KFqyz4Uu/MMaU=;
+	s=k20260515; t=1798681908;
+	bh=4cqDVkDq0ex+OsgIdWHE5qQdr5Vw1r8OEuTKZhb19hQ=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=OSLtV8Vq7Ga8wtaRXJeKJUmtWm8aUQiVJPPCEqpRhxxRZNyJcJVe6IFK73kPE9Txe
-	 nANyhf6pfUEKeAghSnKQGXhy8O5v7Pg5aR6mH6RahcBSMSXcIi7SQyHojFDh+gpbEz
-	 PFpjNbiSgBZA5Sritrfm+DyNd3pGxX1dHXqTH84ZTMqR3w3MFhKHSVauFChvJyOu55
-	 +B3nXpW4spIYCzQDAq9kY0O6+NUMDCU8k4+SsvH+oJBBjH5sRIgwRiobXPkJGZZdNo
-	 Jgi6wFYZc8hQDBuAwtiycJ7zo8SF/3ih7XhpjgTRzzb0XdP6NDAILAe1bUtQOSVtKe
-	 YKDj35jKcHQ1w==
-Subject:
- Re: [PATCH net 1/2] inet: frags: fix use-after-free of sockets in reassembly
+	b=RlzzHZIHNGm+pcARlYQHcDnNNCU200DPyvlWEQsTn8c4njNSo035W6vYqsmdfUc8M
+	 4TRgrw3mWQ9Nz5zd9odL3oyNtHBQNrYq+WW9AhgsXoSC16Y/KQ0+K9DA1Td9PqfQeF
+	 GCZaKUBfwprY6D9saCKVGz47fMzAADAbhICGBlKcPbcsJLQ+q62a9bT5v2aUITJODe
+	 dG1HTxTOa6y3F/h9XZM5/abgWvZXhQS4BGdHyq16cKI0AGg2Bxw70du9MnHpz04noE
+	 4yNOoge/e1xe0xnxBiqBmOrS7jYF0/tjgi+vQpUgIR9tD9mYvA6VV8OqwaNBChl+Xk
+	 W8KcUgVKoeESw==
+Subject: Re: [PATCH net 2/2] ip: fix use-after-free of sockets when
+ fragmenting a frag_list
 From: netdev-bot+sashiko@kernel.org
 To: sbfmt06@gmail.com
 Cc: edumazet@kernel.org, dsahern@kernel.org, idosch@nvidia.com,
  davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
  horms@kernel.org, fw@strlen.de, magnus.karlsson@intel.com,
  netdev@vger.kernel.org, stable@vger.kernel.org
-Date: Thu, 31 Dec 2026 01:51:45 +0000
-Message-ID: <179868190565.2435140.7041151803089843969@kernel.org>
-In-Reply-To: <20261229015145.221-2-sbfmt06@gmail.com>
-References: <20261229015145.221-2-sbfmt06@gmail.com>
-X-sashiko-severity: Medium
+Date: Thu, 31 Dec 2026 01:51:46 +0000
+Message-ID: <179868190690.2435140.12858016119012536712@kernel.org>
+In-Reply-To: <20261229015145.221-3-sbfmt06@gmail.com>
+References: <20261229015145.221-3-sbfmt06@gmail.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
@@ -65,102 +65,125 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+- [Low] The patch is tagged Cc: stable, and the only 6.18 backport
+  difference the commit message names is that is_skb_wmem() still lives…
 
-- [Medium] In inet_frag_reasm_prepare() (net/ipv4/inet_fragment.c), the
-  new sock_efree() conversion runs refcount_add(skb->truesize,…
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but the vrf IPv4
+  transmit path can leak stale kernel memory through ip_do_fragment().
 
 --
 
-inet: frags: fix use-after-free of sockets in reassembly
+ip: fix use-after-free of sockets when fragmenting a frag_list
 
-This commit changes how inet_frag_reasm_prepare() treats the socket of the
-fragment that completes a packet. An skb with sock_efree() is charged to its
-socket again and switched to sock_wfree(), and an skb with any other
-destructor unknown to is_skb_wmem() is orphaned. This addresses
-use-after-free reports seen with AF_XDP copy mode through veth and with netem
-combined with a vrf.
+This commit makes ip_do_fragment() and ip6_fragment() take the slow path for
+frag_list skbs whose truesize is not charged to the socket, for example after
+skb_orphan_partial() in netem. The fast path sets sock_wfree() on each
+fragment, which could drop the last socket reference too early and lead to a
+use-after-free.
 
-> diff --git a/net/ipv4/inet_fragment.c b/net/ipv4/inet_fragment.c
-> index f809ba8b5f7d2..afe71b940ead8 100644
-> --- a/net/ipv4/inet_fragment.c
-> +++ b/net/ipv4/inet_fragment.c
-> @@ -571,6 +571,16 @@ void *inet_frag_reasm_prepare(struct inet_frag_queue *q, struct sk_buff *skb,
->  	struct sock *sk = skb->sk;
->  	int delta;
+> The bug was found, and this fix and changelog were written, with the help
+> of an AI assistant (Claude). It was tested in QEMU on x86-64, on mainline
+> and 6.18.71. There, is_skb_wmem() is still in net/core/sock_destructor.h.
+
+[Severity: Low]
+Is the header location the only difference that matters for the 6.18
+backport?
+
+The new call in net/ipv6/ip6_output.c:ip6_fragment():
+
+	if (skb->sk && !is_skb_wmem(skb))
+		goto slow_path;
+
+makes that object reference all three destructors used by the inline helper:
+
+	return skb->destructor == sock_wfree ||
+	       (IS_ENABLED(CONFIG_INET) && skb->destructor == __sock_wfree) ||
+	       (IS_ENABLED(CONFIG_INET) && skb->destructor == tcp_wfree);
+
+In v6.18, __sock_wfree() and tcp_wfree() are not exported to modules, and
+IPV6 is still tristate. With CONFIG_IPV6=m, would a backport that only adds
+the sock_destructor.h include fail at modpost with both symbols undefined in
+ipv6.ko?
+
+The exports were added by commit f0de88303d5e ("net: make is_skb_wmem()
+available to modules"), which the commit message does not mention. This was
+checked against v6.18 and not 6.18.71, so it would not apply if the exports
+were added separately in between. Mainline is not affected.
+
+Was the 6.18.71 test done with CONFIG_IPV6=m? Could the commit message name
+f0de88303d5e or its two exports as a stable prerequisite, or could the stable
+version test only exported destructors such as sock_wfree or sock_efree?
+
+> diff --git a/net/ipv4/ip_output.c b/net/ipv4/ip_output.c
+> index cc192ced800a5..89fca30fd588d 100644
+> --- a/net/ipv4/ip_output.c
+> +++ b/net/ipv4/ip_output.c
+> @@ -826,6 +826,10 @@ int ip_do_fragment(struct net *net, struct sock *sk, struct sk_buff *skb,
+>  		struct sk_buff *frag, *frag2;
+>  		unsigned int first_len = skb_pagelen(skb);
 >  
-> +	if (sk && skb->destructor == sock_efree) {
-> +		/* skb_orphan_partial() left a reference without a charge.
-> +		 * Charge skb again, so that the code below keeps sk alive and
-> +		 * ip_do_fragment() can use sock_wfree() for the fragments.
-> +		 */
-> +		refcount_add(skb->truesize, &sk->sk_wmem_alloc);
-
-[Severity: Medium]
-Can this refcount_add() saturate sk->sk_wmem_alloc and leak the socket?
-
-The charge for skb->truesize is added in inet_frag_reasm_prepare() without a
-limit, before inet_frag_wmem_reserve() gets to check one:
-
-net/ipv4/inet_fragment.c:inet_frag_wmem_reserve() {
-    ...
-	do {
-		if (old <= 0 || (u64)old + charge > limit)
-			return false;
-	} while (!atomic_try_cmpxchg(&sk->sk_wmem_alloc.refs, &old,
-				     old + charge));
-    ...
-}
-
-This would need sk_wmem_alloc to already be above INT_MAX - skb->truesize, so
-ordinary sockets should be bounded well below that by sk_sndbuf. A tun socket
-has a much larger limit, though:
-
-drivers/net/tun.c:tun_chr_open() {
-    ...
-	tfile->sk.sk_sndbuf = INT_MAX;
-    ...
-}
-
-If such a socket has almost 2 GiB of sock_wfree() charged skbs in flight, for
-example in a slow qdisc, and another of its skbs went through netem and
-completes a fragment queue with sock_efree(), the addition overflows:
-
-include/linux/refcount.h:__refcount_add() {
-    ...
-	else if (unlikely(old < 0 || old + i < 0))
-		refcount_warn_saturate(r, REFCOUNT_ADD_OVF);
-}
-
-inet_frag_wmem_reserve() then returns false, but freeing the skb later can't
-undo the saturation, so the socket would never be freed.
-
-A tun socket in this state may already be able to saturate the counter through
-the unconditional add in skb_set_owner_w(), so this looks like a second site
-for an existing exposure. However, the comment above inet_frag_wmem_reserve()
-gives tun and saturation as the reason for the bounded reservation, and the
-new code bypasses it for skb->truesize.
-
-Would it work to reserve the whole q->truesize with inet_frag_wmem_reserve()
-in the sock_efree() case, and only replace the destructor and call sock_put()
-once that has succeeded?
-
-> +		skb->destructor = sock_wfree;
-> +		sock_put(sk);
-> +	}
+> +		/* sock_wfree() below needs a truesize that is charged to sk */
+> +		if (skb->sk && !is_skb_wmem(skb))
+> +			goto slow_path;
 > +
->  	if (sk && is_skb_wmem(skb)) {
->  		/* skb->truesize is already charged to sk, and is part of
->  		 * q->truesize. inet_frag_reasm_finish() settles the charge.
+
+[Severity: High]
+This is a pre-existing issue and was not introduced by this patch, but can
+the slow path of ip_do_fragment() leak stale kernel memory for IPv4 packets
+sent through a vrf?
+
+drivers/net/vrf.c:vrf_process_v4_outbound() only makes the base IPv4 header
+linear, and it does not validate ip4h->ihl:
+
+	if (!pskb_may_pull(skb, ETH_HLEN + sizeof(struct iphdr)))
+		goto err;
+
+	ip4h = ip_hdr(skb);
+
+The skb then reaches net/ipv4/ip_output.c:ip_do_fragment() through:
+
+vrf_process_v4_outbound()
+  vrf_ip_local_out()
+    dst_output()
+      ip_output()
+        ...
+          ip_do_fragment()
+
+There, the header length is taken from ihl and compared only with the mtu:
+
+	hlen = iph->ihl * 4;
+	...
+	if (mtu < hlen + 8) {
+
+ip_frag_next() later copies that many bytes from skb->data, without checking
+that they are in the linear area:
+
+	skb_copy_from_linear_data(skb, skb_network_header(skb2), state->hlen);
+
+Consider an AF_PACKET SOCK_RAW packet larger than a page, with ihl = 15 and
+DF clear, sent through a vrf whose egress device has a smaller mtu.
+
+packet_snd() makes only hard_header_len bytes linear by default, so after the
+pull in vrf_process_v4_outbound() and the removal of the Ethernet header,
+20 linear bytes remain. ip_frag_next() copies 60.
+
+Would each transmitted fragment then carry 40 bytes from beyond skb->tail in
+its IP options area? This was found by reading the code and has not been
+reproduced.
+
+Could vrf_process_v4_outbound() reject ihl < 5 and pull ihl * 4 bytes,
+re-reading ip4h after the pull?
+
+>  		if (first_len - hlen > mtu ||
+>  		    ((first_len - hlen) & 7) ||
+>  		    ip_is_fragment(iph) ||
 
 [ ... ]
 
