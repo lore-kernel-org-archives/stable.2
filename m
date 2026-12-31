@@ -1,59 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798751565;
-	b=lHvzVhcQXux5eFQ7vhsrTcD+zsYl6SnEgqw4PDodV7rvJQYXGB7K6C9bfANiwfmA3LUX
-	 waICrEObU/tSdVVbcrsQBISL4t1yN0zOPVc6YYhTJZ15wpqdm4zzbz1RlJrbGZWyT/f89
-	 8ifYmIuhcwzG3yXDaEWrS5n2nnn05UwWZ6knsX1jcalj1iDYR/rF8ftbFKI5ZOFkHthK7
-	 0mKMYPqPPVvFGxW2jB6EH02hEGNItYTidSF2bnUJuvdDI0WtIHb8Z8O5J22fPaQcg1cfh
-	 ECz36KUrKal0zF5wmNhlHnFvH4gLDEu6DQmKfffwZS7nkTa5ZysO8hhSiu5gLHJtBgw==
+	t=1798751879;
+	b=LukAzh+4T3thtisBDdTQSwzn7CcCvi53nHXaaB62wr07jGlzaK6ctarc2ncFr390GSlN
+	 FsRfdk0W+eiNfo0jhqg44FQwk3a3A7e8F+ZuqXSEc7ZKpMRxgUkm8oxjIp2zaRjqrEErF
+	 94n4NjgbQItpn20eocyUPWvkMkSmc0qsXMPJNC7JTcqHpjWg3HP8A1UVrj3Te32JuoPkC
+	 47634yPWX9Pt3Gr7KNd4jkReMhr4DLZw7ltPtYZgR2XBQkr4gw2XmSCJYBje6Q4Os7gWV
+	 NhJemQBT/i4JM8ghW0M18ORR/gz3nx68DRoDV9pGQZp0c5okfObjIc25iVKJ297qBqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798751565;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=RewyVPE+J+i/4kY0H/hPXuCvF8WhxWNB6D+DSCQIIac=;
-	b=qjBlTwg7J6HfYDs2RSvZpEtgDVSgXvovClpmomkiEj7nTjPKT9Of7gLSmOnhZEz7UI+t
-	 K7dbEEAATNTeytGJN97U5YyXFBIl5OEu/5k6eVyqg+/1wnTXm7LP9Me3JwSVX+cHwgyXP
-	 3OaEVZlhLsZVhvpOanxSMIXz9Zol0DBoj0Gh2qtGm4mHUFuu3FzrlcfdOVimi6DMZjVlA
-	 gmOMwKhdYwvTK1h6OiLnEeBVj4CJ4jN5Ss7fn5wKnxFMjD36gW7rpDgOmC20KqE0EPeCb
-	 SjMwu9s0UBtsO+Q7q8LooJQHMdmdfgPIcJupVxJe186XGYN5qmkFaQ3Esm6THzsi23Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798751879;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=2wJ1g5WyFO6Nav6RHI33jl4v/2NrL0SogK8GusZPAgc=;
+	b=3fV+CiqHqeqEiK1nnneWkiIt56vgXkNwVpcSqGir3Kx0MHBlkwOB0N5ZrtzkmJqthICg
+	 JWCmmmg4HWb6NteY9rA0wvjCrCJYeDBcZ2ixXR6i9O3DnCOvSviMpZZrTX83eleUE7qMN
+	 AouQQlaN6caJ8mqYYGFsMjbe7cN1Tzp8Acs35/6RgYufiWyRlpnmr/ojNkXynWTqYG2hj
+	 ph9tGm0JTQa2p5Nn+HqirC0cyXGIMmf5cauoMM7hehM+GOyECnfqjKiPtc/IFGZjBVV7L
+	 w/IYSu284aemMPDk9B/1JGzm46oo0IdhTf/K5BjJMdKpjb6ONpfbREsI0dz60Brurwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="NoS8Nqs/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B9i0u5hQ;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41AC9606A685;
-	Thu, 31 Dec 2026 21:12:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D211A606A31F
+	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 21:17:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D211A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NoS8Nqs/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FE9B1F000D0;
-	Thu, 31 Dec 2026 21:12:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798751565;
-	bh=RewyVPE+J+i/4kY0H/hPXuCvF8WhxWNB6D+DSCQIIac=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NoS8Nqs/obao1teGz+Q8JXTO6va5RTONiUUqI2V0wcPXlmWiimOg/pX+Ecx/AUZME
-	 LPZVo6o8Y+48o0P8+MpYhR7szDUnOEFPYCSVeZFKUIBOAtFaSnIgbqHaauB4Ll87v2
-	 4nWQH4oERMJaHnQ08s9drjFS5x9RD95nrorZIfJvpvhFbWeUIIuZog0Ez767YRPTYK
-	 JNTMo71ifNVaB311O82FlsnniAsRmOdnhdpWnjaKcv62sqODdNROh48hd/oJ5Kk//B
-	 bzj6la1GM3F+tqPdpkPZF1mDzKSuVJ31510k6yT19d9oeq9sZJuK+1NIb+uqvwK1nO
-	 +86mfG1NGTxKg==
-From: Sasha Levin <sashal@kernel.org>
-To: Sebastian Reichel <sre@kernel.org>
-Cc: Dmitry Baryshkov <lumag@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Ard Biesheuvel <ardb@kernel.org>,
-	linux-pm@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	Sasha Levin <sashal@kernel.org>,
-	stable@vger.kernel.org
-Subject: [PATCH 2/4] power: supply: lenovo_yoga_c630_battery: fix oops when the probe fails
-Date: Thu, 31 Dec 2026 16:12:38 -0500
-Message-ID: <20261231211241.900903-3-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261231211241.900903-1-sashal@kernel.org>
-References: <20261231211241.900903-1-sashal@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B9i0u5hQ
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4f152bd44b5so4336083f8f.1
+        for <stable@vger.kernel.org>; Thu, 31 Dec 2026 13:17:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798751877; x=1799356677; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2wJ1g5WyFO6Nav6RHI33jl4v/2NrL0SogK8GusZPAgc=;
+        b=B9i0u5hQVfjOrRR9Hw0a7BdvS9ePiILgu5WiZyrrWdK01jUGJlVKNYv0RVqTNHmigU
+         FCBrY4OevPmwuOYpIeqFxVLLIyz/5mf8/MJnNSvxrCo3edV1ArjniBmLmDbqf3ow6EQh
+         pAG8BW11z8xMS6WxaLMPezKnlRvU5ZTrGziUqBksaEhu0xZYkja9n/WrPtk7s2LI8B72
+         X1SUD+6TeMbd6/ysh2qAGcoxgrz9uvhYCoBhV+lTFMb8JtZ73kYuyfyu8x4J3Wb3X3lH
+         RJpHwP1qv7alFMIq5ss/zN2ECW9NChVEdl3YDqRlOnIpVXd2xgyWiWoyiKkWLm41PWrV
+         chRg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798751877; x=1799356677;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2wJ1g5WyFO6Nav6RHI33jl4v/2NrL0SogK8GusZPAgc=;
+        b=Mp0F5LdtXslWW3dkr/qs9I/W4yDZJ8ZGnzOfIzf08+A//5IRYModnjvN8/SltNfThk
+         180Ll2MirzOUbtid0caYBZZiVMZoiity+Rr46EgksS3I7fr2MKfEUwb67zaEAdSbsCN6
+         IBfHyp2VKSUITphI7JPgOymikXcgzQ3s5XBRGlGxUsxjqMnmTqcrOZG+PqIKcERcQQqG
+         5f7kvwFCt9CoERX6E7HA/mqy9k7+CDVRyQ8uWLZY7m/iwRt889D+Vj+i05iioyQWqblI
+         JSZyXEv89+AG2UT9M+hKStOMN6ak2p6o1m+Df2fNYSOXSccPLsN+gpHg3SayVf5uNoVV
+         ItLQ==
+X-Forwarded-Encrypted: i=1; AL+hErGVoIJM/e9u611eEi0102dy6BO3Tkn5xPj4QGa37NkR/7bXylX+S+zvLeA3KcDfxl9MZ0ekIdc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGrHRwi265l5UoHpClnK/TWts/Q9DkSD97H7h2zHSc/Y/sStEP/
+	ESIUYGIXrbK4r3nZoN+8gzg/pVmLb1t4Ur5gKU6xDAnEi9oNEwbZH83+vxWf
+X-Gm-Gg: AZFdTZd1a3pdmEHKpZRsHn7YmE26eFyDDK9R42dFPtDfdKhvZJ6HrTmkiTrmpLEv7bq
+	84ZPfOFlGYcStgbbZhxg8HzL2d/Ch5dROxerlZi6K7OKexBREo6mCOFy76TDsYBO5q7amvJtzwI
+	INYldyxoaj9602M9RjKnklNmDo41dfNE9bhdKIQL+Y5XW/1lKTIt5Jwl17W93WTgebZ6/Oszpg6
+	NYik68T7bbwD7lTa77/CgkPESgI2C5DmgCh72f257ZDPXacIZERGE+ZVXeDunZ4Jw3IuFzEKUTH
+	82obqNswTUyhOaFXvgUB1+vTi0iPFxa1ResAUiFc7ZzvtBevjqaBm4sWW/z+Hc/QEuK5vWVq4Tr
+	pjLcMPCHavs7OLRXXDJ+SZciYfJfyAQ72pnU4kHQ8ynSjlbpOTzS6JWCmiYXxkDtOn7yvSbNpmH
+	DDDrL6Z5o3T7WU4wPVGUtkrU4ivo8VQ6kF0hieFoHCYA7CpkPDh2d6xWqpJqoRiqtKjbkjFX7oo
+	RzR1pfDLZOskr6bv4owD5WdPEYVaGrpp6ripRlbZmI9vGH8ggLHlEjsjbSVZ3oUJKp5si7dKOkr
+	hE/lBHL43g8+68HKqcxr7Z/E+/ZJf3ntpLSe
+X-Received: by 2002:a05:6000:3104:b0:4f1:44bf:fa8e with SMTP id ffacd0b85a97d-4f144bffce3mr40924301f8f.18.1798751877096;
+        Thu, 31 Dec 2026 13:17:57 -0800 (PST)
+Received: from localhost.localdomain ([2001:41d0:303:db6b::])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efe6eb15bbsm72184570f8f.42.2026.12.31.13.17.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 13:17:56 -0800 (PST)
+From: Tristan Madani <tristmd@gmail.com>
+To: Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>
+Cc: Nuno Das Neves <nunodasneves@linux.microsoft.com>,
+	Mukesh Rathor <mrathor@linux.microsoft.com>,
+	Jinank Jain <jinankjain@microsoft.com>,
+	Stanislav Kinsburskii <skinsburskii@linux.microsoft.com>,
+	Muminul Islam <muislam@microsoft.com>,
+	Roman Kisel <romank@linux.microsoft.com>,
+	linux-hyperv@vger.kernel.org,
+	stable@vger.kernel.org,
+	Tristan Madani <tristan@talencesecurity.com>
+Subject: [PATCH] Drivers: hv: mshv: hold RCU read lock during port table entry copy
+Date: Thu, 31 Dec 2026 21:17:48 +0000
+Message-ID: <20261231211748.4133326-1-tristmd@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,51 +105,43 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-If the EC does not answer when the driver is probed, or if the battery
-supply cannot be registered, yoga_c630_psy_probe() jumps to
-err_unreg_bat and calls power_supply_unregister() for a supply that was
-not registered. ecbat->bat_psy is NULL in the first case and an error
-pointer in the second, so the probe oopses instead of failing. In a VM
-with an emulated EC that did not answer:
+From: Tristan Madani <tristan@talencesecurity.com>
 
-  BUG: KASAN: null-ptr-deref in power_supply_unregister+0x22/0x130
-  Write of size 4 at addr 000000000000061c by task (udev-worker)/177
-  Call Trace:
-   power_supply_unregister+0x22/0x130
-   yoga_c630_psy_probe+0x325/0x3f0 [lenovo_yoga_c630_battery]
-   really_probe+0x2ac/0x680
+mshv_portid_lookup() drops the RCU read lock before copying
+the looked-up entry. The entry can be freed via kfree_rcu()
+in mshv_portid_free() after the grace period, so a racing
+free and copy leads to a stale read of the port_table_info
+structure. The structure contains a function pointer that
+is later invoked in the doorbell interrupt handler.
 
-Return the error. There is nothing to undo at these two points: the
-adapter supply is device managed.
+Move rcu_read_unlock() after the copy to keep the entry
+protected for the entire lookup-and-copy operation.
 
-Found while analysing a report from slockdep, a static lock-order checker.
-
-Fixes: db9cc848128e ("power: supply: lenovo_yoga_c630_battery: add Lenovo C630 driver")
+Fixes: 621191d709b1 ("Drivers: hv: Introduce mshv_root module to expose /dev/mshv to VMMs")
 Cc: stable@vger.kernel.org
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Signed-off-by: Tristan Madani <tristan@talencesecurity.com>
 ---
- drivers/power/supply/lenovo_yoga_c630_battery.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/hv/mshv_portid_table.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/drivers/power/supply/lenovo_yoga_c630_battery.c b/drivers/power/supply/lenovo_yoga_c630_battery.c
-index 01d356bd538bd..7afc3d6e655ec 100644
---- a/drivers/power/supply/lenovo_yoga_c630_battery.c
-+++ b/drivers/power/supply/lenovo_yoga_c630_battery.c
-@@ -459,12 +459,12 @@ static int yoga_c630_psy_probe(struct auxiliary_device *adev,
- 	scoped_guard(mutex, &ecbat->lock) {
- 		ret = yoga_c630_psy_update_bat_info(ecbat);
- 		if (ret)
--			goto err_unreg_bat;
-+			return ret;
+diff --git a/drivers/hv/mshv_portid_table.c b/drivers/hv/mshv_portid_table.c
+index 0d632507ed214..1ccbafe7aa596 100644
+--- a/drivers/hv/mshv_portid_table.c
++++ b/drivers/hv/mshv_portid_table.c
+@@ -73,12 +73,11 @@ mshv_portid_lookup(int port_id, struct port_table_info *info)
+ 
+ 	rcu_read_lock();
+ 	_info = idr_find(&port_table_idr, port_id);
+-	rcu_read_unlock();
+-
+ 	if (_info) {
+ 		*info = *_info;
+ 		ret = 0;
  	}
++	rcu_read_unlock();
  
- 	ret = yoga_c630_psy_register_bat_psy(ecbat);
- 	if (ret)
--		goto err_unreg_bat;
-+		return ret;
- 
- 	ret = yoga_c630_ec_register_notify(ecbat->ec, &ecbat->nb);
- 	if (ret)
+ 	return ret;
+ }
 -- 
-2.53.0
+2.47.3
 
