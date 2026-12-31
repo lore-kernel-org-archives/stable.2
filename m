@@ -1,59 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.157
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798678628;
-	b=HfmQzAs5365YoNhXR0yhE788mIx1fIsTfPn3+oCE2iiVEvL5cLUS/l1sKs2nmAvUiRUp
-	 3NUnvwxSL7pz0a1845wURTFgQMt+llecX8KubnCNqEdd/P6wXHfxPldC1IRdn5Kjhf7ej
-	 Gd39GCryb5pOEL7rbatZQJ81aqtwWCErlTLHS4HaQpL2TMGbOeSwtUNiFvbZ69VTAr3jI
-	 R87d9QwFeug7vwVxHZh981QgJV857KPaxYx8n48gE7sopDdK45DqRF81Mz5cjj3OGe9Uh
-	 273q4W5TFwtKXQ/JnGryCJkSJP8RRI/d5vU0tchgkNuqGhyOoNezbJNFvfw5r9RnQXw==
+	t=1798678841;
+	b=AesRXi/xk9nZswX3a85JlCxhaaDkt027OtkxWSSh7/S0ARbtVA0W46M/kQnlaPpbrUOL
+	 +yk/+KjHZtfNsUuE7VSv9f5rkjYlJE7mp7j32sxZyNBp4mBa5qSFXxD5sUSFk7BU92BI6
+	 Aa52PgVtdcBx90s1MoXNI0kYLcgt5gT1+M8UUzUxLhEjuYJ3WZRQjOBAgz6dP47kj6x35
+	 eKryriJC5aDQcWpHpjGQ++1nHJFKsMt48A2NAnxioTxCMPBujFcYcEygssp+cUa8S/vFU
+	 2ZBiI4y5olIrV9RFE9IxJ4NOsOWoa5Bp8VMqBVFBqvIadaDNrgwkYL3SxyZqR/V6xNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798678628;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=hA4IOmm5uXPIyyCSVTXXNMI3TaWCLIKK2MuVig+Xnrk=;
-	b=dfKJOHVu1EKfB4WBhQZPOvHI8k9PbTFFvX2Zl5If3+Ooo4TSSipMWnr315a618C9nYQ9
-	 k6QyP9LWmWD/LKZ3fgTxK5PIEfuTperOFmE2BFdlTWSL6niygc84zxBfUsn0HyCg0wdKn
-	 iJRcOdeIuYDxxR+B8OeRhtP65jYrwNDzEaNo+ErpP7CdXLUZUbMMYuzC3hV9Wx7az/1hc
-	 5B1rElcRwH2BQvG7WxBx+nX6PIqLUQ+BXGJhLzRF2S3F6vPKmCDZ7WexOeJJZsFOBT64w
-	 NCKAUAkaVqskNVA3KoNgRrwfGvyOEQMcZmWxzUpFRXTln5jh8q1R5cUDXrD/pktTxiw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798678841;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
+	 X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:
+	 From:To:cc:Subject:In-Reply-To:Message-ID:References:MIME-Version:
+	 Content-Type;
+	bh=UiE7YEwPLlPsxVtfLPu3C+Nck8f8dhyU9tYxUjQ4tII=;
+	b=SonKMioBv6SAwRdeNlp1ssR8CQcJysJDt5zxU0A6gpe0FhPK+bIszn4gzJhWRqV3Rv3E
+	 P1rAdz0GxagnHPMTEhCQoejxLUnuAcTxCYMRX3drlsaVeVNzOzyleehjBDLvegjloY0ux
+	 ElUL+bSEQx0lvBpDS7hUGiDc5j15+p3xb+jXbyybaZh0rA8hK3HYE9/01v9GuYbHUbgO4
+	 i5xsxP2ovMhTbkdRaHtAsAvajbIzH+c5cxGe9koB4Hu/bXhUJy0nmEi2sWikMY/HDNLts
+	 zMVnlWD8890dAon0KZ9ZYgIQYkNCodz+ARNXBTfQ26bbBa4ijS+rDNtU9R68MAsiodw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iFV6Zn3w;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=fail header.from=linux-m68k.org;
+	spf=none smtp.mailfrom=linux-m68k.org;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=2N6peizA;
+	arc=none smtp.remote-ip=103.168.172.157
+Received: from fhigh-a6-smtp.messagingengine.com (fhigh-a6-smtp.messagingengine.com [103.168.172.157])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E658606A31F;
-	Thu, 31 Dec 2026 00:57:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AF2D606A31F;
+	Thu, 31 Dec 2026 01:00:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AF2D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iFV6Zn3w
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43E0F1F000DA;
-	Thu, 31 Dec 2026 00:57:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798678627;
-	bh=hA4IOmm5uXPIyyCSVTXXNMI3TaWCLIKK2MuVig+Xnrk=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=iFV6Zn3wkhGif9WieoglgQwP3Od2YGjLmOgz7UM9mG2F5WjHnbK2FyLf5h/COTik7
-	 TSsYUkvZrBBV4JN1kSIbU/q5U0kYirkMKcXStK3kKNKZtEFwnS8Wa/ua9j/QhbwfkR
-	 3rGnFRynfS+WD5J0uxvKoDdBgjkR2vmokBncjTI51bimsq7d9e9D4cU7SpCH7f+XtG
-	 rC2g60sbhcbfqSoGk0UztTrbuOImj7jyAdtReEJWx0CUGj2DjeNrLVzrop5ajatDsm
-	 sRTlxbQJDSUC+eYWYaivomL1RIa+g+jibrmWsUKsT3KWjLYdYAZXp9b+UQVjsyOfY1
-	 AN+0jccflQH1g==
-Subject: Re: [PATCH net] net/sched: act_ife: update the network header when
- encoding at ingress
-From: netdev-bot+sashiko@kernel.org
-To: sbfmt06@gmail.com
-Cc: jhs@mojatatu.com, jiri@resnulli.us, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, netdev@vger.kernel.org, stable@vger.kernel.org
-Date: Thu, 31 Dec 2026 00:57:06 +0000
-Message-ID: <179867862679.2435140.2888832916133938441@kernel.org>
-In-Reply-To: <20261228125539.1483-1-sbfmt06@gmail.com>
-References: <20261228125539.1483-1-sbfmt06@gmail.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=2N6peizA
+Received: from phl-compute-08.internal (phl-compute-08.internal [10.202.2.48])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 88A9F14001A3;
+	Wed, 30 Dec 2026 20:00:39 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-08.internal (MEProxy); Wed, 30 Dec 2026 20:00:39 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1798678839; x=1798765239; bh=UiE7YEwPLlPsxVtfLPu3C+Nck8f8dhyU9tY
+	xUjQ4tII=; b=2N6peizA3smvN5gOhaLiOzXACngWQo6xUJR0v24aFH7UUL/jsKc
+	NFN7gyPtk8mJKuJORwOoR9vhhtV/rs7AqFs2IRFAeDkhwotqhTRhTsUIeDqJ9bcv
+	oFHRCNJzPWhyat2hFkvfzw7HlQSqPkM+7taq24EN6cop/b+vkOnvrCzxAuB0OA0u
+	bWLxz+7jAlbV0YRqcGdcu5lAdyWdmSpb2NP1A8i/dFpo7/Jn7kFgNIhWnJjTdjoQ
+	1lqyapvUQpctfPqFw+4SL5/htib0SU/ggvwbcWhKTG16Ng4q1pfR2X4A4cnp8eiq
+	wVdojy7TdQyAgxTg2YS9o8wDGod5LgQHPQQ==
+X-ME-Sender: <xms:N6k1a37dZ6gir952o_iXrEk9539tuUjmRrCpN5Fpd_kvx2gAXE4uFA>
+    <xme:N6k1a4vtkTbSmgwwbUaUlmZl4XQjRpigFY_pQpbh2_3ielDKHfMnpDR4F_j9hT1Im
+    k74fIQfJV6Dv7tdFfljUiH5_fGt9wLiG3KwtvNpovlK3gklo-mWBGuFzQ>
+X-ME-Received: <xmr:N6k1a50_AqbnOQp18yKUeG1rPAKSZSXPHhDUhekjr1x6WcMFBlBBguxE9qIbNnEsvALqTfJkIuCzD3C8Nzi4_VfPSZFwm9tr6Y8>
+X-ME-Proxy-Cause: dmFkZTG0I0lEpRT1K2VERK7soFJ/+cYtGsSU+mZw/NE20q5JBeDeO081PlgLRAVEsoJzl6
+    X1NwK5G9X5+zXeuftWSA/GiY1d0ATiUouiypJxmfjmPKoTcW2uTZ3eiNI/sihI4S2wLgKu
+    GT+q1Gk98qRUOdCJVIUtrnTYVyvUV3c90wIve1W7G5I5byG1FJc1yRtF9v3/xWBwSIcB15
+    UCYS++7qSuOZ0tTxB88AVOArZzhHeolZKAmp9Qikelys8RXRik+goO65SVNcLXlz82nkVy
+    xoa0IQA+Mw2n5NfwCp0/F3HhRblIrtiI+jSABViWdyJG3+BFut3NxS4qF6UQLMTiZQGPda
+    oRg9aUCLMciJFRmwdK2vux9P7/hUPKzsPOlegezhHYCGbfHhDoAjeA2YJQvn9OptNSn61m
+    eHF5KpdLKRxWb012BxOf3Nf4ifDn2kOd6MUCaqMtS6Gw99glur1aHD7catoFTp0mQgmqwX
+    mPcsSp6pg/DYYH3iNOsVZ9Iwaeg3rTS7L8mpdjGfyTjU+hLN1hXT/4lumau6G1YHfZrwQ8
+    Lo0NYEA44/Li2Ra6uRvDBXYbdTJIF25u5st/7IfQuZvSLTN0GthrjWm6Nom0f+HqjoJjHH
+    Oh1WXPx0C/vynm+LOmAamEGNiobSJXbPstzRPiZ4vfCi2QpNLDbPJJ7E5bQg
+X-ME-Proxy: <xmx:N6k1axphhrGP2PDfRfD8wcdNMAIzRzFHfvSkm_FI4CMDoExkc_G6Aw>
+    <xmx:N6k1a5JK96ckvaR1jk7U4hexealnZBWIoyTdPpsaXcx2Sg5ewfGgew>
+    <xmx:N6k1a9S94DYszcG-5enKbNke6kilD5Wb78PQkfPuBK26RqesBIcKFQ>
+    <xmx:N6k1axNZRum3VUV9l8wDTZq7rSHi1LrKzn69r3IniYJ7Ox5iXY06qw>
+    <xmx:N6k1azpSlCP9IW8VFq_rY8dUv6xk2tXhy6ICmzSz9-DrGyCzLaLumXXI>
+Feedback-ID: i58a146ae:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
+ 30 Dec 2026 20:00:37 -0500 (EST)
+Date: Thu, 31 Dec 2026 12:00:38 +1100 (AEDT)
+From: Finn Thain <fthain@linux-m68k.org>
+To: Yuansheng Yang <0xbeac@gmail.com>
+cc: Andrew Lunn <andrew+netdev@lunn.ch>, 
+    "David S. Miller" <davem@davemloft.net>, 
+    Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
+    Paolo Abeni <pabeni@redhat.com>, Geert Uytterhoeven <geert@linux-m68k.org>, 
+    netdev@vger.kernel.org, linux-m68k@lists.linux-m68k.org, 
+    linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH net v2] net: macmace: free IRQs and DMA rings in
+ mace_close()
+In-Reply-To: <20261230071235.1412991-1-0xbeac@gmail.com>
+Message-ID: <a365e915-a94c-bc1b-ce3d-bb627713b25d@linux-m68k.org>
+References: <20261230071235.1412991-1-0xbeac@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,209 +96,63 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
 
-Critical: 0 · High: 2 · Medium: 0 · Low: 1 (1)
+On Wed, 30 Dec 2026, Yuansheng Yang wrote:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+> mace_open() requests dev->irq and mp->dma_intr and allocates mp->tx_ring
+> and mp->rx_ring via dma_alloc_coherent(), but mace_close() does not free
+> them. Instead, mac_mace_device_remove() unconditionally calls free_irq()
+> and dma_free_coherent() for both rings.
+> 
+> Removing a device that was never opened frees unrequested IRQs and NULL
+> DMA buffers. If mace_open() fails to allocate mp->rx_ring, its error path
+> frees mp->tx_ring and both IRQs without clearing mp->tx_ring, so
+> mac_mace_device_remove() later double-frees them. Re-opening after close
+> also fails request_irq() with -EBUSY.
+> 
 
-- [High] The fix covers only half of tcf_ife_encode().
-- [High] tcf_ife_encode() at ingress now sets skb->protocol to the IFE
-  type and moves network_header to the IFE header for GSO skbs too, and…
-- [Low] tcf_ife_encode() now assigns skb->protocol directly from
-  oethh->h_proto, i.e. htons(p->eth_type) (net/sched/act_ife.c:876).
+Thanks for fixing that bug.
 
-Pre-existing issues:
-- [Low] This problem wasn't introduced by this patch, but the IFE
-  datapath reads its control action and its params without a consistent…
+> Move the free_irq() and dma_free_coherent() calls back into mace_close()
+> and clear the ring pointers and DMA addresses after freeing. Allocate
+> the DMA rings and disable PSC DMA before requesting IRQs in mace_open(),
+> and call mace_dma_off() again after free_irq() in mace_close(), so an
+> in-flight or early mace_dma_intr() cannot access unallocated or freed
+> rings or re-enable RX DMA into buffers about to be freed. Also pair
+> netif_start_queue() in mace_open() with netif_stop_queue() in
+> mace_close() so the TX queue does not remain stopped across reopen if
+> closed while a frame was in flight.
+> 
+> This issue was discovered by static analysis and verified by manual code
+> inspection; it was not dynamically triggered. The fix was compile-tested
+> with m68k-linux-gnu-gcc 15.2.0 using mac_defconfig with CONFIG_MACMACE=y
+> (`make ARCH=m68k W=1 drivers/net/ethernet/apple/macmace.o`, 0 warnings),
+> and was not tested on physical Macintosh hardware.
+> 
 
---
+I can test patches for this driver on the relevant hardware. But I have a 
+couple of questions.
 
-net/sched: act_ife: update the network header when encoding at ingress
+> Fixes: 8b6aaab8c8bd ("m68k: macmace fixes")
+> Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
+> ---
+> v2:
+>   - Add m68k maintainers (Finn Thain, Geert Uytterhoeven) and linux-m68k
+>     to recipients.
+>   - Disable PSC DMA before request_irq() in mace_open() and again after
+>     free_irq() in mace_close() so mace_dma_intr() cannot leave DMA active
+>     on freed rings (Sashiko).
 
-This commit makes tcf_ife_encode() set skb->network_header and skb->protocol
-to those of the new outer packet when the action runs at ingress. Before it,
-both fields still described the inner packet, so the IP receive code could
-access data beyond what pskb_may_pull() had checked. It also lets act_mirred
-push the outer Ethernet header on an ingress to egress redirect.
+This patch adds a redundant call to mace_dma_off() in mace_close().
+Also, the existing driver does so in mace_open(), so I'm not sure what 
+you're trying to say here. I can't find a review from sashiko-bot.
 
-> diff --git a/net/sched/act_ife.c b/net/sched/act_ife.c
-> index e04c59291b3aa..7517e28a89012 100644
-> --- a/net/sched/act_ife.c
-> +++ b/net/sched/act_ife.c
-> @@ -869,8 +869,12 @@ static int tcf_ife_encode(struct sk_buff *skb, const struct tc_action *a,
->  		ether_addr_copy(oethh->h_dest, p->eth_dst);
->  	oethh->h_proto = htons(p->eth_type);
->  
-> -	if (skb_at_tc_ingress(skb))
-> +	if (skb_at_tc_ingress(skb)) {
->  		skb_pull(skb, ETH_HLEN);
+>   - Allocate tx_ring and rx_ring before request_irq() in mace_open() and
+>     clear *_ring_phys on teardown so an early DMA IRQ cannot see stale or
+>     NULL rings, and unwind in reverse order on failure.
 
-[Severity: High]
-Does the egress side of tcf_ife_encode() in net/sched/act_ife.c need the same
-update?
-
-ife_encode() in net/ife/ife.c prepends at least 24 bytes and resets only the
-mac header. At egress, skb->protocol then stays at e.g. ETH_P_IP and
-skb_network_offset() becomes 38 or more instead of 14. The egress code is not
-changed by this patch, but it has the same mismatch between pskb_may_pull()
-and ip_hdr() that the commit message describes.
-
-With "ife encode" on clsact egress of a VRF device, vrf_xmit() dispatches on
-the stale skb->protocol and reaches this code:
-
-drivers/net/vrf.c:vrf_process_v4_outbound() {
-	...
-	if (!pskb_may_pull(skb, ETH_HLEN + sizeof(struct iphdr)))
-		goto err;
-
-	ip4h = ip_hdr(skb);
-	...
-	if (!ip4h->saddr) {
-		ip4h->saddr = inet_select_addr(skb_dst(skb)->dev, 0,
-					       RT_SCOPE_LINK);
-	}
-	...
-}
-
-The check covers 34 bytes from skb->data, while ip_hdr() is at data + 38 or
-more.
-
-If the skb is nonlinear and only its 14 byte Ethernet header was linear before
-the encode, can this read the IP header from beyond the linear area, and also
-write saddr there when it reads as zero?
-
-vrf_process_v6_outbound() looks similar. It checks 54 bytes, but the IPv6
-header ends at offset 78 or more.
-
-There is also a question about "ife encode" at egress followed by a mirred
-redirect or mirror to ingress:
-
-net/sched/act_mirred.c:tcf_mirred_to_dev() {
-	...
-	at_nh = skb->data == skb_network_header(skb);
-	if (at_nh != expects_nh) {
-		mac_len = at_ingress ? skb->mac_len :
-			  skb_network_offset(skb);
-		if (expects_nh) {
-			/* target device/action expect data at nh */
-			skb_pull_rcsum(skb_to_send, mac_len);
-	...
-}
-
-Would this pull the outer Ethernet header, the IFE header and the inner
-Ethernet header, so that the target device receives the bare inner packet?
-
-tcf_ife_decode(), which the commit message cites as the model, updates both
-fields in both directions. Could the egress path set skb->protocol to the
-outer type and the network header to ETH_HLEN past skb->data? GSO and checksum
-offload would need care there, since software GSO relies on these fields.
-
-This comes from reading the code and was not reproduced.
-
-> +		/* data is at the IFE header now, not at the old L3 header */
-> +		skb_reset_network_header(skb);
-> +		skb->protocol = oethh->h_proto;
-
-[Severity: High]
-What happens to GSO skbs after these two assignments in tcf_ife_encode()
-(net/sched/act_ife.c)?
-
-If a GRO or TSO skb is encoded at ingress of a bridge port and then forwarded,
-the egress device may need software GSO:
-
-validate_xmit_skb()
-  __skb_gso_segment()
-    skb_mac_gso_segment()
-
-skb_mac_gso_segment() looks up the offload by skb->protocol. This is now
-ETH_P_IFE by default, and no packet_offload is registered for it.
-
-Does this return -EPROTONOSUPPORT, so that validate_xmit_skb() drops the whole
-GSO packet?
-
-This path is taken when the egress device has no TSO. It is also taken when
-the device has only NETIF_F_IP_CSUM or NETIF_F_IPV6_CSUM, because
-harmonize_features() then clears the GSO features for this protocol.
-
-Before this patch, both fields still described the inner IP packet. Software
-GSO treated all the outer headers as one mac header and copied them into every
-segment, which gave valid IFE frames. That makes this look like a regression
-for TCP traffic encoded at ingress of a bridge port. The ingress encode plus
-mirred egress redirect path would drop GSO skbs in the same way.
-
-On devices with NETIF_F_HW_CSUM and TSO, the skb goes to the driver instead.
-In ixgbe_tso(), for example, ip.hdr is skb_network_header(skb), which is now
-the IFE header:
-
-	ip.v6->payload_len = 0;
-
-Can this clear the length field of the first IFE TLV?
-
-Would it make sense to handle GSO skbs explicitly here, for example by
-segmenting them before the protocol and the network header are changed? The
-pings mentioned in the commit message would not exercise this path. This also
-comes from reading the code and was not reproduced.
-
-[Severity: Low]
-Can skb->protocol end up with a value here that is not a valid EtherType?
-
-oethh->h_proto is htons(p->eth_type), and p->eth_type comes from TCA_IFE_TYPE.
-The policy accepts the full 16-bit range, and tcf_ife_init() stores the value
-without a lower bound:
-
-	[TCA_IFE_TYPE] = { .type = NLA_U16},
-
-Values below 0x600 are 802.3 lengths on the wire. In skb->protocol they are
-pseudo protocol IDs such as ETH_P_802_2, ETH_P_SNAP or ETH_P_CAN.
-
-If the action is configured at ingress with such a type,
-__netif_receive_skb_core() would dispatch the packet to a handler that a real
-receive of the same frame would not select. eth_type_trans(), which
-tcf_ife_decode() uses, maps these values to ETH_P_802_2 instead.
-
-Could tcf_ife_init() reject types that fail eth_proto_is_802_3(), as
-tcf_mpls_init() does for its protocol, or could this line follow the
-eth_type_trans() rule?
-
-> +	}
->  
->  	return action;
-
-[Severity: Low]
-This is a pre-existing issue and was not introduced by this patch, but can the
-action returned here come from a different configuration than the params used
-for the encode?
-
-tcf_ife_act() loads ife->params first, and tcf_ife_encode() then reads the
-control action with a plain load and no lock:
-
-	int action = ife->tcf_action;
-
-On a replace, tcf_ife_init() updates the two in separate stores under
-tcf_lock, which the datapath does not take:
-
-	goto_ch = tcf_action_set_ctrlact(*a, parm->action, goto_ch);
-	p = rcu_replace_pointer(ife->params, p, 1);
-
-A packet in flight during "tc actions replace" could then be encoded with the
-old params and return the new action.
-
-tcf_ife_decode() has the same plain load. It also dereferences ife->params a
-second time, after tcf_ife_act() has already used it to choose decode. Could
-it then walk the metalist of params that were configured for encode?
-
-The lifetime of the old params looks fine, since they are freed through
-call_rcu(). Would a follow-up that keeps the action inside struct
-tcf_ife_params, and passes the same pointer to tcf_ife_decode(), make sense?
-
->  }
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261228125539.1483-1-sbfmt06%40gmail.com
+The physical addresses are used by the chip not the interrupt handlers. 
+How does clearing *_ring_phys help when there is no NULL check? I don't 
+get it.
