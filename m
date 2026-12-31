@@ -1,55 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798710038;
-	b=r0bdWL5RZ/hJWFPTh1xrZn4o2C/BApwKnJFRWYBEZS31mCnZnlraO2nG0+rAqYH6MmvQ
-	 3+f8qUObDJyiB0eWc3xHutt2RoqC/bKqvamFpejOSuDfjovIPR4AlHWAPk+PQdSFQklHe
-	 ffAwl46vMYgu51eT1ilGLvK8B1gqGyNBV7hjEol9O2S+7Uu3Bti9e/p6IbwBTX8rL4cgf
-	 4hXnOzo19F42LF6VGZWhNaInIn1K184g9BkdyyJMQEyMGNMG0JcvYldM/f5Y8TDafFkJQ
-	 zhIpE35EjpeTDPdw5v+HZCnYvU6Qa++EGulfZhmQt//dQ+ugwtFHKxCE6icoQhATxVQ==
+	t=1798710277;
+	b=P6c3On41G1YU54UuIQ9zPb5+nhQ+uugXTY0/hTadiK3xwaL2JviVMge02GI/w36LIhGU
+	 K/hkEoGsJzqAVEWSBni4wOBUMdeKUfB4Zi0RBsNk1wIctCqutmH7YBjX0GZ+R8aogfbna
+	 LFovwgFqhI6JEfVg6KE6tSHVuP3bcbGgDJaVPwJt9bIm/Yf30rdEaRxy2Hju5FyMSW9X8
+	 vzZMXNp2ht1PExOseggCrOAz63VLwX0G/uL6L3yUzx3unDwUk/cB7WW1WLEZPORtJdaJ9
+	 rdWikxuNY1DenQtX5a9FvQFRkwpH7fdR2LzXula9TEoCoil9D8GmhGPfrefVejWemUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798710038;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798710277;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=y5SkJ/qByamfMFE9Z40yx1xpvKcEjGC6YefISm12Y1Q=;
-	b=uW0UsBAsNkFMyXzvOnJ8YsfPtfVMCcbRtdQ8MhS1xCrqm8ncIFokApihaBrcOGdc0RWC
-	 WdRpYSebtpA9KIug7X9AmDVNsQWRI9vdqGxOsZU93EcjOYmE+OOT8dLnsB6L8Mf0+74A5
-	 OaxfExLgQaYZHrJzpiF40gq9YIywCwx6/Dmw0/YJJMn3IAmaWWYzNhOW9o5g926v98uOf
-	 MEIOuLdyYzPeWkAvl1bPMQ8+S7HCHUFaarAc06x0wLy0wMZzpm+ZFCLTeIbS+wElSQA8J
-	 W8bFystZwyCXSBwaAOjlVyVVmZkAti5r1c7OxtW7rBlxYQrVJ6KVAr0vGv4MpIUgEQg==
+	bh=SxdoJawmDBO6MpwwcT+zKUJTtrP/ZakS/qs0oDoACqk=;
+	b=XrmotH4WNXz7pcHFM6u5zamyzpGkVgIIa63jktVXmxtCR6443IcjGelvYzYggLembQbn
+	 BvYYcjeNrErZc+mVZbuD0jKcY1oc5mJjON9DIuS2wRHyFY6IiFo47C6N/FTGf5jrVxn9R
+	 2ptaFLvQpgS4HUq+vG4Kmk3sbCY+b2YyWsI5EcOcIOaac3ThcswkAiFuCPfzHGXLqNmWv
+	 l1M7BJLyqE4wZAxzqleOKQ8z76QVHRje9COClhdSJeXQIt5OVV/7Hbiwn2yl4qfRy5qqj
+	 +7XDqxZvtHE0Cdj5QvP7v95OqPeo+QgoRG35aOxNONvOqmwND0zmrhEy5YJj7CbI3vA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Rh8D3Vf7;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="WcIjvm+/";
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAC50606A31F;
-	Thu, 31 Dec 2026 09:40:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAC50606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9CBA606A31F;
+	Thu, 31 Dec 2026 09:44:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9CBA606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Rh8D3Vf7
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=WcIjvm+/
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=y5
-	SkJ/qByamfMFE9Z40yx1xpvKcEjGC6YefISm12Y1Q=; b=Rh8D3Vf74NtsSGSn1k
-	5WrlKEZCC0KpDiUPbZCqSiG+1Gp/Lq0815pjEwRQ1gHB4Oc3PkFG1UtKIAyz1/Js
-	ObhkeA/dsvUah1ODY8VWcB4yD8L74gIY5ISQyCn95aPQOvgk/Yr6NPjen4HudM2x
-	DVHB2X9LUnCs2ykmRa4LokbGw=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Sx
+	doJawmDBO6MpwwcT+zKUJTtrP/ZakS/qs0oDoACqk=; b=WcIjvm+/OdxrnTgqeR
+	EYxjHONMfxzFMHvekbataiPkAl3WSgvzsdFllMRyfoltz9n941MkVUSO9PdgKNdr
+	mqyFV1yEQHSIthWjyYc5fHl2GMfmveZOKtasASQSrGXIFhim7IdU5ZkH4RMLWzHC
+	YenMCzQGV+cPa1YIJLVqDUZKg=
 Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wD339D5IjZrvOP1Rw--.29916S2;
-	Thu, 31 Dec 2026 17:40:09 +0800 (CST)
+	by gzsmtp1 (Coremail) with SMTP id PCgvCgDXH4XsIzZrE83GNQ--.24648S2;
+	Thu, 31 Dec 2026 17:44:12 +0800 (CST)
 From: Junlin Li <junlin_0118@163.com>
-To: Matt Porter <mporter@kernel.crashing.org>,
-	Alexandre Bounine <alex.bou9@gmail.com>
-Cc: linux-kernel@vger.kernel.org,
+To: Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>
+Cc: Dan Williams <djbw@kernel.org>,
+	linux-crypto@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] rapidio: rio_cm: bound copy_to_user() length in cm_mport_get_list()
-Date: Thu, 31 Dec 2026 17:40:08 +0800
-Message-ID: <20261231094008.2932504-1-junlin_0118@163.com>
+Subject: [PATCH] async_tx: async_memcpy: Unmap buffers before CPU fallback and check errors
+Date: Thu, 31 Dec 2026 17:44:11 +0800
+Message-ID: <20261231094411.2932640-1-junlin_0118@163.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -61,55 +63,102 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD339D5IjZrvOP1Rw--.29916S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7WFW7tF4Dury7CF1DJry3twb_yoW8Ww4fpF
-	WYgr4akrn7X348CF1kua48Zas2va97ArWjgF18K34fAr15uFyfu34ktrWagFZrAr48Xr1j
-	9Fn09r909Fs5AwUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jTE_NUUUUU=
-X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC2xovwms2IvpXAgAA38
+X-CM-TRANSID:PCgvCgDXH4XsIzZrE83GNQ--.24648S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxAFy3CF18JFy8XFW7Ww4rZrb_yoW5Zryfpr
+	95Xa90kr4ftr4F9r4xXr4F9r1F9ws5A3y3AFZ7C34fC3s8XryktFW8CFWDtr97Jr17Gry0
+	qrWkAa1rCFWkKFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jZF4iUUUUU=
+X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC2wxsAGs2I+xl1gAA3a
 
-cm_mport_get_list() allocates (entries + 1) u32 elements in buf,
-where entries is provided by userspace (1..RIO_MAX_MPORTS). While
-walking cm_dev_list, 'if (count++ < entries)' increments count even
-after count reaches entries, so count reflects the total number of
-registered mports.
+In async_memcpy(), dma_map_page() return values are stored in
+unmap->addr[0] and unmap->addr[1] without checking dma_mapping_error(),
+and unmap->to_cnt / unmap->from_cnt are set unconditionally before the
+mappings succeed. If a mapping fails, an invalid DMA address is passed
+to device_prep_dma_memcpy() and later to dma_unmap_page().
 
-copy_to_user() then copies sizeof(u32) * (count + 1) bytes instead
-of capping the copy to the allocated buffer size. Whenever more
-mports are registered than entries requested, copy_to_user() reads
-past the end of the slab buffer and leaks kernel heap memory to
-userspace.
+In addition, when device_prep_dma_memcpy() returns NULL and execution
+falls back to CPU memcpy(), dmaengine_unmap_put(unmap) is called only
+after memcpy() returns. On non-coherent DMA devices or when bounce
+buffers are used, unmapping DMA_FROM_DEVICE after CPU writes can
+corrupt the destination page and violates the DMA API.
 
-Cap the copied entry count with min_t(u32, count, entries), while
-continuing to store the full count in buf[0] so userspace still
-learns the total number of available mports.
+Set unmap->len before mapping, check dma_mapping_error() for both
+source and destination pages before recording their counts and
+preparing the DMA descriptor, and release the unmap data before
+kmap_atomic() / memcpy() in the synchronous fallback path.
 
 Found by LLM-assisted static analysis.
 Compile-tested only on x86_64; not tested on real hardware.
 
-Fixes: b6e8d4aa1110 ("rapidio: add RapidIO channelized messaging driver")
+Fixes: 8971646294bd ("async_memcpy: convert to dmaengine_unmap_data")
 Cc: stable@vger.kernel.org
 Signed-off-by: Junlin Li <junlin_0118@163.com>
 ---
- drivers/rapidio/rio_cm.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ crypto/async_tx/async_memcpy.c               |  21 +++++++++++++++------
+ 1 file changed, 15 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/rapidio/rio_cm.c b/drivers/rapidio/rio_cm.c
-index c55af5924da2..97f70bd76740 100644
---- a/drivers/rapidio/rio_cm.c
-+++ b/drivers/rapidio/rio_cm.c
-@@ -1642,7 +1642,8 @@ static int cm_mport_get_list(void __user *arg)
- 	up_read(&rdev_sem);
+diff --git a/crypto/async_tx/async_memcpy.c b/crypto/async_tx/async_memcpy.c
+index c538e30e9909..dbe82d0c8982 100644
+--- a/crypto/async_tx/async_memcpy.c
++++ b/crypto/async_tx/async_memcpy.c
+@@ -50,31 +50,42 @@ async_memcpy(struct page *dest, struct page *src, unsigned int dest_offset,
+ 		if (submit->flags & ASYNC_TX_FENCE)
+ 			dma_prep_flags |= DMA_PREP_FENCE;
  
- 	*((u32 *)buf) = count; /* report a real number of entries */
--	if (copy_to_user(arg, buf, sizeof(u32) * (count + 1)))
-+	if (copy_to_user(arg, buf,
-+			 sizeof(u32) * (min_t(u32, count, entries) + 1)))
- 		ret = -EFAULT;
+-		unmap->to_cnt = 1;
++		unmap->len = len;
+ 		unmap->addr[0] = dma_map_page(device->dev, src, src_offset, len,
+ 					      DMA_TO_DEVICE);
++		if (dma_mapping_error(device->dev, unmap->addr[0]))
++			goto sync_fallback;
++		unmap->to_cnt = 1;
++
++		unmap->addr[1] = dma_map_page(device->dev, dest, dest_offset,
++					      len, DMA_FROM_DEVICE);
++		if (dma_mapping_error(device->dev, unmap->addr[1]))
++			goto sync_fallback;
+ 		unmap->from_cnt = 1;
+-		unmap->addr[1] = dma_map_page(device->dev, dest, dest_offset, len,
+-					      DMA_FROM_DEVICE);
+-		unmap->len = len;
  
- 	kfree(buf);
+ 		tx = device->device_prep_dma_memcpy(chan, unmap->addr[1],
+ 						    unmap->addr[0], len,
+ 						    dma_prep_flags);
+ 	}
+ 
++sync_fallback:
++
+ 	if (tx) {
+ 		pr_debug("%s: (async) len: %zu\n", __func__, len);
+ 
+ 		dma_set_unmap(tx, unmap);
+ 		async_tx_submit(chan, tx, submit);
++		dmaengine_unmap_put(unmap);
+ 	} else {
+ 		void *dest_buf, *src_buf;
++
+ 		pr_debug("%s: (sync) len: %zu\n", __func__, len);
+ 
+ 		/* wait for any prerequisite operations */
+ 		async_tx_quiesce(&submit->depend_tx);
+ 
++		dmaengine_unmap_put(unmap);
++
+ 		dest_buf = kmap_atomic(dest) + dest_offset;
+ 		src_buf = kmap_atomic(src) + src_offset;
+ 
+@@ -86,8 +97,6 @@ async_memcpy(struct page *dest, struct page *src, unsigned int dest_offset,
+ 		async_tx_sync_epilog(submit);
+ 	}
+ 
+-	dmaengine_unmap_put(unmap);
+-
+ 	return tx;
+ }
+ EXPORT_SYMBOL_GPL(async_memcpy);
+
+base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
 -- 
-2.54.0
-
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+2.43.0
 
