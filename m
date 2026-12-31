@@ -1,49 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798681372;
-	b=Q1ee3e7t+leMirkbmgBjzxCOobcf56QGfTAIwQ7Eh0BR7okeaLS3mKAqab8VCPLRgTbh
-	 vdVpyvOttU+NpEphkNZseyX3yoh+9PAETMoSpc1FIRWzImQZ/ipVqJ6vKJB1iF2pipLLm
-	 AiuK7YwdYN82Nc0ErSoR0JPiRHnTzQxhOeBEBcnK5q3SmpiVpKj5AT35UZO3ewFRhPIqv
-	 wvWJa8GoAu+ivk7gqJneLVYHadFBiVK+IDxwGEVXD4M2dwqzxwheNJoabEqbXA/uBjrTN
-	 nVJ+hEHIGZ5GDysasrPIHsl6gh8KiXKv5XfG9+JfIPMr7FaoQlbmL9GcS60lcaUFxjg==
+	t=1798681540;
+	b=Ep3Gcnn7EiglL17FJ4NC4yKtUg2CgCi77M33f6igTaoHGy4GWt3w8v27hirWOQVjzIJl
+	 LgjnYbMlp94tasiliUmQFtR4pizOZFj3id6ptSJiVTkjorMDvkPvkdBDp+Ehe09I9e8P+
+	 RYhgcGftYStdZfs8saeBqM1ezrh7SqtvetGcckJoTOkglT4eDlieHevpltkf/KksCTYvu
+	 RCd+tXczBmVQdzebWYmDMC2X727+Hiqy41pS6VMh5e9adtJy+Ym3seA1nie2Qp8PcMPAY
+	 cw9RWrr/qyCwlIsPbvN4LWuIXTtx6ypyX/a/5NolApjU4rUqDct3MNCw/7XLYJtHYng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798681372;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=iLBEr9EcyMcdP6QkWD7EDUaMu1qt/ogWWWvHdNJEHDw=;
-	b=4osppHM0WgtUdU47kbZKfG/KInyYHWejqKtcE9lEcRnbMci24Hq0tmyplCz9bxZGY5EQ
-	 6YB5r/AwfmobFK18Eoopqx3Cqx6c2NxKztWcKzHLpY246qOtiTXgsM2UzUW42OuFj/1fZ
-	 YTNpoKmAUmUKQ0vPc4TnHn6hO/uf1tyAwuGT1Gn9hdRIn5ZoSGyA80QgyOhae15Fl3t7K
-	 3pL207o0OY+TRhiPNOob0XeLmBoCGby3E+yC0jx/X4fjBgHNk3J/qa+ZcZscQKT8eGAzq
-	 EaiPTclQitvZm4RWGUACb2SCw9QFM5CxWeEN87BSTpoqAizc4bbtYQkhh9pxJ9uxL7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798681540;
+	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
+	 Message-Id;
+	bh=xPBEDkDBfxiSQG7VoqdjFB5tqX0afcSsKsJkkvkzZ1Y=;
+	b=0aRVqZ+qGXqlKtNX4jATOfkwYDFLSxsdvWzlSoY4jFv1xn52xj/eRnWd5OHV0BUUUahh
+	 ILC9kn4QXN0MVbqSdAbJPY713iwcGN09bGWzM5JdtOL2k5zCDrhX5nu90MKX5G6dMnuK/
+	 ZRJb/9i7zbgFqRY8NtCCcAw1eS89h1M7UpA3sfQ7JVWONhY+kMz9klx56qU2PM0CjEjnp
+	 VvkM/evVSmYL1Vec7HY5xTuLLiJ+nn6v38FX/8W15bhuqT34+BwggEpq5ihY46K7QEiXo
+	 zl64ZdNZ/96v+SXRwTXD7vTUn4BT6FpS7IG0xHLPcGm9oHPKdOA6UIDXVRAMbYiQgvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=edpP7wVR;
-	arc=none smtp.remote-ip=115.124.30.101
-Received: from out30-101.freemail.mail.aliyun.com (out30-101.freemail.mail.aliyun.com [115.124.30.101])
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=FTFVWE+j;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F95D606A31F
-	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 01:42:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F95D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5008D606A31F;
+	Thu, 31 Dec 2026 01:45:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=edpP7wVR
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1798681369; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=iLBEr9EcyMcdP6QkWD7EDUaMu1qt/ogWWWvHdNJEHDw=;
-	b=edpP7wVRAkZLB4Z8AoKbYD9EwGF0mFlJeLUaHMVP/mMxReK6jq/a8rZ6g8JEIKVLZbmH1t5ICWU0HnqxUsetnY5/LJf5KRZ7e4FLgl+s36Lq1kY/Lacq8VKfTW+rW3C02gM1OjT+Se5BaaW9FmkuDd6DV5cmUe4uozl8JEuavTs=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R191e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037038246;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=7;SR=0;TI=SMTPD_---0XJ6Xp6C_1798681368;
-Received: from 30.180.33.101(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XJ6Xp6C_1798681368 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Thu, 31 Dec 2026 09:42:48 +0800
-Message-ID: <3b93c791-6b38-47b2-b415-4262d0990139@linux.alibaba.com>
-Date: Thu, 31 Dec 2026 09:42:47 +0800
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=FTFVWE+j
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D01681F000DA;
+	Thu, 31 Dec 2026 01:45:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1798681539;
+	bh=xPBEDkDBfxiSQG7VoqdjFB5tqX0afcSsKsJkkvkzZ1Y=;
+	h=Date:To:From:In-Reply-To:References:Subject;
+	b=FTFVWE+jQuZlz0QRYa3t7w41IJxUMudkBgd5PziSaPBwOoyeeefdrDS22TADT6IkG
+	 +qAKAy5FxAO6O0MfY4fatFjyAFS8+DRpJ+nN1fIK8Khkh7qFUueMWlCWQGx7ECsM4H
+	 OGa2iK8gbjdwdHM2MawzSpfCaYyeYrLLCTsuQWZs=
+Date: Wed, 30 Dec 2026 17:45:39 -0800
+To: mm-commits@vger.kernel.org,stable@vger.kernel.org,mark@fasheh.com,
+	joseph.qi@linux.alibaba.com,jlbec@evilplan.org,heming.zhao@suse.com,
+	sashal@kernel.org,akpm@linux-foundation.org
+From: Andrew Morton <akpm@linux-foundation.org>
+In-Reply-To: <20261230204332.4149380-1-sashal@kernel.org>
+References: <20261230204332.4149380-1-sashal@kernel.org>
+Subject: + ocfs2-dlm-dont-bug-on-a-lock-without-an-lvb-in-a-migration.patch added to mm-nonmm-hotfixes-unstable branch
+Message-Id: <20261231014539.D01681F000DA@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -52,81 +53,108 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ocfs2/dlm: don't BUG() on a lock without an LVB in a
- migration
-To: Sasha Levin <sashal@kernel.org>, Andrew Morton <akpm@linux-foundation.org>
-Cc: Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>,
- Heming Zhao <heming.zhao@suse.com>, ocfs2-devel@lists.linux.dev,
- stable@vger.kernel.org
-References: <20261230204332.4149380-1-sashal@kernel.org>
-From: Joseph Qi <joseph.qi@linux.alibaba.com>
-In-Reply-To: <20261230204332.4149380-1-sashal@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
 
+The patch titled
+     Subject: ocfs2/dlm: don't BUG() on a lock without an LVB in a migration
+has been added to the -mm mm-nonmm-hotfixes-unstable branch.  Its filename is
+     ocfs2-dlm-dont-bug-on-a-lock-without-an-lvb-in-a-migration.patch
 
-On 12/31/26 4:43 AM, Sasha Levin wrote:
-> A node that leaves an o2dlm domain, as ocfs2 does on unmount, can hit
-> the BUG() in dlm_prepare_lvb_for_migration() ("Mismatched lvb"). If it
-> stays up, the lock resource stays in the migrating state, and tasks on
-> other nodes can hang waiting for their locks on it.
-> 
-> A node that becomes master through recovery or migration rebuilds the
-> locks of the other nodes in dlm_process_recovery_data(). It saves the LVB
-> that came with them in the lock resource but, unless the holder was
-> writing it, not in the rebuilt locks. A PR lock that it grants later gets
-> the LVB from the lock resource. If a rebuilt PR lock then waits for EX on
-> the converting list and the master leaves, the migration looks at the
-> granted lock with the LVB first, and then at the rebuilt one without.
-> Removing a dlmfs directory in that state gives
-> 
->  kernel BUG at fs/ocfs2/dlm/dlmrecovery.c:1200!
->  RIP: 0010:dlm_send_one_lockres+0x114e/0x1160
->  Call Trace:
->   dlm_empty_lockres+0x17f1/0x2500
->   dlm_unregister_domain+0x40a/0x11d0
->   o2cb_cluster_disconnect+0xa8/0xe0
->   ocfs2_cluster_disconnect+0x75/0x170
->   dlmfs_evict_inode+0x15f/0x270
->   evict+0x487/0x8b0
->   vfs_rmdir+0x380/0x5a0
-> 
-> Ignore a lock without an LVB instead. That is already what happens if it
-> comes before the locks with one.
-> 
-> Don't copy the LVB to the rebuilt locks, as that changes migrations that
-> work today: while the nodes are updated one by one, a node without this
-> change would then get the LVB, and could hit the BUG() when it leaves.
-> 
-> Found while analysing a report from slockdep, a static lock-order checker.
-> 
-> Fixes: 6714d8e86bf4 ("[PATCH] OCFS2: The Second Oracle Cluster Filesystem")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Sasha Levin <sashal@kernel.org>
+This patch will shortly appear at
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/ocfs2-dlm-dont-bug-on-a-lock-without-an-lvb-in-a-migration.patch
 
+This patch will later appear in the mm-nonmm-hotfixes-unstable branch at
+    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+
+Before you just go and hit "reply", please:
+   a) Consider who else should be cc'ed
+   b) Prefer to cc a suitable mailing list as well
+   c) Ideally: find the original patch on the mailing list and do a
+      reply-to-all to that, adding suitable additional cc's
+
+*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
+
+The -mm tree is included into linux-next via various
+branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+and is updated there most days
+
+------------------------------------------------------
+From: Sasha Levin <sashal@kernel.org>
+Subject: ocfs2/dlm: don't BUG() on a lock without an LVB in a migration
+Date: Wed, 30 Dec 2026 15:43:32 -0500
+
+A node that leaves an o2dlm domain, as ocfs2 does on unmount, can hit the
+BUG() in dlm_prepare_lvb_for_migration() ("Mismatched lvb").  If it stays
+up, the lock resource stays in the migrating state, and tasks on other
+nodes can hang waiting for their locks on it.
+
+A node that becomes master through recovery or migration rebuilds the
+locks of the other nodes in dlm_process_recovery_data().  It saves the LVB
+that came with them in the lock resource but, unless the holder was
+writing it, not in the rebuilt locks.  A PR lock that it grants later gets
+the LVB from the lock resource.  If a rebuilt PR lock then waits for EX on
+the converting list and the master leaves, the migration looks at the
+granted lock with the LVB first, and then at the rebuilt one without. 
+Removing a dlmfs directory in that state gives
+
+ kernel BUG at fs/ocfs2/dlm/dlmrecovery.c:1200!
+ RIP: 0010:dlm_send_one_lockres+0x114e/0x1160
+ Call Trace:
+  dlm_empty_lockres+0x17f1/0x2500
+  dlm_unregister_domain+0x40a/0x11d0
+  o2cb_cluster_disconnect+0xa8/0xe0
+  ocfs2_cluster_disconnect+0x75/0x170
+  dlmfs_evict_inode+0x15f/0x270
+  evict+0x487/0x8b0
+  vfs_rmdir+0x380/0x5a0
+
+Ignore a lock without an LVB instead.  That is already what happens if it
+comes before the locks with one.
+
+Don't copy the LVB to the rebuilt locks, as that changes migrations that
+work today: while the nodes are updated one by one, a node without this
+change would then get the LVB, and could hit the BUG() when it leaves.
+
+Found while analysing a report from slockdep, a static lock-order checker.
+
+Link: https://patch.msgid.link/20261230204332.4149380-1-sashal@kernel.org
+Fixes: 6714d8e86bf4 ("[PATCH] OCFS2: The Second Oracle Cluster Filesystem")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
-> ---
->  fs/ocfs2/dlm/dlmrecovery.c | 4 ++++
->  1 file changed, 4 insertions(+)
-> 
-> diff --git a/fs/ocfs2/dlm/dlmrecovery.c b/fs/ocfs2/dlm/dlmrecovery.c
-> index dd4fccbccaba2..05806f882f536 100644
-> --- a/fs/ocfs2/dlm/dlmrecovery.c
-> +++ b/fs/ocfs2/dlm/dlmrecovery.c
-> @@ -1190,6 +1190,10 @@ static void dlm_prepare_lvb_for_migration(struct dlm_lock *lock,
->  	if (!memcmp(mres->lvb, lock->lksb->lvb, DLM_LVB_LEN))
->  		return;
->  
-> +	/* A lock that was rebuilt on a new master can be without an lvb */
-> +	if (dlm_lvb_is_empty(lock->lksb->lvb))
-> +		return;
-> +
->  	mlog(ML_ERROR, "Mismatched lvb in lock cookie=%u:%llu, name=%.*s, "
->  	     "node=%u\n",
->  	     dlm_get_lock_cookie_node(be64_to_cpu(lock->ml.cookie)),
-> 
-> base-commit: f34ff739a99585897f622e3bb41623bf378e400a
+Cc: Mark Fasheh <mark@fasheh.com>
+Cc: Joel Becker <jlbec@evilplan.org>
+Cc: Heming Zhao <heming.zhao@suse.com>
+Cc: <stable@vger.kernel.org>
+
+ fs/ocfs2/dlm/dlmrecovery.c |    4 ++++
+ 1 file changed, 4 insertions(+)
+
+--- a/fs/ocfs2/dlm/dlmrecovery.c~ocfs2-dlm-dont-bug-on-a-lock-without-an-lvb-in-a-migration
++++ a/fs/ocfs2/dlm/dlmrecovery.c
+@@ -1190,6 +1190,10 @@ static void dlm_prepare_lvb_for_migratio
+ 	if (!memcmp(mres->lvb, lock->lksb->lvb, DLM_LVB_LEN))
+ 		return;
+ 
++	/* A lock that was rebuilt on a new master can be without an lvb */
++	if (dlm_lvb_is_empty(lock->lksb->lvb))
++		return;
++
+ 	mlog(ML_ERROR, "Mismatched lvb in lock cookie=%u:%llu, name=%.*s, "
+ 	     "node=%u\n",
+ 	     dlm_get_lock_cookie_node(be64_to_cpu(lock->ml.cookie)),
+_
+
+Patches currently in -mm which might be from sashal@kernel.org are
+
+ocfs2-dlm-dont-bug-on-a-lock-without-an-lvb-in-a-migration.patch
+rapidio-tsi721_dma-call-terminate_all-callbacks-without-the-channel-lock.patch
+rapidio-tsi721_dma-reject-oversized-sg-entries-in-prep.patch
+ocfs2-dlm-fix-lock-order-inversion-in-dlm_reset_mleres_owner.patch
+ocfs2-dont-unlock-the-rw-lock-twice-when-remapping-within-one-file.patch
+ocfs2-use-separate-lockdep-subclasses-for-the-remap-cluster-locks.patch
+ocfs2-dlm-do-not-leave-a-block-mle-hashed-without-its-reference.patch
+ocfs2-dlm-do-not-lose-a-node-death-to-a-quick-rejoin.patch
+ocfs2-dlm-move-the-mle-count-when-a-block-mle-becomes-a-master-mle.patch
+ocfs2-dlm-do-not-grant-a-new-lock-twice-when-its-master-dies.patch
 
