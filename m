@@ -1,101 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798749021;
-	b=p6L7bqjEpJi/rUopk9OoP0wkRyzfRLrEym/jQgbhe8fJd5EFCm8EN4JcFVbdyxebBHKw
-	 Ub3qtHgS2CH5aIC+baE3repvH4NxnWja6dZYUS3VXqI32iEGFrnckZd4n1/AST94A+YxN
-	 91klCLLy9dBUUkV3TdIulph7KscOef/FzHmd0z3DWuCElR48hhg3wF/v4GkA73Cav5f+n
-	 WWzrxq1LwKrgWtSL93gSTLgD/639Y7p5S8K537/S4V49xKsXe+9bVwbpsP6ukHZWJ8gLS
-	 OI/h+pXMvmcVbH+Bm4tX07eoSCC4el1vyBS3gnc2/uVbgudNbDgMmy7P8Mo4Ia5Jisg==
+	t=1798749028;
+	b=ZccpCiJI/FwofJ7HMJNxHwKng8UTPCpFgbWf9zVR9t2me3s5E3BBaw8czVfzcaevcNqB
+	 1bFNJvTDwr5g+9/zY8uLhMkW19hOGZT6hcbl6v6Vy4t6IEr3d60/j1efNTryYIVMBdwqB
+	 k2FsTziEEyVJu797egmsLT3LTjoMassLkjOH8d5jF5msLP5IxTOiU4h4G8HV258sKSect
+	 TUIi3wzp0qbMH7zXUgoHqNAdwX4LF7xPXXB9Fr0LM7JDmbXXUmv+ZI6LKNgWpNDGc0oQA
+	 sUbCPT4poYQ5wa8hPA9DfN0wCidrx30iYbUWDR5PD7gl7tCCCSzwi7bt51bdsNF5R2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798749021;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798749028;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=bTulQGjbd+77HTUYxf2z6cLA7LLj3jv743KyZ74H8VA=;
-	b=uVkD3CUq/0JpxzOvmJqunutBa/BJVPBj1EFyof1bON8BuZn7M2kA7RcMrj2SbuzHbw5O
-	 GP4BHRohchDeLCXMU90VZMWh4qK98EQoBFzjm5y7bpzivQaOTXE1V48PieRRGxTy7cPRK
-	 74ymcORgoQttm0rq/C8Lcge3wxpxBxvUZnjFcHEv4tV7Y+mctq/aIRmYwg8Fktgbl7dJ3
-	 YLnaB4M428+Kpe8ofoZns6coYpdlqWGMPf1hkGiBl90zH2a8KQPPqk7Q+hVBe4bC8ZL03
-	 txD1y0ru4+tNQPmLCLbypOmd7F1mB+7aQH728nEVfQcdA89gS0kDD6ARNwDzbKrhFlQ==
+	bh=4GJGKrCjx8oX9XTNscX6uADS1ONErFtFFPx9e4CssvQ=;
+	b=pczjyQykOrZec5/XXFrcH6uv4LqNCFfJzAhzkNUYUHZXB/G1l9DfZTxlgFAGcdlMTjWy
+	 Ha9HYYFaLiPZR0yv/Wp1STa+4pl966O8zwD7rWzHQWHw/Z92r2dGjY1e4AUp5A72BEXI6
+	 rgN6yFn8U9FuE58k1wNAe/7n6BKA6IU52PK20cwm1QEmGLbTSIVRedZiiwm0b/XYncNxO
+	 fIfp4H4Sugmeltt6w2rWXTt7AD02Vud5pVk+0Wc2ca5qkWFUpD0pSKARe7gapZoSMOsgf
+	 a+QOQPRdKOPOOdhwm+UA+pt2KxYVNTSjdy8X9bO/Tkm4wLEQtHlxak9pH5G3t0IIyPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mZfuG+86;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X97YrSxQ;
+	arc=none smtp.remote-ip=74.125.82.53
+Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B6F8606A31F
-	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 20:30:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B6F8606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C422F606A31F
+	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 20:30:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C422F606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mZfuG+86
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-386bd881d39so14015665eec.1
-        for <stable@vger.kernel.org>; Thu, 31 Dec 2026 12:30:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X97YrSxQ
+Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-15ea896ddc8so10056689c88.0
+        for <stable@vger.kernel.org>; Thu, 31 Dec 2026 12:30:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798749021; x=1799353821; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798749027; x=1799353827; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=bTulQGjbd+77HTUYxf2z6cLA7LLj3jv743KyZ74H8VA=;
-        b=mZfuG+86HfatnIrq7mwyRR+b1hYpHHeDxTfq1K4XwCnFVdXvvfC66nfRvOoDF1u/b9
-         4qE/3fapA3U9falGCreqGMgCQtE+hR46dXYfo6hSTOr1LsW1nWlhTwpzzTF0jZXKN789
-         qJhL1tVTvpCbx0ievapnDu2n0pLQkKdBKH7SLVyxiIJCjXgP9dgNMp+P7noLU1rnl7LU
-         ZlyZiTq5nnZgDMwZjsncfyADCNPaxdijIF/ZUxoNVRyWz5zJXKqkvTib6K6foDYBwuZ6
-         GnuwKdJneT20dtoUrOtAvoE8oGD9vQz13sI1E4k6s73yxtWVFyssvCY+KMeTZtkDqUca
-         BVpQ==
+        bh=4GJGKrCjx8oX9XTNscX6uADS1ONErFtFFPx9e4CssvQ=;
+        b=X97YrSxQRzAhsJjfZk5r81M2Eg+WaAWV3+l6YO06U85OffYxvnsTKvH76+Qo8vdKwp
+         VXoDzSid/GNAJZaWQUtiQIL21pKLxRw0OP57AxsLy7TBUMelimlMtBpsb9T6/fDGdnuR
+         08do0HNO+EnzhM37l7EWKigKALbGywGrJLhNE/yj/h6Dl9oJglVd6bj/Zohia5Oh4YFm
+         nIy5KJMMMZJ6Ku5A/l0PyEfm78KUOJKCgWnsGcPUjD7fdrxK0Grm4aTTgw3M3MHMKbRD
+         Oxa8cjJwk5OYK1EhHqDQLErYixBeP/cMLIZ7ETohkbr865CREIWnmbxdXKw8koa5Y1xX
+         fHUw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798749021; x=1799353821;
+        d=1e100.net; s=20260707; t=1798749027; x=1799353827;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=bTulQGjbd+77HTUYxf2z6cLA7LLj3jv743KyZ74H8VA=;
-        b=qrGNk+YRJq6qYgUP8JPuI5Bz9DJQ1V25ZruX/sP+M2vI5JSkIjzgL/59DqNFNoFWcQ
-         h+O0iJm/aSubCju8xZf4s9DqjkoEA6EvAu71fUJGCCCUdT5RF4e3irNQJAYN+imdgYcd
-         7E0IagCOt2g5ikgqNOl5P2NCqtEFoiuQMqFziNS9zXTV+cJZNT6qnotMCqaleKdmqd6S
-         hi2KG9pvRZdjAy5Ygtrt3cjPqGO6Uy5lGZFrhI/+ygIcAXUeEP3IvGIezCccFqyqieyv
-         Gy5PDh1LdlxJDKLOd0n/mTiB4w755uiX6I4NOMdZ7oYQjcNKeirvqoMS4UisEruauNUe
-         B8Qg==
-X-Forwarded-Encrypted: i=1; AL+hErGp07hcLhfq0S/3D1Ii6NkSp2kJWOk1K9ohGfhbP0ULecdqkDR5s/KWWhff8UhMqMu0396vf/s=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGsLcHr/yuTImtfekbRUq3+wAW9VTZ8mWjckDNvORoX8XZaruk7
-	lwH2VGO8VMuISXHon5eCum9tiTOMjFGjdqEFKm/A8H7E6/08H7knfOeF
-X-Gm-Gg: AZFdTZdgq/jXzFzeJM29FZ6BgTkL03CAgeRvPJ2YD6cEN/3n1jlHIdfMk1VQtx6N8W1
-	e8XHuS9fWWkfULkISssjtC3uq1r9fWTJYgEJzWYvpsG7+r9z46rQg9Sn0q2tBvMXO5qpMn23iT2
-	/UrUHcw2AefUroMetwWhgLegv9/VNFCzmHCmnEcUAduPEnr15e4zsr/TheizGw9w9fdcHxzUomr
-	qyTCwibmKIM34jMUaUuhp4EBv7lCWOvJIo32b6LAa0Esu5cecklrlMhsjeuGVPJ7OwKHFpq25UJ
-	pzyod0QhmMZ613xYkd1rpHa2ZdPH1s/kK13RXMmleTPrsXU2gR7MXMbChccYsd5z/3ehNBi8QDd
-	5Mqf5EdS0Oy77GSOgEgd2Z8UeVk6dxN5m9miNk998CkD2pyJf9x1XfVOncwi4X3cibprekgK90x
-	qb3Lh9T+c+tD8FfziUb/IE4i22PFnQQi/MgI7p8TC7TckDDzAcK28CDvt0NgTOw5yPfkPusKWGW
-	lPOiarq7i4p1QzE6rYhgX0Ty4JBOXwGvAwCkx2wNsXkXTdjAjRxwRjKIitHzgWCdZ5LGKqrGF2J
-	mp/hYE4qzzuIknHtmizSrCEQnLquyeFbR/A=
-X-Received: by 2002:a05:7300:3084:b0:386:b3e6:e741 with SMTP id 5a478bee46e88-38b27906c26mr45630242eec.26.1798749020792;
-        Thu, 31 Dec 2026 12:30:20 -0800 (PST)
+        bh=4GJGKrCjx8oX9XTNscX6uADS1ONErFtFFPx9e4CssvQ=;
+        b=TTlXCMXnLgoV7+7/PiSPikVGkbW8Wb3F6Yxiqk1QfVCnX75kBQuExCw4YLsjfjPB+m
+         ZO4a834Y6e6pSyj1VMclyTbBLP43Dgk2TXoX4lOwyxWIJFeaHnhfoWIp9ktaRdTFeuvT
+         9px2udbVYq9Ol+vo3rYL+VBbnvWEhXMfgc9JYtdJ0DW1ujASNTGQyIHnd2wKqw8oXb2I
+         YmZoLw7cgATb8j++xIz0YDkIZHIlxtkALw75FGFKszAa+wd4f3z+6AXYsEKGnvYRfRzi
+         NY3ZRnxsG0rsLlLyoGQ6mn5TKmCTAlaWeY+5HzReenDLeyrUuZpnHrPYvIYeWBS0TdIt
+         xmVA==
+X-Forwarded-Encrypted: i=1; AL+hErH/MHvKpwA6Zlkl6RVdBheJuaaNvf8J0K6xVD+9B6DVkuREUjYZ7eoGvxeZ/F7T+ZsxSPL82lo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEM6hI+iYg2x0EkRDP29/BqNNIJdTlxm7kY4jSj3DVoHq5uMuFV
+	DPgkzfSQIDFUctKxvJ0u1kVE4pAs+yJTn6Lt2oRfiIzeMjWYdPXrAc9aeaGoxjb/IUg=
+X-Gm-Gg: AZFdTZeourGUxLbg6kTFyk4lDwfrmHjZA3gRXjfWhOEfa9wSWgMG9ENEdztXXqe9fdo
+	nqw6ObAi5XqzRHqigTcfnH7KX7iSC+x8yCbBofuWdp86Lp77xYtaE8SvFrdFyQXFt/tuEQMbTuG
+	2N+LGgaKYzvAtjUD60m6uOpAxnarm+1yWf/LGF+JEJC69rzsBbbhZtmaX3q2uxqerfR/3ku4WUN
+	yJuJJw5m97QPshiYSI/WrmbcmycJaUpQBNU7pjWMU82u09/tX0YeBU/M+6Tcl23L2kcstvs+9OR
+	NgRB0fQOhDwGGQYfcCukYGEvCfGvCjycDHImORd21XWnFvPrDbwRgEICFvM3m8PTC9LDGxaKxsV
+	FiBwJPdJSZ3xMoBJc00K6K+M15nct2LLymD50fRDGxOvXjduDAYM8yRDoZG7tsYsSO+reACKZNY
+	/9N4ZlmLZVPkdN8Mbhpb51G4CPF2lzGgzZPIk5oErxVERTCe9ohwKoMbMS0WkrI2E6myg3whLCZ
+	r3kMNDtTSPiTedHGypM67rVk2f70b3Ao7q+PLalvmVa+T+U6sEjRHoWfVY2HcD100hBwak8OEd+
+	OTtWfamMRWWsWAqSdIoHBb+WAA27H3cgvXc=
+X-Received: by 2002:a05:701a:cb94:20b0:1b6:21d7:4140 with SMTP id a92af1059eb24-1c9b893cfadmr28180507c88.28.1798749026784;
+        Thu, 31 Dec 2026 12:30:26 -0800 (PST)
 Received: from dell ([82.117.226.23])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d047cd103sm95710841eec.0.2026.12.31.12.30.15
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb45204sm110632061c88.6.2026.12.31.12.30.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 12:30:20 -0800 (PST)
+        Thu, 31 Dec 2026 12:30:26 -0800 (PST)
 From: Yuansheng Yang <0xbeac@gmail.com>
-To: Marek Vasut <marex@denx.de>,
-	Stefan Agner <stefan@agner.ch>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>
-Cc: Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	dri-devel@lists.freedesktop.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
+To: "Michael S. Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>
+Cc: Alvaro Karsz <alvaro.karsz@solid-run.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	virtualization@lists.linux.dev,
 	stable@vger.kernel.org
-Subject: [PATCH] drm/lcdif: free the IRQ before dropping the DRM device
-Date: Fri,  1 Jan 2027 04:30:13 +0800
-Message-ID: <20261231203013.3227143-1-0xbeac@gmail.com>
+Subject: [PATCH] vdpa: solidrun: free virtqueues before unregister
+Date: Fri,  1 Jan 2027 04:30:21 +0800
+Message-ID: <20261231203021.3227293-1-0xbeac@gmail.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -108,33 +100,33 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-lcdif_load() registers its interrupt with devm_request_irq() on the DRM
-device, but lcdif_unload() only clears drm->dev_private and lcdif_remove()
-drops the last DRM device reference with drm_dev_put().  The IRQ handler
-therefore remains registered until devres teardown and can run with a
-freed drm_device after remove returns.
+snet_vdpa_remove_vf() calls vdpa_unregister_device() before
+snet_free_vqs().  The vDPA device release frees the containing struct snet,
+so the subsequent snet_free_vqs() dereferences freed memory.
 
-Release the IRQ explicitly in lcdif_unload() before clearing dev_private.
+Free the virtqueues while snet is still alive, then unregister the vDPA
+device.
 
-Fixes: 9db35bb349a0 ("drm: lcdif: Add support for i.MX8MP LCDIF variant")
+Fixes: 51a8f9d7f587 ("virtio: vdpa: new SolidNET DPU driver.")
 Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
 ---
- drivers/gpu/drm/mxsfb/lcdif_drv.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/vdpa/solidrun/snet_main.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/mxsfb/lcdif_drv.c b/drivers/gpu/drm/mxsfb/lcdif_drv.c
-index 2be5a76..4457dbc 100644
---- a/drivers/gpu/drm/mxsfb/lcdif_drv.c
-+++ b/drivers/gpu/drm/mxsfb/lcdif_drv.c
-@@ -222,6 +222,8 @@ static void lcdif_unload(struct drm_device *drm)
+diff --git a/drivers/vdpa/solidrun/snet_main.c b/drivers/vdpa/solidrun/snet_main.c
+index 3e2cea1..afe1ab7 100644
+--- a/drivers/vdpa/solidrun/snet_main.c
++++ b/drivers/vdpa/solidrun/snet_main.c
+@@ -1104,8 +1104,8 @@ static void snet_vdpa_remove_vf(struct pci_dev *pdev)
+ 	struct snet *snet = pci_get_drvdata(pdev);
+ 	struct psnet *psnet = snet->psnet;
  
- 	drm_kms_helper_poll_fini(drm);
- 
-+	devm_free_irq(drm->dev, lcdif->irq, drm);
-+
- 	pm_runtime_put_sync(drm->dev);
- 	pm_runtime_disable(drm->dev);
- 
+-	vdpa_unregister_device(&snet->vdpa);
+ 	snet_free_vqs(snet);
++	vdpa_unregister_device(&snet->vdpa);
+ 	/* If IRQs are allocated from the VF, we should free the IRQs */
+ 	if (!PSNET_FLAG_ON(psnet, SNET_CFG_FLAG_IRQ_PF))
+ 		pci_free_irq_vectors(pdev);
 base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
 -- 
 2.53.0
