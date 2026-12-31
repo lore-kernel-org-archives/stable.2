@@ -1,92 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798749105;
-	b=hGOskELZ5ym9E2+sxS3rvm5bUngtzp0SqSJQl9eUOx6F619Uhkjb/rDry3ZEA3UMGukj
-	 VTZz6T+wMfuuFJaf3wyrkvcsfnT6Pindl2STgeXTrih4c+lyJWWzoZS/UgcXa49NIPc5d
-	 SfsiaC5ibxJozIuRvz0CcvbNsL2hZD5RztCJ+zjSi1uMN+ddNVM3Bpi9f10ez/vW76cV2
-	 5VrP/Qe+fdQN83jFXivAy2EcxkW4Y7/FQgPWvCkA9mBO3PVv/f0QdA36agocx1MN3qjm/
-	 UfPLrs3NX15pvHKmSZ80SZeW2JKe6paSiZW78bvz8DbiGWIwb24TZgth5QjmzYdxRNA==
+	t=1798749112;
+	b=jCDBGcXFmEye27/aC3xAjkIhRRBu8hqGXz9M7nGmD72UJy/5mC6QJe8qT/XhwJaGo3MA
+	 yM0+1inZxJcdy4IRsnsA/e3Kz/scGsiM0g3P+hkHZxZL2Q4wuIGRTE/CC9n9u02OUz0yM
+	 GxMabBYCYfTKX92o3BoP2hZQX0o9D54D6AuUOV72/abHiXwgIOp5jMtJuzQEo4P0oALn1
+	 z+kVlXmhNvE62yBXU2cw4/V4skJuE8kocj+JC0s7u7YBgzflelPMp2j9PWGeJSZYeq3c2
+	 +XZVwTDlrCMYsKL9qPZXWYML/cncaE/Jf3/ZbTY+nZKE3k701Nu1v2MsjwFC0z867ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798749105;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798749112;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=BcoQyjSy1dDXGeSxBAYKL+EVPIMcW5jO/9Z6/rlYCI8=;
-	b=q+zo3FDEwC1KAq1oveHmiwVrcWnjEpjOQ/jU1pSiw+W1lxCOeUlOHQu/RKkt1aGKqiiB
-	 nKZBCXJBNbCUFbLtrYwuIyQfJ8II2jId3v+rREa+DZqGh0Nduw2n+Y1PzxiyOqN3EMxIE
-	 Yv8RE6irgIavc48PRkoiFLPWjyWF48pwG7enBBtG3pK2RBqg4gTuSOQ1M7eheTM8Y10cx
-	 FCfNOP/S6T/XyBKr5ODhXkg7RV2+zGsmcrtryPj4I7Iz5idLGva37/arVmMgfeXGkHym8
-	 iBj8plmUZQ3N8FnAddA3Fnf6QcumEXxIb11R2+cI90DQ5SPuxFJr+/FvK/r8rU8beXA==
+	bh=8Gf6343huZk51XZNX/qWnzZir9Ic1XoIr3GwjNCkm3c=;
+	b=X9jam/NO4E59CyPURECuCdR6ug6VCb3/kciyOzrHjW7xRV6fFy1X5rzcH9UQn8kfC3+7
+	 uHJTV+aoMCrH0RohrsnTiVOKEo4Tn07Qb7mRmWNg+FuyQJRWaKBa9zqv4tkL9J4K1B3x+
+	 wD9D2usfZXBoEOWN5P48d3zx9ugvHi7Y7oRnB0n1oLmm7IUahdihTZTvpKPz+UNCaTBUN
+	 i3l/a+T9VZvQtyEltNC1wXYfCCs5nbFpzIfp0jg3l1suQI3F+pLqPCnVWmflTaKvKUUiS
+	 sqPUpoSMpo6JPAF/+VDIzIwrv3lpieQqQGGxbpBABtKHtJxzhDfO9ffWFC3IpTRmttw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p5mE4jIJ;
-	arc=none smtp.remote-ip=209.85.214.171
-Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ddxTrYEe;
+	arc=none smtp.remote-ip=209.85.216.51
+Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0F22606A31F
-	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 20:31:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0F22606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2A4C606A683
+	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 20:31:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2A4C606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p5mE4jIJ
-Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f717c964faso67132085ad.2
-        for <stable@vger.kernel.org>; Thu, 31 Dec 2026 12:31:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ddxTrYEe
+Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3bd0f5f2336so445698a91.0
+        for <stable@vger.kernel.org>; Thu, 31 Dec 2026 12:31:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798749104; x=1799353904; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798749111; x=1799353911; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BcoQyjSy1dDXGeSxBAYKL+EVPIMcW5jO/9Z6/rlYCI8=;
-        b=p5mE4jIJ29cMwXRpKIZVBbN3cUEuSQLZ8bhJTTH/BlxADCPDUNN0iw7a+idEZX7pKA
-         5ielIq8EbBxqnFaE47QZuCzuSJNBEe6OjcIn1AlL35p1F4mjNDIjViXOivETE6vtgjPv
-         sJQn3cXR8d1IS3JSWXC4YApjWwVPEh4VTQOLEVOO26H3KFqRzxEpcOnu8qhIeLkFnrt2
-         rDxkFtYzxl2Zsb51f5YOuVbig2v02yStb9fPzkMjUEdKP0svLg1i/8P1TFmYVxho9zUl
-         AQ4vFcQpkyToj+53W4Z/zRDGK0eCjY+bH4rPTvEirU8VC9+tjEin6ocVTT9M5wd1pvKT
-         +QTg==
+        bh=8Gf6343huZk51XZNX/qWnzZir9Ic1XoIr3GwjNCkm3c=;
+        b=ddxTrYEeiDHorTqfHZXsToftaDvBgTH5p01yozrMUKc/opWWoPanxAOO4mIUFRnPKh
+         +EOWRGHT2T89t087tcsBHiAwAwSmK8ssA44Tiw6IlV9sWr4sVWSBU+eitMvW68hamEm6
+         MF3lD4K1tODWdUxDB6N81GA+VJGlBsoNQy7dy11eDPSpuwsgROw3ZcFKymQLGYjaMmmb
+         U6d+tis2OQVTxd/CNSRxTy0xgpqPCm/Kl971di3d5J77psKu6vKxHFNboQvw+FfBY5MC
+         CEk9+6EY1VQDcP7S/Mom+HG985W701LjB4QjyYMTeRd7dfRvzYoqvrbz5GDMjwhPrNUW
+         1L6Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798749104; x=1799353904;
+        d=1e100.net; s=20260707; t=1798749111; x=1799353911;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=BcoQyjSy1dDXGeSxBAYKL+EVPIMcW5jO/9Z6/rlYCI8=;
-        b=vM4je8y/c3deleCletkhvGzPtKAT1p5swu/lqSlgUMQ9F3jhPbc7ZWh8qmJRJionjS
-         NysAv46vYMqJBPP+1wdJFcbp7Gv4pM3uBgkeH5V5xDMHnQHIa+pOY9uNdPY2ZmIZiVW+
-         yPRmLcheWXhcZj5ubGXNa7/0VKgWac5xoCVTWSVY0vZNaRH3ZWZ1lLGrZOa+IckbPNhP
-         DaOYaDsV0X4PHfXjCwDbgPPUZzL/GD6ad2FEH+8NtfESZm87xKRzSB5KdLmu3OuSsBfh
-         qxIxEGYpFtoW4fJxSj89qJX6pf6rXadk2kJI8sSZ0w6/YnBsCyg/Mx6W3aLPTuCdHJxk
-         H7qA==
-X-Forwarded-Encrypted: i=1; AL+hErHpSZ30vuuDJtUcvEYq40zVez2OxoAlhbqCpATtGZcZR7QP+UmQMJB9XiFjzWAVIl/zRQlB/KU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE5fWW1edwabGOTBV8PDLYr6JmmQGEZItnKNLn0WrxcfR6Ns/Tp
-	/633TUssjcRAj22wBAYMppJQtQpgQQBOfZGACjEpC2tQcYSXAMjU6jfn
-X-Gm-Gg: AZFdTZeJ5ORmm/5899+MDOBo3zeU99XHgzqPSdFDIZIIJIE8oV0tj2ekak7kI4VaqcN
-	UpJro+4NVvISawQ1DBsAEL3Nu8iy/3u2f2dGrfCnFrCbXDQhYtHaZvr1ueAqDrAabRddmGkRi8Z
-	NyEVchIwMWWeB6nWJ15Dm6RPBIvHImiUh0lt4Us297tQN0OEZlKEYL9FCdgSIQU8ubYDD4rzZST
-	HBTprB4+7/bGrKcabJ356SCkfmb10o+EDVrUOa0a1Wy722BoRH+JKnJ2jLJ805AakUeQ9Z/MfLZ
-	mTgmXUp+QCQuxWZraOPxVX33GIr8TYgiI6zlqG7H6cRMk7y4bOofxeO4YAzt5yL2rKw1KKGFZnG
-	hjRNQFsrA5K/f9GajenfmzBPgQk1+ccfeM7bxyILosAd8Kcs0fpEiXFBURL8/Cx4b4zOL/aOjPR
-	A/Tp2Gdjco0Ji7FaqTK9twL8KQxl9do3X/adIsATHKdEuiXmSN3EUMJRSsU2RYaIPrWqVx+sguy
-	RvjA1yX8xS16nl5nd4QYH48xzVmE5SP5SysOrPvBr2WMLlIiNZXmFLXAqefgBtzp7qnMOcLHrDC
-	ewKNnrW0OnNyHnTBwLmt3bPEucfK3mdDO4EYva4cWs6JZDI8VifDLhnd
-X-Received: by 2002:a17:902:ef4e:b0:2f5:9f70:4f1 with SMTP id d9443c01a7336-2f7722f96f7mr234882505ad.18.1798749104226;
-        Thu, 31 Dec 2026 12:31:44 -0800 (PST)
+        bh=8Gf6343huZk51XZNX/qWnzZir9Ic1XoIr3GwjNCkm3c=;
+        b=smpSkAjhUaQFVpFYppi98yhykgsWGKClhHMR6GdItJ5Or/0e3zzS5MJFIWsEIOmthX
+         q6nUbEbifU3rBXt7/r11t2mm3uGycD/EFzW2wrX1bpODlqeryoB3EFSXI24qiGHBq66q
+         B/xKZ+IUOpQjBhANhEXh0eMa7pDSPGZgRRO+YfuiUNhwmNDOIaXm+r7U9Bh+iDqe1GHH
+         c5hi2DDXq5QO0Esu3OlzqUV9h+QUUTdPWot6VD4M1jIm/9M1uY8AJifI2FwYe/cLB6rE
+         mGR6RbFAQyJycDAxAQTqvTBixEia0Enw3l0BjGF+PGgp+4qc7e0YSsPq6n5lr0DpcWO2
+         +GxA==
+X-Forwarded-Encrypted: i=1; AL+hErFdKHOkHMAKBPO21t9KPJjJJOHUSVLq7E6p+TUh4QlsOUUhEY6itHKYe2UXtxFZkl/Oriww3os=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHTEQmn/hVTRZToIASukigS8CUDtupYvWQpQQL/gWa7D0n2c4fL
+	WRNTUSjrV6AvYUhqUArWi8p9NVaLCC7EJUGfyAx4sCHsIRdnGCT27mCz
+X-Gm-Gg: AZFdTZeKoaaTOgbNo1vs289tGyFRxC+wlMGqIFMLM/2vuJbEuDTbEyWv2g0FkDq/e0e
+	TcaKGzr8ABvzQk2OnaeX6dCU40cMFqwBVDaFkY3YevTWFatDjezBqCXV1KMHTJhG0nTLJAowS4u
+	IIugv98rv1EDgXi1MYJR8JNlbVsZ0gvA+6MT/3UA330Oja7mFaLJhuB4ieM9NoguNkTLUwmRBfE
+	bdWXNYSdUxTwELZKJOxcfX0znnXzy1VLZkgsJAnd2oPc3YhpnkwW/KbDAS+3INvq3o8mUEBsja9
+	7/6FjgK9HbwI+qAmtSJIneFKKdyrBcJMe4M5tUaKQMgSbrrkwIWj8AJ/f+93hfLAwpnU7dmfleo
+	KFdVx1/OntN0HlP1+L34WcwdUmnLx2QZ4ZoO5qnDldDdjxBg4qAtXgQoxBFa61CVPbTz8ZwBVq6
+	EyaZo8fSzvYzZG2yIk7VwEbiqRz8+ZRaInIO2xs3mFHDVrIOxLKy5xeeNcOsjkH+SS/3HX9K4ZA
+	Qs9XmA8mhMKk6zr2ygWF6uOz2VkNn5cNjJsILB56/N/Xw/+D4j92g/A38S1tLqdzNeA431o5Inz
+	+urgczBET4P6yHTEurcyRJ54oxkU5hi7F6s=
+X-Received: by 2002:a17:90b:4c81:b0:3bc:787b:30bb with SMTP id 98e67ed59e1d1-3bc787b3225mr11428575a91.42.1798749111055;
+        Thu, 31 Dec 2026 12:31:51 -0800 (PST)
 Received: from dell ([82.117.226.23])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58d8ad179sm257592095ad.67.2026.12.31.12.31.41
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc7d6f20afsm26516102a91.6.2026.12.31.12.31.47
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 12:31:43 -0800 (PST)
+        Thu, 31 Dec 2026 12:31:50 -0800 (PST)
 From: Yuansheng Yang <0xbeac@gmail.com>
-To: Alasdair Kergon <agk@redhat.com>,
-	Mike Snitzer <snitzer@kernel.org>,
-	Mikulas Patocka <mpatocka@redhat.com>,
-	Benjamin Marzinski <bmarzins@redhat.com>
-Cc: dm-devel@lists.linux.dev,
+To: "Michael S. Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	Mike Christie <michael.christie@oracle.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>
+Cc: Paolo Bonzini <pbonzini@redhat.com>,
+	Stefan Hajnoczi <stefanha@redhat.com>,
+	virtualization@lists.linux.dev,
+	kvm@vger.kernel.org,
+	netdev@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] dm integrity: drain bitmap work before teardown
-Date: Fri,  1 Jan 2027 04:31:39 +0800
-Message-ID: <20261231203139.3228789-1-0xbeac@gmail.com>
+Subject: [PATCH] vhost-scsi: sync RCU readers when freeing workers
+Date: Fri,  1 Jan 2027 04:31:45 +0800
+Message-ID: <20261231203145.3228893-1-0xbeac@gmail.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -99,66 +103,33 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In mode B, bitmap_block_work() runs on writer_wq and queues
-bitmap_flush_work on commit_wq.  dm_integrity_postsuspend() cancels
-bitmap_flush_work and drains commit_wq without draining writer_wq, and
-dm_integrity_dtr() destroys commit_wq before writer_wq.  A pending
-bitmap_block_work() can therefore queue delayed work on a freed
-commit_wq and later run on freed memory.
+vhost_scsi_release() calls vhost_dev_cleanup(&vs->dev, false), which
+skips synchronize_rcu() before vhost_workers_free() destroys the vhost
+workers.  A concurrent lockless vhost_vq_work_queue() caller can have
+already fetched vq->worker under rcu_read_lock() and then queue work on
+the freed worker.
 
-Drain writer/offload/wait workqueues before cancelling bitmap_flush_work
-in postsuspend, and tear down writer_wq first in dtr before cancelling
-the delayed work and destroying the remaining workqueues.
+Pass sync=true so workers are only freed after RCU readers complete.
 
-Fixes: 468dfca38b1a ("dm integrity: add a bitmap mode")
+Fixes: 5efd97e6f0c7 ("vhost: synchronize with RCU readers when freeing workers")
 Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
 ---
- drivers/md/dm-integrity.c | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+ drivers/vhost/scsi.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/md/dm-integrity.c b/drivers/md/dm-integrity.c
-index b83bdde..f1d5d38 100644
---- a/drivers/md/dm-integrity.c
-+++ b/drivers/md/dm-integrity.c
-@@ -3827,8 +3827,12 @@ static void dm_integrity_postsuspend(struct dm_target *ti)
- 	if (ic->recalc_wq)
- 		drain_workqueue(ic->recalc_wq);
- 
--	if (ic->mode == 'B')
-+	if (ic->mode == 'B') {
-+		drain_workqueue(ic->writer_wq);
-+		drain_workqueue(ic->offload_wq);
-+		drain_workqueue(ic->wait_wq);
- 		cancel_delayed_work_sync(&ic->bitmap_flush_work);
-+	}
- 
- 	queue_work(ic->commit_wq, &ic->commit_work);
- 	drain_workqueue(ic->commit_wq);
-@@ -5553,18 +5557,18 @@ static void dm_integrity_dtr(struct dm_target *ti)
- 	BUG_ON(!RB_EMPTY_ROOT(&ic->in_progress));
- 	BUG_ON(!list_empty(&ic->wait_list));
- 
-+	if (ic->writer_wq)
-+		destroy_workqueue(ic->writer_wq);
- 	if (ic->mode == 'B' && ic->bitmap_flush_work.work.func)
- 		cancel_delayed_work_sync(&ic->bitmap_flush_work);
--	if (ic->metadata_wq)
--		destroy_workqueue(ic->metadata_wq);
--	if (ic->wait_wq)
--		destroy_workqueue(ic->wait_wq);
- 	if (ic->offload_wq)
- 		destroy_workqueue(ic->offload_wq);
-+	if (ic->wait_wq)
-+		destroy_workqueue(ic->wait_wq);
-+	if (ic->metadata_wq)
-+		destroy_workqueue(ic->metadata_wq);
- 	if (ic->commit_wq)
- 		destroy_workqueue(ic->commit_wq);
--	if (ic->writer_wq)
--		destroy_workqueue(ic->writer_wq);
- 	if (ic->recalc_wq)
- 		destroy_workqueue(ic->recalc_wq);
- 	kvfree(ic->bbs);
+diff --git a/drivers/vhost/scsi.c b/drivers/vhost/scsi.c
+index 8beeff0..62c4a0e 100644
+--- a/drivers/vhost/scsi.c
++++ b/drivers/vhost/scsi.c
+@@ -2448,7 +2448,7 @@ static int vhost_scsi_release(struct inode *inode, struct file *f)
+ 	mutex_unlock(&vs->dev.mutex);
+ 	vhost_scsi_clear_endpoint(vs, &t);
+ 	vhost_dev_stop(&vs->dev);
+-	vhost_dev_cleanup(&vs->dev, false);
++	vhost_dev_cleanup(&vs->dev, true);
+ 	kfree(vs->dev.vqs);
+ 	kvfree(vs->vqs);
+ 	kfree(vs->old_inflight);
 base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
 -- 
 2.53.0
