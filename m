@@ -1,101 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798700276;
-	b=0MuccfnSrT8dW8lEq2gCalVk6cCqrpKSvq87x3JPxFKusUW6K2Y2Rd59eRLx6ZiJaMew
-	 ngMCqFLoQ9e/hlpaJ+QC1pLG2J0DjCqedFF8dZkX1BFX60Zi52DMBlo0sh2L5m62eWlIl
-	 v2UFSSk4afFaCdYXl+Xm/Y+Xt0g2OdGK7xuCkWNN6U/rq+muoC97Tsw34CjtdBKK0P4Fa
-	 cTSQ+kgx8H9vMS/mlbR59eteG+3zjq7gMb3yfGa/TaIJfF4Q3fPg/pFc3bfPNP7QF1AD2
-	 p2uLb+PwQkBZBp5ilcuLItokL3y5tTIzVPsJzZ9RuYM8VwQNG5ogfUDDxeYdY3zGpzg==
+	t=1798700317;
+	b=Sm32zEc5VpdZ0MBrj4M28cDKut4mOfQDNyjwwjhNRG3aA8qf/lS6WQG/faLKJPIj2H9V
+	 yHpaop11JfpgkXRNOH9Ku+Ilp/dFFrdRQ0RergUcLcjTCwpZ86JL6rbG//uKgvlhXOmev
+	 hWXARwFcLkzJmcFirAuQnCkfQWxKGoNdCIQ+RC/6sH3einhRpkCgLKEHEXBbkJ0bTYFvg
+	 IrE10rhJvQwZac9i0wi/isrifKgb0pyAa+QLq4WBWAqOCfuohnLIFuRFQiw0aSS0cI4tH
+	 OU4HiYKhxyeoQH+0j7c6Gkqu8+NJCBn24qfyakCBXcF7I9QKWHBB2PGpoo5FO5U4p6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798700276;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=7WvXQueQ1Xob+vPNCGprd1QLjxWm9keMce54LqwTKsc=;
-	b=Tp8w2sWYtsjb2+0RotfV3kcc7LdjECD6AIT77uLeauFnZ1OC+ezX31dfaWx9oFOL9ZAJ
-	 anETTU03jTNmbAzVcZ1a7Gm/sW1WwDC3SNvQHrZdfqfLW9BA4rJhn2Uk688Rl+1DrD9mj
-	 mualmpsBOY2HQLxVnE9R5cVA5WZbBpLe5pHShHUQTyIRjjxdffAxHv3iFQJT/NpMRnLWr
-	 9e4W0c+qyjJyMercnQPtZXF9OehFC/bPgJvFgC+0ZfKajdeEnJZDDoN+I4rJIj7s+2mhx
-	 74DSNM+27VBRhn7K4Xcs0k2vMMQcFil0/RapQNkDWwlvyGZb/a0hqDQ29qrX/1uruQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798700317;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Bx50ClDuZX/eTiYSy1OxsxjvjCw08mO27b+LFwSO/k4=;
+	b=muKCJGXI4cccEJppywghoRZGpSu4wBPrH51ZK1J5x9+JnPussmOdfaJaL7/wsmA30AXW
+	 HdxK9P2LHOrX4+Ilv0SAmlKelhSY0HjH2SVPIRHmYNduGh8+DDQin2TsF9UyxRL82BjaU
+	 w0LrMppClIEywHEZ107vlyLRvDLNZLuAMLKzehgnWyWUB9zrqtn+7U/KBa021vNs5GpCW
+	 g+FT7pV6P/Qx7Kgjh980s0QjHHSPtprivCIrdDzOiILHzHQnuwfTNdG6mbH0gwaQxiClf
+	 /MBLN1CSKZE2HlW3hkGK1rORx9OLTDMgw6Z8loNGltAngsUabgUSfysw9D4BrCoftkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lB3WRwzo;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PrPiJwjR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97E29606A683
-	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 06:57:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97E29606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2117A606A31F;
+	Thu, 31 Dec 2026 06:58:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lB3WRwzo
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4f1507310a7so3397232f8f.0
-        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 22:57:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798700274; x=1799305074; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7WvXQueQ1Xob+vPNCGprd1QLjxWm9keMce54LqwTKsc=;
-        b=lB3WRwzolB9MnnkCssSmaVv8v8IXz2YH4ZEVXwqNiPB47bMFH+DDh41Nb5XNwOM3bs
-         6n1vIKkgKKBfs23rA0SnWPZTYwCScgduysTH/Slhngf5lh0MMO1SWT6KPZCNdVeSTZli
-         FqRjCPrWgAJ8aQ3fHaVtO0XGk+iDyI7J2aE7aQlzic/GogzI4iBAxr973O9QT/4IfyKQ
-         kV3/AeunGZVUWv38fBJYoDHsaWMtlif6AVyvFDzu4pzjAfLMRhkvVXHsjKmi9QxcXYe2
-         vuNwryitLbyRPeYNFXtAkZYggLwDL/yeL5YBoPSXHtI3xN63SQHbT6v2X7MtyXNnS8kA
-         UTqQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798700274; x=1799305074;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=7WvXQueQ1Xob+vPNCGprd1QLjxWm9keMce54LqwTKsc=;
-        b=kwTuKhavDn1tN9CJi/U1kdIMS6U/y1RDCObKoxgh61cZV1Te7aCcRuJFex0b7su4sl
-         vPx5VZONHGMogjYl9pXPSHhIJH9qB6An9WE2bgW5dHuuv516CAErwI9qfRGGtufRqzb5
-         cUp16JIcbwSnKs7tNQsxtHAKbpll/3THdB4f7r4F0ClFbPqIDeBJqK1KOGMJI1LgZwkn
-         R3miPSAosFe09cdfGqIv3tRu3QheJLq//xxSQru84upCkYcC313Pc8ysxnizebZr3aXP
-         21MHO4y6Sqp1OXlTe8jQwZEHSXTvgtPmjFdXyNtA8Yberpguz145M7mhXKzDOYohNgdB
-         lNhA==
-X-Forwarded-Encrypted: i=1; AL+hErFcPIPCGIA1AyRusf2ksBu/MAOx+xSigJyVa/fxk5yjhCjaF9w7I4M2rpQPg1AH9TKUsoZVOoI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEYmDEuAuOIiJwr0K0TtxifIipamkeroz8vCDgBVgiovS0rlDUi
-	dxQarwQVc1SZgymxZT8kSDdanXIuzwPqD+Z5IxTy5IfTdk5jBJCkWWNt
-X-Gm-Gg: AZFdTZfHwO3zoxzCy1hRkztGnTzUJszyKg5d8Zs82rX5x7p6gvwsnf9JbaFxqtUGTGe
-	A4FFcDlI71l8dRkG5xBMNVyfraghxF3BIvY3Ii4UeQzMwl5xKJkUNxAaAN7V5H4scHzvV7Nm+qi
-	txSKeAiGuWmxDeqLdpsdJ0vzpTXFXmcRK4uPLhSDnnRBArg5gpzBQecgd8lefcEl+3I01LqryLJ
-	j9V9GxeAEQ1bFq46CZBMOthPCNtyJO1rFfZ7FMpDPgalWTfFAYTCeFYc6qXs46U23yQUMr7/VS0
-	v5ICynRm87PPQNuzkGqUn1L0Kf4at9oSl1CfUHgkQRhgykp0vF8zKvtJoYUNOnRbBl1nlpe9nkX
-	hTvmDPoirB/ao5Cx3sbaypTL4VqrHbbl6n9p3Bkh1D7bdOIynl3z73cNNIqILzeIoEkCzbJfFen
-	t5Lh7mO61W7+IzxgHPNyzjMZgfqWFD21l56xyUmA4fXtzUyjhseifS943k9XpdjlhAaKHVaq4zA
-	vACcIHeSmKBgkHvpDlmqPZa00vaLj0gizGt/HUrp6p0b5yfUZKFqZlm0NARaAKW2tGCLort8UYD
-	Gcn+O2sTO6Jl9R8W9QZgaRMbntphPIpHJRYuhGky1x6fJh/P5ue2Wx7yAqwQnnQuiYilFexv2tE
-	LWRsnYN/yzG6TpYJrkCMfhYal1idt
-X-Received: by 2002:a05:6000:22c2:b0:4eb:bbd5:4f22 with SMTP id ffacd0b85a97d-4f00dfeaa88mr43585238f8f.23.1798700273831;
-        Wed, 30 Dec 2026 22:57:53 -0800 (PST)
-Received: from pop-os.. ([51.39.17.161])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f14e68a588sm43339467f8f.5.2026.12.30.22.57.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 22:57:53 -0800 (PST)
-From: Ahmad AG <ahmadag1001@gmail.com>
-To: Theodore Ts'o <tytso@mit.edu>
-Cc: Andreas Dilger <adilger.kernel@dilger.ca>,
-	Jan Kara <jack@suse.cz>,
-	Baokun Li <libaokun@linux.alibaba.com>,
-	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
-	Ritesh Harjani <ritesh.list@gmail.com>,
-	Zhang Yi <yi.zhang@huawei.com>,
-	Miklos Szeredi <miklos@szeredi.hu>,
-	Amir Goldstein <amir73il@gmail.com>,
-	linux-ext4@vger.kernel.org,
-	linux-unionfs@vger.kernel.org,
-	stable@vger.kernel.org,
-	Ahmad AG <ahmadag1001@gmail.com>
-Subject: [PATCH] ext4: make fdatasync commit the first link of a tmpfile
-Date: Thu, 31 Dec 2026 09:57:41 +0300
-Message-ID: <20261231065741.1100641-1-ahmadag1001@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PrPiJwjR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 110D41F000DA;
+	Thu, 31 Dec 2026 06:58:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798700316;
+	bh=Bx50ClDuZX/eTiYSy1OxsxjvjCw08mO27b+LFwSO/k4=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=PrPiJwjRgFJrukogGR1eJB1c+P2lnt4RL7CEuPDyuQn2urYtIats4UJdEayyQKObq
+	 tAmtA0pqF5MRwXzii9IVzdn2rfo/MCfeqjLkNIzmdI3tuINnwczWPiwfZLbltMlM6u
+	 yZaP4Hh9241hpMFzgjqRxVuHtHwvkkJMyXNw+9uUmi/J1jnrl/eLyiCQeWrn9lSwWm
+	 FeP0bUhbyf0owuT+JKiRS2xirsK/51szgwffXxoKiBfZMCkZokF9uSN3l5Nu3Lq7fG
+	 reJWs3Rae1csw9AJszh4QVIedw+eM9dNGUMsIKUsWwuqJ41Lia96Q6MMQHgozBJr0e
+	 8xLqVkO8mp0TA==
+Subject: Re: [PATCH net] virtio-net: require CTRL_VQ for DEVICE_STATS and
+ CTRL_GUEST_OFFLOADS
+From: netdev-bot+sashiko@kernel.org
+To: 17868388227@163.com
+Cc: mst@redhat.com, jasowangio@gmail.com, eperezma@redhat.com,
+ netdev@vger.kernel.org, virtualization@lists.linux.dev,
+ xuanzhuo@linux.alibaba.com, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org, byu@xidian.edu.cn, 26031212613@stu.xidian.edu.cn,
+ kuba@kernel.org
+Date: Thu, 31 Dec 2026 06:58:35 +0000
+Message-ID: <179870031561.2435140.580110528101943573@kernel.org>
+In-Reply-To: <20261228065653.506891-1-17868388227@163.com>
+References: <20261228065653.506891-1-17868388227@163.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -105,80 +65,193 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-A program opens an existing file on overlayfs, overwrites a block in
-place and calls fdatasync(), which returns success. If power is lost
-before the next journal commit, up to about 5 seconds later, the file
-has its old content again. O_DSYNC writes and msync(MS_SYNC) lose the
-data in the same way.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-On the first open for writing, overlayfs copies the lower file into an
-O_TMPFILE inode on the upper filesystem, calls fsync on it and then
-links it into place. The link runs in a new transaction, but
-__ext4_link() records that transaction only in i_sync_tid. An overwrite
-in place does not move i_datasync_tid either, so fdatasync() finds its
-transaction already committed and returns without a commit. After a
-crash the inode is still on the orphan list and is deleted, and
-overlayfs shows the lower file.
+Critical: 0 · High: 1 (1) · Medium: 1 · Low: 1
 
-An fsync of the directory would help, but this program made no name and
-cannot know that overlayfs did. A file made with O_CREAT has no such
-gap: __ext4_new_inode() sets i_datasync_tid in the transaction that also
-adds the name. A program that uses O_TMPFILE, fsync and linkat() on ext4
-itself loses the whole file.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-The first link is what makes the data of a tmpfile reachable after a
-crash, so record it in i_datasync_tid as well. Further links and renames
-do not need this, because the inode already has a name.
+- [High] The guest-offloads control command can still hit
+  BUG_ON(!VIRTIO_NET_F_CTRL_VQ) after this patch.
+- [Medium] For VIRTIO_NET_F_CTRL_GUEST_OFFLOADS, the patch replaces a
+  crash that needs an explicit admin action with an unconditional probe…
+- [Low] The patch combines two independent fixes with different stable
+  ranges in one hunk of virtnet_validate_features().
 
-Found by code inspection with the help of an LLM and confirmed on an
-unmodified kernel in a VM, without error injection.
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but
+  virtnet_config_changed_work() lets a device-supplied config value…
 
-Tested with a reset right after the sync call returned, on ext4 with
-default options, data lost / tries:
+--
 
-                                        before     after
-  overlayfs, fdatasync                  10 / 10    0 / 20
-  overlayfs, O_DSYNC                    10 / 10    0 / 20
-  overlayfs, msync(MS_SYNC)             10 / 10    0 / 20
-  overlayfs, LMDB commit                10 / 10    0 / 20
-  ext4, O_TMPFILE + linkat + fdatasync   5 / 5     0 / 5
+virtio-net: require CTRL_VQ for DEVICE_STATS and CTRL_GUEST_OFFLOADS
 
-500 copy ups, each with fdatasync(), take 1000 journal commits, not 500.
+This patch extends virtnet_validate_features() so that devices offering
+VIRTIO_NET_F_DEVICE_STATS or VIRTIO_NET_F_CTRL_GUEST_OFFLOADS without
+VIRTIO_NET_F_CTRL_VQ are rejected at probe time. The goal is to keep the
+control commands used by those features from reaching the BUG_ON() in
+virtnet_send_command_reply().
 
-Fixes: af51a2ac36d1 ("ext4: ->tmpfile() support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ahmad AG <ahmadag1001@gmail.com>
----
-One related case is left. With metacopy=on, a chmod before the first
-write still loses the data (5 of 5 before and after this patch). There
-copy up removes the metacopy xattr after its fsync, and fdatasync does
-not wait for that. I will send a separate overlayfs patch for it.
+> diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+> index 5eef2c3159638..2551d79741c22 100644
+> --- a/drivers/net/virtio_net.c
+> +++ b/drivers/net/virtio_net.c
+> @@ -6733,6 +6733,10 @@ static bool virtnet_validate_features(struct virtio_device *vdev)
+>  	     VIRTNET_FAIL_ON(vdev, VIRTIO_NET_F_NOTF_COAL,
+>  			     "VIRTIO_NET_F_CTRL_VQ") ||
+>  	     VIRTNET_FAIL_ON(vdev, VIRTIO_NET_F_VQ_NOTF_COAL,
+> +			     "VIRTIO_NET_F_CTRL_VQ") ||
+> +	     VIRTNET_FAIL_ON(vdev, VIRTIO_NET_F_DEVICE_STATS,
+> +			     "VIRTIO_NET_F_CTRL_VQ") ||
 
- fs/ext4/namei.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+[Severity: Low]
+Would it make sense to split this into two patches, each with its own Fixes:
+tag?
 
-diff --git a/fs/ext4/namei.c b/fs/ext4/namei.c
-index f4f73fa24281..d22b106e6ee5 100644
---- a/fs/ext4/namei.c
-+++ b/fs/ext4/namei.c
-@@ -3316,8 +3316,14 @@ int __ext4_link(struct inode *dir, struct inode *inode,
- 		/* this can happen only for tmpfile being
- 		 * linked the first time
- 		 */
--		if (inode->i_nlink == 1)
-+		if (inode->i_nlink == 1) {
- 			ext4_orphan_del(handle, inode);
-+			/*
-+			 * Until this transaction commits, a crash deletes the
-+			 * inode and its data, so fdatasync() must wait for it.
-+			 */
-+			ext4_update_inode_fsync_trans(handle, inode, 1);
-+		}
- 		if (dentry)
- 			ext4_fc_track_link(handle, inode, dentry);
- 	} else {
+The two checks added to virtnet_validate_features() in
+drivers/net/virtio_net.c have different stable ranges:
+
+    Fixes: 3f93522ffab2 (July 2017) covers the CTRL_GUEST_OFFLOADS check
+    Fixes: 941168f8b40e (April 2024) covers the DEVICE_STATS check
+
+Stable trees that predate device stats, such as v6.6, have the first problem
+but do not define VIRTIO_NET_F_DEVICE_STATS, so this line would not compile
+there.
+
+With a split, the CTRL_GUEST_OFFLOADS part could be backported on its own.
+
+> +	     VIRTNET_FAIL_ON(vdev, VIRTIO_NET_F_CTRL_GUEST_OFFLOADS,
+>  			     "VIRTIO_NET_F_CTRL_VQ"))) {
+
+[Severity: High]
+Can the guest offloads command still reach the BUG_ON() when the device
+offers neither VIRTIO_NET_F_CTRL_GUEST_OFFLOADS nor VIRTIO_NET_F_CTRL_VQ?
+
+This check in virtnet_validate_features() only looks at the
+CTRL_GUEST_OFFLOADS bit, but virtnet_probe() in drivers/net/virtio_net.c
+fills vi->guest_offloads without looking at either feature:
+
+	fbit = virtio_offload_to_feature(guest_offloads[i]);
+	if (virtio_has_feature(vi->vdev, fbit))
+		set_bit(guest_offloads[i], &vi->guest_offloads);
+
+virtnet_clear_guest_offloads() and virtnet_restore_guest_offloads() then send
+the command whenever that mask is non-zero:
+
+	if (!vi->guest_offloads)
+		return 0;
+
+	return virtnet_set_guest_offloads(vi, offloads);
+
+virtnet_xdp_set() returns -EOPNOTSUPP when CTRL_GUEST_OFFLOADS is missing,
+but only if one of TSO4, TSO6, ECN, UFO, CSUM, USO4 or USO6 is present. These
+guest_offloads[] entries are not covered by that test:
+
+	VIRTIO_NET_F_GUEST_HDRLEN,
+	VIRTIO_NET_F_GUEST_UDP_TUNNEL_GSO_MAPPED,
+	VIRTIO_NET_F_GUEST_UDP_TUNNEL_GSO_CSUM_MAPPED,
+
+For example, take a device offering VIRTIO_F_VERSION_1 and
+VIRTIO_NET_F_GUEST_HDRLEN, with none of the seven listed bits and neither
+CTRL_GUEST_OFFLOADS nor CTRL_VQ. It passes validation, and the first XDP
+program attach would go:
+
+virtnet_xdp_set()
+  virtnet_clear_guest_offloads()
+    virtnet_set_guest_offloads()
+      virtnet_send_command()
+        virtnet_send_command_reply()
+          BUG_ON(!virtio_has_feature(vi->vdev, VIRTIO_NET_F_CTRL_VQ));
+
+Could the offload helpers be made conditional on CTRL_GUEST_OFFLOADS, or the
+virtnet_xdp_set() test be extended to cover every entry in guest_offloads[]?
+
+>  		return false;
+
+[Severity: Medium]
+Is failing probe intended for a device that offers
+VIRTIO_NET_F_CTRL_GUEST_OFFLOADS without VIRTIO_NET_F_CTRL_VQ?
+
+Before this patch, such a device could bind and pass traffic, provided it
+offered no other feature tied to CTRL_VQ. The only use of the bit in
+virtnet_probe() sends no control command:
+
+	if (virtio_has_feature(vdev, VIRTIO_NET_F_CTRL_GUEST_OFFLOADS) &&
+	    (vi->guest_offloads_capable & GUEST_OFFLOAD_GRO_HW_MASK))
+		dev->hw_features |= NETIF_F_GRO_HW;
+
+The BUG_ON() was only reached later, by an XDP attach or detach in
+virtnet_xdp_set() or a GRO_HW change in virtnet_set_features().
+
+With this check, virtnet_validate() returns -EINVAL and the guest has no
+interface. VDUSE looks like an in-tree source of such feature sets, since
+features_is_valid() in drivers/vdpa/vdpa_user/vduse_dev.c forbids CTRL_VQ for
+net devices and does not filter the bits that depend on it.
+
+DEVICE_STATS is different, because probe always sends
+VIRTIO_NET_CTRL_STATS_QUERY and would have hit the BUG_ON() anyway.
+
+virtnet_validate() already clears optional features it cannot use:
+
+	if (virtio_has_feature(vdev, VIRTIO_NET_F_STANDBY) &&
+	    !virtio_has_feature(vdev, VIRTIO_NET_F_MAC)) {
+		...
+		__virtio_clear_bit(vdev, VIRTIO_NET_F_STANDBY);
+	}
+
+Could CTRL_GUEST_OFFLOADS be cleared the same way, provided the
+virtnet_xdp_set() test also covers every guest offload?
+
+If rejection is intended, could the commit message describe and justify the
+behaviour change, given the Cc: stable tag?
+
+>  	}
+
+[Severity: High]
+This is a pre-existing issue and was not introduced by this patch, but can a
+device-supplied config value reach the same BUG_ON() through
+virtnet_config_changed_work() in drivers/net/virtio_net.c?
+
+When VIRTIO_NET_F_STATUS is negotiated, the work item acts on the status
+field without checking for VIRTIO_NET_F_GUEST_ANNOUNCE or
+VIRTIO_NET_F_CTRL_VQ:
+
+	if (v & VIRTIO_NET_S_ANNOUNCE) {
+		netdev_notify_peers(vi->dev);
+		virtnet_ack_link_announce(vi);
+	}
+
+virtnet_ack_link_announce() then sends the command unconditionally:
+
+	if (!virtnet_send_command(vi, VIRTIO_NET_CTRL_ANNOUNCE,
+				  VIRTIO_NET_CTRL_ANNOUNCE_ACK, NULL))
+
+If a device offers STATUS without CTRL_VQ and sets VIRTIO_NET_S_ANNOUNCE in
+its config space, bringing the interface up looks sufficient to trigger it:
+
+virtnet_open()
+  virtio_config_driver_enable()
+    virtnet_config_changed()
+      schedules config_work
+
+virtnet_config_changed_work()
+  virtnet_ack_link_announce()
+    virtnet_send_command()
+      virtnet_send_command_reply()
+        BUG_ON(!virtio_has_feature(vi->vdev, VIRTIO_NET_F_CTRL_VQ));
+
+The existing GUEST_ANNOUNCE entry in virtnet_validate_features() does not
+cover this, because the status bit is honoured even when GUEST_ANNOUNCE was
+not offered.
+
+Would it be worth sending the ack only when vi->has_cvq is set and
+GUEST_ANNOUNCE was negotiated?
+
 -- 
-2.43.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261228065653.506891-1-17868388227%40163.com
