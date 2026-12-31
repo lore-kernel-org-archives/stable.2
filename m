@@ -1,94 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798694464;
-	b=EUnioGttifzR79kcAFQqykp7Qd4uvKSmMlIJXzQyslZk87m8yooIHAfGDIJJWfllsEig
-	 FQUIcAFKH4aTfcGCNEUDCu6cXEUnepZxK6h/EZJfVDSJ7W+gg6tcWKXUT335mg8Cuh1cp
-	 +qeZNZ0NqErzrG+2vic9yslOKWaQpx22mt5Lxh4jl0f+HZRs/2ZgZd+mKSzElF4g2/iyM
-	 0dVzIn/UXpl5rcUvsO3+SVpie4OlhSNmphyL1aU32Sp7BVj23YdTzKwdQ+eMNMPIi0bPj
-	 cMADSNi82tyOp206aEwxJ3KravQUQ9VRjxh7l9z38Unfi63WI2NgmCObG4S0tsr9xIA==
+	t=1798695183;
+	b=okTwofXJP8kgw2106N+3dRmFJWqn1XwGjRyqLTyNZUtEEqgp2G0ME2fIIMUf68+sDHgk
+	 ojwLlofjPYOAyOcIIxDueQKMhDQnx02EVettdp3FyMpdGG7qokxc0jTZkUMGOoY4RHXWw
+	 I31bDCOsOzQzz/QId00r0TMuNKq4yccjtePFP+9zV2hE+z6rcYUuRIHDixwqZwXyqO9pu
+	 Bt7w8Wuc7om1XRGP5tfjd7cmt8GW7TqijSNlpVr946BP/hOFLgfIOC5kfOMOC0w+DyqXB
+	 fPuBitzk+u2gveL1wg0WHUNel4iSJbj9juG3WDFr49hJ63UPD6XSuBiM6eprDiBw2YA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798694464;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=JWB+9BBsXeyeP2sGPpJyHpToXCG/zaKL5IOS1HfBtpI=;
-	b=MZlUVIhDaVWY9XTNehBISgH33dqB6bGVkoA3a9wx6vbnpIDSD2/e9Id/T4pC+Vswxl4X
-	 6lHeW1HXHg6yRftemjDPwdMAS7ikndYVW8P6OGR9T12s95K/MudLCreX0AdzIWjxO1QWG
-	 rTarKIGyES2IU38teCVvK5o6rsfiQw7WhdUIYa03cnrp3xGehRW3sv8zNninNXBiVaTgO
-	 Lw3b64tqHScOpDII1RNNNk4lpWsoNbwIGYKzaaioYYQOKAJH4PT3R7z43xWk1ORzlkaKG
-	 4Z96bz6Y2LTHRO91KaEYl4Cc6+OnZtFXYVTsqyqAJcagg50YjT9FXV30nPZbT2zBuKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798695183;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=wku8zg4EKbq3/Cooj6irYzDk/ikLt/dG4vBQMf2qyAg=;
+	b=fXFGSFski8nslvTTfS6eHHJrnpyYhAsalkmevDyeRfDOXOEdApNBO2cbBvXhZHRmHgiB
+	 okalC7SROIKgxccap8P/z57jbfq3wWZVHWCjGtgiY34Z28KQo7ZZBFF5o1zOmOb6jvxUM
+	 Onf7LOp+EdPuMc7iMsUrcabGjL/OdCJoX+AhpFnjwYEMRtqetV7WDB58e0KvzfSMMuL78
+	 4lEYvf/NCxH/QGLFrFN2jzlDQKHeR5NDgwHohEP7VgqrHoeE8UPuHIuAUhRZzewhMBHh0
+	 QJxuobXv5pF6NlGAuRwkUSmYT4zeOgREezGb//PMwdSILooZMd/ErElh3Ufq5KIl2Sg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="AT6/bk8y";
-	arc=none smtp.remote-ip=209.85.167.175
-Received: from mail-oi1-f175.google.com (mail-oi1-f175.google.com [209.85.167.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jMr6ohVV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83B4B606A31F
-	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 05:21:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83B4B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A79F4606A683
+	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 05:33:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AT6/bk8y
-Received: by mail-oi1-f175.google.com with SMTP id 5614622812f47-4ed6d69bdfaso4800587b6e.3
-        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 21:21:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798694463; x=1799299263; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=JWB+9BBsXeyeP2sGPpJyHpToXCG/zaKL5IOS1HfBtpI=;
-        b=AT6/bk8yEIg82bRMtcv6gzUNhg2maR12/f/hry7Zffdsol1pB5fEh8yU6GBbWLo8nr
-         1Uk9qShXYIkrxnNlPVgzoVkIgnMOtp8IpYwt5C2Zw8C5n4A/RRmh5M3nsJBsJch4ahW/
-         tueuY2Ya6QKxq+GCZb5A70hF6kexxWaE1koLaPh4vDwEAhZ24a+IhbiC7NdGlb3Q5ISR
-         LkFdlrCu7gkeUwO0k0aHedvJ+4h9cV6GhObvg5jOg5EPnoITTgf5q4IRVdrtwmXW/451
-         EDwcENhdEDdO4LY9t+cn3vO68pTKecdpFwxFJhiA1DhD8Zqix/QVRbOZ/TZCR4u/kNJV
-         Dfaw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798694463; x=1799299263;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JWB+9BBsXeyeP2sGPpJyHpToXCG/zaKL5IOS1HfBtpI=;
-        b=y2Yw+Eq1aBOBmT4ao8c6pwdGQ22ZwChH1aoxe9rCLMHdrfFtJmElKV4BMCgEj9Ljbu
-         /a73Wpbaji0iyN90PiMWH5RyXa49PiIlYMspYNmTUEYqLN6ai3C+JnT5OeZdQKSNh250
-         JP25c1OgspxBSmgU2+ZxEiAxQFnVLOi42O09QsPNVhaAhqfNXtBkNPVFKkm+V1FfoJa2
-         66X4FR3yHg3VXKScoI4XCP2xFREFD1F8YZ51MY1B7RFyXRK++GgPWJBqJEjtEGyV4xIq
-         9fecir83vGnOhL8DogchmOKjr4y8Wjb5oDRdFo1IIvUKty0rIIjBTFFGXTQ/4ihTpWyg
-         rXgg==
-X-Gm-Message-State: AB4q+uF28gTjg6rNKvHjZINx8VY+TRVMguX9us6aNasGiyNGG5Fk0UAG
-	/jy9a09uIMs1dQYNNj5D0uwE5vEyZ4oIGmRul1djLKFHLwWajYvgkuJFYifI/xPZCDs=
-X-Gm-Gg: AZFdTZdK8eJhKekNNor89LHgu26ON2ynIQV1VfbaFHBiKcLPrUcCcg6C/sgFzm9T4xx
-	FPo3wGdu1oofCuRh+hhudmSHV2lFS050TKEpg1mB618Jwrog0tnMhq+sxv5Ppl9Zpscpfu3oeBL
-	llmAMTYwslfue5U381co94tcuWcmo6gfylMa5jTN4K9iNupmwk4ho0rKKHrH4XCIsmUhghP/x/L
-	Srm2PRqsfSo6ZIieIaYanij33SnHt+ph9aHq1KfLMr3F5wcr5mR8bdxXXkaZt9MCcT41OexiCcn
-	YyoFwJnQXwmYceLnTb33fwUV2FNBbW2DR+synKWJkhbVa6YP6YS49iXylaoqmYDgPxQBKB05sfQ
-	If6CAyX6BZTy+1NLphkJzeeFI8nJiuGqwo4GnVZRHW+DDAK+YIEIGfGq3de/D3G+1bdgYb5U9Ew
-	DiGGSp/BSrqwePVPM4vGVRDIlbSq+CbBGP6gWtssBekXEa0+JeNT3YpC+nHfh4yP20gP+FhKTSo
-	jWoJKaU6PlNLkjhrAeRJH/5Psvyo/1P/6Io4NVNsSAUJub1M3OpN1UVldLta2z9iv1mckBn8pge
-	NOTXczbe8bnUkUpsDBZrt/mVzbgmz7F9ymG//U0x3EEnVweP/6OagxzjRVz53dcNrPPg37mVLT+
-	PiRKMWvGPl25c44RhAwx2N8dSLPyyamtqsiod3zSSBdtUmAwYfcNQ9pExfGLpbxtRh/zqUK2Apb
-	Bdo+58OOTmZ+0FC/It5ye2uJlkpwCkPref7Urjbg==
-X-Received: by 2002:a05:6808:6717:b0:595:4ecc:eba7 with SMTP id 5614622812f47-5954eccec09mr8691912b6e.38.1798694463351;
-        Wed, 30 Dec 2026 21:21:03 -0800 (PST)
-Received: from fedora-laptop ([172.245.82.59])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-58566e0f697sm25037262b6e.15.2026.12.30.21.21.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 21:21:02 -0800 (PST)
-Date: Thu, 31 Dec 2026 13:20:57 +0800
-From: Ming Lei <tom.leiming@gmail.com>
-To: Sasha Levin <sashal@kernel.org>
-Cc: stable@vger.kernel.org, Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jens Axboe <axboe@kernel.dk>, linux-block@vger.kernel.org
-Subject: Re: [7.4.y, 7.3.y] Please pick three ublk fixes
-Message-ID: <azXmOcycW3JSU2IY@fedora-laptop>
-References: <20261229021343.391232-1-tom.leiming@gmail.com>
- <2026-12-30-1-daily-reply-0006@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jMr6ohVV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5ED8C1F000E7
+	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 05:33:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798695183;
+	bh=wku8zg4EKbq3/Cooj6irYzDk/ikLt/dG4vBQMf2qyAg=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=jMr6ohVVQfnt3GYcH2MEh/TXO3RIokg8I30TKMsj4Mrof/EHgoAHRFaYRCQa3ioJ1
+	 m4NHV/xMs9RmgR+4k6zmVA5de1HYE0KpJ4V5WqYFud/RojL/6R/GdcmwcRs//m7t7f
+	 TMACOHY1DkFgxgiphuW76v/Zwf0JyKC6UIT+AoDOYwLfvCO+y6aBInjqC2JuucO/HS
+	 YGMzL5wHLPCf2uIEFXtGn5/p+1GXdEWqe5qNEwrx1OYidslKOmx5o9TnjTSoaiGOYG
+	 4ldo1NcC8FTT0PSNOKZcMF8qFcwKgLz6LXdZynIyKQ3ibGyvqhJwQaTtLmyJGqJU/V
+	 UbGJRdN6NWNZA==
+Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6d02bc3dc44so946070a12.0
+        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 21:33:03 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErG2bBx2fJUI4Sqr/qYE2hYqgkAnnx2v3BTcHXpiraj8pMl1pu7L3KZs4cHLQjKfQoAq+AlEcis=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF6JxOAxWX73y7Dk9Mh64l0XHT31oLZh1RQcJpJyObVmFPvNXvR
+	hmtoCFfvxNHMh8/65q5OO2pWJ57GHXazVuhbcHjUFvcKwQ+QmWCd2Fi1DThFDuFChm4AI9yeqMA
+	diT9HA/2iin63SNFIVwuaUlr/75P6wCg=
+X-Received: by 2002:a05:6402:42cc:b0:6dc:894c:396a with SMTP id
+ 4fb4d7f45d1cf-6dc895b7ea8mr5770111a12.0.1798695182075; Wed, 30 Dec 2026
+ 21:33:02 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -98,133 +59,53 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <2026-12-30-1-daily-reply-0006@kernel.org>
+References: <20261231035117.1354425-1-icb@fastmail.org>
+In-Reply-To: <20261231035117.1354425-1-icb@fastmail.org>
+From: Namjae Jeon <linkinjeon@kernel.org>
+Date: Thu, 31 Dec 2026 14:32:48 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd_-7rae04Jg+OiO5tzND=3YvC7oRZS0VeRne3NZZORMjw@mail.gmail.com>
+X-Gm-Features: Aa3M54oURMmRzkSs0MPq0OJ11kFscRYy1eLMbxgoUoMk0FWHQv_PREexFlt5G04
+Message-ID: <CAKYAXd_-7rae04Jg+OiO5tzND=3YvC7oRZS0VeRne3NZZORMjw@mail.gmail.com>
+Subject: Re: [PATCH v3] ksmbd: honour write-through for a named stream
+To: Ian Bridges <icb@fastmail.org>
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, Tom Talpey <tom@talpey.com>, 
+	ChenXiaoSong <chenxiaosong@chenxiaosong.com>, linux-cifs@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Sasha,
-
-On Wed, Dec 30, 2026 at 03:44:38PM -0500, Sasha Levin wrote:
-> On Tue, Dec 29, 2026 at 10:13:43AM +0800, Ming Lei wrote:
-> > Please pick these mainline commits, in the order given.
-> 
-> Queued the two for 7.4 and the three for 7.3, thanks.
-> 
-> > I will send the 6.18.y backports after that.
-> 
-> Your 6.12.y series waits for those: 6.18 still lacks seven of its 15
-> commits. Could you also send a v2 of it that looks at these?
-
-Thanks! I checked both trees again for missing ublk fixes. Could you also
-pick the following mainline commits, in the order given, on top of the
-ones you queued?
-
-For 7.4.y:
-
-  b79225a8965f80b448dcdd236da2e1ca0690238e
-  ("ublk: cancel commits arriving after the quiesce scan")
-
-  fe48d1a8408ebc48459c864597533d7841818507
-  ("ublk: fail READ/WRITE if the result from the server is invalid")
-
-  2dd900656b484f73117d7dd56e67f5ab7ca2f100
-  ("ublk: don't complete a short request in full")
-
-  b5c19891e3117809460b16a82a2bbc9518d8ac53
-  ("ublk: fail a short zone append")
-
-  4fb9a1b3c51d390d76ddcddf175a48d4423db883
-  ("ublk: set BLK_MQ_F_STACKING on tag_set")
-
-  f0d3edf210feb89bd99a8c27e64fb0e1a73ae1de
-  ("ublk: prevent starting a device after deletion begins")
-
-  f8d8fbc25e945a5aa4aaeabe828fd28fbe86b4f7
-  ("ublk: don't complete requests with BLK_STS_AGAIN")
-
-  6ba9f090d5376e523a39e37ea00b20d01fbc7f16
-  ("ublk: pin ublk char device over the quiesce cancel")
-
-  7ab0a7ed643108f55682a9e60eb50a7b8c8e2d9e
-  ("ublk: let the cancel helpers take a drained flag")
-
-  86ca8cabfa5ec5a0ec44d7f2d8ca8d6d0c2bf23c
-  ("ublk: drain the requests owned by ublk server before quiesce cancels")
-
-  ad78e89530c1569bea8004a43c31213f9125351d
-  ("ublk: clear UBLK_F_NEED_GET_DATA for shmem zero copy")
-
-For 7.3.y:
-
-  812485c8ff2609489b164415befc7189965e1b38
-  ("ublk: drop the device reference outside ublk_ctl_mutex in DEL_DEV")
-
-  8067050e7226844fb32062b5cea947e5897d3d7e
-  ("ublk: don't take ublk_ctl_mutex in DEL_DEV")
-
-  b79225a8965f80b448dcdd236da2e1ca0690238e
-  ("ublk: cancel commits arriving after the quiesce scan")
-
-  fe48d1a8408ebc48459c864597533d7841818507
-  ("ublk: fail READ/WRITE if the result from the server is invalid")
-
-  2dd900656b484f73117d7dd56e67f5ab7ca2f100
-  ("ublk: don't complete a short request in full")
-
-  b5c19891e3117809460b16a82a2bbc9518d8ac53
-  ("ublk: fail a short zone append")
-
-  f0d3edf210feb89bd99a8c27e64fb0e1a73ae1de
-  ("ublk: prevent starting a device after deletion begins")
-
-  f8d8fbc25e945a5aa4aaeabe828fd28fbe86b4f7
-  ("ublk: don't complete requests with BLK_STS_AGAIN")
-
-  6ba9f090d5376e523a39e37ea00b20d01fbc7f16
-  ("ublk: pin ublk char device over the quiesce cancel")
-
-  7ab0a7ed643108f55682a9e60eb50a7b8c8e2d9e
-  ("ublk: let the cancel helpers take a drained flag")
-
-  86ca8cabfa5ec5a0ec44d7f2d8ca8d6d0c2bf23c
-  ("ublk: drain the requests owned by ublk server before quiesce cancels")
-
-  ad78e89530c1569bea8004a43c31213f9125351d
-  ("ublk: clear UBLK_F_NEED_GET_DATA for shmem zero copy")
-
-They all cherry-pick without conflicts or changes; b79225a8965f needs a
-3-way merge on top of the queued commits. Every 7.3.y commit is either
-in 7.4 already or in the 7.4.y list above.
-
-Two are preparation patches:
-
-- 7ab0a7ed6431 is needed by 86ca8cabfa5e
-- 812485c8ff26 is needed by 8067050e7226 (7.3.y only, 7.4 has both)
-
-I tested 7.4 and 7.3.11 with these and the queued commits applied, with
-KASAN, lockdep and UBSAN enabled. The mainline ublk selftests pass on
-both, without kernel warnings; only test_integrity_02 was skipped, my fio
-is too old for it. For each fix, a selftest or a reproducer fails without
-it and passes with it.
-
-4fb9a1b3c51d ("ublk: set BLK_MQ_F_STACKING on tag_set") is needed in
-7.3.y too, but doesn't apply cleanly there. I will send a backport.
-
-> 
-> - 03/15 has the same !(issue_flags & IO_URING_F_TASK_DEAD) check as the
->   copy of 845db023a8ae ("ublk: don't issue uring_cmd from fallback task work")
->   that I took off 6.12 on December 25. On 6.12 the flag is also set when
->   the ring is being closed, so a punted FETCH from the right task gets
->   cancelled. If that leaves ubq->ubq_daemon NULL,
->   ublk_uring_cmd_cancel_fn() warns and returns without cancelling the
->   queue's other commands. This is from reading the code.
-> 
-> - sashiko's findings on 10/15, 11/15 and 12/15 [1].
-
-I will look at your comments and sashiko findings on the 6.12.y series separately,
-after the 6.18.y backports.
-
-
-
-Thanks, 
-Ming
+On Thu, Dec 31, 2026 at 12:51=E2=80=AFPM Ian Bridges <icb@fastmail.org> wro=
+te:
+>
+> A write to a named stream ignores SMB2_WRITEFLAG_WRITE_THROUGH. The data
+> can be lost in a crash after the client was told that it is on the disk.
+>
+> A stream is stored in an xattr, so its data is part of the metadata of th=
+e
+> file. Sync that, but with an empty range for the data of the file, which
+> the client did not write. Otherwise, an error in writing that data back c=
+an
+> keep the stream from being synced. Some file systems, like btrfs, ignore
+> the range and write all data back. Some, like ext4, still return an earli=
+er
+> error of that data, but only after they have synced the stream.
+>
+> If the sync fails, so does the write, but the new data stays in the strea=
+m.
+> The sync always fails for a stream of a directory if the file system has =
+no
+> fsync for directories, like orangefs.
+>
+> A write of no data does not change the stream, so do not sync after it.
+>
+> This only handles the flag of the write. FILE_WRITE_THROUGH in the open i=
+s
+> still ignored, for files and for streams.
+>
+> Fixes: f44158485826 ("cifsd: add file operations")
+> Cc: stable@vger.kernel.org # 5.15.x: fc10b6918ee9: ksmbd: do not open a d=
+irectory with O_PATH if the client can write
+> Cc: stable@vger.kernel.org # 5.15.x
+> Signed-off-by: Ian Bridges <icb@fastmail.org>
+Applied it to #ksmbd-for-next.
+Thanks!
