@@ -1,57 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798710277;
-	b=P6c3On41G1YU54UuIQ9zPb5+nhQ+uugXTY0/hTadiK3xwaL2JviVMge02GI/w36LIhGU
-	 K/hkEoGsJzqAVEWSBni4wOBUMdeKUfB4Zi0RBsNk1wIctCqutmH7YBjX0GZ+R8aogfbna
-	 LFovwgFqhI6JEfVg6KE6tSHVuP3bcbGgDJaVPwJt9bIm/Yf30rdEaRxy2Hju5FyMSW9X8
-	 vzZMXNp2ht1PExOseggCrOAz63VLwX0G/uL6L3yUzx3unDwUk/cB7WW1WLEZPORtJdaJ9
-	 rdWikxuNY1DenQtX5a9FvQFRkwpH7fdR2LzXula9TEoCoil9D8GmhGPfrefVejWemUw==
+	t=1798710525;
+	b=KnnU1AUKT6XTBEmH+JlhOiT/L3eFGZ/MMNDU1pz84PytplWWHJ4wg+lAmqlbuqiN1e6u
+	 Jt1koLKsoIXYfzb/tN9bI/QF6h2zfjpYlt2DAmf2zbIZaMFW5/JfzlQEKnxcgFQ145wHN
+	 UB0pixGMU0SnzBOVxUSuG9HtLFNUB1yjMcOf9OuRRbzYvpJB3aIao4gSK/wTqngdGTdGP
+	 FAFi74xoaFyqp2MBCOVtx+aZTK1oe2X0Ty0tyGqaORFdaMz8Dxaaeq1KxN3J2+7Dc5pm4
+	 hbM8lR+Pa959H5ynKKGX/XMIr+aXVMjqhkLXUEbUkqu70kFpMsddEtQSu3P3/YM2atg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798710277;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798710525;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=SxdoJawmDBO6MpwwcT+zKUJTtrP/ZakS/qs0oDoACqk=;
-	b=XrmotH4WNXz7pcHFM6u5zamyzpGkVgIIa63jktVXmxtCR6443IcjGelvYzYggLembQbn
-	 BvYYcjeNrErZc+mVZbuD0jKcY1oc5mJjON9DIuS2wRHyFY6IiFo47C6N/FTGf5jrVxn9R
-	 2ptaFLvQpgS4HUq+vG4Kmk3sbCY+b2YyWsI5EcOcIOaac3ThcswkAiFuCPfzHGXLqNmWv
-	 l1M7BJLyqE4wZAxzqleOKQ8z76QVHRje9COClhdSJeXQIt5OVV/7Hbiwn2yl4qfRy5qqj
-	 +7XDqxZvtHE0Cdj5QvP7v95OqPeo+QgoRG35aOxNONvOqmwND0zmrhEy5YJj7CbI3vA==
+	bh=MtiBfB9KXJHVdsFfXmubhtcMTMJCQg4R3PuqnySPbxk=;
+	b=F2sndv7NPJhB3qAMcq85hnivHV2RioBcLCPzbU7Q9VCL2vQoJuxMEV1s80h9Tgw9WYv3
+	 kFTGZaaon1ZEMg8QomCxRCNEIWa1P36cUNdX8Mj1td3TGr+QT0UzoGoO2dpHIfRnSCJbp
+	 lZqh9tSKU8KBfroq2sGSO+Snn+wpordHIZHYyuuRZtgBWEhPPFLlhXymY21/Ua+BpGcxu
+	 rLlGFfzFZg3reMNr3F6TceghS7U/fIlEJxpkGxezqmR5++6IxM4VIOJRsFB57Su96iAo9
+	 1KX3F/XBZcjbxKc350pA/DEWba74LRMbpB90LDN/VVtBrBlyQpqmegbfF/wXp2aPH+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="WcIjvm+/";
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=c7XAALR4;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9CBA606A31F;
-	Thu, 31 Dec 2026 09:44:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9CBA606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20C15606A31F;
+	Thu, 31 Dec 2026 09:48:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20C15606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=WcIjvm+/
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=c7XAALR4
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Sx
-	doJawmDBO6MpwwcT+zKUJTtrP/ZakS/qs0oDoACqk=; b=WcIjvm+/OdxrnTgqeR
-	EYxjHONMfxzFMHvekbataiPkAl3WSgvzsdFllMRyfoltz9n941MkVUSO9PdgKNdr
-	mqyFV1yEQHSIthWjyYc5fHl2GMfmveZOKtasASQSrGXIFhim7IdU5ZkH4RMLWzHC
-	YenMCzQGV+cPa1YIJLVqDUZKg=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Mt
+	iBfB9KXJHVdsFfXmubhtcMTMJCQg4R3PuqnySPbxk=; b=c7XAALR4sIxoWwpO4q
+	dCgDwebpSTz1ru6+orkYzBWLUKQcfd88x9W8E4oVuenM3534eQJmLQr+L/EcuGRi
+	WjicDReWYHqs798ii85Tdxct7fHT9q1AuU6wqCd1M9cIcd+E9xf0iG1hoLqTrOAd
+	+6RAdkwAB7y5urN+LV18oqzrQ=
 Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzsmtp1 (Coremail) with SMTP id PCgvCgDXH4XsIzZrE83GNQ--.24648S2;
-	Thu, 31 Dec 2026 17:44:12 +0800 (CST)
+	by gzsmtp3 (Coremail) with SMTP id PigvCgDnr0rxJDZrWb_DPA--.20661S2;
+	Thu, 31 Dec 2026 17:48:34 +0800 (CST)
 From: Junlin Li <junlin_0118@163.com>
-To: Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>
-Cc: Dan Williams <djbw@kernel.org>,
-	linux-crypto@vger.kernel.org,
+To: Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Cc: linux-bluetooth@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] async_tx: async_memcpy: Unmap buffers before CPU fallback and check errors
-Date: Thu, 31 Dec 2026 17:44:11 +0800
-Message-ID: <20261231094411.2932640-1-junlin_0118@163.com>
+Subject: [PATCH net] Bluetooth: hci_sync: order req_rsp and req_result before req_status
+Date: Thu, 31 Dec 2026 17:48:33 +0800
+Message-ID: <20261231094833.2932921-1-junlin_0118@163.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -63,100 +62,97 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PCgvCgDXH4XsIzZrE83GNQ--.24648S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxAFy3CF18JFy8XFW7Ww4rZrb_yoW5Zryfpr
-	95Xa90kr4ftr4F9r4xXr4F9r1F9ws5A3y3AFZ7C34fC3s8XryktFW8CFWDtr97Jr17Gry0
-	qrWkAa1rCFWkKFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jZF4iUUUUU=
-X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC2wxsAGs2I+xl1gAA3a
+X-CM-TRANSID:PigvCgDnr0rxJDZrWb_DPA--.20661S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxCr48GF1DKFyDCw13JrW5ZFb_yoWrJr1xpr
+	Z8ZF4Yyry8Xa1IqF9Fya1IvF95Wa1IyrZrAr9aq397Aa17tw1Yyw18KFy2vF98CrZ5Zr4U
+	XFWjqFs09a48W3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jgvtAUUUUU=
+X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC+BKtQWs2JPJ-1wAA3l
 
-In async_memcpy(), dma_map_page() return values are stored in
-unmap->addr[0] and unmap->addr[1] without checking dma_mapping_error(),
-and unmap->to_cnt / unmap->from_cnt are set unconditionally before the
-mappings succeed. If a mapping fails, an invalid DMA address is passed
-to device_prep_dma_memcpy() and later to dma_unmap_page().
+hci_cmd_sync_complete() sets hdev->req_status to HCI_REQ_DONE before
+storing hdev->req_rsp, and takes hci_dev_lock() in between.  If the
+waiter in __hci_cmd_sync_sk() wakes early and observes HCI_REQ_DONE, it
+can read a stale or NULL req_rsp, clear req_status, and return -ENODATA
+while hci_cmd_sync_complete() subsequently writes a leaked skb into
+hdev->req_rsp for the next command to consume or drop.
 
-In addition, when device_prep_dma_memcpy() returns NULL and execution
-falls back to CPU memcpy(), dmaengine_unmap_put(unmap) is called only
-after memcpy() returns. On non-coherent DMA devices or when bounce
-buffers are used, unmapping DMA_FROM_DEVICE after CPU writes can
-corrupt the destination page and violates the DMA API.
+In addition, neither completion nor cancellation publishes req_status
+with release semantics paired with acquire semantics in
+__hci_cmd_sync_sk(), allowing weakly ordered CPUs to observe
+HCI_REQ_DONE or HCI_REQ_CANCELED before req_result and req_rsp.
 
-Set unmap->len before mapping, check dma_mapping_error() for both
-source and destination pages before recording their counts and
-preparing the DMA descriptor, and release the unmap data before
-kmap_atomic() / memcpy() in the synchronous fallback path.
+Free hdev->req_skb and store hdev->req_rsp and hdev->req_result before
+publishing HCI_REQ_DONE via smp_store_release().  Use
+smp_store_release() for HCI_REQ_CANCELED in both cancel helpers and
+pair them with smp_load_acquire() in __hci_cmd_sync_sk().
 
 Found by LLM-assisted static analysis.
-Compile-tested only on x86_64; not tested on real hardware.
+Stress-tested in QEMU via /dev/vhci (KASAN + PROVE_LOCKING, 0 warnings);
+not tested on real hardware.
 
-Fixes: 8971646294bd ("async_memcpy: convert to dmaengine_unmap_data")
+Fixes: 6a98e3836fa2 ("Bluetooth: Add helper for serialized HCI command execution")
+Fixes: cba6b758711c ("Bluetooth: hci_sync: Make use of hci_cmd_sync_queue set 2")
 Cc: stable@vger.kernel.org
 Signed-off-by: Junlin Li <junlin_0118@163.com>
 ---
- crypto/async_tx/async_memcpy.c               |  21 +++++++++++++++------
- 1 file changed, 15 insertions(+), 6 deletions(-)
+ net/bluetooth/hci_sync.c | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-diff --git a/crypto/async_tx/async_memcpy.c b/crypto/async_tx/async_memcpy.c
-index c538e30e9909..dbe82d0c8982 100644
---- a/crypto/async_tx/async_memcpy.c
-+++ b/crypto/async_tx/async_memcpy.c
-@@ -50,31 +50,42 @@ async_memcpy(struct page *dest, struct page *src, unsigned int dest_offset,
- 		if (submit->flags & ASYNC_TX_FENCE)
- 			dma_prep_flags |= DMA_PREP_FENCE;
+diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
+index 9213e3ef9f26..3340969b5f49 100644
+--- a/net/bluetooth/hci_sync.c
++++ b/net/bluetooth/hci_sync.c
+@@ -28,9 +28,6 @@ static void hci_cmd_sync_complete(struct hci_dev *hdev, u8 result, u16 opcode,
+ 	if (READ_ONCE(hdev->req_status) != HCI_REQ_PEND)
+ 		return;
  
--		unmap->to_cnt = 1;
-+		unmap->len = len;
- 		unmap->addr[0] = dma_map_page(device->dev, src, src_offset, len,
- 					      DMA_TO_DEVICE);
-+		if (dma_mapping_error(device->dev, unmap->addr[0]))
-+			goto sync_fallback;
-+		unmap->to_cnt = 1;
-+
-+		unmap->addr[1] = dma_map_page(device->dev, dest, dest_offset,
-+					      len, DMA_FROM_DEVICE);
-+		if (dma_mapping_error(device->dev, unmap->addr[1]))
-+			goto sync_fallback;
- 		unmap->from_cnt = 1;
--		unmap->addr[1] = dma_map_page(device->dev, dest, dest_offset, len,
--					      DMA_FROM_DEVICE);
--		unmap->len = len;
- 
- 		tx = device->device_prep_dma_memcpy(chan, unmap->addr[1],
- 						    unmap->addr[0], len,
- 						    dma_prep_flags);
- 	}
- 
-+sync_fallback:
-+
- 	if (tx) {
- 		pr_debug("%s: (async) len: %zu\n", __func__, len);
- 
- 		dma_set_unmap(tx, unmap);
- 		async_tx_submit(chan, tx, submit);
-+		dmaengine_unmap_put(unmap);
- 	} else {
- 		void *dest_buf, *src_buf;
-+
- 		pr_debug("%s: (sync) len: %zu\n", __func__, len);
- 
- 		/* wait for any prerequisite operations */
- 		async_tx_quiesce(&submit->depend_tx);
- 
-+		dmaengine_unmap_put(unmap);
-+
- 		dest_buf = kmap_atomic(dest) + dest_offset;
- 		src_buf = kmap_atomic(src) + src_offset;
- 
-@@ -86,8 +97,6 @@ async_memcpy(struct page *dest, struct page *src, unsigned int dest_offset,
- 		async_tx_sync_epilog(submit);
- 	}
- 
--	dmaengine_unmap_put(unmap);
+-	hdev->req_result = result;
+-	WRITE_ONCE(hdev->req_status, HCI_REQ_DONE);
 -
- 	return tx;
+ 	/* Free the request command so it is not used as response */
+ 	hci_dev_lock(hdev);
+ 	kfree_skb(hdev->req_skb);
+@@ -47,6 +44,10 @@ static void hci_cmd_sync_complete(struct hci_dev *hdev, u8 result, u16 opcode,
+ 		hdev->req_rsp = skb_get(skb);
+ 	}
+ 
++	hdev->req_result = result;
++	/* Order req_rsp and req_result before publishing HCI_REQ_DONE. */
++	smp_store_release(&hdev->req_status, HCI_REQ_DONE);
++
+ 	wake_up_interruptible(&hdev->req_wait_q);
  }
- EXPORT_SYMBOL_GPL(async_memcpy);
+ 
+@@ -182,7 +183,8 @@ struct sk_buff *__hci_cmd_sync_sk(struct hci_dev *hdev, u16 opcode, u32 plen,
+ 	if (err == -ERESTARTSYS)
+ 		return ERR_PTR(-EINTR);
+ 
+-	switch (READ_ONCE(hdev->req_status)) {
++	/* Pairs with smp_store_release() in complete and cancel paths. */
++	switch (smp_load_acquire(&hdev->req_status)) {
+ 	case HCI_REQ_DONE:
+ 		err = -bt_to_errno(hdev->req_result);
+ 		break;
+@@ -691,7 +693,8 @@ void hci_cmd_sync_cancel(struct hci_dev *hdev, int err)
+ 
+ 	if (READ_ONCE(hdev->req_status) == HCI_REQ_PEND) {
+ 		hdev->req_result = err;
+-		WRITE_ONCE(hdev->req_status, HCI_REQ_CANCELED);
++		/* Order req_result before publishing HCI_REQ_CANCELED. */
++		smp_store_release(&hdev->req_status, HCI_REQ_CANCELED);
+ 
+ 		queue_work(hdev->workqueue, &hdev->cmd_sync_cancel_work);
+ 	}
+@@ -712,7 +715,8 @@ void hci_cmd_sync_cancel_sync(struct hci_dev *hdev, int err)
+ 		 * propagated.
+ 		 */
+ 		hdev->req_result = err < 0 ? -err : err;
+-		WRITE_ONCE(hdev->req_status, HCI_REQ_CANCELED);
++		/* Order req_result before publishing HCI_REQ_CANCELED. */
++		smp_store_release(&hdev->req_status, HCI_REQ_CANCELED);
+ 
+ 		wake_up_interruptible(&hdev->req_wait_q);
+ 	}
 
 base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
 -- 
