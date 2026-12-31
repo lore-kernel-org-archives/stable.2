@@ -1,99 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798747150;
-	b=RkI1bynecyLU5xMEu8oS3IyedttQDrer5DwIzM7fl/ZuzeMXjWM2Ices+LBYRv3woOiM
-	 57IvFkrftWAtOq6osQP22Yek/ZrujI1uPXnFAAKzk54ESuvWukeEeAw/36b9y1cRR/Y6+
-	 ROGhwJu2nNaLf+3OFpIK+IMpHbvoLUIL9wuzAi9HXaKGpH5S5lELa8WgXh75xwoKj5uKE
-	 meNBcX+zSUNa7Um6euQhxM0Lo5dHqb54Bo5xeZYgDyah8lBJSYYjNzNAQOY1KhimSaExu
-	 sj5lu/2prxcX4Ow9fxmV4rYEsE10wiLeey7Pk2Clbj8P4kkKMt4WKO8KhX0r7/K7Bxw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798747150;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798748947;
+	b=kJGpDkmf8B+QvcwMUJaIikafx6XjPZZPx7pcA6Y86zK+Cv4dX3GhvvbsBgHZbIPnUN5R
+	 /ZeR87+JuA3e93EEYbUoUeYqZsg4MxaEB6en0sJfKGoJoFCwylaWRvBD+FknhgoKHMaTd
+	 SFkmSptKjAnX2q1WuzO0U09NSRKYORH9ud7XCFIkjYHJ0rHW3E05So+uQEobmxrKHnNT4
+	 brljMr3W6BZVlPSGMqkWQzNbdB3J14xy32+zJBfCaw0n+5c8PX9om8h3nr56arAjZJKG2
+	 Mt638b9mM9ttj2YClV2VlnT4TxNcUZzoW7wpBKXGcpedJbjWt6NBi174YufwRy7p3+g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798748947;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=HsKJ6kShSOXg56epZsCRTxv0ujhBZkIESFnHczlunrk=;
-	b=XcZJDxTirx4GZakeHgQp2iGMcO+Kh0KWVTKd/Xc1SGO2M+IDPsLdceCX19I5qZjYtKqr
-	 7GpWmRLn2CURguQ4wpBxvxdpKIY6UlvbUveeAf9uWBfjQSQ3GlyeE1Ea+RXyCErWM7Zal
-	 eaO+OKOh8SsCxQJXA89s3/iSJ43e4kdHPvPthJnDPOCx5qGpzFw3b8IGDTkN+7ZZ/cw4K
-	 iSaafL4Jwx5vOwSTt5T/hjH1TyaA37QTf3geIaR5Xw+8SM1aLrig2gbTPjyV6Htu05jVx
-	 WhCZzT3c1hSc3ee+J0/tpk/bLJlXJuH2StpMuwbHBtMRPlWGalrJQ3sOzaQaS6QI0MA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=s+ZdcIqugwlH+spcY4wPgxX763IZ1ESZdM2SZi88bdg=;
+	b=EXkhPzlvs3LF9F5L6f/x655/gNpFQ1UbZaCeDKOoOiJmv4faXtrrmfA11IHar1iHBZGR
+	 21dW0In9hSTiw+kHwXKD0TqtBSLoddwaQvnqICzLfKdhDDGKcw2fyHyEacOO5H1j00lab
+	 +oalJzahPkd82IJgjocglXjk/DK4kOnhWKbCJl1nK5rMf2kmbnv2yJ+J4c6yQ3KxL54Tq
+	 vxFV2XKOsNaOXf/PID601ELDc9LKMreZJJ3xIsBjYbaaPMd/rf9SXnti8b6BINx/K68ML
+	 VYI5CddVITszigiWokVTh0+nbHgbBlWDZSFVPJf+o4qB6PVHSxKWY6DnTaF6uT57J/Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CDuPn9VG;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.41
-Received: from mail-ot1-f41.google.com (mail-ot1-f41.google.com [209.85.210.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xIUW3zMg;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 317D2606A684
-	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 19:59:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 317D2606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 196AA606A31F
+	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 20:29:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 196AA606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CDuPn9VG
-Received: by mail-ot1-f41.google.com with SMTP id 46e09a7af769-86882c3d721so1809961a34.0
-        for <stable@vger.kernel.org>; Thu, 31 Dec 2026 11:59:09 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798747149; cv=none;
-        d=google.com; s=arc-20260327;
-        b=mMAhaAPkfBl6LlIUkU3CXYcHY0HTRnZaVpGSkdpWLLCWb7n5JoescWmghkpl3K7txy
-         EMsEcxdgs0mA+BinlYf7kJLjl2Ng/tbJHo+lCOE/DlfFCWGSUzmM2lSodk4DVr43BART
-         JuCcz9QADj0LnqjmI7GJ8c2cYK9dk7IHZPr8nGJTFByDtVT+bAhz+eatacCG2d5J0zZQ
-         hihVieN5oVaY9q1BPXjZrgrP+fpBSK7k/rMb9F7Fj+EQz4we0cT1l//iEvd1Whz4wRUR
-         1EIIhsRZ+q41UiqTivyeGbJugFg+nJv9+mXcCZcbLR6gci3qI7KP6MFt1yQkKC5p4V94
-         T3rA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=HsKJ6kShSOXg56epZsCRTxv0ujhBZkIESFnHczlunrk=;
-        fh=J7M4ryxCBcH2WYqUDsSvWPXS0BhL8nN4b/KuzkUyhnk=;
-        b=amEK3KLTxSlXW1cX+3640/Doo7G8/sR3C4T/pvIHf2+OvMKLYFFTDqdzuW8fKYDB+n
-         E3w29MuV/ilHeCwZ5clsyYQF+ExnPvIpdDj1WE6BJJhKMRtGvwdgAje0zl9AWRt0PByZ
-         RL4sMxKZSAFx+Kivbg/UjnYKamqmpi0dOWsCQK6rcpI1FT9tWqD4MFD72UrK78vDGp6P
-         xEVSjcPSI33a479qlyLxiwTDnd3Mwx3laBXc/WYX+Mv+ImUZcKAoqgSBgculwDLIcApq
-         zS6FDs5kP45Fk4+HC+fDQxdX1ogpicyeF3nWaFejlWWhYPSa/q+wO2hJXXKOa9QrPDFN
-         iJgA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xIUW3zMg
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38ab58f2d41so19528197eec.0
+        for <stable@vger.kernel.org>; Thu, 31 Dec 2026 12:29:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798747149; x=1799351949; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=HsKJ6kShSOXg56epZsCRTxv0ujhBZkIESFnHczlunrk=;
-        b=CDuPn9VGMDwoddCMvP/J7OQnw5Tsa55RvZPrgVowKkZpq+Cyki6jTya3um22/5eTfG
-         tqw7XEV1HfpU5Iac9X08tPFGo065T2mJW/+F6uNIC0PQfhuOUDfuwCgrfSdotO90P/Kl
-         i3oi5FImTxA/ef8AiyCazfXkLMR8nciXamXrjs87Jl1hO7iYkzgwoQ66s6pCFOBCnw4+
-         xLSGqxq8rCRbLwuolC/GSOysnPxPnbfxqUYl1gO9QDZwkYjG4bUlXikHuU4ePgopuaPX
-         q5wpVPmcIcuAwaEENR7w0upzUouwbTi33L1kjRTUXAj2x96Z7FhLjK8SLJGLjSpb5jVI
-         mquA==
+        d=gmail.com; s=20260707; t=1798748946; x=1799353746; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=s+ZdcIqugwlH+spcY4wPgxX763IZ1ESZdM2SZi88bdg=;
+        b=xIUW3zMg6ee/0weASgFtqiNByoGT6GP/sgDHKEBVnC9lyxyrA+ErDwlNWc0Gp3PvKZ
+         FbOS/JxYE79eI0yNTy558FokURkp62Zl7wRn0PMhWWq4K3FdaNxgUg2fFli3kNPLLS8z
+         zGQD9hNgcFeuFejBY2NAy1Y71nkudrwUaufrJ35onmOKKiYn09Wm4QvIRCuPDEo7O3Qg
+         yo0a5wkD5R8bwp8n5c+awLVXcdfHJdHA2oWHeARaBLaEjPb+48yZrf7mCF3GIIzzp4PN
+         a7q2flVejNHqrJRb8IEHOGnl5Ii6ca0JrJZQswNGSz/iFYRr0a54gQz07uwHgkeEuFmC
+         PuKw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798747149; x=1799351949;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=HsKJ6kShSOXg56epZsCRTxv0ujhBZkIESFnHczlunrk=;
-        b=oslmazOUelwsZP+/otJxrqju8e4rFaMwmyC6O2sRZc+HJpR+uZYJplu9LZE3JrUXM+
-         N/DwNGoleN1Q0d1inAeU/V1ZfbZUc0miuIfgywcmr2uxA0kMycVh9OHayKc8xy0UV4M3
-         qY9qoFkcQWXKeIsiIiExI2mCXbq9gAWcDBPHBTuZOlEbfLB+u7JHBrSc/Y5HCFOVeHwy
-         0+r6yCpfocYISvPHBKg+vze9q5Jtuf9TJU2RkDE9n6ASCyqLRhHUUpUH4kUH1DvuyvQd
-         D2zFhIiIXzdEYU/PUDEyfUfR7MeOIt4Uhjd2iVXWABuTRIJo8qGi3Nlcd7PYbFWr0c6h
-         op6Q==
-X-Forwarded-Encrypted: i=1; AL+hErFY9itNNbyJ8/FI/6bOs06Ei5OVn/Mp2YWh1CwEmtCkNGxvFDEmmlgLTpqXkPqzGS9A5dJYs90=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFhgZ3XENFVJ7WUkROO63M13+Uws+wcCGPlWQxDSxXsBLkjv4wJ
-	IOwhy2A168l7gm04mMeeI7DL2KfsSxzLYk419RoGIJ8uxky4hzvNGxOHgBTXj1m77//j75nYl4X
-	lQIdnNt/sDJntTncIJVB2Zf8JguMhTI4=
-X-Gm-Gg: AZFdTZf2FC/cOG87SxyQPFr/b8jsg0DIh95Hm5ChdAyqnfUdq9dcsv8FaoeWU7N9p/U
-	cDIbXVwaxF+YJ4To1+nPODvwYv1t2Ikn7kfw45sKa7Fa7RTcsslo8wLThVAg6zzj0WfElgzksec
-	iylK2WhelAyQ+fNBrC0tfb6K02AxfZE2olGvcDYRz9Qz9paBX7iJUXPyo8//FGiHtcDmag9Xus1
-	cltPkJfdFYJTr4hmQeRB/64NDk7OG/0vybRakpMSiY2gDn6Nj88UD1rk3cvkWViSw0s7h63ydSk
-	k50QwSltZqc9wINILryWiVV9z3dpo8VEx0ZrastxSpAZMwDeztCw/OaVV8ksscbrI3VSiYqz9IB
-	gS1B16NlN5U2Zbql6hMxQxj4PTBptZXz5dZ7nAp03ZVpwT0uF5Xw6hydgzw==
-X-Received: by 2002:a05:6820:2221:b0:750:41de:2dc0 with SMTP id
- 006d021491bc7-75041def8c5mr13636457eaf.13.1798747149096; Thu, 31 Dec 2026
- 11:59:09 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798748946; x=1799353746;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=s+ZdcIqugwlH+spcY4wPgxX763IZ1ESZdM2SZi88bdg=;
+        b=ppacluuoI7fn1FBzeggTr2foemI0H/khRJd/E2nc0fhM2p5rWbcSKow3E701CtXAEo
+         rpHtWQC7dxNt8Gg+T4zTJFW+LNUBxFExm420n4YRwo2teWC3xnBvcQ0u1Y5yEyJT3EK+
+         /LKOkPiqI6aqzCoDKg0PK5E0Ovb5GyINQR4hFPlYNlyWM51kG/4+Mg9QC1g90UF3fgn3
+         3nNnZeQ5RuTHsdXAzf8Er8DbMSRAecVkAc6ZjMlTGtD8ep6wYrDLYvlaqxdH/rwC+kpH
+         ZgVDV8OvkUh8B0OGpFmANxLVlcOBtJaOjmXDDTOpv8f8l9k696/zoGq8ty4VeusA12Gz
+         XSSA==
+X-Forwarded-Encrypted: i=1; AL+hErGcLzrIKX8XmCjc/5eS8k2FGXdYKqaE+83QT/iv3eglXB/FXpUgY3rOLuhbD/07n0s43XRBZRs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHE/sM8a3OpHNdfUF5/PfQQ6ZE0Oyuy7w3v1x/jnxOnagkEMG6I
+	+PdEw/BaR0tKUH1+Yx2JPWiTEqyl1aFte6GHcBicwkbA39qBeQZ8TkPS
+X-Gm-Gg: AZFdTZcordF+MFeAZfew/RxUvkF12664KsOhHHyH+Mni0ROpoKbHzzaBsg5+nv045si
+	EUMBcbhi/965wran/br8mLRJq5+d1rfoyfb8Fhpxu2enmdd3y15Mn1XCOFVNpkySNXhLDsezmZQ
+	CmH8Y7D3uxZLLcxxF7HiEBr5E36aAvZMtFk2KBdX6jLP0LFpEiewTEeB70jnEQziEXe3hs67V2r
+	1lHhbMnZUruy7HMED+EoLuh+VPzzUChSgHH9rUoiXqetOzEVrQyKfrEtfMt2Ybetmm3ixDgMjic
+	iRRhuRmXoad2Mr+BwxxAU0Ta4nM7NFRqKvkKIXiI/vtdaB6TZK0TN+mRl8GlMuNZtyfPJRxU0EL
+	57nmUtCT2TePiqaCAc2d6yOIdkJl8r+vG006/UZnr0rJstfvsq4aQMpKNeNNclOG8DCgDiGYcB4
+	CuHGUTSKOQPw1vEnjImxb5ZpC/0EHFXDbauXZqxrzDYrmdI59So23OqUsHFb1FJM+06roU3QxWI
+	TQn/BhVJOsMYlwQsF3Gfd6ucVVUWLA7GMfyL/+lLiAgl0S3kQc6h7oapQINT1vae9M/BoylwZJL
+	doHQ1cQ27vlyxJsDIUFzy6Gujwy9cqtSWCE=
+X-Received: by 2002:a05:7300:541:b0:38a:b962:e631 with SMTP id 5a478bee46e88-38b2796e5c4mr43145420eec.28.1798748946046;
+        Thu, 31 Dec 2026 12:29:06 -0800 (PST)
+Received: from dell ([82.117.226.23])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3c078a3dsm67556246eec.26.2026.12.31.12.29.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 12:29:05 -0800 (PST)
+From: Yuansheng Yang <0xbeac@gmail.com>
+To: Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>
+Cc: Simon Horman <horms@kernel.org>,
+	netdev@vger.kernel.org,
+	ipsec@lists.linux.dev,
+	stable@vger.kernel.org
+Subject: [PATCH] xfrm: policy: keep held skb alive across xfrm_lookup()
+Date: Fri,  1 Jan 2027 04:28:59 +0800
+Message-ID: <20261231202859.3225436-1-0xbeac@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,39 +102,49 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261226014629.440806-1-leow149@lucidmail.xyz>
- <CAKNLDZNU=bFAip=qrxFgoOLF1PnaO0sec6-uvMm6JpcRCY3k3w@mail.gmail.com> <20261228171740.1393396-1-leow149@lucidmail.xyz>
-In-Reply-To: <20261228171740.1393396-1-leow149@lucidmail.xyz>
-From: Marc Taylor <marctaylor700@gmail.com>
-Date: Thu, 31 Dec 2026 12:58:34 -0700
-X-Gm-Features: Aa3M54oSqG8hNwUxZFpblLPJoz_bPo048A6jWSKaNOpmqpCoUp6ktRBKPucWoMs
-Message-ID: <CAKNLDZPhj6h8vH6oqH-nEwGpks41_wvxLBP2o7AE_=GZsA-i0w@mail.gmail.com>
-Subject: Re: [PATCH] mmc: pwrseq_simple: Fall back to GPIOs when no reset
- controller can be made
-To: leow149@lucidmail.xyz
-Cc: ulfh@kernel.org, linux-mmc@vger.kernel.org, linux-sunxi@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hi Leonard,
+xfrm_policy_queue_process() peeks the first skb from the policy hold queue,
+takes its dst and socket, drops the queue lock and passes the socket to
+xfrm_lookup().  A concurrent policy deletion calls xfrm_policy_kill(),
+which uses asynchronous timer_delete() and purges the hold queue, freeing
+the skb and its socket before xfrm_lookup() uses the socket.
 
-On Mon, 28 Dec 2026 17:17:40 +0000, Leonard Widler wrote:
-> If you have time, it would still be good to know whether Wi-Fi probes on
-> your RG35XX Plus with plain v7.4, without my patch.
+Take a reference on the held skb before dropping the queue lock and drop
+it after xfrm_lookup() returns.  This keeps both dst and skb->sk alive for
+the duration of the lookup.
 
-Yes, it does. I booted an unpatched v7.4 on the RG35XX Plus with the
-mainline sun50i-h700-anbernic-rg35xx-plus.dtb. The config was arm64
-defconfig cut down to sunxi, with rtw88 built in. CONFIG_RESET_GPIO=m
-was left as in defconfig, but I had no modules installed, so the
-reset-gpio driver itself was not loaded.
+Fixes: a0073fe18e71 ("xfrm: Add a state resolution packet queue")
+Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
+---
+ net/xfrm/xfrm_policy.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-pwrseq_simple binds, there is no "reset control not ready" error, and
-wlan0 shows up and can scan:
+diff --git a/net/xfrm/xfrm_policy.c b/net/xfrm/xfrm_policy.c
+index d2e938d..fc2389f 100644
+--- a/net/xfrm/xfrm_policy.c
++++ b/net/xfrm/xfrm_policy.c
+@@ -2915,6 +2915,11 @@ static void xfrm_policy_queue_process(struct timer_list *t)
+ 		spin_unlock(&pq->hold_queue.lock);
+ 		goto out;
+ 	}
++	/* Keep the skb (and thus dst and skb->sk) alive across the unlocked
++	 * xfrm_lookup() call in case the policy is killed and its hold_queue
++	 * purged concurrently.
++	 */
++	skb_get(skb);
+ 	dst = skb_dst(skb);
+ 	sk = skb->sk;
+ 
+@@ -2927,6 +2932,7 @@ static void xfrm_policy_queue_process(struct timer_list *t)
+ 
+ 	dst_hold(xfrm_dst_path(dst));
+ 	dst = xfrm_lookup(net, xfrm_dst_path(dst), &fl, sk, XFRM_LOOKUP_QUEUE);
++	kfree_skb(skb);
+ 	if (IS_ERR(dst))
+ 		goto purge_queue;
+ 
+base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
+-- 
+2.53.0
 
-sunxi-mmc 4021000.mmc: allocated mmc-pwrseq
-mmc1: new high speed SDIO card at address 0001
-rtw88_8821cs mmc1:0001:1: Firmware version 24.11.0, H2C version 12
-
-Thanks for following up on this.
-
-Marc
