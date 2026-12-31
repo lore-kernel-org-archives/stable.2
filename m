@@ -1,51 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798702904;
-	b=ZWKmMMNUcfTpCqmubPWa3FLM2eoaCnkvL7WsjQWj6n668Q8RbbvoacPEN/vXH3TJntsK
-	 Qu1iJcq+giYoaqpNf5qg1BZQBUBSeQ7EVSiwS6hiaPZXZpYRfQtTxjKKyJf/K9+EFT0ut
-	 bPzAK37ydV5q3VqfKIUOX0ulwZSoNa96m2uXb+knFlvpBcmMHpDLMyRiJzNiKSPSZS7l0
-	 C5A+PGIChUGIcFTOtIuFD9zFHdTJuuVXCHy63RFabXGO8+FC450rdfc7/7A+hAVCng4Xm
-	 F/EQLoy92251irM2V0Ustsypq+WM4NxDiEU2e9kqWBfjq3IvM+4p8OaPDYOEB4AI/Bg==
+	t=1798703088;
+	b=uiQD6L7jbPrUGhdGhriZSXNFWzgiZduk7y7mrOGbM4gKlqKRWTuOVK9duNu8/BE11fBL
+	 pwxCECmmxZEp4xVenghuWfEO14pEekAjJxVzdhYcdouml4k9mcO80SdPfUiNls6/PKNtV
+	 bmDpkmrUbzGl/pe0fzkhy9QHnNkQSSpKSR1rNI1kH8UesfND2KaSGwPFM6sREr24Vt+VQ
+	 LHPsJvR0W0jlq+cvjagpAXa7DjDId7dT7ALZw77WYXKtp35vb/tTPsWbPZftR/1Qiq+9U
+	 hFL3OQc8Dd98wyyXYV20+M5W+x0UDqVK4guKpNkIwqsik4pSjauETj43dUEW1oF4Itg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798702904;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=gVnnJM8v0LP4mQc+7fBF/9DL8qwe3gpeSJJhDCZqewg=;
-	b=PCNSK8hj2AKHBZ3CqiiQVK4uKn8flQAeaVeDzf4ya9h/X/sk/AX1Ujmvo0RnOacikpPk
-	 l42zBfSXJ58NNMy5awH24OFP/JQ7OnYBzhYr0Ev/DKBpwlGJYc9HJSg3HiJSrOUfczyCp
-	 dTyKcmsj/Kng9AovI5oPZBwVMqhMjGPtymAVBh7cy0uQ8XQNk1CqW1Wk3zmaRlzEI2QxW
-	 g5+WUnDdKbIkkDrY5K1gPIvSHjbdGyeuraxq4ioDefpsc/mCDF5hwCO9bO1tr9ErBMTuC
-	 ulygn3yruLgnxCv+kAK0+qxWFnSFoHKHK4n2IWAPrJoLalaaN6beptBGKO0SoslFx1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798703088;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=1LCoLmca3TXTj7yfx6xO82WTanOeZ9Njv/YRNFAffG0=;
+	b=ZcoxDlDMLE+wuRsUx1KNIqUHvRUZrl5Hq7jOv9Id29XrSbhbUL5Mz/zdb7630OC5npR4
+	 0T6VXsiZzTQBUPPHLy8jf5H6vOmWhbRzcUOEM1LINqAKOLLq+73E+gDh7gDxRkk3yrg9/
+	 kgz1ijeMHmg3ElSNiMfOQoLjzP4vpCIDfjs7xqp5RPjIiDonCnaP2Ax+ZydfOsJkOt6nf
+	 YK3XhHAfTvkUdfC3Dh3+n7KC5vJJU3Pylh7yvTqOLBH5FHCwYmAKWLbA2CZtOqKmMygmL
+	 sJflyc5ZqAZCVRnCervTt+ZjFcnwAMZJTqbtvnG+rKKdVQ60T2uP5kt56dlReRJiKlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vi+UyaFw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Zf0bAqgP;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49328606A31F;
-	Thu, 31 Dec 2026 07:41:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C0B1606A31F;
+	Thu, 31 Dec 2026 07:44:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C0B1606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vi+UyaFw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 552DF1F000DB;
-	Thu, 31 Dec 2026 07:41:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1798702903;
-	bh=gVnnJM8v0LP4mQc+7fBF/9DL8qwe3gpeSJJhDCZqewg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=vi+UyaFwY8JriBVvEk2b79BQ2pliFITc4ZlPbBJu1iEHuTJIaBnPiwtvQ+6a9D7yr
-	 7WDPXhrKO4igvO0S0IUcjbVjUnyCG+gaXdEc9j+uCTK/wjQRtQsTCJhz+2AmnM/bSJ
-	 uWQOOb/4Y6QF4Ji4DgwTXQdoS8OFA7KY9rkOojYM=
-Date: Thu, 31 Dec 2026 08:41:17 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Chinmay Singhania <chinmay.singhania@gmail.com>
-Cc: Oliver Neukum <oneukum@suse.com>, linux-usb@vger.kernel.org,
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Zf0bAqgP
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798703088; x=1830239088;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=1LCoLmca3TXTj7yfx6xO82WTanOeZ9Njv/YRNFAffG0=;
+  b=Zf0bAqgPEQW437jDC+A0SRXFXwOmhx4RnyVWUexM8bUe6YP1s7a8/gwV
+   sLn5UBUfPPB9HOOQ1tSJW9itoTV7x45f2K7m1ToIrOptJ5AnMx8O9yS0x
+   k8Dlb2ovp/QUWNOP+aP/IkMapZQQNiOY6nKfqtb5JheJQItP2XkWHGaXX
+   yJHU8qLOq+YxMMuFh9R00De3vf3jp0XA2240bmmuhqUi+hyfWgqaVmJ5Z
+   jcxG5TsbR0tE1KsNsYfq9Az3iiq4BbvxXNX41J4GNgOHAM/16y++IEZiS
+   CT2ITqGhaFV/FR/qM+MWBYR9Dqok3HYGzT4P1b5oIAVWxP9agcJjDR8Mi
+   Q==;
+X-CSE-ConnectionGUID: h30sbGxjTteXicOZJT47oQ==
+X-CSE-MsgGUID: QrCvpTs3QwmdfePK1EmnHg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7582960"
+X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
+   d="scan'208";a="7582960"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 23:44:47 -0800
+X-CSE-ConnectionGUID: RGI7wV5uSyqjp/CzeSV+Ag==
+X-CSE-MsgGUID: PKxfT5ajSKOlRdA6tTNSCw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
+   d="scan'208";a="22590975"
+Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.244.114])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 23:44:43 -0800
+Date: Thu, 31 Dec 2026 09:44:41 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: KhaiWenTan <khai.wen.tan@linux.intel.com>
+Cc: Rodolfo Giometti <giometti@enneenne.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Thomas Gleixner <tglx@kernel.org>, david.zage@intel.com,
+	weifeng.voon@intel.com, hong.aun.looi@intel.com,
+	christopher.s.hall@intel.com, khai.wen.tan@intel.com,
 	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v4] USB: cdc-acm: do not delay TTY write wakeups behind
- RX error cooldown
-Message-ID: <2026123140-overheat-ludicrous-17d8@gregkh>
-References: <20261215152210.31489-1-chinmay.singhania@gmail.com>
- <20261230224943.24900-1-chinmay.singhania@gmail.com>
+Subject: Re: [PATCH v2 5/7] pps: generators: cancel TIO timer outside spinlock
+Message-ID: <azYH6YFwLtTR7n-M@ashevche-desk.local>
+References: <20261231153637.3736847-1-khai.wen.tan@linux.intel.com>
+ <20261231153637.3736847-6-khai.wen.tan@linux.intel.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -57,13 +85,74 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261230224943.24900-1-chinmay.singhania@gmail.com>
+In-Reply-To: <20261231153637.3736847-6-khai.wen.tan@linux.intel.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Wed, Dec 30, 2026 at 05:49:43PM -0500, Chinmay Singhania wrote:
-> Hi Oliver, Greg,
+On Thu, Dec 31, 2026 at 11:36:15PM +0800, KhaiWenTan wrote:
 > 
-> Gentle ping on v4 now that the holidays are wrapping up -- this drops
-> the EVENT_TTY_WAKEUP check in acm_suspend() as requested on v3.
+> Disabling the TIO PPS generator through sysfs or PPS_GEN_SETENABLE
+> can hang if the timer callback is running on another CPU.
+> 
+> pps_tio_gen_enable() calls hrtimer_cancel() while holding tio->lock.
+> If the callback is waiting for that lock, hrtimer_cancel() waits for
+> the callback to finish, but the callback cannot proceed until the
+> caller releases the lock.
+> 
+> Cancel the timer before taking tio->lock in pps_tio_gen_enable()
+> so that the timer callback can finish.
+> 
+> Userspace can still issue enable or disable requests until the source
+> is unregistered. Protect pps_tio_disable() with tio->lock in
+> pps_gen_tio_remove() to serialize hardware access with those requests.
+> Keep timer cancellation outside the lock here as well.
 
-there is no context here at all.  Please don't use a LLM to write
-emails.
+...
+
+> +	if (!enable)
+> +		hrtimer_cancel(&tio->timer);
+> +
+>  	guard(spinlock_irqsave)(&tio->lock);
+>  	if (enable && !pps_gen->enabled) {
+>  		pps_tio_direction_output(tio);
+>  		hrtimer_start(&tio->timer, first_event(tio), HRTIMER_MODE_ABS);
+>  	} else if (!enable && pps_gen->enabled) {
+> -		hrtimer_cancel(&tio->timer);
+>  		pps_tio_disable(tio);
+>  	}
+
+> @@ -235,7 +237,8 @@ static void pps_gen_tio_remove(struct platform_device *pdev)
+>  	struct pps_tio *tio = platform_get_drvdata(pdev);
+>  
+>  	hrtimer_cancel(&tio->timer);
+> -	pps_tio_disable(tio);
+> +	scoped_guard(spinlock_irqsave, &tio->lock)
+> +		pps_tio_disable(tio);
+>  	pps_gen_unregister_source(tio->pps_gen);
+>  }
+
+I'm wondering if this piece of code can be deduplicated from both functions as
+
+static void pps_tio_gen_quiescent(struct pps_gen_device *pps_gen, bool enable)
+{
+	if (enable)
+		return;
+
+	hrtimer_cancel(&tio->timer);
+
+	// see below comment
+	guard(spinlock_irqsave)(&tio->lock);
+
+	pps_tio_disable(tio);
+
+	// OR as it was in the remove in this patch
+
+	scoped_guard(spinlock_irqsave, &tio->lock)
+		pps_tio_disable(tio);
+}
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
