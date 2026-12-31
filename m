@@ -1,101 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.174
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798698923;
-	b=4JcRfooDikmf9pwtsUxH1C2YAzxciomtyNchesLDqUHTMu9mbGpCNEIM422CR4+9By3J
-	 tzUvReSEUJtvCl1/4QxMArf91XUVXwuiqPtvl6yWa9zRws/lk1jUhn+Ej5uFV4obOw4I+
-	 /D4Nsm4kE7yOXNu5FU+BL7LAB7Wquj/E9lv7RkdUyVxtn9HdgpJtvTnTISrPUaR2xx5qD
-	 5p0LrboXZepBtIFthm02UUzgD52NK3GOKeaww38mBg+bupCcKjugXohqnSAL668jffEkz
-	 KJiz/xDK7GIRJalcy6R5svSTELC+A8piBNwsv0UUTDnqIhRIQqdFMUu2MBqXll4Lthw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798698923;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.41
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798699996;
+	b=x1iA/YbG7UtzEVNtn3GsSzd5E97wZLzp83MVE0X09ol58Wa9HvKMN2cRlnLY29FiwpJK
+	 XF77sQMj3NaE1kuqFLEPNcKi979bwY1gvfWxFd/Hp5/z2YH8//h/qcRgrX7+8sEnSeswD
+	 B5uwZo1oww/dK/t3Sjx/hMPkPZTzMPWmdilKIQuRI3S9W2rIAjG2OUsmbE5pAehsUpLkk
+	 0MWnQZpRHR2a7YE9aSUWty0DLfDZ7GKe4sPqUQs+5IUhvfIdXS1bG1yKLRxBcTIrME8is
+	 S5JNVLUgEfmMMOvyttdoiHmxgIBKbdlB7UJbjAhNzdSfth4RVyg1cUPksaqyQ3S1qXQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798699996;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=x4NG7vQNvDxU/6WpVU1kGX5ANxuruZLorMwXdfOOHBQ=;
-	b=I5L5Q6JXLoH8PBIE6N1VcX6k43iQw+GLj4Rdud989TAbq4xgdKJ/gxAPiwr4AnXj5eDQ
-	 OifxCHDVBMJ6jZOugUdh5H3rx60pRvYD93HvBJ0nUMNZJ7FlXYDxaqg0PO9yGw55dELDg
-	 Zdt9qS7itbddk7235JLo39IgleuL/gJSmtItiopabfAzt8laIEtimT7kf8axgvAkYYi+N
-	 CvJRreIB99DdZx75o59hhq+a7lu6wIWEYDqe6ES8oCmqQOo0tKMgwkXT4iV014V3pxwou
-	 0lNsj/7em1ruRpzlQd0S4Mj4kNjwBhytjWKeHNCzwFs+te5DCSjoxKm3Gleppwm+mMA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=summations.net;
-	spf=pass smtp.mailfrom=summations.net;
-	dkim=pass header.d=summations.net header.i=@summations.net header.a=rsa-sha256 header.s=google header.b=OBkAuckT;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.174
-Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Havqx/Sf6QaSiVUFgzlgvbUvstDZ+259BzlB89RV0ag=;
+	b=UNz7F1TDcGCLEBO/extu0LF6djvFMOPirzlc1uTuJW6kEZ1F+pmVYA/KNw58lKZwB36P
+	 JHPXcOqcsvKmEWVDh5d+FeLVRBkJlNNeTKrmtcxCyiQZ9BaojMGcql9YSUDPqyr7gF4su
+	 OKcUFldCxiZFAxR1V2zFFxnLSsiCfS6GsMmD8R1C2z1BlDuApKJcGNb4SG+S0RVvcktRS
+	 09QrmsGZc+TlPa4h7GcxmCGkCFxAG0upQ48x/715avpwvp6uY0JTy8qqb6JhIEZuj/1eK
+	 +/qh2XjfRgSQ6VwwlLXY1tvQIY1QFerxPN2zJGmfQq3KUM2q+okiLBaKicL2uDUDeJg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M93ti9MM;
+	arc=none smtp.remote-ip=209.85.216.41
+Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D058606A31F
-	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 06:35:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D058606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=summations.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=summations.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80F69606A31F
+	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 06:53:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80F69606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=summations.net header.i=@summations.net header.a=rsa-sha256 header.s=google header.b=OBkAuckT
-Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8f2ca837d99so2476176b3a.3
-        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 22:35:22 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798698922; cv=none;
-        d=google.com; s=arc-20260327;
-        b=aoaJ5qnuhQV0FE6TmyMf+bOmruju4zS9UcJIvuvjDh1wt3Qf+NXdiVrsZKot/3Ua1y
-         sOPysMV5eifKVeVgnWOlWtmOyVrcHLE6TwAxG/WY/MVhCS9tg6sYZxMJxrQHfGEwHPDl
-         Z7Oxr9xH8NuFm2aYr+KR3ayLmSKNKFi3qxXJun4+b9W6vtVpxjZK2EJGqydnXEmQND4q
-         IJgLOyTWEk79DM9wByDt2tSMUwtPzI59COR0GTO6ely49pYTxlt6LH+B8/tTOE5g6FRR
-         2KoXUlDmbDh6MLuwJYrUwcBLdYOsiFfDkAA5ec6WeuqETe2eU4W08KnKAeq6NZPnPlsG
-         khLg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=x4NG7vQNvDxU/6WpVU1kGX5ANxuruZLorMwXdfOOHBQ=;
-        fh=6dyQTENWEH/VEUYmmd/9uvaA5pUPGKzFiYhn+tg3FjE=;
-        b=JTrrilqBOmgVZ0c4iweezXS7IS9VEHMNa+mSssLrcIr1p++FjX/HxOXsUNy7qrHumU
-         qAihtglB1iTaCaT7DfsXN2fH7OLVxfBpPmDiyDRUtKvjmexM2S4/jE36N/2HCTAvIb4J
-         yZPus2lqe4qlPZpNPX6LYXvjt2XWeptELxs+5t6u0mEg0TEco0iEjxuy8rxczcD2roCN
-         TaqY1VqSCp4ija/fui/lFHrVUksxdX7OP/rtibPjOL1hx45G4eLWhBQI9UgiKI2Bsuzp
-         zpNeCUX2YAx7QvCM7p9kticeMxIl2ts7fuagdSndT0WOg4k79/pqgcBoh2KHOoW9gmdA
-         /Xsw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M93ti9MM
+Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3bc6a363646so1896132a91.0
+        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 22:53:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=summations.net; s=google; t=1798698922; x=1799303722; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=x4NG7vQNvDxU/6WpVU1kGX5ANxuruZLorMwXdfOOHBQ=;
-        b=OBkAuckTwOrjvAKx6Ikuua+3W5ThNKEmhxoaosIHVLrvFM7/jPEUmOhIaPB3YSMI7W
-         XhJZavvX6DLP2tM2W4Jgy2sCrgq+TzVZ6LRJLThWUCoGVlKC2jCaxuT1NJ6isr+SiNlF
-         HnMoURa8bUDlFRXCfaT73okiHwGGyRqqfZlZ+PkUPFCKiiuoME7pgml/mjGGsEF1YY6f
-         GZiKmW/pyL/Gg0RLdIZvRVrEJ/VYVcYE8dIfJraBfax3aeOrh9b5snVavkOpU/Fpx1Qy
-         EK/XqzEFEL3Mxk4s7yWRe5AOpbe2n+CAQBvZGDFvR2I0SBqydJLZRJ3CcBSrJ+8BeQKU
-         o6Xw==
+        d=gmail.com; s=20260707; t=1798699996; x=1799304796; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Havqx/Sf6QaSiVUFgzlgvbUvstDZ+259BzlB89RV0ag=;
+        b=M93ti9MMxvpx7QhdWKHti1oXXDaVAB1vTsCHXZggUaB6ZzqJUUazvFN4V5rA8HRGCB
+         XqIXaNZYJsRU6F8G/ZIOaP/L1wmrg3UfNDvXQRibMjyowcNSeW0PzYxoavJvhY7h/+p0
+         IfUucXMQJVaz0aGE6Wh6M7MjilS8RmVKmeoNSFc9hu2vPUHgT1oa04iu9SZyM4VbF5qG
+         uozomGsc9a0FnN/3dAEqomHsiiT6aLP7u72O6bf9eRHguSLk5wek5sfw0W1pO7HTbV1t
+         v+tByA+5WtIO/vglb4VWerjuEAietFpps+bRZ5p5lGV1W5WBRdLNw5lF0i0+cuKMjllI
+         xE/A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798698922; x=1799303722;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=x4NG7vQNvDxU/6WpVU1kGX5ANxuruZLorMwXdfOOHBQ=;
-        b=AA4+UivVVbkERa9xJ6ORloaHMe1Gb8xaT6VLmCBczj7JpQXPnmJ7L1/9IhkCVvsXFN
-         +3iYoVWE8XRnZR+mvd2E3bJ7tFbOG69fWZFvqMMokWEZdruHqM/a03ATUU3YmVvBsYJ5
-         6ln83l7tZsIxHE3NsJeBAWKU8w8CQODg+fbZ1t+s+oS3R+uCwo/F+RPF14roQ0MTakye
-         DcIQdcVQp55cDN4CzjlJ5cFOHaXG1zGMDR0uhW330vEs12ApY1oOOeUGr186p0EWy+ah
-         IQa63zRKGXRkVu1mAnJH67VjGuDsyHjhVdX+GvL50h6UTZeMmKNzCkMKVRyCaAGjIj4f
-         wllA==
-X-Forwarded-Encrypted: i=1; AL+hErFJALt4WZOqiVCT13wHhPUxMDtaxUnMPc50cNBhVpfgLitiWCqvIY2QsqDv/yPHwNKhJMUms30=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE92MweAWYunAmjMRTdn+XrSEt0amfDOH4KNcz7aAiOo0I0QX0/
-	zYUASYpsDV9hb+obTq094/2AZaXZrI2FWrsI2XM4/5UGX43H2s2+zYbNWYXILO0cmp2RVum7tD0
-	4iTRJCYtqrkWvMqG2s2KdOl3ysy4QWhjrB9Dj9GQSp3Y=
-X-Gm-Gg: AZFdTZcgLLiNxQK8sfGF9hPIhdcj90AYzYFoq8BS2WIvLgPNmWKL96NyUBL8+oZuuYM
-	GM0etVku4DgNY2dAXyS5/aq/lVQ0lZSeaYwQoKJD6t8/pNJgXm7CIbXHj4ihCyBPeuLpnTRzwbG
-	UAH0lTtzaf0GxwwLlTLkjDpgA+9/1zvY7uGsXgcczhSCqeysChYC6RNEm1CZXPRCw944srbRQlF
-	Oydnumb+OTmV8dJG23BmyWNRJytcyXhMFhaz69ckLgecvMMmeibfqZ4UyAWQwn5//wcOjZV+fSu
-	Q/wcuCImHakmmbWSZFuTHrWoVMG4s/euZLqXO160FxcIZfYTW1kOfrTMEXheQtYCHO6YVDcDA80
-	uFhZJhk5XKbD7cgJU7LgCSM5w7CBR4ELX9fzZu57K9HSbrrKAioPsgxK6nZtjF418/RuomW/r6v
-	Jk/GVG3NZJtCuhBJy9AcG1DCr+yeoVQTf3AOc1eAJ6fXeJW2I=
-X-Received: by 2002:a05:6a00:84c:b0:8e4:4784:d8bd with SMTP id
- d2e1a72fcca58-8f274c6bd08mr24642209b3a.14.1798698921725; Wed, 30 Dec 2026
- 22:35:21 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798699996; x=1799304796;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Havqx/Sf6QaSiVUFgzlgvbUvstDZ+259BzlB89RV0ag=;
+        b=lPfY0l4v/uZhBtKw6OOhX656etbaRscvaIVonJJnr5RBd5nmltf+JHqEAJfflYOGHg
+         JgaTzI5+iaGXIJLwBoDN+u2fAvH3ybMvQbmRdKzONgojyGY/10aMeVanqZR+s0xOnETI
+         yrXav06laAob/b75l7z+BFauSjTBkfXEmUnPOWt0avJMhlJ7Ao9kMBVPc4IfLnureQKy
+         RBTjXwDP8PaMjf3XzJa+IgZnjgUmkTAxVigvj8MkE8t80/mnYQZ2xMlWKgfCRcZFHM7j
+         E6Eg/4Q6mE0JYTp0xSiWOItk9cfExlrxuplhvF4O0QJnEtdf/MgYj8JhAKPDaKmG89BO
+         ryJA==
+X-Forwarded-Encrypted: i=1; AL+hErEKFes7XxL6yNuRXOdbSJAxC/JpZv5CFO5LZ6V33n0YLu06JSZmzabQrfpwalJ4K4k+RYHyU+g=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGLL0C3bWVllZfB3n/RkTxaV6g7JWMgir0fuDzZhTww/iWggcaM
+	2SVy6zyPYkIpueKwRAjd6JYbk4Yz7rrYRuPDPCBXBPweTnPEI4JBnMY=
+X-Gm-Gg: AZFdTZfwIHCwqhYmkt3KqoLCNc9uxwD1vH22pUczBYX1xENxumnYN6ZFuL8e+lD5iVE
+	7aXVQatZB2B9cpVRsSD298h8Gc/c3AJf0yV4Yi3yl6abvuyF4Jzi1x7TSFjfT1GeP8NV7hqm+m5
+	me4w2YGJSAGmg7rKTywSZ6eFZv7Bj+zIqTtgNHJ47jh2YYeNjOprQhty3DfAyTO87VXBS/nORxo
+	SQE7cn3TLY0/vcq8ZovRVNHdSK/kHZ9Y4bH/3lGGbC4yiYlpAFE00n/4l70dPN5sd7YCP0MCYWJ
+	72m6MuLffj07n8IdjBYKxnyK5u3+Tytfn+Xv+XfoqX+cl4fU6bIT0iFsMKjVMGRDnfv8UX32N4G
+	0A3XOzI7ejAUxawvEj5XED1ETRenx3KnsoybVbDOAwJysIGC2vNZtDuMxVJBm+nQK/RTeq2paiR
+	f9oYaG1GJUBoCKVI5u46Z4kF4CUXpofvL+CFpDwYcfkgOanD1LzJ5LO0mW7LXXHqiDL698AgME5
+	fdmgntXrSFnZNB3iMv+MaAcbx1/lAFwSYJV2nfQUpN/641LHYCZ90FAdxnp5dD6EDOEnYlPbSsT
+	MZfCkoa39KkoWYep+X2/s+xFqAHiracMn6VbTFsr2HQ3idd46JQPckmbfT3t5iYJ
+X-Received: by 2002:a17:90b:4c48:b0:3bb:a838:3e42 with SMTP id 98e67ed59e1d1-3bbbb450b55mr21184818a91.16.1798699995746;
+        Wed, 30 Dec 2026 22:53:15 -0800 (PST)
+Received: from CONGTHANH ([2405:4802:1bb5:ee70:95b2:4c86:5ea2:ca15])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bcb71eab5csm6284084a91.0.2026.12.30.22.53.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 22:53:15 -0800 (PST)
+From: Nguyen Cong Thanh <congthanh.ml.2509@gmail.com>
+To: robh@kernel.org,
+	tomeu@tomeuvizoso.net
+Cc: ogabbay@kernel.org,
+	Frank.Li@nxp.com,
+	tzimmermann@suse.de,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2] accel: ethosu: Read the NPU ID before configuring AXI
+Date: Thu, 31 Dec 2026 13:52:58 +0700
+Message-ID: <20261231065259.266496-1-congthanh.ml.2509@gmail.com>
+X-Mailer: git-send-email 2.51.0.windows.2
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -105,87 +99,99 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261219111841.3283114-1-liuc63@xiaopeng.com>
-In-Reply-To: <20261219111841.3283114-1-liuc63@xiaopeng.com>
-From: Rahul Pathak <rahul@summations.net>
-Date: Thu, 31 Dec 2026 12:05:10 +0530
-X-Gm-Features: Aa3M54rabZn7KqwKL7ayfDQErt0J5Qc2GEZQUy3ewojfXmkC8BzxZGil-V2MNAc
-Message-ID: <CABdD5xmXPuu7ppQXTJE+HWTZVCqdQ=CGQs9vUfTqT=8NBzC11A@mail.gmail.com>
-Subject: Re: [PATCH] clk: rpmi: keep the number of discrete rates within the array
-To: Liu Chao <liuc63@xiaopeng.com>
-Cc: Anup Patel <anup@brainfault.org>, Stephen Boyd <sboyd@kernel.org>, 
-	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
-	Lin Qiaojie <linqj@xiaopeng.com>, Paul Walmsley <pjw@kernel.org>, 
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, linux-riscv@lists.infradead.org, 
-	linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 19, 2026 at 4:48=E2=80=AFPM Liu Chao <liuc63@xiaopeng.com> wrot=
-e:
->
-> The discrete rate list returned by the firmware is stored in the
-> rpmi_clk_rates union, whose discrete array holds
-> RPMI_CLK_DISCRETE_MAX_NUM_RATES entries, and both the first reply and
-> the follow up replies are copied without comparing their counts with that
-> size.  A firmware that reports more rates than the array holds makes the
-> driver write past the end of it.
->
-> Refuse rate lists that do not fit into the array.
->
-> Fixes: 5ba9f520f41a ("clk: Add clock driver for the RISC-V RPMI clock ser=
-vice group")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
-> Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
-> ---
->  drivers/clk/clk-rpmi.c | 7 +++++++
->  1 file changed, 7 insertions(+)
->
-> diff --git a/drivers/clk/clk-rpmi.c b/drivers/clk/clk-rpmi.c
-> index 921296aafa68..a1bed834d927 100644
-> --- a/drivers/clk/clk-rpmi.c
-> +++ b/drivers/clk/clk-rpmi.c
-> @@ -243,6 +243,9 @@ static int rpmi_clk_get_supported_rates(u32 clkid, st=
-ruct rpmi_clk *rpmi_clk)
->         if (rpmi_clk->type =3D=3D RPMI_CLK_DISCRETE) {
->                 rate_discrete =3D (struct rpmi_clk_rate_discrete *)resp->=
-rates;
->
-> +               if (le32_to_cpu(resp->returned) > RPMI_CLK_DISCRETE_MAX_N=
-UM_RATES)
-> +                       return -EINVAL;
-> +
->                 for (rateidx =3D 0; rateidx < le32_to_cpu(resp->returned)=
-; rateidx++) {
->                         rpmi_clk->rates->discrete[rateidx] =3D
->                                 rpmi_clkrate_u64(le32_to_cpu(rate_discret=
-e[rateidx].hi),
-> @@ -275,6 +278,10 @@ static int rpmi_clk_get_supported_rates(u32 clkid, s=
-truct rpmi_clk *rpmi_clk)
->                         if (!le32_to_cpu(resp->returned))
->                                 return -EINVAL;
->
-> +                       if (clk_rate_idx + le32_to_cpu(resp->returned) >
-> +                               RPMI_CLK_DISCRETE_MAX_NUM_RATES)
-> +                               return -EINVAL;
+ethosu_reset() uses the NPU ID to tell a U65 from a U85. On probe,
+ethosu_init() can read the ID only after ethosu_device_resume() has
+enabled the clocks, and that call already runs ethosu_reset(). A U65 is
+then set up as a U85: AXILIMIT0 and AXILIMIT2 get the values meant for
+MEM_ATTR0 and MEM_ATTR2.
 
-You can rearrange this check like this -
-le32_to_cpu(resp->returned) > RPMI_CLK_DISCRETE_MAX_NUM_RATES - clk_rate_id=
-x
-to avoid potential wrap around on RV32.
+They stay wrong until the next reset, normally the first runtime resume.
+On i.MX93, inferences that read their weights from SRAM hung at the first
+convolution when submitted before that:
 
-> +
->                         for (j =3D 0; j < le32_to_cpu(resp->returned); j+=
-+) {
->                                 if (rateidx >=3D clk_rate_idx + le32_to_c=
-pu(resp->returned))
->                                         break;
-> --
-> 2.50.1
->
+  NPU sched timed out: NPU running, cmdstream offset 0x14c: 0x2
 
-With above minor comment -
+By default, jobs can hit this before the first runtime suspend. The
+driver sets a 50 ms autosuspend delay. With power/control set to "on"
+before probe, the settings stay wrong until something else resets the
+NPU.
 
-Reviewed-by: Rahul Pathak <rahul@summations.net>
+Set npu_info.id and npu_info.config in ethosu_reset(), before the ID is
+used there, instead of in ethosu_init(). ethosu_reset() also runs on
+every resume, so read the two registers only if npu_info is not filled in
+yet.
+
+Fixes: 5a5e9c0228e6 ("accel: Add Arm Ethos-U NPU driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Nguyen Cong Thanh <congthanh.ml.2509@gmail.com>
+---
+Changes in v2:
+- Read ID and CONFIG into npu_info together, in ethosu_reset() (Rob)
+- Drop ethosu_id_is_u65() and leave the ethosu_is_u65() check as it was
+  (Rob)
+- Link to v1: https://lore.kernel.org/all/20261227100404.9310-1-congthanh.ml.2509@gmail.com/
+
+Tested on i.MX93 (Ethos-U65-256, MYIR MYD-LMX9X) with the driver of
+mainline 204d9a62039b. First inference after loading the module, output
+compared byte for byte, number of correct runs:
+
+                                    without the patch   with it
+  NPU not suspended since probe     0 of 15             15 of 15
+  NPU suspended once                10 of 10            10 of 10
+
+Of the 15, 10 had power/control "on" before probe and 5 the default
+settings. Every failure is the timeout above. The driver of linux-fslc
+7.3.9 gives the same four numbers.
+
+In 10 more runs of four jobs each, with the unpatched driver loaded once
+per run, the first job timed out and the next three were correct (30 of
+30).
+
+After a small copy as the first job, AXILIMIT0 and AXILIMIT2 held the U65
+values in 3000 of 3000 module reloads with the patch and 0 of 30 without
+it. On a kernel with KASAN, UBSAN and lockdep, 1000 reloads and 108
+inference jobs with the patch gave no report. Not tested on U85 hardware,
+where the branch taken does not change.
+
+Tools: Used Claude (Anthropic) to spot this ordering bug during code
+review and assist with drafting the patch, test scripts and text. I
+reproduced the hang on my i.MX93 board, verified the register behavior
+and edge cases, reviewed every line, and take full responsibility for
+the patch.
+
+ drivers/accel/ethosu/ethosu_drv.c | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/accel/ethosu/ethosu_drv.c b/drivers/accel/ethosu/ethosu_drv.c
+index 4a24bbd2bb61..6ae941ebb956 100644
+--- a/drivers/accel/ethosu/ethosu_drv.c
++++ b/drivers/accel/ethosu/ethosu_drv.c
+@@ -233,6 +233,15 @@ static int ethosu_reset(struct ethosu_device *ethosudev)
+ 			 readl_relaxed(ethosudev->regs + NPU_REG_PROT));
+ 	}
+ 
++	/*
++	 * AXI setup needs the ID on the first reset. Avoid rewriting
++	 * npu_info on resume as DEV_QUERY reads it without locking.
++	 */
++	if (!ethosudev->npu_info.id) {
++		ethosudev->npu_info.id = readl_relaxed(ethosudev->regs + NPU_REG_ID);
++		ethosudev->npu_info.config = readl_relaxed(ethosudev->regs + NPU_REG_CONFIG);
++	}
++
+ 	/*
+ 	 * Assign region 2 (SRAM) to AXI M0 (AXILIMIT0),
+ 	 * everything else to AXI M1 (AXILIMIT2)
+@@ -315,8 +324,8 @@ static int ethosu_init(struct ethosu_device *ethosudev)
+ 		return ret;
+ 	pm_runtime_get_noresume(ethosudev->base.dev);
+ 
+-	ethosudev->npu_info.id = id = readl_relaxed(ethosudev->regs + NPU_REG_ID);
+-	ethosudev->npu_info.config = config = readl_relaxed(ethosudev->regs + NPU_REG_CONFIG);
++	id = ethosudev->npu_info.id;
++	config = ethosudev->npu_info.config;
+ 
+ 	ethosu_sram_init(ethosudev);
+ 
