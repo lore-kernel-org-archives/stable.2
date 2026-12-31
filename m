@@ -1,55 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798695183;
-	b=okTwofXJP8kgw2106N+3dRmFJWqn1XwGjRyqLTyNZUtEEqgp2G0ME2fIIMUf68+sDHgk
-	 ojwLlofjPYOAyOcIIxDueQKMhDQnx02EVettdp3FyMpdGG7qokxc0jTZkUMGOoY4RHXWw
-	 I31bDCOsOzQzz/QId00r0TMuNKq4yccjtePFP+9zV2hE+z6rcYUuRIHDixwqZwXyqO9pu
-	 Bt7w8Wuc7om1XRGP5tfjd7cmt8GW7TqijSNlpVr946BP/hOFLgfIOC5kfOMOC0w+DyqXB
-	 fPuBitzk+u2gveL1wg0WHUNel4iSJbj9juG3WDFr49hJ63UPD6XSuBiM6eprDiBw2YA==
+	t=1798696074;
+	b=vmm7nE1Caf+BpBHf333JwJOf5DaPuZJ/LrLw9lWCv0PxyIWTTAdCNfnyXWxcmo1gbu4Q
+	 Iq99sV4SsfxfZEkS7SpCsKI9BG1QhJ+TA47XkXDSwy527T5Ld2G7ysdz6I//CqBNsJ/qt
+	 6l8HFfDcxNvbp4OgkSclVQWb0y/5pwnetlASyK0yq5xMcI41oZU10p9ve6JE3KxBARE4N
+	 OJmVQ/FNQUUp2SXmU4e3Adngqxfo6emNvtKqVFg4bSl3PR85R+Yqgq8DvwE7CxbFL7sV3
+	 nWLQOk5jSWKhJNEEjArj9z4v57ENX1X08OG+NxPXVUHkCjWciiLHigb7Ne3su3/k+2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798695183;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=wku8zg4EKbq3/Cooj6irYzDk/ikLt/dG4vBQMf2qyAg=;
-	b=fXFGSFski8nslvTTfS6eHHJrnpyYhAsalkmevDyeRfDOXOEdApNBO2cbBvXhZHRmHgiB
-	 okalC7SROIKgxccap8P/z57jbfq3wWZVHWCjGtgiY34Z28KQo7ZZBFF5o1zOmOb6jvxUM
-	 Onf7LOp+EdPuMc7iMsUrcabGjL/OdCJoX+AhpFnjwYEMRtqetV7WDB58e0KvzfSMMuL78
-	 4lEYvf/NCxH/QGLFrFN2jzlDQKHeR5NDgwHohEP7VgqrHoeE8UPuHIuAUhRZzewhMBHh0
-	 QJxuobXv5pF6NlGAuRwkUSmYT4zeOgREezGb//PMwdSILooZMd/ErElh3Ufq5KIl2Sg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798696074;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=8oLFvrd7IujhU4CV5dEwx58Qr/FkB78MZFfNf6Fe9iI=;
+	b=NyGyWH/IztvuNH6+EB4aXo1viwAnrdtEjpD80tPxKgO1gfo1JBwcLTcUOTur4DROY/3u
+	 6iaR8Axi0TcoE8ve+FdQNSuB2RJaE5GRWqTS+BKC693hscmadipsp8bu7+0yYQB/S0sVX
+	 U2R8dTBM2IVlIfUo+3kasNmakwExYvu/Y4PWMxT5cmGxWubWhL9kxi7gfqAgBX09jWmWX
+	 FkfBcqCc4ze+V4WEfhv2yDYEobDB9x4fTCr5+qb/w5a82U7IplZtlUN5ImIzA7EAZI3oB
+	 hOagNje6LoHX8trzvM6YeJzyOR7EmECLYNKTKj9D+CR2QCUWqRFM9IzdXsTi7gBJ4QQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jMr6ohVV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="oBjgRX/+";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A79F4606A683
-	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 05:33:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56CEB606A31F;
+	Thu, 31 Dec 2026 05:47:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jMr6ohVV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5ED8C1F000E7
-	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 05:33:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oBjgRX/+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D06CB1F000DB;
+	Thu, 31 Dec 2026 05:47:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798695183;
-	bh=wku8zg4EKbq3/Cooj6irYzDk/ikLt/dG4vBQMf2qyAg=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=jMr6ohVVQfnt3GYcH2MEh/TXO3RIokg8I30TKMsj4Mrof/EHgoAHRFaYRCQa3ioJ1
-	 m4NHV/xMs9RmgR+4k6zmVA5de1HYE0KpJ4V5WqYFud/RojL/6R/GdcmwcRs//m7t7f
-	 TMACOHY1DkFgxgiphuW76v/Zwf0JyKC6UIT+AoDOYwLfvCO+y6aBInjqC2JuucO/HS
-	 YGMzL5wHLPCf2uIEFXtGn5/p+1GXdEWqe5qNEwrx1OYidslKOmx5o9TnjTSoaiGOYG
-	 4ldo1NcC8FTT0PSNOKZcMF8qFcwKgLz6LXdZynIyKQ3ibGyvqhJwQaTtLmyJGqJU/V
-	 UbGJRdN6NWNZA==
-Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6d02bc3dc44so946070a12.0
-        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 21:33:03 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErG2bBx2fJUI4Sqr/qYE2hYqgkAnnx2v3BTcHXpiraj8pMl1pu7L3KZs4cHLQjKfQoAq+AlEcis=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF6JxOAxWX73y7Dk9Mh64l0XHT31oLZh1RQcJpJyObVmFPvNXvR
-	hmtoCFfvxNHMh8/65q5OO2pWJ57GHXazVuhbcHjUFvcKwQ+QmWCd2Fi1DThFDuFChm4AI9yeqMA
-	diT9HA/2iin63SNFIVwuaUlr/75P6wCg=
-X-Received: by 2002:a05:6402:42cc:b0:6dc:894c:396a with SMTP id
- 4fb4d7f45d1cf-6dc895b7ea8mr5770111a12.0.1798695182075; Wed, 30 Dec 2026
- 21:33:02 -0800 (PST)
+	s=k20260515; t=1798696074;
+	bh=8oLFvrd7IujhU4CV5dEwx58Qr/FkB78MZFfNf6Fe9iI=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=oBjgRX/+EStgwtETJalQvGlTo6fYUVi+oXUW8UzqCKwcvFJPgv5LIomMl0KBzYa9l
+	 jjHXJP0JVSTlsRrIs+NRQ2bzZPDhiCsGzHLuUOcQwHceJfUEMpahijVTlDILwsERD0
+	 ERV+qq6mXqy4MOfcJLYcXyTlsxWPKysjeToAP3/KUut4FL0onH0b1SxiJklMpFN4jS
+	 JXTXeOGpak6yD/4EnZXM4r2MGpnI90L8Na789FZWFx3pJZEPgvYMzAQZgg62dVtr9u
+	 nPTnO0VAFf/acimqv+UwZQMR5O9p3/4HQUTEb1DWp1McxSBIUXHKR8vG7fWhtvCwCa
+	 2QDrjHwYo9rWw==
+From: Miguel Ojeda <ojeda@kernel.org>
+To: gregkh@linuxfoundation.org
+Cc: akpm@linux-foundation.org,
+	jslaby@suse.cz,
+	linux-kernel@vger.kernel.org,
+	lwn@lwn.net,
+	stable@vger.kernel.org,
+	torvalds@linux-foundation.org,
+	Miguel Ojeda <ojeda@kernel.org>
+Subject: Re: Linux 6.12.124
+Date: Thu, 31 Dec 2026 06:47:44 +0100
+Message-ID: <20261231054744.53308-1-ojeda@kernel.org>
+In-Reply-To: <2026123052-passably-asleep-5e84@gregkh>
+References: <2026123052-passably-asleep-5e84@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,53 +62,23 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261231035117.1354425-1-icb@fastmail.org>
-In-Reply-To: <20261231035117.1354425-1-icb@fastmail.org>
-From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Thu, 31 Dec 2026 14:32:48 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd_-7rae04Jg+OiO5tzND=3YvC7oRZS0VeRne3NZZORMjw@mail.gmail.com>
-X-Gm-Features: Aa3M54oURMmRzkSs0MPq0OJ11kFscRYy1eLMbxgoUoMk0FWHQv_PREexFlt5G04
-Message-ID: <CAKYAXd_-7rae04Jg+OiO5tzND=3YvC7oRZS0VeRne3NZZORMjw@mail.gmail.com>
-Subject: Re: [PATCH v3] ksmbd: honour write-through for a named stream
-To: Ian Bridges <icb@fastmail.org>
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, Tom Talpey <tom@talpey.com>, 
-	ChenXiaoSong <chenxiaosong@chenxiaosong.com>, linux-cifs@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 31, 2026 at 12:51=E2=80=AFPM Ian Bridges <icb@fastmail.org> wro=
-te:
+On Wed, 30 Dec 2026 14:32:31 +0100 Greg Kroah-Hartman <gregkh@linuxfoundation.org> wrote:
 >
-> A write to a named stream ignores SMB2_WRITEFLAG_WRITE_THROUGH. The data
-> can be lost in a crash after the client was told that it is on the disk.
->
-> A stream is stored in an xattr, so its data is part of the metadata of th=
-e
-> file. Sync that, but with an empty range for the data of the file, which
-> the client did not write. Otherwise, an error in writing that data back c=
-an
-> keep the stream from being synced. Some file systems, like btrfs, ignore
-> the range and write all data back. Some, like ext4, still return an earli=
-er
-> error of that data, but only after they have synced the stream.
->
-> If the sync fails, so does the write, but the new data stays in the strea=
-m.
-> The sync always fails for a stream of a directory if the file system has =
-no
-> fsync for directories, like orangefs.
->
-> A write of no data does not change the stream, so do not sync after it.
->
-> This only handles the flag of the write. FILE_WRITE_THROUGH in the open i=
-s
-> still ignored, for files and for streams.
->
-> Fixes: f44158485826 ("cifsd: add file operations")
-> Cc: stable@vger.kernel.org # 5.15.x: fc10b6918ee9: ksmbd: do not open a d=
-irectory with O_PATH if the client can write
-> Cc: stable@vger.kernel.org # 5.15.x
-> Signed-off-by: Ian Bridges <icb@fastmail.org>
-Applied it to #ksmbd-for-next.
-Thanks!
+> Just a short note to explain why there was a "no -rc announcement"
+> release for 6.1.y, 6.6.y, and 6.12.y....
+
+All three look good here too.
+
+6.12.124: boot-tested under QEMU for Rust x86_64, arm64 and riscv64;
+built-tested for loongarch64.
+
+6.6.167 and 6.1.197: boot-tested under QEMU for Rust x86_64.
+
+Tested-by: Miguel Ojeda <ojeda@kernel.org>
+
+Thanks, and happy new year!
+
+Cheers,
+Miguel
