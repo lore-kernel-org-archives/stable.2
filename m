@@ -1,76 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798741197;
-	b=bAlc1s+HClANv7KfOmVuxkxPfXyH4acLSC0wpP2RKpYEuvBYOQ8Q/DgrJVPK0gf75WHY
-	 fKy/LvTDWnX2tHO7OReaaaciAPxj9Tr0o9a8OdHZreSGO6zgH/L35xLKjnPBKhMIQxp1B
-	 6dtWARyO2OKH1PI87dWk+wKzsmrjxxr7B5ZDa/6POO5USVksUwOvfG4TFkaf01Eo+waE+
-	 +e5CI563q/sJ/aWplzAuCzxnBrGQvU/1WZzdPJHX00qcmcdS0MvJSQUagEFOxo5AgoXgG
-	 aB1rvcOvsWap/8PIaHU3q9EXE1pe0GccbyTIMkcZlIKhpEOTasek/jk8SkPcdpne7gA==
+	t=1798742625;
+	b=3EZYIyqWiSYkHn0AGYbf7/dJwyc/QoYhANVMD/P13XvHVma3nQ1adr/2IMjQ6AZZcd2Q
+	 wEsju+pLcC3tTtVbO+am93PgR8+cMmB6lwicxMs1+Jl2R4sSebF80klUus1ky0Xc7sODD
+	 6h73RV3TS1bZiBGN1X2VwqW6oHw5TWoKb1bcymyAu8S+mC5j5F7S+mHD/zBaETwS4XTK0
+	 /IQGjrpqIyTLX2B9yXwnopKvthBF19NU+WCs0jkNdX73aTzzwyY5pOBN2sKtYbfRig9sm
+	 qwG4g6hZvX6FyYh/5r6TRoM2FCHgMtkge4Mu2SM7auh1VEmuw/pImzr1ptioj3RLh7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798741197;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=tWtOe6sQTKGxMVb/6LkeITrUhmUlnX9G4dc7K2hNO9E=;
-	b=fzMRgfPxuI0imtbENPI7xoQtR8vb5Mi3NVh6IchsG/iwYr9WmXEKp8r9/BI++RU4JRER
-	 dtYDu01R2RzIhUUmvjePR0aD9Kq5skaHG6iBXIwbmlD06zYsGsxYLhwtFpIlFWc29llSw
-	 Q6xt3oSM49FulN+PeNjw5vi+1iZANKCoUoLfc97Z+88dUlGB8HzC6oPfQl8wtK5oBNJr6
-	 mknp+c9upbPIiuqnpNvD9/3+/BzMXn+KvSkS9+jjvH+PlJjLhQmkwOyq2MghoWvh/ekHb
-	 jvknWV3Ubg9KygLuiXQEqCvMzKPlBrsMkTFxTpEOqLDA/Aqkh1VaR9wiiPW/xiQrpQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798742625;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=wPezw126E3Hvr6q02iS8uPMs9+B9dTMfJ/vJRUOrBUs=;
+	b=inn++Jkr5pqnUPn+4YAAPto8UHsKwfFcnFWjVLgebJXjcPqxZstzeFvb8JdQw1xovF1f
+	 KVhAojD8inxemeL3RLy0HZf41E6oUJP+8svoAYcEW5d64IRq90yZZKjEkzntwYsGvp3Ol
+	 MuVUCjHUSuk9j7lFkRidAIOkd9pdqJ0jk6sIC9ID2F1rjoyACzsYnN2+uBcUu/jTBAnj0
+	 asqXMwzB4QwnTwbSCsRFYPhsYCMMGcLjopCeEYgScpcm+9tp0HII09dW7TtGf2FTaPAWo
+	 vvsE8H+uAgEObmzb+zScbKzzCf6pUBgg1Wvf0jpJTG4WUcYDQI7bsnN0eKWMrFvij/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Z6yTXY5e;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SIWTiqqO;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7885D606A31F;
-	Thu, 31 Dec 2026 18:19:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7885D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9B31606A31F
+	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 18:43:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9B31606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Z6yTXY5e
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SIWTiqqO
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bdc22dc8efso79148505e9.1
+        for <stable@vger.kernel.org>; Thu, 31 Dec 2026 10:43:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798741197; x=1830277197;
-  h=from:date:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=tWtOe6sQTKGxMVb/6LkeITrUhmUlnX9G4dc7K2hNO9E=;
-  b=Z6yTXY5elpSaIONkun7qBNtoZBXptJrW1ZORD1ec0BRINoFUvwhJOVy6
-   /Xs/HofBu2r7bDlw9Qt5c3GlltO+y0BPujJ8gtq6yvX2Z7eU5vj0NlvaR
-   YVvF7Fo2dBHzsPousmOMXp5GIlic99Y/7Mt2NToyOODgxyxCLvz7wxvW7
-   cNwjVKk3iu6BE2PWR2yKONxPZvwUjZx4j9gg72qOwozNzTrg5P6zHoscQ
-   fAruWtH+dkw3OfCx0J7Ot8c31SqZHY23Ay8GRBqOg7KpppnXiH0ylr6eh
-   0aXtGrzGGWLftku4h7kHQOqqzb4oLjTTiQ+ymSoc5hgSwKsp3ebBSrJpf
-   Q==;
-X-CSE-ConnectionGUID: yASSm3/xQBqH9JyfS0J/eA==
-X-CSE-MsgGUID: L6tkMmMXSyCuBOU0PvHLjg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7534810"
-X-IronPort-AV: E=Sophos;i="6.29,138,1794902400"; 
-   d="scan'208";a="7534810"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 10:19:56 -0800
-X-CSE-ConnectionGUID: uzYABBMYTwycds//2p/BSg==
-X-CSE-MsgGUID: EyRXaE0eQECZtpOZ9vC4jg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,138,1794902400"; 
-   d="scan'208";a="20680689"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.167])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 10:19:53 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Thu, 31 Dec 2026 20:19:49 +0200 (EET)
-To: Christoph Loy <loy.christoph@gmail.com>
-cc: bhelgaas@google.com, linux-pci@vger.kernel.org, linux-acpi@vger.kernel.org, 
-    LKML <linux-kernel@vger.kernel.org>, rathodpriyank@google.com, 
-    stable@vger.kernel.org
-Subject: Re: [PATCH 2/4] PCI: hotplug: Assign bridge windows when rescanning
- non-hotplug bridges
-In-Reply-To: <20261230183704.20702-3-loy.christoph@gmail.com>
-Message-ID: <4c20db88-672a-8ea2-90f2-4124bee97394@linux.intel.com>
-References: <20261222111803.35010-1-loy.christoph@gmail.com> <20261230183704.20702-1-loy.christoph@gmail.com> <20261230183704.20702-3-loy.christoph@gmail.com>
+        d=gmail.com; s=20260707; t=1798742623; x=1799347423; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wPezw126E3Hvr6q02iS8uPMs9+B9dTMfJ/vJRUOrBUs=;
+        b=SIWTiqqOEYdET2PMzp+P9R9zpcF8k8UqnNB4N9BXLsexcYgELmG18wyPo+1HMORvs7
+         er8NpCYzoZzSu1PRi+Z4SLSxbfzqjOfLzIr1XGoOdBziGEs9BLN7HILD+5tcOawuWc8j
+         z1ArdwWVdkvFcYCJoPITwBrEHccX+/eIXPGTlCPgT/LCyaqAwTbLl8xuCyBx3dbLSeE0
+         jUWg9ZjcVncJhvf08GG/lV3ua8i3brdT4gQXo7avIXtfJlE/jAzOmGJ+yvD+/0Qa9tCG
+         4btaJYNlmOGgWfSTXoEtuNLbO+PXBo2s7Oa63P/d7q7aazlFabq/ct8PC09hIA1yvgAM
+         ISCQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798742623; x=1799347423;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=wPezw126E3Hvr6q02iS8uPMs9+B9dTMfJ/vJRUOrBUs=;
+        b=rz0Vnv+Rq0NXwVDmcQiFEbFT8chtdgEF9Exw3bkJTKAYq6GD0o16ISTgyToQLxzdUq
+         +cFLVsnu/54NHMJrpO/miPdyftd53thfrPy7tE45Gxy8kpnWgndF4HFgj7MQvmq3Mc/R
+         QZuptmPlzwhD+V586li4dGws2sxRQCGT3HEIG6FGjfLn8po4xpbQjgchd104DdALSgVa
+         XQ+qRpmHRIGZYPuHdTjNxPMzyD/N6hLz1xuZVIwuB25EgeTFRqatalrgUYZ1n6A7VSHx
+         zqQ1xYGYTEi9PbQtD+nE/34fhvJiuEirKpJqo7uu1bGhRdxCC1QWnIR9kM5rzOBdsYE+
+         SSPA==
+X-Forwarded-Encrypted: i=1; AL+hErF/oFmgmpBa8JgxH74cQ7CwhFlZeLrBST5m3EohO8zyFBgyfQsyS+G6KevjclWTkbuGUrw1wP0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHSQe6cYGTNEFZG7CsEvofQlokrIXRD8uKLdMD8X3yrUMzezuDk
+	gxMfODglq2vUjoxAYv1H9N9GwzDRuaORDgnbGH5lWjN9bAb2NlfCshI=
+X-Gm-Gg: AZFdTZfJ4wg9eXKNdzByl2Z+qun34uSHtF5iqnJDYRDSVkxgHxcAkejxdBZiYpP1P4L
+	99CLKku9CO2bt7XiPZBSS7/H1eVjud4aZmdSf2+/NCI9yEnFV5J/IwnNJctxeGCcbc0YfCYRQcJ
+	hVc/S1y9QmGYG5X0a84zge+3sowmC0Sh/R8oZ1pDreTDQufmwyK5rpbLtBL0ydlOms3Fsdhf+Hx
+	jtVdoymBdcseagjj0Idr+txXDlvoQ3pjEdWboM3eIHNtpMbw2UZkF2fWQncEtQc21xFsF/caBVg
+	rKUMg7kgKvt5S+yI3hei8uD6Rk7OzOF684afE0t8Fly2wXeh4LhUzxbqvfbYWeJEFgx0t5+vx9b
+	vcY1d7098BNdGjuNRvF+m1jbUbaOAk5SzBW+76ZHsYl1eJqhBQvu01mxBnZKalADfHS0tqmfDxd
+	Bb835HGQWr0AreQo3nLjNXI1+p3EsdRtkA4qzhIbYJg/1lRnTjCBuax0vIi+2kArnFF1Es/vYHD
+	j712QVk+i6Wq7CNSDCOscISzoY6pyoJiqltF9l7aqRh+Ygld7/yVjGsyRSl+ig7N9gA2NF+YsmF
+	23WcJLfShmHjye7YGsTs4FWQNM6D5xh7hp1t
+X-Received: by 2002:a05:600c:a00f:b0:4bf:3937:ab7 with SMTP id 5b1f17b1804b1-4bf39370c9cmr202015575e9.1.1798742623116;
+        Thu, 31 Dec 2026 10:43:43 -0800 (PST)
+Received: from localhost.localdomain ([2001:41d0:303:db6b::])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1420635cfsm52434866f8f.29.2026.12.31.10.43.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 10:43:42 -0800 (PST)
+From: Tristan Madani <tristmd@gmail.com>
+To: Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>
+Cc: "K . Y . Srinivasan" <kys@microsoft.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-hyperv@vger.kernel.org,
+	stable@vger.kernel.org,
+	Tristan Madani <tristan@talencesecurity.com>
+Subject: [PATCH] Drivers: hv: hv_balloon: add validation for unballoon requests
+Date: Thu, 31 Dec 2026 18:43:34 +0000
+Message-ID: <20261231184334.4043747-1-tristmd@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -80,140 +99,73 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 8bit
 
-On Wed, 30 Dec 2026, Christoph Loy wrote:
+From: Tristan Madani <tristan@talencesecurity.com>
 
-> On a Dell XPS 15 9570 with an Alpine Ridge Thunderbolt 3 controller,
-> hot-plugging a Thunderbolt dock after boot left the Thunderbolt host
-> controller (NHI, 8086:15d9) unusable: boltctl list did not show the dock
-> and the thunderbolt driver failed to probe the NHI.  Booting with the
-> dock already attached worked.
-> 
-> The root port is managed by pciehp.  The NHI sits behind 03:00.0, a
-> non-hotplug bridge that pciehp does not enumerate.  The Thunderbolt
-> firmware powers the NHI up a few seconds later and sends an ACPI Notify
-> event, which makes acpiphp_native_scan_bridge() rescan that bridge.
-> Because the bridge was empty during the initial scan, its memory window
-> had been disabled as unused:
-> 
->   pci 0000:03:00.0: disabling bridge window ... (unused)
-> 
-> acpiphp_native_scan_bridge() then only sized and assigned resources for
-> the subordinate bus:
-> 
->   pcibios_resource_survey_bus(dev->subordinate);
->   pci_bus_size_bridges(dev->subordinate);
->   pci_bus_assign_resources(dev->subordinate);
-> 
-> pci_bus_size_bridges() turns the bridge window into a request with a
-> size and alignment but no parent, and pci_bus_assign_resources()
-> allocates the NHI BAR inside that unallocated window.  The allocator
-> treats the sizing value as a real address and places the BAR at
-> 0x00100000, inside system RAM, while the bridge hardware does not
-> forward that range at all:
-> 
->   pci 0000:04:00.0: BAR 0 [mem 0x00100000-0x0013ffff]
->   thunderbolt 0000:04:00.0: BAR 0: can't reserve [mem 0x00100000-...]
->   thunderbolt 0000:04:00.0: error -EBUSY: cannot obtain PCI resources
-> 
-> Assign resources for the bridge itself as well, using the helper that
-> pciehp and shpchp already use.  pci_assign_unassigned_bridge_resources()
-> sizes the bus below the bridge, allocates the bridge window on its
-> parent bus, assigns the devices below the bridge inside that window,
-> and programs the bridge's base/limit registers.  The NHI then lands in
-> the free hole of the parent window:
-> 
->   03:00.0 window -> [mem 0xca000000-0xca0fffff]
->   04:00.0 BAR 0  -> [mem 0xca000000-0xca03ffff]
-> 
-> Calling the helper on the enclosing hotplug bridge is not an option:
-> commit 77adf9355304 ("ACPI / hotplug / PCI: Allocate resources directly
-> under the non-hotplug bridge") moved away from that because resizing
-> all hotplug bridges could reserve extra I/O space over ACPI GPE
-> registers.  Assign resources only for the non-hotplug bridge that
-> gained a new child.
-> 
-> acpiphp_sanitize_bus() only walked &bus->devices.  Since enable_slot()
-> now also assigns resources below bridges on that bus via
-> acpiphp_native_scan_bridge(), a child below such a bridge whose
-> assignment failed would never be checked, and the recursive
-> pci_bus_add_devices(bus) would add it anyway despite its required
-> resources not having been assigned.  Recurse into dev->subordinate in
-> acpiphp_sanitize_bus() so such devices are removed before they are
-> added, matching the existing cleanup for devices directly on the bus.
-> 
-> Fixes: 77adf9355304 ("ACPI / hotplug / PCI: Allocate resources directly under the non-hotplug bridge")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Christoph Loy <loy.christoph@gmail.com>
-> ---
->  drivers/pci/hotplug/acpiphp_glue.c | 18 +++++++++++++++++-
->  1 file changed, 17 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/pci/hotplug/acpiphp_glue.c b/drivers/pci/hotplug/acpiphp_glue.c
-> index fc95d5814ec..3d9af2dc6a8 100644
-> --- a/drivers/pci/hotplug/acpiphp_glue.c
-> +++ b/drivers/pci/hotplug/acpiphp_glue.c
-> @@ -465,7 +465,14 @@ static void acpiphp_native_scan_bridge(struct pci_dev *bridge)
->  		max = pci_scan_bridge(bus, dev, max, 1);
->  		if (dev->subordinate) {
->  			pcibios_resource_survey_bus(dev->subordinate);
-> -			pci_bus_size_and_assign_resources(dev->subordinate);
-> +			/*
-> +			 * The bridge may have been empty during an earlier
-> +			 * scan, leaving its windows unassigned (e.g. the
-> +			 * Thunderbolt NHI appearing after the root port was
-> +			 * hot-added).  Assign the bridge itself as well,
-> +			 * not just the devices below it.
-> +			 */
-> +			pci_assign_unassigned_bridge_resources(dev);
+free_balloon_pages() passes PFN values from DM_UNBALLOON_REQUEST
+messages directly to pfn_to_page() without checking whether the
+PFN is valid or whether the corresponding page was actually
+ballooned. Add pfn_valid() and PageOffline() checks to reject
+stale or out-of-range entries.
 
-I really hate how inconsistent all these fitting and assignment algorithm 
-entrypoints are (and how confusingly they're named). The naming problems 
-might be the cause for the first problem. I should looked at that at some 
-point (but it doesn't look the first thing as there are many higher prio 
-items than that and too much pending work that it would conflict with).
+balloon_down() uses the range_count field as a loop bound without
+verifying it against the receive buffer capacity. A range_count
+larger than 510 (the maximum that fits in the 4096-byte static
+recv_buffer) causes reads past the buffer. Cap range_count at
+the receive buffer limit.
 
-Generally, it looks correct to resize the windows of the bus itself in 
-case of hotplug (except with realloc=off which is another thing that I've 
-worked to fix but that it will take many prerequisites to reach that 
-point).
+Fixes: 9aa8b50b2b3d ("Drivers: hv: Add Hyper-V balloon driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Tristan Madani <tristan@talencesecurity.com>
+---
+ drivers/hv/hv_balloon.c | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
-Could this actually use pci_assign_unassigned_slot_resources() like the 
-else branch and therefore the call be moved after the if/else?
-
->  		}
->  	}
->  }
-> @@ -736,6 +743,15 @@ static void acpiphp_sanitize_bus(struct pci_bus *bus)
->  	unsigned long type_mask = IORESOURCE_IO | IORESOURCE_MEM;
->  
->  	list_for_each_entry_safe_reverse(dev, tmp, &bus->devices, bus_list) {
-> +		/*
-> +		 * Assignment in enable_slot() also covers devices below
-> +		 * bridges on this bus, so sanitize those hierarchies too;
-> +		 * otherwise pci_bus_add_devices() would add a device
-> +		 * whose required resources were never assigned.
-> +		 */
-
-I'm not sure if this comment is really beneficial at all.
-
-Also, LLMs write overly verbose comments, so you have to contantly 
-instruct them to be brief/terse and write to experienced developers.
-Otherwise our code will soon be littered by multi-line comments that add
-no value.
-
-I think these two changes are logically separate so I don't know why you 
-put them into a single change.
-
-> +		if (dev->subordinate)
-> +			acpiphp_sanitize_bus(dev->subordinate);
-> +
->  		for (i = 0; i < PCI_BRIDGE_RESOURCES; i++) {
->  			struct resource *res = &dev->resource[i];
->  			if ((res->flags & type_mask) && !res->start &&
-> 
-
+diff --git a/drivers/hv/hv_balloon.c b/drivers/hv/hv_balloon.c
+index 39c1b793a8934..45aee7a9ad29a 100644
+--- a/drivers/hv/hv_balloon.c
++++ b/drivers/hv/hv_balloon.c
+@@ -1190,7 +1190,17 @@ static void free_balloon_pages(struct hv_dynmem_device *dm,
+ 	int i;
+ 
+ 	for (i = 0; i < num_pages; i++) {
++		if (!pfn_valid(i + start_frame)) {
++			pr_warn_once("Unballoon request contains invalid PFN: %llu\n",
++				     (unsigned long long)(i + start_frame));
++			continue;
++		}
+ 		pg = pfn_to_page(i + start_frame);
++		if (!PageOffline(pg)) {
++			pr_warn_once("Unballoon request for non-ballooned PFN: %llu\n",
++				     (unsigned long long)(i + start_frame));
++			continue;
++		}
+ 		__ClearPageOffline(pg);
+ 		__free_page(pg);
+ 		dm->num_pages_ballooned--;
+@@ -1344,10 +1354,21 @@ static void balloon_down(struct hv_dynmem_device *dm,
+ {
+ 	union dm_mem_page_range *range_array = req->range_array;
+ 	int range_count = req->range_count;
++	int max_ranges;
+ 	struct dm_unballoon_response resp;
+ 	int i;
+ 	unsigned int prev_pages_ballooned = dm->num_pages_ballooned;
+ 
++	max_ranges = (sizeof(recv_buffer) -
++		      sizeof(struct dm_unballoon_request)) /
++		     sizeof(union dm_mem_page_range);
++
++	if (range_count < 0 || range_count > max_ranges) {
++		pr_warn("Invalid unballoon range_count: %d (max %d)\n",
++			range_count, max_ranges);
++		range_count = 0;
++	}
++
+ 	for (i = 0; i < range_count; i++) {
+ 		free_balloon_pages(dm, &range_array[i]);
+ 		complete(&dm_device.config_event);
 -- 
- i.
+2.47.3
 
