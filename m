@@ -1,62 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798727446;
-	b=dFbmY/p9NDZpJKoHQCOq0byTYH8hlvDJv7FqHYV87Lxwy7jEcG58o/wckSHhq0yUa1Hu
-	 4UjkgujXrU0vri4sK1g4JSF8QKW5NBbRT/MFhhCqihmlC4QhGXMLxLZijzR9hsdps5tPq
-	 RXLGT4nQg2w1J3ocTYYjVYRyI3BFzr0UQTTm3DgBSc6ZpjU1B+Q1H+pGicUk8DiR1YIwU
-	 8RTh+0uHH+UTrAGSJ8PUL1HGeKGNUU/bL7QJqVSxHGeGNYWoHlDftlimsMY4hGUOU070f
-	 HdZ+MIUY+X2sAGLzdkf98IkAFe/me+CN5XcWgXimXPoAwR5jBBrTtAdQtYmreB+7qEA==
+	t=1798727594;
+	b=WpL55aRLvXhD35HThdpAsyxBYPI/xXYhEhnoDIkgBhgFl05QcGT+3fmzm7AdAaUE/36Z
+	 Sm05BpEfBjGpDNjseeYquqH81PEXn6WmAwVs8QjV1oNA3MU9L0VIHOpEk5/NB5i6iBFpy
+	 c81NK/m0IEBrdqMn/b9GsQNhOFZkv6biADc/PnfGe1lVo7ji3xBW8ZSEpMQeSY63nKNaL
+	 1JNXhE+p23BbVrRoFSyolBLAkW+Srr69CT5QKIMEqAMtuM39AAJUNUeCj4gCms6nFU7Z7
+	 I3CXrwbZk5L4m32PX1FhNdylTs8XZb+He8w8qqMYfKRClEENrf7h/uJzrPJ5pRHtDsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798727446;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798727594;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=u6mUNIdOyieDL3HmNAyx4W2XmpYvmZ7um5uRwgASK9U=;
-	b=rY2tQxYYhE7HOHBLotOr21Yh/8s6RmOIKvfMTbqVgaF1rvdxLxUzdx3orAI44R30TawK
-	 J3vGLvH2MerlEcsMt+8f1a2m6fn9EKJ9e8lmGu5OSW9gsLQlhdRG5qOkYRRH6wZ5J2Otp
-	 UCumXIIooWZRV7ATuIi5UBpf/bTTO0C39A/kv+i+ssVydWz3K7lNKG1sYZbt/j1SWF24k
-	 rGCx/UwiX+Q03NwTB06xnSwUyE2aKBIYwpEC1/zVHS1K6gYMsp3sTLLC045lVr+k0MyNY
-	 +uEeeU7vMWJMSyxDyiLQ5B1f4ECZwSDnIynTNVL12CUtRjWaexisQwh0euha1MsNzPg==
+	bh=3x3Kr+r51+yOh9/aVCAyDAx43Qwwi1qp7WU7KOxLDFQ=;
+	b=HJvNU/GF615hfE4Rv5DSSr686qoow+4MZKnf6nguXkGog4UtC9PINdhCgFyaM4uBOUvc
+	 5RuGJ4YdyCYbqrFKxs6+I4shVvhVyHV0AuUHOsYT/KyQRfs0D1jxkhO9kOGVa5Vuy4ZMs
+	 L3xQM1F3nu6cjWFoijwh/PGwcBWzoLOFJXXKPK3FImEQ1sHnJsFKFMsFoIiAyhbgz/wGt
+	 Bc/UuOMmaUxkGXInLGv9/uOfNoDVLI73pTJa1JUwsjCBJpc7ve1hGkcidNuqrN3aQ1uGm
+	 eUh5dsAyfAe5Ik5+/ISKfR5FruqDSVLsaH7ASdTg241LF9Jd601iuKjbTqCDH9+BfQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G08HpZJ7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fOZWMC5Z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64F7C606A31F;
-	Thu, 31 Dec 2026 14:30:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0E27606A31F;
+	Thu, 31 Dec 2026 14:33:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G08HpZJ7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EECD41F000DA;
-	Thu, 31 Dec 2026 14:30:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fOZWMC5Z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F1DD1F000DB;
+	Thu, 31 Dec 2026 14:33:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798727446;
-	bh=u6mUNIdOyieDL3HmNAyx4W2XmpYvmZ7um5uRwgASK9U=;
+	s=k20260515; t=1798727594;
+	bh=3x3Kr+r51+yOh9/aVCAyDAx43Qwwi1qp7WU7KOxLDFQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=G08HpZJ7cPXidjIynRRpMT+9/xVGqHDV7yYTyhVN0KHSkkHTGSE0uXDp0QKH/JG9w
-	 9nGTVG5bAbPBOwE4bkrRtu/Yjml/fRh2f7WXX5qUuDFvogOQvO2jCQlnir7uelvhqF
-	 cv0TuUaBqrxFVpIE40/aemNNPvKynzftNL29EnSu2Y57GLu5OrOCM8JUe2kQSs3Q0H
-	 ZUJnwds+lj+daCyH6Bb1c5PuBulgFdAiwP9XauoeqpFYKz0R+OArbyujqetBDjYJ4F
-	 dU5qgyJBMirnpE5UQk2mE5QdQUAvkpyNnwRHknydP3x5KS5vHxnTuz+OpQFxQWMRvl
-	 4VKiUMY8ZJniw==
+	b=fOZWMC5ZLuGsaOWwzchchuUhvXbCvoW/nOZ/wzh/BesEdQjSLt+SNd03Rwcz1VGLQ
+	 XxP4xICBkgQHdojOTCG7TgcagMnry2isaTukg90QnM81ymsCpuZArzAtoICTwuPzql
+	 0I46m1ZOnN2zZbUyCw1nymjIV+mhkqTszJYd1vnARcNTxhXjTyI8mNfH9NTlynERa5
+	 0id9cRkU6ieAlBpthONokqfguPjStSVCytD0SOaaRSC+jjcWrjOjYVYptDIuffz64a
+	 t6+98ijr+FDgsM4X16/EVdkyyuHE3QS+7tiinuqGAHkbvYXe04Z+29AARBS1f069YE
+	 kZOfdxhvB9L1A==
 From: Sasha Levin <sashal@kernel.org>
 To: Petr Pavlu <petr.pavlu@suse.com>
-Cc: Luis Chamberlain <mcgrof@kernel.org>,
-	Daniel Gomez <da.gomez@kernel.org>,
-	Sami Tolvanen <samitolvanen@google.com>,
-	Aaron Tomlin <atomlin@atomlin.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Rusty Russell <rusty@rustcorp.com.au>,
-	linux-modules@vger.kernel.org,
+Cc: Nathan Chancellor <nathan@kernel.org>,
+	Nicolas Schier <nsc@kernel.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	linux-kbuild@vger.kernel.org,
+	bpf@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: Re: [PATCH] module: do not BUG on an address lookup that races with the end of init
-Date: Thu, 31 Dec 2026 09:30:43 -0500
-Message-ID: <20261231143043.1660793-1-sashal@kernel.org>
+Subject: Re: [PATCH] kbuild: Regenerate module BTF when the link command changes
+Date: Thu, 31 Dec 2026 09:33:11 -0500
+Message-ID: <20261231143312.1746621-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <c81baf77-186a-4e62-bde6-a5d8bcedf684@suse.com>
-References: <20261227010903.3143006-1-sashal@kernel.org> <c81baf77-186a-4e62-bde6-a5d8bcedf684@suse.com>
+In-Reply-To: <0eaf9ad0-4add-4bd5-a652-acc454029f6a@suse.com>
+References: <20261227010906.3143020-1-sashal@kernel.org> <0eaf9ad0-4add-4bd5-a652-acc454029f6a@suse.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -69,27 +70,21 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 30, 2026 at 02:34:51PM +0100, Petr Pavlu wrote:
->If the previous 'BUG_ON(!within_module())' can legitimately trigger,
->what is the reason for keeping the condition as an if-check? What if
->a concurrent do_init_module() clears mod->mem[MOD_INIT_*] right after
->this check?
+On Tue, Dec 29, 2026 at 04:47:01PM +0100, Petr Pavlu wrote:
+>Two other issues are that the BTF step isn't rerun when btf_ko changes
+>and that %.ko is missing a dependency on scripts/gen-btf.sh.
 
-Then the caller has a module that doesn't contain the address anymore, so
-you're right, the check guarantees nothing. It only makes the window
-smaller.
+Right. In a full build the modules get the script through vmlinux, which
+depends on it, so the second one only shows with external modules and
+single module targets. I'll add a patch for it in v2.
 
-RCU keeps the module and its init memory from being freed under the
-caller. It doesn't keep the ranges. Some callers test a range again and
-take a miss as not found, like __module_text_address() and
-find_kallsyms_symbol().
+>A better approach might be to introduce scripts/link-mod.sh to link
+>modules, mirroring scripts/link-vmlinux.sh.
 
-The one caller that worries me is check_kprobe_address_safe(). It tests
-within_module_init() after the lookup and outside of RCU, so a probe on
-init text can pass it if init ends in between. That's the same with and
-without the BUG_ON, and I'll look at it separately.
-
-I'll send a v2 that just removes the BUG_ON.
+I like that, and the lineinfo step could then drop its own version of
+cmd_ld_ko_o. I'd still keep this patch as the small fix that can go to
+stable, and do link-mod.sh on top of it. I can work on that if Nathan and
+Nicolas agree with the direction.
 
 -- 
 Thanks,
