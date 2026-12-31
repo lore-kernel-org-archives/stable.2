@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.149.158.117
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798711625;
-	b=gJDayzGgaRxKMpcVzzHgljd98ZCadAaFPqXicGZ/yd8qO5128nP6VnuSVhSErWAt6Htb
-	 JXOeqPjl+ORMn+7PIC0h+dtnkoCw0MlA2UZBmJKrElvy9gekoRUgmENf9bOUi2IRkfNSi
-	 e+7ShBFUXGXBJN5W4oMHbILEws+Q20yJuf01Uiq9iUUYzGU/qd6pT7yHi/wC9hj2HPgkc
-	 mPgLWfzUIMSdUrAnwqDTQ9GIqGr8qrYTrR+UvnWqAtnuWZ9l374TvFXDrSPitDybJRHhJ
-	 zIyM7DX3Pg2Fxom+96xjIHJRMd9GRoTThFxMZgDFjxtKw9rN5qhwRSoBX0VrX/6dw7w==
+	b=cSQabxzbzI1/NlxTYtUS0Z8ammif5/MQlIFlwH13S3sUE+PqKbHcvUk9//LMwCaQ4CuP
+	 7aMIpHGySP6wWn/1yxRxAT9DaAR6D9i6QkoPFd3IQ9/Hsk6nNKAwS0SMP+4vNbtyA1//p
+	 GnfpqNi7w3sMbAGekt5vtvU0ofqiLDx1uxQLxovOpwVTbC+lwo0gER2XjAhE22RoOkqc9
+	 vr0M31rY3e2if5U3szmiR4iJy+/DWEktHolgQ/1olm4Zhk2J/gv/tG+CvDKDr/J59c/L+
+	 YDJp5aS29KQoYZ1thgZ3Ca+0nmi110rh9ftsnOe7O2dyP2YtRZg+f021vOeX7M/n03A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798711625;
 	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
 	 User-Agent:Subject:Content-Language:To:Cc:References:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding:X-CMAE-Envelope;
-	bh=P0F+xiFwfxUOw5nuy8T8Hk/TO7TGzba3o/+ae4hoZvQ=;
-	b=zlnNZIUz81K4Rh7R1aSgCNzn4UlLV84Y74TxOqMQtxXkQHLRHzM/ImSCBLk3qwGv8xFB
-	 VR2UMFlHoqYvh5x3fO2KrJAsQpkMOQI1/rh3qWvKjeOorvG+7s4+PAFbml75i0w31bqO1
-	 G2UvRN5a3zHr64ForCH8+9nIYcjWB32+k8dz+dWw+ee5/E368/wHykj6L73TE1gUCk+Hf
-	 dQc+mxlBUWRfcHAtY57aB9WGXwONUNENCMPup+A1q/Ir+odkbtInmiEGbBCGWtBdfBtFu
-	 sXAMBLetzSMhKjeGN7ieCxoxC0UOUJ3MQ5KI+ZaJ4OeTOTpnXn17JYSTPcrltWmo7RA==
+	bh=Q/jEqYNtwIqdH6JNps8ADR8Ajugta7fmneo+9EykQbg=;
+	b=Ub1NErnZK9GTWKbHwMKVNMyrsZloMTlIbGbrrSoSlexl3ACzBOfBy9sSTI5AYsEN2L2m
+	 JT9J4XwhGzxA5l42nbzAuECYAXSM4CYyhDELPHjzuMO8Jb8fnSBaYvcgsVmQT4byjW0yx
+	 Z8BTGLuORGp+JB03wQRNCZnqCNAaDFFglhTS6TE6JXFTTP1VOXIA5+kUPU3zZiZM33J0x
+	 jDS2pXBS5OlQipWQTLiBjFPzuvl5/cpF8KrybDPL6ZtzzMNVkz+qp2YNr7OlK6n3jKXQa
+	 qL/coRYqNMpNqY8R5Ykb/ivhu8Sw1jeKkQTy5nMarsq4H2mWV0ouxx5O40qERqMq9TA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=enneenne.com;
 	spf=pass smtp.mailfrom=enneenne.com;
-	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b="aQLg/tlT";
+	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=R69jJYYw;
 	arc=none smtp.remote-ip=62.149.158.117
 Received: from smtpcmd03117.aruba.it (smtpcmd03117.aruba.it [62.149.158.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EBCE606A684
-	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 10:07:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EBCE606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EAD4606A31F
+	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 10:07:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EAD4606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=enneenne.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=enneenne.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=aQLg/tlT
+	dkim=pass (2048-bit key, unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=R69jJYYw
 Received: from [192.168.0.186] ([101.57.122.26])
 	by Aruba SMTP with ESMTPSA
-	id jD3exn1vcW4WdjD3exETgC; Thu, 31 Dec 2026 11:06:55 +0100
+	id jD3exn1vcW4WdjD3fxETgo; Thu, 31 Dec 2026 11:06:56 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
-	t=1798711615; bh=gfEAPoPu0qqskvJ519BnyKda0Xu6TlZ6BNFvY99MlR8=;
+	t=1798711616; bh=E3w8LrxmEuFa28S99dlPnqDrCxuB6Swq33jDWkIWYLA=;
 	h=Date:MIME-Version:Subject:To:From:Content-Type;
-	b=aQLg/tlT9bSVbUKv4M+O1RrU1uDu0QM+aBK4E3q1Sw3JUKJ7sdekqc1aX5z6YhwP5
-	 EKHsgWl1T3tr2grdiAjUGTTFPxC8iSZLeyLhFZLsX8CPqRml6TTnxC71aokGBgIp+c
-	 nNxv+c8ipJlptZbHPJw6cJlUebZqaSwAt/PIDzYlrJwETUAdhFdkAoFG5jMAOLn/EN
-	 Rz49u6U0Bxhx4dQYax3uxQiZug7VEOKPQsbxck5IOKrSuKnBSt2kvwTAw7DIf/jPfA
-	 nTPmsKALYEyudNEqAAxMCBqDMecHiHm3DMhjIKOGOaf6KgqM2HB07/JqwdFW3t2CqN
-	 gD1tC5MEi3b6w==
-Message-ID: <98f466c7-662e-4331-807d-ffbc5683da30@enneenne.com>
-Date: Thu, 31 Dec 2026 11:06:54 +0100
+	b=R69jJYYwB3VsW9lY8bkRX1RZi/s0Ia+1I5sRFNKXqd1HKajAvxY3Vy+GOF1FX9+Qy
+	 d5tbeqQL4WsOf6+VTqJgmxg6I8dd4HLSSxeJZsuIxmQSAjaYimyT9ZrwvChwN/XPk+
+	 Mg5bu9kS0VdifbfHmxByVDRT8OesRcZauOCnQygNRWH2Kc/RPH2epgND9IcAwPyoeX
+	 IgijclT8i4sR+crJ0d5kLRSabPlvKaBToFsLx829RbOm5FJN/Vlw2mUxsK5IZg+7cL
+	 5ysWf/QypnqOg1CO0c24oVFFRBO4YPK2poYzBkDvbMBWyKfdK7WpttzfLE/Wjg6Zhf
+	 apUvmU4a5Zr3A==
+Message-ID: <fc8d051c-cbbc-4a6c-841b-9a51bc7593af@enneenne.com>
+Date: Thu, 31 Dec 2026 11:06:55 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,31 +59,41 @@ MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 Subject: Re: [PATCH v2 3/7] pps: generators: fix poll support
 Content-Language: en-US
-To: KhaiWenTan <khai.wen.tan@linux.intel.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Thomas Gleixner <tglx@kernel.org>,
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>, david.zage@intel.com,
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+ KhaiWenTan <khai.wen.tan@linux.intel.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Thomas Gleixner <tglx@kernel.org>, david.zage@intel.com,
  weifeng.voon@intel.com, hong.aun.looi@intel.com,
  christopher.s.hall@intel.com, khai.wen.tan@intel.com,
  linux-kernel@vger.kernel.org, stable@vger.kernel.org
 References: <20261231153637.3736847-1-khai.wen.tan@linux.intel.com>
  <20261231153637.3736847-4-khai.wen.tan@linux.intel.com>
+ <azYFdCdgwdQZ6hd_@ashevche-desk.local>
 From: Rodolfo Giometti <giometti@enneenne.com>
-In-Reply-To: <20261231153637.3736847-4-khai.wen.tan@linux.intel.com>
+In-Reply-To: <azYFdCdgwdQZ6hd_@ashevche-desk.local>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-CMAE-Envelope: MS4xfAJI/jNHWd5ePF5ytMZR6Kjks/wkEXrznIB1jMWafVCwVUaP95NcpTtgjT+fRGnf4gor+vFPiLzlZ5mDQPw15NwQQW1bfZVxxXmw37/LSHab3aAzt3g4
- Q259jlDorrUQi6l64QTH/jpFxFi1WUDGykkSJlnoMa0wdAZWtEXzAuA3MiingjNDvgJVOj0t86PncxhMsRlMb0ZVgzHDb8hVcgaMMGmqV/j0LUrKpH3gAWil
- rJhAiZxjtm44FvOKHNl/S1AbBFlhgb6bVtfyPC9rimFXXC3MdVfJpSoM+7x0+GFbjRfzeAGb2Bbx3F4Ytp+kbkIiepMJpw9hJgyMSdISNr/TioREGmwxMNwD
- R5PgtOFBCjdizxE5AAw3GKW+iQY5Jwwsv95YTdyeLiDMsJBeuzc5aIKOzYfN39W8/5opWsgr4UKHyDwAgnTUVBE5qjGrhuFz3IHw7aS3M2JDafZQ89MN6U+0
- ci6XOy3oXFzSYVKJRKsQLQsalsfYiGyC9m6XDKnbq1Qc32SOFTN8D3pTEUQumEZ+AVCc0MlIg1nXwDjxcsQCSifJ65dJ1fOJSwsp+g==
+X-CMAE-Envelope: MS4xfIY2bMfXoW2jos7lHAxjGJ4+aWQSEHByTWBmege1j/d696xvSre1R6bNPsJkIKaBn3dwjBOr8CdOz3eVtKgdC59iyLQR1YUVnXV3zTJ/C7Fa4V7kSgkj
+ MfcPzeNTzOwacsuX/aM//5/x3cP3OEHl7osIyblVtnKgvFWfkxgvLM2YvHkjEUrXu1y/hyTvNH8Wo5kYRY0Q+BcPtChu9VTGpLLkg7o58d1k+vS1Q80crWhG
+ DfknmlCvFskMkcp8i+aR47vlkSdXZYnhxQ4CYvPA+vpOzbQZnY9jGIW+3+/YzJSsAuewpYkLCvOLypBxVgTwDInLkFoMi4IBJFPQ7BR0irj26RJDzVdds/TZ
+ s+0p94pakVv/kLhbp/Hu23NzFEul7zhj3R6Xj9815dddfFhPrJ5O+aMwV8p86tLu1IHXOxUDLGlD7oTEmWi7cQJk8HzDzLawJeyuBKUXVZfuqfBguHFaoQ9A
+ KkqYKSp3vvQ0DI3PRkYw2Rk6zvg66JtVwr5QLk/dkyo2sw6wr68eVHGe02qiucDnlbwjKvt7kiPLa59emUoGSCjxiwZ7vAc/tWFRvg==
 
-On 31/12/2026 16:36, KhaiWenTan wrote:
-> Fixes: 86b525bed275 ("drivers pps: add PPS generators support")
-> Cc: stable@vger.kernel.org
+On 31/12/2026 08:34, Andy Shevchenko wrote:
+>> struct pps_gen_device {
+> 
+>>  	unsigned int sequence;
+>>  
+>>  	unsigned int last_ev;			/* last PPS event id */
+>> +	unsigned int last_fetched_ev;		/* last fetched PPS event id */
+>>  	wait_queue_head_t queue;		/* PPS event queue */
+>>  
+>>  	unsigned int id;			/* PPS generator unique ID */
+> 
+> Side question (mostly to Rodolfo), are we planning to switch to kernel-doc
+> format for this (these) structure(s)?
 
-Can you drop the Cc: stable here? This patch changes what
-PPS_GEN_FETCHEVENT waits for, so I'd keep it out of stable.
+Good idea, but in a separate patch, not in this series.
 
 Ciao,
 
