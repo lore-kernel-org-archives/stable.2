@@ -1,105 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798712059;
-	b=h2kvEe7n9RSHh2qmQF3dN3mRk/bSS6CLj3rMapJhgdUXaQgmxm1EAlJ3ewiekE8g1Dw4
-	 kNTAtYmXK72NF5PhAOVNUAk6MOT71PLz1EDzmz1ikZ9wxII63RU4edpvCyZUPTMJ9RI8x
-	 KpcriHYOroUAI0X+LISzed6HbZBOShn3kbCzM0xZpVM6sZuZX5IgPMGTt3mG2TTfcKrAk
-	 y6+FNOO73zaQb2tQ8CljWDRkmu+hldTxaMNS0jJThZ0ljX01lwab/yCBhPPRSUtE5wuZd
-	 4z289Pl565hhuyquvSfrf0W531CQPGNK4leTKyXeS4NNjKAXOZUrj/Js/aWmsKDh5Fg==
+	t=1798712145;
+	b=x44kYTh9OW08uQvCvGwUlTmdtW6p7m/qwYhzq4LqGTuHBV1X8OGlXgzzq0YyejVXfWzP
+	 ZUie7MVDehodMNLCo2fH97jqtjtQEn30lS+7Vz/Bk28SiXcpMYOmh95FTGNstx4T5SKHl
+	 AfWzOYD9yOHfUN+awrqS1BFmm7k/k28fZRuHIZ/e00GEUh75XEjoo1qKVoxOIQc68eAnX
+	 yHdn1CMwYMN4aFyS0ZOVoD/v1U3aXv2CBGVb+xPBH5g1ztVh5ADSlcVCdxk7lqF5bbZ64
+	 mVBP+EZ+G88je/XbS/8z1JJg5VwJy9qT/Xw02Vm78kuftwzfTYpV5czV3KXUo/r0EmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798712059;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Sender:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=+wn4krdcPWJcLHoVhmvnXoGT3eTVhaWEY4w+0FZ1bhw=;
-	b=aSRhWm7mfenroOSM7PiPR2UnDF15vIpz0iMa/tOQ/PrONITrS8KMWfJylnm9tu+Ofxbk
-	 A2HB0DYt8R29PLhHxCXxRnp2zpipiiQsHDk+tA7GqpsLGKLBUBenqS98AG94dxKw7bfRn
-	 5ImEoq3BMQG/uVwxUUdZBE52h+SYoTyTJQrz68hyymlJfvHHH3wo8iOarJv/LLlilBqX2
-	 Ign5nJTp2ULAU2S1HgZhZ3f6oRS2SMYIRgAxA3rwNhFzABCOu93nMOUgyS+9ba1SZo4/e
-	 JxogikRbelibGmWGK2dNEGxiQbhds08j9aRngF/26G95H1NcfyVordu7q+6DHooOeeg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798712145;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=LK6t8zoibiLC+hZ5OCV27bsAZ07dbgneW+TQ9Hu17nY=;
+	b=ZFMWT+LLH0TOei1QM/An8Oz2WIwEJJmGZP6S6Kt9Ef0zccUvlGjpXZsgRyseRnRbTGEN
+	 i98VVTvFaGE6AIVuUf3OCTpUdACkR2bXvh85F8yVRtyAqbsrOAZUHh1JYbV5guZP3rsnY
+	 o4ZCW9TvTAQ0ynA8R8q9csMNRv0bZ3amNoGZTpwRgM+3xQ3EE1RgdM/c++OGzRXVFY9Yy
+	 JueLek0yz1R/T7IKY1j4Q0v4tSvtROhoh20/q/YhNc6DNYrfuGdcfvtkUb+kduKdqPj5k
+	 UGCMeUB7ldEdVMTTQYxEUf6xwZjiC+1mDscTuSFD4cmDbWX3RDhS8KM2xh9mDgooCdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="BSxmTp/q";
-	arc=none smtp.remote-ip=209.85.161.51
-Received: from mail-oo1-f51.google.com (mail-oo1-f51.google.com [209.85.161.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OjKCWtyE;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8C8D606A684
-	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 10:14:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8C8D606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D843606A31F;
+	Thu, 31 Dec 2026 10:15:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BSxmTp/q
-Received: by mail-oo1-f51.google.com with SMTP id 006d021491bc7-7576cea030fso1698826eaf.1
-        for <stable@vger.kernel.org>; Thu, 31 Dec 2026 02:14:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798712058; x=1799316858; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:sender:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+wn4krdcPWJcLHoVhmvnXoGT3eTVhaWEY4w+0FZ1bhw=;
-        b=BSxmTp/qwiWgeLUzq3RdeyDwpc5f7zBesEAwJffiHWYhnFWulGmMkwp0I4vR5OsWGY
-         aW2waHn4IfaQHQOHj9ePRG1TxD/Trm6cSDYNV2e9DzTaN05LDOUc6oF8jmwIOX750/yX
-         e4RDGMQ6Pv6cV4MtEVJKMmL93tMucA8ds+RbC/21kG1yV3T/6OT3F9dB8VbomWnx+jgI
-         muPbmHYzJkMAUOVDHHiLV4MGkqWei7Gtdn9KdhKtkzHBPg9wPz0eFI8Qxa4m2Wpghc/Y
-         Vgd9yxV5El4k5Lz3RwkDLf1yCBw42gPyr+ddxq5OIaM8NsuXjMTTENt1dxADyg5Ilo8a
-         Q56Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798712058; x=1799316858;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:sender:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+wn4krdcPWJcLHoVhmvnXoGT3eTVhaWEY4w+0FZ1bhw=;
-        b=E2PFaei58g2agZfXIyP4qNmYmae+Yt/21fYkX9hpCPDQlQLmAs5JckhW6ccRuQ7iH/
-         byjgb5bapKFk8fY2FkxV1ZY5cWqp4TXGWgRVYoPCohqJdSw2maYIYHTzlRkY62NmrJQ7
-         c7VFj8RGjuoejjf9Y98qFq0zg2qArI254HIsYNG8LSCoD580T93+dDdwGBEBMKWxwbiS
-         MzobJUbdszq0ju8sxxP7PuxRJ0Wpd8ApVRJglKynRIYIeRPoWvXEdBk4tJlh4OGu0WPS
-         scywvW2T1sJzI+F6GDzzDlzjXJ9QOIImMsOi2ywVdYv1oGF7QDjzv/R4lx0Wz7kC2tBC
-         vBJw==
-X-Forwarded-Encrypted: i=1; AL+hErFdwiRCGLaxc4kA2O4HRVTGWROpdu7ZdW/C+CPWXjnLFgO4xqsf+qkQfvr6KqHgH4TG3KwBNbQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFDdN/RmZg1saIDc5Ce+WQ1fP6eAo6gkqNQfaxjvz49B93iqTbS
-	ufrhordeKU+H/ugH3XN+4DJjDbx90ZCLf/7u/ODXWT0qFDBYnv+y2D9F
-X-Gm-Gg: AZFdTZecKCVevOKhRZ3Xr2sqS6bTDiMv8dlCJO7OtNt+XU5vjnW5SX31/JGfAbWN3Mu
-	9YL7OswpzEW/uu9iOb0XyN2zCjhQNdIR9YS1ou5d0UB5LNwWnb7tNLRVYsAeYwqTYNm0JiNARGu
-	EL6siJbwSN6UVYjKZ1kn1V3jFRL9GZ+3RHUU1FTZagT8cjNkETpRkgPvTE91CNV3PjScG7rieQE
-	UgCPMbQdq5qUECZAajgZCU3Lov5pI24ExLHzrav8mN+miglPamBrtOPdO1LJL6Ms+87ykRfN6qn
-	vpVbICjqhiMft8IZNQs6SZZp65D1+iVwkJ6fV+0/iHAUYt+cB4B8tGSO/fXg97qZO/Zbgq8vIje
-	fWUSQHkHr+rlcb9Hd2mWXL+jLbcftJh8u8QyEtWxSlxpinOunUdlGFJD547YuAEB7I6p4Q7JgLZ
-	NYNw74N0X+C+pdTVdUE9ViV5DEmoYH5XQ4DWK4klUtWhfqyRsNhztKTfkTxfiGMTntU6TfTpVtN
-	zFvpJXi/m8VQdbIZo4VICkiKvx6kLIQhZtIe1bm8wOclKBFxECKV00pWkal9YsL8laIsMQod9Oq
-	nuuhSkVakRIowOzx5AfiKSltLLSQe1vkG9GEXh2APCpNSN1Np2IggV75mRvmdITOWmijArbfXA3
-	aVMN9hvOaoHMgs9EZ1HIPCprAiFhhLQYlZ1Y=
-X-Received: by 2002:a05:6820:4cc5:b0:702:dd8d:316e with SMTP id 006d021491bc7-73ac3e11fcbmr23617508eaf.25.1798712057794;
-        Thu, 31 Dec 2026 02:14:17 -0800 (PST)
-Received: from linux (static-198-54-128-124.cust.tzulo.com. [198.54.128.124])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-72e683e6f57sm27603264eaf.6.2026.12.31.02.14.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 02:14:17 -0800 (PST)
-Sender: George Gaidarov <gdgaidarov@gmail.com>
-From: George Gaidarov <gdgaidarov+lkml@gmail.com>
-To: linux-btrfs@vger.kernel.org
-Cc: dsterba@suse.com,
-	mason@kernel.org,
-	johannes.thumshirn@wdc.com,
-	naohiro.aota@wdc.com,
-	boris@bur.io,
-	hch@lst.de,
-	josef@toxicpanda.com,
-	illofspeed@gmail.com,
-	mc@raidlab.org,
-	George Gaidarov <gdgaidarov+lkml@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v2 3/3] btrfs: zoned: do not reset a block group with unwritten tree blocks
-Date: Thu, 31 Dec 2026 10:13:30 +0000
-Message-ID: <20261231101330.3556192-4-gdgaidarov+lkml@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261231101330.3556192-1-gdgaidarov+lkml@gmail.com>
-References: <20261231101330.3556192-1-gdgaidarov+lkml@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OjKCWtyE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E7991F000DA;
+	Thu, 31 Dec 2026 10:15:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798712144;
+	bh=LK6t8zoibiLC+hZ5OCV27bsAZ07dbgneW+TQ9Hu17nY=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=OjKCWtyEZptmyHWlM05h0pRwPJT0IqFgYm9J5y+CFxq3kaBGXnEHXk55AqsdTY+R1
+	 GYyneEoQZVJ45tAbIslpQpFV54LBAnXXjhf4WMSl7Qm4D7t+TOPUySqked4ipk5b0v
+	 uDqO+U2HXHHRl4Vkf2QrATpNvmaXJad3cFRtqmy55BZJ73LqNp5wQFE5TzK58nIk8w
+	 eH6dX+/qIp2JykN7FqhMM4bghCpJeVpxZhk0vxDQeZuwecDjRmEDCQ4E6aelZMYTu7
+	 FYj0oeUgwygQc9p1UfOg5HksHQcvaPLShPch2d5pduGE1ZsJx2AMy+q9ZUgx6N/Wmv
+	 ghzoZQ9waTlnQ==
+Message-ID: <50404afb-acea-44e7-a8ee-4b50491e4193@kernel.org>
+Date: Thu, 31 Dec 2026 11:15:34 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -109,112 +51,99 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird Beta
+Subject: Re: [PATCH net 01/11] mptcp: reset MP_JOIN subflows on simult connect
+Content-Language: fr
+To: netdev-bot+sashiko@kernel.org
+Cc: martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, fw@strlen.de, cuitao@kylinos.cn, netdev@vger.kernel.org,
+ mptcp@lists.linux.dev, stable@vger.kernel.org
+References: <20261230-net-mptcp-misc-fixes-7-5-rc1-v1-1-ab56669a26ee@kernel.org>
+ <179867515210.2435140.17488578973868438005@kernel.org>
+From: Matthieu Baerts <matttbe@kernel.org>
+Autocrypt: addr=matttbe@kernel.org; keydata=
+ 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
+ lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
+Organization: NGI0 Core
+In-Reply-To: <179867515210.2435140.17488578973868438005@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On a zoned filesystem that is nearly full, files can be lost although their
-fsync succeeded. After a power cut the mount fails:
+Hello,
 
-  bad tree block start, mirror 1 want 645955584 have 0
-  failed to read log tree with error: -EIO
-  open_ctree failed: -EIO
+On 31/12/2026 00:59, netdev-bot+sashiko@kernel.org wrote:
 
-btrfs_reset_unused_block_groups() resets the zones of an unused metadata
-block group and allocates from its beginning again. Freed blocks of a log
-tree can still be dirty and not written at that point. When they are written
-later, they move the write pointer past the allocated space. The next blocks
-of the log are then behind it and are skipped, but the super block points to
-them.
+(...)
 
-Drop the freed blocks before the reset, like for a relocated block group. Hold
-fs_info->zoned_meta_io_lock from the choice of the block group to the end of
-the reset, so that nobody starts to write one of its blocks and no relocation
-removes it meanwhile. Dropping them also waits for the writes that are still
-in flight, which must not reach the zones after the reset.
+>> diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
+>> index 0352a7ea8960f..d9f88f73ab157 100644
+>> --- a/net/mptcp/subflow.c
+>> +++ b/net/mptcp/subflow.c
+>> @@ -1987,6 +1987,15 @@ static void subflow_state_change(struct sock *sk)
+>>  
+>>  	__subflow_state_change(sk);
+>>  
+>> +	/* simult connect: the peer's HMAC was never checked */
+>> +	if (unlikely(subflow->request_join && !subflow->mp_join &&
+>> +		     sk->sk_state == TCP_ESTABLISHED)) {
+>> +		MPTCP_INC_STATS(sock_net(sk), MPTCP_MIB_MPJOINSYNACKNOMPJOIN);
+> 
+> [Severity: Low]
+> This isn't a functional bug, but should the descriptions of
+> MPTCP_MIB_MPJOINSYNACKNOMPJOIN be widened now that it is also incremented
+> when no SYN/ACK has been received?
 
-Skipping the block group instead, like btrfs_delete_unused_bgs() does since
-commit 306180142046 ("btrfs: zoned: do not remove unwritten non-data block
-group"), is not enough here. Nothing writes the freed blocks when the space is
-needed, so the block group could not be used again and the filesystem would be
-full earlier.
+(...)
 
-Fsyncs of small files are enough to reset such a block group. To lose the
-log, the writer of the old blocks also has to stop in the middle of them. A
-test change made it pause there, then a power cut was simulated. The log was
-lost in 5 of 16 runs, and in 0 of 16 with this series. With only the two
-previous patches the fsync commits the transaction instead: the same state was
-reached in 2 of 16 runs, and no log was lost. Unpatched 7.3.9, 7.2.15 and
-6.18.71 lost it in 6 of 8, 7 of 20 and 15 of 24 runs.
+> Could the two comments be updated to mention the simultaneous connect case,
+> or would a separate counter be preferable?
 
-The disk is not full earlier than before. Small files with an fsync each,
-until the first error, 768M disk with 4M zones, 20 runs each: median 5392
-files before and 5308 after.
+Neither: here too, no SYN/ACK with a valid MP_JOIN has been received,
+see the notes. And this case is too rare to have its own counter.
 
-Fixes: 453a73c3069a ("btrfs: zoned: reclaim unused zone by zone resetting")
-CC: stable@vger.kernel.org # 6.14+
-Signed-off-by: George Gaidarov <gdgaidarov+lkml@gmail.com>
----
-v2: Drop the freed blocks instead of skipping the block group (Sashiko). With
-v1 the disk was full after a median of 2931 files, without the series after 5274
-(other runs than in the message).
-
-"[PATCH v4 2/3] btrfs: zoned: wait for zone finish works at removal and
-unmount" from Miroslav Cimerman changes the condition that chooses the block
-group. Both are needed, git am -3 merges them.
-https://lore.kernel.org/linux-btrfs/20261221032424.399036-3-mc@raidlab.org/
-
- fs/btrfs/zoned.c | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
-
-diff --git a/fs/btrfs/zoned.c b/fs/btrfs/zoned.c
-index ac2ddf3d1673c..a0a063fa95dce 100644
---- a/fs/btrfs/zoned.c
-+++ b/fs/btrfs/zoned.c
-@@ -3301,12 +3301,21 @@ int btrfs_reset_unused_block_groups(struct btrfs_space_info *space_info, u64 num
- {
- 	struct btrfs_fs_info *fs_info = space_info->fs_info;
- 	const sector_t zone_size_sectors = fs_info->zone_size >> SECTOR_SHIFT;
-+	const bool is_data = (space_info->flags & BTRFS_BLOCK_GROUP_DATA);
- 	LIST_HEAD(retry_list);
- 	int ret = 0;
- 
- 	if (!btrfs_is_zoned(fs_info))
- 		return 0;
- 
-+	/*
-+	 * Keep writers of tree blocks away until the zones are reset. Take the
-+	 * lock before a block group is chosen: a relocation could remove it while
-+	 * we wait.
-+	 */
-+	if (!is_data)
-+		btrfs_zoned_meta_io_lock(fs_info);
-+
- 	while (num_bytes > 0) {
- 		struct btrfs_chunk_map *map;
- 		struct btrfs_block_group *bg = NULL;
-@@ -3356,6 +3365,14 @@ int btrfs_reset_unused_block_groups(struct btrfs_space_info *space_info, u64 num
- 		 * this block group read-only.
- 		 */
- 
-+		/*
-+		 * Freed blocks of a log tree may not be written yet. They must not
-+		 * end up in the zones after the reset.
-+		 */
-+		ret = btrfs_zoned_drop_freed_metadata(bg);
-+		if (unlikely(ret))
-+			goto requeue;
-+
- 		down_read(&fs_info->dev_replace.rwsem);
- 		map = bg->physical_map;
- 		for (int i = 0; i < map->num_stripes; i++) {
-@@ -3430,6 +3447,8 @@ int btrfs_reset_unused_block_groups(struct btrfs_space_info *space_info, u64 num
- 		list_splice_tail(&retry_list, &fs_info->unused_bgs);
- 		spin_unlock(&fs_info->unused_bgs_lock);
- 	}
-+	if (!is_data)
-+		btrfs_zoned_meta_io_unlock(fs_info);
- 
- 	return ret;
- }
+Cheers,
+Matt
 -- 
-2.56.1
+Sponsored by the NGI0 Core fund.
 
