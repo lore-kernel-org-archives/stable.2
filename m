@@ -1,91 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798706581;
-	b=QpQUGB7WOeYuI9JdYoRM3WYU3YOFpAuuXD8lG89wxlU6KMV9HNudBKXJXFV4aInWMWKq
-	 UvBrVB141enTSdrpg6KGxUESFi1ym6oxls+UCHkhm2gU5NtMaYVyhQaItsvMn6p0HFpMs
-	 4u8Nbt/xyrrcA559qnnI/Q1Ma8u2lHGoyWNHGl+NQx8H8K2aXaahwah5iNDhMptikcFGD
-	 04wZ3/P/tK7tvM+DsRqiLG7Au8yzv0drx3StNTfWBPWhGXKaKU9WHOBnVkQlO1QAvsH0k
-	 zh1xhpJq6CDqqxW2l0hbi+FBBXU7YWqrCQqmx3PeKpKytYHbDEuVWL6FUp8B962Kp4Q==
+	t=1798706975;
+	b=JmtpSFJJZ/KPIxO/faX8gKF7Lm5wlFbW2XF3nVT5Vm6sl/rj/6K30XHGzuF5yQxe6Fem
+	 SPDUTyN2QRZw1p8J/xvjX783k5OT1Q775kqqSKhg3JzwXXC6pe9srwNzYl9jjo0qFaGrx
+	 rg2QGMyuszmKgO5ebBcXhDFOj0aIa8TEh7S9N6YNTHwmVy0qphy/k26Jzbc0zYz6RfyfT
+	 kOn7VJhbE2xhId6d35aOoawJMNXLE5t85fZpFqEp8WAG/STYmqPR1ac8c8KslWZ+Zt9Ls
+	 fBOiYm4ht2PXa0dPGKEaKVpeOMusXCmDDKOcm8u4zU7od545wyogH7+sx/5vX9reEAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798706581;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=E8fec00XM5ElfPeITHfKKwusXRxozYCBIdzrvhDjytw=;
-	b=b3Mt9ez7S4Y2fq4isDk3aSIjybzP05rjOvl2WJVkibrS78gze/GaFSMGDDW+pmQtTXyM
-	 a0N/4pkfWE72YTLIMaFmrdaoi2/BcBnmkk4c92UnF184Fq3w69FQvBVMgw/nKGKcLE65U
-	 Kua1GwFTjQllCf+8r8DIbr/j+FotCfhsODBV4neOn5EyOOezK2Ug4nHh2RXUzFiA9pHil
-	 HSCGmwS1LAq0GnYaey2SSK5LAhCARyX7GP8Z2HaubvxE3kG9zLOrbYo5CiENodv+WI8/5
-	 FEgKv2klA1HjgiMUqZ9BnktvukVPb5XR0jZfa5dLWC1PigWz8dJ4n5UA7GxDzoO1mRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798706975;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=2LTcDgXmLs0WIB0evkMCnJZH35367goa73AzJD0H/18=;
+	b=cSngEPlilOLQ954ZDbo/31ChvRyAPRFASxKe+yTtmuVEoU27fcxIsWJ5L7H8d8XJXxYi
+	 1IZ+ojX6M5+KTYUKhnV7B94K/tEGHj9teeX6rtc405ny4XMBru+MHEIrIttBAPZ7RlrRL
+	 cvN5F6OBsqOnPlGNbbi0BJ2zCXBN1h9oWh4cOqdZnGQCTa2XTkcNXOz1iLlMrWyZjwFhQ
+	 KaRUOEjuvW4J4iikQZy1AV4b2Xhr2F4RosN4Flpg3nZY6gsxheeDTmDiGaiJd2fFVRIDj
+	 Jl6A3t7aU+zwB8OlLzANLZ1czbDaARrn5kDF88WPgD9AytWT6HA4u66Hh45VSQzRCvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aDTc7T77;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UxJWiclp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28787606A683
-	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 08:43:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28787606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E00EB606A683;
+	Thu, 31 Dec 2026 08:49:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aDTc7T77
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4f151f8c807so4773079f8f.3
-        for <stable@vger.kernel.org>; Thu, 31 Dec 2026 00:43:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798706579; x=1799311379; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=E8fec00XM5ElfPeITHfKKwusXRxozYCBIdzrvhDjytw=;
-        b=aDTc7T77V6nrXEjIv5/h95V366iyJ42Lhs5ttZ5gKzSKBeaVcsYzukyNOq75d9EEdk
-         OGHYmSdOqvc+GYWJdcDZ9+tOajMc0VdTNQuijkjXoT6j39U9eM0yzcuCPzEkDzSvZMC4
-         UZPvh2rh9k0lJIqjbRDofzwFWGxfN+DPLo84LD33Z9DJvJ2O/n95BhhauWktPyvGzBt3
-         wbr49twDZNjxVyEMXc3Q+uPpRsAxbX1CYqueIkcJrQXEvjEI6uN7UwXRlPHt2bZWdPJ3
-         /IZ4ZOqvtLfdbWwtOLHuOPDk8CCXhOyha/AJPKptJYMg3USAFsV8fwbz6UG/SEmqu9x4
-         jDEA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798706579; x=1799311379;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=E8fec00XM5ElfPeITHfKKwusXRxozYCBIdzrvhDjytw=;
-        b=1+6oyAo2ipTba0lD8uiKWdG9WaEIEFP9qQA3V8/oYNQS3/YPTYDG1rHfi38/CkBFsr
-         h9MPLVsrxlPCV/xXNbnGxbqVJwrDAbvs/1KC2N1eg0E3tV4c47f1G255I6B1CPxTah+O
-         xY4Iei72e1tjJv5oLwyy2z6pEILbuIl6YUfMHpPGQl996BfzVCgXcbTiiUMyYIKfpBjy
-         u5jfDSZCawnpID/G7PzmC1axit5vdYsmlU74HGE/Z4EFcHWokg3TZlyTu2AR2rNzoQci
-         agy4WLmcCxEh0+oODBLT/c06t8Fm9qtIg5ozxTu+0QAoXdy/RNSQHQzj7NfD995uAjVv
-         WVqg==
-X-Forwarded-Encrypted: i=1; AL+hErGlpBrh/j2fHpFGNRtukAGytEGyF+arroNRPP5Nko7Yr/rvXn27s0lL8cS36Dze0JucDpcuuCg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEhoMH/n3ukFGx3qX1nWAxsNfPKgGZeCzqykIhtd1G5CM8NC0PL
-	ZTty2p0ZQx0XbV+p+awcX3kErl0ju6ClLEkVYvJiND4PPyRJ1RkDtTGMfsmI4KHO
-X-Gm-Gg: AZFdTZeH+ml6s5+hd163U9DVyoYL1oQ7gDQY2Yy6AUYFyNsXKTWUsIVUQTEGTdA/7tF
-	B8DlGSeeyhhYLCLMVXrMSOpFp5XoWHsfsEnspBRkx4Nmsy1AT+bBujkBzeI4dlkBtG7mF23SeJR
-	A5ygZykLnuBvsO0sxGAnWCMxoDiErEC+G5JprwuXck3g+BPfI89tRQESeUobHmfob9/9ZJW4Z8N
-	G5Z4SlhDvV84AhiwR0usnUzxAMdQsOIG39kuk9rFbNPZdpfsSA2FV62ZfJek4qVDfDQhqKS9hn6
-	HDwC+NXPm46gWb7+ivOwi9kTtQOYfG0zOn4XbjPbekgwNAxKlVDCITI9bczehvf7V7X7D8xC+kU
-	P97iA58S96BKtA/t0TyvcXWR5w0NWknOz/D46m+YAZeEA7xNlf062/3TtrWpljwEXgVxr61altL
-	0L4kyShNj5YCEccdZBPhVjdMa28f/RfqJRZtROhCsJoJwXHBaFXuMx/mz4ZTruTAnDWFAnxcYFC
-	fQP8QtwMjqJ08yPY02HuofCx2JCYkv+zW5kItdbq4oz+vpCnGPhf+xXRU5lmq9UedkNol/TBvUB
-	BV/OtdpSkuvhxN8HXent6vEWLi8g7nEMoDV4yE8colN4BNNea/MJ
-X-Received: by 2002:a05:600c:3baa:b0:4bd:d328:83d4 with SMTP id 5b1f17b1804b1-4bdd3288777mr413004735e9.3.1798706579507;
-        Thu, 31 Dec 2026 00:42:59 -0800 (PST)
-Received: from alex-laptop ([2a00:6020:4693:df00:49f3:259:c12c:30f0])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2e934bsm900276995e9.3.2026.12.31.00.42.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 00:42:58 -0800 (PST)
-From: Alexander Mergel <alexion4@gmail.com>
-To: pkshih@realtek.com
-Cc: linux-wireless@vger.kernel.org,
-	Alexander Mergel <alexion4@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH rtw-next] wifi: rtlwifi: usb: keep register buffers in separate cache lines
-Date: Thu, 31 Dec 2026 09:42:16 +0100
-Message-ID: <20261231084216.26653-1-alexion4@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UxJWiclp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E11961F000DA;
+	Thu, 31 Dec 2026 08:49:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1798706974;
+	bh=2LTcDgXmLs0WIB0evkMCnJZH35367goa73AzJD0H/18=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=UxJWiclpoG/zG0xBFjXRBbpZB6Kb+Wgc/UIzI8gPgxm5NHP5cvlrJsUBlmm8vh2Pl
+	 DYn6huR8Yi+nCjWVMYNtWnbZKlaq+SVTRSl0bWsF31xavsdCG3zcaBXROV0E3r5wYn
+	 Gc82xJXtMlAfMlm5tb7Jfg29h+OefRvAL4MCnRDc=
+Date: Thu, 31 Dec 2026 09:48:49 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Peter Schneider <pschneider1968@googlemail.com>
+Cc: linux-kernel@vger.kernel.org, akpm@linux-foundation.org,
+	torvalds@linux-foundation.org, stable@vger.kernel.org, lwn@lwn.net,
+	jslaby@suse.cz, Salvatore Bonaccorso <carnil@debian.org>
+Subject: Re: Linux 6.12.124
+Message-ID: <2026123121-clubbed-conjuror-f375@gregkh>
+References: <2026123028-amusement-survey-0212@gregkh>
+ <2026123052-passably-asleep-5e84@gregkh>
+ <9db68607-0c52-45df-8c3c-1a08ca0c342b@googlemail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -95,126 +56,87 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <9db68607-0c52-45df-8c3c-1a08ca0c342b@googlemail.com>
 
-The buffers for register accesses are 4-byte slots in one contiguous
-array. Each slot is mapped for DMA on its own, so several slots share a
-cache line. This breaks on machines without coherent DMA when two
-threads access registers at the same time:
+On Wed, Dec 30, 2026 at 06:46:42PM +0100, Peter Schneider wrote:
+> Am 30.12.2026 um 14:32 schrieb Greg Kroah-Hartman:
+> 
+> [...]
+> > But for those odd users who still rely on the older
+> > LTS releases for some reason, here's some releases for these issues that
+> > you are now free to upgrade to in order to feel better (you can just
+> > ignore the other few hundred unfixed CVEs in those trees for some reason
+> > just fine allowing yourself to stick to these old kernel trees, so hey,
+> > whatever makes you sleep better...)
+> I would hesitate to call Debian Bookworm (kernel 6.1) or Trixie (kernel
+> 6.12) users "odd", especially because I am one of them.
 
- - Thread A waits for a register read. The device stores the reply in
-   A's slot in memory.
- - Thread B reads another slot in the same cache line, which pulls the
-   old content of A's slot into the cache, and then stores the value for
-   its next register write there. The cache line is now dirty.
- - Writing back that line replaces A's reply with the old content.
+They are "odd" in that "why have you not upgraded your system to the
+latest version of Debian already?"
 
-Thread A then gets the value of some earlier register access, and no
-error is reported. Since the baseband registers are updated with
-read-modify-write, the wrong value ends up in the chip.
+Seriously, why not?
 
-On a Raspberry Pi Model B Plus (ARM1176) with an RTL8188CUS stick this
-made the receiver go deaf after one to three hours. The connection was
-lost, scans found no networks, and only reloading the driver helped. A
-trace of the register writes showed rtl92c_dm_watchdog() running at the
-same time as rtl92cu_phy_set_bw_mode_callback() during a background scan
-when the first wrong value was written, for example 0x252d2d2d instead
-of 0x00000b40 to register 0xd00. 0x2d2d2d2d is a TX power setting that
-had been written to another register shortly before.
+Sticking with older versions of software has never been recommended, and
+these days, it's even worse than ever before.  The older the base
+system, the harder it is for patches to be backported properly, if at
+all.
 
-Writes have been using these buffers since they were made synchronous.
-Before that, the CPU did not store to the slots at runtime, so the
-shared cache lines did not get dirty.
+I've always said that, nothing new here.
 
-Place the slots far enough apart that each has its own cache lines.
-Nothing changes where dma_get_cache_alignment() returns 1.
+> I had the impression that the reason why LTS kernels exist is that at least
+> all fixes for very serious CVEs (i.e. those with either RCE, or LPE
+> triggerable remotely via typical web/mail hosting software stack) are
+> backported to those kernels. If not only by the upstream stable kernel team,
+> you and Sasha, then at least in cooperation with disto kernel maintainers
+> for distros known as "rock solid", like Debian and the RHEL familiy (OEL,
+> Rocky, Alma).
+> 
+> If that is NOT the case, please educate me: are there any such serious open
+> CVEs (RCE, LPE) in uptodate stable 6.1, (6.6.), 6.12 which are neither fixed
+> in stable nor in distro stable?
 
-A test which reads registers with constant values from two threads, each
-also writing a register after every read, got 6315 wrong values in
-118127 reads without this change and none in 124419 reads with it.
+Because we do not know, nor do we dictate, use.  Some people use these
+older kernel trees in systems where they _DO_ keep them up to date with
+the latest bugfixes that affect them (case in point, Android).  Remember
+you only use a small % of the overall kernel tree, AND your usage only
+means that a small % of the fixes for that % actually relate to you.
 
-The bug was tracked down with the help of an AI assistant (Claude Opus
-5.6), which also wrote the fix, the test and this description.
+So if you do rely on those older kernel trees, you "know what you are
+doing" and so all is fine and good.  If you don't, then always use the
+latest LTS kernel, OR the latest stable kernel release.  I wrote about
+this years ago here:
+	http://www.kroah.com/log/blog/2018/08/24/what-stable-kernel-should-i-use/
 
-Fixes: 178cc55d5129 ("wifi: rtlwifi: rtl_usb: Use sync register writes")
-Cc: stable@vger.kernel.org
-Assisted-by: Claude:claude-opus-5-6
-Signed-off-by: Alexander Mergel <alexion4@gmail.com>
----
-Tested on a Raspberry Pi Model B Plus with 6.18.65 (Raspberry Pi OS
-kernel) and an Edimax EW-7811Un (7392:7811). The patch applies there
-unchanged. On rtw-next it is only compile-tested (x86_64, W=1).
+As for "unfixed CVEs", here's the latest numbers that anyone can get
+today from our vulns.git public repo (remember, we are the only CNA that
+does all this work in public.)
 
-Without the patch the stick stopped receiving four times within about
-twelve hours. With the patch it has been running for 48 hours without
-getting stuck.
+	$ ./scripts/strak v6.1.197 | tail -n 1
+	Total Vulnerable CVEs in 6.1.197 : 863
 
-The test is a debug module parameter that is not part of this patch. I
-can send it if that is useful.
+	$ ./scripts/strak v6.6.167 | tail -n 1
+	Total Vulnerable CVEs in 6.6.167 : 653
 
- drivers/net/wireless/realtek/rtlwifi/usb.c | 19 ++++++++++++++++---
- 1 file changed, 16 insertions(+), 3 deletions(-)
+	$ ./scripts/strak v6.12.124 | tail -n 1
+	Total Vulnerable CVEs in 6.12.124 : 487
 
-diff --git a/drivers/net/wireless/realtek/rtlwifi/usb.c b/drivers/net/wireless/realtek/rtlwifi/usb.c
-index 0048591c2..08f96a13c 100644
---- a/drivers/net/wireless/realtek/rtlwifi/usb.c
-+++ b/drivers/net/wireless/realtek/rtlwifi/usb.c
-@@ -8,6 +8,7 @@
- #include "ps.h"
- #include "rtl8192c/fw_common.h"
- #include <linux/export.h>
-+#include <linux/dma-mapping.h>
- #include <linux/module.h>
- 
- MODULE_AUTHOR("lizhaoming	<chaoming_li@realsil.com.cn>");
-@@ -57,6 +58,15 @@ static void _usbctrl_vendorreq_sync(struct usb_device *udev, u8 reqtype,
- 		       value, status, *(u32 *)pdata, reqtype);
- }
- 
-+/* Every slot is the target or source of its own DMA transfer. Slots must not
-+ * share a cache line: on non-coherent machines the CPU writing to one slot
-+ * could otherwise overwrite what the device has just stored in another one.
-+ */
-+static unsigned int rtl_usb_data_stride(void)
-+{
-+	return ALIGN(sizeof(__le32), dma_get_cache_alignment()) / sizeof(__le32);
-+}
-+
- static u32 _usb_read_sync(struct rtl_priv *rtlpriv, u32 addr, u16 len)
- {
- 	struct device *dev = rtlpriv->io.dev;
-@@ -68,7 +78,8 @@ static u32 _usb_read_sync(struct rtl_priv *rtlpriv, u32 addr, u16 len)
- 	spin_lock_irqsave(&rtlpriv->locks.usb_lock, flags);
- 	if (++rtlpriv->usb_data_index >= RTL_USB_MAX_RX_COUNT)
- 		rtlpriv->usb_data_index = 0;
--	data = &rtlpriv->usb_data[rtlpriv->usb_data_index];
-+	data = &rtlpriv->usb_data[rtlpriv->usb_data_index *
-+				  rtl_usb_data_stride()];
- 	spin_unlock_irqrestore(&rtlpriv->locks.usb_lock, flags);
- 
- 	wvalue = (u16)addr;
-@@ -88,7 +99,8 @@ static void _usb_write_sync(struct rtl_priv *rtlpriv, u32 addr, u32 val, u16 len
- 	spin_lock_irqsave(&rtlpriv->locks.usb_lock, flags);
- 	if (++rtlpriv->usb_data_index >= RTL_USB_MAX_RX_COUNT)
- 		rtlpriv->usb_data_index = 0;
--	data = &rtlpriv->usb_data[rtlpriv->usb_data_index];
-+	data = &rtlpriv->usb_data[rtlpriv->usb_data_index *
-+				  rtl_usb_data_stride()];
- 	spin_unlock_irqrestore(&rtlpriv->locks.usb_lock, flags);
- 
- 	wvalue = (u16)(addr & 0x0000ffff);
-@@ -918,7 +930,8 @@ int rtl_usb_probe(struct usb_interface *intf,
- 	}
- 	rtlpriv = hw->priv;
- 	rtlpriv->hw = hw;
--	rtlpriv->usb_data = kcalloc(RTL_USB_MAX_RX_COUNT, sizeof(u32),
-+	rtlpriv->usb_data = kcalloc(RTL_USB_MAX_RX_COUNT,
-+				    rtl_usb_data_stride() * sizeof(__le32),
- 				    GFP_KERNEL);
- 	if (!rtlpriv->usb_data) {
- 		ieee80211_free_hw(hw);
+It's up to you, as you know your use case, to determine if those unfixed
+CVEs are relevant for you or not.  If you don't want to do that work,
+great, just use the latest stable release in which all CVEs are fixed:
+	$ ./scripts/strak v7.3.11
+	Total Vulnerable CVEs in 7.3.11 : 0
 
-base-commit: ce5f3ec3f7a011efd8c840e40d880b1cb47cda6a
--- 
-2.53.0
+> Because if that's the case, then there is absolutely no point in having LTS
+> kernels at all, and you should declare them EOL immediately, and tell users
+> to update to the newest stable kernel available (now 7.3, next week probably
+> 7.4.1).
 
+We always tell users to update to the latest stable release, nothing new
+here.  Again, see what I wrote back in 2018, which mirrored what I have
+been saying ever since we started the LTS kernels, decades ago.
+
+thanks,
+
+greg k-h
