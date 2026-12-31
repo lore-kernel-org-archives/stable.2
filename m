@@ -1,83 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798742841;
-	b=DroaFrmxFXYfOORczfGJ5hCYpPoMv07fHwqPjC8o+yqWxjyCwvfaEG1YVG5JdoYYZggd
-	 ZdKz/Iwbh+S7Eqyia/Jwl29V2zfUB+S3EMp0dbWg6v00u633cnVw14iKTqlqMR48Opbd6
-	 E0wkSJT63S1zsqMLNs8hVUZiyHPHiTIeojVGdUKX2oeDDT58GRLbmewb80VSxCEsrRBm+
-	 V2ct8GY6r9IlKk5yqCC8rzNxhCJwo5jQb1UPm2S1WYsWVe2U5J+q1b3CgyYkBB3PW71S6
-	 Zl3jLhWSKjHn7/iHEniNVlKTp+elLZAJqwjbvZH7OpT8ggWa6g/69NKxl5N9VzMy1xg==
+	t=1798743051;
+	b=ucmcx1XYnEb0PvDFeWH4WJr4mFOrux36m41wn6qpzAvQrWBFC9+E5fa7YDpTrj/vPfFc
+	 qEGYNQyxB+YijF04+OPQKV980MccoHC6OkwOyjKE6mVyIQH4sxtTyNsc1XUQ9jYbj8M9s
+	 dloihC/M+FQnOWtN42RnaSs2oz1tRkG7nt1xWz9nPV/Ey/JvMEUSl5KvJfeppC2e3anW2
+	 4eywoqh1d5U3/mFmn70p2FQtcShQP+9tidKZ4Rdtn+eTqexzT9R4DmHkT4sO1U2Wy1fVe
+	 ++a2dnhKpN7g8Uq2T2b7yUdD27pOYQM5TO6nDFGlBTFRtmxnRhqRWTKYFCXZaiNTnrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798742841;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=CzleqQ1ht1g3mKKqV8wT4Q7az8NbJBG73gAfLF7FeLY=;
-	b=ZELE499u0oQEAyyjZouWvp+CJq22Y2l1sFAupfogqdXmfZca1/r4dI19p+JxYQ6qC7vY
-	 tjvNY0UCHmbfXhT0yUmSdgTMWV4pFlKWx03mQbiyZQ10NrtKCmFnAQCGhZaprPVRIPAhh
-	 8Uz5C/rOp5r3U+Kc7wIjejLrIhvIqA6ictUH8UTltHPsecxIjXqatNaT1Uv6iRtqzcPD0
-	 KxL0T9P6cIUqyyar2JhqKmHnojAmdvNM70ZhmSpV/AyjF79jkVBU5sZffPeNwr4DTcSMz
-	 wxN0At8QjT20xRMiis5zoRvChdnWhDNNfNQ5s/6eloivCt961JbEXep/OlB5kqIWI3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798743051;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	b=cBjjQK+DgHJklfaPeEMqDlSYXAInhreM3A60lrM5i+PEkYSeHe/thKW+lv59uRt7ZEuB
+	 LuN6FItPz5ebnqCgkjoBlXwv7qbhDoCpoN0kFc2Ju98VSakglPJ7edFplnohGvKruOSBJ
+	 Pb3lgDyZ54P2jEMJyz7c61Equr6DAtpi0zaCraNCtUhSVCnOXx57na40iYFOEBMOXOeBc
+	 3a9vqRaa7OE0PUzr0L23vG9a2RuHOJABpc4XpSwxZyFohK6r3nmSVUvmlT5IRj/JzwLoi
+	 Gmmn9AuCHmKTZOkwU0dXOmijdhfH3yNaXbBklg1YkFvo9jOTWtzu2wYaOsV+RmOWAZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WUo9rHhM;
-	arc=none smtp.remote-ip=198.175.65.12
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ktRNjjJZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C9AF606A686;
-	Thu, 31 Dec 2026 18:47:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C9AF606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6704606A31F;
+	Thu, 31 Dec 2026 18:50:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WUo9rHhM
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798742842; x=1830278842;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=CzleqQ1ht1g3mKKqV8wT4Q7az8NbJBG73gAfLF7FeLY=;
-  b=WUo9rHhMO9Al4oJw7A8sI4VbgaBXHRqlsItvXLOeJyPb93t0oHK3sYU3
-   lqK6jsmJcqOEbdzGg+/HpFMaNckxDFTdcyTnC3bZKfViHu18iBFjV8uyS
-   4PAStmi3884Kf679jL65bXsa6UYZLOViUJk+Q3hSmMLWAfHSZ4e+NhzAa
-   LzQNsoBppvJa3+ua2Fy/dtAah3XbutmTKPkEXr3H+E4qQKLjQe9nVusGx
-   AApVL4gKg0AnpszaNF1eJFA7U03fgPFJmWkeah3V24zTfq7Gb6yvr72R5
-   7R5MaIobLxn1mTmDwhg4Ra8/pI8aZEwPcbMQsHHnDe1UV0BznaEk5pfnF
-   A==;
-X-CSE-ConnectionGUID: iKtM2+zQTMG7mCKmjalCzg==
-X-CSE-MsgGUID: kb/RNa7hRjm5sErjaEIltg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7557032"
-X-IronPort-AV: E=Sophos;i="6.29,138,1794902400"; 
-   d="scan'208";a="7557032"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
-  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 10:47:21 -0800
-X-CSE-ConnectionGUID: 7Xxf8FNXSlGJveUXB/hGVA==
-X-CSE-MsgGUID: 55qgGTbHTEK4TvO+Y7sRmA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,138,1794902400"; 
-   d="scan'208";a="17737860"
-Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by fmviesa003.fm.intel.com with ESMTP; 31 Dec 2026 10:47:18 -0800
-Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xjLBD-000000000YR-2OyS;
-	Thu, 31 Dec 2026 18:47:15 +0000
-Date: Thu, 31 Dec 2026 19:46:56 +0100
-From: kernel test robot <lkp@intel.com>
-To: eltavine <me@eltavine.com>, Jason Gunthorpe <jgg@ziepe.ca>,
-	Kevin Tian <kevin.tian@intel.com>, Joerg Roedel <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev, Robin Murphy <robin.murphy@arm.com>,
-	Nicolin Chen <nicolinc@nvidia.com>,
-	Lu Baolu <baolu.lu@linux.intel.com>, iommu@lists.linux.dev,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2] iommufd: Drop viommu refcount after unlocking in
- veventq destroy
-Message-ID: <20261231194604.DOlHaw5o-lkp@intel.com>
-References: <20261231044508.58439-1-me@eltavine.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ktRNjjJZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 118121F000C4;
+	Thu, 31 Dec 2026 18:50:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798743050;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=ktRNjjJZ2Wt1UuPaYn+LBhF8uwCuFm/F0IjO7bWuDhsznhvoE5Ga8RfS7/0/7UDwz
+	 Bsk3inl1tY7v/QYpTuVnBc0CH5450otQC0/lT6LJTUkO972bTcHN3vMz5nDLFZCnbt
+	 14A7rvKbSr3NDbvrROupevIyns/kW6PpTqk4GoWp+EkCHmuIeLluJo7ujlG6DEYm6a
+	 WrM9/fhl/Fc2ZiWTL1twb4yUeQOm6OuRGVK3/wRgDOebSYbDjNjnJGOq2TDWvd3u6q
+	 roIcAjdOxwy6oLBmpFeJ86LTne3b/q6zPxvdCocOO8EW0GRiCb1z1LNwr8Od/FxFQv
+	 78PGjq0+QwaaQ==
+From: netdev-bot+sinfo@kernel.org
+To: Tristan Madani <tristmd@gmail.com>
+Cc: Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
+ Dexuan Cui <decui@microsoft.com>, "K . Y . Srinivasan" <kys@microsoft.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S . Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, linux-hyperv@vger.kernel.org,
+ netdev@vger.kernel.org, stable@vger.kernel.org,
+ Tristan Madani <tristan@talencesecurity.com>
+Subject: Re: [PATCH net] hv_netvsc: clamp pkt_alignment_factor to prevent
+ shift overflow
+Date: Thu, 31 Dec 2026 18:50:49 +0000
+Message-ID: <179874304956.3287.17606567406320262999@kernel.org>
+In-Reply-To: <20261231184518.4045250-1-tristmd@gmail.com>
+References: <20261231184518.4045250-1-tristmd@gmail.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -87,51 +67,26 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261231044508.58439-1-me@eltavine.com>
 
-Hi eltavine,
+Hi!
 
-kernel test robot noticed the following build warnings:
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-[auto build test WARNING on b9e6e52465c9671bf006314041a9f8fd5277f9b1]
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/eltavine/iommufd-Drop-viommu-refcount-after-unlocking-in-veventq-destroy/20261231-124508
-base:   b9e6e52465c9671bf006314041a9f8fd5277f9b1
-patch link:    https://lore.kernel.org/r/20261231044508.58439-1-me%40eltavine.com
-patch subject: [PATCH v2] iommufd: Drop viommu refcount after unlocking in veventq destroy
-config: i386-randconfig-r2111-20261231 (https://download.01.org/0day-ci/archive/20261231/20261231194604.DOlHaw5o-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261231194604.DOlHaw5o-lkp@intel.com/
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
-cocci warnings: (new ones prefixed by >>)
->> drivers/iommu/iommufd/eventq.c:233:1-26: __iommufd_veventq_abort() asserts &veventq->viommu->veventqs_rwsem is held but lacks __must_hold(&veventq->viommu->veventqs_rwsem)
-
-vim +233 drivers/iommu/iommufd/eventq.c
-
-   227	
-   228	static void __iommufd_veventq_abort(struct iommufd_veventq *veventq)
-   229	{
-   230		struct iommufd_eventq *eventq = &veventq->common;
-   231		struct iommufd_vevent *cur, *next;
-   232	
- > 233		lockdep_assert_held_write(&veventq->viommu->veventqs_rwsem);
-   234	
-   235		list_for_each_entry_safe(cur, next, &eventq->deliver, node) {
-   236			list_del(&cur->node);
-   237			if (cur != &veventq->lost_events_header)
-   238				kfree(cur);
-   239		}
-   240	
-   241		list_del(&veventq->node);
-   242	}
-   243	
-
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
