@@ -1,79 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798759687;
-	b=mK3a3/dIA+RMQMXjCyfi1n+szMTpZIN4Lg93uA3QwaBnf3wlVeQJHeO3n5La3IDiZwtz
-	 cgTZYR/fBeNflBSYRJlUGe2QfTcP72SDdNsStyNvukLddPZNS9hzabOeUrwBG5FVeW61j
-	 ZIiLh+JKefLZvZT3m5ajBAZ3UHpFaC9wC7YEgUpFYCGW4Y/Xk+JSQInmCcNEJgmLeyGWS
-	 040aI0zr5bYTQM8QS5U1CtubbL2+KkF3PO3ug2dIL41I8NzTEKE0197sKmtcXJRsskbju
-	 zlRSuelHyXlnlBRi03emoR0S8xSAuDr4m37nAgbsGgBahhp3f7+Rg7m0fxRGwGKEXwA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798759687;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=mfpBQhhE7S38ZGp36b83m5YSYcyDkn+rkegU+jmBd+Q=;
-	b=ys425dw+smBwIRabqyYIRxHSynGioZh6V5I26wRhDm3SdhYKP3iTrRg2ladcb6ffbcXM
-	 FAlxIrxK+Slo+riIZ2bJncZX2D8QiWAyo5A+psiCNdiQMhQSWzeoPtO/+X/C7V6rAcBRP
-	 8Vuv+JPv8DZ7moBCuvjlloNQV3zGaryGlq5aWmQM571CQiAhjV7ML2k/wH5qu8MRKVV+m
-	 TFhyD7m9TpJL07iwsGJb0RaDmb87shTk327srcujr6esWY/XW8aVUT/pH0BxJ4b4DDVup
-	 iCfBklbSkvuCkyj9qwNyY55sQ+Z14lXs6DcElBN3VEiuyv0JZiSvm1RPVg5CTAphdFg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PYKO9rIL;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798759880;
+	b=bgpbwr8TzT0Caqbu/7G9HZRZdv0JqqHKF5fGXCjGAPEuP1ZtnInW0fM1YBtSqhVN5JWD
+	 Ndqo8FGc+7t9XINGZ0lo7STvRp+6TX/gNIwxSaOzScUMGq3lZmPizO2nTzkR8fY62KhM7
+	 DhcuvQvHPgz2AkyeAo6PfeA1ZTvKKGhRjgkfkX/u67FoxBA4cfSEVpMIsU12JRPyGmuYn
+	 fu2AbJ6uEKduJxiqW9DK4pmQQYxIrPppxtfsGtECnLGIyozJZppGL56Vqnzhhhv/9JChQ
+	 xT7iuacsNqf8ly7xB8QFTUYZPl350h8FOem7rtpWKI+Crtez2NMX4IVNEyN42vvSAVw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798759880;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=6G+lXB7WGs6GipjXanDEoFKF3NBZi5C+RnWbCkpu5Oc=;
+	b=Qarv7cHxvwNEOBtZxz7br2G8iKihir0J8XaHilVInjmC853bCpSD3QsWIGTYf+iE9DzZ
+	 JPqbtUP/br3reHo9/vH9JdJU5jhcyuqdQl9BdrdYJjxwE2e1zkuxO4ruNpJ8LsmgjuBQB
+	 mlLaUq5KHekXo3klz7mzVbIWlrzvCSz0veX1rqJIxgytrc+tsHwGLk4r4rqp7IaxmRfm3
+	 aeF3D5NFunZXEo7FGO8ArFg6zwzmb6IaG5ZAMJmupa0SbltDgZDPEIQ+3og+oRjcwDjfG
+	 RdT+9p6OsbpAOMtxt4lTCcR2ObEuvYOUc0gQmg2ZWT1CWSirUtkUMU+h+d5WXsaqPMw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="W2x/1HZa";
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74EE1606A31F;
-	Thu, 31 Dec 2026 23:28:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A099606A689;
+	Thu, 31 Dec 2026 23:31:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PYKO9rIL
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798759687;
-	b=I+QG2p3lwgW5iaJ78yjhlKVgGrqjEM9hbuLKaNs9jwyM/nTUjYVnC656F+PAJKGBbYvy
-	 Dwr58zd026zI2MDmpzLFYvDUado2QEmLGr2eVSkj6I8WacGsFIHoVqlRb2BC9ZzeSPvHN
-	 OGFIzor5Gx76fotqfcv+2fIN+cH90M/DnCdi4mtxwTzEK1bC5ekW/IAilQudEDoAikcnP
-	 uoRZN3/yP8BRsBUGAIGwRHnv6kDEdG/ArxL/n+XTzJXWsCA3e8q3f6bNkxvQcVVAQo2N8
-	 Ny7DzJ9fAaFqyF4QWdOL7v2sesAq+fTiCl7NON2NY0r78B/yVgabuAOIt6DucqokEhQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798759687;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=mfpBQhhE7S38ZGp36b83m5YSYcyDkn+rkegU+jmBd+Q=;
-	b=WHi9FvqNYLi/+32ev6wd/3OuE579+IGbbCEMNVMWUOOdFDFB+adu343rzFA7rfP/9I98
-	 5qzY3iEZfavdEFCdkA2d43WNPWOc7L6PV7wxbaZqLH02Hfw+hV+gg/V+vzFkAZ6ENXY4K
-	 992FjBahDbNRX+h6BnMYjoDr3o7QoKU1P+G/mJkiYwBBmQjHB3PJOYDfDASdKbnH/a5eh
-	 gw6Ltit/0ay89IkdF4GzRkervpDuR8yq81M04TnPYKsRTjNDgQDn+b6TegeOReII3jurn
-	 0h5DhVXZunsUSaz9tVuB+ThDPCLCZMKnqLJbUJLWN9ExyXOIH80tTcd2mGTyrMsstxg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 843B11F000C4;
-	Thu, 31 Dec 2026 23:28:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W2x/1HZa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E0681F000D1;
+	Thu, 31 Dec 2026 23:31:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798759686;
-	bh=mfpBQhhE7S38ZGp36b83m5YSYcyDkn+rkegU+jmBd+Q=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=PYKO9rILT/BT3fVn9RCJ/oQdwRmQLfL2iVJwgUqnWYUJUccM5Gc06p4q9H1ZpEAXZ
-	 KmuCcmL6YElMkTgl6I82FHVcguXdpP1RwhCmclDuzwrPBm8YNTatm3t2IyBTbfOpTM
-	 33buPplnTnDyFnbhnB/FxoRFJOmnA43pRnTGGGy0KJu9HJnat8YtNBaM10IqV5Aol8
-	 VtIm/x/NDLTtnl3Q413CMXh+1NF0c4qEpSSbLRqa1PIAdkE/hfzwiowxagAxkGFTV8
-	 /m8LiVX7J3X2GnG0Q20eLySA3b1ucGh9nnQT26EPwzehIPbLEtLlLkfh3YIUGesMFx
-	 hKtnmJU3I34fQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D997B54F18;
-	Thu, 31 Dec 2026 23:28:05 +0000 (UTC)
-From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
-Date: Thu, 31 Dec 2026 23:28:01 +0000
-Subject: [PATCH rdma-next] RDMA/siw: Don't report private data that was
- never received
+	s=k20260515; t=1798759880;
+	bh=6G+lXB7WGs6GipjXanDEoFKF3NBZi5C+RnWbCkpu5Oc=;
+	h=From:To:Cc:Subject:Date;
+	b=W2x/1HZaX4IloJjCLnv91jXfwrsvB325hUDnjqxMa4Xh8BxZGoIBhTBhOq37BB0Zx
+	 PjE3qrby1dOkDxlfieQA3MEsOi7J8CrZjDSQYRJjsrJ7aA9wxMqiOfaAWqOttJFPhT
+	 4KX5nT+PNlqv3SycazJ0cWKuJ4KzUt8szCcqVqSMFiefcUumCjvm+Hc+smPc+sijj2
+	 sln8DdacSUy/hs76IKKmpvndFnCo1sTM4fJJvxrgFTvbW7Ne70EopGB+1/KPvYjWIT
+	 q08TU4HclpvfQum3b+dkivhpgXBmOWNjVbzLBS+B54CpMmgFjrQ0m+ReunpOUGq1f3
+	 ZtyV1o/UD5Skw==
+From: Sasha Levin <sashal@kernel.org>
+To: Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>
+Cc: linux-gpio@vger.kernel.org,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Kent Gibson <warthog618@gmail.com>,
+	Sasha Levin <sashal@kernel.org>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] gpiolib: set desc->gdev before the device is added to gpio_devices
+Date: Thu, 31 Dec 2026 18:31:18 -0500
+Message-ID: <20261231233118.996082-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,94 +60,76 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261231-siw-mpa-reply-v1-1-cba8f4dc3941@jamessawyer.co.uk>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMwQrCMBAFf6W8swtJhAr+iniIzUZXbAy7VSul/
- 27U4zDMLDBWYcO+W6D8FJN7aeA3HYZLLGcmSY0RXOh92HoyedFYIynX25tC77JLO+dTjmhNVc4
- y/34HaBojFZ4nHP/KHqcrD9P3h3X9AEHpvVd8AAAA
-X-Change-ID: 20261231-siw-mpa-reply-260f0d701dfa
-To: Bernard Metzler <bernard.metzler@linux.dev>, 
- Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>
-Cc: linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, James Sawyer <james@jamessawyer.co.uk>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798759685; l=2563;
- i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
- bh=MY2UknnWHmAyh7T5bETTYQOMo6FfuGkSAJkY8E5/jqw=;
- b=ic8zqFMRHznVPbmqju7FHLKy7xQJBFqHSigVycshoBA9xfPWTKiEjI+3yhp/Abw/IJY/UxRBq
- egG0HjipkYgC/itNVKWCg2iyuq1dJIkkTJTsJIVzgIY8UTGJfqEWGjS
-X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
- pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
-X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
- auth_id=1733
-X-Original-From: James Sawyer <james@jamessawyer.co.uk>
-Reply-To: james@jamessawyer.co.uk
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: James Sawyer <james@jamessawyer.co.uk>
+Reading /sys/kernel/debug/gpio while a GPIO chip is being registered can
+crash with a NULL pointer dereference:
 
-siw_recv_mpa_rr() rejects an MPA reply with a private data length above
-MPA_MAX_PRIVDATA before it allocates cep->mpa.pdata. siw_proc_mpareply()
-then reports the failure with an IW_CM_EVENT_CONNECT_REPLY event, and
-siw_cm_upcall() takes the length from the rejected header. The event has a
-length but no data, and the IWCM copies from the NULL pointer:
+  KASAN: null-ptr-deref in range [0x0000000000000558-0x000000000000055f]
+  RIP: 0010:__srcu_check_read_flavor+0x61/0x2e0
+  Call Trace:
+   gpiolib_seq_show+0x56e/0x890
+   seq_read_iter+0x45d/0xb10
+   seq_read+0x1ff/0x2e0
+   full_proxy_read+0x103/0x1a0
+   vfs_read+0x18c/0x900
 
-  BUG: kernel NULL pointer dereference, address: 0000000000000004
-  Workqueue: siw_cm_wq siw_cm_work_handler
-  RIP: 0010:memcpy_orig+0x16/0x140
-   kmemdup_noprof+0x36/0x50
-   cm_event_handler+0x129/0x180
-   siw_cm_upcall+0x104/0x160
-   siw_cm_work_handler+0x578/0xb30
+gpiochip_add_data_with_key() adds the new device to gpio_devices first
+and sets desc->gdev later, in the loop that initializes the line
+directions. The list is walked under SRCU only, so a reader can find the
+device in between and gpiolib_dbg_show() dereferences the NULL
+desc->gdev. The reader dies inside the SRCU read section, so the next
+gpiochip_remove() hangs. A write to /sys/class/gpio/export can crash too.
 
-The server that a client connects to can trigger this with one 20 byte
-reply. The worker dies with cm_id_priv->lock held and interrupts disabled.
+Set desc->gdev right after the descriptors are allocated. This is not a
+plain revert of commit fa17f749ee5b ("gpiolib: unify two loops
+initializing GPIO descriptors"): the loop which that commit removed ran
+right after the device was added to gpio_devices, so with it there would
+still be a small window.
 
-Pass private data on only if there is a buffer for it.
+Found while analysing a report from slockdep, a static lock-order checker.
 
-The bug was found, and the fix and this text were written, with AI
-assistance (Claude). The fix was tested in a VM.
-
-Fixes: 6c52fdc244b5 ("rdma/siw: connection management")
+Fixes: e348544f7994 ("gpio: protect the list of GPIO devices with SRCU")
+Fixes: fa17f749ee5b ("gpiolib: unify two loops initializing GPIO descriptors")
 Cc: stable@vger.kernel.org
-Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
-Tested in a VM on mainline f69035c81d74, with an NVMe/RDMA host connecting
-over siw to a test server. siw_cm.c is the same there and in for-next. A
-reply with a private data length of 513 oopses the unpatched kernel. With
-the patch the connect fails with -ECONNRESET and the kernel keeps running.
-A reply with a length of 4 does not crash either kernel. Not tested with
-other consumers or with a real iWARP peer.
+Changes in v2:
+- Say in the commit message why this is not a revert (Andy). No code change.
+- v1: https://lore.kernel.org/linux-gpio/20261228165332.448997-1-sashal@kernel.org/
 
-Commit d0249cf2185a ("RDMA/siw: Reject an MPA reply too short for the
-IRD/ORD block") fixed the other end of the range, lengths 0 to 3. It does
-not cover lengths above MPA_MAX_PRIVDATA.
+ drivers/gpio/gpiolib.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-I have a reproducer and can send it privately.
----
- drivers/infiniband/sw/siw/siw_cm.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/infiniband/sw/siw/siw_cm.c b/drivers/infiniband/sw/siw/siw_cm.c
-index 0fe1d16f291c..9fbf01d7b89b 100644
---- a/drivers/infiniband/sw/siw/siw_cm.c
-+++ b/drivers/infiniband/sw/siw/siw_cm.c
-@@ -391,7 +391,7 @@ static int siw_cm_upcall(struct siw_cep *cep, enum iw_cm_event_type reason,
- 	    reason == IW_CM_EVENT_CONNECT_REPLY) {
- 		u16 pd_len = be16_to_cpu(cep->mpa.hdr.params.pd_len);
+diff --git a/drivers/gpio/gpiolib.c b/drivers/gpio/gpiolib.c
+index cf21816121917..a32f39f2decff 100644
+--- a/drivers/gpio/gpiolib.c
++++ b/drivers/gpio/gpiolib.c
+@@ -1271,6 +1271,13 @@ int gpiochip_add_data_with_key(struct gpio_chip *gc, void *data,
+ 		goto err_put_device;
+ 	}
  
--		if (pd_len) {
-+		if (pd_len && cep->mpa.pdata) {
- 			/*
- 			 * hand over MPA private data
- 			 */
++	/*
++	 * Walkers of the gpio_devices list dereference desc->gdev, so it must
++	 * be set before the device is added to the list.
++	 */
++	for (desc_index = 0; desc_index < gc->ngpio; desc_index++)
++		gdev->descs[desc_index].gdev = gdev;
++
+ 	gdev->label = kstrdup_const(gc->label ?: "unknown", GFP_KERNEL);
+ 	if (!gdev->label) {
+ 		ret = -ENOMEM;
+@@ -1344,8 +1351,6 @@ int gpiochip_add_data_with_key(struct gpio_chip *gc, void *data,
+ 	for (desc_index = 0; desc_index < gc->ngpio; desc_index++) {
+ 		struct gpio_desc *desc = &gdev->descs[desc_index];
+ 
+-		desc->gdev = gdev;
+-
+ 		/*
+ 		 * We would typically want to use gpiochip_get_direction() here
+ 		 * but we must not check the return value and bail-out as pin
 
----
-base-commit: 3e89eb91d933d52e6d160df46d26516103537b7d
-change-id: 20261231-siw-mpa-reply-260f0d701dfa
-
-Best regards,
---  
-James Sawyer <james@jamessawyer.co.uk>
-
+base-commit: 27791b886049fc664dc2cb1cd517807f0895450b
+-- 
+2.53.0
 
