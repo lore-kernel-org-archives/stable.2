@@ -1,47 +1,166 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798712176;
-	b=ei1Jv5P1mInHU/+M5bXEoQGLnMbPS5qh4OCZ7xk8nvQNMYdq1cln0sVfKLXPv8/BvldC
-	 HaFoC7fgl3rBjGXBdrqM3dX0dWPpuldS94WKKI/hpXLf7O7ql0889maQsrqz0EdiiRjFB
-	 aPpmpoHFXjcjjt9htCAYshCj4TesNdxQGh5833l+JQgd3bbZtAGll4U0lzx2KsgdT1VoR
-	 fO4MCGatrCR0Rsp1KBStfdq0+duMVhp2veGg2jWRurPIp1GtYxbiUBOQSTUMTJeE0gnFx
-	 rNVUpvIaB9/N2YeP8IZ68in2W3BbcTYR8b9XFavFSEoqz0p0WX19rxenzfJ5X1nN1vQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798712176;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=+fZHYwGBs03oq/dHQgSaEV0JXNRzNaJwX74dB+TI79k=;
-	b=0iV6ZJ4vA1QxppR8DDYF6veG9efbHjfZVFnitDbdzhdzOKNhm6tURblIzHw7IrWeGFql
-	 0Gi5vkYc7Ci/Hbvf3oMaq19orp8W7pFyDNfyDZPLj2TEyXhhApK82SazLPNFKOYBFljGK
-	 OhvKSoYUJPangRWxy+3GOXU4rEfDBaXLaLb+5qOTgqQ00Fkflg6cwW0utzxADbWBkW0j0
-	 SBfqFa57wHjM4WplDkG/kdP5nmYURkAnrsFg4NLgnQJYkDHszBjgbVn+/cxS/IY/Oqjy6
-	 9h9ONfNob1JZFzNATgSdH1KNKlv+RuStmAqfWMcSjv0ePXJYixIynwFtmsRD8aWnfdg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mkq+TZpQ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.33.26
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798712308;
+	b=UFhMypirP2/dPo2wo5tPVq5+sib+MCqmeB9YC55be/qw846TKz0sfi9oNhHE/WIJLx1Z
+	 6VWXI8UC0SBTRpLtQ+ylQBx3AXceEbEu2O/B9K540pzVzqQrVUk12C8EZ2a5Km7vOsbN4
+	 dOniB+lUsbfqLN71R3ZoXY/2ztB2+D004VI/blr9PVY9amTIUphcgNTsAq0LYlvvNzD5t
+	 hYYe7Cuvm7cLWmIV8XITZZHjdPoHNQBYDe04qW22BKrQtC2xm4j4QdhLLb/hTINrwDP/k
+	 i8Da4KdZjWPPvEHNGWPbj9hHkjGRIwloQg0p5xplchHksybm+xi0IeNGxgPo+b2OyPQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798712308;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
+	 request-id:x-ms-office365-filtering-correlation-id:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:
+	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=I1RHoymepFwEX3qww9tV4smT2QInmQaCBw4V4GJZGrs=;
+	b=S5o2pZEQX6nCFbj6a0I0qh6IwleDOVGEXmqOt6jqXc2WF9s06IELIzokd1fDJWUkRiwa
+	 H9RWfInWNGRuZSYNkKapEj8vN93UVS0LIcqcdgMC1MBWYs/Gt4f3jhfMO31Rdt7OiSKpN
+	 bFSqnNSSgqD+hlehnCMU3ZI3E7L6EoHiVlxZfxpgTyP+ifyjASiQDqu0cLYyk27HR1lgu
+	 DxlnjLKXApxffYuysZK+WnWyHl3gnEuPqGLyQK0KveT5lz1sfpuItBbkMOu81W993d+/Z
+	 ky9tdAd1vjR25qrV3HzzZfijJqsCMm7Dmw1OnGiBC6S4kwTQCQ43ImF3cfO9KHY5SaQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=outlook.com;
+	spf=pass smtp.mailfrom=outlook.com;
+	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=QCwGESl0;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.33.26
+Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazolkn19011026.outbound.protection.outlook.com [52.103.33.26])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42D6B606A31F;
-	Thu, 31 Dec 2026 10:16:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01F23606A31F;
+	Thu, 31 Dec 2026 10:18:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01F23606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mkq+TZpQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 93A7E1F000DD;
-	Thu, 31 Dec 2026 10:16:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798712176;
-	bh=+fZHYwGBs03oq/dHQgSaEV0JXNRzNaJwX74dB+TI79k=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Mkq+TZpQyYe8peIFVL6QBtgsbUrkXE4my8M5+8+sLugc28X8detqqWtQaapIsdowC
-	 pwbC1HQqEXHZJsbSvhkFmM154jTt4VLsdHwpN+rIz0H5+Lh+PZV5ArdLnl86moMdCz
-	 G+464cNuq8NqjxywiEjAzSGSeIEEOEm6wdH1IeP6BBFsuYmzGPc73R0WIJrTUaNjWo
-	 nRtxA98zyfM2arKEn9VVPCoJmH1NH9ipSzh0J6w99ifsSfvpHkzLjN0cCIrXvJkCI1
-	 o5VIsFcGovWE50U+hh1SQV40WhSpDTsoRH3/78Ju2ImCVfK1DVrWOnhd/Mu4+gBZH+
-	 zz7/nTGdD1M9g==
-Message-ID: <dcfde8e5-810a-4198-8e43-0e6fb09cdaf9@kernel.org>
-Date: Thu, 31 Dec 2026 11:16:11 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=QCwGESl0
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=TnKgZv4jM2Kyvv4kPtxm8XGk/+eko/Cyv/xuSwqMBW3jayisL3AvmmDvZVl7SjcdwEZd0HZHhMxE7qpzz+9Pzpq9On3HVnIBoZut2Rh9pBMFUZnsRoPDvdCiNfk6TuvB2e90/7GJcA6ethkpa238TiDcPxRSK7TSlK/H9kHeTJ7wzFoxQurrZOpzmOblz0LW0cU7Q82R+8LIT/KHQe83oz0VmOOKecAfjmwclwyh+gSSgmOP50BNA517NAljRx79trsCw85xo3eFoPSASolBgTo4v9+4Z/X7IuwWfauLKxhj8BWkbKCn6IBiRLVygX9ieg88PZgNOG9Bbju9H5ZdAA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=I1RHoymepFwEX3qww9tV4smT2QInmQaCBw4V4GJZGrs=;
+ b=e7R1LV64ztijHHaHxifPMmi9opVAed+rHTk0UAplfSDEeaUAeMwJ6d8rSY182m700aIT3GgJhXwkCBOCMaphnZWfqze6FZNQKMxlnNDmISeGUZgWnO/EGluKNUK+4I1ONahZLWScZwUI0E1ZhX3rmRCTGXr3wmIcRL5hdnxCYJsQltxUi9sLPA62mRFi1w+FaHpkJyr1una03ue7/YPV1/dZdbe2y+ToHwf0/a1nIjKtZiuRcBAnbbPpMkS0BNGl6BOr+6qyAPiuVEyxgu1fFCIPoXjPM1Ti2Io4LCDKVXbnDks3WjGCweUlhw2sytHSA3dKItX9/L3jOXiDJAZ3jw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=I1RHoymepFwEX3qww9tV4smT2QInmQaCBw4V4GJZGrs=;
+ b=QCwGESl0ymmKL0qR3PkG/z0eFgBfAXzgP9UPE6rZzOcx58Fx+QAymntUf9l7wOc00C3GbXgoeErdMiKvvf830fkkH+4qLKZP+GxBPB6ao45EVg5UVdVGhuMC/TGC3SE7nOvtOFEb1hFH/IGIasgFDmqb4veAn+1rBzXRiZaWRphjyj9B0phw8iq2LPMajLjbJSU/Ers559ccS2G0Cy+i4s0xZvVNiYuAQNHe3xnIQkVJ5KKupdznEuzoSBZYcx0TWmK+Esjp0XF9V1L9TYI9v+GlgijS1F6EHheeRW0lsrrstVUDra6TkOx0npIvqlyiYcQmntltThuS03VVgIWqOg==
+Received: from DU4P194MB2971.EURP194.PROD.OUTLOOK.COM (2603:10a6:10:641::19)
+ by GV1P194MB1906.EURP194.PROD.OUTLOOK.COM with HTTP via P2P; Thu, 31 Dec 2026
+ 10:18:23 +0000
+Received: from DU4P194MB2971.EURP194.PROD.OUTLOOK.COM
+ ([fe80::e38e:ed60:52c6:4554]) by DU4P194MB2971.EURP194.PROD.OUTLOOK.COM
+ ([fe80::e38e:ed60:52c6:4554%7]) with mapi id 15.21.0779.007; Thu, 31 Dec 2026
+ 10:18:23 +0000
+From: James Sawyer <jamessawyer@outlook.com>
+To: Vineet Thakran <vineet789thakran@gmail.com>
+CC: Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>, "David
+ S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub
+ Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn
+	<willemb@google.com>, Simon Horman <horms@kernel.org>, Stephen Hemminger
+	<stephen@networkplumber.org>, "netdev@vger.kernel.org"
+	<netdev@vger.kernel.org>, "stable@vger.kernel.org" <stable@vger.kernel.org>
+Subject: Re: [PATCH net 2/2] net/sched: cls_flow: fix reading of the VLAN tag
+Thread-Topic: [PATCH net 2/2] net/sched: cls_flow: fix reading of the VLAN tag
+Thread-Index: AQHdmRBEDqJ4+cVCLEGMxMKfvIWxsA==
+Date: Thu, 31 Dec 2026 10:18:23 +0000
+Message-ID:
+ <DU4P194MB2971C22ADF9A1129FF2D12D1A72FA@DU4P194MB2971.EURP194.PROD.OUTLOOK.COM>
+References: <20261230-tc-vlan-ingress-v1-0-80bb9c34e2b4@jamessawyer.co.uk>
+ <20261230-tc-vlan-ingress-v1-2-80bb9c34e2b4@jamessawyer.co.uk>
+ <20261231093503.198131-1-vineet789thakran@gmail.com>
+In-Reply-To: <20261231093503.198131-1-vineet789thakran@gmail.com>
+Accept-Language: en-GB, en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+x-ms-traffictypediagnostic: DU4P194MB2971:EE_|GV1P194MB1906:EE_
+x-ms-publictraffictype: Email
+client-request-id: 755ea270-d40b-4d0e-972e-9e6aee09f591
+request-id: 531f51d1-8416-4cfb-1535-08df672766ba
+x-ms-office365-filtering-correlation-id: 531f51d1-8416-4cfb-1535-08df672766ba
+x-microsoft-antispam:
+ BCL:0;ARA:14566002|15080799012|8062599012|31061999003|19110799012|8060799015|38102599003|25010399006|4140399003|55001999006|24021099003|22091999003|24121999003|37011999003|25031999004|261223233016899003|40105399003|52005399003|102099032|440099028|3412199025;
+x-microsoft-antispam-message-info:
+ =?utf-8?B?ZXRkcHcxRVlTQzFqT28yQlNqdEVLM3ZGbERMVCsvbXJENitSQVR5SXRCODhF?=
+ =?utf-8?B?L1NzSjBmRTVlYmhWeXViQjFhMU94YUxTOS9jY1MxZ3Nrbzc1UHM5cnVNTVhK?=
+ =?utf-8?B?Rkg5QXlWM2pmdERpWjVHR2pMUmxnaUlDUlRGcldwNFA0QytGU0M3UFEwMUpD?=
+ =?utf-8?B?RFMvR21xKzFRL0F1YnNSTGtBUElzclFvd3FvaTdKVUlpTEZ4clBWUFcxeE1y?=
+ =?utf-8?B?UUhNaGM0WG5OaDd1NUlQb1F5QWxuUHdrK0xQUjQ1b1Y3dlgrTmwvYTYrdEFn?=
+ =?utf-8?B?aTZWZTU4eXZHVnorelhKZFFaaUxWRmFmREVRbmpZL09rSHVJbkdFWkpkWHEz?=
+ =?utf-8?B?R1RRUFR6RDNVYzhmSkJZNTZOVUhEdHhXS1lhSFpmdlRvbDBONzZLWWM3eW5U?=
+ =?utf-8?B?R3IrNUtrZ3Y3SzFnd2czZ3hZa2FEdmx0V1h3SVFTeW52UERoUWx1cGdGWmFC?=
+ =?utf-8?B?Z0VxbmErcTh4TTN6TkpVRmRuTTJLa3N1N1BlR0lnL3RPdDR3UUwxWHA5THFP?=
+ =?utf-8?B?VUhNL1ZOMnk4aW9QR3hkOXQrVjhHa1Z2MitqYTZYMzZZZDd0NzU2SkxTRWxk?=
+ =?utf-8?B?ZzBMc0dOUHJCKzRXSDh3M1BYS1lsRU9WcTdySG5oYXk4T2prUHM2YTBPWENE?=
+ =?utf-8?B?UGlSc2VpMk84Wnc0cXNQeTBzd0FsWndRWm9iRlN0QmNOSGdJajhtaklBaEZV?=
+ =?utf-8?B?Y2tNSEVVZ1JYUkZtdE1Qb3QvTm5SRG8xQkxTUzF1MzBhak1sSE9MYlQ1bDBo?=
+ =?utf-8?B?RklKbjU1eFI1TU9pblhKMmxqZXZUN3I5WUV0SXNHUlpvT3NHUDF2MEtMa0Va?=
+ =?utf-8?B?N1NvbnpXeGRvTnZ3MEthaVY4M2xWK1k2bk1FdGVGQm5mc3BMbVdZMS9JWS9j?=
+ =?utf-8?B?bTNNaGNZSGkrdFNuSlBlTEh1cHJtb1V0Sjdjb2lyR1VEUzFHdENDdis3M1dS?=
+ =?utf-8?B?V2hWN3I2Ym95dmRTbGxIaEVEdWNLaEdrQXcrcUpHTkFmRVVVZllDeEdyWWkv?=
+ =?utf-8?B?Rnhvdlo2cytOWEY0dVhST2VxT1Fkdk1qellSdzZzc3R4Mk03NW1WY244M0lM?=
+ =?utf-8?B?NFlvOGNYMTExYXlCeHVRWkttK1Y1YjBhTlE3WXhLaEVlTUVwdzEzdmxvTXhE?=
+ =?utf-8?B?UDNiNTZoQnpQZ1BtTU93dTltT1FVbGFvS3IvaWoyQmlPVU90MFp5azhHUDd6?=
+ =?utf-8?B?azZhY3ZlWVZ2RkZQcElaY0l5S1Jxb0p0Y0RveVVkYmVVZ2hMSitQellkRnhk?=
+ =?utf-8?B?Rngwcnp3aDNMOHNpRndIT3V5bEdHRC9EanJzQU9hVzA5L3VvM0s5TnB4WE1P?=
+ =?utf-8?B?OE9kbU5POFZrZm4zUXRIUmFPUXdDM09qMXVmcmJCeHlJWmNLUHh1QWxPTE9p?=
+ =?utf-8?B?MUx4dFVZMURuSDVOZVNLUkUyTkZJekZjd25GekFJcXZnMVIxMFJiL0F3azlC?=
+ =?utf-8?B?QjdJTzE4TFErM3lBRUE0aEJBakkvRUNsWjF2NzNpQTExNW5BQkVCSkE1T2FT?=
+ =?utf-8?Q?Er87ONYQzbXR0YITKX+QZR/yVz8?=
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?utf-8?B?WmRLakllSDFmd1hYTjNxM1gvUGJ6NmlWc0VqVHNDTGRCL2FzOWdBekxUZ1o4?=
+ =?utf-8?B?K3J2OVcrZUFMQTd0ZDlzdlhMWlZzN09obXI0d3pqaVErUklKUnBldnFaNmNK?=
+ =?utf-8?B?TWlRdHdoSzdDT01VQzJnaWVtMFZjSmw2a0hieE05MXR5K1FLZmlOK2hHb25I?=
+ =?utf-8?B?RzhmMWUyclN0eVRuQW5SOUZpaC9ydm43NllKbGVMNEczWG93cTNHSmZYWWhw?=
+ =?utf-8?B?b01mVCtReVhxYnd0N2x6YjVVNnp5UUw2bFQ5bmt0NGhKemRINHR6ei9vamVy?=
+ =?utf-8?B?VnhENGRpV2RacUd3SlRGeE5ORlk0Ym9Ob3VPVXc0d3NVeWZWV0NLa205K1Vl?=
+ =?utf-8?B?RThxMktER3VWMEhSdnhpNk8vSXF5MFdSZkxzWTlkNm5MKzNYUmE2dEFxLzdE?=
+ =?utf-8?B?M2s0UDB6TWwxb29WUVRUL3pJQ3ZMaEVVak9tdHlQdCtGRWd2WVBWMHJWb3ZX?=
+ =?utf-8?B?ekNINjFQTDhWTStrOVN2ODFMeDRRYXI2bFJUSG9yL2k3c3BmS1lYQkMxdHdQ?=
+ =?utf-8?B?T1d5S0Nic0VYeTB5VmdLSUwwVDJ6a29XK0xPMXVHL1ZQMXpWZGorcHFZcTEr?=
+ =?utf-8?B?S1hrSHJEd0lWUlQ1Y2hSMDhuWFlMTlVFTmdEWDFnMkJFL0VjbDRUN2k0YmR6?=
+ =?utf-8?B?ejJSM0pwRm1GdzFCYzNJTjZIMnZFbTFKMjZ4a2NWNTdqcW5peWdFdFJvYUpV?=
+ =?utf-8?B?eDl3cmU0UWIvRXF1bEVERGJrekZ1MjB5RnZGNHhaMFpWQkZ0SEZGYXQ5dHRt?=
+ =?utf-8?B?V3Z6ZkFLM0tPdUFwNEZJMDlUM3dFNXgyb0FWUDFNazR4YmhFVy9rVkxzYjJa?=
+ =?utf-8?B?L01NdDVZY2M1aTkvOHZyanlBZ1hwQXVQSGw0TlZIbHRUUlN5dERUWUJxd0pn?=
+ =?utf-8?B?S2tjajNhZllKdFNrRWZ5bmJFbHRkR043SUpyUnlvSThoLzlhU2hSV2M1TXAx?=
+ =?utf-8?B?WkdXRENPckRFdDkxeVVYNUwyb0VzdUh3MTVWZWd5Q0R4WU44aVYyOW9pMDZj?=
+ =?utf-8?B?YWh0aGlWSTdHL3lSS0VGbE85WTdXQURUSFFWWXRxdzE4VkFmdk5BWDU5Wm5k?=
+ =?utf-8?B?SENsNGhQSTFDZ1BCTjFES3lIZ2ZjZlJtZHpqVmpXeUFSV2h3azE5TmpDVVVE?=
+ =?utf-8?B?S25aQkorQUxkankwbDN1Nk1YQk01MmZxR2s0d054cFpMcXoxWjVUMWJ5ZHlx?=
+ =?utf-8?B?UnRTRDRtNStFTWErby94U3lKek9XSTRsYlhaMnJPeXlyOFBqK3ZrWkRZQk15?=
+ =?utf-8?B?VEdPZXlId250d1lObUt0N013U20rMVVpblZuMjZpWEN0NHVJTlpzTDJ3THUx?=
+ =?utf-8?B?Qk9SNFlXTzl4Uy95elVyM0ZFRWdiQXBhQmdxZHlPenpvQXR3TDJNN082UHdO?=
+ =?utf-8?B?eVl5cFZOK0t4WVVFTTE0M2FheUtLTVdXM3VldGtFZ0lkRkVjTjloRCtkVHFk?=
+ =?utf-8?B?SHFQcjlrVDFpV2NWVGtOMGtoWGtDQWVyS3J2ejVSUnV1Y3ExYlJkcmRhb1R2?=
+ =?utf-8?B?ZXQxTkRldjJKYkZZUGNMc3pMT05KczFCSGdVR2dqRk83MHlNcHB5UndrbklN?=
+ =?utf-8?B?TEJpdCtPU29YSzVuVzhXT0MrdmcwcHA4TFBCd0NZcFJCMGJMWjMrTGs3a3Y2?=
+ =?utf-8?B?dElhczhva1pDVWtjZnkrVDhSRm1Ra0w4UzRDVW1BbW1NWG1md0VmaFpwQmZI?=
+ =?utf-8?B?ZHVWaUpWTGVRVEdUbnFFcDR4YXZYVm9KTitrSnB3bWM5bTAraDlmeFFsUU5Q?=
+ =?utf-8?B?Slg0RldSNTZUUDRWR3ZHajNLbG5waWVCSGUxQmhEdGJNMmxFaTI4VVJFdnY2?=
+ =?utf-8?B?V0Jwc2lYWG1zK0UzaDlTQks4K25FekxtUWhkUVdSbVBEdEtBVUFQdWJqRlcy?=
+ =?utf-8?Q?VSppvEWiXYgaY?=
+Content-Type: text/plain; charset="utf-8"
+Content-ID: <01E095AF5EC07941843BF0768C0B5076@EURP194.PROD.OUTLOOK.COM>
+Content-Transfer-Encoding: base64
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,177 +170,27 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net 11/11] mptcp: pm: tolerate extra_subflows reset on
- disconnect
-Content-Language: fr
-To: netdev-bot+sashiko@kernel.org
-Cc: martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, fw@strlen.de, cuitao@kylinos.cn, netdev@vger.kernel.org,
- mptcp@lists.linux.dev, stable@vger.kernel.org
-References: <20261230-net-mptcp-misc-fixes-7-5-rc1-v1-11-ab56669a26ee@kernel.org>
- <179867515738.2435140.12738424440338208094@kernel.org>
-From: Matthieu Baerts <matttbe@kernel.org>
-Autocrypt: addr=matttbe@kernel.org; keydata=
- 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
- lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
-Organization: NGI0 Core
-In-Reply-To: <179867515738.2435140.12738424440338208094@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+X-OriginatorOrg: outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: DU4P194MB2971.EURP194.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-CrossTenant-Network-Message-Id: 531f51d1-8416-4cfb-1535-08df672766ba
+X-MS-Exchange-CrossTenant-originalarrivaltime: 31 Dec 2026 10:18:23.4410
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV1P194MB1906
 
-Hello,
-
-On 31/12/2026 00:59, netdev-bot+sashiko@kernel.org wrote:
-
-(...)
-
->> diff --git a/net/mptcp/pm_userspace.c b/net/mptcp/pm_userspace.c
->> index fab16d953dbfe..55e431b051a17 100644
->> --- a/net/mptcp/pm_userspace.c
->> +++ b/net/mptcp/pm_userspace.c
->> @@ -426,11 +426,12 @@ int mptcp_pm_nl_subflow_create_doit(struct sk_buff *skb, struct genl_info *info)
->>  	local.flags = entry.flags;
->>  	local.ifindex = entry.ifindex;
->>  
->> +	lock_sock(sk);
->> +
-> 
-> [Severity: Medium]
-> This is a pre-existing issue, but can this command act on a different
-> connection from the one identified by the requested token?
-
-(...)
-
-> The patch notes mention a follow-up for net-next, "mptcp: pm: userspace: no
-> cmd after a disconnect". Is it expected to cover the case where the PM type
-> changed too?
-
-Yep... it checks the token again with the socket lock held, and the PM
-type can only change when disconnecting, after the release of this token.
-
-> [Severity: Medium]
-> This isn't a bug introduced by this patch, but can this increment in
-> mptcp_pm_nl_subflow_create_doit() wrap the u8 extra_subflows counter?
-
-(...)
-
-> The patch notes mention that "mptcp: pm: userspace: cap extra_subflows on
-> Netlink subflow creation" will be sent to -net later. Would it make sense to
-> have it in the same series as this patch?
-
-This is not new, and this series reached the limit (with the previous 4
-I sent for TCP ULP): this other patch will be sent later on.
-
-(...)
-
-> [Severity: Medium]
-> This is a pre-existing issue, but does the error path right after this
-> release_sock() remove a local address entry that the request did not create?
-
-(...)
-
-> The patch notes mention a follow-up for net-next, "mptcp: pm: userspace: keep
-> known addr on connect error". Will it also cover the cleanup being done
-> outside the socket lock?
-
-No, but the one from your previous comment does: the cleanup is then
-done with the lock held.
-
->> diff --git a/net/mptcp/protocol.h b/net/mptcp/protocol.h
->> index d2af8dd0b723d..40158d14f8c94 100644
->> --- a/net/mptcp/protocol.h
->> +++ b/net/mptcp/protocol.h
->> @@ -1298,8 +1298,14 @@ u8 mptcp_pm_get_limit_extra_subflows(const struct mptcp_sock *msk);
->>  /* called under PM lock */
->>  static inline void __mptcp_pm_close_subflow(struct mptcp_sock *msk)
->>  {
->> -	if (!WARN_ON_ONCE(msk->pm.extra_subflows == 0) &&
->> -	    --msk->pm.extra_subflows < mptcp_pm_get_limit_extra_subflows(msk) &&
->> +	if (unlikely(msk->pm.extra_subflows == 0)) {
->> +		/* the counters might have been reset by a disconnect */
->> +		if (inet_sk_state_load((struct sock *)msk) != TCP_CLOSE)
->> +			pr_warn_ratelimited("extra_subflows underflow, msk=%p\n",
->> +					    msk);
-> 
-> [Severity: Low]
-> Is the TCP_CLOSE test in __mptcp_pm_close_subflow() enough if the msk has
-> already started a new connect() when the MP_JOIN is refused?
-
-(....)
-
-> The commit message says the message is kept "to leave a trace of any imbalance
-> we would still not know about". The patch notes mention that the counter can
-> be wrong by one after a disconnect and a reconnection, but not that this
-> known case can also print the message.
-> 
-> Could the commit message or the comment above mention it?
-
-Not worth a new version: it is only theoretical, and would only cause an
-extra message.
-
->> +		return;
->> +	}
->> +	if (--msk->pm.extra_subflows < mptcp_pm_get_limit_extra_subflows(msk) &&
-> 
-> [Severity: Medium]
-> This isn't a bug introduced by this patch, but can the zero check and this
-> decrement in __mptcp_pm_close_subflow() race with the reset done by
-> mptcp_disconnect()?
-
-(...)
-
-> The patch notes say that "mptcp: pm: take pm->lock in mptcp_pm_data_reset()"
-> will be sent to net-next later, and that the counter can still be wrong by
-> one. Since the error can be larger than one here, would it be worth having
-> that change together with this fix?
-
-No: this is not new, and only theoretical as well. This other patch has
-a Fixes tag, so it can be backported too.
-
-Cheers,
-Matt
--- 
-Sponsored by the NGI0 Core fund.
-
+SGkgVmluZWV0LA0KDQpPbiBUaHUsIERlYyAzMSwgMjAyNiBhdCAwOTozNTowM0FNICswMDAwLCBW
+aW5lZXQgVGhha3JhbiB3cm90ZToNCj4gTm9uLWJsb2NraW5nOiAyLzIgbmVlZHMgMS8yJ3MgdGNm
+X3ZsYW5fZ2V0X3RhZygpIHRvIGNvbXBpbGUsIGFuZCB0aGUgdHdvDQo+IGNhcnJ5IGRpZmZlcmVu
+dCBGaXhlczogdGFncywgc28gaXQgbWF5IGJlIHdvcnRoIHRlbGxpbmcgc3RhYmxlIHRoYXQgMi8y
+DQo+IGRlcGVuZHMgb24gMS8yLg0KDQpUaGFua3MgZm9yIHRlc3RpbmcgYW5kIHJldmlld2luZyBi
+b3RoIHBhdGNoZXMsIGFuZCBmb3IgdGhlIHR4dmxhbiBjYXNlcy4NCkkgaGFkbid0IGRlc2NyaWJl
+ZCB0aGUgbWlzc2VkIHRhZyB3aXRoIHR4dmxhbiBvbi4NCg0KWW91J3JlIHJpZ2h0IGFib3V0IHRo
+ZSBkZXBlbmRlbmN5LiBCb3RoIEZpeGVzIGNvbW1pdHMgd2VudCBpbiBvbiB0aGUgc2FtZQ0KZGF5
+IGluIDIwMDgsIHNvIGV2ZXJ5IHN0YWJsZSB0cmVlIHRoYXQgbmVlZHMgMi8yIG5lZWRzIDEvMiBh
+cyB3ZWxsLiBJZg0KdGhlcmUgaXMgYSB2MiwgSSdsbCBhZGQgYSBub3RlIHRvIHRoZSBzdGFibGUg
+dGFnIG9mIDIvMi4gT3RoZXJ3aXNlIHRoaXMNCm1haWwgY2FuIHNlcnZlIGFzIHRoZSBub3RlOiBw
+bGVhc2UgdGFrZSAxLzIgYmVmb3JlIDIvMi4NCg0KVGhhbmtzLA0KSmFtZXMNCg==
