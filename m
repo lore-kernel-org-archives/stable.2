@@ -1,102 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.44
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798751198;
-	b=OjURxu0RUDhw4wadHl/yMDxNBbUHRj9BM2cZ27i7bHA1l/HaJ2kI42cpMEqdoozj9VJT
-	 V8HZvXq9IUqat9FUcOsRdLUb6yG2GKAOoMr4W+/u/5mKS24hTSHgBrMEMfwUrlCSAFqxR
-	 lfeIyXEtXdnmgzNltplLFDbf4deJq5YZEJGkGTfHPhj8IjrVKvGvqAKAmMCFUOjKy7ugu
-	 jn2R9DC2wAkcKP5Eb2Is1wIyy3o8JR9qYY77B/dDAYHNHP2m3hUJwhpGIvUbGp4++FWgi
-	 PJ5A+YS1isYpdRv+q4r3ikBVrysGlzvbdju8HhxMFlDzFlLfwCdiXOKoefIiSQ2lBGg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798751198;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=ak2kpSnxX/zGHmTVAdbWXhB6Ht13jzcdktR2lEXST7k=;
-	b=3OMJ8vwHgKYpanq0JYGukAjIsBJ8XXioMWNk9xW2NWOME7PKkgSjukzprWCBSKufukRT
-	 bd/O7EQBzxrFTIEQ1PETIiWdskw1cQlm0uM2J76d/MCgzD1UTV15+SV4SwMW/WEfzC4P+
-	 nAIxXhnhiMBJlj72QkCFWssZa2H1U1aslCD+zxsLD8Y2P+BdIdPg1DooX8FUt2IWcy9mt
-	 /gMnYq5+a8i26xgUZV7yJWmznz4xlBrTuk8/gCEPbx9cbA5fCxUb8gQGt7mFyxwl5fK9v
-	 VJ+GY3c60x2mz/P6mmz9vsw1UPvXuRKYEEWZMWQlSb1/zbDjCFAj3D+M7NsHdNxeoQw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=j-ernberg.se;
-	spf=none smtp.mailfrom=j-ernberg.se;
-	dkim=pass header.d=j-ernberg-se.20260707.gappssmtp.com header.i=@j-ernberg-se.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=RbKCge44;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.44
-Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798751564;
+	b=WC+UClg0gZkZh8GlHk0tuhOY6J1hs5MpLMyYuCNhe6u95Wq4WHBJODk0skKrm8v8S/SC
+	 o/AP2M/zdzlgfNUL2W3aVljPYCxRIqhQUSAoyLXsarSAUIil2OjsJsfxDduN9v6Tgl+A4
+	 aDQZ5xOjSarbMbwmwLGLSlsAw+0XPjxS+vOUPPsVdIBgs7S8jyykSgib08FOfOgvYT+D2
+	 s5CO4+7lTYyC0DreCXMwzsnHHDpMPX5DuZjjWoqsf/WQKZFv/lqKzyiwLJH2D2cDqh7WN
+	 v6lkkbAQWlS/f1bGAvvaArJ3V8deBOVZMW5tzGtSA3JPWWDIfl5l5tbjmcFP3y/W6GQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798751564;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=0FdAnGIT+wmSjwdDfxE/towodaAcO7J863RCM/lk99U=;
+	b=XIlSGKSpTXOVLTwU+e26hrbrWXhYLBm0IYVwiTVAGlWjYGo2WlnDj4MQJAR/+rRro9z6
+	 yMjLg5WihJyUSNwt2OiTfHQU5PModkaQZA5R33fKB+s87kIaAXrksDBTgxuwfhZMrZ8M6
+	 Vc6fE90LbLZV7KOfVonqjb3yn0ElamiLyxnh0NgoefPiv6QHJJgRPDdyyX5pD6AOmeGbo
+	 lCEe11GW23sQBDIJagVjPJVL5MNggKsNV0CNgt1XhD3Hxggbljqwtw0Wt/uESWSjUxwNd
+	 lbgqnbwOLosBZixqrJz9aBXH7MHs1C1ANFE9EnydGEBCgW9mY6QCfT056BmjXGoK+bA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G7My+SiQ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC570606A683
-	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 21:06:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC570606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=j-ernberg.se
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=j-ernberg.se
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 613E4606A689;
+	Thu, 31 Dec 2026 21:12:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=j-ernberg-se.20260707.gappssmtp.com header.i=@j-ernberg-se.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=RbKCge44
-Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1d6231bbce7so5521884c88.0
-        for <stable@vger.kernel.org>; Thu, 31 Dec 2026 13:06:37 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798751196; cv=none;
-        d=google.com; s=arc-20260327;
-        b=gbOf36XBEbkGMF4o+QudbdSLXcPc6uHjo+N13LD17YOWD6O9JmfujgeSA9Iklv7i68
-         Yb4skdDvIjX3p0JE8qnb/m44pgVK07PFkrk7PqeODuBbnimmpUAF/Z5DAV5J6ZZd4n6h
-         xXmFEVf6Rchfn6XZeYBn2z/25fSgJ943dgGQdTpBG6/ZbN5vOzMBrNlks8i/MDwuxOcN
-         xbjCD967WEsIMzW3U+/jDqPEpH5RwJaU0fd0+GWKJS+8P+3Kyjyncnr7VPyUWubO9R7x
-         lT76e2YcneeOGBIV6MuJ7fuyYLJY3BXXB9l7wHBj/TI6PyMLVYQsbuEEgsaR2yH+Yel3
-         rlhg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=ak2kpSnxX/zGHmTVAdbWXhB6Ht13jzcdktR2lEXST7k=;
-        fh=2HgUWpfnJTxZnZceDCMN82WbnHS2OZAZbsA+If0A9tY=;
-        b=BMyVIGqLC7EeKx8Xo7nDPc/jFgUqkmI1iGaSG+ExQJNH7T+n0IKcJzwIGMyGTALraq
-         NIIM08KI8cpulJXwCB9n2q1IFSPslIzvBnIs6qVntQoRBNoO15QxZs8zm2HuktQiw1qm
-         bCbWZHg7TFaMp2Fas99DCpD12stZc8mqTUMsPyvoiiR41U17qM/7zzKoJ3WdehGblvG6
-         OfPSrQXUNXpjX6ERabCvkRlVyHukvdah2wh0izSVn2X7kqmSbmDS6LAAxY3z1QqPbZ7l
-         EuGk/8on+emOgEz3fut2LNBGY12z3SLsDOhXHl7XZ1CIkswE+BZ4U3atvaS173wY1rOE
-         Acvg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=j-ernberg-se.20260707.gappssmtp.com; s=20260707; t=1798751196; x=1799355996; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ak2kpSnxX/zGHmTVAdbWXhB6Ht13jzcdktR2lEXST7k=;
-        b=RbKCge44VPCEqNP8KqrNGAUaZ0NnmUy7xqZrjeacT+sQL7LNcGSPytocRazrL2rHEb
-         vLP2vPuvLg/we7OdcYa1s+6dhjYh8+fakjrd4pGzsM8xo2Uq6wSjJnRPdGR/gqvDwmqg
-         KB7SxaAsdOG/HEeYrW/IuIlzpjcXSkOBoSU0wqDtkJ0syFRFXFoOc70HjbgJfLxqbBGl
-         DncsxkIanz4nwUTXrcdZ5qTye5aXBGCV8d+SmPw5JoaSgG3CivPxRBxCiypNfMr0bC1n
-         xAYjmKdDkeghJgzG/94ZP/W4+KHchdivFdzyMk1Z6uzGUzo0UYgy4BbhX+PQ6yfHUvpF
-         WslQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798751196; x=1799355996;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ak2kpSnxX/zGHmTVAdbWXhB6Ht13jzcdktR2lEXST7k=;
-        b=ueVlcCjcFtJSGnotSO9HsuK+Mr51hU2AFDihcSwZlaKcOJ/e7EAlu1bTKh3Qq+EEuZ
-         rXItsG9ZAGdfrhhoYLCSi+K0C7X0v9IZn7XEeSrxOxk9ZEoTdDgGoKG747BXRwEcdNuS
-         YUcHr6njiasFZQ9fIZeYAKhG2wLl673vuMDCd+GCBasnZBy3r7yWakrurumQK2crIRmK
-         CzvsyCFDB5AtsdU5n9QvPok2AX+gpZhW5p2gbxHzUXLznz88DH4P2shY3ifLUVAuYufK
-         FfBzI/Z4HSSME49gCglxlzYrTdL9no7ncMuzph2PIjhwI6lnKeAcntXF0ts4CJ5XJN1g
-         lrKA==
-X-Forwarded-Encrypted: i=1; AL+hErF5nkMZelM7FBP/d51TeTbheg8Z1Z6nu2Uft2sj0D5f4jmnyFPmM0htGZzH/GEgqq4Sg/R//hQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGHHFJJ9hE4XtZKjdJARvA0acec0o3zOHYjuc80nWtAhJl/V1cQ
-	2W8/WKVdoddS1T7mpbUB8Fx1Uj4w+pMOeBbYOkDQC3KOlL9mkrbUVawMHBjBMzzUFthh7j12k8E
-	y7PHrEEMjZ7ejRDD8DbEifntQm6j2bKBtJSD883VMFw==
-X-Gm-Gg: AZFdTZe3w/wx3h7DyMLO0WdR2NRgD3Cm+rssmUt0DeNS+PvcLE2PhlwViJqwx9ExUGG
-	DB0Egvbfq/ps9UKhTQR/omhTROwiFVF5v1Y3EIMAoh8ivGDQFjep4SMmqqmymb5y8JpnXug9JOr
-	aJAsfyGFCunMHK9VO2rtZtqmxM1nzR7nexApMF9YZ1803TZnbSWhKSi+qrgRKYHezYKSk0am02G
-	r0j94vZcgkZxgZJvfYJHlUgDcfqIj4Wu5NNxcvbR/6IhOjnEdNu2nbgtHf5Z0L8EF04DehIJQEc
-	Dmk2YkNeqs78SAAA2uilrEVq3YqTynPPq4i6vAQUqxNbe8NrFdIA2Lmg7emFOuXzwClvXYqd5zB
-	sC90SJlg0jmtCyntPsHcq71VHW+CtZsPRk9HgbqShULIxLLHpvBGJUkKgM3hfvI91BUGit4Ujrd
-	hSYEy3eBBHpwASM+ReRdbB9XyzNUk4lRy0afou2AuO4AAu+xMJR1vdFxWaxegku5fUEtLpqvtR4
-	xEMZAlM9Q==
-X-Received: by 2002:a05:701a:cc81:20b0:1b6:1ed4:a11 with SMTP id
- a92af1059eb24-1c9b94db820mr28465278c88.28.1798751196235; Thu, 31 Dec 2026
- 13:06:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G7My+SiQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 258B71F000CA;
+	Thu, 31 Dec 2026 21:12:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798751564;
+	bh=0FdAnGIT+wmSjwdDfxE/towodaAcO7J863RCM/lk99U=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=G7My+SiQTbnJRAweTETra+sKK7grtclw14KQgyX523oonibt84qPZDb4s0X6mHQlh
+	 TWlFwcJCVdIpayPcFj/AF3GeOv42co/2OV/yFFcRyc8LLycP4Jf7KMT7C0nmr4Dulo
+	 x3xfrAHcoEM4maXiRt0QnjOXVgzpJ2ERPRUFIu/ug4kb+Fo5N9SH+dc+I1X663nELC
+	 NmV764cza6a42fNM5CqSpuUPVQqo5XOQSAxYwjOAJf/AmLHup/hPrgkUoB35skJS71
+	 8/x+O9vyiMYLpLIOLV58IRAcquEwxCjz56V8cyPxk6b+zWU312z/WZc+/tGDuj83jH
+	 fEUS+JS/POTpg==
+From: Sasha Levin <sashal@kernel.org>
+To: Sebastian Reichel <sre@kernel.org>
+Cc: Dmitry Baryshkov <lumag@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Ard Biesheuvel <ardb@kernel.org>,
+	linux-pm@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	Sasha Levin <sashal@kernel.org>,
+	stable@vger.kernel.org
+Subject: [PATCH 1/4] power: supply: lenovo_yoga_c630_battery: fix deadlock on unit change
+Date: Thu, 31 Dec 2026 16:12:37 -0500
+Message-ID: <20261231211241.900903-2-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261231211241.900903-1-sashal@kernel.org>
+References: <20261231211241.900903-1-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -106,83 +63,123 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261208212209.3537871-1-j@j-ernberg.se> <563da14e-6409-4d8c-8b54-4eacbe762b65@linuxfoundation.org>
- <e0f70952-596b-4317-b31e-94f0055eb441@actia.se>
-In-Reply-To: <e0f70952-596b-4317-b31e-94f0055eb441@actia.se>
-From: John Ernberg <j@j-ernberg.se>
-Date: Thu, 31 Dec 2026 22:06:25 +0100
-X-Gm-Features: Aa3M54pGoyKOFpzxhkrnQ5TiPUFTgL4kH-jBDfUrsGPsldCzD_1-tKaTd1EHirU
-Message-ID: <CAAHg4Zi+TNLa-YZE3tna2sUhu59HYgW6v9sNfTWZk_WLcFbCDg@mail.gmail.com>
-Subject: Re: [PATCH v3] usbip: Stop tracking work context in event_handler()
-To: Shuah Khan <skhan@linuxfoundation.org>
-Cc: Valentina Manea <valentina.manea.m@gmail.com>, Shuah Khan <shuah@kernel.org>, 
-	Hongren Zheng <i@zenithal.me>, John Ernberg <john.ernberg@actia.se>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Nobuo Iwata <nobuo.iwata@fujixerox.co.jp>, 
-	linux-usb@vger.kernel.org, stable@vger.kernel.org, 
-	Wiliam Puranen <wiliam.puranen@actia.se>, Michael Grzeschik <grzeschik@puzzle.ch>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi Shuah,
+When the EC reports the capacity of the battery in another unit, the
+driver unregisters the battery supply and registers it again with
+ecbat->lock held. power_supply_unregister() waits for the tasks that
+are reading a property of the supply, and they wait for ecbat->lock in
+yoga_c630_psy_bat_get_property(). The EC's interrupt thread and every
+later reader of the battery or the adapter hang. The refresh sleeps for
+100 ms with the lock held before it unregisters, so one read in that
+time is enough. In a VM with an emulated EC:
 
-On Wed, Dec 9, 2026 at 10:57=E2=80=AFAM John Ernberg <john.ernberg@actia.se=
-> wrote:
->
-> Hi Shuah,
->
-> On 08/12/2026 22:38, Shuah Khan wrote:
-> > On 12/8/26 14:22, John Ernberg wrote:
-> >> From: John Ernberg <john.ernberg@actia.se>
-> >>
-> >> From: Wiliam Puranen <wiliam.puranen@actia.se>
-> >>
-> >> The work queue used by usbip is not pinned to a specific context.
-> >>
-> >> When usbip_in_eh() evaluates if the call comes from the event handler
-> >> it doesn't actually check if the call comes from the event handler but
-> >> if the call comes from the same context as the event handler was first
-> >> called from.
-> >>
-> >> This can result in "sticky" devices on the client side, due to the
-> >> teardown path in stub_disconnect() being lied to, and thus skipping
-> >> the teardown when it shouldn't, or vice versa.
-> >>
-> >> Fixes: bb7871ad99ea ("usbip: event handler as one thread")
-> >> Cc: stable@vger.kernel.org # v4.6+
-> >> Signed-off-by: Wiliam Puranen <wiliam.puranen@actia.se>
-> >> Signed-off-by: John Ernberg <john.ernberg@actia.se>
-> >> Signed-off-by: John Ernberg <j@j-ernberg.se>
-> >> Reviewed-by: Michael Grzeschik <grzeschik@puzzle.ch>
-> >>
-> >> ---
-> >>
-> >> Fixes an issue we've seen in our CI where USB devices remain in the
-> >> client
-> >> after the server side has been suspended, even after the USB device
-> >> having
-> >> been removed from the server.
-> >>
-> >> AI was used to help us track down the issue and fix drafting. All
-> >> testing,
-> >> verification, and final patch was done by humans.
-> >
-> > Did you test for regressions if any in a normal use-cases or was the
-> > testing
-> > specific to the issue when the server side was suspended?
-> >
->
-> I asked Wiliam who did most of the work on this patch (he can't send
-> plain-text e-mail yet).
->
-> We've extensively tested the device removal path before and after fix
-> and have not noticed any negative side-effects from this patch.
->
-> We've also not seen any negative side-effects in normal runtime in our
-> systems since we introduced this patch internally in June/July.
->
-> Best regards // John Ernberg
->
+  INFO: task irq/32-yoga_c63:365 blocked for more than 15 seconds.
+  Call Trace:
+   down_write+0x145/0x180
+   power_supply_unregister+0x51/0x130
+   yoga_c630_psy_notify+0xcf/0x280 [lenovo_yoga_c630_battery]
+   notifier_call_chain+0x114/0x270
+   blocking_notifier_call_chain+0x65/0x90
+   yoga_c630_ec_thread_intr+0xf7/0x160 [lenovo_yoga_c630]
+   irq_thread_fn+0x7e/0xd0
+  INFO: task cat:4534 blocked for more than 15 seconds.
+  Call Trace:
+   __mutex_lock+0x5ea/0x1400
+   yoga_c630_psy_bat_get_property+0x91/0xbc0 [lenovo_yoga_c630_battery]
+   power_supply_get_property+0x66/0xa0
+   power_supply_format_property+0x11b/0x6f0
+   dev_attr_show+0x58/0xb0
 
-Just checking that my earlier reply made it to your inbox.
+It is not known whether the EC of a C630 changes the unit at run time.
+The driver also sees a change if there is no battery when it is probed
+and one that reports mA appears later.
 
-Best regards // John Ernberg
+Kernels before commit 9f7f7a859451 ("power_supply: serialize property
+access with unregister") hang too, in cancel_work_sync() or in the
+removal of the sysfs files.
+
+The probe registers the supply under the same lock. That alone does not
+hang, but since that commit lockdep reports the lock order whenever the
+driver is loaded.
+
+Drop the lock before the supply is unregistered or registered, as
+acpi_battery_refresh() does. ecbat->bat_psy needs no lock: after the
+probe only the EC notifier uses it, in the EC's one interrupt thread,
+and remove unregisters the notifier first.
+
+Found with slockdep, a static lock-order checker.
+
+Fixes: db9cc848128e ("power: supply: lenovo_yoga_c630_battery: add Lenovo C630 driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ .../power/supply/lenovo_yoga_c630_battery.c   | 30 +++++++++++--------
+ 1 file changed, 18 insertions(+), 12 deletions(-)
+
+diff --git a/drivers/power/supply/lenovo_yoga_c630_battery.c b/drivers/power/supply/lenovo_yoga_c630_battery.c
+index a083e22d3b516..01d356bd538bd 100644
+--- a/drivers/power/supply/lenovo_yoga_c630_battery.c
++++ b/drivers/power/supply/lenovo_yoga_c630_battery.c
+@@ -22,10 +22,11 @@ struct yoga_c630_psy {
+ 	struct fwnode_handle *fwnode;
+ 	struct notifier_block nb;
+ 
+-	/* guards all battery properties and registration of power supplies */
++	/* serializes the EC reads and the updates of the values below */
+ 	struct mutex lock;
+ 
+ 	struct power_supply *adp_psy;
++	/* no lock: after the probe only the EC notifier uses it */
+ 	struct power_supply *bat_psy;
+ 
+ 	unsigned long last_status_update;
+@@ -386,16 +387,21 @@ static void yoga_c630_ec_refresh_bat_info(struct yoga_c630_psy *ecbat)
+ {
+ 	bool current_unit;
+ 
+-	guard(mutex)(&ecbat->lock);
+-
+-	current_unit = ecbat->unit_mA;
++	scoped_guard(mutex, &ecbat->lock) {
++		current_unit = ecbat->unit_mA;
+ 
+-	yoga_c630_psy_update_bat_info(ecbat);
++		yoga_c630_psy_update_bat_info(ecbat);
+ 
+-	if (current_unit != ecbat->unit_mA) {
+-		power_supply_unregister(ecbat->bat_psy);
+-		yoga_c630_psy_register_bat_psy(ecbat);
++		if (current_unit == ecbat->unit_mA)
++			return;
+ 	}
++
++	/*
++	 * Not with the lock held: power_supply_unregister() waits for the
++	 * readers of the properties, and they take the lock.
++	 */
++	power_supply_unregister(ecbat->bat_psy);
++	yoga_c630_psy_register_bat_psy(ecbat);
+ }
+ 
+ static int yoga_c630_psy_notify(struct notifier_block *nb,
+@@ -454,12 +460,12 @@ static int yoga_c630_psy_probe(struct auxiliary_device *adev,
+ 		ret = yoga_c630_psy_update_bat_info(ecbat);
+ 		if (ret)
+ 			goto err_unreg_bat;
+-
+-		ret = yoga_c630_psy_register_bat_psy(ecbat);
+-		if (ret)
+-			goto err_unreg_bat;
+ 	}
+ 
++	ret = yoga_c630_psy_register_bat_psy(ecbat);
++	if (ret)
++		goto err_unreg_bat;
++
+ 	ret = yoga_c630_ec_register_notify(ecbat->ec, &ecbat->nb);
+ 	if (ret)
+ 		goto err_unreg_bat;
+-- 
+2.53.0
+
