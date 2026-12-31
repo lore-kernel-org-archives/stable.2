@@ -1,61 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798727768;
-	b=0YEjRR8m7SBMGFNeNYhd8IM5NdFh9rZ4cyPxY9IG9baJPe/pkSIaetINgW3fPdT/j07v
-	 elWvH5A6yCxT2Z/WENijwqt01Adslf4OV0Ez9uTrbZZe+J7B8Kkmjff3htht7//EP8RPd
-	 Dg2UmsqOAuB8fkwVUN6lcB85GuAYDtr65pPsf3Cm6P6meg73NVCiuXkxQoiuwn/L5NPB+
-	 nIxpUI4eQ81NP0KlRQDm3dCzhkMC9rJ7SEms0251kBGNqHWt1mTcXKLfGi55wbxqVVG6K
-	 r+X8IKfh2kC5n02qyHxJjXNS7QgD5s6ekf8Mqj4fnWKwnw+pWEcZJCVMSDBbZq0ijGg==
+	t=1798728216;
+	b=StQSjFeGqKKF7TvUeOq7zngBim3ctotIPCV/57v9z6wYJscefEHDsDuA+jRrH7TtyCXb
+	 rYXY+6ordNcIsXIqLe/KNCd23io2iBHDGa1aQb7ENvhbPVR+4htKiiitVzHQjFx98+vbr
+	 ss0Iqz7eSyUjemuol9EcQp+gI5MsCHWCOq1MhV03hw94YWB2eaG5ZYvEIWCA2KzcZUiCh
+	 1VN15eEgGiOsYhG5E/Tu5iuIp/7DmQcE/qWOVbFyeIv4ZHGKxM6jy2+Xg9SXz0+F2wCTl
+	 4T3826NmNJ06KH61tXW+Prem7dpHKGNb1CErij0c6InHF+4eYDKnFlCzQwkKGaCC5OA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798727768;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=D3pPjyAdJn/OYgl84wjS/eyuXRGXaSJOwGBP576ufFU=;
-	b=eOmB4E72wP9PDobHJf+fsBhVWrALUsz9mc2+3LmBLSzDhalH052VROoeE9wuwb5Xgadt
-	 trdeoJjkMBIRTtruP8Ka1LlnklqhSxAF/4We+mzeDbTOKOxKUra6QWvP+uXzeOz9wreTA
-	 G9+nGMFjuIiU6o4Ithv+HGkzRjn6ZxYu9AQjdgKfu7rVDiSzz2jdo+K6uLWn1SZdfCwoM
-	 ht5DbsFN9okkMF7nuqaDzzQe254327QhYuVBte3H5HF3sh/jSKzW+Ga9/B2L4ZSOjXlCi
-	 m5zH3TlAD+Z4WtYvmQHdyjPhvxM2TBfouwQRvsY8Cvjbd2ihOStI+8mJNVErl+fe7ZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798728216;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:From:Subject:To:Cc:References:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=DjqGKSXeFkBO/nsksoE7djR4ZtF4oZvyUieRkZolj9k=;
+	b=bw8uGtO95XkHdINZkiHghkWnR6AxMwhhrtrVrGWOge4JQ5xz5SEVY1qXKgRGxxjuGiTj
+	 f7d4U0BlnReyk+CccSFJ9KBHwng1WU1aNI5Tk3oNDz8n/BbR9MJO1B7J7BynQUum3C9Qi
+	 OqmpIok1BwD6pEJngu1NzpLyM18twCPL3e76pCh7mJO6u/Rj/zuKEjGQD108NE1O/sNhU
+	 0Df1qh8a3h3WJOWDVobhbRk5twEuKomdRGXrnJDShyaDrb6dm61UQccSZhpDhCa1b6u4K
+	 stzbpjH7sq0VLDuqU2mNJnXySeYvjXX72d72b3eXYcCbw0RTrBvBBjxDf2cPilbIaww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HajN634K;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ftWmYGzD;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69D90606A31F;
-	Thu, 31 Dec 2026 14:36:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D22F7606A31F
+	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 14:43:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D22F7606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HajN634K
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D26431F000DA;
-	Thu, 31 Dec 2026 14:36:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798727768;
-	bh=D3pPjyAdJn/OYgl84wjS/eyuXRGXaSJOwGBP576ufFU=;
-	h=From:To:Cc:Subject:Date;
-	b=HajN634K8Z3ekF/CO8B5+iquc6fF2vEyUxb4UrbSS9eA/qO2AA8M9FyKYZf5dGrnG
-	 O1osAkebG3maR6aVEfnUcKVIUDhWnzspHKQ7E6mCQ1KYM69HKNjr4idz06HXLP3BrX
-	 c0omq7iV2fau/twGFMxu4eJBA3XhrH46DLkti8PTDdsHh9x9A7+L7GhbXUxpFHxAYT
-	 9XxlNiW6JZ24/t5WTRlhugN7SZsEg5jpL9lFngfS2E7UA5t/HomYwPVBcrM8dDWPa+
-	 tVyZFUQ2vkDpveEV4J6zZA9wv8utz9ck/hXQVx9Ull63iZphj6Zc537J4tJ/i01NtF
-	 jf+8kPY3ASrCg==
-From: Sasha Levin <sashal@kernel.org>
-To: Nathan Chancellor <nathan@kernel.org>,
-	Nicolas Schier <nsc@kernel.org>
-Cc: Andrii Nakryiko <andrii@kernel.org>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Petr Pavlu <petr.pavlu@suse.com>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	linux-kbuild@vger.kernel.org,
-	bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Sasha Levin <sashal@kernel.org>,
-	stable@vger.kernel.org
-Subject: [PATCH v2 1/2] kbuild: Regenerate module BTF when the link command changes
-Date: Thu, 31 Dec 2026 09:36:04 -0500
-Message-ID: <20261231143605.2207987-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ftWmYGzD
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BVD0Yh04015515;
+	Thu, 31 Dec 2026 14:43:12 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=DjqGKS
+	XeFkBO/nsksoE7djR4ZtF4oZvyUieRkZolj9k=; b=ftWmYGzDKN9SkEGy3JE2N/
+	/Bki6vpCbG7WngTwgsNBztLe0WjqSNqSxwZ8AnkY6cmCPu5lZIjW+4ayEcunFmYM
+	b0rzCuaLQC/hI0Xs+gyd071qLk2/QbDG5caCqtX2Cnzv4Zt1g7/xT6IbF7UfyNZ6
+	rla3XIQtQEFZep8j9IVDk5D+jtDNLQ5w2UqKLoGTc0UkgplaKJE+Q3JFpDKRvK3C
+	TQVdlMkzvd9cJdDi9bRNqn6pPpHZjQQLNdxR+9yLQ8Bp/GGpSxZU1NSYeHrSY9L4
+	i3xjup3W8Dp4gRSIzrEFHoy7QAe5YxDoNrcSQkrqT+E0G3UUKNq/eAc7duIVaJ5Q
+	==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jt40ea094-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 31 Dec 2026 14:43:11 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BVCnIWv2946882;
+	Thu, 31 Dec 2026 14:43:11 GMT
+Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jwqabg9j3-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Thu, 31 Dec 2026 14:43:11 +0000 (GMT)
+Received: from smtpav02.dal12v.mail.ibm.com (smtpav02.dal12v.mail.ibm.com [10.241.53.101])
+	by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BVEgEhs30540450
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Thu, 31 Dec 2026 14:42:14 GMT
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id B52E05805C;
+	Thu, 31 Dec 2026 14:43:09 +0000 (GMT)
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 69D7358051;
+	Thu, 31 Dec 2026 14:43:05 +0000 (GMT)
+Received: from [9.61.250.1] (unknown [9.61.250.1])
+	by smtpav02.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Thu, 31 Dec 2026 14:43:05 +0000 (GMT)
+Message-ID: <29400362-cbf3-4337-babc-61f4bec7375b@linux.ibm.com>
+Date: Thu, 31 Dec 2026 20:13:03 +0530
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,50 +85,60 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+From: tasmiya <tasmiya@linux.ibm.com>
+Subject: Re: [PATCH 0/1] powerpc: Fix usable-memory parsing for skipped LMBs
+To: Sourabh Jain <sourabhjain@linux.ibm.com>, linuxppc-dev@lists.ozlabs.org,
+        maddy@linux.ibm.com, mpe@ellerman.id.au, ritesh.list@gmail.com,
+        sshegde@linux.ibm.com
+Cc: npiggin@gmail.com, chleroy@kernel.org, shivangu@linux.ibm.com,
+        hbathini@linux.ibm.com, adityag@linux.ibm.com, venkat88@linux.ibm.com,
+        stable@vger.kernel.org, kexec@lists.infradead.org
+References: <20261230104923.929019-1-sourabhjain@linux.ibm.com>
+Content-Language: en-US
+In-Reply-To: <20261230104923.929019-1-sourabhjain@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMxMDA1NyBTYWx0ZWRfX2MtfYnO5MtOj
+ v6LSk2D1HTckIjhfu2S/SpmXRwCOpcKhLLEM/upbfNITDP6BSIi0txesAYQ+WUaVUbGYxSmMN0p
+ oJbz6iceHW2y/7dZ01Jd4USjFWpNKlM=
+X-Proofpoint-ORIG-GUID: KU5qF_DAfXfLP-qL_uX70nRizc_HzSTt
+X-Proofpoint-GUID: 4OthaV_JqyZBms2jbMVseb2Qxi9ai7k-
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMxMDA1NyBTYWx0ZWRfX0fj9t/oPrmn5
+ uVE+Au+D4l3Zsqka0t+aINOuVVMQq9rBxgCYGA4D54S6Jhw7TWMv032f2h+Mm7X8xCeNagOC5uU
+ UvFru+uE3fvXGoaokD4UR+PxhiFBf/iHnDHnZIaUyGIFJynDo6ruDT8kcNidiKauRRzjY1ZOaLa
+ dBq2nf5O8RAts/NCEZcerONIwXMkSAQl6sP4Z1rQgrOgW9IkMX2SAUcbRo7lkCuRomIDBEH/Qax
+ VlmwPhnvjtEj65ZZa42lnudspbkKKuIsNK+uVOSVRE5cOqkPGIB35vDkMIea/dJdu9lslmX70dh
+ Tc4JaHSrhbzYD91RIvzzYZkNy4dIc7OpTyy8W9msc5esbYW6YSeZI3/5veAi+QWSIb7l0jYUDbe
+ DcHD0wx9ahHfE4Lcjtl9vjyoxuYfV25+CTgmTSEFcwf6gq8tShaIyj962LhtgaYOLSVNVPzewzr
+ fyXwVWuZVr82NGWwrcA==
+X-Authority-Analysis: v=2.4 cv=bufZl0ai c=1 sm=1 tr=0 ts=6b366a00 cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=VnNF1IyMAAAA:8
+ a=N3Qt71MpFtiJLhKNUQEA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-31_04,2026-12-30_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 clxscore=1011 suspectscore=0 lowpriorityscore=0 adultscore=0
+ bulkscore=0 malwarescore=0 impostorscore=0 phishscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612310057
 
-A module is relinked when one of its prerequisites is newer or when the
-link command has changed. BTF generation follows the link, but it only
-looks for newer prerequisites. A relink that happens just because the
-command changed leaves the module without its .BTF section:
+Greetings,
 
-  $ make V=2 modules
-  $ make V=2 modules LDFLAGS_MODULE=--no-warn-rwx-segments
-    LD [M]  lib/tests/lineinfo_kunit_test.ko - due to command line change
+With the provided fix the issue is not reproducible.
 
-An external module loses .BTF and .BTF.base in the same way, also when
-a configuration option changes nothing but the link command. The build
-does not report this, and the module then loads without its BTF.
+I have tested the issue on my KVM guest with coldplug/Hotplug/Hot-unplug 
+of different dimm sizes (512MB, 1GB and 2GB) and also with different 
+crashkernel sizes (512M and 1024M), No issues found.
 
-Use the condition of if_changed for the BTF step as well. An unchanged
-rebuild still runs neither step, and a newer vmlinux still regenerates
-the BTF of in-tree modules.
 
-Fixes: 5f9ae91f7c0d ("kbuild: Build kernel module BTFs if BTF is enabled and pahole supports it")
-Cc: stable@vger.kernel.org
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
-v2: no change. Patch 2 is new.
-v1: https://lore.kernel.org/all/20261227010906.3143020-1-sashal@kernel.org/
+Tested-by: Tasmiya Nalatwad <tasmiya@linux.ibm.com>
 
- scripts/Makefile.modfinal | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/scripts/Makefile.modfinal b/scripts/Makefile.modfinal
-index 458b56620ce70..e1692fe94c175 100644
---- a/scripts/Makefile.modfinal
-+++ b/scripts/Makefile.modfinal
-@@ -120,7 +120,7 @@ endif
- %.ko: %.o %.mod.o .module-common.o $(objtree)/scripts/module.lds $(and $(CONFIG_DEBUG_INFO_BTF_MODULES),$(KBUILD_BUILTIN),$(objtree)/vmlinux) $(and $(CONFIG_KALLSYMS_LINEINFO_MODULES),$(objtree)/scripts/gen_lineinfo $(srctree)/scripts/gen-mod-lineinfo.sh) FORCE
- 	+$(call if_changed,ld_ko_o)
- ifdef CONFIG_DEBUG_INFO_BTF_MODULES
--	+$(if $(newer-prereqs),$(call cmd,btf_ko))
-+	+$(if $(call if-changed-cond,ld_ko_o),$(call cmd,btf_ko))
- endif
- 	+$(call cmd,check_tracepoint)
- 
-
-base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
--- 
-2.53.0
-
+Thank you,
+Tasmiya
