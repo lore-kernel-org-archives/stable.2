@@ -1,81 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798728216;
-	b=StQSjFeGqKKF7TvUeOq7zngBim3ctotIPCV/57v9z6wYJscefEHDsDuA+jRrH7TtyCXb
-	 rYXY+6ordNcIsXIqLe/KNCd23io2iBHDGa1aQb7ENvhbPVR+4htKiiitVzHQjFx98+vbr
-	 ss0Iqz7eSyUjemuol9EcQp+gI5MsCHWCOq1MhV03hw94YWB2eaG5ZYvEIWCA2KzcZUiCh
-	 1VN15eEgGiOsYhG5E/Tu5iuIp/7DmQcE/qWOVbFyeIv4ZHGKxM6jy2+Xg9SXz0+F2wCTl
-	 4T3826NmNJ06KH61tXW+Prem7dpHKGNb1CErij0c6InHF+4eYDKnFlCzQwkKGaCC5OA==
+	t=1798728748;
+	b=43jMm5Gd9Wmxjm0tDS8bOBQlFquuzwH+3eZGpgw84+zbJ05a+yh6FcB9GYMJpempEpB2
+	 1U4aduPp7YnOzoX7c0b7gVgK5x5/dlUpE32gKYdFDeV68QBcgwLWBsc5G8RqeI80KuQ2q
+	 YVsT+e045FFKuTs+RRSp7KGP3PTpH+NMHUwyPQHENd09qobpEeaB5gEC2dp4xaLoKQp1b
+	 epQ3p5lKarze0g8MIk7LBynHt19WY6nzhWBCWxSpU6R3SbYMMr7Fesrjot3rigN9j08ID
+	 u9GQP6hSAH4O2vu2g0iSQu1qRSXJjMzTy2DjwLB9S0G1yBACS3Svbrhc1q4IbBryUsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798728216;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:From:Subject:To:Cc:References:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=DjqGKSXeFkBO/nsksoE7djR4ZtF4oZvyUieRkZolj9k=;
-	b=bw8uGtO95XkHdINZkiHghkWnR6AxMwhhrtrVrGWOge4JQ5xz5SEVY1qXKgRGxxjuGiTj
-	 f7d4U0BlnReyk+CccSFJ9KBHwng1WU1aNI5Tk3oNDz8n/BbR9MJO1B7J7BynQUum3C9Qi
-	 OqmpIok1BwD6pEJngu1NzpLyM18twCPL3e76pCh7mJO6u/Rj/zuKEjGQD108NE1O/sNhU
-	 0Df1qh8a3h3WJOWDVobhbRk5twEuKomdRGXrnJDShyaDrb6dm61UQccSZhpDhCa1b6u4K
-	 stzbpjH7sq0VLDuqU2mNJnXySeYvjXX72d72b3eXYcCbw0RTrBvBBjxDf2cPilbIaww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798728748;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=B17e+zEJBlZzoF3kAM+itXKLBr7Y/ZZSVwGWhD/8IL4=;
+	b=ZvAlu0WeLTDqKD5TdxcJuifT28z+eHTVWtyNqqdh2aGRqEXAnMxMldDtAY9udG/YUpVn
+	 Sdo5kZAaMG3d1M1rwkBWOvcn7eQWGj3SdfZbFUFfcZXM/h7VANS5bkwtwiJ0Ky+EVxTz/
+	 2WTwZLEHPjsNVqKeSQ0ORcmxWeN/rex+fTK/uNFu22K4h1p44Jwgq+1QwzLvz0LsYrQUS
+	 neHKH6Mfy57yiLABHtlXDrkTwWfhV83VWOPiUCyXSBBBabu+nHuqTHvwj2qaM5dxdVyqY
+	 mZ+3BnL1o9rzClvwvDRtEvrqxS7J+vk6D2rI8YoDx7+REh9FZCjGo61CtYm4S892yEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ftWmYGzD;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=wb4slkruhzajraxt7ghztvx4ni.protonmail2 header.b=hnc9hihS;
+	arc=none smtp.remote-ip=185.70.43.19
+Received: from mail-4319.protonmail.ch (mail-4319.protonmail.ch [185.70.43.19])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D22F7606A31F
-	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 14:43:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D22F7606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BFF7606A683;
+	Thu, 31 Dec 2026 14:52:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BFF7606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ftWmYGzD
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BVD0Yh04015515;
-	Thu, 31 Dec 2026 14:43:12 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=DjqGKS
-	XeFkBO/nsksoE7djR4ZtF4oZvyUieRkZolj9k=; b=ftWmYGzDKN9SkEGy3JE2N/
-	/Bki6vpCbG7WngTwgsNBztLe0WjqSNqSxwZ8AnkY6cmCPu5lZIjW+4ayEcunFmYM
-	b0rzCuaLQC/hI0Xs+gyd071qLk2/QbDG5caCqtX2Cnzv4Zt1g7/xT6IbF7UfyNZ6
-	rla3XIQtQEFZep8j9IVDk5D+jtDNLQ5w2UqKLoGTc0UkgplaKJE+Q3JFpDKRvK3C
-	TQVdlMkzvd9cJdDi9bRNqn6pPpHZjQQLNdxR+9yLQ8Bp/GGpSxZU1NSYeHrSY9L4
-	i3xjup3W8Dp4gRSIzrEFHoy7QAe5YxDoNrcSQkrqT+E0G3UUKNq/eAc7duIVaJ5Q
-	==
-Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jt40ea094-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 31 Dec 2026 14:43:11 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BVCnIWv2946882;
-	Thu, 31 Dec 2026 14:43:11 GMT
-Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jwqabg9j3-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 31 Dec 2026 14:43:11 +0000 (GMT)
-Received: from smtpav02.dal12v.mail.ibm.com (smtpav02.dal12v.mail.ibm.com [10.241.53.101])
-	by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BVEgEhs30540450
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 31 Dec 2026 14:42:14 GMT
-Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id B52E05805C;
-	Thu, 31 Dec 2026 14:43:09 +0000 (GMT)
-Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 69D7358051;
-	Thu, 31 Dec 2026 14:43:05 +0000 (GMT)
-Received: from [9.61.250.1] (unknown [9.61.250.1])
-	by smtpav02.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Thu, 31 Dec 2026 14:43:05 +0000 (GMT)
-Message-ID: <29400362-cbf3-4337-babc-61f4bec7375b@linux.ibm.com>
-Date: Thu, 31 Dec 2026 20:13:03 +0530
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=wb4slkruhzajraxt7ghztvx4ni.protonmail2 header.b=hnc9hihS
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=wb4slkruhzajraxt7ghztvx4ni.protonmail2; t=1798728745;
+	x=1798987945; bh=B17e+zEJBlZzoF3kAM+itXKLBr7Y/ZZSVwGWhD/8IL4=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=hnc9hihSb+kfq24WQ1VuFVkdF14GVWzAs/IttPo2WLona4YOWq9yubPC7CWYnnR2p
+	 C2FjLNDffrUBBcSNLTQe++qG9jd8QyHD8pzIfSFjsECtpNra1FtD4+MV54HlqoKhn4
+	 9qeQ2AG1X4f6TZ+5LeqjR65KL337SU2+B1nHY6y6dzAP35s1ARothvS07+x8O5k3+H
+	 y1e7KICehCYFqzAfTLfqxtkadf/zuyVFo266+SchV0bpLVP20kgQBFakzyseVQHbPG
+	 9yMPvFsGHWpeM6LEckw1wrNZYkv+vxFe6OKVNurK9OX8KFGgiHmpzMmUfLsNC61kwW
+	 sgsSRXuzAiJJg==
+Date: Thu, 31 Dec 2026 14:52:18 +0000
+To: Ivan Bush <zzallirog@gmail.com>
+From: 24bit192khz <24bit192khz@proton.me>
+Cc: Yu Kuai <yukuai@fygo.io>, Jens Axboe <axboe@kernel.dk>, Tejun Heo <tj@kernel.org>, Josef Bacik <josef@bacik.io>, Zheng Qixing <zhengqixing@huawei.com>, linux-block@vger.kernel.org, cgroups@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v2] block, bfq: fix null pointer dereference in bfq_end_wr_async()
+Message-ID: <f31293bc-1909-4b8f-b29b-c10e6a2c247a@proton.me>
+In-Reply-To: <20261223-bfq-end-wr-null-v2-1-4f490fb279d6@gmail.com>
+References: <20261223-bfq-end-wr-null-v2-1-4f490fb279d6@gmail.com>
+Feedback-ID: 209992423:user:proton
+X-Pm-Message-ID: 4094f222a04d38add7832be68052f07fc6d192b3
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -85,60 +64,54 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: tasmiya <tasmiya@linux.ibm.com>
-Subject: Re: [PATCH 0/1] powerpc: Fix usable-memory parsing for skipped LMBs
-To: Sourabh Jain <sourabhjain@linux.ibm.com>, linuxppc-dev@lists.ozlabs.org,
-        maddy@linux.ibm.com, mpe@ellerman.id.au, ritesh.list@gmail.com,
-        sshegde@linux.ibm.com
-Cc: npiggin@gmail.com, chleroy@kernel.org, shivangu@linux.ibm.com,
-        hbathini@linux.ibm.com, adityag@linux.ibm.com, venkat88@linux.ibm.com,
-        stable@vger.kernel.org, kexec@lists.infradead.org
-References: <20261230104923.929019-1-sourabhjain@linux.ibm.com>
-Content-Language: en-US
-In-Reply-To: <20261230104923.929019-1-sourabhjain@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMxMDA1NyBTYWx0ZWRfX2MtfYnO5MtOj
- v6LSk2D1HTckIjhfu2S/SpmXRwCOpcKhLLEM/upbfNITDP6BSIi0txesAYQ+WUaVUbGYxSmMN0p
- oJbz6iceHW2y/7dZ01Jd4USjFWpNKlM=
-X-Proofpoint-ORIG-GUID: KU5qF_DAfXfLP-qL_uX70nRizc_HzSTt
-X-Proofpoint-GUID: 4OthaV_JqyZBms2jbMVseb2Qxi9ai7k-
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMxMDA1NyBTYWx0ZWRfX0fj9t/oPrmn5
- uVE+Au+D4l3Zsqka0t+aINOuVVMQq9rBxgCYGA4D54S6Jhw7TWMv032f2h+Mm7X8xCeNagOC5uU
- UvFru+uE3fvXGoaokD4UR+PxhiFBf/iHnDHnZIaUyGIFJynDo6ruDT8kcNidiKauRRzjY1ZOaLa
- dBq2nf5O8RAts/NCEZcerONIwXMkSAQl6sP4Z1rQgrOgW9IkMX2SAUcbRo7lkCuRomIDBEH/Qax
- VlmwPhnvjtEj65ZZa42lnudspbkKKuIsNK+uVOSVRE5cOqkPGIB35vDkMIea/dJdu9lslmX70dh
- Tc4JaHSrhbzYD91RIvzzYZkNy4dIc7OpTyy8W9msc5esbYW6YSeZI3/5veAi+QWSIb7l0jYUDbe
- DcHD0wx9ahHfE4Lcjtl9vjyoxuYfV25+CTgmTSEFcwf6gq8tShaIyj962LhtgaYOLSVNVPzewzr
- fyXwVWuZVr82NGWwrcA==
-X-Authority-Analysis: v=2.4 cv=bufZl0ai c=1 sm=1 tr=0 ts=6b366a00 cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=VnNF1IyMAAAA:8
- a=N3Qt71MpFtiJLhKNUQEA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-31_04,2026-12-30_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 clxscore=1011 suspectscore=0 lowpriorityscore=0 adultscore=0
- bulkscore=0 malwarescore=0 impostorscore=0 phishscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612310057
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Greetings,
+On Wed, 23 Dec 2026 10:26:40 +0200, Ivan Bush wrote:
+> Writing 0 to the low_latency attribute of bfq oopses if the queue was
+> switched to bfq while a removed cgroup had bios in flight, and these
+> bios are still not done:
 
-With the provided fix the issue is not reproducible.
+This happened to me on a real server, without trying to trigger it, so
+it is not only a theoretical case. The server runs Proxmox VE with
+kernel 7.0.14-36-pve, which carries a backport of 5e9220389920, and many
+containers. I switched a busy disk from mq-deadline to bfq and wrote 0
+to low_latency right after that:
 
-I have tested the issue on my KVM guest with coldplug/Hotplug/Hot-unplug 
-of different dimm sizes (512MB, 1GB and 2GB) and also with different 
-crashkernel sizes (512M and 1024M), No issues found.
+  CR2: 0000000000000160
+  Call Trace:
+   <TASK>
+   bfq_end_wr_async+0x41/0x80 [bfq]
+   bfq_low_latency_store+0x1a9/0x1c0 [bfq]
+   elv_attr_store+0x85/0xa0
+   sysfs_kf_write+0x72/0x90
+   kernfs_fop_write_iter+0x153/0x200
+   vfs_write+0x274/0x490
+   ksys_write+0x6f/0xf0
 
+It was not the disk with the root file system, but the whole machine
+still hung and had to be reset.
 
-Tested-by: Tasmiya Nalatwad <tasmiya@linux.ibm.com>
+I then reproduced it in a QEMU guest (2 CPUs, null_blk) in a slightly
+different way: a task in the child cgroup submits O_DIRECT AIO reads
+that the io.max of the parent holds back, and moves to the root cgroup.
+The child cgroup is removed, the disk is switched to bfq and 0 is
+written to low_latency.
 
+ - 7.0.14-37-pve: oopses, same trace as on the server
+ - 7.4 without the patch: oopses in 2 boots out of 2
+ - 7.4 with the patch: 3 boots with 3 rounds each pass, no warnings with
+   PROVE_LOCKING and DEBUG_ATOMIC_SLEEP, all held back reads complete
+ - control, the cgroup is not removed: 3 rounds pass on 7.0.14-37-pve
+   and on 7.4 without the patch
 
-Thank you,
-Tasmiya
+So the patch fixes it for me. I can send the reproducer (one small C
+file that runs as init of the guest) if it is useful, for example for
+blktests.
+
+I write under a nickname, so I leave out a Tested-by tag. An AI
+assistant helped with the test and with this mail.
+
+Thanks for the fix,
+24bit
+
