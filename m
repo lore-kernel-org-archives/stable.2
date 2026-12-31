@@ -1,91 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798749088;
-	b=o/vR0nx56AN7O0F9fkyGwEdFORU216udQ+aAXPpmvhelcBO36Fqr5jpwW0ZdLCKw837H
-	 kGMfeD6gvnTXGSRq0aigz3aXBype3PEygImQQubU/xXBd7PX60sZlYS0LGBFSZKSxt0uy
-	 ZJZ4Ah32aIlQZdALi3X9ZAj4rpdGgKGoenKGf85FMmU9MgtW9SiWpBghriFKyS4PZtZCM
-	 knbZ7MFo5s/6B8t7MuGLXdNhFzwT/JgAuJRjBZR15nAYTjfnIY0rL36olerHmbT7heO0R
-	 pGV1kX7TFwUISOHQrmRhnh0PASNqmNtOLEm3tXbEctop7FTPC6CZV0DzaGnI0s7V8Mg==
+	t=1798749093;
+	b=aI5IIR8f5R7b6WYN6mw34/8YNuvSxR4rG+awZhbys0u60zyXKrQqcmyQxMtIzifrkXwA
+	 Z2tqXsYppE4oPmCU+4yfPwcxGNFP2ZYjwsZP3y4I5EEyCwnjbrmxlqb42AT9K9pEMoDy/
+	 G9M8NVjggX43hPOzgKyLGjuuqsYyGoy1GHbnec7L1ThM3Qc7OaU7cvq/w0f/ivdia/15/
+	 aghx6sw4tdAzqkjNlAsJY38xRpP6zyipiM5VfTw8zXhHYSGdLmj26U42yBVcsJ6W8pf//
+	 /ok3QjdrcpxfDL2I2hAwk9XPaa3eXfgHlV+Dnqon2uooPJbsVtrwK/PXH3GkDnbizoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798749088;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798749093;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=tscOoJl7+wJaz8U4Dlqt2MCEB5eZI/X5BKK0e5g34Uw=;
-	b=3CadzGcsltMaab8PSqMOgoaO1XXP3q3DYomYwbu3C8/OCw00xRuRL4VBVyvZ49oLfYvS
-	 3zjMrub3VPTl/QcjsfZpFnt3a8Ai5hEDRbJePOD+874OwBGQjW11u6x4R+Y/2xEteoRTI
-	 Kp/wZBrwpz3vm0LgexbjRbbERn9LtBDtffKW/mvEGIKPSyWKUqzUCs5aRNKthPB+2W89/
-	 lnfdDG0JS5FiPAgx8jO9aQXEQQZ173wD4EMNb4UtrNKdBFPlBDXiJM9w+qPsd6xFqaZGj
-	 sfDnZ3k3DqKEhXAGIByeM2m/Wt65v6tX0eUv6dKgKRqbXEoT/OA/1sLC5kqwX/KmsNw==
+	bh=Vn/gvZrO317QU3m/vBdE/V71kLrEv9CYVxS6e6r6bD0=;
+	b=VxRKufdvlXTAT7xaFlbu4wkNoQVjSrtYBA7mTmdWOUawnCrimYL3WBOgChuIcsLXb3Cz
+	 JhBjV5NthUUy2RC9rOJpoagUa/aVjAsoTHWOH3Yq01f0gLgSyNrmSCw0UZoyLpE9iwU7b
+	 TipPdTOdiswRBHbraIb36sFpDzxjVv0lWH7nu6ifbIl9I5XuA6jkdCaKA1YaPwQpokNeu
+	 yhcUTOZiir/Mr58usEp2XA8Vs7Ms8RGDbQiQXwt45Zp9oKK3p+hYXQCpjc/5DpTvzUaFF
+	 Zy2ubdt35zAD91pDP5Usl1FAHNuq2JQsEPsGgp7e8l4Rb0u943cqCdAIb1WfTT0q9RA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y5nDqlFj;
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zDCfUa5J;
+	arc=none smtp.remote-ip=74.125.82.42
+Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21C07606A684
-	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 20:31:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21C07606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78AED606A31F
+	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 20:31:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78AED606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y5nDqlFj
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38ab58f2d41so19531657eec.0
-        for <stable@vger.kernel.org>; Thu, 31 Dec 2026 12:31:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zDCfUa5J
+Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-15ea896ddc8so10057752c88.0
+        for <stable@vger.kernel.org>; Thu, 31 Dec 2026 12:31:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798749087; x=1799353887; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798749093; x=1799353893; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tscOoJl7+wJaz8U4Dlqt2MCEB5eZI/X5BKK0e5g34Uw=;
-        b=Y5nDqlFjr9XpOsDA1c1J9xAmYRWSXL9PnUwAGkGoJJJmM21jlJfSj4FChMjBcdqbhO
-         iAZ5moNNdERTYb+zzkOV68M+/DqEZJNh2/sOdQ5oOVC9M24OE8nPmltQziec0utr8qZ5
-         HYPqIYzgQZZPl2i1aLQh0ELQQ5hHTZjNfoCEZUU7C7dm7ybb2tQyO98/W39nKcQmw09J
-         XJtChDFQHpo94noGixzdr3ByctgFyv7WSO4/GrAhoF5OvIK+B49xmnfF+dovaDfsl52l
-         f2eGR8ZgWnvFno3s7tmbOFqj9oI1ocydeWShQmoG5NfSKO1qGNdAcIcdvecJIRV6FKpv
-         xOJA==
+        bh=Vn/gvZrO317QU3m/vBdE/V71kLrEv9CYVxS6e6r6bD0=;
+        b=zDCfUa5JnXMOMthb4DKdo0BVhG4GFW0VC0qdYhYiS6l+wV3yeT+lsY/6u1P0q3pJpp
+         8jsp1JkqQT27h/4i2C/WxqvrENxvpQlL82EK2ZTDw23wn196+GeZ/60eAyGDyAf9dtGQ
+         Xvl6EzsJMOi0yUanUeHk8PWM8xojC49tlCOd77H7oY8BGWA5hgbzzehtjEIubpPXyPY8
+         MSdK1UaRJRwfxXy3fu0yLCsc+va8eXbS4ehARMptNt2RvV8lk8YeOuP/lycc4m/8Ah4l
+         o0QSfS4Kk3iSIk1cVf0npGIE8IYpZY52hcAGMiTMnbByfjSkgi16UKn4efchfceZDTKu
+         OqZA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798749087; x=1799353887;
+        d=1e100.net; s=20260707; t=1798749093; x=1799353893;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=tscOoJl7+wJaz8U4Dlqt2MCEB5eZI/X5BKK0e5g34Uw=;
-        b=LKgb5gNTKv4IQqASEaAe3Ar7DvrRPVfoQ2CJhySk2HQaV3Bk3dtwPy3m7tSdpWvyRc
-         0T9yugpCgGMlO+xphalxICs7Cf+prHaA45YKhyNMAVfcw572z977bkeh7OrsHysohb+0
-         WTnsOK9t4XhlUgP6H4GN5T57jegARsGoocSWRduXkbW7XyzsVZl41h/bH+cN/VOxvpXF
-         4CpXxDwf9BaSETc1r1AdJzHO65qRFdL95KJUZjfAY8+ONK3i4UbxvyXyIC24dlMujSVp
-         yXeIPvJBe8lN+HaxY+KRV/W6crh0bJmleAZbYcfMU9eXpeMfsYbHINW5mbM2foe3Rs7N
-         VaaA==
-X-Forwarded-Encrypted: i=1; AL+hErG2lVLaMqYuHGzfxheGAvJWDX5iqkq+IT8moyVHv1DlPz1PkSemrRymRdwdHxt6FsTZo2T1dWo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFOHZxJN0fiAsC/WkEgMgV44eWbSkbbNv6HywjoP9wh/hwOUskK
-	s1jU6F7M2LPtYEnoGNCH7qwdIUMPjRE4A56BXvjrzyiQvZov5Wikq0q0
-X-Gm-Gg: AZFdTZdcl5P3mwAPAc8TgmIlWIMObJ0uzZTJJKEn9YzN+sSYKGEZy4ict5X4+1DIMji
-	ln8oUJMYegS7ZlXaUOeDw6dLJv1a0mazRilv7nCwx48AJIMyHSvEIi3kAQmdCDfu3BM2M6ikNYN
-	fYZVECuzFq9nuEDSdobojWLPl06xWjGc6QYcwYZTma0J99WwFUK6ebKwaenL3v/QuG72dJ1eDmK
-	qIw3JOQN1rqkQjrerVbfjigh6CKggkR7tT7MJw/q67sanpSris8ItLk1tR+sjkJv7mIasmg3StK
-	UU0kP2eQX+1vcBZ2BDEf4AH6y2ah0tZRd7A8XVzcGTQDOXRcCGTURn9+J3e5EfKf6o/6BZgdUL8
-	O8wGIGac4hiGfmukVaLxWSO0PJQbeZSs+CTBmhReSjEgmBeLaWavd85WMLZ4iJQeVcFoEmdXJ10
-	Us2B2z4mZNlh6e0kE18zI6LP8sGVzTspObdautOOfp+2js6uq4U8UNW+DSNNN/A2gIdr+v4AefW
-	NvSyJie1GDMDc/cs4X2kQGgXkHRFsG6UFsb5jx0Q613RwotDaCxN9DgdzMUh0SvGNICLD1B3ly+
-	0aPcsPsztOaRxVTutAOZDfEbF0LyefPOgn7g
-X-Received: by 2002:a05:7301:2f98:b0:36a:15cb:30bf with SMTP id 5a478bee46e88-38b278cfbf5mr43477420eec.13.1798749087292;
-        Thu, 31 Dec 2026 12:31:27 -0800 (PST)
+        bh=Vn/gvZrO317QU3m/vBdE/V71kLrEv9CYVxS6e6r6bD0=;
+        b=ifwyqUZsYOaUpG7F8yyRyATAeQtjPKBYCS4supasP/QjO9VS3SSiV6xAXAPIEZogiv
+         8kww7WSfVnrJfguNRUFImb5OXejcC0ju63/X7rMSQPUv8/NlF+4untl/uObBl1yOxMwr
+         zHIE/GiKORC9aGmEAPPlhKo0pWapRoJvaGP5CcEjVf9ITpmJWo0Y+Sc5RdsT7dM0QEPy
+         ngrLXXGy7PQQRx/5UBLicU3KjkboONPZGkt/iZYxOthzEZpGPx3NHWS3zq/lJ8b985D/
+         2iMgAPYPl8zSXEKohq0ZEr6Mu2BSRttVvacR0GhcaHY/HHAkOEK2kiV5qTx+FVEzT1ii
+         6sNQ==
+X-Forwarded-Encrypted: i=1; AL+hErEflhBJS2CjIE2W0UIarRz4suWmwVNPkyqiG7IGcUg1G9/2p3r3ojg2xyadaK2Z17Upc6qdZRM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHOnrr14gLHTf4Ab30cZOdDQ9k3zLKZ8UGcDWUb/qileNmfWoLw
+	rUho9IiKZUDmrU7Y/h5msCWXc/kqhntbKpvIN4I5sIg6veVkyOHgzElv
+X-Gm-Gg: AZFdTZcGI+HcAzvQkphA9LtdAMiSmyheaZSRX3xj5Ew9lXJfQR+zjTgE6W2i0pmUH7m
+	I2qXrMqOg8iVhYp0gt8d3o+NBffYYeL4DTB3lCG0WeFfIm1Lflsx5T7rRwsY7RqiP4nkl3Pldn9
+	vm6ikBEHdM4V56pIOGlH0hzAAvguVNwVJ31XOrQBmScN03N18Q3bqhU5Y1Zlc3kq0ew7g/7jT5y
+	fEd9dXZT3uH/Cv1vQF/PwPPGTKI9s6QEiaTNYEDVl0cOax2BI32hIwqYc+2eXdpYK2LT3SO1nqR
+	LFOQgG4DsVlPSwUroCwVRwN6nwvL2+hBiN3z3Xjk8UYxgWCagdgkn6hSoRhtMGdrWCMLQhlPMph
+	S+bH4zVMAZZH1IOqx+7jRGg2gYFKrDVGa7wuY9/OHCZrNLSeQ0eLS9H/G1UUOM1LkMK5n+fUOus
+	XMsOcd7b1gK7zd0pH6zbW1LST8v4Jp2e42aYmyd/Nrf3d6c6Z6mkmHt4uMMS0OCuPwTwV/LkqU6
+	zNz4yj42MuhiKudk+7M7QOkHKhvd5KA3n95+0dmtmF5zZqungm9L1YE8jg88+rCZW/EPWzbwhO2
+	hkb4ZGQ+i+9OVrhWpW3wpQd7D61kUlZx2MQ=
+X-Received: by 2002:a05:701a:8144:20b0:1b5:4401:9d69 with SMTP id a92af1059eb24-1c9b874dbe0mr26617756c88.25.1798749092616;
+        Thu, 31 Dec 2026 12:31:32 -0800 (PST)
 Received: from dell ([82.117.226.23])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38ab4b131c0sm118949161eec.4.2026.12.31.12.31.25
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb472absm122351752c88.8.2026.12.31.12.31.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 12:31:27 -0800 (PST)
+        Thu, 31 Dec 2026 12:31:32 -0800 (PST)
 From: Yuansheng Yang <0xbeac@gmail.com>
-To: Bodo Stroesser <bostroesser@gmail.com>,
-	"Martin K. Petersen" <mkp@kernel.org>
-Cc: linux-scsi@vger.kernel.org,
-	target-devel@vger.kernel.org,
+To: Corey Minyard <corey@minyard.net>
+Cc: openipmi-developer@lists.sourceforge.net,
 	stable@vger.kernel.org
-Subject: [PATCH] scsi: target: tcmu: hold a reference while on timedout list
-Date: Fri,  1 Jan 2027 04:31:22 +0800
-Message-ID: <20261231203122.3228400-1-0xbeac@gmail.com>
+Subject: [PATCH] ipmi: ssif_bmc: stop I2C slave before cancelling timer
+Date: Fri,  1 Jan 2027 04:31:28 +0800
+Message-ID: <20261231203128.3228524-1-0xbeac@gmail.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -98,44 +96,35 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-check_timedout_devices() removes a device from timed_out_udevs and drops
-the list lock before taking udev->cmdr_lock.  A concurrent
-tcmu_dev_kref_release() can see an empty timedout_entry and free udev
-before check_timedout_devices() locks cmdr_lock.
+ssif_bmc_remove() calls timer_delete_sync() before i2c_slave_unregister().
+A concurrent I2C STOP callback can re-arm response_timer through
+handle_request() after the delete, so the timer fires after ssif_bmc_ctx
+is freed.  Also, the timer may never have been initialized if no request
+arrived.
 
-Take a reference when adding udev to the timedout list and drop it after
-check_timedout_devices() is done with the device.
+Unregister the I2C slave first, then shut down the timer if it was
+initialized.
 
-Fixes: 488ebe4c355f ("tcmu: move expired command completion to unmap thread")
+Fixes: 7fc3e2546cf3 ("ipmi: ssif_bmc: cancel response timer on remove")
 Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
 ---
- drivers/target/target_core_user.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ drivers/char/ipmi/ssif_bmc.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/target/target_core_user.c b/drivers/target/target_core_user.c
-index 481b16f..71f0fdc 100644
---- a/drivers/target/target_core_user.c
-+++ b/drivers/target/target_core_user.c
-@@ -1554,8 +1554,10 @@ static void tcmu_check_expired_queue_cmd(struct tcmu_cmd *cmd)
- static void tcmu_device_timedout(struct tcmu_dev *udev)
+diff --git a/drivers/char/ipmi/ssif_bmc.c b/drivers/char/ipmi/ssif_bmc.c
+index 83037fb..c77601d 100644
+--- a/drivers/char/ipmi/ssif_bmc.c
++++ b/drivers/char/ipmi/ssif_bmc.c
+@@ -873,8 +873,9 @@ static void ssif_bmc_remove(struct i2c_client *client)
  {
- 	spin_lock(&timed_out_udevs_lock);
--	if (list_empty(&udev->timedout_entry))
-+	if (list_empty(&udev->timedout_entry)) {
-+		kref_get(&udev->kref);
- 		list_add_tail(&udev->timedout_entry, &timed_out_udevs);
-+	}
- 	spin_unlock(&timed_out_udevs_lock);
+ 	struct ssif_bmc_ctx *ssif_bmc = i2c_get_clientdata(client);
  
- 	schedule_delayed_work(&tcmu_unmap_work, 0);
-@@ -3312,6 +3314,8 @@ static void check_timedout_devices(void)
- 
- 		mutex_unlock(&udev->cmdr_lock);
- 
-+		kref_put(&udev->kref, tcmu_dev_kref_release);
-+
- 		spin_lock_bh(&timed_out_udevs_lock);
- 	}
+-	timer_delete_sync(&ssif_bmc->response_timer);
+ 	i2c_slave_unregister(client);
++	if (ssif_bmc->response_timer_inited)
++		timer_shutdown_sync(&ssif_bmc->response_timer);
+ 	misc_deregister(&ssif_bmc->miscdev);
+ }
  
 base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
 -- 
