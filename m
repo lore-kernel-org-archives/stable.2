@@ -1,96 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.215
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798692459;
-	b=JEko1NuNAxsF2vOo5rG3jRjCH6A28meSzsFrIdaqrbk1CSmEAS2ViGxPyJrH/Y/qRTAd
-	 hi0YERuGdqMFhb+8htSKx/2dOkUe4f4FJTJE+ywxGSFGgncdLNB/IaPf51VDhqG0uza2e
-	 E4o4BzIey0hmG839P7b46qDBsJWk9F6liR/Bb9TJ+e0UCDyWKrmFPART2d1tJpNV1pBC7
-	 E3nwZCXD1FKHBpuil+nQBivfZqb4d7fYZzQ1ZkCwoybBsoC2wula4an433ruWCd5arjd4
-	 IgIsJiy6iJob96e62WP4qWgJUdqULvA9qTd47MOO2Vh47b+Je3vb2/Pz52ZcYbf22Gw==
+	t=1798692535;
+	b=yapppvIoLAacZc3MWtgRzD9LihtbXpnvHDFbj6s4p7Nysy0f2vE5xJFH1v8pFt5rGL79
+	 zwEfiCvYMNqdtJy2kn+Wtsj8JsfgKFv86YE20lnC9WNQlxrVURWWCtEmTfuykg6pf5p9O
+	 nVprluwZS1tZM0WXIEXkEFIJKNt7Abgi6ngmSGEJ7/iOj2taAlUPPhMNDHyC449xwD4JO
+	 7SlbXuAi8kbOXQQU8LGzbf56ulouSjoeUY5k9In91fyWDPcAuJ0JqvdS2/I3k0M2kxWF+
+	 XNLqT9npPI4fNSwp0oCyp36zith1/bh8exApAyUj/3I0kmQ2A3hZCa2GIXBkfvyWKtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798692459;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798692535;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=gWlCqZ+L28NGNMziV4MIM8fBtI3RP0kL46HRHK+hEeo=;
-	b=Q+Ij4YqaXTTNKhH7z3g3DAe1IQd9ibJTpFaxeHP04Cl/AO4z8TiD5bLwv9ySByuyTW8Q
-	 nSx7NlaH2s2lbVivM2JqhGqRm5ub18Rr+JtAtIRHBjtMWfb7qJdxFYKHxJUr4CoxOu7WX
-	 vxFx6L0Nnx2kPTkuZUbnD7To+KtVqAWiw8pUa424ixogrsLJ8Atf3y68qlQI4U85Q8PxI
-	 wwtAs/6NyK4gTZu7cKncaY95EBJw+3bj5RUqnV89dvvzQuFaJH9DlG3ow857FRfqmTm7n
-	 Nbh7xOWe67sip5Rr3gOcoscu/7IXMCnCSmHL4t2vfO4nR0ZTzDumoi6OkdXCcaVEADw==
+	bh=RFfKN1l3D6cn8vJ+BLSkaas2WdZE8p/aJ39ZdXttQfc=;
+	b=iixGBtW89QDI8T8AZUWTY29BbcfKxLkzoxRUzYgXWSq9DYcY1+ql2wBTbxrUmQD7xzTf
+	 +v558YZPvCiJ/Ni1SJ9h2rhZjqH2cPlazhXOopFbKtP9EKeMQEsjuZnCOK2GIFQmJRXNv
+	 klzFm6qLLB5xNM8Q+LoQ+nqHWJiZK45O9EAKIh3Ow8YbdgPGpZeqHbz1/p2Ffu9fUPTpE
+	 rjehgdQWELLGQ79TmD3SQ9W9BNheEpTKCM15v+JGiY1K9iVXCvdD3xaJanDZLYZk1oW9f
+	 UzKb7NOwZpGq+5wIcHExgp4GqBdu1rSbOsgwYpXb6/Q1CFSuItU9fQ38XqbezZ91+dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kgSd9c32;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="hC34o/ta";
+	arc=none smtp.remote-ip=91.218.175.215
+Received: from out-215.mta0.migadu.com (out-215.mta0.migadu.com [91.218.175.215])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABE58606A31F
-	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 04:47:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABE58606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B45E1606A31F
+	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 04:48:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B45E1606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kgSd9c32
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38d03109f4cso4794611eec.0
-        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 20:47:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798692458; x=1799297258; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gWlCqZ+L28NGNMziV4MIM8fBtI3RP0kL46HRHK+hEeo=;
-        b=kgSd9c325pGs1pVzae/C/XUl8mMNt/MKxLBgr6HK1iUudA2PSbtN0RCseKQ/kAIb76
-         jvTVarRWYosYPavH1wirXN4F6Rb+RKUhNA+L7yAou+oMqrZ/xiT9ryBqwj8KKFhSlEiE
-         2AuG6EjidY+fUNHuDnWPNNYt4mFsemSLgnOalmIyB47QtEhCPkztLOkIRWqLBhWYdYp3
-         trnR7EywoM1YMEVpTRqJx32ipZfk1x5fZXU2cD/CxKci7D8JDROhLlStAEzpnkDyrzu2
-         kkY8nac0gWeOSGxoWCbJQR8Tjo1W2L+802l9l3NOmQwxx0Ecp1yCSIuz3rNI+YIIGQl+
-         wJ0A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798692458; x=1799297258;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=gWlCqZ+L28NGNMziV4MIM8fBtI3RP0kL46HRHK+hEeo=;
-        b=AOqacke+xis1CKUDDbRFzFkFOK0e2X5c3WrlkbEkdgUOK0sh+HEBjAwgZZzUOKYig6
-         E0t92a4b8vDVXsXEvwqhco0B1TlzPnkNXM7HcIm7RkhoxquqCnhoTUx8120ONmAcQm62
-         L8RSLiZxsjaCDreZ0/SAzkoc2KqfCONSkWEd73mOKdj/Nc4QI4AI0mpy64OEXp4Kd3u4
-         hJgKKoslYIV0wjRwz/jv2ajq/VLcpomVQACVkxZ4avy79TP+0xXwYaRcrXjy+bAppPj/
-         aloNL+RZtPxfNQlcBuVrCOKNX+8/feI85ZlGs3YInkf+rfHdDrJNOGrovQtmNFegULOY
-         CuLA==
-X-Forwarded-Encrypted: i=1; AL+hErEqxgOpAgxN2wkQ90SjX04DGK2MbiReB8eXdTgX9POrbKbIgovOgETdgL9ydW2cx+omJzZuT7A=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFgb3nYFUcjocEICvu14a3t4cK0ndaloBuCcNAiJpEjTuYvXVcG
-	UjMcGvlInJ4gUGTgG3KCfHlkuAtTdsSma3eSlTJzZCD6BEti24mLIbTS
-X-Gm-Gg: AZFdTZfVI7ziarWxPvUlWTDOxs93tTeuBRUvRXK6HNJSlX5EPOKyZM2/c6dSQWDNfj4
-	CY8gc6dOk+geOlxgVCMv0vqyHwUD4q+u5WElapQcBCrnIaEOpXuQaM/iTsz1dv7kvbfMcNCrPim
-	FLj8Irp8pp3T16XtA+82xW5m6dJP3frYli1xcrm4UCXz3Ter+7iwlqNO2ZoZ/ciYq9lpqcHtCEB
-	jRJPF9ilpSbTXXFAC0dthnZHCrBPcRJEAbybsxhApkqG0BJmTGxxfGm/RrNLt15nwVYnVl5CtcN
-	HzFHEUDwZTVxZQvJKFizYculgUOlc3XoNLp8LRwi52O38n5zdUh20RHKsBBmdkcC5W2Cw9ypqNS
-	dZbmD8HDZPqti31ipiwsopFahogUCqp6k6CIA5eGKUMlxcfnvoJ6v1zFFMcANpMwKKtrTWTfQ1v
-	OFVdp/UDhoIoj6rdbhHB+zTCGys0REyo/cscqdAnFEz0Kd3louxQ4ZSwfo55+UkcwUsWP9tUraf
-	l7Ds9e+XBFXv+TfROx29JOIkL3+dndHPCijTyDUpqwlSfCNAzw0yFxSlowrTwdvFtnEUjD6HPqt
-	yyf2arFXkCsfgTtVvMVAFa3TqVJqBL0BQMfva3WJttQyQN3AJBFuYkHiYwAvIWBFsViagZTFoV7
-	PqFS3MKYFUietaTEvHXLNyeWUtapDDPAeW34lwzAfD4M1ryH4nZvQzBBVy0cjfM8cGX3qOYYw9p
-	RBAM5xOjjH0F4t0AHWMzYO/eC1E/Px49AcUs0V2RF9miNA9hSkBzODMuGQIso=
-X-Received: by 2002:a05:693c:2202:20b0:38c:ff4f:45a7 with SMTP id 5a478bee46e88-38cff4f46f4mr30882964eec.1.1798692457621;
-        Wed, 30 Dec 2026 20:47:37 -0800 (PST)
-Received: from ryzen.lan ([2601:644:8000:37f::e34])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d065532a6sm73628888eec.25.2026.12.30.20.47.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 20:47:36 -0800 (PST)
-From: Rosen Penev <rosenp@gmail.com>
-To: Namjae Jeon <linkinjeon@kernel.org>,
-	Steve French <stfrench@microsoft.com>
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Tom Talpey <tom@talpey.com>,
-	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
-	linux-cifs@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] ksmbd: pass the client address to userspace again
-Date: Wed, 30 Dec 2026 20:47:23 -0800
-Message-ID: <20261231044723.429369-1-rosenp@gmail.com>
-X-Mailer: git-send-email 2.98.0
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hC34o/ta
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=kyka8Z+5FBhjLid73WTAbTYi7qixQ25KRmLOZ4gU2TY=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798692531; v=1; x=1799297331;
+ b=hC34o/taMBHQU8Rh/xfsejP5YvHpEkLQ4XEL7n/smY7lHaPHvr99HhHpUj2aERzj4iGmMraV
+ 77IJnVHW0Ei1s87rDPiUksQQvNhUdxk7Gkmgl0TADiPVde7KgdP4kWa33ChOVxOn36K7eqT6+IV
+ 72iZhvHcyOYRcwlSTqsr0k6U=
+X-Envelope-To: stable@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id bd32daec3fa02e6f;
+	Thu, 31 Dec 2026 04:48:51 +0000
+X-Mizu-Trace-ID: bd32daec3fa02e6f
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <e7da0c26-9ec7-4e8f-aecd-27b08766059e@linux.dev>
+Date: Thu, 31 Dec 2026 12:48:42 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,73 +58,98 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v2] ppp: pptp: fix out-of-bounds read on short
+ payload_len in pptp_rcv_core()
+To: "R. A. Yin" <ryingp@gmail.com>
+Cc: Paolo Abeni <pabeni@redhat.com>, Jakub Kicinski <kuba@kernel.org>,
+ Eric Dumazet <edumazet@kernel.org>, "David S. Miller" <davem@davemloft.net>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, Hui Peng <benquike@gmail.com>,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org, linux-ppp@vger.kernel.org
+References: <20261230-pptp-short-payload-v2-1-ryingp@gmail.com>
+From: Qingfang Deng <qingfang.deng@linux.dev>
+In-Reply-To: <20261230-pptp-short-payload-v2-1-ryingp@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-ksmbd passes the address of the client to ksmbd.mountd in the tree connect
-request, so that it can check "hosts allow" and "hosts deny" of the share.
+Hi,
 
-Commit 5da92a251e41 ("ksmbd: make ksmbd thread names distinct by client
-IP") removed the kernel_getpeername() call which stored that address in
-conn->peer_addr, but ksmbd_tree_conn_connect() still uses it. It is now all
-zeroes, so userspace gets "(einval)" from "%pIS" instead of an address, and
-KSMBD_TREE_CONN_FLAG_REQUEST_IPV6 is never set.
+On 2026/12/31 10:31, R. A. Yin wrote:
+> From: Hui Peng <benquike@gmail.com>
+>
+> payload_len is the payload size that the sender wrote in the packet.
+> pptp_rcv_core() pulls headersize + payload_len bytes into the linear
+> data, and then looks at the payload without checking that it is long
+> enough:
+>
+>   - If the sequence number is old, it reads payload[0] to payload[4], to
+>     let LCP echo packets through.
+>   - If the packet is accepted, it reads payload[0] and payload[1], and
+>     removes them if they are the PPP address and control fields.
+>
+> If payload_len is smaller than that, the bytes were never pulled.  The
+> code then reads whatever is in the buffer after the linear data.
+>
+> The second case can also panic.  If the stale bytes look like the address
+> and control fields, the code calls skb_pull(skb, 2).  The skb->len < 3
+> check before it does not help: skb->len also counts data in fragments,
+> while skb_pull() can only remove linear data and otherwise hits the BUG()
+> in __skb_pull().  This can be triggered from another machine:
+>
+>    kernel BUG at ./include/linux/skbuff.h:2840!
+>    RIP: 0010:skb_pull+0x32/0x40
+>    Call Trace:
+>     pptp_rcv_core
+>     __sk_receive_skb
+>     gre_rcv
+>     ip_protocol_deliver_rcu
+>
+> Do the first test only if payload_len is at least 5, and the second only
+> if it is at least 2.  The bytes are then known to be linear, both for
+> reading and for skb_pull().  A shorter payload cannot contain what the
+> tests look for.  Do not drop it, because a single byte can be a valid
+> frame with a compressed protocol field.
+>
+> Check payload_len and not skb->len, because only payload_len bytes of the
+> payload are known to be linear.
+>
+> The panic was found by an AI code review (Claude), which also prepared
+> this version of the patch.  It was triggered on an unmodified v7.4
+> kernel, in User Mode Linux with a tap device and between QEMU machines
+> (e1000, e1000e, virtio-net and pcnet32; not on real hardware).  With the
+> patch the reproducers no longer have any effect (checked with the tap
+> device, e1000 and e1000e), and 24 test packets (IP and LCP, with and
+> without ack, compressed protocol field, fragments, old sequence numbers)
+> are delivered to PPP exactly as before.  pptp.c is the same in v7.4 and in
+> current mainline (f69035c81d74).  The selftests were not run; none of
+> them covers PPTP.
+>
+> Fixes: 00959ade36ac ("PPTP: PPP over IPv4 (Point-to-Point Tunneling Protocol)")
+> Cc: stable@vger.kernel.org
+> Assisted-by: LLM
+> Signed-off-by: Hui Peng <benquike@gmail.com>
+> [R. A. Yin: keep one-byte payloads, rewrite the changelog, test]
+> Signed-off-by: R. A. Yin <ryingp@gmail.com>
+> ---
+> v2:
+>    - do not drop one-byte payloads, a compressed protocol field alone is a
+>      valid frame (Sashiko review of v1)
 
-Released versions of ksmbd-tools ignore both parameters. With support for
-them added, access to every share using either one is denied, as the client
-can't be identified.
+This may be a pre-existing issue, not caused by your patch: Is PFC 
+(Protocol Field Compression) or ACFC (Address-and-Control Field 
+Compression) on PPTP tested on architectures with strict memory 
+alignment requirements?
 
-Set peer_addr along with the other copies of the address when the
-transport is allocated. Unlike kernel_getpeername(), this can't fail.
+Enabling either PFC or ACFC misaligns the outer IPv4 header on 
+transmission. If MPPE is not enabled, it also misaligns the inner IPv4 
+header on reception. Will it cause performance regressions or kernel 
+panics on those architectures?
 
-Tested with User-Mode Linux, by mounting shares over loopback from
-different IPv4 and IPv6 source addresses, with ksmbd-tools patched to
-support the parameters. Without this change, no client can access a share
-with either parameter. With it, only the intended clients can.
+Please rerun your tests on QEMU MIPS32r2, with 
+/sys/kernel/debug/mips/unaligned_action set to 2.
 
-Fixes: 5da92a251e41 ("ksmbd: make ksmbd thread names distinct by client IP")
-Cc: stable@vger.kernel.org
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
----
- fs/smb/server/transport_tcp.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+Best regards,
 
-diff --git a/fs/smb/server/transport_tcp.c b/fs/smb/server/transport_tcp.c
-index 3b9033c12d75..b06c27eedcb5 100644
---- a/fs/smb/server/transport_tcp.c
-+++ b/fs/smb/server/transport_tcp.c
-@@ -93,6 +93,7 @@ static inline void ksmbd_tcp_reuseaddr(struct socket *sock)
- 
- static struct tcp_transport *alloc_transport(struct socket *client_sk)
- {
-+	struct sockaddr_storage *peer_addr;
- 	struct tcp_transport *t;
- 	struct ksmbd_conn *conn;
- 
-@@ -111,17 +112,24 @@ static struct tcp_transport *alloc_transport(struct socket *client_sk)
- 		return NULL;
- 	}
- 
-+	peer_addr = &conn->peer_addr;
- #if IS_ENABLED(CONFIG_IPV6)
- 	if (client_sk->sk->sk_family == AF_INET6) {
- 		memcpy(&conn->inet6_addr, &client_sk->sk->sk_v6_daddr, 16);
-+		peer_addr->ss_family = AF_INET6;
-+		((struct sockaddr_in6 *)peer_addr)->sin6_addr = client_sk->sk->sk_v6_daddr;
- 		conn->inet_hash = ipv6_addr_hash(&client_sk->sk->sk_v6_daddr);
- 		conn->is_ipv6 = true;
- 	} else {
- 		conn->inet_addr = inet_sk(client_sk->sk)->inet_daddr;
-+		peer_addr->ss_family = AF_INET;
-+		((struct sockaddr_in *)peer_addr)->sin_addr.s_addr = conn->inet_addr;
- 		conn->inet_hash = ipv4_addr_hash(inet_sk(client_sk->sk)->inet_daddr);
- 	}
- #else
- 	conn->inet_addr = inet_sk(client_sk->sk)->inet_daddr;
-+	peer_addr->ss_family = AF_INET;
-+	((struct sockaddr_in *)peer_addr)->sin_addr.s_addr = conn->inet_addr;
- 	conn->inet_hash = ipv4_addr_hash(inet_sk(client_sk->sk)->inet_daddr);
- #endif
- 	conn->transport = KSMBD_TRANS(t);
--- 
-2.98.0
+Qingfang
 
