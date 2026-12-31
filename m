@@ -1,102 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798745634;
-	b=pIgaEot2FgjWLeOWBZREUoRgQRn1xfvLrl9OqGnf4ZDHhvzlu6QOKaIbVVKMIyziTKto
-	 nYuaz/3jtJIFHQ9bYSiRHGcbxda+BoTnOzEt9miflFViYZRtqFOmjYn6g0Qgc5gs3wPbT
-	 WGePW4su7DiaQiBufFf/ENQAM0rdp1bb8J7aBFwq6zjrSGy8/FpGBwYkyC+04NP8FsxEA
-	 VTt6WjgjV92CJXW+WJXAKZb95X6ZKPRl56CMeP3XFXQ4tCl17ekdFgRoB578wsMpreVsc
-	 6RXph+/QoQHJvi4QS4rRq2OPaQyNtQPnftAjsgxePQM+fp4pMQJV9MttQf2r5opcGxw==
+	t=1798746317;
+	b=qOHHYY2pSWcJzpPqlG4kg8zwB3SRIlBOyJ95iCg6ePKnZ5kc4+17E005bEm7cFvxWFwr
+	 muXB5zk5Wc+sWmoiHH3LSFcIPforuTzJaR7cNKklLcLa2oQlk9MwDiRwxay/o2dklSeZF
+	 JkhW2G7KpI3PZ4Yv/SXIykyNtPJ+gUESSM30pq8Iy0qAmX+p4VKMeaSm9FVA37wV+WUjx
+	 tHue5papWyNdQSrKRBh8Drad2DSqYjD7YAk6xhr8jMFJrtROFqWc0450GQdcToXyeta6I
+	 gP0Y2VEGBiZiX9EQUj7TDs5/6DEqujTY4Hrd1S0uWxX+JwYSzTArS5RSbc3CWds2POw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798745634;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798746317;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=eWU11mPKStJ5LeKaMKYreGE+tRz2suLKvuwWra9J0lA=;
-	b=Qslkax8NCHfwlGrqxYtHduiDVd7kY3ZFfyUi8kKDBvPEndbk7vGAWLA9l8TzPuTzHaAd
-	 u/wLttGKbwjua9GCGv34xxQ30j3CoF1wM9fDLpKn/x1MNLz74Amuqc8hYAaO7sBHy9JU6
-	 9PqykYldXBmokwRiJaZ+0kU15m/N1NSC50ACPXPqN86bPwg1Hd4/lGFjyEAjYQHlcwvL/
-	 h/yLwIsPX0P3ye8+THckW5AWp9Iu7Sy22eRRBp8PqQ6UDR0dhzlwth3iZE6bBWLVE0JBt
-	 1+nskZcnp73MvAwbiihp2xgnNfN8GPweqY+5GTP+eM8Sj8MrKKhI6SbF5nugIIxbPJA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=XeMfsfX8Tyf4A94LYUjJjn33WmwbQjwG9BKv3594q7M=;
+	b=QKas2ruM3aYNBqAJOHSkL5gEmRNts1ckgo+6kMSQIhr6VH/YWZ8Tl9PsYEaC8kTo/0ze
+	 Yo0IUxBQ4mgzcuJaNiGpktHAMi0wIaHTL4yKfY67tmfHHqP+tcwRaNNdkWk744mHT0xrq
+	 m10o1l6VAa6XJTPC/wOjxvYj+iqpeRkKPqALwRIVz0TUwBnw+ENRsc5uHfbYD7cznPcGL
+	 g187VRpNoPCNoDZaT7ik2+llaq37f3aW18WWt6XBD3LWASXQvVswu8veBz2+SXqZCGoz4
+	 bqRYWFtw+yg25mymfTtc42rYv826FbV1hc/8Xj8LnkrfH4+5g/aZK1chM2wE9qLxuhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JiFJ5PCr;
-	arc=none smtp.remote-ip=209.85.216.44
-Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sPjfFT75;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32165606A31F
-	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 19:33:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32165606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64B0B606A686
+	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 19:45:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64B0B606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JiFJ5PCr
-Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3bba3afdf60so4336103a91.0
-        for <stable@vger.kernel.org>; Thu, 31 Dec 2026 11:33:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sPjfFT75
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38ab8092b33so12545363eec.1
+        for <stable@vger.kernel.org>; Thu, 31 Dec 2026 11:45:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798745633; x=1799350433; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=eWU11mPKStJ5LeKaMKYreGE+tRz2suLKvuwWra9J0lA=;
-        b=JiFJ5PCrR90eJq4K9wOhackDiQ1ybyFOZG5qiipcsMLqZ1qUKXqa8B4RZadXBARqvq
-         lhU1K4izNGM/nwwXoLU/CCkZ+f92Pd/l11BIjBKCuf0cCyGQpjxTT7Xe1i0ckQT+T/4i
-         GzKyuPwL5Df8GIgIlW1TgDdKtTeKHWyjdaF5UpCT3BHe7gas18X1u/3TkLurypLVQ0ED
-         ZYRpteLrgYePOkqZpHKKX2+JuXf9fuF5CIYxeNiA7+12CCPf8TSFbNsfP557Ov/MQW+v
-         eGTzc8SlR5Nf1mlNPCXQvOYwEUcXhAIxGMCqcN6gekO1BSfh/KxMBwils7Imo6VgctU9
-         sSVQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798745633; x=1799350433;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798746316; x=1799351116; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=eWU11mPKStJ5LeKaMKYreGE+tRz2suLKvuwWra9J0lA=;
-        b=iEIy5kvlUdWGBNK/2884y98wXsCJYPQE0vSnaKKFP8bJAeQSPHKWCmC5dnekkUg5jZ
-         emEMBTcH9dvnPri/Yf23IfSzzqxzwyuxSZ3L4AZqnjtO3lpLQKzHDaplcYrY/0rAgTWv
-         v4VgacdzOPseFRGl5+oGSY0fR8Y06xWdTuA2c692eGaSVj3/CYcuoaW2D6t7yLlKcqgT
-         /mU5XC8kCEVrcZQNwFihy3baBjDL/RHcRhQB/PsIi9maVthFwQbRBf2prKStFLQvrc6x
-         6ySCGyHhI8m+7QQvVbkJOdGfLlvFUXzhrJfPaxVeLtLJ2bq16DkE3Yel5y7I9YfqQIFz
-         /73Q==
-X-Forwarded-Encrypted: i=1; AL+hErEbpefsE7Om1EVJRSe+9WYICF+LOrtpuGxQ5Rwij4+7hPhJeQus20BcwL5kx1AqHwudGjvT9v0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uETMDr3+1SP1WIfxPBNnzV7/Gg1hzcq8u6Bhl20AHSYw62LyEPF
-	TauwTcekQ38NyEQixjmR5ycqfilg1/NrlvJr7M9yKNFlvAGSxwz+g21hmrvJ6sQfhEI=
-X-Gm-Gg: AZFdTZet9WmvVuz4IaDJsYf+uZr6UllnvYP/r23kyWBEHGWiX499u+Sle0rKfiTEtTv
-	qYawiLIuN06T8W00WLFELXz+P7o7RWWDGXjSS3ofpc1sIe+NROii1TF6osobJ8jZc6D3UfdjfHr
-	tBwggY+WkNWmcb6R37hsxTGOOLHdzZLzqRSP8M4WDxZwvQTkg9nk0uz6CjmHIU2NV3idDaU2b6T
-	fC1X1+OAxbuFLqxjaaRinKvsa0tuJhbIfh6rVbGO7YEcJHlrqlCUTIleIVfX7sgupqjuGlJzkRw
-	z0uOVTlGom931IUejj0q5fnXMbi8B+0NDfFZMJRlMsq6BPocfA2ABXvM1Tw/xhQjfWpdotEHTnW
-	H5lthkZ/WoZVXeorzF1Fp8e1Gb5ZoejBC56Rp6aG6ajsFMNiMOiXP7s2h9J7tVY0mifjZ0jybv+
-	1g0ZgjrkLiMi9b7Gl4OyigOEYqzlwa2I8Ahs1japijTbznh+kaC/BLjUefagHK1CkjANCqaznhm
-	RxAg1I6gd4lWoZ2lRB7WVHjEi4U8y0ge+2/pnrdC5W26iG4K7BIMwPz6rv1SnUHdAm52L/9chmT
-	jbF4br7bTDx+zwMiUj7zEMJeUWqOKNxAezU2rofLE7WSOvdn7tD2wnjqDEYlnHcl/UI6Jm5uuOi
-	sMO9DknFS
-X-Received: by 2002:a17:90a:d443:b0:3bc:78ba:c891 with SMTP id 98e67ed59e1d1-3bc78ca215fmr10947517a91.21.1798745632472;
-        Thu, 31 Dec 2026 11:33:52 -0800 (PST)
-Received: from localhost.localdomain ([182.69.132.232])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6fb3441asm60595243a91.5.2026.12.31.11.33.46
+        bh=XeMfsfX8Tyf4A94LYUjJjn33WmwbQjwG9BKv3594q7M=;
+        b=sPjfFT75CPa1mvGy2XU0PWzrayx1m8JJTLXN7JRU3H39gqtlxs/v4WnSI8t5I+RwPe
+         X2UbrQ26fsRKDLiRTJc5j6UMMDZfJ/pvIMV71vfzGrg8aLU5RTZA3ByRaVaKvFjJ2HNL
+         tXE4vz3IDT4iuhEzPqT0EMNAP9kSNydqDr6d+87w90QOsm6pBRyMThzptEpOtYSeJ+5T
+         G0peiXsCa2Moz0lZcwmpaD+C0ECG8qDBbAkzTkAg4ak3aBqL7mebANHSafTM4E+IaVQ0
+         Fo6d96CAFmeUl/Ylen2IzVhqLKRl7A1iL+MR10SMTXW950FWeishG70C0kj14S+jPZFq
+         ai9Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798746316; x=1799351116;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=XeMfsfX8Tyf4A94LYUjJjn33WmwbQjwG9BKv3594q7M=;
+        b=GbtAL9PGUGPRbfZr0CwADcpyoNhhgskjEzMCyfNnYesPVHCCR0j9k1vdFnpb8tAalw
+         I6s/N1DsZ0Q/ncJkq78vMi3SpouWv9zB7zT4bVPXzuaVXfUo++ff58f8I9ybs28j7zi2
+         zmXR0512CGDz0JaDbtPO+Hx7ALnX+XXU64dBSIioLRJQk695QsI+1QgWzZWHEMHK00Xe
+         JbvdkRoem5jb7nJNZbZ0UsfHzY21FehuFmRY9eX+RrOAkn3LBTV9NP2iP8A4l/f9A0nU
+         13/FxiJGoyiikHB2D/5iJY2zcDzbM5Wt2M3dWYcNgL2eYnqlSL/LdV1U8k4hHoaFi2zH
+         r/1g==
+X-Forwarded-Encrypted: i=1; AL+hErHvrkuZr0GjGcovD03GPPEFckaOhIqfkZOwF0cihG3D39MLvvtIiQU1lHfJuJjN4Aqm45snyik=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFsb6twoHNIIQCGuuBw+pMboOfgLI8T1+ZvifQ29xIGpwmYXVwu
+	XGwHEpMI/RuJy50OMymX5Nk7gMzUOJKnXxc6l/HwdXWdFT0a4kLoIapE
+X-Gm-Gg: AZFdTZd82KmhOHHmRMo6ZhVntceT12mGt2QFHqlWt4kPyYjgOXptwZBt/nZhQmwTzSP
+	LGlvK5DwbMiZvDnei7mLeQR3U0DvAkt3S5jVAftH+i0mR22lg4qfAO58v5zU9ZtkUmNtZKf58I4
+	7TXTg8e9datAg0dbZM6N6ZOJDUqqlfCryrK+4ArSGxuspkkO+3DouTm8iQBD8fnmcL0vo4dmzhY
+	QTj2zwAK8xgpvicEbWiQDPrmYrp094nLTO1P0xbeXqxUFblBPI8gBBgsF8HOHnCyYjkglwiGqcV
+	QGi4ObOc447nEW8s0TAxfGSECwAJQaFNKjcuEr6nQv2kOp+I8CmaxyTKBYPxIX3AE2kljis1wyK
+	8Ba6+52CjD9W/gH+rHaiPWV3FDPXmpy2fYvTeakgVpxXUc+hDLAwfJ5dHOtPh4VsW8OJwEK9P9U
+	20o+8n0bhTQpfWE5jZP4BJ/LpTG0BqpZj2AC8jpuE7CiUG6BU3DsaSjL05rfwM+ySDA0UI3B2VS
+	+Z4UZdEtq2LfM9ai2bgrabkQRMU3PJ0gFeG0kxl9EV+/hWKrzVVMPfxWwYywE/lVNwHQ46k/Xag
+	euscLBG90o17MjMSRxBdcd1HGsJt89HvshTaj+iPsilvYOBLJ6CuNurtgwKXg6B5lofB8YW+u/S
+	XaHjU82uCANzvJrp48wpn3MtiigYMrhhXFhJmELsog7x+FHmDO48uYkcGpwN0Yqgf36jSpjfLEu
+	AezgUJxtxp0EmM4rObwZkr
+X-Received: by 2002:a05:7300:fe0b:b0:38a:a795:b881 with SMTP id 5a478bee46e88-38b278b2660mr42501322eec.14.1798746316379;
+        Thu, 31 Dec 2026 11:45:16 -0800 (PST)
+Received: from mini.taild15e12.ts.net ([2804:14c:55:497e:348e:c8de:1152:4d17])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d297552bdsm86102398eec.11.2026.12.31.11.45.13
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 31 Dec 2026 11:33:51 -0800 (PST)
-From: Arnav Garg <gargarnav2007@gmail.com>
-To: sgarzare@osdev.it,
-	bobbyeshleman@meta.com
-Cc: mhal@rbox.co,
-	decui@microsoft.com,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org,
-	stable@vger.kernel.org,
-	netdev@vger.kernel.org,
-	virtualization@lists.linux.dev,
-	linux-hyperv@vger.kernel.org
-Subject: [PATCH net v2] vsock: drop the transport of a failed connect() in listen()
-Date: Fri,  1 Jan 2027 01:03:41 +0530
-Message-ID: <20261231193341.8077-1-gargarnav2007@gmail.com>
-X-Mailer: git-send-email 2.50.1
+        Thu, 31 Dec 2026 11:45:15 -0800 (PST)
+From: Gabriel Rondon <grondon@gmail.com>
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Maxwell Doose <m32285159@gmail.com>,
+	linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH 1/3] iio: imu: kmx61: fix deadlock between runtime suspend and resume
+Date: Thu, 31 Dec 2026 16:45:11 -0300
+Message-ID: <20261231194511.41994-1-grondon@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261231160655.52ae9b40@jic23-hlaptop>
+References: <20261231160655.52ae9b40@jic23-hlaptop>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -108,58 +106,28 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-If connect() fails, the socket goes back to SS_UNCONNECTED but hangs on to
-its transport. listen() is fine with that, so you can end up with a
-listener that has vsk->transport and vsk->trans set.
+On Thu, 31 Dec 2026 16:06:55 +0000
+Jonathan Cameron <jic23@kernel.org> wrote:
 
-The virtio receive path doesn't expect that. It skips the transport check
-for TCP_LISTEN, and virtio_transport_space_update() uses vsk->trans as a
-struct virtio_vsock_sock as long as it isn't NULL. If the failed connect()
-went over virtio too, no harm done. But on a Hyper-V guest vsk->trans is a
-struct hvsock, so a loopback connection to the listener takes tx_lock on
-top of hvsock::vm_srv_id. That starts with the local port, so the lock
-looks taken and the CPU gets stuck. Any local user can hang the guest.
+> > What condition actually requires the locking that is in here?
+>
+> If there is a condition that needs it can we resolve the problem by flipping order
+> of runtime pm and the lock acquisition?
 
-Drop the old transport in listen(). There's no need to call its release()
-first, an SS_UNCONNECTED socket never got connected so there's nothing to
-shut down. listen() after a failed connect() still works.
+The lock is needed because some paths change the operating mode without
+holding a runtime PM reference:
 
-Fixes: c0cfa2d8a788 ("vsock: add multi-transports support")
-Cc: stable@vger.kernel.org
-Suggested-by: Michal Luczaj <mhal@rbox.co>
-Assisted-by: Claude:claude-opus-5-6
-Signed-off-by: Arnav Garg <gargarnav2007@gmail.com>
----
-v2:
- - just call vsock_deassign_transport() in listen() instead of the full
-   reset, no new helper (Michal)
-v1: https://lore.kernel.org/netdev/20261230082915.47911-1-gargarnav2007@gmail.com/
+- kmx61_set_power_state() sets the mode before taking the reference
+- on disable, kmx61_write_event_config() and
+  kmx61_data_rdy_trigger_set_state() drop the reference before
+  reprogramming the interrupt
+- kmx61_write_raw() takes no reference when changing the ODR or the scale
 
-Tested on mainline with KASAN and lockdep, using a small fake G2H transport
-that copies struct hvsock and hv_sock's init/connect. It still crashes
-without the patch and is clean with it, and vsock_test over loopback
-passes. I saw the original hang on a real Hyper-V guest (Azure), but
-haven't run the fix there.
+They all read, modify and write KMX61_REG_STBY, so a runtime suspend in
+the middle can be undone.
 
- net/vmw_vsock/af_vsock.c | 5 +++++
- 1 file changed, 5 insertions(+)
+If they hold a reference while doing that, runtime_suspend() no longer
+needs the lock. runtime_resume() already runs without taking it. I'll do
+that in v2 and drop the trylock.
 
-diff --git a/net/vmw_vsock/af_vsock.c b/net/vmw_vsock/af_vsock.c
-index 4d37980f4..d755c3361 100644
---- a/net/vmw_vsock/af_vsock.c
-+++ b/net/vmw_vsock/af_vsock.c
-@@ -1989,6 +1989,11 @@ static int vsock_listen(struct socket *sock, int backlog)
- 
- 	vsk = vsock_sk(sk);
- 
-+	/* If a transport is inherited from a failed connect(), drop it.
-+	 * No point invoking transport->release() for unconnected sockets.
-+	 */
-+	vsock_deassign_transport(vsk);
-+
- 	if (!vsock_addr_bound(&vsk->local_addr)) {
- 		err = -EINVAL;
- 		goto out;
--- 
-2.50.1 (Apple Git-155)
-
+Gabriel
