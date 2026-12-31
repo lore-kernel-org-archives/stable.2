@@ -1,121 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.144
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798689086;
-	b=nDkdQPHKj/qlImNNHo3oKxPObLl2Ohz/iNcmzP4zH/cws350n8BrAb/jIhm56JIYQOv0
-	 srEeMhqmtt12t9f+pSUD9MRvt4OEwSXUqe7HeW/lejO3BxGfK1GqL4+dWUetGBIdNn2rX
-	 cBv57UQ3ydDANdxji2HtLvh9YFMrIayFJfvK0n2WhZrq4jaZ52MBrVC68WQvHKma3DUHa
-	 2jGfjl2ulIJhjmkWocCtRsv8sSq33u7t7ZuNqtY7jNuAZwxnhHYGYvXmO3v7VJ+g5AiW+
-	 dha/kakYxPN4wXuITalFIxM1p+MZNOwlXdWAbA+n5e2PS7WN7mzqr7XCB992tpz8E8A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798689086;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=pAOIqgV6OoCih7dritTUQ3XKUKdv2X5oGl/lk7BAXHU=;
-	b=sNsFTBTzaOpuO25VxB7OZqzTZGywbwYVkLMlxqUU7T45pfcL4NPFshYf1YFUG8hENuuO
-	 lFskfh1q1mZbg/Vjh2MG4GAYNBXVwRRg0J6vl8GKq9TZuIJnPNk2r7BtBTpCu1AbZETmd
-	 afvZWgnTkRfdlW9UJj5PfQ0xhHyAqhLu/Fz6eTQL4kZ1Dko6jSPkLAieQ9wPRLQYp+MTS
-	 gq1OLhsyw+PmxCPxDBnj/WqXiRaF2Qp9vdeNshI4vIgf/JfI0JGqDulEwR5vgQra299Mw
-	 5GYAX98bpljnTq4aNUi4QWFZnD9tbE0xzjScB3Baci98joik8i9aRVuoGb0OWTRw0HA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fastmail.org;
-	spf=pass smtp.mailfrom=fastmail.org;
-	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=AqcmgjY2;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=xryY3cGU;
-	arc=none smtp.remote-ip=202.12.124.144
-Received: from fout-b1-smtp.messagingengine.com (fout-b1-smtp.messagingengine.com [202.12.124.144])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798689213;
+	b=uon0UdzK1lvtNiqrlVHoFsgf656wpeEHh2EYTd0AnwLspc6KHd6+peLifhiMlM93rUEi
+	 VpR9+bBiU8C3mjfLoaOTiS9Df5XkhbNNznYnWMabjuha+wQx90TMUWco7k3ytHdcohwq+
+	 HTYZCAfMAG3LjD3/XJnd3zVEZTGkDotUJi/DJ/HCeZprgi/IGo3KoggQa3bFt+6XdLRxf
+	 RvmkfL4BC/eTjNnahB2CDGdnH+v/ZaK0/cvvio2OaIfcb5UQa5iQ2YkwYGIIQNqCMSTdT
+	 uUK6bz6S6mt1o3OlV2pGWK3uSEsOuayAAMXs8Q1GAWEQUmVS95ZKw3FJUvLSBdgXmuA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798689213;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=mtshk8UL90hMwH7DJAmtrtZVmwcJCitXrH6YZfWTaTs=;
+	b=aU89eFGsTVy2qK4ZrSLdRjtmBT6deMsXQEKF1KNs2+bEynLejdvKFXYk7Aj+tBA8OD55
+	 hvi4aTOyKN0pR/QfOlb4fCm7HjbPGrIFjt3wHTLVRPnDF31DM9AaPXGcf0Xg7eRjOgkzn
+	 lPRpuGXFHe5DMKyq2uBykplg5U2bAxlvgNTiS1SB3Di3kthovYOKrG97UgExlEDrE3C7S
+	 sslgYAfPOQxX4WSd6EZQdxtY+lEOf4EerwOLivCMyCHt46eIpNVu31s9UrK8m7pOZYkTO
+	 QjxkEAMqPj4YwquRSILcjb4mzoyN7mSWBLvUizIyZlJHW3irolNPmlj9DXTgKd9q5eQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ah9wAkze;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B03D9606A683
-	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 03:51:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B03D9606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE1AB606A31F;
+	Thu, 31 Dec 2026 03:53:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=AqcmgjY2;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=xryY3cGU
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailfout.stl.internal (Postfix) with ESMTP id D1E911D00182
-	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 22:51:24 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-03.internal (MEProxy); Wed, 30 Dec 2026 22:51:24 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.org; h=
-	cc:cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
-	:to; s=fm1; t=1798689083; x=1798775483; bh=pAOIqgV6OoCih7dritTUQ
-	3XKUKdv2X5oGl/lk7BAXHU=; b=AqcmgjY2DqhEVcW//UNzBnlgseUgqG+XYgFFk
-	94GxN0sb74UKMR4r0hbzoBnK11aD0bdQkJow26ZDEm/KSRFV9m5vdqAZwPzo8bjK
-	HRyJJvNrd/3uNIi2yKboysOJ9RdxDsXfW9UG3mJn+KTAYRwt7yCXCzNes9yfWoBE
-	7CWKoLvV5XsPMzYEmE85rcuCDL0EE9C5BNl+q9FF4zqHLgayKQmlAOJnlGp5jks1
-	lLJuUK+htub5zMyUyPBLwxGoZrrkgy6koDTOiN2mqqTIMR4BaCkrD+uHwq+zjyD7
-	0boZLKYR/ro4UKITOQYtPcOgHzuxf9Z2oaF6JqFxAvEH9s7mg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1798689083; x=1798775483; bh=pAOIqgV6OoCih7dritTUQ3XKUKdv2X5oGl/
-	lk7BAXHU=; b=xryY3cGUCDSFtFWXP+RBAr05M300A/lM8W18KiTBzx3kHYBqHWY
-	pC6HBiLxUmSodkKnmxT0wkIvIEaWeXR9HqMBvRTc6uwnljZEZk5L44rLqX5g0gf+
-	p/YzRokaPMrjiy1+e7nUYCzsFiT/S8/XzPHa4Dalh7I5Hoig2hfF8oWOuUG/7MRA
-	qvJz6G+IgNS4sXhvslEPCoTryl+UQ3LDvWNC9MKLH2J+Eyct7xesiy7pp68CffsV
-	FJjWy3JlzgFlWpbSrsv09I9VASufYMBfQyfzGVy+WIEc3IZojFfB/AhpYvM5wvcY
-	s66Q4vXOtHXwiv+CKJCADpjtna1dG1nVnpw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=fastmail.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1798689083; d=fastmail.org;
-	mf=PGljYkBmYXN0bWFpbC5vcmc+;
-	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:PFUIXld2e3PJuvALE+dfUoX3XFwtXEROLsDvBEdTSQ1FJBI
-	zOUkDTqWf5XaxlxIQmNCgJxhXnrc/mBiZycr1RzoKARbO7G7qO6aWc87vW6dm0cA
-	B75QZZajgIE6gOR/X+HbURhOVASzPlpSUjfr+xLvYK0JYJv2aeBf/BRhJiTy5bXz
-	Ox31Cd/APHlPkOll36twN/BbA/iBMYdQAmnAeZGh5Qm2wkclB0IKRzg+/DjhIvGF
-	dPJ0X73wg2Q62n8VoGFBny2izdYZVWbfel8xpVRTD21DMegHW+Srtx87Ogbp9YBq
-	r9679b5OT4zVN0fxrsGEkh+94VDYtXZ1v3C5EoQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=9;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:78NROh5AI5XEAVpPjaYmfU5AG+uMobuCp2IvECjgk4w=:/uSeH7Xps37OSy9u8e/gkQ6Bj4uV4Zxx3zApXhV7XvI=;
-X-ME-Sender: <xms:O9E1awdryRmPmODaeOTWrM13bjIF4GZEJziCqYM2LwbgkwpcmGtfCA>
-    <xme:O9E1ay5KDjyFFlV-Zwxfn2Vdjaik6biPp695coFl6aj8rr9Mn4MD4woHFrv7hWD44
-    5bR81dJA-x67lfgpq71Dsc2tVvBXUN8szIEuV1yGR3SnKYRzIxj7kmb>
-X-ME-Received: <xmr:O9E1a_u91_buL7J34VYRlAZKo0j6XTU9le6pqCzHrKzxti2pxsE1uRTkd7pml4Zj>
-X-ME-Proxy-Cause: dmFkZTEtcAUM38cTXNMeuEPvS1qdRSyYmiIoZ1zQBqAU4uM6xuEad5hoAg6wwnmjLbNDsY
-    +T6W/YYAegGzHmHlNwXgxiR9SnvRVTR/dNCrc5gWUKWjc1hwKlA/gSFyowyAYqpmpcHowZ
-    ckVI5kCw/EH3XXR/iB54wD7grE4xNN7vKpxVgdR0OIr8da6Eo9SVi1VltYkptH0yH7Z9Sj
-    UcGygLW7TsmonbceU4t+gOIfNTJw2p8KB/5Hhd2OzWCBXFPI1z9vOrvNcUpgDNtq3mMKMJ
-    KD8sHwCP4txsfQXOC3V/sq7aazKFX2YfGg4r6hlbsUgv6xfxWg1QqXssMKV7+GUoy6A0Hm
-    zhL80Wcu6JDDj1oujmUp+noR1IQZKoxWuDICEnXI7XivOeoOpy2EM4smGtaPlqWtdfnbIV
-    Gx1cBVscypdtnXRmZQb3v6pPxSCJf1hJB4HBsWHJDOD0RmB0VDElYSxeqQfYrMxhuhH1Iv
-    OIv+41rtVg75DFPNQZrVTdj5DV6dvWYK5d5S+1jraCrtJaMPNQ41LYxai3c5G8FMVdpO0r
-    T2hjVTQUWY6Q2zpteyaJxAEjHJzcldM1kSkpWeLi/mPI/Zyh0ZNhKa/Lbmflffpf87tM9C
-    zwg5SrM/vYbq7lx3EsYERNRJsvy1jjvOGTVTXPDXCBwNsnqQ6vSMVsRp34nQ
-X-ME-Proxy: <xmx:O9E1a6jFPA6M0y7jrAhpQ6QleHFvrSXul5KnWherZeKSvkof5S3TyQ>
-    <xmx:O9E1ayp0LwSb8z5YdmmkYc4eBdbiGeAoK4d5DkekURxarHbKkGpEtw>
-    <xmx:O9E1a_sss3u17HbFsxXPJdyAQrhx2KxO9OR83x64Gc210wAmlt-jiw>
-    <xmx:O9E1a9ZmpFqYPFYwB8ACkrYCeHUQ6Pww8PR5QY8DCakLZLpYVp4yhQ>
-    <xmx:O9E1a8wHklnVDKrGi7pb3cjqINz9U2tUnoxfZi9_OPVqiQZkrpLUDOSo>
-Feedback-ID: ib53e4b78:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 30 Dec 2026 22:51:22 -0500 (EST)
-From: Ian Bridges <icb@fastmail.org>
-To: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Tom Talpey <tom@talpey.com>,
-	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
-	linux-cifs@vger.kernel.org,
-	Ian Bridges <icb@fastmail.org>,
-	stable@vger.kernel.org
-Subject: [PATCH v3] ksmbd: honour write-through for a named stream
-Date: Wed, 30 Dec 2026 21:51:17 -0600
-Message-ID: <20261231035117.1354425-1-icb@fastmail.org>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ah9wAkze
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798689213;
+	b=OH5xcDvYCQv5FYNCciJqXvFpiVGHtJrVxSNGPKdM/c3o6h+3RV/g9pN1u5xHsNae99w1
+	 FAEhhafmRcJ80f289CEt58A/LsFTEaxGUMP6Kmy8rQsjyudfXAYhGHBCBeZYbm1oQKKDZ
+	 BhYrbo0xps6JC4NkvNKEO74Q/+ozfIukCviV3LVlrDUmp6PXuUBwyvWV8X8GGOjJQw/Yo
+	 LabQ3TzS6j9RmfsAXmbGJdWZKdvcGijzyT8UowJOee3NG1HbCclfw1HXy5Jtf9D+Uq5XA
+	 QSue15v/lfOAo7U7u2gLdghFdcC4/4Twe1BTb//aZCUW6t+uPTfnOm1Vp6TB1oz23mQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798689213;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=mtshk8UL90hMwH7DJAmtrtZVmwcJCitXrH6YZfWTaTs=;
+	b=MU6vF3N5Nln6EqNfZ3ZfGb3Otvca/X/+t0n5IDSw7fTOw1WLifaviVKk7JFUsyCTjOyk
+	 bE1jasO8A9L8FAMZ3nHci7biUJTJy6rwnX3d1iTAT+V1KC9DrWivj0/xfBphhR/aP6md+
+	 NB2z4TCZVpJNSM2inizpSgktML4r0jC2tLvD78E633+UMvwD9FfF3Q3r7yDZcJUs2Tzmw
+	 WB+li4VaiTqrUWfaKV9QsgOJXyJuG/gXwDff7iKJ6dRec5XvNjXNXG9qeQNltiFrgkb2d
+	 ZP6iC2uPeKXgOJwYhknzlRhNI2tMjUrF7iGGjnEN2MQjkSZgm0azzr5glBm6EFyQ7SQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id D1B321F000DA;
+	Thu, 31 Dec 2026 03:53:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798689213;
+	bh=mtshk8UL90hMwH7DJAmtrtZVmwcJCitXrH6YZfWTaTs=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=ah9wAkzeNe1AyXeKOVp4LSQ/1Nbw9kFglx6QypponANjSQljr1hmZb7eLH8kzWaQ4
+	 hT3/0E1UYBmZnQqjqdWa8DMOfW83QwLsVoEFZNpqhUr+PtwBRSKFe7z+phVdE0g1bg
+	 i08ORqbtxAHZYmF06VoqgQclfyfY7JcyRiKBXT/2claZsI1ZGrBFRdsZZZQiAX5XJe
+	 twdFdGtGy3himL2Vmsq8J/dY5krrZyGu3/Zq9ZX3spVR7M6CY9s+NFaf5Z8Sqlbz/4
+	 F1e8OGgVxSeoKP++SKLspEHjWqpC+R8dxKUzTHJAnKncrnzfsEHvpYXNL3pXCu2rts
+	 aoBVffLM27abA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 374CA58D3B;
+	Thu, 31 Dec 2026 03:53:32 +0000 (UTC)
+From: Weidong Wang via B4 Relay <devnull+weidongw.illinois.edu@kernel.org>
+Date: Wed, 30 Dec 2026 21:53:32 -0600
+Subject: [PATCH] ALSA: usx2y: Release the URBs when the format or rate
+ changes
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -125,71 +83,181 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261230-kbug-v159-v1-1-6fd0b4b3ab8a@illinois.edu>
+X-B4-Tracking: v=1; b=H4sIALvRNWsC/yXM3wpAMBSA8VfRubbaJsefV5GLjYNDoQ0peXfD5
+ a++vgs8OSYPZXSBo4M9L3OAiiNoBjP3JLgNBi01Kp1IMdm9F4dKC5EZk6JExCy3EPrVUcfn96r
+ q3363IzXbO4D7fgBuyZFTbQAAAA==
+X-Change-ID: 20261230-kbug-v159-7aa56066678b
+To: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
+Cc: linux-sound@vger.kernel.org, stable@vger.kernel.org, 
+ Weidong Wang <weidongw@illinois.edu>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798689212; l=5150;
+ i=weidongw@illinois.edu; s=20261108; h=from:subject:message-id;
+ bh=heeF0ojWBwsb00Ye0wZ7d2LDTciM0driVFIZi5f9OMM=;
+ b=S9LZhLQwXHrFkvO+BTav/8+d/9jt6U9r66HGajcTBLZC88jOFCo4GI1o3KDnkB22bsJD1TPXU
+ gskoTzaPco/Bnxw1z7t5o5ba1jDNFQMKkFsLU5RSLrnrTDZjr/ThxOu
+X-Developer-Key: i=weidongw@illinois.edu; a=ed25519;
+ pk=DR2S1xPEa5sELrWPfOpvUphJQ2VHC+MDc/wJavE/ifg=
+X-Endpoint-Received: by B4 Relay for weidongw@illinois.edu/20261108 with
+ auth_id=1449
+X-Original-From: Weidong Wang <weidongw@illinois.edu>
+Reply-To: weidongw@illinois.edu
+Content-Transfer-Encoding: 7bit
 
-A write to a named stream ignores SMB2_WRITEFLAG_WRITE_THROUGH. The data
-can be lost in a crash after the client was told that it is on the disk.
+From: Weidong Wang <weidongw@illinois.edu>
 
-A stream is stored in an xattr, so its data is part of the metadata of the
-file. Sync that, but with an empty range for the data of the file, which
-the client did not write. Otherwise, an error in writing that data back can
-keep the stream from being synced. Some file systems, like btrfs, ignore
-the range and write all data back. Some, like ext4, still return an earlier
-error of that data, but only after they have synced the stream.
+snd_usx2y_pcm_prepare() applies the format and rate only while the
+capture pipe is not yet running. A second hw_params without hw_free
+leaves it running, so changing S24_3LE to S16_LE keeps the 6-byte stride
+for a buffer now sized at 4 bytes per frame, and the capture copy writes
+past the PCM buffer.
 
-If the sync fails, so does the write, but the new data stays in the stream.
-The sync always fails for a stream of a directory if the file system has no
-fsync for directories, like orangefs.
+Release the URBs when the format or rate differs, so prepare reapplies
+them against buffers that fit. Kill every URB before freeing any, since
+one direction's completion may submit the other's. Re-check against the
+running substreams first, to reject a conflicting request rather than
+tear a stream down.
 
-A write of no data does not change the stream, so do not sync after it.
+Found by a formal verification tool (CN) and AI-assisted code review.
 
-This only handles the flag of the write. FILE_WRITE_THROUGH in the open is
-still ignored, for files and for streams.
-
-Fixes: f44158485826 ("cifsd: add file operations")
-Cc: stable@vger.kernel.org # 5.15.x: fc10b6918ee9: ksmbd: do not open a directory with O_PATH if the client can write
-Cc: stable@vger.kernel.org # 5.15.x
-Signed-off-by: Ian Bridges <icb@fastmail.org>
+Fixes: 1da177e4c3f41 ("Linux-2.6.12-rc2")
+Cc: stable@vger.kernel.org
+Signed-off-by: Weidong Wang <weidongw@illinois.edu>
 ---
-The empty range also saves time. With 128 MiB of the file not yet written
-back on ext4, a write-through of 100 bytes to its stream took 12 ms in a
-test, and about a second with vfs_fsync(filp, 0).
+The fix and the changelog were drafted with AI assistance (Claude Code),
+then reviewed by the submitter.
 
-v3: Use an empty range, so that the first page of the file is not written
-    back. Drop the error message, so that a client cannot flood the log
-    (Sashiko). Name the patch that this one needs in stable.
-v2: Do not check for ->fsync, vfs_fsync_range() does that. Do not sync after
-    a write of no data (Namjae Jeon). Rebased.
-    https://lore.kernel.org/linux-cifs/20261231011117.993384-1-icb@fastmail.org/
-v1: https://lore.kernel.org/linux-cifs/20261230161508.774554-1-icb@fastmail.org/
+Testing:
+- Compile-tested on x86_64 (allmodconfig, W=1), no new warnings;
+  checkpatch.pl --strict clean.
+- Tested under KASAN in QEMU with an emulated US-122: the S24_3LE then
+  S16_LE hw_params sequence without hw_free reports an out-of-bounds
+  write in usx2y_urb_capt_retire() without the patch and is clean with
+  it. Playback, the rate-only change and concurrent hw_params were not
+  tested at runtime.
+---
+ sound/usb/usx2y/usbusx2yaudio.c | 73 +++++++++++++++++++++++++++++++++--------
+ 1 file changed, 60 insertions(+), 13 deletions(-)
 
- fs/smb/server/vfs.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
-
-diff --git a/fs/smb/server/vfs.c b/fs/smb/server/vfs.c
-index 30958acdc55..a0a2a61eb8b 100644
---- a/fs/smb/server/vfs.c
-+++ b/fs/smb/server/vfs.c
-@@ -597,8 +597,15 @@ int ksmbd_vfs_write(struct ksmbd_work *work, struct ksmbd_file *fp,
+diff --git a/sound/usb/usx2y/usbusx2yaudio.c b/sound/usb/usx2y/usbusx2yaudio.c
+index ef24c3ec690f..af1269c307c2 100644
+--- a/sound/usb/usx2y/usbusx2yaudio.c
++++ b/sound/usb/usx2y/usbusx2yaudio.c
+@@ -417,6 +417,38 @@ static void usx2y_urbs_release(struct snd_usx2y_substream *subs)
+ 	subs->tmpbuf = NULL;
+ }
  
- 	if (ksmbd_stream_fd(fp)) {
- 		err = ksmbd_vfs_stream_write(fp, buf, pos, count);
--		if (!err)
--			*written = count;
-+		if (err)
-+			goto out;
-+		*written = count;
-+		/*
-+		 * A stream is an xattr, so only sync the metadata of the file.
-+		 * The range of the data is empty, as its end is before its start.
-+		 */
-+		if (sync && count)
-+			err = vfs_fsync_range(filp, LLONG_MAX, 0, 0);
- 		goto out;
- 	}
++/*
++ * stop all substreams and release their urbs
++ *
++ * A completion of one direction may submit an urb of the other one, so kill
++ * all urbs once before usx2y_urbs_release() kills and frees them.
++ */
++static void usx2y_urbs_release_all(struct usx2ydev *usx2y)
++{
++	struct snd_usx2y_substream *subs;
++	int s, u;
++
++	for (s = 0; s < 4; s++) {
++		subs = usx2y->subs[s];
++		if (subs)
++			atomic_set(&subs->state, STATE_STOPPED);
++	}
++	for (s = 0; s < 4; s++) {
++		subs = usx2y->subs[s];
++		if (subs) {
++			for (u = 0; u < NRURBS; u++)
++				usb_kill_urb(subs->urb[u]);
++		}
++	}
++	for (s = 0; s < 4; s++) {
++		subs = usx2y->subs[s];
++		if (subs) {
++			usx2y_urbs_release(subs);
++			subs->completed_urb = NULL;
++		}
++	}
++}
++
+ /*
+  * initialize a substream's urbs
+  */
+@@ -775,24 +807,19 @@ static int usx2y_format_set(struct usx2ydev *usx2y, snd_pcm_format_t format)
+ }
  
+ 
+-static int snd_usx2y_pcm_hw_params(struct snd_pcm_substream *substream,
+-				   struct snd_pcm_hw_params *hw_params)
++/*
++ * all pcm substreams off one usx2y have to operate at the same rate & format
++ */
++static int usx2y_check_params(struct usx2ydev *usx2y,
++			      struct snd_pcm_substream *substream,
++			      snd_pcm_format_t format, unsigned int rate)
+ {
+-	unsigned int		rate = params_rate(hw_params);
+-	snd_pcm_format_t	format = params_format(hw_params);
+-	struct snd_card *card = substream->pstr->pcm->card;
+-	struct usx2ydev	*dev = usx2y(card);
+ 	struct snd_usx2y_substream *subs;
+ 	struct snd_pcm_substream *test_substream;
+ 	int i;
+ 
+-	guard(mutex)(&usx2y(card)->pcm_mutex);
+-	dev_dbg(&dev->dev->dev, "%s(%p, %p)\n", __func__, substream, hw_params);
+-	/* all pcm substreams off one usx2y have to operate at the same
+-	 * rate & format
+-	 */
+-	for (i = 0; i < dev->pcm_devs * 2; i++) {
+-		subs = dev->subs[i];
++	for (i = 0; i < usx2y->pcm_devs * 2; i++) {
++		subs = usx2y->subs[i];
+ 		if (!subs)
+ 			continue;
+ 		test_substream = subs->pcm_substream;
+@@ -810,6 +837,19 @@ static int snd_usx2y_pcm_hw_params(struct snd_pcm_substream *substream,
+ 	return 0;
+ }
+ 
++static int snd_usx2y_pcm_hw_params(struct snd_pcm_substream *substream,
++				   struct snd_pcm_hw_params *hw_params)
++{
++	unsigned int		rate = params_rate(hw_params);
++	snd_pcm_format_t	format = params_format(hw_params);
++	struct snd_card *card = substream->pstr->pcm->card;
++	struct usx2ydev	*dev = usx2y(card);
++
++	guard(mutex)(&usx2y(card)->pcm_mutex);
++	dev_dbg(&dev->dev->dev, "%s(%p, %p)\n", __func__, substream, hw_params);
++	return usx2y_check_params(dev, substream, format, rate);
++}
++
+ /*
+  * free the buffer
+  */
+@@ -858,6 +898,13 @@ static int snd_usx2y_pcm_prepare(struct snd_pcm_substream *substream)
+ 	dev_dbg(&usx2y->dev->dev, "%s(%p)\n", __func__, substream);
+ 
+ 	guard(mutex)(&usx2y->pcm_mutex);
++	if (usx2y->format != runtime->format || usx2y->rate != runtime->rate) {
++		err = usx2y_check_params(usx2y, substream, runtime->format,
++					 runtime->rate);
++		if (err < 0)
++			return err;
++		usx2y_urbs_release_all(usx2y);
++	}
+ 	usx2y_subs_prepare(subs);
+ 	// Start hardware streams
+ 	// SyncStream first....
 
-base-commit: a966d1f9bbf5c6bd12846ef05c2de157db24b6d9
--- 
-2.47.3
+---
+base-commit: 48f4c2276a92de7f89ecd1dd1c6609bd20658ed3
+change-id: 20261230-kbug-v159-7aa56066678b
+
+Best regards,
+--  
+Weidong Wang <weidongw@illinois.edu>
+
 
