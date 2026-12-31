@@ -1,94 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798742625;
-	b=3EZYIyqWiSYkHn0AGYbf7/dJwyc/QoYhANVMD/P13XvHVma3nQ1adr/2IMjQ6AZZcd2Q
-	 wEsju+pLcC3tTtVbO+am93PgR8+cMmB6lwicxMs1+Jl2R4sSebF80klUus1ky0Xc7sODD
-	 6h73RV3TS1bZiBGN1X2VwqW6oHw5TWoKb1bcymyAu8S+mC5j5F7S+mHD/zBaETwS4XTK0
-	 /IQGjrpqIyTLX2B9yXwnopKvthBF19NU+WCs0jkNdX73aTzzwyY5pOBN2sKtYbfRig9sm
-	 qwG4g6hZvX6FyYh/5r6TRoM2FCHgMtkge4Mu2SM7auh1VEmuw/pImzr1ptioj3RLh7g==
+	t=1798742729;
+	b=dwL7LXCZN5NlVxbMfjW+06wwEnuulbMwV1B3q6mrCrAqlux9AzjTKg7rJEMfFJzbSwhQ
+	 eY3lmRChQV6n+R6el/JiuuNIHvU09l446EQ9spychAWaEeIrQXUVcaG105GfZcpLBEpBL
+	 PSacuwTpiDK1qVoMzMpZazBN6dK95TRM3tZ59zd91IPNs+ydGOfsPdS4YIiGAxbA0r6kn
+	 sMD6XmZWF4Ll8zri+8Kg3r2HCbIAQ0ndMNicl6OyuQa0PB9Q0zEeOnqWwXUte4Nyd/DxV
+	 8uf/IND6bPuecp7I5oVNZ2Gts1F9IFH0To8u7gamIL2N7tl1Vowo4v1cmC5RC24hCqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798742625;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798742729;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=wPezw126E3Hvr6q02iS8uPMs9+B9dTMfJ/vJRUOrBUs=;
-	b=inn++Jkr5pqnUPn+4YAAPto8UHsKwfFcnFWjVLgebJXjcPqxZstzeFvb8JdQw1xovF1f
-	 KVhAojD8inxemeL3RLy0HZf41E6oUJP+8svoAYcEW5d64IRq90yZZKjEkzntwYsGvp3Ol
-	 MuVUCjHUSuk9j7lFkRidAIOkd9pdqJ0jk6sIC9ID2F1rjoyACzsYnN2+uBcUu/jTBAnj0
-	 asqXMwzB4QwnTwbSCsRFYPhsYCMMGcLjopCeEYgScpcm+9tp0HII09dW7TtGf2FTaPAWo
-	 vvsE8H+uAgEObmzb+zScbKzzCf6pUBgg1Wvf0jpJTG4WUcYDQI7bsnN0eKWMrFvij/w==
+	bh=qC4bRKJhJ61aCRdJ2DqTAPn/bOJRnUXGvbhrnGaPPGY=;
+	b=CxWvgtkCQrzTWo8vB1Tm2WssMNNvFlyfnQoxP6nQu3oenNRLFVlo9dsG97aiflbFfeI2
+	 R3jbDcHp3R41Rrfan9Lokzm20+Ey7END2t10b5ZUxz9MJdSAl4ZqRkFmBoKyaQUBtBLbY
+	 l553UigutGpBYaQbdDKfarwwf/8rT+tnGtAjTo0hJf0oh5d1twebQOZaEFks8Vz2kY30O
+	 nRLJuUftj6GM+nvly26OdWq10c/31xwYuW6eJHL1axONsB/y+Myt+onLxHgIgLtVfoh5P
+	 /1C2Av+xeduHWiNPlvDqLdyuwvGqz5YLXV+PT9lplrOPjJdwQi15eA7HjpT+T2Cd3Uw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SIWTiqqO;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lU8PHjli;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9B31606A31F
-	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 18:43:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9B31606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0B5F606A31F
+	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 18:45:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0B5F606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SIWTiqqO
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bdc22dc8efso79148505e9.1
-        for <stable@vger.kernel.org>; Thu, 31 Dec 2026 10:43:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lU8PHjli
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bdd71a0288so54641985e9.1
+        for <stable@vger.kernel.org>; Thu, 31 Dec 2026 10:45:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798742623; x=1799347423; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798742727; x=1799347527; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wPezw126E3Hvr6q02iS8uPMs9+B9dTMfJ/vJRUOrBUs=;
-        b=SIWTiqqOEYdET2PMzp+P9R9zpcF8k8UqnNB4N9BXLsexcYgELmG18wyPo+1HMORvs7
-         er8NpCYzoZzSu1PRi+Z4SLSxbfzqjOfLzIr1XGoOdBziGEs9BLN7HILD+5tcOawuWc8j
-         z1ArdwWVdkvFcYCJoPITwBrEHccX+/eIXPGTlCPgT/LCyaqAwTbLl8xuCyBx3dbLSeE0
-         jUWg9ZjcVncJhvf08GG/lV3ua8i3brdT4gQXo7avIXtfJlE/jAzOmGJ+yvD+/0Qa9tCG
-         4btaJYNlmOGgWfSTXoEtuNLbO+PXBo2s7Oa63P/d7q7aazlFabq/ct8PC09hIA1yvgAM
-         ISCQ==
+        bh=qC4bRKJhJ61aCRdJ2DqTAPn/bOJRnUXGvbhrnGaPPGY=;
+        b=lU8PHjliquXAfrDtPT+3fq1pnuhG1rWkiZKCryNwNPFXLKflInNixCg7E27uREn9VQ
+         DLNd4a0i5dZb/1189PY/PTVef0xPmVSrRM9rljhOZGFWx+XahghuUMDuCF0DdQW7SnKu
+         yO3DT3TBWyhTjplepkiaFJz8A/eBIfvSDDS3W/ksCyU7iuKzrrSGzVNsgmZ1G7TcJ83u
+         1o4T0MCQaCNxgpkQCgpN6TRduN01wboRo7gwEm+D+oGlltSEb2IPs0fMAMOmFVf6QjHx
+         Y1bS962mqMDI9bUuU36lKYDZDXtPSBTnmYcv/XvuU84gIFgQFOAPb4kouffbqlDTUMe0
+         gjpA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798742623; x=1799347423;
+        d=1e100.net; s=20260707; t=1798742727; x=1799347527;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=wPezw126E3Hvr6q02iS8uPMs9+B9dTMfJ/vJRUOrBUs=;
-        b=rz0Vnv+Rq0NXwVDmcQiFEbFT8chtdgEF9Exw3bkJTKAYq6GD0o16ISTgyToQLxzdUq
-         +cFLVsnu/54NHMJrpO/miPdyftd53thfrPy7tE45Gxy8kpnWgndF4HFgj7MQvmq3Mc/R
-         QZuptmPlzwhD+V586li4dGws2sxRQCGT3HEIG6FGjfLn8po4xpbQjgchd104DdALSgVa
-         XQ+qRpmHRIGZYPuHdTjNxPMzyD/N6hLz1xuZVIwuB25EgeTFRqatalrgUYZ1n6A7VSHx
-         zqQ1xYGYTEi9PbQtD+nE/34fhvJiuEirKpJqo7uu1bGhRdxCC1QWnIR9kM5rzOBdsYE+
-         SSPA==
-X-Forwarded-Encrypted: i=1; AL+hErF/oFmgmpBa8JgxH74cQ7CwhFlZeLrBST5m3EohO8zyFBgyfQsyS+G6KevjclWTkbuGUrw1wP0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHSQe6cYGTNEFZG7CsEvofQlokrIXRD8uKLdMD8X3yrUMzezuDk
-	gxMfODglq2vUjoxAYv1H9N9GwzDRuaORDgnbGH5lWjN9bAb2NlfCshI=
-X-Gm-Gg: AZFdTZfJ4wg9eXKNdzByl2Z+qun34uSHtF5iqnJDYRDSVkxgHxcAkejxdBZiYpP1P4L
-	99CLKku9CO2bt7XiPZBSS7/H1eVjud4aZmdSf2+/NCI9yEnFV5J/IwnNJctxeGCcbc0YfCYRQcJ
-	hVc/S1y9QmGYG5X0a84zge+3sowmC0Sh/R8oZ1pDreTDQufmwyK5rpbLtBL0ydlOms3Fsdhf+Hx
-	jtVdoymBdcseagjj0Idr+txXDlvoQ3pjEdWboM3eIHNtpMbw2UZkF2fWQncEtQc21xFsF/caBVg
-	rKUMg7kgKvt5S+yI3hei8uD6Rk7OzOF684afE0t8Fly2wXeh4LhUzxbqvfbYWeJEFgx0t5+vx9b
-	vcY1d7098BNdGjuNRvF+m1jbUbaOAk5SzBW+76ZHsYl1eJqhBQvu01mxBnZKalADfHS0tqmfDxd
-	Bb835HGQWr0AreQo3nLjNXI1+p3EsdRtkA4qzhIbYJg/1lRnTjCBuax0vIi+2kArnFF1Es/vYHD
-	j712QVk+i6Wq7CNSDCOscISzoY6pyoJiqltF9l7aqRh+Ygld7/yVjGsyRSl+ig7N9gA2NF+YsmF
-	23WcJLfShmHjye7YGsTs4FWQNM6D5xh7hp1t
-X-Received: by 2002:a05:600c:a00f:b0:4bf:3937:ab7 with SMTP id 5b1f17b1804b1-4bf39370c9cmr202015575e9.1.1798742623116;
-        Thu, 31 Dec 2026 10:43:43 -0800 (PST)
+        bh=qC4bRKJhJ61aCRdJ2DqTAPn/bOJRnUXGvbhrnGaPPGY=;
+        b=187/UG3HyGx+F7aM7xpu3zQC1zXJk5LJ8xnCpVAfRsBnOsDgEGlqr0dzEr9N8ZcZsF
+         q0qQYU6rfcd0fCdtteHmfkvN/tt8QHxTKzlhsu9cj7pKYbXP5O4h3DsWNIh4BSsWXuEG
+         AqMofuHjC+ajjd9YPpS+slrOpG0cpit+DEyVPM1jTgwKT6sNHWlYHWT0Xy1P7j8+2X99
+         ee/OZR3wGgpE/oHAEnZcTqvV3sBut7wpDZc5ypsHg3N/rzXAaTuQonS+0sH0uWPl5ZLB
+         xWYLS2ii1DNFR4lTcCproDUa9ct+/l+4eTAMeGkCoODB4/pTdk35H5I1NJsCQHd8qfBs
+         TTyA==
+X-Forwarded-Encrypted: i=1; AL+hErHBPF6CB9NuNkDaST1dLKP8a8YTveLkVt2xOSYnkH6d2cfk5uPEg3G4fvNuFLzCQr62yVKWgFI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uECt4ajk3nhfIjEhV+H7FcneYVU/dMFKhGNwB0QhGBhN9x4u94I
+	uafiXgealxXcxMDmg+WaaNcdyGyVT5l7zOJ8WuNko6kfAILJEd/zuAY=
+X-Gm-Gg: AZFdTZfD9Ka3tDVywrep61/JDIYhUbFNH5ZRE/JmIOvvRinMLBOBsICkXkw2a1maG4r
+	IaStDIXLo92WOo68zvLBX+X8OEcTS4ey1+q5Z2FX64TDwitCDUwnivmYCWF3jmBs8cQ8PlVfvrU
+	B/eXWyKzGVbxd3dGGl/B/82sPJ6hL/4Yyv8I9tDSHW9K4BCKVwv4mPYLupsISUEAAAL8QrY044H
+	rUuG+mpRy5+n9DZ/tXl2aprQh7nSEzHYk/QnzF+s34WMY/Ll+dWSmZFLq1Sl4rbKijo6g5qADip
+	KuYra3AooaIDzIHrVWNZ7QavH95D2LDrq3Wu57wWDWDsEXE5njBlJy2DEX8EO4BCxdWh3+1w0eT
+	r1DCFDqnPlv71JUzNfrIzhDLH7CE2lUqV8IMGoV7N8oMc1SWRc21Nv10pECWgxIA1EvQNZvmt3Y
+	Cvhc0glenZi5eeOhC7s3WGitWX3xB51jQDTpQ2AjNgYjIUrooNs4OJy9EaW/6+tDo7gDGYoyBUP
+	wpbg/LBjJQy/KqIU7ihbl8SLKKRLfok27aRPDJoZCtD3JH8FqLl5PvJ9rdWeDooplGcPA6+WT4D
+	C/d4fU7myCwTbrOjc1bCv1FmD7YIyGVsM7Xu
+X-Received: by 2002:a05:600c:8709:b0:4bd:bba8:3ca1 with SMTP id 5b1f17b1804b1-4bdcf88fc41mr474580395e9.3.1798742726997;
+        Thu, 31 Dec 2026 10:45:26 -0800 (PST)
 Received: from localhost.localdomain ([2001:41d0:303:db6b::])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1420635cfsm52434866f8f.29.2026.12.31.10.43.42
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdd83888d2sm608721515e9.4.2026.12.31.10.45.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 10:43:42 -0800 (PST)
+        Thu, 31 Dec 2026 10:45:26 -0800 (PST)
 From: Tristan Madani <tristmd@gmail.com>
 To: Haiyang Zhang <haiyangz@microsoft.com>,
 	Wei Liu <wei.liu@kernel.org>,
 	Dexuan Cui <decui@microsoft.com>
 Cc: "K . Y . Srinivasan" <kys@microsoft.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
 	linux-hyperv@vger.kernel.org,
+	netdev@vger.kernel.org,
 	stable@vger.kernel.org,
 	Tristan Madani <tristan@talencesecurity.com>
-Subject: [PATCH] Drivers: hv: hv_balloon: add validation for unballoon requests
-Date: Thu, 31 Dec 2026 18:43:34 +0000
-Message-ID: <20261231184334.4043747-1-tristmd@gmail.com>
+Subject: [PATCH net] hv_netvsc: clamp pkt_alignment_factor to prevent shift overflow
+Date: Thu, 31 Dec 2026 18:45:18 +0000
+Message-ID: <20261231184518.4045250-1-tristmd@gmail.com>
 X-Mailer: git-send-email 2.47.3
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -103,69 +108,38 @@ Content-Transfer-Encoding: 8bit
 
 From: Tristan Madani <tristan@talencesecurity.com>
 
-free_balloon_pages() passes PFN values from DM_UNBALLOON_REQUEST
-messages directly to pfn_to_page() without checking whether the
-PFN is valid or whether the corresponding page was actually
-ballooned. Add pfn_valid() and PageOffline() checks to reject
-stale or out-of-range entries.
+rndis_filter_init_device() computes nvdev->pkt_align as
+1 << init_complete->pkt_alignment_factor, where the factor
+comes from the RNDIS INITIALIZE_COMPLETE message. When the
+factor exceeds 31, the shift produces undefined behavior.
+Values above PAGE_SIZE alignment are nonsensical for packet
+padding.
 
-balloon_down() uses the range_count field as a loop bound without
-verifying it against the receive buffer capacity. A range_count
-larger than 510 (the maximum that fits in the 4096-byte static
-recv_buffer) causes reads past the buffer. Cap range_count at
-the receive buffer limit.
+Clamp the factor to ilog2(PAGE_SIZE) so that the shift
+result stays within a valid and useful range.
 
-Fixes: 9aa8b50b2b3d ("Drivers: hv: Add Hyper-V balloon driver")
+Fixes: 7c3877f275ee ("hv_netvsc: Implement batching in send buffer")
 Cc: stable@vger.kernel.org
 Signed-off-by: Tristan Madani <tristan@talencesecurity.com>
 ---
- drivers/hv/hv_balloon.c | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
+ drivers/net/hyperv/rndis_filter.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/hv/hv_balloon.c b/drivers/hv/hv_balloon.c
-index 39c1b793a8934..45aee7a9ad29a 100644
---- a/drivers/hv/hv_balloon.c
-+++ b/drivers/hv/hv_balloon.c
-@@ -1190,7 +1190,17 @@ static void free_balloon_pages(struct hv_dynmem_device *dm,
- 	int i;
- 
- 	for (i = 0; i < num_pages; i++) {
-+		if (!pfn_valid(i + start_frame)) {
-+			pr_warn_once("Unballoon request contains invalid PFN: %llu\n",
-+				     (unsigned long long)(i + start_frame));
-+			continue;
-+		}
- 		pg = pfn_to_page(i + start_frame);
-+		if (!PageOffline(pg)) {
-+			pr_warn_once("Unballoon request for non-ballooned PFN: %llu\n",
-+				     (unsigned long long)(i + start_frame));
-+			continue;
-+		}
- 		__ClearPageOffline(pg);
- 		__free_page(pg);
- 		dm->num_pages_ballooned--;
-@@ -1344,10 +1354,21 @@ static void balloon_down(struct hv_dynmem_device *dm,
- {
- 	union dm_mem_page_range *range_array = req->range_array;
- 	int range_count = req->range_count;
-+	int max_ranges;
- 	struct dm_unballoon_response resp;
- 	int i;
- 	unsigned int prev_pages_ballooned = dm->num_pages_ballooned;
- 
-+	max_ranges = (sizeof(recv_buffer) -
-+		      sizeof(struct dm_unballoon_request)) /
-+		     sizeof(union dm_mem_page_range);
-+
-+	if (range_count < 0 || range_count > max_ranges) {
-+		pr_warn("Invalid unballoon range_count: %d (max %d)\n",
-+			range_count, max_ranges);
-+		range_count = 0;
-+	}
-+
- 	for (i = 0; i < range_count; i++) {
- 		free_balloon_pages(dm, &range_array[i]);
- 		complete(&dm_device.config_event);
+diff --git a/drivers/net/hyperv/rndis_filter.c b/drivers/net/hyperv/rndis_filter.c
+index 9622513275069..7ecb721ce694d 100644
+--- a/drivers/net/hyperv/rndis_filter.c
++++ b/drivers/net/hyperv/rndis_filter.c
+@@ -1118,7 +1118,9 @@ static int rndis_filter_init_device(struct rndis_device *dev,
+ 	if (status == RNDIS_STATUS_SUCCESS) {
+ 		dev->state = RNDIS_DEV_INITIALIZED;
+ 		nvdev->max_pkt = init_complete->max_pkt_per_msg;
+-		nvdev->pkt_align = 1 << init_complete->pkt_alignment_factor;
++		nvdev->pkt_align = 1 << min_t(u32,
++					      init_complete->pkt_alignment_factor,
++					      ilog2(PAGE_SIZE));
+ 		ret = 0;
+ 	} else {
+ 		dev->state = RNDIS_DEV_UNINITIALIZED;
 -- 
 2.47.3
 
