@@ -1,79 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798753769;
-	b=dMO1Km5kKQkUBC5DS9ieFxHLtszON2utehD05Pp1kkgHCqEWKP0JM8KR4Wm+udAD0xBs
-	 Emuz6oWyqqEBS18VIZB9c33B4z7Rmro3TVIC1OiWy14eaorQU+4NtdG0DtavLOpH2pebd
-	 QHssHDN+MlIzNHLCkGOqQsBA8Kn7WsaURbLT7L7T3klRVoAfT2AKGaXBWS4Qptv4N1Lsq
-	 SQSJoltHh1RqaDSeLuyaTwuLOih3JF+oTT+jbqYMKacRkyty2YR1JPwd/2abiYLEENaxp
-	 zU7PI9cqy50rAUmnLGQkx94ukCYTg5mGyqMCSGhW7RpCWCLoW0nIFvx2GBIGavX5Zmg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798753769;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=BOyX8/hl3l1e6zCw+UNq9FOLCW2OaKUTgZX6U3s4ETs=;
-	b=K3nfrALViZ3U6UQs/7qUa93NLtFYVYsNhMJELHm7mhJ4Wzv6GkUxUuK4rAqGgKxBH5+R
-	 VUpFXjtR/TuKw3xxfxe0gWK7zZCiaGo4kiLOMdMrw1+IgS1sJiM58uXn9C0TCVMNra0u+
-	 DQGS5bNMVevbHeZPTF4KGAtKo/P1ScBXZR6+ThsMWjfzyTrns02lPQFiYWoeeQ1c3tP5N
-	 nB+yho7hokOskkeEa9iR5gayWvPqRUojXuxgd6ztGBy/d/zUe54taD0THZZTJunWJ6H+T
-	 vjyMg0yX06w5h3mJZ/0Mf2nHUsNDp4Bb5lTLjXUo0c0MTtwCjQ2lzgVezDVq5y7Mkog==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hZipWOmY;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E4D8606A686;
-	Thu, 31 Dec 2026 21:49:29 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hZipWOmY
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798753769;
-	b=pBG15iCrL2+3sHUW+EKDj+hfzpeDEpYYfyatYF64/BZJXD2xalBg+gAiQeF09Pji6/oL
-	 krmUKK5RXju91eKqtoEBy3wsNK5ism9swq7ZVhnAnPP3/bhiUiNcL8AqeJJWitDXfPgO1
-	 tEk3VufvspGA9vAfCQXCjZbKk8JfNu8X/x94sN7+skCdbf6gF4uiOtfNCoUeUg8fBpk31
-	 mUS44JCcuGu4UvsaRECTqcz+Z+eiaeuba9GcDz2T3hRzxL7tW64StMRsVwwzZu76BCImn
-	 feU3OLkBvxC6Cv4um6kQQ80qStRM0W+fB4joRgufI7mKjvaANFNNQfpBPK5FayTJl9Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798753769;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=BOyX8/hl3l1e6zCw+UNq9FOLCW2OaKUTgZX6U3s4ETs=;
-	b=ou5PAbXaPxNSPbZYaa7G4QJ4DvqdJiXvUocWdVpnBfOyKJMMhNm8BVpARbFv6hDga1Ay
-	 F2LX4IF99e4ejjf0JZSyGKs2p3IQCEl8+GsyrQbzKaBkl+3QadjVxMS0fvc2ha2K0bUkY
-	 pi6abJCniWaJlHEh6Gmlp5V+Jc5XQ611dsddL8ZHz3d0kjwPQ7nN2uI4M5koqrIy+zDCf
-	 4qqv1bUDmeOwXJnNjcHItdeu2wvFMwgaeY2LJvfvh0CJTEQ8vYDBOHr37el2NIcFp8AA1
-	 CkYSZbbSFan80xhf/TkPZ1bkQHd5TSbIl00pKDQMr10VcK8aE5NR5Apfxfd3S1+zZvA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.228
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798754831;
+	b=Rd+A1tgsPNSCJ57vdmwEPbX2YWJxo0Ld4PxLybC8y28hERJ5W52DPOkkcaIsi4lrZ12g
+	 t4huV5l9vx5baJqdb4oesqGRVZi2t5I5qTQmiSnUxk/qsufq9MXsqV8BTgU6X0JfV2E8k
+	 zxlTWApZ4RKTciG76zQS02xNdeIcSBIkq/0+P53m089eRAVoyk/NrstefzK+piNqS0iwq
+	 tV4p/bJ2xoEGRmgRENEG6gqWQaXfVKJssZqNXmzVYbWc4569Oe5XCnfFULUgrZWqbf/r8
+	 4Gt1GalVUuuuMcp8PvXuolB4pIibRJBqBdzbq8N0ubX0v6dbRs9D7YVlwC/hhCMsOmA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798754831;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 X-Relaying-Domain:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=UgGeediPtsDpq13Eg6BKYOz8UP9iIvkmIuylimcVdgM=;
+	b=5AR+Q8VSbzx9fcm+H/Wvl+N66gTpgX4AIS6q7/6bS7C2DovPwTIseEaWdAgJPBX9qWkq
+	 48R+QBdORRSdeu0mchPGzGB/97oSKFVE8XSLpNHZQ25cmovQocddMFCMaqmiHrO6amiWd
+	 O5zSg+c6+jf24qx16UXjpDcVpXUgMEGTidSpQCu91xATQK3TZYv4t7mDfBPaCZ98p4OY8
+	 sz+zMBJK4rWryFpDcLHFXxecj4iFIn+FbXVmsQiqoRSBhperrSTQNQ73tGZGEdBdK9mtd
+	 D2DRcEoH6slPhvNOT7Hd6xjSqHY2wzV+mSs3XG2Ra7xjNVFM0W2BnazV5ki6n7+i6HQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=purestorage.com;
+	spf=pass smtp.mailfrom=purestorage.com;
+	dkim=pass header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=KCK206s2;
+	arc=none smtp.remote-ip=209.85.210.228
+Received: from mail-pf1-f228.google.com (mail-pf1-f228.google.com [209.85.210.228])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4B2B91F000D3;
-	Thu, 31 Dec 2026 21:49:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798753769;
-	bh=BOyX8/hl3l1e6zCw+UNq9FOLCW2OaKUTgZX6U3s4ETs=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=hZipWOmYGboSX3ap7XmiIIR6OkAcX7++n0+mbx98hgZ90AVVZ30iTCuZ39Ibgx+IH
-	 WoSZfVZk0wyPaXzntpoi4eklYyUv3JSXHyImCRLilFk1k5wx1dI+4g6C5xXXz4UdjG
-	 WzCt7lv9m6NW+hfwTNGfZp8nby2kpyH5fApd6DmZ8tQAwRiqhpmHMRXclqotA7cg3Z
-	 X1q5kZvYfjnBngdos3oKJ/UffTX219OvJ/F8oIElDPlrStIjZNsqmO+ScJJ5zzHb3J
-	 38dNNhhoWQhqxt0xi9zqsfRBCuhyGWgNfSbpL0N8oanxwCD9X2EfyONtiBW5Wsv3wF
-	 rVatANecKEkkA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CDCC454F01;
-	Thu, 31 Dec 2026 21:49:27 +0000 (UTC)
-From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
-Date: Thu, 31 Dec 2026 22:49:27 +0100
-Subject: [PATCH v9 4/5] btrfs: lock the inode exclusively before a direct
- write expands it
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E99ED606A684
+	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 22:07:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E99ED606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=purestorage.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=purestorage.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=KCK206s2
+Received: by mail-pf1-f228.google.com with SMTP id d2e1a72fcca58-8f2f4266d5dso686273b3a.2
+        for <stable@vger.kernel.org>; Thu, 31 Dec 2026 14:07:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=purestorage.com; s=google2022; t=1798754830; x=1799359630; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=UgGeediPtsDpq13Eg6BKYOz8UP9iIvkmIuylimcVdgM=;
+        b=KCK206s2YtLsaKqt8wr2w6CJyQn4n+/PWyYuFlMEJXBzsHgnnr50rbDE+B7nzQT9cv
+         eNU8NuzgZxa9zkOyZVsQikmukuXlgMQqqW9moJnTgGJuqmBzFHqmi8qW09MNojpelwtk
+         h8ZGz1HpZNtqNJ1pqH2lExPRODyLW4QTc5/05VZFrWhEOqrds3NERDP3ezWIn+7+vWqm
+         UMx4P2GomgQiOtyZR6mEpQhoZeQAfB4xzA6Dzq4GuEcXlPxFNC8TP8OLncB6ou48EbbB
+         vkgav5g/En14f+9XvZMUSXCyry2tAxvHF70c81sQL+mH/Ne9nwXWVqqiykxfgU2gkV3s
+         Yl4g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798754830; x=1799359630;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=UgGeediPtsDpq13Eg6BKYOz8UP9iIvkmIuylimcVdgM=;
+        b=cavxZBSFnNoP9+Og2C0FjpY+tzntVFYnQFb8DYOvUepPy/mQSFQCrPSw+U8d3w/B+2
+         ydE8pdn+9Bg74A6lhLzUZv0zb1UtrcaIF6yP+japQiS6sElFtE2a6tlJEii5BCHU+VTE
+         C7ksY3fP29Yd1OC/FMPQ19wzKTzx4YU5vthvOF3B5pCnFx0sMjs2Wpt8nlblqodrIgqB
+         s1j8TmEiZHYPj/zk3iYFu8+ntK7oWQzkJHYVNsaOJ+qiOnSryXJAbu0rvHWic+Ey3+H+
+         ROVRUkeUPlXxz8Ib9qP2xB5w+M7mDDeOZCZd/2LZEUW6ZaiXCV6e6EzOGtQ7LoE5jZDj
+         JGDg==
+X-Forwarded-Encrypted: i=1; AL+hErGxM5GqZEwcnUHBZwIUwJJpJRYbOqkFTbx2oCSwQ7h7zQCMhpoUjrXqAS/t3uGTRhcGMF/B4OQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFzYgTrSUosSynqPI29U5OnTjedBOId04Y071WOkqHiNj5ojKMk
+	7yDTxOd9ml47LsrWzz+bnLKBRSTxaj8ae47d/N1WjBBO0Hufu/6A2SeN98915V4PAGMOTjhc6ps
+	7Ns+/bn+ngYRaDKdojOYCUgb6EDVDVC4ogX65
+X-Gm-Gg: AZFdTZciqU1zYcZyXDEyE8rSDZuLrj5Qen4ZbZ8C3BSg7aVGewfH8deyAsyDEtmRorn
+	XhJvUL9vwD+VTpyns61rzVMQRpTTPg3V1L/75UN+qztehKv7cZhj3z8tdPZhu7Z7ZPHY0mF1bCz
+	dW8p3vPb+Rtvx/jH3A/5nWkbC9R2GEQEWRNfrHAQuP9RiwV+alei3955ndCVYgiU0cUc7ZUQBfT
+	u0pHSksOOoadsWIR0bWZFxYC3zdUSkFmjvUS7W6V+JNlOIBtIbbUaHk6v+v6JrfqIw5SDazZb5e
+	rnex9I0tAkotRklu/DKV3lb/5wqPAGINZTKXiMcW18PAbwvF9aYqPGKA0JnfH+PdPNznYGARrFq
+	KsUguPXMD/BOi8Rt3Dj051gzNBk6Tzc9VmG50c4NQ3TKPdA==
+X-Received: by 2002:a17:90a:a90:b0:3bb:8c65:c308 with SMTP id 98e67ed59e1d1-3bbbb48b123mr19635946a91.22.1798754830148;
+        Thu, 31 Dec 2026 14:07:10 -0800 (PST)
+Received: from c7-smtp-2026.dev.purestorage.com ([208.88.159.128])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b9c6c8b43fsm13509759a91.0.2026.12.31.14.07.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 14:07:10 -0800 (PST)
+X-Relaying-Domain: purestorage.com
+Received: from dev-rjethwani.dev.purestorage.com (dev-rjethwani.dev.purestorage.com [IPv6:2620:125:9025:23::2ea])
+	by c7-smtp-2026.dev.purestorage.com (Postfix) with ESMTP id CA29440125;
+	Thu, 31 Dec 2026 15:07:08 -0700 (MST)
+Received: by dev-rjethwani.dev.purestorage.com (Postfix, from userid 1557719937)
+	id C7612DC08EA; Thu, 31 Dec 2026 15:07:08 -0700 (MST)
+From: Rishikesh Jethwani <rjethwani@purestorage.com>
+To: netdev@vger.kernel.org
+Cc: Jakub Kicinski <kuba@kernel.org>,
+	Sabrina Dubroca <sd@queasysnail.net>,
+	John Fastabend <john.fastabend@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Willem de Bruijn <willemb@google.com>,
+	Tariq Toukan <tariqt@nvidia.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Joe Damato <joe@dama.to>,
+	Alice Mikityanska <alice.kernel@fastmail.im>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	linux-kselftest@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	Rishikesh Jethwani <rjethwani@purestorage.com>,
+	stable@vger.kernel.org,
+	Chris Mason <mason@kernel.org>,
+	Neal Cardwell <ncardwell@google.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Boris Pismenny <borisp@mellanox.com>,
+	Aviad Yehezkel <aviadye@mellanox.com>,
+	Ilya Lesokhin <ilyal@mellanox.com>
+Subject: [PATCH net v6 01/10] tcp: stop plaintext writers once TLS device offload owns TX
+Date: Thu, 31 Dec 2026 15:03:38 -0700
+Message-ID: <20261231220634.2990932-2-rjethwani@purestorage.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261231220634.2990932-1-rjethwani@purestorage.com>
+References: <20261231220634.2990932-1-rjethwani@purestorage.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,81 +126,93 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261231-btrfs-truncate-qgroup-v9-4-24654387af75@proton.me>
-References: <20261231-btrfs-truncate-qgroup-v9-0-24654387af75@proton.me>
-In-Reply-To: <20261231-btrfs-truncate-qgroup-v9-0-24654387af75@proton.me>
-To: linux-btrfs@vger.kernel.org
-Cc: David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>, 
- Qu Wenruo <wqu@suse.com>, Filipe Manana <fdmanana@suse.com>, 
- stable@vger.kernel.org, Ernest Borowski <ernest.borowski.git@proton.me>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1670;
- i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
- bh=LXxphGxS1dzA+PCFTciM8z+uSOSUqGwXlEgt2ugTE8M=;
- b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmyzs08Mnvw+J7dN/6v3sVe/jiU7ir7/6Dv/8hp+3y3MJ
- wqPzd7J0FHKwiDGxSArpsjS8f9GiE/It0/L4rT6YOawMoEMYeDiFICJuNUyMlxcIJEp7WJ8ftrF
- 67pL1JZ4qW503KRZcPipCs+hroM9sxcyMqz8IbFJ97sWi7BPE5OM0dmLrJ4X+p+cL8s6cFBXuWT
- zJHYA
-X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
- fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
-X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
- with auth_id=1589
-X-Original-From: Ernest Borowski <ernest.borowski.git@proton.me>
-Reply-To: ernest.borowski.git@proton.me
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Ernest Borowski <ernest.borowski.git@proton.me>
+A plaintext send() can select TCP before TLS_TX replaces sk_prot but
+acquire the socket lock afterward. A writer already in TCP can also
+drop the lock while waiting for memory and resume after TLS_TX.
 
-A direct write that ends within i_size takes the inode lock shared.
-If a truncate shrinks the file before the write gets the lock, the write
-can start past the new EOF. btrfs_write_check() then calls
-btrfs_cont_expand(), which zeroes the end of the last block and inserts
-file extent items for the hole. It needs the exclusive lock for that,
-but btrfs_direct_write() checks i_size again and takes the exclusive
-lock only after btrfs_write_check().
+Either writer can queue an unmarked skb past the write-queue fence.
+TCP can append TLS data to it and send that data unencrypted. Starting
+a new skb is not enough: tls_push_record() fixes end_seq before queuing
+the record, even if the push sleeps or returns a partial write. An
+intervening write shifts the tail past end_seq, where fallback can
+mistake plaintext for the next record's header and nonce and send it
+unchanged.
 
-Do that check first. Found by reading the code.
+Check for device TX in tcp_sendmsg_locked() before the copy loop and
+after each memory wait. Reject writers without MSG_SENDPAGE_DECRYPTED,
+including sockmap redirects. Return the bytes already queued, or -EBUSY
+if none. PSP sets sk_validate_xmit_skb without using the flag, so exempt
+PSP sockets. The second check runs only after a memory wait. Software
+kTLS TX doesn't set sk_validate_xmit_skb, so a send() racing TLS_TX
+there still completes in full.
 
-Fixes: e9adabb9712e ("btrfs: use shared lock for direct writes within EOF")
-Cc: stable@vger.kernel.org # 5.11+
-Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
+Backport commit f9114ce75b59 ("net/tls: don't use the TX software
+fallback for RX-only sockets") first so RX-only offload does not block
+plaintext or software kTLS TX after device-down.
+
+Chris Mason's review bots reproduced the unmarked-skb race with veth
+advertising TLS offload. On two mlx5 hosts (TLS 1.2 AES-GCM-128), the
+TLS_TX race selftest failed in 5 of 5 executions without the TCP fix
+and passed all 25 runs with the series.
+
+Fixes: e8f69799810c ("net/tls: Add generic NIC offload infrastructure")
+Cc: stable@vger.kernel.org # needs commit f9114ce75b59 ("net/tls: don't use the TX software fallback for RX-only sockets")
+Reported-by: Chris Mason <mason@kernel.org>
+Closes: https://lore.kernel.org/netdev/1796814038.1.18709.0@kernel.org/#t
+Signed-off-by: Rishikesh Jethwani <rjethwani@purestorage.com>
 ---
- fs/btrfs/direct-io.c | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ net/ipv4/tcp.c | 22 ++++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
 
-diff --git a/fs/btrfs/direct-io.c b/fs/btrfs/direct-io.c
-index e714decb708..2a7199af64e 100644
---- a/fs/btrfs/direct-io.c
-+++ b/fs/btrfs/direct-io.c
-@@ -1100,12 +1100,6 @@ ssize_t btrfs_direct_write(struct kiocb *iocb, struct iov_iter *from)
- 		return ret;
- 	}
+diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
+index f98c106db550..c96d235de472 100644
+--- a/net/ipv4/tcp.c
++++ b/net/ipv4/tcp.c
+@@ -1119,6 +1119,20 @@ void tcp_rate_check_app_limited(struct sock *sk)
+ }
+ EXPORT_SYMBOL_GPL(tcp_rate_check_app_limited);
  
--	ret = btrfs_write_check(iocb, ret);
--	if (ret < 0) {
--		btrfs_inode_unlock(BTRFS_I(inode), ilock_flags);
--		goto out;
--	}
--
- 	pos = iocb->ki_pos;
- 	/*
- 	 * Re-check since file size may have changed just before taking the
-@@ -1118,6 +1112,12 @@ ssize_t btrfs_direct_write(struct kiocb *iocb, struct iov_iter *from)
- 		goto relock;
- 	}
- 
-+	ret = btrfs_write_check(iocb, ret);
-+	if (ret < 0) {
-+		btrfs_inode_unlock(BTRFS_I(inode), ilock_flags);
-+		goto out;
-+	}
++/* TLS sets record bounds before queuing data. A writer that waited for
++ * the socket lock or for memory must not take sequence space in a record.
++ * PSP also sets sk_validate_xmit_skb but doesn't use MSG_SENDPAGE_DECRYPTED.
++ */
++static bool tcp_sendmsg_bypasses_offload(const struct sock *sk, int flags)
++{
++#ifdef CONFIG_SOCK_VALIDATE_XMIT
++	return unlikely(READ_ONCE(sk->sk_validate_xmit_skb)) &&
++	       !(flags & MSG_SENDPAGE_DECRYPTED) && !psp_sk_assoc(sk);
++#else
++	return false;
++#endif
++}
 +
- 	if (check_direct_IO(fs_info, from, pos)) {
- 		btrfs_inode_unlock(BTRFS_I(inode), ilock_flags);
- 		goto buffered;
-
+ int tcp_sendmsg_locked(struct sock *sk, struct msghdr *msg, size_t size)
+ {
+ 	struct net_devmem_dmabuf_binding *binding = NULL;
+@@ -1244,6 +1258,10 @@ int tcp_sendmsg_locked(struct sock *sk, struct msghdr *msg, size_t size)
+ 	if (READ_ONCE(sk->sk_err) || (sk->sk_shutdown & SEND_SHUTDOWN))
+ 		goto do_error;
+ 
++	err = -EBUSY;
++	if (tcp_sendmsg_bypasses_offload(sk, flags))
++		goto do_error;
++
+ 	while (msg_data_left(msg)) {
+ 		int copy = 0;
+ 
+@@ -1429,6 +1447,10 @@ int tcp_sendmsg_locked(struct sock *sk, struct msghdr *msg, size_t size)
+ 		if (err != 0)
+ 			goto do_error;
+ 
++		err = -EBUSY;
++		if (tcp_sendmsg_bypasses_offload(sk, flags))
++			goto do_error;
++
+ 		mss_now = tcp_send_mss(sk, &size_goal, flags);
+ 	}
+ 
 -- 
-2.98.0
-
+2.50.1
 
