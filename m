@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.149.158.117
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798711625;
-	b=cSQabxzbzI1/NlxTYtUS0Z8ammif5/MQlIFlwH13S3sUE+PqKbHcvUk9//LMwCaQ4CuP
-	 7aMIpHGySP6wWn/1yxRxAT9DaAR6D9i6QkoPFd3IQ9/Hsk6nNKAwS0SMP+4vNbtyA1//p
-	 GnfpqNi7w3sMbAGekt5vtvU0ofqiLDx1uxQLxovOpwVTbC+lwo0gER2XjAhE22RoOkqc9
-	 vr0M31rY3e2if5U3szmiR4iJy+/DWEktHolgQ/1olm4Zhk2J/gv/tG+CvDKDr/J59c/L+
-	 YDJp5aS29KQoYZ1thgZ3Ca+0nmi110rh9ftsnOe7O2dyP2YtRZg+f021vOeX7M/n03A==
+	b=00WR0D9a/EorpAsX6JHX6xuz0NoKjd/tv4RiOTFHDtZ98LX3QmopruQNgwrhUV1sogDP
+	 wwYcV+VXxKwoYFDhg6LP63ZrK3DHicPEH3lWhEjYahelc/o3gkiJu3d0P2zF+I+Lou8ac
+	 r7Tkzlz38L+QqlOldld6pRtqL41UReRn87rimV421e3Gtbs5PMtfpwRhKcrgrUQgMlWdw
+	 2n3GqgaB4VXwnojwy7/LV9fqxlhhzd7Zg1l6or2XJEU2X7wIcQmTLAJ9/9r+qQVwlYj1U
+	 eWudE1dpcS6lTAPa3C9RbbLk+2Jq66nyliawygXnaknt2caJNEuOcibpg5ePEPOzH5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798711625;
 	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
 	 User-Agent:Subject:Content-Language:To:Cc:References:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding:X-CMAE-Envelope;
-	bh=Q/jEqYNtwIqdH6JNps8ADR8Ajugta7fmneo+9EykQbg=;
-	b=Ub1NErnZK9GTWKbHwMKVNMyrsZloMTlIbGbrrSoSlexl3ACzBOfBy9sSTI5AYsEN2L2m
-	 JT9J4XwhGzxA5l42nbzAuECYAXSM4CYyhDELPHjzuMO8Jb8fnSBaYvcgsVmQT4byjW0yx
-	 Z8BTGLuORGp+JB03wQRNCZnqCNAaDFFglhTS6TE6JXFTTP1VOXIA5+kUPU3zZiZM33J0x
-	 jDS2pXBS5OlQipWQTLiBjFPzuvl5/cpF8KrybDPL6ZtzzMNVkz+qp2YNr7OlK6n3jKXQa
-	 qL/coRYqNMpNqY8R5Ykb/ivhu8Sw1jeKkQTy5nMarsq4H2mWV0ouxx5O40qERqMq9TA==
+	bh=17Em4Vka8wXcWakFY9QaRnQIsm76cD+B5WxoZNwZJ/0=;
+	b=48i89+sq72Kry/DoeuEEDBo48BxdLPdv5a6z3nWYDKJwe+xJbIGAph8tsclTPksvBiJu
+	 w8dFFOp5XZ4TpchUApvWr41osniarsNc6Rzp45cA0aWP06roxal9gtWvZrr5KfR9f3wSM
+	 h7RXItPiw/aKtPqtgGcEktoQdl6xZqsQbeaI7rrbGtMXSUXrgFBGtVE5WDKndJ5WccVkS
+	 8vUObfT6Etuic1rZbGfCskyPjr/iK3ZUOEWj5ydhWXdBTTktxJfA66jQtEpSUVfQ1vHBV
+	 EcL/1JqEsgjfaXexfkaIqDMuXf3PgYqXcNU6KyBONFU6l51epNaEZB2o2TfhKwS5Wfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=enneenne.com;
 	spf=pass smtp.mailfrom=enneenne.com;
-	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=R69jJYYw;
+	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b="DOTT6F/f";
 	arc=none smtp.remote-ip=62.149.158.117
 Received: from smtpcmd03117.aruba.it (smtpcmd03117.aruba.it [62.149.158.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EAD4606A31F
-	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 10:07:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EAD4606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2259606A686
+	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 10:07:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2259606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=enneenne.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=enneenne.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=R69jJYYw
+	dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=DOTT6F/f
 Received: from [192.168.0.186] ([101.57.122.26])
 	by Aruba SMTP with ESMTPSA
-	id jD3exn1vcW4WdjD3fxETgo; Thu, 31 Dec 2026 11:06:56 +0100
+	id jD3exn1vcW4WdjD3hxEThI; Thu, 31 Dec 2026 11:06:57 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
-	t=1798711616; bh=E3w8LrxmEuFa28S99dlPnqDrCxuB6Swq33jDWkIWYLA=;
+	t=1798711617; bh=tGFE98t8uL1vj9HUTQ4aQLYZIRgsNiMeRWkfh6daXMc=;
 	h=Date:MIME-Version:Subject:To:From:Content-Type;
-	b=R69jJYYwB3VsW9lY8bkRX1RZi/s0Ia+1I5sRFNKXqd1HKajAvxY3Vy+GOF1FX9+Qy
-	 d5tbeqQL4WsOf6+VTqJgmxg6I8dd4HLSSxeJZsuIxmQSAjaYimyT9ZrwvChwN/XPk+
-	 Mg5bu9kS0VdifbfHmxByVDRT8OesRcZauOCnQygNRWH2Kc/RPH2epgND9IcAwPyoeX
-	 IgijclT8i4sR+crJ0d5kLRSabPlvKaBToFsLx829RbOm5FJN/Vlw2mUxsK5IZg+7cL
-	 5ysWf/QypnqOg1CO0c24oVFFRBO4YPK2poYzBkDvbMBWyKfdK7WpttzfLE/Wjg6Zhf
-	 apUvmU4a5Zr3A==
-Message-ID: <fc8d051c-cbbc-4a6c-841b-9a51bc7593af@enneenne.com>
-Date: Thu, 31 Dec 2026 11:06:55 +0100
+	b=DOTT6F/fKFW9yMGjcR9BoS+BWJGEpGohAcREu2Y7aPy6VhuQWWiP9ialDqWZSOWq3
+	 8R70D63T4ORiUl0upHc+Wg4ZIMFsE+dkTrkE5KgFG9Q5pZl759sg/GBDTul4ES7sQA
+	 7/AKSsrLCCl9438R+I1qGvdAzkO/W1bGBSKFReDVYWAfkb+NmOKf7c1fsRPUm+AiDY
+	 lpUy4jMvea30e6kB4kyMRYd1uHYq0W64GKqR/VprAlOMKTqNuzFLV7VWRMND4tkpxe
+	 /KZoSlSjwwwlOVV0zyLoQ1S7RmQDe6vgVoPeUGYxK/d2LgY9orK1QDGF/NSEB80Dom
+	 y2kKaeCro7t7A==
+Message-ID: <f4c3691f-d7c2-42a0-854a-f336a553fc54@enneenne.com>
+Date: Thu, 31 Dec 2026 11:06:57 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -57,43 +57,37 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 3/7] pps: generators: fix poll support
+Subject: Re: [PATCH v2 6/7] pps: generators: stop TIO driver from writing
+ pps_gen->enabled
 Content-Language: en-US
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
- KhaiWenTan <khai.wen.tan@linux.intel.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Thomas Gleixner <tglx@kernel.org>, david.zage@intel.com,
+To: KhaiWenTan <khai.wen.tan@linux.intel.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Thomas Gleixner <tglx@kernel.org>,
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>, david.zage@intel.com,
  weifeng.voon@intel.com, hong.aun.looi@intel.com,
  christopher.s.hall@intel.com, khai.wen.tan@intel.com,
  linux-kernel@vger.kernel.org, stable@vger.kernel.org
 References: <20261231153637.3736847-1-khai.wen.tan@linux.intel.com>
- <20261231153637.3736847-4-khai.wen.tan@linux.intel.com>
- <azYFdCdgwdQZ6hd_@ashevche-desk.local>
+ <20261231153637.3736847-7-khai.wen.tan@linux.intel.com>
 From: Rodolfo Giometti <giometti@enneenne.com>
-In-Reply-To: <azYFdCdgwdQZ6hd_@ashevche-desk.local>
+In-Reply-To: <20261231153637.3736847-7-khai.wen.tan@linux.intel.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-CMAE-Envelope: MS4xfIY2bMfXoW2jos7lHAxjGJ4+aWQSEHByTWBmege1j/d696xvSre1R6bNPsJkIKaBn3dwjBOr8CdOz3eVtKgdC59iyLQR1YUVnXV3zTJ/C7Fa4V7kSgkj
- MfcPzeNTzOwacsuX/aM//5/x3cP3OEHl7osIyblVtnKgvFWfkxgvLM2YvHkjEUrXu1y/hyTvNH8Wo5kYRY0Q+BcPtChu9VTGpLLkg7o58d1k+vS1Q80crWhG
- DfknmlCvFskMkcp8i+aR47vlkSdXZYnhxQ4CYvPA+vpOzbQZnY9jGIW+3+/YzJSsAuewpYkLCvOLypBxVgTwDInLkFoMi4IBJFPQ7BR0irj26RJDzVdds/TZ
- s+0p94pakVv/kLhbp/Hu23NzFEul7zhj3R6Xj9815dddfFhPrJ5O+aMwV8p86tLu1IHXOxUDLGlD7oTEmWi7cQJk8HzDzLawJeyuBKUXVZfuqfBguHFaoQ9A
- KkqYKSp3vvQ0DI3PRkYw2Rk6zvg66JtVwr5QLk/dkyo2sw6wr68eVHGe02qiucDnlbwjKvt7kiPLa59emUoGSCjxiwZ7vAc/tWFRvg==
+X-CMAE-Envelope: MS4xfJ2h9KMzYxl7gH7fgr+cx8P42T0mM6BWJ8vq0kinP8IudGCMWJUJ5RN1/tpnzAVGmOShmfaM+YVmJYxTTYazC45VGZ2u7smUNReFC1xuZ6djRR1nlqK0
+ tizEKDKtKkE6K7PniEuvzJq9tZAgHUWxks9PI6PBH5sW+7FJChECQERMENvclLXHR8+oNeoS49F3hja9L7DHPPSRBNi7ss5PCrRvKPHK1aAH6tNLWGIs029X
+ FH0rLSbki2mpvlrCJv+GXgZRFZdymfwpif7wQHsZ2en8UA3YNnr8wdbhVE0yZ2icIlmgA7DBT70riUT8qPss/z2RJDmtQFE0ZwFx+ZCz31BpGWsRisZ8oVfE
+ NV9Tgi+UiZurnC62jQkrVKkqcxdyA7vC0qFSPW1FFT0/yo13aIc1BQEoDrfmu0RPTLCDxNOlA012UrH1B2H7hKN+keKgNCgqJbrSY4ebn8Iy+rZ8lLCFBvjf
+ MfaipQ1I2QpgoLUDUwwqQruHKUvhH8tSAZtzFz51jgrCYRTLl0BGQeplg50f0qhpX3ACcoGkliBn5roAnu3YA+9QsT5h1TnPmqT5tQ==
 
-On 31/12/2026 08:34, Andy Shevchenko wrote:
->> struct pps_gen_device {
-> 
->>  	unsigned int sequence;
->>  
->>  	unsigned int last_ev;			/* last PPS event id */
->> +	unsigned int last_fetched_ev;		/* last fetched PPS event id */
->>  	wait_queue_head_t queue;		/* PPS event queue */
->>  
->>  	unsigned int id;			/* PPS generator unique ID */
-> 
-> Side question (mostly to Rodolfo), are we planning to switch to kernel-doc
-> format for this (these) structure(s)?
+On 31/12/2026 16:36, KhaiWenTan wrote:
+> Fixes: c89755d1111f ("pps: generators: Add PPS Generator TIO Driver")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Voon Weifeng <weifeng.voon@intel.com>
+> Signed-off-by: KhaiWenTan <khai.wen.tan@linux.intel.com>
 
-Good idea, but in a separate patch, not in this series.
+My Acked-by on v1 5/5 still holds, please add it in v3:
+
+Acked-by: Rodolfo Giometti <giometti@enneenne.com>
 
 Ciao,
 
