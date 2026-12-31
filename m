@@ -1,113 +1,111 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798706044;
-	b=NdABN7uOCPCKsjwqgCarH1edQAyalG+hmNalugkXYBs0uvLHXc8Nw13B0sl4WEJr7+J+
-	 2w1l0tKKG1sxCRCwjM87fDoL02W6uBD8FjbOiAw2nGHB4eBVcdoutJyZhF5qsBNrHCpii
-	 wykgjCz57Zf1dNpySNsG66TyCpedI7bYLZGT9LlOb6TjS2+ZoGwtT6T/CfjAnfEjJrJBv
-	 QNleAy4hEguNuTvUN2a9qo+eL5Gfz6FiUWmUV2QzPuGVM/1PWcmvOuG91f3Il9ZolsQkF
-	 QW18h92eyE4noXcFLkCj+o9tKmLvHuX4D/0zvYxCp/12EZq6arDVonfYgkxUbyHmVVQ==
+	t=1798706191;
+	b=K6kHevfAJ1nEQXya4a8e3+QWP7StDPuBTEEXiyJRH8juIA18+KAt1Kw69lJyoRNpxUTK
+	 Vk7OAxtP5A3FZU2BQX0wLdKMRuOewczXTqT2f2q82XbVaXapgiDfy2iHrCdzWmFwd4WTq
+	 sT8T7p3W5ZTqCZrMco1PBWQrLcGWyGD/6aMXINVaXdupU+f2giCHlXVKenq+fzeP7nlGN
+	 5mcBx+jQfljaEakD6+Yx7FTE2CNoQ1KIu4T+sUdZhc2I+8X8HeY8UIRm1ghP/4Ss3TxOC
+	 neDI5ynhgsKvgyDfw81SBKnaZ7X6FRg9zy7JQ7lOcdKV+Lb+Bkc+chAXTnCWbBUnTgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798706044;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798706191;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
 	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=cVjbc4m8ipGKL1f+GVItlrKX9fvVWPS6DJbOy6H29YI=;
-	b=sWYwmC6vE3fqIqteMAGKNANl3dmXxXI9W21K2Z4BLlBZXTowSwzGV4pCnpYFb0yEg+Ba
-	 T80rVUG8Zpk3uleni0nMMVHkqCyvVzogkg2SMiPhST9aofmCSO+uwMlMYvViCsWeDUXvT
-	 QXAhq0CUgz3ck+tXMPQGKfAbMFMUbY9jIxpDR2dKoHi8ZknX3NCtOTwmDFbnx5aqx1UTr
-	 s3D0CkPBmAZcszz8u/dDI2ksjChk1wNHPR++Y3cyFS2ABVVTTeqSEMcpcZikwx9kX9e07
-	 Xsnb47Zx4UmvALsGMKmNGaC4zsmjXv45kJWcnhHKbuXlpHVkXM7ug2Op1NwTS4H8vFw==
+	bh=O85inqVJLJR/z8ffmnK8hLh7ca+SXs6iqtpVLCrzf5o=;
+	b=NmF4fqr13A/cX8GW+HDEiPWMxyFPH5fE4P3c5pZRyMGCWMrTDckOu6hhIBCPY4H2cNbD
+	 sAV9aPfaNvgxORoU5ooQ2lLPjV1wFA1sw6G7iU4TOMdGzxbP26cVTGXAULg0yep4mI0tt
+	 TIJzsrhAs9ABopdtrswmeTGLLG50yIL1c7jNba2fJKv2BdVgWp3mV0h6wdwzuxz+zy2Q9
+	 sqeNKGQaPkTg+Xqy5voMbo+bcf9syApy2M9jZMzpN0oNFAcD24I9/7AkW/nIvbHevWzKR
+	 ePFUPQk6AvHIrNGLC02wiH2D8nUku/fd4qUa7+0utEQLhDxRssZ1L9U4VB23Oylg54A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="Vj3qwM/q";
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=HdQmHMsz;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=A7gHzE+a;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=HHAow2r5;
 	arc=none smtp.remote-ip=170.10.133.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1372606A683
-	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 08:34:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1372606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBB42606A31F
+	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 08:36:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBB42606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Vj3qwM/q;
-	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=HdQmHMsz
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=A7gHzE+a;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=HHAow2r5
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1798706043;
+	s=mimecast20190719; t=1798706189;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=cVjbc4m8ipGKL1f+GVItlrKX9fvVWPS6DJbOy6H29YI=;
-	b=Vj3qwM/qwkrRqri3fYlkEmBkWvK6MZJoN+v843QNPYl2W1gsP3/vL8Msvjsph19C1gBN6E
-	8fXKI8XafwwCfiaoTdcv0RgHRi/ISlQBGTtAK/1raNRF9tbhwnoB+GTOH4N3KbKFQRpEJ2
-	cEdYFAlei8L5dQ/9anOIiEy/MYwCIwI=
-Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
- [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
+	bh=O85inqVJLJR/z8ffmnK8hLh7ca+SXs6iqtpVLCrzf5o=;
+	b=A7gHzE+aohE9F4A0UiC8lEzUEzpcZc01aWhzono27WV3YKp50NLRpkx9agWLCABTQq5Jq4
+	CUTxnMv97suuLq6QNS+2HMnnL52y2xdDi0hs7Q8WlIhMQhwwqZYsvzsjoWBKz3Nzve1Dtp
+	DvHJYrDGnSj+tQiARbgXhfwZ8OWJnBQ=
+Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
+ [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-572-ApJ-sQkpMw242q6csVX6CA-1; Thu, 31 Dec 2026 08:34:00 +0000
-X-MC-Unique: ApJ-sQkpMw242q6csVX6CA-1
-X-Mimecast-MFC-AGG-ID: ApJ-sQkpMw242q6csVX6CA_1798706039
-Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4bde266c90aso44613095e9.2
-        for <stable@vger.kernel.org>; Thu, 31 Dec 2026 00:34:00 -0800 (PST)
+ us-mta-622-oE2ATCwBNSKj6B3fUT1zBg-1; Thu, 31 Dec 2026 08:36:27 +0000
+X-MC-Unique: oE2ATCwBNSKj6B3fUT1zBg-1
+X-Mimecast-MFC-AGG-ID: oE2ATCwBNSKj6B3fUT1zBg_1798706186
+Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-4f16e8e4441so1976985f8f.0
+        for <stable@vger.kernel.org>; Thu, 31 Dec 2026 00:36:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1798706039; x=1799310839; darn=vger.kernel.org;
+        d=redhat.com; s=google; t=1798706186; x=1799310986; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=cVjbc4m8ipGKL1f+GVItlrKX9fvVWPS6DJbOy6H29YI=;
-        b=HdQmHMszTYG9aIfu4f56qnl1DgcS3nZqN/mK+xH4SeidIS93CRIgPMf2+hDvlV6EPT
-         ih2KQLR15Z+ng8lVm2sLusMKWIpbdR+NyvuyWpGUfIaWhUXOEYi9MQu3rk3+cKEeicSu
-         sTErcUrLVF+MHWlCzxD9ITuMhoORaorT1GUo4pt7nKqorr8QhTtDUkop5w23VsbNzTeb
-         tJbXosvxNoAO6Y+tXh1dYuWitZ54wjz3OkXseIwJw2aDQqZTVnckK8sI3D9TJBDu8KtL
-         7EGLt9+9g9NMfjQ7OrlDCcNDCqLKMQUvol0bPZZxeqDv+oudQTeukvQBKYfDB59+U5Nf
-         EgZQ==
+        bh=O85inqVJLJR/z8ffmnK8hLh7ca+SXs6iqtpVLCrzf5o=;
+        b=HHAow2r5VtfhIHtvQ+LX5RQbfEKLr2JgSXz/rsEGDngAitlU+NVhg6DUNUKmi1pxyx
+         tI0gMdbdVcCTtnbTch0gGjRYRJ0TDQRvzduI0P5DShyoMGF8MlplGijJE17qG2xqT5py
+         5oq9YjvQvVWBrKogAmnvEqpOjWAyXgyKn2bwaHyNKzGW38U6H+9BvME+NlmsrISaOAjk
+         g+VwJtjarFW/w8nLpZ/aKd3UN0hMd/sjBm6YX/iIBhQnpIV6OSEwrNZWG3ueI+wEystn
+         +sQUfNRGzllTmJk1Xcq8sPTGemRagE+2o7K1/0arOy/wxPOWEVAjDcQHbZfj3oI7sgIA
+         bVhQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798706039; x=1799310839;
+        d=1e100.net; s=20260707; t=1798706186; x=1799310986;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=cVjbc4m8ipGKL1f+GVItlrKX9fvVWPS6DJbOy6H29YI=;
-        b=yT2na7NkpmIwRJB3/idsmBZtZ+fCKEm5mhK1KR4TIgABN3fT4ERzrl49ZtjCm1FFX2
-         XAzJFLMozhLbvygSgo3VTPFxkGTA3wXkK7ukKDIwpMcnYubZ5xdc5pQ6f3j/uIvObulx
-         fhcg48yQKMtVibb8dZf8I40dOccx4O02CyPbYpaZz/NhW00klEFGpJIU/ZxcWroUoE60
-         kDKWj+UlGCckPjcSRoD1f8uzBuFGJVEnUYYixhvceLVdo1BWHrxgLEKusznjMuP7NGBk
-         1sq8gR+4+zBYjwCg75HQYVp6zMFGw1f4beQ242pClaG37SN73v0TIRy+xNpW9dTH4doC
-         XhFQ==
-X-Forwarded-Encrypted: i=1; AL+hErEEqh9CGlXxCoeaWtceRBMABycWldaAUplY4uwbnhyJQ7RqmAXxZjf2LLi8dz6XoDF2s+wiiHQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFwoevhinhnjT5JcRZT5vJM5WQGTnHu79vqXXnzz0WoCBppsYY4
-	UfXQFSOSYod9TPu5XiWH81N622lc0B4TM536QQRFBWBrMpzTutt1Ic9aSic6A136dSjfirGi/1l
-	LHPt6sr/2JVBXyDXYiGHVwbNJZNTeeTW1VDykh2M39vg46miBEl+2GlJA5Q==
-X-Gm-Gg: AZFdTZeN5Pk3KejLce2yUYqB2G77PgfQ9CesowMnLIhDyghSWf6MpAKMmHv5ieVmZyo
-	Wjjjablu7qQHIaRfx37ua3ajt7rsalPfXZ6JPjYspci+xZ72p2Q6LL3URn2jX1TrFpmezMCYS+D
-	51tVvFlA5tbJxoUWjA4dXkuVb7xG8mois3AFbwkVA2fFtRRIXJDEk0K+mikKq+hILuOMcgxd25F
-	zCgD/MIbygs8AI/te9mlrCsKB/GiF4a4TVpKAvA7WSjx/g7Ha9grHdtf8C1o/TiD4XQU6pYR4d5
-	1NrDYkkcSv6QD1ts7263RlDDz0KfKqwLfGzmm/yIt52/kGv6GNsZ+uHAShTnLCMKWnbPUsBPjZ+
-	wfm1raDIKBBsSFU/UuKe+qh+X17BptsT+P+wTczbcy832+TTU4QY8
-X-Received: by 2002:a05:600c:8716:b0:4bd:bf26:70e1 with SMTP id 5b1f17b1804b1-4bdcf8ddc4fmr445060585e9.28.1798706039329;
-        Thu, 31 Dec 2026 00:33:59 -0800 (PST)
-X-Received: by 2002:a05:600c:8716:b0:4bd:bf26:70e1 with SMTP id 5b1f17b1804b1-4bdcf8ddc4fmr445060155e9.28.1798706038776;
-        Thu, 31 Dec 2026 00:33:58 -0800 (PST)
+        bh=O85inqVJLJR/z8ffmnK8hLh7ca+SXs6iqtpVLCrzf5o=;
+        b=JB2Iale+ai6CNR+EM4Gifq7l8F9zWhSYJd4A8qqtht9+rT4RSiBV6iKWDtGniMYhQs
+         lgxgCAfG6ylbBIAipb2oFm55wtJHIS7Rs6c1U14Oe3aozJnJtcTBa9f3J3KlZFCLJg0K
+         56FtLO3t06JpgQHGQnTIhqXtBk7UnJyT8hsTLR2WYhXZ8dXDPsh8stZPxv9Y5ioroYZy
+         uqF7MUhkFexWZdUa1ubRMGA74HBSi6NlsY31QoUOhfuhUlSIk1/ARYND/QTDeXpt/RF0
+         HHD5XsdML3mS/8RpqNh29gRonrnP5nF3Q30/Qots/9Gy6sKbkQ2j68cy+C+GOI+AspUv
+         DCFQ==
+X-Forwarded-Encrypted: i=1; AL+hErHJhZwsbz89JNSjV9kQjibJRUy8RzVYqzLjsogLmQSWshZKGAt6Gm8eWlj2be5YrOksluV9fpQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHkFHBBRUkuPk2eyyRr6uVpuS0j9GVa6kOp1cj3CYezDrF/wYET
+	8c1PzFgIk7HcMKIPCfXFZl8JLo+RkI9hR8dsQwzkfcV9qBwCj786D9qwRIVD7ki56NEiFkiV1ii
+	gCb+lGzgDkpqF2ZBt1QQ2xM9dv7OCrmewiSmL6r3dnq9f5WpdqzJiRl4s0Q==
+X-Gm-Gg: AZFdTZfRfTKLrDW0dyWnTRVR4vfMabEvGCvD7txvmlS7Zi/Ssh1vhsNSIbhsdjbUjWz
+	A8mrzR1O2FjkgsQGhr1YwbL9DQ/S+nWI7ljgIwDabC4DPypjvs0q1tQjG2I1u2RhxfcEAuFq2hF
+	D/9kbmXvJowHsuMcIWjELPwLDWxJRVgACeRFqHTt18L+0AYWA93rQcBQZEuSmyzEt7UJ/66mWjH
+	usvw4Pleaw4LrSUmn+LY8j4XwIAiVjexZpwMHbfOwTCoJXhMSout8yAa1QfLZkxKXi9cLa1FyrJ
+	kSTLf9c5KgT/hP3L7dT4cHK1/LSviwpkCJqEWpbLNGUmFZY1WMxKangrHzHZcrBLX/Gw7PHAOF2
+	k525k++LeaDsi0+LboiEp/HsAkssfCGkSxPYCHIs+eUkKOCeKW4t+
+X-Received: by 2002:a05:6000:2210:b0:4e2:b959:d45 with SMTP id ffacd0b85a97d-4effe7bd249mr44139174f8f.29.1798706186290;
+        Thu, 31 Dec 2026 00:36:26 -0800 (PST)
+X-Received: by 2002:a05:6000:2210:b0:4e2:b959:d45 with SMTP id ffacd0b85a97d-4effe7bd249mr44139131f8f.29.1798706185736;
+        Thu, 31 Dec 2026 00:36:25 -0800 (PST)
 Received: from redhat.com ([2a0d:6fc0:1401:eb00:f6ac:f9d1:6f57:bfe])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb101d0a1sm922088845e9.5.2026.12.31.00.33.57
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efa439c8b8sm76173802f8f.19.2026.12.31.00.36.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 00:33:58 -0800 (PST)
-Date: Thu, 31 Dec 2026 03:33:55 -0500
+        Thu, 31 Dec 2026 00:36:25 -0800 (PST)
+Date: Thu, 31 Dec 2026 03:36:22 -0500
 From: "Michael S. Tsirkin" <mst@redhat.com>
-To: Mingshu Liu <17868388227@163.com>
-Cc: jasowangio@gmail.com, eperezma@redhat.com, netdev@vger.kernel.org,
-	virtualization@lists.linux.dev, xuanzhuo@linux.alibaba.com,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org,
-	byu@xidian.edu.cn, Mingshu Liu <26031212613@stu.xidian.edu.cn>
-Subject: Re: [PATCH net] virtio-net: require CTRL_VQ for DEVICE_STATS and
- CTRL_GUEST_OFFLOADS
-Message-ID: <20261231030828-mutt-send-email-mst@kernel.org>
-References: <20261228065653.506891-1-17868388227@163.com>
+To: Sasha Levin <sashal@kernel.org>
+Cc: Ahmed Abdelfattah <me@ahmedabdelfattah.dev>, stable@vger.kernel.org,
+	jasowangio@gmail.com, eperezma@redhat.com, jon@nutanix.com
+Subject: Re: Please apply 3b34d6324d1f to 6.18.y, 6.12.y, 6.6.y and 6.1.y
+Message-ID: <20261231033451-mutt-send-email-mst@kernel.org>
+References: <010001a2b177b6a2-491c2f7f-e70a-478b-816b-891c826702ec-000000@email.amazonses.com>
+ <2026-12-26-1-daily-reply-0006@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -119,57 +117,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261228065653.506891-1-17868388227@163.com>
+In-Reply-To: <2026-12-26-1-daily-reply-0006@kernel.org>
 
-On Mon, Dec 28, 2026 at 02:56:53PM +0800, Mingshu Liu wrote:
-> From: Mingshu Liu <26031212613@stu.xidian.edu.cn>
+On Sat, Dec 26, 2026 at 07:48:31PM -0500, Sasha Levin wrote:
+> On Sat, Dec 26, 2026 at 08:29:02AM +0000, Ahmed Abdelfattah wrote:
+> > please apply this mainline commit to 6.18.y, 6.12.y, 6.6.y and 6.1.y:
+> >
+> >   3b34d6324d1f ("vhost: use "checked" versions of get_user() and
+> >   put_user()")
+> >
+> > It was sent as a speed-up, but it also adds a missing range check. The
+> > tag would have been:
+> >
+> >   Fixes: 030881372460 ("vhost_net: basic polling support")
 > 
-> virtnet_validate_features() requires VIRTIO_NET_F_CTRL_VQ when a
-> feature that uses the control virtqueue is offered. The check does
-> not include VIRTIO_NET_F_DEVICE_STATS or
-> VIRTIO_NET_F_CTRL_GUEST_OFFLOADS.
+> Upstream the commit is described as a speed-up and has no Fixes: or Cc:
+> stable tag, so I'd like a vhost maintainer to confirm it before it goes
+> to stable.
 > 
-> Both features send control virtqueue commands. Without CTRL_VQ,
-> those commands hit BUG_ON(!VIRTIO_NET_F_CTRL_VQ).
+> The reason given here is the range check that has been missing since
+> 030881372460 ("vhost_net: basic polling support"):
+> vhost_vring_set_addr() verifies the ring addresses only when the queue
+> has a backend, and vhost_net_busy_poll() uses the paired queue's
+> used->flags and avail->idx without checking that it has one.
 > 
-> Reject devices that offer either feature without CTRL_VQ.
-> 
-> The issue was found while testing virtio-net feature combinations.
+> Michael, Jason, Eugenio: do you want it in 6.18.y, 6.12.y, 6.6.y and
+> 6.1.y for that reason?
 
-This device is out of spec anyway...
+Yes makes sense.
 
-If you are bothering with this, maybe, instead of failing probe, let us
-begin to disable the features to downgrade gracefully?  You can still
-print the error.
+Acked-by: Michael S. Tsirkin <mst@redhat.com>
 
-
-> Fixes: 3f93522ffab2 ("virtio-net: switch off offloads on demand if possible on XDP set")
-> Fixes: 941168f8b40e ("virtio_net: support device stats")
-> Cc: stable@vger.kernel.org
-> Cc: Xuan Zhuo <xuanzhuo@linux.alibaba.com>
-> Cc: Bin Yu <byu@xidian.edu.cn>
-> Signed-off-by: Mingshu Liu <26031212613@stu.xidian.edu.cn>
-> ---
->  drivers/net/virtio_net.c | 6 +++++-
->  1 file changed, 5 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-> --- a/drivers/net/virtio_net.c
-> +++ b/drivers/net/virtio_net.c
-> @@ -6739,7 +6739,11 @@ static bool virtnet_validate_features(struct virtio_device *vdev)
->  	     VIRTNET_FAIL_ON(vdev, VIRTIO_NET_F_HASH_REPORT,
->  			     "VIRTIO_NET_F_CTRL_VQ") ||
->  	     VIRTNET_FAIL_ON(vdev, VIRTIO_NET_F_NOTF_COAL,
->  			     "VIRTIO_NET_F_CTRL_VQ") ||
->  	     VIRTNET_FAIL_ON(vdev, VIRTIO_NET_F_VQ_NOTF_COAL,
-> -			     "VIRTIO_NET_F_CTRL_VQ"))) {
-> +			     "VIRTIO_NET_F_CTRL_VQ") ||
-> +	     VIRTNET_FAIL_ON(vdev, VIRTIO_NET_F_DEVICE_STATS,
-> +			     "VIRTIO_NET_F_CTRL_VQ") ||
-> +	     VIRTNET_FAIL_ON(vdev, VIRTIO_NET_F_CTRL_GUEST_OFFLOADS,
-> +			     "VIRTIO_NET_F_CTRL_VQ"))) {
->  		return false;
->  	}
->  
 > -- 
-> 2.34.1
+> Thanks,
+> Sasha
