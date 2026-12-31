@@ -1,48 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=207.226.244.123
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798713646;
-	b=q9OEF/eAe6TyWowPi3/801zJEY0wGA6Ro47grhyhcn345bl2nvasiAUvXep904BoU7Al
-	 Rz2Y3IbWwCkoffwwLf3LRe9yZ3gv4LZztBba2b7O6AwHL+88g57kljooZ6twuS2qY2kYH
-	 guEalT2urJOHbAxs5EjRpERNkMs2RGOP8+k7VKAG+FqyyEI24lb6HVoxWMWv9xRp16uxo
-	 wfOIjnI6SQ0aRldVoVgkmUqXthvzXwwQr/H/04Lsfv+Mw5AO+/5SKX5096hocGfT4i/SD
-	 odlfSjtguIPY/gTFYc+yNJDRYV+IjsAfq4olvHm6+CS7vGgBA+935BkdvdZGwiHV5XQ==
+	t=1798713821;
+	b=maiYTq74y3xjLFlVZpnqm9DRWW3Bn8mRiOobnNuEWsA0e+D70JjP7HZzj9/Kf989XhHU
+	 d9/vytLNAFBlIM25+jXMa8UiOe8L7Z1q3bK8zAEzHHbtlHMHGWksJCD6GsIwUIMYWJJ+e
+	 EJEoH5vMf/tkZlF49ngP4ICo9iyivI/sAj68KYBRNki+LCLcaOOTuWvtlTu/xYNI15pXq
+	 YLf2bBlhhrSkgT1JFk62zgP94RR/1rn0efOLSAw45H87GrKA7daChn69mGtVbvzb07fgr
+	 CHNiRrnwXalpCOiNWz40lqDvZlGJTQ3LV8OgCSNDX86SYraGuyZBMmqGp/tA16gxXHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798713646;
-	h=DMARC-Filter:X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-IronPort-AV:From:
-	 To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=pUhWShF9jIihmjgYeTmLjmUfKVBRhvGi4eHHiGFOBbw=;
-	b=OdHRrNcT/sdfm33wF7MlXDhgg3z+3nWFOUPeGDeaz6RpxSo2vV6+1NuSZN0i2tLOQzBS
-	 xCzFKL0Vqfn93CLTcOvTcB+i09sZIwCX9xtdAI4PPtsGSAwW55v6F49525U7G1MnWBr7U
-	 qklshS5ZAnvSam2bTjpLjLCX+ZX1FnSAbyAaTw6lxAL4Ffsd7yj0pDgZzbNoYnS4b5HlM
-	 0PJN1ZBPNBD5h107JfmQbbdBcfim2ltL5tWu2KPdE/URTzehZIB7VhQ1p3gxNcOZ4GQHA
-	 +cZsKxg6q9U9C4UV2+kHpnvbf/02ey4egJZhPoDCUelfo5EEOvL6qj98wc2CqnZJ+xA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798713821;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:To:Cc:Subject:
+	 Content-Language:From:Content-Type:Content-Transfer-Encoding;
+	bh=2BdMNIz4mMH5td6diBzh+1NoM9EtHC7a0O/rdM5qwG8=;
+	b=P+Fj7f9eGbzra4quSsvmIeU/HfWN2o2fGKQ9QIuX5Z5EQ6cxWI14EBsExjrYJ6qBlPf9
+	 AUl7FmNW23749NJ94vOnFkHtiQvRl23kkH/VooGMiL4TkoEJHc+HrC0ButZuxJDICv3Zs
+	 exkUlywXlU30tvpQyyiDaVltbxR0bsi0fCS7uuqdAOTMGaHCH4HBzcbGLmMBf85eX+e52
+	 KnxRqusPlNcbdKIrCoF9yiwUPU4gC5GtJof+/FRjL7pYYlwrp6F0VtnZ82cgqXommntBB
+	 5kbjCF0zu1DuD66sPzdPNKhrc9HMHt3m/MmxyB0YpsMLPK1EwZQ+vlD8SZkB1XMbUGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=xiaomi.com;
-	spf=pass smtp.mailfrom=xiaomi.com;
-	arc=none smtp.remote-ip=207.226.244.123
-Received: from outboundhk.mxmail.xiaomi.com (outboundhk.mxmail.xiaomi.com [207.226.244.123])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3FAFA606A31F;
-	Thu, 31 Dec 2026 10:40:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FAFA606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=xiaomi.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaomi.com
-X-CSE-ConnectionGUID: DdknvnFATRqH1S97KVgpjg==
-X-CSE-MsgGUID: sgzkanLJQkeWm++7OxX75w==
-X-IronPort-AV: E=Sophos;i="6.29,138,1794844800"; 
-   d="scan'208";a="201096034"
-From: zhaochunyang <zhaochunyang1@xiaomi.com>
-To: <baohua@kernel.org>, <stable@vger.kernel.org>
-CC: <akpm@linux-foundation.org>, <david@kernel.org>,
-	<lorenzo.stoakes@oracle.com>, <Liam.Howlett@oracle.com>, <vbabka@suse.cz>,
-	<rppt@kernel.org>, <surenb@google.com>, <mhocko@suse.com>,
-	<linux-mm@kvack.org>, <linux-kernel@vger.kernel.org>, zhaochunyang
-	<zhaochunyang1@xiaomi.com>
-Subject: [PATCH 6.18.y] mm: recheck swap zeromap after swapcache claim
-Date: Thu, 31 Dec 2026 18:40:22 +0800
-Message-ID: <20261231104022.165067-1-zhaochunyang1@xiaomi.com>
-X-Mailer: git-send-email 2.43.0
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oxe3OO2G;
+	arc=none smtp.remote-ip=209.85.214.174
+Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32EC6606A68F
+	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 10:43:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32EC6606A68F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oxe3OO2G
+Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f732d3cfc3so11921475ad.3
+        for <stable@vger.kernel.org>; Thu, 31 Dec 2026 02:43:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798713820; x=1799318620; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:from:content-language
+         :subject:cc:to:user-agent:mime-version:date:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=2BdMNIz4mMH5td6diBzh+1NoM9EtHC7a0O/rdM5qwG8=;
+        b=oxe3OO2GN18BXtA1BIzpSjpCs0BvN52Lq8P2bPJfaMSoDoC1xdFxB8sj06cbI9f/N1
+         YbIMwUXRMxZlDddWG+dfrWKGwooipkuLrKBnJiAqShYcCvShcx8b8OP3n4F+QV28bgXd
+         apr02siIMfz/0vGrihztVMku46k4FsvPjfZRMYHLnh0N7sWOl1W403f5RVHSakhpAW4u
+         h8HPntYQ9kcscmLJsjevNG6I3zNxJbs4L0zMnZNyhbJykp89lRowmq0GHBkLnvaPf0+1
+         RLY+JNSAFkeJXCIs0rcLdwFwRUCMy4ve8XnhVNvb7q08HfvP/syYc9Zq9+bH2+7lggoN
+         6SqA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798713820; x=1799318620;
+        h=content-transfer-encoding:content-type:from:content-language
+         :subject:cc:to:user-agent:mime-version:date:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=2BdMNIz4mMH5td6diBzh+1NoM9EtHC7a0O/rdM5qwG8=;
+        b=q4lKJ2fR57p4R9Id0UD6iUyfR5nJD5p2dUW1X1Q97SuaImPLpezpCq6UP+Nzxj2xbq
+         M50g5SMp5DocTju62oMOYtAZFnI8IrczZvOOM5S0OJ/q9u0+5LjziY6b2iLTQTxE+W4v
+         Bm0tIZJ63xFzqUCZUvgQ1+DSKywhZSHJzzffR6E/nT6u7IJqwACRr/+yK8VzUaaLeu+2
+         KvpKgSg2mk6nxGi/qiMdotp0exs22WkUjZ2mtrPdFwHXk8I9skjrm6tx6F8CrmpqOAce
+         C9H6SY0y1qxN6HWp6PJGHdElItT8fQIriUFc1VQRTCjpxo9dHOr1QKI9yTAyVFrKLinV
+         5ahQ==
+X-Forwarded-Encrypted: i=1; AL+hErF11tAF8niz9/gqHBoO/fdlqcwGRRvYxCRlnt0KzTYiHe1YNvevuIJA+rhl/hUh8lkVoPHxOkU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGtOQ90FeJ18ta/AwgFbfSf3s73GOOsDsaZlyqH9UiNvKZlPnZE
+	wsLHpjaHAU3rvHJGdlBeWq3xLJtyD9HmR55KxJd6lj93pUYQ/fl8xTiD
+X-Gm-Gg: AZFdTZdodYQjkJ5OtQMUJ7VWB4GDdmo+wD/WlemcvRSn19Vl78sFF9HW4iTfmvxdwMv
+	IcETHQ0oyO9wURuJrhrdy0lJ3rPQU6JzIUKd3OvL6lMiiIgTbrgWYe5k8i6C4QxVcbWZDl2VayV
+	0RyvU4KxLwCvSoBvfN6cPF+4yiXDt1gZ007OozN03QRGn6XKUAZvYEYgX1W4Fil6HgGH/ref277
+	dFWkXPi1LQF2AZVcMj6yXLaLWWuXZQmUVMZcGoJZcu+JiJw9gWYdwKKTg+CKdB8EmUWO79kWGk0
+	Z5ORYz5NpjIitnjcb/DjZ+Ku4Z7GTGgRrSGrGXNnPBIbQMITqvqfK6oC4MG7PnSvHZM2rONEuf+
+	3dD9jirpI3AWLBBsMmcQRbAB+SeTcfMzPv6Njj+GOPGZxc8zqx2t1QCkgEi0LelzI0THLGex3gp
+	Q+cvo1vbF5g4+9ymCvdcthi7+n8LZW0W6bIPyXIOna+nswL5i2hRRhOMOLM8kYERiRD1mMVw2z1
+	M/4AZcskaovNmXnSSWm03LS8Pd8i2jITJfZiBWcOoDDfMOiUJy1Ct2uE37wtS8fGnZZD2Zpds5j
+	N4aeiSM7bKJnVB8iOc1wsIY+Jrl8uhLA9p5Z7PMUbcg7TfCNsaqt2dQC76L5gmDH16fNW8DLKZv
+	yKEwg8ly5io1VkwbD2kvhMiK54ky6oPgC0C+SW4NGIzM=
+X-Received: by 2002:a17:902:db0a:b0:2f7:202b:1da9 with SMTP id d9443c01a7336-2f7722cff4dmr394937685ad.2.1798713820338;
+        Thu, 31 Dec 2026 02:43:40 -0800 (PST)
+Received: from [192.168.29.105] ([49.43.117.78])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a212449sm248324675ad.25.2026.12.31.02.43.36
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 31 Dec 2026 02:43:39 -0800 (PST)
+Message-ID: <1090bb48-924d-4582-b090-1d705f69e931@gmail.com>
+Date: Thu, 31 Dec 2026 16:13:33 +0530
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -52,93 +91,53 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain
-X-ClientProxiedBy: BJ-MBX15.mioffice.cn (10.237.8.135) To YZ-MBX06.mioffice.cn
- (10.237.88.126)
+User-Agent: Mozilla Thunderbird
+To: sgarzare@osdev.it, edumazet@kernel.org
+Cc: stefanha@redhat.com, bobbyeshleman@meta.com, mst@redhat.com,
+ pabeni@redhat.com, kuba@kernel.org, netdev@vger.kernel.org,
+ virtualization@lists.linux.dev, kvm@vger.kernel.org,
+ regressions@lists.linux.dev, stable@vger.kernel.org
+Subject: [REGRESSION] vsock/virtio: SEQPACKET connection closed after 456
+ small messages
+Content-Language: en-US
+From: Rahul Kumar Rai <learn.rahul.rai@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-During swap in, one folio can cover several swap slots, but the read
-path cannot mix zeromap and non-zeromap slots:
-swap_read_folio_zeromap() evaluates the whole folio at once, so when
-the slots disagree swap_zeromap_batch() trips WARN_ON_ONCE() and the
-swap-in fails with an I/O error.
+Hi,
 
-do_swap_page() validates the slots only once, in alloc_swap_folio()
-under the PTE lock.  vma_alloc_folio() may then sleep after the lock
-is dropped, and a concurrent swap-in can drive the original slots to
-refcount 0, free them and let another process reuse them, flipping
-their zeromap state before swap_read_folio() runs.
+On 6.18.71 and 7.4, all 456 send() calls succeed, but the first
+recv() fails with ENOBUFS. With 455 messages, all 455 arrive.
 
-Fix this by rechecking swap_zeromap_batch() after swapcache_prepare()
-succeeds and before swap_read_folio().  Once the entries are claimed
-they cannot be freed or reused, so the zeromap state is stable until
-the folio is read.  On a mismatch, goto out_page: the folio is
-dropped, the swapcache claim is released, waiters on swapcache_wq are
-woken, and the fault retries with a smaller order or the regular
-swap cache path.
+This is AF_VSOCK/SOCK_SEQPACKET over vsock_loopback with default
+buffer sizes. Each message is 100 bytes. The receiver waits one
+second before reading.
 
-The issue manifests as:
+Ubuntu mainline kernels under QEMU, 456 messages of 100 bytes each:
 
-  WARNING: CPU: 2 PID: 13449 at mm/page_io.c:535 swap_read_folio+0x814/0xc8=
-4
-  Call trace:
-   swap_read_folio+0x814/0xc84 (P)
-   do_swap_page+0xec8/0x1a08
-   handle_mm_fault+0x4a4/0x784
-   do_page_fault+0x2e4/0x6a4
-   do_translation_fault+0x40/0x114
-   do_mem_abort+0x54/0xa8
-   el0_da+0x4c/0xa4
-   el0t_64_sync_handler+0x90/0x12c
-   el0t_64_sync+0x1c4/0x1c8
+  kernel     sent    received
+  7.0-rc4     456         456
+  7.4         456           0  (ENOBUFS)
+  6.18.71     456           0  (ENOBUFS)
 
-Note that mainline does not have this issue: Kairui's swap table
-refactoring merged zeromap into the swap table, so zeromap state is
-managed atomically with the swap entry[1].
+In a separate run with 2,000 messages of the same size, 6.18.0
+received all 2,000 and 6.18.71 received none. I haven't bisected it.
 
-[1] https://lore.kernel.org/all/20260517-swap-table-p4-v5-0-88ae43e064c7@te=
-ncent.com/
+The sender has used only 45,600 of 262,144 bytes of credit, but the
+receiver also limits the number of packets to
+buf_alloc / SKB_TRUESIZE(0), which is 455 here. From reading the code,
+059b7dbd20a6 ("vsock/virtio: fix potential unbounded skb queue") added
+that check and a4f0b001782b ("vsock/virtio: reset connection on
+receiving queue overflow") resets the connection when it is hit.
 
-Fixes: 242d12c98174 ("mm: support large folios swap-in for sync io devices"=
-)
-Cc: <stable@vger.kernel.org> # 6.12.x
-Suggested-by: Barry Song <baohua@kernel.org>
-Signed-off-by: zhaochunyang <zhaochunyang1@xiaomi.com>
----
- mm/memory.c | 3 +++
- 1 file changed, 3 insertions(+)
+2a12c05aef21 ("vsock/virtio: collapse receive queue under memory
+pressure") doesn't help here, because it leaves packets marked
+VIRTIO_VSOCK_SEQ_EOM alone. That is every packet in this test.
 
-diff --git a/mm/memory.c b/mm/memory.c
-index a1c9fbbc1..5b0aabc57 100644
---- a/mm/memory.c
-+++ b/mm/memory.c
-@@ -4772,6 +4772,9 @@ vm_fault_t do_swap_page(struct vm_fault *vmf)
-                                }
-                                need_clear_cache =3D true;
+Do you see it the same way?
 
-+                               if (unlikely(swap_zeromap_batch(entry, nr_p=
-ages, NULL) !=3D nr_pages))
-+                                       goto out_page;
-+
-                                memcg1_swapin(entry, nr_pages);
+I can share the test script. AI assistants helped with the analysis,
+test and write-up.
 
-                                shadow =3D swap_cache_get_shadow(entry);
---
-2.43.0
-
-#/******=B1=BE=D3=CA=BC=FE=BC=B0=C6=E4=B8=BD=BC=FE=BA=AC=D3=D0=D0=A1=C3=D7=
-=B9=AB=CB=BE=B5=C4=B1=A3=C3=DC=D0=C5=CF=A2=A3=AC=BD=F6=CF=DE=D3=DA=B7=A2=CB=
-=CD=B8=F8=C9=CF=C3=E6=B5=D8=D6=B7=D6=D0=C1=D0=B3=F6=B5=C4=B8=F6=C8=CB=BB=F2=
-=C8=BA=D7=E9=A1=A3=BD=FB=D6=B9=C8=CE=BA=CE=C6=E4=CB=FB=C8=CB=D2=D4=C8=CE=BA=
-=CE=D0=CE=CA=BD=CA=B9=D3=C3=A3=A8=B0=FC=C0=A8=B5=AB=B2=BB=CF=DE=D3=DA=C8=AB=
-=B2=BF=BB=F2=B2=BF=B7=D6=B5=D8=D0=B9=C2=B6=A1=A2=B8=B4=D6=C6=A1=A2=BB=F2=C9=
-=A2=B7=A2=A3=A9=B1=BE=D3=CA=BC=FE=D6=D0=B5=C4=D0=C5=CF=A2=A1=A3=C8=E7=B9=FB=
-=C4=FA=B4=ED=CA=D5=C1=CB=B1=BE=D3=CA=BC=FE=A3=AC=C7=EB=C4=FA=C1=A2=BC=B4=B5=
-=E7=BB=B0=BB=F2=D3=CA=BC=FE=CD=A8=D6=AA=B7=A2=BC=FE=C8=CB=B2=A2=C9=BE=B3=FD=
-=B1=BE=D3=CA=BC=FE=A3=A1 This e-mail and its attachments contain confidenti=
-al information from XIAOMI, which is intended only for the person or entity=
- whose address is listed above. Any use of the information contained herein=
- in any way (including, but not limited to, total or partial disclosure, re=
-production, or dissemination) by persons other than the intended recipient(=
-s) is prohibited. If you receive this e-mail in error, please notify the se=
-nder by phone or email immediately and delete it!******/#
+Thanks,
+Rahul
