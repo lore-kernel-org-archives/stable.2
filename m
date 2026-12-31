@@ -1,162 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.39.34
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798707931;
-	b=0LYAIMTiy6qjO7RU4mhQ1C4JSeTrZQ4g+bJndIwXa30Lgbjz6a60XL3XLXEgFUWRGT1I
-	 Q3yDQodfluAI/3popyw9BnvQiKanSexF7DoNaLZPA0+L2O9pDq1ipN4PlH995tk26NyGz
-	 r+tPWKheETFLmzVrMfItBJIBWlIu/lh71gj8G0iN3ZJsZXoqoyOdg9mEsksuIE3rvIvvC
-	 BsEM7kWFNyQyWCO7y2CSy46d5gA8VLQJ9zQhrRSn6zYkJYN5247R6K2tR5zXkbRbx9mVs
-	 nCwJ3F8fwo67of4FL4kY3fr6S1iXWqk4EJ++5VfnEPBPT8fUMAGOfIpmZqOgpAL7X7g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798707931;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
-	 request-id:x-ms-office365-filtering-correlation-id:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:
-	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=5zuBvTZs/cUNBJR62aMnJgIKZYUKv9bN/oV1qZoixH0=;
-	b=UY2D/EITfRnDAPtszl962yzZqpYlamTWiH4TNkZN5te44nkhHaPcjCznN9NUt+xxcXfl
-	 VI/risg1oW2exCwTYQCkBFP01T54xsP4a4ZI6cOOdxnVKXehiGhVtbhBzMlV5bSGVDSbw
-	 NYI00a/bnyT1biUeRcBpl/zTik0KmEF6msu0Mii+G7/hJ0SaErjWENTMPCeIGUrjDlS1z
-	 vqQxQkum2SzhdWRgGPbIl/l4TYdiIO1CFiC2iRrY61jQKULng8mBsImQkEQfw3/jnQCUb
-	 vNOgx0wbqM7jM0kmMYCwqfDdv366/ISyz3hzXaJK3sqPrTyO8Zcj1fTjVn1nC4MMSbw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=outlook.com;
-	spf=pass smtp.mailfrom=outlook.com;
-	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=KpYxpt+Q;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.39.34
-Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazolkn19011034.outbound.protection.outlook.com [52.103.39.34])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798707999;
+	b=fQLYv74NjUggMFelThHSEJKTIKqCDv36+SH7fzGTkBDHhL8+cnB3vOyKRgkGBKeRB7Vv
+	 OkeoBIe5WW7M2OFtpvkjswJX+F5dYkflIV/SJEfd8+yJTBFmh41FK8UlOAnWG42qCJtQZ
+	 NHTE6I5FkpRJp0n7s1hoacjSrGCI8iEphCJ6wQs7vNW4uU2W3NRWV+Tac73hrLvA8EZ/e
+	 YD74ReD+BZRKfR0Ejo6CvJrsPkWOMrHKycJjppjSORNdI433E4UXRIWZzdQHLFXK0GTXg
+	 ieFbgqRp18ODOaxZDISCFXIHCASSpv8zxDqzwRxrsbF7QdtNYSUeNBOiXOkmW8LNOOA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798707999;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=imIHZFxQGz+Xzp/DEF0/uCi8LsdxY5zTe4dGhvKkjU8=;
+	b=NoxR5BSJRiHuFng+H6pPcEug5hdU4+yFCKcOzr/tkApXRakiG5H6S80wo7xTp7m/ghy/
+	 pWyUfRYPi/hCWLx2HpCVbXv7GUlvf8zLTTKFuZfdvDUZCmAFs0/3+IFi8ZspoNq5MMQth
+	 t6Yv0Rt5lP3Unv6iKi1OcW+98t1wutnRrRs7HZFRpAwQLjgapucsm6l/LBDjo0GdTs4Cy
+	 SGrHKlBQUopEZqAc/9rKGhcAUrW4YUVnIwSvbEi5dPdmslOOD7HwX6/NQhaD81bu7Gwg3
+	 Gkm7c0V38CHN1EqtUv0z6Yb58WjYhbfS7joFMoIgWWbdKLHjqXka/eIN5dISc1YuX5g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="AytOQ/nG";
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53007606A31F;
-	Thu, 31 Dec 2026 09:05:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53007606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 370C3606A684
+	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 09:06:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 370C3606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=KpYxpt+Q
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=vis/RKdxNHINKvfqJo/hL4HYPwONh2aDSAf+Q3ORFl9Rav37UToAY4yhYeYOnfaZJsY0uevxtLTGFARqjCQiVCy4nvReKnCV6oeEhNN+UOehAdj1pLUjWJSebI+Ra0hmasVyMu97+I/mDTbsfC49FIIDUMbwULUpOQE9ItGk6M7u7a2J+EVJ4rDw5vXjjaiNq5vuBXHT/bcaXTjBszjVPv/KMcEvAkHZomPBcq/EN6aU/Azt/2C0ZTPzOt/hkzciG05uTD/Vyg7M9WEAH6/y2MMmz6+Igzpq1PjHreN2JHaZsBqFbTNi3vhfYSHk/NGXan3SW+xdj3QxKIkIaXY2yw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=5zuBvTZs/cUNBJR62aMnJgIKZYUKv9bN/oV1qZoixH0=;
- b=mubm9va1sdofZK4+z5Mqqn/UhTYGcRwXWk+IHWMkf4+6cpTv/U4NwETEmgnw+ZcjuBd0QUjD8vXaz8F+hH/pqnRTh1t894OvFRCp4/qApWNcTjiREgq0sfLVcx9e84wxYYY53qv7I3+sMeJ7IwSIVMeOAQAH1S1u31o52fhLI5x/30u8qbXeSqZleePARukGwDLT8R+szAxKOimYvpa+PhbjeJB8QM67nEeYvCuVwK2/Rnp7Yg0aD1kgtEM40CU+2p1s1xtd+U0g0QI+ybUPK9HDjdUwe7ECB0hnPTOHRh/UDO9cjfayM0K5wifUi0/00Zt1U5AmuSktXUGLx+W5lA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=5zuBvTZs/cUNBJR62aMnJgIKZYUKv9bN/oV1qZoixH0=;
- b=KpYxpt+QQjlQssA5YtZm/2CYbBqd+vxWwqSAvRiIuyRv734D/sVorEB5QgE6GUmTu0SmqCelqs0bHxpxzGTQF/8WqH23M6hHcD92AmtySYGD+7Yo85+tr1I9JOIy4OhY4dU4Th0tNiNeEaKzGvDvC2Ec6Zw3ACkqq08VT7Ncd3Fvhnu8tF3sn2UmYrwErf89C2ExDSRSWhzoO1pl8m1aoBwOcgF0pyk0yqF4zYJ0rweX36KJzl4L/SASXBiLY4H3nGP90Z9W+PAzy7Tt7UZ8UFsq65OibQ/z2tRs8WnYDe/Jh4QBr7YAq75JvLVWUPqJG4VRVhyFUSOLHh/y1gURVQ==
-Received: from DU4P194MB2971.EURP194.PROD.OUTLOOK.COM (2603:10a6:10:641::19)
- by GV1P194MB1762.EURP194.PROD.OUTLOOK.COM with HTTP via P2P; Thu, 31 Dec 2026
- 09:05:26 +0000
-Received: from DU4P194MB2971.EURP194.PROD.OUTLOOK.COM
- ([fe80::e38e:ed60:52c6:4554]) by DU4P194MB2971.EURP194.PROD.OUTLOOK.COM
- ([fe80::e38e:ed60:52c6:4554%7]) with mapi id 15.21.0779.007; Thu, 31 Dec 2026
- 09:05:26 +0000
-From: James Sawyer <jamessawyer@outlook.com>
-To: "stable@vger.kernel.org" <stable@vger.kernel.org>
-CC: Thinh Nguyen <Thinh.Nguyen@synopsys.com>, Greg Kroah-Hartman
-	<gregkh@linuxfoundation.org>, Haofeng Li <lihaofeng@kylinos.cn>,
-	=?utf-8?B?T3JrdW4gRW1pbiBTYXLEsQ==?= <sariorkunemin@gmail.com>,
-	"linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>
-Subject: Please backport 44969e9a46ff (usb: dwc2: truncate PIO RX FIFO reads)
-Thread-Topic: Please backport 44969e9a46ff (usb: dwc2: truncate PIO RX FIFO
- reads)
-Thread-Index: AQHdmQYTDanNczfoK02g9Tt1/FFmFA==
-Date: Thu, 31 Dec 2026 09:05:26 +0000
-Message-ID:
- <DU4P194MB29716C3EB2234B6C052323B4A72FA@DU4P194MB2971.EURP194.PROD.OUTLOOK.COM>
-Accept-Language: en-GB, en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-x-ms-traffictypediagnostic: DU4P194MB2971:EE_|GV1P194MB1762:EE_
-x-ms-publictraffictype: Email
-client-request-id: 44d92573-9830-45a1-a5d0-70c5f266dc69
-request-id: de130ceb-ea51-4297-5fcb-08df671d3597
-x-ms-office365-filtering-correlation-id: de130ceb-ea51-4297-5fcb-08df671d3597
-x-microsoft-antispam:
- BCL:0;ARA:14566002|19110799012|8060799015|8062599012|261223233016899003|5062599005|38102599003|37011999003|22091999003|55001999006|15080799012|24021099003|24121999003|25031999004|31061999003|25010399006|4140399003|3412199025|4302099013|440099028|10035399007|102099032|40105399003|52005399003|1602099012;
-x-microsoft-antispam-message-info:
- =?utf-8?B?Mk1MMkZlWDdFdnJEQ0txYzZ6QmNFTGJRd1J6WFE4K0QxVjAvZk9xSUs1OGxN?=
- =?utf-8?B?NjFVWEpEekJXTUE3Ulh5b2J6aG51UitUQVpKdHkxbEhRZDNmVjdDajdmZlc2?=
- =?utf-8?B?ZzZOM3JZVzBZTW90bnh3NGN3NWd1N3d0UkdwaUxMVzJNUGM5c2JFYm1ST1F1?=
- =?utf-8?B?ZjRBeERIbkZkOWJsYXNBc0JiUTh3WlcwZDB0OTVidFdZa3VDWHdqbVVIM0ds?=
- =?utf-8?B?ZEw5MXFBdCtSNExjT2NVWDBPMHZibUJxL1c3WUdyQkFQNnVQb090MkNCdzMr?=
- =?utf-8?B?eFdIeXNHYnFOTG9VZXBUdVEwV055V2ZTOWVnRmc2b0lVSml3QlF1VXhPNlEx?=
- =?utf-8?B?ZHAvcU5oamEweWd3YU4wVWpxZC9xTlFLNHlLQmJ1OEgwNmc2OGFpbzdJK3lG?=
- =?utf-8?B?TnFpQ2IxdXlMbjhvcGNZWXA2SFdNWG81VVhOMGFhVXlrUUJBMUNBR0lQUGZJ?=
- =?utf-8?B?S0ZkSnFNdVV0Z2FBL2p6N2VtejdEclcxWmNOVktLZHVyUkh6NWF1bVNkMG1B?=
- =?utf-8?B?Z0tIc1BOeEJoQ1M5VlJWcm53Q1RuSmhkbDVwQ0IvcDYxdStTT3RhNTArQjgr?=
- =?utf-8?B?Q1pMQ0V1Mi9tZ1RvNWVqelBpWHdieVZXUis2b2U4UlNaTXh4S3haL3J5Rmsz?=
- =?utf-8?B?aUR6TzlCVFZsVFlKdnNiQTJJblNSR0M0ZXJ0S0FJTEVoK0JTbFpxNFdGbFZT?=
- =?utf-8?B?M0JPSlJLdFZNTEh3emxCcHBYOXZoYUlCMFhCNzFoQkRoY3R1QWF0V3Y3MVpM?=
- =?utf-8?B?ZnhhcVFTY2dsMjJaNnlPcWVsMUV5RjFpM0JyR0sycEtaaWZUbFVLZ1o4ZW51?=
- =?utf-8?B?ak1WS0tOVXRZUFFZVjdveDF0ZTFpdU9CRytPMk1yajJnYUFQMVpSbWtGR1RQ?=
- =?utf-8?B?dVhtSmNQYzk1UDJLc0JEZkNsN2tFUk1ybFQxZ2E2VGlhZU5KVWY0SUc5UzY0?=
- =?utf-8?B?TmJBS2VmVm5DL0x2THppRGxNQ3VHSmo1NFptRmVyNWNjTWg2aHV1amM2QTli?=
- =?utf-8?B?K3dSTm8vcUQyWGJ3Y3R0TlhkM21NS1NiNWxxWHlKRnZxZWNGUUZBbmVqZksx?=
- =?utf-8?B?TEFFODFNUVVLcElZVkR2NHJjVmJzWkZQVCs1NDA0NTVGWmVZcW8zaVBCcjBp?=
- =?utf-8?B?eXYwbGtDK0JPeHpYY2lvbTRhS3NDVUZNeTJaUmxZWXo1TkxNakphZEJkZGtV?=
- =?utf-8?B?K0xGY2pIS080NEc1dFhGcFd5RGZpRjViTjFxb3pGZDRXdEdMSFk2UmFiblNu?=
- =?utf-8?B?SEttbXppejErL3FpZTZlcFBYRU52cmV4aW1EK09yalY1NlplOWVxVGFuQ1hC?=
- =?utf-8?B?TkZscVhXMEJvOUZGWkNsRHJGdjE1RE9vQ1dCaVRuU0lnVmxUM1hKV3VXR3hm?=
- =?utf-8?B?S3BlTkdGVGg5MWdGeUYwYUNWNkl1TUNxN3p3Nnh4czkrSDg3cHJiY3d0VW1P?=
- =?utf-8?B?Mjl2MzRVa2ZSaHdNaWh6ekZVMFNtMHJ2VEtWK2d2ZUNOUytYeTRMU0xCNE5z?=
- =?utf-8?B?dGU4NkxSVlNKYWNxbFQvbHdnVjlmRVlmZmN5LzFad0N5UUR2UmFDbWVzSnFs?=
- =?utf-8?Q?3OFwieV2JuCWmcdFbE53ff5fRmlN+qgCwuQY9eyhwvrnNA?=
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?utf-8?B?SUhCNkQwdnJncDhsOUZhcHhONHdOSE1MOVA2S295aUVYVUhYVWdkdEZDcmJ4?=
- =?utf-8?B?cUJkSmV1NzBlbHhORDlnaG5Vd3BuNmtIMm1ScHkweVdjaVlDanFmQjlGZWtI?=
- =?utf-8?B?b3ZsR1Q4Nnl0L2VTdzBkZWk1ME5PL0VFMm5zMDcvV1Z1RXlyRFV6cnJSdHhO?=
- =?utf-8?B?TkRWTnJDSkEyV3lEUjltUWtmUEVsblBUVnNQRDdyOXY3bXN1YTRmNFhKdUt1?=
- =?utf-8?B?WUhzOHBlcThtcSswK0N3RUhqWUJvRE1EUkVuU21CaFFEdVlRdy82U3MvT2Uv?=
- =?utf-8?B?VHdvR3hiYU01UUN4UmVwaC9YVENpOHE2R1U2NWFMSkxlRitEMGdQL1V1bHll?=
- =?utf-8?B?YUxOZGtFWmZ1TDZjV1lybTBVRWtaTy8wZElwU1VIRFR5dVFia1Fxd1BhV1Az?=
- =?utf-8?B?bzBhbnd2SlF0UmNXSGtTWFV3ZXU1YjJLSkJsQ3M3YUZ0NnJhUm4ybUI2SkJ6?=
- =?utf-8?B?bzJLWGtxMERRTmxXVWo0aHhLcW5WUEtlaEVLVGRNQzRtdTN2WHNoeXAvbm81?=
- =?utf-8?B?Y0tCU0ppeFdRaVF3VW9RdnNMSE5XOCtqM0EyeEpnTTh2ajRBZmZKdENEbXRP?=
- =?utf-8?B?WWRBNUxDbDZYZjhXdUkwMzVSMjdnK1NxU3FPb3VTeXdzNGZKdHhhRFd4WDRB?=
- =?utf-8?B?VElpdVFxWDJQR1NWeW5sT2k1aGQxQkMzZ3ZxcmpuUHBGWEh5ZW5Mc25IeW94?=
- =?utf-8?B?NUJqZlU2Q3I2N1MrNUgvdWtYN1BXZ1c3TjZyalJUUTZqWEh2NkZpWm4rRG1P?=
- =?utf-8?B?dFNRVmtZbEpJZzJXclZSVkJhaWd4K0x0dm9GdnBDWXpPeDNISXF2Q2lWYkFB?=
- =?utf-8?B?S2RrQUpEckdVdUpXN1NsSUxxMVl1SDhNMElUZ1ZaVkZjU241N3V6d1llTGIr?=
- =?utf-8?B?OE1QbUFJcHBEeitZMGRsWExZTEUwZ1ZYWHM0bkh3azBxd3M1R0tIRmQ2NWxQ?=
- =?utf-8?B?VDNJbTdHQkp1VExGbVg2K3hTYkJOTDI4M3hrZ01XNm9LQU1EaHNPam8rR2xI?=
- =?utf-8?B?VThFV2s4NnVTcHdvNTUvNy94aVNLbFpMdHREcTFjK1ZhbjNyMXNPdHlzRiti?=
- =?utf-8?B?MmlkbGUyTEFKTHhDcGNERVBRV2wvcmpPMzlJUFdWLzdtS3ZiajYvTUswaU1t?=
- =?utf-8?B?TWVPbDREaHZONlJmN3ZmT0R4dk9ZcDZuL2tIWWlBOUhrK3VDVHhJQzNjcVhN?=
- =?utf-8?B?RjlPeXZtcHBXSGVQcUxkK3VVdXhUUHFsRnV4dktwQUtXZE5TbXhsYjl4OEp5?=
- =?utf-8?B?b2p2anNQa3RmcjArTzk4bHhnY2dsUHowMVhLSnhVU3pzYkVmV25PMmtQbGZy?=
- =?utf-8?B?SmsxQ0t6QUVTVUR6OGd5UXNrUUxZS2ZZaU9tckNhL1NHZDJaeWIvWXo1L1lv?=
- =?utf-8?B?K01KS2VTSFJUTVZaQXRJeGFVWHhHcVM1RVZFdjBvL3Q2Ny91Q0gwZ0g5eGdz?=
- =?utf-8?B?MGw5MFJqeVRqOGwybmNpNkVVSmFTcDk5bzkzWnp0TWowbEZNd3NEeHpCcytO?=
- =?utf-8?B?b2NtNDlEVWdodFhyN2JMWmJWRkJwK3N3VERyVnNVTTI1amVVcUZQVjFnbjBy?=
- =?utf-8?B?U2pVa2pPdlBkQTBZbnVtODExNFFWVlNEcjJjMXRwWVBQTkhPT2cybWRRNEVM?=
- =?utf-8?B?WUJyM1pjaFlKT3FyeGtuclVwVWoxdnhEOTAyZzZZVC9nQTVtY1ZmelJ1U1dz?=
- =?utf-8?B?SG5QNlZhUlhQQlFGcDBFaWE0dkllS2xPTnV6L2FPOTdybU1xSi9VQ1IwL3FO?=
- =?utf-8?B?UTVlRi9JNnNVVWN2WlJubUtwZHhLWEw3azVtajhqa3RQL1JrZkRhdUJiV0JT?=
- =?utf-8?B?NU1oWjVHRjVNeFdUemM4a3dkSHNzYk5aM0p2Qzd3YmYyZnd4QTFORjExZXJh?=
- =?utf-8?Q?yVHD+tAbWCGf8?=
-Content-Type: text/plain; charset="utf-8"
-Content-ID: <BFBB816F905C21458591E95836727189@EURP194.PROD.OUTLOOK.COM>
-Content-Transfer-Encoding: base64
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AytOQ/nG
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bd8156d20cso9360675e9.1
+        for <stable@vger.kernel.org>; Thu, 31 Dec 2026 01:06:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798707997; x=1799312797; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=imIHZFxQGz+Xzp/DEF0/uCi8LsdxY5zTe4dGhvKkjU8=;
+        b=AytOQ/nGGTZpJQkRn70BtfTHhJs9UFaAxCCxkvD33V/eaT1lVqhDPnP5bhhL+sXsC5
+         tGU2xZmiA7mOGSth+g2qIGZAj0gp4u2/NJh/tPQN8pBoKDL2gxrm8pUicHK9ocYwxHta
+         fea1GsH5jqmj1LL3v6t5xM/JwMqKcvTknWO8SjDBCAG374gNkaP9HnYsI9dvZuC4ZwHZ
+         4+GslZYk+2eWeirtk90O15XeXK+af3SaeHEnlQYauUH+/gAxy276x29VCsTSxkW50Lz7
+         0KJMxI32QZILS+A5NwbQ/Opkja54Ei4A6DUG16FvXjc6VH1GUBoqS6bdnUTO9IS2QrsB
+         oCLg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798707997; x=1799312797;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=imIHZFxQGz+Xzp/DEF0/uCi8LsdxY5zTe4dGhvKkjU8=;
+        b=IKs6PTp0aZu/H2DgO6/TKTof6r02tLq/LNHpiBkSNaWdRgSA3GsS6vGuTSH6RHMvUi
+         G1J3b5s4sGsuHb6PyrMpqpoHnk55OXEFOzCWTkGhWtPZ1k1sHlw8mSA1zbPgLFM1I024
+         17kx1yV/vaQAtUfrsckFFh7lUm+Uwr/r7cMXVSsv7Zcri0GzboEj93yGVrweGGMmvYSR
+         irsjNyomr9o4TVyy7ReDDCF6A486OyyQ61CaZGA6BX0h4E4F4+R0mN5Bd2BEMvOeWxRJ
+         fCotsXgGsLHMLmzZAU84ZV5ldV4Jsg92IDarsDIlZlROHrc+6jBqoHCMgw1gqg/iwFdR
+         biLQ==
+X-Forwarded-Encrypted: i=1; AL+hErFJyJkpFFIjaMRVIU1SBbDmF51pYkd3+xzBUZW/YB0oIpOiDKJJp/fmH+LxIMVtJS5V5nsVpFs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGJODyls6393WmjCp8//p0SvMagHtCjrErGjZp+ch551yxWUUQ0
+	O0THICEOfmNr9RDb1BdTHknCBNyzWBh5VAhSd/Eyk6lm7AdokEPi355aDBMqxDBs1g5Vgg==
+X-Gm-Gg: AZFdTZcKp4ipRdxE0tiKMWntKO18BEfK5+l+8N6sZuacKOExLvaad4co9o3FqPPhjmF
+	fF+z+ISoJ/jfIv0uPH8J9fDYsIiXkRIo+OLQFr/jgJ0jee/bFZdsKqk1zc6pFIxhYy9k5QHrNU5
+	yYBGQ9w2CyMRdsQLkfe2jTcZ8qGCnh2hb0/HQDxiWONHIDyemgqrdEbJKXFVcZllc4tAj5I/URa
+	igeoKFZlOZxqHs68fycdiLVp05LZ2sxnIYxPCdzqsF47uNLnZgpKa2c01ZSn8hNFBzhk0bVhRlT
+	PpGY/6WrC1qJ1UllXYHyQ46It+E/y7fc99QUpUsXn3ViRTlP5okmrPDHazcyO/afYqMPcYdxZRU
+	b4XYWJquwf5OFuurvnaA98EPj3c160AIhvYfx1f1i3/3QRzMed+mzd7E79X4k65RULbf+K8oZPp
+	5T1nyUXO7y7RzpaZWz3es0IxhOJot+5mn9YSQOTCvX3jicwJn5Mkr5Bl486B7Kbodq+wUb1ooYI
+	woWU3yRX6d3SQShs9ZSWvSkbV0K1o3P4AWGn+L3nWdJmpBWRqAg5wTZIaOUvqOmlgcZgaNtsq+F
+	mPithh4Nvd2Ghst2xcyDV5L9sDb9dCNjMs+RaFh7Q6Cw3Ktlr6qKmARKvv2F78TQ/zcxTBsGsg6
+	gX+g+RtWbo7bMXRqfOMDg9PcDHZkWY/KdOTJPRfe6ho+GXNDyqFSr
+X-Received: by 2002:a05:600c:8b74:b0:4bc:3a46:f6f2 with SMTP id 5b1f17b1804b1-4bdcf88f4ccmr450069745e9.1.1798707997327;
+        Thu, 31 Dec 2026 01:06:37 -0800 (PST)
+Received: from aether.tail04ad90.ts.net ([5.176.99.166])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb7f9889fsm744832295e9.1.2026.12.31.01.06.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 01:06:37 -0800 (PST)
+From: =?UTF-8?q?Yi=C4=9Fit=20Turan?= <yigitturan29@gmail.com>
+To: Neill Kapron <nkapron@google.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: =?UTF-8?q?Micha=C5=82=20Nazarewicz?= <mina86@mina86.com>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	linux-usb@vger.kernel.org,
+	=?UTF-8?q?Yi=C4=9Fit=20Turan?= <yigitturan29@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] usb: gadget: f_fs: fix use-after-free of the gadget in ffs_closed()
+Date: Thu, 31 Dec 2026 12:05:51 +0300
+Message-ID: <20261231090551.1196677-1-yigitturan29@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -166,32 +100,83 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: DU4P194MB2971.EURP194.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-CrossTenant-Network-Message-Id: de130ceb-ea51-4297-5fcb-08df671d3597
-X-MS-Exchange-CrossTenant-originalarrivaltime: 31 Dec 2026 09:05:26.0344
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV1P194MB1762
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-SGksDQoNClBsZWFzZSBhZGQgdGhpcyBjb21taXQgdG8gNi4xLnksIDYuNi55LCA2LjEyLnksIDYu
-MTgueSBhbmQgNy4zLnk6DQoNCiAgNDQ5NjllOWE0NmZmICgidXNiOiBkd2MyOiB0cnVuY2F0ZSBQ
-SU8gUlggRklGTyByZWFkcyB0byB0aGUgcmVxdWVzdCdzDQogIHJlbWFpbmluZyBzcGFjZSIpDQoN
-Ckl0IGZpeGVzIGEgaGVhcCBidWZmZXIgb3ZlcmZsb3cgaW4gZ2FkZ2V0IG1vZGUgd2l0aG91dCBE
-TUE6IGEgVVNCIGhvc3QNCnRoYXQgc2VuZHMgbW9yZSBkYXRhIHRoYW4gdGhlIHF1ZXVlZCByZXF1
-ZXN0IGhhcyByb29tIGZvciB3cml0ZXMgcGFzdCB0aGUNCmVuZCBvZiB0aGUgcmVxdWVzdCBidWZm
-ZXIuIFRoZSBjb21taXQgaGFzIG5laXRoZXIgYSBGaXhlcyBub3IgYSBzdGFibGUNCnRhZywgc28g
-aXQgaXMgb25seSBpbiA3LjQuDQoNCkl0IGFwcGxpZXMgdG8gYWxsIG9mIHRoZXNlIGJyYW5jaGVz
-IHdpdGhvdXQgY2hhbmdlcy4gSSByYW4NCmR3YzJfaHNvdGdfcnhfZGF0YSgpIGZyb20gNy4zLnkg
-YW5kIHY3LjQgaW4gdXNlciBzcGFjZSB3aXRoDQpBZGRyZXNzU2FuaXRpemVyLCB3aXRoIGEgMS1i
-eXRlIHJlcXVlc3QgYW5kIGEgNjQtYnl0ZSBwYWNrZXQ6IDcuMy55DQpvdmVyZmxvd3MsIHY3LjQg
-ZG9lc24ndC4gSSBoYXZlIG5vIGhhcmR3YXJlIHRvIHRlc3QgaXQgb24uDQoNClRoZSBjb21taXQg
-cmVhZHMgb25lIEZJRk8gd29yZCB0b28gbWFueSB3aGVuIHRoZSBzcGFjZSBsZWZ0IGlzbid0IGEN
-Cm11bHRpcGxlIG9mIDQuIE9ya3VuJ3MgZml4IGZvciB0aGF0IGlzIGFja2VkIGJ5IFRoaW5oIGJ1
-dCBub3QgbWVyZ2VkIHlldCwNCnNvIHBsZWFzZSB0YWtlIGl0IGFzIHdlbGwgb25jZSBpdCBpczoN
-Cg0KICBodHRwczovL2xvcmUua2VybmVsLm9yZy9yLzIwMjYxMjA4LWR3YzItcngtZHJhaW4tdjEt
-MS04YWQ3YTkwNTFjZDZAZ21haWwuY29tDQoNClRoYW5rcywNCkphbWVzDQo=
+ffs_closed() looks up the configfs gadget that owns the function, drops
+ffs_lock and passes the gadget to unregister_gadget_item(). It takes no
+reference, so the gadget can be removed through configfs in between:
+
+  close(ep0)                         configfs
+  ----------                         --------
+  ffs_closed()
+    ci = <gadget item>
+    ffs_dev_unlock()
+    FFS_FL_BOUND is set
+                                     unlink configs/c.1/ffs.x
+                                     rmdir configs/c.1
+                                     rmdir functions/ffs.x
+                                     rmdir <gadget>
+                                       gadget_info_attr_release()
+                                         kfree(gi)
+    unregister_gadget_item(ci)
+      mutex_lock(&gi->lock)
+
+  BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave+0x35/0x50
+  Read of size 1 at addr ffff888005d6a350 by task init/80
+   __mutex_lock+0x36b/0x2ab0
+   unregister_gadget_item+0x25/0xf0
+   ffs_data_clear+0x45f/0x580
+   ffs_data_closed+0x226/0x880
+   ffs_ep0_release+0x2c/0x50
+   __fput+0x361/0xaa0
+
+The call used to be made under ffs_lock. That kept the gadget in place,
+because removing the function instance ends in ffs_free_inst(), which
+takes the same lock, and the gadget directory cannot be removed before
+that. Commit b3ce3ce02d14 ("usb: gadget: f_fs: Fix possibe deadlock")
+moved the call out of the lock and lost this protection.
+
+Take a reference on the gadget item before dropping ffs_lock, and put it
+after the call. If this turns out to be the last reference, the release
+only frees memory and takes no locks.
+
+The window is short, and removing a gadget through configfs normally
+requires root. To hit it, a test on dummy_hcd closed ep0 while another
+thread removed the gadget, with a real-time task delaying the close. This
+gave 26 use-after-frees in 14724 rounds. With this patch there were none
+in 20400 rounds, and no lockdep or kmemleak reports.
+
+Fixes: b3ce3ce02d14 ("usb: gadget: f_fs: Fix possibe deadlock")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yiğit Turan <yigitturan29@gmail.com>
+---
+Note: AI tools assisted with the static analysis, with drafting the fix
+and changelog, and with the QEMU stress test. The code change, locking
+invariants and test results were reviewed and verified manually.
+
+ drivers/usb/gadget/function/f_fs.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/drivers/usb/gadget/function/f_fs.c b/drivers/usb/gadget/function/f_fs.c
+index d003f85156b0..b73cffe13f35 100644
+--- a/drivers/usb/gadget/function/f_fs.c
++++ b/drivers/usb/gadget/function/f_fs.c
+@@ -4459,11 +4459,14 @@ static void ffs_closed(struct ffs_data *ffs)
+ 	    || !kref_read(&opts->func_inst.group.cg_item.ci_kref))
+ 		goto done;
+ 
++	/* The gadget can be removed as soon as ffs_lock is dropped. */
+ 	ci = opts->func_inst.group.cg_item.ci_parent->ci_parent;
++	config_item_get(ci);
+ 	ffs_dev_unlock();
+ 
+ 	if (test_bit(FFS_FL_BOUND, &ffs->flags))
+ 		unregister_gadget_item(ci);
++	config_item_put(ci);
+ 	return;
+ done:
+ 	ffs_dev_unlock();
+-- 
+2.98.0
+
