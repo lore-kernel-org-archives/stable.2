@@ -1,61 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798700317;
-	b=Sm32zEc5VpdZ0MBrj4M28cDKut4mOfQDNyjwwjhNRG3aA8qf/lS6WQG/faLKJPIj2H9V
-	 yHpaop11JfpgkXRNOH9Ku+Ilp/dFFrdRQ0RergUcLcjTCwpZ86JL6rbG//uKgvlhXOmev
-	 hWXARwFcLkzJmcFirAuQnCkfQWxKGoNdCIQ+RC/6sH3einhRpkCgLKEHEXBbkJ0bTYFvg
-	 IrE10rhJvQwZac9i0wi/isrifKgb0pyAa+QLq4WBWAqOCfuohnLIFuRFQiw0aSS0cI4tH
-	 OU4HiYKhxyeoQH+0j7c6Gkqu8+NJCBn24qfyakCBXcF7I9QKWHBB2PGpoo5FO5U4p6g==
+	t=1798700857;
+	b=oLsnyu/icWCJt9dnX1u3kR8zd+bOzrtc03ZVnmTjSTblWwOX3VwLBF8AM20GfPZ4Fsfb
+	 k9GYNXBuRQ/6TATO/I73tckEUw42ph/ZWcAJKqes7w+ap2/tAufn8owy7+LcVE+X1Lx4s
+	 0yi8gF4+7iyegMKZXuSWjtuYTF4pUhSPNYZTa4g2PqrcHEfg8uFsGYWOpdkRovgT6yieJ
+	 UhrenMDRhUJ3ubfTDiZtKWRld0msiaCn3/b9aZu25IBW9n8pb/1A3autPIDsKpUgQEl+G
+	 drW6kQQcgerKeGaVzQtdtL81D9b//8F2PJ2nsidJeXtUbRblHi/7ghDNXQzOkrYip0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798700317;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Bx50ClDuZX/eTiYSy1OxsxjvjCw08mO27b+LFwSO/k4=;
-	b=muKCJGXI4cccEJppywghoRZGpSu4wBPrH51ZK1J5x9+JnPussmOdfaJaL7/wsmA30AXW
-	 HdxK9P2LHOrX4+Ilv0SAmlKelhSY0HjH2SVPIRHmYNduGh8+DDQin2TsF9UyxRL82BjaU
-	 w0LrMppClIEywHEZ107vlyLRvDLNZLuAMLKzehgnWyWUB9zrqtn+7U/KBa021vNs5GpCW
-	 g+FT7pV6P/Qx7Kgjh980s0QjHHSPtprivCIrdDzOiILHzHQnuwfTNdG6mbH0gwaQxiClf
-	 /MBLN1CSKZE2HlW3hkGK1rORx9OLTDMgw6Z8loNGltAngsUabgUSfysw9D4BrCoftkQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798700857;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
+	 X-Spam-Checker-Version;
+	bh=UBNeP5+5riDOJe51ICgYd6UetA75wVORAEjpeExD17w=;
+	b=W2bEj2QrPRVIiFBGYFCqEmJzXoUsesvwCPiTA9d5FGjJxUlk9XIwM3VU+hkIjCBgvPjz
+	 hOIvW6nz9ABFTT7QnlB7JDVwJHilaeqwal/b//l+sOwa42cKV4h9juccO7QtagQegIRbv
+	 4Qp2c1/DGjeC8Q5U69z70TYlVLIAIXFAXRfLO8r/7+pBambjq8Q1p81bIBV8W1w8mXZeO
+	 s3Xj9lngrguIY2vdFZlnHZ5OnSJ2Nyzhaj7OiOfqaosqu7VWfHEjlKUji+4Syd9gfv8X8
+	 hHALz0ZMZVMdCpoUCXeRKt/wAcEocrFhxLUT4TFpDP8jIDcA2KrOQE81439PkgBl4cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PrPiJwjR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2117A606A31F;
-	Thu, 31 Dec 2026 06:58:36 +0000 (UTC)
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=RBXLISxE;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E53F5606A31F;
+	Thu, 31 Dec 2026 07:07:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E53F5606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PrPiJwjR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 110D41F000DA;
-	Thu, 31 Dec 2026 06:58:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798700316;
-	bh=Bx50ClDuZX/eTiYSy1OxsxjvjCw08mO27b+LFwSO/k4=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=PrPiJwjRgFJrukogGR1eJB1c+P2lnt4RL7CEuPDyuQn2urYtIats4UJdEayyQKObq
-	 tAmtA0pqF5MRwXzii9IVzdn2rfo/MCfeqjLkNIzmdI3tuINnwczWPiwfZLbltMlM6u
-	 yZaP4Hh9241hpMFzgjqRxVuHtHwvkkJMyXNw+9uUmi/J1jnrl/eLyiCQeWrn9lSwWm
-	 FeP0bUhbyf0owuT+JKiRS2xirsK/51szgwffXxoKiBfZMCkZokF9uSN3l5Nu3Lq7fG
-	 reJWs3Rae1csw9AJszh4QVIedw+eM9dNGUMsIKUsWwuqJ41Lia96Q6MMQHgozBJr0e
-	 8xLqVkO8mp0TA==
-Subject: Re: [PATCH net] virtio-net: require CTRL_VQ for DEVICE_STATS and
- CTRL_GUEST_OFFLOADS
-From: netdev-bot+sashiko@kernel.org
-To: 17868388227@163.com
-Cc: mst@redhat.com, jasowangio@gmail.com, eperezma@redhat.com,
- netdev@vger.kernel.org, virtualization@lists.linux.dev,
- xuanzhuo@linux.alibaba.com, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org, byu@xidian.edu.cn, 26031212613@stu.xidian.edu.cn,
- kuba@kernel.org
-Date: Thu, 31 Dec 2026 06:58:35 +0000
-Message-ID: <179870031561.2435140.580110528101943573@kernel.org>
-In-Reply-To: <20261228065653.506891-1-17868388227@163.com>
-References: <20261228065653.506891-1-17868388227@163.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=RBXLISxE
+Received: from [10.26.7.43] (unknown [4.213.232.16])
+	by linux.microsoft.com (Postfix) with ESMTPSA id AEAAE20B7167;
+	Wed, 30 Dec 2026 23:07:26 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com AEAAE20B7167
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1798700851;
+	bh=UBNeP5+5riDOJe51ICgYd6UetA75wVORAEjpeExD17w=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=RBXLISxE22n1sPnbKAn/geRCzaKpFHx8EGr/HROgOIGN69IphYIsXJXxuOVFoUzvw
+	 WQLOCCNktwkUw8tVAhO4EiQ1OC1isGXZdF5u7rINAKzumx+4f5I35DrmO2AunSqKFU
+	 fn65sppspt8mCg64jc1umc7rMpq7+0x9Gg2Mg73I=
+Message-ID: <3b6d9cc2-1e44-4d2e-8616-477e4c6e435a@linux.microsoft.com>
+Date: Thu, 31 Dec 2026 12:37:29 +0530
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,193 +53,36 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v6] net: mana: Avoid waiting on dead HWC after device
+ reset
+To: Jakub Kicinski <kuba@kernel.org>
+Cc: haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ pabeni@redhat.com, kotaranov@microsoft.com, horms@kernel.org,
+ ernis@linux.microsoft.com, gargaditya@linux.microsoft.com,
+ mawasthi@linux.microsoft.com, kees+treewide@kernel.org,
+ schakrabarti@linux.microsoft.com, leitao@debian.org,
+ linux-hyperv@vger.kernel.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-rdma@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261221092651.1743799-1-sahilchandna@linux.microsoft.com>
+ <20261229172046.33bc4dbf@kernel.org>
+Content-Language: en-US
+From: Sahil Chandna <sahilchandna@linux.microsoft.com>
+In-Reply-To: <20261229172046.33bc4dbf@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
-
-Critical: 0 · High: 1 (1) · Medium: 1 · Low: 1
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] The guest-offloads control command can still hit
-  BUG_ON(!VIRTIO_NET_F_CTRL_VQ) after this patch.
-- [Medium] For VIRTIO_NET_F_CTRL_GUEST_OFFLOADS, the patch replaces a
-  crash that needs an explicit admin action with an unconditional probe…
-- [Low] The patch combines two independent fixes with different stable
-  ranges in one hunk of virtnet_validate_features().
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but
-  virtnet_config_changed_work() lets a device-supplied config value…
-
---
-
-virtio-net: require CTRL_VQ for DEVICE_STATS and CTRL_GUEST_OFFLOADS
-
-This patch extends virtnet_validate_features() so that devices offering
-VIRTIO_NET_F_DEVICE_STATS or VIRTIO_NET_F_CTRL_GUEST_OFFLOADS without
-VIRTIO_NET_F_CTRL_VQ are rejected at probe time. The goal is to keep the
-control commands used by those features from reaching the BUG_ON() in
-virtnet_send_command_reply().
-
-> diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-> index 5eef2c3159638..2551d79741c22 100644
-> --- a/drivers/net/virtio_net.c
-> +++ b/drivers/net/virtio_net.c
-> @@ -6733,6 +6733,10 @@ static bool virtnet_validate_features(struct virtio_device *vdev)
->  	     VIRTNET_FAIL_ON(vdev, VIRTIO_NET_F_NOTF_COAL,
->  			     "VIRTIO_NET_F_CTRL_VQ") ||
->  	     VIRTNET_FAIL_ON(vdev, VIRTIO_NET_F_VQ_NOTF_COAL,
-> +			     "VIRTIO_NET_F_CTRL_VQ") ||
-> +	     VIRTNET_FAIL_ON(vdev, VIRTIO_NET_F_DEVICE_STATS,
-> +			     "VIRTIO_NET_F_CTRL_VQ") ||
-
-[Severity: Low]
-Would it make sense to split this into two patches, each with its own Fixes:
-tag?
-
-The two checks added to virtnet_validate_features() in
-drivers/net/virtio_net.c have different stable ranges:
-
-    Fixes: 3f93522ffab2 (July 2017) covers the CTRL_GUEST_OFFLOADS check
-    Fixes: 941168f8b40e (April 2024) covers the DEVICE_STATS check
-
-Stable trees that predate device stats, such as v6.6, have the first problem
-but do not define VIRTIO_NET_F_DEVICE_STATS, so this line would not compile
-there.
-
-With a split, the CTRL_GUEST_OFFLOADS part could be backported on its own.
-
-> +	     VIRTNET_FAIL_ON(vdev, VIRTIO_NET_F_CTRL_GUEST_OFFLOADS,
->  			     "VIRTIO_NET_F_CTRL_VQ"))) {
-
-[Severity: High]
-Can the guest offloads command still reach the BUG_ON() when the device
-offers neither VIRTIO_NET_F_CTRL_GUEST_OFFLOADS nor VIRTIO_NET_F_CTRL_VQ?
-
-This check in virtnet_validate_features() only looks at the
-CTRL_GUEST_OFFLOADS bit, but virtnet_probe() in drivers/net/virtio_net.c
-fills vi->guest_offloads without looking at either feature:
-
-	fbit = virtio_offload_to_feature(guest_offloads[i]);
-	if (virtio_has_feature(vi->vdev, fbit))
-		set_bit(guest_offloads[i], &vi->guest_offloads);
-
-virtnet_clear_guest_offloads() and virtnet_restore_guest_offloads() then send
-the command whenever that mask is non-zero:
-
-	if (!vi->guest_offloads)
-		return 0;
-
-	return virtnet_set_guest_offloads(vi, offloads);
-
-virtnet_xdp_set() returns -EOPNOTSUPP when CTRL_GUEST_OFFLOADS is missing,
-but only if one of TSO4, TSO6, ECN, UFO, CSUM, USO4 or USO6 is present. These
-guest_offloads[] entries are not covered by that test:
-
-	VIRTIO_NET_F_GUEST_HDRLEN,
-	VIRTIO_NET_F_GUEST_UDP_TUNNEL_GSO_MAPPED,
-	VIRTIO_NET_F_GUEST_UDP_TUNNEL_GSO_CSUM_MAPPED,
-
-For example, take a device offering VIRTIO_F_VERSION_1 and
-VIRTIO_NET_F_GUEST_HDRLEN, with none of the seven listed bits and neither
-CTRL_GUEST_OFFLOADS nor CTRL_VQ. It passes validation, and the first XDP
-program attach would go:
-
-virtnet_xdp_set()
-  virtnet_clear_guest_offloads()
-    virtnet_set_guest_offloads()
-      virtnet_send_command()
-        virtnet_send_command_reply()
-          BUG_ON(!virtio_has_feature(vi->vdev, VIRTIO_NET_F_CTRL_VQ));
-
-Could the offload helpers be made conditional on CTRL_GUEST_OFFLOADS, or the
-virtnet_xdp_set() test be extended to cover every entry in guest_offloads[]?
-
->  		return false;
-
-[Severity: Medium]
-Is failing probe intended for a device that offers
-VIRTIO_NET_F_CTRL_GUEST_OFFLOADS without VIRTIO_NET_F_CTRL_VQ?
-
-Before this patch, such a device could bind and pass traffic, provided it
-offered no other feature tied to CTRL_VQ. The only use of the bit in
-virtnet_probe() sends no control command:
-
-	if (virtio_has_feature(vdev, VIRTIO_NET_F_CTRL_GUEST_OFFLOADS) &&
-	    (vi->guest_offloads_capable & GUEST_OFFLOAD_GRO_HW_MASK))
-		dev->hw_features |= NETIF_F_GRO_HW;
-
-The BUG_ON() was only reached later, by an XDP attach or detach in
-virtnet_xdp_set() or a GRO_HW change in virtnet_set_features().
-
-With this check, virtnet_validate() returns -EINVAL and the guest has no
-interface. VDUSE looks like an in-tree source of such feature sets, since
-features_is_valid() in drivers/vdpa/vdpa_user/vduse_dev.c forbids CTRL_VQ for
-net devices and does not filter the bits that depend on it.
-
-DEVICE_STATS is different, because probe always sends
-VIRTIO_NET_CTRL_STATS_QUERY and would have hit the BUG_ON() anyway.
-
-virtnet_validate() already clears optional features it cannot use:
-
-	if (virtio_has_feature(vdev, VIRTIO_NET_F_STANDBY) &&
-	    !virtio_has_feature(vdev, VIRTIO_NET_F_MAC)) {
-		...
-		__virtio_clear_bit(vdev, VIRTIO_NET_F_STANDBY);
-	}
-
-Could CTRL_GUEST_OFFLOADS be cleared the same way, provided the
-virtnet_xdp_set() test also covers every guest offload?
-
-If rejection is intended, could the commit message describe and justify the
-behaviour change, given the Cc: stable tag?
-
->  	}
-
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch, but can a
-device-supplied config value reach the same BUG_ON() through
-virtnet_config_changed_work() in drivers/net/virtio_net.c?
-
-When VIRTIO_NET_F_STATUS is negotiated, the work item acts on the status
-field without checking for VIRTIO_NET_F_GUEST_ANNOUNCE or
-VIRTIO_NET_F_CTRL_VQ:
-
-	if (v & VIRTIO_NET_S_ANNOUNCE) {
-		netdev_notify_peers(vi->dev);
-		virtnet_ack_link_announce(vi);
-	}
-
-virtnet_ack_link_announce() then sends the command unconditionally:
-
-	if (!virtnet_send_command(vi, VIRTIO_NET_CTRL_ANNOUNCE,
-				  VIRTIO_NET_CTRL_ANNOUNCE_ACK, NULL))
-
-If a device offers STATUS without CTRL_VQ and sets VIRTIO_NET_S_ANNOUNCE in
-its config space, bringing the interface up looks sufficient to trigger it:
-
-virtnet_open()
-  virtio_config_driver_enable()
-    virtnet_config_changed()
-      schedules config_work
-
-virtnet_config_changed_work()
-  virtnet_ack_link_announce()
-    virtnet_send_command()
-      virtnet_send_command_reply()
-        BUG_ON(!virtio_has_feature(vi->vdev, VIRTIO_NET_F_CTRL_VQ));
-
-The existing GUEST_ANNOUNCE entry in virtnet_validate_features() does not
-cover this, because the status bit is honoured even when GUEST_ANNOUNCE was
-not offered.
-
-Would it be worth sending the ack only when vi->has_cvq is set and
-GUEST_ANNOUNCE was negotiated?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261228065653.506891-1-17868388227%40163.com
+On 30-12-2026 06:50, Jakub Kicinski wrote:
+> On Mon, 21 Dec 2026 03:26:15 -0600 Sahil Chandna wrote:
+>> After device reset is issued due to TX drain timeout in
+>> mana_dealloc_queues(), hardware channel (HWC) state is non-functional.
+>> However, the driver continues to issue HWC commands (mana_disable_vport_rx,
+>> mana_fence_rqs, mana_destroy_wq_obj) which will each wait for a
+>> completion that never arrives.
+> 
+> Bots tell me this no longer applies (besides the first sashiko report
+> looks legit at the surface). Please respin.
+Thanks for checking, I am discussing the sashiko timeout specific
+comment with hardware team, will send a v7 based on agreement on timeout.
