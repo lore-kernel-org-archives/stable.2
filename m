@@ -1,66 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.207.68.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.222
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798692327;
-	b=aN1ME2rXARRo4aDnuPfRiMgMPtN+SuiasAOTSVNs8kM2Qiu2ZqfeL1M9A1fJEOHfQKIb
-	 B14zHrhMOay9tvRv6aQxkiUd9jcCbwicQ0ttZl9WHoZVVsqkCUdIPfTt/OUsbX0Rhbcnn
-	 X2XONx0mMs/03l+PHwYltTT4hUC63eq71UaPxq0fSFeHouoYUF6xqIzXl+aduGVsb7UPU
-	 H2K1YqVn9oth/EIyAhNZly09r+c9JYDM9jTfxoqF/lsVmbfP4RroZEm46Vg5vwAjLycit
-	 bQks6R66CysLSg7kybldFCoykdKnWeiiZaOYLNigyUe6KhYiBJoD5wnqNtuGJzp6sRA==
+	t=1798692454;
+	b=GDWcIqJ4RgW8ZxtebrVh80dm0fLsHxYId5InR08MeZgzhlkj9JuJKnjvdP3ZYicDctoS
+	 ciJ0ibGf37/RSiOSIUIW46y6hjnc3u018LVBt9Dh0cH4hpk/wgjQJHfVWgN4pdMVuj/4O
+	 IP46dBuFzce1mKgHFqWbxN+J4o0kANm5rrxhREM1PUKea6dKdAuShLSNsDImmwno28sxV
+	 uM1jiz0tM5vaPLGcftQQV9UYIEWIowRWJs+dQhigprkqFl6qOYhWUi+tlMdlVJ6qNrxLY
+	 YoNm6fnuwSAiokx+uyJny+yq+sd1ighVuGHnEDy+ch4yI55Kk4byTOj50vkMU9VY5pQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798692327;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Envelope-From;
-	bh=uMGkF5DmVKGG1KM4MU3WH1XE8LdRWI6/KG2YnXjZauk=;
-	b=euyR5IJo4on9xFz9WUyPXgI06WRYrtfUFFhHEwAX7CfHNamyVLzrGBJjlSLZhdKIkWjF
-	 ie45pvSopuq4cflaBqTKnCzCwsIPJk2Zjd4C23FEUF4gW/yQkQTSePyAA3RKb+217ZvFl
-	 xhkUf4gujWHbjHkaPKJJR5qJzW9HnriMUvfHTmnCwNX5hhDT5QJC9k4alMwNoahUdxRyn
-	 mF5+iZDqelum3PwWbKAQaci8YlYV9QI4brf3spF+k7V/o5t23hqatnJxt3UkqtUVzGPme
-	 MYeHrQkNdug6Fv0r4Y7dLEweaeQDmObg1yIbOcSVDvav2RozHJrQatj2vYuGI8tR8nw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798692454;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=c0Aunu5Gp2Qy21s2fZ8aZ+SURR+ZTDwtn2jB0tHaUuQ=;
+	b=k4G2pLjXubGtKRt0fmFbgxzwVt1YcWkl7rQgcJaGWTzmF+BviPY+yZ5qx1uHj8E4JZqb
+	 Zw5LO28+/6BfMHEsLrXdQ3yYr3jGGbGEDI37rvcyMPX6zoMJpt/1KOybAEmfDfO1y7PwI
+	 /UH817i5wnMipOCkQUomkOTM3TXIQP/+FLTcFKhpkjuu51Wt4F7etFGlgll8pc69elbp0
+	 vrfCoM8LPi86vy1IPsNpyCAQRzEvtO7tfaYwCbg/OPZADWeq9EtgdSA8EPElnb0pBSlbP
+	 s216tHF3FdlWnGLzBXOyWzksrcGRLNiGB3ywUFQms/rI3X2LKb7awMR37DdmJj9BMSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=eltavine.com;
-	spf=pass smtp.mailfrom=eltavine.com;
-	arc=none smtp.remote-ip=104.207.68.18
-Received: from out-93wp-a18.jellyfish.systems (out-93wp-a18.jellyfish.systems [104.207.68.18])
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=2n5RUW9w;
+	arc=none smtp.remote-ip=113.46.200.222
+Received: from canpmsgout07.his.huawei.com (canpmsgout07.his.huawei.com [113.46.200.222])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2B5C606A684
-	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 04:45:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2B5C606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=eltavine.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=eltavine.com
-Received: from localhost.localdomain (unknown [185.220.236.198])
-	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA512)
-	(No client certificate requested)
-	by mail.spacemail.com (Postfix) with ESMTPSA id 4k0Drm3H9pz2x9B;
-	Thu, 31 Dec 2026 04:45:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=eltavine.com;
-	s=spacemail; t=1798692317;
-	bh=uMGkF5DmVKGG1KM4MU3WH1XE8LdRWI6/KG2YnXjZauk=;
-	h=From:To:Cc:Subject:Date:From;
-	b=tVLMm6vJMIi9h6pxHzAvxQ33C4kLLuoHAvPlvW3Lg6Dzugu5JDFZ6Nw8mq2Er+BL8
-	 tjDCzfUVGOApeZAK/P6sq3F7H7AzRydDdqi08V7jxM9/isrbEC4R/zLQINFvaN/gEt
-	 2UENfQlEauUfo8RXITKRxmhr7A27EAW8iUaYL5qQtP44pxSVhiNt1cl+VhHgIWFzJT
-	 jklQv5QU4W09wpBPpX6Agt6Z1Cv4o08W1VeGcSLqK4zfc76hVlPISh3EZFnU+/ScZG
-	 SgCG/FD8Ys6rPnw9O32SHyItjejgX1A6xDJu4NGYzVvfTeaRA+FQ8e0CJBt35Efp5v
-	 dQIAqKMBzEGNQ==
-From: eltavine <me@eltavine.com>
-To: Jason Gunthorpe <jgg@ziepe.ca>,
-	Kevin Tian <kevin.tian@intel.com>,
-	Joerg Roedel <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>
-Cc: Robin Murphy <robin.murphy@arm.com>,
-	Nicolin Chen <nicolinc@nvidia.com>,
-	Lu Baolu <baolu.lu@linux.intel.com>,
-	iommu@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2] iommufd: Drop viommu refcount after unlocking in veventq destroy
-Date: Thu, 31 Dec 2026 12:45:08 +0800
-Message-ID: <20261231044508.58439-1-me@eltavine.com>
-X-Mailer: git-send-email 2.56.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AF49606A31F;
+	Thu, 31 Dec 2026 04:47:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1AF49606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=2n5RUW9w
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=c0Aunu5Gp2Qy21s2fZ8aZ+SURR+ZTDwtn2jB0tHaUuQ=;
+	b=2n5RUW9wlp3w5Cqn53ocfF8j7TgfwkpD7C/rEeY3BVn+hwrITdHNLxYWJbc0OC6wcasOxWhFt
+	+8XtQipbnnGGqRr7K4h6dsBLpiuEapweW127pg2CvcKklYgi4i2VC1ADLT1XD2ESjO5xvgg7L//
+	3naijdmEoehCYDTjVgSlnA8=
+Received: from mail.maildlp.com (unknown [172.19.162.92])
+	by canpmsgout07.his.huawei.com (SkyGuard) with ESMTPS id 4k0DsB02y8zLlTC;
+	Thu, 31 Dec 2026 12:45:34 +0800 (CST)
+Received: from dggpemr500007.china.huawei.com (unknown [7.185.36.121])
+	by mail.maildlp.com (Postfix) with ESMTPS id 0536F4059B;
+	Thu, 31 Dec 2026 12:47:22 +0800 (CST)
+Received: from whupemq100015.china.huawei.com (7.152.185.230) by
+ dggpemr500007.china.huawei.com (7.185.36.121) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Thu, 31 Dec 2026 12:47:21 +0800
+Received: from [10.174.177.171] (10.174.177.171) by
+ whupemq100015.china.huawei.com (7.152.185.230) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Thu, 31 Dec 2026 12:47:20 +0800
+Message-ID: <42110266-f7cf-4525-9893-047a5b311656@huawei.com>
+Date: Thu, 31 Dec 2026 12:47:19 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -70,110 +66,379 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] ubi: Fix races in volume update and atomic LEB change
+To: Yangxi Xiang <xyangxi5@gmail.com>, Richard Weinberger <richard@nod.at>
+CC: Miquel Raynal <miquel.raynal@bootlin.com>, Vignesh Raghavendra
+	<vigneshr@ti.com>, <linux-mtd@lists.infradead.org>,
+	<linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
+References: <20261230104740.428001-1-xyangxi5@gmail.com>
+From: Zhihao Cheng <chengzhihao1@huawei.com>
+In-Reply-To: <20261230104740.428001-1-xyangxi5@gmail.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
 Content-Transfer-Encoding: 8bit
-X-Envelope-From: me@eltavine.com
+X-ClientProxiedBy: kwepems500002.china.huawei.com (7.221.188.17) To
+ whupemq100015.china.huawei.com (7.152.185.230)
 
-Destroying a vEVENTQ concurrently with its parent vIOMMU can trigger a
-slab-use-after-free on struct iommufd_viommu:
 
-  BUG: KASAN: slab-use-after-free in up_write+0x5a0/0x7b0
-  Read of size 8 at addr fff0000003c41cf0 by task kunit_try_catch/51
-  Call trace:
-   up_write+0x5a0/0x7b0
-   iommufd_veventq_destroy+0x60/0x8c
-   iommufd_object_remove+0x1b0/0x360
-  Freed by task 52:
-   kfree+0x2b0/0x480
-   iommufd_object_remove+0x1b8/0x360
 
-iommufd_veventq_destroy() acquires viommu->veventqs_rwsem, calls
-iommufd_veventq_abort(), and releases viommu->veventqs_rwsem. However,
-iommufd_veventq_abort() decrements viommu->obj.users before calling
-list_del(&veventq->node) and before iommufd_veventq_destroy() unlocks
-viommu->veventqs_rwsem. Once viommu->obj.users drops to 1, a concurrent
-IOMMU_DESTROY on the vIOMMU can free viommu while it is still accessed.
-
-Move the locked list cleanup into __iommufd_veventq_abort(). Have
-iommufd_veventq_destroy() drop viommu->obj.users only after unlocking
-viommu->veventqs_rwsem, and keep iommufd_veventq_abort() dropping
-viommu->obj.users after list_del() (where iommufd_veventq_alloc() still
-holds a reference on viommu).
-
-Fixes: e36ba5ab808e ("iommufd: Add IOMMUFD_OBJ_VEVENTQ and IOMMUFD_CMD_VEVENTQ_ALLOC")
-Cc: stable@vger.kernel.org
-Signed-off-by: eltavine <me@eltavine.com>
-Reviewed-by: Nicolin Chen <nicolinc@nvidia.com>
----
-Changes in v2:
-- Drop the unnecessary eventq local variable in
-  iommufd_veventq_abort() and iommufd_veventq_destroy(),
-  as suggested by Nicolin Chen.
-- Collect Nicolin Chen's Reviewed-by tag.
-
-Link to v1:
-https://lore.kernel.org/r/20261213150706.13536-1-me@eltavine.com
-
- drivers/iommu/iommufd/eventq.c | 27 +++++++++++++++++----------
- 1 file changed, 17 insertions(+), 10 deletions(-)
-
-diff --git a/drivers/iommu/iommufd/eventq.c b/drivers/iommu/iommufd/eventq.c
-index 3c3282fd5b..8726274ed8 100644
---- a/drivers/iommu/iommufd/eventq.c
-+++ b/drivers/iommu/iommufd/eventq.c
-@@ -225,15 +225,12 @@ static ssize_t iommufd_fault_fops_write(struct file *filep, const char __user *b
- 
- /* IOMMUFD_OBJ_VEVENTQ Functions */
- 
--void iommufd_veventq_abort(struct iommufd_object *obj)
-+static void __iommufd_veventq_abort(struct iommufd_veventq *veventq)
- {
--	struct iommufd_eventq *eventq =
--		container_of(obj, struct iommufd_eventq, obj);
--	struct iommufd_veventq *veventq = eventq_to_veventq(eventq);
--	struct iommufd_viommu *viommu = veventq->viommu;
-+	struct iommufd_eventq *eventq = &veventq->common;
- 	struct iommufd_vevent *cur, *next;
- 
--	lockdep_assert_held_write(&viommu->veventqs_rwsem);
-+	lockdep_assert_held_write(&veventq->viommu->veventqs_rwsem);
- 
- 	list_for_each_entry_safe(cur, next, &eventq->deliver, node) {
- 		list_del(&cur->node);
-@@ -241,18 +238,28 @@ void iommufd_veventq_abort(struct iommufd_object *obj)
- 			kfree(cur);
- 	}
- 
--	refcount_dec(&viommu->obj.users);
- 	list_del(&veventq->node);
- }
- 
-+void iommufd_veventq_abort(struct iommufd_object *obj)
-+{
-+	struct iommufd_veventq *veventq = eventq_to_veventq(
-+		container_of(obj, struct iommufd_eventq, obj));
-+
-+	__iommufd_veventq_abort(veventq);
-+	refcount_dec(&veventq->viommu->obj.users);
-+}
-+
- void iommufd_veventq_destroy(struct iommufd_object *obj)
- {
- 	struct iommufd_veventq *veventq = eventq_to_veventq(
- 		container_of(obj, struct iommufd_eventq, obj));
-+	struct iommufd_viommu *viommu = veventq->viommu;
- 
--	down_write(&veventq->viommu->veventqs_rwsem);
--	iommufd_veventq_abort(obj);
--	up_write(&veventq->viommu->veventqs_rwsem);
-+	down_write(&viommu->veventqs_rwsem);
-+	__iommufd_veventq_abort(veventq);
-+	up_write(&viommu->veventqs_rwsem);
-+	refcount_dec(&viommu->obj.users);
- }
- 
- static struct iommufd_vevent *
-
-base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
--- 
-2.43.0
+在 2026/12/30 18:47, Yangxi Xiang 写道:
+> get_exclusive() prevents other users from opening a volume, but does
+> not serialize operations on the same volume descriptor.
+> 
+> Starting a zero-length volume update during an atomic LEB change
+> overwrites vol->upd_buf and frees the new buffer while leaving
+> changing_leb set, so vol_cdev_release() frees vol->upd_buf a second
+> time. Concurrent writes can also race on vol->upd_buf and
+> vol->upd_received.
+> 
+> Serialize volume updates and atomic LEB changes with a per-volume
+> mutex and reject new operations while either is in progress. Replace
+> the updating, changing_leb, and direct_writes bitfields with booleans
+> so flags updated under different locks cannot race.
+> 
+> Free vol->upd_buf and drop exclusive mode if starting an operation
+> fails, and clear vol->upd_buf after freeing it. Only notify listeners
+> of a zero-length update on success.
+> 
+> Fixes: 801c135ce73d ("UBI: Unsorted Block Images")
+> Fixes: e653879c2697 ("UBI: implement atomic LEB change ioctl")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yangxi Xiang <xyangxi5@gmail.com>
+> ---
+>   drivers/mtd/ubi/cdev.c | 56 +++++++++++++++++++++++++++++++++---------
+>   drivers/mtd/ubi/ubi.h  |  9 ++++---
+>   drivers/mtd/ubi/upd.c  | 37 ++++++++++++++++------------
+>   drivers/mtd/ubi/vmt.c  |  1 +
+>   drivers/mtd/ubi/vtbl.c |  2 ++
+>   5 files changed, 74 insertions(+), 31 deletions(-)
+> 
+Hi, Yangxi
+Could a more elegant solution be adopted to address the issue, such as 
+modifying the condition of get_exclusive to allow only the first task to 
+configure vol->exclusive, while subsequent tasks will fail? For the 
+concurrency of vol_cdev_write and ioctl, we can add a memory barrier to 
+the access to vol->updating and vol->changing_leb . After the resources 
+are prepared, set updating and changing_leb in ubi_start_update and 
+ubi_start_leb_change.
+> diff --git a/drivers/mtd/ubi/cdev.c b/drivers/mtd/ubi/cdev.c
+> index 8dd005e..64ba4b5 100644
+> --- a/drivers/mtd/ubi/cdev.c
+> +++ b/drivers/mtd/ubi/cdev.c
+> @@ -122,19 +122,23 @@ static int vol_cdev_release(struct inode *inode, struct file *file)
+>   	dbg_gen("release device %d, volume %d, mode %d",
+>   		vol->ubi->ubi_num, vol->vol_id, desc->mode);
+>   
+> +	mutex_lock(&vol->upd_mutex);
+>   	if (vol->updating) {
+>   		ubi_warn(vol->ubi, "update of volume %d not finished, volume is damaged",
+>   			 vol->vol_id);
+>   		ubi_assert(!vol->changing_leb);
+>   		vol->updating = 0;
+>   		vfree(vol->upd_buf);
+> +		vol->upd_buf = NULL;
+>   	} else if (vol->changing_leb) {
+>   		dbg_gen("only %lld of %lld bytes received for atomic LEB change for volume %d:%d, cancel",
+>   			vol->upd_received, vol->upd_bytes, vol->ubi->ubi_num,
+>   			vol->vol_id);
+>   		vol->changing_leb = 0;
+>   		vfree(vol->upd_buf);
+> +		vol->upd_buf = NULL;
+>   	}
+> +	mutex_unlock(&vol->upd_mutex);
+The vol_cdev_release indicates that the file has been released. The 
+ioctl operation holds the file reference count, so here it should not be 
+concurrent with other ioctls?
+>   
+>   	ubi_close_volume(desc);
+>   	return 0;
+> @@ -324,12 +328,16 @@ static ssize_t vol_cdev_write(struct file *file, const char __user *buf,
+>   			      size_t count, loff_t *offp)
+>   {
+>   	int err = 0;
+> +	ssize_t ret;
+>   	struct ubi_volume_desc *desc = file->private_data;
+>   	struct ubi_volume *vol = desc->vol;
+>   	struct ubi_device *ubi = vol->ubi;
+>   
+> -	if (!vol->updating && !vol->changing_leb)
+> +	mutex_lock(&vol->upd_mutex);
+> +	if (!vol->updating && !vol->changing_leb) {
+> +		mutex_unlock(&vol->upd_mutex);
+>   		return vol_cdev_direct_write(file, buf, count, offp);
+> +	}
+>   
+>   	if (vol->updating)
+>   		err = ubi_more_update_data(ubi, vol, buf, count);
+> @@ -339,19 +347,21 @@ static ssize_t vol_cdev_write(struct file *file, const char __user *buf,
+>   	if (err < 0) {
+>   		ubi_err(ubi, "cannot accept more %zd bytes of data, error %d",
+>   			count, err);
+> -		return err;
+> +		ret = err;
+> +		goto out_unlock;
+>   	}
+>   
+> +	ret = count;
+>   	if (err) {
+>   		/*
+>   		 * The operation is finished, @err contains number of actually
+>   		 * written bytes.
+>   		 */
+> -		count = err;
+> +		ret = err;
+>   
+>   		if (vol->changing_leb) {
+>   			revoke_exclusive(desc, UBI_READWRITE);
+> -			return count;
+> +			goto out_unlock;
+>   		}
+>   
+>   		/*
+> @@ -359,8 +369,10 @@ static ssize_t vol_cdev_write(struct file *file, const char __user *buf,
+>   		 * as we want to make sure what we wrote was correctly written.
+>   		 */
+>   		err = ubi_check_volume(ubi, vol->vol_id);
+> -		if (err < 0)
+> -			return err;
+> +		if (err < 0) {
+> +			ret = err;
+> +			goto out_unlock;
+> +		}
+>   
+>   		if (err) {
+>   			ubi_warn(ubi, "volume %d on UBI device %d is corrupted",
+> @@ -372,7 +384,9 @@ static ssize_t vol_cdev_write(struct file *file, const char __user *buf,
+>   		revoke_exclusive(desc, UBI_READWRITE);
+>   	}
+>   
+> -	return count;
+> +out_unlock:
+> +	mutex_unlock(&vol->upd_mutex);
+> +	return ret;
+>   }
+>   
+>   static long vol_cdev_ioctl(struct file *file, unsigned int cmd,
+> @@ -413,15 +427,22 @@ static long vol_cdev_ioctl(struct file *file, unsigned int cmd,
+>   			break;
+>   		}
+>   
+> +		mutex_lock(&vol->upd_mutex);
+> +		if (vol->updating || vol->changing_leb) {
+> +			err = -EBUSY;
+> +			goto out_unlock;
+> +		}
+> +
+>   		err = get_exclusive(desc);
+>   		if (err < 0)
+> -			break;
+> +			goto out_unlock;
+>   
+>   		err = ubi_start_update(ubi, vol, bytes);
+> -		if (bytes == 0) {
+> +		if (!err && bytes == 0)
+>   			ubi_volume_notify(ubi, vol, UBI_VOLUME_UPDATED);
+> +		if (err || bytes == 0)
+>   			revoke_exclusive(desc, UBI_READWRITE);
+> -		}
+The rectification of the exception is irrelevant to this problem. 
+Therefore, the exception can be fixed in an independent patch.
+> +		mutex_unlock(&vol->upd_mutex);
+>   		break;
+>   	}
+>   
+> @@ -449,13 +470,20 @@ static long vol_cdev_ioctl(struct file *file, unsigned int cmd,
+>   		    req.bytes < 0 || req.bytes > vol->usable_leb_size)
+>   			break;
+>   
+> +		mutex_lock(&vol->upd_mutex);
+> +		if (vol->updating || vol->changing_leb) {
+> +			err = -EBUSY;
+> +			goto out_unlock;
+> +		}
+> +
+>   		err = get_exclusive(desc);
+>   		if (err < 0)
+> -			break;
+> +			goto out_unlock;
+>   
+>   		err = ubi_start_leb_change(ubi, vol, &req);
+> -		if (req.bytes == 0)
+> +		if (err || req.bytes == 0)
+>   			revoke_exclusive(desc, UBI_READWRITE);
+Same as above.> +		mutex_unlock(&vol->upd_mutex);
+>   		break;
+>   	}
+>   
+> @@ -581,6 +609,10 @@ static long vol_cdev_ioctl(struct file *file, unsigned int cmd,
+>   		break;
+>   	}
+>   	return err;
+> +
+> +out_unlock:
+> +	mutex_unlock(&vol->upd_mutex);
+> +	return err;
+>   }
+>   
+>   /**
+> diff --git a/drivers/mtd/ubi/ubi.h b/drivers/mtd/ubi/ubi.h
+> index 8a9ac60..cd76c9d 100644
+> --- a/drivers/mtd/ubi/ubi.h
+> +++ b/drivers/mtd/ubi/ubi.h
+> @@ -304,6 +304,7 @@ struct ubi_eba_leb_desc {
+>    *                atomic LEB change
+>    * @upd_buf: update buffer which is used to collect update data or data for
+>    *           atomic LEB change
+> + * @upd_mutex: serializes volume update and atomic LEB change operations
+>    *
+>    * @eba_tbl: EBA table of this volume (LEB->PEB mapping)
+>    * @skip_check: %1 if CRC check of this static volume should be skipped.
+> @@ -355,15 +356,17 @@ struct ubi_volume {
+>   	long long upd_bytes;
+>   	long long upd_received;
+>   	void *upd_buf;
+> +	/* Serializes volume update and atomic LEB change state */
+> +	struct mutex upd_mutex;
+>   
+>   	struct ubi_eba_table *eba_tbl;
+>   	unsigned int skip_check:1;
+>   	unsigned int checked:1;
+>   	unsigned int corrupted:1;
+>   	unsigned int upd_marker:1;
+> -	unsigned int updating:1;
+> -	unsigned int changing_leb:1;
+> -	unsigned int direct_writes:1;
+> +	bool updating;
+> +	bool changing_leb;
+> +	bool direct_writes;
+>   
+>   #ifdef CONFIG_MTD_UBI_FASTMAP
+>   	unsigned long *checkmap;
+> diff --git a/drivers/mtd/ubi/upd.c b/drivers/mtd/ubi/upd.c
+> index 962f693..8cc2ebd 100644
+> --- a/drivers/mtd/ubi/upd.c
+> +++ b/drivers/mtd/ubi/upd.c
+> @@ -121,32 +121,29 @@ int ubi_start_update(struct ubi_device *ubi, struct ubi_volume *vol,
+>   	vol->updating = 1;
+>   
+>   	vol->upd_buf = vmalloc(ubi->leb_size);
+> -	if (!vol->upd_buf)
+> -		return -ENOMEM;
+> +	if (!vol->upd_buf) {
+> +		err = -ENOMEM;
+> +		goto out_free;
+> +	}
+>   
+>   	err = set_update_marker(ubi, vol);
+>   	if (err)
+> -		return err;
+> +		goto out_free;
+>   
+>   	/* Before updating - wipe out the volume */
+>   	for (i = 0; i < vol->reserved_pebs; i++) {
+>   		err = ubi_eba_unmap_leb(ubi, vol, i);
+>   		if (err)
+> -			return err;
+> +			goto out_free;
+>   	}
+>   
+>   	err = ubi_wl_flush(ubi, UBI_ALL, UBI_ALL);
+>   	if (err)
+> -		return err;
+> +		goto out_free;
+>   
+>   	if (bytes == 0) {
+>   		err = clear_update_marker(ubi, vol, 0);
+> -		if (err)
+> -			return err;
+> -
+> -		vfree(vol->upd_buf);
+> -		vol->updating = 0;
+> -		return 0;
+> +		goto out_free;
+>   	}
+>   
+>   	vol->upd_ebs = div_u64(bytes + vol->usable_leb_size - 1,
+> @@ -154,6 +151,12 @@ int ubi_start_update(struct ubi_device *ubi, struct ubi_volume *vol,
+>   	vol->upd_bytes = bytes;
+>   	vol->upd_received = 0;
+>   	return 0;
+> +
+> +out_free:
+> +	vfree(vol->upd_buf);
+> +	vol->upd_buf = NULL;
+> +	vol->updating = 0;
+> +	return err;
+>   }
+>   
+>   /**
+> @@ -175,15 +178,15 @@ int ubi_start_leb_change(struct ubi_device *ubi, struct ubi_volume *vol,
+>   	if (req->bytes == 0)
+>   		return ubi_eba_atomic_leb_change(ubi, vol, req->lnum, NULL, 0);
+>   
+> -	vol->upd_bytes = req->bytes;
+> -	vol->upd_received = 0;
+> -	vol->changing_leb = 1;
+> -	vol->ch_lnum = req->lnum;
+> -
+>   	vol->upd_buf = vmalloc(ALIGN((int)req->bytes, ubi->min_io_size));
+>   	if (!vol->upd_buf)
+>   		return -ENOMEM;
+>   
+> +	vol->upd_bytes = req->bytes;
+> +	vol->upd_received = 0;
+> +	vol->ch_lnum = req->lnum;
+> +	vol->changing_leb = 1;
+> +
+>   	return 0;
+>   }
+>   
+> @@ -358,6 +361,7 @@ int ubi_more_update_data(struct ubi_device *ubi, struct ubi_volume *vol,
+>   		vol->updating = 0;
+>   		err = to_write;
+>   		vfree(vol->upd_buf);
+> +		vol->upd_buf = NULL;
+>   	}
+>   
+>   	return err;
+> @@ -414,6 +418,7 @@ int ubi_more_leb_change_data(struct ubi_device *ubi, struct ubi_volume *vol,
+>   		vol->changing_leb = 0;
+>   		err = count;
+>   		vfree(vol->upd_buf);
+> +		vol->upd_buf = NULL;
+>   	}
+>   
+>   	return err;
+> diff --git a/drivers/mtd/ubi/vmt.c b/drivers/mtd/ubi/vmt.c
+> index 50192b9..c3df210 100644
+> --- a/drivers/mtd/ubi/vmt.c
+> +++ b/drivers/mtd/ubi/vmt.c
+> @@ -175,6 +175,7 @@ int ubi_create_volume(struct ubi_device *ubi, struct ubi_mkvol_req *req)
+>   	vol = kzalloc_obj(struct ubi_volume);
+>   	if (!vol)
+>   		return -ENOMEM;
+> +	mutex_init(&vol->upd_mutex);
+>   
+>   	device_initialize(&vol->dev);
+>   	vol->dev.release = vol_release;
+> diff --git a/drivers/mtd/ubi/vtbl.c b/drivers/mtd/ubi/vtbl.c
+> index 06d87a3..15f44e3 100644
+> --- a/drivers/mtd/ubi/vtbl.c
+> +++ b/drivers/mtd/ubi/vtbl.c
+> @@ -534,6 +534,7 @@ static int init_volumes(struct ubi_device *ubi,
+>   		vol = kzalloc_obj(struct ubi_volume);
+>   		if (!vol)
+>   			return -ENOMEM;
+> +		mutex_init(&vol->upd_mutex);
+>   
+>   		vol->reserved_pebs = be32_to_cpu(vtbl[i].reserved_pebs);
+>   		vol->alignment = be32_to_cpu(vtbl[i].alignment);
+> @@ -626,6 +627,7 @@ static int init_volumes(struct ubi_device *ubi,
+>   	vol = kzalloc_obj(struct ubi_volume);
+>   	if (!vol)
+>   		return -ENOMEM;
+> +	mutex_init(&vol->upd_mutex);
+>   
+>   	vol->reserved_pebs = UBI_LAYOUT_VOLUME_EBS;
+>   	vol->alignment = UBI_LAYOUT_VOLUME_ALIGN;
 
