@@ -1,102 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798746755;
-	b=1L3p2m0XjSja2NtLDuEhc07Yzb2A/TL/F7XDxVD+PdV9ZIDa4VHYE4hI3nTbaITd4hmQ
-	 FfRigVGI01CeOyFe00ydhPlc0FWVNvAY2mCbNx7UsB2EAH+WdOq8+KBhBg7h7H0KObDSP
-	 CCfrKJIXayOZHsQXKmqnBS8N/7/eCS3IyZ9Tf8hvGFNzTNLSjiO0KFQuoYFeT9AyBSFj9
-	 l04Iskyq/GpbT8lB4L53S5txXuWydfu9bDkN9d9btPpE95gDctLTQqg4zkyAbo5TMe3s5
-	 5gq4bTmbFVUO3jxveeSMIcV0b+k98wlo+T++ZO3GGOan/zTqb6wMhHlDQwNq6IVALoA==
+	t=1798746867;
+	b=JyFfQFM83lcdBR4OOclSlVGOEDbgkw/S2wBzJ5Bn7TFTzmxuJ9UYq4uhzmsforbnBP4D
+	 Iv9RJHy9et1UYNH6LdaNgnP3PBiVO6COrLcjRgNiZ9Qx1D9rVfbppMwWBMgKpbW/QaoAC
+	 /XwmWIJ+ZLnZjfWQnCuyVr2PBPgrMDP1Xtwzq2I/hryc6GzXgmjtoihmtBEZIZ6kyCzZY
+	 fjafdaUTptSjIVU+Nm8qA3oXtbq9tU4JIEMCcwlmP8Lq6Ips48ZYKQHvCoxZPvgKJLJXn
+	 Q+vS9xyKfi7drcSu7o3rQ5WgR6VKNRRtxtHZkPscIYme5LlvjlJUWAuPSrnPgso5JiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798746755;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798746867;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=kXeY2YWU9EyxKNJv/+NlhK7qXHr6joPq2nLlZqL0EI8=;
-	b=HtrlCdW29G89wwtOrqHacJ93V6jWD+y1AIJUvavexRm+M2K8VrHGYc4sChK3O2e+viCi
-	 rHeFr10Om8KaK8rSc1WqD+Hu9v1yp9jmB8AYtpaj/TFooLk/TCf36MqNZ0pwRAkTCIiLn
-	 ilueErcgWZB7B3UBfxJg2mdGX8oABzTbHI/1lEUImlBlE3decWz3Xc/zxm8kl0aYBJ+gr
-	 lv+pGdwhAmvz7f9miGj7ILXPzH7GjTcbYJNzWxOVX9Zz9txq+h7Q8Jc/K7n4b9SBJf8y9
-	 XK2tPP+QJu88dQVUnokzNTVdvSFxsKiQemYfeYbOfB8MXKv5Bt8N31AV7cCCHu0J4ew==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=mLWbrhJDjConkWkPkE9tqXTAPuktEgCMLz0UjmwJWwQ=;
+	b=KYHjM4Y8gPTooJ1T0DjRWFt09Rsae4zGiv7ztfmi1OpAMLwZjZ/eiN4FJuiE6vQvALb1
+	 tQKu28FDADkvXO66WxGuQLMGTNDPGjGO4VEHtyOslJHvvim47x40cMRCwwRbj0qnJsmv5
+	 pBMs5GZk2i+8hpzlzrJwktgAVY3h42c6wprJyq5sE7EVco3H9ARV9vrJzwoQqP/vtYYeR
+	 7hIY+oHGXRTZ8Byxuf0d+ZrdgeXi0tCcd7yIdF46QXUlimPcb1Xx53Apn2d3ISEGAK5KC
+	 TXE8JLX65XUhc0imzM8paJeWP5WntdsDwWyi4wxYfd1Twkcng8YkOxb8O2mGRnnTo9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=olMWirHN;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="n0/H72Dh";
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EB8F606A683
-	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 19:52:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EB8F606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C848606A31F
+	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 19:54:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C848606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=olMWirHN
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-49d05d51553so58504475e9.2
-        for <stable@vger.kernel.org>; Thu, 31 Dec 2026 11:52:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n0/H72Dh
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4efc9afdbe8so4954121f8f.1
+        for <stable@vger.kernel.org>; Thu, 31 Dec 2026 11:54:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798746753; x=1799351553; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kXeY2YWU9EyxKNJv/+NlhK7qXHr6joPq2nLlZqL0EI8=;
-        b=olMWirHNGJkXxB9tiB5vQe2rUtuUOOnSz6VknblVAsAs0xCqglRUkkO8gUdtHldm4R
-         k4EJ7v/6uriLdLXHu6FakIDPqJOjvVcZXj+QAWzhAnEUhcW4EXDyGgRUdC8TpZEA+Zf5
-         MBQQGmQik8Y7Xo0FkksRbSgHfOtkRZKE3Q/DMHK4CYLIFTroIjAoSVmQxxz0M12SUmhJ
-         pJm165mTg9Xr1UpVzNv5Et63xp17uTfRGhgRhTiect8YvkfubgJNxOfyisc/Cmie781+
-         SwDnLDwK+sH4mTXdAa4bcpfpnmUYqFq7ltWfNzgHDG5vcVrHqHSCMb3wB3gX+EDrlivV
-         8RZQ==
+        d=gmail.com; s=20260707; t=1798746866; x=1799351666; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=mLWbrhJDjConkWkPkE9tqXTAPuktEgCMLz0UjmwJWwQ=;
+        b=n0/H72DhIDXvcGKvcjO2ibNes/cRC5HLxkrnpJcKlqHXHYsGQrgGpgL0LLlLGMe1oD
+         Ir33EOkc8RX89DqJu/YdklFtMujAS8puXFlA/5AvOUeZXt25lvvo8Y606RwVdlfWBToI
+         xe9WJSSkQ2o3U39bkZy7wfL/Wdgn6/+QhgTZDrfaQ6WPNK23SccNHn8FJwtpMgZU91vG
+         ET6S6gFmUhnc6sYMtrMyNGMu4p6jHknAg0CiTGudeEC/p0WVQCIGM9R3K20oh9ZmlRsm
+         GA3rdLGmCAjmvjq6J2XcGxrcru87tNbKMnc8Z0Q1p3oL2n6ylV6rTTqE7tImkLBX891g
+         +/SQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798746753; x=1799351553;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=kXeY2YWU9EyxKNJv/+NlhK7qXHr6joPq2nLlZqL0EI8=;
-        b=ZeZ8XhTk9qQAq1XlU5+bxqDpoOlqPDD7kaFUoEy+3HQqPMm9gLcHb0UW4N8zaBaNGk
-         f0IG4/hEBfEvhl97/5I5G+pKcgWp/hoxQZE0sDkndFd+3/FqpbhN1ZT7uadtHhCcNnp3
-         fEpAkraGRBNx+8hvGMdd9raU3+hFSktBEB6r7BO5XIi9K72tKulb3pabUfEMf0rZDU8p
-         lky3+5s94wOOdFwcJXM1B5aCKep4jER1ancsDYcSqhWH+Cv4o+unZgqJ4sMisoV2oyMn
-         lN8nilrv1i0RLVdsMFdSKfPsd3/TxUU4YN1v1bMveT4H2R0nM8zSIJV/q4Vz/Gj+gGL3
-         u1xw==
-X-Forwarded-Encrypted: i=1; AL+hErGckCvIJtLmZIVhCif/Mjk1QHC9dvo68qOjPcd2VTCVR/rRtxwApSxSIgTNhTUT1nZ5QGkbwu8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGPpthJN9MbzJ9a0BFeiMx7jbKcnj7C11/asGnZFr1FX6CESIgM
-	KpVrr75eNGwq9RonkQ9soKkh7T3xp0wXnZnx/jKNr6cAAg4i/iwpT2I=
-X-Gm-Gg: AZFdTZfpxauFWf9EqlvmI21leyu5zcB1Ml5I+OWB0veX0FHuuVoz+fnCAfJtulpooxy
-	zNbGUn7sKHgdYlVsAEQ6GapGTr1tknTjlan26sI1Da7TNVTpvnCpKYczbOzXaIoAcf2UOGwXOSe
-	mB0gKF6K9q/N4vgQ9vzVc9xVWOM/QmDuRm5zy0Hy+7LefQl4owLp76JL1CrQwsdlkA3yswyEerd
-	8kDVNm32cYh4RpsOGXtt0HrESc2XTXJVtl+F+OJaC9pVdWVzm+VN2juu0m5LE9XThh6NwIa4uSL
-	AzoTQlBIFLEcsRrwfB3t4jSkhvraWJXHqg/vJffxU1+9b+lMcVkOlXPAySWaOEPd5kgi9HjEjhN
-	YwNL1xa9bgedsKVziu3MAMDG8RrGRLBS2nXjC7EoFCshWPrbZcLA/QUvfIzLl8VtEb4AlEN3oiM
-	Gg8JKzGwjUgi0Ke5dqi1SAppuyInKV/NHNki7br9r2/uc87aOXmEdhprn0knySla/if6OItEEc6
-	W0r+FVsIKCUMVHrbQbLB7QDtEspblEA6n/uJ9TJFQ40sRLqzT8tMVOPruc1D77nqWFgvzPOAZGu
-	c5ph9HQFel8bwW0PKgQAGF4Jci0VY9afO/QUHO/fZw1243hisfcA3WPtGw==
-X-Received: by 2002:a05:600c:8b6c:b0:4bc:2f60:29e4 with SMTP id 5b1f17b1804b1-4bdcf8e8545mr466921675e9.34.1798746752589;
-        Thu, 31 Dec 2026 11:52:32 -0800 (PST)
-Received: from localhost.localdomain ([2001:41d0:303:db6b::])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb7f9889fsm778979465e9.1.2026.12.31.11.52.32
+        d=1e100.net; s=20260707; t=1798746866; x=1799351666;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=mLWbrhJDjConkWkPkE9tqXTAPuktEgCMLz0UjmwJWwQ=;
+        b=D99qesAodnGO+qWNaTb7I/emavDzl+LXEjLZxO5qz0m5Nkm9LSEZ9nyhPtA0Gajp33
+         By6ud3Ra06PXpYq2KjdU1whZE9kgoYqUTKWv40hRjIKgUFDSV5hcLkEs1yr1ZGSYQwWf
+         RL218iIo/NpX0gTbKPmFXnTn7aZGe6UN0Gz4fwT3YqkqbSXWtkbggE2tkmCXVfsBB1gK
+         0xB8PaVDB/OxiQrdWA9CZ04QnGfB6KKW3B97MwYoHcE7T4cXB0rAmYWvnINqTvE3npuH
+         KNihuNpOZuaJsR9eVHMrPdELONALNIZrAHRi53/vDQZ0sXB+qB7c2rXxGK/+rKg30mdP
+         N9JA==
+X-Gm-Message-State: AB4q+uFy3Hehkk+QaHI7G0GagW5mCIm4P+FK58DMtVZSKITxWkvL29bf
+	GxcKOanmvoem3FtOjB6OnW4aDFXBbTz392PMiJO+DGTE36/92HQru7aC
+X-Gm-Gg: AZFdTZduWkFB0YqBGlyJVmfIJYmLKFiI1/InQTAIEgdQMpJ5PbUUkqwgENbGFrYCT/w
+	ZW2oAJlN30S4C1qzzx+IJJl/fhTcHfLlNA+9y26xLD+yXn1yH21Ib9fUDGpiTPOlZtEstHXQTAd
+	svfmm+SUOec7fVghDax/RdRxe1nXvJR/Bs/K1WLsaMAOhhTocV1BbnDfrccvsmzDckhXnlbi+jg
+	ZJlqvSiTuuHJWz7H6GFOdQ00aCEZdPFvHTfU3MfO5eOoKse3/O2cPOnYu4hAm4trlQrkTkjYrl+
+	Tel0o4D5igMV6BLwY6I0ZUFy/Tlix2ziQmWAb+X+WOWrVFIH0nudgFnRfuLeFf1nY5RxbJzmV57
+	RXg6NZvntaXdDzq3I7SkFyniQi1qzxXSVT/IuaembvrfBRMrM9YPhdRHkf57kKksR1SG35vHy+f
+	jqctyjioFCZg20hLqKJqp0GG3V6T3tM2HZrW/SZro9EJbtCYIHMG57e2g9R75gRz0w4Ilr2lweN
+	Il0gGvteH73CR7Evpz16IO+ouLG8nFSf2eqq4dUeZI2OQFlxYsHCbp524eB9CxYClSDSW2URi2/
+	snSb00aNeWGtd3Hw45Nh8uYkRXLfLsBIdD/rJM1vF4OTFXzz
+X-Received: by 2002:a05:6000:4201:b0:4ef:6649:4c97 with SMTP id ffacd0b85a97d-4effbcba0d4mr44971437f8f.10.1798746865856;
+        Thu, 31 Dec 2026 11:54:25 -0800 (PST)
+Received: from metepc ([46.197.184.18])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f01653ea71sm62134010f8f.13.2026.12.31.11.54.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 11:52:32 -0800 (PST)
-From: Tristan Madani <tristmd@gmail.com>
-To: Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>
-Cc: "K . Y . Srinivasan" <kys@microsoft.com>,
+        Thu, 31 Dec 2026 11:54:25 -0800 (PST)
+From: =?UTF-8?q?=C3=96mer=20Mete=20Kaya?= <omermetekaya0@gmail.com>
+To: "Michael S. Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
 	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@google.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
-	Stephen Hemminger <stephen@networkplumber.org>,
-	Shachar Raindel <shacharr@microsoft.com>,
-	linux-hyperv@vger.kernel.org,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>
+Cc: stable@vger.kernel.org,
+	Jiaming Fan <fan.jiaming@hotmail.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Andrew Melnychenko <andrew@daynix.com>,
 	netdev@vger.kernel.org,
-	stable@vger.kernel.org,
-	Tristan Madani <tristan@talencesecurity.com>
-Subject: [PATCH net] net: mana: prevent integer overflow in DMA buffer allocation
-Date: Thu, 31 Dec 2026 19:52:22 +0000
-Message-ID: <20261231195222.4076988-1-tristmd@gmail.com>
-X-Mailer: git-send-email 2.47.3
+	virtualization@lists.linux.dev,
+	bpf@vger.kernel.org,
+	Dust Li <dust.li@linux.alibaba.com>
+Subject: [PATCH net v3 1/3] virtio_net: set the number of queues without VIRTIO_NET_F_MQ
+Date: Thu, 31 Dec 2026 22:51:52 +0300
+Message-ID: <20261231195354.463712-2-omermetekaya0@gmail.com>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20261231195354.463712-1-omermetekaya0@gmail.com>
+References: <20261231195354.463712-1-omermetekaya0@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -106,51 +115,118 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Tristan Madani <tristan@talencesecurity.com>
+A device can offer VIRTIO_NET_F_RSS and several queue pairs without
+VIRTIO_NET_F_MQ. virtnet_set_queues() then does nothing but returns 0, and
+its callers go on as if the number of queues had changed:
 
-mana_hwc_alloc_dma_buf() computes q_depth * max_msg_size to
-determine the DMA buffer size. Both values originate from the
-hardware channel initialization. When their product exceeds
-U32_MAX, the multiplication wraps around, allocating a buffer
-much smaller than expected while the subsequent per-request
-pointer arithmetic writes past the allocation.
+- "ethtool -L eth0 combined 8" succeeds, but only 2 queue pairs are used
+- attaching XDP takes regular send queues for XDP queues. They are not
+  cleaned from the RX NAPI and stall, and the netdev watchdog fires. The
+  last patch of this series selects the XDP send queue by xdp_queue_pairs
+  and would then also skip the tx lock or index sq[] out of bounds.
 
-Add a check_mul_overflow() guard before the allocation. This
-mirrors the fix in commit 0c5517452422 ("RDMA/mana_ib: Fix
-integer overflow during queue creation") for the same pattern
-in the RDMA path.
+The RSS command sets the number of queues too, through max_tx_vq. Use it
+if VIRTIO_NET_F_MQ is missing, also when the user has configured the
+indirection table, which is kept. Return an error if neither feature can
+change the number of queues, and let XDP share the regular queues then.
 
-Fixes: ca9c54d2d6a5 ("net: mana: Add a driver for Microsoft Azure Network Adapter (MANA)")
+This also sends the RSS configuration again after resume, which was lost
+without VIRTIO_NET_F_MQ.
+
+Found by Sashiko. Tested in QEMU with mq=off,rss=on, 8 queue pairs and 2
+CPUs: ethtool -L takes effect with the default and with a user configured
+indirection table, and XDP gets its own queues. The watchdog stays quiet
+under XDP_TX, XDP_REDIRECT and regular TX load. mq=on with rss=on and
+rss=off, and a single queue pair, still work.
+
+Fixes: c7114b1249fa ("drivers/net/virtio_net: Added basic RSS support.")
 Cc: stable@vger.kernel.org
-Signed-off-by: Tristan Madani <tristan@talencesecurity.com>
+Suggested-by: Jiaming Fan <fan.jiaming@hotmail.com>
+Signed-off-by: Ömer Mete Kaya <omermetekaya0@gmail.com>
 ---
- drivers/net/ethernet/microsoft/mana/hw_channel.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Changes in v3:
+- Fix virtnet_set_queues() instead of only virtnet_xdp_set(), so that
+  ethtool -L works as well
+v2: https://lore.kernel.org/netdev/20261229175058.577998-1-omermetekaya0@gmail.com/
 
-diff --git a/drivers/net/ethernet/microsoft/mana/hw_channel.c b/drivers/net/ethernet/microsoft/mana/hw_channel.c
-index fb9f38f65911c..9cacbc76fc339 100644
---- a/drivers/net/ethernet/microsoft/mana/hw_channel.c
-+++ b/drivers/net/ethernet/microsoft/mana/hw_channel.c
-@@ -470,13 +470,16 @@ static int mana_hwc_alloc_dma_buf(struct hw_channel_context *hwc, u16 q_depth,
- 	int err;
- 	u16 i;
+ drivers/net/virtio_net.c | 31 ++++++++++++++++++++++++++-----
+ 1 file changed, 26 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+index 5eef2c3159..21c977bbe0 100644
+--- a/drivers/net/virtio_net.c
++++ b/drivers/net/virtio_net.c
+@@ -3777,6 +3777,12 @@ static void virtnet_rss_update_by_qpairs(struct virtnet_info *vi, u16 queue_pair
+ 	vi->rss_trailer.max_tx_vq = cpu_to_le16(queue_pairs);
+ }
  
-+	if (check_mul_overflow((u32)q_depth, max_msg_size, &buf_size))
-+		return -EOVERFLOW;
++static bool virtnet_can_set_queues(struct virtnet_info *vi)
++{
++	return vi->has_cvq &&
++	       (virtio_has_feature(vi->vdev, VIRTIO_NET_F_MQ) || vi->has_rss);
++}
 +
- 	dma_buf = kzalloc_flex(*dma_buf, reqs, q_depth);
- 	if (!dma_buf)
+ static int virtnet_set_queues(struct virtnet_info *vi, u16 queue_pairs)
+ {
+ 	struct virtio_net_ctrl_mq *mq __free(kfree) = NULL;
+@@ -3785,8 +3791,8 @@ static int virtnet_set_queues(struct virtnet_info *vi, u16 queue_pairs)
+ 	struct net_device *dev = vi->dev;
+ 	struct scatterlist sg;
+ 
+-	if (!vi->has_cvq || !virtio_has_feature(vi->vdev, VIRTIO_NET_F_MQ))
+-		return 0;
++	if (!virtnet_can_set_queues(vi))
++		return queue_pairs == vi->curr_queue_pairs ? 0 : -EOPNOTSUPP;
+ 
+ 	/* Firstly check if we need update rss. Do updating if both (1) rss enabled and
+ 	 * (2) no user configuration.
+@@ -3821,6 +3827,19 @@ static int virtnet_set_queues(struct virtnet_info *vi, u16 queue_pairs)
+ 		goto succ;
+ 	}
+ 
++	/* Only max_tx_vq changes, the indirection table is set by the user */
++	if (!virtio_has_feature(vi->vdev, VIRTIO_NET_F_MQ)) {
++		old_rss_trailer = vi->rss_trailer;
++		vi->rss_trailer.max_tx_vq = cpu_to_le16(queue_pairs);
++		if (!virtnet_commit_rss_command(vi)) {
++			vi->rss_trailer = old_rss_trailer;
++			dev_warn(&dev->dev, "Fail to set num of queue pairs to %d, because committing RSS failed\n",
++				 queue_pairs);
++			return -EINVAL;
++		}
++		goto succ;
++	}
++
+ 	mq = kzalloc_obj(*mq);
+ 	if (!mq)
  		return -ENOMEM;
+@@ -6110,7 +6129,7 @@ static int virtnet_xdp_set(struct net_device *dev, struct bpf_prog *prog,
+ 	unsigned int max_sz = PAGE_SIZE - room - ETH_HLEN;
+ 	struct virtnet_info *vi = netdev_priv(dev);
+ 	struct bpf_prog *old_prog;
+-	u16 xdp_qp = 0, curr_qp;
++	u16 xdp_qp = 0, curr_qp, max_qp;
+ 	int i, err;
  
- 	dma_buf->num_reqs = q_depth;
+ 	if (!virtio_has_feature(vi->vdev, VIRTIO_NET_F_CTRL_GUEST_OFFLOADS)
+@@ -6140,10 +6159,12 @@ static int virtnet_xdp_set(struct net_device *dev, struct bpf_prog *prog,
+ 	if (prog)
+ 		xdp_qp = nr_cpu_ids;
  
--	buf_size = MANA_PAGE_ALIGN(q_depth * max_msg_size);
-+	buf_size = MANA_PAGE_ALIGN(buf_size);
++	max_qp = virtnet_can_set_queues(vi) ? vi->max_queue_pairs : curr_qp;
++
+ 	/* XDP requires extra queues for XDP_TX */
+-	if (curr_qp + xdp_qp > vi->max_queue_pairs) {
++	if (curr_qp + xdp_qp > max_qp) {
+ 		netdev_warn_once(dev, "XDP request %i queues but max is %i. XDP_TX and XDP_REDIRECT will operate in a slower locked tx mode.\n",
+-				 curr_qp + xdp_qp, vi->max_queue_pairs);
++				 curr_qp + xdp_qp, max_qp);
+ 		xdp_qp = 0;
+ 	}
  
- 	gmi = &dma_buf->mem_info;
- 	err = mana_gd_alloc_memory(gc, buf_size, gmi, false);
 -- 
-2.47.3
+2.43.0
 
