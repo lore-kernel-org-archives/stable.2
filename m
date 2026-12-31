@@ -1,54 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.12
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798698406;
-	b=2aWdjqlZ1z8PZRIgPMEi/kSmz/lFHWbCLA25AMQjxkI2Ypaek6JA5vp3Amke3Con+8AI
-	 bqSfLQbRg7VjsSxnFMeujy/bufaNTahVI5aQimNvqYgSWSa3Q8d6emw2Fqq911+LQHc7s
-	 nGGDWkDb7p7VYilqlRcYqsM4nMv7ZkstsL556FFxN5aQz+/JtFvjV3RI00R82rdkBWmDZ
-	 Z3lkViGGZrZCl5rHZec9fgG8rAM2rp69v6OhDjnc+Aj1QX8sL5YJUYvv6lVixJYgt2VuI
-	 4oDcj3elfNAmnj7E5hyWgN4A0fidaHmLT04yamS5WP1OznoF2XsOKoTGLQBW+8c6bfw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798698406;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Cc:Subject:To:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=ltt6s4f20pVG2ygaTwkwavg+0CGRZhYF5uCQigcfuR8=;
-	b=OAr/axatxWLvclEh77fn//YfWGwGwjYGVgUJIBZdYt5osOVsOzeFNTrNN4qK6bZt5Z7Z
-	 EZ1TMRSZ6M8fHvvso3wugWVi2LDSpmac+cuIvwutqRitEGslGRQPVF7VSXVvp35KuyMlt
-	 JUNp7qWWsKU2fsTS47PWvpWg0i2g+Pfdg3zLZyKPJGQYPDsQLtZlOLqBGHVogLgJB1ZVL
-	 ZjaVg+iIBsB9cEU/EfPrcruBY7r5gpTQ/WcdFpEMe/qRiSlSolqmy2fdEht2zMYix9J7Z
-	 yzlrpFLKUDuCyNrVVMyebir7L0YNWlnIq60KbS6x46VkhkEjVBkK7M6Pz0C40WxHXBQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KVzIZqNQ;
-	arc=none smtp.remote-ip=91.218.175.12
-Received: from out-12.mta0.migadu.com (out-12.mta0.migadu.com [91.218.175.12])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.174
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798698923;
+	b=4JcRfooDikmf9pwtsUxH1C2YAzxciomtyNchesLDqUHTMu9mbGpCNEIM422CR4+9By3J
+	 tzUvReSEUJtvCl1/4QxMArf91XUVXwuiqPtvl6yWa9zRws/lk1jUhn+Ej5uFV4obOw4I+
+	 /D4Nsm4kE7yOXNu5FU+BL7LAB7Wquj/E9lv7RkdUyVxtn9HdgpJtvTnTISrPUaR2xx5qD
+	 5p0LrboXZepBtIFthm02UUzgD52NK3GOKeaww38mBg+bupCcKjugXohqnSAL668jffEkz
+	 KJiz/xDK7GIRJalcy6R5svSTELC+A8piBNwsv0UUTDnqIhRIQqdFMUu2MBqXll4Lthw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798698923;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=x4NG7vQNvDxU/6WpVU1kGX5ANxuruZLorMwXdfOOHBQ=;
+	b=I5L5Q6JXLoH8PBIE6N1VcX6k43iQw+GLj4Rdud989TAbq4xgdKJ/gxAPiwr4AnXj5eDQ
+	 OifxCHDVBMJ6jZOugUdh5H3rx60pRvYD93HvBJ0nUMNZJ7FlXYDxaqg0PO9yGw55dELDg
+	 Zdt9qS7itbddk7235JLo39IgleuL/gJSmtItiopabfAzt8laIEtimT7kf8axgvAkYYi+N
+	 CvJRreIB99DdZx75o59hhq+a7lu6wIWEYDqe6ES8oCmqQOo0tKMgwkXT4iV014V3pxwou
+	 0lNsj/7em1ruRpzlQd0S4Mj4kNjwBhytjWKeHNCzwFs+te5DCSjoxKm3Gleppwm+mMA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=summations.net;
+	spf=pass smtp.mailfrom=summations.net;
+	dkim=pass header.d=summations.net header.i=@summations.net header.a=rsa-sha256 header.s=google header.b=OBkAuckT;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.174
+Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98693606A683
-	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 06:26:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98693606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D058606A31F
+	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 06:35:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D058606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=summations.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=summations.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KVzIZqNQ
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=zJTUaBYXPT3iufM6Z1k/ik0aN+OuUUxtMe06z1an0x0=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798698403; v=1; x=1799303203;
- b=KVzIZqNQMPlLZPwQrNrtXiX+ShU7ivvfpMk2Hna4/1WfTdY4OiTgat76GN9sCddlcCUvke1q
- dHNU7HiIE7A1As8kdohI8s8trV39VUCOabKuoSSTWpttZn0dOBGRtg8jzK25PEvw3WPn3sZbgWq
- QITWrq4Xm5KROIGvDKE5l/FA=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id bf991c2b0cfac52b;
-	Thu, 31 Dec 2026 06:26:43 +0000
-X-Mizu-Trace-ID: bf991c2b0cfac52b
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <d8f0b4ba-d23b-4bae-880e-76e61e70c74e@linux.dev>
-Date: Thu, 31 Dec 2026 14:26:29 +0800
+	dkim=pass (2048-bit key) header.d=summations.net header.i=@summations.net header.a=rsa-sha256 header.s=google header.b=OBkAuckT
+Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8f2ca837d99so2476176b3a.3
+        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 22:35:22 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798698922; cv=none;
+        d=google.com; s=arc-20260327;
+        b=aoaJ5qnuhQV0FE6TmyMf+bOmruju4zS9UcJIvuvjDh1wt3Qf+NXdiVrsZKot/3Ua1y
+         sOPysMV5eifKVeVgnWOlWtmOyVrcHLE6TwAxG/WY/MVhCS9tg6sYZxMJxrQHfGEwHPDl
+         Z7Oxr9xH8NuFm2aYr+KR3ayLmSKNKFi3qxXJun4+b9W6vtVpxjZK2EJGqydnXEmQND4q
+         IJgLOyTWEk79DM9wByDt2tSMUwtPzI59COR0GTO6ely49pYTxlt6LH+B8/tTOE5g6FRR
+         2KoXUlDmbDh6MLuwJYrUwcBLdYOsiFfDkAA5ec6WeuqETe2eU4W08KnKAeq6NZPnPlsG
+         khLg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=x4NG7vQNvDxU/6WpVU1kGX5ANxuruZLorMwXdfOOHBQ=;
+        fh=6dyQTENWEH/VEUYmmd/9uvaA5pUPGKzFiYhn+tg3FjE=;
+        b=JTrrilqBOmgVZ0c4iweezXS7IS9VEHMNa+mSssLrcIr1p++FjX/HxOXsUNy7qrHumU
+         qAihtglB1iTaCaT7DfsXN2fH7OLVxfBpPmDiyDRUtKvjmexM2S4/jE36N/2HCTAvIb4J
+         yZPus2lqe4qlPZpNPX6LYXvjt2XWeptELxs+5t6u0mEg0TEco0iEjxuy8rxczcD2roCN
+         TaqY1VqSCp4ija/fui/lFHrVUksxdX7OP/rtibPjOL1hx45G4eLWhBQI9UgiKI2Bsuzp
+         zpNeCUX2YAx7QvCM7p9kticeMxIl2ts7fuagdSndT0WOg4k79/pqgcBoh2KHOoW9gmdA
+         /Xsw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=summations.net; s=google; t=1798698922; x=1799303722; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=x4NG7vQNvDxU/6WpVU1kGX5ANxuruZLorMwXdfOOHBQ=;
+        b=OBkAuckTwOrjvAKx6Ikuua+3W5ThNKEmhxoaosIHVLrvFM7/jPEUmOhIaPB3YSMI7W
+         XhJZavvX6DLP2tM2W4Jgy2sCrgq+TzVZ6LRJLThWUCoGVlKC2jCaxuT1NJ6isr+SiNlF
+         HnMoURa8bUDlFRXCfaT73okiHwGGyRqqfZlZ+PkUPFCKiiuoME7pgml/mjGGsEF1YY6f
+         GZiKmW/pyL/Gg0RLdIZvRVrEJ/VYVcYE8dIfJraBfax3aeOrh9b5snVavkOpU/Fpx1Qy
+         EK/XqzEFEL3Mxk4s7yWRe5AOpbe2n+CAQBvZGDFvR2I0SBqydJLZRJ3CcBSrJ+8BeQKU
+         o6Xw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798698922; x=1799303722;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=x4NG7vQNvDxU/6WpVU1kGX5ANxuruZLorMwXdfOOHBQ=;
+        b=AA4+UivVVbkERa9xJ6ORloaHMe1Gb8xaT6VLmCBczj7JpQXPnmJ7L1/9IhkCVvsXFN
+         +3iYoVWE8XRnZR+mvd2E3bJ7tFbOG69fWZFvqMMokWEZdruHqM/a03ATUU3YmVvBsYJ5
+         6ln83l7tZsIxHE3NsJeBAWKU8w8CQODg+fbZ1t+s+oS3R+uCwo/F+RPF14roQ0MTakye
+         DcIQdcVQp55cDN4CzjlJ5cFOHaXG1zGMDR0uhW330vEs12ApY1oOOeUGr186p0EWy+ah
+         IQa63zRKGXRkVu1mAnJH67VjGuDsyHjhVdX+GvL50h6UTZeMmKNzCkMKVRyCaAGjIj4f
+         wllA==
+X-Forwarded-Encrypted: i=1; AL+hErFJALt4WZOqiVCT13wHhPUxMDtaxUnMPc50cNBhVpfgLitiWCqvIY2QsqDv/yPHwNKhJMUms30=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE92MweAWYunAmjMRTdn+XrSEt0amfDOH4KNcz7aAiOo0I0QX0/
+	zYUASYpsDV9hb+obTq094/2AZaXZrI2FWrsI2XM4/5UGX43H2s2+zYbNWYXILO0cmp2RVum7tD0
+	4iTRJCYtqrkWvMqG2s2KdOl3ysy4QWhjrB9Dj9GQSp3Y=
+X-Gm-Gg: AZFdTZcgLLiNxQK8sfGF9hPIhdcj90AYzYFoq8BS2WIvLgPNmWKL96NyUBL8+oZuuYM
+	GM0etVku4DgNY2dAXyS5/aq/lVQ0lZSeaYwQoKJD6t8/pNJgXm7CIbXHj4ihCyBPeuLpnTRzwbG
+	UAH0lTtzaf0GxwwLlTLkjDpgA+9/1zvY7uGsXgcczhSCqeysChYC6RNEm1CZXPRCw944srbRQlF
+	Oydnumb+OTmV8dJG23BmyWNRJytcyXhMFhaz69ckLgecvMMmeibfqZ4UyAWQwn5//wcOjZV+fSu
+	Q/wcuCImHakmmbWSZFuTHrWoVMG4s/euZLqXO160FxcIZfYTW1kOfrTMEXheQtYCHO6YVDcDA80
+	uFhZJhk5XKbD7cgJU7LgCSM5w7CBR4ELX9fzZu57K9HSbrrKAioPsgxK6nZtjF418/RuomW/r6v
+	Jk/GVG3NZJtCuhBJy9AcG1DCr+yeoVQTf3AOc1eAJ6fXeJW2I=
+X-Received: by 2002:a05:6a00:84c:b0:8e4:4784:d8bd with SMTP id
+ d2e1a72fcca58-8f274c6bd08mr24642209b3a.14.1798698921725; Wed, 30 Dec 2026
+ 22:35:21 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,98 +105,87 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: Theodore Ts'o <tytso@mit.edu>, Andreas Dilger <adilger.kernel@dilger.ca>,
- libaokun@linux.alibaba.com, Jan Kara <jack@suse.cz>,
- Ojaswin Mujoo <ojaswin@linux.ibm.com>, Ritesh Harjani
- <ritesh.list@gmail.com>, Zhang Yi <yi.zhang@huawei.com>,
- linux-ext4@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] ext4: reserve credits for large file feature updates
-To: Forest Huang <foresthhys@163.com>
-References: <20261224171438.2773401-1-foresthhys@163.com>
-Content-Language: en-US
-From: Baokun Li <baokun.li@linux.dev>
-In-Reply-To: <20261224171438.2773401-1-foresthhys@163.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+References: <20261219111841.3283114-1-liuc63@xiaopeng.com>
+In-Reply-To: <20261219111841.3283114-1-liuc63@xiaopeng.com>
+From: Rahul Pathak <rahul@summations.net>
+Date: Thu, 31 Dec 2026 12:05:10 +0530
+X-Gm-Features: Aa3M54rabZn7KqwKL7ayfDQErt0J5Qc2GEZQUy3ewojfXmkC8BzxZGil-V2MNAc
+Message-ID: <CABdD5xmXPuu7ppQXTJE+HWTZVCqdQ=CGQs9vUfTqT=8NBzC11A@mail.gmail.com>
+Subject: Re: [PATCH] clk: rpmi: keep the number of discrete rates within the array
+To: Liu Chao <liuc63@xiaopeng.com>
+Cc: Anup Patel <anup@brainfault.org>, Stephen Boyd <sboyd@kernel.org>, 
+	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
+	Lin Qiaojie <linqj@xiaopeng.com>, Paul Walmsley <pjw@kernel.org>, 
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, linux-riscv@lists.infradead.org, 
+	linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 2026/12/25 01:14, Forest Huang wrote:
-> ext4: reserve credits for large file feature updates
-
-This line duplicates the subject, please drop it.
-
-> 
-> When ext4 persists an inode with i_disksize above 2 GiB on a
-> filesystem without the LARGE_FILE feature, ext4_do_update_inode() also
-> updates the superblock to set that feature.  Thus, dirtying the inode
-> can modify two metadata buffers: the inode table block and the
-> superblock.
-> 
-> Two callers reserve only one journal credit for
-> ext4_mark_inode_dirty(). If neither buffer has already been modified
-> in the transaction, journaling the inode consumes the only credit and
-> journaling the superblock then fails with -ENOSPC.
-> ext4_handle_dirty_metadata() treats this as a journal error, which can
-> abort the journal and shut down the filesystem.
-> 
-> Reserve two credits in the delayed write end and punch-hole i_disksize
-> update paths.  Both can persist an inode whose size crosses the
-> LARGE_FILE threshold.  Two credits cover the inode table and
-> superblock buffers and match the requirement of ext4_dirty_inode().
-> The additional credit only reserves transaction capacity; it does not
-> cause another buffer to be dirtied.
-> 
-> Fixes: 011278485ecc ("ext4: fix races of writeback with punch hole and zero range")
-> Fixes: 3f60efd65412 ("ext4: zero post-EOF partial block before appending write")
+On Sat, Dec 19, 2026 at 4:48=E2=80=AFPM Liu Chao <liuc63@xiaopeng.com> wrot=
+e:
+>
+> The discrete rate list returned by the firmware is stored in the
+> rpmi_clk_rates union, whose discrete array holds
+> RPMI_CLK_DISCRETE_MAX_NUM_RATES entries, and both the first reply and
+> the follow up replies are copied without comparing their counts with that
+> size.  A firmware that reports more rates than the array holds makes the
+> driver write past the end of it.
+>
+> Refuse rate lists that do not fit into the array.
+>
+> Fixes: 5ba9f520f41a ("clk: Add clock driver for the RISC-V RPMI clock ser=
+vice group")
 > Cc: stable@vger.kernel.org
-> Signed-off-by: Forest Huang <foresthhys@163.com>
-
-Otherwise looks good to me.  With the duplicated subject removed,
-feel free to add:
-
-Reviewed-by: Baokun Li <libaokun@linux.alibaba.com>
-
+> Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
+> Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
 > ---
-> 
-> Environment:
-> - Base commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24.
-> - Kernel: Linux 7.4.0-rc7, x86-64, KASAN-enabled VM build.
-> - Compiler: GCC 14.2.0, Ubuntu LLD 19.1.1.
-> 
-> Testing:
-> - Unpatched: An unprivileged punch reached ext4_do_update_inode() with
->   one journal credit, triggering JBD2 WARNINGs and ext4 errors.
-> - Patched: The punch completed and the filesystem remained writable,
->   with no JBD2 or ext4 diagnostic.
-> - Patched: A delayed-write reproducer persisted an inode above 2 GiB
->   through ext4_da_do_write_end(); pwrite completed and the filesystem
->   remained writable, with no JBD2, ext4, or KASAN diagnostic.
-> 
-> Reproducer and logs:
-> https://gist.github.com/ForestHYS/bc785b057b88403073ab5910d4029589
-> 
-> The patch was prepared with assistance from AI.
-> 
-> diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-> index 07a62d8569d3..445b8ebfe6c3 100644
-> --- a/fs/ext4/inode.c
-> +++ b/fs/ext4/inode.c
-> @@ -3504,7 +3504,7 @@ static int ext4_da_do_write_end(struct address_space *mapping,
->  	if (!disksize_changed)
->  		return copied;
->  
-> -	handle = ext4_journal_start(inode, EXT4_HT_INODE, 1);
-> +	handle = ext4_journal_start(inode, EXT4_HT_INODE, 2);
->  	if (IS_ERR(handle))
->  		return PTR_ERR(handle);
->  	ext4_mark_inode_dirty(handle, inode);
-> @@ -5248,7 +5248,7 @@ int ext4_update_disksize_before_punch(struct inode *inode, loff_t offset,
->  	if (EXT4_I(inode)->i_disksize >= size)
->  		return 0;
->  
-> -	handle = ext4_journal_start(inode, EXT4_HT_MISC, 1);
-> +	handle = ext4_journal_start(inode, EXT4_HT_MISC, 2);
->  	if (IS_ERR(handle))
->  		return PTR_ERR(handle);
->  	ext4_update_i_disksize(inode, size);
+>  drivers/clk/clk-rpmi.c | 7 +++++++
+>  1 file changed, 7 insertions(+)
+>
+> diff --git a/drivers/clk/clk-rpmi.c b/drivers/clk/clk-rpmi.c
+> index 921296aafa68..a1bed834d927 100644
+> --- a/drivers/clk/clk-rpmi.c
+> +++ b/drivers/clk/clk-rpmi.c
+> @@ -243,6 +243,9 @@ static int rpmi_clk_get_supported_rates(u32 clkid, st=
+ruct rpmi_clk *rpmi_clk)
+>         if (rpmi_clk->type =3D=3D RPMI_CLK_DISCRETE) {
+>                 rate_discrete =3D (struct rpmi_clk_rate_discrete *)resp->=
+rates;
+>
+> +               if (le32_to_cpu(resp->returned) > RPMI_CLK_DISCRETE_MAX_N=
+UM_RATES)
+> +                       return -EINVAL;
+> +
+>                 for (rateidx =3D 0; rateidx < le32_to_cpu(resp->returned)=
+; rateidx++) {
+>                         rpmi_clk->rates->discrete[rateidx] =3D
+>                                 rpmi_clkrate_u64(le32_to_cpu(rate_discret=
+e[rateidx].hi),
+> @@ -275,6 +278,10 @@ static int rpmi_clk_get_supported_rates(u32 clkid, s=
+truct rpmi_clk *rpmi_clk)
+>                         if (!le32_to_cpu(resp->returned))
+>                                 return -EINVAL;
+>
+> +                       if (clk_rate_idx + le32_to_cpu(resp->returned) >
+> +                               RPMI_CLK_DISCRETE_MAX_NUM_RATES)
+> +                               return -EINVAL;
 
+You can rearrange this check like this -
+le32_to_cpu(resp->returned) > RPMI_CLK_DISCRETE_MAX_NUM_RATES - clk_rate_id=
+x
+to avoid potential wrap around on RV32.
+
+> +
+>                         for (j =3D 0; j < le32_to_cpu(resp->returned); j+=
++) {
+>                                 if (rateidx >=3D clk_rate_idx + le32_to_c=
+pu(resp->returned))
+>                                         break;
+> --
+> 2.50.1
+>
+
+With above minor comment -
+
+Reviewed-by: Rahul Pathak <rahul@summations.net>
