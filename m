@@ -1,92 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.157
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798678841;
-	b=AesRXi/xk9nZswX3a85JlCxhaaDkt027OtkxWSSh7/S0ARbtVA0W46M/kQnlaPpbrUOL
-	 +yk/+KjHZtfNsUuE7VSv9f5rkjYlJE7mp7j32sxZyNBp4mBa5qSFXxD5sUSFk7BU92BI6
-	 Aa52PgVtdcBx90s1MoXNI0kYLcgt5gT1+M8UUzUxLhEjuYJ3WZRQjOBAgz6dP47kj6x35
-	 eKryriJC5aDQcWpHpjGQ++1nHJFKsMt48A2NAnxioTxCMPBujFcYcEygssp+cUa8S/vFU
-	 2ZBiI4y5olIrV9RFE9IxJ4NOsOWoa5Bp8VMqBVFBqvIadaDNrgwkYL3SxyZqR/V6xNA==
+	t=1798679490;
+	b=YPgQqnqHokykYuExFwy8Fi9kluFxJrkA96g2iKj7lNek2U0QXAmiA76vp3g5BUVItia1
+	 hE8MY6yxVrHxzW6RODrnjYNn0BgmLcKyYeJT7+CMvJuiZDewRzOvMLu3zstaQrSFujYDo
+	 PtbQeF1XunuOjc6reIQlbZ95h86wyfLxN5u/0Sww1tk50eH5+UloOWpL0Tba/m8OMSrJ+
+	 ImJPkRKdKFvwjR/L1JacZhZfhPCtur3hOt4uc5Ih3u57uDkMfwaDNcFgyACpfRzgbMSlm
+	 ZBUpi3AiDxLvFmXM59dWpvmBcmC/ZzASVTYFtfypebrOo5MmDOwXaQDHTh3xahXF3hA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798678841;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
-	 X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:
-	 From:To:cc:Subject:In-Reply-To:Message-ID:References:MIME-Version:
-	 Content-Type;
-	bh=UiE7YEwPLlPsxVtfLPu3C+Nck8f8dhyU9tYxUjQ4tII=;
-	b=SonKMioBv6SAwRdeNlp1ssR8CQcJysJDt5zxU0A6gpe0FhPK+bIszn4gzJhWRqV3Rv3E
-	 P1rAdz0GxagnHPMTEhCQoejxLUnuAcTxCYMRX3drlsaVeVNzOzyleehjBDLvegjloY0ux
-	 ElUL+bSEQx0lvBpDS7hUGiDc5j15+p3xb+jXbyybaZh0rA8hK3HYE9/01v9GuYbHUbgO4
-	 i5xsxP2ovMhTbkdRaHtAsAvajbIzH+c5cxGe9koB4Hu/bXhUJy0nmEi2sWikMY/HDNLts
-	 zMVnlWD8890dAon0KZ9ZYgIQYkNCodz+ARNXBTfQ26bbBa4ijS+rDNtU9R68MAsiodw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798679490;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=JsOrEQbpXQaJhiJPyX3QqIHAnXv4VJ9UxvxJ78TLvcE=;
+	b=x8HCloxG/laA+PjIE3yrTD69V5zdpD2N+zXlnlal97jnsKe/ebw07fXBh6FiiM9W2xex
+	 fepO54AGWKbQ5gqW26W1jY16TJBk2vYS1Oi6x/PQh+OSZt1BCF/wfuFcC+/rT1cYt/rIc
+	 M6oRt6Bue+lvs9qb0vSb2i2y8E0rx0Kx6p685HeHB9aG9cOhFer6jGMCVtsoh1FlwEYR/
+	 xprVZy3Gvqv/sM8E7lXKesAqWfaEisb+zYAY/alIDGD1Q2/DKKIx5tyIN36mIyMCWEM+D
+	 u54r2UrOUX2/HromqUrs4WXLzJqht1PbpBQGzvYiNQzajNuv6G2C918QkV2AGeyEjKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux-m68k.org;
-	spf=none smtp.mailfrom=linux-m68k.org;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=2N6peizA;
-	arc=none smtp.remote-ip=103.168.172.157
-Received: from fhigh-a6-smtp.messagingengine.com (fhigh-a6-smtp.messagingengine.com [103.168.172.157])
+	dmarc=pass header.from=fastmail.org;
+	spf=pass smtp.mailfrom=fastmail.org;
+	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=cpopThRK;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ZzMRazUD;
+	arc=none smtp.remote-ip=202.12.124.148
+Received: from fout-b5-smtp.messagingengine.com (fout-b5-smtp.messagingengine.com [202.12.124.148])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AF2D606A31F;
-	Thu, 31 Dec 2026 01:00:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AF2D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C552C606A683
+	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 01:11:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C552C606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=2N6peizA
-Received: from phl-compute-08.internal (phl-compute-08.internal [10.202.2.48])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 88A9F14001A3;
-	Wed, 30 Dec 2026 20:00:39 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-08.internal (MEProxy); Wed, 30 Dec 2026 20:00:39 -0500
+	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=cpopThRK;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ZzMRazUD
+Received: from phl-compute-09.internal (phl-compute-09.internal [10.202.2.49])
+	by mailfout.stl.internal (Postfix) with ESMTP id 185971D0007F
+	for <stable@vger.kernel.org>; Wed, 30 Dec 2026 20:11:28 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-09.internal (MEProxy); Wed, 30 Dec 2026 20:11:28 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.org; h=
+	cc:cc:content-transfer-encoding:content-type:date:date:from:from
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to; s=fm1; t=1798679487; x=1798765887; bh=JsOrEQbpXQaJhiJPyX3Qq
+	IHAnXv4VJ9UxvxJ78TLvcE=; b=cpopThRKpKZGKQI0bgv8Tw+6sEdZN+7DusdLa
+	fPovcKX//DyPtuJhibLm3na7/ZPxCvFO3W8d5zr9X+bWr/asw7GIDQS+z8WOSkjp
+	TGDCF2XVK3KivPHAbpBH7uqs231lK2DNakif3RJd3zD0z5uVkGawpDcHs5mN0y4W
+	yUTaOGEF0c34Fna0CJBUeMnPMVr37qYvxu0ipKquz+MgXPoDWRFtVYXGNFrUVGZg
+	pVCI+RfXmMRVn/ed8Hl2qIZrprUYZfSoSwCskKf5NgKVgtsTpajypX7dPr9uL9ha
+	GSJguVVFympOH14s5kB5m9KJi9KImL5U9kTH6LF3IB/axQpOA==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
 	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1798678839; x=1798765239; bh=UiE7YEwPLlPsxVtfLPu3C+Nck8f8dhyU9tY
-	xUjQ4tII=; b=2N6peizA3smvN5gOhaLiOzXACngWQo6xUJR0v24aFH7UUL/jsKc
-	NFN7gyPtk8mJKuJORwOoR9vhhtV/rs7AqFs2IRFAeDkhwotqhTRhTsUIeDqJ9bcv
-	oFHRCNJzPWhyat2hFkvfzw7HlQSqPkM+7taq24EN6cop/b+vkOnvrCzxAuB0OA0u
-	bWLxz+7jAlbV0YRqcGdcu5lAdyWdmSpb2NP1A8i/dFpo7/Jn7kFgNIhWnJjTdjoQ
-	1lqyapvUQpctfPqFw+4SL5/htib0SU/ggvwbcWhKTG16Ng4q1pfR2X4A4cnp8eiq
-	wVdojy7TdQyAgxTg2YS9o8wDGod5LgQHPQQ==
-X-ME-Sender: <xms:N6k1a37dZ6gir952o_iXrEk9539tuUjmRrCpN5Fpd_kvx2gAXE4uFA>
-    <xme:N6k1a4vtkTbSmgwwbUaUlmZl4XQjRpigFY_pQpbh2_3ielDKHfMnpDR4F_j9hT1Im
-    k74fIQfJV6Dv7tdFfljUiH5_fGt9wLiG3KwtvNpovlK3gklo-mWBGuFzQ>
-X-ME-Received: <xmr:N6k1a50_AqbnOQp18yKUeG1rPAKSZSXPHhDUhekjr1x6WcMFBlBBguxE9qIbNnEsvALqTfJkIuCzD3C8Nzi4_VfPSZFwm9tr6Y8>
-X-ME-Proxy-Cause: dmFkZTG0I0lEpRT1K2VERK7soFJ/+cYtGsSU+mZw/NE20q5JBeDeO081PlgLRAVEsoJzl6
-    X1NwK5G9X5+zXeuftWSA/GiY1d0ATiUouiypJxmfjmPKoTcW2uTZ3eiNI/sihI4S2wLgKu
-    GT+q1Gk98qRUOdCJVIUtrnTYVyvUV3c90wIve1W7G5I5byG1FJc1yRtF9v3/xWBwSIcB15
-    UCYS++7qSuOZ0tTxB88AVOArZzhHeolZKAmp9Qikelys8RXRik+goO65SVNcLXlz82nkVy
-    xoa0IQA+Mw2n5NfwCp0/F3HhRblIrtiI+jSABViWdyJG3+BFut3NxS4qF6UQLMTiZQGPda
-    oRg9aUCLMciJFRmwdK2vux9P7/hUPKzsPOlegezhHYCGbfHhDoAjeA2YJQvn9OptNSn61m
-    eHF5KpdLKRxWb012BxOf3Nf4ifDn2kOd6MUCaqMtS6Gw99glur1aHD7catoFTp0mQgmqwX
-    mPcsSp6pg/DYYH3iNOsVZ9Iwaeg3rTS7L8mpdjGfyTjU+hLN1hXT/4lumau6G1YHfZrwQ8
-    Lo0NYEA44/Li2Ra6uRvDBXYbdTJIF25u5st/7IfQuZvSLTN0GthrjWm6Nom0f+HqjoJjHH
-    Oh1WXPx0C/vynm+LOmAamEGNiobSJXbPstzRPiZ4vfCi2QpNLDbPJJ7E5bQg
-X-ME-Proxy: <xmx:N6k1axphhrGP2PDfRfD8wcdNMAIzRzFHfvSkm_FI4CMDoExkc_G6Aw>
-    <xmx:N6k1a5JK96ckvaR1jk7U4hexealnZBWIoyTdPpsaXcx2Sg5ewfGgew>
-    <xmx:N6k1a9S94DYszcG-5enKbNke6kilD5Wb78PQkfPuBK26RqesBIcKFQ>
-    <xmx:N6k1axNZRum3VUV9l8wDTZq7rSHi1LrKzn69r3IniYJ7Ox5iXY06qw>
-    <xmx:N6k1azpSlCP9IW8VFq_rY8dUv6xk2tXhy6ICmzSz9-DrGyCzLaLumXXI>
-Feedback-ID: i58a146ae:Fastmail
+	1798679487; x=1798765887; bh=JsOrEQbpXQaJhiJPyX3QqIHAnXv4VJ9Uxvx
+	J78TLvcE=; b=ZzMRazUDo3aLZmtG+DyarTES0tUHW9UK2522yrA9wOljtLPkwA3
+	8BUAf5r1llIjCp7OIbGtAGsbsQhvbBs23WLW5lMMR5g5tQ9ZLlMPXwqMoMYWJ6Fh
+	Yr/QZGynel5Un05lkB5zcsYASxkKkXNl+aC3Xl90PcfBTtrtXa4nyfnR0ZcKB6JI
+	dT/xS3we6Rw92WIYePhAQ/4lJjQOg4NnH4NOmnbD63nFKJG7po0O3VSadLp9uIfU
+	uzybY8highLkt6IZgkrX8Xajd+f9zu1KvblpoZDEjwx2E2NKW3Mh4ukb+cr5JA4H
+	EDId5m7XZ5UHzTSxe0munTBcLR3m5ZpTtag==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=fastmail.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1798679487; d=fastmail.org;
+	mf=PGljYkBmYXN0bWFpbC5vcmc+;
+	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:YrwEdNtXWlTmwD5Y+qNWRkUsCyPuQFI+JZ/aETu28buQOMR
+	RgcA0jxQwqA6NnWyy7Q/P0PTcLH5FhtGt2YeNjuiPH/y9/ViisNha+yV+6ljgeDC
+	t6t6XeZBvSlIKP8gteiCMFlBzBQnEUnc6TG4hIRceQ4mdBMVFIpuOiknbtxxqube
+	fQqp18cqzGSwTKXbtNtAH32SdGC65l79ODWWeqVhnx0sibJvTK5ap2X443zYwJPx
+	DsXmoqTm48ELgHHmLKIPgAqgwhO+wdWz1yjLE13N+LKkdJhFOxGpY4t6HsRHKYxg
+	P9/plJfjw23Q7EnVZnsjixSEERdQazWbHRd4ncA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=9;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:CsXc7FBnDpZq2R2gfkG5Cd1y12sqCv0XqvyHHUr97Hc=:KIasf4iTgxO0YMrHx3QkNL1fwA78lSxTbsR94PPxy8Y=;
+X-ME-Sender: <xms:vqs1a7EDT0gtMVdSdTBZ98YSVvr68dwPTWRObnXOR2VxiyLgrJ_iow>
+    <xme:vqs1a5AG0TqdX8zI_pnuta0T-VcxXblfYULJnHfPkq44CWvGCoFTPK6PuoK04bP_B
+    JxK7FuCw04Qirq2d3HsQXOl62W2qw36jw4lcBC8ZE70WwXIU8O6RrEL>
+X-ME-Received: <xmr:vqs1a7X_WQvN5Ba8FbjvQHo5sBwd9KNJiSPIoFAihQsYZcx6PvTYGaaUfIvKZAut>
+X-ME-Proxy-Cause: dmFkZTFJRPCOZJ/8AktgOC/5DILPqfPg6bOGFj/dhSKxhoZTHosunsdXdDFs/uZxGP3dKr
+    0gPjZnTt8MYTxV7PXVyjlFq4bL486BkDp4UYqQ7rAYAnMrS4Z5r0cNew1BiUSC4TeVw0K1
+    77jv1q3VoS8OrEIjoQeqz/p9HCq7+J/MTkmF9yYSWcuhkqYMi5SZQsSiKwzZomcOHmYajU
+    YxLqooE7N08TAxwnR9IwiO2j5mTFbfsMLpJmy5kIKoao1I182wxu3cmVGfHkqJHXg6vFHj
+    XWKK+kB+DXy/jz8E/0zLU7znKbFxUevUn9BMbaaaNHAsBKMgLrLVHoY2Qr/WmFn9V/Ofmk
+    SpoAgjIoLlctLfgN5VuhbkEatYXP/fALXks3OAhcLDUpRkFxe2wb6oaT+NUfXhwfp24Qyn
+    7mfYq8A0/xE2KVV3GxtheDRNhmh4EpWwj681AO23MtujTrqvwWNx1IGckhBp7BwygfYx8k
+    PkMz2DaBl6/Bb56rP8rW2OCrw1ejc4qnUylq+vMrYe7mhwU0xoIGmq6sOOm3X7qEyRGFIu
+    v9OyCWPIBANx6IZLUucDTyJFTUZfRgAO0IY4zCmk9AEX5v/p2v4Ls4sNa6qhMviEksoHMe
+    6Uj9h3fmXuokmp7ckO9E/FHAVVtyvSM8YQcRSKLKV/+9IMAeHJlRi4TRjUnw
+X-ME-Proxy: <xmx:vqs1a9rdN7TdlJorzT0PorvDw9hVZ4RVNgtcQTX9jCpBqZ1ZzfjYvA>
+    <xmx:vqs1a3St7fFIX9EIxrMuxIc-m3yewwUrU2O2U5OZ9SZ4Da6O2jO6pA>
+    <xmx:vqs1a30NYpmgfXjX3zVQoJUlrl40Tq6FaLyWcjWd_EIOw4u0tfTD4Q>
+    <xmx:vqs1azDKps_EOyTNThiZIf5rOLVgXrPMwiItrbZLCJcpM_pftDtrIg>
+    <xmx:v6s1ay4o1-eyjWLDjdaOLsc6c4MwqKWTqZH3WXudvgT50Eiz7OhOJIR_>
+Feedback-ID: ib53e4b78:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 30 Dec 2026 20:00:37 -0500 (EST)
-Date: Thu, 31 Dec 2026 12:00:38 +1100 (AEDT)
-From: Finn Thain <fthain@linux-m68k.org>
-To: Yuansheng Yang <0xbeac@gmail.com>
-cc: Andrew Lunn <andrew+netdev@lunn.ch>, 
-    "David S. Miller" <davem@davemloft.net>, 
-    Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
-    Paolo Abeni <pabeni@redhat.com>, Geert Uytterhoeven <geert@linux-m68k.org>, 
-    netdev@vger.kernel.org, linux-m68k@lists.linux-m68k.org, 
-    linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH net v2] net: macmace: free IRQs and DMA rings in
- mace_close()
-In-Reply-To: <20261230071235.1412991-1-0xbeac@gmail.com>
-Message-ID: <a365e915-a94c-bc1b-ce3d-bb627713b25d@linux-m68k.org>
-References: <20261230071235.1412991-1-0xbeac@gmail.com>
+ 30 Dec 2026 20:11:25 -0500 (EST)
+From: Ian Bridges <icb@fastmail.org>
+To: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Tom Talpey <tom@talpey.com>,
+	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
+	linux-cifs@vger.kernel.org,
+	Ian Bridges <icb@fastmail.org>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] ksmbd: honour write-through for a named stream
+Date: Wed, 30 Dec 2026 19:11:17 -0600
+Message-ID: <20261231011117.993384-1-icb@fastmail.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -96,63 +125,54 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 8bit
 
+A write to a named stream ignores SMB2_WRITEFLAG_WRITE_THROUGH. The data
+can be lost in a crash after the client was told that it is on the disk.
 
-On Wed, 30 Dec 2026, Yuansheng Yang wrote:
+A stream is stored in an xattr, so its data is part of the metadata of the
+file. Sync that, but not the data of the file itself, which the client did
+not write. If the sync fails, so does the write. This is also the case for
+a stream of a directory if the file system has no fsync for directories.
 
-> mace_open() requests dev->irq and mp->dma_intr and allocates mp->tx_ring
-> and mp->rx_ring via dma_alloc_coherent(), but mace_close() does not free
-> them. Instead, mac_mace_device_remove() unconditionally calls free_irq()
-> and dma_free_coherent() for both rings.
-> 
-> Removing a device that was never opened frees unrequested IRQs and NULL
-> DMA buffers. If mace_open() fails to allocate mp->rx_ring, its error path
-> frees mp->tx_ring and both IRQs without clearing mp->tx_ring, so
-> mac_mace_device_remove() later double-frees them. Re-opening after close
-> also fails request_irq() with -EBUSY.
-> 
+A write of no data does not change the stream, so do not sync after it.
 
-Thanks for fixing that bug.
+Fixes: f44158485826 ("cifsd: add file operations")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ian Bridges <icb@fastmail.org>
+---
+v2: Do not check for ->fsync, vfs_fsync_range() does that. Do not sync after
+    a write of no data (Namjae Jeon). Rebased.
+v1: https://lore.kernel.org/linux-cifs/20261230161508.774554-1-icb@fastmail.org/
 
-> Move the free_irq() and dma_free_coherent() calls back into mace_close()
-> and clear the ring pointers and DMA addresses after freeing. Allocate
-> the DMA rings and disable PSC DMA before requesting IRQs in mace_open(),
-> and call mace_dma_off() again after free_irq() in mace_close(), so an
-> in-flight or early mace_dma_intr() cannot access unallocated or freed
-> rings or re-enable RX DMA into buffers about to be freed. Also pair
-> netif_start_queue() in mace_open() with netif_stop_queue() in
-> mace_close() so the TX queue does not remain stopped across reopen if
-> closed while a frame was in flight.
-> 
-> This issue was discovered by static analysis and verified by manual code
-> inspection; it was not dynamically triggered. The fix was compile-tested
-> with m68k-linux-gnu-gcc 15.2.0 using mac_defconfig with CONFIG_MACMACE=y
-> (`make ARCH=m68k W=1 drivers/net/ethernet/apple/macmace.o`, 0 warnings),
-> and was not tested on physical Macintosh hardware.
-> 
+ fs/smb/server/vfs.c | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-I can test patches for this driver on the relevant hardware. But I have a 
-couple of questions.
+diff --git a/fs/smb/server/vfs.c b/fs/smb/server/vfs.c
+index 30958acdc55..ccc9e28d610 100644
+--- a/fs/smb/server/vfs.c
++++ b/fs/smb/server/vfs.c
+@@ -597,8 +597,16 @@ int ksmbd_vfs_write(struct ksmbd_work *work, struct ksmbd_file *fp,
+ 
+ 	if (ksmbd_stream_fd(fp)) {
+ 		err = ksmbd_vfs_stream_write(fp, buf, pos, count);
+-		if (!err)
+-			*written = count;
++		if (err)
++			goto out;
++		*written = count;
++		/* A stream is an xattr, so only sync the metadata of the file */
++		if (sync && count) {
++			err = vfs_fsync_range(filp, 0, 0, 0);
++			if (err < 0)
++				pr_err("fsync failed for filename = %pD, err = %d\n",
++				       filp, err);
++		}
+ 		goto out;
+ 	}
+ 
 
-> Fixes: 8b6aaab8c8bd ("m68k: macmace fixes")
-> Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
-> ---
-> v2:
->   - Add m68k maintainers (Finn Thain, Geert Uytterhoeven) and linux-m68k
->     to recipients.
->   - Disable PSC DMA before request_irq() in mace_open() and again after
->     free_irq() in mace_close() so mace_dma_intr() cannot leave DMA active
->     on freed rings (Sashiko).
+base-commit: a966d1f9bbf5c6bd12846ef05c2de157db24b6d9
+-- 
+2.47.3
 
-This patch adds a redundant call to mace_dma_off() in mace_close().
-Also, the existing driver does so in mace_open(), so I'm not sure what 
-you're trying to say here. I can't find a review from sashiko-bot.
-
->   - Allocate tx_ring and rx_ring before request_irq() in mace_open() and
->     clear *_ring_phys on teardown so an early DMA IRQ cannot see stale or
->     NULL rings, and unwind in reverse order on failure.
-
-The physical addresses are used by the chip not the interrupt handlers. 
-How does clearing *_ring_phys help when there is no NULL check? I don't 
-get it.
