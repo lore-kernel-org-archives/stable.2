@@ -1,62 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798682953;
-	b=p0ntBUq+lDiLqOxPy24TGLgPZX/uBacteU53aCdWinYElikT8KEFlRXIsoPdELhYJSas
-	 TyF406XJMCfg1YhvPpoukBGpDrwqn5oTSh7HBADWFAqgyRz7WeIrev+wrReM+EQnATR3A
-	 qW73E5YXqg31/bOzny3JVbGWOmxfqAzL8651oLxAVMqANR7g8pCaiKUT89G3z6LChIWki
-	 bcRJi/AhDd02S5rvuTxFrwJcqMmoLgNnB/dMI9DaRfRa1ajWcohp0R4ns/fQQiPH6rRVq
-	 GsyOKTjkUpHyI4oH5LPjQucV/DUBh7NpQofTD+Z1qUYA4m23aeVqMfkx3kkDQfEjuHQ==
+	t=1798683260;
+	b=e1iUAZNI97sycmjLRzT/uHofSOj8lpTcMb3VqR8WILJXaXEXtcLP1omPPePzqJo8WiGP
+	 4jlnQSYmW7LAWPWeWWsK/NvO7L2COKYsyGT5GTzxtXNrIhqg6XV+wYW7nc+x5Kb6MbvZk
+	 9TmZy7oXaAa2/XsSK7SPfv+t5TmcrDAtenddRn5vTQu4oInwqqJB3B5zy4O22pELuGiM9
+	 XchgwRbYFQSB0sZF5I6FIIAINToPKjzAPhrkKO/9kxuYHCZXQdnWxS4FSCJRC77hDSvg3
+	 CDn02ldx6aovy7BNNtFOSFpnEZnK0uwpDzgWveWc60SaMKa+9Ti5/67lw3AudSlgcDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798682953;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798683260;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=6KP0xz8oJJ0COmIHkIxLSxekG9yg5qndIq4sxPeUj/s=;
-	b=3DuiBnDymD+bFKQ27hkUdy10u9D85scoZ6RDNxkLt0sRq1BjDvDVaYhGI3h+kYfJyudB
-	 P8xn84OZajrkoTDAbOYRpmvvJLiiStu6sVK29EqwlSBVlIi6uYuNpegqbMhdr5BXqQQ23
-	 GK7jGCVEvYgNrMeYs93zVTunvQQ5RJFCzSdLsKVcZl1E7ethGLxgYbRbxTdx+kP7E3PW3
-	 MdFWP+ntddMlteYwSWlToJ11UdIxnfPJZgVl2X6Ql3KMbdYrKYJiOUyrS8uOg0CvCjsXw
-	 xz0jvMRGP8mKUCr18hQ8n9AwenkWrSa15Lo7LUe4MjlPdLBkb9iWJtM5TONFQwHEqNA==
+	bh=hX9bRaAyIbgonP1QbetknnsPikvX4bOlYXg2xKRnsOY=;
+	b=OA1J1+kbCuetU/INqH1BN+qTz+Chq52ErnxoEAN+ec6WTtkVb3RQ4BLn7xoH8iSCARzi
+	 z+mvcob/TzmUAUbAis/KEGOvmE7W40JHywTkErjx1B2BMGLqFtWh515hQjssSKpXzYek2
+	 vKFP0oMhpYm788mOmm86hruj2Tb61Z/M6D08agJTbcYhzARBIBtFj6V3GJEbfbswdqVkh
+	 AqQ/xBZF/ZmWUcrNDVAoTLkYV3GfMR3RInfKVtqUL4nd36bOBf1gObtxCJTZnjFohFQuB
+	 +OHwMP8CvFaWTP7issWPzGYxlLu9xYSKviDc5t5KQ5qs0ciHRNWWf/tioH4PRhmdLhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IYde8LqO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XvHcxqGb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FFEF606A683;
-	Thu, 31 Dec 2026 02:09:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EEDA606A698;
+	Thu, 31 Dec 2026 02:14:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IYde8LqO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00A8F1F000DA;
-	Thu, 31 Dec 2026 02:09:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XvHcxqGb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DDFD1F000DA;
+	Thu, 31 Dec 2026 02:14:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798682952;
-	bh=6KP0xz8oJJ0COmIHkIxLSxekG9yg5qndIq4sxPeUj/s=;
+	s=k20260515; t=1798683259;
+	bh=hX9bRaAyIbgonP1QbetknnsPikvX4bOlYXg2xKRnsOY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IYde8LqOn++uygGstLbERE6DK+MkD46qT88hzHtR6+YZsxtrRBuRL48egTr3FPiGw
-	 K+NA48VVz7519M5C+nC6OmWcoFadB/KmY0DOz6WAUWN3NbFCcFXmWh/qpfsp/WddMt
-	 wZJWSykXy79ItnXV1Dzu8abQjdYE5aOXBxk8qLSRVHmEwQxmfwt/0btAPPYhbuOI0W
-	 5pBJDWmfyJzggChQK71hzQg4I/wiIgvFYHurRO/+GUGMfnjoJ/jDCJCo50vm3159al
-	 IGAWwQV/+Q0DfXl9WVWy6VTYDbNoNbPagBAgVbhDsENGEKkQcdY+ycGDfTKNaKVzT1
-	 TAlI+Q5MzagJw==
-From: Chao Yu <chao@kernel.org>
-To: linux-fscrypt@vger.kernel.org,
-	Eric Biggers <ebiggers@kernel.org>
-Cc: Jaegeuk Kim <jaegeuk@kernel.org>,
-	Xiubo Li <xiubo.li@clyso.com>,
-	linux-ext4@vger.kernel.org,
-	linux-f2fs-devel@lists.sourceforge.net,
-	linux-mtd@lists.infradead.org,
-	ceph-devel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Chao Yu <chao@kernel.org>,
-	stable@vger.kernel.org
-Subject: [PATCH v3 1/2] ceph: return -EPERM on inconsistent encryption context in ceph_atomic_open()
-Date: Thu, 31 Dec 2026 02:09:04 +0000
-Message-ID: <20261231020902.1116488-5-chao@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-In-Reply-To: <20261231020902.1116488-4-chao@kernel.org>
-References: <20261231020902.1116488-4-chao@kernel.org>
+	b=XvHcxqGbyS8WHmGiLTd+6tOMNA1r/blqgrDws0JYWB8WCOLSLhAGbKyBqKt6T88uU
+	 LC7eYzGASMMasptBAYDivgIhFnbjNg7dPoERxXCkRswcOU65k341ECXdpKd0hKRwv0
+	 tswrb7xpzvrmTiWgGBGACF7yo+TnT/o4XAiKScJfUEX/BlhDZKR7nCMkVwDQrgCPMr
+	 +6Ymzx0lbeI2CXDUoB7QQGLm/9IKN36krOA3zLU9iop+25aVSb7equcJtuU1UJswPV
+	 zJGXybgMGI3j+BP+0osPR8UMqTWWBYErT+ZINIeRCRIx3aA8vJ7Nre0SPXWoZfxr8k
+	 84QJ3CRbQ4IuQ==
+From: Sasha Levin <sashal@kernel.org>
+To: Luca Ceresoli <luca.ceresoli@bootlin.com>
+Cc: patches@lists.linux.dev,
+	stable@vger.kernel.org,
+	Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	hjc@rock-chips.com,
+	heiko@sntech.de,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	dri-devel@lists.freedesktop.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org
+Subject: Re: [PATCH AUTOSEL 7.3-6.18] drm/rockchip: rk3066_hdmi: Convert to devm_drm_bridge_alloc() API
+Date: Wed, 30 Dec 2026 21:14:17 -0500
+Message-ID: <20261231021417.335342-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <DNX3AWV351I0.ROIT4KYHE995@bootlin.com>
+References: <20261221171316.1184659-1-sashal@kernel.org> <20261221171316.1184659-439-sashal@kernel.org> <DNX3AWV351I0.ROIT4KYHE995@bootlin.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -68,42 +69,13 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Chao Yu <chao@kernel.org>
+On Tue, Dec 29, 2026 at 09:56:31AM +0100, Luca Ceresoli wrote:
+>Uh? I'm not aware of any bugs fixed by this patch and I don't see why it
+>should be in a stable branch. It's converting from an old to a new API, so
+>it's a good patch but not a fix AFAIK.
 
-In ceph_atomic_open(), when fscrypt_has_permitted_context() fails, err is
-still 0, so jumping to out_req returns 0 without calling finish_open() or
-finish_no_open().  This triggers the VFS warning
-"->atomic_open() left file->f_path.dentry unset!" and returns -EIO instead
-of -EPERM.
+Dropped, thanks.
 
-Set err = -EPERM before jumping to out_req.
-
-Cc: stable@vger.kernel.org
-Fixes: 94af0470924c ("ceph: add some fscrypt guardrails")
-Signed-off-by: Chao Yu <chao@kernel.org>
-Reviewed-by: Xiubo Li <xiubo.li@clyso.com>
-Tested-by: Xiubo Li <xiubo.li@clyso.com>
----
-v3:
-- Rebase onto fscrypt/for-current.
-v2:
-- Add Reviewed-by and Tested-by tags from Xiubo Li.
-
- fs/ceph/file.c | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/fs/ceph/file.c b/fs/ceph/file.c
-index 4a19a00be96f..4e3a5eeb46cb 100644
---- a/fs/ceph/file.c
-+++ b/fs/ceph/file.c
-@@ -992,6 +992,7 @@ int ceph_atomic_open(struct inode *dir, struct dentry *dentry,
- 			pr_warn_client(cl,
- 				"Inconsistent encryption context (parent %llx:%llx child %llx:%llx)\n",
- 				ceph_vinop(dir), ceph_vinop(d_inode(dentry)));
-+			err = -EPERM;
- 			goto out_req;
- 		}
- 
--- 
-2.49.0
-
+--
+Thanks,
+Sasha
