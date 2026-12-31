@@ -1,43 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=50.78.21.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798744048;
-	b=nc/b+bm9VyYirZ6TIkIf7fOyfokcbVN46J7kbczxzHNWijmfTT23sT2rPpbZcoVWLcg9
-	 GjvvwO8IzFS77Fjz5VK3Ku7VXjVXQmYjSzaW0WgTOW+dckJWJdC2hJC9BMVQCBLtaxdm6
-	 vEXGU39uT7TLZn3GKWBBSJPGcYanKP7o3bMpvLD3A9CzxoUdj1f2Bq6+7b64gJKb7vJOm
-	 QYhxsmTH++VBz856dXqnZMNO8xm+jxif2b4LLIeAkS78wuUPyyrjXAmW8OC/2bxU6NydT
-	 lTLUJ7thJ3X18JbTzS3J2zmtXQzI6Yr0vPmD5jCqElmACYVpq4qTnMeLRzHVxX31DIw==
+	t=1798744857;
+	b=RS4UJ3iSMVXb3SPYp7ZMmSw1USMgZkFKGT2maNTJsV5LGxnyIcUrTgKWfRBDo0+H7hae
+	 yXSuUIz6eqksb33ri6/LEtJGBkp4Wi5IttkIclF0FS/Sw0/CoT0Ie7Zmv2o2Kh0fd6GhL
+	 qFY4B9MHvRFUcHFxDZdpb86L4xQJ5UdBgRPyy+quu9CCOsHPl+Cqh7qNMAnP0qV0Djoyy
+	 TeKtUv00fcXIcdccjqxAUZuzT++nIhXSNH0nJx93rvVPTbyL/gFMZ7JCuxPR4ETNffyGj
+	 cn72MU9QGD01ZtgRDYpp06eBIVHv6G0fiZz/eYvwKJrHLTredudbcVRubqH15BbNE9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798744048;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=96n8m8VX2rGab2vu1cAsnLQF7NGCVBURZ1bkAhROtMk=;
-	b=0w9XwSCLhKFgExR1TaFxbPO4GRz9JjFIatAAn69YwL7H1ecmO3BLKFVzPOoMmpMkEVNC
-	 kAz/pnmVGUGh4DQ+LBriFpHAy6eLd0qGN0rhauIjY6tqZfV0bTXKYM7t4PjNPx4opAwEt
-	 Cu8qgP0wWg1Jerj4vxAquZo9gjZK3iBJcyUOcCFrMOe3i35Qh6WRdmynSlnX1WnDS2L38
-	 usXjDde7rUvfXr3a1pISO/TvQnrg9UwMvbV1hKilsW1XAv3H/w8Y+bCMhuEPphPRwqbje
-	 0b7MlUgM7wqSwbr0+PguEp8GInGUFSsKQAWVwZ3MpnXl+DICLG1Kdy5Rz5E3x2S7wyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798744857;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=DwPfVUjekbrLkZYn2Cj0BT9sbdNqwm8T3BQEKoWYfBk=;
+	b=aPxYz3hWD0jw259LD2kYU4C1NXFdZaYzSRof/pSrvRvfdSz8VPWhqOiTKlcjG5yYnyuC
+	 qEQ5pEYMa6jWe73uQJXApr2h0SZTG9Oi6c16PPcosHBmSCljFsBtH3CgS7/HXsaWVzGa4
+	 solQNVdwTqbRReKwMoW7TDGIo5pQHVwp8GhG1kb8Q7Q9gz18DdwKwNWOmr1FBQYh3Are/
+	 T6uykn1Vn9+TmEQl0gkLwhtLa5G9njM9R0MSkr4Mujq8FE9aod0iPa3135Ehqs8zBUBUq
+	 F0gg/RP1mmZQdm5DQbSfiSxQifYCSktHqvJSvwQa9hvYFu6Y7DGQ0Np/U0y9a1IQETQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=workingcode.com;
-	spf=pass smtp.mailfrom=workingcode.com;
-	arc=none smtp.remote-ip=50.78.21.49
-Received: from carlson.workingcode.com (carlson.workingcode.com [50.78.21.49])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N7tKr1GR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAB7C606A31F;
-	Thu, 31 Dec 2026 19:07:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAB7C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=workingcode.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=workingcode.com
-Received: from [192.168.254.12] (ryzen.workingcode.com [192.168.254.12])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by carlson.workingcode.com (Postfix) with ESMTPSA id 827DF1E201C0;
-	Thu, 31 Dec 2026 14:07:20 -0500 (EST)
-Message-ID: <a13e39a9-00ac-4cc7-aecb-69e5dbdd22e9@workingcode.com>
-Date: Thu, 31 Dec 2026 14:07:20 -0500
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4528606A31F;
+	Thu, 31 Dec 2026 19:20:57 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N7tKr1GR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A11B1F000C4;
+	Thu, 31 Dec 2026 19:20:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798744857;
+	bh=DwPfVUjekbrLkZYn2Cj0BT9sbdNqwm8T3BQEKoWYfBk=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=N7tKr1GRTY6sKdqhTpX7xz4mP2sxTTN8xRWNOMtj9S8WI7lVddpS/sazcATMDCutc
+	 fFfOqedKuCTISeicESwN3RJq1Uda5ZAU6S9s3qfNAWCalPz6NoZtCbzCr9uVv/aLtJ
+	 1vcX7PPo74JMXBn2xWcWseFvuRCzDkJIdLvEMN6L6rU/A2jNnZOySm8+U4tB5b5x+G
+	 WvYFYHNsDTlqSxtGGiFwGMZBU/dM2uk/guXf4xDjMH0bq6YY11L4n24C+TLuJfSkPi
+	 U/sBNDZDMyEsl2grPfiZk9SDsAD9u5bjfjOiafc6s/Ljiy6sxiOemW1MxAnLPTSU5g
+	 /oV3HzRyflQ4g==
+Date: Thu, 31 Dec 2026 11:20:56 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Xiang Mei <xmei5@asu.edu>
+Cc: "David S . Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn
+ <willemb@google.com>, Simon Horman <horms@kernel.org>,
+ netdev@vger.kernel.org, bpf@vger.kernel.org, co+b15c0f113eb02dc8@bugs.sh,
+ stable@vger.kernel.org
+Subject: Re: [PATCH net] net: bound the header offset growth in
+ __skb_vlan_pop()
+Message-ID: <20261231112056.1e77e318@kernel.org>
+In-Reply-To: <20261224200247.3827792-1-xmei5@asu.edu>
+References: <20261224200247.3827792-1-xmei5@asu.edu>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -47,52 +62,19 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v2 0/2] ppp: fix two multilink reassembly bugs
-To: Qingfang Deng <qingfang.deng@linux.dev>, james@jamessawyer.co.uk,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Paul Mackerras <paulus@ozlabs.org>
-Cc: linux-ppp@vger.kernel.org, netdev@vger.kernel.org,
- stable@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>
-References: <20261229-ppp-mp-v2-0-1c8347fdf5d7@jamessawyer.co.uk>
- <8dd363a1-4b85-4033-b9f9-1ef0c0ea76ff@linux.dev>
-Content-Language: en-US
-From: James Carlson <carlsonj@workingcode.com>
-In-Reply-To: <8dd363a1-4b85-4033-b9f9-1ef0c0ea76ff@linux.dev>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On 12/30/26 4:09 AM, Qingfang Deng wrote:
->>   drivers/net/ppp/ppp_generic.c | 16 ++++++++++++++++
->>   1 file changed, 16 insertions(+)
-> 
-> I don't think PPP Multilink has any active Linux users these days, as it 
-> was designed for slow serial links, not for modern networks.
-> 
-> Given that it's outdated, unmaintained, and flawed, I'll consider 
-> removing it sometime later.
+On Thu, 24 Dec 2026 13:02:47 -0700 Xiang Mei wrote:
+> Each __skb_vlan_pop() advances skb->mac_header by VLAN_HLEN, and nothing
+> bounds the number of pops on one skb: ovs_nla_copy_actions() tracks the
+> MPLS label count and rejects an OVS_ACTION_ATTR_POP_MPLS once it hits
+> zero, but it keeps no such state for OVS_ACTION_ATTR_POP_VLAN.
+> mac_header is 16-bit, so at 65536 it wraps to 0 while skb->data still
+> sits 65536 bytes past skb->head. key_extract() then stores the truncated
+> offset and pushes skb->data back to skb->head, so skb->len covers the
+> uninitialised headroom and an OVS_ACTION_ATTR_USERSPACE upcall copies it
+> to userspace.
 
-I'd agree with that. Though it's designed in a fairly general-purpose 
-way, the big motivator for multilink PPP was ISDN. The residential 
-version of ISDN ("Basic Rate ISDN" - BRI) had two 64kbps synchronous 
-channels that were just about perfect for multilink.
-
-It's technically possible to do multilink PPP using other serial 
-connections, but it comes with issues that make it less advantageous. In 
-particular, any variance in delay between the links gets magnified by 
-reassembly and avoidance of reordering, which means that if you have 
-typical error-correcting modems in the way, it won't be pretty.
-
-Given that ISDN carrying PPP (sync HDLC, V.120, V.110) has pretty much 
-run its course almost everywhere in the world -- I think plain old 
-dial-up is more common at this point -- I'd be surprised if anyone needs 
-it except for a very niche application. And even then, you might well be 
-better off with good OS support for parallel links at the network (IP) 
-layer rather than down in the data-link layer.
-
-It had a good run.
-
--- 
-James Carlson     42.703N 71.076W FN42lq08    <carlsonj@workingcode.com>
+Same comment as 
+https://lore.kernel.org/all/20261228181028.072744b5@kernel.org/
