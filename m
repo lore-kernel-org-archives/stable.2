@@ -1,59 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798731494;
-	b=dRvlGMzi+3P0+hzIIPGFCP11s2ldKXQ4hTjLk7cLlwloJFt9RnkP+MJA/GfTdvBZUXPt
-	 3qJbj5yTLVZ34m+BKdjJ6hUxBr6r2mKGB327XKrsvqsqgKwDgWRAz68ADIZAFTP0qd0OL
-	 aA0XV62Jr+TQFsaEvNHaBL+BLKsEItGO+2BSjcns/Eo2O0k6tgjpmgZJV/AgnWMcQ00/Y
-	 Ums2uB+Vml1CQ/w+xD8IhgTnVX1Jmjcx9nUA/5u+nq7i1j78Jz9wRlbtgbMJVL0Yzt5Ks
-	 QNH8+LdbGyNByE6tADTw9u/K+3MZcj32sMtxWMECXPsMVOhYcfFl2toS7Wm+6TEAGwg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798731494;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=PavUqVPC+OXWFyrShmu7LaIxF9e/FzxdsRHGiagKgpQ=;
-	b=CZXkJL611l1RE3uT1pESO3W21iw83jdHKWTHoWiQxRWx217ca1pztsjFZLS1runOzfjE
-	 7TJY/3tXdQde7JNbTpfa7COEPYWZulnCckjJqUKGSfRAZGW8yoT7vdz71MuH9T9mv/6XZ
-	 W8F5oaABBzgl15nGzZdF5DAXU0fpC4eyLWkgfDn8cbaxPgd6UFRDQZKc4QpDbS6fbhWqe
-	 0xC0tRIzQML+/yWV4k/fh2kvwdUK7O/EHaMAkot/rd8cqPr92GuNkchb7dGcqMzCmo/Pu
-	 aZYs2NrdNDszWB72YwHujYGZAgPOJU6a21BfIZYK1o18VBUvIlEeUKr0VsHKBUosx7g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iEDHQpML;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798731522;
+	b=HmP3ipowrX76p9IhWk7nhRlNbkd0kpj6ZUabVqvJ9NzOynkA2E8/Vmhj6/+KWLRwbDwr
+	 FetIDwzuUloZ2m122CVvc3oxIwnBQwflVUZUTN0aS8+HTjiuhU9BaeNY8sjSn5MRVoBVt
+	 xPCnhHVZM2HUZclyORlKqSyvTOGQB3tUVB0XP8RlxvJXhd2hlva0FKYLlbbCOltrOZ39w
+	 Z/C0I1G5QQJCt/2N5EBx8SK2MkKMAxxHmvl8lrzWZOS5v5N6v5mSmLiAfC9hAbVxS6ydz
+	 F1lNQov7GBVSO7wspm8zrpWxF8j4SyhMzAl4uuYNnXl2zx8BwDuvnBAylUsUyXvz5Ow==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798731522;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=csE9oZjThWvMUdmx5v96OhXARh0gFuxLGeXNfWjL9Mc=;
+	b=WwC0jNZ/AtINAh0vwJVGnA6/C1q/dTnro5vCpRQjd+jNW/nAObLRw7unNFsOk4KOs7vJ
+	 HqHKykjKhcz/MTEaY7EplPmx2u0qzIvh+okuX3Z6q9zO1hRFtTHLkeadiSbJCfPu1Kf4O
+	 9t3SJ1NwBGHgGJvmkV1t7gzmOdWehD7apwxC4S9zEW6HWPFiLbARAUVIsi1gk2rWV6KLj
+	 C2m6qy/4Uy0OV3C3AhhEvNSVIyhLkfXZ0VxaU8SPVq+m0I8U+DdMIZnalKCLSjp7H11ME
+	 WV7IRKPTcYTwqjHLCrRToMWr9MvA7l8/dINdtDULRSqJG8PxoVc0hmh8uaRMdLgaacA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K3gOiGAN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 003D6606A68B;
-	Thu, 31 Dec 2026 15:38:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47BA5606A31F;
+	Thu, 31 Dec 2026 15:38:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iEDHQpML
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 279661F000C4;
-	Thu, 31 Dec 2026 15:38:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K3gOiGAN
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798731521;
+	b=LupPRmbX9OCttfDDvvk2BKSOLpba0DPl6S7IapmhTnXljxUhjpPhQnaoumSGcs6uz7Fj
+	 yauNk9DJGU4G9C0ksWPgWtmP/iz0Q9QkbEcfzQnF/K5ci/vx+94x4x4IaK8lbBIN+IcG5
+	 w+5bS5KxBaWcqGJkMACq3028M3De0vNnJeBs00Um0mvlZtQLawJXfT8TvvrrxiTPrNTqU
+	 0BrlBxh2xj7u8f8A7LPjjjzRBp2/+LEWPthUE+gXbxDEZJjs12CAuOtPeoxOxoPaPhFXL
+	 xE0GMzAlT1wjdbNfuYyaq+GDB75IUbirkVxcMCQxsKOlXV1uhhdga783pYwcAE0Nscg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798731521;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=csE9oZjThWvMUdmx5v96OhXARh0gFuxLGeXNfWjL9Mc=;
+	b=At9vOs4ESZ1bnnQKlNuEkwP4u5NiA2CcuYay16hbX6IE6ThGO9IkRzA5v2ZZVVtPU3Q8
+	 dqc11ik52uplCr7mdMU04kLs2Pq32dn1/VEkWU0RQP+wZEMuIVmPbbIxtuJMYzsaBxiOR
+	 w+s/ij3CcXcUACusH0hw0VfnsxmF3rNLk6zqf5qQvYzYRXuMObMipAr3qaGg/uEdLWj21
+	 0G1mlZvtfpIxcY9M/qq/gWJb2f4kCWsa5E5r/JidEY4yxLLYuJXSxS/1gt49MWUFdOU92
+	 Ua29sc5WiP3Eqtd0p9eCmSDEIm1h+xq4RZ3y8+WHlvMjbd7m6yc9zBUJg8sNDW23QwQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 5435D1F000C4;
+	Thu, 31 Dec 2026 15:38:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798731493;
-	bh=PavUqVPC+OXWFyrShmu7LaIxF9e/FzxdsRHGiagKgpQ=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=iEDHQpMLo6beakF7uxNUUtROtKHNmv8iav21FRkVbkOpI59C+GfKqed6Y7dE6Nasc
-	 9hkbp9F1YWkak7VgZy2ek/jzxy4fkvumXEgcvkvR7DVA5ZJa+oyzRsyGfLWvSoNI1w
-	 UeVZ4UntASRuXrRwsOo9xS5hvREMfxpsa/ZL2Ez9PI9qBgCNPBqtGdwqPKJuwJjpo0
-	 cyEF1Etr3DS6IA9jSl+APlBaRHoS6pnE44JbmjJWnVA5T2CmQQiEAElmdgHDqTS8Xh
-	 tCyuS6cCVXxbyLtdBdNCVpdKe+PaSZDXrrxt6h5jhLF2DQpjDwMgcn7xTEqxJNmRIV
-	 ejVPOIz7DXCQQ==
-Subject: Re: [PATCH net 2/2] net/sched: cls_flow: fix reading of the VLAN tag
-From: netdev-bot+sashiko@kernel.org
-To: james@jamessawyer.co.uk
-Cc: jhs@mojatatu.com, jiri@resnulli.us, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, stephen@networkplumber.org, netdev@vger.kernel.org,
- stable@vger.kernel.org, syzbot+433fcdf30a7bbd08fe2f@syzkaller.appspotmail.com
-Date: Thu, 31 Dec 2026 15:38:12 +0000
-Message-ID: <179873149271.2435140.2494492271743376641@kernel.org>
-In-Reply-To: <20261230-tc-vlan-ingress-v1-2-80bb9c34e2b4@jamessawyer.co.uk>
-References: <20261230-tc-vlan-ingress-v1-2-80bb9c34e2b4@jamessawyer.co.uk>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1798731521;
+	bh=csE9oZjThWvMUdmx5v96OhXARh0gFuxLGeXNfWjL9Mc=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=K3gOiGANce6b08PzLj7S2JQ9uHo9LWlOL8blIEWwIHBAeAm79R/k83apBfKmQPuKa
+	 XcdJp8YTjPubamb/4A/4n7XUDIsUH/S9SRzaU7395xqn8DvCDbgLIjYHTDhqpAcyr9
+	 XmaqkJB/rgUp/drL1L2Y6PzY9gUhIDAnWWBk5LG0pBV7la3U7d+Fb5BRTtiIzhgfnm
+	 x0Rl+l6snME/W2i3oxEJpzrU55PANXr1yI4Ruucol/M7Zq8cEP6M5NoInML5ODBY3d
+	 +iU2VdTlWIk9NBJbf7M19VrCYFspRV/2LqRJTBGGlmtm9sGk8UKaMCyvmBMhLSlCSN
+	 m/qKs11jHKWSw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A5B1A58F21;
+	Thu, 31 Dec 2026 15:38:40 +0000 (UTC)
+From: Daroc Alden via B4 Relay <devnull+setupminimal.gmail.com@kernel.org>
+Date: Thu, 31 Dec 2026 10:38:16 -0500
+Subject: [PATCH] drm/amdgpu: fix incomplete access issue in
+ amdgpu_ttm_access_memory_sdma()
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,153 +83,129 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261231-b4-amdgpu-vram-v1-1-6b8c3acebd0d@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAOd2NmsC/yWM2w7CIBBEf6XZZzcK1gv+ivFhgZViAjZAmyZN/
+ 12wT5MzmTkrZE6eMzy6FRLPPvtvrCAOHZiBomP0tjLIk7wKeRaoe6Rg3TjhnCjgXRGZm5IX2Su
+ opzHx2y9/4fO1c570h01plrbQlBl1omiGVu2yYw3MhZyPDm0KGHkpsG0/TaN4AaAAAAA=
+X-Change-ID: 20261231-b4-amdgpu-vram-89aac7925249
+To: Alex Deucher <alexander.deucher@amd.com>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Jonathan Kim <jonathan.kim@amd.com>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, Felix.Kuehling@amd.com, 
+ Samuel Zhang <guoqing.zhang@amd.com>, stable@vger.kernel.org, 
+ Daroc Alden <setupminimal@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3917;
+ i=setupminimal@gmail.com; h=from:subject:message-id;
+ bh=bm6mQykCzowtzxYwsT0to+vA9IjpQ6V1TJ/iEHeMEXs=;
+ b=owGbwMvMwCF4WebXKytRpjuMp9WSGLLNyn5emrJ84ot5s13LHppWv1Sa7h8sdjPNQZ2BY8Pxn
+ lmHQlNudExkYRDkYLAUU2Th+bBIwneHyH+57lYTmDmsTCBDpEUaGICAhYEvNzGv1EjHSM9U21DP
+ EMjQMWLg4hSAqV65ipGh58zuLt/l6yNDeXxLbufW3w7w0s/RmvXROaKu//SrzvajjAytv/Nq7ed
+ uTHu/Zl6CvI7v90sP9d4lL163YrL7mQgLVeE5AA==
+X-Developer-Key: i=setupminimal@gmail.com; a=openpgp;
+ fpr=0CF0A2184DB814FF1E8B8534D31CFAEA3A1502DC
+X-Endpoint-Received: by B4 Relay for setupminimal@gmail.com/default with
+ auth_id=2065
+X-Original-From: Daroc Alden <setupminimal@gmail.com>
+Reply-To: setupminimal@gmail.com
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+From: Samuel Zhang <guoqing.zhang@amd.com>
 
-Critical: 0 · High: 1 (1) · Medium: 0 · Low: 0
+A non-page-aligned, page-length access to video memory can return (or
+overwrite) unrelated pages. The existing code ignores the remaining size
+of the contiguous memory block on the VRAM side, and copies a whole page
+unconditionally.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+The fix is to copy in a loop, copying only up to the end of the current
+block on each pass. Samuel Zhang noticed this problem in 2024, and sent a
+patch [1], but it was never applied. This commit is almost the same,
+except that the addresses are separated out into their own variables and
+the non-VRAM address is advanced inside the loop, as reviewers at the
+time asked.
 
-- [High] flow_get_vlan_tag() (net/sched/cls_flow.c:236) now returns 0 for
-  a frame that has a real 802.1Q tag in the payload whenever…
+[1]: https://lore.kernel.org/all/20240812065929.1842802-2-guoqing.zhang@amd.com/
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the user
-  namespace restriction in flow_change() (net/sched/cls_flow.c:441) does…
+While working on an unrelated kernel project with me, Claude noticed
+that Zhang's patch had never been applied, and the bug was still
+reachable. On my Navi 14 card, with a 7.3.10-based kernel, 524 of 2,048
+unaligned reads triggered the bug. I didn't test the write path, but by
+inspection I would expect a similar rate. With this patch applied, the
+bug could not be reproduced on either path.
 
---
+Fixes: 590e86fe3462 ("drm/amdgpu: fix broken debug sdma vram access function")
+Cc: stable@vger.kernel.org
+Signed-off-by: Samuel Zhang <guoqing.zhang@amd.com>
+[setupminimal@gmail.com: had Claude split variables and advance pointer]
+Assisted-by: Claude:claude-opus-5-6 sparse
+Signed-off-by: Daroc Alden <setupminimal@gmail.com>
+---
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c | 26 ++++++++++++++++----------
+ 1 file changed, 16 insertions(+), 10 deletions(-)
 
-net/sched: cls_flow: fix reading of the VLAN tag
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
+index 642150d60c4b..b6c6c929ecb4 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
+@@ -1609,7 +1609,7 @@ static int amdgpu_ttm_access_memory_sdma(struct ttm_buffer_object *bo,
+ 	struct amdgpu_res_cursor src_mm;
+ 	struct amdgpu_job *job;
+ 	struct dma_fence *fence;
+-	uint64_t src_addr, dst_addr;
++	uint64_t vram_addr, gart_addr;
+ 	unsigned int num_dw;
+ 	int r, idx;
+ 
+@@ -1625,7 +1625,8 @@ static int amdgpu_ttm_access_memory_sdma(struct ttm_buffer_object *bo,
+ 	if (write)
+ 		memcpy(adev->mman.sdma_access_ptr, buf, len);
+ 
+-	num_dw = ALIGN(adev->mman.buffer_funcs->copy_num_dw, 8);
++	/* A page can be in two blocks of VRAM, if offset is unaligned. */
++	num_dw = ALIGN(adev->mman.buffer_funcs->copy_num_dw * 2, 8);
+ 	r = amdgpu_job_alloc_with_ib(adev, &adev->mman.default_entity.base,
+ 				     AMDGPU_FENCE_OWNER_UNDEFINED,
+ 				     num_dw * 4, AMDGPU_IB_POOL_DELAYED,
+@@ -1635,15 +1636,20 @@ static int amdgpu_ttm_access_memory_sdma(struct ttm_buffer_object *bo,
+ 		goto out;
+ 
+ 	mutex_lock(&adev->mman.default_entity.lock);
++	gart_addr = amdgpu_bo_gpu_offset(adev->mman.sdma_access_bo);
+ 	amdgpu_res_first(abo->tbo.resource, offset, len, &src_mm);
+-	src_addr = amdgpu_ttm_domain_start(adev, bo->resource->mem_type) +
+-		src_mm.start;
+-	dst_addr = amdgpu_bo_gpu_offset(adev->mman.sdma_access_bo);
+-	if (write)
+-		swap(src_addr, dst_addr);
+-
+-	amdgpu_emit_copy_buffer(adev, &job->ibs[0], src_addr, dst_addr,
+-				PAGE_SIZE, 0);
++	while (src_mm.remaining) {
++		vram_addr = amdgpu_ttm_domain_start(adev, bo->resource->mem_type) +
++			src_mm.start;
++		if (write)
++			amdgpu_emit_copy_buffer(adev, &job->ibs[0], gart_addr,
++						vram_addr, src_mm.size, 0);
++		else
++			amdgpu_emit_copy_buffer(adev, &job->ibs[0], vram_addr,
++						gart_addr, src_mm.size, 0);
++		gart_addr += src_mm.size;
++		amdgpu_res_next(&src_mm, src_mm.size);
++	}
+ 
+ 	fence = amdgpu_ttm_job_submit(adev, &adev->mman.default_entity, job, num_dw);
+ 	mutex_unlock(&adev->mman.default_entity.lock);
 
-This commit replaces vlan_get_tag() with tcf_vlan_get_tag() in
-flow_get_vlan_tag(). The aim is to classify on both accelerated and payload
-VLAN tags regardless of device features, and to avoid reading skb->data as a
-VLAN Ethernet header without a length check.
+---
+base-commit: e7b61e848adbfe70a19a9505852d853cd9c8ffde
+change-id: 20261231-b4-amdgpu-vram-89aac7925249
 
-Closes: https://lore.kernel.org/all/6b2fbdf1.61d2ff64.2be1a.0016.GAE@google.com/
+Best regards,
+--  
+Daroc Alden (they/them)
+Editor, LWN | https://lwn.net
 
-> diff --git a/net/sched/cls_flow.c b/net/sched/cls_flow.c
-> index 2e1825f09ea17..e3661fa72fcad 100644
-> --- a/net/sched/cls_flow.c
-> +++ b/net/sched/cls_flow.c
-> @@ -233,7 +233,7 @@ static u32 flow_get_vlan_tag(const struct sk_buff *skb)
->  {
->  	u16 tag;
->  
-> -	if (vlan_get_tag(skb, &tag) < 0)
-> +	if (tcf_vlan_get_tag(skb, &tag))
->  		return 0;
 
-[Severity: High]
-Can this regress classification to VLAN 0 for frames that carry a real 802.1Q
-tag in the payload, but whose skb->protocol is not a VLAN EtherType?
-
-tcf_vlan_get_tag() returns before it looks at the MAC header in that case:
-
-include/net/pkt_cls.h:tcf_vlan_get_tag() {
-	...
-	if (!eth_type_vlan(skb->protocol))
-		return -ENODATA;
-
-	veth = skb_header_pointer(skb, skb_mac_offset(skb), sizeof(_veth),
-				  &_veth);
-	...
-}
-
-and flow_get_vlan_tag() in net/sched/cls_flow.c turns the -ENODATA into 0.
-
-Two in-tree egress paths appear to produce such frames.
-
-The first is the DSA tag_8021q taggers, ocelot_xmit() in
-net/dsa/tag_ocelot_8021q.c and vsc73xx_xmit() in
-net/dsa/tag_vsc73xx_8021q.c:
-
-ocelot_xmit()
-  dsa_8021q_xmit(skb, netdev, ETH_P_8021Q, ...)
-    vlan_insert_tag()      <- skb->protocol is not updated
-
-dsa_enqueue_skb() in net/dsa/user.c then queues the skb on the conduit:
-
-	/* Queue the SKB for transmission on the parent interface, but
-	 * do not modify its EtherType
-	 */
-	skb->dev = dsa_user_to_conduit(dev);
-	dev_queue_xmit(skb);
-
-An IPv4 packet therefore reaches the conduit's qdisc with an 802.1Q tag at
-the MAC header and skb->protocol == ETH_P_IP.
-
-The second is an AF_PACKET SOCK_RAW sender that supplies htons(ETH_P_IP) with
-an 802.1Q frame. packet_parse_headers() in net/packet/af_packet.c only
-derives the protocol from the frame when it is 0:
-
-	if (!skb->protocol && sock->type == SOCK_RAW)
-		skb->protocol = dev_parse_header_protocol(skb);
-
-On a device without NETIF_F_HW_VLAN_CTAG_TX, the old code read the tag from
-skb->data and returned the right VLAN ID for these frames. With this change
-they get key 0.
-
-On a device with NETIF_F_HW_VLAN_CTAG_TX, the payload tag in these frames is
-still ignored, as it was before.
-
-The commit message says:
-
-    Use tcf_vlan_get_tag(), which handles all of these.
-
-Is that accurate given the skb->protocol condition?
-
-The preceding patch, "net/sched: em_meta: do not read the VLAN tag from the
-network header", says "Only a packet socket that sets the wrong protocol
-should produce that", which the DSA path seems to contradict.
-
-Could the helper handle payload tags whose skb->protocol was not updated when
-a valid Ethernet MAC header is known to be present? If not, could the commit
-message describe the limitation and the behaviour change?
-
->  	return tag & VLAN_VID_MASK;
->  }
-
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch, but does
-the user namespace restriction in flow_change() in net/sched/cls_flow.c test
-the wrong bits?
-
-net/sched/cls_flow.c:flow_change() {
-	...
-	if ((keymask & (FLOW_KEY_SKUID|FLOW_KEY_SKGID)) &&
-	    sk_user_ns(NETLINK_CB(in_skb).sk) != &init_user_ns)
-		return -EOPNOTSUPP;
-	...
-}
-
-The FLOW_KEY_* constants in include/uapi/linux/pkt_cls.h are sequential enum
-indices, not bit masks. FLOW_KEY_SKUID is 14 and FLOW_KEY_SKGID is 15, so the
-expression tests 0xf, which covers the SRC, DST, PROTO and PROTO_SRC keys.
-
-A filter using only the SKUID and/or SKGID keys has keymask bits 14 and/or 15
-set, so it passes this check from a non-initial user namespace.
-
-flow_get_skuid() and flow_get_skgid() then classify on initial namespace IDs:
-
-	return from_kuid(&init_user_ns, skuid);
-	...
-	return from_kgid(&init_user_ns, skgid);
-
-Can the owner of a user and network namespace learn those IDs from the
-selected class, for sockets whose packets cross its qdiscs or ingress hooks?
-
-The same check also rejects SRC, DST, PROTO and PROTO_SRC with -EOPNOTSUPP
-from those namespaces.
-
-Should the mask be the following instead?
-
-	(1 << FLOW_KEY_SKUID) | (1 << FLOW_KEY_SKGID)
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261230-tc-vlan-ingress-v1-0-80bb9c34e2b4%40jamessawyer.co.uk
