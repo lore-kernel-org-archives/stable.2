@@ -1,85 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798684210;
-	b=C3nSkm83h+3Ai9+EZcdB0AEKFrLUyLrISsq3CVCcFHBQYSuk4ju9JOiTnjdtX6INr94H
-	 FxvRNeRYZir2FoywvqLdVXzYhypJ6qDsTRU6wRNqymMpI1bbFURtd1A+Y9A9vOJyb6uAt
-	 MYQlK0NG7t8MigEtuuFiZhRKA1ojwetB3hN6X5ChEWZfzyKUrAhjMNmALMVeWGfINY/j/
-	 3rp32p2iI1Du4rPeY+dvSXMqHWoflZ3V7ct9J+5MI8KcozF0C6fGKvcrhP/DXcoByf3sx
-	 SOZc0Y/V0xMXoE1ZBb3i2RISnZJf0N3JGVT9JCF8noFVtyUd/mNlqpV/jCF6hKOs7Iw==
+	t=1798684432;
+	b=sgexrAytmXi4CjF+GhqFiG+Ue/0zfruCdxy0hktW/svAe6KManmCVElkrj+cFyVfQwqT
+	 zAQZyj356li3upIimFcQ0jR+kFyh+/OL7WBIAd0WiFv/nKvBPUfRJ4DDaB1qZzkqVK8CZ
+	 4FpJyrRgdyI5zh9KiCqTCibabSOfkWNKUA4CfRVCvR4XdX+jnjzFJPpUd9i9jekx10kn5
+	 SR/5fcZPL/KTayErdtYriVCT3DxSHTHi+Nm89bOZsiisnowibQgO79QXTInuYeyNOxqg+
+	 +je1PS1ALWz+4km2mixHa5fwnAUTPxO2w4LHgh49NpDMqVGX7HerGOh6rvlQhjU5X4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798684210;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798684432;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:
-	 MIME-Version:Content-Transfer-Encoding:Subject:From:To:Cc:Reply-To:
-	 Date:Message-ID;
-	bh=GwOAX7lJWyIPseIrmMHv5VyTkWcslWDBHiM50orAljM=;
-	b=nxjt35Du+JbI8CSXT4vOgy7OQlzNIbgdekXyxtfcGyMsVW/Aj9xv1DHiudtyUr7d/LzK
-	 GUYHDqprAgMIceRKvv+cBvZjp7b6hccPZU+F/pPZRcEPN1mbJgcqAvG3MQfBadG7mPEaL
-	 550aGJky1rVT/JvuS++OraT5cWExR4rg2RoUt8NV5g7VO2j3Qq1xu4HiOZNWQg90TStND
-	 5dNoj4jaO73X0kgExyWklg/0kHjJc7Y28bW0+kWXjs6lKxyYM+RUq38L6gj0th4cJLiZ9
-	 SuxlyY8z/54MST/XDfrmHDydII+LFdmaH9iNuPpCZf9jCa3/88Bk2faY7obmb1J82FA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=pjluYBZcqkkHn7q+oF5iQKu8okaxL28PhaY9AYkMoQM=;
+	b=a4KughzGTTSm7bx0hrcu1QNl75g7kzw2QjVNWjjrmzFD1o2IvbJmLxWGT7x2EDtk93Wr
+	 XzEK78QK/1txMwtySIYa5PofCqMijUOUe9mbCO0uuGqvIiHJFf1CTYkxxJ2ndruPeX5+I
+	 YbgdZoChT8Y4Eav5E6wIANT0k36XullOiAKof0jaacWqyWqDB7XgHkYYMDSfF7v3cDjyK
+	 PxwzSkiGLGvM8vmEG5iuqKjqo2QqaSfJ/5g+iu6i+XreE5YFhYD6BIPxXLLwXIEfqdOas
+	 H4XSeVb8kBEQ37qaOjAHBLyznWjMHjmvYTTvQxiE48QD0wHNsyG1tqtUBYWPJsWNNhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernelci.org;
-	spf=pass smtp.mailfrom=kernelci.org;
-	dkim=pass header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b="M/CpziuY";
-	arc=none smtp.remote-ip=74.125.82.52
-Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qbur1Rtr;
+	arc=none smtp.remote-ip=74.125.229.5
+Received: from mail-dy2-f5.google.com (mail-dy2-f5.google.com [74.125.229.5])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AA43606A683
-	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 02:30:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AA43606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=kernelci.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernelci.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90796606A684
+	for <stable@vger.kernel.org>; Thu, 31 Dec 2026 02:33:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90796606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=M/CpziuY
-Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1bd2ee5cfbdso11954240c88.0
-        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 18:30:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qbur1Rtr
+Received: by mail-dy2-f5.google.com with SMTP id 5a478bee46e88-38ab487eddaso2382807eec.1
+        for <stable@vger.kernel.org>; Wed, 30 Dec 2026 18:33:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernelci.org; s=google; t=1798684210; x=1799289010; darn=vger.kernel.org;
-        h=message-id:date:reply-to:cc:to:from:subject
-         :content-transfer-encoding:mime-version:content-type:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=GwOAX7lJWyIPseIrmMHv5VyTkWcslWDBHiM50orAljM=;
-        b=M/CpziuYk5uAZg4XwgmVlMdrAi3T/yH6ywhUa+FafisxMcKqD/b8i8neEz26KaG/C6
-         uCXPPN5bA7TH7oP8Tcp8dYsjiIQSNWw9wu3Z1Zj/EfsBoGrKpiKr1FQcjpGzuDOWSlyu
-         gyWYV6nSyn57A32alQ18BFjAs2U5RLgPFV4RLB/xcE20iWChuG+/cd7Zg7xLMqTz/1ow
-         2oIUT6mTcrieJdVPQnamLJkJSCx+exVrDY0+nmpsQfNl1iNpBD7wVbXzhCucTNI0AlZL
-         WQhPTturVu7SClzITeVOjYUGeEETCnr1b1NfpcP4Qf88iToUADEUlkexoKxVY+/fkPAh
-         CTaQ==
+        d=gmail.com; s=20260707; t=1798684431; x=1799289231; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=pjluYBZcqkkHn7q+oF5iQKu8okaxL28PhaY9AYkMoQM=;
+        b=Qbur1Rtrr3d8ulCs2DWJH1CLWnHGbRWHQ3X6I0DK80p2aU1J8hkchrbDc0x0aYlolY
+         vE5+h60/dpgFiqvEvegmh9ErHc1gx9mndY4x8CGWesVnn4mwu/cTU0LiIVc9kwsGGmfX
+         tLUCTt4xufRBvC0/Q2P68Z+8+YmNvLlsW9uHEygL+mWRJwqOMedBgEWuydAHfVP9A+jr
+         xrZgp1oHv5epwxh57LZvGQZB3bTHHHTKf22mpjwaSVO6aZ3Wp29pqZLPbvHNNdGwlQ8d
+         TxRStjZyq0cP3zinKRNDPZZQXQyF2ESmi0b1WQH989QwIu+NuTBc/LL11gklMqgQpelL
+         HmBg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798684210; x=1799289010;
-        h=message-id:date:reply-to:cc:to:from:subject
-         :content-transfer-encoding:mime-version:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=GwOAX7lJWyIPseIrmMHv5VyTkWcslWDBHiM50orAljM=;
-        b=Us+uXOO2SbkepBPcKbtdFGwiq1OD4NpRnm9nsXiUAK0A6fIAs5/hNY77+69hoaqkbQ
-         7l0HNiaZY8id/znoInd7jeFRTdbji71LPyuvLF5E5yS4VuEPKEbHbFRxhqF7B1kg8JBj
-         l2Yk1OHKoSw7EJ2KDhp4552QLS5R6UXEbMe/cDKZSu+cNBM/WEwt8P8YkcC1wD0SPYak
-         r1joqW8R2iTm9EFZ6qym7TSV7BMXy5sLnBHXyOdnk/ZhBwyx1Al1ScDQkcnRK+IgzZWB
-         tj2tCb6aytzmymIQ+T+8104Cp0aTyKsGjiFWrtOmhiw9Gugwu+Pz4ZFAdv2WLAMJH1ds
-         BMOQ==
-X-Gm-Message-State: AB4q+uHIGdNpSnL8K3yYcxGx7QVILNQQ31K8L3h576mkqxRiLbIvtoH7
-	fU1HZusCKISwCeSLfrahzAbNusEciM2N9jCnjBi4fajP09GFRh5rjsNyF6Z1TPq36J44uBvEt+u
-	0Q7tX
-X-Gm-Gg: AZFdTZeRwlPGoPS7U3bdEw/BF4bNhGNfvU/0YdevYZzIusIduDJx0pn62mLliwGoNQk
-	Ia1YDtDZTMoc5p4A/pDGoTbYel4fvL/MNYqGMtm+/5sIHw0ZXdphByiNycpmaNtmxzpfV0Rvndk
-	BfDxqrWH3M98FGMzpOLGFgaWL3lXo0yL/vdsD1hq0SdLWjUrla4saiVxsVWkwD0AqVSSSO8fjck
-	Eog9Ibevrd7zbbacL0jIeLyjlj/z2kTNITr/dDgu8SvDIdizSJrrUEQ/FM7SYzY6up4SklDjVbh
-	AgGSvo6OvAGM/sv6gNgG2NfKfnxXWkQGtTfJa46Wp3gNkJZbfTvw41zeFmFpJYWJ0lRvwi2TEwH
-	d31zQzAJ14ZzmLukY8RAEJtZ0g55dlRiugYI8xzIqDWePEC0Qg78kYtuGot5E2URVQJP+W5AnCc
-	MJyQFhMGsaCQlfFph08CR07tH+PcfUiXHAMJdFGuOoZHWTOS108OKI+FoAj1DAhRSmsv14JOO6e
-	mpWqk1tgaR6RURPJJqEbn2KR0oVBS5XsplZI2iCjIWceejX2+beDzj7lInsGGXQX3J8lhiXVTRp
-	VRnIVZDsLHSntvD5/0qbhi1CiFJxfiTBYbFudi4LHDdKeD2jl3DqAqc9lR91j4A+
-X-Received: by 2002:a05:7300:1345:b0:38a:c470:1ed7 with SMTP id 5a478bee46e88-38d7240d5e3mr8791328eec.1.1798684209564;
-        Wed, 30 Dec 2026 18:30:09 -0800 (PST)
-Received: from d6824bba8b18 ([20.38.40.137])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d1f6b7ad0sm79410410eec.12.2026.12.30.18.30.08
+        d=1e100.net; s=20260707; t=1798684431; x=1799289231;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pjluYBZcqkkHn7q+oF5iQKu8okaxL28PhaY9AYkMoQM=;
+        b=WI7iE9OARDJd133TuX3jyYw5lcJPN0RFGdGt6AM0jXrSjqLiMfJJeDvXDnAv+os0JF
+         GFWawTsaECXtXO3oNmXS6f9qWxvuswshR66gkkhIHtwRNg6h48S1/yNKGa9FQm7Sx0mR
+         Jcwf2MQZQp9Jf2w5XqWUGYm1yaWmQnpcIDxDLlgSNh58fADxOg0v/X0sInQbLEUtr8gt
+         73vejDMrNXF4pAn/NmPgYGM7amjYTNlnflC9OvEA5BeB9kR4QxiAh7eyMQ8L4hdkSrUu
+         fEUYNY4xeKjOseaR3kHIetG84KX3m73EJShLpPbR9bJAVeazBKNwcT2ve7a+zPaKj4ZD
+         l7Mg==
+X-Forwarded-Encrypted: i=1; AL+hErEEMmt5S0jjwsWk/6H007bpSA4yogzrvIGVnSRg7/qLd0u6agPmJV/RUlwdQnkHVEuO+djk0KM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHofz03NveuCKaRwU11qy6ouv2qR4ftWLkMSPlmxC7jpsrPFA6v
+	aVZmqDvoj45R1VMO4KgqPsu6+dnaHwAhslzF5t7jkCR0MnT6KZG7dZIj
+X-Gm-Gg: AZFdTZdfdgkzvbPoBOifiIuNm1FXF1pZL9vCIU3AM4zcz8xnkNdYQkWgzXFTOAfcF3C
+	tKzc2EzD79U4ys2UWaFWQq6+ffiwW9x3gcmTg++zWdHWPchBcirLCukgfqwp3ANvN4VAMlDPXMp
+	ydre8T70QHKM6sjIY75k809q+GATQrfmYUJSfvvPUVTClQ8mB4MJ94VwkklDkl01/pZJ0PY3l3t
+	prMse4CgEgvNGf3haBYK7nsPwPNzf+HV/5D9TSS2tJEEBIzOwaliYyLhPSCafeCikAf28K3ssGa
+	tYjujJHuWBn3qQGuW9/u0PDKVASnkNvjYccSt0wanFJ10RsbPCZ9PvwBqqCZg2DMeETimMLzYHA
+	UGhIHY/tL9xCYMiFVuMAUi79CrvfIDpkNDvDgzvYBaJ9R8ZSuoMJuyC/Km4U0jtAwqI92Cfax4v
+	JVRtLjKptMEK7MDNoPTpXCvZHBGJXtyWLWh+ktIUQlD1oxA/kQFdI66ZPZU5PAI7anzaa1w2HTM
+	cSv18oFkWY3bhSloKJFlOqsIX5dkNCywg2uFh92DC+7hMALT04UjWkNs8MS7BAPMEfmMI6tksXf
+	0I7mSj0+lVys7BNSg6dDm8g4bdmrxYx3BV/V4EJKWe+Cyq3GujYixdQwvr2NqPhaB6IFHRRSx+R
+	NGiy7zM96AwAaAKz5xpxC7+8x4sLjHw==
+X-Received: by 2002:a05:7300:7486:b0:386:a8de:2bfc with SMTP id 5a478bee46e88-38b182d1fc9mr39547519eec.6.1798684430488;
+        Wed, 30 Dec 2026 18:33:50 -0800 (PST)
+Received: from localhost.localdomain (c-24-5-74-208.hsd1.ca.comcast.net. [24.5.74.208])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d4f4535c9sm33087491eec.5.2026.12.30.18.33.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 18:30:09 -0800 (PST)
-Content-Type: text/plain; charset="utf-8"
+        Wed, 30 Dec 2026 18:33:50 -0800 (PST)
+From: "R. A. Yin" <ryingp@gmail.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Hui Peng <benquike@gmail.com>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	"R. A. Yin" <ryingp@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH net v2] ppp: pptp: fix out-of-bounds read on short payload_len in pptp_rcv_core()
+Date: Wed, 30 Dec 2026 18:31:45 -0800
+Message-ID: <20261230-pptp-short-payload-v2-1-ryingp@gmail.com>
+X-Mailer: git-send-email 2.46.0.windows.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -90,100 +103,105 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: [STATUS] stable/linux-6.6.y -
- dc1e444b4f6a788a92def580e7e41aa4046745a7
-From: KernelCI bot <bot@kernelci.org>
-To: kernelci-results@groups.io
+
+From: Hui Peng <benquike@gmail.com>
+
+payload_len is the payload size that the sender wrote in the packet.
+pptp_rcv_core() pulls headersize + payload_len bytes into the linear
+data, and then looks at the payload without checking that it is long
+enough:
+
+ - If the sequence number is old, it reads payload[0] to payload[4], to
+   let LCP echo packets through.
+ - If the packet is accepted, it reads payload[0] and payload[1], and
+   removes them if they are the PPP address and control fields.
+
+If payload_len is smaller than that, the bytes were never pulled.  The
+code then reads whatever is in the buffer after the linear data.
+
+The second case can also panic.  If the stale bytes look like the address
+and control fields, the code calls skb_pull(skb, 2).  The skb->len < 3
+check before it does not help: skb->len also counts data in fragments,
+while skb_pull() can only remove linear data and otherwise hits the BUG()
+in __skb_pull().  This can be triggered from another machine:
+
+  kernel BUG at ./include/linux/skbuff.h:2840!
+  RIP: 0010:skb_pull+0x32/0x40
+  Call Trace:
+   pptp_rcv_core
+   __sk_receive_skb
+   gre_rcv
+   ip_protocol_deliver_rcu
+
+Do the first test only if payload_len is at least 5, and the second only
+if it is at least 2.  The bytes are then known to be linear, both for
+reading and for skb_pull().  A shorter payload cannot contain what the
+tests look for.  Do not drop it, because a single byte can be a valid
+frame with a compressed protocol field.
+
+Check payload_len and not skb->len, because only payload_len bytes of the
+payload are known to be linear.
+
+The panic was found by an AI code review (Claude), which also prepared
+this version of the patch.  It was triggered on an unmodified v7.4
+kernel, in User Mode Linux with a tap device and between QEMU machines
+(e1000, e1000e, virtio-net and pcnet32; not on real hardware).  With the
+patch the reproducers no longer have any effect (checked with the tap
+device, e1000 and e1000e), and 24 test packets (IP and LCP, with and
+without ack, compressed protocol field, fragments, old sequence numbers)
+are delivered to PPP exactly as before.  pptp.c is the same in v7.4 and in
+current mainline (f69035c81d74).  The selftests were not run; none of
+them covers PPTP.
+
+Fixes: 00959ade36ac ("PPTP: PPP over IPv4 (Point-to-Point Tunneling Protocol)")
 Cc: stable@vger.kernel.org
-Reply-To: kernelci@lists.linux.dev
-Date: Thu, 31 Dec 2026 02:30:08 -0000
-Message-ID: <179868420870.503045.4528826142834630381@d6824bba8b18>
+Assisted-by: LLM
+Signed-off-by: Hui Peng <benquike@gmail.com>
+[R. A. Yin: keep one-byte payloads, rewrite the changelog, test]
+Signed-off-by: R. A. Yin <ryingp@gmail.com>
+---
+v2:
+  - do not drop one-byte payloads, a compressed protocol field alone is a
+    valid frame (Sashiko review of v1)
+  - check payload_len >= 2 at the address/control test instead
+  - describe the panic, add Cc: stable
+v1: https://lore.kernel.org/netdev/20260919212856.3241262-1-benquike@gmail.com/
 
+Sent with Hui's agreement. Hui is still the author.
 
+I will send the reproducer to the maintainers privately.
 
-Hello,
+ drivers/net/ppp/pptp.c | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-Status summary for stable/linux-6.6.y
+diff --git a/drivers/net/ppp/pptp.c b/drivers/net/ppp/pptp.c
+index a797a0606f6b..7aca03ef737a 100644
+--- a/drivers/net/ppp/pptp.c
++++ b/drivers/net/ppp/pptp.c
+@@ -317,16 +317,19 @@ static int pptp_rcv_core(struct sock *sk, struct sk_buff *skb)
+ 	payload = skb->data + headersize;
+ 	/* check for expected sequence number */
+ 	if (seq < opt->seq_recv + 1 || WRAPPED(opt->seq_recv, seq)) {
+-		if ((payload[0] == PPP_ALLSTATIONS) && (payload[1] == PPP_UI) &&
+-				(PPP_PROTOCOL(payload) == PPP_LCP) &&
+-				((payload[4] == PPP_LCP_ECHOREQ) || (payload[4] == PPP_LCP_ECHOREP)))
++		if (payload_len >= 5 &&
++		    payload[0] == PPP_ALLSTATIONS && payload[1] == PPP_UI &&
++		    PPP_PROTOCOL(payload) == PPP_LCP &&
++		    (payload[4] == PPP_LCP_ECHOREQ ||
++		     payload[4] == PPP_LCP_ECHOREP))
+ 			goto allow_packet;
+ 	} else {
+ 		opt->seq_recv = seq;
+ allow_packet:
+ 		skb_pull(skb, headersize);
+ 
+-		if (payload[0] == PPP_ALLSTATIONS && payload[1] == PPP_UI) {
++		if (payload_len >= 2 &&
++		    payload[0] == PPP_ALLSTATIONS && payload[1] == PPP_UI) {
+ 			/* chop off address/control */
+ 			if (skb->len < 3)
+ 				goto drop;
+-- 
+2.34.1
 
-Dashboard:
-https://d.kernelci.org/c/stable/linux-6.6.y/dc1e444b4f6a788a92def580e7e41aa4046745a7/
-
-giturl: https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git
-branch: linux-6.6.y
-commit hash: dc1e444b4f6a788a92def580e7e41aa4046745a7
-origin: maestro
-test start time: 2026-12-30 13:25:40.597000+00:00
-
-Builds:	   51 ✅    6 ❌    0 ⚠️
-Boots: 	   76 ✅    0 ❌    0 ⚠️
-Tests: 	11542 ✅  745 ❌ 2568 ⚠️
-
-### POSSIBLE REGRESSIONS
-    
-Hardware: bcm2711-rpi-4-b
-  > Config: defconfig+netdev+nfs-root-boot+ltp+crypto+ima
-    - Architecture/compiler: arm64/gcc-15
-      - ltp.msgstress01
-      last run: https://d.kernelci.org/test/maestro:6b356dafa12a50a48fde5eb4
-      history:  > ✅  > ❌  
-            
-      - ltp.shmctl05
-      last run: https://d.kernelci.org/test/maestro:6b356dafa12a50a48fde5dfc
-      history:  > ✅  > ❌  
-            
-      - ltp.shmget03
-      last run: https://d.kernelci.org/test/maestro:6b356dafa12a50a48fde5dfb
-      history:  > ✅  > ❌  
-            
-Hardware: qemu-arm64
-  > Config: defconfig+netdev+nfs-root-boot+ltp+crypto+ima
-    - Architecture/compiler: arm64/gcc-16
-      - ltp
-      last run: https://d.kernelci.org/test/maestro:6b353236a12a50a48fddcbd1
-      history:  > ✅  > ✅  > ✅  > ✅  > ❌  
-            
-
-
-### FIXED REGRESSIONS
-
-  No fixed regressions observed.
-
-
-### UNSTABLE TESTS
-    
-Hardware: bcm2711-rpi-4-b
-  > Config: defconfig+netdev+nfs-root-boot+ltp+crypto+ima
-    - Architecture/compiler: arm64/gcc-15
-      - ltp
-      last run: https://d.kernelci.org/test/maestro:6b351a5aa12a50a48fdd7e23
-      history:  > ✅  > ✅  > ❌  > ✅  > ❌  
-            
-      - ltp.AD002
-      last run: https://d.kernelci.org/test/maestro:6b3531bba12a50a48fddc611
-      history:  > ⚠️  > ✅  
-            
-      - ltp.AD004
-      last run: https://d.kernelci.org/test/maestro:6b3531bba12a50a48fddc60f
-      history:  > ⚠️  > ✅  
-            
-      - ltp.AD006
-      last run: https://d.kernelci.org/test/maestro:6b3531bba12a50a48fddc60d
-      history:  > ⚠️  > ✅  
-            
-      - ltp.AD008
-      last run: https://d.kernelci.org/test/maestro:6b3531bba12a50a48fddc60b
-      history:  > ⚠️  > ✅  
-            
-
-
-
-This branch has 1 pre-existing build issues. See details in the dashboard.
-
-Sent every day if there were changes in the past 24 hours.
-Legend: ✅ PASS   ❌ FAIL  ⚠️ INCONCLUSIVE
-
---
-This is an experimental report format. Please send feedback in!
-Talk to us at kernelci@lists.linux.dev
-
-Made with love by the KernelCI team - https://kernelci.org
