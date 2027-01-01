@@ -1,59 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798843137;
-	b=vZfOeJv44tUIzBckZnUR/5ftV2gOlro2VnsA0v6Dr0WLT1cxU8pk7BRFUkLgnKHS3wyM
-	 /Rda9s3OxOYy9pW2znXmozmBu8Cb5QhAsEgfOO/uY87m2O5L88+dBv5TuXHKQPJYp0eqO
-	 K0i+ldHmmYY3XC1IhJyyo3o1tc2SC/r22RUFARVMK/sER+sdhY5GYdokQU/JAoZejEp2A
-	 BeMQUxOtoX0ALSVukJqwwvQ+jz25IWzEheIUhauk/VOndBtl0DCPHbIigWzcKl9BUefjM
-	 l1YlJqZkhvzp9Fjmm5cfpcGsIwW4fM5ZI8V0yExObEg5pTsDmFLsD/W6y23gcLjk4Mw==
+	t=1798843224;
+	b=vuOJqniU1Eu2asg1Sjn1Na0dO82zJVtMoyKvRkEc7XFvByU4yd33YID7g2QXtNoXWvFl
+	 rtZNr9LlLIVIHkMPod5FIHRWFlj72WpFx9gTnNFTONSQbh19QutXb0UvbMfOoR2/eD3Z4
+	 Sm4sruYQ6ceu4x8yIiMmXmLdAuFqdmFOpi4Y/Jvbkr7BLyrInJCIgdf7Q3iO/08Sh8R/N
+	 +VZ4XbGLpkeQ56pk56R2mGEOAC39aGKQ+uuUyeBivJawbV4fwtzQYhFLXG6eBlH2nYQK4
+	 2Ll3pG6+F3oKd2tLTIxSadTflbB4uKbbM229Xu+7zu21lU14eGCyRMLJoXcZLqEoI2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798843137;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798843224;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=D1XrYwWTuehAuEbNeD/ClT3wPUbrvr403J/PKYUzrQg=;
-	b=c3vFbmYyRtOhJxAOoUUGhlQLkn0D0qU2CGx1d0g7wgVSonifvtNx3IxWOb7Ji9fH9e8V
-	 HLUqclEmRXOHr4uCGgLvZY7+3lrM/kc0zmB4FHaEn49eJlkWz5G2dWtZ9AFigUX+rM9OT
-	 0cFM1LItTvE60zu1h1jbMwFivECzFdZNHEJN2ZjU9k/lshs6BBMCiTfl6MCLGWZ+V4W/o
-	 xq5ympiEhqQPa+4ic4foQeEhU8fjpLKZr2I0R7r9LQbYB8Cr5euLs8mgL66AC6YRslhne
-	 Sx5BZkUhzzYvXlbks/t5TRWS8/vSu3iBNHOMKjFtfrQn/1r3i1MJVtB2affVEjeloaA==
+	bh=wX7hfD3SqR/p6DmfdDrd5gpM7jkGiZoSwxrknQPT8G4=;
+	b=V0/JdHSX4u37YallpXHrwxpUu5A71yzlshrWVmwusRDoNjcNEWDnYOZEjI0CorYFDdtE
+	 FPapsZiFV+c2RhOC2EIBAwU+/+BLwfgPqqBmSGg8fCUEdOGmYil95nv/nBfQ1t6ce46CG
+	 zFz6tPnOZlkpiMzLEPAVg4xXfVd0VDGUe9ivqydHm9kwRXxBNUfJRVqVBzM3uGiGgfJ0C
+	 Pu//LpDsNKyFjXLxTlGqLEIs+qLplChWeAYwIzb50zpthELY5RdTRK9hqVGKqFiQ0BLDZ
+	 BqB270lrqoLREGDkSwSDybJCNJFIYwHt0xNdR4NFALPfjJrbabZ8O+Qd4CxCsOaj+Hg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W30kOe36;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bg4Smffc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E8AB606A31F;
-	Fri,  1 Jan 2027 22:38:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFA02606A31F;
+	Fri,  1 Jan 2027 22:40:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W30kOe36
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C8201F000C4;
-	Fri,  1 Jan 2027 22:38:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bg4Smffc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53FE41F000C4;
+	Fri,  1 Jan 2027 22:40:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798843137;
-	bh=D1XrYwWTuehAuEbNeD/ClT3wPUbrvr403J/PKYUzrQg=;
+	s=k20260515; t=1798843224;
+	bh=wX7hfD3SqR/p6DmfdDrd5gpM7jkGiZoSwxrknQPT8G4=;
 	h=From:To:Cc:Subject:Date;
-	b=W30kOe36S4YotURfpHTK8c5L0Yo0N7HKbdCCjflw3V5Q87wYcjC32qeG1H+NQupKt
-	 8j5Kl1cu8ltlRGq1qtHUBAI4BCa5bt1b45rgTkbkoWkxSo2cVPdFwp0+PkwuvZ8EQ3
-	 BaBHq0PFJbK4AY1uwC3iyFG+joEknAJNM+aSxArl+IY2kbfxo9eGGZ6B3pTVi9SB92
-	 EUZ8oAsPlxDW2wpxDCCkk2YTwnAE6KpKLpZdAyL1u2uWPy3my7W1Nyo2L3b7+VLIpA
-	 FbQ0xqITT2rRxza5EoHSU7KljJ/90C8CjHAkiWDx42iSGt6qLk4u0VOZukJbJMNKKC
-	 Go3ddC0/evO6w==
+	b=bg4SmffcgomhwOz6YyFzQX7PeiTVSiRVHMv+XkVVYcUnQAyAbuXVzo1DsFo5NLnt1
+	 S88kNMe4xMsKIdxjln1W+FnOJ8TW/lZhsKp3XBaM6wPqZ7TknxJo3KtrGeBxKc/YCB
+	 SmqhZ26CL5/PymXa/4LVn8Gx8K4VR/mlaWue6oPyTX3psMz+apcc95tnczIv9tNLng
+	 lbbUQfk1KD3ccit1/nGP8YmUzaAisfV3Os9TiVuUgqJzOHfcyyQvsJ/1Ba6EgyFRLs
+	 WbXRjdyZDTFlJOg0Fvk9+gvnsnEjmGQmWvtFJINkh2zBOxwRl3df5BeVNYNlXFQyQI
+	 6yzZI9M+vFyBg==
 From: Sasha Levin <sashal@kernel.org>
-To: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
-Cc: linux-pwm@vger.kernel.org,
-	linux-gpio@vger.kernel.org,
+To: Nathan Chancellor <nathan@kernel.org>,
+	Nicolas Schier <nsc@kernel.org>
+Cc: =?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <linux@weissschuh.net>,
+	Petr Pavlu <petr.pavlu@suse.com>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	linux-kbuild@vger.kernel.org,
+	bpf@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Vincent Whitchurch <vincent.whitchurch@axis.com>,
-	Stefan Wahren <wahrenst@gmx.net>,
-	Andy Shevchenko <andy@kernel.org>,
-	Sean Young <sean@mess.org>,
+	Sasha Levin <sashal@kernel.org>,
 	stable@vger.kernel.org
-Subject: [PATCH v2] pwm: gpio: Set the GPIO direction in .request(), not in .apply()
-Date: Fri,  1 Jan 2027 17:38:55 -0500
-Message-ID: <20270101223855.800667-1-sashal@kernel.org>
+Subject: [PATCH v3 1/3] kbuild: Regenerate module BTF when the link command changes
+Date: Fri,  1 Jan 2027 17:40:20 -0500
+Message-ID: <20270101224022.804008-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -66,141 +68,80 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-pwm_gpio_apply() calls gpiod_direction_output(), which can sleep:
-gpiolib also sets the drive mode of the pin, and that takes mutexes in
-the pin control core if the GPIO chip uses gpiochip_generic_config().
-But the PWM chip is marked as atomic, so the PWM core calls .apply()
-with a spinlock held, and pwm-ir-tx calls it from a hrtimer. Enabling
-the PWM through sysfs on pinctrl-bcm2835 (QEMU's Raspberry Pi 3) gives
+A module is relinked when one of its prerequisites is newer or when the
+link command has changed. BTF generation follows the link, but it only
+looks for newer prerequisites. A relink that happens just because the
+command changed leaves the module without its .BTF section:
 
-  BUG: sleeping function called from invalid context at kernel/locking/mutex.c:623
-  in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 1, name: init
-  [...]
-  Call trace:
-   [...]
-   __mutex_lock+0x5c/0xc20
-   mutex_lock_nested+0x20/0x28
-   pinctrl_get_device_gpio_range+0x38/0xe8
-   pinctrl_gpio_set_config+0x30/0xa8
-   gpiochip_generic_config+0x20/0x30
-   gpio_do_set_config+0xe4/0x170
-   gpiod_direction_output_nonotify+0x64/0x1c4
-   gpiod_direction_output+0x2c/0x74
-   pwm_gpio_apply+0x74/0x1a8
-   __pwm_apply+0x130/0x2ec
-   pwm_apply_might_sleep+0x48/0x84
-   enable_store+0x80/0xb4
-   [...]
+  $ make V=2 modules
+  $ make V=2 modules LDFLAGS_MODULE=--no-warn-rwx-segments
+    LD [M]  lib/tests/lineinfo_kunit_test.ko - due to command line change
 
-If the mutex is contended, the task schedules with the spinlock held,
-which can hang the machine.
+An external module loses .BTF and .BTF.base in the same way, also when
+a configuration option changes nothing but the link command. The build
+does not report this, and the module then loads without its BTF.
 
-Set the direction in .request(), which may sleep, and only set the value
-in .apply(). The probe function already refuses GPIO chips that are
-marked as sleeping, so the PWM chip can stay atomic.
+Run both steps from one rule with if_changed_rule, so that the BTF is
+generated whenever the module is linked. An unchanged rebuild still runs
+neither step, and a newer vmlinux still regenerates the BTF of in-tree
+modules.
 
-The pin now becomes an output at the request, and an error fails the
-request, not the enable. The polarity isn't known yet, so the pin is
-set to the level that is read, or to logical 0 if it can't be read,
-until the first state change (with pwm-ir-tx, the first transmission).
-
-Found while analysing a report from slockdep, a static lock-order checker.
-
-Fixes: 7f61257cd6e1 ("pwm: Add GPIO PWM driver")
+Fixes: 5f9ae91f7c0d ("kbuild: Build kernel module BTFs if BTF is enabled and pahole supports it")
 Cc: stable@vger.kernel.org
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
+v3: Run the link and the BTF step from rule_ld_ko_o through if_changed_rule
+    instead of calling if-changed-cond in the recipe, as the Sashiko review
+    of v1 and v2 suggested.
+v2: no change
+    https://lore.kernel.org/all/20261231143605.2207987-1-sashal@kernel.org/
+v1: https://lore.kernel.org/all/20261227010906.3143020-1-sashal@kernel.org/
 
-Changes since v1:
-- The chip stays atomic, so that pwm-ir-tx keeps driving it from its
-  hrtimer. The direction is now set in .request(), as discussed with
-  Sean Young.
-- New subject.
+ scripts/Makefile.modfinal | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-v1: https://lore.kernel.org/all/20261228181942.662708-1-sashal@kernel.org/
-
-Notes:
-- There is no .free(), because the PWM may keep running after pwm_put(),
-  as before. That is also why .request() sets the direction only once.
-- Open-drain and open-source pins can still sleep in .apply() and in the
-  timer, as before: gpiolib switches their direction to set the value,
-  and some GPIO chips sleep there.
-- Tested in VMs only: on QEMU's Raspberry Pi 3, and on x86 with a test
-  module that plays the GPIO and pin controller.
-
- drivers/pwm/pwm-gpio.c | 35 ++++++++++++++++++++++++++++++++---
- 1 file changed, 32 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/pwm/pwm-gpio.c b/drivers/pwm/pwm-gpio.c
-index cffdbcdd6bcc9..de55ec35960f9 100644
---- a/drivers/pwm/pwm-gpio.c
-+++ b/drivers/pwm/pwm-gpio.c
-@@ -26,6 +26,7 @@
- struct pwm_gpio {
- 	struct hrtimer gpio_timer;
- 	struct gpio_desc *gpio;
-+	bool is_output;
- 	struct pwm_state state;
- 	struct pwm_state next_state;
+diff --git a/scripts/Makefile.modfinal b/scripts/Makefile.modfinal
+index 458b56620ce70..1cea573700b31 100644
+--- a/scripts/Makefile.modfinal
++++ b/scripts/Makefile.modfinal
+@@ -66,6 +66,7 @@ quiet_cmd_ld_ko_o = LD [M]  $@
+ 		$(KBUILD_LDFLAGS_MODULE) $(LDFLAGS_MODULE)		\
+ 		-T $(objtree)/scripts/module.lds -o $@ $(filter %.o, $^)
  
-@@ -97,6 +98,33 @@ static enum hrtimer_restart pwm_gpio_timer(struct hrtimer *gpio_timer)
- 	return next_toggle ? HRTIMER_RESTART : HRTIMER_NORESTART;
- }
++ifdef CONFIG_DEBUG_INFO_BTF_MODULES
+ quiet_cmd_btf_ko = BTF [M] $@
+       cmd_btf_ko = 							\
+ 	if [ ! -f $(objtree)/vmlinux ]; then				\
+@@ -73,6 +74,7 @@ quiet_cmd_btf_ko = BTF [M] $@
+ 	else	\
+ 		$(CONFIG_SHELL) $(srctree)/scripts/gen-btf.sh --btf_base $(objtree)/vmlinux $@; \
+ 	fi;
++endif
  
-+static int pwm_gpio_request(struct pwm_chip *chip, struct pwm_device *pwm)
-+{
-+	struct pwm_gpio *gpwm = pwmchip_get_drvdata(chip);
-+	int level, ret;
-+
-+	/* The PWM may still be running if it is requested again. */
-+	if (gpwm->is_output)
-+		return 0;
-+
-+	/*
-+	 * Setting the direction can sleep, so it can't be done in .apply().
-+	 * The polarity isn't known yet: keep the level that is read, or use 0
-+	 * if it can't be read.
-+	 */
-+	level = gpiod_get_value(gpwm->gpio);
-+	if (level < 0)
-+		level = 0;
-+
-+	ret = gpiod_direction_output(gpwm->gpio, level);
-+	if (ret)
-+		return ret;
-+
-+	gpwm->is_output = true;
-+
-+	return 0;
-+}
-+
- static int pwm_gpio_apply(struct pwm_chip *chip, struct pwm_device *pwm,
- 			  const struct pwm_state *state)
- {
-@@ -116,10 +144,10 @@ static int pwm_gpio_apply(struct pwm_chip *chip, struct pwm_device *pwm,
- 		int ret;
+ # Fold the table generation into the link command rather than running it as a
+ # separate $(newer-prereqs) step: if_changed also relinks when only the command
+@@ -116,12 +118,15 @@ lineinfo_ldflags_last = $(filter --be8 --build-id --build-id=%,		\
+ 	rm -f $@.lineinfo_pre $@.lineinfo.o
+ endif
  
- 		/*
--		 * This just enables the output, but pwm_gpio_toggle()
--		 * really starts the duty cycle.
-+		 * This just sets the inactive level and catches errors,
-+		 * pwm_gpio_toggle() really starts the duty cycle.
- 		 */
--		ret = gpiod_direction_output(gpwm->gpio, invert);
-+		ret = gpiod_set_value(gpwm->gpio, invert);
- 		if (ret)
- 			return ret;
- 	}
-@@ -166,6 +194,7 @@ static int pwm_gpio_get_state(struct pwm_chip *chip, struct pwm_device *pwm,
- }
++# A module that is linked again has lost its BTF
++define rule_ld_ko_o
++	$(call cmd_and_savecmd,ld_ko_o)
++	$(call cmd,btf_ko)
++endef
++
+ # Re-generate module BTFs if either module's .ko or vmlinux changed
+ %.ko: %.o %.mod.o .module-common.o $(objtree)/scripts/module.lds $(and $(CONFIG_DEBUG_INFO_BTF_MODULES),$(KBUILD_BUILTIN),$(objtree)/vmlinux) $(and $(CONFIG_KALLSYMS_LINEINFO_MODULES),$(objtree)/scripts/gen_lineinfo $(srctree)/scripts/gen-mod-lineinfo.sh) FORCE
+-	+$(call if_changed,ld_ko_o)
+-ifdef CONFIG_DEBUG_INFO_BTF_MODULES
+-	+$(if $(newer-prereqs),$(call cmd,btf_ko))
+-endif
++	+$(call if_changed_rule,ld_ko_o)
+ 	+$(call cmd,check_tracepoint)
  
- static const struct pwm_ops pwm_gpio_ops = {
-+	.request = pwm_gpio_request,
- 	.apply = pwm_gpio_apply,
- 	.get_state = pwm_gpio_get_state,
- };
+ ifdef modfinal-first
 
-base-commit: b25e4944ccb8445706bfbf5163f8166a51a3fb95
+base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
 -- 
 2.53.0
 
