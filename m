@@ -1,79 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798799078;
-	b=cvhijOmV7lZPsCw4HSm7t9baaHqosoTmLiLW0XG+DPRXgYpooVoLK8uZ/VaZopNg5Gy2
-	 ljtGOzFezeMZovnwy2bWcyzmcQ3Trq2PDxT1UluoBDpQ/Do2oGIYc4yxHZZqrytBof9tt
-	 55XQTBgpuJulVqJHsi6TIhQKcBAXfXINd8XzhcOQW/d6rsJxq2CnJDieQ1+IqaQbCPfLW
-	 Icx3LFt56Q7uE6Vug9nuVoS7uxVOggYbgoXHZnbsZHQy8OXVE8Zg2f/xGVoYS3H5Lyu3C
-	 zsrf+8Ccxv7vJztobD2rGMbhqpbwa6lR66kJYgbCRxf0AaTjKaxIWJ+udZHHnFww+dQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798799078;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=QFMysI8Uz96wzoyfT7FYlBD5RUpa/fx3XCiBqNjG05s=;
-	b=upx10zK2erqrjSp6DzWuVcVSB0hhc0mK782qTu+CAjR6eWza2ORL2fSASAAOOS/UnWKe
-	 64ISnEV/OxrMTnLRHv6XRk6VrW4mrKSqZWTePactW1GhoVS1oCSwA/waLE9wjPIAR0Yrw
-	 +nDU8lkCPO3wIcvHamVUyWPmjdLq58dqdOiHfy2WzAX/V0f2qiQ8L34qg4cZhJVpdrPTO
-	 m+3HJrlzA4qtYk+ZPHFIyX/yHsn2cQnD8BRfrqtzWJEKTgS0zt5++F1enxH5oS62Xp9J2
-	 A9nr5TMSDWKv9E8E07YwzfPieDqWYA2UeoyT1pobQmo3XyazTS1jujMnxeusTpDdlbA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XtQTmSfU;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0825606A31F;
-	Fri,  1 Jan 2027 10:24:38 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XtQTmSfU
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798799078;
-	b=ZivIWwPe77kmgmEqyrVkrL7RhZrXqfu5XpFY/RNSZpuYz61+t7jkshpnH8nNBhUV2WiA
-	 oOt+Ikv4D+JjgATSQyTKYOW3mqYORnCu0GOnkrg4xJF3DvQdBBFLs+21o5T9xtRYbH0Pj
-	 SkClZ9xipHjR3YlitCGI94XPrky50J+UdBs3hgMpeySYViq3Cm0MSwtxtV49hes11kF64
-	 Q3qR48pfI9Rb9pwgqtvUt44UH9k/l+AyNDFzTTZbwbMuXhoTPB5i8Ny38FvVXfDBGGWim
-	 dExmwhOrVQfCDmdaUuT/r42s8Hrr8ctWOfnmaoxacd8eNDPEJ2C8x5RwzFiaLxPPpAQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798799078;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=QFMysI8Uz96wzoyfT7FYlBD5RUpa/fx3XCiBqNjG05s=;
-	b=2jKfVJ0ZH6Z7VjyuvwecL529iFHc1QJgPdJs6VkJedG6FZl8+aMdwEPYrH7gvSj6WQEU
-	 9hFxYbo9xVVlRvjVQE7WarKy0KZOcIZVnbPPpOmiRB1B/RK9HYEvKXokEnjEczAv4PG6S
-	 ajegWchPIaWqpP0GjMhDN/0MNpPrcGqp4HBKHKfLCpN6l7X4vFkHF4SgRaMWH6niNTbN8
-	 M/MOe7B4TC8RYMmZyQO19iiMbMvRnrafN43F3UBnPHwK2NmbjLhhPs7eAa7v8/JJCWVeh
-	 MCRaPdCDD5iHahZgEi6XEniE2rHSr+ya8FdCGqt7EaA99ZUBtk5eTGg7qHx8Vd0PJWA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798799472;
+	b=kCO9srZOq1dUAdCNCCIfLouV5rp38nTAz0bxpmZFcBZmZWtQmeldexijySCAXavsIb27
+	 R0yJYRjQm4WmxiGADwhzGNr8XR4uMCWysqHtlA2ezVNiLgHB2CUYsYvlpuTOvNnJUryA+
+	 LYfmI0Ezo6hQeHK9VmUprHZkYccItxouR6H/J3UiWGTqwjVQ4EUhXBM9wzuca+SnG/ZP9
+	 CXaQKadZAIK59vHaoILWL4nx6Aa+BHDgQORsMklJW7RuK9nrI4y+Teo8Giox1mqDpCUmn
+	 I6QteZoo87tqJ8ah6gyayubWZZnCp9DhvraVcBDJhDS25jjaerlEIsSZAxrbbqUTikA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798799472;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=9ZhfX9ZKWngiDTWuSPzTWRq2NcvvXgfn1t/3fZ35vjE=;
+	b=eh4bb0pgd+pWhmNEx9tjxvJc3M9UOSJCDg+cfknif0p3UkpvfiaA6VTo7v+2+RKAqVZb
+	 g6vgJEDFrAdX8S/HInxi/qIP2w3F6khjNTBegEaa1TFVYJBV75/rKzzA/B83tE3cEqoCA
+	 WfGjJvIAL9A7lIQ6NukxsA2SIHU0l9fgl5/NIL1rPq6BshLQ0+GGRr/efwY/2mtrxnqnh
+	 rXCmSNL5wj3IC+M7O3L949WFnL8tNg/1MS6IneCaa0m0CQGgP6z0cjm8INgrnKSEghhrk
+	 Zt8Kwc6/OJ+ZpD0PCFK8xP9WmUN22uQkEKePrZES/FPQPhuByEJ89CzHxByKMLcyqFg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=X3mYgQv9;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id AC2571F000C4;
-	Fri,  1 Jan 2027 10:24:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798799078;
-	bh=QFMysI8Uz96wzoyfT7FYlBD5RUpa/fx3XCiBqNjG05s=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=XtQTmSfUq83Hb5y1YT30D4XzIXG7msb52nm++yjjtuKq56rxOgVxYDdlGBSgTCRO0
-	 JsYBN/x5Im/RZoutVIvsP6G3HwHmQFssOPMVr89uvfzf/Mcx5rTYmKStHBtbkdKdZ7
-	 oNMyu71XO6CVVWRjSr64kwlFZD7jnH+wtiqMONgj4Hba3GADvEPpgvmrSastDNDpf4
-	 6PSFyJ39G3tXyLtHbhUrfdhJaWd92rKy+xgd5hfipmq0jOEONt5G88YU8CPJT5Sj97
-	 zn7JXH3jWlUHpVFmDX3DdfZABAE4vgUZfqjQd3cEivAvYN/d5DzxAIUNyy0r6clbNO
-	 za+EOOdyGP+Hg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3CD1255052;
-	Fri,  1 Jan 2027 10:24:37 +0000 (UTC)
-From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
-Date: Fri, 01 Jan 2027 10:24:31 +0000
-Subject: [PATCH net] net: fix drop of forwarded IPv6 TCP GSO packets with
- extension headers
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 369B4606A683
+	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 10:31:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 369B4606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=X3mYgQv9
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=9ZhfX9ZKWngiDTWuSPzTWRq2NcvvXgfn1t/3fZ35vjE=;
+	b=X3mYgQv9dHeSkWOoYNbGiwwCF5sMFY6CBsdjQ5oFJ49LqSOBItRZWjRYoD4deD
+	18rnAKfuie+T8kGvP4BQOJGLCD+/D9dweKLX30i00AiB7kFiV85yRbKRBy1V7drG
+	xkVT8+ArsCZ5lboJQ0+/1ni4SyekW+5hIKwtylRnUs+Tk=
+Received: from [IPV6:2409:8900:1fd7:d05e:a482:c103:eba6:e327] (unknown [])
+	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wDnv1xKgDdrbJQoUA--.12185S2;
+	Fri, 01 Jan 2027 18:30:35 +0800 (CST)
+Message-ID: <7c8bd590-c65f-4edf-8331-237624caf8cc@163.com>
+Date: Fri, 1 Jan 2027 18:30:33 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,139 +54,143 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270101-gso-exthdr-v1-1-0ad6aeec0ce8@jamessawyer.co.uk>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQqDMBQFryJv3UBiCrW9SulC41O/i1jyowji3
- Zu2yxmYOaBMQsWjOpC4icoSC7hLhTC1caSRvjBqW9+ss86MuhjueeqTGZpr6Dy98/aOErwTB9l
- /syciM15/qWs3M+TvBuf5AfgP2KNzAAAA
-X-Change-ID: 20270101-gso-exthdr-f84cb3e31309
-To: "David S. Miller" <davem@davemloft.net>, 
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
- Simon Horman <horms@kernel.org>, Joe Damato <joe@dama.to>
-Cc: netdev@vger.kernel.org, stable@vger.kernel.org, 
- James Sawyer <james@jamessawyer.co.uk>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798799076; l=3997;
- i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
- bh=zJY63SLXhkGtEwm6YnbVAmOx/flDHcyv/wP07f/YLcE=;
- b=QuaAPhlHyM6njrsTxjdZ4iV2RP1gRZftbJ6Cvzpf3aC9k0YP5TL49Uokq7nPnu1/c/q8xmQ0U
- xlVIitOVpvqDaKWUUjK/Xer2XL14BDJotLZkXsi+Fel+1OpFNm0xmqS
-X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
- pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
-X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
- auth_id=1733
-X-Original-From: James Sawyer <james@jamessawyer.co.uk>
-Reply-To: james@jamessawyer.co.uk
-Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v9 10/16] ntfs: restore the runlist when a hole punch
+ cannot be written
+To: ernest.borowski.git@proton.me, Namjae Jeon <linkinjeon@kernel.org>,
+ Hyunchul Lee <hyc.lee@gmail.com>
+Cc: ntfs@lists.linux.dev, stable@vger.kernel.org,
+ Baolin Liu <liubaolin@kylinos.cn>
+References: <20261231-b4-ntfs-compress-fix-v9-0-42fb848c3f49@proton.me>
+ <20261231-b4-ntfs-compress-fix-v9-10-42fb848c3f49@proton.me>
+Content-Language: en-US
+From: liubaolin <liubaolin12138@163.com>
+In-Reply-To: <20261231-b4-ntfs-compress-fix-v9-10-42fb848c3f49@proton.me>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDnv1xKgDdrbJQoUA--.12185S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxGFW3Aw4rJr48GFW8uFyxuFg_yoWrZFWrpa
+	9IvrZxtw1DXws2gr1kKw4jqryS9w4rJ3yDGr1rGw1Fkws8Zw4xtFyUKrsYv3WUtrWUGw1Y
+	qFW7u3y7uF4UZFDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UwyCAUUUUU=
+X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6QvapWs3gEvA0AAA3a
 
-From: James Sawyer <james@jamessawyer.co.uk>
 
-When GRO merges IPv6 TCP packets that have extension headers, and the
-result is forwarded, qdisc_pkt_len_segs_init() can drop it with
-SKB_DROP_REASON_SKB_BAD_GSO.
 
-It expects the transport header to point to the TCP header. But
-ip6_rcv_core() sets it to what follows the IPv6 header, which is the first
-extension header. br_nf_pre_routing_ipv6() does the same for
-bridged packets. The TCP header length is then read from byte 12 of the
-extension header, and if that gives less than 20 bytes, the packet is
-dropped. Packets that GRO didn't merge are not affected.
+在 2027/1/1 01:11, Ernest Borowski via B4 Relay 写道:
+> From: Ernest Borowski <ernest.borowski.git@proton.me>
+> 
+> ntfs_non_resident_attr_punch_hole() punches the range in the in-memory
+> runlist, frees the old runlist and only then writes the mapping pairs.
+> When writing the mapping pairs fails, the runlist keeps the hole while
+> the MFT record still describes the old runs. The caller gets the error,
+> but until the inode is read from disk again the range reads as zeroes.
+> After that, it returns the old data. The same happens when
+> ntfs_write_cb() writes a compression block of zeroes, which it does
+> by punching the block.
+> 
+> Reproducer (fault injection): punch 256 KiB out of a 1 MiB file with
+> fallocate(FALLOC_FL_PUNCH_HOLE | FALLOC_FL_KEEP_SIZE), or overwrite
+> 64 KiB of a compressed file with zeroes, with /proc/thread-self/fail-nth
+> set to 1, 2, 3, ... and the file kept open. Then read it with the page
+> cache dropped and again after a remount. On ntfs-next, the punch has one
+> fault site at each cluster size tested (512 bytes, 4 KiB, 16 KiB and
+> 64 KiB) where the first read gives zeroes and the second the old data.
+> The compressed write has one such site with 4 KiB clusters. With
+> 512-byte clusters, where it covers eight compression blocks,
+> 8 of its 41 fault sites leave the file different in memory and on disk.
+> 
+> Use ntfs_attr_replace_clusters() from the previous patch. It keeps
+> the old runlist while writing the new mapping pairs, and frees
+> the clusters of the range only after that succeeds. If writing the new
+> mapping pairs fails, it puts the old runlist back and rewrites
+> its mapping pairs. If freeing the clusters fails after that point,
+> the error is logged and the volume is marked with errors, but the error
+> is no longer returned, since the hole is already in place.
+> 
+> Fixes: 495e90fa3348 ("ntfs: update attrib operations")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
+> Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
+> ---
+>   fs/ntfs/attrib.c | 44 ++++----------------------------------------
+>   1 file changed, 4 insertions(+), 40 deletions(-)
+> 
+> diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
+> index 2ffb3c73e28..baaa5fcc7d3 100644
+> --- a/fs/ntfs/attrib.c
+> +++ b/fs/ntfs/attrib.c
+> @@ -6147,11 +6147,8 @@ int ntfs_non_resident_attr_punch_hole(struct ntfs_inode *ni, s64 start_vcn, s64
+>   {
+>   	struct ntfs_inode *base_ni = ntfs_base_inode(ni);
+>   	struct ntfs_volume *vol = ni->vol;
+> -	struct runlist_element *punch_rl, *rl;
+>   	s64 end_vcn;
+> -	int dst_cnt;
+>   	int ret;
+> -	size_t new_rl_count;
+>   
+>   	if (ni->type != AT_DATA)
+>   		return -EOPNOTSUPP;
+> @@ -6160,46 +6157,13 @@ int ntfs_non_resident_attr_punch_hole(struct ntfs_inode *ni, s64 start_vcn, s64
+>   	if (start_vcn >= end_vcn)
+>   		return -EINVAL;
+>   
+> -	down_write(&ni->runlist.lock);
+> -	ret = ntfs_attr_map_whole_runlist(ni);
+> -	if (ret) {
+> -		up_write(&ni->runlist.lock);
+> -		return ret;
+> -	}
+> -
+> -	len = min(len, end_vcn - start_vcn + 1);
+> -	for (rl = ni->runlist.rl, dst_cnt = 0; rl && rl->length; rl++)
+> -		dst_cnt++;
+> -	rl = ntfs_rl_find_vcn_nolock(ni->runlist.rl, start_vcn);
+> -	if (!rl) {
+> -		up_write(&ni->runlist.lock);
+> -		return -EIO;
+> -	}
+> -
+> -	rl = ntfs_rl_punch_hole_keep_dst(ni->runlist.rl, dst_cnt + 1, start_vcn,
+> -					 len, &punch_rl, &new_rl_count);
+> -	if (IS_ERR(rl)) {
+> -		up_write(&ni->runlist.lock);
+> -		return PTR_ERR(rl);
+> -	}
+> -	kvfree(ni->runlist.rl);
+> -	ni->runlist.rl = rl;
+> -	ni->runlist.count = new_rl_count;
+> -
+> -	ret = ntfs_attr_update_mapping_pairs_locked(ni, 0, ni);
+> -	up_write(&ni->runlist.lock);
+> -	if (ret) {
+> -		kvfree(punch_rl);
+> -		return ret;
+> -	}
+> -
+> -	ret = ntfs_cluster_free_from_rl(vol, punch_rl);
+> +	len = min(len, end_vcn - start_vcn);
+> +	ret = ntfs_attr_replace_clusters(ni, start_vcn, len, NULL);
+>   	if (ret)
+> -		ntfs_error(vol->sb, "Freeing of clusters failed");
+> +		return ret;
+>   
+> -	kvfree(punch_rl);
+>   	mark_mft_record_dirty(base_ni);
+> -	return ret;
+> +	return 0;
+>   }
+>   
+>   int ntfs_attr_fallocate(struct ntfs_inode *ni, loff_t start, loff_t byte_len, bool keep_size)
+> 
 
-Before the commit below, a wrong length only made the estimated packet
-length less precise.
+Looks good to me, thanks.
 
-Set the transport header to the TCP header before using it. Do the same for
-the inner transport header, because a tunnel copies the wrong one when a
-forwarded packet is encapsulated.
+Tested with v9: hole punch under fail-nth 1..80 with the page cache
+dropped before the read: the hole reads as zeroes and the rest of the
+file is intact.
 
-With destination options or a segment routing header, no data of the merged
-packets arrives when they are routed, bridged with br_netfilter, or routed
-into a Geneve tunnel. With this patch, all of it arrives.
-
-Found while testing another GRO patch. An AI assistant (Claude) was used
-for the analysis, the patch, the tests and this description.
-
-Fixes: 7fb4c1967011 ("net: pull headers in qdisc_pkt_len_segs_init()")
-Cc: stable@vger.kernel.org
-Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
----
-Tested on net (a3aa9c4fb370) on arm64 with KASAN and crafted packets over
-veth and tap, with and without TSO on the output device, and with normal and
-fraglist GRO. Not tested on real NICs.
-
-I put the fix here because it covers routing, bridging and tunnels at once.
-The alternative is to restore the transport header in ip6_forward() and in
-br_netfilter. That would also help skb_gso_validate_network_len(), which
-from reading the code leaves out the extension headers for the same reason
-when it checks the MTU. I can do it that way if you prefer.
----
- net/core/dev.c | 38 ++++++++++++++++++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
-
-diff --git a/net/core/dev.c b/net/core/dev.c
-index 307c78b6cd80d..c013c6b516e2f 100644
---- a/net/core/dev.c
-+++ b/net/core/dev.c
-@@ -4316,6 +4316,41 @@ struct sk_buff *validate_xmit_skb_list(struct sk_buff *skb, struct net_device *d
- }
- EXPORT_SYMBOL_GPL(validate_xmit_skb_list);
- 
-+/* ip6_rcv() and br_netfilter leave the transport header at the first
-+ * IPv6 extension header. Move it to the TCP header.
-+ */
-+static void skb_gso_fix_tcpv6_header(struct sk_buff *skb)
-+{
-+	const struct ipv6hdr *ip6h;
-+	struct ipv6hdr _ip6h;
-+	__be16 frag_off;
-+	u8 nexthdr;
-+	int offset;
-+
-+	if (!skb->encapsulation)
-+		offset = skb_network_offset(skb);
-+	else if (skb_inner_network_header_was_set(skb))
-+		offset = skb_inner_network_offset(skb);
-+	else
-+		return;
-+
-+	ip6h = skb_header_pointer(skb, offset, sizeof(_ip6h), &_ip6h);
-+	if (!ip6h || ip6h->version != 6 || likely(ip6h->nexthdr == IPPROTO_TCP))
-+		return;
-+
-+	nexthdr = ip6h->nexthdr;
-+	offset = ipv6_skip_exthdr(skb, offset + sizeof(*ip6h), &nexthdr,
-+				  &frag_off);
-+	if (offset < 0 || nexthdr != IPPROTO_TCP ||
-+	    skb_headroom(skb) + offset > U16_MAX)
-+		return;
-+
-+	if (!skb->encapsulation)
-+		skb_set_transport_header(skb, offset);
-+	else
-+		skb_set_inner_transport_header(skb, offset);
-+}
-+
- static enum skb_drop_reason qdisc_pkt_len_segs_init(struct sk_buff *skb)
- {
- 	struct skb_shared_info *shinfo = skb_shinfo(skb);
-@@ -4330,6 +4365,9 @@ static enum skb_drop_reason qdisc_pkt_len_segs_init(struct sk_buff *skb)
- 
- 	qdisc_skb_cb(skb)->pkt_segs = gso_segs = shinfo->gso_segs;
- 
-+	if (shinfo->gso_type & SKB_GSO_TCPV6)
-+		skb_gso_fix_tcpv6_header(skb);
-+
- 	/* To get more precise estimation of bytes sent on wire,
- 	 * we add to pkt_len the headers size of all segments
- 	 */
-
----
-base-commit: a3aa9c4fb37098bc972a552399045aedb911300c
-change-id: 20270101-gso-exthdr-f84cb3e31309
-
-Best regards,
---  
-James Sawyer <james@jamessawyer.co.uk>
-
+Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
+Tested-by: Baolin Liu <liubaolin@kylinos.cn>
 
