@@ -1,94 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798843673;
-	b=LrffddM7h6atDlcHF5oAVxvu8B8odhn48D1w/oMimN2LbWlYcGLKURqlf4s2RSsHKR0O
-	 PJku1lBPdt8CekdiQ9FUOswsGKLrteOEfad28U2VscVh+TKpi2BtVBk//wUD/pVv99gOg
-	 YG+u5Lo1ENPcKJJrrwFrGkQ82DV5nzNbQg8J8QuwEcfgQpN3rAssIbvc+XlQdJhBSWJtt
-	 AwmzASZbGmheEvs47Eb3GZSEDpLpA8KP+V/HiRwHcMVwcL3fPEw/C/7YIx0IZHiO/49d5
-	 VK4+7B9tvnnNodxbURhKtlaU6JCyjL+vtGNme7SWEwZf1LpYJ0kyz5ctmN0HnwdoMeg==
+	t=1798844374;
+	b=n7LjHdomu7S42SK03v8hP52aUZTZDPSyHsaXbwkfU2Xttx5n1QKhBG8tE+aBAS9Ym79S
+	 eQTKb/ISA8U++dl55YxLSArPZ/f+rYB2r0de2UIQbkxWObEJfF9yV5gDk53qQ0BZCmyaO
+	 gULOD+Zz7s3l5bSuzfxc9Jv9gI+xIkzcv/sfdPm8Kt7qLIUj+2wnEHNeQEmcp6sd2UGcJ
+	 lnQPQly7zuEsDYT/u524RBLiDvxvlUZ7DJmyg24FlAZzRvhM/27Ky5JurZWwC+0bzz346
+	 g80E1s9DwqHmonQLc88ibG2LmeYW2nJgRT566+wRw7HTH8DiOGExoRz2tPGrtEVGA+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798843673;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798844374;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=5KivLE6miEibq80Qz0Pfrw9D9lKKrEM2DYoZFWyo1Qw=;
-	b=L6ZMtAe8s1H3v8EPIHq6zUkhkRpjGuq/3NDponEyqdxAGR24s930EyT83Rn4IBZQc8QC
-	 LBF5fIpJfbbVANf095ndZ0S3VcgfAbhPK9gRmcgrzcYM3E7AIe+3EMfxjoxmwqRPxPCAH
-	 9MJEYeLUKgxvfrdyBAV+y4WR0X8sGSTYFQ70+l0f885AHVgS+oa+g+pD7LA8y1L9zll+Z
-	 gyzYpcjsidz11ZqQo+PDBtHBNK7IUpr1RcgrIGxVk1ekwCPLVUSpWXo6ahYzx+SPDj+it
-	 mf7G+N7AoA2znWglC7x+6176EikkP3dgdJ05/TtiWZETI0mgjyDr0NU5SNrTzp7qxwg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=X5tYDQMaxl8sBSQubeUs3LTbyzij11pxN/r9kGjAnyc=;
+	b=ZDVGakplWEZZjzUyo3Od+SlXeo0/EzE7fyp4ebuTotntCpvLFyr72XpmXk4HXeDfz8u0
+	 UwkSwielOPaDtiOd+pjObbfNE87VxAbwGd4R11lrB1Hh9fIwLLJutj21k0Cd9/CDr9Q+T
+	 2kSsDUK5V9/m2TH3C2TQ4GMlx4MAMWpP3oIUaoB+4KeyOAV27VJIkl+LKVdR6XYwj1E9W
+	 ne/zn4iqYNEOtE2MCKbPld1Qtt/9PHUuGmv42wlNwijEFMiRb0KrADgUfZIC2rUe2ZJeR
+	 QB4C2vZ+9GZ48ptXtmHG1ESgFjn/oW0ov6DUT2+56hbdtZs+Ijux0lNs5V7LuwY24hg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KktSmKxa;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="YTGE/xy8";
+	arc=none smtp.remote-ip=209.85.216.46
+Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A549606A68A
-	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 22:47:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A549606A68A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85A43606A31F
+	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 22:59:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85A43606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KktSmKxa
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38ab8092b33so13559894eec.1
-        for <stable@vger.kernel.org>; Fri, 01 Jan 2027 14:47:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YTGE/xy8
+Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3bcb3cd4095so2579380a91.0
+        for <stable@vger.kernel.org>; Fri, 01 Jan 2027 14:59:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798843672; x=1799448472; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5KivLE6miEibq80Qz0Pfrw9D9lKKrEM2DYoZFWyo1Qw=;
-        b=KktSmKxaLtCo6DwjhadeWzQGP+yF/NSruDwl31t6WCFzblejJyYobidks2cfepvguU
-         80GEUxXzXvyIOObWgcC5Qk/JEVcVneXJZf06T/lTux7myRJahggImAy/DmVpwTAp7q8U
-         vF9X2saHEYOb8Oes26X5Y6WZAiU1cDgWmaCQKcxP+nBuV4Y3/f01qGgX7ODCGkvJAcr7
-         84uIpqlXkr7nad439CD3ZzbIOIHwvoi9jPA99ajhEzUecenJgqnZFqlgYdfUCaSgZEzR
-         XPexEwsyDYvScoIamZZMZcqFxc0PpaPG7Onyglk37a27PAjzh89OYzReJS1yC5KiJN/U
-         G3Jg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798843672; x=1799448472;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798844374; x=1799449174; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=5KivLE6miEibq80Qz0Pfrw9D9lKKrEM2DYoZFWyo1Qw=;
-        b=x3SAg0mQZ2mRVDV1FyoKaJCdgJzA9zd/9bQhDuqreg16DUim3LcOPIO8J3VToJ0ZKk
-         1UA8Cmh8ivdk0uIph/1KhEjYkawhxpUXM7vs2YtDmQ36EQdAoMamk5fjz1UNn8aB3jkZ
-         M+S/yKOx2ElFh6OQILkgoixiP3k3WYbG3GTvz8AzFpkDP2Hn0PD7HulhOOUIAeuMq8H1
-         3qOgzoNCF5LxWT6t96tRJ6eKe+eZv2uDiBd+jeZZ7yRUnfLuk3COaWDJasta9asX088e
-         6YBuzubG4JPvXtT+t47cWx6yc4aLFQcpbpkh15legZsNQODuFyKgakvHu06vInJ8FQIe
-         DYlw==
-X-Gm-Message-State: AB4q+uHVkI1e5PAMrtKjupAeBAog6jO3EA5DW3EqHO/OAGx5lPMRSGfZ
-	GH3aoRnZJe24nCowJO5e+q698rhopfTsh7oDWVRf6Lefhh8+1oVS4S4iNiG/h+4w
-X-Gm-Gg: AZFdTZf35JtVoT1cjn5odUPP2CwORTW7dw5qjdRQ1eCcOywgFywS73/NL19CJ7wfMm4
-	aSO5kHcIRgwEmhff6Rv8EN0dQDoe5n6s6CEJCEaDRYq9B0DbIDhp5q6vNc1oxn8dIzSp/jkEts9
-	31dzq/7/Kl+IfXcJcLzZEztaA7X1UzQkclqsy3+QTxMjYN/t8H1yCB8PongazcAPyBf1FDvbKKo
-	34e5S+F0mw3JiL0R7KTb7LaXD2BDEJA10AkjJPqu8cl+RJ2Dpti5+nXDakayGNW7B6uT/DO8jfd
-	C+QGusndahk3/earG5+cqnYN6skmz1rjPANKwbBPoQ9FjaqO1d3QjkA37ofmY2Klh3OCdxkAgIt
-	2aGsmZhH2QKVLGlThHkqd8znscK2AFo0eghEy5moS5UmGzvYCRYiCzim7X5LGxNUrUzlWBrrdh9
-	78YvrXK9BlK25CJiCA/jsjaxqaO7t1mY8mHLrlEfX6H3MueprOnfYbDoY0kwqk0AnT0FOBtBHBa
-	k4zQEwmo0TuPi0BaLMjYZIv5JGeKYrkJYZPdZbughckMR3ze8ACfD9eRLgBfweBKbeDNR9k0c+B
-	TeZMoZe/c1fex5F24/kp9Qf+lcStSXn7KtJuYC8BvFMv14BXerSjTeJmLefy/wFwiaWBqPlV2Wr
-	v8hn+vnPImktrhzB+lPzMs98aCEAk2DovEtMb1wTfV+Ozh6Ad0HKT5Gw8vBnr8v3E
-X-Received: by 2002:a05:7301:1691:b0:38a:a854:b6fb with SMTP id 5a478bee46e88-38b2787ec1bmr49902792eec.10.1798843672370;
-        Fri, 01 Jan 2027 14:47:52 -0800 (PST)
-Received: from DESKTOP-RER1FES (47-159-20-86.fdr01.glnd.ca.frontiernet.net. [47.159.20.86])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d1d542840sm82632893eec.20.2027.01.01.14.47.51
+        bh=X5tYDQMaxl8sBSQubeUs3LTbyzij11pxN/r9kGjAnyc=;
+        b=YTGE/xy8T9MYHZDdI9/rCJOgFre35p3LhcPhxsT277nYVDGkFrH1WVoWG5yDnZr0EK
+         ybUKZApSXGQd9vc0SSwudJIOrc89D/4odoeoiYw2pcZWGiOJ10rvtfENs5EQoOQNVGOK
+         ZGbzdRqpM9+skYSoM11q8R86Z9TkpOfloqYY6t5siqsefGVu2jXmy/o/YVssf48pRpHI
+         ds8nqZD1vtVCWMWQxRI4kEsAJx1XQyhtHbCr/ck7jHvv08n+HyeHP2zBcBSxxll4/xKN
+         NfT4e94j3B/p5tF7J0/fC1XFdzetdi2TdIiw4U+4M8RxsjP4LBM9+5EusZmZyfoe0mzl
+         wlBg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798844374; x=1799449174;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=X5tYDQMaxl8sBSQubeUs3LTbyzij11pxN/r9kGjAnyc=;
+        b=rfnmj14rz5Anty/WSJGEYg4p4QqAH6wCygjGztkZ6JAFSbTbGn2r67qKXje8QaK5Lf
+         fE6nET0MnlX+l/C8l0yMqYzq7TbLuuZhNo1J+K1CsLbPyB4AWOvihZGnPYrruAGV9wH4
+         7szd/GXFjPdcsRR/pqneHO3hcw2kiJX3AJtudI7IBXRgeZoYZN38YyaIrEGYAizpXhsB
+         PHl205gcF0N1zk2cboHxL2CBgX7fPjrd8y9+TJo1/9YaUYn4bodGjqzE3VPSjLxuNpJK
+         XcUwcT47bDxCDhYe5LT8s2e7+ISD8TojnJGzRA3iIqTc8JQbDfrK39uddWlKEqr8yTca
+         Ec5Q==
+X-Forwarded-Encrypted: i=1; AL+hErHwZ/Ae+NeV9E2031r+xjnVFe+KEE/XR497Amr6oiysrcS6vx5Ys8MTurdDlYAec8nrn1gjemU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uELrkSW0Kl3ePnVBXErq2PMY7U2ALinIlUnvgJrkdo2EX1q+vK8
+	hC1hLOEaZI40/BDj3y6T+BKm3lxxnMIFDHwHjdqNdJEd2XYoR6wIbKw8
+X-Gm-Gg: AZFdTZeoBxMUyFDxqSz/WP/e3o24+nYlYYFiD10kbRQV2JStPO/BI/XZcTw4d0jFOt2
+	mfprymFRc4iIiW5ecNJW58OLKT3XnjOYN+ZWR7iUQNsWTdsRLHNQyKvOgkeeSddsjKymXEUuY59
+	WMBOfrklVuk09wedV2a8EThX2wbhr9WaFk81Lqat7XXMxP40f5Ro6RNBmStOpCxxMLZ3W7nbjSV
+	6ASH11CG3T9XTvD5WwuvdthOWRpeFhiCwlxcGYd5ItCfSuGxBbNvmsNS/5D7oRtV5gIw2ImCEVP
+	7UWhJv8dpxbutFMGE/aArMC5Fx07SWkbvxZ3/hlc0pmILCtd6OMYSPU6nNgaH54Ufbmuk7BE5T4
+	TVN3hHsZnTTZXBvX9gOwKXI1XfQs5SS8Eoly2knPzpxxXkoQ8jvDa/TVMrKlnkuP3g8o5NAr7sF
+	StpmY1dw064dvmmcXZQLake/lQjm3i9mgHCFlIzZhzkca075v3XoDFT4AP/WMOJPTCS/PuL9jk+
+	3VdZgqopsiYWgNXS1mRd1HjGKxAjW1zDvWC/Auer3OIVicDG4A0sTlw2CL5jSyJHnRt1WvF4NPs
+	+4R4/hGwgWhsPwsGM2RdC7AG+yGm8W4NxvnCWsWgC018dLhwd+8V5BcmFoU0MqXIze8=
+X-Received: by 2002:a17:90b:442c:b0:3bb:96e5:4cc5 with SMTP id 98e67ed59e1d1-3bbbb7d8c67mr25975281a91.45.1798844373912;
+        Fri, 01 Jan 2027 14:59:33 -0800 (PST)
+Received: from WIN-3OK2JT0I48R ([124.56.48.153])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6f38fab0sm65150905a91.1.2027.01.01.14.59.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 14:47:52 -0800 (PST)
-From: Taylor Phuong <macncheesetay@gmail.com>
-To: stable@vger.kernel.org
-Cc: linkinjeon@kernel.org,
-	senozhatsky@chromium.org,
-	tom@talpey.com,
-	chenxiaosong@chenxiaosong.com,
-	gregkh@linuxfoundation.org,
-	sashal@kernel.org,
-	linux-cifs@vger.kernel.org
-Subject: [PATCH 6.1.y v2] ksmbd: handle encrypted compressed requests
-Date: Fri,  1 Jan 2027 14:46:26 -0800
-Message-ID: <20270101224627.352445-4-macncheesetay@gmail.com>
-X-Mailer: git-send-email 2.55.0.windows.2
+        Fri, 01 Jan 2027 14:59:33 -0800 (PST)
+From: Minjun Choi <sbfmt06@gmail.com>
+To: Eric Dumazet <edumazet@kernel.org>,
+	David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>
+Cc: "David S . Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Florian Westphal <fw@strlen.de>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Stephen Hemminger <stephen@networkplumber.org>,
+	Jamal Hadi Salim <jhs@mojatatu.com>,
+	Jiri Pirko <jiri@resnulli.us>,
+	toke@toke.dk,
+	Vinicius Costa Gomes <vinicius.gomes@intel.com>,
+	netdev@vger.kernel.org,
+	Minjun Choi <sbfmt06@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH net v2 1/4] vxlan: drop the conntrack entry when the encapsulation is bypassed
+Date: Sat,  2 Jan 2027 07:59:19 +0900
+Message-ID: <20270101225922.1546-2-sbfmt06@gmail.com>
+X-Mailer: git-send-email 2.56.1.windows.2
+In-Reply-To: <20270101225922.1546-1-sbfmt06@gmail.com>
+References: <20270101225922.1546-1-sbfmt06@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,69 +114,74 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Namjae Jeon <linkinjeon@kernel.org>
+If the remote of a VXLAN device is a local address, the packet skips the
+tunnel and vxlan_encap_bypass() hands it straight to the receiving VXLAN
+device. With route short circuit, it goes back to the same device that way.
+Unlike a packet that goes through the tunnel, it keeps its conntrack entry.
+This has two effects:
 
-[ Upstream commit 6639b6928ba22dd6750ff3c6f6de77715cf46d50 ]
+If a packet has several such remotes, each of them gets a clone with the
+same entry, which is unconfirmed if tc act_ct attached it on egress.
+netfilter treats an unconfirmed entry as owned by a single packet:
+nf_ct_ext_add() moves ct->ext with krealloc() and takes no lock. If RPS
+moves the clones to different CPUs, the old area can be freed twice, or one
+CPU overwrites what the other has set up. Here the helper pointer is bad:
 
-SMB3 permits a message to be compressed before it is encrypted. After
-decrypting such a request, ksmbd must trim the AEAD tag using
-OriginalMessageSize, decompress the nested compression transform, and
-validate the resulting SMB2 PDU.
+  BUG: unable to handle page fault for address: ffe21c04828f0bd3
+  RIP: 0010:nf_ct_helper (net/netfilter/nf_conntrack_ovs.c:34)
+  Call Trace:
+   tcf_ct_act (net/sched/act_ct.c:1118)
+   tcf_action_exec (include/net/tc_wrapper.h:254 net/sched/act_api.c:1164)
+   mall_classify (include/net/pkt_cls.h:360 net/sched/cls_matchall.c:42)
+   tc_run (net/core/dev.c:4647)
+   __dev_queue_xmit (net/core/dev.c:4781 net/core/dev.c:5046)
 
-Share the decompression helper between the connection receive path and
-the post-decryption work path so unencrypted and encrypted compressed
-requests follow the same validation.
+An unprivileged user can do this in a user and network namespace.
 
-Fixes: a08de24c2b85 ("ksmbd: negotiate and decode SMB2 compression")
-Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
-[ Backport to 6.1.y: only take the check in __handle_ksmbd_work() that the
-  decrypted payload is a complete SMB2 request. Drop the decompression and
-  the length changes in smb3_decrypt_req() that go with it, because 6.1.y
-  does not support SMB2 compression. Its smb3_decrypt_req() already refuses
-  a payload that is smaller than an SMB2 header.
+If the two devices are in different network namespaces, the conntrack state
+of the sending side is used on the receiving side. A "ct state established
+accept" rule there accepts a packet that is only part of a connection on
+the sending side.
 
-  6.1.y has no ksmbd_conn_abort(). Only drop the message, as this function
-  does when decryption fails. ksmbd_conn_set_exiting() is not a safe
-  replacement, because it can overwrite KSMBD_SESS_RELEASING.
+Drop the entry, so that the receiving side looks it up again.
 
-  6.1.y needs the check without compression too: ksmbd_verify_smb_message()
-  accepts an SMB1 NEGOTIATE header without validating the message. Inside
-  an encrypted message nothing refuses it, so it is handled as an SMB2
-  request with unchecked offsets and lengths, and ksmbd reads past the
-  request buffer.
-
-  An AI tool was used to help make and test this backport. ]
-Signed-off-by: Taylor Phuong <macncheesetay@gmail.com>
+Fixes: 9dcc71e1fdbb ("vxlan: Bypass encapsulation if the destination is local")
+Cc: stable@vger.kernel.org
+Signed-off-by: Minjun Choi <sbfmt06@gmail.com>
 ---
-Changes in v2:
-- Restore the original subject, commit message, author and Signed-off-by.
-- Document what was left out or changed, and why.
-- Only drop the message instead of calling ksmbd_conn_set_exiting(), which
-  can overwrite KSMBD_SESS_RELEASING (Sashiko).
+v2:
+ - Drop the entry in vxlan_encap_bypass(), which covers all its callers. v1
+   missed the route short circuit (Sashiko)
+ - Only drop the conntrack entry. v1 scrubbed the whole packet, which also
+   cleared the group policy mark if the devices are in different network
+   namespaces (Sashiko)
+ - Decode the stack trace, which is a new one from the short circuit, and
+   move the note about the AI assistant below the ---
+v1: https://lore.kernel.org/netdev/20261229072014.143-2-sbfmt06@gmail.com/
 
-Tested on 6.1.197 with KASAN: requests that caused reports before are now
-dropped, and the connection still answers the next valid request. File
-sharing with smbclient and the kernel client works as before. That test
-also had the pending "ksmbd: fix NULL pointer dereference in
-opinfo_put()", which this tree needs for normal use.
+The mark still crosses the network namespace, as it does without this
+patch. The group policy extension needs a part of it on the receiving side,
+so it is not as simple to clear, and it does not corrupt memory.
 
- fs/smb/server/server.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+The bug was found, and this fix and changelog were written, with the help
+of an AI assistant (Claude). It was tested in QEMU on x86-64, with KASAN, on
+net main and 6.18.71.
 
-diff --git a/fs/smb/server/server.c b/fs/smb/server/server.c
-index 3ca7fa8..02c8ae9 100644
---- a/fs/smb/server/server.c
-+++ b/fs/smb/server/server.c
-@@ -184,6 +184,12 @@ static void __handle_ksmbd_work(struct ksmbd_work *work,
- 			return;
- 		work->encrypted = true;
+ drivers/net/vxlan/vxlan_core.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/net/vxlan/vxlan_core.c b/drivers/net/vxlan/vxlan_core.c
+index cb8c8e1fcc0..c998d424300 100644
+--- a/drivers/net/vxlan/vxlan_core.c
++++ b/drivers/net/vxlan/vxlan_core.c
+@@ -2302,6 +2302,7 @@ static void vxlan_encap_bypass(struct sk_buff *skb, struct vxlan_dev *src_vxlan,
+ 	unsigned int len = skb->len;
+ 	struct net_device *dev = dst_vxlan->dev;
  
-+		/* The decrypted payload must now be a complete SMB2 request. */
-+		if (((struct smb2_hdr *)smb_get_msg(work->request_buf))->ProtocolId !=
-+			SMB2_PROTO_NUMBER ||
-+		    get_rfc1002_len(work->request_buf) < sizeof(struct smb2_pdu))
-+			return;
-+
- 		rc = ksmbd_check_transform_session(work, tr_sess_id);
- 		if (rc < 0) {
- 			ksmbd_conn_set_exiting(conn);
++	nf_reset_ct(skb);
+ 	skb->pkt_type = PACKET_HOST;
+ 	skb->encapsulation = 0;
+ 	skb->dev = dev;
+-- 
+2.43.0
+
