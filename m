@@ -1,66 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798809564;
-	b=HGpRIZyRm5ykrkD0VxNSrzFtZMbmY7Aa2qCZC8FJzIY5r/6zA6lrYKSGlUfGn/TRcs5f
-	 Wn4GyZVlSV+Np/43xaGxfeJbRZYSjzNgB6HkS9vPPirvGBn8q4SLwkQqkZdVKrSTNpvIB
-	 ONB1jaFs7iyX1qDdI9bmFZluksuzxQkOiV70xQPp3sJ6J2pX+KSEl/sDGjHjYO/bhaCOs
-	 k+XD/i/CCDuV8o/Avt1dAV2atltjuJwdfgWI76aj3DN0jg9YASnVYmqAcWt+skxbWbEqB
-	 CsQsmxt3ee467MdQlmhd1rvrg92kfPtSFWw+RAdV+0rlyG23LIx8KlEDbpmXuZcn3yw==
+	t=1798809578;
+	b=NXOpdWlvP4mLQX+4p3YPK3w7gfdkKIuNEkc3u91vHjkQOUkaqfTyAhbC8bStW5uB41rT
+	 /BW0FkKLOttBHm27iVvgI41gtWiQVpfFrJnWlYiK5RB/Q8EV9bl/qMoKKl/q17aOyg9J2
+	 Evp6x7uFs7Mwg7aBPRbdfv+rwuKVDiXzWgWQendwYy0tPHXgKmmlsVqy20BYOxVrDQXJm
+	 fiP4vpw74HhxOfjV2yMpouZxNaG83cBgBuouTvumsOO16DX/OuzjnedX8kB/OyomoGFB2
+	 Wt5AlnRNt5VTyVcZcX8fgzUvOBGR/ZSTrYVc1deOAdVjXmf4mKrVnuqdvDRPcrNVESA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798809564;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798809578;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=DolLz1Xh/M7futk9pOTmb1uyTZ4CrN6vlgocMMunuqc=;
-	b=z+vJOE6olptpfOyOL3H1xwpS2RD+GUtVinr2+vgvrbz83z1LxVJ+8OA5pOjYC9gK2Ddp
-	 iOqv7w4oJHcj33cffV8+a03u1ub3itdRqrQXfKMl8xqXQlYcCsJXRZ8QRkeRWOicFnz1n
-	 eBAp9qA8W1WdXb1lTH6/bWXrb917YidHAyxshCr7NHh/KQyDd4ED02bbTJrQT7vVj3k2J
-	 dvHCnfc3IM3sTJK/dyjmd6Jq5U0z9tY3A+nUKgLLAD181xkLyPjhlw0CKFSJJ9wmBfzEO
-	 1FdAFSQASAPnHehZMupuCKqwdtBXL2scPkDRr7AJG4U/41qByHvoKouELCc7XeWdlgQ==
+	bh=39/3fRw4n7fip/MvLnoxfhrwU8NivFc3YH375ztYAFg=;
+	b=p5zdDnEh8fuvMHpFQj3EZmU1hhwbKstfaRT3pfFdts8dcdjls5q9L5B1hbcF7Hba+MiJ
+	 ppet/nCoHgxC6Z6TAS9MBBSmSo3+8/dJBJ9oGAmAv7c5LtvwZQYIyHV72oea/7U9GkVKe
+	 hor7xsidJOZ5F1f12DVVJCVcSx96z5I+Y661MDtochOnK3YzW1ou6lEAZxA2TGcPU42Ft
+	 MWbh08VVPd7kGobf09HPF2TCiPq7pumWoQ5e7AuFifowdldZ5lAKZtphKj6ZnJ1r2UN5o
+	 ly+U742HzHRoGX8GTYV7sVmUHYsCYS03fqmWyy2Crbflhi2BGPxma/3/GfaBVx/ZMUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=GDxD0P0C;
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Jvm0n1xy;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 662C7606A31F;
-	Fri,  1 Jan 2027 13:19:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 662C7606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BE49606A31F;
+	Fri,  1 Jan 2027 13:19:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BE49606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=GDxD0P0C
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Jvm0n1xy
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Do
-	lLz1Xh/M7futk9pOTmb1uyTZ4CrN6vlgocMMunuqc=; b=GDxD0P0C67LpLrFf5O
-	qKi8/ESS2vq8dD7/zXGcpOoyAE8IRkyr1fXx0z+m3Xt+RDuV5nEo55uRX2cGKDMZ
-	JZvbhc6kfZZ5EzPLmgSOgAh0CP8AbRN9FezhpFOuMncA61oEN+TiC95/9G5kEPeh
-	tI7rcyLALtN4T7q5t+ZZXyY+U=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=39
+	/3fRw4n7fip/MvLnoxfhrwU8NivFc3YH375ztYAFg=; b=Jvm0n1xyMS6Vq4dL+E
+	+ZWKuqMbkOyWIIp8/qi8wW9xCrMnyqC9kSND49YjpN5mCWD8a9TufaCB5JtKcxin
+	MTTyPhID9vq1Q+nHwHdKRpmJ/a3ySQREy7t+MSCGo+MffRRDHXsokoA6i4qwZOAv
+	Ds9TwdcInYihYeDs0bLsWjh3o=
 Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wD3j9Sfpzdrbi3zTA--.21945S2;
-	Fri, 01 Jan 2027 21:18:24 +0800 (CST)
+	by gzsmtp5 (Coremail) with SMTP id QCgvCgAHhKPOpzdrU4enPA--.23552S2;
+	Fri, 01 Jan 2027 21:19:10 +0800 (CST)
 From: Ziheng Wei <zihengw03@163.com>
-To: ast@kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	eddyz87@gmail.com,
-	memxor@gmail.com
-Cc: john.fastabend@gmail.com,
-	martin.lau@linux.dev,
-	song@kernel.org,
-	yonghong.song@linux.dev,
-	jolsa@kernel.org,
-	emil@etsalapatis.com,
-	ihor.solodrai@linux.dev,
-	bpf@vger.kernel.org,
+To: kees@kernel.org
+Cc: tony.luck@intel.com,
+	gpiccoli@igalia.com,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH bpf] bpf: enforce token attach allowlist for CGROUP_SKB attach
-Date: Fri,  1 Jan 2027 21:18:22 +0800
-Message-ID: <20270101131822.3169263-1-zihengw03@163.com>
+Subject: [PATCH] pstore/zone: validate kmsg record length before header subtraction
+Date: Fri,  1 Jan 2027 21:19:10 +0800
+Message-ID: <20270101131910.3169408-1-zihengw03@163.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -72,81 +62,57 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3j9Sfpzdrbi3zTA--.21945S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxAF47Ww17Gw4rCrWUuw1ftFb_yoW5AFW8pF
-	ykX34jkr1Yqry2gF97G3s7A34UZw4UWrWxKr1DX34ava13Wr40ka45WrWY9F13KFWrJa10
-	vw45uFyDX34DZFDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jbAwsUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7gC6C2s3p6C5mAAA3l
+X-CM-TRANSID:QCgvCgAHhKPOpzdrU4enPA--.23552S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7uF1ftw4kJr17WrWfZFy3CFg_yoW8CF45pr
+	ZFka45GrWkJ3Z7Z34DAF1fW34UAF95WF1jga48Jw1Sv3WFgr1vqrykKFya9Fy5trn3Xr1I
+	qFs5KFn8Xryqyr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jnAwxUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7Q-FFms3p8+1AwAA3z
 
-bpf_token_allow_prog_type() checks both token->allowed_progs and
-token->allowed_attachs, but is only called during BPF_PROG_LOAD.
+psz_kmsg_recover_meta() accepts any non-zero datalen up to
+zone->buffer_size, and psz_kmsg_read() subtracts
+sizeof(struct psz_kmsg_header) without checking that buffer_datalen()
+is at least that large.
 
-For BPF_PROG_TYPE_CGROUP_SKB, bpf_prog_attach_check_attach_type() checks
-only bpf_token_capable(prog->aux->token, CAP_NET_ADMIN) and that
-attach_type maps to BPF_PROG_TYPE_CGROUP_SKB. Programs that do not use
-egress-specific return codes do not set enforce_expected_attach_type, so
-a user namespace holding a BPF token restricted to
-BPF_CGROUP_INET_INGRESS can still attach a CGROUP_SKB program to
-BPF_CGROUP_INET_EGRESS (or vice versa) through BPF_PROG_ATTACH or
-BPF_LINK_CREATE, bypassing the token's delegate_attachs allowlist.
+A corrupted or crafted kmsg record with a valid magic and a datalen
+smaller than sizeof(struct psz_kmsg_header) makes size negative.
+For compressed records kmalloc() receives a wrapped huge size; for
+uncompressed records krealloc(buf, hlen + size, GFP_KERNEL) can shrink
+the buffer below hlen and psz_zone_read_buffer() then copies up to
+zone->buffer_size - sizeof(*hdr) bytes past record->buf + hlen,
+causing a heap buffer overflow.
 
-Verify bpf_token_allow_prog_type() for the requested attach_type when
-prog->aux->token is set and the caller lacks global CAP_NET_ADMIN or
-CAP_SYS_ADMIN. In bpf_prog_attach(), propagate the error when
-prog->aux->token is set so token permission denials return -EPERM on
-both BPF_PROG_ATTACH and BPF_LINK_CREATE, while preserving the existing
--EINVAL return for non-token attach failures.
+Check size < (ssize_t)sizeof(struct psz_kmsg_header) before reading
+the header and clear and skip invalid records with -ENOMSG.
 
 Found by LLM-assisted static analysis.
-Compile-tested with W=1 on x86_64 and verified in QEMU (KASAN +
-LOCKDEP, Linux 7.4-rc3): before this change, an unprivileged userns
-holding a BPF token restricted to BPF_CGROUP_INET_INGRESS attached a
-CGROUP_SKB program to BPF_CGROUP_INET_EGRESS (rc=0); after this change,
-BPF_PROG_ATTACH fails with -EPERM. Not tested on real hardware.
+Tested in QEMU with pstore_blk short-header image: unpatched triggers
+WARNING at ___kmalloc_large_node; patched passes cleanly (KASAN +
+PROVE_LOCKING).
 
-Fixes: caf8f28e036c ("bpf: Add BPF token support to BPF_PROG_LOAD command")
+Fixes: d26c3321fe18 ("pstore/zone: Introduce common layer to manage storage zones")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ziheng Wei <zihengw03@163.com>
 ---
- kernel/bpf/syscall.c | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+ fs/pstore/zone.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
-index 60c4d84b9aba..e32c1cfa1a89 100644
---- a/kernel/bpf/syscall.c
-+++ b/kernel/bpf/syscall.c
-@@ -4548,6 +4548,12 @@ static int bpf_prog_attach_check_attach_type(const struct bpf_prog *prog,
- 		if (prog->type != ptype)
- 			return -EINVAL;
+diff --git a/fs/pstore/zone.c b/fs/pstore/zone.c
+index a3b003f..8d29362 100644
+--- a/fs/pstore/zone.c
++++ b/fs/pstore/zone.c
+@@ -963,7 +963,8 @@ static ssize_t psz_kmsg_read(struct pstore_zone *zone,
  
-+		if (prog->aux->token &&
-+		    !bpf_token_allow_prog_type(prog->aux->token, prog->type,
-+					       attach_type) &&
-+		    !bpf_token_capable(NULL, CAP_NET_ADMIN))
-+			return -EPERM;
-+
- 		return prog->enforce_expected_attach_type &&
- 			prog->expected_attach_type != attach_type ?
- 			-EINVAL : 0;
-@@ -4661,9 +4667,13 @@ static int bpf_prog_attach(const union bpf_attr *attr)
- 	if (IS_ERR(prog))
- 		return PTR_ERR(prog);
- 
--	if (bpf_prog_attach_check_attach_type(prog, attr->attach_type)) {
-+	ret = bpf_prog_attach_check_attach_type(prog, attr->attach_type);
-+	if (ret) {
-+		/* Preserve legacy -EINVAL for non-token attach failures. */
-+		if (!prog->aux->token)
-+			ret = -EINVAL;
- 		bpf_prog_put(prog);
--		return -EINVAL;
-+		return ret;
- 	}
- 
- 	if (is_cgroup_prog_type(ptype, prog->expected_attach_type, true)) {
-
-base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
+ 	size = buffer_datalen(zone);
+ 	/* Clear and skip this kmsg dump record if it has no valid header */
+-	if (psz_kmsg_read_hdr(zone, record)) {
++	if (size < (ssize_t)sizeof(struct psz_kmsg_header) ||
++	    psz_kmsg_read_hdr(zone, record)) {
+ 		atomic_set(&zone->buffer->datalen, 0);
+ 		atomic_set(&zone->dirty, 0);
+ 		return -ENOMSG;
 -- 
 2.43.0
+
+base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
 
