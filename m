@@ -1,97 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798800032;
-	b=Fo13n8TWEHmd7JH7Fk4NRC0bJyL9UBdnMraoSW5w0OvZKV3KhcLvFYQ6eoOVBQhhn3Iy
-	 MHIoOzPxzo9hEGqrW6a/p6BSt1WMj6fgVLd39vN5bWP6/2qUcSzT954M3M2bF8Efuu+Tw
-	 63Z570/N+t3DDfHQT3+UdaJQZ0ggw7GriuFqOfPlOpNflxpgfzJyoVIBFCGxRXlrFgjxW
-	 vXXFf4tn6YJTaW/YQDqEOjH+4zZclei+nrzKWb6NkzQLjLEvY6j+EFzfLfHyt744K/pRp
-	 UtkN5kHbUxrzI2QMWR77l3wd4+OOW9WSa6ZIPSbbHOIh8I+FNi6pszS06B9VNWfZD8g==
+	t=1798800993;
+	b=zPUv5CQLkuH66EoCz+PDp1gwDzugY0x8D0u2zJgEWBpILHm3tExpHRyKUyxUuvDjmzXP
+	 QeQ50F+GT2nskF9cK+5/QdVda3re2b3dFuTCOV2SbxcHevvO7FDufzHH2K1jHG2pSVBMy
+	 r/lUYW1WJkUjUOG6y9hDeNx/VS/adUVM+qdekMQewW6qE1bT3wkjuBq+S+NTVwebu3qjr
+	 qR3878mnwdxuQuiJ6fBIvCUSW4o8QNuX+1r9U9veH00PcUs8rP7/vS5iXBobd7+mqUAn6
+	 Kx8B6JWdLwfkHq6+vFd1Wx4HiPyRQBlL2dprU9ciWSclUTo/cF5q5ebMONgavzKDzDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798800032;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=QSqSs9JmKejVZoDeg94eu4+qStKSaumPFNsAyc/TfkY=;
-	b=My2jwGYZMWiM3qRs31KCdyXUi/FMcdsTS4uSBKbszmAux52v3nIpzw6J8HU3WwRaBMWe
-	 yhq9FiA5RR4vKpyRw5pmvruwvuOZkRppXjF61Tf1N2gYzSKVP9dNsk2bcZMPSLlgp5PH3
-	 MySLpldh4w4H4gATFfXxMCdHcFrkbp6NhmZsCykPhGbYqyrZ0D6TCBHCrsUpqj5OojjOd
-	 FfQVd/U9T/qZF7ffd6MTSCDYRuSzpxKIFgy+Zh2cFguckoxn9pYDT8vA3kF0nT0X9GxKo
-	 nUbZaYQuc5/2/04f3VdrIblN34i5Yo4+0QUi6keiga7Ows9+3YGnznBqPlHso9TFb2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798800993;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=XYc3I38tiOJdTSZbaeaiZjXCJ8tmYPoeeUIBSBqjcOY=;
+	b=CrH61OaEZb4TkeORIlpshE1qCSzNCLBYchDXB1IAzla3nyf2YYFeNpo/2Y7pl+/fXZZR
+	 uVl8BODalCZ5e0VKoSyVKzfv+kHmZm+TPHGyHUcjmL5TUP88SorHHIB64/tlpSI4JTl6m
+	 Km2Hn6nPSdMXp6jm3C+9Nwd2K7kWin/jdUjY8RTh5n77uUryNZR0vkCO3aZhmmn+1Mn5H
+	 VrnwNy06siSRsaT9vX6mR3Kdr60KkNQ91XUnOlVT1KbYmyeovf64bJ+F2SUKHkVWSev87
+	 H/kGvNoEvxsQP5iZe2QsWeKPgDWLf+pzwjwYLUisFRtLnpo80vrgHq9uyP0EhECFelw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G4kL0I0o;
-	arc=none smtp.remote-ip=209.85.214.170
-Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=McNNoUQZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C81A3606A683
-	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 10:40:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C81A3606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04DE6606A31F
+	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 10:56:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G4kL0I0o
-Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f59c999af7so59174325ad.2
-        for <stable@vger.kernel.org>; Fri, 01 Jan 2027 02:40:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798800031; x=1799404831; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QSqSs9JmKejVZoDeg94eu4+qStKSaumPFNsAyc/TfkY=;
-        b=G4kL0I0oObaPFzA7ZHkWPk2XKVnIx7AeEtPKMxDKwtqjFEoQEe066tknK/LlqHpag1
-         ozuW636l+i1iyW+HOUHvTM+RksYXbkhrrvUNa1B7K146gUZ4l4rtQ4Ow15VLXdcktf/f
-         exyDuyKyfJ/Ll/w7eT2bsOJs3UUWJ2yME1VgPIZZpLP2aS3xBv9mHNFUZXlPmsbTOgGI
-         vqIMjOAGmx8AQimQrF5xSLfWaQAHVlxdLuiydWOIx/zgz4W4UVjcsl0LbEgjLrBjjI4f
-         6xKeUENQ+NB0p0NVwz6T2e8qPKSD4SdvEQ/WTSpxYVdtjQAp5aWzfG5SAG/U+fDpL8Yd
-         cg6A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798800031; x=1799404831;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=QSqSs9JmKejVZoDeg94eu4+qStKSaumPFNsAyc/TfkY=;
-        b=J5NvyedyMmIJawZrd3IVCL/wlovVE8UzMDVDvJbYF6lPxCEep6bnPQkbxx+sGoNq7k
-         qfftltqD6ksNhd0VQEgPkZ3pwh8Emq7MhRfUQwzYRhC2cYr1Gug9ehUTdEyikWIXglz5
-         wBuQeOk30/HtTRGZWSGhalMoUTVj0GQBHBd7CvG7RQ0c8b99A0igjfz+VQMUo6HxMAz3
-         qlMYOAWqzCPg/rq5uPMnzqd9ISno55kl4rhrVU4JL/U5ixaWApPFIw7JH1MahNGZ3CXz
-         d8sBPfHn85rwDblfsoN2rc5fi42TeIWCxC2EjXAI9QijdoHDX3wN/X2HPxBvE8BkIwLZ
-         Ktqw==
-X-Forwarded-Encrypted: i=1; AL+hErE7HEAhRcF7jSpwtVPvLO6F/qMWzESm4x/dWTUSiUAg0C/qYlnqO0hg5DVNn7d/hei8d72I/DU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEZ6c3DT17S0SvBf7pPQ0mFB9bbUjMURxyDm4AWFZqE7CMRjiGV
-	T/XDFbU3pUM+byN/ApZYREF/uLKDMRWP7qLHxQKmeI9XSC/LPadLLyOT
-X-Gm-Gg: AZFdTZfka4Souv9zEO/0bbqIMit5m2wy+dsEeUqrEpHxTNI6PtfgAsVh34e6a42Or2a
-	hL7CEnT26kc6bIKkBw4Hwtn6DqOW+2CDJsKAsHBA00D3jrz3Ij30FX/D5em85HLuURO7iX/3D+t
-	I48DYk9Zd6hZP/0w6seRPUG9pGb4Qv/AZwEbX35GHY5nsli8MhEEbVekVBH9uud1BqikUU6lnuI
-	mNx0rTYkVClmJ1bmW4KVFsALnGSmhXkgXnZI83Fn8VuPC3sH8f0V8/iCHr2QVCxKOtEXCBVKgat
-	wU7FipOpmJUFY/JY+Nly5YLxic+TCdU0stK/kynS416VjPce8RxC//5yAKOPAv0O11+OhPMkFAL
-	GKKJuF4hF1RkHYO0KbBCgTH2OKlV2LoQxLYOAXr8KcQcgOza4gKFAOlORyQ+UwTi6Xk3e56WlvB
-	fqm/1Ybvr5reORIKbkUcPRcSBBW8mrICOjaLNqHBWjru0zc5utgd6ekjIoehiOGSVcBteFxpy5E
-	ZblBO6XOLN43JPEZLWTScRvn64d1/Byt5+sRI075oWRyAfQpBeIej95i5TJRFWXhbxB41Gq+pv4
-	UYMWoeeVD/kvlNYpLkb95hMtMPXd4p3/9k/ic7GHuZnMMenFKYzgX4+1GKAn0/wqGNWD6CBE99D
-	INFXNR1p70Q==
-X-Received: by 2002:a17:90b:4a4e:b0:3bc:4920:aa9c with SMTP id 98e67ed59e1d1-3bc4920ac5fmr15982416a91.17.1798800030988;
-        Fri, 01 Jan 2027 02:40:30 -0800 (PST)
-Received: from WIN-3OK2JT0I48R ([124.56.48.153])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbbae813c7sm55399738a91.8.2027.01.01.02.40.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 02:40:30 -0800 (PST)
-From: Minjun Choi <sbfmt06@gmail.com>
-To: "David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org,
-	Minjun Choi <sbfmt06@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH net v2] l2tp: fix use-after-free of the route and device in the reorder queue
-Date: Fri,  1 Jan 2027 19:40:25 +0900
-Message-ID: <20270101104025.1964-1-sbfmt06@gmail.com>
-X-Mailer: git-send-email 2.56.1.windows.2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=McNNoUQZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 929761F000CA
+	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 10:56:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798800992;
+	bh=XYc3I38tiOJdTSZbaeaiZjXCJ8tmYPoeeUIBSBqjcOY=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=McNNoUQZ3iMLz2gPcFiRiQg0lPXihsh95MNthMH5SViwb666sErZsRzkdy9i5PYAk
+	 0p8VT5hIdHvyRn+ekeWlhB6aOpzZkvfFUYka8YdYiND7F8KXG7AqMxCUcssGZVUL86
+	 94hER90HA7dFk3X5QcnjVw46CCXCEMKDQ0X1y2BljfsQcDo4eKlgPHrpEC57yVVYcw
+	 n8j15zA/SusC5YX8BDmZWmFCqg5ynId5Ly+QZi+LmwG8eZx5do9FEZ0bXKt6TXR4ZZ
+	 BWW3tS8NaNe9gVBYibNJujjPEoKhCMQFIW4kKXyXdUGUlTLK71Rkm7lUQ42dv/2OCc
+	 S6HK6fcX6QyIQ==
+Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6e37784cd88so862183a12.1
+        for <stable@vger.kernel.org>; Fri, 01 Jan 2027 02:56:32 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErG9clBjLdXAxeA5awUyYcHAUnq2lTq3Jwo+tVoBqp3saot94Z2SmDeZW+O4ngI9hsPeDtQDw68=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGz11b5W5yJfgmXtmyIK7nXIklZ7xZozSMJKXJdENnd4iUm2y+N
+	IVsZSpujYW+2u7iLxBUL5EQwkKRUKUM9vfrqW8xXdOKMhqfQUIvuFBa4ReG07puM81+aiLk62KJ
+	MpnFO07ClieWcZ4szlvleLi1EZJQAerw=
+X-Received: by 2002:a05:6402:2709:b0:6d6:6770:99a2 with SMTP id
+ 4fb4d7f45d1cf-6d667709cacmr12534429a12.27.1798800991311; Fri, 01 Jan 2027
+ 02:56:31 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -101,88 +59,112 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261127185822.158216-1-mathieu.desnoyers@efficios.com>
+ <20261127185822.158216-9-mathieu.desnoyers@efficios.com> <CAAhV-H7b5trXwZX6tUMz3DbMAS+vz9xKr0M5Hz0PQc1VsN9vLw@mail.gmail.com>
+ <ee333f31-f0c4-40a1-9a85-f58db3263818@efficios.com> <CAAhV-H4ybY_k2Erf1AQgOLXn0-MGSW5kosF+K3K2S7vuixtB0Q@mail.gmail.com>
+ <054ad46a-46bd-4e04-8479-4bc3b19637fb@efficios.com> <CAAhV-H4fKNpx2UXiPXM=rLrgVkcx0zNWLPqArWoKQcRFa06hZg@mail.gmail.com>
+ <f8422cad-3d83-4416-b391-292f996da156@efficios.com> <CAAhV-H4+R8gp2StKjwo5oyP5unpDBPJT04A4w3V6w+izOQOW_g@mail.gmail.com>
+ <14808950-1d8a-4d47-835f-fbdee1280d15@efficios.com>
+In-Reply-To: <14808950-1d8a-4d47-835f-fbdee1280d15@efficios.com>
+From: Huacai Chen <chenhuacai@kernel.org>
+Date: Fri, 1 Jan 2027 18:56:19 +0800
+X-Gmail-Original-Message-ID: <CAAhV-H5wrB=8hv=isg1aNuc+uCe7sj0p_V6uoFyWdfe8XEOykA@mail.gmail.com>
+X-Gm-Features: Aa3M54r3nzWZsgeQqxF0IitUc1SJtI3_CL0wE37lloJc-2x93orGj0Mh3fKFxnE
+Message-ID: <CAAhV-H5wrB=8hv=isg1aNuc+uCe7sj0p_V6uoFyWdfe8XEOykA@mail.gmail.com>
+Subject: Re: [PATCH v2 08/16] LoongArch: membarrier: Add full memory barrier
+ in switch_mm()
+To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	WANG Xuerui <kernel@xen0n.name>, "Paul E. McKenney" <paulmck@kernel.org>, loongarch@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-The route of a received skb is usually not refcounted. It is only valid in
-the RCU read-side section in which the skb is received. But an skb that
-arrives too early stays in session->reorder_q until the missing one
-arrives. The route can be freed in the meantime.
+On Fri, Dec 25, 2026 at 12:53=E2=80=AFAM Mathieu Desnoyers
+<mathieu.desnoyers@efficios.com> wrote:
+>
+> Hi Huacai,
+>
+> On 2026-12-24, Huacai Chen wrote:
+> > I said that writing to PGDL/ASID has a weaker ibar, but I didn't say
+> > it doesn't have any barrieres. As I now understand, it implies "dbar
+> > 0b11100", while finish_task() implies "dbar 0b10010". So I think the
+> > "Writing PGDL/ASID + finish_task()" combination means "dbar 0b11100 +
+> > dbar 0b10010 =3D dbar 0b10000". And "dbar 0b10000" means smp_mb().
+>
+> Thank you for explaining this. I agree that we are not in a hurry.
+>
+> I don't think that two dbar hints can be combined like this. Here is
+> an example with two barriers from asm/barrier.h:
+>
+>   smp_rmb()   dbar 0b10101   earlier loads before later loads
+>   smp_wmb()   dbar 0b11010   earlier stores before later stores
+>
+> Combining the bits in the same way also gives 0b10000. But smp_rmb()
+> followed by smp_wmb() is not an smp_mb(). Neither of them orders an
+> earlier store before a later load.
 
-If the session socket is not bound to a PPP channel, pppol2tp_recv() then
-calls sock_queue_rcv_skb(), and skb_dst_force() writes to the refcount of
-the freed route:
+Do you means
 
-  BUG: KASAN: slab-use-after-free in __sock_queue_rcv_skb (include/linux/instrumented.h:112 include/linux/atomic/atomic-instrumented.h:1475 include/linux/rcuref.h:87 include/net/dst.h:311 include/net/dst.h:327 net/core/sock.c:513)
-  Write of size 4 at addr ff11000014503a40 by task l2ro/57
-   __sock_queue_rcv_skb (include/linux/instrumented.h:112 include/linux/atomic/atomic-instrumented.h:1475 include/linux/rcuref.h:87 include/net/dst.h:311 include/net/dst.h:327 net/core/sock.c:513)
-   sock_queue_rcv_skb_reason (net/core/sock.c:536 net/core/sock.c:527)
-   pppol2tp_recv (include/net/sock.h:2579 net/l2tp/l2tp_ppp.c:227)
-   l2tp_recv_common (net/l2tp/l2tp_core.c:692 net/l2tp/l2tp_core.c:740 net/l2tp/l2tp_core.c:1001)
-   l2tp_udp_encap_recv (net/l2tp/l2tp_core.c:1105)
-   udp_queue_rcv_one_skb (net/ipv4/udp.c:2486)
+write sth
+dbar 0b11100
+dbar 0b10010
+read sth
 
-skb->dev is not refcounted either. A socket filter can read it after the
-device is freed, and dev_forward_skb() uses it for l2tp_eth.
+can be reordered as
 
-An unprivileged user can do this without any capability or namespace, if
-another host sends the packets and the routes change in the meantime. A
-new address on another interface is enough for that. In a user and network
-namespace, the user can do all of this alone.
+dbar 0b11100
+read sth
+write sth
+dbar 0b10010
 
-Drop the outer route, nothing needs it any more. Replace skb->dev with the
-loopback device of the same netns, which stays until the tunnel is gone.
-dev_forward_skb() still sees the right netns.
+So smp_rmb() followed by smp_wmb() is not enough for this case? (In
+other words, these two dbars are full in the high level but have a
+hole inside).
 
-Do so for every packet, not only for those that have to wait. All of them
-go through reorder_q, and once a packet is there, another CPU can take it
-out and deliver it, in an RCU read-side section that may have started too
-late to protect the route and the device.
+I think read sth won't be before dbar 0b11100 and write sth won't be
+after dbar 0b10010.
 
-This changes what a filter on a PPPoL2TP socket sees: SKF_AD_IFINDEX,
-SKF_AD_HATYPE and __sk_buff->ifindex are now those of the loopback device.
-__sk_buff->ingress_ifindex is still that of the receiving device.
+Huacai
 
-Fixes: 9e9cb6221aa7 ("l2tp: fix userspace reception on plain L2TP sockets")
-Cc: stable@vger.kernel.org
-Signed-off-by: Minjun Choi <sbfmt06@gmail.com>
----
-v2:
- - Say in the changelog that a socket filter sees another device now, and why
-   this is not limited to packets that wait (Sashiko). No change to the code
- - The route may have a refcount, fix the comment (Sashiko)
- - Decode the stack trace, and move the note about the AI assistant below
-   the ---
-v1: https://lore.kernel.org/netdev/20261229015131.152-1-sbfmt06@gmail.com/
-
-The review also lists three possible problems that are older than this patch: a
-socket from bpf_sk_assign() without a refcount, packets that are queued while
-the session is deleted, and the sequence state, which is updated without a lock.
-They are not addressed here.
-
-The bug was found, and this fix and changelog were written, with the help
-of an AI assistant (Claude). It was tested in QEMU on x86-64, with KASAN, on
-net main and 6.18.71.
-
- net/l2tp/l2tp_core.c | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/net/l2tp/l2tp_core.c b/net/l2tp/l2tp_core.c
-index aec84c8893b..f76ffc81b44 100644
---- a/net/l2tp/l2tp_core.c
-+++ b/net/l2tp/l2tp_core.c
-@@ -983,6 +983,12 @@ void l2tp_recv_common(struct l2tp_session *session, struct sk_buff *skb,
- 	L2TP_SKB_CB(skb)->expires = jiffies +
- 		(session->reorder_timeout ? session->reorder_timeout : HZ);
- 
-+	/* The outer route may not be refcounted, and the receiving device is
-+	 * not. Both can go away while skb is in reorder_q.
-+	 */
-+	skb_dst_drop(skb);
-+	skb->dev = tunnel->l2tp_net->loopback_dev;
-+
- 	/* Add packet to the session's receive queue. Reordering is done here, if
- 	 * enabled. Saved L2TP protocol info is stored in skb->sb[].
- 	 */
--- 
-2.43.0
-
+>
+> membarrier needs exactly this order: the store to rq->curr before the
+> user-space loads. As I read the comment in asm/barrier.h, neither hint
+> gives it:
+>
+> - "dbar 0b11100" (CSR writes) does not order earlier stores.
+> - "dbar 0b10010" (finish_task()) does not order later loads.
+>
+> The CSR writes may do more than this hint says. Could you ask the chip
+> designers about the test below? It has the same CPUs as the example in
+> my previous mail. curr stands for rq->curr. curr and x are initially 0,
+> and on_cpu is initially 1:
+>
+>   CPU 0 (membarrier)         CPU 1 (context switch)
+>   ------------------         ----------------------
+>   x =3D 1                      curr =3D 1
+>   dbar 0b10000               write PGDL
+>   r0 =3D curr                  write ASID
+>                              dbar 0b10010
+>                              on_cpu =3D 0
+>                              r1 =3D x
+>
+> Does the architecture guarantee that r0 and r1 are never both 0, on
+> current and future processors?
+>
+> - If yes, the context switch already has the order which membarrier
+>   needs. I will then drop this patch, and add the comment in
+>   atomic_update_pgd_asid() which we discussed.
+> - If no, membarrier needs the smp_mb(), and I will keep this patch.
+>
+> I will wait for the answer before I send the next version of this
+> patch.
+>
+> Thanks,
+>
+> Mathieu
+>
+> --
+> Mathieu Desnoyers
+> EfficiOS Inc.
+> https://www.efficios.com
