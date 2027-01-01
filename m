@@ -1,62 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798763729;
-	b=4XO+lNXyEHGHqANJA3duZcihQiNV3Lv0nmGsoHps+dUMPYgjYXuNz994mYuKRS7/6lbY
-	 dmakd7gya8fGdKM5T2OVYgELt6Ks+yHrvG/dsN6BXUhPxp7BPFFLykaA3z2MOZeLIgDmR
-	 +LOi2TMuVU3G98Et7X5oHPqLkBEq1dwh+g27YRw8FsQMUucFGuJiCo+Ef6Vk5u0Il+OFS
-	 Lo+Kaviwm9bW9o5ixUOawcZUUow3n1/jxekNQJq0dmeaV0jqtU6aKKJzNrVB44WuybDJu
-	 wcNf7BF4M/qy6yrppYzAe41umaGRl9rWjHh1zX3YpDmhOVGnyiahwJ27T57tuVQNfBw==
+	t=1798763949;
+	b=MS2IAl7+qwuI4UCXUVJlBhKngNhi/HOsfdKT59OLsJNWLN4Qp5zqC1/AAbs0bNkAT5U1
+	 gaw33SXp7p7ynpdlLnbLANeNQMTleTbtT4FpZLLorTp5r1mHXRyCW4BU1hCkpZ9b5Mto8
+	 IspI18yRLwdcRY7Z6WuGQ8ZxBpeCYX16Vdaggw/cC3+tHoojbelg7kb6PuHto6bMb9VXz
+	 vof/PDeRemrhdJ5p8ALOEJCxtDc7uUjjCcS1rpvnFLomWJ8Ap9kVfJiGss2ENOTeRUurF
+	 bRAjyS+BwHS6KMW7IFVlfIGPt8tiE8yPpI+C5xpHvlgOhRvXF3Swz34vKOLUCgpFdGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798763729;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=0kaEYghkmeXdb5yBB/0Qzk1KMxdyucrPRvECfQ+xErY=;
-	b=D/lfknDbGcLsEvsVSX3OH9Ezev9ZJLr7j5jP8hDXfJpoxLSzIqrLKL4nurIN6E9oN5m+
-	 uEQDE0P9RXNOYDxn43bk4ps3j8j04voMpBEhlH++GnnEEYzOYW13eaNms5mmyRExtuyjF
-	 1UZPLS2bNVmE4OjAQmUzpPHDc51DHT9BoYFwOVrXSZmXgA8CWyL7hf4tqKl8NJ6UQlf8Y
-	 pNjVjMyxwzdS5G3U10aTMT5JluA+hDoUOL9CaiGXdWrmxKvC1u8v0BNrY06ubRBie79Uy
-	 k3MGZWzqSd+3okW+77F2s1c/eOE/CwuySd+55s8sKN+RYdcIEWW8AGfA/XKy1p3Zw1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798763949;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:Content-Transfer-Encoding;
+	bh=C+pHBk8XSuXgbR9qEvF+4HxyMxamOM0aVmeXMT9K6wU=;
+	b=s8234WLnLaBAnHWTlTRuwWfkBEcy6vxzZI2SsFUSH5HoC+R9JG5Qs5CSBU5CCVashjpw
+	 t1Y5cYAin2vcXzsLnzShP9rdkOyyVa6iW+xhA3dRROh2UAN4HC7n+/qWAqz+SV3FA1eBE
+	 XKssq+4nbsHfhHyyrWfF6JeQIWoPwoBoA5E/fXwYu2Y2dWmIJzEhHYdP1wmuBunMOXF0l
+	 pbNcU5srPXgEELSJLhsSOWFR6fh1B6moUKgrIapxHr2yiua266TUoFFCQ9NL9RwPR+FsG
+	 44SuuN6tesosFbWXT3M1Xsj4PNhHuUMBVir/cl9jVsHUQ5fYPqfHSaLOTOrNjQ/dC6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sntech.de;
-	spf=pass smtp.mailfrom=sntech.de;
-	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=enCI8NZx;
-	arc=none smtp.remote-ip=185.11.138.130
-Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TJbUjtLT;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64D70606A31F;
-	Fri,  1 Jan 2027 00:35:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64D70606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC426606A68C
+	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 00:39:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC426606A68C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=enCI8NZx
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
-	s=gloria202408; h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:
-	Subject:Cc:To:From:Reply-To:Content-Type:In-Reply-To:References;
-	bh=0kaEYghkmeXdb5yBB/0Qzk1KMxdyucrPRvECfQ+xErY=; b=enCI8NZx7mQaUBIJkAY34YkSVI
-	8AgnEnMwC2jDIvl4KgAdgfpaqNTEi5c9fnGthho/7+38W68n3FGI3DxaZcQHQVhMdKxYVAim0xL6t
-	uwSGDF6LNYFsgkcAOV6NnvmwcaY0EjqNS36wIY8teQk+vT9KfGsVny4boDmUh0L+XgBS2GvmTumkG
-	d4SsQa+8196I6GfIofLpo1O9Xygae3mClNIDd+mQRFe4USVQyVwe1Bwqmzcr+0YnS3ra7AscjTmPc
-	Rt3mcJFzzNataBsXnr77EG/+p9FM/NQSIHQSfpXUQCnwegv550NY4XN+1cwTG87baJ2bHh8qbIp3d
-	/NphJ31A==;
-From: Heiko Stuebner <heiko@sntech.de>
-To: lee@kernel.org
-Cc: heiko@sntech.de,
-	linux-rockchip@lists.infradead.org,
-	ejona86@gmail.com,
-	mfd@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	sallysocial-int@yahoo.com,
-	diederik@cknow-tech.com,
-	sebastian.reichel@collabora.com,
-	stable@vger.kernel.org,
-	regressions@lists.linux.dev
-Subject: [PATCH v2] mfd: rk8xx: Move the poweroff handler before efi_power_off
-Date: Fri,  1 Jan 2027 01:35:06 +0100
-Message-ID: <20270101003506.929992-1-heiko@sntech.de>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TJbUjtLT
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bf3936422aso31487545e9.0
+        for <stable@vger.kernel.org>; Thu, 31 Dec 2026 16:39:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798763947; x=1799368747; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=C+pHBk8XSuXgbR9qEvF+4HxyMxamOM0aVmeXMT9K6wU=;
+        b=TJbUjtLTOI0CxRdz6tK3/CZJ6+wfdY62iF7dj6Xb+qUW86d/rxfejnElgbx/0FXJBO
+         FDk46A+ckQBN8SbYMqr9SmerY04LNvJEzC1R3tK+fo2a8FQVsC4Kmf71qRqALXIZUDiA
+         ofGiXZC8A4si9ZSvNjXLYfMCFgZW+SxHc2upjjD/oAdT+xiLbri3WEbkcteIgroAFYNG
+         q/pZplwr2zmyem9FxYzJfJILSf2dRq/fwKlJXno4W7hul4A5DMzXxgi1SGbPwqAKD3tX
+         XkkT134CeeogueGFCgIE6zGXS8jPJNB5xLeoknjz6ZlRSjalmeu/v/PPGesz+o6ocsHJ
+         CEfg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798763947; x=1799368747;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=C+pHBk8XSuXgbR9qEvF+4HxyMxamOM0aVmeXMT9K6wU=;
+        b=vLpmNE4u9vQQ6L5N6w6M1QqoFB0Ylw+q8tna6Co3FlVLGj5y6l8N7QPJK3UA7/UNDX
+         dpinxgPYDPER4O37fLIZ8ZLKCUhd8uB99diQXs6lLaRxszIJCH+afAiIIN6iKhrxrgor
+         mQx4z4tN8cC+RuKic4v9LNljPxGvIAhf4nJzFk/mkAZEGUuuHjQoZNPWz0GMcelYQ4nw
+         ytwxpQmF6TR9LlcD0pBMS6Cv+ODPB1abRiwFCA1Ga9KNpI4fcFuUwx5rvw8pQ1w3ZdkQ
+         as587K1chPYJO3DuRxKtjrXBVqhvUqKnmbUGqzd12N8/NKq1+OwDjXWgRSw5pjzQ0dZc
+         J/wg==
+X-Forwarded-Encrypted: i=1; AL+hErFPnYWXCUDQRSGj4NHjRH8spTNsXOLOnZxWTimrtyhRiTubrpMafrzh5vPPLiK/ZKpgtJmfPEs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEYW2wyAi/JRpXDOM9tz4fjsZ2sb5lDGoj4N5K9oP6ms5Rapkcn
+	hMJy2xlyLa/n5Q29OclQkx+5pfrLq8UPuBY3BVMyfDs46xlP2Ut8zueZbcwaS3rH
+X-Gm-Gg: AZFdTZeHoPLP6jzry14Fp6OID655U5kr3hyyA4aBB+28lQXnF2+XbirGEAdRQI0hLMK
+	ypLNs0NWPqR8FtPcjSHwn8ZZzNBSF1hgDXeOU6ueGT//fL8kAnIG8Mlf0MLiH+Uvxpf/nIHJO0r
+	NpvIBBE3k1XDUTpr17he1Q393TQupkDdkeH04wB8aqyPuwFGLS55fvTcRdc+a+lbtzKY9BWXsN6
+	s0G1cdLmWaLZpKN6T+Ou1gRJtUyZBKwtIBluZsyU95k3G+KDunumW/jIzyMX0Fv3L4ES6X/PSup
+	acCm74UBYVzp29KxbNQdX3N5JQ4eaOZ1QVJCbY6KuzSvblj8/XA+vANxo9i7C0mH+ZbZqoYd8CT
+	2seY/S+CrUQplWbICrcqJMDU3Gx9EhD6e92Dvzd4uycDkZ9jY+QfptXVCt382DIva7tuc06gi1E
+	c6SC6i3xM6zGBV28GYCnN1YWxAD3K6LoLcDRU0G92akxY9mbMfXlL8tr/+1wMvjlCvU13Qxvjex
+	91Te3ce+iU4rv2QTHhCvyKEKaCrt/SqFSQGbXLmpmGAnz82KG5KzsCk1bcA+wm2G1LDDCXDVVo9
+	P4B6pZOfG4saNZDQwtTbEC6HhNndIMfa31mHaqTrwjNEdnwbo7varaQWyuNnT/Iks6dGm499rAo
+	=
+X-Received: by 2002:a05:600c:37c3:b0:4bd:cc46:8669 with SMTP id 5b1f17b1804b1-4bdcf8d62f3mr533475945e9.22.1798763947236;
+        Thu, 31 Dec 2026 16:39:07 -0800 (PST)
+Received: from archlinux.tail29d403.ts.net ([24.133.120.15])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb734a072sm907823515e9.8.2026.12.31.16.39.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 16:39:06 -0800 (PST)
+From: =?UTF-8?q?Orkun=20Emin=20Sar=C4=B1?= <sariorkunemin@gmail.com>
+To: Jeff Johnson <jjohnson@kernel.org>
+Cc: =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>,
+	Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
+	linux-wireless@vger.kernel.org,
+	ath11k@lists.infradead.org,
+	ath12k@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH RESEND 1/2] wifi: ath11k: Fix the tailroom check when reassembling RX fragments
+Date: Fri,  1 Jan 2027 03:39:03 +0300
+Message-ID: <20270101-ath-defrag-tailroom-v1-1-b3a4af0e74bb@gmail.com>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20270101-ath-defrag-tailroom-v1-0-1a5d81b509ec@gmail.com>
+References: <20270101-ath-defrag-tailroom-v1-0-1a5d81b509ec@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,75 +105,57 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798763848; l=2102; i=sariorkunemin@gmail.com; s=20261103; h=from:subject:message-id; bh=OtcVBshk7NnGPBy60JrjLIMoX01u54w0OazPiTapzK8=; b=5beAIv/98DgXVb1bSxIK9iIoL8K0XGBxYdG0aSXiXWqQw6Z047qrAxbzvVxRx6Gf6MFFTKfWH DcFogeUTfcaAGxwRNZ++YutKgFaEYDNVMp39fviP+c79f/SY+IE/Lna
+X-Developer-Key: i=sariorkunemin@gmail.com; a=ed25519; pk=MJ3Y3somkGDQVAXOSR189QAqWOcfzYCRkL1cSQgJXnE=
 Content-Transfer-Encoding: 8bit
 
-The RK8xx PMICs are specific to Rockchip platform designs and Rockchip
-platforms released so far do not provide firmware-based poweroff
-functionality in trusted-firmware-a or any other firmware-parts.
+ath11k_dp_rx_h_defrag() expands the first fragment when
 
-On ARM64 platforms the EFI driver will always register its power-off
-handler if firmware simply reports that efi_runtime_services are
-available. Having basic EFI support i.e. from U-Boot helps of course
-for things like booting generic images.
+	msdu_len > DP_RX_BUFFER_SIZE + skb_tailroom(first_frag)
 
-So with the current status, if EFI is enabled in U-Boot, efi_power_off
-will run before the rk8xx-based power-off, preventing actual power-off
-spinning in the final empty psci_power_off call to TF-A.
+and then appends the other fragments to it with skb_put_data().
+msdu_len is the length of all fragments, the first one included, so
+what has to fit in the tailroom is msdu_len - first_frag->len. The
+check instead allows for an extra DP_RX_BUFFER_SIZE (2048) bytes that
+are not there: below the threshold nothing is expanded, and above it the
+expansion is still short by DP_RX_BUFFER_SIZE - first_frag->len.
 
-In commit d40908f2621e ("efi: Fix efi_power_off() not being run before
-acpi_power_off() when necessary") the EFI firmware-driver already solved
-a similar problem with acpi-power-off and simply set the EFI poweroff
-handler to SYS_OFF_PRIO_FIRMWARE + 1 .
+So once the appended fragments need more than the tailroom of the first
+RX buffer, about 2 KB with a short first fragment, skb_put_data() runs
+past the end of first_frag and hits skb_over_panic(), unless allocator
+rounding happens to leave enough slack. For example, a short first
+fragment followed by two fragments of about 1200 bytes each: every
+fragment fits in its own RX buffer, but the reassembled MSDU doesn't.
+The fragment sizes are chosen by the transmitter, i.e. the associated
+station in AP mode or the AP in station mode.
 
-The somewhat new psci_hibernate_init() uses SYS_OFF_PRIO_FIRMWARE + 2,
-but as the commit adding it explains "This will allow hosting environments
-to determine that a guest is hibernated rather than just powered off".
+Compute the missing room from what is actually appended.
 
-As we're talking about real hardware here instead, this does not create
-issues now or in the future.
-
-So while not the most classy solution, use the same mechanism to move
-in front of efi_power_off, by setting the rk8xx priority to
-SYS_OFF_PRIO_FIRMWARE + 3, to be in any case be before any PSCI calls.
-
-The rk8xx poweroff handler is conditional on the system-power-controller
-property and if set we can be very certain that "we" are supposed to be
-in control of the system power-off.
-
-If future firmware variants want to do power-off-handling themself, we
-should simply expect that the devicetree handed to the kernel does not
-contain the system-power-controller property.
-
-Fixes: 128115b520c6 ("mfd: rk8xx: Register poweroff handler in atomic phase")
+Fixes: 243874c64c81 ("ath11k: handle RX fragments")
 Cc: stable@vger.kernel.org
-Cc: regressions@lists.linux.dev
-Closes: https://lore.kernel.org/regressions/065715c1d0a40709680e50b84bb62803a34da4fb.camel@yahoo.com/
-Tested-by: Sally Haj <sallysocial-int@yahoo.com>
-Reviewed-by: Sebastian Reichel <sebastian.reichel@collabora.com>
-Signed-off-by: Heiko Stuebner <heiko@sntech.de>
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Orkun Emin Sarı <sariorkunemin@gmail.com>
 ---
-changes in v2:
-- add received tags
-- move to +3
-- explain how we don't conflict with the virtualization-specific
-  psci_hibernate_init
+ drivers/net/wireless/ath/ath11k/dp_rx.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
- drivers/mfd/rk8xx-core.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+diff --git a/drivers/net/wireless/ath/ath11k/dp_rx.c b/drivers/net/wireless/ath/ath11k/dp_rx.c
+index 6d95f7b343..73e6c4e204 100644
+--- a/drivers/net/wireless/ath/ath11k/dp_rx.c
++++ b/drivers/net/wireless/ath/ath11k/dp_rx.c
+@@ -3387,7 +3387,8 @@ static int ath11k_dp_rx_h_defrag(struct ath11k *ar,
+ 		msdu_len += skb->len;
+ 	}
+ 
+-	extra_space = msdu_len - (DP_RX_BUFFER_SIZE + skb_tailroom(first_frag));
++	/* msdu_len includes first_frag, which is already in place */
++	extra_space = msdu_len - first_frag->len - skb_tailroom(first_frag);
+ 	if (extra_space > 0 &&
+ 	    (pskb_expand_head(first_frag, 0, extra_space, GFP_ATOMIC) < 0))
+ 		return -ENOMEM;
 
-diff --git a/drivers/mfd/rk8xx-core.c b/drivers/mfd/rk8xx-core.c
-index 058cd4ed671a..a0d76cf1b7db 100644
---- a/drivers/mfd/rk8xx-core.c
-+++ b/drivers/mfd/rk8xx-core.c
-@@ -875,7 +875,7 @@ int rk8xx_probe(struct device *dev, int variant, unsigned int irq, struct regmap
- 	if (device_property_read_bool(dev, "system-power-controller") ||
- 	    device_property_read_bool(dev, "rockchip,system-power-controller")) {
- 		ret = devm_register_sys_off_handler(dev,
--				    SYS_OFF_MODE_POWER_OFF, SYS_OFF_PRIO_HIGH,
-+				    SYS_OFF_MODE_POWER_OFF, SYS_OFF_PRIO_FIRMWARE + 3,
- 				    &rk808_power_off, rk808);
- 		if (ret)
- 			return dev_err_probe(dev, ret,
 -- 
-2.53.0
+2.98.0
 
