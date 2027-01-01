@@ -1,54 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.209
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798795034;
-	b=rwhe+HUWcUOeDIp/57oOALm35om7Oq/ivMHtg1XIaUbT3rSK/5LM0UVI9HWYLxLM4EqX
-	 jKSDftabIR54hV5Cjec9ekvLcKJYC1yZTN1jY5ClApxfvwmEbTwEt28KAjDsnqbcn8vVD
-	 Xa086Bu4wJ691L9xRIAErognPctzuGa2yZ76B3J+7YfJHarib0Spw06K/4zejiztIuUUL
-	 fZM1AHm736b13aQIRz0tgH6uNBjYFXseKEL2pv+gzI1gdgVejjZLr2wuwBCNJXfslAYR0
-	 ENMphHheloZE8WENQI4X2+kg7L5OKRcxrODrlLfONyRwXUIIrOERnS6bD0Y48TO4XKQ==
+	t=1798796171;
+	b=Ph6HjKVeCFJ/bRYiDOeKRspMO9B7naxS+SG2Z5ZctIOQ6zp+XdLQXo5DiDtYfiTm/MtS
+	 cjMFc1pVx2r6en8+qVTrzJAqkdmNlTuCkJh1ROCPe2vIJ3l08sl2UtTu6eC2nC+nLCWqm
+	 SBoAi8tojcAy3BZCIpVBPV6sPuCrT2MAgYZdHNGMaBpZbV8AxNIkQ9KDhkdp1wIQiidus
+	 sn+NzdwM6tt6HbaTL7O0mQss+JJbah5LeAVWZTSP2UpEdhwCMbwrVyeQjq1xgU31+Cuk4
+	 X+q3WU7lxULYj9WnuHkynS49NLaNooRSu9IkJ5LXAnORujOIGsK/PObkhW08PJRNRLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798795034;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=UAVr+V9/as1yT03u0X0nAl/Tx+gG8P10o+XDonUd9+o=;
-	b=Hrp0S0XQZlTp/54b1cXpyjuw4LEABRj9FMeb5CaLQsx1Os4Ra2T7hZxhIu+C9Yvh8mcc
-	 lghogr/YbcbOCf+0ChFEuyXwn1TnYYMv1RgoNSsEnv/zgccasPxrqeBD4vSdBLjowZboW
-	 /nGjsUqr/BGYNpGKXiXDwBx7gstytT+tUNEArrQBEIqXN2X24IJ3mrOuLMwM7AXi2qm2P
-	 jImlOTcLjZphnt7lcgKF7oTYw4bl2RQlKVnUbAlr+wYpH/F5zWhbOus75NXbCnq9KgTxh
-	 TUrzyPhssBWzcueOQxu3DweUcQ1TbMmpHcMr3EwoCD5aYrMEgenD22JKzqPDRVM0caw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798796171;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=2f+Us3NLhteh/QSfYho6FPXa7r/N2tZ/lI8z2AYUn0U=;
+	b=b6DJNUZi8EwBafDgeaR+IE2LViTLUpnIEVeHPrQ/l128Oby+NjF+LquvteLc7wRKuHFJ
+	 VEy8fb7+179ddtrFiEj1kvqFre+rcmhPa1HmLLVH9a/iRArT6RNHrVjer4JUIh07NgvXS
+	 EqquNluI8GtkDHO1XyOCNC3602Ixe0TBd2/1MdlkwAwhl8SwZrxNuujmcMAjTH1UINSox
+	 75jY6TqM1JZbRirqRp7pSwacyCGYWehYhh/o2VR7cY9ucfNs612QBP+l+XyioSf91OLxo
+	 bLNczAHf0KbnSnVStTUi/vn3LcZZkEDr8VL8dV06q+4DNigMSmslZssIvwz90cfcTzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TbqwBKif;
-	arc=none smtp.remote-ip=91.218.175.209
-Received: from out-209.mta0.migadu.com (unknown [91.218.175.209])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0knunWrq;
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78D6E606A31F
-	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 09:17:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78D6E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3651B606A683
+	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 09:36:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3651B606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TbqwBKif
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=5OiTf54962tf4hLup3pvnTV0fokPT3/5YGYiu3Xyn2M=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798795025; v=1; x=1799399825;
- b=TbqwBKifYsAqv6MDA6yRRkyk3gxkuRTUnMRY97joUxSIPmuwTN6BpUFoDpFuaehzoIJhkViM
- TI3XtZpHitelVIb1aI9DdV91GwKRVJ8PdyT+0DGxbEmV+F/sEJ8U05qc5Ie62uM8QmzYx/3ZLps
- au3bRBAp4gmjIWU15BYSAtCI=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 952b429a0f593a0e;
-	Fri, 01 Jan 2027 09:17:05 +0000
-X-Mizu-Trace-ID: 952b429a0f593a0e
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <0a6778f3-85bb-44d9-916a-1eb6575c22b2@linux.dev>
-Date: Fri, 1 Jan 2027 17:16:59 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0knunWrq
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-38ab8092b33so13039518eec.1
+        for <stable@vger.kernel.org>; Fri, 01 Jan 2027 01:36:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798796170; x=1799400970; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2f+Us3NLhteh/QSfYho6FPXa7r/N2tZ/lI8z2AYUn0U=;
+        b=0knunWrqQIBi9JTjfZSZBOBNPgu6EU6h4vw+EXOafWK/3meM74qdY5fN1f8gWq6tIt
+         GM0B7pb7DDZROdUIDRhelYmf7UZdbB61MEuOPVY6XEr+JXUEiH8RuMERRuiu6tOf0lVo
+         scbv8dnXZCwTVSkp4OvY+uDBY3nE0RgoQPeSQmsdmcwNbl9yKMNLY3rZvKKWVkvLL+mY
+         Tnoz8bgoq2rVwMsAbyX6XV/MMj8/Yss5d7pDLHuDbhIIyrGmybWG9ZcVi3yUq23ONisk
+         NniSPdT5LJgJXJCce/MMSG8T8Ipp35rlA0tdqY3V7dNN1MVNjogvpLOvTjdlfy38bD7N
+         D3Hg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798796170; x=1799400970;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2f+Us3NLhteh/QSfYho6FPXa7r/N2tZ/lI8z2AYUn0U=;
+        b=1UlXpsxbZJtlh9jiXzOY7gKUYVVlBQtzEQAkSgopKsJ4bUJaO2P2Yw0XDi1HkI45eN
+         udDzVg+OaM3AlfVD0Zi1NGozTDDCuOR5srfZ95nvaIOYzSQ/zrye4WC9Oj6ddmrIfdqh
+         MUVK95izWxH4IiCaKlTIGtdhdwVONiAgRKi4dy6TsE1imbwcf/+zCBeXJfirfhx8l8V5
+         VU5//hao0IqSkFswXwcNV8r8Ikmxh1RhIEqvKeRXBj02DM4DvXx4Yn9aj7j39MYkmCyc
+         0fJA26Zhd6VcaWUeeF+bntdmetqLBh81IfQIDGa8/XTWRPNPQveYYzd8GqlagbNXylBG
+         xosw==
+X-Forwarded-Encrypted: i=1; AL+hErHaJpApI96ntQR9nb4EqOKjLoxe0R4ubVeTO5FkuB4uWsGuc5U4JCb3oVFYgmPUAnxT5SgTIXE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF0RZtvv7rZl7gzQXM4NVFS56rOsjc8y7OeSSFHILkPm7AVLujP
+	cECl51CWSdpQ7y+k2P5LY/N+yb0K05K1cCD550CuoPLfpus4pI29O5jXql1NFA==
+X-Gm-Gg: AZFdTZekLs9zgDni8zZ5BE4HNFW9uSvKpdIeUuJuaNW55XcfJN21eSzSz5xgOl0ZGuA
+	RzswCQewjvvw2zCOikHYMfFddslhyflc8ESHJYJCQGp3pwDznvmtGF7pQ953yyGuOOyNmEip7uc
+	LzVgSePA864t9Ui556z4v02IuDbez2Vqv3XdTlc6TSocbJYBWyQdF/86CI5qrw/ZImoeYk9wNje
+	zYWWgoviZ6os45TBPkSF213npMfPWO+7emP6rkS1+bURdlrXrSgd3ewtE1DBCi7z19asLBb3CB+
+	UrTV2Yg2+yMRlux+hZPVQWAKWAYZFOy158dN7aMRDVOX58jkXb0Fe40ovSZqKCbDeigErV4cz4/
+	jH3j6HDZ8+pDe2wrLsSesFx5f+Huq0sM2bJHZJ3pcanTq5wibNE/cNBEXegm/tZdjr2Cb0cpf2Y
+	FvCXDGRUOSujRjTjU9WbLZqJrX7mQBNqG9SOjWzDpqfA0RFkt8kTEGKItpveLmu9rbuBxSxNzmm
+	+9pysqFyFwysAiDXVeS6p8qbNKh2UWgndYSGBB9EHt5Ny/blufqlA+BpY06cODSXZwRYARjiX4g
+	l6FkEwkhwrLdvpilrSkdmXxrw7ZQw6kTG1i3fIaKTpBzNw==
+X-Received: by 2002:a05:7300:dc05:b0:38a:c38a:aa84 with SMTP id 5a478bee46e88-38b278e3df9mr38444691eec.24.1798796170160;
+        Fri, 01 Jan 2027 01:36:10 -0800 (PST)
+Received: from SGN-LDSENG.tasernet.com ([2405:4800:5c80:2a::c4])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d4f4535c9sm44949639eec.5.2027.01.01.01.36.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 01:36:09 -0800 (PST)
+From: Cong Nguyen <congnt264@gmail.com>
+To: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
+	Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>
+Cc: Ye Xiang <xiang.ye@intel.com>,
+	linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] HID: intel-ish-hid: disable work items on client removal
+Date: Fri,  1 Jan 2027 16:36:03 +0700
+Message-Id: <20270101093603.1855656-1-congnt264@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,59 +98,46 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v2 0/2] ppp: fix two multilink reassembly bugs
-To: James Carlson <carlsonj@workingcode.com>, james@jamessawyer.co.uk,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Paul Mackerras <paulus@ozlabs.org>
-Cc: linux-ppp@vger.kernel.org, netdev@vger.kernel.org,
- stable@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>
-References: <20261229-ppp-mp-v2-0-1c8347fdf5d7@jamessawyer.co.uk>
- <8dd363a1-4b85-4033-b9f9-1ef0c0ea76ff@linux.dev>
- <a13e39a9-00ac-4cc7-aecb-69e5dbdd22e9@workingcode.com>
-Content-Language: en-US
-From: Qingfang Deng <qingfang.deng@linux.dev>
-In-Reply-To: <a13e39a9-00ac-4cc7-aecb-69e5dbdd22e9@workingcode.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-Hi,
+hid_ishtp_cl_probe() allocates client_data with devm_kzalloc_obj(),
+allocates hid_ishtp_cl with ishtp_cl_allocate(), and initializes two work
+items: client_data->work (queued from hid_ishtp_cl_reset()) and
+client_data->resume_work (queued from hid_ishtp_cl_resume()).
 
-On 1/1/2027 3:07 AM, James Carlson wrote:
-> On 12/30/26 4:09 AM, Qingfang Deng wrote:
->>>   drivers/net/ppp/ppp_generic.c | 16 ++++++++++++++++
->>>   1 file changed, 16 insertions(+)
->>
->> I don't think PPP Multilink has any active Linux users these days, as 
->> it was designed for slow serial links, not for modern networks.
->>
->> Given that it's outdated, unmaintained, and flawed, I'll consider 
->> removing it sometime later.
-> 
-> I'd agree with that. Though it's designed in a fairly general-purpose 
-> way, the big motivator for multilink PPP was ISDN. The residential 
-> version of ISDN ("Basic Rate ISDN" - BRI) had two 64kbps synchronous 
-> channels that were just about perfect for multilink.
-> 
-> It's technically possible to do multilink PPP using other serial 
-> connections, but it comes with issues that make it less advantageous. In 
-> particular, any variance in delay between the links gets magnified by 
-> reassembly and avoidance of reordering, which means that if you have 
-> typical error-correcting modems in the way, it won't be pretty.
-> 
-> Given that ISDN carrying PPP (sync HDLC, V.120, V.110) has pretty much 
-> run its course almost everywhere in the world -- I think plain old dial- 
-> up is more common at this point -- I'd be surprised if anyone needs it 
-> except for a very niche application. And even then, you might well be 
-> better off with good OS support for parallel links at the network (IP) 
-> layer rather than down in the data-link layer.
-> 
-> It had a good run.
+hid_ishtp_cl_remove() destroys the HID devices and frees hid_ishtp_cl via
+hid_ishtp_cl_deinit() -> ishtp_cl_free(), after which devres frees
+client_data, without stopping either work item. If reset or resume work is
+pending or executing during device removal or driver unbind,
+hid_ishtp_cl_reset_handler() or hid_ishtp_cl_resume_handler() can run
+after hid_ishtp_cl and client_data have been freed, leading to a
+use-after-free.
 
-Thank you for the information. The Linux ISDN subsystem was removed on 
-Linux 7.1, which gives us a good reason to remove multilink PPP too.
+Disable both work items synchronously in hid_ishtp_cl_remove() before
+tearing down the HID devices and freeing the client so any running work
+completes and neither callback can re-queue it during teardown.
 
-Best regards,
-Qingfang
+Fixes: 0b28cb4bcb17 ("HID: intel-ish-hid: ISH HID client driver")
+Fixes: e48bf29cf9d6 ("HID: intel-ish-hid: use async resume function")
+Cc: stable@vger.kernel.org
+Signed-off-by: Cong Nguyen <congnt264@gmail.com>
+---
+ drivers/hid/intel-ish-hid/ishtp-hid-client.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/drivers/hid/intel-ish-hid/ishtp-hid-client.c b/drivers/hid/intel-ish-hid/ishtp-hid-client.c
+index 47cc2fb71810..2c8dc7a1ccb5 100644
+--- a/drivers/hid/intel-ish-hid/ishtp-hid-client.c
++++ b/drivers/hid/intel-ish-hid/ishtp-hid-client.c
+@@ -845,6 +845,8 @@ static void hid_ishtp_cl_remove(struct ishtp_cl_device *cl_device)
+ 			hid_ishtp_cl);
+ 
+ 	dev_dbg(ishtp_device(cl_device), "%s\n", __func__);
++	disable_work_sync(&client_data->work);
++	disable_work_sync(&client_data->resume_work);
+ 	ishtp_put_device(cl_device);
+ 	ishtp_hid_remove(client_data);
+ 	hid_ishtp_cl_deinit(hid_ishtp_cl);
+-- 
+2.25.1
+
