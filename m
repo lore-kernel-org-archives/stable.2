@@ -1,88 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798762992;
-	b=XmULjV9C84ei5ZE9TKfFWwTLCWRQOyDdy9GyV5dFjx2u11cb4XT/0itv3K0jnDpfeGjP
-	 P848vBLS+lhgYGidTc97PUkej4P5zLqF/EgXCt/ZlQ9aiIaPh8NLd+D5y7fcjtunmRrUA
-	 Ghg3wUBazGF7Xd+gYe7rrTNEQjpF2SWfUJ0zbA6y0M8ykx+lGBCnCbafxEK4zgdCF2pgi
-	 Vt+SkE3OB0I5XLOSuKY3WqE5Fdc1RCBEkXviHY1uRquqmaZgGNkNb+vg67/Z12YiP2PEL
-	 j+ec9mTh1FEXlLhvSdo5+RxkgzolT5mimg9q1yIBsmtCrpqThTWXpKnsM2KjdrORHtw==
+	t=1798763456;
+	b=nUO8MmNWpL/f8FBFMghIp9PRD9Vfse96+UYZ0sA9wkUI4sa/yW7jIamV5aopCWS5oerf
+	 3P/x6Wz26oSlt/XfZE9hjw7OfhGOTDI2SK29T7ijLfQexU2kUELYF1UaKzPxjd63nrQQb
+	 i1MJSbH+zlOr7OL+BKIQKyy1Fs2hidSJtTfFE0Tk6VgVHJ4saDIcwg7ulg+ktBfMGRvLe
+	 O+65Gqs7ZRgB85ji758dM0PESXdiC3CpYIHSjvyOBnIH0jH7hqfT81SBJny9GxOn5xh3t
+	 UHjf07/VRwirPZNK3nomuMZ/tyIcoUcVQnh6qQyD2KNpAJmBioHm+qJ2ozz/Nq7kSfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798762992;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=tBlhoVyvsOjenrpbNV0L1Ckr4POeah/jL0UvegdhCmc=;
-	b=CvXZAkXi5RBjxXq4pk8P+i6vqlBHJ+qfxgDccxvdRuqLOB+hqQ8Fkh9OXjPdIFnB0hQo
-	 4V5aB3+V/J7AAVpeVCcTM0n4nx5LyoFH9wnJda5Tzddhtqgr8vVj1gtYVJFPqCdl/Tufv
-	 HzsSiy0eJ9Ku08s42THJp36xl0/DidXvNc/SDoDePJp6/eR6DNVKn+g9HuSoeKs972Mrp
-	 bhH6h4RbIWBGDJNtzJgQ0rrs6s4tFYkeNMdggpxDRXsq5XKo0L1+Yns5S0zR4NA7y6+lj
-	 V0XAvI4YedFbL7LLK4mFhM4HlhlYpC/EG9l1nCacO+hXbeZLpL/dwt9UGY+MbMgYgpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798763456;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=kPKt+k+8rtOkXyiVIBZBomne4W3awxtPAKcLqDPgIeE=;
+	b=LAPZUAtMQjitD+Weftf9nHsS6dq280v1lQvQH35/sEyPSczmMm3C1/pdD++/5byPMAZn
+	 6Kp5elD/YaYYVO0k+X8cR7KN1RTNqPgsnY988yKe0cWxIjvC+hSLeqWql0tNmP8J44hoe
+	 S77Rdn5WYTSS4yQqaZk3TGjrUdl0OSnUsjOss1XZxRXGVtokBtvaU1LMeCa3CIMVQwCxf
+	 grc31STO8GaihQ+lXYpi7mC0A6EM5FDa+lga4C3ZY+70kCisCXhM8NZTnROElo48EMP01
+	 0NuUBqM7zZ0YZcJKEBxYuhLBejnw4tjLwYEe86l7NTWo+h8QzZzfcALvSvwr0YXamFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AFfij3zC;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UKBhFMhI;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21EAA606A683
-	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 00:23:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21EAA606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14FDB606A31F;
+	Fri,  1 Jan 2027 00:30:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AFfij3zC
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4f16819c856so3229591f8f.1
-        for <stable@vger.kernel.org>; Thu, 31 Dec 2026 16:23:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798762990; x=1799367790; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=tBlhoVyvsOjenrpbNV0L1Ckr4POeah/jL0UvegdhCmc=;
-        b=AFfij3zCzYDKcjxbFySmUnSIYCcUScuKiObhcx96nMyjLY8XUNz0BLAVGgsCK/R5qV
-         Q7fWHQLzlsRqYhG2Y9LWbJuOedBc9FVuwgWyQsTC351ddxObyEvafA83RVOoUE63Swb8
-         0Qtea50TN/lpX97wseq/Dib2QKD1yjzn+wZwlKrV0U+IwElsIO7Q+ohFvd+hbrGiscig
-         aNulqjUz8vRbA95K+vOB0IlTEEvb1c2/ooDl84R6gYBKARBrkwoIRtGdLzjVevM5kuRK
-         wleSwyQw4cKTY5ufVmU98aGH6MRkOKDI8QtNOUNtnIgbc821/mZNzhSshhmAPXdbJ4en
-         Lqpg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798762990; x=1799367790;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=tBlhoVyvsOjenrpbNV0L1Ckr4POeah/jL0UvegdhCmc=;
-        b=BrSAnP3CnVUcFeKLRPaAI1A2eYgA0IplM4W8eyVqT0up8oaFLb3EglcM791gSxSxnV
-         KPQVQmw1INf8zZ8sqmg4fVnYwYYePejeE6iw2tDiwNfL7diWbhbcU4LXww29/dWfLYtp
-         kCdUk49pPTlVlyMSfmMH2iL0HhSB/Ohv8HHeFreb7jX3cu02NgkGF561SrR8YB3w+z0C
-         fo4TcFZcvy6meLtVSugCfvQg4mNeSLLuprfwJVUislJNasopax9YWDL2fzVYFzSZ8OL4
-         g+V9Sy4EBJDEKFZw2obeX1dPZPI2DwPrjfKdhW9JtLUliNvOEa3eKZ7PXcaa+hSP/UE2
-         uLmQ==
-X-Forwarded-Encrypted: i=1; AL+hErFJ7egXYpjnS7j92AMedV7n3yvh6YgnClThS5UkDB1rdMRtRelgIjB4J92bKv0sYtDk1dJ7Uhc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFzqNeNUPpTsQL3WLj2G3Tp556Hz+HeMcer8irVEnQ0gwm1IepS
-	O12AjcN8nNs/+EJrUCBwgtn6JSKELMdebgw4sLcZUFOm+I4QUk/HYBaE
-X-Gm-Gg: AZFdTZc2smfiGx3/cfNLV4K8eT/p7FtMSTHluNq6X3z1njOyDl9kpvF6Dxx6/FNpNN+
-	a7aIIIEKPIP/98aEiVoHA1Y3xytzg6bLuuNzAp07g5Kks3B84xBljjs3e6i44SD29rqw4x5rbkz
-	8dAkmVf4RJhsQ/BkJcUOdSg9heAhEozXGYiqtpXjupMQPfFlBEmQZrSGKYD04HqUFA7riL+8Oyn
-	6fJoAI5dfwD67wWSsrB+howVYXGzNQhSBSig7QKC9syGCqvXPs0E/Mz+2yEz8HevLkxM/K/1pb5
-	hk/RZmAdlRHkSNGrum/mRUcWNdo5X8FHyNqDaaQjP6JbsU+8lWLkeMtfH/wWnNEpe7TGmi7YELr
-	kxFH5QgdUw8QqBQImyBUIhpH09wpeGKER4otgJ/CTmczFV1g+zqvi+IHOITknAjSwVkrsHxu+bd
-	OtMZEl4mrcd01jhgQLaP9bXrUOBA8UcYrRb9eA+Vgbx1QkBrG2CMaFSMECdN1a0q5gNSr1Bzy2k
-	TbSEvQPK1OS8/jeLP4f6cJZoYkNM56Umd+kJtOLX2MMv2yiOJqXO7FErWG0WyegWYSwMOEQvy7/
-	7a0bg96aNvKYuXdNl+vQUum35c0G+cDri3hWoIP9IPQVtRBQBPy+Pqm0QQ==
-X-Received: by 2002:a05:6000:471b:b0:48c:585b:8825 with SMTP id ffacd0b85a97d-4f00dc0af06mr54282326f8f.18.1798762990483;
-        Thu, 31 Dec 2026 16:23:10 -0800 (PST)
-Received: from [192.168.0.13] ([24.133.120.15])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f135d086desm58007021f8f.32.2026.12.31.16.23.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 16:23:10 -0800 (PST)
-From: =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
-Date: Fri, 01 Jan 2027 03:23:03 +0300
-Subject: [PATCH] smb: client: use the PDU length for READs in encrypted
- compounds
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UKBhFMhI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95CD81F000C4;
+	Fri,  1 Jan 2027 00:30:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798763455;
+	bh=kPKt+k+8rtOkXyiVIBZBomne4W3awxtPAKcLqDPgIeE=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=UKBhFMhIsRfvIgA4EFHfr0eOGfaXedHn3qXVvnCsJdn6NEBQEMSofSYhLPX3NBqB7
+	 gLsnfMePsYfGGsIHt+5G4L2RsKwnGgifrcDxsgjbeyfiFOCNKdIqIh6DeWq9IR22a4
+	 /TDtxvER3WGxmEWeVklQhnxpSLTX03RK7/MuNqvmlEwTXVfyyPWr35xAwpPHTJmZzw
+	 w419ny/Is/VoGtyHDByFgi0ZSzD1kvn578n4Mzh0a83wykjXG/IRKn8w6i3iMr3iG2
+	 aeFeQUCNu8SoUmKyRhzBy2XYw9x2O5M36E9k/ECzpumMyjUWdINz98fcz2x7jjQIzf
+	 iGLONyRkQsopQ==
+Subject: Re: [PATCH net] net: qualcomm: rmnet: Drop packets if the checksum
+ field is cut off
+From: netdev-bot+sashiko@kernel.org
+To: kernel@phwe.de
+Cc: subash.a.kasiviswanathan@oss.qualcomm.com,
+ sean.tranchetti@oss.qualcomm.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Date: Fri, 01 Jan 2027 00:30:54 +0000
+Message-ID: <179876345411.2435140.4279717236518038956@kernel.org>
+In-Reply-To: <20261229-rmnet-ingress-trim-v1-1-kernel@phwe.de>
+References: <20261229-rmnet-ingress-trim-v1-1-kernel@phwe.de>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -92,104 +64,214 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20270101-smb-encrypted-compound-read-v1-1-f72997454d5c@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMwQrCMAwA0F8ZORtoi3Xgr4iHrck0wtqSbKKM/
- btVj+/yNjBWYYNzt4HyU0xKbvCHDtJ9yDdGoWYILvTOO482j8g56bsuTJjKXMuaCZUHwlMMFI/
- cuxgmaENVnuT12y/Xv20dH5yWbwn7/gFjuj04fwAAAA==
-X-Change-ID: 20270101-smb-encrypted-compound-read-652d54e7052f
-To: Paulo Alcantara <pc@manguebit.org>, Namjae Jeon <linkinjeon@kernel.org>
-Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>, 
- Shyam Prasad N <sprasad@microsoft.com>, Tom Talpey <tom@talpey.com>, 
- Bharath SM <bharathsm@microsoft.com>, Frank Sorenson <sorenson@redhat.com>, 
- David Howells <dhowells@redhat.com>, linux-cifs@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
- =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798762988; l=3453;
- i=sariorkunemin@gmail.com; s=20261103; h=from:subject:message-id;
- bh=XHMgYLx154zbIkGWP3Xjc6z3YN5LBgnM/i3pmpJL/84=;
- b=2woJ1Syip0dd/w3Gn5e26tU+ECg7Pj0KJ0WGzZy3DIue6DVFAIW/kwGmYT+67ehh2HTahls4Q
- BDOMTRnQh5YBGg9RnHk/kfJ0zGr4lT4/glWBcV1M5IoHDbbD3xxBb8K
-X-Developer-Key: i=sariorkunemin@gmail.com; a=ed25519;
- pk=MJ3Y3somkGDQVAXOSR189QAqWOcfzYCRkL1cSQgJXnE=
 
-receive_encrypted_standard() walks the PDUs of a decrypted compound
-frame.  For every PDU after the first, it copies the rest of the frame
-into a new buffer from cifs_buf_get() or cifs_small_buf_get(), which
-only clear the header or nothing at all, and sets server->total_read to
-the length of the current PDU.  server->pdu_size is left at the length
-of the whole transform frame.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-smb3_handle_read_data() still passes server->pdu_size to
-handle_read_data() as the buffer length.  handle_read_data() only checks
-that DataOffset + DataLength fits in that length and then copies the
-data to the read iterator, so a READ response later in a compound can
-point past its own PDU, into the part of the buffer that was never
-written.  That memory holds whatever an earlier response on any cifs
-connection left there, and it ends up in the page cache or in the user
-buffer of the read.  A malicious server with an encrypted session can
-do this by answering two outstanding async reads in one compound.  The
-signature check does not apply, as the message was decrypted.
+Critical: 0 (1) · High: 2 · Medium: 0 (1) · Low: 0 (1)
 
-Commit f73726b83e47 ("smb: client: fix server->total_read for compound
-encrypted PDUs") made total_read the length of the current PDU for
-smb2_check_message().  Use it for the READ handler as well.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Fixes: b24df3e30cbf ("cifs: update receive_encrypted_standard to handle compounded responses")
-Cc: stable@vger.kernel.org
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Orkun Emin Sarı <sariorkunemin@gmail.com>
----
-Found by reading the code; I have not reproduced it. The leak is of
-stale cifs_req mempool contents into file data on the client. I did not
-check whether the data can get back to the server through writeback.
+- [High] The fix is incomplete: rmnet_map_send_ack() in
+  drivers/net/ethernet/qualcomm/rmnet/rmnet_map_command.c has the same…
+- [High] The fix covers only a checksum field cut off at the tail.
 
-With the shorter length, a READ PDU whose data does not fit now takes
-the existing "payload in pages" or WARN_ONCE branches of
-handle_read_data(). Both were already reachable with a malformed
-response. They fail the read with -EIO, or copy nothing if DataLength
-is 0.
+Pre-existing issues:
+- [Critical] This problem wasn't introduced by this patch, but the uplink
+  checksum code can write behind the end of the packet.
+- [Medium] This problem wasn't introduced by this patch, but skb->csum is
+  not kept correct for CHECKSUM_COMPLETE packets on the ingress path.
+- [Low] This problem wasn't introduced by this patch, but
+  __rmnet_map_ingress_handler() computes 'len =…
 
-mid->resp_buf_size is still the frame length for compound PDUs (it is
-set from pdu_size in cifs_demultiplex_thread()). This patch doesn't
-change that, and I haven't traced whether any caller relies on iov_len
-past the PDU.
+--
 
-Stable trees need f73726b83e47 for this to have any effect, as before
-it total_read was the length of the whole frame.
+net: qualcomm: rmnet: Drop packets if the checksum field is cut off
 
-Based on current mainline (f69035c81d). Build-tested with LLVM=1 W=1 on
-x86_64 only.
----
- fs/smb/client/smb2ops.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+This commit replaces skb_trim() with pskb_trim_rcsum() in
+__rmnet_map_ingress_handler(). Packets whose CHECKSUM_PARTIAL checksum field
+is cut off by the trim to the MAP length are now dropped instead of being
+delivered with a stale checksum position.
 
-diff --git a/fs/smb/client/smb2ops.c b/fs/smb/client/smb2ops.c
-index 54f6d54336..7ac8516b41 100644
---- a/fs/smb/client/smb2ops.c
-+++ b/fs/smb/client/smb2ops.c
-@@ -5693,7 +5693,12 @@ smb3_handle_read_data(struct TCP_Server_Info *server, struct mid_q_entry *mid)
- {
- 	char *buf = server->large_buf ? server->bigbuf : server->smallbuf;
- 
--	return handle_read_data(server, mid, buf, server->pdu_size,
-+	/*
-+	 * Only called from receive_encrypted_standard(), where total_read is
-+	 * the length of the current PDU.  pdu_size covers the whole transform
-+	 * frame, and in a compound the buffer only holds this PDU onwards.
-+	 */
-+	return handle_read_data(server, mid, buf, server->total_read,
- 				NULL, 0, false);
- }
- 
+> diff --git a/drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c b/drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c
+> index aa5523f4618eb..3abda89a39cfe 100644
+> --- a/drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c
+> +++ b/drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c
+> @@ -98,7 +98,9 @@ __rmnet_map_ingress_handler(struct sk_buff *skb,
+>  			skb->ip_summed = CHECKSUM_UNNECESSARY;
+>  	}
+>  
+> -	skb_trim(skb, len);
+> +	if (pskb_trim_rcsum(skb, len))
+> +		goto free_skb;
 
----
-base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
-change-id: 20270101-smb-encrypted-compound-read-652d54e7052f
+[Severity: High]
+Should the trim in rmnet_map_send_ack() be converted as well?
 
-Best regards,
---  
-Orkun Emin Sarı <sariorkunemin@gmail.com>
+MAP command frames leave __rmnet_map_ingress_handler() early, so they never
+reach this new check:
 
+	if (data_format & RMNET_FLAGS_INGRESS_MAP_COMMANDS)
+		return rmnet_map_command(skb, port, data_format);
+
+For a flow enable or disable command on a valid endpoint, rmnet_map_command()
+passes the received skb on to the ack path:
+
+drivers/net/ethernet/qualcomm/rmnet/rmnet_map_command.c:rmnet_map_send_ack() {
+	...
+	if (data_format & RMNET_FLAGS_INGRESS_MAP_CKSUMV4)
+		skb_trim(skb,
+			 skb->len - sizeof(struct rmnet_map_dl_csum_trailer));
+	...
+	dev->netdev_ops->ndo_start_xmit(skb, dev);
+	...
+}
+
+If deaggregation is off, the skb keeps the csum_start and csum_offset chosen
+by the sender. When the checksum field is in the last 8 bytes, skb_trim()
+removes it and ip_summed stays at CHECKSUM_PARTIAL.
+
+The direct ndo_start_xmit() call also bypasses validate_xmit_skb(). Can the
+lower device then get a checksum position behind the end of the packet, as
+described in the commit message?
+
+Could this use pskb_trim_rcsum() too and free the skb on failure, or set
+ip_summed to CHECKSUM_NONE for the ack? If this site is left out on purpose,
+could the commit message say why?
+
+[Severity: High]
+Can the same warning still be reached when csum_start lies in the headers
+that were pulled before this trim?
+
+Both branches of __rmnet_map_ingress_handler() remove the MAP header with a
+plain skb_pull():
+
+	skb_pull(skb, sizeof(*map_header));
+
+and rmnet_map_process_next_hdr_packet() in rmnet_map_data.c does the same for
+the MAPv5 checksum header:
+
+	/* Pull csum v5 header */
+	skb_pull(skb, sizeof(*next_hdr));
+
+If csum_start is inside the pulled bytes, ip_summed stays at CHECKSUM_PARTIAL
+and skb_checksum_start_offset() becomes negative.
+
+pskb_trim_rcsum() does not catch this. It returns 0 without a check when
+len >= skb->len. When it does trim, pskb_trim_rcsum_slow() only checks the end
+of the checksum field, so a start of -2 with a csum_offset of 16 passes.
+
+If the packet is then forwarded to an L3 device without checksum offload,
+skb_checksum_help() compares the negative offset as unsigned:
+
+	if (unlikely(offset >= skb_headlen(skb))) {
+
+and would hit the warning quoted in the commit message. With an rmnet egress
+device using MAPv4 uplink checksum offload, the hardware would get a wrapped
+csum_start_offset such as 0xfffe.
+
+>From reading the code, one way to get there is a tap lower device changed to a
+non-Ethernet type, with RMNET_FLAGS_INGRESS_MAP_CKSUMV5 set, deaggregation off
+and csum_start = 20. The 14 bytes from eth_type_trans() plus the 4 + 4 bytes
+pulled by rmnet give a start offset of -2. This setup was not executed.
+
+Would skb_pull_rcsum() work for these header pulls? It resets ip_summed to
+CHECKSUM_NONE when the checksum start is before skb->data.
+
+[Severity: Critical]
+This is a pre-existing issue and was not introduced by this patch, but can the
+uplink checksum code write behind the end of a packet that passes this check?
+
+pskb_trim_rcsum() only validates csum_start + csum_offset, which a tun writer
+can choose independently of the IP header. On egress with
+RMNET_FLAGS_EGRESS_MAP_CKSUMV4 and tx checksum offload enabled, the position
+is derived from the IP header instead:
+
+drivers/net/ethernet/qualcomm/rmnet/rmnet_map_data.c:
+rmnet_map_complement_ipv4_txporthdr_csum_field() {
+	...
+	txphdr = (void *)ip4h + ip4h->ihl * 4;
+
+	if (ip4h->protocol == IPPROTO_TCP || ip4h->protocol == IPPROTO_UDP) {
+		csum = (u16 *)rmnet_map_get_csum_field(ip4h->protocol, txphdr);
+		*csum = ~(*csum);
+	}
+}
+
+This position is not compared with skb->len or skb->csum_start.
+rmnet_map_complement_ipv6_txporthdr_csum_field() does the same based on
+nexthdr.
+
+For example, take a forwarded 60-byte IPv4 packet with ihl = 15, protocol UDP
+and a csum_start/csum_offset inside the packet. The two bytes at offset 66
+would be inverted, 6 bytes behind skb->tail. If there is too little tailroom,
+does this write land in skb_shared_info?
+
+The MAPv4 uplink header can also name a different position than the one that
+was modified, because csum_start_offset comes from skb_network_header_len().
+
+With MAPv5 there is no write, but rmnet_map_v5_checksum_uplink_packet() sets
+MAPV5_CSUMINFO_VALID_FLAG for an L4 header that is not in the packet.
+
+Could the code check that the derived field is inside the packet and matches
+csum_start/csum_offset, and otherwise fall back to software or drop?
+
+The patch notes link a separate uplink checksum fix, which was not available
+for this review and may already cover this:
+https://lore.kernel.org/netdev/20261228121530.1107-1-sbfmt06@gmail.com/
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but is skb->csum still correct here
+for CHECKSUM_COMPLETE packets?
+
+pskb_trim_rcsum() subtracts only the trimmed tail from skb->csum. The earlier
+header changes on this path do not adjust it:
+
+rmnet_map_ingress_handler(), for ARPHRD_ETHER devices:
+	skb_push(skb, ETH_HLEN);
+
+__rmnet_map_ingress_handler():
+	skb_pull(skb, sizeof(*map_header));
+
+rmnet_map_process_next_hdr_packet():
+	skb_pull(skb, sizeof(*next_hdr));
+
+If the lower device reports CHECKSUM_COMPLETE, deaggregation is off and
+downlink checksum validation does not set CHECKSUM_UNNECESSARY, the packet is
+delivered with a wrong skb->csum. The stack then recomputes the checksum in
+software and may report a hw csum failure through netdev_rx_csum_fault().
+
+The old skb_trim() had the same result. Would skb_pull_rcsum() and
+skb_push_rcsum(), or setting CHECKSUM_NONE, avoid this?
+
+[Severity: Low]
+This is a pre-existing issue and was not introduced by this patch, but can len
+wrap before it is passed to pskb_trim_rcsum()?
+
+In __rmnet_map_ingress_handler(), len is a u16 computed from two fields of the
+received MAP header:
+
+	pad = map_header->flags & MAP_PAD_LEN_MASK;
+	len = ntohs(map_header->pkt_len) - pad;
+
+rmnet_map_validate_packet_len() checks pkt_len against skb->len, but never
+against the pad length.
+
+For a malformed frame with pkt_len = 1 and pad = 3, len becomes 65534.
+pskb_trim_rcsum() then returns 0 without trimming, and the frame is delivered
+with its padding and any trailer.
+
+No out-of-bounds access was found from the wrapped value. Could frames with
+pad >= pkt_len be dropped before the trim?
+
+> +
+>  	rmnet_deliver_skb(skb);
+>  	return;
+>
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261229-rmnet-ingress-trim-v1-1-kernel%40phwe.de
