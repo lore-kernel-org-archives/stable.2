@@ -1,100 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.48
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798826787;
-	b=iN21jg0DfK2QwSzWJomSh2Whc2I5WuPRuD6C52nZUph4ubobr0XVhx2Ak9f6JK0tV7bQ
-	 /ejk6J1DfSx5wxDGv/1wYwUkoX8uEPD2uPng+t00ZkGZa8NOmrB0IfKug9yPVBh0YaJe5
-	 EGy7WvKCtXFLurGEQyH+/DxyxPz6t9aROfqWxGmttZdMfWnW1Sf07wbXr7CZOU4zo1vzu
-	 RriDMAWJ0Shgq+uYQUTR9TbdfgNyw9Fqaeqg/S9VkYhrRqDc1lIm15Dc0Z7SOUpcLiTfG
-	 bhUUtNboTBZCcMEQ0Q9zTkdql+ZVqsfdjJE3Cf/Y4hgpdxPdWNXfIy0z9U0RvsaUOtw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798826787;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Ukwe2SJAUD5MWvi14pIIjffXzcpvVivZh5pTpRDG/UY=;
-	b=a7u00YcZp0xoMj1fzPK33cTqJgeX9Za/p71myAaGkEFUR3Eg/fl/YJM88QRcRAZGc+Dj
-	 x3OxZTaXD0C88RiGNL/cqdti6pzqTwGSbkRlbCU3PHRk88CehT62OmNGTqHejzwno5JVv
-	 nLgzDlBOdtzi742EVIIZC0Bf7se2DvCSxsgOmk8f80cv5zA10fbfT0r0XdjP4rVWlC/n6
-	 Fh36YXnpFUuBWTKgeadY+gAgDuuH6zGHnYLzo87EE78B6Qvt+lurrNu93n0z39w8+D8LB
-	 OpnIY2PdIHm432dvr7dpfaQdJ2dnyNYu6mNSMZdInCvJacRYXJzv+Y0dgOdyHxnV1cA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qf9P7HdQ;
-	arc=none smtp.remote-ip=209.85.161.48
-Received: from mail-oo1-f48.google.com (mail-oo1-f48.google.com [209.85.161.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798826912;
+	b=0r/kJaHXCvc1QZe32ezYPi9YBzfLyHj5ttvnC++vB/vBs9YAuZ8TSFno6ALCIIHx3bNo
+	 GVJmkeMLF9OqdoJQcg/6136gmYRGncKwilNLQy0e954ZjbZQXvnIYh82V9huGBV57ZMNX
+	 wyj0//v7onJGqNx8lZOmEnAwOBU6Q1GShA6bmEvFr1nKeGzjOvWJEnY1F/wbuqXNQJNgx
+	 NZHkJRSkqI17jOUFWhaPfPcY+Gv3poK0NVMCu7nLtHWvjjhOXD6seQ2R7q4xxh6FS9JDh
+	 JdrU94KDZUIVvUIV3FJaIcYgP7+w1UJCiO7tAiLSDK7YSm765wlBHCvGZu1rFfLVjlw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798826912;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=hoELc5z1s/P1xWkC39T+awApzCS/mXihJg/PDI3/Egw=;
+	b=ShF922p8ipIVv3qogUIw3Vwvy/63CyNir0rs0f4ZPg+TzespA8Dn4kl0YnwwhHbs8wcx
+	 qadYvdRJkbWAfJft6pinTwp+9O/jkVMe97LQfIFgKES5VIeLQ0YJqGZHMtZjW7aYlih8W
+	 CNoTr+AcphEszqNbZVWR0G47CKZb0rgDTEDXIYMgXvsNckarOMi4Ik6fDH8ty7xJEH11R
+	 +4j+jJvsSbfOgppI3bhVlKu+TT2gyyXgN2RgkQ/MzTwlp6KRhUmhCCCvxxGoiKoPS5esz
+	 b7A4TAUVv4HMtxfkyMd3MGQknnREhJWYHOkAkpMs3v551aAKk96QjZGuLycW8M0sp1A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MFl0t3Gu;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F44D606A31F;
+	Fri,  1 Jan 2027 18:08:32 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MFl0t3Gu
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798826911;
+	b=ZdG3aDDdOdwHyIqFsOGUOpI/RFtEs1xVsPgdpa5DA1XI3ZV6jD7pAkCNJoWcHAM9zuSu
+	 A1qtNsKI3V9pFP44d9cq7n+keLNthQgn2pkmI+bALPP27c3sB5zBjIKIvplMk9FhAzBTy
+	 5PbqbeYRYaYX122OaYJYGtEZUM5OxmnygHfwv2G/l/8U85HzR4SDSC4DuNCTGSt1kQ8K3
+	 1yG7nfAx1OKYCTDhfdqM05ovl/0cgmGkn+K54RX9iU8Lh5OLE7AbRBpzPpM+DQB3FoPGr
+	 K29TfQoTnGU1h+dqY8rkWQbre7lKcgPe+vOcpixeIsE+SYamCFDRBJbDbzo0ib5hOng==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798826911;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=hoELc5z1s/P1xWkC39T+awApzCS/mXihJg/PDI3/Egw=;
+	b=J60knP8YiJF+5qupKJUp5vg97yhM8U2jDehS6QCZ7ACvq0E20DYMcrE0x0Ov4IYyxw2r
+	 yaTNlEBhXmtxV+a2UsFXbZ7WUh1F2Obz85dIyxYZuPsMZ5hTE9Opa4jPMpMR9r9m4BLdi
+	 we7mTZFm+eG+N0ZTcEt2XUu52nd7DVCdV5nLNCkcyn1PpeNjDBj4f7d9YtCxkxK9YEVsT
+	 /sc98X+yJSTFAaiXwHITTQB6Qg3bJVpN590OLd8EHPev9kkGzZcGR8U6LKpBqYJlXHnx3
+	 I8795SzJnZK0p4pU9/G+dXIPgOSkE5X63OeNiwwWkhRKK1OT8jdx69k41yYrh8deTIA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF87F606A683
-	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 18:06:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF87F606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qf9P7HdQ
-Received: by mail-oo1-f48.google.com with SMTP id 006d021491bc7-721abbc688fso2838485eaf.3
-        for <stable@vger.kernel.org>; Fri, 01 Jan 2027 10:06:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798826786; x=1799431586; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Ukwe2SJAUD5MWvi14pIIjffXzcpvVivZh5pTpRDG/UY=;
-        b=qf9P7HdQAvRpXB4a8jihlij4ywIKDz3pLvqSwI4zf7epUps47ovNhc9qqUEjCG3IBb
-         1F9PfGJDLmFXeRCAuE3mUrPskxnTEZZJcLpSyxgYyEBPAWbDV2jNPDmtCAQ20H4zY4hO
-         kdvu64xwmvSo6xz+AfBOsZ3g1Zk91ERtOMhkJMZrHtRckdpLY/U1rZtOGd2ak2372LVI
-         kRjM8Cb/vFcCtBQJjRlS5BT4ZoB9S1BHsKkbuxACoA/J14zoxbRskDdqGjk2SzB7pE0j
-         RaYTeyYVi5GPRsULPpVDPVu8bNygS5HBAg+X/FkscL8gwI4waU69F0txC8X9+z4TnuHd
-         0Few==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798826786; x=1799431586;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Ukwe2SJAUD5MWvi14pIIjffXzcpvVivZh5pTpRDG/UY=;
-        b=B2N0y9Yi9Ty4q60xagRgN7ohgdGyRgF5aD9WodgpT8wB+JPg81RODEsJDEfYMUFjRa
-         Xj/IExdifYYrgzSkgD/GfykeLZMdD+tATljyqrNuNA2dZ1trditYwsCDb1s9Er02AHgI
-         At0exIfwW3aNeLMzoqY8ujA4h9vWXx7jgb5P0Qn6IRUM5zE2W9ajwIOG7110DDkTIAAj
-         c/82tR6OIHAQtQWswVoJcqp/DHK8RS4epeqdnOZsKGdaVj6NM/Hs1/dFKt0Rdy+Jmxwm
-         MJW07RGQC88htjKL0lRJ7xUSxSZnQq3J3zIcFpft3f7wFUp4SAydHBHgrn3h6euwEjVp
-         l4JA==
-X-Forwarded-Encrypted: i=1; AL+hErEnP0ww6pgDN7til2CwAD+cOiURrz3RrWFM6cEek7Dz7fcz1Q31Vkok19MB6EFoMBRoaqZJlhI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEmg9WNWGQMvKuYv7HW6pfuLmx5jPP3ORm/tFqYz2maUX44vOcj
-	yvXhZQ4TCadKYFtZvhnwe1ZaxZOG8HDQskIFzE/da83j/+WLIT7+ciwp
-X-Gm-Gg: AZFdTZeEXe66zRpvba0uPabv8SHjYMQjrNbBl8N+VT5ZP15rgcOU1T/YHW16CMBXNrR
-	pYytQcm1Bjk2sVGhHjr4nNEZR+A0xOdQteGOt2tCxZispbOCoV/3NMKxElaTekWzJRiAFhHyrFo
-	X/hjdz9Cj6QjRY70hKpqDZVj6LEk89+qGH4h76zjMJ7+A1m5kZ6fBmyTm1ArKt7Q08gilqjLObc
-	MhSSWn8fpAAeHnaUBSoldRmdE6DZePWqIka/Qzz1OIjbHdOeaEpGS0PrfAMrJcljVxgcRUdgqcO
-	I0Rcfx1EdNs2WxyBdJVSfjLmUPm0AfGICfkuR54fvMkRCl+JuLhY0Vud71io2oRu4JNP1Fkt1Sd
-	RvjcrmbLLGtK0vMP0I0vSpJ+YAwDXqFMyN6OtfKzJp8dLLZT177pUBUmV0k8NYoHvI8l+rQnrw0
-	jzJZq+PxgkeSCEC6Q5/DdOQReccyiBdpJL1WuCGFSTGv4kUa/28WuCEO8qFSg5bMg3dc73Hldu3
-	AfDx2MxsYLsws2tKddCIy22TMFPYAPLjBkx1kEVO6nhOSLTnDiaXYkAOSqX0zmwvaXYuzOFAxkB
-	sX6pvZ1AnrFmBvtrRRYPLg3nTqno31rweZa6mHZZglj4p5DB/JBT6vSLI0zRVMjbBfsUOlV6tkI
-	lcMvsVAkUJFR9KQ/voVzHsbsKD3jdarTwi+apHMXClQ==
-X-Received: by 2002:a4a:ee0b:0:b0:765:f458:5030 with SMTP id 006d021491bc7-765f45853b0mr1886049eaf.12.1798826785709;
-        Fri, 01 Jan 2027 10:06:25 -0800 (PST)
-Received: from 348f239e03f6.manatee-basking.ts.net ([199.85.80.190])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-5142ce364c3sm31160753fac.14.2027.01.01.10.06.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 10:06:25 -0800 (PST)
-From: James Reilly <jreilly1821@gmail.com>
-To: andersson@kernel.org
-Cc: linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	abelvesa@kernel.org,
-	sboyd@kernel.org,
-	bmasney+clk@redhat.com,
-	jbrunet+clk@baylibre.com,
-	linux-clk@vger.kernel.org,
-	bryan.odonoghue@linaro.org,
-	wenmeng.liu@oss.qualcomm.com,
-	James Reilly <jreilly1821@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v2] clk: qcom: camcc-sc8280xp: Park camnoc_axi_clk_src when disabled
-Date: Fri,  1 Jan 2027 18:06:23 +0000
-Message-ID: <20270101180623.20-1-jreilly1821@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	by smtp.kernel.org (Postfix) with ESMTPS id 584C21F000C4;
+	Fri,  1 Jan 2027 18:08:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798826911;
+	bh=hoELc5z1s/P1xWkC39T+awApzCS/mXihJg/PDI3/Egw=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=MFl0t3Guzeutp8fT/5vVtiBavSu3QAIp4ArlrmMnmIrMB56uGJEVNSyp7QfZ2MVaY
+	 EO6CJxHypPaVpOdx2uK72Bm1q0/u1QeP+32/9/kJzyCePRyUW8SfSb907+uVvrC7tV
+	 elp5I9bIsLFvoCNga/q7QONcdMEPmA3rWjnmrCTy/yBu7/2Y+DDNPgfSrWm754zkaG
+	 zVs2+h2Ml2IV2FdlwEaC3EMcI9TkSBjk+gg+Oidl6/IZv0Wi2w091hMB25tDQqNfWh
+	 Ib4iOCvff4gBXPwTZeKV3xnhz4OviArFcoHqXDDKNuZXFJYo02a3+Xo3ciZwm7i7ju
+	 4ZlHqoP6gdQWg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id AEA205510E;
+	Fri,  1 Jan 2027 18:08:30 +0000 (UTC)
+From: Alex Ainscow via B4 Relay <devnull+aainscow.uk.ibm.com@kernel.org>
+Subject: [PATCH v3 0/2] libceph: don't send a paused request when a backoff
+ is lifted
+Date: Fri, 01 Jan 2027 18:08:15 +0000
+Message-Id: <20270101-libceph-backoff-unblock-pause-v3-0-6e43c5bee322@uk.ibm.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,58 +84,106 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/4WOyw6CMBQFf4V07SV9QBFX/odx0dZbqTxKKBAN4
+ d8FdKErlpOczJyJBOwcBnKKJtLh6ILzzQLiEBFTqOaO4G4LE065ZJzlUDltsC1AK1N6a2FodOV
+ NCa0aAoJN8lQIqRMUOVkcbYfWPTf/5frhMOgHmn6VrovChd53r+3AyNbdt8XZTmtkwEBSK1FlR
+ lGTnYcydrqOja/JGhv5ry7b03GgoGiKgkt9VDr9083z/AZkFOUPLAEAAA==
+X-Change-ID: 20261219-libceph-backoff-unblock-pause-f495336b4e39
+To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
+ Xiubo Li <xiubo.li@clyso.com>, Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, Alex Ainscow <aainscow@uk.ibm.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798826909; l=3805;
+ i=aainscow@uk.ibm.com; s=20261119; h=from:subject:message-id;
+ bh=FS3Nph/pJoVKpJ3UkeGmZAh/TM70tAyUq+YkkTg8cWI=;
+ b=NXxiEPHDY12OodYp1gNZMCmXL+pchSOgDL3vs+N73R+g/wGU3blMbkiw+6tya5i2ETU9FKmjX
+ PE0PGNUkWgaB+cRzQs9sSXphUqHFrOZmyka18xte59qNAdiLBA7KQiE
+X-Developer-Key: i=aainscow@uk.ibm.com; a=ed25519;
+ pk=VlrkYHn/ahAgYEx7wjI3JQeBO/6/uCw4k8oYcEnn6dE=
+X-Endpoint-Received: by B4 Relay for aainscow@uk.ibm.com/20261119 with
+ auth_id=1568
+X-Original-From: Alex Ainscow <aainscow@uk.ibm.com>
+Reply-To: aainscow@uk.ibm.com
 
-camcc_camnoc_axi_clk_src uses clk_rcg2_ops, so it keeps its source
-selected while it is disabled. Since commit e7b59e1d06fb ("media: qcom:
-camss: Add support for VFE 690") the VFE code also scales "camnoc_axi"
-on SC8280XP, which moves the RCG from XO to a PLL.
+When an OSD lifts a backoff, handle_backoff_unblock() sends the requests
+in the backoff's range even when they are paused, for example by "ceph
+osd set pause".  Alex Markuze found this in review of the EC direct
+reads and pool migration series.  Patch 2 fixes it.
 
-On a ThinkPad X13s running 7.3.11 the camera then works only once per
-boot. CFG_RCGR (0xc174) reads 0x207, a PLL0 output, after the camera is
-closed, and every later attempt to open it fails:
+Xiubo Li pointed out that a paused RECONNECT of a watch must not be left
+unsent while its pool is full, because the pings still go out and the
+watch is lost.  That already happens without patch 2, whenever a watch
+has to reconnect while its pool is full.  Patch 1 fixes it, so that
+patch 2 doesn't add another way to lose the watch.
 
-  titan_top_gdsc status stuck at 'off'
-  qcom-camss ac5a000.camss: Failed to power up pipeline: -110
+Patch 1 now sends all the requests that rbd makes to a watched object on
+a full pool: they add no data, and OSDs take them.  In v2 only the
+RECONNECT was sent, and it could pass a lock request that was held for
+space, for which an OSD with osd_debug_op_order set aborts.
 
-Use clk_rcg2_shared_ops to park the RCG on XO when it is disabled. The
-register then reads 0 and the camera can be opened repeatedly.
+Tested in a QEMU guest against a Ceph main cluster, with
+osd_debug_op_order set for the full pool tests, on ceph-client testing
+215765260c84, before the rebase:
 
-Since commit b3c9799138d8 ("media: qcom: camss: share VFE clock sources
-by the highest rate") the VFE lowers the clock before powering off, which
-hides the problem in current mainline. v7.4 and older do not have that
-commit.
+- A lock request, and a RECONNECT behind it, wait for a backoff in each
+  of eight images when the pool gets full, and the backoff is lifted
+  (Xiubo's first case): no OSD aborts.  With v2 three do.  Two or three
+  watches get -107 during the backoff, with v2 as well, and are
+  registered again.
+- The same with the backoff lifted by OSDs that come back: no watch is
+  lost.  With v2 all eight are, with -110.
+- Watches reconnect while the pool, then the cluster, is full: all are
+  kept, also while each image takes the exclusive lock.
+- "rbd unmap" of four images with the exclusive lock on a full pool: each
+  takes a second at most.  Without the patches it hangs.
+- "ceph osd set pause" with a write to a PG that has a backoff: the write
+  completes only after "ceph osd unset pause".
 
-Fixes: ff93872a9c61 ("clk: qcom: camcc-sc8280xp: Add sc8280xp CAMCC")
-Cc: stable@vger.kernel.org # v6.18+
-Signed-off-by: James Reilly <jreilly1821@gmail.com>
+Not tested there: Xiubo's second case, with both requests sent just
+before the client learns that the pool is full, and break_lock and
+set_cookie on a full pool.
+
 ---
+Changes in v3:
+- Patch 1: lock, unlock, break_lock and set_cookie don't wait for a full
+  pool either (Xiubo Li).  Before, a RECONNECT could pass a lock request
+  that was paused, or dropped by the OSD, after the RECONNECT had been
+  created, and the watch was lost while a lock request was held.
+- Patch 1: nor do a new watch and an unwatch.  With the lock calls sent
+  and a new watch held, the unlock of "rbd unmap" could pass a watch
+  that is registered again after an error.
+- Patch 1: with that, no write to a watched object waits for space, so
+  has_paused_write() is gone instead of being extended.
+- "rbd unmap" of an image with the exclusive lock no longer hangs while
+  the pool is full.
+- Patch 2: the code is unchanged.
+- Rebased on ceph-client testing f5661c82a093: the lock calls have a new
+  argument there.
+- Link to v2: https://lore.kernel.org/r/20261227-libceph-backoff-unblock-pause-v2-0-a05e326b8ab5@uk.ibm.com
+
 Changes in v2:
-- Drop the second Fixes tag, for the camss commit (Sashiko).
-- Move the AI assistant note out of the commit message.
-Link to v1: https://lore.kernel.org/r/20261229192318.19-1-jreilly1821@gmail.com
+- New patch 1: keep a watch while its pool is full (Xiubo Li).
+- Patch 2: the code is unchanged; the description now covers watches.
+- Rebased on ceph-client testing 053f1aedbe7b.
+- Link to v1: https://patch.msgid.link/20261221-libceph-backoff-unblock-pause-v1-1-60f6ea7ca0c7@uk.ibm.com
 
-The problem was found by bisection, and this patch was written, with an
-AI assistant (OpenCode with Claude Sonnet 5.6).
+---
+Alex Ainscow (2):
+      libceph: keep a watch while its pool is full
+      libceph: don't send a paused request when a backoff is lifted
 
- drivers/clk/qcom/camcc-sc8280xp.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ net/ceph/cls_lock_client.c | 20 ++++++++++++--------
+ net/ceph/osd_client.c      | 42 +++++++++++++++++++++++++++++++-----------
+ 2 files changed, 43 insertions(+), 19 deletions(-)
+---
+base-commit: f5661c82a09311edac82bf05f08d74b188e8fc2f
+change-id: 20261219-libceph-backoff-unblock-pause-f495336b4e39
 
-diff --git a/drivers/clk/qcom/camcc-sc8280xp.c b/drivers/clk/qcom/camcc-sc8280xp.c
-index e260b2983e4d..f3aa7a6b13ed 100644
---- a/drivers/clk/qcom/camcc-sc8280xp.c
-+++ b/drivers/clk/qcom/camcc-sc8280xp.c
-@@ -664,7 +664,7 @@ static struct clk_rcg2 camcc_camnoc_axi_clk_src = {
- 		.name = "camcc_camnoc_axi_clk_src",
- 		.parent_data = camcc_parent_data_2,
- 		.num_parents = ARRAY_SIZE(camcc_parent_data_2),
--		.ops = &clk_rcg2_ops,
-+		.ops = &clk_rcg2_shared_ops,
- 	},
- };
- 
+Best regards,
+--  
+Alex Ainscow <aainscow@uk.ibm.com>
 
-base-commit: 7fb701e686ca2395cb196a473617499557d0e56c
--- 
-2.56.1
 
