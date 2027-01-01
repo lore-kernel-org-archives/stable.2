@@ -1,62 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798768770;
-	b=yX/3wW1WbXfhGRVHYr26TULcJK3n8Iz4jOfxBKc5QH+a1fNX+epPR0Jf6e8DEyM/F2Rg
-	 FkBZM7se2LdSGs/pvPizFdhL3KJ8ga1O3AYVPpo7isqR1KRJ+70J3KPzvhRmNqwT1fBP/
-	 uuPF8lyPXoc1m/M+/94+ZYf/d9yMnvmP3GJdW1O0tWZsiQ3WinBgaZD9STbJ7fnE1wWEo
-	 64ra3nz5Y3aOgYH0TKGcI29jjjANrMOdaE8ylvHkMoqxKDpAAI8dy+1xnFziWbFgH2720
-	 m2X/64w3d46fU1sYyg6QVZEtnccVHLsrzCE6zkcErB/SC2Jo36osIEyg8vZ7/CoiZgA==
+	t=1798768975;
+	b=xHxvUqrLAGDXGaL2YR/o2oYlGRvSs3umA3gRyUNRKt6h8iYIFkyuaLUZRG2ktUNqHlrK
+	 zVK6sjqdsUCxiFb7LVBAS2jzvuDFLow7fbNISwovQ+5UJo9DzKbuKJnbEfcwiXtWTqETB
+	 uR8iSDv+Al+gmO9a+i5Jglkn3Cko2q3roY/Yp3jBJ7wtSofk6XAllgBUvfTDVxXc5+32c
+	 oxXEL+Hzi9FGm0RFU8PRN04k0ixgurWq9Tk6U8n8mZ6hue4ZS7dTCSI44VX/m4dEipshC
+	 6EbXCj+GIcfvE2o/JWrRx0HwMU4ogP0Ba88rtrnqUnEGOtUHhlDdLgDp/8CtNve8mag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798768770;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=pqe/pyZ7QqlWinCGNa+SHQLe2cI8MlJ5/uWUYkq/Ctg=;
-	b=ktrniW+7pTtw8F+1Mik+vlyJE8L5AvoNaTZxIQGa8HI+JpquX8u9g7K4VzCduTylMjrA
-	 SUNTiXQhQWDdHlP8fE+iLP572zr+Xpw1UpoJz7Fa70sv+joghz/8hSFtzDhv9BSUSneT0
-	 x4+4ZdpVjqINgS3Mh8HGZoeEq6L52vUUnjInLDumaBcVHrWta14tN3fF+QT+Eym7l9bRW
-	 GVgup6juIC6hDF0ezf1ipIblKsYsgX9MA6aCwqZbow+mrgnik4rUxja45uxdaMyg5DI5O
-	 xFi/m7Md1TFxBKSBMukykhPq9pm8NXagpb6mlGdukVxwiX5VI1PIo6hQ0JKUGQXKDkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798768975;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=/UHd0LhWrrf+hBQsR/3Q9TOxQyaD6TyQgY7/1A5J8aE=;
+	b=0fXywag2Bp9YxhhyDC8A+IupDf1L8ZVCUfrBnf50M67ShP66snwVYTSXujsRacVtsTFR
+	 eBcR3zqe5S1Ekx1s/X/weKMpaOhfoVn/1mqwP9jOG3R77UwFWmGSJ/Ynq6k3mGsyWfjuA
+	 tIO6aQ6l/jhcbKXXa0Fa/ce7JARATQ70KJfqi3kNamlZgtjQvgZDB26JXRdvhRuKXHvj7
+	 EoYh1WANmv9Ca8D4ldqqgIQEF+gjdECt2nP9bDt7wa1CmTeQWPylbxhpSP3VXQ6KXXx89
+	 NzvyaTkRvgvMeQinh6TNm8qZfIMgggsbf5ract3vmftF62MU9g7xVzsGWYztF5kfy3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="hRzGhZN/";
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fXVGHXj2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10C3A606A683;
-	Fri,  1 Jan 2027 01:59:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10C3A606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96E6F606A683;
+	Fri,  1 Jan 2027 02:02:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hRzGhZN/
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=pq
-	e/pyZ7QqlWinCGNa+SHQLe2cI8MlJ5/uWUYkq/Ctg=; b=hRzGhZN/icj+55dqRF
-	FpBbL7d4tc42OpmXztdbHgiHNXr28AYn65gibTBPen5BGihAwKbs2wC1Bx3TWQkc
-	CNES767FV/VOuC6dTyqEzZpPJ/CBhIGtHsjkeVBot5l6l9T9Vlj5xRYcRKSIDt1J
-	aG/z57wU38Vvc6MGTMkaGRHV4=
-Received: from localhost.localdomain (unknown [])
-	by gzsmtp4 (Coremail) with SMTP id PygvCgAnlYJQCDdri4ysPA--.21995S6;
-	Fri, 01 Jan 2027 09:58:50 +0800 (CST)
-From: "Li Youhong" <dayou5941@163.com>
-To: song@kernel.org,
-	yukuai@fygo.io
-Cc: magiclinan@didiglobal.com,
-	xiao@kernel.org,
-	linux-raid@vger.kernel.org,
-	Li Youhong <liyouhong@kylinos.cn>,
-	stable@vger.kernel.org
-Subject: [PATCH v6 4/12] md/raid10: reject discard when reshape is frozen
-Date: Fri,  1 Jan 2027 09:58:29 +0800
-Message-Id: <20270101015837.38477-5-dayou5941@163.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20270101015837.38477-1-dayou5941@163.com>
-References: <20270101015837.38477-1-dayou5941@163.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fXVGHXj2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6EF691F000C4;
+	Fri,  1 Jan 2027 02:02:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798768975;
+	bh=/UHd0LhWrrf+hBQsR/3Q9TOxQyaD6TyQgY7/1A5J8aE=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=fXVGHXj2fNpBBZ135gNTgSMyZAs3kJ63+df52VHHQgofNFc5izaapEVckp4F5S5Ny
+	 gtxDrJfrDKRMu/i4jApQqVS1gUlkUIPuOLvYf2T4zINZREMRL5Y9BliWTME9B0RWNs
+	 m5SaOuUIp87W1U9Yo2vDBeLXrMq0wzSL87nFy6c6pjNtSL42r4DvLk/+jLfdKkpTaX
+	 m5F2mI64uxtbCgKALJqzu0UouqHcdUcYTi4NmwfAMM4OrRfhjuwN4cNGAgSyTYVSdw
+	 yEieZd3hTaMLZX7O1H8K9Yu9EcFNzl7bu8rrV/fupfvWdwWDk6BGCjmsyp5jKU3/99
+	 3gVX2XNCnmFrw==
+Subject:
+ Re: [PATCH net v2] net: count qdisc transmits in the tunnel recursion level
+From: netdev-bot+sashiko@kernel.org
+To: sbfmt06@gmail.com
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, dsahern@kernel.org, idosch@nvidia.com,
+ andrew+netdev@lunn.ch, horms@kernel.org, bigeasy@linutronix.de,
+ linux-rt-devel@lists.linux.dev, netdev@vger.kernel.org,
+ stable@vger.kernel.org
+Date: Fri, 01 Jan 2027 02:02:53 +0000
+Message-ID: <179876897398.2435140.13794463831962341211@kernel.org>
+In-Reply-To: <20261229140131.731-1-sbfmt06@gmail.com>
+References: <20261229140131.731-1-sbfmt06@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,79 +65,203 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PygvCgAnlYJQCDdri4ysPA--.21995S6
-X-Coremail-Antispam: 1Uf129KBjvJXoWxCF1Dtw15Xr45XF17Ar4rAFb_yoW5XFW3pa
-	95tFn0gr48Aw1Yq3yDta4UtFWYk34UJ343AFZIgayUA3Z3tFWfAFyY9rW7KFWDZ3s5Xay7
-	Xwn5JFW7AFyYgaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j2RRiUUUUU=
-X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC+hrAb2s3CFoDtgAA30
 
-From: Li Youhong <liyouhong@kylinos.cn>
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-raid10_handle_discard() maps a discard with the new geometry, and the
-r10_bio does not go through raid10_find_phys(), so R10BIO_Previous is
-not set. Discard is therefore rejected while a reshape is running, and
-the bio is handled by raid10_write_request() instead:
+Critical: 0 · High: 0 · Medium: 1 · Low: 3 (1)
 
-	if (test_bit(MD_RECOVERY_RESHAPE, &mddev->recovery))
-		return -EAGAIN;
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-	wait_barrier(conf);
+New issues:
+- [Medium] The nest level belongs to the CPU (or, on PREEMPT_RT, the
+  task) that runs the qdisc, not to the packet.
+- [Low] The permanent changelog under-reports the behaviour change.
+- [Low] The commit message says net_tx_action() also counts the device
+  'so that the limit does not depend on where the qdisc runs'.
+- [Low] The documentation and diagnostics attached to the tunnel
+  recursion check no longer match what it measures.
 
-	/* Check reshape again to avoid reshape happens after checking
-	 * MD_RECOVERY_RESHAPE and before wait_barrier
-	 */
-	if (test_bit(MD_RECOVERY_RESHAPE, &mddev->recovery))
-		goto out;
+Pre-existing issues:
+- [Low] This problem wasn't introduced by this patch, but the comment
+  above IP_TUNNEL_RECURSION_LIMIT (include/net/ip_tunnels.h:30-34) says…
 
-MD_RECOVERY_RESHAPE means a reshape is running by the sync thread, and
-it's cleared once the sync thread is stopped, for example by writing
-'frozen' to sync_action. The reshape is not finished in this case,
-conf->reshape_progress is still valid and normal IO can continue. A
-discard can then be mapped with the new geometry and submitted to the
-wrong data offset, and the data of the old or the new location can be
-discarded by mistake.
+--
 
-Fix this problem by checking conf->reshape_progress instead of
-MD_RECOVERY_RESHAPE, so that discard is still rejected while the
-reshape is incomplete.
+net: count qdisc transmits in the tunnel recursion level
 
-Also keep the MD_RECOVERY_RESHAPE check. end_reshape() sets
-conf->reshape_progress to MaxSector before raid10_finish_reshape()
-updates mddev->chunk_sectors, and the flag is cleared later by
-md_reap_sync_thread(). Discard uses geo->chunk_shift together with
-mddev->chunk_sectors, so it must stay rejected in that window.
+This commit adds a qdisc_nest counter that is raised around __dev_xmit_skb()
+in __dev_queue_xmit() and around qdisc_run() in net_tx_action(). The tunnel
+recursion checks in iptunnel_xmit() and ip6tunnel_xmit() now use the sum of
+this counter and the existing recursion counter, so that stacked devices with
+a qdisc can no longer overflow the stack before the tunnel limit is reached.
 
-Fixes: d30588b2731f ("md/raid10: improve raid10 discard request")
-Cc: stable@vger.kernel.org
-Signed-off-by: Li Youhong <liyouhong@kylinos.cn>
----
- drivers/md/raid10.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+> net_tx_action() starts on another stack, but count the device there as
+> well, so that the limit does not depend on where the qdisc runs.
 
-diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
-index 62ba8442727a..32e553b470c3 100644
---- a/drivers/md/raid10.c
-+++ b/drivers/md/raid10.c
-@@ -1583,7 +1583,8 @@ static int raid10_handle_discard(struct mddev *mddev, struct bio *bio)
- 	unsigned int end_disk_index;
- 	unsigned int remainder;
- 
--	if (test_bit(MD_RECOVERY_RESHAPE, &mddev->recovery))
-+	if (test_bit(MD_RECOVERY_RESHAPE, &mddev->recovery) ||
-+	    READ_ONCE(conf->reshape_progress) != MaxSector)
- 		return -EAGAIN;
- 
- 	wait_barrier(conf);
-@@ -1592,7 +1593,8 @@ static int raid10_handle_discard(struct mddev *mddev, struct bio *bio)
- 	 * Check reshape again to avoid reshape happens after checking
- 	 * MD_RECOVERY_RESHAPE and before wait_barrier
- 	 */
--	if (test_bit(MD_RECOVERY_RESHAPE, &mddev->recovery))
-+	if (test_bit(MD_RECOVERY_RESHAPE, &mddev->recovery) ||
-+	    READ_ONCE(conf->reshape_progress) != MaxSector)
- 		goto out;
- 
- 	if (geo->near_copies)
+[Severity: Low]
+Is this statement accurate for a chain of devices?
 
+When a qdisc in the middle of a tunnel chain runs from net_tx_action() in
+net/core/dev.c, the levels accumulated above it are gone and counting
+restarts at one.
+
+With four nested gretap devices and direct qdisc runs, the tunnel checks see
+levels 1, 3, 5 and 7, so the fourth tunnel drops the packet.
+
+If __qdisc_run() exhausts its quota on the second device and calls
+__netif_schedule(), that qdisc runs from net_tx_action() instead. The second,
+third and fourth tunnels then see 1, 3 and 5, and the packet passes.
+
+The stack is still safe in that case, but could the changelog say that the
+limit applies per execution stack?
+
+> A tunnel device with a qdisc now counts like one without. So three gretap
+> devices with their default qdisc can be nested, like three without a qdisc.
+> So far, it was six.
+
+[Severity: Low]
+Should this paragraph also cover tunnels with other qdisc devices in between?
+
+With the new check in iptunnel_xmit() and ip6tunnel_xmit(), setups with fewer
+than four tunnels are affected too:
+
+  - one VLAN with a qdisc between gretap devices with their default qdisc:
+    the tunnel checks see 1, 4 and 7, so the third tunnel drops the packet
+
+  - three VLANs with a qdisc between two gretap devices: the second tunnel
+    sees 6 and drops the packet
+
+Before this patch the qdisc devices were not counted, so these packets passed.
+
+This is described only below the '---' line ("or fewer with other devices with
+a qdisc in between, worked so far and are dropped now"), as is the added
+per-CPU increment and decrement on each qdisc transmit. That text is discarded
+when the patch is applied, and the patch is tagged for stable.
+
+Could both notes be moved into the commit message?
+
+> diff --git a/net/core/dev.c b/net/core/dev.c
+> index c28fc8e415edb..087eb14a5c770 100644
+> --- a/net/core/dev.c
+> +++ b/net/core/dev.c
+> @@ -5069,7 +5069,12 @@ int __dev_queue_xmit(struct sk_buff *skb, struct net_device *sb_dev)
+>  
+>  	trace_net_dev_queue(skb);
+>  	if (q->enqueue) {
+> +		/* The qdisc may call the driver directly. Count this level, so
+> +		 * that tunnels stacked below see how deep they really are.
+> +		 */
+> +		dev_xmit_qdisc_nest_inc();
+>  		rc = __dev_xmit_skb(skb, q, dev, txq);
+> +		dev_xmit_qdisc_nest_dec();
+>  		goto out;
+>  	}
+
+[Severity: Medium]
+Can this drop packets from an unrelated, shallow sender that shares the qdisc?
+
+The nest level belongs to the CPU (or the task on PREEMPT_RT) that runs the
+qdisc, not to the packet. __dev_xmit_skb() can reach __qdisc_run() in
+net/sched/sch_generic.c, which also transmits packets queued by other CPUs:
+
+	while (qdisc_restart(q, &packets, quota)) {
+		quota -= packets;
+
+iptunnel_xmit() and ip6tunnel_xmit() then check those packets against the
+depth of the CPU that owns the qdisc.
+
+For example, with gretap1 to gretap4 nested and using their default qdiscs:
+
+CPU A
+  sends through gretap1 and reaches the gretap4 qdisc at level 7
+
+CPU B
+  sends directly to gretap4, where its own level would be 1
+  finds the qdisc already running, so it only enqueues the packet
+
+CPU A
+  __qdisc_run() dequeues the packet from CPU B
+    iptunnel_xmit()
+      dev_xmit_nest_level() is 7, so the packet is dropped with
+      SKB_DROP_REASON_RECURSION_LIMIT
+
+Before this patch the level at that point was 3, and the packet passed.
+
+It also looks possible when both flows are valid on their own. Suppose CPU A
+passes two gretap devices and then a bridge with a qdisc, at level 5, and
+leaves through a physical port. CPU B sends through the same bridge to a
+gretap port, where its own level would be 2.
+
+If CPU A dequeues the packet from CPU B, the check sees 6 and drops it. Before
+this patch it saw 2.
+
+The recursion counter was already attributed to the CPU running the qdisc, but
+does adding qdisc_nest make the limit reachable this way at ordinary nesting
+depths? This comes from reading the code and was not reproduced.
+
+[ ... ]
+
+> diff --git a/net/ipv4/ip_tunnel_core.c b/net/ipv4/ip_tunnel_core.c
+> index 6c2855adff289..1c9d0889a8672 100644
+> --- a/net/ipv4/ip_tunnel_core.c
+> +++ b/net/ipv4/ip_tunnel_core.c
+> @@ -58,7 +58,7 @@ void iptunnel_xmit(struct sock *sk, struct rtable *rt, struct sk_buff *skb,
+>  	struct iphdr *iph;
+>  	int err;
+>  
+> -	if (unlikely(dev_recursion_level() > IP_TUNNEL_RECURSION_LIMIT)) {
+> +	if (unlikely(dev_xmit_nest_level() > IP_TUNNEL_RECURSION_LIMIT)) {
+>  		if (dev) {
+>  			net_crit_ratelimited("Dead loop on virtual device %s (net %llu), fix it urgently!\n",
+>  					     dev->name, dev_net(dev)->net_cookie);
+
+[Severity: Low]
+Do the comments and messages around this check still match what it measures?
+
+dev_xmit_nest_level() also counts every device whose qdisc runs through
+__dev_queue_xmit() or net_tx_action(), so the check in iptunnel_xmit() and
+ip6tunnel_xmit() can now fire for a short stack of devices without any loop.
+
+One gretap, three VLANs with pfifo and a second gretap give level 6 at the
+second tunnel. The packet is then dropped with the "Dead loop on virtual
+device" message, although no loop exists.
+
+The comment above IP_TUNNEL_RECURSION_LIMIT in include/net/ip_tunnels.h still
+describes a tunnel-only limit for routing loops:
+
+/* Recursion limit for tunnel xmit to detect routing loops.
+ * Unlike XMIT_RECURSION_LIMIT (8) used in the no-qdisc path, tunnel
+ * recursion involves route lookups and full IP output, consuming much
+ * more stack per level, so a lower limit is needed.
+ */
+
+The kernel-doc of SKB_DROP_REASON_RECURSION_LIMIT in
+include/net/dropreason-core.h also describes only a dead loop.
+
+The wording was already loose for noqueue devices, but could it be updated to
+describe a combined transmit nesting limit?
+
+[Severity: Low]
+This is a pre-existing issue, but is the same comment above
+IP_TUNNEL_RECURSION_LIMIT in include/net/ip_tunnels.h also inaccurate for
+CONFIG_KASAN builds?
+
+It gives XMIT_RECURSION_LIMIT as 8 and says that the tunnel limit is lower.
+include/linux/netdevice.h has:
+
+#ifdef CONFIG_KASAN
+#define XMIT_RECURSION_LIMIT	4
+#else
+#define XMIT_RECURSION_LIMIT	8
+#endif
+
+IP_TUNNEL_RECURSION_LIMIT is 5 in all configurations, so with CONFIG_KASAN
+enabled the tunnel limit is the higher of the two.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261229140131.731-1-sbfmt06%40gmail.com
