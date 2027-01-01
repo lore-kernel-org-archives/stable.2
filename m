@@ -1,94 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798833925;
-	b=JzphvNykPK7niHkmPrb/hpZtsV3m/XCWy2Z/ZBJHf1H2Axwne8n/6cbu2sO4EGVP5WQp
-	 JNUZOUMEJZb2H5zskJ2linEpFfDpOfj2K+W0lHW46QhUBd/EvPLbxa+vTjehLyTwyzKo0
-	 AfotSztDVfWcdU/UcekcuJzjKcy8/E0r8hcYQWI2KC1NBWZX/v5pUDechyF0Wmjg8B6lB
-	 UQ52lWu4GWkuFLxxE7supfHrTjONAQ0uiiA4bBEQFt2cebk+upBauSVPGjCNIikkgHVza
-	 mFGI/BC0Y1ub9FCfGMd7s9AfSLYm9BXtWG6WJ/4sDHIixZWxDLNY4ZmsCm8IhzQLcLQ==
+	t=1798834872;
+	b=pT0TxwlgBaTBY+rBbW+teaUuqpkIz0t0CZrp9pPVadEQbnFiyGBGcZOw2ST40PDNhfah
+	 gAut0HiB+tr+Yn0g5AGtxTwl9My6DHjUghHIcN7op0qj7TQCkEVELaJqVawhTgqJiD8o6
+	 Wtrg2w4Hz6ns8HbyMnasG4oqzRxqltu/OBbvGb3cGwVsEhRvIIJFHKdG04GcoHm/NILgX
+	 nD65yH6PhS51P1tG/hkGnvUnj41lSSdmD89YfjxHAxry5KoKo/jCVbsK8twypIO90zWkq
+	 T+nrIQDdPRbitlHwPKn4TY10wcQ2GS7sL8PUk4Z2L+dlYm2Qem05mil0r49G0/mpWBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798833925;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798834872;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=tB7A8+tVZyrYvipagFavWr/lWy0T/JcY8y2rEYGnB9o=;
-	b=xbYu68CSYt4TwrqJHOqd4x7UcjDcSpQtPKLwmfVzbR/9S6sJ3bfiD0iBXzfCbiS88Cgg
-	 PyqBqJPKNMWgMuNao2KwUSe4LA7s/YevFWcpueNVsQmKFdayj42yHmD+laZwswEhIHg6M
-	 87VFLB5xg6S5nCEzK4Nv/9hTqCzAbI4O3n85LN8HNwsvsx/yrFoA1URYKyOyOcazKTqzq
-	 5ZR5cYUFy7wOT3S+0uhKdfCAuUF6zQ4xItbnUo5X4s8BTRp3TSrlBDqJFSpAvLiZ9F7gw
-	 g357i/GT8nD+b5RJ7fd9ad58ge/uRyCeTTpnZmXtHcbMK/LPjYapp+5AudN2zRDyecQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=EJsDPq5Z73vECVZGNENJiJw4F3Rn2EqMjkgQOxuRY0g=;
+	b=gwdP3/xE8PEMxZu5MqhZCl1DYiL3NB3ikRqInU+dSRHXar63kGo18w1smMVu8OIgk2gp
+	 NmCA+LXoauBbRw9bXuctlzIxVp5apZuBYY4TQCyq4g443as1PgjAEGafZjdGvOpBh1IR6
+	 kAEh7cNEsXMO94GS8sq+zMAgU+zGAnwYjiBCebcPTC9WMkyXPEe0w3A9K/SEfBuki/2qX
+	 vtKoAWfqKlBBGLVxLMsg4oQHA6ahJ6hKuLhRFSXN56rXqoLwkVcqkq8CMjJgTbMrtyV0Y
+	 vVXEI1YxKP6AneIHmZuyolooSVii1z/vVcsdUpOGCgc7foaV/M5rayP/+8pKgGKcgaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=GRBMx4+o;
-	arc=none smtp.remote-ip=209.85.167.169
-Received: from mail-oi1-f169.google.com (mail-oi1-f169.google.com [209.85.167.169])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nvRO7L3I;
+	arc=none smtp.remote-ip=209.85.222.177
+Received: from mail-qk1-f177.google.com (mail-qk1-f177.google.com [209.85.222.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 291A0606A31F
-	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 20:05:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 291A0606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98882606A31F
+	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 20:21:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98882606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=GRBMx4+o
-Received: by mail-oi1-f169.google.com with SMTP id 5614622812f47-4b28d9537bcso6191248b6e.0
-        for <stable@vger.kernel.org>; Fri, 01 Jan 2027 12:05:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nvRO7L3I
+Received: by mail-qk1-f177.google.com with SMTP id af79cd13be357-9524f0aecfdso1112157985a.2
+        for <stable@vger.kernel.org>; Fri, 01 Jan 2027 12:21:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1798833924; x=1799438724; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=tB7A8+tVZyrYvipagFavWr/lWy0T/JcY8y2rEYGnB9o=;
-        b=GRBMx4+oM7+39IYG/3/NT+gG2FyjY5Fhtc1C3EV6YM8v1bN+mSLyCQI5LBjEOu/BM4
-         L/45BrBLyROpB3uobHXhnxUQKUT6fPceLebgIbswDPsgPc9Nh8eXKm4dB/VZ/j2axhet
-         GWZRtZFQiFV2vCDYrA6A5u/hpdCXqokjXJdAaCQvbIPOvC8/H2sMoWvLdVT6BbUew6jj
-         gfgmcqKRaHJI38pHCjdZiXLAsoinTPkVcrKMAXy3In5Ks4NuyDuKHZjGV+yaVwmlXjHM
-         INfkTFmyx4u9ySpZ7vQrXFRcvsUzRIcFO7o8C/mIxmJifnEZ4Zmv4KLSZO+CaMfPEYaf
-         5Lrw==
+        d=gmail.com; s=20260707; t=1798834870; x=1799439670; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=EJsDPq5Z73vECVZGNENJiJw4F3Rn2EqMjkgQOxuRY0g=;
+        b=nvRO7L3IPHMTVTDrLTmjGa+wPyq7PO8kXBwm9MRl4zsAhVB9x4Q3fJRSIqY/yT+Btq
+         ehugotQlntO6Rsw0C69IHCPQgMe6M9wO6C0aC2JDLzPj4bp4JqJr1TaXCmCyvXYgj9Ne
+         xs/khMz296Y8qB8OVBdI5FxYL3k0X3UiYGqqYU/FK1AShtQuwNQlXfjE9BWUqgE0nDrR
+         sOihqX++pqJ53AWK95uZd+XrF9KFvzBBCojn7zUSqhHDop7IEqhYCH5jRMknQpGMhAiV
+         ybxwsqLjIx2EpND1Qm6N7axqHcodY7soHV/vhoXHPhHk2R2nQRAESoVxk/VIEAAbj7MI
+         mMGA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798833924; x=1799438724;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tB7A8+tVZyrYvipagFavWr/lWy0T/JcY8y2rEYGnB9o=;
-        b=zANOIshCjn3/VNvE/NMAiIJ2WtNdbTaAkEm5he67MbUYN+62uBhWoXObak4NXCiycu
-         AgdJpdql4U4m9+KLbZd8O91/uOI7JJshYgPpsk32OdTidvCbMHSOtD5rz8GT8e7/uGUU
-         bL8VM+jELzeI17elZFUXMYgq6AEh5Yzkr1r479eEkyR60JtdNVUMuAqemB8IPf+uZabH
-         RemVvUDgS7OP2SoQ7W/AU0wH/KgVKrFcSRIUL5ICzZdW0aOW0LLGF58/gBTeWdTKx/SU
-         hljK6wD5LLjssGX9hz07cXRwUc7eL3mE254RLDWxJzXDAz0EOnN8n2P20LTf3Kve+GOB
-         w1AQ==
-X-Gm-Message-State: AB4q+uHBjJx1n3Th0512Ijjd6rYNpARIYrEIk/ia+zVj0CN7wur4abVH
-	ZsG6fcWk+e5/sMfODlQFVAiLJOebQ93Nc+QdN54iJ3HfBc2DQXKzy/Ypp4Q7gaR5/LTN0KxaDj7
-	t1jqs+jg=
-X-Gm-Gg: AZFdTZck9n5Jpngteoy04qp80gBSfoLE46QCDa/QEy4jdKtGnRfE4mXn3vNgaDto/az
-	n3KII3ObFndiOKf+KUOTZen5tNQXijNcQZdWPBRiDIsFBCKyfEQP5so6e3tZmyRaIdREd16iCxX
-	cYo690hMRPQla0HwkVo2EP2sWJrcxJa9CiqpAk+cHvceyFk32oWsWgP4Ec/g5mQ2aB0Dl0yvx9e
-	pd8B9BAa3aDvLIKMsj+cxEunZepRQxA7dbC19QSH8i64KKJx0+eWm01QlSOZdDisc/vG1ZBEss9
-	tlTPNUms31IPoNbOxWJZYLpROM8Bt09EuXyuTcS9JH9pNNEHN8p7mVv94khZehCrprMd/yHtJth
-	75ufUywfX0tRcAqe91hHnPiPtrTHXmSEtEksH7f+DLntMAYrQIpHKMDi+dW8BKZyEyvFAKEOZek
-	pRXayaFjJGycO5jjxj1EI39908dL2bqNltrIs61RDVzUeMQqXqtkHsEM6EeFesUISo6PVGSlbSK
-	LVQBh6OHP2n8hB2beWM9pOD8FiBZL/mzJih3/ONrDg92w5aMjDdbwhOJ4cnlmd4e0XPwK8bFMsj
-	uqqM1vC1NshXKU8rYjPWjRO7CotTW+iNTnxjHgXe7hgk95BxGI6c8XEjEbR9rc0heENZ77RGt/R
-	paOq4q/K7l95IgPLNSiRlH5wtjbbs9x6eM6aqU+YMDmZWGde1uH68un0vlQ==
-X-Received: by 2002:a05:6808:e89:b0:56d:3258:bafe with SMTP id 5614622812f47-589299372f0mr20572714b6e.6.1798833924228;
-        Fri, 01 Jan 2027 12:05:24 -0800 (PST)
-Received: from r7625 ([96.43.243.2])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-58942ed8d15sm24216699b6e.10.2027.01.01.12.05.22
+        d=1e100.net; s=20260707; t=1798834870; x=1799439670;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=EJsDPq5Z73vECVZGNENJiJw4F3Rn2EqMjkgQOxuRY0g=;
+        b=hXESh3PAc5x+qTwFdLRc7HpphFw6yz0peWPCGxRn1Rv0ooGu2Rh9nZtd9TDu4o6d/b
+         RDGp7rFwGna/W0MT/FTj3I92FXL7sLc3ZCBB/OzkBzgE85Rbrm1CKM5HDKQijjWdgx0N
+         JR5qV2SoO2SI08C9CJs9WR4k/RuIAkEkcATgMTScy6GbPfHOHf65JWJEYZHYq6+Gcw35
+         VqYw9N0+2PVi9JL7zCx5r9ZdQxD0asz25xa2RPibtDYfTlT+RyrR1FgrG0e7EkbEQ6J3
+         7jXqLQ3WNLeJX607m0uoy7b/MvcgH4ra9W+wvxk/rfdMsVEDZpuhlP+82AmQq4G7EO0I
+         I6qQ==
+X-Forwarded-Encrypted: i=1; AL+hErG5z3i+/qLQvCQERHeNmgFUrfxIUsm2c/SxysOiAf6i+VCD39I3RVZs7434cHn+fXrwlmdvMxw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGwIr9u2FqaeZAsjNwnsCOoHYJyXEkNLmO456uqEa33Oagtqh7C
+	UvR42keFuxjXOysTRZgPveftuf+tZLnZ9n8+jkUdKU1ZrfW3frsBWijT
+X-Gm-Gg: AZFdTZdm7lQBccFbBY7APj0i3WXIPAZU/puK3n9hAEYSr97kgzrW2MseycODoplZpe7
+	UD0vGhiie8T8bYXse0JAGf7mmihHkAf85Sj3SizwV52R4Afql+2C9SstJmr345VW29eyBr8qtP1
+	V/xEMtCgfrqLJBflgIA5MKbw4h2PWWKV4A4/aEezrZUMuErFkUKqm8Y1onDTjwuMhnF+xeNDvk/
+	LjsuDWJZScYUGgHPWlHxUokHGGr0KwJirXpw2KJ+Yf05Ts0agSCLnLLLC0J0Abobq5Xn6XR/c0P
+	HLXA3sTbNVtZuG9X5I9eN8UYnkgJyYHN6YYtWTBzU42gC411ZDihPvmtA/nMaJQxdhbHlw8lUGu
+	brAv8F0NPTMo4n8Dfc3Ii0072zJChEQhbBwjye4N9nJ2MD6Xi1A9sy8/ESWOtz7oCKl+Vt0jPUE
+	DeILYVyUvD9jTZ4n+1MJcYFeMeBSsYs9GG+hwAdNeH4XLg+ucmTGcB42Xz4egrZKb0UHndCyU1E
+	AON1VsMMThFFBeBo+1pN/SooWPaKcpduF3Kiqqk+e9kbjdK+hXUj4ZAB2m6wKa++L6bBd4ppn5s
+	inDw0HuIgIkuPrn7hkyKjtBxxfw1WxgcNpBayVU0A3G0TiLT3O8XUA==
+X-Received: by 2002:a05:620a:a890:20b0:949:8b84:289c with SMTP id af79cd13be357-9562d937ca2mr4178765585a.81.1798834870547;
+        Fri, 01 Jan 2027 12:21:10 -0800 (PST)
+Received: from [127.0.1.1] ([187.15.141.74])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-9525408749csm3015746285a.29.2027.01.01.12.21.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 12:05:23 -0800 (PST)
-From: Jens Axboe <axboe@kernel.dk>
-To: stable@vger.kernel.org
-Cc: io-uring@vger.kernel.org,
-	gregkh@linuxfoundation.org
-Subject: [PATCH 7.4.y 21/21] io_uring/net: fix MSG_WAITALL retry of receives with MSG_TRUNC
-Date: Fri,  1 Jan 2027 20:04:46 +0000
-Message-ID: <20270101200446.2885154-22-axboe@kernel.dk>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20270101200446.2885154-1-axboe@kernel.dk>
-References: <20270101200446.2885154-1-axboe@kernel.dk>
+        Fri, 01 Jan 2027 12:21:10 -0800 (PST)
+From: Nicholas Dudar <main.kalliope@gmail.com>
+Date: Fri, 01 Jan 2027 15:21:04 -0500
+Subject: [PATCH net] geneve: use the pulled option length for the tunnel
+ metadata
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -98,89 +91,104 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20270101-geneve_rx_opt_len_once_20261230-v1-1-3a79ca8aa0cb@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/y2NQQ6CMBREr0L+2kaKRNGrENO0ZYAa/ZC2EhLC3
+ W3V5ZuZvNkowDsEuhUbeSwuuIkTyENBdtQ8QLguMVVldZbVSYoBjAXKr2qao3qC1cQW6t+X4mq
+ bWveNri+doWSZPXq3fh9aYkS6/8LwNg/YmN15ZnSAMF6zHXOUhseXDhGe9v0DQ3yc6qUAAAA=
+X-Change-ID: 20261231-geneve_rx_opt_len_once_20261230-9c84af8a47db
+To: Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Thomas Graf <tgraf@suug.ch>, Jesse Gross <jesse@nicira.com>, 
+ Pravin B Shelar <pshelar@nicira.com>
+Cc: netdev@vger.kernel.org, stable@vger.kernel.org, 
+ Nicholas Dudar <main.kalliope@gmail.com>
+X-Mailer: b4 0.16.0
 
-From: David Zhuang <i@dz.ax>
+geneve_udp_encap_recv() pulls the geneve header by opt_len, and in
+metadata mode geneve_rx() reads gnvh->opt_len again to size the tunnel
+metadata and once more to copy the options into it. The skb head can be
+shared with a clone here, so a store through the clone can change the
+length between the reads. If it grows after the allocation, the copy
+runs past the metadata.
 
-Commit eae26529a6c2d16296a5d0f4c0a6214a57c3ce7a upstream.
+Pass the pulled length to geneve_rx() and use it for the allocation and
+the copy. With one length the copy stays inside the allocation whatever
+writes the header.
 
-With MSG_TRUNC, TCP, MPTCP and SMC discard the data instead of copying it
-and don't advance the iterator. If such a receive also has MSG_WAITALL set
-and comes up short, the retry uses the iterator as it is and asks for the
-full length again, not just for the missing bytes. It discards data beyond
-the requested length, and if there isn't enough of that, the request
-doesn't complete.
+Found with an AI coding assistant during a review of receive paths for
+packet length fields that are read more than once. On an unmodified
+kernel KASAN reports a slab-out-of-bounds write in
+geneve_udp_encap_recv() with two different stores into a cloned head;
+with the patch it does not. Options of 8 and 252 bytes still reach a
+metadata-mode receiver over IPv4 and IPv6, and the net selftests that
+use geneve pass on a normal and a debug kernel.
 
-With 4 bytes queued, 6 more sent 50 ms later and a length of 8:
+Claude Mythos 5.2 assisted with this patch.
 
-  recv(2)               returns 8, 2 bytes left in the socket
-  IORING_OP_RECV        doesn't complete, 0 bytes left in the socket
-
-Advance the iterator before the retry if the protocol didn't. This doesn't
-change receives that copy the data, as the iterator is then already where
-it should be. AF_UNIX and AF_VSOCK stream sockets do that even with
-MSG_TRUNC.
-
-IORING_OP_RECVMSG has had this problem since the retry was added.
-IORING_OP_RECV got it when it began to keep the iterator across retries.
-Before that, each retry set it up again with the remaining length.
-
-No application is known to be affected.
-
-The problem was found with the help of AI coding assistants (Claude Code
-among them), which also wrote the reproducer, this patch and the
-changelog, and tested it.
-
-Fixes: 7ba89d2af17a ("io_uring: ensure recv and recvmsg handle MSG_WAITALL correctly")
-Fixes: 4a3223f7bfda ("io_uring/net: switch io_recv() to using io_async_msghdr")
+Fixes: e305ac6cf5a1 ("geneve: Add support to collect tunnel metadata.")
 Cc: stable@vger.kernel.org
-Signed-off-by: David Zhuang <i@dz.ax>
-Link: https://patch.msgid.link/20261229-iouring-waitall-v2-2-5f6509f55e4f@dz.ax
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Nicholas Dudar <main.kalliope@gmail.com>
 ---
- io_uring/net.c | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+A report with a reproducer follows to the maintainers only.
+---
+ drivers/net/geneve.c | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/io_uring/net.c b/io_uring/net.c
-index dcffd03444b9..f75e42a6e0ce 100644
---- a/io_uring/net.c
-+++ b/io_uring/net.c
-@@ -179,6 +179,19 @@ static bool io_net_recv_retry(struct socket *sock, int flags)
- 	return sock->type == SOCK_STREAM;
- }
+diff --git a/drivers/net/geneve.c b/drivers/net/geneve.c
+index a9c6a2a00367..8705fbdbf414 100644
+--- a/drivers/net/geneve.c
++++ b/drivers/net/geneve.c
+@@ -273,7 +273,8 @@ static struct geneve_dev *geneve_lookup_skb(struct geneve_sock *gs,
  
-+/*
-+ * With MSG_TRUNC, protocols like TCP discard the data rather than copy it, and
-+ * leave the iter where it was. Advance it for them, so that a retry asks only
-+ * for the bytes that are still missing.
-+ */
-+static void io_net_recv_advance(struct io_async_msghdr *kmsg, size_t missing)
-+{
-+	size_t count = iov_iter_count(&kmsg->msg.msg_iter);
-+
-+	if (count > missing)
-+		iov_iter_advance(&kmsg->msg.msg_iter, count - missing);
-+}
-+
- static void io_netmsg_iovec_free(struct io_async_msghdr *kmsg)
+ /* geneve receive/decap routine */
+ static void geneve_rx(struct geneve_dev *geneve, struct geneve_sock *gs,
+-		      struct sk_buff *skb, const struct genevehdr *gnvh)
++		      struct sk_buff *skb, const struct genevehdr *gnvh,
++		      int opts_len)
  {
- 	if (kmsg->vec.iovec)
-@@ -1153,6 +1166,7 @@ int io_recvmsg(struct io_kiocb *req, unsigned int issue_flags)
- 			sr->done_io += ret;
- 			/* msg_name and msg_namelen are filled in, leave them */
- 			kmsg->uaddr = NULL;
-+			io_net_recv_advance(kmsg, min_ret - ret);
- 			return io_net_kbuf_recyle(req, sel.buf_list, kmsg, ret);
- 		}
- 		if (ret == -ERESTARTSYS)
-@@ -1326,6 +1340,7 @@ int io_recv(struct io_kiocb *req, unsigned int issue_flags)
- 			sr->len -= ret;
- 			sr->buf += ret;
- 			sr->done_io += ret;
-+			io_net_recv_advance(kmsg, min_ret - ret);
- 			return io_net_kbuf_recyle(req, sel.buf_list, kmsg, ret);
- 		}
- 		if (ret == -ERESTARTSYS)
--- 
-2.55.0
+ 	struct metadata_dst *tun_dst = NULL;
+ 	unsigned int len;
+@@ -289,7 +290,7 @@ static void geneve_rx(struct geneve_dev *geneve, struct geneve_sock *gs,
+ 
+ 		tun_dst = udp_tun_rx_dst(skb, geneve_get_sk_family(gs), flags,
+ 					 vni_to_tunnel_id(gnvh->vni),
+-					 gnvh->opt_len * 4);
++					 opts_len);
+ 		if (!tun_dst) {
+ 			dev_dstats_rx_dropped(geneve->dev);
+ 			goto drop;
+@@ -297,9 +298,11 @@ static void geneve_rx(struct geneve_dev *geneve, struct geneve_sock *gs,
+ 		/* Update tunnel dst according to Geneve options. */
+ 		ip_tunnel_flags_zero(flags);
+ 		__set_bit(IP_TUNNEL_GENEVE_OPT_BIT, flags);
++		/* A clone can share the head that holds gnvh, so gnvh->opt_len
++		 * may no longer be the length that was pulled and allocated.
++		 */
+ 		ip_tunnel_info_opts_set(&tun_dst->u.tun_info,
+-					gnvh->options, gnvh->opt_len * 4,
+-					flags);
++					gnvh->options, opts_len, flags);
+ 	} else {
+ 		/* Drop packets w/ critical options,
+ 		 * since we don't support any...
+@@ -727,7 +730,7 @@ static int geneve_udp_encap_recv(struct sock *sk, struct sk_buff *skb)
+ 		goto drop;
+ 	}
+ 
+-	geneve_rx(geneve, gs, skb, geneveh);
++	geneve_rx(geneve, gs, skb, geneveh, opts_len);
+ 	return 0;
+ 
+ drop:
+
+---
+base-commit: 750d641b34bd02d1cf4d6c57919585f72db142d2
+change-id: 20261231-geneve_rx_opt_len_once_20261230-9c84af8a47db
+
+Best regards,
+--  
+Nicholas Dudar <main.kalliope@gmail.com>
 
