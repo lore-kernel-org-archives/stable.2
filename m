@@ -1,62 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798843224;
-	b=vuOJqniU1Eu2asg1Sjn1Na0dO82zJVtMoyKvRkEc7XFvByU4yd33YID7g2QXtNoXWvFl
-	 rtZNr9LlLIVIHkMPod5FIHRWFlj72WpFx9gTnNFTONSQbh19QutXb0UvbMfOoR2/eD3Z4
-	 Sm4sruYQ6ceu4x8yIiMmXmLdAuFqdmFOpi4Y/Jvbkr7BLyrInJCIgdf7Q3iO/08Sh8R/N
-	 +VZ4XbGLpkeQ56pk56R2mGEOAC39aGKQ+uuUyeBivJawbV4fwtzQYhFLXG6eBlH2nYQK4
-	 2Ll3pG6+F3oKd2tLTIxSadTflbB4uKbbM229Xu+7zu21lU14eGCyRMLJoXcZLqEoI2w==
+	t=1798843672;
+	b=bPb4nmlzUlas35mzDFUIqy0CJ2DKsFOHBxkjT0L461dfuCLqJScyJcEBnoPTjcQ6YQEQ
+	 TezoIsnivWV3Zq8Ia1jyBNPQOs4zPG3s8GMU1D5nRCfa6t8/0mm32A9rw7H34rU1hqJrI
+	 YY3aN2kUWNkiYHePwKeY4+1gkAq5sXribSmttnJTJz1H7RfdSyY7xkOiHrUMzT69VLY7F
+	 oFgaPBwhBDlUwSZG7YoRW9PqrStZ5N1qZPe12+gX1Dbvm4ndBMkwPoFyzQqYIADWd0f/Z
+	 fjoMqKU7h4M+KkA5OVMUA0/OuOFHDBSxq2qTUvTJMQZ5GiLi0XaVh2IdWOkN9quPgaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798843224;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=wX7hfD3SqR/p6DmfdDrd5gpM7jkGiZoSwxrknQPT8G4=;
-	b=V0/JdHSX4u37YallpXHrwxpUu5A71yzlshrWVmwusRDoNjcNEWDnYOZEjI0CorYFDdtE
-	 FPapsZiFV+c2RhOC2EIBAwU+/+BLwfgPqqBmSGg8fCUEdOGmYil95nv/nBfQ1t6ce46CG
-	 zFz6tPnOZlkpiMzLEPAVg4xXfVd0VDGUe9ivqydHm9kwRXxBNUfJRVqVBzM3uGiGgfJ0C
-	 Pu//LpDsNKyFjXLxTlGqLEIs+qLplChWeAYwIzb50zpthELY5RdTRK9hqVGKqFiQ0BLDZ
-	 BqB270lrqoLREGDkSwSDybJCNJFIYwHt0xNdR4NFALPfjJrbabZ8O+Qd4CxCsOaj+Hg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798843672;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=pgbiyhDTs02n/t0rIh/huB6uO6Z4QFaota1ciQ1jwFw=;
+	b=TPEdTeMCL32se8A/XrCaeIbSieAJME6buVLWGAGk/+TL92boWQxwxVg2dFzgAoBNJ3xh
+	 QTJFxpBCSIE5eHFZzNXgQzZoF4oMKlJSTgpW974/CTAi0qHcLEnhdiVGUBwIV686uhEt4
+	 4IhAHJXPl2QeVtDeQRPhdtjFSo9kODosGio2p90liDSE/T7nOJJ+v6tWXSh3Ciq2jRy1x
+	 y7FrGZH2faTraCX6RQY+bCWR4I393VjvGj1TrUEJuMjCHzRYcElbZ8vD3dQzvsl1NNvk8
+	 SXNi7ulr5c4CUrmGPz97TEYdjVCl4/+n4bUxyei3iDpLyoEZEQiZiIQAE+ZaIuiU36w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bg4Smffc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n7Qp08Gl;
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFA02606A31F;
-	Fri,  1 Jan 2027 22:40:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0D91606A68F
+	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 22:47:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0D91606A68F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bg4Smffc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53FE41F000C4;
-	Fri,  1 Jan 2027 22:40:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798843224;
-	bh=wX7hfD3SqR/p6DmfdDrd5gpM7jkGiZoSwxrknQPT8G4=;
-	h=From:To:Cc:Subject:Date;
-	b=bg4SmffcgomhwOz6YyFzQX7PeiTVSiRVHMv+XkVVYcUnQAyAbuXVzo1DsFo5NLnt1
-	 S88kNMe4xMsKIdxjln1W+FnOJ8TW/lZhsKp3XBaM6wPqZ7TknxJo3KtrGeBxKc/YCB
-	 SmqhZ26CL5/PymXa/4LVn8Gx8K4VR/mlaWue6oPyTX3psMz+apcc95tnczIv9tNLng
-	 lbbUQfk1KD3ccit1/nGP8YmUzaAisfV3Os9TiVuUgqJzOHfcyyQvsJ/1Ba6EgyFRLs
-	 WbXRjdyZDTFlJOg0Fvk9+gvnsnEjmGQmWvtFJINkh2zBOxwRl3df5BeVNYNlXFQyQI
-	 6yzZI9M+vFyBg==
-From: Sasha Levin <sashal@kernel.org>
-To: Nathan Chancellor <nathan@kernel.org>,
-	Nicolas Schier <nsc@kernel.org>
-Cc: =?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <linux@weissschuh.net>,
-	Petr Pavlu <petr.pavlu@suse.com>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	linux-kbuild@vger.kernel.org,
-	bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Sasha Levin <sashal@kernel.org>,
-	stable@vger.kernel.org
-Subject: [PATCH v3 1/3] kbuild: Regenerate module BTF when the link command changes
-Date: Fri,  1 Jan 2027 17:40:20 -0500
-Message-ID: <20270101224022.804008-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n7Qp08Gl
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-386bd881d39so215644eec.1
+        for <stable@vger.kernel.org>; Fri, 01 Jan 2027 14:47:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798843671; x=1799448471; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=pgbiyhDTs02n/t0rIh/huB6uO6Z4QFaota1ciQ1jwFw=;
+        b=n7Qp08GlXA3yfDPNbS5t+Ebo2w6ZSl9iBjqblKO+OqIP1JGeuXs7TZ0YwkeKL9Ye8K
+         /LZvbaN8uk1IbxRNcqATgU8dP9rLHnbx1/mK13po1v9cCvBVZID0A7iniOvzsdc4WRe+
+         q1S+A0v3wFMv7iUu2Plm3WZ5KrTRhy0M0a6v40v1DRTkfML28hlgLQVudVfC0NAOlBkT
+         51lx2qpLgSIsoLXIy1/kF/oiwKYSasAFjWXOBrs0B+mcmEV5MAzWKoeZ3k5fuZ9KkNR/
+         viGOp4du80CBcaNbQ80XSgyOEf5dCZfE6ewNlbpxycDM9RWMbfU9MLIFFANoQapFnBBm
+         wKXA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798843671; x=1799448471;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pgbiyhDTs02n/t0rIh/huB6uO6Z4QFaota1ciQ1jwFw=;
+        b=wqKlp2W9Y57lXggtNARmC1UElyyVR0kUZsqXDt5euzD8OmjFjxc36VJja5nZxa3md9
+         yHhva6ZOjf+wMKAECXqBN5LrL1YsLq8hxwKZXYeiEJO6SeYvyUJjJL7WsV8ayu9gk8Uj
+         eLP/eEJm6YH0zIJ/7iqYepKhk75VkytNkOvjR13WN/x9UuuiKO59F50pyXIQqSvaUoG+
+         9EHJV1gWqEGm4IqTnqNs8krsKeESdsfWTMmyFKcwituHpN8+IC8qAqooeBK72UKqt4g8
+         rOHVxd50AEVZ04ytyj4GQOat9/B5vUd3qnxYFIDWi5VvIU2NPBhdOVnJf2kHzBGPpd84
+         ZEGA==
+X-Gm-Message-State: AB4q+uEHE22hZkXuqI9+iGlv5Kw46FIyzn4t2Y2xJ2WA2aByi79ioIqt
+	6UQ4XPiT3ZD0RuSqdMxnWTRQgbHyREN3grZfWboVWylK00/+9u1D6LtY3oL3//k2
+X-Gm-Gg: AZFdTZf8Pn6RNXVnr+c2mwzMuAGFcjP1oBKld8NPm7K+dmXMhlYyGewhTxFcvkVbUfQ
+	Pgp0jV+RyAftVDyTK3ZSW7mVaFWJrzDn0iUxOFV/88cwlGx6zdgJanHupcAe9YDn06aAuiMFn2H
+	71x/tGojGfJSRV9/tMSEO+yZYjaTxdD4VUjIqQO1gccpM+BkYzeF5tXE5Gd6MxpEHeeGxFV5fUa
+	BPTr9ypPFeF6TnPq+HKS9HNkGQlbE7i+Q/uPS+vYecF9qW3FJknyHd9n+ldfzu1bxZa3sj3Fr2d
+	zoowK+VbS3w9PAITbmzkesREibN9t3VQ99TTFBW3LZiR2/etOU5eDm6a1FdbaK6mGs0FEx73FQg
+	lLAoaTk6t0JTGb5Oz+0kE27zLkZP2nSnOGY/KwcdB2PhVkAO+P2bu67m6QfZZaxARM0E5e4ylCK
+	QDnIsLi8Y+sTX7NxE2hqFDBNALdZ2eVcQting0PAct3x8OK2b3cjukdVNsiWodV3jXA19AqDL6E
+	SsBaOkOn1yUdfzNf93ieYQ/CKH07d6l8CZEsEVqtJPAUuP0nRy83wtCGehxf4ZWKwG5LzWlruRP
+	EJF5pK2aUdrrLMSDDAAd8ELC83mzvJ4FhR1QGPj3SVRiKYZK60mV2o4hPQwd60VtM2p4lEgIrC4
+	qZFULnxHqlRIj4JxC7gyoFBZY7i6UpFNIWUY493EZ0vY=
+X-Received: by 2002:a05:7300:d0c:b0:381:1eb7:938e with SMTP id 5a478bee46e88-38b181e7711mr50971242eec.4.1798843671029;
+        Fri, 01 Jan 2027 14:47:51 -0800 (PST)
+Received: from DESKTOP-RER1FES (47-159-20-86.fdr01.glnd.ca.frontiernet.net. [47.159.20.86])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d1d542840sm82632893eec.20.2027.01.01.14.47.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 14:47:50 -0800 (PST)
+From: Taylor Phuong <macncheesetay@gmail.com>
+To: stable@vger.kernel.org
+Cc: linkinjeon@kernel.org,
+	senozhatsky@chromium.org,
+	tom@talpey.com,
+	chenxiaosong@chenxiaosong.com,
+	gregkh@linuxfoundation.org,
+	sashal@kernel.org,
+	linux-cifs@vger.kernel.org
+Subject: [PATCH 6.12.y v2] ksmbd: handle encrypted compressed requests
+Date: Fri,  1 Jan 2027 14:46:24 -0800
+Message-ID: <20270101224627.352445-2-macncheesetay@gmail.com>
+X-Mailer: git-send-email 2.55.0.windows.2
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -68,80 +100,64 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A module is relinked when one of its prerequisites is newer or when the
-link command has changed. BTF generation follows the link, but it only
-looks for newer prerequisites. A relink that happens just because the
-command changed leaves the module without its .BTF section:
+From: Namjae Jeon <linkinjeon@kernel.org>
 
-  $ make V=2 modules
-  $ make V=2 modules LDFLAGS_MODULE=--no-warn-rwx-segments
-    LD [M]  lib/tests/lineinfo_kunit_test.ko - due to command line change
+[ Upstream commit 6639b6928ba22dd6750ff3c6f6de77715cf46d50 ]
 
-An external module loses .BTF and .BTF.base in the same way, also when
-a configuration option changes nothing but the link command. The build
-does not report this, and the module then loads without its BTF.
+SMB3 permits a message to be compressed before it is encrypted. After
+decrypting such a request, ksmbd must trim the AEAD tag using
+OriginalMessageSize, decompress the nested compression transform, and
+validate the resulting SMB2 PDU.
 
-Run both steps from one rule with if_changed_rule, so that the BTF is
-generated whenever the module is linked. An unchanged rebuild still runs
-neither step, and a newer vmlinux still regenerates the BTF of in-tree
-modules.
+Share the decompression helper between the connection receive path and
+the post-decryption work path so unencrypted and encrypted compressed
+requests follow the same validation.
 
-Fixes: 5f9ae91f7c0d ("kbuild: Build kernel module BTFs if BTF is enabled and pahole supports it")
-Cc: stable@vger.kernel.org
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: a08de24c2b85 ("ksmbd: negotiate and decode SMB2 compression")
+Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
+[ Backport to 6.12.y: only take the check in __handle_ksmbd_work() that the
+  decrypted payload is a complete SMB2 request. Drop the decompression and
+  the length changes in smb3_decrypt_req() that go with it, because 6.12.y
+  does not support SMB2 compression. Its smb3_decrypt_req() already refuses
+  a payload that is smaller than an SMB2 header.
+
+  6.12.y needs the check without compression too: ksmbd_verify_smb_message()
+  accepts an SMB1 NEGOTIATE header without validating the message. Inside
+  an encrypted message nothing refuses it, so it is handled as an SMB2
+  request with unchecked offsets and lengths, and ksmbd reads past the
+  request buffer.
+
+  An AI tool was used to help make and test this backport. ]
+Signed-off-by: Taylor Phuong <macncheesetay@gmail.com>
 ---
-v3: Run the link and the BTF step from rule_ld_ko_o through if_changed_rule
-    instead of calling if-changed-cond in the recipe, as the Sashiko review
-    of v1 and v2 suggested.
-v2: no change
-    https://lore.kernel.org/all/20261231143605.2207987-1-sashal@kernel.org/
-v1: https://lore.kernel.org/all/20261227010906.3143020-1-sashal@kernel.org/
+Changes in v2:
+- Restore the original subject, commit message, author and Signed-off-by.
+- Document what was left out or changed, and why.
+- No functional change.
 
- scripts/Makefile.modfinal | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+Tested on 6.12.124 with KASAN: requests that caused reports before are now
+refused, and file sharing with smbclient and the kernel client works as
+before.
 
-diff --git a/scripts/Makefile.modfinal b/scripts/Makefile.modfinal
-index 458b56620ce70..1cea573700b31 100644
---- a/scripts/Makefile.modfinal
-+++ b/scripts/Makefile.modfinal
-@@ -66,6 +66,7 @@ quiet_cmd_ld_ko_o = LD [M]  $@
- 		$(KBUILD_LDFLAGS_MODULE) $(LDFLAGS_MODULE)		\
- 		-T $(objtree)/scripts/module.lds -o $@ $(filter %.o, $^)
+ fs/smb/server/server.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/fs/smb/server/server.c b/fs/smb/server/server.c
+index 11d5c33..25a2f3b 100644
+--- a/fs/smb/server/server.c
++++ b/fs/smb/server/server.c
+@@ -186,6 +186,14 @@ static void __handle_ksmbd_work(struct ksmbd_work *work,
+ 		}
+ 		work->encrypted = true;
  
-+ifdef CONFIG_DEBUG_INFO_BTF_MODULES
- quiet_cmd_btf_ko = BTF [M] $@
-       cmd_btf_ko = 							\
- 	if [ ! -f $(objtree)/vmlinux ]; then				\
-@@ -73,6 +74,7 @@ quiet_cmd_btf_ko = BTF [M] $@
- 	else	\
- 		$(CONFIG_SHELL) $(srctree)/scripts/gen-btf.sh --btf_base $(objtree)/vmlinux $@; \
- 	fi;
-+endif
- 
- # Fold the table generation into the link command rather than running it as a
- # separate $(newer-prereqs) step: if_changed also relinks when only the command
-@@ -116,12 +118,15 @@ lineinfo_ldflags_last = $(filter --be8 --build-id --build-id=%,		\
- 	rm -f $@.lineinfo_pre $@.lineinfo.o
- endif
- 
-+# A module that is linked again has lost its BTF
-+define rule_ld_ko_o
-+	$(call cmd_and_savecmd,ld_ko_o)
-+	$(call cmd,btf_ko)
-+endef
++		/* The decrypted payload must now be a complete SMB2 request. */
++		if (((struct smb2_hdr *)smb_get_msg(work->request_buf))->ProtocolId !=
++			SMB2_PROTO_NUMBER ||
++		    get_rfc1002_len(work->request_buf) < sizeof(struct smb2_pdu)) {
++			ksmbd_conn_abort(conn);
++			return;
++		}
 +
- # Re-generate module BTFs if either module's .ko or vmlinux changed
- %.ko: %.o %.mod.o .module-common.o $(objtree)/scripts/module.lds $(and $(CONFIG_DEBUG_INFO_BTF_MODULES),$(KBUILD_BUILTIN),$(objtree)/vmlinux) $(and $(CONFIG_KALLSYMS_LINEINFO_MODULES),$(objtree)/scripts/gen_lineinfo $(srctree)/scripts/gen-mod-lineinfo.sh) FORCE
--	+$(call if_changed,ld_ko_o)
--ifdef CONFIG_DEBUG_INFO_BTF_MODULES
--	+$(if $(newer-prereqs),$(call cmd,btf_ko))
--endif
-+	+$(call if_changed_rule,ld_ko_o)
- 	+$(call cmd,check_tracepoint)
- 
- ifdef modfinal-first
-
-base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
--- 
-2.53.0
-
+ 		rc = ksmbd_check_transform_session(work, tr_sess_id);
+ 		if (rc < 0) {
+ 			ksmbd_conn_abort(conn);
