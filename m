@@ -1,80 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798845528;
-	b=qaE0oQKcIf+cf7clgp5h/hzmd/Q90Sip9ECEea6hT1FiiK5BqYzh41f/6l+HEmXHQlFI
-	 LzsMeo36MfCvgYpeJ/1H5X4ezsACq8IhgTkUgd0JC5zp3mOD3ooN9WlYoGSIvZQAMo6iW
-	 6zPPfgwWXNd4fMInDLGQ67KM6TLvSqt8ZOw7tAK1r8UBQJBoHI6jSBZ5AYr6P4Zm53zXO
-	 zFxPPqz32l4wgjb7JQV59DPDGqNclVp87Ibg4f8fqcgzi621jC3mftYaMkyGT0xfYXWUF
-	 tPG7ElovrqtM4jXXtX4m9KrENL86hjkTWMfIE6A8lCAhXRC28PmNKGeS/KTx+pViHzw==
+	t=1798845742;
+	b=OSPHms11mbNy3T2VNDv7OiD+MqRvbOBfkLehStqgXrLhcQC2B/14ePVI/3NYaA5th+Pf
+	 57PtYsdV7GV3dUh4EYZISIPaCIxtrBu1+Xrpb77n/ojRiRpHj+s1w0OGeSrFJdO02xjDB
+	 76gCkDKVe98vCHDopKIjcrX5IXDn7/7Nf13Hw0UfM79672og1ZohouHX9agVUjEYl8vUT
+	 Wle9SMjO9tlbh8fgog6gOjdKWTIkXEDBwixX8KBdi1Q0xV9cSTPWXAAqc5rxZvLoeC+tD
+	 OqoaOfDeIzaqBntYvpXQp0PATNtyqTc6cqSR8qSGplP538suI5QOriEV6ezHFKYobbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798845528;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Rspamd-Action:
-	 X-Spam-Flag:X-Rspamd-Server:X-Spamd-Result:X-Spam-Level:X-Spam-Score;
-	bh=xjSMURUypOWqKzW5sSy0TKkS2uV7xpWp5f4fOFC0tuM=;
-	b=1B44bzZJwtDnD/CgMS+e5wjzXrhkS4+EV+t3UxSyAmlX6Mje/cnzOndXNzFNJU7nJJVm
-	 lQxO/+cA4c1AAHNJXhsfURb1fW8sZ8FXObgw/32sPBWbUsDH9i8G7jvM7FdkT0zQL+NAn
-	 7J1kd1rBpHc8VGw4v9hRuQx0iI1HVyU3S7KWyx28Ox8dp8l7FbWZIN2QMXc+q3Sx3hjVv
-	 qfkcI8OpzpRM/DYrHG8vCKYL5+NDxZjurcbk5mGRHdRPsx6dYFfH7AdYBnfA1nvGp9CY2
-	 gN3anoo6kkLPuWbhiOtLroFRQvOkxUNCZe0qcvRZuJpr/ivye+iOiUv2dVYpTg23ChQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798845742;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Last-TLS-Session-Version;
+	bh=H6SodgQ2/azfNjFe7yX2eyghF2DeybNH+Ac/1kpLXWY=;
+	b=RsdEATiaIqma9AqEGBBBnyx4itv2MoX6jY6ykUxvJX5jSOokalXw+j9EgRJpyTwF1aaP
+	 N7JqS6VBh8MG+LMeOhtZTXRpzoH+Awqocet+vjanbiCwiFVzMI4JFr9WmCqjckZDnodQL
+	 IFMRNh8qPSuobSSO6HCoLXzkpgswkrt7qKamrCrfb91dyC6TcLK8o+MlFIEIvaTSl5wnp
+	 JdlwROllg2jQmLdhZKMNwtpHmEuUIQsf+LauQLA4DN+b2Ro5E8MZdaaUps09lyrWKjlHJ
+	 blMehQ2eY/JR9QHXKPJtVsycykSaScDwqKtAq9wBy9nwcFYFSwb34YJsL0uCPpQR1gA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=anu27N4p;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=ETZFaq4K;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=zVzjN4vx;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A737606A31F;
-	Fri,  1 Jan 2027 23:18:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A737606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19FB5606A684
+	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 23:22:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19FB5606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=anu27N4p;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=ETZFaq4K
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id E48602251C;
-	Fri,  1 Jan 2027 23:18:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1798845519; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
-	bh=xjSMURUypOWqKzW5sSy0TKkS2uV7xpWp5f4fOFC0tuM=;
-	b=anu27N4pxuhXvuV3UqbPEASiXd+o3gUt3O4UoWw15XW+9AGmCMaFwUS4DAmyUHAj7zUEm7
-	vmQ9LQ56vu6kWsYu/1uZnRfv1lqKcp1jwvtgV7FXGE+Iz5x2Uw1xivQrtchHYfF+nDJcG1
-	O1NHa6gqaz3IJ2nUe4KD49aTR9LV0iM=
-Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.com header.s=susede1 header.b=ETZFaq4K
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1798845518; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
-	bh=xjSMURUypOWqKzW5sSy0TKkS2uV7xpWp5f4fOFC0tuM=;
-	b=ETZFaq4KD/zkd799Jx2S0zVfeZm8XJVHrgC9jmg+M6lxl8yB9eZ500AuFlWnx3w0y6sEDi
-	kfUsbu43NdwuZ08p+VvtFNKKVVqp3PuAj2JVU7t0sWN+D81Ve4KHwdF0ARoq0eoiBLLxiZ
-	n3/4xyubtdmRpLL4QANrXgMd85K/XM0=
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 45DED13419;
-	Fri,  1 Jan 2027 23:18:36 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id 7RxYJEw0OGthRgAAD6G6ig
-	(envelope-from <wqu@suse.com>); Fri, 01 Jan 2027 23:18:36 +0000
-From: Qu Wenruo <wqu@suse.com>
-To: linux-btrfs@vger.kernel.org
-Cc: stable@vger.kernel.org
-Subject: [PATCH] btrfs: skip new block groups during free space tree rebuild
-Date: Sat,  2 Jan 2027 09:48:14 +1030
-Message-ID: <9111c3f72d6d917456af498fbce61fa983d077a0.1798845487.git.wqu@suse.com>
-X-Mailer: git-send-email 2.98.0
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=zVzjN4vx
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 247A6C6344F;
+	Fri,  1 Jan 2027 23:22:19 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 0A29C608D0;
+	Fri,  1 Jan 2027 23:22:20 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 9D1F21155006C;
+	Sat, 02 Jan 2027 00:22:14 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1798845739; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 in-reply-to:references; bh=H6SodgQ2/azfNjFe7yX2eyghF2DeybNH+Ac/1kpLXWY=;
+	b=zVzjN4vxD1eUAPupqj7eoDvQk5A+QtY4bOgYujhKML0RPUI5Rqwxkljw3eZ0jfMiRQn2za
+	VsiWJb2BAkq8TOAN6wAvon+XeOXF4qf46VTxWBjr4FD2/K7GXOd4P5ZxAQ6THu8L56MO0Y
+	HfO/gRygzjA4ayLEdbW2wmFDXK6tcchmLgb7Q70Bf18YjuCBC9DI4vGM8QCUgPrc6aNBUB
+	R/C2C5+Lxy8xW88U7lqenY+kBv+SHfMWISdRb74d4C1tJs3J5gNehGrsX4I9urk+x2Imqg
+	Ys5vH5kh9rVt5L7PidLx1DvlVzrjGYc5Q/MNR2tfxQh1s6IUCHuwtMJcfZZZpg==
+Date: Sat, 2 Jan 2027 00:22:14 +0100
+From: Alexandre Belloni <alexandre.belloni@bootlin.com>
+To: CL Wang <cl634@andestech.com>, linux-rtc@vger.kernel.org,
+	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v2 0/2] rtc: atcrtc100: fix probe ordering and alarm work
+ teardown
+Message-ID: <179884571393.3054512.331729814844053875.b4-ty@b4>
+References: <20261211102909.714942-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,165 +67,31 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: E48602251C
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Spamd-Result: default: False [-12.01 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	R_MISSING_CHARSET(0.50)[];
-	R_DKIM_ALLOW(-0.20)[suse.com:s=susede1];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	ARC_NA(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	TO_DN_NONE(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	FROM_HAS_DN(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DNSWL_BLOCKED(0.00)[2a07:de40:b281:106:10:150:64:167:received,2a07:de40:b281:104:10:150:64:97:from];
-	RCVD_TLS_ALL(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,suse.com:dkim,sashiko.dev:url,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns];
-	DKIM_SIGNED(0.00)[suse.com:s=susede1];
-	RCPT_COUNT_TWO(0.00)[2];
-	DKIM_TRACE(0.00)[suse.com:+]
-X-Spam-Level: 
-X-Spam-Score: -12.01
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211102909.714942-1-yuanfuxie@stu.pku.edu.cn>
+X-Last-TLS-Session-Version: TLSv1.3
 
-It is possible to create a new block group during free space tree
-rebuild.
-And during rebuilding we already have FREE_SPACE_TREE compat_ro flag
-set, new block groups will have NEEDS_FREE_SPACE flag set.
+On Fri, 11 Dec 2026 18:29:06 +0800, Yuanfu Xie wrote:
+> This series fixes two issues in the atcrtc100 RTC driver's probe and
+> teardown paths:
+> 
+> 1/2 initializes the RTC device, the alarm work and rtc_dev->ops before
+> the alarm interrupt is requested, so a pending alarm interrupt cannot
+> schedule uninitialized work or race with the ops assignment.
+> 
+> [...]
 
-Then inside populate_free_space_tree(), we will try to insert the same
-free space info twice, causing -EEXIST and finally abort the rebuild
-and mount:
+Applied, thanks!
 
-  btrfs_rebuild_free_space_tree
-  |- populate_free_space_tree (bg=A)
-  |  |- __btrfs_add_to_free_space_tree
-  |     \- btrfs_alloc_tree_block
-  |        \- btrfs_chunk_alloc
-  |           \- btrfs_make_block_group
-  |              A new bg B is created, with NEEDS_FREE_SPACE flag set.
-  |
-  \- populate_free_space_tree (bg=B)
-     |- add_new_free_space_info()
-     |  The free space info item inserted.
-     |
-     \- __btrfs_add_to_free_space_tree()
-        \- __add_block_group_free_space()
-           \- add_new_free_space_info()
-	      The same free info item inserted again, returning -EEXIST
+[1/2] rtc: atcrtc100: initialize the alarm work and ops before requesting the IRQ
+      https://git.kernel.org/abelloni/c/51bd1653f1b7
+[2/2] rtc: atcrtc100: cancel the alarm work on teardown
+      https://git.kernel.org/abelloni/c/008b7c1804f5
 
-Fix the possible -EEXIST path by skipping such block group during
-rebuild. When rebuild is finished, either delayed refs or
-btrfs_create_pending_block_groups() will add the correct free space info
-and items.
+Best regards,
 
-The flags are checked under block_group->free_space_lock, because
-__add_block_group_free_space() can run in parallel from another
-transaction handle, e.g. the async metadata reclaim worker finishing a
-chunk allocation, and it clears NEEDS_FREE_SPACE before setting
-FREE_SPACE_ADDED under that lock.
-
-Fixes: 1d6a4fc85717 ("btrfs: make clear_cache mount option to rebuild FST without disabling it")
-CC: stable@vger.kernel.org # 6.4+
-Signed-off-by: Qu Wenruo <wqu@suse.com>
----
-This is mostly to address the complaint from Sashiko on the revert of
-commit 882af9f13e83 ("btrfs: handle free space tree rebuild in multiple
-transactions"), where the complaint is in fact an pre-existing bug:
-https://sashiko.dev/#/patchset/20261225081547.329734-1-caberliner%40gmail.com
-
-There is still a smaller window at the beginning of the rebuild, inside
-clear_free_space_tree():
-
-- The async reclaim worker adds the free space items for a new bg B
-  after the deletion loop has emptied the tree.
-- The FREE_SPACE_ADDED reset loop then clears the flag of B.
-- populate_free_space_tree() sees neither flag and hits -EEXIST.
-
-This comes from the FREE_SPACE_ADDED design of commit 1e6ed33cabba
-("btrfs: fix failure to rebuild free space tree using multiple
-transactions"). Swapping the two loops would be worse, as B could end
-up with no free space items at all. The current behavior only aborts
-the transaction and fails the mount, without writing a corrupted tree.
-
-Closing that window needs per-bg deletion and repopulation under
-free_space_lock, which is too large for a stable fix.
----
- fs/btrfs/free-space-tree.c | 27 ++++++++++++++++++---------
- 1 file changed, 18 insertions(+), 9 deletions(-)
-
-diff --git a/fs/btrfs/free-space-tree.c b/fs/btrfs/free-space-tree.c
-index 1b5e3d5e8fef..47a304f46ae7 100644
---- a/fs/btrfs/free-space-tree.c
-+++ b/fs/btrfs/free-space-tree.c
-@@ -1079,20 +1079,34 @@ static int populate_free_space_tree(struct btrfs_trans_handle *trans,
- 
- 	path->reada = READA_FORWARD;
- 
-+	mutex_lock(&block_group->free_space_lock);
-+
-+	/*
-+	 * Block groups created during a rebuild are added to the free space
-+	 * tree by __add_block_group_free_space(), which can run in parallel
-+	 * from another transaction handle. Both flags must be checked under
-+	 * free_space_lock, as that function clears NEEDS_FREE_SPACE before
-+	 * setting FREE_SPACE_ADDED.
-+	 */
-+	if (test_bit(BLOCK_GROUP_FLAG_NEEDS_FREE_SPACE, &block_group->runtime_flags) ||
-+	    test_bit(BLOCK_GROUP_FLAG_FREE_SPACE_ADDED, &block_group->runtime_flags)) {
-+		ret = 0;
-+		goto out_locked;
-+	}
-+
- 	ret = add_new_free_space_info(trans, block_group, path2);
- 	if (ret)
--		return ret;
-+		goto out_locked;
- 
- 	extent_root = btrfs_extent_root(trans->fs_info, block_group->start);
- 	if (unlikely(!extent_root)) {
- 		btrfs_err(trans->fs_info,
- 			  "missing extent root for block group at offset %llu",
- 			  block_group->start);
--		return -EUCLEAN;
-+		ret = -EUCLEAN;
-+		goto out_locked;
- 	}
- 
--	mutex_lock(&block_group->free_space_lock);
--
- 	/*
- 	 * Iterate through all of the extent and metadata items in this block
- 	 * group, adding the free space between them and the free space at the
-@@ -1363,17 +1377,12 @@ int btrfs_rebuild_free_space_tree(struct btrfs_fs_info *fs_info)
- 		block_group = rb_entry(node, struct btrfs_block_group,
- 				       cache_node);
- 
--		if (test_bit(BLOCK_GROUP_FLAG_FREE_SPACE_ADDED,
--			     &block_group->runtime_flags))
--			goto next;
--
- 		ret = populate_free_space_tree(trans, block_group);
- 		if (unlikely(ret)) {
- 			btrfs_abort_transaction(trans, ret);
- 			btrfs_end_transaction(trans);
- 			goto out_clear;
- 		}
--next:
- 		if (btrfs_should_end_transaction(trans)) {
- 			btrfs_end_transaction(trans);
- 			trans = btrfs_start_transaction(free_space_root, 1);
 -- 
-2.98.0
-
+Alexandre Belloni, co-owner and COO, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
