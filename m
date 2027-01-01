@@ -1,60 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798770082;
-	b=T7nq/qtXdNVhd2FSABa/KXdL0aei1b75und5tt1VIOrCsT5pjiaimiTOoBY4lY2aToP2
-	 sA2qoM1ucTQ5H2PNuE4ZpQudz4TRxa5OjHzgTa7KOYv/shLF/1JrXhDKpncxyGMHx1liz
-	 7jj1MLOrWYAnKlSqCJ0TNV9h+YolUkdFhbO/pGq76DwfQmk6zGQibCg4Q5qO+Ry6PV6yK
-	 oGVoHtoB0kE4cGjGMy+J1ynPwy+Hz0D4DWexpPafS93zlyqtoIYjuWBaqeq8WT7Z2J64h
-	 SHjYTgwi19p/H7eiU6eztAzHsbhdqvPrk3/dAoYtYNQbS3PJN0+wkmBUkLEt5a3pKWw==
+	t=1798770103;
+	b=5MnzKSOrriE2qXTWxyP3CLT3MAqBLpSuxkevcaXEsdPCZBf2B3xH4zoRWs469T6RQ6Qp
+	 zJoVRksAzoRfgJtC7DPOE370DlgWUa0dG4gyjUl3ZK3UcvW2i7e1pZNQNiWNdMV4XFEcV
+	 i2OuNTPACpch0WaRWTAS85TLVtEeyJx7oGSUpxGUXZW5Gq0CdEx4w/ZMxvfvONfyCqydN
+	 MHBRQksnpAacIH6ajdGmNTyNu2ipdrrhvdJt1NISqLjOVNdcBty9ksi8DcaKmPSHEpato
+	 x7908xYGiHTKRvm9SX/ivowB4/sRoYAWC4FjANOEtDdPxqfc3+7syWP9fquj6OZwe9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798770082;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=lu3zlwAg68H8s5YmmosbretsKcFCqNqkfzzF96Q+XEw=;
-	b=mfDZ6bC0hOGZvzEsAKJrdi2CEzNJnqr3Jj62fXgSNyA7PcrM6b/+MwS2xp+dYj+K1dWV
-	 l76gNFOrTw3Ch2bzNz2kewIfySn4LOuf91MMitdvXPPRNQV1YI1U+KwL4HEcofUGwYlZS
-	 NRNdInf5kojRsyoiBt6Fgs3232aO0dxvEk+WVvS1W+1FzSs9ewJkpvg1QY62ENPSc3UZK
-	 9SN+c8f03JzvkaTM6cGIvuUysnFuVZ454XnWt/q2kFuwj8jOhMqS7VbxXpvckIWZGtSHe
-	 Li1GBV0F92aIRTjPAXpYPZQNyhaDxarqmEz/tH91u32XZeUYddzlCDIQ9zEPvi6e5Hw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798770103;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=yMs9+slXANtS+fbuOxElRb1+decgvadi5oleIvYqBWo=;
+	b=D0Lsun6t47Oc828j3iw3EECtUUhDOZCLnjtrmQMoz7IyY0gqmxAIQzkJ12i/hMySPN4S
+	 j3/aItraqByuHZ7WNYx8zDOSv5K4PXxe2onh0VJKAN1+QrwtEi9vRZCWX8E9KQ+U4z225
+	 y6ZRy/GH+ov+ruBi73vRq+Wl4YJ5SAZgjc9SVUPFg9fODxWnvGBaACGHHyD9TcNYcfAwL
+	 VeEZ5Mv5PTjeNPNfxeDLBa3JrPWK9mBWzWpBgEVpS6c6lvuTmwA88VeBD/9t+RTSQ3lGQ
+	 4ApVZr6cFYsHJmIGZKZ8d6d9jsvA1AIQZluGfqUvRqE+2TsLJZYMN4kOQlGGrr1tFnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H0fSw5vK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="LIy5A/Yf";
+	arc=none smtp.remote-ip=209.85.216.48
+Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13F7C606A688;
-	Fri,  1 Jan 2027 02:21:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF52A606A685
+	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 02:21:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF52A606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H0fSw5vK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F4A71F000C4;
-	Fri,  1 Jan 2027 02:21:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798770081;
-	bh=lu3zlwAg68H8s5YmmosbretsKcFCqNqkfzzF96Q+XEw=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=H0fSw5vKGwDOI28a7KVpVAHzNPTi5N9h0akKMs46wEUkmzhxLiwvJXHZWQALt3BiV
-	 EFG//lCykHeJbO1pF5xRX6FINqGN6agkaZuX2KjwnyuaxjS4EJqaCARePbDyW/seh2
-	 rrnUzZLdQhTJE04WnKN7tIqghf+wpsDJgyrF7YmARaYEdTKh8eaYw+72TUlPbrJmZB
-	 uywISWi2YpAygLhMtKY3oM2FltsaE76KXaWkrQo3Q6jXQzGMPIQ965NRR1MvndfQKc
-	 6fXvuHvkIlcUkanOmNj+vCDf+EsvjKZ/x9F94lFU/tJZhl5NBf7kgLDS4RyIqA6ABC
-	 MLflY/CU0REhQ==
-Subject:
- Re: [PATCH ipsec 5/5] xfrm: hold the VTI device during async crypto on input
-From: netdev-bot+sashiko@kernel.org
-To: sbfmt06@gmail.com
-Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, chopps@labn.net, ipsec@lists.linux.dev,
- netdev@vger.kernel.org, kipreyyy@gmail.com, stable@vger.kernel.org
-Date: Fri, 01 Jan 2027 02:21:20 +0000
-Message-ID: <179877008085.2435140.16952684900883881225@kernel.org>
-In-Reply-To: <20261229072014.142-6-sbfmt06@gmail.com>
-References: <20261229072014.142-6-sbfmt06@gmail.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LIy5A/Yf
+Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3b9c28596b3so1433774a91.0
+        for <stable@vger.kernel.org>; Thu, 31 Dec 2026 18:21:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798770102; x=1799374902; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=yMs9+slXANtS+fbuOxElRb1+decgvadi5oleIvYqBWo=;
+        b=LIy5A/Yf/WI/tfLL+uuM3a4ix9VBJ8BVFxHkHu/HCEUN70uvVfNGVN82vCBuu0W5s4
+         67jp2GYC9/wzu6fOb35h7k2wGHRKMhoLYGg2mlO7jAaMwR4abVKRpKuN3bZstAe8gBtW
+         epc+n3hdrBwuzRWVOIxcSShlD9xrjOjVKKd1N9vV6qUow4kwESKTKQYy6U0Vbe1UikLJ
+         l5vz5oLNjlqnoCSqGOO9vr4lH8l0Rdm10WApDy0fz3r4HbLYEG3J0rVbHgEFTnenGj/D
+         maTU/ly/6H75+Rh4kpSrVCzCuLyxkqVbnvUVKUmWOCIQnERGa/kSOaxSYwIv5c05dKAh
+         85Aw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798770102; x=1799374902;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yMs9+slXANtS+fbuOxElRb1+decgvadi5oleIvYqBWo=;
+        b=YtmfSPQI5aBAaWAxTVw9FeZAnHjumD/5EVdbZ2ILcdj2Ldi+JBS0AzUYmPaGOO4e6C
+         HO2ydOOgIolAd6/nQkujTqmgHbSngL8YGhWp75DmWg56Iridtk/KoIXf23I0Vf1s7dti
+         kGtK0Aod0oJr5SeVMe6r1NRHSlUbYjlJOO1oq9ouK2p5U4jC92JjCugkr+ezreZ9zKIr
+         2fMIORcriv1GqWIxMml1BWYGUweO0Vsq5IUwX/X0hpAcGLzEKmL6XKnugxFo0QytwBh6
+         MG3ilBK7L9lvjpGpdj5DDkkNx9D2QnL/QhlZu/zSWN/83HNpAg9kp521Ff/LRaV2c+4T
+         F6WA==
+X-Gm-Message-State: AB4q+uFMdsBSB8S8hLvUH1UoQEh1xxNK4P3rmH+PpN1EATzeuYE2ycN8
+	/6wFqfwpuBw1Pnrrnjbb9S6COvyxwUx7130IvZ/YsuqH3r3lNoeXMJ8S
+X-Gm-Gg: AZFdTZfawpzUACc7RmxhbmwjpdfLNg0eZWo7YxISMGgj6CT3b+J+e0SUgztbkA0i8kn
+	hDPqKGMeJtZDsZeB/FjyRZcAY42r9XnPwZ/BpqVzuPxoW9b7GxcymDzdiDIpN0CdVPyUD59l/za
+	FYZ/ay/4edV02H0RLxYJPr3yCAtYVCUk6mIyCpOMTjV2EpcmsF1ota48CfT/B5I4xtsH1wPrcvm
+	9i7mNddvgx4cy3RHaCVYvgDLpHXiQhC4tK40BpBRp5e2dIdYVPpDmG7aG2PN6La4cYNZFm19bcH
+	aZZoMW5+39i7Ozjf84ZHmhfs1EuJ+cowNbjbqbLYe7JouSzfyctM89aQzDCWhX9I/XKvLorHKOY
+	M3DeDNkS+AHOKxDH6R2xErWB8CIPC8EAtI5LBLtNj2JKEbvP/eTZvRhDjRM5IMOV2GOtcJitWnE
+	Yqvyx65O4weW4hjZ/Tf4gIk0ny4WCeFPj5NeudypcyVM9XE+jzaB97kxHm1VDHJ5gcFVaX2aE/H
+	Qz39T7fDLOoOPYPHgGL7TQou1hXgcKZZPRGvpmS5cR2vVjDNrQ6cTkDZKhsaThuDVOYUfi5q3vm
+	1KSxNhHqZJwCll9qzVRw8rO09oghkOTVj265HA6h11ngujLJN0b9MfQpgDOlUhjzWboZ8e0=
+X-Received: by 2002:a17:903:32cc:b0:2f7:2bb0:95e7 with SMTP id d9443c01a7336-2f771b01ebamr421520725ad.0.1798770102113;
+        Thu, 31 Dec 2026 18:21:42 -0800 (PST)
+Received: from security.datascience.hku.hk ([175.159.181.20])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f792a6050dsm188408705ad.5.2026.12.31.18.21.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 18:21:41 -0800 (PST)
+From: Junzhe Yu <junzheyu1@gmail.com>
+To: Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>
+Cc: stable@vger.kernel.org,
+	Piotr Kubik <piotr@kubik.pl>,
+	linux-leds@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	Junzhe Yu <junzheyu1@gmail.com>
+Subject: [PATCH] Revert "leds: trigger: gpio: Use GPIOD_FLAGS_BIT_NONEXCLUSIVE"
+Date: Fri,  1 Jan 2027 02:21:38 +0000
+Message-ID: <20270101022138.1392-1-junzheyu1@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261229110708.623785608-1-junzheyu1@gmail.com>
+References: <20261229110708.623785608-1-junzheyu1@gmail.com> <b3b03e82-8081-4925-b645-7cf67bb26d4b@kubik.pl>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,216 +104,74 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+This reverts commit 26e15f2558f66b6747ef981df8054d0d92d01b60.
 
-Critical: 0 · High: 1 (1) · Medium: 0 (1) · Low: 0
+GPIOD_FLAGS_BIT_NONEXCLUSIVE is the deprecated "shared GPIO" path of
+gpiolib: when the line is already owned by another driver,
+gpiod_find_and_request() returns the descriptor as a borrowed pointer,
+without taking a gpio_device reference or a module reference of its own.
+gpio_trig_deactivate() and the request_threaded_irq() error path of
+gpio_trig_activate() still call gpiod_put() on that descriptor, which
+frees the line under its owner and drops references the trigger never
+took.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+With a line owned by another driver (gpio-sim plus a consumer holding
+the line through the chardev) and two LEDs wired to it, every
+"gpio" / "none" trigger round clobbers the owner's label, marks the
+line free, and drains the gpio_device refcount; the eighth round dies
+with:
 
-- [High] Use-after-free of the VTI net_device remains on the successful
-  async decapsulation path.
+  BUG: KASAN: slab-use-after-free in gpio_device_find
+  Read of size 1 by task repro
+  Freed by:
+  device_release
+  kobject_put
+  gpio_trig_deactivate
+  __led_trigger_set
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the IPTFS
-  reorder window keeps received skbs with a raw `skb->dev` pointer and…
-- [Medium] This problem wasn't introduced by this patch, but when an
-  async packet resumes in xfrm_input() (net/xfrm/xfrm_input.c) and its…
+Piotr has confirmed this and reproduced the use-after-free of the
+gpio_device independently. The SFP sharing described in the reverted
+commit message does not work in mainline anyway: sfp_probe() requests
+its GPIO interrupts without IRQF_SHARED, so when sfp owns the line the
+trigger's request_threaded_irq() fails with -EBUSY and the error path
+frees the line sfp still uses, and when the trigger comes first sfp
+fails to probe. The gpio-shared-proxy mechanism is not a drop-in
+replacement either: it creates no proxy for "trigger-sources", and the
+proxy hands out the real line's interrupt, so the sharing Piotr wants
+needs more work on top of a revert.
 
---
+With this revert the trigger fails with -EBUSY on an owned line, as it
+did before the commit, and the owner's line is untouched.
 
-xfrm: hold the VTI device during async crypto on input
+Link: https://lore.kernel.org/linux-leds/20261229110708.623785608-1-junzheyu1@gmail.com/
+Link: https://lore.kernel.org/linux-leds/b3b03e82-8081-4925-b645-7cf67bb26d4b@kubik.pl/
+Fixes: 26e15f2558f6 ("leds: trigger: gpio: Use GPIOD_FLAGS_BIT_NONEXCLUSIVE")
+Cc: stable@vger.kernel.org # 6.12.y, 6.18.y
+Acked-by: Piotr Kubik <piotr@kubik.pl>
+Signed-off-by: Junzhe Yu <junzheyu1@gmail.com>
+---
+ drivers/leds/trigger/ledtrig-gpio.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+---
+ drivers/leds/trigger/ledtrig-gpio.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-This commit makes xfrm_input() take a reference on the VTI device that
-skb->cb points to before calling x->type->input(), alongside the existing
-reference on skb->dev. Both references are dropped at the same points, and
-in the drop path they are now dropped only after xfrm_rcv_cb() has run. The
-aim is to stop vti_rcv_cb() from using a freed tunnel when crypto completes
-asynchronously.
-
-Closes: https://ratatoskr.run/netdev/2026/05/17030428/t
-
-> diff --git a/net/xfrm/xfrm_input.c b/net/xfrm/xfrm_input.c
-> index 9343491f54008..3a5ebe7b29e94 100644
-> --- a/net/xfrm/xfrm_input.c
-> +++ b/net/xfrm/xfrm_input.c
-
-[ ... ]
-
-> @@ -495,8 +515,10 @@ int xfrm_input(struct sk_buff *skb, int nexthdr, __be32 spi, int encap_type)
->  				XFRM_INC_STATS(net,
->  					       LINUX_MIB_XFRMINSTATEINVALID);
->  
-> -			if (encap_type == -1)
-> +			if (encap_type == -1) {
-> +				dev_put(tdev);
->  				dev_put(dev);
-> +			}
->  			goto drop;
-
-[Severity: Medium]
-This is a pre-existing issue, but is the VTI error callback skipped when an
-async packet resumes here and its state is no longer XFRM_STATE_VALID, for
-example because the SA was deleted while crypto was pending?
-
-This goto in xfrm_input() (net/xfrm/xfrm_input.c) is taken before the later
-assignment:
-
-	family = x->props.family;
-
-so family is still AF_UNSPEC when the drop label runs:
-
-	xfrm_rcv_cb(skb, family, xfrm_proto, -1);
-
-No callback table is registered for AF_UNSPEC, so xfrm_rcv_cb() returns
-early:
-
-	afinfo = xfrm_input_get_afinfo(family, is_ipip);
-	if (!afinfo)
-		return -EAFNOSUPPORT;
-
-vti_rcv_cb() in net/ipv4/ip_vti.c and vti6_rcv_cb() in net/ipv6/ip6_vti.c
-then never increment rx_errors and rx_dropped on the tunnel device for that
-packet.
-
-If this is fixed by assigning family earlier, the dev_put(tdev) added here
-would also need to move after the callback. Otherwise the callback would use
-the tunnel after its reference was dropped.
-
->  		}
->  
-
-[ ... ]
-
-> @@ -707,8 +734,10 @@ int xfrm_input(struct sk_buff *skb, int nexthdr, __be32 spi, int encap_type)
->  
->  		err = xfrm_inner_mode_input(x, skb);
->  		if (err == -EINPROGRESS) {
-> -			if (async)
-> +			if (async) {
-> +				dev_put(tdev);
->  				dev_put(dev);
-> +			}
->  			return 0;
-
-[Severity: High]
-This isn't a bug introduced by this patch, but can the IPTFS reorder window
-use a freed skb->dev after xfrm_input() returns here?
-
-When a sequence gap is seen, iptfs_input() returns -EINPROGRESS and the
-out-of-order skb stays queued in net/xfrm/xfrm_iptfs.c with skb->dev
-unchanged:
-
-__reorder_future_fits() {
-	...
-	xtfs->w_saved[index].skb = inskb;
-	...
-}
-
-__reorder_future_shifts() {
-	...
-	xtfs->w_saved[xtfs->w_savedlen - 1].skb = inskb;
-	...
-}
-
-No device reference is left for that skb. It was dropped either after
-synchronous crypto or in the -EINPROGRESS branch above.
-
-If the receiving device is unregistered before the missing packet arrives or
-the drop timer fires, the saved skb is processed later through:
-
-iptfs_drop_timer() or iptfs_input()
-  iptfs_input_ordered()
-    __input_process_payload()
-      xfrm_input(skb, 0, 0, -2)
-        struct net *net = dev_net(skb->dev);
-
-Would that dev_net() call read the freed net_device?
-
-Inner skbs allocated from the saved packet also inherit the stale pointer in
-iptfs_alloc_skb():
-
-	skb->dev = tpl->dev;
-
-The reassembly path avoids this by setting skb->dev to NULL and using the
-device of the completing packet. Could the reorder window do something
-similar, or hold a reference while the skb is saved?
-
->  		} else if (err) {
->  			XFRM_INC_STATS(net, LINUX_MIB_XFRMINSTATEMODEERROR);
-> @@ -750,8 +779,10 @@ int xfrm_input(struct sk_buff *skb, int nexthdr, __be32 spi, int encap_type)
->  			sp->olen = 0;
->  		if (skb_valid_dst(skb))
->  			skb_dst_drop(skb);
-> -		if (async)
-> +		if (async) {
-> +			dev_put(tdev);
->  			dev_put(dev);
-> +		}
->  		gro_cells_receive(&gro_cells, skb);
-
-[Severity: High]
-Is the VTI device still protected when gro_cells_receive() runs here?
-
-In the decaps branch of xfrm_input() (net/xfrm/xfrm_input.c), a successful
-vti_rcv_cb() or vti6_rcv_cb() has already pointed the skb at the VTI device:
-
-	skb->dev = dev;
-
-That is the same device tdev was pinning. If it is being unregistered while
-crypto is pending, this dev_put(tdev) can drop the last outstanding
-reference just before gro_cells_receive() in net/core/gro_cells.c uses it:
-
-	struct net_device *dev = skb->dev;
-	...
-	if (unlikely(!(dev->flags & IFF_UP)))
-		goto drop;
-	...
-drop:
-		dev_core_stats_rx_dropped_inc(dev);
-
-The rcu_read_lock() held here doesn't seem to help, because
-netdev_wait_allrefs_any() in net/core/dev.c returns as soon as the count
-reaches one:
-
-	if (netdev_refcnt_read(dev) == 1)
-		return dev;
-
-netdev_run_todo() then goes on to free the device, and netdev_release() in
-net/core/net-sysfs.c does not wait for a grace period:
-
-	/* no need to wait for rcu grace period:
-	 * device is dead and about to be freed.
-	 */
-	kfree(rcu_access_pointer(dev->ifalias));
-	kvfree(dev);
-
-Can this sequence lead to a use-after-free of the VTI net_device?
-
-CPU1 (async completion)              CPU2 (device removal)
-xfrm_input(skb, ..., -1)             netdev_run_todo()
-  rcu_read_lock()                      netdev_wait_allrefs_any()
-  vti_rcv_cb()
-    skb->dev = dev
-  dev_put(tdev)
-                                         refcnt == 1, return dev
-                                       netdev_release()
-                                         kvfree(dev)
-  gro_cells_receive()
-    reads dev->flags
-
-Should both dev_put() calls move after gro_cells_receive(), as the transport
-branch and the drop path already do?
-
->  		rcu_read_unlock();
->  		return 0;
-
-[ ... ]
-
+diff --git a/drivers/leds/trigger/ledtrig-gpio.c b/drivers/leds/trigger/ledtrig-gpio.c
+index 3b3e686..fc911df 100644
+--- a/drivers/leds/trigger/ledtrig-gpio.c
++++ b/drivers/leds/trigger/ledtrig-gpio.c
+@@ -86,8 +86,7 @@ static int gpio_trig_activate(struct led_classdev *led)
+ 	 * The generic property "trigger-sources" is followed,
+ 	 * and we hope that this is a GPIO.
+ 	 */
+-	gpio_data->gpiod = gpiod_get_optional(dev, "trigger-sources",
+-					      GPIOD_IN | GPIOD_FLAGS_BIT_NONEXCLUSIVE);
++	gpio_data->gpiod = gpiod_get_optional(dev, "trigger-sources", GPIOD_IN);
+ 	if (IS_ERR(gpio_data->gpiod)) {
+ 		ret = PTR_ERR(gpio_data->gpiod);
+ 		kfree(gpio_data);
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261229072014.142-1-sbfmt06%40gmail.com
+2.53.0
+
