@@ -1,81 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798793983;
-	b=3egdz64kQwj9ONGLP2J7VqBiO+ZDNbqDVLOM+rpSgfah6+QwXBwXoOHU5DbAzw1RrroZ
-	 JsPibONsDm+L6K5Lnv6V3W4TEW5+q6WOCXk9tk0XgZosVs2kZQ2SVcHK+AEheMyp0w/+S
-	 xhBouCmM8BcpmHeNTqtc0yTwezqj0e3A2v0h14Wbh5kfL5yQaMa9rTm9jpLf1ds2TukEj
-	 ENmx0mcwAqElaiNwOR8iZPNHTXWRqwBlHOizsytdgR0GIRwLi/XKq7KRO8gcD/X8MHfB4
-	 Dh1LVxtFmdjE3syMKZU6HzvNe2iN80qlL851OQDJd/r2NIdUWUTHzOc21YS2ZAFjRDA==
+	t=1798793984;
+	b=d0ec0r3Z501t85ZhjddP6O0B2K6BdCSDjQbw9s2x2Nvo3Z+SrmoPPv2hbyEzxDBp8tJa
+	 5JrCLUev2mL7LFtYBwngraN2ZkD4+qnfax6wlxy8tLc1haF5xGcdk0dt6eEmtoJ0xFWIS
+	 MTCZjInGzmxUVsimdoZUUZS5VD7OwxmVTcJqbbhKt27y4qHiaUGADBe/yCe4qXUHpYDvh
+	 5UlPlxVPcvKw++sqSMwTKii1u4OukWffn+Sy/7AXutoMKVjS0uBg0YXpNRfIhtWYvVOnJ
+	 Egit94fjc8sXLWLYFjteyfEj3nh+Chu//cEV+ZPjtKcASIM7T8y2/+65FpucUJhrQQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798793983;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798793984;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=tNL/vzfktSicrIckMFN3UJaG8i4J2L1J1TsB4aLqmjs=;
-	b=enui5yYluDnRLZwuJQ6OJXdTKPVhCMI8aAAMlkeOMZ5oZBh2P9z5twFZU+ZIZMd3pzhY
-	 Kv96oCxzyj0k4W/8Ymka2qumCbVjH0rz4vCddkVNk56ArCMrQ0EoDjPDKeG8nxc/xbZlq
-	 u7scEHyEjYQhgsarE174raiIGX4HSylbQhgb+I2d2K3aTnPv2a4dU0EuzCIOts1p0FAqo
-	 bX+dGnsxhflKj1bz1xBgcqlEwFqd3wtC78jqg+D4713HL2DPrvca7OH/IiGc6EdnF5mS7
-	 /jKV/SSg7agi4dW9GWDpA4nYKIS9vhAOtyF1Oh1LzD6gAZYhWWCEJFNv8NE1tccdgqw==
+	bh=BCYfXTI+3G1PTgLZutB0patm7xf66jb4NbtR7pWFX+k=;
+	b=qun2nw5uMywV8gNRa1bweH7QHHlOFahBkIPG8v3/ubh3oJ29+B10SX6e5wfJQf4+tAwQ
+	 ylUYUdC7l5C0vQ58eJmO/L7nwpNqGISbMQnUJXHrI2iDYztJbNV5ZnYnZ7ZdQk2bDZDfT
+	 XjyHFNaTPRFJf8oMV84ydcE8WeOpI3vX13E+BGpR6gasiyKkZSq2D4ILzAgoKqcwTMvWE
+	 dIC5MXTCHFVfn+hswAb+JxLkmgezoYfC7pf5uljuYdBWEWkjkVQxOe0nvzko20N4KE0tl
+	 oig5WXvRU8a90J3yUIAri/FzmJEOr/Tmw+HNn28klzoJ2/T9b27Ik4N+vhgpbAJk6mA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kTCMMOP4;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MstU7Q7F;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36F37606A683
-	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 08:59:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36F37606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C854606A684
+	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 08:59:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C854606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kTCMMOP4
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38d387cb0a3so4460514eec.1
-        for <stable@vger.kernel.org>; Fri, 01 Jan 2027 00:59:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MstU7Q7F
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38a2a394335so11521553eec.1
+        for <stable@vger.kernel.org>; Fri, 01 Jan 2027 00:59:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798793981; x=1799398781; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798793983; x=1799398783; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tNL/vzfktSicrIckMFN3UJaG8i4J2L1J1TsB4aLqmjs=;
-        b=kTCMMOP4Oq+LO0+HI4VKEA7oetIAa3nxkjG2gaydCEPCRX80AFA1gt4ta5yxK1RUNw
-         KT3QBS6Qd3iC6KDhNfnGPmacJbFOtTZf7FWTM6WGtazIvCjVEE/n01Cd5VcD/rOsjIkS
-         d0T9Zs4oHMCn+S4D08qjSAZyUFvUQy4iyPPu/FI4o81Xq89N/xm+dDJt+DEQP8Uo4y8C
-         JrFF+odisPQve7EnzpNvNt8Nw9pVv81rb8g/r+DXrm1RwqJU/BCw0L5y6pRmGILrT7kE
-         lVlOoRszckY7WEX7XJXMbgUN034pAQo0X8PfS4iIDSM/pnaosSRivj89/SWNjcRpXr6Q
-         n2+Q==
+        bh=BCYfXTI+3G1PTgLZutB0patm7xf66jb4NbtR7pWFX+k=;
+        b=MstU7Q7FFfCbFA7LcJKiRcn8CRn0rnUC6KVGz5VgQ/V6nv5MThuj2kJZfqgq32kKZS
+         IVqS0z8wZxHVgt4LzCpsPBE3SSEkXyDhBqAz2z2niJ4XfqCb6bdbOKw3fKo23uf4BrDl
+         Wjr0NzxvKw/9HFhk/nyQBZ5YyiVT9LYPX2j7CsrNrQDLUGMxuCXLwM5adaFu+r+A8yx/
+         BpqElHCc/ni7e1I8KzxueRVZ8Of2gitB1h8dnff6UB8mgTZ9+S5rGe+DfY/A4xxULDX5
+         w64oX6AByrbECwYw8HsklGEGQxpHQML3cUdPXYoVFH/D6Do7D+DczqE/Y7sa+q7QibLv
+         Ovjw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798793981; x=1799398781;
+        d=1e100.net; s=20260707; t=1798793983; x=1799398783;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=tNL/vzfktSicrIckMFN3UJaG8i4J2L1J1TsB4aLqmjs=;
-        b=HN09iL1dlOCzawgLh8UcRH7DC+jf1F2kEfHjZKdhEPUpfzkyweTU8GHkIujwX3fsCB
-         m/NieSQaJZ1Q8UyMLgufrmzlb3X0ePRMODA0Pisz7M7C/un+DEdFRj7FDw9DElLfppfx
-         ChLKxyU6mQZVCFWsbkNibbjBTXaMZdySbVdtp4EpN/M6AL+7mzE4NgEYR3KuvcQP/Jf+
-         2pkG9D0xKjaDoWAr5nKQF+rbJFUCyCApwyj/S2ab1tMCQ7sDfcByHYKRX0iVWDDUWbN4
-         WOXVtp65WbWf/a8ZFkyD0Zoqvc+Snj92Fkc+Vw97bdbDyQtjOEmuPRLvTfBNRSCQYx7g
-         +6Dg==
-X-Gm-Message-State: AB4q+uGxAknzcFWbW95ztV5ooDNVakJz9ha7Kj8LZ6p6Rt5baHrfGZch
-	Daex3agZlU0wTvLbPpbF4ZFuc3aE535exMVt+VVlZmOtgn40dECPg6/T5IJlTXAkczw=
-X-Gm-Gg: AZFdTZdU1mvjvlyWOfsJBMi1SzDPEzKdsiomdvHDLqSTlwf+x2BBDNW6TwYRbKfRx8w
-	tOZejMQuuJEs+57vj1Y5NHquaMdINjWE17pXVDfTTbbiPcJMQlHZw/CT3fJp7kaVQQCSyjwsrsl
-	+Rog/mRODIMsDCERiie2Pa518H9acLMFaDIhM1NZCxkm15TGekcVwhEAgIoB2IdTAnowi3YX0mb
-	FYZN7hFMUyvhSAYDq1oDylunwzruxON2fgPRPMeAARxMClAtoE3Zr6YZZwZ6srkaFhCoBG3HuTg
-	DKhnFJrqHOVHZojn8g1kc/duxhmwxRGqPljpLJhxwiELFqLPVcdYfjsCBymfQscubLYGRwDFeZH
-	lD2ejHLQcMkSKLkrRSyBnFJONfTaxptbeHcDclyHP4CmLCTtxMz0JDF0JEtDiAx5tUyNrzRPHYK
-	bmjQ+scRtKSZoSKoRXZLT3pjFZkNHBH6cK/SoxP2zpBD5AXMhVu34+/Oke+T8mVxK5VL2cphtmA
-	SKaw2+trBSupDMy7x2a+xAFy96rX+6ISzdldKvRPx0Ennc8RXLUzKXNaCuUPruESbdRx7G7YpHC
-	9OEs7f4f+3XpmiyoXerM3R6GtGZT2r6v3O7NXq0BXc+96YIQ7UiQ7H8ldiY7NzPlOLeJU8TGnV1
-	DdaeLQTWNIa568F9XVIRC6kEqjvfJDFwoi2Q0kqQIAos=
-X-Received: by 2002:a05:7300:56a8:b0:38a:a7b2:5ee5 with SMTP id 5a478bee46e88-38ad4a6ed1dmr38573925eec.6.1798793981345;
-        Fri, 01 Jan 2027 00:59:41 -0800 (PST)
+        bh=BCYfXTI+3G1PTgLZutB0patm7xf66jb4NbtR7pWFX+k=;
+        b=MCEDB+hUxYvHYI2ybQc52ZicCMi+te/qbb+Nk1WFvTUKWvX7GbAA7yMD7cgfUikXdR
+         6zVlZRmab7aUIW8s0o3qJtIxPGuI9KFxF/MoVxk8DHm6iO6dtC5k0Oi6+azNT+Wa2HZU
+         94K/44XvPzS5OgfhGaJ6+h/c1Me6mFVesyez0sEwf/Q0W3Qe4Opyz/Q4ulkHMY+vjl6h
+         /GePQ2dFhYXzQM/pB1t27MyqetqY2ifDgWm54P2K1Zdpu+oGjxw/ZTe12K9uBfLvysVt
+         btluiVNEPEyiI918Xmnw9Mt75XF6R1nQPasr2wlNhDbh8jRghVIZEPFkZ0y7SxsXNll3
+         geSg==
+X-Gm-Message-State: AB4q+uF6zjpE8c9TmZrwPJqxCvI4WxAi5DwJYo0RlQsz0A+DCn0L+WS2
+	r3nx947QDafpghLlWrGR/iCOdl66CG9YPFHyhLP0n1yX5o7Iq3udOCXaSDhmgMiA0vE=
+X-Gm-Gg: AZFdTZeeutoYEHq7c01HbAu45N6YCh2F75A6rBVoIZLEDXloDZzwjRV5SOJeIB1lvu4
+	GCsYrdPi/wiAXt4ckJ9+Yr4WBiALgvfUsjSowSdQUCL4rLz81JQAxt67rssJ+IAXjWGUu3m1MPG
+	5vV3wK7luBlx2Xy5f76gyGoLywM8axlr+Xpt8gRgWz6UFvih62R74VwStInMFBwSNDQ1KtPCKL1
+	dpJCNmttlfktwg7SmweR2DZ5u2DoagxEMmvdpUTGrUKLf3lpiv1d9ZYdpTpbTGEuR9TtYjZtXCN
+	u4K5EdAll5JUYXXhnK0cCigH1ohT/+FgBS7jcD5SLbB+A6jt6shbQKf30CnLj55HS8TCRiLDdGV
+	5RGBrGnqHBOnMp9Zx5Q0d6RFt2ZQEbfRLbHZis2sI/8BGA30TVI9TwHGXGIAeOupFKdSeTfSr9n
+	q1nPPQjKzu3oV8002EeO6E7Qtlvtj8Drr/F58EAVccQ/KKo/j5yUriKEW7CcV+yEUiV4IeMNxFU
+	Zin61OXGH0wtBtfAFc+HzlgMvLMWO8b5LmLaZe6FkBj5//LjO+cG1UvhMT4TJxER/yCAA0YCiFf
+	27tOatefec764R4TMxFWakH1k5RmMBkihu3jrCR2sCSumcueVHXXBv2VolB5QLjhad+64yJVD5X
+	fdRJLviap0yPDUHIm5a6OicN53fSXtk0Q/gy7G1J8GgM=
+X-Received: by 2002:a05:7300:504:b0:379:f7aa:1013 with SMTP id 5a478bee46e88-38b182a901cmr48191995eec.15.1798793983380;
+        Fri, 01 Jan 2027 00:59:43 -0800 (PST)
 Received: from DESKTOP-RER1FES (47-159-20-86.fdr01.glnd.ca.frontiernet.net. [47.159.20.86])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38da5a22b2csm4074623eec.24.2027.01.01.00.59.40
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38da5a22b2csm4074623eec.24.2027.01.01.00.59.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 00:59:41 -0800 (PST)
+        Fri, 01 Jan 2027 00:59:43 -0800 (PST)
 From: Taylor Phuong <macncheesetay@gmail.com>
 To: stable@vger.kernel.org
 Cc: linkinjeon@kernel.org,
@@ -85,9 +85,9 @@ Cc: linkinjeon@kernel.org,
 	gregkh@linuxfoundation.org,
 	sashal@kernel.org,
 	linux-cifs@vger.kernel.org
-Subject: [PATCH 6.12.y] ksmbd: refuse encrypted messages that are not SMB2 requests
-Date: Fri,  1 Jan 2027 00:59:15 -0800
-Message-ID: <20270101085917.24795-2-macncheesetay@gmail.com>
+Subject: [PATCH 6.6.y] ksmbd: refuse encrypted messages that are not SMB2 requests
+Date: Fri,  1 Jan 2027 00:59:16 -0800
+Message-ID: <20270101085917.24795-3-macncheesetay@gmail.com>
 X-Mailer: git-send-email 2.55.0.windows.2
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -129,7 +129,7 @@ An AI tool was used to help test and make this patch.
 Fixes: e2f34481b24d ("cifsd: add server-side procedures for SMB3")
 Signed-off-by: Taylor Phuong <macncheesetay@gmail.com>
 ---
-Tested on 6.12.124 with KASAN: requests that caused reports before are now
+Tested on 6.6.167 with KASAN: requests that caused reports before are now
 refused, and file sharing with smbclient and the kernel client works as
 before.
 
@@ -137,7 +137,7 @@ before.
  1 file changed, 8 insertions(+)
 
 diff --git a/fs/smb/server/server.c b/fs/smb/server/server.c
-index 11d5c33..25a2f3b 100644
+index 2f5c0e4..c361373 100644
 --- a/fs/smb/server/server.c
 +++ b/fs/smb/server/server.c
 @@ -186,6 +186,14 @@ static void __handle_ksmbd_work(struct ksmbd_work *work,
