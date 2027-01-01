@@ -1,92 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798790638;
-	b=H+eHkONi2W8kFWlM+g1Z9MP5iJwf3eWtirqjRi+3qzg1fALXZLn+wBVq5E+e9DjxRiUv
-	 3XYBbZ2k6bAo0usqnCnLS9gBRV4TaE+O+E311KbT6dggwZop3lumQajoFUL1ZaDNlXgXy
-	 vA9MyNuCA7LSZpfK1Rwz5ARXkezbEdSK4oUhYUigcCbLEvWP7mO4Ytqg+Di2GPmSlKh2Q
-	 eOdlncHUPy5iBLKUBwszLeovMke79AeOOAUh/+He9iKVVTa++6zjQvapDnqZo80x1iK23
-	 emt7C+WBDYQWhpE5JJhRnrhFvyAmyIm6dbb81WI1KWwk6RzL9a7DKMLsde2FhdZjNJw==
+	t=1798790915;
+	b=YnpXQJj3W37iDL9ZsDzX0/AaFXfuBc/uK4rmJQdrowA3CfT3PjthTvNFBeJTvrIWHFmg
+	 B4I7MMRBXISoZyc15k9jdvYiOT+4LNfPXlnQT6qv1HoVIxHxTEjyIp0iX8bw7yofeIePz
+	 LSX3b8L+HBVEZrUIW78rXz+fXlQorTh9V7L+zKiAqFkOtEwa7Z2K0iHsGUH7KZtUoAQbK
+	 WUl4FWDDZZDPKz77URwG95ZrffTrtl9CXBt13R7UF4KjV0V72iphVmFArcjhX7EvGjfAk
+	 FHC/KusuWxXwSzxpTAFpLSWsONSrTCzvx46iQjdHS1j7JNef9tN50Ziv+FtDNejb4lA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798790638;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798790915;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
+	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=ZMso6uqv1+eVCw1RrvPn9I08sI5oDGVoFtltqZDrNoc=;
-	b=K7Ih3zU30jY0EdDvwytKsixHUxGKqg5vh72Kifn4NA/hL4Vtz2E58UIj7zt5FbImQhcw
-	 sIZMFxZL99g39w0gvdKpG3A8dYVgVb5xAYLCLrNuGCjq83MovgS3ywPtmGuDZhhQjKF98
-	 lz5oDC8IWBDBOeiINll4law16vFzKXmu6+IOWTw9GGpIWOVo4+6VcoZ92SWnQtyDvPlpb
-	 /WtQo9hwQzC4QX1h2jQy1YAkISmQj41GtiAusEmN5oqyKjE/0/Lx8X7oy7/x1duXYYljp
-	 gpEC5C8Vpn1Oc5Gqs9i/pM6XBJ2IPM8Wtq+vNGCgLrkQXZkc1gRr3qxDZiN4upxE+tg==
+	bh=0SOSVqKFeIfBJKJ59IMTwNHRc71aoNWbb90brbOiWv4=;
+	b=h64ywqj0MlgbnQShFMGFQdEfkEDByG50lOs7ivOST6CvntLWKfkh7Nx6HIKu8FpQSXQq
+	 IQGkhabp7NwcnbdJbZh3dtm0uyH//Ihnqfgu/Q6kbWvKx/q/Qjn7Me/F1Ai4862bQ9UzK
+	 DHpekqDj9BnESSZ/3+oN3DGQR9mSOGTQgRvCXgZYIrNInHcZ4ifK8jEGBrI8G1t+Pf78t
+	 WoX/n75bVrcOXu7fChLMi/la4YrvF3kpB60xbugnH6+x/Zt93UAQpAIP6BUJpnv07vuGt
+	 x3Agp/7W8jHa69H+6AJ0OndOpehG5/kCKMeJRKKt/gzytnqP54N5PnGgMw7cNTo3sMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MhoDHRLG;
-	arc=none smtp.remote-ip=209.85.208.171
-Received: from mail-lj1-f171.google.com (mail-lj1-f171.google.com [209.85.208.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5677606A31F
-	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 08:03:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5677606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MhoDHRLG
-Received: by mail-lj1-f171.google.com with SMTP id 38308e7fff4ca-3bf6c16c956so68523991fa.2
-        for <stable@vger.kernel.org>; Fri, 01 Jan 2027 00:03:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798790636; x=1799395436; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ZMso6uqv1+eVCw1RrvPn9I08sI5oDGVoFtltqZDrNoc=;
-        b=MhoDHRLG24/dCeUnKTvR6Bh3M15gXatT5xWD2jvqKigcsku+JHUXdcsVT5tu9loaKw
-         4VKqBmB0mxQ3djGOVEggkPhh/iTuNtxCB05hxITpysisb9I+gaUIFLPBnLzSZErjKLOB
-         xgkomhlmoGBme5kc5963N1kaoRvtRti0AMlj/YJUHbxlQpYB7VpDA5xVRdqmNPiSdEke
-         3scNQEtsRYH6ZfqC9BZel55+Y3VASuEWTFTzIoMYT31BxZox5/0+QCoRJHAD5NyuVC8G
-         eCnLXoFEB7QqLLv1ltaCbleaVql/LHPcKx/QiqEDBSgYJiFLWT1HN3c1ZAQkYPVic7MN
-         IiKg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798790636; x=1799395436;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ZMso6uqv1+eVCw1RrvPn9I08sI5oDGVoFtltqZDrNoc=;
-        b=SdjtNF+LKKThyCpJuZrd4EDpr4J5pcY1QAzD9Wm1zOnUS7sbWPqUdWyAjBqDO9M2d8
-         snO+tfoJAPMXT+I65WDTkrObWvMp4EggOcycDvIv8wgaLIsMAkfBJNNjqDJo3RQZkjpz
-         r0B+8/0u/QMXNTx8wmLuxyaaTvdOPZuPrYgyNteI57IpUtJhBsRCi7C7IdWrcY1MgBrk
-         rmDyV0KIQZF+NOfi5lwpX+WoPcZJowLpFhp4hcTE3A3efT33YkQBQ9NrGcNG9fmCWwZV
-         oXw2l4unu0Hvni57PxMerdkX/axQxWACBiI5FsmlQWYt7RA9/uFc9Y14JfdAoWKOem74
-         TXQA==
-X-Gm-Message-State: AB4q+uFb+snYEtIvMVb4MhZU5B0bq/jTdkuieGaJ4wxEutAOdybo+7KS
-	Dv+qY8pNMYOUzih/1haqNaelewYaD/S4gWYbAZ8K7TAyoo9O7I07qCksVmLGnWdVVRJlRQ==
-X-Gm-Gg: AZFdTZdFD99YtedkFz4d5DM6nJZNEezTgJ8ZQE+zF64YQHwNaaroQPWxKBD8tcwTrue
-	RuWN07MwccRakdOxzhs1rJNxwXTDT3ufc0iFWY3IIhdIPrjUVu7CtS7SblhtQYCAecntCsjtBw6
-	MrEwRt6aNy+v3WLfzVDOJZCGBiFspAZu/O8SRMmxFrQFMd7P0IOqIcha9splBBgP+f8jE4HHMtn
-	s5MF6PI0ho94NkLp0NSnKTpkz35HDbTBNvgrxtomKFX4djOkkLC3TYkKHmCz6bf1lnggtM1+R96
-	nQLvsT2f//8iZrSl4sFzNx8mC9RWkTqyEbbDLsX08M8eDq8eSAZV3REPAvrT+T+XjXGDyK5dq7x
-	m+8ijv2wzbJRxVxc8eB23y++eQOzpdhSkbujzEdaHaPqHbyPthiuQACSaKcqKaOFHoHBfS51UEZ
-	x+dA32bDUb/cI2AanD6kdzj9ca1VhFKnbuCmlUm9u633D5Tw36LgzH2Vc8xq2DpX33na+pbU4LU
-	V5S+dVwjiCxkUfdDV+6d3T+KJ6YYayTTWHhrlIUfgamX2inHo4VBZIfuctwnVBmOI9hOlbUEADd
-	i13Wnbnt0EdJX/6lfPgEvC+lcp8Qu+8GM27sF+8JoWOmF+U+Dw8=
-X-Received: by 2002:a2e:be84:0:b0:3c2:94f4:39f0 with SMTP id 38308e7fff4ca-3c294f43bddmr73864921fa.1.1798790635953;
-        Fri, 01 Jan 2027 00:03:55 -0800 (PST)
-Received: from [127.0.1.1] ([5.195.0.145])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3c7ea2cdb19sm43817291fa.23.2027.01.01.00.03.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 00:03:55 -0800 (PST)
-From: Jiawen Liu <liu1298662399@gmail.com>
-To: stable@vger.kernel.org
-Cc: Jiri Slaby <jirislaby@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Sasha Levin <sashal@kernel.org>,
-	linux-serial@vger.kernel.org
-Subject: [PATCH 6.6.y] serial: 8250_omap: set priv->line before enabling the IRQ
-Date: Fri,  1 Jan 2027 11:45:58 +0400
-Message-Id: <20270101074558.634-1-liu1298662399@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C95BC606A683;
+	Fri,  1 Jan 2027 08:08:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C95BC606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: 8520885005ba11f29a56ed5b684f684d-20270101
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:486b9bd2-00e3-4e21-9699-51c754a55e4f,IP:0,U
+	RL:0,TC:0,Content:0,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
+	:release,TS:25
+X-CID-META: VersionHash:7db8b62,CLOUDID:64a34984296e1224aadf1dd3373e012e,BulkI
+	D:nil,BulkQuantity:0,SF:102|160|850|865|898,TC:nil,Content:0|15|50|99,EDM:
+	5,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,A
+	V:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 8520885005ba11f29a56ed5b684f684d-20270101
+X-User: zenghongling@kylinos.cn
+Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
+	(envelope-from <zenghongling@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 1770180174; Fri, 01 Jan 2027 16:08:25 +0800
+From: Hongling Zeng <zenghongling@kylinos.cn>
+To: linkinjeon@kernel.org,
+	hyc.lee@gmail.com
+Cc: ntfs@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org,
+	liubaolin@kylinos.cn,
+	zhongling0719@126.com,
+	Hongling Zeng <zenghongling@kylinos.cn>,
+	stable@vger.kernel.org
+Subject: [PATCH] ntfs: read the allocated size under size_lock in the writeback mapping
+Date: Fri,  1 Jan 2027 16:08:21 +0800
+Message-Id: <20270101080821.1084959-1-zenghongling@kylinos.cn>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -96,61 +72,71 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jiri Slaby (SUSE) <jirislaby@kernel.org>
+ntfs_writeback_range() asks for a mapping up to the end of the allocation
+and reads ni->allocated_size without size_lock.  On 32-bit SMP a 64-bit
+load can be torn, which is why i_size_read() keeps a sequence counter
+there, and at any width a reader can pair a value from before an
+expansion with an offset past it.  The difference is then negative,
+round_up() turns it into a cluster count that ntfs_attr_map_cluster()
+takes as a request, the cluster allocator rejects the count, and the
+mapping fails after folio_start_writeback(): iomap_writeback_folio()
+clears the dirty range without submitting any I/O, so the data is lost
+and neither sync(2) nor umount reports it.  The same negative value ends
+up in iomap->length, which also makes every folio of the pass remap.
 
-[ Upstream commit 8276a44f0a0b68c07b2331cc0058036ac4c4190d ]
+Take the read side of size_lock for the snapshot and floor the length at
+one cluster.  The length only bounds how much of the mapping is asked
+for, and the request is clamped to the run that is found, so the floor
+changes nothing for a positive length.  Appending writes, punch hole,
+mmap faults and xattr growth never reached the negative case on their
+own; it was reproduced by replacing the snapshot with a stale value,
+which lost the pending data in the first pass.
 
-omap8250_irq() is requested in omap8250_probe() with IRQ_NOAUTOEN and
-enabled only in omap_8250_startup(). The handler obtains the port by
-serial8250_get_port(priv->line), but probe stores priv->line only after
-serial8250_register_8250_port() returns.
-
-The port becomes visible to userspace already inside
-serial8250_register_8250_port() (uart_add_one_port()). So it can be
-opened -- and the IRQ enabled -- before probe stores the line. An
-interrupt in that window makes the handler call
-serial8250_get_port(-ENODEV) and dereference a pointer outside of
-serial8250_ports[].
-
-Store the line in omap_8250_startup() before enable_irq(), so the
-handler never runs with an unset line. Keep the assignment in probe
-too, as remove and the system PM callbacks rely on it even when the
-port was never opened.
-
-Fixes: fef4f600319e ("serial: 8250: omap: Fix life cycle issues for interrupt handlers")
-Signed-off-by: Jiri Slaby (SUSE) <jirislaby@kernel.org>
-Assisted-by: LLM
+Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
 Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/3b3a642f7df2285f49a7bbbe5d1c23fa442c7d94.1791873876.git.jirislaby@kernel.org
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-[ 6.6 backport: Set priv->line before startup runtime PM and IRQ enable. ]
-Assisted-by: Codex:GPT-6
-Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
+Signed-off-by: Hongling Zeng <zenghongling@kylinos.cn>
 ---
-Backport validation: Linux 6.6.166 x86_64 bzImage compiled with and without
-the fix. A handwritten QEMU fixture showed startup enabling a test IRQ with
-priv->line=-ENODEV before the fix, and priv->line matching port->line before
-IRQ handler lookup after the fix. A separate fix-only kernel booted. This
-controlled test does not reproduce a concurrent open on OMAP hardware.
+ fs/ntfs/iomap.c | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
 
- drivers/tty/serial/8250/8250_omap.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/drivers/tty/serial/8250/8250_omap.c b/drivers/tty/serial/8250/8250_omap.c
-index b4df9c377b15..5e41f8c3a94f 100644
---- a/drivers/tty/serial/8250/8250_omap.c
-+++ b/drivers/tty/serial/8250/8250_omap.c
-@@ -704,6 +704,9 @@ static int omap_8250_startup(struct uart_port *port)
- 	struct uart_8250_dma *dma = &priv->omap8250_dma;
- 	int ret;
- 
-+	/* ISR and runtime PM need the line; probe sets it only after registration */
-+	priv->line = port->line;
+diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
+index 5a1a51e1c795..e94cfdf905d5 100644
+--- a/fs/ntfs/iomap.c
++++ b/fs/ntfs/iomap.c
+@@ -858,14 +858,25 @@ DEFINE_IOMAP_ITER_NEXT_END(ntfs_dio_iomap_next, ntfs_dio_iomap_begin,
+ static ssize_t ntfs_writeback_range(struct iomap_writepage_ctx *wpc,
+ 		struct folio *folio, u64 offset, unsigned int len, u64 end_pos)
+ {
++	struct ntfs_inode *ni = NTFS_I(wpc->inode);
 +
- 	pm_runtime_get_sync(port->dev);
+ 	if (offset < wpc->iomap.offset ||
+ 	    offset >= wpc->iomap.offset + wpc->iomap.length) {
++		unsigned long flags;
++		loff_t length;
+ 		int error;
  
- 	serial_out(up, UART_FCR, UART_FCR_CLEAR_RCVR | UART_FCR_CLEAR_XMIT);
+-		error = __ntfs_write_iomap_begin(wpc->inode, offset,
+-				NTFS_I(wpc->inode)->allocated_size - offset,
+-				IOMAP_WRITE, &wpc->iomap,
+-				NTFS_IOMAP_FLAGS_WRITEBACK);
++		read_lock_irqsave(&ni->size_lock, flags);
++		length = ni->allocated_size - offset;
++		read_unlock_irqrestore(&ni->size_lock, flags);
++
++		/* The request is clamped to the run found, one cluster is enough. */
++		if (length < ni->vol->cluster_size)
++			length = ni->vol->cluster_size;
++
++		error = __ntfs_write_iomap_begin(wpc->inode, offset, length,
++						 IOMAP_WRITE, &wpc->iomap,
++						 NTFS_IOMAP_FLAGS_WRITEBACK);
+ 		if (error)
+ 			return error;
+ 	}
+
+base-commit: 8f2594c03330da34064cffa0a205336c72921feb
+-- 
+2.25.1
 
