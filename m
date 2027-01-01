@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798837502;
-	b=YAEtPVn8Ga+ZsReAchG37b6izLgAeFZ5u47gq2ofp4+jlIXuz1qn83vI+GQO88qIAsVK
-	 0nFwWpaaoGRr4+QY5/FH1lGW3Z83n/Hvh+r1TwmD63Y72lrACPppldZrDYR/16pnG2BFl
-	 UgvtC6pjcYXsDzuLHYlctRXQytanA9BGrFdcBIM89fOEJB735WtN5rG3MUOSzAzaMIm7J
-	 H8Irr42Lt5gL3ZZfRZEN86aJa/so1G4jDUTjliGWJNEh9qSwCkNqxROoQ3SW8MAq5QdyB
-	 CZ24U2GGki6tbnFhPo4RgdUe02bT1BjmX9/fD5nkGUXw3qpcMm2a48ubvKFnjRm0YVA==
+	b=EPCkEWxsB6BXxEnCq3dF74HG8c8a/RnLHbFw9PG+hC5Q+bm5Obm21M7G2bgQkAVhUkbj
+	 sO9Ymla/OHP0TXwLiXgWYtuvwgRBsd/4ibtDaX/+IKCdgVrQJSxwbHT8Ek2ZFsFuAOlUx
+	 j7k8dW46Gr//DDMCHrdVkWtPkoCrCuaYwn7Vx0SFqznqxCcQQaod1konCQtjb0+BIInjT
+	 A+ixqMASRJioUqvgWnbvMruPb1Bg2DNIKxBraELtlw8VDnJBuRgmH7N7roXeqqfN6O2li
+	 50RI1RJIDzOfr9HHaTNGKgqOhslmmCLtE3Vhz8tPhztjn8t9AZsq6qCgNRo6Xi4jyOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798837502;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=RusUpsAwdbbuUuSW+KfEZuUd9V+sMnYCF4d+TjOC7pI=;
-	b=CFRgBnIz4np6Asandcr44AZLtgdBFvEyQvw0DEKdo2wXB6k9KHgg8wrHoF/D+Kflx1Ra
-	 yJRu210iyMNEfMOMTSvIhewE9LkUzvOCGb1Z+Rt0cwCHwtC05xnwMxpAcYJiiVxVS9P9P
-	 vMtjfW2UomctdW4C3ipP7OlhIafCtQal4b3OZuFgAcWiRuT3+nld8QFP1NV47ok2XZGSt
-	 0i9jntg01QANd7GRHDUlovAGXF+s5gRvbscpoo+130gxBE1iOXujvPjtboF1HyKsYTxAL
-	 MDgjG4TtlvxWNGYxFXmN1Vtm46JJ7WKIor96FkGVrRaH+3Zj9EH0zQk721CwkEFNQ4g==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=4ge0gOck7XnMy9eRacN1KIgQ2mG0usH9K7ic2mqcKWw=;
+	b=Z6XFYD4jcOngZq52+f4Dmm6bkh1n5Z56xyc9g+Atzge9kC5/cDZnOd9xSJfceNDlwuzC
+	 3kHA95ZAxoqF7xpdRZcfZQMHOvMJtHHa7atKn7k2qud8+daeIKKyYd6IswiYUtWR2liCW
+	 Fq8eFUE4T1Cq2itH6cMXy6d2gusH1tIi9QHSF2RKt3jIVquodH5Q3UfwJXQl8Xaog8cA4
+	 7aAJU706c2uvZTNa1hA5LzYTeOpQD1skWSdApEeGflM++pjfbKidfhLxOQR5PLfg/Xeug
+	 MUPCqqkXylWA8Jd2j2STHWBmsPPsNnMdshP7b+6Rx0890PrmRWZru+0VZztVh/z/WdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oQiomuxX;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FxxhI5LK;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E10AB606A683
-	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 21:05:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E10AB606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6950A606A686
+	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 21:05:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6950A606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oQiomuxX
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bdbf05de88so64394405e9.2
-        for <stable@vger.kernel.org>; Fri, 01 Jan 2027 13:05:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FxxhI5LK
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bd97590eb2so73790575e9.2
+        for <stable@vger.kernel.org>; Fri, 01 Jan 2027 13:05:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798837500; x=1799442300; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RusUpsAwdbbuUuSW+KfEZuUd9V+sMnYCF4d+TjOC7pI=;
-        b=oQiomuxXfSgnRPtnoaPhIrzDaG2caBJCT2QiPn4yn8ISDv9uqhd1auFQ0Db/dm4l3T
-         g0zjjCHKXmjEzfqVsci0s5ekwEbdMaqW7lVIN5B1/NNXA/XaOiytwyBj9GiUttI5739M
-         FFeCU2U0LaNZ+0frWzsUVnsfeFmyH+CZH/A1rokscc87N5C2vrRlmmOwNIfwFdLdKQRW
-         NkIuf0wZQTXQwiedXh/npHnJm6LDUbdAvZ4XKQjjRy8zzH0EDaY1yRdb4gKAju+dNk0/
-         fic+y+QJdW76b2Q7LnrdWv+yo7RL02zwpkEcR04M1shbgubHQCeDZ7bPsk4vGupOWgHS
-         ToNw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798837500; x=1799442300;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798837501; x=1799442301; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=RusUpsAwdbbuUuSW+KfEZuUd9V+sMnYCF4d+TjOC7pI=;
-        b=O130c0KKxNG0LDcqDdhkeoaFHlxAUetKpjE6Zmo1ltzFaK8NEd8JlRcT1Pl0b83e5d
-         BsLSmOTSoktmRgmy1ALzYPL8qMlqcnlTnepoc4MHTxYoExaamnv2SRXSTmIoV31FZWBp
-         YUrXk6ER9k6RY/pruJHZ5odDYVLHfhwIijVErkGvBiFivf/qEFRTWUoFeXxcBU3NnCk8
-         ooYodc5wXKysAcQl3ET8EljbmyUYNCy6aj/9+P4YVs3PgE9ES2DKbh8dVQYSRaGg/wwW
-         UD3YrJ1yRnnv0yksOEiqzmdKSGVV/Be8eQa9bauFPmUVdKnuNCnrS++r82D6BY/QZA+V
-         LlMQ==
-X-Forwarded-Encrypted: i=1; AL+hErE1r59wSIOHMzd9LR2ypNjGHJwMfE6LUdCGcZYd5cqaUHUsor45fFW4PCk9DGS4qAgsTPD8Yq8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFMjnVqk5ksXTrO3TUrQIvGhUraeAZPrt7OTRkQN0jqbrm/fB1a
-	h0TvaqVHHCVL0EkWcK392bRjTclm+SZaX0gkhE44HtSg+eevbIudpi0=
-X-Gm-Gg: AZFdTZcM/JrlgTfyo5Hegvyy0eiifZ9/RplUcUuQL0u+OXVPfuJ/dKb83QmU0H7FKXR
-	IeVK5+TuHqXYhR7wi4MHjGG/vZMmQ/oiNiuQbLj+eLmc6V2tu80IJyBdqfKA/U12KQVsjsqbWFz
-	nys5OqxIoxyxMHFRe0xJBQMq2Wyx2keahk0iDB4CBDyF+nawHu0AkRPUY4b1o7Cb3/8DAuGKD8l
-	WLJLWqFlobPL+dOkHY2X73+QaeS4f8luuOGBDitbXclAd/ABPiOc0cryTHOd//0e7alVR5m9bXk
-	y62mWrX4l+P6YKIKupXjfgoDM94DypBdh6kJUvsK+K0/gOCcmLb8YrenOC9eB2DAdaldXM6RWcc
-	ZacQxD3d0gRHYFTlZyGRfDJxKZuHQBibqsb5hGG3Y57eBForaX//bi6xF2dp/R4qzvrQjslrYq8
-	rCk30W9FVHXKfiH26rilsVUz4yo599d5+Dt4TfRsdExTNN3XEIx5Z+JJtul36ZuPSltz1P9WdqM
-	bH1BG/42scs3v1FjcoGeKiEPv5XYXE68s0/wpbi2ME+gfvVWz+Vtkyd7+icDTRA1gIb/eVG8qip
-	rvdD/L7YxdJt/PG2QdrIG+yBYxdlJDo5RWF+
-X-Received: by 2002:a05:600c:3f0d:b0:4bc:2e89:8d05 with SMTP id 5b1f17b1804b1-4bdcf85be62mr466680705e9.3.1798837500179;
+        bh=4ge0gOck7XnMy9eRacN1KIgQ2mG0usH9K7ic2mqcKWw=;
+        b=FxxhI5LKYiGSS9lqwrDAifDElQUooHAla+2GWjjejPZKCrQ/HobZWZXmALWfCrvcEH
+         y/Hwnfj9tTlEyVIfek9tmO1ZgXlRtUjqQsiugqCP4n6uB9yFRbEIdN4R4QgBu2LYVW/k
+         maw/9Be8mR+z9jb56gFJoJdDUZLA/dOdnqQXWXBKuHpa/Ofx2UGRWrxDe3W4QrCugkPm
+         aE35u+6tibn6XyxxAbvZ0NsR7RLrnjIT+tiD9iOgyUwsFepd698/37a1OPUgMVrXkDrb
+         3c+wW2EvKg6NrqCcNDvOmkWipuQAVb8MvwNvQH7hNcMboqgUAxA1M5jHpGjAvwhc9H4m
+         oGcw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798837501; x=1799442301;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=4ge0gOck7XnMy9eRacN1KIgQ2mG0usH9K7ic2mqcKWw=;
+        b=EgYp1YWMb665QBIThPPMAPFA1uA7pFbc5AaD2jR9ChI5/AXInrpipOFr0yHwYzqdj9
+         Z38yvs5raVHCKM3iJQ9+EZ5J82av3iUEfmRo16W1b70qrKgu27zJySXeb+kxtxBE315L
+         /HX7TU8ADi1XeE0kDOipkjAyAESJ6uov51fqqWvaAWCYW7FS1/oMNntSC4Jf7wCGRtdx
+         Sjj9QOe+ERYEJZ6QeVoDXe41/MpZBBq811gdXA1uJMuSB0OnCAmfbz70u1bSBhhC/IOu
+         GA+M8WUGgHjIShk/TykyGBTLlzFiFqE8oB+VHHxLRtLCr7EF1ujR/LomcdAI0cIiF91I
+         00QQ==
+X-Forwarded-Encrypted: i=1; AL+hErE8BNPAVmvS2E38ChdAEKibqh74tb9r6NsXdyG/bZSIJiPcYCceQwtsaCZcvbaMq2Cp9q/Jfmg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEUY3YqHw5ukB7gDjlg5gryGwjBqXAEf2VoXXEO8N39T42++jHP
+	Hk+Bf7bpnuVBGtRWX5sTBQ//RbS+ViLTVASIH8OhBQpyGnqNZtN2uf8=
+X-Gm-Gg: AZFdTZfIXN6pCOVKy4LH247fJQIL98FVk9snVfd+q9dkwzHr4vKHvjkltx29Y8ommhw
+	J4PY8sk1NPP9ML2p8G6sZYJMDNXiBHm4yCJL9G+WG2k1IiWkNMpXQYQZDAOS2aQvt4/Lfv7En0O
+	B/WITGNLIH84yCzpYtR7lBZzMsaDb/6CI0H+PKag1chw8cS3hE2YEHG47Ir5P6EQ5gdz4ch95gX
+	bbXifygUgEZKb06JeNYLBoryaWiiOwUor7NdIzXex8vF8q+98ZSdvbFLa677Yd5m6sa4mQKqYWE
+	gz51RhI/Z+LS2lPJdGgRZhVbK4dBq/osFXeL+xVV83SDLURJq+DnaryO1VIJDKcP0w7fyq7mLTl
+	wmruAZ4Q8hLozoXtlQb0fl+qwr6jorgwsIqdxZ5SD7UE5dxqdeMoSUb73HVY8qSoAaDbI6/JrRy
+	4lRMKjghM2vnlT+LmaqnF7M6FRbt4+PikovfTblJKkD6jRJ5aq3BB8iK5AiEC0xTDkfU+YNu3s7
+	8qVz8aVofuI7FNxkH3IgBhlN6nonUf0wplR44FJrxd2LMUZCaScioSwv/M/cpDW1aX/7IBpMxuJ
+	1CkBW2c5Oi2fgCbSh/IYlsbSNDz8rtre/0ak
+X-Received: by 2002:a05:600c:3ba8:b0:4bd:d10f:ff01 with SMTP id 5b1f17b1804b1-4bdd110009emr539243465e9.31.1798837500808;
         Fri, 01 Jan 2027 13:05:00 -0800 (PST)
 Received: from localhost.localdomain ([2001:41d0:303:db6b::])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda4ad9a82sm673083765e9.3.2027.01.01.13.04.59
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda4ad9a82sm673083765e9.3.2027.01.01.13.05.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 13:04:59 -0800 (PST)
+        Fri, 01 Jan 2027 13:05:00 -0800 (PST)
 From: Tristan Madani <tristmd@gmail.com>
 To: Haiyang Zhang <haiyangz@microsoft.com>,
 	Wei Liu <wei.liu@kernel.org>,
@@ -90,10 +91,12 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	linux-hyperv@vger.kernel.org,
 	stable@vger.kernel.org,
 	Tristan Madani <tristan@talencesecurity.com>
-Subject: [PATCH v4 0/2] Drivers: hv: hv_balloon: validate unballoon requests
-Date: Fri,  1 Jan 2027 21:04:49 +0000
-Message-ID: <20270101210451.2817335-1-tristmd@gmail.com>
+Subject: [PATCH v4 1/2] Drivers: hv: hv_balloon: validate the length of unballoon requests
+Date: Fri,  1 Jan 2027 21:04:50 +0000
+Message-ID: <20270101210451.2817335-2-tristmd@gmail.com>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20270101210451.2817335-1-tristmd@gmail.com>
+References: <20270101210451.2817335-1-tristmd@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -107,51 +110,140 @@ Content-Transfer-Encoding: 8bit
 
 From: Tristan Madani <tristan@talencesecurity.com>
 
-balloon_down() trusts the range count and the PFNs of an unballoon
-request. Patch 1 validates the length of the request. Patch 2 makes
-the driver keep track of the pages that it ballooned, and free no other
-page.
+balloon_down() walks req->range_array for range_count entries, but
+range_count is taken from the message and is never compared with the
+number of bytes that were received. Entries past the end of a short
+message read as zero because recv_buffer is cleared before each
+receive, but once range_count exceeds the 510 ranges that fit in
+recv_buffer the loop reads past the buffer and hands whatever it finds
+there to free_balloon_pages() as page ranges.
 
-v2 marked ballooned pages in struct page. The automated review of v2
-pointed out that the struct page of an arbitrary PFN cannot be accessed
-safely from the channel tasklet, that pages could be freed before they
-were reported to the host, and that a transaction was still confirmed
-after one of its messages had been rejected. v3 tracks the pages in
-bitmaps with a lock of their own, which addresses the first two, and
-remembers a failure until the end of the transaction.
+Pass the received length to balloon_down() and ignore the ranges of a
+request that is shorter than its fixed part, or whose range_count does
+not fit in the bytes that were received.
 
-v4 only changes patch 1. In v3, a request that was too short could leave
-the failure set, and the next transaction was then not confirmed.
+The unballoon response has no status field, so do not send it when a
+request was rejected. An unballoon transaction can span several
+messages and only the last one is answered. Remember a failure until
+then, so that the last message does not confirm the transaction. A
+message that is too short to tell whether more will follow ends the
+transaction, so that the failure does not affect the next one.
 
-The unballoon response has no status field, so a transaction that was
-not carried out in full is not answered. Please let me know if you
-prefer a different behavior.
+Fixes: 9aa8b50b2b3d ("Drivers: hv: Add Hyper-V balloon driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Tristan Madani <tristan@talencesecurity.com>
+---
+Changes in v4:
+- Let a request that is too short end the transaction, so that the next
+  one is confirmed again.
 
-Testing:
-- On mainline with KASAN and lockdep in a VM, with the channel send
-  replaced by a stub: malformed and partly valid requests, transactions
-  of several messages, failing and retried sends, and balloon_up()
-  running against balloon_down() on another CPU. All pages were
-  returned and the counters were back at their initial values.
-- Backported to 6.12.117 in a Debian guest on Windows Server 2025
-  Hyper-V with Dynamic Memory: the host ballooned 352768 pages and
-  returned all of them in 11 unballoon requests, with memory hot-add
-  in the same run. No request was rejected.
-- Built with W=1 for x86_64, i386 and arm64 with 64K pages.
+Changes in v3:
+- Do not confirm an unballoon transaction when any of its messages was
+  rejected, and not only the last one.
 
-v3: https://lore.kernel.org/linux-hyperv/20270101144222.2342427-1-tristmd@gmail.com/
-v2: https://lore.kernel.org/linux-hyperv/20270101102355.1971008-1-tristmd@gmail.com/
-v1: https://lore.kernel.org/linux-hyperv/20261231184334.4043747-1-tristmd@gmail.com/
+Changes in v2:
+- Split out of the v1 patch.
+- Bound range_count by the received length and not by
+  sizeof(recv_buffer), and reject a packet that is shorter than the
+  fixed part of the request.
+- Keep range_count unsigned and ratelimit the warnings.
 
-Tristan Madani (2):
-  Drivers: hv: hv_balloon: validate the length of unballoon requests
-  Drivers: hv: hv_balloon: only free ballooned pages on unballoon
+ drivers/hv/hv_balloon.c | 48 ++++++++++++++++++++++++++++++++++++-----
+ 1 file changed, 43 insertions(+), 5 deletions(-)
 
- drivers/hv/hv_balloon.c | 261 ++++++++++++++++++++++++++++++++++++----
- 1 file changed, 236 insertions(+), 25 deletions(-)
-
-
-base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
+diff --git a/drivers/hv/hv_balloon.c b/drivers/hv/hv_balloon.c
+index 39c1b793a8934..5856def2d6b7d 100644
+--- a/drivers/hv/hv_balloon.c
++++ b/drivers/hv/hv_balloon.c
+@@ -518,6 +518,12 @@ struct hv_dynmem_device {
+ 	 */
+ 	struct balloon_state balloon_wrk;
+ 
++	/*
++	 * Part of the current unballoon transaction was rejected. Only
++	 * used by the channel callback.
++	 */
++	bool unballoon_failed;
++
+ 	/*
+ 	 * State to execute the "hot-add" operation.
+ 	 */
+@@ -1340,14 +1346,34 @@ static void balloon_up(struct work_struct *dummy)
+ }
+ 
+ static void balloon_down(struct hv_dynmem_device *dm,
+-			 struct dm_unballoon_request *req)
++			 struct dm_unballoon_request *req, u32 recvlen)
+ {
+ 	union dm_mem_page_range *range_array = req->range_array;
+-	int range_count = req->range_count;
+ 	struct dm_unballoon_response resp;
+-	int i;
++	u32 range_count;
++	u32 i;
+ 	unsigned int prev_pages_ballooned = dm->num_pages_ballooned;
+ 
++	dm->state = DM_BALLOON_DOWN;
++
++	/*
++	 * The range array ends where the received packet ends. Fields that
++	 * were not received read as zero, so a request that is cut off before
++	 * more_pages ends the transaction.
++	 */
++	range_count = req->range_count;
++	if (recvlen < sizeof(*req)) {
++		pr_warn_ratelimited("Unballoon request too short: %u bytes\n",
++				    recvlen);
++		dm->unballoon_failed = true;
++		range_count = 0;
++	} else if (range_count > (recvlen - sizeof(*req)) / sizeof(*range_array)) {
++		pr_warn_ratelimited("Unballoon request with %u ranges in %u bytes\n",
++				    range_count, recvlen);
++		dm->unballoon_failed = true;
++		range_count = 0;
++	}
++
+ 	for (i = 0; i < range_count; i++) {
+ 		free_balloon_pages(dm, &range_array[i]);
+ 		complete(&dm_device.config_event);
+@@ -1359,6 +1385,16 @@ static void balloon_down(struct hv_dynmem_device *dm,
+ 	if (req->more_pages == 1)
+ 		return;
+ 
++	/*
++	 * The response has no status field. Do not confirm a transaction
++	 * that was not carried out in full.
++	 */
++	if (dm->unballoon_failed) {
++		dm->unballoon_failed = false;
++		dm->state = DM_INITIALIZED;
++		return;
++	}
++
+ 	memset(&resp, 0, sizeof(struct dm_unballoon_response));
+ 	resp.hdr.type = DM_UNBALLOON_RESPONSE;
+ 	resp.hdr.trans_id = atomic_inc_return(&trans_id);
+@@ -1517,9 +1553,9 @@ static void balloon_onchannelcallback(void *context)
+ 				break;
+ 			}
+ 
+-			dm->state = DM_BALLOON_DOWN;
+ 			balloon_down(dm,
+-				     (struct dm_unballoon_request *)recv_buffer);
++				     (struct dm_unballoon_request *)recv_buffer,
++				     recvlen);
+ 			break;
+ 
+ 		case DM_MEM_HOT_ADD_REQUEST:
+@@ -1720,6 +1756,8 @@ static int balloon_connect_vsp(struct hv_device *dev)
+ 	 */
+ 	dev->channel->max_pkt_size = HV_HYP_PAGE_SIZE * 2;
+ 
++	dm_device.unballoon_failed = false;
++
+ 	ret = vmbus_open(dev->channel, dm_ring_size, dm_ring_size, NULL, 0,
+ 			 balloon_onchannelcallback, dev);
+ 	if (ret)
 -- 
 2.47.3
 
