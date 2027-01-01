@@ -1,99 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.53
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798765183;
-	b=E5xCuSoUDEy4NyhpzEPEFVmw3neMYK/bNbXBiO/Y5yysO42OK77lSuZzaXX9CWsD2x/h
-	 7LsU4+ti+s7Dfk4BldRpfb+IcgpFeVyKn+GUbGClupZI+ufWQbsuxk8vl8xVVu9t1ZJ/G
-	 SLY0fnWLFjSIERwuQGLh2fheNFYkpX063Io3rm+Iu9HB32sXX01EJ8/G7ZUX22OAVLp14
-	 BGrufxoE5TjMIHidSko9nMTthiUFEp4G0+yZETH97ogmH5xtl2rt+a8/gkPdKEBmfEKCO
-	 DoO+AGSlP9pBXMiK5IIy7jo8ehPyplNYbnyrKSFxLUojgmLQj1ngzx7tJ24amoxyK1g==
+	t=1798765466;
+	b=blXj7bfFvJSjz3XHudhDWga4eQU7K4RMppwwyKLRPU5kqNOijB+LfKRCUu0TDZu+Wl9/
+	 SCtFood7rK/yQCzKjwAHkw1EbNWz/E643uYTU4BErQk9pbbefwWej5kGroMtJ0JtT+fEf
+	 +x3iZ/elOP7vY8D8GHRK91mFZx9ASLWRmsFtFrI4ek+kvu3GwJvdpDkX/W18Q5NiTjW+f
+	 Fong6eV0UyMqlpviaERQlOMnHlcplFS0qFL69f3vpjoWfQa7QOoeTCK9MaHjrxvKkDSOn
+	 s1tLZLQ7gbtaNzqagHamSCaxmu1cCj2WsC10Ib/V/wh6dlGMmTHk4GVIH5oQeejQVDA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798765183;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=dhvsvKn2DO8BMPxpMJwopM9d0erqdu7QmsiY+Z5hfQ4=;
-	b=LfmLZwhIERTjTF9XcdLJ3n/cgFZ8DoLm7tji6+xAzPTIVvX36/hxG/N8ArEXfDK92jeA
-	 dtXOCX6viJ4/PNQ8eMYiXQveFmehYM6ppypXmb6pcnZ+oo9oH36hltEL2mSy3/CC7QzfC
-	 JEOlv1yUbG0Y02ibyDbOvc2jxwSXx3VBWfGQGhTOiGU44BkatIjoiQMGW/pmr70kD9xRi
-	 1Ln1Q7mEBYn+Tu90o3UqXM+P8kiMKtxTSQhjUGSms0mQN/ALJV8oeCEbPy1x1sr8YqUdq
-	 GgzEwuf5Lo19np6bgk7KvGuHwEwNIuMMxPMMS72V9YtqDaOGERxbPziDgNx9aiVmdGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798765466;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=vKs4r5+I37sXl/1Pv1iEHTJbSE3jugQwu7yKHRDryIo=;
+	b=x2ZGvQ4DbhXQstQEnV208w/agoXttj9K6aimxnds0h+oQYM4AGTAhFdDkuiRZmV3780U
+	 CVyai4jDI5qrI1BY+umxsUYcdNh+hQ3KUQ4zlHLsTWuKKeBsS2ksNN4XyGI+xd+9CQfMX
+	 a1wywhSB+nJFrFDANjA1HegZDuxYmJkJlZoA+w6FDLXh2rAatlhg9+Qp1t0yQO9ZR4lPY
+	 s5Y7BMXeUbOILJ6eEQDLmDWjX0/ucHUOtcn+IbjNM6Vv3MgtEKZtt9a344TpEGquysA0I
+	 tX3EGIwWlUAltp76rAf9W7YNi9LoITBnvq3G/r5eFc+E9IWB/HiR40zOLlKG5/j54Fw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XoXw5tkP;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.53
-Received: from mail-ot1-f53.google.com (mail-ot1-f53.google.com [209.85.210.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WUZuHilr;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFBA1606A31F;
+	Fri,  1 Jan 2027 01:04:26 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WUZuHilr
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798765466;
+	b=F3smnipkHoEewt6F8/7iMbJuyhg6rPXwNQ0GgxLJQwSkQZuhU98LYT2YlpxfWrK22TnS
+	 vc4u+412+3bO2R/iS4+ImNAXaAvFciW07oVtgUwvrOWNS1HYz+lLPP1Mw0Zu0JrQ1AenG
+	 MzTki7TMdRey7uaVhTyIc/4tKy7wxPFrG3+rHIjdXJA2w17XgJkP2whgki84s+FH3eSmI
+	 YyAgemb72RGf2eRhVZ1jQoHi/6gURMkhxNohN6KBy+U0Y9X0X0L7K04/fNFnW8qqPqb+x
+	 lntMt0ytbLA2+iRW00sGUwtwcTItSJGP8z1klSXqfrQQNAK3rDzeoWW6J9sB4AZhQpQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798765466;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=vKs4r5+I37sXl/1Pv1iEHTJbSE3jugQwu7yKHRDryIo=;
+	b=FbHbW0hRxxuexjX/rIQlMJ/+0utX3+rWotZl9cgdvBYNrSmRgHC9MDSvUY5U7sMubeUp
+	 Nwn7Kwe4FDCN5sCsjOZYeXVyU2Hb05FLKBPZs0ntsVeB+kR6SxA5WuEIZ2FaOHCWLo4Yi
+	 dvb226W7jqsexUgS/GvXrGsvNwDkbpuFKVZfy1viCZZA7qnVjVevoAmsD0wzuby9GvLCo
+	 8O6d3apnrv9QRy93w76xlwDnAv2ul0YYhN+jq9lmAlZ/OmWHsCvNpe9cULMCceEgoeT7L
+	 TADQ6dQFBFntxAv4+HT2jrZeuIgNDVeFGogvDMSPI2wfEkYu5CiTDb7uwoQk25jC8qA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39CFB606A685
-	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 00:59:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39CFB606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XoXw5tkP
-Received: by mail-ot1-f53.google.com with SMTP id 46e09a7af769-8686f509cc1so1592348a34.0
-        for <stable@vger.kernel.org>; Thu, 31 Dec 2026 16:59:42 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798765182; cv=none;
-        d=google.com; s=arc-20260327;
-        b=nUdq1YQgWbLZpD5gnBQrHJPAWcshsHEFBn83xmAuE3MQ4bb2AhtIx7Np1KDuPoA8nI
-         Db2rm9bISTTU38XQWhtJ1ldocVZeyqpdrtOZAEYC1OQ3SggySHHbMn7Yph+iilHkJnc3
-         qHJIYLH+diQEyWIFDiiQBDU099bceJUuFB2wLHjQl2xxkHMtftOE2SmLooSc4nWuFSXi
-         Bg8M7CBqPRkUxMRe5GozBYGXJzWjKgXjUiDjoA+i8996jNAJA8V2s5OJxHJTSkdr9EXh
-         M0RZcQFad6MUnlGSuGDvLi4i1Bnn+R8KSZzo7VZRzWu2wUxxQixdIwHeBDq3YPCOS7F2
-         V46A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=dhvsvKn2DO8BMPxpMJwopM9d0erqdu7QmsiY+Z5hfQ4=;
-        fh=+OeWkmpHHGXUvbnjMXLTaRkr2iANuqO7FHKnqG7Kzuw=;
-        b=CwlWcK6zSo2su8LmEvH9S/kF16WS2HqXhE29gyL5ZYpDjQIRs5GDcPoF0AsTlK6a2g
-         HBmMMsQ6o8OB+vVqhiLr2qWeOJRvPQBusH/ptWoVyTpNwAfd1SpBwa7LAnKPQjpXmK4V
-         3nRVf4Y+J2Tnw0mhCV/FAySJmuBEnvzFZjcCd9Y3OHkxuJnlyLq12RmjOQeEgqnCMP8s
-         C3iACevu2aacAtWWudSp8mzCCrZJwxl1/2bTM7LNQQGGPfA7lW/4X1u82ydDh0en0oqP
-         C1Z0RbtMod+6SGVCNCH2wVlz4VAOQv+VKRQiXRfTqlGA3KhSF8ysgSfrMZYbpoJ2m++N
-         JgtQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798765182; x=1799369982; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dhvsvKn2DO8BMPxpMJwopM9d0erqdu7QmsiY+Z5hfQ4=;
-        b=XoXw5tkPn6WXuF4ebckB+xecZGuuYPE63q2YWYzI25B5Lj7/Y/gkVpaUe4G8r0NYCy
-         y+SPrMCQP7qi+N6GsMP24iag5dYqcSL9GxyI1QFj5Oy2ITgcIQWuwjQD79OcF4edqYtT
-         cBApEHJyZLnugGLgXWN8ZE2WAo5eoU9AErUY/ua/jUzRwlKYOzo1eLSMRdBxlxUnpRIM
-         2I5Fjj8UEBfMHSTfn55a5vRYkGXhDrO8SCV0qsB6tXKCOJHdPd4fSJanc/yrKOVP+Smv
-         F0zUYkcBLghD63ozc38xa/WjPS6tomQOe+c48dMbUlvsyKSHZUfDbOIrS5/YPH5XCLbT
-         XtYA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798765182; x=1799369982;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=dhvsvKn2DO8BMPxpMJwopM9d0erqdu7QmsiY+Z5hfQ4=;
-        b=lrhzvCx+zIQfdQvQkWFQPNye/29rAbM2od+54IWOpaZwEqtPoEii40NMTy2I/0LM4P
-         f09pt0SlHfV7IjrImNtcpkdccm+9NhssayRfsrmh8HlWX7sGVibelzjCsVJLbo8NioOS
-         NfecCX4ouKgqVajkTJlsXAvyVnOgG7FjnDa6OHQA4wGCmJd4lFKAh9Zve+2JxdvNgy0i
-         zUiN0g3y61Ut3ce6QUhfVfoVeNiuRo/2Vip4Cyug27rrgMN8Vltoj1hqGov95nrRU/aL
-         l38KSXs9Bgxn3kzDNgLQhR0Gfueh3dIZoUtOduAAxym0kZQDKRJYw1h7cQeCVHLEq0hD
-         7gtQ==
-X-Forwarded-Encrypted: i=1; AL+hErH3Zl3A2LU4nZArad7bmCrhuhy8mR1roDJFsn9cctZV98M0Lvo+3TX//dxcIOl8AgvEruwrUtA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGZB/eGWIrkxmcEw4xRP17B2T51kYYdgKKGVZEouHonDvLPBaGh
-	HqDQ/nSmAjYVWgAP0f/6NThd/NCHlgJkWyM0PEuiOU5k+tXxE2HBu+F6L4XVAPcIjiSWSdDG9mJ
-	dx3Jt1g18F8wFsKiW7XuuZWHL5+HjtGg=
-X-Gm-Gg: AZFdTZdRnmfh9qhdkpzq1x6zeG2IStFN+jVsDNE5nbN+hRFZh4pLuMTVJeB74SXhaGg
-	mE4bSN/3inLvc2s/vRpKgFLEEVxYvRz/59zomBpXq+aqgbMrZwkQ9izKVZool8nJkoADqqkKntP
-	iXGDI3ipj+F9OUIvv/xfGy6YIi2tgb0n5OCUSwPzCyUpebxqm3LGAyS/KRg7cYqIBNZHFi6afz6
-	zfvkpl4QDI3HKI+QHeFQg+3Rors/OW67kBTedemzt9WJWuJMyw1Jcxvtbwr/BQ9lhZH9Qb14b6k
-	4jLuioy94xRS639LvXqU/0L6eOLUc0kf2fcI5Tz9heaQIoPC7yHoBCl/Z9mmRLE7ifo9H9bXEbP
-	F/5sUZFMKAJ/69y5CObNaVrdAgqYFS7x7vkXvO27XUiTvoYt+7NlAwgYg
-X-Received: by 2002:a05:6830:4129:b0:866:5cc3:3b96 with SMTP id
- 46e09a7af769-86683ee540emr25939749a34.2.1798765182072; Thu, 31 Dec 2026
- 16:59:42 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id E2F261F000C4;
+	Fri,  1 Jan 2027 01:04:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798765466;
+	bh=vKs4r5+I37sXl/1Pv1iEHTJbSE3jugQwu7yKHRDryIo=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=WUZuHilr+lTIgR8OarV0L1qWQdzgpE2kLUDqiRkyyX33lvjz8De7Tlk8zDeXSx0Yf
+	 gTahlvNPRD7DCr5fcT5C/JSqRMVMlqrlnjL/txejp1D5Li0D1FPW6ZWX3F3XqYRQDQ
+	 fJQVPfEIeOnKLAgmhfkm7S3lPsWmngYD365SLSYfMW87BLnzxXS3unM8TmKHXpMffd
+	 aG6PC245/nWUf09IWdJyCKcTcxtxNp3qsRMF13lqhkQJrXOZzKBQIwCvk6ICbUXDIz
+	 lgXFk9RjLxoUySAB823pkpZb1kZUSX9fDi7NLFszKmMWJ4pGpVOh6MWtlHjudg5UJI
+	 1Sqc8fkrzjx9A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4142454F6E;
+	Fri,  1 Jan 2027 01:04:25 +0000 (UTC)
+From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
+Subject: [PATCH net v2 0/2] net/sched: fix reading of the VLAN tag in
+ classifiers
+Date: Fri, 01 Jan 2027 01:04:20 +0000
+Message-Id: <20270101-tc-vlan-ingress-v2-0-5f32b2606252@jamessawyer.co.uk>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,24 +84,71 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261226014629.440806-1-leow149@lucidmail.xyz>
- <CAKNLDZNU=bFAip=qrxFgoOLF1PnaO0sec6-uvMm6JpcRCY3k3w@mail.gmail.com>
- <20261228171740.1393396-1-leow149@lucidmail.xyz> <CAKNLDZPhj6h8vH6oqH-nEwGpks41_wvxLBP2o7AE_=GZsA-i0w@mail.gmail.com>
- <20270101005104.2984094-1-leow149@lucidmail.xyz>
-In-Reply-To: <20270101005104.2984094-1-leow149@lucidmail.xyz>
-From: Marc Taylor <marctaylor700@gmail.com>
-Date: Thu, 31 Dec 2026 17:59:07 -0700
-X-Gm-Features: Aa3M54qPSupoUKpMHzj514_4mq0pFsn1CcrGZ_L2axrGMnA8OxTPC5dijkfaO_Y
-Message-ID: <CAKNLDZO8ZdOCGAeWzRGE5xF4HNuCE=WKGWNGPOR7ga7wi6bk8A@mail.gmail.com>
-Subject: Re: [PATCH] mmc: pwrseq_simple: Fall back to GPIOs when no reset
- controller can be made
-To: Leonard Widler <leow149@lucidmail.xyz>
-Cc: Ulf Hansson <ulfh@kernel.org>, linux-mmc@vger.kernel.org, linux-sunxi@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WNSw6CMBCGr2Jm7ZB2IAZdeQ/Doq0jFLWYtlQJ4
+ e4WXLv8n98Mgb3lAKfdDJ6TDXZwWdB+B6ZTrmW016yBBB0klQKjwfRQDq1rPYeAVNW10IJqI0v
+ Iq5fnm/1sjxdwHKH5mWHUPZu4fq21zoY4+GnjJrmV/yKSRIEZoo+mrJh0de7VMwfqPbEvzFCMd
+ 2iWZfkCh2C2Ss0AAAA=
+X-Change-ID: 20261230-tc-vlan-ingress-24880b028c13
+To: Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Willem de Bruijn <willemb@google.com>
+Cc: Simon Horman <horms@kernel.org>, 
+ Vineet Thakran <vineet789thakran@gmail.com>, 
+ Stephen Hemminger <stephen@networkplumber.org>, netdev@vger.kernel.org, 
+ stable@vger.kernel.org, James Sawyer <james@jamessawyer.co.uk>, 
+ syzbot+433fcdf30a7bbd08fe2f@syzkaller.appspotmail.com
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798765464; l=1469;
+ i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
+ bh=eZ1fAS6YtticauvFNWJ8eid47y4/MqYgUhYqXb2Mjr8=;
+ b=2NuyXoAYsHHRXM+ytngVTr7vxOV/eHfUryJ/DqK+wvDOWCGBFWg8G8bEotfTkrb23yF0sL36p
+ BJS75izArQqCqT0ERETWerWcUBFknSDiqxiCjyrV9Iz/oVM7ixGYo8N
+X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
+ pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
+X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
+ auth_id=1733
+X-Original-From: James Sawyer <james@jamessawyer.co.uk>
+Reply-To: james@jamessawyer.co.uk
 
-Hi Leonard,
+em_meta and cls_flow read the VLAN tag with helpers that are meant for
+the transmit path. On ingress these helpers read the network header.
 
-Glad to help!
+syzbot reported a missing length check in cls_flow. A length check alone
+would stop that report, but the wrong header would still be read.
 
-Happy New Year!
+Patch 1 adds a helper for classifiers and uses it in em_meta. Patch 2
+uses it in cls_flow.
+
+A reproducer is available to maintainers on request.
+
+---
+Changes in v2:
+- Do not look at skb->protocol. In v1, a frame with a tag in the payload and
+  the protocol of the inner packet was treated as untagged. This happens on
+  egress, for example with packet sockets (netdev-bot+sashiko).
+- Do not read a tag on devices without an Ethernet header (netdev-bot+sashiko).
+- Correct the commit messages.
+- Not carried over: Vineet's tags, because the code changed.
+- Link to v1: https://patch.msgid.link/20261230-tc-vlan-ingress-v1-0-80bb9c34e2b4@jamessawyer.co.uk
+
+---
+James Sawyer (2):
+      net/sched: em_meta: do not read the VLAN tag from the network header
+      net/sched: cls_flow: fix reading of the VLAN tag
+
+ include/net/pkt_cls.h | 31 +++++++++++++++++++++++++++++++
+ net/sched/cls_flow.c  |  2 +-
+ net/sched/em_meta.c   |  6 ++----
+ 3 files changed, 34 insertions(+), 5 deletions(-)
+---
+base-commit: 32e1a480465c3651c2afcf064910df15726ba5c6
+change-id: 20261230-tc-vlan-ingress-24880b028c13
+
+Best regards,
+--  
+James Sawyer <james@jamessawyer.co.uk>
+
+
