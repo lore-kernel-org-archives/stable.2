@@ -1,94 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798803653;
-	b=P3e86mZKLBvLa9jZ/L7CV7dyATocmroDjBIcdWBxVILbryeJoM0lgx2aMFOWVPlqYQrQ
-	 oDsr2B8VJiw4mrwJOnBTArB+CYmdbNusOQkGgeAsBjDLctVBGeUCuEq6zG+ziHmuoRVSG
-	 ptCyx4PxKaHwzvN/SUOb3J0/4Fr2JzMcnrGBJXUGALQKSL+zC+zf3pyFtLtT/4ii4BNP7
-	 STOonhcXCDQzOU5VBTORDJk3COMLMJRzwKo7rThgbs213x5p+oEODx5/fci8KD8DY5VBk
-	 FN0x5LXjYJ5AK5PKrcnfrtVqb8wyHLrexvK0p64Fa2DncA6Bak1VWafLhxqu9YkijhA==
+	t=1798803676;
+	b=jQ504au3Ql5y0XsUu8jaylqufvcnUtImE57Sa+pnDBioVnBkxJ9GmvkAnJXkwHOGFpib
+	 e1oOdk9UVqUZR9Kt3AcqVjTLzUse9HPaAI2u1NwgOgu2bF4ncPpriwCthSq8olZW6TFVz
+	 UocXp1x8YtY0eB4s1eBh3oOwho2FIfNf6b/Fs7gwGF44+6r5c+n5Rxx3p19RiuhjiTa4b
+	 8JH9/KjbLFv2YMLGoDQ+mh0XSoEGdLhrSdSsv6KGhb9WoD1MMmEuQDCV7hvpTcDXQFKtF
+	 frz5pcLvuNJq+oPFtTg7fxGiQ5Xckb51lECtLU1s8LvmklGaCs5zm7fK0e+jlgUho/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798803653;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798803676;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=H1DL+9X0RkVNzBp500BfkEiNR3GO1qppw2IDM775Hb8=;
-	b=Bx9doyo3SAPdHSn9HLFsHI1J2Uikp18cs7QyoxavUyu+675SCICPfgscX6JC2DUDrJhT
-	 +JQP3S7d8zcXlaXMFkzadr5qfjRKILhrTJiOVyBFNWbJqU3V+eAydYKq/NJ6gCJgGNDOA
-	 xzXw70dX0+YaSE8Tq71pS+igOIIfXze7W5CM2zoXUb6zaAi4k9xniiP48AziOszwINJlX
-	 1dSmPmR6umPyzPL45mVFdn6BMmGE8ddIxWWNfm+D7xI3HGVlSPRJtY5QUgsl5l5liAbbf
-	 mkWqvC/AlKhoMWydFfFRh1AuYpcLP8LCW7A/k30Gk8UqAn0GV0nba7KDPVNpx+QMKew==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=2IhtFi+Z2SQ1q3QwicmSUk6zlL3zc7L5WEVGsSebyZ0=;
+	b=I+G39AP+QPlR0HxkFZsOgkR3aRuAL7VbmWOco1dEIf0uiSYMnZz7xYZlJWPlm8M7UfWA
+	 p2lH23SjldZ20U5/fCajXYyBAgdAnORv6ViyF9R1lo1RQkaDAnckSazlo+vIHOfrqan02
+	 rvbwSpk45g6H2iKAqbnOVg9j8CYXkioyxM1MP3SUWKxinWGioCin9tUTEIB48nGbXKXlX
+	 E88qAQSWNpMYxY9JLW/XIlpn3w4WyjhLhaADinR4TEBOZRWw6/heRP+OAAcNnW/meSY1P
+	 bWpj4lv7pHqjHuY6RNcNCrGOaYa1GIo6flor4r3hMt148fXqoPWd8ExnGnFpz41eW5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k3hrPNfj;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cwQ6b4Gh;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4B03606A683
-	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 11:40:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4B03606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFDB1606A688
+	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 11:41:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFDB1606A688
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k3hrPNfj
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bdb7bf1054so55830065e9.1
-        for <stable@vger.kernel.org>; Fri, 01 Jan 2027 03:40:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cwQ6b4Gh
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so44520835e9.1
+        for <stable@vger.kernel.org>; Fri, 01 Jan 2027 03:41:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798803651; x=1799408451; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=H1DL+9X0RkVNzBp500BfkEiNR3GO1qppw2IDM775Hb8=;
-        b=k3hrPNfj+9UQF9rjSIBzXQhKHiPdhZiNRMmaAzhDkPPBIHbwV3CZ0vrUr86ZuLOxT2
-         uUDWc0PSSRnb2lCTex7xFve+za2+mvnU57nub7EQBHK6EqJNNA8sCbMcyflF7q8gjWef
-         d7FoGlC6D2H2ElYNJKOsOIaRbMERqyy9KoZbMDo5uJHCq/JQ7/hMlqCVYhYHTc8VULG0
-         FozE+hGgymU25vpt3FglmXXBpcn87+uAOurQJ4+fWmIzgzn15HyhQZ2cSSzH9KZDMX5F
-         1Bm6oyPokflYFEPkB5bEvFA7PQI+krQB9F5QhjuVp9+H9yexTdgQD2i3Zqme/BU3Ef2b
-         uC1w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798803651; x=1799408451;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798803674; x=1799408474; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=H1DL+9X0RkVNzBp500BfkEiNR3GO1qppw2IDM775Hb8=;
-        b=GoeuhspfNLGgjG368tr6lhMUdxQvW9sAzumkQ1X3TEOCLnRaG7ImlMm9fg+GaD545V
-         hC2ndpJaJUJIMQ4OFh50TAlwTC8LyW8gRZW2fyQNViEeyfjMxUp0DNKOITaKiZ9UU934
-         xwQHBMfwWSsMfrGSdAIhZtDed93WtSVtIA0pY64naoNN2ilR8v38V48a2a+CakJsACzI
-         4+o5Nz8zWpHWiAE907c9nIJCp9qLkM1C4395ehtVqEDSby/WT5yJWT0K+HIS0e+lrNHw
-         Kkjr7Q6HqXQiqFPF7V1PmQUIkVCoSt7J9iFq3A4L3ErNHQgOfUT7A7I+E0uiAJYey0G8
-         HYog==
-X-Forwarded-Encrypted: i=1; AL+hErFVwmDUrjxXtrLEoIOEDlerM3mbNr1oq3cvF1jhhlk6pV7tC02M/+DxiIDJDXwUW9uVmXuNhEI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE+cB1cMe6DEmywJWOceJcfwXhPAVB6rYGtZwZ+vEoWMjbbphc1
-	biap9BZXp3SXaqsPxixwp0aAQ/V/qAYUhxj3M+UsL4K1q5HeEhHb864W8JJJ+lQy
-X-Gm-Gg: AZFdTZemX+CPqyyhl784vkGtdg/DNeLWv9WeZbieZwd0lLObvSZ2Foi6VjBKaso0Iab
-	ylyHw6iMwMgz3CesufmTLDZ4vxspuHQBda4qZZA0duW6ceIcHr+ElaLuoXK7vvgU0ZIXaUUcbUm
-	lLeQ5F+qZLFpUI6Q3wwqr9JP6X4D06tL+RG23sSwriqoB03FyELG22BohcbBxEJ5lYNq+b2GqE/
-	UdYp25EUuK8NC4dR1fC31vvNwBMWGsQeyc5jXm1YaB+Iaa7dw7OqCYygmgbO/LIaABkKs2zGMjr
-	mtdUkAH/yBrt6QgStDGk8AB+CkVAp0mf424o9SegxiGQ/6gnbAE/QQDmejwrRvjTlGPrDfswOgS
-	OC2WpyJmcIamI2ECBSqHOxD0xttLZSJmB9KZRtbL7A+60j3BcJ5pA1g1bPuxDHodBJthpBdlv5i
-	yI70i2vnuVYs/WGKiRxRUHLV0oDm4/M1vWml0iOK6Le7b3Di3DLNqkT9U2gJU8RrUB3DcoEHKS/
-	CZzWzSrorSXuKQZi4E42FB2wICNWkmjJZA1W2lRVL6gQRuFSI+nSuWd/dtzalmfBLKcHggzfn1f
-	mu58v2eHUztDOpxqkSCLgTklVZCnY5p6csVNL5uolH96qSKl8qMCcmo7
-X-Received: by 2002:a05:600c:620b:b0:4bd:828c:22f3 with SMTP id 5b1f17b1804b1-4bdcf8b0938mr504536415e9.22.1798803650716;
-        Fri, 01 Jan 2027 03:40:50 -0800 (PST)
+        bh=2IhtFi+Z2SQ1q3QwicmSUk6zlL3zc7L5WEVGsSebyZ0=;
+        b=cwQ6b4GhHdmt/9HJGvqoN8iOc1aCiBSTrNPQcLDrP70Jz8ExhbZTJHaQVzpGNRu5S+
+         pY6dKHYOvAEdpc6leJDre4benLNx8IkrIcpaUXSXuSO66twiImMdTs1lASR2tV5e38lP
+         4EfvpCgDWgPkvMAg+mHXKCvFu3Stfw/+UDDvqH8xNAGM471Ft3qu2F/e/NDgcAncxH3B
+         MfoVf4oZCJeQZQeHgexVL0RmxdJqG8hqiripIuUt1Vs7THo+93ZWsIjiEoUw1bg3zra+
+         IoroPwDXw9vYR+RMRxsr+jhyUYD7fSjGy6VNAk87X686D0TcH3KC7k/231gr1Hb5qvuq
+         GOyg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798803674; x=1799408474;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2IhtFi+Z2SQ1q3QwicmSUk6zlL3zc7L5WEVGsSebyZ0=;
+        b=dmyEjajXA74fLdhHEaTzLLRYBjUwYAmMnYHUifOsrggE/OjSUcCr+YpK6cJ4V6qVF4
+         b36H/EomoPXYukUBw8Qfn4vczmH1sIAq0isHWq5UOZFrWK2BqhjJ5Y/7pxXmYkVb2Z/f
+         4CTVhxcmjo+rgURYgts+TlNCVo5vc/OOC26EHDGL+NBNzZ+TtRFBIwJPOaOBPFDbDFJY
+         4riAgUSqR0AclPZperiL8hi5qJjx65OTW2RnsaGTZ0RoUcfRjuUhbu9fJ8z25Rhif7A6
+         tPJT/1eCQ70l/65MKttsOlJJCdSqWmZHy+uTrZglwlCm+wYulfSuwO89FQaGN+Ga/fBh
+         TaMg==
+X-Forwarded-Encrypted: i=1; AL+hErFU9kKzmsyCUWdlPqG7qgk/4na4v0k9EdfgWVcW8SYyGPo0l4fsoUbmTq8nRkSIpAn0ojYYaZg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHQ4ljrmIfZzJp+lPI+a8nxKj/ypEdvENAQkNE9yJU+Y/kuFWPK
+	Kju7OImVHYGbzzNEBt0IfooY++nAUb8TgQlVJ/l0X6xxgqDfstvGjLRa
+X-Gm-Gg: AZFdTZeRSUxT4O1851od4GabyLW2oxUgx0wF4Wwav6kLl95Fb9D3o0jd6ot1sDQUeii
+	AAk7vVtU4xFE49dAbeGsH5gLDNGrum0s6iXMLClflZ85UPoXQgDxbnrmvRsttYuAPFJjGtRM+qs
+	sRkr+gjLdZlrKwtd5HJRsIeT1AkEn94JL3C8gVQN4Tu/ZGLQ+qbVtXyGJj6hmCeMs7nk2Yfl9I/
+	3rfLiDj+cPIutQvkXcxeeDnHLXz5sk05tQ1NqvyVdSD84xwNtGGkUoC5c9Vkhmiu5IgvzusQqF4
+	if6jVbLfwa0Ah5Pa4nVxScusRCHwgozGQt0LiojxMB59sa2DKyYr2ZQb4+D5E9xZGzA4MTXchHD
+	4ELiVCk9H9RrLH9R7oT6cD0LL288tWz3mTgk/gCcY4oAlw2IlJapFnUHXAG3lmfdyxQUkAAANB+
+	DnjtCQqDPAZpSW07Uk75uMl1zrqwUHIMNh3M+b1jDbkV92wUkSSzgrwBZN7JpdFVhcudsFEhP5k
+	MvumRp0+vzT/u4kUaEQcCJ6aDdPpeLNcbyMr4rcABSSXRRDUStVp1QYVDQn/ww7n7k9WHEUGTyJ
+	p3yhHW4s21IzDPFFV1rV5jCIukw/ailPEys=
+X-Received: by 2002:a05:600c:3ba9:b0:4bd:d2be:c89c with SMTP id 5b1f17b1804b1-4bdd2beca89mr426336505e9.0.1798803674207;
+        Fri, 01 Jan 2027 03:41:14 -0800 (PST)
 Received: from LENOVO.zte.com.cn ([178.135.16.214])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda4ad9a82sm656109465e9.3.2027.01.01.03.40.47
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32ab1sm1198588255e9.3.2027.01.01.03.41.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 03:40:50 -0800 (PST)
+        Fri, 01 Jan 2027 03:41:13 -0800 (PST)
 From: Karim Al Houssam al Jobeily <karimjobeily@gmail.com>
 To: Jaegeuk Kim <jaegeuk@kernel.org>,
 	Chao Yu <chao@kernel.org>
 Cc: linux-f2fs-devel@lists.sourceforge.net,
 	linux-kernel@vger.kernel.org,
-	Wang Xiaojun <wangxiaojun@vivo.com>,
-	Daeho Jeong <daehojeong@google.com>,
 	stable@vger.kernel.org
-Subject: [PATCH] f2fs: write a checkpoint in fsync after a node block is removed
-Date: Fri,  1 Jan 2027 13:39:45 +0200
-Message-ID: <20270101113945.455091-1-karimjobeily@gmail.com>
+Subject: [PATCH 1/2] f2fs: don't reserve a block beyond i_size when punching a hole
+Date: Fri,  1 Jan 2027 13:41:09 +0200
+Message-ID: <20270101114111.455182-2-karimjobeily@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20270101114111.455182-1-karimjobeily@gmail.com>
+References: <20270101114111.455182-1-karimjobeily@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,292 +101,102 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Roll-forward recovery replays the node blocks that were written after
-the last checkpoint.  For every block address in such a node block it
-looks at the address that the checkpoint has in the same place, and
-frees the old block if the address is gone.  This recovers the data
-blocks that a truncate took out of a node block.  It does not recover
-the node blocks that a truncate removed as a whole: they are not
-written again, so there is nothing to replay.  Recovery keeps them as
-they are in the checkpoint, with all the data blocks they point to.
-
-If the file is extended again before it is fsynced, the data that was
-truncated away is back in the file after a power cut:
+fallocate(FALLOC_FL_PUNCH_HOLE | FALLOC_FL_KEEP_SIZE) must not change
+the file size.  On f2fs the file is larger after a power cut when the
+hole starts inside the file and ends, not block aligned, in a block
+that lies beyond i_size:
 
   # mkfs.f2fs -q -f /dev/vdb; mount /dev/vdb /mnt
-  # xfs_io -f -c "pwrite -q -S 0x61 0 8M" -c fsync /mnt/f
+  # xfs_io -f -c "pwrite -q 0 500000" -c fsync /mnt/f
   # sync
-  # xfs_io -c "truncate 0" -c "truncate 8M" -c fsync /mnt/f
-  # od -A d -t x1 /mnt/f
-  0000000 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-  *
-  8388608
-  # xfs_io -x -c shutdown /mnt; umount /mnt; mount /dev/vdb /mnt
-  # od -A d -t x1 /mnt/f
-  0000000 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-  *
-  3575808 61 61 61 61 61 61 61 61 61 61 61 61 61 61 61 61
-  *
-  8388608
-
-The first 873 blocks are addressed from the inode block, which fsync
-wrote, so they are freed.  The two direct node blocks behind them come
-back.  The same happens with fdatasync, when a write beyond the old
-data extends the file, and when FALLOC_FL_COLLAPSE_RANGE shrinks it.
-A 64M file got more than 56M of its old data back.
-
-If the file is only shrunk, the node blocks stay attached beyond i_size
-after recovery.  Their space is lost [1], fsck.f2fs does not report
-them, and the old data is back as soon as the file grows:
-
-  # xfs_io -f -c "pwrite -q -S 0x61 0 8M" -c fsync /mnt/f
-  # sync
-  # xfs_io -c "truncate 4096" -c fsync /mnt/f
+  # xfs_io -c "fpunch 0 1000000" -c fsync /mnt/f
+  # stat -c "%s bytes, %b sectors" /mnt/f
+  500000 bytes, 8 sectors
   # xfs_io -x -c shutdown /mnt; umount /mnt; mount /dev/vdb /mnt
   # stat -c "%s bytes, %b sectors" /mnt/f
-  4096 bytes, 9424 sectors
-  # xfs_io -c "truncate 8M" /mnt/f
-  # od -A d -t x1 /mnt/f
-  0000000 61 61 61 61 61 61 61 61 61 61 61 61 61 61 61 61
-  *
-  0004096 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-  *
-  3575808 61 61 61 61 61 61 61 61 61 61 61 61 61 61 61 61
-  *
-  8388608
+  1003520 bytes, 8 sectors
 
-generic/101 tests the first sequence, but with files of 125K and 253K,
-which have no node block besides the inode.
+The hole ends in block 244, which lies beyond i_size.
+f2fs_punch_hole() calls fill_zero() to zero the first 576 bytes of that
+block, and fill_zero() reserves the block to do so.  fsync writes the
+node block with the reserved block, and do_recover_data() extends
+i_size to the end of that block, because the inode does not have
+FADVISE_KEEP_SIZE_BIT set.  With a hole that ends 16G further, the
+file is 16G large after recovery.  Without a power cut, the reserved
+block stays allocated beyond i_size: these are the 8 sectors above.
 
-Recovery cannot find out which node blocks are gone: a direct node
-block below an indirect one is removed without a trace in any block
-that fsync writes.  So remember the inode when one of its node blocks
-that is on disk is removed, and let the next fsync of that inode write
-a checkpoint.  The mark is kept in the ino management, like
-XATTR_DIR_INO: it does not depend on the inode staying in memory, and
-the next checkpoint drops it.
+Commit e8ed90a6d9a4 ("f2fs: keep isize once block is reserved cross
+EOF") stopped setting the bit for every FALLOC_FL_KEEP_SIZE request
+and set it where blocks are preallocated.  Commit 17cd07ae9507 ("f2fs:
+fix to set KEEP_SIZE bit in f2fs_zero_range") set it again for zero
+range.  Punch hole was left out.
 
-A node block that was never written cannot come back, and recovery
-releases a removed xattr node block since commit f5924de8867c ("f2fs:
-release a removed xattr node in roll-forward recovery").  Neither sets
-the mark.
-
-Writing a checkpoint in fsync after every truncate was proposed for an
-earlier version of [1] and turned down, because truncate followed by
-fsync is common [2].  Here fsync writes one only after a truncate
-removed a node block that is on disk.  A file whose blocks are all
-addressed from the inode block, which is up to 873 blocks with the
-default options, never needs it: 100 rounds of "truncate to 0, write
-the file again, fsync" wrote no checkpoint for a 1M and for a 3M file,
-and 100 for an 8M file.
-
-This also gives back the space that [1] is about, and it does so
-without freeing blocks beyond i_size in recovery, where they cannot be
-told from blocks that FALLOC_FL_KEEP_SIZE preallocated.
+A block that lies entirely beyond i_size has no data to zero, so do
+not call fill_zero() for it.  Nothing is reserved then, and the size
+stays as it is.  Today only the last block of a hole can be such a
+block, because f2fs_fallocate() returns early for a hole that starts
+at or beyond i_size.  The helper checks all three callers, so that it
+stays correct when that early return goes away.
 
 An AI coding assistant (Claude) was used to write the power-cut test
 that found this, to find the cause, and to write this patch and its
 description.
 
-[1] https://lore.kernel.org/linux-f2fs-devel/20250820075444.378907-1-wangxiaojun@vivo.com/
-[2] https://lore.kernel.org/linux-f2fs-devel/20250807084442.422751-1-wangxiaojun@vivo.com/
-
-Fixes: d624c96fb324 ("f2fs: add recovery routines for roll-forward")
+Fixes: e8ed90a6d9a4 ("f2fs: keep isize once block is reserved cross EOF")
 Cc: stable@vger.kernel.org
 Signed-off-by: Karim Al Houssam al Jobeily <karimjobeily@gmail.com>
 ---
-Notes for reviewers, not for the changelog.
+ fs/f2fs/file.c | 20 +++++++++++++++++---
+ 1 file changed, 17 insertions(+), 3 deletions(-)
 
-Earlier report: [1] reported the cause in 2025 as lost space and was not
-merged.  New here is that the old data comes back inside i_size, and a
-fix that leaves recovery alone.
-
-Why the mark is in the ino management and not an inode flag: on v4 of
-[1] Chao asked what happens when the inode is evicted before the fsync.
-I tested that: truncate, wait for writeback, drop_caches (the trace has
-f2fs_evict_inode for the inode and no checkpoint), extend, fsync.
-f2fs_sync_file_exit shows "cp_reason: node is truncated", and the file
-is right after the power cut.  Without the patch it shows "no needed"
-and the old data is back.
-
-What fsync pays.  Checkpoints in 100 rounds of "change the file, fsync",
-without -> with the patch:
-
-  shrink a 1M file to 0, write 1M         0 ->   0
-  shrink a 3M file to 0, write 3M         0 ->   0
-  shrink an 8M file to 0, write 8M        0 -> 100
-  shrink an 8M file to 6M, append 2M      0 -> 100
-  overwrite an 8M file                    0 ->   0
-
-In the third and fourth line the checkpoint is not needed for
-correctness: every node block that was removed is written again by the
-fsync, and recovery replaces the old one.  Telling that case from the
-one with a hole needs a record of which node blocks were removed.  I
-kept the rule simple.  If the cost below is too high I can add that.
-
-What such an fsync costs, on an NVMe SSD behind virtio-blk with
-cache=none (a 4K write with a flush takes 2 to 5 ms), cp_interval
-raised so that no other checkpoint gets in:
-
- - one more flush, and 20K to 50K more written for files of 4M to 16M,
-   50K to 160K for 64M.  With four other tasks that each create a 16K
-   file every 5 ms it is 200K to 800K.
- - the fsync after "truncate to 0, write 4K", two files in turn in the
-   same boot, median of each pass:
-
-     3M file, no checkpoint      3.7 to  6.0 ms
-     4M file, checkpoint         7.8 to 11.3 ms
-     64M file, checkpoint        9.4 to 13.4 ms
-
-   With the four other tasks it is 5.1 to 6.9 ms against 10.8 to 15.3
-   ms.  Without the patch the files do not differ (-0.2 to 1.0 ms).
- - the fsync after "truncate to 0, write the file again" took 17 and 25
-   ms for 8M and 99 and 101 ms for 64M with the patch, and 18 and 29 ms
-   and 89 and 153 ms without: the device varies more from run to run
-   than the checkpoint adds.
-
-I have no phone storage to measure on.
-
-SQLite 3.45, synchronous=FULL, checkpoints without -> with the patch:
-
-  journal_mode=TRUNCATE, 300 transactions of 10 rows        303 -> 303
-  journal_mode=TRUNCATE, 30 transactions, 5.9M journal       31 ->  61
-  WAL, journal_size_limit=512K, 300 transactions of 10 rows   3 ->   6
-  WAL, journal_size_limit=512K, 30 transactions of 5.9M       2 ->   2
-
-With a rollback journal there is a checkpoint in every transaction
-already: SQLite fsyncs the directory after it opened the journal, and
-f2fs_sync_file_exit shows "cp_reason: non regular" for it.  The patch
-adds one when the journal that is truncated at commit was larger than
-3.4M.  In WAL mode it adds one each time the WAL is cut back from more
-than 3.4M to the size limit: 2 of 301 fsyncs of the WAL in a trace of
-the workload of the third line.
-
-Tests, on f69035c81d74, QEMU/KVM, x86-64, 4K blocks, default mkfs.f2fs
-and mount options:
-
- - nine sequences like the two above (fdatasync, a write beyond the old
-   data, collapse range, 64M, two controls): seven are wrong without the
-   patch, all are right with it.  The same on v6.12.124; the patch needs
-   small changes there, I have that version ready for stable.
- - a random power-cut test (write, truncate, fallocate, mmap write,
-   direct write and fsync or fdatasync on files up to 32M, then sysrq-b,
-   mount and compare with what was synced): 17 of 120 runs are wrong
-   without the patch, all with old data from offset 3575808 on; 200 of
-   200 are right with it, and 300 of 300 with the hole punch fixes on
-   top.
- - fstests: the new test (sent separately) fails without the patch and
-   passes with it.  Of the tests that fstests has, I ran the 147 of the
-   quick group that are in log, shutdown, punch, zero, prealloc,
-   collapse or insert (generic/101, 104 and 483 are among them),
-   without and with this patch: 132 pass and 15 are not run in my
-   setup, either way.
- - PROVE_LOCKING, DEBUG_ATOMIC_SLEEP and F2FS_CHECK_FS: the sequences, 3
-   x 3000 random operations and 40 power-cut runs without a warning.
-
-Not tested: zoned devices, compression, encryption, 16K blocks.
-
-Not covered: an fsync in one thread while a truncate of the same file
-is still running in another.  That fsync can write the inode block of
-the half-done truncate before a node block is removed.  This is not
-new, and the fsync that follows the truncate writes the checkpoint.
-
-A test for fstests follows as a separate mail ("generic: test fsync
-after shrinking and extending a large file").
-
- fs/f2fs/checkpoint.c        |  5 ++++-
- fs/f2fs/f2fs.h              |  2 ++
- fs/f2fs/file.c              |  2 ++
- fs/f2fs/node.c              | 10 ++++++++++
- include/trace/events/f2fs.h |  3 ++-
- 5 files changed, 20 insertions(+), 2 deletions(-)
-
-diff --git a/fs/f2fs/checkpoint.c b/fs/f2fs/checkpoint.c
-index 8a21c7141..a5c32d77d 100644
---- a/fs/f2fs/checkpoint.c
-+++ b/fs/f2fs/checkpoint.c
-@@ -834,7 +834,10 @@ void f2fs_remove_ino_entry(struct f2fs_sb_info *sbi, nid_t ino, int type)
- 		__clear_ino_bitmap(sbi, ino, type);
- }
- 
--/* mode should be APPEND_INO, UPDATE_INO, TRANS_DIR_INO and XATTR_DIR_INO */
-+/*
-+ * mode should be APPEND_INO, UPDATE_INO, TRANS_DIR_INO, XATTR_DIR_INO or
-+ * TRUNC_NODE_INO
-+ */
- bool f2fs_exist_written_data(struct f2fs_sb_info *sbi, nid_t ino, int mode)
- {
- 	struct inode_management *im = &sbi->im[mode];
-diff --git a/fs/f2fs/f2fs.h b/fs/f2fs/f2fs.h
-index cd66ac626..e7e9d1933 100644
---- a/fs/f2fs/f2fs.h
-+++ b/fs/f2fs/f2fs.h
-@@ -399,6 +399,7 @@ enum {
- 	UPDATE_INO,		/* for update ino list */
- 	TRANS_DIR_INO,		/* for transactions dir ino list */
- 	XATTR_DIR_INO,		/* for xattr updated dir ino list */
-+	TRUNC_NODE_INO,		/* for ino list of truncated node blocks */
- 	MAX_INO_ENTRY,		/* max. list */
- };
- 
-@@ -1321,6 +1322,7 @@ enum cp_reason_type {
- 	CP_SPEC_LOG_NUM,
- 	CP_RECOVER_DIR,
- 	CP_XATTR_DIR,
-+	CP_TRUNC_NODE,
- };
- 
- enum iostat_type {
 diff --git a/fs/f2fs/file.c b/fs/f2fs/file.c
-index 52d645c3a..ff209e81c 100644
+index 52d645c3a..23a77ddf2 100644
 --- a/fs/f2fs/file.c
 +++ b/fs/f2fs/file.c
-@@ -369,6 +369,8 @@ static inline enum cp_reason_type need_do_checkpoint(struct inode *inode)
- 	else if (f2fs_exist_written_data(sbi, F2FS_I(inode)->i_pino,
- 							XATTR_DIR_INO))
- 		cp_reason = CP_XATTR_DIR;
-+	else if (f2fs_exist_written_data(sbi, inode->i_ino, TRUNC_NODE_INO))
-+		cp_reason = CP_TRUNC_NODE;
- 
- 	return cp_reason;
+@@ -1517,6 +1517,20 @@ static void f2fs_truncate_pagecache_range(struct inode *inode,
+ 	truncate_inode_pages_range(mapping, start, end - 1);
  }
-diff --git a/fs/f2fs/node.c b/fs/f2fs/node.c
-index 3ddf5d7ad..f1610758c 100644
---- a/fs/f2fs/node.c
-+++ b/fs/f2fs/node.c
-@@ -1016,6 +1016,16 @@ static int truncate_node(struct dnode_of_data *dn)
- 		f2fs_remove_orphan_inode(sbi, dn->nid);
- 		dec_valid_inode_count(sbi);
- 		f2fs_inode_synced(dn->inode);
-+	} else if (ni.blk_addr != NEW_ADDR &&
-+			dn->nid != F2FS_I(dn->inode)->i_xattr_nid) {
-+		/*
-+		 * Roll-forward recovery replays node blocks that were written.
-+		 * It cannot see that a node block which is on disk was removed,
-+		 * and would keep it with all the data blocks it points to.  Let
-+		 * the next fsync of this inode write a checkpoint.  The xattr
-+		 * node block is released by f2fs_recover_inline_xattr().
-+		 */
-+		f2fs_add_ino_entry(sbi, dn->inode->i_ino, TRUNC_NODE_INO);
- 	}
  
- 	f2fs_drop_cache_dirty(dn->node_entry);
-diff --git a/include/trace/events/f2fs.h b/include/trace/events/f2fs.h
-index df4cd346a..3f0e35dd8 100644
---- a/include/trace/events/f2fs.h
-+++ b/include/trace/events/f2fs.h
-@@ -143,7 +143,8 @@ TRACE_DEFINE_ENUM(CP_PHASE_FINISH_CHECKPOINT);
- 		{ CP_FASTBOOT_MODE,	"fastboot mode" },		\
- 		{ CP_SPEC_LOG_NUM,	"log type is 2" },		\
- 		{ CP_RECOVER_DIR,	"dir needs recovery" },		\
--		{ CP_XATTR_DIR,		"dir's xattr updated" })
-+		{ CP_XATTR_DIR,		"dir's xattr updated" },		\
-+		{ CP_TRUNC_NODE,	"node is truncated" })
++/*
++ * Zero the part of a block that a hole covers.  A block that lies entirely
++ * beyond i_size has no data to zero.  fill_zero() would reserve it, and
++ * roll-forward recovery would then extend i_size to cover it.
++ */
++static int punch_fill_zero(struct inode *inode, pgoff_t bidx,
++					loff_t start, loff_t len)
++{
++	if (F2FS_BLK_TO_BYTES(F2FS_I_SB(inode), bidx) >= i_size_read(inode))
++		return 0;
++
++	return fill_zero(inode, bidx, start, len);
++}
++
+ static int f2fs_punch_hole(struct inode *inode, loff_t offset, loff_t len)
+ {
+ 	struct f2fs_sb_info *sbi = F2FS_I_SB(inode);
+@@ -1539,19 +1553,19 @@ static int f2fs_punch_hole(struct inode *inode, loff_t offset, loff_t len)
+ 	off_end = (offset + len) & F2FS_BLKSIZE_MASK(sbi);
  
- #define show_shutdown_mode(type)					\
- 	__print_symbolic(type,						\
-
-base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
+ 	if (blk_start == blk_end) {
+-		ret = fill_zero(inode, blk_start, off_start,
++		ret = punch_fill_zero(inode, blk_start, off_start,
+ 						off_end - off_start);
+ 		if (ret)
+ 			return ret;
+ 	} else {
+ 		if (off_start) {
+-			ret = fill_zero(inode, blk_start++, off_start,
++			ret = punch_fill_zero(inode, blk_start++, off_start,
+ 						F2FS_BLKSIZE(sbi) - off_start);
+ 			if (ret)
+ 				return ret;
+ 		}
+ 		if (off_end) {
+-			ret = fill_zero(inode, blk_end, 0, off_end);
++			ret = punch_fill_zero(inode, blk_end, 0, off_end);
+ 			if (ret)
+ 				return ret;
+ 		}
 -- 
 2.43.0
 
