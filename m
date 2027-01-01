@@ -1,86 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=121.127.44.73
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798809159;
-	b=New5+IwEoJS7u47PGGprgH57A3sqMxkIPchFU1X0W2vUS8G/O7WBu1ZJ2aZnhq9RBjwk
-	 mb6/WXFjPDkgK+uYiP8bPytmE4A8WLHK9ZpEBRmg/1P3+VsnABwA4MD5+XXkQXTFwNwkk
-	 9W8E3EmIC7+PNz33sQVDYodEwDBD6upMJ6GTee49Ycuicrc38Fpk6Jrg73J5QG4lFOIZ6
-	 u52PrJV9j6BO6ayIlh17ocP6HZSBJKFO830bVPWGMZHkJNfCkWDJWim0X5zYvDdvWMQ7e
-	 mWSAV9fZkLFO9FV0VgQF7fZg8U0OOsVS1o7sLsQD49mUozWLkDbKuauy+K0C9VnbIoA==
+	t=1798809350;
+	b=LDHXAPnrRgI/dUuqTT3Pv5VXE+ytk66ja6j4HwqPEF6j+uFX4zP+aQW341u2XOnt36Uj
+	 f3LQp+0jW7q97770sYNOd+n9eoP7b6CFx1LjN6s8wST/vL6JokoD9yyHznjCDjzDH8+4w
+	 ICx2Y697WXcGhQPKnKgjkASOuw+w/0mTTWKPuIUzO0oBctbrhznXO4994mhCwDKM3upY3
+	 sWrK6ixOlMpe3nCv/toWdXI7iw+j1xtwFukqaWffzteebKFN98bVzA9qRtrCfJLHGkPwe
+	 QTqSNkDC45v5H2sSQyhe4ovBiYWWy4YdcokCefQ1bQUun0ST24BfkqDcNoCt0kWkTHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798809159;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:CFBL-Feedback-ID:
-	 CFBL-Address:X-Forward-Email-ID:X-Forward-Email-Sender:
-	 X-Forward-Email-Version:X-Forward-Email-Website:X-Complaints-To:
-	 X-Report-Abuse:X-Report-Abuse-To:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:User-Agent:MIME-Version:Content-Type;
-	bh=0eG1Tym6Ss9aIcLow/KCYLB0Gmef27B7SptfPwxu9F0=;
-	b=blAW6dDDiVCJHuskupGeDPYa9CDqSpe4Ogfw93RTxNyGn+RwuxBKWdIE+5TvRRpXDs29
-	 wQ/Uo3xIGJOTcvJ6L4oS/ssIq/wddx7SRRS8pJgCPsm/8QtaJamdl61X/BtPmUEvbTSq0
-	 5opaiyU8Wjoav4ystBqQDrruszqXd0DToESsyznXvGI1yNDD4OrdQpeTNyHaJl6dAPmc0
-	 SpvSNUnhXlTtV0rIXJBAjNiO6p5DPsbmY59A8VAssUV5cRgZIiLqpuL0hT6OB7O9FkzRm
-	 jdEKuQ/WPAJOA3JydAna0Xk37NaYiDo6ExyVixv9ocXrlD6RHeyT847MTlaXxuCYtcg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798809350;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=uoSFpNMAo4rVsNdQZQl3q3/d3qRcNqkwfHV1V2FzerM=;
+	b=oRgd59bT4ptO7OVFP/WEDm8AlAUtD7eyeZv45X7jexzEAEAUsVNsqQgLWQE2RQDFzPPw
+	 H4IdNKBOv2DBm06X5iMogpbDLQ1JkGKiE50cBRcWxaVVNUpoFVm2qK4Rncj6ocaqVcWZY
+	 haJaOQSJo6tTKPo0wHXkeNzrCtWWZgC6AROIFZq+uOMk/xZEI/nSNocmD6iMu5eFZ8lF1
+	 1lJ3wezCOEfBjgX2/28yfx4K+J/5FN5h5q48/7uKtBVwD1Vsqfzu3XRj3HTR8JIQrDNNX
+	 iZD/S4QZE3REwtb4mnIj+LjiNq1pIaIe0/zuKG5m6j7a8zhsrFMEML10FtUxNhxdiPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ovn.org;
-	spf=pass smtp.mailfrom=fe-bounces.ovn.org;
-	dkim=pass header.d=ovn.org header.i=@ovn.org header.a=rsa-sha256 header.s=fe-13eddc7e57 header.b=adTADxPN;
-	dkim=pass header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=IJBSc1Y9;
-	arc=none smtp.remote-ip=121.127.44.73
-Received: from smtp.forwardemail.net (smtp.forwardemail.net [121.127.44.73])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=UGBgsqrW;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3338606A31F
-	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 13:12:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3338606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ovn.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fe-bounces.ovn.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91EDB606A31F;
+	Fri,  1 Jan 2027 13:15:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91EDB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ovn.org header.i=@ovn.org header.a=rsa-sha256 header.s=fe-13eddc7e57 header.b=adTADxPN;
-	dkim=pass (1024-bit key) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=IJBSc1Y9
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ovn.org;
- h=Content-Type: MIME-Version: Message-ID: Date: References: In-Reply-To:
- Subject: Cc: To: From: CFBL-Address: CFBL-Feedback-ID; q=dns/txt;
- s=fe-13eddc7e57; t=1798809152;
- bh=0eG1Tym6Ss9aIcLow/KCYLB0Gmef27B7SptfPwxu9F0=;
- b=adTADxPNK0mXj3VyGH4nJk16dH0REsrueA+34DkymeNKiDpI+UMUDV0vPqfL1J7YL8Gh107zJ
- dZlzs7vOA/kS6C3p2cz/19CLfxUQBJRhWEpxabZB1u5bcneZc/J0Qx1wUEHc1Zxjr/BGi+bepos
- R7fFm9Xofa1pzIilgZjNRSI=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
- h=Content-Type: MIME-Version: Message-ID: Date: References: In-Reply-To:
- Subject: Cc: To: From: CFBL-Address: CFBL-Feedback-ID; q=dns/txt;
- s=default; t=1798809152; bh=0eG1Tym6Ss9aIcLow/KCYLB0Gmef27B7SptfPwxu9F0=;
- b=IJBSc1Y97DC6VQpC7VcJk+sDYWDc7bzbDS0YKnNobWv/fBmkkDdfQ22b46Kv1bh2b+8nii68G
- mnHVOVFd+H1NQ2kbnPdQ5i9syfPkU/Lr1A/58i13tbPi0t0ecq0pU5+AorNTshsi6CnKDY64eNi
- 7koMu0eHq1l6vT/+n0mdJ/I=
-CFBL-Feedback-ID: 6b37a63e019bc222bbba2eb8:98bca78572e1019b42535df8bf992ed6
-CFBL-Address: abuse@forwardemail.net; report=arf
-X-Forward-Email-ID: 6b37a63e019bc222bbba2eb8
-X-Forward-Email-Sender: rfc822; aconole@ovn.org, smtp.forwardemail.net,
- 121.127.44.73
-X-Forward-Email-Version: 2.20.0
-X-Forward-Email-Website: https://forwardemail.net
-X-Complaints-To: abuse@forwardemail.net
-X-Report-Abuse: abuse@forwardemail.net
-X-Report-Abuse-To: abuse@forwardemail.net
-From: Aaron Conole <aconole@ovn.org>
-To: Ilya Maximets via dev <ovs-dev@openvswitch.org>
-Cc: Haocheng Yu <l1za0.sec@gmail.com>,  Aaron Conole <aconole@redhat.com>,
-  Ilya Maximets <i.maximets@ovn.org>,  Eelco Chaudron
- <echaudro@redhat.com>,  "David S . Miller" <davem@davemloft.net>,  Eric
- Dumazet <edumazet@kernel.org>,  Jakub Kicinski <kuba@kernel.org>,  Paolo
- Abeni <pabeni@redhat.com>,  Simon Horman <horms@kernel.org>,
-  netdev@vger.kernel.org,  dev@openvswitch.org,
-  linux-kernel@vger.kernel.org,  Yihe Zhang <l1zao@zju.edu.cn>,
-  stable@vger.kernel.org
-Subject: Re: [ovs-dev] [PATCH v3] net: openvswitch: only use ND keys for
- zero ICMPv6 code
-In-Reply-To: <3c376e15-c82c-4274-9851-4c8c66134155@ovn.org> (Ilya Maximets via
-	dev's message of "Wed, 30 Dec 2026 16:39:26 +0100")
-References: <20261230125144.4078193-1-l1za0.sec@gmail.com>
-	<3c376e15-c82c-4274-9851-4c8c66134155@ovn.org>
-Date: Fri, 01 Jan 2027 08:12:29 -0500
-Message-ID: <87jykogts2.fsf@bytheb.org>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=UGBgsqrW
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 701B0H7g3652462;
+	Fri, 1 Jan 2027 13:15:33 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=pp1; bh=uoSFpNMAo4rVsNdQZ
+	Ql3q3/d3qRcNqkwfHV1V2FzerM=; b=UGBgsqrWW7ioz95cPEyi4RBjGR3ojGWVo
+	mq6SmNkxyokP80ox21UhVzFehZF6Tlzqt8hjdedWH4O3uFCQVZIHp8aZc7EUAiSe
+	ayHtDrPr2VTqxpB3sU05FGfyGXugZ+Elc6eZPPYAu68U8TsenPq/U50hNtS31NII
+	PzO1ttz2+uZKkQkhvDLqTomk4kcSC5zb3LftChw+JcGaBbBMxm1/8Ut+acF1NynP
+	Dje7n7p6ny7mVjwV276YrelnO/pDGHASjRtyPe9HWa6PHIXBXp9Pu69Qmi+N89m9
+	vDTjDVGtAjSPWQX6OiJnQ866LwoqUV0YSQE+grsVe+3LW8ldcTs4g==
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jt5a4naa5-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 01 Jan 2027 13:15:33 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 701AvPPS2491527;
+	Fri, 1 Jan 2027 13:15:32 GMT
+Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jw595evqf-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Fri, 01 Jan 2027 13:15:32 +0000 (GMT)
+Received: from smtpav01.wdc07v.mail.ibm.com (smtpav01.wdc07v.mail.ibm.com [10.39.53.228])
+	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 701DFU7t65995084
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 1 Jan 2027 13:15:30 GMT
+Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id C0A025808D;
+	Fri,  1 Jan 2027 13:15:30 +0000 (GMT)
+Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id ABBE05808C;
+	Fri,  1 Jan 2027 13:15:25 +0000 (GMT)
+Received: from li-fbf77acc-29ba-11b2-a85c-e8e934f50a46.damusercontent.com (unknown [9.39.27.61])
+	by smtpav01.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Fri,  1 Jan 2027 13:15:25 +0000 (GMT)
+From: Gautam Menghani <gautam@linux.ibm.com>
+To: maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com,
+        chleroy@kernel.org, ritesh.list@gmail.com, atrajeev@linux.ibm.com,
+        amachhiw@linux.ibm.com, sshegde@linux.ibm.com
+Cc: linuxppc-dev@lists.ozlabs.org, kvm@vger.kernel.org,
+        linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: [PATCH v4 1/4] Revert "powerpc/perf: Add per-task/process monitoring to vpa_pmu driver"
+Date: Fri,  1 Jan 2027 18:44:59 +0530
+Message-ID: <20270101131508.215467-2-gautam@linux.ibm.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20270101131508.215467-1-gautam@linux.ibm.com>
+References: <20270101131508.215467-1-gautam@linux.ibm.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -90,141 +94,162 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjcwMTAxMDA1MSBTYWx0ZWRfXzupz7GpNn7ge
+ qjKScDMh9YFaEAuBeNAY0kGvllJCNXbE7tg3eKfb/bgny2I2d1SlDNgZq1vTabknjpNrQ5bhSal
+ 7P3Bw1YCqTZ2lrz9RQoRiozaXqHY+VMZi9XI1Mj8f4R7yOZ55LMHUJmqEVODdRxKCyoFWD8YqUB
+ IymH1eM5aCuCUZhBy4oYKGbdAy6VTa8tqCyq3pO8fClJddVCV5klWDBHuDPQ5nn5yPqkroS89yF
+ Xn2T9Gi8PbbuAtvlDK7thNpYY89hqWXTRaqmadsZ/x2gXRKm87EX4bihZkvCp8IFa5NVhiPuHF7
+ VNXfIzC9blBcBNUXkTfUKcP5pRL2Atetn53uhW2DPIX6SS/PE4+SZQTcG/SSWWMBaSbPDJCGGNA
+ 0qzHg7wYEdDAkATZv2BC+wCQ+jcoURH+8vhS0KkYOVjHj1aQ5JRYRI7vnSVQbvxhJX+3n0KELfi
+ 04keUy4++VFm3jt0DzA==
+X-Proofpoint-GUID: hw5F0nKsOkrDiV0TygBEQE7oDcdyNAME
+X-Authority-Analysis: v=2.4 cv=epNKXYpX c=1 sm=1 tr=0 ts=6b37a6f5 cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+ a=YY_-XKmoFe4A:10 a=6gVrcd9FczAA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VwQbUJbxAAAA:8
+ a=VnNF1IyMAAAA:8 a=TkzngpjIQldC6vJonygA:9 a=NWVoK91CQySWRX1oVYDe:22
+X-Proofpoint-ORIG-GUID: THPpu1X2xOLHDgoUmKcsTjzfq8lMdEJg
+X-Proofpoint-Spam-Info: AW1haW4tMjcwMTAxMDA1MSBTYWx0ZWRfX/t2EBueTlJt1
+ gorPnmYUMRpc/4thpMncj+Nx377AkY7rEEuIKyn7SqIk8XqGuWHlS6TfrpUEJxLKYV3P68aUNXq
+ 9GhnPUDMuUJBn8ECcKa/s6NUpzgfCCU=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2027-01-01_03,2026-12-30_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 lowpriorityscore=0 phishscore=0 suspectscore=0 bulkscore=0
+ impostorscore=0 clxscore=1015 adultscore=0 priorityscore=1501 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2701010051
 
-Ilya Maximets via dev <ovs-dev@openvswitch.org> writes:
+This reverts commit f26f9933e3e31b2117b804b6b8932388db88a131.
 
-> On 12/30/26 1:51 PM, Haocheng Yu wrote:
->> parse_icmpv6() initializes the neighbor discovery fields only for ICMPv6
->> Neighbor Solicitation and Advertisement messages with code zero.  The
->> netlink serializer and the flow match validator both test only the
->> message type.
->> 
->> Consequently, __ovs_nla_put_key() copies ipv6.nd for a nonzero-code NS/NA
->> message even though those fields were never initialized.  At the same
->> time, match_validate() requires OVS_KEY_ATTR_ND for such a key, allows an
->> ND mask even if the code is wildcarded, and excludes the overlapping
->> CT_ORIG_TUPLE_IPV6 mask, although conntrack fills that tuple for these
->> non-ND messages.
->> 
->> Use sw_flow_key_is_nd() in both the serializer and match_validate().
->> Only allow an ND mask when both the type and code are matched exactly.
->> This keeps ND key and mask handling consistent with key extraction and
->> conntrack, and restores round-tripping of keys and masks for NS/NA
->> messages with a nonzero code.
->> 
->> Also zero-initialize the packet key in ovs_vport_receive().  Otherwise
->> the uninitialized ipv6.nd/ct_orig union can still be consumed by a masked
->> lookup even when it is no longer serialized.
->> 
->> The issue was found by a static-analysis tool using LLM-based analysis
->> and was reproduced at runtime.
->> 
->> Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
->> Fixes: 7c988176b6c1 ("net: openvswitch: fix overwriting ct original tuple for ICMPv6")
->> Cc: stable@vger.kernel.org
->> Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
->> ---
->> v3:
->> - Use sw_flow_key_is_nd() in match_validate() as well.  Allow an ND mask
->>   only when both the type and the code are matched exactly.
->> - Zero-initialize the packet key in ovs_vport_receive() so uninitialized
->>   union bytes cannot be consumed by a masked lookup.
->> - Add runtime checks for flow installation, lookup and deletion, rejection
->>   of invalid ND keys and masks, and CT original tuple masks.
->> 
->> Testing:
->> Built with GCC on Linux 7.4.0-rc7 at base commit
->> 9e74372f2d5d53703018ea93805f0f3315399193, with CONFIG_OPENVSWITCH=y,
->> CONFIG_INET6_AH disabled and CONFIG_INIT_STACK_NONE=y.
->> 
->> The earlier QEMU reproducer still shows the nonzero-code upcall without
->> OVS_KEY_ATTR_ND.  A second raw-netlink test exercises OVS_FLOW_CMD_NEW,
->> GET and DEL without a UFID.  It verifies that a type 135/code 1 flow can
->> be installed, looked up and deleted without ND; that a type 135/code 1
->> key with an ND attribute or an ND mask with a wildcarded code is rejected;
->> that a code 0 NS with ND still works; and that a nonzero-code key can use
->> a CT_ORIG_TUPLE_IPV6 mask.  All 12 checks passed in three fresh QEMU
->> boots with the v3 kernel.  The same test against v2 fails the nonzero-code
->> flow installation and CT original tuple cases, and still accepts an ND
->> mask with a wildcarded code.
->> 
->> No sanitizer build was used.  The zero-initialization fix was verified by
->> compiling the modified path and by code inspection; the runtime checks
->> above cover the observable key and mask validation behavior.
->> 
->>  net/openvswitch/flow_netlink.c | 11 +++++------
->>  net/openvswitch/vport.c        |  2 +-
->>  2 files changed, 6 insertions(+), 7 deletions(-)
->> 
->> diff --git a/net/openvswitch/flow_netlink.c b/net/openvswitch/flow_netlink.c
->> index de0053f70..d68d57b88 100644
->> --- a/net/openvswitch/flow_netlink.c
->> +++ b/net/openvswitch/flow_netlink.c
->> @@ -271,9 +271,7 @@ static bool match_validate(const struct sw_flow_match *match,
->>  				if (match->mask && (match->mask->key.ip.proto == 0xff))
->>  					mask_allowed |= 1 << OVS_KEY_ATTR_ICMPV6;
->>  
->> -				if (match->key->tp.src ==
->> -						htons(NDISC_NEIGHBOUR_SOLICITATION) ||
->> -				    match->key->tp.src == htons(NDISC_NEIGHBOUR_ADVERTISEMENT)) {
->> +				if (sw_flow_key_is_nd(match->key)) {
->>  					key_expected |= 1 << OVS_KEY_ATTR_ND;
->>  					/* Original direction conntrack tuple
->>  					 * uses the same space as the ND fields
->> @@ -281,7 +279,9 @@ static bool match_validate(const struct sw_flow_match *match,
->>  					 * at the same time.
->>  					 */
->>  					mask_allowed &= ~(1ULL << OVS_KEY_ATTR_CT_ORIG_TUPLE_IPV6);
->> -					if (match->mask && (match->mask->key.tp.src == htons(0xff)))
->> +					if (match->mask &&
->> +					    match->mask->key.tp.src == htons(0xff) &&
->> +					    match->mask->key.tp.dst == htons(0xff))
->>  						mask_allowed |= 1 << OVS_KEY_ATTR_ND;
->>  				}
->>  			}
->> @@ -2207,8 +2207,7 @@ static int __ovs_nla_put_key(const struct sw_flow_key *swkey,
->>  			icmpv6_key->icmpv6_type = ntohs(output->tp.src);
->>  			icmpv6_key->icmpv6_code = ntohs(output->tp.dst);
->>  
->> -			if (swkey->tp.src == htons(NDISC_NEIGHBOUR_SOLICITATION) ||
->> -			    swkey->tp.src == htons(NDISC_NEIGHBOUR_ADVERTISEMENT)) {
->> +			if (sw_flow_key_is_nd(swkey)) {
->>  				struct ovs_key_nd *nd_key;
->>  
->>  				nla = nla_reserve(skb, OVS_KEY_ATTR_ND, sizeof(*nd_key));
->> diff --git a/net/openvswitch/vport.c b/net/openvswitch/vport.c
->> index 083f7a8d9..a10944533 100644
->> --- a/net/openvswitch/vport.c
->> +++ b/net/openvswitch/vport.c
->> @@ -422,7 +422,7 @@ u32 ovs_vport_find_upcall_portid(const struct vport *vport,
->>  int ovs_vport_receive(struct vport *vport, struct sk_buff *skb,
->>  		      const struct ip_tunnel_info *tun_info)
->>  {
->> -	struct sw_flow_key key;
->> +	struct sw_flow_key key = {};
->
-> This is a performance critical path called per packet and the key is
-> a very big structure, expensive to clear.  It's not cleared on purpose
-> and we must not do that unless absolutely necessary.  And if it is
-> necessary then we'll need some performance numbers in the commit message
-> to assess the impact.  As it is it's a NACK from me for this part.
+The local_paca holds a pointer to the vCPU currently running on the given
+host CPU. When the vpa-pmu driver tries to get the vCPU pointer from
+local_paca, it either receives NULL or the pointer to the vCPU which was
+running on that host CPU previously. This is because the vCPU pointer in
+PACA is updated by kvmhv_run_single_vcpu(), which runs after
+vpa_pmu_add(). Also, on vCPU exit, the vCPU pointer in PACA is never
+cleared. This results in incorrect numbers being reported by the vpa-pmu
+driver.
 
-I do agree that we shouldn't willy-nilly add this initializer.  Just an
-FYI, we could probably just do what other parts of the kernel do and
-rely on the config behavior to zero the stack (which is why on distros
-like RH, Debian, etc, this doesn't leak uninitialized bytes).
+Fix the problem by avoiding the use of vCPU pointer in PACA altogether.
+When a vCPU is scheduled in and out on a host vCPU, vpa_pmu_add() and
+vpa_pmu_del() can already calculate the correct latency values in
+event->count. Drop the usage of the vCPU pointer in PACA and just rely
+on the VPA counter values.
 
-> For the rest of the patch, it changes the user API and needs some deeper
-> look.  IIRC, ovs-vswitchd should not add ND keys when code and the type
-> are not exact matched, but I need to check.  I'll get to that next week.
+Fixes: f26f9933e3e3 ("powerpc/perf: Add per-task/process monitoring to vpa_pmu driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Gautam Menghani <gautam@linux.ibm.com>
+---
+ arch/powerpc/include/asm/kvm_book3s_64.h |  3 --
+ arch/powerpc/kvm/book3s_hv.c             | 45 ------------------------
+ arch/powerpc/perf/vpa-pmu.c              | 15 ++------
+ 3 files changed, 3 insertions(+), 60 deletions(-)
 
-I thought I tested the earlier version with ovs-vswitchd, but I would be
-good to get your verification.  Regardless, ovs-vswitchd may not be the
-only user of the openvswitch module.  It seems LLMs really like it too.
+diff --git a/arch/powerpc/include/asm/kvm_book3s_64.h b/arch/powerpc/include/asm/kvm_book3s_64.h
+index b936e174eefd..f620e3126d68 100644
+--- a/arch/powerpc/include/asm/kvm_book3s_64.h
++++ b/arch/powerpc/include/asm/kvm_book3s_64.h
+@@ -691,9 +691,6 @@ void kvmhv_set_l2_counters_status(int cpu, bool status);
+ u64 kvmhv_get_l1_to_l2_cs_time(void);
+ u64 kvmhv_get_l2_to_l1_cs_time(void);
+ u64 kvmhv_get_l2_runtime_agg(void);
+-u64 kvmhv_get_l1_to_l2_cs_time_vcpu(void);
+-u64 kvmhv_get_l2_to_l1_cs_time_vcpu(void);
+-u64 kvmhv_get_l2_runtime_agg_vcpu(void);
+ 
+ #endif /* CONFIG_KVM_BOOK3S_HV_POSSIBLE */
+ 
+diff --git a/arch/powerpc/kvm/book3s_hv.c b/arch/powerpc/kvm/book3s_hv.c
+index 89a1e0cd35af..681f0e43b17f 100644
+--- a/arch/powerpc/kvm/book3s_hv.c
++++ b/arch/powerpc/kvm/book3s_hv.c
+@@ -4219,51 +4219,6 @@ u64 kvmhv_get_l2_runtime_agg(void)
+ }
+ EXPORT_SYMBOL(kvmhv_get_l2_runtime_agg);
+ 
+-u64 kvmhv_get_l1_to_l2_cs_time_vcpu(void)
+-{
+-	struct kvm_vcpu *vcpu;
+-	struct kvm_vcpu_arch *arch;
+-
+-	vcpu = local_paca->kvm_hstate.kvm_vcpu;
+-	if (vcpu) {
+-		arch = &vcpu->arch;
+-		return arch->l1_to_l2_cs;
+-	} else {
+-		return 0;
+-	}
+-}
+-EXPORT_SYMBOL(kvmhv_get_l1_to_l2_cs_time_vcpu);
+-
+-u64 kvmhv_get_l2_to_l1_cs_time_vcpu(void)
+-{
+-	struct kvm_vcpu *vcpu;
+-	struct kvm_vcpu_arch *arch;
+-
+-	vcpu = local_paca->kvm_hstate.kvm_vcpu;
+-	if (vcpu) {
+-		arch = &vcpu->arch;
+-		return arch->l2_to_l1_cs;
+-	} else {
+-		return 0;
+-	}
+-}
+-EXPORT_SYMBOL(kvmhv_get_l2_to_l1_cs_time_vcpu);
+-
+-u64 kvmhv_get_l2_runtime_agg_vcpu(void)
+-{
+-	struct kvm_vcpu *vcpu;
+-	struct kvm_vcpu_arch *arch;
+-
+-	vcpu = local_paca->kvm_hstate.kvm_vcpu;
+-	if (vcpu) {
+-		arch = &vcpu->arch;
+-		return arch->l2_runtime_agg;
+-	} else {
+-		return 0;
+-	}
+-}
+-EXPORT_SYMBOL(kvmhv_get_l2_runtime_agg_vcpu);
+-
+ #else
+ int kvmhv_get_l2_counters_status(void)
+ {
+diff --git a/arch/powerpc/perf/vpa-pmu.c b/arch/powerpc/perf/vpa-pmu.c
+index bff4cfab7b94..01d9196fcb0f 100644
+--- a/arch/powerpc/perf/vpa-pmu.c
++++ b/arch/powerpc/perf/vpa-pmu.c
+@@ -98,22 +98,13 @@ static unsigned long get_counter_data(struct perf_event *event)
+ 
+ 	switch (config) {
+ 	case L1_TO_L2_CS_LAT:
+-		if (event->attach_state & PERF_ATTACH_TASK)
+-			data = kvmhv_get_l1_to_l2_cs_time_vcpu();
+-		else
+-			data = kvmhv_get_l1_to_l2_cs_time();
++		data = kvmhv_get_l1_to_l2_cs_time();
+ 		break;
+ 	case L2_TO_L1_CS_LAT:
+-		if (event->attach_state & PERF_ATTACH_TASK)
+-			data = kvmhv_get_l2_to_l1_cs_time_vcpu();
+-		else
+-			data = kvmhv_get_l2_to_l1_cs_time();
++		data = kvmhv_get_l2_to_l1_cs_time();
+ 		break;
+ 	case L2_RUNTIME_AGG:
+-		if (event->attach_state & PERF_ATTACH_TASK)
+-			data = kvmhv_get_l2_runtime_agg_vcpu();
+-		else
+-			data = kvmhv_get_l2_runtime_agg();
++		data = kvmhv_get_l2_runtime_agg();
+ 		break;
+ 	default:
+ 		data = 0;
+-- 
+2.56.0
 
-> Best regards, Ilya Maximets.
-> _______________________________________________
-> dev mailing list
-> dev@openvswitch.org
-> https://mail.openvswitch.org/mailman/listinfo/ovs-dev
