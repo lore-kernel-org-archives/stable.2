@@ -1,78 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798832390;
-	b=lzDQwMEWVJ6fGVJkbmkvWCHmPmUn8gEr0Fkov3staln5lB3p7CNjiF0ublkM3d+y2RQP
-	 p2JmvYlGjaMj+kWEoW7xnCJgUUxW4+4sYFpska+3MvMqoFnHOa3i0sVvS0ojRmPlTQbun
-	 lsG70ZZheTSqWPFHIci86osJVTgfI4xVBoCDDfgnD+ni5VbYo3S2Z+wHd+Txvqb30hdJy
-	 fZ1JP8WtJU8V7z7wtexbzUYOj2W/D7+z8EG4063uK6e3rQ4DQsBXrxT6EbVPc5lTftILD
-	 qMFWx2ch+7vfO2sI55oZ8a1H532LAsWr0cKsJj/dUeCsPyBZppFrU1E/YUqdncr1g7w==
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.222.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1798833456;
+	b=5cF5NvSOuMTAaHODYvKYDX2Wav4kSzP8BTrIOjEHUcOrhSTuZCIgK9CBh1xEiv8gG+/N
+	 SCaRuDMpZ3PhLnY0TdRsy+cALyxlnCFXj4/I+YBrM4gA5U0FYOO5rYAMQh6B8EzD+dCPV
+	 0+DGSrr52Uad2fCTdwZIMs2koR1aTpdKAXA1fudKRCzf8nY1+uKT1Azx7N2S+VzbCCJPz
+	 i2I0b9Q06FdSdt0UTvQx81vjPkXEeZ3LIng63GFV41hXZMQB2zQZgICSB3bQatN9xA2ox
+	 e+92a93SRFLMotDPCec2Uh66LEBE+i1GTXDiJV2vCqOQ2mrRWJ0jkG87p06ZzgaIbJg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798832390;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=NwR5DHmFi0Ow1cshaicOULyYtAt6kXD3DmXCO/l38Nk=;
-	b=bZoGyns84lHMwB6/7kmU3pQieL/S7ISz5k/gU/pFrSe1BPL58V/zC4uYDu0+zl7XaVMN
-	 Y4O5J8AlMw7so2CcwNFQlEU6gixcyU7tAtE8tHp8E/Fo77u4hnAXez0B4xfYGZI4X3Qgf
-	 a7jf8oCkGE/Di1vu2KNc9mRbT4657cbGL/cCX6fugJZXCuSBTgd7sPUhFTp3eL6zBbcMA
-	 iB4VJSDnH+gCFP6ZO4N/GcMCbnfx1vpURdtc8Dp9sSJHBYa9GLZtOhb99QEm3y1rzXUuD
-	 WWlaGLrgd0vCN7CSkCpoksIxaRVqduM7EoUZlDs74XSSjJcIZozIVx1LNsuvVmC+BxQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798833456;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=SYk9FwOAUvkx3smZt9Kb7EIj9Gj9UCbcjxJcs/C31Xo=;
+	b=3P46XYdP34YlFdgi3f3McmEdGaLykj+kJy3NWeIm85BHsOpLdbzF3W08Jgp7nDed2l4S
+	 Eeb0YP/lpXkGw4FuatbEJ8wBdqzKT05l/wRrNFDFZ2XOGHWXHo9EQM+ikKU9ysZF+5Dq5
+	 Ap7eruhdWUtOBgbZ/9Z/BfJZW6dTfKnV8s9KrcyeysY7nQm+lFsvymgYtIe+5Us+Pa+gS
+	 c9ABtZwSIil+NFl0XRKmUt4W17l/j4DSuj6Kwgb4YTlZ7Ty62l2XnyWmTLHQTkeMhtW09
+	 c91MJwIqfQ3eiTeRRULciG0wSnI8ia70EffyWF5OBgHNRQziRkoceNBoEdjsPfHI3vg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="VVE/SBjK";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34D87606A31F;
-	Fri,  1 Jan 2027 19:39:50 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VVE/SBjK
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798832390;
-	b=M2v+T1dYf8VlVeG+FBqOic0Bs9CGZIIT7rl4kMxyHSjH/nL80shVX2ij3SJVZ9BeoXjI
-	 hHkNbr1Iuavei0qYnwMPfVumcvxS+G2PjW73KWzWbf6QYLv+u2HYQjvs1u5a+UyY3mvOG
-	 e5qMEBhhwAyZ8BwhY0pHrzeQvAAv1Hr/vJ2vPcVik+pWJgLRiKVYvx5aW2ct4d5vf3yC7
-	 j9lIdXDTsswmrKyE/NuECV6r0WwJbPFZNo11oRDBMLv4seeiPHHDdMvTOzr8gE9ZdKI1L
-	 tLRcxlwNH5MucnsbpC7sMJyjnB7BykRAMWVd036+615seXX2xL7kpBP8C54oMv9ACUQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798832390;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=NwR5DHmFi0Ow1cshaicOULyYtAt6kXD3DmXCO/l38Nk=;
-	b=1G7nsQJdNcGcf05MLTWNBnGLg+oGemjEDLWk68wYDWX1cauWXyOASint6GTP1vQ8xQrm
-	 WEeEBQcNb6EuA8Jj30HA2AVuLK+Dd61pvq9uBOUtWB7yDR47wnhoG2g4xop9KDfALC5X5
-	 0uuQZn67iRBcpGIb/EfDoi7gZ0FS2Oor9z6u/f20wNn/dwI3dBT3oES8fiwLxpxn2ITsV
-	 rJpteEYgaJyhJvJ8tdtw31vrJXacnNHDkoNLp9YXPMhFZRy7oLsTQABnGfF/0G3YuxzuZ
-	 GPzMY4P7bNyXchspxIrQei4UNL/qzll7tabWHomo8IxXJLp011xdPSXJSPqQioWacFQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=anyfinetworks.com;
+	spf=pass smtp.mailfrom=anyfinetworks.com;
+	dkim=pass header.d=anyfinetworks.com header.i=@anyfinetworks.com header.a=rsa-sha256 header.s=google header.b=ENi8NKbZ;
+	arc=fail smtp.remote-ip=209.85.222.51
+Received: from mail-ua1-f51.google.com (mail-ua1-f51.google.com [209.85.222.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 883FB1F000C4;
-	Fri,  1 Jan 2027 19:39:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798832390;
-	bh=NwR5DHmFi0Ow1cshaicOULyYtAt6kXD3DmXCO/l38Nk=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=VVE/SBjK8Xk405/N7X/ANGpBCPvXo1J6rDUwdVfxMAPAqreKrMzjEESfNtlBpB8bC
-	 SyrrcdLUA6fU1a/EDa+RWsh+GjFtz+xuUJ8U+qF7fvDlPDzwonWIRzENvoSz9LsJ/e
-	 FNcBlKDqSt7UpI0VhwCUcTb+BAsnb8k4s1VnS/EBHxhyA0FxzpvQolktUp4LFn3WTj
-	 ciatry0O07GvoiX5kRq2Z2nSiXujKmx/4n9pQjoCKgqUBZtgRI1HIq0bdvljzgO02W
-	 FpP3ZCM7tfgN1PnACGlY2mVJxT32C/hk4e+BauGwdEe57kZKMrDGIQzafQvVW2eI25
-	 mL7u26xwDKh0g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 13008551B1;
-	Fri,  1 Jan 2027 19:39:49 +0000 (UTC)
-From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
-Date: Fri, 01 Jan 2027 19:39:37 +0000
-Subject: [PATCH 1/2] NFSv4: Give TLS mounts their own lease
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D63BD606A684
+	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 19:57:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D63BD606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=anyfinetworks.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=anyfinetworks.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=anyfinetworks.com header.i=@anyfinetworks.com header.a=rsa-sha256 header.s=google header.b=ENi8NKbZ
+Received: by mail-ua1-f51.google.com with SMTP id a1e0cc1a2514c-9a39eaa5751so3974073241.0
+        for <stable@vger.kernel.org>; Fri, 01 Jan 2027 11:57:35 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798833455; cv=none;
+        d=google.com; s=arc-20260327;
+        b=k1H8dvKZaQ39WIQFVLNgJSWFnvINtbi20PpxRmg2XqPRZPkrw88xcsboic8t+ot2O2
+         e7tba6nQSI9V5PyDLzR5xQHb7v7Njm37a/arERNkNYybci0fNJ1v0DQxdfvBEGMpMJk3
+         iMz/Y23q8FMalXT4TCX8lDopr8J43I7Dn1JxL6MWsw04Yy2FUMH2OmvMZCrnrvUEbNC8
+         nl1egFKyb0Ullephp3sTt1gLMS/M7uyWdRJ+eY0xY3kI3xvyAGrAUhA0fy75tM8gPMt/
+         O7xm1W4Y4nxmzu0dO319vmaCrUMgJXCyueQHEf+WLF8HI54d2sqNfULqobYYvQyLbT/g
+         mAuQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=SYk9FwOAUvkx3smZt9Kb7EIj9Gj9UCbcjxJcs/C31Xo=;
+        fh=0y/qSpKHmTTUJ/gH9sL6oP5j6jLmWAt9sO1aVPPHSB8=;
+        b=LcAqT4LuZTQOXhgrIRTQ1yzQACkVF2Oxe3dZvVAsZ0H52z7/BfgGdzmf+C4WNCmY4V
+         UDsomyf8LMtViTLDtpqxSvYz4R/MDTc9u0TbvRA0ATreJ3jo0b4HBPJKuzqtdAV98SjT
+         NLtmW1nQ7vDexTJThDSygXBu+bxtd4WQzZ9k+9Z3z+3j4OfJ5vCMAlgFRsFIHt0mphxR
+         AMWxc5C4wZibLAjFJ5aeQeFBmmAJF7n3hEtkRk1qW7vbcPiwxstkMevJZXVHO3U4cDFB
+         Z1B7ozpWOZ5U5NN2/qEgUX/wfmdfAZwdwPDn+GvlGxJXW3nJJnink2F/eM33tRiEWiqg
+         nwDA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=anyfinetworks.com; s=google; t=1798833455; x=1799438255; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=SYk9FwOAUvkx3smZt9Kb7EIj9Gj9UCbcjxJcs/C31Xo=;
+        b=ENi8NKbZEEVYXNRx1Dq9bHZLr8SL/WRqpStMsPYvlNsUhf/OfvQHo2lLrqfnkmi+mv
+         obhjzjhUXQi1S8Terl1NDr47PisKBW6k97fblej+zXJP9VjOUDxjXv17LyU5aZr5SEO6
+         kbQ+U7k4X9dbhfAn4MQYKL6fSpN1QS88g5ADgJYtKqFTK30TH8/3c0VvR/M5uYMfRQun
+         vnVBkqW2xEcBxoqqADI0+52wBi0d7mm9H1kLvDq/YkPb8u0pTsZvkrt6GkTjGOzagoPO
+         EwYGaZjlE8ppIShhhHdZ/RJXMj2jVODa6jUIqy8Lehqn4m/ZVHaRW2ixsWFx6YkP9FMv
+         h/Ww==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798833455; x=1799438255;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=SYk9FwOAUvkx3smZt9Kb7EIj9Gj9UCbcjxJcs/C31Xo=;
+        b=1EWF0J+27G3FztdGqJXbfXz3O9LMszl+DgFvWhDoOb2FB1a/L4PiAluPD+lPjVzLzP
+         JYR+GYZrB0ZcurLf1kMxMlGXkOJVKEuUVlhybDYkKVhM5R/nT0sXr8FQ7jDymmJI6Shq
+         3mq//vUQmUuZaM4Yg7yDrrb96JpOkk3GPtb8Nf5rEuP8kp0cgntNHqdGPYgFu1kAO3sL
+         75ZccVDpRZJaET34t58qC+w6WOmntRe8VuKWJ57iCmQYAmLtGTPgrUMjV+5VYTZbM9Cx
+         XLMpT/hUD+a2pdOt9ZMJh0b+mXaQqi5jsIn33niEqVWba8ZzuDImu/T8I9vA729OJnY4
+         0rQg==
+X-Forwarded-Encrypted: i=1; AL+hErFAfK7vtFuddFm7WVF1mYA1X3unvtx5hbbP48022ICQoja99t2UFyM5Y+YIMjOK8/xMmxozU4c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHCwN7ntfoOVIWtCMJ+N5vABd6uRUrWk5t/sdg3k7hjphRdhiwD
+	9+BX+wl2RaO3nDOis3EOgi77MYXeeIMuy6e5vBR2v1ZwENshXTZRjq7VaLl1TJklDxy5b9c9/dx
+	SHsnevEAS910nGMhIMeyz6nLG0iQyFsVZGSSQ2Eu2cQ==
+X-Gm-Gg: AZFdTZfCaw15dbebQNAJY5n6/3OKZE3CMnYE2Bd439Edtr6dG+U5bwNcssjfOmNkCK5
+	Cq/ryGJ8rG+iJdgcPOKVd331kJf42N+54YtzQdVflwIWzLjbRjtchdR9U3oemvidFPaukY4EnSx
+	SPMuiF9dZvGqO9tc1NMqsTmYPTJk52k5q7SQZ+8xnMZirQMTXu7gjF9d2IoIuPU1fLyvGwmM5Km
+	3H9Pip98szIMBccaipnByh8y1x/31gsBjHf2GIGKyTDzujC/hywZkmmnhVZwevYgB3pFKy1LCZ0
+	YsrIg44QWmtrg2VmASHkz6Zc1USIaX0gUQ3uvev+DKzW7LqcYkiqtsbHhekrgmVigL1V2RxTgax
+	rT2emwJBjI0UiG+DsznZlNRwkjwmqR3muYM4VKjvsk6G6107Khov6Zii4wA==
+X-Received: by 2002:a05:6102:3f55:b0:7dd:b2b7:3c2 with SMTP id
+ ada2fe7eead31-7ddbfca2793mr10737876137.0.1798833454727; Fri, 01 Jan 2027
+ 11:57:34 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -82,162 +104,63 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270101-nfs-xprtsec-merge-v1-1-fbbeaa262370@jamessawyer.co.uk>
-References: <20270101-nfs-xprtsec-merge-v1-0-fbbeaa262370@jamessawyer.co.uk>
-In-Reply-To: <20270101-nfs-xprtsec-merge-v1-0-fbbeaa262370@jamessawyer.co.uk>
-To: Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>
-Cc: Benjamin Coddington <bcodding@hammerspace.com>, 
- Chuck Lever <cel@kernel.org>, linux-nfs@vger.kernel.org, 
- stable@vger.kernel.org, James Sawyer <james@jamessawyer.co.uk>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798832388; l=4713;
- i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
- bh=gJlixieK8uJPdyyxrszevjHQh9c0TynuAuJfmtx6hHk=;
- b=BBQKyfHEpBk99WvMR7CaR26a6fkfCtxgsZf1Ou0SXOVodqB6lN+5G/nZzw3RayLnLwh36PRwL
- +5Tweun+NCXDqwi0MIBau7JqE9ga76ee51i0n4nyApEanWDcVOl6YjE
-X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
- pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
-X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
- auth_id=1733
-X-Original-From: James Sawyer <james@jamessawyer.co.uk>
-Reply-To: james@jamessawyer.co.uk
-Content-Transfer-Encoding: 7bit
+References: <20261228120155.58498-1-pepe.schlehofer@gmail.com> <20261228120155.58498-3-pepe.schlehofer@gmail.com>
+In-Reply-To: <20261228120155.58498-3-pepe.schlehofer@gmail.com>
+From: Johan Almbladh <johan.almbladh@anyfinetworks.com>
+Date: Fri, 1 Jan 2027 20:57:23 +0100
+X-Gm-Features: Aa3M54rayDlG6MEY9SFeB4j4oCIUHyfw068OZqQYv_mTwqeJ1HXP6ujJhQbcWF8
+Message-ID: <CAM1=_QQQVohQ_25mzMKXQGBRt6eK1kXtjRhor-LG-FMhqzkViw@mail.gmail.com>
+Subject: Re: [PATCH bpf 2/3] bpf, mips: Do not use gp as a temporary register
+ in the 32-bit JIT
+To: Josef Schlehofer <pepe.schlehofer@gmail.com>
+Cc: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>, Paul Burton <paulburton@kernel.org>, 
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
+	"Maciej W . Rozycki" <macro@orcam.me.uk>, Nicholas Dudar <main.kalliope@gmail.com>, bpf@vger.kernel.org, 
+	linux-mips@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: James Sawyer <james@jamessawyer.co.uk>
+On Mon, Dec 28, 2026 at 1:02=E2=80=AFPM Josef Schlehofer
+<pepe.schlehofer@gmail.com> wrote:
+>
+> The 32-bit JIT uses the gp register for one half of BPF_REG_AX and
+> restores it only in the epilogue. But the kernel keeps the pointer to the
+> current thread_info in gp. Kernel functions that the program calls use it=
+,
+> and interrupt handlers too, because the exception entry code does not set
+> gp again when it comes from kernel mode. With a wrong pointer the kernel
+> crashes or hangs.
 
-A plain mount and an xprtsec=tls or xprtsec=mtls mount of the same server
-send the same client owner string. The server then returns the same client
-ID for both, and trunking discovery takes the two for one client. It drops
-the new nfs_client with its TLS transport and uses the older, plain one.
-The mount succeeds, but its traffic is not encrypted:
+Thanks for catching this. The JIT does not use $k0 and $k1 for this
+exact reason, but I was not aware that the kernel uses $gp to hold the
+thread_info pointer.
 
-  mount -o vers=4.2 server:/a /mnt/a
-  mount -o vers=4.2,xprtsec=tls server:/b /mnt/b
+> BPF_REG_AX is used for constant blinding, but also in normal programs. Th=
+e
+> verifier uses it for signed divisions by a register, and also when a tc
+> program reads skb->tstamp. In QEMU, both hang Linux 6.12.122, 6.18.68,
+> 7.3.10 and 7.4 when the program runs many times. With
+> net.core.bpf_jit_harden=3D2, Linux 7.3.10 hangs in one of the first tests=
+ of
+> its test_bpf module.
+>
+> Use the ra register instead. The JIT already saves and restores ra when a
+> program changes it, and nothing needs BPF_REG_AX after a call.
 
-/mnt/b has no xprtsec= in /proc/mounts and file data is readable on the
-wire. NFSv4.0 does the same. nfs(5) says that such a mount must fail if it
-cannot have TLS.
+The value of AX may still be needed by the BPF program after its own
+function calls. The 32-bit JIT implements some complex 64-bit BPF
+instructions using helper calls, for example 64-bit atomics.
 
-The server need not be the same one either. If the plain mount is of a
-server that forwards EXCHANGE_ID to the second one, the mount with
-xprtsec=tls is served by the first server, without TLS. An automounter
-with a wildcard map lets an unprivileged user cause that first mount.
+Since $ra is overwritten by jalr and holds the return address after
+the call, isn't the AX value lost in these cases? $ra is marked as
+callee-saved, but nothing saves and restores it around helper calls.
 
-Add the transport security to the owner string, so that the server gives
-each kind of mount its own lease.
+I haven't verified this, but I think adding $ra to JIT_CALLER_REGS
+should be sufficient to preserve AX across such calls.
 
-This does not stop one server from posing as another if both mounts have
-the same transport security. That needs the client to verify the claim.
-
-Plain mounts keep their string. A TLS client that boots into a kernel with
-this change looks new to the server, so state it held before is released
-when the old lease expires.
-
-Fixes: c8407f2e560c ("NFS: Add an "xprtsec=" NFS mount option")
-Cc: stable@vger.kernel.org
-Assisted-by: Claude:claude-opus-5-6
-Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
----
- fs/nfs/nfs4proc.c | 37 ++++++++++++++++++++++++++++---------
- 1 file changed, 28 insertions(+), 9 deletions(-)
-
-diff --git a/fs/nfs/nfs4proc.c b/fs/nfs/nfs4proc.c
-index d09ca0a925526..58f21b1301395 100644
---- a/fs/nfs/nfs4proc.c
-+++ b/fs/nfs/nfs4proc.c
-@@ -6492,9 +6492,26 @@ nfs4_get_uniquifier(struct nfs_client *clp, char *buf, size_t buflen)
- 	return strlen(buf);
- }
- 
-+/*
-+ * Mounts with different transport security must not share a lease, so they
-+ * have to look like different clients to the server.
-+ */
-+static const char *nfs4_xprtsec_client_string(const struct nfs_client *clp)
-+{
-+	switch (clp->cl_xprtsec.policy) {
-+	case RPC_XPRTSEC_TLS_ANON:
-+		return " tls";
-+	case RPC_XPRTSEC_TLS_X509:
-+		return " mtls";
-+	default:
-+		return "";
-+	}
-+}
-+
- static int
- nfs4_init_nonuniform_client_string(struct nfs_client *clp)
- {
-+	const char *sec = nfs4_xprtsec_client_string(clp);
- 	char buf[NFS4_CLIENT_ID_UNIQ_LEN];
- 	size_t buflen;
- 	size_t len;
-@@ -6508,6 +6525,7 @@ nfs4_init_nonuniform_client_string(struct nfs_client *clp)
- 		strlen(clp->cl_rpcclient->cl_nodename) +
- 		1 +
- 		strlen(rpc_peeraddr2str(clp->cl_rpcclient, RPC_DISPLAY_ADDR)) +
-+		strlen(sec) +
- 		1;
- 	rcu_read_unlock();
- 
-@@ -6529,15 +6547,15 @@ nfs4_init_nonuniform_client_string(struct nfs_client *clp)
- 
- 	rcu_read_lock();
- 	if (buflen)
--		scnprintf(str, len, "Linux NFSv4.0 %s/%s/%s",
-+		scnprintf(str, len, "Linux NFSv4.0 %s/%s/%s%s",
- 			  clp->cl_rpcclient->cl_nodename, buf,
- 			  rpc_peeraddr2str(clp->cl_rpcclient,
--					   RPC_DISPLAY_ADDR));
-+					   RPC_DISPLAY_ADDR), sec);
- 	else
--		scnprintf(str, len, "Linux NFSv4.0 %s/%s",
-+		scnprintf(str, len, "Linux NFSv4.0 %s/%s%s",
- 			  clp->cl_rpcclient->cl_nodename,
- 			  rpc_peeraddr2str(clp->cl_rpcclient,
--					   RPC_DISPLAY_ADDR));
-+					   RPC_DISPLAY_ADDR), sec);
- 	rcu_read_unlock();
- 
- 	clp->cl_owner_id = str;
-@@ -6547,6 +6565,7 @@ nfs4_init_nonuniform_client_string(struct nfs_client *clp)
- static int
- nfs4_init_uniform_client_string(struct nfs_client *clp)
- {
-+	const char *sec = nfs4_xprtsec_client_string(clp);
- 	char buf[NFS4_CLIENT_ID_UNIQ_LEN];
- 	size_t buflen;
- 	size_t len;
-@@ -6556,7 +6575,7 @@ nfs4_init_uniform_client_string(struct nfs_client *clp)
- 		return 0;
- 
- 	len = 10 + 10 + 1 + 10 + 1 +
--		strlen(clp->cl_rpcclient->cl_nodename) + 1;
-+		strlen(clp->cl_rpcclient->cl_nodename) + strlen(sec) + 1;
- 
- 	buflen = nfs4_get_uniquifier(clp, buf, sizeof(buf));
- 	if (buflen)
-@@ -6575,13 +6594,13 @@ nfs4_init_uniform_client_string(struct nfs_client *clp)
- 		return -ENOMEM;
- 
- 	if (buflen)
--		scnprintf(str, len, "Linux NFSv%u.%u %s/%s",
-+		scnprintf(str, len, "Linux NFSv%u.%u %s/%s%s",
- 			  clp->rpc_ops->version, clp->cl_minorversion,
--			  buf, clp->cl_rpcclient->cl_nodename);
-+			  buf, clp->cl_rpcclient->cl_nodename, sec);
- 	else
--		scnprintf(str, len, "Linux NFSv%u.%u %s",
-+		scnprintf(str, len, "Linux NFSv%u.%u %s%s",
- 			  clp->rpc_ops->version, clp->cl_minorversion,
--			  clp->cl_rpcclient->cl_nodename);
-+			  clp->cl_rpcclient->cl_nodename, sec);
- 	clp->cl_owner_id = str;
- 	return 0;
- }
-
--- 
-2.98.0
-
-
+Thanks,
+Johan
