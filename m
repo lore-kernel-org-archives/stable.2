@@ -1,83 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798785340;
-	b=N4zCf/SSEmlaTWNPZE/+r9CVqMX4TE5JYQcJ3Zd7aynHaNAGPGA36Jfdvs1+UUOJQ+LH
-	 hUCtqTQbClz6QNbBqdkST3qdLWB2BX6MY1v3y3dlukqh3+LdF5SgUHfXe9oKZXUh2QMHn
-	 cZyLdzcRYiKMy7wLJwlusxaKLmsgGU2RBhUCJWVDiQ/8uRWrzm7yImKjIUaXGdNvaeqt7
-	 SsF0Mi9O/lpAwUSR3+b7/4Q8lRElERgfDeZL1C6mquCNCroc1Tm0QTV1TQst68XDsTzba
-	 TdPrcM3olZhReynxKcLc4Eu26lvvYmffZAU4rLHLLOE3gKxe/itD8jfVCqM/cy/0XAw==
+	t=1798785508;
+	b=OOqlQdu5AFxm9NWzWHvxJ6C/gLjHWwpyDriP2USN7/5q79oxViItRMH9CvxAQveeJXzh
+	 Gtw5c7YCsfBXny9wG2rFEiYI5yi/6u0493erfzso4xDjQQqCyCxMoXstBSPvhtC2lZQ1r
+	 UXCIRzQl9jLSLDIB7Q99ziBeY9heUIIdsDVLFnEfM0VrbFXd2Tqc9jnqcxjvYvor5pzRN
+	 +98eHsbJBHebhN9lEANi9652CJojaODU3ir6FdxC9xwM3V1i6LXbW/btW8u8FOOmMsp+r
+	 Z6H9iHx3GsPDRx9IWm0vDoZ55vFbgO4iFkp9v+/ZkKp12ByIVMEJQG9JefyUvTyVtbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798785340;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=cEnB+dlf2zbJ2B3qE9gUl81VY2+p3nJVUJzzdFioGmE=;
-	b=NfnbAWCz1fDRR/MiZDu57FVYPeRGDKSNfcZof41YBzqCThr941dRQhAIiF7788XgeqnS
-	 m2h/4XLwONejSy+ZAT/yVzIhSjdmrc+RFY00U9PaTxZ4UZZOZ8r0eoHiglV0nTaMNEDno
-	 cRQ1IxeQM4SdVN/GctogklahWpcL6XXAgXdg+PDT1zPE818mOb5dPy12Hymu0ClygBJdb
-	 IXqY/3axoSjNhzoTHelg20EY1oRp+Y5htf2Td/A7Jo2BbhLY+vaRun0dV1uZD7aKpHlaj
-	 TYE03xzTeWkxA/JVNRKB+cWkE7WoAUH3ZcwW+/FjVRkgsuFxplwerg1vqc3HOboAwKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798785508;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=b9Kx+lKvKFcBy/rAEyhbDv9WcZzvZntg0lyiAgW0HxI=;
+	b=LPlv9YZiUyo3/4y9usoGnwXZA01/MXJ8uZ6Q+WDQc4qbwl/6MO03iQE5KyIuJPmwMXqu
+	 IzylncI3E/LhsLwcGw2PIM3XqAkeT9yME/tLwCxK7gp1Y7IHy4dE4wySOESRVyDAiIBoM
+	 WdHjO/0qsN5xXd5gXKAQnXCxe+4As9tZK08OH8UkLwcWjyatuvfhJkXq2HYNs970eTaO/
+	 UT+zCRvXrcA6b98ZCNtT0jkEGNWtXHS/5N7cvsL4VuSkI/PGS1BFqrTNX0ZcfGntg/803
+	 cOxqcjiBE3uh3FIEoE8HpOrAJ1i/rRFnF8EVSe3mOkhJGpYSAO/p+XmorVY3IMC+l7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IYGI2jXc;
-	arc=none smtp.remote-ip=198.175.65.12
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SBHhSk+2;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22ACE606A683;
-	Fri,  1 Jan 2027 06:35:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22ACE606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3E78606A686
+	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 06:38:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3E78606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IYGI2jXc
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SBHhSk+2
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-33fb4680717so17807793eec.1
+        for <stable@vger.kernel.org>; Thu, 31 Dec 2026 22:38:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798785339; x=1830321339;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=cEnB+dlf2zbJ2B3qE9gUl81VY2+p3nJVUJzzdFioGmE=;
-  b=IYGI2jXcKyrbdMmQLcBR44yb4bVnXxWQclULoBRiVMnj9WOkTC2E1rZo
-   ljX7/koIqM7OPzLkgs85SGVfn9ADQ8wVIojBAz5Keh46C3Up/IZR0qyW2
-   VXAM5XC99AQlaUPIuuP9hpQlOj+EBwp0AbA1UVZhu+RRpM2ZsL02sXURU
-   CaIX3eleSfJD79XPMkACi+eInFksLo6KmPOwpoxQt1coF/ocYujOn02Rv
-   ol/ZEMoD9NxA430dGkVgwEPzXWE7hsYMjgahBsyNOCyLZJ3kOU+jXg4RP
-   qg0O66MmCVAXH2VDYP7UOM5PKTQv1wDLNz8l5pN3akk2VEuq+Qpb7GUVK
-   w==;
-X-CSE-ConnectionGUID: CRR0ATQAQlO2Rkymxn+jHQ==
-X-CSE-MsgGUID: YYM1cRe9TLylMAaHRc42/Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7580073"
-X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
-   d="scan'208";a="7580073"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 22:35:39 -0800
-X-CSE-ConnectionGUID: 3zxwYXbHQASalOZl++wnBg==
-X-CSE-MsgGUID: fREIKAViSfukIBoWysSHzA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
-   d="scan'208";a="22984818"
-Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by fmviesa013.fm.intel.com with ESMTP; 31 Dec 2026 22:35:36 -0800
-Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xjWEf-000000000pn-3aN3;
-	Fri, 01 Jan 2027 06:35:33 +0000
-Date: Fri, 1 Jan 2027 07:34:54 +0100
-From: kernel test robot <lkp@intel.com>
-To: Yuansheng Yang <0xbeac@gmail.com>, Lucas Stach <l.stach@pengutronix.de>,
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Cc: oe-kbuild-all@lists.linux.dev,
-	Russell King <linux+etnaviv@armlinux.org.uk>,
-	Christian Gmeiner <christian.gmeiner@gmail.com>,
-	etnaviv@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v4] drm/etnaviv: quiesce GPU and disable IRQ before
- destroying workqueue
-Message-ID: <20270101072629.LOEKU38q-lkp@intel.com>
-References: <20261230092928.1506460-1-0xbeac@gmail.com>
+        d=gmail.com; s=20260707; t=1798785507; x=1799390307; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=b9Kx+lKvKFcBy/rAEyhbDv9WcZzvZntg0lyiAgW0HxI=;
+        b=SBHhSk+2hn4HutIfhlmU9KSxeacbxaq8LWXH+GieIEh2celrsJUmQtcITy538qJ3IC
+         KGrwogu2mEYfGhyhXArzEgGkkQ/clwMp8kdtFHKDy2mQNgQEfGHQno7jC/mJJg5s80iv
+         oFCTq4giUwnNCt5FtFohGIy8BU37WI/yw5hT/XEY68ohWcSra78FcboVz3hGu8/aWF9n
+         xf7xMFYwRah7AoV2GeGgRTpNg76gpd078nZXdV7vC/TxU7A60+I7gUWbfelod+6jWQZR
+         2mNKjphHwB0UWjAedHakfPbpKD/yXS+ytzgsnx+ubDxZl5g3Uxf5pWzhU5U8iWNEzsQ4
+         pPGw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798785507; x=1799390307;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=b9Kx+lKvKFcBy/rAEyhbDv9WcZzvZntg0lyiAgW0HxI=;
+        b=l5TFPq1mBCvbRA9qWx00gPgFVpbzG01OcbvbXPBRKMrSnhEpY4rfA8ja5+UMGLuQtO
+         AzS+nb8yqc/LVhcpTeDz8zRfn+Y1JyE7mbkygrdp1xICUXYrouNPuL28Pn+cc3hk0xes
+         YES/Hc5uJSjowwgZH3e6c7DOhsg1vFUkhAE3JwqvkdKkZRvHHaIpiytp6RArnJ34PQaM
+         2x0npMswAEfoH45APPkTFl2Xv5pIp15jTtPKfgMjjZhLElfs0ok+Zb4izZQUu7CuIHW9
+         VMluK1A7ocKACay1nNAhwVmAvUuRDJroClCBMoMTOd2QEPP6VHeoK9sHXszGZ3GiFPbR
+         CJPQ==
+X-Forwarded-Encrypted: i=1; AL+hErF2TpRqoHtzZYhYD1WQNksasFGp+K4eDZY/sPh580j5Skp/OEjWOkr6uuAOZF8QMX3yIqCbi+A=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFjL8DPYaQbF2d21tII9zY+b30mpdPAKlP74pugUfZ6hfqVd3OX
+	6ogNdCEi7PkqLhOJcW4a2eB9pAc+FI/9/lTOTE/YRS40vU/y1LNCQQv2
+X-Gm-Gg: AZFdTZewnPFygx1ZreG4G0noU5NxjmKTMmtLtt+w7LDtotGS5stnEuPGseEg9FpfMi9
+	0oLsXNNchUnsz0CJ1cajPs5xNlSNzOa01XHJ7v1onTdYRA/7OOlEYZ0QKQlSYQrICH9QJQ4fDff
+	/svQXq0MHPJtMdP/SLhBlwAL45NG+xLbovbl1mCMSuBPQGRp+VgvN/P4ghF/jkSfMHeBVdahNWz
+	evnAaqLiqIEHKHmohsIXH5jo5p7k+lSUDEGG5wpI3Qyk9XywP1YNS/vAr9n092IpBPY2qE/rbQm
+	BkaMATeLriJ4loPZmLIxdyEahTQLCkRp/aNCQWIF+mYQd3khYlccDN6JBppJKEKSbfgHW2Tc8mV
+	jmJeHaiPACF3Bj346FZzbj2grDs1Z2pEnryRsTyFMVB72Zy0CDevZEkLH/aCIPTee3/ngwSaOHW
+	EdkOMbhNPKvYDTm7u/iiQeFLeHI+fLvqUWk/EbKMPNimfe1+NseQXNyf4WHwDSzZ874kd8aK9lp
+	fGBCiI4rmTUFyVG5Lyl7cxtkzFlcqvSKaPtj4IXQJiviaQTSP9oREAulKhGxsUDctrwq+DKD7H2
+	j86ArdPr7B6lMYuiKQdGZro7I772dNDuBTPXRSDld4swjzFm5BMc6sqi/Jo6eq/7LSdu7rLO725
+	K97G0dm1h8Lx7obL1OA==
+X-Received: by 2002:a05:7300:dc05:b0:38a:b4f3:1e48 with SMTP id 5a478bee46e88-38b181ea948mr43992022eec.2.1798785506597;
+        Thu, 31 Dec 2026 22:38:26 -0800 (PST)
+Received: from google.com ([2a00:79e0:2ebe:8:1b41:9285:a955:108a])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c153320c87sm118895676c88.0.2026.12.31.22.38.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 22:38:26 -0800 (PST)
+Date: Thu, 31 Dec 2026 22:38:23 -0800
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+To: mikhail.nezhinsky@gmail.com
+Cc: Guenter Roeck <linux@roeck-us.net>, Sebastian Reichel <sre@kernel.org>, 
+	Linus Walleij <linusw@kernel.org>, Emil Dahl Juhl <juhl.emildahl@gmail.com>, 
+	Sascha Hauer <s.hauer@pengutronix.de>, linux-hwmon@vger.kernel.org, linux-pm@vger.kernel.org, 
+	linux-input@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH 2/2] hwmon: (ntc_thermistor) Fix the ncpXXwm474 sensor
+ table
+Message-ID: <azdJcG5bgjuMaeSN@google.com>
+References: <20270101-ntc-wm474-v1-0-fee10c8b1ae1@gmail.com>
+ <20270101-ntc-wm474-v1-2-fee10c8b1ae1@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -89,53 +103,131 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261230092928.1506460-1-0xbeac@gmail.com>
+In-Reply-To: <20270101-ntc-wm474-v1-2-fee10c8b1ae1@gmail.com>
 
-Hi Yuansheng,
+Hi Mikhail,
 
-kernel test robot noticed the following build warnings:
+On Fri, Jan 01, 2027 at 01:18:01AM +0100, Mikhail Nezhinsky via B4 Relay wrote:
+> From: Mikhail Nezhinsky <mikhail.nezhinsky@gmail.com>
+> 
+> The table for the Murata NCP18WM474 was read off a graph at a few points,
+> with straight lines between them. The resistance of a thermistor falls
+> roughly exponentially with temperature, so most values between those
+> points are too high, and the entries at -20 degrees C and below are too
+> low. As a result a true -15 degrees C is reported as -12.4, 10 as 15.3
+> and 35 as 38.7. The error grows to 11 degrees near -28.6, and below that
+> there is no reading at all, because the first entry of the table is too
+> small.
+> 
+> Use the nominal resistances that Murata publishes for this part. They
+> give B-constants of 4500 K (25/50), 4571 K (25/80), 4582 K (25/85) and
+> 4614 K (25/100), the same as on Murata's product page.
+> 
+> Below 5 degrees C the new entries are more than 429 kOhm apart, so this
+> change needs "fixp-arith: Fix overflow in fixp_linear_interpolate()".
+> 
+> AI agents found the problem and prepared the table and this text.
+> I have read both changes and take responsibility for them.
+> Only the numbers in the table change. The temperatures above were
+> computed with the driver's own functions, after the previous change.
+> With the new table they are exact at the entries and within 0.3 degrees
+> between them, compared with Murata's values in steps of 1 degree. The
+> driver was compiled for x86_64 and 32-bit arm. Not tested on hardware.
 
-[auto build test WARNING on ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7]
+This paragraph should go below "---".
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Yuansheng-Yang/drm-etnaviv-quiesce-GPU-and-disable-IRQ-before-destroying-workqueue/20261230-172928
-base:   ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
-patch link:    https://lore.kernel.org/r/20261230092928.1506460-1-0xbeac%40gmail.com
-patch subject: [PATCH v4] drm/etnaviv: quiesce GPU and disable IRQ before destroying workqueue
-config: sparc64-randconfig-r2102-20261231 (https://download.01.org/0day-ci/archive/20270101/20270101072629.LOEKU38q-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 6fb355030bceb5b8d6740700b9202e2f3864d9a0)
+> 
+> Link: https://pim.murata.com/asset/pim4/ntcForTemperatureSensor/NTHCG204_TXT_NTCFORTEMPERATURESENSOR
+> Link: https://www.murata.com/en-eu/products/productdetail?partno=NCP18WM474E03RB
+> Fixes: 13e6612fd333 ("hwmon: (ntc-thermistor) Add Murata ncp18wm474")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Mikhail Nezhinsky <mikhail.nezhinsky@gmail.com>
+> ---
+>  drivers/hwmon/ntc_thermistor.c | 66 +++++++++++++++++++++---------------------
+>  1 file changed, 33 insertions(+), 33 deletions(-)
+> 
+> diff --git a/drivers/hwmon/ntc_thermistor.c b/drivers/hwmon/ntc_thermistor.c
+> index 3ed5048..204a123 100644
+> --- a/drivers/hwmon/ntc_thermistor.c
+> +++ b/drivers/hwmon/ntc_thermistor.c
+> @@ -220,40 +220,40 @@ static const struct ntc_compensation ncpXXxh103[] = {
+>  };
+>  
+>  static const struct ntc_compensation ncpXXwm474[] = {
+> -	{ .temp_c	= -40, .ohm	= 10900000 },
+> -	{ .temp_c	= -35, .ohm	= 9600000 },
+> -	{ .temp_c	= -30, .ohm	= 8300000 },
+> -	{ .temp_c	= -25, .ohm	= 7000000 },
+> -	{ .temp_c	= -20, .ohm	= 5980000 },
+> -	{ .temp_c	= -15, .ohm	= 4960000 },
+> -	{ .temp_c	= -10, .ohm	= 3940000 },
+> -	{ .temp_c	= -5, .ohm	= 2920000 },
+> -	{ .temp_c	= 0, .ohm	= 1900000 },
+> -	{ .temp_c	= 5, .ohm	= 1614000 },
+> -	{ .temp_c	= 10, .ohm	= 1328000 },
+> -	{ .temp_c	= 15, .ohm	= 1042000 },
+> -	{ .temp_c	= 20, .ohm	= 756000 },
+> +	{ .temp_c	= -40, .ohm	= 24751661 },
+> +	{ .temp_c	= -35, .ohm	= 17127169 },
+> +	{ .temp_c	= -30, .ohm	= 12014762 },
+> +	{ .temp_c	= -25, .ohm	= 8524305 },
+> +	{ .temp_c	= -20, .ohm	= 6113811 },
+> +	{ .temp_c	= -15, .ohm	= 4435437 },
+> +	{ .temp_c	= -10, .ohm	= 3249216 },
+> +	{ .temp_c	= -5, .ohm	= 2403515 },
+> +	{ .temp_c	= 0, .ohm	= 1794358 },
+> +	{ .temp_c	= 5, .ohm	= 1351294 },
+> +	{ .temp_c	= 10, .ohm	= 1025870 },
+> +	{ .temp_c	= 15, .ohm	= 785018 },
+> +	{ .temp_c	= 20, .ohm	= 605252 },
+>  	{ .temp_c	= 25, .ohm	= 470000 },
+> -	{ .temp_c	= 30, .ohm	= 404000 },
+> -	{ .temp_c	= 35, .ohm	= 338000 },
+> -	{ .temp_c	= 40, .ohm	= 272000 },
+> -	{ .temp_c	= 45, .ohm	= 206000 },
+> -	{ .temp_c	= 50, .ohm	= 140000 },
+> -	{ .temp_c	= 55, .ohm	= 122000 },
+> -	{ .temp_c	= 60, .ohm	= 104000 },
+> -	{ .temp_c	= 65, .ohm	= 86000 },
+> -	{ .temp_c	= 70, .ohm	= 68000 },
+> -	{ .temp_c	= 75, .ohm	= 50000 },
+> -	{ .temp_c	= 80, .ohm	= 44200 },
+> -	{ .temp_c	= 85, .ohm	= 38400 },
+> -	{ .temp_c	= 90, .ohm	= 32600 },
+> -	{ .temp_c	= 95, .ohm	= 26800 },
+> -	{ .temp_c	= 100, .ohm	= 21000 },
+> -	{ .temp_c	= 105, .ohm	= 18600 },
+> -	{ .temp_c	= 110, .ohm	= 16200 },
+> -	{ .temp_c	= 115, .ohm	= 13800 },
+> -	{ .temp_c	= 120, .ohm	= 11400 },
+> -	{ .temp_c	= 125, .ohm	= 9000 },
+> +	{ .temp_c	= 30, .ohm	= 367480 },
+> +	{ .temp_c	= 35, .ohm	= 289186 },
+> +	{ .temp_c	= 40, .ohm	= 229014 },
+> +	{ .temp_c	= 45, .ohm	= 182485 },
+> +	{ .temp_c	= 50, .ohm	= 146215 },
+> +	{ .temp_c	= 55, .ohm	= 117828 },
+> +	{ .temp_c	= 60, .ohm	= 95420 },
+> +	{ .temp_c	= 65, .ohm	= 77718 },
+> +	{ .temp_c	= 70, .ohm	= 63584 },
+> +	{ .temp_c	= 75, .ohm	= 52260 },
+> +	{ .temp_c	= 80, .ohm	= 43166 },
+> +	{ .temp_c	= 85, .ohm	= 35808 },
+> +	{ .temp_c	= 90, .ohm	= 29828 },
+> +	{ .temp_c	= 95, .ohm	= 24961 },
+> +	{ .temp_c	= 100, .ohm	= 20955 },
+> +	{ .temp_c	= 105, .ohm	= 17668 },
+> +	{ .temp_c	= 110, .ohm	= 14951 },
+> +	{ .temp_c	= 115, .ohm	= 12695 },
+> +	{ .temp_c	= 120, .ohm	= 10824 },
+> +	{ .temp_c	= 125, .ohm	= 9259 },
+>  };
+>  
+>  /*
+> 
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20270101072629.LOEKU38q-lkp@intel.com/
 
-cocci warnings: (new ones prefixed by >>)
-   drivers/gpu/drm/etnaviv/etnaviv_gpu.c:1190:1-20: etnaviv_gpu_fence_alloc() asserts &gpu->lock is held but lacks __must_hold(&gpu->lock) or __must_hold_shared(&gpu->lock)
->> drivers/gpu/drm/etnaviv/etnaviv_gpu.c:1866:1-20: etnaviv_gpu_abort_events() asserts &gpu->lock is held but lacks __must_hold(&gpu->lock) or __must_hold_shared(&gpu->lock)
-
-vim +1866 drivers/gpu/drm/etnaviv/etnaviv_gpu.c
-
-  1861	
-  1862	static void etnaviv_gpu_abort_events(struct etnaviv_gpu *gpu)
-  1863	{
-  1864		unsigned int i;
-  1865	
-> 1866		lockdep_assert_held(&gpu->lock);
-  1867	
-  1868		for_each_set_bit(i, gpu->event_bitmap, ETNA_NR_EVENTS) {
-  1869			struct etnaviv_gem_submit *submit = gpu->event[i].submit;
-  1870	
-  1871			gpu->event[i].fence = NULL;
-  1872			gpu->event[i].submit = NULL;
-  1873			gpu->event[i].sync_point = NULL;
-  1874	
-  1875			if (submit)
-  1876				etnaviv_submit_put(submit);
-  1877			event_free(gpu, i);
-  1878		}
-  1879	}
-  1880	
+Thanks.
 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Dmitry
