@@ -1,57 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.28
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798820643;
-	b=hWGB0F910qKSXLALwkEkTaaMBY8e5zK2GawmnJfGAXaU0USbqKqznC+2/xZX8GPT3ZMV
-	 PSIoywHvI68x57W4gVEFRz4omIJdtrdnJ+sDoIk1TUhMg2ablekXwk5uRvTIR3QWMb5V9
-	 E6f0lJgY63lfQzSVyVtZWg5UBCC3llwNzHSsc4ghY3uqfdEROz4MPisTp6g5H8jh67QC7
-	 RtWVfBETjNNUCW8EWRj20UutwWRhaICTKBLgsf48Na0mxF80PBNjDljxB+nXYnnRxKiI8
-	 KCAmhJQpJAXmWCwJDY5ObOAWTO0x9pda2cTKncsX4lAXb9oDxV72An5kwDwQQe5Tjrw==
+	t=1798820654;
+	b=2OePiHGH2alQjanBT5w3m7OCT6yau7rIV2SPIj/7OQf2M8C7QgjhYrjdjhLWNJvF/197
+	 7ZR+qfjoTLTRZZdix8GFVKEIEE3UtqIq52SCiK7U4eGIgRYDMrhP+tVSN6wOxf5sRDEUm
+	 DrsdZddwJBPiCQHNS5ntFc5+wwdx6zDLICQHCbxuHhK/l+/DsNM51gYIumqaKU7jdpSkT
+	 g3oJRxDcgidcH7LHuaxaINNyqkddBxc09BWt3AQey3PaPbKeor8QNiW+5PgtpIHAMpWUq
+	 eKY358TFvqqayEfoDx/fDCnVNKHLwQZUWLEcxwCklwxmWOQ+8xCmBXiwEQ4NeL6h/1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798820643;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798820654;
 	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=GYbhfVi0KOi/PJn+W5bh3B49RlF481XUdrDaVeHM6UU=;
-	b=ttLI6ns1Q0R5y2pV0V1Meb6p8sOMuEaXA9KAZNZiyaJJOw4IvgMDEjc7EGgCzTHDAezY
-	 w2v5Y8ko6ZNANGO8PrggSr5pBENGwtY81VddtdxH2dLSG8kUGnsaYu8NuzojMhN6a7THU
-	 GYr7P41+Mnoswfi29XW1zPBt0NZn6wBVVmTkuGYc+snuhiwMnzBY+n0srWw/F4lfUnj3U
-	 D5XOj+wqnkoMRw8W62gLaG01Bv53pC3/22ShaVixa7ScLLc2w7/8KpqTPs62VKzSCYeVn
-	 iao2mSfV/eNwT8uBjjBlwF4wZSPZGDrWVtEe0sVKW75lqOoaxJBX+APPruGMaKS/4rg==
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=pHHZWPT/L6sTTEffJzbBAoytmkrrYNgk9kF0f4ktYqE=;
+	b=xyReOu+7tqK9p+amuozoHVQxfgXEuPi/alm1z/uUnNSyQBBVs5mHzit3fXkSzMhveeXa
+	 e7pE78dXLMMbjNwCXF2eNmOSzB++N92pbe+700XBbJmgd27HiyFOMP3oC4N5JEJ9pn8XS
+	 nEMk/Hpm7YxXmAuL0cXFNeEiv4+PqvLa6RuZYUOHlhALeA0Ih4h96IoutbF408cmdzzXY
+	 HbuQIzzuUaqkww+tPU8IjZVTFDU0ETnp+XCzTGSQafO5HtjdkR4yOSUM3qn5d0QXsAebX
+	 rq/DeoZ/lNxRbj7PPc8fGJcKDWjamugpKRv5p9NCUl2gdeHgQof2tFTh7B/xz7fUL1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=protonmail.com;
 	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=abtQhksp;
-	arc=none smtp.remote-ip=79.135.106.28
-Received: from mail-10628.protonmail.ch (mail-10628.protonmail.ch [79.135.106.28])
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=h4T2Vufr;
+	arc=none smtp.remote-ip=185.70.43.16
+Received: from mail-4316.protonmail.ch (mail-4316.protonmail.ch [185.70.43.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40E12606A683
-	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 16:24:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40E12606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E22D606A684;
+	Fri,  1 Jan 2027 16:24:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E22D606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=abtQhksp
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=h4T2Vufr
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1798820641; x=1799079841;
-	bh=GYbhfVi0KOi/PJn+W5bh3B49RlF481XUdrDaVeHM6UU=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=abtQhkspbohjKeBpDbOjnLwdBiAXcOD7CIJee5ZpI07NP9gR23mTrLlBmITMPzkkN
-	 3wCRUgPXk3D/BS4lxT7xBdBrkdbRIP+JBgB0aiuJv78lfgi8c1cpv2hVjI/XnAbDIf
-	 sWc8PmAfGnxUdxsH/taU0/KQStF96m2vBsUIfuaqm5cxYsVNrAC2GAQHCgZOuR7rmI
-	 teKZMMUzX7EJdlQW9/kIpL6Gm/osxMn31BKpC3jxmGmSM1HoOUuumA+8WLSYCwTNkn
-	 YCdYHb2qSyrG+riIeUDv5RLeEn8wA0k9FN7FASjgplojIVBdcqhE23+CbYmQGoA8xA
-	 MRquZsv279v6g==
-Date: Fri, 01 Jan 2027 16:23:55 +0000
-To: David Howells <dhowells@redhat.com>, Lukas Wunner <lukas@wunner.de>, Ignat Korchagin <ignat@linux.win>
+	s=protonmail3; t=1798820651; x=1799079851;
+	bh=pHHZWPT/L6sTTEffJzbBAoytmkrrYNgk9kF0f4ktYqE=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=h4T2VufrWhtv1KkId8CQYtYl0P6PAWBu/sdP4DuOVg/sd3XtpDBeGD14zL4MjkwBp
+	 Aq8gNFOyJXz+QSv5E1utNZrS8eHZksHpHsjP4buCpOeGHol9XgHWVtKkRtHlWCH43B
+	 cD7EpL+tHQuhIEa/q1B7MhYvJ6jYit2/Rr67mlJYzHaZbIOf6QljoIHqC6X/hb68+E
+	 e0gVVwigk4Ai/25e3r6F//Fv+5cK+nyJPF5xpVFIH7aANMvR6RBVGSGxWX5cWActCE
+	 U62bpXCsS1s1uGihBVzFa5h8YqglMtsXRos9olErE8CRQQeFM5+gsNdypr02m5PtjR
+	 rQEjpjQNGKLyA==
+Date: Fri, 01 Jan 2027 16:24:03 +0000
+To: Mimi Zohar <zohar@linux.ibm.com>, Roberto Sassu <roberto.sassu@huawei.com>, Dmitry Kasatkin <dmitry.kasatkin@gmail.com>
 From: Ryan Prinz <rc4d5a@protonmail.com>
-Cc: Ryan Prinz <rc4d5a@protonmail.com>, Herbert Xu <herbert@gondor.apana.org.au>, "David S . Miller" <davem@davemloft.net>, keyrings@vger.kernel.org, linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org, Gabriel Rondon <grondon@gmail.com>
-Subject: [PATCH v5 1/2] pkcs7: Fix digest export for ML-DSA signatures
-Message-ID: <20270101162336.93537-1-rc4d5a@protonmail.com>
+Cc: Ryan Prinz <rc4d5a@protonmail.com>, David Howells <dhowells@redhat.com>, Eric Snowberg <eric.snowberg@oracle.com>, keyrings@vger.kernel.org, linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: [PATCH v5 2/2] ima: Fix blacklist fail-open for ML-DSA modsigns
+Message-ID: <20270101162336.93537-2-rc4d5a@protonmail.com>
+In-Reply-To: <20270101162336.93537-1-rc4d5a@protonmail.com>
+References: <20270101162336.93537-1-rc4d5a@protonmail.com>
 Feedback-ID: 190731814:user:proton
-X-Pm-Message-ID: ec3361be8e177978c4a0db15f745a1038d47cc2c
+X-Pm-Message-ID: 808e0f626bffbef62b4f701df996a57f2c9a22bd
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,95 +67,162 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-pkcs7_get_digest() hands callers the digest of a message's content.
-Its only in-tree caller, ima_collect_modsig(), checks module hashes
-against the binary blacklist with it.
+ima_collect_modsig() asks pkcs7_get_digest() for the digest of the
+signed content but ignores its return code.  The return code is -EINVAL
+for an ML-DSA modsig without authenticatedAttrs -- the content is signed
+directly and no intermediate digest exists -- and -EBADMSG for
+multi-signer messages.  modsig->digest stays NULL.
 
-Since f3eccecd782d ("pkcs7: Allow the signing algo to do whatever
-digestion it wants itself"), ->m holds the data to be verified for
-signature algorithms that digest the data themselves, such as ML-DSA,
-rather than a content digest: the raw content when the message has no
-authenticatedAttrs, or the re-tagged signedAttrs blob when it does.
-pkcs7_get_digest() consequently returns -EINVAL in the former case
-("No digest available") and the signedAttrs blob in the latter, which
-is not a digest of the content.
+ima_check_blacklist() then calls is_binary_blacklisted(NULL, 0), which
+builds the key description "bin:"; no blacklist entry can match it.
+Hash-based revocation therefore fails open for ML-DSA modsigns: a module
+whose payload hash is on the system blacklist still passes the blacklist
+check, and no blacklisted-hash measurement entry can be produced.
+Appraisal and signature verification themselves are unaffected.
 
-With authenticatedAttrs, pkcs7_digest() has already verified the
-messageDigest attribute against the digest it computed over the
-content, so return the attribute value in that case: it is the content
-digest under the signer's digest algorithm.  Without authenticatedAttrs
-there is no content digest, and -EINVAL is still returned as before.
+Fix by hashing the detached payload directly with ima_hash_algo when
+pkcs7_get_digest() returns -EINVAL -- the case where no content digest
+exists by design.  ima_collect_modsig() has already stripped the
+appended signature, so the buffer it holds is exactly the data the
+blacklist entries cover.  The .blacklist entries must be generated in
+the algorithm IMA is configured to appraise with; a list generated in
+any other algorithm cannot match, and the check fails open.
 
-For algorithms that don't take the data directly, the exported digest
-is unchanged.
+Every other pkcs7_get_digest() error (-EBADMSG, -ENOMEM, -ENOPKG,
+-EKEYREJECTED) now discards the modsig, so appraisal fails closed
+instead of running a blacklist check against a digest in an algorithm
+the message never committed to.  This also changes the d-modsig
+template field: for modsigns without a content digest, IMA now records
+the payload digest under ima_hash_algo where it previously recorded
+nothing.
 
 Fixes: f3eccecd782d ("pkcs7: Allow the signing algo to do whatever digestio=
 n it wants itself")
 Signed-off-by: Ryan Prinz <rc4d5a@protonmail.com>
-Tested-by: Gabriel Rondon <grondon@gmail.com>
 ---
 v5:
- - Added Gabriel Rondon's Tested-by tag: he independently tested this
-   patch with detached ML-DSA-44 messages (OpenSSL 4.1), with and
-   without authenticatedAttrs, and with ECDSA P-256 (unaffected, as
-   expected since the fix only changes behavior for signature
-   algorithms that digest the data directly).
- - Independently re-ran my own verification against the current tree
-   as well, separately from Gabriel's testing.
+ - Resending unchanged together with a reworked patch 1/2 (Tested-by
+   tag added).
 
 v4:
- - Resending unchanged together with a reworked patch 2/2.
+ - Restrict the fallback to -EINVAL, the case where no content digest
+   exists by design; every other error now discards the modsig and
+   fails closed.  (Sashiko's automated review.)
+ - Note the d-modsig measurement change in the commit message.
+ - Update the ima_collect_modsig() kernel-doc and the
+   ima_collect_measurement() caller comment to match the new return
+   contract.
 
 v3:
- - Resending unchanged together with a reworked patch 2/2.
+ - Fail closed when hashing the detached payload fails, rather than
+   returning true with a NULL digest.
+ - Note the provisioning constraint on the .blacklist algorithm.
+ - Keep the fallback on every pkcs7_get_digest() error: in each one no
+   content digest was exported, so the detached payload hash is the only
+   digest available for the blacklist check.
 
 v2:
- - Resending unchanged together with a reworked patch 2/2.
+ - Hash the detached payload in ima_collect_modsig() rather than
+   reusing iint->ima_hash.
 
-Verified dynamically in QEMU against the current tree with a
-detached ML-DSA-65 message signed by OpenSSL 3.6.5 with signedAttrs:
-pkcs7_get_digest() returned the 107-byte re-tagged signedAttrs blob
-under the signer's sha256 instead of the content's sha256.  With this
-change applied, it returns the 32-byte sha256 content digest instead.
-The certificate in the message verifies.
+Verified dynamically in QEMU with an IMA-enabled kernel
+(CONFIG_IMA_APPRAISE_MODSIG=3Dy, ima_hash=3Dsha256), a detached ML-DSA-65
+modsig without authenticatedAttrs, and the payload's sha256 compiled
+into the system blacklist.  finit_module() of the modsigned file is
+denied at the blacklist check, and a blacklisted-hash entry carrying
+the payload digest appears in the measurement list; appraisal never
+runs for that file.  The same file with a modified payload passes the
+blacklist check and fails later at signature verification.  Repeating
+the same test on a pre-fix build of the same tree:
+is_binary_blacklisted() ran over no digest, the blacklisted module was
+denied only later at signature verification, and no blacklisted-hash
+entry was produced.
 
 AI Disclosure: An AI assistant was used to assist with the analysis
 and testing. I have verified the issue, the fix, and the test results
 myself and take responsibility for this contribution, per
 Documentation/process/coding-assistants.rst.
 
- crypto/asymmetric_keys/pkcs7_verify.c | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+ security/integrity/ima/ima_api.c    |  3 ++-
+ security/integrity/ima/ima_modsig.c | 27 ++++++++++++++++++++++++++-
+ 2 files changed, 28 insertions(+), 2 deletions(-)
 
-diff --git i/crypto/asymmetric_keys/pkcs7_verify.c w/crypto/asymmetric_keys=
-/pkcs7_verify.c
-index dc9b69478a52..1a44b70ed9d3 100644
---- i/crypto/asymmetric_keys/pkcs7_verify.c
-+++ w/crypto/asymmetric_keys/pkcs7_verify.c
-@@ -156,8 +156,20 @@ int pkcs7_get_digest(struct pkcs7_message *pkcs7, cons=
-t u8 **buf, u32 *len,
- =09=09=09=09 * intermediate digest. */
- =09}
+diff --git i/security/integrity/ima/ima_api.c w/security/integrity/ima/ima_=
+api.c
+index 8aa419565c7b..d719ce0a299b 100644
+--- i/security/integrity/ima/ima_api.c
++++ w/security/integrity/ima/ima_api.c
+@@ -262,7 +262,8 @@ int ima_collect_measurement(struct ima_iint_cache *iint=
+, struct file *file,
+ =09/*
+ =09 * Always collect the modsig, because IMA might have already collected
+ =09 * the file digest without collecting the modsig in a previous
+-=09 * measurement rule.
++=09 * measurement rule.  A false return also covers digest-collection
++=09 * failures, which discard the modsig.
+ =09 */
+ =09if (modsig && *modsig && !ima_collect_modsig(*modsig, buf, size)) {
+ =09=09ima_free_modsig(*modsig);
+diff --git i/security/integrity/ima/ima_modsig.c w/security/integrity/ima/i=
+ma_modsig.c
+index e640a9a53508..24b55c6426fc 100644
+--- i/security/integrity/ima/ima_modsig.c
++++ w/security/integrity/ima/ima_modsig.c
+@@ -23,6 +23,7 @@ struct modsig {
+ =09/* This digest will go in the 'd-modsig' field of the IMA template. */
+ =09const u8 *digest;
+ =09u32 digest_size;
++=09struct ima_max_digest_data payload_hash;
 =20
--=09*buf =3D sinfo->sig->m;
--=09*len =3D sinfo->sig->m_size;
+ =09/*
+ =09 * This is what will go to the measurement list if the template require=
+s
+@@ -98,8 +99,12 @@ int ima_read_modsig(enum ima_hooks func, const void *buf=
+, loff_t buf_len,
+  * calculates a separate one for signature verification.
+  *
+  * Digest export is best-effort; not all signatures expose a single digest=
+.
++ * When no digest can be exported (-EINVAL), the detached payload is hashe=
+d
++ * with ima_hash_algo instead.  Every other error discards the modsig: the
++ * caller treats the file as unsigned.
+  *
+- * Return: true if the file data was supplied, false otherwise.
++ * Return: true if the file data was supplied and a digest is available,
++ * false otherwise.
+  */
+ bool ima_collect_modsig(struct modsig *modsig, const void *buf, loff_t siz=
+e)
+ {
+@@ -118,6 +123,26 @@ bool ima_collect_modsig(struct modsig *modsig, const v=
+oid *buf, loff_t size)
+ =09/* Ask the PKCS7 code to calculate the file hash. */
+ =09rc =3D pkcs7_get_digest(modsig->pkcs7_msg, &modsig->digest,
+ =09=09=09      &modsig->digest_size, &modsig->hash_algo);
++=09if (!rc)
++=09=09return true;
++=09if (rc !=3D -EINVAL)
++=09=09return false;
++
 +=09/*
-+=09 * For a signature algorithm that digests the data itself (e.g.
-+=09 * ML-DSA), ->m holds the signed data rather than a digest of the
-+=09 * content.  With authenticatedAttrs, the content digest has already
-+=09 * been checked against the messageDigest attribute, so return that
-+=09 * instead of the signed data.
++=09 * -EINVAL: no content digest exists by design -- ML-DSA without
++=09 * authenticatedAttrs signs the data directly.  Hash the detached
++=09 * payload with ima_hash_algo so the blacklist check still has a
++=09 * digest to compare; fail closed if hashing itself fails.
 +=09 */
-+=09if (sinfo->sig->algo_takes_data && sinfo->msgdigest) {
-+=09=09*buf =3D sinfo->msgdigest;
-+=09=09*len =3D sinfo->msgdigest_len;
-+=09} else {
-+=09=09*buf =3D sinfo->sig->m;
-+=09=09*len =3D sinfo->sig->m_size;
-+=09}
++=09modsig->payload_hash.hdr.algo =3D ima_hash_algo;
++=09modsig->payload_hash.hdr.length =3D hash_digest_size[ima_hash_algo];
++=09if (ima_calc_buffer_hash(buf, size,
++=09=09=09=09 container_of(&modsig->payload_hash.hdr,
++=09=09=09=09=09      struct ima_digest_data, hdr)))
++=09=09return false;
++=09modsig->hash_algo =3D modsig->payload_hash.hdr.algo;
++=09modsig->digest_size =3D modsig->payload_hash.hdr.length;
++=09modsig->digest =3D modsig->payload_hash.digest;
 =20
- =09i =3D match_string(hash_algo_name, HASH_ALGO__LAST,
- =09=09=09 sinfo->sig->hash_algo);
+ =09return true;
+ }
 --=20
 2.51.2
 
