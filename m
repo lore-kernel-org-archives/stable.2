@@ -1,98 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798840823;
-	b=x1ChXFKWRCuvqA0PgyMVVhIMbPWptHEWTULVHzMJchENiWQ2PxUgvVdj1w/FXst9xwx8
-	 LRzASahtl7dY45NXN3tWF+KKf7LCUamaI8s6J+Er/Ts5JNllhIEaws4OFdWbdR7fO/QuD
-	 wMq/gsdFqBb+9D6PvpEPIYebQGnXMVaz0PWBfrtCNN8Jqw2AmmKFY6AhwLt8zbRxNu4aV
-	 f24hs6YrLPFuNA+Bu75KczAxMCG2vXSJjkojoqunxARbp+c/kpHBCU5jP4VW1GsusvcWD
-	 lHK71HuaFvVmXHV4NN+rD36afdO2+HTEPl9UdvObtWH8PCZPpyGcDSHI/cdmOcgj4UQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798840823;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=E3wX+wpCruEU7epvVO1TvFuzhH59ty/ym0BmhWADaKg=;
-	b=1hy41TcOBR3diUFTonGJbMUl8/U7VZRMYRUeTYhykT4gfEWTZiXnxxeXLoyg5z3BFP41
-	 9hen9laYiljvwup3XVMbtWFvwbFFh2zzzq/vzcSDoy0MyLOelIrydaL44TmlK4xbxw8qd
-	 nxc2WRxVeWkAM6s9PxD9cGcpFY3Up8JHE5Z1760/9uke+cHENefSiH50Y4hbbLjA4+/P7
-	 ZgdC938AsWqZj0Zmyqot4peh3uUmhzPWum01D+mpELSaYKdP1o7gQYgs4IykvMmJ9Uo/R
-	 7XKFYoZuNJFkxCVMMbKmK2vF9pxRU43yaP8sC0dpxef3K7agiizGQ8X8P5uvsri8FCw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ppaIp5xn;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798841955;
+	b=Ck0z18m8dyy5IkeoS8mo6bsvqRQkHxGnoG//Rk+aI74TBdctdMsUvais2gcaxGPWQ+8x
+	 euQxKupVUARUlw/T4jwp7IhzyORm58ZwgGPEWPyc936bO//WhcTf5hTWXPEOZWEtypwtm
+	 OyLiA9CAfaaJd4UMeXFHCfio3CfOyz8OwPKD7690EjDxgQ+gdgHTD6Y0Gy3ASiX/CFKXa
+	 uQ/E0JqeqC/vHP6uJP1+FgLkcFoJbj55aFLWmSuU2FVR4vzMzI93VBJYtZ/mp+78EFa1i
+	 G2uKlopfI4SKLO29anGR9qAXT9LXkYz44tmT7RbU76ynPMm8MsQ4x/lBcUJpAmRHS/g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798841955;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=g65LDAdhRikBtpV5z7dHlgUzDsoI+tMtUaDLorl/Lak=;
+	b=Jq11NYIgruNO9IgC1PJlI7msIzrUQxF316ohpUB1EMOSNw6M4xe7VSjb+o5QvyZTP7/R
+	 6w0q5QxghFALDg0k55spHYh108gJZalOyHb7g1ZhPk1O8i2NS7UZHDyFwyOme22J00J3V
+	 3HYpQtvWBtBNFSCBqbmg4WbMViAZ/Qy7RloHKHAGkgGV3/9nszIky9v7D6yYGau7VsGrq
+	 XLO9zMeNwto5YGfu5OMZmCyk+vS0BnfiL7ogggQj+i/3rTleYgWrywU284J56QN7ts50X
+	 ZWhwDJMBHvVxef8NayM42Xtsfank3HU1CR7qAujTUXdFbtH8P98t+L4zocGq7NSN7dA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jAcO9RnK;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A884606A68B;
+	Fri,  1 Jan 2027 22:19:15 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jAcO9RnK
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798841955;
+	b=e3k57IIEOxLsv5uTt6GHt/y/0KSB798+BrRb4TPRvaiWlPWydFaxEhIU80+wNj2vSig7
+	 gho3g8gCjMnOMPYRrccvHm6R96tU/1uE9H8mxiQrst38jjrNxGp+7OUsI4nUe38EaznqI
+	 hSwMHe7xeqJd/AxTNA5Z+XGMNK6Df5JzNVcEvrzj0C9fzKBaSiElXNTIYHxIDBt4OJbLF
+	 y1FHP16q+RwD/Ycyyjj+cFy1zQsZnZetsAkMVVeYJpVqQToKyh/y8m2w0VzZhjGuZWHkY
+	 M0o6OUAMdz/dQzlmhxjO/itjo3djyrZUlv7bCe9kwScbJTqW6Cv/biGu6BFj6gotdvA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798841955;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=g65LDAdhRikBtpV5z7dHlgUzDsoI+tMtUaDLorl/Lak=;
+	b=vza52Pmq79uNuqiEuIiOqq1UovOAFczNwWqHwTxTDMNKZHjPEufmBYOWqeqhgy60p3at
+	 iWfaIMOWWaoqBtcvV2K8hqwCvlyJvHlBt1R3UkMkRdEJ3I+KzZMPdrmQ+CrD5/9XN7J0X
+	 P3wTIVzYS8E96BcAQiUnNcUNTG0N0bb0GYF9MYvU210ez2oG9JMnj210Rt6wClmHA4Tfm
+	 kP997nzJliFsXLWoNwzCi0xk5kdZSGv94Svgt1h6iDOSgAFi6s+V72A78LcJnA1dljqVw
+	 PZUcAwoOgHKyp5mS9Nv/BMIB9jCG8X/0tsidpz3+lXSJBOfkJKj3j4G3eV/Uxt1q8rA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF400606A31F
-	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 22:00:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF400606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ppaIp5xn
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bdb779be7fso58001835e9.1
-        for <stable@vger.kernel.org>; Fri, 01 Jan 2027 14:00:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798840821; x=1799445621; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=E3wX+wpCruEU7epvVO1TvFuzhH59ty/ym0BmhWADaKg=;
-        b=ppaIp5xnmCzu11rZzcOqy0qWULVzVJ/9o6snIUHXELq4Luj+W5vofDbJGEJlS28w/O
-         elXqPbzVFXhNvGAQQPIONy7MXEwlNn+/Hg3FVKP1wJds52btWkSmOTR+68sgisfyOaT7
-         eSv3Fs4tM6zymff3kwd/T5Reh/h5cd80Hyevm1pnMh+n4yksVqz+B0TG+8iA7ozHis/A
-         500+pJvmcO8604RYhfkHBBA7V+TjXF4kOm46Snyyiswh86p+uYeCiHba92ySxSMJi/KC
-         m1H3C11n1Og5QZ16yGWEGQ9FqCUxbxdLKnOXVxj+kGpYNqbwMRZ5JkwnN3XTsTZJdTRu
-         OYYA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798840821; x=1799445621;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=E3wX+wpCruEU7epvVO1TvFuzhH59ty/ym0BmhWADaKg=;
-        b=fuyjHMuwLjuvlmcPLlEXdVa7Vg8aZP3P4H+W4s6ai1HfbgySgOpCu7MRaHjA6jPTt/
-         S5Pna9E0H3JKNjZG9ddCkbiR4elcMjoc+St+14yP9M9mqJqCm5ObrcbgvK7V2MUQZd/A
-         ct5v3YDiUG8Vq+1NaCXoWFUVmNvxwp+26CM1kEoD8hF2Fvwj3hqZse+VtnMUjTPLPg0J
-         9z3pUe8LVyj0fNLm1ey1ykpoVZUx4fpUKrMDHL1Ie8Ebp8yvFSwnH24rsJWtGeHUTWPx
-         T36IpTrCtPlOjM49Nwongk2SHv7uty09ZVJ4tqOoSfY3eXASYiZSAlGNmQyaonuSYPrP
-         siGg==
-X-Forwarded-Encrypted: i=1; AL+hErFVcYKC2IQV6bLsDUuTCxiXjYIjEGiPOyyl7Gg5+ED7vKFqZQ2smcyKm/d0nxe0ICo+WISmNmo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHPs69tftP9ssodpUzloLOYcD4KdUfc8SLdLYvcxnIJyQF4wmB2
-	jN3LBSZZPX/a7/MmBnIxPggKB0eob41oqSwsdQpoybg7ylUKkb09hrbk
-X-Gm-Gg: AZFdTZfSEoSZ7Y/yLauyz0/YqE3/NmPr50gpZ1I79W9Dws3+cubUWNVuPGzHCa7kb9Z
-	8ze/KkRH9mEjHxI/eTvGWZwxIshe/ipoDYRXnAbT32jaTlgOtgKjeWn3X+JgRyzJkXlb1s3yMIa
-	vIzMgAjc/b1lc1dEkfcL9Rdn0RVOau0v5mcPqzCMA1sp6aGgGQygVDM5VMPU7tXyrUO9JG6svGw
-	jTuE8Mmq8g07uYIxOiApAkkOgSedeXPJ6YBRbhawvWFUiDvfaQmoqMRu8SPvLdRkeyMwcGZ5K8p
-	qkKwZ9hHsiMzkQqzKiV1hN0Hs44r7F599cGycmXMtVE0PsrBAw/36mItVRh96yUb7bccPsumIHZ
-	XwVn2kr9Lncu5xENzNw2QdlFi+8HZ5WKepYAhF6QcDB6gmxF3LcqZpC/hpOa7C5e4t/gn9ACrJL
-	ZFgrmXJIa7pp88O4LgSMlvze4eiVNjhydQ2s0nRkwd6CRPvIJSxEYbeNBKXOHsr5OQVCXBPlWiR
-	/RR0z9lJoP3q9mo3vEWPVL/Esewod6tpwxq1QPvQxOVLvt4geUlHSC0LicFylP5+gpa67naC2d7
-	MwiECmODzAySsII2Lhew3pZZ8cLbRcWYMxxMZSOzUuv1d3ynD+9OeW2vQIAhcPp0QeiR1Cp7zQ=
-	=
-X-Received: by 2002:a05:600c:e41a:b0:4bc:33bf:4a0 with SMTP id 5b1f17b1804b1-4bdcf85be78mr423822515e9.2.1798840821340;
-        Fri, 01 Jan 2027 14:00:21 -0800 (PST)
-Received: from localhost.localdomain ([89.16.219.173])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda46c0163sm697769305e9.3.2027.01.01.14.00.20
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 01 Jan 2027 14:00:20 -0800 (PST)
-From: Stefan Dej <meteyou@gmail.com>
-To: linux-media@vger.kernel.org
-Cc: dave.stevenson@raspberrypi.com,
-	jacopo@jmondi.org,
-	sakari.ailus@linux.intel.com,
-	mchehab@kernel.org,
-	jai.luthra@ideasonboard.com,
-	hverkuil+cisco@kernel.org,
-	linux-kernel@vger.kernel.org,
-	Stefan Dej <meteyou@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] media: i2c: ov5647: Reset HBLANK on mode change
-Date: Fri,  1 Jan 2027 22:59:39 +0100
-Message-ID: <20270101215939.11543-1-meteyou@gmail.com>
-X-Mailer: git-send-email 2.55.0
+	by smtp.kernel.org (Postfix) with ESMTPS id 703951F000CA;
+	Fri,  1 Jan 2027 22:19:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798841955;
+	bh=g65LDAdhRikBtpV5z7dHlgUzDsoI+tMtUaDLorl/Lak=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=jAcO9RnKv3Vy8GwIPbgT+sdZoi+jw/mZ9vydTjhuH/ZwM9hmDo0GMHtKSnIg6Ivnx
+	 dxZeF38jtWRH1Y+JN/ptZY51FgCcEwnHgQI8lghrLQrDKODW8IVUAKmn3neLSSpkmq
+	 YRPfBuA3jtB2R0JMkZ7rsN7VMilnFkzGCkT/4JnLyqL4XLya4jhp9Eje9RDa9cdEHC
+	 iJsW8HveGQuu0BVZIyNQoe/DtzJqHGuxlczddORYCl6Mhh5AJnGvRxMjmz9K9cuewE
+	 BX8Wx+/kVpaRgIuDsJQFBSHYTDs8CogS3d4LpoB7EuFj09azokauQCAl+C+vtwOBk9
+	 6Bkwh3w+3Hpig==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 006525935A;
+	Fri,  1 Jan 2027 22:19:14 +0000 (UTC)
+From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
+Date: Fri, 01 Jan 2027 22:19:10 +0000
+Subject: [PATCH 1/2] drbd: reject peer requests beyond the end of the
+ device
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -102,49 +83,129 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20270101-drbd-peer-checks-v1-1-b3f9fec9a6f7@jamessawyer.co.uk>
+References: <20270101-drbd-peer-checks-v1-0-b3f9fec9a6f7@jamessawyer.co.uk>
+In-Reply-To: <20270101-drbd-peer-checks-v1-0-b3f9fec9a6f7@jamessawyer.co.uk>
+To: Philipp Reisner <philipp.reisner@linbit.com>, 
+ Lars Ellenberg <lars.ellenberg@linbit.com>, 
+ =?utf-8?q?Christoph_B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>, 
+ Jens Axboe <axboe@kernel.dk>
+Cc: drbd-dev@lists.linux.dev, linux-block@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ James Sawyer <james@jamessawyer.co.uk>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798841952; l=3915;
+ i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
+ bh=dTssznYgkAjZapS+c3lPm/VvyP3SLR2cjybuQYkDzIY=;
+ b=VRv5nTw1XSbgVgFzVEfKsQxx3TZIYibqezYtjIjxYmD+55gQf6hjvYFvGru59yJ1TXW1k5jy7
+ Qergu61ibqVCNekmle58KCSwRsmeQj1q3B00iDQQ0DtVY3CzNmnnRXy
+X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
+ pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
+X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
+ auth_id=1733
+X-Original-From: James Sawyer <james@jamessawyer.co.uk>
+Reply-To: james@jamessawyer.co.uk
+Content-Transfer-Encoding: 7bit
 
-ov5647_set_pad_fmt() updates the range and the default of the HBLANK
-control for the new mode, but not its value. As long as the old value
-is inside the new range, it stays active. The lines are then longer
-than the mode needs and the frame rate is too low.
+From: James Sawyer <james@jamessawyer.co.uk>
 
-Set HBLANK to the default of the new mode, as is already done for
-VBLANK.
+receive_rs_deallocated() submits the range it gets from the peer without
+checking it against the size of the device. receive_DataRequest() and
+read_in_block() do check, but the sum "sector + (size >> 9)" wraps for a
+sector close to the end of the 64 bit range.
 
-Measured on a BIGTREETECH Pi 2 (RK3566) with kernel 7.4, each mode set
-after 640x480:
+The backing device then fails the request. DRBD takes that for a failing
+local disk and, with the default on-io-error policy, detaches it. On a
+primary without a connected peer, all further I/O fails.
 
-  Mode        before      after
-  1296x972    24.2 fps    32.0 fps
-  1920x1080   25.0 fps    32.4 fps
-  2592x1944   11.7 fps    15.6 fps
+Add a range check that cannot wrap and use it in all three places. Also
+check the size in receive_rs_deallocated(), as the other two do.
 
-The bug was found while testing the camera with the help of an AI
-coding assistant (Claude). It also wrote the fix and a draft of this
-changelog. The measurements were made on real hardware.
+Tested on arm64 with KASAN and on x86_64 with v7.0: a request beyond the
+end now only drops the connection. On arm64, two nodes still resync to
+identical data.
 
-Fixes: 87b2b6cef208 ("media: i2c: ov5647: Add control of V4L2_CID_HBLANK")
+Fixes: b411b3637fa7 ("The DRBD driver")
+Fixes: 700ca8c04a0f ("drbd: Implement handling of thinly provisioned storage on resync target nodes")
 Cc: stable@vger.kernel.org
-Signed-off-by: Stefan Dej <meteyou@gmail.com>
+Assisted-by: Claude:claude-opus-5-6
+Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
 ---
- drivers/media/i2c/ov5647.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/block/drbd/drbd_receiver.c | 23 +++++++++++++++++++----
+ 1 file changed, 19 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/media/i2c/ov5647.c b/drivers/media/i2c/ov5647.c
-index e1120ca688..998a36133d 100644
---- a/drivers/media/i2c/ov5647.c
-+++ b/drivers/media/i2c/ov5647.c
-@@ -814,6 +814,7 @@ static int ov5647_set_pad_fmt(struct v4l2_subdev *sd,
- 		__v4l2_ctrl_modify_range(sensor->hblank, hblank,
- 					 OV5647_HTS_MAX - mode->format.width, 1,
- 					 hblank);
-+		__v4l2_ctrl_s_ctrl(sensor->hblank, hblank);
+diff --git a/drivers/block/drbd/drbd_receiver.c b/drivers/block/drbd/drbd_receiver.c
+index 4869434dc73a7..57ff22a3f1b79 100644
+--- a/drivers/block/drbd/drbd_receiver.c
++++ b/drivers/block/drbd/drbd_receiver.c
+@@ -1641,6 +1641,15 @@ static void drbd_csum_ee_size(struct crypto_shash *h,
+ 	r->i.size = tmp;
+ }
  
- 		vblank = mode->vts - mode->format.height;
- 		__v4l2_ctrl_modify_range(sensor->vblank, OV5647_VBLANK_MIN,
++/* Written so that a sector close to the end of the u64 range cannot wrap. */
++static bool peer_range_valid(struct drbd_device *device, sector_t sector,
++			     unsigned int size)
++{
++	const sector_t capacity = get_capacity(device->vdisk);
++
++	return sector <= capacity && (size >> 9) <= capacity - sector;
++}
++
+ /* used from receive_RSDataReply (recv_resync_read)
+  * and from receive_Data.
+  * data_size: actual payload ("data in")
+@@ -1701,7 +1710,7 @@ read_in_block(struct drbd_peer_device *peer_device, u64 id, sector_t sector,
+ 
+ 	/* even though we trust out peer,
+ 	 * we sometimes have to double check. */
+-	if (sector + (ds>>9) > capacity) {
++	if (!peer_range_valid(device, sector, ds)) {
+ 		drbd_err(device, "request from peer beyond end of local disk: "
+ 			"capacity: %llus < sector: %llus + size: %u\n",
+ 			(unsigned long long)capacity,
+@@ -2627,7 +2636,6 @@ static int receive_DataRequest(struct drbd_connection *connection, struct packet
+ 	struct drbd_peer_device *peer_device;
+ 	struct drbd_device *device;
+ 	sector_t sector;
+-	sector_t capacity;
+ 	struct drbd_peer_request *peer_req;
+ 	struct digest_info *di = NULL;
+ 	int size, verb;
+@@ -2637,7 +2645,6 @@ static int receive_DataRequest(struct drbd_connection *connection, struct packet
+ 	if (!peer_device)
+ 		return -EIO;
+ 	device = peer_device->device;
+-	capacity = get_capacity(device->vdisk);
+ 
+ 	sector = be64_to_cpu(p->sector);
+ 	size   = be32_to_cpu(p->blksize);
+@@ -2647,7 +2654,7 @@ static int receive_DataRequest(struct drbd_connection *connection, struct packet
+ 				(unsigned long long)sector, size);
+ 		return -EINVAL;
+ 	}
+-	if (sector + (size>>9) > capacity) {
++	if (!peer_range_valid(device, sector, size)) {
+ 		drbd_err(device, "%s:%d: sector: %llus, size: %u\n", __FILE__, __LINE__,
+ 				(unsigned long long)sector, size);
+ 		return -EINVAL;
+@@ -4799,6 +4806,14 @@ static int receive_rs_deallocated(struct drbd_connection *connection, struct pac
+ 	sector = be64_to_cpu(p->sector);
+ 	size = be32_to_cpu(p->blksize);
+ 
++	if (size <= 0 || !IS_ALIGNED(size, 512) ||
++	    size > (DRBD_MAX_BBIO_SECTORS << 9) ||
++	    !peer_range_valid(device, sector, size)) {
++		drbd_err(device, "invalid deallocated range from peer: sector: %llus, size: %u\n",
++			 (unsigned long long)sector, size);
++		return -EINVAL;
++	}
++
+ 	dec_rs_pending(peer_device);
+ 
+ 	if (get_ldev(device)) {
 
-base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
 -- 
-2.43.0
+2.98.0
+
 
