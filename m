@@ -1,79 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798765467;
-	b=B36VKHy9SlkHC630fY+4wdDTZxH6SKWdU6mgvYZ204dUiJIswqq/jqV4KkSVVVB6iqU/
-	 c2ARWLjSjez98eTQLfNSqB62krRBQjfLQotqXl1ZRX10kRotwTncN5QTaBFxmPkTbX9ZC
-	 tjXcXcvo4UKT1cH8LHyGpXjb1UqXUMLquIaDrB14w5fzxmPiJoHIajEe8vhu5H0pxp0ho
-	 6upfdTetYC4QoO1+h75mMRVl33NkKuzyjjB39n8YPU6Isl9b6dnGTR86Trj1l8dMF32c2
-	 ASEEcLgNko6X89wtPeIGfMDQ9qdDUYhY5jKtujRV96ugjGgoO3XiQpRH+yvW+1KLBJA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798765467;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9x9S6GDzEifbFROqsayPHX9VydjLsiODOb3MT2TLkvc=;
-	b=Qpmse/cx5pPhLucbPSFj8uJsjogB6Wfea5cSXoHXp6RhkBfj0coqPD56TSZI+SlsZo5r
-	 f4tAqitBpmzyYApdL/KinaB5YsyhtvFZ7+996JyYvGn725UXpWFwCwXKetdvDWvVQalsG
-	 KQA63V6YMkr4x2HLeOe2i7FNvRzschF4sqaPGAFxgeYwgjP+d38dXrvx0qW4u6QgpayV1
-	 xBVwNKknl0UlxTcEESqFOdz/BhwMP/mWATDZcL3eK6BKtKIxPOsZxXPQx5RGeM4ctqbm0
-	 pn70PO4biCetDp/s5vIKQeYym8LbvEVMzIIpF1zbYd4CnUkMTOgNj7PavGrya7xEaBg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TNhDSimd;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1F22606A690;
-	Fri,  1 Jan 2027 01:04:27 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TNhDSimd
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798765467;
-	b=BvtyLr5ggetwXLXsri9a5JFX6SFGk+k04YSo9RdM/S1xJRQ9qslbHmgsACEUfNfi3BZW
-	 ckplkEBmgXUjUWAYcIKIYraCkrRYsEcC753hU4Mb758dTvG0xa/NZvmpx8qn0NbMrbJrK
-	 Zj/KYHsL1gCrJzSxSl3cPRROUBN5zPZZnrEbDsfD3sxY68JzBEVFd99mRhvMZfpbKlQWq
-	 i8xgkEY6HjxyermvI9GgoxKTrCcsQ5mJKA7I8wGAx7pd1uPUdYBkMFQo/jPAvuu8ODmmK
-	 2dyIyNhqt1w2c9P4olY3HNs004JG+/nwrUfal+sdzrHK6leiCAfTOXCfwWKJZeixerQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798765467;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9x9S6GDzEifbFROqsayPHX9VydjLsiODOb3MT2TLkvc=;
-	b=fS/so1l22LY+25Ty17CaON0m+LYjb9/XpYFlFKBAYo2S4YZQRRkshMLWZWiC69Oh67TL
-	 5JMk27Z4BWW+ZSKWPQaNKUIq6RbbOHJ0/0ax+2cAEDUiBd+ZhwFJ5mpoyKwE5ZJtCKJ5C
-	 JcrXsJQ/2W3PZ0v89j5pVT+PavwgWf4XzYVoIdP0a5cgamyRiSdcsgaSq7G7uwYf7nOFl
-	 DPZf6LU2dPNUc/Q4xkt4U2oHmF2Y42bIlA2XtkzMxgqC6ALNHucJfP6Jth6oHQ3m2Qwed
-	 ULWreNdNpB+szQ5Wy/mguPHy6j9Rb1ZunAN7Qjji4dl9TPEQsZ48m/Drym5Flmv02GQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.173
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798765607;
+	b=ZUsJhf/LXgbfzcY9YpdY8eeMhbk/27uawWNFTfs4DhUQYXWwsa712sHyuvnbWn4LT3MD
+	 gWxn003+JJ4qnFSTxNixN5pZXGSxQ24xmqNgHH1vde6NAdPUgVQfvm/wEaWZ6qxCzJFZL
+	 c2LsdOlfj+O90lk3f5FzNJV+dPEO/C7VNIkFXEVGHduShtJvL4NfGUDbrctHcdiu3LO+P
+	 hxwxFz2tf2xxM25+umypuqIaIrC71gRhmI5ht+j56+c/S9n2Az8gP8Fv+XYB14x2bUurj
+	 tvTm/OUZTR/7zrh71YYijkex8XHhNUjz9hQCfIAXM+OfVU58Xbnd8HZ6UPXQV7PrY5w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798765607;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=GjcFxWryNdRsPGkHBcKz6r7d0pSbsG98FhLrzbXha4E=;
+	b=FOI7h51YJa/FXGce5BJNdo76rTkQPEpYqEY4B+DBSDP81f6Mrbe++pe/B84DCLL5kpjD
+	 HsUTNlYv5aYKSgzjMKsA5/0EwkaOLyC72Avdi18NbAPRnzDh2/CnkxC3+Af5WUXfcUkFn
+	 faV6zK2X+lYcSgLW16r053rYXm7OXYPbv9ItOfhyzDp5nXUW/w3gyHkzy3/nI31DDER8W
+	 j3Uj/XSKSJi6MH989UG9ilN1HQf5BXYF0FlXE2MldzBupFdoQZuaXHT3WTPiy45iw/ZV4
+	 BX/oeDqy7M70RG63amqAcKWQauK0l5bmoQ+fc1alL0/UDHknGnEe0OmZSix5c+h8xYQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wu1IuVg5;
+	arc=none smtp.remote-ip=209.85.222.173
+Received: from mail-qk1-f173.google.com (mail-qk1-f173.google.com [209.85.222.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4B2B41F000D1;
-	Fri,  1 Jan 2027 01:04:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798765467;
-	bh=9x9S6GDzEifbFROqsayPHX9VydjLsiODOb3MT2TLkvc=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=TNhDSimdgBECExi8acdfYvB42D1YOOkCdUsIbW9qKNr0VhGm0FLGqtMVhYqWgNOb2
-	 LMpVwSCltuu3YQtvEuK8aaRf3dFPsmBPYWkRpz28A9WxZrIAAjDy7DUKum9PF/2Lxi
-	 cn/Dn1rkdXkzAGr9ra3EoMMQwdAS2y1mDl1BHHAOmhrNWNS1leGSCc75O40HvsFjTU
-	 bUj00m2NpyO8CfzkzGMHtrazJ1oS7+xgXUiaBm2c2XToTnqxvt7zlk3dSqoYlRLefW
-	 9SgdyxBmPQ9TzWxAJH1iQF1MiK5tL3MP8ZzWoXtuO2DlNtL073st2dKkal1W543RkY
-	 IMrn+T4I6f6ew==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CD46654F75;
-	Fri,  1 Jan 2027 01:04:25 +0000 (UTC)
-From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
-Date: Fri, 01 Jan 2027 01:04:22 +0000
-Subject: [PATCH net v2 2/2] net/sched: cls_flow: fix reading of the VLAN
- tag
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DB2E606A31F
+	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 01:06:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DB2E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wu1IuVg5
+Received: by mail-qk1-f173.google.com with SMTP id af79cd13be357-954564905e3so1017115185a.3
+        for <stable@vger.kernel.org>; Thu, 31 Dec 2026 17:06:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798765605; x=1799370405; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=GjcFxWryNdRsPGkHBcKz6r7d0pSbsG98FhLrzbXha4E=;
+        b=Wu1IuVg5o+yBVQbxXbRZdDv0I+eoHwi+1T8cS0YsXEQDnY2YpufZvuGHnIOLEQ07hB
+         K8FzwhWLXN+x1TgN7v9Meu9JzIFZzYkOC/S1zul345FatcYci4x94Kjp5I8SA2ssTxNl
+         bYzsMRiaMPFkMKHfJb88yDljG2eSyAnZvkbKQpfYu1HqKcpFDH2TSjQPO03c35O87vgv
+         K3fAUa1d+/Nh8bZoeM3gsTlkNZUaQke0KNLuOVg0NaTA+UTj7rv7QSW75rospIS2XBim
+         gcUQwjPPZsBAbI/ccv63PfT8IG6Iyf/YSkF4xWRVuASKbLDaLMjzUfaBqAMBAwv374aJ
+         jkKQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798765605; x=1799370405;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GjcFxWryNdRsPGkHBcKz6r7d0pSbsG98FhLrzbXha4E=;
+        b=265DultWn2m31w7BqeQJpm3XfkJEC3cdo40h5rBbjL37ZkIrPDeeNoeNNAgrekYdEH
+         Y4cVicGIzISb7YOViMv4yqL6CzdILOCYyGJopYUnM9FuKVf3wnMunfDZcWZMP8xdmjfy
+         tZZTG5z8BUlesehMjOHOnCFBAEcwAZ+2Lq3c41Gn3sIzwwUwOVhXTe0uwK96ng2zg3JL
+         7SxXjDFhX/PZ3mjYE/a9vzaU5rfm1SFI49nhsgCrGx+eoW9bk5v5FDSRQt6xeEAs9Koq
+         tZauVGwbRm2V7cAOy3+7SVg1ZRyJBxqk1KFq+2HohxSvQRRZArxPUzmI1EYPz4XywXZO
+         hLIw==
+X-Forwarded-Encrypted: i=1; AL+hErHOiZiOSWlPzAtZAdRYYl8JRPzw6l1jFRNd1gAfANJgeO4WiZwbwmQkO0zT9+GnC7o4+Gv0W8I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGtqENhDJxd/TmIV9zLMsFbWG+Y2vRpmvnIeUVZckd+xbCqMin3
+	uvwhAnIzi97/STdPORG+zwnXX80WJ8nxTmwXkwHa2WRe2JUAw51pYiF2
+X-Gm-Gg: AZFdTZd+sF6nhvhdRwgFB3sgf1DTvzB15fqvmuU7qmG8McniNSi2joexWnVyeuEQPM8
+	xngEHuF+Tux+/QD/Mx+gmaHXhGDZ7vSap62aJjPnV0zLF9PjCmOZZnS4x/pjpRWshM/pu3qB1pS
+	FBWLF3fvDE0x+gbPFDuMN79NWidcNtb9h7626M5P8T3G3ULN7TThKsWydrxilfeVGUuj7Wn70J+
+	BkGaKbU/Ld3HpuJKsSLmXAoP2CTXLfD57LB0DPg+l+So3dmamX0t+0SuufE88LpQrP6ZdOJtKsx
+	ZnXUOz4tiHTx4i3I76vvMzZXfaRBYboAQsw7Qit6aBGiLWUbi1A/nAmnq0CcLCX5GzZwZZBIjhk
+	VsKZme8b5aqdLh4qlz9N9bJCRKachg14T7NylGCaWSySCzP8Qy+mm0fA1szHsWWEOrd9wuCI4yM
+	99eLecz+qkTaY/d2j51cKttW87PXR+5H1H9uueMDaqunN0YEEZ5wqwdlXbjJAUA8artZNwxN1Jq
+	2bkjX7d9zeGLpa8q+rhfuWE1puyX+xD++Z9lJFtJZR8278Q7MVBBQI69d4gO4m4PVyuHl19NLZw
+	+Nwp0XltrpootB4Uc4xhwXNAbQSHEtqEb1s6c8k3l1xuegOsylS3uV6spfCGuXoV0k7h3eADPqd
+	/WHwcih1/BIegPDiJpdcQlW7MO3ABuJJhZ0PNlCyUSw==
+X-Received: by 2002:a05:620a:7107:b0:94b:b2b5:4078 with SMTP id af79cd13be357-95628aacfc4mr5977236985a.4.1798765605627;
+        Thu, 31 Dec 2026 17:06:45 -0800 (PST)
+Received: from 14900k.tailf8403.ts.net (modemcable085.159-22-96.mc.videotron.ca. [96.22.159.85])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-953725c0feasm2738744385a.38.2026.12.31.17.06.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 17:06:45 -0800 (PST)
+From: floydiansound <djfloydiansound@gmail.com>
+To: devnull+codemunkie.gmail.com@kernel.org
+Cc: bentiss@kernel.org,
+	codemunkie@gmail.com,
+	erikhakan@gmail.com,
+	jikos@kernel.org,
+	linux-input@vger.kernel.org,
+	martin.oberleiter@netixx.it,
+	stable@vger.kernel.org,
+	floydiansound <djfloydiansound@gmail.com>
+Subject: Re: [PATCH v3] HID: steelseries: Fix Arctis 7 (2018) receiver lockup on status poll
+Date: Thu, 31 Dec 2026 20:05:40 -0500
+Message-ID: <20270101010540.510617-1-djfloydiansound@gmail.com>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20261229-arctis7-2018-status-fix-v3-1-2b56937c7fb5@gmail.com>
+References: <20261229-arctis7-2018-status-fix-v3-1-2b56937c7fb5@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,86 +104,32 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270101-tc-vlan-ingress-v2-2-5f32b2606252@jamessawyer.co.uk>
-References: <20270101-tc-vlan-ingress-v2-0-5f32b2606252@jamessawyer.co.uk>
-In-Reply-To: <20270101-tc-vlan-ingress-v2-0-5f32b2606252@jamessawyer.co.uk>
-To: Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Willem de Bruijn <willemb@google.com>
-Cc: Simon Horman <horms@kernel.org>, 
- Vineet Thakran <vineet789thakran@gmail.com>, 
- Stephen Hemminger <stephen@networkplumber.org>, netdev@vger.kernel.org, 
- stable@vger.kernel.org, 
- syzbot+433fcdf30a7bbd08fe2f@syzkaller.appspotmail.com, 
- James Sawyer <james@jamessawyer.co.uk>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798765464; l=1997;
- i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
- bh=7MCpxLvS7foQtsLJeK1Fd3NH+3G6WVF1aO1A8f7AGHs=;
- b=czo2srih6VImXIwLVi3T22CcirXsNfB50Ga2vtMqN327/m13I2+TVjFV22qziz1rlYWyD+Icq
- g+l1jlwfwJ3BAvRHmml3sadfGYoGYd6XGJHSEYPozbi4c6TBtrlQ9XL
-X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
- pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
-X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
- auth_id=1733
-X-Original-From: James Sawyer <james@jamessawyer.co.uk>
-Reply-To: james@jamessawyer.co.uk
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: James Sawyer <james@jamessawyer.co.uk>
+On Tue, Dec 29, 2026 at 09:04:54AM -0600, Ben Zweber wrote:
+> Requesting the battery level while the headset is not linked to the
+> receiver breaks the receiver until it is replugged. Right after
+> plug-in, the hub disables the port:
+>
+>   usb usb1-port9: disabled by hub (EMI?), re-enabling...
+>
+> With the headset switched off, the interrupt endpoint starts failing
+> at the polling rate:
+>
+>   usb 1-9: input irq status -75 received
 
-flow_get_vlan_tag() uses vlan_get_tag(), which is wrong for a classifier
-in two ways.
+Tested this patch on Linux 7.4.0-6-cachyos (x86_64, Intel 700 Series xHCI
+[8086:7a60], root port 1-1) with a SteelSeries Arctis 7 (2018) wireless
+receiver (USB ID 1038:12ad, bcdDevice 1.19).
 
-If the device has NETIF_F_HW_VLAN_CTAG_TX, a tag in the payload is
-ignored. On a veth device with default features, a frame that a packet
-socket sends with VLAN ID 100 is classified as VLAN 0.
+Before the patch, the kernel journal was flooded at ~1000/sec with
+"usb 1-1: input irq status -75 received", the receiver wedged/dropped off
+the bus until replugged, and power_supply stayed stuck at 100% / Unknown.
 
-If the device does not have that feature, an accelerated tag is ignored
-and skb->data is read as a VLAN Ethernet header without a length check.
-On ingress skb->data is the network header. syzbot reported the missing
-length check:
+With this patch applied:
+- Receiver plug-in and headset power-off / power-on cycles produce zero
+  "input irq status -75 received" errors and no USB disconnects.
+- Audio (Game/Chat/mic) stays stable across power cycles.
+- power_supply now reports live battery telemetry (e.g. 27% / Discharging).
 
-  BUG: KMSAN: uninit-value in __vlan_get_tag include/linux/if_vlan.h:567
-   flow_get_vlan_tag net/sched/cls_flow.c:236 [inline]
-   flow_classify+0x1b5c/0x2ed0 net/sched/cls_flow.c:326
-
-Use tcf_vlan_get_tag(), which handles all of these.
-
-Tested in a VM on net/main of 30 December. With TX VLAN offload on,
-10 of 10 frames with VLAN ID 100 from a packet socket are classified as
-VLAN 0 before this patch and as VLAN 100 after it. With the offload off,
-the class is correct before and after. The syzbot reproducer was not run.
-
-The bug was found, and the fix and this text were written, with AI
-assistance (Claude).
-
-Fixes: 9ec138101f8a ("[NET_SCHED]: cls_flow: support classification based on VLAN tag")
-Cc: stable@vger.kernel.org # needs the previous patch for tcf_vlan_get_tag()
-Reported-by: syzbot+433fcdf30a7bbd08fe2f@syzkaller.appspotmail.com
-Closes: https://lore.kernel.org/all/6b2fbdf1.61d2ff64.2be1a.0016.GAE@google.com/
-Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
----
- net/sched/cls_flow.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/net/sched/cls_flow.c b/net/sched/cls_flow.c
-index 2e1825f09ea1..e3661fa72fca 100644
---- a/net/sched/cls_flow.c
-+++ b/net/sched/cls_flow.c
-@@ -233,7 +233,7 @@ static u32 flow_get_vlan_tag(const struct sk_buff *skb)
- {
- 	u16 tag;
- 
--	if (vlan_get_tag(skb, &tag) < 0)
-+	if (tcf_vlan_get_tag(skb, &tag))
- 		return 0;
- 	return tag & VLAN_VID_MASK;
- }
-
--- 
-2.98.0
-
-
+Tested-by: floydiansound <djfloydiansound@gmail.com>
