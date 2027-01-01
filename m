@@ -1,91 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798813724;
-	b=HwsvWiENaJIu87d7y7bT4GMQjijtxmWFCelI0ZB9rN7jhE6l9p7xr2Mow6RHbwwjDwYM
-	 El5zLt5qVZcHvMEoONUSWyqR1b41RHcd7kifMAgmc990SEHHabmCqkcJBK9UH+aAC6B7F
-	 khT6xMmWCezQS3BLRy63bF2onlP3zIpGuGo9pr0l+hNlga/c0DYYZhKd1K+WV/juyNUWb
-	 XygNb68CgT52Hv2wQuISBIi8MAdcx02ipeQEHoY12bb9PIuJaPp9xpqc2v7jF8YQp1Zi3
-	 9n6U1P+0AlBnV7XL/IR9NEWE7IUspqaLFDL2C/kel3MaEOsJfnXamtwLlsgHtWafaYA==
+	t=1798813769;
+	b=kkwIHeRyM3j5NlBK6NpoiSCDrYzL9pVdlvb046IijXcFnlMm5KO9DyOQutEJeDzH0kNY
+	 HL5OtxtUUU6rvO1NA6epGhTRLSxoaxxOX3lLS03nPNCx2n+XAjZqJugRx2505HMus/2sI
+	 Lw60aqH2NGJnhnFPiaHpJQM83EzBie6M1uOcAApO2neq+mBDsDprDT6fvgTQeZ4rrC6o8
+	 aretrQfbllvyNlajyJcbtTgpO7MagmghGp5mqV//d/1+UYAEM2+8wQ89jCJ28NophoBto
+	 oqPpZEUaztb5sqXZ8eHOF87wa4vxKQpPuOGOaSoCS0+GSMreVpOKFRUkw2xxn89VrZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798813724;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798813769;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=eZrwnTgXN7bOJ9Ws7+txkF3364NfypymtR4U6slvk7I=;
-	b=HQXm7otDDV5dF+osaZfrKLbPdeWotzPCo+saRufuzcvyXtnLyb9DSpgR4rx0Z16yTkWe
-	 GPe7mow3O6hmlHbk157pdo06MeDxSMzKBH7YMJGNu3Bq+wYlk+iT0im21+azNPC2xJRpp
-	 ZcouHGFVtXl+083VEjcKKN1r19Dk4weywE4FPocJEIf3dQ5k15I7awGrv5s5m1ot5jX+u
-	 weezq8x/Pk/V/y576hqwUDTnLp3ohFQKBVh3LwOntVDx++1JK9WFT7iRfgn01IvdMfrqs
-	 A55A0kn7sRvoEIeSWIYQ/4gD78/4pMiTqXU1EhkqS2UctgHp8V+EJG0AtpwxMhGQH9Q==
+	bh=YHSsnH+BkZdn0TMU6bkiOwGqbYXoMz+glS/26ZwqTac=;
+	b=kXC8BxJplwy0qqH/hdw+TCFLv9dXUJyzGOYM/RcHA0ketEtBEj2Tnt2EB6htubZ+Fg/k
+	 Wj14TMLATdd9Wl0EJWPKt7YlpWrI5sgiwJ9Oqq/BV9JnBgrunSMfE7ztiL2B9g32yCIV5
+	 /06lg7xh9QtZVUoZ8j2WpTkN4gF2lfbw89BXYkCddg56F3CNiR216fE9NQt68jRhhQe8/
+	 wLT6j2Em2NngkBMGtGxRyp4YeFfQiU/V+rG4azU4yUgVLGsr1OflchRFuJb9uzgEuV8Rd
+	 PE5bCutnYJKHx9eB4b01jqzQQiVJdGB6Sf20+9+OaKiixI+74wDbgycMpymaXtjAeGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=COH93uc3;
-	arc=none smtp.remote-ip=209.85.214.176
-Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iQnoXgGK;
+	arc=none smtp.remote-ip=209.85.215.182
+Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72436606A686
-	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 14:28:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72436606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33568606A31F
+	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 14:29:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33568606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=COH93uc3
-Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f721f49a7eso47376605ad.1
-        for <stable@vger.kernel.org>; Fri, 01 Jan 2027 06:28:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iQnoXgGK
+Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-ce3fbd1c7a1so3673061a12.0
+        for <stable@vger.kernel.org>; Fri, 01 Jan 2027 06:29:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798813724; x=1799418524; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798813768; x=1799418568; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=eZrwnTgXN7bOJ9Ws7+txkF3364NfypymtR4U6slvk7I=;
-        b=COH93uc3W6NXlynn2gs0bmb2htgfCUxkWMlQZC4wieys+qVsYNkA/UyE7CpXGyOsNF
-         J0xnOrhNc6tavPdTB4tBptIma0VRgWsVHZ+RpF0lSAERID/E7loN7qzSvgYqbpW1ikHD
-         tbgMK9xU/BR2L6O1fTpYLeLOvmCwEz52o6bYXDrtap7XmTh+L5NN34btv/k/1BEpUtQm
-         Lt6O/xw8mEoAgDYmao11StSbM/6V6yUJa5BFdglpNtqjNtguG/nZhDLL6jG1YYe69rNo
-         OFb8ES0wCvPfNPKCQRK4mrKnZKYKHAIUxU85lWNt0qLAwyV9UmAJzMNHbzBrFAD0sQis
-         1g6A==
+        bh=YHSsnH+BkZdn0TMU6bkiOwGqbYXoMz+glS/26ZwqTac=;
+        b=iQnoXgGKBK4LD2yQzT7Mec5id0raMEeUQxkweYAaB/iYolr0Zxj7X4nudhKGwpIy7l
+         04isvMWwIYgP/u+jpIwQ+vyAOXtv7bT4Q7VZo10L3k/t09xqQU21mBpmpM3dJBcg6hWC
+         wPvEv+F1/Dhj4LGpylikMXEqUkbyJMu+R48FtUww2PE7pVp3B2h5Q5tuRXzwwVbI8Pl6
+         nI7WW7RvTdBeu88YL59RZSJR78pYEJYhzLVLuyzUPevQ8f7Zmq2JuXPy9x3x1dJIx/9x
+         EIU2nbLUWr9JTWURS5FoyiA+CxIKw+7Wh+Hur6FlFh6KL/9IxtIa9hzOjqVfT3MN1lP3
+         K41g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798813724; x=1799418524;
+        d=1e100.net; s=20260707; t=1798813768; x=1799418568;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=eZrwnTgXN7bOJ9Ws7+txkF3364NfypymtR4U6slvk7I=;
-        b=c439KfnhD/xtTv4wXEDPrLcPv0cxp1snnOBJ9fz6yyjcvGlnfMHmp7nJB3bHcTpkEA
-         lxJkdxUTbiEkS7/K5qMnSnwT7OwkJ7k57YwMHkR42PSt2oESwECV1zt23ui9Jj7hJRWG
-         RbwRJaNIYt67d2vQqNte3U3v45nWDG6zENDflz3ZcCwKtR7STt9clL4kXneygH4pE4R5
-         mBr/Pv8ekRHWrAPVGfbdqTs8jc9SYEBQkQzAyP5/GT78JjQn85qYuWau0zEkt8Qa0hVZ
-         paSn14wim/AR+LaC+uxeOxBr9cld3ddXyYQkrkJubw5RmbeGR6lzy4aLan5hdhUy43e6
-         7RQQ==
-X-Forwarded-Encrypted: i=1; AL+hErEMPisvDgwP660iqbZy+D0gzVxxxXwGytVbVEl7dQz7Ui5q+pKWA32b5G5USTwGBlMW0HJXNAY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHhmBD/cGnDpXdwQ2L3Xt3x/PNlxhU1yA/lTX4z61uYV9UJmrpU
-	hjCcNLGYsHeqtcL20RA7X92OLQnJMEQ5Cn75Ig0t+9YYb88ciVwv4R90
-X-Gm-Gg: AZFdTZdnJEuZcU3z4+UlJP7Mv1V+c8KXL1fYmeEe7P1Lpt3o1KdMDJrBmcTtDiM+t+X
-	iOiOq7yE/VKAyf7iiy/VVivZ8VriRg6B9DIGKaDSdxEcVe0qvXRg2ffduzApmWxjf1R0pscDW7Q
-	FlCAiYopLTckmoDecA8xjNi9QSOgbcjFSO9vwH8GB+EUxTgQx4oK0ahkNS13xydPMGkNpKDNufz
-	NJ07sERrBLf8aaBWAcycoN2DwogzHqGplQRw0ZMIivKZbrxf9Ajfd5wqLTObN3T4bkclViv/mFR
-	2XTqzz1SqjYR2BAgE5FuAg6ucnFVfU4KLaViLTE4YW8X8eHSNR9n8Kz6DcdXPmFGCnIm2EwTHt6
-	iSII4tNqZgV36vtn8Q3X547p4NdCpFZ7o4vNWjIzHAtPqhQ0MSGg2XGNaYuq/bMr0T88EJF2aKC
-	lRXk+V5K7ZS+PaV1e8QtcRE77dYNgPL8RykqeLCuxjJiwm7/kY1Mid8cS5qgLHihCnb5tpWYHuI
-	vdpwhRCM5TV95rAPsEY6uzsp/Yfg8i4QSdwJFp7DRfmPdiAqoBt30sO6y/q7UUfo48hhl068XZD
-	7KrPJm7Htg2pj1NhoWWKgTw0e8ppJdMxkLQKZApvttml46BeAsSK6f+yrCpQjl3l2tU=
-X-Received: by 2002:a17:903:37ce:b0:2f8:8b37:5191 with SMTP id d9443c01a7336-2f88b375212mr52646515ad.42.1798813723571;
-        Fri, 01 Jan 2027 06:28:43 -0800 (PST)
-Received: from osman.mioffice.cn ([43.224.245.178])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f79964a40dsm191307705ad.47.2027.01.01.06.28.41
+        bh=YHSsnH+BkZdn0TMU6bkiOwGqbYXoMz+glS/26ZwqTac=;
+        b=tZ6kNRvR3qb5FHg4OrrzWBRzRY6Ci2rSFRlvZmDoOgyP3B/RtdEokloQK/39d6Nlup
+         zsB2Jc3Fh4Od8xA1Co11bvE1bLI+kiSXMCHa2Og11UnAgC163vpBocRLYGgiAWdLlvwQ
+         WB019MV6kM5TJZ5i+SOI12a1uxunkenTLnlMSKK8SddN8lmQflBd5QRi59x9cDkCHdDG
+         M53tSpt9u+6ZUUWf5uUXXFXtu0C9UWQasa2W+g8pr69B6aIh9z2zuip/Td/t9sT4lMXk
+         UMaDQ/dE2TwkDmnvXCmCDAX+AQ4C3/4LV6LIsgIiHHtV78rlik4i9B7mbl8Bf7jAseeJ
+         EuZQ==
+X-Forwarded-Encrypted: i=1; AL+hErF5nxbH9OeR2yrZ4fDXhVmlogRYS/QrXXGtDZqFcO25fqgVC1+71aQCqI/7YPVC7kxwsg6KW4A=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE3vCVIwio0g1UQpFoth3iAKcY9iQpfMP2hPqRnrJz2zWIL5p5t
+	Ft/YOCEqfeem6PmdTcUhwroeUqfeepcT2ALnIyC+YIAMsu34Tc8eL2Ug
+X-Gm-Gg: AZFdTZe/+f628Y1I4phH6QcobpS5GrF3Ol8nmgAKJoKitgNAQXlTZIC3ml6biW27B9A
+	pGhw1A8/IUwsB2tXEM/R0xl/9qFlxcaEo73CCHQeo9bReoicrHm0t6g6GMZ960TyiHDxnFI5hq7
+	LCi/7iZC4Yn/JlUejPgdfCipH5FrXsF2UtnKhiyEoBiCIGs+M2qbiArXW2w3FrMTRbGB8GVlLgT
+	EUUBX7dIatkZhl2fdQfUT3X8oXO5P2RHMYqhQ2gSV56GmPqjq56sCo7xIvi2fBbp2YjYTWEP997
+	rzfzbioW48iJEyDSlQiNTKnCkyvr9X/QyWTZ2guDAymLLpSYkchZ1vzQ6+ibxkrt0wjKabSm1QU
+	W9hD9Or6EsJwHpXY05TqNEIL5JO6FCi9ZfG0MzbKTcoVbfyagsutv/yB2fF275O2csJ2ryB10YB
+	oWW+hPChkna7/0pVykuAToeli+YII7tDRQmzeQmn6G18rP8kgbAfSsntDwRULewwgNuaAoaRk/T
+	rn7vBK5wrgMS7DIpPdLB3oY4JjpNc/14mEtVEz5q6PJkTGGgk1F1qxeMt8AgNSPz/1zXSH5al70
+	xZzB6ac5I1bfjgzhVKLCxCB4Cg/H8Nj/0T4/EkSwP3bLJAZQzup1vBbshq+sunkg0Fnf3izDwWN
+	oEJOo8w==
+X-Received: by 2002:a17:90b:5903:b0:3bb:e710:32f7 with SMTP id 98e67ed59e1d1-3bc210545c4mr19307698a91.38.1798813768420;
+        Fri, 01 Jan 2027 06:29:28 -0800 (PST)
+Received: from vineet-kernel.. ([27.7.107.200])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bcb91874e2sm20078805a91.7.2027.01.01.06.29.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 06:28:43 -0800 (PST)
-From: Zhan Xusheng <zhanxusheng1024@gmail.com>
-To: almaz.alexandrovich@paragon-software.com
-Cc: ntfs3@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
+        Fri, 01 Jan 2027 06:29:28 -0800 (PST)
+From: Vineet Thakran <vineet789thakran@gmail.com>
+To: kuba@kernel.org
+Cc: andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	pabeni@redhat.com,
+	vladimir.oltean@nxp.com,
+	netdev@vger.kernel.org,
 	stable@vger.kernel.org,
-	zhanxusheng@xiaomi.com
-Subject: [PATCH] fs/ntfs3: refuse to read compression frames smaller than a page
-Date: Fri,  1 Jan 2027 22:28:38 +0800
-Message-ID: <20270101142838.3534143-1-zhanxusheng1024@gmail.com>
+	Vineet Thakran <vineet789thakran@gmail.com>
+Subject: [PATCH net] netdevsim: fix NULL pointer dereference in nsim_get_ts_info() on VF ports
+Date: Fri,  1 Jan 2027 14:29:12 +0000
+Message-ID: <20270101142912.894178-1-vineet789thakran@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -98,71 +103,85 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Zhan Xusheng <zhanxusheng@xiaomi.com>
+nsim_init_netdevsim() creates the mock PHC for PF ports only, but VF
+ports use the same ethtool_ops. Querying the timestamping information of
+a VF netdev passes a NULL ns->phc to mock_phc_index():
 
-ni_read_folio_cmpr() and ni_decompress_file() allocate frame_size >>
-PAGE_SHIFT page pointers, which is none when a compression frame is
-smaller than a page, e.g. LZNT1 with 512-byte clusters on 16K pages.
-kzalloc() then returns ZERO_SIZE_PTR, and reading such a file oopses
-when the folio is stored in the array:
+  KASAN: null-ptr-deref in range [0x00000000000000d0-0x00000000000000d7]
+  pc : mock_phc_index+0x28/0x58
+  lr : nsim_get_ts_info+0x3c/0x98
 
-  Unable to handle kernel NULL pointer dereference at virtual address
-  0000000000000010
+Any user can trigger this once a VF netdev exists. Leave phc_index at -1,
+as initialised by the ethtool core, if there is no PHC.
 
-ntfs_compress_write() already refuses these files with -EOPNOTSUPP; do
-the same for reads and for decompressing a WOF file.
+Reproducer, with CONFIG_PTP_1588_CLOCK_MOCK enabled:
 
-Fixes: 4342306f0f0d ("fs/ntfs3: Add file operations and implementation")
+  echo "1 1" > /sys/bus/netdevsim/new_device
+  echo 1 > /sys/bus/netdevsim/devices/netdevsim1/sriov_numvfs
+  devlink dev eswitch set netdevsim/netdevsim1 mode switchdev
+  ethtool -T <VF netdev>
+
+Found by reading the code. Reproduced on an arm64 KASAN kernel under
+QEMU without kernel modifications or error injection. With this change,
+the same steps report no PHC on the VF and PHC 0 on the PF. Selftests
+were not run.
+
+Fixes: b63e78fca889 ("net: netdevsim: use mock PHC driver")
 Cc: stable@vger.kernel.org
-Signed-off-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
+Signed-off-by: Vineet Thakran <vineet789thakran@gmail.com>
 ---
-Tested in QEMU on arm64 with 16K pages, on the Paragon tree at
-6ad211033e3e.  Compressed files written by ntfs3 on 4K pages:
 
-  clusters  before           after
-  512       oops on read     -EOPNOTSUPP, warning
-  2K, 4K    contents match   contents match
+Notes:
+    Setup: net a3aa9c4fb370, arm64 QEMU, KASAN, NETDEVSIM and
+    PTP_1588_CLOCK_MOCK built in, VF created with the commit message steps.
+    eth0 is the PF, eth1 the VF. ethtool on the VF ran as uid 1000.
+    
+    1) Bug exists (unpatched):
+        # ethtool -T eth0
+        PTP Hardware Clock: 0
+        $ ethtool -T eth1
+        KASAN: null-ptr-deref in range [0x00000000000000d0-0x00000000000000d7]
+        Internal error: Oops: 0000000096000004 [#1]  SMP
+        CPU: 1 UID: 1000 PID: 66 Comm: ethtool Not tainted 7.4.0+ #34
+        pc : mock_phc_index+0x28/0x58
+        lr : nsim_get_ts_info+0x3c/0x98
+        Call trace:
+         mock_phc_index+0x28/0x58 (P)
+         nsim_get_ts_info+0x3c/0x98
+         __ethtool_get_ts_info+0x334/0x830
+         tsinfo_prepare_data+0x174/0x240
+         ethnl_default_doit+0x414/0x1070
+    
+    2) Root cause: ns->phc is set only in nsim_init_netdevsim() (PF).
+    nsim_init_netdevsim_vf() leaves it NULL, and nsim_get_ts_info(), reached
+    through the ethtool_ops shared by both, passes it to mock_phc_index().
+    
+    3) Bug fixed (same steps, this patch applied):
+        # ethtool -T eth0
+        PTP Hardware Clock: 0
+        $ ethtool -T eth1
+        PTP Hardware Clock: none
+        (exit status 0, no KASAN report or oops)
+    
+    Not covered: other architectures, selftests.
 
-The WOF path (ni_decompress_file(), and XPRESS/LZX frames smaller than
-a page in ni_read_folio_cmpr()) follows from the same computation but
-is not tested.
+ drivers/net/netdevsim/ethtool.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
- fs/ntfs3/frecord.c | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
-
-diff --git a/fs/ntfs3/frecord.c b/fs/ntfs3/frecord.c
-index e0a1aa6b6d20..07c85b365ab0 100644
---- a/fs/ntfs3/frecord.c
-+++ b/fs/ntfs3/frecord.c
-@@ -1957,6 +1957,13 @@ int ni_read_folio_cmpr(struct ntfs_inode *ni, struct folio *folio)
- 		frame_bits = NTFS_LZNT_CUNIT + sbi->cluster_bits;
- 	}
- 	frame_size = 1u << frame_bits;
-+	if (frame_size < PAGE_SIZE) {
-+		/* As in ntfs_compress_write(): a frame must cover whole pages. */
-+		ntfs_inode_warn(&ni->vfs_inode,
-+				"page size is bigger than frame size");
-+		err = -EOPNOTSUPP;
-+		goto out;
-+	}
- 	frame = vbo >> frame_bits;
- 	frame_vbo = (u64)frame << frame_bits;
- 	idx = (vbo - frame_vbo) >> PAGE_SHIFT;
-@@ -2045,6 +2052,12 @@ int ni_decompress_file(struct ntfs_inode *ni)
+diff --git a/drivers/net/netdevsim/ethtool.c b/drivers/net/netdevsim/ethtool.c
+index 3d65be44a04e..28afb004a6ec 100644
+--- a/drivers/net/netdevsim/ethtool.c
++++ b/drivers/net/netdevsim/ethtool.c
+@@ -202,7 +202,8 @@ static int nsim_get_ts_info(struct net_device *dev,
+ {
+ 	struct netdevsim *ns = netdev_priv(dev);
  
- 	frame_bits = ni_ext_compress_bits(ni);
- 	frame_size = 1u << frame_bits;
-+	if (frame_size < PAGE_SIZE) {
-+		/* Not via out: that would mark the inode bad. */
-+		ntfs_inode_warn(&ni->vfs_inode,
-+				"page size is bigger than frame size");
-+		return -EOPNOTSUPP;
-+	}
- 	pages_per_frame = frame_size >> PAGE_SHIFT;
- 	pages = kzalloc_objs(struct page *, pages_per_frame, GFP_NOFS);
- 	if (!pages) {
-
-base-commit: 1d02cfd3728388f8a2faf25e251e4bb7ac664898
+-	info->phc_index = mock_phc_index(ns->phc);
++	if (ns->phc)
++		info->phc_index = mock_phc_index(ns->phc);
+ 
+ 	return 0;
+ }
 -- 
 2.43.0
 
