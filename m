@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798762544;
-	b=F63NftjfMxek8+UfP5n9cvlzROwo0WkgNObyX9xFAZOFO4ljQ5XMfXiEdO81ntuIe6UL
-	 xGJxY2XLpsD8SBOzMWIdxnbVg+WeIJ98SYqOnlKwfnMIubrJ6KOC2HuQDq8h6NcWAgfma
-	 dJbVIszReEfm9rjYP10+BQuj8lDdSiY0RRveI9Oi2iaKGXWx8Byw1aJFb0eH4ELLaotAy
-	 aGMTU4gw54D9tZ2LEce1DbkmyYzRG4SklxqN8fB3WPMYAPrNlB4piuZLIA21K32KOSlAi
-	 m00rPmBUFHtlVrjBTTEh0uGx4uVHxD+TwL4El7QdnemqNDedYXRGR3/fT1cSCMa785w==
+	t=1798762574;
+	b=vKcPIA0ER99dtcQ1BO44+OXa+B35vqcfkuRcJqTjUM+U5/QvcOew62JkilmyxGNhaZRO
+	 T2W+4iwgXVBWrlqYxJ2ju/Nzkz8Y+aWlW8lX3jgjHaypePnZ0uQxx/Zksk2i0u+fPFmfv
+	 2EFcJ1Ruk9W+T0DhQWjrN8VtEofyQV6sBNyqDolo2oU9KN+5zmaYAQ7ZOiEFYZEuSoNSZ
+	 PUtW3gEzbmb1xNLbt2nlGsch8N4WvZJdYQEDPVuPCb8LaoNSo9ErY3TX+KyiERS3g1alq
+	 bbamNRBhrIQZ/TeMSe8MMw3+oSy2bhY9neeDnWVz66Wed1UJCa4TLyMhG8ttIWpFMjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798762544;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798762574;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=YnVyeHrc0vH50Uh9PMvs4HMMHumCfeCDXYpeYiCgsgI=;
-	b=jbBPt1rIus1UvhU50wOpkq+v49RGR+LRJjZnn9cut+ouqsdmu9jUxugHafuc2iJYf5Mr
-	 /5VCyvW77Hzbs14adTPIwYXj6VwIHtrOsvPAJkBv+0rOUgayqzOv93WkVnAKfvUHIW7Vj
-	 vbHdWrP+JRaFHpHHyM0WHf+4L7mE7gPwFG2nIZ9KQne308awjpKTltHFz2R/eSEPwQTGD
-	 qVC2C/39wPk2Hdem+3YsQsBsvjLVXQPS/lb7V/EvcTLL4Q4bBFtxdRweCHyyidPg0wP5p
-	 upyLvMl2txE6SnVuBhsdDyJkmhk6F+vahY3LlCltRXaFJUnQT84NGEA7xWU2Slram7Q==
+	bh=EyDyb0Fae9NUDpDn6Zt7uhkU3xM3eIhUNZ2OQz0KohM=;
+	b=g6jO8VqxspxL01O6vVZYJZz64IG8QJQuNI2s66XGUjZTqnJbeW9irlZVVckEmJhcJGyw
+	 /zIHqGIiqtfmdkg4mTGrydy+nK2AChKGHx3MtWmUUXIMhCdsCDf51XJ+axsa4MAuilwt/
+	 Z2NbcmiusCG67QxTiGR4R3DvrLmi71P5AhG+zVMjezQtBQL8jqTrKfkKiqg/EdJ0rf+DD
+	 IP/7z12rxBG5YRibAZvNuaO4K++O1FH3+d58Bjwy4L2Au4bscfQC4MZbcX3LMHiC/Tgvi
+	 SKNRFnaY86sI4tNu7G/UjiF4DT8l9CInOiitQBibtOXnth8gCRqyarh32FlzXzee3Sw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kKHKgQgn;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PRHwQ78x;
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DED5B606A31F
-	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 00:15:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DED5B606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1288606A683
+	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 00:16:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1288606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kKHKgQgn
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bdbf05de88so60798475e9.2
-        for <stable@vger.kernel.org>; Thu, 31 Dec 2026 16:15:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PRHwQ78x
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4efce28383aso5190684f8f.1
+        for <stable@vger.kernel.org>; Thu, 31 Dec 2026 16:16:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798762542; x=1799367342; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798762572; x=1799367372; darn=vger.kernel.org;
         h=cc:to:message-id:content-transfer-encoding:content-type
          :mime-version:subject:date:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=YnVyeHrc0vH50Uh9PMvs4HMMHumCfeCDXYpeYiCgsgI=;
-        b=kKHKgQgnCDw5kL28/7r5NBnQm4o3A/jJFGyWVOREu7SGkmIj33F0lqKEGu0dFvPCTg
-         Q0+QvjIlv2fzurR8WvnulNONd/wtfsq4Y9w6zNEqqYEcZrykYcEFIQ3DoLeMjzN3pVWP
-         KlBe8FZKzjdfnrEAris6/g9h6g6z7WkUnxl3DjvUU2rbN4WcacILkA1aUNLV3njmRoCW
-         fu5JH4DPfJGjlkZIlccCydIyn4/B8UqawApWfa2MVChLhVe+i8WNqgA8lRxRQogDKstX
-         xQckMvb+08OgoWbYe5QGitxVlu8zEVi9ntxatfgl2sKKTSqUdvy1DxQqTb1bCuK9dcb4
-         IRYQ==
+        bh=EyDyb0Fae9NUDpDn6Zt7uhkU3xM3eIhUNZ2OQz0KohM=;
+        b=PRHwQ78xH568BxgAsapc+bI2KSczjesT9o78M4ok2edEx7S6pueq3naCtcdNIwyJx+
+         G/pX908Y/mM7HiWSjYMunU05iOseO8YmKkdDe2KNUc0r9d5pH0JI+e2BCUXbE4PEM1Tf
+         8LpbKJ7FneG9dKlQecNLXr1UmRP6wIskoAscu676E2+dZfUp/2DF3wnIMCpQcSljhwqh
+         oreGFb0KSx7YZWJ84LPPyCi2KBxZN89ROzpRpkO4nyDmp2wscQALEX/MKYBEoXgm/V7u
+         MJClr4e7y5KVYgX54jIO4RzEkqJdRst1lCCVgVpFlwpGtU0EuzUP3R/dOiBXMKp/cBNk
+         nSNg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798762542; x=1799367342;
+        d=1e100.net; s=20260707; t=1798762572; x=1799367372;
         h=cc:to:message-id:content-transfer-encoding:content-type
          :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=YnVyeHrc0vH50Uh9PMvs4HMMHumCfeCDXYpeYiCgsgI=;
-        b=cz5XujOOoDkAhAasUVi8MjSHUihSRhek9zXt1/SAkRQz0EnfhoGNeQDc8a+mih9vIQ
-         1OkP5jhJnufXPt8PkyO7Db04mXHNC1IaRM7Kr5klyAqgbdj/EGWReODfZ8Y9W6FkENZy
-         31r9R8O77sCf9IGa0l6cQOQzc0JtU9AYGJwH2Iyf7UYrzbd6klDEjcNTG70nr+pjw5R8
-         E6lZiZvzhCliHIyhOUZiTWDeOVQfYDbmbWTwGLiXeLnoTNJHn6Vkypa2NU9A8lgYw170
-         s5vumIoujIExLPEOE7SWQ5aFAgpMA3YcTpS4mwVhW5XzGHTwDDzvRgNiL+gEdg/1q5Du
-         oSBg==
-X-Forwarded-Encrypted: i=1; AL+hErGCkQ0wBfcoP2Yyvw3IuHPArM+59g1vluQRnIS3lre3HgW5pQZhcA3nQO9BLhE/5RzvP0jQLkc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEw2T0GICVGEv4SBI8gvx9DZxDXRVrS79N1NWlsRP2d4VOE3JFq
-	WyobnnHFEj/UttPKGva/MajBYwc4W1DsYR8IsL2xVNssEayKPsTNUrNo
-X-Gm-Gg: AZFdTZes2VZimkcbHnq7JRn5Dy52DoEo73dTfuXzisBSnG9asM3I4UEQxeEcX77/365
-	/7z344nC4taAaR4Ag0zMzU13vlSDdC4Zol5L10IHTP4OqbEJ9Janv7zukCzUP8RLmgQrwB65wKP
-	sL7vy8NAB8lmUltRQSxm3i+oAUxWWWMVM+XcBf3E5SNbzrxlX6kaEcpt5u5w8aQUYCju6BKca84
-	HiVlBDR59989ZwOh7s/6hEQvKUJsd7fHbRy0FjxZkyLzjJ9ckOki6DQSVWSTfaQSB+wTHfBETMl
-	ykvgWYu1TM6/Z4U9VPAPAvfp/ICP8Vvk8KTsfHIuOMo8csWNjmQI614OALdROd1aWJ+/1Q2yrZH
-	3u9B2NSmMIUcXmYvTxiCDXOjgLFgpenCS9H3wGKg4LvwRIYOzGjbnLTfZV2A8472+9iE6El5Dfp
-	geuhS3TVQ9fMifBlg6jQpa4piK3kRlVLGTrs3Vbb0rjecvxD93l9g9G04eOLYrHq9Ko4aHQ3cZi
-	CNod/7RyeOMsbaO4gs8sny1Al8HmfXs0iXCBBKpQCVdfV3PXl6cpZM6Sx/n2bvPMCq9yig9S5+A
-	qOemzQrdpz2NbptGL4E0jhJZDn0S6iS0uABYnlWIV4yGZ7u/N9lUjQ848A==
-X-Received: by 2002:a05:600c:3e0b:b0:4bd:b730:83b7 with SMTP id 5b1f17b1804b1-4bdcf891a75mr492266135e9.5.1798762542116;
-        Thu, 31 Dec 2026 16:15:42 -0800 (PST)
+        bh=EyDyb0Fae9NUDpDn6Zt7uhkU3xM3eIhUNZ2OQz0KohM=;
+        b=mEN8ky9lTSfoLjBxt93HxOPKSs3ZDaMg1I4TsFrGOQOnn5DHhkDkRdIdNrmshnvL64
+         deX2/H286DxO8AL30hsyZMOs6RH/Hyndph5a2DN6+RtnQNVUkTxhXK7HE8A05ubzhans
+         Nh0WXBfRqo9NvjuOiZwNvM9l9YLwrDejmMQ8olCUUiaKzFauwORUAu39HDaK5ttmeKYF
+         G/xOc9BEm0V2rws0zBi67eigumrQIfwongxjH/jH+m0diGLKBwf+WneJbhKI0PAnUfQj
+         YFBzD23NNK2+sA8UVVnp+szDMEMN7KJH2OcaCcouZ9ep7pgaYVPBnI4YicOaEb+qRyip
+         q9nQ==
+X-Forwarded-Encrypted: i=1; AL+hErETaInGG0GP5SyTR11tf/buPU1xl8GvCuFn/OsFPXUkR9ufNdEhpG684g4koIOcGmBHGa3yUcI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH912jkQDXmgLCIe0PB90Zy17BtqhgH4smHgYKZpXQqLSY3BYtm
+	dxQ0ys6BLl9peZNHg1O7D49Vz6Nmos0dFtx803cam/73OR+LZx0tMigN
+X-Gm-Gg: AZFdTZegvc31DM3Dt/D2XSjjIe75lSglp3Nad2sUAphtHQKlt9kteyC6wpEGIhCOJlq
+	gFvWyT+3CN5vQ7z/1s85TrWD67fOlBwSd3l3qbghBE791Pt6FURU5u05n/hPYTpe1NWBlknMSI4
+	BP3DjiiLzwV+si7xrp9FVNUGv4e++579BdosCCFBb0n/WC0kdolLHBWQ71MRDB5eFxZQ18AFCXF
+	lhK8uOxAt0GjpoR5W5FCKDk9FjKKrO3cRixPAOOgdhk4E7UY+6BeLPH3Ws8p2ZioAfB9VYRsG+S
+	yOysz/AYkLBF7y+MptzwZLhKrL1F+S9GAomzJrSb2seMS21C4zBzvzbDwmXorweoLDpR2qJ11Ht
+	hvRjQCaxyxIsvMRmzglBRqQJ+Z68hlsTsq9HllFy3wR9+cUOEixAZ+u30R6X7k5V8MGPjbnWKE2
+	AFdk7WKJYbzLK1pM7cM41T5ywhj1TbUKq7MlS2KB/rDxnC8Jbmv1lQWNOZ4OlNyM1QLvOdu34/y
+	GpNIwcChR4shKPJc8znNqeFxT5f7F+iH6LRQmfkThb+f219KDZ9qVzQ6IYCJ+5LeJ13Bd3V/DWC
+	r46lLqrwfsnHFyXqYmY6Y6YzL0itrNrK4zJoe3ktYI5TZA001Z9L3xkBZA==
+X-Received: by 2002:a5d:5d03:0:b0:4f1:5e4f:8af9 with SMTP id ffacd0b85a97d-4f15e4f8f5bmr29855934f8f.29.1798762572346;
+        Thu, 31 Dec 2026 16:16:12 -0800 (PST)
 Received: from [192.168.0.13] ([24.133.120.15])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf4456d0c0sm151289835e9.13.2026.12.31.16.15.40
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f14e68a620sm50837063f8f.2.2026.12.31.16.16.11
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 16:15:41 -0800 (PST)
+        Thu, 31 Dec 2026 16:16:12 -0800 (PST)
 From: =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
-Date: Fri, 01 Jan 2027 03:15:35 +0300
-Subject: [PATCH] RDMA/irdma: pin legacy queue memory writable
+Date: Fri, 01 Jan 2027 03:16:05 +0300
+Subject: [PATCH] media: em28xx: don't release a vb2 queue on the radio node
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -93,84 +93,68 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20270101-irdma-cq-ring-writable-v1-1-5d5863600419@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQ6CMBBA4auQWTsJLQrqVQiL/gwwRitMUUkId
- 6fC8lu8t0AkYYpwzxYQ+nLkd0hQpwxcb0JHyD4ZdK5LpYscWfzLoBtROHT4E56MfRIaq67+cjt
- X5DSkeBBqed7HdXM4fuyD3PS/wbpu1zyacXoAAAA=
-X-Change-ID: 20261230-irdma-cq-ring-writable-ab18d5947ec2
-To: Tatyana Nikolova <tatyana.e.nikolova@intel.com>, 
- Jacob Moroni <jmoroni@google.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
- Leon Romanovsky <leon@kernel.org>
-Cc: Yishai Hadas <yishaih@nvidia.com>, linux-rdma@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+Message-Id: <20270101-em28xx-radio-close-ml-v1-1-3e52388682d1@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBBA0avIrDtgEoilVyldxMmoU9SUjJaAe
+ Pem7fIt/j9AOQsr3JoDMr9FJa0V5tIATWEdGSVWg22tN9a1yIu9loI5RElIc1LGZUZniFz07Kk
+ LUNtX5kHK73t//K17/2TavjM4zw8Iwze6eQAAAA==
+X-Change-ID: 20261230-em28xx-radio-close-ml-31cc3d6e6c7a
+To: Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Hans Verkuil <hverkuil+cisco@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, 
  =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798762540; l=2812;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798762571; l=1766;
  i=sariorkunemin@gmail.com; s=20261103; h=from:subject:message-id;
- bh=vxCz01NxlE8SHK4QNGskQuLhH9g0blP8mzXhRK2IrYI=;
- b=aqcwm6ycBNla8hN4gRizieqoEI3+SBXfmHiowKMp+HmA96enYpnCacWVeIatSqXpkctIXU/79
- m/ib2CfQ+nVD1sXkqv8Mjd3QfjnEFxzghIkUDVmtdqaZ//vwsDx7mHe
+ bh=3ffbxwvVQ7xhY2xaAMGvHW33JCKzCfBsBuhmbF02ScI=;
+ b=P23XB1Y+yoc2d1MtZZOCQRrfYBbmf6SL4D+UO6erKT9PjVloHWHlc6px87iyZTKjJsm4ldEcB
+ z0rVkeq6YgACPMADyohJQ62l1DV9iUPQB/yLE2/wDmmS2e12UQsCN9s
 X-Developer-Key: i=sariorkunemin@gmail.com; a=ed25519;
  pk=MJ3Y3somkGDQVAXOSR189QAqWOcfzYCRkL1cSQgJXnE=
 
-The legacy QP, SRQ and CQ paths register their rings through
-ibv_reg_mr() with a driver specific reg_type, and irdma_reg_user_mr()
-passes the user's MR access flags straight to ib_umem_get_va(). With
-access=0 a CQ ring is pinned without FOLL_WRITE and mapped
-DMA_TO_DEVICE, but the device writes CQEs into it.
+em28xx_v4l2_close() is also the release handler of the radio device,
+which has no vb2 queue. It calls _vb2_fop_release() with
+vdev->queue->lock, so closing /dev/radioN on a board with an em28xx
+radio dereferences a NULL queue while holding dev->lock. Older versions
+crashed in the same way inside vb2_fop_release().
 
-Without FOLL_WRITE, pin_user_pages_fast() can return a page the process
-may only read, such as a page cache page of a read-only file mapping.
-Without an IOMMU, or with one in passthrough mode, the device then
-writes CQEs into that page. With a write-enforcing IOMMU the CQ faults
-instead. The pages are also not marked dirty on unpin.
+Only release the vb2 queue when the node has one.
 
-Force IB_ACCESS_LOCAL_WRITE for all queue registrations, as was done
-for erdma and hns in commit ba3472ed6718 ("RDMA/erdma: Pin CQ buffer
-writable to match device DMA write access") and commit ce29f6e74184
-("RDMA/hns: Pin CQ buffer writable to match device DMA write access").
-Queue memory gets no stag, so the access flags are not used otherwise.
-The UMEM attribute paths for QP, SRQ and CQ already pass
-IB_ACCESS_LOCAL_WRITE, and rdma-core does so for the legacy path.
-
-Fixes: b48c24c2d710 ("RDMA/irdma: Implement device supported verb APIs")
+Fixes: d3829fadc461 ("[media] em28xx: convert to videobuf2")
 Cc: stable@vger.kernel.org
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Orkun Emin Sarı <sariorkunemin@gmail.com>
 ---
-This is the irdma counterpart of the erdma/hns fixes from the DMA
-direction series. rdma-core registers the ring with LOCAL_WRITE, so
-normal users see no change; a process that calls the legacy reg_mr
-command directly with access=0 can hit it on the CQ ring. Based on current mainline
-(f69035c81d). No reproducer was run and I have no irdma hardware.
-Build-tested with LLVM=1 W=1 and INFINIBAND_IRDMA=m.
+Affects the two boards with an em28xx radio (Leadtek Winfast USB II
+Deluxe, Kaiomy TVnPC U2). No reproducer was run and I have no such
+hardware. Based on current mainline, since commit 4329ab4c2f30 changed
+the surrounding lines. Build-tested with LLVM=1 W=1 and
+VIDEO_EM28XX_V4L2=m.
 ---
- drivers/infiniband/hw/irdma/verbs.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ drivers/media/usb/em28xx/em28xx-video.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/infiniband/hw/irdma/verbs.c b/drivers/infiniband/hw/irdma/verbs.c
-index 8e19f4fffc..3d540113cb 100644
---- a/drivers/infiniband/hw/irdma/verbs.c
-+++ b/drivers/infiniband/hw/irdma/verbs.c
-@@ -4070,6 +4070,14 @@ static struct ib_mr *irdma_reg_user_mr(struct ib_pd *pd, u64 start, u64 len,
- 	if (len > iwdev->rf->sc_dev.hw_attrs.max_mr_size)
- 		return ERR_PTR(-EINVAL);
+diff --git a/drivers/media/usb/em28xx/em28xx-video.c b/drivers/media/usb/em28xx/em28xx-video.c
+index 4537e42b30..6298cc210a 100644
+--- a/drivers/media/usb/em28xx/em28xx-video.c
++++ b/drivers/media/usb/em28xx/em28xx-video.c
+@@ -2515,7 +2515,11 @@ static int em28xx_v4l2_close(struct file *filp)
  
-+	/*
-+	 * Queue memory gets no stag, so the user's MR access flags don't
-+	 * apply to it. The device writes CQEs into the CQ ring; pin all
-+	 * queue memory writable, as the UMEM attribute paths do.
-+	 */
-+	if (req.reg_type != IRDMA_MEMREG_TYPE_MEM)
-+		access |= IB_ACCESS_LOCAL_WRITE;
-+
- 	region = ib_umem_get_va(pd->device, start, len, access);
+ 	mutex_lock(&dev->lock);
+ 	last_user = v4l2_fh_is_singular_file(filp);
+-	_vb2_fop_release(filp, vdev->queue->lock);
++	/* The radio node has no vb2 queue */
++	if (vdev->queue)
++		_vb2_fop_release(filp, vdev->queue->lock);
++	else
++		v4l2_fh_release(filp);
  
- 	if (IS_ERR(region)) {
+ 	if (last_user) {
+ 		struct usb_device *udev;
 
 ---
 base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
-change-id: 20261230-irdma-cq-ring-writable-ab18d5947ec2
+change-id: 20261230-em28xx-radio-close-ml-31cc3d6e6c7a
 
 Best regards,
 --  
