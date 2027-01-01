@@ -1,65 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.65
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798810592;
-	b=0554cBkvmQbR1eVYyrwZiuzpndP4jKNB86pJ0sX1lJTTeHBeuaMGgtBmCjaLem2kD2X3
-	 3LRd/flsfwDNWP07raKev8cZiz20ucC5+Bg1WdV2CjLtSh6H3wAzjcwdxHLcdLEznXxDx
-	 eQHiZuHmP2w/il2J9/Q2KV9NjY9TuaQtbi7fubDUoNbjyjkYGJFL/Fd2+fjpZ3vzuN5W6
-	 hir9iKX5XwPiVuVeSf37QcFP6PO9qiFL+0PzL1QRwdKIC999tgcNPDxMU4ZMecBL52vau
-	 NhVMn3DYn7LxtXaJ/GYEXnvCVJj28V6LdTHxW+Yd2uQkPjo6ilKhdn5430BQ01kIWHg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798810592;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
-	 Date:Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=k7RxFTWFTZzZybbHSK9+PA241jYaEtjUWZVOVtLknTM=;
-	b=MNUI9agTrK6LVaQZ/5bHgacUyYBiBdG4qZ1VsK+fl4ojNiAf2JNUZFravdu2uFQcvT0c
-	 lJYwJUWuv39T1Dtx60ew0E4SghfK1Pv57bpCV4ZagF/w9bCo0Jen80Y3HXm90hOUvpTKi
-	 4dJukUf0vEsQJTdRQA7h/fOR1avzaGx1eK08846tbcPIwNBsrfaDmn6YneoVQ+V5bzAGv
-	 Kd5D8BaQpLDlpL1pMg5hCqFAsONcWv4IcAwi1jlrviVgA/XccYVHmZCneQSl04myZx60w
-	 Pzr9LEHTSrxa1G2Tsh7M0nmKSPUSVHMvjc2g6MS+tR3+v1S6npgYLRI4y4vVss7AJjQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=posteo.de;
-	spf=pass smtp.mailfrom=posteo.de;
-	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=M+MiXv3t;
-	arc=none smtp.remote-ip=185.67.36.65
-Received: from mout01.posteo.de (mout01.posteo.de [185.67.36.65])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.48
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798810816;
+	b=VAZsaGsyWV3Y4v7Adm6K0VpDLyGW/AEivqPxDAkJtn/g046NkaMo7mlSGYUNwwDrkG/s
+	 p1juKjAsg8wEjM6D/AphWJLI2If1QUp1dmpuvr6QY/RYjOXU12hYwlI4+gOCYMbFLvqtX
+	 08IBgxWsSOW1BClviz1cmgZ3AZRohtUC2IUxrQQecckz1jKvlitfzXU5lX4bgL/kQWYhT
+	 QOz7Zdd9A3HV6dVgUM7t3Sr2s9lu7L2Gc1cGZc9qjQa0HKUWWn1w9ywUNFWH4T2eBCVS2
+	 bUH0At5td5WUqzRD2QZURPiN/88TpGtl+lWI5J9lMda6tKoeGKWa3VyJ+8954Vxn7aQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798810816;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Content-Type;
+	bh=ORcU/6gMLDszb8iUO2MuXWl8S2MeTtw6umzCWRHqrag=;
+	b=Uv1gVM9ygICEdTF9yJG51/CkTXOHkBKQzsFGg+NccudUSTcHrgtZKT4Fh3EP+SljhzZj
+	 SjKV27DeSTVURSU6W39lO6p/TgLzjrxqSOFQog/mNArP7IFOLoU45WMJVhjKniMHEq8UU
+	 MGU2MnkMVlyYkzorDYqvn6yUQZ8vEQ/wepnn3AJtnqUWS545y0Tv4r/J92jL5qFgePCoW
+	 oM/L/CDHIYDdMbycl2nt32ViavJsEmhCUYjrZFoKOzif7Pw4zoTJzir2s6aaVvqrZZS4X
+	 mLahqGNiADDzOfOM9sf2g6nj+PfFg646vL/VZ2QHp9WvSNXbTQ7wD1+iqDoO5hdfUFg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wVMIWjeS;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.48
+Received: from mail-yx1-f48.google.com (mail-yx1-f48.google.com [74.125.224.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40B79606A684
-	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 13:36:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40B79606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67EA2606A31F
+	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 13:40:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67EA2606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=M+MiXv3t
-Received: from submission (posteo.de [185.67.36.169]) 
-	by mout01.posteo.de (Postfix) with ESMTPS id 4CD75240027
-	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 14:36:25 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
-	s=1984.8680eb; t=1798810585;
-	bh=k7RxFTWFTZzZybbHSK9+PA241jYaEtjUWZVOVtLknTM=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding:From;
-	b=M+MiXv3tdF5G6MLD03SoIYvYSUwi9mRoNqoIZawABkWmV7GVGglOt2QL/ABdX7eo8
-	 ZHkp8qbNq/e57VwjzL67tY39RCZ4PBHgSIGJF4a4E0669UekcHQKSYMrjjxiB6ZOX+
-	 jyFCjilwA3nhpeEmOL4KGf/xM8GhE84cKwqtSHXhzQ7CszVix0DHMks1hgsCLCh+WL
-	 TKUfpRiOtkhZXqROd7Dj0QoupMLDkWci0m54NSTkRJdmGv/J1VrI+1LuTAX8q8MmKa
-	 4cLuLEMDj4GURPDLiHpF5NgME9OcZj9o/ZbR2iNq91j0w0BjSlN13etdqBJsEDHucX
-	 nO8xmszUEOcXg==
-Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4k14bB1ktkz6v56;
-	Fri,  1 Jan 2027 14:36:22 +0100 (CET)
-From: Nick Hainke <nick.hainke@posteo.de>
-To: linux-wireless@vger.kernel.org
-Cc: =?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>,
-	Felix Fietkau <nbd@nbd.name>,
-	stable@vger.kernel.org
-Subject: [PATCH ath-next 1/2] wifi: ath9k: set the reset flag again when the reset starts
-Date: Fri, 01 Jan 2027 13:36:22 +0000
-Message-ID: <20270101133615.242289-2-nick.hainke@posteo.de>
-In-Reply-To: <20270101133615.242289-1-nick.hainke@posteo.de>
-References: <20270101133615.242289-1-nick.hainke@posteo.de>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wVMIWjeS
+Received: by mail-yx1-f48.google.com with SMTP id 956f58d0204a3-68226988f6cso5806329d50.2
+        for <stable@vger.kernel.org>; Fri, 01 Jan 2027 05:40:16 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798810815; cv=none;
+        d=google.com; s=arc-20260327;
+        b=jZO5FLEnM65O9al/+Udjne3bXC7AXbqH4Ehs2TfgBW3U6F+riSlgILd1GnwaOmv01o
+         HpFBtDNeoQmqjtdilWIjBwoRrGWgJGMWl0fdwhmGQdPQcIcp3hrU6kVLbiwZzmLKAfYY
+         9J5SJxIzaxZIuZhB0NAtOEmb0IUY92GV31F/6PhbYaem1H0fAwfCrNRJ0AGW+aD1/mF4
+         Bevx5sQ8CugjM7Rrjrgr8E+wuEDfDXqVeVGYGfapwIRLqoXW+c0h5BXP32L88HXYLhTM
+         JKtLejzu0Ne9/6HSvQERFyqXa4TOtQLe7XFjUQt6yFG8vFca8qTKrLicCxDSEeJH/IW9
+         1XqQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=ORcU/6gMLDszb8iUO2MuXWl8S2MeTtw6umzCWRHqrag=;
+        fh=RvEWwL4CdzthXqFPrJY1v5EhszSUJtREhzms1oh7XMQ=;
+        b=ZK4wTHkgL/StCAPZU2wuhMUwG6P634mdAYWPqREAMe0lgPa7cYgormsoIfxvs0bvaE
+         G+W1d2kE6jtjbo1U/uNGfrljSyk/QGuKqpRyXGblSMmzDOnbM3wWRYihPkIowlfTr/V1
+         6p2QTRPi5IeuRYND9apgRuuaGd3AjAC5O0RkFvunYKqtSpiMR0vqId8c0GOnxDHmt9Kh
+         Hi2tkKK6PXW4gyzUhmE9i08GfkelQgyJBzOXDl/hLmPOrsk6l3H6KWZQ915Bp9eqa3lJ
+         Bg0Vywf77N03CdJo4D1tYQCkjmGS2imiM43t9HAb+Kfucduqz2N7ooF4vLsmPu3/2hbs
+         hIMw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798810815; x=1799415615; darn=vger.kernel.org;
+        h=content-type:to:subject:message-id:date:from:mime-version:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=ORcU/6gMLDszb8iUO2MuXWl8S2MeTtw6umzCWRHqrag=;
+        b=wVMIWjeSNbf9Tk1L12H2DdCEiwswd4IH8k0JkpnUZ+trg9noSGjDCP9pyo+irb8JQu
+         7Y9lozq41ymkWrGWy8eie0KmT/04aIyjOxwquPw4NSbk/XRgCuangHX8fZbzlursi+ee
+         T5D0E1M6vu6LTG8UteOA2rHOQ06cSJpBmQ2HhXmoMulZiCHfge12N59MpbhRvOZGhX0a
+         cYyIiO77c6F4EpGgsxqH+mQoMsbHoAC4MJRkA6M00R/7aymmpwEO61Us576qgZ+uXEEr
+         ky9YFZWm1oWbjSq32RMSrr7QY+t8Gg0wjzYqkUGAdiVKUJuDsDRbkkECctuu+QjkzoW4
+         AJNQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798810815; x=1799415615;
+        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ORcU/6gMLDszb8iUO2MuXWl8S2MeTtw6umzCWRHqrag=;
+        b=pffVHwMxMd9DJeyMuFd2PUNDxRqZXQaWtl++eCgInuJn0my5MZdfljbKg1Kblek4Hd
+         5PHQkfGVF+lwBNA3XvrK4FxJWT4byDFwnPq0b4biz3TAP8XkB5Ec08WnUAfKzABuUPTE
+         XbAv4H8eKn1ql9SvcanEeeHMqmUQDX0BhbOVVZGp6lEJiqgMim1L7zkkIHHx8LbeAFY7
+         9sKKPAvXNff4UVsvlLYlWHObPI+TpCAwriYDMDlYvswtrIy0XeNjUnQr5lwcO9AaP0ZF
+         mHBr5LXAI7JfmrlwlMO8iIaP/EIRrThAe0KtDkMNHbTePuK9C0ea2d/jnM2P+OqrOEB7
+         EImQ==
+X-Gm-Message-State: AB4q+uHKmHV3h7b5tDJuCfkwxottwLnBFTDknwyzegQHCd/A/kzC6MKo
+	vJsGPTnhgIPPsuyNmwxnqhNCyOJhnpq0ceLBU/qkDCE0UJyp8SLEoK2mNawhuetzJVEmtDTwBUL
+	XJcn9gHMp4U80d0oLeinzRUR3t3ZcZUlfbkSxSbI=
+X-Gm-Gg: AZFdTZc+bS1IZg6qH5XSnICe3Wf/o57w8t61pa4RfFdIaZqn/ArUUckIW7+JXmV2iSv
+	MMzcYB4e1LsFECKIX7e9/fYOtvIGBMH68Lu3hcO3hbtDq8utr9NmnAMCHpFXOtnco/jkh2NZTwv
+	53g6xz5VXMOd9b2S8gBIBMZTbdog9Tbz26m3MAyVy55KldtCJdVO2rVPCNU9QleIdOjFSqlzFEj
+	dqtp6efmDJXOV+zbwSimlF15hq0hCAGYK/K/Nb5EID92IbLkpAH3Mz5k8Ac+qKUC1IY1fxNd5my
+	fmdSIsAtTuxQBf+gUW1lY54Si49jtdJEEVdconqWfWzB3uXX1QA6nTDci5ixO22QQ/0x/FhKWIf
+	VkVESoODIzDUWeiyk1Z7TKWG7yHE4OrbTBNN2igeQCZs+/0PusnwHAhTq
+X-Received: by 2002:a05:690e:144b:b0:680:abd7:d49b with SMTP id
+ 956f58d0204a3-6820eb2ca9cmr8682919d50.44.1798810815572; Fri, 01 Jan 2027
+ 05:40:15 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Fri, 1 Jan 2027 05:40:14 -0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -69,70 +101,31 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+From: iNJiR_ <sasaspicin0@gmail.com>
+Date: Fri, 1 Jan 2027 05:40:14 -0800
+X-Gm-Features: Aa3M54r_jFTa7zlhdRIw8Y9s4vBarP-fOnzK9AlfitmHvKeEEiBxc-gc1s17kbg
+Message-ID: <CAAoS0mBcXiKU32UZUjNFZiipxTeQ57tx0t0hqop518UsY2hCag@mail.gmail.com>
+Subject: [stable request] ftrace: backport 976c208caaf2 to 7.4.y
+To: stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-ath9k_queue_reset() and ath_reset() set ATH_OP_HW_RESET to keep the TX
-path away from the hardware queues, and ath_complete_reset() clears it.
-When a second reset is queued while one runs, or waits for sc_pcu_lock
-behind it, the first one clears the flag for both. During the second
-reset ath_txq_schedule() can then put frames from a TID's retry queue
-on a hardware queue of a chip that is being reset.
+Hi,
 
-On an AR9280 AP on ath-next with UDP traffic to one station I wrote the
-debugfs reset file twice, 1 ms apart. Over 37 such pairs a test counter
-saw 37 resets with the flag clear at the end of ath_prepare_reset(). In
-four of the five runs buffers were queued to the hardware during a
-reset, and these runs logged "DMA failed to stop" and stuck beacons
-afterwards. In one of them the TX packet counter of the AP did not move
-for the remaining 56 s, until hostapd was restarted. With the patch the
-counter saw no such reset over 64 pairs and neither message appeared.
+Could you please consider backporting commit
+976c208caaf22187bb19c0efbccc73da86961584 to 7.4.y?
 
-Set the flag in ath_reset_internal() as well, under sc_pcu_lock, which
-ath_complete_reset() holds when it clears it.
+The patch applies cleanly to vanilla 7.4. In my KVM tests,
+median AMDGPU module insertion time dropped from 2.774 s
+to 0.242 s over six boots per build.
 
-An AI coding assistant (Claude) helped to find the cause and to write
-the patch.
+On my ASUS Vivobook with AMD Rembrandt, an adapted backport
+to 7.3.9-arch1 reduced Linux boot time from 9.6 to 6.8 s.
 
-Fixes: 124b979baeb2 ("ath9k: Fix race in reset-work usage")
-Cc: stable@vger.kernel.org
-Signed-off-by: Nick Hainke <nick.hainke@posteo.de>
----
-Test: UDP downlink from the AP to one station, the AP's debugfs reset
-file written twice 1 ms apart, 3 to 40 times per run. Two counters
-were added for the test: resets with the flag clear at the end of
-ath_prepare_reset(), and calls of ath_tx_txqaddbuf() during a reset.
-They are sums per run: they do not tell which reset of a pair was
-counted or which frame upset the chip.
+All selected ftrace selftests passed.
 
-Without the patch, five runs with 37 pairs: the first counter stood
-at 37. The four runs at 20 Mbit/s had 6, 5, 1 and 2
-queueing calls during a reset and 28 to 304 stuck beacons; the run at
-100 Mbit/s had no such call and no stuck beacon. In one run the
-interface's TX packet counter was read every 4 s: it did not move from
-second 4 to second 60, while the stuck beacons went from 19 to 304.
+https://git.kernel.org/linus/976c208caaf22187bb19c0efbccc73da86961584
 
-With the patch, four runs with 64 pairs: both counters stayed at
-zero, no stuck beacon. In one
-of these runs (8 pairs) the traffic did not come up as planned; 56
-pairs ran under the full 20 Mbit/s.
+I can provide full measurements if needed.
 
- drivers/net/wireless/ath/ath9k/main.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/drivers/net/wireless/ath/ath9k/main.c b/drivers/net/wireless/ath/ath9k/main.c
-index 07797cc89ee0..4204971a4fd5 100644
---- a/drivers/net/wireless/ath/ath9k/main.c
-+++ b/drivers/net/wireless/ath/ath9k/main.c
-@@ -295,6 +295,9 @@ static int ath_reset_internal(struct ath_softc *sc, struct ath9k_channel *hchan)
- 	tasklet_disable(&sc->bcon_tasklet);
- 	spin_lock_bh(&sc->sc_pcu_lock);
- 
-+	/* A reset that ran since the caller set the flag has cleared it. */
-+	set_bit(ATH_OP_HW_RESET, &common->op_flags);
-+
- 	if (!sc->cur_chan->offchannel) {
- 		fastcc = false;
- 		caldata = &sc->cur_chan->caldata;
--- 
-2.98.0
-
+Thanks,
+Alexey Schmelev
