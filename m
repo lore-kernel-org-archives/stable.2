@@ -1,79 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798783970;
-	b=fARVqI+x08VUevWdUPFSEaCx8MXSerDwhnYGTJpuzZvty3y2+/XLEfda4b9Kyllsxr8J
-	 wp7kgQPz+TQMBobmRu6bg16+HeVuD3R3Sg24eBZWkZZsfvm3OFe9yT+ipujjVX55ysHxz
-	 HR0BqRd/imVlKAxgNdmrio402fyFnPFtqzzNSD4hVt1RMDdrMGe4gHnV6lQV3i24fE6o8
-	 ZJgvWzxqLnJwFLL1mR6HmVTkZYJf8egXpoU/O1gQFRRQShcow4lu4WnWx9e0QbplV7Jh6
-	 e72F9bUJjIdwElJfyE67bkBwmbOup6jTIrq/vyi0xZRYTuwf8WNPpUjP5oMvSEUjC3A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798783970;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Y/Dnr4mRXPOcBpWrj96329onOX93D0msd4g+e+GR+9k=;
-	b=uCW3DC0a3zrPZ9Od3HEok6G0LMk6S5CLs2Ctf/SYD/lCv1hwyFJmzDxrubH57eJkK/IG
-	 CzOOpYeV106tZFw5YTxNLhLwmb4zhG+4dIZYF879q+pMyFDoYskv6lU993FeiSG4tLxlI
-	 iEi9Lbo8Q6HqWZGP9zkMemrcOZRxLETyT3oQ8Rg1NaerdoK1ud1wD7kw3BG8JwWPbWJZ2
-	 OfWYsXTX0twT+jpOkpjFmNogeWHTaBEhCpyA5T77OjRVy/fG6mGbyP5UsAG/T6N2Kr5J3
-	 ZdZ67hMbu81XtKaBZMltOvc1xxdsPaF7GmpvqafXRVz061NyEIj5ZQ0K+FIt75iQObw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FoT9RyyR;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798785340;
+	b=N4zCf/SSEmlaTWNPZE/+r9CVqMX4TE5JYQcJ3Zd7aynHaNAGPGA36Jfdvs1+UUOJQ+LH
+	 hUCtqTQbClz6QNbBqdkST3qdLWB2BX6MY1v3y3dlukqh3+LdF5SgUHfXe9oKZXUh2QMHn
+	 cZyLdzcRYiKMy7wLJwlusxaKLmsgGU2RBhUCJWVDiQ/8uRWrzm7yImKjIUaXGdNvaeqt7
+	 SsF0Mi9O/lpAwUSR3+b7/4Q8lRElERgfDeZL1C6mquCNCroc1Tm0QTV1TQst68XDsTzba
+	 TdPrcM3olZhReynxKcLc4Eu26lvvYmffZAU4rLHLLOE3gKxe/itD8jfVCqM/cy/0XAw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798785340;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=cEnB+dlf2zbJ2B3qE9gUl81VY2+p3nJVUJzzdFioGmE=;
+	b=NfnbAWCz1fDRR/MiZDu57FVYPeRGDKSNfcZof41YBzqCThr941dRQhAIiF7788XgeqnS
+	 m2h/4XLwONejSy+ZAT/yVzIhSjdmrc+RFY00U9PaTxZ4UZZOZ8r0eoHiglV0nTaMNEDno
+	 cRQ1IxeQM4SdVN/GctogklahWpcL6XXAgXdg+PDT1zPE818mOb5dPy12Hymu0ClygBJdb
+	 IXqY/3axoSjNhzoTHelg20EY1oRp+Y5htf2Td/A7Jo2BbhLY+vaRun0dV1uZD7aKpHlaj
+	 TYE03xzTeWkxA/JVNRKB+cWkE7WoAUH3ZcwW+/FjVRkgsuFxplwerg1vqc3HOboAwKg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IYGI2jXc;
+	arc=none smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69DD4606A31F;
-	Fri,  1 Jan 2027 06:12:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22ACE606A683;
+	Fri,  1 Jan 2027 06:35:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22ACE606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FoT9RyyR
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798783970;
-	b=C+P9XdBClT0JscFtByycbGLN2fqQrSn9HN8pxPAP1P6HHYvc16bNdnaS0w6Ej45KSdR6
-	 HEmfhox0HDNo23schmPBxPaoxm+3hLwpDxBOD44IHkebUaa3ylJ3Gmx+kKGXUmevaCs6l
-	 ajX+uHTiY5FGt9H8CqvxjJsC7Qp/POLuN9+LdXaRHVLTkjNEcAffzw84NtWSqd9nlNP7p
-	 afte0TEC54KvaLZxxvTjDkUr7qlh+grrDQ9qVGArkucUNYk8ZL7IawDqJC2cOnv7HBqcI
-	 /RcmV+QYzb+oSHjQ60q5A88ZIwmHUkhYabQj/DYPijS38ILlp16QnhDv+9rDE6zK6Hg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798783970;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Y/Dnr4mRXPOcBpWrj96329onOX93D0msd4g+e+GR+9k=;
-	b=NKbMusKiCaO8yTQLAA5Wv/3B26pc+DoTKX3Rb4i0RR3ZWI4ieT0g8memMM0X7S1J4TgR
-	 bT63alNmNaUNw9sUMclkuJYRgW+9+/5W6B00W9PWHBHxTFuWHY+Jy0jE1sFGEWZl717C7
-	 vPlrWR9MUk2HlGcj+mT4o0ERq2YZdyILsSZKv3kJaAn9xa4jmZDaDha+fkBDp9Gm41Pgk
-	 38ClfbrFxLebuk68HaMeZdElwurtMrjo+/BfGEoEwFKv2rIyXlk5QqQCIVwmlDI6tNBLT
-	 oLIyHO6DD+IquCu7Z2EuC1dh2f4j+OKoXy39jr8vvBU/HYwXsaQgu5NA0PB7dQ0ppJw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 80E881F000CA;
-	Fri,  1 Jan 2027 06:12:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798783969;
-	bh=Y/Dnr4mRXPOcBpWrj96329onOX93D0msd4g+e+GR+9k=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=FoT9RyyRzJRfZqqlZwF117qWrcwkNtIXWU65Rbscfm7HyVsKRGeDxoUVcV7jaM6C3
-	 Nt0O2CXhFCdfWsY91grPMUh6D4NGycsu6QMkiHOfZ4ftO4h1cfUlTLqpmlj1KgTgb8
-	 Hv/RLIC7bNGtl216v35uaFiapFQ2aXD8RMdDRzMRj3Ip9iH4tvcUYbxrTj+ewwMfT0
-	 Ibl7KoblLRDNb1TQqFWF1HugBtLUKvGvMA67VWfkkdnHe2aEcY3jdUgtMXuuUtHXd/
-	 qFmBCI0I2UfD6K9Y/AeywCTUzmRJEdWKJRuYjT8pCDbVJt72Q6V9ZZ+xHwhYjxT80j
-	 nrmN8iZD2WEVQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CE9B054FDE;
-	Fri,  1 Jan 2027 06:12:48 +0000 (UTC)
-From: Rahul Kumar Rai via B4 Relay <devnull+learn.rahul.rai.gmail.com@kernel.org>
-Date: Fri, 01 Jan 2027 11:42:47 +0530
-Subject: [PATCH] cgroup/dmem: Respect protection if only the root cgroup is
- shared
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IYGI2jXc
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798785339; x=1830321339;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=cEnB+dlf2zbJ2B3qE9gUl81VY2+p3nJVUJzzdFioGmE=;
+  b=IYGI2jXcKyrbdMmQLcBR44yb4bVnXxWQclULoBRiVMnj9WOkTC2E1rZo
+   ljX7/koIqM7OPzLkgs85SGVfn9ADQ8wVIojBAz5Keh46C3Up/IZR0qyW2
+   VXAM5XC99AQlaUPIuuP9hpQlOj+EBwp0AbA1UVZhu+RRpM2ZsL02sXURU
+   CaIX3eleSfJD79XPMkACi+eInFksLo6KmPOwpoxQt1coF/ocYujOn02Rv
+   ol/ZEMoD9NxA430dGkVgwEPzXWE7hsYMjgahBsyNOCyLZJ3kOU+jXg4RP
+   qg0O66MmCVAXH2VDYP7UOM5PKTQv1wDLNz8l5pN3akk2VEuq+Qpb7GUVK
+   w==;
+X-CSE-ConnectionGUID: CRR0ATQAQlO2Rkymxn+jHQ==
+X-CSE-MsgGUID: YYM1cRe9TLylMAaHRc42/Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7580073"
+X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
+   d="scan'208";a="7580073"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 22:35:39 -0800
+X-CSE-ConnectionGUID: 3zxwYXbHQASalOZl++wnBg==
+X-CSE-MsgGUID: fREIKAViSfukIBoWysSHzA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
+   d="scan'208";a="22984818"
+Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
+  by fmviesa013.fm.intel.com with ESMTP; 31 Dec 2026 22:35:36 -0800
+Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xjWEf-000000000pn-3aN3;
+	Fri, 01 Jan 2027 06:35:33 +0000
+Date: Fri, 1 Jan 2027 07:34:54 +0100
+From: kernel test robot <lkp@intel.com>
+To: Yuansheng Yang <0xbeac@gmail.com>, Lucas Stach <l.stach@pengutronix.de>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: oe-kbuild-all@lists.linux.dev,
+	Russell King <linux+etnaviv@armlinux.org.uk>,
+	Christian Gmeiner <christian.gmeiner@gmail.com>,
+	etnaviv@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v4] drm/etnaviv: quiesce GPU and disable IRQ before
+ destroying workqueue
+Message-ID: <20270101072629.LOEKU38q-lkp@intel.com>
+References: <20261230092928.1506460-1-0xbeac@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,82 +87,55 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270101-gift-61-0101-113931-v1-1-c70e2a329dc1@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMwQ5EMBCA4VeROe8kHd0QXkX2YHQwDkiLSBrvr
- svxO/x/hCBeJUCdRfByaNBlTqBPBt3YzoOgumTITV4aMoSD9hsWhA+IbGUJmSourTC7r4NUrl5
- 6PZ9r83sddp6k2/4ruK4bNl9Jk3cAAAA=
-X-Change-ID: 20270101-gift-61-0101-113931-b19b73ebbd4d
-To: Maarten Lankhorst <dev@lankhorst.se>, 
- Maxime Ripard <mripard@kernel.org>, Natalie Vock <nat@pixelcluster.dev>, 
- Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
- =?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>
-Cc: cgroups@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
- Rahul Kumar Rai <learn.rahul.rai@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798783967; l=1742;
- i=learn.rahul.rai@gmail.com; s=20260822; h=from:subject:message-id;
- bh=VgAvhbCt+b3tIh6yYz3XoTGk3VSPfkUsbHdz63z6a0U=;
- b=XDsg7+W26UpkJw1uNCw0okynrO5uCesRvz53TASllHAZIYlq649HuEWt04+pX/B/YHttk5kzD
- zyX5hMIcQz7DIMKY8KiVKuyKhSdLoMa55tpwNROArh097SqeFONlHlj
-X-Developer-Key: i=learn.rahul.rai@gmail.com; a=ed25519;
- pk=FKMDyIZj21KmruJbeSaCjxqun1AusvFUl0dM21tRMF4=
-X-Endpoint-Received: by B4 Relay for learn.rahul.rai@gmail.com/20260822
- with auth_id=970
-X-Original-From: Rahul Kumar Rai <learn.rahul.rai@gmail.com>
-Reply-To: learn.rahul.rai@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261230092928.1506460-1-0xbeac@gmail.com>
 
-From: Rahul Kumar Rai <learn.rahul.rai@gmail.com>
+Hi Yuansheng,
 
-dmem_cgroup_state_evict_valuable() ignores dmem.min and dmem.low if the
-limit pool belongs to the root cgroup. Since commit 3d33e9c726d6 ("drm/ttm:
-Use common ancestor of evictor and evictee as limit pool") that is the case
-whenever evictor and evictee are in different top-level cgroups.
+kernel test robot noticed the following build warnings:
 
-On Renoir with 512M of VRAM, a cgroup with dmem.min = 384M uses 307M. After
-a process in another top-level cgroup allocates 409M, it has left:
+[auto build test WARNING on ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7]
 
-  7.0-rc4                     307M
-  v7.4                        0M to 59M (3 runs)
-  v7.4 with this change       307M (livepatch)
+url:    https://github.com/intel-lab-lkp/linux/commits/Yuansheng-Yang/drm-etnaviv-quiesce-GPU-and-disable-IRQ-before-destroying-workqueue/20261230-172928
+base:   ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+patch link:    https://lore.kernel.org/r/20261230092928.1506460-1-0xbeac%40gmail.com
+patch subject: [PATCH v4] drm/etnaviv: quiesce GPU and disable IRQ before destroying workqueue
+config: sparc64-randconfig-r2102-20261231 (https://download.01.org/0day-ci/archive/20270101/20270101072629.LOEKU38q-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 6fb355030bceb5b8d6740700b9202e2f3864d9a0)
 
-Remove the check. The code below it handles the root cgroup as well.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20270101072629.LOEKU38q-lkp@intel.com/
 
-Found, tested and written with the help of Claude Code.
+cocci warnings: (new ones prefixed by >>)
+   drivers/gpu/drm/etnaviv/etnaviv_gpu.c:1190:1-20: etnaviv_gpu_fence_alloc() asserts &gpu->lock is held but lacks __must_hold(&gpu->lock) or __must_hold_shared(&gpu->lock)
+>> drivers/gpu/drm/etnaviv/etnaviv_gpu.c:1866:1-20: etnaviv_gpu_abort_events() asserts &gpu->lock is held but lacks __must_hold(&gpu->lock) or __must_hold_shared(&gpu->lock)
 
-Fixes: 3d33e9c726d6 ("drm/ttm: Use common ancestor of evictor and evictee as limit pool")
-Cc: stable@vger.kernel.org # v7.3+
-Signed-off-by: Rahul Kumar Rai <learn.rahul.rai@gmail.com>
----
-Parallel evictions can still overwrite each other's emin and elow. I have a
-separate fix for that. I can also send the test program.
----
- kernel/cgroup/dmem.c | 3 ---
- 1 file changed, 3 deletions(-)
+vim +1866 drivers/gpu/drm/etnaviv/etnaviv_gpu.c
 
-diff --git a/kernel/cgroup/dmem.c b/kernel/cgroup/dmem.c
-index d49ed5d4a923..ad143f45da42 100644
---- a/kernel/cgroup/dmem.c
-+++ b/kernel/cgroup/dmem.c
-@@ -365,9 +365,6 @@ bool dmem_cgroup_state_evict_valuable(struct dmem_cgroup_pool_state *limit_pool,
- 		return true;
- 
- 	if (limit_pool) {
--		if (!parent_dmemcs(limit_pool->cs))
--			return true;
--
- 		for (pool = test_pool; pool && limit_pool != pool; pool = pool_parent(pool))
- 			{}
- 
+  1861	
+  1862	static void etnaviv_gpu_abort_events(struct etnaviv_gpu *gpu)
+  1863	{
+  1864		unsigned int i;
+  1865	
+> 1866		lockdep_assert_held(&gpu->lock);
+  1867	
+  1868		for_each_set_bit(i, gpu->event_bitmap, ETNA_NR_EVENTS) {
+  1869			struct etnaviv_gem_submit *submit = gpu->event[i].submit;
+  1870	
+  1871			gpu->event[i].fence = NULL;
+  1872			gpu->event[i].submit = NULL;
+  1873			gpu->event[i].sync_point = NULL;
+  1874	
+  1875			if (submit)
+  1876				etnaviv_submit_put(submit);
+  1877			event_free(gpu, i);
+  1878		}
+  1879	}
+  1880	
 
----
-base-commit: 956b03b2ecdd6305e204079df5d78236c049da40
-change-id: 20270101-gift-61-0101-113931-b19b73ebbd4d
-
-Best regards,
---  
-Rahul Kumar Rai <learn.rahul.rai@gmail.com>
-
-
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
