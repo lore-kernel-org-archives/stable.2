@@ -1,96 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798817069;
-	b=HTGqSUTeoqJKLog24cjf7Ng5/4J2yEC447Xry+tZdkwfSFIDAlhgPGfvBpAqULbFi3zR
-	 kakl3+bgU9LsssQVQhIw+6gZgFd2w1mc/LHmFoNSbZrgzFLQmUz1ObOssghQJB/nt9ajg
-	 +7XBRje0H7r/e+hdSIh59Lz6hLU12+c06uFLavsWyB6dLFVTs+YXhUhm52U5GSX42OazJ
-	 eGD4Q2cUVmfOckdn7aALC1g2FyruOZG7eB4eqidnBr3XMxuceukGchNuMHteC/scjUAZG
-	 sgKeXNyvRavxJg8WDkjuknLSDYzKFiMnChUl6cBh9wFyw7WCZ6WLEh3/0m479XVRgtw==
+	t=1798817535;
+	b=NOP9HZ+1VeGO6gsiptzrRgsyIkyk1wFe/jt1IG1Bdm8+/r9jD6wtKO335Fuq2Oll7YHc
+	 7hTBlEzUsoYKsz2mMuAzliSKZb+KEjSKuQMLzGHnjC/tJTcZYmxYldBzwEtQ+H1YTzlyZ
+	 EHqYJ1fWukyu63voZa+RaQFQn+sL5CfKrAXmnux8i2gUMoDjOr+9BUAZKXCzZLurAbjxB
+	 6QAKnm8+WsmPWm+WRajOvznRaKSlCWEl4le705aT6sndQjZ3Eyu+n3oKp8lEC28fVgv24
+	 fp5bZnxZTmWJe1FcSW0frZUD/eP8jYxbfMN5uqsTyaGzGbcPfXotHCsIj8fMGKH7x4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798817069;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=vrelIRkP4gZoJHNAbw5xI/V/Z74oIFVZb2CZ0MGXUnM=;
-	b=2sjFjR8ju7fw5B+ac1/PmZRDpVAV9JMD+Y38tdCGDqb5zWLSiWutF61FvmjortqGxzCx
-	 WgF/Jpq3iF18ha1wBOrD1iUfdJrCXjzt4ufAUbBKea1SlqVvTfdzq1ciBuRtNZ2ssY+Bf
-	 +uIA0x1GU/r8UNpBMpgEQG6H/nowcUi7f0BjUK4skkRt0OLPWmiskoT+es3C8MuZ+Yj+X
-	 L0WUWA1stYwkujaMZsDHUZW5bQGvmK9TTB3TOgCzlZi+kvcgvQZy7f3WeP70rMD0utIsp
-	 xuMtwskmiZg1cfnn2QTRkpYDsC6P91YDA+TWH4eDKq/UFS+yg97c/twb4TgrQ04uvsQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798817535;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=TwzKtjxsEf5KzCkqMn1ACAh/SZ53TOf33Azyi/4yqVA=;
+	b=XP46uBXO7iws6dJypDhFwsD+ImpqhslfV9mmsyXDHqHPD/eWrYOTyuOqlQDWNCQaO5/G
+	 htYB3EIUwr9lDnThihkr+76uPIlJxqM7LUIjqeoUAIMVhN4Os+GYvfajlM0n0IwSuHQfj
+	 AIj90M2YQnKw3Noy65fqf72al2Fm7NcR19eIl5+VWQ0TJl2j2yeB26Wz++mmHl7yV+8Us
+	 9TYTljyWWAf3DzIci651c1CVJv+s7u+jgD3RC9gSmPMs4xflTBOUvL3pNISkRr9gQUMWv
+	 pzjydnMLPjdw5VEwnW5lwx+bp/L0Qyl0KC8l+Q2LggjdNuHpl+pxO8BdGJQ3l9nGklA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MJSDltnh;
-	arc=none smtp.remote-ip=209.85.214.179
-Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n8dduzzR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E62D606A687
-	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 15:24:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E62D606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B320A606A31F;
+	Fri,  1 Jan 2027 15:32:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MJSDltnh
-Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f8a016f68cso8285775ad.3
-        for <stable@vger.kernel.org>; Fri, 01 Jan 2027 07:24:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798817069; x=1799421869; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=vrelIRkP4gZoJHNAbw5xI/V/Z74oIFVZb2CZ0MGXUnM=;
-        b=MJSDltnhiVe8rWjC//r/utdmZ5GsUoCIOR6XZKoQCPYzJnXahs42QEKCNkpobPwOmf
-         UQjt48FUf6YGOB7GAqQf4MoJP6l2oa4J72F371tkP6Cpc/Nd1+GdhckpxxVSAIrEHoaC
-         doPjoLM04cZP3+cj8bkubmPQlXI2FO88XWzN+1Guekv9MgLKv51hr2C35hb0lwnMxnMp
-         n9CyuwJkGnJVFFCOCBCz5NYZrZy3gwlLG6hZH7Ok+/MXHzREvnWU5Pbh0G+H2AHgoHjk
-         dMJLIKXu73joLcbOxPVo6Jw1/1Izj9VyOTbQsEKHTmrqzNXE0L7hokF8KJT7qt2CtmNy
-         B9YQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798817069; x=1799421869;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vrelIRkP4gZoJHNAbw5xI/V/Z74oIFVZb2CZ0MGXUnM=;
-        b=IDJsLJIm/3HRywvSzm3jwlS4YmZ4UeD72kaEMwNMygE1D7A9Tbdm1wXw3rVkUTja71
-         WGYxcG8cJN3jgbYNOf4llkPFgZX8RlZHkqpA2e2/dRNJ6KwaCn81kE5KPu7ZCEm2SazU
-         thZIK49c3YNTMFPKYyf9GBeCvE7FNtcjs2kfCLWMXX9fh4+RonGahDLcvfJ7+y0Grvlk
-         T/t8vIynfGuwCHyQnjM4/Uwlaxpy54O9gaztEN/M2ANVCIOxNWkcv2uUqbIfNXemZZ9Z
-         QEQCUyo39p/F6rDWzaXoJ3xy0ISEMOAWwXonf6gmqsi9knpaJ9P1+w8kjNbKnnXdefAa
-         gbFg==
-X-Forwarded-Encrypted: i=1; AL+hErFeJxxCHtR//IwsXXof3K8+W+P7bjxq8N9RpuEDcVN7LXlu+NvLgzDgCOqfFpZTbYOa+UCnXWE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGHmyFrC9eFA1qDbObshiWGcOBHJ3oLmR4Hyq8z/D/o7aD0KpRO
-	iAZtJ3j+wBzWaoBM4Iw6kQGKMmkhMs3AkUQDUqFt+rk4gYpdHgDCNRM=
-X-Gm-Gg: AZFdTZdieHDALbw1FMrAgVU/KFhOIidm5KgjOinx/EBgNuPWFrBNJDifkQWHD+d36th
-	0DWqYscqWv5/PpKw1hvriD24a7coLKfDIZ++O1L3qKhFAgwoaO+fzvAm3DHvB9GgzuhviAkpE6n
-	BBBwHNATDBeFkj5em+udGsJUmTpdK+vEDIutwEPbLIUlpuw8Q65UzENyMUEi8HYawZgfMc2gh10
-	IMKUJS5EHsp2zG8OpZdFjeBt9K+oOMJ7t0JaqYzPB7iAbqetRO4YP5XIAXTnZh9hWNePaPHEA1i
-	bgRUyd1PMNv1ghGtW2S8OXVaF2CG4/Q+BZ72Bce+UnQun0oKXxOZnybhHatnb6Tv45MnHID7OTp
-	BFMYploBBzOtWTIpGhLWoXlXpJMZqwm0UebLbJrx5BF1aMeY8Yoj1n2qKB9oR9brc5hCixARPhh
-	CS/gdzFkbokJODAfL2c2gKLtWalCyfY+IGt4/MhIgJK7lUKR6UDhAwVLgyydORypJpWFC7SX43g
-	8lFwK3s+UKiTBnQ11FMz+mvsA6PR12dHA7L2OdLEuk2J1F8K1PgXIsbTDu+yZJ43uN0dh9dEcPD
-	/bjxV8h4N6c50i9wdAyL8/YwmTSiTyowVMaj9d/pqmuxgcpFXFQZ2i5HEt1vng==
-X-Received: by 2002:a17:902:e747:b0:2f0:6b8c:deac with SMTP id d9443c01a7336-2f77210ddeamr311530545ad.4.1798817068606;
-        Fri, 01 Jan 2027 07:24:28 -0800 (PST)
-Received: from CONGTHANH ([2001:ee0:8202:a50d:9dc4:e2c:3c5a:e940])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7ee188cafsm138273355ad.23.2027.01.01.07.24.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 07:24:28 -0800 (PST)
-From: Nguyen Cong Thanh <congthanh.ml.2509@gmail.com>
-To: robh@kernel.org,
-	tomeu@tomeuvizoso.net
-Cc: ogabbay@kernel.org,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2 2/2] accel: ethosu: Use a soft reset on job timeout
-Date: Fri,  1 Jan 2027 22:24:14 +0700
-Message-ID: <20270101152414.685388-3-congthanh.ml.2509@gmail.com>
-X-Mailer: git-send-email 2.51.0.windows.2
-In-Reply-To: <20270101152414.685388-1-congthanh.ml.2509@gmail.com>
-References: <20270101152414.685388-1-congthanh.ml.2509@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n8dduzzR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC8551F000C4;
+	Fri,  1 Jan 2027 15:32:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798817535;
+	bh=TwzKtjxsEf5KzCkqMn1ACAh/SZ53TOf33Azyi/4yqVA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=n8dduzzRf9H3vAULmCy2VHxmbdbSLSkfbA3dN/lKuIfoQpycUn9ji2CZ2T3M6k2xy
+	 08HBsUGNIITW5ZLA6rVcZZQkB8TR9oou0/5ocrWho9c7iwAbUxNAzKA31kk/HDpjZx
+	 hwKDfHYhCBUVkBbVCr63kgF2CI1xvHFaI2PeqZf0D1mJrezdZmo7qd6v7+1H4Et0cl
+	 BcvfPOAIHAPjI6dgeLOTyKv9SyrG/tVi4eI5TzP4loEvTUKtz5NDVIaxbuVYG0KApx
+	 tstAykJCrvBQp7YQNusTuUotexZEpfDL/0EE2Saj3z8Fd/gdRYZhlyKDcRsT2vtAt0
+	 jHqKw4NKgD6zA==
+Date: Fri, 1 Jan 2027 16:32:12 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+To: Sasha Levin <sashal@kernel.org>
+Cc: Sean Young <sean@mess.org>, linux-pwm@vger.kernel.org, 
+	linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org, Linus Walleij <linusw@kernel.org>, 
+	Bartosz Golaszewski <brgl@kernel.org>, Vincent Whitchurch <vincent.whitchurch@axis.com>, 
+	Stefan Wahren <wahrenst@gmx.net>, Andy Shevchenko <andy@kernel.org>, stable@vger.kernel.org
+Subject: Re: [PATCH] pwm: gpio: Don't mark the chip as atomic
+Message-ID: <azfGx-9WRGuboKa8@monoceros>
+References: <20261228181942.662708-1-sashal@kernel.org>
+ <azQevfW7S56jJ7cP@extorris.mess.org>
+ <20261230001118.1580405-1-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,74 +60,93 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="aqnxyu3gtedohxy4"
+Content-Disposition: inline
+In-Reply-To: <20261230001118.1580405-1-sashal@kernel.org>
 
-The timeout handler power cycles the NPU while it may still be running.
-On i.MX93, this can hang the whole SoC. Without CONFIG_PM_SLEEP,
-pm_runtime_force_resume() is a stub, so the NPU also stays off and later
-submits can fail with -EACCES.
 
-Use ethosu_reset() instead. According to the Ethos-U65 TRM, a soft reset
-waits for all AXI transactions to complete. Only power cycle the NPU if
-the soft reset fails.
+--aqnxyu3gtedohxy4
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH] pwm: gpio: Don't mark the chip as atomic
+MIME-Version: 1.0
 
-Fixes: 5a5e9c0228e6 ("accel: Add Arm Ethos-U NPU driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Nguyen Cong Thanh <congthanh.ml.2509@gmail.com>
----
- drivers/accel/ethosu/ethosu_drv.c |  2 +-
- drivers/accel/ethosu/ethosu_drv.h |  3 +++
- drivers/accel/ethosu/ethosu_job.c | 10 +++++++---
- 3 files changed, 11 insertions(+), 4 deletions(-)
+Hello,
 
-diff --git a/drivers/accel/ethosu/ethosu_drv.c b/drivers/accel/ethosu/ethosu_drv.c
-index 6ae941ebb956..3e6c787368ad 100644
---- a/drivers/accel/ethosu/ethosu_drv.c
-+++ b/drivers/accel/ethosu/ethosu_drv.c
-@@ -216,7 +216,7 @@ static const struct drm_driver ethosu_drm_driver = {
- #define U85_MEM_ATTR0_CFG	0x00000000
- #define U85_MEM_ATTR2_CFG	0x000000b7
- 
--static int ethosu_reset(struct ethosu_device *ethosudev)
-+int ethosu_reset(struct ethosu_device *ethosudev)
- {
- 	int ret;
- 	u32 reg;
-diff --git a/drivers/accel/ethosu/ethosu_drv.h b/drivers/accel/ethosu/ethosu_drv.h
-index 2193bc51d425..6d2e2afddfd2 100644
---- a/drivers/accel/ethosu/ethosu_drv.h
-+++ b/drivers/accel/ethosu/ethosu_drv.h
-@@ -49,6 +49,9 @@ struct ethosu_perfmon {
- 	u64 values[] __counted_by(ncounters);
- };
- 
-+/* ethosu_drv.c */
-+int ethosu_reset(struct ethosu_device *ethosudev);
-+
- /* ethosu_perfmon.c */
- void ethosu_perfmon_get(struct ethosu_perfmon *perfmon);
- void ethosu_perfmon_put(struct ethosu_perfmon *perfmon);
-diff --git a/drivers/accel/ethosu/ethosu_job.c b/drivers/accel/ethosu/ethosu_job.c
-index 003a1329e5d0..b5b22f522c2c 100644
---- a/drivers/accel/ethosu/ethosu_job.c
-+++ b/drivers/accel/ethosu/ethosu_job.c
-@@ -314,9 +314,13 @@ static enum drm_gpu_sched_stat ethosu_job_timedout(struct drm_sched_job *bad)
- 
- 	WRITE_ONCE(dev->in_flight_job, NULL);
- 
--	/* Proceed with reset now. */
--	pm_runtime_force_suspend(dev->base.dev);
--	pm_runtime_force_resume(dev->base.dev);
-+	/* Stop the NPU before the buffers of the job can be freed. */
-+	if (ethosu_reset(dev)) {
-+		/* Power cycle the NPU as a last resort. */
-+		dev_err(dev->base.dev, "NPU reset failed\n");
-+		pm_runtime_force_suspend(dev->base.dev);
-+		pm_runtime_force_resume(dev->base.dev);
-+	}
- 
- 	/* A late IRQ must not complete the next job. */
- 	synchronize_irq(dev->irq);
--- 
-2.34.1
+On Tue, Dec 29, 2026 at 07:11:18PM -0500, Sasha Levin wrote:
+> On Tue, Dec 29, 2026 at 08:57:33PM +0000, Sean Young wrote:
+> >On Mon, Dec 28, 2026 at 01:19:42PM -0500, Sasha Levin wrote:
+> >> Don't mark the chip as atomic. pwm-ir-tx and clk-pwm then use their
+> >> sleeping variants, which is less accurate for pwm-ir-tx. No board in t=
+he
+> >> tree uses either of them with pwm-gpio.
+> >
+> >That's really disastrous for pwm-ir-tx; the signal it generates is unrel=
+iable,
+> >specially under load.
+>=20
+> The flag was wrong from the start though. 7f61257cd6e1 ("pwm: Add GPIO PWM
+> driver") set chip->atomic and called gpiod_direction_output() from .apply=
+() in
+> the same commit, and that call could already sleep back then. So .apply()=
+ was
+> never really atomic.
+>=20
+> >How about moving the gpiod_direction_output() out of pwm_gpio_apply() to=
+ the
+> >pwm_gpio_probe() function?
+>=20
+> My first version was close to that, but did it in .request(), so the pin =
+is
+> left alone until somebody uses the PWM:
+>=20
+> +static int pwm_gpio_request(struct pwm_chip *chip, struct pwm_device *pw=
+m)
+> +{
+> +	struct pwm_gpio *gpwm =3D pwmchip_get_drvdata(chip);
+> +	int level, ret;
+> +
+> +	/* The PWM may still be running if it is requested again. */
+> +	if (gpwm->is_output)
+> +		return 0;
+> +
+> +	/* Keep the current level, some chips can't read it back. */
+> +	level =3D gpiod_get_value(gpwm->gpio);
+> +	if (level < 0)
+> +		level =3D 0;
+> +
+> +	ret =3D gpiod_direction_output(gpwm->gpio, level);
+> +	if (ret)
+> +		return ret;
+> +
+> +	gpwm->is_output =3D true;
+> +
+> +	return 0;
+> +}
+>=20
+> .apply() then only sets the value, and the chip can stay atomic. Would you
+> prefer that?
 
+In the absense of a reply by Sean: Yes please.
+
+Best regards
+Uwe
+
+--aqnxyu3gtedohxy4
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAms3xvkACgkQj4D7WH0S
+/k4mtwf/bJhvy90mVwH4tRWIN09GYn3PMWfewns1vCgQ0FLUM2kV9vlc89zVWVv/
+CgiQ+HOXnTC9YtBYTOijJmL5yqrzgBv/w+RIB7pZ4nIT9Cms1U3KS6ZRl1Ul1XmR
+s4Fyenr3M790zpRRKupoxUxS2PvbiyBB5/9v3T4Ktm0/aAkAhCu9FgfwkxZ3VgzX
+nIWHoI1z81KmtNn4damroCQGo5DsxHk2MSor3Ru/W6TYcKBp/xKsDo76d1B9xe8A
+l6Oh/ppUD7D0RNRQAzsfpc6vdTmKzE4lrQxqnChZtCyocjF9mpDeXimoCOOxwnMN
+Uy9U6qzD8AENQm3HC7BEYaBknwVfFA==
+=KeHM
+-----END PGP SIGNATURE-----
+
+--aqnxyu3gtedohxy4--
