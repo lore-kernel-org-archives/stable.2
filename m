@@ -1,49 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798764009;
-	b=cTupjPTyytUiGuSzNrokQG1jYC8eUx0b72ukelsq1h0FXC4MpVnPOp/GaJfoNXZrmHY/
-	 A9XspsWJ58rxOpEpYWFlJj+L7wki0qMMOLeZuUg1R4hkM3t8qLhdGRxWC3aOYFv8skDmm
-	 UrRhpieDj3ngwLlGdEKucl3vHno70LWmkZoCx/KfN9fnaEIOpPrTMsrQIqgp7ct8x0wg2
-	 Yq/N0qv4vyORuRcX3J6nDuurc3BVZ+WTXDztXyioIbKoHlUva/Cts0/voP201kivjalB1
-	 IZ0xheSSxZLC1PITdJiDKSAdztlMs5NeilHh8McAwSsfN/Wp0ovz//vOn3CV6frulIQ==
+	t=1798764406;
+	b=Ely/KCza+KjrnzXXoStQ+GWzrtsDQRxdEaLgp/UTsE6WdWNcnrnVT2WBf5oY5Qb45Y9s
+	 /aAOQvkU5GzUorUcIzDf5PM+7cGg7V1lMZxscNXkMmxy2dNNBYpS45qN7VpJrEvxqdZQV
+	 ZttG02JY2rGBgI9D459ydByD1ntKYiyMaaeV8AER65CWcY27IzMIa/L/fIrnqgfdykRC0
+	 Z4hR5rScuc9PTwOF1A1BeAntFsh2iqQBbGDqpAwgCgYWUeTGTBDtqgvWtQKq50hVCHIjP
+	 7sX+EDYlwfgUW+9k0Cd6a+lXOLkm8P8HFmenVOoTLvXOpfxk+teIULh/F0j5kNWxGuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798764009;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=AkU43hoR+1ib/F13OsNBCBL2t9lUgJhzQvKt2r8HnTo=;
-	b=HTTF4or6xMDLU1skwhlx3mksqvzoKPB8jPcHeq0U9iFif4xXqryqBNKVLM40nfocIclO
-	 t8gSG51SHOSOPiuwA49BPz7O2hc8ZMp9LAYNqdh3tvcNb9kbUNB5fFFydBDE4YW8715XP
-	 i2DnA31138UWeSsfUV8/WYzfBpn34XQPdKS60c8Nr4srXJNeZweW/5X0KSxMBXsQhWm8S
-	 IvKE0S4IydBCIqQwx/ILEDGX2Skqxy3G8qPvY+9kvrPD6tjb76GEP7H/dWM6ewDapYFqd
-	 oFyUStDlyDPN2tefjZzPIxxPEAAWTz52i47PVlOarG1EgTpexstwzseV77pYd4g/5Ag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798764406;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Scanned-By;
+	bh=YS8BRtMQv4UEEvpJgzb9opxqroPmaGRRZ8V10K21GWo=;
+	b=w85D5ZcC+U4dpHd7aBatCOXen0Nl/yduEj6TYnaHgtGRmqaaO2WaPXKUnOqOCrrSotbT
+	 gZ7nKenxUCMi4g8AT91nv/XmV2mIYqXEepbWzpKNeayfdd4ngvD8O869GxGdTdF35xtfp
+	 JBGcExhnH2JGGqYZeQd3sKDxQKbEMbAxw1+qZ1FrIB5dK2+D2XP5mGgdhifQdpAnPfHoj
+	 3sHe6fJnNQOVfL+iBCUyT2SkBdQo+Cish9k9I9ob49sVtga7ZUVzFu9DJ9xjrfs6fFjJE
+	 pRdAhLtmfCFFmHyobJOQdOzR0S3fyjZhA56ULWC7Awg7aIRxtp/UF82aVFqvI/1yI+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ht57J82V;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Q4qz0ov8;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CE36606A687;
-	Fri,  1 Jan 2027 00:40:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BFAF606A685
+	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 00:46:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BFAF606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ht57J82V
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E23DE1F000CA;
-	Fri,  1 Jan 2027 00:40:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798764008;
-	bh=AkU43hoR+1ib/F13OsNBCBL2t9lUgJhzQvKt2r8HnTo=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=ht57J82VPyJ81UXpfpJEBtfnleM/Mq7n0zH4PscCtC5W5gckEwKJB/KP/cErdDvlC
-	 WjydQNHuwK7uenPzZ1RIjfB1tgxAQY8g5MApwYDQQLiHLGHCSxyddZ873XotnAUtFR
-	 Q0vSuAGMdPN4N3175pXX1+K8NPxrvo5Te7wLaAKJ8mvcghDW80MloVohbgGSs+ZHPr
-	 GrWD5xI1MdaFnA6VVIQDj3XBhaMtLo8UQkL42Xe/VBkRHOplVQvJJbiN9JyaNveymE
-	 q2n32zKR+ZcOvpdmLM+rdfWqITQ64acrXKEI7/SjZeMY41XEZu9ooDeWzUetk/HiGk
-	 wqWElh0IUMZkw==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id DD756380820F;
-	Fri,  1 Jan 2027 00:40:08 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Q4qz0ov8
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1798764405;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=YS8BRtMQv4UEEvpJgzb9opxqroPmaGRRZ8V10K21GWo=;
+	b=Q4qz0ov8CqTcprbJPCtetaWBvEhkyBfBQ+1agSa2lH6uY0+H/7igzh7P08v1J0y0arVvKa
+	2r4hSnBNGtzY6Aq36Xr2NXjaZDajLb/slFXW978//D12H+k6Hw/KZ8KjSWWOfMKBw3CyTr
+	/UNOAOW6HEXmhY6dbbVe3TzD6mxPZTg=
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-44-qVhPG8DRPZiaUYB2VifGAw-1; Fri,
+ 1 Jan 2027 00:46:40 +0000
+X-MC-Unique: qVhPG8DRPZiaUYB2VifGAw-1
+X-Mimecast-MFC-AGG-ID: qVhPG8DRPZiaUYB2VifGAw_1798764399
+Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id A80D1195608C;
+	Fri,  1 Jan 2027 00:46:38 +0000 (UTC)
+Received: from dhowells-thinkpadp1gen8.rmtgb.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 64F603005179;
+	Fri,  1 Jan 2027 00:46:35 +0000 (UTC)
+From: David Howells <dhowells@redhat.com>
+To: netdev@vger.kernel.org
+Cc: David Howells <dhowells@redhat.com>,
+	Marc Dionne <marc.dionne@auristor.com>,
+	Jeffrey Altman <jaltman@auristor.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@google.com>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	linux-afs@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH net 1/7] rxrpc: Fix limit on packets to be transmitted in one go
+Date: Fri,  1 Jan 2027 00:46:11 +0000
+Message-ID: <20270101004623.2197878-2-dhowells@redhat.com>
+In-Reply-To: <20270101004623.2197878-1-dhowells@redhat.com>
+References: <20270101004623.2197878-1-dhowells@redhat.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -54,42 +88,74 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] net: hsr: reserve tailroom for padding in
- prp_create_tagged_frame()
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179876400773.108352.493648762454787349.git-patchwork-notify@kernel.org>
-Date: Fri, 01 Jan 2027 00:40:07 +0000
-References: <20261228072015.344-1-sbfmt06@gmail.com>
-In-Reply-To: <20261228072015.344-1-sbfmt06@gmail.com>
-To: Minjun Choi <sbfmt06@gmail.com>
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, horms@kernel.org, willemb@google.com, danishanwar@ti.com,
- xiexinet@gmail.com, luka.gejak@linux.dev, netdev@vger.kernel.org,
- stable@vger.kernel.org
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
 
-Hello:
+Fix rxrpc_transmit_fresh_data() to honour the limit set on the number of
+packets it can transmit in one go.  The 'limit' variable is accidentally
+shadowed by another variable calculating the limit dynamically.  Without
+this, we can shovel a whole bunch of packets into a TLP probe rather than
+just 1 as the RFC specifies.
 
-This patch was applied to netdev/net.git (main)
-by Willem de Bruijn <willemb@google.com>:
+This was spotted by Claude-opus-5-5 run locally.
 
-On Mon, 28 Dec 2026 16:20:15 +0900 you wrote:
-> prp_create_tagged_frame() copies the frame with HSR_HLEN bytes of extra
-> tailroom for the PRP trailer (RCT). prp_fill_rct() first pads the copy to
-> the minimum Ethernet frame size, and only then appends the RCT with
-> skb_put(). For a short frame the padding can consume the tailroom that
-> was meant for the RCT. skb_put_padto() makes sure that the padding fits,
-> but leaves no room beyond it, so skb_put() can hit skb_over_panic().
-> 
-> [...]
+Fixes: 7c482665931b ("rxrpc: Implement RACK/TLP to deal with transmission stalls [RFC8985]")
+Signed-off-by: David Howells <dhowells@redhat.com>
+cc: Marc Dionne <marc.dionne@auristor.com>
+cc: Jeffrey Altman <jaltman@auristor.com>
+cc: Eric Dumazet <edumazet@google.com>
+cc: "David S. Miller" <davem@davemloft.net>
+cc: Jakub Kicinski <kuba@kernel.org>
+cc: Paolo Abeni <pabeni@redhat.com>
+cc: Simon Horman <horms@kernel.org>
+cc: linux-afs@lists.infradead.org
+cc: stable@vger.kernel.org
+---
+ net/rxrpc/call_event.c | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-Here is the summary with links:
-  - [net] net: hsr: reserve tailroom for padding in prp_create_tagged_frame()
-    https://git.kernel.org/netdev/net/c/f3467996472c
-
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
+diff --git a/net/rxrpc/call_event.c b/net/rxrpc/call_event.c
+index 21be9c86d7a7..d97df4dd7995 100644
+--- a/net/rxrpc/call_event.c
++++ b/net/rxrpc/call_event.c
+@@ -189,7 +189,8 @@ static void rxrpc_close_tx_phase(struct rxrpc_call *call)
+ }
+ 
+ /*
+- * Transmit some as-yet untransmitted data, to a maximum of the supplied limit.
++ * Transmit some as-yet untransmitted data, to a maximum of the supplied limit
++ * (UINT_MAX for no limit).
+  */
+ static void rxrpc_transmit_fresh_data(struct rxrpc_call *call, unsigned int limit,
+ 				      enum rxrpc_txdata_trace trace)
+@@ -212,7 +213,8 @@ static void rxrpc_transmit_fresh_data(struct rxrpc_call *call, unsigned int limi
+ 		struct rxrpc_txqueue *tq;
+ 		struct rxrpc_txbuf *txb;
+ 		rxrpc_seq_t send_top, seq;
+-		int limit = min(space, max(call->peer->pmtud_jumbo, 1));
++		int jlimit = umin(umin(space, max(call->peer->pmtud_jumbo, 1)),
++				  limit);
+ 
+ 		/* Order send_top before the contents of the new txbufs and
+ 		 * txqueue pointers
+@@ -242,7 +244,7 @@ static void rxrpc_transmit_fresh_data(struct rxrpc_call *call, unsigned int limi
+ 			req.n++;
+ 			if (!txb->jumboable)
+ 				break;
+-		} while (req.n < limit && before(seq, send_top));
++		} while (req.n < jlimit && before(seq, send_top));
+ 
+ 		if (__rxrpc_call_state(call) == RXRPC_CALL_CLIENT_PRE_SEND)
+ 			rxrpc_set_call_state(call, RXRPC_CALL_CLIENT_SEND_REQUEST);
+@@ -255,6 +257,11 @@ static void rxrpc_transmit_fresh_data(struct rxrpc_call *call, unsigned int limi
+ 
+ 		space -= req.n;
+ 		rxrpc_send_data_packet(call, &req);
++		if (limit < UINT_MAX) {
++			limit -= req.n;
++			if (limit == 0)
++				break;
++		}
+ 	}
+ }
+ 
 
