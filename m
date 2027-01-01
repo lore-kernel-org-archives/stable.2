@@ -1,99 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798821241;
-	b=SvdSHEdzun2TbhZa29NriHkpztrHoHujWI0BBxzbG/xPSa0UeVg1zn5qYioM0JnR01bZ
-	 mf3NONAuYhwHOb8sFWx/vIxRveGNlm230qeQkUXnCet4GMMY5j6kOZDlNaAYDIr/UE7u9
-	 64+k56I8zhGod3udYbZZ8Pm50avqe/5AXcgzdtz5L5kFKwl5Yz9RFm/qP+mPpNWXMWdLk
-	 DsQ3wL7kWizDjrN2BBhDdcbBZQTnZh0EgYrVQ7DhmLtth3FHqVtl9u05vzuZhnTtMPm4C
-	 hsuoHJ94lq8Rwhc8xHDg8QC1haShTVY1Q17cf7YXvvfqo8ANpuZZYeFlP1fGIPAkcIQ==
+	t=1798821361;
+	b=lqNoj5HVdoOqogv8ARPqzXuEBMcn67kFJXRP2IuOYtDQdq9UhhO8poE3YNmqnUN01khv
+	 cY+Z9iAvZtwm9XAgWb/dQVd1V6mTuMSEi3559IMsKM0e2LnQ1dnYYGu/8irxaYGb2FX9g
+	 LikW+LAIDYYXKJNejXSN+nuvnieRi7/r7MrpNQaiYqZiF6DMDA57B+bl9lrlEkWBFpzQc
+	 9RW9YBdh0Ud3RMBhWa9gpTwxiNvaHgkDppbb69FzCnrGLE+ls5a33O9+HZqn1HO4KuzDy
+	 j1nYFtYkcgH9wUwPAp7PGASdKm5Ea/RFZwdcgkqwXwG6ccW6MHMobS/ksV9hSbCOpwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798821241;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798821361;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=rMYy9fWSQa39KK1EH1viPRVR5zvRV00lf5D8TgojOkQ=;
-	b=yTaI0Q1nEJVc8Wa5a0FSmGiWzFD6xT4/YyQsKJreN/yNP290XbT1brDe5o3AzvsSuh5z
-	 gF+jvPtiDdSVLMEWjxwTCqzAzSssBsg5qQTS0WbDpHQjtPDIFG1Y80R5shUrgfHmhzDLS
-	 l5a5sNt8he+8nDFBILIisEblQ4LZC1SywjPT+/Iuy9uVE79h8PHTIuihU2emI+oQYwZ7c
-	 d5WVd8R114KGHgmq4A8tZCQPeoRCd8VRDYZzOzPkEQVHvlmq/YF235FVYrcOvf/pxypF7
-	 ORbiKwXP40kxfYEJtQBvZGUq4I1AKokIeBEwp3R4d9d7LEB0TbB1FhEeOazC4j6kIrA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=EWwBsJm/jDmm3q5cStr9f7XB1YQIyVvJ2k+K+iGSA8M=;
+	b=izsnKSFkSUkYtxdjuXhoqSQMFtNCGXvHA49yXUzfmuq8dswFKex5Bw1QgbcPwm/DobOS
+	 pbDPxk/8oKACRirAQOQxPi8bzK+LuO29XNJ4SDCVVlfp+tUBOGVodXLTwXgA3Z0ewEiXD
+	 y0CtK0gYqQlvwne469tFcoGN9ioDIgHWFakW9Hgd24v83OjcUjXWyeAAgcrrXPHuSzW0V
+	 +C9r9ny8HbWE10Eum90g+iND28NFPbfNMp9zAtMKaIO6NdHoJKRNtE2dZrMqA3hik74+g
+	 v4Gqt7gKw/HV5G95tbJS4Ce/zHvXKboNqK5AANEODJA6kU0AZ8PwFRT4aqmO+Lt1CZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="T6qD5/fg";
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GgeC2SOd;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E750B606A684
-	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 16:34:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E750B606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25D5C606A31F
+	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 16:36:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25D5C606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T6qD5/fg
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4efcbe2087dso5685644f8f.3
-        for <stable@vger.kernel.org>; Fri, 01 Jan 2027 08:34:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GgeC2SOd
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4f10ba7c9beso6490714f8f.0
+        for <stable@vger.kernel.org>; Fri, 01 Jan 2027 08:36:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798821239; x=1799426039; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=rMYy9fWSQa39KK1EH1viPRVR5zvRV00lf5D8TgojOkQ=;
-        b=T6qD5/fgbNgxl66wKqFmlJU7ozxy0RVvtLFNXaffVO1sFZXBauwX6OfcQAWon/qM/M
-         /f390dASq+NBSRcmQQqo6bKUKpvDsN1jY0yKoodHT8OkJ3VrLj8TBtsg602pw0QgmCtA
-         6OC9EE+SqRLG2RKU5pvfn9QCF8NHD9S2mVJ/xOgisylxyZk2tq/g8EIOUqJHz1wCuVEk
-         +gw89yU+v2rD11lyuI0es1XC53D41KvZFuvFEpixYYF/DCKuWdUexcnotJkuDoPCNaVq
-         NymmbtJB3vcSA4ZKT7fLFeiiVvA2C9nrUqD8kklEvo2jdfJcVV0sHqkrcKn4WLqpCoK+
-         OxXw==
+        d=gmail.com; s=20260707; t=1798821359; x=1799426159; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=EWwBsJm/jDmm3q5cStr9f7XB1YQIyVvJ2k+K+iGSA8M=;
+        b=GgeC2SOd+Hamm71OIZkRmyAzHyjyAaQC5jo6VEh8dP5BqmQRtbQ7xNeOh0qPZAip61
+         zSUw9fNs/gJnj97/PqnwWkAu1xz7aSvYCmZc52GX9e9+zQ3qB5gxf1qa1Fu9FJD0A+bQ
+         K0FRwqVW6fZUD9NWNwcvuKxJnbDKXBupnw4xYm6WYT/9XYU/LwZAucZm+zSuZcwaFr9t
+         2FbotaBPzgSMmTLvolxwKFlcdLGQ+aLg9/j0UaHDl09jAhg9+jYrv0lkYK3veyGi8kyK
+         RCK+KMH1PV5moMNFkAYZdusFan3CxmF1W+p0m0CU6z2Ogbg4M9JA05aDKLAdU3R7PMr9
+         4WAw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798821239; x=1799426039;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rMYy9fWSQa39KK1EH1viPRVR5zvRV00lf5D8TgojOkQ=;
-        b=0HUQErtJv9eiG0qNsdQsTCQvU3PXpUxN9KjSNVuDw/L0TWluhe3kXoxWlFy9QL/EZx
-         HDjRqGgrAEsgh0AuQHeZYHZlxupOEhnnkJ1aDBtso/wk/UJzSoKwFa03RgPfNLyXrKSB
-         pNd8W/hqdU/cHxjunzYE80yAVTKfqn1duMjVm72LtOtJYzlz3tF6UMAx+dIBT6lSTekV
-         JF8OIYj333FTaJwQojIYFXDFUV/APC1KhE7JVb97SpkM3S9dGaYbodVRQzwoYDV0lSe3
-         JpREDUse6QFLTL2/tsQcKKVwccpkgGBy4mZV5oF67CkJ+ctSXny5G1t6MGfNw5tIUkzG
-         siaA==
-X-Forwarded-Encrypted: i=1; AL+hErEqM3g7YE1spDCmgH22k87P8193bz8T/BPzXcM9aOM+6qvRS8/3eRr+qN7A/VX4I7o+VgQqZcw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEB+9sn5MAPmrGpfCmQl6lmMIEAQMhMHmdTGJYll/ddqkq0OY3b
-	T1zZlvdNfq5ViWdA1QibVXze2uY2P4NKcc38FBCuICmHVnyNo+HHCPVzWzyr1o7TmCw=
-X-Gm-Gg: AZFdTZe+YYLfh6unZjn0+UFMRl8OKG0W35YzVrpE40Ml0YqFaIGu7AmI3q7lKi1Btel
-	XdOIDgpwCerBRyfY39KAwVMYcMgBUy7bswomn65fkedfRl36Ppfv08iT9MMNs5bC/goIS84yHc/
-	OcUr43pIMd6QTHDp7eQFEWJ7zWKr8e7ixf/mXbkH16sJQN4vfqFEfx9JsSPx06hYINOvzoc4zUg
-	E8GMI3tJ5y+J+jNYpV7tsk82sX72I6nshaOBduIvmcTpnNHAPV6nmXwemC2gi/POX53D8jXT0WW
-	LsOp6KzywX+Ghm+PLozMGbD66im9/1o/3JOeuvGQJAmZskgABV51vJfyi1lBQ1m9yPdJWZQEW5m
-	ZQOwjfcKWNoGtKFjWLLQ3WRrs9GDkPaoRqLof4NhLytIu6sPfdn/Bj7VU2BumHC8ywxIfQFsfXh
-	/PpkV3GAXNU+DiCSLRWOOnr3Cg8j58F+R9mj7b52gV1suuGggYAEETLxP/7vifZ//KT1izZvA+r
-	5tL0/frx+PDRmnBTJlsoAoowk1dQNBBHvRcHHbVZBQj6A1wwP+3Q+0+kK7BtShxtD+qPe2J99W+
-	5zAAJoTOcXbYbXz/9+QSGo1wB/Z9yZ3W7kU=
-X-Received: by 2002:a05:6000:2085:b0:4f1:5c06:7671 with SMTP id ffacd0b85a97d-4f15c067a15mr31582409f8f.26.1798821239185;
-        Fri, 01 Jan 2027 08:33:59 -0800 (PST)
-Received: from LENOVO.zte.com.cn ([178.135.16.214])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee0f4612fsm82670923f8f.9.2027.01.01.08.33.52
+        d=1e100.net; s=20260707; t=1798821359; x=1799426159;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=EWwBsJm/jDmm3q5cStr9f7XB1YQIyVvJ2k+K+iGSA8M=;
+        b=BTVaCHwB+irMmVOTzsBW+iyiXp9v1p6xLe5KZSuseyxrij1G9HETnGYGwC3z5Xv6dN
+         K/t7h2A3VSzJicKUnTnELjNpr2WKg+gg9jLIGn3yaT6DkzHwet3MP9EW3hgadklWiyRG
+         n3QqCeFIa9sEmgMwr5b/Eu3G3AMdwSyAXkwPkeLk1AEIMIRx2PSRIq9Hkw3TH2Zeu4OW
+         g1qUWHYFeFUzAfjpJw4lN8oA5VaOWOjvMPZuWGRMRCJ8NmPhUTYEyGro8vMlbkHLllk5
+         KscPBlVn5P340UpT0uksQO9GvxGLIX41nhhNu2HK1cTPuK1XKJJlcJKdJTDhF2nTONVH
+         IllA==
+X-Forwarded-Encrypted: i=1; AL+hErHvqJMtZIsCXpomqYE5vvL77yItR0HeMPNoKevPXG1L6BHOit+jAyrNHPj8IMVXBcnLKgUxSDo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHT5ZhsEC9OIhH2RZ2iSeFwGVYJzri29BTyV16GGobihqW1dvtK
+	LbNj6Jc6vJULudvbJgjsQnh04srJmUr+yh2DRufLQV2X+ezqBjzB0uaZ
+X-Gm-Gg: AZFdTZfNJDNrlcpjNFRbI+BNrSUtlDoT9dIrCZGmLTudZRq1UYrf2wCi85VDiNmSMql
+	7DM1BdFcnQ+17J/hIOvPrw1a4PuS1yhBowuzDp8tqNfRtDSDeR04AsZo7gS53GXVMkItQV4CEsq
+	17O7QTwjJed56CRqfSIpCQXzA2B/7pP/nwc/VJ1J+4aWMlqfNbrwsSnD9QyC7AtV9+DalN42Vrf
+	xea6HZX96Q1jc4RlRBxRbxOhz7z+34jz194EBwHn7+8rwaqBsE+DJ6yb1oA1Eu+7dIr48uOVcTl
+	GzM4dJdqjh3w2F2cUVdB2QagfUyKHP5naiLQWQ9fF/5iDGOxGtMrGOzvW8InAF96NoUfFR2daGb
+	Za/ekfuFH/Rs6HXkUm/WC/ds5xXLy7HRQwY8k67Z/bBa6VlmUBeHUbjlPVJYjsyrvh91wHZHaHn
+	t43GfMEYQ/xV3z9qHhqQ97qrGZiBmDiQ+I7/xbQ3fn+YzGembKSDfmqovB5zo1dmucWzsvZ9oKg
+	J+cM9mxQUzpoQxeXn/zPqbpnfTFhQZTQp7tJwty6mlEODqypFnj79mEX5i7Rkz4YmuIsx+nFhP8
+	003Ez5/i8XOTi/mEU331Mam82Gm1NgAMPaSolvZgh/6lIUDeq4LJKl8kHyIIoUygrxI9xGO5lCJ
+	wRl31nCcHHaLt8WE=
+X-Received: by 2002:a05:6000:290a:b0:4e4:7bb0:8ffe with SMTP id ffacd0b85a97d-4effee7c909mr53492303f8f.12.1798821359334;
+        Fri, 01 Jan 2027 08:35:59 -0800 (PST)
+Received: from omen ([196.189.157.57])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efd74898d5sm75413551f8f.25.2027.01.01.08.35.55
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 08:33:58 -0800 (PST)
-From: Karim Al Houssam al Jobeily <karimjobeily@gmail.com>
-To: Carlos Maiolino <cem@kernel.org>
-Cc: Brian Foster <bfoster@redhat.com>,
-	Christoph Hellwig <hch@lst.de>,
-	"Darrick J. Wong" <djwong@kernel.org>,
-	Jan Kara <jack@suse.cz>,
-	linux-xfs@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	regressions@lists.linux.dev,
+        Fri, 01 Jan 2027 08:35:59 -0800 (PST)
+From: Kirubel Yonas <picasothedealer.com@gmail.com>
+To: Jon Maloy <jmaloy@redhat.com>,
+	Tung Quang Nguyen <tung.quang.nguyen@est.tech>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: "David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Simon Horman <horms@kernel.org>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	tipc-discussion@lists.sourceforge.net,
+	syzbot+297acaecb19717d7cc1b@syzkaller.appspotmail.com,
+	Kirubel Yonas <picasothedealer.com@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH 1/2] xfs: write back the EOF folio before zeroing for a write beyond EOF
-Date: Fri,  1 Jan 2027 18:32:50 +0200
-Message-ID: <20270101163252.471705-2-karimjobeily@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20270101163252.471705-1-karimjobeily@gmail.com>
-References: <20270101163252.471705-1-karimjobeily@gmail.com>
+Subject: [PATCH net] tipc: reject discovery messages that lack the node identity
+Date: Fri,  1 Jan 2027 19:35:46 +0300
+Message-ID: <20270101163546.145210-1-picasothedealer.com@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -105,110 +107,67 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-With blocksize < PAGE_SIZE, the folio that straddles EOF can hold data
-in blocks beyond EOF that are holes: a store through a shared mapping
-can go anywhere up to the end of the page, while ->page_mkwrite only
-reserves blocks up to EOF.
+tipc_disc_rcv() copies a 16-byte node identity out of an incoming
+LINK_CONFIG discovery message when the TIPC_NODE_ID128 capability bit is
+set:
 
-For a write that starts beyond EOF, xfs_file_write_zero_eof() zeroes
-from EOF to the start of the write. Until commit c770f997a422 ("xfs:
-only flush when COW fork blocks overlap data fork holes") that zero
-range wrote such a folio back, as it flushed dirty page cache over a
-hole. Writeback zeroes the folio beyond EOF and write-protects it.
-Since that commit, a hole without COW blocks over it is skipped without
-a look at the page cache, and the folio stays as it is.
+	if (caps & TIPC_NODE_ID128)
+		memcpy(peer_id, msg_node_id(hdr), NODE_ID_LEN);
 
-A buffered write still gets pagecache_isize_extended() from iomap once
-i_size is updated. A direct write does not, and it writes back and
-invalidates the page cache over its own range only. So after a direct
-write that starts beyond EOF, in a later page:
+tipc_msg_validate() only guarantees that the message header is present;
+it does not guarantee that the NODE_ID_LEN (16) bytes of node identity
+following the header are there. A peer on the bearer media can send a
+discovery message that sets TIPC_NODE_ID128 but declares a total size
+equal to the header size, so msg_data_sz(hdr) is 0. The memcpy() then
+reads 16 bytes past the end of the message data. The uninitialised bytes
+are stored into the new node's peer_id and later consumed by
+tipc_nodeid2string(), which syzbot flagged with KMSAN.
 
-	pwrite(fd, buf, 1000, 0);		/* 1k blocksize */
-	p = mmap(NULL, 4096, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
-	p[0] = 1;
-	memset(p + 3600, 0xee, 400);
-	pwrite(dfd, abuf, 4096, 8192);		/* O_DIRECT */
-	pread(fd, buf, 4096, 0);		/* 1) */
-	memset(p + 1500, 0x44, 2000);
-	msync(p, 4096, MS_SYNC);		/* 2) */
+A conforming peer advertising a 128-bit identity sets the size to
+MAX_H_SIZE + NODE_ID_LEN, so msg_data_sz(hdr) is NODE_ID_LEN, and
+tipc_msg_validate() has already dropped any message shorter than its
+declared size. Drop a message that advertises the node identity but does
+not carry it. Peers that do not use 128-bit identities leave the
+capability bit clear and take the other branch, so they are unaffected.
 
-1) Bytes 3600..3999 read back as 0xee instead of zeroes. They are
-   written to disk if a later write allocates that block.
+Reported by syzbot. I prepared this fix with help from an AI assistant
+(Claude) and reviewed it myself. I tested it on v7.4 with the syzbot
+reproducer: without the patch the copy runs with msg_data_sz() == 0,
+and with the patch the message is dropped before the copy. I could not
+build a KMSAN kernel locally, so I did not reproduce the original KMSAN
+splat.
 
-2) The stores to 1500..3499 do not fault, as the folio is still mapped
-   writable, so no blocks are reserved for them. Writeback skips them,
-   msync() returns 0, and they read back as zeroes once the folio is
-   evicted.
-
-fsx from fstests shows it as well. With 1k and 2k blocks, 9 of 10 runs
-of
-
-	fsx -q -S 0 -e 1 -Z -r 4096 -w 4096 -t 4096 -N 20000 <file>
-
-fail, after 494 to 11636 operations.
-
-Write the folio with EOF back before the zero range again if the block
-size is smaller than the page size. For a buffered write this also
-means that what was stored beyond EOF is zeroed before i_size moves,
-as it was before that commit, and not only afterwards and only if the
-folio is still dirty by then.
-
-Found with a randomized file operation tester that compares every read
-with an in-memory model and stores data beyond EOF through mmap, run
-on User Mode Linux; the sequence above was reduced from its failures.
-An AI coding assistant (Claude) was used to write the tester, to
-analyse the failures and to prepare this patch.
-
-Fixes: c770f997a422 ("xfs: only flush when COW fork blocks overlap data fork holes")
-Cc: stable@vger.kernel.org # v7.1+
-Signed-off-by: Karim Al Houssam al Jobeily <karimjobeily@gmail.com>
+Fixes: 25b0b9c4e835 ("tipc: handle collisions of 32-bit node address hash values")
+Reported-by: syzbot+297acaecb19717d7cc1b@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=297acaecb19717d7cc1b
+Cc: stable@vger.kernel.org
+Signed-off-by: Kirubel Yonas <picasothedealer.com@gmail.com>
 ---
-I built c770f997a422 and its parent a8eb41376df9: the parent passes the
-sequence above and 20000 operations of the fsx line, the commit fails
-both (400 stale and 2000 lost bytes; fsx after 3638 operations). That
-is one fsx run each, with a random seed.
+ net/tipc/discover.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-The writeback is done here and not in the zero range itself, where the
-flush was before, because a write beyond EOF is the only case I found
-that needs it: ftruncate(), fallocate(), FALLOC_FL_ZERO_RANGE, clone
-and copy_file_range() that extend the file in the same way give the
-right result without it. Brian, if you would rather have the folio
-batch pick up a dirty folio over a hole beyond EOF, note that zeroing
-it there does not write-protect it, so 2) is then left to patch 2.
-
-The zoned iomap_begin still flushes a dirty hole (2f46c239fce6), so I
-expect zoned inodes not to be affected; I could not test them.
-
- fs/xfs/xfs_file.c | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
-
-diff --git a/fs/xfs/xfs_file.c b/fs/xfs/xfs_file.c
-index f55a2de84..6a493d368 100644
---- a/fs/xfs/xfs_file.c
-+++ b/fs/xfs/xfs_file.c
-@@ -429,7 +429,21 @@ xfs_file_write_zero_eof(
- 	trace_xfs_zero_eof(ip, isize, iocb->ki_pos - isize);
+diff --git a/net/tipc/discover.c b/net/tipc/discover.c
+index b9d06595b067..693430c05d6e 100644
+--- a/net/tipc/discover.c
++++ b/net/tipc/discover.c
+@@ -219,10 +219,15 @@ void tipc_disc_rcv(struct net *net, struct sk_buff *skb,
+ 	}
+ 	hdr = buf_msg(skb);
  
- 	xfs_ilock(ip, XFS_MMAPLOCK_EXCL);
--	error = xfs_zero_range(ip, isize, iocb->ki_pos - isize, ac, NULL);
-+
-+	/*
-+	 * If the block size is smaller than the page size, the folio that
-+	 * straddles EOF can hold data that was stored through a mapping in
-+	 * blocks beyond EOF.  Those blocks are holes, which xfs_zero_range()
-+	 * skips.  Write the folio back first: that zeroes it beyond EOF and
-+	 * write-protects it.
-+	 */
-+	error = 0;
-+	if (i_blocksize(VFS_I(ip)) < PAGE_SIZE)
-+		error = filemap_write_and_wait_range(VFS_I(ip)->i_mapping,
-+				isize, isize);
-+	if (!error)
-+		error = xfs_zero_range(ip, isize, iocb->ki_pos - isize, ac,
-+				NULL);
- 	xfs_iunlock(ip, XFS_MMAPLOCK_EXCL);
+-	if (caps & TIPC_NODE_ID128)
++	if (caps & TIPC_NODE_ID128) {
++		if (unlikely(msg_data_sz(hdr) < NODE_ID_LEN)) {
++			kfree_skb(skb);
++			return;
++		}
+ 		memcpy(peer_id, msg_node_id(hdr), NODE_ID_LEN);
+-	else
++	} else {
+ 		sprintf(peer_id, "%x", src);
++	}
  
- 	return error;
+ 	err = b->media->msg2addr(b, &maddr, msg_media_addr(hdr));
+ 	kfree_skb(skb);
 -- 
-2.43.0
+2.56.1
 
