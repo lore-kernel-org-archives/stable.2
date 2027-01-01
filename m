@@ -1,96 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.128
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798782471;
-	b=IaKdaJlsjIie/1iLwi6SnS8GbcUoZd/ybrkGt83qhNN1RdpBr3KaiFE8Anlxn5Bn84BH
-	 v67SmzhrhmmGn/XORNVSCSZKk7Nfcn2S8AFBHFaeLm3wrtp88n92Ixlwu3KaPKknyR8hL
-	 G55ple9RYPCaLCPXzK3adQv3rvCjjv+pWuNHd+u6FCTBmamON2C3Imue9ImiM1I1o4ei0
-	 PKnR1CkQdar1m4zDz1gVBtWhr4NGPFcC/ZXUD1geeUr+0gXjRripqZGqZCmax67I6iDO0
-	 uYXfodk5aMQoF7WgFVkDrYdBKnBRJ5AYtKXztUadI4bj4Z08jO8/LkBIqB9xGeR6J4g==
+	t=1798782711;
+	b=yT4iOikM95gwgYRU3lvdlxMOrKd5gg5+fdj6sjRAMVelrmKr/NTYTiQF6jy6FFKQERB9
+	 Zg5XMUN9mKEfZyFoJUqPtSWfyFoaYQsGmtyF8wEChFWn3s7mNctbMk28WMJL8hdHDHaId
+	 UkLYGJTZX70slBSxOwaM4DsM2q2YypIQ7l+k89fPBxsJanKxJ27YMELfjG2Cl95jkJw+g
+	 R9qY94F+ekOZoO0AwgZ9/k7lMmJgIlB9t36OHiAVuUyqvBMcruzH2rP1W+g/z5nEkQ8Xw
+	 cJPCMC4Nsi5qpeJneSWOItIrni4fd9//qpsULP2gtbzDhVstldvaBR3tcnymaBs3l4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798782471;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798782711;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=RGM4SHP+0wP/JS838Mw4r9d6lKPO7JvJIX0Hjdu+60Y=;
-	b=rente1exvXMSO7mP48Ix7dGgTh3z3fD1SxnX1YkU33sMc9TkFQFFCXbj+oxSjaKgoB4s
-	 PI1OF6xqtvdy/lofmxfezaUHBiRGpUsOTBzxxZn1Uo1CZ0CbvO1q33YoOKvhg6zGUfxgJ
-	 UZ6SeIDzYDkukIthWQpGKPXvMEp3RST5nG/jwICEZbQZakldQZf4u/MBZc1bqGOBnKilK
-	 sY+Ms2vyntRO+TPASo6rW/DMIdVJAI85qeM+Qkk666l+zrfhVbw601xNHrYrEWMrwEWfF
-	 9wwJSRhrzgrj9qRbtO0qoUfYwWVE/o8ebhAN7GFfX0e28ZinsDUpv2i3e48nIdJLttA==
+	bh=vfZ3yZl62Vd/bx3Byr2E6WIWInmPRzIA0sqPFsHSRPk=;
+	b=3ocEr3qyZhqh5MJEX54wzfmEJZh+SW9yaTmfymtE4kM3CnO3z6VVmDRSRP+bI36gYn3E
+	 aFh/cEXYxY2sUXjNM/uuxxwc/UczxQAUG0vNx+Xp5D1Nr9aukgXmbIf7vQkrOiORZG/FR
+	 DtFV830w6gbAaXbr2/qK+NSiR+DTaGG46v5DPyxXWgtZzS1dFyyhXJlDwXlFkTCNurcD/
+	 0dZ2NLV/3AWbwgltBUwkDgxih2oQ+TuTJ9xylpCwJdq3QU5kaJMDJz4cJysWYCRdnxTzH
+	 vo5F5SJoQfd5TzlBrYcAqY6Ih9Iyb9ORCkcFMAexvbR+EEnsv+7uQO6OyZcsIPuQaJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YPJPrZL0;
-	arc=none smtp.remote-ip=74.125.227.131
-Received: from mail-pj2-f3.google.com (mail-pj2-f3.google.com [74.125.227.131])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dEKl9Vg5;
+	arc=none smtp.remote-ip=74.125.227.128
+Received: from mail-pj2-f0.google.com (mail-pj2-f0.google.com [74.125.227.128])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AC53606A31F
-	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 05:47:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1AC53606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C47D606A684
+	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 05:51:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C47D606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YPJPrZL0
-Received: by mail-pj2-f3.google.com with SMTP id 98e67ed59e1d1-3b52896ae66so6172019a91.1
-        for <stable@vger.kernel.org>; Thu, 31 Dec 2026 21:47:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dEKl9Vg5
+Received: by mail-pj2-f0.google.com with SMTP id 98e67ed59e1d1-3bc15456ac1so2381097a91.1
+        for <stable@vger.kernel.org>; Thu, 31 Dec 2026 21:51:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798782469; x=1799387269; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798782710; x=1799387510; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RGM4SHP+0wP/JS838Mw4r9d6lKPO7JvJIX0Hjdu+60Y=;
-        b=YPJPrZL0HMc8BRu9hAVT8pPlTrlpIOD9d8hsjKJyRnDPoZXflSXTKz507wfguTvom3
-         h9lcRC6aWXu2KcN9kyf2XrVKtcKBxUC+3VeyftwlB0LLE7bdf+K3jHO0BXHUg6sNKe2y
-         J6T8owrgSfnUgK21fbByLQDEvqpX8aP7E6eMgkwSUP/+EHsMaY+e5H7Q7KUeL4tci6JW
-         NKTnG9FRC2gObKrYQryAYeZHAo4pXL+lBCmm5zBcN7wfe6mlqobmv+5vmbFyus3oJv5d
-         xveYq3m4Qdh49H2JCLTDSonJZPnTRSQxKeD5GHzEqQBCkhHM+crPz8TG0mOW7GGKw6W5
-         hr1g==
+        bh=vfZ3yZl62Vd/bx3Byr2E6WIWInmPRzIA0sqPFsHSRPk=;
+        b=dEKl9Vg5+9mAo4frKi2cv1MB1YUBIgl2Q0tZyHDxhEBb7wr+FJV8Mu4qCIZ1EAz+t7
+         5mvn7VrdwLTCqcyLURBvKG886VgW49S5qtKyrliiFmkI+YW0mveM0ax9aUVac7pTQ/IK
+         IVuvVfUmgarJ0mt5rxE8qsPNZb0bnxItIZQSdxFIY5v9/n/AaZ8vAmgRqgTJTf3JcYaF
+         5431TJ4cBtGqi/72LUvyUnvHwhhpqrw1L7NRnuoWwOEUTCNnc2pUNJz621TyouKb2m8r
+         U1nF72KWCdbuj0FRhlt+YBoP3zdQDQjFFe0gMAiPar9I7clGWyEYqHu2VvkwlQtFSQ61
+         oqUQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798782469; x=1799387269;
+        d=1e100.net; s=20260707; t=1798782710; x=1799387510;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=RGM4SHP+0wP/JS838Mw4r9d6lKPO7JvJIX0Hjdu+60Y=;
-        b=jn3snxanvPYB7nUUqJPmu9mQyHdjVDjlIJSXGIBOwbJtm3y5qAvyxvqL4wfPaqQyUW
-         zPI4DmapVoWpzfRtxFbbaxplEPcaxDs/9HA2/hwfTPJ09+ODAIzGk8LeM21IzzMy+yoU
-         RlNk2pmSIigf35OwvCEUpnxfFU8czrw4ELAURxp2kkmmX7ALsgXMKOIId6qMOjM874H8
-         p7hm1lIQos+qMAlbL0iTF0sFUaNVN/x9OS/rPe5tC1OjQd8kUnBgaScWVXkPBo0G6YNf
-         B2gVtUN8lstSqlfjtkIlFWw55xXsibUoxvc/OotXvOGGWMHqEIjRqJFwXyL+y02c0Rok
-         7+Eg==
-X-Forwarded-Encrypted: i=1; AL+hErGWQPNOMa0NIrYwqAtLS55EbfBSO3HBNbr27WwVRXFEwAtOf9qYU7+pmL/s4RjxjMCX48rpfaY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE6+ea3j8jMYDNJHfVjvRpTAeDmgsQnRklMoFlr8nR5/OxcHUay
-	nv2WjYy8asw+qr4gbl9GIXinF+mQTlQVv9Wzos1SWZNj3pc34ti3zKpecQ7ScgVUJEV9ac0j0d8
-	=
-X-Gm-Gg: AZFdTZfHVRR55wWfr+W9CBMmvsxlAwF3rN3h8+anKaT9E76ewXlY36sQBEvPM6LqstI
-	LAvByWtJSNjol2IxRRv/yq87yAyCvnkV9aZ5XpubABDKiDd4O4LZlhhTq4BrgFviNzk7gS3cc0C
-	n2tzWqxis9sA7+nOUTrhNfRfRR3MR9CCFtoiPHGw9Xdn51Ay29BsHxnqIRVh5iFLrYiSwv6UfOr
-	xRY/IQNj/zXWzjhDNO64CY5p6S/uTbqxrpkmfecd9Y0SEDNgqqpVTjeFhYKdzw0OToH0UL0pqEl
-	YQMsehakjx006D4J/yHVZAPy0Op6mTYWBfeAiPH9mJOqIvjgf9b/76wmXAkT5aG3u6eFfesrSfn
-	5bKTSedkzl0BY+YnYSKQ5q8UnvbIdDmzqi+QtAbdlZ71cZwv5oqz/hh05ks+Sw5cRv+guzqH0dk
-	HsEn2dVeTPAlxFAdwl9Qmj8w6rKOTf42R5WPiWdT9yCmNHcOm+5Q+rD+GOIKXeYbI4k3RMFa+C9
-	op394so3WED2SoqLN+F0FtO/+69SQ9kisE2qgWvlhLaYMx0YbU0IdMFrt1YLgiccAi+bH/+6vCZ
-	8PqAMWcGs2OQc//RX1DBRhbXYr6a9C4EU5ugRNsWNSg1b9IeIl4Ws9edZhc=
-X-Received: by 2002:a17:90a:510:b0:3bb:ea0f:656e with SMTP id 98e67ed59e1d1-3bbea0f73a3mr16059478a91.39.1798782469084;
-        Thu, 31 Dec 2026 21:47:49 -0800 (PST)
+        bh=vfZ3yZl62Vd/bx3Byr2E6WIWInmPRzIA0sqPFsHSRPk=;
+        b=yfvKK8Aohv5KOXtBPLbwboLilvQ5Y964lZydop7YVLpFjiQiTSrKPbuEA/T4LHaB/P
+         YlFKf+43bukVdkxUKz6fW8BEBeeud6q4feYkMHnOSbT/4t8/PVDIVbbfnkdlLRxGg9MB
+         9hyUfuMYuPLlf2VNSYczyVVPXkV3upUzJKBaKy9kJokY1Oc+Xk5mMwGGMfX5DBz8N1U6
+         83QczkDvyftZv0ATA5DDXuk/tNH3MwGcBySr0BzRF/sXp0cv9MRHOvlDEuOaEoJ2KO9U
+         LUSVz4ZuGJ7atJcCYX6CALJSXxi09ycEnloHTzsyu1PqCUIrFJBe3q6mRVXOocRD7nju
+         VYXg==
+X-Forwarded-Encrypted: i=1; AL+hErENfqCAN97gmefMpsf855ao/8xJytWdk1TDz5OrljImw1TW3tkS61PqqzrAnNwF0HZ9HLmeKxg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEv4XXnIZRFK9z/1HBkQmoxVYHN/9ijvkLwb6sIPrFsz/kJsVfS
+	dCV7uzbp/NLjWemkxdmG4OHcKPRov+OBdWlbaRK8uhXi+QGULDEVAzIS
+X-Gm-Gg: AZFdTZdOtsnuiucxnoSaf3zkgDCYu5Hbr75K30wxVdFRz0sujSE0rIR1OQdLLXcOP4y
+	WcUsDr9e5HJAd4UvWcNfYNgf0t2OTB3bMh5eXDl+vxSYpJLhCh8lwO72334Ag8bTgj2nwOQdYQx
+	1N0Li4gn5r3RKQMAJhuouSBIad+DC2WfKmrT1gaJFB7uf8nCiRhBoo/FaIRW9HqJUDYvTOPnNtp
+	/b7xw/6LQVk2W3a2poWfasZeuY6Eu8/eSz7rHAkKPmp6zqp37ikdiiyXcBpsi2YXxauaXBQpT/O
+	RshV4Xh6KFvOTRXmgdP0ARSO6NJejYtseJwme5lNz6/d6gWgBON67bZuSfmriJ+TDIUjV+4cOrt
+	GmV/iPZZrqlpyhI6iiCXgfJln8y7iuMA5hJbSMqAg6GG0T6NSVi0PlnsAVxr/R4Aiev8dVodxGT
+	vv9vaPQcSN57ufNZVCRc6TJGecwnTI9dPNlvWp7SkGpAUZLsrasGIKmWRLk99zqQLPvt3xdYudS
+	YqCF6AUNTeQnjgOcRMwPrO3fUkby1vzZn1mXO+l/HlsZUlS7flESWuFqcboZjO9ESKazQl2xOlE
+	I0ME6boWfFwpTirH4MLKatXj0IxXLwNaSsUNCu8owfg3ooGyARnLYiMe6Vg=
+X-Received: by 2002:a17:90b:2745:b0:3b5:6f17:c2f1 with SMTP id 98e67ed59e1d1-3bbbbad0dc6mr24277424a91.63.1798782709414;
+        Thu, 31 Dec 2026 21:51:49 -0800 (PST)
 Received: from amax.cluster.local ([115.233.223.43])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bba3ab9bf0sm33790433a91.2.2026.12.31.21.47.46
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc453f585dsm35918237a91.7.2026.12.31.21.51.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 21:47:48 -0800 (PST)
+        Thu, 31 Dec 2026 21:51:49 -0800 (PST)
 From: l1za0.sec@gmail.com
-To: trondmy@kernel.org
-Cc: anna@kernel.org,
-	yangerkun@huawei.com,
-	jlayton@kernel.org,
-	linux-nfs@vger.kernel.org,
+To: marcel@holtmann.org
+Cc: luiz.dentz@gmail.com,
+	pav@iki.fi,
+	linux-bluetooth@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Haocheng Yu <l1za0.sec@gmail.com>,
 	Yihe Zhang <l1zao@zju.edu.cn>,
 	stable@vger.kernel.org
-Subject: [PATCH] NFS: allow delegation lock recalls through session draining
-Date: Fri,  1 Jan 2027 13:47:42 +0800
-Message-Id: <20270101054742.3775476-1-l1za0.sec@gmail.com>
+Subject: [PATCH] Bluetooth: ISO: mark new connections as not holding hcon
+Date: Fri,  1 Jan 2027 13:51:37 +0800
+Message-Id: <20270101055137.3792778-1-l1za0.sec@gmail.com>
 X-Mailer: git-send-email 2.30.2
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -105,87 +103,88 @@ Content-Transfer-Encoding: 8bit
 
 From: Haocheng Yu <l1za0.sec@gmail.com>
 
-Delegation recall holds nfsi->rwsem while issuing LOCK. An ordinary
-LOCK can wait for session draining while recovery waits for that same
-rwsem. Mark recall LOCK operations privileged without marking them as
-reclaims, so they can finish while the session drains.
+New incoming ISO connections do not hold an hcon reference until a
+socket is attached. Mark them dropped initially, so releasing an
+unattached connection does not drop an unowned reference. Socket
+attachment already clears the flag after acquiring the reference.
 
 Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
-Fixes: 4837fb36219e ("nfs: use nfsi->rwsem to protect traversal of the file lock list")
+Fixes: fdfde532ab1c ("Bluetooth: ISO: fix refcounting of iso_conn")
 Cc: stable@vger.kernel.org
 Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
 ---
+Testing:
 
-Validated on Linux 7.4.0-rc7 at commit
+Validated on Linux 7.4.0-rc7 at the base commit
 9e74372f2d5d53703018ea93805f0f3315399193 in a QEMU TCG x86_64 guest
-(q35, 1 GiB RAM, two vCPUs, no disk, external network device, or host
-share). The kernel enables the NFSv4.1 client, nfsd with NFSv4, SMP,
-MODULES, KPROBES, KALLSYMS_ALL, DEBUG_FS and the hung-task detector.
-KASAN/KCSAN/KMSAN and lockdep were not enabled. The stock NFS
-client and nfsd ran over the guest's own loopback, with kernel nfsd and
-nfs-utils 3.2.1 mountd/exportfs on a guest tmpfs export. The guest obtained
-a POSIX lock on an NFSv4.1 file and then started a delegation return.
+(-machine q35, 512 MiB, one vCPU, no disk or network device). The
+guest used a virtual LE-only controller exposed by hci_vhci, with
+CONFIG_BT=y, CONFIG_BT_LE=y, CONFIG_BT_HCIVHCI=y, CONFIG_DEBUG_FS=y and
+CONFIG_FUNCTION_TRACER=y. No memory sanitizer was used.
 
-A test-only timing module observes the actual
-nfs4_lock_delegation_recall() entry after nfsi->rwsem is held. It
-delays the recall call, requests normal stateid recovery for the same
-state through nfs4_schedule_stateid_recovery(), and resumes after the
-normal state manager marks the NFSv4.1 slot table as draining. This
-reproduces the race between delegation recall and stateid recovery.
+The test creates an AF_BLUETOOTH/BTPROTO_ISO broadcast listening socket
+with deferred setup and lets the kernel issue LE Periodic Advertising
+Create Sync. The virtual controller replies with Command Status success
+and then delivers a successful LE PA Sync Established event (sync
+handle 0x42), creating the child PA_LINK connection.
 
-On this configuration, before the patch, 5 fresh boots produced a
-repeatable deadlock: hung-task reports showed one state-manager task
-blocked in nfs4_do_reclaim (down_write on rwsem), while the task
-holding rwsem waited as a non-privileged LOCK in
-nfs4_lock_delegation_recall. Its LOCK call used recovery_type=0.
+Before any complete periodic advertising report sets
+HCI_CONN_PA_SYNC on the child, the controller sends a BIGInfo report.
+The kernel reaches iso_connect_cfm() -> iso_conn_add() ->
+iso_conn_ready(). The new iso_conn has not taken an hcon reference, and
+the PA_SYNC-specific parent lookup is not selected yet. The fallback
+lookup does not find the listener whose destination is non-any. The
+outer iso_conn_put() frees the unattached object, and iso_conn_free()
+calls hci_conn_drop() on the child, changing its refcnt from 0 to -1.
 
-With the patch, 10 fresh boots completed the delegation return and
-recovery without a hung-task report or new kernel warning. The same
-recall path was observed with recovery_type=3 while the slot table was
-draining.
+The controller then sends a complete periodic advertising report. This
+sets PA_SYNC, makes the child acceptable to a listening parent, and
+allows accept() to return a child socket. Closing that socket should
+drop its reference from 1 to 0, but the earlier unowned drop has
+already underflowed the count. The final reference drop therefore
+leaves -1 and does not schedule the disconnect work.
 
- fs/nfs/nfs4_fs.h | 1 +
- fs/nfs/nfs4proc.c | 2 +-
- 2 files changed, 2 insertions(+), 1 deletion(-)
+In five clean baseline boots, the public HCIGETCONNLIST ioctl reported
+the child PA_LINK connection (handle 0x0f01, state 2) 1.5 seconds after
+closing both sockets. Function tracing confirmed the untracked release
+path:
 
-diff --git a/fs/nfs/nfs4_fs.h b/fs/nfs/nfs4_fs.h
---- a/fs/nfs/nfs4_fs.h
-+++ b/fs/nfs/nfs4_fs.h
-@@ -134,6 +134,7 @@
- 	NFS_OWNER_RECLAIM_NOGRACE
- };
+hci_le_big_info_adv_report_evt -> iso_connect_cfm -> iso_conn_add ->
+iso_conn_put
+
+With the patch applied, the same initramfs and event sequence were used
+in ten fresh boots. In all ten runs, after the child socket was closed,
+hci_conn_timeout ran for both the listener and the child, and
+HCIGETCONNLIST contained no PA_LINK connections.
+
+ net/bluetooth/iso.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/net/bluetooth/iso.c b/net/bluetooth/iso.c
+--- a/net/bluetooth/iso.c
++++ b/net/bluetooth/iso.c
+@@ -250,6 +250,7 @@
+ 		return NULL;
+ 	}
  
-+#define NFS_LOCK_DELEGATION	3
- #define NFS_LOCK_NEW		0
- #define NFS_LOCK_RECLAIM	1
- #define NFS_LOCK_EXPIRED	2
-diff --git a/fs/nfs/nfs4proc.c b/fs/nfs/nfs4proc.c
---- a/fs/nfs/nfs4proc.c
-+++ b/fs/nfs/nfs4proc.c
-@@ -7878,7 +7878,7 @@
- 	if (err != 0)
- 		return err;
- 	do {
--		err = _nfs4_do_setlk(state, F_SETLK, fl, NFS_LOCK_NEW);
-+		err = _nfs4_do_setlk(state, F_SETLK, fl, NFS_LOCK_DELEGATION);
- 		if (err != -NFS4ERR_DELAY && err != -NFS4ERR_GRACE)
- 			break;
- 		ssleep(1);
++	set_bit(ISO_CONN_DROPPED, conn->flags);
+ 	kref_init(&conn->ref);
+ 	spin_lock_init(&conn->lock);
+ 
 
 base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
 -- 
 2.43.0
 
 
-===== init.c =====
+===== iso_pa_probe.c =====
 
 #define _GNU_SOURCE
 #include <errno.h>
 #include <fcntl.h>
-#include <linux/reboot.h>
-#include <net/if.h>
+#include <pthread.h>
 #include <sched.h>
-#include <signal.h>
+#include <stddef.h>
 #include <stdarg.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -193,669 +192,893 @@ base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
 #include <string.h>
 #include <sys/ioctl.h>
 #include <sys/mount.h>
-#include <sys/prctl.h>
+#include <sys/poll.h>
 #include <sys/reboot.h>
 #include <sys/socket.h>
 #include <sys/stat.h>
-#include <sys/syscall.h>
+#include <sys/sysmacros.h>
 #include <sys/types.h>
-#include <sys/wait.h>
+#include <sys/uio.h>
 #include <time.h>
 #include <unistd.h>
 
-#define NFS_EXPORT "/export"
-#define NFS_FILE "/export/victim"
-#define NFS_MOUNT "/mnt"
-#define NFS_HELPER "/nfs_recall_test.ko"
-#define NFS_RECALL_COMM "nfsrecall"
+#ifndef AF_BLUETOOTH
+#define AF_BLUETOOTH 31
+#endif
+#define BTPROTO_HCI 1
+#define BTPROTO_ISO 8
+#define SOL_BLUETOOTH 274
+#define BT_DEFER_SETUP 7
+#define BT_ISO_QOS 17
+#define BDADDR_LE_PUBLIC 1
 
-static void say(const char *fmt, ...)
+#define HCI_COMMAND_PKT 0x01
+#define HCI_EVENT_PKT 0x04
+#define HCI_VENDOR_PKT 0xff
+#define HCIDEVUP _IOW('H', 201, int)
+#define HCIGETCONNLIST _IOR('H', 212, int)
+
+#define HCI_OP_READ_LOCAL_VERSION 0x1001
+#define HCI_OP_READ_LOCAL_COMMANDS 0x1002
+#define HCI_OP_READ_LOCAL_FEATURES 0x1003
+#define HCI_OP_READ_BUFFER_SIZE 0x1005
+#define HCI_OP_READ_BD_ADDR 0x1009
+#define HCI_OP_RESET 0x0c03
+#define HCI_OP_LE_READ_BUFFER_SIZE 0x2002
+#define HCI_OP_LE_READ_BUFFER_SIZE_V2 0x2060
+#define HCI_OP_LE_READ_LOCAL_FEATURES 0x2003
+#define HCI_OP_LE_READ_NUM_SUPPORTED_ADV_SETS 0x203b
+#define HCI_OP_LE_READ_SUPPORTED_STATES 0x201c
+#define HCI_OP_LE_PA_CREATE_SYNC 0x2044
+
+#define HCI_EV_CMD_COMPLETE 0x0e
+#define HCI_EV_CMD_STATUS 0x0f
+#define HCI_EV_LE_META 0x3e
+#define HCI_EV_LE_PA_SYNC_ESTABLISHED 0x0e
+#define HCI_EV_LE_PER_ADV_REPORT 0x0f
+#define HCI_EVT_LE_BIG_INFO_ADV_REPORT 0x22
+
+#define SYNC_HANDLE 0x0042
+
+typedef struct {
+	uint8_t b[6];
+} __attribute__((packed)) bdaddr_t;
+
+struct hci_command_hdr {
+	uint16_t opcode;
+	uint8_t plen;
+} __attribute__((packed));
+
+struct hci_event_hdr {
+	uint8_t evt;
+	uint8_t plen;
+} __attribute__((packed));
+
+struct hci_ev_cmd_complete {
+	uint8_t ncmd;
+	uint16_t opcode;
+} __attribute__((packed));
+
+struct hci_ev_cmd_status {
+	uint8_t status;
+	uint8_t ncmd;
+	uint16_t opcode;
+} __attribute__((packed));
+
+struct hci_ev_le_pa_sync_established {
+	uint8_t status;
+	uint16_t handle;
+	uint8_t sid;
+	uint8_t bdaddr_type;
+	bdaddr_t bdaddr;
+	uint8_t phy;
+	uint16_t interval;
+	uint8_t clock_accuracy;
+} __attribute__((packed));
+
+struct hci_ev_le_per_adv_report {
+	uint16_t sync_handle;
+	uint8_t tx_power;
+	uint8_t rssi;
+	uint8_t cte_type;
+	uint8_t data_status;
+	uint8_t length;
+	uint8_t data[];
+} __attribute__((packed));
+
+struct hci_evt_le_big_info_adv_report {
+	uint16_t sync_handle;
+	uint8_t num_bis;
+	uint8_t nse;
+	uint16_t iso_interval;
+	uint8_t bn;
+	uint8_t pto;
+	uint8_t irc;
+	uint16_t max_pdu;
+	uint8_t sdu_interval[3];
+	uint16_t max_sdu;
+	uint8_t phy;
+	uint8_t framing;
+	uint8_t encryption;
+} __attribute__((packed));
+
+struct sockaddr_hci {
+	sa_family_t family;
+	uint16_t dev;
+	uint16_t channel;
+};
+
+struct hci_conn_info {
+	uint16_t handle;
+	bdaddr_t bdaddr;
+	uint8_t type;
+	uint8_t out;
+	uint16_t state;
+	uint32_t link_mode;
+};
+
+struct hci_conn_list_req {
+	uint16_t dev_id;
+	uint16_t conn_num;
+	struct hci_conn_info conn_info[32];
+};
+
+struct sockaddr_iso_bc {
+	bdaddr_t bdaddr;
+	uint8_t bdaddr_type;
+	uint8_t sid;
+	uint8_t num_bis;
+	uint8_t bis[31];
+};
+
+struct sockaddr_iso {
+	sa_family_t family;
+	bdaddr_t bdaddr;
+	uint8_t bdaddr_type;
+	struct sockaddr_iso_bc iso_bc[];
+};
+
+struct bt_iso_io_qos {
+	uint32_t interval;
+	uint16_t latency;
+	uint16_t sdu;
+	uint8_t phys;
+	uint8_t rtn;
+};
+
+struct bt_iso_bcast_qos {
+	uint8_t big;
+	uint8_t bis;
+	uint8_t sync_factor;
+	uint8_t packing;
+	uint8_t framing;
+	struct bt_iso_io_qos in;
+	struct bt_iso_io_qos out;
+	uint8_t encryption;
+	uint8_t bcode[16];
+	uint8_t options;
+	uint16_t skip;
+	uint16_t sync_timeout;
+	uint8_t sync_cte_type;
+	uint8_t mse;
+	uint16_t timeout;
+};
+
+union bt_iso_qos {
+	struct bt_iso_bcast_qos bcast;
+};
+
+static const bdaddr_t local_addr = {{0x55, 0x44, 0x33, 0x22, 0x11, 0x00}};
+static const bdaddr_t remote_addr = {{0x11, 0x22, 0x33, 0x44, 0x55, 0x66}};
+
+static int vhci_fd = -1;
+static pthread_mutex_t event_lock = PTHREAD_MUTEX_INITIALIZER;
+static volatile int pa_command_seen;
+
+static void say(const char *format, ...)
 {
-	char buf[2048];
-	va_list ap;
-	int n;
+	char buffer[2048];
+	va_list args;
+	int length;
 
-	va_start(ap, fmt);
-	n = vsnprintf(buf, sizeof(buf), fmt, ap);
-	va_end(ap);
-	if (n < 0)
+	va_start(args, format);
+	length = vsnprintf(buffer, sizeof(buffer), format, args);
+	va_end(args);
+	if (length <= 0)
 		return;
-	if ((size_t)n >= sizeof(buf))
-		n = sizeof(buf) - 1;
-	(void)write(STDOUT_FILENO, buf, (size_t)n);
+	if ((size_t)length >= sizeof(buffer))
+		length = (int)sizeof(buffer) - 1;
+	(void)write(STDOUT_FILENO, buffer, (size_t)length);
 }
 
-static unsigned long long mono_ms(void)
-{
-	struct timespec t;
-
-	if (clock_gettime(CLOCK_MONOTONIC, &t))
-		return 0;
-	return (unsigned long long)t.tv_sec * 1000ULL + t.tv_nsec / 1000000ULL;
-}
-
-static int write_text(const char *path, const char *text)
-{
-	int fd = open(path, O_WRONLY | O_CREAT | O_TRUNC | O_CLOEXEC, 0644);
-	size_t len = strlen(text), off = 0;
-
-	if (fd < 0)
-		return -errno;
-	while (off < len) {
-		ssize_t n = write(fd, text + off, len - off);
-
-		if (n < 0) {
-			int e = errno;
-
-			close(fd);
-			return -e;
-		}
-		off += (size_t)n;
-	}
-	return close(fd) ? -errno : 0;
-}
-
-static int write_proc(const char *path, const char *text)
+static int write_value(const char *path, const char *value)
 {
 	int fd = open(path, O_WRONLY | O_CLOEXEC);
-	size_t len = strlen(text), off = 0;
+	size_t length = strlen(value);
+	ssize_t sent;
 
 	if (fd < 0)
-		return -errno;
-	while (off < len) {
-		ssize_t n = write(fd, text + off, len - off);
-
-		if (n < 0) {
-			int e = errno;
-
-			close(fd);
-			return -e;
-		}
-		off += (size_t)n;
-	}
-	return close(fd) ? -errno : 0;
+		return -1;
+	sent = write(fd, value, length);
+	close(fd);
+	return sent == (ssize_t)length ? 0 : -1;
 }
 
-static int mkdir_p(const char *path, mode_t mode)
+static void sleep_ms(unsigned int ms)
 {
-	char tmp[512];
-	size_t i;
-	int r;
+	struct timespec req = {
+		.tv_sec = ms / 1000,
+		.tv_nsec = (long)(ms % 1000) * 1000000L,
+	};
 
-	if (strlen(path) >= sizeof(tmp))
-		return -ENAMETOOLONG;
-	strcpy(tmp, path);
-	for (i = 1; tmp[i]; i++) {
-		if (tmp[i] != '/')
-			continue;
-		tmp[i] = '\0';
-		r = mkdir(tmp, mode);
-		if (r && errno != EEXIST)
-			return -errno;
-		tmp[i] = '/';
-	}
-	r = mkdir(tmp, mode);
-	if (r && errno != EEXIST)
-		return -errno;
-	return 0;
+	while (nanosleep(&req, &req) < 0 && errno == EINTR)
+		;
 }
 
-static int do_mount(const char *src, const char *dst, const char *type,
-		    unsigned long flags, const char *data)
+static int send_event(uint8_t evt, const void *data, size_t length)
 {
-	int r;
+	uint8_t type = HCI_EVENT_PKT;
+	struct hci_event_hdr hdr = {.evt = evt, .plen = (uint8_t)length};
+	struct iovec iov[3] = {
+		{.iov_base = &type, .iov_len = 1},
+		{.iov_base = &hdr, .iov_len = sizeof(hdr)},
+		{.iov_base = (void *)data, .iov_len = length},
+	};
+	ssize_t sent;
 
-	errno = 0;
-	r = mount(src, dst, type, flags, data);
-	say("NFSDL_MOUNT type=%s src=%s dst=%s rc=%d errno=%d(%s)\n",
-	    type, src, dst, r, r ? errno : 0, r ? strerror(errno) : "ok");
-	return r;
+	pthread_mutex_lock(&event_lock);
+	sent = writev(vhci_fd, iov, 3);
+	pthread_mutex_unlock(&event_lock);
+	return sent == (ssize_t)(1 + sizeof(hdr) + length) ? 0 : -1;
 }
 
-static pid_t spawn(char *const argv[])
+static int send_le_event(uint8_t subevent, const void *data, size_t length)
 {
-	pid_t p = fork();
+	uint8_t payload[512];
 
-	if (p != 0)
-		return p;
-	(void)execv(argv[0], argv);
-	say("NFSDL_EXEC_FAIL prog=%s errno=%d(%s)\n", argv[0], errno,
-	    strerror(errno));
-	_exit(127);
+	if (1 + length > sizeof(payload))
+		return -1;
+	payload[0] = subevent;
+	memcpy(payload + 1, data, length);
+	return send_event(HCI_EV_LE_META, payload, 1 + length);
 }
 
-static int wait_status(pid_t p, unsigned int max_ms, const char *what)
+static int send_cmd_complete(uint16_t opcode, const void *response,
+			     size_t length)
 {
-	unsigned long long end = mono_ms() + max_ms;
+	uint8_t payload[512];
+	struct hci_ev_cmd_complete complete = {
+		.ncmd = 1,
+		.opcode = opcode,
+	};
 
-	for (;;) {
-		int st;
-		pid_t r = waitpid(p, &st, WNOHANG);
-
-		if (r == p) {
-			if (WIFEXITED(st))
-				say("NFSDL_WAIT ok=%s pid=%d rc=%d\n", what, p,
-				    WEXITSTATUS(st));
-			else
-				say("NFSDL_WAIT ok=%s pid=%d signal=%d\n", what,
-				    p, WIFSIGNALED(st) ? WTERMSIG(st) : -1);
-			return WIFEXITED(st) ? WEXITSTATUS(st) : -1;
-		}
-		if (r < 0) {
-			say("NFSDL_WAIT_FAIL ok=%s pid=%d errno=%d\n", what,
-			    p, errno);
-			return -1;
-		}
-		if (mono_ms() >= end) {
-			say("NFSDL_WAIT_TIMEOUT what=%s pid=%d\n", what, p);
-			return -2;
-		}
-		usleep(20000);
-	}
+	if (sizeof(complete) + length > sizeof(payload))
+		return -1;
+	memcpy(payload, &complete, sizeof(complete));
+	memcpy(payload + sizeof(complete), response, length);
+	return send_event(HCI_EV_CMD_COMPLETE, payload,
+			  sizeof(complete) + length);
 }
 
-static int bring_up_loopback(void)
+static int send_cmd_status(uint16_t opcode)
 {
-	int s = socket(AF_INET, SOCK_DGRAM | SOCK_CLOEXEC, 0);
-	struct ifreq ifr;
+	struct hci_ev_cmd_status status = {
+		.status = 0,
+		.ncmd = 1,
+		.opcode = opcode,
+	};
 
-	if (s < 0)
-		return -errno;
-	memset(&ifr, 0, sizeof(ifr));
-	strncpy(ifr.ifr_name, "lo", IFNAMSIZ - 1);
-	if (ioctl(s, SIOCGIFFLAGS, &ifr) < 0) {
-		int e = errno;
-
-		close(s);
-		return -e;
-	}
-	ifr.ifr_flags |= IFF_UP | IFF_RUNNING;
-	if (ioctl(s, SIOCSIFFLAGS, &ifr) < 0) {
-		int e = errno;
-
-		close(s);
-		return -e;
-	}
-	close(s);
-	return 0;
+	return send_event(HCI_EV_CMD_STATUS, &status, sizeof(status));
 }
 
-static void dump_file(const char *path, int max_lines)
+static void respond_command(const uint8_t *command, ssize_t length)
 {
-	int fd = open(path, O_RDONLY | O_CLOEXEC);
-	char buf[4097];
-	ssize_t n;
-	int lines = 0;
+	const struct hci_command_hdr *hdr;
+	uint16_t opcode;
 
-	if (fd < 0) {
-		say("NFSDL_DUMP_FAIL path=%s errno=%d\n", path, errno);
+	if (length < (ssize_t)sizeof(*hdr))
+		return;
+	hdr = (const struct hci_command_hdr *)command;
+	if ((size_t)hdr->plen + sizeof(*hdr) != (size_t)length) {
+		say("VHCI_MALFORMED_CMD len=%zd plen=%u\n", length, hdr->plen);
 		return;
 	}
-	while ((n = read(fd, buf, sizeof(buf) - 1)) > 0) {
-		char *p = buf;
-		ssize_t i;
+	opcode = hdr->opcode;
+	say("HCI_CMD opcode=%04x plen=%u\n", opcode, hdr->plen);
 
-		buf[n] = '\0';
-		for (i = 0; i < n && lines < max_lines; i++) {
-			if (buf[i] != '\n')
-				continue;
-			buf[i] = '\0';
-			say("NFSDL_DUMP %s: %s\n", path, p);
-			p = buf + i + 1;
-			lines++;
+	if (opcode == HCI_OP_LE_PA_CREATE_SYNC) {
+		if (send_cmd_status(opcode) < 0) {
+			say("HCI_WRITE_FAILED stage=pa_status errno=%d\n", errno);
+			return;
 		}
-		if (lines >= max_lines)
-			break;
+		__atomic_store_n(&pa_command_seen, 1, __ATOMIC_RELEASE);
+		return;
 	}
+
+	if (opcode == HCI_OP_READ_BD_ADDR) {
+		uint8_t response[7] = {0};
+
+		memcpy(response + 1, local_addr.b, 6);
+		(void)send_cmd_complete(opcode, response, sizeof(response));
+		return;
+	}
+	if (opcode == HCI_OP_READ_LOCAL_FEATURES) {
+		uint8_t response[9] = {0};
+
+		/* LE Supported, and no BR/EDR: an LE-only virtual controller. */
+		response[1 + 4] = 0x60;
+		(void)send_cmd_complete(opcode, response, sizeof(response));
+		return;
+	}
+	if (opcode == HCI_OP_RESET) {
+		uint8_t response = 0;
+
+		(void)send_cmd_complete(opcode, &response, 1);
+		return;
+	}
+	if (opcode == HCI_OP_READ_LOCAL_COMMANDS) {
+		uint8_t response[65] = {0};
+
+		/* LE Read Buffer Size, version 2 (commands octet 41, bit 5). */
+		response[1 + 41] = 0x20;
+		(void)send_cmd_complete(opcode, response, sizeof(response));
+		return;
+	}
+	if (opcode == HCI_OP_READ_LOCAL_VERSION) {
+		uint8_t response[9] = {0};
+
+		response[1] = 0x0c; /* Bluetooth 5.2 */
+		response[4] = 0x0c;
+		(void)send_cmd_complete(opcode, response, sizeof(response));
+		return;
+	}
+	if (opcode == HCI_OP_READ_BUFFER_SIZE) {
+		uint8_t response[8] = {0};
+
+		response[1] = 0xfd;
+		response[2] = 0x03;
+		response[3] = 96;
+		response[4] = 10;
+		response[6] = 10;
+		(void)send_cmd_complete(opcode, response, sizeof(response));
+		return;
+	}
+	if (opcode == HCI_OP_LE_READ_BUFFER_SIZE) {
+		uint8_t response[4] = {0};
+
+		response[1] = 0xfb;
+		response[2] = 0x00;
+		response[3] = 10;
+		(void)send_cmd_complete(opcode, response, sizeof(response));
+		return;
+	}
+	if (opcode == HCI_OP_LE_READ_BUFFER_SIZE_V2) {
+		uint8_t response[7] = {0};
+
+		response[1] = 0xfb;
+		response[2] = 0x00;
+		response[3] = 10;
+		response[4] = 251;
+		response[5] = 0x00;
+		response[6] = 10;
+		(void)send_cmd_complete(opcode, response, sizeof(response));
+		return;
+	}
+	if (opcode == HCI_OP_LE_READ_LOCAL_FEATURES) {
+		uint8_t response[9] = {0};
+
+		/*
+		 * Extended and periodic advertising, ISO broadcaster and ISO
+		 * sync receiver. This describes an LE Audio-capable controller.
+		 */
+		response[1 + 1] = 0x30;
+		response[1 + 3] = 0xc0;
+		(void)send_cmd_complete(opcode, response, sizeof(response));
+		return;
+	}
+	if (opcode == HCI_OP_LE_READ_NUM_SUPPORTED_ADV_SETS) {
+		uint8_t response[2] = {0, 1};
+
+		(void)send_cmd_complete(opcode, response, sizeof(response));
+		return;
+	}
+	if (opcode == HCI_OP_LE_READ_SUPPORTED_STATES) {
+		uint8_t response[9] = {0};
+
+		(void)send_cmd_complete(opcode, response, sizeof(response));
+		return;
+	}
+
+	{
+		uint8_t response = 0;
+
+		(void)send_cmd_complete(opcode, &response, 1);
+	}
+}
+
+static void *emulator_thread(void *argument)
+{
+	uint8_t buffer[2048];
+
+	(void)argument;
+	for (;;) {
+		ssize_t got = read(vhci_fd, buffer, sizeof(buffer));
+
+		if (got < 0) {
+			if (errno == EINTR)
+				continue;
+			say("VHCI_READ_FAILED errno=%d\n", errno);
+			break;
+		}
+		if (got == 0)
+			continue;
+		if (buffer[0] == HCI_COMMAND_PKT)
+			respond_command(buffer + 1, got - 1);
+		else
+			say("VHCI_RX type=%02x len=%zd\n", buffer[0], got);
+	}
+	return NULL;
+}
+
+static void setup_trace(void)
+{
+	static const char *const functions[] = {
+		"hci_le_big_info_adv_report_evt",
+		"hci_le_per_adv_report_evt",
+		"hci_le_pa_sync_established_evt",
+		"hci_connect_cfm",
+		"iso_connect_cfm",
+		"iso_conn_add",
+		"iso_conn_ready",
+		"iso_conn_put",
+		"iso_conn_free",
+		"iso_sock_disconn",
+		"hci_conn_timeout",
+	};
+	size_t i;
+
+	(void)mkdir("/sys/kernel/tracing", 0755);
+	if (mount("tracefs", "/sys/kernel/tracing", "tracefs", 0, NULL) < 0 &&
+	    errno != EBUSY) {
+		say("TRACE_MOUNT_FAILED errno=%d\n", errno);
+		return;
+	}
+	if (write_value("/sys/kernel/tracing/tracing_on", "0\n") < 0)
+		say("TRACE_DISABLE_FAILED errno=%d\n", errno);
+	if (write_value("/sys/kernel/tracing/current_tracer", "function\n") < 0)
+		say("TRACE_FUNCTION_FAILED errno=%d\n", errno);
+	(void)write_value("/sys/kernel/tracing/trace", "\n");
+	for (i = 0; i < sizeof(functions) / sizeof(functions[0]); i++) {
+		char line[128];
+
+		snprintf(line, sizeof(line), "%s\n", functions[i]);
+		if (write_value("/sys/kernel/tracing/set_ftrace_filter", line) < 0)
+			say("TRACE_FILTER_FAILED name=%s errno=%d\n",
+			    functions[i], errno);
+	}
+	if (write_value("/sys/kernel/tracing/tracing_on", "1\n") < 0)
+		say("TRACE_ENABLE_FAILED errno=%d\n", errno);
+}
+
+static void dump_trace(void)
+{
+	char buffer[4096];
+	ssize_t got;
+	int fd;
+
+	(void)write_value("/sys/kernel/tracing/tracing_on", "0\n");
+	say("ISO_TRACE_BEGIN\n");
+	fd = open("/sys/kernel/tracing/trace", O_RDONLY | O_CLOEXEC);
+	if (fd < 0) {
+		say("ISO_TRACE_OPEN_FAILED errno=%d\n", errno);
+		return;
+	}
+	while ((got = read(fd, buffer, sizeof(buffer))) > 0)
+		(void)write(STDOUT_FILENO, buffer, (size_t)got);
 	close(fd);
+	say("ISO_TRACE_END\n");
 }
 
-static void power_off(int code)
+static int inject_pa_established(void)
 {
-	say("NFSDL_POWEROFF code=%d\n", code);
-	/* Do not sync here: the baseline has a live deadlocked NFS mount. */
-	(void)reboot(LINUX_REBOOT_CMD_POWER_OFF);
-	_exit(code);
+	struct hci_ev_le_pa_sync_established event;
+
+	memset(&event, 0, sizeof(event));
+	event.status = 0;
+	event.handle = SYNC_HANDLE;
+	event.sid = 0;
+	event.bdaddr_type = 0; /* public */
+	event.bdaddr = remote_addr;
+	event.phy = 1;
+	event.interval = 0x0010;
+	event.clock_accuracy = 0;
+	if (send_le_event(HCI_EV_LE_PA_SYNC_ESTABLISHED, &event,
+			  sizeof(event)) < 0) {
+		say("INJECT_PA_FAILED errno=%d\n", errno);
+		return -1;
+	}
+	say("INJECT_PA_SYNC_ESTABLISHED handle=%04x\n", SYNC_HANDLE);
+	return 0;
 }
 
-static int child_recall_victim(void)
+static int inject_pa_report(void)
 {
-	int r;
+	struct hci_ev_le_per_adv_report event;
 
-	/* A synchronous delegation return is reached from the unlink path. */
-	r = unlink(NFS_FILE);
-	say("NFSDL_UNLINK_RETURN rc=%d errno=%d(%s)\n", r,
-	    r ? errno : 0, r ? strerror(errno) : "ok");
-	return r ? 2 : 0;
+	memset(&event, 0, sizeof(event));
+	event.sync_handle = SYNC_HANDLE;
+	event.tx_power = 0;
+	event.rssi = 0;
+	event.cte_type = 0;
+	event.data_status = 0; /* complete */
+	event.length = 0;
+	if (send_le_event(HCI_EV_LE_PER_ADV_REPORT, &event,
+			  sizeof(event)) < 0) {
+		say("INJECT_REPORT_FAILED errno=%d\n", errno);
+		return -1;
+	}
+	say("INJECT_PER_ADV_REPORT handle=%04x\n", SYNC_HANDLE);
+	return 0;
+}
+
+static int inject_big_info(void)
+{
+	struct hci_evt_le_big_info_adv_report event;
+
+	memset(&event, 0, sizeof(event));
+	event.sync_handle = SYNC_HANDLE;
+	event.num_bis = 1;
+	event.nse = 1;
+	event.iso_interval = 1;
+	event.bn = 1;
+	event.pto = 0;
+	event.irc = 1;
+	event.max_pdu = 251;
+	event.max_sdu = 40;
+	event.phy = 1;
+	event.framing = 0;
+	event.encryption = 0;
+	if (send_le_event(HCI_EVT_LE_BIG_INFO_ADV_REPORT, &event,
+			  sizeof(event)) < 0) {
+		say("INJECT_BIGINFO_FAILED errno=%d\n", errno);
+		return -1;
+	}
+	say("INJECT_BIGINFO handle=%04x\n", SYNC_HANDLE);
+	return 0;
+}
+
+static void dump_connections(int hci_fd, unsigned int dev_id, const char *tag)
+{
+	struct hci_conn_list_req request;
+	unsigned int i;
+	int rc;
+	int error;
+
+	memset(&request, 0, sizeof(request));
+	request.dev_id = (uint16_t)dev_id;
+	request.conn_num = 32;
+	errno = 0;
+	rc = ioctl(hci_fd, HCIGETCONNLIST, &request);
+	error = errno;
+	say("CONN_LIST tag=%s rc=%d errno=%d n=%u\n", tag, rc,
+	    rc < 0 ? error : 0, request.conn_num);
+	if (rc < 0)
+		return;
+	for (i = 0; i < request.conn_num && i < 32; i++) {
+		const struct hci_conn_info *ci = &request.conn_info[i];
+
+		say("CONN_ENTRY tag=%s i=%u handle=%04x type=%02x state=%u "
+		    "out=%u addr=%02x:%02x:%02x:%02x:%02x:%02x link_mode=%x\n",
+		    tag, i, ci->handle, ci->type, ci->state, ci->out,
+		    ci->bdaddr.b[5], ci->bdaddr.b[4], ci->bdaddr.b[3],
+		    ci->bdaddr.b[2], ci->bdaddr.b[1], ci->bdaddr.b[0],
+		    ci->link_mode);
+	}
+}
+
+static int enable_iso_socket(void)
+{
+	static const uint8_t iso_uuid[16] = {
+		0x3e, 0xe0, 0xb4, 0xfd, 0xdd, 0xd6, 0x85, 0x98,
+		0x6a, 0x49, 0xe0, 0x05, 0x88, 0xf1, 0xba, 0x6f,
+	};
+	struct {
+		uint16_t opcode;
+		uint16_t index;
+		uint16_t length;
+		uint8_t uuid[16];
+		uint8_t param[1];
+	} __attribute__((packed)) request = {
+		.opcode = 0x004a,
+		.index = 0xffff,
+		.length = 17,
+		.param = {1},
+	};
+	struct sockaddr_hci address = {
+		.family = AF_BLUETOOTH,
+		.dev = 0xffff,
+		.channel = 3,
+	};
+	uint8_t reply[512];
+	struct pollfd pfd;
+	int fd;
+	int rc;
+	ssize_t got;
+
+	memcpy(request.uuid, iso_uuid, sizeof(iso_uuid));
+	fd = socket(AF_BLUETOOTH, SOCK_RAW | SOCK_CLOEXEC, BTPROTO_HCI);
+	if (fd < 0)
+		return -errno;
+	if (bind(fd, (struct sockaddr *)&address, sizeof(address)) < 0) {
+		rc = -errno;
+		close(fd);
+		return rc;
+	}
+	if (write(fd, &request, sizeof(request)) != (ssize_t)sizeof(request)) {
+		rc = -errno;
+		close(fd);
+		return rc;
+	}
+	pfd.fd = fd;
+	pfd.events = POLLIN;
+	for (;;) {
+		uint16_t event;
+		uint16_t length;
+
+		rc = poll(&pfd, 1, 2000);
+		if (rc <= 0) {
+			close(fd);
+			return rc == 0 ? -ETIMEDOUT : -errno;
+		}
+		got = read(fd, reply, sizeof(reply));
+		if (got < 6) {
+			rc = got < 0 ? -errno : -EIO;
+			close(fd);
+			return rc;
+		}
+		event = (uint16_t)(reply[0] | (reply[1] << 8));
+		length = (uint16_t)(reply[4] | (reply[5] << 8));
+		say("MGMT_REPLY len=%zd event=%04x payload_len=%u\n", got,
+		    event, length);
+		if (event == 0x0001 && length >= 3 && got >= 9) {
+			uint16_t opcode = (uint16_t)(reply[6] | (reply[7] << 8));
+
+			if (opcode == 0x004a) {
+				uint8_t status = reply[8];
+
+				say("MGMT_SET_EXP_FEATURE_ISO status=%u\n",
+				    status);
+				close(fd);
+				return status == 0 ? 0 : -EIO;
+			}
+		}
+	}
+}
+
+static void power_off(void)
+{
+	fflush(stdout);
+	sync();
+	(void)reboot(RB_POWER_OFF);
+	for (;;)
+		pause();
 }
 
 int main(void)
 {
-	cpu_set_t cpus;
-	int fd, rc;
-	pid_t unlink_pid;
-	struct flock lock;
+	uint8_t command[32];
+	struct vhci_vendor_request {
+		uint8_t type;
+		uint8_t opcode;
+	} __attribute__((packed)) vendor_request = {HCI_VENDOR_PKT, 0};
+	int hci_fd;
+	unsigned int dev_id;
+	int rc;
+	int listener;
+	int child;
+	int value;
+	pthread_t thread;
+	uint8_t address[sizeof(struct sockaddr_iso) + sizeof(struct sockaddr_iso_bc)];
+	struct sockaddr_iso *sa = (struct sockaddr_iso *)address;
+	struct sockaddr_iso_bc *bc = (struct sockaddr_iso_bc *)
+		(address + offsetof(struct sockaddr_iso, iso_bc));
+	union bt_iso_qos qos;
+	struct pollfd pfd;
 
-	say("NFSDL_BEGIN uptime_ms=%llu\n", mono_ms());
-	(void)setsid();
-	(void)mkdir_p("/proc", 0755);
-	(void)mkdir_p("/sys", 0755);
-	(void)mkdir_p("/dev", 0755);
-	(void)do_mount("proc", "/proc", "proc", 0, NULL);
-	(void)do_mount("sysfs", "/sys", "sysfs", 0, NULL);
-	(void)do_mount("devtmpfs", "/dev", "devtmpfs", 0, NULL);
-	(void)do_mount("debugfs", "/sys/kernel/debug", "debugfs", 0, NULL);
+	say("ISO_PA_PROBE_BEGIN\n");
+	(void)mkdir("/proc", 0755);
+	(void)mkdir("/sys", 0755);
+	(void)mkdir("/dev", 0755);
+	(void)mount("proc", "/proc", "proc", 0, NULL);
+	(void)mount("sysfs", "/sys", "sysfs", 0, NULL);
+	(void)mount("devtmpfs", "/dev", "devtmpfs", 0, NULL);
+	if (access("/dev/vhci", F_OK) < 0)
+		(void)mknod("/dev/vhci", S_IFCHR | 0600, makedev(10, 137));
 
-	/* Keep userspace deterministic; the helper remains free to run on either CPU. */
-	CPU_ZERO(&cpus);
-	CPU_SET(0, &cpus);
-	if (sched_setaffinity(0, sizeof(cpus), &cpus))
-		say("NFSDL_AFFINITY_FAIL errno=%d\n", errno);
-	say("NFSDL_CPUS=%ld\n", sysconf(_SC_NPROCESSORS_CONF));
-
-	(void)mkdir_p("/export", 0777);
-	(void)mkdir_p("/mnt", 0777);
-	(void)mkdir_p("/proc/fs/nfsd", 0755);
-	(void)mkdir_p("/var/lib/nfs/v4recovery", 0777);
-	(void)mkdir_p("/var/lib/nfs/sm", 0777);
-	(void)mkdir_p("/var/lib/nfs/statd", 0777);
-	(void)mkdir_p("/run", 0755);
-	write_text("/etc/passwd", "root:x:0:0:root:/:/sbin/sh\nnobody:x:65534:65534:nobody:/:/sbin/sh\n");
-	write_text("/etc/group", "root:x:0:\nnogroup:x:65534:\n");
-	say("NFSDL_LOOPBACK rc=%d\n", bring_up_loopback());
-
-	/* Runtime diagnostic thresholds; these configure the stock detector. */
-	write_proc("/proc/sys/kernel/hung_task_timeout_secs", "5\n");
-	write_proc("/proc/sys/kernel/hung_task_check_interval_secs", "1\n");
-	write_proc("/proc/sys/kernel/hung_task_all_cpu_backtrace", "0\n");
-
-	rc = do_mount("tmpfs", "/export", "tmpfs", 0, "mode=0777");
-	if (rc) {
-		say("NFSDL_RESULT=ENV_FAIL stage=export_tmpfs\n");
-		power_off(31);
+	setup_trace();
+	vhci_fd = open("/dev/vhci", O_RDWR | O_CLOEXEC);
+	if (vhci_fd < 0) {
+		say("VHCI_OPEN_FAILED errno=%d\n", errno);
+		power_off();
 	}
-	rc = write_text("/export/source_marker", "server-side export\n");
-	say("NFSDL_SERVER_CONTENT_WRITE rc=%d\n", rc);
-	rc = write_text("/export/victim", "delegation lock victim\n");
-	say("NFSDL_SERVER_VICTIM_WRITE rc=%d\n", rc);
-	rc = chmod(NFS_FILE, 0666);
-	say("NFSDL_SERVER_VICTIM_CHMOD rc=%d\n", rc);
-
-	/* Legacy client-tracking integration accepts an ephemeral dummy stub. */
-	rc = write_text("/etc/exports",
-		"/export 127.0.0.1(rw,sync,no_root_squash,no_subtree_check,fsid=0,insecure)\n");
-	say("NFSDL_EXPORTS_WRITE rc=%d\n", rc);
-
-	rc = do_mount("nfsd", "/proc/fs/nfsd", "nfsd", 0, NULL);
-	if (rc) {
-		say("NFSDL_RESULT=ENV_FAIL stage=nfsd_fs\n");
-		power_off(32);
-	}
-	rc = write_proc("/proc/fs/nfsd/nfsv4gracetime", "10\n");
-	say("NFSDL_NFSD_GRACETIME_WRITE rc=%d\n", rc);
-	rc = write_proc("/proc/fs/nfsd/nfsv4leasetime", "30\n");
-	say("NFSDL_NFSD_LEASETIME_WRITE rc=%d\n", rc);
-	rc = write_proc("/proc/fs/nfsd/versions", "-2 -3 +4\n");
-	say("NFSDL_NFSD_VERSIONS_WRITE rc=%d\n", rc);
-	if (rc) {
-		say("NFSDL_RESULT=ENV_FAIL stage=nfsd_versions\n");
-		power_off(35);
+	if (write(vhci_fd, &vendor_request, sizeof(vendor_request)) !=
+	    (ssize_t)sizeof(vendor_request)) {
+		say("VHCI_CREATE_WRITE_FAILED errno=%d\n", errno);
+		power_off();
 	}
 
-	{
-		char *const av[] = { "/usr/sbin/rpc.mountd", "-F", "-L",
-			"-N", "2", "-N", "3", "-p", "20048", "-s", "/var/lib/nfs",
-			"-d", "all", NULL };
-		pid_t p = spawn(av);
-
-		if (p < 0) {
-			say("NFSDL_RESULT=ENV_FAIL stage=mountd_fork\n");
-			power_off(33);
-		}
-		say("NFSDL_MOUNTD_PID=%d\n", p);
-		sleep(1);
-	}
-	{
-		char *const av[] = { "/usr/sbin/exportfs", "-L", "-a", "-r",
-			"-v", NULL };
-		pid_t p = spawn(av);
-
-		if (p < 0) {
-			say("NFSDL_RESULT=ENV_FAIL stage=exportfs_fork\n");
-			power_off(34);
-		}
-		rc = wait_status(p, 5000, "exportfs");
-		if (rc != 0) {
-			say("NFSDL_RESULT=ENV_FAIL stage=exportfs rc=%d\n", rc);
-			power_off(35);
-		}
-	}
-	rc = write_proc("/proc/fs/nfsd/portlist", "tcp 2049\n");
-	say("NFSDL_NFSD_PORTLIST_WRITE rc=%d\n", rc);
-	if (rc) {
-		say("NFSDL_RESULT=ENV_FAIL stage=nfsd_portlist\n");
-		power_off(36);
-	}
-	rc = write_proc("/proc/fs/nfsd/threads", "4\n");
-	say("NFSDL_NFSD_THREADS_WRITE rc=%d\n", rc);
-	if (rc) {
-		say("NFSDL_RESULT=ENV_FAIL stage=nfsd_threads\n");
-		power_off(36);
-	}
-	rc = write_proc("/proc/fs/nfsd/v4_end_grace", "Y\n");
-	say("NFSDL_NFSD_END_GRACE_WRITE rc=%d\n", rc);
-	sleep(1);
-
-	/* fsid=0 makes the server export root the NFSv4 pseudo-root. */
-	rc = do_mount("127.0.0.1:/", NFS_MOUNT, "nfs", 0,
-		      "vers=4.1,minorversion=1,proto=tcp,addr=127.0.0.1,port=2049,timeo=200,retrans=1,sec=sys,noacl,nofsc");
-	say("NFSDL_MOUNT_RC=%d errno=%d\n", rc, rc ? errno : 0);
-	if (rc) {
-		dump_file("/proc/mounts", 30);
-		say("NFSDL_RESULT=ENV_FAIL stage=nfs_mount\n");
-		power_off(37);
-	}
-	dump_file("/proc/mounts", 30);
-
-	fd = open("/mnt/victim", O_RDWR | O_CLOEXEC);
-	say("NFSDL_CLIENT_OPEN fd=%d errno=%d(%s)\n", fd, fd < 0 ? errno : 0,
-	    fd < 0 ? strerror(errno) : "ok");
-	if (fd < 0) {
-		say("NFSDL_RESULT=ENV_FAIL stage=client_open\n");
-		power_off(38);
-	}
-	{
-		char b[32] = {0};
-		ssize_t n = pread(fd, b, sizeof(b) - 1, 0);
-
-		say("NFSDL_CLIENT_READ n=%zd data=%.24s\n", n, b);
-	}
-	{
-		char b[] = "client-before-lock\n";
-		ssize_t n = pwrite(fd, b, sizeof(b) - 1, 0);
-
-		say("NFSDL_CLIENT_WRITE n=%zd errno=%d\n", n, n < 0 ? errno : 0);
-	}
-	memset(&lock, 0, sizeof(lock));
-	lock.l_type = F_WRLCK;
-	lock.l_whence = SEEK_SET;
-	lock.l_start = 0;
-	lock.l_len = 0;
-	rc = fcntl(fd, F_SETLK, &lock);
-	say("NFSDL_CLIENT_SETLK rc=%d errno=%d(%s)\n", rc, rc ? errno : 0,
-	    rc ? strerror(errno) : "ok");
-	if (rc) {
-		say("NFSDL_RESULT=ENV_FAIL stage=client_setlk\n");
-		power_off(39);
-	}
-	sync_file_range(fd, 0, 0, SYNC_FILE_RANGE_WAIT_BEFORE |
-			SYNC_FILE_RANGE_WRITE | SYNC_FILE_RANGE_WAIT_AFTER);
-	/* Leave the write delegation alone while installing the probes. */
-	fd = open(NFS_HELPER, O_RDONLY | O_CLOEXEC);
-	if (fd < 0) {
-		say("NFSDL_RESULT=ENV_FAIL stage=module_open errno=%d\n", errno);
-		power_off(40);
-	}
-	rc = syscall(SYS_finit_module, fd, "", 0);
-	say("NFSDL_MODULE_LOAD rc=%d errno=%d(%s)\n", rc, rc ? errno : 0,
-	    rc ? strerror(errno) : "ok");
-	close(fd);
-	if (rc) {
-		say("NFSDL_RESULT=ENV_FAIL stage=module_load\n");
-		power_off(41);
-	}
-
-	say("NFSDL_TRIGGER_BEGIN uptime_ms=%llu\n", mono_ms());
-	unlink_pid = fork();
-	if (unlink_pid < 0) {
-		say("NFSDL_RESULT=ENV_FAIL stage=trigger_fork\n");
-		power_off(42);
-	}
-	if (unlink_pid == 0) {
-		(void)sched_setaffinity(0, sizeof(cpus), &cpus);
-		(void)prctl(PR_SET_NAME, NFS_RECALL_COMM, 0, 0, 0);
-		_exit(child_recall_victim());
-	}
-	{
-		unsigned long long start = mono_ms();
-		unsigned long long end = start + 16000ULL;
-		int st = 0;
-		pid_t r;
-
-		for (;;) {
-			r = waitpid(unlink_pid, &st, WNOHANG);
-			if (r == unlink_pid)
-				break;
-			if (mono_ms() >= end)
-				break;
-			usleep(20000);
-		}
-		if (r == unlink_pid) {
-			int ok = WIFEXITED(st) && WEXITSTATUS(st) == 0;
-
-			say("NFSDL_TRIGGER_RETURNED ok=%d status=%d elapsed_ms=%llu\n",
-			    ok, st, mono_ms() - start);
-			/* Give recovery a chance to complete and print its state. */
-			sleep(3);
-			say("NFSDL_RESULT=%s elapsed_ms=%llu\n",
-			    ok ? "RECALL_COMPLETED_NO_DEADLOCK" : "UNLINK_FAILED",
-			    mono_ms() - start);
-			power_off(ok ? 0 : 43);
-		}
-		say("NFSDL_TRIGGER_STILL_BLOCKED elapsed_ms=%llu\n",
-		    mono_ms() - start);
-		dump_file("/proc/mounts", 10);
-		say("NFSDL_RESULT=DEADLOCK_RECALL_UNLINK_DID_NOT_RETURN elapsed_ms=%llu\n",
-		    mono_ms() - start);
-		power_off(44);
-	}
-	return 0;
-}
-
-===== nfs_recall_test.c =====
-
-#define pr_fmt(fmt) "NFSRECALL_PROBE: " fmt
-
-#include <linux/atomic.h>
-#include <linux/delay.h>
-#include <linux/jiffies.h>
-#include <linux/kallsyms.h>
-#include <linux/kernel.h>
-#include <linux/kprobes.h>
-#include <linux/module.h>
-#include <linux/nfs4.h>
-#include <linux/nfs_fs.h>
-#include <linux/nfs_xdr.h>
-#include <linux/sched.h>
-#include <linux/sched/task.h>
-#include <linux/slab.h>
-#include <linux/string.h>
-#include <linux/types.h>
-#include <linux/wait.h>
-
-#include "nfs4_fs.h"
-#include "nfs4session.h"
-
-/* 0=idle, 1=recall interrupted and helper awakened, 2=recovery scheduled,
- * 3=regular state manager marked the fore channel draining, 4=timeout/fail.
- */
-static int inject_stage;
-static atomic_t recall_entries = ATOMIC_INIT(0);
-static atomic_t setlk_type[4];
-static struct nfs4_state *target_state;
-static const struct nfs_server *target_server;
-static struct nfs_client *target_client;
-static struct task_struct *helper_task;
-static DECLARE_WAIT_QUEUE_HEAD(helper_wait);
-
-static void report_counts(const char *where)
-{
-	pr_info("COUNTS where=%s recall_entries=%d setlk_new=%d reclaim=%d expired=%d delegation=%d stage=%d\n",
-		where, atomic_read(&recall_entries), atomic_read(&setlk_type[0]),
-		atomic_read(&setlk_type[1]), atomic_read(&setlk_type[2]),
-		atomic_read(&setlk_type[3]), READ_ONCE(inject_stage));
-}
-
-/* Observe the fourth argument used to initialize the real LOCK RPC. */
-static int setlk_pre(struct kprobe *kp, struct pt_regs *regs)
-{
-	int type = (int)regs->cx;
-
-	if (type >= 0 && type < ARRAY_SIZE(setlk_type)) {
-		atomic_inc(&setlk_type[type]);
-		pr_info("SETLK recovery_type=%d pid=%d comm=%s\n", type,
-			current->pid, current->comm);
-	} else {
-		pr_info("SETLK unexpected recovery_type=%d\n", type);
-	}
-	return 0;
-}
-
-static int recall_pre(struct kprobe *kp, struct pt_regs *regs)
-{
-	struct nfs4_state *state = (struct nfs4_state *)regs->si;
-	struct nfs_server *server;
-	struct nfs_client *clp;
-	unsigned long deadline;
-	unsigned long start = jiffies;
-
-	if (atomic_inc_return(&recall_entries) != 1) {
-		pr_info("RECALL_EXTRA_ENTRY pid=%d\n", current->pid);
-		return 0;
-	}
-	if (!state || !state->inode) {
-		WRITE_ONCE(inject_stage, 4);
-		pr_info("RECALL_INVALID state=%px\n", state);
-		return 0;
-	}
-	server = NFS_SERVER(state->inode);
-	clp = server->nfs_client;
-	if (!clp || !clp->cl_session) {
-		WRITE_ONCE(inject_stage, 4);
-		pr_info("RECALL_NO_SESSION state=%px client=%px\n", state, clp);
-		return 0;
-	}
-	WRITE_ONCE(target_state, state);
-	WRITE_ONCE(target_server, server);
-	WRITE_ONCE(target_client, clp);
-	pr_info("RECALL_ENTRY state=%px inode=%llu minor=%u session=%px draining_before=%d cpu=%d pid=%d comm=%s\n",
-		state, (unsigned long long)state->inode->i_ino,
-		clp->cl_minorversion,
-		clp->cl_session,
-		test_bit(NFS4_SLOT_TBL_DRAINING,
-			 &clp->cl_session->fc_slot_table.slot_tbl_state),
-		raw_smp_processor_id(), current->pid, current->comm);
-	WRITE_ONCE(inject_stage, 1);
-	wake_up_process(helper_task);
-
-	/* Atomic-context spin: let the other CPU run the normal helper and the
-	 * normal state manager until the latter marks the table draining. */
-	deadline = jiffies + 5 * HZ;
-	while (READ_ONCE(inject_stage) < 3 &&
-	       time_before(jiffies, deadline))
-		cpu_relax();
-	if (READ_ONCE(inject_stage) == 2)
-		WRITE_ONCE(inject_stage, 4);
-	pr_info("RECALL_RELEASE_AFTER_INJECT stage=%d elapsed_ms=%u drained=%d\n",
-		READ_ONCE(inject_stage), jiffies_to_msecs(jiffies - start),
-		test_bit(NFS4_SLOT_TBL_DRAINING,
-			 &clp->cl_session->fc_slot_table.slot_tbl_state));
-	return 0;
-}
-
-static int helper_thread(void *unused)
-{
-	unsigned long timeout;
-
-	pr_info("HELPER_READY pid=%d cpu=%d\n", current->pid,
-		raw_smp_processor_id());
-
+	/* hci_vhci asks for a controller Reset once before returning the id. */
 	for (;;) {
-		int rc;
-		struct nfs_client *clp;
-		struct nfs4_state *state;
-		const struct nfs_server *server;
+		ssize_t got = read(vhci_fd, command, sizeof(command));
 
-		if (wait_event_interruptible(helper_wait,
-					     READ_ONCE(inject_stage) == 1 ||
-					     kthread_should_stop()))
-			break;
-		if (kthread_should_stop())
-			break;
-		state = READ_ONCE(target_state);
-		server = READ_ONCE(target_server);
-		clp = READ_ONCE(target_client);
-		pr_info("INJECT_BEGIN state=%px server=%px client=%px\n",
-			state, server, clp);
-		rc = nfs4_schedule_stateid_recovery(server, state);
-		pr_info("INJECT_SCHEDULED rc=%d\n", rc);
-		WRITE_ONCE(inject_stage, 2);
-		if (rc) {
-			WRITE_ONCE(inject_stage, 4);
+		if (got < 0 && errno == EINTR)
+			continue;
+		if (got < 4) {
+			say("VHCI_EARLY_READ_FAILED got=%zd errno=%d\n", got,
+			    errno);
+			power_off();
+		}
+		if (command[0] == HCI_COMMAND_PKT) {
+			uint16_t opcode = (uint16_t)(command[1] |
+						    (command[2] << 8));
+			uint8_t status = 0;
+
+			say("VHCI_EARLY_CMD opcode=%04x\n", opcode);
+			(void)send_cmd_complete(opcode, &status, 1);
 			continue;
 		}
-		timeout = jiffies + 4 * HZ;
-		while (time_before(jiffies, timeout)) {
-			if (test_bit(NFS4_SLOT_TBL_DRAINING,
-				     &clp->cl_session->fc_slot_table.slot_tbl_state)) {
-				WRITE_ONCE(inject_stage, 3);
-				pr_info("DRAINING_SEEN stage=3\n");
-				break;
-			}
-			schedule_timeout_interruptible(msecs_to_jiffies(1));
-		}
-		if (READ_ONCE(inject_stage) != 3) {
-			WRITE_ONCE(inject_stage, 4);
-			pr_info("DRAINING_NOT_SEEN timeout\n");
-		}
+		if (command[0] == HCI_VENDOR_PKT)
+			break;
+		say("VHCI_EARLY_UNKNOWN type=%02x\n", command[0]);
 	}
+	dev_id = (unsigned int)(command[2] | (command[3] << 8));
+	say("VHCI_DEV_ID=%u\n", dev_id);
+	pthread_mutex_lock(&event_lock);
+	rc = pthread_create(&thread, NULL, emulator_thread, NULL);
+	pthread_mutex_unlock(&event_lock);
+	if (rc != 0) {
+		say("EMULATOR_THREAD_FAILED rc=%d\n", rc);
+		power_off();
+	}
+
+	hci_fd = socket(AF_BLUETOOTH, SOCK_RAW | SOCK_CLOEXEC, BTPROTO_HCI);
+	if (hci_fd < 0) {
+		say("HCI_SOCKET_FAILED errno=%d\n", errno);
+		power_off();
+	}
+	errno = 0;
+	rc = ioctl(hci_fd, HCIDEVUP, dev_id);
+	say("HCI_UP rc=%d errno=%d\n", rc, rc < 0 ? errno : 0);
+	if (rc < 0 && errno != EALREADY) {
+		power_off();
+	}
+	errno = 0;
+	rc = enable_iso_socket();
+	say("MGMT_ENABLE_ISO rc=%d errno=%d\n", rc, rc < 0 ? -errno : 0);
+	if (rc < 0) {
+		power_off();
+	}
+
+	listener = socket(AF_BLUETOOTH,
+			  SOCK_SEQPACKET | SOCK_NONBLOCK | SOCK_CLOEXEC,
+			  BTPROTO_ISO);
+	if (listener < 0) {
+		say("ISO_SOCKET_FAILED errno=%d\n", errno);
+		power_off();
+	}
+	memset(&address, 0, sizeof(address));
+	sa->family = AF_BLUETOOTH;
+	sa->bdaddr = local_addr;
+	sa->bdaddr_type = BDADDR_LE_PUBLIC;
+	bc->bdaddr = remote_addr;
+	bc->bdaddr_type = BDADDR_LE_PUBLIC;
+	bc->sid = 0;
+	bc->num_bis = 1;
+	bc->bis[0] = 1;
+	errno = 0;
+	rc = bind(listener, (struct sockaddr *)address, sizeof(address));
+	say("ISO_BIND rc=%d errno=%d addrlen=%zu\n", rc,
+	    rc < 0 ? errno : 0, sizeof(address));
+	if (rc < 0) {
+		power_off();
+	}
+
+	value = 1;
+	errno = 0;
+	rc = setsockopt(listener, SOL_BLUETOOTH, BT_DEFER_SETUP, &value,
+			sizeof(value));
+	say("ISO_DEFER_SETUP rc=%d errno=%d\n", rc, rc < 0 ? errno : 0);
+	if (rc < 0) {
+		power_off();
+	}
+	memset(&qos, 0, sizeof(qos));
+	qos.bcast.sync_factor = 1;
+	qos.bcast.sync_timeout = 0x07d0;
+	qos.bcast.timeout = 0x07d0;
+	errno = 0;
+	rc = setsockopt(listener, SOL_BLUETOOTH, BT_ISO_QOS, &qos,
+			sizeof(qos));
+	say("ISO_QOS rc=%d errno=%d size=%zu\n", rc, rc < 0 ? errno : 0,
+	    sizeof(qos));
+	if (rc < 0) {
+		power_off();
+	}
+	errno = 0;
+	rc = listen(listener, 4);
+	say("ISO_LISTEN rc=%d errno=%d\n", rc, rc < 0 ? errno : 0);
+	if (rc < 0) {
+		power_off();
+	}
+
+	for (int i = 0; i < 500; i++) {
+		if (__atomic_load_n(&pa_command_seen, __ATOMIC_ACQUIRE))
+			break;
+		sleep_ms(10);
+	}
+	if (!__atomic_load_n(&pa_command_seen, __ATOMIC_ACQUIRE)) {
+		say("PROBE_RESULT=NO_PA_COMMAND\n");
+		dump_trace();
+		power_off();
+	}
+	say("PA_COMMAND_SEEN\n");
+	sleep_ms(100);
+
+	if (inject_pa_established() < 0) {
+		say("PROBE_RESULT=FAIL_INJECT_PA\n");
+		dump_trace();
+		power_off();
+	}
+	sleep_ms(200);
+	dump_connections(hci_fd, dev_id, "after_pa_established");
+	/* No complete periodic-advertising report has set HCI_CONN_PA_SYNC. */
+	if (inject_big_info() < 0) {
+		say("PROBE_RESULT=FAIL_INJECT_BIGINFO\n");
+		dump_trace();
+		power_off();
+	}
+	sleep_ms(200);
+	dump_connections(hci_fd, dev_id, "after_first_biginfo");
+	if (inject_pa_report() < 0) {
+		say("PROBE_RESULT=FAIL_INJECT_REPORT\n");
+		dump_trace();
+		power_off();
+	}
+	pfd.fd = listener;
+	pfd.events = POLLIN;
+	errno = 0;
+	rc = poll(&pfd, 1, 3000);
+	say("CHILD_POLL rc=%d revents=%x errno=%d\n", rc, pfd.revents,
+	    rc < 0 ? errno : 0);
+	if (rc <= 0) {
+		say("PROBE_RESULT=NO_CHILD\n");
+		dump_trace();
+		power_off();
+	}
+	errno = 0;
+	child = accept4(listener, NULL, NULL, SOCK_CLOEXEC | SOCK_NONBLOCK);
+	say("CHILD_ACCEPT fd=%d errno=%d\n", child, child < 0 ? errno : 0);
+	if (child < 0) {
+		say("PROBE_RESULT=FAIL_ACCEPT\n");
+		dump_trace();
+		power_off();
+	}
+	sleep_ms(100);
+	say("CHILD_REFERENCE_READY\n");
+	dump_connections(hci_fd, dev_id, "after_report_and_accept");
+	errno = 0;
+	rc = close(child);
+	say("CLOSE_CHILD rc=%d errno=%d\n", rc, rc < 0 ? errno : 0);
+	errno = 0;
+	rc = close(listener);
+	say("CLOSE_LISTENER rc=%d errno=%d\n", rc, rc < 0 ? errno : 0);
+
+	say("WAIT_AFTER_CLOSE\n");
+	sleep_ms(1500);
+	say("WAIT_RETURNED\n");
+	dump_connections(hci_fd, dev_id, "after_close_1500ms");
+	dump_trace();
+	say("PROBE_RESULT=COMPLETED\n");
+	say("ISO_PA_PROBE_END\n");
+	power_off();
 	return 0;
 }
-
-static struct kprobe recall_kp = {
-	.symbol_name = "nfs4_lock_delegation_recall",
-	.pre_handler = recall_pre,
-};
-static struct kprobe setlk_kp = {
-	.symbol_name = "_nfs4_do_setlk",
-	.pre_handler = setlk_pre,
-};
-
-static int __init nfs_recall_test_init(void)
-{
-	int ret;
-
-	memset(setlk_type, 0, sizeof(setlk_type));
-	helper_task = kthread_run(helper_thread, NULL, "nfsrecall-helper");
-	if (IS_ERR(helper_task)) {
-		pr_err("HELPER_START_FAIL rc=%ld\n", PTR_ERR(helper_task));
-		return PTR_ERR(helper_task);
-	}
-	ret = register_kprobe(&recall_kp);
-	pr_info("RECALL_KPROBE_REGISTER rc=%d addr=%px\n", ret,
-		ret ? NULL : recall_kp.addr);
-	if (ret) {
-		kthread_stop(helper_task);
-		return ret;
-	}
-	ret = register_kprobe(&setlk_kp);
-	pr_info("SETLK_KPROBE_REGISTER rc=%d addr=%px\n", ret,
-		ret ? NULL : setlk_kp.addr);
-	/* The LOCK argument observer is optional; the timing probe is required. */
-	return 0;
-}
-
-static void __exit nfs_recall_test_exit(void)
-{
-	report_counts("exit");
-	if (setlk_kp.addr)
-		unregister_kprobe(&setlk_kp);
-	unregister_kprobe(&recall_kp);
-	if (helper_task)
-		kthread_stop(helper_task);
-}
-
-module_init(nfs_recall_test_init);
-module_exit(nfs_recall_test_exit);
-MODULE_LICENSE("GPL");
-MODULE_DESCRIPTION("Test-only NFSv4.1 delegation recall timing and recovery injection");
