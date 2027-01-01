@@ -1,60 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798812411;
-	b=0W3R087Wq5lW+nxJcSVVfcwSbxXwjxvL9mWfLM0fguHW5fSW+KeC7rHWYksqTWMm6e5l
-	 5UMlwCv+aUDincbVacCDpw8uzhe214lJrYr3wPuq89YbbWa4kHpVLOwrZuaBS4fnviB4Z
-	 yGfZiRUGeIpBT5sD9S+F6o8o9+q0WffRZonX/G2I8JxK5ZMNJmyb/iznd9MGzU0kzg/zS
-	 gpeQfIf4/k6juBaLsdnF8y7HeDSCJjnIhrWlWIP2Qg7DFPmaGRGi4ik7/Nki90/fzsthG
-	 1MvQwd9k1Z2vdIKM0Lr3XreGswyyyzjM2udf0NjXI0KpDj2/i35fLp4AHy7ak/Ja02w==
+	t=1798812460;
+	b=oVi1yjvi+UV1sSYWoO0sqKCXOCaIba5cBiY+X14uk6Tr/Nzp5kox1XGML7IX18Ho1oEM
+	 8x3KNyRjBjq7LQfzJI7D93gvJ9qm6D6+tk5gO1mw3HNjDJvZLzSWrmNtp7Z1oSE5neFV5
+	 zHmoOhuIWWAA4cJCFkMUGfwB2n2BeI65x0+ZUAOnLR4OrQBlc619VFRUt8eVIYxVjtz2d
+	 H5tNby2kTrBZzMr0L5Xu7KMWgK4mMRkKnpW7zGa0dFuMrF7YDYpac3yuAVEEkvGeHagrJ
+	 qDt53+3uT4h9pkTr3Klh59SqZXyM4nz16lse6GLs5yzTB43Eu59OH5fKEikQkWIWvBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798812411;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798812460;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=ykYkyphBvuBxn1vnqZKCGV4ZVhsRbHixNz7PWvnpq3g=;
-	b=0m3zTclUJIyIsHuHApkaa1zEKayALfyE30DzE4GQazLCQX44ennQaYes5v91nb6blJGc
-	 IWxMEJKNYQytCkg/TJ+jyvj8G+oODRCFlDI8wBRJ9gm+S7lXg2AeD1qYlNQZxFcfK95yE
-	 jjGo/JxEXni4wlotjnL2L/Q5TVsNLPTgXKKeGCJw+0yslhdOlnZCAlRdzzYVjL/sPbR1C
-	 LuQ08cVIezsQpAeUWp4tBlj0xgx9bRDxx/mhPvSHaI2en3gSimlMiTs1xqKJI+AnFGYYi
-	 dccNVAXo9RGXtfXrCdQZX2wqZ76XcyqSj6xtMeqYJmCEsp/6fFx5mpafqQhTZDN9FvA==
+	bh=ocdxNDiGhNcJG+WcdYqgogG4bsFogsIuiANKL4gB/ak=;
+	b=qZvgjs8P3QhL5nP/oV3vIxANoAa91GUFBdbLXjdxOvkB4E+18/rzquXlo7T1RqQMQ3du
+	 9gNmy7qizKJ7gMaVq5qyc2mTM0YRBidcKGXeGfwJnu8+J9jPGiwJMLphhN6pjaGYyZ96l
+	 b4V2D+J65qY/Fp+QSzM3diWNOw8beAl5XQ05Kj6qx8bUjwbCMsDbFKJng9jKr9TZDlCpP
+	 v2alLh4lOOCODLqFEKVIL1AGMRsdKL9z6rFq08FyWMImmzWzc+ufuu0PSy1ISI2cYFaLH
+	 1FnHAVXdcUAw1SJyAEobXLYKZ+JP33vnrJe0AYisLIn7nihGW8wkGy8FOu2wPoj6AJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="TwSy1/du";
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="PISlUGv/";
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C477606A31F;
-	Fri,  1 Jan 2027 14:06:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C477606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC197606A31F;
+	Fri,  1 Jan 2027 14:07:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC197606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=TwSy1/du
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=PISlUGv/
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=yk
-	YkyphBvuBxn1vnqZKCGV4ZVhsRbHixNz7PWvnpq3g=; b=TwSy1/dunVEa83Bmzo
-	p2aGJfs1cVe9jhY9tBXbmmVxr9a/s8quCH6/jLE7swjpnUPrvWRgTujF2YuAw3Ly
-	DQ0vkxLNVw8Aj4/gdS+p9gea1hkw/YSiOo8Xvtl7H9swimgpoeCweM+/xFrJ7ifF
-	7A1EMaTSmhwoYagrTn8TJVtVg=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=oc
+	dxNDiGhNcJG+WcdYqgogG4bsFogsIuiANKL4gB/ak=; b=PISlUGv/9o97rGB49h
+	vICKjlpZZi1IslO2g1FE5qNpqEoP5xg169lewWjZ7N/tLFlrp3BdgypcdqTWviBB
+	IWpOm8Z+JOs+ELwTVa8ieEiqpriKvEJeDwFKzFuBEuCKjJ5mtsT+rRKuK7UJp/x9
+	cNDPuU3FDGjs1yww5pEtQRrYM=
 Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wCHZhLMsjdrkpNISw--.25615S2;
-	Fri, 01 Jan 2027 22:06:05 +0800 (CST)
+	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wDnr2cKszdr4Q76TA--.15092S2;
+	Fri, 01 Jan 2027 22:07:06 +0800 (CST)
 From: Junlin Li <junlin_0118@163.com>
-To: rafael@kernel.org,
-	daniel.lezcano@kernel.org
-Cc: rui.zhang@intel.com,
-	lukasz.luba@arm.com,
-	sumeet.r.pawnikar@intel.com,
-	srinivas.pandruvada@linux.intel.com,
-	linux-pm@vger.kernel.org,
+To: horia.geanta@nxp.com,
+	pankaj.gupta@nxp.com,
+	sahil.malhotra@nxp.com,
+	herbert@gondor.apana.org.au,
+	davem@davemloft.net
+Cc: meenakshi.aggarwal@nxp.com,
+	gaurav.jain@nxp.com,
+	linux-crypto@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] thermal: int340x: fix probe error-path UAF and data_vault leak
-Date: Fri,  1 Jan 2027 22:06:04 +0800
-Message-ID: <20270101140604.3171663-1-junlin_0118@163.com>
+Subject: [PATCH] crypto: caam - check and unmap protected_key DMA mapping
+Date: Fri,  1 Jan 2027 22:07:05 +0800
+Message-ID: <20270101140705.3171874-1-junlin_0118@163.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -66,87 +67,112 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wCHZhLMsjdrkpNISw--.25615S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxGF47tFWUJrWfJF4rWF1UGFg_yoW5ZFWfpa
-	y8GryUGr95WF40vayDA3W8XFWUKw48K345WFy093yYy3W3ZrWftry0yFy8AFy0kFZ7KF4Y
-	y34qyrW8ZrZrCrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jSNtxUUUUU=
-X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC+A2IHGs3ss174gAA3b
+X-CM-TRANSID:_____wDnr2cKszdr4Q76TA--.15092S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxXw4xZw1kXF4xur4xArW5KFg_yoWrWr1Up3
+	WDGFWUKrWYqF1aya4xGw1rtryY934rC3yIgw4xGF1kCa1DWr1rGry7CF4F93WDAr9YgF17
+	AFWDuFy3uw1DXFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jptC7UUUUU=
+X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC9wuXK2s3swuBsgAA3X
 
-In int3400_thermal_probe(), failing to create imok_attribute_group jumps
-to free_imok, which skips removing uuid_attribute_group and then frees
-priv. Because the platform device remains registered on probe failure,
-reading uuids/available_uuids or uuids/current_uuid dereferences the
-freed priv (or stale drvdata) and triggers a use-after-free. It also
-calls sysfs_remove_group() on imok_attribute_group even though creation
-failed.
+paes_skcipher_setkey() maps ctx->protected_key with dma_map_single()
+without checking dma_mapping_error(). On mapping failure,
+DMA_MAPPING_ERROR is stored in ctx->cdata.protected_key_dma and passed
+into CAAM hardware descriptors.
 
-In addition, priv->data_vault allocated by int3400_setup_gddv() is only
-freed under free_sysfs, so failures from
-thermal_tripless_zone_device_register(), sysfs_create_group(), or
-device_create_bin_file() leak priv->data_vault.
+In addition, protected_key_dma is never unmapped when setkey() is called
+again on the same transform or when the transform is freed in
+caam_exit_common(), leaking DMA mappings (and overlapping maps on repeat
+setkey() calls).
 
-Order free_imok before free_uuid, jump to free_uuid when creating
-imok_attribute_group fails (and free_imok when creating
-bin_attr_data_vault fails), and move kfree(priv->data_vault) to
-free_art_trt to match int3400_thermal_remove().
+Record the mapped length in ctx->protected_key_dma_len, unmap any prior
+mapping before remapping and in caam_exit_common(), and check
+dma_mapping_error() returning -ENOMEM on failure while clearing
+ctx->is_blob and the stored DMA address and setting CRYPTO_TFM_NEED_KEY
+so a subsequent encrypt/decrypt without re-keying cannot submit
+uninitialized shared descriptors.
 
 Found by LLM-assisted static analysis.
 Compile-tested only on x86_64; not tested on real hardware.
 
-Fixes: f1b07a14694b ("thermal/drivers/int340x: Use IMOK independently")
+Fixes: 66b9a095f7f9 ("crypto: caam - Add support of paes algorithm")
 Cc: stable@vger.kernel.org
 Signed-off-by: Junlin Li <junlin_0118@163.com>
 ---
- drivers/thermal/intel/int340x_thermal/int3400_thermal.c |   13 ++++------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+ drivers/crypto/caam/caamalg.c | 36 ++++++++++++++++++++++++++---------
+ 1 file changed, 27 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/thermal/intel/int340x_thermal/int3400_thermal.c b/drivers/thermal/intel/int340x_thermal/int3400_thermal.c
-index 5d70301d4a3d..f03acd2b352e 100644
---- a/drivers/thermal/intel/int340x_thermal/int3400_thermal.c
-+++ b/drivers/thermal/intel/int340x_thermal/int3400_thermal.c
-@@ -612,13 +612,13 @@ static int int3400_thermal_probe(struct platform_device *pdev)
- 	if (acpi_has_method(priv->adev->handle, "IMOK")) {
- 		result = sysfs_create_group(&pdev->dev.kobj, &imok_attribute_group);
- 		if (result)
--			goto free_imok;
-+			goto free_uuid;
- 	}
+diff --git a/drivers/crypto/caam/caamalg.c b/drivers/crypto/caam/caamalg.c
+index ddbd60cf3b3c..9c5fce197c55 100644
+--- a/drivers/crypto/caam/caamalg.c
++++ b/drivers/crypto/caam/caamalg.c
+@@ -124,6 +124,7 @@ struct caam_ctx {
+ 	dma_addr_t key_dma;
+ 	u8 protected_key[CAAM_MAX_KEY_SIZE];
+ 	dma_addr_t protected_key_dma;
++	unsigned int protected_key_dma_len;
+ 	enum dma_data_direction dir;
+ 	struct device *jrdev;
+ 	struct alginfo adata;
+@@ -790,6 +791,8 @@ static int paes_skcipher_setkey(struct crypto_skcipher *skcipher,
+ 	struct caam_pkey_info *pkey_info = (struct caam_pkey_info *)key;
+ 	struct caam_ctx *ctx = crypto_skcipher_ctx_dma(skcipher);
+ 	struct device *jrdev = ctx->jrdev;
++	unsigned int pkey_len;
++	dma_addr_t dma_addr;
+ 	int err;
  
- 	if (!ZERO_OR_NULL_PTR(priv->data_vault)) {
- 		result = device_create_bin_file(&pdev->dev, &bin_attr_data_vault);
- 		if (result)
--			goto free_uuid;
-+			goto free_imok;
- 	}
+ 	ctx->cdata.key_inline = false;
+@@ -823,17 +826,29 @@ static int paes_skcipher_setkey(struct crypto_skcipher *skcipher,
+ 	dma_sync_single_for_device(jrdev, ctx->key_dma, keylen, DMA_TO_DEVICE);
+ 	ctx->cdata.key_dma = ctx->key_dma;
  
- 	result = acpi_install_notify_handler(
-@@ -637,20 +637,19 @@ static int int3400_thermal_probe(struct platform_device *pdev)
- 	acpi_remove_notify_handler(priv->adev->handle, ACPI_DEVICE_NOTIFY,
- 				   int3400_notify);
- free_sysfs:
--	if (!ZERO_OR_NULL_PTR(priv->data_vault)) {
-+	if (!ZERO_OR_NULL_PTR(priv->data_vault))
- 		device_remove_bin_file(&pdev->dev, &bin_attr_data_vault);
--		kfree(priv->data_vault);
--	}
--free_uuid:
--	sysfs_remove_group(&pdev->dev.kobj, &uuid_attribute_group);
- free_imok:
- 	sysfs_remove_group(&pdev->dev.kobj, &imok_attribute_group);
-+free_uuid:
-+	sysfs_remove_group(&pdev->dev.kobj, &uuid_attribute_group);
- free_rel_misc:
- 	if (!priv->rel_misc_dev_res)
- 		acpi_thermal_rel_misc_device_remove(priv->adev->handle);
- 	thermal_zone_device_unregister(priv->thermal);
- free_art_trt:
- 	cleanup_odvp(priv);
-+	kfree(priv->data_vault);
- 	kfree(priv->trts);
- 	kfree(priv->arts);
- free_priv:
++	pkey_len = ctx->cdata.plain_keylen;
+ 	if (pkey_info->key_enc_algo == CAAM_ENC_ALGO_CCM)
+-		ctx->protected_key_dma = dma_map_single(jrdev, ctx->protected_key,
+-							ctx->cdata.plain_keylen +
+-							CAAM_CCM_OVERHEAD,
+-							DMA_FROM_DEVICE);
+-	else
+-		ctx->protected_key_dma = dma_map_single(jrdev, ctx->protected_key,
+-							ctx->cdata.plain_keylen,
+-							DMA_FROM_DEVICE);
++		pkey_len += CAAM_CCM_OVERHEAD;
++
++	if (ctx->protected_key_dma_len) {
++		dma_unmap_single(jrdev, ctx->protected_key_dma,
++				 ctx->protected_key_dma_len, DMA_FROM_DEVICE);
++		ctx->protected_key_dma_len = 0;
++	}
++
++	dma_addr = dma_map_single(jrdev, ctx->protected_key, pkey_len,
++				  DMA_FROM_DEVICE);
++	if (dma_mapping_error(jrdev, dma_addr)) {
++		ctx->protected_key_dma = 0;
++		ctx->cdata.protected_key_dma = 0;
++		ctx->is_blob = false;
++		crypto_skcipher_set_flags(skcipher, CRYPTO_TFM_NEED_KEY);
++		return -ENOMEM;
++	}
+ 
+-	ctx->cdata.protected_key_dma = ctx->protected_key_dma;
++	ctx->protected_key_dma = dma_addr;
++	ctx->protected_key_dma_len = pkey_len;
++	ctx->cdata.protected_key_dma = dma_addr;
+ 	ctx->is_blob = true;
+ 
+ 	return 0;
+@@ -3772,6 +3787,9 @@ static int caam_aead_init(struct crypto_aead *tfm)
+ 
+ static void caam_exit_common(struct caam_ctx *ctx)
+ {
++	if (ctx->protected_key_dma_len)
++		dma_unmap_single(ctx->jrdev, ctx->protected_key_dma,
++				 ctx->protected_key_dma_len, DMA_FROM_DEVICE);
+ 	dma_unmap_single_attrs(ctx->jrdev, ctx->sh_desc_enc_dma,
+ 			       offsetof(struct caam_ctx, sh_desc_enc_dma) -
+ 			       offsetof(struct caam_ctx, sh_desc_enc),
+
 base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
 -- 
-2.54.0 (Apple Git-157)
+2.43.0
 
