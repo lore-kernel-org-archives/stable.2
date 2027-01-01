@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798833812;
-	b=0bs9vq79E+GfUioQ7zvC70McYHn1R0yxqWlEVPRbUYaYmrre2b552Nz8T8skdEXBftCo
-	 u5vZE5Q6d+TKcZPmFIFe++8B7BiN3JWf6EpaE/4ZVpZFi/aiRzPoe2tWquBafrzH7K/gv
-	 uNZrZyIZdyyw2MdhiwvUQN/LI4f9xrUM2ZgxOgC6XwUPwpVApNCYwCL88qh415BS3vdkE
-	 Tk7UYVCvu2gqo0Kdao/rzCqROy0z6o1aRDK2YXx0g7y5IE9gLMq68lxbRUGRYIvN1itVH
-	 nlP2etYoikuqEm+IfjwSFcD+xOUvuuyfxgzyH7SyVehgQ3BSFnkE4DGT3L/H9uIlC+A==
+	t=1798833813;
+	b=eH3UXSm09fmhVYnNEX0pPGdY12s1PyPRX1aPtWdJsZoa60nYtjIIQBo20kVaTX0bUTaC
+	 ee8YxXB1e0s23I+N0/J1ktFscT6BDkEzwouM/3YTMHqwbmrFD70AxHmo2AyFD5TUc42sr
+	 6cRLbjziGvYTsn33/bi0UH5L3gfSskdwT3RzN8+4CcaTXGIap7skABgTip5pC3rqQkHdt
+	 v4+xTOzO2pgA6d2CXXL4UihMFwf0H3w+DtpokImg4r2M0Y+MmcDte9uZEiltWMj/jPpCA
+	 i85NSmGFO5zkX1PvBHEul8GficcyIxy+PuCQBNEeJitRqLARPvF+ptuMGCewwwSXgWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798833812;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798833813;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=y5qoq2gp47NJ3i1W4666GUV+xHVvC/aGh6ki3pIRjaQ=;
-	b=YUVsnYHNZ9SlFwMliaA7DzYIBdOPPIxZ5aSjlkhWnfmsTOFWHkagnyFZp2qRoXBowu0V
-	 bv7vq77zOBZ2JG8M7CWGeHKZELKLZJCv8qRPvUjzj99brNNnVlgkfA1yweajSevMQdAUY
-	 kNkHzd1V+QDEQOn3g4JNC+TwrZ2WjBG1XaIsvok35E2L3D+ACgUMq6GSgkvU13rClug8J
-	 UjSSmOe8RN/SrAzArsUsIgZGRZH9BA5djUwBBHwSPcNGAnBuX64pTcYg1qdD2h/+eV8m7
-	 honYyKEzZvU/6r4FRmBGmKy9WR2X2erD1wdr2y8EL3mI9DUdk9uU/Q4R0G8DOKE2A9w==
+	bh=zDLrScDA2LJA5fyGVQ4PMA0UOLNedzX1YwFCKAOlwso=;
+	b=wOx5cFfWzuN8AMdYxolXF3PYxpMfTLShzYjQAk70AZ1Gd0mxAdfnN9r2EpWvPaBi28Dc
+	 0t8AqvqnnjqXSFiMNLprfidiTpiIITlJx7fSQ+epVWNTrsE37CoAAEYVGk0K9s/d6Heuk
+	 ER2InQCIX234DehczsFHfkigmKsEETxcHeqaEw0jkThO61W4QcrZlK6zh+cgY1eLAMhae
+	 XZblku+ZJpyRj8LdYjOgoqvYRbsf1EsAa8fJhdOvpO4MYfQ4xCytGkcpFxqxhOic3CwtL
+	 XEj7IU2mK4Fs6h8m80QTCqhikW7ZDJu3G91vaZNzUNOz1YS6DxsE6l8GYWbTfIahWFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=cGaGcBl5;
-	arc=none smtp.remote-ip=209.85.167.170
-Received: from mail-oi1-f170.google.com (mail-oi1-f170.google.com [209.85.167.170])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=c512zsGZ;
+	arc=none smtp.remote-ip=209.85.167.180
+Received: from mail-oi1-f180.google.com (mail-oi1-f180.google.com [209.85.167.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2785F606A684
-	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 20:03:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2785F606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35A96606A685
+	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 20:03:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35A96606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=cGaGcBl5
-Received: by mail-oi1-f170.google.com with SMTP id 5614622812f47-4ab8cb2a6e4so5376590b6e.0
-        for <stable@vger.kernel.org>; Fri, 01 Jan 2027 12:03:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=c512zsGZ
+Received: by mail-oi1-f180.google.com with SMTP id 5614622812f47-4b28d9537bcso6190403b6e.0
+        for <stable@vger.kernel.org>; Fri, 01 Jan 2027 12:03:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1798833810; x=1799438610; darn=vger.kernel.org;
+        d=kernel.dk; s=google; t=1798833812; x=1799438612; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=y5qoq2gp47NJ3i1W4666GUV+xHVvC/aGh6ki3pIRjaQ=;
-        b=cGaGcBl5+bX9+bcHuk5o7DTqnIHZn40+zzfNxUjWAMyXHHq37A8owdZbuISvuAatVL
-         QzuuQBStF63qePYWMC5xVvMVUxQsnkG38qA+/h9MuT5kMDtj1ycRj1t7VJfkwsD1lz3V
-         65QBfkYnGEW6QylL+/9u1Y1EihtLYHzaRMjD2Z6CPgdaiV8kJigWwBa58xo1SAKbG3AL
-         AtobNMgYLOFZRHjIAY9Fv62tkudAy6lDp3L/OORljyl0UZ2jmPsqCUK2zwUTvg44FYjc
-         6Hanbm50Pj/FCIHyK8oMXlCWfYaByLKihhABgV1+7Zt81BKl8zXqKz/IYhK9cJITTfCW
-         hDlA==
+        bh=zDLrScDA2LJA5fyGVQ4PMA0UOLNedzX1YwFCKAOlwso=;
+        b=c512zsGZNUBxqtkVNxZnpDFwDhR6Nta9qUPUlUoqcMEi4h6jlnucHibr9lWiD0mYwd
+         x9fZAS4B6eSNL3fawcWjC3UoIJ//hJcHcuqwGirvcxsoijJGlYkLhvbJWg5flJaY/AtG
+         HGpvXRZEwpWKbVNFtaFxNa7Di7pLx5GJw4gRSJMU5alxv7shwOc3W8St95c26vVabEtc
+         cL03qHSn+oWAkv9hc7i1EerN+XASSLMWjW2mgjjgqSUcTui0QC22Y5CJeO5utmVfdsdQ
+         Qu/vkge7WBY7cD7mGuctkAmwhnasE9RB4zxO54B2bnjwHHPLoo7F4Qyrl+djEKIuTi1L
+         fsJw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798833810; x=1799438610;
+        d=1e100.net; s=20260707; t=1798833812; x=1799438612;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=y5qoq2gp47NJ3i1W4666GUV+xHVvC/aGh6ki3pIRjaQ=;
-        b=Nx7SimXzjPb9attlfgZIETWO+cIe1tCggjAyU5OAXpwUB6MhSStZQMxqqXiofhtvVc
-         B4mcG4J/I5CaMdjyYBYT/8EvdVAQY4fuz6znObvijMmftluAi8xlwNCmwIGAXCM4Aljj
-         Hz8O6LRtd4dNacHnpbzN9Rd35iaSLxjkECbOhGn3vip5iPqBTv0kfk2LA/MU6s2GBeNd
-         FA6/XXPQrCkLzVjQWMvJmoeARnk2sTaic7WjwKqKTr6pth7LBWmdDpbEtXYJQBMyaJY5
-         t16cAEnrHdAkaGCqpSWvFU4qaZdUxb8KVeX4l9MZnuegHChSEOGhltrSO7ij6DsfMO9/
-         csKA==
-X-Gm-Message-State: AB4q+uE391Vyy+wHZULYJ3LCg5Bdb4BgRV+sKgU2MZJ3Zc6o182eiRds
-	ATAATPMGYMS3/9ZAtaW9qss2V9MvS3fYbFlBelOOpArehry+LP7YKv+TflOgvX0fn96XrnmeYc/
-	skF1LmmE=
-X-Gm-Gg: AZFdTZdG2YFRsToEPZ1+gQG/naW9u6Ag6gArVPImbX6OIMna2cbDMwWehd0czdAgiwq
-	/aFxY/J+Ls4pNS5Ojpc3z8enuZxP9QZRCsFkmo+2raMfFhoFpqHaK9rIe1IuIoBQcDSyI8LsnhQ
-	KLL8eeK8uds76yblxYB7FlX9tfPn8r8YqbJYGnw27K+pVVl6nMza13G9lyb5IFdUa8Q6wQsBt2L
-	6bgYREsFI/99wpP9W972Jk95nZTryBfsJEt2g6vCW+6pfMJd4OCRskKNGHWO5Wcomx2ifDndwE2
-	ZIAC+hKQtsH1cCQEl7Me8MDMI58csJfxlwecmqy/7RaAkVDTYUelvCFEUBTadTIlRBZzI7xstXj
-	kz9fJMdQyty+R0wvDnLlUxYvSg5jZQpTDLDxH71W2NEiv11U2Oi399GOLZPfe/Zgp9dKkd2MIU/
-	ocNzUKID31bYWPHgUEGC6YJuvH3f6hqFjrZc02PQJyjrVHwZgKW8NLUwLhQMD0QnUN7r89Pzu2O
-	AULvHUM+zm+O9ISOiHOYyfAX0sdK9kuDKg5Y22Vdmbiz4G2za5jWozhHrsYwBXY3AmjaiJbE6s9
-	5Ufhpm9JnicSnJNFCoPQOjZ8XsNBiIU3S2a1qpP4w0GCLr9HGH5TTiutU/WLXl10hbmqCqnzzb/
-	keBVAZ4ZbMOjCUPxvR9w5jAMB5cvcVOP4RPQ+noltJsCwQVoBLxDdSBNBfg==
-X-Received: by 2002:a05:6808:238c:b0:59a:dd5:e815 with SMTP id 5614622812f47-59a0dd5eaa2mr4032330b6e.31.1798833810206;
-        Fri, 01 Jan 2027 12:03:30 -0800 (PST)
+        bh=zDLrScDA2LJA5fyGVQ4PMA0UOLNedzX1YwFCKAOlwso=;
+        b=tLlkHL3ebJzSbQo49f4MqKZqXnpBZn6zd9TeN+7QyzRwPqxnayL64oYhGJ3j/z31ng
+         sk7czCOkVuOmo40BqhtkkFp+F3S0J349fIHuMj3jeVUwhxZSTn0QB5Fw2RPigSyhDsFG
+         WpUqNXUlhutV4GZA2/Qf4ADNkovvX24jGNtecgA2fN2enNzTaPvAfmqK3FzOwK7vcIKx
+         DZhDM1Pbq/zcemDIVoNZhl1AqlxRWs+B54CY5Bfs49SkPY8Flf4cjyRwc3oqYbCK7SD6
+         XE6bm1rwct1gLUvIE37NKi+Ism5QtV+sFPlYLc+AfLvvuBJjMIpHfBoauaDPccsOASyl
+         QOtg==
+X-Gm-Message-State: AB4q+uG26vqPMs2IZPFoL22NMyZJXF0QUeJYkOUqw7STG+huB30+Zo12
+	HEpU8tSHtvyycBgWgzs1mgMzE/ORXMJfBh2bERp17rwuahI/txBzvpLsCm0F/umsOrzv4vEyVLT
+	mosbnUC8=
+X-Gm-Gg: AZFdTZeWTac/HDKA4Qn3kWHRQwiF+3DI1/8LyuOiMPBGlNuMvA/7JFCf1MHCOcCFmED
+	8MIm2rp5pVz0J8u7EacqQUZa64uM6U7nkOpYuuBO60igHPxQ0p1vvUOII3HxrZe1xj6aPYne937
+	sL1FIsFUbWCKt2N1ByUv9uRvfwjwrc6/Bx5kwU/Ztn2eQemrVkWfH/pKf/NAUUQBhgZ2SXdUovH
+	sVb9KjI82Rq6ck0yVbG8ZQ6I4uPwkZemlWbZ1DAYiPLiF3H54+T5VJdakRgwqh4qq0kgjQU5cj+
+	shlfUy9Zmswy0Aby4Nq28cuKxx55AVa3F4K/5xRQAtuQpL9wGzrqIi1/mj9vdJXhe0bGSo5WUyo
+	FPFtFIKViFJdntOuAvX7EXilAib1+Uf9OHvEarJhw0cqUx0hqdMEU48JGSMjR6QWmJP8Oe9BqPL
+	DlBCY6FhKNzNtBMwDqz3hyK/rvAnTlAmplu0/7fIsnnika7GHpvEjLroACfnX+vRMj3+6v5OBLe
+	nXa4/A4/DOV8dYoP8J8Kb6r2KCysSdG/sxRYVrU98hidccBJNR2vE52s5Zbh1aZTUurYR/+21Rc
+	mqz7pLoOMuVVzv0XW9IaG1OIgINn454Jj0bdcnXoo1ANsg2q+XWaTPUrGtEVLhblgu5LZKEvq5d
+	nIkI8jTKKPIp00sd92b9kFyuTHEj0UpS+4X0Jd3ycWtUAoYEIlrjqP+bWxA==
+X-Received: by 2002:a05:6808:1703:b0:583:50dc:ebc7 with SMTP id 5614622812f47-5892d698bffmr21582826b6e.30.1798833812254;
+        Fri, 01 Jan 2027 12:03:32 -0800 (PST)
 Received: from r7625 ([96.43.243.2])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-585669ea5d0sm30190160b6e.11.2027.01.01.12.03.28
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-585669ea5d0sm30190160b6e.11.2027.01.01.12.03.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 12:03:29 -0800 (PST)
+        Fri, 01 Jan 2027 12:03:31 -0800 (PST)
 From: Jens Axboe <axboe@kernel.dk>
 To: stable@vger.kernel.org
 Cc: io-uring@vger.kernel.org,
 	gregkh@linuxfoundation.org
-Subject: [PATCH 6.12.y 05/10] io_uring/poll: don't reissue a request that is still queued
-Date: Fri,  1 Jan 2027 20:03:13 +0000
-Message-ID: <20270101200318.2874063-6-axboe@kernel.dk>
+Subject: [PATCH 6.12.y 06/10] io_uring/net: keep waiting when a connect retry gets -EALREADY
+Date: Fri,  1 Jan 2027 20:03:14 +0000
+Message-ID: <20270101200318.2874063-7-axboe@kernel.dk>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20270101200318.2874063-1-axboe@kernel.dk>
 References: <20270101200318.2874063-1-axboe@kernel.dk>
@@ -102,73 +102,54 @@ Content-Transfer-Encoding: 8bit
 
 From: Dominik Frisch <dominik.a.frisch@icloud.com>
 
-Commit aa744f9b77bf1b604b8cba9648cd487541c02113 upstream.
+Commit f589bf8bcd6ec0e4df2251ceb02eece29b6055e2 upstream.
 
-A read of a nonblocking signalfd ends with -EAGAIN after 127 signals that
-the signalfd does not want. signalfd_notify() wakes the waitqueue for every
-signal and without a mask. io_poll_check_events() then finds no event and
-reissues the request, and each round uses up one of the APOLL_MAX_RETRY
-attempts.
+A connect that returned -EINPROGRESS is retried when its poll entry wakes.
+For AF_VSOCK that wakeup is often not about the connect: freeing the packet
+that carried the request wakes writers through sock_wfree(). The retry then
+finds the socket still in SS_CONNECTING, vsock_connect() returns -EALREADY,
+and io_uring completes the request with that error although the connection
+is established a moment later.
 
-The reissue is for a request that io_poll_wake() removed from the waitqueue
-and that nothing would wake again. It only removes a one-shot entry if the
-wakeup has a mask. After a wakeup without one, the request is still queued
-and can go on waiting, as a multishot request does.
+io_connect() already handles -EBADFD and -EISCONN on such a retry. Treat
+-EALREADY as -EINPROGRESS if this request started the connect, so that the
+request goes back to waiting. A connect on a socket that something else is
+already connecting still fails with -EALREADY.
 
-Only reissue if an entry of the request is gone. A wakeup with a mask whose
-event someone else took is still reissued and counted, and so is a file
-that reports an event but cannot make progress.
+On x86-64 with vsock_loopback, four processes with 2000 connects each got
+-EALREADY for 7849 of 8000 before this change, and all 7849 connected
+afterwards. With the change it is 0 of 8000. The same loop with epoll never
+fails.
 
-Fixes: 6e5aedb9324a ("io_uring/poll: attempt request issue after racy poll wakeup")
-Assisted-by: Claude:claude-opus-5-6
+The bug was found, and this patch and its description were written, with
+Claude Code, an AI coding tool.
+
+Fixes: 3fb1bd688172 ("io_uring/net: handle -EINPROGRESS correct for IORING_OP_CONNECT")
 Signed-off-by: Dominik Frisch <dominik.a.frisch@icloud.com>
-Link: https://patch.msgid.link/20261228223547.67226-1-dominik.a.frisch@icloud.com
+Link: https://patch.msgid.link/20261227180545.76213-1-dominik.a.frisch@icloud.com
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
-[axboe: 6.12 has no local 'events' variable in io_poll_check_events(),
-test req->apoll_events as the existing check does]
 ---
- io_uring/poll.c | 21 +++++++++++++++++++--
- 1 file changed, 19 insertions(+), 2 deletions(-)
+ io_uring/net.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/io_uring/poll.c b/io_uring/poll.c
-index eee71634d590..e2d1aa61b371 100644
---- a/io_uring/poll.c
-+++ b/io_uring/poll.c
-@@ -264,6 +264,19 @@ static inline void io_poll_execute(struct io_kiocb *req, int res,
- 		__io_poll_execute(req, res, tw_flags);
- }
+diff --git a/io_uring/net.c b/io_uring/net.c
+index 721b64933778..4a6fbb085522 100644
+--- a/io_uring/net.c
++++ b/io_uring/net.c
+@@ -1858,6 +1858,13 @@ int io_connect(struct io_kiocb *req, unsigned int issue_flags)
+ 	file_flags = force_nonblock ? O_NONBLOCK : 0;
  
-+/*
-+ * io_poll_wake() removes the entry of a one-shot poll that it got a mask for,
-+ * but not one that was woken without a mask. Must own the request.
-+ */
-+static bool io_poll_still_queued(struct io_kiocb *req)
-+{
-+	struct io_poll *poll = io_poll_get_double(req);
-+
-+	if (poll && !READ_ONCE(poll->head))
-+		return false;
-+	return READ_ONCE(io_poll_get_single(req)->head);
-+}
-+
- /*
-  * All poll tw should go through this. Checks for poll events, manages
-  * references, does rewait, etc.
-@@ -324,8 +337,12 @@ static int io_poll_check_events(struct io_kiocb *req, struct io_tw_state *ts)
- 			 * should be safe and attempt a reissue.
- 			 */
- 			if (unlikely(!req->cqe.res)) {
--				/* Multishot armed need not reissue */
--				if (!(req->apoll_events & EPOLLONESHOT))
-+				/*
-+				 * Multishot armed need not reissue, and neither
-+				 * does a request that no wakeup has removed.
-+				 */
-+				if (!(req->apoll_events & EPOLLONESHOT) ||
-+				    io_poll_still_queued(req))
- 					continue;
- 				return IOU_POLL_REISSUE;
- 			}
+ 	ret = __sys_connect_file(req->file, addr, connect->addr_len, file_flags);
++	/*
++	 * The poll wakeup that led to this retry may have been for something
++	 * else. AF_VSOCK, for one, wakes writers when the packet carrying the
++	 * connect request is freed. The connect is still pending then.
++	 */
++	if (ret == -EALREADY && connect->in_progress)
++		ret = -EINPROGRESS;
+ 	if ((ret == -EAGAIN || ret == -EINPROGRESS || ret == -ECONNABORTED)
+ 	    && force_nonblock) {
+ 		if (ret == -EINPROGRESS) {
 -- 
 2.55.0
 
