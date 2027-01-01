@@ -1,102 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798814555;
-	b=y/Vj3MIuf8qQY8m1z+M8D2CcoH7ncgnNnwIYH1DY1P7vquy5x36WiMK9qheZyYCasGPx
-	 m/uT43LS2d9smeikhTM0gwJLmwE0hrV3tDzHFZtdwXYvRhM8Xjpl1imjV60NPkD7p3mJy
-	 IjXNYoPeagyKCWPmREtq9o/ZiHJEAQk4m8hRvLDCibmXKF2LUB7A8C1UPanqHmzvLWuyx
-	 L8LtNLu/FC/YG2zYfJ4JlhG29TFFJLdxNyQSWQb3YqwSXb5CLqrRHAh8KhwC+ariYlyZg
-	 tpYKoqc5OTngM0DUQWjrqEYBi+f/fLZdzkWWlpIVPmW2MtSdFQzbLtYw4AikfYkJFqQ==
+	t=1798814638;
+	b=eGoz89FslolFWujbEag0HfUTZ4wMD0gXflKqFq4jsx4BsK4UxE1ojdvi758HPzwQyj5J
+	 GOGGYOFHVOSUmNfSiCDgUTG8IK5OnpPfvOF1DO5wOaLscUF+WsBEjs33XCt+2sYsc45m9
+	 2AKsZeX6Cdoj7zYYEIIbPQqXNbZFPm+P91uHR7S82Zex+Kk6IuyKwGp33DcPcHbGbF2Ll
+	 Om+PrYlsUBFpUizru9YTpZudlJ3zNxXw1soFOoq7w18bdrC7h+nREYjzpd6k+cFWzY3Mm
+	 czWe1kaPrjv7hketd7Oh/v8YWDr6RYB2cx1sGUJ8k1xYxryMIdmbDzDBeIdUFqWOTcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798814555;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798814638;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=gIhSSLDJv7PNClsv+JFJgPpQyRWba07++4/cD7LQf6E=;
-	b=QvfLehlzFivWDf2K8th+Oe4929WVn+2MytKeC9kmXARFlbVH9bJwm4X9iRqyZOkaS6xI
-	 OB3Euvtojm9jzphDeJDgOCZEHUuhpa/eXZO8Fe124eJhZVbn4u2/W/8yemRpF8CsCmmT8
-	 EHBTTF3KbO26cO1Qi229cAXpe7wvdxAEd1pEAJcQ2klDr03XLTn+N/87wdgt8Atfwdseb
-	 tbsgnmff4m19bUSpXQpENWDDOtwSBuREr2h3qzjCfUQKltT9/4QFmQX4wp8n4nMAhTzFh
-	 Vl1NG52e6smk5Kz4yp4NJ4+896OjWNVlyd4e/9qtD3eJthcvQ0qkkZgLJ27oOVR0lxg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=dP+ZmpFqA8o4ofgOGJ9kOW6YSEC/Pj8gEk7MXAs4qjQ=;
+	b=egC5ed6Q3gpEnOUa7Y1OK3KTdacIZxrBSVwjQXH9hio030wG1i7XueVth98msq+Jc+bu
+	 pQphAgJ5Pt6rPUgjvENK/YYcbS0HzyJsMfbFbKGrTUl8CGRvst6ETSXerHISBWpjAqEiy
+	 OcgnCnUASymLfi2w9OuLZnPt3dgCuX37AKiZAftuYLsw7O5jRiSlyS5vbDUHUthsAgVsp
+	 3IOU5+iad3AsnbfwWcnkA+YDQlm/Iel/+YZ6SWsV33krsgIi4CSd9N+CuA40A7adUFcC7
+	 xn2fClC2X7J7/FgD8PRtEgL29MXDz4tlg+Ge1LhVRMAt/rcxbX5i2PUZYc+ecytn7Zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=visSSZkU;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g0uiochK;
+	arc=none smtp.remote-ip=209.85.216.44
+Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9010606A68A
-	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 14:42:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9010606A68A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A99C606A31F
+	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 14:43:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A99C606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=visSSZkU
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-49d05d51553so61148245e9.2
-        for <stable@vger.kernel.org>; Fri, 01 Jan 2027 06:42:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g0uiochK
+Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3bba3c1e0ccso3748906a91.3
+        for <stable@vger.kernel.org>; Fri, 01 Jan 2027 06:43:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798814553; x=1799419353; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=gIhSSLDJv7PNClsv+JFJgPpQyRWba07++4/cD7LQf6E=;
-        b=visSSZkUP2nx9+yWsZOlA0AStibLHX3ehRJuajHDkU25bqfVQPdc+YIvmgbPDbzkpl
-         ixoEOsMVoBVVwT7o0ByO4LFbwJuKxy7fXZ9cRy9CbPCxu0781IGwDwBHkUXIDQFRIqMQ
-         0mYgZ5KonD7eWzvu1SzREBiVlvymMWJIjblj+4XwT/jRCDlIooiLAH47FMuHXCUKag0z
-         lHQHfF3HINb0pr0D7AJ4ZY8JZHJ0JluhLa6iGKV9XOr9KbiLwtV7MUY97yYChWDmNJwy
-         lW38R2D6B8IV/85k3FqnwWgYuJPW9cIv7Ds0ZU1gH5ZxC6xUSDWc2bSzQN9rHIKcM0kh
-         GItg==
+        d=gmail.com; s=20260707; t=1798814638; x=1799419438; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=dP+ZmpFqA8o4ofgOGJ9kOW6YSEC/Pj8gEk7MXAs4qjQ=;
+        b=g0uiochK+sTxDnfsfrS/4/r5Is/A2bCA7csaR+MPcBkscwDF0GMQ7bEJbWHsL0qUUg
+         wMMHoA4BU9ugE7NgYx/ASeP9lvzfZp4pX/4mSZydFbSuIB2U0iz8Q7zAf1YcFKTQXs2N
+         54hMgOvmKAzbXnb9KUkT+U54ZMYi7TkdP2rR4edad9tB4Of7X+LOCqhpeiSE/Kq21Mrj
+         iuLF9C4G9Cc50lo8lMQe9FL9+3VZy7TpATZPxJRmgosyfJIa2brkvMRpSk0VM+npXz4y
+         iXhzP0og2F1H+lT9oh5TcZtVj1+eMfI44hlu9ioAVe8fg8OQ6LQ6GALOGzkymYww3snL
+         iQpg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798814553; x=1799419353;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gIhSSLDJv7PNClsv+JFJgPpQyRWba07++4/cD7LQf6E=;
-        b=ouMWxBMNsxbaljqRmkWAqCh+pxZrJeD6MlBdD2+0MlwykYo7mEsCZpfz4z2Vhp6jik
-         17CpiFy6zLPmUpEkmHYb87s5KsHPmK5HQ77oP34eS9c9A29BiPCI4P+4d9LD9Oa8Coom
-         VSGaeg0Zoy6ykG9ic0Kpk+i5DGKAT/ChEWyZ5zsxvnEOkrqDX+/3OMXhhtvuahAib7hu
-         RSlEub+QqV21hsXCUoTJzO7HDxVJAuh7wXdW036BdsQZWkC1TWX4E5eZqir+1AwP/BDz
-         aYRkrm4UqvKpDFJHuHSEKRXzWgRLsSfrLxBgRNOHW5AEy4GjhsFvbbsnbLAz42WHdxWi
-         ytPw==
-X-Forwarded-Encrypted: i=1; AL+hErGjxRjUSj6uVlNiX0LmUbZXIKA9b5PL037I9R62/9PdkOaKrYdyxB7ijWtElh5lMcpr6INdxS0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGbPv7qwPvc0n9n9n5t0jtmdSBh1XLrVYUH43Dzl2YGFLD4Lebk
-	KCJXHh69MtyWNsuv2yNgMU3dq/nbx7oueL9K/sfBQiNOYu+W/m2xOQA=
-X-Gm-Gg: AZFdTZcYsicMwkzrMZwgv2lI/tZeDek+mE0uybpFA4Xld4y1zAevouTbLjilszgXqz6
-	YUJfVJCk02Ckwk5PKS9sdNifkDy6OqH7HIAEfgjbe872zXBUrEcwQ9+fgKRmVz6plrdxPaSLK7Z
-	y4n0E+e3G1rYmMBo+cMVBE05bOcOyURGJDXZradZKoGGBZPzYpTr5omsShU6Y4CoQj8Fxc2g7s/
-	xC+Z0PORVCAXVr3ynlujvQOdLgQXl/7NIHtt4CMiVDw65DzAHFUiB970alpxJGywYejYJQWD5KQ
-	l7uhKjj0s6fnfpJwhvzJ5n4/w/NWl0CLoLnY1v7Zoip7esOBMHRgBQHPy+W2lyqAopH2XPFIshH
-	LwbK2oea0O8tyfz7GwuQ35iKwhIZtl09Y7Dl8f0XIIvbVSp/QVOp2Zu6jxKDUbp5SqYe6C/4xlB
-	FlNSeTsgTG8fcOs7AW2SPiB2xSvG/XK4sg0LEPiIIjNhfGsls8AtxTdlSt9beqvOXtbyrsXsjFr
-	RmkLv0hepAn1dWmPMIomjw3OZPiXteSUkXtt0OaA+da3NqYlRZ2cKU7msIzMgFaEVOa+V8y9Xq0
-	LSqYj2WsKUSnzK93BhoP03rFHX0JtZPWv1B87g==
-X-Received: by 2002:a05:600c:8b17:b0:4bc:67b9:d1ed with SMTP id 5b1f17b1804b1-4bdcf8e8992mr538891965e9.35.1798814553085;
-        Fri, 01 Jan 2027 06:42:33 -0800 (PST)
-Received: from localhost.localdomain ([2001:41d0:303:db6b::])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5598671sm1056935045e9.9.2027.01.01.06.42.32
+        d=1e100.net; s=20260707; t=1798814638; x=1799419438;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=dP+ZmpFqA8o4ofgOGJ9kOW6YSEC/Pj8gEk7MXAs4qjQ=;
+        b=gl4xOTM2I2N+yGLtL+ySNrc/xluTOxnpjAU7+49R6Y2AeLe6EVeTDdRbMioKotzWjF
+         1ykh4XEZyXTUYccOGsCPI01kCfW9AZvfiZYB5gyjy1XO2ogpbxyvy4y21BobPC/KFVqX
+         ifbtX/QHL+/txSEpp91mZwa958NN5eaBgSh4kDkubshgtoh5mg548BHT2nZWwbo5qwmy
+         7wow/3h52UbuEyvTDIzvGmsYWnlM94tE7jto7aTZZ5ynmqROPAGG9g6wRZn7gCuZm2Th
+         vmRV+bYxo5Ii+p0H4J+Xg5Cs/cByv0p3Y4EOY9ovgR7rheMC7vS+rjtwm5uL3nofCKNe
+         8+pg==
+X-Forwarded-Encrypted: i=1; AL+hErEJlsWg7Zc5iPP1t+sulCtH5scoDRUetX5nAwxqOhgLhF7d5MZoXLvEor7bReqtrx39t+w8ziI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGYVxD0P2yihtf3GqblWVF1CQ0PjSa4S++5tD+jps+kANE9rFPU
+	UklCfNaN4AIGGOuNfzidO3pLb3y06k1R6E2W3NNsu6GAF58DpbrEtYQF
+X-Gm-Gg: AZFdTZeutaESuapuQJgGVpAYK0qu6yfV98ZnoNnU5HyFpH9N2f+GtVU+Wy8hA89tM9f
+	zHkH/DG4kUWUqyvbL1PR835Fxxva3YJZbHRFXK/31cmSlYEQMYk2oPj0Qm/q/giDn+i27IjItzv
+	bWsikf+4hOtg0XArXmPyRgl3UJUqOWGF9qbS84y8r+loyS9yLraAdeHo+Q2Ft+4vc3D7RIHzxwc
+	U3i8e3AiFXRSKR9ZVqNUdcR5FJrnCkIhGPJ4mW0E/ujGYXhQXHn/QhomNb3Rm9SoFJb+SdMlS43
+	lT4JiH1lJBjQIVU3mrQlrG/ZsCjMlYj6bErJ0b13g1Kp9656B2xK0VNji4c1lfeL0UQ7CfVrhnM
+	I4KkDU7Z8JKJDNzGTadSuGUh5jeTBrMmTRIBNoLemkTMaLo6nXz8wR1OEufJSXWgWT5L+BcJyyj
+	oHOHn8AttObm3ZFAPn0Kv68ikfy264VUBksaL8CeozZH57qEvTDWae9Tnxu9P0iZfvMWUfnek/L
+	XqRUKVTnTjP1oMqSDtuKhhxy3ug/LeWrY9ark22qZjXjBDL3O39iEWDszFbgIme7a4JjtMMETuV
+	RsW4LC5RhR7l+ygPJ1glgdTgY3XvyCK17t2HU9brkrGD1bUEuDVU8SASQsHWYujCDA==
+X-Received: by 2002:a17:90b:39a7:b0:3ab:413:49b6 with SMTP id 98e67ed59e1d1-3bbbb7c8e04mr26319124a91.41.1798814637718;
+        Fri, 01 Jan 2027 06:43:57 -0800 (PST)
+Received: from WIN-3OK2JT0I48R ([124.56.48.153])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc6a3879ecsm32331073a91.4.2027.01.01.06.43.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 06:42:32 -0800 (PST)
-From: Tristan Madani <tristmd@gmail.com>
-To: Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	Allen Pais <apais@linux.microsoft.com>,
-	Hamza Mahfooz <hamza@kernel.org>,
-	Naman Jain <namjain@linux.microsoft.com>,
-	Saurabh Sengar <ssengar@linux.microsoft.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Markus Elfring <Markus.Elfring@web.de>,
-	linux-hyperv@vger.kernel.org,
-	stable@vger.kernel.org,
-	Tristan Madani <tristan@talencesecurity.com>
-Subject: [PATCH v3 2/2] Drivers: hv: hv_balloon: only free ballooned pages on unballoon
-Date: Fri,  1 Jan 2027 14:42:22 +0000
-Message-ID: <20270101144222.2342427-3-tristmd@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20270101144222.2342427-1-tristmd@gmail.com>
-References: <20270101144222.2342427-1-tristmd@gmail.com>
+        Fri, 01 Jan 2027 06:43:57 -0800 (PST)
+From: Minjun Choi <sbfmt06@gmail.com>
+To: Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S . Miller" <davem@davemloft.net>
+Cc: Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Atharva Vartak <atharva.a.vartak@gmail.com>,
+	ipsec@lists.linux.dev,
+	netdev@vger.kernel.org,
+	Minjun Choi <sbfmt06@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH ipsec v2] xfrm: hold the netns and the input device during async crypto on output
+Date: Fri,  1 Jan 2027 23:43:49 +0900
+Message-ID: <20270101144349.202-1-sbfmt06@gmail.com>
+X-Mailer: git-send-email 2.56.1.windows.2
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -108,359 +106,415 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Tristan Madani <tristan@talencesecurity.com>
+When the crypto layer completes an output packet asynchronously,
+xfrm_output_resume() goes on with the netns of the state and with skb->dev,
+the device that the packet came from. Nothing holds them in the meantime
+for a packet without a socket, for example a forwarded one.
 
-free_balloon_pages() converts every PFN of an unballoon request with
-pfn_to_page(), clears PageOffline and frees the page. Nothing checks
-that the PFN refers to a page that the driver ballooned earlier. A
-request that names any other PFN frees a page that is still in use or
-touches a struct page that does not exist, and a range with a large
-page count keeps the channel tasklet busy for all of it.
+If the netns exits before the crypto is done, already the release of the
+dst uses the freed netns, because the dst_ops of xfrm are part of it. ESP
+and AH, IPv4 and IPv6 are all affected:
 
-PageOffline does not identify a ballooned page, because
-hv_page_online_one() also sets it on hot-added pages that are not
-backed yet. It also cannot be tested safely, as the tasklet cannot
-prevent the memmap of an arbitrary PFN from being removed.
+  BUG: KASAN: slab-use-after-free in percpu_counter_add_batch (lib/percpu_counter.c:98)
+  Read of size 8 at addr ff11000012d8f218 by task kworker/0:2/91
+  Workqueue: cryptd cryptd_queue_worker
+   percpu_counter_add_batch (lib/percpu_counter.c:98)
+   dst_release (include/net/dst_ops.h:59 net/core/dst.c:169 net/core/dst.c:166 net/core/dst.c:183 net/core/dst.c:172)
+   skb_dst_pop (include/net/dst.h:272 include/net/dst.h:284 net/xfrm/xfrm_output.c:57)
+   xfrm_output_resume (net/xfrm/xfrm_output.c:594 net/xfrm/xfrm_output.c:618)
+   esp_output_done (net/ipv4/esp4.c:246)
+   cryptd_aead_crypt (include/crypto/algapi.h:270 include/crypto/internal/aead.h:85 crypto/cryptd.c:763)
+   cryptd_queue_worker (include/crypto/algapi.h:270 crypto/cryptd.c:187)
 
-Keep track of the ballooned pages instead, with one bitmap for each 2M
-block that has any, and look up a PFN there before its struct page is
-accessed. The memmap of a ballooned page stays in place, because
-memory offlining fails on a PageOffline page that holds a reference.
+If only the device is deleted, ip_output() passes the freed net_device to
+the POSTROUTING hooks as the input device.
 
-Mark pages as ballooned when the balloon response is sent, under the
-same lock. A request can then not free pages that balloon_up() is
-still working on, and the pages of a response that could not be sent
-are freed without looking at the bitmap. The lock also serializes the
-updates of num_pages_ballooned, which were done from the channel
-tasklet and from the balloon work without a common lock.
+Take references to both before the request is submitted, and put them at
+the end of the completion callback. Do this only if the algorithm is
+asynchronous, so that nothing changes for synchronous crypto. If the netns
+is already going away, drop the packet.
 
-Stop processing a range at the first page that is not ballooned. The
-work done for a request is then bounded by the number of ballooned
-pages. Continue with the next range, so that pages which the host did
-return are not lost, but do not confirm the transaction.
+Packets that esp_output_done() passes to xfrm_dev_resume() are not covered.
+They can still wait for the device after the callback.
 
-Fixes: 9aa8b50b2b3d ("Drivers: hv: Add Hyper-V balloon driver")
+The input side got the same treatment in commit 8045c0df98d4 ("xfrm: Fix
+dev use-after-free in xfrm async resumption") and commit c16f74dc1d75
+("xfrm: input: hold netns during deferred transport reinjection").
+
+Fixes: d7c7544c3d5f ("netns xfrm: deal with dst entries in netns")
+Fixes: 28f8bfd1ac94 ("netfilter: Support iif matches in POSTROUTING")
 Cc: stable@vger.kernel.org
-Signed-off-by: Tristan Madani <tristan@talencesecurity.com>
+Signed-off-by: Minjun Choi <sbfmt06@gmail.com>
 ---
-Changes in v3:
-- Track ballooned pages in bitmaps and not with a tag in page->private,
-  so that no struct page is accessed before the PFN is known to be a
-  ballooned page.
-- Mark pages as ballooned when the balloon response is sent, and free
-  the pages of a failed response without the check, so that none are
-  leaked.
-- Use a separate lock, taken once for up to 2M and without disabling
-  interrupts, instead of ha_lock for each page.
-- Use scoped_guard() and guard() (Markus Elfring).
-- Continue with the next range after a rejected one.
+v2: only patch 4/5 of the series is left. The bugs that the other four fix were
+already posted before mine. Sorry, I had missed that:
+ - 1/5 and 2/5: Juan Agustin Niccolini, December 1st [1]
+ - 3/5: Jun Yao, November 11th [2]
+ - 5/5: Qihang, September 30th [3]
+Changes to this patch:
+ - In ipcomp_compress(), drop the packet if the netns is going away. v1 sent it
+   on uncompressed (Sashiko)
+ - Describe which packets are not covered
+ - Decode the stack trace, move the note about the AI assistant below the ---
+v1: https://lore.kernel.org/netdev/20261229072014.142-5-sbfmt06@gmail.com/
 
-Changes in v2:
-- Split out of the v1 patch.
-- Identify ballooned pages by more than pfn_valid() and PageOffline().
-- Stop at the first page that is rejected.
-- Ratelimit the warning.
+The packets for xfrm_dev_resume() are fixed by Atharva Vartak's series, which
+changes the same lines, so one of the two needs a small rebase [4].
 
- drivers/hv/hv_balloon.c | 213 ++++++++++++++++++++++++++++++++++++----
- 1 file changed, 193 insertions(+), 20 deletions(-)
+Sashiko also asked about the cost of the netns reference. It is an atomic
+operation per packet only outside of the initial netns, and only with an
+asynchronous algorithm. I did not measure it.
 
-diff --git a/drivers/hv/hv_balloon.c b/drivers/hv/hv_balloon.c
-index 4caf456f45c42..c77af86c3f445 100644
---- a/drivers/hv/hv_balloon.c
-+++ b/drivers/hv/hv_balloon.c
-@@ -8,6 +8,7 @@
- 
- #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
- 
-+#include <linux/bitmap.h>
- #include <linux/cleanup.h>
- #include <linux/kernel.h>
- #include <linux/jiffies.h>
-@@ -26,6 +27,7 @@
- #include <linux/percpu_counter.h>
- #include <linux/page_reporting.h>
- #include <linux/sizes.h>
-+#include <linux/xarray.h>
- 
- #include <linux/hyperv.h>
- #include <hyperv/hvhdk.h>
-@@ -500,6 +502,28 @@ static unsigned long ha_pages_in_chunk;
- 
- #define PAGES_IN_2M (2 * 1024 * 1024 / PAGE_SIZE)
- 
-+/*
-+ * Tracks the ballooned pages of one 2M aligned block of guest memory.
-+ *
-+ * nr_pages: Number of pages allocated by alloc_balloon_pages() and not
-+ * freed since, whether or not the host was told about them yet.
-+ *
-+ * ballooned: The pages that were reported to the host, and that the host
-+ * may return with an unballoon request.
+The bug was found, and this fix and changelog were written, with the help of an
+AI assistant (Claude). It was tested in QEMU on x86-64. I have no asynchronous
+algorithm for IPComp, so I tested that part by forcing the new code path with a
+software algorithm.
+
+[1] https://lore.kernel.org/all/20261201032200.37030-1-juanagusnicco@gmail.com/
+[2] https://lore.kernel.org/all/20261112111946.375692-1-yaojun8558363@gmail.com/
+[3] https://lore.kernel.org/all/20261107111617.21347-1-q.h.hack.winter@gmail.com/
+[4] https://lore.kernel.org/all/20261228145737.204161-1-atharva.a.vartak@gmail.com/
+
+ include/net/xfrm.h     | 23 +++++++++++++++++++++++
+ net/ipv4/ah4.c         | 25 ++++++++++++++++++++++++-
+ net/ipv4/esp4.c        | 34 +++++++++++++++++++++++++++++++++-
+ net/ipv6/ah6.c         | 25 ++++++++++++++++++++++++-
+ net/ipv6/esp6.c        | 34 +++++++++++++++++++++++++++++++++-
+ net/xfrm/xfrm_ipcomp.c | 14 ++++++++++++++
+ 6 files changed, 151 insertions(+), 4 deletions(-)
+
+diff --git a/include/net/xfrm.h b/include/net/xfrm.h
+index 70afdd76c39..b2588da2ae8 100644
+--- a/include/net/xfrm.h
++++ b/include/net/xfrm.h
+@@ -1845,6 +1845,29 @@ int xfrm_trans_queue(struct sk_buff *skb,
+ 		     int (*finish)(struct net *, struct sock *,
+ 				   struct sk_buff *));
+ int xfrm_output_resume(struct sock *sk, struct sk_buff *skb, int err);
++
++/* xfrm_output_resume() uses the netns and the device that the packet came from.
++ * Nothing else keeps them while async crypto has the packet: hold them before
++ * the request is submitted, and put them when the completion callback is done
++ * or if the request does not return -EINPROGRESS.
 + */
-+struct balloon_block {
-+	unsigned int nr_pages;
-+	DECLARE_BITMAP(ballooned, PAGES_IN_2M);
-+};
-+
-+/*
-+ * All balloon blocks, indexed by pfn / PAGES_IN_2M. Blocks are added by
-+ * balloon_up() only. The lock also protects the contents of the blocks and
-+ * num_pages_ballooned. Like the pages, the blocks outlive an unbind of the
-+ * device.
-+ */
-+static DEFINE_XARRAY_FLAGS(balloon_blocks, XA_FLAGS_LOCK_BH);
-+
- struct hv_dynmem_device {
- 	struct hv_device *dev;
- 	enum hv_dm_state state;
-@@ -507,7 +531,8 @@ struct hv_dynmem_device {
- 	struct completion config_event;
- 
- 	/*
--	 * Number of pages we have currently ballooned out.
-+	 * Number of pages we have currently ballooned out. Updated under
-+	 * the lock of balloon_blocks.
- 	 */
- 	unsigned int num_pages_ballooned;
- 	unsigned int num_pages_onlined;
-@@ -1187,24 +1212,174 @@ static void post_status(struct hv_dynmem_device *dm)
- 				VM_PKT_DATA_INBAND, 0);
- }
- 
--static void free_balloon_pages(struct hv_dynmem_device *dm,
--			       union dm_mem_page_range *range_array)
-+/* Account for pages that are about to be ballooned. */
-+static int balloon_block_get(struct hv_dynmem_device *dm, unsigned long pfn,
-+			     unsigned int nr_pages)
++static inline bool xfrm_output_crypto_hold(struct net *net,
++					   struct net_device *dev)
 +{
-+	unsigned long index = pfn / PAGES_IN_2M;
-+	gfp_t gfp = GFP_KERNEL | __GFP_NORETRY | __GFP_NOMEMALLOC | __GFP_NOWARN;
-+	struct balloon_block *block;
-+	int ret;
++	if (!maybe_get_net(net))
++		return false;
 +
-+	scoped_guard(spinlock_bh, &balloon_blocks.xa_lock) {
-+		block = xa_load(&balloon_blocks, index);
-+		if (block) {
-+			block->nr_pages += nr_pages;
-+			dm->num_pages_ballooned += nr_pages;
-+			return 0;
-+		}
-+	}
-+
-+	block = kzalloc_obj(*block, gfp);
-+	if (!block)
-+		return -ENOMEM;
-+
-+	block->nr_pages = nr_pages;
-+
-+	ret = xa_err(xa_store_bh(&balloon_blocks, index, block, gfp));
-+	if (ret) {
-+		kfree(block);
-+		return ret;
-+	}
-+
-+	scoped_guard(spinlock_bh, &balloon_blocks.xa_lock)
-+		dm->num_pages_ballooned += nr_pages;
-+
-+	return 0;
-+}
-+
-+/* Undo balloon_block_get() for pages that are about to be freed. */
-+static void balloon_block_put(struct hv_dynmem_device *dm, unsigned long index,
-+			      struct balloon_block *block, unsigned int nr_pages)
-+{
-+	lockdep_assert_held(&balloon_blocks.xa_lock);
-+
-+	dm->num_pages_ballooned -= nr_pages;
-+	block->nr_pages -= nr_pages;
-+	if (!block->nr_pages) {
-+		__xa_erase(&balloon_blocks, index);
-+		kfree(block);
-+	}
-+}
-+
-+static void free_offline_pages(unsigned long pfn, unsigned int nr_pages)
- {
--	int num_pages = range_array->finfo.page_cnt;
--	__u64 start_frame = range_array->finfo.start_page;
- 	struct page *pg;
--	int i;
- 
--	for (i = 0; i < num_pages; i++) {
--		pg = pfn_to_page(i + start_frame);
-+	for (; nr_pages; nr_pages--, pfn++) {
-+		pg = pfn_to_page(pfn);
- 		__ClearPageOffline(pg);
- 		__free_page(pg);
--		dm->num_pages_ballooned--;
- 		mod_node_page_state(page_pgdat(pg), NR_BALLOON_PAGES, -1);
- 		adjust_managed_page_count(pg, 1);
- 	}
- }
- 
-+/*
-+ * Free a range of pages returned by the host. Stops at the first page that
-+ * is not ballooned and returns false in that case.
-+ *
-+ * The struct page is not accessed before the page is known to be ballooned,
-+ * as the host may name a page that does not exist. The memmap of a ballooned
-+ * page cannot go away: the page holds a reference, which prevents its memory
-+ * block from being offlined.
-+ */
-+static bool free_balloon_pages(struct hv_dynmem_device *dm,
-+			       union dm_mem_page_range *range)
-+{
-+	unsigned int num_pages = range->finfo.page_cnt;
-+	__u64 pfn = range->finfo.start_page;
-+
-+	while (num_pages) {
-+		/* A 40-bit PFN divided by PAGES_IN_2M fits on 32-bit, too. */
-+		unsigned long index = div_u64(pfn, PAGES_IN_2M);
-+		unsigned int first = pfn % PAGES_IN_2M;
-+		unsigned int end = min_t(unsigned int, first + num_pages,
-+					 PAGES_IN_2M);
-+		struct balloon_block *block;
-+		unsigned int nr = 0;
-+
-+		scoped_guard(spinlock_bh, &balloon_blocks.xa_lock) {
-+			block = xa_load(&balloon_blocks, index);
-+			if (block)
-+				nr = find_next_zero_bit(block->ballooned, end,
-+							first) - first;
-+			if (nr) {
-+				bitmap_clear(block->ballooned, first, nr);
-+				balloon_block_put(dm, index, block, nr);
-+			}
-+		}
-+
-+		free_offline_pages(pfn, nr);
-+		pfn += nr;
-+		num_pages -= nr;
-+
-+		if (nr != end - first) {
-+			pr_warn_ratelimited("Unballoon request for PFN %llu, which is not ballooned\n",
-+					    pfn);
-+			return false;
-+		}
-+	}
-+
++	dev_hold(dev);
 +	return true;
 +}
 +
-+/*
-+ * Send a balloon response and, if that worked, mark its pages as ballooned.
-+ * This is done under the lock so that the host can return a page as soon as
-+ * it was told about it, but not earlier.
-+ */
-+static int send_balloon_response(struct hv_dynmem_device *dm,
-+				 struct dm_balloon_response *bl_resp)
++static inline void xfrm_output_crypto_put(struct net *net,
++					  struct net_device *dev)
 +{
-+	union dm_mem_page_range *range;
-+	struct balloon_block *block;
-+	unsigned long pfn;
-+	int ret;
-+	int i;
-+
-+	guard(spinlock_bh)(&balloon_blocks.xa_lock);
-+
-+	ret = vmbus_sendpacket(dm->dev->channel, bl_resp, bl_resp->hdr.size,
-+			       (unsigned long)NULL, VM_PKT_DATA_INBAND, 0);
-+	if (ret)
-+		return ret;
-+
-+	for (i = 0; i < bl_resp->range_count; i++) {
-+		range = &bl_resp->range_array[i];
-+		pfn = range->finfo.start_page;
-+		block = xa_load(&balloon_blocks, pfn / PAGES_IN_2M);
-+		bitmap_set(block->ballooned, pfn % PAGES_IN_2M,
-+			   range->finfo.page_cnt);
-+	}
-+
-+	return 0;
++	dev_put(dev);
++	put_net(net);
 +}
 +
-+/* Free the pages of a balloon response that could not be sent. */
-+static void cancel_balloon_response(struct hv_dynmem_device *dm,
-+				    struct dm_balloon_response *bl_resp)
-+{
-+	union dm_mem_page_range *range;
-+	struct balloon_block *block;
-+	unsigned long index, pfn;
-+	int i;
-+
-+	for (i = 0; i < bl_resp->range_count; i++) {
-+		range = &bl_resp->range_array[i];
-+		pfn = range->finfo.start_page;
-+		index = pfn / PAGES_IN_2M;
-+
-+		scoped_guard(spinlock_bh, &balloon_blocks.xa_lock) {
-+			block = xa_load(&balloon_blocks, index);
-+			balloon_block_put(dm, index, block,
-+					  range->finfo.page_cnt);
-+		}
-+
-+		free_offline_pages(pfn, range->finfo.page_cnt);
-+	}
+ int xfrm_output(struct sock *sk, struct sk_buff *skb);
+ int xfrm4_tunnel_check_size(struct sk_buff *skb);
+ #if IS_ENABLED(CONFIG_IPV6)
+diff --git a/net/ipv4/ah4.c b/net/ipv4/ah4.c
+index cc696fd3615..c6489ea764f 100644
+--- a/net/ipv4/ah4.c
++++ b/net/ipv4/ah4.c
+@@ -120,6 +120,8 @@ static void ah_output_done(void *data, int err)
+ 	struct iphdr *iph;
+ 	struct sk_buff *skb = data;
+ 	struct xfrm_state *x = skb_dst(skb)->xfrm;
++	struct net_device *dev = skb->dev;
++	struct net *net = xs_net(x);
+ 	struct ah_data *ahp = x->data;
+ 	struct iphdr *top_iph = ip_hdr(skb);
+ 	struct ip_auth_hdr *ah = ip_auth_hdr(skb);
+@@ -144,6 +146,27 @@ static void ah_output_done(void *data, int err)
+ 
+ 	kfree(AH_SKB_CB(skb)->tmp);
+ 	xfrm_output_resume(skb_to_full_sk(skb), skb, err);
++	xfrm_output_crypto_put(net, dev);
 +}
 +
- static unsigned int alloc_balloon_pages(struct hv_dynmem_device *dm,
- 					unsigned int num_pages,
- 					struct dm_balloon_response *bl_resp,
-@@ -1229,7 +1404,11 @@ static unsigned int alloc_balloon_pages(struct hv_dynmem_device *dm,
- 		if (!pg)
- 			return i * alloc_unit;
- 
--		dm->num_pages_ballooned += alloc_unit;
-+		if (balloon_block_get(dm, page_to_pfn(pg), alloc_unit)) {
-+			__free_pages(pg, get_order(alloc_unit << PAGE_SHIFT));
-+			return i * alloc_unit;
-+		}
++static int ah_output_digest(struct xfrm_state *x, struct sk_buff *skb,
++			    struct ahash_request *req)
++{
++	struct net_device *dev = skb->dev;
++	struct net *net = xs_net(x);
++	int err;
 +
- 		mod_node_page_state(page_pgdat(pg), NR_BALLOON_PAGES, alloc_unit);
++	if (!ahash_is_async(crypto_ahash_reqtfm(req)))
++		return crypto_ahash_digest(req);
++
++	if (!xfrm_output_crypto_hold(net, dev))
++		return -ENETDOWN;
++
++	err = crypto_ahash_digest(req);
++	if (err != -EINPROGRESS)
++		xfrm_output_crypto_put(net, dev);
++
++	return err;
+ }
  
- 		/*
-@@ -1264,7 +1443,6 @@ static void balloon_up(struct work_struct *dummy)
- 	int alloc_unit;
- 	int ret;
- 	bool done = false;
--	int i;
- 	long avail_pages;
- 	unsigned long floor;
+ static int ah_output(struct xfrm_state *x, struct sk_buff *skb)
+@@ -238,7 +261,7 @@ static int ah_output(struct xfrm_state *x, struct sk_buff *skb)
  
-@@ -1319,11 +1497,7 @@ static void balloon_up(struct work_struct *dummy)
+ 	AH_SKB_CB(skb)->tmp = iph;
  
- 		do {
- 			bl_resp->hdr.trans_id = atomic_inc_return(&trans_id);
--			ret = vmbus_sendpacket(dm_device.dev->channel,
--						bl_resp,
--						bl_resp->hdr.size,
--						(unsigned long)NULL,
--						VM_PKT_DATA_INBAND, 0);
-+			ret = send_balloon_response(&dm_device, bl_resp);
+-	err = crypto_ahash_digest(req);
++	err = ah_output_digest(x, skb, req);
+ 	if (err) {
+ 		if (err == -EINPROGRESS)
+ 			goto out;
+diff --git a/net/ipv4/esp4.c b/net/ipv4/esp4.c
+index 1bb7c4b24cc..e00b516904a 100644
+--- a/net/ipv4/esp4.c
++++ b/net/ipv4/esp4.c
+@@ -211,8 +211,10 @@ static void esp_output_done(void *data, int err)
+ {
+ 	struct sk_buff *skb = data;
+ 	struct xfrm_offload *xo = xfrm_offload(skb);
++	struct net_device *dev = skb->dev;
+ 	void *tmp;
+ 	struct xfrm_state *x;
++	struct net *net;
  
- 			if (ret == -EAGAIN)
- 				msleep(20);
-@@ -1336,9 +1510,7 @@ static void balloon_up(struct work_struct *dummy)
- 			 */
- 			pr_err("Balloon response failed\n");
- 
--			for (i = 0; i < bl_resp->range_count; i++)
--				free_balloon_pages(&dm_device,
--						   &bl_resp->range_array[i]);
-+			cancel_balloon_response(&dm_device, bl_resp);
- 
- 			done = true;
+ 	if (xo && (xo->flags & XFRM_DEV_RESUME)) {
+ 		struct sec_path *sp = skb_sec_path(skb);
+@@ -237,6 +239,8 @@ static void esp_output_done(void *data, int err)
+ 		secpath_reset(skb);
+ 		xfrm_dev_resume(skb);
+ 	} else {
++		net = xs_net(x);
++
+ 		if (!err &&
+ 		    x->encap && x->encap->encap_type == TCP_ENCAP_ESPINTCP) {
+ 			err = esp_output_tail_tcp(x, skb);
+@@ -245,6 +249,8 @@ static void esp_output_done(void *data, int err)
+ 		} else {
+ 			xfrm_output_resume(skb_to_full_sk(skb), skb, err);
  		}
-@@ -1373,7 +1545,8 @@ static void balloon_down(struct hv_dynmem_device *dm,
++
++		xfrm_output_crypto_put(net, dev);
  	}
+ }
  
- 	for (i = 0; i < range_count; i++) {
--		free_balloon_pages(dm, &range_array[i]);
-+		if (!free_balloon_pages(dm, &range_array[i]))
-+			dm->unballoon_failed = true;
- 		complete(&dm_device.config_event);
+@@ -501,6 +507,32 @@ int esp_output_head(struct xfrm_state *x, struct sk_buff *skb, struct esp_info *
+ }
+ EXPORT_SYMBOL_GPL(esp_output_head);
+ 
++static int esp_output_encrypt(struct xfrm_state *x, struct sk_buff *skb,
++			      struct aead_request *req)
++{
++	struct crypto_aead *aead = crypto_aead_reqtfm(req);
++	struct xfrm_offload *xo = xfrm_offload(skb);
++	struct net_device *dev = skb->dev;
++	struct net *net = xs_net(x);
++	int err;
++
++	/* esp_output_done() passes these packets to xfrm_dev_resume() */
++	if (xo && (xo->flags & XFRM_DEV_RESUME))
++		return crypto_aead_encrypt(req);
++
++	if (!crypto_tfm_is_async(crypto_aead_tfm(aead)))
++		return crypto_aead_encrypt(req);
++
++	if (!xfrm_output_crypto_hold(net, dev))
++		return -ENETDOWN;
++
++	err = crypto_aead_encrypt(req);
++	if (err != -EINPROGRESS)
++		xfrm_output_crypto_put(net, dev);
++
++	return err;
++}
++
+ int esp_output_tail(struct xfrm_state *x, struct sk_buff *skb, struct esp_info *esp)
+ {
+ 	u8 *iv;
+@@ -597,7 +629,7 @@ int esp_output_tail(struct xfrm_state *x, struct sk_buff *skb, struct esp_info *
+ 	       min(ivlen, 8));
+ 
+ 	ESP_SKB_CB(skb)->tmp = tmp;
+-	err = crypto_aead_encrypt(req);
++	err = esp_output_encrypt(x, skb, req);
+ 
+ 	switch (err) {
+ 	case -EINPROGRESS:
+diff --git a/net/ipv6/ah6.c b/net/ipv6/ah6.c
+index 264a4e9456e..d9494b27c61 100644
+--- a/net/ipv6/ah6.c
++++ b/net/ipv6/ah6.c
+@@ -320,6 +320,8 @@ static void ah6_output_done(void *data, int err)
+ 	u8 *icv;
+ 	struct sk_buff *skb = data;
+ 	struct xfrm_state *x = skb_dst(skb)->xfrm;
++	struct net_device *dev = skb->dev;
++	struct net *net = xs_net(x);
+ 	struct ah_data *ahp = x->data;
+ 	struct ipv6hdr *top_iph = ipv6_hdr(skb);
+ 	struct ip_auth_hdr *ah = ip_auth_hdr(skb);
+@@ -345,6 +347,27 @@ static void ah6_output_done(void *data, int err)
+ 
+ 	kfree(AH_SKB_CB(skb)->tmp);
+ 	xfrm_output_resume(skb_to_full_sk(skb), skb, err);
++	xfrm_output_crypto_put(net, dev);
++}
++
++static int ah6_output_digest(struct xfrm_state *x, struct sk_buff *skb,
++			     struct ahash_request *req)
++{
++	struct net_device *dev = skb->dev;
++	struct net *net = xs_net(x);
++	int err;
++
++	if (!ahash_is_async(crypto_ahash_reqtfm(req)))
++		return crypto_ahash_digest(req);
++
++	if (!xfrm_output_crypto_hold(net, dev))
++		return -ENETDOWN;
++
++	err = crypto_ahash_digest(req);
++	if (err != -EINPROGRESS)
++		xfrm_output_crypto_put(net, dev);
++
++	return err;
+ }
+ 
+ static int ah6_output(struct xfrm_state *x, struct sk_buff *skb)
+@@ -451,7 +474,7 @@ static int ah6_output(struct xfrm_state *x, struct sk_buff *skb)
+ 
+ 	AH_SKB_CB(skb)->tmp = iph_base;
+ 
+-	err = crypto_ahash_digest(req);
++	err = ah6_output_digest(x, skb, req);
+ 	if (err) {
+ 		if (err == -EINPROGRESS)
+ 			goto out;
+diff --git a/net/ipv6/esp6.c b/net/ipv6/esp6.c
+index ced910d44b4..ed896b8d920 100644
+--- a/net/ipv6/esp6.c
++++ b/net/ipv6/esp6.c
+@@ -246,8 +246,10 @@ static void esp_output_done(void *data, int err)
+ {
+ 	struct sk_buff *skb = data;
+ 	struct xfrm_offload *xo = xfrm_offload(skb);
++	struct net_device *dev = skb->dev;
+ 	void *tmp;
+ 	struct xfrm_state *x;
++	struct net *net;
+ 
+ 	if (xo && (xo->flags & XFRM_DEV_RESUME)) {
+ 		struct sec_path *sp = skb_sec_path(skb);
+@@ -274,6 +276,8 @@ static void esp_output_done(void *data, int err)
+ 		secpath_reset(skb);
+ 		xfrm_dev_resume(skb);
+ 	} else {
++		net = xs_net(x);
++
+ 		if (!err &&
+ 		    x->encap && x->encap->encap_type == TCP_ENCAP_ESPINTCP) {
+ 			err = esp_output_tail_tcp(x, skb);
+@@ -282,6 +286,8 @@ static void esp_output_done(void *data, int err)
+ 		} else {
+ 			xfrm_output_resume(skb_to_full_sk(skb), skb, err);
+ 		}
++
++		xfrm_output_crypto_put(net, dev);
  	}
+ }
  
+@@ -533,6 +539,32 @@ int esp6_output_head(struct xfrm_state *x, struct sk_buff *skb, struct esp_info
+ }
+ EXPORT_SYMBOL_GPL(esp6_output_head);
+ 
++static int esp_output_encrypt(struct xfrm_state *x, struct sk_buff *skb,
++			      struct aead_request *req)
++{
++	struct crypto_aead *aead = crypto_aead_reqtfm(req);
++	struct xfrm_offload *xo = xfrm_offload(skb);
++	struct net_device *dev = skb->dev;
++	struct net *net = xs_net(x);
++	int err;
++
++	/* esp_output_done() passes these packets to xfrm_dev_resume() */
++	if (xo && (xo->flags & XFRM_DEV_RESUME))
++		return crypto_aead_encrypt(req);
++
++	if (!crypto_tfm_is_async(crypto_aead_tfm(aead)))
++		return crypto_aead_encrypt(req);
++
++	if (!xfrm_output_crypto_hold(net, dev))
++		return -ENETDOWN;
++
++	err = crypto_aead_encrypt(req);
++	if (err != -EINPROGRESS)
++		xfrm_output_crypto_put(net, dev);
++
++	return err;
++}
++
+ int esp6_output_tail(struct xfrm_state *x, struct sk_buff *skb, struct esp_info *esp)
+ {
+ 	u8 *iv;
+@@ -629,7 +661,7 @@ int esp6_output_tail(struct xfrm_state *x, struct sk_buff *skb, struct esp_info
+ 	       min(ivlen, 8));
+ 
+ 	ESP_SKB_CB(skb)->tmp = tmp;
+-	err = crypto_aead_encrypt(req);
++	err = esp_output_encrypt(x, skb, req);
+ 
+ 	switch (err) {
+ 	case -EINPROGRESS:
+diff --git a/net/xfrm/xfrm_ipcomp.c b/net/xfrm/xfrm_ipcomp.c
+index c2cc88c8c36..71d5636854f 100644
+--- a/net/xfrm/xfrm_ipcomp.c
++++ b/net/xfrm/xfrm_ipcomp.c
+@@ -264,19 +264,26 @@ static void ipcomp_output_done(void *data, int err)
+ {
+ 	struct ipcomp_req_extra *extra;
+ 	struct sk_buff *skb = data;
++	struct net_device *dev = skb->dev;
+ 	struct acomp_req *req;
++	struct net *net;
+ 
+ 	req = ipcomp_cb(skb)->req;
+ 	extra = acomp_request_extra(req);
++	net = xs_net(extra->x);
+ 
+ 	xfrm_output_resume(skb_to_full_sk(skb), skb,
+ 			   ipcomp_output_done2(extra->x, skb, err));
++	xfrm_output_crypto_put(net, dev);
+ }
+ 
+ static int ipcomp_compress(struct xfrm_state *x, struct sk_buff *skb)
+ {
+ 	struct ip_comp_hdr *ipch __maybe_unused;
++	struct net_device *dev = skb->dev;
++	struct net *net = xs_net(x);
+ 	struct acomp_req *req;
++	bool async;
+ 	int err;
+ 
+ 	req = ipcomp_setup_req(x, skb, sizeof(*ipch),
+@@ -286,9 +293,16 @@ static int ipcomp_compress(struct xfrm_state *x, struct sk_buff *skb)
+ 		goto out;
+ 
+ 	acomp_request_set_callback(req, 0, ipcomp_output_done, skb);
++
++	async = acomp_is_async(crypto_acomp_reqtfm(req));
++	if (async && !xfrm_output_crypto_hold(net, dev))
++		return ipcomp_post_acomp(skb, -ENETDOWN, 0);
++
+ 	err = crypto_acomp_compress(req);
+ 	if (err == -EINPROGRESS)
+ 		return err;
++	if (async)
++		xfrm_output_crypto_put(net, dev);
+ 
+ out:
+ 	return ipcomp_output_done2(x, skb, err);
 -- 
-2.47.3
+2.43.0
 
