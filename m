@@ -1,87 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798762659;
-	b=lLYYj9L/JdgMjCNNiTda2dzfYq14JRmLHgGpEXoQJQeYoANHUWseV3fTBG7iEkTkGWIG
-	 iGonevCKyPnHG5pV3nBxSaKGgoocZRa5A730/XzQQfhAtcA0PqGIMyWBjJXtOXMKP/XGw
-	 PS9D2tlqWi3o8LLcaCaeW+jK03v4sPWx5uSyDbIHZ96K1l0zqawEVPDtcpvfnbIl0hvAC
-	 WmNGdmCOlko/DwrACPX/RgsdpS+3EfoHhUiLXVhK47P1CcnT/Nkei8c6x/BTOgmnImWLJ
-	 t2KgsiGAlBdy0Dvo5GNfmqE5scWumOMndPMDGbG8b9GECem4/haosN7hUwQ4vuGedvQ==
+	t=1798762679;
+	b=oMN3QsUL4OtxmWlwVHmseoTRb1jVbTLICv1N73mcYH+1Wsd7BMV2hcRhK/YYlYxoYOUS
+	 CRwNag1+rDReYieyc4I4D19YiwkpcX0OpgBc5XU+M5XDQOoPfkDa1L4eMZRiS6XfNbAAV
+	 4skgCfHP6p57R67y4wc8DTAp9qQFUcYNQwMEt7qlHgISE1xHpr9niYkSNsz1V/1Yb+we4
+	 b9nU/aLBpX4gQEEMwwYTmYayEaRygEOChk25D0IlAUuOI4LlGYU/hElbEK+icGhS8N0zs
+	 PYWrZoPPBMxU2TGGkh8Ygl/d/Av9ifgS+nT2rpcWs6AvqiZwvxpjT9LgzHttQHZwaTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798762659;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798762679;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=wrP2E3z0hTAU7vswF7rFe1t0eTB3PNos8mTyb5Haiig=;
-	b=2/QI0g6oP4Kx/yKej89YHwSJR4PskF3chix51R9ygW8YAa3Iq0vV8dVvr8n6XzTXwkto
-	 mi1z5wi11Id6tHrOVZb75GAtiKiabuXFhAKvf2wHKztQIK1uokJUydHt9XsclP825v27q
-	 gDb8Abc4K8Gy5cDs4FyyA0f7U7+NbwoSLsKypv/RUf9GtZ/VmXkNxwBXjpcSJbeH1MG4n
-	 5qacN8MdtX7PkziYOa7wl8m9gXq/IFYVReficFBMFnCtBCvUTA/JB0G8j9z9JiCpsXzZL
-	 PTyvLH1pIhMZyG18iK+tmvnHt3n/5exARW2NbkAOqjtj9NFaFtVBCWg3XHxBbn7liIg==
+	bh=yC1853tRRIXMJGYx3MXsYiizZ2B51xNJTAQrIqwqzDA=;
+	b=OsE2eaaFuejlxvjZUqNcUMHvkMOVzYMxApDTr+YxNpKcOh2T8nQSz9SmKLYmyg94CxsB
+	 8R6r0XFxTovToi3I6TRYlCggkHwQeaKzGSBJf0vNBR2eP049ukBgFBIbOdxuCc/E9T+B2
+	 3QMlIKOWjXzOk4TKy6DBtpWU6D3cw6YzOdxGgEPIwysXZW7tJmYzbl8ZezPX0b/ljkr4o
+	 Fp76xGEMBR+0Wxo+/XcQER+7kylsxfEvlmg090o7QhOVsPL3CeJ5SUzJtwaEVAPjK/LAG
+	 4Pfb9TnTw5j0xnA8WPNePBo+QOK7dPR9kXD9lIEIgpHreR6tE9vy/YFhhdmmyHsj7Fw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j7dlv9i7;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zI41BuEq;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2631F606A683
-	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 00:17:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2631F606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E3EA606A683
+	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 00:17:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E3EA606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j7dlv9i7
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bf48982fa0so6654645e9.0
-        for <stable@vger.kernel.org>; Thu, 31 Dec 2026 16:17:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zI41BuEq
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bf4c2d96e1so2336995e9.3
+        for <stable@vger.kernel.org>; Thu, 31 Dec 2026 16:17:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798762657; x=1799367457; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798762677; x=1799367477; darn=vger.kernel.org;
         h=cc:to:message-id:content-transfer-encoding:content-type
          :mime-version:subject:date:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=wrP2E3z0hTAU7vswF7rFe1t0eTB3PNos8mTyb5Haiig=;
-        b=j7dlv9i7JdVXZUhZTk37UfZUWRTtp1uheeEa8OwQaHlDbMWviqpLX2cBJ7ayzVV7mj
-         iq9EqrjTqOFWzUT4HN2roO1sluqjQeqJpNcwQ/vI0eo9Nz7/DOmh10j0Dyh2XdnBU3Cj
-         VjhNoHzbbklJ3aYgh/S8W3EvcInWnfHTIiDqPk+tbKsEAP5vy0QEEGC/Fph2/StJBcHF
-         FLVdF37EBVVGO58wZLuMoTPSKdxInLzDE8YXbS83s+MicfmHOtwoM1sGuomLzN0FdsCZ
-         2GaL2y+JWboyS4Y7nwF0cgjdVlPQx9AlH9uqZ0MF6/K/HSnzu4gqVdJ35dUUQgquxu7I
-         Kupw==
+        bh=yC1853tRRIXMJGYx3MXsYiizZ2B51xNJTAQrIqwqzDA=;
+        b=zI41BuEqr57awQJzxQPwL65Iw4s1hm1sviTLOFizfNE4Ao3x7J2WFCrYaaJMu9fYPE
+         wdg/CRtQW6lEkvGIIULAPy2mUG5ShC2lVMQ7Vi+uVCh22nwBMeX/Zxwh5uJE1S4sCSl6
+         2b7HMKAB2qoxghFeAuFr1rnmmUCfQsP9D8bbHlpeeHorpT2/r+cmA7RSMxAFjyF5+Rq7
+         Q+Aotl0AXzvCzVe2jTBZh8uQ1ynW/ztXVknP2FEDAMFEwXv0ASIAtJ9bMqfZeFYSTDNB
+         4zb/9KKykFaz/OL6zD3FUx6ebrcjXOGZkHUDBHKmWwFJcTUyJGw67N1CJy7nTzkmP+yd
+         AXjg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798762657; x=1799367457;
+        d=1e100.net; s=20260707; t=1798762677; x=1799367477;
         h=cc:to:message-id:content-transfer-encoding:content-type
          :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=wrP2E3z0hTAU7vswF7rFe1t0eTB3PNos8mTyb5Haiig=;
-        b=Dp8+faeM9yMccRIVnyGsdGv27M3yA6+m0biQUZT7dc99zU/aKWs+Tm2pYbPBuL1CvL
-         pqliMIXSQ1s/CzP4BgaNGfL0UEBIxy5Ohu2PcR6v6jJDbiYQ4kPvwIvFWQQ6SI8xCbFF
-         RPZmZ7t9WDkSMMiEmuIOVkic0mjrlCPfxf5DmTQQbvTxbfQkXtVjNVmCwmZ4DoPI1mh7
-         NHX4XGSI9GPi8TpA1naeHyqC+DlxiCnkXm7ZYTR38bnx3lqPJqfO3IHASyIoTkbuh+wk
-         PX7jYiaB11iQKTvJwpqGh3S4xt/llyba9uP7OKnxVcJSnUMdFzgrZ6BDP7ehbMuMbHXa
-         MPCg==
-X-Forwarded-Encrypted: i=1; AL+hErExJs1hiPfYHbb9Uazc7nn42MzCTvQIUn+8t8yVPQpXPKt+5NMXT5lB+KcwMmTgWhaKEyV07qQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFY3Dl7arpnL7NayzOeTI7gGKebBf+pb50+zN/OLBVloW1FT5z9
-	81p0JX0fl3qI2NHQ9cWsSgIMbkOZ0arL/uR5uxwqWWx5Js3VVfx1i3YO
-X-Gm-Gg: AZFdTZdsDzC6o1+vCDNBJnwCjUqibcFZ6NCr1bNBhGN2GlWgSKPiuHYkUlQZ02rmPeZ
-	1dP+OZY0EvFVMNnjgIvDW/TE3yjpzbx/ke1MDGGqNzcXD6mIzbrstvZGTm1pVzkIWRdBLxPIy6y
-	wGjUQFKOWEXR3H0lsNkwojjTZeKYyXl4ZM6jI4SsIY6W2OnYyere5Txw2k3vVV1QsZggKu5Yn6g
-	gr0sKTWAXdGwbN1ixCYel/hdbJN78XVvo9JGbhmmF0Kzp7kCRMcZN7CTp3Wt6C1ZYNM4yRhWTqQ
-	y27BxyRffNWJq8L6fXyw5VY4LppCV+s2I3Shbek/rzZKIpSrtReT0CJK0rntDfqiVZYjzdFWOii
-	gfLLAQx5oEjxaGoAhuSq6Z6nTkCrkEqZ76l7S0yhS5jV5q2vwK93SddpqhIbTABKUn7i3iQApFF
-	hoyImCJLFSLLhovmOu0qKBYqSQ16qbu3XOaoa3p4Qdfjhsvd+lPBWMt47/myPpJxldYc8Tt4AVZ
-	yOwXqCrhTibQ2ReXFkeTStj0yMKhYC8rZYbImpRSd7T1Dj1qB2Kgmj5RTtAA0/f5vyEwjbR8xhu
-	hiVf1EeajMNCv+ZkP4jEygnqSK6c8//OCLJuDpw1ehNcrfJaeb3tzGVOoQ==
-X-Received: by 2002:a05:600d:f:b0:4bd:d5cd:bebc with SMTP id 5b1f17b1804b1-4bdd5cdbed0mr344256825e9.14.1798762657484;
-        Thu, 31 Dec 2026 16:17:37 -0800 (PST)
+        bh=yC1853tRRIXMJGYx3MXsYiizZ2B51xNJTAQrIqwqzDA=;
+        b=ZzrwGZ93yYPc3mM5oPWfT0u1urPQaCr7DyNkPvp877Q6PHeBuzUh4Yu6EVDUan2Guk
+         NQtxrSg8MZjoydZ76/6+VXPKExdCtrYme6o4hdy24B6SRr/4h7SR6zKwxNd+ebMixoM3
+         lz5mb/GxCSEl2QLLyG1QI4a4IYs+F/s7O1Q1tuB+yVDqQuBDIRaECqJlqE95cDG3bC80
+         jcIopeNamO04SDl8i8/G32tv8OM5PYWj5fcWrA75p7u60qBJ+Uf1Px0Po3l1xm7WyMtH
+         5yoALP97FcgdWtRuCRY+UZ7cUS8ZrRtRtgd3XU6OB7aTSGHNmV93/5iK/o/fb74EcCTB
+         ceQA==
+X-Forwarded-Encrypted: i=1; AL+hErEkmkqLXYGvsfCqR2D8NxvbKtRv6gg+bPevhopNlyvMJHYyHbrfWpXf07zjp9gWGJ0hbkOLFjQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFgC+IfrUJEGS4kHmaSeygunz313iPC2Li8IILk7/xd1tiQmlh4
+	QDSdDFvQXb93kAT0Q7tKwux+DHYPRVQZvzIvey4u6hA9jwUepysVnpDe
+X-Gm-Gg: AZFdTZctrFMl8IpsdMos08v/GEzXjWzUoPppUoH8nmvrJsdX/3wPFUKqvZmIjuAYZnu
+	t8cni+hZ2qM72GVDMswugzPnxL9lLpV9zb551o8ruJtZCTklZOSB+rXSyoH86ifleUP22AOdBbG
+	oZ5/PlwuBkIH5l6a02oyg8CP3N0BVq7EkZn9d2l7tNexrYrqumLv00u2bojnzB3toHJUr310BLN
+	Rm/PRCPD0K+l9Pb04UzXd7kGw4oazTIWHEwt5F9ckaLwwYJFOaCO+MQgs67vq/Ybnk+toXY0tKW
+	VK9g2UldtD5VFBfPKgtEYuDWclFrS1Xph5p/KeF6Z66HtjK5KpuD0D5ggurl8dk3IEHQudIWL5x
+	i2i5z7IaH79bLMwz7brNt7ryPuiEbk3h9wZfM9ulSKy43M8nDB4ijzfxrG7aS7YJCWxo8IX7QlQ
+	GgJJtlD585LxCJ/7dmGIm1M5OUWDj9JQ9AyWdOjAvkkFw9WJ61ENrmooC55I28b05zfifKi/Fqx
+	qJgbX8Jo6nHzwQuSjT93+WvoeqUTn0LAaX9mFKRLGbRySJyw+bznLOAhv9/zeL15LkmoRC6wpj/
+	YtLQqThfzDZWCsS5p2BrR1lshi7+6KT9H+krBg/RE5NZWbS51u/Zq/0ngA==
+X-Received: by 2002:a05:600c:8b6e:b0:4bf:47a0:a121 with SMTP id 5b1f17b1804b1-4bf47a0a3e0mr64151115e9.26.1798762677550;
+        Thu, 31 Dec 2026 16:17:57 -0800 (PST)
 Received: from [192.168.0.13] ([24.133.120.15])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda363559csm615434995e9.0.2026.12.31.16.17.36
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf4456d0c0sm151397605e9.13.2026.12.31.16.17.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 16:17:37 -0800 (PST)
+        Thu, 31 Dec 2026 16:17:57 -0800 (PST)
 From: =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
-Date: Fri, 01 Jan 2027 03:17:31 +0300
-Subject: [PATCH] misc: vmw_vmci: check the queue index used for the copy
+Date: Fri, 01 Jan 2027 03:17:51 +0300
+Subject: [PATCH] usb: chipidea: udc: check the endpoint number of
+ ENDPOINT_HALT requests
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -93,82 +94,78 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20270101-vmci-qp-reread-index-v1-1-96500ff40545@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMSwrCQBBF0a2EGluQrkCIbkUc9OdFS7CN1RoCI
- XtPq8MzuHelAlMUOjUrGWYt+swV7tBQvPl8BWuqJmmld9K1PD+i8mtig8En1pywsKQ+DF0Qd/Q
- D1XQyjLr8tufL3+UT7ojv74u2bQdkQt0oeAAAAA==
-X-Change-ID: 20261230-vmci-qp-reread-index-2d6b83b219a8
-To: Bryan Tan <bryan-bt.tan@broadcom.com>, 
- Vishnu Dasa <vishnu.dasa@broadcom.com>, 
+Message-Id: <20270101-chipidea-windex-ep-v1-1-a5f7c1229bcd@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMyw6CMBBG4Vchs3YSGEdMfBXjAtsfGBa1aeWSE
+ N7dqstvcc5OGcmQ6VbtlLBYtlcoaE4VubELA9h8MUktbSPnmt1o0Tw6Xi14bIzIclUV7VUv2lI
+ JY0Jv2296f/yd5+cE9/6e6Dg+Jrpuh3YAAAA=
+X-Change-ID: 20261230-chipidea-windex-ep-274424f44546
+To: Xu Yang <xu.yang_2@nxp.com>, Peter Chen <peter.chen@kernel.org>, 
  Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
- Arnd Bergmann <arnd@arndb.de>, linux-kernel@vger.kernel.org, 
+Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, 
  stable@vger.kernel.org, 
  =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798762656; l=2594;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798762676; l=2318;
  i=sariorkunemin@gmail.com; s=20261103; h=from:subject:message-id;
- bh=cwvUQ2ORV7M5RwaMN9REysEYjAZpZJUX/v7i4El7QdQ=;
- b=5C9m7CubnmmGN8upc1OH0YwG4OBt1cASXGgO2PbkmY/KuNE4uRu8XuQX4bV7CdOSTQ3Newuca
- rEOoj6TWGA3COw2mGWGZtNWHjNdLczTF45XLrptUIWqblCjHM/5EkY0
+ bh=RiB33/GA3fKZRAs1ms1rXQpy9ImKnAy/cXJ4id482mg=;
+ b=4nNnO4H5tsI+jutWmj4Lskp0NmNItP2Ezi+SmmBszHtUxinaD0TBNHEnY5YlzRNt4rS58qbwN
+ HtKawckOvnrBwioEZzwyfKkWgvkJ2qEQsMKxlyOapX3HpK/7qBwppe9
 X-Developer-Key: i=sariorkunemin@gmail.com; a=ed25519;
  pk=MJ3Y3somkGDQVAXOSR189QAqWOcfzYCRkL1cSQgJXnE=
 
-qp_enqueue_locked() and qp_dequeue_locked() check the producer tail and
-consumer head through vmci_q_header_free_space(), which only returns a
-byte count, and then read the same fields from the queue header again
-to locate the copy. The header pages are shared with the other end of
-the queue pair; on a host they are guest memory mapped by
-qp_host_map_queues(). A guest that changes the index between the two
-reads makes qp_memcpy_to_queue_iter() or qp_memcpy_from_queue_iter()
-compute a page index past the end of the queue's page array and kmap
-whatever pointer is found there.
+The SET_FEATURE and CLEAR_FEATURE(ENDPOINT_HALT) handlers in
+isr_setup_packet_handler() take the endpoint number from wIndex and,
+for IN endpoints, add hw_ep_max / 2 to index ci_hw_ep[]. Only the first
+hw_ep_max entries are set up by init_eps(); the rest of the ENDPT_MAX
+array stays zeroed. On a controller with fewer than 16 endpoints per
+direction, a CLEAR_FEATURE for an IN endpoint number of hw_ep_max / 2 or
+above makes usb_ep_clear_halt() dereference a NULL ep->ops, so a USB
+host can crash the gadget with a single control request. An OUT
+endpoint number in that range selects an IN endpoint instead.
 
-Check the index that is actually used.
+Ignore requests for endpoint numbers the controller does not have, so
+that they are stalled like other invalid requests.
 
-Fixes: 06164d2b72aa ("VMCI: queue pairs implementation.")
+Fixes: 4c5212b76889 ("USB: gadget: Fix bug in endpoint feature request processing in ci13xxx_udc")
 Cc: stable@vger.kernel.org
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Orkun Emin Sarı <sariorkunemin@gmail.com>
 ---
-Only the host side is exposed, where the queue headers live in guest
-memory; on the guest side the hypervisor owns them. Based on current
-mainline (f69035c81d). No reproducer was run. Build-tested with
-LLVM=1 W=1 and VMWARE_VMCI=m.
+Same class as the dwc2 ep_from_windex fix. Affects controllers whose
+DCCPARAMS.DEN is below 16 (for example 8 endpoints per direction on
+i.MX6-class OTG cores). Based on current mainline (f69035c81d). No
+reproducer was run and I have no such hardware. Build-tested with
+LLVM=1 W=1 and USB_CHIPIDEA=m, USB_CHIPIDEA_UDC=y.
 ---
- drivers/misc/vmw_vmci/vmci_queue_pair.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ drivers/usb/chipidea/udc.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/drivers/misc/vmw_vmci/vmci_queue_pair.c b/drivers/misc/vmw_vmci/vmci_queue_pair.c
-index f90d99b141..91296c1319 100644
---- a/drivers/misc/vmw_vmci/vmci_queue_pair.c
-+++ b/drivers/misc/vmw_vmci/vmci_queue_pair.c
-@@ -2575,7 +2575,10 @@ static ssize_t qp_enqueue_locked(struct vmci_queue *produce_q,
- 		return (ssize_t) free_space;
+diff --git a/drivers/usb/chipidea/udc.c b/drivers/usb/chipidea/udc.c
+index c5f553a28d..10299097b5 100644
+--- a/drivers/usb/chipidea/udc.c
++++ b/drivers/usb/chipidea/udc.c
+@@ -1380,6 +1380,8 @@ __acquires(ci->lock)
+ 			num  = le16_to_cpu(req.wIndex);
+ 			dir = (num & USB_ENDPOINT_DIR_MASK) ? TX : RX;
+ 			num &= USB_ENDPOINT_NUMBER_MASK;
++			if (num >= ci->hw_ep_max / 2)
++				break;
+ 			if (dir == TX)
+ 				num += ci->hw_ep_max / 2;
+ 			if (!ci->ci_hw_ep[num].wedge) {
+@@ -1432,6 +1434,8 @@ __acquires(ci->lock)
+ 			num  = le16_to_cpu(req.wIndex);
+ 			dir = (num & USB_ENDPOINT_DIR_MASK) ? TX : RX;
+ 			num &= USB_ENDPOINT_NUMBER_MASK;
++			if (num >= ci->hw_ep_max / 2)
++				break;
+ 			if (dir == TX)
+ 				num += ci->hw_ep_max / 2;
  
- 	written = (size_t) (free_space > buf_size ? buf_size : free_space);
-+	/* The header is shared with the peer, so check what we use. */
- 	tail = vmci_q_header_producer_tail(produce_q->q_header);
-+	if (unlikely(tail >= produce_q_size))
-+		return VMCI_ERROR_INVALID_SIZE;
- 	if (likely(tail + written < produce_q_size)) {
- 		result = qp_memcpy_to_queue_iter(produce_q, tail, from, written);
- 	} else {
-@@ -2648,7 +2651,10 @@ static ssize_t qp_dequeue_locked(struct vmci_queue *produce_q,
- 	virt_rmb();
- 
- 	read = (size_t) (buf_ready > buf_size ? buf_size : buf_ready);
-+	/* The header is shared with the peer, so check what we use. */
- 	head = vmci_q_header_consumer_head(produce_q->q_header);
-+	if (unlikely(head >= consume_q_size))
-+		return VMCI_ERROR_INVALID_SIZE;
- 	if (likely(head + read < consume_q_size)) {
- 		result = qp_memcpy_from_queue_iter(to, consume_q, head, read);
- 	} else {
 
 ---
 base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
-change-id: 20261230-vmci-qp-reread-index-2d6b83b219a8
+change-id: 20261230-chipidea-windex-ep-274424f44546
 
 Best regards,
 --  
