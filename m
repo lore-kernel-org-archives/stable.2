@@ -1,97 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.77
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798785508;
-	b=OOqlQdu5AFxm9NWzWHvxJ6C/gLjHWwpyDriP2USN7/5q79oxViItRMH9CvxAQveeJXzh
-	 Gtw5c7YCsfBXny9wG2rFEiYI5yi/6u0493erfzso4xDjQQqCyCxMoXstBSPvhtC2lZQ1r
-	 UXCIRzQl9jLSLDIB7Q99ziBeY9heUIIdsDVLFnEfM0VrbFXd2Tqc9jnqcxjvYvor5pzRN
-	 +98eHsbJBHebhN9lEANi9652CJojaODU3ir6FdxC9xwM3V1i6LXbW/btW8u8FOOmMsp+r
-	 Z6H9iHx3GsPDRx9IWm0vDoZ55vFbgO4iFkp9v+/ZkKp12ByIVMEJQG9JefyUvTyVtbw==
+	t=1798786038;
+	b=a9wiffK2XzJVTToc1CjKrCTNhZCIn4adZKeSqEznKBsDPHgrya88WGHj9VHNPs5/cX8A
+	 mztDEmc/WF4a49TW5hSO9pHHPNEV2JZhusKpAUpTz4MgzPtTbMj8+IST872xN5xNcQni5
+	 H6d6bMVO8pW6gvWeEkUHKXfQzF/qCTuE9iAN2z5mTa0sS2Kf1vOgHZPF2g/dJD2YmWIog
+	 F7t7nODnRNXEyydbDR4iZeXNdgBEYAAFffOZHAo+Qz7r13hORQDHlt08P/c39iDC3oCtx
+	 P23zX4K/PVXEDy04sCyjmBKXl/HSBq2ZTGWQOs+VCu/E9waCCyU5LEyI3bWqP69d/+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798785508;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=b9Kx+lKvKFcBy/rAEyhbDv9WcZzvZntg0lyiAgW0HxI=;
-	b=LPlv9YZiUyo3/4y9usoGnwXZA01/MXJ8uZ6Q+WDQc4qbwl/6MO03iQE5KyIuJPmwMXqu
-	 IzylncI3E/LhsLwcGw2PIM3XqAkeT9yME/tLwCxK7gp1Y7IHy4dE4wySOESRVyDAiIBoM
-	 WdHjO/0qsN5xXd5gXKAQnXCxe+4As9tZK08OH8UkLwcWjyatuvfhJkXq2HYNs970eTaO/
-	 UT+zCRvXrcA6b98ZCNtT0jkEGNWtXHS/5N7cvsL4VuSkI/PGS1BFqrTNX0ZcfGntg/803
-	 cOxqcjiBE3uh3FIEoE8HpOrAJ1i/rRFnF8EVSe3mOkhJGpYSAO/p+XmorVY3IMC+l7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798786038;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=YoIndm6KIBUN4zYi+45bHkI+qMOhHMYFbX29F0rkMEw=;
+	b=nWQR/IHcaSU40YGqGv/t+r2hj6KjwY7ln/9MjuPZmiH+gALBDF2+rMizsjzRUDEAP2mp
+	 gTzlu7jmsmhc0kc7Fyl05DsDDTOkMPbmvSu2FEnM8U0qbiB8TxlyQ0hDHgyAn8nl6VuyO
+	 YtX+GSiM1y1q5FmpTazVdGaphHFAbWqFd6heijCC1WPYKp2JciNhEnP9Mhz7O2MhJixMj
+	 Pj4+3AhDXSVRIUdAsYQnlf5ArG6bOm6SZAFvhZmgC/2btgZTY/n+TP9Sz9lGNEm54wavX
+	 IQiARc8nbcWzMSdwUKKLL4CUPxAObdwcgkHW0FBtnv/gHMMfvNSNlYb8nVkYi2MQWgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SBHhSk+2;
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ZINMO82T;
+	arc=none smtp.remote-ip=91.218.175.77
+Received: from out-77.mta0.migadu.com (out-77.mta0.migadu.com [91.218.175.77])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3E78606A686
-	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 06:38:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3E78606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80677606A683
+	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 06:47:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80677606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SBHhSk+2
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-33fb4680717so17807793eec.1
-        for <stable@vger.kernel.org>; Thu, 31 Dec 2026 22:38:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798785507; x=1799390307; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=b9Kx+lKvKFcBy/rAEyhbDv9WcZzvZntg0lyiAgW0HxI=;
-        b=SBHhSk+2hn4HutIfhlmU9KSxeacbxaq8LWXH+GieIEh2celrsJUmQtcITy538qJ3IC
-         KGrwogu2mEYfGhyhXArzEgGkkQ/clwMp8kdtFHKDy2mQNgQEfGHQno7jC/mJJg5s80iv
-         oFCTq4giUwnNCt5FtFohGIy8BU37WI/yw5hT/XEY68ohWcSra78FcboVz3hGu8/aWF9n
-         xf7xMFYwRah7AoV2GeGgRTpNg76gpd078nZXdV7vC/TxU7A60+I7gUWbfelod+6jWQZR
-         2mNKjphHwB0UWjAedHakfPbpKD/yXS+ytzgsnx+ubDxZl5g3Uxf5pWzhU5U8iWNEzsQ4
-         pPGw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798785507; x=1799390307;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=b9Kx+lKvKFcBy/rAEyhbDv9WcZzvZntg0lyiAgW0HxI=;
-        b=l5TFPq1mBCvbRA9qWx00gPgFVpbzG01OcbvbXPBRKMrSnhEpY4rfA8ja5+UMGLuQtO
-         AzS+nb8yqc/LVhcpTeDz8zRfn+Y1JyE7mbkygrdp1xICUXYrouNPuL28Pn+cc3hk0xes
-         YES/Hc5uJSjowwgZH3e6c7DOhsg1vFUkhAE3JwqvkdKkZRvHHaIpiytp6RArnJ34PQaM
-         2x0npMswAEfoH45APPkTFl2Xv5pIp15jTtPKfgMjjZhLElfs0ok+Zb4izZQUu7CuIHW9
-         VMluK1A7ocKACay1nNAhwVmAvUuRDJroClCBMoMTOd2QEPP6VHeoK9sHXszGZ3GiFPbR
-         CJPQ==
-X-Forwarded-Encrypted: i=1; AL+hErF2TpRqoHtzZYhYD1WQNksasFGp+K4eDZY/sPh580j5Skp/OEjWOkr6uuAOZF8QMX3yIqCbi+A=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFjL8DPYaQbF2d21tII9zY+b30mpdPAKlP74pugUfZ6hfqVd3OX
-	6ogNdCEi7PkqLhOJcW4a2eB9pAc+FI/9/lTOTE/YRS40vU/y1LNCQQv2
-X-Gm-Gg: AZFdTZewnPFygx1ZreG4G0noU5NxjmKTMmtLtt+w7LDtotGS5stnEuPGseEg9FpfMi9
-	0oLsXNNchUnsz0CJ1cajPs5xNlSNzOa01XHJ7v1onTdYRA/7OOlEYZ0QKQlSYQrICH9QJQ4fDff
-	/svQXq0MHPJtMdP/SLhBlwAL45NG+xLbovbl1mCMSuBPQGRp+VgvN/P4ghF/jkSfMHeBVdahNWz
-	evnAaqLiqIEHKHmohsIXH5jo5p7k+lSUDEGG5wpI3Qyk9XywP1YNS/vAr9n092IpBPY2qE/rbQm
-	BkaMATeLriJ4loPZmLIxdyEahTQLCkRp/aNCQWIF+mYQd3khYlccDN6JBppJKEKSbfgHW2Tc8mV
-	jmJeHaiPACF3Bj346FZzbj2grDs1Z2pEnryRsTyFMVB72Zy0CDevZEkLH/aCIPTee3/ngwSaOHW
-	EdkOMbhNPKvYDTm7u/iiQeFLeHI+fLvqUWk/EbKMPNimfe1+NseQXNyf4WHwDSzZ874kd8aK9lp
-	fGBCiI4rmTUFyVG5Lyl7cxtkzFlcqvSKaPtj4IXQJiviaQTSP9oREAulKhGxsUDctrwq+DKD7H2
-	j86ArdPr7B6lMYuiKQdGZro7I772dNDuBTPXRSDld4swjzFm5BMc6sqi/Jo6eq/7LSdu7rLO725
-	K97G0dm1h8Lx7obL1OA==
-X-Received: by 2002:a05:7300:dc05:b0:38a:b4f3:1e48 with SMTP id 5a478bee46e88-38b181ea948mr43992022eec.2.1798785506597;
-        Thu, 31 Dec 2026 22:38:26 -0800 (PST)
-Received: from google.com ([2a00:79e0:2ebe:8:1b41:9285:a955:108a])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c153320c87sm118895676c88.0.2026.12.31.22.38.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 22:38:26 -0800 (PST)
-Date: Thu, 31 Dec 2026 22:38:23 -0800
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: mikhail.nezhinsky@gmail.com
-Cc: Guenter Roeck <linux@roeck-us.net>, Sebastian Reichel <sre@kernel.org>, 
-	Linus Walleij <linusw@kernel.org>, Emil Dahl Juhl <juhl.emildahl@gmail.com>, 
-	Sascha Hauer <s.hauer@pengutronix.de>, linux-hwmon@vger.kernel.org, linux-pm@vger.kernel.org, 
-	linux-input@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 2/2] hwmon: (ntc_thermistor) Fix the ncpXXwm474 sensor
- table
-Message-ID: <azdJcG5bgjuMaeSN@google.com>
-References: <20270101-ntc-wm474-v1-0-fee10c8b1ae1@gmail.com>
- <20270101-ntc-wm474-v1-2-fee10c8b1ae1@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ZINMO82T
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=nxzVmBlEkxMn0FCi6yq2fJlYN3ClUPkflbh623MC3OA=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798786035; v=1; x=1799390835;
+ b=ZINMO82TFaa2X6vHka8r2lAkdRViDS+TQgznoVOcCiYkDVhNzff+ujl90hZIvosQTYasx1Ls
+ ZbDfrHV2GZ2qaDtLHt9SoVNOR4vnE7MYN2z7ElYyrZIkWmYAzR/63NrcMBO8+ooHehk6CPU1sdR
+ If0sG4NX98/xQkfcxprlSjuc=
+X-Envelope-To: stable@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 75b9b7905dede837;
+	Fri, 01 Jan 2027 06:47:15 +0000
+X-Mizu-Trace-ID: 75b9b7905dede837
+X-Migadu-Flow: FLOW_OUT
+From: Muhammad Bilal <muhammad.bilal@linux.dev>
+To: prasanth.ksr@dell.com,
+	hansg@kernel.org,
+	ilpo.jarvinen@linux.intel.com
+Cc: mario.limonciello@amd.com,
+	divya.bharathi@dell.com,
+	Dell.Client.Kernel@dell.com,
+	platform-driver-x86@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Muhammad Bilal <muhammad.bilal@linux.dev>,
+	stable@vger.kernel.org
+Subject: [PATCH 1/2] platform/x86: dell-wmi-sysman: fix deadlock on module unload
+Date: Fri,  1 Jan 2027 11:46:57 +0500
+Message-ID: <20270101064658.62772-2-muhammad.bilal@linux.dev>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20270101064658.62772-1-muhammad.bilal@linux.dev>
+References: <20270101064658.62772-1-muhammad.bilal@linux.dev>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -101,133 +73,44 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20270101-ntc-wm474-v1-2-fee10c8b1ae1@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-Hi Mikhail,
+release_attributes_data() removes the sysfs files with wmi_priv.mutex
+held. current_value, new_password and reset_bios writes take the same
+mutex, so rmmod deadlocks against a pending write.
 
-On Fri, Jan 01, 2027 at 01:18:01AM +0100, Mikhail Nezhinsky via B4 Relay wrote:
-> From: Mikhail Nezhinsky <mikhail.nezhinsky@gmail.com>
-> 
-> The table for the Murata NCP18WM474 was read off a graph at a few points,
-> with straight lines between them. The resistance of a thermistor falls
-> roughly exponentially with temperature, so most values between those
-> points are too high, and the entries at -20 degrees C and below are too
-> low. As a result a true -15 degrees C is reported as -12.4, 10 as 15.3
-> and 35 as 38.7. The error grows to 11 degrees near -28.6, and below that
-> there is no reading at all, because the first entry of the table is too
-> small.
-> 
-> Use the nominal resistances that Murata publishes for this part. They
-> give B-constants of 4500 K (25/50), 4571 K (25/80), 4582 K (25/85) and
-> 4614 K (25/100), the same as on Murata's product page.
-> 
-> Below 5 degrees C the new entries are more than 429 kOhm apart, so this
-> change needs "fixp-arith: Fix overflow in fixp_linear_interpolate()".
-> 
-> AI agents found the problem and prepared the table and this text.
-> I have read both changes and take responsibility for them.
-> Only the numbers in the table change. The temperatures above were
-> computed with the driver's own functions, after the previous change.
-> With the new table they are exact at the entries and within 0.3 degrees
-> between them, compared with Murata's values in steps of 1 degree. The
-> driver was compiled for x86_64 and 32-bit arm. Not tested on hardware.
+Drop the lock. The files are gone before their data is freed.
 
-This paragraph should go below "---".
+Tested in QEMU with lockdep, with an SSDT providing the WMI methods.
+Not tested on real hardware.
 
-> 
-> Link: https://pim.murata.com/asset/pim4/ntcForTemperatureSensor/NTHCG204_TXT_NTCFORTEMPERATURESENSOR
-> Link: https://www.murata.com/en-eu/products/productdetail?partno=NCP18WM474E03RB
-> Fixes: 13e6612fd333 ("hwmon: (ntc-thermistor) Add Murata ncp18wm474")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Mikhail Nezhinsky <mikhail.nezhinsky@gmail.com>
-> ---
->  drivers/hwmon/ntc_thermistor.c | 66 +++++++++++++++++++++---------------------
->  1 file changed, 33 insertions(+), 33 deletions(-)
-> 
-> diff --git a/drivers/hwmon/ntc_thermistor.c b/drivers/hwmon/ntc_thermistor.c
-> index 3ed5048..204a123 100644
-> --- a/drivers/hwmon/ntc_thermistor.c
-> +++ b/drivers/hwmon/ntc_thermistor.c
-> @@ -220,40 +220,40 @@ static const struct ntc_compensation ncpXXxh103[] = {
->  };
->  
->  static const struct ntc_compensation ncpXXwm474[] = {
-> -	{ .temp_c	= -40, .ohm	= 10900000 },
-> -	{ .temp_c	= -35, .ohm	= 9600000 },
-> -	{ .temp_c	= -30, .ohm	= 8300000 },
-> -	{ .temp_c	= -25, .ohm	= 7000000 },
-> -	{ .temp_c	= -20, .ohm	= 5980000 },
-> -	{ .temp_c	= -15, .ohm	= 4960000 },
-> -	{ .temp_c	= -10, .ohm	= 3940000 },
-> -	{ .temp_c	= -5, .ohm	= 2920000 },
-> -	{ .temp_c	= 0, .ohm	= 1900000 },
-> -	{ .temp_c	= 5, .ohm	= 1614000 },
-> -	{ .temp_c	= 10, .ohm	= 1328000 },
-> -	{ .temp_c	= 15, .ohm	= 1042000 },
-> -	{ .temp_c	= 20, .ohm	= 756000 },
-> +	{ .temp_c	= -40, .ohm	= 24751661 },
-> +	{ .temp_c	= -35, .ohm	= 17127169 },
-> +	{ .temp_c	= -30, .ohm	= 12014762 },
-> +	{ .temp_c	= -25, .ohm	= 8524305 },
-> +	{ .temp_c	= -20, .ohm	= 6113811 },
-> +	{ .temp_c	= -15, .ohm	= 4435437 },
-> +	{ .temp_c	= -10, .ohm	= 3249216 },
-> +	{ .temp_c	= -5, .ohm	= 2403515 },
-> +	{ .temp_c	= 0, .ohm	= 1794358 },
-> +	{ .temp_c	= 5, .ohm	= 1351294 },
-> +	{ .temp_c	= 10, .ohm	= 1025870 },
-> +	{ .temp_c	= 15, .ohm	= 785018 },
-> +	{ .temp_c	= 20, .ohm	= 605252 },
->  	{ .temp_c	= 25, .ohm	= 470000 },
-> -	{ .temp_c	= 30, .ohm	= 404000 },
-> -	{ .temp_c	= 35, .ohm	= 338000 },
-> -	{ .temp_c	= 40, .ohm	= 272000 },
-> -	{ .temp_c	= 45, .ohm	= 206000 },
-> -	{ .temp_c	= 50, .ohm	= 140000 },
-> -	{ .temp_c	= 55, .ohm	= 122000 },
-> -	{ .temp_c	= 60, .ohm	= 104000 },
-> -	{ .temp_c	= 65, .ohm	= 86000 },
-> -	{ .temp_c	= 70, .ohm	= 68000 },
-> -	{ .temp_c	= 75, .ohm	= 50000 },
-> -	{ .temp_c	= 80, .ohm	= 44200 },
-> -	{ .temp_c	= 85, .ohm	= 38400 },
-> -	{ .temp_c	= 90, .ohm	= 32600 },
-> -	{ .temp_c	= 95, .ohm	= 26800 },
-> -	{ .temp_c	= 100, .ohm	= 21000 },
-> -	{ .temp_c	= 105, .ohm	= 18600 },
-> -	{ .temp_c	= 110, .ohm	= 16200 },
-> -	{ .temp_c	= 115, .ohm	= 13800 },
-> -	{ .temp_c	= 120, .ohm	= 11400 },
-> -	{ .temp_c	= 125, .ohm	= 9000 },
-> +	{ .temp_c	= 30, .ohm	= 367480 },
-> +	{ .temp_c	= 35, .ohm	= 289186 },
-> +	{ .temp_c	= 40, .ohm	= 229014 },
-> +	{ .temp_c	= 45, .ohm	= 182485 },
-> +	{ .temp_c	= 50, .ohm	= 146215 },
-> +	{ .temp_c	= 55, .ohm	= 117828 },
-> +	{ .temp_c	= 60, .ohm	= 95420 },
-> +	{ .temp_c	= 65, .ohm	= 77718 },
-> +	{ .temp_c	= 70, .ohm	= 63584 },
-> +	{ .temp_c	= 75, .ohm	= 52260 },
-> +	{ .temp_c	= 80, .ohm	= 43166 },
-> +	{ .temp_c	= 85, .ohm	= 35808 },
-> +	{ .temp_c	= 90, .ohm	= 29828 },
-> +	{ .temp_c	= 95, .ohm	= 24961 },
-> +	{ .temp_c	= 100, .ohm	= 20955 },
-> +	{ .temp_c	= 105, .ohm	= 17668 },
-> +	{ .temp_c	= 110, .ohm	= 14951 },
-> +	{ .temp_c	= 115, .ohm	= 12695 },
-> +	{ .temp_c	= 120, .ohm	= 10824 },
-> +	{ .temp_c	= 125, .ohm	= 9259 },
->  };
->  
->  /*
-> 
+Fixes: e8a60aa7404b ("platform/x86: Introduce support for Systems Management Driver over WMI for Dell Systems")
+Cc: stable@vger.kernel.org
+Signed-off-by: Muhammad Bilal <muhammad.bilal@linux.dev>
+---
+ drivers/platform/x86/dell/dell-wmi-sysman/sysman.c | 2 --
+ 1 file changed, 2 deletions(-)
 
-
-Thanks.
-
+diff --git a/drivers/platform/x86/dell/dell-wmi-sysman/sysman.c b/drivers/platform/x86/dell/dell-wmi-sysman/sysman.c
+index 0a5410bd9ad8..11b92888a1a2 100644
+--- a/drivers/platform/x86/dell/dell-wmi-sysman/sysman.c
++++ b/drivers/platform/x86/dell/dell-wmi-sysman/sysman.c
+@@ -327,7 +327,6 @@ static void destroy_attribute_objs(struct kset *kset)
+  */
+ static void release_attributes_data(void)
+ {
+-	mutex_lock(&wmi_priv.mutex);
+ 	exit_enum_attributes();
+ 	exit_int_attributes();
+ 	exit_str_attributes();
+@@ -344,7 +343,6 @@ static void release_attributes_data(void)
+ 		kset_unregister(wmi_priv.main_dir_kset);
+ 		wmi_priv.main_dir_kset = NULL;
+ 	}
+-	mutex_unlock(&wmi_priv.mutex);
+ }
+ 
+ /**
 -- 
-Dmitry
+2.98.0
+
