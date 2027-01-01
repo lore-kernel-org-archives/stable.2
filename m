@@ -1,94 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798793890;
-	b=LbA+xsiDp+GwHNfIRiTofKXX4kUC8xOe2EpSciyIwUd8hyot0WZ+uhutYMYFWssA2Lhk
-	 nkI+v/OntnHdm9oCITp71F8Qjlcon6iHJBn7R7sJlr7hZUgIudemyzBdz5Yj8jEIaCxfn
-	 uKyzc4v/EZt6vASA+WE56q2TdXNlzvCTu+MdiTZIjR6qGY8U+4mKMRicnq26Usz4v2WOS
-	 E/u5FVw4o4tC4sCbEf8eI4CR4Mfldh4tmS7RdmSzxdsNpI6h3ZjFySE1rqHB/8ml8+py1
-	 8XKXxMcdXTdwI2pPnf3hww6js7rTxEIoHQA6ML6aRGWILBoEvLMZ5mzSWoW+7qpgCUg==
+	t=1798793981;
+	b=ISDGPRWOttTen3epx/au7Zzg0SDEG6uzygJjhAH9lJG42IsEgJ+InwNbX4HIrWPsD6fY
+	 S7Z/gBUuFbjAkvgdznzY0cf/f9YTLF2aHOoO/FiXAsDqBjTqmvn6HzDfha/Hnv693kVeC
+	 LZGQlX0kjdaMt9AhLC2hAehKJp6f55mO7CXyJ1e0J57E+hZRIksw1/1wVKaC3dXUTofjv
+	 tlrcutOZI07vOaoxKBcw+i6ys3G8/egd7tj0eoQ5gSVaQU5ddrCWierCqYu7hPuhhvmwS
+	 3cr+Fh2aBFo8LuopDYGP6uJEcSJDVR93Mo/gezIdlGwawORsAjLr6huf9m41eBheXNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798793890;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798793981;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=YbWX5wcKIn4WDFcrS6ZIu7lPnXwzvappNQAW3H8Yqlw=;
-	b=b6ddq1tWHb49CNaUDABqBherTwHQrgDqIiwhWcYui788o+4SBWf8wqgMQM6w+0MAU/Ud
-	 Jd5I9B94pOS4mne7yG6unEo6FIXU5tMKpsjaH6zWnPWvgcsP0Sf/+o7lNVe6tgr8ayn+1
-	 i/74gmb0ry6VpXahx8Vv9zYUL305cv2Km0cTv2Cv34aXDUqQEAjW0IcjAM1LN+F2AO6UF
-	 v6XMaWd5zVTo3/GngHP2UU2okqaZKoSCPAQkdax/tSQUD4yVEAc0VusUhcCKwkuQeQRMW
-	 8GblBtCf1K/Mlu+fHNpsI53zT9ZF3ab3p3Wi0GO8yTqPfl/ud5AVwHz62kmwJLdYxVA==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=be6JUjFl4a9/9laHy6Ny75T/sQZkf65XGF0pPdAUIpE=;
+	b=ze5IC8NPUkf2lGZjlf3j0Kjka5FE8t0IXg6t5Ck2Up3Azmlr0vVlpnaE3P+WJnTRHoJo
+	 TGHfG4BeAu+eMiSSiHxb5XMgWc4l6xROsfcGk9o/r30kR8EjfHJ2FecaxSYJqZBhwRFET
+	 25EYMp1DFqFy6bJYgDqHoWt0WNA4F5UDs7viKVf+4xRVKAMUCCs1ILlnOfnlnXVxQ3/gQ
+	 +IWIsPJKiObr3XG9qcg5DaVmfvhz34kEEHs8xZw+4XEDoT8EtJJhXD1nqPW05i2F5UZa9
+	 pftvsrWCZuZWjUclrgkbsSAb9FG9xQ5urmdTRKfEyc/ROpyfTGN+NlrILDr0Cx9PbDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dgxkpsgN;
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TJPQS0g5;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FAE5606A683
-	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 08:58:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FAE5606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65151606A683
+	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 08:59:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65151606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dgxkpsgN
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38a456f1491so2054036eec.1
-        for <stable@vger.kernel.org>; Fri, 01 Jan 2027 00:58:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TJPQS0g5
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38adbe81e8dso10225225eec.1
+        for <stable@vger.kernel.org>; Fri, 01 Jan 2027 00:59:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798793889; x=1799398689; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798793979; x=1799398779; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YbWX5wcKIn4WDFcrS6ZIu7lPnXwzvappNQAW3H8Yqlw=;
-        b=dgxkpsgNkW0bRMJKhBYkQY4t8ICx6Yk6HyCgFEc+l6ZvjtXwL+o5vmq5WQIXEepavC
-         JTUexgIimV0HBnOUw3Vz+ki/Ns/qbqzf1oOCayynPHZkSHI1ltS2KN7W3umAZZGHgMSz
-         OBtSBpTU11u6Vo7vdGH50FUPsEOozSAWMwbVNWCgjIhmMRGWXDUCWXDAXL5/IGW+tPLn
-         06wJbBa/XebyC3aRVVx9p7LslaNUX9VtKvFCeWQRCszz4uGAolQyMSC44tswoOacuUxj
-         qNbpcS1kMpr1qe77YAh1vn4LsPUGVduub/Gr6Y6XwQV0kWRQoAaXGA9iRVohZKiOWjx/
-         gexw==
+        bh=be6JUjFl4a9/9laHy6Ny75T/sQZkf65XGF0pPdAUIpE=;
+        b=TJPQS0g53LKw1T9gHWrylV3reyaDUvIaux4tcd6LXg7KrAOZM2VD7YkHlg85Fai8ky
+         Oc66mLILpRlHdA27Z2PKo5wWMN1zvZy7jVUPzdXFCttPBG/wZFGYhT9Mmn9eWDJtrvcM
+         lT6fENqWaArIvZ+uON74p28rkzMsNkl3OSIXTY+27C17Rq23ZiAVZoBqTlSx9GoLbK2v
+         GWelOdt18Nq8EUVT14s8FH5o8UxwyB/Zbvm179ook/LMpdIdyC6OFwIPRG2j2M4cxvgz
+         h2PLNlC0qOzHfX+9i5ZG0DXd8ak7gRy9GMOQBx1wG4/LWmeEBFUN81H7J9OAqiPxZjod
+         mE/Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798793889; x=1799398689;
+        d=1e100.net; s=20260707; t=1798793979; x=1799398779;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=YbWX5wcKIn4WDFcrS6ZIu7lPnXwzvappNQAW3H8Yqlw=;
-        b=c54YpNg4kspqILu5HqqB5FIWvhhPlfjBo3ujT2YEKX/Wn4TwzA/0QnUfS+Twv+fYfM
-         Rh1FWbvmq2fYuckCque+PqZtu6Aj3mGEjKuurdv7MspsHbiDiwPSuIHDD3Hq1HV/mbXk
-         NxF/qpiiviTjTHo7cKaNn8yhj2KR2e08DF00dk5D3xtZyMdx7tpKZK6D32Jv7WwzEXXa
-         LMWmSEJu2/JwF6G3c0/iwsBH3k7/VQsXirB/q4W7jQm7XjIoxcWvv89leK6OP81dNJ9S
-         46+CMTPO1sOjo2Nye1YEMWjNRafTnTYJmi/TNjuFmav+4kju0HwiKNzlipqm71UqsahT
-         fDmw==
-X-Forwarded-Encrypted: i=1; AL+hErF8XFgF44B9JGhUqdyRNMh1v0XnYyIHwtnSzgEcmWbPlPNH3790BCCtbBhGyw9pdRp3jki8QHo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFuhL+T5vCgLyZe9SHHR8aMuTplZg6/RZufN2H7hUG6U2DhW3o3
-	DspnW+g1LSA1ahYHKO/L2ZdKtP+CwJ/PXDKe78AoiQTdlqLRLYDohHKOnEdTPg==
-X-Gm-Gg: AZFdTZfeOJ5a9gRwsCOaxaDstn9e/8wfPOQpdFohGFNFCUo4E36ZiiXXD//FylafmvN
-	YYhEENAciRgO+jZBsjqwNgNQJ33NJz9YYDOdNFOju/LicIWjTZ7AVbYnQpkpPXLL6brcQQYUJ/p
-	RfQDUosYX1at1Gc3jwNxDOWQx2MLHyhdtO5Ap9MwmTqfe8OMHia8sxoGesgcS2HiBd9KQbsMErQ
-	mT6gVeEkVxhIJzaG/V8p+4/CLp5uMO8EdTietCKAnsrpUor5VxY9hI81D8nkCe85piSW1uXJHM0
-	R7kuaUQS7rTVbNT5ypzOuWmRTsBu8p2JkzmJ2JhVKsssP3oc+hSc2XgmvDDlT1RBMEHmO+pVILB
-	IpoEsPH5GLN3qAEceqVJsd5FcFInof16oSS1W3VUWjzYBZQKV8LMSEzPXyuVUNKrBe9MyfwwXyM
-	YkuWW4CjCOqY4LmitU77ACsBKiJD8TK9Sl9IkYGyMZVU2BpFhfpPba5GenLWnKoV+yRWIBXrbvE
-	SLdAAA6Z/wbuvpJvf2mOsUn1RSdO00BnNbp9s3gdvPb+G0KGGrX7pbXEfzLLfT2XVQw9aGQZPYC
-	wc4CAF658DXaqQynRcCiyuP+fuIPmH8LoL06EK4VyKdz9aiPyAZbdaIuXt9C152fstFKfHM=
-X-Received: by 2002:a05:7300:dc05:b0:38a:91d3:1ccd with SMTP id 5a478bee46e88-38b182066a6mr45207812eec.5.1798793889274;
-        Fri, 01 Jan 2027 00:58:09 -0800 (PST)
-Received: from LAPTOP-D7M84332.localdomain ([104.28.232.97])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d2c04302asm69213448eec.13.2027.01.01.00.58.06
+        bh=be6JUjFl4a9/9laHy6Ny75T/sQZkf65XGF0pPdAUIpE=;
+        b=LtUpsBllt5zCSulaCossBRf1LwAEdkLVw5B7nqRvcvbx9ywQTgmzLneE2t/VUrLk/T
+         14AABQnSv+SwkUV0wuV21s3ISkhlB073TTPm7DvVhT4nKD93/VtIf81s3pKwyc4k4cKV
+         osyqXAW1DV6ZV/Uw+fHLAlM/bH/luwtqfWAzrbTIe9Gds42S2g8MizibHVU749z6NSBk
+         YE1DAQ/p/vaRhEmb7t3QajWJ/Z9CuPZGIl5iA2cuAPJBr5rwf5tcfg1SdsfY8DEzjJF/
+         A2eFrHPMWxCDtrPhi759XJYsCQrWwwYbpCgJmw2jdDlu78R1sYtLQqkGJw7Z20DczOhN
+         1+Qw==
+X-Gm-Message-State: AB4q+uHmQ1vtbf4VMVV7adudSDqmWiT//8LYHbtYZOjDHUBHQ8X8Dkug
+	AfJpXfrn9bhR4N2AUImCbyJkEWHKJ5y+dv2g4s18e8/5z012t/6i35ckJPqVPCEQ4OU=
+X-Gm-Gg: AZFdTZewdvSR7u7MAYP1xoenmZ1Ue6l0IPjwTL3ZfwSmu93IdSmNc+bLtzMr5bXxby+
+	Y7kZy7v9qV1X2+nJqwOpnTR5B7avhvSZ8GjjqGT2+pAm+bcQUBrZjnDspiGR31KHlDL984GbauB
+	vr2rPcS8mrZtSsQB3JOicmIkZkRTntGNfX4kr66XI8mIiQn3Gqo4rsoZXw6ErgzoI3u67x4lsF2
+	gcNnHUGs1OB8XieUXQgNhBsLZtHm+AzU48lxF3bOx0Er/+s48gysqGLKeXGzIOQ497JbX96Ig7x
+	JrRaLaAcZ4etDdWXew8/fN5f6El85WCv5rm5FYdB3FUUIOXlhg20IGJomWTqRochwjtWgzVWXJ4
+	+XBXDbR/0Pp7WwC+pfExJe2v7UcYDJi3zuZEWFjvkDHS4GgbpO/U4GLQNo3I5YlR1uQqqyHlhFl
+	wJO/OetAhv6tjhO4HIHHfOhSGZDDDQ9Je0Jf+tnxPG3RqVIzFtcdRkZdmKW0bW460o64m9SNu3K
+	ryxeZMJLmoqF24rRcFARcwEL1E48+tS6bRuzNzkHAb6BKWCrPPTVOsFkAwfRO8BlVoi6TuFFdpz
+	uC9zIOXbBXw0EsHSSsSUZYY4a0fqIUta9ZKW2gHgMmGU7K8Dnqp+z3qXTidgIHHrQK/wzJTj3Ew
+	0+WsCxLu84gLz3YB0RkY9LdL4Kg1GoRpNaYpRToTqW24=
+X-Received: by 2002:a05:7300:80d6:b0:387:43db:4d6 with SMTP id 5a478bee46e88-38b18345ef5mr51613242eec.5.1798793979356;
+        Fri, 01 Jan 2027 00:59:39 -0800 (PST)
+Received: from DESKTOP-RER1FES (47-159-20-86.fdr01.glnd.ca.frontiernet.net. [47.159.20.86])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38da5a22b2csm4074623eec.24.2027.01.01.00.59.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 00:58:08 -0800 (PST)
-From: Prapti Patra <prpatra1782@gmail.com>
-To: song@kernel.org,
-	yukuai@fygo.io
-Cc: magiclinan@didiglobal.com,
-	nixiao@fygo.io,
-	linux-raid@vger.kernel.org,
-	Prapti Patra <prpatra1782@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v2] md: move the bad block log when a v1.0 superblock moves
-Date: Fri,  1 Jan 2027 08:58:01 +0000
-Message-ID: <20270101085801.28026-1-prpatra1782@gmail.com>
-X-Mailer: git-send-email 2.43.0
+        Fri, 01 Jan 2027 00:59:39 -0800 (PST)
+From: Taylor Phuong <macncheesetay@gmail.com>
+To: stable@vger.kernel.org
+Cc: linkinjeon@kernel.org,
+	senozhatsky@chromium.org,
+	tom@talpey.com,
+	chenxiaosong@chenxiaosong.com,
+	gregkh@linuxfoundation.org,
+	sashal@kernel.org,
+	linux-cifs@vger.kernel.org
+Subject: [PATCH 6.18.y] ksmbd: refuse encrypted messages that are not SMB2 requests
+Date: Fri,  1 Jan 2027 00:59:14 -0800
+Message-ID: <20270101085917.24795-1-macncheesetay@gmail.com>
+X-Mailer: git-send-email 2.55.0.windows.2
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,90 +100,58 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-With v1.0 metadata the superblock is at the end of the device, and the bad
-block log is at a fixed offset from it. When the devices get bigger and the
-array is grown, super_1_rdev_size_change() writes the superblock at its new
-location, but it doesn't write the bad block log there. md_update_sb()
-doesn't do it either, because it only writes the log when the list of bad
-blocks has changed.
+[ Upstream commit 6639b6928ba22dd6750ff3c6f6de77715cf46d50 ]
 
-The superblock still has MD_FEATURE_BAD_BLOCKS set, so the next assembly
-reads the log from a place where it was never written. What happens then
-depends on what that part of the device contains:
+ksmbd_verify_smb_message() accepts a message that starts with an SMB1
+NEGOTIATE header without calling ksmbd_smb2_check_message(). On a
+connection that is already negotiated, ksmbd_init_smb_server() refuses
+such a message, but it only sees the outer header. If the SMB1 header is
+inside an encrypted message, nothing refuses it after decryption. The
+request is then dispatched as an SMB2 request, although its offsets and
+lengths were never checked against the size of the message. The command
+handlers rely on that check and read past the request buffer.
 
-- Zeros, as on a newly extended thin volume or sparse file: the first
-  entry has a length of 0, badblocks_set() refuses it, and the device is
-  rejected with "does not have a valid v1.0 superblock". The array starts
-  degraded, or not at all if too many devices have a log.
+Close the connection unless the decrypted payload is a complete SMB2
+request.
 
-- 0xff: the log looks empty. The bad blocks are forgotten, and md returns
-  whatever these sectors contain instead of reading from another device.
+This is a partial backport. Upstream got the check in
+commit 6639b6928ba2 ("ksmbd: handle encrypted compressed requests"),
+whose changelog does not mention this problem. The rest of that commit
+extends SMB2 compression, which this tree does not support.
 
-- Anything else: the real bad blocks are forgotten and random ones are
-  added.
+The follow-up commit d00f935ad0f1 ("ksmbd: fix smb2_cancel()
+use-after-free during request decompression") is not needed for this
+backport. It fixes the part that replaces the request buffer, which is not
+taken here.
 
-This needs nothing more than "mdadm --grow --size=max" on a RAID1 with
---metadata=1.0, no internal bitmap and a recorded bad block, after its
-devices have been extended.
+An AI tool was used to help test and make this patch.
 
-Write the log at its new location before the superblock. bb_page always
-matches the superblock in sb_page, as both are only filled in when the
-metadata is loaded or synced.
-
-Tested in QEMU on loop devices grown from 32M to 64M, with a bad block
-added through sysfs on one leg of a RAID1 and different data in that
-leg's bad range. Without this patch, the leg is rejected when the new
-space is zeroed, and all reads of the range return the wrong data when it
-is filled with 0xff or with other data. If both legs have a bad block and
-the new space is zeroed, the array doesn't start. With this patch, both
-legs are kept, the bad block is still there after reassembly and all reads
-return the right data. Not tested on real disks.
-
-Fixes: 2699b67223ac ("md: load/store badblock list from v1.x metadata")
-Cc: stable@vger.kernel.org
-Signed-off-by: Prapti Patra <prpatra1782@gmail.com>
+Fixes: e2f34481b24d ("cifsd: add server-side procedures for SMB3")
+Signed-off-by: Taylor Phuong <macncheesetay@gmail.com>
 ---
-v2: add the missing Signed-off-by, no code changes.
-v1: https://lore.kernel.org/all/20270101085420.27847-1-prpatra1782@gmail.com/
+Tested on 6.18.71 with KASAN: requests that caused reports before are now
+refused, and file sharing with smbclient and the kernel client works as
+before.
 
- drivers/md/md.c | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ fs/smb/server/server.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/drivers/md/md.c b/drivers/md/md.c
-index 73fe58cf261b..6a4aed960b98 100644
---- a/drivers/md/md.c
-+++ b/drivers/md/md.c
-@@ -2473,7 +2473,9 @@ static unsigned long long
- super_1_rdev_size_change(struct md_rdev *rdev, sector_t num_sectors)
- {
- 	struct mdp_superblock_1 *sb;
-+	sector_t old_sb_start = rdev->sb_start;
- 	sector_t max_sectors;
+diff --git a/fs/smb/server/server.c b/fs/smb/server/server.c
+index ba625b5..6a66654 100644
+--- a/fs/smb/server/server.c
++++ b/fs/smb/server/server.c
+@@ -186,6 +186,14 @@ static void __handle_ksmbd_work(struct ksmbd_work *work,
+ 		}
+ 		work->encrypted = true;
+ 
++		/* the decrypted payload must now be a complete SMB2 request */
++		if (((struct smb2_hdr *)smb_get_msg(work->request_buf))->ProtocolId !=
++			SMB2_PROTO_NUMBER ||
++		    get_rfc1002_len(work->request_buf) < sizeof(struct smb2_pdu)) {
++			ksmbd_conn_abort(conn);
++			return;
++		}
 +
- 	if (num_sectors && num_sectors < rdev->mddev->dev_sectors)
- 		return 0; /* component must fit device */
- 	if (rdev->data_offset != rdev->new_data_offset)
-@@ -2507,6 +2509,20 @@ super_1_rdev_size_change(struct md_rdev *rdev, sector_t num_sectors)
- 		rdev->sb_start = sb_start;
- 	}
- 	sb = page_address(rdev->sb_page);
-+	if (rdev->sb_start != old_sb_start &&
-+	    (le32_to_cpu(sb->feature_map) & MD_FEATURE_BAD_BLOCKS)) {
-+		/*
-+		 * The bad block log is located relative to the superblock, so
-+		 * it has to move too.  Write it before the superblock that
-+		 * will refer to it.
-+		 */
-+		do {
-+			md_write_metadata(rdev->mddev, rdev, rdev->sb_start +
-+					  (s32)le32_to_cpu(sb->bblog_offset),
-+					  le16_to_cpu(sb->bblog_size) << 9,
-+					  rdev->bb_page, 0);
-+		} while (md_super_wait(rdev->mddev) < 0);
-+	}
- 	sb->data_size = cpu_to_le64(num_sectors);
- 	sb->super_offset = cpu_to_le64(rdev->sb_start);
- 	sb->sb_csum = calc_sb_1_csum(sb);
--- 
-2.43.0
-
+ 		rc = ksmbd_check_transform_session(work, tr_sess_id);
+ 		if (rc < 0) {
+ 			ksmbd_conn_abort(conn);
