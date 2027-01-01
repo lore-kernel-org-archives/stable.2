@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798844374;
-	b=n7LjHdomu7S42SK03v8hP52aUZTZDPSyHsaXbwkfU2Xttx5n1QKhBG8tE+aBAS9Ym79S
-	 eQTKb/ISA8U++dl55YxLSArPZ/f+rYB2r0de2UIQbkxWObEJfF9yV5gDk53qQ0BZCmyaO
-	 gULOD+Zz7s3l5bSuzfxc9Jv9gI+xIkzcv/sfdPm8Kt7qLIUj+2wnEHNeQEmcp6sd2UGcJ
-	 lnQPQly7zuEsDYT/u524RBLiDvxvlUZ7DJmyg24FlAZzRvhM/27Ky5JurZWwC+0bzz346
-	 g80E1s9DwqHmonQLc88ibG2LmeYW2nJgRT566+wRw7HTH8DiOGExoRz2tPGrtEVGA+A==
+	t=1798844379;
+	b=RzVlbDTTtzpobFoUJ4KM9jspIc98doa33myZFqDYN95LEjmMuybBeh7f5V0QF9r+jbsi
+	 AHjaUbY6gHUTZ8GYIVyt5ZgGqHReDO5b7DkoHODddm0cpB/8eB9OPpvq3gmOclwDk40jz
+	 pghnmOUzAzX7mwNGJmdEN7UB/0xRClCwCfghP03YXGYjx44CTFaShwy7uFeVMqa5K2OnS
+	 gwaaw7R7QEqHMywa3l1YH2R7qmm2rtGQfD57m3Ka58wlMg6p1yEDNlayljtkNbKpI3Fz+
+	 pTwfvub5ClCRqMXJH13aN2UAR299zn6RdJNPwShGUehWejYz2TU9UGO+puAh9u+yTjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798844374;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798844379;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=X5tYDQMaxl8sBSQubeUs3LTbyzij11pxN/r9kGjAnyc=;
-	b=ZDVGakplWEZZjzUyo3Od+SlXeo0/EzE7fyp4ebuTotntCpvLFyr72XpmXk4HXeDfz8u0
-	 UwkSwielOPaDtiOd+pjObbfNE87VxAbwGd4R11lrB1Hh9fIwLLJutj21k0Cd9/CDr9Q+T
-	 2kSsDUK5V9/m2TH3C2TQ4GMlx4MAMWpP3oIUaoB+4KeyOAV27VJIkl+LKVdR6XYwj1E9W
-	 ne/zn4iqYNEOtE2MCKbPld1Qtt/9PHUuGmv42wlNwijEFMiRb0KrADgUfZIC2rUe2ZJeR
-	 QB4C2vZ+9GZ48ptXtmHG1ESgFjn/oW0ov6DUT2+56hbdtZs+Ijux0lNs5V7LuwY24hg==
+	bh=5K6Rj3MQv5HtJNM4LZl9kUeldYoaHSbf+S6DYXBHees=;
+	b=fLCvudKCAvlkkyLUWINSA/wraJQ7RecDIUwhSOBe2IfdsVliKPUcm0o5rOHJQF5Ov61F
+	 Lu66DVGsPkRZZvcrYP6ePINvoRS56eD6QkJft/3gq2PkvdUQHmA9Q1ETqel4xBjLxPSSF
+	 hbEnTg+IJo0BuZjImbAyVUiEvMRo/5uF9WOSWaqh7SXXisgLILyLdQMPNSIKke/oaxMVZ
+	 a3zmvRjc0qZTfqhTr3IWr6ssBD1X8Aw8QSI5bLU/4vReqP2IaHQMeDM8Tk7NgbwpvBbmg
+	 5ac0kKjV5QnOSFTTOI80Yr/Gug+x5gDP6/UUiS+7mPu/B41t9HWWzSoLm6fiVCh2B3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="YTGE/xy8";
-	arc=none smtp.remote-ip=209.85.216.46
-Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EVvBz3F1;
+	arc=none smtp.remote-ip=209.85.216.48
+Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85A43606A31F
-	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 22:59:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85A43606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21C7F606A31F
+	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 22:59:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21C7F606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YTGE/xy8
-Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3bcb3cd4095so2579380a91.0
-        for <stable@vger.kernel.org>; Fri, 01 Jan 2027 14:59:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EVvBz3F1
+Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3bbeab7f0c3so3771378a91.1
+        for <stable@vger.kernel.org>; Fri, 01 Jan 2027 14:59:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798844374; x=1799449174; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798844378; x=1799449178; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=X5tYDQMaxl8sBSQubeUs3LTbyzij11pxN/r9kGjAnyc=;
-        b=YTGE/xy8T9MYHZDdI9/rCJOgFre35p3LhcPhxsT277nYVDGkFrH1WVoWG5yDnZr0EK
-         ybUKZApSXGQd9vc0SSwudJIOrc89D/4odoeoiYw2pcZWGiOJ10rvtfENs5EQoOQNVGOK
-         ZGbzdRqpM9+skYSoM11q8R86Z9TkpOfloqYY6t5siqsefGVu2jXmy/o/YVssf48pRpHI
-         ds8nqZD1vtVCWMWQxRI4kEsAJx1XQyhtHbCr/ck7jHvv08n+HyeHP2zBcBSxxll4/xKN
-         NfT4e94j3B/p5tF7J0/fC1XFdzetdi2TdIiw4U+4M8RxsjP4LBM9+5EusZmZyfoe0mzl
-         wlBg==
+        bh=5K6Rj3MQv5HtJNM4LZl9kUeldYoaHSbf+S6DYXBHees=;
+        b=EVvBz3F1RI5F+rsVvOzVZrJwFpKKI2WKHvxTf+kxwq9pTf3zCfeGboVWkbeIZzIEA5
+         hUrzJerFVLNUIYER01hb0P3yVZkU4XGtoiwSSlmeYMjmoRN/JfYK9ihReRWXtwspbAwb
+         GjHV9yD6yEBggu67KDbF3t//DZ2QokVSNsvYFlQdUrFLyvxWpdQG1T3s3Ku3VxYlgNGQ
+         Zi1wDYNrOZCa0W633g6W9SjWwJiBmMTshlg3hg7gSuaZt1uAnNaZFVfgT1Hi4vxaIA8w
+         Os+xh40l7UYqgGvdDuC6pPwgMRhbo/8PFieoCjNIa3HD5bzKo20XvVlbH/dfNdsZJ7VG
+         grqA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798844374; x=1799449174;
+        d=1e100.net; s=20260707; t=1798844378; x=1799449178;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=X5tYDQMaxl8sBSQubeUs3LTbyzij11pxN/r9kGjAnyc=;
-        b=rfnmj14rz5Anty/WSJGEYg4p4QqAH6wCygjGztkZ6JAFSbTbGn2r67qKXje8QaK5Lf
-         fE6nET0MnlX+l/C8l0yMqYzq7TbLuuZhNo1J+K1CsLbPyB4AWOvihZGnPYrruAGV9wH4
-         7szd/GXFjPdcsRR/pqneHO3hcw2kiJX3AJtudI7IBXRgeZoYZN38YyaIrEGYAizpXhsB
-         PHl205gcF0N1zk2cboHxL2CBgX7fPjrd8y9+TJo1/9YaUYn4bodGjqzE3VPSjLxuNpJK
-         XcUwcT47bDxCDhYe5LT8s2e7+ISD8TojnJGzRA3iIqTc8JQbDfrK39uddWlKEqr8yTca
-         Ec5Q==
-X-Forwarded-Encrypted: i=1; AL+hErHwZ/Ae+NeV9E2031r+xjnVFe+KEE/XR497Amr6oiysrcS6vx5Ys8MTurdDlYAec8nrn1gjemU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uELrkSW0Kl3ePnVBXErq2PMY7U2ALinIlUnvgJrkdo2EX1q+vK8
-	hC1hLOEaZI40/BDj3y6T+BKm3lxxnMIFDHwHjdqNdJEd2XYoR6wIbKw8
-X-Gm-Gg: AZFdTZeoBxMUyFDxqSz/WP/e3o24+nYlYYFiD10kbRQV2JStPO/BI/XZcTw4d0jFOt2
-	mfprymFRc4iIiW5ecNJW58OLKT3XnjOYN+ZWR7iUQNsWTdsRLHNQyKvOgkeeSddsjKymXEUuY59
-	WMBOfrklVuk09wedV2a8EThX2wbhr9WaFk81Lqat7XXMxP40f5Ro6RNBmStOpCxxMLZ3W7nbjSV
-	6ASH11CG3T9XTvD5WwuvdthOWRpeFhiCwlxcGYd5ItCfSuGxBbNvmsNS/5D7oRtV5gIw2ImCEVP
-	7UWhJv8dpxbutFMGE/aArMC5Fx07SWkbvxZ3/hlc0pmILCtd6OMYSPU6nNgaH54Ufbmuk7BE5T4
-	TVN3hHsZnTTZXBvX9gOwKXI1XfQs5SS8Eoly2knPzpxxXkoQ8jvDa/TVMrKlnkuP3g8o5NAr7sF
-	StpmY1dw064dvmmcXZQLake/lQjm3i9mgHCFlIzZhzkca075v3XoDFT4AP/WMOJPTCS/PuL9jk+
-	3VdZgqopsiYWgNXS1mRd1HjGKxAjW1zDvWC/Auer3OIVicDG4A0sTlw2CL5jSyJHnRt1WvF4NPs
-	+4R4/hGwgWhsPwsGM2RdC7AG+yGm8W4NxvnCWsWgC018dLhwd+8V5BcmFoU0MqXIze8=
-X-Received: by 2002:a17:90b:442c:b0:3bb:96e5:4cc5 with SMTP id 98e67ed59e1d1-3bbbb7d8c67mr25975281a91.45.1798844373912;
-        Fri, 01 Jan 2027 14:59:33 -0800 (PST)
+        bh=5K6Rj3MQv5HtJNM4LZl9kUeldYoaHSbf+S6DYXBHees=;
+        b=xgMmAx082W3yK0QIwMg5MKLqUjrhVhfeYdkVhDNUxw4bid26YAvXju9ygUuA8vQK9F
+         5QzbjGNYWLcHBjUtL6tX+qEz/ELswdxbQjhnIl6h7TLbySOpRPpuMiGxmYqMw5QMGdmQ
+         ruOfABeLVolrdXs9/AE0kSepqIt7aM+2xKCNONZ4LUsis+JPN5iOxv+7ZWDFUWLxb2Qk
+         6zaVcTinvHg4GW8f92VdWwkOl2w+6aDScA1eI2cUyJjPCzj2wvK1gthQJH5fTXWqhQx7
+         h1OrmmEronvV4ssL0Uc6aSpLVY90Au/FcLKmNCmtWh1yN7SshhZARk5SsacS1H7Vm2r/
+         N8jg==
+X-Forwarded-Encrypted: i=1; AL+hErG8warHktWMRUSHedAnhQf/wS0wRtef+auBaylLAUtnXzMyDqXYTyuIGbFfqs0G/CiqAoyisT4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFKApISmnpKed4yfeAtmzUXyUdPZSqtExqDxPisFhc7IwS2pOkt
+	EiAmOv2tVCvNhqzwp6N34km2OjqP1vNPckEKREgfVmDeDiKXS5lZrVVg
+X-Gm-Gg: AZFdTZcTK39VfNE2HYhUsB9Hp1nbH2Zw4cXkmN42sU2Ofsy/jy+i3QOk+WcWjDCHf/a
+	GdoC3iAwupbokPKZbEI0puFkBlY4CZL0FPtHhLMUa260z816IdfYGELXwNzOARPlnpyRJxQBT9q
+	gXqim56/hsRaWErFJRUtjQOEf6KkHNyxCWmsdY7xXMc5tpilnEGzfMuWSt8EcIiioHyhz89XqMw
+	9FrJQehAI26qsVJ6yYsO8xnlFZspIZLHU80hzII6m/iTeK7iE12YcO8Ga7L5aYQI1ZGgZtrqlDM
+	8Cd4nWf6geBt11FJoyyQMMQwHtv7eW2FmhHGvlzQQPoh+LWJjmG8AO8PJSYLSOaJLLwQmNgn/64
+	emBArRP3nVlHDeWy/5ugNrqEBIwlGfHfuX1l/GyXFwidZelB3Pfk89R0hadDQB8forIaeOdYXsI
+	LgwddM0BFjDJ4geKDZ561xZf6I7vG58/eCw8TmvvrG27Hy2M91vCNCIeDp4aeUFqZTumWUGEXBP
+	lJGjgcyucElgzr+l8JF15GUvoUb9aGocynU1BG9CNDciLFZVIRmYsqrjjiOWc1wouNuszc9aQz2
+	Qctrkl4Ie5SlACLGSi7/9ZeT1DFx6yBlcldzsgEU97QXqwJ2DzEpuOzyXWZa5FQFdVxXaYRoiTE
+	2nFR2oEOR0u0=
+X-Received: by 2002:a17:90b:3fc3:b0:3b0:9409:6969 with SMTP id 98e67ed59e1d1-3bbbb484e95mr16734963a91.19.1798844378434;
+        Fri, 01 Jan 2027 14:59:38 -0800 (PST)
 Received: from WIN-3OK2JT0I48R ([124.56.48.153])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6f38fab0sm65150905a91.1.2027.01.01.14.59.30
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6f38fab0sm65150905a91.1.2027.01.01.14.59.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 14:59:33 -0800 (PST)
+        Fri, 01 Jan 2027 14:59:38 -0800 (PST)
 From: Minjun Choi <sbfmt06@gmail.com>
 To: Eric Dumazet <edumazet@kernel.org>,
 	David Ahern <dsahern@kernel.org>,
@@ -97,9 +98,9 @@ Cc: "David S . Miller" <davem@davemloft.net>,
 	netdev@vger.kernel.org,
 	Minjun Choi <sbfmt06@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH net v2 1/4] vxlan: drop the conntrack entry when the encapsulation is bypassed
-Date: Sat,  2 Jan 2027 07:59:19 +0900
-Message-ID: <20270101225922.1546-2-sbfmt06@gmail.com>
+Subject: [PATCH net v2 2/4] tunnels: drop the conntrack entry of the packet from PMTU replies
+Date: Sat,  2 Jan 2027 07:59:20 +0900
+Message-ID: <20270101225922.1546-3-sbfmt06@gmail.com>
 X-Mailer: git-send-email 2.56.1.windows.2
 In-Reply-To: <20270101225922.1546-1-sbfmt06@gmail.com>
 References: <20270101225922.1546-1-sbfmt06@gmail.com>
@@ -114,74 +115,70 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-If the remote of a VXLAN device is a local address, the packet skips the
-tunnel and vxlan_encap_bypass() hands it straight to the receiving VXLAN
-device. With route short circuit, it goes back to the same device that way.
-Unlike a packet that goes through the tunnel, it keeps its conntrack entry.
-This has two effects:
+If a packet from a bridge is too big for the tunnel, the ICMP error is
+built in the packet itself, and the conntrack entry of the packet stays
+attached to it. This has two effects:
 
-If a packet has several such remotes, each of them gets a clone with the
-same entry, which is unconfirmed if tc act_ct attached it on egress.
-netfilter treats an unconfirmed entry as owned by a single packet:
-nf_ct_ext_add() moves ct->ext with krealloc() and takes no lock. If RPS
-moves the clones to different CPUs, the old area can be freed twice, or one
-CPU overwrites what the other has set up. Here the helper pointer is bad:
+If the bridge floods the packet to several tunnels, their errors share one
+entry, which is unconfirmed if tc act_ct attached it. netfilter treats an
+unconfirmed entry as owned by a single packet: nf_ct_ext_add() moves
+ct->ext with krealloc() and takes no lock. If RPS moves the errors to
+different CPUs, the old area can be freed twice, or one CPU changes it
+while the other already confirms the entry:
 
-  BUG: unable to handle page fault for address: ffe21c04828f0bd3
-  RIP: 0010:nf_ct_helper (net/netfilter/nf_conntrack_ovs.c:34)
+  WARNING: at nf_ct_ext_add (net/netfilter/nf_conntrack_extend.c:99)
   Call Trace:
-   tcf_ct_act (net/sched/act_ct.c:1118)
-   tcf_action_exec (include/net/tc_wrapper.h:254 net/sched/act_api.c:1164)
-   mall_classify (include/net/pkt_cls.h:360 net/sched/cls_matchall.c:42)
-   tc_run (net/core/dev.c:4647)
-   __dev_queue_xmit (net/core/dev.c:4781 net/core/dev.c:5046)
+   nf_ct_helper_ext_add (net/netfilter/nf_conntrack_helper.c:187)
+   nft_ct_expect_obj_eval (net/netfilter/nft_ct.c:1474)
+   nft_objref_eval (net/netfilter/nft_objref.c:22)
+   nft_do_chain (net/netfilter/nf_tables_core.c:237 net/netfilter/nf_tables_core.c:285)
 
 An unprivileged user can do this in a user and network namespace.
 
-If the two devices are in different network namespaces, the conntrack state
-of the sending side is used on the receiving side. A "ct state established
-accept" rule there accepts a packet that is only part of a connection on
-the sending side.
+Also, conntrack does not look at the error, so it has the state of the
+packet, for example "new", instead of "related". A stateful firewall on
+the host then drops it.
 
-Drop the entry, so that the receiving side looks it up again.
+Drop the entry, as commit b58d74963320 ("tunnels: Drop stale dst when
+building an ICMP error for PMTUD") does for the route.
 
-Fixes: 9dcc71e1fdbb ("vxlan: Bypass encapsulation if the destination is local")
+Fixes: 4cb47a8644cc ("tunnels: PMTU discovery support for directly bridged IP packets")
 Cc: stable@vger.kernel.org
 Signed-off-by: Minjun Choi <sbfmt06@gmail.com>
 ---
 v2:
- - Drop the entry in vxlan_encap_bypass(), which covers all its callers. v1
-   missed the route short circuit (Sashiko)
- - Only drop the conntrack entry. v1 scrubbed the whole packet, which also
-   cleared the group policy mark if the devices are in different network
-   namespaces (Sashiko)
- - Decode the stack trace, which is a new one from the short circuit, and
-   move the note about the AI assistant below the ---
-v1: https://lore.kernel.org/netdev/20261229072014.143-2-sbfmt06@gmail.com/
-
-The mark still crosses the network namespace, as it does without this
-patch. The group policy extension needs a part of it on the receiving side,
-so it is not as simple to clear, and it does not corrupt memory.
+ - No change to the code
+ - Decode the stack trace, which is a new one from net main, and move the
+   note about the AI assistant below the ---
+v1: https://lore.kernel.org/netdev/20261229072014.143-3-sbfmt06@gmail.com/
 
 The bug was found, and this fix and changelog were written, with the help
 of an AI assistant (Claude). It was tested in QEMU on x86-64, with KASAN, on
 net main and 6.18.71.
 
- drivers/net/vxlan/vxlan_core.c | 1 +
- 1 file changed, 1 insertion(+)
+ net/ipv4/ip_tunnel_core.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/net/vxlan/vxlan_core.c b/drivers/net/vxlan/vxlan_core.c
-index cb8c8e1fcc0..c998d424300 100644
---- a/drivers/net/vxlan/vxlan_core.c
-+++ b/drivers/net/vxlan/vxlan_core.c
-@@ -2302,6 +2302,7 @@ static void vxlan_encap_bypass(struct sk_buff *skb, struct vxlan_dev *src_vxlan,
- 	unsigned int len = skb->len;
- 	struct net_device *dev = dst_vxlan->dev;
+diff --git a/net/ipv4/ip_tunnel_core.c b/net/ipv4/ip_tunnel_core.c
+index dbf6bbf2511..a5788fbec62 100644
+--- a/net/ipv4/ip_tunnel_core.c
++++ b/net/ipv4/ip_tunnel_core.c
+@@ -280,6 +280,7 @@ static int iptunnel_pmtud_build_icmp(struct sk_buff *skb, int mtu)
  
+ 	if (skb_valid_dst(skb))
+ 		skb_dst_drop(skb);
 +	nf_reset_ct(skb);
- 	skb->pkt_type = PACKET_HOST;
- 	skb->encapsulation = 0;
- 	skb->dev = dev;
+ 
+ 	return skb->len;
+ }
+@@ -386,6 +387,7 @@ static int iptunnel_pmtud_build_icmpv6(struct sk_buff *skb, int mtu)
+ 
+ 	if (skb_valid_dst(skb))
+ 		skb_dst_drop(skb);
++	nf_reset_ct(skb);
+ 
+ 	return skb->len;
+ }
 -- 
 2.43.0
 
