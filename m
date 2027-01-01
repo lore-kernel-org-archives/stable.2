@@ -1,88 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798762679;
-	b=oMN3QsUL4OtxmWlwVHmseoTRb1jVbTLICv1N73mcYH+1Wsd7BMV2hcRhK/YYlYxoYOUS
-	 CRwNag1+rDReYieyc4I4D19YiwkpcX0OpgBc5XU+M5XDQOoPfkDa1L4eMZRiS6XfNbAAV
-	 4skgCfHP6p57R67y4wc8DTAp9qQFUcYNQwMEt7qlHgISE1xHpr9niYkSNsz1V/1Yb+we4
-	 b9nU/aLBpX4gQEEMwwYTmYayEaRygEOChk25D0IlAUuOI4LlGYU/hElbEK+icGhS8N0zs
-	 PYWrZoPPBMxU2TGGkh8Ygl/d/Av9ifgS+nT2rpcWs6AvqiZwvxpjT9LgzHttQHZwaTg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798762679;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=yC1853tRRIXMJGYx3MXsYiizZ2B51xNJTAQrIqwqzDA=;
-	b=OsE2eaaFuejlxvjZUqNcUMHvkMOVzYMxApDTr+YxNpKcOh2T8nQSz9SmKLYmyg94CxsB
-	 8R6r0XFxTovToi3I6TRYlCggkHwQeaKzGSBJf0vNBR2eP049ukBgFBIbOdxuCc/E9T+B2
-	 3QMlIKOWjXzOk4TKy6DBtpWU6D3cw6YzOdxGgEPIwysXZW7tJmYzbl8ZezPX0b/ljkr4o
-	 Fp76xGEMBR+0Wxo+/XcQER+7kylsxfEvlmg090o7QhOVsPL3CeJ5SUzJtwaEVAPjK/LAG
-	 4Pfb9TnTw5j0xnA8WPNePBo+QOK7dPR9kXD9lIEIgpHreR6tE9vy/YFhhdmmyHsj7Fw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zI41BuEq;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798762682;
+	b=TGw80TV+nUAwFAZW5IyAPydEsiOFOFLmZwYG4JUhdr4k06Io+dfHeAwXaoi8G5uHaJwS
+	 Eo4Y81QCiO6eQIXmLgIZ0f9qLs44ytXvSyAjuBg/+OlkoniM4eg6U+hne73XZw0jNtMA9
+	 aZkD3Ix0H7yRVWjRfLoq9z/bzM2Z5ulypl1WFsP3v1nspH2ZvDBOUJk30iBWVWTpvWodq
+	 XErDcorhucPhFiWzePtsGusjAu8QDWPA9dK1SG6mF2lQPeZU46L98wr6wSdOMxQlwJBSx
+	 AYhT9irgcflmNrmUQuiCSkziThWVABK5D7bpgGWVMzxpd9t7IxBycmLPNjqkBjy1/7A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798762682;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=8MI3YzIGyiY+uoB0BocTItcWzMuL7d1FdG90HS1Clag=;
+	b=NAXBpM2+9U3qing0ZFxbf/9Ga5PolX/n2+3YRqV4fr8CV5uvUkGWHRkC3rYiQXDRroiT
+	 WOr27N4YdWZHMSgoRU9SeLXo+FrTjqbjdLCiPjPWGNkSE6h+rs/fxLmEwkLk01dweLuQx
+	 BWa/z1OJrtxrBQJ4THkoCl+AwvPq6O3ptAW+alkPFf7de0381VUV2QVqWhrpy7VGfH/7v
+	 7U9hFR/Q4e35Y3z4WzrQgwXVsW3jTEIMNzOMd5XtrBU1cU8a0w68ADRLRv9cJIgygjiyB
+	 BgSsRcDtPr3gWyA22TCPaRkVS3/UyXtM3KJ/Qm9mx4PWgrJhymnp8NQqKU0Bc6WBvVg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OpYsXZM5;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29221606A68C;
+	Fri,  1 Jan 2027 00:18:02 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OpYsXZM5
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798762682;
+	b=uKcVA2okJT5DL7n22E7byPS9NiabYuezcJfhaRYciFOLHNi4yZhE6zMSrNSMd+JU9WCE
+	 tttOBMM56xnCbZpdT8cbJ41RJC7TIR4NM0vO96aYgn6tUmM+23FB+8Xdf22Toopi40qCB
+	 GaahPm+SSzd5RF3IrrkOXQVQH+BRz7Kv+Jv+WNLNXJB/8nAGdTpZmo4S6bodboX0EYPPB
+	 wIWsO1gUJ2/FBJTrgy47PFxrc8wJ4BszIohEzrJyj/aVEk6Nx7fsij1i9bkmJ2RGvlaBm
+	 fRPUDOeN0Ago41Tea3i+fc0fTdPSkSFXr5bmiLXl18r9gvohUlIDjZiFWzvjNFuWptw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798762682;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=8MI3YzIGyiY+uoB0BocTItcWzMuL7d1FdG90HS1Clag=;
+	b=0Z3ok9i0st4kaZuABSMK+sCYrC2bLQhpUa2dKAGJSAntUTz1DYD1B2naD+xSGArt38iU
+	 u5T53MavbSmJ0qX5TUS/8VF0+Y10hu9Cppbn7g/oOO5U9RC1s8ULNaC+nw/+TuQAm8XBl
+	 UG+DCSM3LD69o6jx4I98bm/5198XVgrUc6HvbGwIDEA4Y5o1IeZZEJ8OuRW3o/SaMYRsa
+	 Op4wT8a1IM3JPRiS74Yk3UJQlKzLUt1a/xcSmESxTyI2JN2pl1CgEedxdaTSJHIuPDQQR
+	 x1JmkRbfYTHV8e1dWd1gb70N7wKSyE1yir+dfB6tM2mTZH0N8RiW1ypLEiVJG0/k3uQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E3EA606A683
-	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 00:17:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E3EA606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zI41BuEq
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bf4c2d96e1so2336995e9.3
-        for <stable@vger.kernel.org>; Thu, 31 Dec 2026 16:17:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798762677; x=1799367477; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=yC1853tRRIXMJGYx3MXsYiizZ2B51xNJTAQrIqwqzDA=;
-        b=zI41BuEqr57awQJzxQPwL65Iw4s1hm1sviTLOFizfNE4Ao3x7J2WFCrYaaJMu9fYPE
-         wdg/CRtQW6lEkvGIIULAPy2mUG5ShC2lVMQ7Vi+uVCh22nwBMeX/Zxwh5uJE1S4sCSl6
-         2b7HMKAB2qoxghFeAuFr1rnmmUCfQsP9D8bbHlpeeHorpT2/r+cmA7RSMxAFjyF5+Rq7
-         Q+Aotl0AXzvCzVe2jTBZh8uQ1ynW/ztXVknP2FEDAMFEwXv0ASIAtJ9bMqfZeFYSTDNB
-         4zb/9KKykFaz/OL6zD3FUx6ebrcjXOGZkHUDBHKmWwFJcTUyJGw67N1CJy7nTzkmP+yd
-         AXjg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798762677; x=1799367477;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=yC1853tRRIXMJGYx3MXsYiizZ2B51xNJTAQrIqwqzDA=;
-        b=ZzrwGZ93yYPc3mM5oPWfT0u1urPQaCr7DyNkPvp877Q6PHeBuzUh4Yu6EVDUan2Guk
-         NQtxrSg8MZjoydZ76/6+VXPKExdCtrYme6o4hdy24B6SRr/4h7SR6zKwxNd+ebMixoM3
-         lz5mb/GxCSEl2QLLyG1QI4a4IYs+F/s7O1Q1tuB+yVDqQuBDIRaECqJlqE95cDG3bC80
-         jcIopeNamO04SDl8i8/G32tv8OM5PYWj5fcWrA75p7u60qBJ+Uf1Px0Po3l1xm7WyMtH
-         5yoALP97FcgdWtRuCRY+UZ7cUS8ZrRtRtgd3XU6OB7aTSGHNmV93/5iK/o/fb74EcCTB
-         ceQA==
-X-Forwarded-Encrypted: i=1; AL+hErEkmkqLXYGvsfCqR2D8NxvbKtRv6gg+bPevhopNlyvMJHYyHbrfWpXf07zjp9gWGJ0hbkOLFjQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFgC+IfrUJEGS4kHmaSeygunz313iPC2Li8IILk7/xd1tiQmlh4
-	QDSdDFvQXb93kAT0Q7tKwux+DHYPRVQZvzIvey4u6hA9jwUepysVnpDe
-X-Gm-Gg: AZFdTZctrFMl8IpsdMos08v/GEzXjWzUoPppUoH8nmvrJsdX/3wPFUKqvZmIjuAYZnu
-	t8cni+hZ2qM72GVDMswugzPnxL9lLpV9zb551o8ruJtZCTklZOSB+rXSyoH86ifleUP22AOdBbG
-	oZ5/PlwuBkIH5l6a02oyg8CP3N0BVq7EkZn9d2l7tNexrYrqumLv00u2bojnzB3toHJUr310BLN
-	Rm/PRCPD0K+l9Pb04UzXd7kGw4oazTIWHEwt5F9ckaLwwYJFOaCO+MQgs67vq/Ybnk+toXY0tKW
-	VK9g2UldtD5VFBfPKgtEYuDWclFrS1Xph5p/KeF6Z66HtjK5KpuD0D5ggurl8dk3IEHQudIWL5x
-	i2i5z7IaH79bLMwz7brNt7ryPuiEbk3h9wZfM9ulSKy43M8nDB4ijzfxrG7aS7YJCWxo8IX7QlQ
-	GgJJtlD585LxCJ/7dmGIm1M5OUWDj9JQ9AyWdOjAvkkFw9WJ61ENrmooC55I28b05zfifKi/Fqx
-	qJgbX8Jo6nHzwQuSjT93+WvoeqUTn0LAaX9mFKRLGbRySJyw+bznLOAhv9/zeL15LkmoRC6wpj/
-	YtLQqThfzDZWCsS5p2BrR1lshi7+6KT9H+krBg/RE5NZWbS51u/Zq/0ngA==
-X-Received: by 2002:a05:600c:8b6e:b0:4bf:47a0:a121 with SMTP id 5b1f17b1804b1-4bf47a0a3e0mr64151115e9.26.1798762677550;
-        Thu, 31 Dec 2026 16:17:57 -0800 (PST)
-Received: from [192.168.0.13] ([24.133.120.15])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf4456d0c0sm151397605e9.13.2026.12.31.16.17.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 16:17:57 -0800 (PST)
-From: =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
-Date: Fri, 01 Jan 2027 03:17:51 +0300
-Subject: [PATCH] usb: chipidea: udc: check the endpoint number of
- ENDPOINT_HALT requests
+	by smtp.kernel.org (Postfix) with ESMTPS id 7D18E1F000C4;
+	Fri,  1 Jan 2027 00:18:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798762682;
+	bh=8MI3YzIGyiY+uoB0BocTItcWzMuL7d1FdG90HS1Clag=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=OpYsXZM5U/RJf9XZQUyx3HTMDLhJpow2hs0MJQbMAqDCCCIaLomMOrHUPrNVjWgRz
+	 RKPV0HtXHLu4EEEJMPFNweoLW1Mr45Qmt5ulhhsg66up6Mvg4LXrzeVVodrUjB4dD2
+	 3w9CzN1JsbH0uZLfT7EC5HSGqXzlHyIxbQvW2uabmQFPZe3fdT2DDwO4jv/olC6kzw
+	 QrZU33LUFkOeKXfILj5+cap3FIda2atCgZBRWNaDSNWfW5E4SS96W/lrnItepiw482
+	 jW+/T7pu34+AAKTtnen65EyRo1kITTDi2l3rsZ3O7+9OoGphL47Tuj9KuSnn2o0kZp
+	 W77eQTyw8bWFw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 05CA054F4C;
+	Fri,  1 Jan 2027 00:18:01 +0000 (UTC)
+From: Mikhail Nezhinsky via B4 Relay <devnull+mikhail.nezhinsky.gmail.com@kernel.org>
+Date: Fri, 01 Jan 2027 01:18:00 +0100
+Subject: [PATCH 1/2] fixp-arith: Fix overflow in fixp_linear_interpolate()
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -93,81 +83,88 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20270101-chipidea-windex-ep-v1-1-a5f7c1229bcd@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMyw6CMBBG4Vchs3YSGEdMfBXjAtsfGBa1aeWSE
- N7dqstvcc5OGcmQ6VbtlLBYtlcoaE4VubELA9h8MUktbSPnmt1o0Tw6Xi14bIzIclUV7VUv2lI
- JY0Jv2296f/yd5+cE9/6e6Dg+Jrpuh3YAAAA=
-X-Change-ID: 20261230-chipidea-windex-ep-274424f44546
-To: Xu Yang <xu.yang_2@nxp.com>, Peter Chen <peter.chen@kernel.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, 
- =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
+Message-Id: <20270101-ntc-wm474-v1-1-fee10c8b1ae1@gmail.com>
+References: <20270101-ntc-wm474-v1-0-fee10c8b1ae1@gmail.com>
+In-Reply-To: <20270101-ntc-wm474-v1-0-fee10c8b1ae1@gmail.com>
+To: Guenter Roeck <linux@roeck-us.net>, 
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+ Sebastian Reichel <sre@kernel.org>
+Cc: Linus Walleij <linusw@kernel.org>, 
+ Emil Dahl Juhl <juhl.emildahl@gmail.com>, 
+ Sascha Hauer <s.hauer@pengutronix.de>, linux-hwmon@vger.kernel.org, 
+ linux-pm@vger.kernel.org, linux-input@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ Mikhail Nezhinsky <mikhail.nezhinsky@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798762676; l=2318;
- i=sariorkunemin@gmail.com; s=20261103; h=from:subject:message-id;
- bh=RiB33/GA3fKZRAs1ms1rXQpy9ImKnAy/cXJ4id482mg=;
- b=4nNnO4H5tsI+jutWmj4Lskp0NmNItP2Ezi+SmmBszHtUxinaD0TBNHEnY5YlzRNt4rS58qbwN
- HtKawckOvnrBwioEZzwyfKkWgvkJ2qEQsMKxlyOapX3HpK/7qBwppe9
-X-Developer-Key: i=sariorkunemin@gmail.com; a=ed25519;
- pk=MJ3Y3somkGDQVAXOSR189QAqWOcfzYCRkL1cSQgJXnE=
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798762680; l=2334;
+ i=mikhail.nezhinsky@gmail.com; s=20261230; h=from:subject:message-id;
+ bh=aVpZ2VBMjCFkDWQVlF+USPwc+Sho86IwBT3ie8GaUII=;
+ b=D8tPDYryDojBCMADcfZMjFqUQUQOMQa3yxnk8xX5CZQ/KkdFX/xjn2S7SXSiqM4mos/ehiBMD
+ C9sESqrNcuQBaMFEgJ9/GbvfolVJyj/j6+A7tXWch9+II0qfI34aBdW
+X-Developer-Key: i=mikhail.nezhinsky@gmail.com; a=ed25519;
+ pk=GPXxywd0/I6QsnzylsA6w4lYLXfW18h5IFahcmpO55w=
+X-Endpoint-Received: by B4 Relay for mikhail.nezhinsky@gmail.com/20261230
+ with auth_id=2051
+X-Original-From: Mikhail Nezhinsky <mikhail.nezhinsky@gmail.com>
+Reply-To: mikhail.nezhinsky@gmail.com
+Content-Transfer-Encoding: 7bit
 
-The SET_FEATURE and CLEAR_FEATURE(ENDPOINT_HALT) handlers in
-isr_setup_packet_handler() take the endpoint number from wIndex and,
-for IN endpoints, add hw_ep_max / 2 to index ci_hw_ep[]. Only the first
-hw_ep_max entries are set up by init_eps(); the rest of the ENDPT_MAX
-array stays zeroed. On a controller with fewer than 16 endpoints per
-direction, a CLEAR_FEATURE for an IN endpoint number of hw_ep_max / 2 or
-above makes usb_ep_clear_halt() dereference a NULL ep->ops, so a USB
-host can crash the gadget with a single control request. An OUT
-endpoint number in that range selects an IN endpoint instead.
+From: Mikhail Nezhinsky <mikhail.nezhinsky@gmail.com>
 
-Ignore requests for endpoint numbers the controller does not have, so
-that they are stalled like other invalid requests.
+fixp_linear_interpolate() multiplies the two differences in 32 bits.
+Two callers have tables with larger products, so they get a wrong value
+between some neighbouring entries:
 
-Fixes: 4c5212b76889 ("USB: gadget: Fix bug in endpoint feature request processing in ci13xxx_udc")
+- ntc_thermistor multiplies millidegrees by ohms. With entries 5 degrees
+  apart this overflows when they differ by more than 429 kOhm. That
+  happens with ncpXXwb473, ncpXXwl333, ncpXXwf104 and ncpXXwm474 in
+  parts of the range below -4 degrees C, depending on the sensor. The
+  temperature is then wrong by up to 10 degrees. For example, an
+  NCP03WF104 at -29 degrees C is reported as -21.9.
+
+- power_supply_vbat2ri() multiplies microvolts by microohms. All
+  voltage-to-resistance tables in samsung-sdi-battery.c overflow in a
+  part of their voltage range. For example, eb585157lu at 3.43 V while
+  discharging gives 388 mOhm instead of 203. ab8500_fg uses this
+  resistance to estimate the charge.
+
+Do the multiplication in 64 bits. Values that did not overflow stay the
+same.
+
+In ntc_thermistor the same product was open-coded before it moved to
+this helper in commit bd56c1e9603a ("hwmon: (ntc_thermistor) Use
+library interpolation").
+
+AI agents found the problem and prepared the change and this text.
+I have read both changes and take responsibility for them.
+The old and the new function were run outside the kernel with the tables
+of both drivers. ntc_thermistor and power_supply_core were compiled for
+x86_64 and 32-bit arm. Not tested on hardware.
+
+Fixes: 8d502ef682fd ("fixp-arith: add a linear interpolation function")
+Fixes: c8aee3f41cb8 ("power: supply: Static data for Samsung batteries")
 Cc: stable@vger.kernel.org
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Orkun Emin Sarı <sariorkunemin@gmail.com>
+Signed-off-by: Mikhail Nezhinsky <mikhail.nezhinsky@gmail.com>
 ---
-Same class as the dwc2 ep_from_windex fix. Affects controllers whose
-DCCPARAMS.DEN is below 16 (for example 8 endpoints per direction on
-i.MX6-class OTG cores). Based on current mainline (f69035c81d). No
-reproducer was run and I have no such hardware. Build-tested with
-LLVM=1 W=1 and USB_CHIPIDEA=m, USB_CHIPIDEA_UDC=y.
----
- drivers/usb/chipidea/udc.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ include/linux/fixp-arith.h | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/usb/chipidea/udc.c b/drivers/usb/chipidea/udc.c
-index c5f553a28d..10299097b5 100644
---- a/drivers/usb/chipidea/udc.c
-+++ b/drivers/usb/chipidea/udc.c
-@@ -1380,6 +1380,8 @@ __acquires(ci->lock)
- 			num  = le16_to_cpu(req.wIndex);
- 			dir = (num & USB_ENDPOINT_DIR_MASK) ? TX : RX;
- 			num &= USB_ENDPOINT_NUMBER_MASK;
-+			if (num >= ci->hw_ep_max / 2)
-+				break;
- 			if (dir == TX)
- 				num += ci->hw_ep_max / 2;
- 			if (!ci->ci_hw_ep[num].wedge) {
-@@ -1432,6 +1434,8 @@ __acquires(ci->lock)
- 			num  = le16_to_cpu(req.wIndex);
- 			dir = (num & USB_ENDPOINT_DIR_MASK) ? TX : RX;
- 			num &= USB_ENDPOINT_NUMBER_MASK;
-+			if (num >= ci->hw_ep_max / 2)
-+				break;
- 			if (dir == TX)
- 				num += ci->hw_ep_max / 2;
+diff --git a/include/linux/fixp-arith.h b/include/linux/fixp-arith.h
+index b9fb53f..b652a00 100644
+--- a/include/linux/fixp-arith.h
++++ b/include/linux/fixp-arith.h
+@@ -162,7 +162,8 @@ static inline int fixp_linear_interpolate(int x0, int y0, int x1, int y1, int x)
+ 	if (x1 == x0 || x == x1)
+ 		return y1;
  
+-	return y0 + ((y1 - y0) * (x - x0) / (x1 - x0));
++	/* The product of the two differences may not fit in 32 bits */
++	return y0 + (int)div_s64((s64)(y1 - y0) * (x - x0), x1 - x0);
+ }
+ 
+ #endif
 
----
-base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
-change-id: 20261230-chipidea-windex-ep-274424f44546
+-- 
+2.56.0
 
-Best regards,
---  
-Orkun Emin Sarı <sariorkunemin@gmail.com>
 
