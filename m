@@ -1,96 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798823565;
-	b=FYf8i6wX9a/ZT2AwlVYpX+MaDNa8qTSzwEk/1jOp2dZPAhOK/HpFCfPbddyISL5YsAlJ
-	 2aV/2xMMgO3QNGFAKZcbgSUulLPmpfW9axC9ArQuYnAkBU9QZ24rfLPU8Nt+qI7dasbku
-	 7WjGJwonYbzH5xEdY5mqhgsRIuczDoEzpTKEeNQhERSaEScCfVul6FgJpOzrAsopUtASe
-	 gC4lhRFwn8pLO+AdIkWqGrlMf1aFbVNU9TWUhDHgs+qJdzUjHXd7Pj9hbfChkbQcfvXsO
-	 sjjBCLLw4At3nn518SkpS8iJsRYQ6Gnsc4P4jv9PKKmLYndODYAK8Rvx+VvvlKmr1hA==
+	t=1798823573;
+	b=3nalWHzbZ5DB5kgYTD0YdA0D8VHywJet0WDPsl8108To0Hkc/N3MvFrgKnnbcrdUSTQe
+	 VqYGzHMbYYuiUv5nEi6jqdy/iOcbzp1g5DiFij4I8cbEsNjHyQ0SMyTNBMr298f0m6w+B
+	 V75iPtuTs5iquG7jp+d779r3QW8wsa5xInImPELugpQTO3MtxehCqzNPp9VU/ZjJeq8Vs
+	 krEFx6pRmCmSxvKIuh2xcrmcJ+8UwwjSqrc42lqxZxqT2DGg+YFJAC1jKA0IcTkbLrSqn
+	 dFFJBEWDb/XA0z7UAcwotsq9t/Ahr0FZSSBe9Tukg2cvygionJiiSGBdAUaG0YMwjOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798823565;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798823573;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=+nuI7gLnXe1HJvoFpqA0wRCiqNgQ4qdB0EQJa0/kL8o=;
-	b=RNBeUEQDU7NSsRQMNTFFuqRcqbv7qL3QS8DwBwkX61ZWn1kJ2hpVCjfKT6uXnkX7SsV7
-	 GN7potDB06UIjg0+niweC6fMcIHRsEVdCDeLXpR5Dqux9MwzLor/IysqnbwvMFgYbxM/t
-	 Cpwhw6tvSRbIxCQZoQFxLroZXxc0QjWqrVRgTXV9sA/QB3Od7Uoqro1iE64NpvK3NE8K5
-	 pApESEa6G6uiGhQj4kwe7GnZOqQcR0Seb5/SdGhAGQixeEfo1NAEaPgRTbfsQFBXsXe+Q
-	 vmjFtc+AvxDFMGb5n/A9DgPJGhr2DrLBLFW9ohOk0Ba/agkTB6gr2a3F6srnlRYATKw==
+	bh=k5/vgUNuCkCGB3LlcUlzrBhfACjCvcepe6/mhWEFkLw=;
+	b=beTiq7RevuhthXDNDv+WYc6GRkx1QtXR3fqTRvtQrlNZfku1PgBHNoJHkkaHgvjmHORN
+	 e7JM1i8R1EGobP6aPW2tIU1yFtCgk8R+njbK/rqdQmnzZ2XWI08kWBoP7cQoO8AncaYUB
+	 4bWDq89edky+0yJdtDhvVRu7mztTAknK/IhwaXl9zB9XStkiBUqYn9uOqrIWwFih8XauQ
+	 fkSQ2sUaIrj3hiyMOWB7PNdyM4M3BJqtsNZeVTb5/O6pvuQGipUHXrsdrqsqzyb6pJYIy
+	 xSLXq88X9ZbeVCqabZltcozhn03/f0rntO764JB4zNnHI1P91OPQePxBUmV03KWLRqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="VK/52vjU";
-	arc=none smtp.remote-ip=209.85.216.51
-Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vK3+PqeD;
+	arc=none smtp.remote-ip=209.85.214.181
+Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A886606A683
-	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 17:12:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A886606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E21CA606A31F
+	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 17:12:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E21CA606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VK/52vjU
-Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3b9c2ca9474so4028899a91.0
-        for <stable@vger.kernel.org>; Fri, 01 Jan 2027 09:12:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vK3+PqeD
+Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f7607efdb3so78264405ad.3
+        for <stable@vger.kernel.org>; Fri, 01 Jan 2027 09:12:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798823564; x=1799428364; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798823572; x=1799428372; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+nuI7gLnXe1HJvoFpqA0wRCiqNgQ4qdB0EQJa0/kL8o=;
-        b=VK/52vjUqY7mtcNaCGjGgxJz3AeeQJkBf/4m2DquewRosJREzqp5yn2Jm7EEPbejh9
-         +xOb9EBk0Grw/AsQNZMl2o2xmKmmeveFVWdPkz6Eir5IyLWGQaRcNrEumlCcOO8C4r/X
-         3Wzjy+USZLcS91wBF55UT5dAuds+0xBJbNoxSVmBdGObwY1F47PlGOA2kqSZ5Jpl9dtw
-         LDJ8cxrDNGjmH3xOhHHH6fe8Os/84ri/9FYyqyzBiXJVEIvbhVlI9ol4Dcqq0PWtZ/Lp
-         mnrrVZt1xuadQ5xsS4t25ZsrFOGh75G2kypnAEf3rSyd5g7a7n6AjpMjpNqJ6gP6xlfp
-         rrgA==
+        bh=k5/vgUNuCkCGB3LlcUlzrBhfACjCvcepe6/mhWEFkLw=;
+        b=vK3+PqeDhUQR84yAITQjlnITHr3x1aSXYqLQqJKaB/TEq3HsMCJcCl7iXlbeNpMEvO
+         Pc+4b6bEVl6ZQpunGNRAG0WPdZfxHQ4O4rhvuYhSOySi868DpuJ6HiurEVHrGQypK0pT
+         Ir7F4QKIo3etrUTJNVkhKASE2EOOrbkBc7IHmeW6WfGw67Ng6feyqgQMeUy+MybUBUT7
+         wPSbsrSQR1i+EBmXWbPpBbfC8HKFfF4pxzBBelp7pr3/S0cPVzsCns3h6IB/VeoSzuCR
+         ahqaOl0nzB6Yq1TfQOb6JJzrGl/b6k99ltjagOBnbg1cnJ6TnTUBkhBQ0xfDGQDInjdB
+         HZDw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798823564; x=1799428364;
+        d=1e100.net; s=20260707; t=1798823572; x=1799428372;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=+nuI7gLnXe1HJvoFpqA0wRCiqNgQ4qdB0EQJa0/kL8o=;
-        b=andOdmXypIjqIUL4k1YLTv7i+TIMcsp4wUG3pO7l9lA/2Gs0B7eUPAwVsb8yH/AKb9
-         fDMkwKiHIizU5BtCA9ZIGDb8fBgPOQD98UsfiAvktAnJtkVZkEG7C/zzqcoNotuUYCaO
-         AydmfhdNJXmEBJqWPn6R9VXKp/2IhPffnxXpxBYLWJcvwq+KuAuYhdeagdgrjU/ct7mv
-         DSR0HqxP50KvZA0DCEucRGL+fDYFYoL3sVp/jITNn2vWpCsaj1IjFv7ENy594OYvqwT1
-         vNoT+4eKuO7zcbl9AxSJFNql9Z8ZOH22pZgTqGbo+h0yLbl3kqwZxFnZGOumP6ipDyrD
-         x84g==
-X-Forwarded-Encrypted: i=1; AL+hErH8xAUXbV3ho+uiBIvbplt7oM4DHj1M4EJXof15c/PXTSOuj964Wu4b368JyxMCElzhtDza2sA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGjbh4G4LPNWfWwaM0Z9Dgs34fG3H1+CkSmt7c8gZ5xkvoEIfDU
-	uFvPt/e06WrycoXL0vLVGMwIiYCof/1oDiBDzajpBks5FM0eVaYHuKca
-X-Gm-Gg: AZFdTZeWGhpP3KugwXBBILvMHFh9ppqQt/o1d19zyDbLg46oMKoFMzcc9M7O0HrCc/Q
-	+2t2JRCwmn7vdGukrt7lSwyskc1caLLEJcdLim2U6s6QM7so4y+3CQOPIplMgKQXEfHGY93xgd3
-	+2Pv1t4q7g3a0Nl1rNvCq4LEpwbggR3lvbWzOiRtbNBYeVqYkgcl5hQhpeUVdeiHL+MOuGOtf4W
-	lQ9vp2rQDeZI51tx9jcWysELNyCRjt4p0ynMNmJFMST671iEttk2XVjlgkZkAmN/yk2EwJ5ovMH
-	QsT4OLrG4hRinMqxOkq9ovk9xQJD4DHt2Ti3bScXitmTl0+oLzP5hu3A4cFJ3ycC6TvHh+LPvBV
-	JAe0TD/AfFNGx+mSLI0VcXJ1O9c07mVPHT0Ki4PdgC4xop1lJ9U/ocQjg24LAA0NKGgeVtdbi+y
-	ljMpZ2cawTzOn5F3E22oCMdKB4FJd+zjiFslnFhcxx7GJR8c/TPZ6K4xdJLPsKI3XLMZD2y7JyG
-	180HJDfdXHCQ0Qv3jriMBxDh882I++bbHNijnkPWgAaTdPQsOfh+d56Has8aEBUW1MxJ5HDQ5Gv
-	rdnAoNbpGJiPSP0izFmSm9yk8yfv3mnIRCDPjsJlRi8uBHH2p1GWCI9nkXhH
-X-Received: by 2002:a17:90a:d88c:b0:3b8:bc19:ba83 with SMTP id 98e67ed59e1d1-3bbbb48b3afmr23923735a91.14.1798823564507;
-        Fri, 01 Jan 2027 09:12:44 -0800 (PST)
+        bh=k5/vgUNuCkCGB3LlcUlzrBhfACjCvcepe6/mhWEFkLw=;
+        b=wmzzoVO/+dNAGX0YEOoeGEPKsPrfDtx8N0GGPk36rQ6B4QTH7rDusRUOFJ0KwhYWRx
+         SOawqCoZinonlHSdXHb1iGynOx/AAEm+J/P3WbMuQj1rApft7n7NrtzHobuB4pv7uE5L
+         +FjvyR8VcrHVvr1aKbgMhKvUfb2T+YvVvbjdZuJYtu+2hr3YTwaR9tCU/pck15r6poWn
+         MXO8VOkJJTkdJJasPZmpbqzSYfbtaI0af2XxDZRWW3qBUXi3I/ug5FzGPHrLMxjXoJ1z
+         ns+QOVypfXeFkKB97bJWHO3QCh2tcGejvXj7CxKFrhBQ8S+QnRwnrfD9ClJo02ZfQCT5
+         +zwA==
+X-Forwarded-Encrypted: i=1; AL+hErH/X4KR/S1M8DRQRZ7fFABbN9SQPvGbjoQZxtkpCCQ8jzWddpCqF+ZthFwF2hYW4gKY6KS86Yw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHn8t1ipPmsEYTxN3stWaphgm5dadhw6Z49CAAQVW7vLbuM3ZnB
+	Y92BTUZKOMFA8Ojm+73ZoM31PKV2dt3pdRp5qatUDCSRvJTo6jBziP9S
+X-Gm-Gg: AZFdTZcPfTtDkN+9Lu8TJXaD56PR5u82esmJjgdeqXY5RWobR9yiULw5yrFY6yLRFcz
+	OerLz3JNz8E/ETIWYHP02q6JA9T4Jh3QE/CN4UdmZPKpmevGdsfpNPSP4xJWLehw6Ji0cCSanO/
+	xSy7DIxH1f1YZlleta/x4qsLInICN3sdxw5j12ohwFDbnQSqAPjbN/OCK24YXp26dHm4gNju3cc
+	pGzayPWV/DO3QtUPse1oEsSDn50tMpZlqvRwYHTlaOZ4qf+roypESQ7v7P5edf710U0pHJsLR+4
+	cYs+ooDqPBAgyID/XMO6ny9JU1C4RgP4XI/eLZ5m7D1F/ueC7KN0FlA/5fMpxYBMNBaySkV72RN
+	7JIqMNTODETBR3zZALJDMCb0KY1WpAmUuZOfjSuTPuCeQzTbfmMFqN/Epm/usznQgfiVFM3goXt
+	h3nnBGVahU7cH7SfyBdPlqErC9BkJ0horpdMrhv0vHG84VVHxXdRD5Rp3FAXXB9oSkBOZ74EZdc
+	+IpX7COE1jIFkasSdNJMDFM+Haa2bHYkjN4yghsAJkNxafmuk89B8dtvsoHmo6zeXAR+NbN0Rf1
+	BeJuY84LyumPCebhKZ722pKKvOiEaFRGgSMlHTThK0B0D9xjXVhl0w/BOQJWj22+DSoRNbzM+CH
+	MclUE9so=
+X-Received: by 2002:a17:902:cf42:b0:2f5:7ba1:2b15 with SMTP id d9443c01a7336-2f772386f2bmr269438965ad.56.1798823572204;
+        Fri, 01 Jan 2027 09:12:52 -0800 (PST)
 Received: from vineet-kernel.. ([27.7.107.200])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bcf781cd61sm13194222a91.16.2027.01.01.09.12.40
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f840ff1855sm89832985ad.51.2027.01.01.09.12.47
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 09:12:44 -0800 (PST)
+        Fri, 01 Jan 2027 09:12:51 -0800 (PST)
 From: Vineet Thakran <vineet789thakran@gmail.com>
 To: jic23@kernel.org
 Cc: Vineet Thakran <vineet789thakran@gmail.com>,
-	dlechner@baylibre.com,
+	Michael.Hennerich@analog.com,
 	nuno.sa@analog.com,
+	dlechner@baylibre.com,
 	andy@kernel.org,
-	andriy.shevchenko@intel.com,
-	petre.rodan@subdimension.ro,
-	siratul.islam@linux.dev,
+	eblanc@baylibre.com,
+	linux@analog.com,
 	linux-iio@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v2] iio: accel: bma220: notify trigger when reading data fails
-Date: Fri,  1 Jan 2027 17:12:38 +0000
-Message-ID: <20270101171238.1083397-1-vineet789thakran@gmail.com>
+Subject: [PATCH v3] iio: adc: ad4030: do not divide by a zero-rounded PGA gain
+Date: Fri,  1 Jan 2027 17:12:45 +0000
+Message-ID: <20270101171245.1083542-1-vineet789thakran@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -103,51 +104,67 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-If regmap_bulk_read() fails, bma220_trigger_handler() returns IRQ_NONE
-without calling iio_trigger_notify_done(). The trigger's use_count then
-never drops back to zero, so iio_trigger_poll() and
-iio_trigger_poll_nested() ignore every later trigger event, and buffered
-capture stops after a single failed bus read.
+ad4030_set_pga() turns the requested gain into a fixed-point divisor
+and divides the reference voltage by it:
 
-Notify the trigger on the error path too. Keep returning IRQ_NONE, so
-that repeated read failures are still visible to the spurious interrupt
-detection.
+	tmp = DIV_ROUND_CLOSEST_ULL(gain_nano << mag_bits, NANO);
+	gain_nano = DIV_ROUND_CLOSEST(st->vref_uv, tmp);
 
-Fixes: 5c27f1332282 ("iio: accel: bma220: migrate to regmap API")
+The only range check is in_range(gain_nano, 1,
+ADAQ4616_PGA_GAIN_MAX_NANO), which lets very small gains through.
+mag_bits is 15 or 23. With mag_bits = 15 a gain_nano of 1 gives tmp =
+DIV_ROUND_CLOSEST_ULL(32768, NANO) = 0, and the division is by zero.
+Architectures that trap an integer division by zero, x86 for one, oops
+on a sysfs write. arm64 silently returns 0.
+
+Return -EINVAL if the divisor rounds to 0.
+
+Fixes: 185f7b6cee61 ("iio: adc: ad4030: Add support for ADAQ4216 and ADAQ4224")
 Cc: stable@vger.kernel.org
 Signed-off-by: Vineet Thakran <vineet789thakran@gmail.com>
 ---
 
 Notes:
+    Changes in v3:
+     - Use a mag_bits value that the driver really has in the example (Jonathan,
+       sashiko).
+     - Sent alone, as the ad7768-1 patch of v2 has been applied.
+    
     Changes in v2 (Andy, Jonathan):
-     - Keep returning IRQ_NONE and only add the missing
-       iio_trigger_notify_done() call.
-     - Dropped the Reviewed-by from Siratul, as the code changed.
+     - Split the ad7768-1 and ad4030 changes into one patch per driver.
+     - Add Fixes: and Cc: stable.
     
-    v1: https://lore.kernel.org/r/20261213104937.232440-1-vineet789thakran@gmail.com
+    v2: https://lore.kernel.org/r/20261221094625.69396-1-vineet789thakran@gmail.com
+    v1: https://lore.kernel.org/r/20261219181335.348114-1-vineet789thakran@gmail.com
     
-    Compile-tested only (W=1, sparse, checkpatch --strict); I don't have
-    BMA220 hardware.
+    No hardware is available for the ad7768-1 / ad4030 ADAQ parts and there is no
+    SPI slave emulation rig for them, so this is a code reading fix with no
+    kernel-level reproduction. The arithmetic was checked in a small userspace
+    program: built with -fsanitize=undefined, it reports "division by zero" for
+    gain_nano = 1 with mag_bits = 15 and 23.
+    Compile-tested (no new warnings) with the driver and its dependencies
+    enabled; checkpatch --strict is clean.
+    
+    In ad4030, gain_nano = 1 passes the in_range() check and gives tmp = 0 with
+    both mag_bits = 15 and mag_bits = 23.
 
- drivers/iio/accel/bma220_core.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/iio/adc/ad4030.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/iio/accel/bma220_core.c b/drivers/iio/accel/bma220_core.c
-index 23eff578158c0..5e3da5c0990ab 100644
---- a/drivers/iio/accel/bma220_core.c
-+++ b/drivers/iio/accel/bma220_core.c
-@@ -234,8 +234,10 @@ static irqreturn_t bma220_trigger_handler(int irq, void *p)
- 	ret = regmap_bulk_read(data->regmap, BMA220_REG_ACCEL_X,
- 			       &data->scan.chans,
- 			       sizeof(data->scan.chans));
--	if (ret < 0)
-+	if (ret < 0) {
-+		iio_trigger_notify_done(indio_dev->trig);
- 		return IRQ_NONE;
-+	}
+diff --git a/drivers/iio/adc/ad4030.c b/drivers/iio/adc/ad4030.c
+index d619501290831..7847d6e278b09 100644
+--- a/drivers/iio/adc/ad4030.c
++++ b/drivers/iio/adc/ad4030.c
+@@ -504,6 +504,9 @@ static int ad4030_set_pga(struct iio_dev *indio_dev, int gain_int, int gain_frac
+ 		return -EINVAL;
  
- 	iio_push_to_buffers_with_ts(indio_dev, &data->scan, sizeof(data->scan),
- 				    iio_get_time_ns(indio_dev));
+ 	tmp = DIV_ROUND_CLOSEST_ULL(gain_nano << mag_bits, NANO);
++	if (!tmp)
++		return -EINVAL;
++
+ 	gain_nano = DIV_ROUND_CLOSEST(st->vref_uv, tmp);
+ 	st->pga_index = find_closest(gain_nano, adaq4216_hw_gains_vpv,
+ 				     ARRAY_SIZE(adaq4216_hw_gains_vpv));
 
 base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
 -- 
