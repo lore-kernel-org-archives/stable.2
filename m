@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798770081;
-	b=TOm8z8l6btsM6y9+GsGWJNxjImUM2t9xgLPLyo/6F52gcTp/DTn30sXMB1TJ4ZN8sk/u
-	 Ftm2BCM0685UGlYtIaQN2rB3hQu6oIRYQqU8EZGxcJdudsB+CQ/hz71eXKqqX7icV7dCp
-	 3bclgXN0+ZRRhDuQxDIgY60meZJyNb504ax+a853SRCizCanc7vLmkDlmFIMO+2E0mPnS
-	 ztr1H9Rca6TxzQdHmi2AyjPbuCZ/iNoKmSXFDjeu2EKWSN1t3s/Dz5wJ97g9hFwua8qNp
-	 zBZQX/G394SM2XPs1DZ9qAcGlNsY7eyBrb5YbLod8xUZcJkMEh0OI7xZeheMCjc8W4A==
+	t=1798770082;
+	b=T7nq/qtXdNVhd2FSABa/KXdL0aei1b75und5tt1VIOrCsT5pjiaimiTOoBY4lY2aToP2
+	 sA2qoM1ucTQ5H2PNuE4ZpQudz4TRxa5OjHzgTa7KOYv/shLF/1JrXhDKpncxyGMHx1liz
+	 7jj1MLOrWYAnKlSqCJ0TNV9h+YolUkdFhbO/pGq76DwfQmk6zGQibCg4Q5qO+Ry6PV6yK
+	 oGVoHtoB0kE4cGjGMy+J1ynPwy+Hz0D4DWexpPafS93zlyqtoIYjuWBaqeq8WT7Z2J64h
+	 SHjYTgwi19p/H7eiU6eztAzHsbhdqvPrk3/dAoYtYNQbS3PJN0+wkmBUkLEt5a3pKWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798770081;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798770082;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=WkJyHeQ7w+HDHYrgmRBQuaJ+OSkKDiWvWXsiV5iyxtk=;
-	b=kgnpsz876dMtzhhjvB7Oc2Zl+ZJpHz8WC+3LH8mBIkc0G5BGJvP+/x1Fy+56gZNB6Z44
-	 DIuqCKCCkmC9JPW8RpdpaOyJ3rMInThslm5XfQrfIaDCDBZxxo8bDHDqumb+p2dQnYtls
-	 dE/C4CTriCLqyFrvYDVGZHDmY3HcUQ02kOo+PO6ltrFbj+nm9nruvPejfZMflerLLoS+u
-	 4X/kd4gyWLM/pOezKFGwZMPLv+G5tqk1S74VM/e+lr3g5l6zTC39yhvcIIkyxu/fjv7ws
-	 9oA0mumh9rgBe8f2BC9tXW0T3tXR6lJ6lVq4aa+ODjjFj/6wigtUdGKg8p/xBgteakQ==
+	bh=lu3zlwAg68H8s5YmmosbretsKcFCqNqkfzzF96Q+XEw=;
+	b=mfDZ6bC0hOGZvzEsAKJrdi2CEzNJnqr3Jj62fXgSNyA7PcrM6b/+MwS2xp+dYj+K1dWV
+	 l76gNFOrTw3Ch2bzNz2kewIfySn4LOuf91MMitdvXPPRNQV1YI1U+KwL4HEcofUGwYlZS
+	 NRNdInf5kojRsyoiBt6Fgs3232aO0dxvEk+WVvS1W+1FzSs9ewJkpvg1QY62ENPSc3UZK
+	 9SN+c8f03JzvkaTM6cGIvuUysnFuVZ454XnWt/q2kFuwj8jOhMqS7VbxXpvckIWZGtSHe
+	 Li1GBV0F92aIRTjPAXpYPZQNyhaDxarqmEz/tH91u32XZeUYddzlCDIQ9zEPvi6e5Hw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iHmnrbwx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H0fSw5vK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A657606A68E;
-	Fri,  1 Jan 2027 02:21:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13F7C606A688;
+	Fri,  1 Jan 2027 02:21:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iHmnrbwx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E9C981F000D0;
-	Fri,  1 Jan 2027 02:21:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H0fSw5vK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F4A71F000C4;
+	Fri,  1 Jan 2027 02:21:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798770080;
-	bh=WkJyHeQ7w+HDHYrgmRBQuaJ+OSkKDiWvWXsiV5iyxtk=;
+	s=k20260515; t=1798770081;
+	bh=lu3zlwAg68H8s5YmmosbretsKcFCqNqkfzzF96Q+XEw=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=iHmnrbwx0gG8//C/qb/OrWskVy15jMSyWJq/8/cfbT7fO1YTTkgu5LJlHB/jyXeqM
-	 KqLje/d1sN7bJgXKRP8lmahWgwOuLC2kPwxM5pXvrJo9urz1h8NwY17F39sswIJd3H
-	 oOXRZ8ZjsgFgRjla2rDy5zdxlVLLnSklKRL6Svb8HlKJyLmXWnGgg6jnVr0akzli6b
-	 jlIbV2aP7g4JNSuH2fr6BNSzkufTU/Ufbaa4srybPryLTfSQNbpO0oQ8QPppG2V8/E
-	 RWoI9IwizlbJCSizMkRdXOXzYZSjAgb1qaNrDuoqC5NhlobWDyOjtgu+jp4AL5Ljo9
-	 TeewU7B3hrCYA==
-Subject: Re: [PATCH ipsec 4/5] xfrm: hold the netns and the input device
- during async crypto on output
+	b=H0fSw5vKGwDOI28a7KVpVAHzNPTi5N9h0akKMs46wEUkmzhxLiwvJXHZWQALt3BiV
+	 EFG//lCykHeJbO1pF5xRX6FINqGN6agkaZuX2KjwnyuaxjS4EJqaCARePbDyW/seh2
+	 rrnUzZLdQhTJE04WnKN7tIqghf+wpsDJgyrF7YmARaYEdTKh8eaYw+72TUlPbrJmZB
+	 uywISWi2YpAygLhMtKY3oM2FltsaE76KXaWkrQo3Q6jXQzGMPIQ965NRR1MvndfQKc
+	 6fXvuHvkIlcUkanOmNj+vCDf+EsvjKZ/x9F94lFU/tJZhl5NBf7kgLDS4RyIqA6ABC
+	 MLflY/CU0REhQ==
+Subject:
+ Re: [PATCH ipsec 5/5] xfrm: hold the VTI device during async crypto on input
 From: netdev-bot+sashiko@kernel.org
 To: sbfmt06@gmail.com
 Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
  davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
  willemb@google.com, horms@kernel.org, chopps@labn.net, ipsec@lists.linux.dev,
  netdev@vger.kernel.org, kipreyyy@gmail.com, stable@vger.kernel.org
-Date: Fri, 01 Jan 2027 02:21:19 +0000
-Message-ID: <179877007952.2435140.1116049501971833865@kernel.org>
-In-Reply-To: <20261229072014.142-5-sbfmt06@gmail.com>
-References: <20261229072014.142-5-sbfmt06@gmail.com>
+Date: Fri, 01 Jan 2027 02:21:20 +0000
+Message-ID: <179877008085.2435140.16952684900883881225@kernel.org>
+In-Reply-To: <20261229072014.142-6-sbfmt06@gmail.com>
+References: <20261229072014.142-6-sbfmt06@gmail.com>
 X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -65,10 +65,10 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 1 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 (1) · Medium: 2 · Low: 0
+Critical: 0 · High: 1 (1) · Medium: 0 (1) · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -76,256 +76,204 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] The fix leaves out the ESP packets that are encrypted from the
-  device transmit path.
-- [Medium] ipcomp_compress() does not drop the packet when
-  xfrm_output_crypto_hold() fails.
-- [Medium] xfrm: per-packet netns refcount contention in
-  xfrm_output_crypto_hold()
+- [High] Use-after-free of the VTI net_device remains on the successful
+  async decapsulation path.
 
 Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the patch
-  makes its effect worse.
+- [High] This problem wasn't introduced by this patch, but the IPTFS
+  reorder window keeps received skbs with a raw `skb->dev` pointer and…
+- [Medium] This problem wasn't introduced by this patch, but when an
+  async packet resumes in xfrm_input() (net/xfrm/xfrm_input.c) and its…
 
 --
 
-xfrm: hold the netns and the input device during async crypto on output
+xfrm: hold the VTI device during async crypto on input
 
-This patch takes references on the netns of the xfrm state and on skb->dev
-before an output packet is submitted to an asynchronous crypto algorithm, and
-drops them at the end of the completion callback. It covers AH, ESP and
-IPComp, and is meant to drop the packet if the netns is already going away.
+This commit makes xfrm_input() take a reference on the VTI device that
+skb->cb points to before calling x->type->input(), alongside the existing
+reference on skb->dev. Both references are dropped at the same points, and
+in the drop path they are now dropped only after xfrm_rcv_cb() has run. The
+aim is to stop vti_rcv_cb() from using a freed tunnel when crypto completes
+asynchronously.
 
-> diff --git a/include/net/xfrm.h b/include/net/xfrm.h
-> index 964fe94bf2330..3532c142145ff 100644
-> --- a/include/net/xfrm.h
-> +++ b/include/net/xfrm.h
-> @@ -1845,6 +1845,29 @@ int xfrm_trans_queue(struct sk_buff *skb,
+Closes: https://ratatoskr.run/netdev/2026/05/17030428/t
+
+> diff --git a/net/xfrm/xfrm_input.c b/net/xfrm/xfrm_input.c
+> index 9343491f54008..3a5ebe7b29e94 100644
+> --- a/net/xfrm/xfrm_input.c
+> +++ b/net/xfrm/xfrm_input.c
 
 [ ... ]
 
-> +static inline bool xfrm_output_crypto_hold(struct net *net,
-> +					   struct net_device *dev)
-> +{
-> +	if (!maybe_get_net(net))
-> +		return false;
-> +
-> +	dev_hold(dev);
+> @@ -495,8 +515,10 @@ int xfrm_input(struct sk_buff *skb, int nexthdr, __be32 spi, int encap_type)
+>  				XFRM_INC_STATS(net,
+>  					       LINUX_MIB_XFRMINSTATEINVALID);
+>  
+> -			if (encap_type == -1)
+> +			if (encap_type == -1) {
+> +				dev_put(tdev);
+>  				dev_put(dev);
+> +			}
+>  			goto drop;
 
 [Severity: Medium]
-Can the per-packet netns reference in xfrm_output_crypto_hold() become a
-scalability problem for multi-core IPsec output outside of init_net?
+This is a pre-existing issue, but is the VTI error callback skipped when an
+async packet resumes here and its state is no longer XFRM_STATE_VALID, for
+example because the SA was deleted while crypto was pending?
 
-maybe_get_net() and put_net() operate on net->ns.__ns_ref, a single
-refcount_t shared by the whole namespace. __ns_ref_get() skips the atomic
-only for the initial namespace, so in any other netns each packet that
-goes through a CRYPTO_ALG_ASYNC algorithm now does:
+This goto in xfrm_input() (net/xfrm/xfrm_input.c) is taken before the later
+assignment:
 
-xfrm_output_crypto_hold()
-  maybe_get_net()
-    refcount_inc_not_zero(&ns->__ns_ref)
+	family = x->props.family;
 
-xfrm_output_crypto_put()
-  put_net()
-    refcount_dec_and_test(&ns->__ns_ref)
+so family is still AF_UNSPEC when the drop label runs:
 
-Before this patch, the AH, ESP and IPComp output paths did not touch this
-refcount when submitting a request. The device reference is less of a
-concern, because dev_hold() and dev_put() use per-CPU counters with
-CONFIG_PCPU_DEV_REFCNT.
+	xfrm_rcv_cb(skb, family, xfrm_proto, -1);
 
-Setups that use pcrypt, a hardware crypto accelerator or per-CPU SAs
-(x->pcpu_num) to spread the load now have all CPUs and all SAs of the
-namespace writing to the same cacheline. The put often runs on a
-different CPU than the hold, and chained transforms such as IPComp plus
-ESP repeat the pair for each transform.
+No callback table is registered for AF_UNSPEC, so xfrm_rcv_cb() returns
+early:
 
-The cost is also paid by some requests that complete synchronously. The
-AEAD wrappers from crypto/simd.c set CRYPTO_ALG_ASYNC, but
-simd_aead_encrypt() normally completes inline when crypto_simd_usable()
-is true. For these, esp_output_encrypt() takes and drops the netns
-reference around a call that never returns -EINPROGRESS.
+	afinfo = xfrm_input_get_afinfo(family, is_ipip);
+	if (!afinfo)
+		return -EAFNOSUPPORT;
 
-Was this measured with several CPUs sending through an async algorithm in
-a non-init netns? Would a per-CPU scheme work here instead, for example a
-percpu_ref in struct netns_xfrm that is drained when the netns exits, or
-is there a reason to prefer the plain netns refcount?
+vti_rcv_cb() in net/ipv4/ip_vti.c and vti6_rcv_cb() in net/ipv6/ip6_vti.c
+then never increment rx_errors and rx_dropped on the tunnel device for that
+packet.
+
+If this is fixed by assigning family earlier, the dev_put(tdev) added here
+would also need to move after the callback. Otherwise the callback would use
+the tunnel after its reference was dropped.
+
+>  		}
+>  
+
+[ ... ]
+
+> @@ -707,8 +734,10 @@ int xfrm_input(struct sk_buff *skb, int nexthdr, __be32 spi, int encap_type)
+>  
+>  		err = xfrm_inner_mode_input(x, skb);
+>  		if (err == -EINPROGRESS) {
+> -			if (async)
+> +			if (async) {
+> +				dev_put(tdev);
+>  				dev_put(dev);
+> +			}
+>  			return 0;
 
 [Severity: High]
-This is a pre-existing issue, but can skb->dev already be stale when
-xfrm_output_crypto_hold() calls dev_hold() on it, if the packet came from the
-xfrm policy hold queue?
+This isn't a bug introduced by this patch, but can the IPTFS reorder window
+use a freed skb->dev after xfrm_input() returns here?
 
-xdst_queue_output() in net/xfrm/xfrm_policy.c only forces the dst reference
-before queueing the skb for the hold timer:
+When a sequence gap is seen, iptfs_input() returns -EINPROGRESS and the
+out-of-order skb stays queued in net/xfrm/xfrm_iptfs.c with skb->dev
+unchanged:
 
-	skb_dst_force(skb);
+__reorder_future_fits() {
 	...
-	__skb_queue_tail(&pq->hold_queue, skb);
+	xtfs->w_saved[index].skb = inskb;
+	...
+}
 
-For a forwarded packet, skb->dev is the ingress device, which the dst does
-not pin. This path is used when net.core.xfrm_larval_drop is 0 and the SA is
-not resolved yet.
+__reorder_future_shifts() {
+	...
+	xtfs->w_saved[xtfs->w_savedlen - 1].skb = inskb;
+	...
+}
 
-If the ingress device is deleted while the packet waits, the timer later
-sends the skb with the old pointer:
+No device reference is left for that skb. It was dropped either after
+synchronous crypto or in the -EINPROGRESS branch above.
 
-xfrm_policy_queue_process()
-  dst_output()
-    xfrm_output()
-      AH, ESP or IPComp output
-        xfrm_output_crypto_hold()
-          dev_hold(dev)
+If the receiving device is unregistered before the missing packet arrives or
+the drop timer fires, the saved skb is processed later through:
 
-Before this patch, the stale pointer was passed to the POSTROUTING hooks as
-the input device. With an async algorithm, dev_hold() and the later dev_put()
-now also modify the refcount of the freed net_device.
+iptfs_drop_timer() or iptfs_input()
+  iptfs_input_ordered()
+    __input_process_payload()
+      xfrm_input(skb, 0, 0, -2)
+        struct net *net = dev_net(skb->dev);
 
-Could xdst_queue_output() clear skb->dev, as iptfs_output_collect() does
-before iptfs_enqueue(), or hold a device reference while the skb is queued?
+Would that dev_net() call read the freed net_device?
 
-> +	return true;
-> +}
+Inner skbs allocated from the saved packet also inherit the stale pointer in
+iptfs_alloc_skb():
 
-[ ... ]
+	skb->dev = tpl->dev;
 
-> diff --git a/net/ipv4/esp4.c b/net/ipv4/esp4.c
-> index 1bb7c4b24cc6a..e00b516904aaa 100644
-> --- a/net/ipv4/esp4.c
-> +++ b/net/ipv4/esp4.c
+The reassembly path avoids this by setting skb->dev to NULL and using the
+device of the completing packet. Could the reorder window do something
+similar, or hold a reference while the skb is saved?
 
-[ ... ]
-
-> @@ -501,6 +507,32 @@ int esp_output_head(struct xfrm_state *x, struct sk_buff *skb, struct esp_info *
->  }
->  EXPORT_SYMBOL_GPL(esp_output_head);
->  
-> +static int esp_output_encrypt(struct xfrm_state *x, struct sk_buff *skb,
-> +			      struct aead_request *req)
-> +{
-> +	struct crypto_aead *aead = crypto_aead_reqtfm(req);
-> +	struct xfrm_offload *xo = xfrm_offload(skb);
-> +	struct net_device *dev = skb->dev;
-> +	struct net *net = xs_net(x);
-> +	int err;
-> +
-> +	/* esp_output_done() passes these packets to xfrm_dev_resume() */
-> +	if (xo && (xo->flags & XFRM_DEV_RESUME))
-> +		return crypto_aead_encrypt(req);
+>  		} else if (err) {
+>  			XFRM_INC_STATS(net, LINUX_MIB_XFRMINSTATEMODEERROR);
+> @@ -750,8 +779,10 @@ int xfrm_input(struct sk_buff *skb, int nexthdr, __be32 spi, int encap_type)
+>  			sp->olen = 0;
+>  		if (skb_valid_dst(skb))
+>  			skb_dst_drop(skb);
+> -		if (async)
+> +		if (async) {
+> +			dev_put(tdev);
+>  			dev_put(dev);
+> +		}
+>  		gro_cells_receive(&gro_cells, skb);
 
 [Severity: High]
-What keeps skb->dev and the netns alive for packets that take this early
-return in esp_output_encrypt() when the AEAD is asynchronous? The copy of
-esp_output_encrypt() in net/ipv6/esp6.c has the same early return.
+Is the VTI device still protected when gro_cells_receive() runs here?
 
-Here skb->dev is the egress device. validate_xmit_xfrm() sets the flag and
-submits the packet, and on -EINPROGRESS the transmit path returns while the
-crypto layer still owns the skb:
+In the decaps branch of xfrm_input() (net/xfrm/xfrm_input.c), a successful
+vti_rcv_cb() or vti6_rcv_cb() has already pointed the skb at the VTI device:
 
-	xo->flags |= XFRM_DEV_RESUME;
+	skb->dev = dev;
 
-	err = x->type_offload->xmit(x, skb, esp_features);
-	if (err) {
-		if (err == -EINPROGRESS)
-			return ERR_PTR(-EINPROGRESS);
+That is the same device tdev was pinning. If it is being unregistered while
+crypto is pending, this dev_put(tdev) can drop the last outstanding
+reference just before gro_cells_receive() in net/core/gro_cells.c uses it:
 
-On success, esp_output_done() calls xfrm_dev_resume(), which uses the device:
-
-	txq = netdev_core_pick_tx(dev, skb, NULL);
-
-	HARD_TX_LOCK(dev, txq, smp_processor_id());
-	if (!netif_xmit_frozen_or_stopped(txq))
-		skb = dev_hard_start_xmit(skb, dev, txq, &ret);
-
-On error, esp_output_done() uses the netns of the state:
-
-	XFRM_INC_STATS(xs_net(x), LINUX_MIB_XFRMOUTSTATEPROTOERROR);
-
-If the egress device is deleted or the netns exits before the crypto
-completes, are these not use-after-free accesses of the net_device and the
-struct net?
-
-This does not seem to need offload hardware. When the ESP offload type is
-registered (esp4_offload or esp6_offload), x->type_offload is also set for a
-plain software SA. For such an SA without encap, xfrm_dev_offload_ok()
-accepts packets that fit the MTU:
-
-	if (!dev)
-		return true;
-
-xfrm_dev_resume() can also put the skb on sd->xfrm_backlog for a later
-softirq without a device reference:
-
-	skb_queue_tail(&sd->xfrm_backlog, skb);
-
-Should the hold cover the XFRM_DEV_RESUME packets as well, including that
-backlog handoff?
-
-> +
-> +	if (!crypto_tfm_is_async(crypto_aead_tfm(aead)))
-> +		return crypto_aead_encrypt(req);
-> +
-> +	if (!xfrm_output_crypto_hold(net, dev))
-> +		return -ENETDOWN;
-
-[ ... ]
-
-> diff --git a/net/xfrm/xfrm_ipcomp.c b/net/xfrm/xfrm_ipcomp.c
-> index c2cc88c8c360f..c84d71a86f090 100644
-> --- a/net/xfrm/xfrm_ipcomp.c
-> +++ b/net/xfrm/xfrm_ipcomp.c
-
-[ ... ]
-
-> @@ -286,9 +293,18 @@ static int ipcomp_compress(struct xfrm_state *x, struct sk_buff *skb)
->  		goto out;
->  
->  	acomp_request_set_callback(req, 0, ipcomp_output_done, skb);
-> +
-> +	async = acomp_is_async(crypto_acomp_reqtfm(req));
-> +	if (async && !xfrm_output_crypto_hold(net, dev)) {
-> +		err = -ENETDOWN;
-> +		goto out;
-> +	}
-
-[Severity: Medium]
-Is the packet really dropped here when xfrm_output_crypto_hold() fails in
-ipcomp_compress()? The commit message says:
-
-  If the netns is already going away, drop the packet.
-
-The out label passes -ENETDOWN to ipcomp_output_done2(), which handles any
-error by sending the packet uncompressed:
-
-	err = ipcomp_post_acomp(skb, err, sizeof(*ipch));
-	if (err)
-		goto out_ok;
+	struct net_device *dev = skb->dev;
 	...
-out_ok:
-	return ipcomp_output_push(skb);
+	if (unlikely(!(dev->flags & IFF_UP)))
+		goto drop;
+	...
+drop:
+		dev_core_stats_rx_dropped_inc(dev);
 
-ipcomp_output_push() always returns 0, so xfrm_output_one() sees success and
-keeps sending the packet through a netns whose refcount is already zero. The
-packet is also not counted in XFRMOUTSTATEPROTOERROR.
+The rcu_read_lock() held here doesn't seem to help, because
+netdev_wait_allrefs_any() in net/core/dev.c returns as soon as the count
+reaches one:
 
-The other users of the helper, ah_output_digest(), ah6_output_digest() and
-both copies of esp_output_encrypt(), return -ENETDOWN to the caller, so the
-skb is freed and counted.
+	if (netdev_refcnt_read(dev) == 1)
+		return dev;
 
-Could this path free the acomp request and return the error without going
-through ipcomp_output_done2(), for example with:
+netdev_run_todo() then goes on to free the device, and netdev_release() in
+net/core/net-sysfs.c does not wait for a grace period:
 
-	return ipcomp_post_acomp(skb, -ENETDOWN, 0);
+	/* no need to wait for rcu grace period:
+	 * device is dead and about to be freed.
+	 */
+	kfree(rcu_access_pointer(dev->ifalias));
+	kvfree(dev);
 
-> +
->  	err = crypto_acomp_compress(req);
->  	if (err == -EINPROGRESS)
->  		return err;
-> +	if (async)
-> +		xfrm_output_crypto_put(net, dev);
->  
->  out:
->  	return ipcomp_output_done2(x, skb, err);
+Can this sequence lead to a use-after-free of the VTI net_device?
+
+CPU1 (async completion)              CPU2 (device removal)
+xfrm_input(skb, ..., -1)             netdev_run_todo()
+  rcu_read_lock()                      netdev_wait_allrefs_any()
+  vti_rcv_cb()
+    skb->dev = dev
+  dev_put(tdev)
+                                         refcnt == 1, return dev
+                                       netdev_release()
+                                         kvfree(dev)
+  gro_cells_receive()
+    reads dev->flags
+
+Should both dev_put() calls move after gro_cells_receive(), as the transport
+branch and the drop path already do?
+
+>  		rcu_read_unlock();
+>  		return 0;
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261229072014.142-1-sbfmt06%40gmail.com
