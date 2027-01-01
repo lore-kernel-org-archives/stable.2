@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798765466;
-	b=blXj7bfFvJSjz3XHudhDWga4eQU7K4RMppwwyKLRPU5kqNOijB+LfKRCUu0TDZu+Wl9/
-	 SCtFood7rK/yQCzKjwAHkw1EbNWz/E643uYTU4BErQk9pbbefwWej5kGroMtJ0JtT+fEf
-	 +x3iZ/elOP7vY8D8GHRK91mFZx9ASLWRmsFtFrI4ek+kvu3GwJvdpDkX/W18Q5NiTjW+f
-	 Fong6eV0UyMqlpviaERQlOMnHlcplFS0qFL69f3vpjoWfQa7QOoeTCK9MaHjrxvKkDSOn
-	 s1tLZLQ7gbtaNzqagHamSCaxmu1cCj2WsC10Ib/V/wh6dlGMmTHk4GVIH5oQeejQVDA==
+	b=rLVrkPeuE7OahDUq/fTLgXtQ95zJsu6NPbDDULA4zDzYBtqyTgmyga3E6YfJTNibrgHY
+	 xc3aBhiwqZ+YBetJBf0tFUtWG0X8ja0ry4Tk4Nz5rRW9NnfwjzVvXj9W1mje96AK9Ay7G
+	 lyZGslglhvK+faKNU/jrGzvfYkB+A1lSzKU7tDaqK16a1wNFDAyk41Vt4lFdOIgeEr8lv
+	 LVmdrM/zm6kiarCOOwov/OpQQ02LtsTR1T+UJezJVUT+/zhtT73KwWj8K6uTEYD01RZFE
+	 zYg3EVo2QKJtHIHwr7JKinka9BdaKljHcoOE/ly9CLjLLln7FhopGWu4JL997n2J05A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798765466;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=vKs4r5+I37sXl/1Pv1iEHTJbSE3jugQwu7yKHRDryIo=;
-	b=x2ZGvQ4DbhXQstQEnV208w/agoXttj9K6aimxnds0h+oQYM4AGTAhFdDkuiRZmV3780U
-	 CVyai4jDI5qrI1BY+umxsUYcdNh+hQ3KUQ4zlHLsTWuKKeBsS2ksNN4XyGI+xd+9CQfMX
-	 a1wywhSB+nJFrFDANjA1HegZDuxYmJkJlZoA+w6FDLXh2rAatlhg9+Qp1t0yQO9ZR4lPY
-	 s5Y7BMXeUbOILJ6eEQDLmDWjX0/ucHUOtcn+IbjNM6Vv3MgtEKZtt9a344TpEGquysA0I
-	 tX3EGIwWlUAltp76rAf9W7YNi9LoITBnvq3G/r5eFc+E9IWB/HiR40zOLlKG5/j54Fw==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=St7HxmLOsNVJJKeuPVGwXQux/yjPIXhhd8tTfLXWH4U=;
+	b=XVOcKnK3eZ2kpBBWKRKMGSOKJjWNKa+4cml8nEqVBRmpUb2yaqIFvNBaQ78j2lt2Wqp0
+	 edsXwRPysdIQA0C7zLzCRZzB+JweUwTOzHHqfNGw9noUxkyIrmkn/PIMtlsVNkjOhlSvq
+	 BsXAfhuDYe4SwW9ZA+C/Em/urfWqpWXDWPIM/kGCTa/q4eB9U8MbLpMFIEwEeqLpH0ssu
+	 kGmJia6Edpt5erKxUaiKui9rRcE9R2CQ16iWfL71ahfkgyGsamFjeu5znVXRkaQyEAO7i
+	 /K6Qb4wgRNJebihhkO4GEA08TtA3UklJRx1kxPEUWI1aAyWrJtGyrsxUlgMSPUPakPA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WUZuHilr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TJxyjxO8;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFBA1606A31F;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4270606A683;
 	Fri,  1 Jan 2027 01:04:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WUZuHilr
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TJxyjxO8
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798765466;
-	b=F3smnipkHoEewt6F8/7iMbJuyhg6rPXwNQ0GgxLJQwSkQZuhU98LYT2YlpxfWrK22TnS
-	 vc4u+412+3bO2R/iS4+ImNAXaAvFciW07oVtgUwvrOWNS1HYz+lLPP1Mw0Zu0JrQ1AenG
-	 MzTki7TMdRey7uaVhTyIc/4tKy7wxPFrG3+rHIjdXJA2w17XgJkP2whgki84s+FH3eSmI
-	 YyAgemb72RGf2eRhVZ1jQoHi/6gURMkhxNohN6KBy+U0Y9X0X0L7K04/fNFnW8qqPqb+x
-	 lntMt0ytbLA2+iRW00sGUwtwcTItSJGP8z1klSXqfrQQNAK3rDzeoWW6J9sB4AZhQpQ==
+	b=lYcmdInPEzTGZLvWaktVx6/7gX+VfvnhIfXvLEZdpyuhW/7dvIkNeuR+RQ0T33G/rA5p
+	 LMOlKraxQGEYXz1KvVHQuwY8WbDSmjKFn/GtXVabzoQytQ/6H6Lo1xEcVpuWDt65PljEn
+	 O+ZNGsd+HoPUvjJMYvSaft92SEGFkO+p7dCOMgilqoxSYAdMoWG/NM3K9s7upETUJhKH8
+	 Rf+TwJ4SDiRFjyRYBu8sn0qnE904CVx3UHKTsuhWCmd0PxUWg7yc3RE5E4jrd80brSw+m
+	 Rm3mQbbpeN6wiTUEB7foHYY4v6y3cXMit7qjRm/xpTg5se9rsU/s2F5cNL/c8TzrzLA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798765466;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=vKs4r5+I37sXl/1Pv1iEHTJbSE3jugQwu7yKHRDryIo=;
-	b=FbHbW0hRxxuexjX/rIQlMJ/+0utX3+rWotZl9cgdvBYNrSmRgHC9MDSvUY5U7sMubeUp
-	 Nwn7Kwe4FDCN5sCsjOZYeXVyU2Hb05FLKBPZs0ntsVeB+kR6SxA5WuEIZ2FaOHCWLo4Yi
-	 dvb226W7jqsexUgS/GvXrGsvNwDkbpuFKVZfy1viCZZA7qnVjVevoAmsD0wzuby9GvLCo
-	 8O6d3apnrv9QRy93w76xlwDnAv2ul0YYhN+jq9lmAlZ/OmWHsCvNpe9cULMCceEgoeT7L
-	 TADQ6dQFBFntxAv4+HT2jrZeuIgNDVeFGogvDMSPI2wfEkYu5CiTDb7uwoQk25jC8qA==
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=St7HxmLOsNVJJKeuPVGwXQux/yjPIXhhd8tTfLXWH4U=;
+	b=BgV4HLh360t+85Lvmyk5z1J4+142TJ0RIztWF8tYt44R1Hws2dOhJcZSF1L7d0b2ghJZ
+	 rAOJvw7UTye1CwIdmjSKxvu3AMyAj/HWvt8PrZv9ul7PojKjPfDYJPdYTZahuldbowAX1
+	 oml/coALENKizC4xsVeQrMZI1jJu1hnsGxhMx04aGZCe02/rD9ySPHtsv5PLM+qMpuHuV
+	 4iohr3OoYuYKoRNu1lAdChNGtpIFBDg8AN3lSDHr3HNmofWIFfyt4lMkSWCQrvmoEqLRu
+	 LMJaGLiNBi0pVO8/qz1W5RdMr4+LbvZr0UDvVRiV15vvJKCuj0Ji/BZNTJTXyLGYMhQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E2F261F000C4;
-	Fri,  1 Jan 2027 01:04:25 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 0D7C61F000D0;
+	Fri,  1 Jan 2027 01:04:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798765466;
-	bh=vKs4r5+I37sXl/1Pv1iEHTJbSE3jugQwu7yKHRDryIo=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=WUZuHilr+lTIgR8OarV0L1qWQdzgpE2kLUDqiRkyyX33lvjz8De7Tlk8zDeXSx0Yf
-	 gTahlvNPRD7DCr5fcT5C/JSqRMVMlqrlnjL/txejp1D5Li0D1FPW6ZWX3F3XqYRQDQ
-	 fJQVPfEIeOnKLAgmhfkm7S3lPsWmngYD365SLSYfMW87BLnzxXS3unM8TmKHXpMffd
-	 aG6PC245/nWUf09IWdJyCKcTcxtxNp3qsRMF13lqhkQJrXOZzKBQIwCvk6ICbUXDIz
-	 lgXFk9RjLxoUySAB823pkpZb1kZUSX9fDi7NLFszKmMWJ4pGpVOh6MWtlHjudg5UJI
-	 1Sqc8fkrzjx9A==
+	bh=St7HxmLOsNVJJKeuPVGwXQux/yjPIXhhd8tTfLXWH4U=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=TJxyjxO84RAa305W4DWXgtLFoKMsXc1zxmfVxfFsFWdT22UR4T7iEWwxy1GOiWWY9
+	 LjiAqqGUmUH5VfBKaz1Fs/YWqFMMbsAR0XDmUoVyfDyIw4pe+np+qCvhexNtDq0rti
+	 WAOgsN6BDkFnauxP70RfWa9tID/fDIxr7xHE0V917/W1cTim9zmZlJAHblIuvAHA1P
+	 qk/h/CSuS69Ky/CMUG2TF1t3c4lMDO3sJreP9RmBEnpODVCEJAMNjAJmYkrzyNhVb7
+	 5WIa1Xix4C528aeIvbeEoPeTQA92TNnHpQF5dL/VzaAmOMQICHwkPG7QJU07rEjCwC
+	 rsGYDsD4QIvJg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4142454F6E;
+	by lkml.kernel.org (Postfix) with ESMTP id 8DA5F54F5E;
 	Fri,  1 Jan 2027 01:04:25 +0000 (UTC)
 From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
-Subject: [PATCH net v2 0/2] net/sched: fix reading of the VLAN tag in
- classifiers
-Date: Fri, 01 Jan 2027 01:04:20 +0000
-Message-Id: <20270101-tc-vlan-ingress-v2-0-5f32b2606252@jamessawyer.co.uk>
+Date: Fri, 01 Jan 2027 01:04:21 +0000
+Subject: [PATCH net v2 1/2] net/sched: em_meta: do not read the VLAN tag
+ from the network header
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -85,12 +84,9 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WNSw6CMBCGr2Jm7ZB2IAZdeQ/Doq0jFLWYtlQJ4
- e4WXLv8n98Mgb3lAKfdDJ6TDXZwWdB+B6ZTrmW016yBBB0klQKjwfRQDq1rPYeAVNW10IJqI0v
- Iq5fnm/1sjxdwHKH5mWHUPZu4fq21zoY4+GnjJrmV/yKSRIEZoo+mrJh0de7VMwfqPbEvzFCMd
- 2iWZfkCh2C2Ss0AAAA=
-X-Change-ID: 20261230-tc-vlan-ingress-24880b028c13
+Message-Id: <20270101-tc-vlan-ingress-v2-1-5f32b2606252@jamessawyer.co.uk>
+References: <20270101-tc-vlan-ingress-v2-0-5f32b2606252@jamessawyer.co.uk>
+In-Reply-To: <20270101-tc-vlan-ingress-v2-0-5f32b2606252@jamessawyer.co.uk>
 To: Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>, 
  "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
  Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
@@ -98,57 +94,131 @@ To: Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>,
 Cc: Simon Horman <horms@kernel.org>, 
  Vineet Thakran <vineet789thakran@gmail.com>, 
  Stephen Hemminger <stephen@networkplumber.org>, netdev@vger.kernel.org, 
- stable@vger.kernel.org, James Sawyer <james@jamessawyer.co.uk>, 
- syzbot+433fcdf30a7bbd08fe2f@syzkaller.appspotmail.com
+ stable@vger.kernel.org, James Sawyer <james@jamessawyer.co.uk>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798765464; l=1469;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798765464; l=3783;
  i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
- bh=eZ1fAS6YtticauvFNWJ8eid47y4/MqYgUhYqXb2Mjr8=;
- b=2NuyXoAYsHHRXM+ytngVTr7vxOV/eHfUryJ/DqK+wvDOWCGBFWg8G8bEotfTkrb23yF0sL36p
- BJS75izArQqCqT0ERETWerWcUBFknSDiqxiCjyrV9Iz/oVM7ixGYo8N
+ bh=q1o67T77nQBGrT8T1MGwEvmq7a3wG+D7COugPRc2Djk=;
+ b=L7xSvWIMBfUltINxOhdVVv9lmgeIBnt2JMTW4Zb5AKGw6/ZdCsLs1eUjgG9i8ptAnm9KY1pDu
+ T7c5N7aoBAUD6ay+D1JChdECIpNaRAF77TyttTGsXKnW5EeJnQ9WfCa
 X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
  pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
 X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
  auth_id=1733
 X-Original-From: James Sawyer <james@jamessawyer.co.uk>
 Reply-To: james@jamessawyer.co.uk
+Content-Transfer-Encoding: 7bit
 
-em_meta and cls_flow read the VLAN tag with helpers that are meant for
-the transmit path. On ingress these helpers read the network header.
+From: James Sawyer <james@jamessawyer.co.uk>
 
-syzbot reported a missing length check in cls_flow. A length check alone
-would stop that report, but the wrong header would still be read.
+If a packet has no hardware accelerated VLAN tag, meta(vlan) calls
+__vlan_get_tag(). That helper is for the transmit path: it reads
+skb->data as a VLAN Ethernet header. On ingress, and on egress of a
+device without an Ethernet header, skb->data is the network header.
+Address bytes of an untagged packet can then be used as the VLAN tag, and
+the packet matches a filter for a VLAN that it does not belong to.
+Filters with 'protocol 802.1Q' are not affected, because they do not see
+untagged packets.
 
-Patch 1 adds a helper for classifiers and uses it in em_meta. Patch 2
-uses it in cls_flow.
+The helper also does not check the length, so it can read past the end of
+a short frame.
 
-A reproducer is available to maintainers on request.
+Add tcf_vlan_get_tag(). It uses the accelerated tag if there is one.
+Otherwise, on a device with an Ethernet header, it reads the tag at the
+MAC header with a length check. On other devices there is no tag to read.
 
+The helper does not look at skb->protocol. On egress a frame can have a
+tag in the payload and the protocol of the inner packet, for example from
+the DSA tag_8021q taggers or from a packet socket.
+
+Tested in a VM on net/main of 30 December, with TX VLAN offload on and
+off. Frames with VLAN ID 100 from a packet socket, on loopback, from a
+VLAN device with reorder_hdr off, and with a QinQ inner tag match before
+and after this patch. Untagged packets from 129.0.0.100, on ingress and
+on a tun device, match VLAN 100 before this patch and do not match after
+it. Frames of 14 to 17 bytes with a truncated tag also stop matching. The
+DSA case was not tested.
+
+The bug was found, and the fix and this text were written, with AI
+assistance (Claude).
+
+Fixes: 3113e88c3cb3 ("[PKT_SCHED]: vlan tag match")
+Cc: stable@vger.kernel.org
+Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
 ---
-Changes in v2:
-- Do not look at skb->protocol. In v1, a frame with a tag in the payload and
-  the protocol of the inner packet was treated as untagged. This happens on
-  egress, for example with packet sockets (netdev-bot+sashiko).
-- Do not read a tag on devices without an Ethernet header (netdev-bot+sashiko).
-- Correct the commit messages.
-- Not carried over: Vineet's tags, because the code changed.
-- Link to v1: https://patch.msgid.link/20261230-tc-vlan-ingress-v1-0-80bb9c34e2b4@jamessawyer.co.uk
-
----
-James Sawyer (2):
-      net/sched: em_meta: do not read the VLAN tag from the network header
-      net/sched: cls_flow: fix reading of the VLAN tag
-
  include/net/pkt_cls.h | 31 +++++++++++++++++++++++++++++++
- net/sched/cls_flow.c  |  2 +-
  net/sched/em_meta.c   |  6 ++----
- 3 files changed, 34 insertions(+), 5 deletions(-)
----
-base-commit: 32e1a480465c3651c2afcf064910df15726ba5c6
-change-id: 20261230-tc-vlan-ingress-24880b028c13
+ 2 files changed, 33 insertions(+), 4 deletions(-)
 
-Best regards,
---  
-James Sawyer <james@jamessawyer.co.uk>
+diff --git a/include/net/pkt_cls.h b/include/net/pkt_cls.h
+index 68ea87271c4c..79917ee560d5 100644
+--- a/include/net/pkt_cls.h
++++ b/include/net/pkt_cls.h
+@@ -2,6 +2,8 @@
+ #ifndef __NET_PKT_CLS_H
+ #define __NET_PKT_CLS_H
+ 
++#include <linux/if_arp.h>
++#include <linux/if_vlan.h>
+ #include <linux/pkt_cls.h>
+ #include <linux/workqueue.h>
+ #include <net/sch_generic.h>
+@@ -13,6 +15,35 @@
+ 
+ /* Basic packet classifier frontend definitions. */
+ 
++/* Get the VLAN tag of a packet on ingress or egress. __vlan_get_tag() reads
++ * skb->data, which is the network header on ingress and on devices without an
++ * Ethernet header. Do not check skb->protocol: DSA taggers and packet sockets
++ * can send a tagged frame with the protocol of its payload.
++ */
++static inline int tcf_vlan_get_tag(const struct sk_buff *skb, u16 *vlan_tci)
++{
++	const struct vlan_ethhdr *veth;
++	struct vlan_ethhdr _veth;
++
++	if (!__vlan_hwaccel_get_tag(skb, vlan_tci))
++		return 0;
++
++	if (skb->dev->type != ARPHRD_ETHER &&
++	    skb->dev->type != ARPHRD_LOOPBACK)
++		return -ENODATA;
++
++	if (!skb_mac_header_was_set(skb))
++		return -ENODATA;
++
++	veth = skb_header_pointer(skb, skb_mac_offset(skb), sizeof(_veth),
++				  &_veth);
++	if (!veth || !eth_type_vlan(veth->h_vlan_proto))
++		return -ENODATA;
++
++	*vlan_tci = ntohs(veth->h_vlan_TCI);
++	return 0;
++}
++
+ struct tcf_walker {
+ 	int	stop;
+ 	int	skip;
+diff --git a/net/sched/em_meta.c b/net/sched/em_meta.c
+index 48bdd77df0a3..89236c56567f 100644
+--- a/net/sched/em_meta.c
++++ b/net/sched/em_meta.c
+@@ -171,11 +171,9 @@ META_COLLECTOR(var_dev)
+ 
+ META_COLLECTOR(int_vlan_tag)
+ {
+-	unsigned short tag;
++	u16 tag;
+ 
+-	if (skb_vlan_tag_present(skb))
+-		dst->value = skb_vlan_tag_get(skb);
+-	else if (!__vlan_get_tag(skb, &tag))
++	if (!tcf_vlan_get_tag(skb, &tag))
+ 		dst->value = tag;
+ 	else
+ 		*err = -1;
+
+-- 
+2.98.0
 
 
