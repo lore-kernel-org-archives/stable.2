@@ -1,90 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798762643;
-	b=pwoUN1KudFe4zed5dZKv5IYBFr4X0Qx/4U2Ylf33LCEY/eEmrRlR8K92U8oOddW/4VK7
-	 wdfG0tSpNW0s23i2WMcRKbiz9HBxMqZGPIWgt00MPbCCrQaHJdkiI3O9ffuucqMkhzcll
-	 4YOzyPN3PHGrjRK1PFriJmPjlQzhm4OC9tUqg/1tqvpdCM0hi4eozHkHpRJ1uj/fAsj9L
-	 T6sAWkECbCQ/3m9rvHnyKZuQjlzwrJ+WDE+jziSUJ5RmI+acDNZ8w5/C4jY8WCNkZ0bb9
-	 GDM2tsoKaoxlpQnvEO8MoE3M40UYKZv4yGs6ImD7wQd9boQI7vRXMdpB4swGrbCw0ng==
+	t=1798762659;
+	b=lLYYj9L/JdgMjCNNiTda2dzfYq14JRmLHgGpEXoQJQeYoANHUWseV3fTBG7iEkTkGWIG
+	 iGonevCKyPnHG5pV3nBxSaKGgoocZRa5A730/XzQQfhAtcA0PqGIMyWBjJXtOXMKP/XGw
+	 PS9D2tlqWi3o8LLcaCaeW+jK03v4sPWx5uSyDbIHZ96K1l0zqawEVPDtcpvfnbIl0hvAC
+	 WmNGdmCOlko/DwrACPX/RgsdpS+3EfoHhUiLXVhK47P1CcnT/Nkei8c6x/BTOgmnImWLJ
+	 t2KgsiGAlBdy0Dvo5GNfmqE5scWumOMndPMDGbG8b9GECem4/haosN7hUwQ4vuGedvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798762643;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798762659;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=WUvFxva+Bf3w5tM7YmSpiM7cSOCPfbIIBIdMO7ld6SM=;
-	b=qZ3kLUXowAX6aBCGCy7B51cpxj308X/KeOKqr9j5ad7ZfSxquMdknGs3zZJ5SpWmX9PO
-	 C8bYabdmvcZ70gglaa7wiGmmr4mTG5kjZ29dz+MSYlGEemw9us2JkQkftjl1NbUcWBAWe
-	 e2Y2An2ESSG1nM6V7jEiCQWSnsyrSdZGUlPMYhycubSTweXAPQzao4N/dwdVjT3mC0Nyd
-	 KgopaA2uYibvnRHPyA/jjwmdj5aQK+aUFz2jVj43ktGCV3Ij2QLsFGZoAMHSswcMMqISy
-	 uJiDbkil9yDwr1KwfIJ2n59+7s+YkqTXAmKirIzQWJTPue6Bw0+4HV4tpQPR8CMF1QA==
+	bh=wrP2E3z0hTAU7vswF7rFe1t0eTB3PNos8mTyb5Haiig=;
+	b=2/QI0g6oP4Kx/yKej89YHwSJR4PskF3chix51R9ygW8YAa3Iq0vV8dVvr8n6XzTXwkto
+	 mi1z5wi11Id6tHrOVZb75GAtiKiabuXFhAKvf2wHKztQIK1uokJUydHt9XsclP825v27q
+	 gDb8Abc4K8Gy5cDs4FyyA0f7U7+NbwoSLsKypv/RUf9GtZ/VmXkNxwBXjpcSJbeH1MG4n
+	 5qacN8MdtX7PkziYOa7wl8m9gXq/IFYVReficFBMFnCtBCvUTA/JB0G8j9z9JiCpsXzZL
+	 PTyvLH1pIhMZyG18iK+tmvnHt3n/5exARW2NbkAOqjtj9NFaFtVBCWg3XHxBbn7liIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fEPPcVbd;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j7dlv9i7;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52EDB606A686
-	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 00:17:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52EDB606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2631F606A683
+	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 00:17:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2631F606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fEPPcVbd
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4eff4679153so7262270f8f.2
-        for <stable@vger.kernel.org>; Thu, 31 Dec 2026 16:17:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j7dlv9i7
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bf48982fa0so6654645e9.0
+        for <stable@vger.kernel.org>; Thu, 31 Dec 2026 16:17:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798762642; x=1799367442; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=WUvFxva+Bf3w5tM7YmSpiM7cSOCPfbIIBIdMO7ld6SM=;
-        b=fEPPcVbd35tTl5gN2jmv0DC/mpcRUmh/Uhe967oD8GaL3PCkOSKDg+5ha1/foHHYwT
-         4We031hn/qD9OlzD56Q7vMFvQsfSBSBOxUFDD3A7ge/e4Ah/8HRUhuawBYHS5DDy3six
-         qBAVldA1po6SAd87skbGpkwUpZyiEjR0KJ+hkVIgnX5SeaTvgX8jExo6s5zkYk069C3U
-         XniQ/ip7UGwyfBQZ52EjANUrQ4F6gitHdvV3M3XMrL0VqdD4dagMwVxtoTx2T8pdoyRs
-         FjIEyxNrOO4i9U4oQHa6oobiHZ4kMPu5nKzw6I5KYGsSEyZ+Kqp6Pk4HEmu561wcZDSh
-         rsPA==
+        d=gmail.com; s=20260707; t=1798762657; x=1799367457; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=wrP2E3z0hTAU7vswF7rFe1t0eTB3PNos8mTyb5Haiig=;
+        b=j7dlv9i7JdVXZUhZTk37UfZUWRTtp1uheeEa8OwQaHlDbMWviqpLX2cBJ7ayzVV7mj
+         iq9EqrjTqOFWzUT4HN2roO1sluqjQeqJpNcwQ/vI0eo9Nz7/DOmh10j0Dyh2XdnBU3Cj
+         VjhNoHzbbklJ3aYgh/S8W3EvcInWnfHTIiDqPk+tbKsEAP5vy0QEEGC/Fph2/StJBcHF
+         FLVdF37EBVVGO58wZLuMoTPSKdxInLzDE8YXbS83s+MicfmHOtwoM1sGuomLzN0FdsCZ
+         2GaL2y+JWboyS4Y7nwF0cgjdVlPQx9AlH9uqZ0MF6/K/HSnzu4gqVdJ35dUUQgquxu7I
+         Kupw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798762642; x=1799367442;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=WUvFxva+Bf3w5tM7YmSpiM7cSOCPfbIIBIdMO7ld6SM=;
-        b=iQuBmtX8J7rsKCsakIaHKPeg+lNsUQp2EuKbvcW8u/uLVz92ppZGS9d2/c4FO7ceLH
-         AIbYIzywx7PWy2taPg5X8fUhOvXTc7j9bKMKQcy18LIlqrWaKl5SJFoeU0m678PaNg23
-         8ej5ZAGiDYzvsUWGrLMRppG++cCRAO7/4+OMZmb9SctHqlSl4kENosdDUgDO2ffiWqmi
-         WAIr3qAYrTIljWJPLemhe/DUSWSqrkpAzNdsvqo8n/nYA6dCDuGJzwM4QtucUCx5Fqv7
-         oRJpQcjjFAQh3epY0fPzucsAedMAfCnK9l7s6qlgZgNEKBc1Nd7JbnRh3qv3fY1Ol7Wg
-         IT6Q==
-X-Forwarded-Encrypted: i=1; AL+hErF0bRWq+KfFzB2w5yLVIeXsG1LocEbEJxOL9ybGQortLamDk5nejYxPVG29RXDwAx6iGbHwRUM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG1JQfDC0pEpPqQUDend6/oSniBhqR7rNRFty6kD/LNW6kRgpIi
-	jQ+cFA4PGrKcd8Zf/gBnJmbRfycHXi9v6SduZNB+EEvGB8hpkEYvdngz
-X-Gm-Gg: AZFdTZfM9FCNRSyyD0wiBEz8QGTUihiwz/fkgcsTRYjjfrfmgV10MDBMhWk13weTUwf
-	tWF52gl59S9s0vSpIWNLE1GQAQDrmTO5UHsEcPZd6cyWpuTPyBaIi3CBofjhU9n2hn1ZBsbvc65
-	0jeb0g77h0+tUxAdPatJpHnL2al3282utOHbxm3y3blcuBH959u+2fEtpP3taf2sTFzloFzTzY5
-	lxIe0ebSkhz77iHGQWIWcPHmR3hqQtdkMZ4ONu2FRh/l9D7QRLZXE18t/7oYKQpXUPk/XnFO7ap
-	BmkK4cXmADKaZl0f6+6l7cHgmjv13iVsKO2iNDKzm5GLyotGE3rmsoy4O3rZckQGPglSbTc3CI+
-	fJNApsGVIkaaTpOfjkYXebasLMBuOyBhCIEJ8XVatkq0qEmt81V5WH7/qrtWvP94Gc4lLMLR4lo
-	ViFlr7/TEdQhjexDidVZJLStN3+1YzaKfdW3F3QZtcqUveE97HikzxAOOTDkMs5CQC+m2/akuhG
-	pKOaUPHbarklD1jayRd8J+IxB/zywM3BfIZrSmO8yAXC2miNA4I0TlLUUorzNK65TjVfUKYBjq1
-	dHppgraqbgz6FwDdMCbQK8eyUrkpWhpRGhBZwlrM4QTxe2Q0sFtyOt5FYOVWMSK9FyKUtWztg7H
-	vV1o=
-X-Received: by 2002:a05:6000:184a:b0:4eb:ef33:8fec with SMTP id ffacd0b85a97d-4effe8c3a0amr51625477f8f.15.1798762641792;
-        Thu, 31 Dec 2026 16:17:21 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798762657; x=1799367457;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=wrP2E3z0hTAU7vswF7rFe1t0eTB3PNos8mTyb5Haiig=;
+        b=Dp8+faeM9yMccRIVnyGsdGv27M3yA6+m0biQUZT7dc99zU/aKWs+Tm2pYbPBuL1CvL
+         pqliMIXSQ1s/CzP4BgaNGfL0UEBIxy5Ohu2PcR6v6jJDbiYQ4kPvwIvFWQQ6SI8xCbFF
+         RPZmZ7t9WDkSMMiEmuIOVkic0mjrlCPfxf5DmTQQbvTxbfQkXtVjNVmCwmZ4DoPI1mh7
+         NHX4XGSI9GPi8TpA1naeHyqC+DlxiCnkXm7ZYTR38bnx3lqPJqfO3IHASyIoTkbuh+wk
+         PX7jYiaB11iQKTvJwpqGh3S4xt/llyba9uP7OKnxVcJSnUMdFzgrZ6BDP7ehbMuMbHXa
+         MPCg==
+X-Forwarded-Encrypted: i=1; AL+hErExJs1hiPfYHbb9Uazc7nn42MzCTvQIUn+8t8yVPQpXPKt+5NMXT5lB+KcwMmTgWhaKEyV07qQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFY3Dl7arpnL7NayzOeTI7gGKebBf+pb50+zN/OLBVloW1FT5z9
+	81p0JX0fl3qI2NHQ9cWsSgIMbkOZ0arL/uR5uxwqWWx5Js3VVfx1i3YO
+X-Gm-Gg: AZFdTZdsDzC6o1+vCDNBJnwCjUqibcFZ6NCr1bNBhGN2GlWgSKPiuHYkUlQZ02rmPeZ
+	1dP+OZY0EvFVMNnjgIvDW/TE3yjpzbx/ke1MDGGqNzcXD6mIzbrstvZGTm1pVzkIWRdBLxPIy6y
+	wGjUQFKOWEXR3H0lsNkwojjTZeKYyXl4ZM6jI4SsIY6W2OnYyere5Txw2k3vVV1QsZggKu5Yn6g
+	gr0sKTWAXdGwbN1ixCYel/hdbJN78XVvo9JGbhmmF0Kzp7kCRMcZN7CTp3Wt6C1ZYNM4yRhWTqQ
+	y27BxyRffNWJq8L6fXyw5VY4LppCV+s2I3Shbek/rzZKIpSrtReT0CJK0rntDfqiVZYjzdFWOii
+	gfLLAQx5oEjxaGoAhuSq6Z6nTkCrkEqZ76l7S0yhS5jV5q2vwK93SddpqhIbTABKUn7i3iQApFF
+	hoyImCJLFSLLhovmOu0qKBYqSQ16qbu3XOaoa3p4Qdfjhsvd+lPBWMt47/myPpJxldYc8Tt4AVZ
+	yOwXqCrhTibQ2ReXFkeTStj0yMKhYC8rZYbImpRSd7T1Dj1qB2Kgmj5RTtAA0/f5vyEwjbR8xhu
+	hiVf1EeajMNCv+ZkP4jEygnqSK6c8//OCLJuDpw1ehNcrfJaeb3tzGVOoQ==
+X-Received: by 2002:a05:600d:f:b0:4bd:d5cd:bebc with SMTP id 5b1f17b1804b1-4bdd5cdbed0mr344256825e9.14.1798762657484;
+        Thu, 31 Dec 2026 16:17:37 -0800 (PST)
 Received: from [192.168.0.13] ([24.133.120.15])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efd74898d5sm72202096f8f.25.2026.12.31.16.17.19
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda363559csm615434995e9.0.2026.12.31.16.17.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 16:17:21 -0800 (PST)
+        Thu, 31 Dec 2026 16:17:37 -0800 (PST)
 From: =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
-Date: Fri, 01 Jan 2027 03:17:11 +0300
-Subject: [PATCH 2/2] media: rkvdec: hevc: don't index the DPB with a
- missing reference
+Date: Fri, 01 Jan 2027 03:17:31 +0300
+Subject: [PATCH] misc: vmw_vmci: check the queue index used for the copy
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -96,108 +93,84 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20270101-hevc-ref-idx-dpb-v1-2-4e0a5c5e8604@gmail.com>
-References: <20270101-hevc-ref-idx-dpb-v1-0-4e0a5c5e8604@gmail.com>
-In-Reply-To: <20270101-hevc-ref-idx-dpb-v1-0-4e0a5c5e8604@gmail.com>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Hans Verkuil <hverkuil@kernel.org>
-Cc: Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
- Pengpeng Hou <pengpeng@iscas.ac.cn>, Maxime Ripard <mripard@kernel.org>, 
- Paul Kocialkowski <paulk@sys-base.io>, Chen-Yu Tsai <wens@kernel.org>, 
- Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Samuel Holland <samuel@sholland.org>, 
- Detlev Casanova <detlev.casanova@collabora.com>, 
- Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>, 
- Heiko Stuebner <heiko@sntech.de>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- linux-media@vger.kernel.org, linux-staging@lists.linux.dev, 
- linux-sunxi@lists.linux.dev, linux-rockchip@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+Message-Id: <20270101-vmci-qp-reread-index-v1-1-96500ff40545@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMSwrCQBBF0a2EGluQrkCIbkUc9OdFS7CN1RoCI
+ XtPq8MzuHelAlMUOjUrGWYt+swV7tBQvPl8BWuqJmmld9K1PD+i8mtig8En1pywsKQ+DF0Qd/Q
+ D1XQyjLr8tufL3+UT7ojv74u2bQdkQt0oeAAAAA==
+X-Change-ID: 20261230-vmci-qp-reread-index-2d6b83b219a8
+To: Bryan Tan <bryan-bt.tan@broadcom.com>, 
+ Vishnu Dasa <vishnu.dasa@broadcom.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
+ Arnd Bergmann <arnd@arndb.de>, linux-kernel@vger.kernel.org, 
  stable@vger.kernel.org, 
  =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798762635; l=3027;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798762656; l=2594;
  i=sariorkunemin@gmail.com; s=20261103; h=from:subject:message-id;
- bh=7gRLesle9ovbJyX+iIds9CcYaxyUmIkplf2qQ/BuAuU=;
- b=wEtMSwonanbB+hfuHnnMQb3o3mBdsg9dc1JOyd0c5NV4JkpmlZUTQJlQBpXaNRpXAF+zIcAxV
- hBmTqNA3UegDj6cb5au/OTXJrMHixIFR/fi2mej5XrNaC6WtWqKA5LK
+ bh=cwvUQ2ORV7M5RwaMN9REysEYjAZpZJUX/v7i4El7QdQ=;
+ b=5C9m7CubnmmGN8upc1OH0YwG4OBt1cASXGgO2PbkmY/KuNE4uRu8XuQX4bV7CdOSTQ3Newuca
+ rEOoj6TWGA3COw2mGWGZtNWHjNdLczTF45XLrptUIWqblCjHM/5EkY0
 X-Developer-Key: i=sariorkunemin@gmail.com; a=ed25519;
  pk=MJ3Y3somkGDQVAXOSR189QAqWOcfzYCRkL1cSQgJXnE=
 
-assemble_hw_rps() uses each active ref_idx_l0[] and ref_idx_l1[] entry
-of the slice parameters to index the 16-entry dpb[] array of the decode
-parameters. The entries are u8 and the core deliberately accepts
-out-of-range values such as 0xff for missing references, so such an
-entry makes the driver read up to about 4 KiB past the array, beyond
-the control's allocation.
+qp_enqueue_locked() and qp_dequeue_locked() check the producer tail and
+consumer head through vmci_q_header_free_space(), which only returns a
+byte count, and then read the same fields from the queue header again
+to locate the copy. The header pages are shared with the other end of
+the queue pair; on a host they are guest memory mapped by
+qp_host_map_queues(). A guest that changes the index between the two
+reads makes qp_memcpy_to_queue_iter() or qp_memcpy_from_queue_iter()
+compute a page index past the end of the queue's page array and kmap
+whatever pointer is found there.
 
-Only look up the DPB for indexes inside it, and treat other entries as
-short-term references that do not affect the low-delay decision. The
-index itself is still written to the RPS as before.
+Check the index that is actually used.
 
-Fixes: 3595375c2301 ("media: rkvdec: Add HEVC backend")
+Fixes: 06164d2b72aa ("VMCI: queue pairs implementation.")
 Cc: stable@vger.kernel.org
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Orkun Emin Sarı <sariorkunemin@gmail.com>
 ---
- .../media/platform/rockchip/rkvdec/rkvdec-hevc.c   | 38 +++++++++++++---------
- 1 file changed, 23 insertions(+), 15 deletions(-)
+Only the host side is exposed, where the queue headers live in guest
+memory; on the guest side the hypervisor owns them. Based on current
+mainline (f69035c81d). No reproducer was run. Build-tested with
+LLVM=1 W=1 and VMWARE_VMCI=m.
+---
+ drivers/misc/vmw_vmci/vmci_queue_pair.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/drivers/media/platform/rockchip/rkvdec/rkvdec-hevc.c b/drivers/media/platform/rockchip/rkvdec/rkvdec-hevc.c
-index 88e90c438e..32eb6719f0 100644
---- a/drivers/media/platform/rockchip/rkvdec/rkvdec-hevc.c
-+++ b/drivers/media/platform/rockchip/rkvdec/rkvdec-hevc.c
-@@ -338,26 +338,34 @@ static void assemble_sw_rps(struct rkvdec_ctx *ctx,
- 		memset(hw_ps, 0, sizeof(*hw_ps));
+diff --git a/drivers/misc/vmw_vmci/vmci_queue_pair.c b/drivers/misc/vmw_vmci/vmci_queue_pair.c
+index f90d99b141..91296c1319 100644
+--- a/drivers/misc/vmw_vmci/vmci_queue_pair.c
++++ b/drivers/misc/vmw_vmci/vmci_queue_pair.c
+@@ -2575,7 +2575,10 @@ static ssize_t qp_enqueue_locked(struct vmci_queue *produce_q,
+ 		return (ssize_t) free_space;
  
- 		for (i = 0; i < num_l0_refs; i++) {
--			const struct v4l2_hevc_dpb_entry dpb_l0 = dpb[sl_params->ref_idx_l0[i]];
--
--			WRITE_RPS(!!(dpb_l0.flags & V4L2_HEVC_DPB_ENTRY_LONG_TERM_REFERENCE),
--				  REF_PIC_LONG_TERM_L0(i));
--			WRITE_RPS(sl_params->ref_idx_l0[i], REF_PIC_IDX_L0(i));
--
--			if (dpb_l0.pic_order_cnt_val > sl_params->slice_pic_order_cnt)
--				lowdelay = 0;
-+			u8 idx = sl_params->ref_idx_l0[i];
-+			int is_long_term = 0;
-+
-+			/* Indexes past the DPB mark missing references. */
-+			if (idx < V4L2_HEVC_DPB_ENTRIES_NUM_MAX) {
-+				is_long_term = !!(dpb[idx].flags &
-+						  V4L2_HEVC_DPB_ENTRY_LONG_TERM_REFERENCE);
-+				if (dpb[idx].pic_order_cnt_val > sl_params->slice_pic_order_cnt)
-+					lowdelay = 0;
-+			}
-+
-+			WRITE_RPS(is_long_term, REF_PIC_LONG_TERM_L0(i));
-+			WRITE_RPS(idx, REF_PIC_IDX_L0(i));
- 		}
+ 	written = (size_t) (free_space > buf_size ? buf_size : free_space);
++	/* The header is shared with the peer, so check what we use. */
+ 	tail = vmci_q_header_producer_tail(produce_q->q_header);
++	if (unlikely(tail >= produce_q_size))
++		return VMCI_ERROR_INVALID_SIZE;
+ 	if (likely(tail + written < produce_q_size)) {
+ 		result = qp_memcpy_to_queue_iter(produce_q, tail, from, written);
+ 	} else {
+@@ -2648,7 +2651,10 @@ static ssize_t qp_dequeue_locked(struct vmci_queue *produce_q,
+ 	virt_rmb();
  
- 		for (i = 0; i < num_l1_refs; i++) {
--			const struct v4l2_hevc_dpb_entry dpb_l1 = dpb[sl_params->ref_idx_l1[i]];
--			int is_long_term =
--				!!(dpb_l1.flags & V4L2_HEVC_DPB_ENTRY_LONG_TERM_REFERENCE);
-+			u8 idx = sl_params->ref_idx_l1[i];
-+			int is_long_term = 0;
- 
--			WRITE_RPS(is_long_term, REF_PIC_LONG_TERM_L1(i));
--			WRITE_RPS(sl_params->ref_idx_l1[i], REF_PIC_IDX_L1(i));
-+			if (idx < V4L2_HEVC_DPB_ENTRIES_NUM_MAX) {
-+				is_long_term = !!(dpb[idx].flags &
-+						  V4L2_HEVC_DPB_ENTRY_LONG_TERM_REFERENCE);
-+				if (dpb[idx].pic_order_cnt_val > sl_params->slice_pic_order_cnt)
-+					lowdelay = 0;
-+			}
- 
--			if (dpb_l1.pic_order_cnt_val > sl_params->slice_pic_order_cnt)
--				lowdelay = 0;
-+			WRITE_RPS(is_long_term, REF_PIC_LONG_TERM_L1(i));
-+			WRITE_RPS(idx, REF_PIC_IDX_L1(i));
- 		}
- 
- 		WRITE_RPS(lowdelay, LOWDELAY);
+ 	read = (size_t) (buf_ready > buf_size ? buf_size : buf_ready);
++	/* The header is shared with the peer, so check what we use. */
+ 	head = vmci_q_header_consumer_head(produce_q->q_header);
++	if (unlikely(head >= consume_q_size))
++		return VMCI_ERROR_INVALID_SIZE;
+ 	if (likely(head + read < consume_q_size)) {
+ 		result = qp_memcpy_from_queue_iter(to, consume_q, head, read);
+ 	} else {
 
--- 
-2.98.0
+---
+base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
+change-id: 20261230-vmci-qp-reread-index-2d6b83b219a8
+
+Best regards,
+--  
+Orkun Emin Sarı <sariorkunemin@gmail.com>
 
