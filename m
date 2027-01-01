@@ -1,105 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798816265;
-	b=1wtiDZ8VLz/OZm9s1TO2QXP9CYuwTVHL61bHxRSwYgPsMptAyFay7g5P5AamKsCjtie5
-	 rTmrWS/ccv8wpGsJVqsVJLlHjBYqvCqOF2ThAuIKW1PQjoo10K50jiRY/mnUESCqdL761
-	 AJAVSC2A+XvDkibNveOw52CAeJT9DT7MtRITzVM2sVQVN0Go0xwiGXA4gtSTGlm1RDhZw
-	 3GkSQjSknai2tq0GitzWgXPMfdo6f+HkcS7KFBSFkoDDjs6gys8zJ9dlGdVwJfYF+PUE3
-	 cGsAPYyCbrVTlGDlx3arXkXwOqRiqUbNOKOe1ICcd9QZc/H1uOHaJhHoMOWMr2LZysg==
+	t=1798816366;
+	b=kKpyN3A56n0S99QJPEdN7UIh7ZYuID3DJUTmRR2gKc0LPOYbOVcrteWzrQFj99qkiMW+
+	 kARBnwawAajEEBUw+h81J19fNbBeEf9GEEHS8z3aa9NZWiTIi8xfmmHPNyu9r4AkTV5xW
+	 gyXnPJI3suyJyv1f/rvyz90txZE/IlM5d2ySUtPoxTa6y1K6Fdi5uQaSrbAAxikRtvpL0
+	 JLzE4PnFgB6t45G0QGGvCM3Clg6bULCxyqvJgm7pGoIMaJHBliZfiyfI6NkGYt9X5PY8E
+	 AgfaTAhOFE8pn2jDiAJ/FUdnTmH+e+qZnugMIGAxJcn+37SbhmpK16+3huRIIC3Uaaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798816265;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=VNKbycTQbsxltkt3AZrjlBeemEdBpVMivEQcrZXtlBs=;
-	b=W6wfByvfU/2+nFn8vIwLlA+hE+wW/BmRb0BY6XGDyvmcTMmlrQds0NBrA6taPjlssDG3
-	 K3YhVV1Wby9WK6BgkWCHu005LzFSxIH/I/mXML+aqiq9btPC2dnrJnKcJ9nnFR9G120O8
-	 BM2q85tKJyZIOOnxu4hHUE3bJl6UcDymadKNnZp+GBt0mEimNZE7lJFtq2Z3+6/0sEzhH
-	 gsVf1AdFBEvMz178IaQRgp20bZa9cNG1wctKnmq4fQqh3lNcyQbx5k/7YLd5gOq2W0t1B
-	 QQ3A/ol/0YZvKKYaC58jp3GIDqYs96wekOQa2OglZy8PLQ2zAuKhl7Ofev5utjO+orw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798816366;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
+	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=GLjq0aPjKSKtDcua/vwegpxZM//5LXVPCDEVPZ2v5Zs=;
+	b=IxNRl99qTH3ZOLy3C1Sx8PJzbHiVnRIbynsIlSV6vvEim6IKjP2Xn7ZUwOoDzJ2q/9vO
+	 dA3X5vDFDdxW9Up9LtUsQf1sw8DJMOc/29+bz9bnLTB9vpWMvekbMsiryz19w8AV89+1X
+	 D3E6XLXY/eZmAYqqmfMfsMQhjXcZx7p3T1dFqktIzhKI6Ow1lze2DtwxvHiM6hR7pRGlU
+	 GU8dr97MbpQXVhxkEgtQN1C/sGkSSxx5a0nZe5CcIVaCJfQN1Yo1KY5oGUB/A1NC9c6yM
+	 pwxxlX9sc8B75KtbyJ1PoE7kMc5kqihq52uBPjh6jVtVihCSigPgKyBvKHdnVLZtaOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
+	dmarc=none header.from=joshuagrisham.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rUaivajH;
-	arc=none smtp.remote-ip=209.85.218.48
-Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
+	arc=none smtp.remote-ip=209.85.160.174
+Received: from mail-qt1-f174.google.com (mail-qt1-f174.google.com [209.85.160.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BD9E606A684
-	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 15:11:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BD9E606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F64E606A31F
+	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 15:12:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F64E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=joshuagrisham.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rUaivajH
-Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c4d28f75d62so1080660766b.0
-        for <stable@vger.kernel.org>; Fri, 01 Jan 2027 07:11:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798816263; x=1799421063; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=VNKbycTQbsxltkt3AZrjlBeemEdBpVMivEQcrZXtlBs=;
-        b=rUaivajH8dv9p8U35iNwubrtuaDgvaaxgCLjPl+PePc6u8B6aw5UqIRK900/NqxkX3
-         bzIVIvOSmRQZ1yLvrFtpyjVUWBTEzjIivPw1ALfRzLtXpEVRX6VJycW8nayM5QewCgzq
-         6mLykwOsDWwVadRHVgyyCe4l0HqZDi8AWwlTuq9NaXcMmrlfrlywrdty9YWqUjRbKsHc
-         H1pCAy+GB2XJKHvZBJSJ+EPuvS9PyH4zYwAGpxHduYIRIWs1eFh3U9GymWs0qtiwPUJB
-         54uTVhWmPmU2BheR1xE2uWEiA8iVY9vtXx0ZrJFm07N7c9zaDbj3tvw8mD8nVWFYe3TY
-         tOqQ==
+Received: by mail-qt1-f174.google.com with SMTP id d75a77b69052e-56225046fb7so48363721cf.3
+        for <stable@vger.kernel.org>; Fri, 01 Jan 2027 07:12:46 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798816263; x=1799421063;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=VNKbycTQbsxltkt3AZrjlBeemEdBpVMivEQcrZXtlBs=;
-        b=IrYHtflY6HTaV4SEPOKGIRaJesBEclxGrAxj+PzIHSBxvaYcnU42mPgWs0nV9ciS16
-         Qe4XjhUAPCxooyFuBGMBAGOP3WkQoLpaf3Lq1vysC8rpV4xhGZSmXXYRU9JnTVhWMKBn
-         jbm4VLvnTxgznaZRPr09YuzWTL/fYXrUBlK/YZOw9VQCuCJshGTLu+Gir82Sp38iFZ8g
-         CeVvgoGlU1mflImT4c9qufXWkSsLLuilquMGcbyx2Hw8ij/a5t5sjZfgD19fWZQ/3ndK
-         jN0OWo/SpnfaQNWBIvO+n6q9gcVerAxTmHl3xgyxQWugFlVeivdrsPu59r21MymjJkCm
-         YSJw==
-X-Gm-Message-State: AB4q+uG8lVKWK62Hgwhd/QmyH54TpIDYC/LYk+9rIR0bXrL52t9TsFVU
-	Z46t4BU39SXvrYpRmaU1CwnEXHmw1CHNEfPSaMaoqL3rEjnj50u3jO87
-X-Gm-Gg: AZFdTZcSB/pM5xJKMDQOIxU7AFwWiuunyVHst9zCsE7gRPPeqF0hJMBRxT9ti8iC9pG
-	MHau0Nl1d5Ai/ijkz70SoLa1FwlDzhEWS0/sWtYvKPiiMF1RCwnHA42zoICmNWaupylVU0/VpwI
-	mSmXshEVNlr/UdL422rdqnfKTMrc/6TwenuPiH0qUaxE9yRiieEJ1Jshav+I2E97oe/4Zvw1J8w
-	EXqIApPR5K0TvEkqN//V1SJfbOtfcoM1tiGykjRzYlvxBKXTXvBthuRAMcvpFQ4psjnTkSy/ADH
-	9KrstrXiVv+g9k4kczLnQS9trLnti5AYMJ22b6H3gn1toS69co6r9ccyFWche0uQpz4O7P4b+l1
-	I4IEgo5vMDMEZwJ3LMZcM8UJmNjYuVygAJJZr1cchjdDR0rkavlVYG58zx+zA4BD6Ln4M06ph+Q
-	YjiPm7qCKj1mZab30bnLL3fS0OP437FUzvpRsil9Mcu1oRhXxY+QEJ+XHCTC8k3AUynEHJwiLaR
-	uOjju/LfvHYCFfUdhY/h3F6voq/7X9BGnFkAEX9tfF8YTQOL4aFMyHP779YiwGpWGKTSZrNTf/Y
-	bSIfbV4SzOH8V88FTBI9oV+VgwJib4zxIWZv14A3sCyVp5ee
-X-Received: by 2002:a17:907:1a8a:b0:c55:61d3:379 with SMTP id a640c23a62f3a-c59ea81c4f5mr1907291366b.30.1798816263184;
-        Fri, 01 Jan 2027 07:11:03 -0800 (PST)
-Received: from metepc ([46.197.184.18])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5a531e87e5sm553937666b.4.2027.01.01.07.11.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 07:11:02 -0800 (PST)
-From: =?UTF-8?q?=C3=96mer=20Mete=20Kaya?= <omermetekaya0@gmail.com>
-To: "Michael S. Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>
-Cc: stable@vger.kernel.org,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	netdev@vger.kernel.org,
-	virtualization@lists.linux.dev,
-	bpf@vger.kernel.org
-Subject: [PATCH net v2] virtio_net: fix use-after-free between XDP xmit and tx ring reset
-Date: Fri,  1 Jan 2027 18:06:29 +0300
-Message-ID: <20270101151045.568829-1-omermetekaya0@gmail.com>
-X-Mailer: git-send-email 2.98.0
+        d=1e100.net; s=20260707; t=1798816365; x=1799421165;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=GLjq0aPjKSKtDcua/vwegpxZM//5LXVPCDEVPZ2v5Zs=;
+        b=AiRFUVn97yIxF5mpF1I4HeI2tAcfarS3Xbgv/yExW1VQHgJxwaihFSwrCkGzJ1qS/n
+         GQ2/zYduIdsUQF27TNnfs0VC9/hHxwO4NuUguDlBNyDzMExcvkYQwKi2r+NQZLYQWYFN
+         VecivcQb1f4uyD5qherTvfEA3oBUYhSPMEdU6nqlzLTx0zUawRFmENC1PCX7tCsQl8+h
+         /xiZNIDmpnKPd+wBDhKChbOFIMaEODoTuxToklkH+cWGScuQ74cYFYeZOk4GVClcxmHb
+         aaqIF5rOzY8iLr4MsmY6g8voYa0L6j8Ly5CQ/Wm37NV97swxUvoCYwOtlsd4QRjzdnBF
+         6XGQ==
+X-Forwarded-Encrypted: i=1; AL+hErGEic7YJUeW6NNVNW2q1S11qV8Pla61B3LeYwkCJMxY3ZHN0C3UjcjDRFV/vfnC3yFDY9JP5bQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFA0G4xrNrlKdRtZrXlLGT5g2Xb5/37TSEzuF3BZ7o8jT/XHqWD
+	EEYeluQVHf+szNf8ub/pGkprWPSGZjk+O7Ogt0a20S2hWUcLzb263yUiOCau71ov3Zo=
+X-Gm-Gg: AZFdTZewPX69ANNX9GORr9pU1GybwGyCF62GWTKOeS+GvNzJU3OBXAZ2xtVQ2/GRV4I
+	/AhDiC4nKijPUY6vYkaPqokWizALEkxJbu6iuo6SXZGQDAzM/0lGGBN/CcUKo2DlNFO9zmqre3G
+	t54ezf2cS7ytQLXxNaye2/fnZHObT5q6ADvXcvl3RsAfmhLL6BagE5gcBJmVO6FN9yKgelo+QMO
+	VZZoZyfdjca9TJOFCYlZL3fuq2DvdZgsthpM4+OzXAHNlSFVJPqtLJ8UgSOppZYKIr7nsKAh+yk
+	E+XovKv+f1MRQDVrXO2KTFpYb/A7oW3iiqw0JV1OK9j2Rzrhs1+dtmf3C1xYKs2z/4wkSCEtJB1
+	xLg3NvtIwvG3yvlTO4x9e8oMAxFcR3dVcOfrA5D0+/Ex9q+YTEw9fJC/ZSn32onSdMfK4e8W8CV
+	YD6tQwckQ358a894HgbhJBKWifU16wJ+mzev77YXKCSWpbkhxqlNsBQaKspE0wlO/hn1Ee3SBkn
+	DjAX/08qNirXcERKzRRn/UzLNykjX3AZlHRr3pawJdtd7uoZPs8YtaXDohXKo2USeU1GU6V3T+6
+	Z6912aEK97vtCwV1wPoxKKrcdl9Uii12nb1CNNGWphfomyOo7km7p1Ok52hbw8f/5C8VCm+QjbO
+	yuC82oYTJ0xmjazhBwg==
+X-Received: by 2002:a05:622a:60b:b0:560:7ca0:f664 with SMTP id d75a77b69052e-5622cb3a6bemr343521371cf.18.1798816365380;
+        Fri, 01 Jan 2027 07:12:45 -0800 (PST)
+Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com. [209.85.160.171])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5621f45ad18sm177034021cf.1.2027.01.01.07.12.44
+        for <stable@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 01 Jan 2027 07:12:45 -0800 (PST)
+Received: by mail-qt1-f171.google.com with SMTP id d75a77b69052e-56081eabcefso77681901cf.0
+        for <stable@vger.kernel.org>; Fri, 01 Jan 2027 07:12:44 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHCke2z13tYLdaGBgq5TD8miHZSBz/e+EtHCg6P2Uv9WGOv7JWZEwlBq5nbxOduSWvXErk2rdo=@vger.kernel.org
+X-Received: by 2002:a05:622a:454:b0:560:7b86:1443 with SMTP id
+ d75a77b69052e-5608f478790mr546500541cf.34.1798816364655; Fri, 01 Jan 2027
+ 07:12:44 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -109,113 +82,56 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+References: <CAJZ5v0gHuStZ8+rWVGNDEzFBf77Xa_g0P-LvmOU+efgTC+KJkw@mail.gmail.com>
+ <20261227235002.8396-1-martin.murilloh07@gmail.com>
+In-Reply-To: <20261227235002.8396-1-martin.murilloh07@gmail.com>
+From: Joshua Grisham <josh@joshuagrisham.com>
+Date: Fri, 1 Jan 2027 16:12:33 +0100
+X-Gmail-Original-Message-ID: <CAMF+KebEXUksQaNNRwLUoJQS0tA=eqbp5rv9aZao8GhAuC5mMw@mail.gmail.com>
+X-Gm-Features: Aa3M54pSD5Idwn7A9YHjPM64UV7KtqYq9Z5_WfSm5-fOJbPQgI-dkzhTtYiwydY
+Message-ID: <CAMF+KebEXUksQaNNRwLUoJQS0tA=eqbp5rv9aZao8GhAuC5mMw@mail.gmail.com>
+Subject: Re: [PATCH] ACPI: EC: Skip the clear-on-resume quirk on Samsung
+ Galaxy Book
+To: =?UTF-8?Q?Mart=C3=ADn_Murillo_Henr=C3=ADquez?= <martin.murilloh07@gmail.com>
+Cc: rafael@kernel.org, josh@joshuagrisham.com, lenb@kernel.org, 
+	linux-acpi@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-A tx ring resize or an AF_XDP bind frees and reallocates the vring.
-sq->reset only keeps virtnet_poll_cleantx() away from it, so
-virtnet_xdp_xmit() and the XDP_TX kick in virtnet_poll() can still use
-the old vring.
+Hi Mart=C3=ADn,
 
-Check sq->reset in both places. Dedicated XDP queues do not take the tx
-lock, so also wait for a grace period before resetting one of them.
+Thank you for the patch, it looks good to me!
 
-Found by Sashiko. Reproduced in QEMU by running "ethtool -G" in a loop
-under XDP_REDIRECT load: KASAN reports use-after-free in
-vring_read_split_used_idx() without this patch. With it, 250 resize
-iterations complete without a report.
+Den m=C3=A5n 28 dec. 2026 kl 00:51 skrev Mart=C3=ADn Murillo Henr=C3=ADquez
+<martin.murilloh07@gmail.com>:
+>
+[...]
+> Add an entry matching "Galaxy Book" in DMI_PRODUCT_FAMILY before the
+> generic Samsung one, with a callback that returns a nonzero value, so
+> that dmi_check_system() stops there and the quirk is not applied. This
+> also skips the drain at boot on these machines.
+>
 
-With dedicated XDP queues (8 queue pairs, 2 CPUs), KASAN also reports
-use-after-free from virtnet_xdp_xmit() without this patch. With it, three
-120 second runs with more than 370 resizes each complete without a report.
-XDP_TX from an AF_XDP zero copy queue also survives 12000 resizes and does
-not leak memory.
+I tested this on top of 7.3.6 on my Galaxy Book2 Pro (950XED, BIOS
+P14RGF, product family "Galaxy Book2 Pro"). The entry matches:
+ec_event_clearing is now "query", and the "stale EC events cleared"
+lines are gone, both at boot and on resume.
 
-Fixes: ebcce4926365 ("virtio_net: support tx queue resize")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ömer Mete Kaya <omermetekaya0@gmail.com>
----
-Changes in v2:
-- Return 0 instead of an error during the reset. With an error,
-  virtnet_xdp_handler() does not free the frame, which leaks a page for
-  every XDP_TX on an AF_XDP zero copy queue
-v1: https://lore.kernel.org/netdev/20261231104504.299749-1-omermetekaya0@gmail.com/
+3 out of 3 s2idle cycles worked: once closing and opening the lid, and
+twice suspending with the power button or from the GNOME menu and waking
+with the touchpad.
+Hotkeys and AC adapter events still work.
 
- drivers/net/virtio_net.c | 26 ++++++++++++++++++++++----
- 1 file changed, 22 insertions(+), 4 deletions(-)
+> Resume of devices now takes about 153 ms.
 
-diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-index 5eef2c3159..3dff743cdd 100644
---- a/drivers/net/virtio_net.c
-+++ b/drivers/net/virtio_net.c
-@@ -1627,6 +1627,12 @@ static int __virtnet_xdp_xmit_one(struct virtnet_info *vi,
- 		__netif_tx_unlock(txq);                                 \
- }
- 
-+static bool virtnet_sq_in_reset(struct send_queue *sq)
-+{
-+	/* Pairs with smp_store_release() in virtnet_tx_resume() */
-+	return smp_load_acquire(&sq->reset);
-+}
-+
- static int virtnet_xdp_xmit(struct net_device *dev,
- 			    int n, struct xdp_frame **frames, u32 flags)
- {
-@@ -1654,6 +1660,12 @@ static int virtnet_xdp_xmit(struct net_device *dev,
- 		goto out;
- 	}
- 
-+	/* Not an error, so that virtnet_xdp_handler() frees the frame */
-+	if (unlikely(virtnet_sq_in_reset(sq))) {
-+		ret = 0;
-+		goto out;
-+	}
-+
- 	/* Free up any pending old buffers before queueing new ones. */
- 	virtnet_free_old_xmit(sq, netdev_get_tx_queue(dev, sq - vi->sq),
- 			      false, &stats);
-@@ -3081,7 +3093,9 @@ static int virtnet_poll(struct napi_struct *napi, int budget)
- 
- 	if (xdp_xmit & VIRTIO_XDP_TX) {
- 		sq = virtnet_xdp_get_sq(vi);
--		if (virtqueue_kick_prepare(sq->vq) && virtqueue_notify(sq->vq)) {
-+		if (!virtnet_sq_in_reset(sq) &&
-+		    virtqueue_kick_prepare(sq->vq) &&
-+		    virtqueue_notify(sq->vq)) {
- 			u64_stats_update_begin(&sq->stats.syncp);
- 			u64_stats_inc(&sq->stats.kicks);
- 			u64_stats_update_end(&sq->stats.syncp);
-@@ -3545,8 +3559,8 @@ static void virtnet_tx_pause(struct virtnet_info *vi, struct send_queue *sq)
- 	 */
- 	__netif_tx_lock_bh(txq);
- 
--	/* Prevent rx poll from accessing sq. */
--	sq->reset = true;
-+	/* Prevent rx poll and XDP xmit from accessing sq. */
-+	WRITE_ONCE(sq->reset, true);
- 
- 	/* Prevent the upper layer from trying to send packets. */
- 	netif_stop_subqueue(vi->dev, qindex);
-@@ -3555,6 +3569,9 @@ static void virtnet_tx_pause(struct virtnet_info *vi, struct send_queue *sq)
- 	u64_stats_update_end(&sq->stats.syncp);
- 
- 	__netif_tx_unlock_bh(txq);
-+
-+	if (is_xdp_raw_buffer_queue(vi, qindex))
-+		synchronize_net();
- }
- 
- static void virtnet_tx_resume(struct virtnet_info *vi, struct send_queue *sq)
-@@ -3568,7 +3585,8 @@ static void virtnet_tx_resume(struct virtnet_info *vi, struct send_queue *sq)
- 	txq = netdev_get_tx_queue(vi->dev, qindex);
- 
- 	__netif_tx_lock_bh(txq);
--	sq->reset = false;
-+	/* Pairs with smp_load_acquire() in virtnet_sq_in_reset() */
-+	smp_store_release(&sq->reset, false);
- 	virtnet_tx_wake_queue(vi, sq);
- 	__netif_tx_unlock_bh(txq);
- 
--- 
-2.43.0
+Here it takes 106 to 111 ms with the patch. My laptop did not have the
+2.5 s delay from the quirk before, though, so on this model the test
+mainly shows that nothing breaks without it.
 
+Great work, thank you again!
+
+Reviewed-by: Joshua Grisham <josh@joshuagrisham.com>
+Tested-by: Joshua Grisham <josh@joshuagrisham.com>
+
+Best regards,
+Joshua
