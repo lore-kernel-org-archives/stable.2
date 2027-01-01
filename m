@@ -1,56 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.99.251.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798835336;
-	b=rkvFqQIEsl3lK5mVghpg8qGy54tUkupt0aTrwMsCCUw8097+utCAgemwgj1bJNAfIqhJ
-	 rRxaJq/+jhHh3dMkxZRMm9wUjOIWl89WOhybOXtZ3P4gd3S2MIBwtopkVtft2zx9OdAvZ
-	 w9cck6tDmDQHFuRznxpO3k+g3n0E72LyZQPKOV8N7Fc//wnVjcKXF0NCqwhtGO91K3dKD
-	 NjEM5LUepGnUHrSAG77YhlWyeT4QsON9Zqy323KOGPcPan2XPBIAeZ+/OclbywGJuqla1
-	 REo6LMriQbdHPymxrqsJLGy7x09xe+fPWXD/Ro8PGbhpbX1evfn9dOo+Yvz3TtXVfYg==
+	t=1798835447;
+	b=KkO+6wE2mdyZ4i48hUzxW9NWs3x1UqU2bugqtB5Gn9ruB6VdLc9iQpmOU4Hvt3bTZ2Wy
+	 nArvMTEfvi/VWT9czad2RDlcxy0bbzIkZSb7KDA8JchxlPIv3CsLD91ZxXcLDH/KmoJxw
+	 0jpdL3l560/mbm1czU5SUy+txGiz4/CLYLdc7Rdoxc3ztgVusFcSgevduDJIktEHKmr2K
+	 Vt0FzBX37qzMfKTEt7HwM9oxhFphtcYSEJrmoMiCSyLpuQV4i34q8LWn42inToCGYV2n/
+	 qaVyg/uPGZM3kuAVPVNodOpWKdr/HOtVzAzsdCrhSazMSL2eNSIXALhl8/DW57klbFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798835336;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:DKIM-Signature;
-	bh=dFuJ/vKJ+nOzmVcOktBD2P8Ky1W3+xSmjibGFfdnkeE=;
-	b=GgRJOCyKaqjKZuardZfbbSxyu0z/wrrnwxeqmHzrrUkW6+YGqaqvBFG6XSjjeG8DYp6/
-	 9pnQbbOzefpQ4WgWx/iqRmhNLDj2lCQOaehiaVSvITfpnJZLgA14igHaJk9igIKnb1BiB
-	 fgeU7XedwsLlaZGKo51Mjwbg5ubrI9hzWhkDquTe0xkHlOq+NG6dcMTQ+XjKSw0BTrd/8
-	 6fQgmBVGZM6UyHS12SdpVtUt+d4syxmda43aDU+d/B6DOoo0enjZ+u3oTNCWdq32x6R1O
-	 zcEylWOkCU9xwhmeMdawEk0JPFMrl473Y990WTvVWlY3lfgzw7vJnCUPBrjrm760yEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798835447;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=JfA8zO7ze1GpHZX2DuwetxH2A1pLk1mIRpPmpU3+lrg=;
+	b=k67df5fu4UGiz9RlaxKf5p9FGOjIAtZk2LvAMfWJvoRIYmU+tw1V9F3SUC8thbS2SeQQ
+	 FoNTjqhqChnRnWxPkAQNoxkTYUgGkieJMv1SUEsjipuiiBnZepQrNWDC8lp1yb/A75PqG
+	 pB6JflKjO2o+So9siO4pu1iADtabg72wZfbjy5Ie0WByXxEriS7jzdxz/Emm/Ha7yy4bG
+	 KOLdJSWqf+eyuH0ZzFaTFhY1cQ3CHp2ors7QtAQ7NH/loehiSRLU9UV/a0Ybl8t2kS3E0
+	 u3XkjCT7KY8eWzzLdg/y3rQ/efdhTyPXA8QONuAARueSTrE+SwzJOzcFxmk17SlSLSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fyffe.ca;
-	spf=pass smtp.mailfrom=fyffe.ca;
-	dkim=pass header.d=fyffe.ca header.i=@fyffe.ca header.a=rsa-sha256 header.s=20180930 header.b=xSi5M0bc;
-	arc=none smtp.remote-ip=192.99.251.43
-Received: from mail.itperspective.ca (mail.itperspective.ca [192.99.251.43])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 54CAF606A686;
-	Fri,  1 Jan 2027 20:28:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54CAF606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=fyffe.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fyffe.ca
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pvEHFjYq;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 118A0606A684
+	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 20:30:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 118A0606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=fyffe.ca header.i=@fyffe.ca header.a=rsa-sha256 header.s=20180930 header.b=xSi5M0bc
-Received: from gentoosaurus.woody.pithed.org (bras-base-toroon0569w-grc-48-174-95-154-24.dsl.bell.ca [174.95.154.24])
-	by mail.itperspective.ca (Postfix) with ESMTPSA id 3DB0D7FEE7;
-	Fri,  1 Jan 2027 15:28:45 -0500 (EST)
-From: Ian Fyffe <kernel@fyffe.ca>
-To: netdev@vger.kernel.org,
-	regressions@lists.linux.dev
-Cc: Heiner Kallweit <hkallweit1@gmail.com>,
-	nic_swsd@realtek.com,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pvEHFjYq
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4f151f8c807so5638393f8f.3
+        for <stable@vger.kernel.org>; Fri, 01 Jan 2027 12:30:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798835445; x=1799440245; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=JfA8zO7ze1GpHZX2DuwetxH2A1pLk1mIRpPmpU3+lrg=;
+        b=pvEHFjYqgxWaAco1Uc7UnAT9hmS1yRFRgopqw2NYMgYi5flJ+Jjs7q1yPiaLlMSjwH
+         2MTN+E20ojlfmZVsi4maA+Beq6kLOLm/7PFGiboDk2Dc3b+u5ou5YoHZiwCIH0SxMTpI
+         YmOVDIOGX8t2gCrtiAYampsL90xMa5Bw8IIa6NIO/ZZWzRkcp7sOYCQmNVstrilcZODL
+         04uT+MmWfcBH3o2BGd7lDQo3QeoefgP59mZqDzmvJA9Y8jeENWBfsgn/F+jUz6rqCVoB
+         2nWWedGg93482m3wh9+qr8gJn5CP/YCA58UodC3ni9bVzVB8chePlWrsVMtLU2XEYuy1
+         L3Tw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798835445; x=1799440245;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=JfA8zO7ze1GpHZX2DuwetxH2A1pLk1mIRpPmpU3+lrg=;
+        b=ibxltcderhr4pZVDFnW6B28Yxx6l18hF93t2d4h4tOaH+sk8eBEYK+MpQ/gqEPD41A
+         ym3ZzaHIauS3Qswl8PFWO4t724t5F/i3iDmSmPFLlkBDmKwG/4U0ClNtFu275aVKbzI9
+         GBa23NoFGebhRlX3OaRIJvZA2Tw3JbQ2l1d1WICbilRkZ0bMaVjwrPo3ZRuBL4tO+2lU
+         zhafm8du1czAX34a/LbK7Be1mSYfj4kJfwx+71LpPnYaW33LdhzCRQ7lNiCJ6kBxRHfV
+         FAatNYcM851JSUEzft1McrouD1zNKZv9wEd8FyQKjV2se3qr6jhA0+xkV2VD9hS6v8CC
+         qjjQ==
+X-Forwarded-Encrypted: i=1; AL+hErFwhOTIUCgz2ewQbmoGwnn9nKgv+lEGFcGv48wnbLhb5dj7M17mhXIVkXFIju9C56qqLLGOk7o=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEnvP0nR4lLyXwyrTu8HmUp6Fjf6hbmSc+W1dAlI8jKJ4FXvIXa
+	rTWSYvNUKizpdU2nrE9kgfCEw3AysK/74y7wrMw8vRU4lLZ3BrGvejk=
+X-Gm-Gg: AZFdTZfMjqxq0f2auaYfKgsw5AsXpHXz8JvhyipL5YZdFom9VX1jvWNpBtemBe855rP
+	jjJzZ56ZvFwyD4+lsA+hg+7hrGEorHbfVk+YuNJmoqoXtvHt+30ErZViKszHpGhSP0a667u6iAr
+	GHSFGbFFPGmmfaYDq4ouyx4ohTa30zG9+G+WtuATDLezx8T0LDka0/UJ4XRAMpK21Cf76uNWyg9
+	6QlgtmGD0WdmSTzhGb6x5ik7ySvs/RKYQBOwjAaesroAoIGn/X0lvy9iZK7yONhzuef3af19zOV
+	JRR4yeeCUon7SyHZfkKhupxb5X9lfypBeHEvMt62ogw+Rfskkc2TI/9NKPKCcGoZq+Cc4byZtIM
+	kajNai6fK9iO6I8WdPCt/bGOMTnCqhxc/7sOngGhBx3Jmt2kcdG8oyHALRdih5ahpeVg4iA7ETm
+	jSLyhpSmr4+SXJyjKW8EcxNPx0qdtZARLRlgyUEujlBTTS1EfzkT98fq/HWLBCVb1J+yMID34jD
+	TAVb1Atg/suD+FRU6aVpz2YZ/xRMz23KGdg3RDoaz6ohfnG8I1/IpUZ5LUlrLoL+q6O+TQmVf5v
+	hliTGJ0sfAIH8+Tn/h66IE8UQYstqwLf6Y5X
+X-Received: by 2002:a5d:59c5:0:b0:4e9:b74e:67e with SMTP id ffacd0b85a97d-4f00dbfc844mr49283842f8f.21.1798835445151;
+        Fri, 01 Jan 2027 12:30:45 -0800 (PST)
+Received: from localhost.localdomain ([2001:41d0:303:db6b::])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff8187493sm66097954f8f.33.2027.01.01.12.30.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 12:30:44 -0800 (PST)
+From: Tristan Madani <tristmd@gmail.com>
+To: Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
 	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
+	"David S . Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Javen Xu <javen_xu@realsil.com.cn>,
-	Brian Norris <briannorris@chromium.org>,
-	Thorsten Leemhuis <linux@leemhuis.info>,
-	stable@vger.kernel.org
-Subject: [PATCH net v3 0/2] r8169: fix slow link after system suspend
-Date: Fri,  1 Jan 2027 15:28:39 -0500
-Message-ID: <20270101202841.17175-1-kernel@fyffe.ca>
-X-Mailer: git-send-email 2.56.1
+	Allen Pais <apais@linux.microsoft.com>,
+	Hamza Mahfooz <hamza@kernel.org>,
+	Naman Jain <namjain@linux.microsoft.com>,
+	Saurabh Sengar <ssengar@linux.microsoft.com>
+Cc: linux-hyperv@vger.kernel.org,
+	netdev@vger.kernel.org,
+	stable@vger.kernel.org,
+	Tristan Madani <tristan@talencesecurity.com>
+Subject: [PATCH net v2] hv_netvsc: reject an invalid RNDIS packet alignment factor
+Date: Fri,  1 Jan 2027 20:30:35 +0000
+Message-ID: <20270101203036.2791546-1-tristmd@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,59 +108,81 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fyffe.ca; s=20180930; t=1798835327; bh=dFuJ/vKJ+nOzmVcOktBD2P8Ky1W3+xSmjibGFfdnkeE=; h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Transfer-Encoding; b=xSi5M0bcdbMoJA98/2ro1o/LovtaRh5em0JoOusbG/eGSh1XVXy4ojy9oKn9OLqF5D+XtQjE/SQR3XnSnZCHoOowPGRhvwzpXWeezjV0M07Pt80Pc6j9cDSMz2xnZ8pBt1qB9PpAO4vBgmqXMk4QLSCQmQQw8zI+0yrZwOvtBdw=
 
-With Wake-on-LAN disabled, a 2.5Gbps or 1Gbps link on my RTL8125B
-comes back at 100Mbps after suspend to RAM. The phylink conversion
-removed the PHY restart that restored the advertisement on resume.
+From: Tristan Madani <tristan@talencesecurity.com>
 
-Patch 2 restores the restart for system sleep. That leaves the PHY
-halted when the MAC enables interrupts on resume, so patch 1 first
-guards against forwarding link changes in that window. Please keep
-the two patches together when backporting.
+rndis_filter_init_device() computes nvdev->pkt_align as
+1 << init_complete->pkt_alignment_factor. The factor is taken from the
+host's reply and is not checked. The shift is undefined for a factor of
+32 or more, and it overflows a signed int for 31. Smaller values that
+are still out of range give an alignment that makes the driver add up
+to 4 KB of padding between batched packets, or that does not fit in a
+send buffer section, so that the send buffer is no longer used.
 
-I tested the series on net a3aa9c4fb3 with an RTL8125B. All 13
-suspend-to-RAM cycles passed. These included five at 2.5Gbps with WoL
-disabled, three with WoL enabled, a magic-packet wake, two cable
-disconnect tests, one with the interface down and one at 1Gbps.
-The switch showed 10Mbps during sleep with WoL enabled and after
-poweroff. A magic packet also powered the machine back on.
+RNDIS limits the factor to 7, which is an alignment of 128 bytes. Fail
+the initialization with -EINVAL if the host sends a larger value, like
+netvsc_init_buf() does for invalid buffer parameters. The host is not
+trusted in a confidential VM, where this driver is also used.
 
-Before the first system suspend I checked cable removal and reconnection
-both with power/control set to on and with it set to auto. In the
-latter case the device went from suspended to active on reconnection
-and the link came back at 2.5Gbps.
+This was found by code review. A regular Hyper-V host is not expected to
+send such a value.
 
-CONFIG_PROVE_LOCKING and CONFIG_DEBUG_ATOMIC_SLEEP were enabled.
-debug_locks stayed at 1 and I saw no warnings from these paths.
-I didn't run the networking selftests.
+Fixes: 7c3877f275ee ("hv_netvsc: Implement batching in send buffer")
+Cc: stable@vger.kernel.org
+Signed-off-by: Tristan Madani <tristan@talencesecurity.com>
+---
+Changes in v2:
+- Reject a factor above the RNDIS limit of 7 instead of clamping it to
+  ilog2(PAGE_SIZE), which accepted invalid values and made the limit
+  depend on the page size of the guest.
+- Describe the effect of an invalid value in the commit message, and how
+  the issue was found.
 
-One question for reviewers concerns DASH. After enabling WoL and then
-disabling it, ethtool can clear wol_enabled even on a DASH adapter.
-With this series, system suspend can then power down the PHY,
-as in v7.3. I don't have DASH hardware to check the effect on management
-traffic. Would you prefer the flag handling fixed separately?
+Tested with a backport to 6.12 in a guest on Windows Server 2025, where
+the host sends a factor of 3. The device works as before. With the
+received value overwritten for the test, 7 is accepted, and 8, 12, 31,
+32 and 0xffffffff are rejected on an MTU change, as are 8 and 32 in
+probe. The device recovers once the value is valid again.
 
-Claude Code wrote the patches. Sashiko identified the resume race
-during review of v2. Claude and Codex helped with review and drafting,
-and Codex checked the test logs. I reproduced the regression and ran
-the hardware tests.
+v1: https://lore.kernel.org/netdev/20261231184518.4045250-1-tristmd@gmail.com/
 
-Changes since v2:
- - Split out the link interrupt check as patch 1 (Sashiko).
- - Move WoL speed reduction after interrupt masking in runtime suspend
-   and shutdown (Sashiko).
- - Hold RTNL across rtl8169_runtime_resume() and phylink_resume() on
-   system resume (Sashiko).
- - Explain why mac_wol is false and why runtime resume is unchanged.
+ drivers/net/hyperv/hyperv_net.h   | 1 +
+ drivers/net/hyperv/rndis_filter.c | 8 +++++++-
+ 2 files changed, 8 insertions(+), 1 deletion(-)
 
-v2: https://lore.kernel.org/netdev/20261223024427.8663-1-kernel@fyffe.ca/
-v1: https://lore.kernel.org/netdev/20261218010636.260827-1-kernel@fyffe.ca/
+diff --git a/drivers/net/hyperv/hyperv_net.h b/drivers/net/hyperv/hyperv_net.h
+index 4841367fdab2f..2ecd7f5db7528 100644
+--- a/drivers/net/hyperv/hyperv_net.h
++++ b/drivers/net/hyperv/hyperv_net.h
+@@ -887,6 +887,7 @@ struct nvsp_message {
+ 
+ #define RNDIS_MAX_PKT_DEFAULT 8
+ #define RNDIS_PKT_ALIGN_DEFAULT 8
++#define RNDIS_PKT_ALIGN_FACTOR_MAX 7 /* 128 bytes, limit set by RNDIS */
+ 
+ #define NETVSC_XDP_HDRM 256
+ 
+diff --git a/drivers/net/hyperv/rndis_filter.c b/drivers/net/hyperv/rndis_filter.c
+index 9622513275069..1da2b3594e89b 100644
+--- a/drivers/net/hyperv/rndis_filter.c
++++ b/drivers/net/hyperv/rndis_filter.c
+@@ -1115,7 +1115,13 @@ static int rndis_filter_init_device(struct rndis_device *dev,
+ 
+ 	init_complete = &request->response_msg.msg.init_complete;
+ 	status = init_complete->status;
+-	if (status == RNDIS_STATUS_SUCCESS) {
++	if (status == RNDIS_STATUS_SUCCESS &&
++	    init_complete->pkt_alignment_factor > RNDIS_PKT_ALIGN_FACTOR_MAX) {
++		netdev_err(dev->ndev, "invalid RNDIS packet alignment factor %u\n",
++			   init_complete->pkt_alignment_factor);
++		dev->state = RNDIS_DEV_UNINITIALIZED;
++		ret = -EINVAL;
++	} else if (status == RNDIS_STATUS_SUCCESS) {
+ 		dev->state = RNDIS_DEV_INITIALIZED;
+ 		nvdev->max_pkt = init_complete->max_pkt_per_msg;
+ 		nvdev->pkt_align = 1 << init_complete->pkt_alignment_factor;
 
-Ian Fyffe (2):
-  r8169: ignore link changes while the PHY is stopped
-  r8169: suspend and resume phylink during system sleep
-
- drivers/net/ethernet/realtek/r8169_main.c | 61 +++++++++++++++++------
- 1 file changed, 45 insertions(+), 16 deletions(-)
+base-commit: a3aa9c4fb37098bc972a552399045aedb911300c
+-- 
+2.47.3
 
