@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798815014;
-	b=k3SBgacIws8ACIrJvKXg8gDGjMg4SRyCEyXT7YiZD7MfCYavUGxIIsGlUINt5VGrA6ev
-	 6uHjWiLI8HCwUMqmpk4v/EFafpymwSQ6ayE9shyS+/NJkVQpi/6mslFVgy+oAULSDIVbV
-	 nbbpA5yiF3wxz08OaKy5BCQ2j3ZDp41MR2pFx1vX9AOOCoIoi6fCWcW+wJzJoEPUzZOP6
-	 It2Htoh3/wz6F02wN5uSbkD/ijrsi4VZuVdQh1Z7BZlmOErScTypwZRB2oTquAvlruPUK
-	 5oxl3XHc6gGeBQg+hpb1nj8GpCYxBiTT7d4HiLRmhlfyuCWUeM4QcY3lB526tS0CrxA==
+	t=1798815017;
+	b=yTHF8POIWt75eOYbzBmuey/7syEI2UctDjSWZssxCyGkdoSUn9+06+2q67G2JuMfo19X
+	 hOAfCsXePXRN8MRcdXC8ftF8PKExPfchwKI9vsnsursX7xJVeS6B5Q5/PR6aYjmfqS8n0
+	 Cl2pK5IvrMwGAezCF25rAzzblT5lJfqd2AcGUvquN46x+9xZXdtA+ddU/WyFT/ASBLVUI
+	 5pJpkVmdWyl169uT7QlInmBbLmDyUFQ0snpKpmdJdcN1/WHOIF80Z53zZE2VM0GtRqEub
+	 tbTqGUV9OTLzdaQp/aapnuClz4nqsczCEgirRB3gQi8NvCPRh0A0kRz2mARlfWPZUYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798815014;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798815017;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=btWYNSW71GdFu7QgP4arxRI9MnnagirSbR/fZ7sxe5k=;
-	b=Es8yeZwlqfcxouJ1YoagpReZNIun6thxjKEpla71jIJESuJPf96TVFGgFSqF8e6fZZtG
-	 Q3p09QphoqBSAFicVTJ4M1Mq+h6DzTKhd7maZ1oYKinAYD9kGRrNMlJIKWq0zWv9d6Omz
-	 7VP31ON+AsbJ/TVhgffZcOqnfoxfwz+l8jFBtN4yShn+/rHFto8P/uRqjiY94EfMERhtc
-	 fvPsg3pco+H2KfA4YzeIFIAwH3+QF80ogPJA+OhSJUlGgp37GQ/E6cZKknxqz4TOqIk2X
-	 SXJhaVOOcr4t/1hQ9wnN/vT0fPgtygMqwZNA+qvFhwkg6d4IWkOklWrLxGcwIaFdlwg==
+	bh=I+VOj1+UeFOvwOv1ZfTiDxcXHEenyI7L02zDYe1F+UY=;
+	b=RFGyYmbU8q7gORMwZGV+s0JE5pG8Co0q2UgkQ9vf9ylC6f0An6O0ZgA3GFosELMcqf5K
+	 Np6gVewfxWNtlShMA6YK02pfzyjS7+1R0AqLkPTIUGlBbaLz5IMKhmP8t5Kfs+5OUg5W6
+	 Dp+gDcU5xEFmL7QT9tB+vPZneM+iNW78wdhsBE1ChhU9rHbsYTl74LVDRjnYO6bcdgR2L
+	 Hsy2BR5D0yafa/vx6Wn1Pdrrihjfpc2jcmIG9Sygw48Gg3wpftrUhvCv7YWdIvRpVolO6
+	 guG557nBCmfSeqXib4BIAkO0t8ikbzi2Ihl6lHbvhmxyiDcd9nUIC0o54K/52gbpbDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Pu6wU9vV;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Gtnxy/pD";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84F81606A31F;
-	Fri,  1 Jan 2027 14:50:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1691C606A68F;
+	Fri,  1 Jan 2027 14:50:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Pu6wU9vV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 856C01F000C4;
-	Fri,  1 Jan 2027 14:50:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Gtnxy/pD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34E9E1F000E6;
+	Fri,  1 Jan 2027 14:50:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1798815014;
-	bh=btWYNSW71GdFu7QgP4arxRI9MnnagirSbR/fZ7sxe5k=;
+	s=korg; t=1798815016;
+	bh=I+VOj1+UeFOvwOv1ZfTiDxcXHEenyI7L02zDYe1F+UY=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Pu6wU9vVtWmzvWyB7z931zguVAz+5myt5HO22x3hJt+jFWFHjZWBIt00wcqh4tYhM
-	 2TkFATymm8Dt+6+7xi8u6OMeJMFSOAoyzJCJo3IBt2G2KsrxbeL8G5npe/jZ0zJjYt
-	 tOfSYzIk+smam08+jt98b4f1Df9OukA/a5NNtkYE=
-Date: Fri, 1 Jan 2027 15:43:21 +0100
+	b=Gtnxy/pDmhBRVdkPLweTYUnUyqbDjejohJpHv5dzy+FS0vxqtU2Lcexr/4Lj3BwxD
+	 HQPQsFA3baWJqYX+xR9r24dApjli1RDKWTNrSz5zd7GYieh4SpVGd5T2TkMFPURcN1
+	 iwBk6uL1INv2oxzg6tbs8I8eQzIp9vU9tkfxXBjs=
+Date: Fri, 1 Jan 2027 15:44:11 +0100
 From: Greg KH <gregkh@linuxfoundation.org>
 To: Constantino <brainlessvibecoding@gmail.com>
-Cc: Sebastian Reichel <sre@kernel.org>, Orson Zhai <orsonzhai@gmail.com>,
+Cc: Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Orson Zhai <orsonzhai@gmail.com>,
 	Baolin Wang <baolin.wang7@gmail.com>,
 	Chunyan Zhang <zhang.lyra@gmail.com>,
-	Chen Yongzhi <yongzhi.chen@unisoc.com>, linux-pm@vger.kernel.org,
+	Wenhua Lin <Wenhua.Lin@unisoc.com>, linux-gpio@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: Re: [PATCH] power: supply: sc27xx: Fix the sign of CURRENT_NOW
-Message-ID: <2027010146-runner-overlabor-9d15@gregkh>
-References: <20270101143945.975770-1-brainlessvibecoding@gmail.com>
+Subject: Re: [PATCH] gpio: pmic-eic-sprd: fix interrupts of EICs 8 to 15
+Message-ID: <2027010150-spray-trickily-b95c@gregkh>
+References: <20270101143316.970881-1-brainlessvibecoding@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,20 +60,26 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20270101143945.975770-1-brainlessvibecoding@gmail.com>
+In-Reply-To: <20270101143316.970881-1-brainlessvibecoding@gmail.com>
 
-On Fri, Jan 01, 2027 at 03:39:45PM +0100, Constantino wrote:
-> sc27xx_fgu_get_cur_now() reads the current into a u32. For a discharging
-> battery the value is below SC27XX_FGU_CUR_BASIC_ADC and the subtraction
-> wraps around. Since sc27xx_fgu_adc_to_current() takes an s64, that is no
-> longer truncated to a negative value, and CURRENT_NOW is garbage: 2076 A
-> for a battery discharging with 170 mA, for example.
+On Fri, Jan 01, 2027 at 03:33:16PM +0100, Constantino wrote:
+> The cached IEV, IE and TRIG values hold one bit per EIC, but the cache
+> is a u8 and the controller has 16 EICs. The bits of EICs 8 to 15 are
+> lost, and their interrupts are never enabled. On the SP9860G board these
+> are the volume-up key and the battery detection.
 > 
-> Read the current into an int, as sc27xx_fgu_get_current() does.
+> Make the cache a u16.
 > 
-> Fixes: ac31585fca31 ("power: supply: sc27xx: prevent adc * 1000 from overflow")
+> Fixes: 0f57b21300c8 ("gpio: pmic-eic-sprd: Configure the bit corresponding to the EIC through offset")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Constantino <brainlessvibecoding@gmail.com>
+> ---
+> Tested in QEMU with the keys of the SP9860G and emulated PMIC registers,
+> and on a Nokia C01 Plus (SC2721, 7.2.9, out-of-tree 32-bit port): the
+> volume-up key on EIC 10 works only with the patch. Not tested on an
+> SC2731.
+> 
+> Found, fixed and described with an AI coding assistant.
 
 Hi,
 
