@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798841955;
-	b=Ru/jjPhYRf+auIbo3A761NkjzdqLvZVCERZOpEK8aqQaGBiQVPm76FnyQKk8X/YGZ34B
-	 0yeuCFksdrcbkmEXpczH342b32oh3paj5hWKnW0exPELiS9u66N/qqb51V/IeXigAxmyH
-	 tVCPCKXSOaEdsqrZoARppAGKiOzpHOPqEgNlwSwAnmZeukFCj2M3xG0pVHf5auFaxEndf
-	 ulWDiINu4lY9b2ruqHDz3HgaYoZc2K/0qqb7my6dyd7HF+ibOCRsGCxjJNMwU7oAisGi3
-	 8wDtzWTMQiIv21U+nBZzEmh3IEqVdCDBwb65mPsmRB9q/KC0IseWIYEf8GGGiPttWrg==
+	t=1798842111;
+	b=NCBVuImGOz1lgTWdWO+Qy3XYIJFwfkJYqKPIpfDRB8VZTbUGxKb3JoBENUG11Yj1cTC6
+	 HJ3TqcTg7l/0T/KyfvpgishXJtc/BqPryXZmK5O38/LE3DylAFU7P7fqt7ovboudqP6z0
+	 LW4vLB1b5rSOxR59QMUZB1HFWbPMmMnwfsbu9fxkDvxcTSmslBlRkIqHdy999y6t813xq
+	 W1C+1kEwSovep4Gf9rIVDNYOCSm/BuhB8qE91pimkuT7YGtjjTxYq9U93F9w1mR6sn3YV
+	 nH8KwwOt0ChJPV/Lit6/ep+YZgnQ8eXhapAkxn2IN2/+pb6arOHa4rqhch2qhmFSPFw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798841955;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=aq+wXSv4+J3sB8+achsKEIS1+VQkOi70bA2A1+wQNVg=;
-	b=g05+EeZCSRMsP72CATqUDjZbxzeS8j5HIgsr420b3YbvPjy/4+U+h6EtCWUZqe0iumja
-	 WYGb0p3ZpK34UZc7xFw/kRdy7+vVEGFgmJNgcFbbDmDwZsDfaGuZD4KV2C0farRn4I9Lo
-	 tHCjCKBOzdQdJTg/zaM+AP+nUXG5ESImjYq7lbqHf6wedyEGYcqR3WCdjX0f6lQhuDjMq
-	 fSduDFix9nF6S1zGZgwfVoHexcUAm6wjIdFZ/zuRI82pSCbs2hRQOtN9oBdNjXJgoWkPs
-	 +IMhI0Emn+SfQ7Kd0u2Y4UsmywVHDhMf8Tc/FfUT7vXo5hGk4ilcX7dZBzn7C3goScA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798842111;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=gY8MFj1T7I3Pswk+/38AvZeyUrI4MrD7Le5M4UBbtt0=;
+	b=kR5VS6fE5dE6vgghtElr2Dlq7Tg31PcO/P57iah+Cl81lw4GqcMcmirZK8lYk5nItIWV
+	 nKLSi1OYz6/rRQs0gsfXJ606tMjwOdG1pG8v5srRT8rJQ736X8amMvigh92zPUpLIs8tM
+	 SOL2LpR2/TcrcJWbpRpH6Tb408gtuzydM5ny+EZjVJHivTGD5goPnzmqHE2pIFeSPFbLB
+	 x9e8JAXc3fDoy9RuvMTKw1vqGN/1iS6a07CC/cP1HpBf5mXCcYBTOxSVM8lu95DdwROS6
+	 mw53s7bYZrpaY8LWZJ3i+m4rVMzDEIR6FlBKzBfbU8BWgkGaJRSPEWwg5Ov7DHBZbVw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OB6vuSxM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DKAbB9H5;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9C15606A31F;
-	Fri,  1 Jan 2027 22:19:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F3EF606A31F;
+	Fri,  1 Jan 2027 22:21:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OB6vuSxM
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DKAbB9H5
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798841954;
-	b=QL3JtzdiiEZZJUvJLWdq2hvA+eyapHsnMll1vkwNFFi9JYrzG+MHuVOQ7443ym5FmSET
-	 88rC0wwoVkiTAIAE654tWtCUtZDNht/EVdOxP1zIHP/5KaEXOsrkoOU8qeKX+VXBOIZav
-	 q4kKCKHY+Tm77dSwMFmle1zUbj8ciI/Aw9xnOdoDm0knLK6jkWbZmR3abv/5tRT6JNuMh
-	 ErIeYuJazitaCRT4sqJfv6P61cuiAYDmh4lEm+IxgGs2Hjk/tuJOSMTyCC1QLcH3rhuI9
-	 5FLzwHgAXZ26k+a2+w386Si+HlSpfFw154ra0Fbmem115eMOLVlmo0zjA55CGbHuSjg==
+	t=1798842111;
+	b=fFNFS+y0mCf2BBgpxmlg0UjSGwmcF/7XHL/LO6wop6M1H7KbxY/VPtxyDZvsgOtfVBmm
+	 Nz/qdtnG5vNDQ909iVd6qIIxtlpixQMNB0vLYEYKtFev8HWjYWdHBaxmdVxZ34flgvWxT
+	 oyZFtUieBHMuM2wNMLnTuxZbWqxL7AD85nrxjoFTnBQBkQN0XiOMeFgI0tnes0ABZE/H/
+	 1LWZ7RPu7cKsYRa/+9UF87bSDPEX/Uk9mbERP0gRfCrT7YBNhWEWCNEWna+AORgfpPive
+	 vl8f0PTaLgu9WzKnJIcnBQhwxSfCK1eBTJgrsIVbxo7IL2EgvuELDsfj4v1sOhNfAng==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798841954;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=aq+wXSv4+J3sB8+achsKEIS1+VQkOi70bA2A1+wQNVg=;
-	b=PVjbmo6eRHF6CdGMSmikxl01CASI3VOnup4Yo4i3eonPQ0ulq+GhC2sPrJij05LspkB2
-	 nQImPDomZVnuFMIv+9lPQm3rkZztp1gBcwBeY145nORF7LIc9C3CPRFusV4b1Wzq+Dqe/
-	 1KDAJKWHP1TYSW/a5Xqxk3JxuQ3j3iwxk2g9qCnBCpYq7K/+w0B5sBm9O2xGICVsbt0uR
-	 Ebyu5mbbGoeRsefCgyMzB1ReQNqrMhyrnmjlTvbHocmIuhKJU3cG2YDyTKmCDN4aluAeB
-	 gkAbcsnD6FZTrfXgY9UovZmlCMYE14aqr8eydpWY2uxadDWhvagTiSUgxCJAJ2976hg==
+	c=relaxed/relaxed; t=1798842111;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=gY8MFj1T7I3Pswk+/38AvZeyUrI4MrD7Le5M4UBbtt0=;
+	b=2HoWmj0EEFduGb/WWVF++Syhcf+A+ZO5sK4oT5S5pinMMl+qu5ZBx9p/9Dny9g6UM7Jw
+	 K5tRCLrJe8X81Dbfg9aIV0e9z8EeOgkgJPNR4Wqg0hcjdL/HtVBv+JEHiTm3JeXjINWLu
+	 hezi9WarnVmQTPVUY2PYuyLr10mE1aqJmcRjvABpVx+rr2iZZ/Er7b7zmckSsNyBhkVcX
+	 MljInzNvvOaC6/Tr7PEqgtCpnnrtBf0K1NJX8MtS9aHPNsqD9urwHgRO85+EwooRqb2lL
+	 jIA7lesh9zMWqtChPXucy160DJvMr7i+eNzzYPhy5ks+yj73yx1nZAb06iOJ/2gZqYg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 01FD91F000C4;
-	Fri,  1 Jan 2027 22:19:14 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id F01951F000C4;
+	Fri,  1 Jan 2027 22:21:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798841954;
-	bh=aq+wXSv4+J3sB8+achsKEIS1+VQkOi70bA2A1+wQNVg=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=OB6vuSxMFcPt6uAx+SvU8KbGTMkPs2ENBhdeJ/+kZuAy9ClMBWKQ0wEBzS7wzIbSk
-	 lD33N1DLsABbVYzUlZug0ynVIGGYGHCtuqxj0dMzbN07xz8p7r1cHSgDi5FzljfLOj
-	 gYehYDcSNY6lY79X/QwtLUKDYaXccDY90qvD0LC2sJ2qS4ET8/TaPvM6y04tcK7Hbz
-	 ETXQs6GSDW17Q7TSDqhgsMYCv/APVmCkUa1WtpYgeNYIYGwOLvx0/1H7oceAJhrn0z
-	 rE96uZ8VJ++KqT5ef7/T2Uq7BjUdhKpqZPr1r9ax1+2921048eFETaEJg0wsrgN90L
-	 SvpSYI1YgKVUQ==
+	s=k20260515; t=1798842111;
+	bh=gY8MFj1T7I3Pswk+/38AvZeyUrI4MrD7Le5M4UBbtt0=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=DKAbB9H5LaQakVCx4P2w1EdxNqH97CcPfVHCDOZHTaPErVXkarkslh1ch+AYFswS+
+	 DAHoM3jRFzekL/2EZ4NKgT6FDkGIzOFTuUhay93ExD1mFaTRg8WH0NfaFgSFltH7+r
+	 2PMcf3ChLg9HJaejJraCLTQ9F5h0Qpvvi7opPBh8SHh3vkjtjSFmJqkYTFBZru+VSd
+	 BHYiMf2hfkPpx1ti3HzX6fjoB60CyOhfTm5VWkxCjw1BBDnKZ2s1jEhxHBkmJgHE3D
+	 WaDGLx69adVVoYspBjGdXOl8Cy+g+ubzkqoyFnr5IBzZppXDls/h3tkXlk7gRKsoZC
+	 zgEnTBPnC4j2g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5C54F5934E;
-	Fri,  1 Jan 2027 22:19:13 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 723EB58F20;
+	Fri,  1 Jan 2027 22:21:50 +0000 (UTC)
 From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
-Subject: [PATCH 0/2] drbd: two missing checks on requests from the peer
-Date: Fri, 01 Jan 2027 22:19:09 +0000
-Message-Id: <20270101-drbd-peer-checks-v1-0-b3f9fec9a6f7@jamessawyer.co.uk>
+Date: Fri, 01 Jan 2027 22:21:47 +0000
+Subject: [PATCH net] macsec: drop transmit frames shorter than an Ethernet
+ header
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,67 +84,110 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDQAxA0atI1g1kxkWwV5EunJmoqWAlaUtBv
- LvTdvkW/+/gYioO12YHk7e6PtaKcGkgz8M6CWqphkiRKVDAYqngJmKYZ8mLY+RE3I3MLQ1Qs81
- k1M9v2d/+9le6S35+P3AcJ8aV/8V0AAAA
-X-Change-ID: 20270101-drbd-peer-checks-27b079f7730a
-To: Philipp Reisner <philipp.reisner@linbit.com>, 
- Lars Ellenberg <lars.ellenberg@linbit.com>, 
- =?utf-8?q?Christoph_B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>, 
- Jens Axboe <axboe@kernel.dk>
-Cc: drbd-dev@lists.linux.dev, linux-block@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+Message-Id: <20270101-macsec-short-tx-v1-1-9f97a4b40706@jamessawyer.co.uk>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMwQrCMBAFf6W8swvZKhH9FfGQpqtdwVSyqRRK/
+ 93YHmdgZoFJVjFcmwVZvmo6pgp8aBCHkJ5C2ldG69qzY8f0DtEkkg1jLlRmOnp/unAfuPMOtfp
+ keei8HW9IUnDfpU3dS2L5v7CuP0D3Jpd4AAAA
+X-Change-ID: 20270101-macsec-short-tx-366491da1b60
+To: Sabrina Dubroca <sd@queasysnail.net>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Hannes Frederic Sowa <hannes@stressinduktion.org>
+Cc: netdev@vger.kernel.org, stable@vger.kernel.org, 
  James Sawyer <james@jamessawyer.co.uk>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798841952; l=1587;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798842110; l=3179;
  i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
- bh=jpXiJwhtcXn40uotMuxtViKj1+WHySR3I8Ab6sfvoIA=;
- b=KUOi2BBWOhZztUm21QhExFgpu0ohNRK2v7OkTHjVtMII+EYgr3Z0fgKD/qv1qUrK/2q9nyQ41
- 4sK16yrUk30ASSlrqCUkUT9DqLF8kUbmhey7fa80KwmlzcWxyzWGrU9
+ bh=S0YuWW2wgXvtALSfQReiXIE8gw71CZk2lpW3B5cosm4=;
+ b=nrQh7G+IWZOoywk+TqO0fnlW/eWWjGWq8O/13EJMziGa4kJefS9ysJmVeWIJ56Pes+lQGoRZD
+ QOsN1Iip37wDdbr90qGfbE4xR4ESKTb2OSQy1ULP/22CMffHZCU55sU
 X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
  pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
 X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
  auth_id=1733
 X-Original-From: James Sawyer <james@jamessawyer.co.uk>
 Reply-To: james@jamessawyer.co.uk
+Content-Transfer-Encoding: 7bit
 
-Two requests from the peer are not checked well enough in the in-tree
-8.4 driver:
+From: James Sawyer <james@jamessawyer.co.uk>
 
-- Patch 1: a request beyond the end of the device reaches the backing
-  device and fails there. DRBD then detaches the healthy local disk.
-- Patch 2: an online verify request crashes the worker when no
-  verify-alg is set, which is the default.
+macsec_encrypt() works out the plaintext length by subtracting the SecTAG
+and ICV lengths from skb->len, and passes the result to the AEAD as an
+unsigned length. This assumes that the frame holds at least the two MAC
+addresses. If it has fewer than 12 bytes the result is negative, the AEAD
+is asked to encrypt almost 4 GiB, and it runs off the end of the
+scatterlist:
 
-A correct peer sends neither. But while a resource waits for its peer,
-any host that can reach the port can act as the peer, unless
-cram-hmac-alg is set.
+  KASAN: null-ptr-deref in range [0x0000000000000008-0x000000000000000f]
+  RIP: 0010:memcpy_from_scatterwalk+0x132/0x350
+  Call Trace:
+   <IRQ>
+   crypto_aes_gcm_encrypt_nonlinear.isra.0+0x8c7/0xf30
+   crypto_aes_gcm_encrypt+0x7a/0xc0
+   macsec_start_xmit+0xfe5/0x2100
+   dev_hard_start_xmit+0xc6/0x510
+   __dev_queue_xmit+0x146a/0x3650
+   tcf_mirred_to_dev+0x906/0x1220
+   ...
+  Kernel panic - not syncing: Fatal exception in interrupt
 
-Both bugs were reproduced on arm64 (mainline, KASAN) and x86_64 (Ubuntu
-7.0 kernel). With the patches, the connection is dropped and the disk
-stays attached. Two patched nodes still resync to identical data.
+Two senders are known to get such a frame to a macsec device with
+encryption on. AF_XDP in copy mode only refuses empty descriptors. A tc
+mirred redirect from a layer 3 device, such as a GRE tunnel, passes on
+packets that have no Ethernet header. In the second case the sender of
+the tunnel packet chooses the length, so a remote host can crash a
+machine that is set up this way.
 
-Not tested: a resync that uses P_RS_DEALLOCATED between two real nodes.
+Commit 1d5e2c57e9ff ("macsec: reject frames that decapsulate into runt
+Ethernet frames") added the ETH_HLEN check on receive. Add one on
+transmit, before the frame is encrypted. Use pskb_may_pull() because
+macsec_encrypt() moves the MAC addresses in the linear area.
 
-From reading the DRBD 9 rework in for-7.5/drbd, it checks the
-P_RS_DEALLOCATED range, but still has the sum that can wrap and still
-uses verify_tfm without a check in the sender. I did not run it.
+Frames of 12 and 13 bytes did not crash and are now dropped as well.
 
-I found these bugs and wrote the patches and this text with an AI
-assistant (Claude). I have a reproducer and can send it to you
-privately.
+Fixes: c09440f7dcb3 ("macsec: introduce IEEE 802.1AE driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
+---
+Tested in QEMU with KASAN on mainline 4282ca8931bb, which has the same
+macsec.c as net. Without the patch an 11-byte frame panicked the guest
+through AF_XDP (3 of 3 runs) and through the mirred redirect (2 of 2).
+With it, frames of 0, 1, 11, 12 and 13 bytes were dropped and counted in
+tx_dropped, and frames of 14, 15 and 60 bytes were encrypted as before.
+Short frames sent to 46 setups of other virtual devices gave no report.
+
+Not tested: real hardware, MACsec offload, and the nft fwd action, which
+looks able to pass on the same frames.
+
+I found this bug and wrote the patch and this text with an AI assistant
+(Claude), which also ran the tests. I have a reproducer and can send it to
+the maintainers off-list.
+---
+ drivers/net/macsec.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/drivers/net/macsec.c b/drivers/net/macsec.c
+index 57a4e2be2af6f..3f6405a4a4d0c 100644
+--- a/drivers/net/macsec.c
++++ b/drivers/net/macsec.c
+@@ -3519,6 +3519,12 @@ static netdev_tx_t macsec_start_xmit(struct sk_buff *skb,
+ 		return NETDEV_TX_OK;
+ 	}
+ 
++	if (unlikely(!pskb_may_pull(skb, ETH_HLEN))) {
++		kfree_skb(skb);
++		DEV_STATS_INC(dev, tx_dropped);
++		return NETDEV_TX_OK;
++	}
++
+ 	len = skb->len;
+ 	skb = macsec_encrypt(skb, dev);
+ 	if (IS_ERR(skb)) {
 
 ---
-James Sawyer (2):
-      drbd: reject peer requests beyond the end of the device
-      drbd: reject an online verify request when no verify-alg is set
-
- drivers/block/drbd/drbd_receiver.c | 28 ++++++++++++++++++++++++----
- 1 file changed, 24 insertions(+), 4 deletions(-)
----
-base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
-change-id: 20270101-drbd-peer-checks-27b079f7730a
+base-commit: a3aa9c4fb37098bc972a552399045aedb911300c
+change-id: 20270101-macsec-short-tx-366491da1b60
 
 Best regards,
 --  
