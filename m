@@ -1,88 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798832168;
-	b=uKUwwhSzSyPnZYxZlJUW8oqPIkTBe28k0eemNG0SlMwmjbJPdoSGNRIXJrL1c1+JyIAj
-	 yaLaAlDJIq25V2LSqFTRImfIEy0IuZL7+r/vVYqllW3kMd8kt17xEokMTsaR7kSCY3dkv
-	 1iBz2cLsk/Bke5BHOS8vEToUNykd7st5LmgQRMpGwGVEs5QfoGwyUL9guoIFaD1gDDiTR
-	 9AYdHMhWGglymGS2u3zbh4G1ZNpyRsfcdoanOfaz0/J5zre4vQnh6OtXAHzEt86L+kyR0
-	 mevb4/fPsHdNzsF2iYGvCi+xpmd0tZmG15FlDk6duXx9fs8XnVlXqlFq50fZECtEtTQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798832168;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 To:Cc:Message-ID;
-	bh=op9EY7rGZubQ2dum9KCIBIpYLCzYh5CfuMjjl8ngHao=;
-	b=OLxzEvsaDZ7GZNLeDMNg3mh5nPbH6u3HdBt7+C6y4irxaGx9JgZ70J+gtXj23RhbSUPa
-	 1WqqaAFOPte6xgrwJxzunrc4gRP8zg1vWFABOyFs535Oc3kd8wWDPl3ySkdcrlYGZi8RI
-	 OQf5e7sRx6aGLUlaQhfmXUs2rQF/3KNrG8LILYNRY62beMG3gB/La9m+gLsM9lExLdOda
-	 QO8zji/CYY2zjR2TidEoXzVnHELIU7sKS+YhbzO1sY+Ll42i37squbqhtdHkBdo0EKjo+
-	 6CAh5jjTQfymkZIWFV/gKUJmfqOfQ+kqb1aRQ6q0ylz24ic2/1qrn7ATRWjLzHQZJ9Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UgozzAqo;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798832390;
+	b=Y8e91CZxJLvOeF2z4sI0XWsm+LlmB3PDQMHeDU9fUJ6I7axxB3cRgze+qcLMdUojTImL
+	 oHDmljajJUme+Q3aDePlrJPkBVuHtkYqJgbuuNRqP1mKoPjD+x0gApyCaK0Cno+IkP0He
+	 pzzDoTvL8CPiFQIIFBeSyrWZlxCUlscJdtto936z6IguXGQqn9nFIJQpZ5Yg2JsFiyKkL
+	 158Ruq4xPmrdTkk5QT+mZkq2mFjj5gP4+YU6q9epg+6gHVrzM9EevShHpFkEzvnQffLlN
+	 HIVVK8xGwUJ+m8h1oMt5MqGD+R6qx1iyRZzS0iYfqlanxKFbLO2XeT7GXmAlYRy1uog==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798832390;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=eoHjjMiv81oo+cffQvMGESgdC+7ozVdb1f5EC21aRa8=;
+	b=2PkThUQX8x++WSQ6xogm1Mj0pLBGk3ESeGU2BfR0yHw6ZyH78i8zOCC/hg0Y7ULkBNMN
+	 m/eXCtcX5KntMu8hhYmk6pfgQ1EChlxUMh8jm+1nmlkdZrwNtHa0Hm+SYDnmOI7nZSoiJ
+	 Lrks/4j9KBxi8yws54htevCwfBab3NSmGGulunzqFZxGnw1N2EfVqJcrdgbDm82azUsrC
+	 vagDF7GVPtrbsueiPJY9XLnwTJZIvQ9vsRDSrYizsLo2BX7paQ1mitmFZK6/zpyCb2uq1
+	 iISUxCleFXilGi60SPIZc5pY85fysXui9sQsxt0RLgfOfxnDavRsY2pLmwrWqn6uROA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l58RtCqx;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42203606A683;
+	Fri,  1 Jan 2027 19:39:50 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l58RtCqx
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798832389;
+	b=LHLjJnp/K/2lsUgnskxeuL51WJ4Nih6ILO+g7hu+Deift4EDjMfikIkJS9de2qz1H+lJ
+	 fuElJ+60Omf8g6//z79Y6e5fHGEVokZ2JsgNFBW61ddi6Ty91ru0W2pPCamhxrOLU2Iqk
+	 LOnNH+S9i+U3ZceM8HDh97wD41cyd24n3a2Qte7bjtx6WdnBajwJy3ZHl8TSiqJOCycbY
+	 9rFgZXo+4ngdnOZQNbe8dG9UBhdQ1SNepSNSKaBjj4G60YJpdbLdbE7k9Azbo4+OqjxXG
+	 De2uMuHWKHQT7y0ImxzQx5XjGh2E8MKUQSvyag6PdQMC1CjM2eaZELl2xr+MfVId+Yw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798832389;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=eoHjjMiv81oo+cffQvMGESgdC+7ozVdb1f5EC21aRa8=;
+	b=YL13zTgmj7sR/l/301AlOlrK42OvcoXlysx3G/dt8m5p9karXt7jZNL/2laGr6Ev6GMV
+	 vbOq4lXRj9z0EwizfK6Ia6+AyNnzI09XSeMN1YdSV/eBozDIw13IRWm5omgNVhKzXdtQE
+	 8MoxlPcaAYUgE24B67wVW1pv10T9jD9PQL2DXWNNXWqParrSeeSLcTdhQbMSoBJs/Abs8
+	 /6WvVF2zxYVV+j24tRRkdIAhOj95VzAb5NAmQ8Fd72sVO26X6pd05GaFmyKDVY24B8v+o
+	 yilzfXYpFeUHoBOSfyS56dLPku9Trv4Nkj0w6zjVZ8iVaicgfDc9JO5Jy0YDyRQJM/w==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5589606A685
-	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 19:36:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5589606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UgozzAqo
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4f16f23042fso2525947f8f.0
-        for <stable@vger.kernel.org>; Fri, 01 Jan 2027 11:36:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798832166; x=1799436966; darn=vger.kernel.org;
-        h=message-id:cc:to:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=op9EY7rGZubQ2dum9KCIBIpYLCzYh5CfuMjjl8ngHao=;
-        b=UgozzAqoKCOnuh7J1PPtvzbeqfesvHi8G5HQaTk04SmcNu3pAjJ0wop1N8y9Mv1HLa
-         WT/b6LXH1VAwgjQmkoo0IdeW33yNG0PPK2g2D31+GLVt1LeNi0gvNVg0YTn2ZeuF1skN
-         Ng6cHHB03igdpkGOUO0RIKHfpSy0CC4aKr6U/djQMnAk3mgLaljIKgFoPgZmva7tDNSS
-         AnxeiyP53pObyY6tn8fCr1fFzxg9TZpGUrdUa9Z6Bd7f82OuX9CqiEep7PXZSpYAJCE/
-         RY4nzqRjsbhO48Q+czgTm/C/7ErWBNpAtHhST1svRAfoU/3hFFdOB4YS4nW0meZJaPxV
-         KCLw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798832166; x=1799436966;
-        h=message-id:cc:to:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=op9EY7rGZubQ2dum9KCIBIpYLCzYh5CfuMjjl8ngHao=;
-        b=I8vtCG22Gs2SJYfBRCVe5VYqSjX2xjsmsQB9fv3I8jgQf6huGOqxB02s9X+V0JaxcA
-         BvKMU9jfrXA0VJIlbwlaWt0ReFsa1meGRQsabB2/jDIEG07gDvjTPMzd30hCyoYP0bFI
-         Rb99I1Lxe21VAbFKOPrRxJy8b0qp4100xTorQxP/PekKFTwwSMHuw823kvmvAIcftgcC
-         wyjuBSNRGS05fiJLKpP+bgPCnu3ieVmlx9/YR6xbK0BsveiKoXM44Tb99yrT7WrIFZHn
-         TqV55dAj/phwaKXtpT72klhIK2RvEYT4z/Z9m8s1xbeCFjqW+9izpMFLKIpyYufyUbRZ
-         F81w==
-X-Forwarded-Encrypted: i=1; AL+hErFnNOBpvjHkfT681+hcGe2mr/MkU6Kmka2S2mPcRf2EIFmxzQ8g/MEbPqkpxli1JyQ2+TWgC90=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEadd5XCf6K8jojpPQyFCgtqY8MF8MZp6Rm7W7cWPEBw9Am7Q4Q
-	pEOJ+5ygcjb1FEVBurPufZw6mVBvTbnZ6QfepNtJ/BptvLoOLBV1eD3ODEsVHJSy
-X-Gm-Gg: AZFdTZeEEeEv4+F08+Z84ypRze4EXunmMBT4Edq4o1Lsqur9440bk37oxYJGArFZEqF
-	sH7UOZC4ipDGIKqERHWkA9cLD+0RQuCaiLNSHzZBownLh2odzwQYr8zPZfQmLP7xsQvmGYxuHJg
-	INp90zJ0GLpeKHOGn2BDUTjGEzdrI8G/EttwqrS25+ruHSdbNi9+IEav8+ctvTqe9i0Zc5ONPJQ
-	SHqNbAepsG+o6CL9Z2Ttyf+YE8Vj8hqUIBRNgqY7b9QZlFwyHQkvT8em+R3YIvi8U8ZcBWgEm7/
-	KisRX4Qv/biUoIdcLUSXK5viRASHPqldGrSRKiGZ7ak71bQgQIuwFjRd/B5Yk2+G9wvJ8Rze+RU
-	HzokPvzlVv5gDAVgWELlEmeNdTFAa7zrXMwIc0HFApv2UXdw2Ym6xmI5m1tBFyZrbwXQ/bj5Rf8
-	OK87ZbVxTrlBb0jxGNRfjAhbsI+H1rsX5CFAW0/jDy1x7T7eE/ESFGx5kGpvc0Ds665AqNn+MYh
-	3GNylCcJ/4aRulPXuhQXz4yoTAvGIRELAtMxACDMR6qC+0ggF5vPh1+IsGiOOobS3kBvtbt6vDv
-	NlvCKgV58TwAfuHIcbvXkCKqPZKI1pljjjJCozhhuf4eKLKTuRm+hwe9A6P99772g6MkVlwFfM1
-	oeRVgz5llZecDG7O+awwIDhb0DTQYa/A=
-X-Received: by 2002:a05:600c:4e41:b0:4bd:8bd5:f38a with SMTP id 5b1f17b1804b1-4bdcf892644mr477201695e9.10.1798832166177;
-        Fri, 01 Jan 2027 11:36:06 -0800 (PST)
-Received: from [127.0.0.1] ([2a0d:e487:45f:3006:762:d762:6d84:7da9])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f18da294b6sm2628633f8f.49.2027.01.01.11.36.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 11:36:04 -0800 (PST)
-From: =?UTF-8?q?Isma=C3=AFl=20Bahloul?= <i.bahloul01@gmail.com>
-Date: Fri, 01 Jan 2027 20:36:01 +0100
-Subject: [PATCH] usb: typec: ucsi: acpi: Add UCSI 1.0 quirk for HP OMEN
- 15-en1xxx
+	by smtp.kernel.org (Postfix) with ESMTPS id 615E51F000CA;
+	Fri,  1 Jan 2027 19:39:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798832389;
+	bh=eoHjjMiv81oo+cffQvMGESgdC+7ozVdb1f5EC21aRa8=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=l58RtCqxHMfC6IQabRnKmtTALh7o0UkKAeWLuacS0bMmRuHyvWmGJyd01F7nAfr3D
+	 J+E7hy4sBenobGT8Ofp/wqwQ88e/y4O9Q96K88QSYpsCjfGMwfeYomCsO7XUlE+UmX
+	 bSeKlZaoN4vfZ3EshVMMlBcWbO4J6jo+hzCz3EHGQ6U3zgO2qNmC7cBM2M1xlWioF1
+	 j+UWGA+tJYbdL5xpRrERCeD27BRPGcjisqQ0JFdtMJLEC/q021z38YkRQTKUBDQH0/
+	 k6H7jX1s9hU1iPN7oeENR9u36xLg1DklP1Eg640Ygc3u4ku0seoPBcsv/DmF0PSXhR
+	 4IJUWdj+BByGg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id B30C7551AA;
+	Fri,  1 Jan 2027 19:39:48 +0000 (UTC)
+From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
+Subject: [PATCH 0/2] NFSv4: keep TLS mounts separate from other mounts
+Date: Fri, 01 Jan 2027 19:39:36 +0000
+Message-Id: <20270101-nfs-xprtsec-merge-v1-0-fbbeaa262370@jamessawyer.co.uk>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -92,54 +83,90 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-To: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Message-ID: <179883140792.68783.15858321292083105111@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMUQqDMBCE4avIPhtIgkX0KsUHjaOuYJRdWwTx7
+ qb18YOZ/ySFMJTq7CTBl5XXmODyjMLUxhGG+2Ty1pfWWWfioObYZFcEs0DS4NW7YFG2VdF5Sr9
+ NMPDxb76bx/rpZoT9F6LrugHW5klBdQAAAA==
+X-Change-ID: 20270101-nfs-xprtsec-merge-5d1c0e7a94b2
+To: Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>
+Cc: Benjamin Coddington <bcodding@hammerspace.com>, 
+ Chuck Lever <cel@kernel.org>, linux-nfs@vger.kernel.org, 
+ stable@vger.kernel.org, James Sawyer <james@jamessawyer.co.uk>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798832388; l=2612;
+ i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
+ bh=sSG0j5IOM67HQqNJ13fTzQAF3ORJvkoAqA0uR3J2ruU=;
+ b=0RJjCaEvOrp8J+n+KrntS+PtPl6BYMfJNGJQ0k9Vmerc2h6s1+45GZo0ULFUNOtoSohf3xEsB
+ 16YQJyO4eNQCxNSYfaQVb5vQWxrdyD+nIE9K3CY11dzhfg8NNsk8g3N
+X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
+ pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
+X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
+ auth_id=1733
+X-Original-From: James Sawyer <james@jamessawyer.co.uk>
+Reply-To: james@jamessawyer.co.uk
 
-From: Ismaïl Bahloul <ismail@ismailbahloul.com>
+Trunking discovery ignores transport security. If a server already has a
+plain NFSv4 mount, a later mount of it with xprtsec=tls or xprtsec=mtls
+succeeds, but runs over the plain connection without encryption.
 
-The USB-C port on my HP OMEN 15 (board 88D2) never shows up in Linux. The
-EC reports UCSI 1.0, but the ACPI code never copies the version to the OS
-mailbox, so the driver reads 0 and bails out.
+- Patch 1 gives TLS mounts their own client owner string, so the server
+  gives them their own lease.
+- Patch 2 makes the trunking code compare the transport security too.
+  Without it, two xprtsec=mtls mounts with different certificates share
+  the identity of the first.
 
-Same problem as the HP ZBook 8 G2i 14 (8ED9), so reuse its quirk.
+Tested with a Linux server on mainline (arm64) and on the Ubuntu 7.0
+kernel (x86_64), by capturing the traffic:
 
-Tested on BIOS F.30 with a 7.4 kernel and a phone: the port shows up, PD
-works, and it survives replug and S3 suspend.
+- Before: file data is readable on the wire in every run.
+- After: it is not, for tls and mtls, NFSv4.2 and NFSv4.0. Patch 1 alone
+  is enough for this.
+- Locks on a plain and a TLS mount survive a server restart.
+- With 60 mounts of one server, every second one with xprtsec=tls, all 30
+  TLS mounts now use TLS. Before, none did. There is one more connection,
+  and mounting takes the same time.
 
-Fixes: c1b0bc2dabfa ("usb: typec: Add support for UCSI interface")
-Cc: stable@vger.kernel.org
-Assisted-by: Claude:claude-opus-5-6
-Signed-off-by: Ismaïl Bahloul <ismail@ismailbahloul.com>
+Two things change for users:
+
+- A plain and a TLS mount of the same export no longer share a superblock.
+  Each has its own cache, as with nosharecache, so a file created or
+  removed through one may take a few seconds to show in the other.
+- If a client crashes while holding locks on a TLS mount, and then goes from
+  a kernel without this change to one with it, or back, the old locks stay
+  until the lease expires. This took 73 s with a 90 s lease. A clean
+  unmount avoids it.
+
+NFSv4.0 and the case with two certificates were tested on mainline only.
+
+Not tested: servers other than Linux, pNFS, migration, and Kerberos.
+
+Patch 2 makes the second of two mounts with different certificates fail
+with -EPERM. Please say if you would prefer a separate owner string for
+each certificate, so that both work.
+
+I found these bugs and wrote the patches and this text with an AI
+assistant (Claude). I have a reproducer and can send it to you
+privately.
+
 ---
-Two odd things I noticed, probably firmware bugs: data_role says "device"
-even though the laptop is the host, and the phone gets a bogus alt mode
-(SVID 1c46). I haven't tried DisplayPort output yet.
+James Sawyer (2):
+      NFSv4: Give TLS mounts their own lease
+      NFSv4: Do not merge clients with different transport security
 
- drivers/usb/typec/ucsi/ucsi_acpi.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ fs/nfs/client.c      | 10 +---------
+ fs/nfs/internal.h    | 11 +++++++++++
+ fs/nfs/nfs40client.c |  8 ++++++++
+ fs/nfs/nfs4client.c  | 11 +++++++++++
+ fs/nfs/nfs4proc.c    | 37 ++++++++++++++++++++++++++++---------
+ fs/nfs/nfs4state.c   |  1 +
+ 6 files changed, 60 insertions(+), 18 deletions(-)
+---
+base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
+change-id: 20270101-nfs-xprtsec-merge-5d1c0e7a94b2
 
-diff --git a/drivers/usb/typec/ucsi/ucsi_acpi.c b/drivers/usb/typec/ucsi/ucsi_acpi.c
-index e685b65..5b579d3 100644
---- a/drivers/usb/typec/ucsi/ucsi_acpi.c
-+++ b/drivers/usb/typec/ucsi/ucsi_acpi.c
-@@ -271,6 +271,13 @@ static const struct dmi_system_id ucsi_acpi_quirks[] = {
- 		},
- 		.driver_data = (void *)&ucsi_hp_ops,
- 	},
-+	{
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "HP"),
-+			DMI_MATCH(DMI_BOARD_NAME, "88D2"),
-+		},
-+		.driver_data = (void *)&ucsi_hp_ops,
-+	},
- 	{
- 		.matches = {
- 			DMI_MATCH(DMI_SYS_VENDOR, "LG Electronics"),
--- 
-2.98.0
+Best regards,
+--  
+James Sawyer <james@jamessawyer.co.uk>
+
+
