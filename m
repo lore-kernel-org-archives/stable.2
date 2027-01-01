@@ -1,63 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798806424;
-	b=sOjGPjJjuRU+r8XEU4oba6fRlB76oKNeoI/Ej2XOurFJ+bzFj1TS9VXJEAXo7Ekmlxmb
-	 NJ7kPyNjNhaA4ADVBKsvD/k833MKElj8e19zYx4AIq9zwETbhve+XdgBk3EwLY1xzRAhW
-	 /WBWC2Lqu3rOyHwUNg/AmCjKL9ULpkhbKCM/xCCYG0wyPwvXXyNldxJ0g9McDRXXf+en0
-	 UEXiqkT1UGj5DWZkjXmSGSLWcET59DfXw0t0hCcWKnQqeDrLtxBDmP9b+oPrzZ1e1d/xk
-	 3T5t3qzexN/uYzaxE8Nn9IsSFm2dMTChR+3rXIB+Yd+WmIOAMzLzs5SYBq2G8OxRJEw==
+	t=1798806800;
+	b=DHfTRMPeInibZqO1bqEKdvlZgwrtJuH60q0r/Enertyh1SkCvE56btyCkSbfBEXS4e9q
+	 aqK4ylRZDi1YSH2d8vzg6pFp1ObrqlqDZrKnCqdTmtQdx8CglsV8W2Yj6FNnL79d6x/+o
+	 9E+nA4ZATdZJeb4t1A2cp1g+fmdUGlRUC2nMKWVam+gZ/0oeTDJMMl2IR6vbVytGnNYq3
+	 6L6lRu4P7Uzc5B/jjCAmufK8B/hgq9Tj4DXcm3Ax6tbBSO8QQXy0BlRueAC8RkJrFpe8D
+	 6KEzm7H5/4VESqZl+GD9e1NC1e+Xn2cpXDonKHtVbsy3dpWB6gfcj49QiKXyB/iTHAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798806424;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=eeQAmAhCIHOtrYaH57MLhhB7FmeaVpVsTAdqLbZX0vU=;
-	b=z0crQLN/q5+/UQj1rbosQLgqcDSZ9/uxbBKizSWf3byrvtdgVFOcjl+mdJqMaxRieGal
-	 PxOLdP+jqs9jUER/HbR5729YnioGeXXPzuHYYv0HVX4j1xSugSU2koWh3XcOly2aSQcC6
-	 VSnX/XL/Uphe6LQulRHcIxzGFKhfB5Im2A8a/3hQ5czUgXRdyrJeO9x7LnY0hWMpI0LWh
-	 zgLOLIaNSdLEjRWq7Dzyr4sC6TU3j+lKDL1hpwp+hjCuY1Ky3krKgiy2NgI73bs1z592h
-	 wZw0sKOEfkw/SgK2F6nPNr5GPuJgLzDgWT3TI76ArgOlAY1E5yYgeo2MDghn0mnv4Hg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798806800;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=jk0xhNYnpGPLaTiZNts9THFTiAhArtGkrvLKeb9g7bM=;
+	b=CFZcUf282d389Ti3ZW4QuxPr3rhryAArjr0UAt4t5Rld+xtAzGPDeEu5u1StDvN8V9rN
+	 REgJrZSq1Zq3hBYTzWEUekHJvqsu1PsvuYn2ltbG2V/NK6pwqDacWvuMayqYZL1cDxi0q
+	 6yYg8pAMwfTQfVU/AWgHs4WA6dN/uuVIC9YCrnj6V8/HPf8mB0Zd/oUi1sKFaM8RSgye6
+	 mRmkA7gZc3E5HU3oGx9anG/H50eMc8CY2EdpY/YlVL8EZDCoYutd6m2EWAzGOjzItNL00
+	 DTKRM29rd+9q9CuTInwO0tTccm0ZCFHNdaAbZV0E77XJr3vifG/aiSce1dHUQRo7Euw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=126.com;
-	spf=pass smtp.mailfrom=126.com;
-	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b="a//owlGL";
-	arc=none smtp.remote-ip=220.197.31.6
-Received: from m16.mail.126.com (m16.mail.126.com [220.197.31.6])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eGAPw2Ri;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B753606A31F;
-	Fri,  1 Jan 2027 12:27:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B753606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C73B8606A31F;
+	Fri,  1 Jan 2027 12:33:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=a//owlGL
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=ee
-	QAmAhCIHOtrYaH57MLhhB7FmeaVpVsTAdqLbZX0vU=; b=a//owlGLdadhZW+zcc
-	uP1qbDPUMvJaeh1QRqmla9wvYq6gOf/Bi/xvSFAniFBbhFauO54olJ2+Z43aH4zY
-	696AKUbd5ZYYpLWSCaC5B/1vk4+ZiE3A8Mequbt2o5fJWsRHKeMT2CSVyN3YIol9
-	J0FKM9r2fJOxq4DT6/Ep/A3PU=
-Received: from pbo.. (unknown [])
-	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wD3H69Emzdr_TorDA--.10694S2;
-	Fri, 01 Jan 2027 20:25:41 +0800 (CST)
-From: Zizhen Liu <pointerliu@126.com>
-To: Paulo Alcantara <pc@manguebit.org>,
-	Namjae Jeon <linkinjeon@kernel.org>
-Cc: Steve French <smfrench@gmail.com>,
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	Shyam Prasad N <sprasad@microsoft.com>,
-	Tom Talpey <tom@talpey.com>,
-	Bharath SM <bharathsm@microsoft.com>,
-	linux-cifs@vger.kernel.org,
-	samba-technical@lists.samba.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] smb: client: fix 32-bit integer overflow in get_neg_ctxt_len()
-Date: Fri,  1 Jan 2027 20:25:40 +0800
-Message-Id: <20270101122540.3191732-1-pointerliu@126.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eGAPw2Ri
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C08A1F000CA;
+	Fri,  1 Jan 2027 12:33:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798806800;
+	bh=jk0xhNYnpGPLaTiZNts9THFTiAhArtGkrvLKeb9g7bM=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=eGAPw2RihwgHgRKgIW2FKzdN13T11B6JEVQaPJzLDfSnHA2Lc39HxcQdha3kyW96U
+	 s/LXsZc8dba1RH+CVu95jsZQVv/cJD93HYofZdQPhbkpnfYEbUZTmnpnj1RmJDHWpK
+	 kW+fEPWWrCDpL1SeCnbfa6lGwwIfm4BVTEPNCu3ks1RJHHXQ1vg6SC1JqwIDXT/LO6
+	 VhEjVFetJ/817C6QH/ggnR/7+ngrTtmOzvSZrUk172NGYb/SoXSPziegW89zLUMkZ+
+	 q//66GTKq9sTG639UrpNn2c4RvGSe4ydUT85SYp8k0KT+TSadF8hpIeTKrIeRITTUS
+	 sYmRDHCHNbgEg==
+Message-ID: <5c2f8a7a-7095-4934-b5d1-0efc61e52474@kernel.org>
+Date: Fri, 1 Jan 2027 13:33:14 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -67,78 +51,317 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] drm/i915/dsi: Use owned panel/backlight GPIOs in VLV MIPI
+ sequences
+To: Michael Anderson <mwwa919@gmail.com>,
+ =?UTF-8?B?VmlsbGUgU3lyasOkbMOk?= <ville.syrjala@linux.intel.com>
+Cc: Jani Nikula <jani.nikula@linux.intel.com>,
+ Rodrigo Vivi <rodrigo.vivi@intel.com>, intel-gfx@lists.freedesktop.org,
+ Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+ Tvrtko Ursulin <tursulin@ursulin.net>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>,
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+ intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, brgl@kernel.org
+References: <20261018-vlv-dsi-owned-gpios-v1-1-3ca18bcda670@gmail.com>
+ <atYPlC-f2AQEjYWS@intel.com>
+ <CAL-Wm=OR8FRGC6Vv-5+4u6aUrnPH=jP8RfSOqKXjvwhEyXWREA@mail.gmail.com>
+ <CAL-Wm=Oe8WjkpjsET0z6Zw1egRAue73piKoDjm_go+2f8hxamA@mail.gmail.com>
+From: Hans de Goede <hansg@kernel.org>
+Content-Language: en-US, nl
+In-Reply-To: <CAL-Wm=Oe8WjkpjsET0z6Zw1egRAue73piKoDjm_go+2f8hxamA@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3H69Emzdr_TorDA--.10694S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxZF1rAFWUGFW3JFy7Kr13XFb_yoW5WF1kpF
-	Wqyw4kCFWrJF1UAa1qy3Wqg343X3s5CF45GrykGFy8A34Utr1UWas7GryUKayjyay8Crya
-	9FsrtFWSg3Wj9FJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UlhFsUUUUU=
-X-CM-SenderInfo: hsrl035huox3a6rslhhfrp/xtbBlgWgKGs3m0XEKQAA30
 
-In get_neg_ctxt_len(), the negotiate context bounds check should ensure
-that nc_offset plus the minimal smb2_neg_context header array fits
-within the received frame without 32-bit unsigned wraparound.
+Hi,
 
-Currently, get_neg_ctxt_len() checks whether len is smaller than
-nc_offset + (neg_count * sizeof(struct smb2_neg_context)). On 64-bit
-kernels, sizeof(struct smb2_neg_context) promotes the expression to
-64-bit size_t so the addition cannot wrap. On 32-bit kernels,
-however, size_t is 32-bit unsigned: a crafted 136-byte SMB3.1.1
-NEGOTIATE response with SecurityBufferLength = 65535 (non_ctxlen =
-65663), NegotiateContextOffset = 0xffffff00, and NegotiateContextCount =
-32 passes nc_offset + 1 >= non_ctxlen and wraps nc_offset + 32 * 8 to 0
-modulo 2^32. get_neg_ctxt_len() then returns (len - nc_offset) +
-(nc_offset - non_ctxlen), which cancels non_ctxlen modulo 2^32 in
-smb2_check_message() so that calc_len equals len and SMB2_negotiate()
-reads past the end of the 448-byte cifs_small_rq buffer in
-decode_negTokenInit().
+On 1-Jan-27 11:10, Michael Anderson wrote:
+> Hi Ville, all,
+> 
+> I hope everyone had a joyous holiday season. The open question was
+> whether to skip
+> requesting the panel/backlight GPIOs when the VBT sequences drive
+> them, keyed on the GPIO numbers the sequences actually use. On this
+> tablet that is pin 10 only.
+> 
+> If that approach sounds right, I'm happy to write it up as v2 and
+> test it on the WT8-B. The VBT and logs are in
+> https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items/17402
 
-Use check_add_overflow() when computing the end offset of the minimal
-negotiate context array before comparing it against len.
+Sorry for being slow to respond.
 
-Discovered by an LLM-driven Linux kernel vulnerability discovery tool
-developed for academic research.
+Yes skipping "requesting the panel/backlight GPIOs when the VBT
+sequences drive them" sounds like the correct fix to me.
 
-Fixes: 136ff1b4b65e ("SMB3: Fix length checking of SMB3.11 negotiate request")
-Cc: stable@vger.kernel.org
-Signed-off-by: Zizhen Liu <pointerliu@126.com>
----
- fs/smb/client/smb2misc.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+Let me also answer a question from further down the thread:
 
-diff --git a/fs/smb/client/smb2misc.c b/fs/smb/client/smb2misc.c
-index 5f13bd7ce73c..d6cab08c4f3e 100644
---- a/fs/smb/client/smb2misc.c
-+++ b/fs/smb/client/smb2misc.c
-@@ -9,6 +9,7 @@
-  */
- #include <crypto/sha2.h>
- #include <linux/ctype.h>
-+#include <linux/overflow.h>
- #include "cifsglob.h"
- #include "cifsproto.h"
- #include "smb2proto.h"
-@@ -121,7 +122,7 @@ static __u32 get_neg_ctxt_len(struct smb2_hdr *hdr, __u32 len,
- 			      __u32 non_ctxlen)
- {
- 	__u16 neg_count;
--	__u32 nc_offset, size_of_pad_before_neg_ctxts;
-+	__u32 nc_offset, ctx_end, size_of_pad_before_neg_ctxts;
- 	struct smb2_negotiate_rsp *pneg_rsp = (struct smb2_negotiate_rsp *)hdr;
- 
- 	/* Negotiate contexts are only valid for latest dialect SMB3.11 */
-@@ -154,7 +155,10 @@ static __u32 get_neg_ctxt_len(struct smb2_hdr *hdr, __u32 len,
- 		size_of_pad_before_neg_ctxts = nc_offset - non_ctxlen;
- 
- 	/* Verify that at least minimal negotiate contexts fit within frame */
--	if (len < nc_offset + (neg_count * sizeof(struct smb2_neg_context))) {
-+	if (check_add_overflow(nc_offset,
-+			       (__u32)(neg_count * sizeof(struct smb2_neg_context)),
-+			       &ctx_end) ||
-+	    len < ctx_end) {
- 		pr_warn_once("negotiate context goes beyond end\n");
- 		return 0;
- 	}
--- 
-2.43.0
+>>> Hans, do you still have these funky VLV DSI machines around, and if so
+>>> can you check whether they would need this kind of hybrid approach?
+
+Yes I still have quite a few of these tablets. But I don't have a VBT
+database of them. And powering them all up one by one is quite a bit
+of work...
+
+For v2 I would prefer for the patch to only skip the GPIOs which are
+actually used in the VBT sequences and keep the manual control of
+the other GPIOs to keep the change of regressions as small as possible.
+
+Regards,
+
+Hans
+
+
+
+> On Mon, Oct 19, 2026 at 7:21 PM Michael Anderson <mwwa919@gmail.com> wrote:
+>>
+>> On Mon, Oct 19, 2026 at 03:39:48PM +0300, Ville Syrjälä wrote:
+>>> Please file a bug
+>>> https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items and
+>>> attach a copy of /sys/kernel/debug/dri/0/i915_vbt there so that
+>>> we can all see what it looks like.
+>>
+>> Done: https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items/17402
+>> with the VBT dump (raw and decoded), i915_display_info and a full
+>> drm.debug=0xe dmesg from the unpatched driver.
+>>
+>>> I think what we should do is stop using .gpio_panel and/or
+>>> .gpio_backlight when the VBT expects to control them via the
+>>> sequences.
+>>
+>> One wrinkle with keying it on which sequences exist: on this tablet the
+>> reset sequences drive pin 10, the one i915 owns as "backlight", and the
+>> VBT has no BACKLIGHT_ON/OFF sequences at all:
+>>
+>>   DISPLAY_OFF:     GPIO 10 -> 0
+>>   ASSERT_RESET:    GPIO 10 -> 0
+>>   DEASSERT_RESET:  GPIO 10 -> 1, 0, 1
+>>   (GPIO 11 is never used)
+>>
+>> So with your sketch want_panel_gpio would go false (freeing pin 11,
+>> which the VBT doesn't touch) but want_backlight_gpio would stay true and
+>> pin 10 would still be busy. Would it make sense to scan the sequences for
+>> the GPIO numbers they actually use, and skip requesting pin 10 and/or 11
+>> when a sequence references it?
+>>
+>>> The big question here is whether we need to keep some kind of
+>>> hybrid approach where one pin is controlled by the sequence and
+>>> the other explicitly by the driver.
+>>
+>> This machine looks like that case: pin 10 is driven by the VBT, pin 11
+>> only by the driver. I don't know whether the panel actually needs pin 11
+>> driven; the GOP leaves it high. I can test a build that leaves pin 11
+>> alone if that helps.
+>>
+>> Bart pointed out that a timed pulse like DEASSERT_RESET is beyond what
+>> reset-gpio or gpio-shared-proxy can do, so not requesting the pins the
+>> VBT drives looks like the simpler fix to me. If you agree I'll do a v2
+>> along those lines and test it here.
+>>
+>> Thanks,
+>> Mike
+>>
+>> On Mon, Oct 19, 2026 at 8:39 AM Ville Syrjälä
+>> <ville.syrjala@linux.intel.com> wrote:
+>>>
+>>> On Sun, Oct 18, 2026 at 04:12:40PM -0400, Mike Anderson via B4 Relay wrote:
+>>>> From: Mike Anderson <mwwa919@gmail.com>
+>>>>
+>>>> On VLV with PPS_BLC_SOC, intel_dsi_vbt_gpio_init() requests the
+>>>> backlight and panel enable GPIOs (INT33FC:01 pins 10 and 11) for i915
+>>>> itself. Since commit 8241b55f1ded ("drm/i915/dsi: Replace poking of VLV
+>>>> GPIOs behind the driver's back") the GPIO elements of the VBT MIPI
+>>>> sequences also request their pin through gpiolib, so when a sequence
+>>>> toggles one of these two pins the request fails and the toggle is
+>>>> dropped:
+>>>>
+>>>>   i915 0000:00:02.0: [drm] *ERROR* GPIO index 10 request failed (-EBUSY)
+>>>>
+>>>> Before that commit the pad registers were written directly, so the
+>>>> sequences could still drive the pins i915 owned.
+>>>>
+>>>> The Toshiba Encore 2 WT8-B (Bay Trail, DSI panel) uses pin 10 as the
+>>>> panel reset line: MIPI_SEQ_ASSERT_RESET drives it low and
+>>>> MIPI_SEQ_DEASSERT_RESET pulses it high-low-high. With every toggle
+>>>> failing, the panel is never reset after i915 sends MIPI_SEQ_DISPLAY_OFF
+>>>> during takeover and stays black, even though the backlight PWM and both
+>>>> enable GPIOs read back as on. The tablet only has a usable display
+>>>> with nomodeset.
+>>>>
+>>>> When a VLV MIPI sequence targets pin 10 or 11 and i915 holds the
+>>>> corresponding descriptor, set it through that descriptor instead of
+>>>> requesting the pin a second time.
+>>>>
+>>>> Fixes: 8241b55f1ded ("drm/i915/dsi: Replace poking of VLV GPIOs behind the driver's back")
+>>>> Cc: stable@vger.kernel.org
+>>>> Assisted-by: LLM sparse
+>>>> Signed-off-by: Mike Anderson <mwwa919@gmail.com>
+>>>> ---
+>>>> This patch was developed with an AI coding assistant (Claude Code,
+>>>> Claude Opus 5.5): it ran the debugging session on the tablet (drm.debug
+>>>> log, gpio/pwm debugfs), traced the -EBUSY to 8241b55f1ded, and wrote the
+>>>> change and the changelog; I reviewed it and tested it on the hardware.
+>>>>
+>>>> Testing, Toshiba Encore 2 WT8-B (Atom Z3735F, BIOS 2.10, VBT MIPI
+>>>> sequence block v2, PPS_BLC_SOC):
+>>>> - Arch Linux v7.2.11-arch1 with this patch backported (applies as is):
+>>>>   the panel lights up at i915 takeover and the Xorg login screen shows;
+>>>>   no "GPIO index ... request failed" errors; gpio-10/11 stay owned as
+>>>>   "backlight"/"panel". Unpatched v7.2.11 and v6.18.57 give a black
+>>>>   panel with five -EBUSY errors during boot.
+>>>> - drm-intel-next: built intel_dsi_vbt.o for i915 (=m and =y) and for
+>>>>   xe (=m) with W=1 and sparse (C=2, sparse v0.6.5-rc1): no new
+>>>>   warnings.
+>>>>
+>>>> Not tested: other VLV machines with PPS_BLC_SOC. Their behaviour only
+>>>> changes when their VBT sequences touch pin 10 or 11, which currently
+>>>> fails with -EBUSY anyway.
+>>>> ---
+>>>>  drivers/gpu/drm/i915/display/intel_dsi_vbt.c | 32 +++++++++++++++++++++++-----
+>>>>  1 file changed, 27 insertions(+), 5 deletions(-)
+>>>>
+>>>> diff --git a/drivers/gpu/drm/i915/display/intel_dsi_vbt.c b/drivers/gpu/drm/i915/display/intel_dsi_vbt.c
+>>>> index fe12041e9..85d1cdc6e 100644
+>>>> --- a/drivers/gpu/drm/i915/display/intel_dsi_vbt.c
+>>>> +++ b/drivers/gpu/drm/i915/display/intel_dsi_vbt.c
+>>>> @@ -54,6 +54,10 @@
+>>>>  #define MIPI_VIRTUAL_CHANNEL_SHIFT   1
+>>>>  #define MIPI_PORT_SHIFT                      3
+>>>>
+>>>> +/* VLV NC pins of the backlight and panel enable GPIOs, see soc_panel_gpio_table */
+>>>> +#define VLV_GPIO_NC_BACKLIGHT                10
+>>>> +#define VLV_GPIO_NC_PANEL            11
+>>>> +
+>>>>  struct i2c_adapter_lookup {
+>>>>       u16 target_addr;
+>>>>       struct intel_dsi *intel_dsi;
+>>>> @@ -247,10 +251,12 @@ static void soc_opaque_gpio_set_value(struct intel_connector *connector,
+>>>>       kfree(lookup);
+>>>>  }
+>>>>
+>>>> -static void vlv_gpio_set_value(struct intel_connector *connector,
+>>>> +static void vlv_gpio_set_value(struct intel_dsi *intel_dsi,
+>>>>                              u8 gpio_source, u8 gpio_index, bool value)
+>>>>  {
+>>>> -     struct intel_display *display = to_intel_display(connector);
+>>>> +     struct intel_display *display = to_intel_display(&intel_dsi->base);
+>>>> +     struct intel_connector *connector = intel_dsi->attached_connector;
+>>>> +     struct gpio_desc *gpio_desc = NULL;
+>>>>
+>>>>       /* XXX: this assumes vlv_gpio_table only has NC GPIOs. */
+>>>>       if (connector->panel.vbt.dsi.seq_version < 3) {
+>>>> @@ -265,6 +271,22 @@ static void vlv_gpio_set_value(struct intel_connector *connector,
+>>>>               }
+>>>>       }
+>>>>
+>>>> +     /*
+>>>> +      * With PPS_BLC_SOC, intel_dsi_vbt_gpio_init() already owns these pins,
+>>>> +      * so requesting them again fails with -EBUSY. Some VBTs still toggle
+>>>> +      * them in their MIPI sequences, e.g. as the panel reset line, so drive
+>>>> +      * them through the descriptors we hold.
+>>>> +      */
+>>>> +     if (gpio_index == VLV_GPIO_NC_BACKLIGHT)
+>>>> +             gpio_desc = intel_dsi->gpio_backlight;
+>>>> +     else if (gpio_index == VLV_GPIO_NC_PANEL)
+>>>> +             gpio_desc = intel_dsi->gpio_panel;
+>>>
+>>> Please file a bug
+>>> https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items and
+>>> attach a copy of /sys/kernel/debug/dri/0/i915_vbt there so that
+>>> we can all see what it looks like.
+>>>
+>>> I think what we should do is stop using .gpio_panel and/or
+>>> .gpio_backlight when the VBT expects to control them via the
+>>> sequences.
+>>>
+>>> The big question here is whether we need to keep some kind of
+>>> hybrid approach where one pin is controlled by the sequence and
+>>> the other explicitly by the driver.
+>>>
+>>> For example https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items/14605
+>>> has a VBT where the reset pin is controlled by the VBT but there is no
+>>> backlight stuff whatsoever in there. Well, unless some of those DCS
+>>> commands has something to do with the backlight, but IIRC DCS has no
+>>> standard stuff for backlight so it would all be panel specific. So
+>>> it's not clear if a backlight GPIO pin is needed at all there, of if
+>>> the DCS and/or the PWM alone is sufficient.
+>>>
+>>> Hans, do you still have these funky VLV DSI machines around, and if so
+>>> can you check whether they would need this kind of hybrid approach?
+>>> Sadly all I have is old stuff that doesn't use the VBT sequences at
+>>> all.
+>>>
+>>> If we do need the hybrid approach then it could perhaps look something like this:
+>>> --- a/drivers/gpu/drm/i915/display/intel_dsi_vbt.c
+>>> +++ b/drivers/gpu/drm/i915/display/intel_dsi_vbt.c
+>>> @@ -917,8 +917,14 @@ void intel_dsi_vbt_gpio_init(struct intel_dsi *intel_dsi, bool panel_is_on)
+>>>
+>>>         if (display->platform.valleyview && mipi_config->pwm_blc == PPS_BLC_SOC) {
+>>>                 gpiod_lookup_table = &soc_panel_gpio_table;
+>>> -               want_panel_gpio = true;
+>>> -               want_backlight_gpio = true;
+>>> +
+>>> +               if (!connector->panel.vbt.dsi.sequence[MIPI_SEQ_ASSERT_RESET] &&
+>>> +                   !connector->panel.vbt.dsi.sequence[MIPI_SEQ_DEASSERT_RESET])
+>>> +                       want_panel_gpio = true;
+>>> +
+>>> +               if (!connector->panel.vbt.dsi.sequence[MIPI_SEQ_BACKLIGHT_OFF] &&
+>>> +                   !connector->panel.vbt.dsi.sequence[MIPI_SEQ_BACKLIGHT_ON])
+>>> +                       want_backlight_gpio = true;
+>>>
+>>>                 /* Ensure PWM0 pin is muxed as PWM instead of GPIO */
+>>>                 ret = pinctrl_register_mappings(soc_pwm_pinctrl_map,
+>>>
+>>>> +
+>>>> +     if (gpio_desc && connector->panel.vbt.dsi.config->pwm_blc == PPS_BLC_SOC) {
+>>>> +             gpiod_set_value_cansleep(gpio_desc, value);
+>>>> +             return;
+>>>> +     }
+>>>> +
+>>>>       soc_opaque_gpio_set_value(connector, gpio_index,
+>>>>                                 "INT33FC:01", "Panel N", gpio_index, value);
+>>>>  }
+>>>> @@ -430,7 +452,7 @@ static const u8 *mipi_exec_gpio(struct intel_dsi *intel_dsi, const u8 *data)
+>>>>       else if (DISPLAY_VER(display) >= 9)
+>>>>               bxt_gpio_set_value(connector, gpio_index, value);
+>>>>       else if (display->platform.valleyview)
+>>>> -             vlv_gpio_set_value(connector, gpio_source, gpio_number, value);
+>>>> +             vlv_gpio_set_value(intel_dsi, gpio_source, gpio_number, value);
+>>>>       else if (display->platform.cherryview)
+>>>>               chv_gpio_set_value(connector, gpio_source, gpio_number, value);
+>>>>
+>>>> @@ -886,8 +908,8 @@ static struct gpiod_lookup_table pmic_panel_gpio_table = {
+>>>>  static struct gpiod_lookup_table soc_panel_gpio_table = {
+>>>>       .dev_id = "0000:00:02.0",
+>>>>       .table = {
+>>>> -             GPIO_LOOKUP("INT33FC:01", 10, "backlight", GPIO_ACTIVE_HIGH),
+>>>> -             GPIO_LOOKUP("INT33FC:01", 11, "panel", GPIO_ACTIVE_HIGH),
+>>>> +             GPIO_LOOKUP("INT33FC:01", VLV_GPIO_NC_BACKLIGHT, "backlight", GPIO_ACTIVE_HIGH),
+>>>> +             GPIO_LOOKUP("INT33FC:01", VLV_GPIO_NC_PANEL, "panel", GPIO_ACTIVE_HIGH),
+>>>>               { }
+>>>>       },
+>>>>  };
+>>>>
+>>>> ---
+>>>> base-commit: 0507cc5a476af0b6d037b19248bdd20dbe27487d
+>>>> change-id: 20261018-vlv-dsi-owned-gpios-cd127ba137e7
+>>>>
+>>>> Best regards,
+>>>> --
+>>>> Mike Anderson <mwwa919@gmail.com>
+>>>>
+>>>
+>>> --
+>>> Ville Syrjälä
+>>> Intel
+>>
+>>
+>>
+>> --
+>> Michael Anderson
+> 
+> 
+> 
+> --
+> Michael Anderson
 
