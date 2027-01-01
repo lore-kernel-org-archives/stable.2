@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798764007;
-	b=yQlgAXTeQ94eNBFaH3oclEcPkL/3QpN01Y+GBa3qLEsMurwOt8kUSoZLN9BEgLEXhf+2
-	 6ZWJfBjA45JOA1l0ncOel5aP0188++eRC3NwF9P4v7i5t4ZITPuSCX4v7vHDAgIZ8bEnJ
-	 Se88+EnA1JgFYvptqRqoc2TUxITqXShdlb/yhfWJmlgweQQeQWHo3clQiJy21oY4uj/ct
-	 rxTlCYrlAET4dVh6uAkQIs18qfB/wwVtYRxrD/6ezHa7th+XU+Z+/rVeLRW3y6emODLQK
-	 tfqcV7Ws47qY2g8Mr67JsdNDAcuu5PTrVSKJeGd9YyztoDuN2D43MMft+YgK8rPUaIQ==
+	t=1798764009;
+	b=cTupjPTyytUiGuSzNrokQG1jYC8eUx0b72ukelsq1h0FXC4MpVnPOp/GaJfoNXZrmHY/
+	 A9XspsWJ58rxOpEpYWFlJj+L7wki0qMMOLeZuUg1R4hkM3t8qLhdGRxWC3aOYFv8skDmm
+	 UrRhpieDj3ngwLlGdEKucl3vHno70LWmkZoCx/KfN9fnaEIOpPrTMsrQIqgp7ct8x0wg2
+	 Yq/N0qv4vyORuRcX3J6nDuurc3BVZ+WTXDztXyioIbKoHlUva/Cts0/voP201kivjalB1
+	 IZ0xheSSxZLC1PITdJiDKSAdztlMs5NeilHh8McAwSsfN/Wp0ovz//vOn3CV6frulIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798764007;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798764009;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=9yoFTwFb0Dlpjdg8CcwMK/Ld+vyhLY50f2Ah2G1uIkw=;
-	b=1vPHrRGkHINEkX1XqUQxA4ygFm1vQm/5RepcXOuZFMm21/I62rKt/h1luDW8wIxOzDd7
-	 GtKfnfXbsatLZJJO1TSHTfH3zNfVodwDNvOta+inm8tVL/RCpLQCZWe+Gvs8UK8LjWTgT
-	 /TIVsA4RzsGg9hrJl2VUAWKriEj8Wy5vhVVOuf7ZjAbwzgKyYdmHWnNt712/BqbAIC1Jt
-	 xyA9ccj9MmAMluA1DWyVcVKNbQY773PCSbeNtBe2r5DFVUAgc6pbB5Ix/efxxscMXhshc
-	 uopDuPtCUvwsEOSDJwE1UkM4p/UrINmyDIPkEF6SeFyPAMd0E/v3QWkp/ueDK0jABrg==
+	bh=AkU43hoR+1ib/F13OsNBCBL2t9lUgJhzQvKt2r8HnTo=;
+	b=HTTF4or6xMDLU1skwhlx3mksqvzoKPB8jPcHeq0U9iFif4xXqryqBNKVLM40nfocIclO
+	 t8gSG51SHOSOPiuwA49BPz7O2hc8ZMp9LAYNqdh3tvcNb9kbUNB5fFFydBDE4YW8715XP
+	 i2DnA31138UWeSsfUV8/WYzfBpn34XQPdKS60c8Nr4srXJNeZweW/5X0KSxMBXsQhWm8S
+	 IvKE0S4IydBCIqQwx/ILEDGX2Skqxy3G8qPvY+9kvrPD6tjb76GEP7H/dWM6ewDapYFqd
+	 oFyUStDlyDPN2tefjZzPIxxPEAAWTz52i47PVlOarG1EgTpexstwzseV77pYd4g/5Ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tv9QCsgZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ht57J82V;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D891A606A68C;
-	Fri,  1 Jan 2027 00:40:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CE36606A687;
+	Fri,  1 Jan 2027 00:40:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tv9QCsgZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B36BA1F000D0;
-	Fri,  1 Jan 2027 00:40:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ht57J82V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E23DE1F000CA;
+	Fri,  1 Jan 2027 00:40:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798764007;
-	bh=9yoFTwFb0Dlpjdg8CcwMK/Ld+vyhLY50f2Ah2G1uIkw=;
+	s=k20260515; t=1798764008;
+	bh=AkU43hoR+1ib/F13OsNBCBL2t9lUgJhzQvKt2r8HnTo=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=Tv9QCsgZ13ss1Il2i1b1osVeuXcuVZPIVdeOpOnMk30h7la3eWjVLDYVRDEFZbO7a
-	 KKyW8GclbHYbosSa5AZuVzH5ejdVjN0EQPR5VE1mkDjAgwkorGS6duFYWMmf698Efp
-	 17/Z00tADIPtVyR2yEUgG26WmXdF1hpp98SrdD3zxuafW1VQCrotMKxgN7yFHaKZ68
-	 0kpx7I7Eyy1i4o/7/wQxMMAvF8Dm+xiHaKmRuyF4fwQxIB3mjVeTwqIxOhCPxQejqc
-	 yyLuJNrChu2U5TZxf/jM6ggHEJ7rm2Vj5AFa4M+NxbBx719g3ZlsFVZz2zbqTIX7Aq
-	 TXEvVXtiR9lFw==
+	b=ht57J82VPyJ81UXpfpJEBtfnleM/Mq7n0zH4PscCtC5W5gckEwKJB/KP/cErdDvlC
+	 WjydQNHuwK7uenPzZ1RIjfB1tgxAQY8g5MApwYDQQLiHLGHCSxyddZ873XotnAUtFR
+	 Q0vSuAGMdPN4N3175pXX1+K8NPxrvo5Te7wLaAKJ8mvcghDW80MloVohbgGSs+ZHPr
+	 GrWD5xI1MdaFnA6VVIQDj3XBhaMtLo8UQkL42Xe/VBkRHOplVQvJJbiN9JyaNveymE
+	 q2n32zKR+ZcOvpdmLM+rdfWqITQ64acrXKEI7/SjZeMY41XEZu9ooDeWzUetk/HiGk
+	 wqWElh0IUMZkw==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id AB7A7380820F;
-	Fri,  1 Jan 2027 00:40:07 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id DD756380820F;
+	Fri,  1 Jan 2027 00:40:08 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -54,43 +54,38 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v2] net: phy: realtek: restore the RTL8211F interrupt
- enable on resume
+Subject: Re: [PATCH net] net: hsr: reserve tailroom for padding in
+ prp_create_tagged_frame()
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179876400628.108352.7366260225727048039.git-patchwork-notify@kernel.org>
-Date: Fri, 01 Jan 2027 00:40:06 +0000
-References: <20261226-b4-rtl8211f-iner-v2-1-5b033956fadd@iav.lv>
-In-Reply-To: <20261226-b4-rtl8211f-iner-v2-1-5b033956fadd@iav.lv>
-To: Igor Velkov <iav@iav.lv>
-Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, biju.das.jz@bp.renesas.com, shenwei.wang@nxp.com,
- f.fainelli@gmail.com, kmehltretter@gmail.com, xiaoning.wang@nxp.com,
- netdev@vger.kernel.org, stable@vger.kernel.org
+ <179876400773.108352.493648762454787349.git-patchwork-notify@kernel.org>
+Date: Fri, 01 Jan 2027 00:40:07 +0000
+References: <20261228072015.344-1-sbfmt06@gmail.com>
+In-Reply-To: <20261228072015.344-1-sbfmt06@gmail.com>
+To: Minjun Choi <sbfmt06@gmail.com>
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, horms@kernel.org, willemb@google.com, danishanwar@ti.com,
+ xiexinet@gmail.com, luka.gejak@linux.dev, netdev@vger.kernel.org,
+ stable@vger.kernel.org
 
 Hello:
 
 This patch was applied to netdev/net.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Sat, 26 Dec 2026 23:07:04 +0000 you wrote:
-> From: Igor Velkov <iav@iav.lv>
-> 
-> rtl8211f_resume() writes the saved interrupt enable back only when the
-> PHY may wake the system, to undo the PME-only setting of
-> rtl8211f_suspend(). A reset of the PHY during sleep clears the register
-> as well. With MAC-managed PM phylib does not program it again:
-> mdio_bus_phy_resume() returns before phy_init_hw(), and phy_start()
-> does not call config_intr(). stmmac does not call phy_init_hw() on
-> resume either. The link interrupt stays off, and phylib, which does not
-> poll a PHY with an interrupt, never sees the link come up.
+On Mon, 28 Dec 2026 16:20:15 +0900 you wrote:
+> prp_create_tagged_frame() copies the frame with HSR_HLEN bytes of extra
+> tailroom for the PRP trailer (RCT). prp_fill_rct() first pads the copy to
+> the minimum Ethernet frame size, and only then appends the RCT with
+> skb_put(). For a short frame the padding can consume the tailroom that
+> was meant for the RCT. skb_put_padto() makes sure that the padding fits,
+> but leaves no room beyond it, so skb_put() can hit skb_over_panic().
 > 
 > [...]
 
 Here is the summary with links:
-  - [net,v2] net: phy: realtek: restore the RTL8211F interrupt enable on resume
-    https://git.kernel.org/netdev/net/c/ca27143843bf
+  - [net] net: hsr: reserve tailroom for padding in prp_create_tagged_frame()
+    https://git.kernel.org/netdev/net/c/f3467996472c
 
 You are awesome, thank you!
 -- 
