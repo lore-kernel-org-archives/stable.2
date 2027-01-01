@@ -1,88 +1,88 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798820474;
-	b=ITZc1RPF4lM+PGBGFQcF+anEARQpx9rwi/58T1/aBx/NDMEOpx9ypE6/5q3cy+aSpKW+
-	 Y+y84AkAalxCIiiBAN/OmTprbLLnfaIC2CCBZKTxPv0SCoHwLR/K2X4AiR82VwTqt2cu9
-	 gLzFJCmld4eNRIANfxRuZBChLT3DbwZ5k3TM0EapZ1BzJqpsswLoVXVe0tMVXsTxSTnO4
-	 OpoMXiMbFmudjvKdyPcHY59UaJW6VUAgWOOE3FngRrI454Jnh55ojTwZUy5iSyBC3hoxc
-	 NOiOFv0Xb+9xeXtRsAdjruaoWe2U3sZdMG7mJS7pttsu2NhV5YAiFAwT29bl8tMN5QQ==
+	t=1798820507;
+	b=5oDt969o/CTTfH0r4BmHyrttT+REE8ESvw406wdWAXtBNVbITmodQiE1zLgDLoZarGWR
+	 pE8G15sEn0HB4y/evDg4NrkI316KL78JNloKktJJ35svE7/3MQRW47Y0Oqfb6V6+YQD4I
+	 ACDQucO+lkQzJK8/b4qfSjjUzLZt11crR6rchaJNGqYzGzVMV62DjqUpUz8sOXUSroi8g
+	 Zbllon3RJ8DOC21PaXzizwjW6HZa6bXhXQErKIkBoFW5MvPkw7jaEzSwGcfMo0owvvjB3
+	 gfcBfRExNY52jZTVLL8O0SdIQH7E/7iOWJh1GDSdyh99G5gsxSr5RrCxjzFAbjeIKIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798820474;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798820507;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=nkEJzKOfkk43hsGMpzn37Q7WciO1CeGKpE5HZWG/1c8=;
-	b=tlZH3TnRxItBtqoJjFBCNk7wnoM4SxxPjcxhBhTZ+WA+GdaCv4YUjp+/zAGb3PKlhsLt
-	 +rAdqE9Gz9viw7rKyETAwT5AMQpAbHRPHDDkoB7LGL+VMB3E8BRT59gplVxg5tREBI4uC
-	 0smQx3a0r1+7cqGryth3DM3Gr6dDVA5LGoRCfS4FUo1sfcGSoS0/Agy0AaL1XpNZmlf/s
-	 KhHsPaxfaaYTF7cTArgs8YcBOqvOt9x8oJ4OY1WHrHr5HfPW9y6hkXHQTgAY5dFq+OaEJ
-	 133m+tbn3/Br+UnzfUyD/IZmR2kvMM4QIdE4cfsCPwn3BdYw2paadsiHAeWkrek1juA==
+	bh=SqNjyI7bjOEvxEeHcvjTyP5TgV6O93ndS3Cq4WmWI+Y=;
+	b=LyJH+usFE73r8y0TvhTjnh22TzwNbWaDyWTITVjxmMl6GvpE/RXfPY5/vP+jA2H1jDWq
+	 gVIEgXe5EASkk80Y/58bZPE4tIGrxNbkjwwrw05Pk+ctZ3odc+1y/9UVABitt3xlmIZQA
+	 5ekV4NNZqkhZz9vcIEX0gmp4UqlE7gUfqSRkE/pFqRrmYJQKgiVAFkhaFCVJ3XQyzujNv
+	 Mf8A5BrqaYlwMvTWaf46QmkpnwRv5oqN7pT3/cH+YEUF4m4qAJFANsUEgcyAW/iLXEQfB
+	 0T4iKmmSyn031yMwMKaGsKnGAgjFr22TGy1uB+R6dOw8GQx8lHrYOHPoAWMRHe9DvEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c1nOlAVt;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Hd0/hWtD";
 	arc=none smtp.remote-ip=209.85.221.46
 Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 839AA606A31F
-	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 16:21:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 839AA606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BB89606A31F
+	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 16:21:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BB89606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c1nOlAVt
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4f1507310a7so4038576f8f.0
-        for <stable@vger.kernel.org>; Fri, 01 Jan 2027 08:21:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hd0/hWtD
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4f152bd44b5so4642574f8f.1
+        for <stable@vger.kernel.org>; Fri, 01 Jan 2027 08:21:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798820473; x=1799425273; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798820506; x=1799425306; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nkEJzKOfkk43hsGMpzn37Q7WciO1CeGKpE5HZWG/1c8=;
-        b=c1nOlAVt5vXy/FlSI7hx12QBb3lxg1pbKbYufJKiG5Y/OzNKo9hJF3sPbUkb6vVlmK
-         Wdi8jH1PXbmw3tvaEyO3tsDxBpuThn/RNgJ9y86gRUxXWQoRBqfKIj6Yf0oEzxq8oDwL
-         YHNtuiVDv1/TaxIDjAsQ6X8ahqDNDRNiymmnFI6Z6A+sFOTfOfGlQUSkYq3MV9DpGf0m
-         HnVo3yoEi4jfTH3Kc5fmVkKnkrPoA7gVGtdNE+aCRfj7jHcmxhSKmWiAQL/JPv+C7+zH
-         vghOWPyyloCFQkS6GGsyBSHXyQvbLXTYk8je4emlQ+EZoceL/Lcbqo3EfgGQnIW+IkjR
-         FFCA==
+        bh=SqNjyI7bjOEvxEeHcvjTyP5TgV6O93ndS3Cq4WmWI+Y=;
+        b=Hd0/hWtDsEpRo9srHr4sZs+OLzOYvFQQ9xQGgh4fGADZcPIFAGLXsauudDDU4o3kly
+         5t4d42YIoQmfDs00pYWW8xCYqerrNCErndl0nbHFQf/kGa2SbW3OVeoR47uInSSGqRkn
+         W9zXhUGZbAE3psIRZBo/pu2O1troia3thtWI8jhJ1Q6nb4q5m43oQb/i+hEssRWHU7hv
+         zjwqWZwZLaGCvuPN+axLI9aJrXEQ5NiThvOErpJ+GESVdWR1483RwEWXhu1IYtWEj6pY
+         aT7iTwNF9Y9UNJrcizCD4ETD+e1zEf71tGIY4HTzF+oPo8X6orychIaQyBBEHZmtbGiX
+         v3Gw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798820473; x=1799425273;
+        d=1e100.net; s=20260707; t=1798820506; x=1799425306;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=nkEJzKOfkk43hsGMpzn37Q7WciO1CeGKpE5HZWG/1c8=;
-        b=OJryCBc3PzUmDqITGL6MXsSQvaEOWV4oqM/qYov5whj1EmfubrfpfWVEj+K6EUMwiB
-         5BbxjwF4iReBkWH6YeDhL9dL6jqyK5WHwaNPAn4MsFo9q6scA56ueH9CWhE/2/dAzjkx
-         qUphTq6fG3e/zU2cVPsP7ld/NbipV+6PWV8sAyLJOMECTeOabRzX/NYb/2W5TMj+DXNH
-         9554fci7JiKcudAYiyMRV3NczPhRndeUeCQfYu4QleMT4Wv7V84egXITD2vT2ZhvZFMi
-         /X6Sj2F/ylm1WOqq1PyT60Ol6pnRH9TokwsgaxSm9A/rY/UsyWjDeh6TD7n6+/in9KOE
-         6kOw==
-X-Gm-Message-State: AB4q+uEOVtSM875ZHLCRs7Wm9Duwd8Bvir6WouQgo08boIxqnrM9CXFY
-	r9cqu8LLF+IgjcIHq7xM6LQ499N1rY6ZyFW7TTzeSK2AzpiMn2LCuqbjY6cS+OCSvhe4nA==
-X-Gm-Gg: AZFdTZd+03q2svMR1euY11sSYdjT4eD/GkOQe1Nu2quN4Iyr/3vbHq2lbKR/dT5VlRg
-	3dzUfL47oXOp/KMWuV+zZOWgtpkamUPJQ8+/izG0Hx6kDuh3IBHryY4NcbggjRx6Ouel0XAoV95
-	lFFhw5QQdpCdySlu7g+vkZqiKTPqoLr6i4rIdH520xMuAG5spdLAPWdlRRbCXsY1GYI+ZTuvW5y
-	Iv0oUbxLXnZdPhLIL4/P6jUr08gK+J8ISx3ywd8e2jJ6PAcOijPX46RwlH9+wECHU+xcUbsOU2e
-	xala8GsdQp+x6C9FNCFd/pPEgDV8OXXb4C66Ukq+64dk9r4zfjLm338GPYRAjYevyHezkv5MhOt
-	Lsp6sXPHU1gHyMexIjlm10zUgFbGB5l6MaK7Pgc7krQUsMrTyK5wW5nu+qLg/UhEBNWyjCgQVtt
-	oEPQULDQZFNEA8CYrWmNkrAjIcLifSzmjVZh+/BIYXnGqAv+lNaXZY780tngedSN8fqa7MzSm1d
-	SzWkDPHP6b9M6z6bBTgjGdW+rIoky93BZbPSxRcz0PKv4ZzAo3Xn9fRXwrmPQfGG+xpPSfijrAD
-	5YupSckKpTK9FKNbg+o0c7wgIW8XieC7jfFucGRBYW/9G1S6XOvK4uJ70oyb4e1tERuvzI6ZtTK
-	bH78LKVOuRbbBBFIM9Ylt0g==
-X-Received: by 2002:a05:6000:1789:b0:4f1:377f:70a0 with SMTP id ffacd0b85a97d-4f1377f71f4mr55446963f8f.30.1798820472447;
-        Fri, 01 Jan 2027 08:21:12 -0800 (PST)
+        bh=SqNjyI7bjOEvxEeHcvjTyP5TgV6O93ndS3Cq4WmWI+Y=;
+        b=Bw8Td4Lf4VcZ7qBnGfeD5231BYh34vRZH+DLbxtzf/efxSFB18+u8B0amSnf1w4ysf
+         93xuSmhH0HStYIdu9j/jWuWP+MEb3ED0rSgJjACIqLZJJAIx7WZdnK/lNMH6QTdUNpuD
+         QvnF67g+bArbV25RmRVz4/F5T2hnn2x2leV5vYfEyDJaxT0jKoGj15WKM6TqAQsjkM4i
+         QJU+NdAHeiUT13irixUNMfg/O1RXxGZBFYFDa1G74HC8NkhP9FEw1pMjWMCPjffUdERe
+         D9CACxZdTv0PrwyTpAUXrUKZ3kCoFK8vzs5ysB8KfzsiQSdY6bmvlmqnchfu2mwcs6hw
+         Qx1g==
+X-Gm-Message-State: AB4q+uFF6RvDolpXbjexrm2yw8UOfVC9iMFBENKwyMfePdTENtYW2a7I
+	H0HWRyU/PZpZscXNIGrE1Yn1dzoI+S66cQHsTpA9XgGoLmCgcwuOXpWc125SIdU+3DSSTA==
+X-Gm-Gg: AZFdTZfEZpcj/NuJijMzb5CDJVE5bn5WJguTG2RteUbs7ejrkfy38KEIInFE73F+9Aq
+	Y6No+6oBNFyBEp5eiutJDvmKTvhec6RhepDM30WGTsf7Ln1g/IyYy/l6Kh8qBzaA8Dw/3qLV2UX
+	7GaWbGMDzKEwRzXA6YSo49b4wZn1VuWTW7JprYYsJqQR40Wdtj/9qhFP1z9I0gvJ/7+gUhx0nMQ
+	7ohXl10+RYb0OgFzTztSzoQTSt+jFVMd2pCzRYOebWElbHYmbItM3HuL1/q3aM9PQjv2hedHUO7
+	PHLJANqVrym15YnpnxZE8dsXgrkc0Ibq5HsHB3eM8fmrQvt74oXLSutRH6hVlCwoOBZcXZnZe7J
+	xrwlDwxob+lTcr060tmobHRIZM8ko28XBHIZXQvpmIUeNAp3LVszxSEUipi+tM/4YnUWMFH2eTw
+	2XtTBvzqiOc8WNkju0dU5iV6CMlKshLIIe5lgtwqYb1hSafTdTPKIV1u6U2jMqm0NYJo4WAsd2p
+	qqaoMrPkWRi6WtSDSwqMaK9fb8W50C4g97WrTxPfebznGvvRuML87yi30xM2peRfJpGz5sqpYTy
+	xFaJAW1O3hbhipjpMx91U9Cjl/P1NfNcAeJr+3s+/WMy+Pe7p7OgwM0FSPImA7ahjqoEhBMtZUz
+	K
+X-Received: by 2002:a05:6000:2902:b0:4f2:1e86:f90d with SMTP id ffacd0b85a97d-4f21e86fafbmr393920f8f.2.1798820505554;
+        Fri, 01 Jan 2027 08:21:45 -0800 (PST)
 Received: from localhost.localdomain ([2a0d:6fc0:13a6:8200:ace3:e063:cf32:6854])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1c3867ef2sm961691f8f.34.2027.01.01.08.21.11
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff4c22bf5sm72932175f8f.54.2027.01.01.08.21.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 08:21:12 -0800 (PST)
+        Fri, 01 Jan 2027 08:21:45 -0800 (PST)
 From: Aviel Zohar <avielzohar123@gmail.com>
 To: stable@vger.kernel.org
 Cc: nbd@nbd.name,
 	Aviel Zohar <avielzohar123@gmail.com>
-Subject: [PATCH 6.18.y] wifi: mt76: mt7915: validate skb length in txpower SKU query
-Date: Fri,  1 Jan 2027 18:20:43 +0200
-Message-ID: <20270101162043.46209-1-avielzohar123@gmail.com>
+Subject: [PATCH 6.12.y] wifi: mt76: mt7915: validate skb length in txpower SKU query
+Date: Fri,  1 Jan 2027 18:21:17 +0200
+Message-ID: <20270101162117.46259-1-avielzohar123@gmail.com>
 X-Mailer: git-send-email 2.47.0.windows.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -111,7 +111,7 @@ userspace via debugfs (txpower_sku).
 
 Add a length check before the memcpy.
 
-[ Backport to 6.18.y: the TX_POWER_INFO_PATH branch does not exist in
+[ Backport to 6.12.y: the TX_POWER_INFO_PATH branch does not exist in
   this tree, so only the rate query needs the check. ]
 
 Signed-off-by: Aviel Zohar <avielzohar123@gmail.com>
@@ -120,10 +120,10 @@ Signed-off-by: Aviel Zohar <avielzohar123@gmail.com>
  1 file changed, 5 insertions(+)
 
 diff --git a/drivers/net/wireless/mediatek/mt76/mt7915/mcu.c b/drivers/net/wireless/mediatek/mt76/mt7915/mcu.c
-index 29b3f0cda..5481165bf 100644
+index e2c714f..14eca07 100644
 --- a/drivers/net/wireless/mediatek/mt76/mt7915/mcu.c
 +++ b/drivers/net/wireless/mediatek/mt76/mt7915/mcu.c
-@@ -3461,6 +3461,11 @@ int mt7915_mcu_get_txpower_sku(struct mt7915_phy *phy, s8 *txpower, int len)
+@@ -3410,6 +3410,11 @@ int mt7915_mcu_get_txpower_sku(struct mt7915_phy *phy, s8 *txpower, int len)
  	if (ret)
  		return ret;
  
