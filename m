@@ -1,98 +1,132 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.158
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798823573;
-	b=3nalWHzbZ5DB5kgYTD0YdA0D8VHywJet0WDPsl8108To0Hkc/N3MvFrgKnnbcrdUSTQe
-	 VqYGzHMbYYuiUv5nEi6jqdy/iOcbzp1g5DiFij4I8cbEsNjHyQ0SMyTNBMr298f0m6w+B
-	 V75iPtuTs5iquG7jp+d779r3QW8wsa5xInImPELugpQTO3MtxehCqzNPp9VU/ZjJeq8Vs
-	 krEFx6pRmCmSxvKIuh2xcrmcJ+8UwwjSqrc42lqxZxqT2DGg+YFJAC1jKA0IcTkbLrSqn
-	 dFFJBEWDb/XA0z7UAcwotsq9t/Ahr0FZSSBe9Tukg2cvygionJiiSGBdAUaG0YMwjOA==
+	t=1798825610;
+	b=A1jO1Vq94T2wb6z5lOGDTKJpw0vhfyDA+28HMJfwn3MXNx2V9OsIi6wqO7xw2klfszpq
+	 Q/pNYvF+tmbmAW2euXgO6cZ6mn9jAfVbNnCudL4teMjoojJ3w/mfiH5ZdLE3M9MxdK8cm
+	 udohIYkgwTlF23XcQmSWeeSBx0XEO20t+kxYCtdvYBhTstIiIMBHnqH7cByqZdrGMibji
+	 c64KxdNF8j5qVFmUfS4AdGapNieXpqNeYoqNPN1dOIR0xZSjAJm8gpv6dPNJnngxoUeNw
+	 PLV+wQ66Mm6b3LHZ596INPdjWb6bPJQHOlyGZU2AO66pzOjJVKdzcYIv1MEu2kKVS7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798823573;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=k5/vgUNuCkCGB3LlcUlzrBhfACjCvcepe6/mhWEFkLw=;
-	b=beTiq7RevuhthXDNDv+WYc6GRkx1QtXR3fqTRvtQrlNZfku1PgBHNoJHkkaHgvjmHORN
-	 e7JM1i8R1EGobP6aPW2tIU1yFtCgk8R+njbK/rqdQmnzZ2XWI08kWBoP7cQoO8AncaYUB
-	 4bWDq89edky+0yJdtDhvVRu7mztTAknK/IhwaXl9zB9XStkiBUqYn9uOqrIWwFih8XauQ
-	 fkSQ2sUaIrj3hiyMOWB7PNdyM4M3BJqtsNZeVTb5/O6pvuQGipUHXrsdrqsqzyb6pJYIy
-	 xSLXq88X9ZbeVCqabZltcozhn03/f0rntO764JB4zNnHI1P91OPQePxBUmV03KWLRqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798825610;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding;
+	bh=PiinN2k0jznkLFNO1vc2EvFTw5GwYg8MqmG40Ecan7Y=;
+	b=pf3k7MnVGulys4ljqyU+Z5qnaiWCpaTBC4rIDAuTmGasUnDCyCoHyOv0rxDpV+QmhL9p
+	 Z8GPGSxktZ07EqmQR3zlyQtCUoT+5tMHdiinSWVWRTT2GiX2U0tLVAlMGnsxMJOdOApVn
+	 zYUrwSNCtm6jk5i3Eluj69eJDUh41fVlmVJXDdBb+YILVwrUPoHDgv/UiMXf/Wy4N45ps
+	 aqbC5NJzw6//hKo/dAPeDj6HIROcg5JAAUEQTMToJ3LPYMk0t52jZXcwBapNPiVqTzSq7
+	 ia7YdZVRlauz4yExkEuo3E6WGKcYHF5gqgYdjPfsG+/2G0kNa0NLXyNRKh0cpKselFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vK3+PqeD;
-	arc=none smtp.remote-ip=209.85.214.181
-Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=invisiblethingslab.com;
+	spf=pass smtp.mailfrom=invisiblethingslab.com;
+	dkim=pass header.d=invisiblethingslab.com header.i=@invisiblethingslab.com header.a=rsa-sha256 header.s=fm1 header.b=iQBhvxpQ;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=BWMM5VuO;
+	arc=none smtp.remote-ip=103.168.172.158
+Received: from fhigh-a7-smtp.messagingengine.com (fhigh-a7-smtp.messagingengine.com [103.168.172.158])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E21CA606A31F
-	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 17:12:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E21CA606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9C74606A68A
+	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 17:46:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9C74606A68A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=invisiblethingslab.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=invisiblethingslab.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vK3+PqeD
-Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f7607efdb3so78264405ad.3
-        for <stable@vger.kernel.org>; Fri, 01 Jan 2027 09:12:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798823572; x=1799428372; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=k5/vgUNuCkCGB3LlcUlzrBhfACjCvcepe6/mhWEFkLw=;
-        b=vK3+PqeDhUQR84yAITQjlnITHr3x1aSXYqLQqJKaB/TEq3HsMCJcCl7iXlbeNpMEvO
-         Pc+4b6bEVl6ZQpunGNRAG0WPdZfxHQ4O4rhvuYhSOySi868DpuJ6HiurEVHrGQypK0pT
-         Ir7F4QKIo3etrUTJNVkhKASE2EOOrbkBc7IHmeW6WfGw67Ng6feyqgQMeUy+MybUBUT7
-         wPSbsrSQR1i+EBmXWbPpBbfC8HKFfF4pxzBBelp7pr3/S0cPVzsCns3h6IB/VeoSzuCR
-         ahqaOl0nzB6Yq1TfQOb6JJzrGl/b6k99ltjagOBnbg1cnJ6TnTUBkhBQ0xfDGQDInjdB
-         HZDw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798823572; x=1799428372;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=k5/vgUNuCkCGB3LlcUlzrBhfACjCvcepe6/mhWEFkLw=;
-        b=wmzzoVO/+dNAGX0YEOoeGEPKsPrfDtx8N0GGPk36rQ6B4QTH7rDusRUOFJ0KwhYWRx
-         SOawqCoZinonlHSdXHb1iGynOx/AAEm+J/P3WbMuQj1rApft7n7NrtzHobuB4pv7uE5L
-         +FjvyR8VcrHVvr1aKbgMhKvUfb2T+YvVvbjdZuJYtu+2hr3YTwaR9tCU/pck15r6poWn
-         MXO8VOkJJTkdJJasPZmpbqzSYfbtaI0af2XxDZRWW3qBUXi3I/ug5FzGPHrLMxjXoJ1z
-         ns+QOVypfXeFkKB97bJWHO3QCh2tcGejvXj7CxKFrhBQ8S+QnRwnrfD9ClJo02ZfQCT5
-         +zwA==
-X-Forwarded-Encrypted: i=1; AL+hErH/X4KR/S1M8DRQRZ7fFABbN9SQPvGbjoQZxtkpCCQ8jzWddpCqF+ZthFwF2hYW4gKY6KS86Yw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHn8t1ipPmsEYTxN3stWaphgm5dadhw6Z49CAAQVW7vLbuM3ZnB
-	Y92BTUZKOMFA8Ojm+73ZoM31PKV2dt3pdRp5qatUDCSRvJTo6jBziP9S
-X-Gm-Gg: AZFdTZcPfTtDkN+9Lu8TJXaD56PR5u82esmJjgdeqXY5RWobR9yiULw5yrFY6yLRFcz
-	OerLz3JNz8E/ETIWYHP02q6JA9T4Jh3QE/CN4UdmZPKpmevGdsfpNPSP4xJWLehw6Ji0cCSanO/
-	xSy7DIxH1f1YZlleta/x4qsLInICN3sdxw5j12ohwFDbnQSqAPjbN/OCK24YXp26dHm4gNju3cc
-	pGzayPWV/DO3QtUPse1oEsSDn50tMpZlqvRwYHTlaOZ4qf+roypESQ7v7P5edf710U0pHJsLR+4
-	cYs+ooDqPBAgyID/XMO6ny9JU1C4RgP4XI/eLZ5m7D1F/ueC7KN0FlA/5fMpxYBMNBaySkV72RN
-	7JIqMNTODETBR3zZALJDMCb0KY1WpAmUuZOfjSuTPuCeQzTbfmMFqN/Epm/usznQgfiVFM3goXt
-	h3nnBGVahU7cH7SfyBdPlqErC9BkJ0horpdMrhv0vHG84VVHxXdRD5Rp3FAXXB9oSkBOZ74EZdc
-	+IpX7COE1jIFkasSdNJMDFM+Haa2bHYkjN4yghsAJkNxafmuk89B8dtvsoHmo6zeXAR+NbN0Rf1
-	BeJuY84LyumPCebhKZ722pKKvOiEaFRGgSMlHTThK0B0D9xjXVhl0w/BOQJWj22+DSoRNbzM+CH
-	MclUE9so=
-X-Received: by 2002:a17:902:cf42:b0:2f5:7ba1:2b15 with SMTP id d9443c01a7336-2f772386f2bmr269438965ad.56.1798823572204;
-        Fri, 01 Jan 2027 09:12:52 -0800 (PST)
-Received: from vineet-kernel.. ([27.7.107.200])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f840ff1855sm89832985ad.51.2027.01.01.09.12.47
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 09:12:51 -0800 (PST)
-From: Vineet Thakran <vineet789thakran@gmail.com>
-To: jic23@kernel.org
-Cc: Vineet Thakran <vineet789thakran@gmail.com>,
-	Michael.Hennerich@analog.com,
-	nuno.sa@analog.com,
-	dlechner@baylibre.com,
-	andy@kernel.org,
-	eblanc@baylibre.com,
-	linux@analog.com,
-	linux-iio@vger.kernel.org,
+	dkim=pass (2048-bit key, unprotected) header.d=invisiblethingslab.com header.i=@invisiblethingslab.com header.a=rsa-sha256 header.s=fm1 header.b=iQBhvxpQ;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=BWMM5VuO
+Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 196B214001E3
+	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 12:46:49 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-01.internal (MEProxy); Fri, 01 Jan 2027 12:46:49 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	invisiblethingslab.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to; s=fm1; t=1798825609; x=1798912009; bh=PiinN2k0jznkLFNO1vc2E
+	vFTw5GwYg8MqmG40Ecan7Y=; b=iQBhvxpQ0OiqC7v/uE8gq0AHlKXnk1DuekT/k
+	sOrPouMI9yDNdrdPgQek4WT2LaEGK68Y8zCbdZjez/7tl1JOM9E+eevIl+YLWqnK
+	DQIk/Niz/P33ck0Fa8EnGnxJvF/1rEdIOWgujPdu8O2eTxQUYPKW4P23nyg+P1Sr
+	0xyU4IxX/v0wC9DfzFHHgKBHJPc79Kgfp7S8WLec+dxuV+VBk10OW359gQ0we3MJ
+	b1MM2eaX6HFhD4ryxIEtKwojD9VHOiGxkB/rrqUVMwf8U9w1dPAShjFX6D1cN1ok
+	u2VaWhNPbuwtiQLPzyz6NZE0IuBbA/GKxnVOZpujDOfJAU5Ow==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
+	:x-me-sender:x-sasl-enc; s=fm1; t=1798825609; x=1798912009; bh=P
+	iinN2k0jznkLFNO1vc2EvFTw5GwYg8MqmG40Ecan7Y=; b=BWMM5VuOlAPtyk0Z/
+	vRxF4Dukc4AW93KjOLJUvTWwpyG0KYmpny1o2aHg3fG0t/imteW7LfEou+C2ukul
+	Qry4XIInSBfGcBCVyxDcQmQ89TS46B1/6/11Mee+Wty+sXePrTPOZX5ohm8bDptI
+	e5GxEl0g+u398oAg84I3zJnIVyq2q3Zb1w2vH1GMZNlTOQqJ+ED8swQARfwj8f1j
+	nGM9g9fGqHHIS8G4h0D2g0YiZIIIoJxxKbGqocLbqsmaRz7st6xh/sOpDuPYzYLD
+	NZ+wpEgqVkxN7YLRGUebo7ElEjaoZa41tTsMvGps7LCNT9F/4xid9yJd6E2Lrww4
+	VclwQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=invisiblethingslab.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1798825609; d=invisiblethingslab.com;
+	mf=PHZhbEBpbnZpc2libGV0aGluZ3NsYWIuY29tPg==;
+	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:JGc0sGho3Lj6mzM9932EZr6bksGtGWvqrMZ/hmFPRBTY5Vk
+	EcFaK3tmCft7uVfRMg4/arFQ1u0efmZ7qKJD9tyH2hWzVesyfBEg2uVYzxh5vXDh
+	pXyxm0xUSRZR5FZs6DsqRlqWyGgAan5AO8jgdSHwSr3zTcPsoJA2WC/8pp1qrLJV
+	BgwlJhYJB/fbVex4nSDGFChKulbA1Yo/eJTdjc+D3CnizwzIgTGAw+R3YPs1rMPh
+	qoo801E/Cbi2l/6Gw6vRurIDagJnLWUHVl7VBgYOr6zYHP09UfnFk28VjDgi+88I
+	WRZtWZiJOTSxli3x4Hg9hpvT55brmRWQcaAbbjg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=11;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:B+CxTxPVKU32fHqPGQAqmLt7bS+VfcY1Yd19VG5JINg=:n9v08r6A/gYcOhTeg+49nqaolGFOJnK34XmaoZNekD0=;
+X-ME-Sender: <xms:iOY3a2i3M0R_HraRHfFZtCiT-NFTp21gsNqMZhEw_SGt2Y8aqOlDWg>
+    <xme:iOY3azvTVtJ7vUz7KvnaHh7dVn7c6IDFYHHpeByD0EN_VU25Hbk03adq9bQIPvez6
+    -zh5XXYiPZ5pY9JJeePX2St5FAlJjWtRinS6Zw9E02DBlt3dctQYw>
+X-ME-Received: <xmr:iOY3ax_VEO_Erpkf7HXmhZCh9Ar4C3_XOXHV39cRCETVsCrJxyWY1-j0Ox5jhC573iimKnMotQKstSceBbqu9DOFkhNmZg>
+X-ME-Proxy-Cause: dmFkZTGD24/jYJ3DGBRGSJTwaMbk+uoSjabn+F/OZxaTFQtIqvu/UOxLC2mKFJwRSR1WB7
+    kJ83bTBsKJ1u1xjtWzehKrQ/DKxZoHxG9ccBXqSWM6B9/BJ+6brylDUO7xIY6ASCQ7PLrw
+    9zib6egeUNf43xMlUo8IQGYHpAZlEJi4XfUWNp9Iqnr3te+H6zZakOWoWOtuYgaE+riNbM
+    SqYW3Wl8dwDEAAVx7dEQwW5Y6/16YVsWBIDThP9aoJ3XpmRXXCUljZduLx2gBcuQrKvxhl
+    l0BrdcQQjZDvpMKR155I/r5/m3hzYp7BBu+sLiXuWOdrjj+Qciiy0o69d1mQTzGZtWuib3
+    WPIVpbB8joTbDhZHLc4zdofXWmDN3ZmYERePKA0ptQgei7LnNUJCUgfUUv5IJ5vPPhPXYW
+    4Z0tb3W8UCduzHSqKK12Az4cp7jg1/M+kHSzzYIKVNsH9zdw9dNKFBFhk6+y4x8hihwZDa
+    QXu/eTT9NZSGTqNoi1FaFvSwd32ZJbieWVK88io8OFcrONl4L3fJrTO8ejNc1go39XK6SY
+    qt1UbEDbWJATflAs4adOZrroJeCnElnyW+Fxo6RDWCGKpMh2riy294oQzth2mlgNkgKZd5
+    tqSX/8dnWDcbVPqR3cmdcKFB5mD+ZEU2hQdqtpIOR9lnUq2beCh87CtbCimg
+X-ME-Proxy: <xmx:iOY3a5aL_uEVVTg9Q-awHKxXRX5ShUSXgO9i-4vFGKTqBf7fgJW98w>
+    <xmx:iOY3a3qAiXT46O2DsRzNUEZ6cNk9pFu51tfGeJZxV60ZeHl206qFsA>
+    <xmx:iOY3a22X8ZQ-b3zB-D1uvQrMSK6ZUMWSmgtc9tklYrzxNm5CiO59kw>
+    <xmx:iOY3a3nvz7a3CDwP9c7U7LYtfjtBpG8ogdGAAFDlOSsvIAL-T_eejg>
+    <xmx:ieY3a2oqOm6iKvXdm10NRLFRdE25o2XoNak7VlVgtEnmGJplNJuFZwlK>
+Feedback-ID: i001e48d0:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
+ 1 Jan 2027 12:46:45 -0500 (EST)
+From: Val Packett <val@invisiblethingslab.com>
+To: 
+Cc: Val Packett <val@invisiblethingslab.com>,
+	=?UTF-8?q?Marek=20Marczykowski-G=C3=B3recki?= <marmarek@invisiblethingslab.com>,
+	Juergen Gross <jgross@suse.com>,
+	Stefano Stabellini <sstabellini@kernel.org>,
+	Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>,
+	Boris Ostrovsky <boris.ostrovsky@oracle.com>,
+	Viresh Kumar <viresh.kumar@linaro.org>,
+	Oleksandr Andrushchenko <oleksandr_andrushchenko@epam.com>,
+	Jiqian Chen <Jiqian.Chen@amd.com>,
+	Huang Rui <ray.huang@amd.com>,
+	xen-devel@lists.xenproject.org,
+	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v3] iio: adc: ad4030: do not divide by a zero-rounded PGA gain
-Date: Fri,  1 Jan 2027 17:12:45 +0000
-Message-ID: <20270101171245.1083542-1-vineet789thakran@gmail.com>
-X-Mailer: git-send-email 2.43.0
+Subject: [PATCH 1/5] xen/grant-table: fix tail run pointer off-by-one
+Date: Fri,  1 Jan 2027 14:45:48 -0300
+Message-ID: <20270101174635.42972-2-val@invisiblethingslab.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20270101174635.42972-1-val@invisiblethingslab.com>
+References: <20270101174635.42972-1-val@invisiblethingslab.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,69 +138,49 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ad4030_set_pga() turns the requested gain into a fixed-point divisor
-and divides the reference voltage by it:
+gnttab_size points one slot too far, so seq_count undercounts by one
+and the first new ref is skipped over and wasted. Use last_free instead.
 
-	tmp = DIV_ROUND_CLOSEST_ULL(gain_nano << mag_bits, NANO);
-	gain_nano = DIV_ROUND_CLOSEST(st->vref_uv, tmp);
-
-The only range check is in_range(gain_nano, 1,
-ADAQ4616_PGA_GAIN_MAX_NANO), which lets very small gains through.
-mag_bits is 15 or 23. With mag_bits = 15 a gain_nano of 1 gives tmp =
-DIV_ROUND_CLOSEST_ULL(32768, NANO) = 0, and the division is by zero.
-Architectures that trap an integer division by zero, x86 for one, oops
-on a sysfs write. arm64 silently returns 0.
-
-Return -EINVAL if the divisor rounds to 0.
-
-Fixes: 185f7b6cee61 ("iio: adc: ad4030: Add support for ADAQ4216 and ADAQ4224")
+Fixes: 02a9e681a3f7 ("xen/grants: support allocating consecutive grants")
 Cc: stable@vger.kernel.org
-Signed-off-by: Vineet Thakran <vineet789thakran@gmail.com>
+Signed-off-by: Val Packett <val@invisiblethingslab.com>
 ---
+ drivers/xen/grant-table.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-Notes:
-    Changes in v3:
-     - Use a mag_bits value that the driver really has in the example (Jonathan,
-       sashiko).
-     - Sent alone, as the ad7768-1 patch of v2 has been applied.
-    
-    Changes in v2 (Andy, Jonathan):
-     - Split the ad7768-1 and ad4030 changes into one patch per driver.
-     - Add Fixes: and Cc: stable.
-    
-    v2: https://lore.kernel.org/r/20261221094625.69396-1-vineet789thakran@gmail.com
-    v1: https://lore.kernel.org/r/20261219181335.348114-1-vineet789thakran@gmail.com
-    
-    No hardware is available for the ad7768-1 / ad4030 ADAQ parts and there is no
-    SPI slave emulation rig for them, so this is a code reading fix with no
-    kernel-level reproduction. The arithmetic was checked in a small userspace
-    program: built with -fsanitize=undefined, it reports "division by zero" for
-    gain_nano = 1 with mag_bits = 15 and 23.
-    Compile-tested (no new warnings) with the driver and its dependencies
-    enabled; checkpatch --strict is clean.
-    
-    In ad4030, gain_nano = 1 passes the in_range() check and gives tmp = 0 with
-    both mag_bits = 15 and mag_bits = 23.
-
- drivers/iio/adc/ad4030.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/drivers/iio/adc/ad4030.c b/drivers/iio/adc/ad4030.c
-index d619501290831..7847d6e278b09 100644
---- a/drivers/iio/adc/ad4030.c
-+++ b/drivers/iio/adc/ad4030.c
-@@ -504,6 +504,9 @@ static int ad4030_set_pga(struct iio_dev *indio_dev, int gain_int, int gain_frac
- 		return -EINVAL;
+diff --git a/drivers/xen/grant-table.c b/drivers/xen/grant-table.c
+index fc18fe4cf7a3..ea950a46ea0d 100644
+--- a/drivers/xen/grant-table.c
++++ b/drivers/xen/grant-table.c
+@@ -286,7 +286,10 @@ static int get_free_entries_seq(unsigned int count)
+ 		ret = get_free_seq(count);
+ 		if (ret >= 0)
+ 			goto out;
+-		ret = gnttab_expand(count - get_seq_entry_count());
++		if (gnttab_last_free == gnttab_size - 1)
++			ret = gnttab_expand(count - get_seq_entry_count());
++		else
++			ret = gnttab_expand(count);
+ 		if (ret < 0)
+ 			goto out;
+ 	}
+@@ -756,6 +759,7 @@ static int grow_gnttab_list(unsigned int more_frames)
+ 	unsigned int new_nr_grant_frames, extra_entries, i;
+ 	unsigned int nr_glist_frames, new_nr_glist_frames;
+ 	unsigned int grefs_per_frame;
++	grant_ref_t last_free = gnttab_last_free;
  
- 	tmp = DIV_ROUND_CLOSEST_ULL(gain_nano << mag_bits, NANO);
-+	if (!tmp)
-+		return -EINVAL;
-+
- 	gain_nano = DIV_ROUND_CLOSEST(st->vref_uv, tmp);
- 	st->pga_index = find_closest(gain_nano, adaq4216_hw_gains_vpv,
- 				     ARRAY_SIZE(adaq4216_hw_gains_vpv));
-
-base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+ 	grefs_per_frame = gnttab_interface->grefs_per_grant_frame;
+ 
+@@ -773,7 +777,7 @@ static int grow_gnttab_list(unsigned int more_frames)
+ 	gnttab_set_free(gnttab_size, extra_entries);
+ 
+ 	if (!gnttab_free_tail_ptr)
+-		gnttab_free_tail_ptr = __gnttab_entry(gnttab_size);
++		gnttab_free_tail_ptr = __gnttab_entry(last_free);
+ 
+ 	nr_grant_frames = new_nr_grant_frames;
+ 	gnttab_size += extra_entries;
 -- 
-2.43.0
+2.56.1
 
