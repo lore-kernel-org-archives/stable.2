@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798833902;
-	b=UHvXDbHJP87qEjN3lpGYYtQO0fTpwmbLt3gaoFkHGWnwiD1HabRvSs7g3qoZfXwE13tg
-	 Yw+Xl0h1n8E0lgNCA/t+Gdm3p6uMxopEagGTTOvpCOz/oP7M+s9b1eseiizwuhf6a0sMt
-	 fzpi3ZvjFWWAeMFd7Ut1szKwpx3/+2PqZhoR/vtWaL+R+/4P39USM+lJcM+GbdgCpZDgS
-	 lHrbLpqGtEchgwrIQFZRjwEdFS0tektP8QG2sA2zyu++r2ZbRypFnKQig6/bgQJUI/zk2
-	 HJUL38QY29UUvuaIP5IXrW4mVtoZfkaOab+FfVDcCJlaQTLD34zuPwstW3pezv+FrqA==
+	t=1798833904;
+	b=DxN+LNPvBugNrGnBR3eHEBQ4/g90ozdFywkibNXloIpXXY5HWbwSbAYE79CrCpGlNoRr
+	 kZPcDjMr6fES9yQhoDwWcttl5ORkijcEJcXMLZk/i7wXnkhcpCPL/1cNOqObRbSKZSb2C
+	 7hTRjSxWZdlXm4HLzwQcR93lN0G0ZTVy0JhqZghSv/sGXvUYLA7x35B1+goqDDubt9K15
+	 PeF4iWQve0sQt6Q0Jo9FR1mlTj6l1UOMIK8LfRK/oWet6TTLpTqO2XGL+4NMd8qbYy4yQ
+	 QKJpPI8Xvryh3FswZWquQ1UpAsi20LXnOyAYtVVKEgpSK6ruhOGUn8dH7F003G4Xqag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798833902;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798833904;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=E+mWafkwjpPQTeWi/wBkHhc0b94R0oc2Xzecv0QyRnA=;
-	b=d38ZTSgUn8SrrgvVfcQlGYZDACi8823ZkHEWa46stEGtSG9tbswduhlK7B6AH8ZP0/l2
-	 o1XKhA+WeXbo0xqlp32AJz+2fb9EMseIBh6UWVINP/v9CQ6su3zooBS7VS9khtYAq3Ops
-	 0knsFY6owAFDyknXJEO22CJzTP4ITISzi3lB3yEci/02zzkqyNkfufgoouG63MQ0YB/+Y
-	 9k/fjd2zAudQAOnTF4N5ZLY7rcI1vd1GaGiTH5QiL9QZvrE0Pm45sUxVYc0+HxOfB4Knm
-	 l8aYlA36DqeUjShl+Y77M9IZYTU8gUHvlUBegnCsDv5ZioS2M0KRnaVRO2b5gmDNQ8w==
+	bh=ZPegQ5qgQer2p5su9CIc8baLtIIB5AptOSJynbdGuOI=;
+	b=ScfnpMEDq3ySDWj8qrQeF7OChCM1Cq1PwuhQwQBXYHc+UVxjGaiEOCXLT5LdQUVg9O9R
+	 4HlvzZGl6QtZMEIJ1RIWqS+xrNAyLNe4iUyRdQ2T0bVh8Pb7TWGqqXA3WYneh+Ar/XqyG
+	 lM1aA+kcroW2U5nSBXP98J2LAX1LutiDFrVN72BS9nDjInwmGYtmMdX3tMWghxahss8KV
+	 itQ5gtx1r8X/PNFA1VUTG/QO6JTrNge6p0iu+EfR/sY6wx/FiR3ytCCucxewU8R6Qs8Ki
+	 /fbSaeD80OkhaQeMS0DylEkNYkN5H9AMsOouz2M1+StVqRGp6KHRYa6L40KHxYIV3ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=L+QGdmSy;
-	arc=none smtp.remote-ip=209.85.167.182
-Received: from mail-oi1-f182.google.com (mail-oi1-f182.google.com [209.85.167.182])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=LWkmOnzN;
+	arc=none smtp.remote-ip=209.85.210.42
+Received: from mail-ot1-f42.google.com (mail-ot1-f42.google.com [209.85.210.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FAE4606A683
-	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 20:05:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FAE4606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46898606A683
+	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 20:05:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46898606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=L+QGdmSy
-Received: by mail-oi1-f182.google.com with SMTP id 5614622812f47-53dbe9b8d6eso6314365b6e.1
-        for <stable@vger.kernel.org>; Fri, 01 Jan 2027 12:05:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=LWkmOnzN
+Received: by mail-ot1-f42.google.com with SMTP id 46e09a7af769-86672d0af34so3734419a34.3
+        for <stable@vger.kernel.org>; Fri, 01 Jan 2027 12:05:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1798833901; x=1799438701; darn=vger.kernel.org;
+        d=kernel.dk; s=google; t=1798833903; x=1799438703; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=E+mWafkwjpPQTeWi/wBkHhc0b94R0oc2Xzecv0QyRnA=;
-        b=L+QGdmSyXpK+WBS+ze1DcA7W21QZResONeFR/TfaUF92Gsmbkv8WSGjNtkCbPkik8+
-         539VLcyRP5oONrnQU9IeK3fJhWIsIfvcKirpZ8G970jE1MBpiB+/Y+LnrsACS+p1xjXF
-         YtqbRC+rzQSughgrAVWkkMYgpgMSMTjh+97JdJTnZN9KJZG7ApVUGDIO15VAO4NvrjfX
-         jpT2F/OkAR6Se/o0gq3+kBGMbNZjUfuoIb+uCzuPPvkL3pc+czfKoHz4y8+gi6bK/5Np
-         qrqjPePU83V2Dwj/OVFsi8SyucAg/DspudMGbY6rIGfRoEeGRXz01ChzBlJTaZowBjt8
-         bDdA==
+        bh=ZPegQ5qgQer2p5su9CIc8baLtIIB5AptOSJynbdGuOI=;
+        b=LWkmOnzNgAFLPqn8NNN5RfumvPnGm1yYffgxAZUoiOxaGGmaO/wZkyW+j0eY7L8gBl
+         CVhv2fHitdYCpwULP5AQb3cnY/GspR2aCUlhxefaOQpsSmhGV1YxM3sNa47SXirhGf8x
+         80uzgR+g3XrfMrqcPDaSRM7GmmLv+WTZ5s72FNCzxv1iwy9KesaaNJEGXN7JZXAN7eqa
+         bm4w6y+bEKzSGjyygPMdPoMpZPOGnqB4QjMVl6rIt7FDxIeZKfrpZ3Bqw56VfltCYaHc
+         C4MNqhs2J5NFctf7IKIseMvXvaJHnATb1nq08NS4KWmgaraGPr8U/Zof/x8XQwDB0vCJ
+         +KFQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798833901; x=1799438701;
+        d=1e100.net; s=20260707; t=1798833903; x=1799438703;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=E+mWafkwjpPQTeWi/wBkHhc0b94R0oc2Xzecv0QyRnA=;
-        b=yZY9+0k2toG4cxgw2ZStrRmrWmiF1DXfizQspTv/2+LZHImpGcZHPFNtNZddQUps+C
-         C4qXamBtXVobq0dm8QpsDiRBbafEzdSXHeIQ1zUM5dqxSa/qAr9ALMJ+BIDcabq8u3uq
-         EJzxAUUthvxtwEWX6qAYjbkpQVJ+pT3MXVbdEoiEaU3HBJiuYeP+OOuf3cjuAw1PPqaQ
-         6c9SR+DdYPhgXOClFzYMqAQigUs7vxuRFBBTSoLG+J+mxMpT6b8obC3+CJ6Qok1y5iyD
-         fpfrS0CGopEeCEwPJ9qMRphUwUiHZsN1XoIRsOGPc6cIfxe4bEPufm6Twc3hyhPU8nMX
-         hstA==
-X-Gm-Message-State: AB4q+uFfJ3R1Wl4KePvtxezZ0p0HRIrFLvKYdMe4mD7twnqW+jOnbcN/
-	x5dt++93KacGJnlNf8sy6ALGQytVUWu/niQY4FlQDOOqIODgtgiIjfMfUxKttoMpor7MRNRsIaH
-	rkPf6Ni0=
-X-Gm-Gg: AZFdTZfg14/Tf7F7fF72j0dsFHZxXvGzMCUj5hZJIN4JpSkfji/g0Tsc1hxAcP9cAlz
-	CcDIK/TnLCJuhCDkpKzdYOvuFa2mEmXv5gltCRDeGVR7mRW0qdpQ1JgxGLwXyO17UpdDYiRZgtY
-	skH9OmX/dtmVQbX2nIaLFiStbT/1oGaO24f+tatbeqbAjYEksTQFWZSDR02PmeBEgkcm2gndGcO
-	48QLhBFFt7NF/vA4e0VXDZfyj0lklewpliZ13HiBvhmjo2Fqwf3xrSOZB5iPRrzTfT0xeYPB+cF
-	bdY2JbX+ni/VAU3r0fke7YSIKvKa00UTFQMBe6FoK6GCDzyehbMZnWRMK4fkyUJd42H/AElXQWJ
-	7NoBKetq5rZ7Wx3hLyzKQGqGX3LFDHpJ3xYN8QysMiwjotANZmQ3mwgY/fD/xj3LLt533T7IfEV
-	vucZw0JlZxJ46zUxCfMBjzojD4BbaUufGhEAxWZyb+1MxCpcOELsdwhcIxJ2ppM0fesnyrJ/d1U
-	pojqgjgW1uKyprG+VE8A/IWZTFkETc3BaqiS2S0BjvS+NwskbBJyAmBOoTihZx/OW1wlqPv8AJy
-	9iH/VMPuq2F/Jbo2PkBKmgn8J/dd57QG9gMidPEoS5KYA5/+XXONHmc+SrBJ79G8aIW1yu3RqF4
-	4iydJNyb6l/nts79LeYIw8KGqypdMMmpKhyqtveZEOAIJFduSTiBncD2AuA==
-X-Received: by 2002:a05:6808:640e:b0:564:3fe1:2f9a with SMTP id 5614622812f47-589a2d37fd5mr19791860b6e.17.1798833901362;
-        Fri, 01 Jan 2027 12:05:01 -0800 (PST)
+        bh=ZPegQ5qgQer2p5su9CIc8baLtIIB5AptOSJynbdGuOI=;
+        b=Maj9BY/QovpvmlCw557jYh6mIylJt8Loc17DADKZ6AQOiGEEEiyFnbOevERjKx+a0E
+         /+mxQE3Ty0LnseJjdUPb8YuWBjMiU2cQB0Z5LPOJBtOkkpuQzvK2OEQuYwF+KxHeXWQ/
+         /enhweYo20akN9gdqLLhmkeFMzvay/OkkZYXdkVdRRyO3Jh2tjuOtoYPPhDpx9dPqQpw
+         FEEoG9i6/WHRjCV6h/oR1vb3UVBALolR4qq+NPmXpDd4ILvP/gCtOnsN+bk3d7QdsfLr
+         f2J23HeoNdnudGV/Vu90Ka1rTJYj21uQ9oUg2HGvT/YBhgu+baBnwj73Syo/5tYHv8ir
+         52pg==
+X-Gm-Message-State: AB4q+uEtaS5IPk72Ff3l09ZuEff20LvQBVAs7xm/7EFrZEmATTPlLRNb
+	GcO2LTrR9XV1WTTbA7iE1EQMh5TtazTeLg3J2TEpOFza0wVeIHtDKHNsYA5dm3jgTx+1DGEQZBs
+	R1GMi5Ic=
+X-Gm-Gg: AZFdTZcejUghmy64T3CcLNeoqNcK+Ul4nigD4WIRIFYvacIZ89ll+xVuwKXVDmOci/X
+	eIreGIpas15wos0NFTt5bIUx3ORWgSqwKjPpfN+B8Vz6cNlhuJM0XybS0Nyxaxo5soTELlvaWFB
+	bljgJ4yVLeew884fFaMHK9U2Hwzt+z9ESRn5WgImdXPexcJ33dc0o8OraMN66BiQL2urJ5sPQwb
+	it2WEPrsmlJM2JMpIP974LOdgRD8dLxxFv/XDnR9m0wcvkVwAyzaBr9VB45jIThwFRxajCF7JKa
+	mtaTUtNNH4f+yV54R1gOX426X68Sm324C5xirf0Vomfimcq4+wdQ0ASWVmKtpIwxc2rricFEqBg
+	rN++E/c0oBLtTa0r/ZdqgbuiFEsqd2MAjA3YuoA/cE/p/OxvDhqAEkE4iYvhzf5seSnLTuzI66K
+	zNTTU7iW/PFderXsRvQPT9+odavcd+3BtrMyplCPpywAGEc8jRJeCN/0S3vW/bholUGZnG4PABa
+	oxWJMCJFsL+KFBrBSEGHYsckKR0401uzxjZsOfDkAac2rmFXHrEfD7rizqHTe+90ZjIlP5w3cXI
+	z1cipDYoYbYJPw3zsjTOo8smAu4/lQA8XFJKeo4BeElABoVZ69duS1UZycI2HYjlA6b2fZoFB8I
+	zsqvCm+FI8GiH2vtO3s8UF1jROazhgTOs2fKlH3AKenn3i/1RI8YTHjac6A==
+X-Received: by 2002:a05:6808:1905:b0:4d6:90f3:74b2 with SMTP id 5614622812f47-5899e1b9d54mr24851770b6e.50.1798833903333;
+        Fri, 01 Jan 2027 12:05:03 -0800 (PST)
 Received: from r7625 ([96.43.243.2])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-58942ed8d15sm24216699b6e.10.2027.01.01.12.04.59
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-58942ed8d15sm24216699b6e.10.2027.01.01.12.05.01
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 12:05:00 -0800 (PST)
+        Fri, 01 Jan 2027 12:05:02 -0800 (PST)
 From: Jens Axboe <axboe@kernel.dk>
 To: stable@vger.kernel.org
 Cc: io-uring@vger.kernel.org,
 	gregkh@linuxfoundation.org
-Subject: [PATCH 7.4.y 07/21] io_uring/poll: don't claim a wakeup without getting ownership
-Date: Fri,  1 Jan 2027 20:04:32 +0000
-Message-ID: <20270101200446.2885154-8-axboe@kernel.dk>
+Subject: [PATCH 7.4.y 08/21] io_uring: defer request file release for task completions
+Date: Fri,  1 Jan 2027 20:04:33 +0000
+Message-ID: <20270101200446.2885154-9-axboe@kernel.dk>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20270101200446.2885154-1-axboe@kernel.dk>
 References: <20270101200446.2885154-1-axboe@kernel.dk>
@@ -100,58 +100,61 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Kavish Sathia <kavishwer2301@gmail.com>
+From: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
 
-Commit 956777df0039358d52c33697e426effef25dd127 upstream.
+Commit d8d90e5c1d36b6f92921781642adf3e9986d152a upstream.
 
-io_poll_wake() returns 1 even if it didn't get ownership of the request.
-That tells the wait queue that an exclusive waiter was woken, so it
-doesn't wake another one. But the owner may be about to end the request
-without handling the event, and then the wakeup is lost.
+__io_submit_flush_completions() holds ctx->uring_lock and calls
+io_req_put_file(req, true), which can invoke __fput_sync() and block in
+a file's ->release while still holding uring_lock.  For FUSE with
+writeback cache, fuse_release() waits for writeback and the FUSE daemon
+needs uring_lock to process the ring, creating an ABBA deadlock.
 
-With two accepts on one socket, this happens if a client connects after
-one is cancelled, but before the task work for the cancel has run. It
-also happens if a multishot accept ends with -EMFILE while a second
-client connects. The other accept is never woken, even though a
-connection is waiting.
+Keep the synchronous release for SQPOLL, where deferred task work would
+delay the release until after the completion is visible to userspace.
+For task submitters use deferred fput in the completion flush paths so
+->release runs after uring_lock is dropped.
 
-Return 0 if we didn't get ownership, so that the next waiter is woken.
+Fixes: aa001b5a2660 ("io_uring: put request files before posting the completions")
 
-A busy multishot accept can now cause one extra waiter to be woken. If
-that one finds no connection it re-arms, which counts towards
-APOLL_MAX_RETRY.
-
-This doesn't fix the case where a request gets ownership from a wakeup,
-and is then cancelled before the task work for that wakeup has run. The
-wakeup is still lost there.
-
-Cc: stable@vger.kernel.org
-Fixes: aa43477b0402 ("io_uring: poll rework")
-Reported-by: Syed Ali (GitHub: xuckless)
-Link: https://github.com/axboe/liburing/issues/1704
-Assisted-by: LLM
-Signed-off-by: Kavish Sathia <kavishwer2301@gmail.com>
-Link: https://patch.msgid.link/20261219122836.62140-1-kavishwer2301@gmail.com
+Signed-off-by: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
+Link: https://patch.msgid.link/179807563564.84257.4255806979003968176@mail.gmail.com
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+[axboe: 7.4 doesn't have the single-pass flush for a lockless CQ, so
+there's only the one put to change]
 ---
- io_uring/poll.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ io_uring/io_uring.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/io_uring/poll.c b/io_uring/poll.c
-index 84a103e8dada..829c95ccf714 100644
---- a/io_uring/poll.c
-+++ b/io_uring/poll.c
-@@ -453,8 +453,9 @@ static int io_poll_wake(struct wait_queue_entry *wait, unsigned mode, int sync,
- 				req->flags &= ~REQ_F_SINGLE_POLL;
- 		}
- 		__io_poll_execute(req, mask, IOU_F_TWQ_IN_WAKE);
-+		return 1;
- 	}
--	return 1;
-+	return 0;
- }
+diff --git a/io_uring/io_uring.c b/io_uring/io_uring.c
+index e14b69e09d65..9122e4d1c82d 100644
+--- a/io_uring/io_uring.c
++++ b/io_uring/io_uring.c
+@@ -1251,10 +1251,13 @@ void __io_submit_flush_completions(struct io_ring_ctx *ctx)
+ 	struct io_submit_state *state = &ctx->submit_state;
+ 	struct io_wq_work_node *node;
+ 	bool drain_done = false;
++	bool sync_fput = !!(ctx->flags & IORING_SETUP_SQPOLL);
  
- /* fails only when polling is already completing by the first entry */
+ 	/*
+-	 * Drop the files before the CQEs are posted, so they're released by
+-	 * the time the completions are visible. Not for requests that are
++	 * Drop the files before the CQEs are posted.  SQPOLL needs the
++	 * release done before the completion becomes visible, but for task
++	 * submitters defer it so a blocking ->release (e.g. FUSE writeback)
++	 * runs after uring_lock is dropped.  Not for requests that are
+ 	 * requeued or still referenced, those aren't freed below.
+ 	 */
+ 	__wq_list_for_each(node, &state->compl_reqs) {
+@@ -1262,7 +1265,7 @@ void __io_submit_flush_completions(struct io_ring_ctx *ctx)
+ 					    comp_list);
+ 
+ 		if (!io_req_shared(req))
+-			io_req_put_file(req, true);
++			io_req_put_file(req, sync_fput);
+ 	}
+ 
+ 	__io_cq_lock(ctx);
 -- 
 2.55.0
 
