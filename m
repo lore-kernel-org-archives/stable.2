@@ -1,78 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798816366;
-	b=kKpyN3A56n0S99QJPEdN7UIh7ZYuID3DJUTmRR2gKc0LPOYbOVcrteWzrQFj99qkiMW+
-	 kARBnwawAajEEBUw+h81J19fNbBeEf9GEEHS8z3aa9NZWiTIi8xfmmHPNyu9r4AkTV5xW
-	 gyXnPJI3suyJyv1f/rvyz90txZE/IlM5d2ySUtPoxTa6y1K6Fdi5uQaSrbAAxikRtvpL0
-	 JLzE4PnFgB6t45G0QGGvCM3Clg6bULCxyqvJgm7pGoIMaJHBliZfiyfI6NkGYt9X5PY8E
-	 AgfaTAhOFE8pn2jDiAJ/FUdnTmH+e+qZnugMIGAxJcn+37SbhmpK16+3huRIIC3Uaaw==
+	t=1798817067;
+	b=xLzTISREYEZxlcYTMVbuLnDhXgLb1NlPSG9r6XWd2KAxsSUJ/cHq9Ka5iQ68rI2Gip4g
+	 dnRRoE4aXEv9SGfLparBUES+ap6hNVVGG0qvjDdZqLtbj4G9I5I9DVoNdIaJGzUDFhpoJ
+	 C9TmyHyWlr5H6SZbbfcbNvyJbJivY2gSubhnLr4mncwh1YTHR9n7h41mk9ELAZHbbtGBp
+	 G48gxV86NW9NUrzbmrp09dEQawmxb446wNdZEhCv5IuBwkxhZ4dE+UehHislMzvrKLcBJ
+	 fRW7BpMgM9NOQJ3NwB+Huv2b11dN1RuocP3RsPjZCdZpuN91EbL+XiONymuK/Lv9KaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798816366;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
-	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=GLjq0aPjKSKtDcua/vwegpxZM//5LXVPCDEVPZ2v5Zs=;
-	b=IxNRl99qTH3ZOLy3C1Sx8PJzbHiVnRIbynsIlSV6vvEim6IKjP2Xn7ZUwOoDzJ2q/9vO
-	 dA3X5vDFDdxW9Up9LtUsQf1sw8DJMOc/29+bz9bnLTB9vpWMvekbMsiryz19w8AV89+1X
-	 D3E6XLXY/eZmAYqqmfMfsMQhjXcZx7p3T1dFqktIzhKI6Ow1lze2DtwxvHiM6hR7pRGlU
-	 GU8dr97MbpQXVhxkEgtQN1C/sGkSSxx5a0nZe5CcIVaCJfQN1Yo1KY5oGUB/A1NC9c6yM
-	 pwxxlX9sc8B75KtbyJ1PoE7kMc5kqihq52uBPjh6jVtVihCSigPgKyBvKHdnVLZtaOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798817067;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=TphpzgXxJ0HPiIuhErFoskV7tHY8TY/ke8jX5ub+F+I=;
+	b=xPKXVpIBMB/pqawbU58UjHOIu2eHtXzb+7H4XrQtPR7tJplIbXAHaNO9dj0TaNW7r39T
+	 cSScbdg8QaSBKo8777MlC7bC+SHcg5887mhob6LiHR7Vc09bAdlMEO2nnHqeE7UfnKyL6
+	 OZIz1Mmm3qv0CLSwJXPfkRqquT/Qd+xrC0r0nsY0bgzdzYquGlM3jzbOmL9Z8ZNe6iVwV
+	 DQvG1fJt/mEbjN0ni2TmtIE/8ja8AY9rjtFg5AZbBXHCL+a2DEl6GAS2c3hsmZs5063vT
+	 fw7NUL8ahRF2+GXjfPfKvp/TYaK96QEyveE2xvLY8GxUsI0qAcnC5u2NS75V8aFOfuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=joshuagrisham.com;
+	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.160.174
-Received: from mail-qt1-f174.google.com (mail-qt1-f174.google.com [209.85.160.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Oy+Wv2IV;
+	arc=none smtp.remote-ip=209.85.210.174
+Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F64E606A31F
-	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 15:12:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F64E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=joshuagrisham.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2C2D606A688
+	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 15:24:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2C2D606A688
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-qt1-f174.google.com with SMTP id d75a77b69052e-56225046fb7so48363721cf.3
-        for <stable@vger.kernel.org>; Fri, 01 Jan 2027 07:12:46 -0800 (PST)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Oy+Wv2IV
+Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8f156ce1844so4954528b3a.1
+        for <stable@vger.kernel.org>; Fri, 01 Jan 2027 07:24:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798817066; x=1799421866; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=TphpzgXxJ0HPiIuhErFoskV7tHY8TY/ke8jX5ub+F+I=;
+        b=Oy+Wv2IVs0QRSwtNK58CSFbN069giN8d45GRGBfgoYH1nncQlybgO1sRsmVkCxq5dI
+         jps66R1GFxoOZRWsmcikJ/kgkXHQQDUzvnnH3b+2h3Vcke59vzeOz2r+09rOr/9yyoKh
+         K1VRGhGAKYSME6i+CNc4xkS7lv/b7PspGOhaeS9pvu/wACrzjhzriU3Ot2OvcCYIHOjU
+         L4INHZDDNnwMg49H08m1Qp/U2wmZ01c40azrEQv8K87RuzRdb+r+GOh3f6oMV5CmdHju
+         hYaN/FFZ95mdcWTxTrLo8XTMEVL5y6djFWHAOnkn+jJK/Sd01rzSYI5ZEIsgb1tdjcNE
+         HBfQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798816365; x=1799421165;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=GLjq0aPjKSKtDcua/vwegpxZM//5LXVPCDEVPZ2v5Zs=;
-        b=AiRFUVn97yIxF5mpF1I4HeI2tAcfarS3Xbgv/yExW1VQHgJxwaihFSwrCkGzJ1qS/n
-         GQ2/zYduIdsUQF27TNnfs0VC9/hHxwO4NuUguDlBNyDzMExcvkYQwKi2r+NQZLYQWYFN
-         VecivcQb1f4uyD5qherTvfEA3oBUYhSPMEdU6nqlzLTx0zUawRFmENC1PCX7tCsQl8+h
-         /xiZNIDmpnKPd+wBDhKChbOFIMaEODoTuxToklkH+cWGScuQ74cYFYeZOk4GVClcxmHb
-         aaqIF5rOzY8iLr4MsmY6g8voYa0L6j8Ly5CQ/Wm37NV97swxUvoCYwOtlsd4QRjzdnBF
-         6XGQ==
-X-Forwarded-Encrypted: i=1; AL+hErGEic7YJUeW6NNVNW2q1S11qV8Pla61B3LeYwkCJMxY3ZHN0C3UjcjDRFV/vfnC3yFDY9JP5bQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFA0G4xrNrlKdRtZrXlLGT5g2Xb5/37TSEzuF3BZ7o8jT/XHqWD
-	EEYeluQVHf+szNf8ub/pGkprWPSGZjk+O7Ogt0a20S2hWUcLzb263yUiOCau71ov3Zo=
-X-Gm-Gg: AZFdTZewPX69ANNX9GORr9pU1GybwGyCF62GWTKOeS+GvNzJU3OBXAZ2xtVQ2/GRV4I
-	/AhDiC4nKijPUY6vYkaPqokWizALEkxJbu6iuo6SXZGQDAzM/0lGGBN/CcUKo2DlNFO9zmqre3G
-	t54ezf2cS7ytQLXxNaye2/fnZHObT5q6ADvXcvl3RsAfmhLL6BagE5gcBJmVO6FN9yKgelo+QMO
-	VZZoZyfdjca9TJOFCYlZL3fuq2DvdZgsthpM4+OzXAHNlSFVJPqtLJ8UgSOppZYKIr7nsKAh+yk
-	E+XovKv+f1MRQDVrXO2KTFpYb/A7oW3iiqw0JV1OK9j2Rzrhs1+dtmf3C1xYKs2z/4wkSCEtJB1
-	xLg3NvtIwvG3yvlTO4x9e8oMAxFcR3dVcOfrA5D0+/Ex9q+YTEw9fJC/ZSn32onSdMfK4e8W8CV
-	YD6tQwckQ358a894HgbhJBKWifU16wJ+mzev77YXKCSWpbkhxqlNsBQaKspE0wlO/hn1Ee3SBkn
-	DjAX/08qNirXcERKzRRn/UzLNykjX3AZlHRr3pawJdtd7uoZPs8YtaXDohXKo2USeU1GU6V3T+6
-	Z6912aEK97vtCwV1wPoxKKrcdl9Uii12nb1CNNGWphfomyOo7km7p1Ok52hbw8f/5C8VCm+QjbO
-	yuC82oYTJ0xmjazhBwg==
-X-Received: by 2002:a05:622a:60b:b0:560:7ca0:f664 with SMTP id d75a77b69052e-5622cb3a6bemr343521371cf.18.1798816365380;
-        Fri, 01 Jan 2027 07:12:45 -0800 (PST)
-Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com. [209.85.160.171])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5621f45ad18sm177034021cf.1.2027.01.01.07.12.44
-        for <stable@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 01 Jan 2027 07:12:45 -0800 (PST)
-Received: by mail-qt1-f171.google.com with SMTP id d75a77b69052e-56081eabcefso77681901cf.0
-        for <stable@vger.kernel.org>; Fri, 01 Jan 2027 07:12:44 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHCke2z13tYLdaGBgq5TD8miHZSBz/e+EtHCg6P2Uv9WGOv7JWZEwlBq5nbxOduSWvXErk2rdo=@vger.kernel.org
-X-Received: by 2002:a05:622a:454:b0:560:7b86:1443 with SMTP id
- d75a77b69052e-5608f478790mr546500541cf.34.1798816364655; Fri, 01 Jan 2027
- 07:12:44 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798817066; x=1799421866;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=TphpzgXxJ0HPiIuhErFoskV7tHY8TY/ke8jX5ub+F+I=;
+        b=jCZ2+XtRUm6wuAYDgzHOzp+4mn8l8++Bs3R9d87xyqTMEoRm4lTRPtBEXbge95ptyy
+         KBCfDw7UApELQ3uq51QTJpkuiupTgiXc90XiCdGALMzr+rQ3AZZi2ESoR+p6gh9umxmU
+         o/JcBud+0Q5WkogjCY+NzPSLSllovPct4OtuTe/BC9V5lNLFJS8p2qP0w5SNnT4ygU4t
+         bMbLmLGtE42U/MPVOqYd+O5NBnoooROqcHsOM8G5FIlm5rPu9dj1wXooQ4ccyCIlG/RO
+         hVezVSEIbG8lGql/mkrQtfP1Nz2IdPNpofHYH6fzKlhBwhR5AI7+SHrHA6hQHzaBs0C5
+         96Ag==
+X-Forwarded-Encrypted: i=1; AL+hErF87u8iXmqHGIMSkSgfloIX6MD27T8REe6fEm/BG3pMOmNxkE3OPgk4o+fxN1n/kRxHgXAGKWI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHzjAPeoqXTbdPus8CcLaIGE9j3RMvMlJqBqGhEaO1sxK1XxBna
+	s5c1kSd7ng/YgzbmpUldIzF5ANcT17/UG7il5itY01SYS5ccMkHDhXA=
+X-Gm-Gg: AZFdTZdXok92M7BQXtDSF9FcHTDqJkE2pi4UkSObMAOBzTLcIDBr6k+G5HDryd5Na1j
+	cQa+SVIDKyI6j2HJPGkowFlHsHTxLdRh+VrWHbIzsDy/nAhV3FjSrGFgmTmY2ew8300dxKin151
+	uzxMh7mqI6VQPw7JCdrEvc7to3Rbf8nutOM5LfGxev2D6JW7u7deSG1ZcmjHKjgPOo512n/Q6lv
+	R2nl9DtRTEliiXcZ9kDd6H+b8Ie/2baMVK7XoD7xA3xxbJQmAEvv9kkVJPjiEoAlrZErPH96FZP
+	eLCKwhxgLUpZmTJERjydXCyS3txqcCe/adGwZMEIeOhwNt/qrHTtT+jR0otW0Uo/JQ8Ni/oGtXX
+	bbIxv9GPW//dVk5r454WUmq6VTMHZ4I2qmESkhOPtPWhk0Px8ntvfrkLJn0PL9BSLzCOt5cOYJV
+	Vyj2Hyutv39Gh7YieqQO6b0J0fWXXoRAHBQuK0VzgLEjtUx032Mj244nQu61Q3pU4dr2rugiJ05
+	HmmMHIJ1ZwHzuttNrB2NEU0Pk32qni+QOZP54CTR/ootMrdUXKf8va1MVjXOJfKgBnxwr9nodsU
+	TZFFB2hEJqTmwb5q1lfZWbyxHjAWy/n3tyDEY8bPWVZUMiF3htOLkSuTjrYeMA==
+X-Received: by 2002:a17:903:2f8d:b0:2f7:3c82:7510 with SMTP id d9443c01a7336-2f772395c9cmr236720785ad.37.1798817065964;
+        Fri, 01 Jan 2027 07:24:25 -0800 (PST)
+Received: from CONGTHANH ([2001:ee0:8202:a50d:9dc4:e2c:3c5a:e940])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7ee188cafsm138273355ad.23.2027.01.01.07.24.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 07:24:25 -0800 (PST)
+From: Nguyen Cong Thanh <congthanh.ml.2509@gmail.com>
+To: robh@kernel.org,
+	tomeu@tomeuvizoso.net
+Cc: ogabbay@kernel.org,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2 1/2] accel: ethosu: Fix race between job timeout and completion
+Date: Fri,  1 Jan 2027 22:24:13 +0700
+Message-ID: <20270101152414.685388-2-congthanh.ml.2509@gmail.com>
+X-Mailer: git-send-email 2.51.0.windows.2
+In-Reply-To: <20270101152414.685388-1-congthanh.ml.2509@gmail.com>
+References: <20270101152414.685388-1-congthanh.ml.2509@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -82,56 +100,50 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAJZ5v0gHuStZ8+rWVGNDEzFBf77Xa_g0P-LvmOU+efgTC+KJkw@mail.gmail.com>
- <20261227235002.8396-1-martin.murilloh07@gmail.com>
-In-Reply-To: <20261227235002.8396-1-martin.murilloh07@gmail.com>
-From: Joshua Grisham <josh@joshuagrisham.com>
-Date: Fri, 1 Jan 2027 16:12:33 +0100
-X-Gmail-Original-Message-ID: <CAMF+KebEXUksQaNNRwLUoJQS0tA=eqbp5rv9aZao8GhAuC5mMw@mail.gmail.com>
-X-Gm-Features: Aa3M54pSD5Idwn7A9YHjPM64UV7KtqYq9Z5_WfSm5-fOJbPQgI-dkzhTtYiwydY
-Message-ID: <CAMF+KebEXUksQaNNRwLUoJQS0tA=eqbp5rv9aZao8GhAuC5mMw@mail.gmail.com>
-Subject: Re: [PATCH] ACPI: EC: Skip the clear-on-resume quirk on Samsung
- Galaxy Book
-To: =?UTF-8?Q?Mart=C3=ADn_Murillo_Henr=C3=ADquez?= <martin.murilloh07@gmail.com>
-Cc: rafael@kernel.org, josh@joshuagrisham.com, lenb@kernel.org, 
-	linux-acpi@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi Mart=C3=ADn,
+If a job completes while ethosu_job_timedout() runs, the next job starts
+and gets cancelled instead, even if it belongs to another process.
 
-Thank you for the patch, it looks good to me!
+Pause the scheduler, wait for the IRQ handler, and return early if the
+job has already completed.
 
-Den m=C3=A5n 28 dec. 2026 kl 00:51 skrev Mart=C3=ADn Murillo Henr=C3=ADquez
-<martin.murilloh07@gmail.com>:
->
-[...]
-> Add an entry matching "Galaxy Book" in DMI_PRODUCT_FAMILY before the
-> generic Samsung one, with a callback that returns a nonzero value, so
-> that dmi_check_system() stops there and the quirk is not applied. This
-> also skips the drain at boot on these machines.
->
+Fixes: 5a5e9c0228e6 ("accel: Add Arm Ethos-U NPU driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Nguyen Cong Thanh <congthanh.ml.2509@gmail.com>
+---
+ drivers/accel/ethosu/ethosu_job.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-I tested this on top of 7.3.6 on my Galaxy Book2 Pro (950XED, BIOS
-P14RGF, product family "Galaxy Book2 Pro"). The entry matches:
-ec_event_clearing is now "query", and the "stale EC events cleared"
-lines are gone, both at boot and on resume.
+diff --git a/drivers/accel/ethosu/ethosu_job.c b/drivers/accel/ethosu/ethosu_job.c
+index 820d9761f3ca..003a1329e5d0 100644
+--- a/drivers/accel/ethosu/ethosu_job.c
++++ b/drivers/accel/ethosu/ethosu_job.c
+@@ -298,6 +298,14 @@ static enum drm_gpu_sched_stat ethosu_job_timedout(struct drm_sched_job *bad)
+ 			return DRM_GPU_SCHED_STAT_NO_HANG;
+ 	}
+ 
++	/* The job may have completed by now. Do not let the next one start. */
++	drm_sched_wqueue_stop(&dev->sched);
++	synchronize_irq(dev->irq);
++	if (dma_fence_is_signaled(&bad->s_fence->finished)) {
++		drm_sched_wqueue_start(&dev->sched);
++		return DRM_GPU_SCHED_STAT_NO_HANG;
++	}
++
+ 	dev_err(dev->base.dev, "NPU sched timed out: NPU %s, cmdstream offset 0x%x: 0x%x\n",
+ 		running ? "running" : "stopped",
+ 		cmdaddr, bocmds[cmdaddr / 4]);
+@@ -310,6 +318,9 @@ static enum drm_gpu_sched_stat ethosu_job_timedout(struct drm_sched_job *bad)
+ 	pm_runtime_force_suspend(dev->base.dev);
+ 	pm_runtime_force_resume(dev->base.dev);
+ 
++	/* A late IRQ must not complete the next job. */
++	synchronize_irq(dev->irq);
++
+ 	/* Restart the scheduler */
+ 	drm_sched_start(&dev->sched, 0);
+ 
+-- 
+2.34.1
 
-3 out of 3 s2idle cycles worked: once closing and opening the lid, and
-twice suspending with the power button or from the GNOME menu and waking
-with the touchpad.
-Hotkeys and AC adapter events still work.
-
-> Resume of devices now takes about 153 ms.
-
-Here it takes 106 to 111 ms with the patch. My laptop did not have the
-2.5 s delay from the quirk before, though, so on this model the test
-mainly shows that nothing breaks without it.
-
-Great work, thank you again!
-
-Reviewed-by: Joshua Grisham <josh@joshuagrisham.com>
-Tested-by: Joshua Grisham <josh@joshuagrisham.com>
-
-Best regards,
-Joshua
