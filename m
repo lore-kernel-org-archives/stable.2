@@ -1,61 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798768975;
-	b=xHxvUqrLAGDXGaL2YR/o2oYlGRvSs3umA3gRyUNRKt6h8iYIFkyuaLUZRG2ktUNqHlrK
-	 zVK6sjqdsUCxiFb7LVBAS2jzvuDFLow7fbNISwovQ+5UJo9DzKbuKJnbEfcwiXtWTqETB
-	 uR8iSDv+Al+gmO9a+i5Jglkn3Cko2q3roY/Yp3jBJ7wtSofk6XAllgBUvfTDVxXc5+32c
-	 oxXEL+Hzi9FGm0RFU8PRN04k0ixgurWq9Tk6U8n8mZ6hue4ZS7dTCSI44VX/m4dEipshC
-	 6EbXCj+GIcfvE2o/JWrRx0HwMU4ogP0Ba88rtrnqUnEGOtUHhlDdLgDp/8CtNve8mag==
+	t=1798769048;
+	b=oN4d8GzTzO8Df9LcyVi5YL2B5k5wEF5T0H1r92QV9pHWAfcghqnLSP3pn9ai01BZjoee
+	 fpKvyo/p5J3AjOYTP2EUngFw0TiwI4C4aXxMWeJ1EwCdzwfPtaCABG7D569eWkAQeIxxt
+	 t/ON/tU6fVBHLzYRGbfgVpYuomHR0TyP+HJNXL8dz3P7xqu4dFdR70rJ29+FzZSLUzu1n
+	 6SCm5FJR9sCGHMKdWwcHkuqEMzegD5NAxHxJk7C/qjqYmP9y2eK3vHcVZMiE4MEB659nI
+	 NBZr1kiIkzcCrqNWWOvgwMmSluQaQC/yqLIUj9h1ZRo2csMm12ykuNSJlXN9V9Cfzbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798768975;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=/UHd0LhWrrf+hBQsR/3Q9TOxQyaD6TyQgY7/1A5J8aE=;
-	b=0fXywag2Bp9YxhhyDC8A+IupDf1L8ZVCUfrBnf50M67ShP66snwVYTSXujsRacVtsTFR
-	 eBcR3zqe5S1Ekx1s/X/weKMpaOhfoVn/1mqwP9jOG3R77UwFWmGSJ/Ynq6k3mGsyWfjuA
-	 tIO6aQ6l/jhcbKXXa0Fa/ce7JARATQ70KJfqi3kNamlZgtjQvgZDB26JXRdvhRuKXHvj7
-	 EoYh1WANmv9Ca8D4ldqqgIQEF+gjdECt2nP9bDt7wa1CmTeQWPylbxhpSP3VXQ6KXXx89
-	 NzvyaTkRvgvMeQinh6TNm8qZfIMgggsbf5ract3vmftF62MU9g7xVzsGWYztF5kfy3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798769048;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=i6WyfbrHlUj2xEIPRImu9D4iqIy3UWqiAdjEvvur5sI=;
+	b=OHBYka5nhXBhmgk0hfC0wobGdRoSenqNJLlt5gTikMXC9Xw0MJFc0ETRek4pSocVEjPb
+	 xw5ZllKXalKQMaGCA86vYJBjYWWQjq04xOl3x+Et5vGtAX53ft5YlJfu2GuSXJ596iHuz
+	 g8Y783iW5Zlr1U5uXVyV0M9cx9cOUTz2A8aqNnZ5vDFx7CYNcWXpIHWy2AS2av5PLBeZu
+	 a/QssEf8siicZ12uuLcKmDQyLrEELMWCqefuXQAvQ2Euyx1tVUSZKvMF2iWpIgEWcUwFr
+	 WZIHxtnDWAQsP27Hpxjh9cdqMo7cIpok5TOjG2OvEqnt3kaUCAeO08q6aV7sTIXuHGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fXVGHXj2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gTDL6NWK;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96E6F606A683;
-	Fri,  1 Jan 2027 02:02:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F66B606A31F;
+	Fri,  1 Jan 2027 02:04:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F66B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fXVGHXj2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6EF691F000C4;
-	Fri,  1 Jan 2027 02:02:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798768975;
-	bh=/UHd0LhWrrf+hBQsR/3Q9TOxQyaD6TyQgY7/1A5J8aE=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=fXVGHXj2fNpBBZ135gNTgSMyZAs3kJ63+df52VHHQgofNFc5izaapEVckp4F5S5Ny
-	 gtxDrJfrDKRMu/i4jApQqVS1gUlkUIPuOLvYf2T4zINZREMRL5Y9BliWTME9B0RWNs
-	 m5SaOuUIp87W1U9Yo2vDBeLXrMq0wzSL87nFy6c6pjNtSL42r4DvLk/+jLfdKkpTaX
-	 m5F2mI64uxtbCgKALJqzu0UouqHcdUcYTi4NmwfAMM4OrRfhjuwN4cNGAgSyTYVSdw
-	 yEieZd3hTaMLZX7O1H8K9Yu9EcFNzl7bu8rrV/fupfvWdwWDk6BGCjmsyp5jKU3/99
-	 3gVX2XNCnmFrw==
-Subject:
- Re: [PATCH net v2] net: count qdisc transmits in the tunnel recursion level
-From: netdev-bot+sashiko@kernel.org
-To: sbfmt06@gmail.com
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, dsahern@kernel.org, idosch@nvidia.com,
- andrew+netdev@lunn.ch, horms@kernel.org, bigeasy@linutronix.de,
- linux-rt-devel@lists.linux.dev, netdev@vger.kernel.org,
- stable@vger.kernel.org
-Date: Fri, 01 Jan 2027 02:02:53 +0000
-Message-ID: <179876897398.2435140.13794463831962341211@kernel.org>
-In-Reply-To: <20261229140131.731-1-sbfmt06@gmail.com>
-References: <20261229140131.731-1-sbfmt06@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gTDL6NWK
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=i6
+	WyfbrHlUj2xEIPRImu9D4iqIy3UWqiAdjEvvur5sI=; b=gTDL6NWK3h3MNqgDy5
+	7BasyxBzvDN1zDFvtLLZRyVxu74TfG0bOONDukZ6m2iXu7DOl/SKqKBfGX93Ka3z
+	NFdPTa7iDWdF2n8VuXZDqJItWzbT2RtGiKbp78x2rAdXmwHvApyfK/GIgAItD6oh
+	wX6SnOmbBlEVcjQBCN8g1EHaU=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wD3H4WBCTdrgLAKTA--.48442S2;
+	Fri, 01 Jan 2027 10:03:47 +0800 (CST)
+From: "Li Youhong" <dayou5941@163.com>
+To: song@kernel.org,
+	yukuai@fygo.io
+Cc: magiclinan@didiglobal.com,
+	xiao@kernel.org,
+	linux-raid@vger.kernel.org,
+	Li Youhong <liyouhong@kylinos.cn>,
+	stable@vger.kernel.org
+Subject: [PATCH v6 11/12] md/raid5-ppl: fix wrong device sector for PPL IO during reshape
+Date: Fri,  1 Jan 2027 10:03:40 +0800
+Message-Id: <20270101020341.53725-1-dayou5941@163.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20270101015837.38477-1-dayou5941@163.com>
+References: <20270101015837.38477-1-dayou5941@163.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,203 +66,118 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3H4WBCTdrgLAKTA--.48442S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxXw43uw1UXF4UCw45Kw1rJFb_yoWrZw1fp3
+	95ta4SyrZ8Xry5Jw47JFWkCFWFq3s5G3yUt343G34I9w4fKryvyayUJFW8WFy0yr95Cw47
+	J3y5trW5uFnagFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07joWlkUUUUU=
+X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC3QMLuWs3CYM1vQAA3y
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+From: Li Youhong <liyouhong@kylinos.cn>
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 3 (1)
+raid5-ppl passes the location of the PPL header and of the logged
+partial parity to sync_page_io() as rdev->ppl.sector - rdev->data_offset,
+so that sync_page_io() adds the data offset back and the bio reaches
+rdev->ppl.sector. The PPL is stored before the data area, so this sector
+is negative.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+sync_page_io() compares the sector it receives with
+mddev->reshape_position to choose between rdev->data_offset and
+rdev->new_data_offset. That comparison only makes sense for an array
+sector. Once a reshape that increases the data offset is configured,
+mddev->reshape_position is not MaxSector and mddev->reshape_backwards is
+set. The comparison then holds for the negative PPL sector, and
+new_data_offset is used. The PPL header is read from and written to
+rdev->ppl.sector - data_offset + new_data_offset.
 
-New issues:
-- [Medium] The nest level belongs to the CPU (or, on PREEMPT_RT, the
-  task) that runs the qdisc, not to the packet.
-- [Low] The permanent changelog under-reports the behaviour change.
-- [Low] The commit message says net_tx_action() also counts the device
-  'so that the limit does not depend on where the qdisc runs'.
-- [Low] The documentation and diagnostics attached to the tunnel
-  recursion check no longer match what it measures.
+RAID5 with PPL can not run a reshape, check_reshape() rejects it, but a
+reshape can still be configured:
 
-Pre-existing issues:
-- [Low] This problem wasn't introduced by this patch, but the comment
-  above IP_TUNNEL_RECURSION_LIMIT (include/net/ip_tunnels.h:30-34) says…
+	mdadm --grow /dev/md0 --data-offset=<new offset>
 
---
+The reshape stays configured and never runs. The array is started with
+mddev->reshape_position set each time, and at each start:
 
-net: count qdisc transmits in the tunnel recursion level
+- ppl_load_distributed() does not find the PPL header, so the entries
+  of the log are not recovered.
+- ppl_write_empty_header() zeroes the PPL space, then writes the header
+  to the wrong sector, which is in the data that still lives at
+  rdev->data_offset, and corrupts the array.
 
-This commit adds a qdisc_nest counter that is raised around __dev_xmit_skb()
-in __dev_queue_xmit() and around qdisc_run() in net_tx_action(). The tunnel
-recursion checks in iptunnel_xmit() and ip6tunnel_xmit() now use the sum of
-this counter and the existing recursion counter, so that stacked devices with
-a qdisc can no longer overflow the stack before the tunnel limit is reached.
+This was reproduced with a 3 disk raid5 with PPL enabled, a data offset
+of 4096 sectors and a new data offset of 34816 sectors. After the array
+was stopped and assembled again, the header was read from and written to
+sector 30736 of the member disks instead of sector 16, and a 1 MiB
+region of the array no longer matched the data written before.
 
-> net_tx_action() starts on another stack, but count the device there as
-> well, so that the limit does not depend on where the qdisc runs.
+Fix this problem by passing the device sector of the PPL header and of
+the logged partial parity to sync_page_io_at(), with 0 as the data
+offset, so that the sector is used as given. sync_page_io_at() is added
+by the earlier patch "md: add sync_page_io_at()" in this series.
 
-[Severity: Low]
-Is this statement accurate for a chain of devices?
+Fixes: 4536bf9ba2d0 ("raid5-ppl: load and recover the log")
+Cc: stable@vger.kernel.org
+Signed-off-by: Li Youhong <liyouhong@kylinos.cn>
+---
+ drivers/md/raid5-ppl.c | 25 ++++++++++++-------------
+ 1 file changed, 12 insertions(+), 13 deletions(-)
 
-When a qdisc in the middle of a tunnel chain runs from net_tx_action() in
-net/core/dev.c, the levels accumulated above it are gone and counting
-restarts at one.
+diff --git a/drivers/md/raid5-ppl.c b/drivers/md/raid5-ppl.c
+index 2e459d4c65e5..083a62ad60d4 100644
+--- a/drivers/md/raid5-ppl.c
++++ b/drivers/md/raid5-ppl.c
+@@ -905,10 +905,10 @@ static int ppl_recover_entry(struct ppl_log *log, struct ppl_header_entry *e,
+ 			pr_debug("%s:%*s reading pp disk sector %llu\n",
+ 				 __func__, indent, "",
+ 				 (unsigned long long)(ppl_sector + i));
+-			if (!sync_page_io(log->rdev,
+-					ppl_sector - log->rdev->data_offset + i,
+-					block_size, page2, REQ_OP_READ,
+-					false)) {
++			if (!sync_page_io_at(log->rdev,
++					     ppl_sector + i,
++					     block_size, page2, REQ_OP_READ,
++					     0)) {
+ 				pr_debug("%s:%*s read failed!\n", __func__,
+ 					 indent, "");
+ 				md_error(mddev, log->rdev);
+@@ -983,8 +983,8 @@ static int ppl_recover(struct ppl_log *log, struct ppl_header *pplhdr,
+ 		while (pp_size) {
+ 			int s = pp_size > PAGE_SIZE ? PAGE_SIZE : pp_size;
+ 
+-			if (!sync_page_io(rdev, sector - rdev->data_offset,
+-					s, page, REQ_OP_READ, false)) {
++			if (!sync_page_io_at(rdev, sector, s,
++					     page, REQ_OP_READ, 0)) {
+ 				md_error(mddev, rdev);
+ 				ret = -EIO;
+ 				goto out;
+@@ -1046,9 +1046,9 @@ static int ppl_write_empty_header(struct ppl_log *log)
+ 	pplhdr->signature = cpu_to_le32(log->ppl_conf->signature);
+ 	pplhdr->checksum = cpu_to_le32(~crc32c(~0, pplhdr, PAGE_SIZE));
+ 
+-	if (!sync_page_io(rdev, rdev->ppl.sector - rdev->data_offset,
+-			  PPL_HEADER_SIZE, page, REQ_OP_WRITE | REQ_SYNC |
+-			  REQ_FUA, false)) {
++	if (!sync_page_io_at(rdev, rdev->ppl.sector,
++			      PPL_HEADER_SIZE, page, REQ_OP_WRITE | REQ_SYNC |
++			      REQ_FUA, 0)) {
+ 		md_error(rdev->mddev, rdev);
+ 		ret = -EIO;
+ 	}
+@@ -1083,10 +1083,9 @@ static int ppl_load_distributed(struct ppl_log *log)
+ 
+ 	/* searching ppl area for latest ppl */
+ 	while (pplhdr_offset < rdev->ppl.size - (PPL_HEADER_SIZE >> 9)) {
+-		if (!sync_page_io(rdev,
+-				  rdev->ppl.sector - rdev->data_offset +
+-				  pplhdr_offset, PAGE_SIZE, page, REQ_OP_READ,
+-				  false)) {
++		if (!sync_page_io_at(rdev,
++				     rdev->ppl.sector + pplhdr_offset,
++				     PAGE_SIZE, page, REQ_OP_READ, 0)) {
+ 			md_error(mddev, rdev);
+ 			ret = -EIO;
+ 			/* if not able to read - don't recover any PPL */
 
-With four nested gretap devices and direct qdisc runs, the tunnel checks see
-levels 1, 3, 5 and 7, so the fourth tunnel drops the packet.
-
-If __qdisc_run() exhausts its quota on the second device and calls
-__netif_schedule(), that qdisc runs from net_tx_action() instead. The second,
-third and fourth tunnels then see 1, 3 and 5, and the packet passes.
-
-The stack is still safe in that case, but could the changelog say that the
-limit applies per execution stack?
-
-> A tunnel device with a qdisc now counts like one without. So three gretap
-> devices with their default qdisc can be nested, like three without a qdisc.
-> So far, it was six.
-
-[Severity: Low]
-Should this paragraph also cover tunnels with other qdisc devices in between?
-
-With the new check in iptunnel_xmit() and ip6tunnel_xmit(), setups with fewer
-than four tunnels are affected too:
-
-  - one VLAN with a qdisc between gretap devices with their default qdisc:
-    the tunnel checks see 1, 4 and 7, so the third tunnel drops the packet
-
-  - three VLANs with a qdisc between two gretap devices: the second tunnel
-    sees 6 and drops the packet
-
-Before this patch the qdisc devices were not counted, so these packets passed.
-
-This is described only below the '---' line ("or fewer with other devices with
-a qdisc in between, worked so far and are dropped now"), as is the added
-per-CPU increment and decrement on each qdisc transmit. That text is discarded
-when the patch is applied, and the patch is tagged for stable.
-
-Could both notes be moved into the commit message?
-
-> diff --git a/net/core/dev.c b/net/core/dev.c
-> index c28fc8e415edb..087eb14a5c770 100644
-> --- a/net/core/dev.c
-> +++ b/net/core/dev.c
-> @@ -5069,7 +5069,12 @@ int __dev_queue_xmit(struct sk_buff *skb, struct net_device *sb_dev)
->  
->  	trace_net_dev_queue(skb);
->  	if (q->enqueue) {
-> +		/* The qdisc may call the driver directly. Count this level, so
-> +		 * that tunnels stacked below see how deep they really are.
-> +		 */
-> +		dev_xmit_qdisc_nest_inc();
->  		rc = __dev_xmit_skb(skb, q, dev, txq);
-> +		dev_xmit_qdisc_nest_dec();
->  		goto out;
->  	}
-
-[Severity: Medium]
-Can this drop packets from an unrelated, shallow sender that shares the qdisc?
-
-The nest level belongs to the CPU (or the task on PREEMPT_RT) that runs the
-qdisc, not to the packet. __dev_xmit_skb() can reach __qdisc_run() in
-net/sched/sch_generic.c, which also transmits packets queued by other CPUs:
-
-	while (qdisc_restart(q, &packets, quota)) {
-		quota -= packets;
-
-iptunnel_xmit() and ip6tunnel_xmit() then check those packets against the
-depth of the CPU that owns the qdisc.
-
-For example, with gretap1 to gretap4 nested and using their default qdiscs:
-
-CPU A
-  sends through gretap1 and reaches the gretap4 qdisc at level 7
-
-CPU B
-  sends directly to gretap4, where its own level would be 1
-  finds the qdisc already running, so it only enqueues the packet
-
-CPU A
-  __qdisc_run() dequeues the packet from CPU B
-    iptunnel_xmit()
-      dev_xmit_nest_level() is 7, so the packet is dropped with
-      SKB_DROP_REASON_RECURSION_LIMIT
-
-Before this patch the level at that point was 3, and the packet passed.
-
-It also looks possible when both flows are valid on their own. Suppose CPU A
-passes two gretap devices and then a bridge with a qdisc, at level 5, and
-leaves through a physical port. CPU B sends through the same bridge to a
-gretap port, where its own level would be 2.
-
-If CPU A dequeues the packet from CPU B, the check sees 6 and drops it. Before
-this patch it saw 2.
-
-The recursion counter was already attributed to the CPU running the qdisc, but
-does adding qdisc_nest make the limit reachable this way at ordinary nesting
-depths? This comes from reading the code and was not reproduced.
-
-[ ... ]
-
-> diff --git a/net/ipv4/ip_tunnel_core.c b/net/ipv4/ip_tunnel_core.c
-> index 6c2855adff289..1c9d0889a8672 100644
-> --- a/net/ipv4/ip_tunnel_core.c
-> +++ b/net/ipv4/ip_tunnel_core.c
-> @@ -58,7 +58,7 @@ void iptunnel_xmit(struct sock *sk, struct rtable *rt, struct sk_buff *skb,
->  	struct iphdr *iph;
->  	int err;
->  
-> -	if (unlikely(dev_recursion_level() > IP_TUNNEL_RECURSION_LIMIT)) {
-> +	if (unlikely(dev_xmit_nest_level() > IP_TUNNEL_RECURSION_LIMIT)) {
->  		if (dev) {
->  			net_crit_ratelimited("Dead loop on virtual device %s (net %llu), fix it urgently!\n",
->  					     dev->name, dev_net(dev)->net_cookie);
-
-[Severity: Low]
-Do the comments and messages around this check still match what it measures?
-
-dev_xmit_nest_level() also counts every device whose qdisc runs through
-__dev_queue_xmit() or net_tx_action(), so the check in iptunnel_xmit() and
-ip6tunnel_xmit() can now fire for a short stack of devices without any loop.
-
-One gretap, three VLANs with pfifo and a second gretap give level 6 at the
-second tunnel. The packet is then dropped with the "Dead loop on virtual
-device" message, although no loop exists.
-
-The comment above IP_TUNNEL_RECURSION_LIMIT in include/net/ip_tunnels.h still
-describes a tunnel-only limit for routing loops:
-
-/* Recursion limit for tunnel xmit to detect routing loops.
- * Unlike XMIT_RECURSION_LIMIT (8) used in the no-qdisc path, tunnel
- * recursion involves route lookups and full IP output, consuming much
- * more stack per level, so a lower limit is needed.
- */
-
-The kernel-doc of SKB_DROP_REASON_RECURSION_LIMIT in
-include/net/dropreason-core.h also describes only a dead loop.
-
-The wording was already loose for noqueue devices, but could it be updated to
-describe a combined transmit nesting limit?
-
-[Severity: Low]
-This is a pre-existing issue, but is the same comment above
-IP_TUNNEL_RECURSION_LIMIT in include/net/ip_tunnels.h also inaccurate for
-CONFIG_KASAN builds?
-
-It gives XMIT_RECURSION_LIMIT as 8 and says that the tunnel limit is lower.
-include/linux/netdevice.h has:
-
-#ifdef CONFIG_KASAN
-#define XMIT_RECURSION_LIMIT	4
-#else
-#define XMIT_RECURSION_LIMIT	8
-#endif
-
-IP_TUNNEL_RECURSION_LIMIT is 5 in all configurations, so with CONFIG_KASAN
-enabled the tunnel limit is the higher of the two.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261229140131.731-1-sbfmt06%40gmail.com
