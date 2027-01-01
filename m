@@ -1,95 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798816214;
-	b=ZWScEsYwPgXXQ+H1ziQzQ1YFUY0rfCEAkZT4EFk2W8/bxyLc9KCga0qdhEl7DxOCgqIa
-	 4L9IEB6U9GAFwlQvMrhaxoabTa36AZMwT9zo1QghX5FzEKoUkzrTSvIkPQ9m5HnTXQZo8
-	 wErLd8YkpK1qwx/d0EtCoWvTng14fipKjYnr9BU11m3pxK6wXN5BjouRhC+DAk1tZ03Js
-	 jfDb1s1hCwpx/uTuS13xJ6XJp4aKjrc6aE2LlMHoaSZVn4Hw6UTehIoRjHSwkZFmWArXd
-	 yU+cfayPYNqQ/KhwzoA0PCSnsC8E0YJz61DAVMe8omHsZ3rfTyy4bkHj/mnLX8eGAWQ==
+	t=1798816244;
+	b=w8Gov26NjL4ZnEmjol2p7ImVxFgL06liHxiIZl7O4KggKyJyS7tv/YUchDEOYoV3WIEU
+	 LzRDpjvBf+lRvbTwW/6UdhE/oGt6dxLWJQdkvlsvIesoA1wXe1HyIp4scmJLpQnNzur2x
+	 bRnqxxb+bMkNW1m0xFAWRRwgm+S7HN0zUrowWiYxf2Cwg2x6Lwp7FAELU2x/TcgSInpYZ
+	 nWRS97W/Tij1XI7+yBftzyyQOkVXiPfv56gWF7qhBULwlwJivsWqE2V3719ma+IeHbE+Y
+	 5pPDkAWMe3oV65w6Q+E54FZ2y6LPUTQhJx/oi6BFKSQwhnfyQPcmoGs3EArnivqhxSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798816214;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798816244;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=RJeg8RcRq216oObka+j0NLi7HGnu4R1r+JwUayLkaXw=;
-	b=tQ59K05SJ/ItWdNaWgVuX/KXR2p51UWwff9/WmSo2kqrnL8ZlyRT+vK3jlIEYLJrHpd/
-	 gUARk69EbJ+cfO+niL+bpk9//euc/acnCl0KphSNLP6sW12j+c5eCA+bnB2d5mN2dEpsb
-	 csjteyFdkdnJatexEzx+6WOcN006uF34rO1hM3cNHgi3JhAaHajPRYjL1+C7JZhqAfRo7
-	 j8rU7LB4cy09LMIx6ny9yM2qrCNS94cJ/OK/51LK2zVNeFCgxhI5DAzW+ZdMuKc/i+HgL
-	 6JATdpNB4qMQl5MZ0vfVQ5o7SdXTn2hQ5TC9O/4wXZ0ZvVF6B3oX1dIOXyV9w5HWqDA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=wQAtHedPgRmb3eRf+hYNlxRCU6HyDTEHICjUzSQtEf8=;
+	b=V4PIbVxuN5iIlV1/YT1jCfA5t9TB5+YgifX7KEXjjBMETNEuwJ8Y22dvwPVrUR69xh3U
+	 Dm6M/yNylY6J+BoAOODr05ZiLI3OlcJ3nzX87G7O2WJIsi+EqhSQrBqPZt+7Ufo4lSCcD
+	 94almDR900Kh1XzUFHcd4b8s4xkCwIJVb+GCjAe55XFFS/RDy/ZjQjHMXy0snYcW7+Vin
+	 2OfeRwunkNOAp6cNcOQ046xx052zi8+g/xp1ULz4FzEJD2jCoWDlW4ZRQuc0YOViHJQVP
+	 QDx47NfgLXl9WcV/j+5O974h3D3omAST0ssfoY2VxySHUQXBRCdpBVulfH9o5fuzu/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tIZo4+KB;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	dmarc=pass header.from=e2b.dev;
+	spf=pass smtp.mailfrom=e2b.dev;
+	dkim=pass header.d=e2b.dev header.i=@e2b.dev header.a=rsa-sha256 header.s=google header.b="Ey8Y/4O4";
+	arc=none smtp.remote-ip=209.85.208.181
+Received: from mail-lj1-f181.google.com (mail-lj1-f181.google.com [209.85.208.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66BDE606A685
-	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 15:10:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66BDE606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6CA4606A683
+	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 15:10:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6CA4606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=e2b.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=e2b.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tIZo4+KB
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bf4c2d96e1so7406665e9.3
-        for <stable@vger.kernel.org>; Fri, 01 Jan 2027 07:10:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=e2b.dev header.i=@e2b.dev header.a=rsa-sha256 header.s=google header.b=Ey8Y/4O4
+Received: by mail-lj1-f181.google.com with SMTP id 38308e7fff4ca-3c2b7c03566so62847571fa.0
+        for <stable@vger.kernel.org>; Fri, 01 Jan 2027 07:10:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798816213; x=1799421013; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RJeg8RcRq216oObka+j0NLi7HGnu4R1r+JwUayLkaXw=;
-        b=tIZo4+KBL0JMr16gI31GqOarN5nmMLm2priH3O7DdunOrRj2Cx85W/ObHUUizzkzDe
-         rJCuOnM9ceGsSLYwZDPAZ0yFpaEbGZsh8Lyn4Ai0Q7ZwgL6MZqs8D94ouSIzLhddVXAw
-         ADr8U3w3bIQP/3YkdJkcJyJo3rPYFRZ2H3yvSUI0eC+rAInmEzCX16vEvQQjarDY4KT0
-         PosaxZBKzCuq61DxQJXXm8i72Gvv/zx7VAcERYV/Se/804Z9CIzwN2L3kT0KC8lr7vXO
-         P0efy3jja/gAgX0PAyb7HK2INFkScJTGLW6qG8Izc/Jx3UlPaP02PI8/qYe6d+4AkKmM
-         /atQ==
+        d=e2b.dev; s=google; t=1798816242; x=1799421042; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=wQAtHedPgRmb3eRf+hYNlxRCU6HyDTEHICjUzSQtEf8=;
+        b=Ey8Y/4O4lJKqqFK5SmbGWOsFLDdwtS4O4dTVOh4WaIH7wT3nJWbXo4gYrC/1bK+G+N
+         ONyNahph8AnjOmC/i/hOZ+7HZoRkXG4Rlmimv1InLgdwsQS3+n5CIPSVrhDNjFrBFfzd
+         ICvkXz0qckr29hefpTSGbdz6VZ3DvXS8lQ7WKbjfstwkKpWfcFr8WdoM+hoSTVax6zYU
+         /XhBXcsaVHl4+S+oLnLwttSwQUAnXRaCHP1gsCdZHZ0VMUVi2yTKP46AHnRti8R09Zac
+         C7hw8FuIHIUcmiPZ6q3kHTUyQTkeOMlnetzOcFtbca4Syai//dk8/ipd1pCcvshfUcAB
+         fKfQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798816213; x=1799421013;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=RJeg8RcRq216oObka+j0NLi7HGnu4R1r+JwUayLkaXw=;
-        b=SV/N+tQhPdP+N56tGm33JSk79HPIQFQuLAm0lOKh3IqFUy5PsTW74zuhVhfmfXg1tg
-         a+ZSnt0GLRaqO9tzEdGWbQkdkGEVinc+7A/C0ZZTncfzddBvc/7ZnZOlQ0M8ODhXYdd+
-         Qk5aBcq9PHR5/ZaJpD2/u3UrEqzhaQbZBNGPR8VWz+D+eaencuP/u1gjHYnDpuGFilc5
-         58hXzMfvQsscvw+3VALtPiwcZ+2Xy5xa3Kg55eEL4K/KNMxYQmCBw+mbQJ3lUN3U67Fr
-         WbqpmlqYHa/2EB65MgN/Ni4zqFPpMCuWWec8ayMBpnZFHV3Qe+6y0y7BtfUWx75TioAT
-         wAyw==
-X-Forwarded-Encrypted: i=1; AL+hErEzxIrX3EK3Lu8e5hvMtdHdCLDUvBJ6CFwvZGLy7RtBDA3stTLunEVnrSHGjz9AHzlpkPMh3Fw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEar4Hfe7uDK7BPThkQZHP54qVayIvg7XUOlk2TNSMz4GZRNH1g
-	WJR7qAQ7R8YupTE0rKGyPptr609diHaOzXb/o3ztE3pvcZPeLbX+YRCI
-X-Gm-Gg: AZFdTZdRgBa2rVOZysgiY/Io0pS3+I0ZvOsIbh0O86T5ZMzAxCMIpOA5JqigKHgmkmN
-	idMAIxgPbJqeJz0/OblNp0z2J0pz0aeOvSsOwuRcG6jWH++oIhCuT0owj5zL/Jbq9ZPbGpOYQmA
-	8qGPdBx+NK3I+ka/KJPPmA1dpwtP5ioaMcB0cFB8xi//hqAzM5DJJCpImH6UttdYi8T5nW0Kacl
-	1GVtKC//xpVI+Wa6TOyR2i/I+11mw2anNDV8ftC1O4GUDl3wNI64XmUFFw28zKcjORk4fRPmb/F
-	bvhe0ySbRQXeziqg69t4V4OlUR32tAhcRBPB8jqY0Xr9/objmIDEQx68bZiRM3eLWVLe+EbELX/
-	l3Y2eiM0RerO2YeiADTmrGGNfL0YBs01cIDm6aZfqIKiZwNm8k/ke0K+Vfg4ttVOhBieMJplJRi
-	OyX8LiunnBbFsKX5ENEZs8eNxSPaBFRa017xEolPE5Cc7N7OWEI4MK2ZwyGG5N+QrDH1WcJnQNz
-	pqWnRcIjWfc5TBX22z2oW3K3LHcM+989YrCSpXXI0bTNtBP9nt+/dVrL77gY8b0fQa1NpH5SI3w
-	HtLK52ZtJ/RMyZb5/vmV5ZpAd5toASxk7VxQGNKQmyO7KLejCavq05cEDFRbQ2kaNpdpJkY=
-X-Received: by 2002:a05:600c:698e:b0:4bd:c0ee:2045 with SMTP id 5b1f17b1804b1-4bdcf8c7015mr572601245e9.34.1798816212691;
-        Fri, 01 Jan 2027 07:10:12 -0800 (PST)
-Received: from user-MacBookAir.. ([79.117.177.92])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda46c0163sm684243945e9.3.2027.01.01.07.10.11
+        d=1e100.net; s=20260707; t=1798816242; x=1799421042;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wQAtHedPgRmb3eRf+hYNlxRCU6HyDTEHICjUzSQtEf8=;
+        b=EOGapqfVRettnZGFBwiwbQVeUG44eyXhRLn5gjXDda95nYsJ6L9dzLX4vAagDpv/A8
+         PDuPF5DDNCHF8irfuYc2soKQrvcDtVpgSszHRqd8UJvHzdBgQVjH0viWQbfXS6q6BjaC
+         AH2AemAIX6EeI06H7d0gImcNm7F/NHs8wPKCtWW534d5l0rzFEqD5djbgdtjyg2S25q/
+         hXIFfKridoLw4nQTqa07V0LvJ0LfIwR0JYsujaLgcrVyNmG5q3voPwOtOiu5cKGE0ZZ2
+         3isv3smkBAc//fMkyVZwVBINg35nbaO584mU45TKNVUlLr1hyqxXgi4gl0xokIgxZZMJ
+         cBMw==
+X-Forwarded-Encrypted: i=1; AL+hErHYT0HKhBYJTKBsX5ZhyClTSZVNMbWNadTfJM1jKff3Nt5wMhuPjrzlDslMP1X7sB0dQAqmHbA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGy55NSPX1cFxPzOy7fOtq6+JXVAKylTwze74le0nyfaSvia2bt
+	hNZDPXNj6SYlZWWRwQS7HbwMvNwJumbkIrrWPQF1RanuUcQWfzKuptd1tLY4OSIo000=
+X-Gm-Gg: AZFdTZdMsZd7jfZild/KH99JjRnjKBAKukwXVosruToCk6gJgRj12vqJN83fbo3fX+6
+	PrZjcgTK9GJs/bXaJSdkz/iNIS/irxOUa3G7LkcbUHfX/Bl7v2LbIN+SbBhrIXgzl3TOmgwUQBD
+	FLmSRDyI1+jHLyo/f41UsStPgYEc/2Fyem9U1Drz2TrA2YBo5Qcg05oAy/2yeSUb74Jk5g6C1oe
+	tVPi/klLKohwGZPB4aJsZxmIcK6bX73DKV6cJQnI2YUjlM2NbXaBX/vLHuF47Sx6+WXIw6PkdJ5
+	8pMlnOcXOVp/wyQitaArhiEyF8BKEg72flchyYTwJUucxN8GidlETl/AJbjVbrTqpJ0FkorADxv
+	3w7dhXNNIOzfBbFVo/Lfkr5pNyEuTzvlqLr5dR1P+05T1HiChG8EHSmkBlCbksOCbKydDYX3obX
+	pfnNMpFn24vxOiuuWorTNej9QiLmnCP8m4qczirOLaXQ9fOCN9LQVK2s5R1vC1Kpz2tEOWUzjZq
+	GUJY4GQPnA+QL4hMIGMy/CawpeOw0Pvd7A1f482w6S1sMNuZhn5KiYRRsqeslnc7/RUCeGafvxU
+	VQC5vopCPDzyw3DOJXDFxEmpPA+H16eqcOHplt3L+ymYCREDyD28ZsP3G8cTjskQlKfCo2vFWQg
+	dngTfwg==
+X-Received: by 2002:ac2:5696:0:b0:5c3:98d3:242c with SMTP id 2adb3069b0e04-5c5a33d280fmr9909257e87.0.1798816241805;
+        Fri, 01 Jan 2027 07:10:41 -0800 (PST)
+Received: from fedora.sphynx-tuna.ts.net (nat-86g.starnet.cz. [109.164.54.86])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c78d485f23sm78842e87.8.2027.01.01.07.10.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 07:10:12 -0800 (PST)
-From: Constantino Saviani <brainlessvibecoding@gmail.com>
-To: Sebastian Reichel <sre@kernel.org>,
-	Orson Zhai <orsonzhai@gmail.com>,
-	Baolin Wang <baolin.wang7@gmail.com>,
-	Chunyan Zhang <zhang.lyra@gmail.com>
-Cc: Chen Yongzhi <yongzhi.chen@unisoc.com>,
-	linux-pm@vger.kernel.org,
-	Constantino Saviani <brainlessvibecoding@gmail.com>,
+        Fri, 01 Jan 2027 07:10:41 -0800 (PST)
+From: =?UTF-8?q?Petr=20Van=C4=9Bk?= <petr.vanek@e2b.dev>
+To: Theodore Ts'o <tytso@mit.edu>,
+	Andreas Dilger <adilger.kernel@dilger.ca>,
+	Baokun Li <libaokun@linux.alibaba.com>,
+	Jan Kara <jack@suse.cz>,
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Zhang Yi <yi.zhang@huawei.com>
+Cc: Deepanshu Kartikey <kartikey406@gmail.com>,
+	Arbab Haider <arbabhaider649@gmail.com>,
+	Qing Zhang <diasyzhangqing@gmail.com>,
+	Lingxing Guo <lingxing.guo@linux.dev>,
+	linux-ext4@vger.kernel.org,
+	=?UTF-8?q?Petr=20Van=C4=9Bk?= <petr.vanek@e2b.dev>,
 	stable@vger.kernel.org
-Subject: [PATCH v2] power: supply: sc27xx: Fix the sign of CURRENT_NOW
-Date: Fri,  1 Jan 2027 16:10:10 +0100
-Message-ID: <20270101151010.1029631-1-brainlessvibecoding@gmail.com>
-X-Mailer: git-send-email 2.43.0
+Subject: [PATCH v4 1/9] ext4: recompute the inode checksum after restoring inline data
+Date: Fri,  1 Jan 2027 16:10:24 +0100
+Message-ID: <20270101151032.1913906-2-petr.vanek@e2b.dev>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20270101151032.1913906-1-petr.vanek@e2b.dev>
+References: <20270101151032.1913906-1-petr.vanek@e2b.dev>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -99,44 +110,60 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sc27xx_fgu_get_cur_now() reads the current into a u32. For a discharging
-battery the value is below SC27XX_FGU_CUR_BASIC_ADC and the subtraction
-wraps around. Since sc27xx_fgu_adc_to_current() takes an s64, that is no
-longer truncated to a negative value, and CURRENT_NOW is garbage: 2076 A
-for a battery discharging with 170 mA, for example.
+ext4_restore_inline_data() recreates the system.data xattr with
+ext4_create_inline_data(), which marks the inode dirty and so sets its
+checksum, and only then copies the saved bytes into the raw inode with
+ext4_write_inline_data().  Unless something dirties the inode again
+before it is written out, the inode reaches the disk with a checksum
+that does not match its contents.
 
-Read the current into an int, as sc27xx_fgu_get_current() does.
+Failed inline data conversions take this path, for example an mmap write
+to a small inline file on a full filesystem:
 
-Fixes: ac31585fca31 ("power: supply: sc27xx: prevent adc * 1000 from overflow")
+  mkfs.ext4 -O inline_data /dev/vdb 64M
+  mount /dev/vdb /mnt
+  xfs_io -f -c "pwrite -S 0x61 0 42" /mnt/small
+  xfs_io -f -c "falloc 0 64m" /mnt/fill                # ENOSPC, fs is full
+  xfs_io -c "mmap -rw 0 42" -c "mwrite 0 1" /mnt/small # SIGBUS
+  umount /mnt; mount /dev/vdb /mnt
+  cat /mnt/small                                       # EBADMSG
+
+The read after the remount fails with:
+
+  [    1.203967] EXT4-fs error (device vdb): ext4_lookup:1635: inode #4097: comm cat: iget: checksum invalid
+
+Mark the inode dirty again after ext4_write_inline_data(), so the
+checksum written to disk covers the restored data.
+
+The Fixes tag is based on code analysis: ext4_restore_inline_data() has
+called ext4_create_inline_data() before ext4_write_inline_data() since
+that commit.  The failure reproduces on v5.19 and later; older kernels
+were not tested.
+
+Fixes: 3c47d54170b6 ("ext4: let add_dir_entry handle inline data properly")
 Cc: stable@vger.kernel.org
-Signed-off-by: Constantino Saviani <brainlessvibecoding@gmail.com>
+Reviewed-by: Jan Kara <jack@suse.cz>
+Signed-off-by: Petr Vaněk <petr.vanek@e2b.dev>
 ---
-Tested in QEMU (2076389360 before, -170000 after) and on a Nokia C01
-Plus (SC2721, 7.2.9, out-of-tree 32-bit port). Not tested on an SC2731.
+ fs/ext4/inline.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Found, fixed and described with an AI coding assistant.
-
-v2: Use my full name, no code changes.
-v1: https://lore.kernel.org/linux-pm/20270101143945.975770-1-brainlessvibecoding@gmail.com/
-
- drivers/power/supply/sc27xx_fuel_gauge.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
-
-diff --git a/drivers/power/supply/sc27xx_fuel_gauge.c b/drivers/power/supply/sc27xx_fuel_gauge.c
-index 0999fc5bc662..213b7fbb0bcf 100644
---- a/drivers/power/supply/sc27xx_fuel_gauge.c
-+++ b/drivers/power/supply/sc27xx_fuel_gauge.c
-@@ -403,8 +403,7 @@ static int sc27xx_fgu_get_vol_now(struct sc27xx_fgu_data *data, int *val)
+diff --git a/fs/ext4/inline.c b/fs/ext4/inline.c
+index acdc65ce47960..360c06441c8f1 100644
+--- a/fs/ext4/inline.c
++++ b/fs/ext4/inline.c
+@@ -1111,6 +1111,8 @@ static void ext4_restore_inline_data(handle_t *handle, struct inode *inode,
+ 	}
+ 	ext4_write_inline_data(inode, iloc, buf, 0, inline_size);
+ 	ext4_set_inode_state(inode, EXT4_STATE_MAY_INLINE_DATA);
++	/* Update the inode checksum to cover the restored data. */
++	ext4_mark_inode_dirty(handle, inode);
+ }
  
- static int sc27xx_fgu_get_cur_now(struct sc27xx_fgu_data *data, int *val)
- {
--	int ret;
--	u32 cur;
-+	int ret, cur;
- 
- 	ret = regmap_read(data->regmap, data->base + SC27XX_FGU_CURRENT_BUF,
- 			  &cur);
+ struct buffer_head *ext4_inline_getblk(struct super_block *sb,
+-- 
+2.56.1
 
-base-commit: 0573359ca7a313cfe272982d817e128af914aac5
