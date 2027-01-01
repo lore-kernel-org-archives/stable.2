@@ -1,100 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.181
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798836146;
-	b=bvgPwcOABuV8licTMrXGT7loAK/Uc9GC99dbIL24rJAlAS5VITar1ahd/m0GgGAJSrDi
-	 eS2bzrxWDzWbnbdlKSDazulZKeGIDJ8/wi3frL0rW6zoDlRVTY6b9JvRse5RpbZx1as/2
-	 RXkTJIl+xncutFOgdZhUFJnlK4FUDSMWeCAdU4LI6Knt8Os1nXbSLSaobnwEn4PBuPbah
-	 Vd5H4vyu8Q2JneI45Ct9YW5yeCoIjvuVEvQhWfufXx/HtngQ1SDKH5YFBui309flLlUxd
-	 s2gxeBFcfjxU+PJU80DxLWBZrzB5PTjjbzuVYRY8/cJMyOKf/JZMxuORHhYOlBswmIA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798836146;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798837502;
+	b=YAEtPVn8Ga+ZsReAchG37b6izLgAeFZ5u47gq2ofp4+jlIXuz1qn83vI+GQO88qIAsVK
+	 0nFwWpaaoGRr4+QY5/FH1lGW3Z83n/Hvh+r1TwmD63Y72lrACPppldZrDYR/16pnG2BFl
+	 UgvtC6pjcYXsDzuLHYlctRXQytanA9BGrFdcBIM89fOEJB735WtN5rG3MUOSzAzaMIm7J
+	 H8Irr42Lt5gL3ZZfRZEN86aJa/so1G4jDUTjliGWJNEh9qSwCkNqxROoQ3SW8MAq5QdyB
+	 CZ24U2GGki6tbnFhPo4RgdUe02bT1BjmX9/fD5nkGUXw3qpcMm2a48ubvKFnjRm0YVA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798837502;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=AUJolgaQRyGQdRKYBi8mDrUIjOfnNfr+rMIw5Pi+Th4=;
-	b=z6TYdB1F+8An7UmwtXi5Kss1fO4/+T3N3I8f691+Cw63DmuN0+R7Hm8Aknt702rdV7ye
-	 CUSkzBGQPzH2mfVdDe2Oyt0ckyG/KQ5EVD7400/1c1ns1K+e+JRgUsyz91W3TgkFH2rSI
-	 4aAZ9qSCaPXPV/LI7sMvcfwpzOObIv3eGd9WzqSl+QryZE6eXQ5wwDjVgP4KIvdaizZI1
-	 N3iDmYEZv1+qhe8R/wgbEAnHMerEOywgGB/D7hAZ9CvrtJ+PrCi9A/thlDW/MbU4ZchGg
-	 jSYlOwaYmncaScFuvEfz53o2WwSSiX6nGehuE3E0uVqwH4BHHhdGgCmpeBxdMCT8Dlg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=anyfinetworks.com;
-	spf=pass smtp.mailfrom=anyfinetworks.com;
-	dkim=pass header.d=anyfinetworks.com header.i=@anyfinetworks.com header.a=rsa-sha256 header.s=google header.b=gQkPGBE6;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.181
-Received: from mail-vk1-f181.google.com (mail-vk1-f181.google.com [209.85.221.181])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=RusUpsAwdbbuUuSW+KfEZuUd9V+sMnYCF4d+TjOC7pI=;
+	b=CFRgBnIz4np6Asandcr44AZLtgdBFvEyQvw0DEKdo2wXB6k9KHgg8wrHoF/D+Kflx1Ra
+	 yJRu210iyMNEfMOMTSvIhewE9LkUzvOCGb1Z+Rt0cwCHwtC05xnwMxpAcYJiiVxVS9P9P
+	 vMtjfW2UomctdW4C3ipP7OlhIafCtQal4b3OZuFgAcWiRuT3+nld8QFP1NV47ok2XZGSt
+	 0i9jntg01QANd7GRHDUlovAGXF+s5gRvbscpoo+130gxBE1iOXujvPjtboF1HyKsYTxAL
+	 MDgjG4TtlvxWNGYxFXmN1Vtm46JJ7WKIor96FkGVrRaH+3Zj9EH0zQk721CwkEFNQ4g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oQiomuxX;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A49F606A31F
-	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 20:42:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A49F606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=anyfinetworks.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=anyfinetworks.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E10AB606A683
+	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 21:05:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E10AB606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=anyfinetworks.com header.i=@anyfinetworks.com header.a=rsa-sha256 header.s=google header.b=gQkPGBE6
-Received: by mail-vk1-f181.google.com with SMTP id 71dfb90a1353d-5f1da282e4cso6447806e0c.0
-        for <stable@vger.kernel.org>; Fri, 01 Jan 2027 12:42:26 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798836145; cv=none;
-        d=google.com; s=arc-20260327;
-        b=RVW1rr5hranrwCh1tik+iqUSXYRNoeZ64PBtaIM4mc95myOccVIpHfFChsLJekMCbC
-         7D6rIoGfq/stq3oL+r/gwkEf8ynu4yOsQ0lY4KPNxrKClUf8qMmip2awDVs69I44qndu
-         MSd7BVOuJh7xaSi2hb4+3uoNJK2ZW4tYdTquSko3rBsNlTqfC1oOBXNSeInvzzrNfoTF
-         N0zF40QzbqHv9cojRXaB7wxxM256w3zM11k5VgDSNeGTNwUmX9mct2F4jCvsd9Mg+NLU
-         8Kgop24oeqeOevdR5VW9EZIngJPQcUbryFM6QwODqUxoY/xqgb+0aPncaZ/Cft4W6IPM
-         IyMw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=AUJolgaQRyGQdRKYBi8mDrUIjOfnNfr+rMIw5Pi+Th4=;
-        fh=II/yIEFM7xlevanYvcNFCCcivS5WXIZ5TTZeJ9sB7A8=;
-        b=akyXqMmvxwVD2cQC1ZDDGQMBYj2PDoQtykWm1igJGCL2jI9nBSSkcTq0mnFhw+XBEv
-         VIrat1OVsHlS0TU8Bq93nYtQvOW4dPMNSGJGiPtMCEy8pyPcMbm7uvzog1AlbX4lJGNg
-         7bwo+IrHct3r/mXOXALW7uOVKUjNf9uWIORbe89bAkzbnJa2ti2TIHpwCm441z/Xiqt+
-         7jO0PfgbxmbS6oMj457Ywj72hBLxqerK7LzGK+FzYoK1PP9Q5lT/7bQH/zhO9W4uORIr
-         cvMQxrtT26sKIIY2xd7Y+4esGbIwbXjEYBYogScx3kQx6GsXRUpzg2Qc/i62ylaCbbLq
-         QDlg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oQiomuxX
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bdbf05de88so64394405e9.2
+        for <stable@vger.kernel.org>; Fri, 01 Jan 2027 13:05:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=anyfinetworks.com; s=google; t=1798836145; x=1799440945; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=AUJolgaQRyGQdRKYBi8mDrUIjOfnNfr+rMIw5Pi+Th4=;
-        b=gQkPGBE6I5obm4i59a23w0SjqLdv0mcY+dLjS3A8w0OprHcFt7WLMKBNnLG1Qbn5BT
-         miLy6CEIoJTW5xFP1ToXn+82/x3skG1L9HRByZ8bAWe/Vy6svRum6gZ0v5RW2xQFJfV8
-         1vZlfIHrpzPs35NJEz6Xydd5GVBFM3ierq4kB18KLAb7Y3R3tZCxR/1GEO0s2+arTGNc
-         3pNTx6qWSlp7nx/niC5PlJ4xZ+HzXrzNuqbSQOBczHR0/fTbQLsJNzzWonDYgM65BqAL
-         r0y6rVIa5Qh3xu2DXPHFKeWzaUwEID9XDLnxEFvdKZ/qjnduSvW4q3NZLHPBkw7zfkvi
-         17ag==
+        d=gmail.com; s=20260707; t=1798837500; x=1799442300; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=RusUpsAwdbbuUuSW+KfEZuUd9V+sMnYCF4d+TjOC7pI=;
+        b=oQiomuxXfSgnRPtnoaPhIrzDaG2caBJCT2QiPn4yn8ISDv9uqhd1auFQ0Db/dm4l3T
+         g0zjjCHKXmjEzfqVsci0s5ekwEbdMaqW7lVIN5B1/NNXA/XaOiytwyBj9GiUttI5739M
+         FFeCU2U0LaNZ+0frWzsUVnsfeFmyH+CZH/A1rokscc87N5C2vrRlmmOwNIfwFdLdKQRW
+         NkIuf0wZQTXQwiedXh/npHnJm6LDUbdAvZ4XKQjjRy8zzH0EDaY1yRdb4gKAju+dNk0/
+         fic+y+QJdW76b2Q7LnrdWv+yo7RL02zwpkEcR04M1shbgubHQCeDZ7bPsk4vGupOWgHS
+         ToNw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798836145; x=1799440945;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=AUJolgaQRyGQdRKYBi8mDrUIjOfnNfr+rMIw5Pi+Th4=;
-        b=y6sxnl2xyhFFPQg5fosNWAku1cz/8pFVoEdmzuucJNnXD0LGsSpwYWUQz01wDfs1yK
-         C/8T5PsqCAPo4KLBT6pN5s/SJS/RqMe6ump7yi0R2Fhtnw74+mQFAY4efZShHTkB8/FK
-         sSJWMC2+T8BRLjUA6GrtuAOJ3/gQxmIsg3+aCBvMLngDMB9Q65VJBwBAKDVaHiUzuK/d
-         UNlMrhrkPj4WVP3XAUjBQ1JFU27DU7z1aSN3j5/wm0Knhs0AySMd9xC57ZKQqotmFzfe
-         nQP1BDcdsF0dzeMqBNNMK4cdCn3o1XA7SLMqVdk9AfuE4mLUh5IWYgAfQ08GKKpenLGW
-         LqRQ==
-X-Forwarded-Encrypted: i=1; AL+hErF0k8N71/WDsQUZbp3zVKrPOPMwesUOzxOyMf4E9EkR+EqvEx4NczOgBZPEK8k5L9zSH6JaUcI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFptOpNKe56gdVA8xOPrN0vmNub88eocEl7hJbxK0oFZ8ZVfqN5
-	x8l6eH7+UEZ5qJ5/+1Hd9LkFnFDkp8T7HTRwHhve40hTXLUAj3sbpQNX/yt5XmVGDk+Yv+KeQPL
-	F/McCVd7keM5e2MHkwIKsj6dsb9wWX2SEIkHKAXFM1A==
-X-Gm-Gg: AZFdTZc59iEMCivzwFJeV/nSfGX34SHU8KpxX9tBm61cFVuaj6gAhlAHgpHbwXyJ+WZ
-	7ApxYXIhMZwjKP+XOZFaGWJA+TvpnA1yDa8KAPjoPI2MvEbfSiirPB4ALZHwSmOQRCE+98Vd3tI
-	U+EjrAZ28z69q/mofT+yffLTH2jQoRiWsPe8rYu05SdGgYEUsarclAbhdhHi57n8c2k9w05GHQV
-	enUDqlp77L01FsV9eTpkyvfqoNuP5J8nnCjyYBFefqraupJ6z0/3lf+oc60sghTN1iUzoyZbycv
-	IaRWu2KaE0GELMOXpc+PDQAYRVZBHtNnhjZgWgQXc8e63vhMXMpQpGIManwf8HurTD91R5CasNH
-	0kfBh7C9P0x16IvEin4H3brkQwger0VzEBs/gMcYgLTTbXeqRPFXR+bPMmw==
-X-Received: by 2002:a05:6122:45b:b0:5f0:2b3a:3882 with SMTP id
- 71dfb90a1353d-5f1f2416877mr4908233e0c.3.1798836145648; Fri, 01 Jan 2027
- 12:42:25 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798837500; x=1799442300;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=RusUpsAwdbbuUuSW+KfEZuUd9V+sMnYCF4d+TjOC7pI=;
+        b=O130c0KKxNG0LDcqDdhkeoaFHlxAUetKpjE6Zmo1ltzFaK8NEd8JlRcT1Pl0b83e5d
+         BsLSmOTSoktmRgmy1ALzYPL8qMlqcnlTnepoc4MHTxYoExaamnv2SRXSTmIoV31FZWBp
+         YUrXk6ER9k6RY/pruJHZ5odDYVLHfhwIijVErkGvBiFivf/qEFRTWUoFeXxcBU3NnCk8
+         ooYodc5wXKysAcQl3ET8EljbmyUYNCy6aj/9+P4YVs3PgE9ES2DKbh8dVQYSRaGg/wwW
+         UD3YrJ1yRnnv0yksOEiqzmdKSGVV/Be8eQa9bauFPmUVdKnuNCnrS++r82D6BY/QZA+V
+         LlMQ==
+X-Forwarded-Encrypted: i=1; AL+hErE1r59wSIOHMzd9LR2ypNjGHJwMfE6LUdCGcZYd5cqaUHUsor45fFW4PCk9DGS4qAgsTPD8Yq8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFMjnVqk5ksXTrO3TUrQIvGhUraeAZPrt7OTRkQN0jqbrm/fB1a
+	h0TvaqVHHCVL0EkWcK392bRjTclm+SZaX0gkhE44HtSg+eevbIudpi0=
+X-Gm-Gg: AZFdTZcM/JrlgTfyo5Hegvyy0eiifZ9/RplUcUuQL0u+OXVPfuJ/dKb83QmU0H7FKXR
+	IeVK5+TuHqXYhR7wi4MHjGG/vZMmQ/oiNiuQbLj+eLmc6V2tu80IJyBdqfKA/U12KQVsjsqbWFz
+	nys5OqxIoxyxMHFRe0xJBQMq2Wyx2keahk0iDB4CBDyF+nawHu0AkRPUY4b1o7Cb3/8DAuGKD8l
+	WLJLWqFlobPL+dOkHY2X73+QaeS4f8luuOGBDitbXclAd/ABPiOc0cryTHOd//0e7alVR5m9bXk
+	y62mWrX4l+P6YKIKupXjfgoDM94DypBdh6kJUvsK+K0/gOCcmLb8YrenOC9eB2DAdaldXM6RWcc
+	ZacQxD3d0gRHYFTlZyGRfDJxKZuHQBibqsb5hGG3Y57eBForaX//bi6xF2dp/R4qzvrQjslrYq8
+	rCk30W9FVHXKfiH26rilsVUz4yo599d5+Dt4TfRsdExTNN3XEIx5Z+JJtul36ZuPSltz1P9WdqM
+	bH1BG/42scs3v1FjcoGeKiEPv5XYXE68s0/wpbi2ME+gfvVWz+Vtkyd7+icDTRA1gIb/eVG8qip
+	rvdD/L7YxdJt/PG2QdrIG+yBYxdlJDo5RWF+
+X-Received: by 2002:a05:600c:3f0d:b0:4bc:2e89:8d05 with SMTP id 5b1f17b1804b1-4bdcf85be62mr466680705e9.3.1798837500179;
+        Fri, 01 Jan 2027 13:05:00 -0800 (PST)
+Received: from localhost.localdomain ([2001:41d0:303:db6b::])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda4ad9a82sm673083765e9.3.2027.01.01.13.04.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 13:04:59 -0800 (PST)
+From: Tristan Madani <tristmd@gmail.com>
+To: Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	Allen Pais <apais@linux.microsoft.com>,
+	Hamza Mahfooz <hamza@kernel.org>,
+	Naman Jain <namjain@linux.microsoft.com>,
+	Saurabh Sengar <ssengar@linux.microsoft.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Markus Elfring <Markus.Elfring@web.de>,
+	linux-hyperv@vger.kernel.org,
+	stable@vger.kernel.org,
+	Tristan Madani <tristan@talencesecurity.com>
+Subject: [PATCH v4 0/2] Drivers: hv: hv_balloon: validate unballoon requests
+Date: Fri,  1 Jan 2027 21:04:49 +0000
+Message-ID: <20270101210451.2817335-1-tristmd@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,51 +103,55 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261229193312.1130089-1-utkuerol71@gmail.com> <20261229194206.1132404-1-utkuerol71@gmail.com>
-In-Reply-To: <20261229194206.1132404-1-utkuerol71@gmail.com>
-From: Johan Almbladh <johan.almbladh@anyfinetworks.com>
-Date: Fri, 1 Jan 2027 21:42:14 +0100
-X-Gm-Features: Aa3M54r31mamS4WQqnbQtvqQeZ7dvYDqhEPpxLVtrdI8EgjhsWNJ_VaczyHbII8
-Message-ID: <CAM1=_QT8HVW4yBncPb5TfQ76tsw5S2T5kEyYvOF6CBfUVa6w3A@mail.gmail.com>
-Subject: Re: [PATCH bpf v2] mips, bpf: Do not count a NULL-slot tail call in
- the MIPS32 JIT
-To: Utku Erol <utkuerol71@gmail.com>
-Cc: ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, 
-	memxor@gmail.com, paulburton@kernel.org, tsbogend@alpha.franken.de, 
-	martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev, 
-	jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev, 
-	bpf@vger.kernel.org, linux-mips@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 29, 2026 at 9:59=E2=80=AFPM Utku Erol <utkuerol71@gmail.com> wr=
-ote:
->
-> emit_tail_call() decrements the tail call counter and writes it back
-> before it checks whether the target slot is populated, so a tail call to
-> an empty slot still consumes one of MAX_TAIL_CALL_CNT.  The interpreter
-> checks the limit first but only counts a tail call once the target
-> program is known to be non-NULL (see commit 3733f4be2870 ("bpf: Do not
-> increment tailcall count when prog is NULL")).
->
-> As a result, after MAX_TAIL_CALL_CNT (33) tail calls to empty slots the
-> JIT refuses a subsequent valid tail call that the interpreter still runs.
-> After 32 of them both still run it.
->
-> Keep the decremented counter in a register and write it back only once
-> the target program is known to be non-NULL, so the counter matches the
-> interpreter.  Load the program pointer into the other temporary so that
-> the counter does not have to be read again.  The same problem was fixed
-> in the s390 JIT in commit e4094d56c559 ("s390/bpf: Do not increment
-> tailcall count when prog is NULL") and in the powerpc64 JIT in
-> commit 521bd39d9d28 ("powerpc64/bpf: do not increment tailcall count
-> when prog is NULL").
+From: Tristan Madani <tristan@talencesecurity.com>
 
-The 32-bit and 64-bit patches appear to address exactly the same
-issue, but have different commit message titles and descriptions.
-Could you submit them as a single patch series and use consistent
-wording? This would make it clear that they are two
-architecture-specific fixes for the same underlying bug.
+balloon_down() trusts the range count and the PFNs of an unballoon
+request. Patch 1 validates the length of the request. Patch 2 makes
+the driver keep track of the pages that it ballooned, and free no other
+page.
 
-Thanks,
-Johan
+v2 marked ballooned pages in struct page. The automated review of v2
+pointed out that the struct page of an arbitrary PFN cannot be accessed
+safely from the channel tasklet, that pages could be freed before they
+were reported to the host, and that a transaction was still confirmed
+after one of its messages had been rejected. v3 tracks the pages in
+bitmaps with a lock of their own, which addresses the first two, and
+remembers a failure until the end of the transaction.
+
+v4 only changes patch 1. In v3, a request that was too short could leave
+the failure set, and the next transaction was then not confirmed.
+
+The unballoon response has no status field, so a transaction that was
+not carried out in full is not answered. Please let me know if you
+prefer a different behavior.
+
+Testing:
+- On mainline with KASAN and lockdep in a VM, with the channel send
+  replaced by a stub: malformed and partly valid requests, transactions
+  of several messages, failing and retried sends, and balloon_up()
+  running against balloon_down() on another CPU. All pages were
+  returned and the counters were back at their initial values.
+- Backported to 6.12.117 in a Debian guest on Windows Server 2025
+  Hyper-V with Dynamic Memory: the host ballooned 352768 pages and
+  returned all of them in 11 unballoon requests, with memory hot-add
+  in the same run. No request was rejected.
+- Built with W=1 for x86_64, i386 and arm64 with 64K pages.
+
+v3: https://lore.kernel.org/linux-hyperv/20270101144222.2342427-1-tristmd@gmail.com/
+v2: https://lore.kernel.org/linux-hyperv/20270101102355.1971008-1-tristmd@gmail.com/
+v1: https://lore.kernel.org/linux-hyperv/20261231184334.4043747-1-tristmd@gmail.com/
+
+Tristan Madani (2):
+  Drivers: hv: hv_balloon: validate the length of unballoon requests
+  Drivers: hv: hv_balloon: only free ballooned pages on unballoon
+
+ drivers/hv/hv_balloon.c | 261 ++++++++++++++++++++++++++++++++++++----
+ 1 file changed, 236 insertions(+), 25 deletions(-)
+
+
+base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
+-- 
+2.47.3
+
