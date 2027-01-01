@@ -1,102 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798837504;
-	b=wiio+Av6sAkPI/ZyH8JyNOVPqQ/eAoi8r7GMvz/ThCkDSYVOFOPA4JJK/RXH5x+Ma17r
-	 ATcULmZdAAcf0i3rX5+a5O8/S7DPUh3RfGtqXITpvwaC+8W0qb9U+28nUODTRDAe8EPwh
-	 AeY0zhOrcdQh7Jm1Qu3a9RYbddkAzapuwSN3phm9jwlq4wwbLrmvP1+Y94QwwY5eXQrNS
-	 52dbQlBETqt6kX07esonmECmEYgtnmPfi2YhJTTca0sSiHkNuzYPDBIkAo8AUOJoUgkAL
-	 yatDSO0KpN6bJy+56yEB/yEAlLDOeQYQRkscxFIcbod8FQslJ07WYqw5faqeATq+MNw==
+	t=1798838101;
+	b=H5Q8dB3ieLIGL4Lnf1JWHtq/LA6B0lZKaOfLqoe5plS5poEVelZ/BS4d+aGHaoaQjQGd
+	 Kht7lY7JxfFaWiMCrfEIMu4qEfjF3x2VKREzBVGZuNFU97geHRfnCAHvGK5AW4T7v+hKN
+	 9U/EypQho3LnZuqrdueP2EmRwcCs48F3sC9T1dICg9GOZvnymUZI9Wiff4GdhuN5LigfH
+	 /+aJCpftznzyLtvPZDEyPBnt3XaV5aJ8A4fvP/D1DxyakPIfPkHpqvNRtTCjSkP/iZxZS
+	 uIueJ0hjvj+fQwuaeEmkcL9d475u7QrYvL/7Ep+WsFSNObqXvdtqryXXGwug9TwvctQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798837504;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=+5o+hGMLMlyyJfHgyk7bDMWuuN8TqajCK/rSCdf6KIY=;
-	b=fmXXVJKaOSZSt0ZsiJEtDsBfHpQa8JWgCIfUAfb88ds+mLlVpRJ2yYXO3TxK/CoN+vjv
-	 IzXC1/QgwqyTqs8c6B7hZXmzulYJAledtyP+HdrXSTufrHRSBOmAXF9fuKu3KvkO4oMtH
-	 A3nFa4FC1e425/4S5+uYjfUZrymf/Zp8NOeVT5ugvGbTu7YnArCfZ8tU7jC7uUP+QkXLN
-	 0k3ZUXDYiIvTZd8X/xklEaZycIFXFnIv/xN+X5iSM6XVF22jppaPD4YT1eYSrnKJ1rMRW
-	 WWKf0vyHKNYzkKkxnjlLc9scY5gi1zT0FdIM4aSucX6IGIpQbmfQ6P7+Y5Qm1/jsgKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798838101;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=jOVlr4HGN6cF1hJ/hPReAwUIWziqN6WhhkLxvKz23+w=;
+	b=1DuCg99gmsg7+WOyw8EsqEZvs0AvPjOpkKeHU7Zyo0c00fe3auelkosA+F9ZjsA4VoTm
+	 aeKz1IHZB+l3p/h6CFkyVPTNerK27m4E2Vk0yzJvnTPc4Y+pKQ9dpnBgUD5DrkC1ZmLT6
+	 lSCxqffZ3jd7oaQ2aaDAKZFoUw+RxrbwlFsheBUs57K9QA8PWZ9MYW0NtiFuAXB79bjBQ
+	 LeJ9QcXqv9N1s5EK8QYJPEARnERqCXKsF2AOK9aEsVGgwCdDPFXUIUrMMfi+nVmP3K1Ga
+	 QggDjjiYTBQHjdEVubejWqY4vL8idcjvTphu7Y+6r0wm+nGWQGgN1dlsBaxHKMXjGfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JPtLbbrG;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jvESww5z;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30BAA606A686
-	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 21:05:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30BAA606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D674F606A31F;
+	Fri,  1 Jan 2027 21:15:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JPtLbbrG
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bd97590eb2so73790655e9.2
-        for <stable@vger.kernel.org>; Fri, 01 Jan 2027 13:05:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798837502; x=1799442302; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+5o+hGMLMlyyJfHgyk7bDMWuuN8TqajCK/rSCdf6KIY=;
-        b=JPtLbbrG1PxQBd3Mu1zM5uqHVk9u2ZNcyR/X4O6xG+bBoy2WhASP14C3O+WndVAyur
-         gP2TZV4eOAU5dSlkqpHn3eVrtSfTbVWFh73SpsPLLh3eZdPS/ylK+bDvVbrFr8ONpmi8
-         UA834eW0Qg/eYuf7HEhnGVTQnJr+5ujtULN6TIx481qDFQ58MTiEL6NCUhwHHSvUhTrm
-         V6anpSAz1uumrpnPnfNthaqLioXJe0Ekwhkbbu9IO7dTD7d43aAReP7KwgZp7fi0tGmj
-         imVUluMERZjjY1/eHnz5G6CSQ9TRdzuorNPm4V+OYbXj21CPC3dqWQH5ZO/sQgS3K9Wq
-         rJcQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798837502; x=1799442302;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+5o+hGMLMlyyJfHgyk7bDMWuuN8TqajCK/rSCdf6KIY=;
-        b=0Cr43UAPR4cIxnWlEB8wQJ98arNrtc2AD1y9M/T92FruUOZBHpN6U6h4lYQ4mwmz+i
-         m+8oeSekG4pUWKPrmT+gmHIraKx55qDW4xRfcvA2xvvgP0uLANcFF67Bn5gPiBbbnDUj
-         NQHbVsy0NXjQiRdK5XOykFXp4A7IQzQCpIMZ+WQlazKUd712u1paicXtcT/4T6jP2GMz
-         kb4SVOntmySFkGdW+7fswNAUdA8eygU0eLckuKU+CJ60c3qAdyEUZxVR2hz40YdO6NuD
-         nnd+FWgXJtDpmmfWQA+pqGSsyk9v1Z7WIX6X583QCGbcPxUhlVy4UJku0ubyusljo+87
-         8MYA==
-X-Forwarded-Encrypted: i=1; AL+hErErZHHbi9taSzrQh6xpJCW6L9/svO7ZazpvK4LS2aDw30PvO/WLTw+VcinF6hYz3XyBp8nZ0e8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGzVklc35vS1J25gEZRp4WH/O0uQLQEjEaebyX496EqOnYAn+2P
-	1ZgfWj0HakMG74R7PMzHjBHFP5KXI12OpPvDui+5gogLlPifR0si9Nk=
-X-Gm-Gg: AZFdTZcPBIXOwomn7+6tMXtr6O7dX6ZCN983y99uI8OXXyzHWxbu2oRFlZk+A7DlTnY
-	3446QybxaX8R1adp6kWWg6hg9REgkKobywZzrkQK9d9jkvF334z8PcVKUKEBffC4iS1jxlMkJ3h
-	yOzIlEurJDPm5e7Q1ua2FTzNbdbXVBR+I8DbhMbJGsqJdSPn+Nc3mBlKvpjSzH5Ro4cJwGLGcSR
-	ffXuSVvyjwXc7BMMaEbPxnlzBbOPmvAWwg0zzzBnewBTebogXWD5J5v09OsHmJ0BOIgLKru2V/t
-	i9kPjZtWQCguRrG9qt81DEP8Q/1GUJDq1OgFb6NF63YFJ05nSR03PxZCYRVRbZcdZBURSHJR+u9
-	1LY54OEU+XT3rTGfyRj2VjFD3fcxllcYUYqeQpZwMRoskqzRY0TWcto/mp6JIXyLNKBtpSjtJl3
-	HR9eTArL8CR7jR/J/PNXxhNKMaqVApdvDoneiUDxQn2IMNwMAtVp6NI6QQjgdFoop9XwlVPP+cx
-	703LvEdi8bFf24RHm/Wi3xhPZYz4Gc+HsE07N5/BYjIGJXqdAA50tQsvXrxUcT32+hIABbfJaPO
-	KJy1lz9bx+6nEqUTEtpTTD+amgToebZOSo2Udw==
-X-Received: by 2002:a05:600c:3ba5:b0:4bd:b4f2:261 with SMTP id 5b1f17b1804b1-4bdcf8be6e3mr499611435e9.8.1798837501380;
-        Fri, 01 Jan 2027 13:05:01 -0800 (PST)
-Received: from localhost.localdomain ([2001:41d0:303:db6b::])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda4ad9a82sm673083765e9.3.2027.01.01.13.05.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 13:05:01 -0800 (PST)
-From: Tristan Madani <tristmd@gmail.com>
-To: Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	Allen Pais <apais@linux.microsoft.com>,
-	Hamza Mahfooz <hamza@kernel.org>,
-	Naman Jain <namjain@linux.microsoft.com>,
-	Saurabh Sengar <ssengar@linux.microsoft.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Markus Elfring <Markus.Elfring@web.de>,
-	linux-hyperv@vger.kernel.org,
-	stable@vger.kernel.org,
-	Tristan Madani <tristan@talencesecurity.com>
-Subject: [PATCH v4 2/2] Drivers: hv: hv_balloon: only free ballooned pages on unballoon
-Date: Fri,  1 Jan 2027 21:04:51 +0000
-Message-ID: <20270101210451.2817335-3-tristmd@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20270101210451.2817335-1-tristmd@gmail.com>
-References: <20270101210451.2817335-1-tristmd@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jvESww5z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7115F1F000D1;
+	Fri,  1 Jan 2027 21:15:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798838101;
+	bh=jOVlr4HGN6cF1hJ/hPReAwUIWziqN6WhhkLxvKz23+w=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=jvESww5zd8+760obbra9XhOQeZUfV1QA9t2xBGT09yKgEDWyM1mcgmzpuJNb0tPoO
+	 w/4+NebSvV2+XelOdo7QGf9UBRSH/hhWuLhWLbpA3molJWk8U1vH93bPZMbnWm3VBF
+	 yjoBVEG4dxkzNL5YfX8Z5v+dqCUmQ0IKqMsQ3K8A18038iBSgRt/rbNCemWfNrqQDA
+	 UQtcLCVV7L1wdNeLzZnzD/zOvxXyX5DwHNWtW+9OQGnSFV3mI5YTIO9mjWwq1iFH8b
+	 7aOrZRb9OMVPHlnaug0BjtVwVt3oUh/86DRcuYIuE7zrnTlLbenrQb14tSm4xb0dbN
+	 XwCLPfIdLwPzQ==
+From: Sasha Levin <sashal@kernel.org>
+To: Mark Brown <broonie@kernel.org>
+Cc: David Lechner <dlechner@baylibre.com>,
+	Jonathan Cameron <Jonathan.Cameron@huawei.com>,
+	Joseph CT Chan <josephctchan@google.com>,
+	David Jander <david@protonic.nl>,
+	=?UTF-8?q?Th=C3=A9o=20Lebrun?= <theo.lebrun@bootlin.com>,
+	Dhruva Gole <d-gole@ti.com>,
+	Tudor Ambarus <tudor.ambarus@linaro.org>,
+	linux-spi@vger.kernel.org,
+	Sasha Levin <sashal@kernel.org>,
+	stable@vger.kernel.org
+Subject: [PATCH 1/5] spi: Use the irq-safe u64_stats helpers for the statistics
+Date: Fri,  1 Jan 2027 16:14:54 -0500
+Message-ID: <20270101211458.666075-2-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20270101211458.666075-1-sashal@kernel.org>
+References: <20270101211458.666075-1-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -108,362 +68,113 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Tristan Madani <tristan@talencesecurity.com>
+The statistics of the SPI core are per-CPU u64_stats counters. On a
+32-bit kernel they are guarded by a seqcount, and the writers don't
+disable interrupts. Drivers like at86rf230 and mrf24j40 call spi_async()
+from their hard interrupt handler, and it counts the call in the same
+statistics. That update can nest in one that runs in task context on the
+same CPU. Booting a 32-bit ARM kernel with PROVE_LOCKING and mrf24j40 on
+spi-gpio in QEMU gives
 
-free_balloon_pages() converts every PFN of an unballoon request with
-pfn_to_page(), clears PageOffline and frees the page. Nothing checks
-that the PFN refers to a page that the driver ballooned earlier. A
-request that names any other PFN frees a page that is still in use or
-touches a struct page that does not exist, and a range with a large
-page count keeps the channel tasklet busy for all of it.
+  WARNING: inconsistent lock state
+  inconsistent {HARDIRQ-ON-W} -> {IN-HARDIRQ-W} usage.
+  swapper/0/0 [HC1[1]:SC0[0]:HE0:SE1] takes:
+  (&__s->seq#2){?.+.}-{0:0}, at: __spi_async+0x34/0x158
+  {HARDIRQ-ON-W} state was registered at:
+    u64_stats_update_begin
+    __spi_sync
+    spi_sync
+    regmap_spi_write
+    [...]
+    mrf24j40_probe
+  Call trace:
+    u64_stats_update_begin
+    __spi_async
+    spi_async
+    mrf24j40_isr
 
-PageOffline does not identify a ballooned page, because
-hv_page_online_one() also sets it on hot-added pages that are not
-backed yet. It also cannot be tested safely, as the tasklet cannot
-prevent the memmap of an arbitrary PFN from being removed.
+The nested update makes the sequence count even while the interrupted
+one is half done, so a reader of the statistics in sysfs can get a
+half-updated counter. In a VM, with a test module as the controller and
+transfers of 1 GiB, "bytes" was sometimes 2^32 too low.
 
-Keep track of the ballooned pages instead, with one bitmap for each 2M
-block that has any, and look up a PFN there before its struct page is
-accessed. The memmap of a ballooned page stays in place, because
-memory offlining fails on a PageOffline page that holds a reference.
+Use u64_stats_update_begin_irqsave() and
+u64_stats_update_end_irqrestore(), as u64_stats_sync.h asks for if a
+writer can run in interrupt context. On a 64-bit kernel they do not
+disable interrupts, so nothing changes there.
 
-Mark pages as ballooned when the balloon response is sent, under the
-same lock. A request can then not free pages that balloon_up() is
-still working on, and the pages of a response that could not be sent
-are freed without looking at the bitmap. The lock also serializes the
-updates of num_pages_ballooned, which were done from the channel
-tasklet and from the balloon work without a common lock.
+Found while analysing a report from slockdep, a static lock-order checker.
 
-Stop processing a range at the first page that is not ballooned. The
-work done for a request is then bounded by the number of ballooned
-pages. Continue with the next range, so that pages which the host did
-return are not lost, but do not confirm the transaction.
-
-Fixes: 9aa8b50b2b3d ("Drivers: hv: Add Hyper-V balloon driver")
+Fixes: 6598b91b5ac3 ("spi: spi.c: Convert statistics to per-cpu u64_stats_t")
 Cc: stable@vger.kernel.org
-Signed-off-by: Tristan Madani <tristan@talencesecurity.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
-Changes in v4:
-- None.
+ drivers/spi/spi.c       |  5 +++--
+ include/linux/spi/spi.h | 10 ++++++----
+ 2 files changed, 9 insertions(+), 6 deletions(-)
 
-Changes in v3:
-- Track ballooned pages in bitmaps and not with a tag in page->private,
-  so that no struct page is accessed before the PFN is known to be a
-  ballooned page.
-- Mark pages as ballooned when the balloon response is sent, and free
-  the pages of a failed response without the check, so that none are
-  leaked.
-- Use a separate lock, taken once for up to 2M and without disabling
-  interrupts, instead of ha_lock for each page.
-- Use scoped_guard() and guard() (Markus Elfring).
-- Continue with the next range after a rejected one.
-
-Changes in v2:
-- Split out of the v1 patch.
-- Identify ballooned pages by more than pfn_valid() and PageOffline().
-- Stop at the first page that is rejected.
-- Ratelimit the warning.
-
- drivers/hv/hv_balloon.c | 213 ++++++++++++++++++++++++++++++++++++----
- 1 file changed, 193 insertions(+), 20 deletions(-)
-
-diff --git a/drivers/hv/hv_balloon.c b/drivers/hv/hv_balloon.c
-index 5856def2d6b7d..a67dd3f418521 100644
---- a/drivers/hv/hv_balloon.c
-+++ b/drivers/hv/hv_balloon.c
-@@ -8,6 +8,7 @@
- 
- #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
- 
-+#include <linux/bitmap.h>
- #include <linux/cleanup.h>
- #include <linux/kernel.h>
- #include <linux/jiffies.h>
-@@ -26,6 +27,7 @@
- #include <linux/percpu_counter.h>
- #include <linux/page_reporting.h>
- #include <linux/sizes.h>
-+#include <linux/xarray.h>
- 
- #include <linux/hyperv.h>
- #include <hyperv/hvhdk.h>
-@@ -500,6 +502,28 @@ static unsigned long ha_pages_in_chunk;
- 
- #define PAGES_IN_2M (2 * 1024 * 1024 / PAGE_SIZE)
- 
-+/*
-+ * Tracks the ballooned pages of one 2M aligned block of guest memory.
-+ *
-+ * nr_pages: Number of pages allocated by alloc_balloon_pages() and not
-+ * freed since, whether or not the host was told about them yet.
-+ *
-+ * ballooned: The pages that were reported to the host, and that the host
-+ * may return with an unballoon request.
-+ */
-+struct balloon_block {
-+	unsigned int nr_pages;
-+	DECLARE_BITMAP(ballooned, PAGES_IN_2M);
-+};
-+
-+/*
-+ * All balloon blocks, indexed by pfn / PAGES_IN_2M. Blocks are added by
-+ * balloon_up() only. The lock also protects the contents of the blocks and
-+ * num_pages_ballooned. Like the pages, the blocks outlive an unbind of the
-+ * device.
-+ */
-+static DEFINE_XARRAY_FLAGS(balloon_blocks, XA_FLAGS_LOCK_BH);
-+
- struct hv_dynmem_device {
- 	struct hv_device *dev;
- 	enum hv_dm_state state;
-@@ -507,7 +531,8 @@ struct hv_dynmem_device {
- 	struct completion config_event;
- 
- 	/*
--	 * Number of pages we have currently ballooned out.
-+	 * Number of pages we have currently ballooned out. Updated under
-+	 * the lock of balloon_blocks.
- 	 */
- 	unsigned int num_pages_ballooned;
- 	unsigned int num_pages_onlined;
-@@ -1187,24 +1212,174 @@ static void post_status(struct hv_dynmem_device *dm)
- 				VM_PKT_DATA_INBAND, 0);
- }
- 
--static void free_balloon_pages(struct hv_dynmem_device *dm,
--			       union dm_mem_page_range *range_array)
-+/* Account for pages that are about to be ballooned. */
-+static int balloon_block_get(struct hv_dynmem_device *dm, unsigned long pfn,
-+			     unsigned int nr_pages)
-+{
-+	unsigned long index = pfn / PAGES_IN_2M;
-+	gfp_t gfp = GFP_KERNEL | __GFP_NORETRY | __GFP_NOMEMALLOC | __GFP_NOWARN;
-+	struct balloon_block *block;
-+	int ret;
-+
-+	scoped_guard(spinlock_bh, &balloon_blocks.xa_lock) {
-+		block = xa_load(&balloon_blocks, index);
-+		if (block) {
-+			block->nr_pages += nr_pages;
-+			dm->num_pages_ballooned += nr_pages;
-+			return 0;
-+		}
-+	}
-+
-+	block = kzalloc_obj(*block, gfp);
-+	if (!block)
-+		return -ENOMEM;
-+
-+	block->nr_pages = nr_pages;
-+
-+	ret = xa_err(xa_store_bh(&balloon_blocks, index, block, gfp));
-+	if (ret) {
-+		kfree(block);
-+		return ret;
-+	}
-+
-+	scoped_guard(spinlock_bh, &balloon_blocks.xa_lock)
-+		dm->num_pages_ballooned += nr_pages;
-+
-+	return 0;
-+}
-+
-+/* Undo balloon_block_get() for pages that are about to be freed. */
-+static void balloon_block_put(struct hv_dynmem_device *dm, unsigned long index,
-+			      struct balloon_block *block, unsigned int nr_pages)
-+{
-+	lockdep_assert_held(&balloon_blocks.xa_lock);
-+
-+	dm->num_pages_ballooned -= nr_pages;
-+	block->nr_pages -= nr_pages;
-+	if (!block->nr_pages) {
-+		__xa_erase(&balloon_blocks, index);
-+		kfree(block);
-+	}
-+}
-+
-+static void free_offline_pages(unsigned long pfn, unsigned int nr_pages)
+diff --git a/drivers/spi/spi.c b/drivers/spi/spi.c
+index 198cd81715239..131359a4c3696 100644
+--- a/drivers/spi/spi.c
++++ b/drivers/spi/spi.c
+@@ -496,13 +496,14 @@ static void spi_statistics_add_transfer_stats(struct spi_statistics __percpu *pc
  {
--	int num_pages = range_array->finfo.page_cnt;
--	__u64 start_frame = range_array->finfo.start_page;
- 	struct page *pg;
--	int i;
+ 	int l2len = min(fls(xfer->len), SPI_STATISTICS_HISTO_SIZE) - 1;
+ 	struct spi_statistics *stats;
++	unsigned long flags;
  
--	for (i = 0; i < num_pages; i++) {
--		pg = pfn_to_page(i + start_frame);
-+	for (; nr_pages; nr_pages--, pfn++) {
-+		pg = pfn_to_page(pfn);
- 		__ClearPageOffline(pg);
- 		__free_page(pg);
--		dm->num_pages_ballooned--;
- 		mod_node_page_state(page_pgdat(pg), NR_BALLOON_PAGES, -1);
- 		adjust_managed_page_count(pg, 1);
- 	}
+ 	if (l2len < 0)
+ 		l2len = 0;
+ 
+ 	get_cpu();
+ 	stats = this_cpu_ptr(pcpu_stats);
+-	u64_stats_update_begin(&stats->syncp);
++	flags = u64_stats_update_begin_irqsave(&stats->syncp);
+ 
+ 	u64_stats_inc(&stats->transfers);
+ 	u64_stats_inc(&stats->transfer_bytes_histo[l2len]);
+@@ -513,7 +514,7 @@ static void spi_statistics_add_transfer_stats(struct spi_statistics __percpu *pc
+ 	if (spi_valid_rxbuf(msg, xfer))
+ 		u64_stats_add(&stats->bytes_rx, xfer->len);
+ 
+-	u64_stats_update_end(&stats->syncp);
++	u64_stats_update_end_irqrestore(&stats->syncp, flags);
+ 	put_cpu();
  }
  
-+/*
-+ * Free a range of pages returned by the host. Stops at the first page that
-+ * is not ballooned and returns false in that case.
-+ *
-+ * The struct page is not accessed before the page is known to be ballooned,
-+ * as the host may name a page that does not exist. The memmap of a ballooned
-+ * page cannot go away: the page holds a reference, which prevents its memory
-+ * block from being offlined.
-+ */
-+static bool free_balloon_pages(struct hv_dynmem_device *dm,
-+			       union dm_mem_page_range *range)
-+{
-+	unsigned int num_pages = range->finfo.page_cnt;
-+	__u64 pfn = range->finfo.start_page;
-+
-+	while (num_pages) {
-+		/* A 40-bit PFN divided by PAGES_IN_2M fits on 32-bit, too. */
-+		unsigned long index = div_u64(pfn, PAGES_IN_2M);
-+		unsigned int first = pfn % PAGES_IN_2M;
-+		unsigned int end = min_t(unsigned int, first + num_pages,
-+					 PAGES_IN_2M);
-+		struct balloon_block *block;
-+		unsigned int nr = 0;
-+
-+		scoped_guard(spinlock_bh, &balloon_blocks.xa_lock) {
-+			block = xa_load(&balloon_blocks, index);
-+			if (block)
-+				nr = find_next_zero_bit(block->ballooned, end,
-+							first) - first;
-+			if (nr) {
-+				bitmap_clear(block->ballooned, first, nr);
-+				balloon_block_put(dm, index, block, nr);
-+			}
-+		}
-+
-+		free_offline_pages(pfn, nr);
-+		pfn += nr;
-+		num_pages -= nr;
-+
-+		if (nr != end - first) {
-+			pr_warn_ratelimited("Unballoon request for PFN %llu, which is not ballooned\n",
-+					    pfn);
-+			return false;
-+		}
-+	}
-+
-+	return true;
-+}
-+
-+/*
-+ * Send a balloon response and, if that worked, mark its pages as ballooned.
-+ * This is done under the lock so that the host can return a page as soon as
-+ * it was told about it, but not earlier.
-+ */
-+static int send_balloon_response(struct hv_dynmem_device *dm,
-+				 struct dm_balloon_response *bl_resp)
-+{
-+	union dm_mem_page_range *range;
-+	struct balloon_block *block;
-+	unsigned long pfn;
-+	int ret;
-+	int i;
-+
-+	guard(spinlock_bh)(&balloon_blocks.xa_lock);
-+
-+	ret = vmbus_sendpacket(dm->dev->channel, bl_resp, bl_resp->hdr.size,
-+			       (unsigned long)NULL, VM_PKT_DATA_INBAND, 0);
-+	if (ret)
-+		return ret;
-+
-+	for (i = 0; i < bl_resp->range_count; i++) {
-+		range = &bl_resp->range_array[i];
-+		pfn = range->finfo.start_page;
-+		block = xa_load(&balloon_blocks, pfn / PAGES_IN_2M);
-+		bitmap_set(block->ballooned, pfn % PAGES_IN_2M,
-+			   range->finfo.page_cnt);
-+	}
-+
-+	return 0;
-+}
-+
-+/* Free the pages of a balloon response that could not be sent. */
-+static void cancel_balloon_response(struct hv_dynmem_device *dm,
-+				    struct dm_balloon_response *bl_resp)
-+{
-+	union dm_mem_page_range *range;
-+	struct balloon_block *block;
-+	unsigned long index, pfn;
-+	int i;
-+
-+	for (i = 0; i < bl_resp->range_count; i++) {
-+		range = &bl_resp->range_array[i];
-+		pfn = range->finfo.start_page;
-+		index = pfn / PAGES_IN_2M;
-+
-+		scoped_guard(spinlock_bh, &balloon_blocks.xa_lock) {
-+			block = xa_load(&balloon_blocks, index);
-+			balloon_block_put(dm, index, block,
-+					  range->finfo.page_cnt);
-+		}
-+
-+		free_offline_pages(pfn, range->finfo.page_cnt);
-+	}
-+}
-+
- static unsigned int alloc_balloon_pages(struct hv_dynmem_device *dm,
- 					unsigned int num_pages,
- 					struct dm_balloon_response *bl_resp,
-@@ -1229,7 +1404,11 @@ static unsigned int alloc_balloon_pages(struct hv_dynmem_device *dm,
- 		if (!pg)
- 			return i * alloc_unit;
+diff --git a/include/linux/spi/spi.h b/include/linux/spi/spi.h
+index f62b21af5d752..97aa990bad917 100644
+--- a/include/linux/spi/spi.h
++++ b/include/linux/spi/spi.h
+@@ -97,22 +97,24 @@ struct spi_statistics {
+ #define SPI_STATISTICS_ADD_TO_FIELD(pcpu_stats, field, count)		\
+ 	do {								\
+ 		struct spi_statistics *__lstats;			\
++		unsigned long __lflags;					\
+ 		get_cpu();						\
+ 		__lstats = this_cpu_ptr(pcpu_stats);			\
+-		u64_stats_update_begin(&__lstats->syncp);		\
++		__lflags = u64_stats_update_begin_irqsave(&__lstats->syncp); \
+ 		u64_stats_add(&__lstats->field, count);			\
+-		u64_stats_update_end(&__lstats->syncp);			\
++		u64_stats_update_end_irqrestore(&__lstats->syncp, __lflags); \
+ 		put_cpu();						\
+ 	} while (0)
  
--		dm->num_pages_ballooned += alloc_unit;
-+		if (balloon_block_get(dm, page_to_pfn(pg), alloc_unit)) {
-+			__free_pages(pg, get_order(alloc_unit << PAGE_SHIFT));
-+			return i * alloc_unit;
-+		}
-+
- 		mod_node_page_state(page_pgdat(pg), NR_BALLOON_PAGES, alloc_unit);
- 
- 		/*
-@@ -1264,7 +1443,6 @@ static void balloon_up(struct work_struct *dummy)
- 	int alloc_unit;
- 	int ret;
- 	bool done = false;
--	int i;
- 	long avail_pages;
- 	unsigned long floor;
- 
-@@ -1319,11 +1497,7 @@ static void balloon_up(struct work_struct *dummy)
- 
- 		do {
- 			bl_resp->hdr.trans_id = atomic_inc_return(&trans_id);
--			ret = vmbus_sendpacket(dm_device.dev->channel,
--						bl_resp,
--						bl_resp->hdr.size,
--						(unsigned long)NULL,
--						VM_PKT_DATA_INBAND, 0);
-+			ret = send_balloon_response(&dm_device, bl_resp);
- 
- 			if (ret == -EAGAIN)
- 				msleep(20);
-@@ -1336,9 +1510,7 @@ static void balloon_up(struct work_struct *dummy)
- 			 */
- 			pr_err("Balloon response failed\n");
- 
--			for (i = 0; i < bl_resp->range_count; i++)
--				free_balloon_pages(&dm_device,
--						   &bl_resp->range_array[i]);
-+			cancel_balloon_response(&dm_device, bl_resp);
- 
- 			done = true;
- 		}
-@@ -1375,7 +1547,8 @@ static void balloon_down(struct hv_dynmem_device *dm,
- 	}
- 
- 	for (i = 0; i < range_count; i++) {
--		free_balloon_pages(dm, &range_array[i]);
-+		if (!free_balloon_pages(dm, &range_array[i]))
-+			dm->unballoon_failed = true;
- 		complete(&dm_device.config_event);
- 	}
+ #define SPI_STATISTICS_INCREMENT_FIELD(pcpu_stats, field)		\
+ 	do {								\
+ 		struct spi_statistics *__lstats;			\
++		unsigned long __lflags;					\
+ 		get_cpu();						\
+ 		__lstats = this_cpu_ptr(pcpu_stats);			\
+-		u64_stats_update_begin(&__lstats->syncp);		\
++		__lflags = u64_stats_update_begin_irqsave(&__lstats->syncp); \
+ 		u64_stats_inc(&__lstats->field);			\
+-		u64_stats_update_end(&__lstats->syncp);			\
++		u64_stats_update_end_irqrestore(&__lstats->syncp, __lflags); \
+ 		put_cpu();						\
+ 	} while (0)
  
 -- 
-2.47.3
+2.53.0
 
