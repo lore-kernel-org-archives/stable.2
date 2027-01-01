@@ -1,133 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.158
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798825623;
-	b=kqsCfuxe1BULTxj295csp1cioEqUT+jJV+bpiiA61PlQYFdEIo0saoAgMEeNTs/Gudeq
-	 4LrbyBraCDjrLTACZNk5w42EecN/a+xqAVjohdXatIQVEclL+vZ6Mj+n+5p0C9seCbz3O
-	 00D0QRrkOU9N2eSAIJTsO7bSMnGZUx8d/uk2xcZ3OAsVd9DWa6f/HlKI8RnnJjs4RJ64r
-	 AEyj9HaY4hM4JED+DALihDnr7hfPed3mvmbsPpJESMxTmi2KNvcdWLQbeQLA3zMYhShr/
-	 LtpK5cLPqy7PdSLAG9oatxC5AouOXFE+mV+Uz6MVCVMA4tnlRybdFe4WW+k4PmVpciA==
+	t=1798826187;
+	b=bvxF4eU41ZcbsrvZtr+ABso/OlQGB63EWtc3lJ2PgIUJqaK7waLHzfcjHRVT0WaNWUhv
+	 oSyFQN3KFklqUHQGTm2ffp3/J1kXT5+we8jSXY24/yXwnqaHfIoJFiBGs2jacnGnPzyql
+	 LG8IKKloCaB2GDBxqCY4bKrzFr2yZX6qjMdtw6SYgt0F7K67k51IZ51/8qAKHuPnxBbVb
+	 cJgZeHPeJFu6/jzo4xzjWTKr2okrgRjMIo+zoq5ixFwNlHJ8Z0l1m1D7TtgORsNQR6o9T
+	 /Bn+LQpv9j3lRE0onlCdhBD5huSHlOOuITufkipr1KdMzj+g8W5ys+RUs0Mr8jJyiHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798825623;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=CIzIEnQ2ss10+cCaw0pk8TV1VkahdKsIkOmUHkyzKtk=;
-	b=SMp7ChDKAGj3SPMhC0HmjzWALUDNkl8NybdKbWIGM0HtWWYBudp86V7/XGELxMKe8P8b
-	 MzkhS89Ci95RiUN5sYS7hrtj9SwQSkCJcoTniZaf5GNGstG07s2+ucEKHB7bD17b+hY2e
-	 C4yvqEfYuhY+Pf4Nou4ShMYbB7LNczGaNwc10puYZTWXtfN3ms05vsuqM84SZgVGGSoV+
-	 9M1DH1+Z3MLLXpa7wWHzj1lCTZc/QjG28X13IjSmoKEYOF2ejUJAVsmdWe2nLanCFjzyR
-	 5xTEctV+LvxN5hNVrG8p5lIfdPltNsRQuDdcm4ye8Mmcu4B/5O34IpxL2FewmiW7miQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798826187;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=yml3G59wmikHRe5TpEhNMXf/869bvRhH4JjIipPvYj8=;
+	b=jIBdhMm5Tg5Uc474HswoTYtqLKQl+vSX9h/eEzJilLsvDrq1MMJnzwjemxVjULM870Jg
+	 y2/dR13UUc0DpRcoVxQgeNsatjTyB0drvjJ4fFfpqtpfmIXb1eEeIrC84rRiu+zLvzNIS
+	 v9vNtxt6YJkk4DZgmmA0TFM4Nudo+JW75A30MDlfwV4KztSBT2UJqSH66ktF+Tj6/7fpR
+	 z+CbHPCCoNu7/IWbubVvKd5tc8JxqWy53I517Lp7OqKLCuh3wSu13u8cLcM/91AdXCCNy
+	 /YMFIm6j4XjfjMc8A5X27o+H5pg9Rj/LR06rQolYuX4n75kv+GTeBHkYAwPHsJlMlKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=invisiblethingslab.com;
-	spf=pass smtp.mailfrom=invisiblethingslab.com;
-	dkim=pass header.d=invisiblethingslab.com header.i=@invisiblethingslab.com header.a=rsa-sha256 header.s=fm1 header.b=C+dgUkrT;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="3k3HfkK/";
-	arc=none smtp.remote-ip=103.168.172.158
-Received: from fhigh-a7-smtp.messagingengine.com (fhigh-a7-smtp.messagingengine.com [103.168.172.158])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Y8jSWmZ1;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D9E5606A68A
-	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 17:47:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D9E5606A68A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=invisiblethingslab.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=invisiblethingslab.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAA83606A31F;
+	Fri,  1 Jan 2027 17:56:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAA83606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=invisiblethingslab.com header.i=@invisiblethingslab.com header.a=rsa-sha256 header.s=fm1 header.b=C+dgUkrT;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=3k3HfkK/
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 9D8F114001E5
-	for <stable@vger.kernel.org>; Fri,  1 Jan 2027 12:47:02 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-04.internal (MEProxy); Fri, 01 Jan 2027 12:47:02 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	invisiblethingslab.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to; s=fm1; t=1798825622; x=1798912022; bh=CIzIEnQ2ss10+cCaw0pk8
-	TV1VkahdKsIkOmUHkyzKtk=; b=C+dgUkrTNTR/W2oFeu2aQ56QsGmuz2wIFCYsJ
-	Jer2O9BSZ2+9Lxva1uBAXyJpRAqELRIOZ43QR1DNEEy/RU0Xj35iucYPCS0Auk+o
-	TBwwYdmbm1oT/ZCMcVtqKXnH3mpWynUf4QOfqUsV8KiSCXnVypiP9jq8UEd3DuyD
-	vHtatEC1X2X3G8gt4TJgfij2B+r3uv9jBy4FQo+xU1pl2wh7DVyADnEk/7dBY4+u
-	Mayoirgt4ycjK0anym3JMeJS5L27TUgh+3GM1L2RjpRPoACanIx2yPr/swzCh3kl
-	K17DfCsGW8pR/sy0Q3NSiHybI5i4SlNheqs0/rLb8lin+Zc7Q==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm1; t=1798825622; x=1798912022; bh=C
-	IzIEnQ2ss10+cCaw0pk8TV1VkahdKsIkOmUHkyzKtk=; b=3k3HfkK/022OhxZJM
-	jC7QWoV59Nbwi+oMljBEi7kvywh6poKMyfBMZEi6mvHFt4UWH9qQxP//HrYW3fBI
-	p+bTLv5i+vOlmtsmxNJAH4loENW24/YE0Bp9ku7DDrUAOSZvU5BUJdYKwPQ3SBP7
-	YfbTA95MhpBvPZf7gRePKlBHM+i1/rpZuyqETRXsmJXJEnWZHow1/Xi7u8/IRBAR
-	dzpmWaOnIpD41SzDttp+lOIPhLgrBgyK7Qn5dEwfcmLpMEDtrBv1+PSSeRrZpE8t
-	wrgVgUv0SKbtpK7tv2YWH4oylOrns66doyGXxmq2d0IvyZ08XjMnjuqgqgCRCIXl
-	DniHA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=invisiblethingslab.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1798825622; d=invisiblethingslab.com;
-	mf=PHZhbEBpbnZpc2libGV0aGluZ3NsYWIuY29tPg==;
-	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:qbAPrZ2CWjCbKGEIk9fRFbTsgM7faANNntL9uGa5CcQffgT
-	aRYrh1lInXh9v8BrRQT6gJBC8cEIFJfpzqs1EJAE8JTAyxO3i+urG3fSoR8fRcE8
-	t2re1Q8YYZu5fEFUYeqB0C2qUQynx0uPo4Qu1qYex185PieWuUrhVRc/qys42T4Z
-	atfV3dzt0VFoMG1uNu12+lwIelj6/BJCeSxc3S4GwWHN2LLRMz3dQbbs1Sr+SRBu
-	lA/kN/Zho6gCRZ+GGdw7UEKiZBUmxIOGCtVnqfRtx7A6cApY/zCXk5FqSMu2zTSW
-	VM53U3jQX69KP/TPAKp6EGvC0QN1XbaG9cbai4g==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:g+PXaMgouejBtv1vDZANSx4UnUMlGmyrqiHB66m0aMs=:QspLRb+9xITHY6PtG3nunagJaprsJhNZmWArtWU1+xc=;
-X-ME-Sender: <xms:luY3a3-RRtL9jbFvpV-FrTZMKgyCGca16QhDwHUE7T3Ljh50Y32ShQ>
-    <xme:luY3azRM9s8Qmt-fMH29ZUbw6uq-PXosgLwmvCwV_cdD12gmL8LnYPpw8R6ooKS45
-    OJN05AmFp-bRFXhWwqnLBtW6OYJPlu_Q9jh1m5AmNJ9v0zz5qMX>
-X-ME-Received: <xmr:luY3a5W9wA5yzsGVR-lWQvm7D_PFPzuNTQTobvs7y8ttsbB58Ymo0XtkYo5-8ptvhKf1AWdjp9c-rokUOdr_bQUUKc_ztA>
-X-ME-Proxy-Cause: dmFkZTEMd7ry5D0gKZBVGGfzgkgEcS05UYEDvBt2Trwwg/486EHp8FYWfBDx06MNzjdokM
-    Fv/2o/UDjPrEebQGkJ6mZCGvPiOeOtmcV9OqElcX+qwKsWMoFCETa/kYM8uv0xDsUkJbeL
-    5ilooRVg/sEh5NvhWXuYkne71o996oGdwFSaWGQopumYGnOmiioqDGxUQmKqAD2lTds27F
-    H//OFPYCrBNMhxK9n9bPiuLSHevlMce2sLj+mBvB0q7OENhb6f5H5h6OHtisBAtJW+jY/a
-    nLvBnvagPLeVaHH+90ahiNc0hGA+aJkm9X9Q8mozwraapx+ahsBzxKOAcKgon1ro/bCUNj
-    687RPOSDOAgOiH/5hQCNa5JH+Xobc0QATesr0KC6NgOP9VH7sgGS+n9QjopDrMDv0izLeD
-    nfa2tyqsDKCQiTpUqmaBf3UUV5cb5QwNtJmrAPVOVQct3zw4Y8U4E7FIf+QZPs68YbhzlM
-    BFgM3wdO5rhBbOgfgpcp1SZHTGB2aXIB1to7jkujxrZXe4vf8kQBCaQHpxzLbO1pD1cdn3
-    YbBXoSn4aktJYceUVna6dzy4O1UuJ0nq316TFv1vM/n+uWTVx8rQM18slkYntw5I88yiZX
-    c7H0IBa/aTK7Ub3QZsnThbe01FpzMDDuLCLapNkoAEa5OyeOFYzCNoj3S2Mw
-X-ME-Proxy: <xmx:luY3a18Woa5O8A8Qw3mXpefYNg0tYpUFD0n8fxRQ32SQNXJ4jl8bqQ>
-    <xmx:luY3a51x_1gkgrnjVS9u-Q5-xhu8_OYDj_s8aQVlAt2WBuL-u2Eltg>
-    <xmx:luY3a6eCx86ktwHw4KFbQJG25AmGauMwXBbsyMgx6nZw-2SoU1Bm9A>
-    <xmx:luY3awBLDzuw61ZBhFutSUjx6Xgt23wa9eNhdp3RTKN098wKSrBJVA>
-    <xmx:luY3ayx3yJmP6LXsg5yl2nXnWOXrdJk9obkuQT4GRH7q2SEzfVd54l9i>
-Feedback-ID: i001e48d0:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 1 Jan 2027 12:46:59 -0500 (EST)
-From: Val Packett <val@invisiblethingslab.com>
-To: 
-Cc: Val Packett <val@invisiblethingslab.com>,
-	=?UTF-8?q?Marek=20Marczykowski-G=C3=B3recki?= <marmarek@invisiblethingslab.com>,
-	Juergen Gross <jgross@suse.com>,
-	Stefano Stabellini <sstabellini@kernel.org>,
-	Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>,
-	Boris Ostrovsky <boris.ostrovsky@oracle.com>,
-	Viresh Kumar <viresh.kumar@linaro.org>,
-	Oleksandr Andrushchenko <oleksandr_andrushchenko@epam.com>,
-	Jiqian Chen <Jiqian.Chen@amd.com>,
-	Huang Rui <ray.huang@amd.com>,
-	Jason Andryuk <jason.andryuk@amd.com>,
-	xen-devel@lists.xenproject.org,
-	linux-kernel@vger.kernel.org,
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Y8jSWmZ1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=ym
+	l3G59wmikHRe5TpEhNMXf/869bvRhH4JjIipPvYj8=; b=Y8jSWmZ1WMfoJQXAZ/
+	4zlrIcIadvzFHAjExFfrxO9GQbSeX326YICdS1lIKO5zEu/HT+OuMIU1n9HphLwO
+	ifZTb/ND75fcTDK2vGe/FdhZPcQWSQpbdyzaCv9IZAaQJngqyrQB3KK9VrzFb+kM
+	1jYOE+9fRpx8oFnvtkxwRngQc=
+Received: from user-ThinkStation-P920.. (unknown [])
+	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wDnz5GV6DdrxZIaTQ--.21140S2;
+	Sat, 02 Jan 2027 01:55:35 +0800 (CST)
+From: Forest Huang <foresthhys@163.com>
+To: Theodore Ts'o <tytso@mit.edu>,
+	Andreas Dilger <adilger@dilger.ca>
+Cc: Baokun Li <libaokun@linux.alibaba.com>,
+	Jan Kara <jack@suse.cz>,
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+	Ritesh Harjani <ritesh.list@gmail.com>,
+	Zhang Yi <yi.zhang@huawei.com>,
+	linux-ext4@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 5/5] xen/pciback: Support devices without a legacy IRQ
-Date: Fri,  1 Jan 2027 14:45:52 -0300
-Message-ID: <20270101174635.42972-6-val@invisiblethingslab.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20270101174635.42972-1-val@invisiblethingslab.com>
-References: <20270101174635.42972-1-val@invisiblethingslab.com>
+Subject: [PATCH v2] ext4: reserve credits for large file feature updates
+Date: Sat,  2 Jan 2027 01:55:33 +0800
+Message-ID: <20270101175533.2049923-1-foresthhys@163.com>
+X-Mailer: git-send-email 2.45.2
+In-Reply-To: <d8f0b4ba-d23b-4bae-880e-76e61e70c74e@linux.dev>
+References: <20261224171438.2773401-1-foresthhys@163.com> <d8f0b4ba-d23b-4bae-880e-76e61e70c74e@linux.dev>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -138,51 +69,83 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDnz5GV6DdrxZIaTQ--.21140S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxAr45Zw1DCry5Gw4DJw1fZwb_yoW5CF43pr
+	y5KFnYkw1q9F10gr4v9r4jvFWj9a95Cw47Wr95Gry0qa1DWr1SyF1fKw1YvFyUGrWDWa1a
+	vFyUu398WayjyrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07bUBMNUUUUU=
+X-CM-SenderInfo: 5iruv25wkk52i6rwjhhfrp/xtbC0BcID2s36Jf-EQAA3N
 
-pciback under a PVH dom0 would unconditionally try to query GSI info for
-all devices, but some (e.g. Intel Thunderbolt XHCI) do not have a legacy
-IRQ pin. Skip GSI setup in that case.
+When ext4 persists an inode with i_disksize above 2 GiB on a
+filesystem without the LARGE_FILE feature, ext4_do_update_inode() also
+updates the superblock to set that feature.  Thus, dirtying the inode
+can modify two metadata buffers: the inode table block and the
+superblock.
 
-Return -ENOENT to userspace when a device does not have a GSI assigned
-to let it attach the device in that case.
+Two callers reserve only one journal credit for
+ext4_mark_inode_dirty(). If neither buffer has already been modified
+in the transaction, journaling the inode consumes the only credit and
+journaling the superblock then fails with -ENOSPC.
+ext4_handle_dirty_metadata() treats this as a journal error, which can
+abort the journal and shut down the filesystem.
 
-Fixes: b166b8ab4189 ("xen/pvh: Setup gsi for passthrough device")
+Reserve two credits in the delayed write end and punch-hole i_disksize
+update paths.  Both can persist an inode whose size crosses the
+LARGE_FILE threshold.  Two credits cover the inode table and
+superblock buffers and match the requirement of ext4_dirty_inode().
+The additional credit only reserves transaction capacity; it does not
+cause another buffer to be dirtied.
+
+Fixes: 011278485ecc ("ext4: fix races of writeback with punch hole and zero range")
+Fixes: 3f60efd65412 ("ext4: zero post-EOF partial block before appending write")
 Cc: stable@vger.kernel.org
-Signed-off-by: Val Packett <val@invisiblethingslab.com>
+Reviewed-by: Baokun Li <libaokun@linux.alibaba.com>
+Signed-off-by: Forest Huang <foresthhys@163.com>
 ---
 
-Previously:
-https://lore.kernel.org/all/20250226200134.29759-1-jason.andryuk@amd.com/
+Changes in v2:
+- Drop the duplicated patch title from the email body.
+- Add Reviewed-by tag.
 
-However, instead of returning -ENOENT from xen_acpi_get_gsi_info it's much
-simpler to just skip the call entirely if there's no pin.
+Environment:
+- Base commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24.
+- Kernel: Linux 7.4.0-rc7, x86-64, KASAN-enabled VM build.
+- Compiler: GCC 14.2.0, Ubuntu LLD 19.1.1.
 
----
- drivers/xen/xen-pciback/pci_stub.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Testing:
+- Unpatched: An unprivileged punch reached ext4_do_update_inode() with
+  one journal credit, triggering JBD2 WARNINGs and ext4 errors.
+- Patched: The punch completed and the filesystem remained writable,
+  with no JBD2 or ext4 diagnostic.
+- Patched: A delayed-write reproducer persisted an inode above 2 GiB
+  through ext4_da_do_write_end(); pwrite completed and the filesystem
+  remained writable, with no JBD2, ext4, or KASAN diagnostic.
 
-diff --git a/drivers/xen/xen-pciback/pci_stub.c b/drivers/xen/xen-pciback/pci_stub.c
-index 9eba7a982300..c7eeb607d71e 100644
---- a/drivers/xen/xen-pciback/pci_stub.c
-+++ b/drivers/xen/xen-pciback/pci_stub.c
-@@ -243,7 +243,7 @@ static int pcistub_get_gsi_from_sbdf(unsigned int sbdf)
- 	gsi = psdev->gsi;
- 	pcistub_device_put(psdev);
+Reproducer and logs:
+https://gist.github.com/ForestHYS/bc785b057b88403073ab5910d4029589
+
+The patch was prepared with assistance from AI.
+
+diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
+index 07a62d8569d3..445b8ebfe6c3 100644
+--- a/fs/ext4/inode.c
++++ b/fs/ext4/inode.c
+@@ -3504,7 +3504,7 @@ static int ext4_da_do_write_end(struct address_space *mapping,
+ 	if (!disksize_changed)
+ 		return copied;
  
--	return gsi;
-+	return gsi == -1 ? -ENOENT : gsi;
- }
- #endif
+-	handle = ext4_journal_start(inode, EXT4_HT_INODE, 1);
++	handle = ext4_journal_start(inode, EXT4_HT_INODE, 2);
+ 	if (IS_ERR(handle))
+ 		return PTR_ERR(handle);
+ 	ext4_mark_inode_dirty(handle, inode);
+@@ -5248,7 +5248,7 @@ int ext4_update_disksize_before_punch(struct inode *inode, loff_t offset,
+ 	if (EXT4_I(inode)->i_disksize >= size)
+ 		return 0;
  
-@@ -456,7 +456,7 @@ static int pcistub_init_device(struct pcistub_device *psdev)
- 	}
- 
- #ifdef CONFIG_XEN_ACPI
--	if (xen_initial_domain() && xen_pvh_domain()) {
-+	if (xen_initial_domain() && xen_pvh_domain() && dev->pin) {
- 		err = xen_acpi_get_gsi_info(dev, &gsi, &trigger, &polarity);
- 		if (err) {
- 			dev_err(&dev->dev, "Fail to get gsi info!\n");
--- 
-2.56.1
+-	handle = ext4_journal_start(inode, EXT4_HT_MISC, 1);
++	handle = ext4_journal_start(inode, EXT4_HT_MISC, 2);
+ 	if (IS_ERR(handle))
+ 		return PTR_ERR(handle);
+ 	ext4_update_i_disksize(inode, size);
 
