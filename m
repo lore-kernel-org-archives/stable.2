@@ -1,48 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798768747;
-	b=TfKoS+i0vPRpuRe1RFs5Q/1aJaRd4xn7vCmTunNS09ar3sk4iMTcaUPqcHuD6pD15VW3
-	 +UWARjfCMjNZ3dSZQKFI8ywzrSQGbyOrm4oJAEJvLEpaLhoYwdyC2hDcRkKRq0zG8I6l5
-	 ntEembhA1ND5vyFwvdBuOiG2fUuFFiWgVcLSeT+caUKaUtyKP2JDg8NCSuIWpa+tQSEUu
-	 FPVG6+xEqEJZAGDlapXWyUfI/cf5XjrtGgxVNP0+mJwEmcO1jJG1zAq0ts/Y+iYH61zds
-	 FASoyI+wfSV7GnAGVP0BQXZsnWLCNpsmX2nxN3jgThGpkKg4qobvPcvR60acy5d3pOw==
+	t=1798768753;
+	b=Zw2cZ6m5nZeQafxLcj5BRs4JqFiKUUPLkkt/of0RYCXdmRHmvShSImVFjp7ruB/glg+Q
+	 +r6oYUcL8qHEut3Hh6jmbSayxyn/5bLLsyeD9yjNP057wZsUnUsHPX7ACx95YiO/93R8Z
+	 SvE/cETVYVhOWxlVbtU+E9F1N/TwoS8fbry/UvwI9ZeB1kyU9saqVMnYrTUoTSyW5ssxG
+	 rNk043/BDfmwB2nGeWPn3l2EyzRgRcErmoe3Vc1ikmahGoftTH1cqERTgTuAMpY91Hjf5
+	 xZil9tXIMREzMtXVtLcFPrBz5dkvBs+X6Qjp5GIseEYaO7Sdoh2k/a73KczDCCnglWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798768747;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798768753;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=d0ehtZQmXSajaYjhr6dIFBGfDsEvEabyuEvKjRIJKbA=;
-	b=E2TRX2RvHkI9FUEAQNZ6rZnxCSdBPeluEoBxdKmjiMtRTrGD8gJ/CXYDiufISwR3Zdf/
-	 u+FM4WInzyrWa+eSrKs/lVVsCd3rXpdCNf8CVtvubYNCi/Vf2pkcdfM9EHK80nWeQABaS
-	 O8sVSaqhmdXhBYG6q5/sXqzskA9fyzQy2U1o9QRR1EbHcF5FvMzOd8OcfVKQtJIRWLmLW
-	 i3sId6ngfpg3lIhCKegwkT2CdM8jD3+rm7X352qYNukAjG7gthsf9vp5Hh2bHB2Aw0OFv
-	 zbx/ium5x5vtDPUZtht4hK6H4L8dULd20GRSsWlAp/pSVkcx5HXMz1QPLEwKvp+VYDQ==
+	bh=yRiJXFTtJ4Oqckip18EgIt93bsiLNqkALTzLGyMLgsk=;
+	b=cH8llC2Bk3yEbylcPpmudBGV+h/t3utUZTcUNHGmWQopNiMrNnHgq/QCIkjKVjldazZ7
+	 DiSC4rnwoN2GrorTvPa6ezM3Dst0OKQFzOPixoc0v92IKlcBsXE5Bg3kUUFBEViXu29Xy
+	 0UuVCR1J+mUrZwRzGZ6D6N5FMtIuznMRThWhMw8H2FjgWiL5wV5MyUm8Vrg+Wnu3uUIUg
+	 ZD4zhG89FR5SiarUcIU6qYXbjIs1TKAgkFHfg/Buwo+WDdyRI0s3fddsmcXC6bbh3flt5
+	 F2/iUB7ERdFJ0F98Y+3MDjIFDekEUqsa+wT/xz3KpSYiR1eqTzXesJnDyPsrddejCFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=LErwGF9F;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Moz+0iCq;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6D6E606A684;
-	Fri,  1 Jan 2027 01:59:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6D6E606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CA09606A31F;
+	Fri,  1 Jan 2027 01:59:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CA09606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=LErwGF9F
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Moz+0iCq
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=d0
-	ehtZQmXSajaYjhr6dIFBGfDsEvEabyuEvKjRIJKbA=; b=LErwGF9FL6LDaeRgc/
-	pCRTldJlsR+5BUuxO92BpgQrutgEOgim7RKPM1n1wuMcD4FAuxWVjLz8URpbgwSx
-	2Eq+Q110yFnfKTxvh1HjGC22fH59A8ciwoAtK2WG3qPPHgqZDSt4tnn84iQEPjCU
-	VN/8wr81wZWBfkdJdbOg4oKB0=
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=yR
+	iJXFTtJ4Oqckip18EgIt93bsiLNqkALTzLGyMLgsk=; b=Moz+0iCqi5TYRT8aku
+	xHfZMQynXVDB5V8Eljs1Knoj+WQN7kBr4FF9rAYDK/MgFzDUSYbhXHE1bLcMY9C5
+	eOkmKnnFs8nyjjpntCWILJxqDlqFLKz9cid+hwxtz+Wtm6ttlEK8M1lode1RcEex
+	a9HWJnDj10GzzVMjETc0buY04=
 Received: from localhost.localdomain (unknown [])
-	by gzsmtp4 (Coremail) with SMTP id PygvCgAnlYJQCDdri4ysPA--.21995S5;
-	Fri, 01 Jan 2027 09:58:48 +0800 (CST)
+	by gzsmtp4 (Coremail) with SMTP id PygvCgAnlYJQCDdri4ysPA--.21995S11;
+	Fri, 01 Jan 2027 09:58:54 +0800 (CST)
 From: "Li Youhong" <dayou5941@163.com>
 To: song@kernel.org,
 	yukuai@fygo.io
@@ -51,9 +51,9 @@ Cc: magiclinan@didiglobal.com,
 	linux-raid@vger.kernel.org,
 	Li Youhong <liyouhong@kylinos.cn>,
 	stable@vger.kernel.org
-Subject: [PATCH v6 3/12] md/raid10: checkpoint reshape before write when reshape is frozen
-Date: Fri,  1 Jan 2027 09:58:28 +0800
-Message-Id: <20270101015837.38477-4-dayou5941@163.com>
+Subject: [PATCH v6 9/12] md/raid1: fix deadlock between write IO and raid1d
+Date: Fri,  1 Jan 2027 09:58:34 +0800
+Message-Id: <20270101015837.38477-10-dayou5941@163.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20270101015837.38477-1-dayou5941@163.com>
 References: <20270101015837.38477-1-dayou5941@163.com>
@@ -67,60 +67,109 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PygvCgAnlYJQCDdri4ysPA--.21995S5
-X-Coremail-Antispam: 1Uf129KBjvJXoW7WFy5Wr1kXFW8KrWxWFWfKrg_yoW8tr4Dpa
-	9FkF95ZrWDAws0qa1Dta4xKry5C3yDJry3tw1DW34UArn5tFyIyF4YqFWqkFWDZr95Xr4Y
-	qa1DAFWUCF1j9a7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jlApnUUUUU=
-X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC3hjAb2s3CFgcYAAA3Z
+X-CM-TRANSID:PygvCgAnlYJQCDdri4ysPA--.21995S11
+X-Coremail-Antispam: 1Uf129KBjvJXoWxZw45Ww1rGw1xGr1kKF47CFg_yoW5KF15pw
+	40gF1UtFWUGryYqa1DAFWDC3WFvw47trW2yrWxWwnFvan3tF97Ka1rXryYgrnYkayfGrZ8
+	Z3WDCrW3Ca429F7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jIfOwUUUUU=
+X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC3R7BcGs3CF4daAAA3N
 
 From: Li Youhong <liyouhong@kylinos.cn>
 
-During a reshape, a write between reshape_safe and reshape_progress
-lands on the new layout. raid10_write_request() first updates
-mddev->reshape_position and waits for the superblock write, so that a
-crash cannot restart reshape from the old position and overwrite the
-write with the old data.
+Commit 88ed59c4cc6c ("md/raid1: factor out helper to handle blocked rdev
+from raid1_write_request()") factors out wait_blocked_rdev() from
+raid1_write_request(), however, allow_barrier() and wait_barrier() are
+dropped while waiting for the blocked rdev.
 
-This checkpoint is skipped unless MD_RECOVERY_RESHAPE is set:
+Hence, write IO will hold the reference of conf->nr_pending while
+waiting for the blocked rdev to be unblocked:
 
-	if (test_bit(MD_RECOVERY_RESHAPE, &mddev->recovery) &&
-	    ...)
+	wait_barrier(conf, sector);
+	wait_blocked_rdev(mddev, bio);
 
-MD_RECOVERY_RESHAPE means a reshape is running by the sync thread, and
-it's cleared once the sync thread is stopped, for example by writing
-'frozen' to sync_action. The reshape is not finished in this case,
-conf->reshape_progress and conf->reshape_safe are still valid, and
-normal writes can continue. A write to the already moved region can
-then go to new_data_offset without updating reshape_position. After a
-crash, reshape restarts from the old reshape_position and copies the
-old data over that write.
+On the other hand, the blocked rdev is unblocked after kernel metadata
+records the fault or bad blocks. If raid1d is handling a read error at
+the same time, freeze_array() will wait for the count of
+conf->nr_pending to drop, and deadlock will be triggered:
 
-Fix this problem by checking conf->reshape_progress instead of
-MD_RECOVERY_RESHAPE. Also skip the checkpoint when reshape_safe equals
-reshape_progress: reshape_position is already up to date in this case.
-Otherwise a bio that crosses reshape_progress would keep writing the
-superblock repeatedly.
+1) Write IO is waiting for the rdev to be unblocked, holding the
+   reference of conf->nr_pending;
+2) raid1d is waiting in freeze_array(), and can't update the
+   metadata.
 
-Fixes: 3ea7daa5d7fd ("md/raid10: add reshape support")
+Fix this problem by adding back allow_barrier() while waiting for the
+blocked rdev, so that raid1d can freeze the array and update the
+metadata to unblock the rdev.
+
+As the barrier is released while waiting for the blocked rdev, also
+handle the following two cases:
+
+- For a clustered array, the bio goes back to the area_resyncing()
+  check once the rdev is unblocked, since another node might start
+  resyncing the range of the bio while waiting.
+
+- wait_blocked_rdev() returns immediately after the wait, without
+  taking the barrier again. raid1_write_request() retries from the
+  beginning, which takes the barrier and reads conf->raid_disks again.
+
+Fixes: 88ed59c4cc6c ("md/raid1: factor out helper to handle blocked rdev from raid1_write_request()")
 Cc: stable@vger.kernel.org
 Signed-off-by: Li Youhong <liyouhong@kylinos.cn>
 ---
- drivers/md/raid10.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/md/raid1.c | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
-index 8a3bfd0421d3..62ba8442727a 100644
---- a/drivers/md/raid10.c
-+++ b/drivers/md/raid10.c
-@@ -1344,7 +1344,8 @@ static bool raid10_write_request(struct mddev *mddev, struct bio *bio,
- 	sectors = r10_bio->sectors;
- 	regular_request_wait(mddev, conf, bio, sectors);
+diff --git a/drivers/md/raid1.c b/drivers/md/raid1.c
+index 95f2d78e434e..1c52333a9e47 100644
+--- a/drivers/md/raid1.c
++++ b/drivers/md/raid1.c
+@@ -1405,13 +1405,13 @@ static void raid1_read_request(struct mddev *mddev, struct bio *bio,
+ 	raid_end_bio_io(r1_bio);
+ }
  
--	if (test_bit(MD_RECOVERY_RESHAPE, &mddev->recovery) &&
-+	if (conf->reshape_progress != MaxSector &&
-+	    conf->reshape_safe != conf->reshape_progress &&
- 	    (mddev->reshape_backwards
- 	     ? (bio->bi_iter.bi_sector < conf->reshape_safe &&
- 		bio->bi_iter.bi_sector + sectors > conf->reshape_progress)
+-static void wait_blocked_rdev(struct mddev *mddev, struct bio *bio)
++static bool wait_blocked_rdev(struct mddev *mddev, struct bio *bio,
++			      sector_t sector)
+ {
+ 	struct r1conf *conf = mddev->private;
+ 	int disks = conf->raid_disks * 2;
+ 	int i;
+ 
+-retry:
+ 	for (i = 0; i < disks; i++) {
+ 		struct md_rdev *rdev = conf->mirrors[i].rdev;
+ 
+@@ -1428,10 +1428,13 @@ static void wait_blocked_rdev(struct mddev *mddev, struct bio *bio)
+ 			mddev_add_trace_msg(rdev->mddev, "raid1 wait rdev %d blocked",
+ 					    rdev->raid_disk);
+ 			atomic_inc(&rdev->nr_pending);
++			allow_barrier(conf, sector);
+ 			md_wait_for_blocked_rdev(rdev, rdev->mddev);
+-			goto retry;
++			return true;
+ 		}
+ 	}
++
++	return false;
+ }
+ 
+ static void raid1_start_write_behind(struct mddev *mddev, struct r1bio *r1_bio,
+@@ -1471,6 +1474,7 @@ static bool raid1_write_request(struct mddev *mddev, struct bio *bio,
+ 	bool is_discard = op_is_discard(bio->bi_opf);
+ 	sector_t sector = bio->bi_iter.bi_sector;
+ 
++retry:
+ 	if (mddev_is_clustered(mddev) &&
+ 	    mddev->cluster_ops->area_resyncing(mddev, WRITE, sector,
+ 					       bio_end_sector(bio))) {
+@@ -1487,7 +1491,8 @@ static bool raid1_write_request(struct mddev *mddev, struct bio *bio,
+ 	 */
+ 	wait_barrier(conf, sector);
+ 
+-	wait_blocked_rdev(mddev, bio);
++	if (wait_blocked_rdev(mddev, bio, sector))
++		goto retry;
+ 
+ 	r1_bio = alloc_r1bio(mddev, bio);
+ 	r1_bio->sectors = max_sectors;
 
