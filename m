@@ -1,58 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=78.46.175.68
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798895847;
-	b=Gwmyr/c8Uh4vSSQVAFYgIgW3hj+AepLScikd9stke/rk+Zn0IWrXreriTgLTLQPmjA8V
-	 MBLGaAKRGoMcNISrSVWHmaHCatqXKp+RTJF2oYeS2qKsoXIjojSlZKs9G/NXAZbkOxyis
-	 XIk5oJiM1vEP3uaEZbuqmwzQmMFUvjsLsl1kEZO5gBQryqSnnrTMMqc0m1K/wz4aGlxIx
-	 o9JvGSvTvzBY7ityur2c7GNKzbFRPjQZP1x5GDtfyNtlcxU+I9ZIr5+eGcDi1XfEJO3WY
-	 1H3+0CJ0LbZRb9g5qsdiyzMbwC6WE73d0ig7k4h0Lt+X8dkUDiiV2CQev/6VnelbO/Q==
+	t=1798896152;
+	b=YWQZFK1KzVkJcl9oULWk/juuuoGjU7Z9QFd51aljJBhz5Jhg4hNxGs5FFs4ymAmenEs6
+	 xaJUomGNmIQv6+t/S1qudQhELWZWUN06BQvopPnCP+uSxlD4JYupKcDjXOsatfqubv/4h
+	 yXPCBDhO4hI+woeLd0AhZH0d2BupY0dUIZrlbcX6LyO33NumVWe+Li/xYuo7RMTwZ5c6i
+	 pm96Yx1J3heDtkeEQPzXwjCcOb4y7w+SuFjFLj2Mk+XjiHCRuHgxd7pOYukt9BLIJcp2E
+	 K1LEf217KY+ycGxXKA9FICuinzih51LKsEy+7KJznK7uiSwkzX7lIAYYNsz+8+Le00A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798895847;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=FPeFKge3R+vHX683HpBIPRfFm7l1YPpuRk3zcjHqfn4=;
-	b=GP7DuWOZBoUrfOeTQIBuuOs6hhEIQKeZVrCOwQomuWzu4AT80wwXXvq+jeKtsYRUExjf
-	 sGkmBk2ELYqCbEqP8nRSiR1WlKvWqgVFoDV68fFrexAzgBI1vtAsof3s/K5oQ+yC6BRjq
-	 9KTSNmMBS7onhZO/J4KixNNdhaGhp/NkGu6X9axXjb5eGPQmIarrrSQ90LWkWVIfz3534
-	 jEF45E69zhEj57N554gJ6Ca8Fq0gwxEYQaSOETaH8ihJassghEIXAxI/TUpRVy2gEO8Cv
-	 Ult6+Xv2cxNwYpa/fcgeyWPt+E/0rRHd1AlQLlbTQd1jYLbr8CavoTOUVk15Ern+UaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798896152;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=uK794DXB03Yw68z+stHJCt/q54fjQbNg8Bx/U4LobDk=;
+	b=S07QJYyGW9gKTp9BOh9wX7+UkKmZ1k2OiX2TjQf4Ck2qvWFTyi77djKHpnIjf65MKAsu
+	 5MbQX9oLHECOWZSRbsMdw12Ni1rppcIFRroRo4a6iduYLmHOblkdzNjfZkZv9/PJY7gDB
+	 AhkQfnxiJ+Hh7WaHnlvmh+b9DB0N8Cw60TSpQyIMY/w0USHeQreoIXnxgOMSwgvQ5gqHa
+	 ZiXI0PMhzd1XtMTjZwA9fGtbfTjg2LrtG97zLa3RSdZERJ7QmddNiWaKaC9KDzooJCFWb
+	 aBXuIs2cmB8c+3KmRti1U0KBPcmEpQqXyIc6JtLp1Go/HEi2DfAEhTCivUsH0meckAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VvNW6BaH;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=lucidmail.xyz;
+	spf=pass smtp.mailfrom=lucidmail.xyz;
+	dkim=pass header.d=lucidmail.xyz header.i=@lucidmail.xyz header.a=rsa-sha256 header.s=dkim header.b=JHFt08TS;
+	arc=none smtp.remote-ip=78.46.175.68
+Received: from mail.lucidmail.xyz (mail.lucidmail.xyz [78.46.175.68])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F959606A31F;
-	Sat,  2 Jan 2027 13:17:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B079606A31F;
+	Sat,  2 Jan 2027 13:22:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B079606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=lucidmail.xyz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lucidmail.xyz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VvNW6BaH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E3C01F000C4;
-	Sat,  2 Jan 2027 13:17:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798895846;
-	bh=FPeFKge3R+vHX683HpBIPRfFm7l1YPpuRk3zcjHqfn4=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=VvNW6BaHI394hhVQSEclcr3Bxzp+lhqL3EIF7Qc5wAuAbOmhQNUyap71PCp+w/9At
-	 8zll/s5lYWU6Fb2EtxDbeT4Pg0TfxtAn4yNXQI42fPb9AyeeG2xsT/J33idMm92sQG
-	 GaC6cXmm5HUmEQ+HHmYGCpEO7U0IPrdZ1V6Td3qPYm827/uwB5z6Djpb80NwVwTsdP
-	 YRc0qB8aMsn7UaBu1oAZbv5ME9X3xhmYNHLtpwOz2K9lm9hufXuPOLEqHvf7WVAPd6
-	 mUzuwCYyooWh8AceP25kHX4uEOy1fF1Dqp9+LJNilAEfS95Po0VvIU4Lw38B+gXsAr
-	 GbjrtDwFbGosQ==
-Date: Sat, 2 Jan 2027 13:17:18 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Yuansheng Yang <0xbeac@gmail.com>
-Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Joshua Crofts
- <crofts@kernel.org>, linux-iio@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v5 0/2] iio: trigger: serialize pollfunc attach/detach
- and fix loop configfs UAF
-Message-ID: <20270102131718.68d0ecc5@jic23-hlaptop>
-In-Reply-To: <20270101073943.3638705-1-0xbeac@gmail.com>
-References: <20270101073943.3638705-1-0xbeac@gmail.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=lucidmail.xyz header.i=@lucidmail.xyz header.a=rsa-sha256 header.s=dkim header.b=JHFt08TS
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 83436179D55;
+	Sat, 02 Jan 2027 14:22:18 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lucidmail.xyz;
+	s=dkim; t=1798896142; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding; bh=uK794DXB03Yw68z+stHJCt/q54fjQbNg8Bx/U4LobDk=;
+	b=JHFt08TSjslUuFbGE5rJf9HJEIlMaE+gbgpG8zfYV9xLGGB2VxBfTUnloRqjhEIyEZ0bGr
+	+ggbwzX4VXb52K6PLx07Z8goGw5MmHNtC9niIWrz6N/RDMFYGKdMUZe7Hlvm2Lqy7InvN7
+	8GyraTYNPKYD/pgbNezuGII0eD/lVzp89QyQVSvOK9VShHF5UIfZMl9YgjLuliJgu7qYGr
+	KIQrxK+uYV2qN/FXIEmlIERj0gXFCFravBcEhZq/UBk7K+Ex9gc8dJvYL2v/DduVV0Xz9K
+	h0oks1xJzhci1fBrCh3SpnOBD9Ry9SxJdd5YC6OCQg4ay995hFyaLralTpMQtQ==
+From: Leonard Widler <leow149@lucidmail.xyz>
+To: Alessio Belle <alessio.belle@imgtec.com>,
+	Luigi Santivetti <luigi.santivetti@imgtec.com>
+Cc: Brajesh Gupta <brajesh.gupta@imgtec.com>,
+	Ryan Brue <ryanbrue.dev@gmail.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	imagination@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] drm/imagination: Fix deadlock between runtime suspend and FW requests
+Date: Sat,  2 Jan 2027 14:22:14 +0100
+Message-ID: <20270102132214.3441226-1-leow149@lucidmail.xyz>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,63 +70,113 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Fri,  1 Jan 2027 15:39:41 +0800
-Yuansheng Yang <0xbeac@gmail.com> wrote:
+A runtime suspend disables the IRQ and waits for the threaded handler to
+finish. If that handler is processing a free list grow or reconstruction
+request at this point, it takes a power reference to send the reply, and
+waits for the suspend to finish. Neither of them gets any further, and all
+later users of the GPU hang too:
 
-> This 2-patch series serializes IIO trigger pollfunc attach/detach under
-> trig->pool_lock and fixes the configfs removal use-after-free in
-> iio-trig-loop:
-> 
-> 1. Hoist trig->pool_lock to iio_trigger_attach_poll_func() and
->    iio_trigger_detach_poll_func() so pool emptiness/weight checks,
->    set_trigger_state() transitions, and IRQ pool updates are serialized
->    across concurrent consumers sharing a trigger.
-> 2. Fix the configfs removal use-after-free in iio-trig-loop.
-> 
-Looks good to me.  I'll let this sit for a little while though to allow
-for others to take a look.
+  pvr_power_device_suspend        pvr_device_irq_thread_handler
+    pvr_power_fw_disable            pvr_fwccb_process
+      disable_irq                     pvr_free_list_process_reconstruct_req
+        __synchronize_irq               pvr_kccb_send_cmd
+                                          pm_runtime_resume_and_get
 
-Thanks
+The handler doesn't need the reference, as the GPU stays powered until it
+is done. Send the replies without one. The other caller of
+pvr_fwccb_process(), the release of a free list, can run while the GPU is
+suspended, so take the reference there.
 
-Jonathan
+Fixes: 74ef7844dd8c ("drm/imagination: Disable interrupts before suspending the GPU")
+Cc: stable@vger.kernel.org
+Signed-off-by: Leonard Widler <leow149@lucidmail.xyz>
+---
+I ran into this on a TrimUI Smart Pro (A133P, GE8300, MIPS firmware) after
+GPU hangs in an overclocking test. To reproduce it, I used a debug patch
+that wakes the IRQ thread during each runtime suspend and lets it send a
+HEALTH_CHECK command. With a power reference the first try hangs in the
+same way as above. Without it, 95 out of 95 suspends went fine and the GPU
+still worked. I haven't tested a real free list request during a suspend.
 
-> Changes in v5:
-> - Replace lockdep_assert_held(&trig->pool_lock) with
->   __must_hold(&trig->pool_lock) on iio_trigger_get_irq(),
->   iio_trigger_put_irq(), and __iio_trigger_attach_poll_func() in patch
->   1/2, and drop the now-unused <linux/lockdep.h> include (Jonathan).
-> - Drop the Suggested-by tag in patch 1/2 per Jonathan's review.
-> - No code changes in patch 2/2 (kept -ENODEV per v4 discussion).
-> 
-> Changes in v4:
-> - Add patch 1/2 to close the pollfunc attach/detach race under
->   trig->pool_lock in drivers/iio/industrialio-trigger.c.
-> - Drop `if (loop_trig->task) return -EBUSY;` in
->   iio_loop_trigger_set_state() now that patch 1/2 serializes
->   set_trigger_state() transitions (Jonathan).
-> - Move `struct iio_loop_info *trig_info` inside scoped_guard() in
->   iio_trig_loop_remove() and drop the redundant NULL check on trig_info
->   (Jonathan).
-> 
-> v4: https://lore.kernel.org/r/20261230062749.1388607-1-0xbeac@gmail.com
-> v3: https://lore.kernel.org/r/20261229095310.2922822-1-0xbeac@gmail.com
-> v2: https://lore.kernel.org/r/20261203193202.550807-1-0xbeac@gmail.com
-> v1: https://lore.kernel.org/r/20261202034718.2917551-1-0xbeac@gmail.com
-> 
-> Gemini was used to assist with code path verification, QEMU KASAN
-> reproduction, and drafting the patches; the final code and changelogs
-> were reviewed and edited by me.
-> 
-> Yuansheng Yang (2):
->   iio: trigger: serialize pollfunc attach and detach with pool_lock
->   iio: trigger: loop: fix use-after-free on configfs removal
-> 
->  drivers/iio/industrialio-trigger.c  | 36 +++++++++++++++++---------
->  drivers/iio/trigger/iio-trig-loop.c | 40 ++++++++++++++++++++++++-----
->  2 files changed, 58 insertions(+), 18 deletions(-)
-> 
-> base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
+Ryan Brue's "drm/imagination: Fix deadlocks in the GPU reset" series moves
+the release of free lists and the soft reset out of the IRQ thread. Those
+can take a power reference there too, so both changes are needed. They
+touch neighbouring lines, I can rebase if the series goes in first.
+
+Written with Claude Opus 5.6.
+
+ drivers/gpu/drm/imagination/pvr_ccb.c       |  5 +++++
+ drivers/gpu/drm/imagination/pvr_free_list.c | 17 +++++++++++------
+ 2 files changed, 16 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/gpu/drm/imagination/pvr_ccb.c b/drivers/gpu/drm/imagination/pvr_ccb.c
+index 7043b491f..4382f5ae9 100644
+--- a/drivers/gpu/drm/imagination/pvr_ccb.c
++++ b/drivers/gpu/drm/imagination/pvr_ccb.c
+@@ -177,6 +177,11 @@ process_fwccb_command(struct pvr_device *pvr_dev, struct rogue_fwif_fwccb_cmd *c
+ /**
+  * pvr_fwccb_process() - Process any pending FWCCB commands
+  * @pvr_dev: Target PowerVR device
++ *
++ * The GPU has to stay powered during the call. The threaded IRQ handler can rely
++ * on this, as a runtime suspend waits for it before the power goes off. It must
++ * not take a power reference to send a reply: with a suspend already in
++ * progress, both would wait for each other. All other callers need a reference.
+  */
+ void pvr_fwccb_process(struct pvr_device *pvr_dev)
+ {
+diff --git a/drivers/gpu/drm/imagination/pvr_free_list.c b/drivers/gpu/drm/imagination/pvr_free_list.c
+index 43b6829fe..377baab8b 100644
+--- a/drivers/gpu/drm/imagination/pvr_free_list.c
++++ b/drivers/gpu/drm/imagination/pvr_free_list.c
+@@ -4,6 +4,7 @@
+ #include "pvr_free_list.h"
+ #include "pvr_gem.h"
+ #include "pvr_hwrt.h"
++#include "pvr_power.h"
+ #include "pvr_rogue_fwif.h"
+ #include "pvr_vm.h"
+ 
+@@ -391,7 +392,7 @@ void pvr_free_list_process_grow_req(struct pvr_device *pvr_dev,
+ 	resp->ready_pages = free_list->ready_pages;
+ 	pvr_free_list_put(free_list);
+ 
+-	WARN_ON(pvr_kccb_send_cmd(pvr_dev, &resp_cmd, NULL));
++	WARN_ON(pvr_kccb_send_cmd_powered(pvr_dev, &resp_cmd, NULL));
+ }
+ 
+ static void
+@@ -487,10 +488,14 @@ pvr_free_list_release(struct kref *ref_count)
+ 		/* Flush the FWCCB to process any HWR or freelist reconstruction
+ 		 * request that might keep the freelist busy, and try again.
+ 		 */
+-		pvr_fwccb_process(free_list->pvr_dev);
+-		err = pvr_fw_structure_cleanup(free_list->pvr_dev,
+-					       ROGUE_FWIF_CLEANUP_FREELIST,
+-					       free_list->fw_obj, 0);
++		err = pvr_power_get(free_list->pvr_dev);
++		if (!err) {
++			pvr_fwccb_process(free_list->pvr_dev);
++			err = pvr_fw_structure_cleanup(free_list->pvr_dev,
++						       ROGUE_FWIF_CLEANUP_FREELIST,
++						       free_list->fw_obj, 0);
++			pvr_power_put(free_list->pvr_dev);
++		}
+ 	}
+ 
+ 	WARN_ON(err);
+@@ -636,5 +641,5 @@ pvr_free_list_process_reconstruct_req(struct pvr_device *pvr_dev,
+ 	memcpy(resp->freelist_ids, req->freelist_ids,
+ 	       count * sizeof(resp->freelist_ids[0]));
+ 
+-	WARN_ON(pvr_kccb_send_cmd(pvr_dev, &resp_cmd, NULL));
++	WARN_ON(pvr_kccb_send_cmd_powered(pvr_dev, &resp_cmd, NULL));
+ }
+
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+-- 
+2.98.0
 
