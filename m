@@ -1,57 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.102
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798900235;
-	b=jaPR/0e93+r64i83a8LCK1W26jHowuODyRSpRhsUGqdmR2t7I5tl2z8fQVZa1AIn5Wcz
-	 QfBE2s0DfMu6gX7ilDj7Ep4RmY04M7VsRg5mr+xmIUjZ2lJ1YbP0NH2Q8Ge1Ccy0ViFdW
-	 0VxsZjFSPaNw6jgGnHnHMJGHlcBm/oJyJTbvbJ9Nr72GvkQSOEEf66Soxr2gCWhnRBy4i
-	 cbAT5RkQ02TDQxE26cSrLeehY0/ixMnXWeCLjhpL0QqsdnbsSSCuSWfBH5fCnn8xR0QsE
-	 V/fl5WccGBsCRjLHJ48KHdStAWCigWV+VbMBaslCKdJWQO9m9T8kUpEeuPL66sjTmgg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798900235;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Sm9P8+gVIdxzlW1YTV4dNM1OZVOXjA2GKKxTMi5ybEQ=;
-	b=4V6cSZiAm1gZNavblI46tiW1nfHWB4I1uqylZdvvezrCQKWY0/1FdcaWP+I2Tfkn7yQV
-	 KCMuU9N+ONedKkDU0LxCr1YuIA2IxlR1dSZRQ+Et0+QzATgzGpzbaljOL8axBJEyFNm8g
-	 h6AY1eke2zS5u1Up3ZeS2erG2ORf1zOGFHg9No2bCcFGD29R9RXsw30tM0trNHyf/EDh5
-	 z3rQ2vo4h1ZhcB39L3JzEH8bfD+c9u7fInW20id/1+ovzrvuSirClhKbiXB97mnIRRq+M
-	 s8ta5U+V74dkHvYQ8uiaHs8yTTJ9DOFFCSO7tqMb67shAc3bgglCBse7+BN1MBFjwKA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=GWy2wQml;
-	arc=none smtp.remote-ip=185.70.43.102
-Received: from mail-43102.protonmail.ch (mail-43102.protonmail.ch [185.70.43.102])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.179
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798900500;
+	b=am9VNVjvZhzrDiM1HTxCfscZ11XLAwdftaDle93n+kMsNOfzek5ovIYoh2vCaFTqEBDO
+	 IPBjsHciYfBO2eRhxGsv3Vr1H8o7zGfsh+R76ATwMI2imEm8xVzW7bu8yyvjRT1WR4iU/
+	 En5rFDuZga/kOgEf8kfrhIvBe0wyeQFKl9Mqpk6tqOIaTR2f9Yht+tVroCSBNLvX9pFnu
+	 VPcJKspqAEuhkrVbkfdtuESNNrXC8EHSgUwHCKezLraBy2DrpCd9LUE7KFp3oieflEeja
+	 cjZJrRf+/JczMoo5o6k9Zla8GTlSHVrj0UsgQdNVG8X2llj0zJxNNSezUWCeGGxER1A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798900500;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=JupDqxrS3bpRVlHpFdKbwsMQYeWuKtgVQ8CMSh1AhWE=;
+	b=lhoGf6zSEYbTo2J4cvOkoO4R7xLbejEujHTp0QuXmHHEig+8uxkDl2SiDwOyVLIgvv/M
+	 7L0ZoUp3lqIHUmeRC/iCY8/3u4vdKp7ETiTlWyp1b1vq788ekZUvVKr25tbhavnyomj7B
+	 fAu2LUDfHnXoC+D1cvOzeU9TRM84Zb18UjHJEOleMoov7LQjOPwQGCrXLVFZDrFl59Hbm
+	 UqLxPznW3D3LgeXn0MMid1iiv2CNym4lDO6h5a4QHl9rsrp7Xii1utwcy82K5dRbEt8Wm
+	 eeic7clijSjmsZ8kdWTHOUAKNyOLyic+1BbeyuPrVCFEowkmJ9r7ENkirQ9wFurO/mw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aAdklkZs;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.179
+Received: from mail-yw1-f179.google.com (mail-yw1-f179.google.com [209.85.128.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21921606A31F
-	for <stable@vger.kernel.org>; Sat,  2 Jan 2027 14:30:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21921606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C34F3606A31F
+	for <stable@vger.kernel.org>; Sat,  2 Jan 2027 14:34:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C34F3606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=GWy2wQml
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1798900233; x=1799159433;
-	bh=Sm9P8+gVIdxzlW1YTV4dNM1OZVOXjA2GKKxTMi5ybEQ=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=GWy2wQmlUlY47cxj4j5ypIum41Vqid/5KgdnvG6cBEIYItuwwQCtCjeXENLWhPs2I
-	 Lf2yAgEmbcoqdsggazmx5ie1UK3zyhIgne+Fk8OIlAAYurtVicz03zZRDiZv+OwlCo
-	 SWtGa4uJjPuzLyCxx2Bbq5x7y7/Z6bbsnLenq9yDyzjOnwuDhlN5hD6+6y3b7lcEcX
-	 0JmivwvCkON6OCB+GYUtQxs3ebyhUHjJ9vkE/xt/Xgzd15RggE8k3p1Kc27YOVlXLb
-	 opUbL+gdOCqrj3XwhQlEzGZqn9Gm/NwM54+4KQXjZNNO4rW7qt4H5w9/rpZJTW7Ucq
-	 j+HArnDRiM7Tg==
-Date: Sat, 02 Jan 2027 14:30:27 +0000
-To: Mikulas Patocka <mpatocka@redhat.com>, Mike Snitzer <snitzer@kernel.org>, dm-devel@lists.linux.dev
-From: Ryan Prinz <rc4d5a@protonmail.com>
-Cc: Ryan Prinz <rc4d5a@protonmail.com>, Alasdair Kergon <agk@redhat.com>, Benjamin Marzinski <bmarzins@redhat.com>, Milan Broz <gmazyland@gmail.com>, Ingo Franzki <ifranzki@linux.ibm.com>, stable@vger.kernel.org
-Subject: [PATCH] dm-crypt: fix dmsetup table reload failures with all ten feature args
-Message-ID: <20270102143002.426719-1-rc4d5a@protonmail.com>
-Feedback-ID: 190731814:user:proton
-X-Pm-Message-ID: a63bf6997e62fb3c527685f7146cf83d73c486ff
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aAdklkZs
+Received: by mail-yw1-f179.google.com with SMTP id 00721157ae682-8b903d98bf6so91035647b3.0
+        for <stable@vger.kernel.org>; Sat, 02 Jan 2027 06:34:59 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798900499; cv=none;
+        d=google.com; s=arc-20260327;
+        b=HXBt2Sv6hvflLsk9NsphdHuE7ePcGkRHKo1bsYZRI0loq3PWhnrQk2lkGXXnJx16Cn
+         jCPogGp7nRk9OJCEOMT73zd1Wu+pvf/FH94mEdE3a37a0GvL6FKydRbzOrCWm9r2FXfa
+         +qBUEWf8ZSPsqhiLeF2iIv+ahnX9yxwC27BJ9DNryor7gMdUbxcE4OSD6IEf1Yxt60tK
+         z5Z2ULIGvhGj0Rjn6DgAOCpuni96hHDDJxYd2UvonsJX1mwI/4F4ctVXqhQspipncGfy
+         0rhRvq33/qk23ZVpyhGLuMKIbqhcBM7MPeNOL+ST91NSg/2ras40RRifDJlr9SKKBmx9
+         3GNg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=JupDqxrS3bpRVlHpFdKbwsMQYeWuKtgVQ8CMSh1AhWE=;
+        fh=TWfOUoHpW//kn/AfC3zndaciodolsBObxhpvV5j9CN4=;
+        b=s6DtFCWOnfMIBicNGs0AcHYpJVd7lSWA6rSOIHFZxA+wjSSyvvGUBQRjMLDNZf42Ix
+         KnoEIg7FPiGkdyWM4K9I6gbl3dH8mjp3W+Fa5UfBNmSMBmSrzG1sZAcHcptdy0W0NfGb
+         VlU8xqLfphHpk6uSKV4MAa1YSrgJyCzoqvB7ahZB2hgXgWYgiu+TiUUISfI5Lww0tsi5
+         9rGIoka2/TnbH8tvhWEm+9x2AFaRSVOjYmmSpmsfjJ2zy6wNCr9UjJU+9sjyGvxT5IbT
+         Bj4oLC5B7SbImBr7AvPCO+8W651UgABTM/HGqYk5lSPfzvr1K8z3e3alnZhgNPvGudTD
+         ZxPQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798900499; x=1799505299; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=JupDqxrS3bpRVlHpFdKbwsMQYeWuKtgVQ8CMSh1AhWE=;
+        b=aAdklkZs+O0PI1vqahBySMMT9msAm2EuM1WVgF/Ykv117GKXA4TFPOnt312LlzBUE4
+         8qb9STBo0WK3wgcqxXnWSs38Q+S/2/iNHGvsqTyg5yHmpTvgV77odCAotcR7dGlAvJJk
+         1x2EKwmo1fisAt7r8qbB+Xu5evypw+c242ZLAh9ToVD4jbOAetOCuvuHHfmXXMdpOBRc
+         c0XApaQAbVr8/edTDeHs9VrTQJYPqD96NGJdX3RV+PEkV4Essf01DE9IMdiXtnFNj2i6
+         zZgEYRqbXgXpcFhllBp8uSiXxeTH4bH6Z/HZY0MjGuzutfHXliRKJDvzxoeREkFJA5S4
+         nw3w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798900499; x=1799505299;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=JupDqxrS3bpRVlHpFdKbwsMQYeWuKtgVQ8CMSh1AhWE=;
+        b=NlNo55frL4lN/xAkEez6jMXdlh9MZcPSG5KOQZ3291kF38aGrEhpiZ/R2u9U7vcGvm
+         asOFcqnpft0os1gdoTZ91MVveoGJQF2Fds/g3jsGd8wO9nrbotqCEMaIsVo/YGkZi1NW
+         Yc/fbpRNHs1NNUdld/rN1fyJpN8CB+fvp5HjwzD4gIxhb5YfB5zAn39hoVphuszMyvvX
+         CtbZHUDip4VG8AR3ZzYgGKxtBtmLby5ODpj5XFXvO6QA4Y94ncvlHcumVX5WIW05ue8Z
+         Cm3UGw6ZFjKRp0Z1K7EKbBboRO9BpJpnG82UBy9jhb9AclcAdqtSWF9UFEP3zoYKeF9c
+         874w==
+X-Forwarded-Encrypted: i=1; AL+hErEh6UnHQ//W9STpwalChoKOaDFr0oMyfrT5pf6uVbt7pdfQee87KXgw/ray9Cnoy9CxJDKLGmg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEx0quwlUCE6x+8AQzFYxHwnzSaiWOpPpsG4355kcEL2RXhVCJT
+	q96MeXhL8s19IYqpoCay/YwLqtShiaQTEYRuRNLd857v1Eld6N+PUYe98+1in6LeZbGp11xG/bY
+	4nzIfU1ArFu/ree5z89eahZizxE7vzrx22I1sPAw=
+X-Gm-Gg: AZFdTZeDT2HzM3N2zVyFTUnaIOvig+tDedkHPjPRYrp3QafZo6Lf3vgQ3JMFGr6wHdo
+	JC1QRSicvnG2F15enD5mu/wWLi6ddiOlKNRSjrQc1CxdneH6OdOhdP9fmyNGW5PTr52vTKHkZ0o
+	76qRvYuaJG5WjsQiu5UWObQccD/SEFymc35b6B8qRCG5KtLaQRA+vD/F3Mc3yVvSKAIv8UCyqjX
+	R4fQB63im+tpgVTTsy/VF+SrVGIxBsbPzLzrnqdU+EWoD9Qx4D6jLFjJvJXxhLiPFasJY5neYg+
+	2Y8cxmTG+2vtLQSL1qTpSbDEgAk/0J6rMLySxkCFujkplnt0z/HjdDaAPFDEfQkOvbV+QT0kexX
+	BgPhGB3BxA5xZy2GQbRUFJHdjKt7jmyFHlYmlGaoA2/vGZRoNGHHq93tko9kHUEAK3XF5Khhr3y
+	I6sHHfO2NbB6Q5G/0=
+X-Received: by 2002:a05:690c:e3cb:b0:8b9:3ac9:ca36 with SMTP id
+ 00721157ae682-8b93ac9cb62mr67021287b3.99.1798900498641; Sat, 02 Jan 2027
+ 06:34:58 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,55 +105,111 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+References: <20261221180854.2398402-4-bestswngs@gmail.com> <179809259157.179043.1785032580392231265@kernel.org>
+ <CANgPUi2SoikKG=_B4d2CfpSbVsan2KnpL=RXVGV7Yk9QYj8GEw@mail.gmail.com> <willemb.aaf6b7aa12af@google.com>
+In-Reply-To: <willemb.aaf6b7aa12af@google.com>
+From: Weiming Shi <bestswngs@gmail.com>
+Date: Sat, 2 Jan 2027 22:34:22 +0800
+X-Gm-Features: Aa3M54psnZPSHQpUNba3aBOb-TNdDSNymcNNIFW_ljX02mRCUUw56A8CxnTNKNQ
+Message-ID: <CANgPUi02AL=d=EMODeMqaiAME_r4wzk3V8TbJTiGoS5aodb2Hg@mail.gmail.com>
+Subject: Re: [PATCH net] gre: derive GSO outer header length from GRE entry mac_header
+To: Willem de Bruijn <willemb@google.com>
+Cc: netdev-bot+sashiko@kernel.org, davem@davemloft.net, edumazet@kernel.org, 
+	kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, netdev@vger.kernel.org, 
+	co+e2314469e27fe82e@bugs.sh, xmei5@asu.edu, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-crypt_ctr_optional() accepts ten different feature arguments
-(allow_discards, same_cpu_crypt, high_priority, submit_from_crypt_cpus,
-no_read_workqueue, no_write_workqueue, integrity, integrity_key_size,
-sector_size and iv_large_sectors), but the dm_arg limit is {0, 9}: it
-was last raised for the ninth option, and "integrity_key_size" became
-the tenth without a matching bump.  Tables using all ten options are
-rejected, and since crypt_status() emits up to ten feature arguments,
-the output of "dmsetup table" can no longer be reloaded.
+Hi Willem,
 
-Bump the limit to 10.
+Thanks for applying both patches.
 
-Cc: stable@vger.kernel.org
-Fixes: 4441686b24a1 ("dm-crypt: Allow to specify the integrity key size as =
-option")
-Tested-by: Ryan Prinz <rc4d5a@protonmail.com>
-Signed-off-by: Ryan Prinz <rc4d5a@protonmail.com>
----
-Verified on v7.4.0 in a KVM virtual machine (null_blk, lockdep build):
-a table using all ten feature arguments is rejected with "Invalid number
-of feature args" without the patch; with the patch the argument-count
-check passes and the resulting mapping reports and reloads cleanly.
+I'll do that next time.
 
-Security impact: an availability bug in the table dump/reload cycle.
-Triggerable only when loading a device-mapper table (CAP_SYS_ADMIN).
-
-Found through manual code review.  An AI assistant was used in the
-analysis and testing.
-
- drivers/md/dm-crypt.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/md/dm-crypt.c b/drivers/md/dm-crypt.c
-index c90c6f108bf8..6fbe73b40156 100644
---- a/drivers/md/dm-crypt.c
-+++ b/drivers/md/dm-crypt.c
-@@ -3114,7 +3114,7 @@ static int crypt_ctr_optional(struct dm_target *ti, u=
-nsigned int argc, char **ar
- =09struct crypt_config *cc =3D ti->private;
- =09struct dm_arg_set as;
- =09static const struct dm_arg _args[] =3D {
--=09=09{0, 9, "Invalid number of feature args"},
-+=09=09{0, 10, "Invalid number of feature args"},
- =09};
- =09unsigned int opt_params, val;
- =09const char *opt_string, *sval;
---=20
-2.56.0
+Best regards,
+Weiming
 
 
+On Thu, Dec 31, 2026 at 2:52=E2=80=AFAM Willem de Bruijn <willemb@google.co=
+m> wrote:
+>
+> Weiming Shi wrote:
+> > On Thu, Dec 24, 2026 at 2:09=E2=80=AFPM <netdev-bot+sashiko@kernel.org>=
+ wrote:
+> > >
+> > > Thank you for your contribution! Sashiko AI review found 1 potential
+> > > issue(s) to consider.
+> > >
+> > > Critical: 0 =C2=B7 High: 1 =C2=B7 Medium: 0 =C2=B7 Low: 0
+> > >
+> > > If you believe none of the issues are legitimate, please reply to eac=
+h
+> > > issue of Medium severity or higher and explain why the AI is wrong.
+> > > If any of them are legitimate and you plan to respin, please let patc=
+hwork
+> > > know by including "pw-bot: cr" as a separate line at the end of your =
+reply
+> > > (one such reply per series is enough).
+> > >
+> > > - [High] The fix covers GRE but leaves the UDP-tunnel sibling with th=
+e
+> > > same bug.
+> > >
+> > > --
+> >
+> > Hi,
+> >
+> > Yes, __skb_udp_tunnel_segment() has the same issue (fixing
+> > nsh_gso_segment() alone would miss outer NSH). I sent a separate
+> > fix for the UDP tunnel path here:
+> >
+> > https://lore.kernel.org/all/20261224130228.2545831-2-bestswngs@gmail.co=
+m/
+>
+> Applied both.
+>
+> In the future please bundle such patches in a series (but indeed as
+> separate patches). That helps establish that no such gaps remain.
+>
+
+On Thu, Dec 31, 2026 at 2:52=E2=80=AFAM Willem de Bruijn <willemb@google.co=
+m> wrote:
+>
+> Weiming Shi wrote:
+> > On Thu, Dec 24, 2026 at 2:09=E2=80=AFPM <netdev-bot+sashiko@kernel.org>=
+ wrote:
+> > >
+> > > Thank you for your contribution! Sashiko AI review found 1 potential
+> > > issue(s) to consider.
+> > >
+> > > Critical: 0 =C2=B7 High: 1 =C2=B7 Medium: 0 =C2=B7 Low: 0
+> > >
+> > > If you believe none of the issues are legitimate, please reply to eac=
+h
+> > > issue of Medium severity or higher and explain why the AI is wrong.
+> > > If any of them are legitimate and you plan to respin, please let patc=
+hwork
+> > > know by including "pw-bot: cr" as a separate line at the end of your =
+reply
+> > > (one such reply per series is enough).
+> > >
+> > > - [High] The fix covers GRE but leaves the UDP-tunnel sibling with th=
+e
+> > >   same bug.
+> > >
+> > > --
+> >
+> > Hi,
+> >
+> > Yes, __skb_udp_tunnel_segment() has the same issue (fixing
+> > nsh_gso_segment() alone would miss outer NSH). I sent a separate
+> > fix for the UDP tunnel path here:
+> >
+> > https://lore.kernel.org/all/20261224130228.2545831-2-bestswngs@gmail.co=
+m/
+>
+> Applied both.
+>
+> In the future please bundle such patches in a series (but indeed as
+> separate patches). That helps establish that no such gaps remain.
+>
