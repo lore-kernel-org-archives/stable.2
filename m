@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798900028;
-	b=EZ4QEbm/UNCq5ABJANrccMUXj21kxy4yhw+CILVxSwUBh98rPvJkWHSEmmPz2+Q824cs
-	 h4+43RLzm7dkXDiOzxUUiH29T0CsEPFULOGxCwtW3jNNpIcXBor2307R5CT6uzNivf1Xr
-	 jkqCifSQQyziqTM/Yy012sFy5f1Oj8PXpM7rhm5oziEnbHjEBVFYqU/ETaEe4tg3nwOEk
-	 MWmqzjZSzGqH5RTkyxXgXvEOvRS5LOEDj6N8C9IqM0ONK3VtqJ+BkrSSLqxgLh1cFB580
-	 gRUnlDB2W81aqg+wrW5aAP9eFdyTY6bAVBdEAWu5WUK/Zu7noGtFoxW+x0ylhZ+mbgQ==
+	t=1798900037;
+	b=NMdhGMwCsCeLyvKalwJBZ4ylxSv16DD/IovmRFrI+7VNHQQsefw4vvzfMYDO1A8ZRKEn
+	 Iwob5zL7kUoyo/tuKt7UtrUW7NcfQVKV2fjpPg34QRHBJK9mHzmmxcS9DPRRiDBLuJoPA
+	 sBcsxAwk6Hqm4XMK/dy1qdXBL4aQ3M8CInd3ZJzDObuGbxRmc628hEo0nqRdhiXo3eBTm
+	 cOjtMMWMa+k80bZnHpS5NMw2OzyQ1EhDNTPxPv+aOa3NIyDavRDQk0zZXf3auSBExq5d2
+	 syvDYyWI+k9JW6E1CLKUssqoNbg1LapjLK+IuwAwbYFWoHQxcI8jVTEtg86FDrG7p0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798900028;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798900037;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=aoT1ZcY1T2naH1AjcJrWhhP9CQ42dpIGfKGaL0/8EFE=;
-	b=DcvXfq0kA49udCSrA4tFd3nZpLBe/XfoUoc+10K74CJ1KyfzcvWD7hRmPbyV5r42V0yX
-	 C6T7iTbnEFrShnPAykl1Aj1Zl0LF3Tau77seru2dChtByXp9ASkRYoE6VGfMgoSiqLrZu
-	 r1mizjDZ2ev1qfLth3PelACI8tXfsG+Htr5rKqUkF3hkKtc/PqPT1Id7VEBNn2t7PuAI5
-	 GgqFe7oZGFtVRWuzV2CVGX2A5TVHLR/2u9NAbwlRO8+WxOY45r4ZajWoqkVPmJF+zNztz
-	 kaGs2ITY02SOtnZavRISRWhhcXEYL3qc+oCV/YkSrXx8IqefVrMnq8kmLq5aOF2IVjQ==
+	bh=JbPPuNt5T9mkOB2A5Ia/6fdSj6cqlT1Sfq2woPj70Yk=;
+	b=Gx6TqL4aTU3bi8teLesHJKGWSx+2PHr2CDp2kG11GtmDzm/KITKUivtpWCy18yvuyb/C
+	 9ve+GX2PVS/P/3glDRSLIi8i40prYkYs9BEOAF+y/vS3IlEzc9x6rekXbLcbZfo97O6mB
+	 datSSx5i3B1kPHRK2M5OYV3fwJVyzl9e986hsGHsusExK2B96jW67zdD0J6GVMK/hB+0t
+	 0jRFqoBuiApGOc3XUpcndCcRV40FYafqKSwadwahGOOtuGIJEVAqspefrzcM813VYC5Pe
+	 xZ/vYN1tQlwqu5vDR2utkkC/hzzbntIiE0SJWr4gZZK82smvA64543I6hSV/LqNfnqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="boU/cdva";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZL0Nqyll;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E444D606A31F
-	for <stable@vger.kernel.org>; Sat,  2 Jan 2027 14:27:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F381E606A31F
+	for <stable@vger.kernel.org>; Sat,  2 Jan 2027 14:27:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=boU/cdva
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49DDB1F000CA;
-	Sat,  2 Jan 2027 14:27:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZL0Nqyll
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 623881F000C4;
+	Sat,  2 Jan 2027 14:27:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1798900027;
-	bh=aoT1ZcY1T2naH1AjcJrWhhP9CQ42dpIGfKGaL0/8EFE=;
+	s=korg; t=1798900036;
+	bh=JbPPuNt5T9mkOB2A5Ia/6fdSj6cqlT1Sfq2woPj70Yk=;
 	h=Subject:To:Cc:From:Date;
-	b=boU/cdvacDQDnaB3ItA11hJklh1gcb6ff5DunVq4mBFNmyb4kxgwDMglGpG0+9b6K
-	 60v1BgfO5Gr+tuxk+m0AMkiTJdrPcjlt7Fipa/RNpbFZOF1Ui5dmhzYGgO5nROi6BY
-	 8MDHikL7RuOefvH5B5y1j6xbcNBiLKBextsaZ1QM=
-Subject: FAILED: patch "[PATCH] net: pktgen: let go of a renamed device when it is" failed to apply to 6.6-stable tree
-To: brauner@kernel.org
+	b=ZL0NqyllbnuIqEXVgz9UEu8pZ1ZgcN6lNk1hRrS+0mhvyJ6gp2D93d1q12Dsu9TXH
+	 6k5oJzjgo+p/0C2AM6v8XrhezjVYFeQ3Ge2VmtjnkLHg/oAoKwTT8YkXfhGV4TfkXu
+	 X//f/QTJ36tYbR5EXACDVJId3jqcxpy+ffWQ+11k=
+Subject: FAILED: patch "[PATCH] net: re-notify tx_queue_len when a qdisc resize is rolled" failed to apply to 6.6-stable tree
+To: jhs@mojatatu.com,adrianox@gmail.com,pabeni@redhat.com,willemb@google.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Sat, 02 Jan 2027 15:27:25 +0100
-Message-ID: <2027010225-footing-unwatched-557d@gregkh>
+Date: Sat, 02 Jan 2027 15:27:48 +0100
+Message-ID: <2027010248-enjoying-dipper-00c3@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,10 +64,10 @@ To reproduce the conflict and resubmit, you may use the following commands:
 
 git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
-git cherry-pick -x e56830768743f8cf60f883df2ba6753c48b00c1c
+git cherry-pick -x ec6e0585553e6602e834ef3987dc5c4deda7cdfd
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2027010225-footing-unwatched-557d@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2027010248-enjoying-dipper-00c3@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 thanks,
 
@@ -75,183 +75,99 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From e56830768743f8cf60f883df2ba6753c48b00c1c Mon Sep 17 00:00:00 2001
-From: Christian Brauner <brauner@kernel.org>
-Date: Thu, 5 Nov 2026 21:20:43 +0100
-Subject: [PATCH] net: pktgen: let go of a renamed device when it is
- unregistered
+From ec6e0585553e6602e834ef3987dc5c4deda7cdfd Mon Sep 17 00:00:00 2001
+From: Jamal Hadi Salim <jhs@mojatatu.com>
+Date: Mon, 21 Dec 2026 19:47:16 -0500
+Subject: [PATCH] net: re-notify tx_queue_len when a qdisc resize is rolled
+ back
 
-pktgen marks the devices it has for removal from the netdev notifier
-when one is unregistered, and it finds them by name: the name the
-device was added under, in ->odevname, against the name it is
-unregistered under. A rename in between makes that miss, ->odevname
-keeps the old name. So after
+The issue:
+netif_change_tx_queue_len() notifies NETDEV_CHANGE_TX_QUEUE_LEN with the
+requested length, then calls dev_qdisc_change_tx_queue_len(). When the
+per-queue resize fails, err_rollback() restores dev->tx_queue_len but
+does not notify again, so listeners keep the rejected length while the
+device reports the original one.
 
-  echo "add_device veth0" > /proc/net/pktgen/kpktgend_0
-  ip link set veth0 name veth9
-  ip link del veth9
+tun, macvtap and ipvtap resize their rings to the rejected value, and the
+rtnetlink NEWLINK reports it too.
 
-nothing is marked, pktgen keeps its reference to the device and
-unregister_netdevice() waits for it forever:
+The Fix:
+Re-fire NETDEV_CHANGE_TX_QUEUE_LEN on the qdisc-resize rollback path after
+restoring the original length, as netif_set_mtu_ext() already does for MTU
+rollbacks. Unlike the MTU path, NETDEV_CHANGE_TX_QUEUE_LEN has no
+pre-change veto, so a rejection can arrive after listeners have been told
+the new length. If the rollback notification is rejected, emit a warning:
+the rollback cannot be undone, and listening notifiers may still hold the
+rejected length.
 
-  unregister_netdevice: waiting for veth9 to become free. Usage count = 2
+A notification rejected by a listener only restores dev->tx_queue_len and
+does not notify again. No tap ring has moved at that point -- the ring
+resizes are all-or-nothing -- and a second notification would repeat the
+allocation under the same memory pressure that caused the rejection, and
+on success wake subqueues marked with IFF_BACKPRESSURE. The rtnetlink
+NEWLINK broadcast of the rejected length on that path is pre-existing and
+is left as it is.
 
-Any user can do that in a network namespace of its own, and that
-namespace can't go away afterwards.
+Some context:
+This regression was found while analyzing the per-queue partial-resize
+rollback report (Link below); that per-queue rollback is a separate
+net-next fix.
 
-Mark the devices by their pointer instead, every one on any thread
-that uses the net_device being unregistered. That leaves the lookup
-by name to "add_device", which only ever wanted an exact match, so the
-prefix matching goes with the removal mode.
+Conditions to recreate the bug:
+- a multi-queue device whose per-queue qdisc is pfifo_fast (netdevsim
+  with four queues works) brought up, and a process subscribed to
+  RTNLGRP_LINK.
+- a fault-injection kernel with CONFIG_FAILSLAB, CONFIG_FAULT_INJECTION,
+  CONFIG_FAULT_INJECTION_DEBUG_FS and
+  CONFIG_FAULT_INJECTION_STACKTRACE_FILTER; arm failslab over
+  pfifo_fast_change_tx_queue_len() with ignore-gfp-wait=0.
+- change txqueuelen: the resize fails with -ENOMEM, the listener sees
+  one NEWLINK carrying the rejected value, and the device falls back to
+  the original value without a second NEWLINK.
+- CAP_NET_ADMIN in the device's network namespace (unshare -Urn).
 
-Fixes: 39df232f1a9b ("[PKTGEN]: fix device name handling")
+Fixes: 7effaf06c3cd ("net: rollback orig value on failure of dev_qdisc_change_tx_queue_len")
+Reported-by: Adriano Cordova <adrianox@gmail.com>
+Link: https://lore.kernel.org/netdev/20260928142233.1131459-1-adrianox@gmail.com/
 Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261104-work-procfs-bugfixes-v2-0-021c84d852e0@kernel.org
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Suggested-by: Paolo Abeni <pabeni@redhat.com>
+Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
+Link: https://patch.msgid.link/CORE-ATNO.v4.r0.20261221191004-1@mojatatu.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 
-diff --git a/net/core/pktgen.c b/net/core/pktgen.c
-index 4dd5920d5769..97fab1fc5628 100644
---- a/net/core/pktgen.c
-+++ b/net/core/pktgen.c
-@@ -476,16 +476,13 @@ struct pktgen_thread {
- 	struct pktgen_net *net;
- };
- 
--#define REMOVE 1
--#define FIND   0
--
- static const char version[] =
- 	"Packet Generator for packet performance testing. Version: " VERSION "\n";
- 
- static int pktgen_remove_device(struct pktgen_thread *t, struct pktgen_dev *i);
- static int pktgen_add_device(struct pktgen_thread *t, const char *ifname);
- static struct pktgen_dev *pktgen_find_dev(struct pktgen_thread *t,
--					  const char *ifname, bool exact);
-+					  const char *ifname);
- static int pktgen_device_event(struct notifier_block *, unsigned long, void *);
- static void pktgen_run_all_threads(struct pktgen_net *pn);
- static void pktgen_reset_all_threads(struct pktgen_net *pn);
-@@ -2026,24 +2023,37 @@ static const struct proc_ops pktgen_thread_proc_ops = {
- };
- 
- /* Think find or remove for NN */
--static bool __pktgen_NN_threads(const struct pktgen_net *pn,
--				const char *ifname, int remove)
-+/* a device added under this name, on any thread */
-+static bool pktgen_name_in_use(const struct pktgen_net *pn, const char *ifname)
-+{
-+	struct pktgen_thread *t;
-+
-+	list_for_each_entry(t, &pn->pktgen_threads, th_list)
-+		if (pktgen_find_dev(t, ifname))
-+			return true;
-+	return false;
-+}
-+
-+/* mark every use of @dev for removal, on any thread */
-+static bool pktgen_mark_dev(const struct pktgen_net *pn,
-+			    const struct net_device *dev)
+diff --git a/net/core/dev.c b/net/core/dev.c
+index c28fc8e415ed..307c78b6cd80 100644
+--- a/net/core/dev.c
++++ b/net/core/dev.c
+@@ -10265,7 +10265,8 @@ EXPORT_SYMBOL(netif_set_mtu);
+ int netif_change_tx_queue_len(struct net_device *dev, unsigned long new_len)
  {
- 	struct pktgen_thread *t;
- 	struct pktgen_dev *pkt_dev;
--	bool exact = (remove == FIND);
-+	bool marked = false;
+ 	unsigned int orig_len = dev->tx_queue_len;
+-	int res;
++	bool notified = false;
++	int err, res;
  
- 	list_for_each_entry(t, &pn->pktgen_threads, th_list) {
--		pkt_dev = pktgen_find_dev(t, ifname, exact);
--		if (pkt_dev) {
--			if (remove) {
--				pkt_dev->removal_mark = 1;
--				t->control |= T_REMDEV;
--			}
--			return true;
-+		rcu_read_lock();
-+		list_for_each_entry_rcu(pkt_dev, &t->if_list, list) {
-+			if (pkt_dev->odev != dev)
-+				continue;
-+			pkt_dev->removal_mark = 1;
-+			t->control |= T_REMDEV;
-+			marked = true;
- 		}
-+		rcu_read_unlock();
- 	}
--	return false;
-+	return marked;
+ 	if (new_len > S16_MAX)
+ 		return -ERANGE;
+@@ -10276,6 +10277,7 @@ int netif_change_tx_queue_len(struct net_device *dev, unsigned long new_len)
+ 		res = notifier_to_errno(res);
+ 		if (res)
+ 			goto err_rollback;
++		notified = true;
+ 		res = dev_qdisc_change_tx_queue_len(dev);
+ 		if (res)
+ 			goto err_rollback;
+@@ -10286,6 +10288,12 @@ int netif_change_tx_queue_len(struct net_device *dev, unsigned long new_len)
+ err_rollback:
+ 	netdev_err(dev, "refused to change device tx_queue_len\n");
+ 	WRITE_ONCE(dev->tx_queue_len, orig_len);
++	if (!notified)
++		return res;
++	err = call_netdevice_notifiers(NETDEV_CHANGE_TX_QUEUE_LEN, dev);
++	err = notifier_to_errno(err);
++	if (err)
++		netdev_warn(dev, "tx_queue_len rollback notification failed\n");
+ 	return res;
  }
  
- /*
-@@ -2077,28 +2087,29 @@ static bool pktgen_proc_name_taken(const struct pktgen_net *pn,
- /*
-  * mark a device for removal
-  */
--static void pktgen_mark_device(const struct pktgen_net *pn, const char *ifname)
-+static void pktgen_mark_device(const struct pktgen_net *pn,
-+			       const struct net_device *dev)
- {
- 	const int max_tries = 10, msec_per_try = 125;
- 	int i = 0;
- 
- 	mutex_lock(&pktgen_thread_lock);
--	pr_debug("%s: marking %s for removal\n", __func__, ifname);
-+	pr_debug("%s: marking %s for removal\n", __func__, dev->name);
- 
- 	while (1) {
- 
--		if (!__pktgen_NN_threads(pn, ifname, REMOVE))
-+		if (!pktgen_mark_dev(pn, dev))
- 			break;	/* success */
- 
- 		mutex_unlock(&pktgen_thread_lock);
- 		pr_debug("%s: waiting for %s to disappear....\n",
--			 __func__, ifname);
-+			 __func__, dev->name);
- 		schedule_timeout_interruptible(msecs_to_jiffies(msec_per_try));
- 		mutex_lock(&pktgen_thread_lock);
- 
- 		if (++i >= max_tries) {
- 			pr_err("%s: timed out after waiting %d msec for device %s to be removed\n",
--			       __func__, msec_per_try * i, ifname);
-+			       __func__, msec_per_try * i, dev->name);
- 			break;
- 		}
- 
-@@ -2165,7 +2176,7 @@ static int pktgen_device_event(struct notifier_block *unused,
- 		break;
- 
- 	case NETDEV_UNREGISTER:
--		pktgen_mark_device(pn, dev->name);
-+		pktgen_mark_device(pn, dev);
- 		break;
- 	}
- 
-@@ -3808,18 +3819,13 @@ static int pktgen_thread_worker(void *arg)
- }
- 
- static struct pktgen_dev *pktgen_find_dev(struct pktgen_thread *t,
--					  const char *ifname, bool exact)
-+					  const char *ifname)
- {
- 	struct pktgen_dev *p, *pkt_dev = NULL;
--	size_t len = strlen(ifname);
- 
- 	rcu_read_lock();
- 	list_for_each_entry_rcu(p, &t->if_list, list)
--		if (strncmp(p->odevname, ifname, len) == 0) {
--			if (p->odevname[len]) {
--				if (exact || p->odevname[len] != '@')
--					continue;
--			}
-+		if (!strcmp(p->odevname, ifname)) {
- 			pkt_dev = p;
- 			break;
- 		}
-@@ -3876,7 +3882,7 @@ static int pktgen_add_device(struct pktgen_thread *t, const char *ifname)
- 
- 	/* We don't allow a device to be on several threads */
- 
--	if (__pktgen_NN_threads(t->net, ifname, FIND)) {
-+	if (pktgen_name_in_use(t->net, ifname)) {
- 		pr_err("ERROR: interface already used\n");
- 		return -EBUSY;
- 	}
 
