@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798900050;
-	b=usu6Z0jEwlG/a6BbrYJAVL4CzTUr/Tj0QtgGc4O2Mmc5CRq3F/FTdM/CuOiTTHEZ5ffZ
-	 0mHUE1sH0j3z7vaRmcceG0Xj7jgeTFAcVhL2+MofMJTwu3h5JyEvu1SHj6eWRd4xV8+nt
-	 vlcMPy2HdwFRF+lPO9tBB98oFY0j9lTWgA0ww2g5dAknx6a+AiXAA8X5ZGVQeKWNc9uCs
-	 VySKEWQt1Jxe0918K8CxDuPBbSu1vIvfYkiMkMlYaQp69wT1lVOmpjT42SbXykNL1ffkW
-	 GWdBGiXwMew4qCFL8QgjAEU9nD7zbymSFdXdoUUrAj2MXYWbpcp3uDRjJat1c+F2eKg==
+	t=1798900140;
+	b=SdP9uLtmXXBRL1PEBKuv9KHykvc/GfQg21RXaf76lRsE4br6youSDBRMLP+vccuh2Xfk
+	 Mt9iHJvDcXY/luzgxYxltFxsWGAXnVj/0yxTBSRAKarNFyGi3NEy7U7srx8z0IBUwRnX9
+	 6gdvuYM1rBOTf7csTbgwSb4VwTo0HC6d7+0W0pcKtTTVkaOWZ/kHttigsEuAb0L1bPYPO
+	 U2ZfRgFjEdOQEqVLjg7Xymz0LPgQbzSRk2xezNQRhXEt73lTM88YG+OjoMU2VFTGrkOpr
+	 3dijR4+KUH2vZEbh6WKeHCUS+25e43lgwnsNaLdSAXpuFHFcqauFAH4iE5gUx/dhFYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798900050;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798900140;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=GnUiO76ZhqDd8zdstgHysS7GO9BWv0mbatYpbFRDx+s=;
-	b=cVyZ8HxB0D6ttY7D8xpf80QNNwyivXCz2Qk9Xjd6Xxm1ZzF8SCv+o5nJnqNULzM/VU30
-	 xwfiKpv23m/mC5K65saL+MBADQEP2jZsuiypkOUvroAi7QAZFZIdLgVFfEwOfs1kGbUnE
-	 j1Oi9AsnNYkqTkwVhhLnh1M4aFiQ6hRHU/+xbAVPJdjXcaijRQwbUvbhd+ltdJbIc3FmC
-	 5iO9ovWrmz1rD9IJtMgcLdFjb86Ztiwry3vVhORZjXjf+Zn8gIDD7Qr7YH5QZwtPY2Tf+
-	 HNiADRJzuxutrBRj8I77UMjvZAPVceqwN7ab5EajgMBG5Km6YL3mfoO/eZtvaPwH6xg==
+	bh=1zyO8mA8Qh65Su12A4qQPYIMUsmx1gAH/WTZXXTzxhE=;
+	b=oKR0MOxUb5eIHE4J4AhsdBT+i6dZfltagTHNiyNMfBmIXgBnz+cg57SkL3xJjM71zuHv
+	 eXeaf0zrFsRLGx8b6h78mqHlayIZC6d/gFnjvJe7Qo5H3se3cBipmpZRB+S8YuL9owL4D
+	 eEZvSmL0PXUVJs+dUaZ2+vnDe2CFRQ9MFJk2MYo3SihXddi+8sG1CKdJ0trgv48QEh3UJ
+	 QkY+hlyYx41Eq8jLfbx3V/d69T/SoTrcpfJyGsn0q+sUxj8Fbr2BM81UqZdPCK2W3hxO3
+	 TIRjiIUXR8gV/HOMSBpJFJ+uT9iJt45mLKz/XOzJfBYCbjdCKLvt0u1ehBkJty3yrGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="N/lv7TBw";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x7fy9H3W;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 600E3606A683
-	for <stable@vger.kernel.org>; Sat,  2 Jan 2027 14:27:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9B94606A31F
+	for <stable@vger.kernel.org>; Sat,  2 Jan 2027 14:29:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N/lv7TBw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD9651F000CA;
-	Sat,  2 Jan 2027 14:27:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x7fy9H3W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3AC8B1F000C4;
+	Sat,  2 Jan 2027 14:29:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1798900050;
-	bh=GnUiO76ZhqDd8zdstgHysS7GO9BWv0mbatYpbFRDx+s=;
+	s=korg; t=1798900140;
+	bh=1zyO8mA8Qh65Su12A4qQPYIMUsmx1gAH/WTZXXTzxhE=;
 	h=Subject:To:Cc:From:Date;
-	b=N/lv7TBwuGy3vs2ayzJbciKfBpbadY4QZ00YrVjIXntBnmVoVCbayw+F48TV5RiV1
-	 SVMPl/GSgIDuPRPZILkspGA60PP/sFeYeEtZcAbKcrst5bi55uvtH/h22jJkjIjEjS
-	 B74iVCkM8KXHuAXHwhQPo5php2TUONVKqKW65/Ag=
-Subject: FAILED: patch "[PATCH] net: reject oversized heads in alloc_skb_with_frags()" failed to apply to 6.1-stable tree
-To: zhaogongyi@bytedance.com,kuba@kernel.org,willemb@google.com
+	b=x7fy9H3Waf8mxIJFgfTV4u2Ba4pjGZ5JUGZrD0hbzq0gfYkI/H9ruTmsMENKY2HxD
+	 J18wV5tQgyyD51pLnhZmji2HB/qI7M9/9HteTnGtY9CM5ApM5KkpEdhgfk3AuJ3n3C
+	 ooDPUW2SBuXBa40prwjoVSqwttYNRsBI/cywYNs8=
+Subject: FAILED: patch "[PATCH] rpmsg: virtio: Reject a message shorter than its header" failed to apply to 7.3-stable tree
+To: lian@is.s.u-tokyo.ac.jp,mathieu.poirier@linaro.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Sat, 02 Jan 2027 15:28:02 +0100
-Message-ID: <2027010201-percent-petri-729f@gregkh>
+Date: Sat, 02 Jan 2027 15:29:32 +0100
+Message-ID: <2027010232-septic-native-9631@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 7.3-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
 git checkout FETCH_HEAD
-git cherry-pick -x 14ff4df73f235bbeecad20e0b0b76e3d49606241
+git cherry-pick -x 55f8464acbac850d44493073cb516ae91173f495
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2027010201-percent-petri-729f@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2027010232-septic-native-9631@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
 
 thanks,
 
@@ -75,57 +75,48 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 14ff4df73f235bbeecad20e0b0b76e3d49606241 Mon Sep 17 00:00:00 2001
-From: Zhao Gongyi <zhaogongyi@bytedance.com>
-Date: Wed, 16 Dec 2026 21:40:50 +0800
-Subject: [PATCH] net: reject oversized heads in alloc_skb_with_frags()
+From 55f8464acbac850d44493073cb516ae91173f495 Mon Sep 17 00:00:00 2001
+From: Lianjie Wang <lian@is.s.u-tokyo.ac.jp>
+Date: Sat, 7 Nov 2026 08:23:22 +0900
+Subject: [PATCH] rpmsg: virtio: Reject a message shorter than its header
 
-alloc_skb_with_frags() checks the page-fragment capacity but does not
-bound the size of the linear head. An oversized head can reach
-kmalloc_reserve(), whose pfmemalloc retry does not set __GFP_NOWARN.
-This can trigger an allocator warning and panic with panic_on_warn.
-The original TUN warning was found with syzkaller:
+rpmsg_recv_single() checks the msg_len field of a message header against
+the used length with an unsigned subtraction, so every msg_len passes
+the check with a used length shorter than the header. The rx callback of
+the destination endpoint can receive a message of up to 65535 bytes,
+longer than the default receive buffer of 512 bytes, so rpmsg_char can
+copy the whole message into an skb and read past the buffer:
 
-  WARNING: mm/slub.c:5459 at ___kmalloc_large_node+0x111/0x140
+  BUG: KASAN: slab-out-of-bounds in rpmsg_ept_cb+0x4d/0xb0
+  Read of size 65535 at addr ffff888002484010 by task rpmsg_echo/140
   Call Trace:
-   kmalloc_reserve
-   __alloc_skb
-   alloc_skb_with_frags
-   sock_alloc_send_pskb
-   tun_get_user
-   tun_chr_write_iter
+   rpmsg_ept_cb+0x4d/0xb0
+   rpmsg_recv_done+0x29f/0x840
+   vring_interrupt+0x32a/0x540
+   vp_interrupt+0x146/0x180
 
-Callers can request oversized heads by moving payload beyond the
-page-fragment capacity into the linear part. Fully linear requests
-also need this check, including those from older AF_PACKET code.
+Compare the sum of the header size and msg_len with the used length, so
+no subtraction wraps.
 
-Reject header_len above SKB_WITH_OVERHEAD(KMALLOC_MAX_SIZE) with
--EMSGSIZE before calling alloc_skb(). This accounts for the aligned
-skb_shared_info and avoids overflow when checking an unsigned long
-header_len. The common check covers tun, tap, AF_PACKET and the other
-alloc_skb_with_frags() callers while preserving valid paged allocations.
+This patch is assisted by Claude Opus 5.5.
 
-Fixes: 2e4e44107176 ("net: add alloc_skb_with_frags() helper")
-Suggested-by: Willem de Bruijn <willemb@google.com>
-Link: https://lore.kernel.org/all/willemb.2a642f9c61714@google.com/
-Link: https://lore.kernel.org/netdev/20261108180953.67715-1-yanhaishuang@cmss.chinamobile.com/
+Fixes: 9648224e564a ("rpmsg: validate incoming message length before propagating")
 Cc: stable@vger.kernel.org
-Signed-off-by: Zhao Gongyi <zhaogongyi@bytedance.com>
-Link: https://patch.msgid.link/20261216134050.9165-1-zhaogongyi@bytedance.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Lianjie Wang <lian@is.s.u-tokyo.ac.jp>
+Link: https://lore.kernel.org/r/20261106232322.1093165-1-lian@is.s.u-tokyo.ac.jp
+Signed-off-by: Mathieu Poirier <mathieu.poirier@linaro.org>
 
-diff --git a/net/core/skbuff.c b/net/core/skbuff.c
-index 5562950060c8..81c4fa52410e 100644
---- a/net/core/skbuff.c
-+++ b/net/core/skbuff.c
-@@ -7285,6 +7285,9 @@ struct sk_buff *alloc_skb_with_frags(unsigned long header_len,
- 	int nr_frags = 0;
- 
- 	*errcode = -EMSGSIZE;
-+	if (unlikely(header_len > SKB_WITH_OVERHEAD(KMALLOC_MAX_SIZE)))
-+		return NULL;
-+
- 	if (unlikely(data_len > MAX_SKB_FRAGS * (PAGE_SIZE << order)))
- 		return NULL;
- 
+diff --git a/drivers/rpmsg/virtio_rpmsg_bus.c b/drivers/rpmsg/virtio_rpmsg_bus.c
+index de4af75ee162..f93d0f172504 100644
+--- a/drivers/rpmsg/virtio_rpmsg_bus.c
++++ b/drivers/rpmsg/virtio_rpmsg_bus.c
+@@ -677,7 +677,7 @@ static int rpmsg_recv_single(struct virtproc_info *vrp, struct device *dev,
+ 	 * the reported payload length.
+ 	 */
+ 	if (len > vrp->rx_buf_size ||
+-	    msg_len > (len - sizeof(struct rpmsg_hdr))) {
++	    sizeof(struct rpmsg_hdr) + msg_len > len) {
+ 		dev_warn(dev, "inbound msg too big: (%d, %d)\n", len, msg_len);
+ 		return -EINVAL;
+ 	}
 
