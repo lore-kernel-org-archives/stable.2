@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798900037;
-	b=NMdhGMwCsCeLyvKalwJBZ4ylxSv16DD/IovmRFrI+7VNHQQsefw4vvzfMYDO1A8ZRKEn
-	 Iwob5zL7kUoyo/tuKt7UtrUW7NcfQVKV2fjpPg34QRHBJK9mHzmmxcS9DPRRiDBLuJoPA
-	 sBcsxAwk6Hqm4XMK/dy1qdXBL4aQ3M8CInd3ZJzDObuGbxRmc628hEo0nqRdhiXo3eBTm
-	 cOjtMMWMa+k80bZnHpS5NMw2OzyQ1EhDNTPxPv+aOa3NIyDavRDQk0zZXf3auSBExq5d2
-	 syvDYyWI+k9JW6E1CLKUssqoNbg1LapjLK+IuwAwbYFWoHQxcI8jVTEtg86FDrG7p0Q==
+	t=1798900045;
+	b=tky77hKa+gFhy+QN8rtPdtVLu0tOgzmwQqHigUaB7TJ+B6am94tSmRNR0nm2ZFdZABp/
+	 xDWLQ5L3gmdnAQtCBB9RbQ50YW0yEI43oRoJmBAd8h7nDJCRyaWR4h1vGvj5EFoz3Gy8v
+	 +/HUBIo5B57og4S1WhXzCfDft1FWTMSeO3aY1q0Qq0iZa/G86+of6pFomYOUCAKZJkCa7
+	 kniNIXmkVZGchxmmrAGXa9Mk75P9If0ALL4Et0znQqt8QkiOgJvTTCzyLYlGsmkL4RrOE
+	 bMmSh7yctoUHm/ZGOChTTQFeXH+Wd+H68Gsj/CE0Ub8QvFEwgF6lKMXVvsOMfOQyecQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798900037;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798900045;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=JbPPuNt5T9mkOB2A5Ia/6fdSj6cqlT1Sfq2woPj70Yk=;
-	b=Gx6TqL4aTU3bi8teLesHJKGWSx+2PHr2CDp2kG11GtmDzm/KITKUivtpWCy18yvuyb/C
-	 9ve+GX2PVS/P/3glDRSLIi8i40prYkYs9BEOAF+y/vS3IlEzc9x6rekXbLcbZfo97O6mB
-	 datSSx5i3B1kPHRK2M5OYV3fwJVyzl9e986hsGHsusExK2B96jW67zdD0J6GVMK/hB+0t
-	 0jRFqoBuiApGOc3XUpcndCcRV40FYafqKSwadwahGOOtuGIJEVAqspefrzcM813VYC5Pe
-	 xZ/vYN1tQlwqu5vDR2utkkC/hzzbntIiE0SJWr4gZZK82smvA64543I6hSV/LqNfnqA==
+	bh=099AbnVgnUiupuuYHN/JugbYMvU2xuLttBVA1eP3NsI=;
+	b=Tc99WPjVpyqx2WMWRcx9nKG5Rmispqq3A7FRTKprvQsjTecSe4BmLBxip87khCPN0ljL
+	 v4oKrxV9hgSysCLlx1U2pfXgpuGkCNumUB8RI+yMiWj3X9I6VzBpjF4nAa/kBYx95LLOD
+	 zwJrfGsRhiM3z+FoN94YSqOQFxO6hyagztdrHPh3amqn9kpWYJKA0R5+6Q9IQKj2Z+Hll
+	 BduPCPpjG93wwUi/yGDryLdb7i0UQFBB/5YEuNuqT55c3RDjZL5EthKRJaweGRrQMzSui
+	 PpBnb1z96G0W1b0lTJPezyqpxbgC7Oup9KmtqUtyS3Otp+mvtnKHNHdIGDHWv6jgwfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZL0Nqyll;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EQYj8f6p;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F381E606A31F
-	for <stable@vger.kernel.org>; Sat,  2 Jan 2027 14:27:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CE96606A31F
+	for <stable@vger.kernel.org>; Sat,  2 Jan 2027 14:27:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZL0Nqyll
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 623881F000C4;
-	Sat,  2 Jan 2027 14:27:16 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EQYj8f6p
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9AFDE1F000CA;
+	Sat,  2 Jan 2027 14:27:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1798900036;
-	bh=JbPPuNt5T9mkOB2A5Ia/6fdSj6cqlT1Sfq2woPj70Yk=;
+	s=korg; t=1798900045;
+	bh=099AbnVgnUiupuuYHN/JugbYMvU2xuLttBVA1eP3NsI=;
 	h=Subject:To:Cc:From:Date;
-	b=ZL0NqyllbnuIqEXVgz9UEu8pZ1ZgcN6lNk1hRrS+0mhvyJ6gp2D93d1q12Dsu9TXH
-	 6k5oJzjgo+p/0C2AM6v8XrhezjVYFeQ3Ge2VmtjnkLHg/oAoKwTT8YkXfhGV4TfkXu
-	 X//f/QTJ36tYbR5EXACDVJId3jqcxpy+ffWQ+11k=
-Subject: FAILED: patch "[PATCH] net: re-notify tx_queue_len when a qdisc resize is rolled" failed to apply to 6.6-stable tree
+	b=EQYj8f6pO0nPFmaP2d57Mrb9HV11EqnV9U9UH9q5W3SEaKnuAg413DX5QqXpfcXNF
+	 3OQ4dwPsMEOdbKBvWPc4WjBa6Vc8ku0L8rdYvk5XfoX1Ui60PfRpnTp991SbYQtVET
+	 BsIj9K9kmt6OcBshmqHMSZX6zSV+3gPK+MPlOdFk=
+Subject: FAILED: patch "[PATCH] net: re-notify tx_queue_len when a qdisc resize is rolled" failed to apply to 6.1-stable tree
 To: jhs@mojatatu.com,adrianox@gmail.com,pabeni@redhat.com,willemb@google.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Sat, 02 Jan 2027 15:27:48 +0100
-Message-ID: <2027010248-enjoying-dipper-00c3@gregkh>
+Date: Sat, 02 Jan 2027 15:27:49 +0100
+Message-ID: <2027010249-salvaging-freefall-dc9d@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x ec6e0585553e6602e834ef3987dc5c4deda7cdfd
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2027010248-enjoying-dipper-00c3@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2027010249-salvaging-freefall-dc9d@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 thanks,
 
