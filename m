@@ -1,76 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798878970;
-	b=hxVIKiarq8TrEfqvXrJXa8GmXRzhbXdZVpa9pC14DHA8Xlr9akQL1gSAkC4T4/BdzNWb
-	 3XvsLxL3W4jp4AJArC3V4WrIRt6HjfXRiV4wKRqdIP9p8XoG5NN8XKJfvywJjgDzVLfZJ
-	 0SkPOQJH6iKsO/D3+K9MqDljWgPEv8rm6KoIDLKXo+8/pEpeBMoriPJm0gRi4a7jtTkyE
-	 xOqwGrWNzZDy05pw4rCkJjhT5mSe14SmPK9qYKEP4drfzmIUXoIWC9Xr84swnwd8umXWZ
-	 w4b7mhEVmSRlRZFEEiPv3fmf1m/JoShWPDra1TH9wDK2gD75egsFx6YhmE6HFevbgfA==
+	t=1798879293;
+	b=Vyxcmmi9SRIjHFftypLuK+HQSvzU8D7YNy9Inx4caVwTnLBOyDZZ8lIMJ0SxIT7JukdV
+	 nNB3I2jeHT8ZsOqqlPRWs5G6fdmUvg5uPsMe23GbPWfdGH96auRxI0JC2HuDDBct1Wakh
+	 eb+tMIdcMSjj44MqwAw4fIH5xgq76rk5G4e+SlOxL9rKUrmJ2NK4IEGEd2ZmPrQIV7lg1
+	 5XqAHwnoVGtZ5dOTpLurvuLVv9XjMRZWoQy24svj03n+er6L2ufhHmJCTjg/Ilfzg1tUJ
+	 xcSfbU1k/L3Z9EQD2atuAWFs+HlH35l1QoOdmxWYKe3hFbRUcuamOBH+o0oF2AOsHIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798878970;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=CpbAKeGp3Er4o/kdOL5lV2o7GaR7jsMvf4DEbZTzLPw=;
-	b=Uv25+i1kDOiu0W3T39rGnN31N21k7GDYogQpzFRoJ1x381jUfCqB9zBkTsZ7/aov1Mrg
-	 qu2OFjvp/jTtQMOCW4pVvyTLjMLNqG/MJ0oVhYZTSB4/jXe3X03hLpe6AN2PZjMgNMQ7J
-	 Pk6G4So4ZWB+YRpiq0R+mxeF9+W9D56Owpjg8U5pHvWOXr2hRMbNC4voDTwPqiIObirb5
-	 91QPcRLEKnb6KvTd+ukI6Vdb1UAIz0dkqhiRynoIDrAgqRUHp98KczgyP3rojL3axMdM5
-	 Qf7N45x6hFFrcfBxdCVHcuMqQzHQZ117Hz5mUoVZUcq4A7SkRoI0Re6nNrY0tOkTe0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798879293;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=Wlc4i2ivabdrlZhybLgsd5/+B5LX1Zq1a1BDXQ0E13Y=;
+	b=3KBDKvKN/4S6MMxjo04eb4ov7WqY4O8ldWb4wk1UAZf3yIQKEo+Ky7MuW+AKz93HXHjW
+	 sHeJUwjnBqFv4DqmTGkUtglAQigeaLY+HMj+MAHOzud+NZm/2MVO6KgBW4QY2PSL4HDPi
+	 lKEmgSJhNzCG+e9cKlLywBooT0o11TEQi8Tw6GPVvst0tzdOzxszOcPiT7jvzcrMUQzBJ
+	 lyCDTUAP1gGzsD0XF5E9tTinbASRFEwPoayHp+0mlQszvRlNhAbnCxNovpGQIO+nVJNKM
+	 ZhnRltsJfERAKjp6c3/mzm3t+tZZApdQonl0/t4zlqzHtBLBQQtmO5GpMW6gj8bdEfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=avzV7rH8;
-	arc=none smtp.remote-ip=192.198.163.5
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=EAoRhIK5;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 104F3606A683
-	for <stable@vger.kernel.org>; Sat,  2 Jan 2027 08:36:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 104F3606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10964606A31F;
+	Sat,  2 Jan 2027 08:41:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10964606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=avzV7rH8
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798878971; x=1830414971;
-  h=date:from:to:cc:subject:message-id:mime-version:
-   in-reply-to;
-  bh=khWB7/0mbc+CPJQoo0r/uBtufnh3GFJ05tRHKXQKAGc=;
-  b=avzV7rH8rZ1+OP/kkz9AhDj2f6aimUwKfnTuWofawkj7GKIsbKp8cNRL
-   wfs2asa32+Vw5lZbWzpAdGp6tq8SYXGnADNdNJy/EEqEJphqqjeMqIvl1
-   S4oOVSrV6D69nwIk9q9d+953cR2o2W5sP1ATLl/wFJIYTvlgGpClAoGhe
-   P444n35NUGJgHDGhA8Sltg9t9Io5d7v8xoeF9EX0zIFJ/47erfPZm3NjG
-   fGTOTtSOg6u8CftP5dR+Kq2+nF+r2SI3To8c/G1GApJtwYaVowO2Yy+1y
-   D/4hG8R6vwKem5gGD5rb6CDymUeJSpy2dzdNtztTD0LBHOJSrf72vuP4V
-   A==;
-X-CSE-ConnectionGUID: AFWL/9zgQ52pyISZAZMtvw==
-X-CSE-MsgGUID: rJPl4QNZQTCmgvvtMq9OPg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="1355512"
-X-IronPort-AV: E=Sophos;i="6.29,142,1794902400"; 
-   d="scan'208";a="1355512"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Jan 2027 00:36:09 -0800
-X-CSE-ConnectionGUID: K1KU+APgR8WupKnkPiFZQw==
-X-CSE-MsgGUID: QeyGwjuKRU+nTA0/OUfVsw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,142,1794902400"; 
-   d="scan'208";a="21515113"
-Received: from lkp-server01.sh.intel.com (HELO 037ba506300c) ([10.239.97.150])
-  by fmviesa007.fm.intel.com with ESMTP; 02 Jan 2027 00:36:05 -0800
-Received: from kbuild by 037ba506300c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xjuap-000000004ZH-1RFF;
-	Sat, 02 Jan 2027 08:36:03 +0000
-Date: Sat, 2 Jan 2027 16:35:12 +0800
-From: kernel test robot <lkp@intel.com>
-To: Yuansheng Yang <0xbeac@gmail.com>
-Cc: stable@vger.kernel.org, oe-kbuild-all@lists.linux.dev
-Subject: Re: [PATCH v2] vhost-scsi: sync RCU readers when freeing workers
-Message-ID: <azi2wKKSytvgvHTJ@468179ee2278>
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=EAoRhIK5
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Wl
+	c4i2ivabdrlZhybLgsd5/+B5LX1Zq1a1BDXQ0E13Y=; b=EAoRhIK5yPUIUBgU+g
+	HmcR0PUSsU1uGKwmPLYp21MhvsL7/NYxUGcyks1bDbnoLC/AD5S2J78DaRRXcLX3
+	5mn8uVe7xc88MyIxh8RWdQVULgGJsWfQ/IiSf+HqhhxbSZCAvT/NUJ+KOztScnex
+	khw3MPMI5aZlHrSAzRwuYXZdE=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD3HwgEuDhryDz2UA--.39075S2;
+	Sat, 02 Jan 2027 16:40:37 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: mripard@kernel.org,
+	dave.stevenson@raspberrypi.com,
+	mcanal@igalia.com,
+	kernel-list@raspberrypi.com,
+	maarten.lankhorst@linux.intel.com,
+	tzimmermann@suse.de
+Cc: airlied@gmail.com,
+	simona@ffwll.ch,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] drm/vc4: Account for consumed uniforms_size during validation
+Date: Sat,  2 Jan 2027 16:40:36 +0800
+Message-ID: <20270102084036.3262178-1-zihengw03@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -80,40 +67,55 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20270102083321.642245-1-0xbeac@gmail.com>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3HwgEuDhryDz2UA--.39075S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7tF15ur13AFykJrW3CrWDtwb_yoW8ZrWkpr
+	Wqqr15trWfXFWxK34UZw4xJFy5uwn0q3WUGry5u347CrZIq3W0qF1DKa43ZrZrX3W3Kr4v
+	yw4DJFs7AryUt3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07URKZAUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7QUYaGs4uAVQZwAA3B
 
-Hi,
+In validate_gl_shader_rec(), each shader iteration verifies that
+validated_shader->uniforms_src_size fits within exec->uniforms_size
+and advances exec->uniforms_u, exec->uniforms_v, and
+exec->uniforms_p, but never decrements exec->uniforms_size.
 
-Thanks for your patch.
+When a command list contains multiple shaders or shader records, each
+subsequent shader is validated against the full initial uniforms
+buffer size. A local user with DRM render node access can therefore
+cause out-of-bounds reads past exec->uniforms_u in the temporary
+kernel copy buffer and out-of-bounds writes past exec->uniforms_v in
+the exec BO, corrupting kernel or DMA memory.
 
-FYI: kernel test robot notices the stable kernel rule is not satisfied.
+Decrement exec->uniforms_size by validated_shader->uniforms_src_size
+after validating each shader. Because validated_shader->uniforms_size
+never exceeds validated_shader->uniforms_src_size, the remaining
+destination capacity is always at least the remaining source capacity.
 
-  Patch:   [PATCH v2] vhost-scsi: sync RCU readers when freeing workers
-  Found:   stable@vger.kernel.org is in Cc
-  Missing: the "Cc: stable" tag in the commit message
+Found by LLM-assisted static analysis.
+Compile-tested with W=1 on x86_64; not tested on real hardware.
 
-To fix, pick one:
+Fixes: d5b1a78a772f ("drm/vc4: Add support for drawing 3D frames.")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
+---
+ drivers/gpu/drm/vc4/vc4_validate.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-  a) For stable: add the tag in the next version
+diff --git a/drivers/gpu/drm/vc4/vc4_validate.c b/drivers/gpu/drm/vc4/vc4_validate.c
+index 565227657b43..3ac788912f46 100644
+--- a/drivers/gpu/drm/vc4/vc4_validate.c
++++ b/drivers/gpu/drm/vc4/vc4_validate.c
+@@ -903,6 +903,7 @@ validate_gl_shader_rec(struct drm_device *dev,
+ 		exec->uniforms_u += validated_shader->uniforms_src_size;
+ 		exec->uniforms_v += validated_shader->uniforms_size;
+ 		exec->uniforms_p += validated_shader->uniforms_size;
++		exec->uniforms_size -= validated_shader->uniforms_src_size;
+ 	}
+ 
+ 	for (i = 0; i < nr_attributes; i++) {
 
-       Cc: stable@vger.kernel.org
-       Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
-
-     Already in mainline? Then email stable@vger.kernel.org the commit ID,
-     why it should be applied and the kernel versions.
-
-  b) Not for stable: remove stable@vger.kernel.org from the recipients
-
-Stable takes only fixes for real bugs and new device IDs.
-
-Rule: https://www.kernel.org/doc/html/latest/process/stable-kernel-rules.html#option-1
-Link: https://lore.kernel.org/r/20270102083321.642245-1-0xbeac@gmail.com
-
+base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
-
-
+2.43.0
 
