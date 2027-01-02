@@ -1,66 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=78.46.175.68
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798896152;
-	b=YWQZFK1KzVkJcl9oULWk/juuuoGjU7Z9QFd51aljJBhz5Jhg4hNxGs5FFs4ymAmenEs6
-	 xaJUomGNmIQv6+t/S1qudQhELWZWUN06BQvopPnCP+uSxlD4JYupKcDjXOsatfqubv/4h
-	 yXPCBDhO4hI+woeLd0AhZH0d2BupY0dUIZrlbcX6LyO33NumVWe+Li/xYuo7RMTwZ5c6i
-	 pm96Yx1J3heDtkeEQPzXwjCcOb4y7w+SuFjFLj2Mk+XjiHCRuHgxd7pOYukt9BLIJcp2E
-	 K1LEf217KY+ycGxXKA9FICuinzih51LKsEy+7KJznK7uiSwkzX7lIAYYNsz+8+Le00A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798896152;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=uK794DXB03Yw68z+stHJCt/q54fjQbNg8Bx/U4LobDk=;
-	b=S07QJYyGW9gKTp9BOh9wX7+UkKmZ1k2OiX2TjQf4Ck2qvWFTyi77djKHpnIjf65MKAsu
-	 5MbQX9oLHECOWZSRbsMdw12Ni1rppcIFRroRo4a6iduYLmHOblkdzNjfZkZv9/PJY7gDB
-	 AhkQfnxiJ+Hh7WaHnlvmh+b9DB0N8Cw60TSpQyIMY/w0USHeQreoIXnxgOMSwgvQ5gqHa
-	 ZiXI0PMhzd1XtMTjZwA9fGtbfTjg2LrtG97zLa3RSdZERJ7QmddNiWaKaC9KDzooJCFWb
-	 aBXuIs2cmB8c+3KmRti1U0KBPcmEpQqXyIc6JtLp1Go/HEi2DfAEhTCivUsH0meckAg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lucidmail.xyz;
-	spf=pass smtp.mailfrom=lucidmail.xyz;
-	dkim=pass header.d=lucidmail.xyz header.i=@lucidmail.xyz header.a=rsa-sha256 header.s=dkim header.b=JHFt08TS;
-	arc=none smtp.remote-ip=78.46.175.68
-Received: from mail.lucidmail.xyz (mail.lucidmail.xyz [78.46.175.68])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.70
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798896774;
+	b=V8WwMxhfm/k3fd0lukzlq8o5gCzheGRKzlaAAok+vHZE+jG1lNg6ZCqgg4Vf4cY/OuY8
+	 bXwouJ7eNddS3425DGnjsbQYo0fcd78OlXbBUBI3sKFjrdcqcgwIkX7vICe76D/kRSiin
+	 6MenjowVudcdaWlRcnPRhhL81wPlP3uMyuGsJ41VsGypYDqHQEwcDtlGRdkoi5c9t032l
+	 8kxlAMNmUMK7q9UgwTk0cfEd7Oh8477cKpwSCjhVyMVOOeYHZxba0ikvfSafrmXO5eZ5Y
+	 64316Ksj3G3AoTdRQbYkDEJv3fr9JD8lnr9Ib1wryc7B9CPYF4pjYABcggr44yw43Xg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798896774;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:In-Reply-To:References:User-Agent:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=hymZIuD77c0vcYFyeTEoXHoGqkHxpen51vK8aD6vOrQ=;
+	b=L+l49ElDMF7CCdhZnTn7KOvyQep3IddEa5FasAobl6lfhsndUGUGvQlkMMVGN8qAsDKh
+	 kIWm0awKfj7fwBaJn5lVwPqT0xlWtqM4zUWyVGNKYqxammFec61xTbtR42fjDzAW41PY+
+	 fguRJtTwMWDBr7y2BWUv2Vpg9mUU3tV1CwU8vP/aN7xpoJ9ZpEl4PlHNJbjicRJyfMMKC
+	 4Ig9RjoWw4vXz5vjGvf7JyAxUDu0RVDkN1Hc7z7IfARzT5tX9WCwJaYq/RXEtf5p69jV8
+	 eXcPXbokSGDVBbWnHqsFgaeStnxj/dqUYoqFzSV56g+nAkT6O9beUDf522CK/cCag2Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="N/MFpsfb";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.70
+Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011070.outbound.protection.outlook.com [52.101.52.70])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B079606A31F;
-	Sat,  2 Jan 2027 13:22:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B079606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=lucidmail.xyz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lucidmail.xyz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C448606A68C
+	for <stable@vger.kernel.org>; Sat,  2 Jan 2027 13:32:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C448606A68C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=lucidmail.xyz header.i=@lucidmail.xyz header.a=rsa-sha256 header.s=dkim header.b=JHFt08TS
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 83436179D55;
-	Sat, 02 Jan 2027 14:22:18 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lucidmail.xyz;
-	s=dkim; t=1798896142; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding; bh=uK794DXB03Yw68z+stHJCt/q54fjQbNg8Bx/U4LobDk=;
-	b=JHFt08TSjslUuFbGE5rJf9HJEIlMaE+gbgpG8zfYV9xLGGB2VxBfTUnloRqjhEIyEZ0bGr
-	+ggbwzX4VXb52K6PLx07Z8goGw5MmHNtC9niIWrz6N/RDMFYGKdMUZe7Hlvm2Lqy7InvN7
-	8GyraTYNPKYD/pgbNezuGII0eD/lVzp89QyQVSvOK9VShHF5UIfZMl9YgjLuliJgu7qYGr
-	KIQrxK+uYV2qN/FXIEmlIERj0gXFCFravBcEhZq/UBk7K+Ex9gc8dJvYL2v/DduVV0Xz9K
-	h0oks1xJzhci1fBrCh3SpnOBD9Ry9SxJdd5YC6OCQg4ay995hFyaLralTpMQtQ==
-From: Leonard Widler <leow149@lucidmail.xyz>
-To: Alessio Belle <alessio.belle@imgtec.com>,
-	Luigi Santivetti <luigi.santivetti@imgtec.com>
-Cc: Brajesh Gupta <brajesh.gupta@imgtec.com>,
-	Ryan Brue <ryanbrue.dev@gmail.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	imagination@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=N/MFpsfb
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=BJzd2FTc4a63JD81t0L8UzvdqkKEJvETf6r9lK/MvA43YhTi5fbXVxgXNBWpZB+CIWeklAa1kVyOQfdV1QjFySiqsiDt3YsQBqUa6E0uz1Tvl8ttvp8tqOpKj4hsXVmBER13R+aDial1PMs+DJ+FAZygKipbtUwEXSoWqRdhe5/6Ev4R+zP2zt1fFhRGr9exCTFuD6tN9mWvJybFaUscLalHz2XTuYjb2QP14AcsHDS5RSxJxpIFOy+ED95w9F9U+7cImj14TgihxEIYH5Y6/Yuf0AxPNOiOg+60vmiHowrvDqbRjlfqUHllWIJSukCjDHDQZXl3NFBP71DmU9nH/g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=hymZIuD77c0vcYFyeTEoXHoGqkHxpen51vK8aD6vOrQ=;
+ b=LCuiLVpGmB5J256xzHRrWdut//GQxDRKLo2ACLf0k34heXzyd2YBqwG7LjrpWEwaqWtaLHitpgngwzR8yOlPueSWElZxj1z8CSn5Cvmt5jfADmVWnWNj3Yk2ZTymkHxidD3IDUUr5hzmoVHChy235Y/MiLhH4QSgWym5jSZhkP0OgPCCHMb1NhdVYUb3dYw++iAESw1OtFkZmCpYl+wraVSC37d6UFsMKJewYXYuNpu1a+RtJVBQlKGpO2QK64Qw5cTWDHe7/PIjsLKSu+LvL/JKoBmTy3KgiX7CDjRzLp717k3EjUHOV4laWTGvCZ0hh+i5MC7ahFKwjFCFrpz8EQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=hymZIuD77c0vcYFyeTEoXHoGqkHxpen51vK8aD6vOrQ=;
+ b=N/MFpsfbR7lP43dX5EwGJSOJ8+hIY9v4AS8gB+jGy7YRyqSNN9J4iDYhgpBThf76Jb5mLjfofskoeK8pHtl+6c8PPzVqiRjY7f4V8A/o7nhXRfVsvuY5wXOv1YIva7W1vy7KwPLbSjaUcOJZyGAMmyYoU2KHf/gIFKmJZfYXxm5cWZQWOBCzwGKa+kt+0+9kv51pyVJNxCERPL79ubvPPHhCJJzbEYkuMAQwK1q5DS7/6T4lOCzfeDBksP+Q2eEi7z0sjUSN7D6vFRR92uRXDy/P4VchTdyrjPl9jONqI8fW2LMeBx0p+pveWyUCr5j9P0k6OwuJPPLL7I49rBZSig==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from BL1PR12MB5174.namprd12.prod.outlook.com (2603:10b6:208:31c::19)
+ by DSVPR12MB073533.namprd12.prod.outlook.com (2603:10b6:8:3ea::12) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.10; Sat, 2 Jan
+ 2027 13:32:48 +0000
+Received: from BL1PR12MB5174.namprd12.prod.outlook.com
+ ([fe80::58de:822b:868:96e9]) by BL1PR12MB5174.namprd12.prod.outlook.com
+ ([fe80::58de:822b:868:96e9%5]) with mapi id 15.21.0779.010; Sat, 2 Jan 2027
+ 13:32:47 +0000
+From: Andrea Righi <arighi@nvidia.com>
+To: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
+Cc: sched-ext@lists.linux.dev,
+	Tejun Heo <tj@kernel.org>,
+	David Vernet <void@manifault.com>,
+	Changwoo Min <changwoo@igalia.com>,
+	Ching-Chun Huang <jserv@ccns.ncku.edu.tw>,
+	Chia-Ping Tsai <chia7712@gmail.com>,
+	yphbchou0911@gmail.com,
 	stable@vger.kernel.org
-Subject: [PATCH] drm/imagination: Fix deadlock between runtime suspend and FW requests
-Date: Sat,  2 Jan 2027 14:22:14 +0100
-Message-ID: <20270102132214.3441226-1-leow149@lucidmail.xyz>
-X-Mailer: git-send-email 2.98.0
+Subject: Re: [PATCH sched_ext/for-7.5-fixes] sched_ext: Update stale rq clock after ecaps sync
+Date: Sat, 02 Jan 2027 14:32:30 +0100
+Message-ID: <179889675036.613266.388027438382338257@nvidia.com>
+In-Reply-To: <20261227180901.5081-1-cheng-yang.chou@linux.dev>
+References: <20261227180901.5081-1-cheng-yang.chou@linux.dev>
+User-Agent: kpq
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: MI3PEPF0000753F.ITAP293.PROD.OUTLOOK.COM
+ (2603:10a6:298:1::4db) To BL1PR12MB5174.namprd12.prod.outlook.com
+ (2603:10b6:208:31c::19)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -70,113 +102,149 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BL1PR12MB5174:EE_|DSVPR12MB073533:EE_
+X-MS-Office365-Filtering-Correlation-Id: e6266f4e-26f6-49ba-7a72-08df68d4e364
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|376014|23010399003|366016|261223233116899003|22082099003|18002099003|10067099003|261022105027099003|261021121427099003|261022075727099003|261026121527099003|261026140227099003|261009223027099003|261028144727099003|261102123227099003|5023799004|56012099006|11063799006|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	7dBcXaX89bEpmTBRBQr7MCCxgDyHseqX1mZ77kaKUDbtGoLlClrSOMERS1iBD1ZDx8cBVTfHw5NNenc9dAa6PA/va8MWTCeI5+4EwGLwlh7PUb/Go3+QHJBpm0PHetv39SdzrNejyVBXKEVTvhhc2HyF+eCEexH+y5hIetNIjlV1j6JlWENHk2efrCpXt9Lv4zP2wUYVkEjCQ7J8dlmOtQXZX1IG78YjkS5/1HZG/1XZ2bpQUrXRG+QQOSb/8StDnpV0Ob98Ioooqwit02RUF8RMytRSFwDXWunI89ksDvhD7e5Qs1pEgU0BH3d6kR8PyPnp/IAYBvmUYYQJeDXMhCuxrrYx5ZLHMc9FPTd196yKpUnr4HbL1uo4b+kkS+Q1lcHMXeOSXtKZs/+ljMq1R18jSPDPQ4eJy67pOoy4cnCULYcBZZyKVD1Tr7u0VccbLieiHBSpea2LuxNtwvAFTxAW0Rwp004UAPKn5YX0HPfzBDfHITpbArKHsJvwnn1c/cPtp87kupalp3n0Y0hdE2k4tLbnnYpeYk95naZCjHE9f8QxRYqHA0STCj9sjd2c43o3c8L8o5w1GFqku7JPdYJ+6fj+OruP7Ts+Q/GgLofuLKeTGqk8Ww/E4VgqJjcx5TROQHdKHc5vTL0Slw937x+cnw6Wkl6NrEz/VOfh/64=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5174.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(23010399003)(366016)(261223233116899003)(22082099003)(18002099003)(10067099003)(261022105027099003)(261021121427099003)(261022075727099003)(261026121527099003)(261026140227099003)(261009223027099003)(261028144727099003)(261102123227099003)(5023799004)(56012099006)(11063799006)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?K2IvcE9ielM1eTJZUTBYVmFIOU1odlFMWHAwNnVlUENTLy8wSUgwdzVpSTY3?=
+ =?utf-8?B?OW1pc1g0ZHJIRmc3UDdDZDIvSXUrS1U4dFNkT0pSMkVmNVJmOUs4NVhqdC9D?=
+ =?utf-8?B?K0IzU0pMSVQwZzRuWmhwNCs2d08wb3JlOHVMWFgwOG44ekczY0R1S291bHNz?=
+ =?utf-8?B?VUVlUmNaOUpidkUxc0VlQTNkYzBtOXZ6WXVnYVE0WVhWZGtXdUFodmF5ejZI?=
+ =?utf-8?B?aXJtWXdvb0V1eVdmM0tVYTBabFRFY3ZRYXUwSUpNMHoyV0hlTlpEbUxkWVFY?=
+ =?utf-8?B?KytIVTRMRVB1cjljWjNmS0p2SFpHTHlQeDh5cHY1clV5MkM2c3ZHb3E4L0hI?=
+ =?utf-8?B?WWFYUWJVUjZQcnVZa2trYUI3dlRtNVlBR1NJUkFUT295S0Rsckg3S0hqeHF4?=
+ =?utf-8?B?MlhvYUl5dTZHdTIwaEo5UElCRUpPOGVnUEFtaUhxRWVuejBLZkR1c2wwZjlo?=
+ =?utf-8?B?UU45ZERzYVkxcWVJcmZhY1BKTU9qWllzTXRMd0RqM1h0Tmt2b2xKTVV3NFVP?=
+ =?utf-8?B?VXFsR2VVbmQ5MHYzYVE2aFAzR094UHN6TTZvcm9MeHZoVHM0NVFxRlBpS3B2?=
+ =?utf-8?B?M0labFp5c3R4cVhUdlhTb1hzOFlaUFhEOEVNSTFiNGptSldoWVJiY25QK0Iv?=
+ =?utf-8?B?cXMzVGtNd1RXM05NK2twazJPNVptcWx2TURTcGVNUGYrOEZhenFFc2RZcnNv?=
+ =?utf-8?B?RjU1U3F4d1hNQW5PZXhzc3Vqck5COVpEZTVoTmJWa1JQRHNFTjNYVnNkUXk1?=
+ =?utf-8?B?KzNJNWxONEZGMEY1M3lUNE1zT2Q3R2d6b3BvV1NId3hzUWxlbWtCZytacG9z?=
+ =?utf-8?B?em9DNlVleUxNUlNCWGpmRUJsTzBwOVllTGJOcVlUd3RaMWgrSndyYzNDQUt5?=
+ =?utf-8?B?aXNZNG1FL21ZdW5LRTlrMXRlaEo5WkpBV0VsNXN0WC9ObkhuOFdTWHhzYnh6?=
+ =?utf-8?B?SVN6L1ZuaHhUTElPNG01TjZ4THVsakUweUl1cUVMMGtCb25Vb0FFdXdlMDRD?=
+ =?utf-8?B?eVBxMVgrQWtxbDNTdWh6S2FLS3BZTjc2ZFZnMGdJRVZEQkFKaVo0SUJrT3pn?=
+ =?utf-8?B?YmFDbnBzWFB1NEVSVldLWk9uUGF0aHZhTlFETlQzVi8xb1hUQjNHV3B2aHN6?=
+ =?utf-8?B?ZVBLL3NRdHZpaVZCUXFyZXYxMER3Tjlyam5ac2RrYkFUUEUrLzB1LzRKc051?=
+ =?utf-8?B?YmFDNFZueTZtZFJIT3htSVUwMVpBSS9BcjVRQmE2NGNKNEROU3Zvem5kS1Mv?=
+ =?utf-8?B?M0srZzlqUVdVTFhWOGpENXg1OFU2MmNUZEc2cWpVaU1UZ1NaSmFQSmNJa3BK?=
+ =?utf-8?B?eXZLUm9FMGtwMy8veEVHc3dZRXVlMUJLQk1zdEdsOGYzUFlBakVVSi9mOG9m?=
+ =?utf-8?B?ZTd2SkMzN1JlemZHc3QrdG5XTmRGdXFFT2RHUitYOEE0M1IvdjAvM2ZwbGda?=
+ =?utf-8?B?RkVONGpJRmg3R1FzdjJtUEs5TVFXWlYrRlNzYTZmb0V1TFp4Rm9UOWt2dGJJ?=
+ =?utf-8?B?L2sybDU1YnZpVGk0a0ZKd2hCcjdpUmtVNnpDTlc1cjYxNHZzZkRidGhYUVNX?=
+ =?utf-8?B?V2VUa0o2ZkMzRkRFVmxiVng1dmJhSXI1NHNXNDI3M2xtNlRlOGlLc1BRVVJm?=
+ =?utf-8?B?TWNsU0FpL2ZQK2ZnNTJjVVc0cndwQ0Y4L29zYUhLa3lnOEl4eWJKSTV2TXh6?=
+ =?utf-8?B?dHc2dkUrRHRaK2p3ZzU2Y0RRT0s4RXFXZm1YeTRMTHFPUWt0ZERVTlJQTVIv?=
+ =?utf-8?B?VkEzWmcwc0pKa3IzYjZiaFFVNVBUelBsbC9VUytLaHZlVThmQ3BDMlp3S0tu?=
+ =?utf-8?B?OTBHYkdOK0hNYUZHWjhkYTdtMnNjQnd1K3Zwb3RWbkNJQzluK2JNMjhCSHNH?=
+ =?utf-8?B?VjNrdm5XU0VFSTVhdk9Qc1JvdTgvRU50elZEMTc3aFVndXRjYk03ZE9BMG54?=
+ =?utf-8?B?Q0hmbVNkb0hiZTVyNWphRU0wV2NEMHloc1hxUyt2bGV2dVJacXVqaENIR3hl?=
+ =?utf-8?B?ZHB2bnVRdW5xcEJ0eGdKY3JGYWpSdFU2dkEyRGY1QXpkTGF1bDRIYVpQTGd6?=
+ =?utf-8?B?R3BHamNmZXJhVm1HUEQzdDBvNnp3WC9aK1BVMkEzODJPcThZT0JVUnNOTDVk?=
+ =?utf-8?B?QVVScTgyT2d1QXRORlZIM3NnWDZka0RqVW8yU3JXSTFORkEreElla3ZSVU8x?=
+ =?utf-8?B?dS9ZTkF0TmVOczdFenVoQlNwN0UvQll2VFlDRHNxWkR1Ung3L1ZtUm43c3l0?=
+ =?utf-8?B?T0ludDQzSFdsTityL1ZJQ0NLcFowemVPQ0NCZUZuU01Nckd2TEs5K2V0SlVI?=
+ =?utf-8?B?OWxGVVVGU0dhNE42K1dJVE5wSUNOQjR4Q01tblRsWG5ZcG02TkNXdz09?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: e6266f4e-26f6-49ba-7a72-08df68d4e364
+X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5174.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Jan 2027 13:32:47.4652
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: xWCu44gjEG14oAcmHLX256Rf8YNgqo1GhzTrE+mfkI5dI7eFDDYxr2+7WlbNtDcQdsBUHk+9D/e8Mei8/2eKbw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DSVPR12MB073533
 
-A runtime suspend disables the IRQ and waits for the threaded handler to
-finish. If that handler is processing a free list grow or reconstruction
-request at this point, it takes a power reference to send the reply, and
-waits for the suspend to finish. Neither of them gets any further, and all
-later users of the GPU hang too:
+Hi Cheng-Yang,
 
-  pvr_power_device_suspend        pvr_device_irq_thread_handler
-    pvr_power_fw_disable            pvr_fwccb_process
-      disable_irq                     pvr_free_list_process_reconstruct_req
-        __synchronize_irq               pvr_kccb_send_cmd
-                                          pm_runtime_resume_and_get
+On Mon, 28 Dec 2026 02:08:41 +0800, Cheng-Yang Chou wrote:
+> ops.sub_ecaps_updated() and ops.sub_child_ecaps_updated() run at the
+> start of a dispatch and can drop the rq lock. If another CPU takes the
+> lock meanwhile, the rq clock is no longer marked as updated, and the
+> dispatch warns when it charges the running task:
+>
+>   WARNING: kernel/sched/sched.h:1880 at update_se+0x325/0x4d0
+>   Call Trace:
+>    update_curr_scx+0x28/0xc0
+>    dispatch_one+0x4a3/0x870
+>    do_pick_task_scx+0x1bc/0x430
+>    __pick_next_task+0x142/0x240
+>    __schedule+0x145/0x18b0
+>
+> For example, when CPU B kicks CPU A:
+>
+>   CPU A                              CPU B
+>   dispatch_one(rq A)
+>     scx_flush_dispatch_buf()
+>       raw_spin_rq_unlock(rq A)
+>                                      kick_one_cpu(A)
+>                                        rq_lock_irqsave(rq A)
+>                                          clear RQCF_UPDATED
+>                                        rq_unlock_irqrestore(rq A)
+>       raw_spin_rq_lock(rq A)
+>     update_curr_scx(rq A)
+>       assert_clock_updated(rq A)
+>
+> Update the clock after the ops if it is no longer marked as updated.
+> Otherwise it is still valid and a second update would be redundant.
+>
+> Fixes: b81a6c018cde ("sched_ext: Add sub_ecaps_updated() effective-cap change notifier")
+> Cc: stable@vger.kernel.org # v7.3+
+> Signed-off-by: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
+> ---
+> Reproduced with a root scheduler that dispatches to other CPUs from
+> ops.sub_child_ecaps_updated() while other CPUs kick the CPU. It warns in
+> 3 of 3 boots without this patch and in none of 3 with it.
+>
+> This patch was written with the help of an AI coding assistant. I have
+> reviewed the patch and verified the tests run by the tool.
+>
+>  kernel/sched/ext/sub.c | 4 ++++
+>  1 file changed, 4 insertions(+)
+>
+> diff --git a/kernel/sched/ext/sub.c b/kernel/sched/ext/sub.c
+> index 8850894ce9b2..863842a8342b 100644
+> --- a/kernel/sched/ext/sub.c
+> +++ b/kernel/sched/ext/sub.c
+> @@ -1314,6 +1314,10 @@ void __scx_process_sync_ecaps(struct rq *rq, struct task_struct *prev)
+>  		}
+>  	}
+>
+> +	/* the ops may have dropped the rq lock, which can invalidate the clock */
+> +	if (!(rq->clock_update_flags & RQCF_UPDATED))
+> +		update_rq_clock(rq);
+> +
 
-The handler doesn't need the reference, as the GPU stays powered until it
-is done. Send the replies without one. The other caller of
-pvr_fwccb_process(), the release of a free list, can run while the GPU is
-suspended, so take the reference there.
+Looks good.
 
-Fixes: 74ef7844dd8c ("drm/imagination: Disable interrupts before suspending the GPU")
-Cc: stable@vger.kernel.org
-Signed-off-by: Leonard Widler <leow149@lucidmail.xyz>
----
-I ran into this on a TrimUI Smart Pro (A133P, GE8300, MIPS firmware) after
-GPU hangs in an overclocking test. To reproduce it, I used a debug patch
-that wakes the IRQ thread during each runtime suspend and lets it send a
-HEALTH_CHECK command. With a power reference the first try hangs in the
-same way as above. Without it, 95 out of 95 suspends went fine and the GPU
-still worked. I haven't tested a real free list request during a suspend.
+I think there's a similar issue in scx_cpuperf_set(): if an op calls it
+after an earlier flush dropped the rq lock, cpufreq_update_util() does
+rq_clock(rq) and can hit the same warning. It can happen from the ecaps
+ops in the loop above, and from ops.dispatch() when scx_dispatch_sched()
+loops.
 
-Ryan Brue's "drm/imagination: Fix deadlocks in the GPU reset" series moves
-the release of free lists and the soft reset out of the IRQ thread. Those
-can take a power reference there too, so both changes are needed. They
-touch neighbouring lines, I can rebase if the series goes in first.
+Can you send a follow-up patch for that? Something like this in
+scx_cpuperf_set() should work (untested):
 
-Written with Claude Opus 5.6.
+	if (!locked_rq)
+		rq_lock_irqsave(rq, &rf);
+	if (rq->clock_update_flags < RQCF_UPDATED)
+		update_rq_clock(rq);
 
- drivers/gpu/drm/imagination/pvr_ccb.c       |  5 +++++
- drivers/gpu/drm/imagination/pvr_free_list.c | 17 +++++++++++------
- 2 files changed, 16 insertions(+), 6 deletions(-)
+For this one:
 
-diff --git a/drivers/gpu/drm/imagination/pvr_ccb.c b/drivers/gpu/drm/imagination/pvr_ccb.c
-index 7043b491f..4382f5ae9 100644
---- a/drivers/gpu/drm/imagination/pvr_ccb.c
-+++ b/drivers/gpu/drm/imagination/pvr_ccb.c
-@@ -177,6 +177,11 @@ process_fwccb_command(struct pvr_device *pvr_dev, struct rogue_fwif_fwccb_cmd *c
- /**
-  * pvr_fwccb_process() - Process any pending FWCCB commands
-  * @pvr_dev: Target PowerVR device
-+ *
-+ * The GPU has to stay powered during the call. The threaded IRQ handler can rely
-+ * on this, as a runtime suspend waits for it before the power goes off. It must
-+ * not take a power reference to send a reply: with a suspend already in
-+ * progress, both would wait for each other. All other callers need a reference.
-  */
- void pvr_fwccb_process(struct pvr_device *pvr_dev)
- {
-diff --git a/drivers/gpu/drm/imagination/pvr_free_list.c b/drivers/gpu/drm/imagination/pvr_free_list.c
-index 43b6829fe..377baab8b 100644
---- a/drivers/gpu/drm/imagination/pvr_free_list.c
-+++ b/drivers/gpu/drm/imagination/pvr_free_list.c
-@@ -4,6 +4,7 @@
- #include "pvr_free_list.h"
- #include "pvr_gem.h"
- #include "pvr_hwrt.h"
-+#include "pvr_power.h"
- #include "pvr_rogue_fwif.h"
- #include "pvr_vm.h"
- 
-@@ -391,7 +392,7 @@ void pvr_free_list_process_grow_req(struct pvr_device *pvr_dev,
- 	resp->ready_pages = free_list->ready_pages;
- 	pvr_free_list_put(free_list);
- 
--	WARN_ON(pvr_kccb_send_cmd(pvr_dev, &resp_cmd, NULL));
-+	WARN_ON(pvr_kccb_send_cmd_powered(pvr_dev, &resp_cmd, NULL));
- }
- 
- static void
-@@ -487,10 +488,14 @@ pvr_free_list_release(struct kref *ref_count)
- 		/* Flush the FWCCB to process any HWR or freelist reconstruction
- 		 * request that might keep the freelist busy, and try again.
- 		 */
--		pvr_fwccb_process(free_list->pvr_dev);
--		err = pvr_fw_structure_cleanup(free_list->pvr_dev,
--					       ROGUE_FWIF_CLEANUP_FREELIST,
--					       free_list->fw_obj, 0);
-+		err = pvr_power_get(free_list->pvr_dev);
-+		if (!err) {
-+			pvr_fwccb_process(free_list->pvr_dev);
-+			err = pvr_fw_structure_cleanup(free_list->pvr_dev,
-+						       ROGUE_FWIF_CLEANUP_FREELIST,
-+						       free_list->fw_obj, 0);
-+			pvr_power_put(free_list->pvr_dev);
-+		}
- 	}
- 
- 	WARN_ON(err);
-@@ -636,5 +641,5 @@ pvr_free_list_process_reconstruct_req(struct pvr_device *pvr_dev,
- 	memcpy(resp->freelist_ids, req->freelist_ids,
- 	       count * sizeof(resp->freelist_ids[0]));
- 
--	WARN_ON(pvr_kccb_send_cmd(pvr_dev, &resp_cmd, NULL));
-+	WARN_ON(pvr_kccb_send_cmd_powered(pvr_dev, &resp_cmd, NULL));
- }
+Reviewed-by: Andrea Righi <arighi@nvidia.com>
 
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
--- 
-2.98.0
-
+Thanks,
+-Andrea
