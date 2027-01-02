@@ -1,94 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798888075;
-	b=FxXJyCNY66MUrKqNS4qQJcJCo9ei5sdnZvb6Xqu3KMD9EK1D1B18vVgiIn43nbRcxfPy
-	 HTYeSVnmwi9TuBvLCvJn83J0tO4Nwb+fTmG7kIRrNZumF5opzLAzlJVdosWVVQKtBFfpO
-	 JS7QHTfNrISEw22Q8nKKyVwhLJeAecxcbDrHGMrNe6GsaXXWkm8dX6dQQU3mOjj3+XL4L
-	 r7dSnU0nc1XwS0yOOF0MwjWAFRAN5cXGRRjqTN3Iqr4F7ph3yPEBgeDAFKp04zcDVqIJQ
-	 efXRxD+al5q42naBE6txcvqHzBORrhjxaA3aLhndYBjjxnpWGMeGXCzCtdbLAs4Ib7w==
+	t=1798888161;
+	b=zL7jdyQj/smLfVpGC/NjijQVhRRiGsDlxV0seMiIzXYX5FMpH8g2xkwUoS8PI78iBx6c
+	 HxUtqqde3BbUm2UIfteA/Wb1Wjz2D0tXZuUx7MBxIckeqE4tvB0yyqI6umj2jDhakNh5o
+	 VvpmJ2PXy+l1hDc4H0OvLvJ7+p0upJr9SI/6VZDYnz/EVKoKTUB2GSUdENi3mYQlYUv5v
+	 czseYOirjjM2XtjbCarKTqqpjl62g3dNFuuAtje7+CCq2B5mLDPPsZXKPKm3IhQe4k2gW
+	 dAVxUi9RBBgHLxTKrSKT+shbc4GzOT5jkMGoXB5TUh8CrIUlYhPfD2Xf60Zd2vjU1pQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798888075;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798888161;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=fy1T49Jrgss1wFMb9eSMSLYo6sO6tSUISvJctcdM9q8=;
-	b=fATQ16nVBcgxQEGcK+urM/p9WNKDVEYru9AYHbvcmxs7pky46OjBvv6fL9xcjwBBkHy4
-	 3JjavijH/AwPg9oftw15jrv4FvkynSPaTs3yjrzRDMqNo+w3KJ4pLpxuRclDT0Ja4lKlc
-	 +tzNjgs2/CFfjs+7BgNNtgmJVnlkiEbTJW3HOiANX/0mXNJTHsLfF3dPchJaPHkqr229P
-	 yb4OEirMmVhKhkhS+BStS7Qc1aU6ZPylX/vFbvC2FnGrIWKOOM274aNGoAC6kzFYEt8Sg
-	 UIilHduvZihjCrBwz7afA6q6UuX0J8U6UBayW5U1yWbaIEdZUhdM8qI1QP/Y6KM4PQg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=LlWY+C1VOAo/AbW5tj03WfZjPDWsxnBsqu407udyhIw=;
+	b=an85ORLwhUzRUlRW8V4Jly2XVk/aus8DfnrmWtJsxwlMC4rW6ceLxXhq3c4cEDPMsOZy
+	 8IqLDugoc4gtzbJbRbYy7+F1zESTf4KT3dZfG1rP1QnwXDsmvWsB/h6z2PqL1C8+ubyWD
+	 IrxCuNG24ubYltSnPVugHQvDD880UtZbdc12iQZ8YRe0axzQXwCD7wVLD4BypikL8/ruC
+	 wU3FEU1NQeEPU+5R2fLGGTdv9pSByQI3AtO4eeIXvQh/z8tx619MdfJ+UQB3MadxpNL6r
+	 1Wo3EPJWdoEaESooeo9jcZEZMeA4s2S/kxO0fWUpIUOo30gLfU8TI1AVCqxK5a3v6/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LNIUj9DE;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G4zWBPbK;
+	arc=none smtp.remote-ip=209.85.214.176
+Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7F01606A693
-	for <stable@vger.kernel.org>; Sat,  2 Jan 2027 11:07:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7F01606A693
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AACE606A31F
+	for <stable@vger.kernel.org>; Sat,  2 Jan 2027 11:09:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AACE606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LNIUj9DE
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bd88ecdb6cso85130175e9.0
-        for <stable@vger.kernel.org>; Sat, 02 Jan 2027 03:07:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G4zWBPbK
+Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f7a7d28898so63697845ad.0
+        for <stable@vger.kernel.org>; Sat, 02 Jan 2027 03:09:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798888073; x=1799492873; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798888161; x=1799492961; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=fy1T49Jrgss1wFMb9eSMSLYo6sO6tSUISvJctcdM9q8=;
-        b=LNIUj9DEBWl+hMb8YuHEWrbBKfb2j9N6Gkg2Jon7WvkEcPuKTdh8+hFR741R+McdmR
-         obXkYiPOTd5GFThw0rd6hIjDAkteEgu991Os2MsTqiM8b8gbGjfS1lERdoPtFq4O6FHk
-         mPSEErAL9kTKAURarR+u1LIfZfgEduxScgjZi5VCb93VSZLs9YfwRgUuZ+5RP2x62ZDg
-         COvWsSZa+iH/s2xDH+BsmOw+8WyFuF9zxfddJz7Rua4KWW6LPGzjrSp5+PaXk+gaHKOe
-         N/3ZMhJBJqexhx/gnopgoYfvsek9U+yyhx+rWOgXf9RLEejaBATo5mIL+SJOiwXg71z6
-         JUdA==
+        bh=LlWY+C1VOAo/AbW5tj03WfZjPDWsxnBsqu407udyhIw=;
+        b=G4zWBPbKy3XYatRRlBJ13rnTz37bz62I+iVcXPTGmiCcjVw86l0iNOEZvKZwArFl3S
+         E4gKiPgmPaw32ypfxX2mmbyBfbQBgpbHryOc1W8pV8Ywesc1s8sTu86FiDcIF9QuiRAo
+         MppBIJ+s9NJTzfVj2rIgFLbMMvm838mzdfxwdrBzKqZAk561c7U66MRPd7EzT4pTZn6i
+         /hK2B1UBmhO3IbRSEh8uI4AEPCVWyCiADXFfbqdzkNJF4qCnIBAkEsqRAX+mmF7FjrFC
+         iMzsyqjgYr+CLPc1iy5SvaEMMuRm04Ey+HxOBcv0C1Jmq1+XP9s97O82hD2XNj2cxUqG
+         eh8g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798888073; x=1799492873;
+        d=1e100.net; s=20260707; t=1798888161; x=1799492961;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=fy1T49Jrgss1wFMb9eSMSLYo6sO6tSUISvJctcdM9q8=;
-        b=kVENNjSSaAfBpFuF4pmmJkFuEPapJL2F/P6py041e8Y1BOXGzzO5aKcISzfwp9ZEGZ
-         vVFlQkYNq9aG2QC57snpNYPFIuiUcNKI2cUyyefvTTls1nNOoqpZCOYJ4XddHOOPW8X0
-         bBSeuuJsYfcL0b8SKRL3/37TQsLrXW1Kaaq+7OKiX6lYXquB3AckNHTfBUQZhCuWQaPc
-         0PpQs0wMFGlJBG5TWrkRrZq3i57PQ5h4K9gosoq66fwekhD9GFQ9wTTS3cH7+lRJdP8s
-         RQkMDz6yLXrX2LQwFkIAwAJkb+ZvL8LjnAcg43ouTsSD9G0fA4/LM1RgaSeZmUuUyDye
-         E4TA==
-X-Gm-Message-State: AB4q+uF33zS9U5cZiec0g0Ccd9m05veiUBTAyCe+5iF1VbGgHWJMRP2S
-	d1cvZtFY3Foeq+lKP88Tfxnv//cs2cGMGQIxP8kvEixDjS3P320Hv1tB7h5e3w==
-X-Gm-Gg: AZFdTZcKpRz6sNuNza0LCQBYfbZ1dhmoj0FAw7ijhE4/ufUDIhqkPxsZpEIOhND65mq
-	qktOkepy6bTXX5azwIaRYwSDCWGRFLobvpnS0VE8Ns46DVOPNetZr59VlFp8GsXJ4cIOqFZD+3d
-	qtr3TaKy3cCCuRBH5Fus5HfFZ72wtbiC3sm/3xjL+m8ZJ8toOLSldK8x5J7ImCYxGMDISPiKpPG
-	ZDhjV2/bY62JtBGBkSLQZ+GgPAp/JxGDH+7Ylq2/Bp2DV/1DASyiXY8HviS6lz8jIFgQqTa7Zaa
-	EIkJHXhg/ewZMHdmPWRYqtxBzS3Dc4ZsOyZ3pp7QeUzNg5SXi/9iPFCmNdJeRLxnnSo+n/ScfHY
-	/1Op7eXpIIwZnU4orhG2ycnap0dTh948uAdvzk278AsXXhB+/DhYC7/GNfOFGDq4pLjNOuz6Tuy
-	DXFNiZi/8JGbktq5iynlj+RE0M6s/+7bJeblL/SIx9evJTtZg48BlbGJCZWhYdNGrlPoXXkgeMq
-	FPWGFPnNmKfWo8KETNvp13mPRJwvxKYL/Qj6/iyWzPNvN7bNJosAYS5nhXJ+G/JobTLAEcIkuS7
-	bq4GRuHbKFTK8GY1zzz4Z5C8Mt3Umvzz+lSPxowzZjKiR/T4YbS+o6O2D1f1pZ/GHVPIxuCvGv7
-	PlhYhiOSdl/mqc9ABjXquEGEhRhHaJg9T873HfoojJWe3ArzQGLW82TK479uMP9Sam0rI2hB3AI
-	iHHfXmZ0XC4RYjnIbJ1GZLXQ+YBKY/bljsXz/UPkssvg==
-X-Received: by 2002:a05:600d:82c5:b0:4bd:d328:8371 with SMTP id 5b1f17b1804b1-4bdd328864fmr472908375e9.9.1798888072921;
-        Sat, 02 Jan 2027 03:07:52 -0800 (PST)
-Received: from localhost ([2a0d:6fc2:4f8b:e900:7a8c:2814:6712:6d48])
-        by smtp.gmail.com with UTF8SMTPSA id 5b1f17b1804b1-4bdb5d788e9sm782617425e9.5.2027.01.02.03.07.51
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 02 Jan 2027 03:07:52 -0800 (PST)
-From: Rani Hod <rani.hod@gmail.com>
-To: stable@vger.kernel.org
-Cc: Namjae Jeon <linkinjeon@kernel.org>,
-	Steve French <smfrench@gmail.com>,
-	Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Tom Talpey <tom@talpey.com>,
-	linux-cifs@vger.kernel.org,
-	Rani Hod <rani.hod@gmail.com>
-Subject: [PATCH 6.6.y 6.12.y 6.18.y] ksmbd: close the connection after an incomplete send
-Date: Sat,  2 Jan 2027 13:07:14 +0200
-Message-ID: <20270102110713.303-2-rani.hod@gmail.com>
-X-Mailer: git-send-email 2.47.3
+        bh=LlWY+C1VOAo/AbW5tj03WfZjPDWsxnBsqu407udyhIw=;
+        b=ir3TVETN3IpDZRlyCcw2PwsuE5blKSHCUYrxTF5TlPxANrhgAVAq7sq0AMpDgHMFjS
+         mw/9xW3xa/an/ityWsWYIseMbTp8ccn1z0hqWlpbDR74a8WC01Z6LcFbuoz+5vjdzvHV
+         nHNaBDBZnml+aZhT8LiPb1WOSispQUQLNJ2FtaRVoB5Mhx5Pi2K0QGv+RsLS+5LL/v6U
+         2Ag2MnjLigFj/IEaAHXa3Cvn9rUOUvvc2YKBrgdblidqya3nzhGNTiERKaCVC0dctk8L
+         PkgMDa6fxT28PlrXv7m58cQhpYE1sfKoHmAUbsTqMAdswdg9Bq0CMjXRgx18kdRzSCrq
+         1mzg==
+X-Forwarded-Encrypted: i=1; AL+hErENVdplAABD8ZWi+zKphyVy5KFc9JsdYu08BMLgHb32cDF0x/VIJaGjk1hEhSgKDkxDkMnS3g8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHdQfMjjdUpOzosxsZpr5k4BiMBOjopCuE2c9NtUPZH7e82P+ns
+	dCzMswaSlnzkzGP+ZnRVGB04gdGE/GXMhPtsR/fFQhUb5iXyKFhpbydB
+X-Gm-Gg: AZFdTZdrzOnladbRq/uJFC+Q5WxOOqWENPnqBdDpDhprYOnwMUvN4vQMwIBKKlkhhYZ
+	4+nCeQAF36HP9JFjpfOjDDXWK+CemaKUfI4EFRWG2dAt2cteCQR0UOAbHDlIgHWGoroEEg5I2nl
+	R6Kpr3v6GcCBP0cGUGVhXX4BPtWoHyMM9JQgWZ6usevAUJa6AQY+7mokpcVN47heOrWzIZYCRxr
+	k0LR0FTvDYMXm4X2zeMEovuvzgDorlS6Su+v12zS/r3lhaSsqLaSdqSRt+Zr3JeKqdwVqMvjBpi
+	zKKLOiWl5t3ECavOwjQ87wdwHfERkR8Aqlw+6VqM0cuPd0sR8xjxESemaCv4a8VGGT5TSYU+Roe
+	gpQWp2BTca9pjuPh/R8bWhoWlElYbBCmF92t6TfoGtySbANQqX1WuBGjNfwKZJ6Yg0tDZpQEXsd
+	B8iU8odQGVpBvw49Mmbobv71Wb1w7hLWjywihTk85kkvDhSA95H11O7wugJ4hMYxV6dLH2E40SE
+	rGi0i6jCfdTXm+Hy0OAO30AQP2ySX4zLYTFPw+V91ccOD7v6El2tnJOaRYh7zRV/rQxq6QmG/8t
+	Vu5pCUgP9lE+xODs6MIIk4VccqRpDLsGoF60Lxr5ZFUaQTV9uwcp9uty2nxFw86x73EgnsGJVOs
+	Hc3tE0OXy6rZCfE6vQ3QAamQGxZaRqi2++Ig0zJaKlpiZpEnj
+X-Received: by 2002:a17:902:f685:b0:2f7:395c:56e4 with SMTP id d9443c01a7336-2f772126fd7mr292679245ad.25.1798888160572;
+        Sat, 02 Jan 2027 03:09:20 -0800 (PST)
+Received: from iris.localdomain (sangam.nsit.ac.in. [14.139.226.237])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58d8ad16esm284199785ad.60.2027.01.02.03.09.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 02 Jan 2027 03:09:19 -0800 (PST)
+From: kaseravanshnsut@gmail.com
+To: sean@mess.org
+Cc: mchehab@kernel.org,
+	linux-media@vger.kernel.org,
+	Vansh Kasera <vansh.kasera.ug24@nsut.ac.in>,
+	stable@vger.kernel.org
+Subject: [PATCH] media: rc: ir-xmp-decoder: fix divider left in nanoseconds
+Date: Sat,  2 Jan 2027 11:08:50 +0000
+Message-ID: <20270102110851.1436-1-kaseravanshnsut@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,80 +99,36 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-If a client doesn't take data for more than 5 seconds
-(KSMBD_TCP_SEND_TIMEOUT), for example because the network cable is
-unplugged, ksmbd gives up sending. A part of the response can already be in
-the socket buffer then, but the connection stays in use. When the client
-reads again, it takes the next response for the rest of the incomplete one.
-A READ then returns wrong data, and the client doesn't get an error.
+From: Vansh Kasera <vansh.kasera.ug24@nsut.ac.in>
 
-kernel_sendmsg() only reports the timeout if nothing at all could be sent.
-Otherwise it returns the number of bytes sent, and ksmbd doesn't compare it
-with the size of the response.
+The XMP decoder rejects every frame, so no key is ever reported. Infrared durations were changed from nanoseconds to microseconds, but the 2000 that is subtracted from the divider was not converted. This makes the divider negative, and the decoder drops any frame with a divider below 50.
 
-Treat an incomplete send as an error, and close the connection after any
-failed one before another response can be sent. The client reconnects and
-repeats its requests.
+Subtract 2 instead, which is the same 2 us as before. Tested with rc-loopback on the Raspberry Pi 6.18.71 kernel: 0 of 30 XMP signals were decoded before this change and 30 of 30 after it. It has not been tested with a real XMP remote.
 
-This is not a backport. Mainline fixed the problem in v7.4 with commit
-c0632d2010ff ("ksmbd: track delivery of queued TCP writes"), which adds a
-send queue of its own to the TCP transport (about 300 lines) and depends on
-other changes that are not in these trees. It is already in 7.3.y. This
-patch only does what is needed to keep the stream intact.
-
-Tested in QEMU (x86-64, KASAN and lockdep enabled) with 6.6.167, 6.12.124
-and 6.18.71: a client sends 16 READs of 1 MB and then stops reading for 8
-seconds. Without the patch it gets one wrong 1 MB block in a response with
-STATUS_SUCCESS on each of them. With the patch, all data it gets is correct
-and the connection is closed. Plain, signed and encrypted copies work as
-before.
-
-This patch was written with the help of an AI coding assistant (Claude
-Opus 5.6).
-
-Fixes: 0626e6641f6b ("cifsd: add server handler for central processing and tranport layers")
-Cc: <stable@vger.kernel.org> # 6.6.x, 6.12.x, 6.18.x
-Signed-off-by: Rani Hod <rani.hod@gmail.com>
+Fixes: 528222d853f9 ("media: rc: harmonize infrared durations to microseconds")
+Cc: stable@vger.kernel.org
+Signed-off-by: Vansh Kasera <vansh.kasera.ug24@nsut.ac.in>
 ---
- fs/smb/server/connection.c    | 6 ++++++
- fs/smb/server/transport_tcp.c | 6 +++++-
- 2 files changed, 11 insertions(+), 1 deletion(-)
+ drivers/media/rc/ir-xmp-decoder.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/fs/smb/server/connection.c b/fs/smb/server/connection.c
-index e8739b4..d25ce38 100644
---- a/fs/smb/server/connection.c
-+++ b/fs/smb/server/connection.c
-@@ -372,6 +372,12 @@ int ksmbd_conn_write(struct ksmbd_work *work)
- 			get_rfc1002_len(work->iov[0].iov_base) + 4,
- 			work->need_invalidate_rkey,
- 			work->remote_key);
-+	/*
-+	 * A part of the message may already be in the socket. The client would
-+	 * take anything sent after it for the rest of that message.
-+	 */
-+	if (sent < 0)
-+		ksmbd_conn_abort(conn);
- 	ksmbd_conn_unlock(conn);
- 
- 	if (sent < 0) {
-diff --git a/fs/smb/server/transport_tcp.c b/fs/smb/server/transport_tcp.c
-index 83ccf92..2f60900 100644
---- a/fs/smb/server/transport_tcp.c
-+++ b/fs/smb/server/transport_tcp.c
-@@ -437,8 +437,12 @@ static int ksmbd_tcp_writev(struct ksmbd_transport *t, struct kvec *iov,
- 
- {
- 	struct msghdr smb_msg = {.msg_flags = MSG_NOSIGNAL};
-+	int ret;
-+
-+	ret = kernel_sendmsg(TCP_TRANS(t)->sock, &smb_msg, iov, nvecs, size);
- 
--	return kernel_sendmsg(TCP_TRANS(t)->sock, &smb_msg, iov, nvecs, size);
-+	/* A timeout in the middle of the message is only seen from its length */
-+	return ret >= 0 && ret != size ? -EAGAIN : ret;
- }
- 
- static void ksmbd_tcp_disconnect(struct ksmbd_transport *t)
+diff --git a/drivers/media/rc/ir-xmp-decoder.c b/drivers/media/rc/ir-xmp-decoder.c
+index dc36b68..69ab688 100644
+--- a/drivers/media/rc/ir-xmp-decoder.c
++++ b/drivers/media/rc/ir-xmp-decoder.c
+@@ -87,10 +87,10 @@ static int ir_xmp_decode(struct rc_dev *dev, struct ir_raw_event ev)
+ 			n = data->durations;
+ 			/*
+ 			 * the 4th nibble should be 15 so base the divider on this
+-			 * to transform durations into nibbles. Subtract 2000 from
++			 * to transform durations into nibbles. Subtract 2 from
+ 			 * the divider to compensate for fluctuations in the signal
+ 			 */
+-			divider = (n[3] - XMP_NIBBLE_PREFIX) / 15 - 2000;
++			divider = (n[3] - XMP_NIBBLE_PREFIX) / 15 - 2;
+ 			if (divider < 50) {
+ 				dev_dbg(&dev->dev, "divider to small %d.\n",
+ 					divider);
 -- 
-2.43.0
+2.53.0
 
