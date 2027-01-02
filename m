@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798900014;
-	b=HS5wQyjuSq1wbU9DKPYuOr0ALQ0hsWecMj3jXG4x+L0Y0FIVJ1oqHbV0YAN7Vn1Wrvvf
-	 LhDQYF6xGNl+4MTGOIBu01hFM2iSeVFChFAmifEL5Inpvvcz+dH7+t67WksawRi6bgjKs
-	 WcRmqjvDqlvPN62W35Yjfyj+zJDsPSRzlFrlCmNB8QswQr8Xr2g6PCSguQHVYK4lNGatY
-	 3XWo6c+TrZmJP6BiLybMYcbm1XcdQlhpYc+a1n2jcV72e9sELncoctGY9M0zzvcx0B9Mj
-	 kenza3aZVIe020Hl/jFVkpOa4dwYlL8SStT7hyZaE3JdibQ3GAT48fkO67uEH42NXUQ==
+	t=1798900018;
+	b=RLI6VPuleZYecxOJHlQR3lPi1OFreaUkTTh15sUWOUHkUUPSy2uczz3VZauv6Vtbvy++
+	 Kk0I9mKnVQhyMVi3IsQyVQXcwWgenToIjB5AZytuIwmx46V5LYOmy1XFPd/dnKP5nveum
+	 M8V2Ji3AXVg2c4fKguJuN4k3eUAEudx36FQ+f4+l6QiRdw6FTaGCN4SDdL5bdXmV+rrW2
+	 pH6tUACQdetS1LFVvZAVW5owM345i88oWGzm9LII5kPSkINloXlAss6XWZ9DwqDc//eL4
+	 9lZoQ+nxRsOGLmUNfG4ONs37qZkX7s8MLBnbDqwz0EIup4BjYxquyTajc6V+geUTJLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798900014;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798900018;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=PXYJ59MumkTLe20QBc1p4i/9rDQUhqU3nIjfYOYNVBM=;
-	b=gSHYrWKcsOCO2NPnIpifpk8dZuaCSDyHWPCkB0PM9ev0iL4Md3vTzDXA49wn9EM3A0AI
-	 fijRAw43qfia0ifKEpa2bU6cF5O2mU0aT4VLh39NTJmk5VeTszUUsrufoRI63gqKjSEVp
-	 lZV0WyAgy26Ot8laANpE+rNkbQvEkoqS28ISLST+zzf37eQLI0uTDBx4Eq9AfclZbaGuX
-	 3PBlBUvv4s5JOvVXffce/7ZBZG8z+V+nVLodSawdyYc7UGiwJi8ApQFj+aXM/krw44e0t
-	 qLS1rbKkJrnRrWDU0FNOqSYXnAg55fMZZ8FWXzREKasuA7GSNmWBT7kA2/Q4E1EFMxg==
+	bh=7yplXfY+zcdgAXiZEhGsEVKdaipN8rR+HUGdXHIcKCY=;
+	b=EvXdyI9Cg8aJnd1TwjoYW+WzGTRmawhyHewYUL8rlYFC78mNpfUQxkpeFUJc30TAvIoS
+	 G6jaDyy51d5axha1e0mcwA5YNz0CLPNMr/Psx5zm71tXoZmeoUo5++XxWc9NIe3UcYi85
+	 GT5v/oo5AOwJsu+7g7o8/aiFKI3X9PdPrvdxuDn3UaNQB7u6Jvh/2c+0XhaVc+kpBRWnw
+	 CEPMRd/3/scIjQITRaRXpp93O/BoJE+aE9kinj31fLZQB4QEmyhI6J+mJQBnNUWG4iqlT
+	 zNLK/fZb07Y7oWVWnIyvJqFCZecqne5+PwqAYpLn0gevljodHti75Z7Jqf5wncce7xw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NNJqX6wb;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=twwjEICO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71B4C606A683
-	for <stable@vger.kernel.org>; Sat,  2 Jan 2027 14:26:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01650606A688
+	for <stable@vger.kernel.org>; Sat,  2 Jan 2027 14:26:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NNJqX6wb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95E6C1F000D0;
-	Sat,  2 Jan 2027 14:26:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=twwjEICO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64A6A1F000C4;
+	Sat,  2 Jan 2027 14:26:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1798900014;
-	bh=PXYJ59MumkTLe20QBc1p4i/9rDQUhqU3nIjfYOYNVBM=;
+	s=korg; t=1798900017;
+	bh=7yplXfY+zcdgAXiZEhGsEVKdaipN8rR+HUGdXHIcKCY=;
 	h=Subject:To:Cc:From:Date;
-	b=NNJqX6wb8A5yFNJ01SeMPylrEgPeufNWDxnMBxuuUaX64Ovd9mjDq3NcVD84Yl1sX
-	 UPu+aLXVyNn0jO5C7Kr1F3oMDqIKSQUp7M8tIbHgMTzB1tvm8ItrT+0wQHuwO+MIll
-	 FH7Z+v9TY7e4wZEjrtVi+s6+Dv/ZUB4Sev4OkD/4=
-Subject: FAILED: patch "[PATCH] net: pktgen: don't register a device file under a name that" failed to apply to 6.1-stable tree
-To: brauner@kernel.org,adobriyan@gmail.com,mason@kernel.org
+	b=twwjEICOlvD+OHp6O618Am7aZona1FeIXQNSLs1uJgK5/JeCPk4gv+QCJZurlbyQe
+	 DqXaSEfyXP5tA5b7cQUtGnCxn/GCFCU+LA8JYb59DRcARJlKyahTh6xsp00d8/tOaa
+	 MXiBZOzmPcc8SG7A+PgmjoYwU4lIMUZ2ZZvyKVms=
+Subject: FAILED: patch "[PATCH] net: pktgen: let go of a renamed device when it is" failed to apply to 6.18-stable tree
+To: brauner@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Sat, 02 Jan 2027 15:27:14 +0100
-Message-ID: <2027010214-coffee-everyday-b4ce@gregkh>
+Date: Sat, 02 Jan 2027 15:27:24 +0100
+Message-ID: <2027010224-rug-uncut-cec7@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.18-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
 git checkout FETCH_HEAD
-git cherry-pick -x 6129534f1231d81cea567a37fef8cf0216d7c844
+git cherry-pick -x e56830768743f8cf60f883df2ba6753c48b00c1c
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2027010214-coffee-everyday-b4ce@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2027010224-rug-uncut-cec7@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
 thanks,
 
@@ -75,157 +75,183 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 6129534f1231d81cea567a37fef8cf0216d7c844 Mon Sep 17 00:00:00 2001
+From e56830768743f8cf60f883df2ba6753c48b00c1c Mon Sep 17 00:00:00 2001
 From: Christian Brauner <brauner@kernel.org>
-Date: Thu, 5 Nov 2026 18:02:42 +0100
-Subject: [PATCH] net: pktgen: don't register a device file under a name that
- is taken
+Date: Thu, 5 Nov 2026 21:20:43 +0100
+Subject: [PATCH] net: pktgen: let go of a renamed device when it is
+ unregistered
 
-The device files of pktgen share /proc/net/pktgen with pgctrl and the
-thread files, and a device can be named like either of them:
+pktgen marks the devices it has for removal from the netdev notifier
+when one is unregistered, and it finds them by name: the name the
+device was added under, in ->odevname, against the name it is
+unregistered under. A rename in between makes that miss, ->odevname
+keeps the old name. So after
 
-  ip link set lo name pgctrl
-  ip link set pgctrl up
-  echo "add_device pgctrl" > /proc/net/pktgen/kpktgend_0
+  echo "add_device veth0" > /proc/net/pktgen/kpktgend_0
+  ip link set veth0 name veth9
+  ip link del veth9
 
-  proc_dir_entry 'pktgen/pgctrl' already registered
-  WARNING: fs/proc/generic.c:404 at proc_register+0x555/0x8b0, CPU#0: bash/241
-  Call Trace:
-   proc_create_data+0x9f/0xf0
-   pktgen_thread_write+0xd9b/0x1780
-   proc_reg_write+0x1c2/0x3c0
-   vfs_write+0x1cd/0xfa0
+nothing is marked, pktgen keeps its reference to the device and
+unregister_netdevice() waits for it forever:
 
-The same happens from the netdev notifier when a device that pktgen has
-a file for is renamed to pgctrl, and when a device that two threads
-have under different "@" suffixes is renamed, both files move to the
-bare device name then. The files of a network namespace belong to the
-root of its user namespace and none of this needs a capability. So
-once pktgen is loaded an unprivileged user can taint the kernel, or
-crash it with panic_on_warn, from namespaces of its own.
+  unregister_netdevice: waiting for veth9 to become free. Usage count = 2
 
-Remember the name a device file is registered under and refuse a name
-that pgctrl, a thread file or another device file has, both for
-"add_device" and before the file of a renamed device moves, which then
-keeps its old name. The thread files go by the prefix of their names,
-the threads of a namespace are created one after the other while its
-first thread file can be written already.
+Any user can do that in a network namespace of its own, and that
+namespace can't go away afterwards.
 
-Reported-by: Chris Mason <mason@kernel.org>
-Suggested-by: Alexey Dobriyan <adobriyan@gmail.com>
-Link: https://lore.kernel.org/r/9cb48eaf-72f2-4e9f-b979-1ead58deb22f@p183
-Fixes: 6c2f91e077f1 ("proc: use WARN() rather than printk+backtrace")
+Mark the devices by their pointer instead, every one on any thread
+that uses the net_device being unregistered. That leaves the lookup
+by name to "add_device", which only ever wanted an exact match, so the
+prefix matching goes with the removal mode.
+
+Fixes: 39df232f1a9b ("[PKTGEN]: fix device name handling")
 Cc: stable@vger.kernel.org
 Link: https://patch.msgid.link/20261104-work-procfs-bugfixes-v2-0-021c84d852e0@kernel.org
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 
 diff --git a/net/core/pktgen.c b/net/core/pktgen.c
-index 02af70d360bc..4dd5920d5769 100644
+index 4dd5920d5769..97fab1fc5628 100644
 --- a/net/core/pktgen.c
 +++ b/net/core/pktgen.c
-@@ -240,6 +240,7 @@ static char *pkt_flag_names[] = {
- #define PKTGEN_MAGIC 0xbe9be955
- #define PG_PROC_DIR "pktgen"
- #define PGCTRL	    "pgctrl"
-+#define PG_THREAD_PREFIX "kpktgend_"
+@@ -476,16 +476,13 @@ struct pktgen_thread {
+ 	struct pktgen_net *net;
+ };
  
- #define MAX_CFLOWS  65536
+-#define REMOVE 1
+-#define FIND   0
+-
+ static const char version[] =
+ 	"Packet Generator for packet performance testing. Version: " VERSION "\n";
  
-@@ -416,6 +417,7 @@ struct pktgen_dev {
- 				  */
- 	netdevice_tracker dev_tracker;
- 	char odevname[32];
-+	char procname[32];	/* the name of ->entry in /proc/net/pktgen */
- 	struct flow_state *flows;
- 	unsigned int cflows;	/* Concurrent flows (config) */
- 	unsigned int lflow;		/* Flow length  (config) */
-@@ -2044,6 +2046,34 @@ static bool __pktgen_NN_threads(const struct pktgen_net *pn,
- 	return false;
- }
+ static int pktgen_remove_device(struct pktgen_thread *t, struct pktgen_dev *i);
+ static int pktgen_add_device(struct pktgen_thread *t, const char *ifname);
+ static struct pktgen_dev *pktgen_find_dev(struct pktgen_thread *t,
+-					  const char *ifname, bool exact);
++					  const char *ifname);
+ static int pktgen_device_event(struct notifier_block *, unsigned long, void *);
+ static void pktgen_run_all_threads(struct pktgen_net *pn);
+ static void pktgen_reset_all_threads(struct pktgen_net *pn);
+@@ -2026,24 +2023,37 @@ static const struct proc_ops pktgen_thread_proc_ops = {
+ };
  
-+/*
-+ * A device can be named like pgctrl or a thread file. Threads are still
-+ * being created while the first thread file is writable, so match thread
-+ * names by prefix. Called with pktgen_thread_lock held.
-+ */
-+static bool pktgen_proc_name_taken(const struct pktgen_net *pn,
-+				   const char *name)
+ /* Think find or remove for NN */
+-static bool __pktgen_NN_threads(const struct pktgen_net *pn,
+-				const char *ifname, int remove)
++/* a device added under this name, on any thread */
++static bool pktgen_name_in_use(const struct pktgen_net *pn, const char *ifname)
 +{
-+	const struct pktgen_thread *t;
-+	const struct pktgen_dev *pkt_dev;
++	struct pktgen_thread *t;
 +
-+	lockdep_assert_held(&pktgen_thread_lock);
-+
-+	if (!strcmp(name, PGCTRL) || str_has_prefix(name, PG_THREAD_PREFIX))
-+		return true;
-+	rcu_read_lock();
-+	list_for_each_entry(t, &pn->pktgen_threads, th_list) {
-+		list_for_each_entry_rcu(pkt_dev, &t->if_list, list) {
-+			if (pkt_dev->entry && !strcmp(name, pkt_dev->procname)) {
-+				rcu_read_unlock();
-+				return true;
-+			}
-+		}
-+	}
-+	rcu_read_unlock();
++	list_for_each_entry(t, &pn->pktgen_threads, th_list)
++		if (pktgen_find_dev(t, ifname))
++			return true;
 +	return false;
 +}
 +
++/* mark every use of @dev for removal, on any thread */
++static bool pktgen_mark_dev(const struct pktgen_net *pn,
++			    const struct net_device *dev)
+ {
+ 	struct pktgen_thread *t;
+ 	struct pktgen_dev *pkt_dev;
+-	bool exact = (remove == FIND);
++	bool marked = false;
+ 
+ 	list_for_each_entry(t, &pn->pktgen_threads, th_list) {
+-		pkt_dev = pktgen_find_dev(t, ifname, exact);
+-		if (pkt_dev) {
+-			if (remove) {
+-				pkt_dev->removal_mark = 1;
+-				t->control |= T_REMDEV;
+-			}
+-			return true;
++		rcu_read_lock();
++		list_for_each_entry_rcu(pkt_dev, &t->if_list, list) {
++			if (pkt_dev->odev != dev)
++				continue;
++			pkt_dev->removal_mark = 1;
++			t->control |= T_REMDEV;
++			marked = true;
+ 		}
++		rcu_read_unlock();
+ 	}
+-	return false;
++	return marked;
+ }
+ 
+ /*
+@@ -2077,28 +2087,29 @@ static bool pktgen_proc_name_taken(const struct pktgen_net *pn,
  /*
   * mark a device for removal
   */
-@@ -2091,13 +2121,22 @@ static void pktgen_change_name(const struct pktgen_net *pn, struct net_device *d
- 			if (pkt_dev->odev != dev)
- 				continue;
+-static void pktgen_mark_device(const struct pktgen_net *pn, const char *ifname)
++static void pktgen_mark_device(const struct pktgen_net *pn,
++			       const struct net_device *dev)
+ {
+ 	const int max_tries = 10, msec_per_try = 125;
+ 	int i = 0;
  
-+			/* renamed back to the name the file kept */
-+			if (pkt_dev->entry && !strcmp(pkt_dev->procname, dev->name))
-+				break;
-+			if (pktgen_proc_name_taken(pn, dev->name)) {
-+				pr_err("can't move proc entry for '%s', the name is taken\n",
-+				       dev->name);
-+				break;
-+			}
- 			proc_remove(pkt_dev->entry);
--
- 			pkt_dev->entry = proc_create_data(dev->name, 0600,
- 							  pn->proc_dir,
- 							  &pktgen_if_proc_ops,
- 							  pkt_dev);
--			if (!pkt_dev->entry)
-+			if (pkt_dev->entry)
-+				strscpy(pkt_dev->procname, dev->name);
-+			else
- 				pr_err("can't move proc entry for '%s'\n",
- 				       dev->name);
+ 	mutex_lock(&pktgen_thread_lock);
+-	pr_debug("%s: marking %s for removal\n", __func__, ifname);
++	pr_debug("%s: marking %s for removal\n", __func__, dev->name);
+ 
+ 	while (1) {
+ 
+-		if (!__pktgen_NN_threads(pn, ifname, REMOVE))
++		if (!pktgen_mark_dev(pn, dev))
+ 			break;	/* success */
+ 
+ 		mutex_unlock(&pktgen_thread_lock);
+ 		pr_debug("%s: waiting for %s to disappear....\n",
+-			 __func__, ifname);
++			 __func__, dev->name);
+ 		schedule_timeout_interruptible(msecs_to_jiffies(msec_per_try));
+ 		mutex_lock(&pktgen_thread_lock);
+ 
+ 		if (++i >= max_tries) {
+ 			pr_err("%s: timed out after waiting %d msec for device %s to be removed\n",
+-			       __func__, msec_per_try * i, ifname);
++			       __func__, msec_per_try * i, dev->name);
  			break;
-@@ -3841,6 +3880,10 @@ static int pktgen_add_device(struct pktgen_thread *t, const char *ifname)
+ 		}
+ 
+@@ -2165,7 +2176,7 @@ static int pktgen_device_event(struct notifier_block *unused,
+ 		break;
+ 
+ 	case NETDEV_UNREGISTER:
+-		pktgen_mark_device(pn, dev->name);
++		pktgen_mark_device(pn, dev);
+ 		break;
+ 	}
+ 
+@@ -3808,18 +3819,13 @@ static int pktgen_thread_worker(void *arg)
+ }
+ 
+ static struct pktgen_dev *pktgen_find_dev(struct pktgen_thread *t,
+-					  const char *ifname, bool exact)
++					  const char *ifname)
+ {
+ 	struct pktgen_dev *p, *pkt_dev = NULL;
+-	size_t len = strlen(ifname);
+ 
+ 	rcu_read_lock();
+ 	list_for_each_entry_rcu(p, &t->if_list, list)
+-		if (strncmp(p->odevname, ifname, len) == 0) {
+-			if (p->odevname[len]) {
+-				if (exact || p->odevname[len] != '@')
+-					continue;
+-			}
++		if (!strcmp(p->odevname, ifname)) {
+ 			pkt_dev = p;
+ 			break;
+ 		}
+@@ -3876,7 +3882,7 @@ static int pktgen_add_device(struct pktgen_thread *t, const char *ifname)
+ 
+ 	/* We don't allow a device to be on several threads */
+ 
+-	if (__pktgen_NN_threads(t->net, ifname, FIND)) {
++	if (pktgen_name_in_use(t->net, ifname)) {
  		pr_err("ERROR: interface already used\n");
  		return -EBUSY;
  	}
-+	if (pktgen_proc_name_taken(t->net, ifname)) {
-+		pr_err("ERROR: %s/%s is taken\n", PG_PROC_DIR, ifname);
-+		return -EEXIST;
-+	}
- 
- 	pkt_dev = kzalloc_node(sizeof(struct pktgen_dev), GFP_KERNEL, node);
- 	if (!pkt_dev)
-@@ -3888,6 +3931,7 @@ static int pktgen_add_device(struct pktgen_thread *t, const char *ifname)
- 		err = -EINVAL;
- 		goto out2;
- 	}
-+	strscpy(pkt_dev->procname, ifname);
- #ifdef CONFIG_XFRM
- 	pkt_dev->ipsmode = XFRM_MODE_TRANSPORT;
- 	pkt_dev->ipsproto = IPPROTO_ESP;
-@@ -3937,7 +3981,8 @@ static int __net_init pktgen_create_thread(int cpu, struct pktgen_net *pn)
- 	list_add_tail(&t->th_list, &pn->pktgen_threads);
- 	init_completion(&t->start_done);
- 
--	p = kthread_create_on_cpu(pktgen_thread_worker, t, cpu, "kpktgend_%d");
-+	p = kthread_create_on_cpu(pktgen_thread_worker, t, cpu,
-+				  PG_THREAD_PREFIX "%d");
- 	if (IS_ERR(p)) {
- 		pr_err("kthread_create_on_node() failed for cpu %d\n", t->cpu);
- 		list_del(&t->th_list);
 
