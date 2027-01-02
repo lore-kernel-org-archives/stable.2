@@ -1,100 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798890919;
-	b=IFhJ8+qXLfZFuxTqtWgRn49TnTr3lRcEUXYtmHVnEB08YlkpnGyu1uhjCafeIbmg4KE/
-	 MqCpfXBk/1BZ92cfw1Ur2vAcHP7sSANgqerybmbF6soeBZOLbwTnxIH/kMhLi/VjUu4RP
-	 orJ/JrZG8d2pI/LEkPdgrR3QRHdTmCzI/U/9XoXMcEsPyM+qJNqghO9IjFdW0KdPK0sl/
-	 aBKrZ4TKJHbijGtoL21/tORKr7EbWIWd1qVS2TRcnzHNH8oTibwvno4pA115BrO5+l11H
-	 /PBTfPpb8wQ3QM7jOFSlFplU0wnNoEEhfNLc7Mz4eX2P+5rvGXm4Ip3scd4puaL55TQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798890919;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.180
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798891053;
+	b=SFj2gkUQbyvJOjCR3FdVVoG01Ea7kqSxMewfDJUhYKcX3yS+msfEDzl8q5jTKSjSJJBy
+	 wfCfoOyYInKY52XT11WqGlD0wvUh5kccCYYtQnXH2B+CFsruIonyNe0OlWSda/qtBRX7r
+	 z4LbXEEv47PSfpgAZjyelDnRNnT9h7sxb2yrXLZJI16bjs4AkoMp7EpcWjIbgHEhs9XIA
+	 pCUrFbyC1JE9TLxzlso/H7GRF0hYlWfJrgk/JD0pB/XXD0P7Pacd+7ImU+7vTYBWrNVT7
+	 XgkKs8ICeHD89pxwwrqAAblYkWj5HJa+R+kfRmWfpjM1q4pen7c/0KF6mTDNWr466yw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798891053;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=2DlGbpacISb2Rxwbqbe0T7Qc+DlljmpjmBIWFV4y+aA=;
-	b=cXCsIqlmyNydjjvPctT5NZX+5akXosOKDqA9bew3n7PYe/aJLS7CK6QLn347xyTZho0K
-	 LhawaD5D+NqCpcXlyrRUhfF6sano5fgBss+7KiKA2I0pzGZk2O00+kQMxhkO1xh83KtD/
-	 GG2UrVQvv6p8CHEGKgNEP8AiGD36u+kyM4ErTLCbAPqp8aIR6CAMrl8c2zSoNAlUZvItd
-	 68evbpSkJTQuj888v5TizdqdKldRFsEheZry+B/NjcP4R+UhX82u501lfG3Mk+7lZaqxj
-	 y0OzPDJsCWKfK7wmGbRANgF6QPdEM/woEmX/4r8ZPk/T0Z3NAxpdm0odOnqu0OVzwkw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=qeHRloIkPhUnoZ+EiAoTGg8FrZ2tuq3OgCLBTgwuyO0=;
+	b=KQtotual7vomrPHZyfYSh05obQET4kjzLLF9FsUtECohyX11nlepL/XERaePF/XCcWhb
+	 mkWsFtBSYKM4rUbFvo3RaStbTHIPAxkoNk96Rx/qC0bf86RBQ5LtBfs6R06psMUCz3TCR
+	 JziD4duh34ZxOVFUv+rD5jifFpBKc+8XbP1vEp4znzH5IE0Q+jQsCBkVHgMWOm99RwM2P
+	 LtBNDlHHynt7AD2YCxsmi5voPQvtNUviEsyUi9N0aaK/ifPqpmnEYDP58PELwrALEz0NQ
+	 S1Zesd/thO156JDt9L/bNPVblQR/xwGvNjrMzH1Tbb5t/zSkT19/w0+Meb63BdY8RmA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iapzZwAt;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EQcL2hZe;
+	arc=none smtp.remote-ip=209.85.215.180
+Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53FAD606A683
-	for <stable@vger.kernel.org>; Sat,  2 Jan 2027 11:55:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53FAD606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD354606A692
+	for <stable@vger.kernel.org>; Sat,  2 Jan 2027 11:57:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD354606A692
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iapzZwAt
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bf379eea15so32703125e9.2
-        for <stable@vger.kernel.org>; Sat, 02 Jan 2027 03:55:19 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798890918; cv=none;
-        d=google.com; s=arc-20260327;
-        b=W3E+bq2KHOXEdTaxT0hS87TBymH3v99bAMbA2Kj8SBh735Kl9goVllkqGLHRHjQfVZ
-         GCZZf6NEVLl9p3732HkUhGvLyu0gC5MPCLAdaEsPHXNVxnYQ7gq1xIZG7EqzKP+i5zwq
-         ktzZpnNKrAj51caAs0ZG8o9gKI404j5rOEu8HIpx90tNl90Pebt9cJjmjohvlTzPpN9e
-         KXo6SCMkfpf6R4LhVSP13oPB6w2R/FsYLWVImV9zmfs4BdGNCpSJu1aW1e+3IfCm3DCC
-         Hi1YZtu9ZXBOpekOOcmAYP83iJw/Fs74RRVP9LvplRCWjpFxQqFJGeWF+3p4SyCcQ4/Q
-         k8zg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=2DlGbpacISb2Rxwbqbe0T7Qc+DlljmpjmBIWFV4y+aA=;
-        fh=6tTJ1518uoQDdgta1NmD5r9N2vR19a5YWmDXvEbb2Ps=;
-        b=h3aihBmotizabZSVHSPjdUvJlzzDYFaaYUhYTB4LosQ5CmHhpDBjB/eBICJywHtFBc
-         I2EUo/XhBcli3RbhxvZTDXpUoIfXlGwSTeOAG3mkvCv98A8U7Rih303bmGGf5XSg+sVM
-         iCWOolOWdeQYLb6q3dZuf6CCKU8j9qRKSE3gx5ac3afDnmQhsWm1dBGsnD/4Pe5iriyT
-         wkFMJizmGuYQLFbw2qkgGAWY/y+D5Qy65dw7LsxX0w5znrhjGynOR4XQ2HmMWI+v2eZg
-         gAMjGwZME2AMvTW50a9smqE3bMuGqWRZk+PKsClsnzhS7pJz1ApwjmYxsBnQRZTWkfdt
-         IbSw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EQcL2hZe
+Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-ce48c455f41so2912633a12.2
+        for <stable@vger.kernel.org>; Sat, 02 Jan 2027 03:57:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798890918; x=1799495718; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=2DlGbpacISb2Rxwbqbe0T7Qc+DlljmpjmBIWFV4y+aA=;
-        b=iapzZwAtpfIy1bA0oD2Ox36AWk/4TdW1325iyFmVUIklQbtk/wK+rYIzwYWjF6WPlt
-         YCfIdVG0xAT13d2eLdWA61rDAR42pKNlNFtozOuSwdsyjjoak+JlX1l4V8gvgN0+OeVg
-         ARamPeZ3XBvEapWmBFpODs6PgWnqUij5EJYaEujhekpm9f8BYATHliHlgV5/2Vn8a7Yo
-         GClupPfIiyikhZitGy4P+QLo3cWv71XuT4MRpRoKtUQKTCHoYUgIDICsDE6QajPmesnH
-         eFbfj3tpic6Zj6ZIsNl5T1sIZZJ2sc6HTLKaZv55bKDhNz0sj6zF8srYHuHJcq04zNse
-         1jjg==
+        d=gmail.com; s=20260707; t=1798891052; x=1799495852; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=qeHRloIkPhUnoZ+EiAoTGg8FrZ2tuq3OgCLBTgwuyO0=;
+        b=EQcL2hZe1YrhGc1oXVmH8jVJetsdNr85wY+fOfWW4AgBAMBT2OoXWtsBtwood9E0XH
+         +aR+z5prlE4XmBThNMWSIQQsnA8zGaGI+vFxtH9270kLI0QSoTRaMMuljGppiHYj2olc
+         9S+TFKrgc3gBZaVcYuDcW0ajW1pbzHGjSCWvc7qg0lLps3/RisILfaH4k5GtuFlS9OxP
+         J2xMi5QOMY5J4GNGkS0vdUzuwHOegyGBo/IhRnz9m7cHu2Ng+KpNNAm97ID0pCYVFpgQ
+         OwyXPbVR+X279qjdscNjsWI7l49hU9ZJPLgGsY6zJztQYRMQZBHkgoAViEAydXI43ZcR
+         G59Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798890918; x=1799495718;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2DlGbpacISb2Rxwbqbe0T7Qc+DlljmpjmBIWFV4y+aA=;
-        b=UQ6szBFokZP7lY7/o8UQ8Q0O29ATJ+TgmPmMKDeLAx6bJtNZNJZmhgZNPDFfuVvHpZ
-         /BNJTloH5q46S1SdBEdvQ8XKu7Wh3VZvP1qqjrybYVgTmiSlw43XAdPZyuwY9I5RbdWs
-         /u5cmQeORnLS+S8MjFfysL34Y0OUPQynGe7nd3IWLyWaC/yflotswlAPeK0FRZCB8bBP
-         AsdCQCLNCb3Xo0jV3sIf0aue+jMe+09OdUgPjoV1d7GIi1EWUF3vBmTp5qSNYb9KJzMr
-         4lrE8yUym3sDHcpWCKXaLvs92ubX5rlH+j7a12AVJuRQutDu2SjdTCm07qePrXv07f0Z
-         GKrA==
-X-Forwarded-Encrypted: i=1; AL+hErFQ1dnZyKjnMIIDdBLpWX8DBo2aQ3Gq0QhlzesxiU4vUZPAhlHoPjHrxzZWeaom/Yt4Epx0qKg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEzUWFXUFTKPZaOEU0Mc0bBYdi1vz5dD6h+3O2jK76xDsYmvjmV
-	uBIBEHaigJRU4x8KlV5DxwBEM7xTMd6emi7hy+ug5miICtdypxT47W1F0aZDgPkOwtZpxxJg1pP
-	35GlUej2VeX3ZkkHM8NbWk4gg3TPPzDc=
-X-Gm-Gg: AZFdTZcFEYHthpLTbl2c6wAV6XENkCLfdV62v33tItoyagsKi20DH0dC3xdViPid54/
-	090TwTEL0Vd+DsB8eJwieK2SPH+EBOgKWfvIbsQiy6xKGzTYldTZw2Qx9a3fzt9pGltvYSAPweH
-	X82lv+lbeZleF27e/x93KUPQDZ9e7boHjUp8oJAHItzfkKlQR+HsSfN00gE2MF43n7/1wasG5lN
-	1pALUliwPk+7tsdxcxLmK5hr0UZSrhyrA0AMCao4EyZmcZm+wtr+KrEknm6kpOzhI9YctgECIGq
-	h3wZY3sXWnBdB4JNjR8NPQfjOPBDNChr8fsNIWFtJ15XeW3F/+gI1my/7JUf8m2w57IIsCYacDN
-	vsnJ1SL5FGwgtvtQaksvuaCBx3um0r991xLbcJUpgkwxzX1Ku9ToOFrGTNYo=
-X-Received: by 2002:a05:600c:4e86:b0:4bb:741d:ea0 with SMTP id
- 5b1f17b1804b1-4bdcf8aa528mr590940715e9.17.1798890917535; Sat, 02 Jan 2027
- 03:55:17 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798891052; x=1799495852;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=qeHRloIkPhUnoZ+EiAoTGg8FrZ2tuq3OgCLBTgwuyO0=;
+        b=HQiYKXP3HXMmFqdJs4GXNgMIpUR0dJLOA0b53jLReodyQHIQVtO6Q/gCzAtOUybgg2
+         o8rT41UUp7I4jAyYwfVzdsDf94C/rqEyijhop+DVWdYPAVHvX2w9ZPNd4OnSY0n6yWRA
+         gU431RCeiZb4SlpReQkYn8AdZ91w8bT7HHNLgtQal0BrNyYSEeiGZqJpOvM/GUlfZRjf
+         lTTAI1rTKfAPYU50FsaiwvALZ5AECbUk+yDe8xKB2DHkGNap5ew0dnbaD1yKxrCc+qsm
+         CADyCFz/e4bSuOYVNvFI/KWhCXznsIGwOxoe0zdyd3REYd3wDlORxA3YpljhBd6GMJ6l
+         Dc4A==
+X-Forwarded-Encrypted: i=1; AL+hErEwSen4C5lMFb7xO9JoWUet57cso3yzMLIUIJANGxj1pjRcPE28MkYjp/3miybwp3AlDUZ0bCg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFaY00lslrI+t8bWINVxh4vcDQUQF94iHaoBSDm/cxQmwWdP+OJ
+	r2d5KwLvActPJ0VARfTCwHNFaEh/vAiDYBoNeDDP9/DcI7BtEcFVeXKP
+X-Gm-Gg: AZFdTZf3hfKw1weQbxOxBj/8zLL7Rd3Wpd1B10VCOeonmV9fGohJVY4Z6UySRFz6Uhi
+	L3oXDWWQsZV3u5wfBSqfdAZvHs69MusueDPwIMfmYUOGZxiLrBXLVEJDlBueBNGorTQIre764ew
+	Pid3DowpbBhbrhFtlxNQhDhRRRr431yPQiwwNQ4CPZw2srYDoE1kS1gz3Lc+ua5CQwWPIg1wMxJ
+	2cbgp27bWpCgdOixs84gfT364rGDOyoQCXzWm5av7FwgItVZZou1GErqcGIbdyYyDpZDvrc27AW
+	afbPhoPhK6eOkfRNkh+mCVf2Mqm+tRhZpSuYhDT58IyqqrLK1zguUnecaP6848bhcY+6QPm0uwx
+	1d6fN4jrvu5MuKa1q0GbmZKEZDH3uz3cPfePTmAdWD9IM4YU0iFlrtwcSnx395aD4FgF6fVZEUm
+	GFEwhoCkKanps2N4TkBlq6SJRP/NQNANqusnWELoajOG0klescStxqw4pHWjCgVVnuwmKSaqUFv
+	DMqc8bbkrq1GxSea7aubvJpUGEQEZzvDPf9m/yuts8gIQcbmbrlc01XOhZz40v5pWdm8rkhUaFs
+	nHhSnGsHoIDR+RlKTk6UtEOPsKyjSRAAY3wMMgy+Rkdn6v9CnmhLPILkiPUfYPZThEtzCltcuhe
+	AUiR5wxSET+YGQhkXNA+p263wckRWvJj7thJoK9ZMeT3RkW3A
+X-Received: by 2002:a17:90b:384e:b0:3bb:c2b3:2f7 with SMTP id 98e67ed59e1d1-3bbc2b30314mr28573022a91.3.1798891051575;
+        Sat, 02 Jan 2027 03:57:31 -0800 (PST)
+Received: from iris.localdomain (sangam.nsit.ac.in. [14.139.226.237])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc3cbbeca6sm43118275a91.0.2027.01.02.03.57.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 02 Jan 2027 03:57:31 -0800 (PST)
+From: Vansh Kasera <kaseravanshnsut@gmail.com>
+To: sean@mess.org
+Cc: mchehab@kernel.org,
+	linux-media@vger.kernel.org,
+	Vansh Kasera <vansh.kasera.ug24@nsut.ac.in>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] media: rc: ir-xmp-decoder: fix divider left in nanoseconds
+Date: Sat,  2 Jan 2027 11:56:58 +0000
+Message-ID: <20270102115658.588-1-kaseravanshnsut@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,143 +97,47 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <tencent_56AD485144CCCD09A6C766AF0FC46F590005@qq.com> <8431633F-3B9D-464A-ACB7-96C567CA4264@ndaal.eu>
-In-Reply-To: <8431633F-3B9D-464A-ACB7-96C567CA4264@ndaal.eu>
-From: Ryusuke Konishi <konishi.ryusuke@gmail.com>
-Date: Sat, 2 Jan 2027 20:55:00 +0900
-X-Gm-Features: Aa3M54pc1s2u1ZD2tSdBDFs0cB1iVrEvI8f-ASVRxKh3zKUtk_LCZKrLj-gWNxs
-Message-ID: <CAKFNMo=oeJvdrmvDjjLqvP168mPw+U_Wvss-0xGsFM3Ek9rUNw@mail.gmail.com>
-Subject: Re: [PATCH v2] nilfs2: fix lost mmap write
-To: Wang Jianjian <wangjianjian0@foxmail.com>
-Cc: "Pierre Gronau ndaal.eu" <pierre.gronau@ndaal.eu>, slava@dubeyko.com, linux-nilfs@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Sat, Jan 2, 2027 at 8:17=E2=80=AFPM Pierre Gronau ndaal.eu wrote:
->
-> Hello Jianjian, hello Ryusuke,
->
-> Thank you for the v2 and for the review.
->
-> The first results for v2 are good. The reproducer from the GitHub issue
-> was run with an AI assistant (Claude) in User Mode Linux on x86_64. The
-> base is nilfs2 for-next, 124a4904ee3a. Runs with lost data:
->
->                                    without    with
->
->                                    patch      v2
->
-> one msync() in the middle 6 of 6 0 of 6
-> concurrent fsync() on other file 6 of 6 0 of 6
-> same, syncfs() as the final flush 3 of 3 0 of 3
-> 1 KiB blocks, one msync() 3 of 3 0 of 3
-> 1 KiB blocks, concurrent fsync() 3 of 3 0 of 3
-> no msync() in the middle 0 of 3 0 of 3
-> sparse file, one msync() 0 of 3 0 of 3
->
-> I have one question about the patch:
->
->    if (folio_test_mappedtodisk(folio)) {
->
->        bh =3D head;
->
->        do {
->
->            map_bh(bh, inode->i_sb, 0);
->
-> This block also runs for folios that already had buffers, and then sets
-> the block number of buffers that are already mapped to 0. Ryusuke asked
-> to do this right after create_empty_buffers(). Should it be inside
-> "if (!head)", so that only the new buffers are changed? I have not seen
-> a failure from this.
->
-> I will test the final version on the Debian 13 VM where we found the
-> problem, and send my Tested-by after that.
->
-> I also have an xfstests test for this bug. It fails without the patch
-> and passes with v2. I will send it to fstests and Cc this list.
->
-> Best regards,
-> Pierre
->
->
-> Am 02.01.2027 um 03:08 schrieb Wang Jianjian <wangjianjian0@foxmail.com>:
->
-> =EF=BB=BFPierre Gronau reported a silent data lost even after msync(2). I=
-t
-> happened as below:
->
-> 1. mpage_read_folio() try its best to use page read so no buffer heads
->   attached and set folio as mappedtodisk if no holes.
->
-> 2. In the first page fault, for the particular lost page,
->   nilfs_page_mkwrite() takes mappedtodisk shortcut and mark folio dirty
->   and nilfs_dirty_folio() takes no buffer head path and add file to dirty
->   list.
->
-> 3. msync(2) trigger log writer and nilfs_lookup_dirty_data_buffers()
->   creates buffer heads if folio doesn't have but not set buffer heads
->   mapped.
->
-> 4. If write this folio again, nilfs_page_mkwrite() still takes
->   mappedtodisk path but at this time, nilfs_dirty_folio() takes the
->   buffer head path but they are not mapped so nr_dirty =3D 0 and file won=
-'t
->   be added to dirty list, then the write lost.
->
-> To fix this, after nilfs_lookup_dirty_data_buffers() creates buffer
-> heads, if folio is mappedtodisk, then call map_bh to set all buffers as
-> mapped.
->
-> Cc: stable@vger.kernel.org
-> Fixes: 136e8770cd5d ("nilfs2: fix issue of nilfs_set_page_dirty() for pag=
-e at EOF boundary")
-> Reported-by: Pierre Gronau <pierre.gronau@ndaal.eu>
-> Link: https://github.com/nilfs-dev/nilfs2/issues/180
-> Signed-off-by: Wang Jianjian <wangjianjian0@foxmail.com>
-> ---
+From: Vansh Kasera <vansh.kasera.ug24@nsut.ac.in>
 
-Hi Wang Jianjian,
+The XMP decoder rejects every frame, so no key is ever reported. Infrared
+durations were changed from nanoseconds to microseconds, but the 2000 that
+is subtracted from the divider was not converted. This makes the divider
+negative, and the decoder drops any frame with a divider below 50.
 
-As Pierre Gronau pointed out, the new block that checks
-folio_test_mappedtodisk() and calls map_bh() runs even when buffer
-heads are already attached to the folio.  This block is only needed
-for newly created buffer heads right after create_empty_buffers().
+Subtract 2 instead, which is the same 2 us as before. Tested with
+rc-loopback on the Raspberry Pi 6.18.71 kernel: 0 of 30 XMP signals were
+decoded before this change and 30 of 30 after it. It has not been tested
+with a real XMP remote.
 
-Could you move that block inside the if (!head) branch, enclosing
-both create_empty_buffers() and the new block in braces?
+Fixes: 528222d853f9 ("media: rc: harmonize infrared durations to microseconds")
+Cc: stable@vger.kernel.org
+Signed-off-by: Vansh Kasera <vansh.kasera.ug24@nsut.ac.in>
+---
+v2: wrap the commit message at 75 characters, no code change
+v1: https://lore.kernel.org/linux-media/20270102110851.1436-1-kaseravanshnsut@gmail.com/
 
-Thanks,
-Ryusuke Konishi
+ drivers/media/rc/ir-xmp-decoder.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-> fs/nilfs2/segment.c | 12 ++++++++++++
-> 1 file changed, 12 insertions(+)
->
-> diff --git a/fs/nilfs2/segment.c b/fs/nilfs2/segment.c
-> index 34016804af14..b7e238ee3081 100644
-> --- a/fs/nilfs2/segment.c
-> +++ b/fs/nilfs2/segment.c
-> @@ -751,6 +751,18 @@ static size_t nilfs_lookup_dirty_data_buffers(struct=
- inode *inode,
->            head =3D create_empty_buffers(folio,
->                    i_blocksize(inode), 0);
->
-> +        /*
-> +         * if folio is fully mapped, mark all buffers as mapped and
-> +         * pass 0 as block number is fine since log writer will assign
-> +         * real block number later.
-> +         */
-> +        if (folio_test_mappedtodisk(folio)) {
-> +            bh =3D head;
-> +            do {
-> +                map_bh(bh, inode->i_sb, 0);
-> +            } while (bh =3D bh->b_this_page, bh !=3D head);
-> +        }
-> +
->        bh =3D head;
->        do {
->            if (!buffer_dirty(bh) || buffer_async_write(bh))
-> --
-> 2.47.3
->
+diff --git a/drivers/media/rc/ir-xmp-decoder.c b/drivers/media/rc/ir-xmp-decoder.c
+index dc36b68..69ab688 100644
+--- a/drivers/media/rc/ir-xmp-decoder.c
++++ b/drivers/media/rc/ir-xmp-decoder.c
+@@ -87,10 +87,10 @@ static int ir_xmp_decode(struct rc_dev *dev, struct ir_raw_event ev)
+ 			n = data->durations;
+ 			/*
+ 			 * the 4th nibble should be 15 so base the divider on this
+-			 * to transform durations into nibbles. Subtract 2000 from
++			 * to transform durations into nibbles. Subtract 2 from
+ 			 * the divider to compensate for fluctuations in the signal
+ 			 */
+-			divider = (n[3] - XMP_NIBBLE_PREFIX) / 15 - 2000;
++			divider = (n[3] - XMP_NIBBLE_PREFIX) / 15 - 2;
+ 			if (divider < 50) {
+ 				dev_dbg(&dev->dev, "divider to small %d.\n",
+ 					divider);
+-- 
+2.53.0
+
