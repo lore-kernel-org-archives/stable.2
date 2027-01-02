@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798900140;
-	b=SdP9uLtmXXBRL1PEBKuv9KHykvc/GfQg21RXaf76lRsE4br6youSDBRMLP+vccuh2Xfk
-	 Mt9iHJvDcXY/luzgxYxltFxsWGAXnVj/0yxTBSRAKarNFyGi3NEy7U7srx8z0IBUwRnX9
-	 6gdvuYM1rBOTf7csTbgwSb4VwTo0HC6d7+0W0pcKtTTVkaOWZ/kHttigsEuAb0L1bPYPO
-	 U2ZfRgFjEdOQEqVLjg7Xymz0LPgQbzSRk2xezNQRhXEt73lTM88YG+OjoMU2VFTGrkOpr
-	 3dijR4+KUH2vZEbh6WKeHCUS+25e43lgwnsNaLdSAXpuFHFcqauFAH4iE5gUx/dhFYg==
+	t=1798900149;
+	b=UwIoumexFIkRnhXXLJYq+dfN/htL56r/DosiuHJ9pd8Z2Sw8Uyyfv1mJuyzq3BRUMYmh
+	 ViwkFcUvRJX1aUhtf4kmusM7CDIoJbxf/EH/aYJNRm9ybu29mk2jLE+oE/m64wq8/WhxC
+	 4911bGmXIW2gws+NrwA2Yqd6gLS76XlzvJa+oQGCkVxPmeYLEwU50MlkEoXy+RrEf7ee1
+	 p62TKZ0MRWzTqa8l/fhkvbQ3YiLdOj5c8S4NS3/ty9DAka3Mp6uAK/s/fAdB2zv3hvX+l
+	 0mkZQdglqtPmubX1QXyONyr1Lp6AyujhCSmQtK1UYS10niT2aNYuUisMzdV5F2KQtBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798900140;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798900149;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=1zyO8mA8Qh65Su12A4qQPYIMUsmx1gAH/WTZXXTzxhE=;
-	b=oKR0MOxUb5eIHE4J4AhsdBT+i6dZfltagTHNiyNMfBmIXgBnz+cg57SkL3xJjM71zuHv
-	 eXeaf0zrFsRLGx8b6h78mqHlayIZC6d/gFnjvJe7Qo5H3se3cBipmpZRB+S8YuL9owL4D
-	 eEZvSmL0PXUVJs+dUaZ2+vnDe2CFRQ9MFJk2MYo3SihXddi+8sG1CKdJ0trgv48QEh3UJ
-	 QkY+hlyYx41Eq8jLfbx3V/d69T/SoTrcpfJyGsn0q+sUxj8Fbr2BM81UqZdPCK2W3hxO3
-	 TIRjiIUXR8gV/HOMSBpJFJ+uT9iJt45mLKz/XOzJfBYCbjdCKLvt0u1ehBkJty3yrGg==
+	bh=grzuz44j+0IZwydc83YXNpPkQdD79Z7+NWSEYEUsPHE=;
+	b=jk5a59VIZNMReuvNdoo/myrhMGxNKTdWD+wn+7wVHRxxrsEj674s9XieQ+NPw4+PwP3I
+	 J/CBe3TpYpc/oP82mefiur+1+XY5UgDpz3nSOVw3yzX3aUniYSUZ/cVocM4C07EPtq8mX
+	 yE3L3Vn25Bubxkl4HdF+Kl+jil3nEa/rjct6nLeceukW9NkhAQ2qqaYXimYxLuO1PBgG0
+	 inXSIWqvd2Qi+haSVx4PBt8mbuCNrVDTnvMijOwLNfz+wmjWp0ui15BeYABYA9dDCeBK5
+	 NCeLMNaumckXfrNwmmx61u1BUEr9q85nPMUP0SuIFBly/lnHTX0F3sq1eQEfYkIbjNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x7fy9H3W;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zfIq88QK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9B94606A31F
-	for <stable@vger.kernel.org>; Sat,  2 Jan 2027 14:29:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B946606A31F
+	for <stable@vger.kernel.org>; Sat,  2 Jan 2027 14:29:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x7fy9H3W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3AC8B1F000C4;
-	Sat,  2 Jan 2027 14:29:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zfIq88QK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FDB11F000C4;
+	Sat,  2 Jan 2027 14:29:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1798900140;
-	bh=1zyO8mA8Qh65Su12A4qQPYIMUsmx1gAH/WTZXXTzxhE=;
+	s=korg; t=1798900149;
+	bh=grzuz44j+0IZwydc83YXNpPkQdD79Z7+NWSEYEUsPHE=;
 	h=Subject:To:Cc:From:Date;
-	b=x7fy9H3Waf8mxIJFgfTV4u2Ba4pjGZ5JUGZrD0hbzq0gfYkI/H9ruTmsMENKY2HxD
-	 J18wV5tQgyyD51pLnhZmji2HB/qI7M9/9HteTnGtY9CM5ApM5KkpEdhgfk3AuJ3n3C
-	 ooDPUW2SBuXBa40prwjoVSqwttYNRsBI/cywYNs8=
-Subject: FAILED: patch "[PATCH] rpmsg: virtio: Reject a message shorter than its header" failed to apply to 7.3-stable tree
+	b=zfIq88QKjG6EufxtG7X2dVaiQh88LmJjpJjLgpWiOcgDDCFQNMPvY+5YRS3+zDAfO
+	 BCuqWaktem1HJqukamGC4xiCBBo0tuwYdS5yYdFSz5mQHEoTRYAvhwSp8QXMPDTJrf
+	 UPrLieEyNe642JMWallT8g5NufhPH8xBBs+x6sko=
+Subject: FAILED: patch "[PATCH] rpmsg: virtio: Reject a message shorter than its header" failed to apply to 6.18-stable tree
 To: lian@is.s.u-tokyo.ac.jp,mathieu.poirier@linaro.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Sat, 02 Jan 2027 15:29:32 +0100
-Message-ID: <2027010232-septic-native-9631@gregkh>
+Message-ID: <2027010232-grunge-preachy-5b1e@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 7.3-stable tree.
+The patch below does not apply to the 6.18-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
 git checkout FETCH_HEAD
 git cherry-pick -x 55f8464acbac850d44493073cb516ae91173f495
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2027010232-septic-native-9631@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2027010232-grunge-preachy-5b1e@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
 thanks,
 
