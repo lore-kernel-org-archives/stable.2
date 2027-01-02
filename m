@@ -1,55 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798880764;
-	b=eQ6GXns+bbO+KR10+pM41jrhNhpB27S7Dqnh6KNgFN1fzsklDbB9p0/xmWMh7DmuX0j3
-	 C9fepA6dGfor8gzTFHt+F0btJtJ4yJdPeYHjEdLNj+5fjx8W5/BvrwwYDeelgU0xZ4Nsn
-	 k4+1V70ocYJbD2m0gYHP94y45Bt2Goud9XmMgr5zs/yKM8qpRBoxDcwajKxsOCY6GeVpc
-	 zMMhgobUECEd4Xpey2PeXPxAMH0iJpt3lVAd8Vpb6UtTSiWYLCztTwLtSLAm80AdQlHAg
-	 d+rRRIWvv2dtlc7P/0cTH8pvrcZQmwCb+ET+B+V82ufKikbOgKsbFyyt6Wvdz8HljwA==
+	t=1798881086;
+	b=D7Q9z5eO04WwOjAjtQRFZ2x9at8KjdLX/5Dsmkp5ixSSM1LNm4IrkB9TU6HPLrs4Ca4x
+	 fbLNttk7Zswa7GQDbGRl/zMyX3JiTyT/U3nIPVrq4mnpuJL1ZgOWfeX5kqPxDlEQPfwZv
+	 UZIF7a0fB2FRDL7ltHKRPQZCyDgkt3hKXZYLm6PPbaH3dPxzInUr6CXZ9y+rBxE8wwYkn
+	 PUg5CLgpdULeBtOQOSEFlAphtYIJ5F7PX6I/4Ab4+B8v+fjhtE64SiMKt8Ql5v4RyuDWj
+	 pYL9/GQCblyyPqm9UxADu3r3VyDGAewWz7FCRbnqDspi2Z2RdOlpbpTJD15gN1aI3Cw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798880764;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798881086;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=lubz9sO2WbEoRjyC32+0+wOvUky9L9zs7Q30TBI+Wag=;
-	b=DaPqnqFp1P/lf0QowDKBoXerpZUF44HYPyT7aOPiI58AVgc+nH9/M9dFRc7Mm+SsDv+N
-	 wHayh/2q/RX63SatPuNSBUefuKHWJ1Kb0878D8xw/+rDh9bmgxczi6KyqOIya0sLop/JC
-	 rwTW/VRT14QmbXFLflAd2Mc3TePFZ4A3GwQju4+ERhDamKDVA9J3nqHcsYZAs0zVlzaC9
-	 ogT//Dd6YqHcR+fiWN5+hwclvCMa8jt3/wFngUAnNz9bGnv1L/uhAEaGM2nCn7TzPuiHW
-	 7mW6MSnhZlaQ516X9T7jcx2jRwwOx09/w/cHWZMH8MopFxChnXYFrHIdDXh/XL2P/Jg==
+	bh=7Eq0CN4veEknQEyAA2EaxCNVhEmYfOysEJFC3vFKZPg=;
+	b=elGVaS0buP5oVoWumKHqEQDcHVDuRhSFGTXlikBLpuQVPID1wBgmYUwPw5t6Faipk/rw
+	 JXSzOCeGxVCmjVoZ11CAa2Ot+5lqmE3Hti7aVqm5hm53iNCkrFng3K7KRyCbkNcoq5AnM
+	 cSlaCoVS8KPFZUqqgMl27uZbUhk0cr1ng1DRIgk7oqsU5FKg22LDaa7qOcfBYNPFV8wwt
+	 h31rh8hDzI1aonMV7S0POAKCpkuMn52qjOfr3Ckp80ClGcb/3OIrhYqvdUMObYn5qQ9+w
+	 znQ5H05ExRn3W6y1cvMXMVhisZX0K/Q85/YJq9b52XE0/Lg+FcQneOIT6PqxqgapoZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Cieoz9Y6;
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=EY21b6au;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FF2E606A31F;
-	Sat,  2 Jan 2027 09:05:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FF2E606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 539A6606A31F;
+	Sat,  2 Jan 2027 09:11:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 539A6606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Cieoz9Y6
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=EY21b6au
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=lu
-	bz9sO2WbEoRjyC32+0+wOvUky9L9zs7Q30TBI+Wag=; b=Cieoz9Y6rbwN85dUdj
-	Xi3BgtysZ34E5T1B6sm5DfEWUDI/NsFXvW1oj1Dn9lcdWIwROM/+5n93fzgGi1Mo
-	6JtyTJ7MrM6G/Sm+gIc7zGmKvNDIzBxx4DsGS95+RnSSm/clZmWp/RDWZeX5hIDS
-	XdEvBZz80yrlDH1ami6bckRw8=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=7E
+	q0CN4veEknQEyAA2EaxCNVhEmYfOysEJFC3vFKZPg=; b=EY21b6auuHtB2h6KVm
+	bLm/qf8nd7BccyCgaXMR06o+BiyBk5Y2Ya5lJdnVxGPaMzBlpwG+XfkYFIkQdsfM
+	uAhg3cJR5EfTzCuUAs0hPQVzJ2a0CqsPiDWyTAWZKD3DPR8iFz3MBRzORcdwAakB
+	M24kxCCvt8QXwveEmM8TGqE+E=
 Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzsmtp1 (Coremail) with SMTP id PCgvCgBXHdnxvThrxub8Ng--.42894S2;
-	Sat, 02 Jan 2027 17:05:54 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: jkoolstra@xs4all.nl
-Cc: linux-fsdevel@vger.kernel.org,
+	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wD336sjvzhr4l0PSA--.3416S2;
+	Sat, 02 Jan 2027 17:11:04 +0800 (CST)
+From: Junlin Li <junlin_0118@163.com>
+To: dennis.dalessandro@cornelisnetworks.com,
+	jgg@ziepe.ca,
+	leon@kernel.org
+Cc: linux-rdma@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] vboxsf: call setattr_prepare() after revalidating inode
-Date: Sat,  2 Jan 2027 17:05:53 +0800
-Message-ID: <20270102090553.3266762-1-zihengw03@163.com>
+Subject: [PATCH v2] RDMA/hfi1: enforce RLIMIT_MEMLOCK in pin_system_pages()
+Date: Sat,  2 Jan 2027 17:10:55 +0800
+Message-ID: <20270102091055.3277873-1-junlin_0118@163.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -61,116 +63,178 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PCgvCgBXHdnxvThrxub8Ng--.42894S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxWr1fJw4DJF15GFWfGw4UArb_yoWrXryrpF
-	WxK3W3KrZ5KF42grn5Ar4kXa4S9r1xW3y3JFZ3W3srAFnFqr18GF42g34jvr13GFyrGr1I
-	qF4qqFs8GFsrZ3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UID7-UUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7RKU5Gs4vfLsnwAA3g
+X-CM-TRANSID:_____wD336sjvzhr4l0PSA--.3416S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxtrWDAr1DtFy3Cr4rtF4DCFg_yoW7tr4xpF
+	WxCF4YyFWUJay29Fs2kan8CryfA3yDCr47GrZ3Jwn5ZF45WrySkFZI9F17tFyDGrn3Cr4j
+	qr45tF95Cw45ZrUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jgDGOUUUUU=
+X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC9wnidms4vylz1AAA3I
 
-vboxsf_setattr() skips setattr_prepare() and applies changes directly
-on the host. Because chmod_common(), explicit timestamps in vfs_utimes(),
-vfs_truncate(), and do_ftruncate() rely on ->setattr calling
-setattr_prepare(), an unprivileged guest user on a root-owned mount
-can chmod or update timestamps without ownership, and any writer can
-extend a file past RLIMIT_FSIZE.
+pin_system_pages() calls hfi1_can_pin_pages() and evicts cached nodes
+via sdma_cache_evict() when the check fails. If fewer than npages are
+evicted, it falls through to hfi1_acquire_user_pages() and pins the
+pages anyway.
 
-setattr_prepare() reads cached i_size, i_uid, and i_gid. After
-a host-side shrink or a remount that changes uid/gid, cached values on
-open descriptors can be stale. Setting unlocked sf_i->force_restat
-before revalidation would race with concurrent vboxsf_getattr() or
-vboxsf_dentry_revalidate() clearing force_restat.
+Because hfi1_mmu_rb_evict() skips nodes with kref > 1, an unprivileged
+user writing to /dev/hfi1_* can bypass RLIMIT_MEMLOCK by keeping SDMA
+buffers in flight while pinning additional pages.
 
-Factor out __vboxsf_inode_revalidate(dentry, bool force), update the
-dentry timestamp and clear force_restat only after vboxsf_init_inode()
-succeeds, and call __vboxsf_inode_revalidate(dentry, true) and
-setattr_prepare() before opening the host file. setattr_prepare() also
-rejects unauthorized ATTR_UID/ATTR_GID requests with -EPERM, while
-host uid/gid updates remain ignored as before.
+Check CAP_IPC_LOCK and RLIMIT_MEMLOCK up front and fail fast when
+npages alone exceeds a finite limit. For unprivileged callers with a
+finite RLIMIT_MEMLOCK, reserve npages atomically in mm->pinned_vm via
+hfi1_try_reserve_memlock(), pin directly via pin_user_pages_fast()
+with FOLL_LONGTERM to avoid double-counting mm->pinned_vm, and release
+npages - max(pinned, 0) on short or failed pins. Skip reservation
+entirely when CAP_IPC_LOCK is held or RLIMIT_MEMLOCK is RLIM_INFINITY.
+Run one bounded eviction pass targeting max(npages, min(deficit,
+U32_MAX)) without looping, and flush pq->handler->del_work before
+returning -ENOMEM on a real RLIMIT_MEMLOCK excess. Soft cache_size and
+per-context quota overages are still evicted opportunistically so
+pipelined SDMA workloads do not fail spuriously.
 
 Found by LLM-assisted static analysis.
-Compile-tested with W=1 on x86_64 against v7.4-rc3; rebased cleanly
-onto mainline. Not tested on real VirtualBox hardware.
+Compile-tested with W=1 on x86_64; not tested on real hfi1 hardware.
 
-Fixes: 0fd169576648 ("fs: Add VirtualBox guest shared folder (vboxsf) support")
+Fixes: 5511d7810752 ("IB/hfi1: Add SDMA cache eviction algorithm")
 Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
+Signed-off-by: Junlin Li <junlin_0118@163.com>
 ---
- fs/vboxsf/utils.c | 27 +++++++++++++++++++++++----
- 1 file changed, 23 insertions(+), 4 deletions(-)
+v1 -> v2:
+- Remove the unbounded retry loop that could livelock under concurrent
+  writes and stall synchronize_srcu() on fd->pq_srcu on non-preemptible
+  kernels (reported by Sashiko AI review).
+- Flush pq->handler->del_work before returning -ENOMEM so invalidated or
+  completed entries queued for deferred removal release mm->pinned_vm
+  first (reported by Sashiko AI review).
+- Enforce finite RLIMIT_MEMLOCK for unprivileged callers via atomic
+  mm->pinned_vm reservation (hfi1_try_reserve_memlock()) and direct
+  pin_user_pages_fast() so there is no double-counting window, no
+  overshoot or mutual rollback, and no spurious -ENOMEM from transient
+  cache_size or per-context quota overages (reported by Sashiko AI
+  review).
+v1: https://lore.kernel.org/r/20270102073254.3210822-1-junlin_0118@163.com
+ drivers/infiniband/hw/hfi1/pin_system.c | 82 ++++++++++++++++++++++---
+ 1 file changed, 73 insertions(+), 9 deletions(-)
 
-diff --git a/fs/vboxsf/utils.c b/fs/vboxsf/utils.c
-index a254031ea9dd..aa9c30fb8463 100644
---- a/fs/vboxsf/utils.c
-+++ b/fs/vboxsf/utils.c
-@@ -190,7 +190,7 @@ int vboxsf_stat_dentry(struct dentry *dentry, struct shfl_fsobjinfo *info)
- 	return err;
+diff --git a/drivers/infiniband/hw/hfi1/pin_system.c b/drivers/infiniband/hw/hfi1/pin_system.c
+index e62b4d9c7a0f..39a54f8296aa 100644
+--- a/drivers/infiniband/hw/hfi1/pin_system.c
++++ b/drivers/infiniband/hw/hfi1/pin_system.c
+@@ -4,6 +4,8 @@
+  */
+ 
+ #include <linux/types.h>
++#include <linux/mm.h>
++#include <linux/sched/signal.h>
+ 
+ #include "hfi.h"
+ #include "common.h"
+@@ -111,32 +113,94 @@ static struct sdma_mmu_node *find_system_node(struct mmu_rb_handler *handler,
+ 	return container_of(rb_node, struct sdma_mmu_node, rb);
  }
  
--int vboxsf_inode_revalidate(struct dentry *dentry)
-+static int __vboxsf_inode_revalidate(struct dentry *dentry, bool force)
- {
- 	struct vboxsf_sbi *sbi;
- 	struct vboxsf_inode *sf_i;
-@@ -206,7 +206,7 @@ int vboxsf_inode_revalidate(struct dentry *dentry)
- 	prev_mtime = inode_get_mtime(inode);
- 	sf_i = VBOXSF_I(inode);
- 	sbi = VBOXSF_SBI(dentry->d_sb);
--	if (!sf_i->force_restat) {
-+	if (!force && !sf_i->force_restat) {
- 		if (time_before(jiffies,
- 				vboxsf_dentry_time(dentry) + sbi->o.ttl))
- 			return 0;
-@@ -216,12 +216,13 @@ int vboxsf_inode_revalidate(struct dentry *dentry)
- 	if (err)
- 		return err;
- 
--	vboxsf_dentry_set_time(dentry, jiffies);
--	sf_i->force_restat = 0;
- 	err = vboxsf_init_inode(sbi, inode, &info, true);
- 	if (err)
- 		return err;
- 
-+	vboxsf_dentry_set_time(dentry, jiffies);
-+	sf_i->force_restat = 0;
-+
- 	/*
- 	 * If the file was changed on the host side we need to invalidate the
- 	 * page-cache for it.  Note this also gets triggered by our own writes,
-@@ -234,6 +235,11 @@ int vboxsf_inode_revalidate(struct dentry *dentry)
- 	return 0;
- }
- 
-+int vboxsf_inode_revalidate(struct dentry *dentry)
++static u64 hfi1_try_reserve_memlock(struct mm_struct *mm,
++				    unsigned int npages, u64 ulimit_pages)
 +{
-+	return __vboxsf_inode_revalidate(dentry, false);
++	s64 cur, new_val;
++
++	if (npages > ulimit_pages)
++		return npages - ulimit_pages;
++
++	cur = atomic64_read(&mm->pinned_vm);
++	do {
++		u64 base = cur > 0 ? cur : 0;
++
++		if (base > ulimit_pages - npages)
++			return base - (ulimit_pages - npages);
++		new_val = cur + npages;
++	} while (!atomic64_try_cmpxchg(&mm->pinned_vm, &cur, new_val));
++
++	return 0;
 +}
 +
- int vboxsf_getattr(const struct mnt_idmap *idmap, const struct path *path,
- 		   struct kstat *kstat, u32 request_mask, unsigned int flags)
+ static int pin_system_pages(struct user_sdma_request *req,
+ 			    uintptr_t start_address, size_t length,
+ 			    struct sdma_mmu_node *node, int npages)
  {
-@@ -269,6 +275,19 @@ int vboxsf_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
- 	u32 buf_len;
- 	int err;
+ 	struct hfi1_user_sdma_pkt_q *pq = req->pq;
+-	int pinned, cleared;
++	bool cap_ipc_lock = capable(CAP_IPC_LOCK);
++	bool enforce_memlock = false;
++	u64 ulimit_pages = 0;
+ 	struct page **pages;
++	u64 deficit = 0;
++	bool need_evict;
++	int pinned;
++
++	if (!cap_ipc_lock) {
++		unsigned long rlim = rlimit(RLIMIT_MEMLOCK);
++
++		if (rlim != RLIM_INFINITY) {
++			enforce_memlock = true;
++			ulimit_pages = DIV_ROUND_DOWN_ULL(rlim, PAGE_SIZE);
++			if ((u64)npages > ulimit_pages)
++				return -ENOMEM;
++		}
++	}
  
-+	/*
-+	 * setattr_prepare() checks cached i_size/i_uid/i_gid.
-+	 * Unconditionally restat from the host first so neither ttl nor a
-+	 * concurrent lockless revalidation clearing force_restat can skip it.
-+	 */
-+	err = __vboxsf_inode_revalidate(dentry, true);
-+	if (err)
-+		return err;
+ 	pages = kzalloc_objs(*pages, npages);
+ 	if (!pages)
+ 		return -ENOMEM;
+ 
+-retry:
+-	if (!hfi1_can_pin_pages(pq->dd, current->mm, atomic_read(&pq->n_locked),
+-				npages)) {
++	need_evict = !hfi1_can_pin_pages(pq->dd, current->mm,
++					 atomic_read(&pq->n_locked), npages);
++	if (enforce_memlock)
++		deficit = hfi1_try_reserve_memlock(current->mm, npages,
++						   ulimit_pages);
 +
-+	err = setattr_prepare(idmap, dentry, iattr);
-+	if (err)
-+		return err;
++	if (need_evict || deficit) {
++		u32 evict_target = max_t(u64, npages,
++					 min_t(u64, deficit, U32_MAX));
 +
- 	params.handle = SHFL_HANDLE_NIL;
- 	params.create_flags = SHFL_CF_ACT_OPEN_IF_EXISTS |
- 			      SHFL_CF_ACT_FAIL_IF_NEW |
+ 		SDMA_DBG(req, "Evicting: nlocked %u npages %u",
+ 			 atomic_read(&pq->n_locked), npages);
+-		cleared = sdma_cache_evict(pq, npages);
+-		if (cleared >= npages)
+-			goto retry;
++		sdma_cache_evict(pq, evict_target);
++	}
++
++	if (deficit) {
++		deficit = hfi1_try_reserve_memlock(current->mm, npages,
++						   ulimit_pages);
++		if (deficit) {
++			flush_work(&pq->handler->del_work);
++			if (hfi1_try_reserve_memlock(current->mm, npages,
++						     ulimit_pages)) {
++				kfree(pages);
++				return -ENOMEM;
++			}
++		}
+ 	}
+ 
+ 	SDMA_DBG(req, "Acquire user pages start_address %lx node->npages %u npages %u",
+ 		 start_address, node->npages, npages);
+-	pinned = hfi1_acquire_user_pages(current->mm, start_address, npages, 0,
+-					 pages);
++	if (enforce_memlock) {
++		pinned = pin_user_pages_fast(start_address, npages,
++					     FOLL_LONGTERM, pages);
++		if (pinned < npages)
++			atomic64_sub(npages - (pinned > 0 ? pinned : 0),
++				     &current->mm->pinned_vm);
++	} else {
++		pinned = hfi1_acquire_user_pages(current->mm, start_address,
++						 npages, 0, pages);
++	}
+ 
+ 	if (pinned < 0) {
+ 		kfree(pages);
 
-base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
+base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
 -- 
-2.54.0 (Apple Git-157)
+2.43.0
 
