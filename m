@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798900202;
-	b=NFmztJ9p/y3NmuwMT383m4E02cxIBlbg4Fup2ymBAkUrkzCCNAYFVRtbvpBuEr4zCVDS
-	 KcbHNWZHEgybDcOQIJhffPsZcAxrt1eQ2O5JVDdYl9+88nueghAp1qNmmH0L2TjYl8RMA
-	 qxKj9aax7TLX3c7Oaec4na7l53ff46hkTPZ3gX560EqFR8x37g+HzNsHR5/BmmoIWmUTA
-	 ArjDP7UOKm/jPTdlqtW5DMAMw7pdr3Pzum80IeLBuGBJ6HlBqJZVyiqRA7ON+hioBPAbs
-	 +nlReSPrWJVuVypGUH56/UgZxSBXPRtfgRbeFA3rphpmlGSsZyayOa7DK6Tht0e/I9g==
+	t=1798900211;
+	b=d2TN+JnptgNdnxkaLqkrIib06dvmJbaKQSrSqsT44Qod6awe4dHXoscd0jIs1ovTGqkK
+	 1W9bWO9oQqJUhXvqXtwexSy4eLu4xGBj+j3tPqZBViPZYS2a3k/NtPwNP1IiUWUJZLAV9
+	 B2XlNEBRKkptBVXjtFUdaIHwiT4/ByR9I0ZPmS40EgsxmhwzPVTmqsd6aoosS7UlEQWZr
+	 zPFW3SbKVt4XuBA0rKR43TN8bAlW9H/+5a/P0rHZ5ywrzCffza5YFGHpBGdmxANboj7We
+	 8cbxcf6PSKfPZJEkplCllKGLjlljkXC3YTIFK+yhcsPDDwoC/MZeI73r/Uy79af3f5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798900202;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798900211;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=VqTatyIRK8wzrrXzrf28/FnR+Kh/U7/rhfpxUN72ebs=;
-	b=c2VwSeJa82WoFm0XzTcti1RK4/5yvdIrrdUBPvM9RSEmiUSUPwU74HJuEmTpMK3oC7NS
-	 XlE2ixdaoeJSokcJw3NJTjmBq1KzanmdtWholTAcH9nJ4ob0y2ZKwhU9A9npfrWMQPtiM
-	 q+nsAW4xvPzoRNC9AwbSN1FB7EPLJAnsEYdZ7iMJerb8Dx/P+Fxl43HFCuL8Qao95sl41
-	 k0l5XmiLpsb1Ziv7/tcTm9vrt7OqLf0K6Ap9ZiCT03LsDMf7/GEkEx9CHlpbEyRAmd8i+
-	 eF4evi2gO8skMDi6/D2CdvmxIMglIub/Dhgzbmmk1ilQ/K6FAzkLowiIzfEYCndBOFg==
+	bh=DQhMVwnz0KaWeP3WeY/HOD5OoVLLCSq52UYnPsGmoO0=;
+	b=EJ3IkSZl3t6QuFYBlqQlYNXykqnmoWgxJx/9IS+hFUsGjjt+Mtabma8/7cXggMqS9dD8
+	 knW2uQ0e5WzRe39J/SCJBoxZb8MJ52cISBAW+VF8FyVeO7mmJnMW3/Z9aXNz02P4cYesx
+	 36Jib0fmQu050e39ZHj4tGb2OJS8icxW1F1KojAeCv/wHiQi5zmz0IBIRcvsP9kFfk9Nf
+	 qxCyaCsf84eFTUcoPa7cfA6psn97Pezoyv8N7Xpzh9Lytf2KQr3yVqO+5LRbdglQIf8sW
+	 B395TTda7uMvn7rmLlj6X9M47kskxwsjp3THUNYiwORa6O2u2qqVwzU41pkoh6axYYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nlGINTEp;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=G50CjznQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7FD4606A31F
-	for <stable@vger.kernel.org>; Sat,  2 Jan 2027 14:30:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14D10606A31F
+	for <stable@vger.kernel.org>; Sat,  2 Jan 2027 14:30:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nlGINTEp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D07E41F000C4;
-	Sat,  2 Jan 2027 14:30:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=G50CjznQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74C871F000C4;
+	Sat,  2 Jan 2027 14:30:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1798900202;
-	bh=VqTatyIRK8wzrrXzrf28/FnR+Kh/U7/rhfpxUN72ebs=;
+	s=korg; t=1798900210;
+	bh=DQhMVwnz0KaWeP3WeY/HOD5OoVLLCSq52UYnPsGmoO0=;
 	h=Subject:To:Cc:From:Date;
-	b=nlGINTEpd+A0gOCN3PmsZD9bHavzf/pN7WNquyJpPDvFsZs8NTfL27KM5msvHCkIs
-	 LNYYoKtv2lJ8th3aDDTFe0rI4sh5zBSdN3EFGjJRADksETa3y+KfqNQZ5c/dqJX171
-	 7+Hj/6+YfE4KVph+5U1HP5FW1pTYHx/Afp3iN8G4=
-Subject: FAILED: patch "[PATCH] ALSA: virtio: Always refresh buffer_bytes and hw_ptr in" failed to apply to 6.1-stable tree
-To: lee@kernel.org,tiwai@suse.de
+	b=G50CjznQRkSVTVvR5RqkpR+tMlxgBZOhNzf+7QjMfz2I1Q24KPMVX04LtRYXHumm/
+	 5K52+n/4MjCmp+vEGtIAmP/dFNVR30H7SNIWVh805QSyrzJGhVXsEKgJFHV0Fr56lk
+	 Ef3gG9b2wArVXcQaqu3QhDrpBowgcJnonU0wtRVc=
+Subject: FAILED: patch "[PATCH] hwrng: virtio - prevent use-after-free after a failed restore" failed to apply to 7.4-stable tree
+To: blum@kernel.org,herbert@gondor.apana.org.au,prasannatsmkumar@gmail.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Sat, 02 Jan 2027 15:30:26 +0100
-Message-ID: <2027010226-condition-caravan-d6dc@gregkh>
+Date: Sat, 02 Jan 2027 15:30:42 +0100
+Message-ID: <2027010242-waving-brush-30a0@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 7.4-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.4.y
 git checkout FETCH_HEAD
-git cherry-pick -x dde8942c3f2851f627417a44646da24f213f1416
+git cherry-pick -x a3eaee98eecc4d3f97ed347a1ca652f5234ac47c
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2027010226-condition-caravan-d6dc@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2027010242-waving-brush-30a0@gregkh' --subject-prefix 'PATCH 7.4.y' 'HEAD^..'
 
 thanks,
 
@@ -75,50 +75,57 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From dde8942c3f2851f627417a44646da24f213f1416 Mon Sep 17 00:00:00 2001
-From: Lee Jones <lee@kernel.org>
-Date: Fri, 11 Dec 2026 13:07:16 +0000
-Subject: [PATCH] ALSA: virtio: Always refresh buffer_bytes and hw_ptr in
- virtsnd_pcm_prepare()
+From a3eaee98eecc4d3f97ed347a1ca652f5234ac47c Mon Sep 17 00:00:00 2001
+From: Thorsten Blum <blum@kernel.org>
+Date: Fri, 16 Oct 2026 12:36:40 +0200
+Subject: [PATCH] hwrng: virtio - prevent use-after-free after a failed restore
 
-When virtsnd_pcm_prepare() runs with vss->suspended set, it skips
-updating vss->buffer_bytes and vss->hw_ptr.  If the buffer size was
-reduced after suspend, the stale larger vss->buffer_bytes causes
-out-of-bounds indexing into vss->msgs[] on subsequent trigger or
-message sends.
+remove_common() frees the driver data during freeze, but does not clear
+vdev->priv, which points to freed memory. If probe_common() then fails
+during restore, a later remove or freeze can dereference the dangling
+pointer.
 
-Update vss->buffer_bytes and vss->hw_ptr unconditionally in
-virtsnd_pcm_prepare().
+Clear vdev->priv on the probe_common() error cleanup path and before
+freeing the driver data in remove_common(). Also reset the device and
+return early from remove_common() if vdev->priv is already NULL for a
+safe teardown after a failed restore.
 
-Fixes: 575483e90a32 ("ALSA: virtio: introduce device suspend/resume support")
-Closes: https://sashiko.dev/#/bug/linux-c32d4261-64e3-4172-9143-d26242adb5fa
+Fixes: 08e53fbdb85c ("virtio-rng: support multiple virtio-rng devices")
 Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
-Link: https://patch.msgid.link/20261211130835.3757133-8-lee@kernel.org
+Signed-off-by: Thorsten Blum <blum@kernel.org>
+Reviewed-by: PrasannaKumar Muralidharan <prasannatsmkumar@gmail.com>.
+Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
 
-diff --git a/sound/virtio/virtio_pcm_ops.c b/sound/virtio/virtio_pcm_ops.c
-index a4b944a8a484..976cd5b0408c 100644
---- a/sound/virtio/virtio_pcm_ops.c
-+++ b/sound/virtio/virtio_pcm_ops.c
-@@ -280,9 +280,6 @@ static int virtsnd_pcm_prepare(struct snd_pcm_substream *substream)
- 				vss->sid);
- 			return -EBADFD;
- 		}
--
--		vss->buffer_bytes = snd_pcm_lib_buffer_bytes(substream);
--		vss->hw_ptr = 0;
- 	} else {
- 		struct snd_pcm_runtime *runtime = substream->runtime;
- 		unsigned int buffer_bytes = snd_pcm_lib_buffer_bytes(substream);
-@@ -296,6 +293,9 @@ static int virtsnd_pcm_prepare(struct snd_pcm_substream *substream)
- 			return rc;
- 	}
+diff --git a/drivers/char/hw_random/virtio-rng.c b/drivers/char/hw_random/virtio-rng.c
+index f9982217247d..45d87c0614a5 100644
+--- a/drivers/char/hw_random/virtio-rng.c
++++ b/drivers/char/hw_random/virtio-rng.c
+@@ -190,6 +190,7 @@ static int probe_common(struct virtio_device *vdev)
+ err_find:
+ 	ida_free(&rng_index_ida, index);
+ err_ida:
++	vdev->priv = NULL;
+ 	kfree(vi);
+ 	return err;
+ }
+@@ -198,6 +199,11 @@ static void remove_common(struct virtio_device *vdev)
+ {
+ 	struct virtrng_info *vi = vdev->priv;
  
-+	vss->buffer_bytes = snd_pcm_lib_buffer_bytes(substream);
-+	vss->hw_ptr = 0;
++	if (!vi) {
++		virtio_reset_device(vdev);
++		return;
++	}
 +
- 	vss->xfer_xrun = false;
- 	vss->suspended = false;
- 	vss->msg_count = 0;
+ 	vi->hwrng_removed = true;
+ 	vi->data_avail = 0;
+ 	vi->data_idx = 0;
+@@ -207,6 +213,7 @@ static void remove_common(struct virtio_device *vdev)
+ 	virtio_reset_device(vdev);
+ 	vdev->config->del_vqs(vdev);
+ 	ida_free(&rng_index_ida, vi->index);
++	vdev->priv = NULL;
+ 	kfree(vi);
+ }
+ 
 
