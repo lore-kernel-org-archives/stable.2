@@ -1,97 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.134
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798899468;
-	b=HlxpOdmL6pUCwwXmmCyYzPAWrPezoAkJ7y4Nh7g0dH5TgL9+voe1Pli2HX77C1w4+7Fs
-	 B/syS7x6cuvZbSDkkYgakdidaUvRWQ10quV7OGBy3bJ+fVoEQRiBB1+PS2pgPyTjhpRPZ
-	 od+iniTjmdRD5lzxHFBB+jKWUfxMI5tq+QOJQ772I0uwFgQHfeZeXOh/Bab2iDsxy3fos
-	 gcKEWBd+YNOOnInAIlSSLqZ3hXPp76W2nOvUnZ3vR1lXkoYJ98rgQbnIC/u48OMDjixVy
-	 QqHdlNGXQLtzFg0EEn4l9xJlp8cqtH+L2uWZK4GK6eoOpKo7ruFAdKNU/bRJiOe+0Ig==
+	t=1798899829;
+	b=Hq/11K5CEXui5POkelkVPCK/RS/HXlm5jpTWNpPpz5D+V56OxlXR5WKmnEX0SKeJxx/A
+	 qeasaI5jllux85tJBEnZZh+kBgnDt1I4pjzpuRehG5AQ32OIsbLZxoGla8bt3GvEIuq3F
+	 Gostdb84HtR25y9qyOrHCjaUaZvHDTU9XHL1+3eXkuPjtt+CKFzWAP5BsQ67yKJh+ELff
+	 UjExX5ZzGD3VEdY7jNfDUoUSsLg0ewLZdaTZ3pGQ8B6mFR6sxe9M0BfUjEEJSVz94kC1h
+	 HJlq6EtDBiQLPa09Hkk1QNW3XAZAkiRXlgpCdfmTWba695PT28JsW13kfCGm1vLbHlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798899468;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=VRPC9Sr6fahiqyicGa1/2JHSIA2IXAlpV+zIqUQJbIQ=;
-	b=chxZO9jqTf1DebU9SdXyvHT5oXXLk6SFR146+D/avGRb4oqxVCURd5w0BqTgSz3jvzmO
-	 2FdkzocJNkyGeD0EzlcmxXd56Kmf2CYBPCHK+OzHIgwcgY8rhQQIh5nyHAQNEljoI5DAJ
-	 n9yYi57DyGGExLTd084hPfhD889pf5aeBbcVOLuUjzCix8cQAk8R0aCPuZ4dFzHPxVmv1
-	 x67bv7luvq/P8BP9+ePNOuYSEWmUuMaG2IB1jrUAGB2TVbjS29cw1eNiIUNiFXiZGeH2W
-	 CBkOWVogJODsSAOQebnhmvgPF/kMhU0hfrBYeufuQiBOCiOGI7q0RA3/P7PktKQkGng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798899829;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=rzFhKjO77dEfcVu9jdpiJsrlyLbjBSPgK/BvXE/8xGE=;
+	b=bPQbOCaF53mko1j+RA6/YAiWdRyaJecD5bx4rvAg2xKIeoDYi24autj1zc+t1vOo7fm8
+	 pZe1eW6kn5Uwf58AEALTZgJKEPfw/zPVnuXV35agxdvy5vWFeI+LkRTDg1pm4iQRKrNra
+	 YoKNqzPiSu/4p9T4ltHQOaHaUGiNWh2rI/+kokV4Ij5T/g5VLzNjtlhxoUg9dxnEx0puL
+	 pURF0oXZjon3LTWKcYXbYf4VKZLBvcAiGsWMqeos14nJOenU8NAwzembeHWJlyNTLtUty
+	 PiB582iwge2tnwbaiIMRrUUcZq8AtRfdiLaExG5dbaiT0zlteXqmb5qi1EueE3cR4Iw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Z/5bz9A9";
-	arc=none smtp.remote-ip=74.125.227.134
-Received: from mail-pj2-f6.google.com (mail-pj2-f6.google.com [74.125.227.134])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=J1h2Maoq;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hbCVcOO7;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6222606A683
-	for <stable@vger.kernel.org>; Sat,  2 Jan 2027 14:17:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6222606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 727EF606A683
+	for <stable@vger.kernel.org>; Sat,  2 Jan 2027 14:23:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 727EF606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z/5bz9A9
-Received: by mail-pj2-f6.google.com with SMTP id 98e67ed59e1d1-3bca6f0fc00so2087520a91.0
-        for <stable@vger.kernel.org>; Sat, 02 Jan 2027 06:17:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=J1h2Maoq;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hbCVcOO7
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 702BbvGs3593221
+	for <stable@vger.kernel.org>; Sat, 2 Jan 2027 14:23:48 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=rzFhKjO77dEfcVu9jdpiJs
+	rlyLbjBSPgK/BvXE/8xGE=; b=J1h2Maoqho9bvdwF8vPLENVoYsROR7LPbJANoV
+	EB2MXusHCR/MJZtg2A+HQzjfkKjZg6abLo/nElEttwUpkm5YR+6gvXEZCf667dsu
+	nogEECYBgBUAyZ7C5BE7paiGj4kGIZX/tQRAXHAA57Q4vTXotiSl0Pc2ORUo0pDV
+	wGYKqtQAuMaRz96t5Dr10Iop1tI3sq6fEop0JcmSHVBYNYmMQ45fO0ZvmMVODgM0
+	klVJ9uzImYW+m06Rrsl+MCrESqMxh7fsGXnWKvs6c3vEbBalfIRInfsW1yHe2OBu
+	T1lL9Z2ioBff/hGDq+Y2QrnCmYt81i3pyjq7TLodJVipkZ8g==
+Received: from mail-qv1-f71.google.com (mail-qv1-f71.google.com [209.85.219.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jxsau8x2w-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <stable@vger.kernel.org>; Sat, 02 Jan 2027 14:23:48 +0000 (GMT)
+Received: by mail-qv1-f71.google.com with SMTP id 6a1803df08f44-91256a7b7b3so112516656d6.2
+        for <stable@vger.kernel.org>; Sat, 02 Jan 2027 06:23:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798899467; x=1799504267; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VRPC9Sr6fahiqyicGa1/2JHSIA2IXAlpV+zIqUQJbIQ=;
-        b=Z/5bz9A9LJuIZsv2BY67l0ucKao6EncUpAuBc8dI45Iil0kdWOmyQ7jZR6rah2xaQ4
-         6OLvYQZdguX6/8PIbJ6+66gVuc1QgG0xg6iCNzHGotTJSBprAOhF7r4I9iJcAW4hpqBI
-         aAcOTB+v1kT6EGphsrxrP4x1OMdWE9++8+ImXgVxTfdWQsnSRnwt93zF/J+ewebOdr7r
-         TH4NZKzCLePF1Hwn34TBoVX99A2YfXAoYSWWzDWwwSrhdSay2C3CU2s7vc7RqGhV2/3G
-         A5M/qOpD65VtNzU9e3hjhdjZQy5x46tha3aSNW38o4zsfHTx5c/PyvftpIwWS/rgJ0W/
-         2xNQ==
+        d=oss.qualcomm.com; s=google; t=1798899827; x=1799504627; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=rzFhKjO77dEfcVu9jdpiJsrlyLbjBSPgK/BvXE/8xGE=;
+        b=hbCVcOO7kQ8eFilm9t6bLYOLxKxOwA6UGEEsLR0+j6g19RAmjkt76R6EYNz2EbIy8a
+         jLWz9zEtr0wVF96aLnNCDKrH+vaV+QuARkZIG20XXU8WZE2ir6fBfUL23i2nXugyYVWL
+         kiaezdPpdCo4jQloh6oxSJDL0g/f/Zkuo7DBzVdhpVv4f0CfdSmhUeobV0tgyClAGs/T
+         idZYN599CoPEebOatjcyVEYQJkaxUu+m4xJPGFsv+xFHj+Lzn2EnrWtW0LVPGQUOfkeH
+         8Twwvgi4xxWgfW3u8NHCabZMhcgmXL5rTLnGBSWGsoFKAYnkwS8OG/pRAwFypGrxIJqd
+         vSGg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798899467; x=1799504267;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=VRPC9Sr6fahiqyicGa1/2JHSIA2IXAlpV+zIqUQJbIQ=;
-        b=fuyjYHWmHeYMLGWg9bjib/JSfbth5KcqnicUNelwuTQtFqRiAWNHuV2DvD+LTG7NjJ
-         JWfEUxL/jI+nIe40jkDEXqWJmUj2d5TntWmggVw0TLw8XIMfUsmSY2lnMW75yf3FjT/2
-         Xxx4qzIdimf7wpcyPqDG7SgIJ52B5ToYH2/Y5MU/mWLKEuD2TgU2895oykztXYy0hPZa
-         FX1YM/F+EAddhBgsFrZPvalMHtKHx/xSiQfoW8LWdvEUt/D/TsbRTM94qtZSIsunomTK
-         hG0Be8ZFwpdiP04E8EvnpZo1zXm4tQA6QZEKeA931raXw/fPfmC7zWs63AOzulBa8g0A
-         bJQw==
-X-Forwarded-Encrypted: i=1; AL+hErHsgxN7ZN4Vi9DKCfRF1XflCVuVwBn1GOLOQ+YF+Ts9skKDep2iUnG3S3WGyuOyaXAOf/AEddE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEDRRX0ZcYBNfj8qlBP2+yj1Uzt1pXrZKuPGPME6YlGCnr2sMV1
-	XiZxO5PoAVLRPCwaQ6mc8Rl5U8lMw8O1C+0xJ1WQ3603PFCod0LBendI
-X-Gm-Gg: AZFdTZcXv6iy64dhgdlsjMxpwSWBwfS0rZtuHzMHsOMWHso1Wsltk76u5MaaN4zlYKs
-	anYkpTFdJ4n7UY96b20e+uww/FXvbMQGRGiYe/01iA87gSPqGqoOpqFyTF7RPH836Ljs0M2TdBe
-	q1jpvfPfj2URaLXjXll8XshhtUoLZ5cbnxGCcalBgCOmxJ2bng/gyLwI4EUkaEYltBy89TaLjTK
-	SdOnVIkLUzXxa5i0/O+MYGr4zoccYPIihJUnQNbwwQrnLg24ah/+7eJ8PrPybf0nXx8mOvYZM9y
-	8lpJH2DpJ4eU+GgBSjMRlzBWYMAEAbTXbeBr3rh9a2f8b0NbTbN3AnCm6iPqmNlNw+Ac6duRKxM
-	jmbsGv2nUx+c22edL6V425rKAHYlvIYIxNJYi7iZj2rlv2PJ9FYC9kBtWzAMuf5MpwxcEkykzzf
-	ff3RUGh1I1yaJnMuyiakl3PJ6rDPpAE/d9tZkCA6zOKuzztK4CPA8QzSvdbIbEkio3fexsXesSu
-	fNFPZPzuEZZK0CisyZ+9QG55nC738BIZTuUaNv0vOqvCQVBkbov1YE9FE1TvpsEDdlRkp7LALpE
-	eNohs3SeyT+F1QTgDeSPL00nIAKfAC+IAbawbZ7s0Xtb9aAg1PQ0D5s/NWk=
-X-Received: by 2002:a17:90b:3852:b0:3be:dbbc:b703 with SMTP id 98e67ed59e1d1-3bedbbcb929mr1890566a91.28.1798899466964;
-        Sat, 02 Jan 2027 06:17:46 -0800 (PST)
-Received: from amax.cluster.local ([115.233.223.43])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bd31278cb5sm4324618a91.4.2027.01.02.06.17.43
+        d=1e100.net; s=20260707; t=1798899827; x=1799504627;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=rzFhKjO77dEfcVu9jdpiJsrlyLbjBSPgK/BvXE/8xGE=;
+        b=e1cm+o32BERq2QmOsJ3Es+ePKD1RWENW+9332Tnvtpgd04yj+LrbfA81wuU9wYrSHT
+         XO4mVxG2Q8cQnahI3X14qA8zrGWgqWcxc/SS3NKeBP2ImkjPf2nVTw+U/bc5dq3R9Pj5
+         gNzbmS0ipxATZSt9Lz/nxZYPSoaC9nIBrldfm4iTXAGgQz5REWmT8voYMMrDE0pYGgSv
+         8aG3oy1K8LHZgXnyc5rrq9IoLPLPo6hXoxGSqzQ7zn8gYoh0icKGuKQDRi4eaqTFTqrW
+         iQz86Y/ZoJPi3i+g44UKtcsNhLCz74CQSuOWtQaJ3RqQ/zA50kees5FmtYnGmH2jsyyV
+         41VQ==
+X-Forwarded-Encrypted: i=1; AL+hErGnVs5h4cmv1eyjjmYYKnqQVnkKApejtdGvZUNWJtudGbQVPuKhAt8ZUtdxc6NHX7qQt46YUZI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGT0BI+10al61NG7xfclJzXXnJDpnFBkwLFJAUq618/9vKcQPMy
+	XIgBas33VKOfcvTiMskilM83zj7DfRX3DlHJiBuhUG+LwZabGDmyaDqmMEX0GYeVXcfKwaxLEV9
+	8LH7SrZHEX4UKtbFp9UmJ7xrUpbnaS/AHkWWZZu7Tou8ci+xC4Yce3kzA6H0=
+X-Gm-Gg: AZFdTZe9uWHhhm/T8e/o4ahMm+XLAfPvdnMJqVFTZKsV7DLGCqDbGeAMyiJ9kl3IuDK
+	aaE/cfyF994uolzxpYIRFnRFuwOcIsl4QPwKGoAjc2KwqarY18DFwu4LLfpaZCURRieHU9qPPOG
+	l7E4UPzmMw3M8EshW4UEtuhuHIG1j4bplCtM40yuDeNvlCfqBk54T+swknw0PbZVW81bDAGRV1A
+	dgrWT/p2uAYBwxrdWFpLqqcTxG/b3Xbc+xImh8WuAtLw07XkKQQQOoBcVCd5aY8qZxpAX9mswK2
+	NdQxGn1BZ3t5DM+zMUVJoseJbXXDDUdafeJv2x1PzEqdK4JOsjpraT0y9D/z3kv4iX0jSexMS8o
+	CF3281wraDh+FW+fxd27DO6/3ci5LGCvtNlQVtkBkq3x3P3aMrleXuAYk1gqKbudHKKeUEbdCHL
+	TiZIwynvpPwXWuPRBlQj5qm0wvv+75yMpqYmRL4MAuTNRTXTmdwd+nrrc5A3zkesBRBMmbftpA
+X-Received: by 2002:ad4:5e88:0:b0:923:d42d:b778 with SMTP id 6a1803df08f44-9249fcd943bmr612180436d6.35.1798899826707;
+        Sat, 02 Jan 2027 06:23:46 -0800 (PST)
+X-Received: by 2002:ad4:5e88:0:b0:923:d42d:b778 with SMTP id 6a1803df08f44-9249fcd943bmr612180026d6.35.1798899826214;
+        Sat, 02 Jan 2027 06:23:46 -0800 (PST)
+Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c5d9c2bfbcsm4548065e87.73.2027.01.02.06.23.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 02 Jan 2027 06:17:46 -0800 (PST)
-From: l1za0.sec@gmail.com
-To: hch@lst.de
-Cc: sagi@grimberg.me,
-	kch@nvidia.com,
-	kbusch@kernel.org,
-	security@auditcode.ai,
-	linux-nvme@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Haocheng Yu <l1za0.sec@gmail.com>,
-	Yihe Zhang <l1zao@zju.edu.cn>,
-	stable@vger.kernel.org
-Subject: [PATCH] nvmet-tcp: advertise the command transfer limit as MDTS
-Date: Sat,  2 Jan 2027 22:17:39 +0800
-Message-Id: <20270102141739.4180675-1-l1za0.sec@gmail.com>
-X-Mailer: git-send-email 2.30.2
+        Sat, 02 Jan 2027 06:23:44 -0800 (PST)
+From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Date: Sat, 02 Jan 2027 16:23:38 +0200
+Subject: [PATCH] slimbus: qcom-ngd-ctrl: don't miss the QMI service
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -101,280 +114,121 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20270102-slimbus-ngd-qmi-wait-v1-1-6e22c381e8e8@oss.qualcomm.com>
+X-B4-Tracking: v=1; b=H4sIAGkIOWsC/yXMTQqDMBBA4avIrB1ItEboVcSFiaMdqVEz/hTEu
+ ze1y2/x3glCgUngmZwQaGfhyUfoNAH3anxPyG00ZCorlVYa5c2j3QR93+IyMh4Nr9gV5mGdUY5
+ yAzGdA3X8ubdV/bdsdiC3/l5wXV/8uy7PeAAAAA==
+X-Change-ID: 20270101-slimbus-ngd-qmi-wait-f564bc60ce36
+To: Srinivas Kandagatla <srini@kernel.org>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-sound@vger.kernel.org,
+        stable@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2259;
+ i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
+ bh=LgD90mhXLDgoPMYPNWoCrd84r27Ld6HKMRCSoyT3p78=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrOQhtxgXbN/a8IdBZMioj/wiefLtv6lOkp+tlb
+ kpqe/Zvv5eJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazkIbQAKCRCLPIo+Aiko
+ 1ewTB/0QngZ+LJ8gosVsemn7cpxJgB1VS8xkfjBqC8wxJYVQ9WrkUiS3kXG1n7k57WFiI349J6X
+ ++fplJ/3YTLWOjgEWu3X6YAYhM97SE6wW8ptt4U2tzzUZyOtqh3QH+UVknjq907IqWpSOLoi/PE
+ U06VMKjGDD1HBKLTowcc8wujg9s759823t708ydYnlBhKLzOjr2vV1cy7jtTpyxBZcJuJfT8/Bn
+ BfUNv0zxaWP79C72/ds0pXC8eJR4zWsKxejmib9WcApUSwnMcZAD/k+YTHiX/02NoPeHnoxq1d2
+ c3tpZdLxDEo0sc+W4I991Sxk/7QzN1ae98lH3oiWu5YJhHqz
+X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
+ fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
+X-Proofpoint-GUID: wsPYAkYWKXBDtNNeDfZLBgUtKGJWDQtR
+X-Proofpoint-ORIG-GUID: wsPYAkYWKXBDtNNeDfZLBgUtKGJWDQtR
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjcwMTAyMDA1NyBTYWx0ZWRfX9koWT5HiaRt8
+ SKxEeq4i5nvsv272RLAgzgcoqjquQoXu271HUwj2orl3U/PCAW9KJOKL8/qN+Nseizxaqvg0ru5
+ neKWKDFxGcREdW7bopuCclp6vMhpArq85Pj17ioYamJJcxGIJobDNzbikhUTnMKqYjlkJ3PvviI
+ IdjRBClfIQu+lNywDzQj0fQoDFEy/71F10tpeg9rWXQ7c5Ib2dC1h493/St7fgBVaQ2rsA33Q96
+ Qr4T1iOZYYumizY/nLO5QqHmC4NzL0MxP6cxJ3vWVZwUB1pbUvOjeEvo67pB015KHlgt1zQ66fw
+ 8UfZNkqkC9DJfnvYii8O+RWLlea6oEiTrZSW83VuL/w/11zNFXqc7vIuf8dEBvD6ACo/9uOExrE
+ ivmGaomtcRMdRxXWejk5mwdOxi9h+TyEnZDORWll+PYkd9lZCa50Hc8zm02K37PU1m3dIGbFYlS
+ e0NNgOZmPq4QDW6O8tw==
+X-Proofpoint-Spam-Info: AW1haW4tMjcwMTAyMDA1NyBTYWx0ZWRfX83/sGrg7bE/n
+ W99XA7doTJfnp/ei3+sK0ILtX0JgyWPkBjYNubqYGRi/CCQ/a8RJxkU54P1tMfT2zZPrlhlHMlk
+ r8efZnl+jw31SwMNIQUFWSew/tsufaA=
+X-Authority-Analysis: v=2.4 cv=cq0OAF4i c=1 sm=1 tr=0 ts=6b390874 cx=c_pps
+ a=UgVkIMxJMSkC9lv97toC5g==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=YY_-XKmoFe4A:10 a=s4-Qcg_JpJYA:10 a=6gVrcd9FczAA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=l34j8fD4MSSAwuITbyMA:9 a=QEXdDO2ut3YA:10
+ a=1HOtulTD9v-eNWfpl4qZ:22 a=NWVoK91CQySWRX1oVYDe:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2027-01-02_02,2026-12-30_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 phishscore=0 clxscore=1015 malwarescore=0
+ lowpriorityscore=0 spamscore=0 impostorscore=0 bulkscore=0 adultscore=0
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2701020057
 
-From: Haocheng Yu <l1za0.sec@gmail.com>
+The DragonBoard 820c often boots without a sound card, as the WCD9335 codec
+on the SLIMbus isn't found:
 
-The allocation bound rejects commands larger than 4 MiB, but TCP still
-advertises no transport MDTS limit. Report the enforced limit so hosts
-split large I/O before submission. Correct the stale PDU size comment.
+  qcom,slim-ngd-ctrl 91c0000.slim-ngd: QMI wait timeout
+  platform sound: deferred probe pending: msm-snd-apq8096: SLIM Playback: codec dai not found
 
-Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
-Fixes: 4a3f00262a04 ("nvmet-tcp: bound SGL data length before allocating command buffers")
+The controller is enabled after a notification that the ADSP is up, if its
+QMI service appears within a second. If the service needs longer, or if the
+driver probes when the ADSP is running already, the controller stays
+disabled. Newer firmware also sends a PDR notification, which hides the
+problem.
+
+Enable the controller when the QMI service appears, unless it's enabled
+already.
+
+Fixes: a899d324863a ("slimbus: qcom-ngd-ctrl: add Sub System Restart support")
 Cc: stable@vger.kernel.org
-Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
+Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
-Validated on Linux 7.4.0-rc7 at commit 
-9e74372f2d5d53703018ea93805f0f3315399193 in a QEMU 10.0.3 TCG x86_64 
-guest (q35, 1 GiB RAM, two vCPUs, no disk, network device, or host 
-share). NVME_CORE, NVME_FABRICS, NVME_TCP, NVME_TARGET and 
-NVME_TARGET_TCP are modules; BLK_DEV_RAM with a 64 MiB guest ramdisk is 
-enabled; SMP, MODVERSIONS and KALLSYMS_ALL are enabled. The patch only 
-modifies nvmet-tcp.ko; the vmlinux and bzImage remain identical before 
-and after the patch.
+ drivers/slimbus/qcom-ngd-ctrl.c | 14 +++++---------
+ 1 file changed, 5 insertions(+), 9 deletions(-)
 
-The reproducer uses the guest's NVMe/TCP host and target over loopback. 
-The target exports an nvmet namespace backed by /dev/ram0; the host 
-connects over TCP and creates /dev/nvme0n1. The C probe first performs 
-a 4 MiB aligned O_DIRECT write and read and verifies the pattern, then 
-requests max_sectors_kb=8192 and performs the same 8 MiB operations.
-
-Before the patch, the target reported no transport MDTS limit: the host 
-showed max_hw_sectors_kb=2147483647 and max_sectors_kb=4096. The 4 MiB 
-controls succeeded and matched. Raising max_sectors_kb to 8192 was 
-accepted, after which the 8 MiB write and read both failed with EIO. 
-The target logged "failed to map data", and the host reported the 
-16384-block write and read with DNR status sc=0xf. This occurred in 5 
-of 5 fresh boots (LARGE_IO_REJECTED).
-
-With the patch, the host observed max_hw_sectors_kb=4096, derived from 
-the advertised MDTS value 10. After requesting max_sectors_kb=8192, the 
-effective max_sectors_kb remained 4096. The same 8 MiB O_DIRECT write 
-and read both returned 8388608, and the written byte pattern verified 
-in full, with no target map failures or I/O errors. This occurred in 
-10/10 fresh boots with the original candidate build and 10/10 fresh 
-boots with the kernel modules rebuilt from this exact email.
-
- drivers/nvme/target/tcp.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/nvme/target/tcp.c b/drivers/nvme/target/tcp.c
---- a/drivers/nvme/target/tcp.c
-+++ b/drivers/nvme/target/tcp.c
-@@ -24,7 +24,7 @@
- #include "nvmet.h"
+diff --git a/drivers/slimbus/qcom-ngd-ctrl.c b/drivers/slimbus/qcom-ngd-ctrl.c
+index 9edeeec146b9..d5318bbea629 100644
+--- a/drivers/slimbus/qcom-ngd-ctrl.c
++++ b/drivers/slimbus/qcom-ngd-ctrl.c
+@@ -1459,7 +1459,8 @@ static int qcom_slim_ngd_qmi_new_server(struct qmi_handle *hdl,
+ 	qmi->svc_info.sq_node = service->node;
+ 	qmi->svc_info.sq_port = service->port;
  
- #define NVMET_TCP_DEF_INLINE_DATA_SIZE	(4 * PAGE_SIZE)
--#define NVMET_TCP_MAXH2CDATA		0x400000 /* 16M arbitrary limit */
-+#define NVMET_TCP_MAXH2CDATA		0x400000 /* 4 MiB */
- #define NVMET_TCP_BACKLOG 128
+-	complete(&ctrl->qmi_up);
++	complete_all(&ctrl->qmi_up);
++	schedule_work(&ctrl->ngd_up_work);
  
- static int param_store_val(const char *str, int *val, int min, int max)
-@@ -2306,10 +2306,17 @@
- 			(struct sockaddr *)&queue->sockaddr_peer);
+ 	return 0;
+ }
+@@ -1539,15 +1540,10 @@ static void qcom_slim_ngd_up_worker(struct work_struct *work)
+ 
+ 	ctrl = container_of(work, struct qcom_slim_ngd_ctrl, ngd_up_work);
+ 
+-	/* Make sure qmi service is up before continuing */
+-	if (!wait_for_completion_interruptible_timeout(&ctrl->qmi_up,
+-						       msecs_to_jiffies(MSEC_PER_SEC))) {
+-		dev_err(ctrl->dev, "QMI wait timeout\n");
+-		return;
+-	}
+-
+ 	mutex_lock(&ctrl->ssr_lock);
+-	qcom_slim_ngd_enable(ctrl, true);
++	/* Scheduled again once the QMI service is up */
++	if (completion_done(&ctrl->qmi_up) && !ctrl->qmi.handle)
++		qcom_slim_ngd_enable(ctrl, true);
+ 	mutex_unlock(&ctrl->ssr_lock);
  }
  
-+static u8 nvmet_tcp_get_mdts(const struct nvmet_ctrl *ctrl)
-+{
-+	/* MDTS is expressed in units of the minimum 4 KiB page size. */
-+	return ilog2(NVMET_TCP_MAXH2CDATA) - 12;
-+}
-+
- static const struct nvmet_fabrics_ops nvmet_tcp_ops = {
- 	.owner			= THIS_MODULE,
- 	.type			= NVMF_TRTYPE_TCP,
- 	.msdbd			= 1,
-+	.get_mdts		= nvmet_tcp_get_mdts,
- 	.add_port		= nvmet_tcp_add_port,
- 	.remove_port		= nvmet_tcp_remove_port,
- 	.queue_response		= nvmet_tcp_queue_response,
 
-base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
--- 
-2.43.0
+---
+base-commit: 7fb701e686ca2395cb196a473617499557d0e56c
+change-id: 20270101-slimbus-ngd-qmi-wait-f564bc60ce36
 
+Best regards,
+--  
+With best wishes
+Dmitry
 
-===== io_probe.c =====
-
-#define _GNU_SOURCE
-#include <errno.h>
-#include <fcntl.h>
-#include <linux/fs.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <sys/ioctl.h>
-#include <sys/stat.h>
-#include <sys/sysmacros.h>
-#include <sys/types.h>
-#include <unistd.h>
-
-#define KIB 1024UL
-#define MIB (1024UL * 1024UL)
-#define LARGE_BYTES (8 * MIB)
-#define SMALL_BYTES (4 * MIB)
-#define PAGE_ALIGN 4096UL
-
-static void read_trimmed(const char *path, char *out, size_t cap)
-{
-	int fd = open(path, O_RDONLY | O_CLOEXEC);
-	ssize_t n;
-	size_t end;
-
-	if (fd < 0) {
-		snprintf(out, cap, "<errno %d>", errno);
-		return;
-	}
-	n = read(fd, out, cap ? cap - 1 : 0);
-	if (n < 0) {
-		snprintf(out, cap, "<errno %d>", errno);
-		close(fd);
-		return;
-	}
-	out[n] = '\0';
-	end = strlen(out);
-	while (end && (out[end - 1] == '\n' || out[end - 1] == ' '))
-		out[--end] = '\0';
-	close(fd);
-}
-
-static int write_knob(const char *path, const char *value)
-{
-	int fd = open(path, O_WRONLY | O_CLOEXEC);
-	ssize_t n;
-	int e = 0;
-
-	if (fd < 0) {
-		e = errno;
-		printf("SET_MAX_SECTORS_KB requested=%s rc=-1 errno=%d(%s)\n",
-		       value, e, strerror(e));
-		return -e;
-	}
-	n = write(fd, value, strlen(value));
-	if (n < 0) {
-		e = errno;
-		close(fd);
-		printf("SET_MAX_SECTORS_KB requested=%s rc=-1 errno=%d(%s)\n",
-		       value, e, strerror(e));
-		return -e;
-	}
-	close(fd);
-	printf("SET_MAX_SECTORS_KB requested=%s rc=%zd\n", value, n);
-	return 0;
-}
-
-static void dump_limits(const char *phase)
-{
-	char hw[80], cur[80], lbs[80], mps[80];
-
-	read_trimmed("/sys/class/block/nvme0n1/queue/max_hw_sectors_kb", hw, sizeof(hw));
-	read_trimmed("/sys/class/block/nvme0n1/queue/max_sectors_kb", cur, sizeof(cur));
-	read_trimmed("/sys/class/block/nvme0n1/queue/logical_block_size", lbs, sizeof(lbs));
-	read_trimmed("/sys/class/block/nvme0n1/queue/max_segment_size", mps, sizeof(mps));
-	printf("QUEUE phase=%s max_hw_sectors_kb=%s max_sectors_kb=%s logical_block_size=%s max_segment_size=%s\n",
-	       phase, hw, cur, lbs, mps);
-}
-
-static uint32_t pattern_byte(size_t pos)
-{
-	return (uint32_t)((pos * 37U + (pos >> 12) * 13U + 0x5aU) & 0xffU);
-}
-
-static void fill_pattern(unsigned char *buf, size_t len)
-{
-	size_t i;
-
-	for (i = 0; i < len; i++)
-		buf[i] = (unsigned char)pattern_byte(i);
-}
-
-static int check_pattern(const unsigned char *buf, size_t len, size_t *bad)
-{
-	size_t i;
-
-	*bad = 0;
-	for (i = 0; i < len; i++) {
-		if (buf[i] != (unsigned char)pattern_byte(i)) {
-			if ((*bad)++ == 0)
-				printf("PATTERN_FIRST_MISMATCH offset=%zu got=0x%02x expected=0x%02x\n",
-				       i, buf[i], (unsigned char)pattern_byte(i));
-		}
-	}
-	return *bad == 0 ? 0 : -1;
-}
-
-static ssize_t do_pwrite(int fd, void *buf, size_t len)
-{
-	ssize_t n;
-
-	errno = 0;
-	n = pwrite(fd, buf, len, 0);
-	printf("DIRECT_WRITE bytes=%zu rc=%zd errno=%d(%s)\n", len, n, n < 0 ? errno : 0,
-	       n < 0 ? strerror(errno) : "ok");
-	return n;
-}
-
-static ssize_t do_pread(int fd, void *buf, size_t len)
-{
-	ssize_t n;
-
-	memset(buf, 0, len);
-	errno = 0;
-	n = pread(fd, buf, len, 0);
-	printf("DIRECT_READ bytes=%zu rc=%zd errno=%d(%s)\n", len, n, n < 0 ? errno : 0,
-	       n < 0 ? strerror(errno) : "ok");
-	return n;
-}
-
-int main(int argc, char **argv)
-{
-	const char *path = argc > 1 ? argv[1] : "/dev/nvme0n1";
-	unsigned char *wbuf = NULL, *rbuf = NULL;
-	unsigned long long capacity = 0;
-	ssize_t wr, rd;
-	size_t bad = 0;
-	int fd, rc;
-
-	printf("NVMETTCP_IO_BEGIN path=%s\n", path);
-	dump_limits("initial");
-	fd = open(path, O_RDWR | O_DIRECT | O_CLOEXEC);
-	if (fd < 0) {
-		printf("NVMETTCP_IO_FAIL stage=open errno=%d(%s)\n", errno, strerror(errno));
-		return 10;
-	}
-	if (ioctl(fd, BLKGETSIZE64, &capacity) == 0)
-		printf("CAPACITY_BYTES=%llu\n", capacity);
-	else
-		printf("CAPACITY_BYTES=<errno %d>\n", errno);
-	if (posix_memalign((void **)&wbuf, PAGE_ALIGN, LARGE_BYTES) ||
-	    posix_memalign((void **)&rbuf, PAGE_ALIGN, LARGE_BYTES)) {
-		printf("NVMETTCP_IO_FAIL stage=alloc\n");
-		return 11;
-	}
-	fill_pattern(wbuf, LARGE_BYTES);
-
-	/* Control: at or below the allocation ceiling, both reads and writes. */
-	wr = do_pwrite(fd, wbuf, SMALL_BYTES);
-	rd = do_pread(fd, rbuf, SMALL_BYTES);
-	rc = rd == SMALL_BYTES ? check_pattern(rbuf, SMALL_BYTES, &bad) : -1;
-	printf("CONTROL_4M write_ok=%d read_ok=%d data_ok=%d bad_bytes=%zu\n",
-	       wr == SMALL_BYTES, rd == SMALL_BYTES, rc == 0, bad);
-
-	/* Let a host that trusts MDTS=0 submit a request larger than 4 MiB.
-	 * On a host bounded by MDTS this write is expected to be rejected and
-	 * the existing max_sectors_kb remains clamped to max_hw_sectors_kb. */
-	write_knob("/sys/class/block/nvme0n1/queue/max_sectors_kb", "8192\n");
-	usleep(100000);
-	dump_limits("after_request_8192");
-
-	wr = do_pwrite(fd, wbuf, LARGE_BYTES);
-	rd = do_pread(fd, rbuf, LARGE_BYTES);
-	if (rd == LARGE_BYTES) {
-		rc = check_pattern(rbuf, LARGE_BYTES, &bad);
-		printf("LARGE_8M_WRITE_OK=%d LARGE_8M_READ_OK=%d DATA_MATCH=%d bad_bytes=%zu\n",
-		       wr == LARGE_BYTES, rd == LARGE_BYTES, rc == 0, bad);
-	} else {
-		printf("LARGE_8M_WRITE_OK=%d LARGE_8M_READ_OK=0 DATA_MATCH=0\n",
-		       wr == LARGE_BYTES);
-	}
-	if (wr == LARGE_BYTES && rd == LARGE_BYTES && bad == 0)
-		printf("NVMETTCP_IO_RESULT=LARGE_IO_SPLIT_AND_VERIFIED\n");
-	else if (wr < 0 && rd < 0)
-		printf("NVMETTCP_IO_RESULT=LARGE_IO_REJECTED\n");
-	else
-		printf("NVMETTCP_IO_RESULT=UNEXPECTED write_rc=%zd read_rc=%zd bad=%zu\n",
-		       wr, rd, bad);
-	close(fd);
-	return 0;
-}
