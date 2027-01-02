@@ -1,62 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798879293;
-	b=Vyxcmmi9SRIjHFftypLuK+HQSvzU8D7YNy9Inx4caVwTnLBOyDZZ8lIMJ0SxIT7JukdV
-	 nNB3I2jeHT8ZsOqqlPRWs5G6fdmUvg5uPsMe23GbPWfdGH96auRxI0JC2HuDDBct1Wakh
-	 eb+tMIdcMSjj44MqwAw4fIH5xgq76rk5G4e+SlOxL9rKUrmJ2NK4IEGEd2ZmPrQIV7lg1
-	 5XqAHwnoVGtZ5dOTpLurvuLVv9XjMRZWoQy24svj03n+er6L2ufhHmJCTjg/Ilfzg1tUJ
-	 xcSfbU1k/L3Z9EQD2atuAWFs+HlH35l1QoOdmxWYKe3hFbRUcuamOBH+o0oF2AOsHIA==
+	t=1798879555;
+	b=Wtxjlrin8DRF0eAmNowHigQojyYxkvI1mTVYB0sNh16LHCtDQ77um+P+HzUFiHQasYWs
+	 v7+K9PCPr0DPcTG+5Ev1sbDDllWTSojZI5nNw0wszuLM7cjIqpaPVl4GjKHtGcnvh7vi3
+	 To5Rh/0GNXm0wIgQiUoSP3bJ+xT2QZMbYNCrkcqgDmmUXJlpbzpHlSYaQedXETbglPEPu
+	 jC5MIjA4tHZ/aZC2fv70WcEtB9mMd8e5+8YlvvFMSBOzUtSbTckiTkpHrHdFoZNdEHWVj
+	 ETYMDDpRz0sdULVhkRhMxgk1GgCgeW+LEQEXBmqzZC+d2rbV96zt1avBUyEq21V0DOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798879293;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798879555;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=Wlc4i2ivabdrlZhybLgsd5/+B5LX1Zq1a1BDXQ0E13Y=;
-	b=3KBDKvKN/4S6MMxjo04eb4ov7WqY4O8ldWb4wk1UAZf3yIQKEo+Ky7MuW+AKz93HXHjW
-	 sHeJUwjnBqFv4DqmTGkUtglAQigeaLY+HMj+MAHOzud+NZm/2MVO6KgBW4QY2PSL4HDPi
-	 lKEmgSJhNzCG+e9cKlLywBooT0o11TEQi8Tw6GPVvst0tzdOzxszOcPiT7jvzcrMUQzBJ
-	 lyCDTUAP1gGzsD0XF5E9tTinbASRFEwPoayHp+0mlQszvRlNhAbnCxNovpGQIO+nVJNKM
-	 ZhnRltsJfERAKjp6c3/mzm3t+tZZApdQonl0/t4zlqzHtBLBQQtmO5GpMW6gj8bdEfg==
+	bh=ThywWxBC6/7QsETAbNeOT66XKcB+AoaT82ovJCxT94E=;
+	b=vOBoAt0/qQ4jv6troaNyI9pD6NwH2VDCKRCP0e6w09vgh3eRxNGbvf88lpa9afzj+EwM
+	 aEUGt3Mz32x/1SLeJ6fXQQaj7eNzcwAG/cxf7QTQZQQGsz+NRQDCQQnSzAPTYkGo2gaQf
+	 r3iy5yNHOEnUQJqSBm8BfcDPKRIbsjbd5+4xo2W6IIR8YiodSMLl6ZnFdz9eUlkXrbfUC
+	 aI/s6dEDOVknoA5PgJ6VUcp1pQXpePdMjjEA3jEuFSuJZpQVgCP32D6selWYBnVUAoyeP
+	 5eDKvs9r5j/xyV9B/wSouyvbZuj6vEtEq6HyarAEtli9eJiaIqgLU7QufZ3esoFhU9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=EAoRhIK5;
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="V/3qmYz2";
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10964606A31F;
-	Sat,  2 Jan 2027 08:41:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10964606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9949B606A31F;
+	Sat,  2 Jan 2027 08:45:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9949B606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=EAoRhIK5
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=V/3qmYz2
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Wl
-	c4i2ivabdrlZhybLgsd5/+B5LX1Zq1a1BDXQ0E13Y=; b=EAoRhIK5yPUIUBgU+g
-	HmcR0PUSsU1uGKwmPLYp21MhvsL7/NYxUGcyks1bDbnoLC/AD5S2J78DaRRXcLX3
-	5mn8uVe7xc88MyIxh8RWdQVULgGJsWfQ/IiSf+HqhhxbSZCAvT/NUJ+KOztScnex
-	khw3MPMI5aZlHrSAzRwuYXZdE=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Th
+	ywWxBC6/7QsETAbNeOT66XKcB+AoaT82ovJCxT94E=; b=V/3qmYz22kuvu/fvXo
+	V7VUig7AFys1zv1bDseeXqcV+MVVl0krKTqAbZms5IMgMDoyNaKl94BbIrTHqokw
+	NIIk16iCTnX0qOd8VfFjmr83GeVISABFEcjrD7e0RxwYbi3we6CviC8YHH7IUQZo
+	o/WRQlY2MUxQja037RwaV0Vlo=
 Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD3HwgEuDhryDz2UA--.39075S2;
-	Sat, 02 Jan 2027 16:40:37 +0800 (CST)
+	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wC3vxgyuThrMaULSA--.32423S2;
+	Sat, 02 Jan 2027 16:45:39 +0800 (CST)
 From: Ziheng Wei <zihengw03@163.com>
-To: mripard@kernel.org,
-	dave.stevenson@raspberrypi.com,
-	mcanal@igalia.com,
-	kernel-list@raspberrypi.com,
-	maarten.lankhorst@linux.intel.com,
-	tzimmermann@suse.de
-Cc: airlied@gmail.com,
-	simona@ffwll.ch,
-	dri-devel@lists.freedesktop.org,
+To: miriam.rachel.korenblit@intel.com,
+	gregory.greenman@intel.com
+Cc: linux-wireless@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] drm/vc4: Account for consumed uniforms_size during validation
-Date: Sat,  2 Jan 2027 16:40:36 +0800
-Message-ID: <20270102084036.3262178-1-zihengw03@163.com>
+Subject: [PATCH wireless] wifi: iwlwifi: mvm: free ptk_pn with kfree_rcu() on key error
+Date: Sat,  2 Jan 2027 16:45:37 +0800
+Message-ID: <20270102084537.3262854-1-zihengw03@163.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -68,52 +62,52 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3HwgEuDhryDz2UA--.39075S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7tF15ur13AFykJrW3CrWDtwb_yoW8ZrWkpr
-	Wqqr15trWfXFWxK34UZw4xJFy5uwn0q3WUGry5u347CrZIq3W0qF1DKa43ZrZrX3W3Kr4v
-	yw4DJFs7AryUt3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07URKZAUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7QUYaGs4uAVQZwAA3B
+X-CM-TRANSID:_____wC3vxgyuThrMaULSA--.32423S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Kw4fJF1UtFyrtr4rKw4DJwb_yoW8AFykpF
+	ZIka47tr1UGa1Ig348GF4fCa4DJayfKan3CFZF9wnxC3WYgas5Zr4akrW3GryY9rZ8J3ya
+	vFyqqFZxGFyDJFDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U9a9fUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7hNjs2s4uTNn2gAA3J
 
-In validate_gl_shader_rec(), each shader iteration verifies that
-validated_shader->uniforms_src_size fits within exec->uniforms_size
-and advances exec->uniforms_u, exec->uniforms_v, and
-exec->uniforms_p, but never decrements exec->uniforms_size.
+In __iwl_mvm_mac_set_key(), the SET_KEY path publishes ptk_pn into
+mvmsta->ptk_pn[keyidx] via rcu_assign_pointer() before sending the
+key command to firmware via iwl_mvm_sec_key_add() or
+iwl_mvm_set_sta_key().
 
-When a command list contains multiple shaders or shader records, each
-subsequent shader is validated against the full initial uniforms
-buffer size. A local user with DRM render node access can therefore
-cause out-of-bounds reads past exec->uniforms_u in the temporary
-kernel copy buffer and out-of-bounds writes past exec->uniforms_v in
-the exec BO, corrupting kernel or DMA memory.
+If installing the key in firmware fails, mvmsta->ptk_pn[keyidx] is
+cleared with RCU_INIT_POINTER(..., NULL) and ptk_pn is freed
+immediately with kfree(). Concurrent RX processing in
+iwl_mvm_rx_mpdu_mq() -> iwl_mvm_check_pn() dereferences
+mvmsta->ptk_pn[keyidx] under rcu_read_lock() for incoming frames
+carrying keyidx without holding mvm->mutex, which can cause a
+use-after-free.
 
-Decrement exec->uniforms_size by validated_shader->uniforms_src_size
-after validating each shader. Because validated_shader->uniforms_size
-never exceeds validated_shader->uniforms_src_size, the remaining
-destination capacity is always at least the remaining source capacity.
+Use kfree_rcu(ptk_pn, rcu_head) on the SET_KEY error path to match
+the DISABLE_KEY path.
 
 Found by LLM-assisted static analysis.
 Compile-tested with W=1 on x86_64; not tested on real hardware.
 
-Fixes: d5b1a78a772f ("drm/vc4: Add support for drawing 3D frames.")
+Fixes: d066a530af8e ("wifi: iwlwifi: mvm: fix ptk_pn memory leak")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ziheng Wei <zihengw03@163.com>
 ---
- drivers/gpu/drm/vc4/vc4_validate.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/net/wireless/intel/iwlwifi/mvm/mac80211.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/vc4/vc4_validate.c b/drivers/gpu/drm/vc4/vc4_validate.c
-index 565227657b43..3ac788912f46 100644
---- a/drivers/gpu/drm/vc4/vc4_validate.c
-+++ b/drivers/gpu/drm/vc4/vc4_validate.c
-@@ -903,6 +903,7 @@ validate_gl_shader_rec(struct drm_device *dev,
- 		exec->uniforms_u += validated_shader->uniforms_src_size;
- 		exec->uniforms_v += validated_shader->uniforms_size;
- 		exec->uniforms_p += validated_shader->uniforms_size;
-+		exec->uniforms_size -= validated_shader->uniforms_src_size;
- 	}
- 
- 	for (i = 0; i < nr_attributes; i++) {
+diff --git a/drivers/net/wireless/intel/iwlwifi/mvm/mac80211.c b/drivers/net/wireless/intel/iwlwifi/mvm/mac80211.c
+index daa05339e3fb..a8d34f275d63 100644
+--- a/drivers/net/wireless/intel/iwlwifi/mvm/mac80211.c
++++ b/drivers/net/wireless/intel/iwlwifi/mvm/mac80211.c
+@@ -4385,7 +4385,7 @@ static int __iwl_mvm_mac_set_key(struct ieee80211_hw *hw,
+ 			key->hw_key_idx = STA_KEY_IDX_INVALID;
+ 			if (ptk_pn) {
+ 				RCU_INIT_POINTER(mvmsta->ptk_pn[keyidx], NULL);
+-				kfree(ptk_pn);
++				kfree_rcu(ptk_pn, rcu_head);
+ 			}
+ 			/*
+ 			 * can't add key for RX, but we don't need it
 
 base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
 -- 
