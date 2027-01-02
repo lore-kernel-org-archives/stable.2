@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798870371;
-	b=KdD8Gn4zbXa97/jEsqgqx0h475CSmv8GUO+xqWVyZMJ1j+mMHhO5LyYKoaLTKlp0cxcP
-	 Cf/JXLlt/GBart3TZpVm18e5HZkDGTBppEfY9jIiH3zu7TqlhTSuaIhZH+/bPdNkXbFFp
-	 GM/11RNaGwIm+HCX8W0z4x9s+XFTtQuexxQIub6v1Cw6vKt15OCqivuNk2K5Vj+305cMO
-	 wDUQQs7XjTWdH/zSzmI+mSATMFyzOBW5OU1FbaEQwzRR2hOsKyz9NKWFGH+94eE4q5srx
-	 BxNFUNQgvxY/TjJjCBvmLSVHiFqqedv2I4f8xMLqa1bENmDYHIonCzycW0ojKhh8U+Q==
+	t=1798870375;
+	b=IADaXOyWVgAIUSStmsSHSiRh4CoD+vwF59lACzL981rRjmZq2zoPzJf61gIirGK8Gfjd
+	 qB1zcjOfpE4wmb11Ncz+4Uzs5QOZyisGvUHIGGqjuvemJ4bSQr86kZ/KJb8MMkT9TzMuQ
+	 EJ0IClU+QHUymORroWu2yOJPpIlBCtS0NgyWLe4DSKTzBy6rdeF2SxYQUoybNFpVGY1fu
+	 VHMofOHK00LIqhmKrNzAmF+cmo9ECGSwkiSYsV0H0OMCIQsvwTS0OOf7NhUfZt3lyi703
+	 L8WLbLTNmxmwiUQRK1MnLqQIk5uYD5xkthG1Iqos96DNOsg/7VlasNpWzPI9+rwAUgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798870371;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798870375;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=6+kQT8p/nsn2OWSZfYUCS7uTdOGFm9y8OdVNag3YQ64=;
-	b=VCaNqBtxKDRzQj4r/cqGI5/HiPZgY9z874p4nRVg3QsCyUD5MYXvSlhJIAodbK9ut9zj
-	 6RiixY/lXr4Cx5Z0cz/hHBnRgpVdEb3nVkvNU26evkxo5k328ISEiCLDEwLBUx+/ZrcnP
-	 ooHYm40He0fYLcjrlH8eHTlCuVyhess8aC2dJ8+o6pzRNFr/Fi98VFjoVwsVzNLZrbqc0
-	 kcaHytGbyL/5aX+N43JoyeweUiT8BTndjDHZ6X+IllTgSZX8VG884z2+cy7iEJnzT1uzX
-	 EHUKm7aUISLoe6d7CXOMqxE1CLO8lPk/Y+HNUwnuLZK33gdlgo9N5JidKaP42fg//Ag==
+	bh=hGaHKCrm0+tc5ooQUca0UafDoB0ok9UDedevzRcS/1U=;
+	b=MzBN2/SQqGF2B+puWHrQhXkAYbW2ZFrTAHrQ41UKbrqbHlIpuvQsgSL6AW2YRBPN6G9/
+	 gMJ4Lq8AsxOyUba3KoPPVBg+m62tsDUXJDS5IqRhfwAsZBImkyt1CyLyljmAojUbnRI9u
+	 iVAhv3oj6iU6qd9UJgZDTswUj8SZ5lynPJNiO7w0qiZms+ZQ1/mZsGlgO5S8cEwmAEdyL
+	 wbgm9VEZZb+PnRl0LwHQGbJ7kJkKNdAbCPqigzj28I76WxM3nrzNWkgY4+kDW15x2tCrW
+	 w9COWtppWpzeTIInscDKRzJuOmHdhSPUo5gB5UezxrTyciih2rS0yTRvbkrnO8nuv2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0k7W0T7c;
-	arc=none smtp.remote-ip=209.85.210.177
-Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UB3l0kRq;
+	arc=none smtp.remote-ip=209.85.210.179
+Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B85A606A31F
-	for <stable@vger.kernel.org>; Sat,  2 Jan 2027 06:12:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B85A606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23A77606A31F
+	for <stable@vger.kernel.org>; Sat,  2 Jan 2027 06:12:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23A77606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0k7W0T7c
-Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8f058e2520fso396448b3a.1
-        for <stable@vger.kernel.org>; Fri, 01 Jan 2027 22:12:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UB3l0kRq
+Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8f058e2520fso396450b3a.1
+        for <stable@vger.kernel.org>; Fri, 01 Jan 2027 22:12:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798870370; x=1799475170; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798870374; x=1799475174; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=6+kQT8p/nsn2OWSZfYUCS7uTdOGFm9y8OdVNag3YQ64=;
-        b=0k7W0T7co1g8L69mlhepxsW+69IrPapWBrFB6i+TcOQnvXi4T9xRVmrsXDh8aPsar7
-         0Y+iBoLPBJ28L/xL7Y3TLzmiCgnwiNrZJuACPS9cT6nOUW60VBFEan7lzUDYym6jYCE5
-         xd9/dJWnXzDzhvLuQTozFqSAz88h1dltfZNr5VPLmBBhLdpawpPbetkA8E1Un1/RJbiZ
-         3sF1U/q9WxTPQTFFHR9iGh3WBj7p77qW8DipQhsPdQgTsgtda9HJyUIQxqEHlIFdudkP
-         g9oAN0IMlrmMfFDFnHmg0/HX/kKaCHBNwvc8t0GyLyvT5tF1CaXnyKE8DOG7jKbbVnJq
-         UBEw==
+        bh=hGaHKCrm0+tc5ooQUca0UafDoB0ok9UDedevzRcS/1U=;
+        b=UB3l0kRq7DExS21FGK1ytzjqN4OFuSrCMzhhw5g9plfAccCenAQPYHSPPvetnc0o/R
+         NATXqV09XTW58zOS1K48RU/04vt2Qn3UbyqrXYlligCo8h16mOONLYYJYtkHFZSv/FbB
+         K8Oy+xuu1nN8nYY0jZUvDquuYlo5Y3Exy/hwm4ieZgYMYiYxPwhnKGZmF6uuW9p09ZSR
+         2MHraTGjRvFwFCfDgjBB7774Yy7EXAjfauNBryHHeGlfahX5DNNOVzz4Pf1mdF1Wu8Vc
+         W8W8w1c+5FczmN3ApRx+SvfPEWzR3jaGIII/bF9YGPNQxopowARYQhdUwWpZTeQBkhSX
+         1/lg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798870370; x=1799475170;
+        d=1e100.net; s=20260707; t=1798870374; x=1799475174;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6+kQT8p/nsn2OWSZfYUCS7uTdOGFm9y8OdVNag3YQ64=;
-        b=dolBycTB91Ceg29VJ+wT9WaDm2eexgELaVyWimvTS+rw717NXuwwiXDl5+f5KnISdQ
-         io6KaFuVy9ZkmvYErS0VH2nTIaVS0pmrQ9uTlqNQAx1+ANgzy66nTwGjsIEZtYNAz4a3
-         ocO3gtyBBCY3+rZQNh9JLsp4coi+KThkc4vtREPiooK4nbmzY0wtGFLbQyy0Z7vadGoR
-         2D93k7LdIfuUPBugJeO2svYTjoBmX4w1tnVSNO7J8U6eldSVIfak9FBuOoZOpEkuHt2q
-         vEGbLFi8QXcBGEcGfU9w2oybTSQAgunVg/6Xwsn/weG/oWwnmmvBNRsyT39+x2sX3+xK
-         MYWQ==
-X-Forwarded-Encrypted: i=1; AL+hErEoVCyfIMl9DHXOm1REYUFUVClDQrUg2yz46R1ApujYfc5ImmZzF13ozV0BGsykqMf8gRdIy6o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF4J61d7qPxI5nhdz/T7zbhn2ZydkQ5hvbjtghHzz4aelFHfEcb
-	haniPxDS+ElpLd6tgj9QfBf9G+zjqoLT3BSV93+gqFIg9WO41E6XF06u
-X-Gm-Gg: AZFdTZecaPyp3sZTsW4dcmHcVss5jFAi7Cr0sG02w+VWSHqzOyWwc4g3lGdVBzmql0e
-	IOaQ3ebp5Q82ujx8NGfYyAXUcWGHLa+6TwEAleYzQc2c2UqT0Dq8prys87nTp5E1qf21nZ5vKQ0
-	4zS8RINCryxNIvFKcU/iYJZMXu7SwGKbTcC2NBnV+MWwluZJ2ldNVzTPuIVOXUDmRqOeBOS8H6D
-	cDFRq5Vt/q81cd31bPWwdaE5wDXBLxCwsvpiuAa9XrUwhiZxHNz8ep4rTdKl6rwfr3SOgEuWDT2
-	52U1ChmGT19W1u5fPZKLo5hkRJn8mCsG7UxxMeUV9/xCCTwr8MLwTONTrHuspRRccEbz7FuDvT0
-	FmCFWY+bWL2PcIgzN70lTyEwO6nw2VDIXr9KlqUeOfKQt+XDK36yQ3pyT/YRSi28Q/m5xdiV9ni
-	CwZP0B8Nw8f6gdfbe6fVBskPERmZErTPGZ3WzZQirAg8n+K8E7ta9tCpmfYLpjjTUPg6/HqiV3o
-	gJngULv70cnhv5S7EE1G5q7qROiowF+tqEjvC2Rl2mUzN36cDjeRLBM043Yhn2hN12XBwkQpzXh
-	KN1b6ztdIvGUt3fUByStVgCDfoBuMRn5mhLUFgGVAqDzvVU063d1NDZ/Mshcd9dfQAN7MLdFkM/
-	GLyUj0zXblx9iJ/bFEaDuuw4Es+OP
-X-Received: by 2002:a05:6a00:c085:b0:8f2:3db0:29f4 with SMTP id d2e1a72fcca58-8f274db1063mr29361285b3a.2.1798870369768;
-        Fri, 01 Jan 2027 22:12:49 -0800 (PST)
+        bh=hGaHKCrm0+tc5ooQUca0UafDoB0ok9UDedevzRcS/1U=;
+        b=o2xXxozeJJAiOx6q1aKBJB61r5oIO409XhSQzC5ORSWZ+2Jn4cFZXtkXJKJXbAUaqo
+         ZJ7HpaYqMz8iUCA+pO8EOt1nEvK/bD9mJsNnyCWMED/L+aebP7yL2ggiDgblUckAbaxK
+         qGVA9sy+SCKsfLRYXWDgonb6mTPTWLqZmoV0QExvUB1U2FjkKysXOU+/gRl/YBrCX0mx
+         85TxNSFKwr5QSyc98ywUJvKCITwN9tYuFW7nEL6qB3Xw+Ba/L4S/zqU4yKNwX79IR1bU
+         Bq3cZTVdKvxS/PLojMSPbMoJHpuO/mx3M28+8WYOpKoKTzhl6y6Mrm1zDYvVPN/R8x5U
+         WwNQ==
+X-Forwarded-Encrypted: i=1; AL+hErESoDC+YwEhzrKpqvjqnljWR47wxswLIXWqLBjgMDwSo/R4055rLK/5Z2Sg3F9SrcSZeF0TOfg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHZHEvWqNAS4QmndFdrPeHvxJynT2VzczjCL9IrXK271Eiv77gz
+	fmakCyFEGTbwB4xHitwsCxMqekxQe3TpdYL8LYz55NHTG4SkO6VcGD2X70ADdg==
+X-Gm-Gg: AZFdTZe0LyzghvA+x8jwYciFfTa4RJTRrSpCXBLavg+MirSop16AHhBIxzyhP+ZW8bc
+	cFAC6HX/y57IB/XcOvNmoj8cWZXaZP2TQsEYAus2hrr8VDr7HGDij0GF9NMwq4hdkFI2pzE9Zet
+	HnYoLn0e19BYMuWW8Inm1+TqqHDUAN9cfc8OS5O2F22015IxN79tJYge0/dXwAGd8E6uxOf8sgr
+	r4UyBSdEwzSHFDbcRa/bnmnLeMSvwCafOe4Y52bg1Tkd8oMRpAgMQtZDVHoZLaVXA1iwW0XejBe
+	ar8M4j9FWIqiqPr1XJz19UBai4yw1aNC1NPmeDskUhkOzskX2UZ3ZAxcfjnErM/L0CE390Dm6Bn
+	g+PIhiDo6y9fnnnVk6efLY2h2tJqo1EMIQHjC94Uvz/Q+E0IMBYjpPJqSPWl8PcaTCmUCZmSHcr
+	0rVTNFGTn8rwolcksUwzBJryeQv2ef9IC06Lv4LwRR4LJ3Jr1oPC3gYSr2EDfDfNJR83n4WVXIn
+	s95lrnmmwG2k57etG6bi9HGjSfBSgbYIdP0hRpFiF9cJVYG90Ajk2CUaNRHQoTJRgEz0BDEptUX
+	mh3KhC53Qbv8um9ABXinrwBRODdZbZ5iAqPISmByNDihPtII8FExUVbH5fcVYS2KbPzAZdnfYJJ
+	rl+X47wRqZZQP/RmC9PhMKkSUBJZJ
+X-Received: by 2002:a05:6a00:8895:20b0:8e0:75d3:12b5 with SMTP id d2e1a72fcca58-8f274c092ecmr33635490b3a.1.1798870374391;
+        Fri, 01 Jan 2027 22:12:54 -0800 (PST)
 Received: from lima-ssd.tail011d47.ts.net ([49.216.105.185])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246252457sm29886352b3a.22.2027.01.01.22.12.46
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246252457sm29886352b3a.22.2027.01.01.22.12.51
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 22:12:49 -0800 (PST)
+        Fri, 01 Jan 2027 22:12:54 -0800 (PST)
 From: Chung-Wei Lan <zwwe1f@gmail.com>
 To: Richard Weinberger <richard@nod.at>
 Cc: Zhihao Cheng <chengzhihao1@huawei.com>,
@@ -87,9 +87,9 @@ Cc: Zhihao Cheng <chengzhihao1@huawei.com>,
 	Artem Bityutskiy <dedekind1@gmail.com>,
 	linux-mtd@lists.infradead.org,
 	stable@vger.kernel.org
-Subject: [PATCH 1/9] ubi: don't refuse a small device because of one corrupted PEB
-Date: Sat,  2 Jan 2027 14:11:56 +0800
-Message-ID: <20270102061205.4041-2-zwwe1f@gmail.com>
+Subject: [PATCH 2/9] ubifs: don't un-map LEBs with nodes of the current log
+Date: Sat,  2 Jan 2027 14:11:57 +0800
+Message-ID: <20270102061205.4041-3-zwwe1f@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20270102061205.4041-1-zwwe1f@gmail.com>
 References: <20270102061205.4041-1-zwwe1f@gmail.com>
@@ -104,47 +104,90 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-UBI refuses to attach a device which has too many corrupted PEBs. This
-was meant to be 5% of all PEBs, but at least 8. Commit 0525dac9fd31
-("UBI: do not put eraseblocks to the corrupted list unnecessarily") lost
-the second part. Since then one corrupted PEB is enough for UBI to
-refuse a device with 20 to 39 PEBs:
+Every commit which does not finish makes the log one LEB longer. If it
+fills all its LEBs this way, the next mount calls
+ubifs_consolidate_log(). It copies the log to fewer LEBs, and un-maps
+the ones behind the new log head.
 
-  ubi0 error: scan_all: 1 PEBs are corrupted and preserved
-  ubi0 error: scan_all: too many corrupted PEBs, refusing
+But these LEBs still have nodes of the current log. After a power cut
+they may be back, because UBI erases them in the background. Usually
+this does no harm, the replay finds the same references twice. But the
+next thing which this mount writes to the log is a commit start node, to
+the first one of these LEBs. If the power is cut during this write, the
+LEB is corrupted. ubifs_recover_log_leb() accepts this only at the end
+of the log, but now the LEB behind it has nodes of the current log. So
+the mount fails, and so does every later one:
 
-A power cut can leave such a PEB. Right after the start of an erase only
-a few zeros have become ones. The LPT LEBs of UBIFS have few zeros in
-their data, so the ECC may still be able to correct the data, but not
-the VID header. UBI does not know what this PEB is, and preserves it. So
-the PEB stays there, and the device never attaches again.
+  UBIFS error (ubi0:0 pid 1): ubifs_recover_log_leb: unrecoverable log corruption in LEB 5
 
-Refuse a device only if there are at least 8 corrupted PEBs, as it was
-before that commit.
+With a log of three LEBs this takes three power cuts in a row: two in a
+commit, and one in this write.
+
+Atomically replace these LEBs with padding. UBI erases the old PEB only
+when the padding is on the flash. So the old nodes can't come back, and
+the log ends at the new head.
+
+Start with the last one of these LEBs. Then a power cut in the middle of
+this only leaves a longer log. The other way around it leaves a gap in
+the log: the replay stops there, and does not see the nodes behind it,
+nor their sequence numbers. So the next commit start node may get a
+smaller number, and then these old nodes look like the next part of the
+new log.
+
+This costs one page write for each of these LEBs, and only in a mount
+after commits which did not finish.
 
 I use Claude Code. It found this in a test which cuts the power of a
 simulated NAND, and wrote this patch.
 
-Fixes: 0525dac9fd31 ("UBI: do not put eraseblocks to the corrupted list unnecessarily")
+Fixes: 1e51764a3c2a ("UBIFS: add new flash file system")
 Cc: stable@vger.kernel.org
 Signed-off-by: Chung-Wei Lan <zwwe1f@gmail.com>
 ---
- drivers/mtd/ubi/attach.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ fs/ubifs/log.c | 25 ++++++++++++++++---------
+ 1 file changed, 16 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/mtd/ubi/attach.c b/drivers/mtd/ubi/attach.c
-index 0ce7ff7400..f2e1204222 100644
---- a/drivers/mtd/ubi/attach.c
-+++ b/drivers/mtd/ubi/attach.c
-@@ -1210,7 +1210,7 @@ static int late_analysis(struct ubi_device *ubi, struct ubi_attach_info *ai)
- 	int max_corr, peb_count;
- 
- 	peb_count = ubi->peb_count - ai->bad_peb_count - ai->alien_peb_count;
--	max_corr = peb_count / 20 ?: 8;
-+	max_corr = max(peb_count / 20, 8);
- 
- 	/*
- 	 * Few corrupted PEBs is not a problem and may be just a result of
+diff --git a/fs/ubifs/log.c b/fs/ubifs/log.c
+index c6edcbf35e..0215392b9c 100644
+--- a/fs/ubifs/log.c
++++ b/fs/ubifs/log.c
+@@ -702,20 +702,27 @@ int ubifs_consolidate_log(struct ubifs_info *c)
+ 			goto out_free;
+ 		offs = ALIGN(offs, c->min_io_size);
+ 	}
+-	destroy_done_tree(&done_tree);
+-	vfree(buf);
+ 	if (write_lnum == c->lhead_lnum) {
+ 		ubifs_err(c, "log is too full");
+-		return -EINVAL;
++		err = -EINVAL;
++		goto out_free;
+ 	}
+-	/* Unmap remaining LEBs */
+-	lnum = write_lnum;
++	/*
++	 * The remaining LEBs still have nodes of this log. Atomically replace
++	 * them with padding, so that the log ends at the new head. To un-map
++	 * them is not enough: after an unclean reboot they may be back. Start
++	 * with the last one, so that the log never has a gap.
++	 */
++	ubifs_pad(c, buf, c->min_io_size);
++	lnum = c->lhead_lnum;
+ 	do {
+-		lnum = ubifs_next_log_lnum(c, lnum);
+-		err = ubifs_leb_unmap(c, lnum);
++		err = ubifs_leb_change(c, lnum, buf, c->min_io_size);
+ 		if (err)
+-			return err;
+-	} while (lnum != c->lhead_lnum);
++			goto out_free;
++		lnum = lnum == UBIFS_LOG_LNUM ? c->log_last : lnum - 1;
++	} while (lnum != write_lnum);
++	destroy_done_tree(&done_tree);
++	vfree(buf);
+ 	c->lhead_lnum = write_lnum;
+ 	c->lhead_offs = offs;
+ 	dbg_rcvry("new log head at %d:%d", c->lhead_lnum, c->lhead_offs);
 -- 
 2.53.0
 
