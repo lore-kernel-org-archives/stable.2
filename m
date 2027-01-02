@@ -1,99 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.180
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798898630;
-	b=Ftlel1CbTlLrJoqDxSujkxjMlphug2p4SAY3FSrQWiVpCXFcYp+3pvvg2LNmTT7Anxg6
-	 xBrxYcN6s+nJUgfGDSHVV5pRFZxGkJLIlIF+QcHMOs5G1u8Y8Fg25NXCRvV76oyNckaiU
-	 CtFX8AcdapkqgD6fCk9wOLddgWkhQU9MFs+U1zbbC/292pnpDl6sJUQjCGDrctNtWmVEx
-	 eGywxCrEocVzya9/Fmq4iJk+/n6EZEOEZxW/mYb1HjOoRddcHpXUkn2uRH3cU9X33zRbt
-	 r61L74A1iOtvfJOc4zYnJe558tSykvvuig7zinQ7xgwnZvVnqSmCEc1qkviowvvr7ow==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798898630;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=r3YK7+iFsegDXug0PLVw8oqvLD8KY9rcmD6jNjEZMOA=;
-	b=BIBy7fICGdpyTVOr2BjknvzQ29kgRn9MG2YbalLV8oxXtxs2wJ8+bqXZ2xVXBGDJzeo9
-	 MUv+huGZsLZ1YizlEPYICcfP12zmiGmYbHkq8d/xnsttvp5ki6WxB06CU9Dg/WDLqbJwn
-	 c3R611RyIcGe24ZwvkvakE3yjp5sC5Mtpuh6bc2/7kH4458snt8Oz9IQ++1rChqDLn0tM
-	 ofWgNFnF3ITa9tn7VMkTozp8x8Wj3RnnlErAcJFg9rfAQUwEKsOTK1OP+YUNWKcwpVfzG
-	 sklX4HcYuRosVI8rKxOJglxXKv9TFPqI2qu0wCGMeFBem4gaSFkIOXk1Ot4Zy3hZT+Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="W438B/C+";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.17
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798899437;
+	b=gESQ3emiaxd/c/f/uzYQ+SGF5j65t4pvYaglkk9AQ8BlTd4UASiw0+IkQImsqyoCSKg1
+	 6djj1eiyd383Ukkiotn6co/HsSMa7li1cOx4aoajdc5pD90i92GfzsZD3cKwtigAQDiuc
+	 QIsNYCYnvUilk9DdT615mgU3E9Om7n5hEnWPgYsF8VOcFlKDODbnx3WtlCKYVQmKlBNB/
+	 yREEVPr98K/QTxUUWmPu+TbFw7cWoCahbSiumKTBC2UsgL57onU/YQ4VF4TVjNY2YWACo
+	 hX4rD/9n2Trhj4OBwroR3MWrsAMfat3jNK6aqey8GrUxFsbXBlM5+HIe0bkZ9M2239g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798899437;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=5sCbsR9AulIlLuKH5H5GQ1T0uiM0oFHUzlEcjlcVm9A=;
+	b=vbPe0L7SJCkWR1Eb+Ne/P32G8EOSLHGOnnUs+cPcY4xidkWXTx4BZceg/KaG6Cb2X8CJ
+	 psnMNjo6wdrpj6BpbcgTQVmoSrFOfc/Nq6kcy4rVwtJ5lCLId5UCGPPQCC0FjL7vYRC5n
+	 9a+epGUaU6el+cbLHCw4kgcQ+itjnxINsgtkLl8HmyqqXBxKP2OgpG7M+8G0aw9GmeA7o
+	 aZK2mpA+icTx4j8Awvy16uGLrSQhUWaTLiSJF50zgX8ee396c81dRkTmGInECbqUqxENu
+	 Aee107pqnmIBytwnEDFzqT+EuJHsOOk2vc99TDQZ1686pFmwrc8CAnKvnQ3nf3p4NEw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b="nmc/sIuJ";
+	arc=none smtp.remote-ip=109.224.244.17
+Received: from mail-24417.protonmail.ch (mail-24417.protonmail.ch [109.224.244.17])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF121606A684
-	for <stable@vger.kernel.org>; Sat,  2 Jan 2027 14:03:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF121606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2E85606A683
+	for <stable@vger.kernel.org>; Sat,  2 Jan 2027 14:17:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2E85606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W438B/C+
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38ab58f2d41so21987629eec.0
-        for <stable@vger.kernel.org>; Sat, 02 Jan 2027 06:03:49 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798898629; cv=none;
-        d=google.com; s=arc-20260327;
-        b=GXfysc0XEjG3I4w4p48W74XLuvYJ+whmtMcL8UIiyLxzy2GzcLoQ+Lwc3pYcoWXNbL
-         X1yJvSZzpM5ROYlcTY8vBvOGrTGwvLD2sxgJDvvdf9mRh9ZxHpITQOIRScsdsisjJLD1
-         yfuBNTsaS8ecoEK56+lzo0nsMAJixPeUDAhFrmY4Zn/bCVe8kFsVQ2rwWDT/DeoamG09
-         sgFWLHRWdtbyKmVr7Q+zSMsyxJNcAsTlQAhGb6Jg7pLkfHlL2vlaXMsKPC8TJp9mrP6m
-         Ac+mYQ4gZBRr99YzDYiSmbBXb+cC13bcLWHnqnZhBsxDD/vzthc7W8VOlLCJ9HfgeHYc
-         q6UQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=r3YK7+iFsegDXug0PLVw8oqvLD8KY9rcmD6jNjEZMOA=;
-        fh=g7fFFhDNCgFC7tgPCidSVRnYGBg0IROdmy1FFs6O7TM=;
-        b=QsffaeNGHd9tJvOeiddtUb4tfEqIxJNcYna9skveJoGzwcbWUlwY/Q6jegYm8j1jq9
-         mmpEFKIJQe4sUUNG8GwaFUByhaX81gx8LXTC27SEEmIEv99CuqnZb2TLEyglukeomGYX
-         hjqAGaF6ayWiEgkAIWJTsLjMAnhz4O+J7luqjHYmsd+2xmd9b+l37T+onSz9HVARLDYJ
-         TaevtYxJQf7Oe6yxcbj5cwPp9dcVWc7nH23lAyPLjLSpMIyOPfhV4thMbFqRy78duJwZ
-         1pgJUp17LT+/UXkOpVAoNLgsq7pnBd4O2C8g25o/NmoZbAch8rQcMPvdDCcjij2Fi/XE
-         AV5g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798898629; x=1799503429; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=r3YK7+iFsegDXug0PLVw8oqvLD8KY9rcmD6jNjEZMOA=;
-        b=W438B/C+bHvCYEsEsjD2JAxjT3PxPZzx/QdcZJ6hoTlyp+NOp4Y1ZO5ccyrRo2/lGn
-         rE+Mx5sR6cVTL5uJqFt9cectZKldVdoGG2MVoXPn9WIoiCYcLCQzC97ixTcI0UKH7Y8v
-         jfWI+A/2KuXgcif71eJCcRIUbNSJ70S/EcPV+A38zFTK8jdXDEvC2ANoGGMDSplDaksp
-         Bj0D5awmC4lG9DCJeLdgRrlCasQnTfCvMPvboBm+IaeD6BUbcZ/r8fuM7kUypxk5WAME
-         HDR1xXbbdt1GJSgjy5u+lZ5xDWHXi590PDzg0JcK7q2nRlIpK4FoKBSf9rDa2b0MszlD
-         IjHQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798898629; x=1799503429;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=r3YK7+iFsegDXug0PLVw8oqvLD8KY9rcmD6jNjEZMOA=;
-        b=XAgVKVOIR/KWbgjXg1HexdcSBDKQ/K17SRlg8HgN5ptSJxytb2WGIg01tLwtdQaRnD
-         XkHHnUsEEK1299xlH2MJnz8gH+lm+tWEUsv1fRXUKCER3kH9z/7oecz1D75WYNv+GMCn
-         rc4dOiLDZpmNdQK+F1Jl5mOn23Rp9czZ08v0FHBGF01xa3PdfDu+EbiOpRS4WAmR/2/0
-         uEblMxg9I/hL/C/W84eFZG1kgmz8iXB8Ri8XP5zzhJKrySokN3v/ouSg7lBkKd0KDOMz
-         Sy3M9njC5O0MgqJ5soxhErWa2s4ZPwzR94vpW8F7JxBf15Sl3Eg6pdese0dkAt3BVW7n
-         P7Dg==
-X-Forwarded-Encrypted: i=1; AL+hErHjf42figanEYD7AItnieWhXCkfUuplTBXG+RwesiPZnDYZBg0RKSldOMvVkg/VIuQ7ptdyRZ8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHC6YYyYFa32aUB1KEYPPvOLhTMqkO/WGBsTrBRUwYMEGF/H8QD
-	NtfdkxApmb9rnecyVTUGGBKJPMrSdqhVSK2o/elrCUGSOBxqUo+1Zt0CUkDJ1lfuQLegvQVbCS1
-	AqxfQloBwRK8LFmrv6dGq9eRbX2JslsI=
-X-Gm-Gg: AZFdTZd8U2CuXOxl0O6cKx9WMtD6WfNYYoc3t9qeRY3FnXhNM+8Jt7FOy8hgkmBpg1m
-	UiFxsFjbd0YG1jHFZKYhM4YHN1Fj5X0P4GRPelbrRTWVCXrVj31PmjIT8oBCvLk5HrzJkMjfyIG
-	Srbe9dNIPASnXE3BKJeSn0xcpNbipnRcJXAnJjWYeeIA7+0A0IAE0bfEetk+zQZUltJzAfSjdqM
-	5IS9z2R8Y1b70lU46N+026dOu58SROYOqfGhWlBpX67NYn/OSFKcl9/9RSZMfaXIiVdoqRwVTPU
-	LbglFGWXYdP/XO4Oe97mfkY+F1lPo5LDF0mYDoQbkw9gSMcWYqaBN7mLJyp3FLeKp/ZoerFEIes
-	lk7cKmPn5O1yM1DqeuXWKaLbxe1BhgE5dJlxQOUgD7cTTI2nmydBZr+ZNeA==
-X-Received: by 2002:a05:7300:6ca8:b0:38a:7c33:acb0 with SMTP id
- 5a478bee46e88-38b27895efamr46819646eec.6.1798898628747; Sat, 02 Jan 2027
- 06:03:48 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=nmc/sIuJ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1798899433; x=1799158633;
+	bh=5sCbsR9AulIlLuKH5H5GQ1T0uiM0oFHUzlEcjlcVm9A=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=nmc/sIuJRJy4V5xN8h/7wuqVhkfPVj5fVuN1LiuANl32GhNggVXW9ezlDEfcnVu14
+	 loHrOPaiINqdNl7pgN4OYi+HDGIGMnv5aadtdo0SvbxspHhuWTjR6H+VOO69bAxNmY
+	 uj9ZQIY/K/mpHNI/vfNCvySkEnVxm+FT4Mp1UdAKXy7ckXp0d55wfjzns7RZargtov
+	 Zo0u3mD1fb3hxzv7WI/kqXU8ejcSDGafdZ5B5dHVywXGgRshyrSubnZi+N+RiVVcNt
+	 ALEgbI6wrYRmYu0oRl1fEIV+Ycx9+em7jJ8ixZwAUkpxiLNh34jEYjw3vOgEvxM/5Z
+	 JWlS0p3bMbcUg==
+Date: Sat, 02 Jan 2027 14:17:08 +0000
+To: Mikulas Patocka <mpatocka@redhat.com>, Mike Snitzer <snitzer@kernel.org>, dm-devel@lists.linux.dev
+From: Ryan Prinz <rc4d5a@protonmail.com>
+Cc: Ryan Prinz <rc4d5a@protonmail.com>, Alasdair Kergon <agk@redhat.com>, Benjamin Marzinski <bmarzins@redhat.com>, Milan Broz <mbroz@redhat.com>, stable@vger.kernel.org
+Subject: [PATCH] dm-crypt: fix out-of-bounds read with undersized LMK keys
+Message-ID: <20270102141647.424805-1-rc4d5a@protonmail.com>
+Feedback-ID: 190731814:user:proton
+X-Pm-Message-ID: bd3ebed512e974a4fd1ac88e5f3764e260df2d21
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,42 +61,86 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20270101-geneve_rx_opt_len_once_20261230-v1-1-3a79ca8aa0cb@gmail.com>
- <DO0NYIXHHBIH.XV49SJJR2FZ3@9elements.com>
-In-Reply-To: <DO0NYIXHHBIH.XV49SJJR2FZ3@9elements.com>
-From: Nicholas Dudar <main.kalliope@gmail.com>
-Date: Sat, 2 Jan 2027 09:03:37 -0500
-X-Gm-Features: Aa3M54pGIol5SobRb2z1MOQz2Q4WqPhDESEFhQUvQuWkR1xRzgxoR8tN2E9MlgY
-Message-ID: <CAJZwKkhJU2HkrhwOsvMB_zN+57QRMQ7HhZo5noGObbgV95MbQQ@mail.gmail.com>
-Subject: Re: [PATCH net] geneve: use the pulled option length for the tunnel metadata
-To: Michal Gorlas <michal.gorlas@9elements.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Thomas Graf <tgraf@suug.ch>, Jesse Gross <jesse@nicira.com>, Pravin B Shelar <pshelar@nicira.com>, 
-	netdev@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Sat, Jan 02, 2027 at 02:45:43PM +0100, Michal Gorlas wrote:
-> Isn't clone read-only? If the writer's skip unclone, then this
-> patch only covers the symptom.
+crypt_ctr_ivmode() bumps key_parts to tfms_count + 1 for the LMK IV
+mode when the key size is not a multiple of tfms_count, but does not
+verify that the resulting per-key size is large enough.
+crypt_iv_lmk_init() copies MD5_DIGEST_SIZE (16) bytes from
+cc->key + tfms_count * subkey_size, where subkey_size is computed as
+cc->key_size / cc->key_parts.
 
-Yes, the writers should make the shared data writable first. Both
-are bugs in their own right and need fixing independently.
+If the cipher accepts keys shorter than 16 bytes (e.g. cbc(cast5)), a
+key size that is not a multiple of 64 can pass setkey and the seed copy
+may read past the end of the cc->key flexible array.  E.g. with a
+520-byte key, key_extra_size is 8 and the copy reads 8 bytes out of
+bounds.  The read happens at table load time and again on every "key
+set" message.
 
-In geneve, the metadata is sized by one read of opt_len and filled
-by another. If the length grows in between, the copy runs past the
-allocation. The caller already has the pulled length, so the patch
-uses that for both.
+Additionally, crypt_setkey() computes its subkey size from
+(key_size - key_extra_size) / tfms_count rather than the key_size /
+key_parts used for the seed offset; when the two disagree, the seed is
+read from inside the subkey area and the IVs are silently derived from
+the wrong bytes.
 
-> Could you please specify the which stores these are?
+Fix this by rejecting key sizes that do not divide evenly into
+key_parts same-size keys of at least MD5_DIGEST_SIZE bytes - the
+layout the LMK code already documents - so that the seed offset always
+agrees with the subkey layout and the copy stays within the key
+buffer.
 
-Both stores and their proposed fixes are here:
+Cc: stable@vger.kernel.org
+Fixes: 34745785937a ("dm crypt: add loop aes iv generator")
+Tested-by: Ryan Prinz <rc4d5a@protonmail.com>
+Signed-off-by: Ryan Prinz <rc4d5a@protonmail.com>
+---
+Verified on v7.4.0 in a KVM virtual machine (null_blk, KASAN build):
+a table with cast5-cbc-lmk and a 520-byte key is accepted, and KASAN
+reports "slab-out-of-bounds in crypt_iv_lmk_init" - a 16-byte read at
+cc->key + 512 of the 2152-byte crypt_config allocation, 8 bytes past
+the end of the object - reached from crypt_ctr() via dm_table_add_target().
+With the patch, the same table is rejected with -EINVAL at table load.
 
-  ip: do not write fragment headers into cloned frag_list members
-  https://lore.kernel.org/netdev/20261231-ip_refrag_fraglist_cloned_member_20261231-v1-1-8240cfba6509@gmail.com/
+Security impact: the IV seed partially consists of out-of-bounds heap
+memory, so the per-sector IVs are no longer a deterministic function of
+the key and the sector number: data written under one key load silently
+loses the first 16 bytes of every sector when read back after the
+device is reloaded or the key is re-set, and the out-of-bounds heap
+bytes end up in the ciphertext.  Triggerable only when loading a
+device-mapper table (CAP_SYS_ADMIN).
 
-  vxlan: do not write the remote checksum into a shared skb
-  https://lore.kernel.org/netdev/20261230-vxlan_remcsum_nopartial_unclone_20261230-v1-1-f032189e224d@gmail.com/
+Found through manual code review.  An AI assistant was used in the
+analysis and testing.
 
-Thanks,
-Nicholas
+ drivers/md/dm-crypt.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/drivers/md/dm-crypt.c b/drivers/md/dm-crypt.c
+index 010a72020803..059e2e6d3242 100644
+--- a/drivers/md/dm-crypt.c
++++ b/drivers/md/dm-crypt.c
+@@ -2816,6 +2816,18 @@ static int crypt_ctr_ivmode(struct dm_target *ti, co=
+nst char *ivmode)
+ =09=09if (cc->key_size % cc->key_parts) {
+ =09=09=09cc->key_parts++;
+ =09=09=09cc->key_extra_size =3D cc->key_size / cc->key_parts;
++=09=09=09/*
++=09=09=09 * The seed is copied MD5_DIGEST_SIZE bytes from
++=09=09=09 * after the last subkey.  Require every key to
++=09=09=09 * be at least that size and the buffer to
++=09=09=09 * divide evenly into key_parts keys, the last
++=09=09=09 * one being the seed.
++=09=09=09 */
++=09=09=09if (cc->key_extra_size < MD5_DIGEST_SIZE ||
++=09=09=09    cc->key_size !=3D cc->key_parts * cc->key_extra_size) {
++=09=09=09=09ti->error =3D "Wrong key size for LMK";
++=09=09=09=09return -EINVAL;
++=09=09=09}
+ =09=09}
+ =09} else if (strcmp(ivmode, "tcw") =3D=3D 0) {
+ =09=09cc->iv_gen_ops =3D &crypt_iv_tcw_ops;
+--
+2.56.0
+
+
