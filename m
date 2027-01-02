@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798900152;
-	b=eHFsHcTRQqYIBPk84pg8CscX9IdkdQ5TYhVg17JEEFzHVsz0HCrEdQ2fpqKkGfJg+yQU
-	 I2zxCTWZUEOtb26ZHkkRQWDEa2LcvPqZ7hohMM63Du8RI9kNRGZy2OAAjyXFX4CU0vV7n
-	 Bs6RiPKS3n8rXp1Nn+L05I4bTq2aWHPKVYrm5nbukUiWTN5ZQ3LPWGhHbr8GxMPOw2mFj
-	 uZwwaCMVQH9Vx8fGcSJESi01Xw1+8sNe3Oh1LU0lNyPQaXRXJpmCNViEHDskUyFUDPmNr
-	 F1WesF+385puPTej8VPBH+eKDeYn2uK5ZAEJod635ekNr+eky2VJqMav/yAyshPx6cA==
+	t=1798900154;
+	b=ritTgnPJH3Q9dyGm/61mDf7ZZPxBeqeBoUVsgcNXOCI/lhSYmNXaQEhyhN03DBkQgfX5
+	 cBgMCDBV5gIho8Pu7WRS7Akp6kdr19lwQVyxDQdx9C4E3tnOolQtnWgSQVq89tmwMUc9v
+	 CvJKLfTGvSEJqOAw/ibjGHWiSVtCrAIUXMityJNgp9gO6iKct0pAppZE699FFHcTf5b8k
+	 4Z/gcHWAwSLzeqr/aPE4NJjDbFYHhYVr7Y0fKTzQj/X4/nJTa22dmwcW29dsKOkuFWS3T
+	 p7mYTpHAt8DeC0xx3ND/AzJxaJoVA+cB5gXVmD2N0M1SiSPjlSThR4Amttu8s4ZEWXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798900152;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798900154;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=C0cflnOdRRnS2BEWyYVSPZCx1DjcKLo3+fzccd3/J6o=;
-	b=XC+F/NZQVi+cupTXmR5HvV8/MtLsG68hG5SDWMb1pcMfuBKDTBpsTgouuj5DYtqM1rY8
-	 Edqbfkbj0kfzCC2Ovj5MT+xIubdb6nj46uJ1RDMo4hdoi+1roRuMKY213iwJu/nOzCy6f
-	 ITUfMBX3JpsqEQSydedhT1apaMdmb6wHgkoSwLTQEaPPQeb2qMBFDSQp6JCvJ3cZJhE0X
-	 85Z1o/M3xX8eVpQODyPZsxBvdyiPTvC3lIiA/FMZ13J8bgKcgTObRJEF9l8ErbMvdJkVn
-	 y5BT8Nr7gPBaUTpv7JMWUeACkRXhAhqMIQz2Vy1cqX/j6hxBp8mBOyIYkRxRfJge3NA==
+	bh=dShZM21PoHKF2luwjia+ZCxpPlJEHLspKMlrW27Yuls=;
+	b=AfzZRqxWMSJBNcH1MC2h5F+DDktEQIPNUVwrR86TE50tbD8/oyggxYtXobq1hPONXDIt
+	 TUU2HoqNkqoVkKTgRxk/K4NFy0M8MgoCtWgY4hgELqF0hAsOrLkaZQQbGJcyBnmm8HQUK
+	 LTGvyjlEQQLanuaIw3IjgssiqV3DGFvBOOKJYMRwILVTU2i2iI78glv3EEBSXFmXaa2JB
+	 hioB9ZfVDnoBIswDyL4iYAbToxTt1qmZGFgb5PP4OwcF166J/kwm8muSWG3EcqCzSZC6Q
+	 ycAxLssYYHn1P1DgibTU/bVLlaUEkywwyKnshFf4S0GoMwBiPGBPLt+Rt6EHhWwkvCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D3oxS7PR;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=y610RJeY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4738606A31F
-	for <stable@vger.kernel.org>; Sat,  2 Jan 2027 14:29:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E8C6606A31F
+	for <stable@vger.kernel.org>; Sat,  2 Jan 2027 14:29:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D3oxS7PR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F07361F000CA;
-	Sat,  2 Jan 2027 14:29:10 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=y610RJeY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 769121F000C4;
+	Sat,  2 Jan 2027 14:29:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1798900151;
-	bh=C0cflnOdRRnS2BEWyYVSPZCx1DjcKLo3+fzccd3/J6o=;
+	s=korg; t=1798900153;
+	bh=dShZM21PoHKF2luwjia+ZCxpPlJEHLspKMlrW27Yuls=;
 	h=Subject:To:Cc:From:Date;
-	b=D3oxS7PRu5L3Zm85vksJtMRyuktu+lXiGrBi3kJAU6ouFpO4LyKexal32Q2dxHz22
-	 C30yM5FJ/OSbGmS2hpEtCNyBzJ+oGgfjlhTVBzdeAhWpKrAKIQHD2R7lojnmnjNpCr
-	 kkazIidrYwsN9S1wVUj1GPFsIspQEmZEcLrFtOOc=
-Subject: FAILED: patch "[PATCH] rpmsg: virtio: Reject a message shorter than its header" failed to apply to 6.6-stable tree
+	b=y610RJeYcm9Z6jtjTyAjj1DJNlOmsqyv4Vt/sEBK1e1n36wtSnknCfFevVyJIsi8c
+	 g/fWvaaOPn3SgkrgyrgR3Jhneyw/gwqe73Wk7gNwA7e6HT2JHjtkaPEOZTuhXydF3v
+	 XyErATUlEomw3JzYJ0co+W4jGlw+MUFzDZ8uaNAM=
+Subject: FAILED: patch "[PATCH] rpmsg: virtio: Reject a message shorter than its header" failed to apply to 6.1-stable tree
 To: lian@is.s.u-tokyo.ac.jp,mathieu.poirier@linaro.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Sat, 02 Jan 2027 15:29:33 +0100
-Message-ID: <2027010233-excavate-grandly-3c7b@gregkh>
+Message-ID: <2027010233-dense-starfish-be78@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x 55f8464acbac850d44493073cb516ae91173f495
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2027010233-excavate-grandly-3c7b@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2027010233-dense-starfish-be78@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 thanks,
 
