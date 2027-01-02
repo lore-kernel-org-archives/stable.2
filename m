@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798900020;
-	b=rCrTuNpHzP0XDjOubcJFrrCw6/zZfXE8XG7cNH9WpzMMclB91+no8Nlz1zYVOShSLExM
-	 cM3ky5M5bAI69Tj6p5f3cCpmDQH6f1qvnKE1zAkLtcJ8zuGsfqMfERFOzseCXKqBUW508
-	 6pfzx5y9C2XEPu2q7n6q0XRkNkApBf7mrFAIJF2C7Alev/zvM7l2m3Hs/N6ol/1v4qPSw
-	 IKjK0VthDp7zX11xDsK99Vg8M48RYcIUaO5z0wBGOr3dRVNHw7ft3BR7pb3yNKL3QxIHB
-	 3n+Rr0J8oZTxrGMaXSkQ66CmqnL4XCjpSrp/0cYHw3bBk+dH3HmjD2KE4dettIlpMsw==
+	t=1798900023;
+	b=qsXTIAcDO21BBBcgGE//D0cmQc6bnzCOHAAm8TU0LhAivJ58oSkhH3+pNVqMsLS5YiyD
+	 /dgpqcUY6992LaUeChN/TBid8Fn30ffPo2BXdx/ZDabgVrqCEugP6CZy5dxKMfCZt3nW+
+	 W9775MrRuVxPaUDDZoiMTFiLa3QrksuE8tDvCs0qnjQBJENCk5kz7b864cuF6edN5wo6j
+	 NB6GLTWqeZdZrJ86XPD2YJAgm+JIn/Er+7Z6qP/IXvvvNK/kfTOrGk05ziPIbrUG9yZtH
+	 mIYeIrTfK2cV6dh8PVagXsQujc6nCz9fu25xLuINpwBTuRDN2Os/Q3AmYO/U0MvRS/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798900020;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798900023;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=lYp2Lf3zk8/99RHDlOZgrutXD2HG9I6ByW2iSkGcE4w=;
-	b=EnZ8IcV0BLC+XiP+Q+lHKhLH2cHBamDK1RGlAmAj3H0AMCnITYA1tp59QdhbF8CL6kVv
-	 Mhk3Motooxc62S2ZdkwZHg4YPYqz8Ozmk9NMI0T3kYL1XCmfrlzg+42iJlkeBL+fu3QNq
-	 GE4QjiHhiof5YJwAsvIjcFEWGASccmfYmGcJgnd6pJGNTBe1z7iyBQpp6Wq9QKv+57bn4
-	 4umxpXxJsK3bjpeD7hgZL/22Oe4fu3YIlCCXAqLOXCWhVgWIgy9NFcK3x1tb2ERuO3hW+
-	 +fwq4aJJJY+Ed9n2KTPmQ5n7q+vsFQqbUQsHtRaxVbozczDwkyUbluysWRLFzvmiLug==
+	bh=A7A0umStE7i/us4iQ+mpsSqzJ/mdsQbmhP5IxNCw+yI=;
+	b=G4WgzraK3B32vian4/Ade5uyerA/TkDcfVHvxMbHURATsBJxrTKf2r/+llgny/MqR0DK
+	 yelUnVh47rlq3dIzO82W+uv7T0jfHj2ZSVB/cwDVIxwTQ+09aQaoZMbiJDxycIa/8JpVW
+	 5HcuIRZ5jGMffE7CdVaKVTZhlDBGJSrOo/L4wWS6bk65vBXokMpyk3Ytm6mE+IABaP/rX
+	 xklRRqJUqwiIwZJKQkTzEi0oJp3iyvYZCN1VTEYYb074F5fXsn6zt4M5kBa9fSyZff9AQ
+	 HZ0nE+10r8SLgwTVPcK5XnExyrQQLXvAgK+ufOnQe6+Rg72PE0V9iX5luMemP9Hc9BQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bQVN1kzK;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RoDK2pKC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70901606A687
-	for <stable@vger.kernel.org>; Sat,  2 Jan 2027 14:27:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6F1D606A686
+	for <stable@vger.kernel.org>; Sat,  2 Jan 2027 14:27:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bQVN1kzK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2E4B1F000D0;
-	Sat,  2 Jan 2027 14:26:59 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RoDK2pKC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53C8E1F000CA;
+	Sat,  2 Jan 2027 14:27:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1798900020;
-	bh=lYp2Lf3zk8/99RHDlOZgrutXD2HG9I6ByW2iSkGcE4w=;
+	s=korg; t=1798900022;
+	bh=A7A0umStE7i/us4iQ+mpsSqzJ/mdsQbmhP5IxNCw+yI=;
 	h=Subject:To:Cc:From:Date;
-	b=bQVN1kzKuV/laC8xdstAQZtHX3n9hP9SwQ5SUGJ3LL/aRcSavM7FeeCTrrg7EhOXm
-	 naIH31QnOCvvHnznwezWq7MPO22EofD4zJxFebXShyBxljEQqH6s0IaWMcOqkqjm6w
-	 9tAMCHFCZW1+RUYw7Uh5B8sGzk2i/3ShSaQZ9er0=
-Subject: FAILED: patch "[PATCH] net: pktgen: let go of a renamed device when it is" failed to apply to 6.12-stable tree
+	b=RoDK2pKCBNOfpWx/v8p5DTLzC4bghhiz/Jx1Smck7KcofgxKu627sa8aneSEI0YAv
+	 TOImCLPklrYXFLRJG+BHHWkLQGmoe2Xg+iEvR6ZFFGV7dHO0I2CcKF5gUWmZAauv06
+	 IZ0s7oueIhu3NZAbgHlzatwD2yc30mBvVlCdeYUo=
+Subject: FAILED: patch "[PATCH] net: pktgen: let go of a renamed device when it is" failed to apply to 7.3-stable tree
 To: brauner@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Sat, 02 Jan 2027 15:27:24 +0100
-Message-ID: <2027010224-boots-viable-e5ad@gregkh>
+Message-ID: <2027010224-mutation-math-a173@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 7.3-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
 git checkout FETCH_HEAD
 git cherry-pick -x e56830768743f8cf60f883df2ba6753c48b00c1c
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2027010224-boots-viable-e5ad@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2027010224-mutation-math-a173@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
 
 thanks,
 
