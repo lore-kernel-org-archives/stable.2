@@ -1,55 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798851626;
-	b=gi7hdQbZmrq3dsHNs0BlkrNY3NcmHAMb6ymVJX5/NOatBHOCf5FBhSXGFC/OFI3zbeBc
-	 HHkVqJ1oJKdiMSn80om4BXGVerm52qkVxGa2/p8oPon8gkMyPzS7D8Ve0qbPe0uJd31pM
-	 L7YrH7LGdzHlWPYA9YzGPbSxO6hMUVokKm5xtccTHRLwotBcYsY30tH6EK6ijB9t1XVL9
-	 rjGQs54Yk6E3cpNkz10KJz9SWVEElDZb1jR6T3QUciwe3RTs6UgFYOvMMtjbaDdiJaPod
-	 xsKJJCeC9GT4HwXwc3LFCEdkIHbWJmbbw/r2Wl9YrWvt4W2d+SNXJEY19VUGBfQmvuw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798851626;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=uBb6VuMSOo2qg+UOm11sn/H2cnbvmuU4w5Q2qfXrqI4=;
-	b=X9g1fiWKCzhfXxC6TWn1UokFdhUk3SVtIxVgsr28hMHWeiEZa1662hLXIifBeBZ4rRlU
-	 BvCWInh63B+xvQHbX0IsO1YDkNY+xTo5Ij97N1WffFiY2HnqfEklxyAVBNmKKPUILKl9U
-	 xXMnNr6X0JQx+OZfCOYpTUyy2cUidmUIGGuxND0eFHqkHYGb5DZVhTwfaQCatZEdGsweY
-	 d4xbDMdRo5NLRjXpvRCb5T6Dj6etTKsT+cS32joavhh7cD1MHQhDh0RmHbtk7w0z547jN
-	 3irGaFo4JjcVTCGw8QVts/nmSoMZqcBy8IuxDVz8Byxu4Qw2JG1t9IVuv+lOQlJ9tjA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R7WIsb6B;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798852006;
+	b=NpbOSIWNda1iluToVJ7e2IpMc3Ldrp5jW1MObECm2R4xNp6PdJ3EIkWd+37Ti/tfaKF3
+	 LqgpJYW36IoNDbEGX84DXamuL6x/T47Oz22oMmVRYhjq99UjnWWkm4YrsG7R29qw/Zp//
+	 VDhoJOxZAHpCIpe41CcgWI9rxTD/qHeyzVNl68mbZP59KmsI1ZPLyB22MMTYnt3gFRAGN
+	 yho5THFm+saA6QTrwSRJJn2h3o5F9bmMfVBcCx0YzzqTlkjRP1dV/DtYyGeo4PJ7/Wr06
+	 F57R+H/os3W4UD+NNWCK1fGEoXfrci8qCCbJrUj2n4ag8rmsGBz/hO6MBo8Bg82Xafg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798852006;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=QDpeZMwKa45q/5p5B3p+LP4IKjQ42sYRNUUzDzvGXwc=;
+	b=ABxZbAt75oVgYIWXs0FTuPcL21uqu1bv0AyVa9tSuQKQwOFJ0Ao18JIWONeHq27JStv5
+	 oS87BGR8iHcSInw4PcGNkexkjmfP1Ne6ejA4BmYq+8yVqNPDj98OQ6dOYXEV/9QoGQ3r4
+	 e/ccOk7lBBYTNXvbaCLKAWPSkAa0wnTNaOqnhRGobPsU1XZdLVdMd59xU4uT79UA+anKI
+	 G5GkoGGebe2RVoqoBSXuQHJdkrfvNkfN46d7jYvPXET0EBqEqtNynLIQr1gYZt5Hs3HkV
+	 3Mfa9pgB45cEARAevzcZg/WhmU2QgNcATCkuBMxX8loClFZ8HpRAQsPhqB3AblPrtfQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MkhBX6er;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A20E9606A683
-	for <stable@vger.kernel.org>; Sat,  2 Jan 2027 01:00:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 092C8606A31F;
+	Sat,  2 Jan 2027 01:06:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R7WIsb6B
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B2C51F000D3
-	for <stable@vger.kernel.org>; Sat,  2 Jan 2027 01:00:26 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MkhBX6er
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798852005;
+	b=J08IA+XmkFL/2KjXCsnvaS6tP8bQ/yxwPdveN6PDPBI9nWuKIazrqxG1qUp8zIwfY5I2
+	 2EIC8f/pVgxKkZg8Mt7at7JeI3AMxfpM3zVsAlUEBVcd3lg4W+asToXtMfRTzKIsNzmgw
+	 51wt6H1MV9Hkt/cqnrg5yOwgSxMiAYM9pUjYBIt7sm/Qon8YJGb6xHTjFGE+T4dFbzmdb
+	 05YawSJzbUKnw5rnrpAmOmFjLb3W6ro3BoVgKYqB8qXH4jzW09O0ExyZHPQi3HUkd3fLu
+	 OylmzBrKCG8h6VxGU2o5lW/Y8GMcCnA2rKuxca8T7r4aB/EzngiGgXxfIM+FlwzmhhQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798852005;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=QDpeZMwKa45q/5p5B3p+LP4IKjQ42sYRNUUzDzvGXwc=;
+	b=fgonIzGJr1yceNR7p11XfImHEypzc0zvWdjBnN8miZPpvjEpYclywPaS4N7eLcpdjlie
+	 rPWVkKgAdv7c+bFwriBKH4dbQBdQ1SsYuYHA9r9YmfUpe4zhxrvDN6Og2nieGxG03wBHr
+	 HMP4CcAygF67fyK1IogDSDCvj6ASVzMDI6BcAPNEolP1du+SKtp52RG3ZlTlzfTR/aZdy
+	 u4U+QYRRO0Thgy5VI1NYDuPRVTygVDgHAlwsbsnxUm/WxUBwkV+RAYk6l1pdVeSRut3Fh
+	 4y8UpoHkqo9f9KXU6TpmsRJzdGBvxyoZrW4R8KfgMzOSeHnExP8CJVqrgFlHyKixlSQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 3A8581F000CA;
+	Sat,  2 Jan 2027 01:06:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798851626;
-	bh=uBb6VuMSOo2qg+UOm11sn/H2cnbvmuU4w5Q2qfXrqI4=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=R7WIsb6B1KbBAH79L+dnXYDaH3Fx3fwyUNzDAjxmeE4e2j94iB9JJORkigD9lquvN
-	 0dbpGIDvzHMgRjwaDEKq96RRS8r+joNc5QwpQDFUyjRc8Zr/tke8AYi8qUOj2f5BXH
-	 WrG/aEJ3+lELQ2+OVou6AhPFrrrByUA1JVTnW1IVF+jFNug6wAZwpJSZlf+BRveFb1
-	 rB2ViKMmLAjaPLetWEWkepYGWtehy8oFGdH9m5hukybBL6FioTWLtVzZJlkalQRK7R
-	 XoeOcjvnHonAgNa+nnbWSbIDO2XSQ9mppKYw9Lz54k5XgjaqIQ/WZzwLNGtQ2cPb+x
-	 aMST2HzZFFIpg==
-Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c599d98db65so1090653366b.1
-        for <stable@vger.kernel.org>; Fri, 01 Jan 2027 17:00:26 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErH6/+2ebyR7JS8XdqyPhBTnOAZgzHqyeGSbPKIEoj2Zj6TerFgnvl7AYzNbaDxJRZSKSZOzOl4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGu4VYBsPn4GfMwRXfYPPu5D8qrbZY0XQrqn7AqETgWm0nXvOzn
-	iM20QTPS2mK22GXZ7HzAQeqQIzLZCj5nu5h4ZlJY5iHl/lBPvDL14MAtnx2tkyLUhVxLbYYwX0F
-	AkMMoKhDxRCgCvov//kSWpcXFOmBDBpE=
-X-Received: by 2002:a17:907:3cc3:b0:c5a:ac79:55e2 with SMTP id
- a640c23a62f3a-c5aac795c15mr289069266b.42.1798851625101; Fri, 01 Jan 2027
- 17:00:25 -0800 (PST)
+	s=k20260515; t=1798852005;
+	bh=QDpeZMwKa45q/5p5B3p+LP4IKjQ42sYRNUUzDzvGXwc=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=MkhBX6erO8YKAzMFY5IXBf1n5PpaGvuLf+MfAvuhg6XKUHvjJosZnx664REmNpzME
+	 D4qwc/fg1u1ncwyLNaYfZ2RyYkGFM+MvNprsFkiZueC9qw4ExiZ5T7GhMwelytlewq
+	 OQciwwDyC04XiVi55f0zML7WY4t2XfDQqrz0plK2h0ylI0kpVzgUFx2SWkDlt/b83E
+	 7FLTnU8BaeXfBexyBQFs/7HoktLiQkvfQWf7RknKIs3eBQNvW1H4wXvKJEH01Q6NAx
+	 WlUvF8DhfHAgWtoIKIL7hYA1ykkT2yPRo1noyxDQ7h0PFMpupu6Q5hovbXiR1MXOyI
+	 NAZFznahsk5jA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 7F313593BF;
+	Sat,  2 Jan 2027 01:06:44 +0000 (UTC)
+From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
+Date: Sat, 02 Jan 2027 02:06:38 +0100
+Subject: [PATCH] ceph: don't decrypt a sync read that found no object
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,52 +82,105 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261231-b4-ntfs-compress-fix-v9-0-42fb848c3f49@proton.me> <47edb7f6-5fcf-46d8-a5bc-bfd04073630f@163.com>
-In-Reply-To: <47edb7f6-5fcf-46d8-a5bc-bfd04073630f@163.com>
-From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Sat, 2 Jan 2027 10:00:12 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd-YSrQQOOVyKAypSTR5kXGCXKnwxRxk0OeKH+oh6SA_0w@mail.gmail.com>
-X-Gm-Features: Aa3M54rzRM7xHBRKQTxtTxLsb2IB5f31ruffmpkmUxe5DPPGS3byajbCDPRiPtE
-Message-ID: <CAKYAXd-YSrQQOOVyKAypSTR5kXGCXKnwxRxk0OeKH+oh6SA_0w@mail.gmail.com>
-Subject: Re: [PATCH v9 00/16] ntfs: compressed write fixes
-To: liubaolin <liubaolin12138@163.com>
-Cc: ernest.borowski.git@proton.me, Hyunchul Lee <hyc.lee@gmail.com>, ntfs@lists.linux.dev, 
-	stable@vger.kernel.org, Baolin Liu <liubaolin@kylinos.cn>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20270102-ceph-fscrypt-sync-read-enoent-v1-1-652d87bf2c8f@clyso.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CMBAF0KuQWTtJ26RivIpxUYaP1EVpOpVIC
+ He36vJt3k6KEqF07XYqWKPGJTXYU0cyh/QAx7GZnHG9scaxIM88qZQtV9YtCReEkZEWpMre4zJ
+ 4K33wZ2pHLpji+/ff7n/ra3hC6jel4/gAMHr7F4EAAAA=
+X-Change-ID: 20270102-ceph-fscrypt-sync-read-enoent-55e8b51c7a56
+To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
+ Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, Xiubo Li <xiubo.li@clyso.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798852002; l=3098;
+ i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
+ bh=cFPgT2a5IOvlLWmSaOy9aiXuxGwwuirod5WaViPBog0=;
+ b=9oyBBpbdmJJ5okpe5gk9kdixaNfhI/EyW4cRaRkZruLmiyQ/xaCu1AeiRgBN4kX5pN680n/5+
+ kg1SqQNvOPjAheETme8uc4lq58jQozjaW5TdFDtuJuFQKAq6B/Vma38
+X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
+ pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
+X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
+ auth_id=840
+X-Original-From: Xiubo Li <xiubo.li@clyso.com>
+Reply-To: xiubo.li@clyso.com
+Content-Transfer-Encoding: 7bit
 
-On Fri, Jan 1, 2027 at 10:55=E2=80=AFPM liubaolin <liubaolin12138@163.com> =
-wrote:
->
->
->
-> =E5=9C=A8 2027/1/1 01:11, Ernest Borowski via B4 Relay =E5=86=99=E9=81=93=
-:
-> > Writing to a compressed file on a volume whose free space is fragmented
-> > overwrites other files, directory index blocks and MFT records.
-> > ntfs_write_cb() asks for one contiguous run, gets a shorter one, and
-> > still writes the whole compression block there. Patch 3 fixes that, and
-> > the other patches fix bugs found while testing it.
-> >
-> > The reproducers are in https://github.com/xerrni/linux-ntfs
-> > (tests/*compressed_*.sh and tests/ntfs_punch_hole_errors.sh). One
-> > of them, ntfs_compressed_reread, needs patch 1 of Baolin Liu's large
-> > folio series [2]. That patch applies on top of this series as it is.
-> > Please take it together with this series, which lets some writes succee=
-d
-> > that fail today and that depend on correct reads. The series applies
->
-> Hi Ernest,
->     [2] is v4 of that series; it is at v6 now, and its patch 1 is
-> 20270101103427.3388463-2-baolin.liu@linux.dev, changed since v4 and
-> with no open Sashiko comment.  It also takes the compressed reads off
-> the block device page cache, which is where the Sashiko comment on
-> 12/16 comes from.  On today's ntfs-next, 8f2594c03330, this series and
-> that patch do not conflict in either order; only 01/16 fails to apply,
-> against "lock named streams and base inodes in rename order" in ea.c
-> and file.c, with or without that patch.
->     Namjae, taking 01/10 of my series before this one is fine with me.
-Thanks for checking both series and pointing out that your patch fixes
-the issue reported by Sashiko on 12/16!
-I have applied your 1/10 and Ernest's 16 patches to #ntfs-next after
-fixing conflicts.
+From: Xiubo Li <xiubo.li@clyso.com>
+
+__ceph_sync_read() of an encrypted inode allocates the extent map of the
+sparse read with kmalloc() and sets sparse_ext_cnt to the number of
+entries allocated; the reply then fills in both.  If the object does not
+exist, the OSD returns -ENOENT and no map.  The error is turned into a
+read of 0 bytes, but the pages still go to
+ceph_fscrypt_decrypt_extents(), with the uninitialised map.
+
+With init_on_alloc the entry is zero and nothing happens.  Without it the
+offset and length are whatever was in the slab: mostly the read fails
+with -EIO ("bad encrypted sparse extent"), and if both look aligned,
+pages far outside of the page array are decrypted:
+
+  Oops: general protection fault, probably for non-canonical address
+  RIP: 0010:aes_xts_decrypt_aesni_avx+0x71/0x380
+   fscrypt_decrypt_block_inplace+0x38/0x50
+   ceph_fscrypt_decrypt_pages+0x8d/0xe0 [ceph]
+   ceph_fscrypt_decrypt_extents+0x179/0x2a0 [ceph]
+   __ceph_sync_read+0x764/0x930 [ceph]
+   fill_fscrypt_truncate.constprop.0+0x20a/0x540 [ceph]
+   __ceph_setattr+0x4bb/0x1130 [ceph]
+
+The decryption used to be skipped unless ret > 0.  The commit below
+dropped that check when it made errors bail out earlier, but a missing
+object gets here with ret == 0.  Only decrypt if there is data, as before.
+
+Tested on testing with a script that, in a directory of a
+test_dummy_encryption mount, truncates a sparse file to a size within a
+hole and then reads that hole and the data before it with sync reads,
+while a second mount has the file open for writing.  One run of 25 s each,
+init_on_alloc=0:
+
+                       without this patch       with it
+  release kernel
+    truncates failed   5094 of 5094 (EIO)       0 of 2256
+    reads failed       10188 of 20376 (EIO)     0 of 9024
+  KASAN kernel         use-after-free in        0 of 141 truncates,
+                       decrypt_pages(), Oops    0 of 564 reads failed
+
+fsx in such a directory fails with -EIO in a truncate without this patch
+and completes its 3000 operations with it.
+
+Fixes: 9abee475803f ("ceph: improve error handling and short/overflow-read logic in __ceph_sync_read()")
+Cc: stable@vger.kernel.org
+Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
+---
+A sync read of an encrypted file decrypts with an uninitialised extent map
+if the object does not exist.  That mostly fails with -EIO, and sometimes
+crashes the kernel.
+---
+ fs/ceph/file.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/fs/ceph/file.c b/fs/ceph/file.c
+index 09993acee60a..1e26f2422c58 100644
+--- a/fs/ceph/file.c
++++ b/fs/ceph/file.c
+@@ -1289,7 +1289,8 @@ ssize_t __ceph_sync_read(struct inode *inode, loff_t *ki_pos,
+ 			break;
+ 		}
+ 
+-		if (IS_ENCRYPTED(inode)) {
++		/* on -ENOENT the extent map was never filled in */
++		if (IS_ENCRYPTED(inode) && ret > 0) {
+ 			int fret;
+ 
+ 			fret = ceph_fscrypt_decrypt_extents(inode, pages,
+
+---
+base-commit: 5f079b892c317c89c2dbc0d0135e55b33d11a9dc
+change-id: 20270102-ceph-fscrypt-sync-read-enoent-55e8b51c7a56
+
+Best regards,
+--  
+Xiubo Li <xiubo.li@clyso.com>
+
+
