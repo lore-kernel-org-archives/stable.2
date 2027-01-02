@@ -1,57 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798880471;
-	b=0MDrkoCdZXWg3p14XGGvcNResoUKIJJjZTRT9KFuzI0Ize6A3DXKyEPL83QF1reVJysn
-	 gldfEDLDXJ9iP5v40dZjwZj3zToCoUswr24543uFYD60m7d8vZw8AWAm70VCsi1Gb8x/J
-	 VHRyqe7OUHMqOj5Vn5LLahEtY0E6rD/jmy/oiyx7iQyVHHVHPOklDcKwzp3354IfySkIQ
-	 4/Gb+VcMBNa445LgIegKqQYyV2juOCTfnTmuVR52CaM7lT70oWBE92Hx3m73tNyVMdAlH
-	 n/yKtcZHoQYYvLUOUAYxSQx8OH2RLQXHtLYDV090UyW74laxhiKv/8A5bR4BEgUIPww==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798880471;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=GkjrMQUdgkjkCSU1gm3CVy+hi1B0a1234LlpxhXLtmY=;
-	b=BiErO+dLjBo3+6UccRI0TMjhwkcLwMa4whrEr29ty26WPjvudlEiAg7vPTNNJdCwaSq/
-	 kvNHwigzqXB9uWFXni7i+N7312nLr9kyIv6wiyoFYWlQEf8UiJYKHYIZ/l79/wfEWl3jG
-	 Qk3fzSGUfAhWebIhWzOOp4Pp5kQwApQGZh/prOW69QFiX0tz4FRgvxveuuydBf3xk9oyZ
-	 VBFY2FV8WRZc/2Tz6pXkHfWDq1f7nlu70pvtaw+aBAybRHw8RnrAgNHPifs8mTbJECE4B
-	 CRb9N6R+ptWk5fcFBeXBNS8ppmUEpWqZlgEK0noki7ZgujLPX9KgTOCSYlFld6IEkCA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=LkjNlC8T;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798880604;
+	b=jrC2pJH1RHpNT3WiVpU87G30J1wXL2b2OdDFmnZ4S9lw8KXn/dn4dJYtneDdvvNq63wr
+	 Gt/aPArxz1dyH9cRnG8LRROPa76Fvw/6avMTJ29sa8qUNIEQWlP58vTLnG+Y2kAfbM41t
+	 LP6G1YKFXgZ5s9BCa4qHFgaetbA4LW1Ik6czXWS2VBccyc4INv7RodNPSGFzfqa+nM1uu
+	 BdDUSoquAvii2yeD5xJg2JAFnJNkvsa73zBZ4HpChJ+vXBi8NQ2trwRsFc/p9hqoST1Xh
+	 Hk/gA0OvsSeQd/TUidWlBP3EV+lonJehmYIKVVn7sbO+SsoioVW4FY7E3mntNg1+pZg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798880604;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=eUTBbnyRHGE0eY8P5NyMYg54UKdIB1YcFpIED+/RuHk=;
+	b=16usmsUxCv89+sThlmC4O6en9Ad0vfEuqfo5TXe0Lp3R3fRL/5kGM1+dc3Z2AmYaSUTL
+	 emYFqfNDTUFuvmvPm1h7E+6RZoMn+mXL+ZOIglXTvZ7lXv+5buvPKCh5hOGnTGAeUW+tN
+	 bEJjg6m6Ip/wltPoLVLBFEIpm7rtKq+mojbcIH9G3h2BwKvnh6jkoANDlo3tFoztv3P83
+	 nxf5Brt7c6IUtx9jAAZFs24/MxZaCCPBiHQ8ESPQXrfqYKmXUYCo2zThROCka3TrCBFLs
+	 O6PdWN7aSm+8lREbPfoSg8Z67ZGgzW4qNwbFoQf1g6FeCNc1kGJZ6N8oy5s1C+HQuLg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fp5QCXi6;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE059606A31F;
+	Sat,  2 Jan 2027 09:03:23 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fp5QCXi6
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798880603;
+	b=xyUifngKqEypbSIoMzcFLRarYOheWhL0CZScYrcGIvxhG1mQspYnAp7qdqudbtb13X45
+	 jKvlETOdjcNJjFeph/UG4qY1q3O9gYp50qR2Fyklt9nqa1rPbU4gsOw1Ep6xLvQBEypxA
+	 WatUj4gxhmXHVpxlS9AoVgUcxg68AVmCor1lxx8nfNSggQY8oWvVeIsBD3v5HuH+vb10G
+	 EcdWM2MDp15MvxFonAIPlRH4yqaOKpY8jDo2wAN+eccTj6tuQL3LQPnp1g7vxnd72ghT9
+	 RikhTuOm7otrPx+dkgnv+BP3CZUX1dxiuZ8o8JV+OfiRpu3Mdxnou2ts946rH4syh5g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798880603;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=eUTBbnyRHGE0eY8P5NyMYg54UKdIB1YcFpIED+/RuHk=;
+	b=sjuiEnmoQgyeQ5KtyoZxFXRofgpSEr2sKjCmJ8yxOxYIIKVvWdU0KRQqZSOFpD6zS7gu
+	 lT0XXpZnH4KaLPutQZiwinLgl0jshQuqzzWupEM5usst0E/N05rLvoL8DOu1k3oinbrlf
+	 rJf80zqQdiTMy7kBF1gVmqFH2Vr5vbvffQRNxrbJfF0P2Le04UPskGPxkNySSeBiN9T87
+	 hvc2nmsaTjKGtc/R/DRnMo1UANZKboWiHn0PeQ3EMxC1H60bVoof8KyPltK/74SS8WBBr
+	 hB7GmtBDmMGZpIuKO8APK0F8c4dORufrDByxQirnKH5L+Nu2hhVDK00m+236nukyYAw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40C4B606A31F;
-	Sat,  2 Jan 2027 09:01:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40C4B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=LkjNlC8T
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Gk
-	jrMQUdgkjkCSU1gm3CVy+hi1B0a1234LlpxhXLtmY=; b=LkjNlC8TuRHQ57pAEN
-	Cf+dP3xycGTiDNDn8DgDnvjChtqu7sjzYvkke04nDi+SvitFBwdtM4FfgrNEIc6I
-	sy/Z9IZ1NXmHsCm3X609SVW+7ctOGaX5/v2WEz874PvkkYcv8RnTw5hgpyJNJi8M
-	gnfzQdM50zR14Sd35y7nACZBg=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3l8vCvDhrTdyPUA--.32813S2;
-	Sat, 02 Jan 2027 17:00:51 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: mkp@kernel.org
-Cc: linux-scsi@vger.kernel.org,
-	target-devel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] scsi: target: core: keep dev_reservation_lock in REGISTER AND MOVE
-Date: Sat,  2 Jan 2027 17:00:49 +0800
-Message-ID: <20270102090049.3264550-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
+	by smtp.kernel.org (Postfix) with ESMTPS id A5AAD1F000C4;
+	Sat,  2 Jan 2027 09:03:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798880603;
+	bh=eUTBbnyRHGE0eY8P5NyMYg54UKdIB1YcFpIED+/RuHk=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=fp5QCXi659gFC2ZXH8m+AyrokDBZFtKdPpkbjWbe52jL8+DHlbyYk/n7EIXeWy7Yi
+	 xUM6IzAuoMVbHvB8kZgfqIxygLY12MxIFC2bw+8UufDTkdzeB7WJVm83QLLTqJRZwG
+	 SptxK/aqjvhTnDzomn5Hf3/fCW0WRuFldM1rrdogMg4JcuMrDpZHXVJHmZ5UTIAnH+
+	 zWp3sRpC1ET1xjjjtL6U7b4Iz3QImhZNteA/AmW2F+uq/nn1TIOgOi0GGFwSu4PNjZ
+	 bxbJndUMUpENJpj7u5lk3P1gdRe7RYF8EXgjFFRwtdXfWkb4+MbxPFE6v15fXwhdrm
+	 +3c0t8/W9Ntig==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 0050C594FD;
+	Sat,  2 Jan 2027 09:03:21 +0000 (UTC)
+From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
+Date: Sat, 02 Jan 2027 10:03:17 +0100
+Subject: [PATCH v2] ceph: zero the holes that a partial write to an
+ encrypted file reads
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,105 +83,251 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3l8vCvDhrTdyPUA--.32813S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxAFy3XF47Zr48Jw13XFy3twb_yoWrArWfpF
-	WrWa42kas7GFW7urW5uF4kAry09a48GF43Cr4xXryIvrn8G34ayr12g3y3tFn8JF4kuFWj
-	qFWqvryY93WDAFDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07Uv9aQUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7gNImGs4vMO+rQAA3C
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20270102-ceph-fscrypt-rmw-hole-v2-1-26956780afc1@clyso.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNQQ6CMBBFr0Jm7RhaQYwr72FY0GGwNUCbDqKEc
+ HcBD+DyJe+/P4NwdCxwTWaIPDpxvl9BHxIgW/UPRlevDDrVRapSjcTBYiMUpzBg7N5ofcuoT0V
+ uLmSyc2Zg3YbIjfvs3Xv5Y3mZJ9OwxTbDOhl8nPbjUW3ev49RoUJtsppMYSqd1zdqJ/FH8h2Uy
+ 7J8AfHUHHTMAAAA
+X-Change-ID: 20270102-ceph-fscrypt-rmw-hole-2375b8cb464b
+To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
+ Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, Zong Cao <zong.carry@gmail.com>, 
+ Xiubo Li <xiubo.li@clyso.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798880599; l=8148;
+ i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
+ bh=kXzgDMPSSzSopaMgn3dVc68u4IdxalGzwqIUQruiMcU=;
+ b=W08XJQI6DSBri/WR4SC+bGPFBEevSGOt4KI1OdSQs7Mu2H3BETCjNFsRMNEcfAHTp+Zxbw81a
+ Fvs7lPMrrR5AIf58YkeIOfg4k33Lf4E5WNzz46co0vcwicVsC3wm/84
+X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
+ pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
+X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
+ auth_id=840
+X-Original-From: Xiubo Li <xiubo.li@clyso.com>
+Reply-To: xiubo.li@clyso.com
+Content-Transfer-Encoding: 7bit
 
-core_scsi3_emulate_pro_register_and_move() drops
-dev->dev_reservation_lock around core_scsi3_alloc_registration() and
-re-acquires it afterwards. During that window, a concurrent RELEASE,
-CLEAR, PREEMPT, or REGISTER can clear or replace
-dev->dev_pr_res_holder, remove the newly added dest_pr_reg, or race on
-dev->t10_pr.pr_generation++ inside __core_scsi3_add_registration().
+From: Xiubo Li <xiubo.li@clyso.com>
 
-Without holding dev->dev_reservation_lock continuously, the code can
-dereference a NULL dest_pr_reg, pass a NULL holder to
-__core_scsi3_complete_pro_release(), or overwrite a newly established
-reservation holder.
+A synchronous write to part of a crypto block reads the block, decrypts it,
+copies the data over it and writes it back encrypted.  If the block is a
+hole there is no ciphertext: the sparse read puts nothing in the page and
+returns no extent.  The code then zeroes the page only up to the start of
+the block (nothing at all with 4K pages) if it is the first block, and
+decrypts the first and the last block regardless.  So the bytes around the
+data become garbage, which is written to the file: silent corruption of
+data that should read as zeroes.
 
-Keep dev->dev_reservation_lock held across
-__core_scsi3_alloc_registration() and __core_scsi3_add_registration().
-With all_tg_pt set to 0 and a non-NULL dest_se_deve, allocation only
-uses GFP_ATOMIC and takes no locks. __core_scsi3_add_registration()
-with register_move set to 1 expects dev->dev_reservation_lock held and
-acquires registration_lock in the standard order. Take the caller
-pr_res_holders reference before publishing dest_pr_reg, removing the
-second lookup, and snapshot pr_res_generation before unlocking.
+If the object does not exist there is no decryption, but for the first
+block the same wrong range is zeroed.  What was in the newly allocated
+page is then written to the file, unless init_on_alloc has zeroed it.
 
-Found by LLM-assisted static analysis.
-Compile-tested with W=1 on x86_64; not tested on real hardware.
+Zero the whole block in both cases, and only decrypt a block that was read.
+Put that in a helper, as the first and the last block need the same.
 
-Fixes: 80bfdfa92481 ("target/pr: Use atomic bitop for se_dev_entry->deve_flags reservation check")
+The check of the extent only looked at where it ends, so an extent that
+covers just the end of the block was decrypted as if it was the whole
+block.  Check offset and length, as the read path does: a write to such a
+block now fails with -EIO, like a read of it, 16 of 16 tries each.
+
+Tested with a test_dummy_encryption mount, 4M objects and a second client
+that has the file open, which makes the writes synchronous.  Each write is
+compared with what the second client reads, 20 tries each, number of tries
+with wrong data (release kernel, init_on_alloc=0, Ceph main 764a27d2e60b):
+
+  written to                            without this patch   with it
+  a hole in an existing object
+    50 bytes at 100 of a block                          20         0
+    50 bytes at 0 of a block                            20         0
+    the last 96 bytes of a block                        20         0
+    3000 bytes over two blocks                          20         0
+  a missing object
+    50 bytes at 100 of a block                          20         0
+    50 bytes at 0 of a block                             0         0
+    the last 96 bytes of a block                        20         0
+    3000 bytes over two blocks                          20         0
+  3000 bytes over two blocks
+    data and data                                        0         0
+    data and a hole                                     20         0
+    a hole and data                                     20         0
+
+With init_on_alloc=1 the writes to a missing object are right without this
+patch too, those to a hole in an existing object are not.
+
+Fixes: 33a5f1709a44 ("ceph: add read/modify/write to ceph_sync_write")
 Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
+Reviewed-by: Zong Cao <zong.carry@gmail.com>
+Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
 ---
- drivers/target/target_core_pr.c | 25 +++++++++++++++----------
- 1 file changed, 15 insertions(+), 10 deletions(-)
+Testing this needs "ceph: don't decrypt a sync read that found no object",
+sent separately: without it, reading a hole can crash the kernel.  The two
+patches do not depend on each other otherwise.
 
-diff --git a/drivers/target/target_core_pr.c b/drivers/target/target_core_pr.c
-index ca1a2802aa22..e19f29f36929 100644
---- a/drivers/target/target_core_pr.c
-+++ b/drivers/target/target_core_pr.c
-@@ -3162,7 +3162,7 @@ core_scsi3_emulate_pro_register_and_move(struct se_cmd *cmd, u64 res_key,
- 	unsigned char *buf;
- 	unsigned char initiator_str[TRANSPORT_IQN_LEN];
- 	char *iport_ptr = NULL, i_buf[PR_REG_ISID_ID_LEN] = { };
--	u32 tid_len, tmp_tid_len;
-+	u32 tid_len, tmp_tid_len, pr_res_generation;
- 	int new_reg = 0, type, scope, matching_iname;
- 	sense_reason_t ret;
- 	unsigned short rtpi;
-@@ -3459,16 +3459,21 @@ core_scsi3_emulate_pro_register_and_move(struct se_cmd *cmd, u64 res_key,
- 	if (!dest_pr_reg) {
- 		struct se_lun *dest_lun = dest_se_deve->se_lun;
+Writes over two blocks beyond the first object also need the fix of the
+offset of the second read that Zong Cao found in the review of v1.
+---
+Changes in v2:
+- Check offset and length of the extent, not only its end (Zong Cao).
+- Add Zong's Reviewed-by, rebase to the current testing branch.
+- Link to v1: https://patch.msgid.link/20270102-ceph-fscrypt-rmw-hole-v1-1-2b4dcb7ba25d@clyso.com
+---
+ fs/ceph/file.c | 110 ++++++++++++++++++++++++++-------------------------------
+ 1 file changed, 50 insertions(+), 60 deletions(-)
+
+diff --git a/fs/ceph/file.c b/fs/ceph/file.c
+index 09993acee60a..686b44c404a2 100644
+--- a/fs/ceph/file.c
++++ b/fs/ceph/file.c
+@@ -1854,6 +1854,38 @@ ceph_direct_read_write(struct kiocb *iocb, struct iov_iter *iter,
+ 	return ret;
+ }
  
--		spin_unlock(&dev->dev_reservation_lock);
--		if (core_scsi3_alloc_registration(cmd->se_dev, dest_node_acl,
--					dest_lun, dest_se_deve, dest_se_deve->mapped_lun,
--					iport_ptr, sa_res_key, 0, aptpl, 2, 1)) {
-+		dest_pr_reg =
-+			__core_scsi3_alloc_registration(cmd->se_dev,
-+							dest_node_acl,
-+							dest_lun, dest_se_deve,
-+							dest_se_deve->mapped_lun,
-+							iport_ptr, sa_res_key,
-+							0, aptpl);
-+		if (!dest_pr_reg) {
-+			spin_unlock(&dev->dev_reservation_lock);
- 			ret = TCM_INSUFFICIENT_REGISTRATION_RESOURCES;
- 			goto out;
++static void ceph_fscrypt_zero_block(struct page *page, u64 pos)
++{
++	unsigned int off = offset_in_page(pos);
++
++	zero_user_segment(page, off, off + CEPH_FSCRYPT_BLOCK_SIZE);
++}
++
++/*
++ * Prepare the crypto block at @pos for a partial overwrite, after the sparse
++ * read @op of just that block: decrypt it, or zero it if it is a hole.  There
++ * is no ciphertext for a hole, and nothing was received into the page.
++ */
++static int ceph_fscrypt_rmw_block(struct inode *inode,
++				  struct ceph_osd_req_op *op,
++				  struct page *page, u64 pos)
++{
++	if (op->extent.sparse_ext_cnt == 0) {
++		ceph_fscrypt_zero_block(page, pos);
++		return 0;
++	}
++
++	if (op->extent.sparse_ext_cnt != 1 ||
++	    op->extent.sparse_ext[0].off != op->extent.offset ||
++	    op->extent.sparse_ext[0].len != CEPH_FSCRYPT_BLOCK_SIZE)
++		return -EIO;
++
++	return ceph_fscrypt_decrypt_block_inplace(inode, page,
++						  CEPH_FSCRYPT_BLOCK_SIZE,
++						  offset_in_page(pos),
++						  pos >> CEPH_FSCRYPT_BLOCK_SHIFT);
++}
++
+ /*
+  * Synchronous write, straight from __user pointer or user pages.
+  *
+@@ -2052,16 +2084,14 @@ ceph_sync_write(struct kiocb *iocb, struct iov_iter *from, loff_t pos,
+ 				ret = 0;
+ 
+ 				/*
+-				 * zero out the soon-to-be uncopied parts of the
+-				 * first and last pages.
++				 * zero out the first and last blocks, the data
++				 * is copied over them.
+ 				 */
+ 				if (first)
+-					zero_user_segment(pages[0], 0,
+-							  offset_in_page(first_pos));
++					ceph_fscrypt_zero_block(pages[0], first_pos);
+ 				if (last)
+-					zero_user_segment(pages[num_pages - 1],
+-							  offset_in_page(last_pos),
+-							  PAGE_SIZE);
++					ceph_fscrypt_zero_block(pages[num_pages - 1],
++								last_pos);
+ 			} else {
+ 				if (ret < 0) {
+ 					ceph_osdc_put_request(req);
+@@ -2069,66 +2099,26 @@ ceph_sync_write(struct kiocb *iocb, struct iov_iter *from, loff_t pos,
+ 					break;
+ 				}
+ 
+-				op = &req->r_ops[0];
+-				if (op->extent.sparse_ext_cnt == 0) {
+-					if (first)
+-						zero_user_segment(pages[0], 0,
+-								  offset_in_page(first_pos));
+-					else
+-						zero_user_segment(pages[num_pages - 1],
+-								  offset_in_page(last_pos),
+-								  PAGE_SIZE);
+-				} else if (op->extent.sparse_ext_cnt != 1 ||
+-					   ceph_sparse_ext_map_end(op) !=
+-						CEPH_FSCRYPT_BLOCK_SIZE) {
+-					ret = -EIO;
+-					ceph_osdc_put_request(req);
+-					ceph_release_page_vector(pages, num_pages);
+-					break;
+-				}
+-
+-				if (first && last) {
+-					op = &req->r_ops[1];
+-					if (op->extent.sparse_ext_cnt == 0) {
+-						zero_user_segment(pages[num_pages - 1],
+-								  offset_in_page(last_pos),
+-								  PAGE_SIZE);
+-					} else if (op->extent.sparse_ext_cnt != 1 ||
+-						   ceph_sparse_ext_map_end(op) !=
+-							CEPH_FSCRYPT_BLOCK_SIZE) {
+-						ret = -EIO;
+-						ceph_osdc_put_request(req);
+-						ceph_release_page_vector(pages, num_pages);
+-						break;
+-					}
+-				}
+-
+ 				/* Grab assert version. It must be non-zero. */
+ 				assert_ver = req->r_version;
+ 				WARN_ON_ONCE(ret > 0 && assert_ver == 0);
+ 
+-				ceph_osdc_put_request(req);
++				op = &req->r_ops[0];
+ 				if (first) {
+-					ret = ceph_fscrypt_decrypt_block_inplace(inode,
+-							pages[0], CEPH_FSCRYPT_BLOCK_SIZE,
+-							offset_in_page(first_pos),
+-							first_pos >> CEPH_FSCRYPT_BLOCK_SHIFT);
+-					if (ret < 0) {
+-						ceph_release_page_vector(pages, num_pages);
+-						break;
+-					}
++					ret = ceph_fscrypt_rmw_block(inode, op, pages[0],
++								     first_pos);
++					op++;
+ 				}
+-				if (last) {
+-					ret = ceph_fscrypt_decrypt_block_inplace(inode,
+-							pages[num_pages - 1],
+-							CEPH_FSCRYPT_BLOCK_SIZE,
+-							offset_in_page(last_pos),
+-							last_pos >> CEPH_FSCRYPT_BLOCK_SHIFT);
+-					if (ret < 0) {
+-						ceph_release_page_vector(pages, num_pages);
+-						break;
+-					}
++				if (ret >= 0 && last)
++					ret = ceph_fscrypt_rmw_block(inode, op,
++								     pages[num_pages - 1],
++								     last_pos);
++				if (ret < 0) {
++					ceph_osdc_put_request(req);
++					ceph_release_page_vector(pages, num_pages);
++					break;
+ 				}
++				ceph_osdc_put_request(req);
+ 			}
  		}
--		spin_lock(&dev->dev_reservation_lock);
--		dest_pr_reg = __core_scsi3_locate_pr_reg(dev, dest_node_acl,
--						iport_ptr);
-+		atomic_inc_mb(&dest_pr_reg->pr_res_holders);
-+		__core_scsi3_add_registration(cmd->se_dev, dest_node_acl,
-+					      dest_pr_reg, 2, 1);
- 		new_reg = 1;
- 	} else {
- 		/*
-@@ -3498,13 +3503,13 @@ core_scsi3_emulate_pro_register_and_move(struct se_cmd *cmd, u64 res_key,
- 	 */
- 	if (!new_reg)
- 		dest_pr_reg->pr_res_generation = pr_tmpl->pr_generation++;
-+	pr_res_generation = dest_pr_reg->pr_res_generation;
- 	spin_unlock(&dev->dev_reservation_lock);
  
- 	pr_debug("SPC-3 PR [%s] Service Action: REGISTER_AND_MOVE"
- 		" created new reservation holder TYPE: %s on object RTPI:"
- 		" %hu  PRGeneration: 0x%08x\n", dest_tf_ops->fabric_name,
--		core_scsi3_pr_dump_type(type), rtpi,
--		dest_pr_reg->pr_res_generation);
-+		core_scsi3_pr_dump_type(type), rtpi, pr_res_generation);
- 	pr_debug("SPC-3 PR Successfully moved reservation from"
- 		" %s Fabric Node: %s%s -> %s Fabric Node: %s %s\n",
- 		tf_ops->fabric_name, pr_reg_nacl->initiatorname,
 
-base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
--- 
-2.43.0
+---
+base-commit: bdf85c3de6e273e7b5b17d71076ffaaeeb61f16a
+change-id: 20270102-ceph-fscrypt-rmw-hole-2375b8cb464b
+
+Best regards,
+--  
+Xiubo Li <xiubo.li@clyso.com>
+
 
