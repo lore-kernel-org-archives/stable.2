@@ -1,58 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798881086;
-	b=D7Q9z5eO04WwOjAjtQRFZ2x9at8KjdLX/5Dsmkp5ixSSM1LNm4IrkB9TU6HPLrs4Ca4x
-	 fbLNttk7Zswa7GQDbGRl/zMyX3JiTyT/U3nIPVrq4mnpuJL1ZgOWfeX5kqPxDlEQPfwZv
-	 UZIF7a0fB2FRDL7ltHKRPQZCyDgkt3hKXZYLm6PPbaH3dPxzInUr6CXZ9y+rBxE8wwYkn
-	 PUg5CLgpdULeBtOQOSEFlAphtYIJ5F7PX6I/4Ab4+B8v+fjhtE64SiMKt8Ql5v4RyuDWj
-	 pYL9/GQCblyyPqm9UxADu3r3VyDGAewWz7FCRbnqDspi2Z2RdOlpbpTJD15gN1aI3Cw==
+	t=1798882121;
+	b=Q5Y3POVu88yikLQSRN20rZXWoapU0vCtKoMCuoaZPHWmFWxxgADAMyo1iff9ubvKWDZu
+	 WzvooL/4AorkNZTp0bHtrOMryViXlUTbTw9oMPNA+FuJMnBkA5Zht15zN4CX9tZYTsxO3
+	 NkuaT3I29n0HTsIEIMRsSsFnrF/x5XSc+h+z77LKgD+lehFlxfUM4DMa0k7LJs4mzM5Il
+	 6foTJY2YP0fqKxgNH/jXN9f8pcEaa86dlWG04ddH3fOU5/XUvQMspAj8WazyFhPgvtT6v
+	 KBjSiRzg2j32VL9w4HncVCL2kJIxSep35EchNcZDjMe1XgaW12YeZAKS16Rj8LeYX4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798881086;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=7Eq0CN4veEknQEyAA2EaxCNVhEmYfOysEJFC3vFKZPg=;
-	b=elGVaS0buP5oVoWumKHqEQDcHVDuRhSFGTXlikBLpuQVPID1wBgmYUwPw5t6Faipk/rw
-	 JXSzOCeGxVCmjVoZ11CAa2Ot+5lqmE3Hti7aVqm5hm53iNCkrFng3K7KRyCbkNcoq5AnM
-	 cSlaCoVS8KPFZUqqgMl27uZbUhk0cr1ng1DRIgk7oqsU5FKg22LDaa7qOcfBYNPFV8wwt
-	 h31rh8hDzI1aonMV7S0POAKCpkuMn52qjOfr3Ckp80ClGcb/3OIrhYqvdUMObYn5qQ9+w
-	 znQ5H05ExRn3W6y1cvMXMVhisZX0K/Q85/YJq9b52XE0/Lg+FcQneOIT6PqxqgapoZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798882121;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Pa/TbJRmWKWE7pFuBWEULFZNXQ7y/AZxBUP8zygD+T0=;
+	b=0W8DqvngQH9RamY/7p4Db4EZLPMupiVFB8vJ5C9hehtZd6+tJ4pBflaZIBuja7+gPs9a
+	 X8xcWnmvCMyC1nQygfsgFgGj2+DB6ZzsKsB64qaCy0xNbRNEFeDmSTUI09S7N6eU1q4VY
+	 vH1W843m8nH9h9wuyiTnBwXuy5yw2KT48nJ5EedNqrp8EfQjaeVwX/pWJ+ngJ9A5McDEB
+	 y4A6MBELYox8XQ0IEZzO/h+BhRYxJHHLkOEjW9tL3FiK37pjYMG0LsnCrWomKFpVczqEW
+	 7OagYEietuTGWkgHvs0DHiscRcR8rFw+25waO95SkiBBAIoZ8YYMNeWW/bhC3cW4I4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=EY21b6au;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NHtajD1A;
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 539A6606A31F;
-	Sat,  2 Jan 2027 09:11:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 539A6606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B580606A68B
+	for <stable@vger.kernel.org>; Sat,  2 Jan 2027 09:28:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B580606A68B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=EY21b6au
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=7E
-	q0CN4veEknQEyAA2EaxCNVhEmYfOysEJFC3vFKZPg=; b=EY21b6auuHtB2h6KVm
-	bLm/qf8nd7BccyCgaXMR06o+BiyBk5Y2Ya5lJdnVxGPaMzBlpwG+XfkYFIkQdsfM
-	uAhg3cJR5EfTzCuUAs0hPQVzJ2a0CqsPiDWyTAWZKD3DPR8iFz3MBRzORcdwAakB
-	M24kxCCvt8QXwveEmM8TGqE+E=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wD336sjvzhr4l0PSA--.3416S2;
-	Sat, 02 Jan 2027 17:11:04 +0800 (CST)
-From: Junlin Li <junlin_0118@163.com>
-To: dennis.dalessandro@cornelisnetworks.com,
-	jgg@ziepe.ca,
-	leon@kernel.org
-Cc: linux-rdma@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NHtajD1A
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-33fb4680717so546567eec.1
+        for <stable@vger.kernel.org>; Sat, 02 Jan 2027 01:28:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798882120; x=1799486920; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Pa/TbJRmWKWE7pFuBWEULFZNXQ7y/AZxBUP8zygD+T0=;
+        b=NHtajD1AhiekpeTE0Sld/SNFM/NgQvnCJoVWMVJAhrXhRoHhLxsZoXv3ixmmQco1JQ
+         snCNXabBBQjso8/gA/cMENOvYueufx9lWUqtuAQvWPsyBTyVWYIBn8EzRLMrC/HsKUs4
+         ZMmxVVa9qARlzzMnwRs5lioU6TON77bBfUFGioamGDdovm3U6nQw7ROmBMb2XDB4OG9L
+         bZB6LZ79weVqvXfdzee+1hqLiDJr8aUPM+KWxcam8VAV7YEJLXKxlgiiKHzzN40UUQV9
+         2fWa6WDFYAmpx7mkdBgkjZQ+5dLBb4cT0cJuNJzPeHofu1NJV4RgBVGcdE7pSk51C25Z
+         +rOQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798882120; x=1799486920;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Pa/TbJRmWKWE7pFuBWEULFZNXQ7y/AZxBUP8zygD+T0=;
+        b=BS4+2iumWer0NjZ3wMS9PZ9i3ZlEWfuKJ/JykLeKiI4oY3m2CK97G+0UmdgENnf3TQ
+         qD8eKLIKfOJJvXQ8aRV+6/AO4oSU8X4zV2aG7CwCfeEsWZXeO6i8/5jLpcTBntwfnjAz
+         iubGgYL7ptDSPeok0Aonh/Dw6ei2/3YbQvSHyjpZKRfxlFp9oUKsFW38A/ar6kqktbTd
+         wdV+hM9MjAwkymBFYAXOqEwHjANHWZcMiwHy9yWYJp/HT4CnATOQu2Jz67iziTafVnL6
+         7ETLwo7vxwXDQphPc9JxYiB66mN+xIbYQXwUNlqmpfibbLLhf5i128z3xWgLlTvsm993
+         e66g==
+X-Forwarded-Encrypted: i=1; AL+hErFKNKJH45HTRaZgHPV4hrpHnBj7hioW67PBSMxspW8He5qJvHOhZrdkvIVL8G0qGHxWLMAm8rI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFWNFAwKCMm0J2s/CfrgDXhKMFhXcT6NbIF5quJvHleqE4d4Q4f
+	vqZcoo6pDaSy3MEUa72ee0ZiG8DeFsLV9NN9akljqKkIm1yD48K9pkNh
+X-Gm-Gg: AZFdTZdo18a8n2BsOLU1W0cnl9L0nHrF3M2Gtw6OZhhnBipvLrW8CafZGhi5rk2xcps
+	Wv0XHWXxtiTIgeN0tXYODuqeyhSvMLtdMjXiYNm8G8SwHtKkwcvfvD8FWLmlgUhDJT+40heOX15
+	Cgg0NlMH8qch5CG6nlx55+/va1bToahmomGsmXgK8W656LTdVY7prMg2qKwO6qt6dgqUbYegaq6
+	1N45HZXKcyXlRTAcGXcHmqYV7Gf++Qlw1w0torztpuppfsnVgsBEjuKQ4U3OdNOvMAzO22Jnkh6
+	4Si7GWIL7meJi35htNm+wdLFpWk8UgXYStSNjRoiQX2IBL/SIpxdmvsuyWG/UbXAzc49b8rM9JY
+	jEnQeuJQ+qlLTSoEQrpjoteK9GF9uaME9eFGt9MafBpzLP83Fsvz/zid6ZKiw9dBUEWkOeb+znp
+	IAftvG/7IATY5U+TwWB9n8m4Urajh+aPACLybDRn9cYZUSbZWzblpf95OiL3owrWwbeWtbda7fy
+	FsqJxP34CWJm0pLnoC5V3CD+1vh9CEbH4T6LzawgjJkJ6FXb2nPwA8g48lJ7oKGGCDR9+7ukgPV
+	wkjl2Odg77jeq3SCzN3xy/UlCg0Of3W8KUcgyZ8fZGhtdUf3xnA9tjgLBlmVVaG9JOFxAhoz20r
+	RmmnEdCgkxK235VL9BaJYYI0KVEd0xM/WCbnoS+sn8B/G51cMOJaKRZjZapB/yTaSX9YI5ZeJ3h
+	MGRkhYItlwDotPrc7ddzo=
+X-Received: by 2002:a05:7300:2149:b0:38a:d71f:103f with SMTP id 5a478bee46e88-38b181ea93dmr57076443eec.4.1798882120248;
+        Sat, 02 Jan 2027 01:28:40 -0800 (PST)
+Received: from mini.taild15e12.ts.net ([2804:14c:55:497e:24f6:c3d:5912:f4cb])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d0f373596sm111885425eec.16.2027.01.02.01.28.37
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sat, 02 Jan 2027 01:28:39 -0800 (PST)
+From: Gabriel Rondon <grondon@gmail.com>
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Maxwell Doose <m32285159@gmail.com>,
+	linux-iio@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v2] RDMA/hfi1: enforce RLIMIT_MEMLOCK in pin_system_pages()
-Date: Sat,  2 Jan 2027 17:10:55 +0800
-Message-ID: <20270102091055.3277873-1-junlin_0118@163.com>
-X-Mailer: git-send-email 2.43.0
+Subject: [PATCH v2 1/3] iio: imu: kmx61: fix deadlock between runtime suspend and resume
+Date: Sat,  2 Jan 2027 06:28:31 -0300
+Message-ID: <20270102092833.58448-2-grondon@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20270102092833.58448-1-grondon@gmail.com>
+References: <20270102092833.58448-1-grondon@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,178 +105,251 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD336sjvzhr4l0PSA--.3416S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxtrWDAr1DtFy3Cr4rtF4DCFg_yoW7tr4xpF
-	WxCF4YyFWUJay29Fs2kan8CryfA3yDCr47GrZ3Jwn5ZF45WrySkFZI9F17tFyDGrn3Cr4j
-	qr45tF95Cw45ZrUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jgDGOUUUUU=
-X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC9wnidms4vylz1AAA3I
 
-pin_system_pages() calls hfi1_can_pin_pages() and evicts cached nodes
-via sdma_cache_evict() when the check fails. If fewer than npages are
-evicted, it falls through to hfi1_acquire_user_pages() and pins the
-pages anyway.
+kmx61_set_power_state() is called with data->lock held, and resumes the
+device with pm_runtime_resume_and_get(). If an autosuspend has already
+started by then, the runtime PM core waits for it to finish, but
+kmx61_runtime_suspend() itself waits for data->lock, so neither makes
+progress. Everything that needs the lock after that hangs as well.
 
-Because hfi1_mmu_rb_evict() skips nodes with kref > 1, an unprivileged
-user writing to /dev/hfi1_* can bypass RLIMIT_MEMLOCK by keeping SDMA
-buffers in flight while pinning additional pages.
+Take the runtime PM reference before the lock instead. The lock stays in
+kmx61_runtime_suspend(), as kmx61_write_raw() changes the operating mode
+without holding a reference.
 
-Check CAP_IPC_LOCK and RLIMIT_MEMLOCK up front and fail fast when
-npages alone exceeds a finite limit. For unprivileged callers with a
-finite RLIMIT_MEMLOCK, reserve npages atomically in mm->pinned_vm via
-hfi1_try_reserve_memlock(), pin directly via pin_user_pages_fast()
-with FOLL_LONGTERM to avoid double-counting mm->pinned_vm, and release
-npages - max(pinned, 0) on short or failed pins. Skip reservation
-entirely when CAP_IPC_LOCK is held or RLIMIT_MEMLOCK is RLIM_INFINITY.
-Run one bounded eviction pass targeting max(npages, min(deficit,
-U32_MAX)) without looping, and flush pq->handler->del_work before
-returning -ENOMEM on a real RLIMIT_MEMLOCK excess. Soft cache_size and
-per-context quota overages are still evicted opportunistically so
-pipelined SDMA workloads do not fail spuriously.
+acc_ps and mag_ps told kmx61_runtime_resume() which sensor to power up.
+They are protected by the lock, so they can no longer be set before
+resuming. Set the operating mode after that, with the lock held, if the
+sensor is still in standby. This leaves nothing to do in
+kmx61_runtime_resume(), so remove it together with the two flags.
 
-Found by LLM-assisted static analysis.
-Compile-tested with W=1 on x86_64; not tested on real hfi1 hardware.
+Disabling an event or a trigger dropped the reference before changing the
+interrupt, and once more if that failed. Drop it once, and if an event
+fails to be disabled keep it, as the event is then still enabled.
 
-Fixes: 5511d7810752 ("IB/hfi1: Add SDMA cache eviction algorithm")
+Fixes: aff8609addd0 ("iio: imu: kmx61: Add PM runtime support")
 Cc: stable@vger.kernel.org
-Signed-off-by: Junlin Li <junlin_0118@163.com>
+Signed-off-by: Gabriel Rondon <grondon@gmail.com>
 ---
-v1 -> v2:
-- Remove the unbounded retry loop that could livelock under concurrent
-  writes and stall synchronize_srcu() on fd->pq_srcu on non-preemptible
-  kernels (reported by Sashiko AI review).
-- Flush pq->handler->del_work before returning -ENOMEM so invalidated or
-  completed entries queued for deferred removal release mm->pinned_vm
-  first (reported by Sashiko AI review).
-- Enforce finite RLIMIT_MEMLOCK for unprivileged callers via atomic
-  mm->pinned_vm reservation (hfi1_try_reserve_memlock()) and direct
-  pin_user_pages_fast() so there is no double-counting window, no
-  overshoot or mutual rollback, and no spurious -ENOMEM from transient
-  cache_size or per-context quota overages (reported by Sashiko AI
-  review).
-v1: https://lore.kernel.org/r/20270102073254.3210822-1-junlin_0118@163.com
- drivers/infiniband/hw/hfi1/pin_system.c | 82 ++++++++++++++++++++++---
- 1 file changed, 73 insertions(+), 9 deletions(-)
+ drivers/iio/imu/kmx61.c | 120 +++++++++++++++++-----------------------
+ 1 file changed, 52 insertions(+), 68 deletions(-)
 
-diff --git a/drivers/infiniband/hw/hfi1/pin_system.c b/drivers/infiniband/hw/hfi1/pin_system.c
-index e62b4d9c7a0f..39a54f8296aa 100644
---- a/drivers/infiniband/hw/hfi1/pin_system.c
-+++ b/drivers/infiniband/hw/hfi1/pin_system.c
-@@ -4,6 +4,8 @@
-  */
+diff --git a/drivers/iio/imu/kmx61.c b/drivers/iio/imu/kmx61.c
+index b181484..30c173e 100644
+--- a/drivers/iio/imu/kmx61.c
++++ b/drivers/iio/imu/kmx61.c
+@@ -120,10 +120,6 @@ struct kmx61_data {
+ 	bool acc_stby;
+ 	bool mag_stby;
  
- #include <linux/types.h>
-+#include <linux/mm.h>
-+#include <linux/sched/signal.h>
- 
- #include "hfi.h"
- #include "common.h"
-@@ -111,32 +113,94 @@ static struct sdma_mmu_node *find_system_node(struct mmu_rb_handler *handler,
- 	return container_of(rb_node, struct sdma_mmu_node, rb);
+-	/* power state */
+-	bool acc_ps;
+-	bool mag_ps;
+-
+ 	/* config bits */
+ 	u8 range;
+ 	u8 odr_bits;
+@@ -715,49 +711,38 @@ static int kmx61_setup_any_motion_interrupt(struct kmx61_data *data,
  }
  
-+static u64 hfi1_try_reserve_memlock(struct mm_struct *mm,
-+				    unsigned int npages, u64 ulimit_pages)
-+{
-+	s64 cur, new_val;
-+
-+	if (npages > ulimit_pages)
-+		return npages - ulimit_pages;
-+
-+	cur = atomic64_read(&mm->pinned_vm);
-+	do {
-+		u64 base = cur > 0 ? cur : 0;
-+
-+		if (base > ulimit_pages - npages)
-+			return base - (ulimit_pages - npages);
-+		new_val = cur + npages;
-+	} while (!atomic64_try_cmpxchg(&mm->pinned_vm, &cur, new_val));
-+
-+	return 0;
-+}
-+
- static int pin_system_pages(struct user_sdma_request *req,
- 			    uintptr_t start_address, size_t length,
- 			    struct sdma_mmu_node *node, int npages)
+ /**
+- * kmx61_set_power_state() - set power state for kmx61 @device
++ * kmx61_power_on() - resume the chip and set @device to OPERATION mode
+  * @data: kmx61 device private pointer
+- * @on: power state to be set for @device
+- * @device: bitmask indicating device for which @on state needs to be set
++ * @device: bitmask indicating device to be set to OPERATION mode
++ *
++ * Must be called without holding the lock. kmx61_runtime_suspend takes it, and
++ * resuming waits for a suspend in progress to finish.
+  *
+- * Notice that when ACC power state needs to be set to ON and MAG is in
+- * OPERATION then we know that kmx61_runtime_resume was already called
+- * so we must set ACC OPERATION mode here. The same happens when MAG power
+- * state needs to be set to ON and ACC is in OPERATION.
++ * On success the caller has to drop the runtime PM reference when done with
++ * @device. The chip goes back to STANDBY when it is suspended.
+  */
+-static int kmx61_set_power_state(struct kmx61_data *data, bool on, u8 device)
++static int kmx61_power_on(struct kmx61_data *data, u8 device)
  {
- 	struct hfi1_user_sdma_pkt_q *pq = req->pq;
--	int pinned, cleared;
-+	bool cap_ipc_lock = capable(CAP_IPC_LOCK);
-+	bool enforce_memlock = false;
-+	u64 ulimit_pages = 0;
- 	struct page **pages;
-+	u64 deficit = 0;
-+	bool need_evict;
-+	int pinned;
-+
-+	if (!cap_ipc_lock) {
-+		unsigned long rlim = rlimit(RLIMIT_MEMLOCK);
-+
-+		if (rlim != RLIM_INFINITY) {
-+			enforce_memlock = true;
-+			ulimit_pages = DIV_ROUND_DOWN_ULL(rlim, PAGE_SIZE);
-+			if ((u64)npages > ulimit_pages)
-+				return -ENOMEM;
-+		}
-+	}
+-#ifdef CONFIG_PM
+ 	int ret;
  
- 	pages = kzalloc_objs(*pages, npages);
- 	if (!pages)
- 		return -ENOMEM;
- 
--retry:
--	if (!hfi1_can_pin_pages(pq->dd, current->mm, atomic_read(&pq->n_locked),
--				npages)) {
-+	need_evict = !hfi1_can_pin_pages(pq->dd, current->mm,
-+					 atomic_read(&pq->n_locked), npages);
-+	if (enforce_memlock)
-+		deficit = hfi1_try_reserve_memlock(current->mm, npages,
-+						   ulimit_pages);
-+
-+	if (need_evict || deficit) {
-+		u32 evict_target = max_t(u64, npages,
-+					 min_t(u64, deficit, U32_MAX));
-+
- 		SDMA_DBG(req, "Evicting: nlocked %u npages %u",
- 			 atomic_read(&pq->n_locked), npages);
--		cleared = sdma_cache_evict(pq, npages);
--		if (cleared >= npages)
--			goto retry;
-+		sdma_cache_evict(pq, evict_target);
-+	}
-+
-+	if (deficit) {
-+		deficit = hfi1_try_reserve_memlock(current->mm, npages,
-+						   ulimit_pages);
-+		if (deficit) {
-+			flush_work(&pq->handler->del_work);
-+			if (hfi1_try_reserve_memlock(current->mm, npages,
-+						     ulimit_pages)) {
-+				kfree(pages);
-+				return -ENOMEM;
-+			}
-+		}
+-	if (device & KMX61_ACC) {
+-		if (on && !data->acc_ps && !data->mag_stby) {
+-			ret = kmx61_set_mode(data, 0, KMX61_ACC, true);
+-			if (ret < 0)
+-				return ret;
+-		}
+-		data->acc_ps = on;
+-	}
+-	if (device & KMX61_MAG) {
+-		if (on && !data->mag_ps && !data->acc_stby) {
+-			ret = kmx61_set_mode(data, 0, KMX61_MAG, true);
+-			if (ret < 0)
+-				return ret;
+-		}
+-		data->mag_ps = on;
++	ret = pm_runtime_resume_and_get(&data->client->dev);
++	if (ret < 0) {
++		dev_err(&data->client->dev,
++			"%s: failed to resume: %d\n", __func__, ret);
++		return ret;
  	}
  
- 	SDMA_DBG(req, "Acquire user pages start_address %lx node->npages %u npages %u",
- 		 start_address, node->npages, npages);
--	pinned = hfi1_acquire_user_pages(current->mm, start_address, npages, 0,
--					 pages);
-+	if (enforce_memlock) {
-+		pinned = pin_user_pages_fast(start_address, npages,
-+					     FOLL_LONGTERM, pages);
-+		if (pinned < npages)
-+			atomic64_sub(npages - (pinned > 0 ? pinned : 0),
-+				     &current->mm->pinned_vm);
-+	} else {
-+		pinned = hfi1_acquire_user_pages(current->mm, start_address,
-+						 npages, 0, pages);
+-	if (on) {
+-		ret = pm_runtime_resume_and_get(&data->client->dev);
++	guard(mutex)(&data->lock);
++
++	if ((device & KMX61_ACC && data->acc_stby) ||
++	    (device & KMX61_MAG && data->mag_stby)) {
++		ret = kmx61_set_mode(data, 0, device, true);
+ 		if (ret < 0) {
+-			dev_err(&data->client->dev,
+-				"%s: failed to resume: %d\n", __func__, ret);
++			pm_runtime_put_autosuspend(&data->client->dev);
+ 			return ret;
+ 		}
+-	} else {
+-		pm_runtime_put_autosuspend(&data->client->dev);
+ 	}
+-#endif
++
+ 	return 0;
+ }
+ 
+@@ -793,14 +778,15 @@ static int kmx61_read_raw(struct iio_dev *indio_dev,
+ 		default:
+ 			return -EINVAL;
+ 		}
+-		guard(mutex)(&data->lock);
+ 
+-		ret = kmx61_set_power_state(data, true, chan->address);
++		ret = kmx61_power_on(data, chan->address);
+ 		if (ret)
+ 			return ret;
+ 
+-		ret = kmx61_read_measurement(data, base_reg, chan->scan_index);
+-		kmx61_set_power_state(data, false, chan->address);
++		scoped_guard(mutex, &data->lock)
++			ret = kmx61_read_measurement(data, base_reg,
++						     chan->scan_index);
++		pm_runtime_put_autosuspend(&data->client->dev);
+ 		if (ret < 0)
+ 			return ret;
+ 		*val = sign_extend32(ret >> chan->scan_type.shift,
+@@ -937,6 +923,12 @@ static int kmx61_write_event_config(struct iio_dev *indio_dev,
+ 	if (state == data->ev_enable_state)
+ 		return 0;
+ 
++	if (state) {
++		ret = kmx61_power_on(data, KMX61_ACC);
++		if (ret < 0)
++			return ret;
++	}
++
+ 	guard(mutex)(&data->lock);
+ 
+ 	if (!state && data->motion_trig_on) {
+@@ -944,18 +936,18 @@ static int kmx61_write_event_config(struct iio_dev *indio_dev,
+ 		return ret;
+ 	}
+ 
+-	ret = kmx61_set_power_state(data, state, KMX61_ACC);
+-	if (ret < 0)
+-		return ret;
+-
+ 	ret = kmx61_setup_any_motion_interrupt(data, state);
+ 	if (ret < 0) {
+-		kmx61_set_power_state(data, false, KMX61_ACC);
++		if (state)
++			pm_runtime_put_autosuspend(&data->client->dev);
+ 		return ret;
+ 	}
+ 
+ 	data->ev_enable_state = state;
+ 
++	if (!state)
++		pm_runtime_put_autosuspend(&data->client->dev);
++
+ 	return 0;
+ }
+ 
+@@ -1009,28 +1001,30 @@ static int kmx61_data_rdy_trigger_set_state(struct iio_trigger *trig,
+ 	struct iio_dev *indio_dev = iio_trigger_get_drvdata(trig);
+ 	struct kmx61_data *data = kmx61_get_data(indio_dev);
+ 
+-	guard(mutex)(&data->lock);
+-
+-	if (!state && data->ev_enable_state && data->motion_trig_on) {
+-		data->motion_trig_on = false;
+-		return ret;
+-	}
+-
+ 	if (data->acc_dready_trig == trig || data->motion_trig == trig)
+ 		device = KMX61_ACC;
+ 	else
+ 		device = KMX61_MAG;
+ 
+-	ret = kmx61_set_power_state(data, state, device);
+-	if (ret < 0)
++	if (state) {
++		ret = kmx61_power_on(data, device);
++		if (ret < 0)
++			return ret;
++	}
++
++	guard(mutex)(&data->lock);
++
++	if (!state && data->ev_enable_state && data->motion_trig_on) {
++		data->motion_trig_on = false;
+ 		return ret;
 +	}
  
- 	if (pinned < 0) {
- 		kfree(pages);
-
-base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
+ 	if (data->acc_dready_trig == trig || data->mag_dready_trig == trig)
+ 		ret = kmx61_setup_new_data_interrupt(data, state, device);
+ 	else
+ 		ret = kmx61_setup_any_motion_interrupt(data, state);
+ 	if (ret < 0) {
+-		kmx61_set_power_state(data, false, device);
++		pm_runtime_put_autosuspend(&data->client->dev);
+ 		return ret;
+ 	}
+ 
+@@ -1041,6 +1035,9 @@ static int kmx61_data_rdy_trigger_set_state(struct iio_trigger *trig,
+ 	else
+ 		data->motion_trig_on = state;
+ 
++	if (!state)
++		pm_runtime_put_autosuspend(&data->client->dev);
++
+ 	return 0;
+ }
+ 
+@@ -1460,22 +1457,9 @@ static int kmx61_runtime_suspend(struct device *dev)
+ 	return kmx61_set_mode(data, KMX61_ALL_STBY, KMX61_ACC | KMX61_MAG, true);
+ }
+ 
+-static int kmx61_runtime_resume(struct device *dev)
+-{
+-	struct kmx61_data *data = i2c_get_clientdata(to_i2c_client(dev));
+-	u8 stby = 0;
+-
+-	if (!data->acc_ps)
+-		stby |= KMX61_ACC_STBY_BIT;
+-	if (!data->mag_ps)
+-		stby |= KMX61_MAG_STBY_BIT;
+-
+-	return kmx61_set_mode(data, stby, KMX61_ACC | KMX61_MAG, true);
+-}
+-
+ static const struct dev_pm_ops kmx61_pm_ops = {
+ 	SYSTEM_SLEEP_PM_OPS(kmx61_suspend, kmx61_resume)
+-	RUNTIME_PM_OPS(kmx61_runtime_suspend, kmx61_runtime_resume, NULL)
++	RUNTIME_PM_OPS(kmx61_runtime_suspend, NULL, NULL)
+ };
+ 
+ static const struct i2c_device_id kmx61_id[] = {
 -- 
-2.43.0
+2.56.1
 
