@@ -1,96 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798886771;
-	b=TcPuc9cetQKrZ02uSTtRezHegjn5nMtxOT6djFVC5CTkNbA9lftnWx4d4kKNOqHPjp/p
-	 WEo0uSqVKtkSkRfrOTEaTuBY5NR/gYQRHxfgOLbVE0I4OeFoAV3aACSaei+mOTfNoz5CT
-	 K0qWipAe9eJtKSy+VIFTfytSDVJINezbC+baB+1GdXMrbRo/8vsOlQZf+ZXunr++7Wi1k
-	 wp4yenrznACvNoWvv88S/imYIoUcNYVc+LAPadcVDkW7YbkXAV1hMEO3Z/xHVFox5W6RJ
-	 JZ5KDCQmR/ihpNRK5AF0qPmk/o584tBRwudWbXaNhowtxuuWI/3Igy/Mr8rQ7LrgPxQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798886771;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=zQlYS4jYWlEJYvBZMulWZ/caFRPGziW7zt6B8hCEaXA=;
-	b=aFJqorSplLXK/wWfO6FC9mFQJi2Zr2Bf5P2S9Y0wqnP4Y5pcBkA1DjwTcJdLKVDolg5H
-	 MVNvXsYgKLMZ20exSLUF+1RJM+OSmy7geLh9e1iYp1ipxgpEDQIC97lWIAGbwUzAzOUmy
-	 9uK01L+39mV3NJ9Tox8Ym/OhXNnQQV6jwAXyLmn9lje60yXBTPz1CgF3Mw9ej/dohgX8F
-	 xN1PBr3zJCX91EPqVkWYI6FEYLrUFjeSOVgI8+/2WD9ucERfLj7ZNvQs6I2EY+2dDLlWd
-	 SzOyZ5qBMj8Apv3pU234F/aaZ3o/LM3XNpQc61Ape2fClEziVZyxDpi0pB2Jom/ypFg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CSjoTgdp;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798887548;
+	b=UxBW0z7fNYonqfU/9gPZyy0G4zClzHrkgwZVOxk0buyDNItISfoRsjU4Bvanjq8U7Pxl
+	 fv1sW5XHKKVxVJZq0dQBr2Say6U0TNeqe4jvfbEkndZ0g9gTNfn8CR7bNxa4Cv1Rh2U6q
+	 Z+y8e8gn7KEGM5ZA5+g6RpqPX7OTcRJsvvGGi9OqU99kHGFFw+A5MpCsossaoH4SjaInu
+	 m1UdfhLxspxlcA94lgVeVzIWAIHKBpc5fpY1Mng+GVu9sJ1K4OtawxL+SllZINW0vxM8e
+	 VRlLoZa5U6hOMl1dRLRVaDIi60MWRqZQaWVrQH5JcUaWFVOr6jQttOgdtGs6S8AY/Cw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798887548;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=3uoELPGlnnl/huO71GjQuYAAmvHPNwJOCXxJk3mb0A8=;
+	b=3aBoQ2mozfteeWGSUyGtPMaTLkiB29V0awncPr6B7l2gDlWLWcrRGSsLNwY4pB7l6Tmo
+	 Xq0Cj12h+dGmwXdAr4CbxJwaGaLz/D8ei+tEtgayVTXlCQfzB4I9B+pzTWRwS+H983fVS
+	 ahu3J0SfZOXhOi4UrhuHLDGh9H0gDC8sRFVYJxH9UC/KskfvUAWHZ4F/tyvrFaRlg/B00
+	 x7HASIq+CB3JcpcQChsNsDnmku0OtnkMXg+UoAF+HNvyCNl+P9bu5XotTYH0kJWSodgJJ
+	 hmWkZY9kZsK5apC7Tue7fW/MdsmLt1QDu+8Mrt+QlJ+OSXwdlkapm3B/QtQ04ARjPVw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=haV41ou2;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b="PYXD/Wi7";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6DA0606A685
-	for <stable@vger.kernel.org>; Sat,  2 Jan 2027 10:46:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6DA0606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A092606A31F
+	for <stable@vger.kernel.org>; Sat,  2 Jan 2027 10:59:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A092606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CSjoTgdp
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4f1579078b9so5734702f8f.1
-        for <stable@vger.kernel.org>; Sat, 02 Jan 2027 02:46:10 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=haV41ou2;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=PYXD/Wi7
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1798887547;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=3uoELPGlnnl/huO71GjQuYAAmvHPNwJOCXxJk3mb0A8=;
+	b=haV41ou2nBqGensgJuHyh6NAnO12W9BhX9ANkpLt9GSwoolYAn7uddcPJBSyyIgBIo7KUY
+	iYExjwfG/F78/TQsT69yjLnWMs34tbUJEWQUpHSsWv91dwPavgGvtgMJFfbRDdiRiyigZ1
+	M37wKaoiqCdGRF996Tw1Gioxww2nblU=
+Received: from mail-lj1-f198.google.com (mail-lj1-f198.google.com
+ [209.85.208.198]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-657-qGqxWqtaPbS-GbRGlvEOoQ-1; Sat, 2 Jan 2027 10:59:05 +0000
+X-MC-Unique: qGqxWqtaPbS-GbRGlvEOoQ-1
+X-Mimecast-MFC-AGG-ID: qGqxWqtaPbS-GbRGlvEOoQ_1798887544
+Received: by mail-lj1-f198.google.com with SMTP id 38308e7fff4ca-3c3173d28bfso34750831fa.0
+        for <stable@vger.kernel.org>; Sat, 02 Jan 2027 02:59:05 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798887544; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ZwK7JO+9vmoKb6MMt/zvop6NSjJwfbHaGlX1DF94MnDaWo9sT0DbU1TRUPvNvEZwdj
+         /nlw0st2lBvbjnOFkIEQtmcyCIZINfKlHXXq6jcFa0UosYstuaZAxF3l3XJ8fLYPdUAF
+         NI0eZ1vQCVKLaNhhx9l6yqwmHo+DJLPwwyWjGc34t1yJxtehKuLM9DzjNYDczfvfzIF0
+         brV3TMrje1nv4gtFgam+lnLBUIw1y096ALCtn3zCU7yane/alH9KmkWTm6aK7xOt/dEG
+         sr8OHnKBTKLXTKnwZA17YCjKxme/vipLw2l+mKFr/OsUep01BS009xjq0NBGdp131+dA
+         ImcA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=3uoELPGlnnl/huO71GjQuYAAmvHPNwJOCXxJk3mb0A8=;
+        fh=cE/yrHd30vAfFeL5yoc+WZmhc3cLCNW09cP/aV/3mpc=;
+        b=kGShLonUpHLO3WaeJ9TLn76WV1E8xS8qEvyrb3Mxp6GrgNFXaDdeW67hXnC8DqHB7k
+         pfH2ZkGTl+zzW6ha3UwMMOZN9emCfKnzCHbJ0zBeehVpT8+DF0OAX5BdE18m9sN+S1+S
+         02sGLXZRF6IHnrJRhGxGXPOy2S7Ndzln6F27dwAX7LoRkOiR9dCTc5aYnOe7CyYg3pDe
+         0fbmVR8WXTFa5jMjOamEx2GC0c3UfBvGh4oJub/jZA17p2VQlwQTD0lLVkaYfNg29JnX
+         aZb76SdA+QjQ1SSKbSvNYUoUsjOJzOdAKG+w60dd9LdVloT+1e3XfWLq5M2ixiKrSYj5
+         HWig==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798886769; x=1799491569; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zQlYS4jYWlEJYvBZMulWZ/caFRPGziW7zt6B8hCEaXA=;
-        b=CSjoTgdpYMVw0x/jjxvGuCD7RaLFFFCzzFB9zpPfUclxrQQrqxxgsDo/yJxOhQ8xjD
-         EuNvH6QXuvJms3/+VYZ/oEm9oCx8eurbWQqVXgJl0q37ViM27ey8QZjwjUmFMCP7mvUu
-         +ZpojhpTf8Qu5rO/KCcznBiOaabobSsQq+CMhs0a929AdI4giI/bstQV4NlJndKKSYZY
-         B3S7JWXUOcvidRYaxiFHH72t0XaZptx3Qz3gBvjSxOVF0h5W9Z6/5U0xi4ATntA4E2mN
-         NRyHy8j97vbkOCddNt3yfucrl720Pv5tUBLO8f2TfB6YALGT0jB0Ekr961Rv+vEwrZwQ
-         j8ig==
+        d=redhat.com; s=google; t=1798887544; x=1799492344; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3uoELPGlnnl/huO71GjQuYAAmvHPNwJOCXxJk3mb0A8=;
+        b=PYXD/Wi7EMalOZgNJRS/HOJ6EC+W4CYMts26LeG3riRDrOpo6g7rKrSNx/lY6FIYJS
+         hQaMbB9XBgefO9BHzUA2iziWW0oMixmZyh7PuF/tC3ZWAtJvrZYVLSEGqXEHHpSgACVZ
+         WpnyqxSyQ5byDZ6SRyxFmTNgYBaat/h7Hl+OX/qT14K7N0soAAEo/spi10xfcotvZORu
+         nAWezbBO1eWXxLgI+pZdim6GBauQZw0k3XVkOyjHTPuqMj0nBqVMkiin/SBIoH5L9mt8
+         cZyuyw3DwwfAbOeVUnt45bG5Qg/EY0EedpCR4jerN6tLxsEwQ7zHQlDHOoUVscuxgEnp
+         x3hA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798886769; x=1799491569;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=zQlYS4jYWlEJYvBZMulWZ/caFRPGziW7zt6B8hCEaXA=;
-        b=pWaf8CLmaFRvjrzd1Uizs8OcCT6OSv2x4yXNiH8dbWUxdT+SDrWwlG6gNzrHufQ4Jo
-         gL1G17KGzDQJVv0DBrqPDOxSWhMOdc/X4sDEBOyvrCuwzlXilB8jCvlZbJuAl5+gnJTy
-         fPeVxzQkYh6i1iQHisEwWyrQqZsc3Hbb7jKF8SzHyq7vF78Lt73m06+JqhpGq9x9FE7s
-         VxodF4q8c7JsZYwVdjRYFEgaEeX/uaRka3rVta88wX5ASbMz4wwgf08lYc19jAZFMi0i
-         Uzv3Vj4dFxsemKA/CemX4+dF7R7ijll/bokxPD7TXJ33zoxUVvI/e2rJHAvXkqVl3cYu
-         d0rw==
-X-Forwarded-Encrypted: i=1; AL+hErFZ/9vE33pIVRV4+rcyEu0bjGanVUwvf112Mgp4CaEol6SvqhQEYCZH9Cs+m8t1INXD+D0ipDI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFRMkkuVg2VN0wSXwZmP36gAcM+aqi5K+d0cwN+S9UUcgngcnGp
-	A89qFskXce49kUAck0DbRa9s34RlK4hjEjy+CESJr7Hlp1H7X8kjVdxUYcMEeA==
-X-Gm-Gg: AZFdTZehkrnZqBXxwjnoNPvziSy9ZHHSp88X4ZXMUC5Oaztg24Xy4OhOC5blsG8rNAP
-	oBjs7J2PW/BetvhRDd7DDvlHM3+egHLyipqWOFf6eVBweMdTtIrcW3ZzDLC7NfU/YC2hHserYyj
-	uFLWecXTpCkzuADinLX+RSD9Gfpd84kla0gGoWOCWDqlFwHtOTKG7nt5/w8HjVBMC+BDqvF1R1M
-	2LgldyO0vuaAHVKL4XqwZL+7mLuTPvWxYXWKG3w7U4f9sAteEAJIcO9dXMrHpsSpfBjUAaCKL6V
-	phVIXJthJlPNK6SotqM6G6GXfOOOR82EB1y5tXdSi3aS4h1QwFh5QqikAYxiqvrCFXzJG9bbKcu
-	09hQPfrzPs+gxk2nosqfmrw/e+YGgfYvEfBtdFximW0Vd72/ft3AsemI4MkiXl3tPwJC5rEpkBh
-	X2aGg1x3oCLOGn4K0xPiFcgn/2r5mdWWRHkphuSX0K6913lmKKtzSzMnM19VxZlofPUqQnPMd1B
-	V6/QTEk/By88SPRBttssfemGRc8b8p32UEqrQdKEp0DIzSSsP/OXvU6yCWnUx0iE8v+bNxdrZ0F
-	1O1H7xUsOmNv0/QOr0ONVXbAhLCXtzxWr2HX5DFVILRueplCkBGKbiFpupX40v1qn+Fc2Jzuv+L
-	lxVTwp5Y8gpmOlqGe4kQ3zxryDrGAahriFYU=
-X-Received: by 2002:a05:6000:18a3:b0:4f2:88f1:d1bd with SMTP id ffacd0b85a97d-4f288f1d47cmr2810022f8f.37.1798886768676;
-        Sat, 02 Jan 2027 02:46:08 -0800 (PST)
-Received: from dohko.chello.ie (188-141-5-72.dynamic.upc.ie. [188.141.5.72])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13ea99db3sm63917276f8f.45.2027.01.02.02.46.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 02 Jan 2027 02:46:08 -0800 (PST)
-From: David Carlier <devnexen@gmail.com>
-To: rostedt@goodmis.org,
-	mhiramat@kernel.org
-Cc: mathieu.desnoyers@efficios.com,
-	vdonnefort@google.com,
-	linux-trace-kernel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	David Carlier <devnexen@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] tracing: Take a snapshot reference per function in func:snapshot
-Date: Sat,  2 Jan 2027 10:46:05 +0000
-Message-ID: <20270102104605.68741-1-devnexen@gmail.com>
-X-Mailer: git-send-email 2.55.0
+        d=1e100.net; s=20260707; t=1798887544; x=1799492344;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=3uoELPGlnnl/huO71GjQuYAAmvHPNwJOCXxJk3mb0A8=;
+        b=DR6Sa9reRy4RU9kBJQJO6hoVwlBvIy0qxBKEPEB+PQiJkrugfQYx38+iQdyG+kIj2v
+         FMkljXWmY6hc54dR2yBtvtrgcVt3KUEWrptyAkyQNtO+nb6GIZjqHBVgdHBdiHjiKOJW
+         HQhTkvn8G8rCO9yP0K5lrvDadZ/GpanMMtpbFB37M9ggbF712ldCcpfV02S8m0Qj43th
+         Ed5UbyqTU1eSxaU1Lz2XB1wfQmB5GPbrH+lcCKV+pOIp5V0S+XMv1ey8W4m1yJml1ct+
+         f0RCKQR4oD4QbER8k8bY3DpR4de2jrusRVdKZ/BBigYAfTVwqmpVQvZbU/rff8bvyZSR
+         89cw==
+X-Forwarded-Encrypted: i=1; AL+hErHHW/mJdmuz0A7AerjlMLf2eErs/gzdRgVXjGTzVQ463cV6zkEOkNipKxVsQlT/ylNUkQhKN2w=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGYoHa2XjiEWzjDG51Zeh8IEKl4Yd9NdxoCYkG+TlUXr8bWF5jC
+	5ZJUS8+uhg1D+TOuqHXic68nmMrLoUIJqvuVJLSl94LjT1SQFmYdlO1ZjdRSKh+CNo4OHUZLSdB
+	OQCfP1ktPvOm3mHRlHY+xI9GViGLpD3Ee7UMjUn7jvkzYpNRX36nAl5FECO+MxQXpWqB9Yc1tS8
+	48XijVuycbWfzXvfeB3ZzCoCOTKwXYUSmH
+X-Gm-Gg: AZFdTZeTDLPogDJnyQZUjbjn/jwIRtijh2QSL86ykpXDCx/HL8vDP3qmzEbYUJqTVnG
+	21pjbieftCyBm9y5qSjeyO8FcIJvNOnYSn3r4V0Y142T3oyeiZZOXI3uy+Y1Ez6Q8mZ9phtHVy6
+	kHO0XHDN8A2EGk8Dq9Sx2ZWr1FajkB2hCO2xOKS3aX9fXHQLNRcdqU0PFg4XeuBp5ndNf63DQKh
+	pfZS/KO+gxmIJ2NtvaE1k8rLqGXOXY05YTx4SwZZ28lN0kP3mmiT8ePmbCswhH0uo2Nw4FfxpY6
+	EZkEhuVawnXoKuJA
+X-Received: by 2002:a05:6512:1103:b0:5c3:ab61:26e8 with SMTP id 2adb3069b0e04-5c5a3ae5d0emr7851845e87.6.1798887544130;
+        Sat, 02 Jan 2027 02:59:04 -0800 (PST)
+X-Received: by 2002:a05:6512:1103:b0:5c3:ab61:26e8 with SMTP id
+ 2adb3069b0e04-5c5a3ae5d0emr7851843e87.6.1798887543743; Sat, 02 Jan 2027
+ 02:59:03 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,138 +123,60 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261230075606.274038-1-xyangxi5@gmail.com>
+In-Reply-To: <20261230075606.274038-1-xyangxi5@gmail.com>
+From: Andreas Gruenbacher <agruenba@redhat.com>
+Date: Sat, 2 Jan 2027 11:58:52 +0100
+X-Gm-Features: Aa3M54ptVsS3ypZ64RlZo6bwfW-shS9VaE3UrO-dpouqCpTDV3pGH-E2x_pqhRA
+Message-ID: <CAHc6FU7Cij8mbzC2aUbT7Ub9-oSXSf+sVFXL-p42JvcS8HZ-tQ@mail.gmail.com>
+Subject: Re: [PATCH] gfs2: Fix double put in the glockfd iterator
+To: Yangxi Xiang <xyangxi5@gmail.com>
+Cc: gfs2@lists.linux.dev, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-The snapshot command takes one reference per write to set_ftrace_filter,
-but a write can add or remove several functions. The count can then
-underflow and warn, or leak and make mapping trace_pipe_raw fail with
--EBUSY.
+On Wed, 30 Dec 2026 at 08:56, Yangxi Xiang <xyangxi5@gmail.com> wrote:
+> seq_read_iter() can stop filling its buffer with the glockfd iterator
+> already pointing at the next file. gfs2_glockfd_seq_stop() drops the
+> file and task references but leaves both pointers in the iterator.
+>
+> On a subsequent read, gfs2_glockfd_seq_start() returns NULL for a
+> nonzero position. seq_read_iter() still calls ->stop(), dropping
+> the same references a second time. This can lead to a use-after-free.
+>
+> Clear i->file and i->task after dropping their references.
+>
+> Fixes: 4480c27ca3ea ("gfs2: Add glockfd debugfs file")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yangxi Xiang <xyangxi5@gmail.com>
+> ---
+>  fs/gfs2/glock.c | 8 ++++++--
+>  1 file changed, 6 insertions(+), 2 deletions(-)
+>
+> diff --git a/fs/gfs2/glock.c b/fs/gfs2/glock.c
+> index 21b71fe286b7..44bd37c5be8c 100644
+> --- a/fs/gfs2/glock.c
+> +++ b/fs/gfs2/glock.c
+> @@ -2575,10 +2575,14 @@ static void gfs2_glockfd_seq_stop(struct seq_file *seq, void *iter_ptr)
+>  {
+>         struct gfs2_glockfd_iter *i = seq->private;
+>
+> -       if (i->file)
+> +       if (i->file) {
+>                 fput(i->file);
+> -       if (i->task)
+> +               i->file = NULL;
+> +       }
+> +       if (i->task) {
+>                 put_task_struct(i->task);
+> +               i->task = NULL;
+> +       }
+>  }
+>
+>  static void gfs2_glockfd_seq_show_flock(struct seq_file *seq,
+> --
+> 2.34.1
+>
 
-Take one reference per function instead.
+Applied, thanks.
 
-Fixes: 180e4e390978 ("tracing: Add snapshot refcount")
-Cc: stable@vger.kernel.org
-Signed-off-by: David Carlier <devnexen@gmail.com>
----
-References can still leak if ->init() fails partway on a counted probe.
-Sasha Levin's pending "ftrace: Free only the new functions when ->init()
-of a probe fails" fixes that.
----
- kernel/trace/trace_snapshot.c | 55 ++++++++++++++++++++++++++---------
- 1 file changed, 41 insertions(+), 14 deletions(-)
-
-diff --git a/kernel/trace/trace_snapshot.c b/kernel/trace/trace_snapshot.c
-index 1d1edebf6f3f..dea4b5a29f5d 100644
---- a/kernel/trace/trace_snapshot.c
-+++ b/kernel/trace/trace_snapshot.c
-@@ -897,11 +897,36 @@ ftrace_snapshot_print(struct seq_file *m, unsigned long ip,
- 	return 0;
- }
- 
-+/*
-+ * Each traced function holds its own snapshot reference. The caller of
-+ * register_ftrace_function_probe() has the snapshot armed, so it is already
-+ * allocated and the buffer can not be mapped.
-+ */
- static int
- ftrace_snapshot_init(struct ftrace_probe_ops *ops, struct trace_array *tr,
- 		     unsigned long ip, void *init_data, void **data)
-+{
-+	spin_lock(&tr->snapshot_trigger_lock);
-+	tr->snapshot++;
-+	spin_unlock(&tr->snapshot_trigger_lock);
-+
-+	return 0;
-+}
-+
-+static void
-+ftrace_snapshot_free(struct ftrace_probe_ops *ops, struct trace_array *tr,
-+		     unsigned long ip, void *data)
-+{
-+	if (ip)
-+		tracing_disarm_snapshot(tr);
-+}
-+
-+static int
-+ftrace_count_snapshot_init(struct ftrace_probe_ops *ops, struct trace_array *tr,
-+			   unsigned long ip, void *init_data, void **data)
- {
- 	struct ftrace_func_mapper *mapper = *data;
-+	int ret;
- 
- 	if (!mapper) {
- 		mapper = allocate_ftrace_func_mapper();
-@@ -910,12 +935,16 @@ ftrace_snapshot_init(struct ftrace_probe_ops *ops, struct trace_array *tr,
- 		*data = mapper;
- 	}
- 
--	return ftrace_func_mapper_add_ip(mapper, ip, init_data);
-+	ret = ftrace_func_mapper_add_ip(mapper, ip, init_data);
-+	if (ret)
-+		return ret;
-+
-+	return ftrace_snapshot_init(ops, tr, ip, init_data, data);
- }
- 
- static void
--ftrace_snapshot_free(struct ftrace_probe_ops *ops, struct trace_array *tr,
--		     unsigned long ip, void *data)
-+ftrace_count_snapshot_free(struct ftrace_probe_ops *ops, struct trace_array *tr,
-+			   unsigned long ip, void *data)
- {
- 	struct ftrace_func_mapper *mapper = data;
- 
-@@ -927,18 +956,21 @@ ftrace_snapshot_free(struct ftrace_probe_ops *ops, struct trace_array *tr,
- 	}
- 
- 	ftrace_func_mapper_remove_ip(mapper, ip);
-+	ftrace_snapshot_free(ops, tr, ip, data);
- }
- 
- static struct ftrace_probe_ops snapshot_probe_ops = {
- 	.func			= ftrace_snapshot,
- 	.print			= ftrace_snapshot_print,
-+	.init			= ftrace_snapshot_init,
-+	.free			= ftrace_snapshot_free,
- };
- 
- static struct ftrace_probe_ops snapshot_count_probe_ops = {
- 	.func			= ftrace_count_snapshot,
- 	.print			= ftrace_snapshot_print,
--	.init			= ftrace_snapshot_init,
--	.free			= ftrace_snapshot_free,
-+	.init			= ftrace_count_snapshot_init,
-+	.free			= ftrace_count_snapshot_free,
- };
- 
- static int
-@@ -959,13 +991,8 @@ ftrace_trace_snapshot_callback(struct trace_array *tr, struct ftrace_hash *hash,
- 
- 	ops = param ? &snapshot_count_probe_ops :  &snapshot_probe_ops;
- 
--	if (glob[0] == '!') {
--		ret = unregister_ftrace_function_probe_func(glob+1, tr, ops);
--		if (!ret)
--			tracing_disarm_snapshot(tr);
--
--		return ret;
--	}
-+	if (glob[0] == '!')
-+		return unregister_ftrace_function_probe_func(glob+1, tr, ops);
- 
- 	if (!param)
- 		goto out_reg;
-@@ -989,8 +1016,8 @@ ftrace_trace_snapshot_callback(struct trace_array *tr, struct ftrace_hash *hash,
- 		return ret;
- 
- 	ret = register_ftrace_function_probe(glob, tr, ops, count);
--	if (ret < 0)
--		tracing_disarm_snapshot(tr);
-+	/* The functions that were added hold their own references */
-+	tracing_disarm_snapshot(tr);
- 
- 	return ret < 0 ? ret : 0;
- }
--- 
-2.55.0
-
+Andreas
