@@ -1,77 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798875066;
-	b=RF6x01n9M66zSU0RR3D59DRNPUlCUukRCWtkPGj+4xVOEyeYqVOkmXcZ+yLAddNHxp2p
-	 WIkwhmXCl8tb3zacx60pWlyYBiBbneCNtlpmMFo8zoGBRdLcHEwNEp6Quw6vJeWhlhHjC
-	 BTXTnQ6/JG8fmPaHXteJF1v19czL9E36xzwgFPHx/pehp7E8kgi9kZg9fB9QoDCb1MDKk
-	 ph+5eD/MGuwDCjQoh9PYKMJnUOfCM9Hfq1dfCfWC2CV4zeJerPWmyz4ZfggSmRM+DTnEj
-	 zKaLm4Ty1cK5eXuIO0hko1t7N2/bbQrF8zt1af+JutNKWBIQ3beQP4aRhWWg1jEvrWg==
+	t=1798875197;
+	b=mpUJ8ugOMymQCSWN6S+X26ZhIdtxIQuws1KjI3/mvWRG39EjroXvo96VUCDrOsd47/sU
+	 VN1+s9Gy3i5YJIVkzaczmyJOCQwoGqNHqaXG+CrSb3y5STE8McZRR4aYpNKdCZ08pkKRM
+	 hFn2/f6zbCb6HCmDHfnHwrfdai5KqiixMtOgSYQRTKy9XjsnTQgk9v14eu+4JBm94qMfw
+	 9E67ASAZfAeJ0W7n2aqrWMEWuEsPit01MoaOj8lg+PjM7Nakfr2fKt8KpWPXUskqZgbc4
+	 j3lXttWTVNiGJtTaocgrrNpcNmSDHcDa4iFXKeyb3fXVkNwhJYjdNCaKSnuh9Xzdgjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798875066;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=qcqsd4/WgaFl/eAJMZeUPOeGNdpdYtWeYwzRB3Vezu4=;
-	b=ZKvQyrH/H3udzeeuXiJI5Dv3VuA1gz3wZz6Ejjj1utHhb9m94J4v3Yvh5UpByr8Axe5W
-	 EMdK4ZAPM0ih4MeO++mE8acm/WNNwQ7EUoP+zY2cVQ+ljYAwNpa7nAXzxvuKWj2CDyl6C
-	 fDOUNqMAcFfqw/fk6pyEBofCmxcC39U4yvl6LXhfLlXXsMPpoLcH3Ykk9bPmGWgvPxR9m
-	 UGwouUZn/fBiaOXs92kXvUWGbnET1qwJi9IQ321dSOAf2zV441mdshICNSD2uNY74Sjwg
-	 nzu6/8P9eP4la3Gsqxb12VSde+yVeeC2Ej6rw2/IYXD1n+7VGOLq2eDlC1Nae/hNPiw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798875197;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=K3H2RdxEcjsbui2W8ivdQ9MElAZX22uo8OXhotbAvd8=;
+	b=Py56KKxiTO5uTdt0GaGs0VYMx6XxyJcEztPUQCdQyM+kuGIfG1KgagKfuW8+FAriYn+V
+	 A8Hh7tzzBkE563C/tJ4Mnq0iZjdllIEKfFZXCJuwAROQ0OF/zK+/SRMVGIOnZDCXjREgE
+	 Y7SFA1zX6vRM4sKqGnR648sMoS2rxYfpnQpG4MK9+Aj4aofleA9pDjVCsgs4Dce2Pcli3
+	 ujrm55Uk2ymtIx0Ntm1L6NEdLCjNI6BDJWJXyLQr9AdvylkA+QrVwRaTSVZ0mMozvjVGg
+	 ksRHzWR4+aShyAwoyq8BHy/s3PDH6MKD1wJUMVkf0EU0FFFGfZ1CxytAitHXl2xN+vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iPFgST1e;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=UqehZVMX;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8FE7606A31F
-	for <stable@vger.kernel.org>; Sat,  2 Jan 2027 07:31:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8FE7606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 446D4606A31F;
+	Sat,  2 Jan 2027 07:33:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 446D4606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iPFgST1e
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798875064; x=1830411064;
-  h=date:from:to:cc:subject:message-id:mime-version:
-   in-reply-to;
-  bh=qcqsd4/WgaFl/eAJMZeUPOeGNdpdYtWeYwzRB3Vezu4=;
-  b=iPFgST1eqfyWpA9XlB0yUHAZfbhSWwGUMnoNsp1ow9PUqT6jUVfIqbws
-   lcEbQchr+dHJ89PLQnPiE/xYtSx7dVGKMP56VemKvErH/MUWHCGGOys3i
-   dMweHTqm2n4/ZX3ko/fJ9WbrH0Q7TOCQicHLIyFY264s8mAarySPoMXnD
-   sjyzZqjtbZBYGjhE47zoHcTScIT+tcNRD7CXuQrTGv8kNrqJYNRGISA+Q
-   YvczkOn6b584RNM9mZVg/QZXtd8MHmsyP9i/pFIsp9H4C5jwn2b/x7qdp
-   7A/68BNx0ZDNP9OQAAjk25zxhw0GTv7rzGt7QeI+rv4TIdlA1bCMRJnhd
-   g==;
-X-CSE-ConnectionGUID: CW/UPlxiR4qUZ6zsJinWPQ==
-X-CSE-MsgGUID: qtXx3mfQTCCC1I0PjumJvA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7837908"
-X-IronPort-AV: E=Sophos;i="6.29,141,1794902400"; 
-   d="scan'208";a="7837908"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Jan 2027 23:31:04 -0800
-X-CSE-ConnectionGUID: Up0U9jA1SKyNAyk1CGOzbQ==
-X-CSE-MsgGUID: 8aFmUSE8Tc2nxRSIZpWpuQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,141,1794902400"; 
-   d="scan'208";a="21040765"
-Received: from lkp-server01.sh.intel.com (HELO 037ba506300c) ([10.239.97.150])
-  by orviesa006.jf.intel.com with ESMTP; 01 Jan 2027 23:31:03 -0800
-Received: from kbuild by 037ba506300c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xjtZs-000000004UT-1XuG;
-	Sat, 02 Jan 2027 07:31:00 +0000
-Date: Sat, 2 Jan 2027 15:30:17 +0800
-From: kernel test robot <lkp@intel.com>
-To: Daniel Owens <dowens@arescorporation.com>
-Cc: stable@vger.kernel.org, oe-kbuild-all@lists.linux.dev
-Subject: Re: [PATCH 6.1-6.18] caif: fix stack buffer overflow in
- cfctrl_link_setup()
-Message-ID: <aziniQi5CNpoP63c@468179ee2278>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=UqehZVMX
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=K3
+	H2RdxEcjsbui2W8ivdQ9MElAZX22uo8OXhotbAvd8=; b=UqehZVMXS0wZKDkGja
+	82AsdvcSwHa2Z4qSJwkkLwxPBMiGGy4jAccw72DS/Qw292rsCOhrGQ4Z2lX0f0fn
+	YrF0q2u5VcFb4KPkWGmHyCPoDBbd9bF3fH5Ja90fy3vTuD1kJhq2fJu/UbSdNWpz
+	lwReTUUfkNHIacMi+cCSv6iDc=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wD3fx0pqDhrerUNTQ--.16810S2;
+	Sat, 02 Jan 2027 15:32:58 +0800 (CST)
+From: Junlin Li <junlin_0118@163.com>
+To: dennis.dalessandro@cornelisnetworks.com,
+	jgg@ziepe.ca,
+	leon@kernel.org
+Cc: linux-rdma@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] RDMA/hfi1: retry SDMA pin after any cache eviction progress
+Date: Sat,  2 Jan 2027 15:32:54 +0800
+Message-ID: <20270102073254.3210822-1-junlin_0118@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -81,47 +62,55 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <PH1P110MB1363BC312A6C12075DF219C6DA2DA@PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3fx0pqDhrerUNTQ--.16810S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7AFW8CryfWr1rtr4DZry8AFb_yoW8CF17pr
+	yxGFyYyw40qayav3WUKF1ku34xA3sFya1xKry8Zwn8C3W5WrW2vFnxKFnrta4DJrZ5Cw4a
+	qr4Ut3Wq9w1DZrUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jZcTQUUUUU=
+X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC3AodsGs4qCq2MgAA3u
 
-Hi,
+pin_system_pages() calls hfi1_can_pin_pages() to enforce
+mm->pinned_vm, n_locked, RLIMIT_MEMLOCK, CAP_IPC_LOCK, and cache_size.
+When that check fails, it calls sdma_cache_evict() and retries only if
+at least npages were evicted; otherwise it falls through directly to
+hfi1_acquire_user_pages() and pins the pages anyway.
 
-Thanks for your patch.
+Because hfi1_mmu_rb_evict() skips nodes with kref > 1 (held by
+in-flight SDMA descriptors), eviction can return fewer than npages or
+zero. Reachable from write() on the hfi1 character device, a process
+can pin more pages than the configured memlock and cache limits allow.
 
-FYI: kernel test robot notices the stable kernel rule is not satisfied.
+Retry hfi1_can_pin_pages() whenever eviction releases any pages
+(cleared > 0), and return -ENOMEM when eviction releases zero pages.
 
-  Patch:   [PATCH 6.1-6.18] caif: fix stack buffer overflow in cfctrl_link_setup()
-  Found:   stable@vger.kernel.org is in To, for a stable kernel
-  Missing: the mainline commit ID in the commit message
+Found by LLM-assisted static analysis.
+Compile-tested with W=1 on x86_64; not tested on real hfi1 hardware.
 
-To fix, pick one:
+Fixes: 5511d7810752 ("IB/hfi1: Add SDMA cache eviction algorithm")
+Cc: stable@vger.kernel.org
+Signed-off-by: Junlin Li <junlin_0118@163.com>
+---
+ drivers/infiniband/hw/hfi1/pin_system.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-  a) Already in mainline: put one of these lines above the commit text and
-     send the patch again
-
-       commit <sha1> upstream.
-       [ Upstream commit <sha1> ]
-
-     If the backport differs from the mainline patch, say why.
-
-  b) Not in mainline yet: submit it there first, with this tag next to your
-     Signed-off-by
-
-       Cc: stable@vger.kernel.org
-
-  c) Only stable kernels need it: say why in the commit message, for example
-
-       [ Stable-only: <why mainline does not need it> ]
-
-Rule: https://www.kernel.org/doc/html/latest/process/stable-kernel-rules.html#option-3
-Link: https://lore.kernel.org/r/PH1P110MB1363BC312A6C12075DF219C6DA2DA@PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM
-
-Please ignore this mail if the patch is not relevant for upstream.
-
+diff --git a/drivers/infiniband/hw/hfi1/pin_system.c b/drivers/infiniband/hw/hfi1/pin_system.c
+index e62b4d9c7a0f5659dcc693a7151aab2d21db56f8..71fc451bd246996a63a2575295d289e0701d5bd4 100644
+--- a/drivers/infiniband/hw/hfi1/pin_system.c
++++ b/drivers/infiniband/hw/hfi1/pin_system.c
+@@ -129,8 +129,10 @@ retry:
+ 		SDMA_DBG(req, "Evicting: nlocked %u npages %u",
+ 			 atomic_read(&pq->n_locked), npages);
+ 		cleared = sdma_cache_evict(pq, npages);
+-		if (cleared >= npages)
++		if (cleared)
+ 			goto retry;
++		kfree(pages);
++		return -ENOMEM;
+ 	}
+ 
+ 	SDMA_DBG(req, "Acquire user pages start_address %lx node->npages %u npages %u",
+base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
-
-
+2.43.0
 
