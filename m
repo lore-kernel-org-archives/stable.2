@@ -1,64 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798879904;
-	b=mx5e9S69ls7D8+3bh2tkiSdAxci8nH7dArrjXUEVFQB2H9D6TtvC39ZWzDmRgC1LFY87
-	 vkfl2z4XU9kgF0o0ViUpdMOJKTbIv9dRjEpYTWoK5dW3Er7YCD746jGMIBdoGFKXUOhtS
-	 2gDIh9e75Kbqz/DoWmcl2a60Xo4yROibnYm18LSWycjQhnkmuK+yGGc0F1VciH2cuFK1I
-	 SFtNACpm/Y3rtS/7gWMMhC+CM4Bdfl56nVbpCzi1HaSyVzLCQCjSnOHXZR5dKNqrCQ4Dl
-	 KQta7keL8mQ/xbtZ4vQPaaQNcA+5YGRBb+GbjSfgiQvULbrmCSDZ7M3cu4kLg2YRe5A==
+	t=1798880178;
+	b=VvgrtT7CaLvd4zOaguORa12lie7d6rf9frEtwy44Yfv01O3XpMBGV3OVFFN80UQ6YD4C
+	 tj6YDij2rCi+PR4+cJ1bhq6iq8E+bp4an4C8uhLyMrJDCpIa4PpY5RWg9JQeB0I+Rutu3
+	 yjIVW/LlI4mzrQJj7PEBEYWdY4oNCoRajMIaME/yThazh8645K9g7l0A2pOiSE6ngoN3w
+	 ssMBGFvGXF4GwEDCbF8dJOVlg0c1TA3wqoK4qBRtJU87WkxpTB4xPYVJT7J8+o4kgvnVk
+	 j3NfiC0DhcOrpvU5OyUO4vmExy/RT/uxsOOwHNvzX5+M/zc/89KGyjHI1My2tuvKF1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798879904;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798880178;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=5g7s0yngehiJgV3m1U/X3JPuiJ6D+15J45V27KmRjy8=;
-	b=GHr4e9olu9FHgLLnyF3WH2mjzq98Bcmmq2msPwO9u2dgg05EAfMgkWWDt6HZ15wkZhQv
-	 X6USYpXIMMRvEv8Rjn7ntd/OQ4kVneqYQRd4bKv/LST7OQTviGKq3VqXpmFitbKN/P2T5
-	 VUXIcmNkQCtMwty3IDpdVb4UFXkP8pEntDSUkP4PZENn63ZK7mgPecl5JteOOYAisej/m
-	 LLAue5X98hyuTSDa2wUfbvRvPTEwoG26CFwq7X8KjCH6wq1nnnQt9OSiwbR1Bs2OHcRvP
-	 otLmHE62u9B1h9MKXyQ1Ch8RA7dABevGAJXmyykjphm3zGIsHxrkCkFCOSqyIo5rHBw==
+	bh=45gOl+zbOvySIChk+uzCWpK4gyyZf99ZQae3hzE5bcc=;
+	b=bcKVtwKzKrB7qH3dwdetTPm7fL14wCpgnkh1/5cZYtPLa46kG22naPhM1P2vrnWrc3lZ
+	 dypokD/bbzBME/xKZy/lez5LXFhvr0Gh/PS0ilRv01TF91uVRD6H/pDdYSXy+i2Sxm87E
+	 Okr07RxzGJKB0/dWZ+0dPaE1eg8ZPSU45ettN/4Egs2giUrrAoURg4JYDoi7B7KafaEnr
+	 k/Zzl1GG16jAy/e71/Ovg3scTuBvsbrf5WTYtL1gr/H57HRvdm3m+7cXF52/jdPma2zGW
+	 85HdTiNcoIn8WXVMO/uw3FKgZMvmVZCHv15joHR82KqAbR7x9q2aBFt8ZLXRJw1SnTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=XMPLmqAE;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=jQxIJblP;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1F85606A31F;
-	Sat,  2 Jan 2027 08:51:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1F85606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 558EC606A31F;
+	Sat,  2 Jan 2027 08:56:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 558EC606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=XMPLmqAE
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=jQxIJblP
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=5g
-	7s0yngehiJgV3m1U/X3JPuiJ6D+15J45V27KmRjy8=; b=XMPLmqAEGeLA1Xp31o
-	+Oh5eiSy9f07vFbltjh9ea3Je/HjLRh6amENo2esNcJ4lx2ts+IzhEkFefoZbi2j
-	74N338nPeRafPUrWsTRazYKtKOcFPhL/IwquKVVDPDz3hh9n9CHh2xE/t0t1w2Dk
-	ZbKpSygRhvfrqWXTySnfZz9vg=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=45
+	gOl+zbOvySIChk+uzCWpK4gyyZf99ZQae3hzE5bcc=; b=jQxIJblP89ap///acO
+	iEPHUHzchvP6EXEuqnf/icOn2P5QQFAgVpEqV61+/qL3K6NEFTHs89A/3toCzUpe
+	r4kDKGicOKYh8Wi9NVnfdbq+6rQ+z641zuK+ZL0mVfkvlOdGY3MX/GDt/6cikcd3
+	RC5sM+1Vo1H4+3CM9AjAo9YaQ=
 Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3v9hjujhrSVWOUA--.41304S2;
-	Sat, 02 Jan 2027 16:50:45 +0800 (CST)
+	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3d5OTuzhrPRiPUA--.50583S2;
+	Sat, 02 Jan 2027 16:55:48 +0800 (CST)
 From: Ziheng Wei <zihengw03@163.com>
-To: pc@manguebit.org,
-	linkinjeon@kernel.org,
-	ronniesahlberg@gmail.com,
-	sprasad@microsoft.com,
-	tom@talpey.com,
-	bharathsm@microsoft.com
-Cc: rohiths@microsoft.com,
-	pshilov@microsoft.com,
-	stfrench@microsoft.com,
-	linux-cifs@vger.kernel.org,
-	samba-technical@lists.samba.org,
+To: alexander.deucher@amd.com,
+	christian.koenig@amd.com,
+	airlied@gmail.com,
+	simona@ffwll.ch,
+	cesun102@amd.com,
+	Hawking.Zhang@amd.com
+Cc: amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] smb: client: fix tree_name UAF in smb2_is_network_name_deleted()
-Date: Sat,  2 Jan 2027 16:50:41 +0800
-Message-ID: <20270102085041.3263237-1-zihengw03@163.com>
+Subject: [PATCH] drm/amdgpu: fix err_addr leak in amdgpu_umc_handle_bad_pages()
+Date: Sat,  2 Jan 2027 16:55:46 +0800
+Message-ID: <20270102085546.3263481-1-zihengw03@163.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -70,52 +67,63 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3v9hjujhrSVWOUA--.41304S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7uF1DXFy5Zw18Jw4fuFW7Jwb_yoW8Ww47pF
-	WUWrWjkFWrWwnaka1kWa1Sga4UZw4kur1kCrs3Cw1xuFy7Aa1IqF4qkr9F9F1ayFW8trs8
-	GrsFvF109FyUA37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UffHbUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7QawAWs4umaIXQAA3A
+X-CM-TRANSID:_____wD3d5OTuzhrPRiPUA--.50583S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxJrWfZrWktrWkGFW7CrWUCFg_yoW8Kw15pr
+	WfJ39rtryUZr1xZryDAF1ruasFv39xZFy3Kr4UZ34a93W5Xr95Xw4jkw129F9FkrW8AwsI
+	vrWDX398WF4q9w7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jUIDcUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7RT8TWs4u5SijwAA3Z
 
-smb2_is_network_name_deleted() walks pserver->smb_ses_list and
-ses->tcon_list under cifs_tcp_ses_lock without taking a reference on
-tcon. After dropping cifs_tcp_ses_lock, it passes tcon->tree_name to
-pr_warn_once().
+amdgpu_umc_handle_bad_pages() allocates err_data->err_addr before
+acquiring con->page_retirement_lock. When query_ras_error_address or
+ecc_info_query_ras_error_address is non-NULL and
+max_ras_err_cnt_per_query is non-zero, the branch inside the lock
+overwrites err_data->err_addr with a fresh allocation without freeing
+the first buffer, leaking one eeprom_table_record array per query.
 
-A concurrent cifs_put_tcon() can remove tcon from ses->tcon_list once
-cifs_tcp_ses_lock is released and free it via tconInfoFree(), causing
-a use-after-free read when formatting tcon->tree_name on the first
-pr_warn_once() call on default SMB2/3 mounts.
-
-Move pr_warn_once() before spin_unlock(&cifs_tcp_ses_lock).
-cifs_put_tcon() acquires cifs_tcp_ses_lock before unlinking and
-freeing tcon, and tree_name is a fixed-size array in struct cifs_tcon.
+Remove the redundant allocation before the lock. All callers
+(amdgpu_umc_pasid_poison_handler() and amdgpu_ras_interrupt_umc_handler()
+via amdgpu_umc_process_ras_data_cb() and amdgpu_umc_do_page_retirement())
+initialize err_data with amdgpu_ras_error_data_init(), so
+err_data->err_addr starts as NULL. None of the query_ras_error_count or
+ecc_info_query_ras_error_count callbacks touch err_data->err_addr, so
+the trailing kfree(err_data->err_addr) remains safe when neither
+address-query branch runs.
 
 Found by LLM-assisted static analysis.
 Compile-tested with W=1 on x86_64; not tested on real hardware.
 
-Fixes: 9e550b085206 ("TCON Reconnect during STATUS_NETWORK_NAME_DELETED")
+Fixes: 33f0bfcf1683 ("drm/amdgpu: retire legacy PMFW bad page loading in page")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ziheng Wei <zihengw03@163.com>
 ---
- fs/smb/client/smb2ops.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_umc.c | 13 -------------
+ 1 file changed, 13 deletions(-)
 
-diff --git a/fs/smb/client/smb2ops.c b/fs/smb/client/smb2ops.c
-index 298f549bd7ed..fc1759396dfc 100644
---- a/fs/smb/client/smb2ops.c
-+++ b/fs/smb/client/smb2ops.c
-@@ -2822,9 +2822,9 @@ smb2_is_network_name_deleted(char *buf, struct TCP_Server_Info *server)
- 				spin_lock(&tcon->tc_lock);
- 				tcon->need_reconnect = true;
- 				spin_unlock(&tcon->tc_lock);
--				spin_unlock(&cifs_tcp_ses_lock);
- 				pr_warn_once("Server share %s deleted.\n",
- 					     tcon->tree_name);
-+				spin_unlock(&cifs_tcp_ses_lock);
- 				return true;
- 			}
- 		}
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_umc.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_umc.c
+index 31267be2bc7e..1ead8312e473 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_umc.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_umc.c
+@@ -104,19 +104,6 @@ void amdgpu_umc_handle_bad_pages(struct amdgpu_device *adev,
+ 
+ 	amdgpu_ras_get_error_query_mode(adev, &error_query_mode);
+ 
+-	err_data->err_addr =
+-		kzalloc_objs(struct eeprom_table_record,
+-			     adev->umc.max_ras_err_cnt_per_query);
+-
+-	/* still call query_ras_error_address to clear error status
+-	 * even NOMEM error is encountered
+-	 */
+-	if (!err_data->err_addr)
+-		dev_warn(adev->dev,
+-			"Failed to alloc memory for umc error address record!\n");
+-	else
+-		err_data->err_addr_len = adev->umc.max_ras_err_cnt_per_query;
+-
+ 	mutex_lock(&con->page_retirement_lock);
+ 	ret = amdgpu_dpm_get_ecc_info(adev, (void *)&(con->umc_ecc));
+ 	if (ret == -EOPNOTSUPP &&
 
 base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
 -- 
