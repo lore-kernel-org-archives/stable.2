@@ -1,55 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798855568;
-	b=fJDgiFY7s1d8z1NTJxmlFR0JI7dzVAkVWwF+1MqmWzkO3M5pYiEK+lOISqrEeu7ijd9a
-	 JDK3eSSNxWbv7ym6yY+ro0vY3hAE4bB0Xi/VBCRXLTqp3LNf29I77R9wPKhpbsVWbXysa
-	 7sRdCL2Q+CEKIUwVQnSamqY08/RXO8vUbaMZxzugV9rP/T/SeriGuo4NgLymaLzGkQG8L
-	 juS3g62VfY9W37nSpU1NjtW3VnvnnAF89sKyImq8j/a9xWJTPP2VR/onA9kxuZMfaR+5x
-	 R8a3riiY5PEwIVJWb1iHFTFA8GdRQ7OIKAY8FbSoN3hnwOptheoBW23ymYyK72Gveww==
+	t=1798855711;
+	b=wlhZRpB/8K9peM9rsPnO0WXwYpxwWe3ZADujLch8icouTs6eGxsV4L5J1Et7GPpevXCu
+	 IJJ39ktlPYSLAyf2ykW7VYembp5GFI9as9ZtBr4zsO9hNF6e4AoGsXvwy1RMrJp48tKqq
+	 qwHdlT4md2y0dAG836TMd/DMswaCMNwJaWCFxbxrU2MA6vwrvAxiPwtu/WSClduikjN0a
+	 cWy7lLEgTCCXlsnKmSV8DV5SttbP0gLp2+xnf9YyvxmiPMDk9z2dyyRFEJlDiK0JySKRv
+	 F71sAQsqqOO2mTQmc2Kx3DcyxQVjpTeqqmZwQLRLQMx1Q7JBU1OV5jrccuGl2b350Kg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798855568;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Wd6qe8asuT9xTaE1LQBa1fGCu9dOmFNQEWBE+0Mihy4=;
-	b=MwrjmnqAS49mYUIwiBWL8Nb77Hxmoxhng+KjgOnM4lNUZkV1LaPgCMOSRjK8KaUXY+Pa
-	 UNS7uBnDnRfURWxCwvmQZi6fbQAbreonB1ZSUvQh6jHLz30YpTffgRHOMZAQ8LnkDpXNl
-	 SaA71CB3r5nAy30qRcSBJ43VFQ8NcWM8/sq1GzNzyRqbdf8QvTK4XZt/TK+S/bqvpVYkW
-	 xD/QTDQBcVmuCdAnbFeIewpT88+F/VUNSozZXRhWzNN6I/hwQ1l/VGLuHVLN0AUhXhEuu
-	 1uYZ9D1MC2+E2iztmFAfLW5ZWDzx6cQmO1fE51drTxkhG+ezTzU+JfHXhONlBUfrYFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798855711;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=gPZkcPF1HTrppwDdOepH7mTN9Ig81AF6Z5LVUkz+XPo=;
+	b=JulKeMvDCYANz1H1isVy1CSgU+bSpjgzTdhpfWw8PGaV6soWJReH+m6QMyT5Fxtgl5mq
+	 XmPjWhmxvdLZIk5C+d5odbnLiycxuFAjMV+bO99UmeuIib+uX5vM+N3EVEgUP2rgPU7no
+	 K5ZqeLdwSzZTvxzHw28u6BQ8a0SOCiVTlG0VvhW/4NDlByqoNlkWzNkw4j8/27bBP53kP
+	 HGyMYftST8TmI8cho6yi0VtX9VQneVGX2EEmPdYBSwIaFRANSdgVY6H1HA4qJMS+Nb8Me
+	 sc0FrdzdzPjiWeKyWnWhMt5CcWkt+WlEHxJsf/02WjbpbQfIQxWCQ+7QbphmrnSX2mQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ia41fg0b;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=foxmail.com;
+	spf=pass smtp.mailfrom=foxmail.com;
+	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=XrZbaLpo;
+	arc=none smtp.remote-ip=43.163.128.44
+Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.44])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E82C8606A683
-	for <stable@vger.kernel.org>; Sat,  2 Jan 2027 02:06:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADD79606A31F;
+	Sat,  2 Jan 2027 02:08:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADD79606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ia41fg0b
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 783331F000D1
-	for <stable@vger.kernel.org>; Sat,  2 Jan 2027 02:06:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798855567;
-	bh=Wd6qe8asuT9xTaE1LQBa1fGCu9dOmFNQEWBE+0Mihy4=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Ia41fg0bLh5xSr0nmrGSn4j4KVeqBCxK8N76hu/pxPLquHFVtXNJ02XvIXXkjNuQB
-	 kLf7MDYAGCJDWdrLXlHXPuN2IFLgIg+TPnt+6Xn8pRh+NYmPvj60NxwuYciqrbpNg6
-	 h7bD8lsnVdTZN3ZMUzK1RYRCL2l9hsAbEIqdaybiHtdA8dmkENr1urrPeUT9u2g/bW
-	 Gk/5KD1YrfOyiPNSo9gnV4eD1/wej4v4LHXQNCUg2rwQE1MUdDQ0nZbYI0UOFpw0HX
-	 zYQfyySUXTx8COy37P4irYXHzcRxluolUXVVPSO0hcZLK/ROd7nBlNXYXTuTWN6Stb
-	 iUlkpBHAfB0/Q==
-Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6e37784cd88so1437116a12.1
-        for <stable@vger.kernel.org>; Fri, 01 Jan 2027 18:06:07 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEU9QYXax9KZOpf2b/+YvMx1VkbCQEGNXveman2rKpE3lNggjxHwcuLweWsjlY62zATXt2rO4A=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFmRVD6mNVxDeut+EeB8JYDxVUYplVKeL7NHR4whTDonI1vRU9A
-	sFM+uKKJ/30paGjPYAnC+2lMmKTkGMAv98XrRTiM9216S1ha3CL8LtaGxXpA+sd1r7HuXTGJo3I
-	B8s5d/P4d8e8dPgEK31Dl53gpQnSjGFY=
-X-Received: by 2002:a05:6402:4145:b0:6bb:9224:d502 with SMTP id
- 4fb4d7f45d1cf-6d300d10facmr15117448a12.37.1798855566110; Fri, 01 Jan 2027
- 18:06:06 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=XrZbaLpo
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+	s=s201512; t=1798855700;
+	bh=gPZkcPF1HTrppwDdOepH7mTN9Ig81AF6Z5LVUkz+XPo=;
+	h=From:To:Cc:Subject:Date;
+	b=XrZbaLpo73XMBpWxk7dPiI2s2Xjmm8T4mWVKgBuE/qvmMk2qXZ7I+GoBBY8jXb8Er
+	 gHakd4EzE9ZBKH06etcnG1Nvtjg4vNC92x4+lD+8kFa7HbBfSwp2R5MSyMSAQTRnTS
+	 17vxRN+lYDNDigRFx3TObu9g/wpWA7FiyzrDCkoE=
+Received: from localhost.localdomain ([2409:8a00:2541:64a4:c8bc:9cd1:4eaa:3])
+	by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
+	id 211B883D; Sat, 02 Jan 2027 10:08:17 +0800
+X-QQ-mid: xmsmtpt1798855697t32859r13
+Message-ID: <tencent_56AD485144CCCD09A6C766AF0FC46F590005@qq.com>
+X-QQ-XMAILINFO: OM81xDxpmoVkEjvLsZBWr61S3L4RxIwLd8H/MKGO8gtJREIqcZG/mvLSGlweA2
+	 BaKVIVoBQj0ZvUYfla4ET3mwyhdW7jOjWS6z20pElcF2PvN7yl2w+f1uyV0zdI28J7t+YFQTc71j
+	 ToEiohYLPMuJUxhTJEWm+PLGH9tuCL9aVZfRy1E2Drdt7NgDAZ2H3kDAfLQAN3h0LLB6Pq64Ou1C
+	 jvIt3O+KBVJOfW1Zaq7UzbtGkiLJnYQRDCXlRId/KTmWp6J5jnOMIOPrlN6ntCL3bU/PquwzBUPS
+	 OIgeDVBMwr0YSrYyie4rRCQyLMHdLoMSl+sEu7u2hoEHPZPdtsTv5YjUyG24nONJ5PVwDaupp+fb
+	 Lf4I+2c23KQ7ORAGmsFXOrzFQVvzJjCeIJQl69HOTC+MxKw85iqqlnUkPGrJ/lhr3dTKGCn4pyu/
+	 hzTbPsvb/ENhPcJfRBWJNRCgywx0VoQSmIwryMU8YfkVtV8cmppmnQK/70fvUI2fqg/FQ5vDMJLk
+	 uS0ZQJUWp6CTNdpLPior7KDjPrH6bEIvOiAW96xQqHhiDetw76DtKbynrRRm/udGdy7cz+djKmi0
+	 YXpwxH3Es6wmwWhR50OXDa1mNw1xwxtN9cOE6nyGMJ2cJDAcpK9Clp72MYsgXm2loXmXPvttcASB
+	 mh9Eo5+47mai8/YI4smmS8x/zlyrAly18wbeqbBgg2Tlmmp2M+sUqrmRvU1bEkc17oq26kmErUJ1
+	 4fU1jxMhTKFBK9nlj0l9H1S3uQz5YpoYJliaZ1BxgHpX19CfCt3PjoBZDvUHYNyo858WbAErBHfe
+	 gq5bepeG+tOMthOmE6g2r9JUcT+5yrETjTM6TcgMBVTHKNGFwi2+i9bcaLbaoJqX4KsLk3aAIzPd
+	 OgEQYfDV65EjmkRGxjdJeZmFS4Y/bxVoslje10/4FrRbRtowxcJYt5bsJm8Qwmzl+98rg8jIr5cF
+	 9dEoK4k/YlZ6fkZOzTQAp6Rfoq9h72FoK6yOviJvBKKCz4YfHZBhL1ZcBH0/o8zrQQzdosLzu1OE
+	 WS97qi08QnsV1dZqH1LP3ha+/HWzJag6f1pYTx/cbbgDgRkDKs7yb/cl+zMHYTNkccTJKMWJVKoc
+	 S4OmuqyhxEiK8XkJI=
+X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
+From: Wang Jianjian <wangjianjian0@foxmail.com>
+To: konishi.ryusuke@gmail.com,
+	slava@dubeyko.com,
+	linux-nilfs@vger.kernel.org
+Cc: Wang Jianjian <wangjianjian0@foxmail.com>,
+	stable@vger.kernel.org,
+	Pierre Gronau <pierre.gronau@ndaal.eu>
+Subject: [PATCH v2] nilfs2: fix lost mmap write
+Date: Sat,  2 Jan 2027 10:08:38 +0800
+X-OQ-MSGID: <20270102020838.242799-1-wangjianjian0@foxmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,45 +81,64 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261231-ntfs-metadata-folio-nofs-v8-0-03cc4734122a@proton.me> <CAKYAXd9Mz7n_L5P-5c7tF9=6BXgKHe+AXYsN_n4sQVr4ds8cfg@mail.gmail.com>
-In-Reply-To: <CAKYAXd9Mz7n_L5P-5c7tF9=6BXgKHe+AXYsN_n4sQVr4ds8cfg@mail.gmail.com>
-From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Sat, 2 Jan 2027 11:05:53 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd8hzvRrnYbtm9n3EHNV4=y96XHSXeoFSrVb+iMGWytjCw@mail.gmail.com>
-X-Gm-Features: Aa3M54r59rnBlsnLe8hnnTJMg9l9Gr4a75W_R8lUF6Ij6tyzyI6Z4DFtcsj1O7E
-Message-ID: <CAKYAXd8hzvRrnYbtm9n3EHNV4=y96XHSXeoFSrVb+iMGWytjCw@mail.gmail.com>
-Subject: Re: [PATCH v8 0/9] ntfs: keep allocations under mrec_lock out of
- filesystem reclaim
-To: ernest.borowski.git@proton.me
-Cc: Hyunchul Lee <hyc.lee@gmail.com>, Baolin Liu <liubaolin12138@163.com>, ntfs@lists.linux.dev, 
-	stable@vger.kernel.org, Baolin Liu <liubaolin@kylinos.cn>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Fri, Jan 1, 2027 at 9:48=E2=80=AFAM Namjae Jeon <linkinjeon@kernel.org> =
-wrote:
->
-> On Fri, Jan 1, 2027 at 4:21=E2=80=AFAM Ernest Borowski via B4 Relay
-> <devnull+ernest.borowski.git.proton.me@kernel.org> wrote:
-> >
-> > Reclaim takes the mrec_lock of an inode that it evicts with a dirty mft
-> > record, so an allocation under an mrec_lock must not enter filesystem
-> > reclaim. Patches 1 to 3 fix three paths that did: metadata folio reads,
-> > attribute writes and readdir.
-> >
-> > Patches 4 to 9 fix ntfs_readdir(). It skips names when the next entry
-> > is deleted between two getdents64() calls, it can deadlock with
-> > the eviction of a reparse point, and up to v7.4 with fsync() when
-> > the user buffer maps a file in the same directory. It also reports
-> > a directory as complete that it cannot read completely, or that has
-> > an empty index block. A damaged index can keep it busy for hours.
-> >
-> > The series applies to ntfs-next 2a9ce7ebcb9. The linux-ntfs tests [1]
-> > show no regression.
-> Thanks for the updates.
-> If you're willing to fix the two issues raised by Sashiko on patches 5
-> and 9 in follow-up patches, I'd like to apply v8 as is to ntfs-next.
-> Thanks.
-I've applied patches 1/9 through 4/9 to #ntfs-next. I'll pick up the
-remaining patches once Sashiko's review points are resolved.
-Thanks!
+Pierre Gronau reported a silent data lost even after msync(2). It
+happened as below:
+
+1. mpage_read_folio() try its best to use page read so no buffer heads
+   attached and set folio as mappedtodisk if no holes.
+
+2. In the first page fault, for the particular lost page,
+   nilfs_page_mkwrite() takes mappedtodisk shortcut and mark folio dirty
+   and nilfs_dirty_folio() takes no buffer head path and add file to dirty
+   list.
+
+3. msync(2) trigger log writer and nilfs_lookup_dirty_data_buffers()
+   creates buffer heads if folio doesn't have but not set buffer heads
+   mapped.
+
+4. If write this folio again, nilfs_page_mkwrite() still takes
+   mappedtodisk path but at this time, nilfs_dirty_folio() takes the
+   buffer head path but they are not mapped so nr_dirty = 0 and file won't
+   be added to dirty list, then the write lost.
+
+To fix this, after nilfs_lookup_dirty_data_buffers() creates buffer
+heads, if folio is mappedtodisk, then call map_bh to set all buffers as
+mapped.
+
+Cc: stable@vger.kernel.org
+Fixes: 136e8770cd5d ("nilfs2: fix issue of nilfs_set_page_dirty() for page at EOF boundary")
+Reported-by: Pierre Gronau <pierre.gronau@ndaal.eu>
+Link: https://github.com/nilfs-dev/nilfs2/issues/180
+Signed-off-by: Wang Jianjian <wangjianjian0@foxmail.com>
+---
+ fs/nilfs2/segment.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/fs/nilfs2/segment.c b/fs/nilfs2/segment.c
+index 34016804af14..b7e238ee3081 100644
+--- a/fs/nilfs2/segment.c
++++ b/fs/nilfs2/segment.c
+@@ -751,6 +751,18 @@ static size_t nilfs_lookup_dirty_data_buffers(struct inode *inode,
+ 			head = create_empty_buffers(folio,
+ 					i_blocksize(inode), 0);
+ 
++		/*
++		 * if folio is fully mapped, mark all buffers as mapped and
++		 * pass 0 as block number is fine since log writer will assign
++		 * real block number later.
++		 */
++		if (folio_test_mappedtodisk(folio)) {
++			bh = head;
++			do {
++				map_bh(bh, inode->i_sb, 0);
++			} while (bh = bh->b_this_page, bh != head);
++		}
++
+ 		bh = head;
+ 		do {
+ 			if (!buffer_dirty(bh) || buffer_async_write(bh))
+-- 
+2.47.3
+
