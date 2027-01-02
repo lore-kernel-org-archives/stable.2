@@ -1,100 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.43
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798878837;
-	b=1WUM5cdcRbUe0HmMNbjI/TygnFUHwErmek8hrEX/sY82PzAwEhBSaL++CxLj50QBA5Fm
-	 cFiSqE4a80Q1Z9q5gIuT77fwTynhFLh0X79KpQA3nBW6ZMdRBqWStrJ4i3Iu/MRmRvupQ
-	 n4v4b1raJ2+WxeukKUdnni9trWQ4z3j2gaOTfr3nxNaAB2AVIueMu+/hjqH35wt29+fNT
-	 fOT1kNKso3qn9AfbcU2PVoBzEpMErkZj4tgLEYJ/M3QdRsuyoZ63p7xB5spl2bJB1YoNs
-	 TV6+xD7UKaAfts/QAxcOcmLXd1LkSOd/OlNlO54orFahGYvFW//WxUBrANGFGbidOqQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798878837;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:MIME-Version:
-	 In-Reply-To:References:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type;
-	bh=enLn/lwEnb9yAwgVKkwd2gdW6XRtURqc4/yQCqEd/Jg=;
-	b=Mg5kZJOi17LKTJ7UCOSUawJhYBMTxcVctBxeMiBtBSz/Zt8dzyfb7rGUmiawyehKR74m
-	 7otmcag5rk3aTwexNAku2ROU/PZDDdFbLIk+aFXBUFT8bO9ZOWr77DV9RUKCXQmZG+9WK
-	 Q/jkujkVX0byLCBV2kcnzoDZOaj7fv4dul5245U3ti0CXex9pU/xCN+q+Q8UwKQJcUDIA
-	 J/83PQ8SAeASRB+5/sG+XpXXKWvD2lut1oNy6WG7U+kdknocxBcjAdVbIIEuhbfX2sz7b
-	 k+0eumrqTpOJ2cObdqcNPzpKG6DRPMiyFgm3GtNmGIXHp+KLMW1L/wOfXUM1cJbnFcA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lKveoRnN;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.43
-Received: from mail-yx1-f43.google.com (mail-yx1-f43.google.com [74.125.224.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798878970;
+	b=hxVIKiarq8TrEfqvXrJXa8GmXRzhbXdZVpa9pC14DHA8Xlr9akQL1gSAkC4T4/BdzNWb
+	 3XvsLxL3W4jp4AJArC3V4WrIRt6HjfXRiV4wKRqdIP9p8XoG5NN8XKJfvywJjgDzVLfZJ
+	 0SkPOQJH6iKsO/D3+K9MqDljWgPEv8rm6KoIDLKXo+8/pEpeBMoriPJm0gRi4a7jtTkyE
+	 xOqwGrWNzZDy05pw4rCkJjhT5mSe14SmPK9qYKEP4drfzmIUXoIWC9Xr84swnwd8umXWZ
+	 w4b7mhEVmSRlRZFEEiPv3fmf1m/JoShWPDra1TH9wDK2gD75egsFx6YhmE6HFevbgfA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798878970;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=CpbAKeGp3Er4o/kdOL5lV2o7GaR7jsMvf4DEbZTzLPw=;
+	b=Uv25+i1kDOiu0W3T39rGnN31N21k7GDYogQpzFRoJ1x381jUfCqB9zBkTsZ7/aov1Mrg
+	 qu2OFjvp/jTtQMOCW4pVvyTLjMLNqG/MJ0oVhYZTSB4/jXe3X03hLpe6AN2PZjMgNMQ7J
+	 Pk6G4So4ZWB+YRpiq0R+mxeF9+W9D56Owpjg8U5pHvWOXr2hRMbNC4voDTwPqiIObirb5
+	 91QPcRLEKnb6KvTd+ukI6Vdb1UAIz0dkqhiRynoIDrAgqRUHp98KczgyP3rojL3axMdM5
+	 Qf7N45x6hFFrcfBxdCVHcuMqQzHQZ117Hz5mUoVZUcq4A7SkRoI0Re6nNrY0tOkTe0Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=avzV7rH8;
+	arc=none smtp.remote-ip=192.198.163.5
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19548606A31F
-	for <stable@vger.kernel.org>; Sat,  2 Jan 2027 08:33:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19548606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 104F3606A683
+	for <stable@vger.kernel.org>; Sat,  2 Jan 2027 08:36:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 104F3606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lKveoRnN
-Received: by mail-yx1-f43.google.com with SMTP id 956f58d0204a3-682574db753so5151618d50.0
-        for <stable@vger.kernel.org>; Sat, 02 Jan 2027 00:33:56 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798878836; cv=none;
-        d=google.com; s=arc-20260327;
-        b=KIP00z5+L79axBbrYq775LEPnLGig+zOkq43DI9+j3rp5CiEWXEfzaebHAvPkzzbWF
-         gV8TEDpck9m/NcPEK6STgXJVEwQ/CQI5QWA4nHJ9DqrPNIrU8OG0GFly2OqCpUYBsm7a
-         D3t3JTIsgBNnrQmDalPIey3eArdl466Dzs95SYhbtz9xqgvVUTixZjh/s7ZCtCn36qdd
-         hcuM2zKtIM8HdeZV0d7X5bO57x+xe9uSi4fO5MqZ0aD5kE9IvGH5xAT+2NxwDYEqYZcf
-         6Zsuac39rVgaZzchN4FuAREzU6NAjn5276EAhU0QBtneK2gPhzPHi4uUhGq7G/gVwX0l
-         sUxg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:references:in-reply-to
-         :mime-version:dkim-signature;
-        bh=enLn/lwEnb9yAwgVKkwd2gdW6XRtURqc4/yQCqEd/Jg=;
-        fh=91ulaPDI5YhiMokV6VseCFDPeWlguHMR5xj6TgoCa3U=;
-        b=Ajq7yZgZe05Kj6WjEr0JKtKTr7lYfyZ6l0S1Y0EecogoIlk2VbMtsvitL6ATr2QVi4
-         e44fUE9ckfjzkqdl6wsXs09NhaHz/QOFLE7FC44VtFFgLIo7dwIjd02Om9ZsuAhL0USO
-         RmKPxSZAuh7N3QBfj9UAZHGz14SslTG5v8aHP7kz65cf3MkDaJLTVrAXtuyKLX3I9X6u
-         ejoRCq5KnDuJmXxq9u+bVAH5HYU+f14PRr8ElPdo8x5WedSGXSy5QWRCSSTTMk77pt3A
-         lVBKFVFI0L8alrWH1hC40oAg8bDMS/ZXmWSQ/hebhTikIZ1tjyX0ncM5N68Iw/JgT7VA
-         YI9w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798878836; x=1799483636; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=enLn/lwEnb9yAwgVKkwd2gdW6XRtURqc4/yQCqEd/Jg=;
-        b=lKveoRnNsB08QX/vl4YZXeQDZXOWwWGndK10toIdIcJHXAu5EdN3rm0yoDSKt/DthZ
-         iQIW/OmchRLzYbvyP+Fp0OhPpyFmsMkG8j9XttOzrppT7tHhkBfvHhYQO1cU1bhzoboA
-         JdlVKyK+ZfAD0kWwDcfWUU5R0oyb/pDUtq8p4exImLHA/WmLEGhuyMxlt6/9kjLGGSbx
-         jql2JqtlVHI93PpnFqx25fqSKGe8NH6Or1lvDtuVhWh2upm2oJpSzBzXwfS4lN6+lVXa
-         98bxR8EbNrdmbnZiketS3u+3yPBuFXuECzrz+cpMEXcQ3sRoF96DtgfOhaPULhuAZj2P
-         3GpQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798878836; x=1799483636;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=enLn/lwEnb9yAwgVKkwd2gdW6XRtURqc4/yQCqEd/Jg=;
-        b=Q5HfqOWovFXtu/0UJYdsAqeosr3MvFfyoTWXeZ9R6PHVgWhQZQirV4IHTwghrMoqbv
-         xRSomLqecHUJcEOX5lYZsG0liN3eozlsYwAjL/qLacpjJPYmsWjqJMFgkHge/Pcm6P3U
-         DipP1hOEVzyUNn1K7Ppf60H/H132jmz7hpZBnbH1EiFoxvIOk6X3Q4ghMMDWPU7khC2Z
-         4mfH295mO3wjITtql1EXUXW3QJkF+Ph6+FUm+W5oBqjBodCO3uUDk3Na5iY6fJ98yG4V
-         tYZX7wgQ4T1p12GCdsanec9+ecW9zK60BjvQ9JwRd4SSqhrYlrk7z7cDxEIW5pkLBGPO
-         UqEw==
-X-Gm-Message-State: AB4q+uEF8aYo7H4jbJ3ZDaojT1nnWOrhJ2ksB0F/xcw6tvrIQAXYfUE0
-	IeSKLN/nic1VUoYlYOUXmeCQIWrSnAe+PBH7oz2Kxj0ddUsf7YyMSFwEp9d5jo1FYUAWhgNTLiX
-	j/8QGniTyrw0TDybwYYsEiBMus7PrONtmL4uQa30=
-X-Gm-Gg: AZFdTZdn2yxD7NjjlL6dRkypyvVLN2hr8/FJYhCAvtLosLPnaSwKV0DZe6T8surGDlc
-	3kgvclQ+P0UXFopo4oQjObAHhppu8MZx8HPCAKZEtBBmYwIXqOYmC1LCHnTlc/nqbNdVmerxqj3
-	rD9kOKUxJWGEw80nk+RSdKlbvsXSOyxWJkIzuGjokdGqLBA+LcFyatc6+ROmer4Chn4sugLDgtw
-	OvLfN4qb7nZx15361ZTMAL0IQM7VtXh/NQf2SeUkWUcTyI8iYcx2rSuchNelvivfluGXvkO/psq
-	JC/VVDjjF7VT+13rTId7vuI7yeMfPStXiwnfR9mH3gF5YBD63FtJWqT72iI2qL3L06yHEvhpfau
-	Fa3LQKcZfkDe5AHyDqQjA97H1RVyOwfiH2dcB9oeRLm3bre3QlUsMkPsA
-X-Received: by 2002:a05:690e:4807:b0:67d:ac2c:400b with SMTP id
- 956f58d0204a3-68208ae21eemr6851860d50.22.1798878836163; Sat, 02 Jan 2027
- 00:33:56 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Sat, 2 Jan 2027 03:33:55 -0500
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=avzV7rH8
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798878971; x=1830414971;
+  h=date:from:to:cc:subject:message-id:mime-version:
+   in-reply-to;
+  bh=khWB7/0mbc+CPJQoo0r/uBtufnh3GFJ05tRHKXQKAGc=;
+  b=avzV7rH8rZ1+OP/kkz9AhDj2f6aimUwKfnTuWofawkj7GKIsbKp8cNRL
+   wfs2asa32+Vw5lZbWzpAdGp6tq8SYXGnADNdNJy/EEqEJphqqjeMqIvl1
+   S4oOVSrV6D69nwIk9q9d+953cR2o2W5sP1ATLl/wFJIYTvlgGpClAoGhe
+   P444n35NUGJgHDGhA8Sltg9t9Io5d7v8xoeF9EX0zIFJ/47erfPZm3NjG
+   fGTOTtSOg6u8CftP5dR+Kq2+nF+r2SI3To8c/G1GApJtwYaVowO2Yy+1y
+   D/4hG8R6vwKem5gGD5rb6CDymUeJSpy2dzdNtztTD0LBHOJSrf72vuP4V
+   A==;
+X-CSE-ConnectionGUID: AFWL/9zgQ52pyISZAZMtvw==
+X-CSE-MsgGUID: rJPl4QNZQTCmgvvtMq9OPg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="1355512"
+X-IronPort-AV: E=Sophos;i="6.29,142,1794902400"; 
+   d="scan'208";a="1355512"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Jan 2027 00:36:09 -0800
+X-CSE-ConnectionGUID: K1KU+APgR8WupKnkPiFZQw==
+X-CSE-MsgGUID: QeyGwjuKRU+nTA0/OUfVsw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,142,1794902400"; 
+   d="scan'208";a="21515113"
+Received: from lkp-server01.sh.intel.com (HELO 037ba506300c) ([10.239.97.150])
+  by fmviesa007.fm.intel.com with ESMTP; 02 Jan 2027 00:36:05 -0800
+Received: from kbuild by 037ba506300c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xjuap-000000004ZH-1RFF;
+	Sat, 02 Jan 2027 08:36:03 +0000
+Date: Sat, 2 Jan 2027 16:35:12 +0800
+From: kernel test robot <lkp@intel.com>
+To: Yuansheng Yang <0xbeac@gmail.com>
+Cc: stable@vger.kernel.org, oe-kbuild-all@lists.linux.dev
+Subject: Re: [PATCH v2] vhost-scsi: sync RCU readers when freeing workers
+Message-ID: <azi2wKKSytvgvHTJ@468179ee2278>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,79 +80,40 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <2027010143-onslaught-emotion-c2c6@gregkh>
-References: <CAAoS0mBcXiKU32UZUjNFZiipxTeQ57tx0t0hqop518UsY2hCag@mail.gmail.com>
- <2027010143-onslaught-emotion-c2c6@gregkh>
-From: iNJiR_ <sasaspicin0@gmail.com>
-Date: Sat, 2 Jan 2027 03:33:55 -0500
-X-Gm-Features: Aa3M54odMTiHwLF10sGPXsvXquMfMKpQVYVukTVnNqMNG_pEdH32DXB9pz35NIs
-Message-ID: <CAAoS0mBJcj3nTUhN8zfMUxrTaqhQqyESj+x0p_H-34i=9wOJJg@mail.gmail.com>
-Subject: Re: [stable request] ftrace: backport 976c208caaf2 to 7.4.y
-To: gregkh@linuxfoundation.org
-Cc: stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20270102083321.642245-1-0xbeac@gmail.com>
 
-Hi Greg,
+Hi,
 
-Sorry, I accidentally dropped the mailing list from CC.
+Thanks for your patch.
 
-7.4.y is actually the branch I was asking about :)
-I checked linux-7.4.y and the stable queue, and I couldn't
-find 976c208caaf2 in either.
+FYI: kernel test robot notices the stable kernel rule is not satisfied.
 
-In my KVM tests, tracing showed that ftrace spent most of
-the amdgpu module loading time in find_kallsyms_symbol().
+  Patch:   [PATCH v2] vhost-scsi: sync RCU readers when freeing workers
+  Found:   stable@vger.kernel.org is in Cc
+  Missing: the "Cc: stable" tag in the commit message
 
-On my ASUS Vivobook with AMD Rembrandt, the backport to
-7.3.9-arch1 reduced median Linux boot time from 9.6 to 6.8
-seconds over five boots per build.
+To fix, pick one:
 
-That's a noticeable delay on every boot. Would you consider
-a backport to 7.4.y given these results?
+  a) For stable: add the tag in the next version
 
-Thanks,
-Alexey
+       Cc: stable@vger.kernel.org
+       Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
 
-On Fri, 01 Jan 2027 15:23:27 +0100, Greg KH <gregkh@linuxfoundation.org> wrote:
-> On Fri, Jan 01, 2027 at 05:40:14AM -0800, iNJiR_ wrote:
-> > Hi,
-> >
-> > Could you please consider backporting commit
-> > 976c208caaf22187bb19c0efbccc73da86961584 to 7.4.y?
-> >
-> > The patch applies cleanly to vanilla 7.4. In my KVM tests,
-> > median AMDGPU module insertion time dropped from 2.774 s
-> > to 0.242 s over six boots per build.
-> >
-> > On my ASUS Vivobook with AMD Rembrandt, an adapted backport
-> > to 7.3.9-arch1 reduced Linux boot time from 9.6 to 6.8 s.
->
-> If you want this new feature, why not just use the 7.4.y kernel tree
-> instead?  Loading modules is not a "performance" thing that a normal
-> workload hits :)
->
-> thanks,
->
-> greg k-h
+     Already in mainline? Then email stable@vger.kernel.org the commit ID,
+     why it should be applied and the kernel versions.
 
-On Fri, 01 Jan 2027 15:23:27 +0100, Greg KH <gregkh@linuxfoundation.org> wrote:
-> On Fri, Jan 01, 2027 at 05:40:14AM -0800, iNJiR_ wrote:
-> > Hi,
-> >
-> > Could you please consider backporting commit
-> > 976c208caaf22187bb19c0efbccc73da86961584 to 7.4.y?
-> >
-> > The patch applies cleanly to vanilla 7.4. In my KVM tests,
-> > median AMDGPU module insertion time dropped from 2.774 s
-> > to 0.242 s over six boots per build.
-> >
-> > On my ASUS Vivobook with AMD Rembrandt, an adapted backport
-> > to 7.3.9-arch1 reduced Linux boot time from 9.6 to 6.8 s.
->
-> If you want this new feature, why not just use the 7.4.y kernel tree
-> instead?  Loading modules is not a "performance" thing that a normal
-> workload hits :)
->
-> thanks,
->
-> greg k-h
+  b) Not for stable: remove stable@vger.kernel.org from the recipients
+
+Stable takes only fixes for real bugs and new device IDs.
+
+Rule: https://www.kernel.org/doc/html/latest/process/stable-kernel-rules.html#option-1
+Link: https://lore.kernel.org/r/20270102083321.642245-1-0xbeac@gmail.com
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
+
+
+
