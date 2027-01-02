@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798900011;
-	b=DfTdkRleg8iT0potoXoYNLrUNqNQEmXjNCOcqCMjreSdQp56wb9EhSAHlHaxT26c5DPr
-	 nhIdrurjFBp1HoJIRsYTYQW3Wqy61BHdEipFYA2iTFdxthLULU5FcT5Xbon2SIgTqPKPP
-	 UoknonHew+kU1Wh2Rg8yOQUczg98alEOFHGX/ToR0qBqrRIfEpQnWAMzyFDCjTbIP7QCC
-	 4tURpe/h+Nm5LJwGME7DJZPfIQqGM7oz733bnY0cMiy+Gw2mBoxR0N+VAMOCmH48LkQmI
-	 dtfDVX0uUhb7zRTvJBgLJjGZ7OTeFKUfz/m45rd4efgwoxLqNRB6b25evz9Jpc36xlw==
+	t=1798900014;
+	b=HS5wQyjuSq1wbU9DKPYuOr0ALQ0hsWecMj3jXG4x+L0Y0FIVJ1oqHbV0YAN7Vn1Wrvvf
+	 LhDQYF6xGNl+4MTGOIBu01hFM2iSeVFChFAmifEL5Inpvvcz+dH7+t67WksawRi6bgjKs
+	 WcRmqjvDqlvPN62W35Yjfyj+zJDsPSRzlFrlCmNB8QswQr8Xr2g6PCSguQHVYK4lNGatY
+	 3XWo6c+TrZmJP6BiLybMYcbm1XcdQlhpYc+a1n2jcV72e9sELncoctGY9M0zzvcx0B9Mj
+	 kenza3aZVIe020Hl/jFVkpOa4dwYlL8SStT7hyZaE3JdibQ3GAT48fkO67uEH42NXUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798900011;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798900014;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=W84AruAO7HkufhdOYnrCshtx+M8L/Zc1nHT+zBwfJz0=;
-	b=OYNloTtYKd4DWbj9YdmgHV83Iy9+L7vHd7hv8tBciFzXDoph+IBwkNYUotLhb/QYeuYJ
-	 yW645JoW/SLuu6BlqOicpXhTYCFVZVSQtx+HNL0mDztu+A/zKgt7Odvcv69WLghpjNbgj
-	 6WShibthYRx32L0m4FUuIyFpmKn8fNlizjbfh0vOYaB4/eGI91Q/V4koBCnPP6kDtpnqj
-	 JDOFQa3O0mY3btmAdkuUFnC5wFh+8RVymjtRaBwAzuXApTcCgB2BXKU0n5KW/c2qGPZgV
-	 4al5/5olbpJlIt7MkNfhl+DQd/jULQNka1/3dPsOGEamjORrc/Sixramw60m8dHSLhA==
+	bh=PXYJ59MumkTLe20QBc1p4i/9rDQUhqU3nIjfYOYNVBM=;
+	b=gSHYrWKcsOCO2NPnIpifpk8dZuaCSDyHWPCkB0PM9ev0iL4Md3vTzDXA49wn9EM3A0AI
+	 fijRAw43qfia0ifKEpa2bU6cF5O2mU0aT4VLh39NTJmk5VeTszUUsrufoRI63gqKjSEVp
+	 lZV0WyAgy26Ot8laANpE+rNkbQvEkoqS28ISLST+zzf37eQLI0uTDBx4Eq9AfclZbaGuX
+	 3PBlBUvv4s5JOvVXffce/7ZBZG8z+V+nVLodSawdyYc7UGiwJi8ApQFj+aXM/krw44e0t
+	 qLS1rbKkJrnRrWDU0FNOqSYXnAg55fMZZ8FWXzREKasuA7GSNmWBT7kA2/Q4E1EFMxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KfwVKtP6;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NNJqX6wb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5174606A68D
-	for <stable@vger.kernel.org>; Sat,  2 Jan 2027 14:26:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71B4C606A683
+	for <stable@vger.kernel.org>; Sat,  2 Jan 2027 14:26:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KfwVKtP6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F8D01F000CA;
-	Sat,  2 Jan 2027 14:26:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NNJqX6wb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95E6C1F000D0;
+	Sat,  2 Jan 2027 14:26:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1798900011;
-	bh=W84AruAO7HkufhdOYnrCshtx+M8L/Zc1nHT+zBwfJz0=;
+	s=korg; t=1798900014;
+	bh=PXYJ59MumkTLe20QBc1p4i/9rDQUhqU3nIjfYOYNVBM=;
 	h=Subject:To:Cc:From:Date;
-	b=KfwVKtP6SV1vz34w5G42C9SD3gyTw25JiNEjySPAjiOZY94iWJEZ7DoBr7azCqqEY
-	 1aa4EwBUTN/nZzyEgYP4l0UOQuzQQaJn7BBxugOMfpQ07sNRR5Q9jH3eak8JELpnij
-	 kK2jwobjGT2i6v3OueqEi/5MfBBCRpVsJW95bRZc=
-Subject: FAILED: patch "[PATCH] net: pktgen: don't register a device file under a name that" failed to apply to 6.6-stable tree
+	b=NNJqX6wb8A5yFNJ01SeMPylrEgPeufNWDxnMBxuuUaX64Ovd9mjDq3NcVD84Yl1sX
+	 UPu+aLXVyNn0jO5C7Kr1F3oMDqIKSQUp7M8tIbHgMTzB1tvm8ItrT+0wQHuwO+MIll
+	 FH7Z+v9TY7e4wZEjrtVi+s6+Dv/ZUB4Sev4OkD/4=
+Subject: FAILED: patch "[PATCH] net: pktgen: don't register a device file under a name that" failed to apply to 6.1-stable tree
 To: brauner@kernel.org,adobriyan@gmail.com,mason@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Sat, 02 Jan 2027 15:27:13 +0100
-Message-ID: <2027010213-throwback-storeroom-fb77@gregkh>
+Date: Sat, 02 Jan 2027 15:27:14 +0100
+Message-ID: <2027010214-coffee-everyday-b4ce@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x 6129534f1231d81cea567a37fef8cf0216d7c844
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2027010213-throwback-storeroom-fb77@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2027010214-coffee-everyday-b4ce@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 thanks,
 
