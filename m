@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798900219;
-	b=3Wza8FU2lxy3tvqOei35IAoaABAbhESQMHRmt/v2hTIi2Jwlew1IguIYG2YjtVR1+tj7
-	 6JTXx0iy8KtTWxqioBeAl9/kybRugcrM1JPKocFvP4T50pk/r2XOO3R1kz55lQDzxgxaB
-	 j2MqMA+cYkdIWLWFkJnH+JWMe2dZrrbs9bLIhbjKW0KDRvX/C9ThwCNR7myDLHLFsxLnq
-	 rCLbCig47cOEfq7T9WUN1oRQo7peikSaGvtMNZs6oMnFweieJ7TiayqLlinh7ZXZJSBSI
-	 o1ZFhS8WGaKR1S95uXytA7X/juDOWDp9tBbOUvCg23Ab/0v3Mmz5vCoRZbbmlCcr0dg==
+	t=1798900222;
+	b=klQsRUho953w3/X2g/DTOg7H5Sh1LdXZRePC5Yo0GcW2gBNjQ73tae7hClMSh+ZaoXEH
+	 MvOT6T2SAw/z2a4zn3ln3jExwn8crCHISDNQLSSOveqa0tubjQT3vhELzM0gtYxWmf6WO
+	 quotEUvGU9fWszNdVJK0ovqZApk/SX96/4zEXjTsiYDLC1V67I/azJ44okZG2QQNyahbT
+	 QernIwPxf2MhX2mEJrO6abd64ldKgYZK24wr3H/cB+uGSUaizjuR4fuIebwpLxcGH4JBG
+	 lKlot44R/tRHTdq1atwRBBW2hvcTyXxUvwjXCijhFM2p7DclBbYtKq1UOOjThP3jWQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798900219;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798900222;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=GnJj6A7jzWuoMlNJHr9zxgHn6Lg+DrBX/g+w6cLwZjw=;
-	b=txLob0n03o7YfxowWrN16NkBKqJaze4R/34W3WbsEvAbt8vB3uGTG0wjKKX2a/qF+RLy
-	 3iJeEFGWVbJhKyOQ1/EGgephhmR0LNJF1A6ri2dxBIRsUKe143HKUj6jPHQX8jIDI4PkJ
-	 ONoZ19M4ydlS2SHF/mUL5M1ybwjGEu8tRV0xB0akcjOcC1lEJs3ZpzsSvQT1bRI9rGHRn
-	 EioeT+U2f6mrAcxYgh8SNpku9IgG4jQ5eJqJNVxe1utRX0ITz9SwoNo1g+z1zsRGKEvg9
-	 zJnXexTcz4rpn8WVC1QApCO4wg7xkxPbNVRbpmoTSSIYDeuhSemXunt5eG01q/JbQ/w==
+	bh=RAP3nJZzm3rgmcoHucFh3ddddmVsbTU6U1gV4FkcAGQ=;
+	b=P2ZdC0B/LcV63uEaawUO6AVCyeU44zS/bjXpVJzIVbfShOjW5yayIdS/6caS+HKQCo5L
+	 ncBPPAiXH2l/LkO9WxU3b0uyJpThlzqPuS982gwB4TDXwnqSkRpj8R2lTg2trXmmEe+oH
+	 BbclRr4qRd+sDyUoOrn0srHTC9yBMSqiwBhMyF002h8sWALUVAqzKbSqzpTYdzz5gS5aA
+	 0po1pow7e0LsQ8UwDSbUtZhfdIhYGiJrwYccGgkiBXgfYA7DEZyqWR0JHe9xvLuUPAKbp
+	 ReFotReXFsU4htCmw7SQy4eXKf09JU9p/v9c1aCIjodSOSxIOGhUwAMPitQWBJZiQhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=migiRShA;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0mrG5KJm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60994606A68D
-	for <stable@vger.kernel.org>; Sat,  2 Jan 2027 14:30:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19CA1606A689
+	for <stable@vger.kernel.org>; Sat,  2 Jan 2027 14:30:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=migiRShA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BEB721F000CA;
-	Sat,  2 Jan 2027 14:30:18 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0mrG5KJm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 458001F000C4;
+	Sat,  2 Jan 2027 14:30:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1798900219;
-	bh=GnJj6A7jzWuoMlNJHr9zxgHn6Lg+DrBX/g+w6cLwZjw=;
+	s=korg; t=1798900221;
+	bh=RAP3nJZzm3rgmcoHucFh3ddddmVsbTU6U1gV4FkcAGQ=;
 	h=Subject:To:Cc:From:Date;
-	b=migiRShAVFs1zppbplhGIaqtFgpkdTzBqC3hY3vlx5r5A+pFACSBmmVUrkXISdwlm
-	 lYZ9Me6cjiSih8JWquv9DW+OFQBcNmS6Ol0NyxSHAmhvi46OP5/B8RKan/T+zt8KyA
-	 1RQfseUjiRPwf4Bj4pdMRznZB/F/eUTssXKuLjgw=
-Subject: FAILED: patch "[PATCH] hwrng: virtio - prevent use-after-free after a failed restore" failed to apply to 6.18-stable tree
+	b=0mrG5KJmRmaxbNlzyZY/7ZsXFCh0F1V8mn+x9OFI3TezkHFyLrSo4FwjvegDlWAe2
+	 hUJHWhhgUyxPPBjJSI/XqD5BqxiYt46ndSq1CsiQShNIBE2dJWhwpyYPOzZxIRQROT
+	 DvFiQzhM04PFO1U34QgUKjzuwbGOO4konnVr0AGQ=
+Subject: FAILED: patch "[PATCH] hwrng: virtio - prevent use-after-free after a failed restore" failed to apply to 6.12-stable tree
 To: blum@kernel.org,herbert@gondor.apana.org.au,prasannatsmkumar@gmail.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Sat, 02 Jan 2027 15:30:43 +0100
-Message-ID: <2027010243-plunging-virus-9b43@gregkh>
+Message-ID: <2027010243-catalyst-stoop-f17f@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
 git cherry-pick -x a3eaee98eecc4d3f97ed347a1ca652f5234ac47c
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2027010243-plunging-virus-9b43@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2027010243-catalyst-stoop-f17f@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 thanks,
 
