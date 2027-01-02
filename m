@@ -1,79 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.10
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798850253;
-	b=qhGQ6+E9NjugigKh29fcPbeyK/OVkII7ndw0w0r9Zz0HhQiq8IpiigrvPnMIM9kiEfgx
-	 o5udp+9dEKdRHF0wn9PJu+8XjpFB0SvH91W6gRw+KtGue35kn95yNGJpJbKTfMzuer5uP
-	 xFZV2Ml9bRYyOq617bwZg40+CBK5b5InJzo5/fN7rpl4djsCVxKnXIOTOmmtuh3YS5qFC
-	 7YGRugC/KmMhjq/dMOYTgpbojJSyWCEO7EJKOq2zvRWgsX9TgIzk/PAeVJy2Xarm/kRgp
-	 v0mDe+7AtccdZgQqgdq58WEaMHwCS3yeWnF1yIW1l1b8Y3Grjas3q69YBxWdHdxelAg==
+	t=1798850545;
+	b=VJ/Ir2ygJ/GSHpeBdmrsWYW2piloCrp2km/qM5Cys1f8t0qmvRQnX/+oH+3Ob2/K16z+
+	 q6kco53MzX+XRLQ6ACaWGvJkd3PcJNQ0/3S0FnMuap+gjFxFyeSx0Ksgj1J7BAR282lPG
+	 KoDRK5IXXEAUgxMQR3+vXvlhqOwYezR4kuOqHzHgi+edJlNi4vw0k85ERj8W5mHVGSPIB
+	 hAbEXs8VWUfZM+dzBG32VIZmm8IeZVeXj/D2qBm6Ix5MFx1WdGJnOMP5CO67p7TAReAm4
+	 YYKp/nEXO2PQTsi2km+ZMoEY1NI8CcrilP/fAVClSLEf0uJI1BE6TGjIWS8UOJ2PmQw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798850253;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=7xDek4BPmvE4mfK5cjNJllui9r4gGHGgGGCn7BKQIQg=;
-	b=ABCC0IIem7yds5fNVx4157JmGOAmfDyx7SWevfmeocqLF8Hw9sQ1GG7t08eZ1AsrkEns
-	 pYuU/R2sGCJy7yADl2LQtgCXwzQ4oEDn8N8idDJlnpsW8F6OVHXGiuvTkW7B/tdLd6lsO
-	 t38vUr74hYTOfx+Zm+0vX5fEQs39QzykJ/EY7Jxe1m7sK9/z4AdeHRQ6y9ztif8CK78Qt
-	 YzGaL6eamJZvU2P8PujP8AuOqfDFyape4uRQtloU31Lja0lgUQrODo6cwqK/ZUtajhjYs
-	 gv453DX2ba+ryE3VKZ9RgXNzHjJzBkMF9CVl7LNFvrY67quhdk0Em3jhoE7iqdBzJxQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798850545;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Zoho-Virus-Status:X-Zoho-AV-Stamp:
+	 X-ZohoMailClient;
+	bh=/BpLV0FTkf6IixG+xkX7cgZYrZq8vFTywhQrL7tl/ns=;
+	b=KAHbk4NQQovdULJadmbrBTN8+JxPU+ByNTkQIiwLAwQuO11axATj4VKvU9+yB6vBtFCg
+	 knq82bCwQsm8NnkGtv5vFD23UsvtqoWs7cJbl3vjUTOHspy5I6OTvoxFoKvC7KTIWuy0/
+	 bE/88Cjwp/Bklejy6d0l89qPq62htgKjkc0OgB/6bDroM9r/9p+KTGGWcd/HNuESWH0/I
+	 +EcwxmyXVIcz1VuuZKE+YKKgQHq8zDx8djJpIJjzYDU23SR87EJm7bVW9uHuKHA4L+WEM
+	 z+9PZP5UiqsWuvCjKOr7y8qUvVy0q02pSlihRRFIKr8FQGczsx8XllES/y/UzakJTLw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rs6k3+Nk;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6378A606A686;
-	Sat,  2 Jan 2027 00:37:33 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rs6k3+Nk
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798850253;
-	b=pqtwr77cIriMTg6Eg5jHDCI8lLNhhOjpDknpI9BRrlNgGGve3z6fqYKZxSkc8Qq9wzau
-	 Wdvo5TrJS0J7kqQDuMX4ROYeupFa+ZmEHoSVyHCbgmhYXDX2YXOYrNJhcLiZN8UvJ9IH9
-	 bIHB19BzMZmen2Bz+jsS9o2F59ZwGg2gw3v3o0/AMAvSUrArV3YilnKdMASYNhLcYUgjk
-	 CXZo0CcPouovmFDDZUkCgvMmjQV5Of8RISE5ibdArfZz+r+/b0ipN23qMrNcDW2ODhwKQ
-	 n6Uvfai5p9gYh+/j+SFAJtrwYAaCWVuky7uDNV/Z4VLU/9VJbcTRmmQ0EqC9/vAo8pg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798850253;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=7xDek4BPmvE4mfK5cjNJllui9r4gGHGgGGCn7BKQIQg=;
-	b=Ds0Zl0uLFRitAO/jsAa5UuzM6aSULO7rgCvPRu4B+SRY/GmK1keYaC2Hf9lmX9ZPrr8N
-	 UN2Ubag63xat8R/t2QdIB9xV75T7ShWne1LNDVr9HQ849OZfmKUbf4cNGfVD7YdnCjSw0
-	 yEmejxqzknejcu9rWEUCnJ1UGI3lcyxnW1G2zNLy8ypHj3TT4SUmAFzDq1Yi7o+Q7ECQw
-	 NY7YNofecHWb3lmiuHvRhx53MnLxMFEgDYSO4MNTHr0Pp1/ewCT3v8RoRBNmQbT7boxvz
-	 VciOJz09jHuD7m98WywEGPqZgV3TgLpACLZGKlGTgIoCpBpAbpqWkCApCtY+rf5Q+ng==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=Yqazd31X;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.10
+Received: from sender6-op-o10.zoho.com (sender6-op-o10.zoho.com [165.173.180.10])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B4C071F000D0;
-	Sat,  2 Jan 2027 00:37:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798850253;
-	bh=7xDek4BPmvE4mfK5cjNJllui9r4gGHGgGGCn7BKQIQg=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Rs6k3+NkDQAIxq3d+TopxKwj15Vn1FVhsqPRnaIgxeoHigLKObOjU60WUDayOFRYS
-	 DgEiRDw2/tl233SblOxOeeJ6Ok2PnulY97Uq8OIaNMCPqqCSHucDLdKWl3fIwYUlPS
-	 dPWMBSpBhkJrIoKShFo0GoZjc7WdYCWs4EeNUxhftV6zwiY1SiWKG4SpAGpWyByBo0
-	 GhnoOuxeo/iJvPUxpXM4lmZxAceULRtBrmDEBxJ7k1Fak2DVjVrqyM7aNK3JSlJDo0
-	 Du4ncfIF9naOzptfB7bLKpUIDwOBjj4o2CST6U0WGteqsQLt9t/Gr3JyQyWCzzFrPU
-	 I+P9Q4QiiVtMw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3AD24593B6;
-	Sat,  2 Jan 2027 00:37:32 +0000 (UTC)
-From: Anatoliy Oleinikov via B4 Relay <devnull+admin.wizle.tech@kernel.org>
-Date: Sat, 02 Jan 2027 00:37:30 +0000
-Subject: [PATCH wireless 2/2] wifi: mac80211: include EHT in maximum AQL
- aggregation
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B16D3606A31F;
+	Sat,  2 Jan 2027 00:42:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B16D3606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=Yqazd31X
+ARC-Seal: i=1; a=rsa-sha256; t=1798850504; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=GIfyiYnMJF3DAaNvX3dMH626bA1mUPdJMD8aqN/Mbo7JAMTi6nAbRPe3AgX7nIagzMPcH2FUDRMYP3XV4Y3wxlSbrycX/8aySOhMuhNJ6ASQ0Z+sWI/RGsQxJvM//lhxOWDs80gVXaAZShdSfJRRBU1INut2Lc/NJb1l06hv30Y=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1798850504; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=/BpLV0FTkf6IixG+xkX7cgZYrZq8vFTywhQrL7tl/ns=; 
+	b=gYI1+WyfcsVDQVQkaILUeS0m7QPBK/AAlkEdU19gCtGqYRCaSoqIqEJxSU6djkpCf/CCmvERUX3Ow3JHooFySlBzG03JFLuGVnBDlA9szweHCB0qKLcQq3yVdHcmISIA44/JUVwHn7fS2xK7dUIGtYzrKJEqhKQTKzdhecMJ920=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=sebastian.reichel@collabora.com;
+	dmarc=pass header.from=<sebastian.reichel@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=Yqazd31XCeIyQfX23mQq1kSH0tZoPF8hjZlr7KLYfAm+yGsgsO1Ydto+PLm5jHxCGQquplxoC2YuvsZmOw2P2lSP057oWMO1567uChGaEHYtVf0D29agkbYo4KMlCYJKiusmaRwV3MIAv0zFKUanaqtPC4IMBnVq094Nbn4a35U=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=/BpLV0FTkf6IixG+xkX7cgZYrZq8vFTywhQrL7tl/ns=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1798850502175639.5082549913736;
+	Fri, 1 Jan 2027 16:41:42 -0800 (PST)
+Received: by venus (Postfix, from userid 1000)
+	id 602ABDBA35A; Sat, 02 Jan 2027 01:41:37 +0100 (CET)
+Date: Sat, 2 Jan 2027 01:41:37 +0100
+From: Sebastian Reichel <sebastian.reichel@collabora.com>
+To: Cole Munz <Munzzyy1@proton.me>
+Cc: Sandy Huang <hjc@rock-chips.com>, 
+	Heiko =?utf-8?Q?St=C3=BCbner?= <heiko@sntech.de>, Andy Yan <andyshrk@163.com>, 
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>, Damon Ding <damon.ding@rock-chips.com>, 
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, 
+	Simona Vetter <simona@ffwll.ch>, alchark <alchark@flipper.net>, dri-devel@lists.freedesktop.org, 
+	linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] drm/rockchip: vop2: Clear stale sync polarity on RK3576
+Message-ID: <azhFPU90RrXSZd-G@saturn>
+References: <c76243af0047b8ae88158890309230145d0730e0.1798512978.git.Munzzyy1@proton.me>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,78 +73,113 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270102-mac80211-airtime-fixes-v1-2-0889005a77f7@wizle.tech>
-References: <20270102-mac80211-airtime-fixes-v1-0-0889005a77f7@wizle.tech>
-In-Reply-To: <20270102-mac80211-airtime-fixes-v1-0-0889005a77f7@wizle.tech>
-To: Johannes Berg <johannes@sipsolutions.net>, 
- =?utf-8?q?Toke_H=C3=B8iland-J=C3=B8rgensen?= <toke@redhat.com>, 
- Deren Wu <deren.wu@mediatek.com>, 
- Ming Yen Hsieh <mingyen.hsieh@mediatek.com>, 
- Quan Zhou <quan.zhou@mediatek.com>, Bo Jiao <Bo.Jiao@mediatek.com>
-Cc: linux-wireless@vger.kernel.org, Felix Fietkau <nbd@nbd.name>, 
- stable@vger.kernel.org, Anatoliy Oleinikov <admin@wizle.tech>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798850250; l=1891;
- i=admin@wizle.tech; s=20261202; h=from:subject:message-id;
- bh=5FtKs1ElryAjw69KwkQCfu4RQdIT/jECh7pTEXItaP8=;
- b=PK6oQDe8gFHkQnrWXunkOQ4MBjxJFTS+mRO0zzRd+eu2+4/MCV0f+F6LUCW1/JEpHTPXB89nZ
- 736iF8kuSkGC+15xzUCG8es1bLaZZhlwmD2JUQFiVAL8Uy0gs4X/LLY
-X-Developer-Key: i=admin@wizle.tech; a=ed25519;
- pk=hbyYTn3b70/Mc+SQK74Eisxf7NdLpEDQYKQqi8345mA=
-X-Endpoint-Received: by B4 Relay for admin@wizle.tech/20261202 with
- auth_id=1720
-X-Original-From: Anatoliy Oleinikov <admin@wizle.tech>
-Reply-To: admin@wizle.tech
-Content-Transfer-Encoding: 7bit
-
-From: Anatoliy Oleinikov <admin@wizle.tech>
-
-ieee80211_rate_expected_tx_airtime() spreads the PHY overhead over an
-assumed number of aggregated frames. For the fastest rates, where the
-data of an average frame takes at most 20 us, it assumes 64 frames for
-HE but only 32 for HT and VHT. EHT was added to the rate tables, but not
-to this check, so it is handled like HT and VHT. EHT aggregates at least
-as much as HE, so this doubles the overhead per frame for no reason.
-
-For a 1024 byte frame with 2 streams and a 0.8 us guard interval, this
-gives, in units of 1/1024 us:
-
-                       data   overhead        total
-  HE  160 MHz MCS 11   3495        704         4199
-  EHT 160 MHz MCS 11   3495       1408 -> 704  4903 -> 4199
-  EHT 320 MHz MCS 13   1455       1408 -> 704  2863 -> 2159
-
-So the estimate for EHT is about 17% above HE at the same PHY rate, and
-about 33% too high for the 320 MHz rate. AQL then lets fewer frames into
-the hardware queues, and the expected throughput derived from this
-estimate is about 14% and 25% too low.
-
-Use the same aggregation size for EHT as for HE.
-
-Fixes: 3702a33216e6 ("wifi: mac80211: introduce EHT rate support in AQL airtime")
-Cc: stable@vger.kernel.org
-Signed-off-by: Anatoliy Oleinikov <admin@wizle.tech>
----
- net/mac80211/airtime.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/net/mac80211/airtime.c b/net/mac80211/airtime.c
-index fb3cabbcff77f..595f125e5d116 100644
---- a/net/mac80211/airtime.c
-+++ b/net/mac80211/airtime.c
-@@ -817,7 +817,8 @@ u32 ieee80211_rate_expected_tx_airtime(struct ieee80211_hw *hw,
- 		agg_shift = 3;
- 	else if (duration > 70 * 1024) /* <= VHT20 MCS5 2S */
- 		agg_shift = 4;
--	else if (stat.encoding != RX_ENC_HE ||
-+	else if ((stat.encoding != RX_ENC_HE &&
-+		  stat.encoding != RX_ENC_EHT) ||
- 		 duration > 20 * 1024) /* <= HE40 MCS6 2S */
- 		agg_shift = 5;
- 	else
-
--- 
-2.47.3
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="5un4tvx5maxzpltx"
+Content-Disposition: inline
+In-Reply-To: <c76243af0047b8ae88158890309230145d0730e0.1798512978.git.Munzzyy1@proton.me>
+X-Zoho-Virus-Status: 1
+X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/298.844.21
+X-ZohoMailClient: External
 
 
+--5un4tvx5maxzpltx
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH] drm/rockchip: vop2: Clear stale sync polarity on RK3576
+MIME-Version: 1.0
+
+Hi,
+
+On Tue, Dec 29, 2026 at 02:56:31AM +0000, Cole Munz wrote:
+> rk3576_set_intf_mux() reads the interface control register back, clears
+> the fields it is about to program and ORs in the new values. It never
+> clears RK3576_DSP_IF_PIN_POL, so the sync polarity bits can be set but
+> not cleared again. After a mode with positive sync has run, a later mode
+> with negative hsync or vsync keeps the old positive polarity.
+>=20
+> This matches a report on an RK3576 board where every switch from a +h+v
+> mode to one with a negative sync sends the monitor to standby, while
+> booting straight into the same mode works.
+>=20
+> Clear the field first, as rk3568_set_intf_mux() already does.
+>=20
+> I don't have RK3576 hardware, so this is not tested on a board. It is
+> build tested for arm64. I also ran the function in a userspace harness
+> over six boot and mode switch sequences: two ended with the wrong
+> polarity bits before the change, none after it.
+>=20
+> An LLM coding assistant found the bug from the report and wrote the fix,
+> the harness and this changelog.
+>=20
+> Link: https://github.com/flipperdevices/flipperone-linux-build-scripts/is=
+sues/198
+> Fixes: 944757a4cba6 ("drm/rockchip: vop2: Add support for rk3576")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Cole Munz <Munzzyy1@proton.me>
+> ---
+
+I can confirm this on RK3576 based Sige5 with USB-C DP AltMode
+(patches for that are pending on the mailing list). When switching
+the mode to a lower resolution offered by the display, the display
+failed to detect a signal in some cases. After this patch the
+problem is gone:
+
+Tested-by: Sebastian Reichel <sebastian.reichel@collabora.com> # Sige5
+
+Unfortunately the patch context is slightly too small and one has to
+look at the file, but the code change itself is quite obvious when
+looking at the whole block updating the control register:
+
+Reviewed-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+
+Greetings,
+
+-- Sebastian
+
+>  drivers/gpu/drm/rockchip/rockchip_vop2_reg.c | 1 +
+>  1 file changed, 1 insertion(+)
+>=20
+> diff --git a/drivers/gpu/drm/rockchip/rockchip_vop2_reg.c b/drivers/gpu/d=
+rm/rockchip/rockchip_vop2_reg.c
+> index c44648e1bc0d..ecf1b36e9d13 100644
+> --- a/drivers/gpu/drm/rockchip/rockchip_vop2_reg.c
+> +++ b/drivers/gpu/drm/rockchip/rockchip_vop2_reg.c
+> @@ -1526,6 +1526,7 @@ static unsigned long rk3576_set_intf_mux(struct vop=
+2_video_port *vp, int id, u32
+>  	ctrl &=3D ~RK3576_DSP_IF_DCLK_SEL_OUT;
+>  	ctrl &=3D ~RK3576_DSP_IF_PCLK_DIV;
+>  	ctrl &=3D ~RK3576_DSP_IF_MUX;
+> +	ctrl &=3D ~RK3576_DSP_IF_PIN_POL;
+>  	ctrl |=3D RK3576_DSP_IF_CFG_DONE_IMD;
+>  	ctrl |=3D if_dclk_sel | if_pixclk_div;
+>  	ctrl |=3D RK3576_DSP_IF_CLK_OUT_EN | RK3576_DSP_IF_EN;
+>=20
+> base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+> --=20
+> 2.56.1
+>=20
+>=20
+>=20
+
+--5un4tvx5maxzpltx
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEE72YNB0Y/i3JqeVQT2O7X88g7+poFAms4R70ACgkQ2O7X88g7
++ppB4Q//cgDPM8v9cArMyTU7L1Xh4go9oErbxYOdvrtHkmQAF+qCyTfs1kxajvts
+y+A082wJ6b9mDfym4HS75d7+5CZpX9Ntp+YRwfVphHROTycl5y2PtLDIu6hLnjc6
+96LbbDf0fqWeqvHHmfPusdvsPijTKJphTRkErSzemM1DAooCQ6PZe6cObsUkmg7j
+r/5scyKg99kAQfWbXYAscCo+1wYNMo7eA9mXG2x5efR7iLiXZdy7vnkoYyIZFgdS
+ezExzNNkUPZG1eC6FcubljCrg4g/sP+2ItIed2XsxbBcHCLwnUhjNDV/EjRe5pEF
+33Y5eR+E6is50X0/L/v05hw3juNOgrRrENEl+QolP3bhfiSLi+ihKSk2GCqX//Ae
+agekDPHbs+d0PWZntLfIFaKcGWBp09fkVnhTrpHHoOCCPcIqf5+tsK86CCU6VofE
+Cc3aUZvxZKQdx9Cu1zr2w098uBknIgttbHWT5vua1YWZzNUb3qToCw7VOEYaiSG8
+9zfW8/EKjyREZG1Nc64N0q2ME4wHy+5iUg/hdaNgxvIBsOuGpOp8eJBtQx5u3fYp
+oB0RLw2hxfcbQrJtQBe0pPf2mTf3YmRY0V/NFrq9YEGLbk+2r7BRKWXA5ca6RdNr
+IB+EVxyIO8WWSnpsAbeQACeuIeVOvqhYQIa3f2CE5iQPCBc9BJQ=
+=biLx
+-----END PGP SIGNATURE-----
+
+--5un4tvx5maxzpltx--
