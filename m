@@ -1,61 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798880178;
-	b=VvgrtT7CaLvd4zOaguORa12lie7d6rf9frEtwy44Yfv01O3XpMBGV3OVFFN80UQ6YD4C
-	 tj6YDij2rCi+PR4+cJ1bhq6iq8E+bp4an4C8uhLyMrJDCpIa4PpY5RWg9JQeB0I+Rutu3
-	 yjIVW/LlI4mzrQJj7PEBEYWdY4oNCoRajMIaME/yThazh8645K9g7l0A2pOiSE6ngoN3w
-	 ssMBGFvGXF4GwEDCbF8dJOVlg0c1TA3wqoK4qBRtJU87WkxpTB4xPYVJT7J8+o4kgvnVk
-	 j3NfiC0DhcOrpvU5OyUO4vmExy/RT/uxsOOwHNvzX5+M/zc/89KGyjHI1My2tuvKF1Q==
+	t=1798880471;
+	b=0MDrkoCdZXWg3p14XGGvcNResoUKIJJjZTRT9KFuzI0Ize6A3DXKyEPL83QF1reVJysn
+	 gldfEDLDXJ9iP5v40dZjwZj3zToCoUswr24543uFYD60m7d8vZw8AWAm70VCsi1Gb8x/J
+	 VHRyqe7OUHMqOj5Vn5LLahEtY0E6rD/jmy/oiyx7iQyVHHVHPOklDcKwzp3354IfySkIQ
+	 4/Gb+VcMBNa445LgIegKqQYyV2juOCTfnTmuVR52CaM7lT70oWBE92Hx3m73tNyVMdAlH
+	 n/yKtcZHoQYYvLUOUAYxSQx8OH2RLQXHtLYDV090UyW74laxhiKv/8A5bR4BEgUIPww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798880178;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798880471;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=45gOl+zbOvySIChk+uzCWpK4gyyZf99ZQae3hzE5bcc=;
-	b=bcKVtwKzKrB7qH3dwdetTPm7fL14wCpgnkh1/5cZYtPLa46kG22naPhM1P2vrnWrc3lZ
-	 dypokD/bbzBME/xKZy/lez5LXFhvr0Gh/PS0ilRv01TF91uVRD6H/pDdYSXy+i2Sxm87E
-	 Okr07RxzGJKB0/dWZ+0dPaE1eg8ZPSU45ettN/4Egs2giUrrAoURg4JYDoi7B7KafaEnr
-	 k/Zzl1GG16jAy/e71/Ovg3scTuBvsbrf5WTYtL1gr/H57HRvdm3m+7cXF52/jdPma2zGW
-	 85HdTiNcoIn8WXVMO/uw3FKgZMvmVZCHv15joHR82KqAbR7x9q2aBFt8ZLXRJw1SnTA==
+	bh=GkjrMQUdgkjkCSU1gm3CVy+hi1B0a1234LlpxhXLtmY=;
+	b=BiErO+dLjBo3+6UccRI0TMjhwkcLwMa4whrEr29ty26WPjvudlEiAg7vPTNNJdCwaSq/
+	 kvNHwigzqXB9uWFXni7i+N7312nLr9kyIv6wiyoFYWlQEf8UiJYKHYIZ/l79/wfEWl3jG
+	 Qk3fzSGUfAhWebIhWzOOp4Pp5kQwApQGZh/prOW69QFiX0tz4FRgvxveuuydBf3xk9oyZ
+	 VBFY2FV8WRZc/2Tz6pXkHfWDq1f7nlu70pvtaw+aBAybRHw8RnrAgNHPifs8mTbJECE4B
+	 CRb9N6R+ptWk5fcFBeXBNS8ppmUEpWqZlgEK0noki7ZgujLPX9KgTOCSYlFld6IEkCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=jQxIJblP;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=LkjNlC8T;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 558EC606A31F;
-	Sat,  2 Jan 2027 08:56:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 558EC606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40C4B606A31F;
+	Sat,  2 Jan 2027 09:01:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40C4B606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=jQxIJblP
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=LkjNlC8T
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=45
-	gOl+zbOvySIChk+uzCWpK4gyyZf99ZQae3hzE5bcc=; b=jQxIJblP89ap///acO
-	iEPHUHzchvP6EXEuqnf/icOn2P5QQFAgVpEqV61+/qL3K6NEFTHs89A/3toCzUpe
-	r4kDKGicOKYh8Wi9NVnfdbq+6rQ+z641zuK+ZL0mVfkvlOdGY3MX/GDt/6cikcd3
-	RC5sM+1Vo1H4+3CM9AjAo9YaQ=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Gk
+	jrMQUdgkjkCSU1gm3CVy+hi1B0a1234LlpxhXLtmY=; b=LkjNlC8TuRHQ57pAEN
+	Cf+dP3xycGTiDNDn8DgDnvjChtqu7sjzYvkke04nDi+SvitFBwdtM4FfgrNEIc6I
+	sy/Z9IZ1NXmHsCm3X609SVW+7ctOGaX5/v2WEz874PvkkYcv8RnTw5hgpyJNJi8M
+	gnfzQdM50zR14Sd35y7nACZBg=
 Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3d5OTuzhrPRiPUA--.50583S2;
-	Sat, 02 Jan 2027 16:55:48 +0800 (CST)
+	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3l8vCvDhrTdyPUA--.32813S2;
+	Sat, 02 Jan 2027 17:00:51 +0800 (CST)
 From: Ziheng Wei <zihengw03@163.com>
-To: alexander.deucher@amd.com,
-	christian.koenig@amd.com,
-	airlied@gmail.com,
-	simona@ffwll.ch,
-	cesun102@amd.com,
-	Hawking.Zhang@amd.com
-Cc: amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
+To: mkp@kernel.org
+Cc: linux-scsi@vger.kernel.org,
+	target-devel@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] drm/amdgpu: fix err_addr leak in amdgpu_umc_handle_bad_pages()
-Date: Sat,  2 Jan 2027 16:55:46 +0800
-Message-ID: <20270102085546.3263481-1-zihengw03@163.com>
+Subject: [PATCH] scsi: target: core: keep dev_reservation_lock in REGISTER AND MOVE
+Date: Sat,  2 Jan 2027 17:00:49 +0800
+Message-ID: <20270102090049.3264550-1-zihengw03@163.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -67,63 +62,102 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3d5OTuzhrPRiPUA--.50583S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxJrWfZrWktrWkGFW7CrWUCFg_yoW8Kw15pr
-	WfJ39rtryUZr1xZryDAF1ruasFv39xZFy3Kr4UZ34a93W5Xr95Xw4jkw129F9FkrW8AwsI
-	vrWDX398WF4q9w7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jUIDcUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7RT8TWs4u5SijwAA3Z
+X-CM-TRANSID:_____wD3l8vCvDhrTdyPUA--.32813S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxAFy3XF47Zr48Jw13XFy3twb_yoWrArWfpF
+	WrWa42kas7GFW7urW5uF4kAry09a48GF43Cr4xXryIvrn8G34ayr12g3y3tFn8JF4kuFWj
+	qFWqvryY93WDAFDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07Uv9aQUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7gNImGs4vMO+rQAA3C
 
-amdgpu_umc_handle_bad_pages() allocates err_data->err_addr before
-acquiring con->page_retirement_lock. When query_ras_error_address or
-ecc_info_query_ras_error_address is non-NULL and
-max_ras_err_cnt_per_query is non-zero, the branch inside the lock
-overwrites err_data->err_addr with a fresh allocation without freeing
-the first buffer, leaking one eeprom_table_record array per query.
+core_scsi3_emulate_pro_register_and_move() drops
+dev->dev_reservation_lock around core_scsi3_alloc_registration() and
+re-acquires it afterwards. During that window, a concurrent RELEASE,
+CLEAR, PREEMPT, or REGISTER can clear or replace
+dev->dev_pr_res_holder, remove the newly added dest_pr_reg, or race on
+dev->t10_pr.pr_generation++ inside __core_scsi3_add_registration().
 
-Remove the redundant allocation before the lock. All callers
-(amdgpu_umc_pasid_poison_handler() and amdgpu_ras_interrupt_umc_handler()
-via amdgpu_umc_process_ras_data_cb() and amdgpu_umc_do_page_retirement())
-initialize err_data with amdgpu_ras_error_data_init(), so
-err_data->err_addr starts as NULL. None of the query_ras_error_count or
-ecc_info_query_ras_error_count callbacks touch err_data->err_addr, so
-the trailing kfree(err_data->err_addr) remains safe when neither
-address-query branch runs.
+Without holding dev->dev_reservation_lock continuously, the code can
+dereference a NULL dest_pr_reg, pass a NULL holder to
+__core_scsi3_complete_pro_release(), or overwrite a newly established
+reservation holder.
+
+Keep dev->dev_reservation_lock held across
+__core_scsi3_alloc_registration() and __core_scsi3_add_registration().
+With all_tg_pt set to 0 and a non-NULL dest_se_deve, allocation only
+uses GFP_ATOMIC and takes no locks. __core_scsi3_add_registration()
+with register_move set to 1 expects dev->dev_reservation_lock held and
+acquires registration_lock in the standard order. Take the caller
+pr_res_holders reference before publishing dest_pr_reg, removing the
+second lookup, and snapshot pr_res_generation before unlocking.
 
 Found by LLM-assisted static analysis.
 Compile-tested with W=1 on x86_64; not tested on real hardware.
 
-Fixes: 33f0bfcf1683 ("drm/amdgpu: retire legacy PMFW bad page loading in page")
+Fixes: 80bfdfa92481 ("target/pr: Use atomic bitop for se_dev_entry->deve_flags reservation check")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ziheng Wei <zihengw03@163.com>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_umc.c | 13 -------------
- 1 file changed, 13 deletions(-)
+ drivers/target/target_core_pr.c | 25 +++++++++++++++----------
+ 1 file changed, 15 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_umc.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_umc.c
-index 31267be2bc7e..1ead8312e473 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_umc.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_umc.c
-@@ -104,19 +104,6 @@ void amdgpu_umc_handle_bad_pages(struct amdgpu_device *adev,
+diff --git a/drivers/target/target_core_pr.c b/drivers/target/target_core_pr.c
+index ca1a2802aa22..e19f29f36929 100644
+--- a/drivers/target/target_core_pr.c
++++ b/drivers/target/target_core_pr.c
+@@ -3162,7 +3162,7 @@ core_scsi3_emulate_pro_register_and_move(struct se_cmd *cmd, u64 res_key,
+ 	unsigned char *buf;
+ 	unsigned char initiator_str[TRANSPORT_IQN_LEN];
+ 	char *iport_ptr = NULL, i_buf[PR_REG_ISID_ID_LEN] = { };
+-	u32 tid_len, tmp_tid_len;
++	u32 tid_len, tmp_tid_len, pr_res_generation;
+ 	int new_reg = 0, type, scope, matching_iname;
+ 	sense_reason_t ret;
+ 	unsigned short rtpi;
+@@ -3459,16 +3459,21 @@ core_scsi3_emulate_pro_register_and_move(struct se_cmd *cmd, u64 res_key,
+ 	if (!dest_pr_reg) {
+ 		struct se_lun *dest_lun = dest_se_deve->se_lun;
  
- 	amdgpu_ras_get_error_query_mode(adev, &error_query_mode);
+-		spin_unlock(&dev->dev_reservation_lock);
+-		if (core_scsi3_alloc_registration(cmd->se_dev, dest_node_acl,
+-					dest_lun, dest_se_deve, dest_se_deve->mapped_lun,
+-					iport_ptr, sa_res_key, 0, aptpl, 2, 1)) {
++		dest_pr_reg =
++			__core_scsi3_alloc_registration(cmd->se_dev,
++							dest_node_acl,
++							dest_lun, dest_se_deve,
++							dest_se_deve->mapped_lun,
++							iport_ptr, sa_res_key,
++							0, aptpl);
++		if (!dest_pr_reg) {
++			spin_unlock(&dev->dev_reservation_lock);
+ 			ret = TCM_INSUFFICIENT_REGISTRATION_RESOURCES;
+ 			goto out;
+ 		}
+-		spin_lock(&dev->dev_reservation_lock);
+-		dest_pr_reg = __core_scsi3_locate_pr_reg(dev, dest_node_acl,
+-						iport_ptr);
++		atomic_inc_mb(&dest_pr_reg->pr_res_holders);
++		__core_scsi3_add_registration(cmd->se_dev, dest_node_acl,
++					      dest_pr_reg, 2, 1);
+ 		new_reg = 1;
+ 	} else {
+ 		/*
+@@ -3498,13 +3503,13 @@ core_scsi3_emulate_pro_register_and_move(struct se_cmd *cmd, u64 res_key,
+ 	 */
+ 	if (!new_reg)
+ 		dest_pr_reg->pr_res_generation = pr_tmpl->pr_generation++;
++	pr_res_generation = dest_pr_reg->pr_res_generation;
+ 	spin_unlock(&dev->dev_reservation_lock);
  
--	err_data->err_addr =
--		kzalloc_objs(struct eeprom_table_record,
--			     adev->umc.max_ras_err_cnt_per_query);
--
--	/* still call query_ras_error_address to clear error status
--	 * even NOMEM error is encountered
--	 */
--	if (!err_data->err_addr)
--		dev_warn(adev->dev,
--			"Failed to alloc memory for umc error address record!\n");
--	else
--		err_data->err_addr_len = adev->umc.max_ras_err_cnt_per_query;
--
- 	mutex_lock(&con->page_retirement_lock);
- 	ret = amdgpu_dpm_get_ecc_info(adev, (void *)&(con->umc_ecc));
- 	if (ret == -EOPNOTSUPP &&
+ 	pr_debug("SPC-3 PR [%s] Service Action: REGISTER_AND_MOVE"
+ 		" created new reservation holder TYPE: %s on object RTPI:"
+ 		" %hu  PRGeneration: 0x%08x\n", dest_tf_ops->fabric_name,
+-		core_scsi3_pr_dump_type(type), rtpi,
+-		dest_pr_reg->pr_res_generation);
++		core_scsi3_pr_dump_type(type), rtpi, pr_res_generation);
+ 	pr_debug("SPC-3 PR Successfully moved reservation from"
+ 		" %s Fabric Node: %s%s -> %s Fabric Node: %s %s\n",
+ 		tf_ops->fabric_name, pr_reg_nacl->initiatorname,
 
 base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
 -- 
